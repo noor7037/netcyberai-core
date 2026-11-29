@@ -105,6 +105,14 @@ export const TECH_WORDS = {
   teachBackCheck: { hinglish: 'Maine samjha diya', en: 'I have explained it', hi: 'मैंने समझा दिया' },
   teachBackList: { hinglish: 'Kya tumne yeh baatein boli?', en: 'Did you say these things?', hi: 'क्या तुमने ये बातें कहीं?' },
   keyIdea: { hinglish: 'Main idea (picture jald aa rahi hai)', en: 'Key idea (picture coming soon)', hi: 'मुख्य बात (चित्र जल्द आ रहा है)' },
+  turn3d: { hinglish: '3D mein ghumao', en: 'Turn it in 3D', hi: '3D में घुमाओ' },
+  model3d: { hinglish: '{name}: 3D model, ungli se ghumao', en: '{name}: a 3D model you can turn with a finger', hi: '{name}: 3D मॉडल, उँगली से घुमाओ' },
+  tapPart: { hinglish: 'Ghumane ke liye side mein kheencho, naam ke liye kisi hisse ko tap karo', en: 'Drag sideways to turn it. Tap a part to see its name', hi: 'घुमाने के लिए बगल में खींचो, नाम के लिए किसी हिस्से को छुओ' },
+  tapped: { hinglish: 'Tumne chuna:', en: 'You tapped:', hi: 'तुमने चुना:' },
+  drawing: { hinglish: 'Naam wali drawing', en: 'Labelled drawing', hi: 'नाम वाला चित्र' },
+  realPhoto: { hinglish: 'Asli photo', en: 'Real photo', hi: 'असली फ़ोटो' },
+  photoBy: { hinglish: 'Photo:', en: 'Photo:', hi: 'फ़ोटो:' },
+  photoSource: { hinglish: 'Source', en: 'Source', hi: 'स्रोत' },
   hey: { hinglish: 'Shuru karte hain', en: "Let's begin", hi: 'शुरू करते हैं' },
 } as const;
 

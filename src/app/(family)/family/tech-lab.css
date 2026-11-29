@@ -239,3 +239,33 @@ details .tl-outcomes a { display: inline-flex; align-items: center; min-height: 
 .tl-object-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 0.8rem; }
 .tl-object-parts li { padding: 4px 10px; border-radius: 999px; background: #f4efe7; color: #1c1b1a; }
 .tl-object-parts li.on { background: #b4500f; color: #fff; font-weight: 800; }
+
+/* Real objects in 3D (C559): the model the child turns is the main picture; the labelled drawing and the real photo sit
+   below it on a phone and beside it from 1024 px. Without 3D the drawing is the main picture again. */
+.tl-object-stage { display: grid; gap: 12px; min-width: 0; }
+.tl-object-figs { display: grid; gap: 12px; min-width: 0; align-items: start; }
+.tl-object-fig { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.tl-object-fig .tl-object-pic { border: 1px solid var(--tl-line); background: #fff; }
+.tl-object.has3d .tl-object-fig:first-child .tl-object-pic { max-width: 340px; }
+.tl-object-photo .tl-object-pic { max-width: 520px; }
+.tl-object-tag { font-size: 0.78rem; font-weight: 800; color: var(--tl-muted); }
+.tl-object-credit { max-width: 100%; font-size: 0.75rem; line-height: 1.4; color: var(--tl-muted); text-align: center; overflow-wrap: anywhere; }
+.tl-object-credit a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #b4500f; font-weight: 700; text-decoration: underline; }
+.tl-object-credit a:focus-visible, .tl-o3d-btn:focus-visible { outline: 3px solid var(--tl-saffron); outline-offset: 2px; }
+.tl-o3d { position: relative; min-width: 0; display: grid; border-radius: 16px; overflow: hidden; border: 1px solid var(--tl-line); background: radial-gradient(circle at 50% 38%, #fff 0%, #fff 35%, var(--tl-sunk) 100%); }
+.tl-o3d-canvas { display: block; width: 100%; aspect-ratio: 5 / 4; max-height: 70vh; cursor: grab; }
+.tl-o3d-canvas:active { cursor: grabbing; }
+.tl-o3d-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--tl-line); background: var(--tl-card); color: var(--tl-ink); font-size: 0.85rem; text-align: center; overflow-wrap: anywhere; }
+.tl-o3d-note b { color: #b4500f; }
+.tl-o3d-ask { display: flex; justify-content: center; }
+.tl-o3d-btn { flex: 0 1 auto; gap: 8px; }
+@media (min-width: 640px) {
+  .tl-o3d-canvas { aspect-ratio: 4 / 3; }
+  .tl-object.has3d.hasphoto .tl-object-figs, .tl-object.hasphoto:not(.has3d) .tl-object-figs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  .tl-object.has3d .tl-object-stage { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .tl-object.has3d.hasphoto .tl-object-figs { grid-template-columns: minmax(0, 1fr); }
+  .tl-object.has3d .tl-object-fig:first-child .tl-object-pic { max-width: 100%; }
+  .tl-object.hasphoto:not(.has3d) .tl-object-figs { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
