@@ -1,0 +1,1091 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.data-science.07",
+ "level": 3,
+ "classes": [
+  11,
+  12
+ ],
+ "unit": "data-science",
+ "title": {
+  "en": "Project: analyse your city's air quality",
+  "hi": "प्रोजेक्ट: अपने शहर की हवा की गुणवत्ता का विश्लेषण",
+  "hinglish": "Project: apne shehar ki air quality ka analysis"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.data-science.06"
+ ],
+ "outcomes": [
+  {
+   "en": "Clean a public air-quality CSV: missing records, error codes and thin months",
+   "hi": "सार्वजनिक वायु-गुणवत्ता CSV साफ़ करो: छूटे रिकॉर्ड, त्रुटि-कोड और कम डेटा वाले महीने",
+   "hinglish": "Public air-quality CSV clean karo: missing records, error codes aur kam data wale months"
+  },
+  {
+   "en": "Compute monthly averages with groupby and plot a trend line",
+   "hi": "groupby से मासिक औसत निकालो और ट्रेंड लाइन बनाओ",
+   "hinglish": "groupby se monthly averages nikalo aur trend line plot karo"
+  },
+  {
+   "en": "Say clearly what a trend shows and what it cannot prove",
+   "hi": "साफ़ बताओ कि ट्रेंड क्या दिखाता है और क्या साबित नहीं कर सकता",
+   "hinglish": "Saaf batao ki trend kya dikhata hai aur kya prove nahi kar sakta"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, on some winter mornings the AQI number on a phone weather app turns orange or red, the sky looks hazy, and people around you start wearing masks.",
+   "hi": "{{name}}, सर्दियों की कुछ सुबह फ़ोन के मौसम ऐप पर AQI का नंबर नारंगी या लाल हो जाता है, आसमान धुंधला दिखता है, और आसपास लोग मास्क पहनने लगते हैं।",
+   "hinglish": "{{name}}, sardiyon ki kuch subah phone ke weather app par AQI ka number orange ya red ho jaata hai, aasmaan dhundhla dikhta hai, aur aaspaas log mask pehenne lagte hain."
+  },
+  "question": {
+   "en": "Is your city's air really getting worse year after year, or does it only feel that way each winter? How could you check with real data instead of a feeling?",
+   "hi": "क्या तुम्हारे शहर की हवा सच में साल-दर-साल ख़राब हो रही है, या हर सर्दी बस ऐसा लगता है? एहसास की जगह असली डेटा से यह कैसे जाँचोगे?",
+   "hinglish": "Kya tumhare shehar ki hawa sach mein saal-dar-saal kharaab ho rahi hai, ya har sardi bas aisa lagta hai? Feeling ki jagah asli data se yeh kaise check karoge?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Your monthly averages of PM2.5 are highest every November–January. What does that alone tell you?",
+   "hi": "तुम्हारे PM2.5 के मासिक औसत हर नवंबर–जनवरी सबसे ऊँचे हैं। सिर्फ़ इससे क्या पता चलता है?",
+   "hinglish": "Tumhare PM2.5 ke monthly averages har November–January sabse oonche hain. Sirf isse kya pata chalta hai?"
+  },
+  "options": [
+   {
+    "en": "It proves exactly which source causes the pollution",
+    "hi": "यह साबित करता है कि प्रदूषण किस स्रोत से होता है",
+    "hinglish": "Yeh prove karta hai ki pollution kis source se hota hai"
+   },
+   {
+    "en": "There is a seasonal pattern, but not its cause",
+    "hi": "एक मौसमी पैटर्न है, पर उसका कारण नहीं",
+    "hinglish": "Ek seasonal pattern hai, par uska cause nahi"
+   },
+   {
+    "en": "The air is getting worse every year",
+    "hi": "हवा हर साल ख़राब हो रही है",
+    "hinglish": "Hawa har saal kharaab ho rahi hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "A winter peak that repeats is seasonality. It does not tell you the cause (weather, burning, traffic, festivals all change together in winter), and it does not tell you the long-term direction: for that you compare the same months across years.",
+   "hi": "हर साल दोहराता सर्दी का उछाल मौसमी पैटर्न है। यह कारण नहीं बताता (सर्दी में मौसम, जलाना, यातायात, त्योहार सब साथ बदलते हैं), और न ही लंबी अवधि की दिशा: उसके लिए अलग-अलग सालों के एक ही महीनों की तुलना करते हैं।",
+   "hinglish": "Har saal repeat hone wala winter peak seasonality hai. Yeh cause nahi batata (sardi mein weather, burning, traffic, festivals sab saath badalte hain), aur na hi long-term direction: uske liye alag saalon ke same months compare karte hain."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Air-quality stations measure pollutants such as PM2.5 and PM10 through the day. A public download usually has one row per station per day (or hour), with a date, a station name and one column per pollutant.",
+    "hi": "वायु-गुणवत्ता स्टेशन दिनभर PM2.5 और PM10 जैसे प्रदूषक मापते हैं। सार्वजनिक डाउनलोड में अक्सर हर स्टेशन के हर दिन (या घंटे) की एक पंक्ति होती है, जिसमें तारीख़, स्टेशन का नाम और हर प्रदूषक का एक स्तंभ होता है।",
+    "hinglish": "Air-quality stations din bhar PM2.5 aur PM10 jaise pollutants measure karte hain. Public download mein aksar har station ke har din (ya ghante) ki ek row hoti hai, jismein date, station name aur har pollutant ka ek column hota hai."
+   },
+   "narration": {
+    "en": "In India the Central Pollution Control Board runs the National Air Quality Index with state boards. Before any analysis, read the file's notes: the units, and how missing readings are marked.",
+    "hi": "भारत में केंद्रीय प्रदूषण नियंत्रण बोर्ड राज्य बोर्डों के साथ राष्ट्रीय वायु गुणवत्ता सूचकांक चलाता है। किसी भी विश्लेषण से पहले फ़ाइल के नोट पढ़ो: इकाइयाँ, और छूटी रीडिंग कैसे दिखाई गई हैं।",
+    "hinglish": "India mein Central Pollution Control Board state boards ke saath National Air Quality Index chalata hai. Kisi bhi analysis se pehle file ke notes padho: units, aur missing readings kaise mark ki gayi hain."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "date",
+      "label": {
+       "en": "date",
+       "hi": "date",
+       "hinglish": "date"
+      },
+      "icon": "📅",
+      "note": {
+       "en": "day of the reading",
+       "hi": "रीडिंग का दिन",
+       "hinglish": "reading ka din"
+      }
+     },
+     {
+      "id": "station",
+      "label": {
+       "en": "station",
+       "hi": "station",
+       "hinglish": "station"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "which monitor measured it",
+       "hi": "किस मॉनिटर ने मापा",
+       "hinglish": "kis monitor ne measure kiya"
+      }
+     },
+     {
+      "id": "pm25",
+      "label": {
+       "en": "pm25",
+       "hi": "pm25",
+       "hinglish": "pm25"
+      },
+      "icon": "🌫️",
+      "note": {
+       "en": "fine particles, µg/m³",
+       "hi": "सूक्ष्म कण, µg/m³",
+       "hinglish": "fine particles, µg/m³"
+      }
+     },
+     {
+      "id": "pm10",
+      "label": {
+       "en": "pm10",
+       "hi": "pm10",
+       "hinglish": "pm10"
+      },
+      "icon": "💨",
+      "note": {
+       "en": "coarser particles, µg/m³",
+       "hi": "थोड़े बड़े कण, µg/m³",
+       "hinglish": "thode bade particles, µg/m³"
+      }
+     },
+     {
+      "id": "aqi",
+      "label": {
+       "en": "aqi",
+       "hi": "aqi",
+       "hinglish": "aqi"
+      },
+      "icon": "🚦",
+      "note": {
+       "en": "index built from several pollutants",
+       "hi": "कई प्रदूषकों से बना सूचकांक",
+       "hinglish": "kai pollutants se bana index"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "date",
+      "station"
+     ],
+     [
+      "pm25",
+      "pm10",
+      "aqi"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each row starts with a date. pd.read_csv('air.csv', parse_dates=['date']) makes it a real date, not text.",
+      "hi": "हर पंक्ति तारीख़ से शुरू होती है। pd.read_csv('air.csv', parse_dates=['date']) उसे टेक्स्ट नहीं, असली तारीख़ बनाता है।",
+      "hinglish": "Har row date se shuru hoti hai. pd.read_csv('air.csv', parse_dates=['date']) use text nahi, asli date banata hai."
+     },
+     "focus": "date",
+     "values": {
+      "date": "datetime"
+     }
+    },
+    {
+     "narration": {
+      "en": "A city may have several stations. Keep the station column: a busy road and a park can read very differently.",
+      "hi": "एक शहर में कई स्टेशन हो सकते हैं। station स्तंभ रखो: भीड़ वाली सड़क और पार्क की रीडिंग बहुत अलग हो सकती है।",
+      "hinglish": "Ek shehar mein kai stations ho sakte hain. Station column rakho: busy road aur park ki reading bahut alag ho sakti hai."
+     },
+     "focus": "station",
+     "values": {
+      "date": "datetime",
+      "station": "several"
+     }
+    },
+    {
+     "narration": {
+      "en": "PM2.5 is particles 2.5 micrometres across or smaller, small enough to go deep into the lungs. This is the column we will analyse.",
+      "hi": "PM2.5 यानी 2.5 माइक्रोमीटर या उससे छोटे कण, इतने छोटे कि फेफड़ों में गहरे जा सकें। हम इसी स्तंभ का विश्लेषण करेंगे।",
+      "hinglish": "PM2.5 matlab 2.5 micrometre ya usse chhote particles, itne chhote ki lungs mein gehre ja sakein. Hum isi column ka analysis karenge."
+     },
+     "focus": "pm25",
+     "values": {
+      "pm25": "µg/m³"
+     }
+    },
+    {
+     "narration": {
+      "en": "PM10 counts larger particles too, like road dust.",
+      "hi": "PM10 बड़े कणों को भी गिनता है, जैसे सड़क की धूल।",
+      "hinglish": "PM10 bade particles ko bhi ginta hai, jaise road ki dhool."
+     },
+     "focus": "pm10",
+     "values": {
+      "pm25": "µg/m³",
+      "pm10": "µg/m³"
+     }
+    },
+    {
+     "narration": {
+      "en": "AQI turns several pollutants into one 0–500 score with colour bands. It is good for public warnings; for analysis, the raw PM2.5 is clearer.",
+      "hi": "AQI कई प्रदूषकों को रंग-पट्टियों वाले एक 0–500 स्कोर में बदलता है। यह सार्वजनिक चेतावनी के लिए अच्छा है; विश्लेषण के लिए कच्चा PM2.5 ज़्यादा साफ़ है।",
+      "hinglish": "AQI kai pollutants ko colour bands wale ek 0–500 score mein badalta hai. Yeh public warning ke liye accha hai; analysis ke liye raw PM2.5 zyaada clear hai."
+     },
+     "focus": "aqi",
+     "values": {
+      "aqi": "0–500"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Clean before you count: find blank readings with isna(), turn error codes such as -999 into NaN, and drop months with too few days of data.",
+    "hi": "गिनने से पहले साफ़ करो: isna() से खाली रीडिंग ढूँढो, -999 जैसे त्रुटि-कोड को NaN बनाओ, और बहुत कम दिनों वाले महीने हटाओ।",
+    "hinglish": "Ginne se pehle clean karo: isna() se khaali readings dhoondho, -999 jaise error codes ko NaN banao, aur bahut kam dinon wale months hatao."
+   },
+   "narration": {
+    "en": "Monitors go offline for power cuts or maintenance. A month with only a handful of readings cannot be compared fairly with a full month.",
+    "hi": "बिजली कटने या रखरखाव से मॉनिटर बंद हो जाते हैं। कुछ ही रीडिंग वाला महीना पूरे महीने से ठीक से तुलना नहीं किया जा सकता।",
+    "hinglish": "Power cut ya maintenance se monitors offline ho jaate hain. Kuch hi readings wale month ko poore month se fairly compare nahi kiya ja sakta."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "raw",
+      "label": {
+       "en": "Raw rows",
+       "hi": "कच्ची पंक्तियाँ",
+       "hinglish": "Raw rows"
+      },
+      "icon": "📥",
+      "note": {
+       "en": "as downloaded",
+       "hi": "जैसे डाउनलोड हुईं",
+       "hinglish": "jaise download hui"
+      }
+     },
+     {
+      "id": "codes",
+      "label": {
+       "en": "Error codes → NaN",
+       "hi": "त्रुटि-कोड → NaN",
+       "hinglish": "Error codes → NaN"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "e.g. -999 or 0 when the sensor failed",
+       "hi": "जैसे सेंसर बंद होने पर -999 या 0",
+       "hinglish": "jaise sensor fail hone par -999 ya 0"
+      }
+     },
+     {
+      "id": "gaps",
+      "label": {
+       "en": "Count gaps",
+       "hi": "खाली जगहें गिनो",
+       "hinglish": "Gaps gino"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "isna().sum()",
+       "hi": "isna().sum()",
+       "hinglish": "isna().sum()"
+      }
+     },
+     {
+      "id": "coverage",
+      "label": {
+       "en": "Coverage rule",
+       "hi": "कवरेज नियम",
+       "hinglish": "Coverage rule"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "keep a month only if enough days exist",
+       "hi": "महीना तभी रखो जब काफ़ी दिन हों",
+       "hinglish": "month tabhi rakho jab kaafi din hon"
+      }
+     },
+     {
+      "id": "log",
+      "label": {
+       "en": "Cleaning log",
+       "hi": "सफ़ाई लॉग",
+       "hinglish": "Cleaning log"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "what you removed and why",
+       "hi": "क्या हटाया और क्यों",
+       "hinglish": "kya hataya aur kyun"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "raw"
+     ],
+     [
+      "codes",
+      "gaps"
+     ],
+     [
+      "coverage",
+      "log"
+     ]
+    ],
+    "links": [
+     {
+      "from": "raw",
+      "to": "codes"
+     },
+     {
+      "from": "codes",
+      "to": "gaps"
+     },
+     {
+      "from": "gaps",
+      "to": "coverage"
+     },
+     {
+      "from": "coverage",
+      "to": "log"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with every row in the file.",
+      "hi": "फ़ाइल की हर पंक्ति से शुरू करो।",
+      "hinglish": "File ki har row se shuru karo."
+     },
+     "focus": "raw",
+     "values": {
+      "raw": "all rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "A reading of -999 is not real pollution; it is the file's code for 'no reading'. df['pm25'] = df['pm25'].where(df['pm25'] >= 0) turns it into NaN.",
+      "hi": "-999 की रीडिंग असली प्रदूषण नहीं; यह फ़ाइल का 'रीडिंग नहीं' कोड है। df['pm25'] = df['pm25'].where(df['pm25'] >= 0) उसे NaN बना देता है।",
+      "hinglish": "-999 ki reading asli pollution nahi; yeh file ka 'no reading' code hai. df['pm25'] = df['pm25'].where(df['pm25'] >= 0) use NaN bana deta hai."
+     },
+     "focus": "codes",
+     "values": {
+      "raw": "all rows",
+      "codes": "-999 → NaN"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now isna().sum() counts the true gaps.",
+      "hi": "अब isna().sum() असली खाली जगहें गिनता है।",
+      "hinglish": "Ab isna().sum() asli gaps ginta hai."
+     },
+     "focus": "gaps",
+     "values": {
+      "codes": "-999 → NaN",
+      "gaps": "count them"
+     }
+    },
+    {
+     "narration": {
+      "en": "Choose a rule before you look at results, for example: keep a month only if at least 75% of its days have a reading. A month with 4 of 31 days is flagged out.",
+      "hi": "नतीजे देखने से पहले नियम चुनो, जैसे: महीना तभी रखो जब उसके कम से कम 75% दिनों की रीडिंग हो। 31 में से 4 दिन वाला महीना बाहर कर दिया जाता है।",
+      "hinglish": "Results dekhne se pehle rule chuno, jaise: month tabhi rakho jab uske kam se kam 75% dinon ki reading ho. 31 mein se 4 din wala month bahar kar diya jaata hai."
+     },
+     "focus": "coverage",
+     "values": {
+      "gaps": "count them",
+      "coverage": "4 of 31 days → out"
+     }
+    },
+    {
+     "narration": {
+      "en": "Write a cleaning log: how many rows you changed or dropped, and which months were excluded. Anyone can then repeat your work.",
+      "hi": "सफ़ाई लॉग लिखो: कितनी पंक्तियाँ बदलीं या हटाईं, और कौन-से महीने बाहर किए। फिर कोई भी तुम्हारा काम दोहरा सकता है।",
+      "hinglish": "Cleaning log likho: kitni rows badli ya hatayi, aur kaunse months bahar kiye. Phir koi bhi tumhara kaam repeat kar sakta hai."
+     },
+     "focus": "log",
+     "values": {
+      "coverage": "4 of 31 days → out",
+      "log": "written"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Turn daily rows into monthly averages: df['month'] = df['date'].dt.to_period('M'), then df.groupby('month')['pm25'].mean() gives one number per month.",
+    "hi": "रोज़ की पंक्तियों को मासिक औसत में बदलो: df['month'] = df['date'].dt.to_period('M'), फिर df.groupby('month')['pm25'].mean() हर महीने की एक संख्या देता है।",
+    "hinglish": "Daily rows ko monthly averages mein badlo: df['month'] = df['date'].dt.to_period('M'), phir df.groupby('month')['pm25'].mean() har month ka ek number deta hai."
+   },
+   "narration": {
+    "en": "groupby works like sorting exam papers into piles by month, then averaging each pile. Also keep .count() for each month, so you can see how many readings sit behind each average.",
+    "hi": "groupby परीक्षा की कॉपियों को महीने के हिसाब से ढेरों में बाँटने जैसा है, फिर हर ढेर का औसत। हर महीने का .count() भी रखो, ताकि दिखे कि हर औसत के पीछे कितनी रीडिंग हैं।",
+    "hinglish": "groupby exam copies ko month ke hisaab se dheron mein baantne jaisa hai, phir har dher ka average. Har month ka .count() bhi rakho, taaki dikhe ki har average ke peeche kitni readings hain."
+   },
+   "visual": "flow:📅 Daily rows|🗂️ Add a month column|🧺 groupby('month')|🧮 mean() and count()|📈 One value per month"
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Plot the monthly averages as a line over time, then fit a straight trend line through them with numpy.polyfit. The winter peaks repeat; the trend line shows the slow direction underneath.",
+    "hi": "मासिक औसत को समय के साथ एक रेखा में दिखाओ, फिर numpy.polyfit से उनमें से एक सीधी ट्रेंड लाइन बनाओ। सर्दी के उछाल दोहराते हैं; ट्रेंड लाइन नीचे छिपी धीमी दिशा दिखाती है।",
+    "hinglish": "Monthly averages ko time ke saath ek line mein plot karo, phir numpy.polyfit se unmein se ek seedhi trend line banao. Winter peaks repeat hote hain; trend line neeche chhupi dheemi direction dikhati hai."
+   },
+   "narration": {
+    "en": "A line chart is right because the question is about change over time. The slope of the trend line is how much the average changes per year, up or down.",
+    "hi": "रेखा चार्ट सही है क्योंकि सवाल समय के साथ बदलाव का है। ट्रेंड लाइन का ढलान बताता है कि औसत हर साल कितना ऊपर या नीचे बदलता है।",
+    "hinglish": "Line chart sahi hai kyunki sawaal time ke saath badlaav ka hai. Trend line ka slope batata hai ki average har saal kitna upar ya neeche badalta hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "points",
+      "label": {
+       "en": "Monthly averages",
+       "hi": "मासिक औसत",
+       "hinglish": "Monthly averages"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "one dot per kept month",
+       "hi": "हर रखे महीने का एक बिंदु",
+       "hinglish": "har rakhe month ka ek dot"
+      }
+     },
+     {
+      "id": "season",
+      "label": {
+       "en": "Seasonal wave",
+       "hi": "मौसमी लहर",
+       "hinglish": "Seasonal wave"
+      },
+      "icon": "🌊",
+      "note": {
+       "en": "high in winter, low in monsoon",
+       "hi": "सर्दी में ऊँचा, मानसून में नीचा",
+       "hinglish": "sardi mein ooncha, monsoon mein neecha"
+      }
+     },
+     {
+      "id": "trend",
+      "label": {
+       "en": "Trend line",
+       "hi": "ट्रेंड लाइन",
+       "hinglish": "Trend line"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "np.polyfit(x, y, 1)",
+       "hi": "np.polyfit(x, y, 1)",
+       "hinglish": "np.polyfit(x, y, 1)"
+      }
+     },
+     {
+      "id": "slope",
+      "label": {
+       "en": "Slope",
+       "hi": "ढलान",
+       "hinglish": "Slope"
+      },
+      "icon": "↗️",
+      "note": {
+       "en": "change per year",
+       "hi": "हर साल का बदलाव",
+       "hinglish": "har saal ka badlaav"
+      }
+     },
+     {
+      "id": "gaps",
+      "label": {
+       "en": "Missing months",
+       "hi": "छूटे महीने",
+       "hinglish": "Missing months"
+      },
+      "icon": "⬜",
+      "note": {
+       "en": "left as gaps, not joined up",
+       "hi": "खाली छोड़े, जोड़े नहीं",
+       "hinglish": "gaps chhode, jode nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "points",
+      "season"
+     ],
+     [
+      "trend",
+      "slope"
+     ],
+     [
+      "gaps"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "plt.plot(monthly.index.to_timestamp(), monthly.values) draws one dot per month, joined in order.",
+      "hi": "plt.plot(monthly.index.to_timestamp(), monthly.values) हर महीने का एक बिंदु बनाकर क्रम से जोड़ता है।",
+      "hinglish": "plt.plot(monthly.index.to_timestamp(), monthly.values) har month ka ek dot banakar order se jodta hai."
+     },
+     "focus": "points"
+    },
+    {
+     "narration": {
+      "en": "You will see a wave: up each winter, down each monsoon, when rain washes particles out of the air.",
+      "hi": "तुम्हें एक लहर दिखेगी: हर सर्दी ऊपर, हर मानसून नीचे, जब बारिश हवा से कण धो देती है।",
+      "hinglish": "Tumhe ek wave dikhegi: har sardi upar, har monsoon neeche, jab baarish hawa se particles dho deti hai."
+     },
+     "focus": "season"
+    },
+    {
+     "narration": {
+      "en": "A straight line fitted through all the dots ignores the wave and shows the overall direction.",
+      "hi": "सभी बिंदुओं से होकर बनी सीधी रेखा लहर को अनदेखा कर पूरी दिशा दिखाती है।",
+      "hinglish": "Saare dots se hokar bani seedhi line wave ko ignore karke overall direction dikhati hai."
+     },
+     "focus": "trend"
+    },
+    {
+     "narration": {
+      "en": "Its slope is the change per year. Report it with its unit, µg/m³ per year, and with how many years of data you had.",
+      "hi": "इसका ढलान हर साल का बदलाव है। इसे इकाई (µg/m³ प्रति वर्ष) और कितने सालों का डेटा था, इसके साथ बताओ।",
+      "hinglish": "Iska slope har saal ka badlaav hai. Ise unit (µg/m³ per year) aur kitne saal ka data tha, iske saath batao."
+     },
+     "focus": "slope",
+     "values": {
+      "slope": "µg/m³ per year"
+     }
+    },
+    {
+     "narration": {
+      "en": "Months you excluded stay as gaps on the chart. Do not draw the line straight across them as if data existed.",
+      "hi": "जो महीने बाहर किए वे चार्ट पर खाली रहें। उनके ऊपर से रेखा ऐसे मत खींचो जैसे डेटा हो।",
+      "hinglish": "Jo months bahar kiye woh chart par khaali rahein. Unke upar se line aise mat kheencho jaise data ho."
+     },
+     "focus": "gaps",
+     "values": {
+      "slope": "µg/m³ per year",
+      "gaps": "shown as gaps"
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "Finish with honest claims. A trend line shows how readings at these stations changed over these years. It does not prove the cause, it may not describe the whole city, and it does not predict the future.",
+    "hi": "ईमानदार दावों से ख़त्म करो। ट्रेंड लाइन दिखाती है कि इन सालों में इन स्टेशनों की रीडिंग कैसे बदली। यह कारण साबित नहीं करती, पूरे शहर का हाल नहीं बताती, और भविष्य की भविष्यवाणी नहीं करती।",
+    "hinglish": "Honest claims se khatam karo. Trend line dikhati hai ki in saalon mein in stations ki readings kaise badli. Yeh cause prove nahi karti, poore shehar ka haal nahi batati, aur future predict nahi karti."
+   },
+   "narration": {
+    "en": "A new station opening in a busy area, or an old one moving, can change the numbers without the air changing. Check the station list for each year.",
+    "hi": "किसी भीड़ वाले इलाक़े में नया स्टेशन खुलना, या पुराना हटना, हवा बदले बिना संख्याएँ बदल सकता है। हर साल की स्टेशन सूची जाँचो।",
+    "hinglish": "Kisi busy area mein naya station khulna, ya purana shift hona, hawa badle bina numbers badal sakta hai. Har saal ki station list check karo."
+   },
+   "visual": "compare:✅ Shows: how readings at these stations changed over these years, and the seasonal pattern|⚠️ Does not prove: the cause, the whole city's air, or what happens next year"
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Seasonality and trend are different questions",
+    "hi": "मौसमी पैटर्न और ट्रेंड अलग सवाल हैं",
+    "hinglish": "Seasonality aur trend alag sawaal hain"
+   },
+   "body": {
+    "en": "Monthly air-quality data mixes a repeating seasonal wave with a slow long-term trend. Comparing December with July only shows the season. To see the trend, compare the same month across years, or take a 12-month rolling average (monthly.rolling(12).mean()), which smooths out the wave. A trend from two or three years is weak evidence; one unusual year can tilt the line.",
+    "hi": "मासिक वायु-गुणवत्ता डेटा में दोहराती मौसमी लहर और धीमा लंबी अवधि का ट्रेंड मिले होते हैं। दिसंबर की तुलना जुलाई से करने पर सिर्फ़ मौसम दिखता है। ट्रेंड देखने के लिए अलग-अलग सालों के एक ही महीने मिलाओ, या 12 महीने का चलता औसत लो (monthly.rolling(12).mean()), जो लहर को समतल कर देता है। दो-तीन साल का ट्रेंड कमज़ोर सबूत है; एक अनोखा साल रेखा को झुका सकता है।",
+    "hinglish": "Monthly air-quality data mein repeat hoti seasonal wave aur dheema long-term trend mile hote hain. December ko July se compare karne par sirf season dikhta hai. Trend dekhne ke liye alag saalon ke same month compare karo, ya 12-month rolling average lo (monthly.rolling(12).mean()), jo wave ko smooth kar deta hai. Do-teen saal ka trend weak evidence hai; ek unusual saal line ko jhuka sakta hai."
+   },
+   "analogy": {
+    "en": "Your mood dips every exam week, but whether you are generally happier this year than last year is a different question.",
+    "hi": "हर परीक्षा सप्ताह तुम्हारा मूड गिरता है, पर इस साल तुम पिछले साल से कुल मिलाकर ज़्यादा ख़ुश हो या नहीं, यह अलग सवाल है।",
+    "hinglish": "Har exam week tumhara mood girta hai, par is saal tum pichhle saal se overall zyaada khush ho ya nahi, yeh alag sawaal hai."
+   },
+   "limit": {
+    "en": "Exams come on fixed dates; weather seasons shift a little each year, so the wave is never perfectly regular.",
+    "hi": "परीक्षाएँ तय तारीख़ों पर आती हैं; मौसम हर साल थोड़ा खिसकता है, इसलिए लहर कभी पूरी तरह नियमित नहीं होती।",
+    "hinglish": "Exams fixed dates par aate hain; weather seasons har saal thoda khisakte hain, isliye wave kabhi perfectly regular nahi hoti."
+   },
+   "realExample": {
+    "en": "Many north Indian cities show higher PM2.5 in winter, when cold, still air near the ground traps particles, and lower readings in the monsoon.",
+    "hi": "उत्तर भारत के कई शहरों में सर्दी में PM2.5 ऊँचा दिखता है, जब ज़मीन के पास ठंडी, ठहरी हवा कणों को रोक लेती है, और मानसून में रीडिंग कम होती है।",
+    "hinglish": "North India ke kai shehron mein sardi mein PM2.5 ooncha dikhta hai, jab zameen ke paas thandi, thehri hawa particles ko rok leti hai, aur monsoon mein readings kam hoti hain."
+   },
+   "advanced": {
+    "en": "A linear fit assumes the change is steady and the leftover errors are independent; monthly pollution violates both (seasons, and one bad month followed by another). Methods such as seasonal decomposition (statsmodels' seasonal_decompose) or a Mann–Kendall trend test are designed for this kind of data.",
+    "hi": "रैखिक फ़िट मानता है कि बदलाव स्थिर है और बची त्रुटियाँ स्वतंत्र हैं; मासिक प्रदूषण दोनों को तोड़ता है (मौसम, और एक बुरे महीने के बाद दूसरा)। मौसमी विघटन (statsmodels का seasonal_decompose) या Mann–Kendall ट्रेंड टेस्ट जैसी विधियाँ ऐसे डेटा के लिए बनी हैं।",
+    "hinglish": "Linear fit maanta hai ki badlaav steady hai aur bache errors independent hain; monthly pollution dono ko todta hai (seasons, aur ek bure month ke baad doosra). Seasonal decomposition (statsmodels ka seasonal_decompose) ya Mann–Kendall trend test jaise methods aise data ke liye bane hain."
+   }
+  },
+  {
+   "heading": {
+    "en": "Why a trend is not a cause",
+    "hi": "ट्रेंड कारण क्यों नहीं है",
+    "hinglish": "Trend cause kyun nahi hai"
+   },
+   "body": {
+    "en": "In winter many things change at once: wind speed falls, a shallow layer of cold air traps pollution near the ground, crop residue may be burnt in nearby regions, and festival fireworks and heating add smoke. A rise in PM2.5 matches all of them at the same time, so the data alone cannot say which one is responsible or by how much. Finding causes needs extra evidence, such as source-apportionment studies that chemically analyse what the particles are made of.",
+    "hi": "सर्दी में कई चीज़ें साथ बदलती हैं: हवा की गति घटती है, ठंडी हवा की पतली परत प्रदूषण को ज़मीन के पास रोकती है, आसपास के इलाक़ों में फ़सल के अवशेष जलाए जा सकते हैं, और त्योहार के पटाख़े व गरमाहट के लिए जलाना धुआँ जोड़ते हैं। PM2.5 का बढ़ना इन सबसे एक साथ मेल खाता है, इसलिए अकेला डेटा नहीं बता सकता कि कौन ज़िम्मेदार है या कितना। कारण जानने के लिए और सबूत चाहिए, जैसे स्रोत-विभाजन अध्ययन जो रासायनिक रूप से जाँचते हैं कि कण किससे बने हैं।",
+    "hinglish": "Sardi mein kai cheezein saath badalti hain: hawa ki speed ghat-ti hai, thandi hawa ki patli layer pollution ko zameen ke paas rokti hai, aaspaas ke ilaakon mein crop residue jalaya ja sakta hai, aur festival ke patakhe aur heating ke liye jalana dhuan jodte hain. PM2.5 ka badhna in sabse ek saath match karta hai, isliye akela data nahi bata sakta ki kaun zimmedaar hai ya kitna. Cause jaanne ke liye aur evidence chahiye, jaise source-apportionment studies jo chemically check karti hain ki particles kis cheez se bane hain."
+   },
+   "analogy": {
+    "en": "Ice-cream sales and drowning cases both rise in summer. Ice cream does not cause drowning; the hot weather drives both.",
+    "hi": "गर्मी में आइसक्रीम की बिक्री और डूबने के मामले दोनों बढ़ते हैं। आइसक्रीम डूबने का कारण नहीं; गर्म मौसम दोनों को बढ़ाता है।",
+    "hinglish": "Garmi mein ice-cream ki sales aur doobne ke cases dono badhte hain. Ice cream doobne ka cause nahi; garam mausam dono ko badhata hai."
+   },
+   "limit": {
+    "en": "In the ice-cream case the hidden cause is obvious. In air pollution several real causes act together, so the answer is often 'partly each', with shares that differ by city and year.",
+    "hi": "आइसक्रीम वाले उदाहरण में छिपा कारण साफ़ है। वायु प्रदूषण में कई असली कारण साथ काम करते हैं, इसलिए जवाब अक्सर 'हर एक का कुछ हिस्सा' होता है, और हिस्से शहर और साल के हिसाब से बदलते हैं।",
+    "hinglish": "Ice-cream wale example mein chhupa cause saaf hai. Air pollution mein kai asli causes saath kaam karte hain, isliye jawab aksar 'har ek ka kuch hissa' hota hai, aur hisse shehar aur saal ke hisaab se badalte hain."
+   },
+   "realExample": {
+    "en": "When you write your conclusion, use words like 'readings at these stations rose/fell' and 'this matches the winter season', not 'X caused it'.",
+    "hi": "निष्कर्ष लिखते समय 'इन स्टेशनों की रीडिंग बढ़ी/घटी' और 'यह सर्दी के मौसम से मेल खाता है' जैसे शब्द लिखो, 'X के कारण हुआ' नहीं।",
+    "hinglish": "Conclusion likhte waqt 'in stations ki readings badhi/ghati' aur 'yeh winter season se match karta hai' jaise words likho, 'X ki wajah se hua' nahi."
+   }
+  },
+  {
+   "heading": {
+    "en": "Health context, without overclaiming",
+    "hi": "स्वास्थ्य संदर्भ, बढ़ा-चढ़ाकर नहीं",
+    "hinglish": "Health context, badha-chadhakar nahi"
+   },
+   "body": {
+    "en": "To put numbers in context, compare your monthly PM2.5 with published guideline values, citing the source and the year of the guideline, since they are revised over time. WHO publishes air-quality guidelines and India has its own National Ambient Air Quality Standards. Say 'above the guideline value in these months', which your data supports, rather than estimating illness, which it does not.",
+    "hi": "संख्याओं को संदर्भ देने के लिए अपने मासिक PM2.5 की तुलना प्रकाशित दिशानिर्देश मानों से करो, स्रोत और दिशानिर्देश का साल लिखकर, क्योंकि वे समय के साथ बदलते हैं। WHO वायु-गुणवत्ता दिशानिर्देश प्रकाशित करता है और भारत के अपने राष्ट्रीय परिवेशी वायु गुणवत्ता मानक हैं। 'इन महीनों में दिशानिर्देश मान से ऊपर' कहो, जिसका तुम्हारा डेटा समर्थन करता है, बीमारी का अनुमान नहीं, जिसका वह समर्थन नहीं करता।",
+    "hinglish": "Numbers ko context dene ke liye apne monthly PM2.5 ko published guideline values se compare karo, source aur guideline ka saal likhkar, kyunki woh time ke saath revise hote hain. WHO air-quality guidelines publish karta hai aur India ke apne National Ambient Air Quality Standards hain. 'In months mein guideline value se upar' kaho, jiska tumhara data support karta hai, bimaari ka estimate nahi, jiska woh support nahi karta."
+   },
+   "analogy": {
+    "en": "A thermometer can tell you that you have a fever; it cannot tell you which infection caused it.",
+    "hi": "थर्मामीटर बता सकता है कि तुम्हें बुख़ार है; वह यह नहीं बता सकता कि कौन-सा संक्रमण इसका कारण है।",
+    "hinglish": "Thermometer bata sakta hai ki tumhe bukhaar hai; woh yeh nahi bata sakta ki kaunsa infection iska cause hai."
+   },
+   "limit": {
+    "en": "A fever reading is about one person. A station reading is about one spot, and people in the same city breathe very different air at home, on the road and in school.",
+    "hi": "बुख़ार की रीडिंग एक व्यक्ति की है। स्टेशन की रीडिंग एक जगह की है, और एक ही शहर के लोग घर, सड़क और स्कूल में बहुत अलग हवा में साँस लेते हैं।",
+    "hinglish": "Bukhaar ki reading ek insaan ki hai. Station ki reading ek jagah ki hai, aur ek hi shehar ke log ghar, road aur school mein bahut alag hawa mein saans lete hain."
+   },
+   "realExample": {
+    "en": "Some schools use the day's AQI to decide whether outdoor assembly or sports should go ahead; your project can show which months this mattered most at your nearest station.",
+    "hi": "कुछ स्कूल दिन के AQI से तय करते हैं कि बाहर की प्रार्थना-सभा या खेल हों या नहीं; तुम्हारा प्रोजेक्ट दिखा सकता है कि तुम्हारे सबसे पास के स्टेशन पर किन महीनों में यह सबसे ज़्यादा मायने रखता था।",
+    "hinglish": "Kuch schools din ke AQI se decide karte hain ki bahar ki assembly ya sports hon ya nahi; tumhara project dikha sakta hai ki tumhare sabse paas ke station par kin months mein yeh sabse zyaada matter karta tha."
+   }
+  }
+ ],
+ "play": {
+  "lab": "data-lab",
+  "config": {
+   "mode": "corr",
+   "corr": "ice"
+  },
+  "goal": {
+   "en": "Look at a strong pattern that is not a cause. Then write two sentences for your air-quality report: one thing your trend line shows, and one thing it cannot prove.",
+   "hi": "एक ऐसा मज़बूत पैटर्न देखो जो कारण नहीं है। फिर अपनी वायु-गुणवत्ता रिपोर्ट के लिए दो वाक्य लिखो: एक बात जो तुम्हारी ट्रेंड लाइन दिखाती है, और एक जो वह साबित नहीं कर सकती।",
+   "hinglish": "Ek aisa strong pattern dekho jo cause nahi hai. Phir apni air-quality report ke liye do sentences likho: ek baat jo tumhari trend line dikhati hai, aur ek jo woh prove nahi kar sakti."
+  }
+ },
+ "vocab": [
+  {
+   "term": "AQI",
+   "en": "Air Quality Index: one 0–500 score with colour bands built from several pollutants",
+   "hi": "वायु गुणवत्ता सूचकांक: कई प्रदूषकों से बना रंग-पट्टियों वाला 0–500 स्कोर",
+   "hinglish": "Air Quality Index: kai pollutants se bana colour bands wala 0–500 score",
+   "does": {
+    "en": "warns the public quickly how clean the air is",
+    "hi": "लोगों को जल्दी बताता है कि हवा कितनी साफ़ है",
+    "hinglish": "logon ko jaldi batata hai ki hawa kitni saaf hai"
+   },
+   "where": {
+    "en": "weather apps and the CPCB National Air Quality Index",
+    "hi": "मौसम ऐप और CPCB राष्ट्रीय वायु गुणवत्ता सूचकांक",
+    "hinglish": "weather apps aur CPCB National Air Quality Index"
+   }
+  },
+  {
+   "term": "PM2.5",
+   "en": "Particles 2.5 micrometres across or smaller, measured in µg/m³",
+   "hi": "2.5 माइक्रोमीटर या छोटे कण, µg/m³ में मापे जाते हैं",
+   "hinglish": "2.5 micrometre ya chhote particles, µg/m³ mein measure hote hain",
+   "does": {
+    "en": "is the pollutant most linked to lung and heart harm",
+    "hi": "फेफड़ों और दिल को नुक़सान से सबसे जुड़ा प्रदूषक है",
+    "hinglish": "lungs aur heart ko nuksaan se sabse juda pollutant hai"
+   },
+   "where": {
+    "en": "the pm25 column of a station's data",
+    "hi": "स्टेशन डेटा का pm25 स्तंभ",
+    "hinglish": "station data ka pm25 column"
+   }
+  },
+  {
+   "term": "groupby",
+   "en": "Split rows into groups by a column, then summarise each group",
+   "hi": "एक स्तंभ के हिसाब से पंक्तियों को समूहों में बाँटो, फिर हर समूह का सारांश",
+   "hinglish": "Ek column ke hisaab se rows ko groups mein baanto, phir har group ka summary",
+   "does": {
+    "en": "turns daily readings into one average per month",
+    "hi": "रोज़ की रीडिंग को हर महीने के एक औसत में बदलता है",
+    "hinglish": "daily readings ko har month ke ek average mein badalta hai"
+   },
+   "where": {
+    "en": "df.groupby('month')['pm25'].mean()",
+    "hi": "df.groupby('month')['pm25'].mean()",
+    "hinglish": "df.groupby('month')['pm25'].mean()"
+   }
+  },
+  {
+   "term": "Trend line",
+   "en": "A straight line fitted through data over time; its slope is the change per unit time",
+   "hi": "समय के साथ डेटा में से बनी सीधी रेखा; इसका ढलान प्रति समय-इकाई बदलाव है",
+   "hinglish": "Time ke saath data mein se bani seedhi line; iska slope per time-unit badlaav hai",
+   "does": {
+    "en": "shows the long-term direction under the ups and downs",
+    "hi": "उतार-चढ़ाव के नीचे लंबी अवधि की दिशा दिखाती है",
+    "hinglish": "utaar-chadhaav ke neeche long-term direction dikhati hai"
+   },
+   "where": {
+    "en": "numpy.polyfit(x, y, 1)",
+    "hi": "numpy.polyfit(x, y, 1)",
+    "hinglish": "numpy.polyfit(x, y, 1)"
+   }
+  },
+  {
+   "term": "Seasonality",
+   "en": "A pattern that repeats at the same time every year",
+   "hi": "ऐसा पैटर्न जो हर साल उसी समय दोहराता है",
+   "hinglish": "Aisa pattern jo har saal usi time repeat hota hai",
+   "does": {
+    "en": "explains winter peaks that are not a long-term trend",
+    "hi": "सर्दी के उछाल समझाता है जो लंबी अवधि का ट्रेंड नहीं हैं",
+    "hinglish": "winter peaks samjhata hai jo long-term trend nahi hain"
+   },
+   "where": {
+    "en": "PM2.5 high in winter, low in the monsoon",
+    "hi": "PM2.5 सर्दी में ऊँचा, मानसून में नीचा",
+    "hinglish": "PM2.5 sardi mein ooncha, monsoon mein neecha"
+   }
+  }
+ ],
+ "teachBack": {
+  "prompt": {
+   "en": "Explain how you turned a messy station file into a trend line, and what you can and cannot claim from it.",
+   "hi": "समझाओ कि तुमने एक गड़बड़ स्टेशन फ़ाइल को ट्रेंड लाइन में कैसे बदला, और उससे तुम क्या दावा कर सकते हो और क्या नहीं।",
+   "hinglish": "Samjhao ki tumne ek messy station file ko trend line mein kaise badla, aur usse tum kya claim kar sakte ho aur kya nahi."
+  },
+  "checklist": [
+   {
+    "en": "Error codes like -999 became NaN, and gaps were counted.",
+    "hi": "-999 जैसे त्रुटि-कोड NaN बने, और खाली जगहें गिनी गईं।",
+    "hinglish": "-999 jaise error codes NaN bane, aur gaps gine gaye."
+   },
+   {
+    "en": "Months with too few days were excluded by a rule chosen in advance.",
+    "hi": "बहुत कम दिनों वाले महीने पहले से चुने नियम से बाहर किए गए।",
+    "hinglish": "Bahut kam dinon wale months pehle se chune rule se bahar kiye gaye."
+   },
+   {
+    "en": "groupby('month') and mean() gave monthly averages, plotted as a line with a fitted trend.",
+    "hi": "groupby('month') और mean() से मासिक औसत मिले, जिन्हें ट्रेंड के साथ रेखा में दिखाया।",
+    "hinglish": "groupby('month') aur mean() se monthly averages mile, jinhe trend ke saath line mein plot kiya."
+   },
+   {
+    "en": "The trend describes these stations over these years; it does not prove a cause.",
+    "hi": "ट्रेंड इन सालों में इन स्टेशनों के बारे में बताता है; यह कारण साबित नहीं करता।",
+    "hinglish": "Trend in saalon mein in stations ke baare mein batata hai; yeh cause prove nahi karta."
+   }
+  ]
+ },
+ "try": {
+  "mission": {
+   "en": "Download at least two years of daily data for one station near you from an official air-quality portal. Clean it with a written log, make monthly PM2.5 averages, plot them with a trend line, and write a five-line conclusion: one finding, one seasonal pattern, and three limits.",
+   "hi": "किसी आधिकारिक वायु-गुणवत्ता पोर्टल से अपने पास के एक स्टेशन का कम से कम दो साल का रोज़ का डेटा डाउनलोड करो। लिखे लॉग के साथ उसे साफ़ करो, मासिक PM2.5 औसत बनाओ, ट्रेंड लाइन के साथ चार्ट बनाओ, और पाँच पंक्तियों का निष्कर्ष लिखो: एक खोज, एक मौसमी पैटर्न, और तीन सीमाएँ।",
+   "hinglish": "Kisi official air-quality portal se apne paas ke ek station ka kam se kam do saal ka daily data download karo. Likhe log ke saath use clean karo, monthly PM2.5 averages banao, trend line ke saath plot karo, aur paanch lines ka conclusion likho: ek finding, ek seasonal pattern, aur teen limits."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the project steps in order.",
+     "hi": "प्रोजेक्ट के कदम क्रम में लगाओ।",
+     "hinglish": "Project ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Download the station CSV and read its notes",
+      "hi": "स्टेशन CSV डाउनलोड करो और उसके नोट पढ़ो",
+      "hinglish": "Station CSV download karo aur uske notes padho"
+     },
+     {
+      "en": "Turn error codes into NaN and count gaps",
+      "hi": "त्रुटि-कोड को NaN बनाओ और खाली जगहें गिनो",
+      "hinglish": "Error codes ko NaN banao aur gaps gino"
+     },
+     {
+      "en": "Add a month column and groupby to average",
+      "hi": "month स्तंभ जोड़ो और groupby से औसत निकालो",
+      "hinglish": "Month column jodo aur groupby se average nikalo"
+     },
+     {
+      "en": "Plot the line and fit a trend",
+      "hi": "रेखा बनाओ और ट्रेंड फ़िट करो",
+      "hinglish": "Line plot karo aur trend fit karo"
+     },
+     {
+      "en": "Write the conclusion with its limits",
+      "hi": "सीमाओं के साथ निष्कर्ष लिखो",
+      "hinglish": "Limits ke saath conclusion likho"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "explain": {
+     "en": "Clean before averaging, average before plotting, and end with what the result cannot show.",
+     "hi": "औसत से पहले सफ़ाई, चार्ट से पहले औसत, और अंत में यह कि नतीजा क्या नहीं दिखा सकता।",
+     "hinglish": "Average se pehle cleaning, plot se pehle average, aur end mein yeh ki result kya nahi dikha sakta."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "Several rows show pm25 = -999. What should you do?",
+     "hi": "कई पंक्तियों में pm25 = -999 है। क्या करना चाहिए?",
+     "hinglish": "Kai rows mein pm25 = -999 hai. Kya karna chahiye?"
+    },
+    "options": [
+     {
+      "en": "Treat them as missing (NaN), since a negative concentration is impossible",
+      "hi": "उन्हें छूटा (NaN) मानो, क्योंकि ऋणात्मक सांद्रता असंभव है",
+      "hinglish": "Unhe missing (NaN) maano, kyunki negative concentration impossible hai"
+     },
+     {
+      "en": "Keep them; they show very clean air",
+      "hi": "रखो; वे बहुत साफ़ हवा दिखाते हैं",
+      "hinglish": "Rakho; woh bahut saaf hawa dikhate hain"
+     },
+     {
+      "en": "Change them to 0",
+      "hi": "उन्हें 0 कर दो",
+      "hinglish": "Unhe 0 kar do"
+     },
+     {
+      "en": "Delete the whole file",
+      "hi": "पूरी फ़ाइल हटा दो",
+      "hinglish": "Poori file delete kar do"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "-999 is a 'no reading' code. Averaging it in would drag the monthly mean far down; 0 would also be a fake reading.",
+     "hi": "-999 'रीडिंग नहीं' का कोड है। इसे औसत में जोड़ने से मासिक mean बहुत नीचे चला जाएगा; 0 भी नक़ली रीडिंग होगी।",
+     "hinglish": "-999 'no reading' ka code hai. Ise average mein jodne se monthly mean bahut neeche chala jayega; 0 bhi fake reading hogi."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {
+     "en": "Your trend line over 4 years slopes downward at one station. Which claims are supported? (choose all)",
+     "hi": "4 साल की तुम्हारी ट्रेंड लाइन एक स्टेशन पर नीचे की ओर झुकी है। कौन-से दावे समर्थित हैं? (सभी चुनो)",
+     "hinglish": "4 saal ki tumhari trend line ek station par neeche ki taraf jhuki hai. Kaunse claims supported hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Average PM2.5 at this station fell over these 4 years",
+      "hi": "इन 4 सालों में इस स्टेशन का औसत PM2.5 घटा",
+      "hinglish": "In 4 saalon mein is station ka average PM2.5 ghata"
+     },
+     {
+      "en": "Readings still peak each winter",
+      "hi": "रीडिंग अब भी हर सर्दी उछलती है",
+      "hinglish": "Readings ab bhi har sardi peak karti hain"
+     },
+     {
+      "en": "A new government rule caused the fall",
+      "hi": "एक नए सरकारी नियम से गिरावट हुई",
+      "hinglish": "Ek naye government rule se girawat hui"
+     },
+     {
+      "en": "The whole city's air will keep improving next year",
+      "hi": "पूरे शहर की हवा अगले साल भी सुधरती रहेगी",
+      "hinglish": "Poore shehar ki hawa agle saal bhi sudharti rahegi"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": {
+     "en": "The data describes this station over these years. A cause or a forecast needs other evidence.",
+     "hi": "डेटा इन सालों में इस स्टेशन के बारे में बताता है। कारण या भविष्यवाणी के लिए दूसरा सबूत चाहिए।",
+     "hinglish": "Data in saalon mein is station ke baare mein batata hai. Cause ya forecast ke liye doosra evidence chahiye."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "New situation: March has readings on only 4 of its 31 days, all during a dusty week. What is the best choice?",
+     "hi": "नई स्थिति: मार्च के 31 में से सिर्फ़ 4 दिनों की रीडिंग है, सब एक धूल भरे सप्ताह की। सबसे अच्छा फ़ैसला क्या है?",
+     "hinglish": "Nayi situation: March ke 31 mein se sirf 4 dinon ki readings hain, sab ek dusty week ki. Sabse accha decision kya hai?"
+    },
+    "options": [
+     {
+      "en": "Exclude March by your coverage rule and note it in the log",
+      "hi": "कवरेज नियम से मार्च को बाहर करो और लॉग में लिखो",
+      "hinglish": "Coverage rule se March ko bahar karo aur log mein likho"
+     },
+     {
+      "en": "Use the 4-day average as the March value",
+      "hi": "4 दिन का औसत मार्च का मान मान लो",
+      "hinglish": "4 din ka average March ki value maan lo"
+     },
+     {
+      "en": "Copy February's value into March",
+      "hi": "फ़रवरी का मान मार्च में डाल दो",
+      "hinglish": "February ki value March mein daal do"
+     },
+     {
+      "en": "Delete all of that year",
+      "hi": "उस पूरे साल को हटा दो",
+      "hinglish": "Us poore saal ko hata do"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Four days from one dusty week would make March look worse than it was. Excluding it openly is more honest than inventing or copying a value.",
+     "hi": "एक धूल भरे सप्ताह के चार दिन मार्च को असल से बुरा दिखाएँगे। खुलकर बाहर करना मान गढ़ने या कॉपी करने से ज़्यादा ईमानदार है।",
+     "hinglish": "Ek dusty week ke chaar din March ko asal se bura dikhayenge. Openly bahar karna value banane ya copy karne se zyaada honest hai."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "match",
+    "prompt": {
+     "en": "Match each line of code to its job.",
+     "hi": "कोड की हर पंक्ति को उसके काम से मिलाओ।",
+     "hinglish": "Code ki har line ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "parse_dates=['date']",
+      "df['date'].dt.to_period('M')",
+      "groupby('month')['pm25'].mean()",
+      "np.polyfit(x, y, 1)"
+     ],
+     "right": [
+      {
+       "en": "Fit a straight trend line",
+       "hi": "सीधी ट्रेंड लाइन फ़िट करना",
+       "hinglish": "Seedhi trend line fit karna"
+      },
+      {
+       "en": "Read the date column as real dates",
+       "hi": "date स्तंभ को असली तारीख़ के रूप में पढ़ना",
+       "hinglish": "Date column ko asli dates ki tarah padhna"
+      },
+      {
+       "en": "One average per month",
+       "hi": "हर महीने का एक औसत",
+       "hinglish": "Har month ka ek average"
+      },
+      {
+       "en": "Make a month label from each date",
+       "hi": "हर तारीख़ से महीने का लेबल बनाना",
+       "hinglish": "Har date se month label banana"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "Dates → months → monthly averages → trend.",
+     "hi": "तारीख़ें → महीने → मासिक औसत → ट्रेंड।",
+     "hinglish": "Dates → months → monthly averages → trend."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "short",
+    "prompt": {
+     "en": "PM2.5 means particles of this many micrometres across or smaller. Write the number.",
+     "hi": "PM2.5 यानी इतने माइक्रोमीटर या छोटे कण। संख्या लिखो।",
+     "hinglish": "PM2.5 matlab itne micrometre ya chhote particles. Number likho."
+    },
+    "answer": {
+     "accept": [
+      "2.5",
+      "2.5 µm",
+      "2.5 micrometres",
+      "2.5 micrometers"
+     ]
+    },
+    "explain": {
+     "en": "2.5 micrometres — far thinner than a human hair, small enough to reach deep into the lungs.",
+     "hi": "2.5 माइक्रोमीटर — इंसानी बाल से बहुत पतला, इतना छोटा कि फेफड़ों में गहरे तक पहुँच जाए।",
+     "hinglish": "2.5 micrometre — insaani baal se bahut patla, itna chhota ki lungs mein gehre tak pahunch jaaye."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "topics": [
+  "ds.analysis-python",
+  "ds.charts",
+  "ds.correlation"
+ ],
+ "sources": [
+  {
+   "title": "Central Pollution Control Board — National Air Quality Index",
+   "url": "https://cpcb.nic.in/national-air-quality-index/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "WHO — Ambient (outdoor) air quality and health",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health",
+   "licence": "fact reference"
+  },
+  {
+   "title": "pandas documentation — Group by: split-apply-combine",
+   "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+   "licence": "fact reference"
+  }
+ ]
+}

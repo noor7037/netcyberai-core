@@ -1,0 +1,929 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.ai-ml-intuition.09",
+ "level": 2,
+ "classes": [
+  7,
+  8
+ ],
+ "unit": "ai-ml-intuition",
+ "title": {
+  "en": "Where does an AI model live?",
+  "hi": "AI मॉडल कहाँ रहता है?",
+  "hinglish": "AI model kahan rehta hai?"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L2.ai-ml-intuition.08"
+ ],
+ "topics": [
+  "ai.models-weights",
+  "ai.inference",
+  "ai.on-device"
+ ],
+ "outcomes": [
+  {
+   "en": "Explain that a trained model is a file of numbers called weights",
+   "hi": "समझा सकते हो कि ट्रेन किया मॉडल वेट्स नाम की संख्याओं की फ़ाइल है",
+   "hinglish": "Samjha sakte ho ki trained model weights naam ke numbers ki file hai"
+  },
+  {
+   "en": "Trace an AI request from an app to a data-centre server (inference) and back",
+   "hi": "AI अनुरोध का सफ़र ऐप से डेटा सेंटर के सर्वर (इन्फ़रेंस) तक और वापस बता सकते हो",
+   "hinglish": "AI request ka safar app se data centre ke server (inference) tak aur wapas trace kar sakte ho"
+  },
+  {
+   "en": "Say when a small model can run on the phone itself, and what that means for privacy",
+   "hi": "बता सकते हो कि छोटा मॉडल कब फ़ोन पर ही चल सकता है, और निजता के लिए इसका क्या मतलब है",
+   "hinglish": "Bata sakte ho ki chhota model kab phone par hi chal sakta hai, aur privacy ke liye iska kya matlab hai"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Model",
+   "en": "The result of training: a program plus a file of numbers that turns inputs into answers",
+   "hi": "ट्रेनिंग का नतीजा: एक प्रोग्राम और संख्याओं की फ़ाइल जो इनपुट को जवाब में बदलती है",
+   "hinglish": "Training ka result: ek program aur numbers ki file jo input ko jawab mein badalti hai",
+   "does": {
+    "en": "makes predictions or answers from new input",
+    "hi": "नए इनपुट से अनुमान या जवाब बनाता है",
+    "hinglish": "naye input se predictions ya jawab banata hai"
+   },
+   "where": {
+    "en": "chat apps, face unlock, spam filters",
+    "hi": "चैट ऐप, फ़ेस अनलॉक, स्पैम फ़िल्टर",
+    "hinglish": "chat apps, face unlock, spam filters"
+   }
+  },
+  {
+   "term": "Weights",
+   "en": "The numbers inside a model that training sets and inference uses",
+   "hi": "मॉडल के अंदर की संख्याएँ जिन्हें ट्रेनिंग तय करती है और इन्फ़रेंस इस्तेमाल करता है",
+   "hinglish": "Model ke andar ke numbers jinhe training set karti hai aur inference use karta hai",
+   "does": {
+    "en": "decide how strongly each input affects the answer",
+    "hi": "तय करते हैं कि हर इनपुट जवाब पर कितना असर डाले",
+    "hinglish": "decide karte hain ki har input jawab par kitna asar daale"
+   },
+   "where": {
+    "en": "in the model file, on servers or on the phone",
+    "hi": "मॉडल फ़ाइल में, सर्वर या फ़ोन पर",
+    "hinglish": "model file mein, server ya phone par"
+   }
+  },
+  {
+   "term": "Training",
+   "en": "Adjusting a model's weights again and again using examples",
+   "hi": "उदाहरणों से मॉडल के वेट्स को बार-बार ठीक करना",
+   "hinglish": "Examples se model ke weights ko baar-baar adjust karna",
+   "does": {
+    "en": "creates the model, once, on many GPUs",
+    "hi": "एक बार, कई GPU पर, मॉडल बनाती है",
+    "hinglish": "ek baar, kai GPUs par, model banati hai"
+   },
+   "where": {
+    "en": "in data centres",
+    "hi": "डेटा सेंटरों में",
+    "hinglish": "data centres mein"
+   }
+  },
+  {
+   "term": "Inference",
+   "en": "Running a trained model on new input to get an answer",
+   "hi": "नए इनपुट पर ट्रेन किया मॉडल चलाकर जवाब पाना",
+   "hinglish": "Naye input par trained model chalakar jawab paana",
+   "does": {
+    "en": "happens every time you ask or unlock",
+    "hi": "हर बार पूछने या अनलॉक करने पर होता है",
+    "hinglish": "har baar poochhne ya unlock karne par hota hai"
+   },
+   "where": {
+    "en": "on servers, or on the phone's chip",
+    "hi": "सर्वरों पर, या फ़ोन की चिप पर",
+    "hinglish": "servers par, ya phone ki chip par"
+   }
+  },
+  {
+   "term": "On-device AI",
+   "en": "A small model that lives and runs on the phone itself",
+   "hi": "छोटा मॉडल जो फ़ोन में ही रहता और चलता है",
+   "hinglish": "Chhota model jo phone mein hi rehta aur chalta hai",
+   "does": {
+    "en": "works offline and keeps data on the device",
+    "hi": "बिना इंटरनेट चलता है और डेटा डिवाइस पर रखता है",
+    "hinglish": "bina internet chalta hai aur data device par rakhta hai"
+   },
+   "where": {
+    "en": "face unlock, offline language packs",
+    "hi": "फ़ेस अनलॉक, ऑफ़लाइन भाषा पैक",
+    "hinglish": "face unlock, offline language packs"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Training turns many examples into a model: a file full of numbers called weights. That file is what “the AI” really is.",
+    "hi": "ट्रेनिंग बहुत सारे उदाहरणों को एक मॉडल में बदलती है: वेट्स नाम की संख्याओं से भरी फ़ाइल। असल में “AI” यही फ़ाइल है।",
+    "hinglish": "Training bahut saare examples ko ek model mein badalti hai: weights naam ke numbers se bhari file. Asal mein “AI” yahi file hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Let us follow how a model is made and where it is kept.",
+    "hi": "चलो देखें कि मॉडल कैसे बनता है और कहाँ रखा जाता है।",
+    "hinglish": "Chalo dekhein ki model kaise banta hai aur kahan rakha jaata hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "examples",
+      "label": {
+       "en": "Training examples",
+       "hi": "ट्रेनिंग के उदाहरण",
+       "hinglish": "Training examples"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "labelled photos, sentences, sounds",
+       "hi": "लेबल वाली फ़ोटो, वाक्य, आवाज़ें",
+       "hinglish": "labelled photos, sentences, sounds"
+      }
+     },
+     {
+      "id": "training",
+      "label": {
+       "en": "Training",
+       "hi": "ट्रेनिंग",
+       "hinglish": "Training"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "guess, check, nudge the numbers, repeat",
+       "hi": "अनुमान, जाँच, संख्याएँ थोड़ी बदलो, दोहराओ",
+       "hinglish": "guess, check, numbers thoda badlo, repeat"
+      }
+     },
+     {
+      "id": "weights",
+      "label": {
+       "en": "Model file (weights)",
+       "hi": "मॉडल फ़ाइल (वेट्स)",
+       "hinglish": "Model file (weights)"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "millions or billions of numbers",
+       "hi": "लाखों या अरबों संख्याएँ",
+       "hinglish": "laakhon ya arabon numbers"
+      }
+     },
+     {
+      "id": "store",
+      "label": {
+       "en": "Stored on servers",
+       "hi": "सर्वरों पर रखी",
+       "hinglish": "Servers par rakhi"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "or, for a small model, on the phone",
+       "hi": "या, छोटे मॉडल के लिए, फ़ोन पर",
+       "hinglish": "ya, chhote model ke liye, phone par"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "examples",
+      "training"
+     ],
+     [
+      "weights",
+      "store"
+     ]
+    ],
+    "links": [
+     {
+      "from": "examples",
+      "to": "training"
+     },
+     {
+      "from": "training",
+      "to": "weights",
+      "label": {
+       "en": "makes",
+       "hi": "बनाती है",
+       "hinglish": "banati hai"
+      }
+     },
+     {
+      "from": "weights",
+      "to": "store",
+      "label": {
+       "en": "saved",
+       "hi": "सेव",
+       "hinglish": "save"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "It starts with examples: for face unlock, many photos of faces; for a chat AI, a huge amount of text.",
+      "hi": "शुरुआत उदाहरणों से होती है: फ़ेस अनलॉक के लिए चेहरों की बहुत सी फ़ोटो; चैट AI के लिए बहुत सारा टेक्स्ट।",
+      "hinglish": "Shuruaat examples se hoti hai: face unlock ke liye chehron ki bahut si photos; chat AI ke liye bahut saara text."
+     },
+     "focus": "examples"
+    },
+    {
+     "narration": {
+      "en": "Training makes a guess, checks how wrong it was, and nudges the numbers a tiny bit. This repeats millions of times on powerful GPUs.",
+      "hi": "ट्रेनिंग अनुमान लगाती है, जाँचती है कितना ग़लत था, और संख्याओं को ज़रा-सा बदलती है। यह ताक़तवर GPU पर लाखों बार दोहराया जाता है।",
+      "hinglish": "Training guess lagati hai, check karti hai kitna galat tha, aur numbers ko zara sa badalti hai. Yeh powerful GPUs par laakhon baar repeat hota hai."
+     },
+     "focus": "training"
+    },
+    {
+     "narration": {
+      "en": "What is left is the model: a file of numbers called weights. A small model may be a few megabytes; a large chat model can be many gigabytes.",
+      "hi": "जो बचता है वह मॉडल है: वेट्स नाम की संख्याओं की फ़ाइल। छोटा मॉडल कुछ मेगाबाइट का हो सकता है; बड़ा चैट मॉडल कई गीगाबाइट का।",
+      "hinglish": "Jo bachta hai woh model hai: weights naam ke numbers ki file. Chhota model kuch megabytes ka ho sakta hai; bada chat model kai gigabytes ka."
+     },
+     "focus": "weights",
+     "values": {
+      "weights": "0.12, −0.80, 1.47 …"
+     }
+    },
+    {
+     "narration": {
+      "en": "The file is stored on servers in a data centre, ready to be used. A small one can be copied onto your phone instead.",
+      "hi": "फ़ाइल डेटा सेंटर के सर्वरों पर रखी जाती है, इस्तेमाल के लिए तैयार। छोटी फ़ाइल तुम्हारे फ़ोन में भी कॉपी की जा सकती है।",
+      "hinglish": "File data centre ke servers par rakhi jaati hai, use ke liye taiyaar. Chhoti file tumhare phone mein bhi copy ki ja sakti hai."
+     },
+     "focus": "store"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Using a model is called inference: your app sends your input over the network, a server runs the model on it, and the answer comes back.",
+    "hi": "मॉडल को इस्तेमाल करना इन्फ़रेंस कहलाता है: तुम्हारा ऐप तुम्हारा इनपुट नेटवर्क से भेजता है, सर्वर उस पर मॉडल चलाता है, और जवाब वापस आता है।",
+    "hinglish": "Model ko use karna inference kehlata hai: tumhara app tumhara input network se bhejta hai, server us par model chalata hai, aur jawab wapas aata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Follow your Hindi question from the chat app to the server and back.",
+    "hi": "अपने हिंदी सवाल को चैट ऐप से सर्वर तक और वापस जाते देखो।",
+    "hinglish": "Apne Hindi question ko chat app se server tak aur wapas jaate dekho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "Chat app on your phone",
+       "hi": "फ़ोन पर चैट ऐप",
+       "hinglish": "Phone par chat app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "takes your question",
+       "hi": "तुम्हारा सवाल लेता है",
+       "hinglish": "tumhara question leta hai"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "Internet",
+       "hi": "इंटरनेट",
+       "hinglish": "Internet"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "Wi-Fi or 4G, towers, cables",
+       "hi": "Wi-Fi या 4G, टावर, केबल",
+       "hinglish": "Wi-Fi ya 4G, towers, cables"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "Data-centre server",
+       "hi": "डेटा सेंटर का सर्वर",
+       "hinglish": "Data centre ka server"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "has the model's weights loaded in GPU memory",
+       "hi": "मॉडल के वेट्स GPU मेमोरी में लोड",
+       "hinglish": "model ke weights GPU memory mein load"
+      }
+     },
+     {
+      "id": "gpu",
+      "label": {
+       "en": "GPU runs the model",
+       "hi": "GPU मॉडल चलाता है",
+       "hinglish": "GPU model chalata hai"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "multiplies your input by the weights, billions of times",
+       "hi": "तुम्हारे इनपुट को वेट्स से गुणा करता है, अरबों बार",
+       "hinglish": "tumhare input ko weights se multiply karta hai, arabon baar"
+      }
+     },
+     {
+      "id": "answer",
+      "label": {
+       "en": "Answer on your screen",
+       "hi": "स्क्रीन पर जवाब",
+       "hinglish": "Screen par jawab"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "sent back the same way",
+       "hi": "उसी रास्ते वापस",
+       "hinglish": "usi raaste wapas"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app",
+      "net",
+      "server"
+     ],
+     [
+      "gpu",
+      "answer"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "net",
+      "label": {
+       "en": "question",
+       "hi": "सवाल",
+       "hinglish": "question"
+      }
+     },
+     {
+      "from": "net",
+      "to": "server"
+     },
+     {
+      "from": "server",
+      "to": "gpu"
+     },
+     {
+      "from": "gpu",
+      "to": "answer",
+      "label": {
+       "en": "answer",
+       "hi": "जवाब",
+       "hinglish": "jawab"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The app does not hold the big model. It turns your question into data and sends it.",
+      "hi": "ऐप में बड़ा मॉडल नहीं होता। वह तुम्हारे सवाल को डेटा में बदलकर भेजता है।",
+      "hinglish": "App mein bada model nahi hota. Woh tumhare question ko data mein badalkar bhejta hai."
+     },
+     "focus": "app",
+     "values": {
+      "app": "“बारिश क्यों होती है?”"
+     }
+    },
+    {
+     "narration": {
+      "en": "The data travels as packets over Wi-Fi or mobile data to the data centre.",
+      "hi": "डेटा पैकेट बनकर Wi-Fi या मोबाइल डेटा से डेटा सेंटर तक जाता है।",
+      "hinglish": "Data packets bankar Wi-Fi ya mobile data se data centre tak jaata hai."
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "On the server, the model's weights are already loaded into fast GPU memory, ready for many users' questions.",
+      "hi": "सर्वर पर मॉडल के वेट्स पहले से तेज़ GPU मेमोरी में लोड हैं, कई लोगों के सवालों के लिए तैयार।",
+      "hinglish": "Server par model ke weights pehle se tez GPU memory mein load hain, kai logon ke questions ke liye taiyaar."
+     },
+     "focus": "server"
+    },
+    {
+     "narration": {
+      "en": "The GPU does the inference: it turns your words into numbers and does billions of multiplications with the weights to produce the answer, word by word.",
+      "hi": "GPU इन्फ़रेंस करता है: तुम्हारे शब्दों को संख्याओं में बदलता है और वेट्स के साथ अरबों गुणा करके जवाब बनाता है, शब्द-दर-शब्द।",
+      "hinglish": "GPU inference karta hai: tumhare words ko numbers mein badalta hai aur weights ke saath arabon multiplications karke jawab banata hai, word by word."
+     },
+     "focus": "gpu"
+    },
+    {
+     "narration": {
+      "en": "The answer travels back over the network and the app shows it. The model stays on the server.",
+      "hi": "जवाब नेटवर्क से वापस आता है और ऐप उसे दिखाता है। मॉडल सर्वर पर ही रहता है।",
+      "hinglish": "Jawab network se wapas aata hai aur app use dikhata hai. Model server par hi rehta hai."
+     },
+     "focus": "answer"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Big models live in server racks in data centres, because they need lots of GPU memory, power and cooling.",
+    "hi": "बड़े मॉडल डेटा सेंटर के सर्वर रैक में रहते हैं, क्योंकि उन्हें बहुत GPU मेमोरी, बिजली और ठंडक चाहिए।",
+    "hinglish": "Bade models data centre ke server racks mein rehte hain, kyunki unhe bahut GPU memory, power aur cooling chahiye."
+   },
+   "visual": "object:server-rack",
+   "narration": {
+    "en": "One rack can answer questions from a very large number of people at the same time.",
+    "hi": "एक रैक एक साथ बहुत सारे लोगों के सवालों का जवाब दे सकता है।",
+    "hinglish": "Ek rack ek saath bahut saare logon ke questions ka jawab de sakta hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "These servers hold the model's weights in memory and run inference on their GPUs.",
+      "hi": "ये सर्वर मॉडल के वेट्स मेमोरी में रखते हैं और अपने GPU पर इन्फ़रेंस चलाते हैं।",
+      "hinglish": "Ye servers model ke weights memory mein rakhte hain aur apne GPUs par inference chalate hain."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "The network switch brings in questions and sends out answers.",
+      "hi": "नेटवर्क स्विच सवाल अंदर लाता है और जवाब बाहर भेजता है।",
+      "hinglish": "Network switch questions andar laata hai aur jawab bahar bhejta hai."
+     },
+     "focus": "network-switch"
+    },
+    {
+     "narration": {
+      "en": "GPUs doing billions of sums get hot, so cool air must flow through the vents all the time.",
+      "hi": "अरबों गणनाएँ करते GPU गर्म होते हैं, इसलिए वेंट से हर समय ठंडी हवा बहनी चाहिए।",
+      "hinglish": "Arabon calculations karte GPUs garam hote hain, isliye vents se har waqt thandi hawa behni chahiye."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "Backup power keeps the model answering even if the mains power cuts for a while.",
+      "hi": "बैकअप बिजली मुख्य बिजली कुछ देर कटने पर भी मॉडल को जवाब देते रखती है।",
+      "hinglish": "Backup power main power kuch der katne par bhi model ko jawab dete rakhti hai."
+     },
+     "focus": "ups"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Small models can live on the phone itself. They work offline and keep your data on the device, but they can do less.",
+    "hi": "छोटे मॉडल फ़ोन में ही रह सकते हैं। वे बिना इंटरनेट चलते हैं और तुम्हारा डेटा डिवाइस पर रखते हैं, पर कम काम कर पाते हैं।",
+    "hinglish": "Chhote models phone mein hi reh sakte hain. Woh bina internet chalte hain aur tumhara data device par rakhte hain, par kam kaam kar paate hain."
+   },
+   "visual": "compare:📱 On the phone: small model, works offline, data stays on the device (face unlock, a speaker's wake word)|☁️ In the data centre: huge model, needs internet, much more capable (AI chat, long translations)",
+   "narration": {
+    "en": "Phone makers add special chips that run small models quickly without draining the battery. The choice is a trade-off between power, speed, privacy and the need for internet.",
+    "hi": "फ़ोन बनाने वाले ख़ास चिप लगाते हैं जो छोटे मॉडल तेज़ी से और बैटरी बचाकर चलाती हैं। चुनाव ताक़त, रफ़्तार, निजता और इंटरनेट की ज़रूरत के बीच संतुलन है।",
+    "hinglish": "Phone banane wale khaas chips lagate hain jo chhote models tezi se aur battery bachakar chalati hain. Choice power, speed, privacy aur internet ki zaroorat ke beech balance hai."
+   }
+  }
+ ],
+ "play": {
+  "lab": "ai-lab",
+  "config": {
+   "tab": "learn"
+  },
+  "goal": {
+   "en": "Train the AI to tell ripe from raw mangoes, then test it. Training changes its numbers; every test you run is inference.",
+   "hi": "AI को पका और कच्चा आम पहचानना सिखाओ, फिर उसे जाँचो। ट्रेनिंग उसकी संख्याएँ बदलती है; हर जाँच इन्फ़रेंस है।",
+   "hinglish": "AI ko pakka aur kachcha aam pehchaanna sikhao, phir use test karo. Training uske numbers badalti hai; har test inference hai."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "What a weight is",
+    "hi": "वेट क्या है",
+    "hinglish": "Weight kya hai"
+   },
+   "body": {
+    "en": "A model takes numbers in (pixels of your face, or your words turned into numbers) and multiplies and adds them using its weights to get numbers out (“this is the owner” or the next word). Each weight decides how strongly one input pushes the answer. Training is only the search for weights that give good answers on the examples. After training the weights are fixed and saved; using them is inference. The model does not look up a stored answer; it calculates one each time.",
+    "hi": "मॉडल संख्याएँ लेता है (तुम्हारे चेहरे के पिक्सेल, या संख्याओं में बदले तुम्हारे शब्द) और अपने वेट्स से उन्हें गुणा और जोड़कर संख्याएँ निकालता है (“यह मालिक है” या अगला शब्द)। हर वेट तय करता है कि एक इनपुट जवाब को कितना धकेले। ट्रेनिंग बस ऐसे वेट्स की खोज है जो उदाहरणों पर अच्छे जवाब दें। ट्रेनिंग के बाद वेट्स तय होकर सेव हो जाते हैं; उनका इस्तेमाल इन्फ़रेंस है। मॉडल रखा हुआ जवाब नहीं ढूँढता; हर बार हिसाब लगाकर जवाब बनाता है।",
+    "hinglish": "Model numbers leta hai (tumhare chehre ke pixels, ya numbers mein badle tumhare words) aur apne weights se unhe multiply aur add karke numbers nikaalta hai (“yeh owner hai” ya agla word). Har weight decide karta hai ki ek input jawab ko kitna dhakele. Training bas aise weights ki khoj hai jo examples par achhe jawab dein. Training ke baad weights fixed hokar save ho jaate hain; unka use inference hai. Model rakha hua jawab nahi dhoondhta; har baar hisaab lagakar jawab banata hai."
+   },
+   "analogy": {
+    "en": "Think of a chai recipe card: how much tea, milk, sugar and ginger. Making chai many times and adjusting the amounts until it tastes right is training; the final amounts are the weights; making a cup from the card is inference.",
+    "hi": "चाय की रेसिपी कार्ड सोचो: कितनी चायपत्ती, दूध, चीनी और अदरक। बार-बार चाय बनाकर मात्राएँ ठीक करना जब तक स्वाद सही न हो, ट्रेनिंग है; आख़िरी मात्राएँ वेट्स हैं; कार्ड से एक कप बनाना इन्फ़रेंस है।",
+    "hinglish": "Chai ki recipe card socho: kitni chaipatti, doodh, cheeni aur adrak. Baar-baar chai banakar amounts theek karna jab tak taste sahi na ho, training hai; final amounts weights hain; card se ek cup banana inference hai."
+   },
+   "limit": {
+    "en": "A recipe has a few amounts you can read and understand. A model has millions or billions of numbers, and no single one means “sugar”; nobody can read the file like a recipe.",
+    "hi": "रेसिपी में कुछ ही मात्राएँ होती हैं जिन्हें पढ़कर समझ सकते हो। मॉडल में लाखों या अरबों संख्याएँ होती हैं, और कोई एक संख्या “चीनी” नहीं है; कोई भी उस फ़ाइल को रेसिपी की तरह नहीं पढ़ सकता।",
+    "hinglish": "Recipe mein kuch hi amounts hote hain jinhe padhkar samajh sakte ho. Model mein laakhon ya arabon numbers hote hain, aur koi ek number “cheeni” nahi hai; koi bhi us file ko recipe ki tarah nahi padh sakta."
+   },
+   "realExample": {
+    "en": "When an app says “downloading language pack” for offline translation or voice typing, it is copying a small model file onto your phone.",
+    "hi": "जब कोई ऐप बिना इंटरनेट अनुवाद या वॉइस टाइपिंग के लिए “language pack डाउनलोड हो रहा है” कहता है, तो वह एक छोटी मॉडल फ़ाइल तुम्हारे फ़ोन में कॉपी कर रहा है।",
+    "hinglish": "Jab koi app offline translation ya voice typing ke liye “language pack download ho raha hai” kehta hai, to woh ek chhoti model file tumhare phone mein copy kar raha hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Phone or data centre: the trade-off",
+    "hi": "फ़ोन या डेटा सेंटर: संतुलन",
+    "hinglish": "Phone ya data centre: trade-off"
+   },
+   "body": {
+    "en": "A huge model needs more memory than a phone has and many GPUs working together, so it runs in a data centre and is shared by many users. The cost is that your input leaves your phone and travels to a company's server. A small model on the phone is less capable, but it works without internet, answers instantly and keeps your data on the device. So never type private details such as passwords, OTPs or Aadhaar numbers into an online AI chat.",
+    "hi": "बहुत बड़े मॉडल को फ़ोन से ज़्यादा मेमोरी और साथ काम करते कई GPU चाहिए, इसलिए वह डेटा सेंटर में चलता है और कई लोग उसे बाँटते हैं। क़ीमत यह है कि तुम्हारा इनपुट फ़ोन से निकलकर किसी कंपनी के सर्वर तक जाता है। फ़ोन पर छोटा मॉडल कम सक्षम है, पर बिना इंटरनेट चलता है, तुरंत जवाब देता है और तुम्हारा डेटा डिवाइस पर रखता है। इसलिए ऑनलाइन AI चैट में पासवर्ड, OTP या आधार नंबर जैसी निजी बातें कभी मत लिखो।",
+    "hinglish": "Bahut bade model ko phone se zyaada memory aur saath kaam karte kai GPUs chahiye, isliye woh data centre mein chalta hai aur kai log use share karte hain. Keemat yeh hai ki tumhara input phone se nikalkar kisi company ke server tak jaata hai. Phone par chhota model kam capable hai, par bina internet chalta hai, turant jawab deta hai aur tumhara data device par rakhta hai. Isliye online AI chat mein password, OTP ya Aadhaar number jaisi private baatein kabhi mat likho."
+   },
+   "analogy": {
+    "en": "A home kitchen makes chai for the family on the spot; a big wedding kitchen with huge stoves cooks for thousands, but you have to send your order there.",
+    "hi": "घर की रसोई परिवार के लिए तुरंत चाय बनाती है; बड़े चूल्हों वाली शादी की रसोई हज़ारों के लिए खाना बनाती है, पर तुम्हें अपना ऑर्डर वहाँ भेजना पड़ता है।",
+    "hinglish": "Ghar ki kitchen family ke liye turant chai banati hai; bade chulhon wali shaadi ki kitchen hazaaron ke liye khaana banati hai, par tumhe apna order wahan bhejna padta hai."
+   },
+   "limit": {
+    "en": "A kitchen's food is eaten and gone. A model is never used up: the same weights answer every user, again and again.",
+    "hi": "रसोई का खाना खाकर ख़त्म हो जाता है। मॉडल कभी ख़त्म नहीं होता: वही वेट्स हर उपयोगकर्ता को बार-बार जवाब देते हैं।",
+    "hinglish": "Kitchen ka khaana khaakar khatam ho jaata hai. Model kabhi khatam nahi hota: wahi weights har user ko baar-baar jawab dete hain."
+   },
+   "realExample": {
+    "en": "Bhashini, the Government of India's language platform, offers translation between Indian languages as an online service: the text goes to its servers and the translation comes back.",
+    "hi": "भाषिणी, भारत सरकार का भाषा प्लेटफ़ॉर्म, भारतीय भाषाओं के बीच अनुवाद ऑनलाइन सेवा की तरह देता है: टेक्स्ट उसके सर्वरों तक जाता है और अनुवाद वापस आता है।",
+    "hinglish": "Bhashini, Government of India ka language platform, Indian languages ke beech translation online service ki tarah deta hai: text uske servers tak jaata hai aur translation wapas aata hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Put a family phone in airplane mode with permission. Try face unlock or fingerprint, then try an AI chat app. Note which works and explain why.",
+   "hi": "इजाज़त लेकर घर के फ़ोन को एयरप्लेन मोड में डालो। फ़ेस अनलॉक या फ़िंगरप्रिंट आज़माओ, फिर कोई AI चैट ऐप। लिखो कि कौन चला और क्यों।",
+   "hinglish": "Permission lekar ghar ke phone ko airplane mode mein daalo. Face unlock ya fingerprint try karo, phir koi AI chat app. Likho ki kaun chala aur kyun."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {
+     "en": "Which of these is inference?",
+     "hi": "इनमें से इन्फ़रेंस कौन-सा है?",
+     "hinglish": "Inme se inference kaunsa hai?"
+    },
+    "options": [
+     {
+      "en": "Showing a model millions of labelled photos to set its weights",
+      "hi": "वेट्स तय करने के लिए मॉडल को लाखों लेबल वाली फ़ोटो दिखाना",
+      "hinglish": "Weights set karne ke liye model ko laakhon labelled photos dikhana"
+     },
+     {
+      "en": "Your phone checking your face against its model to unlock",
+      "hi": "अनलॉक के लिए फ़ोन का अपने मॉडल से तुम्हारा चेहरा जाँचना",
+      "hinglish": "Unlock ke liye phone ka apne model se tumhara chehra check karna"
+     },
+     {
+      "en": "Collecting examples for a new model",
+      "hi": "नए मॉडल के लिए उदाहरण इकट्ठा करना",
+      "hinglish": "Naye model ke liye examples collect karna"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Inference is using an already-trained model on new input. The other two are part of making the model.",
+     "hi": "इन्फ़रेंस पहले से ट्रेन किए मॉडल को नए इनपुट पर इस्तेमाल करना है। बाक़ी दो मॉडल बनाने का हिस्सा हैं।",
+     "hinglish": "Inference pehle se trained model ko naye input par use karna hai. Baaki do model banane ka hissa hain."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {
+     "en": "Put the steps of asking an online AI chat app in order.",
+     "hi": "ऑनलाइन AI चैट ऐप से पूछने के चरण क्रम में लगाओ।",
+     "hinglish": "Online AI chat app se poochhne ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "The server's GPU runs the model on your question",
+      "hi": "सर्वर का GPU तुम्हारे सवाल पर मॉडल चलाता है",
+      "hinglish": "Server ka GPU tumhare question par model chalata hai"
+     },
+     {
+      "en": "You type the question in the app",
+      "hi": "तुम ऐप में सवाल लिखते हो",
+      "hinglish": "Tum app mein question type karte ho"
+     },
+     {
+      "en": "The answer travels back and appears",
+      "hi": "जवाब वापस आकर दिखता है",
+      "hinglish": "Jawab wapas aakar dikhta hai"
+     },
+     {
+      "en": "The question travels over the internet to a data centre",
+      "hi": "सवाल इंटरनेट से डेटा सेंटर तक जाता है",
+      "hinglish": "Question internet se data centre tak jaata hai"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "explain": {
+     "en": "Type → send over the network → inference on the server → answer comes back.",
+     "hi": "लिखो → नेटवर्क से भेजो → सर्वर पर इन्फ़रेंस → जवाब वापस।",
+     "hinglish": "Type → network se bhejo → server par inference → jawab wapas."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {
+     "en": "Which can still work in airplane mode? (choose all)",
+     "hi": "कौन-से एयरप्लेन मोड में भी चल सकते हैं? (सभी चुनो)",
+     "hinglish": "Kaunse airplane mode mein bhi chal sakte hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Face unlock",
+      "hi": "फ़ेस अनलॉक",
+      "hinglish": "Face unlock"
+     },
+     {
+      "en": "An online AI chat app",
+      "hi": "ऑनलाइन AI चैट ऐप",
+      "hinglish": "Online AI chat app"
+     },
+     {
+      "en": "Offline translation with a downloaded language pack",
+      "hi": "डाउनलोड किए भाषा पैक से ऑफ़लाइन अनुवाद",
+      "hinglish": "Downloaded language pack se offline translation"
+     },
+     {
+      "en": "Live traffic colours on a map",
+      "hi": "मैप पर लाइव ट्रैफ़िक के रंग",
+      "hinglish": "Map par live traffic colours"
+     }
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": {
+     "en": "Face unlock and a downloaded language pack use small models stored on the phone. The chat app and live traffic need data from servers.",
+     "hi": "फ़ेस अनलॉक और डाउनलोड किया भाषा पैक फ़ोन में रखे छोटे मॉडल इस्तेमाल करते हैं। चैट ऐप और लाइव ट्रैफ़िक को सर्वरों से डेटा चाहिए।",
+     "hinglish": "Face unlock aur downloaded language pack phone mein rakhe chhote models use karte hain. Chat app aur live traffic ko servers se data chahiye."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "A school in a village has very slow internet. Which AI feature will work best there?",
+     "hi": "गाँव के एक स्कूल में इंटरनेट बहुत धीमा है। वहाँ कौन-सा AI फ़ीचर सबसे अच्छा चलेगा?",
+     "hinglish": "Gaon ke ek school mein internet bahut slow hai. Wahan kaunsa AI feature sabse achha chalega?"
+    },
+    "options": [
+     {
+      "en": "A huge chat model on a far-away server",
+      "hi": "दूर के सर्वर पर बहुत बड़ा चैट मॉडल",
+      "hinglish": "Door ke server par bahut bada chat model"
+     },
+     {
+      "en": "A small model downloaded onto the tablets beforehand",
+      "hi": "पहले से टैबलेट में डाउनलोड किया छोटा मॉडल",
+      "hinglish": "Pehle se tablets mein download kiya chhota model"
+     },
+     {
+      "en": "Any AI, because AI does not need a network",
+      "hi": "कोई भी AI, क्योंकि AI को नेटवर्क नहीं चाहिए",
+      "hinglish": "Koi bhi AI, kyunki AI ko network nahi chahiye"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "An on-device model runs without the network, so slow internet does not matter. A server model needs every question to travel there and back.",
+     "hi": "डिवाइस पर मॉडल बिना नेटवर्क चलता है, इसलिए धीमा इंटरनेट मायने नहीं रखता। सर्वर वाले मॉडल के लिए हर सवाल को वहाँ जाना और लौटना पड़ता है।",
+     "hinglish": "Device par model bina network chalta hai, isliye slow internet matter nahi karta. Server wale model ke liye har question ko wahan jaana aur lautna padta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "What are the numbers inside a trained model called?",
+     "hi": "ट्रेन किए मॉडल के अंदर की संख्याएँ क्या कहलाती हैं?",
+     "hinglish": "Trained model ke andar ke numbers kya kehlaate hain?"
+    },
+    "answer": [
+     "weights",
+     "weight",
+     "वेट्स",
+     "वेट"
+    ],
+    "explain": {
+     "en": "Weights: training sets them and inference uses them.",
+     "hi": "वेट्स: ट्रेनिंग उन्हें तय करती है और इन्फ़रेंस उन्हें इस्तेमाल करता है।",
+     "hinglish": "Weights: training unhe set karti hai aur inference unhe use karta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "match",
+    "prompt": {
+     "en": "Match each feature with where its model usually runs.",
+     "hi": "हर फ़ीचर को उससे मिलाओ जहाँ उसका मॉडल आमतौर पर चलता है।",
+     "hinglish": "Har feature ko usse milao jahan uska model aam taur par chalta hai."
+    },
+    "options": {
+     "left": [
+      {
+       "en": "Face unlock",
+       "hi": "फ़ेस अनलॉक",
+       "hinglish": "Face unlock"
+      },
+      {
+       "en": "AI chat answering a long question",
+       "hi": "लंबे सवाल का जवाब देता AI चैट",
+       "hinglish": "Lamba question answer karta AI chat"
+      },
+      {
+       "en": "A smart speaker's wake word",
+       "hi": "स्मार्ट स्पीकर का वेक वर्ड",
+       "hinglish": "Smart speaker ka wake word"
+      }
+     ],
+     "right": [
+      {
+       "en": "On the phone's own chip",
+       "hi": "फ़ोन की अपनी चिप पर",
+       "hinglish": "Phone ki apni chip par"
+      },
+      {
+       "en": "On GPUs in a data centre",
+       "hi": "डेटा सेंटर के GPU पर",
+       "hinglish": "Data centre ke GPUs par"
+      },
+      {
+       "en": "On the speaker's own chip",
+       "hi": "स्पीकर की अपनी चिप पर",
+       "hinglish": "Speaker ki apni chip par"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "explain": {
+     "en": "Face unlock and the wake word use small models on the device. A long chat answer needs a huge model in a data centre.",
+     "hi": "फ़ेस अनलॉक और वेक वर्ड डिवाइस पर छोटे मॉडल इस्तेमाल करते हैं। लंबे चैट जवाब को डेटा सेंटर का बहुत बड़ा मॉडल चाहिए।",
+     "hinglish": "Face unlock aur wake word device par chhote models use karte hain. Lambe chat jawab ko data centre ka bahut bada model chahiye."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q7",
+    "type": "lab-check",
+    "prompt": {
+     "en": "In the AI lab, train the mango model and get 6 out of 6 right after fixing the data.",
+     "hi": "AI लैब में आम वाला मॉडल ट्रेन करो और डेटा सुधारकर 6 में से 6 सही पाओ।",
+     "hinglish": "AI lab mein mango model train karo aur data theek karke 6 mein se 6 sahi pao."
+    },
+    "answer": {
+     "lab": "ai-lab",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "Adding examples is training; each test is inference with the numbers training found.",
+     "hi": "उदाहरण जोड़ना ट्रेनिंग है; हर जाँच ट्रेनिंग से मिली संख्याओं के साथ इन्फ़रेंस है।",
+     "hinglish": "Examples jodna training hai; har test training se mili numbers ke saath inference hai."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence and Computational Thinking curriculum (Classes 6–8)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Bhashini — National Language Translation Mission, Government of India",
+   "url": "https://bhashini.gov.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "IndiaAI — Government of India AI portal",
+   "url": "https://indiaai.gov.in/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, you type a question in Hindi into an AI chat app and an answer appears in a few seconds. Later, in airplane mode, your phone still unlocks when it sees your face.",
+   "hi": "{{name}}, तुम AI चैट ऐप में हिंदी में सवाल लिखते हो और कुछ सेकंड में जवाब आ जाता है। बाद में, एयरप्लेन मोड में भी, फ़ोन तुम्हारा चेहरा देखकर खुल जाता है।",
+   "hinglish": "{{name}}, tum AI chat app mein Hindi mein question type karte ho aur kuch seconds mein jawab aa jaata hai. Baad mein, airplane mode mein bhi, phone tumhara chehra dekhkar khul jaata hai."
+  },
+  "question": {
+   "en": "Both use AI. So where is the AI in each case: inside your phone, or somewhere far away?",
+   "hi": "दोनों AI इस्तेमाल करते हैं। तो हर बार AI कहाँ है: तुम्हारे फ़ोन के अंदर, या कहीं दूर?",
+   "hinglish": "Dono AI use karte hain. To har baar AI kahan hai: tumhare phone ke andar, ya kahin door?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Face unlock works even with no internet. Why?",
+   "hi": "फ़ेस अनलॉक बिना इंटरनेट के भी चलता है। क्यों?",
+   "hinglish": "Face unlock bina internet ke bhi chalta hai. Kyun?"
+  },
+  "options": [
+   {
+    "en": "The phone secretly uses a neighbour's Wi-Fi",
+    "hi": "फ़ोन चुपके से पड़ोसी का Wi-Fi इस्तेमाल करता है",
+    "hinglish": "Phone chupke se padosi ka Wi-Fi use karta hai"
+   },
+   {
+    "en": "A small model stored on the phone runs on the phone's own chip",
+    "hi": "फ़ोन में रखा छोटा मॉडल फ़ोन की अपनी चिप पर चलता है",
+    "hinglish": "Phone mein rakha chhota model phone ki apni chip par chalta hai"
+   },
+   {
+    "en": "Face unlock does not use any AI",
+    "hi": "फ़ेस अनलॉक में कोई AI नहीं है",
+    "hinglish": "Face unlock mein koi AI nahi hai"
+   },
+   {
+    "en": "The photo is checked by a website later",
+    "hi": "फ़ोटो बाद में किसी वेबसाइट पर जाँची जाती है",
+    "hinglish": "Photo baad mein kisi website par check hoti hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Face unlock uses a small model that lives in the phone's storage and runs on its chip, so it needs no network. The AI chat app uses a huge model that lives on servers in a data centre, so it needs the internet.",
+   "hi": "फ़ेस अनलॉक एक छोटा मॉडल इस्तेमाल करता है जो फ़ोन के स्टोरेज में रहता है और उसकी चिप पर चलता है, इसलिए नेटवर्क नहीं चाहिए। AI चैट ऐप बहुत बड़ा मॉडल इस्तेमाल करता है जो डेटा सेंटर के सर्वरों पर रहता है, इसलिए इंटरनेट चाहिए।",
+   "hinglish": "Face unlock ek chhota model use karta hai jo phone ke storage mein rehta hai aur uski chip par chalta hai, isliye network nahi chahiye. AI chat app bahut bada model use karta hai jo data centre ke servers par rehta hai, isliye internet chahiye."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a friend where the AI is when they use face unlock, and where it is when they use an AI chat app.",
+   "hi": "किसी दोस्त को समझाओ कि फ़ेस अनलॉक इस्तेमाल करते समय AI कहाँ है, और AI चैट ऐप इस्तेमाल करते समय कहाँ।",
+   "hinglish": "Kisi dost ko samjhao ki face unlock use karte waqt AI kahan hai, aur AI chat app use karte waqt kahan."
+  },
+  "checklist": [
+   {
+    "en": "A trained model is a file of numbers called weights.",
+    "hi": "ट्रेन किया मॉडल वेट्स नाम की संख्याओं की फ़ाइल है।",
+    "hinglish": "Trained model weights naam ke numbers ki file hai."
+   },
+   {
+    "en": "Big models live on data-centre servers; the app sends input over the network and gets the answer back.",
+    "hi": "बड़े मॉडल डेटा सेंटर के सर्वरों पर रहते हैं; ऐप नेटवर्क से इनपुट भेजता है और जवाब वापस पाता है।",
+    "hinglish": "Bade models data centre ke servers par rehte hain; app network se input bhejta hai aur jawab wapas paata hai."
+   },
+   {
+    "en": "Running the model on new input is inference.",
+    "hi": "नए इनपुट पर मॉडल चलाना इन्फ़रेंस है।",
+    "hinglish": "Naye input par model chalana inference hai."
+   },
+   {
+    "en": "Small models such as face unlock run on the phone, work offline and keep data on the device.",
+    "hi": "फ़ेस अनलॉक जैसे छोटे मॉडल फ़ोन पर चलते हैं, बिना इंटरनेट चलते हैं और डेटा डिवाइस पर रखते हैं।",
+    "hinglish": "Face unlock jaise chhote models phone par chalte hain, bina internet chalte hain aur data device par rakhte hain."
+   }
+  ]
+ }
+}

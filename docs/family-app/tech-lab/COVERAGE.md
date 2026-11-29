@@ -9,32 +9,36 @@ It cannot judge accuracy or teaching quality by itself: a lesson marked "meets" 
 - **minor**: every picture drawn, or at most three gaps.
 - **restructure**: more than three gaps and pictures still to draw.
 
-Lessons: **281** in 50 units. Meets: 127. Minor: 154. Restructure: 0.
-Pictures drawn: 688 of 975 See steps (the rest show an honest stand-in: a lab card, code, or the step's key idea).
-Lessons with a lesson-specific opening: 281; prediction: 281; teach-back: 281; narration tied to a part: 3; a lab: 281.
+Lessons: **304** in 50 units. Meets: 150. Minor: 154. Restructure: 0.
+Pictures drawn: 828 of 1115 See steps (the rest show an honest stand-in: a lab card, code, or the step's key idea).
+Lessons with a lesson-specific opening: 304; prediction: 304; teach-back: 304; narration tied to a part: 62; a lab: 304.
 File problems (unknown picture kinds, incomplete languages, broken diagram references): 0.
 
 | Level | Lessons | Meets | Minor | Restructure | Pictures drawn |
 | --- | --- | --- | --- | --- | --- |
-| Level 1 | 80 | 80 | 0 | 0 | 280 / 280 |
-| Level 2 | 81 | 12 | 69 | 0 | 128 / 244 |
-| Level 3 | 120 | 35 | 85 | 0 | 280 / 451 |
+| Level 1 | 87 | 87 | 0 | 0 | 331 / 331 |
+| Level 2 | 87 | 18 | 69 | 0 | 166 / 282 |
+| Level 3 | 130 | 45 | 85 | 0 | 331 / 502 |
 
 ## Every lesson
 
 | Lesson | Unit | Grade | Opening | Predict | Teach-back | Pictures drawn | Tied narration | Understand | Questions (kinds) | Gaps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | L1.using-devices.01 | Using Devices | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (2) | — |
-| L1.using-devices.02 | Using Devices | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
-| L1.using-devices.03 | Using Devices | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
+| L1.using-devices.02 | Using Devices | meets | yes | yes | yes | 5 / 5 | yes | 2 | 6 (4) | — |
+| L1.using-devices.03 | Using Devices | meets | yes | yes | yes | 5 / 5 | yes | 2 | 6 (4) | — |
 | L1.using-devices.04 | Using Devices | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
 | L1.using-devices.05 | Using Devices | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
-| L1.using-devices.06 | Using Devices | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
-| L1.computer-body.01 | Meet the Computer's Body | meets | yes | yes | yes | 4 / 4 | — | 2 | 4 (2) | — |
-| L1.computer-body.02 | Meet the Computer's Body | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
-| L1.computer-body.03 | Meet the Computer's Body | meets | yes | yes | yes | 4 / 4 | — | 3 | 5 (2) | — |
-| L1.computer-body.04 | Meet the Computer's Body | meets | yes | yes | yes | 4 / 4 | — | 3 | 6 (4) | — |
-| L1.computer-body.05 | Meet the Computer's Body | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
+| L1.using-devices.06 | Using Devices | meets | yes | yes | yes | 5 / 5 | yes | 2 | 5 (3) | — |
+| L1.using-devices.07 | Using Devices | meets | yes | yes | yes | 4 / 4 | yes | 2 | 6 (4) | — |
+| L1.using-devices.08 | Using Devices | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (5) | — |
+| L1.computer-body.01 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 4 (2) | — |
+| L1.computer-body.02 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 5 (3) | — |
+| L1.computer-body.03 | Meet the Computer's Body | meets | yes | yes | yes | 6 / 6 | yes | 3 | 5 (2) | — |
+| L1.computer-body.04 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
+| L1.computer-body.05 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 2 | 5 (3) | — |
+| L1.computer-body.06 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
+| L1.computer-body.07 | Meet the Computer's Body | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
 | L1.thinking-logic.01 | Think Like a Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (2) | — |
 | L1.thinking-logic.02 | Think Like a Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (3) | — |
 | L1.thinking-logic.03 | Think Like a Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (2) | — |
@@ -52,20 +56,21 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L1.binary-secret-codes.02 | Binary and Secret Codes | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
 | L1.binary-secret-codes.03 | Binary and Secret Codes | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (3) | — |
 | L1.electricity.01 | Electricity and Circuits | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.electricity.02 | Electricity and Circuits | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (4) | — |
-| L1.electricity.03 | Electricity and Circuits | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.electricity.02 | Electricity and Circuits | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (4) | — |
+| L1.electricity.03 | Electricity and Circuits | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.electricity.04 | Electricity and Circuits | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (4) | — |
 | L1.electricity.05 | Electricity and Circuits | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.electricity.06 | Electricity and Circuits | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (2) | — |
 | L1.internet.01 | How the Internet Connects Us | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.internet.02 | How the Internet Connects Us | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.internet.02 | How the Internet Connects Us | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.internet.03 | How the Internet Connects Us | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (4) | — |
 | L1.internet.04 | How the Internet Connects Us | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.servers.01 | Servers, DNS and the Cloud | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.internet.05 | How the Internet Connects Us | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
+| L1.servers.01 | Servers, DNS and the Cloud | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.servers.02 | Servers, DNS and the Cloud | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.servers.03 | Servers, DNS and the Cloud | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.servers.03 | Servers, DNS and the Cloud | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.servers.04 | Servers, DNS and the Cloud | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
-| L1.servers.05 | Servers, DNS and the Cloud | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
+| L1.servers.05 | Servers, DNS and the Cloud | meets | yes | yes | yes | 5 / 5 | yes | 2 | 6 (5) | — |
 | L1.servers.06 | Servers, DNS and the Cloud | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
 | L1.digital-safety.01 | Digital Safety Squad | meets | yes | yes | yes | 4 / 4 | — | 2 | 4 (2) | — |
 | L1.digital-safety.02 | Digital Safety Squad | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
@@ -83,14 +88,15 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L1.friendly-ai.01 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.friendly-ai.02 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (4) | — |
 | L1.friendly-ai.03 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.friendly-ai.04 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.friendly-ai.04 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.friendly-ai.05 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.friendly-ai.06 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (2) | — |
 | L1.friendly-ai.07 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.friendly-ai.08 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
+| L1.friendly-ai.09 | Friendly AI: Computers That Learn | meets | yes | yes | yes | 5 / 5 | yes | 2 | 6 (4) | — |
 | L1.robots.01 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L1.robots.02 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (4) | — |
-| L1.robots.03 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
+| L1.robots.02 | Robots: Sense, Think, Act | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (4) | — |
+| L1.robots.03 | Robots: Sense, Think, Act | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
 | L1.robots.04 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.robots.05 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
 | L1.robots.06 | Robots: Sense, Think, Act | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
@@ -99,29 +105,33 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L1.make-and-create.02 | Make and Create | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
 | L1.make-and-create.03 | Make and Create | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
 | L1.make-and-create.04 | Make and Create | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
+| L1.make-and-create.05 | Make and Create | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
 | L1.tech-jobs.01 | Tech Jobs and Future Skills | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
 | L1.tech-jobs.02 | Tech Jobs and Future Skills | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (6) | — |
 | L1.tech-jobs.03 | Tech Jobs and Future Skills | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
 | L1.tech-jobs.04 | Tech Jobs and Future Skills | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
 | L1.tech-jobs.05 | Tech Jobs and Future Skills | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
 | L2.inside-computer.01 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 6 (5) | — |
-| L2.inside-computer.02 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 1 | 5 (2) | one Understand card |
-| L2.inside-computer.03 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 1 | 5 (2) | one Understand card |
-| L2.inside-computer.04 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (2) | — |
-| L2.inside-computer.05 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (3) | — |
-| L2.inside-computer.06 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (2) | — |
-| L2.inside-computer.07 | Inside the Computer | meets | yes | yes | yes | 3 / 3 | — | 2 | 5 (2) | — |
+| L2.inside-computer.02 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 1 | 5 (2) | one Understand card |
+| L2.inside-computer.03 | Inside the Computer | meets | yes | yes | yes | 5 / 5 | yes | 1 | 5 (2) | one Understand card |
+| L2.inside-computer.04 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (2) | — |
+| L2.inside-computer.05 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (3) | — |
+| L2.inside-computer.06 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (2) | — |
+| L2.inside-computer.07 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 5 (2) | — |
+| L2.inside-computer.08 | Inside the Computer | meets | yes | yes | yes | 4 / 4 | yes | 2 | 6 (6) | — |
 | L2.binary.01 | Bits, Bytes & Data | meets | yes | yes | yes | 3 / 3 | — | 2 | 6 (3) | — |
 | L2.binary.02 | Bits, Bytes & Data | meets | yes | yes | yes | 3 / 3 | — | 2 | 6 (4) | — |
 | L2.binary.03 | Bits, Bytes & Data | meets | yes | yes | yes | 3 / 3 | — | 2 | 6 (2) | — |
 | L2.binary.04 | Bits, Bytes & Data | minor | yes | yes | yes | 1 / 3 | — | 2 | 6 (3) | 2 of 3 pictures not drawn |
+| L2.binary.05 | Bits, Bytes & Data | meets | yes | yes | yes | 4 / 4 | yes | 2 | 7 (6) | — |
 | L2.logic-gates.01 | Logic Gates | minor | yes | yes | yes | 0 / 3 | — | 1 | 6 (2) | 3 of 3 pictures not drawn; one Understand card |
 | L2.logic-gates.02 | Logic Gates | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (3) | 2 of 3 pictures not drawn; one Understand card |
 | L2.logic-gates.03 | Logic Gates | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (2) | 1 of 3 pictures not drawn; one Understand card |
 | L2.os-software.01 | Operating Systems, Software & Files | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (2) | 1 of 3 pictures not drawn; one Understand card |
 | L2.os-software.02 | Operating Systems, Software & Files | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (3) | 1 of 3 pictures not drawn; one Understand card |
 | L2.os-software.03 | Operating Systems, Software & Files | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (2) | 1 of 3 pictures not drawn; one Understand card |
-| L2.os-software.04 | Operating Systems, Software & Files | minor | yes | yes | yes | 2 / 3 | — | 2 | 5 (3) | 1 of 3 pictures not drawn |
+| L2.os-software.04 | Operating Systems, Software & Files | minor | yes | yes | yes | 3 / 4 | yes | 2 | 5 (3) | 1 of 4 pictures not drawn |
+| L2.os-software.05 | Operating Systems, Software & Files | meets | yes | yes | yes | 4 / 4 | yes | 2 | 7 (6) | — |
 | L2.programming.01 | Programming: from Blocks to Python | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (4) | 1 of 3 pictures not drawn; one Understand card |
 | L2.programming.02 | Programming: from Blocks to Python | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
 | L2.programming.03 | Programming: from Blocks to Python | minor | yes | yes | yes | 0 / 3 | — | 1 | 6 (3) | 3 of 3 pictures not drawn; one Understand card |
@@ -132,30 +142,32 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L2.programming.08 | Programming: from Blocks to Python | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (2) | 2 of 3 pictures not drawn; one Understand card |
 | L2.programming.09 | Programming: from Blocks to Python | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (3) | 2 of 3 pictures not drawn; one Understand card |
 | L2.programming.10 | Programming: from Blocks to Python | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
+| L2.programming.11 | Programming: from Blocks to Python | meets | yes | yes | yes | 4 / 4 | yes | 2 | 7 (6) | — |
 | L2.web.01 | The Web: Browsers, HTML, CSS & JavaScript | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (4) | 1 of 3 pictures not drawn; one Understand card |
 | L2.web.02 | The Web: Browsers, HTML, CSS & JavaScript | minor | yes | yes | yes | 0 / 3 | — | 1 | 5 (2) | 3 of 3 pictures not drawn; one Understand card |
 | L2.web.03 | The Web: Browsers, HTML, CSS & JavaScript | minor | yes | yes | yes | 1 / 3 | — | 1 | 5 (3) | 2 of 3 pictures not drawn; one Understand card |
 | L2.web.04 | The Web: Browsers, HTML, CSS & JavaScript | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (3) | 2 of 3 pictures not drawn; one Understand card |
 | L2.networking.01 | Networks & the Internet | meets | yes | yes | yes | 3 / 3 | — | 1 | 5 (2) | one Understand card |
-| L2.networking.02 | Networks & the Internet | minor | yes | yes | yes | 2 / 3 | — | 2 | 5 (2) | 1 of 3 pictures not drawn |
+| L2.networking.02 | Networks & the Internet | minor | yes | yes | yes | 3 / 4 | yes | 2 | 5 (2) | 1 of 4 pictures not drawn |
 | L2.networking.03 | Networks & the Internet | minor | yes | yes | yes | 2 / 3 | — | 1 | 5 (2) | 1 of 3 pictures not drawn; one Understand card |
 | L2.networking.04 | Networks & the Internet | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (2) | 1 of 3 pictures not drawn; one Understand card |
 | L2.networking.05 | Networks & the Internet | minor | yes | yes | yes | 2 / 3 | — | 2 | 5 (2) | 1 of 3 pictures not drawn |
-| L2.cloud.01 | Servers, Data Centres & the Cloud | minor | yes | yes | yes | 2 / 3 | — | 1 | 4 (2) | 1 of 3 pictures not drawn; one Understand card |
-| L2.cloud.02 | Servers, Data Centres & the Cloud | meets | yes | yes | yes | 3 / 3 | — | 1 | 5 (2) | one Understand card |
+| L2.cloud.01 | Servers, Data Centres & the Cloud | minor | yes | yes | yes | 2 / 3 | yes | 1 | 4 (2) | 1 of 3 pictures not drawn; one Understand card |
+| L2.cloud.02 | Servers, Data Centres & the Cloud | meets | yes | yes | yes | 3 / 3 | yes | 1 | 5 (2) | one Understand card |
 | L2.data.01 | Data, Spreadsheets & Databases | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
 | L2.data.02 | Data, Spreadsheets & Databases | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
 | L2.data.03 | Data, Spreadsheets & Databases | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (3) | 1 of 3 pictures not drawn; one Understand card |
 | L2.data.04 | Data, Spreadsheets & Databases | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
+| L2.data.05 | Data, Spreadsheets & Databases | meets | yes | yes | yes | 4 / 4 | yes | 2 | 7 (6) | — |
 | L2.electronics-maker.01 | Electronics Maker | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
-| L2.electronics-maker.02 | Electronics Maker | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (4) | 1 of 3 pictures not drawn; one Understand card |
+| L2.electronics-maker.02 | Electronics Maker | minor | yes | yes | yes | 3 / 4 | yes | 1 | 6 (4) | 1 of 4 pictures not drawn; one Understand card |
 | L2.electronics-maker.03 | Electronics Maker | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
 | L2.electronics-maker.04 | Electronics Maker | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
-| L2.electronics-maker.05 | Electronics Maker | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
+| L2.electronics-maker.05 | Electronics Maker | minor | yes | yes | yes | 2 / 4 | yes | 1 | 6 (4) | 2 of 4 pictures not drawn; one Understand card |
 | L2.robotics-iot.01 | Robotics & IoT | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
-| L2.robotics-iot.02 | Robotics & IoT | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
-| L2.robotics-iot.03 | Robotics & IoT | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (4) | 2 of 3 pictures not drawn; one Understand card |
-| L2.robotics-iot.04 | Robotics & IoT | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
+| L2.robotics-iot.02 | Robotics & IoT | minor | yes | yes | yes | 3 / 4 | yes | 1 | 6 (5) | 1 of 4 pictures not drawn; one Understand card |
+| L2.robotics-iot.03 | Robotics & IoT | minor | yes | yes | yes | 2 / 4 | yes | 1 | 6 (4) | 2 of 4 pictures not drawn; one Understand card |
+| L2.robotics-iot.04 | Robotics & IoT | minor | yes | yes | yes | 3 / 4 | yes | 1 | 6 (5) | 1 of 4 pictures not drawn; one Understand card |
 | L2.robotics-iot.05 | Robotics & IoT | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
 | L2.robotics-iot.06 | Robotics & IoT | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
 | L2.cyber-essentials.01 | Cyber Defence Essentials | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
@@ -179,6 +191,7 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L2.ai-ml-intuition.06 | AI & Machine Learning Intuition | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
 | L2.ai-ml-intuition.07 | AI & Machine Learning Intuition | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (4) | 1 of 3 pictures not drawn; one Understand card |
 | L2.ai-ml-intuition.08 | AI & Machine Learning Intuition | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
+| L2.ai-ml-intuition.09 | AI & Machine Learning Intuition | meets | yes | yes | yes | 4 / 4 | yes | 2 | 7 (6) | — |
 | L2.genai-prompting.01 | Generative AI & Prompting | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
 | L2.genai-prompting.02 | Generative AI & Prompting | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
 | L2.genai-prompting.03 | Generative AI & Prompting | minor | yes | yes | yes | 2 / 3 | — | 1 | 6 (5) | 1 of 3 pictures not drawn; one Understand card |
@@ -187,13 +200,13 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L2.genai-prompting.06 | Generative AI & Prompting | minor | yes | yes | yes | 1 / 3 | — | 1 | 6 (5) | 2 of 3 pictures not drawn; one Understand card |
 | L3.computer-architecture.01 | Computer architecture | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (4) | — |
 | L3.computer-architecture.02 | Computer architecture | minor | yes | yes | yes | 2 / 4 | — | 2 | 5 (3) | 2 of 4 pictures not drawn |
-| L3.computer-architecture.03 | Computer architecture | minor | yes | yes | yes | 3 / 4 | — | 2 | 5 (3) | 1 of 4 pictures not drawn |
+| L3.computer-architecture.03 | Computer architecture | minor | yes | yes | yes | 5 / 6 | yes | 2 | 5 (3) | 1 of 6 pictures not drawn |
 | L3.computer-architecture.04 | Computer architecture | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (3) | 3 of 4 pictures not drawn |
 | L3.computer-architecture.05 | Computer architecture | minor | yes | yes | yes | 2 / 4 | — | 2 | 5 (3) | 2 of 4 pictures not drawn |
 | L3.computer-architecture.06 | Computer architecture | minor | yes | yes | yes | 2 / 4 | — | 2 | 6 (2) | 2 of 4 pictures not drawn |
 | L3.electronics-embedded.01 | Electronics and embedded systems | minor | yes | yes | yes | 3 / 4 | — | 2 | 6 (4) | 1 of 4 pictures not drawn |
 | L3.electronics-embedded.02 | Electronics and embedded systems | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
-| L3.electronics-embedded.03 | Electronics and embedded systems | minor | yes | yes | yes | 3 / 4 | — | 2 | 6 (3) | 1 of 4 pictures not drawn |
+| L3.electronics-embedded.03 | Electronics and embedded systems | minor | yes | yes | yes | 4 / 5 | yes | 2 | 6 (3) | 1 of 5 pictures not drawn |
 | L3.electronics-embedded.04 | Electronics and embedded systems | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
 | L3.os-internals.01 | Inside the operating system | minor | yes | yes | yes | 3 / 4 | — | 2 | 5 (3) | 1 of 4 pictures not drawn |
 | L3.os-internals.02 | Inside the operating system | minor | yes | yes | yes | 3 / 4 | — | 2 | 5 (3) | 1 of 4 pictures not drawn |
@@ -224,6 +237,8 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.databases-sql.03 | Databases and SQL | minor | yes | yes | yes | 3 / 4 | — | 2 | 6 (3) | 1 of 4 pictures not drawn |
 | L3.databases-sql.04 | Databases and SQL | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (2) | 3 of 4 pictures not drawn |
 | L3.databases-sql.05 | Databases and SQL | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (3) | 3 of 4 pictures not drawn |
+| L3.databases-sql.06 | Databases and SQL | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
+| L3.databases-sql.07 | Databases and SQL | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |
 | L3.networking-engineering.01 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 3 / 4 | — | 3 | 6 (5) | 1 of 4 pictures not drawn |
 | L3.networking-engineering.02 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 2 / 4 | — | 3 | 6 (4) | 2 of 4 pictures not drawn |
 | L3.networking-engineering.03 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 3 / 4 | — | 3 | 5 (4) | 1 of 4 pictures not drawn |
@@ -231,11 +246,12 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.networking-engineering.05 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 1 / 4 | — | 3 | 5 (3) | 3 of 4 pictures not drawn |
 | L3.networking-engineering.06 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 2 / 4 | — | 3 | 6 (5) | 2 of 4 pictures not drawn |
 | L3.networking-engineering.07 | Networking engineering: how the internet really moves data | minor | yes | yes | yes | 2 / 4 | — | 3 | 5 (4) | 2 of 4 pictures not drawn |
-| L3.servers-cloud.01 | Servers and cloud computing | minor | yes | yes | yes | 2 / 4 | — | 3 | 6 (3) | 2 of 4 pictures not drawn |
+| L3.servers-cloud.01 | Servers and cloud computing | minor | yes | yes | yes | 3 / 5 | yes | 3 | 6 (3) | 2 of 5 pictures not drawn |
 | L3.servers-cloud.02 | Servers and cloud computing | minor | yes | yes | yes | 3 / 4 | — | 3 | 5 (4) | 1 of 4 pictures not drawn |
 | L3.servers-cloud.03 | Servers and cloud computing | minor | yes | yes | yes | 2 / 4 | — | 3 | 5 (4) | 2 of 4 pictures not drawn |
 | L3.servers-cloud.04 | Servers and cloud computing | meets | yes | yes | yes | 4 / 4 | — | 3 | 5 (4) | — |
 | L3.servers-cloud.05 | Servers and cloud computing | minor | yes | yes | yes | 2 / 4 | — | 3 | 5 (4) | 2 of 4 pictures not drawn |
+| L3.servers-cloud.06 | Servers and cloud computing | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
 | L3.security-engineering.01 | Security engineering (defensive) | minor | yes | yes | yes | 0 / 4 | — | 2 | 5 (4) | 4 of 4 pictures not drawn |
 | L3.security-engineering.02 | Security engineering (defensive) | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (3) | 3 of 4 pictures not drawn |
 | L3.security-engineering.03 | Security engineering (defensive) | minor | yes | yes | yes | 1 / 4 | — | 2 | 6 (3) | 3 of 4 pictures not drawn |
@@ -247,6 +263,7 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.security-engineering.09 | Security engineering (defensive) | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (3) | 3 of 4 pictures not drawn |
 | L3.security-engineering.10 | Security engineering (defensive) | minor | yes | yes | yes | 1 / 4 | — | 2 | 5 (3) | 3 of 4 pictures not drawn |
 | L3.security-engineering.11 | Security engineering (defensive) | minor | yes | yes | yes | 0 / 4 | — | 2 | 5 (4) | 4 of 4 pictures not drawn |
+| L3.security-engineering.12 | Security engineering (defensive) | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (4) | — |
 | L3.software-engineering.01 | Software engineering | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
 | L3.software-engineering.02 | Software engineering | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
 | L3.software-engineering.03 | Software engineering | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
@@ -257,10 +274,13 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.data-science.03 | Data science and statistics | minor | yes | yes | yes | 2 / 4 | — | 2 | 5 (3) | 2 of 4 pictures not drawn |
 | L3.data-science.04 | Data science and statistics | minor | yes | yes | yes | 3 / 4 | — | 2 | 5 (3) | 1 of 4 pictures not drawn |
 | L3.data-science.05 | Data science and statistics | minor | yes | yes | yes | 3 / 4 | — | 2 | 5 (3) | 1 of 4 pictures not drawn |
+| L3.data-science.06 | Data science and statistics | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (5) | — |
+| L3.data-science.07 | Data science and statistics | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
 | L3.ai-foundations.01 | AI Foundations: thinking machines | minor | yes | yes | yes | 2 / 4 | — | 3 | 5 (4) | 2 of 4 pictures not drawn |
 | L3.ai-foundations.02 | AI Foundations: thinking machines | minor | yes | yes | yes | 0 / 4 | — | 2 | 4 (3) | 4 of 4 pictures not drawn |
 | L3.ai-foundations.03 | AI Foundations: thinking machines | minor | yes | yes | yes | 0 / 3 | — | 2 | 4 (2) | 3 of 3 pictures not drawn |
 | L3.ai-foundations.04 | AI Foundations: thinking machines | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (2) | — |
+| L3.ai-foundations.05 | AI Foundations: thinking machines | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (5) | — |
 | L3.machine-learning.01 | Machine Learning: learning from data | minor | yes | yes | yes | 2 / 3 | — | 2 | 4 (3) | 1 of 3 pictures not drawn |
 | L3.machine-learning.02 | Machine Learning: learning from data | minor | yes | yes | yes | 2 / 3 | — | 2 | 4 (2) | 1 of 3 pictures not drawn |
 | L3.machine-learning.03 | Machine Learning: learning from data | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (2) | — |
@@ -268,6 +288,8 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.machine-learning.05 | Machine Learning: learning from data | minor | yes | yes | yes | 1 / 3 | — | 2 | 4 (3) | 2 of 3 pictures not drawn |
 | L3.machine-learning.06 | Machine Learning: learning from data | minor | yes | yes | yes | 1 / 3 | — | 2 | 4 (3) | 2 of 3 pictures not drawn |
 | L3.machine-learning.07 | Machine Learning: learning from data | minor | yes | yes | yes | 2 / 3 | — | 2 | 4 (3) | 1 of 3 pictures not drawn |
+| L3.machine-learning.08 | Machine Learning: learning from data | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (4) | — |
+| L3.machine-learning.09 | Machine Learning: learning from data | meets | yes | yes | yes | 4 / 4 | yes | 3 | 6 (4) | — |
 | L3.neural-nets-deep-learning.01 | Neural Networks and Deep Learning | meets | yes | yes | yes | 3 / 3 | — | 2 | 4 (2) | — |
 | L3.neural-nets-deep-learning.02 | Neural Networks and Deep Learning | minor | yes | yes | yes | 2 / 3 | — | 2 | 4 (3) | 1 of 3 pictures not drawn |
 | L3.neural-nets-deep-learning.03 | Neural Networks and Deep Learning | minor | yes | yes | yes | 1 / 3 | — | 2 | 5 (3) | 2 of 3 pictures not drawn |
@@ -292,7 +314,7 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.genai-ethics.07 | Generative AI, ethics and AI in India | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (3) | — |
 | L3.genai-ethics.08 | Generative AI, ethics and AI in India | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
 | L3.robotics-autonomy.01 | Robotics and autonomy | minor | yes | yes | yes | 2 / 4 | — | 2 | 6 (5) | 2 of 4 pictures not drawn |
-| L3.robotics-autonomy.02 | Robotics and autonomy | minor | yes | yes | yes | 3 / 4 | — | 2 | 6 (4) | 1 of 4 pictures not drawn |
+| L3.robotics-autonomy.02 | Robotics and autonomy | minor | yes | yes | yes | 4 / 5 | yes | 2 | 6 (4) | 1 of 5 pictures not drawn |
 | L3.robotics-autonomy.03 | Robotics and autonomy | minor | yes | yes | yes | 3 / 4 | — | 2 | 6 (4) | 1 of 4 pictures not drawn |
 | L3.robotics-autonomy.04 | Robotics and autonomy | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (5) | — |
 | L3.robotics-autonomy.05 | Robotics and autonomy | meets | yes | yes | yes | 4 / 4 | — | 2 | 6 (4) | — |
@@ -305,3 +327,4 @@ File problems (unknown picture kinds, incomplete languages, broken diagram refer
 | L3.capstones.03 | Capstone projects | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
 | L3.capstones.04 | Capstone projects | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
 | L3.capstones.05 | Capstone projects | meets | yes | yes | yes | 4 / 4 | — | 2 | 5 (4) | — |
+| L3.capstones.06 | Capstone projects | meets | yes | yes | yes | 5 / 5 | yes | 3 | 6 (4) | — |

@@ -1,0 +1,1027 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.using-devices.08",
+ "level": 1,
+ "classes": [
+  3,
+  4,
+  5
+ ],
+ "unit": "using-devices",
+ "title": {
+  "en": "Writing and presenting: documents and slides",
+  "hi": "लिखना और दिखाना: डॉक्यूमेंट और स्लाइड",
+  "hinglish": "Likhna aur dikhana: documents aur slides"
+ },
+ "minutes": 10,
+ "xp": 35,
+ "prereq": [
+  "L1.using-devices.07"
+ ],
+ "topics": [
+  "sw.apps",
+  "sw.types",
+  "os.files-folders"
+ ],
+ "outcomes": [
+  {
+   "en": "Type a short note with a title, format it and insert a picture.",
+   "hi": "शीर्षक वाला छोटा नोट टाइप करके उसे फ़ॉर्मैट कर सकते हो और चित्र जोड़ सकते हो।",
+   "hinglish": "Title wala chhota note type karke use format kar sakte ho aur picture jod sakte ho."
+  },
+  {
+   "en": "Explain why saving keeps your work and what happens if you do not save.",
+   "hi": "समझा सकते हो कि सेव करने से काम क्यों बचता है और न करने पर क्या होता है।",
+   "hinglish": "Samjha sakte ho ki save karne se kaam kyun bachta hai aur na karne par kya hota hai."
+  },
+  {
+   "en": "Make a simple slide and choose between a document and slides for a task.",
+   "hi": "एक सरल स्लाइड बना सकते हो और किसी काम के लिए डॉक्यूमेंट या स्लाइड चुन सकते हो।",
+   "hinglish": "Ek simple slide bana sakte ho aur kisi kaam ke liye document ya slides chun sakte ho."
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Document",
+   "en": "A page of writing made on a computer, kept as a file",
+   "hi": "कंप्यूटर पर बना लिखा हुआ पन्ना, जो फ़ाइल बनकर रहता है",
+   "hinglish": "Computer par bana likha hua page, jo file ban kar rehta hai",
+   "does": {
+    "en": "holds a letter, a note, a story or a report",
+    "hi": "चिट्ठी, नोट, कहानी या रिपोर्ट रखता है",
+    "hinglish": "letter, note, story ya report rakhta hai"
+   },
+   "where": {
+    "en": "writing apps on a school computer, a tablet or a phone",
+    "hi": "स्कूल कंप्यूटर, टैबलेट या फ़ोन के लिखने वाले ऐप",
+    "hinglish": "school computer, tablet ya phone ke writing apps"
+   }
+  },
+  {
+   "term": "Slide",
+   "en": "One big page of a presentation, shown to a group",
+   "hi": "प्रेज़ेंटेशन का एक बड़ा पन्ना, जो समूह को दिखाया जाता है",
+   "hinglish": "Presentation ka ek bada page, jo group ko dikhaya jaata hai",
+   "does": {
+    "en": "shows a title, a picture and a few points while you speak",
+    "hi": "तुम्हारे बोलते समय शीर्षक, चित्र और कुछ बिंदु दिखाती है",
+    "hinglish": "tumhare bolte waqt title, picture aur kuch points dikhati hai"
+   },
+   "where": {
+    "en": "class projects, morning assembly, smart boards",
+    "hi": "क्लास प्रोजेक्ट, सुबह की प्रार्थना सभा, स्मार्ट बोर्ड",
+    "hinglish": "class projects, morning assembly, smart boards"
+   }
+  },
+  {
+   "term": "Cursor",
+   "en": "The blinking line that shows where the next letter will go",
+   "hi": "टिमटिमाती रेखा जो बताती है कि अगला अक्षर कहाँ आएगा",
+   "hinglish": "Timtimaati line jo batati hai ki agla letter kahan aayega",
+   "does": {
+    "en": "marks your place in the writing",
+    "hi": "लिखावट में तुम्हारी जगह दिखाता है",
+    "hinglish": "likhaai mein tumhari jagah dikhata hai"
+   },
+   "where": {
+    "en": "every document, search box and chat box",
+    "hi": "हर डॉक्यूमेंट, सर्च बॉक्स और चैट बॉक्स",
+    "hinglish": "har document, search box aur chat box"
+   }
+  },
+  {
+   "term": "Format",
+   "en": "Changing how words look: bold, bigger, a colour, centred",
+   "hi": "शब्दों का रूप बदलना: मोटा, बड़ा, रंगीन, बीच में",
+   "hinglish": "Words ka look badalna: bold, bada, colour, centre",
+   "does": {
+    "en": "makes the important parts stand out",
+    "hi": "ज़रूरी हिस्सों को अलग दिखाता है",
+    "hinglish": "zaroori hisson ko alag dikhata hai"
+   },
+   "where": {
+    "en": "the toolbar at the top of a writing app",
+    "hi": "लिखने वाले ऐप के ऊपर का टूलबार",
+    "hinglish": "writing app ke upar ka toolbar"
+   }
+  },
+  {
+   "term": "Insert",
+   "en": "Putting something new into your page, like a picture or a table",
+   "hi": "अपने पन्ने में कुछ नया डालना, जैसे चित्र या टेबल",
+   "hinglish": "Apne page mein kuch naya daalna, jaise picture ya table",
+   "does": {
+    "en": "adds a picture, a shape or a new slide",
+    "hi": "चित्र, आकृति या नई स्लाइड जोड़ता है",
+    "hinglish": "picture, shape ya nayi slide jodta hai"
+   },
+   "where": {
+    "en": "the Insert menu or the picture button",
+    "hi": "Insert मेनू या चित्र वाला बटन",
+    "hinglish": "Insert menu ya picture wala button"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "A document is a page you type on, like a notebook page that the computer keeps for you.",
+    "hi": "डॉक्यूमेंट वह पन्ना है जिस पर तुम टाइप करते हो, जैसे कॉपी का पन्ना जिसे कंप्यूटर तुम्हारे लिए रखता है।",
+    "hinglish": "Document woh page hai jis par tum type karte ho, jaise copy ka page jise computer tumhare liye rakhta hai."
+   },
+   "visual": "object:keyboard",
+   "narration": {
+    "en": "Your class must write a notice for the Diwali fair. You open a writing app and type. Each key you press puts a letter where the cursor blinks.",
+    "hi": "तुम्हारी क्लास को दिवाली मेले की सूचना लिखनी है। तुम लिखने वाला ऐप खोलते हो और टाइप करते हो। हर दबाई कुंजी उस जगह अक्षर डालती है जहाँ कर्सर टिमटिमाता है।",
+    "hinglish": "Tumhari class ko Diwali mele ka notice likhna hai. Tum writing app kholte ho aur type karte ho. Har dabaai key us jagah letter daalti hai jahan cursor timtimaata hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Your fingers rest on the home row. From here they reach every letter.",
+      "hi": "उँगलियाँ होम रो पर टिकती हैं। यहीं से वे हर अक्षर तक पहुँचती हैं।",
+      "hinglish": "Ungliyan home row par tikti hain. Yahin se woh har letter tak pahunchti hain."
+     },
+     "focus": "home-row"
+    },
+    {
+     "narration": {
+      "en": "Hold Shift and press a letter to make a capital, like the D in Diwali.",
+      "hi": "शिफ़्ट दबाकर अक्षर दबाओ तो बड़ा अक्षर बनता है, जैसे Diwali का D।",
+      "hinglish": "Shift daba kar letter dabao to capital banta hai, jaise Diwali ka D."
+     },
+     "focus": "shift"
+    },
+    {
+     "narration": {
+      "en": "The space bar puts a gap between words.",
+      "hi": "स्पेस बार शब्दों के बीच जगह छोड़ता है।",
+      "hinglish": "Space bar words ke beech jagah chhodta hai."
+     },
+     "focus": "space"
+    },
+    {
+     "narration": {
+      "en": "Enter starts a new line, so the title sits on its own line above the message.",
+      "hi": "एंटर नई लाइन शुरू करता है, ताकि शीर्षक संदेश के ऊपर अपनी अलग लाइन में रहे।",
+      "hinglish": "Enter nayi line shuru karta hai, taaki title message ke upar apni alag line mein rahe."
+     },
+     "focus": "enter"
+    },
+    {
+     "narration": {
+      "en": "Made a mistake? Backspace rubs out the letter before the cursor. No eraser needed.",
+      "hi": "ग़लती हुई? बैकस्पेस कर्सर से पहले वाला अक्षर मिटा देता है। रबर की ज़रूरत नहीं।",
+      "hinglish": "Galti hui? Backspace cursor se pehle wala letter mita deta hai. Rubber ki zaroorat nahi."
+     },
+     "focus": "backspace"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "A good note has parts: a title, the message, a picture, and a name to save it by.",
+    "hi": "अच्छे नोट के हिस्से होते हैं: शीर्षक, संदेश, चित्र, और सेव करने के लिए एक नाम।",
+    "hinglish": "Achhe note ke hisse hote hain: title, message, picture, aur save karne ke liye ek naam."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Here is the Diwali fair notice, part by part, in the order you make it.",
+    "hi": "यह रहा दिवाली मेले का नोटिस, हिस्सा-हिस्सा, उसी क्रम में जिसमें तुम बनाते हो।",
+    "hinglish": "Yeh raha Diwali mele ka notice, hissa-hissa, usi order mein jisme tum banate ho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "title",
+      "label": {
+       "en": "Title",
+       "hi": "शीर्षक",
+       "hinglish": "Title"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "\"Diwali Fair\" at the top",
+       "hi": "ऊपर \"दिवाली मेला\"",
+       "hinglish": "upar \"Diwali Fair\""
+      }
+     },
+     {
+      "id": "message",
+      "label": {
+       "en": "Message",
+       "hi": "संदेश",
+       "hinglish": "Message"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "what, when, where",
+       "hi": "क्या, कब, कहाँ",
+       "hinglish": "kya, kab, kahan"
+      }
+     },
+     {
+      "id": "picture",
+      "label": {
+       "en": "Picture",
+       "hi": "चित्र",
+       "hinglish": "Picture"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "a diya, inserted from a file",
+       "hi": "एक दीया, फ़ाइल से डाला गया",
+       "hinglish": "ek diya, file se daala gaya"
+      }
+     },
+     {
+      "id": "format",
+      "label": {
+       "en": "Format",
+       "hi": "फ़ॉर्मैट",
+       "hinglish": "Format"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "bold, bigger, centred title",
+       "hi": "मोटा, बड़ा, बीच में शीर्षक",
+       "hinglish": "bold, bada, centre title"
+      }
+     },
+     {
+      "id": "save",
+      "label": {
+       "en": "Save",
+       "hi": "सेव",
+       "hinglish": "Save"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "a file named diwali-fair",
+       "hi": "diwali-fair नाम की फ़ाइल",
+       "hinglish": "diwali-fair naam ki file"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "title",
+      "message",
+      "picture"
+     ],
+     [
+      "format",
+      "save"
+     ]
+    ],
+    "links": [
+     {
+      "from": "title",
+      "to": "message"
+     },
+     {
+      "from": "message",
+      "to": "picture"
+     },
+     {
+      "from": "picture",
+      "to": "format"
+     },
+     {
+      "from": "format",
+      "to": "save"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "First type a short title that says what the page is about.",
+      "hi": "पहले एक छोटा शीर्षक टाइप करो जो बताए कि पन्ना किस बारे में है।",
+      "hinglish": "Pehle ek chhota title type karo jo bataye ki page kis baare mein hai."
+     },
+     "focus": "title"
+    },
+    {
+     "narration": {
+      "en": "Then the message: what is happening, on which day, and where.",
+      "hi": "फिर संदेश: क्या हो रहा है, किस दिन, और कहाँ।",
+      "hinglish": "Phir message: kya ho raha hai, kis din, aur kahan."
+     },
+     "focus": "message"
+    },
+    {
+     "narration": {
+      "en": "Insert a picture: choose Insert, then Picture, then pick the photo of a diya. The app puts it where the cursor is.",
+      "hi": "चित्र डालो: Insert चुनो, फिर Picture, फिर दीये की फ़ोटो चुनो। ऐप उसे कर्सर वाली जगह रख देता है।",
+      "hinglish": "Picture daalo: Insert chuno, phir Picture, phir diye ki photo chuno. App use cursor wali jagah rakh deta hai."
+     },
+     "focus": "picture"
+    },
+    {
+     "narration": {
+      "en": "Select the title and press B to make it bold, then make it bigger and centre it.",
+      "hi": "शीर्षक चुनो और B दबाकर उसे मोटा करो, फिर बड़ा करो और बीच में लाओ।",
+      "hinglish": "Title select karo aur B daba kar use bold karo, phir bada karo aur centre mein lao."
+     },
+     "focus": "format"
+    },
+    {
+     "narration": {
+      "en": "Last, save it with a clear name. Now the notice is kept as a file in a folder.",
+      "hi": "आख़िर में साफ़ नाम से सेव करो। अब नोटिस फ़ोल्डर में फ़ाइल बनकर रखा है।",
+      "hinglish": "Aakhir mein saaf naam se save karo. Ab notice folder mein file ban kar rakha hai."
+     },
+     "focus": "save"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Formatting changes how words look, not what they say.",
+    "hi": "फ़ॉर्मैटिंग शब्दों का रूप बदलती है, उनका मतलब नहीं।",
+    "hinglish": "Formatting words ka look badalti hai, unka matlab nahi."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Select the words first, then pick a tool. The same word can look bold, slanted, underlined or bigger.",
+    "hi": "पहले शब्द चुनो, फिर कोई टूल। वही शब्द मोटा, तिरछा, रेखांकित या बड़ा दिख सकता है।",
+    "hinglish": "Pehle words select karo, phir koi tool. Wahi word bold, tircha, underline ya bada dikh sakta hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bold",
+      "label": {
+       "en": "Bold (B)",
+       "hi": "बोल्ड (B)",
+       "hinglish": "Bold (B)"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "thick and dark",
+       "hi": "मोटा और गहरा",
+       "hinglish": "mota aur gehra"
+      }
+     },
+     {
+      "id": "italic",
+      "label": {
+       "en": "Italic (I)",
+       "hi": "इटैलिक (I)",
+       "hinglish": "Italic (I)"
+      },
+      "icon": "↗️",
+      "note": {
+       "en": "slanted",
+       "hi": "तिरछा",
+       "hinglish": "tircha"
+      }
+     },
+     {
+      "id": "underline",
+      "label": {
+       "en": "Underline (U)",
+       "hi": "अंडरलाइन (U)",
+       "hinglish": "Underline (U)"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "a line under",
+       "hi": "नीचे रेखा",
+       "hinglish": "neeche line"
+      }
+     },
+     {
+      "id": "size",
+      "label": {
+       "en": "Size",
+       "hi": "आकार",
+       "hinglish": "Size"
+      },
+      "icon": "🔠",
+      "note": {
+       "en": "bigger or smaller",
+       "hi": "बड़ा या छोटा",
+       "hinglish": "bada ya chhota"
+      }
+     },
+     {
+      "id": "align",
+      "label": {
+       "en": "Centre",
+       "hi": "बीच में",
+       "hinglish": "Centre"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "in the middle of the line",
+       "hi": "लाइन के बीच में",
+       "hinglish": "line ke beech mein"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bold",
+      "italic",
+      "underline"
+     ],
+     [
+      "size",
+      "align"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Bold makes an important word stand out, like \"Free entry\".",
+      "hi": "बोल्ड ज़रूरी शब्द को अलग दिखाता है, जैसे \"मुफ़्त प्रवेश\"।",
+      "hinglish": "Bold zaroori word ko alag dikhata hai, jaise \"Free entry\"."
+     },
+     "focus": "bold"
+    },
+    {
+     "narration": {
+      "en": "A bigger size is good for the title, so it can be read from far away.",
+      "hi": "बड़ा आकार शीर्षक के लिए अच्छा है, ताकि दूर से पढ़ा जा सके।",
+      "hinglish": "Bada size title ke liye achha hai, taaki door se padha ja sake."
+     },
+     "focus": "size"
+    },
+    {
+     "narration": {
+      "en": "Centre puts the title in the middle of the page, like on a school circular.",
+      "hi": "सेंटर शीर्षक को पन्ने के बीच में रखता है, जैसे स्कूल के सर्कुलर पर।",
+      "hinglish": "Centre title ko page ke beech mein rakhta hai, jaise school circular par."
+     },
+     "focus": "align"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "A slide is one big page for showing to a group: a big title, a picture and a few short points.",
+    "hi": "स्लाइड समूह को दिखाने का एक बड़ा पन्ना है: बड़ा शीर्षक, एक चित्र और कुछ छोटे बिंदु।",
+    "hinglish": "Slide group ko dikhane ka ek bada page hai: bada title, ek picture aur kuch chhote points."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "For a class talk you make slides. People read a slide in a few seconds while you speak, so it needs few words.",
+    "hi": "क्लास में बोलने के लिए तुम स्लाइड बनाते हो। तुम्हारे बोलते समय लोग स्लाइड कुछ सेकंड में पढ़ते हैं, इसलिए कम शब्द चाहिए।",
+    "hinglish": "Class talk ke liye tum slides banate ho. Tumhare bolte waqt log slide kuch seconds mein padhte hain, isliye kam words chahiye."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "s1",
+      "label": {
+       "en": "Slide 1",
+       "hi": "स्लाइड 1",
+       "hinglish": "Slide 1"
+      },
+      "icon": "🎬",
+      "note": {
+       "en": "title: Save Water",
+       "hi": "शीर्षक: पानी बचाओ",
+       "hinglish": "title: Save Water"
+      }
+     },
+     {
+      "id": "s2",
+      "label": {
+       "en": "Slide 2",
+       "hi": "स्लाइड 2",
+       "hinglish": "Slide 2"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "a picture of a dripping tap",
+       "hi": "टपकते नल का चित्र",
+       "hinglish": "tapakte nal ka picture"
+      }
+     },
+     {
+      "id": "s3",
+      "label": {
+       "en": "Slide 3",
+       "hi": "स्लाइड 3",
+       "hinglish": "Slide 3"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "three short tips",
+       "hi": "तीन छोटे सुझाव",
+       "hinglish": "teen chhote tips"
+      }
+     },
+     {
+      "id": "you",
+      "label": {
+       "en": "You speak",
+       "hi": "तुम बोलते हो",
+       "hinglish": "Tum bolte ho"
+      },
+      "icon": "🗣️",
+      "note": {
+       "en": "the full story is in your words",
+       "hi": "पूरी बात तुम्हारे शब्दों में",
+       "hinglish": "poori baat tumhare words mein"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     [
+      "you"
+     ]
+    ],
+    "links": [
+     {
+      "from": "s1",
+      "to": "s2",
+      "label": {
+       "en": "next",
+       "hi": "अगली",
+       "hinglish": "next"
+      }
+     },
+     {
+      "from": "s2",
+      "to": "s3",
+      "label": {
+       "en": "next",
+       "hi": "अगली",
+       "hinglish": "next"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Slide 1 has only the big title, so everyone knows the topic.",
+      "hi": "स्लाइड 1 पर सिर्फ़ बड़ा शीर्षक है, ताकि सबको विषय पता चले।",
+      "hinglish": "Slide 1 par sirf bada title hai, taaki sabko topic pata chale."
+     },
+     "focus": "s1"
+    },
+    {
+     "narration": {
+      "en": "Slide 2 shows one clear picture. A picture explains faster than many lines.",
+      "hi": "स्लाइड 2 पर एक साफ़ चित्र है। चित्र कई लाइनों से जल्दी समझाता है।",
+      "hinglish": "Slide 2 par ek saaf picture hai. Picture kai lines se jaldi samjhaata hai."
+     },
+     "focus": "s2"
+    },
+    {
+     "narration": {
+      "en": "Slide 3 has three short tips, not a whole page of small writing.",
+      "hi": "स्लाइड 3 पर तीन छोटे सुझाव हैं, छोटी लिखावट का पूरा पन्ना नहीं।",
+      "hinglish": "Slide 3 par teen chhote tips hain, chhoti likhaai ka poora page nahi."
+     },
+     "focus": "s3"
+    },
+    {
+     "narration": {
+      "en": "You say the rest. The slides help the listeners; they do not replace you.",
+      "hi": "बाक़ी तुम बोलते हो। स्लाइड सुनने वालों की मदद करती हैं; तुम्हारी जगह नहीं लेतीं।",
+      "hinglish": "Baaki tum bolte ho. Slides sunne walon ki madad karti hain; tumhari jagah nahi letin."
+     },
+     "focus": "you"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "device-skills",
+  "config": {
+   "mode": "type"
+  },
+  "goal": {
+   "en": "Type the words with your fingers on the home row, the way you would type the title of a note.",
+   "hi": "होम रो पर उँगलियाँ रखकर शब्द टाइप करो, जैसे किसी नोट का शीर्षक टाइप करते हो।",
+   "hinglish": "Home row par ungliyan rakh kar words type karo, jaise kisi note ka title type karte ho."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "Why do I have to save?",
+    "hi": "सेव क्यों करना पड़ता है?",
+    "hinglish": "Save kyun karna padta hai?"
+   },
+   "body": {
+    "en": "While you type, your writing sits in the computer's working memory (RAM), which forgets everything when the power goes off. When you save, the computer writes it into storage as a file with a name, like diwali-fair. Storage keeps the file even with the power off, so you can open it next class.",
+    "hi": "टाइप करते समय तुम्हारी लिखावट कंप्यूटर की काम वाली मेमोरी (RAM) में रहती है, जो बिजली जाते ही सब भूल जाती है। सेव करने पर कंप्यूटर उसे स्टोरेज में एक नाम वाली फ़ाइल बनाकर लिख देता है, जैसे diwali-fair। स्टोरेज बिजली बंद होने पर भी फ़ाइल रखता है, इसलिए अगली क्लास में खोल सकते हो।",
+    "hinglish": "Type karte waqt tumhari likhaai computer ki working memory (RAM) mein rehti hai, jo bijli jaate hi sab bhool jaati hai. Save karne par computer use storage mein ek naam wali file bana kar likh deta hai, jaise diwali-fair. Storage bijli band hone par bhi file rakhta hai, isliye agli class mein khol sakte ho."
+   },
+   "analogy": {
+    "en": "Typing without saving is like writing on a slate; saving is like copying it into your notebook.",
+    "hi": "बिना सेव किए टाइप करना स्लेट पर लिखने जैसा है; सेव करना उसे कॉपी में उतारने जैसा।",
+    "hinglish": "Bina save kiye type karna slate par likhne jaisa hai; save karna use copy mein utaarne jaisa."
+   },
+   "limit": {
+    "en": "A slate is wiped by hand, but RAM is cleared when the power goes or the app closes. Some apps save for you every few seconds, but it is still safest to save yourself.",
+    "hi": "स्लेट हाथ से मिटती है, पर RAM बिजली जाने या ऐप बंद होने पर साफ़ होती है। कुछ ऐप हर कुछ सेकंड में ख़ुद सेव कर लेते हैं, फिर भी ख़ुद सेव करना सबसे सुरक्षित है।",
+    "hinglish": "Slate haath se mit-ti hai, par RAM bijli jaane ya app band hone par saaf hoti hai. Kuch apps har kuch second mein khud save kar lete hain, phir bhi khud save karna sabse safe hai."
+   },
+   "realExample": {
+    "en": "In the school computer lab, each student saves the project in a folder with their own name, so the next class can carry on from the same place.",
+    "hi": "स्कूल की कंप्यूटर लैब में हर विद्यार्थी अपना प्रोजेक्ट अपने नाम के फ़ोल्डर में सेव करता है, ताकि अगली क्लास में वहीं से आगे बढ़ सके।",
+    "hinglish": "School ki computer lab mein har student apna project apne naam ke folder mein save karta hai, taaki agli class mein wahin se aage badh sake."
+   }
+  },
+  {
+   "heading": {
+    "en": "Formatting: making the important parts stand out",
+    "hi": "फ़ॉर्मैटिंग: ज़रूरी हिस्सों को अलग दिखाना",
+    "hinglish": "Formatting: zaroori hisson ko alag dikhana"
+   },
+   "body": {
+    "en": "First you select the words (drag over them), then you choose a tool. The app changes only the selected words. Bold, size and centre help a reader see the title and the key facts first. The spelling and the meaning stay the same.",
+    "hi": "पहले तुम शब्द चुनते हो (उन पर खींचकर), फिर टूल चुनते हो। ऐप सिर्फ़ चुने हुए शब्द बदलता है। बोल्ड, आकार और सेंटर से पढ़ने वाले को शीर्षक और ज़रूरी बातें पहले दिखती हैं। वर्तनी और मतलब वही रहते हैं।",
+    "hinglish": "Pehle tum words select karte ho (un par drag karke), phir tool chunte ho. App sirf select kiye words badalta hai. Bold, size aur centre se padhne wale ko title aur zaroori baatein pehle dikhti hain. Spelling aur matlab wahi rehte hain."
+   },
+   "analogy": {
+    "en": "It is like writing the heading in your notebook with a sketch pen and the rest with a pencil.",
+    "hi": "यह कॉपी में शीर्षक स्केच पेन से और बाक़ी पेंसिल से लिखने जैसा है।",
+    "hinglish": "Yeh copy mein heading sketch pen se aur baaki pencil se likhne jaisa hai."
+   },
+   "limit": {
+    "en": "With a sketch pen you must decide before you write. In an app you can change the look any time, and too many colours and sizes make a page hard to read.",
+    "hi": "स्केच पेन से लिखने से पहले तय करना पड़ता है। ऐप में रूप कभी भी बदल सकते हो, और बहुत सारे रंग और आकार पन्ने को पढ़ना मुश्किल बना देते हैं।",
+    "hinglish": "Sketch pen se likhne se pehle tay karna padta hai. App mein look kabhi bhi badal sakte ho, aur bahut saare colours aur sizes page ko padhna mushkil bana dete hain."
+   },
+   "realExample": {
+    "en": "A school circular usually has the school name and a bold title at the top, then the date, then the message in plain text.",
+    "hi": "स्कूल के सर्कुलर में आमतौर पर ऊपर स्कूल का नाम और मोटा शीर्षक होता है, फिर तारीख़, फिर सादे अक्षरों में संदेश।",
+    "hinglish": "School circular mein aam taur par upar school ka naam aur bold title hota hai, phir date, phir saade letters mein message."
+   }
+  },
+  {
+   "heading": {
+    "en": "Document or slides: which one?",
+    "hi": "डॉक्यूमेंट या स्लाइड: कौन-सा?",
+    "hinglish": "Document ya slides: kaun sa?"
+   },
+   "body": {
+    "en": "A document is for reading on your own: a letter, a story, a report with full sentences. Slides are for showing while someone speaks: big words, pictures, and one idea per slide, shown one after another.",
+    "hi": "डॉक्यूमेंट अकेले पढ़ने के लिए है: चिट्ठी, कहानी, पूरे वाक्यों वाली रिपोर्ट। स्लाइड किसी के बोलते समय दिखाने के लिए हैं: बड़े शब्द, चित्र, और हर स्लाइड पर एक बात, एक के बाद एक।",
+    "hinglish": "Document akele padhne ke liye hai: letter, story, poore sentences wali report. Slides kisi ke bolte waqt dikhane ke liye hain: bade words, pictures, aur har slide par ek baat, ek ke baad ek."
+   },
+   "analogy": {
+    "en": "Slides are like the chart papers your class pins up for a project, with a big heading and drawings.",
+    "hi": "स्लाइड उन चार्ट पेपर जैसी हैं जो तुम्हारी क्लास प्रोजेक्ट के लिए लगाती है, बड़े शीर्षक और चित्रों के साथ।",
+    "hinglish": "Slides un chart papers jaisi hain jo tumhari class project ke liye lagaati hai, bade heading aur drawings ke saath."
+   },
+   "limit": {
+    "en": "A chart paper is one sheet that stays on the wall. Slides come one after another on a screen, and you can fix a mistake without starting again.",
+    "hi": "चार्ट पेपर एक ही शीट है जो दीवार पर रहती है। स्लाइड स्क्रीन पर एक के बाद एक आती हैं, और ग़लती बिना दोबारा शुरू किए ठीक हो जाती है।",
+    "hinglish": "Chart paper ek hi sheet hai jo deewar par rehti hai. Slides screen par ek ke baad ek aati hain, aur galti bina dobara shuru kiye theek ho jaati hai."
+   },
+   "realExample": {
+    "en": "For a morning assembly talk on Independence Day, a student can show slides with photos on the smart board while speaking.",
+    "hi": "स्वतंत्रता दिवस पर प्रार्थना सभा में बोलते समय एक विद्यार्थी स्मार्ट बोर्ड पर फ़ोटो वाली स्लाइड दिखा सकता है।",
+    "hinglish": "Independence Day par morning assembly mein bolte waqt ek student smart board par photo wali slides dikha sakta hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "With a grown-up, open any writing app. Type a two-line note about your favourite festival, make the title bold and bigger, insert one picture, and save it with your name.",
+   "hi": "किसी बड़े के साथ कोई लिखने वाला ऐप खोलो। अपने पसंदीदा त्योहार पर दो लाइन का नोट टाइप करो, शीर्षक मोटा और बड़ा करो, एक चित्र डालो, और अपने नाम से सेव करो।",
+   "hinglish": "Kisi bade ke saath koi writing app kholo. Apne favourite festival par do line ka note type karo, title bold aur bada karo, ek picture daalo, aur apne naam se save karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {
+     "en": "Match each tool with its job.",
+     "hi": "हर टूल को उसके काम से मिलाओ।",
+     "hinglish": "Har tool ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "B",
+      "🖼️ Insert picture",
+      "💾 Save",
+      "➕ New slide"
+     ],
+     "right": [
+      {
+       "en": "Keeps the work as a file",
+       "hi": "काम को फ़ाइल बनाकर रखता है",
+       "hinglish": "Kaam ko file bana kar rakhta hai"
+      },
+      {
+       "en": "Adds one more page to the show",
+       "hi": "प्रेज़ेंटेशन में एक और पन्ना जोड़ता है",
+       "hinglish": "Presentation mein ek aur page jodta hai"
+      },
+      {
+       "en": "Makes selected words thick and dark",
+       "hi": "चुने हुए शब्दों को मोटा और गहरा करता है",
+       "hinglish": "Select kiye words ko mota aur gehra karta hai"
+      },
+      {
+       "en": "Puts a photo into the page",
+       "hi": "पन्ने में फ़ोटो डालता है",
+       "hinglish": "Page mein photo daalta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "B is bold, the picture button inserts a photo, save keeps a file, and new slide adds a page.",
+     "hi": "B बोल्ड है, चित्र बटन फ़ोटो डालता है, सेव फ़ाइल रखता है, और नई स्लाइड पन्ना जोड़ती है।",
+     "hinglish": "B bold hai, picture button photo daalta hai, save file rakhta hai, aur new slide page jodti hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {
+     "en": "Put the steps in order to make the fair notice.",
+     "hi": "मेले का नोटिस बनाने के चरण क्रम में लगाओ।",
+     "hinglish": "Mele ka notice banane ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Save it with a clear name",
+      "hi": "साफ़ नाम से सेव करो",
+      "hinglish": "Saaf naam se save karo"
+     },
+     {
+      "en": "Type the title",
+      "hi": "शीर्षक टाइप करो",
+      "hinglish": "Title type karo"
+     },
+     {
+      "en": "Make the title bold and bigger",
+      "hi": "शीर्षक मोटा और बड़ा करो",
+      "hinglish": "Title bold aur bada karo"
+     },
+     {
+      "en": "Type the message",
+      "hi": "संदेश टाइप करो",
+      "hinglish": "Message type karo"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "explain": {
+     "en": "Type the words first, then format them, and save at the end (and often in between).",
+     "hi": "पहले शब्द टाइप करो, फिर फ़ॉर्मैट करो, और आख़िर में सेव करो (और बीच-बीच में भी)।",
+     "hinglish": "Pehle words type karo, phir format karo, aur aakhir mein save karo (aur beech-beech mein bhi)."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "Meera will talk to her class about the water cycle. She wants big pictures and only a few words on a screen. What should she make?",
+     "hi": "मीरा अपनी क्लास में जल चक्र पर बोलेगी। उसे स्क्रीन पर बड़े चित्र और बस कुछ शब्द चाहिए। उसे क्या बनाना चाहिए?",
+     "hinglish": "Meera apni class mein water cycle par bolegi. Use screen par bade pictures aur bas kuch words chahiye. Use kya banana chahiye?"
+    },
+    "options": [
+     {
+      "en": "Slides",
+      "hi": "स्लाइड",
+      "hinglish": "Slides"
+     },
+     {
+      "en": "A long document",
+      "hi": "लंबा डॉक्यूमेंट",
+      "hinglish": "Lamba document"
+     },
+     {
+      "en": "A folder",
+      "hi": "एक फ़ोल्डर",
+      "hinglish": "Ek folder"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Slides are made for showing to a group while you speak: one idea and one picture at a time.",
+     "hi": "स्लाइड बोलते समय समूह को दिखाने के लिए बनती हैं: एक बार में एक बात और एक चित्र।",
+     "hinglish": "Slides bolte waqt group ko dikhane ke liye banti hain: ek baar mein ek baat aur ek picture."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which things make a good slide? (choose all)",
+     "hi": "अच्छी स्लाइड में क्या होना चाहिए? (सभी चुनो)",
+     "hinglish": "Achhi slide mein kya hona chahiye? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "A big, clear title",
+      "hi": "बड़ा, साफ़ शीर्षक",
+      "hinglish": "Bada, saaf title"
+     },
+     {
+      "en": "One clear picture",
+      "hi": "एक साफ़ चित्र",
+      "hinglish": "Ek saaf picture"
+     },
+     {
+      "en": "A whole page of tiny writing",
+      "hi": "छोटी लिखावट का पूरा पन्ना",
+      "hinglish": "Chhoti likhaai ka poora page"
+     },
+     {
+      "en": "A few short points",
+      "hi": "कुछ छोटे बिंदु",
+      "hinglish": "Kuch chhote points"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "explain": {
+     "en": "Listeners read a slide in a few seconds, so keep it big and short. You speak the details.",
+     "hi": "सुनने वाले स्लाइड कुछ सेकंड में पढ़ते हैं, इसलिए बड़ी और छोटी रखो। बाक़ी तुम बोलो।",
+     "hinglish": "Sunne wale slide kuch seconds mein padhte hain, isliye badi aur chhoti rakho. Baaki tum bolo."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "Which key do you hold down to type a capital letter?",
+     "hi": "बड़ा (कैपिटल) अक्षर टाइप करने के लिए कौन-सी कुंजी दबाकर रखते हो?",
+     "hinglish": "Capital letter type karne ke liye kaun si key daba kar rakhte ho?"
+    },
+    "answer": [
+     "Shift",
+     "shift",
+     "SHIFT",
+     "शिफ़्ट",
+     "शिफ्ट"
+    ],
+    "explain": {
+     "en": "Hold Shift and press the letter.",
+     "hi": "शिफ़्ट दबाकर रखो और अक्षर दबाओ।",
+     "hinglish": "Shift daba kar rakho aur letter dabao."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "Kabir typed his story for 20 minutes. The power went off before he saved. What has most likely happened?",
+     "hi": "कबीर ने 20 मिनट कहानी टाइप की। सेव करने से पहले बिजली चली गई। सबसे ज़्यादा क्या हुआ होगा?",
+     "hinglish": "Kabir ne 20 minute story type ki. Save karne se pehle bijli chali gayi. Sabse zyaada kya hua hoga?"
+    },
+    "options": [
+     {
+      "en": "The story is safe in the keyboard",
+      "hi": "कहानी कीबोर्ड में सुरक्षित है",
+      "hinglish": "Story keyboard mein safe hai"
+     },
+     {
+      "en": "The unsaved part may be lost, because it was only in working memory",
+      "hi": "बिना सेव वाला हिस्सा खो सकता है, क्योंकि वह सिर्फ़ काम वाली मेमोरी में था",
+      "hinglish": "Bina save wala hissa kho sakta hai, kyunki woh sirf working memory mein tha"
+     },
+     {
+      "en": "The computer saved it on the screen",
+      "hi": "कंप्यूटर ने उसे स्क्रीन पर सेव कर दिया",
+      "hinglish": "Computer ne use screen par save kar diya"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Work that is not saved lives in RAM, which forgets when the power goes. Some apps save by themselves, but saving often is the safe habit.",
+     "hi": "बिना सेव का काम RAM में रहता है, जो बिजली जाते ही भूल जाती है। कुछ ऐप ख़ुद सेव करते हैं, पर बार-बार सेव करना सुरक्षित आदत है।",
+     "hinglish": "Bina save ka kaam RAM mein rehta hai, jo bijli jaate hi bhool jaati hai. Kuch apps khud save karte hain, par baar-baar save karna safe aadat hai."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "NCERT ICT curriculum – using a computer (fact reference)",
+   "url": "https://ciet.ncert.gov.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "LibreOffice – Writer (documents) and Impress (presentations), free office apps (fact reference)",
+   "url": "https://www.libreoffice.org/discover/writer/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "Hey {{name}}! Your class is running a stall at the Diwali fair and needs a notice for the board.",
+   "hi": "अरे {{name}}! तुम्हारी क्लास दिवाली मेले में स्टॉल लगा रही है और बोर्ड के लिए एक नोटिस चाहिए।",
+   "hinglish": "Hey {{name}}! Tumhari class Diwali mele mein stall laga rahi hai aur board ke liye ek notice chahiye."
+  },
+  "question": {
+   "en": "How can a computer help you write a neat notice and then show it to the whole school?",
+   "hi": "कंप्यूटर साफ़-सुथरा नोटिस लिखने और फिर पूरे स्कूल को दिखाने में कैसे मदद कर सकता है?",
+   "hinglish": "Computer saaf-suthra notice likhne aur phir poore school ko dikhane mein kaise madad kar sakta hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "You make the title of your notice bold and bigger. What changes?",
+   "hi": "तुम नोटिस का शीर्षक मोटा और बड़ा करते हो। क्या बदलता है?",
+   "hinglish": "Tum notice ka title bold aur bada karte ho. Kya badalta hai?"
+  },
+  "options": [
+   {
+    "en": "Only how the words look",
+    "hi": "सिर्फ़ शब्दों का रूप",
+    "hinglish": "Sirf words ka look"
+   },
+   {
+    "en": "The spelling of the words",
+    "hi": "शब्दों की वर्तनी",
+    "hinglish": "Words ki spelling"
+   },
+   {
+    "en": "What the words mean",
+    "hi": "शब्दों का मतलब",
+    "hinglish": "Words ka matlab"
+   }
+  ],
+  "answer": 0,
+  "explain": {
+   "en": "Formatting changes the look: thicker, bigger, centred. The letters and the meaning stay exactly the same, so the title is just easier to see.",
+   "hi": "फ़ॉर्मैटिंग रूप बदलती है: मोटा, बड़ा, बीच में। अक्षर और मतलब बिल्कुल वही रहते हैं, बस शीर्षक देखना आसान हो जाता है।",
+   "hinglish": "Formatting look badalti hai: mota, bada, centre. Letters aur matlab bilkul wahi rehte hain, bas title dekhna aasaan ho jaata hai."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Tell someone at home how you would make a notice and a slide about your school fair.",
+   "hi": "घर पर किसी को बताओ कि स्कूल मेले का नोटिस और स्लाइड तुम कैसे बनाओगे।",
+   "hinglish": "Ghar par kisi ko batao ki school mele ka notice aur slide tum kaise banaoge."
+  },
+  "checklist": [
+   {
+    "en": "Type a title and the message; the cursor shows where letters go.",
+    "hi": "शीर्षक और संदेश टाइप करो; कर्सर बताता है कि अक्षर कहाँ आएँगे।",
+    "hinglish": "Title aur message type karo; cursor batata hai ki letters kahan aayenge."
+   },
+   {
+    "en": "Select words, then format them: bold, bigger, centred.",
+    "hi": "शब्द चुनो, फिर फ़ॉर्मैट करो: मोटा, बड़ा, बीच में।",
+    "hinglish": "Words select karo, phir format karo: bold, bada, centre."
+   },
+   {
+    "en": "Insert a picture and save the file with a clear name.",
+    "hi": "चित्र डालो और फ़ाइल को साफ़ नाम से सेव करो।",
+    "hinglish": "Picture daalo aur file ko saaf naam se save karo."
+   },
+   {
+    "en": "A slide has a big title, a picture and a few points; I speak the rest.",
+    "hi": "स्लाइड पर बड़ा शीर्षक, चित्र और कुछ बिंदु; बाक़ी बातें मुझे बोलकर बतानी हैं।",
+    "hinglish": "Slide par bada title, picture aur kuch points; baaki baatein mujhe bol kar batani hain."
+   }
+  ]
+ }
+}

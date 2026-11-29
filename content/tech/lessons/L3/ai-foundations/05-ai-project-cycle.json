@@ -1,0 +1,1129 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.ai-foundations.05",
+ "level": 3,
+ "classes": [
+  9,
+  10
+ ],
+ "unit": "ai-foundations",
+ "title": {
+  "en": "The AI project cycle",
+  "hi": "एआई प्रोजेक्ट चक्र",
+  "hinglish": "AI project cycle"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.ai-foundations.04"
+ ],
+ "topics": [
+  "ai.evaluation",
+  "ai.ethics",
+  "ds.collect"
+ ],
+ "outcomes": [
+  {
+   "en": "Name the five stages of the AI project cycle in order and say what happens in each",
+   "hi": "एआई प्रोजेक्ट चक्र के पाँच चरण क्रम से बताओ और हर चरण में क्या होता है",
+   "hinglish": "AI project cycle ke paanch stages order mein batao aur har stage mein kya hota hai"
+  },
+  {
+   "en": "Write a problem statement with the 4Ws: who, what, where and why",
+   "hi": "4W (कौन, क्या, कहाँ, क्यों) से समस्या कथन लिखो",
+   "hinglish": "4Ws (who, what, where, why) se problem statement likho"
+  },
+  {
+   "en": "Explain the ethical checks a school project needs at every stage",
+   "hi": "हर चरण पर स्कूल प्रोजेक्ट में कौन-सी नैतिक जाँच चाहिए, समझाओ",
+   "hinglish": "Har stage pe school project mein kaun se ethical checks chahiye, samjhao"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, every year a few students start missing school in July, and by the half-yearly exams they are far behind. Your principal asks the computer club: \"Can AI help us notice them early?\"",
+   "hi": "{{name}}, हर साल कुछ विद्यार्थी जुलाई से स्कूल छोड़ने लगते हैं, और अर्धवार्षिक परीक्षा तक बहुत पीछे रह जाते हैं। प्रधानाचार्य कंप्यूटर क्लब से पूछते हैं: \"क्या एआई हमें उन्हें जल्दी पहचानने में मदद कर सकता है?\"",
+   "hinglish": "{{name}}, har saal kuch students July se school miss karne lagte hain, aur half-yearly exams tak bahut peeche reh jaate hain. Principal computer club se poochte hain: \"Kya AI humein unhe jaldi notice karne mein help kar sakta hai?\""
+  },
+  "question": {
+   "en": "Where would you even start, and how do you help students without labelling or hurting anyone?",
+   "hi": "शुरुआत कहाँ से करोगे, और किसी पर ठप्पा लगाए या ठेस पहुँचाए बिना मदद कैसे करोगे?",
+   "hinglish": "Shuruaat kahan se karoge, aur kisi pe label lagaye ya hurt kiye bina help kaise karoge?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "What should the club do FIRST?",
+   "hi": "क्लब को सबसे पहले क्या करना चाहिए?",
+   "hinglish": "Club ko sabse PEHLE kya karna chahiye?"
+  },
+  "options": [
+   {
+    "en": "Collect every piece of data about every student",
+    "hi": "हर विद्यार्थी का हर डेटा इकट्ठा करो",
+    "hinglish": "Har student ka har data collect karo"
+   },
+   {
+    "en": "Write down exactly what problem they are solving, for whom and why",
+    "hi": "ठीक-ठीक लिखो कि कौन-सी समस्या, किसके लिए और क्यों हल कर रहे हैं",
+    "hinglish": "Exactly likho ki kaun si problem, kiske liye aur kyun solve kar rahe hain"
+   },
+   {
+    "en": "Pick the most powerful AI model available",
+    "hi": "सबसे ताक़तवर एआई मॉडल चुनो",
+    "hinglish": "Sabse powerful AI model chuno"
+   },
+   {
+    "en": "Build a phone app to show the results",
+    "hi": "नतीजे दिखाने के लिए फ़ोन ऐप बनाओ",
+    "hinglish": "Results dikhane ke liye phone app banao"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Problem Scoping comes first. If the problem is fuzzy, you collect the wrong data and build the wrong model. Collecting \"everything\" also breaks privacy.",
+   "hi": "पहले समस्या की परिभाषा (प्रॉब्लम स्कोपिंग) आती है। समस्या धुंधली हो तो गलत डेटा इकट्ठा होगा और गलत मॉडल बनेगा। \"सब कुछ\" इकट्ठा करना निजता भी तोड़ता है।",
+   "hinglish": "Pehle Problem Scoping aata hai. Problem fuzzy ho to galat data collect hoga aur galat model banega. \"Sab kuch\" collect karna privacy bhi todta hai."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "An AI project moves through five stages, and what you learn at the end sends you back to the start.",
+    "hi": "एआई प्रोजेक्ट पाँच चरणों से गुज़रता है, और अंत में जो सीखते हो वह तुम्हें फिर शुरुआत पर ले जाता है।",
+    "hinglish": "AI project paanch stages se guzarta hai, aur end mein jo seekhte ho woh tumhe phir start pe le jaata hai."
+   },
+   "visual": "cycle:🎯 Problem Scoping|📥 Data Acquisition|🔎 Data Exploration|🧠 Modelling|📏 Evaluation",
+   "narration": {
+    "en": "It is like planning a school fete: decide the goal, gather what you need, check it, do it, then review what worked for next year.",
+    "hi": "यह स्कूल मेले की योजना जैसा है: लक्ष्य तय करो, सामान जुटाओ, जाँचो, काम करो, फिर अगले साल के लिए देखो क्या चला।",
+    "hinglish": "Yeh school fete plan karne jaisa hai: goal decide karo, saaman jutao, check karo, kaam karo, phir agle saal ke liye dekho kya chala."
+   }
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Problem Scoping: fill in the 4Ws (who, what, where, why) and turn them into one clear problem statement.",
+    "hi": "प्रॉब्लम स्कोपिंग: 4W (कौन, क्या, कहाँ, क्यों) भरो और उन्हें एक साफ़ समस्या कथन में बदलो।",
+    "hinglish": "Problem Scoping: 4Ws (who, what, where, why) bharo aur unhe ek clear problem statement mein badlo."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "The 4Ws problem canvas keeps the team honest about who is helped and what \"success\" means.",
+    "hi": "4W समस्या कैनवास टीम को साफ़ रखता है कि मदद किसकी हो रही है और \"सफलता\" का मतलब क्या है।",
+    "hinglish": "4Ws problem canvas team ko clear rakhta hai ki help kiski ho rahi hai aur \"success\" ka matlab kya hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "who",
+      "label": {
+       "en": "Who",
+       "hi": "कौन",
+       "hinglish": "Who"
+      },
+      "icon": "👥",
+      "note": {
+       "en": "stakeholders: students, class teachers, counsellor, parents",
+       "hi": "हितधारक: विद्यार्थी, कक्षा अध्यापक, काउंसलर, माता-पिता",
+       "hinglish": "stakeholders: students, class teachers, counsellor, parents"
+      }
+     },
+     {
+      "id": "what",
+      "label": {
+       "en": "What",
+       "hi": "क्या",
+       "hinglish": "What"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "students fall behind after many absences",
+       "hi": "कई बार अनुपस्थित रहने के बाद विद्यार्थी पीछे रह जाते हैं",
+       "hinglish": "bahut absences ke baad students peeche reh jaate hain"
+      }
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "Where",
+       "hi": "कहाँ",
+       "hinglish": "Where"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "our school, Classes 6 to 9, during term 1",
+       "hi": "हमारा स्कूल, कक्षा 6 से 9, पहले सत्र में",
+       "hinglish": "hamara school, Class 6 se 9, term 1 mein"
+      }
+     },
+     {
+      "id": "why",
+      "label": {
+       "en": "Why",
+       "hi": "क्यों",
+       "hinglish": "Why"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "early help from a teacher works better than help after exams",
+       "hi": "शिक्षक की जल्दी मदद परीक्षा के बाद की मदद से बेहतर है",
+       "hinglish": "teacher ki jaldi help exams ke baad ki help se behtar hai"
+      }
+     },
+     {
+      "id": "statement",
+      "label": {
+       "en": "Problem statement",
+       "hi": "समस्या कथन",
+       "hinglish": "Problem statement"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "one sentence the whole team agrees on",
+       "hi": "एक वाक्य जिस पर पूरी टीम सहमत हो",
+       "hinglish": "ek sentence jis pe poori team agree kare"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "who",
+      "what"
+     ],
+     [
+      "where",
+      "why"
+     ],
+     [
+      "statement"
+     ]
+    ],
+    "links": [
+     {
+      "from": "who",
+      "to": "statement"
+     },
+     {
+      "from": "what",
+      "to": "statement"
+     },
+     {
+      "from": "where",
+      "to": "statement"
+     },
+     {
+      "from": "why",
+      "to": "statement"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Who has the problem? The students, but also the teachers and parents who want to help them.",
+      "hi": "समस्या किसकी है? विद्यार्थियों की, पर उन शिक्षकों और माता-पिता की भी जो मदद करना चाहते हैं।",
+      "hinglish": "Problem kiski hai? Students ki, par un teachers aur parents ki bhi jo help karna chahte hain."
+     },
+     "focus": "who"
+    },
+    {
+     "narration": {
+      "en": "What is the problem? Students who miss many days fall behind in class.",
+      "hi": "समस्या क्या है? ज़्यादा दिन अनुपस्थित रहने वाले विद्यार्थी कक्षा में पीछे रह जाते हैं।",
+      "hinglish": "Problem kya hai? Zyada din absent rehne wale students class mein peeche reh jaate hain."
+     },
+     "focus": "what"
+    },
+    {
+     "narration": {
+      "en": "Where and when? In our school, Classes 6 to 9, in the first term.",
+      "hi": "कहाँ और कब? हमारे स्कूल में, कक्षा 6 से 9, पहले सत्र में।",
+      "hinglish": "Kahan aur kab? Hamare school mein, Class 6 se 9, first term mein."
+     },
+     "focus": "where"
+    },
+    {
+     "narration": {
+      "en": "Why does it matter? A teacher who checks in early can help before marks fall.",
+      "hi": "यह क्यों ज़रूरी है? जल्दी हाल पूछने वाला शिक्षक अंक गिरने से पहले मदद कर सकता है।",
+      "hinglish": "Yeh kyun zaroori hai? Jaldi haal poochne wala teacher marks girne se pehle help kar sakta hai."
+     },
+     "focus": "why"
+    },
+    {
+     "narration": {
+      "en": "Statement: \"Our students in Classes 6 to 9 fall behind when absences pile up in term 1. A good solution would alert the class teacher early, so a person can offer help.\"",
+      "hi": "कथन: \"कक्षा 6 से 9 के हमारे विद्यार्थी पहले सत्र में अनुपस्थिति बढ़ने पर पीछे रह जाते हैं। अच्छा हल कक्षा अध्यापक को जल्दी बताएगा, ताकि कोई इंसान मदद दे सके।\"",
+      "hinglish": "Statement: \"Hamare Class 6 se 9 ke students term 1 mein absences badhne pe peeche reh jaate hain. Achha solution class teacher ko jaldi alert karega, taaki ek insaan help offer kare.\""
+     },
+     "focus": "statement"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Data Acquisition and Exploration: collect only the data the purpose needs, with permission, then look at it before trusting it.",
+    "hi": "डेटा अधिग्रहण और अन्वेषण: केवल उतना डेटा लो जितना उद्देश्य के लिए ज़रूरी है, अनुमति से, फिर भरोसा करने से पहले उसे देखो।",
+    "hinglish": "Data Acquisition aur Exploration: sirf utna data lo jitna purpose ke liye zaroori hai, permission se, phir trust karne se pehle use dekho."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "The school already keeps an attendance register and marks. The team uses those, replaces names with codes, and draws charts to spot gaps and odd values.",
+    "hi": "स्कूल पहले से हाज़िरी रजिस्टर और अंक रखता है। टीम वही इस्तेमाल करती है, नामों की जगह कोड लगाती है, और कमियाँ व अजीब मान पकड़ने के लिए चार्ट बनाती है।",
+    "hinglish": "School pehle se attendance register aur marks rakhta hai. Team wahi use karti hai, naamon ki jagah codes lagati hai, aur gaps aur odd values pakadne ke liye charts banati hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "register",
+      "label": {
+       "en": "Attendance register",
+       "hi": "हाज़िरी रजिस्टर",
+       "hinglish": "Attendance register"
+      },
+      "icon": "📒",
+      "note": {
+       "en": "days present each month, by roll code",
+       "hi": "हर महीने की उपस्थिति, रोल कोड से",
+       "hinglish": "har mahine ki attendance, roll code se"
+      }
+     },
+     {
+      "id": "marks",
+      "label": {
+       "en": "Unit-test marks",
+       "hi": "यूनिट टेस्ट अंक",
+       "hinglish": "Unit-test marks"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "marks the school already records",
+       "hi": "अंक जो स्कूल पहले से रखता है",
+       "hinglish": "marks jo school pehle se record karta hai"
+      }
+     },
+     {
+      "id": "permission",
+      "label": {
+       "en": "Permission and purpose",
+       "hi": "अनुमति और उद्देश्य",
+       "hinglish": "Permission aur purpose"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "principal approves, parents are told; no caste, religion or family income",
+       "hi": "प्रधानाचार्य मंज़ूरी दें, माता-पिता को बताया जाए; जाति, धर्म या पारिवारिक आय नहीं",
+       "hinglish": "principal approve kare, parents ko bataya jaaye; caste, religion ya family income nahi"
+      }
+     },
+     {
+      "id": "clean",
+      "label": {
+       "en": "Clean",
+       "hi": "साफ़ करो",
+       "hinglish": "Clean"
+      },
+      "icon": "🧹",
+      "note": {
+       "en": "fix missing days and duplicate rows",
+       "hi": "छूटे दिन और दोहराई पंक्तियाँ ठीक करो",
+       "hinglish": "missing days aur duplicate rows theek karo"
+      }
+     },
+     {
+      "id": "explore",
+      "label": {
+       "en": "Explore",
+       "hi": "अन्वेषण",
+       "hinglish": "Explore"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "charts: absences by month vs marks",
+       "hi": "चार्ट: महीनेवार अनुपस्थिति बनाम अंक",
+       "hinglish": "charts: month-wise absences vs marks"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "register",
+      "marks"
+     ],
+     [
+      "permission"
+     ],
+     [
+      "clean",
+      "explore"
+     ]
+    ],
+    "links": [
+     {
+      "from": "register",
+      "to": "permission"
+     },
+     {
+      "from": "marks",
+      "to": "permission"
+     },
+     {
+      "from": "permission",
+      "to": "clean"
+     },
+     {
+      "from": "clean",
+      "to": "explore",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Source 1: the attendance register. Names are swapped for roll codes, so the team never sees who is who.",
+      "hi": "स्रोत 1: हाज़िरी रजिस्टर। नामों की जगह रोल कोड, ताकि टीम को पता न चले कौन कौन है।",
+      "hinglish": "Source 1: attendance register. Naam ki jagah roll codes, taaki team ko pata na chale kaun kaun hai."
+     },
+     "focus": "register"
+    },
+    {
+     "narration": {
+      "en": "Source 2: unit-test marks the school already holds. No new forms, no social media, nothing extra.",
+      "hi": "स्रोत 2: यूनिट टेस्ट के अंक जो स्कूल के पास हैं। कोई नया फ़ॉर्म नहीं, सोशल मीडिया नहीं, कुछ अतिरिक्त नहीं।",
+      "hinglish": "Source 2: unit-test marks jo school ke paas hain. Koi naya form nahi, social media nahi, kuch extra nahi."
+     },
+     "focus": "marks"
+    },
+    {
+     "narration": {
+      "en": "Before using it: the principal approves this one purpose, parents are informed, and sensitive details like caste or income stay out.",
+      "hi": "इस्तेमाल से पहले: प्रधानाचार्य इस एक उद्देश्य को मंज़ूरी देते हैं, माता-पिता को बताया जाता है, और जाति या आय जैसी संवेदनशील बातें बाहर रहती हैं।",
+      "hinglish": "Use se pehle: principal is ek purpose ko approve karte hain, parents ko inform kiya jaata hai, aur caste ya income jaisi sensitive details bahar rehti hain."
+     },
+     "focus": "permission"
+    },
+    {
+     "narration": {
+      "en": "Cleaning: a student who joined in August has no July data; that is \"missing\", not \"absent\".",
+      "hi": "सफ़ाई: अगस्त में आए विद्यार्थी का जुलाई का डेटा नहीं है; वह \"छूटा हुआ\" है, \"अनुपस्थित\" नहीं।",
+      "hinglish": "Cleaning: August mein aaye student ka July data nahi hai; woh \"missing\" hai, \"absent\" nahi."
+     },
+     "focus": "clean",
+     "values": {
+      "clean": "example: 1 row fixed"
+     }
+    },
+    {
+     "narration": {
+      "en": "Exploring: a chart shows marks tend to drop after many absent days in a month. That is a pattern worth modelling, not yet a proof of cause.",
+      "hi": "अन्वेषण: चार्ट दिखाता है कि महीने में कई दिन अनुपस्थिति के बाद अंक अक्सर गिरते हैं। यह मॉडल करने लायक पैटर्न है, कारण का सबूत अभी नहीं।",
+      "hinglish": "Exploring: chart dikhata hai ki mahine mein kai din absent rehne ke baad marks aksar girte hain. Yeh model karne layak pattern hai, cause ka proof abhi nahi."
+     },
+     "focus": "explore"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Modelling: choose a rule-based model (you write the rule) or a learning-based model (it learns the rule from past examples).",
+    "hi": "मॉडलिंग: नियम-आधारित मॉडल (नियम तुम लिखो) या सीखने-आधारित मॉडल (वह पुराने उदाहरणों से नियम सीखे) चुनो।",
+    "hinglish": "Modelling: rule-based model (rule tum likho) ya learning-based model (woh past examples se rule seekhe) chuno."
+   },
+   "visual": "compare:📏 Rule based: \"6 or more absent days in a month → tell the class teacher\"|🧠 Learning based: learns from past years which mix of absences and marks came before falling behind",
+   "narration": {
+    "en": "A simple rule is easy to explain to parents. A learned model may catch subtler patterns, but it needs more data and must be checked harder.",
+    "hi": "सरल नियम माता-पिता को समझाना आसान है। सीखा हुआ मॉडल बारीक पैटर्न पकड़ सकता है, पर उसे ज़्यादा डेटा और कड़ी जाँच चाहिए।",
+    "hinglish": "Simple rule parents ko samjhana aasaan hai. Learned model subtle patterns pakad sakta hai, par use zyada data aur kadi jaanch chahiye."
+   }
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "Evaluation: test the model on data it has never seen, count its right and wrong alerts, and let a teacher make every decision.",
+    "hi": "मूल्यांकन: मॉडल को ऐसे डेटा पर परखो जो उसने कभी नहीं देखा, सही और गलत चेतावनियाँ गिनो, और हर फ़ैसला शिक्षक को करने दो।",
+    "hinglish": "Evaluation: model ko aise data pe test karo jo usne kabhi nahi dekha, sahi aur galat alerts gino, aur har decision teacher ko karne do."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "The team hides last year's data from the model, asks it to flag students, then compares with what teachers actually saw.",
+    "hi": "टीम पिछले साल का डेटा मॉडल से छिपाकर रखती है, उससे विद्यार्थियों को चिह्नित करवाती है, फिर शिक्षकों के असली अनुभव से मिलाती है।",
+    "hinglish": "Team pichhle saal ka data model se chhupa ke rakhti hai, usse students flag karwati hai, phir teachers ne jo asal mein dekha usse milati hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "test",
+      "label": {
+       "en": "Unseen test data",
+       "hi": "अनदेखा परीक्षण डेटा",
+       "hinglish": "Unseen test data"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "last year, held back from training",
+       "hi": "पिछला साल, प्रशिक्षण से अलग रखा",
+       "hinglish": "pichhla saal, training se alag rakha"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "flags students who may need a check-in",
+       "hi": "उन विद्यार्थियों को चिह्नित करता है जिन्हें हाल पूछना चाहिए",
+       "hinglish": "un students ko flag karta hai jinka haal poochna chahiye"
+      }
+     },
+     {
+      "id": "right",
+      "label": {
+       "en": "Right alerts",
+       "hi": "सही चेतावनियाँ",
+       "hinglish": "Sahi alerts"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "flagged, and really needed help",
+       "hi": "चिह्नित, और सच में मदद चाहिए थी",
+       "hinglish": "flag hue, aur sach mein help chahiye thi"
+      }
+     },
+     {
+      "id": "wrong",
+      "label": {
+       "en": "Wrong or missed",
+       "hi": "गलत या छूटी",
+       "hinglish": "Galat ya missed"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "flagged but fine, or needed help but not flagged",
+       "hi": "चिह्नित पर ठीक थे, या मदद चाहिए थी पर छूट गए",
+       "hinglish": "flag hue par theek the, ya help chahiye thi par miss ho gaye"
+      }
+     },
+     {
+      "id": "teacher",
+      "label": {
+       "en": "Teacher decides",
+       "hi": "शिक्षक तय करते हैं",
+       "hinglish": "Teacher decide karte hain"
+      },
+      "icon": "🧑‍🏫",
+      "note": {
+       "en": "a person talks to the student; the model only suggests",
+       "hi": "एक इंसान विद्यार्थी से बात करता है; मॉडल सिर्फ़ सुझाव देता है",
+       "hinglish": "ek insaan student se baat karta hai; model sirf suggest karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "test",
+      "model"
+     ],
+     [
+      "right",
+      "wrong"
+     ],
+     [
+      "teacher"
+     ]
+    ],
+    "links": [
+     {
+      "from": "test",
+      "to": "model"
+     },
+     {
+      "from": "model",
+      "to": "right"
+     },
+     {
+      "from": "model",
+      "to": "wrong"
+     },
+     {
+      "from": "right",
+      "to": "teacher"
+     },
+     {
+      "from": "wrong",
+      "to": "teacher",
+      "label": {
+       "en": "learn and loop back",
+       "hi": "सीखो और लौटो",
+       "hinglish": "seekho aur loop back"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Test data must be new to the model, or the score is like marking a test whose answers you already saw.",
+      "hi": "परीक्षण डेटा मॉडल के लिए नया होना चाहिए, वरना अंक ऐसे हैं जैसे उत्तर पहले देखकर दी गई परीक्षा।",
+      "hinglish": "Test data model ke liye naya hona chahiye, warna score aisa hai jaise answers pehle dekh ke diya gaya test."
+     },
+     "focus": "test"
+    },
+    {
+     "narration": {
+      "en": "In our example the model flags 40 students from last year's records.",
+      "hi": "हमारे उदाहरण में मॉडल पिछले साल के रिकॉर्ड से 40 विद्यार्थी चिह्नित करता है।",
+      "hinglish": "Hamare example mein model pichhle saal ke records se 40 students flag karta hai."
+     },
+     "focus": "model",
+     "values": {
+      "model": "40 flagged"
+     }
+    },
+    {
+     "narration": {
+      "en": "Teachers confirm 28 of them really were falling behind.",
+      "hi": "शिक्षक पुष्टि करते हैं कि उनमें से 28 सच में पीछे रह रहे थे।",
+      "hinglish": "Teachers confirm karte hain ki unme se 28 sach mein peeche reh rahe the."
+     },
+     "focus": "right",
+     "values": {
+      "model": "40 flagged",
+      "right": "28"
+     }
+    },
+    {
+     "narration": {
+      "en": "12 were fine, and 5 students who struggled were never flagged. Missing a student who needs help is the costlier mistake here.",
+      "hi": "12 ठीक थे, और 5 संघर्ष करने वाले विद्यार्थी कभी चिह्नित नहीं हुए। मदद चाहने वाले को चूकना यहाँ ज़्यादा महँगी गलती है।",
+      "hinglish": "12 theek the, aur 5 struggle karne wale students kabhi flag nahi hue. Help chahne wale ko miss karna yahan zyada costly galti hai."
+     },
+     "focus": "wrong",
+     "values": {
+      "model": "40 flagged",
+      "right": "28",
+      "wrong": "12 wrong + 5 missed"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the team adjusts the rule and goes round the cycle again. A flag is never a label: the teacher only offers help, kindly and privately.",
+      "hi": "इसलिए टीम नियम बदलकर फिर चक्र घूमती है। चिह्न कभी ठप्पा नहीं है: शिक्षक बस प्यार से, अकेले में मदद देते हैं।",
+      "hinglish": "Isliye team rule adjust karke cycle phir ghoomti hai. Flag kabhi label nahi hai: teacher sirf pyaar se, private mein help offer karte hain."
+     },
+     "focus": "teacher",
+     "values": {
+      "model": "40 flagged",
+      "right": "28",
+      "wrong": "12 wrong + 5 missed"
+     }
+    }
+   ]
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Why scoping comes before data",
+    "hi": "डेटा से पहले स्कोपिंग क्यों",
+    "hinglish": "Data se pehle scoping kyun"
+   },
+   "body": {
+    "en": "The problem statement decides everything after it: which data is relevant, what the model must predict, and how you will judge success. A team that starts with \"let us collect data and see\" usually collects too much, misses what matters, and cannot say whether the project worked.",
+    "hi": "समस्या कथन आगे की हर बात तय करता है: कौन-सा डेटा काम का है, मॉडल क्या अनुमान लगाए, और सफलता कैसे आँकी जाए। जो टीम \"डेटा इकट्ठा करके देखते हैं\" से शुरू करती है, वह अक्सर बहुत ज़्यादा इकट्ठा करती है, ज़रूरी चीज़ चूकती है, और बता नहीं पाती कि प्रोजेक्ट सफल हुआ या नहीं।",
+    "hinglish": "Problem statement aage ki har cheez decide karta hai: kaun sa data relevant hai, model kya predict kare, aur success kaise judge ho. Jo team \"data collect karke dekhte hain\" se shuru karti hai, woh aksar bahut zyada collect karti hai, zaroori cheez miss karti hai, aur bata nahi paati ki project kaam kiya ya nahi."
+   },
+   "analogy": {
+    "en": "Like writing a shopping list before going to the market: without it you come home with a full bag and still no atta.",
+    "hi": "जैसे बाज़ार जाने से पहले सामान की सूची लिखना: उसके बिना थैला भरा आता है पर आटा फिर भी नहीं।",
+    "hinglish": "Jaise market jaane se pehle shopping list likhna: uske bina thaila bhar ke aata hai par atta phir bhi nahi."
+   },
+   "limit": {
+    "en": "A shopping list rarely changes, but a problem statement often gets rewritten after Evaluation shows you misunderstood the problem.",
+    "hi": "सूची कम ही बदलती है, पर मूल्यांकन के बाद समस्या कथन अक्सर दोबारा लिखा जाता है जब पता चलता है कि समस्या गलत समझी थी।",
+    "hinglish": "List kam hi badalti hai, par Evaluation ke baad problem statement aksar dobara likha jaata hai jab pata chalta hai ki problem galat samjhi thi."
+   },
+   "realExample": {
+    "en": "The CBSE Artificial Intelligence course for Classes 9 and 10 teaches this same cycle with a 4Ws problem canvas.",
+    "hi": "कक्षा 9 और 10 का CBSE आर्टिफ़िशियल इंटेलिजेंस कोर्स यही चक्र 4W समस्या कैनवास के साथ पढ़ाता है।",
+    "hinglish": "Class 9 aur 10 ka CBSE Artificial Intelligence course yahi cycle 4Ws problem canvas ke saath padhata hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Ethics at every stage, not only at the end",
+    "hi": "नैतिकता हर चरण पर, सिर्फ़ अंत में नहीं",
+    "hinglish": "Ethics har stage pe, sirf end mein nahi"
+   },
+   "body": {
+    "en": "Scoping: will this help the students, or could it shame them? Acquisition: use only data needed for this purpose, with permission; leave out sensitive details. Exploration: check whether some groups are missing or under-counted. Modelling: prefer a model you can explain. Evaluation: check errors for every group, and keep a human in charge of each decision.",
+    "hi": "स्कोपिंग: यह विद्यार्थियों की मदद करेगा या उन्हें शर्मिंदा कर सकता है? अधिग्रहण: केवल इस उद्देश्य के लिए ज़रूरी डेटा, अनुमति से; संवेदनशील बातें बाहर। अन्वेषण: कहीं कुछ समूह छूटे या कम तो नहीं? मॉडलिंग: समझाया जा सके ऐसा मॉडल चुनो। मूल्यांकन: हर समूह की गलतियाँ जाँचो, और हर फ़ैसला इंसान के हाथ में रखो।",
+    "hinglish": "Scoping: yeh students ki help karega ya unhe sharminda kar sakta hai? Acquisition: sirf is purpose ke liye zaroori data, permission se; sensitive details bahar. Exploration: kahin kuch groups missing ya kam to nahi? Modelling: explain ho sake aisa model chuno. Evaluation: har group ki errors check karo, aur har decision insaan ke haath mein rakho."
+   },
+   "analogy": {
+    "en": "Like a doctor who asks for consent before a test, uses the result only for your treatment, and still talks to you before deciding.",
+    "hi": "जैसे डॉक्टर जाँच से पहले सहमति लेते हैं, नतीजा सिर्फ़ इलाज के लिए इस्तेमाल करते हैं, और फ़ैसले से पहले तुमसे बात करते हैं।",
+    "hinglish": "Jaise doctor test se pehle consent lete hain, result sirf treatment ke liye use karte hain, aur decide karne se pehle tumse baat karte hain."
+   },
+   "limit": {
+    "en": "A doctor is trained and licensed for these judgements; a school project team must build its own checks and ask the principal and parents.",
+    "hi": "डॉक्टर इन फ़ैसलों के लिए प्रशिक्षित और लाइसेंसधारी होते हैं; स्कूल टीम को अपनी जाँच खुद बनानी होती है और प्रधानाचार्य व माता-पिता से पूछना होता है।",
+    "hinglish": "Doctor in decisions ke liye trained aur licensed hote hain; school team ko apne checks khud banane padte hain aur principal aur parents se poochna padta hai."
+   },
+   "realExample": {
+    "en": "India's Digital Personal Data Protection Act, 2023 needs verifiable consent from a parent before processing a child's personal data.",
+    "hi": "भारत का डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 बच्चे का व्यक्तिगत डेटा प्रोसेस करने से पहले माता-पिता की सत्यापित सहमति माँगता है।",
+    "hinglish": "India ka Digital Personal Data Protection Act, 2023 bachche ka personal data process karne se pehle parent ki verifiable consent maangta hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Evaluation closes the loop",
+    "hi": "मूल्यांकन चक्र पूरा करता है",
+    "hinglish": "Evaluation loop band karta hai"
+   },
+   "body": {
+    "en": "Evaluation is not a final exam you pass once. Its results tell you what to change: a better rule, more or cleaner data, or even a different problem statement. Then you go round again. Real AI systems keep being evaluated after they are deployed, because the world they work in keeps changing.",
+    "hi": "मूल्यांकन कोई अंतिम परीक्षा नहीं जो एक बार पास हो जाए। उसके नतीजे बताते हैं क्या बदलना है: बेहतर नियम, ज़्यादा या साफ़ डेटा, या नया समस्या कथन भी। फिर चक्र दोबारा। असली एआई सिस्टम लागू होने के बाद भी परखे जाते रहते हैं, क्योंकि दुनिया बदलती रहती है।",
+    "hinglish": "Evaluation koi final exam nahi jo ek baar pass ho jaaye. Uske results batate hain kya badalna hai: better rule, zyada ya cleaner data, ya naya problem statement bhi. Phir cycle dobara. Real AI systems deploy hone ke baad bhi evaluate hote rehte hain, kyunki duniya badalti rehti hai."
+   },
+   "analogy": {
+    "en": "Like a cricket team watching the match video after every game, then changing practice for the next one.",
+    "hi": "जैसे क्रिकेट टीम हर मैच के बाद वीडियो देखती है, फिर अगले मैच के लिए अभ्यास बदलती है।",
+    "hinglish": "Jaise cricket team har match ke baad video dekhti hai, phir agle match ke liye practice badalti hai."
+   },
+   "limit": {
+    "en": "A team can replay the same match video; an AI model must be tested on new data each time, or it just remembers the answers.",
+    "hi": "टीम वही वीडियो दोबारा देख सकती है; एआई मॉडल को हर बार नए डेटा पर परखना होता है, वरना वह बस उत्तर याद कर लेता है।",
+    "hinglish": "Team wahi video dobara dekh sakti hai; AI model ko har baar naye data pe test karna padta hai, warna woh bas answers yaad kar leta hai."
+   },
+   "realExample": {
+    "en": "In the example, the 5 missed students matter more than the 12 extra alerts: an extra alert costs a friendly chat, a missed student costs a term.",
+    "hi": "उदाहरण में 5 छूटे विद्यार्थी 12 अतिरिक्त चेतावनियों से ज़्यादा मायने रखते हैं: अतिरिक्त चेतावनी की कीमत एक दोस्ताना बातचीत है, छूटे विद्यार्थी की कीमत एक सत्र।",
+    "hinglish": "Example mein 5 missed students 12 extra alerts se zyada matter karte hain: extra alert ki keemat ek friendly chat hai, missed student ki keemat ek term."
+   },
+   "advanced": {
+    "en": "The usual split is to train on one part of the data and test on the rest. Counting right alerts, wrong alerts and misses is the confusion matrix, which you meet in the machine-learning unit.",
+    "hi": "आम तरीका है डेटा के एक हिस्से पर प्रशिक्षण और बाक़ी पर परीक्षण। सही, गलत और छूटी चेतावनियाँ गिनना कन्फ़्यूज़न मैट्रिक्स है, जो मशीन लर्निंग यूनिट में मिलेगा।",
+    "hinglish": "Usual split hai data ke ek hisse pe train aur baaki pe test. Sahi alerts, galat alerts aur misses ginna confusion matrix hai, jo machine-learning unit mein milega."
+   }
+  }
+ ],
+ "play": {
+  "lab": "data-lab",
+  "config": {
+   "mode": "corr",
+   "corr": "study"
+  },
+  "goal": {
+   "en": "Be the Data Exploration stage: read how strongly study hours and marks go together (r), then say in one line why a pattern in data is not yet proof of a cause.",
+   "hi": "डेटा अन्वेषण चरण बनो: पढ़ाई के घंटे और अंक कितना साथ चलते हैं (r) पढ़ो, फिर एक पंक्ति में बताओ कि डेटा का पैटर्न अभी कारण का सबूत क्यों नहीं है।",
+   "hinglish": "Data Exploration stage bano: study hours aur marks kitna saath chalte hain (r) padho, phir ek line mein batao ki data ka pattern abhi cause ka proof kyun nahi hai."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Problem scoping",
+   "en": "Problem scoping",
+   "hi": "प्रॉब्लम स्कोपिंग (समस्या की परिभाषा)",
+   "hinglish": "Problem scoping",
+   "does": {
+    "en": "defines who, what, where and why before any data or code",
+    "hi": "डेटा या कोड से पहले कौन, क्या, कहाँ और क्यों तय करता है",
+    "hinglish": "data ya code se pehle who, what, where aur why decide karta hai"
+   },
+   "where": {
+    "en": "the first stage of every AI project",
+    "hi": "हर एआई प्रोजेक्ट का पहला चरण",
+    "hinglish": "har AI project ka pehla stage"
+   }
+  },
+  {
+   "term": "Data acquisition",
+   "en": "Data acquisition",
+   "hi": "डेटा अधिग्रहण",
+   "hinglish": "Data acquisition",
+   "does": {
+    "en": "collects the data the problem needs, from reliable sources, with permission",
+    "hi": "भरोसेमंद स्रोतों से, अनुमति के साथ, ज़रूरी डेटा इकट्ठा करता है",
+    "hinglish": "reliable sources se, permission ke saath, zaroori data collect karta hai"
+   },
+   "where": {
+    "en": "registers, surveys, sensors, open government datasets",
+    "hi": "रजिस्टर, सर्वे, सेंसर, खुले सरकारी डेटासेट",
+    "hinglish": "registers, surveys, sensors, open government datasets"
+   }
+  },
+  {
+   "term": "Data exploration",
+   "en": "Data exploration",
+   "hi": "डेटा अन्वेषण",
+   "hinglish": "Data exploration",
+   "does": {
+    "en": "cleans the data and uses charts to find patterns, gaps and odd values",
+    "hi": "डेटा साफ़ करता है और चार्ट से पैटर्न, कमियाँ व अजीब मान ढूँढता है",
+    "hinglish": "data clean karta hai aur charts se patterns, gaps aur odd values dhoondhta hai"
+   },
+   "where": {
+    "en": "spreadsheets and charts, before any model",
+    "hi": "स्प्रेडशीट और चार्ट, किसी मॉडल से पहले",
+    "hinglish": "spreadsheets aur charts, kisi model se pehle"
+   }
+  },
+  {
+   "term": "Modelling",
+   "en": "Modelling",
+   "hi": "मॉडलिंग",
+   "hinglish": "Modelling",
+   "does": {
+    "en": "builds a rule-based or learning-based model that makes the prediction",
+    "hi": "नियम-आधारित या सीखने-आधारित मॉडल बनाता है जो अनुमान लगाता है",
+    "hinglish": "rule-based ya learning-based model banata hai jo prediction karta hai"
+   },
+   "where": {
+    "en": "the fourth stage of the cycle",
+    "hi": "चक्र का चौथा चरण",
+    "hinglish": "cycle ka chautha stage"
+   }
+  },
+  {
+   "term": "Evaluation",
+   "en": "Evaluation",
+   "hi": "मूल्यांकन",
+   "hinglish": "Evaluation",
+   "does": {
+    "en": "tests the model on unseen data and counts its right and wrong answers",
+    "hi": "मॉडल को अनदेखे डेटा पर परखता है और सही-गलत उत्तर गिनता है",
+    "hinglish": "model ko unseen data pe test karta hai aur sahi-galat answers ginta hai"
+   },
+   "where": {
+    "en": "the last stage, which loops back to the first",
+    "hi": "अंतिम चरण, जो पहले चरण पर लौटता है",
+    "hinglish": "last stage, jo pehle stage pe loop back karta hai"
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Pick a real problem in your school (for example, food wasted in the canteen). Write its 4Ws and a one-line problem statement, list two data sources you could use with permission, and one thing you would leave out for privacy.",
+   "hi": "अपने स्कूल की कोई असली समस्या चुनो (जैसे कैंटीन में बर्बाद खाना)। उसके 4W और एक पंक्ति का समस्या कथन लिखो, अनुमति से इस्तेमाल हो सकने वाले दो डेटा स्रोत बताओ, और निजता के लिए एक चीज़ जो छोड़ोगे।",
+   "hinglish": "Apne school ki koi real problem chuno (jaise canteen mein waste hone wala khana). Uske 4Ws aur ek line ka problem statement likho, permission se use ho sakne wale do data sources batao, aur privacy ke liye ek cheez jo chhodoge."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the stages of the AI project cycle in order.",
+     "hi": "एआई प्रोजेक्ट चक्र के चरण क्रम में लगाओ।",
+     "hinglish": "AI project cycle ke stages order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Data Exploration",
+      "hi": "डेटा अन्वेषण",
+      "hinglish": "Data Exploration"
+     },
+     {
+      "en": "Problem Scoping",
+      "hi": "प्रॉब्लम स्कोपिंग",
+      "hinglish": "Problem Scoping"
+     },
+     {
+      "en": "Evaluation",
+      "hi": "मूल्यांकन",
+      "hinglish": "Evaluation"
+     },
+     {
+      "en": "Data Acquisition",
+      "hi": "डेटा अधिग्रहण",
+      "hinglish": "Data Acquisition"
+     },
+     {
+      "en": "Modelling",
+      "hi": "मॉडलिंग",
+      "hinglish": "Modelling"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     0,
+     4,
+     2
+    ],
+    "explain": {
+     "en": "Scope the problem, acquire data, explore it, build the model, evaluate it, then loop back.",
+     "hi": "समस्या तय करो, डेटा लो, उसे जाँचो, मॉडल बनाओ, परखो, फिर लौटो।",
+     "hinglish": "Problem scope karo, data lo, explore karo, model banao, evaluate karo, phir loop back."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each stage with what the attendance team does in it.",
+     "hi": "हर चरण को उस काम से मिलाओ जो हाज़िरी टीम उसमें करती है।",
+     "hinglish": "Har stage ko us kaam se milao jo attendance team usme karti hai."
+    },
+    "options": {
+     "left": [
+      "Problem Scoping",
+      "Data Acquisition",
+      "Data Exploration",
+      "Evaluation"
+     ],
+     "right": [
+      {
+       "en": "Draws a chart of absences by month",
+       "hi": "महीनेवार अनुपस्थिति का चार्ट बनाती है",
+       "hinglish": "Month-wise absences ka chart banati hai"
+      },
+      {
+       "en": "Tests the model on last year's held-back records",
+       "hi": "पिछले साल के अलग रखे रिकॉर्ड पर मॉडल परखती है",
+       "hinglish": "Pichhle saal ke held-back records pe model test karti hai"
+      },
+      {
+       "en": "Writes who is affected and why early help matters",
+       "hi": "लिखती है कौन प्रभावित है और जल्दी मदद क्यों ज़रूरी है",
+       "hinglish": "Likhti hai kaun affected hai aur jaldi help kyun zaroori hai"
+      },
+      {
+       "en": "Gets the attendance register with the principal's permission",
+       "hi": "प्रधानाचार्य की अनुमति से हाज़िरी रजिस्टर लेती है",
+       "hinglish": "Principal ki permission se attendance register leti hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "Scoping = 4Ws; acquisition = getting permitted data; exploration = charts and cleaning; evaluation = testing on unseen data.",
+     "hi": "स्कोपिंग = 4W; अधिग्रहण = अनुमति वाला डेटा लेना; अन्वेषण = चार्ट और सफ़ाई; मूल्यांकन = अनदेखे डेटा पर परीक्षण।",
+     "hinglish": "Scoping = 4Ws; acquisition = permitted data lena; exploration = charts aur cleaning; evaluation = unseen data pe testing."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "multi",
+    "prompt": {
+     "en": "Which data is right for the attendance project? (choose all)",
+     "hi": "हाज़िरी प्रोजेक्ट के लिए कौन-सा डेटा सही है? (सभी चुनो)",
+     "hinglish": "Attendance project ke liye kaun sa data sahi hai? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Monthly attendance, with names replaced by codes",
+      "hi": "महीनेवार हाज़िरी, नामों की जगह कोड",
+      "hinglish": "Monthly attendance, naam ki jagah codes"
+     },
+     {
+      "en": "Unit-test marks the school already records",
+      "hi": "यूनिट टेस्ट अंक जो स्कूल पहले से रखता है",
+      "hinglish": "Unit-test marks jo school pehle se record karta hai"
+     },
+     {
+      "en": "Students' private social media posts",
+      "hi": "विद्यार्थियों की निजी सोशल मीडिया पोस्ट",
+      "hinglish": "Students ki private social media posts"
+     },
+     {
+      "en": "Each family's religion and income",
+      "hi": "हर परिवार का धर्म और आय",
+      "hinglish": "Har family ka religion aur income"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": {
+     "en": "Use only data the purpose needs and the school holds with permission. Social media and sensitive family details are not needed and could cause unfair labels.",
+     "hi": "केवल वह डेटा जो उद्देश्य के लिए ज़रूरी है और स्कूल के पास अनुमति से है। सोशल मीडिया और संवेदनशील पारिवारिक जानकारी ज़रूरी नहीं, और अन्यायपूर्ण ठप्पे लगा सकती है।",
+     "hinglish": "Sirf woh data jo purpose ke liye zaroori hai aur school ke paas permission se hai. Social media aur sensitive family details zaroori nahi, aur unfair labels laga sakti hain."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "A canteen team wants to cut food waste. While exploring a month of data they see Fridays have no entries at all. What should they do?",
+     "hi": "कैंटीन टीम खाने की बर्बादी घटाना चाहती है। एक महीने का डेटा देखते हुए उन्हें शुक्रवार की कोई प्रविष्टि नहीं मिलती। उन्हें क्या करना चाहिए?",
+     "hinglish": "Canteen team food waste kam karna chahti hai. Ek mahine ka data explore karte hue unhe Fridays ki koi entry nahi milti. Unhe kya karna chahiye?"
+    },
+    "options": [
+     {
+      "en": "Treat Friday waste as zero and start modelling",
+      "hi": "शुक्रवार की बर्बादी शून्य मानकर मॉडलिंग शुरू करो",
+      "hinglish": "Friday waste zero maan ke modelling shuru karo"
+     },
+     {
+      "en": "Find out why Fridays are missing, and fix or collect that data before modelling",
+      "hi": "पता करो शुक्रवार क्यों छूटे, और मॉडलिंग से पहले वह डेटा ठीक करो या इकट्ठा करो",
+      "hinglish": "Pata karo Fridays kyun missing hain, aur modelling se pehle woh data theek karo ya collect karo"
+     },
+     {
+      "en": "Delete the whole month",
+      "hi": "पूरा महीना मिटा दो",
+      "hinglish": "Poora mahina delete kar do"
+     },
+     {
+      "en": "Skip to Evaluation",
+      "hi": "सीधे मूल्यांकन पर जाओ",
+      "hinglish": "Seedha Evaluation pe jao"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Missing is not zero. Exploration exists to catch gaps like this; maybe the canteen is shut on Fridays, or nobody filled the sheet. Either way the model needs to know.",
+     "hi": "छूटा हुआ शून्य नहीं है। अन्वेषण ऐसी कमियाँ पकड़ने के लिए ही है; शायद कैंटीन शुक्रवार बंद रहती है, या किसी ने शीट नहीं भरी। दोनों हालत में मॉडल को पता होना चाहिए।",
+     "hinglish": "Missing zero nahi hai. Exploration aise gaps pakadne ke liye hi hai; shayad canteen Friday band rehti hai, ya kisi ne sheet nahi bhari. Dono case mein model ko pata hona chahiye."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "Why must the model be tested on data it did not learn from?",
+     "hi": "मॉडल को उस डेटा पर क्यों परखना चाहिए जिससे उसने नहीं सीखा?",
+     "hinglish": "Model ko us data pe kyun test karna chahiye jisse usne nahi seekha?"
+    },
+    "options": [
+     {
+      "en": "So the test runs faster",
+      "hi": "ताकि परीक्षण तेज़ चले",
+      "hinglish": "Taaki test fast chale"
+     },
+     {
+      "en": "Because old data is always wrong",
+      "hi": "क्योंकि पुराना डेटा हमेशा गलत होता है",
+      "hinglish": "Kyunki purana data hamesha galat hota hai"
+     },
+     {
+      "en": "To see whether it works on new students, not just remembered ones",
+      "hi": "यह देखने के लिए कि वह नए विद्यार्थियों पर चलता है, सिर्फ़ याद किए हुओं पर नहीं",
+      "hinglish": "Yeh dekhne ke liye ki woh naye students pe kaam karta hai, sirf yaad kiye hue pe nahi"
+     },
+     {
+      "en": "Because the law says so",
+      "hi": "क्योंकि क़ानून ऐसा कहता है",
+      "hinglish": "Kyunki law aisa kehta hai"
+     }
+    ],
+    "answer": 2,
+    "explain": {
+     "en": "A model tested on its own training data can score high just by remembering. Unseen data shows how it will behave in real use.",
+     "hi": "अपने प्रशिक्षण डेटा पर परखा मॉडल सिर्फ़ याद करके ऊँचे अंक ला सकता है। अनदेखा डेटा दिखाता है कि वह असल में कैसा चलेगा।",
+     "hinglish": "Apne training data pe test hua model sirf yaad karke high score la sakta hai. Unseen data dikhata hai ki woh real use mein kaisa chalega."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "short",
+    "prompt": {
+     "en": "The model flags a student. Who should make the final decision about what happens next? (one word)",
+     "hi": "मॉडल एक विद्यार्थी को चिह्नित करता है। आगे क्या हो, इसका अंतिम फ़ैसला कौन करे? (एक शब्द)",
+     "hinglish": "Model ek student ko flag karta hai. Aage kya ho, iska final decision kaun kare? (ek word)"
+    },
+    "answer": [
+     "teacher",
+     "a teacher",
+     "the teacher",
+     "class teacher",
+     "human",
+     "a human",
+     "person",
+     "शिक्षक",
+     "अध्यापक",
+     "insaan"
+    ],
+    "explain": {
+     "en": "A person, usually the class teacher, decides. The model only suggests who might need a check-in.",
+     "hi": "एक इंसान, आमतौर पर कक्षा अध्यापक, तय करता है। मॉडल सिर्फ़ सुझाता है किसका हाल पूछना चाहिए।",
+     "hinglish": "Ek insaan, usually class teacher, decide karta hai. Model sirf suggest karta hai kiska haal poochna chahiye."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain the AI project cycle to a friend using the attendance example.",
+   "hi": "हाज़िरी के उदाहरण से किसी दोस्त को एआई प्रोजेक्ट चक्र समझाओ।",
+   "hinglish": "Attendance example se kisi dost ko AI project cycle samjhao."
+  },
+  "checklist": [
+   {
+    "en": "Problem Scoping: the 4Ws and a one-line problem statement",
+    "hi": "प्रॉब्लम स्कोपिंग: 4W और एक पंक्ति का समस्या कथन",
+    "hinglish": "Problem Scoping: 4Ws aur ek line ka problem statement"
+   },
+   {
+    "en": "Acquisition and Exploration: only permitted, needed data, cleaned and charted",
+    "hi": "अधिग्रहण और अन्वेषण: केवल अनुमति वाला, ज़रूरी डेटा, साफ़ करके चार्ट में",
+    "hinglish": "Acquisition aur Exploration: sirf permitted, zaroori data, clean karke chart mein"
+   },
+   {
+    "en": "Modelling: a rule-based or learning-based model",
+    "hi": "मॉडलिंग: नियम-आधारित या सीखने-आधारित मॉडल",
+    "hinglish": "Modelling: rule-based ya learning-based model"
+   },
+   {
+    "en": "Evaluation on unseen data, a teacher decides, and the cycle repeats",
+    "hi": "अनदेखे डेटा पर मूल्यांकन, शिक्षक तय करते हैं, और चक्र दोहराता है",
+    "hinglish": "Unseen data pe evaluation, teacher decide karte hain, aur cycle repeat hoti hai"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence (subject code 417) curriculum, AI project cycle",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "UNESCO — Recommendation on the Ethics of Artificial Intelligence (2021)",
+   "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+   "licence": "fact reference"
+  },
+  {
+   "title": "MeitY — Digital Personal Data Protection Act, 2023",
+   "url": "https://www.meity.gov.in/data-protection-framework",
+   "licence": "fact reference"
+  }
+ ]
+}

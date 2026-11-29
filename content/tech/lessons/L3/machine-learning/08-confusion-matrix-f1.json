@@ -1,0 +1,870 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.machine-learning.08",
+ "level": 3,
+ "classes": [
+  11
+ ],
+ "unit": "machine-learning",
+ "title": {
+  "en": "Confusion matrix, precision, recall and F1",
+  "hi": "कन्फ़्यूज़न मैट्रिक्स, प्रिसिज़न, रिकॉल और F1",
+  "hinglish": "Confusion matrix, precision, recall aur F1"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.machine-learning.07"
+ ],
+ "topics": [
+  "ai.evaluation",
+  "ai.ml-supervised"
+ ],
+ "outcomes": [
+  {
+   "en": "Build a 2×2 confusion matrix from a classifier's results",
+   "hi": "किसी क्लासिफ़ायर के नतीजों से 2×2 कन्फ़्यूज़न मैट्रिक्स बनाओ",
+   "hinglish": "Classifier ke results se 2×2 confusion matrix banao"
+  },
+  {
+   "en": "Compute accuracy, precision, recall and F1 step by step",
+   "hi": "एक-एक कदम से एक्यूरेसी, प्रिसिज़न, रिकॉल और F1 निकालो",
+   "hinglish": "Step by step accuracy, precision, recall aur F1 nikalo"
+  },
+  {
+   "en": "Choose which metric matters for a given problem and justify it",
+   "hi": "किसी समस्या के लिए कौन-सा मापदंड ज़रूरी है, चुनो और कारण दो",
+   "hinglish": "Kisi problem ke liye kaun sa metric zaroori hai, chuno aur reason do"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, your phone's SMS app moves \"You have won ₹10 lakh, click here\" into spam. Nice. But last week it also hid the OTP message from your bank.",
+   "hi": "{{name}}, तुम्हारे फ़ोन का SMS ऐप \"आपने ₹10 लाख जीते, यहाँ क्लिक करें\" को स्पैम में डाल देता है। बढ़िया। पर पिछले हफ़्ते उसने बैंक का OTP संदेश भी छिपा दिया।",
+   "hinglish": "{{name}}, tumhare phone ka SMS app \"Aapne ₹10 lakh jeete, yahan click karein\" ko spam mein daal deta hai. Badhiya. Par pichhle hafte usne bank ka OTP message bhi chhupa diya."
+  },
+  "question": {
+   "en": "The filter is \"96% accurate\". So is it good? Which of its mistakes hurts you more?",
+   "hi": "फ़िल्टर \"96% सटीक\" है। तो क्या वह अच्छा है? उसकी कौन-सी गलती तुम्हें ज़्यादा चोट पहुँचाती है?",
+   "hinglish": "Filter \"96% accurate\" hai. To kya woh achha hai? Uski kaun si galti tumhe zyada hurt karti hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Out of 1000 SMS, 100 are spam. A lazy filter marks EVERY message \"not spam\". What is its accuracy?",
+   "hi": "1000 SMS में 100 स्पैम हैं। एक आलसी फ़िल्टर हर संदेश को \"स्पैम नहीं\" बताता है। उसकी एक्यूरेसी कितनी है?",
+   "hinglish": "1000 SMS mein 100 spam hain. Ek lazy filter HAR message ko \"not spam\" bolta hai. Uski accuracy kitni hai?"
+  },
+  "options": [
+   {
+    "en": "0%, it caught nothing",
+    "hi": "0%, उसने कुछ नहीं पकड़ा",
+    "hinglish": "0%, usne kuch nahi pakda"
+   },
+   {
+    "en": "10%",
+    "hi": "10%",
+    "hinglish": "10%"
+   },
+   {
+    "en": "90%",
+    "hi": "90%",
+    "hinglish": "90%"
+   },
+   {
+    "en": "50%",
+    "hi": "50%",
+    "hinglish": "50%"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "It is right on all 900 normal messages: 900 ÷ 1000 = 90%. Yet it catches zero spam. That is why accuracy alone can fool you, and why we need precision and recall.",
+   "hi": "वह सभी 900 सामान्य संदेशों पर सही है: 900 ÷ 1000 = 90%। फिर भी एक भी स्पैम नहीं पकड़ता। इसीलिए अकेली एक्यूरेसी धोखा दे सकती है, और प्रिसिज़न व रिकॉल चाहिए।",
+   "hinglish": "Woh saare 900 normal messages pe sahi hai: 900 ÷ 1000 = 90%. Phir bhi zero spam pakadta hai. Isiliye akeli accuracy dhokha de sakti hai, aur precision aur recall chahiye."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Each prediction is compared with the truth: it is right in one of two ways, or wrong in one of two ways.",
+    "hi": "हर अनुमान को सच से मिलाया जाता है: वह दो तरह से सही, या दो तरह से गलत हो सकता है।",
+    "hinglish": "Har prediction ko sach se milaya jaata hai: woh do tarah se sahi, ya do tarah se galat ho sakta hai."
+   },
+   "visual": "flow:📩 An SMS arrives|🤖 Filter predicts spam or not spam|🏷️ The truth: was it really spam?|🧮 Count it in one of four boxes",
+   "narration": {
+    "en": "\"Positive\" means the filter said spam. \"True\" or \"false\" says whether that call was right.",
+    "hi": "\"पॉज़िटिव\" का मतलब फ़िल्टर ने स्पैम कहा। \"ट्रू\" या \"फ़ॉल्स\" बताता है कि वह फ़ैसला सही था या नहीं।",
+    "hinglish": "\"Positive\" ka matlab filter ne spam kaha. \"True\" ya \"false\" batata hai ki woh call sahi thi ya nahi."
+   }
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "The confusion matrix puts all 1000 results into four boxes: TP, FN, FP and TN.",
+    "hi": "कन्फ़्यूज़न मैट्रिक्स सभी 1000 नतीजों को चार खानों में रखता है: TP, FN, FP और TN।",
+    "hinglish": "Confusion matrix saare 1000 results ko chaar boxes mein rakhta hai: TP, FN, FP aur TN."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Rows are the truth, columns are the filter's call. In our test: 100 messages were really spam and 900 were not; the filter flagged 95.",
+    "hi": "पंक्तियाँ सच हैं, स्तंभ फ़िल्टर का फ़ैसला। हमारे परीक्षण में: 100 संदेश सच में स्पैम थे और 900 नहीं; फ़िल्टर ने 95 को स्पैम कहा।",
+    "hinglish": "Rows sach hain, columns filter ka call. Hamare test mein: 100 messages sach mein spam the aur 900 nahi; filter ne 95 flag kiye."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tp",
+      "label": {
+       "en": "True positive (TP)",
+       "hi": "ट्रू पॉज़िटिव (TP)",
+       "hinglish": "True positive (TP)"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "really spam, filter said spam",
+       "hi": "सच में स्पैम, फ़िल्टर ने स्पैम कहा",
+       "hinglish": "sach mein spam, filter ne spam kaha"
+      }
+     },
+     {
+      "id": "fn",
+      "label": {
+       "en": "False negative (FN)",
+       "hi": "फ़ॉल्स नेगेटिव (FN)",
+       "hinglish": "False negative (FN)"
+      },
+      "icon": "🕳️",
+      "note": {
+       "en": "really spam, filter let it into the inbox",
+       "hi": "सच में स्पैम, फ़िल्टर ने इनबॉक्स में जाने दिया",
+       "hinglish": "sach mein spam, filter ne inbox mein jaane diya"
+      }
+     },
+     {
+      "id": "fp",
+      "label": {
+       "en": "False positive (FP)",
+       "hi": "फ़ॉल्स पॉज़िटिव (FP)",
+       "hinglish": "False positive (FP)"
+      },
+      "icon": "🚨",
+      "note": {
+       "en": "a real message wrongly sent to spam",
+       "hi": "असली संदेश गलती से स्पैम में",
+       "hinglish": "real message galti se spam mein"
+      }
+     },
+     {
+      "id": "tn",
+      "label": {
+       "en": "True negative (TN)",
+       "hi": "ट्रू नेगेटिव (TN)",
+       "hinglish": "True negative (TN)"
+      },
+      "icon": "📬",
+      "note": {
+       "en": "a real message, correctly kept in the inbox",
+       "hi": "असली संदेश, सही से इनबॉक्स में",
+       "hinglish": "real message, sahi se inbox mein"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tp",
+      "fn"
+     ],
+     [
+      "fp",
+      "tn"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Top-left, TP: 80 spam messages caught. Good.",
+      "hi": "ऊपर-बाएँ, TP: 80 स्पैम पकड़े गए। अच्छा।",
+      "hinglish": "Top-left, TP: 80 spam messages pakde gaye. Achha."
+     },
+     "focus": "tp",
+     "values": {
+      "tp": "80"
+     }
+    },
+    {
+     "narration": {
+      "en": "Top-right, FN: 20 spam messages slipped into your inbox. The row adds up: 80 + 20 = 100 real spam.",
+      "hi": "ऊपर-दाएँ, FN: 20 स्पैम इनबॉक्स में घुस गए। पंक्ति का जोड़: 80 + 20 = 100 असली स्पैम।",
+      "hinglish": "Top-right, FN: 20 spam inbox mein ghus gaye. Row ka total: 80 + 20 = 100 real spam."
+     },
+     "focus": "fn",
+     "values": {
+      "tp": "80",
+      "fn": "20"
+     }
+    },
+    {
+     "narration": {
+      "en": "Bottom-left, FP: 15 real messages, like that bank OTP, were wrongly hidden. Column total: 80 + 15 = 95 flagged.",
+      "hi": "नीचे-बाएँ, FP: 15 असली संदेश, जैसे वह बैंक OTP, गलती से छिपे। स्तंभ का जोड़: 80 + 15 = 95 चिह्नित।",
+      "hinglish": "Bottom-left, FP: 15 real messages, jaise woh bank OTP, galti se chhupe. Column total: 80 + 15 = 95 flagged."
+     },
+     "focus": "fp",
+     "values": {
+      "tp": "80",
+      "fn": "20",
+      "fp": "15"
+     }
+    },
+    {
+     "narration": {
+      "en": "Bottom-right, TN: 885 real messages kept correctly. All four add up: 80 + 20 + 15 + 885 = 1000.",
+      "hi": "नीचे-दाएँ, TN: 885 असली संदेश सही रखे गए। चारों का जोड़: 80 + 20 + 15 + 885 = 1000।",
+      "hinglish": "Bottom-right, TN: 885 real messages sahi rakhe gaye. Chaaron ka total: 80 + 20 + 15 + 885 = 1000."
+     },
+     "focus": "tn",
+     "values": {
+      "tp": "80",
+      "fn": "20",
+      "fp": "15",
+      "tn": "885"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "From the four boxes come four scores: accuracy, precision, recall and F1.",
+    "hi": "चार खानों से चार अंक निकलते हैं: एक्यूरेसी, प्रिसिज़न, रिकॉल और F1।",
+    "hinglish": "Chaar boxes se chaar scores nikalte hain: accuracy, precision, recall aur F1."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Each score answers a different question about the same filter. Watch each one being worked out from TP = 80, FP = 15, FN = 20, TN = 885.",
+    "hi": "हर अंक उसी फ़िल्टर के बारे में अलग सवाल का जवाब देता है। देखो हर एक TP = 80, FP = 15, FN = 20, TN = 885 से कैसे निकलता है।",
+    "hinglish": "Har score usi filter ke baare mein alag sawaal ka jawab deta hai. Dekho har ek TP = 80, FP = 15, FN = 20, TN = 885 se kaise nikalta hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "acc",
+      "label": {
+       "en": "Accuracy",
+       "hi": "एक्यूरेसी",
+       "hinglish": "Accuracy"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "(TP + TN) ÷ all: how often is it right?",
+       "hi": "(TP + TN) ÷ कुल: कितनी बार सही?",
+       "hinglish": "(TP + TN) ÷ total: kitni baar sahi?"
+      }
+     },
+     {
+      "id": "prec",
+      "label": {
+       "en": "Precision",
+       "hi": "प्रिसिज़न",
+       "hinglish": "Precision"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "TP ÷ (TP + FP): when it says spam, is it?",
+       "hi": "TP ÷ (TP + FP): जब स्पैम कहे, तो क्या सच में है?",
+       "hinglish": "TP ÷ (TP + FP): jab spam bole, to kya sach mein hai?"
+      }
+     },
+     {
+      "id": "rec",
+      "label": {
+       "en": "Recall",
+       "hi": "रिकॉल",
+       "hinglish": "Recall"
+      },
+      "icon": "🪣",
+      "note": {
+       "en": "TP ÷ (TP + FN): how much of the spam did it catch?",
+       "hi": "TP ÷ (TP + FN): कितना स्पैम पकड़ा?",
+       "hinglish": "TP ÷ (TP + FN): kitna spam pakda?"
+      }
+     },
+     {
+      "id": "f1",
+      "label": {
+       "en": "F1 score",
+       "hi": "F1 स्कोर",
+       "hinglish": "F1 score"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "2 × P × R ÷ (P + R): one number balancing both",
+       "hi": "2 × P × R ÷ (P + R): दोनों को संतुलित करता एक अंक",
+       "hinglish": "2 × P × R ÷ (P + R): dono ko balance karta ek number"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "acc",
+      "prec"
+     ],
+     [
+      "rec",
+      "f1"
+     ]
+    ],
+    "links": [
+     {
+      "from": "prec",
+      "to": "f1"
+     },
+     {
+      "from": "rec",
+      "to": "f1"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Accuracy = (80 + 885) ÷ 1000 = 965 ÷ 1000 = 96.5%. Looks great, but most messages are easy \"not spam\".",
+      "hi": "एक्यूरेसी = (80 + 885) ÷ 1000 = 965 ÷ 1000 = 96.5%। अच्छा दिखता है, पर ज़्यादातर संदेश आसान \"स्पैम नहीं\" हैं।",
+      "hinglish": "Accuracy = (80 + 885) ÷ 1000 = 965 ÷ 1000 = 96.5%. Achha dikhta hai, par zyadatar messages easy \"not spam\" hain."
+     },
+     "focus": "acc",
+     "values": {
+      "acc": "96.5%"
+     }
+    },
+    {
+     "narration": {
+      "en": "Precision = 80 ÷ (80 + 15) = 80 ÷ 95 ≈ 0.84. About 16 in every 100 messages in the spam folder were real.",
+      "hi": "प्रिसिज़न = 80 ÷ (80 + 15) = 80 ÷ 95 ≈ 0.84। स्पैम फ़ोल्डर के हर 100 में से लगभग 16 संदेश असली थे।",
+      "hinglish": "Precision = 80 ÷ (80 + 15) = 80 ÷ 95 ≈ 0.84. Spam folder ke har 100 mein se lagbhag 16 messages real the."
+     },
+     "focus": "prec",
+     "values": {
+      "acc": "96.5%",
+      "prec": "0.84"
+     }
+    },
+    {
+     "narration": {
+      "en": "Recall = 80 ÷ (80 + 20) = 80 ÷ 100 = 0.80. It caught 8 of every 10 spam messages.",
+      "hi": "रिकॉल = 80 ÷ (80 + 20) = 80 ÷ 100 = 0.80। उसने हर 10 में से 8 स्पैम पकड़े।",
+      "hinglish": "Recall = 80 ÷ (80 + 20) = 80 ÷ 100 = 0.80. Usne har 10 mein se 8 spam pakde."
+     },
+     "focus": "rec",
+     "values": {
+      "acc": "96.5%",
+      "prec": "0.84",
+      "rec": "0.80"
+     }
+    },
+    {
+     "narration": {
+      "en": "F1 = 2 × 0.84 × 0.80 ÷ (0.84 + 0.80) ≈ 1.34 ÷ 1.64 ≈ 0.82. Same answer from the counts: 2 × 80 ÷ (2 × 80 + 15 + 20) = 160 ÷ 195 ≈ 0.82.",
+      "hi": "F1 = 2 × 0.84 × 0.80 ÷ (0.84 + 0.80) ≈ 1.34 ÷ 1.64 ≈ 0.82। गिनती से भी यही: 2 × 80 ÷ (2 × 80 + 15 + 20) = 160 ÷ 195 ≈ 0.82।",
+      "hinglish": "F1 = 2 × 0.84 × 0.80 ÷ (0.84 + 0.80) ≈ 1.34 ÷ 1.64 ≈ 0.82. Counts se bhi yahi: 2 × 80 ÷ (2 × 80 + 15 + 20) = 160 ÷ 195 ≈ 0.82."
+     },
+     "focus": "f1",
+     "values": {
+      "acc": "96.5%",
+      "prec": "0.84",
+      "rec": "0.80",
+      "f1": "0.82"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Which score matters depends on which mistake costs more: a missed case (FN) or a false alarm (FP).",
+    "hi": "कौन-सा अंक ज़रूरी है, यह इस पर निर्भर है कि कौन-सी गलती महँगी है: छूटा मामला (FN) या झूठा अलार्म (FP)।",
+    "hinglish": "Kaun sa score zaroori hai, yeh is pe depend karta hai ki kaun si galti mehngi hai: missed case (FN) ya false alarm (FP)."
+   },
+   "visual": "compare:🩺 Medical screening test: missing a sick person (FN) is dangerous, so aim for high recall; a false alarm only means one more check|📩 Spam filter: hiding a real message like an OTP (FP) is costly, so aim for high precision; one spam in the inbox is a small nuisance",
+   "narration": {
+    "en": "There is no single best score. You first ask \"what does each kind of mistake cost a real person?\" and then pick the metric.",
+    "hi": "कोई एक सबसे अच्छा अंक नहीं है। पहले पूछो \"हर तरह की गलती असली इंसान को कितनी महँगी पड़ती है?\" फिर मापदंड चुनो।",
+    "hinglish": "Koi ek best score nahi hai. Pehle poochho \"har tarah ki galti real insaan ko kitni mehngi padti hai?\" phir metric chuno."
+   }
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "The accuracy trap",
+    "hi": "एक्यूरेसी का जाल",
+    "hinglish": "Accuracy trap"
+   },
+   "body": {
+    "en": "When one class is rare (spam, fraud, a disease), a model can score high accuracy by always guessing the common class. Accuracy counts every correct answer equally, so 900 easy \"not spam\" answers drown out 100 hard spam cases. Precision and recall only look at the class you care about, so they cannot be fooled this way.",
+    "hi": "जब एक वर्ग दुर्लभ हो (स्पैम, धोखाधड़ी, कोई बीमारी), तो मॉडल हमेशा आम वर्ग बोलकर ऊँची एक्यूरेसी पा सकता है। एक्यूरेसी हर सही उत्तर को बराबर गिनती है, इसलिए 900 आसान \"स्पैम नहीं\" उत्तर 100 कठिन स्पैम को ढक देते हैं। प्रिसिज़न और रिकॉल सिर्फ़ उस वर्ग को देखते हैं जिसकी तुम्हें परवाह है, इसलिए इस तरह धोखा नहीं खाते।",
+    "hinglish": "Jab ek class rare ho (spam, fraud, koi bimaari), to model hamesha common class bol ke high accuracy pa sakta hai. Accuracy har sahi answer ko barabar ginti hai, isliye 900 easy \"not spam\" answers 100 hard spam cases ko dhak dete hain. Precision aur recall sirf us class ko dekhte hain jiski tumhe parwaah hai, isliye is tarah dhokha nahi khaate."
+   },
+   "analogy": {
+    "en": "A goalkeeper who never dives still \"saves\" every shot that was going wide. Count only the shots on target and the truth appears.",
+    "hi": "जो गोलकीपर कभी छलाँग नहीं लगाता, वह भी बाहर जाने वाले हर शॉट को \"बचा\" लेता है। सिर्फ़ निशाने वाले शॉट गिनो, सच दिख जाएगा।",
+    "hinglish": "Jo goalkeeper kabhi dive nahi karta, woh bhi bahar jaane wale har shot ko \"save\" kar leta hai. Sirf on-target shots gino, sach dikh jaayega."
+   },
+   "limit": {
+    "en": "A goalkeeper chooses to dive; a filter does not choose. It applies a learned score and a threshold that people set.",
+    "hi": "गोलकीपर छलाँग लगाना चुनता है; फ़िल्टर कुछ नहीं चुनता। वह सीखा हुआ स्कोर और लोगों द्वारा तय सीमा लगाता है।",
+    "hinglish": "Goalkeeper dive karna choose karta hai; filter kuch choose nahi karta. Woh learned score aur logon ka set kiya threshold lagata hai."
+   },
+   "realExample": {
+    "en": "UPI fraud detection faces the same problem: fraudulent payments are a tiny share of all payments, so a useful model is judged on how many frauds it catches and how many honest payments it wrongly blocks.",
+    "hi": "UPI धोखाधड़ी पहचान की भी यही समस्या है: धोखे वाले भुगतान कुल भुगतानों का छोटा हिस्सा हैं, इसलिए मॉडल को इस पर परखा जाता है कि कितने धोखे पकड़े और कितने ईमानदार भुगतान गलती से रोके।",
+    "hinglish": "UPI fraud detection ki bhi yahi problem hai: fraud payments kul payments ka chhota hissa hain, isliye model ko is pe judge kiya jaata hai ki kitne fraud pakde aur kitne honest payments galti se roke."
+   }
+  },
+  {
+   "heading": {
+    "en": "The threshold trade-off",
+    "hi": "थ्रेशोल्ड का सौदा",
+    "hinglish": "Threshold trade-off"
+   },
+   "body": {
+    "en": "A filter gives each message a spam score, say 0 to 1, and calls it spam above a threshold. Raise the threshold and it flags only very sure cases: fewer false positives, so precision rises, but more spam slips through, so recall falls. Lower it and the opposite happens. You rarely get both up at once; you choose the balance the problem needs.",
+    "hi": "फ़िल्टर हर संदेश को स्पैम स्कोर देता है, मान लो 0 से 1, और एक सीमा से ऊपर स्पैम कहता है। सीमा बढ़ाओ तो वह सिर्फ़ पक्के मामले चिह्नित करता है: कम फ़ॉल्स पॉज़िटिव, प्रिसिज़न बढ़ता है, पर ज़्यादा स्पैम निकल जाता है, रिकॉल घटता है। घटाओ तो उल्टा। दोनों एक साथ शायद ही बढ़ते हैं; समस्या के हिसाब से संतुलन चुनते हो।",
+    "hinglish": "Filter har message ko spam score deta hai, maan lo 0 se 1, aur threshold ke upar spam kehta hai. Threshold badhao to woh sirf pakke cases flag karta hai: kam false positives, precision badhta hai, par zyada spam nikal jaata hai, recall girta hai. Ghatao to ulta. Dono ek saath shayad hi badhte hain; problem ke hisaab se balance chunte ho."
+   },
+   "analogy": {
+    "en": "Like a school gate guard: check every bag very strictly and nothing gets in, but the queue stops; wave everyone through and the queue moves, but things slip in.",
+    "hi": "जैसे स्कूल गेट का गार्ड: हर बैग कड़ाई से जाँचे तो कुछ अंदर नहीं आता, पर कतार रुक जाती है; सबको जाने दे तो कतार चलती है, पर चीज़ें निकल जाती हैं।",
+    "hinglish": "Jaise school gate ka guard: har bag strictly check kare to kuch andar nahi aata, par queue ruk jaati hai; sabko jaane de to queue chalti hai, par cheezein nikal jaati hain."
+   },
+   "limit": {
+    "en": "A guard can ask a question and learn on the spot; a filter only moves along its fixed scores until it is retrained.",
+    "hi": "गार्ड सवाल पूछकर वहीं सीख सकता है; फ़िल्टर दोबारा प्रशिक्षित होने तक अपने तय स्कोर पर ही चलता है।",
+    "hinglish": "Guard sawaal pooch ke wahin seekh sakta hai; filter retrain hone tak apne fixed scores pe hi chalta hai."
+   },
+   "realExample": {
+    "en": "Many SMS and email apps keep a spam folder you can open, so a false positive is recoverable; that lets them flag a little more aggressively.",
+    "hi": "कई SMS और ईमेल ऐप एक स्पैम फ़ोल्डर रखते हैं जिसे खोला जा सकता है, इसलिए फ़ॉल्स पॉज़िटिव वापस मिल सकता है; इससे वे थोड़ा ज़्यादा सख़्ती से चिह्नित कर पाते हैं।",
+    "hinglish": "Kai SMS aur email apps ek spam folder rakhte hain jise khola ja sakta hai, isliye false positive recover ho sakta hai; isse woh thoda zyada aggressively flag kar paate hain."
+   }
+  },
+  {
+   "heading": {
+    "en": "Why F1 uses the harmonic mean",
+    "hi": "F1 हार्मोनिक माध्य क्यों लेता है",
+    "hinglish": "F1 harmonic mean kyun leta hai"
+   },
+   "body": {
+    "en": "F1 = 2PR ÷ (P + R) is the harmonic mean of precision and recall. Unlike the ordinary average, it is pulled down hard by the smaller value. A filter with precision 1.0 and recall 0.1 has an ordinary average of 0.55, but F1 of only about 0.18, which is a fairer picture of a filter that catches almost nothing.",
+    "hi": "F1 = 2PR ÷ (P + R) प्रिसिज़न और रिकॉल का हार्मोनिक माध्य है। सामान्य औसत के उलट, यह छोटे मान से ज़ोर से नीचे खिंचता है। प्रिसिज़न 1.0 और रिकॉल 0.1 वाले फ़िल्टर का सामान्य औसत 0.55 है, पर F1 सिर्फ़ लगभग 0.18, जो लगभग कुछ न पकड़ने वाले फ़िल्टर की सही तस्वीर है।",
+    "hinglish": "F1 = 2PR ÷ (P + R) precision aur recall ka harmonic mean hai. Normal average ke ulat, yeh chhote value se zor se neeche khinchta hai. Precision 1.0 aur recall 0.1 wale filter ka normal average 0.55 hai, par F1 sirf lagbhag 0.18, jo lagbhag kuch na pakadne wale filter ki sahi tasveer hai."
+   },
+   "analogy": {
+    "en": "Like a chain that is only as strong as its weakest link: F1 is only as good as the weaker of precision and recall.",
+    "hi": "जैसे ज़ंजीर उतनी ही मज़बूत जितनी उसकी सबसे कमज़ोर कड़ी: F1 उतना ही अच्छा जितना प्रिसिज़न और रिकॉल में कमज़ोर वाला।",
+    "hinglish": "Jaise chain utni hi strong jitni uski sabse weak kadi: F1 utna hi achha jitna precision aur recall mein weak wala."
+   },
+   "limit": {
+    "en": "A chain breaks at exactly the weakest link; F1 still rises a little when the stronger value improves.",
+    "hi": "ज़ंजीर ठीक सबसे कमज़ोर कड़ी पर टूटती है; F1 फिर भी थोड़ा बढ़ता है जब मज़बूत मान सुधरता है।",
+    "hinglish": "Chain exactly weakest link pe tootti hai; F1 phir bhi thoda badhta hai jab strong value improve hoti hai."
+   },
+   "realExample": {
+    "en": "Machine-learning libraries such as scikit-learn print precision, recall and F1 for each class in one report, so teams compare models on all three, not on accuracy alone.",
+    "hi": "scikit-learn जैसी मशीन लर्निंग लाइब्रेरी हर वर्ग का प्रिसिज़न, रिकॉल और F1 एक रिपोर्ट में दिखाती हैं, ताकि टीमें मॉडलों को तीनों पर मिलाएँ, सिर्फ़ एक्यूरेसी पर नहीं।",
+    "hinglish": "scikit-learn jaisi machine-learning libraries har class ka precision, recall aur F1 ek report mein dikhati hain, taaki teams models ko teeno pe compare karein, sirf accuracy pe nahi."
+   },
+   "advanced": {
+    "en": "When recall matters more than precision (or the reverse), teams use the F-beta score, which weights recall β times as much as precision; F1 is the case β = 1.",
+    "hi": "जब रिकॉल प्रिसिज़न से ज़्यादा ज़रूरी हो (या उल्टा), टीमें F-beta स्कोर लेती हैं, जो रिकॉल को प्रिसिज़न से β गुना भार देता है; F1 वह स्थिति है जब β = 1।",
+    "hinglish": "Jab recall precision se zyada zaroori ho (ya ulta), teams F-beta score use karti hain, jo recall ko precision se β guna weight deta hai; F1 woh case hai jab β = 1."
+   }
+  }
+ ],
+ "play": {
+  "lab": "nn-playground",
+  "config": {
+   "mode": "classify",
+   "dataset": "noisy-circle",
+   "hidden": [
+    8,
+    8
+   ],
+   "noise": 0.3,
+   "showSplit": true,
+   "showConfusion": true
+  },
+  "goal": {
+   "en": "Train the network, then read the four numbers in its confusion matrix on the test set. Work out its precision and recall by hand and check which kind of mistake it makes more.",
+   "hi": "नेटवर्क को प्रशिक्षित करो, फिर परीक्षण सेट पर उसके कन्फ़्यूज़न मैट्रिक्स के चार अंक पढ़ो। हाथ से उसका प्रिसिज़न और रिकॉल निकालो और देखो वह कौन-सी गलती ज़्यादा करता है।",
+   "hinglish": "Network ko train karo, phir test set pe uske confusion matrix ke chaar numbers padho. Haath se uska precision aur recall nikalo aur dekho woh kaun si galti zyada karta hai."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Confusion matrix",
+   "en": "Confusion matrix",
+   "hi": "कन्फ़्यूज़न मैट्रिक्स",
+   "hinglish": "Confusion matrix",
+   "does": {
+    "en": "counts predictions in four boxes: TP, FP, FN, TN",
+    "hi": "अनुमानों को चार खानों में गिनता है: TP, FP, FN, TN",
+    "hinglish": "predictions ko chaar boxes mein ginta hai: TP, FP, FN, TN"
+   },
+   "where": {
+    "en": "every classifier's test report",
+    "hi": "हर क्लासिफ़ायर की परीक्षण रिपोर्ट",
+    "hinglish": "har classifier ki test report"
+   }
+  },
+  {
+   "term": "Precision",
+   "en": "Precision",
+   "hi": "प्रिसिज़न",
+   "hinglish": "Precision",
+   "does": {
+    "en": "TP ÷ (TP + FP): of those flagged, how many were right",
+    "hi": "TP ÷ (TP + FP): जितने चिह्नित, उनमें कितने सही",
+    "hinglish": "TP ÷ (TP + FP): jitne flag hue, unme kitne sahi"
+   },
+   "where": {
+    "en": "spam filters, search results",
+    "hi": "स्पैम फ़िल्टर, खोज नतीजे",
+    "hinglish": "spam filters, search results"
+   }
+  },
+  {
+   "term": "Recall",
+   "en": "Recall",
+   "hi": "रिकॉल",
+   "hinglish": "Recall",
+   "does": {
+    "en": "TP ÷ (TP + FN): of the real cases, how many were caught",
+    "hi": "TP ÷ (TP + FN): असली मामलों में कितने पकड़े",
+    "hinglish": "TP ÷ (TP + FN): real cases mein kitne pakde"
+   },
+   "where": {
+    "en": "medical screening, fraud detection",
+    "hi": "मेडिकल स्क्रीनिंग, धोखाधड़ी पहचान",
+    "hinglish": "medical screening, fraud detection"
+   }
+  },
+  {
+   "term": "F1 score",
+   "en": "F1 score",
+   "hi": "F1 स्कोर",
+   "hinglish": "F1 score",
+   "does": {
+    "en": "combines precision and recall with the harmonic mean",
+    "hi": "प्रिसिज़न और रिकॉल को हार्मोनिक माध्य से जोड़ता है",
+    "hinglish": "precision aur recall ko harmonic mean se jodta hai"
+   },
+   "where": {
+    "en": "comparing models on rare classes",
+    "hi": "दुर्लभ वर्गों पर मॉडलों की तुलना",
+    "hinglish": "rare classes pe models compare karna"
+   }
+  },
+  {
+   "term": "False positive",
+   "en": "False positive",
+   "hi": "फ़ॉल्स पॉज़िटिव",
+   "hinglish": "False positive",
+   "does": {
+    "en": "a wrong alarm: the model said yes, the truth was no",
+    "hi": "झूठा अलार्म: मॉडल ने हाँ कहा, सच नहीं था",
+    "hinglish": "galat alarm: model ne haan kaha, sach nahi tha"
+   },
+   "where": {
+    "en": "a real SMS sent to spam",
+    "hi": "असली SMS स्पैम में",
+    "hinglish": "real SMS spam mein"
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Think of a face-unlock feature. Write what TP, FP, FN and TN mean for it, and decide which mistake is worse for your safety and why.",
+   "hi": "फ़ेस-अनलॉक के बारे में सोचो। लिखो उसके लिए TP, FP, FN और TN का क्या मतलब है, और तय करो तुम्हारी सुरक्षा के लिए कौन-सी गलती बुरी है और क्यों।",
+   "hinglish": "Face unlock ke baare mein socho. Likho uske liye TP, FP, FN aur TN ka kya matlab hai, aur decide karo tumhari safety ke liye kaun si galti buri hai aur kyun."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {
+     "en": "Match each box with its meaning for a spam filter.",
+     "hi": "स्पैम फ़िल्टर के लिए हर खाने को उसके अर्थ से मिलाओ।",
+     "hinglish": "Spam filter ke liye har box ko uske matlab se milao."
+    },
+    "options": {
+     "left": [
+      "TP",
+      "FP",
+      "FN",
+      "TN"
+     ],
+     "right": [
+      {
+       "en": "A spam SMS reached the inbox",
+       "hi": "स्पैम SMS इनबॉक्स में पहुँचा",
+       "hinglish": "Spam SMS inbox mein pahuncha"
+      },
+      {
+       "en": "A real SMS stayed in the inbox",
+       "hi": "असली SMS इनबॉक्स में रहा",
+       "hinglish": "Real SMS inbox mein raha"
+      },
+      {
+       "en": "A spam SMS went to the spam folder",
+       "hi": "स्पैम SMS स्पैम फ़ोल्डर में गया",
+       "hinglish": "Spam SMS spam folder mein gaya"
+      },
+      {
+       "en": "A real SMS went to the spam folder",
+       "hi": "असली SMS स्पैम फ़ोल्डर में गया",
+       "hinglish": "Real SMS spam folder mein gaya"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "Positive = the filter said spam; true/false = whether it was right.",
+     "hi": "पॉज़िटिव = फ़िल्टर ने स्पैम कहा; ट्रू/फ़ॉल्स = सही था या नहीं।",
+     "hinglish": "Positive = filter ne spam kaha; true/false = sahi tha ya nahi."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "short",
+    "prompt": {
+     "en": "A new filter flags 50 messages as spam, and 40 of them really are spam. What is its precision? (as a decimal)",
+     "hi": "एक नया फ़िल्टर 50 संदेशों को स्पैम कहता है, और उनमें 40 सच में स्पैम हैं। उसका प्रिसिज़न क्या है? (दशमलव में)",
+     "hinglish": "Ek naya filter 50 messages ko spam kehta hai, aur unme 40 sach mein spam hain. Uska precision kya hai? (decimal mein)"
+    },
+    "answer": [
+     "0.8",
+     "0.80",
+     ".8",
+     "80%",
+     "80",
+     "4/5"
+    ],
+    "explain": {
+     "en": "Precision = TP ÷ (TP + FP) = 40 ÷ 50 = 0.8.",
+     "hi": "प्रिसिज़न = TP ÷ (TP + FP) = 40 ÷ 50 = 0.8।",
+     "hinglish": "Precision = TP ÷ (TP + FP) = 40 ÷ 50 = 0.8."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "A hospital uses AI to screen chest X-rays for TB before a doctor reviews them. Which metric should it push highest?",
+     "hi": "एक अस्पताल डॉक्टर की जाँच से पहले छाती के एक्स-रे में टीबी खोजने के लिए एआई लगाता है। उसे कौन-सा मापदंड सबसे ऊँचा रखना चाहिए?",
+     "hinglish": "Ek hospital doctor ke review se pehle chest X-rays mein TB screen karne ke liye AI lagata hai. Use kaun sa metric sabse high rakhna chahiye?"
+    },
+    "options": [
+     {
+      "en": "Recall, so very few TB cases are missed",
+      "hi": "रिकॉल, ताकि बहुत कम टीबी मामले छूटें",
+      "hinglish": "Recall, taaki bahut kam TB cases miss hon"
+     },
+     {
+      "en": "Precision, so no healthy person is ever re-checked",
+      "hi": "प्रिसिज़न, ताकि किसी स्वस्थ की दोबारा जाँच न हो",
+      "hinglish": "Precision, taaki kisi healthy ki dobara jaanch na ho"
+     },
+     {
+      "en": "Accuracy, because it counts everything",
+      "hi": "एक्यूरेसी, क्योंकि वह सब गिनती है",
+      "hinglish": "Accuracy, kyunki woh sab ginti hai"
+     },
+     {
+      "en": "None; metrics do not matter in health",
+      "hi": "कोई नहीं; स्वास्थ्य में मापदंड मायने नहीं रखते",
+      "hinglish": "Koi nahi; health mein metrics matter nahi karte"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "A missed TB case (FN) can spread and get worse. A false alarm only means a doctor looks again, so recall comes first in screening.",
+     "hi": "छूटा टीबी मामला (FN) फैल सकता है और बिगड़ सकता है। झूठे अलार्म का मतलब बस डॉक्टर दोबारा देखेंगे, इसलिए स्क्रीनिंग में रिकॉल पहले।",
+     "hinglish": "Missed TB case (FN) phail sakta hai aur bigad sakta hai. False alarm ka matlab bas doctor dobara dekhenge, isliye screening mein recall pehle."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "A team RAISES the spam threshold (it flags only very sure cases). What usually happens? (choose all)",
+     "hi": "एक टीम स्पैम सीमा बढ़ाती है (सिर्फ़ पक्के मामले चिह्नित)। आमतौर पर क्या होता है? (सभी चुनो)",
+     "hinglish": "Ek team spam threshold BADHATI hai (sirf pakke cases flag). Usually kya hota hai? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "False positives go down",
+      "hi": "फ़ॉल्स पॉज़िटिव घटते हैं",
+      "hinglish": "False positives kam hote hain"
+     },
+     {
+      "en": "Precision goes up",
+      "hi": "प्रिसिज़न बढ़ता है",
+      "hinglish": "Precision badhta hai"
+     },
+     {
+      "en": "False negatives go down",
+      "hi": "फ़ॉल्स नेगेटिव घटते हैं",
+      "hinglish": "False negatives kam hote hain"
+     },
+     {
+      "en": "Recall goes down",
+      "hi": "रिकॉल घटता है",
+      "hinglish": "Recall girta hai"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "explain": {
+     "en": "Being stricter means fewer wrong alarms (higher precision) but more spam missed (more FN, lower recall).",
+     "hi": "सख़्त होने से कम झूठे अलार्म (ऊँचा प्रिसिज़न) पर ज़्यादा स्पैम छूटता है (ज़्यादा FN, कम रिकॉल)।",
+     "hinglish": "Strict hone se kam galat alarms (high precision) par zyada spam miss hota hai (zyada FN, kam recall)."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "A model has precision 0.5 and recall 1.0. What is its F1 score? (two decimal places)",
+     "hi": "एक मॉडल का प्रिसिज़न 0.5 और रिकॉल 1.0 है। उसका F1 स्कोर क्या है? (दो दशमलव तक)",
+     "hinglish": "Ek model ka precision 0.5 aur recall 1.0 hai. Uska F1 score kya hai? (do decimal tak)"
+    },
+    "answer": [
+     "0.67",
+     "0.667",
+     ".67",
+     "2/3",
+     "67%",
+     "0.66"
+    ],
+    "explain": {
+     "en": "F1 = 2 × 0.5 × 1.0 ÷ (0.5 + 1.0) = 1.0 ÷ 1.5 ≈ 0.67, lower than the plain average 0.75.",
+     "hi": "F1 = 2 × 0.5 × 1.0 ÷ (0.5 + 1.0) = 1.0 ÷ 1.5 ≈ 0.67, सामान्य औसत 0.75 से कम।",
+     "hinglish": "F1 = 2 × 0.5 × 1.0 ÷ (0.5 + 1.0) = 1.0 ÷ 1.5 ≈ 0.67, normal average 0.75 se kam."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "For face unlock on your phone, which mistake is the more dangerous one?",
+     "hi": "तुम्हारे फ़ोन के फ़ेस अनलॉक के लिए कौन-सी गलती ज़्यादा ख़तरनाक है?",
+     "hinglish": "Tumhare phone ke face unlock ke liye kaun si galti zyada dangerous hai?"
+    },
+    "options": [
+     {
+      "en": "A false negative: it does not recognise you and asks for your PIN",
+      "hi": "फ़ॉल्स नेगेटिव: तुम्हें नहीं पहचानता और पिन माँगता है",
+      "hinglish": "False negative: tumhe nahi pehchaanta aur PIN maangta hai"
+     },
+     {
+      "en": "A false positive: it unlocks for someone else",
+      "hi": "फ़ॉल्स पॉज़िटिव: किसी और के लिए खुल जाता है",
+      "hinglish": "False positive: kisi aur ke liye khul jaata hai"
+     },
+     {
+      "en": "A true negative",
+      "hi": "ट्रू नेगेटिव",
+      "hinglish": "True negative"
+     },
+     {
+      "en": "Both are exactly equal",
+      "hi": "दोनों बिल्कुल बराबर",
+      "hinglish": "Dono bilkul barabar"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "A false positive lets a stranger into your phone. A false negative is only annoying, because you can type your PIN. So face unlock is tuned for very high precision.",
+     "hi": "फ़ॉल्स पॉज़िटिव किसी अजनबी को फ़ोन में घुसने देता है। फ़ॉल्स नेगेटिव बस परेशान करता है, क्योंकि पिन डाल सकते हो। इसलिए फ़ेस अनलॉक बहुत ऊँचे प्रिसिज़न पर रखा जाता है।",
+     "hinglish": "False positive kisi stranger ko phone mein ghusne deta hai. False negative bas pareshaan karta hai, kyunki PIN daal sakte ho. Isliye face unlock bahut high precision pe tune hota hai."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Using the 80 / 15 / 20 / 885 spam example, explain why \"96.5% accurate\" is not the whole story.",
+   "hi": "80 / 15 / 20 / 885 वाले स्पैम उदाहरण से समझाओ कि \"96.5% सटीक\" पूरी कहानी क्यों नहीं है।",
+   "hinglish": "80 / 15 / 20 / 885 wale spam example se samjhao ki \"96.5% accurate\" poori kahani kyun nahi hai."
+  },
+  "checklist": [
+   {
+    "en": "What TP, FP, FN and TN mean, with one example each",
+    "hi": "TP, FP, FN और TN का अर्थ, हर एक का एक उदाहरण",
+    "hinglish": "TP, FP, FN aur TN ka matlab, har ek ka ek example"
+   },
+   {
+    "en": "Precision 80 ÷ 95 ≈ 0.84 and recall 80 ÷ 100 = 0.80",
+    "hi": "प्रिसिज़न 80 ÷ 95 ≈ 0.84 और रिकॉल 80 ÷ 100 = 0.80",
+    "hinglish": "Precision 80 ÷ 95 ≈ 0.84 aur recall 80 ÷ 100 = 0.80"
+   },
+   {
+    "en": "F1 ≈ 0.82 and why it uses the harmonic mean",
+    "hi": "F1 ≈ 0.82 और यह हार्मोनिक माध्य क्यों लेता है",
+    "hinglish": "F1 ≈ 0.82 aur yeh harmonic mean kyun leta hai"
+   },
+   {
+    "en": "Why a medical test wants high recall but a spam filter wants high precision",
+    "hi": "मेडिकल जाँच को ऊँचा रिकॉल और स्पैम फ़िल्टर को ऊँचा प्रिसिज़न क्यों चाहिए",
+    "hinglish": "Medical test ko high recall aur spam filter ko high precision kyun chahiye"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Google Machine Learning Crash Course — Classification: accuracy, precision, recall",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+   "licence": "fact reference"
+  },
+  {
+   "title": "scikit-learn — Metrics and scoring: quantifying the quality of predictions",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "CBSE Academic — Artificial Intelligence curriculum (evaluation)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  }
+ ]
+}

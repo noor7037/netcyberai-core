@@ -1,0 +1,934 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.friendly-ai.09",
+ "level": 1,
+ "classes": [
+  1,
+  2,
+  3
+ ],
+ "unit": "friendly-ai",
+ "title": {
+  "en": "Smart machine or not?",
+  "hi": "स्मार्ट मशीन है या नहीं?",
+  "hinglish": "Smart machine hai ya nahi?"
+ },
+ "minutes": 8,
+ "xp": 30,
+ "prereq": [
+  "L1.friendly-ai.08"
+ ],
+ "topics": [
+  "ai.what-is-intelligence",
+  "ai.everyday-ai",
+  "hw.what-is-computer"
+ ],
+ "outcomes": [
+  {
+   "en": "Tell a smart machine from a machine that is not smart.",
+   "hi": "स्मार्ट मशीन और बिना स्मार्ट वाली मशीन में फ़र्क़ बता सकते हो।",
+   "hinglish": "Smart machine aur bina smart wali machine mein farq bata sakte ho."
+  },
+  {
+   "en": "Sort machines by one property: does it have a computer inside that follows a program?",
+   "hi": "मशीनों को एक गुण से छाँट सकते हो: क्या उसके अंदर प्रोग्राम मानने वाला कंप्यूटर है?",
+   "hinglish": "Machines ko ek property se chhaant sakte ho: kya uske andar program maanne wala computer hai?"
+  },
+  {
+   "en": "Say that smart machines follow programs and can still make mistakes.",
+   "hi": "बता सकते हो कि स्मार्ट मशीनें प्रोग्राम मानती हैं और फिर भी ग़लती कर सकती हैं।",
+   "hinglish": "Bata sakte ho ki smart machines program maanti hain aur phir bhi galti kar sakti hain."
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Machine",
+   "en": "A thing that helps us do work",
+   "hi": "वह चीज़ जो काम करने में मदद करती है",
+   "hinglish": "Woh cheez jo kaam karne mein madad karti hai",
+   "does": {
+    "en": "makes a job easier or faster",
+    "hi": "काम आसान या जल्दी करती है",
+    "hinglish": "kaam aasaan ya jaldi karti hai"
+   },
+   "where": {
+    "en": "fan, bicycle, mixer, phone",
+    "hi": "पंखा, साइकिल, मिक्सर, फ़ोन",
+    "hinglish": "pankha, cycle, mixer, phone"
+   }
+  },
+  {
+   "term": "Smart machine",
+   "en": "A machine with a computer inside that follows a program",
+   "hi": "वह मशीन जिसके अंदर प्रोग्राम मानने वाला कंप्यूटर है",
+   "hinglish": "Woh machine jiske andar program maanne wala computer hai",
+   "does": {
+    "en": "senses, decides by its program, and acts",
+    "hi": "महसूस करती है, प्रोग्राम से तय करती है, और काम करती है",
+    "hinglish": "sense karti hai, program se tay karti hai, aur kaam karti hai"
+   },
+   "where": {
+    "en": "smartphone, smart TV, voice assistant",
+    "hi": "स्मार्टफ़ोन, स्मार्ट टीवी, वॉइस असिस्टेंट",
+    "hinglish": "smartphone, smart TV, voice assistant"
+   }
+  },
+  {
+   "term": "Program",
+   "en": "A list of instructions a computer follows",
+   "hi": "निर्देशों की सूची जिसे कंप्यूटर मानता है",
+   "hinglish": "Instructions ki list jise computer maanta hai",
+   "does": {
+    "en": "tells the machine what to do for each instruction it gets",
+    "hi": "मशीन को बताता है कि हर निर्देश पर क्या करना है",
+    "hinglish": "machine ko batata hai ki har instruction par kya karna hai"
+   },
+   "where": {
+    "en": "inside every smart machine",
+    "hi": "हर स्मार्ट मशीन के अंदर",
+    "hinglish": "har smart machine ke andar"
+   }
+  },
+  {
+   "term": "Sensor",
+   "en": "A part that lets a machine hear, see or feel",
+   "hi": "वह हिस्सा जिससे मशीन सुन, देख या महसूस कर सके",
+   "hinglish": "Woh hissa jisse machine sun, dekh ya feel kar sake",
+   "does": {
+    "en": "takes in information from around it",
+    "hi": "आसपास से जानकारी लेता है",
+    "hinglish": "aaspaas se jaankari leta hai"
+   },
+   "where": {
+    "en": "a microphone, a camera, a touch screen",
+    "hi": "माइक्रोफ़ोन, कैमरा, टच स्क्रीन",
+    "hinglish": "microphone, camera, touch screen"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "A ceiling fan is a machine, but not a smart one. It only does what the switch and the regulator tell it.",
+    "hi": "छत का पंखा एक मशीन है, पर स्मार्ट नहीं। वह सिर्फ़ वही करता है जो स्विच और रेगुलेटर कहते हैं।",
+    "hinglish": "Chhat ka pankha ek machine hai, par smart nahi. Woh sirf wahi karta hai jo switch aur regulator kehte hain."
+   },
+   "visual": "object:ceiling-fan",
+   "narration": {
+    "en": "On a hot day you switch on the fan. It spins. You can shout \"faster!\" but it cannot hear you.",
+    "hi": "गरम दिन में तुम पंखा चलाते हो। वह घूमता है। तुम \"तेज़!\" चिल्ला सकते हो पर वह सुन नहीं सकता।",
+    "hinglish": "Garam din mein tum pankha chalaate ho. Woh ghoomta hai. Tum \"tez!\" chilla sakte ho par woh sun nahi sakta."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You turn the regulator to choose the speed. You decide, not the fan.",
+      "hi": "तुम रेगुलेटर घुमाकर रफ़्तार चुनते हो। तुम तय करते हो, पंखा नहीं।",
+      "hinglish": "Tum regulator ghuma kar speed chunte ho. Tum tay karte ho, pankha nahi."
+     },
+     "focus": "regulator"
+    },
+    {
+     "narration": {
+      "en": "Inside here is a motor. It spins when electricity comes in. That is all it can do.",
+      "hi": "इसके अंदर मोटर है। बिजली आने पर वह घूमती है। बस इतना ही कर सकती है।",
+      "hinglish": "Iske andar motor hai. Bijli aane par woh ghoomti hai. Bas itna hi kar sakti hai."
+     },
+     "focus": "motor-housing"
+    },
+    {
+     "narration": {
+      "en": "The blades push the air down, so you feel the breeze.",
+      "hi": "पंखुड़ियाँ हवा को नीचे धकेलती हैं, तो तुम्हें हवा लगती है।",
+      "hinglish": "Pankhudiyan hawa ko neeche dhakelti hain, to tumhe hawa lagti hai."
+     },
+     "focus": "blades"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Not smart: a bicycle, a fan and a mixer do the same thing every time. They cannot hear or see you.",
+    "hi": "स्मार्ट नहीं: साइकिल, पंखा और मिक्सर हर बार एक ही काम करते हैं। वे तुम्हें सुन या देख नहीं सकते।",
+    "hinglish": "Smart nahi: cycle, pankha aur mixer har baar ek hi kaam karte hain. Woh tumhe sun ya dekh nahi sakte."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "These are very useful machines. But each one has no computer inside, so it cannot follow a new instruction.",
+    "hi": "ये बहुत काम की मशीनें हैं। पर किसी के अंदर कंप्यूटर नहीं है, इसलिए कोई नया निर्देश नहीं मान सकती।",
+    "hinglish": "Yeh bahut kaam ki machines hain. Par kisi ke andar computer nahi hai, isliye koi naya instruction nahi maan sakti."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bicycle",
+      "label": {
+       "en": "Bicycle",
+       "hi": "साइकिल",
+       "hinglish": "Cycle"
+      },
+      "icon": "🚲",
+      "note": {
+       "en": "your legs push it",
+       "hi": "तुम्हारे पैर चलाते हैं",
+       "hinglish": "tumhare pair chalaate hain"
+      }
+     },
+     {
+      "id": "fan",
+      "label": {
+       "en": "Ceiling fan",
+       "hi": "छत का पंखा",
+       "hinglish": "Chhat ka pankha"
+      },
+      "icon": "🌀",
+      "note": {
+       "en": "spins at the speed you set",
+       "hi": "तुम्हारी चुनी रफ़्तार पर घूमता है",
+       "hinglish": "tumhari chuni speed par ghoomta hai"
+      }
+     },
+     {
+      "id": "mixer",
+      "label": {
+       "en": "Kitchen mixer",
+       "hi": "रसोई का मिक्सर",
+       "hinglish": "Kitchen mixer"
+      },
+      "icon": "🥤",
+      "note": {
+       "en": "spins when switched on",
+       "hi": "चालू करने पर घूमता है",
+       "hinglish": "ON karne par ghoomta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bicycle",
+      "fan",
+      "mixer"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A bicycle moves only when you push the pedals. It has no electricity and no computer.",
+      "hi": "साइकिल तभी चलती है जब तुम पैडल मारते हो। उसमें न बिजली है न कंप्यूटर।",
+      "hinglish": "Cycle tabhi chalti hai jab tum pedal maarte ho. Usme na bijli hai na computer."
+     },
+     "focus": "bicycle"
+    },
+    {
+     "narration": {
+      "en": "A fan uses electricity, but it just spins. Using electricity does not make a machine smart.",
+      "hi": "पंखा बिजली से चलता है, पर बस घूमता है। बिजली से चलने से मशीन स्मार्ट नहीं बनती।",
+      "hinglish": "Pankha bijli se chalta hai, par bas ghoomta hai. Bijli se chalne se machine smart nahi banti."
+     },
+     "focus": "fan"
+    },
+    {
+     "narration": {
+      "en": "A mixer grinds the chutney when Mummy turns the knob. Say \"stop!\" and it keeps going until the knob is turned.",
+      "hi": "मिक्सर तब चटनी पीसता है जब मम्मी नॉब घुमाती हैं। \"रुको!\" कहो तो भी वह चलता रहता है जब तक नॉब न घुमाओ।",
+      "hinglish": "Mixer tab chutney peesta hai jab Mummy knob ghumaati hain. \"Ruko!\" kaho to bhi woh chalta rehta hai jab tak knob na ghumao."
+     },
+     "focus": "mixer"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "A smart TV has a computer inside. It can hear you and choose what to show.",
+    "hi": "स्मार्ट टीवी के अंदर कंप्यूटर है। वह तुम्हें सुन सकता है और चुन सकता है कि क्या दिखाए।",
+    "hinglish": "Smart TV ke andar computer hai. Woh tumhe sun sakta hai aur chun sakta hai ki kya dikhaye."
+   },
+   "visual": "object:smart-tv",
+   "narration": {
+    "en": "Press the mic button and say \"Play cartoon\". The TV finds a cartoon and plays it.",
+    "hi": "माइक बटन दबाओ और कहो \"कार्टून चलाओ\"। टीवी कार्टून ढूँढकर चला देता है।",
+    "hinglish": "Mic button dabao aur kaho \"Play cartoon\". TV cartoon dhoondh kar chala deta hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The remote has a mic button. Press it, then speak.",
+      "hi": "रिमोट पर माइक बटन है। उसे दबाओ, फिर बोलो।",
+      "hinglish": "Remote par mic button hai. Use dabao, phir bolo."
+     },
+     "focus": "remote"
+    },
+    {
+     "narration": {
+      "en": "A microphone hears your words. It is the TV's ear, a sensor.",
+      "hi": "माइक्रोफ़ोन तुम्हारे शब्द सुनता है। यह टीवी का कान है, एक सेंसर।",
+      "hinglish": "Microphone tumhare words sunta hai. Yeh TV ka kaan hai, ek sensor."
+     },
+     "focus": "microphone"
+    },
+    {
+     "narration": {
+      "en": "A program inside works out what you asked and shows the cartoon on the screen.",
+      "hi": "अंदर का प्रोग्राम समझता है कि तुमने क्या माँगा और स्क्रीन पर कार्टून दिखाता है।",
+      "hinglish": "Andar ka program samajhta hai ki tumne kya maanga aur screen par cartoon dikhata hai."
+     },
+     "focus": "screen"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "A smart machine senses, follows its program to decide, and then acts.",
+    "hi": "स्मार्ट मशीन महसूस करती है, प्रोग्राम से तय करती है, फिर काम करती है।",
+    "hinglish": "Smart machine sense karti hai, program se tay karti hai, phir kaam karti hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Say to a phone: \"Call Beta\". Watch the three steps.",
+    "hi": "फ़ोन से कहो: \"बेटा को कॉल करो\"। तीन क़दम देखो।",
+    "hinglish": "Phone se kaho: \"Call Beta\". Teen kadam dekho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sense",
+      "label": {
+       "en": "Sense",
+       "hi": "महसूस करो",
+       "hinglish": "Sense"
+      },
+      "icon": "👂",
+      "note": {
+       "en": "the mic hears \"Call Beta\"",
+       "hi": "माइक \"बेटा को कॉल करो\" सुनता है",
+       "hinglish": "mic \"Call Beta\" sunta hai"
+      }
+     },
+     {
+      "id": "decide",
+      "label": {
+       "en": "Decide",
+       "hi": "तय करो",
+       "hinglish": "Decide"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "the program finds Beta in the contacts",
+       "hi": "प्रोग्राम कॉन्टैक्ट में बेटा ढूँढता है",
+       "hinglish": "program contacts mein Beta dhoondta hai"
+      }
+     },
+     {
+      "id": "act",
+      "label": {
+       "en": "Act",
+       "hi": "काम करो",
+       "hinglish": "Act"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "the phone calls Beta",
+       "hi": "फ़ोन बेटा को कॉल करता है",
+       "hinglish": "phone Beta ko call karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sense",
+      "decide",
+      "act"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sense",
+      "to": "decide"
+     },
+     {
+      "from": "decide",
+      "to": "act"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "First the phone senses: its microphone hears your words.",
+      "hi": "पहले फ़ोन महसूस करता है: उसका माइक तुम्हारे शब्द सुनता है।",
+      "hinglish": "Pehle phone sense karta hai: uska mic tumhare words sunta hai."
+     },
+     "focus": "sense"
+    },
+    {
+     "narration": {
+      "en": "Then the program decides: \"call\" means make a call, and \"Beta\" is a name in the contacts.",
+      "hi": "फिर प्रोग्राम तय करता है: \"कॉल\" मतलब कॉल करो, और \"बेटा\" कॉन्टैक्ट में एक नाम है।",
+      "hinglish": "Phir program tay karta hai: \"call\" matlab call karo, aur \"Beta\" contacts mein ek naam hai."
+     },
+     "focus": "decide"
+    },
+    {
+     "narration": {
+      "en": "Then it acts: the phone calls Beta. Say \"Play a song\" and it would do something different.",
+      "hi": "फिर वह काम करता है: फ़ोन बेटा को कॉल करता है। \"गाना चलाओ\" कहो तो वह कुछ और करेगा।",
+      "hinglish": "Phir woh kaam karta hai: phone Beta ko call karta hai. \"Play a song\" kaho to woh kuch aur karega."
+     },
+     "focus": "act"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "The classroom hunt: sort every machine by one question. Does it have a computer inside that follows a program?",
+    "hi": "क्लास की खोज: हर मशीन को एक सवाल से छाँटो। क्या उसके अंदर प्रोग्राम मानने वाला कंप्यूटर है?",
+    "hinglish": "Class ki khoj: har machine ko ek sawaal se chhaanto. Kya uske andar program maanne wala computer hai?"
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Walk around your school and home. Put each machine in one group: Smart or Not smart.",
+    "hi": "अपने स्कूल और घर में घूमो। हर मशीन को एक समूह में रखो: स्मार्ट या स्मार्ट नहीं।",
+    "hinglish": "Apne school aur ghar mein ghoomo. Har machine ko ek group mein rakho: Smart ya Not smart."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "notsmart",
+      "label": {
+       "en": "Not smart",
+       "hi": "स्मार्ट नहीं",
+       "hinglish": "Not smart"
+      },
+      "icon": "⚪",
+      "note": {
+       "en": "no computer inside",
+       "hi": "अंदर कंप्यूटर नहीं",
+       "hinglish": "andar computer nahi"
+      }
+     },
+     {
+      "id": "fan",
+      "label": {
+       "en": "Ceiling fan",
+       "hi": "छत का पंखा",
+       "hinglish": "Chhat ka pankha"
+      },
+      "icon": "🌀",
+      "note": {
+       "en": "just spins",
+       "hi": "बस घूमता है",
+       "hinglish": "bas ghoomta hai"
+      }
+     },
+     {
+      "id": "bicycle",
+      "label": {
+       "en": "Bicycle",
+       "hi": "साइकिल",
+       "hinglish": "Cycle"
+      },
+      "icon": "🚲",
+      "note": {
+       "en": "you pedal it",
+       "hi": "तुम पैडल मारते हो",
+       "hinglish": "tum pedal maarte ho"
+      }
+     },
+     {
+      "id": "smart",
+      "label": {
+       "en": "Smart",
+       "hi": "स्मार्ट",
+       "hinglish": "Smart"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "a computer follows a program",
+       "hi": "कंप्यूटर प्रोग्राम मानता है",
+       "hinglish": "computer program maanta hai"
+      }
+     },
+     {
+      "id": "tv",
+      "label": {
+       "en": "Smart TV",
+       "hi": "स्मार्ट टीवी",
+       "hinglish": "Smart TV"
+      },
+      "icon": "📺",
+      "note": {
+       "en": "\"Play cartoon\"",
+       "hi": "\"कार्टून चलाओ\"",
+       "hinglish": "\"Play cartoon\""
+      }
+     },
+     {
+      "id": "phone",
+      "label": {
+       "en": "Smartphone",
+       "hi": "स्मार्टफ़ोन",
+       "hinglish": "Smartphone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "\"Call Beta\"",
+       "hi": "\"बेटा को कॉल करो\"",
+       "hinglish": "\"Call Beta\""
+      }
+     }
+    ],
+    "rows": [
+     [
+      "notsmart",
+      "fan",
+      "bicycle"
+     ],
+     [
+      "smart",
+      "tv",
+      "phone"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Not smart: the machine does one fixed job. It cannot take in a new instruction.",
+      "hi": "स्मार्ट नहीं: मशीन एक तय काम करती है। नया निर्देश नहीं ले सकती।",
+      "hinglish": "Not smart: machine ek fixed kaam karti hai. Naya instruction nahi le sakti."
+     },
+     "focus": "notsmart"
+    },
+    {
+     "narration": {
+      "en": "Smart: a computer inside follows a program, so the machine does different things for different instructions.",
+      "hi": "स्मार्ट: अंदर का कंप्यूटर प्रोग्राम मानता है, इसलिए मशीन अलग निर्देशों पर अलग काम करती है।",
+      "hinglish": "Smart: andar ka computer program maanta hai, isliye machine alag instructions par alag kaam karti hai."
+     },
+     "focus": "smart"
+    },
+    {
+     "narration": {
+      "en": "Sorting by one clear question is called sorting by a property. Scientists sort leaves and rocks the same way.",
+      "hi": "एक साफ़ सवाल से छाँटने को गुण से छाँटना कहते हैं। वैज्ञानिक पत्ते और पत्थर ऐसे ही छाँटते हैं।",
+      "hinglish": "Ek saaf sawaal se chhaantne ko property se chhaantna kehte hain. Scientists patte aur patthar aise hi chhaant-te hain."
+     },
+     "focus": "phone"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "computer-body",
+  "config": {
+   "mode": "find-computers"
+  },
+  "goal": {
+   "en": "Tap every thing that has a computer inside. Those are the smart machines.",
+   "hi": "हर उस चीज़ पर टैप करो जिसके अंदर कंप्यूटर है। वही स्मार्ट मशीनें हैं।",
+   "hinglish": "Har us cheez par tap karo jiske andar computer hai. Wahi smart machines hain."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "What makes a machine smart?",
+    "hi": "मशीन स्मार्ट कैसे बनती है?",
+    "hinglish": "Machine smart kaise banti hai?"
+   },
+   "body": {
+    "en": "A smart machine has a small computer chip inside that follows a program. It has sensors, like a microphone or a camera, to take in what is happening. The program decides what to do, so the same machine can do different things for different instructions. A fan, a bicycle and a mixer have no such chip, so they do one fixed job.",
+    "hi": "स्मार्ट मशीन के अंदर एक छोटी कंप्यूटर चिप होती है जो प्रोग्राम मानती है। उसमें सेंसर होते हैं, जैसे माइक या कैमरा, जो आसपास की बात लेते हैं। प्रोग्राम तय करता है कि क्या करना है, इसलिए वही मशीन अलग निर्देशों पर अलग काम कर सकती है। पंखे, साइकिल और मिक्सर में ऐसी चिप नहीं होती, इसलिए वे एक तय काम करते हैं।",
+    "hinglish": "Smart machine ke andar ek chhoti computer chip hoti hai jo program maanti hai. Usme sensors hote hain, jaise mic ya camera, jo aaspaas ki baat lete hain. Program tay karta hai ki kya karna hai, isliye wahi machine alag instructions par alag kaam kar sakti hai. Pankhe, cycle aur mixer mein aisi chip nahi hoti, isliye woh ek fixed kaam karte hain."
+   },
+   "analogy": {
+    "en": "A not-smart machine is like a toy car you push: it rolls only where you push it. A smart machine is like a toy that listens to \"go left\" or \"go right\" and turns.",
+    "hi": "बिना स्मार्ट वाली मशीन धक्का देने वाली खिलौना गाड़ी जैसी है: जहाँ धकेलो वहीं जाती है। स्मार्ट मशीन उस खिलौने जैसी है जो \"बाएँ जाओ\" या \"दाएँ जाओ\" सुनकर मुड़ता है।",
+    "hinglish": "Bina smart wali machine dhakka dene wali toy car jaisi hai: jahan dhakelo wahin jaati hai. Smart machine us khilaune jaisi hai jo \"left jao\" ya \"right jao\" sun kar mudta hai."
+   },
+   "limit": {
+    "en": "A smart machine does not understand like you do. It only follows its program, so it can get things wrong: if two contacts are called Beta, the phone has to ask which one.",
+    "hi": "स्मार्ट मशीन तुम्हारी तरह नहीं समझती। वह सिर्फ़ प्रोग्राम मानती है, इसलिए ग़लती कर सकती है: अगर दो कॉन्टैक्ट का नाम बेटा है, तो फ़ोन को पूछना पड़ता है कि कौन-सा।",
+    "hinglish": "Smart machine tumhari tarah nahi samajhti. Woh sirf program maanti hai, isliye galti kar sakti hai: agar do contacts ka naam Beta hai, to phone ko poochna padta hai ki kaun sa."
+   },
+   "realExample": {
+    "en": "A grandparent can say \"Call Beta\" to a phone's voice assistant without reading the screen. The phone hears, finds the name and calls.",
+    "hi": "दादा-दादी स्क्रीन पढ़े बिना फ़ोन के वॉइस असिस्टेंट से \"बेटा को कॉल करो\" कह सकते हैं। फ़ोन सुनता है, नाम ढूँढता है और कॉल करता है।",
+    "hinglish": "Dada-dadi screen padhe bina phone ke voice assistant se \"Call Beta\" keh sakte hain. Phone sunta hai, naam dhoondta hai aur call karta hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Sorting by a property",
+    "hi": "गुण से छाँटना",
+    "hinglish": "Property se chhaantna"
+   },
+   "body": {
+    "en": "To sort well, you choose one clear question and ask it of every thing. Here the question is: does it have a computer inside that follows a program? Not \"is it big?\" or \"is it new?\" A big, shiny machine can be not smart, and a small one can be smart.",
+    "hi": "अच्छे से छाँटने के लिए एक साफ़ सवाल चुनो और हर चीज़ से वही पूछो। यहाँ सवाल है: क्या इसके अंदर प्रोग्राम मानने वाला कंप्यूटर है? \"क्या यह बड़ी है?\" या \"क्या यह नई है?\" नहीं। बड़ी, चमकीली मशीन भी स्मार्ट नहीं हो सकती, और छोटी मशीन स्मार्ट हो सकती है।",
+    "hinglish": "Achhe se chhaantne ke liye ek saaf sawaal chuno aur har cheez se wahi poocho. Yahan sawaal hai: kya iske andar program maanne wala computer hai? \"Kya yeh badi hai?\" ya \"kya yeh nayi hai?\" nahi. Badi, chamkeeli machine bhi not smart ho sakti hai, aur chhoti machine smart ho sakti hai."
+   },
+   "analogy": {
+    "en": "It is like sorting your school bag: books in one pocket, pencils and erasers in the other, by one rule.",
+    "hi": "यह स्कूल बैग छाँटने जैसा है: एक नियम से, किताबें एक जेब में, पेंसिल और रबर दूसरी में।",
+    "hinglish": "Yeh school bag chhaantne jaisa hai: ek rule se, kitaabein ek jeb mein, pencil aur rubber doosri mein."
+   },
+   "limit": {
+    "en": "A school bag has clear groups. Machines can change: some new fans have a chip and a remote or an app, and then they are smart. So check what the machine can do, not how it looks.",
+    "hi": "स्कूल बैग के समूह साफ़ होते हैं। मशीनें बदल सकती हैं: कुछ नए पंखों में चिप और रिमोट या ऐप होता है, तब वे स्मार्ट हैं। इसलिए देखो कि मशीन क्या कर सकती है, वह कैसी दिखती है यह नहीं।",
+    "hinglish": "School bag ke groups saaf hote hain. Machines badal sakti hain: kuch naye pankhon mein chip aur remote ya app hota hai, tab woh smart hain. Isliye dekho ki machine kya kar sakti hai, woh kaisi dikhti hai yeh nahi."
+   },
+   "realExample": {
+    "en": "In the Smart vs Not Smart hunt, a class lists ten machines in the school, like the bell, the water cooler and the smart board, and ticks the ones with a computer inside.",
+    "hi": "स्मार्ट बनाम नॉट स्मार्ट खोज में क्लास स्कूल की दस मशीनों की सूची बनाती है, जैसे घंटी, वॉटर कूलर और स्मार्ट बोर्ड, और कंप्यूटर वाली पर सही का निशान लगाती है।",
+    "hinglish": "Smart vs Not Smart hunt mein class school ki das machines ki list banati hai, jaise ghanti, water cooler aur smart board, aur computer wali par tick lagaati hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "With a grown-up, find five machines at home. For each one ask: does it have a computer inside that follows a program? Make two lists: Smart and Not smart.",
+   "hi": "किसी बड़े के साथ घर में पाँच मशीनें ढूँढो। हर एक के लिए पूछो: क्या इसके अंदर प्रोग्राम मानने वाला कंप्यूटर है? दो सूचियाँ बनाओ: स्मार्ट और स्मार्ट नहीं।",
+   "hinglish": "Kisi bade ke saath ghar mein paanch machines dhoondo. Har ek ke liye poocho: kya iske andar program maanne wala computer hai? Do lists banao: Smart aur Not smart."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are smart machines? (choose all)",
+     "hi": "कौन-सी स्मार्ट मशीनें हैं? (सभी चुनो)",
+     "hinglish": "Kaun si smart machines hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "📺 Smart TV",
+      "hi": "📺 स्मार्ट टीवी",
+      "hinglish": "📺 Smart TV"
+     },
+     {
+      "en": "🚲 Bicycle",
+      "hi": "🚲 साइकिल",
+      "hinglish": "🚲 Cycle"
+     },
+     {
+      "en": "📱 Smartphone",
+      "hi": "📱 स्मार्टफ़ोन",
+      "hinglish": "📱 Smartphone"
+     },
+     {
+      "en": "🥤 Kitchen mixer",
+      "hi": "🥤 रसोई का मिक्सर",
+      "hinglish": "🥤 Kitchen mixer"
+     }
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": {
+     "en": "The smart TV and the smartphone have a computer inside that follows a program. The bicycle and the mixer do not.",
+     "hi": "स्मार्ट टीवी और स्मार्टफ़ोन के अंदर प्रोग्राम मानने वाला कंप्यूटर है। साइकिल और मिक्सर में नहीं।",
+     "hinglish": "Smart TV aur smartphone ke andar program maanne wala computer hai. Cycle aur mixer mein nahi."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "Which one question helps you sort smart from not smart?",
+     "hi": "कौन-सा एक सवाल स्मार्ट और नॉट स्मार्ट छाँटने में मदद करता है?",
+     "hinglish": "Kaun sa ek sawaal smart aur not smart chhaantne mein madad karta hai?"
+    },
+    "options": [
+     {
+      "en": "Is it big?",
+      "hi": "क्या यह बड़ी है?",
+      "hinglish": "Kya yeh badi hai?"
+     },
+     {
+      "en": "Does it have a computer inside that follows a program?",
+      "hi": "क्या इसके अंदर प्रोग्राम मानने वाला कंप्यूटर है?",
+      "hinglish": "Kya iske andar program maanne wala computer hai?"
+     },
+     {
+      "en": "Is it shiny and new?",
+      "hi": "क्या यह चमकीली और नई है?",
+      "hinglish": "Kya yeh chamkeeli aur nayi hai?"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Size and shine do not matter. The property that matters is a computer following a program.",
+     "hi": "आकार और चमक मायने नहीं रखते। असली गुण है प्रोग्राम मानने वाला कंप्यूटर।",
+     "hinglish": "Size aur chamak maayne nahi rakhte. Asli property hai program maanne wala computer."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "Nani gets a new fan. It has a chip inside, and it changes speed when she says \"faster\" to an app. Is this fan smart?",
+     "hi": "नानी का नया पंखा आया। उसके अंदर चिप है, और ऐप में \"तेज़\" कहने पर उसकी रफ़्तार बदल जाती है। क्या यह पंखा स्मार्ट है?",
+     "hinglish": "Nani ka naya pankha aaya. Uske andar chip hai, aur app mein \"faster\" kehne par uski speed badal jaati hai. Kya yeh pankha smart hai?"
+    },
+    "options": [
+     {
+      "en": "Yes, because a computer inside follows a program and responds to instructions",
+      "hi": "हाँ, क्योंकि अंदर का कंप्यूटर प्रोग्राम मानकर निर्देशों पर चलता है",
+      "hinglish": "Haan, kyunki andar ka computer program maan kar instructions par chalta hai"
+     },
+     {
+      "en": "No, fans can never be smart",
+      "hi": "नहीं, पंखे कभी स्मार्ट नहीं हो सकते",
+      "hinglish": "Nahi, pankhe kabhi smart nahi ho sakte"
+     },
+     {
+      "en": "No, because it still has blades",
+      "hi": "नहीं, क्योंकि उसमें अब भी पंखुड़ियाँ हैं",
+      "hinglish": "Nahi, kyunki usme ab bhi pankhudiyan hain"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Use the property, not the name. This fan has a computer that follows instructions, so it is a smart machine.",
+     "hi": "नाम नहीं, गुण देखो। इस पंखे में निर्देश मानने वाला कंप्यूटर है, इसलिए यह स्मार्ट मशीन है।",
+     "hinglish": "Naam nahi, property dekho. Is pankhe mein instructions maanne wala computer hai, isliye yeh smart machine hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "order",
+    "prompt": {
+     "en": "Put the steps in order when you say \"Call Beta\" to a phone.",
+     "hi": "फ़ोन से \"बेटा को कॉल करो\" कहने पर चरण क्रम में लगाओ।",
+     "hinglish": "Phone se \"Call Beta\" kehne par steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "The phone calls Beta",
+      "hi": "फ़ोन बेटा को कॉल करता है",
+      "hinglish": "Phone Beta ko call karta hai"
+     },
+     {
+      "en": "You say \"Call Beta\"",
+      "hi": "तुम कहते हो \"बेटा को कॉल करो\"",
+      "hinglish": "Tum kehte ho \"Call Beta\""
+     },
+     {
+      "en": "The program finds Beta in the contacts",
+      "hi": "प्रोग्राम कॉन्टैक्ट में बेटा ढूँढता है",
+      "hinglish": "Program contacts mein Beta dhoondta hai"
+     },
+     {
+      "en": "The microphone hears the words",
+      "hi": "माइक शब्द सुनता है",
+      "hinglish": "Mic words sunta hai"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     2,
+     0
+    ],
+    "explain": {
+     "en": "You speak, the phone senses, the program decides, and the phone acts.",
+     "hi": "तुम बोलते हो, फ़ोन महसूस करता है, प्रोग्राम तय करता है, और फ़ोन काम करता है।",
+     "hinglish": "Tum bolte ho, phone sense karta hai, program tay karta hai, aur phone kaam karta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "match",
+    "prompt": {
+     "en": "Match each machine with what makes it work.",
+     "hi": "हर मशीन को उससे मिलाओ जिससे वह चलती है।",
+     "hinglish": "Har machine ko usse milao jisse woh chalti hai."
+    },
+    "options": {
+     "left": [
+      {
+       "en": "Bicycle",
+       "hi": "साइकिल",
+       "hinglish": "Cycle"
+      },
+      {
+       "en": "Ceiling fan",
+       "hi": "छत का पंखा",
+       "hinglish": "Chhat ka pankha"
+      },
+      {
+       "en": "Smart TV",
+       "hi": "स्मार्ट टीवी",
+       "hinglish": "Smart TV"
+      }
+     ],
+     "right": [
+      {
+       "en": "A computer inside follows a program",
+       "hi": "अंदर का कंप्यूटर प्रोग्राम मानता है",
+       "hinglish": "Andar ka computer program maanta hai"
+      },
+      {
+       "en": "Your legs push the pedals",
+       "hi": "तुम्हारे पैर पैडल चलाते हैं",
+       "hinglish": "Tumhare pair pedal chalaate hain"
+      },
+      {
+       "en": "Electricity and the regulator you turn",
+       "hi": "बिजली और तुम्हारा घुमाया रेगुलेटर",
+       "hinglish": "Bijli aur tumhara ghumaaya regulator"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "Only the smart TV has a computer following a program.",
+     "hi": "सिर्फ़ स्मार्ट टीवी में प्रोग्राम मानने वाला कंप्यूटर है।",
+     "hinglish": "Sirf smart TV mein program maanne wala computer hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "Aman says \"Play cartoon\" but the smart TV plays a news channel. Why could this happen?",
+     "hi": "अमन कहता है \"कार्टून चलाओ\" पर स्मार्ट टीवी न्यूज़ चैनल चला देता है। ऐसा क्यों हो सकता है?",
+     "hinglish": "Aman kehta hai \"Play cartoon\" par smart TV news channel chala deta hai. Aisa kyun ho sakta hai?"
+    },
+    "options": [
+     {
+      "en": "The TV was angry with Aman",
+      "hi": "टीवी अमन से नाराज़ था",
+      "hinglish": "TV Aman se naraaz tha"
+     },
+     {
+      "en": "The TV follows a program and can mishear; it does not understand like a person",
+      "hi": "टीवी प्रोग्राम मानता है और ग़लत सुन सकता है; वह इंसान की तरह नहीं समझता",
+      "hinglish": "TV program maanta hai aur galat sun sakta hai; woh insaan ki tarah nahi samajhta"
+     },
+     {
+      "en": "Smart TVs can only show news",
+      "hi": "स्मार्ट टीवी सिर्फ़ न्यूज़ दिखा सकते हैं",
+      "hinglish": "Smart TV sirf news dikha sakte hain"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Smart machines have no feelings. They follow programs, and a program can mishear words, so try again clearly or ask a grown-up.",
+     "hi": "स्मार्ट मशीनों में भावनाएँ नहीं होतीं। वे प्रोग्राम मानती हैं, और प्रोग्राम शब्द ग़लत सुन सकता है, इसलिए साफ़ बोलकर फिर कोशिश करो या बड़े से पूछो।",
+     "hinglish": "Smart machines mein feelings nahi hoti. Woh program maanti hain, aur program words galat sun sakta hai, isliye saaf bol kar phir koshish karo ya bade se poocho."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "AI4K12 – Five Big Ideas in AI (fact reference)",
+   "url": "https://ai4k12.org/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "UNICEF – Policy guidance on AI for children (fact reference)",
+   "url": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "Hey {{name}}! At home there is a fan, a mixer, a TV and a phone.",
+   "hi": "अरे {{name}}! घर में पंखा, मिक्सर, टीवी और फ़ोन है।",
+   "hinglish": "Hey {{name}}! Ghar mein pankha, mixer, TV aur phone hai."
+  },
+  "question": {
+   "en": "Which of them can hear you say \"Play cartoon\" and do it? And why can the others not?",
+   "hi": "इनमें से कौन \"कार्टून चलाओ\" सुनकर वह कर सकता है? और बाक़ी क्यों नहीं?",
+   "hinglish": "Inme se kaun \"Play cartoon\" sun kar woh kar sakta hai? Aur baaki kyun nahi?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "What do you think makes a machine smart?",
+   "hi": "तुम्हें क्या लगता है, मशीन को स्मार्ट क्या बनाता है?",
+   "hinglish": "Tumhe kya lagta hai, machine ko smart kya banata hai?"
+  },
+  "options": [
+   {
+    "en": "It uses electricity",
+    "hi": "वह बिजली से चलती है",
+    "hinglish": "Woh bijli se chalti hai"
+   },
+   {
+    "en": "It has a computer inside that follows a program",
+    "hi": "उसके अंदर प्रोग्राम मानने वाला कंप्यूटर है",
+    "hinglish": "Uske andar program maanne wala computer hai"
+   },
+   {
+    "en": "It is very big",
+    "hi": "वह बहुत बड़ी है",
+    "hinglish": "Woh bahut badi hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "A fan and a mixer use electricity but are not smart. A smart machine has a computer inside that follows a program, so it can sense, decide and act.",
+   "hi": "पंखा और मिक्सर बिजली से चलते हैं पर स्मार्ट नहीं हैं। स्मार्ट मशीन के अंदर प्रोग्राम मानने वाला कंप्यूटर होता है, इसलिए वह महसूस कर, तय कर और काम कर सकती है।",
+   "hinglish": "Pankha aur mixer bijli se chalte hain par smart nahi hain. Smart machine ke andar program maanne wala computer hota hai, isliye woh sense kar, tay kar aur kaam kar sakti hai."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Tell someone at home why the phone is smart but the fan is not.",
+   "hi": "घर पर किसी को बताओ कि फ़ोन स्मार्ट क्यों है पर पंखा क्यों नहीं।",
+   "hinglish": "Ghar par kisi ko batao ki phone smart kyun hai par pankha kyun nahi."
+  },
+  "checklist": [
+   {
+    "en": "A smart machine has a computer inside that follows a program.",
+    "hi": "स्मार्ट मशीन के अंदर प्रोग्राम मानने वाला कंप्यूटर होता है।",
+    "hinglish": "Smart machine ke andar program maanne wala computer hota hai."
+   },
+   {
+    "en": "It senses, decides and acts, like \"Call Beta\".",
+    "hi": "वह महसूस करती, तय करती और काम करती है, जैसे \"बेटा को कॉल करो\"।",
+    "hinglish": "Woh sense karti, tay karti aur kaam karti hai, jaise \"Call Beta\"."
+   },
+   {
+    "en": "A fan, a bicycle and a mixer do one fixed job.",
+    "hi": "पंखा, साइकिल और मिक्सर एक तय काम करते हैं।",
+    "hinglish": "Pankha, cycle aur mixer ek fixed kaam karte hain."
+   },
+   {
+    "en": "Sort by the property, not by how big or new it looks.",
+    "hi": "गुण से छाँटो, इससे नहीं कि वह कितनी बड़ी या नई दिखती है।",
+    "hinglish": "Property se chhaanto, isse nahi ki woh kitni badi ya nayi dikhti hai."
+   }
+  ]
+ }
+}

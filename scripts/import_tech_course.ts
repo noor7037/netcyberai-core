@@ -66,7 +66,7 @@ for (const unit of course.units) {
   }
 }
 
-if (lessonCount() !== 281 || course.units.length !== 50) fail(`expected 281 lessons and 50 units, found ${lessonCount()} and ${course.units.length}`);
+if (lessonCount() !== 304 || course.units.length !== 50) fail(`expected 304 lessons and 50 units, found ${lessonCount()} and ${course.units.length}`);
 if (problems) fail(`${problems} problem(s)`);
 console.log(`Tech Lab files OK: ${lessonCount()} lessons, ${course.units.length} units, ${labs.size} lab pages.`);
 console.log('The tables are applied (migration 20261127224657). The catalog seed (supabase/seeds/seed_tl1_tech_catalog.sql) is optional: the app reads the lesson files.');
