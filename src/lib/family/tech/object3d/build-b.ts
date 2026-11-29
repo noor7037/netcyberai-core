@@ -119,22 +119,14 @@ function motherboard(g: THREE.Group) {
 // ---------------------------------------------------------------- cpu-chip
 function cpuChip(g: THREE.Group) {
   const tilt = new THREE.Group();
-  tilt.rotation.x = -0.9; // top face turned up toward the child
+  tilt.rotation.x = Math.PI / 2 - 0.44; // top face toward the child (+Z), tilted back about 25 degrees
   g.add(tilt);
   // Lies flat on XZ; +Y is the top face.
   const S = 1.5;
   put(tilt, null, box(S, 0.06, S), PCB, { at: [0, 0, 0] });
-  // gold edge pads on the substrate rim and little capacitors
-  const pads: [number, number, number][] = [];
-  for (let i = 0; i < 20; i++) {
-    const t = -0.68 + i * 0.0716;
-    pads.push([t, 0.032, -0.71], [t, 0.032, 0.71], [-0.71, 0.032, t], [0.71, 0.032, t]);
-  }
-  inst(tilt, 'contacts', box(0.045, 0.006, 0.02), GOLD, pads.map((p, i) => p));
-  // Rotated pads for left/right rims are close enough as thin tiles; also the pin/land grid under the chip.
   const lands: [number, number, number][] = [];
-  for (let x = 0; x < 15; x++) for (let z = 0; z < 15; z++) lands.push([-0.63 + x * 0.09, -0.045, -0.63 + z * 0.09]);
-  inst(tilt, 'contacts', cyl(0.022, 0.05, 8), GOLD, lands);
+  for (let x = 0; x < 15; x++) for (let z = 0; z < 15; z++) lands.push([-0.63 + x * 0.09, -0.032, -0.63 + z * 0.09]);
+  inst(tilt, 'contacts', box(0.05, 0.004, 0.05), GOLD, lands);
   // heat spreader: nickel plated lid with a raised rim and a face plate
   put(tilt, 'heat-spreader', rounded(1.05, 1.05, 0.1, 0.07), SILVER, { at: [0, 0.08, 0], rot: rotX(Math.PI / 2) });
   put(tilt, 'heat-spreader', rounded(0.9, 0.9, 0.02, 0.05), { color: '#dde1e6', metal: 0.8, rough: 0.2 }, { at: [0, 0.135, 0], rot: rotX(Math.PI / 2) });
@@ -142,9 +134,8 @@ function cpuChip(g: THREE.Group) {
   const tri = new THREE.Shape();
   tri.moveTo(0, 0); tri.lineTo(0.16, 0); tri.lineTo(0, 0.16); tri.lineTo(0, 0);
   const tg = new THREE.ExtrudeGeometry(tri, { depth: 0.012, bevelEnabled: false });
-  put(tilt, 'alignment-mark', tg, { color: '#e2bb4d', metal: 0.9, rough: 0.25 }, { at: [-0.74, 0.04, 0.74 - 0.0], rot: [-Math.PI / 2, 0, 0] });
-  put(tilt, 'alignment-mark', sphere(0.025, 12, 8), GOLD, { at: [-0.64, 0.05, -0.64] });
-  // small capacitors on the substrate
+  put(tilt, 'alignment-mark', tg, { color: '#e2bb4d', metal: 0.9, rough: 0.25 }, { at: [-0.74, 0.032, -0.58], rot: [-Math.PI / 2, 0, 0] });
+    // small capacitors on the substrate
   const caps: [number, number, number][] = [];
   for (let i = 0; i < 6; i++) caps.push([-0.5 + i * 0.2, 0.05, 0.6], [-0.5 + i * 0.2, 0.05, -0.6]);
   inst(tilt, null, box(0.07, 0.04, 0.035), { color: '#9a7b3a', rough: 0.5 }, caps);
@@ -201,9 +192,9 @@ function ssd(g: THREE.Group) {
   put(g, null, geo, PCB);
   // M-key gold fingers on both faces: two groups either side of the key notch
   const fingers: [number, number, number][] = [];
-  const ys = [...Array(5).keys()].map((i) => 0.24 + i * 0.05).concat([...Array(6).keys()].map((i) => -0.25 + i * 0.065));
+  const ys = [...Array(7).keys()].map((i) => -0.24 + i * 0.05);
   for (const y of ys) fingers.push([-W / 2 + 0.06, y, z + 0.002], [-W / 2 + 0.06, y, -z - 0.002]);
-  inst(g, 'connector', box(0.12, 0.028, 0.004), GOLD, fingers);
+  inst(g, 'connector', box(0.12, 0.032, 0.004), GOLD, fingers);
   // controller: larger square chip next to the connector end
   put(g, 'controller', box(0.3, 0.3, 0.035), { color: '#3a3d43', metal: 0.4, rough: 0.35 }, { at: [-0.62, -0.02, z + 0.0175] });
   put(g, 'controller', box(0.22, 0.22, 0.006), { color: '#7a7f87', metal: 0.7, rough: 0.3 }, { at: [-0.62, -0.02, z + 0.038] });
