@@ -51,7 +51,9 @@ export type TechLesson = {
   see?: { step?: number; caption?: Localized; visual?: string; narration?: Localized; diagram?: TechDiagram; beats?: SeeBeat[] }[];
   play?: { lab?: string; config?: Record<string, unknown>; goal?: Localized };
   // `limit`: where the analogy stops being true (stage 7). `advanced`: an optional deeper paragraph for older classes.
-  understand?: { heading?: Localized; body?: Localized; analogy?: Localized; limit?: Localized; realExample?: Localized; advanced?: Localized }[];
+  // `after` (C558): the See step (0-based) this card is read after on the one-page lesson; without it, cards spread
+  // evenly between the steps.
+  understand?: { heading?: Localized; body?: Localized; analogy?: Localized; limit?: Localized; realExample?: Localized; advanced?: Localized; after?: number }[];
   try?: { mission?: Localized; questions?: TechQuestion[] };
   sources?: { title?: string; url?: string; licence?: string }[];
 };

@@ -86,14 +86,34 @@ export type GuideSegment = {
   values?: Record<string, string>;
 };
 
+// Where each Understand card sits on the one-page lesson (C558): after the See step it names (`after`), or spread evenly
+// so each deeper explanation follows the pictures it builds on. Returns, for each See step, the card indexes after it.
+export function cardsAfterSteps(lesson: TechLesson): number[][] {
+  const steps = Math.max(1, (lesson.see ?? []).length);
+  const cards = lesson.understand ?? [];
+  const out: number[][] = Array.from({ length: steps }, () => []);
+  cards.forEach((card, j) => {
+    const even = Math.min(steps - 1, Math.max(0, Math.floor(((j + 1) * steps) / cards.length) - 1));
+    const at = Number.isInteger(card.after) && (card.after as number) >= 0 && (card.after as number) < steps ? (card.after as number) : even;
+    out[at].push(j);
+  });
+  return out;
+}
+
+// The lesson as one ordered timeline, in the order the one-page lesson shows it: the opening, then each See step, its
+// beats and the Understand cards placed after it, then the summary. Questions are never in it.
 export function guideTimeline(lesson: TechLesson, personal?: TechPersonal): GuideSegment[] {
   const out: GuideSegment[] = [];
   if (personal) out.push({ blockId: `${lesson.id}${INTRO_BLOCK}`, phase: 'see', step: 0, beat: null });
-  (lesson.see ?? []).forEach((step, index) => {
+  const after = cardsAfterSteps(lesson);
+  const steps = lesson.see ?? [];
+  const card = (index: number) => out.push({ blockId: `${lesson.id}.understand.${index + 1}`, phase: 'understand', step: index, beat: null });
+  steps.forEach((step, index) => {
     out.push({ blockId: `${lesson.id}.see.${index + 1}`, phase: 'see', step: index, beat: null });
     (step.beats ?? []).forEach((beat, b) => out.push({ blockId: `${lesson.id}.see.${index + 1}.b${b + 1}`, phase: 'see', step: index, beat: b, focus: beat.focus, values: beat.values }));
+    (after[index] ?? []).forEach(card);
   });
-  (lesson.understand ?? []).forEach((_, index) => out.push({ blockId: `${lesson.id}.understand.${index + 1}`, phase: 'understand', step: index, beat: null }));
+  if (!steps.length) (lesson.understand ?? []).forEach((_, index) => card(index));
   if (personal) out.push({ blockId: `${lesson.id}${WRAP_BLOCK}`, phase: 'understand', step: (lesson.understand ?? []).length, beat: null });
   return out;
 }

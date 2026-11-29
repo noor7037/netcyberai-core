@@ -215,3 +215,27 @@ button.tl-opt { font: inherit; }
 /* A lesson's sources: each link a full 44 px target. */
 details .tl-outcomes a { display: inline-flex; align-items: center; min-height: 44px; }
 .tl details > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800; }
+
+/* C558: the one-page lesson */
+.tl-onepage { display: grid; gap: 14px; }
+.tl-onepage [data-block] { scroll-margin-block: 96px 160px; }
+.tl-idea h3 { font-size: 1.12rem; line-height: 1.4; }
+.tl-intro .tl-intro-first { font-weight: 800; font-size: 1.1rem; }
+.tl-intro p { margin: 0; font-weight: 700; line-height: 1.5; }
+.tl-beats { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tl-reading { outline: 3px solid #e8702a; outline-offset: 3px; border-radius: 1.25rem; }
+.tl-lab-inline .tl-labframe { width: 100%; min-height: 520px; border: 0; border-radius: 1rem; background: #fff; }
+.tl-practice-title { margin: 8px 0 0; font-size: 1.25rem; font-weight: 800; }
+.tl-band-player .tl-start { margin-top: 4px; }
+/* C558: a real object, its lit part and its parts list */
+.tl-stage-object { display: block; background: #fff; }
+.tl-stage-object.dark { background: #f4f6fb; color: #1c1b1a; }
+.tl-object { margin: 0; display: grid; gap: 8px; }
+.tl-object-pic { position: relative; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; border-radius: 12px; }
+.tl-object-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tl-object-hit { position: absolute; border: 3px solid #e8702a; border-radius: 10px; box-shadow: 0 0 0 4000px rgb(255 255 255 / 0.35), 0 0 0 5px rgb(232 112 42 / 0.3); transition: all 0.3s ease; }
+.tl-object figcaption { text-align: center; font-size: 0.95rem; }
+.tl-object-part { font-weight: 800; color: #b4500f; }
+.tl-object-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 0.8rem; }
+.tl-object-parts li { padding: 4px 10px; border-radius: 999px; background: #f4efe7; color: #1c1b1a; }
+.tl-object-parts li.on { background: #b4500f; color: #fff; font-weight: 800; }

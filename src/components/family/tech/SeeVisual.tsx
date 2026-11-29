@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { StrandInfo, TechDiagram } from '@/lib/family/tech/types';
 import { pick, type TechLang } from '@/lib/family/tech/text';
+import { TECH_OBJECTS } from '@/lib/family/tech/objects';
 import { tw } from '@/lib/family/tech/words';
 
 // The See-step pictures from the prototype (tl.js visual): flow, cycle, stack, tokens, compare, bits, a Level 1 scene,
@@ -127,6 +128,16 @@ export function SeeVisual({ spec, level, strand, lang, extras = {} }: { spec: st
         <Diagram diagram={extras.diagram} lang={lang} focus={extras.focus} values={extras.values} motion={motion} />
       </div>
     );
+  }
+  if (kind === 'object') {
+    const object = TECH_OBJECTS[body.trim()];
+    if (object) {
+      return (
+        <div ref={stage.ref} className={`tl-stage tl-stage-object${dark ? ' dark' : ''}`} data-visual="object">
+          <ObjectPic id={object.id} lang={lang} focus={extras.focus} />
+        </div>
+      );
+    }
   }
   if (kind === 'icon') {
     return (
@@ -298,6 +309,30 @@ function Diagram({ diagram, lang, focus, values = {}, motion }: { diagram: TechD
         </ul>
       )}
       {lit?.note && <figcaption className="tl-dnote" aria-live="polite">{`${pick(lang, lit.label)}: ${pick(lang, lit.note)}`}</figcaption>}
+    </figure>
+  );
+}
+
+// A real object, drawn accurately (C558): the picture, the part being explained outlined on it (its box from the objects
+// list), its name under the picture, and the object's parts listed so they can be read without the picture too.
+function ObjectPic({ id, lang, focus }: { id: string; lang: TechLang; focus?: string }) {
+  const object = TECH_OBJECTS[id];
+  const lit = object.parts.find((part) => part.id === focus);
+  const [w, h] = object.viewBox;
+  return (
+    <figure className="tl-object">
+      <div className="tl-object-pic" style={{ aspectRatio: `${w} / ${h}` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/family/tech/objects/${id}.svg`} alt={pick(lang, object.name)} width={w} height={h} loading="lazy" decoding="async" />
+        {lit && <span className="tl-object-hit" style={{ left: `${lit.box[0]}%`, top: `${lit.box[1]}%`, width: `${lit.box[2]}%`, height: `${lit.box[3]}%` }} aria-hidden="true" />}
+      </div>
+      <figcaption>
+        <b>{pick(lang, object.name)}</b>
+        {lit && <span className="tl-object-part" aria-live="polite">{` · ${pick(lang, lit.label)}`}</span>}
+      </figcaption>
+      <ul className="tl-object-parts">
+        {object.parts.map((part) => <li key={part.id} className={part.id === focus ? 'on' : undefined}>{pick(lang, part.label)}</li>)}
+      </ul>
     </figure>
   );
 }

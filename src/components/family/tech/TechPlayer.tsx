@@ -3,27 +3,23 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { speak } from '@/components/family/english/speech';
-import type { Words } from '@/lib/family/fill';
 import { rememberLab, rememberPass } from '@/lib/family/tech/local-progress';
 import { pick, TECH_LANGS, voiceLang, type TechLang } from '@/lib/family/tech/text';
 import type { FinishResult, StrandInfo, TechLesson, TechQuestion } from '@/lib/family/tech/types';
 import { tw } from '@/lib/family/tech/words';
 import { named, rightLine, toPlayLine, type TechPersonal } from '@/lib/family/tech/personal';
+import { cardsAfterSteps, INTRO_BLOCK, WRAP_BLOCK, type GuideSegment } from '@/lib/family/tech/blocks';
 import type { VoiceMode } from '@/components/family/voice/lineVoice';
 import { stopLine } from '@/components/family/voice/lineVoice';
 import { SeeVisual } from './SeeVisual';
+import { readLines } from './read-lines';
 import { useGuide } from './useGuide';
-import type { GuideSegment } from '@/lib/family/tech/blocks';
-import { TechRead } from './TechRead';
 
-const PHASES = [
-  { id: 'see', icon: '👀', word: 'see' },
-  { id: 'play', icon: '🕹️', word: 'play' },
-  { id: 'understand', icon: '💡', word: 'understand' },
-  { id: 'try', icon: '🎯', word: 'try' },
-] as const;
-
-type Phase = (typeof PHASES)[number]['id'];
+// One lesson on ONE page (C558, the founder's ask): no tabs. Top to bottom: the lesson's own opening and a prediction,
+// then each idea explained first and its picture right after it (the beats light the part being explained), the deeper
+// Understand cards placed beside the pictures they build on, the lab open inside the page, the words, the summary, the
+// teach-back and the practice questions. One "Listen to the whole lesson" reads the page in that order (Guided Teacher
+// Mode): the page follows the voice, the part being read is marked, and a tap on any part moves the reading there.
 
 function shuffled(count: number): number[] {
   return Array.from({ length: count }, (_, index) => index).sort((left, right) => ((left * 7 + 3) % Math.max(count, 1)) - ((right * 7 + 3) % Math.max(count, 1)));
@@ -52,32 +48,34 @@ function Burst() {
 
 // One lesson, for one child (C555): `personal` carries the child's first name and where this lesson sits in their path;
 // the lesson file stays the same copy for every child.
-export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voice, words, labLevel, childId, personal, passPercent }: { lesson: TechLesson; strand?: StrandInfo; nextKey: string | null; backHref: string; initialLang: TechLang; voice: VoiceMode; words: Words; labLevel: string | null; childId: string; personal: TechPersonal; passPercent: number }) {
+
+export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voice, labLevel, childId, personal, passPercent }: { lesson: TechLesson; strand?: StrandInfo; nextKey: string | null; backHref: string; initialLang: TechLang; voice: VoiceMode; words?: unknown; labLevel: string | null; childId: string; personal: TechPersonal; passPercent: number }) {
   const [lang, setLang] = useState<TechLang>(initialLang);
-  const [phase, setPhase] = useState<Phase>('see');
-  const [seen, setSeen] = useState<Phase[]>(['see']);
-  const [step, setStep] = useState(0);
   const [qi, setQi] = useState(0);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
   const [results, setResults] = useState<Record<string, { right: boolean; explain: string; mark: unknown }>>({});
   const [events, setEvents] = useState<Record<string, unknown>[]>([]);
-  const [labOpen, setLabOpen] = useState(false);
   const [finished, setFinished] = useState<FinishResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState('');
   const [burst, setBurst] = useState(0);
-  // C557: the beat of a See step being shown (its part lit), the prediction, teach-back, and the guide's captions.
-  const [beat, setBeat] = useState<number | null>(null);
+  // The part lit in each See step's picture (by step), the prediction, teach-back, captions and the block being read.
+  const [beats, setBeats] = useState<Record<number, number | null>>({});
   const [predicted, setPredicted] = useState<number | null>(null);
   const [predictShown, setPredictShown] = useState<{ answer: number; explain: string } | null>(null);
   const [teachText, setTeachText] = useState('');
   const [teachChecked, setTeachChecked] = useState(false);
   const [captions, setCaptions] = useState(true);
+  const [reading, setReading] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const questions = lesson.try?.questions ?? [];
   const level = lesson.level === 1 || lesson.level === 2 || lesson.level === 3 ? lesson.level : 2;
   const say = (value: unknown) => named(pick(lang, value), personal.name);
   const rightSoFar = (id: string) => Object.entries(results).filter(([key, row]) => row.right && key !== id).length;
+  const lines = useMemo(() => readLines(lesson, lang, personal), [lesson, lang, personal]);
+  const textOf = (blockId: string) => (lines.get(blockId) ?? []).map((line) => line.text);
+  const after = useMemo(() => cardsAfterSteps(lesson), [lesson]);
+  const steps = lesson.see ?? [];
 
   useEffect(() => () => stopLine(), []);
   useEffect(() => {
@@ -106,34 +104,28 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  // The voice reached a block: light the beat's part, mark the block, and bring it into view.
   const showSegment = (segment: GuideSegment) => {
-    const next: Phase = segment.phase;
-    setPhase(next);
-    setSeen((current) => current.includes(next) ? current : [...current, next]);
-    if (segment.phase === 'see') {
-      setStep(segment.step);
-      setBeat(segment.beat);
-    } else {
-      window.setTimeout(() => {
-        const target = document.querySelector(`[data-card="${segment.step}"]`) ?? document.querySelector('[data-summary]');
-        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-      }, 60);
-    }
+    if (segment.phase === 'see' && !segment.blockId.endsWith(INTRO_BLOCK)) setBeats((current) => ({ ...current, [segment.step]: segment.beat }));
+    setReading(segment.blockId);
+    window.setTimeout(() => {
+      const target = document.querySelector(`[data-block="${CSS.escape(segment.blockId)}"]`);
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    }, 40);
   };
   const guide = useGuide({ lesson, lang, personal, voice, onSegment: showSegment });
-
-  const go = (next: Phase) => {
-    guide.yieldToChild();
-    stopLine();
-    setPhase(next);
-    setSeen((current) => current.includes(next) ? current : [...current, next]);
+  // A tap on a part of the page while the lesson is being read moves the reading there.
+  const readFrom = (blockId: string) => {
+    if (!guide.state.on) return;
+    const at = guide.segments.findIndex((segment) => segment.blockId === blockId);
+    if (at >= 0) guide.playFrom(at);
   };
-  const toStep = (next: number) => {
-    guide.yieldToChild();
-    setBeat(null);
-    setStep(next);
-  };
+  const block = (blockId: string, base: string) => ({
+    'data-block': blockId,
+    className: `${base}${reading === blockId && guide.state.on ? ' tl-reading' : ''}`,
+    onClick: () => readFrom(blockId),
+  });
 
   const note = (text: string) => setToast(text);
   // The prediction: the child chooses first, then the server says which was right and why (never marked).
@@ -200,8 +192,6 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
     }
   };
 
-  const steps = lesson.see ?? [];
-  const current = steps[Math.min(step, Math.max(steps.length - 1, 0))];
   const question = questions[qi];
   const orderSeed = useMemo(() => (question?.type === 'order' && Array.isArray(question.options) ? shuffled(question.options.length) : []), [question]);
 
@@ -217,6 +207,31 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
   const labConfirmed = (item: TechQuestion) => {
     if (item.type !== 'lab-check' || !item.id) return false;
     return results[item.id]?.right === true;
+  };
+
+  const labSrc = lesson.play?.lab && labLevel ? `/family/tech/labs/${labLevel}/${lesson.play.lab}.html?lesson=${encodeURIComponent(`/family/tech/play/${lesson.id}.json`)}&lang=${lang}&embed=1` : null;
+  const toLab = () => document.querySelector('[data-lab]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const card = (index: number) => {
+    const item = (lesson.understand ?? [])[index];
+    if (!item) return null;
+    const id = `${lesson.id}.understand.${index + 1}`;
+    return (
+      <section key={id} data-card={index} {...block(id, 'tl-card tl-pad tl-understand')}>
+        <span className="tl-pill">{`💡 ${tw(lang, 'understand')}`}</span>
+        <h3>{say(item.heading)}</h3>
+        {say(item.body) && <p>{say(item.body)}</p>}
+        {say(item.analogy) && <p className="tl-analogy">{say(item.analogy)}</p>}
+        {say(item.limit) && <p className="tl-limit"><b>{`${tw(lang, 'limit')} `}</b>{say(item.limit)}</p>}
+        {say(item.realExample) && <p className="tl-real">{say(item.realExample)}</p>}
+        {say(item.advanced) && (
+          <details>
+            <summary>{tw(lang, 'deeper')}</summary>
+            <p>{say(item.advanced)}</p>
+          </details>
+        )}
+      </section>
+    );
   };
 
   return (
@@ -235,195 +250,145 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
           </div>
           <span className="tl-kicker">{`${tw(lang, 'level')} ${level} · ${lesson.minutes || 8} min · ${lesson.xp || 20} XP`}</span>
           <h1>{pick(lang, lesson.title)}</h1>
-          <nav className="tl-phases" aria-label={tw(lang, 'lessons')}>
-            {PHASES.map((item) => (
-              <button key={item.id} type="button" className="tl-phase tl-press" aria-current={phase === item.id ? 'step' : undefined} onClick={() => go(item.id)}>
-                <span aria-hidden="true">{item.icon}</span>
-                {tw(lang, item.word)}
-                {seen.includes(item.id) && phase !== item.id ? ' ✓' : ''}
-              </button>
-            ))}
-          </nav>
+          {!guide.state.on && (
+            <button type="button" className="tl-btn tl-btn-go tl-start" data-guide-start onClick={guide.start}>{`🔊 ${tw(lang, 'guideStart')}`}</button>
+          )}
         </div>
       </header>
-      <main className="tl-wrap tl-player-main">
-        {phase === 'see' && (
-          <>
-            {step === 0 && !guide.state.on && (
-              <button type="button" className="tl-btn tl-btn-go tl-start" data-guide-start onClick={guide.start}>{`▶ ${tw(lang, 'guideStart')}`}</button>
+      <main className="tl-wrap tl-player-main tl-onepage">
+        <section data-intro {...block(`${lesson.id}${INTRO_BLOCK}`, 'tl-card tl-pad tl-intro')}>
+          {textOf(`${lesson.id}${INTRO_BLOCK}`).map((line, index) => <p key={index} className={index === 0 ? 'tl-intro-first' : undefined}>{line}</p>)}
+        </section>
+        {lesson.predict && (
+          <section className="tl-card tl-pad" data-predict>
+            <span className="tl-pill">{`🤔 ${tw(lang, 'predictTitle')}`}</span>
+            <h3>{say(lesson.predict.prompt)}</h3>
+            <div className="tl-predict-opts">
+              {lesson.predict.options.map((option, index) => {
+                const right = predictShown != null && index === predictShown.answer;
+                const wrong = predictShown != null && predicted === index && index !== predictShown.answer;
+                return (
+                  <button key={index} type="button" className={`tl-opt tl-press${right ? ' right' : wrong ? ' wrong' : ''}`} aria-pressed={predicted === index} disabled={predicted != null} onClick={() => void predict(index)}>
+                    <span className="tl-k">{String.fromCharCode(65 + index)}</span>
+                    <span>{say(option)}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {predictShown && (
+              <div className={`tl-feedback ${predicted === predictShown.answer ? 'ok' : 'no'}`} role="status">
+                <b>{predicted === predictShown.answer ? tw(lang, 'predictRight') : tw(lang, 'predictWrong')}</b> {named(predictShown.explain, personal.name)}
+              </div>
             )}
-            {step === 0 && (
-              <section className="tl-card tl-pad tl-intro" data-intro>
-                <span className="tl-pill tl-pill-go">{`👋 ${tw(lang, 'hey')}`}</span>
-                <TechRead lesson={lesson} blockId={`${lesson.id}.intro`} lang={lang} label={tw(lang, 'listen')} words={words} voice={voice} personal={personal} />
-              </section>
-            )}
-            {step === 0 && lesson.predict && (
-              <section className="tl-card tl-pad" data-predict>
-                <span className="tl-pill">{`🤔 ${tw(lang, 'predictTitle')}`}</span>
-                <h3>{say(lesson.predict.prompt)}</h3>
-                <div className="tl-predict-opts">
-                  {lesson.predict.options.map((option, index) => {
-                    const right = predictShown != null && index === predictShown.answer;
-                    const wrong = predictShown != null && predicted === index && index !== predictShown.answer;
-                    return (
-                      <button key={index} type="button" className={`tl-opt tl-press${right ? ' right' : wrong ? ' wrong' : ''}`} aria-pressed={predicted === index} disabled={predicted != null} onClick={() => void predict(index)}>
-                        <span className="tl-k">{String.fromCharCode(65 + index)}</span>
-                        <span>{say(option)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {predictShown && (
-                  <div className={`tl-feedback ${predicted === predictShown.answer ? 'ok' : 'no'}`} role="status">
-                    <b>{predicted === predictShown.answer ? tw(lang, 'predictRight') : tw(lang, 'predictWrong')}</b> {named(predictShown.explain, personal.name)}
-                  </div>
+          </section>
+        )}
+        {(lesson.outcomes ?? []).length > 0 && (
+          <section className="tl-card tl-pad">
+            <h3>{tw(lang, 'outcomes')}</h3>
+            <ul className="tl-outcomes">{(lesson.outcomes ?? []).map((outcome, index) => <li key={index}>{say(outcome)}</li>)}</ul>
+          </section>
+        )}
+        {steps.map((step, index) => {
+          const id = `${lesson.id}.see.${index + 1}`;
+          const lit = beats[index] ?? null;
+          return (
+            <div key={id} className="tl-stack-gap">
+              <section {...block(id, 'tl-card tl-pad tl-idea')}>
+                <span className="tl-pill tl-pill-ink">{`${index + 1} / ${steps.length}`}</span>
+                {textOf(id).map((line, n) => (n === 0 ? <h3 key={n}>{line}</h3> : <p key={n}>{line}</p>))}
+                <SeeVisual
+                  spec={String(step.visual || '')}
+                  level={level}
+                  strand={strand}
+                  lang={lang}
+                  extras={{
+                    caption: say(step.caption),
+                    narration: say(step.narration),
+                    terms: (lesson.vocab ?? []).map((word) => word.term),
+                    diagram: step.diagram,
+                    focus: lit != null ? step.beats?.[lit]?.focus : undefined,
+                    values: lit != null ? step.beats?.[lit]?.values : undefined,
+                    labName: lesson.play?.lab ?? undefined,
+                    onLab: labSrc ? toLab : undefined,
+                  }}
+                />
+                {(step.beats ?? []).length > 0 && (
+                  <ol className="tl-beats" data-beats>
+                    {(step.beats ?? []).map((item, b) => {
+                      const beatId = `${id}.b${b + 1}`;
+                      return (
+                        <li key={beatId} data-block={beatId} className={reading === beatId && guide.state.on ? 'tl-reading' : undefined}>
+                          <button type="button" className={`tl-opt tl-press${lit === b ? ' right' : ''}`} aria-pressed={lit === b} onClick={() => { setBeats((current) => ({ ...current, [index]: b })); readFrom(beatId); }}>
+                            <span className="tl-k">{b + 1}</span>
+                            <span>{say(item.narration)}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
                 )}
               </section>
-            )}
-            {step === 0 && (lesson.outcomes ?? []).length > 0 && (
-              <section className="tl-card tl-pad">
-                <h3>{tw(lang, 'outcomes')}</h3>
-                <ul className="tl-outcomes">{(lesson.outcomes ?? []).map((outcome, index) => <li key={index}>{say(outcome)}</li>)}</ul>
-              </section>
-            )}
-            <div className="tl-see">
-              <SeeVisual
-                spec={String(current?.visual || '')}
-                level={level}
-                strand={strand}
-                lang={lang}
-                extras={{
-                  caption: current ? say(current.caption) : '',
-                  narration: current ? say(current.narration) : '',
-                  terms: (lesson.vocab ?? []).map((word) => word.term),
-                  diagram: current?.diagram,
-                  focus: beat != null ? current?.beats?.[beat]?.focus : undefined,
-                  values: beat != null ? current?.beats?.[beat]?.values : undefined,
-                  labName: lesson.play?.lab ?? undefined,
-                  onLab: lesson.play?.lab && labLevel ? () => { go('play'); setLabOpen(true); } : undefined,
-                }}
-              />
-              {current && <TechRead lesson={lesson} blockId={`${lesson.id}.see.${step + 1}`} lang={lang} label={tw(lang, 'listen')} words={words} voice={voice} personal={personal} />}
-              {current && (current.beats ?? []).length > 0 && (
-                <ol className="tl-outcomes" data-beats>
-                  {(current.beats ?? []).map((item, index) => (
-                    <li key={index}>
-                      <button type="button" className={`tl-opt tl-press${beat === index ? ' right' : ''}`} aria-pressed={beat === index} onClick={() => { guide.yieldToChild(); setBeat(index); }}>
-                        <span className="tl-k">{index + 1}</span>
-                        <span>{say(item.narration)}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              )}
-              {current && beat != null && <TechRead key={`beat-${step}-${beat}`} lesson={lesson} blockId={`${lesson.id}.see.${step + 1}.b${beat + 1}`} lang={lang} label={tw(lang, 'listen')} words={words} voice={voice} personal={personal} />}
+              {(after[index] ?? []).map(card)}
             </div>
-            <div className="tl-footer">
-              <button type="button" className="tl-btn tl-btn-soft" disabled={step === 0} onClick={() => toStep(Math.max(0, step - 1))}>{`← ${tw(lang, 'back')}`}</button>
-              <button type="button" className="tl-btn tl-btn-go" onClick={() => { if (step < steps.length - 1) toStep(step + 1); else go('play'); }}>{`${step < steps.length - 1 ? tw(lang, 'next') : tw(lang, 'play')} →`}</button>
-            </div>
-          </>
+          );
+        })}
+        {!steps.length && (lesson.understand ?? []).map((_, index) => card(index))}
+        {labSrc && (
+          <section className="tl-card tl-pad tl-lab-inline" data-lab>
+            <span className="tl-pill tl-pill-lab">{`🧪 ${tw(lang, 'labNow')}`}</span>
+            <p className="tl-analogy" data-to-play>{toPlayLine(lesson.id, lang, personal.name)}</p>
+            <h3>{say(lesson.play?.goal) || tw(lang, 'play')}</h3>
+            <iframe ref={frame} className="tl-labframe" title={say(lesson.play?.goal) || tw(lang, 'play')} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen" src={labSrc} />
+            <a className="tl-chip tl-press" href={labSrc.replace('&embed=1', '')} target="_blank" rel="noopener">{tw(lang, 'labFull')}</a>
+          </section>
         )}
-        {phase === 'play' && (
-          <>
-            <section className="tl-card tl-pad">
-              <span className="tl-pill tl-pill-lab">{`🧪 ${lesson.play?.lab || '—'}`}</span>
-              {lesson.play?.lab && <p className="tl-analogy" data-to-play>{toPlayLine(lesson.id, lang, personal.name)}</p>}
-              <h3>{say(lesson.play?.goal) || tw(lang, 'play')}</h3>
-              {lesson.play?.lab && labLevel ? (
-                labOpen ? (
-                  <>
-                    <iframe ref={frame} className="tl-labframe" title={lesson.play.lab} sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen" src={`/family/tech/labs/${labLevel || `L${level}`}/${lesson.play.lab}.html?lesson=${encodeURIComponent(`/family/tech/play/${lesson.id}.json`)}&lang=${lang}&embed=1`} />
-                    <button type="button" className="tl-btn tl-btn-soft" onClick={() => setLabOpen(false)}>{tw(lang, 'closeLab')}</button>
-                  </>
-                ) : (
-                  <>
-                    <button type="button" className="tl-btn tl-btn-go" onClick={() => setLabOpen(true)}>{tw(lang, 'openLab')}</button>
-                    <p className="tl-quiet">{tw(lang, 'labData')}</p>
-                  </>
-                )
-              ) : <p className="tl-note">{tw(lang, 'noLab')}</p>}
-            </section>
-            <div className="tl-footer">
-              <button type="button" className="tl-btn tl-btn-soft" onClick={() => go('see')}>{`← ${tw(lang, 'see')}`}</button>
-              <button type="button" className="tl-btn tl-btn-go" onClick={() => go('understand')}>{`${tw(lang, 'understand')} →`}</button>
+        {(lesson.vocab ?? []).length > 0 && (
+          <section className="tl-card tl-pad">
+            <h3>{tw(lang, 'words')}</h3>
+            <div className="tl-terms">
+              {(lesson.vocab ?? []).map((word) => (
+                <button key={word.term} type="button" className="tl-term tl-press" onClick={() => void speak(word.term, voiceLang(lang))}>
+                  <b>{word.term}</b>
+                  <span>{lang === 'en' ? word.en : lang === 'hi' ? word.hi || word.hinglish : word.hinglish || word.en}</span>
+                  {say(word.does) && <span className="tl-vocab-extra">{`${tw(lang, 'does')} ${say(word.does)}`}</span>}
+                  {say(word.where) && <span className="tl-vocab-extra">{`${tw(lang, 'where')} ${say(word.where)}`}</span>}
+                </button>
+              ))}
             </div>
-          </>
+          </section>
         )}
-        {phase === 'understand' && (
-          <>
-            {!guide.state.on && (
-              <button type="button" className="tl-btn tl-btn-soft tl-start" onClick={() => guide.playFrom(Math.max(0, guide.segments.findIndex((segment) => segment.phase === 'understand')))} data-guide-understand>{`🔊 ${tw(lang, 'guideUnderstand')}`}</button>
+        <section data-summary {...block(`${lesson.id}${WRAP_BLOCK}`, 'tl-card tl-pad tl-wrap-card')}>
+          <h3>{tw(lang, 'summary')}</h3>
+          {textOf(`${lesson.id}${WRAP_BLOCK}`).map((line, index) => <p key={index}>{line}</p>)}
+        </section>
+        {lesson.teachBack && (
+          <section className="tl-card tl-pad tl-teachback" data-teachback>
+            <span className="tl-pill">{`🗣️ ${tw(lang, 'teachBack')}`}</span>
+            <h3>{say(lesson.teachBack.prompt)}</h3>
+            <p className="tl-quiet">{tw(lang, 'teachBackHow')}</p>
+            <textarea value={teachText} onChange={(event) => setTeachText(event.target.value.slice(0, 800))} aria-label={say(lesson.teachBack.prompt)} autoComplete="off" />
+            {!teachChecked ? (
+              <button type="button" className="tl-btn tl-btn-ink" onClick={() => setTeachChecked(true)}>{tw(lang, 'teachBackCheck')}</button>
+            ) : (
+              <>
+                <p><b>{tw(lang, 'teachBackList')}</b></p>
+                <ul className="tl-outcomes">{lesson.teachBack.checklist.map((item, index) => <li key={index}>{say(item)}</li>)}</ul>
+              </>
             )}
-            {(lesson.understand ?? []).map((card, index) => (
-              <section key={index} className="tl-card tl-pad" data-card={index}>
-                <h3>{say(card.heading)}</h3>
-                {say(card.analogy) && <p className="tl-analogy">{say(card.analogy)}</p>}
-                {say(card.body) && <p>{say(card.body)}</p>}
-                {say(card.limit) && <p className="tl-limit"><b>{`${tw(lang, 'limit')} `}</b>{say(card.limit)}</p>}
-                {say(card.realExample) && <p className="tl-real">{say(card.realExample)}</p>}
-                {say(card.advanced) && (
-                  <details>
-                    <summary>{tw(lang, 'deeper')}</summary>
-                    <p>{say(card.advanced)}</p>
-                  </details>
-                )}
-                <TechRead lesson={lesson} blockId={`${lesson.id}.understand.${index + 1}`} lang={lang} label={tw(lang, 'listen')} words={words} voice={voice} personal={personal} showText={false} />
-              </section>
-            ))}
-            <section className="tl-card tl-pad tl-wrap-card" data-summary>
-              <h3>{tw(lang, 'summary')}</h3>
-              <TechRead lesson={lesson} blockId={`${lesson.id}.wrap`} lang={lang} label={tw(lang, 'listen')} words={words} voice={voice} personal={personal} />
-            </section>
-            {lesson.teachBack && (
-              <section className="tl-card tl-pad tl-teachback" data-teachback>
-                <span className="tl-pill">{`🗣️ ${tw(lang, 'teachBack')}`}</span>
-                <h3>{say(lesson.teachBack.prompt)}</h3>
-                <p className="tl-quiet">{tw(lang, 'teachBackHow')}</p>
-                <textarea value={teachText} onChange={(event) => setTeachText(event.target.value.slice(0, 800))} aria-label={say(lesson.teachBack.prompt)} autoComplete="off" />
-                {!teachChecked ? (
-                  <button type="button" className="tl-btn tl-btn-ink" onClick={() => setTeachChecked(true)}>{tw(lang, 'teachBackCheck')}</button>
-                ) : (
-                  <>
-                    <p><b>{tw(lang, 'teachBackList')}</b></p>
-                    <ul className="tl-outcomes">{lesson.teachBack.checklist.map((item, index) => <li key={index}>{say(item)}</li>)}</ul>
-                  </>
-                )}
-              </section>
-            )}
-            {(lesson.vocab ?? []).length > 0 && (
-              <section className="tl-card tl-pad">
-                <h3>{tw(lang, 'words')}</h3>
-                <div className="tl-terms">
-                  {(lesson.vocab ?? []).map((word) => (
-                    <button key={word.term} type="button" className="tl-term tl-press" onClick={() => void speak(word.term, voiceLang(lang))}>
-                      <b>{word.term}</b>
-                      <span>{lang === 'en' ? word.en : lang === 'hi' ? word.hi || word.hinglish : word.hinglish || word.en}</span>
-                      {say(word.does) && <span className="tl-vocab-extra">{`${tw(lang, 'does')} ${say(word.does)}`}</span>}
-                      {say(word.where) && <span className="tl-vocab-extra">{`${tw(lang, 'where')} ${say(word.where)}`}</span>}
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
-            {(lesson.sources ?? []).length > 0 && (
-              <details className="tl-card tl-pad">
-                <summary>{tw(lang, 'sources')}</summary>
-                <ul className="tl-outcomes">
-                  {(lesson.sources ?? []).map((source, index) => (
-                    <li key={index}>{source.url ? <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a> : source.title}</li>
-                  ))}
-                </ul>
-              </details>
-            )}
-            <div className="tl-footer">
-              <button type="button" className="tl-btn tl-btn-soft" onClick={() => go('play')}>{`← ${tw(lang, 'play')}`}</button>
-              <button type="button" className="tl-btn tl-btn-go" onClick={() => go('try')}>{`${tw(lang, 'try')} →`}</button>
-            </div>
-          </>
+          </section>
         )}
-        {phase === 'try' && !finished && question && (
+        {(lesson.sources ?? []).length > 0 && (
+          <details className="tl-card tl-pad">
+            <summary>{tw(lang, 'sources')}</summary>
+            <ul className="tl-outcomes">
+              {(lesson.sources ?? []).map((source, index) => (
+                <li key={index}>{source.url ? <a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}</a> : source.title}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <h2 className="tl-practice-title" data-practice>{`🎯 ${tw(lang, 'practice')}`}</h2>
+        {!finished && question && (
           <QuestionCard
             lang={lang}
             question={question}
@@ -441,7 +406,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
             onNext={() => { if (qi < questions.length - 1) setQi((value) => value + 1); else void finish(); }}
           />
         )}
-        {phase === 'try' && finished && (
+        {finished && (
           <section className="tl-card tl-pad tl-finish">
             <div className="tl-trophy">{finished.passed ? '🏆' : '🔁'}</div>
             <h2>{finished.passed ? tw(lang, 'done') : tw(lang, 'wrong').replace(/:$/, '')}</h2>
@@ -480,7 +445,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
               <button type="button" onClick={guide.replay} aria-label={tw(lang, 'guideReplay')}>↺</button>
               <button type="button" onClick={guide.next} aria-label={tw(lang, 'next')}>⏭</button>
               <button type="button" aria-pressed={captions} onClick={() => setCaptions((value) => !value)}>{tw(lang, 'captions')}</button>
-              {guide.state.done && <button type="button" onClick={() => { guide.stop(); go('try'); }}>{`${tw(lang, 'try')} →`}</button>}
+              {guide.state.done && <button type="button" onClick={() => { guide.stop(); document.querySelector('[data-practice]')?.scrollIntoView({ behavior: 'smooth' }); }}>{`${tw(lang, 'practice')} →`}</button>}
               <button type="button" onClick={guide.stop} data-guide-stop>{tw(lang, 'guideStop')}</button>
               <span className="tl-guide-progress">{`${Math.min(guide.state.index + 1, guide.state.total)} / ${guide.state.total}`}</span>
             </div>
