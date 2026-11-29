@@ -1,0 +1,1138 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.servers-cloud.06",
+ "level": 3,
+ "classes": [
+  11,
+  12
+ ],
+ "unit": "servers-cloud",
+ "title": {
+  "en": "End to end: your question to an AI and back",
+  "hi": "शुरू से अंत तक: एआई से तुम्हारा सवाल और जवाब",
+  "hinglish": "End to end: AI se tumhara sawaal aur wapas"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.servers-cloud.05"
+ ],
+ "topics": [
+  "cloud.client-server",
+  "cloud.data-centres",
+  "ai.llm-tokens"
+ ],
+ "outcomes": [
+  {
+   "en": "Trace a spoken question from the microphone to a data-centre GPU and back, naming each hop",
+   "hi": "बोले गए सवाल को माइक्रोफ़ोन से डेटा सेंटर के GPU तक और वापस, हर पड़ाव का नाम लेकर ट्रेस करो",
+   "hinglish": "Bole gaye sawaal ko mic se data-centre GPU tak aur wapas, har hop ka naam le ke trace karo"
+  },
+  {
+   "en": "Explain what the GPU does: tokens in, tokens out, one token at a time",
+   "hi": "समझाओ GPU क्या करता है: टोकन अंदर, टोकन बाहर, एक-एक टोकन",
+   "hinglish": "Samjhao GPU kya karta hai: tokens in, tokens out, ek ek token"
+  },
+  {
+   "en": "Build a rough latency budget and say which hops dominate and how to shrink them",
+   "hi": "मोटा लेटेंसी बजट बनाओ और बताओ कौन-से पड़ाव हावी हैं और उन्हें कैसे घटाएँ",
+   "hinglish": "Rough latency budget banao aur batao kaun se hops dominate karte hain aur unhe kaise ghataayein"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, you tap the mic in an AI app and ask: \"Explain photosynthesis in simple words.\" Within about a second the first words start appearing, then the rest flows in.",
+   "hi": "{{name}}, तुम एआई ऐप में माइक दबाकर पूछते हो: \"प्रकाश संश्लेषण आसान शब्दों में समझाओ।\" लगभग एक सेकंड में पहले शब्द दिखने लगते हैं, फिर बाक़ी बहता आता है।",
+   "hinglish": "{{name}}, tum AI app mein mic tap karke poochte ho: \"Photosynthesis simple words mein samjhao.\" Lagbhag ek second mein pehle words dikhne lagte hain, phir baaki behta aata hai."
+  },
+  "question": {
+   "en": "Your phone did not write that answer. So where did your voice travel, what did the work, and where did the time go?",
+   "hi": "वह जवाब तुम्हारे फ़ोन ने नहीं लिखा। तो तुम्हारी आवाज़ कहाँ गई, काम किसने किया, और समय कहाँ लगा?",
+   "hinglish": "Woh answer tumhare phone ne nahi likha. To tumhari awaaz kahan gayi, kaam kisne kiya, aur time kahan laga?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "For a long answer, which step usually takes the MOST time in total?",
+   "hi": "लंबे जवाब में आमतौर पर कुल मिलाकर सबसे ज़्यादा समय कौन-सा कदम लेता है?",
+   "hinglish": "Lambe answer mein usually total mein SABSE zyada time kaun sa step leta hai?"
+  },
+  "options": [
+   {
+    "en": "Looking up the server's address (DNS)",
+    "hi": "सर्वर का पता ढूँढना (DNS)",
+    "hinglish": "Server ka address dhoondhna (DNS)"
+   },
+   {
+    "en": "The load balancer choosing a server",
+    "hi": "लोड बैलेंसर का सर्वर चुनना",
+    "hinglish": "Load balancer ka server chunna"
+   },
+   {
+    "en": "The GPU generating the answer token by token",
+    "hi": "GPU का एक-एक टोकन जवाब बनाना",
+    "hinglish": "GPU ka token by token answer banana"
+   },
+   {
+    "en": "The microphone recording",
+    "hi": "माइक्रोफ़ोन की रिकॉर्डिंग",
+    "hinglish": "Microphone ki recording"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "Each network hop costs milliseconds, but the model produces the answer one token at a time, so a few hundred tokens take seconds. Streaming lets you start reading before it finishes.",
+   "hi": "हर नेटवर्क पड़ाव मिलीसेकंड लेता है, पर मॉडल जवाब एक-एक टोकन बनाता है, तो कुछ सौ टोकन सेकंड लेते हैं। स्ट्रीमिंग से तुम ख़त्म होने से पहले पढ़ना शुरू कर देते हो।",
+   "hinglish": "Har network hop milliseconds leta hai, par model answer ek ek token banata hai, to kuch sau tokens seconds lete hain. Streaming se tum khatam hone se pehle padhna shuru kar dete ho."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "On your phone: the mic turns sound into numbers, the operating system hands them to the app, and the app encrypts the request with TLS.",
+    "hi": "तुम्हारे फ़ोन पर: माइक आवाज़ को संख्याओं में बदलता है, ऑपरेटिंग सिस्टम उन्हें ऐप को देता है, और ऐप अनुरोध को TLS से एन्क्रिप्ट करता है।",
+    "hinglish": "Tumhare phone pe: mic awaaz ko numbers mein badalta hai, operating system unhe app ko deta hai, aur app request ko TLS se encrypt karta hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "The operating system is like the school principal: it decides which app may use the mic and gets CPU time. The values are rough, illustrative ranges.",
+    "hi": "ऑपरेटिंग सिस्टम स्कूल के प्रधानाचार्य जैसा है: तय करता है कौन-सा ऐप माइक ले सकता है और CPU का समय पाता है। मान मोटे, उदाहरण के अंदाज़े हैं।",
+    "hinglish": "Operating system school ke principal jaisa hai: decide karta hai kaun sa app mic use kar sakta hai aur CPU time paata hai. Values rough, illustrative ranges hain."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "mic",
+      "label": {
+       "en": "Microphone",
+       "hi": "माइक्रोफ़ोन",
+       "hinglish": "Microphone"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "sound waves → thousands of samples per second",
+       "hi": "ध्वनि तरंगें → हर सेकंड हज़ारों नमूने",
+       "hinglish": "sound waves → har second hazaaron samples"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🧑‍💼",
+      "note": {
+       "en": "checks mic permission, buffers audio, schedules the app",
+       "hi": "माइक अनुमति जाँचता, ऑडियो जमा करता, ऐप को समय देता",
+       "hinglish": "mic permission check, audio buffer, app ko schedule"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "AI app",
+       "hi": "एआई ऐप",
+       "hinglish": "AI app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "packs the audio (or text) into a request",
+       "hi": "ऑडियो (या टेक्स्ट) को अनुरोध में पैक करता",
+       "hinglish": "audio (ya text) ko request mein pack karta"
+      }
+     },
+     {
+      "id": "tls",
+      "label": {
+       "en": "TLS encryption",
+       "hi": "TLS एन्क्रिप्शन",
+       "hinglish": "TLS encryption"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "only the app and the server can read it",
+       "hi": "सिर्फ़ ऐप और सर्वर पढ़ सकते हैं",
+       "hinglish": "sirf app aur server padh sakte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "mic",
+      "os"
+     ],
+     [
+      "app",
+      "tls"
+     ]
+    ],
+    "links": [
+     {
+      "from": "mic",
+      "to": "os"
+     },
+     {
+      "from": "os",
+      "to": "app"
+     },
+     {
+      "from": "app",
+      "to": "tls"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The microphone samples your voice many thousands of times a second, turning air pressure into numbers.",
+      "hi": "माइक्रोफ़ोन तुम्हारी आवाज़ को हर सेकंड कई हज़ार बार नापता है, हवा के दबाव को संख्याओं में बदलता है।",
+      "hinglish": "Microphone tumhari awaaz ko har second kai hazaar baar napta hai, hawa ke pressure ko numbers mein badalta hai."
+     },
+     "focus": "mic"
+    },
+    {
+     "narration": {
+      "en": "The OS checks this app has mic permission, collects the audio in short chunks and passes them on.",
+      "hi": "OS जाँचता है कि इस ऐप को माइक अनुमति है, ऑडियो को छोटे टुकड़ों में जमा करके आगे देता है।",
+      "hinglish": "OS check karta hai ki is app ko mic permission hai, audio ko chhote chunks mein collect karke aage deta hai."
+     },
+     "focus": "os",
+     "values": {
+      "os": "~20–100 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "The app sends the audio, or text if speech-to-text ran on the phone, as a request to the AI service.",
+      "hi": "ऐप ऑडियो, या अगर फ़ोन पर ही बोली से टेक्स्ट बना तो टेक्स्ट, एआई सेवा को अनुरोध के रूप में भेजता है।",
+      "hinglish": "App audio, ya agar phone pe hi speech-to-text hua to text, AI service ko request ki tarah bhejta hai."
+     },
+     "focus": "app",
+     "values": {
+      "os": "~20–100 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "TLS encrypts it. A new connection needs one extra round trip to agree keys (TLS 1.3); a connection the app already holds open needs none.",
+      "hi": "TLS उसे एन्क्रिप्ट करता है। नए कनेक्शन को कुंजियाँ तय करने के लिए एक अतिरिक्त राउंड ट्रिप चाहिए (TLS 1.3); पहले से खुले कनेक्शन को कोई नहीं।",
+      "hinglish": "TLS use encrypt karta hai. Naye connection ko keys agree karne ke liye ek extra round trip chahiye (TLS 1.3); pehle se khule connection ko koi nahi."
+     },
+     "focus": "tls",
+     "values": {
+      "os": "~20–100 ms",
+      "tls": "0 or 1 round trip"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Across the network: radio to the tower or router, DNS finds the address, and a load balancer picks a free server.",
+    "hi": "नेटवर्क पार: टावर या राउटर तक रेडियो, DNS पता ढूँढता है, और लोड बैलेंसर एक खाली सर्वर चुनता है।",
+    "hinglish": "Network ke paar: tower ya router tak radio, DNS address dhoondhta hai, aur load balancer ek free server chunta hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Each hop adds a little delay. Light in fibre is fast, but every router, radio link and lookup adds milliseconds. These are rough, illustrative ranges, not measurements.",
+    "hi": "हर पड़ाव थोड़ी देरी जोड़ता है। फ़ाइबर में रोशनी तेज़ है, पर हर राउटर, रेडियो लिंक और खोज मिलीसेकंड जोड़ते हैं। ये मोटे, उदाहरण के अंदाज़े हैं, माप नहीं।",
+    "hinglish": "Har hop thodi delay jodta hai. Fibre mein light fast hai, par har router, radio link aur lookup milliseconds jodte hain. Yeh rough, illustrative ranges hain, measurements nahi."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "radio",
+      "label": {
+       "en": "4G or Wi-Fi",
+       "hi": "4G या Wi-Fi",
+       "hinglish": "4G ya Wi-Fi"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "phone to tower or home router",
+       "hi": "फ़ोन से टावर या घर का राउटर",
+       "hinglish": "phone se tower ya ghar ka router"
+      }
+     },
+     {
+      "id": "dns",
+      "label": {
+       "en": "DNS",
+       "hi": "DNS",
+       "hinglish": "DNS"
+      },
+      "icon": "📖",
+      "note": {
+       "en": "turns the service's name into an IP address",
+       "hi": "सेवा के नाम को IP पते में बदलता",
+       "hinglish": "service ke naam ko IP address mein badalta"
+      }
+     },
+     {
+      "id": "internet",
+      "label": {
+       "en": "Internet backbone",
+       "hi": "इंटरनेट बैकबोन",
+       "hinglish": "Internet backbone"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "fibre and routers to the data centre",
+       "hi": "डेटा सेंटर तक फ़ाइबर और राउटर",
+       "hinglish": "data centre tak fibre aur routers"
+      }
+     },
+     {
+      "id": "lb",
+      "label": {
+       "en": "Load balancer",
+       "hi": "लोड बैलेंसर",
+       "hinglish": "Load balancer"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "sends the request to a healthy, not-too-busy server",
+       "hi": "अनुरोध को स्वस्थ, कम व्यस्त सर्वर पर भेजता",
+       "hinglish": "request ko healthy, kam busy server pe bhejta"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "radio",
+      "dns"
+     ],
+     [
+      "internet",
+      "lb"
+     ]
+    ],
+    "links": [
+     {
+      "from": "radio",
+      "to": "dns"
+     },
+     {
+      "from": "dns",
+      "to": "internet"
+     },
+     {
+      "from": "internet",
+      "to": "lb"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Wi-Fi to the home router is usually a few milliseconds; a 4G radio link usually adds more, tens of milliseconds.",
+      "hi": "घर के राउटर तक Wi-Fi आमतौर पर कुछ मिलीसेकंड; 4G रेडियो लिंक आमतौर पर ज़्यादा, दसियों मिलीसेकंड जोड़ता है।",
+      "hinglish": "Ghar ke router tak Wi-Fi usually kuch milliseconds; 4G radio link usually zyada, dasiyon milliseconds jodta hai."
+     },
+     "focus": "radio",
+     "values": {
+      "radio": "Wi-Fi ~1–10 ms · 4G ~20–60 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "DNS: if the phone already has the address cached, this costs nothing; otherwise a lookup takes some milliseconds.",
+      "hi": "DNS: अगर फ़ोन के पास पता पहले से कैश में है, तो कोई समय नहीं; वरना खोज कुछ मिलीसेकंड लेती है।",
+      "hinglish": "DNS: agar phone ke paas address pehle se cache mein hai, to koi time nahi; warna lookup kuch milliseconds leta hai."
+     },
+     "focus": "dns",
+     "values": {
+      "radio": "Wi-Fi ~1–10 ms · 4G ~20–60 ms",
+      "dns": "0 (cached) to ~100 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "Across the backbone to a data centre in India, such as in Mumbai or Hyderabad, a round trip is typically tens of milliseconds; farther away costs more.",
+      "hi": "बैकबोन पार भारत के किसी डेटा सेंटर तक, जैसे मुंबई या हैदराबाद में, एक राउंड ट्रिप आमतौर पर दसियों मिलीसेकंड; दूर हो तो ज़्यादा।",
+      "hinglish": "Backbone ke paar India ke kisi data centre tak, jaise Mumbai ya Hyderabad mein, ek round trip usually dasiyon milliseconds; door ho to zyada."
+     },
+     "focus": "internet",
+     "values": {
+      "radio": "Wi-Fi ~1–10 ms · 4G ~20–60 ms",
+      "dns": "0 (cached) to ~100 ms",
+      "internet": "~10–80 ms round trip"
+     }
+    },
+    {
+     "narration": {
+      "en": "The load balancer adds about a millisecond, and keeps one overloaded server from making you wait.",
+      "hi": "लोड बैलेंसर लगभग एक मिलीसेकंड जोड़ता है, और एक भरे हुए सर्वर के कारण तुम्हें रुकने नहीं देता।",
+      "hinglish": "Load balancer lagbhag ek millisecond jodta hai, aur ek overloaded server ki wajah se tumhe rukne nahi deta."
+     },
+     "focus": "lb",
+     "values": {
+      "radio": "Wi-Fi ~1–10 ms · 4G ~20–60 ms",
+      "dns": "0 (cached) to ~100 ms",
+      "internet": "~10–80 ms round trip",
+      "lb": "~1 ms"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "In the data centre, your request reaches a rack of always-on servers; some of them hold GPUs that run the AI model.",
+    "hi": "डेटा सेंटर में तुम्हारा अनुरोध हमेशा चालू सर्वरों के रैक तक पहुँचता है; उनमें से कुछ में GPU हैं जो एआई मॉडल चलाते हैं।",
+    "hinglish": "Data centre mein tumhara request hamesha on rehne wale servers ke rack tak pahunchta hai; unme se kuch mein GPUs hain jo AI model chalate hain."
+   },
+   "visual": "object:server-rack",
+   "narration": {
+    "en": "A server is just a computer with no screen, kept on all the time in a cooled building with backup power.",
+    "hi": "सर्वर बस बिना स्क्रीन वाला कंप्यूटर है, जो ठंडी इमारत में बैकअप बिजली के साथ हर समय चालू रहता है।",
+    "hinglish": "Server bas bina screen wala computer hai, jo thandi building mein backup power ke saath har waqt on rehta hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The network switch at the top of the rack receives your request from the load balancer and passes it to the right server.",
+      "hi": "रैक के ऊपर का नेटवर्क स्विच लोड बैलेंसर से अनुरोध लेकर सही सर्वर को देता है।",
+      "hinglish": "Rack ke upar ka network switch load balancer se request le ke sahi server ko deta hai."
+     },
+     "focus": "network-switch"
+    },
+    {
+     "narration": {
+      "en": "The cables and patch panel connect every server to that switch with fast links.",
+      "hi": "केबल और पैच पैनल हर सर्वर को तेज़ लिंक से उस स्विच से जोड़ते हैं।",
+      "hinglish": "Cables aur patch panel har server ko fast links se us switch se jodte hain."
+     },
+     "focus": "cables"
+    },
+    {
+     "narration": {
+      "en": "These servers hold GPUs: chips with thousands of small cores that do the model's huge number of multiplications in parallel.",
+      "hi": "इन सर्वरों में GPU हैं: हज़ारों छोटे कोर वाली चिप जो मॉडल के बहुत सारे गुणा एक साथ करती हैं।",
+      "hinglish": "In servers mein GPUs hain: hazaaron chhote cores wali chips jo model ke bahut saare multiplications ek saath karti hain."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "GPUs turn a lot of electricity into heat, so cooling vents and air or liquid cooling run all the time.",
+      "hi": "GPU बहुत बिजली को गर्मी में बदलते हैं, इसलिए कूलिंग वेंट और हवा या तरल कूलिंग हर समय चलती है।",
+      "hinglish": "GPUs bahut bijli ko garmi mein badalte hain, isliye cooling vents aur air ya liquid cooling har waqt chalti hai."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "The UPS batteries keep the rack running for the seconds until generators start if grid power fails.",
+      "hi": "ग्रिड बिजली जाने पर जनरेटर चालू होने तक UPS बैटरियाँ रैक को चलाए रखती हैं।",
+      "hinglish": "Grid power jaane pe generators start hone tak UPS batteries rack ko chalaye rakhti hain."
+     },
+     "focus": "ups"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "On the GPU, your question becomes tokens; the model reads them all, then predicts the answer one token at a time.",
+    "hi": "GPU पर तुम्हारा सवाल टोकन बनता है; मॉडल सब पढ़ता है, फिर जवाब एक-एक टोकन अनुमान लगाता है।",
+    "hinglish": "GPU pe tumhara sawaal tokens banta hai; model sab padhta hai, phir answer ek ek token predict karta hai."
+   },
+   "visual": "tokens:Explain photosynthesis in simple words",
+   "narration": {
+    "en": "Reading your whole question at once is fast (this sets the time to the first word). Writing is slower, because each new token depends on all the ones before it. Roughly, first words may take a fraction of a second to a couple of seconds, then tens of tokens per second; these are rough, illustrative ranges that vary with the model and how busy it is.",
+    "hi": "पूरा सवाल एक साथ पढ़ना तेज़ है (यही पहले शब्द तक का समय तय करता है)। लिखना धीमा है, क्योंकि हर नया टोकन पिछले सभी पर निर्भर है। मोटे तौर पर पहले शब्द एक सेकंड के हिस्से से कुछ सेकंड तक, फिर हर सेकंड दसियों टोकन; ये मोटे, उदाहरण के अंदाज़े हैं जो मॉडल और व्यस्तता से बदलते हैं।",
+    "hinglish": "Poora sawaal ek saath padhna fast hai (yahi pehle word tak ka time decide karta hai). Likhna slow hai, kyunki har naya token pichhle saare pe depend karta hai. Roughly, pehle words second ke hisse se kuch seconds tak, phir har second dasiyon tokens; yeh rough, illustrative ranges hain jo model aur busy-ness se badalti hain."
+   }
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "The answer streams back over the same encrypted connection, token by token, and the app shows each piece as it lands.",
+    "hi": "जवाब उसी एन्क्रिप्टेड कनेक्शन से एक-एक टोकन वापस बहता है, और ऐप हर टुकड़ा आते ही दिखाता है।",
+    "hinglish": "Answer usi encrypted connection se token by token wapas behta hai, aur app har piece aate hi dikhata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Here is a rough, illustrative latency budget for one question on 4G. Your own numbers will differ.",
+    "hi": "यह 4G पर एक सवाल का मोटा, उदाहरण वाला लेटेंसी बजट है। तुम्हारे अपने अंक अलग होंगे।",
+    "hinglish": "Yeh 4G pe ek sawaal ka rough, illustrative latency budget hai. Tumhare apne numbers alag honge."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "phone",
+      "label": {
+       "en": "Phone side",
+       "hi": "फ़ोन की तरफ़",
+       "hinglish": "Phone side"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "mic, OS, app, encryption",
+       "hi": "माइक, OS, ऐप, एन्क्रिप्शन",
+       "hinglish": "mic, OS, app, encryption"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "Network there and back",
+       "hi": "नेटवर्क जाना-आना",
+       "hinglish": "Network jaana-aana"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "radio, DNS, backbone, load balancer",
+       "hi": "रेडियो, DNS, बैकबोन, लोड बैलेंसर",
+       "hinglish": "radio, DNS, backbone, load balancer"
+      }
+     },
+     {
+      "id": "queue",
+      "label": {
+       "en": "Waiting for a GPU",
+       "hi": "GPU का इंतज़ार",
+       "hinglish": "GPU ka wait"
+      },
+      "icon": "⏳",
+      "note": {
+       "en": "near zero when quiet, longer at peak times",
+       "hi": "शांत समय में लगभग शून्य, भीड़ में ज़्यादा",
+       "hinglish": "quiet time mein lagbhag zero, peak pe zyada"
+      }
+     },
+     {
+      "id": "first",
+      "label": {
+       "en": "First token",
+       "hi": "पहला टोकन",
+       "hinglish": "First token"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "the model reads the whole prompt",
+       "hi": "मॉडल पूरा प्रॉम्प्ट पढ़ता है",
+       "hinglish": "model poora prompt padhta hai"
+      }
+     },
+     {
+      "id": "stream",
+      "label": {
+       "en": "Streaming the rest",
+       "hi": "बाक़ी की स्ट्रीमिंग",
+       "hinglish": "Baaki ki streaming"
+      },
+      "icon": "🌊",
+      "note": {
+       "en": "tokens arrive one after another",
+       "hi": "टोकन एक के बाद एक आते हैं",
+       "hinglish": "tokens ek ke baad ek aate hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phone",
+      "net"
+     ],
+     [
+      "queue",
+      "first"
+     ],
+     [
+      "stream"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phone",
+      "to": "net"
+     },
+     {
+      "from": "net",
+      "to": "queue"
+     },
+     {
+      "from": "queue",
+      "to": "first"
+     },
+     {
+      "from": "first",
+      "to": "stream",
+      "label": {
+       "en": "back to your screen",
+       "hi": "वापस तुम्हारी स्क्रीन पर",
+       "hinglish": "wapas tumhari screen pe"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Phone side: tens of milliseconds to capture and package the question.",
+      "hi": "फ़ोन की तरफ़: सवाल पकड़ने और पैक करने में दसियों मिलीसेकंड।",
+      "hinglish": "Phone side: sawaal capture aur pack karne mein dasiyon milliseconds."
+     },
+     "focus": "phone",
+     "values": {
+      "phone": "~20–100 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "Network: one or two round trips on 4G, so tens to a couple of hundred milliseconds.",
+      "hi": "नेटवर्क: 4G पर एक या दो राउंड ट्रिप, यानी दसियों से कुछ सौ मिलीसेकंड।",
+      "hinglish": "Network: 4G pe ek ya do round trips, yaani dasiyon se kuch sau milliseconds."
+     },
+     "focus": "net",
+     "values": {
+      "phone": "~20–100 ms",
+      "net": "~50–250 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "Queue: usually small, but at exam-night peaks many students ask at once and requests wait for a free GPU.",
+      "hi": "कतार: आमतौर पर छोटी, पर परीक्षा की रात की भीड़ में बहुत से विद्यार्थी एक साथ पूछते हैं और अनुरोध खाली GPU का इंतज़ार करते हैं।",
+      "hinglish": "Queue: usually chhoti, par exam-night peaks pe bahut se students ek saath poochte hain aur requests free GPU ka wait karti hain."
+     },
+     "focus": "queue",
+     "values": {
+      "phone": "~20–100 ms",
+      "net": "~50–250 ms",
+      "queue": "0 to seconds"
+     }
+    },
+    {
+     "narration": {
+      "en": "First token: the GPU reads your prompt; often a few hundred milliseconds to a couple of seconds.",
+      "hi": "पहला टोकन: GPU तुम्हारा प्रॉम्प्ट पढ़ता है; अक्सर कुछ सौ मिलीसेकंड से कुछ सेकंड।",
+      "hinglish": "First token: GPU tumhara prompt padhta hai; aksar kuch sau milliseconds se kuch seconds."
+     },
+     "focus": "first",
+     "values": {
+      "phone": "~20–100 ms",
+      "net": "~50–250 ms",
+      "queue": "0 to seconds",
+      "first": "~0.2–2 s"
+     }
+    },
+    {
+     "narration": {
+      "en": "Streaming: a 300-token answer at, say, 50 tokens a second takes about 6 seconds, by far the largest share. That is why apps stream: you read while it writes.",
+      "hi": "स्ट्रीमिंग: 300 टोकन का जवाब, मान लो 50 टोकन प्रति सेकंड पर, लगभग 6 सेकंड लेता है, सबसे बड़ा हिस्सा। इसीलिए ऐप स्ट्रीम करते हैं: वह लिखता है, तुम पढ़ते हो।",
+      "hinglish": "Streaming: 300-token answer, maan lo 50 tokens per second pe, lagbhag 6 seconds leta hai, sabse bada hissa. Isiliye apps stream karte hain: woh likhta hai, tum padhte ho."
+     },
+     "focus": "stream",
+     "values": {
+      "phone": "~20–100 ms",
+      "net": "~50–250 ms",
+      "queue": "0 to seconds",
+      "first": "~0.2–2 s",
+      "stream": "300 ÷ 50 ≈ 6 s"
+     }
+    }
+   ]
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Where the milliseconds hide",
+    "hi": "मिलीसेकंड कहाँ छिपते हैं",
+    "hinglish": "Milliseconds kahan chhupte hain"
+   },
+   "body": {
+    "en": "Network delay is mostly round trips: every time the phone must wait for a reply before it can continue, it pays the full distance there and back. That is why engineers reuse open connections (no new TLS handshake), cache DNS answers, and place data centres near users. A request that needs four round trips over 4G can feel slow even though each one is only tens of milliseconds.",
+    "hi": "नेटवर्क देरी ज़्यादातर राउंड ट्रिप है: हर बार जब फ़ोन को आगे बढ़ने से पहले जवाब का इंतज़ार करना पड़ता है, वह जाने-आने की पूरी दूरी चुकाता है। इसीलिए इंजीनियर खुले कनेक्शन दोबारा लेते हैं (नया TLS हैंडशेक नहीं), DNS जवाब कैश करते हैं, और डेटा सेंटर उपयोगकर्ताओं के पास रखते हैं। 4G पर चार राउंड ट्रिप वाला अनुरोध धीमा लग सकता है, भले हर एक दसियों मिलीसेकंड का हो।",
+    "hinglish": "Network delay zyadatar round trips hai: har baar jab phone ko aage badhne se pehle reply ka wait karna padta hai, woh jaane-aane ki poori distance chukata hai. Isiliye engineers open connections reuse karte hain (naya TLS handshake nahi), DNS answers cache karte hain, aur data centres users ke paas rakhte hain. 4G pe chaar round trips wala request slow lag sakta hai, bhale har ek dasiyon milliseconds ka ho."
+   },
+   "analogy": {
+    "en": "Like asking a friend in the next room a question: what costs time is walking there and back, not the question itself.",
+    "hi": "जैसे बगल के कमरे में दोस्त से सवाल पूछना: समय वहाँ जाने-आने में लगता है, सवाल में नहीं।",
+    "hinglish": "Jaise bagal ke kamre mein dost se sawaal poochna: time wahan jaane-aane mein lagta hai, sawaal mein nahi."
+   },
+   "limit": {
+    "en": "You can shout to save the walk; a network cannot beat the speed of light in fibre, so only fewer trips or shorter distance helps.",
+    "hi": "चिल्लाकर चलना बचा सकते हो; नेटवर्क फ़ाइबर में रोशनी की गति से आगे नहीं जा सकता, तो सिर्फ़ कम चक्कर या कम दूरी मदद करते हैं।",
+    "hinglish": "Chilla ke walk bacha sakte ho; network fibre mein light ki speed se aage nahi ja sakta, to sirf kam trips ya kam distance help karte hain."
+   },
+   "realExample": {
+    "en": "Cloud providers run data-centre regions in Mumbai and Hyderabad, among other Indian cities, partly so Indian users get shorter round trips.",
+    "hi": "क्लाउड कंपनियाँ मुंबई और हैदराबाद समेत भारत के कई शहरों में डेटा सेंटर क्षेत्र चलाती हैं, कुछ हद तक इसलिए कि भारतीय उपयोगकर्ताओं के राउंड ट्रिप छोटे हों।",
+    "hinglish": "Cloud providers Mumbai aur Hyderabad samet India ke kai shehron mein data-centre regions chalate hain, kuch had tak isliye ki Indian users ke round trips chhote hon."
+   }
+  },
+  {
+   "heading": {
+    "en": "Why the GPU is the slow, costly part",
+    "hi": "GPU धीमा और महँगा हिस्सा क्यों",
+    "hinglish": "GPU slow aur mehnga hissa kyun"
+   },
+   "body": {
+    "en": "A large language model is a huge maths program: billions of numbers (weights) multiplied with your tokens. Reading the prompt can be done in parallel, so GPUs with thousands of cores finish it quickly. Writing cannot: token 51 depends on tokens 1 to 50, so the model runs once per new token. Long answers therefore take longer, cost more electricity, and need more GPUs at busy times.",
+    "hi": "बड़ा भाषा मॉडल एक विशाल गणित प्रोग्राम है: अरबों संख्याएँ (भार) तुम्हारे टोकनों से गुणा होती हैं। प्रॉम्प्ट पढ़ना एक साथ हो सकता है, तो हज़ारों कोर वाले GPU उसे जल्दी कर लेते हैं। लिखना नहीं: टोकन 51 टोकन 1 से 50 पर निर्भर है, तो हर नए टोकन के लिए मॉडल एक बार चलता है। इसलिए लंबे जवाब ज़्यादा समय, ज़्यादा बिजली और भीड़ में ज़्यादा GPU लेते हैं।",
+    "hinglish": "Large language model ek vishaal maths program hai: arabon numbers (weights) tumhare tokens se multiply hote hain. Prompt padhna parallel ho sakta hai, to hazaaron cores wale GPUs use jaldi kar lete hain. Likhna nahi: token 51 tokens 1 se 50 pe depend karta hai, to har naye token ke liye model ek baar chalta hai. Isliye lambe answers zyada time, zyada bijli aur busy time pe zyada GPUs lete hain."
+   },
+   "analogy": {
+    "en": "Like a class reading a chapter: everyone can read their own page at the same time, but writing a story together, one word per student in turn, cannot be shared out.",
+    "hi": "जैसे कक्षा अध्याय पढ़ती है: सब अपना-अपना पन्ना एक साथ पढ़ सकते हैं, पर बारी-बारी एक-एक शब्द से कहानी लिखना बाँटा नहीं जा सकता।",
+    "hinglish": "Jaise class chapter padhti hai: sab apna apna page ek saath padh sakte hain, par baari baari ek ek word se kahani likhna baanta nahi ja sakta."
+   },
+   "limit": {
+    "en": "Students choose words with understanding; the model picks each next token from probabilities it computed, without understanding in the human sense.",
+    "hi": "विद्यार्थी समझकर शब्द चुनते हैं; मॉडल हर अगला टोकन अपनी गणना की संभावनाओं से चुनता है, इंसानी अर्थ में समझे बिना।",
+    "hinglish": "Students samajh ke words chunte hain; model har agla token apni calculate ki probabilities se chunta hai, insaani matlab mein samjhe bina."
+   },
+   "realExample": {
+    "en": "This is why AI apps often show the answer appearing word by word: the server sends each token as soon as the GPU produces it.",
+    "hi": "इसीलिए एआई ऐप अक्सर जवाब शब्द-दर-शब्द दिखाते हैं: GPU जैसे ही टोकन बनाता है, सर्वर उसे भेज देता है।",
+    "hinglish": "Isiliye AI apps aksar answer word by word dikhate hain: GPU jaise hi token banata hai, server use bhej deta hai."
+   },
+   "advanced": {
+    "en": "Servers batch many users' requests on one GPU to use it fully; bigger batches raise throughput but can add a little delay for each user, a classic latency–throughput trade-off.",
+    "hi": "सर्वर GPU का पूरा इस्तेमाल करने के लिए कई उपयोगकर्ताओं के अनुरोध एक साथ बैच करते हैं; बड़े बैच से थ्रूपुट बढ़ता है पर हर उपयोगकर्ता को थोड़ी देरी हो सकती है, यह लेटेंसी–थ्रूपुट का पुराना सौदा है।",
+    "hinglish": "Servers GPU ka poora use karne ke liye kai users ki requests ek saath batch karte hain; bade batch se throughput badhta hai par har user ko thodi delay ho sakti hai, yeh classic latency–throughput trade-off hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Your voice travels: privacy on every hop",
+    "hi": "तुम्हारी आवाज़ सफ़र करती है: हर पड़ाव पर निजता",
+    "hinglish": "Tumhari awaaz safar karti hai: har hop pe privacy"
+   },
+   "body": {
+    "en": "TLS keeps the request unreadable to the Wi-Fi owner, the mobile network and routers on the way. But at the data centre the service decrypts it to answer, so the company running it can see what you asked. Read what the app says it stores, avoid saying personal details you would not write on a notice board, and turn off the mic permission for apps that do not need it.",
+    "hi": "TLS रास्ते में Wi-Fi मालिक, मोबाइल नेटवर्क और राउटरों के लिए अनुरोध को अपठनीय रखता है। पर डेटा सेंटर पर सेवा जवाब देने के लिए उसे डिक्रिप्ट करती है, तो उसे चलाने वाली कंपनी देख सकती है तुमने क्या पूछा। पढ़ो ऐप क्या रखने की बात कहता है, ऐसी निजी बातें मत बोलो जो नोटिस बोर्ड पर न लिखो, और जिन ऐप को ज़रूरत नहीं उनकी माइक अनुमति बंद करो।",
+    "hinglish": "TLS raaste mein Wi-Fi owner, mobile network aur routers ke liye request ko unreadable rakhta hai. Par data centre pe service jawab dene ke liye use decrypt karti hai, to use chalane wali company dekh sakti hai tumne kya poocha. Padho app kya store karne ki baat kehta hai, aisi personal baatein mat bolo jo notice board pe na likho, aur jin apps ko zaroorat nahi unki mic permission band karo."
+   },
+   "analogy": {
+    "en": "Like a sealed envelope: the postman cannot read it, but the person you send it to can.",
+    "hi": "जैसे बंद लिफ़ाफ़ा: डाकिया नहीं पढ़ सकता, पर जिसे भेजा वह पढ़ सकता है।",
+    "hinglish": "Jaise sealed envelope: postman nahi padh sakta, par jise bheja woh padh sakta hai."
+   },
+   "limit": {
+    "en": "A letter's reader may throw it away; a service may keep or log requests, so its stated policy matters.",
+    "hi": "चिट्ठी पढ़ने वाला उसे फेंक सकता है; सेवा अनुरोध रख या लॉग कर सकती है, इसलिए उसकी बताई नीति मायने रखती है।",
+    "hinglish": "Letter padhne wala use phenk sakta hai; service requests rakh ya log kar sakti hai, isliye uski batayi policy matter karti hai."
+   },
+   "realExample": {
+    "en": "Android and iOS both let you see and revoke which apps may use the microphone in the phone's privacy settings.",
+    "hi": "एंड्रॉइड और iOS दोनों फ़ोन की निजता सेटिंग में देखने और हटाने देते हैं कि कौन-से ऐप माइक्रोफ़ोन ले सकते हैं।",
+    "hinglish": "Android aur iOS dono phone ki privacy settings mein dekhne aur hatane dete hain ki kaun se apps microphone use kar sakte hain."
+   }
+  }
+ ],
+ "play": {
+  "lab": "seq-flow",
+  "config": {
+   "scenario": "dns-resolution"
+  },
+  "goal": {
+   "en": "Step through one DNS lookup, the hop that turns the AI service's name into an address. Count the messages, and notice how a cached answer skips them and saves time.",
+   "hi": "एक DNS खोज कदम-दर-कदम चलाओ, वह पड़ाव जो एआई सेवा के नाम को पते में बदलता है। संदेश गिनो, और देखो कैश किया जवाब उन्हें कैसे छोड़कर समय बचाता है।",
+   "hinglish": "Ek DNS lookup step by step chalao, woh hop jo AI service ke naam ko address mein badalta hai. Messages gino, aur dekho cached answer unhe kaise skip karke time bachata hai."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Latency",
+   "en": "Latency",
+   "hi": "लेटेंसी (विलंब)",
+   "hinglish": "Latency",
+   "does": {
+    "en": "the delay between asking and getting a reply",
+    "hi": "पूछने और जवाब पाने के बीच की देरी",
+    "hinglish": "poochne aur reply paane ke beech ki delay"
+   },
+   "where": {
+    "en": "every network hop and every server",
+    "hi": "हर नेटवर्क पड़ाव और हर सर्वर",
+    "hinglish": "har network hop aur har server"
+   }
+  },
+  {
+   "term": "Round trip",
+   "en": "Round-trip time (RTT)",
+   "hi": "राउंड-ट्रिप समय (RTT)",
+   "hinglish": "Round-trip time (RTT)",
+   "does": {
+    "en": "time for a message to go there and a reply to come back",
+    "hi": "संदेश के जाने और जवाब के लौटने का समय",
+    "hinglish": "message ke jaane aur reply ke lautne ka time"
+   },
+   "where": {
+    "en": "TLS handshakes, DNS lookups, every request",
+    "hi": "TLS हैंडशेक, DNS खोज, हर अनुरोध",
+    "hinglish": "TLS handshakes, DNS lookups, har request"
+   }
+  },
+  {
+   "term": "Load balancer",
+   "en": "Load balancer",
+   "hi": "लोड बैलेंसर",
+   "hinglish": "Load balancer",
+   "does": {
+    "en": "spreads requests across healthy servers",
+    "hi": "अनुरोधों को स्वस्थ सर्वरों में बाँटता है",
+    "hinglish": "requests ko healthy servers mein baantta hai"
+   },
+   "where": {
+    "en": "in front of every large web or AI service",
+    "hi": "हर बड़ी वेब या एआई सेवा के आगे",
+    "hinglish": "har badi web ya AI service ke aage"
+   }
+  },
+  {
+   "term": "GPU",
+   "en": "GPU (graphics processing unit)",
+   "hi": "GPU (ग्राफ़िक्स प्रोसेसिंग यूनिट)",
+   "hinglish": "GPU (graphics processing unit)",
+   "does": {
+    "en": "does thousands of multiplications in parallel to run AI models",
+    "hi": "एआई मॉडल चलाने के लिए हज़ारों गुणा एक साथ करता है",
+    "hinglish": "AI models chalane ke liye hazaaron multiplications parallel mein karta hai"
+   },
+   "where": {
+    "en": "data-centre servers, gaming PCs",
+    "hi": "डेटा सेंटर सर्वर, गेमिंग पीसी",
+    "hinglish": "data-centre servers, gaming PCs"
+   }
+  },
+  {
+   "term": "Streaming",
+   "en": "Streaming",
+   "hi": "स्ट्रीमिंग",
+   "hinglish": "Streaming",
+   "does": {
+    "en": "sends the answer in pieces as soon as each is ready",
+    "hi": "जवाब के टुकड़े तैयार होते ही भेजता है",
+    "hinglish": "answer ke pieces ready hote hi bhejta hai"
+   },
+   "where": {
+    "en": "AI chat apps, video, live cricket scores",
+    "hi": "एआई चैट ऐप, वीडियो, लाइव क्रिकेट स्कोर",
+    "hinglish": "AI chat apps, video, live cricket scores"
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Ask an AI app a short question and a long one. With a stopwatch, time (a) until the first word appears and (b) until the answer finishes. Which part grew with the long answer, and which hop from this lesson explains it?",
+   "hi": "किसी एआई ऐप से एक छोटा और एक लंबा सवाल पूछो। स्टॉपवॉच से (क) पहला शब्द दिखने तक और (ख) जवाब पूरा होने तक का समय नापो। लंबे जवाब में कौन-सा हिस्सा बढ़ा, और इस पाठ का कौन-सा पड़ाव इसे समझाता है?",
+   "hinglish": "Kisi AI app se ek chhota aur ek lamba sawaal poochho. Stopwatch se (a) pehla word dikhne tak aur (b) answer poora hone tak ka time napo. Lambe answer mein kaun sa part badha, aur is lesson ka kaun sa hop ise samjhata hai?"
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the journey of your question in order.",
+     "hi": "अपने सवाल के सफ़र को क्रम में लगाओ।",
+     "hinglish": "Apne sawaal ke safar ko order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Load balancer picks a server",
+      "hi": "लोड बैलेंसर सर्वर चुनता है",
+      "hinglish": "Load balancer server chunta hai"
+     },
+     {
+      "en": "Microphone and operating system capture the audio",
+      "hi": "माइक्रोफ़ोन और ऑपरेटिंग सिस्टम ऑडियो पकड़ते हैं",
+      "hinglish": "Microphone aur operating system audio capture karte hain"
+     },
+     {
+      "en": "GPU generates tokens",
+      "hi": "GPU टोकन बनाता है",
+      "hinglish": "GPU tokens banata hai"
+     },
+     {
+      "en": "App encrypts the request with TLS and sends it over 4G or Wi-Fi",
+      "hi": "ऐप TLS से अनुरोध एन्क्रिप्ट करके 4G या Wi-Fi पर भेजता है",
+      "hinglish": "App TLS se request encrypt karke 4G ya Wi-Fi pe bhejta hai"
+     },
+     {
+      "en": "DNS gives the service's address",
+      "hi": "DNS सेवा का पता देता है",
+      "hinglish": "DNS service ka address deta hai"
+     },
+     {
+      "en": "The answer streams back to your screen",
+      "hi": "जवाब वापस तुम्हारी स्क्रीन पर बहता है",
+      "hinglish": "Answer wapas tumhari screen pe behta hai"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     4,
+     0,
+     2,
+     5
+    ],
+    "explain": {
+     "en": "Mic → OS → app and TLS → network and DNS → load balancer → GPU → streamed back. (The phone usually looks up DNS just before connecting.)",
+     "hi": "माइक → OS → ऐप और TLS → नेटवर्क और DNS → लोड बैलेंसर → GPU → वापस स्ट्रीम। (फ़ोन आमतौर पर जुड़ने से ठीक पहले DNS देखता है।)",
+     "hinglish": "Mic → OS → app aur TLS → network aur DNS → load balancer → GPU → wapas stream. (Phone usually connect karne se theek pehle DNS dekhta hai.)"
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each hop with its job.",
+     "hi": "हर पड़ाव को उसके काम से मिलाओ।",
+     "hinglish": "Har hop ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "DNS",
+      "TLS",
+      "Load balancer",
+      "GPU"
+     ],
+     "right": [
+      {
+       "en": "Runs the model's maths in parallel",
+       "hi": "मॉडल का गणित एक साथ चलाता है",
+       "hinglish": "Model ka maths parallel mein chalata hai"
+      },
+      {
+       "en": "Turns a name into an IP address",
+       "hi": "नाम को IP पते में बदलता है",
+       "hinglish": "Naam ko IP address mein badalta hai"
+      },
+      {
+       "en": "Sends the request to a healthy, free server",
+       "hi": "अनुरोध को स्वस्थ, खाली सर्वर पर भेजता है",
+       "hinglish": "Request ko healthy, free server pe bhejta hai"
+      },
+      {
+       "en": "Encrypts the request between app and server",
+       "hi": "ऐप और सर्वर के बीच अनुरोध एन्क्रिप्ट करता है",
+       "hinglish": "App aur server ke beech request encrypt karta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "DNS finds, TLS protects, the load balancer spreads, the GPU computes.",
+     "hi": "DNS ढूँढता है, TLS बचाता है, लोड बैलेंसर बाँटता है, GPU गणना करता है।",
+     "hinglish": "DNS dhoondhta hai, TLS protect karta hai, load balancer baantta hai, GPU compute karta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "short",
+    "prompt": {
+     "en": "Using rough numbers: phone side 50 ms, network 150 ms, queue 0 ms, first token 800 ms. How many milliseconds until the first word appears?",
+     "hi": "मोटे अंकों से: फ़ोन की तरफ़ 50 ms, नेटवर्क 150 ms, कतार 0 ms, पहला टोकन 800 ms। पहला शब्द दिखने तक कितने मिलीसेकंड?",
+     "hinglish": "Rough numbers se: phone side 50 ms, network 150 ms, queue 0 ms, first token 800 ms. Pehla word dikhne tak kitne milliseconds?"
+    },
+    "answer": [
+     "1000",
+     "1000 ms",
+     "1 s",
+     "1 second",
+     "1000ms"
+    ],
+    "explain": {
+     "en": "50 + 150 + 0 + 800 = 1000 ms, about one second. Most of it is the GPU reading the prompt.",
+     "hi": "50 + 150 + 0 + 800 = 1000 ms, लगभग एक सेकंड। ज़्यादातर हिस्सा GPU का प्रॉम्प्ट पढ़ना है।",
+     "hinglish": "50 + 150 + 0 + 800 = 1000 ms, lagbhag ek second. Zyadatar hissa GPU ka prompt padhna hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which changes would make the first word appear sooner? (choose all)",
+     "hi": "कौन-से बदलाव पहला शब्द जल्दी दिखाएँगे? (सभी चुनो)",
+     "hinglish": "Kaun se changes pehla word jaldi dikhayenge? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Reusing an already-open encrypted connection",
+      "hi": "पहले से खुला एन्क्रिप्टेड कनेक्शन दोबारा लेना",
+      "hinglish": "Pehle se khula encrypted connection reuse karna"
+     },
+     {
+      "en": "Having the DNS answer cached on the phone",
+      "hi": "फ़ोन पर DNS जवाब कैश होना",
+      "hinglish": "Phone pe DNS answer cached hona"
+     },
+     {
+      "en": "Using a data centre in India instead of one on another continent",
+      "hi": "दूसरे महाद्वीप के बजाय भारत का डेटा सेंटर",
+      "hinglish": "Doosre continent ke bajaay India ka data centre"
+     },
+     {
+      "en": "Asking for a much longer answer",
+      "hi": "बहुत लंबा जवाब माँगना",
+      "hinglish": "Bahut lamba answer maangna"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "explain": {
+     "en": "Each removes round trips or shortens them. A longer answer does not delay the first word much, but it makes the whole answer take longer.",
+     "hi": "हर एक राउंड ट्रिप हटाता या छोटा करता है। लंबा जवाब पहले शब्द को ज़्यादा नहीं रोकता, पर पूरे जवाब को लंबा करता है।",
+     "hinglish": "Har ek round trips hatata ya chhota karta hai. Lamba answer pehle word ko zyada nahi rokta, par poore answer ko lamba karta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "The night before a board exam, the same AI app is much slower to start answering, though your Wi-Fi is fine. What is the most likely reason?",
+     "hi": "बोर्ड परीक्षा से पहले की रात वही एआई ऐप जवाब शुरू करने में बहुत धीमा है, जबकि तुम्हारा Wi-Fi ठीक है। सबसे संभावित कारण क्या है?",
+     "hinglish": "Board exam se pehle ki raat wahi AI app answer shuru karne mein bahut slow hai, jabki tumhara Wi-Fi theek hai. Sabse likely reason kya hai?"
+    },
+    "options": [
+     {
+      "en": "The microphone is tired",
+      "hi": "माइक्रोफ़ोन थक गया है",
+      "hinglish": "Microphone thak gaya hai"
+     },
+     {
+      "en": "Many users are asking at once, so requests wait in a queue for a free GPU",
+      "hi": "बहुत से उपयोगकर्ता एक साथ पूछ रहे हैं, तो अनुरोध खाली GPU के लिए कतार में रुकते हैं",
+      "hinglish": "Bahut se users ek saath pooch rahe hain, to requests free GPU ke liye queue mein rukti hain"
+     },
+     {
+      "en": "DNS forgets addresses at night",
+      "hi": "DNS रात में पते भूल जाता है",
+      "hinglish": "DNS raat mein addresses bhool jaata hai"
+     },
+     {
+      "en": "TLS turns off at night",
+      "hi": "TLS रात में बंद हो जाता है",
+      "hinglish": "TLS raat mein band ho jaata hai"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Your hop is fine, so look at the shared part: GPUs are limited and costly. At peak demand, requests queue, and the provider must add GPUs or make people wait.",
+     "hi": "तुम्हारा पड़ाव ठीक है, तो साझा हिस्सा देखो: GPU सीमित और महँगे हैं। भारी माँग में अनुरोध कतार में लगते हैं, और कंपनी को GPU बढ़ाने होते हैं या लोगों को रुकना पड़ता है।",
+     "hinglish": "Tumhara hop theek hai, to shared part dekho: GPUs limited aur mehnge hain. Peak demand pe requests queue mein lagti hain, aur provider ko GPUs badhane padte hain ya logon ko rukna padta hai."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "Your question travels inside TLS. Who can read what you asked?",
+     "hi": "तुम्हारा सवाल TLS के अंदर जाता है। तुमने क्या पूछा, यह कौन पढ़ सकता है?",
+     "hinglish": "Tumhara sawaal TLS ke andar jaata hai. Tumne kya poocha, yeh kaun padh sakta hai?"
+    },
+    "options": [
+     {
+      "en": "Anyone on the same Wi-Fi",
+      "hi": "उसी Wi-Fi पर कोई भी",
+      "hinglish": "Usi Wi-Fi pe koi bhi"
+     },
+     {
+      "en": "The mobile network operator",
+      "hi": "मोबाइल नेटवर्क कंपनी",
+      "hinglish": "Mobile network operator"
+     },
+     {
+      "en": "The AI service at the data centre, which decrypts it to answer",
+      "hi": "डेटा सेंटर पर एआई सेवा, जो जवाब देने के लिए उसे डिक्रिप्ट करती है",
+      "hinglish": "Data centre pe AI service, jo jawab dene ke liye use decrypt karti hai"
+     },
+     {
+      "en": "Nobody at all, ever",
+      "hi": "कोई भी नहीं, कभी नहीं",
+      "hinglish": "Koi bhi nahi, kabhi nahi"
+     }
+    ],
+    "answer": 2,
+    "explain": {
+     "en": "TLS hides it on the way, but the server must read it to answer. So what the service stores, and for how long, is a privacy question to check.",
+     "hi": "TLS रास्ते में छिपाता है, पर सर्वर को जवाब देने के लिए पढ़ना पड़ता है। तो सेवा क्या और कितने समय रखती है, यह निजता का सवाल है जिसे जाँचना चाहिए।",
+     "hinglish": "TLS raaste mein chhupata hai, par server ko jawab dene ke liye padhna padta hai. To service kya aur kitne time rakhti hai, yeh privacy ka sawaal hai jise check karna chahiye."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a friend the full journey of \"Explain photosynthesis in simple words\", and where the time goes.",
+   "hi": "किसी दोस्त को \"प्रकाश संश्लेषण आसान शब्दों में समझाओ\" का पूरा सफ़र समझाओ, और समय कहाँ लगता है।",
+   "hinglish": "Kisi dost ko \"Photosynthesis simple words mein samjhao\" ka poora safar samjhao, aur time kahan lagta hai."
+  },
+  "checklist": [
+   {
+    "en": "Mic → OS → app → TLS on the phone",
+    "hi": "फ़ोन पर माइक → OS → ऐप → TLS",
+    "hinglish": "Phone pe mic → OS → app → TLS"
+   },
+   {
+    "en": "4G or Wi-Fi → DNS → backbone → load balancer, each costing milliseconds",
+    "hi": "4G या Wi-Fi → DNS → बैकबोन → लोड बैलेंसर, हर एक मिलीसेकंड लेता",
+    "hinglish": "4G ya Wi-Fi → DNS → backbone → load balancer, har ek milliseconds leta"
+   },
+   {
+    "en": "A data-centre server's GPU reads the tokens, then writes the answer one token at a time",
+    "hi": "डेटा सेंटर सर्वर का GPU टोकन पढ़ता है, फिर एक-एक टोकन जवाब लिखता है",
+    "hinglish": "Data-centre server ka GPU tokens padhta hai, phir ek ek token answer likhta hai"
+   },
+   {
+    "en": "Streaming back, and why generating tokens is usually the biggest share of the time",
+    "hi": "वापस स्ट्रीमिंग, और टोकन बनाना आमतौर पर समय का सबसे बड़ा हिस्सा क्यों है",
+    "hinglish": "Wapas streaming, aur tokens banana usually time ka sabse bada hissa kyun hai"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3",
+   "url": "https://www.rfc-editor.org/rfc/rfc8446",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Cloudflare Learning — What is DNS?",
+   "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Google SRE Book — Load balancing in the datacenter",
+   "url": "https://sre.google/sre-book/load-balancing-datacenter/",
+   "licence": "fact reference"
+  }
+ ]
+}

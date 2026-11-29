@@ -1,0 +1,781 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.programming.11",
+ "level": 2,
+ "classes": [
+  6,
+  7,
+  8
+ ],
+ "unit": "programming",
+ "title": {
+  "en": "Project: your first Python program — a quiz",
+  "hi": "प्रोजेक्ट: तुम्हारा पहला पायथन प्रोग्राम — एक क्विज़",
+  "hinglish": "Project: tumhara pehla Python program — ek quiz"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L2.programming.10"
+ ],
+ "topics": [
+  "prog.python-basics",
+  "prog.conditions",
+  "sw.testing"
+ ],
+ "outcomes": [
+  {
+   "en": "Write a short program that uses input(), variables, if/else and print()",
+   "hi": "input(), वेरिएबल, if/else और print() वाला छोटा प्रोग्राम लिख सकते हो",
+   "hinglish": "input(), variables, if/else aur print() wala chhota program likh sakte ho"
+  },
+  {
+   "en": "Trace the program line by line and say what each variable holds",
+   "hi": "प्रोग्राम को लाइन-दर-लाइन ट्रेस करके बता सकते हो कि हर वेरिएबल में क्या है",
+   "hinglish": "Program ko line by line trace karke bata sakte ho ki har variable mein kya hai"
+  },
+  {
+   "en": "Test it with right, wrong and unusual answers, and fix what breaks",
+   "hi": "उसे सही, ग़लत और अजीब जवाबों से जाँचकर, जो टूटे उसे ठीक कर सकते हो",
+   "hinglish": "Use sahi, galat aur ajeeb answers se test karke, jo toote use theek kar sakte ho"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "input()",
+   "en": "A Python function that shows a message, waits for typing and gives back what was typed as text",
+   "hi": "पायथन फ़ंक्शन जो संदेश दिखाकर टाइपिंग का इंतज़ार करता है और लिखा हुआ टेक्स्ट की तरह लौटाता है",
+   "hinglish": "Python function jo message dikhakar typing ka intezaar karta hai aur type kiya hua text ki tarah lautata hai",
+   "does": {
+    "en": "gets answers from the person using the program",
+    "hi": "प्रोग्राम इस्तेमाल करने वाले से जवाब लेता है",
+    "hinglish": "program use karne wale se jawab leta hai"
+   },
+   "where": {
+    "en": "quizzes, calculators, forms",
+    "hi": "क्विज़, कैलकुलेटर, फ़ॉर्म",
+    "hinglish": "quizzes, calculators, forms"
+   }
+  },
+  {
+   "term": "Variable",
+   "en": "A named box in memory that holds a value, such as score = 0",
+   "hi": "मेमोरी में नाम वाला डिब्बा जो एक मान रखता है, जैसे score = 0",
+   "hinglish": "Memory mein naam wala dabba jo ek value rakhta hai, jaise score = 0",
+   "does": {
+    "en": "remembers answers and results while the program runs",
+    "hi": "प्रोग्राम चलते समय जवाब और नतीजे याद रखता है",
+    "hinglish": "program chalte waqt jawab aur results yaad rakhta hai"
+   },
+   "where": {
+    "en": "every program",
+    "hi": "हर प्रोग्राम",
+    "hinglish": "har program"
+   }
+  },
+  {
+   "term": "String",
+   "en": "Text in a program, written in quotes, such as \"8\" or \"Riya\"",
+   "hi": "प्रोग्राम में टेक्स्ट, उद्धरण चिह्नों में, जैसे \"8\" या \"Riya\"",
+   "hinglish": "Program mein text, quotes mein, jaise \"8\" ya \"Riya\"",
+   "does": {
+    "en": "holds names, messages and typed answers",
+    "hi": "नाम, संदेश और लिखे जवाब रखती है",
+    "hinglish": "names, messages aur type kiye jawab rakhti hai"
+   },
+   "where": {
+    "en": "input(), print(), chat apps",
+    "hi": "input(), print(), चैट ऐप",
+    "hinglish": "input(), print(), chat apps"
+   }
+  },
+  {
+   "term": "if / else",
+   "en": "A choice: run one block when a condition is True and the other when it is False",
+   "hi": "एक चुनाव: शर्त True हो तो एक ब्लॉक चलाओ और False हो तो दूसरा",
+   "hinglish": "Ek choice: condition True ho to ek block chalao aur False ho to doosra",
+   "does": {
+    "en": "lets a program decide",
+    "hi": "प्रोग्राम को फ़ैसला करने देता है",
+    "hinglish": "program ko decide karne deta hai"
+   },
+   "where": {
+    "en": "quizzes, games, login checks",
+    "hi": "क्विज़, गेम, लॉगिन जाँच",
+    "hinglish": "quizzes, games, login checks"
+   }
+  },
+  {
+   "term": "Indentation",
+   "en": "Spaces at the start of a line that show which block it belongs to",
+   "hi": "लाइन की शुरुआत की ख़ाली जगह जो बताती है कि वह किस ब्लॉक की है",
+   "hinglish": "Line ki shuruaat ke spaces jo batate hain ki woh kis block ki hai",
+   "does": {
+    "en": "groups lines under if, else, loops and functions",
+    "hi": "if, else, लूप और फ़ंक्शन के नीचे लाइनों को समूह में रखता है",
+    "hinglish": "if, else, loops aur functions ke neeche lines ko group karta hai"
+   },
+   "where": {
+    "en": "every Python program",
+    "hi": "हर पायथन प्रोग्राम",
+    "hinglish": "har Python program"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Almost every small program follows the same plan: ask (input), remember (variables), decide (if/else), show (print), then test it.",
+    "hi": "लगभग हर छोटा प्रोग्राम एक ही योजना मानता है: पूछो (input), याद रखो (वेरिएबल), तय करो (if/else), दिखाओ (print), फिर टेस्ट करो।",
+    "hinglish": "Lagbhag har chhota program ek hi plan follow karta hai: poochho (input), yaad rakho (variables), decide karo (if/else), dikhao (print), phir test karo."
+   },
+   "visual": "flow:⌨️ input(): ask and wait for typing|📦 Variables: keep the answers|🔀 if / else: check the answer|🖨️ print(): show the result|🧪 Test with different answers",
+   "narration": {
+    "en": "It is like a quiz master: read the question, listen, compare with the answer card, announce the result.",
+    "hi": "यह क्विज़ मास्टर जैसा है: सवाल पढ़ो, सुनो, उत्तर कार्ड से मिलाओ, नतीजा बताओ।",
+    "hinglish": "Yeh quiz master jaisa hai: question padho, suno, answer card se milao, result batao."
+   }
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Here is the whole quiz, nine lines long. Python runs it from top to bottom, one line at a time.",
+    "hi": "यह पूरा क्विज़ है, नौ लाइनों का। पायथन इसे ऊपर से नीचे, एक-एक लाइन करके चलाता है।",
+    "hinglish": "Yeh poora quiz hai, nau lines ka. Python ise upar se neeche, ek-ek line karke chalata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Let us run it with a player named Riya who types 8, and watch the variables fill up.",
+    "hi": "चलो इसे रिया नाम की खिलाड़ी के साथ चलाएँ जो 8 लिखती है, और वेरिएबलों को भरते देखें।",
+    "hinglish": "Chalo ise Riya naam ki player ke saath chalayein jo 8 type karti hai, aur variables ko bharte dekhein."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "l1",
+      "label": {
+       "en": "1  name = input(\"Your name? \")",
+       "hi": "1  name = input(\"Your name? \")",
+       "hinglish": "1  name = input(\"Your name? \")"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "asks and stores the reply in name",
+       "hi": "पूछता है और जवाब name में रखता है",
+       "hinglish": "poochhta hai aur jawab name mein rakhta hai"
+      }
+     },
+     {
+      "id": "l2",
+      "label": {
+       "en": "2  score = 0",
+       "hi": "2  score = 0",
+       "hinglish": "2  score = 0"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "the score starts at zero",
+       "hi": "स्कोर शून्य से शुरू",
+       "hinglish": "score zero se shuru"
+      }
+     },
+     {
+      "id": "l3",
+      "label": {
+       "en": "3  answer = input(\"Bits in a byte? \")",
+       "hi": "3  answer = input(\"Bits in a byte? \")",
+       "hinglish": "3  answer = input(\"Bits in a byte? \")"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "asks the question",
+       "hi": "सवाल पूछता है",
+       "hinglish": "question poochhta hai"
+      }
+     },
+     {
+      "id": "l4",
+      "label": {
+       "en": "4  if answer == \"8\":",
+       "hi": "4  if answer == \"8\":",
+       "hinglish": "4  if answer == \"8\":"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "True or False?",
+       "hi": "सही या ग़लत?",
+       "hinglish": "True ya False?"
+      }
+     },
+     {
+      "id": "l5",
+      "label": {
+       "en": "5–6  score = score + 1 · print(\"Correct!\")",
+       "hi": "5–6  score = score + 1 · print(\"Correct!\")",
+       "hinglish": "5–6  score = score + 1 · print(\"Correct!\")"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "runs only if True (indented)",
+       "hi": "बस True होने पर चलता है (अंदर खिसका)",
+       "hinglish": "sirf True hone par chalta hai (indented)"
+      }
+     },
+     {
+      "id": "l7",
+      "label": {
+       "en": "7–8  else: print(\"Not quite: a byte has 8 bits.\")",
+       "hi": "7–8  else: print(\"Not quite: a byte has 8 bits.\")",
+       "hinglish": "7–8  else: print(\"Not quite: a byte has 8 bits.\")"
+      },
+      "icon": "❌",
+      "note": {
+       "en": "runs only if False",
+       "hi": "बस False होने पर चलता है",
+       "hinglish": "sirf False hone par chalta hai"
+      }
+     },
+     {
+      "id": "l9",
+      "label": {
+       "en": "9  print(name, \"your score is\", score)",
+       "hi": "9  print(name, \"your score is\", score)",
+       "hinglish": "9  print(name, \"your score is\", score)"
+      },
+      "icon": "🖨️",
+      "note": {
+       "en": "always runs at the end",
+       "hi": "आख़िर में हमेशा चलता है",
+       "hinglish": "aakhir mein hamesha chalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "l1",
+      "l2",
+      "l3"
+     ],
+     [
+      "l4",
+      "l5",
+      "l7"
+     ],
+     [
+      "l9"
+     ]
+    ],
+    "links": [
+     {
+      "from": "l4",
+      "to": "l5",
+      "label": {
+       "en": "True",
+       "hi": "True",
+       "hinglish": "True"
+      }
+     },
+     {
+      "from": "l4",
+      "to": "l7",
+      "label": {
+       "en": "False",
+       "hi": "False",
+       "hinglish": "False"
+      }
+     },
+     {
+      "from": "l5",
+      "to": "l9"
+     },
+     {
+      "from": "l7",
+      "to": "l9"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Line 1: input() shows “Your name?” and waits. Riya types her name, and it is stored in the variable name.",
+      "hi": "लाइन 1: input() “Your name?” दिखाकर रुकता है। रिया अपना नाम लिखती है, और वह वेरिएबल name में रखा जाता है।",
+      "hinglish": "Line 1: input() “Your name?” dikhakar rukta hai. Riya apna naam type karti hai, aur woh variable name mein rakha jaata hai."
+     },
+     "focus": "l1",
+     "values": {
+      "l1": "name = \"Riya\""
+     }
+    },
+    {
+     "narration": {
+      "en": "Line 2: the variable score is set to 0.",
+      "hi": "लाइन 2: वेरिएबल score को 0 रखा जाता है।",
+      "hinglish": "Line 2: variable score ko 0 set kiya jaata hai."
+     },
+     "focus": "l2",
+     "values": {
+      "l2": "score = 0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Line 3: the question appears. Riya types 8. input() always gives text, so answer holds \"8\", in quotes.",
+      "hi": "लाइन 3: सवाल आता है। रिया 8 लिखती है। input() हमेशा टेक्स्ट देता है, इसलिए answer में \"8\" है, उद्धरण चिह्नों में।",
+      "hinglish": "Line 3: question aata hai. Riya 8 type karti hai. input() hamesha text deta hai, isliye answer mein \"8\" hai, quotes mein."
+     },
+     "focus": "l3",
+     "values": {
+      "l3": "answer = \"8\""
+     }
+    },
+    {
+     "narration": {
+      "en": "Line 4: is answer exactly equal to \"8\"? Yes, so the condition is True.",
+      "hi": "लाइन 4: क्या answer ठीक \"8\" के बराबर है? हाँ, तो शर्त True है।",
+      "hinglish": "Line 4: kya answer exactly \"8\" ke barabar hai? Haan, to condition True hai."
+     },
+     "focus": "l4",
+     "values": {
+      "l4": "True"
+     }
+    },
+    {
+     "narration": {
+      "en": "Lines 5 and 6 are indented under the if, so they run: score becomes 0 + 1 = 1 and “Correct!” is printed. Lines 7 and 8 are skipped.",
+      "hi": "लाइन 5 और 6 if के नीचे अंदर खिसकी हैं, इसलिए चलती हैं: score 0 + 1 = 1 हो जाता है और “Correct!” छपता है। लाइन 7 और 8 छूट जाती हैं।",
+      "hinglish": "Line 5 aur 6 if ke neeche indented hain, isliye chalti hain: score 0 + 1 = 1 ho jaata hai aur “Correct!” print hota hai. Line 7 aur 8 skip ho jaati hain."
+     },
+     "focus": "l5",
+     "values": {
+      "l5": "score = 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Line 9 is not indented, so it always runs. It prints: Riya your score is 1.",
+      "hi": "लाइन 9 अंदर नहीं खिसकी, इसलिए हमेशा चलती है। यह छापती है: Riya your score is 1।",
+      "hinglish": "Line 9 indented nahi hai, isliye hamesha chalti hai. Yeh print karti hai: Riya your score is 1."
+     },
+     "focus": "l9",
+     "values": {
+      "l9": "Riya your score is 1"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "if / else picks exactly one of two paths. The condition decides which one, and the other is skipped.",
+    "hi": "if / else दो रास्तों में से ठीक एक चुनता है। शर्त तय करती है कौन-सा, और दूसरा छूट जाता है।",
+    "hinglish": "if / else do raaston mein se exactly ek chunta hai. Condition decide karti hai kaunsa, aur doosra skip ho jaata hai."
+   },
+   "visual": "compare:✅ Player types 8 → answer == \"8\" is True → score becomes 1, prints Correct!|❌ Player types 7 → answer == \"8\" is False → else runs, score stays 0",
+   "narration": {
+    "en": "Notice the difference between = and ==. score = 0 stores a value; answer == \"8\" asks a question and gives True or False.",
+    "hi": "= और == का फ़र्क़ देखो। score = 0 मान रखता है; answer == \"8\" सवाल पूछता है और True या False देता है।",
+    "hinglish": "= aur == ka fark dekho. score = 0 value store karta hai; answer == \"8\" question poochhta hai aur True ya False deta hai."
+   }
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Now test it like a programmer: a right answer, a wrong answer and an unusual one. The unusual one finds a bug.",
+    "hi": "अब इसे प्रोग्रामर की तरह टेस्ट करो: एक सही जवाब, एक ग़लत जवाब और एक अजीब जवाब। अजीब वाला बग ढूँढता है।",
+    "hinglish": "Ab ise programmer ki tarah test karo: ek sahi jawab, ek galat jawab aur ek ajeeb jawab. Ajeeb wala bug dhoondhta hai."
+   },
+   "visual": "flow:🧪 Test 1: type 8 → Correct!, score 1|🧪 Test 2: type 7 → Not quite, score 0|🐞 Test 3: type 8 with a space before it → Not quite (a bug!)|🔧 Fix line 3: answer = input(\"Bits in a byte? \").strip()|✅ Run all three tests again",
+   "narration": {
+    "en": ".strip() removes spaces at the start and end of the text, so \" 8\" becomes \"8\". After any fix, run every test again to be sure nothing else broke.",
+    "hi": ".strip() टेक्स्ट के शुरू और आख़िर की ख़ाली जगह हटाता है, इसलिए \" 8\" बन जाता है \"8\"। कोई भी सुधार करने के बाद हर टेस्ट फिर से चलाओ ताकि पक्का हो कि कुछ और नहीं टूटा।",
+    "hinglish": ".strip() text ke shuru aur aakhir ke spaces hatata hai, isliye \" 8\" ban jaata hai \"8\". Koi bhi fix karne ke baad har test phir se chalao taaki pakka ho ki kuch aur nahi toota."
+   }
+  }
+ ],
+ "play": {
+  "lab": "py-tracer",
+  "config": {
+   "program": "ifelse"
+  },
+  "goal": {
+   "en": "Trace marks = 78 through the if / elif / else and find which lines are skipped: the same choosing your quiz does.",
+   "hi": "marks = 78 को if / elif / else से ट्रेस करो और ढूँढो कि कौन-सी लाइनें छूटती हैं: वही चुनाव जो तुम्हारा क्विज़ करता है।",
+   "hinglish": "marks = 78 ko if / elif / else se trace karo aur dhoondho ki kaunsi lines skip hoti hain: wahi choice jo tumhara quiz karta hai."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "input() always gives text",
+    "hi": "input() हमेशा टेक्स्ट देता है",
+    "hinglish": "input() hamesha text deta hai"
+   },
+   "body": {
+    "en": "Whatever the player types, input() hands it to your program as a string: text in quotes. That is why the quiz compares with \"8\" and not 8. To do maths with typed numbers you must turn the text into a number first. A unit converter does this: km = float(input(\"Kilometres? \")) turns the typed text into a number, then print(km * 1000, \"metres\") multiplies it. Without float(), km * 1000 would not multiply at all: if the player typed 5, it would repeat the text \"5\" a thousand times.",
+    "hi": "खिलाड़ी जो भी लिखे, input() उसे तुम्हारे प्रोग्राम को स्ट्रिंग की तरह देता है: उद्धरण चिह्नों में टेक्स्ट। इसीलिए क्विज़ 8 से नहीं, \"8\" से मिलाता है। लिखी संख्याओं से गणित करने के लिए पहले टेक्स्ट को संख्या बनाना पड़ता है। यूनिट कन्वर्टर यही करता है: km = float(input(\"Kilometres? \")) लिखे टेक्स्ट को संख्या बनाता है, फिर print(km * 1000, \"metres\") उसे गुणा करता है। float() के बिना km * 1000 गुणा करेगा ही नहीं: खिलाड़ी ने 5 लिखा हो तो वह टेक्स्ट \"5\" को हज़ार बार दोहरा देगा।",
+    "hinglish": "Player jo bhi type kare, input() use tumhare program ko string ki tarah deta hai: quotes mein text. Isiliye quiz 8 se nahi, \"8\" se compare karta hai. Type kiye numbers se maths karne ke liye pehle text ko number banana padta hai. Unit converter yahi karta hai: km = float(input(\"Kilometres? \")) type kiye text ko number banata hai, phir print(km * 1000, \"metres\") use multiply karta hai. float() ke bina km * 1000 multiply karega hi nahi: player ne 5 likha ho to woh text \"5\" ko hazaar baar repeat kar dega."
+   },
+   "analogy": {
+    "en": "It is like a form handed to a school clerk: the age box says “12”, but it is ink on paper until the clerk reads it as a number to work out the fee.",
+    "hi": "यह स्कूल क्लर्क को दिए फ़ॉर्म जैसा है: उम्र के ख़ाने में “12” लिखा है, पर वह काग़ज़ पर स्याही है जब तक क्लर्क फ़ीस निकालने के लिए उसे संख्या की तरह न पढ़े।",
+    "hinglish": "Yeh school clerk ko diye form jaisa hai: age ke box mein “12” likha hai, par woh kaagaz par syaahi hai jab tak clerk fees nikaalne ke liye use number ki tarah na padhe."
+   },
+   "limit": {
+    "en": "A clerk can read “twelve” or a messy 12. float() cannot: if the player types twelve in words, the program stops with an error unless you check for it.",
+    "hi": "क्लर्क “बारह” या बिगड़ा लिखा 12 भी पढ़ लेता है। float() नहीं पढ़ सकता: अगर खिलाड़ी शब्दों में twelve लिखे, तो प्रोग्राम त्रुटि के साथ रुक जाता है, जब तक तुम उसकी जाँच न करो।",
+    "hinglish": "Clerk “baarah” ya bigda likha 12 bhi padh leta hai. float() nahi padh sakta: agar player words mein twelve likhe, to program error ke saath ruk jaata hai, jab tak tum uski jaanch na karo."
+   },
+   "realExample": {
+    "en": "Online forms, such as a railway booking form, check what you typed, for example that a PIN code has 6 digits, before the program uses it.",
+    "hi": "ऑनलाइन फ़ॉर्म, जैसे रेलवे बुकिंग फ़ॉर्म, प्रोग्राम के इस्तेमाल से पहले जाँचते हैं कि तुमने क्या लिखा, जैसे कि पिन कोड में 6 अंक हैं।",
+    "hinglish": "Online forms, jaise railway booking form, program ke use se pehle check karte hain ki tumne kya type kiya, jaise ki PIN code mein 6 digits hain."
+   }
+  },
+  {
+   "heading": {
+    "en": "Indentation decides what belongs to the if",
+    "hi": "इंडेंटेशन तय करता है कि if में क्या आता है",
+    "hinglish": "Indentation decide karta hai ki if mein kya aata hai"
+   },
+   "body": {
+    "en": "Python uses spaces at the start of a line to group lines. Lines 5 and 6 start with four spaces, so they belong to the if and run only when it is True. Line 9 starts at the left edge, so it is outside the if/else and always runs. The colon at the end of if and else says “an indented block comes next”. Forget the colon or mix up the spaces and Python stops with an error before running anything.",
+    "hi": "पायथन लाइन की शुरुआत की ख़ाली जगह से लाइनों को समूह में बाँटता है। लाइन 5 और 6 चार स्पेस से शुरू होती हैं, इसलिए वे if की हैं और बस True होने पर चलती हैं। लाइन 9 बाएँ किनारे से शुरू होती है, इसलिए if/else से बाहर है और हमेशा चलती है। if और else के आख़िर का कोलन बताता है “आगे अंदर खिसका ब्लॉक है”। कोलन भूलो या स्पेस गड़बड़ करो, तो पायथन कुछ चलाने से पहले ही त्रुटि के साथ रुक जाता है।",
+    "hinglish": "Python line ki shuruaat ke spaces se lines ko group karta hai. Line 5 aur 6 chaar spaces se shuru hoti hain, isliye woh if ki hain aur sirf True hone par chalti hain. Line 9 left edge se shuru hoti hai, isliye if/else se bahar hai aur hamesha chalti hai. if aur else ke aakhir ka colon batata hai “aage indented block hai”. Colon bhoolo ya spaces gadbad karo, to Python kuch chalane se pehle hi error ke saath ruk jaata hai."
+   },
+   "analogy": {
+    "en": "It is like notes in your copy: points written a little to the right, under a heading, belong to that heading; the next line at the margin starts something new.",
+    "hi": "यह कॉपी के नोट्स जैसा है: किसी शीर्षक के नीचे थोड़ा दाएँ लिखे बिंदु उसी शीर्षक के हैं; हाशिये से शुरू अगली लाइन कुछ नया शुरू करती है।",
+    "hinglish": "Yeh copy ke notes jaisa hai: kisi heading ke neeche thoda right likhe points usi heading ke hain; margin se shuru agli line kuch naya shuru karti hai."
+   },
+   "limit": {
+    "en": "A teacher reading your copy forgives a crooked indent. Python never does: the exact number of spaces changes what the program means.",
+    "hi": "कॉपी पढ़ते टीचर टेढ़े इंडेंट को माफ़ कर देते हैं। पायथन कभी नहीं करता: स्पेस की ठीक संख्या प्रोग्राम का मतलब बदल देती है।",
+    "hinglish": "Copy padhte teacher tedhe indent ko maaf kar dete hain. Python kabhi nahi karta: spaces ki exact sankhya program ka matlab badal deti hai."
+   },
+   "realExample": {
+    "en": "Python is free and open source, and it is used in CBSE's Classes 11 and 12 Computer Science course, so this habit carries straight on.",
+    "hi": "पायथन मुफ़्त और ओपन सोर्स है, और CBSE की कक्षा 11 और 12 कंप्यूटर साइंस में इस्तेमाल होता है, इसलिए यह आदत सीधे आगे काम आती है।",
+    "hinglish": "Python free aur open source hai, aur CBSE ki Class 11 aur 12 Computer Science mein use hota hai, isliye yeh habit seedhe aage kaam aati hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Type the nine-line quiz into a Python editor at school or home, add a second question with its own if / else, and test it with a right, a wrong and an unusual answer.",
+   "hi": "स्कूल या घर पर किसी पायथन एडिटर में नौ लाइनों वाला क्विज़ लिखो, अपने if / else के साथ दूसरा सवाल जोड़ो, और उसे सही, ग़लत और अजीब जवाब से टेस्ट करो।",
+   "hinglish": "School ya ghar par kisi Python editor mein nau lines wala quiz type karo, apne if / else ke saath doosra question jodo, aur use sahi, galat aur ajeeb jawab se test karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {
+     "en": "A player named Aman types 7 for the byte question. What does line 9 print?",
+     "hi": "अमन नाम का खिलाड़ी बाइट वाले सवाल पर 7 लिखता है। लाइन 9 क्या छापेगी?",
+     "hinglish": "Aman naam ka player byte wale question par 7 type karta hai. Line 9 kya print karegi?"
+    },
+    "options": [
+     "Aman your score is 1",
+     "Aman your score is 0",
+     "Aman your score is 7"
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "\"7\" == \"8\" is False, so lines 5–6 are skipped and score stays 0. Line 9 always runs and prints the score.",
+     "hi": "\"7\" == \"8\" False है, इसलिए लाइन 5–6 छूटती हैं और score 0 रहता है। लाइन 9 हमेशा चलती है और स्कोर छापती है।",
+     "hinglish": "\"7\" == \"8\" False hai, isliye line 5–6 skip hoti hain aur score 0 rehta hai. Line 9 hamesha chalti hai aur score print karti hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {
+     "en": "Put the lines of a kilometres-to-metres converter in order.",
+     "hi": "किलोमीटर-से-मीटर कन्वर्टर की लाइनें क्रम में लगाओ।",
+     "hinglish": "Kilometre-se-metre converter ki lines order mein lagao."
+    },
+    "options": [
+     "print(km, \"km is\", metres, \"metres\")",
+     "km = float(input(\"Kilometres? \"))",
+     "metres = km * 1000"
+    ],
+    "answer": [
+     1,
+     2,
+     0
+    ],
+    "explain": {
+     "en": "Ask and turn the text into a number first, then calculate, then show the result. A line cannot use a variable before it has a value.",
+     "hi": "पहले पूछो और टेक्स्ट को संख्या बनाओ, फिर हिसाब लगाओ, फिर नतीजा दिखाओ। कोई लाइन किसी वेरिएबल को उसका मान बनने से पहले इस्तेमाल नहीं कर सकती।",
+     "hinglish": "Pehle poochho aur text ko number banao, phir calculate karo, phir result dikhao. Koi line kisi variable ko uski value banne se pehle use nahi kar sakti."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "Why does the quiz compare with \"8\" in quotes instead of 8?",
+     "hi": "क्विज़ 8 की जगह उद्धरण चिह्नों वाले \"8\" से क्यों मिलाता है?",
+     "hinglish": "Quiz 8 ki jagah quotes wale \"8\" se kyun compare karta hai?"
+    },
+    "options": [
+     {
+      "en": "Quotes make the program faster",
+      "hi": "उद्धरण चिह्न प्रोग्राम को तेज़ करते हैं",
+      "hinglish": "Quotes program ko tez karte hain"
+     },
+     {
+      "en": "input() always gives text, so the answer is the string \"8\"",
+      "hi": "input() हमेशा टेक्स्ट देता है, इसलिए जवाब स्ट्रिंग \"8\" है",
+      "hinglish": "input() hamesha text deta hai, isliye jawab string \"8\" hai"
+     },
+     {
+      "en": "Python cannot store numbers",
+      "hi": "पायथन संख्याएँ नहीं रख सकता",
+      "hinglish": "Python numbers store nahi kar sakta"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "The typed answer is text. Text \"8\" equals text \"8\", but it does not equal the number 8.",
+     "hi": "लिखा जवाब टेक्स्ट है। टेक्स्ट \"8\" टेक्स्ट \"8\" के बराबर है, पर संख्या 8 के बराबर नहीं।",
+     "hinglish": "Type kiya jawab text hai. Text \"8\" text \"8\" ke barabar hai, par number 8 ke barabar nahi."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are useful test inputs for the byte question? (choose all)",
+     "hi": "बाइट वाले सवाल के लिए कौन-से टेस्ट इनपुट काम के हैं? (सभी चुनो)",
+     "hinglish": "Byte wale question ke liye kaunse test inputs kaam ke hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "8, the right answer",
+      "hi": "8, सही जवाब",
+      "hinglish": "8, sahi jawab"
+     },
+     {
+      "en": "7, a wrong answer",
+      "hi": "7, ग़लत जवाब",
+      "hinglish": "7, galat jawab"
+     },
+     {
+      "en": "8 with a space before it",
+      "hi": "आगे स्पेस के साथ 8",
+      "hinglish": "Aage space ke saath 8"
+     },
+     {
+      "en": "Only the right answer, typed five times",
+      "hi": "बस सही जवाब, पाँच बार",
+      "hinglish": "Bas sahi jawab, paanch baar"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "explain": {
+     "en": "Good tests cover right, wrong and unusual input. Repeating the same right answer tests nothing new.",
+     "hi": "अच्छे टेस्ट सही, ग़लत और अजीब इनपुट सब जाँचते हैं। एक ही सही जवाब दोहराने से कुछ नया नहीं जाँचा जाता।",
+     "hinglish": "Achhe tests sahi, galat aur ajeeb input sab check karte hain. Ek hi sahi jawab repeat karne se kuch naya check nahi hota."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "What does this print?  x = 5  then  x = x + 2  then  print(x)",
+     "hi": "यह क्या छापेगा?  x = 5  फिर  x = x + 2  फिर  print(x)",
+     "hinglish": "Yeh kya print karega?  x = 5  phir  x = x + 2  phir  print(x)"
+    },
+    "answer": [
+     "7"
+    ],
+    "explain": {
+     "en": "x starts as 5; x + 2 is 7, which is stored back in x; print shows 7.",
+     "hi": "x पहले 5 है; x + 2 = 7, जो फिर x में रखा जाता है; print 7 दिखाता है।",
+     "hinglish": "x pehle 5 hai; x + 2 = 7, jo phir x mein rakha jaata hai; print 7 dikhata hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "match",
+    "prompt": {
+     "en": "Match each piece of code with its job.",
+     "hi": "कोड के हर टुकड़े को उसके काम से मिलाओ।",
+     "hinglish": "Code ke har tukde ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "input()",
+      "score = 0",
+      "answer == \"8\"",
+      "print()"
+     ],
+     "right": [
+      {
+       "en": "Shows something on the screen",
+       "hi": "स्क्रीन पर कुछ दिखाता है",
+       "hinglish": "Screen par kuch dikhata hai"
+      },
+      {
+       "en": "Asks True or False",
+       "hi": "True या False पूछता है",
+       "hinglish": "True ya False poochhta hai"
+      },
+      {
+       "en": "Waits for the player to type",
+       "hi": "खिलाड़ी के लिखने का इंतज़ार करता है",
+       "hinglish": "Player ke type karne ka intezaar karta hai"
+      },
+      {
+       "en": "Stores a value in a variable",
+       "hi": "वेरिएबल में मान रखता है",
+       "hinglish": "Variable mein value rakhta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "input() reads typing, = stores, == compares, print() shows.",
+     "hi": "input() टाइपिंग पढ़ता है, = रखता है, == मिलाता है, print() दिखाता है।",
+     "hinglish": "input() typing padhta hai, = store karta hai, == compare karta hai, print() dikhata hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q7",
+    "type": "lab-check",
+    "prompt": {
+     "en": "In the Python tracer, run the If / elif / else program and answer which lines were skipped.",
+     "hi": "पायथन ट्रेसर में If / elif / else प्रोग्राम चलाओ और बताओ कौन-सी लाइनें छूटीं।",
+     "hinglish": "Python tracer mein If / elif / else program chalao aur batao kaunsi lines skip hui."
+    },
+    "answer": {
+     "lab": "py-tracer",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "Python checks the conditions in order and runs only the first block that is True, just as your quiz runs only one of its two paths.",
+     "hi": "पायथन शर्तें क्रम से जाँचता है और बस पहला True ब्लॉक चलाता है, जैसे तुम्हारा क्विज़ अपने दो रास्तों में से बस एक चलाता है।",
+     "hinglish": "Python conditions order mein check karta hai aur bas pehla True block chalata hai, jaise tumhara quiz apne do raaston mein se bas ek chalata hai."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Computer Science (Python) curriculum, Classes 11–12",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Python Software Foundation — The Python Tutorial (input, if statements)",
+   "url": "https://docs.python.org/3/tutorial/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NCERT — Textbooks and e-resources",
+   "url": "https://ncert.nic.in/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, your class is holding a quiz day, and your teacher asks who can make a quiz that checks the answers by itself.",
+   "hi": "{{name}}, तुम्हारी क्लास में क्विज़ डे है, और टीचर पूछते हैं कि कौन ऐसा क्विज़ बना सकता है जो जवाब ख़ुद जाँचे।",
+   "hinglish": "{{name}}, tumhari class mein quiz day hai, aur teacher poochhte hain ki kaun aisa quiz bana sakta hai jo jawab khud check kare."
+  },
+  "question": {
+   "en": "A computer cannot guess what you want. What exact steps must it follow to ask a question, read the answer, decide if it is right and show a score?",
+   "hi": "कंप्यूटर अंदाज़ा नहीं लगा सकता कि तुम क्या चाहते हो। सवाल पूछने, जवाब पढ़ने, सही है या नहीं तय करने और स्कोर दिखाने के लिए उसे कौन-से ठीक-ठीक कदम मानने होंगे?",
+   "hinglish": "Computer guess nahi kar sakta ki tum kya chahte ho. Question poochhne, jawab padhne, sahi hai ya nahi decide karne aur score dikhane ke liye use kaunse exact steps follow karne honge?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "The quiz checks: if answer == \"8\". A player types eight in words. What happens?",
+   "hi": "क्विज़ जाँचता है: if answer == \"8\"। कोई खिलाड़ी शब्दों में eight लिखता है। क्या होगा?",
+   "hinglish": "Quiz check karta hai: if answer == \"8\". Koi player words mein eight likhta hai. Kya hoga?"
+  },
+  "options": [
+   {
+    "en": "It is marked correct, because eight means 8",
+    "hi": "सही माना जाएगा, क्योंकि eight का मतलब 8 है",
+    "hinglish": "Sahi maana jaayega, kyunki eight ka matlab 8 hai"
+   },
+   {
+    "en": "It is marked wrong, because the text is not exactly \"8\"",
+    "hi": "ग़लत माना जाएगा, क्योंकि टेक्स्ट ठीक \"8\" नहीं है",
+    "hinglish": "Galat maana jaayega, kyunki text exactly \"8\" nahi hai"
+   },
+   {
+    "en": "The program crashes",
+    "hi": "प्रोग्राम क्रैश हो जाएगा",
+    "hinglish": "Program crash ho jaayega"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "== compares exactly, letter by letter. \"eight\" is not the same text as \"8\", so the else part runs. A person would understand; the program only does what its lines say. Testing finds cases like this.",
+   "hi": "== अक्षर-दर-अक्षर ठीक-ठीक मिलाता है। \"eight\" और \"8\" एक टेक्स्ट नहीं हैं, इसलिए else वाला हिस्सा चलता है। इंसान समझ जाता; प्रोग्राम बस वही करता है जो उसकी लाइनें कहती हैं। टेस्टिंग ऐसे मामले ढूँढती है।",
+   "hinglish": "== letter by letter exactly compare karta hai. \"eight\" aur \"8\" same text nahi hain, isliye else wala hissa chalta hai. Insaan samajh jaata; program bas wahi karta hai jo uski lines kehti hain. Testing aise cases dhoondhti hai."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain your quiz program to a friend, line by line, and say how you tested it.",
+   "hi": "अपने क्विज़ प्रोग्राम को किसी दोस्त को लाइन-दर-लाइन समझाओ, और बताओ कि तुमने उसे कैसे टेस्ट किया।",
+   "hinglish": "Apne quiz program ko kisi dost ko line by line samjhao, aur batao ki tumne use kaise test kiya."
+  },
+  "checklist": [
+   {
+    "en": "input() asks and gives back text, stored in a variable.",
+    "hi": "input() पूछता है और टेक्स्ट लौटाता है, जो वेरिएबल में रखा जाता है।",
+    "hinglish": "input() poochhta hai aur text lautata hai, jo variable mein rakha jaata hai."
+   },
+   {
+    "en": "if answer == \"8\": checks True or False, and only one of the two blocks runs.",
+    "hi": "if answer == \"8\": True या False जाँचता है, और दोनों में से बस एक ब्लॉक चलता है।",
+    "hinglish": "if answer == \"8\": True ya False check karta hai, aur dono mein se bas ek block chalta hai."
+   },
+   {
+    "en": "Indented lines belong to the if or else; the last print always runs.",
+    "hi": "अंदर खिसकी लाइनें if या else की हैं; आख़िरी print हमेशा चलता है।",
+    "hinglish": "Indented lines if ya else ki hain; aakhri print hamesha chalta hai."
+   },
+   {
+    "en": "Test with right, wrong and unusual answers, fix the bug, and test again.",
+    "hi": "सही, ग़लत और अजीब जवाबों से टेस्ट करो, बग ठीक करो, और फिर टेस्ट करो।",
+    "hinglish": "Sahi, galat aur ajeeb answers se test karo, bug theek karo, aur phir test karo."
+   }
+  ]
+ }
+}

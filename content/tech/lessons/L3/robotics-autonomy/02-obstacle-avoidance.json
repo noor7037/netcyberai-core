@@ -151,6 +151,62 @@
   {
    "step": 2,
    "caption": {
+    "en": "Here is the hardware that runs the ping-and-echo rule: a robot car with an ultrasonic sensor at the front.",
+    "hi": "यह वह हार्डवेयर है जो पिंग-और-गूँज का नियम चलाता है: आगे अल्ट्रासोनिक सेंसर वाली रोबोट कार।",
+    "hinglish": "Yeh woh hardware hai jo ping-aur-echo rule chalata hai: aage ultrasonic sensor wali robot car."
+   },
+   "visual": "object:sensor-robot",
+   "narration": {
+    "en": "Sense, decide and act each live in a different part.",
+    "hi": "महसूस करना, तय करना और करना, हर एक अलग हिस्से में होता है।",
+    "hinglish": "Sense, decide aur act, har ek alag part mein hota hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The ultrasonic sensor's two round cans are a speaker that sends a 40 kHz ping and a microphone that hears the echo.",
+      "hi": "अल्ट्रासोनिक सेंसर के दो गोल डिब्बे हैं: एक स्पीकर जो 40 kHz का पिंग भेजता है और एक माइक्रोफ़ोन जो गूँज सुनता है।",
+      "hinglish": "Ultrasonic sensor ke do gol cans hain: ek speaker jo 40 kHz ka ping bhejta hai aur ek microphone jo echo sunta hai."
+     },
+     "focus": "ultrasonic-sensor"
+    },
+    {
+     "narration": {
+      "en": "It sees in a cone of roughly 30 degrees, and soft or slanted surfaces can swallow the echo, so a single reading is not fully trusted.",
+      "hi": "यह लगभग 30 डिग्री के शंकु में देखता है, और नरम या तिरछी सतहें गूँज निगल सकती हैं, इसलिए एक अकेली रीडिंग पर पूरा भरोसा नहीं किया जाता।",
+      "hinglish": "Yeh lagbhag 30 degree ke cone mein dekhta hai, aur soft ya tirchhi surfaces echo nigal sakti hain, isliye ek akeli reading par poora bharosa nahi kiya jaata."
+     },
+     "focus": "ultrasonic-sensor"
+    },
+    {
+     "narration": {
+      "en": "The controller board times the echo, turns it into distance and applies the turn rule many times a second.",
+      "hi": "कंट्रोलर बोर्ड गूँज का समय नापता है, उसे दूरी में बदलता है और मुड़ने का नियम हर सेकंड कई बार लगाता है।",
+      "hinglish": "Controller board echo ka time naapta hai, use distance mein badalta hai aur turn rule har second kai baar lagata hai."
+     },
+     "focus": "controller-board"
+    },
+    {
+     "narration": {
+      "en": "To turn, it drives the two motors at different speeds or in opposite directions.",
+      "hi": "मुड़ने के लिए यह दोनों मोटरों को अलग रफ़्तार से या उल्टी दिशा में चलाता है।",
+      "hinglish": "Mudne ke liye yeh dono motors ko alag speed se ya ulti direction mein chalata hai."
+     },
+     "focus": "motors"
+    },
+    {
+     "narration": {
+      "en": "The wheels need room to stop: a faster robot travels further before braking, so its turn distance must be larger.",
+      "hi": "पहियों को रुकने के लिए जगह चाहिए: तेज़ रोबोट ब्रेक लगने से पहले ज़्यादा दूर जाता है, इसलिए उसकी मुड़ने की दूरी बड़ी होनी चाहिए।",
+      "hinglish": "Wheels ko rukne ke liye jagah chahiye: tez robot brake lagne se pehle zyada door jaata hai, isliye uski turn distance badi honi chahiye."
+     },
+     "focus": "wheels"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "Three rays — left, front, right — tell the robot where space is.",
     "hi": "तीन किरणें — बाएँ, सामने, दाएँ — रोबोट को बताती हैं कि जगह कहाँ है।",
     "hinglish": "Teen rays — left, front, right — robot ko batati hain ki jagah kahan hai."
@@ -163,7 +219,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "Rule: if front is closer than the turn distance, stop and turn to the more open side.",
     "hi": "नियम: सामने मुड़ने की दूरी से पास हो तो रुको और अधिक खुली ओर मुड़ो।",
@@ -177,7 +233,7 @@
    }
   },
   {
-   "step": 4,
+   "step": 5,
    "caption": {
     "en": "Too close → crashes. Too cautious → it hides in one corner. Engineering is choosing the middle.",
     "hi": "बहुत पास → टक्कर। बहुत सावधान → एक कोने में छिपा रहता है। इंजीनियरिंग बीच चुनना है।",

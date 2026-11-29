@@ -152,6 +152,70 @@
   {
    "step": 2,
    "caption": {
+    "en": "Here is a small robot car with its senses and muscles in place.",
+    "hi": "यह एक छोटी रोबोट कार है, जिसकी इंद्रियाँ और मांसपेशियाँ लगी हुई हैं।",
+    "hinglish": "Yeh ek chhoti robot car hai, jiske senses aur muscles lage hue hain."
+   },
+   "visual": "object:sensor-robot",
+   "narration": {
+    "en": "Find each sensor, the brain and each motor.",
+    "hi": "हर सेंसर, दिमाग और हर मोटर ढूँढो।",
+    "hinglish": "Har sensor, dimaag aur har motor dhoondho."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The ultrasonic sensor at the front sends out a sound too high for us to hear and times its echo to measure distance.",
+      "hi": "आगे लगा अल्ट्रासोनिक सेंसर इतनी ऊँची आवाज़ भेजता है जो हम सुन नहीं सकते, और उसकी गूँज का समय नापकर दूरी बताता है।",
+      "hinglish": "Aage laga ultrasonic sensor itni oonchi awaaz bhejta hai jo hum sun nahi sakte, aur uski goonj ka time naap kar doori batata hai."
+     },
+     "focus": "ultrasonic-sensor"
+    },
+    {
+     "narration": {
+      "en": "The line sensors underneath shine infrared light at the floor and measure how much bounces back: dark lines reflect less.",
+      "hi": "नीचे के लाइन सेंसर फ़र्श पर इन्फ्रारेड रोशनी डालते हैं और नापते हैं कितनी लौटी: काली लाइन कम लौटाती है।",
+      "hinglish": "Neeche ke line sensors floor par infrared light daalte hain aur naapte hain kitni wapas aayi: kaali line kam wapas karti hai."
+     },
+     "focus": "line-sensors"
+    },
+    {
+     "narration": {
+      "en": "The controller board is the brain: it reads the sensors as numbers and decides what the motors should do.",
+      "hi": "कंट्रोलर बोर्ड दिमाग है: यह सेंसर को संख्याओं के रूप में पढ़ता है और तय करता है कि मोटर क्या करें।",
+      "hinglish": "Controller board dimaag hai: yeh sensors ko numbers ke roop mein padhta hai aur decide karta hai ki motors kya karein."
+     },
+     "focus": "controller-board"
+    },
+    {
+     "narration": {
+      "en": "The DC motors are the muscles: they turn electricity into spinning.",
+      "hi": "DC मोटर मांसपेशियाँ हैं: ये बिजली को घूमने में बदलती हैं।",
+      "hinglish": "DC motors muscles hain: yeh bijli ko ghoomne mein badalti hain."
+     },
+     "focus": "motors"
+    },
+    {
+     "narration": {
+      "en": "The wheels turn that spin into movement; spinning one side faster makes the car turn.",
+      "hi": "पहिए उस घुमाव को चलने में बदलते हैं; एक तरफ़ तेज़ घुमाने से कार मुड़ती है।",
+      "hinglish": "Wheels us ghumaav ko chalne mein badalte hain; ek side tez ghumaane se car mudti hai."
+     },
+     "focus": "wheels"
+    },
+    {
+     "narration": {
+      "en": "The battery pack powers everything; motors need far more current than the sensors.",
+      "hi": "बैटरी पैक सबको बिजली देता है; मोटरों को सेंसरों से कहीं ज़्यादा करंट चाहिए।",
+      "hinglish": "Battery pack sabko power deta hai; motors ko sensors se kahin zyada current chahiye."
+     },
+     "focus": "battery-pack"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "Motors are its muscles: DC motors spin wheels, servos turn to an angle, steppers move in exact tiny steps.",
     "hi": "मोटर उसकी मांसपेशियाँ हैं: DC मोटर पहिए घुमाती हैं, सर्वो कोण पर घूमते हैं, स्टेपर सटीक छोटे कदम चलते हैं।",
     "hinglish": "Motors uski muscles hain: DC motors pahiye ghumaati hain, servos angle pe ghoomte hain, steppers exact chhote steps chalte hain."
@@ -164,7 +228,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "A servo listens to a pulse 50 times a second: about 1 ms → 0°, 1.5 ms → 90°, 2 ms → 180°.",
     "hi": "सर्वो हर सेकंड 50 बार पल्स सुनता है: लगभग 1 ms → 0°, 1.5 ms → 90°, 2 ms → 180°।",

@@ -1,0 +1,700 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.binary.05",
+ "level": 2,
+ "classes": [
+  6,
+  7
+ ],
+ "unit": "binary",
+ "title": {
+  "en": "File sizes and formats: KB, MB, GB",
+  "hi": "फ़ाइल का आकार और फ़ॉर्मैट: KB, MB, GB",
+  "hinglish": "File size aur formats: KB, MB, GB"
+ },
+ "minutes": 10,
+ "xp": 40,
+ "prereq": [
+  "L2.binary.04"
+ ],
+ "topics": [
+  "hw.binary",
+  "data.file-formats",
+  "hw.storage"
+ ],
+ "outcomes": [
+  {
+   "en": "Go from bytes to KB, MB and GB and back",
+   "hi": "बाइट से KB, MB और GB तक और वापस जा सकते हो",
+   "hinglish": "Bytes se KB, MB aur GB tak aur wapas ja sakte ho"
+  },
+  {
+   "en": "Explain why text, a voice note, a photo and a video differ in size",
+   "hi": "समझा सकते हो कि टेक्स्ट, वॉइस नोट, फ़ोटो और वीडियो के आकार अलग क्यों हैं",
+   "hinglish": "Samjha sakte ho ki text, voice note, photo aur video ke size alag kyun hain"
+  },
+  {
+   "en": "Name common formats and estimate how many files fit in a storage space",
+   "hi": "आम फ़ॉर्मैट के नाम बता सकते हो और अंदाज़ा लगा सकते हो कि कितनी फ़ाइलें किसी जगह में आएँगी",
+   "hinglish": "Common formats ke naam bata sakte ho aur andaaza laga sakte ho ki kitni files kisi space mein aayengi"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Byte",
+   "en": "A group of 8 bits; enough to store one English letter",
+   "hi": "8 बिट का समूह; एक अंग्रेज़ी अक्षर रखने के लिए काफ़ी",
+   "hinglish": "8 bits ka group; ek English letter store karne ke liye kaafi",
+   "does": {
+    "en": "is the basic unit for measuring file size",
+    "hi": "फ़ाइल का आकार मापने की बुनियादी इकाई है",
+    "hinglish": "file size naapne ki basic unit hai"
+   },
+   "where": {
+    "en": "every file and every memory chip",
+    "hi": "हर फ़ाइल और हर मेमोरी चिप",
+    "hinglish": "har file aur har memory chip"
+   }
+  },
+  {
+   "term": "Kilobyte (KB)",
+   "en": "About 1,000 bytes",
+   "hi": "लगभग 1,000 बाइट",
+   "hinglish": "Lagbhag 1,000 bytes",
+   "does": {
+    "en": "measures small files such as text and short voice notes",
+    "hi": "छोटी फ़ाइलें मापता है जैसे टेक्स्ट और छोटे वॉइस नोट",
+    "hinglish": "chhoti files naapta hai jaise text aur chhote voice notes"
+   },
+   "where": {
+    "en": "documents, messages",
+    "hi": "दस्तावेज़, संदेश",
+    "hinglish": "documents, messages"
+   }
+  },
+  {
+   "term": "Megabyte (MB)",
+   "en": "About 1,000 KB, or a million bytes",
+   "hi": "लगभग 1,000 KB, यानी दस लाख बाइट",
+   "hinglish": "Lagbhag 1,000 KB, yaani das lakh bytes",
+   "does": {
+    "en": "measures photos, songs and apps",
+    "hi": "फ़ोटो, गाने और ऐप मापता है",
+    "hinglish": "photos, songs aur apps naapta hai"
+   },
+   "where": {
+    "en": "photo galleries, app downloads",
+    "hi": "फ़ोटो गैलरी, ऐप डाउनलोड",
+    "hinglish": "photo galleries, app downloads"
+   }
+  },
+  {
+   "term": "Gigabyte (GB)",
+   "en": "About 1,000 MB, or a billion bytes",
+   "hi": "लगभग 1,000 MB, यानी एक अरब बाइट",
+   "hinglish": "Lagbhag 1,000 MB, yaani ek arab bytes",
+   "does": {
+    "en": "measures phone storage, RAM and mobile data packs",
+    "hi": "फ़ोन स्टोरेज, RAM और मोबाइल डेटा पैक मापता है",
+    "hinglish": "phone storage, RAM aur mobile data packs naapta hai"
+   },
+   "where": {
+    "en": "phones, pen drives, data plans",
+    "hi": "फ़ोन, पेन ड्राइव, डेटा प्लान",
+    "hinglish": "phones, pen drives, data plans"
+   }
+  },
+  {
+   "term": "Compression",
+   "en": "Storing the same file in fewer bytes",
+   "hi": "उसी फ़ाइल को कम बाइट में रखना",
+   "hinglish": "Same file ko kam bytes mein rakhna",
+   "does": {
+    "en": "saves storage and makes files faster to send",
+    "hi": "स्टोरेज बचाता है और फ़ाइलें जल्दी भेजता है",
+    "hinglish": "storage bachata hai aur files jaldi bhejta hai"
+   },
+   "where": {
+    "en": ".jpg, .mp3, .mp4, .zip files",
+    "hi": ".jpg, .mp3, .mp4, .zip फ़ाइलें",
+    "hinglish": ".jpg, .mp3, .mp4, .zip files"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Everything in a file is bytes. A byte is 8 bits, and bigger units are made of about a thousand of the smaller one.",
+    "hi": "फ़ाइल में सब कुछ बाइट है। एक बाइट 8 बिट का होता है, और बड़ी इकाई छोटी वाली के लगभग हज़ार से बनती है।",
+    "hinglish": "File mein sab kuch bytes hai. Ek byte 8 bits ka hota hai, aur badi unit chhoti wali ke lagbhag hazaar se banti hai."
+   },
+   "visual": "stack:🔤 1 byte = 8 bits: about one English letter|📄 1 KB (kilobyte) = 1,000 bytes|🖼️ 1 MB (megabyte) = 1,000 KB|📱 1 GB (gigabyte) = 1,000 MB|🗄️ 1 TB (terabyte) = 1,000 GB",
+   "narration": {
+    "en": "Some computers count in 1,024s instead of 1,000s, so a 64 GB phone may show a slightly smaller number. The idea is the same: each step is about a thousand times bigger.",
+    "hi": "कुछ कंप्यूटर 1,000 की जगह 1,024 में गिनते हैं, इसलिए 64 GB का फ़ोन थोड़ी छोटी संख्या दिखा सकता है। बात वही है: हर सीढ़ी लगभग हज़ार गुना बड़ी है।",
+    "hinglish": "Kuch computers 1,000 ki jagah 1,024 mein ginte hain, isliye 64 GB ka phone thoda chhota number dikha sakta hai. Baat wahi hai: har step lagbhag hazaar guna bada hai."
+   }
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "A file's size depends on how many numbers it needs: a letter needs one byte, but a photo needs some bytes for every one of millions of pixels.",
+    "hi": "फ़ाइल का आकार इस पर निर्भर है कि उसे कितनी संख्याएँ चाहिए: एक अक्षर को एक बाइट, पर फ़ोटो को लाखों पिक्सेल में से हर एक के लिए कुछ बाइट।",
+    "hinglish": "File ka size is par depend karta hai ki use kitne numbers chahiye: ek letter ko ek byte, par photo ko laakhon pixels mein se har ek ke liye kuch bytes."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "These sizes are worked out with simple assumptions; real files vary with the phone and its settings.",
+    "hi": "ये आकार आसान मान्यताओं से निकाले गए हैं; असली फ़ाइलें फ़ोन और उसकी सेटिंग के हिसाब से बदलती हैं।",
+    "hinglish": "Ye sizes aasaan assumptions se nikaale gaye hain; asli files phone aur uski settings ke hisaab se badalti hain."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "text",
+      "label": {
+       "en": "A page of text (.txt)",
+       "hi": "टेक्स्ट का पन्ना (.txt)",
+       "hinglish": "Text ka page (.txt)"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "about 2,000 letters",
+       "hi": "लगभग 2,000 अक्षर",
+       "hinglish": "lagbhag 2,000 letters"
+      }
+     },
+     {
+      "id": "voice",
+      "label": {
+       "en": "1-minute voice note",
+       "hi": "1 मिनट का वॉइस नोट",
+       "hinglish": "1 minute ka voice note"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "sound samples, squeezed",
+       "hi": "आवाज़ के सैंपल, दबाकर",
+       "hinglish": "sound samples, squeeze karke"
+      }
+     },
+     {
+      "id": "photo",
+      "label": {
+       "en": "A phone photo (.jpg)",
+       "hi": "फ़ोन की फ़ोटो (.jpg)",
+       "hinglish": "Phone ki photo (.jpg)"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "12 million pixels × 3 colour bytes",
+       "hi": "1.2 करोड़ पिक्सेल × 3 रंग बाइट",
+       "hinglish": "1.2 crore pixels × 3 colour bytes"
+      }
+     },
+     {
+      "id": "video",
+      "label": {
+       "en": "1-minute video (.mp4)",
+       "hi": "1 मिनट का वीडियो (.mp4)",
+       "hinglish": "1 minute ka video (.mp4)"
+      },
+      "icon": "🎬",
+      "note": {
+       "en": "about 30 pictures a second, plus sound",
+       "hi": "हर सेकंड लगभग 30 तस्वीरें, साथ में आवाज़",
+       "hinglish": "har second lagbhag 30 pictures, saath mein sound"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "text",
+      "voice"
+     ],
+     [
+      "photo",
+      "video"
+     ]
+    ],
+    "links": [
+     {
+      "from": "text",
+      "to": "voice"
+     },
+     {
+      "from": "voice",
+      "to": "photo"
+     },
+     {
+      "from": "photo",
+      "to": "video",
+      "label": {
+       "en": "bigger and bigger",
+       "hi": "बड़ा और बड़ा",
+       "hinglish": "bada aur bada"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Plain English text takes 1 byte a letter. A page of about 2,000 letters is 2,000 bytes, which is about 2 KB.",
+      "hi": "सादा अंग्रेज़ी टेक्स्ट हर अक्षर पर 1 बाइट लेता है। लगभग 2,000 अक्षरों का पन्ना 2,000 बाइट, यानी लगभग 2 KB।",
+      "hinglish": "Plain English text har letter par 1 byte leta hai. Lagbhag 2,000 letters ka page 2,000 bytes, yaani lagbhag 2 KB."
+     },
+     "focus": "text",
+     "values": {
+      "text": "≈ 2 KB"
+     }
+    },
+    {
+     "narration": {
+      "en": "Suppose a voice note is saved at 16 kilobits every second. One minute is 16 × 60 = 960 kilobits; divide by 8 and you get 120 KB.",
+      "hi": "मान लो वॉइस नोट हर सेकंड 16 किलोबिट से सेव होता है। एक मिनट = 16 × 60 = 960 किलोबिट; 8 से भाग दो तो 120 KB।",
+      "hinglish": "Maan lo voice note har second 16 kilobits se save hota hai. Ek minute = 16 × 60 = 960 kilobits; 8 se divide karo to 120 KB."
+     },
+     "focus": "voice",
+     "values": {
+      "voice": "≈ 120 KB"
+     }
+    },
+    {
+     "narration": {
+      "en": "A 12-megapixel photo with 3 bytes per pixel would be 36 MB. Saved as .jpg, it is squeezed to just a few MB; we will assume 3 MB.",
+      "hi": "3 बाइट प्रति पिक्सेल वाली 12 मेगापिक्सेल फ़ोटो 36 MB होती। .jpg में सेव करने पर वह कुछ ही MB रह जाती है; हम 3 MB मानेंगे।",
+      "hinglish": "3 bytes per pixel wali 12 megapixel photo 36 MB hoti. .jpg mein save karne par woh kuch hi MB reh jaati hai; hum 3 MB maanenge."
+     },
+     "focus": "photo",
+     "values": {
+      "photo": "36 MB → ≈ 3 MB"
+     }
+    },
+    {
+     "narration": {
+      "en": "A video has about 30 pictures a second, so even after strong squeezing a minute of HD video can be around 100 MB or more.",
+      "hi": "वीडियो में हर सेकंड लगभग 30 तस्वीरें होती हैं, इसलिए बहुत दबाने के बाद भी HD वीडियो का एक मिनट लगभग 100 MB या ज़्यादा हो सकता है।",
+      "hinglish": "Video mein har second lagbhag 30 pictures hoti hain, isliye bahut squeeze karne ke baad bhi HD video ka ek minute lagbhag 100 MB ya zyaada ho sakta hai."
+     },
+     "focus": "video",
+     "values": {
+      "video": "≈ 100 MB"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "A file's format, the letters after the dot, tells the computer how its bytes are arranged and which app can open it. Many formats also compress the file: they store it in fewer bytes.",
+    "hi": "फ़ाइल का फ़ॉर्मैट, बिंदु के बाद के अक्षर, कंप्यूटर को बताता है कि उसकी बाइट कैसे जमी हैं और कौन-सा ऐप उसे खोलेगा। कई फ़ॉर्मैट फ़ाइल को कंप्रेस भी करते हैं: कम बाइट में रखते हैं।",
+    "hinglish": "File ka format, dot ke baad ke letters, computer ko batata hai ki uske bytes kaise arranged hain aur kaunsa app use kholega. Kai formats file ko compress bhi karte hain: kam bytes mein rakhte hain."
+   },
+   "visual": "compare:🗜️ Lossy (.jpg photos, .mp3 music, .mp4 video): throws away detail you can hardly see or hear, so much smaller|🔒 Lossless (.png screenshots, .zip folders): squeezes without losing a single bit, so the original comes back exactly",
+   "narration": {
+    "en": "Two more you will meet: .txt is plain text with no styling, and .pdf keeps a document looking the same on every phone and computer.",
+    "hi": "दो और जो तुम्हें मिलेंगे: .txt बिना सजावट का सादा टेक्स्ट है, और .pdf दस्तावेज़ को हर फ़ोन और कंप्यूटर पर एक जैसा दिखाता है।",
+    "hinglish": "Do aur jo tumhe milenge: .txt bina styling ka plain text hai, aur .pdf document ko har phone aur computer par ek jaisa dikhata hai."
+   }
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Worked example: how many photos fit on a 64 GB phone? Assume 50 GB is free after the system and apps, and each photo is 3 MB.",
+    "hi": "हल किया उदाहरण: 64 GB के फ़ोन में कितनी फ़ोटो आएँगी? मान लो सिस्टम और ऐप के बाद 50 GB ख़ाली है, और हर फ़ोटो 3 MB की है।",
+    "hinglish": "Solved example: 64 GB ke phone mein kitni photos aayengi? Maan lo system aur apps ke baad 50 GB khaali hai, aur har photo 3 MB ki hai."
+   },
+   "visual": "flow:📱 64 GB phone|⚙️ Assume 50 GB free|🔁 50 GB = 50 × 1,000 = 50,000 MB|➗ 50,000 MB ÷ 3 MB|🖼️ About 16,600 photos",
+   "narration": {
+    "en": "The same space holds only about 500 one-minute videos of 100 MB each, because 50,000 ÷ 100 = 500. Always say your assumptions when you estimate.",
+    "hi": "उतनी ही जगह में 100 MB वाले एक-एक मिनट के बस लगभग 500 वीडियो आएँगे, क्योंकि 50,000 ÷ 100 = 500। अंदाज़ा लगाते समय हमेशा अपनी मान्यताएँ बताओ।",
+    "hinglish": "Utni hi jagah mein 100 MB wale ek-ek minute ke bas lagbhag 500 videos aayenge, kyunki 50,000 ÷ 100 = 500. Andaaza lagate waqt hamesha apne assumptions batao."
+   }
+  }
+ ],
+ "play": {
+  "lab": "bit-lab",
+  "config": {
+   "tab": "colour"
+  },
+  "goal": {
+   "en": "Mix a colour from three bytes (red, green, blue). Then work out why a 12-megapixel photo is 36 MB before it is compressed.",
+   "hi": "तीन बाइट (लाल, हरा, नीला) से एक रंग बनाओ। फिर हिसाब लगाओ कि 12 मेगापिक्सेल फ़ोटो कंप्रेस होने से पहले 36 MB क्यों है।",
+   "hinglish": "Teen bytes (red, green, blue) se ek colour banao. Phir hisaab lagao ki 12 megapixel photo compress hone se pehle 36 MB kyun hai."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "Why sizes are so different",
+    "hi": "आकार इतने अलग क्यों हैं",
+    "hinglish": "Size itne alag kyun hain"
+   },
+   "body": {
+    "en": "A computer stores everything as numbers, and each number takes bytes. Text needs one byte for each English letter (Hindi letters in the common UTF-8 format take three bytes each). A sound file stores thousands of samples of the sound wave every second. A photo stores a colour, usually 3 bytes for red, green and blue, for each of millions of pixels. A video is a fast series of photos plus sound, so its size grows with every second you record.",
+    "hi": "कंप्यूटर सब कुछ संख्याओं में रखता है, और हर संख्या बाइट लेती है। टेक्स्ट को हर अंग्रेज़ी अक्षर के लिए एक बाइट चाहिए (आम UTF-8 फ़ॉर्मैट में हिंदी अक्षर तीन-तीन बाइट लेते हैं)। आवाज़ की फ़ाइल हर सेकंड ध्वनि तरंग के हज़ारों सैंपल रखती है। फ़ोटो लाखों पिक्सेल में से हर एक का रंग रखती है, आमतौर पर लाल, हरे और नीले के लिए 3 बाइट। वीडियो फ़ोटो की तेज़ कतार और आवाज़ है, इसलिए हर रिकॉर्ड किए सेकंड के साथ उसका आकार बढ़ता है।",
+    "hinglish": "Computer sab kuch numbers mein rakhta hai, aur har number bytes leta hai. Text ko har English letter ke liye ek byte chahiye (common UTF-8 format mein Hindi letters teen-teen bytes lete hain). Sound file har second sound wave ke hazaaron samples rakhti hai. Photo laakhon pixels mein se har ek ka colour rakhti hai, aam taur par red, green aur blue ke liye 3 bytes. Video photos ki tez line aur sound hai, isliye har record kiye second ke saath uska size badhta hai."
+   },
+   "analogy": {
+    "en": "Think of packing a school bag: one notebook (text), a lunch box (a voice note), a full set of textbooks (a photo), and a whole cupboard of books for a year (a video).",
+    "hi": "स्कूल बैग पैक करना सोचो: एक कॉपी (टेक्स्ट), एक लंच बॉक्स (वॉइस नोट), किताबों का पूरा सेट (फ़ोटो), और साल भर की किताबों की पूरी अलमारी (वीडियो)।",
+    "hinglish": "School bag pack karna socho: ek notebook (text), ek lunch box (voice note), textbooks ka poora set (photo), aur saal bhar ki books ki poori almari (video)."
+   },
+   "limit": {
+    "en": "A bag gets heavier with what you put in; a file's size depends only on how many bytes it stores, and the same photo can be big or small depending on how it is saved.",
+    "hi": "बैग अंदर रखी चीज़ों से भारी होता है; फ़ाइल का आकार बस इस पर निर्भर है कि वह कितनी बाइट रखती है, और एक ही फ़ोटो सेव करने के तरीक़े से बड़ी या छोटी हो सकती है।",
+    "hinglish": "Bag andar rakhi cheezon se bhaari hota hai; file ka size bas is par depend karta hai ki woh kitne bytes rakhti hai, aur ek hi photo save karne ke tareeke se badi ya chhoti ho sakti hai."
+   },
+   "realExample": {
+    "en": "Phone camera settings often offer higher and lower video quality. Choosing the higher one makes every minute of video take more space.",
+    "hi": "फ़ोन के कैमरे की सेटिंग में अक्सर ऊँची और नीची वीडियो क्वालिटी होती है। ऊँची चुनने पर वीडियो का हर मिनट ज़्यादा जगह लेता है।",
+    "hinglish": "Phone camera ki settings mein aksar higher aur lower video quality hoti hai. Higher chunne par video ka har minute zyaada jagah leta hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Compression: saying the same thing in fewer bytes",
+    "hi": "कंप्रेशन: वही बात कम बाइट में कहना",
+    "hinglish": "Compression: wahi baat kam bytes mein kehna"
+   },
+   "body": {
+    "en": "Compression finds patterns and repeats. Lossless compression writes them more briefly, so every bit can be rebuilt exactly; that is why a .zip of your project unzips perfectly. Lossy compression also throws away detail that eyes and ears barely notice, such as tiny colour changes; that makes .jpg, .mp3 and .mp4 files much smaller, but the lost detail can never come back.",
+    "hi": "कंप्रेशन पैटर्न और दोहराव ढूँढता है। लॉसलेस कंप्रेशन उन्हें छोटे में लिखता है, ताकि हर बिट ठीक-ठीक वापस बन सके; इसीलिए प्रोजेक्ट की .zip बिल्कुल सही खुलती है। लॉसी कंप्रेशन वह बारीकी भी फेंक देता है जिसे आँख और कान मुश्किल से पकड़ते हैं, जैसे रंग के छोटे बदलाव; इससे .jpg, .mp3 और .mp4 बहुत छोटी होती हैं, पर खोई बारीकी कभी वापस नहीं आती।",
+    "hinglish": "Compression patterns aur repeats dhoondhta hai. Lossless compression unhe chhote mein likhta hai, taaki har bit theek-theek wapas ban sake; isiliye project ki .zip bilkul sahi khulti hai. Lossy compression woh detail bhi phenk deta hai jise aankh aur kaan mushkil se pakadte hain, jaise colour ke chhote changes; isse .jpg, .mp3 aur .mp4 bahut chhoti hoti hain, par khoyi detail kabhi wapas nahi aati."
+   },
+   "analogy": {
+    "en": "Instead of writing “blue blue blue blue blue” on a list, you write “5 × blue”. The meaning is the same, but it takes less space.",
+    "hi": "सूची में “नीला नीला नीला नीला नीला” लिखने की जगह तुम “5 × नीला” लिखते हो। मतलब वही, पर जगह कम।",
+    "hinglish": "List mein “blue blue blue blue blue” likhne ki jagah tum “5 × blue” likhte ho. Matlab wahi, par jagah kam."
+   },
+   "limit": {
+    "en": "That shortcut is lossless. Lossy compression is more like summarising a chapter: shorter, but some details are gone for good.",
+    "hi": "यह छोटा तरीक़ा लॉसलेस है। लॉसी कंप्रेशन किसी अध्याय का सार लिखने जैसा है: छोटा, पर कुछ बारीकियाँ हमेशा के लिए गईं।",
+    "hinglish": "Yeh shortcut lossless hai. Lossy compression kisi chapter ka summary likhne jaisa hai: chhota, par kuch details hamesha ke liye gayi."
+   },
+   "realExample": {
+    "en": "Chat apps often shrink a photo before sending it to save data. Sending it as a document keeps the original file, which is why it arrives sharper but bigger.",
+    "hi": "चैट ऐप डेटा बचाने के लिए अक्सर फ़ोटो भेजने से पहले उसे छोटा करते हैं। उसे डॉक्यूमेंट की तरह भेजने पर असली फ़ाइल जाती है, इसलिए वह साफ़ पर बड़ी पहुँचती है।",
+    "hinglish": "Chat apps data bachane ke liye aksar photo bhejne se pehle use chhota karte hain. Use document ki tarah bhejne par asli file jaati hai, isliye woh saaf par badi pahunchti hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Open the storage settings on a family phone with permission and find which kind of file (photos, videos, audio, apps) takes the most GB.",
+   "hi": "इजाज़त लेकर घर के फ़ोन की स्टोरेज सेटिंग खोलो और पता करो कि किस तरह की फ़ाइलें (फ़ोटो, वीडियो, ऑडियो, ऐप) सबसे ज़्यादा GB लेती हैं।",
+   "hinglish": "Permission lekar ghar ke phone ki storage settings kholo aur pata karo ki kis tarah ki files (photos, videos, audio, apps) sabse zyaada GB leti hain."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the units in order from smallest to largest.",
+     "hi": "इकाइयों को सबसे छोटी से सबसे बड़ी के क्रम में लगाओ।",
+     "hinglish": "Units ko sabse chhoti se sabse badi ke order mein lagao."
+    },
+    "options": [
+     "MB",
+     "byte",
+     "GB",
+     "KB"
+    ],
+    "answer": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "explain": {
+     "en": "byte → KB → MB → GB. Each step is about 1,000 times bigger.",
+     "hi": "बाइट → KB → MB → GB। हर सीढ़ी लगभग 1,000 गुना बड़ी।",
+     "hinglish": "byte → KB → MB → GB. Har step lagbhag 1,000 guna bada."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each format with what it usually holds.",
+     "hi": "हर फ़ॉर्मैट को उससे मिलाओ जो वह आमतौर पर रखता है।",
+     "hinglish": "Har format ko usse milao jo woh aam taur par rakhta hai."
+    },
+    "options": {
+     "left": [
+      ".mp3",
+      ".jpg",
+      ".mp4",
+      ".pdf"
+     ],
+     "right": [
+      {
+       "en": "A video",
+       "hi": "वीडियो",
+       "hinglish": "Video"
+      },
+      {
+       "en": "A document that looks the same everywhere",
+       "hi": "दस्तावेज़ जो हर जगह एक जैसा दिखे",
+       "hinglish": "Document jo har jagah ek jaisa dikhe"
+      },
+      {
+       "en": "Music or sound",
+       "hi": "संगीत या आवाज़",
+       "hinglish": "Music ya sound"
+      },
+      {
+       "en": "A photo",
+       "hi": "फ़ोटो",
+       "hinglish": "Photo"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": ".mp3 is sound, .jpg is a photo, .mp4 is video, .pdf is a fixed-layout document.",
+     "hi": ".mp3 आवाज़, .jpg फ़ोटो, .mp4 वीडियो, .pdf तय लेआउट वाला दस्तावेज़।",
+     "hinglish": ".mp3 sound, .jpg photo, .mp4 video, .pdf fixed layout wala document."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "A 32 GB pen drive is empty. Each class video is 100 MB. About how many videos fit? (use 1 GB = 1,000 MB)",
+     "hi": "32 GB की पेन ड्राइव ख़ाली है। हर क्लास वीडियो 100 MB का है। लगभग कितने वीडियो आएँगे? (1 GB = 1,000 MB लो)",
+     "hinglish": "32 GB ki pen drive khaali hai. Har class video 100 MB ka hai. Lagbhag kitne videos aayenge? (1 GB = 1,000 MB lo)"
+    },
+    "options": [
+     "32",
+     "320",
+     "3,200",
+     "32,000"
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "32 GB = 32,000 MB. 32,000 ÷ 100 = 320 videos.",
+     "hi": "32 GB = 32,000 MB। 32,000 ÷ 100 = 320 वीडियो।",
+     "hinglish": "32 GB = 32,000 MB. 32,000 ÷ 100 = 320 videos."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which of these make a photo file smaller? (choose all)",
+     "hi": "इनमें से कौन फ़ोटो फ़ाइल को छोटा करते हैं? (सभी चुनो)",
+     "hinglish": "Inme se kaun photo file ko chhota karte hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Saving it with fewer pixels",
+      "hi": "कम पिक्सेल में सेव करना",
+      "hinglish": "Kam pixels mein save karna"
+     },
+     {
+      "en": "Saving it as a compressed .jpg",
+      "hi": "कंप्रेस्ड .jpg में सेव करना",
+      "hinglish": "Compressed .jpg mein save karna"
+     },
+     {
+      "en": "Renaming the file",
+      "hi": "फ़ाइल का नाम बदलना",
+      "hinglish": "File ka naam badalna"
+     },
+     {
+      "en": "Copying it to another folder",
+      "hi": "दूसरे फ़ोल्डर में कॉपी करना",
+      "hinglish": "Doosre folder mein copy karna"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": {
+     "en": "Fewer pixels means fewer numbers, and .jpg compression stores them in fewer bytes. Renaming or copying does not change the bytes inside.",
+     "hi": "कम पिक्सेल यानी कम संख्याएँ, और .jpg कंप्रेशन उन्हें कम बाइट में रखता है। नाम बदलने या कॉपी करने से अंदर की बाइट नहीं बदलतीं।",
+     "hinglish": "Kam pixels yaani kam numbers, aur .jpg compression unhe kam bytes mein rakhta hai. Naam badalne ya copy karne se andar ke bytes nahi badalte."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "How many bits are in one byte?",
+     "hi": "एक बाइट में कितने बिट होते हैं?",
+     "hinglish": "Ek byte mein kitne bits hote hain?"
+    },
+    "answer": [
+     "8",
+     "eight",
+     "आठ",
+     "aath"
+    ],
+    "explain": {
+     "en": "One byte = 8 bits.",
+     "hi": "एक बाइट = 8 बिट।",
+     "hinglish": "Ek byte = 8 bits."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "You need a screenshot of a timetable to stay perfectly sharp, with every letter exact. Which format fits best?",
+     "hi": "तुम्हें समय-सारणी का स्क्रीनशॉट बिल्कुल साफ़ चाहिए, हर अक्षर सटीक। कौन-सा फ़ॉर्मैट सबसे ठीक है?",
+     "hinglish": "Tumhe timetable ka screenshot bilkul saaf chahiye, har letter exact. Kaunsa format sabse theek hai?"
+    },
+    "options": [
+     ".png",
+     ".mp3",
+     ".mp4"
+    ],
+    "answer": 0,
+    "explain": {
+     "en": ".png is lossless, so sharp edges and text stay exact. .mp3 is for sound and .mp4 is for video.",
+     "hi": ".png लॉसलेस है, इसलिए तीखे किनारे और अक्षर सटीक रहते हैं। .mp3 आवाज़ के लिए है और .mp4 वीडियो के लिए।",
+     "hinglish": ".png lossless hai, isliye sharp edges aur text exact rehte hain. .mp3 sound ke liye hai aur .mp4 video ke liye."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q7",
+    "type": "lab-check",
+    "prompt": {
+     "en": "In the bit lab's Colour tab, make pure yellow from three bytes.",
+     "hi": "बिट लैब के रंग टैब में तीन बाइट से शुद्ध पीला बनाओ।",
+     "hinglish": "Bit lab ke Colour tab mein teen bytes se pure yellow banao."
+    },
+    "answer": {
+     "lab": "bit-lab",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "Every pixel of a photo is three bytes like these, which is why photos need megabytes.",
+     "hi": "फ़ोटो का हर पिक्सेल ऐसी ही तीन बाइट है, इसलिए फ़ोटो को मेगाबाइट चाहिए।",
+     "hinglish": "Photo ka har pixel aise hi teen bytes hai, isliye photos ko megabytes chahiye."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence and Computational Thinking curriculum (Classes 6–8)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NCERT — Textbooks and e-resources",
+   "url": "https://ncert.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NIST — Prefixes for binary multiples (kilo vs kibi)",
+   "url": "https://physics.nist.gov/cuu/Units/binary.html",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, the family phone shows “Storage almost full”. You have to free some space before the school trip photos.",
+   "hi": "{{name}}, घर का फ़ोन दिखाता है “स्टोरेज लगभग भर गया”। स्कूल ट्रिप की फ़ोटो से पहले तुम्हें कुछ जगह ख़ाली करनी है।",
+   "hinglish": "{{name}}, ghar ka phone dikhata hai “Storage almost full”. School trip ki photos se pehle tumhe kuch jagah khaali karni hai."
+  },
+  "question": {
+   "en": "Should you delete old WhatsApp voice notes, photos or videos? Which one frees the most space, and why?",
+   "hi": "पुराने WhatsApp वॉइस नोट मिटाओ, फ़ोटो या वीडियो? किससे सबसे ज़्यादा जगह ख़ाली होगी, और क्यों?",
+   "hinglish": "Purane WhatsApp voice notes delete karo, photos ya videos? Kisse sabse zyaada jagah khaali hogi, aur kyun?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Which of these usually takes the most space?",
+   "hi": "इनमें से आमतौर पर सबसे ज़्यादा जगह कौन लेता है?",
+   "hinglish": "Inme se aam taur par sabse zyaada jagah kaun leta hai?"
+  },
+  "options": [
+   {
+    "en": "A page of typed text",
+    "hi": "टाइप किए टेक्स्ट का एक पन्ना",
+    "hinglish": "Type kiye text ka ek page"
+   },
+   {
+    "en": "A one-minute voice note",
+    "hi": "एक मिनट का वॉइस नोट",
+    "hinglish": "Ek minute ka voice note"
+   },
+   {
+    "en": "One photo",
+    "hi": "एक फ़ोटो",
+    "hinglish": "Ek photo"
+   },
+   {
+    "en": "A one-minute video",
+    "hi": "एक मिनट का वीडियो",
+    "hinglish": "Ek minute ka video"
+   }
+  ],
+  "answer": 3,
+  "explain": {
+   "en": "A video is many pictures every second plus sound, so it needs far more bytes than one photo. A photo needs more than a minute of speech, and text needs the fewest.",
+   "hi": "वीडियो में हर सेकंड कई तस्वीरें और आवाज़ होती है, इसलिए उसे एक फ़ोटो से बहुत ज़्यादा बाइट चाहिए। फ़ोटो को एक मिनट की बोली से ज़्यादा, और टेक्स्ट को सबसे कम।",
+   "hinglish": "Video mein har second kai pictures aur sound hota hai, isliye use ek photo se bahut zyaada bytes chahiye. Photo ko ek minute ki speech se zyaada, aur text ko sabse kam."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to someone at home why deleting videos frees more space than deleting voice notes, and how you would estimate how many photos fit.",
+   "hi": "घर में किसी को समझाओ कि वॉइस नोट से ज़्यादा जगह वीडियो मिटाने से क्यों बनती है, और कितनी फ़ोटो आएँगी इसका अंदाज़ा कैसे लगाओगे।",
+   "hinglish": "Ghar mein kisi ko samjhao ki voice notes se zyaada jagah videos delete karne se kyun banti hai, aur kitni photos aayengi iska andaaza kaise lagaoge."
+  },
+  "checklist": [
+   {
+    "en": "1 byte = 8 bits; KB, MB and GB are each about 1,000 times the one before.",
+    "hi": "1 बाइट = 8 बिट; KB, MB और GB हर एक पिछले का लगभग 1,000 गुना।",
+    "hinglish": "1 byte = 8 bits; KB, MB aur GB har ek pichhle ka lagbhag 1,000 guna."
+   },
+   {
+    "en": "A video is many pictures a second plus sound, so it needs the most bytes.",
+    "hi": "वीडियो हर सेकंड कई तस्वीरें और आवाज़ है, इसलिए उसे सबसे ज़्यादा बाइट चाहिए।",
+    "hinglish": "Video har second kai pictures aur sound hai, isliye use sabse zyaada bytes chahiye."
+   },
+   {
+    "en": "Compression stores a file in fewer bytes; lossy formats lose some detail.",
+    "hi": "कंप्रेशन फ़ाइल को कम बाइट में रखता है; लॉसी फ़ॉर्मैट कुछ बारीकी खो देते हैं।",
+    "hinglish": "Compression file ko kam bytes mein rakhta hai; lossy formats kuch detail kho dete hain."
+   },
+   {
+    "en": "To estimate, change free space into MB and divide by the size of one file, saying your assumptions.",
+    "hi": "अंदाज़े के लिए ख़ाली जगह को MB में बदलो और एक फ़ाइल के आकार से भाग दो, अपनी मान्यताएँ बताते हुए।",
+    "hinglish": "Andaaze ke liye khaali jagah ko MB mein badlo aur ek file ke size se divide karo, apne assumptions batate hue."
+   }
+  ]
+ }
+}

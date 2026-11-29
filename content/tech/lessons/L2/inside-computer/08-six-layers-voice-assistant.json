@@ -1,0 +1,863 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.inside-computer.08",
+ "level": 2,
+ "classes": [
+  7,
+  8
+ ],
+ "unit": "inside-computer",
+ "title": {
+  "en": "The six layers: what happens when you ask a voice assistant",
+  "hi": "छह परतें: वॉइस असिस्टेंट से कुछ पूछने पर क्या होता है",
+  "hinglish": "Six layers: voice assistant se kuch poochho to kya hota hai"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L2.inside-computer.07"
+ ],
+ "topics": [
+  "hw.layers",
+  "hw.what-is-computer",
+  "ai.where-it-runs"
+ ],
+ "outcomes": [
+  {
+   "en": "Name the six layers from switches to AI, in order",
+   "hi": "स्विच से AI तक छह परतों के नाम क्रम से बता सकते हो",
+   "hinglish": "Switches se AI tak chhe layers ke naam order mein bata sakte ho"
+  },
+  {
+   "en": "Trace one voice question from the microphone to a data-centre server and back",
+   "hi": "एक आवाज़ वाले सवाल का सफ़र माइक से डेटा सेंटर के सर्वर तक और वापस बता सकते हो",
+   "hinglish": "Ek voice question ka safar mic se data centre ke server tak aur wapas trace kar sakte ho"
+  },
+  {
+   "en": "Say which work happens on the device and which in the data centre",
+   "hi": "बता सकते हो कौन-सा काम डिवाइस पर होता है और कौन-सा डेटा सेंटर में",
+   "hinglish": "Bata sakte ho kaunsa kaam device par hota hai aur kaunsa data centre mein"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Layer",
+   "en": "One level of a system that does one kind of job and uses the level below it",
+   "hi": "किसी सिस्टम का एक स्तर जो एक तरह का काम करता है और नीचे वाले स्तर का इस्तेमाल करता है",
+   "hinglish": "System ka ek level jo ek tarah ka kaam karta hai aur neeche wala level use karta hai",
+   "does": {
+    "en": "splits a big system into simple parts",
+    "hi": "बड़े सिस्टम को आसान हिस्सों में बाँटती है",
+    "hinglish": "bade system ko aasaan parts mein baant-ti hai"
+   },
+   "where": {
+    "en": "phones, computers, the internet",
+    "hi": "फ़ोन, कंप्यूटर, इंटरनेट",
+    "hinglish": "phones, computers, internet"
+   }
+  },
+  {
+   "term": "Server",
+   "en": "An always-on computer that answers requests from many devices",
+   "hi": "हमेशा चालू कंप्यूटर जो कई डिवाइसों के अनुरोधों का जवाब देता है",
+   "hinglish": "Hamesha on computer jo kai devices ki requests ka jawab deta hai",
+   "does": {
+    "en": "stores data and runs programs for many users at once",
+    "hi": "एक साथ कई लोगों के लिए डेटा रखता है और प्रोग्राम चलाता है",
+    "hinglish": "ek saath kai logon ke liye data rakhta hai aur programs chalata hai"
+   },
+   "where": {
+    "en": "in data centres",
+    "hi": "डेटा सेंटरों में",
+    "hinglish": "data centres mein"
+   }
+  },
+  {
+   "term": "Data centre",
+   "en": "A building full of servers with power, cooling and fast network links",
+   "hi": "सर्वरों से भरी इमारत जिसमें बिजली, ठंडक और तेज़ नेटवर्क होता है",
+   "hinglish": "Servers se bhari building jisme power, cooling aur fast network hota hai",
+   "does": {
+    "en": "keeps servers running day and night",
+    "hi": "सर्वरों को दिन-रात चालू रखता है",
+    "hinglish": "servers ko din-raat chaalu rakhta hai"
+   },
+   "where": {
+    "en": "in cities such as Mumbai, Chennai and Hyderabad",
+    "hi": "मुंबई, चेन्नई और हैदराबाद जैसे शहरों में",
+    "hinglish": "Mumbai, Chennai aur Hyderabad jaise shehron mein"
+   }
+  },
+  {
+   "term": "GPU",
+   "en": "A chip with thousands of small cores that do many sums at the same time",
+   "hi": "हज़ारों छोटे कोर वाली चिप जो एक साथ कई गणनाएँ करती है",
+   "hinglish": "Hazaaron chhote cores wali chip jo ek saath kai calculations karti hai",
+   "does": {
+    "en": "runs graphics and large AI models",
+    "hi": "ग्राफ़िक्स और बड़े AI मॉडल चलाती है",
+    "hinglish": "graphics aur bade AI models chalati hai"
+   },
+   "where": {
+    "en": "phones, gaming PCs, data-centre servers",
+    "hi": "फ़ोन, गेमिंग PC, डेटा सेंटर के सर्वर",
+    "hinglish": "phones, gaming PCs, data centre servers"
+   }
+  },
+  {
+   "term": "Wake word",
+   "en": "The word a voice assistant listens for before it starts sending what you say",
+   "hi": "वह शब्द जिसे सुनकर ही वॉइस असिस्टेंट तुम्हारी बात भेजना शुरू करता है",
+   "hinglish": "Woh word jise sunkar hi voice assistant tumhari baat bhejna shuru karta hai",
+   "does": {
+    "en": "starts the recording; detected on the device",
+    "hi": "रिकॉर्डिंग शुरू करता है; डिवाइस पर ही पहचाना जाता है",
+    "hinglish": "recording start karta hai; device par hi pehchaana jaata hai"
+   },
+   "where": {
+    "en": "smart speakers, phone assistants, smart TVs",
+    "hi": "स्मार्ट स्पीकर, फ़ोन असिस्टेंट, स्मार्ट TV",
+    "hinglish": "smart speakers, phone assistants, smart TVs"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Start with the thing you talk to: a smart speaker is a small computer with microphones, a speaker and a network chip.",
+    "hi": "जिससे तुम बात करते हो वहीं से शुरू करो: स्मार्ट स्पीकर एक छोटा कंप्यूटर है जिसमें माइक्रोफ़ोन, स्पीकर और नेटवर्क चिप है।",
+    "hinglish": "Jisse tum baat karte ho wahin se shuru karo: smart speaker ek chhota computer hai jisme microphones, speaker aur network chip hai."
+   },
+   "visual": "object:smart-speaker",
+   "narration": {
+    "en": "It looks like a speaker, but inside it has a processor, memory and Wi-Fi, just like a phone.",
+    "hi": "यह स्पीकर जैसा दिखता है, पर अंदर फ़ोन की तरह प्रोसेसर, मेमोरी और Wi-Fi है।",
+    "hinglish": "Yeh speaker jaisa dikhta hai, par andar phone ki tarah processor, memory aur Wi-Fi hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Several microphones around the top catch your voice. Sound waves become an electrical signal, and the signal becomes numbers.",
+      "hi": "ऊपर लगे कई माइक्रोफ़ोन तुम्हारी आवाज़ पकड़ते हैं। ध्वनि तरंगें बिजली के संकेत में, और संकेत संख्याओं में बदलता है।",
+      "hinglish": "Upar lage kai microphones tumhari awaaz pakadte hain. Sound waves electrical signal mein, aur signal numbers mein badalta hai."
+     },
+     "focus": "mic-array"
+    },
+    {
+     "narration": {
+      "en": "The light ring glows to show it heard its wake word and is now sending your question.",
+      "hi": "लाइट रिंग जलकर बताती है कि उसने अपना वेक वर्ड सुन लिया और अब तुम्हारा सवाल भेज रहा है।",
+      "hinglish": "Light ring jalkar batati hai ki usne apna wake word sun liya aur ab tumhara question bhej raha hai."
+     },
+     "focus": "light-ring"
+    },
+    {
+     "narration": {
+      "en": "The buttons let you mute the microphones, so nothing is heard or sent.",
+      "hi": "बटन से तुम माइक्रोफ़ोन बंद कर सकते हो, ताकि कुछ सुना या भेजा न जाए।",
+      "hinglish": "Buttons se tum microphones mute kar sakte ho, taaki kuch suna ya bheja na jaaye."
+     },
+     "focus": "buttons"
+    },
+    {
+     "narration": {
+      "en": "At the end, the answer comes out of the speaker grille as sound.",
+      "hi": "आख़िर में जवाब स्पीकर ग्रिल से आवाज़ बनकर निकलता है।",
+      "hinglish": "Aakhir mein jawab speaker grille se awaaz bankar nikalta hai."
+     },
+     "focus": "speaker-grille"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Every computer is built in six layers: switches, hardware, operating system, app, network and AI. Each layer uses the one below it.",
+    "hi": "हर कंप्यूटर छह परतों में बना है: स्विच, हार्डवेयर, ऑपरेटिंग सिस्टम, ऐप, नेटवर्क और AI। हर परत अपने नीचे वाली परत का इस्तेमाल करती है।",
+    "hinglish": "Har computer chhe layers mein bana hai: switches, hardware, operating system, app, network aur AI. Har layer apne neeche wali layer use karti hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Let us light up each layer as your question passes through it.",
+    "hi": "चलो हर परत को रोशन करें जब तुम्हारा सवाल उससे गुज़रे।",
+    "hinglish": "Chalo har layer ko light up karein jab tumhara question usse guzre."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "switches",
+      "label": {
+       "en": "1 · Switches and binary",
+       "hi": "1 · स्विच और बाइनरी",
+       "hinglish": "1 · Switches aur binary"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "billions of tiny transistor switches, on = 1, off = 0",
+       "hi": "अरबों छोटे ट्रांज़िस्टर स्विच, चालू = 1, बंद = 0",
+       "hinglish": "arabon chhote transistor switches, on = 1, off = 0"
+      }
+     },
+     {
+      "id": "hardware",
+      "label": {
+       "en": "2 · Hardware: mic, CPU, RAM",
+       "hi": "2 · हार्डवेयर: माइक, CPU, RAM",
+       "hinglish": "2 · Hardware: mic, CPU, RAM"
+      },
+      "icon": "🔩",
+      "note": {
+       "en": "the parts you can touch",
+       "hi": "वे हिस्से जिन्हें छू सकते हो",
+       "hinglish": "woh parts jinhe chhoo sakte ho"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "3 · Operating system",
+       "hi": "3 · ऑपरेटिंग सिस्टम",
+       "hinglish": "3 · Operating system"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "the school principal: decides which app gets the CPU, memory and mic",
+       "hi": "स्कूल के प्रिंसिपल: तय करता है कि किस ऐप को CPU, मेमोरी और माइक मिले",
+       "hinglish": "school ke principal: decide karta hai kis app ko CPU, memory aur mic mile"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "4 · The assistant app",
+       "hi": "4 · असिस्टेंट ऐप",
+       "hinglish": "4 · Assistant app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "packs your recording and sends it",
+       "hi": "तुम्हारी रिकॉर्डिंग पैक करके भेजता है",
+       "hinglish": "tumhari recording pack karke bhejta hai"
+      }
+     },
+     {
+      "id": "network",
+      "label": {
+       "en": "5 · Network: Wi-Fi, 4G, towers",
+       "hi": "5 · नेटवर्क: Wi-Fi, 4G, टावर",
+       "hinglish": "5 · Network: Wi-Fi, 4G, towers"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "carries packets to a data centre",
+       "hi": "पैकेट डेटा सेंटर तक ले जाता है",
+       "hinglish": "packets data centre tak le jaata hai"
+      }
+     },
+     {
+      "id": "ai",
+      "label": {
+       "en": "6 · AI on a data-centre server",
+       "hi": "6 · डेटा सेंटर के सर्वर पर AI",
+       "hinglish": "6 · Data centre ke server par AI"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "a big maths program on GPUs turns your voice into an answer",
+       "hi": "GPU पर चलता बड़ा गणित वाला प्रोग्राम तुम्हारी आवाज़ को जवाब में बदलता है",
+       "hinglish": "GPU par chalta bada maths program tumhari awaaz ko jawab mein badalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "switches",
+      "hardware",
+      "os"
+     ],
+     [
+      "app",
+      "network",
+      "ai"
+     ]
+    ],
+    "links": [
+     {
+      "from": "switches",
+      "to": "hardware",
+      "label": {
+       "en": "build",
+       "hi": "बनाते हैं",
+       "hinglish": "banate hain"
+      }
+     },
+     {
+      "from": "hardware",
+      "to": "os",
+      "label": {
+       "en": "run",
+       "hi": "चलाता है",
+       "hinglish": "chalata hai"
+      }
+     },
+     {
+      "from": "os",
+      "to": "app",
+      "label": {
+       "en": "gives mic + CPU",
+       "hi": "माइक + CPU देता है",
+       "hinglish": "mic + CPU deta hai"
+      }
+     },
+     {
+      "from": "app",
+      "to": "network",
+      "label": {
+       "en": "sends",
+       "hi": "भेजता है",
+       "hinglish": "bhejta hai"
+      }
+     },
+     {
+      "from": "network",
+      "to": "ai",
+      "label": {
+       "en": "delivers",
+       "hi": "पहुँचाता है",
+       "hinglish": "pahunchata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Layer 1: deep inside every chip are billions of transistors, tiny switches that are on or off. Your voice is stored as patterns of 1s and 0s.",
+      "hi": "परत 1: हर चिप के अंदर अरबों ट्रांज़िस्टर हैं, छोटे स्विच जो चालू या बंद हैं। तुम्हारी आवाज़ 1 और 0 के पैटर्न में रखी जाती है।",
+      "hinglish": "Layer 1: har chip ke andar arabon transistors hain, chhote switches jo on ya off hain. Tumhari awaaz 1 aur 0 ke patterns mein rakhi jaati hai."
+     },
+     "focus": "switches",
+     "values": {
+      "switches": "0110 1001"
+     }
+    },
+    {
+     "narration": {
+      "en": "Layer 2: those switches make the hardware. The microphone turns sound into numbers, the CPU runs instructions on them and RAM holds them while it works.",
+      "hi": "परत 2: उन्हीं स्विचों से हार्डवेयर बनता है। माइक्रोफ़ोन आवाज़ को संख्याओं में बदलता है, CPU उन पर निर्देश चलाता है और काम चलते समय RAM उन्हें रखती है।",
+      "hinglish": "Layer 2: unhi switches se hardware banta hai. Microphone awaaz ko numbers mein badalta hai, CPU un par instructions chalata hai aur kaam ke time RAM unhe rakhti hai."
+     },
+     "focus": "hardware"
+    },
+    {
+     "narration": {
+      "en": "Layer 3: the operating system is like the school principal. It lets the assistant app use the microphone and gives it time on the CPU and space in RAM.",
+      "hi": "परत 3: ऑपरेटिंग सिस्टम स्कूल के प्रिंसिपल जैसा है। वह असिस्टेंट ऐप को माइक्रोफ़ोन इस्तेमाल करने देता है और उसे CPU का समय और RAM में जगह देता है।",
+      "hinglish": "Layer 3: operating system school ke principal jaisa hai. Woh assistant app ko microphone use karne deta hai aur use CPU ka time aur RAM mein jagah deta hai."
+     },
+     "focus": "os"
+    },
+    {
+     "narration": {
+      "en": "Layer 4: the assistant app packs your recording into data and asks the operating system to send it.",
+      "hi": "परत 4: असिस्टेंट ऐप तुम्हारी रिकॉर्डिंग को डेटा में पैक करता है और ऑपरेटिंग सिस्टम से उसे भेजने को कहता है।",
+      "hinglish": "Layer 4: assistant app tumhari recording ko data mein pack karta hai aur operating system se use bhejne ko kehta hai."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "Layer 5: the data is split into packets that travel over Wi-Fi or 4G, through towers and cables, to a data centre, perhaps in a city like Mumbai or Hyderabad.",
+      "hi": "परत 5: डेटा पैकेटों में बँटता है जो Wi-Fi या 4G से, टावरों और केबलों से होकर, डेटा सेंटर तक जाते हैं, शायद मुंबई या हैदराबाद जैसे किसी शहर में।",
+      "hinglish": "Layer 5: data packets mein bantta hai jo Wi-Fi ya 4G se, towers aur cables se hokar, data centre tak jaate hain, shayad Mumbai ya Hyderabad jaise kisi shehar mein."
+     },
+     "focus": "network"
+    },
+    {
+     "narration": {
+      "en": "Layer 6: on a server there, a large AI model running on GPUs turns your voice into words, works out the question and writes an answer.",
+      "hi": "परत 6: वहाँ एक सर्वर पर GPU पर चलता बड़ा AI मॉडल तुम्हारी आवाज़ को शब्दों में बदलता है, सवाल समझता है और जवाब लिखता है।",
+      "hinglish": "Layer 6: wahan ek server par GPU par chalta bada AI model tumhari awaaz ko words mein badalta hai, question samajhta hai aur jawab likhta hai."
+     },
+     "focus": "ai",
+     "values": {
+      "ai": "“Tomorrow: sunny”"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "A server is an always-on computer in a data centre. Rows of them sit in racks, with fast network links, cooling and backup power.",
+    "hi": "सर्वर डेटा सेंटर में हमेशा चालू रहने वाला कंप्यूटर है। रैक में उनकी कतारें लगी होती हैं, तेज़ नेटवर्क, ठंडक और बैकअप बिजली के साथ।",
+    "hinglish": "Server data centre mein hamesha on rehne wala computer hai. Racks mein unki rows lagi hoti hain, fast network, cooling aur backup power ke saath."
+   },
+   "visual": "object:server-rack",
+   "narration": {
+    "en": "A server has the same kinds of parts as your laptop, only many more of them and no screen or keyboard.",
+    "hi": "सर्वर में तुम्हारे लैपटॉप जैसे ही हिस्से होते हैं, बस बहुत ज़्यादा, और कोई स्क्रीन या कीबोर्ड नहीं।",
+    "hinglish": "Server mein tumhare laptop jaise hi parts hote hain, bas bahut zyaada, aur koi screen ya keyboard nahi."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each flat box is a server: processors, lots of RAM, storage and, for AI, GPUs that do many sums at once.",
+      "hi": "हर चपटा डिब्बा एक सर्वर है: प्रोसेसर, बहुत सारी RAM, स्टोरेज और AI के लिए GPU जो एक साथ कई गणनाएँ करते हैं।",
+      "hinglish": "Har flat box ek server hai: processors, bahut saari RAM, storage aur AI ke liye GPUs jo ek saath kai calculations karte hain."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "The network switch connects every server to the others and to the internet, so millions of questions can come in and answers go out.",
+      "hi": "नेटवर्क स्विच हर सर्वर को बाक़ी सर्वरों और इंटरनेट से जोड़ता है, ताकि लाखों सवाल आ सकें और जवाब जा सकें।",
+      "hinglish": "Network switch har server ko baaki servers aur internet se jodta hai, taaki laakhon questions aa sakein aur jawab ja sakein."
+     },
+     "focus": "network-switch"
+    },
+    {
+     "narration": {
+      "en": "The cables and patch panel carry the data between racks.",
+      "hi": "केबल और पैच पैनल रैकों के बीच डेटा ले जाते हैं।",
+      "hinglish": "Cables aur patch panel racks ke beech data le jaate hain."
+     },
+     "focus": "patch-panel"
+    },
+    {
+     "narration": {
+      "en": "Working chips get hot, so fans push air through the cooling vents all day and night.",
+      "hi": "काम करती चिपें गर्म होती हैं, इसलिए पंखे दिन-रात कूलिंग वेंट से हवा धकेलते हैं।",
+      "hinglish": "Kaam karti chips garam hoti hain, isliye fans din-raat cooling vents se hawa dhakelte hain."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "The UPS keeps the servers running for a while if the mains power cuts, so the service stays on.",
+      "hi": "मुख्य बिजली कटने पर UPS कुछ देर सर्वरों को चालू रखता है, ताकि सेवा चलती रहे।",
+      "hinglish": "Main power cut hone par UPS kuch der servers ko chaalu rakhta hai, taaki service chalti rahe."
+     },
+     "focus": "ups"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "The answer travels back down the same layers: server → network → app → operating system → speaker hardware → your ears.",
+    "hi": "जवाब उन्हीं परतों से वापस नीचे आता है: सर्वर → नेटवर्क → ऐप → ऑपरेटिंग सिस्टम → स्पीकर हार्डवेयर → तुम्हारे कान।",
+    "hinglish": "Jawab unhi layers se wapas neeche aata hai: server → network → app → operating system → speaker hardware → tumhare kaan."
+   },
+   "visual": "flow:🧮 Server writes the answer|📶 Packets travel back|📱 App gets the answer|🏫 OS gives it the speaker|🔊 Speaker plays sound",
+   "narration": {
+    "en": "The whole round trip, up six layers and back down, usually takes only a few seconds.",
+    "hi": "छह परतें ऊपर और वापस नीचे का पूरा सफ़र आमतौर पर बस कुछ सेकंड लेता है।",
+    "hinglish": "Chhe layers upar aur wapas neeche ka poora safar aam taur par bas kuch seconds leta hai."
+   }
+  }
+ ],
+ "play": {
+  "lab": "packet-tracer",
+  "config": {
+   "mode": "whatsapp"
+  },
+  "goal": {
+   "en": "Send a message and watch it split into packets and travel through the router and the network to a server, just as your voice question does in layer 5.",
+   "hi": "एक संदेश भेजो और देखो वह कैसे पैकेटों में बँटकर राउटर और नेटवर्क से सर्वर तक जाता है, ठीक वैसे जैसे परत 5 में तुम्हारा आवाज़ वाला सवाल जाता है।",
+   "hinglish": "Ek message bhejo aur dekho woh kaise packets mein bant kar router aur network se server tak jaata hai, bilkul waise jaise layer 5 mein tumhara voice question jaata hai."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "Why layers?",
+    "hi": "परतें क्यों?",
+    "hinglish": "Layers kyun?"
+   },
+   "body": {
+    "en": "Each layer does one kind of job and only needs to know how to ask the layer below. The app does not need to know how transistors work; it asks the operating system for the microphone. The operating system does not need to know the weather; it just moves data. This is why the same app can run on thousands of different phone models: the operating system hides the differences in the hardware.",
+    "hi": "हर परत एक तरह का काम करती है और उसे बस नीचे वाली परत से माँगना आना चाहिए। ऐप को ट्रांज़िस्टर का काम जानने की ज़रूरत नहीं; वह ऑपरेटिंग सिस्टम से माइक्रोफ़ोन माँगता है। ऑपरेटिंग सिस्टम को मौसम जानने की ज़रूरत नहीं; वह बस डेटा पहुँचाता है। इसीलिए एक ही ऐप हज़ारों अलग फ़ोन मॉडलों पर चल सकता है: ऑपरेटिंग सिस्टम हार्डवेयर के फ़र्क़ छिपा लेता है।",
+    "hinglish": "Har layer ek tarah ka kaam karti hai aur use bas neeche wali layer se maangna aana chahiye. App ko transistors ka kaam jaanne ki zaroorat nahi; woh operating system se microphone maangta hai. Operating system ko weather jaanne ki zaroorat nahi; woh bas data pahunchata hai. Isiliye ek hi app hazaaron alag phone models par chal sakta hai: operating system hardware ke differences chhupa leta hai."
+   },
+   "analogy": {
+    "en": "Think of a tiffin going from a home kitchen to an office: the cook packs it, a delivery person carries it, a train moves it, and an office peon hands it over. Each one does only their part.",
+    "hi": "सोचो एक टिफ़िन घर की रसोई से दफ़्तर जा रहा है: रसोइया पैक करता है, डिलीवरी वाला उठाता है, ट्रेन ले जाती है, और दफ़्तर का चपरासी सौंपता है। हर कोई बस अपना हिस्सा करता है।",
+    "hinglish": "Socho ek tiffin ghar ki kitchen se office ja raha hai: cook pack karta hai, delivery wala uthata hai, train le jaati hai, aur office ka peon de deta hai. Har koi bas apna hissa karta hai."
+   },
+   "limit": {
+    "en": "People in the chain can notice a problem and fix it on their own. Each computer layer only follows fixed rules, and it does its part millions of times faster.",
+    "hi": "चेन के लोग ख़ुद किसी गड़बड़ को देखकर ठीक कर सकते हैं। कंप्यूटर की हर परत बस तय नियम मानती है, और अपना काम लाखों गुना तेज़ करती है।",
+    "hinglish": "Chain ke log khud kisi gadbad ko dekhkar theek kar sakte hain. Computer ki har layer bas fixed rules follow karti hai, aur apna kaam laakhon guna tez karti hai."
+   },
+   "realExample": {
+    "en": "When a UPI payment fails with “network error”, the problem is in layer 5, not in your phone's hardware or the bank app itself.",
+    "hi": "जब UPI भुगतान “network error” के साथ फ़ेल होता है, तो गड़बड़ परत 5 में है, फ़ोन के हार्डवेयर या बैंक ऐप में नहीं।",
+    "hinglish": "Jab UPI payment “network error” ke saath fail hota hai, to gadbad layer 5 mein hai, phone ke hardware ya bank app mein nahi."
+   }
+  },
+  {
+   "heading": {
+    "en": "What runs on the device, what runs far away",
+    "hi": "क्या डिवाइस पर चलता है, क्या दूर",
+    "hinglish": "Kya device par chalta hai, kya door"
+   },
+   "body": {
+    "en": "Small, quick jobs run on the device: listening for the wake word, recording, and playing sound. The big job, understanding speech and writing an answer, needs a very large AI model, lots of memory and many GPUs. That is too much for a small speaker's chip and battery-sized power, so it runs on servers in a data centre and shares them among many users.",
+    "hi": "छोटे, तेज़ काम डिवाइस पर चलते हैं: वेक वर्ड सुनना, रिकॉर्ड करना और आवाज़ बजाना। बड़ा काम, बोली समझना और जवाब लिखना, बहुत बड़े AI मॉडल, बहुत मेमोरी और कई GPU माँगता है। यह छोटे स्पीकर की चिप और बिजली के लिए बहुत ज़्यादा है, इसलिए यह डेटा सेंटर के सर्वरों पर चलता है जो कई लोगों में बँटते हैं।",
+    "hinglish": "Chhote, tez kaam device par chalte hain: wake word sunna, record karna aur sound bajana. Bada kaam, speech samajhna aur jawab likhna, bahut bade AI model, bahut memory aur kai GPUs maangta hai. Yeh chhote speaker ki chip aur power ke liye bahut zyaada hai, isliye yeh data centre ke servers par chalta hai jo kai logon mein bant-te hain."
+   },
+   "analogy": {
+    "en": "It is like a school canteen and a big central kitchen: the canteen hands you a samosa quickly, but a full wedding meal for thousands is cooked in a big kitchen with large stoves.",
+    "hi": "यह स्कूल कैंटीन और बड़ी केंद्रीय रसोई जैसा है: कैंटीन झट से समोसा दे देती है, पर हज़ारों लोगों का शादी का खाना बड़े चूल्हों वाली बड़ी रसोई में बनता है।",
+    "hinglish": "Yeh school canteen aur badi central kitchen jaisa hai: canteen jhat se samosa de deti hai, par hazaaron logon ka shaadi ka khaana bade chulhon wali badi kitchen mein banta hai."
+   },
+   "limit": {
+    "en": "Food has to be carried, but data travels at nearly the speed of light, so the far-away server still answers in seconds.",
+    "hi": "खाना ढोना पड़ता है, पर डेटा लगभग रोशनी की रफ़्तार से चलता है, इसलिए दूर का सर्वर भी सेकंडों में जवाब दे देता है।",
+    "hinglish": "Khaana dhona padta hai, par data lagbhag roshni ki speed se chalta hai, isliye door ka server bhi seconds mein jawab de deta hai."
+   },
+   "realExample": {
+    "en": "With the Wi-Fi off, a smart speaker can still hear its wake word, but it cannot tell you tomorrow's weather.",
+    "hi": "Wi-Fi बंद हो तो स्मार्ट स्पीकर वेक वर्ड तो सुन लेता है, पर कल का मौसम नहीं बता सकता।",
+    "hinglish": "Wi-Fi off ho to smart speaker wake word to sun leta hai, par kal ka weather nahi bata sakta."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Next time someone at home uses voice typing or a voice assistant, explain to them, layer by layer, where their words go.",
+   "hi": "अगली बार घर में कोई वॉइस टाइपिंग या वॉइस असिस्टेंट इस्तेमाल करे, तो उन्हें परत-दर-परत समझाओ कि उनके शब्द कहाँ जाते हैं।",
+   "hinglish": "Agli baar ghar mein koi voice typing ya voice assistant use kare, to unhe layer by layer samjhao ki unke words kahan jaate hain."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the layers in order, from the bottom (1) to the top (6).",
+     "hi": "परतों को नीचे (1) से ऊपर (6) तक क्रम में लगाओ।",
+     "hinglish": "Layers ko neeche (1) se upar (6) tak order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Operating system",
+      "hi": "ऑपरेटिंग सिस्टम",
+      "hinglish": "Operating system"
+     },
+     {
+      "en": "AI on a server",
+      "hi": "सर्वर पर AI",
+      "hinglish": "Server par AI"
+     },
+     {
+      "en": "Switches and binary",
+      "hi": "स्विच और बाइनरी",
+      "hinglish": "Switches aur binary"
+     },
+     {
+      "en": "Apps",
+      "hi": "ऐप",
+      "hinglish": "Apps"
+     },
+     {
+      "en": "Hardware",
+      "hi": "हार्डवेयर",
+      "hinglish": "Hardware"
+     },
+     {
+      "en": "Network",
+      "hi": "नेटवर्क",
+      "hinglish": "Network"
+     }
+    ],
+    "answer": [
+     2,
+     4,
+     0,
+     3,
+     5,
+     1
+    ],
+    "explain": {
+     "en": "Switches build hardware, hardware runs the operating system, the operating system runs apps, apps use the network, and the network reaches AI on servers.",
+     "hi": "स्विच से हार्डवेयर बनता है, हार्डवेयर ऑपरेटिंग सिस्टम चलाता है, OS ऐप चलाता है, ऐप नेटवर्क इस्तेमाल करते हैं, और नेटवर्क सर्वर के AI तक पहुँचता है।",
+     "hinglish": "Switches se hardware banta hai, hardware OS chalata hai, OS apps chalata hai, apps network use karte hain, aur network server ke AI tak pahunchta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each layer with its job in the voice question.",
+     "hi": "हर परत को आवाज़ वाले सवाल में उसके काम से मिलाओ।",
+     "hinglish": "Har layer ko voice question mein uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "Hardware",
+      "Operating system",
+      "Network",
+      "AI model"
+     ],
+     "right": [
+      {
+       "en": "Carries packets to the data centre",
+       "hi": "पैकेट डेटा सेंटर तक ले जाता है",
+       "hinglish": "Packets data centre tak le jaata hai"
+      },
+      {
+       "en": "Turns your voice into words and writes an answer",
+       "hi": "आवाज़ को शब्दों में बदलकर जवाब लिखता है",
+       "hinglish": "Awaaz ko words mein badalkar jawab likhta hai"
+      },
+      {
+       "en": "Microphone turns sound into numbers",
+       "hi": "माइक्रोफ़ोन आवाज़ को संख्याओं में बदलता है",
+       "hinglish": "Microphone awaaz ko numbers mein badalta hai"
+      },
+      {
+       "en": "Lets the app use the mic and the CPU",
+       "hi": "ऐप को माइक और CPU इस्तेमाल करने देता है",
+       "hinglish": "App ko mic aur CPU use karne deta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "Hardware captures the sound, the OS shares out the mic and CPU, the network carries the data, and the AI model on the server makes the answer.",
+     "hi": "हार्डवेयर आवाज़ पकड़ता है, OS माइक और CPU बाँटता है, नेटवर्क डेटा ले जाता है, और सर्वर का AI मॉडल जवाब बनाता है।",
+     "hinglish": "Hardware awaaz pakadta hai, OS mic aur CPU baant-ta hai, network data le jaata hai, aur server ka AI model jawab banata hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "The speaker's light ring glows, but then it says “I'm having trouble connecting”. Which layer has the problem?",
+     "hi": "स्पीकर की लाइट रिंग जलती है, पर फिर वह कहता है “कनेक्ट करने में दिक़्क़त है”। किस परत में गड़बड़ है?",
+     "hinglish": "Speaker ki light ring jalti hai, par phir woh kehta hai “connect karne mein dikkat hai”. Kis layer mein gadbad hai?"
+    },
+    "options": [
+     {
+      "en": "Hardware",
+      "hi": "हार्डवेयर",
+      "hinglish": "Hardware"
+     },
+     {
+      "en": "Network",
+      "hi": "नेटवर्क",
+      "hinglish": "Network"
+     },
+     {
+      "en": "Switches and binary",
+      "hi": "स्विच और बाइनरी",
+      "hinglish": "Switches aur binary"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "It heard the wake word, so the microphone, chips and app work. It could not reach the server, so the network (Wi-Fi or mobile data) is the problem.",
+     "hi": "उसने वेक वर्ड सुन लिया, तो माइक्रोफ़ोन, चिप और ऐप ठीक हैं। वह सर्वर तक नहीं पहुँच सका, तो गड़बड़ नेटवर्क (Wi-Fi या मोबाइल डेटा) में है।",
+     "hinglish": "Usne wake word sun liya, to microphone, chips aur app theek hain. Woh server tak nahi pahunch saka, to gadbad network (Wi-Fi ya mobile data) mein hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which jobs happen on the smart speaker itself? (choose all)",
+     "hi": "कौन-से काम स्मार्ट स्पीकर पर ही होते हैं? (सभी चुनो)",
+     "hinglish": "Kaun se kaam smart speaker par hi hote hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Listening for the wake word",
+      "hi": "वेक वर्ड सुनना",
+      "hinglish": "Wake word sunna"
+     },
+     {
+      "en": "Running the large AI model that writes the answer",
+      "hi": "जवाब लिखने वाला बड़ा AI मॉडल चलाना",
+      "hinglish": "Jawab likhne wala bada AI model chalana"
+     },
+     {
+      "en": "Turning sound into numbers",
+      "hi": "आवाज़ को संख्याओं में बदलना",
+      "hinglish": "Awaaz ko numbers mein badalna"
+     },
+     {
+      "en": "Playing the answer as sound",
+      "hi": "जवाब को आवाज़ में बजाना",
+      "hinglish": "Jawab ko sound mein bajana"
+     }
+    ],
+    "answer": [
+     0,
+     2,
+     3
+    ],
+    "explain": {
+     "en": "The device hears, records and plays. The large AI model needs data-centre GPUs, so it runs on a server.",
+     "hi": "डिवाइस सुनता, रिकॉर्ड करता और बजाता है। बड़े AI मॉडल को डेटा सेंटर के GPU चाहिए, इसलिए वह सर्वर पर चलता है।",
+     "hinglish": "Device sunta, record karta aur bajata hai. Bade AI model ko data centre ke GPUs chahiye, isliye woh server par chalta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "What do we call an always-on computer in a data centre that answers requests from many devices?",
+     "hi": "डेटा सेंटर के उस हमेशा चालू कंप्यूटर को क्या कहते हैं जो कई डिवाइसों के अनुरोधों का जवाब देता है?",
+     "hinglish": "Data centre ke us hamesha on computer ko kya kehte hain jo kai devices ki requests ka jawab deta hai?"
+    },
+    "answer": [
+     "server",
+     "a server",
+     "servers",
+     "सर्वर"
+    ],
+    "explain": {
+     "en": "A server: the same kinds of parts as a laptop, kept running day and night in a data centre.",
+     "hi": "सर्वर: लैपटॉप जैसे ही हिस्से, डेटा सेंटर में दिन-रात चालू।",
+     "hinglish": "Server: laptop jaise hi parts, data centre mein din-raat chaalu."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "lab-check",
+    "prompt": {
+     "en": "In the packet lab, send a message and see it arrive complete.",
+     "hi": "पैकेट लैब में एक संदेश भेजो और उसे पूरा पहुँचते देखो।",
+     "hinglish": "Packet lab mein ek message bhejo aur use poora pahunchte dekho."
+    },
+    "answer": {
+     "lab": "packet-tracer",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "Your voice question travels the same way: split into packets, sent through the network, put back together at the server.",
+     "hi": "तुम्हारा आवाज़ वाला सवाल भी ऐसे ही जाता है: पैकेटों में बँटकर, नेटवर्क से होकर, सर्वर पर फिर जुड़कर।",
+     "hinglish": "Tumhara voice question bhi aise hi jaata hai: packets mein bant kar, network se hokar, server par phir judkar."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence and Computational Thinking curriculum (Classes 6–8)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NCERT — Textbooks and e-resources",
+   "url": "https://ncert.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "MeitY — Digital India and data centre policy",
+   "url": "https://www.meity.gov.in/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, you say to a smart speaker or a phone assistant: “What will the weather be in Delhi tomorrow?”",
+   "hi": "{{name}}, तुम स्मार्ट स्पीकर या फ़ोन असिस्टेंट से कहते हो: “कल दिल्ली में मौसम कैसा रहेगा?”",
+   "hinglish": "{{name}}, tum smart speaker ya phone assistant se kehte ho: “Kal Delhi mein mausam kaisa rahega?”"
+  },
+  "question": {
+   "en": "A spoken answer comes back within a few seconds. Which parts, inside the device and far away from it, worked to make that happen?",
+   "hi": "कुछ ही सेकंड में बोलकर जवाब आ जाता है। ऐसा करने के लिए डिवाइस के अंदर और उससे दूर किन-किन हिस्सों ने काम किया?",
+   "hinglish": "Kuch hi seconds mein bolkar jawab aa jaata hai. Iske liye device ke andar aur usse door kin-kin parts ne kaam kiya?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Where is the answer to your weather question mostly worked out?",
+   "hi": "तुम्हारे मौसम वाले सवाल का जवाब ज़्यादातर कहाँ निकाला जाता है?",
+   "hinglish": "Tumhare weather question ka jawab zyaadatar kahan nikaala jaata hai?"
+  },
+  "options": [
+   {
+    "en": "Inside the microphone",
+    "hi": "माइक्रोफ़ोन के अंदर",
+    "hinglish": "Microphone ke andar"
+   },
+   {
+    "en": "In the Wi-Fi router at home",
+    "hi": "घर के Wi-Fi राउटर में",
+    "hinglish": "Ghar ke Wi-Fi router mein"
+   },
+   {
+    "en": "On servers in a data centre far away",
+    "hi": "दूर किसी डेटा सेंटर के सर्वरों पर",
+    "hinglish": "Door kisi data centre ke servers par"
+   },
+   {
+    "en": "On the speaker's own little chip, with no internet",
+    "hi": "स्पीकर की अपनी छोटी चिप पर, बिना इंटरनेट",
+    "hinglish": "Speaker ki apni chhoti chip par, bina internet"
+   }
+  ],
+  "answer": 2,
+  "explain": {
+   "en": "The device does the small jobs: it hears the wake word, records your voice and plays the answer. Understanding the question and finding the weather is done by a large AI program running on servers in a data centre, so it needs the internet.",
+   "hi": "डिवाइस छोटे काम करता है: वेक वर्ड सुनता है, तुम्हारी आवाज़ रिकॉर्ड करता है और जवाब सुनाता है। सवाल समझना और मौसम ढूँढना डेटा सेंटर के सर्वरों पर चलने वाला बड़ा AI प्रोग्राम करता है, इसलिए इंटरनेट चाहिए।",
+   "hinglish": "Device chhote kaam karta hai: wake word sunta hai, tumhari awaaz record karta hai aur jawab sunata hai. Question samajhna aur weather dhoondhna data centre ke servers par chalne wala bada AI program karta hai, isliye internet chahiye."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain the journey of one voice question through all six layers and back.",
+   "hi": "एक आवाज़ वाले सवाल का सफ़र छहों परतों से होकर और वापस समझाओ।",
+   "hinglish": "Ek voice question ka safar chhe layers se hokar aur wapas samjhao."
+  },
+  "checklist": [
+   {
+    "en": "The microphone turns sound into numbers stored as 1s and 0s.",
+    "hi": "माइक्रोफ़ोन आवाज़ को 1 और 0 में रखी संख्याओं में बदलता है।",
+    "hinglish": "Microphone awaaz ko 1 aur 0 mein rakhe numbers mein badalta hai."
+   },
+   {
+    "en": "The operating system lets the app use the mic, CPU and RAM.",
+    "hi": "ऑपरेटिंग सिस्टम ऐप को माइक, CPU और RAM इस्तेमाल करने देता है।",
+    "hinglish": "Operating system app ko mic, CPU aur RAM use karne deta hai."
+   },
+   {
+    "en": "The network carries packets to a server in a data centre.",
+    "hi": "नेटवर्क पैकेट डेटा सेंटर के सर्वर तक ले जाता है।",
+    "hinglish": "Network packets data centre ke server tak le jaata hai."
+   },
+   {
+    "en": "An AI model on GPUs makes the answer, which comes back down the layers.",
+    "hi": "GPU पर AI मॉडल जवाब बनाता है, जो परतों से वापस नीचे आता है।",
+    "hinglish": "GPU par AI model jawab banata hai, jo layers se wapas neeche aata hai."
+   }
+  ]
+ }
+}

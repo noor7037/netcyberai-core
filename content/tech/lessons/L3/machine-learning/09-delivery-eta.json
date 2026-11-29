@@ -1,0 +1,1036 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.machine-learning.09",
+ "level": 3,
+ "classes": [
+  9,
+  10
+ ],
+ "unit": "machine-learning",
+ "title": {
+  "en": "How a delivery app estimates your arrival time",
+  "hi": "डिलीवरी ऐप पहुँचने का समय कैसे अनुमान लगाता है",
+  "hinglish": "Delivery app arrival time kaise estimate karta hai"
+ },
+ "minutes": 11,
+ "xp": 45,
+ "prereq": [
+  "L3.machine-learning.08"
+ ],
+ "topics": [
+  "ai.ml-supervised",
+  "ds.correlation",
+  "cyber.privacy-sharing"
+ ],
+ "outcomes": [
+  {
+   "en": "Name the features a delivery-time model uses and why each matters",
+   "hi": "डिलीवरी-समय मॉडल कौन-से फ़ीचर लेता है और हर एक क्यों ज़रूरी है, बताओ",
+   "hinglish": "Delivery-time model kaun se features leta hai aur har ek kyun zaroori hai, batao"
+  },
+  {
+   "en": "Use a simple regression line to predict a time and measure its error",
+   "hi": "सरल रिग्रेशन रेखा से समय का अनुमान लगाओ और उसकी त्रुटि मापो",
+   "hinglish": "Simple regression line se time predict karo aur uska error napo"
+  },
+  {
+   "en": "Explain why the estimate updates live and how location data should be protected",
+   "hi": "समझाओ अनुमान लगातार क्यों बदलता है और लोकेशन डेटा की सुरक्षा कैसे होनी चाहिए",
+   "hinglish": "Samjhao estimate live kyun update hota hai aur location data kaise protect hona chahiye"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, you order dinner and the app says \"Arriving in 28 min\". Ten minutes later it says 21, then suddenly 24.",
+   "hi": "{{name}}, तुम रात का खाना मँगाते हो और ऐप कहता है \"28 मिनट में पहुँचेगा\"। दस मिनट बाद 21, फिर अचानक 24।",
+   "hinglish": "{{name}}, tum dinner order karte ho aur app kehta hai \"28 min mein pahunchega\". Das minute baad 21, phir achanak 24."
+  },
+  "question": {
+   "en": "How did the app come up with 28 before the food was even cooked, and why does the number keep changing?",
+   "hi": "खाना बनने से पहले ही ऐप ने 28 कैसे निकाला, और संख्या बार-बार क्यों बदलती है?",
+   "hinglish": "Khana banne se pehle hi app ne 28 kaise nikala, aur number baar baar kyun badalta hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Which information helps MOST to estimate the delivery time?",
+   "hi": "डिलीवरी समय के अनुमान में सबसे ज़्यादा कौन-सी जानकारी मदद करती है?",
+   "hinglish": "Delivery time estimate karne mein SABSE zyada kaun si info help karti hai?"
+  },
+  "options": [
+   {
+    "en": "The colour of the restaurant's logo",
+    "hi": "रेस्टोरेंट के लोगो का रंग",
+    "hinglish": "Restaurant ke logo ka colour"
+   },
+   {
+    "en": "Distance, food prep time, traffic and whether a rider is free nearby",
+    "hi": "दूरी, खाना बनने का समय, ट्रैफ़िक और पास में कोई राइडर खाली है या नहीं",
+    "hinglish": "Distance, food prep time, traffic aur paas mein koi rider free hai ya nahi"
+   },
+   {
+    "en": "Your name",
+    "hi": "तुम्हारा नाम",
+    "hinglish": "Tumhara naam"
+   },
+   {
+    "en": "Your phone's battery level",
+    "hi": "तुम्हारे फ़ोन की बैटरी",
+    "hinglish": "Tumhare phone ki battery"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "These are the features: measurable facts that change how long delivery takes. A model learns from past orders how much each one adds.",
+   "hi": "यही फ़ीचर हैं: मापने लायक तथ्य जो डिलीवरी का समय बदलते हैं। मॉडल पुराने ऑर्डरों से सीखता है कि हर एक कितना जोड़ता है।",
+   "hinglish": "Yahi features hain: measurable facts jo delivery ka time badalte hain. Model past orders se seekhta hai ki har ek kitna jodta hai."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "The app splits your wait into parts and uses features to estimate each one.",
+    "hi": "ऐप तुम्हारे इंतज़ार को हिस्सों में बाँटता है और हर हिस्से का अनुमान फ़ीचरों से लगाता है।",
+    "hinglish": "App tumhare wait ko parts mein baantta hai aur har part ka estimate features se lagata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Think of your own order: the kitchen cooks, a rider reaches the restaurant, then rides to you. Each part has its own features.",
+    "hi": "अपने ऑर्डर को सोचो: रसोई पकाती है, राइडर रेस्टोरेंट पहुँचता है, फिर तुम तक आता है। हर हिस्से के अपने फ़ीचर हैं।",
+    "hinglish": "Apne order ko socho: kitchen pakata hai, rider restaurant pahunchta hai, phir tum tak aata hai. Har part ke apne features hain."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "prep",
+      "label": {
+       "en": "Prep time",
+       "hi": "बनाने का समय",
+       "hinglish": "Prep time"
+      },
+      "icon": "🍳",
+      "note": {
+       "en": "this dish, this restaurant, how busy the kitchen is",
+       "hi": "यह व्यंजन, यह रेस्टोरेंट, रसोई कितनी व्यस्त",
+       "hinglish": "yeh dish, yeh restaurant, kitchen kitna busy"
+      }
+     },
+     {
+      "id": "rider",
+      "label": {
+       "en": "Rider availability",
+       "hi": "राइडर उपलब्धता",
+       "hinglish": "Rider availability"
+      },
+      "icon": "🛵",
+      "note": {
+       "en": "how far the nearest free rider is",
+       "hi": "सबसे पास का खाली राइडर कितनी दूर",
+       "hinglish": "sabse paas ka free rider kitna door"
+      }
+     },
+     {
+      "id": "distance",
+      "label": {
+       "en": "Distance",
+       "hi": "दूरी",
+       "hinglish": "Distance"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "road distance from restaurant to you",
+       "hi": "रेस्टोरेंट से तुम तक सड़क की दूरी",
+       "hinglish": "restaurant se tum tak road distance"
+      }
+     },
+     {
+      "id": "traffic",
+      "label": {
+       "en": "Traffic and time",
+       "hi": "ट्रैफ़िक और समय",
+       "hinglish": "Traffic aur time"
+      },
+      "icon": "🚦",
+      "note": {
+       "en": "evening rush, rain, festival days",
+       "hi": "शाम की भीड़, बारिश, त्योहार",
+       "hinglish": "shaam ki bheed, baarish, festival days"
+      }
+     },
+     {
+      "id": "eta",
+      "label": {
+       "en": "Estimated arrival",
+       "hi": "अनुमानित आगमन",
+       "hinglish": "Estimated arrival"
+      },
+      "icon": "⏱️",
+      "note": {
+       "en": "the number you see",
+       "hi": "जो संख्या तुम देखते हो",
+       "hinglish": "jo number tum dekhte ho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "prep",
+      "rider"
+     ],
+     [
+      "distance",
+      "traffic"
+     ],
+     [
+      "eta"
+     ]
+    ],
+    "links": [
+     {
+      "from": "prep",
+      "to": "eta"
+     },
+     {
+      "from": "rider",
+      "to": "eta"
+     },
+     {
+      "from": "distance",
+      "to": "eta"
+     },
+     {
+      "from": "traffic",
+      "to": "eta"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Prep time: past orders from this restaurant show this dish usually takes about 12 minutes at this hour.",
+      "hi": "बनाने का समय: इस रेस्टोरेंट के पुराने ऑर्डर बताते हैं कि इस समय यह व्यंजन लगभग 12 मिनट लेता है।",
+      "hinglish": "Prep time: is restaurant ke past orders batate hain ki is time yeh dish lagbhag 12 minute leti hai."
+     },
+     "focus": "prep",
+     "values": {
+      "prep": "12 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "Rider: a free rider is 5 minutes away, so they arrive before the food is ready. The kitchen, not the rider, is the slow part.",
+      "hi": "राइडर: एक खाली राइडर 5 मिनट दूर है, तो वह खाना बनने से पहले पहुँचता है। धीमा हिस्सा रसोई है, राइडर नहीं।",
+      "hinglish": "Rider: ek free rider 5 minute door hai, to woh khana ready hone se pehle pahunchta hai. Slow part kitchen hai, rider nahi."
+     },
+     "focus": "rider",
+     "values": {
+      "prep": "12 min",
+      "rider": "5 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "Distance: 3 km by road from the restaurant to your home.",
+      "hi": "दूरी: रेस्टोरेंट से तुम्हारे घर तक सड़क से 3 किमी।",
+      "hinglish": "Distance: restaurant se tumhare ghar tak road se 3 km."
+     },
+     "focus": "distance",
+     "values": {
+      "prep": "12 min",
+      "rider": "5 min",
+      "distance": "3 km"
+     }
+    },
+    {
+     "narration": {
+      "en": "Traffic: it is 8 pm on a weekday, and past rides at this hour were slower.",
+      "hi": "ट्रैफ़िक: सप्ताह के दिन रात 8 बजे हैं, और इस समय की पुरानी सवारियाँ धीमी थीं।",
+      "hinglish": "Traffic: weekday pe raat 8 baje hain, aur is time ki past rides slow thi."
+     },
+     "focus": "traffic",
+     "values": {
+      "prep": "12 min",
+      "rider": "5 min",
+      "distance": "3 km",
+      "traffic": "8 pm, busy"
+     }
+    },
+    {
+     "narration": {
+      "en": "These features go into a model that has learned from many past deliveries. Next, see how it turns 3 km into minutes.",
+      "hi": "ये फ़ीचर एक मॉडल में जाते हैं जिसने बहुत सी पुरानी डिलीवरी से सीखा है। आगे देखो वह 3 किमी को मिनटों में कैसे बदलता है।",
+      "hinglish": "Yeh features ek model mein jaate hain jisne bahut si past deliveries se seekha hai. Aage dekho woh 3 km ko minutes mein kaise badalta hai."
+     },
+     "focus": "eta",
+     "values": {
+      "prep": "12 min",
+      "rider": "5 min",
+      "distance": "3 km",
+      "traffic": "8 pm, busy"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Regression: fit a line through past rides, then read off the time for a new distance.",
+    "hi": "रिग्रेशन: पुरानी सवारियों से एक रेखा बनाओ, फिर नई दूरी का समय उससे पढ़ो।",
+    "hinglish": "Regression: past rides se ek line fit karo, phir nayi distance ka time usse padho."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "These are made-up numbers for one evening hour, to show the idea. The model looks for the line that sits closest to all the past points.",
+    "hi": "ये विचार दिखाने के लिए शाम के एक घंटे की काल्पनिक संख्याएँ हैं। मॉडल वह रेखा ढूँढता है जो सब पुराने बिंदुओं के सबसे पास हो।",
+    "hinglish": "Yeh idea dikhane ke liye shaam ke ek ghante ke made-up numbers hain. Model woh line dhoondhta hai jo saare past points ke sabse paas ho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "past",
+      "label": {
+       "en": "Past rides",
+       "hi": "पुरानी सवारियाँ",
+       "hinglish": "Past rides"
+      },
+      "icon": "📒",
+      "note": {
+       "en": "distance and minutes taken, at this hour",
+       "hi": "इस समय की दूरी और लगे मिनट",
+       "hinglish": "is time ki distance aur lage minutes"
+      }
+     },
+     {
+      "id": "line",
+      "label": {
+       "en": "Learned line",
+       "hi": "सीखी हुई रेखा",
+       "hinglish": "Learned line"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "minutes ≈ a + b × km",
+       "hi": "मिनट ≈ a + b × किमी",
+       "hinglish": "minutes ≈ a + b × km"
+      }
+     },
+     {
+      "id": "new",
+      "label": {
+       "en": "Your ride",
+       "hi": "तुम्हारी सवारी",
+       "hinglish": "Tumhari ride"
+      },
+      "icon": "🏠",
+      "note": {
+       "en": "3 km",
+       "hi": "3 किमी",
+       "hinglish": "3 km"
+      }
+     },
+     {
+      "id": "ride",
+      "label": {
+       "en": "Predicted ride time",
+       "hi": "अनुमानित सवारी समय",
+       "hinglish": "Predicted ride time"
+      },
+      "icon": "🛵",
+      "note": {
+       "en": "read off the line",
+       "hi": "रेखा से पढ़ा",
+       "hinglish": "line se padha"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "past",
+      "line"
+     ],
+     [
+      "new",
+      "ride"
+     ]
+    ],
+    "links": [
+     {
+      "from": "past",
+      "to": "line",
+      "label": {
+       "en": "fit",
+       "hi": "फ़िट",
+       "hinglish": "fit"
+      }
+     },
+     {
+      "from": "new",
+      "to": "ride"
+     },
+     {
+      "from": "line",
+      "to": "ride"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Past evening rides: 1 km took 6 min, 2 km took 10 min, 4 km took 18 min.",
+      "hi": "शाम की पुरानी सवारियाँ: 1 किमी में 6 मिनट, 2 किमी में 10 मिनट, 4 किमी में 18 मिनट।",
+      "hinglish": "Past evening rides: 1 km mein 6 min, 2 km mein 10 min, 4 km mein 18 min."
+     },
+     "focus": "past",
+     "values": {
+      "past": "1→6, 2→10, 4→18"
+     }
+    },
+    {
+     "narration": {
+      "en": "The best line through them is minutes ≈ 2 + 4 × km: about 2 minutes to start and park, plus 4 minutes for every kilometre in this traffic.",
+      "hi": "उनसे गुज़रने वाली सबसे अच्छी रेखा है मिनट ≈ 2 + 4 × किमी: शुरू करने और पार्क करने के लगभग 2 मिनट, और इस ट्रैफ़िक में हर किलोमीटर के 4 मिनट।",
+      "hinglish": "Unse guzarne wali best line hai minutes ≈ 2 + 4 × km: start aur park karne ke lagbhag 2 minute, aur is traffic mein har kilometre ke 4 minute."
+     },
+     "focus": "line",
+     "values": {
+      "past": "1→6, 2→10, 4→18",
+      "line": "2 + 4 × km"
+     }
+    },
+    {
+     "narration": {
+      "en": "Your home is 3 km away.",
+      "hi": "तुम्हारा घर 3 किमी दूर है।",
+      "hinglish": "Tumhara ghar 3 km door hai."
+     },
+     "focus": "new",
+     "values": {
+      "past": "1→6, 2→10, 4→18",
+      "line": "2 + 4 × km",
+      "new": "3 km"
+     }
+    },
+    {
+     "narration": {
+      "en": "Ride ≈ 2 + 4 × 3 = 14 min. Add prep 12 min and about 2 min to hand over: 12 + 14 + 2 = 28 min. That is the first number you saw.",
+      "hi": "सवारी ≈ 2 + 4 × 3 = 14 मिनट। बनाने के 12 मिनट और सौंपने के लगभग 2 मिनट जोड़ो: 12 + 14 + 2 = 28 मिनट। यही पहली संख्या थी।",
+      "hinglish": "Ride ≈ 2 + 4 × 3 = 14 min. Prep 12 min aur hand over ke lagbhag 2 min jodo: 12 + 14 + 2 = 28 min. Yahi pehla number tha."
+     },
+     "focus": "ride",
+     "values": {
+      "past": "1→6, 2→10, 4→18",
+      "line": "2 + 4 × km",
+      "new": "3 km",
+      "ride": "14 min"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Error is the gap between the estimate and what really happened; the model is trained to make the average gap small.",
+    "hi": "त्रुटि अनुमान और असल में हुए के बीच का अंतर है; मॉडल को औसत अंतर छोटा करने के लिए प्रशिक्षित किया जाता है।",
+    "hinglish": "Error estimate aur jo asal mein hua uske beech ka gap hai; model ko average gap chhota karne ke liye train kiya jaata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Every finished order is a new example. Comparing estimate and reality shows how good the model is, and helps it improve.",
+    "hi": "हर पूरा ऑर्डर एक नया उदाहरण है। अनुमान और असलियत की तुलना बताती है कि मॉडल कितना अच्छा है, और उसे सुधरने में मदद करती है।",
+    "hinglish": "Har complete order ek naya example hai. Estimate aur reality ka comparison batata hai ki model kitna achha hai, aur use improve hone mein help karta hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pred",
+      "label": {
+       "en": "Estimated",
+       "hi": "अनुमानित",
+       "hinglish": "Estimated"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "what the app said",
+       "hi": "ऐप ने क्या कहा",
+       "hinglish": "app ne kya kaha"
+      }
+     },
+     {
+      "id": "actual",
+      "label": {
+       "en": "Actual",
+       "hi": "असली",
+       "hinglish": "Actual"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "when the doorbell rang",
+       "hi": "घंटी कब बजी",
+       "hinglish": "doorbell kab baji"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "Error",
+       "hi": "त्रुटि",
+       "hinglish": "Error"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "actual minus estimated",
+       "hi": "असली घटा अनुमानित",
+       "hinglish": "actual minus estimated"
+      }
+     },
+     {
+      "id": "mae",
+      "label": {
+       "en": "Mean absolute error",
+       "hi": "औसत निरपेक्ष त्रुटि",
+       "hinglish": "Mean absolute error"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "the average size of the gap over many orders",
+       "hi": "कई ऑर्डरों पर अंतर का औसत आकार",
+       "hinglish": "kai orders pe gap ka average size"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pred",
+      "actual"
+     ],
+     [
+      "err",
+      "mae"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pred",
+      "to": "err"
+     },
+     {
+      "from": "actual",
+      "to": "err"
+     },
+     {
+      "from": "err",
+      "to": "mae",
+      "label": {
+       "en": "over many orders",
+       "hi": "कई ऑर्डरों पर",
+       "hinglish": "kai orders pe"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Your order was estimated at 28 minutes.",
+      "hi": "तुम्हारे ऑर्डर का अनुमान 28 मिनट था।",
+      "hinglish": "Tumhare order ka estimate 28 minute tha."
+     },
+     "focus": "pred",
+     "values": {
+      "pred": "28 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "The doorbell rang at 31 minutes.",
+      "hi": "घंटी 31 मिनट पर बजी।",
+      "hinglish": "Doorbell 31 minute pe baji."
+     },
+     "focus": "actual",
+     "values": {
+      "pred": "28 min",
+      "actual": "31 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "Error = 31 − 28 = 3 minutes late. Another order might be 2 minutes early, an error of −2.",
+      "hi": "त्रुटि = 31 − 28 = 3 मिनट देर। कोई और ऑर्डर 2 मिनट जल्दी हो सकता है, त्रुटि −2।",
+      "hinglish": "Error = 31 − 28 = 3 minute late. Koi aur order 2 minute early ho sakta hai, error −2."
+     },
+     "focus": "err",
+     "values": {
+      "pred": "28 min",
+      "actual": "31 min",
+      "err": "+3 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "Ignore the sign and average: (3 + 2) ÷ 2 = 2.5 minutes. Lower mean absolute error means a better model.",
+      "hi": "चिह्न छोड़कर औसत लो: (3 + 2) ÷ 2 = 2.5 मिनट। कम औसत निरपेक्ष त्रुटि मतलब बेहतर मॉडल।",
+      "hinglish": "Sign chhod ke average lo: (3 + 2) ÷ 2 = 2.5 minute. Kam mean absolute error matlab better model."
+     },
+     "focus": "mae",
+     "values": {
+      "pred": "28 min",
+      "actual": "31 min",
+      "err": "+3 min",
+      "mae": "2.5 min"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "While the rider moves, the app keeps recomputing the remaining time from fresh location data.",
+    "hi": "जब राइडर चलता है, ऐप ताज़ा लोकेशन डेटा से बाक़ी समय बार-बार दोबारा निकालता है।",
+    "hinglish": "Jab rider chalta hai, app fresh location data se remaining time baar baar recompute karta hai."
+   },
+   "visual": "cycle:📍 Rider's phone sends its GPS location|🧮 Model recomputes the remaining time|📱 Your screen shows the new estimate|⏱️ A few seconds later, repeat",
+   "narration": {
+    "en": "The food is ready early: 28 drops to 21. Then the rider waits at a long signal: 21 goes back up to 24. Each update uses what is known right now.",
+    "hi": "खाना जल्दी बन गया: 28 घटकर 21। फिर राइडर लंबे सिग्नल पर रुका: 21 फिर 24। हर बदलाव अभी की जानकारी पर है।",
+    "hinglish": "Khana jaldi ban gaya: 28 ghat ke 21. Phir rider lambe signal pe ruka: 21 wapas 24. Har update abhi ki jaankari pe hai."
+   }
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "What \"learning\" means here",
+    "hi": "यहाँ \"सीखना\" का मतलब",
+    "hinglish": "Yahan \"learning\" ka matlab"
+   },
+   "body": {
+    "en": "Regression is supervised learning that predicts a number. The model starts with guesses for a and b in minutes ≈ a + b × km, measures the error on thousands of past rides, and adjusts a and b to make the total error smaller. Real apps use many features at once (distance, hour, rain, restaurant, area), so the \"line\" becomes a formula with many weights, but the idea is the same.",
+    "hi": "रिग्रेशन ऐसा सुपरवाइज़्ड लर्निंग है जो एक संख्या का अनुमान लगाता है। मॉडल मिनट ≈ a + b × किमी में a और b का अंदाज़ा लेकर शुरू करता है, हज़ारों पुरानी सवारियों पर त्रुटि मापता है, और कुल त्रुटि घटाने के लिए a और b बदलता है। असली ऐप कई फ़ीचर एक साथ लेते हैं (दूरी, घंटा, बारिश, रेस्टोरेंट, इलाक़ा), तो \"रेखा\" कई भार वाला सूत्र बन जाती है, पर विचार वही है।",
+    "hinglish": "Regression aisa supervised learning hai jo ek number predict karta hai. Model minutes ≈ a + b × km mein a aur b ka guess le ke shuru karta hai, hazaaron past rides pe error napta hai, aur total error kam karne ke liye a aur b adjust karta hai. Real apps kai features ek saath lete hain (distance, hour, rain, restaurant, area), to \"line\" kai weights wala formula ban jaati hai, par idea wahi hai."
+   },
+   "analogy": {
+    "en": "Like a parent who has done the school run for years and just knows \"15 minutes, 20 if it rains\".",
+    "hi": "जैसे माता-पिता जो सालों से स्कूल छोड़ने जाते हैं और जानते हैं \"15 मिनट, बारिश हो तो 20\"।",
+    "hinglish": "Jaise parent jo saalon se school drop karne jaate hain aur jaante hain \"15 minute, baarish ho to 20\"."
+   },
+   "limit": {
+    "en": "The parent also knows about a road dug up today; the model only knows what is in its data, so a new road closure confuses it until data shows it.",
+    "hi": "माता-पिता को आज खुदी सड़क का भी पता होता है; मॉडल सिर्फ़ अपने डेटा की बात जानता है, तो नई सड़क बंदी उसे तब तक उलझाती है जब तक डेटा में न दिखे।",
+    "hinglish": "Parent ko aaj khudi road ka bhi pata hota hai; model sirf apne data ki baat jaanta hai, to nayi road closure use tab tak confuse karti hai jab tak data mein na dikhe."
+   },
+   "realExample": {
+    "en": "Map apps colour roads green, orange or red from the speed of phones moving on them; a delivery model can use that kind of live traffic speed as a feature.",
+    "hi": "मैप ऐप सड़कों को उन पर चल रहे फ़ोनों की रफ़्तार से हरा, नारंगी या लाल रंगते हैं; डिलीवरी मॉडल ऐसी लाइव ट्रैफ़िक रफ़्तार को फ़ीचर की तरह ले सकता है।",
+    "hinglish": "Map apps roads ko un pe chal rahe phones ki speed se green, orange ya red colour karte hain; delivery model aisi live traffic speed ko feature ki tarah le sakta hai."
+   },
+   "advanced": {
+    "en": "Fitting a and b by shrinking the squared error is called least squares; with many features, teams often use tree-based models such as gradient boosting, and they check the error separately for rainy days, late nights and each area.",
+    "hi": "वर्ग त्रुटि घटाकर a और b निकालना न्यूनतम वर्ग विधि कहलाता है; कई फ़ीचर के साथ टीमें अक्सर ग्रेडिएंट बूस्टिंग जैसे ट्री-आधारित मॉडल लेती हैं, और बारिश, देर रात और हर इलाक़े की त्रुटि अलग जाँचती हैं।",
+    "hinglish": "Squared error ghata ke a aur b nikalna least squares kehlata hai; kai features ke saath teams aksar gradient boosting jaise tree-based models leti hain, aur rainy days, late nights aur har area ka error alag check karti hain."
+   }
+  },
+  {
+   "heading": {
+    "en": "An estimate is a best guess, not a promise",
+    "hi": "अनुमान सबसे अच्छा अंदाज़ा है, वादा नहीं",
+    "hinglish": "Estimate best guess hai, promise nahi"
+   },
+   "body": {
+    "en": "No model can know that a lift will be broken or a signal will stay red longer. So estimates carry uncertainty. Updating live narrows it: as the rider gets closer, fewer unknown minutes are left, so the estimate usually gets more accurate near the end. Some apps show a range, like \"25–30 min\", to be honest about this.",
+    "hi": "कोई मॉडल नहीं जान सकता कि लिफ़्ट ख़राब होगी या सिग्नल देर तक लाल रहेगा। इसलिए अनुमानों में अनिश्चितता होती है। लाइव अपडेट उसे घटाते हैं: राइडर जितना पास आता है, उतने कम अनजान मिनट बचते हैं, तो अंत के पास अनुमान अक्सर ज़्यादा सटीक होता है। कुछ ऐप ईमानदारी से \"25–30 मिनट\" जैसी सीमा दिखाते हैं।",
+    "hinglish": "Koi model nahi jaan sakta ki lift kharaab hogi ya signal der tak red rahega. Isliye estimates mein uncertainty hoti hai. Live updates use kam karte hain: rider jitna paas aata hai, utne kam unknown minutes bachte hain, to end ke paas estimate aksar zyada accurate hota hai. Kuch apps imaandari se \"25–30 min\" jaisi range dikhate hain."
+   },
+   "analogy": {
+    "en": "Like a weather forecast: tomorrow's is rough, the next hour's is much better.",
+    "hi": "जैसे मौसम का पूर्वानुमान: कल का मोटा-मोटा, अगले घंटे का कहीं बेहतर।",
+    "hinglish": "Jaise weather forecast: kal ka rough, agle ghante ka kahin better."
+   },
+   "limit": {
+    "en": "Weather cannot be changed by the forecaster; a delivery company can change the outcome by assigning a closer rider, which then changes the estimate.",
+    "hi": "मौसम पूर्वानुमान लगाने वाला नहीं बदल सकता; डिलीवरी कंपनी पास का राइडर देकर नतीजा बदल सकती है, जो अनुमान भी बदल देता है।",
+    "hinglish": "Weather forecaster badal nahi sakta; delivery company paas ka rider de ke result badal sakti hai, jo estimate bhi badal deta hai."
+   },
+   "realExample": {
+    "en": "Indian Railways shows a train's expected arrival at each station and revises it as the train runs late or makes up time; it is the same live-update idea.",
+    "hi": "भारतीय रेल हर स्टेशन पर ट्रेन का अपेक्षित आगमन दिखाती है और ट्रेन के देर होने या समय पकड़ने पर उसे बदलती है; यही लाइव-अपडेट विचार है।",
+    "hinglish": "Indian Railways har station pe train ka expected arrival dikhati hai aur train ke late hone ya time cover karne pe use revise karti hai; yahi live-update idea hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Location data is personal data",
+    "hi": "लोकेशन डेटा व्यक्तिगत डेटा है",
+    "hinglish": "Location data personal data hai"
+   },
+   "body": {
+    "en": "Live tracking needs the rider's location and your address. Both say a lot about a person's life. Good practice: share the rider's location with you only while your order is active, show only what is needed, keep the history only as long as the purpose needs, and protect it with access controls. The rider is a person too: their route after your delivery is not your business.",
+    "hi": "लाइव ट्रैकिंग के लिए राइडर की लोकेशन और तुम्हारा पता चाहिए। दोनों किसी के जीवन के बारे में बहुत बताते हैं। अच्छा तरीका: राइडर की लोकेशन तुम्हें सिर्फ़ तब तक दिखे जब तक ऑर्डर चालू है, सिर्फ़ ज़रूरी बात दिखे, इतिहास सिर्फ़ उद्देश्य जितना रखा जाए, और पहुँच-नियंत्रण से सुरक्षित हो। राइडर भी इंसान है: तुम्हारी डिलीवरी के बाद उसका रास्ता तुम्हारा मामला नहीं।",
+    "hinglish": "Live tracking ke liye rider ki location aur tumhara address chahiye. Dono kisi ki life ke baare mein bahut batate hain. Achhi practice: rider ki location tumhe sirf tab tak dikhe jab tak order active hai, sirf zaroori cheez dikhe, history sirf purpose jitni rakhi jaaye, aur access controls se protect ho. Rider bhi insaan hai: tumhari delivery ke baad uska route tumhara matter nahi."
+   },
+   "analogy": {
+    "en": "Like a guest pass at a school gate: it opens the gate for one visit, then stops working.",
+    "hi": "जैसे स्कूल गेट का अतिथि पास: एक मुलाक़ात के लिए गेट खोलता है, फिर काम नहीं करता।",
+    "hinglish": "Jaise school gate ka guest pass: ek visit ke liye gate kholta hai, phir kaam nahi karta."
+   },
+   "limit": {
+    "en": "A paper pass can be thrown away; digital location data can be copied, so it must be protected and deleted on purpose.",
+    "hi": "काग़ज़ का पास फेंका जा सकता है; डिजिटल लोकेशन डेटा कॉपी हो सकता है, इसलिए उसे जानबूझकर सुरक्षित और नष्ट करना होता है।",
+    "hinglish": "Paper pass phenka ja sakta hai; digital location data copy ho sakta hai, isliye use jaan-boojh ke protect aur delete karna padta hai."
+   },
+   "realExample": {
+    "en": "India's DPDP Act, 2023 says personal data should be used for the purpose it was given for and erased when that purpose is over, unless a law requires keeping it.",
+    "hi": "भारत का DPDP अधिनियम, 2023 कहता है कि व्यक्तिगत डेटा उसी उद्देश्य के लिए इस्तेमाल हो जिसके लिए दिया गया, और उद्देश्य पूरा होने पर मिटाया जाए, जब तक कोई क़ानून रखने को न कहे।",
+    "hinglish": "India ka DPDP Act, 2023 kehta hai ki personal data usi purpose ke liye use ho jiske liye diya gaya, aur purpose poora hone pe erase ho, jab tak koi law rakhne ko na kahe."
+   }
+  }
+ ],
+ "play": {
+  "lab": "nn-playground",
+  "config": {
+   "mode": "regress",
+   "dataset": "study-marks",
+   "lr": 0.05
+  },
+  "goal": {
+   "en": "Train the regression line and watch the error squares shrink. It is the same idea as km → minutes: the line that sits closest to the past points gives the best prediction for a new one.",
+   "hi": "रिग्रेशन रेखा प्रशिक्षित करो और त्रुटि वर्ग छोटे होते देखो। यह किमी → मिनट जैसा ही विचार है: पुराने बिंदुओं के सबसे पास बैठी रेखा नए बिंदु का सबसे अच्छा अनुमान देती है।",
+   "hinglish": "Regression line train karo aur error squares chhote hote dekho. Yeh km → minutes jaisa hi idea hai: past points ke sabse paas baithi line naye point ka best prediction deti hai."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Feature",
+   "en": "Feature",
+   "hi": "फ़ीचर (विशेषता)",
+   "hinglish": "Feature",
+   "does": {
+    "en": "a measurable input the model uses, like distance or hour",
+    "hi": "मॉडल का मापने लायक इनपुट, जैसे दूरी या घंटा",
+    "hinglish": "model ka measurable input, jaise distance ya hour"
+   },
+   "where": {
+    "en": "every machine-learning model",
+    "hi": "हर मशीन लर्निंग मॉडल",
+    "hinglish": "har machine-learning model"
+   }
+  },
+  {
+   "term": "Regression",
+   "en": "Regression",
+   "hi": "रिग्रेशन",
+   "hinglish": "Regression",
+   "does": {
+    "en": "predicts a number by fitting a line or formula to past examples",
+    "hi": "पुराने उदाहरणों पर रेखा या सूत्र बिठाकर संख्या का अनुमान लगाता है",
+    "hinglish": "past examples pe line ya formula fit karke number predict karta hai"
+   },
+   "where": {
+    "en": "delivery times, prices, electricity demand",
+    "hi": "डिलीवरी समय, कीमतें, बिजली की माँग",
+    "hinglish": "delivery times, prices, electricity demand"
+   }
+  },
+  {
+   "term": "Error",
+   "en": "Error",
+   "hi": "त्रुटि",
+   "hinglish": "Error",
+   "does": {
+    "en": "the gap between the prediction and the real value",
+    "hi": "अनुमान और असली मान का अंतर",
+    "hinglish": "prediction aur real value ka gap"
+   },
+   "where": {
+    "en": "checking any prediction after the fact",
+    "hi": "किसी अनुमान को बाद में जाँचना",
+    "hinglish": "kisi prediction ko baad mein check karna"
+   }
+  },
+  {
+   "term": "ETA",
+   "en": "ETA (estimated time of arrival)",
+   "hi": "ETA (अनुमानित आगमन समय)",
+   "hinglish": "ETA (estimated time of arrival)",
+   "does": {
+    "en": "tells you when something is expected to arrive",
+    "hi": "बताता है कुछ कब पहुँचने की उम्मीद है",
+    "hinglish": "batata hai kuch kab pahunchne ki ummeed hai"
+   },
+   "where": {
+    "en": "delivery, cab, train and map apps",
+    "hi": "डिलीवरी, कैब, ट्रेन और मैप ऐप",
+    "hinglish": "delivery, cab, train aur map apps"
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Pick a trip you make often, like home to school. For a week, note the distance, the time you left and how many minutes it took. Draw the points and estimate a + b × km for your own route.",
+   "hi": "कोई सफ़र चुनो जो तुम अक्सर करते हो, जैसे घर से स्कूल। एक हफ़्ते तक दूरी, निकलने का समय और लगे मिनट लिखो। बिंदु बनाओ और अपने रास्ते के लिए a + b × किमी का अनुमान लगाओ।",
+   "hinglish": "Koi trip chuno jo tum aksar karte ho, jaise ghar se school. Ek hafte tak distance, nikalne ka time aur lage minutes likho. Points banao aur apne route ke liye a + b × km estimate karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are useful features for predicting delivery time? (choose all)",
+     "hi": "डिलीवरी समय के अनुमान के लिए कौन-से उपयोगी फ़ीचर हैं? (सभी चुनो)",
+     "hinglish": "Delivery time predict karne ke liye kaun se useful features hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Road distance",
+      "hi": "सड़क की दूरी",
+      "hinglish": "Road distance"
+     },
+     {
+      "en": "Hour of the day",
+      "hi": "दिन का घंटा",
+      "hinglish": "Din ka ghanta"
+     },
+     {
+      "en": "Whether it is raining",
+      "hi": "बारिश हो रही है या नहीं",
+      "hinglish": "Baarish ho rahi hai ya nahi"
+     },
+     {
+      "en": "The customer's name",
+      "hi": "ग्राहक का नाम",
+      "hinglish": "Customer ka naam"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "explain": {
+     "en": "Distance, hour and rain all change how long the ride takes. A name has nothing to do with travel time, and using it would only add privacy risk.",
+     "hi": "दूरी, घंटा और बारिश सवारी का समय बदलते हैं। नाम का सफ़र के समय से कोई लेना-देना नहीं, और उसे लेने से बस निजता का जोखिम बढ़ेगा।",
+     "hinglish": "Distance, hour aur rain ride ka time badalte hain. Naam ka travel time se koi lena-dena nahi, aur use lene se bas privacy risk badhega."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "short",
+    "prompt": {
+     "en": "The learned line is ride minutes ≈ 2 + 4 × km. How many minutes for a 5 km ride?",
+     "hi": "सीखी हुई रेखा है सवारी मिनट ≈ 2 + 4 × किमी। 5 किमी की सवारी में कितने मिनट?",
+     "hinglish": "Learned line hai ride minutes ≈ 2 + 4 × km. 5 km ride mein kitne minute?"
+    },
+    "answer": [
+     "22",
+     "22 min",
+     "22 minutes",
+     "22 मिनट"
+    ],
+    "explain": {
+     "en": "2 + 4 × 5 = 2 + 20 = 22 minutes.",
+     "hi": "2 + 4 × 5 = 2 + 20 = 22 मिनट।",
+     "hinglish": "2 + 4 × 5 = 2 + 20 = 22 minute."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "Three orders were estimated at 20, 25 and 30 minutes. They actually took 22, 25 and 27. What is the mean absolute error?",
+     "hi": "तीन ऑर्डरों का अनुमान 20, 25 और 30 मिनट था। असल में 22, 25 और 27 लगे। औसत निरपेक्ष त्रुटि क्या है?",
+     "hinglish": "Teen orders ka estimate 20, 25 aur 30 minute tha. Asal mein 22, 25 aur 27 lage. Mean absolute error kya hai?"
+    },
+    "options": [
+     {
+      "en": "0 minutes, because the errors cancel out",
+      "hi": "0 मिनट, क्योंकि त्रुटियाँ कट जाती हैं",
+      "hinglish": "0 minute, kyunki errors cancel ho jaate hain"
+     },
+     {
+      "en": "About 1.7 minutes",
+      "hi": "लगभग 1.7 मिनट",
+      "hinglish": "Lagbhag 1.7 minute"
+     },
+     {
+      "en": "5 minutes",
+      "hi": "5 मिनट",
+      "hinglish": "5 minute"
+     },
+     {
+      "en": "25 minutes",
+      "hi": "25 मिनट",
+      "hinglish": "25 minute"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Gaps are 2, 0 and 3 when you ignore the sign. (2 + 0 + 3) ÷ 3 ≈ 1.7. Using the sign would let +2 and −3 hide each other.",
+     "hi": "चिह्न छोड़ें तो अंतर 2, 0 और 3 हैं। (2 + 0 + 3) ÷ 3 ≈ 1.7। चिह्न रखने से +2 और −3 एक-दूसरे को छिपा देते।",
+     "hinglish": "Sign chhodo to gaps 2, 0 aur 3 hain. (2 + 0 + 3) ÷ 3 ≈ 1.7. Sign rakhne se +2 aur −3 ek doosre ko chhupa dete."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "order",
+    "prompt": {
+     "en": "Put one live-update round in order.",
+     "hi": "एक लाइव-अपडेट चक्र को क्रम में लगाओ।",
+     "hinglish": "Ek live-update round ko order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Your screen shows the new estimate",
+      "hi": "तुम्हारी स्क्रीन नया अनुमान दिखाती है",
+      "hinglish": "Tumhari screen naya estimate dikhati hai"
+     },
+     {
+      "en": "The rider's phone sends its location",
+      "hi": "राइडर का फ़ोन अपनी लोकेशन भेजता है",
+      "hinglish": "Rider ka phone apni location bhejta hai"
+     },
+     {
+      "en": "The model recomputes the remaining time",
+      "hi": "मॉडल बाक़ी समय दोबारा निकालता है",
+      "hinglish": "Model remaining time recompute karta hai"
+     }
+    ],
+    "answer": [
+     1,
+     2,
+     0
+    ],
+    "explain": {
+     "en": "Fresh location in, recompute, then show. Then it repeats a few seconds later.",
+     "hi": "ताज़ा लोकेशन आती है, दोबारा गणना, फिर दिखाना। फिर कुछ सेकंड बाद दोहराना।",
+     "hinglish": "Fresh location aati hai, recompute, phir dikhana. Phir kuch seconds baad repeat."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "A school bus app uses the same idea. On rainy mornings its arrival times are always 8 to 10 minutes too early. What is the best fix?",
+     "hi": "स्कूल बस ऐप भी यही विचार लेता है। बारिश वाली सुबह उसके आगमन समय हमेशा 8 से 10 मिनट जल्दी निकलते हैं। सबसे अच्छा सुधार क्या है?",
+     "hinglish": "School bus app bhi yahi idea use karta hai. Rainy mornings pe uske arrival times hamesha 8 se 10 minute jaldi nikalte hain. Best fix kya hai?"
+    },
+    "options": [
+     {
+      "en": "Add \"raining or not\" as a feature and retrain on past rainy days",
+      "hi": "\"बारिश है या नहीं\" को फ़ीचर बनाओ और पुराने बारिश वाले दिनों पर दोबारा प्रशिक्षण दो",
+      "hinglish": "\"Baarish hai ya nahi\" ko feature banao aur past rainy days pe retrain karo"
+     },
+     {
+      "en": "Tell children to run faster",
+      "hi": "बच्चों से तेज़ दौड़ने को कहो",
+      "hinglish": "Bachchon se tez daudne ko kaho"
+     },
+     {
+      "en": "Hide the estimate on rainy days forever",
+      "hi": "बारिश के दिन अनुमान हमेशा के लिए छिपा दो",
+      "hinglish": "Baarish ke din estimate hamesha ke liye chhupa do"
+     },
+     {
+      "en": "Add 10 minutes to every estimate, sunny days too",
+      "hi": "हर अनुमान में 10 मिनट जोड़ दो, धूप वाले दिन भी",
+      "hinglish": "Har estimate mein 10 minute jod do, dhoop wale din bhi"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "The error is not random; it follows the weather. A model can only adjust for rain if rain is one of its features. Adding 10 minutes everywhere would make sunny days wrong instead.",
+     "hi": "त्रुटि बेतरतीब नहीं; वह मौसम के साथ चलती है। मॉडल बारिश के लिए तभी बदल सकता है जब बारिश उसका फ़ीचर हो। हर जगह 10 मिनट जोड़ने से धूप वाले दिन गलत हो जाएँगे।",
+     "hinglish": "Error random nahi; woh weather ke saath chalta hai. Model rain ke liye tabhi adjust kar sakta hai jab rain uska feature ho. Har jagah 10 minute jodne se sunny days galat ho jaayenge."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "Your food has been delivered. What should happen to the rider's live location on your screen?",
+     "hi": "तुम्हारा खाना पहुँच गया। तुम्हारी स्क्रीन पर राइडर की लाइव लोकेशन का क्या होना चाहिए?",
+     "hinglish": "Tumhara khana deliver ho gaya. Tumhari screen pe rider ki live location ka kya hona chahiye?"
+    },
+    "options": [
+     {
+      "en": "Keep showing it, in case you want to see where they go next",
+      "hi": "दिखती रहे, अगर देखना चाहो वह आगे कहाँ जाता है",
+      "hinglish": "Dikhti rahe, agar dekhna chaho woh aage kahan jaata hai"
+     },
+     {
+      "en": "Stop showing it, because the purpose is over",
+      "hi": "दिखना बंद हो, क्योंकि उद्देश्य पूरा हो गया",
+      "hinglish": "Dikhna band ho, kyunki purpose poora ho gaya"
+     },
+     {
+      "en": "Be posted publicly so others can track them",
+      "hi": "सार्वजनिक की जाए ताकि दूसरे ट्रैक कर सकें",
+      "hinglish": "Public ki jaaye taaki doosre track kar sakein"
+     },
+     {
+      "en": "It does not matter",
+      "hi": "इससे फ़र्क़ नहीं पड़ता",
+      "hinglish": "Isse farak nahi padta"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Location was shared only to deliver your order. Once that is done, sharing must stop: that is purpose limitation, and it protects the rider's privacy.",
+     "hi": "लोकेशन सिर्फ़ ऑर्डर पहुँचाने के लिए साझा हुई थी। वह पूरा हुआ, तो साझा करना बंद होना चाहिए: यही उद्देश्य-सीमा है, और यह राइडर की निजता बचाती है।",
+     "hinglish": "Location sirf order deliver karne ke liye share hui thi. Woh poora hua, to sharing band honi chahiye: yahi purpose limitation hai, aur yeh rider ki privacy bachati hai."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain how the app got \"28 min\" for your dinner, and why it later changed.",
+   "hi": "समझाओ ऐप ने तुम्हारे खाने के लिए \"28 मिनट\" कैसे निकाला, और बाद में क्यों बदला।",
+   "hinglish": "Samjhao app ne tumhare dinner ke liye \"28 min\" kaise nikala, aur baad mein kyun badla."
+  },
+  "checklist": [
+   {
+    "en": "Features: prep time, rider availability, distance and traffic",
+    "hi": "फ़ीचर: बनाने का समय, राइडर उपलब्धता, दूरी और ट्रैफ़िक",
+    "hinglish": "Features: prep time, rider availability, distance aur traffic"
+   },
+   {
+    "en": "The regression line 2 + 4 × km gives 14 min for 3 km; 12 + 14 + 2 = 28",
+    "hi": "रिग्रेशन रेखा 2 + 4 × किमी से 3 किमी के 14 मिनट; 12 + 14 + 2 = 28",
+    "hinglish": "Regression line 2 + 4 × km se 3 km ke 14 min; 12 + 14 + 2 = 28"
+   },
+   {
+    "en": "Error is actual minus estimated, and training makes the average error small",
+    "hi": "त्रुटि = असली घटा अनुमानित, और प्रशिक्षण औसत त्रुटि छोटी करता है",
+    "hinglish": "Error = actual minus estimated, aur training average error chhota karta hai"
+   },
+   {
+    "en": "Live GPS updates change the estimate, and location sharing stops after delivery",
+    "hi": "लाइव GPS अपडेट अनुमान बदलते हैं, और डिलीवरी के बाद लोकेशन साझा होना बंद",
+    "hinglish": "Live GPS updates estimate badalte hain, aur delivery ke baad location sharing band"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Google Machine Learning Crash Course — Linear regression",
+   "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+   "licence": "fact reference"
+  },
+  {
+   "title": "MeitY — Digital Personal Data Protection Act, 2023",
+   "url": "https://www.meity.gov.in/data-protection-framework",
+   "licence": "fact reference"
+  },
+  {
+   "title": "CBSE Academic — Artificial Intelligence curriculum",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  }
+ ]
+}

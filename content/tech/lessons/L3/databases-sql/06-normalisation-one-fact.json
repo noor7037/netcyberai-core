@@ -1,0 +1,1164 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.databases-sql.06",
+ "level": 3,
+ "classes": [
+  11,
+  12
+ ],
+ "unit": "databases-sql",
+ "title": {
+  "en": "Normalisation: one fact in one place",
+  "hi": "सामान्यीकरण: एक तथ्य, एक जगह",
+  "hinglish": "Normalisation: ek fact, ek jagah"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L3.databases-sql.05"
+ ],
+ "outcomes": [
+  {
+   "en": "Spot update, insert and delete anomalies in a table with repeated data",
+   "hi": "दोहराए डेटा वाली तालिका में अपडेट, इंसर्ट और डिलीट विसंगतियाँ पहचानो",
+   "hinglish": "Repeated data wali table mein update, insert aur delete anomalies pehchaano"
+  },
+  {
+   "en": "Split a flat register into students, classes and attendance tables with keys (1NF → 3NF)",
+   "hi": "एक सपाट रजिस्टर को कुंजियों के साथ students, classes और attendance तालिकाओं में बाँटो (1NF → 3NF)",
+   "hinglish": "Ek flat register ko keys ke saath students, classes aur attendance tables mein baanto (1NF → 3NF)"
+  },
+  {
+   "en": "Choose INNER JOIN or LEFT JOIN to put the tables back together",
+   "hi": "तालिकाओं को फिर जोड़ने के लिए INNER JOIN या LEFT JOIN चुनो",
+   "hinglish": "Tables ko phir jodne ke liye INNER JOIN ya LEFT JOIN chuno"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, imagine your school keeps attendance in one giant sheet. Every day, every row repeats the student's name, parent's phone number, class and class teacher — 180 school days, so Meera's phone number is written 180 times.",
+   "hi": "{{name}}, सोचो तुम्हारा स्कूल हाज़िरी एक बड़ी शीट में रखता है। हर दिन, हर पंक्ति में छात्र का नाम, अभिभावक का फ़ोन नंबर, कक्षा और कक्षा-अध्यापक दोहराए जाते हैं — 180 स्कूल दिन, तो मीरा का फ़ोन नंबर 180 बार लिखा है।",
+   "hinglish": "{{name}}, socho tumhara school attendance ek badi sheet mein rakhta hai. Har din, har row mein student ka naam, parent ka phone number, class aur class teacher repeat hote hain — 180 school days, toh Meera ka phone number 180 baar likha hai."
+  },
+  "question": {
+   "en": "Meera's parent gets a new phone number. How many cells must change — and what happens if one is missed?",
+   "hi": "मीरा के अभिभावक का नया फ़ोन नंबर आ गया। कितने खाने बदलने होंगे — और अगर एक छूट गया तो क्या होगा?",
+   "hinglish": "Meera ke parent ka naya phone number aa gaya. Kitne cells badalne honge — aur agar ek chhoot gaya toh kya hoga?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "The office updates Meera's phone in 179 of the 180 rows. What does the database now contain?",
+   "hi": "दफ़्तर मीरा का फ़ोन 180 में से 179 पंक्तियों में बदल देता है। अब डेटाबेस में क्या है?",
+   "hinglish": "Office Meera ka phone 180 mein se 179 rows mein badal deta hai. Ab database mein kya hai?"
+  },
+  "options": [
+   {
+    "en": "The database notices and fixes the last row itself",
+    "hi": "डेटाबेस ख़ुद देखकर आख़िरी पंक्ति ठीक कर देता है",
+    "hinglish": "Database khud dekhkar last row theek kar deta hai"
+   },
+   {
+    "en": "Two different phone numbers for Meera, with no way to tell which is right",
+    "hi": "मीरा के दो अलग फ़ोन नंबर, और कौन सही है यह जानने का कोई तरीक़ा नहीं",
+    "hinglish": "Meera ke do alag phone numbers, aur kaun sahi hai yeh jaanne ka koi tareeka nahi"
+   },
+   {
+    "en": "The old number is deleted everywhere",
+    "hi": "पुराना नंबर हर जगह से मिट जाता है",
+    "hinglish": "Purana number har jagah se mit jaata hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "This is an update anomaly. The table stores the same fact many times, so it can disagree with itself. If the phone is stored once, in a students table, one UPDATE fixes it everywhere.",
+   "hi": "यह अपडेट विसंगति है। तालिका एक ही तथ्य कई बार रखती है, इसलिए वह ख़ुद से असहमत हो सकती है। अगर फ़ोन एक ही बार, students तालिका में रखा हो, तो एक UPDATE हर जगह ठीक कर देता है।",
+   "hinglish": "Yeh update anomaly hai. Table ek hi fact kai baar rakhti hai, isliye woh khud se disagree kar sakti hai. Agar phone ek hi baar, students table mein rakha ho, toh ek UPDATE har jagah theek kar deta hai."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Start with the flat register: one row per student per day, with columns date, roll_no, name, parent_phone, class, class_teacher and present. It is easy to type, but most of each row is a copy of earlier rows.",
+    "hi": "सपाट रजिस्टर से शुरू करो: हर छात्र के हर दिन की एक पंक्ति, जिसमें date, roll_no, name, parent_phone, class, class_teacher और present स्तंभ हैं। लिखना आसान है, पर हर पंक्ति का ज़्यादातर हिस्सा पिछली पंक्तियों की नक़ल है।",
+    "hinglish": "Flat register se shuru karo: har student ke har din ki ek row, jismein date, roll_no, name, parent_phone, class, class_teacher aur present columns hain. Likhna aasaan hai, par har row ka zyaadatar hissa pichhli rows ki copy hai."
+   },
+   "narration": {
+    "en": "Only date and present change from day to day. The other five columns repeat — that repetition is called redundancy.",
+    "hi": "रोज़-रोज़ सिर्फ़ date और present बदलते हैं। बाक़ी पाँच स्तंभ दोहराते हैं — इस दोहराव को अतिरेक (redundancy) कहते हैं।",
+    "hinglish": "Roz-roz sirf date aur present badalte hain. Baaki paanch columns repeat hote hain — is repetition ko redundancy kehte hain."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "date",
+      "label": {
+       "en": "date",
+       "hi": "date",
+       "hinglish": "date"
+      },
+      "icon": "📅",
+      "note": {
+       "en": "changes daily",
+       "hi": "रोज़ बदलता है",
+       "hinglish": "roz badalta hai"
+      }
+     },
+     {
+      "id": "roll",
+      "label": {
+       "en": "roll_no",
+       "hi": "roll_no",
+       "hinglish": "roll_no"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "identifies the student",
+       "hi": "छात्र को पहचानता है",
+       "hinglish": "student ko pehchaanta hai"
+      }
+     },
+     {
+      "id": "name",
+      "label": {
+       "en": "name, parent_phone",
+       "hi": "name, parent_phone",
+       "hinglish": "name, parent_phone"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "facts about the student",
+       "hi": "छात्र के बारे में तथ्य",
+       "hinglish": "student ke baare mein facts"
+      }
+     },
+     {
+      "id": "cls",
+      "label": {
+       "en": "class, class_teacher",
+       "hi": "class, class_teacher",
+       "hinglish": "class, class_teacher"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "facts about the class",
+       "hi": "कक्षा के बारे में तथ्य",
+       "hinglish": "class ke baare mein facts"
+      }
+     },
+     {
+      "id": "present",
+      "label": {
+       "en": "present",
+       "hi": "present",
+       "hinglish": "present"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "the only new fact each day",
+       "hi": "हर दिन का एकमात्र नया तथ्य",
+       "hinglish": "har din ka ekmaatra naya fact"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "date",
+      "roll"
+     ],
+     [
+      "name",
+      "cls"
+     ],
+     [
+      "present"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each day adds one row per student.",
+      "hi": "हर दिन हर छात्र की एक पंक्ति जुड़ती है।",
+      "hinglish": "Har din har student ki ek row judti hai."
+     },
+     "focus": "date",
+     "values": {
+      "date": "180 days"
+     }
+    },
+    {
+     "narration": {
+      "en": "roll_no tells us which student the row is about.",
+      "hi": "roll_no बताता है कि पंक्ति किस छात्र की है।",
+      "hinglish": "roll_no batata hai ki row kis student ki hai."
+     },
+     "focus": "roll",
+     "values": {
+      "date": "180 days",
+      "roll": "e.g. 7"
+     }
+    },
+    {
+     "narration": {
+      "en": "Name and parent's phone are copied into every one of that student's rows: 180 copies.",
+      "hi": "नाम और अभिभावक का फ़ोन उस छात्र की हर पंक्ति में कॉपी होते हैं: 180 कॉपियाँ।",
+      "hinglish": "Naam aur parent ka phone us student ki har row mein copy hote hain: 180 copies."
+     },
+     "focus": "name",
+     "values": {
+      "roll": "e.g. 7",
+      "name": "× 180"
+     }
+    },
+    {
+     "narration": {
+      "en": "The class teacher's name is copied for every student in the class, every day.",
+      "hi": "कक्षा-अध्यापक का नाम कक्षा के हर छात्र के लिए, हर दिन कॉपी होता है।",
+      "hinglish": "Class teacher ka naam class ke har student ke liye, har din copy hota hai."
+     },
+     "focus": "cls",
+     "values": {
+      "name": "× 180",
+      "cls": "× 40 students × 180"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only present is genuinely new information each day.",
+      "hi": "सिर्फ़ present ही हर दिन सच में नई जानकारी है।",
+      "hinglish": "Sirf present hi har din sach mein nayi jaankari hai."
+     },
+     "focus": "present",
+     "values": {
+      "present": "1 or 0"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Repeated data causes three kinds of trouble, called anomalies: an update must touch many rows, a new fact cannot be added on its own, and deleting rows can wipe out facts you wanted to keep.",
+    "hi": "दोहराया डेटा तीन तरह की परेशानी लाता है, जिन्हें विसंगतियाँ कहते हैं: एक अपडेट को कई पंक्तियाँ छूनी पड़ती हैं, नया तथ्य अकेले जोड़ा नहीं जा सकता, और पंक्तियाँ मिटाने से वे तथ्य भी मिट सकते हैं जो रखने थे।",
+    "hinglish": "Repeated data teen tarah ki pareshaani laata hai, jinhe anomalies kehte hain: ek update ko kai rows chhooni padti hain, naya fact akele joda nahi ja sakta, aur rows delete karne se woh facts bhi mit sakte hain jo rakhne the."
+   },
+   "narration": {
+    "en": "Each anomaly comes from storing facts about different things — a student, a class, a day's attendance — in the same row.",
+    "hi": "हर विसंगति अलग-अलग चीज़ों — एक छात्र, एक कक्षा, एक दिन की हाज़िरी — के तथ्यों को एक ही पंक्ति में रखने से आती है।",
+    "hinglish": "Har anomaly alag-alag cheezon — ek student, ek class, ek din ki attendance — ke facts ko ek hi row mein rakhne se aati hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "update",
+      "label": {
+       "en": "Update anomaly",
+       "hi": "अपडेट विसंगति",
+       "hinglish": "Update anomaly"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "change a phone → 180 edits",
+       "hi": "फ़ोन बदलो → 180 बदलाव",
+       "hinglish": "phone badlo → 180 edits"
+      }
+     },
+     {
+      "id": "insert",
+      "label": {
+       "en": "Insert anomaly",
+       "hi": "इंसर्ट विसंगति",
+       "hinglish": "Insert anomaly"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "new student, no attendance yet → no row",
+       "hi": "नया छात्र, अभी हाज़िरी नहीं → कोई पंक्ति नहीं",
+       "hinglish": "naya student, abhi attendance nahi → koi row nahi"
+      }
+     },
+     {
+      "id": "delete",
+      "label": {
+       "en": "Delete anomaly",
+       "hi": "डिलीट विसंगति",
+       "hinglish": "Delete anomaly"
+      },
+      "icon": "🗑️",
+      "note": {
+       "en": "delete a term's rows → teacher's name lost",
+       "hi": "सत्र की पंक्तियाँ मिटाओ → अध्यापक का नाम गया",
+       "hinglish": "term ki rows delete karo → teacher ka naam gaya"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "update",
+      "insert",
+      "delete"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Update: Meera's new phone has to be written into 180 rows. Miss one and the data contradicts itself.",
+      "hi": "अपडेट: मीरा का नया फ़ोन 180 पंक्तियों में लिखना पड़ता है। एक छूटा और डेटा ख़ुद से उलट जाता है।",
+      "hinglish": "Update: Meera ka naya phone 180 rows mein likhna padta hai. Ek chhoota aur data khud se contradict karta hai."
+     },
+     "focus": "update",
+     "values": {
+      "update": "179 / 180 done"
+     }
+    },
+    {
+     "narration": {
+      "en": "Insert: a student who joins today has no attendance row yet, so there is nowhere to store their name and phone.",
+      "hi": "इंसर्ट: आज आया छात्र की अभी कोई हाज़िरी पंक्ति नहीं, तो उसका नाम और फ़ोन रखने की जगह ही नहीं।",
+      "hinglish": "Insert: aaj join karne wale student ki abhi koi attendance row nahi, toh uska naam aur phone rakhne ki jagah hi nahi."
+     },
+     "focus": "insert",
+     "values": {
+      "update": "179 / 180 done",
+      "insert": "0 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "Delete: clear last term's attendance rows, and the only record of which teacher leads 11-B may disappear with them.",
+      "hi": "डिलीट: पिछले सत्र की हाज़िरी पंक्तियाँ मिटाओ, और 11-B का कक्षा-अध्यापक कौन है, इसका इकलौता रिकॉर्ड भी साथ मिट सकता है।",
+      "hinglish": "Delete: pichhle term ki attendance rows delete karo, aur 11-B ka class teacher kaun hai, iska ikloota record bhi saath mit sakta hai."
+     },
+     "focus": "delete",
+     "values": {
+      "insert": "0 rows",
+      "delete": "fact lost"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Normalise: give each kind of thing its own table. students(roll_no PK, name, parent_phone, class_id FK), classes(class_id PK, name, class_teacher), attendance(roll_no FK, date, present) with the key (roll_no, date).",
+    "hi": "सामान्यीकरण करो: हर तरह की चीज़ को उसकी अपनी तालिका दो। students(roll_no PK, name, parent_phone, class_id FK), classes(class_id PK, name, class_teacher), attendance(roll_no FK, date, present) जिसकी कुंजी (roll_no, date) है।",
+    "hinglish": "Normalise karo: har tarah ki cheez ko uski apni table do. students(roll_no PK, name, parent_phone, class_id FK), classes(class_id PK, name, class_teacher), attendance(roll_no FK, date, present) jiski key (roll_no, date) hai."
+   },
+   "narration": {
+    "en": "Now every fact lives in exactly one row. Tables point to each other with foreign keys instead of copying the facts.",
+    "hi": "अब हर तथ्य ठीक एक पंक्ति में रहता है। तालिकाएँ तथ्य कॉपी करने की जगह फ़ॉरेन कुंजियों से एक-दूसरे की ओर इशारा करती हैं।",
+    "hinglish": "Ab har fact theek ek row mein rehta hai. Tables facts copy karne ki jagah foreign keys se ek-doosre ki taraf ishaara karti hain."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "classes",
+      "label": {
+       "en": "classes",
+       "hi": "classes",
+       "hinglish": "classes"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "class_id (PK), name, class_teacher",
+       "hi": "class_id (PK), name, class_teacher",
+       "hinglish": "class_id (PK), name, class_teacher"
+      }
+     },
+     {
+      "id": "students",
+      "label": {
+       "en": "students",
+       "hi": "students",
+       "hinglish": "students"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "roll_no (PK), name, parent_phone, class_id (FK)",
+       "hi": "roll_no (PK), name, parent_phone, class_id (FK)",
+       "hinglish": "roll_no (PK), name, parent_phone, class_id (FK)"
+      }
+     },
+     {
+      "id": "attendance",
+      "label": {
+       "en": "attendance",
+       "hi": "attendance",
+       "hinglish": "attendance"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "roll_no (FK), date, present — key (roll_no, date)",
+       "hi": "roll_no (FK), date, present — कुंजी (roll_no, date)",
+       "hinglish": "roll_no (FK), date, present — key (roll_no, date)"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "classes"
+     ],
+     [
+      "students"
+     ],
+     [
+      "attendance"
+     ]
+    ],
+    "links": [
+     {
+      "from": "students",
+      "to": "classes",
+      "label": {
+       "en": "class_id",
+       "hi": "class_id",
+       "hinglish": "class_id"
+      }
+     },
+     {
+      "from": "attendance",
+      "to": "students",
+      "label": {
+       "en": "roll_no",
+       "hi": "roll_no",
+       "hinglish": "roll_no"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "classes holds one row per class. 11-B's teacher is written once.",
+      "hi": "classes में हर कक्षा की एक पंक्ति है। 11-B का अध्यापक एक बार लिखा है।",
+      "hinglish": "classes mein har class ki ek row hai. 11-B ka teacher ek baar likha hai."
+     },
+     "focus": "classes",
+     "values": {
+      "classes": "1 row per class"
+     }
+    },
+    {
+     "narration": {
+      "en": "students holds one row per student. Meera's phone is stored once; class_id points to her class.",
+      "hi": "students में हर छात्र की एक पंक्ति है। मीरा का फ़ोन एक बार रखा है; class_id उसकी कक्षा की ओर इशारा करता है।",
+      "hinglish": "students mein har student ki ek row hai. Meera ka phone ek baar rakha hai; class_id uski class ki taraf ishaara karta hai."
+     },
+     "focus": "students",
+     "values": {
+      "classes": "1 row per class",
+      "students": "1 row per student"
+     }
+    },
+    {
+     "narration": {
+      "en": "attendance keeps only what changes daily. The pair (roll_no, date) is the key, so the same student cannot be marked twice on one day.",
+      "hi": "attendance सिर्फ़ रोज़ बदलने वाली चीज़ रखती है। जोड़ा (roll_no, date) कुंजी है, इसलिए एक छात्र एक दिन में दो बार दर्ज नहीं हो सकता।",
+      "hinglish": "attendance sirf roz badalne wali cheez rakhti hai. Pair (roll_no, date) key hai, isliye ek student ek din mein do baar mark nahi ho sakta."
+     },
+     "focus": "attendance",
+     "values": {
+      "students": "1 row per student",
+      "attendance": "1 row per student per day"
+     }
+    },
+    {
+     "narration": {
+      "en": "All three anomalies are gone: one UPDATE changes the phone, a new student can be added before any attendance, and deleting attendance never deletes a class.",
+      "hi": "तीनों विसंगतियाँ ख़त्म: एक UPDATE फ़ोन बदलता है, नया छात्र हाज़िरी से पहले जोड़ा जा सकता है, और हाज़िरी मिटाने से कक्षा कभी नहीं मिटती।",
+      "hinglish": "Teeno anomalies khatam: ek UPDATE phone badalta hai, naya student attendance se pehle joda ja sakta hai, aur attendance delete karne se class kabhi delete nahi hoti."
+     },
+     "focus": "students",
+     "values": {
+      "classes": "1 row per class",
+      "students": "phone stored once",
+      "attendance": "1 row per student per day"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "The normal forms are a checklist for the split, in plain words: every cell holds one value (1NF), every column depends on the whole key (2NF), and no column depends on another non-key column (3NF).",
+    "hi": "सामान्य रूप इस बँटवारे की जाँच-सूची हैं, सादे शब्दों में: हर खाने में एक मान (1NF), हर स्तंभ पूरी कुंजी पर निर्भर (2NF), और कोई स्तंभ किसी दूसरे गैर-कुंजी स्तंभ पर निर्भर नहीं (3NF)।",
+    "hinglish": "Normal forms is split ki checklist hain, simple words mein: har cell mein ek value (1NF), har column poori key par depend (2NF), aur koi column kisi doosre non-key column par depend nahi (3NF)."
+   },
+   "narration": {
+    "en": "A short way to remember it: every column should describe the key, the whole key, and nothing but the key.",
+    "hi": "याद रखने का छोटा तरीक़ा: हर स्तंभ कुंजी के बारे में हो, पूरी कुंजी के बारे में, और सिर्फ़ कुंजी के बारे में।",
+    "hinglish": "Yaad rakhne ka chhota tareeka: har column key ke baare mein ho, poori key ke baare mein, aur sirf key ke baare mein."
+   },
+   "visual": "stack:1NF: one value per cell — no 'Maths, Science' in one box|2NF: in attendance (roll_no, date), name depends on roll_no alone → move it to students|3NF: class_teacher depends on class, not on the student → move it to classes"
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "JOIN puts the facts back together for a report. INNER JOIN keeps only rows that match in both tables; LEFT JOIN keeps every row of the left table and fills NULL where nothing matches.",
+    "hi": "रिपोर्ट के लिए JOIN तथ्यों को फिर जोड़ता है। INNER JOIN सिर्फ़ वे पंक्तियाँ रखता है जो दोनों तालिकाओं में मेल खाती हैं; LEFT JOIN बाईं तालिका की हर पंक्ति रखता है और जहाँ मेल नहीं वहाँ NULL भरता है।",
+    "hinglish": "Report ke liye JOIN facts ko phir jodta hai. INNER JOIN sirf woh rows rakhta hai jo dono tables mein match karti hain; LEFT JOIN left table ki har row rakhta hai aur jahan match nahi wahan NULL bharta hai."
+   },
+   "narration": {
+    "en": "Kabir joined today and has no attendance yet. Whether he appears in the report depends on the JOIN you choose.",
+    "hi": "कबीर आज आया है और उसकी अभी कोई हाज़िरी नहीं। वह रिपोर्ट में दिखेगा या नहीं, यह तुम्हारे चुने JOIN पर निर्भर है।",
+    "hinglish": "Kabir aaj aaya hai aur uski abhi koi attendance nahi. Woh report mein dikhega ya nahi, yeh tumhare chune JOIN par depend karta hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "students",
+      "label": {
+       "en": "students",
+       "hi": "students",
+       "hinglish": "students"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "Meera, Arjun, Kabir",
+       "hi": "मीरा, अर्जुन, कबीर",
+       "hinglish": "Meera, Arjun, Kabir"
+      }
+     },
+     {
+      "id": "attendance",
+      "label": {
+       "en": "attendance",
+       "hi": "attendance",
+       "hinglish": "attendance"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "rows for Meera and Arjun only",
+       "hi": "सिर्फ़ मीरा और अर्जुन की पंक्तियाँ",
+       "hinglish": "sirf Meera aur Arjun ki rows"
+      }
+     },
+     {
+      "id": "inner",
+      "label": {
+       "en": "INNER JOIN",
+       "hi": "INNER JOIN",
+       "hinglish": "INNER JOIN"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "matches in both",
+       "hi": "दोनों में मेल",
+       "hinglish": "dono mein match"
+      }
+     },
+     {
+      "id": "left",
+      "label": {
+       "en": "LEFT JOIN",
+       "hi": "LEFT JOIN",
+       "hinglish": "LEFT JOIN"
+      },
+      "icon": "⬅️",
+      "note": {
+       "en": "all students, NULL if no match",
+       "hi": "सभी छात्र, मेल नहीं तो NULL",
+       "hinglish": "saare students, match nahi toh NULL"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "students",
+      "attendance"
+     ],
+     [
+      "inner",
+      "left"
+     ]
+    ],
+    "links": [
+     {
+      "from": "students",
+      "to": "inner"
+     },
+     {
+      "from": "attendance",
+      "to": "inner"
+     },
+     {
+      "from": "students",
+      "to": "left"
+     },
+     {
+      "from": "attendance",
+      "to": "left"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Three students; Kabir has no attendance rows yet.",
+      "hi": "तीन छात्र; कबीर की अभी कोई हाज़िरी पंक्ति नहीं।",
+      "hinglish": "Teen students; Kabir ki abhi koi attendance row nahi."
+     },
+     "focus": "students",
+     "values": {
+      "students": "3 students",
+      "attendance": "Kabir: none"
+     }
+    },
+    {
+     "narration": {
+      "en": "SELECT s.name, a.date FROM students s INNER JOIN attendance a ON a.roll_no = s.roll_no — Kabir vanishes from the result.",
+      "hi": "SELECT s.name, a.date FROM students s INNER JOIN attendance a ON a.roll_no = s.roll_no — कबीर नतीजे से ग़ायब हो जाता है।",
+      "hinglish": "SELECT s.name, a.date FROM students s INNER JOIN attendance a ON a.roll_no = s.roll_no — Kabir result se gaayab ho jaata hai."
+     },
+     "focus": "inner",
+     "values": {
+      "students": "3 students",
+      "inner": "Meera, Arjun"
+     }
+    },
+    {
+     "narration": {
+      "en": "Write LEFT JOIN instead and Kabir stays, with NULL in the date column.",
+      "hi": "उसकी जगह LEFT JOIN लिखो और कबीर बना रहता है, date स्तंभ में NULL के साथ।",
+      "hinglish": "Uski jagah LEFT JOIN likho aur Kabir bana rehta hai, date column mein NULL ke saath."
+     },
+     "focus": "left",
+     "values": {
+      "inner": "Meera, Arjun",
+      "left": "Meera, Arjun, Kabir (NULL)"
+     }
+    },
+    {
+     "narration": {
+      "en": "For 'days present per student', SUM(a.present) with LEFT JOIN and GROUP BY s.roll_no shows Kabir as NULL; COALESCE(SUM(a.present), 0) turns it into 0.",
+      "hi": "'हर छात्र के उपस्थित दिन' के लिए LEFT JOIN और GROUP BY s.roll_no के साथ SUM(a.present) कबीर को NULL दिखाता है; COALESCE(SUM(a.present), 0) उसे 0 बना देता है।",
+      "hinglish": "'Har student ke present days' ke liye LEFT JOIN aur GROUP BY s.roll_no ke saath SUM(a.present) Kabir ko NULL dikhata hai; COALESCE(SUM(a.present), 0) use 0 bana deta hai."
+     },
+     "focus": "left",
+     "values": {
+      "inner": "Meera, Arjun",
+      "left": "Kabir: 0 days"
+     }
+    }
+   ]
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Why one fact in one place",
+    "hi": "एक तथ्य एक जगह क्यों",
+    "hinglish": "Ek fact ek jagah kyun"
+   },
+   "body": {
+    "en": "When the same fact is stored in many rows, the database cannot know which copy is true if they differ, so every program that changes data must remember to change all copies. Normalising moves each fact into the one table it describes and uses keys to link tables. The database can then enforce rules itself: a primary key stops duplicates, and a foreign key stops attendance for a roll number that does not exist.",
+    "hi": "जब एक ही तथ्य कई पंक्तियों में रखा जाता है, तो अलग होने पर डेटाबेस नहीं जान सकता कि कौन-सी कॉपी सही है, इसलिए डेटा बदलने वाले हर प्रोग्राम को सारी कॉपियाँ बदलना याद रखना पड़ता है। सामान्यीकरण हर तथ्य को उसी एक तालिका में ले जाता है जिसके बारे में वह है, और तालिकाओं को कुंजियों से जोड़ता है। तब डेटाबेस नियम ख़ुद लागू कर सकता है: प्राइमरी कुंजी दोहराव रोकती है, और फ़ॉरेन कुंजी ऐसे रोल नंबर की हाज़िरी रोकती है जो है ही नहीं।",
+    "hinglish": "Jab ek hi fact kai rows mein rakha jaata hai, toh alag hone par database nahi jaan sakta ki kaunsi copy sahi hai, isliye data badalne wale har program ko saari copies badalna yaad rakhna padta hai. Normalisation har fact ko usi ek table mein le jaata hai jiske baare mein woh hai, aur tables ko keys se jodta hai. Tab database rules khud enforce kar sakta hai: primary key duplicates rokti hai, aur foreign key aise roll number ki attendance rokti hai jo hai hi nahi."
+   },
+   "analogy": {
+    "en": "Saving a friend's number once in your phone's contacts, instead of typing it fresh into five different group chats. Change the contact once and every chat shows the new number.",
+    "hi": "दोस्त का नंबर फ़ोन के कॉन्टैक्ट में एक बार सेव करना, पाँच अलग ग्रुप चैट में अलग-अलग लिखने की जगह। कॉन्टैक्ट एक बार बदलो और हर चैट नया नंबर दिखाती है।",
+    "hinglish": "Dost ka number phone ke contacts mein ek baar save karna, paanch alag group chats mein alag-alag likhne ki jagah. Contact ek baar badlo aur har chat naya number dikhati hai."
+   },
+   "limit": {
+    "en": "A contact list is one table. A school database has many tables linked by keys, and you must still JOIN them to see the full picture, which a chat app does for you invisibly.",
+    "hi": "कॉन्टैक्ट सूची एक तालिका है। स्कूल डेटाबेस में कुंजियों से जुड़ी कई तालिकाएँ होती हैं, और पूरी तस्वीर देखने के लिए उन्हें फिर भी JOIN करना पड़ता है, जो चैट ऐप तुम्हारे लिए चुपचाप करता है।",
+    "hinglish": "Contact list ek table hai. School database mein keys se judi kai tables hoti hain, aur poori picture dekhne ke liye unhe phir bhi JOIN karna padta hai, jo chat app tumhare liye chupchaap karta hai."
+   },
+   "realExample": {
+    "en": "A school management system typically stores each student once and links marks, fees and attendance to the student's ID, so a change of address is made in one place.",
+    "hi": "स्कूल प्रबंधन प्रणाली आम तौर पर हर छात्र को एक बार रखती है और अंक, फ़ीस और हाज़िरी को छात्र की ID से जोड़ती है, इसलिए पता बदलना एक ही जगह होता है।",
+    "hinglish": "School management system aam taur par har student ko ek baar rakhta hai aur marks, fees aur attendance ko student ki ID se jodta hai, isliye address badalna ek hi jagah hota hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "1NF, 2NF, 3NF in plain words",
+    "hi": "1NF, 2NF, 3NF सादे शब्दों में",
+    "hinglish": "1NF, 2NF, 3NF simple words mein"
+   },
+   "body": {
+    "en": "1NF: each cell holds one value, and there are no repeating groups like subject1, subject2, subject3; put one subject per row instead. 2NF matters when the key has several columns: in attendance with key (roll_no, date), name depends on roll_no only, a part of the key, so it belongs in students. 3NF: a column must not depend on another non-key column; class_teacher depends on class, which depends on the student, so class_teacher belongs in classes.",
+    "hi": "1NF: हर खाने में एक मान, और subject1, subject2, subject3 जैसे दोहराते समूह नहीं; उसकी जगह हर पंक्ति में एक विषय रखो। 2NF तब मायने रखता है जब कुंजी में कई स्तंभ हों: (roll_no, date) कुंजी वाली attendance में name सिर्फ़ roll_no पर निर्भर है, जो कुंजी का एक हिस्सा है, इसलिए वह students में जाना चाहिए। 3NF: कोई स्तंभ किसी दूसरे गैर-कुंजी स्तंभ पर निर्भर न हो; class_teacher कक्षा पर निर्भर है, और कक्षा छात्र पर, इसलिए class_teacher classes में जाना चाहिए।",
+    "hinglish": "1NF: har cell mein ek value, aur subject1, subject2, subject3 jaise repeating groups nahi; uski jagah har row mein ek subject rakho. 2NF tab matter karta hai jab key mein kai columns hon: (roll_no, date) key wali attendance mein name sirf roll_no par depend hai, jo key ka ek hissa hai, isliye woh students mein jaana chahiye. 3NF: koi column kisi doosre non-key column par depend na ho; class_teacher class par depend hai, aur class student par, isliye class_teacher classes mein jaana chahiye."
+   },
+   "analogy": {
+    "en": "Sorting a school bag: books in one pocket, lunch box in another, stationery in a pouch. Each thing has one home, so you always know where to look.",
+    "hi": "स्कूल बैग जमाना: किताबें एक जेब में, लंच बॉक्स दूसरी में, स्टेशनरी पाउच में। हर चीज़ का एक घर, ताकि हमेशा पता हो कि कहाँ देखना है।",
+    "hinglish": "School bag jamaana: books ek pocket mein, lunch box doosri mein, stationery pouch mein. Har cheez ka ek ghar, taaki hamesha pata ho ki kahan dekhna hai."
+   },
+   "limit": {
+    "en": "A bag has no rules stopping you from putting lunch with the books. A database with keys and constraints actually refuses data that breaks the design.",
+    "hi": "बैग में कोई नियम नहीं जो लंच को किताबों के साथ रखने से रोके। कुंजियों और नियमों वाला डेटाबेस सचमुच ऐसा डेटा मना कर देता है जो डिज़ाइन तोड़े।",
+    "hinglish": "Bag mein koi rule nahi jo lunch ko books ke saath rakhne se roke. Keys aur constraints wala database sach mein aisa data mana kar deta hai jo design tode."
+   },
+   "realExample": {
+    "en": "The relational model behind SQL was described by E. F. Codd at IBM in 1970; normal forms came from the same line of work.",
+    "hi": "SQL के पीछे का रिलेशनल मॉडल 1970 में IBM में ई. एफ़. कॉड ने बताया था; सामान्य रूप भी उसी काम से निकले।",
+    "hinglish": "SQL ke peeche ka relational model 1970 mein IBM mein E. F. Codd ne describe kiya tha; normal forms bhi usi kaam se nikle."
+   },
+   "advanced": {
+    "en": "Formally, normal forms are stated with functional dependencies (X → Y: knowing X fixes Y). 3NF removes transitive dependencies such as roll_no → class_id → class_teacher. Boyce–Codd normal form (BCNF) is a slightly stricter version, where every determinant must be a candidate key.",
+    "hi": "औपचारिक रूप से सामान्य रूप फ़ंक्शनल निर्भरताओं से बताए जाते हैं (X → Y: X जानने से Y तय)। 3NF roll_no → class_id → class_teacher जैसी सकर्मक निर्भरता हटाता है। बॉयस–कॉड सामान्य रूप (BCNF) थोड़ा ज़्यादा सख़्त रूप है, जिसमें हर निर्धारक एक उम्मीदवार कुंजी होना चाहिए।",
+    "hinglish": "Formally, normal forms functional dependencies se bataye jaate hain (X → Y: X jaanne se Y fix). 3NF roll_no → class_id → class_teacher jaisi transitive dependency hatata hai. Boyce–Codd normal form (BCNF) thoda zyaada strict version hai, jismein har determinant ek candidate key hona chahiye."
+   }
+  },
+  {
+   "heading": {
+    "en": "When to break the rule on purpose",
+    "hi": "नियम जानबूझकर कब तोड़ें",
+    "hinglish": "Rule jaanbujhkar kab todein"
+   },
+   "body": {
+    "en": "Normalised tables are best for data that changes often, because every change happens in one place. Reports that join many tables millions of times can be slow, so analysts sometimes build a denormalised copy (a reporting table or data warehouse) that is refreshed from the normalised source. The source of truth stays normalised; the copy is read-only and can be rebuilt.",
+    "hi": "सामान्यीकृत तालिकाएँ अक्सर बदलने वाले डेटा के लिए सबसे अच्छी हैं, क्योंकि हर बदलाव एक जगह होता है। लाखों बार कई तालिकाएँ जोड़ने वाली रिपोर्टें धीमी हो सकती हैं, इसलिए विश्लेषक कभी-कभी एक असामान्यीकृत कॉपी (रिपोर्टिंग तालिका या डेटा वेयरहाउस) बनाते हैं जो सामान्यीकृत स्रोत से ताज़ा होती है। सच का स्रोत सामान्यीकृत रहता है; कॉपी सिर्फ़ पढ़ने के लिए है और फिर से बनाई जा सकती है।",
+    "hinglish": "Normalised tables aksar badalne wale data ke liye sabse acchi hain, kyunki har change ek jagah hota hai. Laakhon baar kai tables jodne wali reports slow ho sakti hain, isliye analysts kabhi-kabhi ek denormalised copy (reporting table ya data warehouse) banate hain jo normalised source se refresh hoti hai. Source of truth normalised rehta hai; copy sirf padhne ke liye hai aur phir se banayi ja sakti hai."
+   },
+   "analogy": {
+    "en": "The school office keeps the master register; the notice board shows a printed copy of today's list for quick reading.",
+    "hi": "स्कूल दफ़्तर मुख्य रजिस्टर रखता है; सूचना-पट पर जल्दी पढ़ने के लिए आज की सूची की छपी कॉपी लगती है।",
+    "hinglish": "School office master register rakhta hai; notice board par jaldi padhne ke liye aaj ki list ki printed copy lagti hai."
+   },
+   "limit": {
+    "en": "Nobody edits the notice-board copy. If people start correcting the copy instead of the register, you are back to two versions of the truth.",
+    "hi": "सूचना-पट की कॉपी कोई नहीं बदलता। अगर लोग रजिस्टर की जगह कॉपी सुधारने लगें, तो फिर सच के दो रूप हो जाते हैं।",
+    "hinglish": "Notice board ki copy koi edit nahi karta. Agar log register ki jagah copy sudhaarne lagein, toh phir sach ke do versions ho jaate hain."
+   },
+   "realExample": {
+    "en": "A monthly attendance summary sheet sent to parents can be generated from the normalised tables each month, rather than kept and edited by hand.",
+    "hi": "अभिभावकों को भेजी जाने वाली मासिक हाज़िरी सारांश शीट हर महीने सामान्यीकृत तालिकाओं से बनाई जा सकती है, हाथ से रखने और बदलने की जगह।",
+    "hinglish": "Parents ko bheji jaane wali monthly attendance summary sheet har month normalised tables se generate ki ja sakti hai, haath se rakhne aur badalne ki jagah."
+   }
+  }
+ ],
+ "play": {
+  "lab": "sql-playground",
+  "config": {
+   "mode": "free",
+   "sql": "SELECT s.name, s.class, h.name AS house, h.colour FROM students s LEFT JOIN houses h ON s.house_id = h.id"
+  },
+  "goal": {
+   "en": "The playground is already normalised: each house's name and colour are stored once in houses, and students only hold house_id. Run the LEFT JOIN, then change it to INNER JOIN, and explain when the two results would differ.",
+   "hi": "प्लेग्राउंड पहले से सामान्यीकृत है: हर सदन का नाम और रंग houses में एक बार रखा है, और students में सिर्फ़ house_id है। LEFT JOIN चलाओ, फिर उसे INNER JOIN करो, और समझाओ कि दोनों नतीजे कब अलग होंगे।",
+   "hinglish": "Playground pehle se normalised hai: har house ka naam aur colour houses mein ek baar rakha hai, aur students mein sirf house_id hai. LEFT JOIN chalao, phir use INNER JOIN karo, aur samjhao ki dono results kab alag honge."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Redundancy",
+   "en": "The same fact stored in more than one place",
+   "hi": "एक ही तथ्य एक से ज़्यादा जगह रखा होना",
+   "hinglish": "Ek hi fact ek se zyaada jagah rakha hona",
+   "does": {
+    "en": "wastes space and lets copies disagree",
+    "hi": "जगह बर्बाद करता है और कॉपियों को असहमत होने देता है",
+    "hinglish": "jagah barbaad karta hai aur copies ko disagree hone deta hai"
+   },
+   "where": {
+    "en": "a phone number repeated in 180 attendance rows",
+    "hi": "180 हाज़िरी पंक्तियों में दोहराया फ़ोन नंबर",
+    "hinglish": "180 attendance rows mein repeat phone number"
+   }
+  },
+  {
+   "term": "Anomaly",
+   "en": "A problem when updating, inserting or deleting caused by a poor table design",
+   "hi": "ख़राब तालिका डिज़ाइन से अपडेट, इंसर्ट या डिलीट में आने वाली समस्या",
+   "hinglish": "Kharaab table design se update, insert ya delete mein aane wali problem",
+   "does": {
+    "en": "shows that facts about different things share one table",
+    "hi": "दिखाती है कि अलग चीज़ों के तथ्य एक तालिका में हैं",
+    "hinglish": "dikhati hai ki alag cheezon ke facts ek table mein hain"
+   },
+   "where": {
+    "en": "losing a teacher's name when old attendance is deleted",
+    "hi": "पुरानी हाज़िरी मिटाने पर अध्यापक का नाम खो जाना",
+    "hinglish": "purani attendance delete karne par teacher ka naam kho jaana"
+   }
+  },
+  {
+   "term": "Normal form",
+   "en": "A rule (1NF, 2NF, 3NF) that a well-designed table follows",
+   "hi": "एक नियम (1NF, 2NF, 3NF) जिसका अच्छी तालिका पालन करती है",
+   "hinglish": "Ek rule (1NF, 2NF, 3NF) jiska acchi table paalan karti hai",
+   "does": {
+    "en": "guides how to split a table so each fact has one home",
+    "hi": "बताता है कि तालिका कैसे बाँटें ताकि हर तथ्य का एक घर हो",
+    "hinglish": "batata hai ki table kaise baantein taaki har fact ka ek ghar ho"
+   },
+   "where": {
+    "en": "moving class_teacher into the classes table (3NF)",
+    "hi": "class_teacher को classes तालिका में ले जाना (3NF)",
+    "hinglish": "class_teacher ko classes table mein le jaana (3NF)"
+   }
+  },
+  {
+   "term": "Composite key",
+   "en": "A primary key made of two or more columns together",
+   "hi": "दो या ज़्यादा स्तंभों से मिलकर बनी प्राइमरी कुंजी",
+   "hinglish": "Do ya zyaada columns se milkar bani primary key",
+   "does": {
+    "en": "makes a combination unique, like one mark per student per day",
+    "hi": "एक मेल को अनूठा बनाती है, जैसे हर छात्र का हर दिन एक निशान",
+    "hinglish": "ek combination ko unique banati hai, jaise har student ka har din ek mark"
+   },
+   "where": {
+    "en": "PRIMARY KEY (roll_no, date) in attendance",
+    "hi": "attendance में PRIMARY KEY (roll_no, date)",
+    "hinglish": "attendance mein PRIMARY KEY (roll_no, date)"
+   }
+  },
+  {
+   "term": "LEFT JOIN",
+   "en": "A join that keeps every row of the left table, with NULL where the right table has no match",
+   "hi": "ऐसा JOIN जो बाईं तालिका की हर पंक्ति रखता है, और दाईं में मेल न होने पर NULL",
+   "hinglish": "Aisa JOIN jo left table ki har row rakhta hai, aur right mein match na hone par NULL",
+   "does": {
+    "en": "keeps students who have no attendance yet in a report",
+    "hi": "बिना हाज़िरी वाले छात्रों को भी रिपोर्ट में रखता है",
+    "hinglish": "bina attendance wale students ko bhi report mein rakhta hai"
+   },
+   "where": {
+    "en": "students s LEFT JOIN attendance a ON a.roll_no = s.roll_no",
+    "hi": "students s LEFT JOIN attendance a ON a.roll_no = s.roll_no",
+    "hinglish": "students s LEFT JOIN attendance a ON a.roll_no = s.roll_no"
+   }
+  }
+ ],
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a classmate why the giant attendance sheet was split into three tables, and how you get the full report back.",
+   "hi": "एक सहपाठी को समझाओ कि बड़ी हाज़िरी शीट को तीन तालिकाओं में क्यों बाँटा गया, और पूरी रिपोर्ट वापस कैसे मिलती है।",
+   "hinglish": "Ek classmate ko samjhao ki badi attendance sheet ko teen tables mein kyun baanta gaya, aur poori report wapas kaise milti hai."
+  },
+  "checklist": [
+   {
+    "en": "Repeated facts caused update, insert and delete anomalies.",
+    "hi": "दोहराए तथ्यों से अपडेट, इंसर्ट और डिलीट विसंगतियाँ हुईं।",
+    "hinglish": "Repeated facts se update, insert aur delete anomalies hui."
+   },
+   {
+    "en": "students, classes and attendance each store one kind of fact, linked by keys.",
+    "hi": "students, classes और attendance हर एक तरह का तथ्य रखती हैं, कुंजियों से जुड़ी।",
+    "hinglish": "students, classes aur attendance har ek tarah ka fact rakhti hain, keys se judi."
+   },
+   {
+    "en": "2NF and 3NF moved name to students and class_teacher to classes.",
+    "hi": "2NF और 3NF ने name को students में और class_teacher को classes में भेजा।",
+    "hinglish": "2NF aur 3NF ne name ko students mein aur class_teacher ko classes mein bheja."
+   },
+   {
+    "en": "JOIN rebuilds the report; LEFT JOIN keeps students with no attendance yet.",
+    "hi": "JOIN रिपोर्ट फिर बनाता है; LEFT JOIN बिना हाज़िरी वाले छात्रों को भी रखता है।",
+    "hinglish": "JOIN report phir banata hai; LEFT JOIN bina attendance wale students ko bhi rakhta hai."
+   }
+  ]
+ },
+ "try": {
+  "mission": {
+   "en": "Take a real flat list from school life — the library issue register or the sports-day entries — and write its columns. Find one update, one insert and one delete anomaly, then split it into tables with primary and foreign keys and write the JOIN that rebuilds the original view.",
+   "hi": "स्कूल जीवन की एक असली सपाट सूची लो — पुस्तकालय का निर्गम रजिस्टर या खेल-दिवस की प्रविष्टियाँ — और उसके स्तंभ लिखो। एक अपडेट, एक इंसर्ट और एक डिलीट विसंगति ढूँढो, फिर उसे प्राइमरी और फ़ॉरेन कुंजियों वाली तालिकाओं में बाँटो और वह JOIN लिखो जो मूल दृश्य वापस बनाए।",
+   "hinglish": "School life ki ek asli flat list lo — library issue register ya sports-day entries — aur uske columns likho. Ek update, ek insert aur ek delete anomaly dhoondho, phir use primary aur foreign keys wali tables mein baanto aur woh JOIN likho jo original view wapas banaye."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {
+     "en": "Match each anomaly to its example.",
+     "hi": "हर विसंगति को उसके उदाहरण से मिलाओ।",
+     "hinglish": "Har anomaly ko uske example se milao."
+    },
+    "options": {
+     "left": [
+      {
+       "en": "Update anomaly",
+       "hi": "अपडेट विसंगति",
+       "hinglish": "Update anomaly"
+      },
+      {
+       "en": "Insert anomaly",
+       "hi": "इंसर्ट विसंगति",
+       "hinglish": "Insert anomaly"
+      },
+      {
+       "en": "Delete anomaly",
+       "hi": "डिलीट विसंगति",
+       "hinglish": "Delete anomaly"
+      }
+     ],
+     "right": [
+      {
+       "en": "Clearing old attendance removes the only record of a class teacher",
+       "hi": "पुरानी हाज़िरी मिटाने से कक्षा-अध्यापक का इकलौता रिकॉर्ड मिट जाता है",
+       "hinglish": "Purani attendance delete karne se class teacher ka ikloota record mit jaata hai"
+      },
+      {
+       "en": "A phone number must be changed in 180 rows",
+       "hi": "एक फ़ोन नंबर 180 पंक्तियों में बदलना पड़ता है",
+       "hinglish": "Ek phone number 180 rows mein badalna padta hai"
+      },
+      {
+       "en": "A new student cannot be recorded until their first attendance",
+       "hi": "नया छात्र पहली हाज़िरी तक दर्ज नहीं हो सकता",
+       "hinglish": "Naya student pehli attendance tak record nahi ho sakta"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "All three come from storing student, class and daily facts in one row.",
+     "hi": "तीनों छात्र, कक्षा और रोज़ के तथ्य एक पंक्ति में रखने से आती हैं।",
+     "hinglish": "Teeno student, class aur daily facts ek row mein rakhne se aati hain."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "attendance(roll_no, date, name, present) has the key (roll_no, date). Which rule does the name column break?",
+     "hi": "attendance(roll_no, date, name, present) की कुंजी (roll_no, date) है। name स्तंभ कौन-सा नियम तोड़ता है?",
+     "hinglish": "attendance(roll_no, date, name, present) ki key (roll_no, date) hai. name column kaunsa rule todta hai?"
+    },
+    "options": [
+     {
+      "en": "2NF — it depends on only part of the key (roll_no)",
+      "hi": "2NF — यह कुंजी के सिर्फ़ एक हिस्से (roll_no) पर निर्भर है",
+      "hinglish": "2NF — yeh key ke sirf ek hisse (roll_no) par depend hai"
+     },
+     {
+      "en": "1NF — it holds two values",
+      "hi": "1NF — इसमें दो मान हैं",
+      "hinglish": "1NF — ismein do values hain"
+     },
+     {
+      "en": "No rule; it is fine",
+      "hi": "कोई नियम नहीं; यह ठीक है",
+      "hinglish": "Koi rule nahi; yeh theek hai"
+     },
+     {
+      "en": "It makes the key too long",
+      "hi": "इससे कुंजी बहुत लंबी हो जाती है",
+      "hinglish": "Isse key bahut lambi ho jaati hai"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "The name is the same on every date, so it is a fact about the student. Move it to students.",
+     "hi": "नाम हर तारीख़ पर एक ही है, इसलिए यह छात्र का तथ्य है। इसे students में ले जाओ।",
+     "hinglish": "Naam har date par ek hi hai, isliye yeh student ka fact hai. Ise students mein le jaao."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "students(roll_no, name, class_id, class_teacher): class_teacher depends on class_id, not on roll_no directly. What is the fix?",
+     "hi": "students(roll_no, name, class_id, class_teacher): class_teacher class_id पर निर्भर है, सीधे roll_no पर नहीं। सुधार क्या है?",
+     "hinglish": "students(roll_no, name, class_id, class_teacher): class_teacher class_id par depend hai, seedhe roll_no par nahi. Fix kya hai?"
+    },
+    "options": [
+     {
+      "en": "Move class_teacher into a classes table keyed by class_id (3NF)",
+      "hi": "class_teacher को class_id कुंजी वाली classes तालिका में ले जाओ (3NF)",
+      "hinglish": "class_teacher ko class_id key wali classes table mein le jaao (3NF)"
+     },
+     {
+      "en": "Add class_teacher to attendance too",
+      "hi": "class_teacher को attendance में भी जोड़ो",
+      "hinglish": "class_teacher ko attendance mein bhi jodo"
+     },
+     {
+      "en": "Delete the class_id column",
+      "hi": "class_id स्तंभ हटा दो",
+      "hinglish": "class_id column hata do"
+     },
+     {
+      "en": "Make class_teacher the primary key",
+      "hi": "class_teacher को प्राइमरी कुंजी बनाओ",
+      "hinglish": "class_teacher ko primary key banao"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "A column that depends on another non-key column is a transitive dependency; 3NF moves it to the table where it is a fact about the key.",
+     "hi": "जो स्तंभ किसी दूसरे गैर-कुंजी स्तंभ पर निर्भर हो वह सकर्मक निर्भरता है; 3NF उसे उस तालिका में ले जाता है जहाँ वह कुंजी का तथ्य है।",
+     "hinglish": "Jo column kisi doosre non-key column par depend ho woh transitive dependency hai; 3NF use us table mein le jaata hai jahan woh key ka fact hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "New situation: the library wants a list of every student with the number of books they have borrowed, including students who have borrowed none. Which query shape?",
+     "hi": "नई स्थिति: पुस्तकालय को हर छात्र की सूची चाहिए जिसमें उनकी ली गई किताबों की संख्या हो, उन छात्रों समेत जिन्होंने कोई नहीं ली। कौन-सा क्वेरी ढाँचा?",
+     "hinglish": "Nayi situation: library ko har student ki list chahiye jismein unki li gayi books ki sankhya ho, un students samet jinhone koi nahi li. Kaunsa query shape?"
+    },
+    "options": [
+     {
+      "en": "students LEFT JOIN loans … GROUP BY student, counting loans",
+      "hi": "students LEFT JOIN loans … GROUP BY student, loans गिनते हुए",
+      "hinglish": "students LEFT JOIN loans … GROUP BY student, loans ginte hue"
+     },
+     {
+      "en": "students INNER JOIN loans … GROUP BY student",
+      "hi": "students INNER JOIN loans … GROUP BY student",
+      "hinglish": "students INNER JOIN loans … GROUP BY student"
+     },
+     {
+      "en": "SELECT * FROM loans",
+      "hi": "SELECT * FROM loans",
+      "hinglish": "SELECT * FROM loans"
+     },
+     {
+      "en": "Copy every student into the loans table",
+      "hi": "हर छात्र को loans तालिका में कॉपी करो",
+      "hinglish": "Har student ko loans table mein copy karo"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "INNER JOIN would drop students with no loans. LEFT JOIN keeps them; COUNT(l.book_id) then gives 0 for them, because COUNT of a column ignores NULLs.",
+     "hi": "INNER JOIN बिना किताब वाले छात्रों को छोड़ देगा। LEFT JOIN उन्हें रखता है; फिर COUNT(l.book_id) उनके लिए 0 देता है, क्योंकि स्तंभ का COUNT NULL को नहीं गिनता।",
+     "hinglish": "INNER JOIN bina book wale students ko drop kar dega. LEFT JOIN unhe rakhta hai; phir COUNT(l.book_id) unke liye 0 deta hai, kyunki column ka COUNT NULL ko nahi ginta."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "order",
+    "prompt": {
+     "en": "Order the steps to normalise a flat register.",
+     "hi": "सपाट रजिस्टर का सामान्यीकरण करने के कदम क्रम में लगाओ।",
+     "hinglish": "Flat register ko normalise karne ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "List the columns and spot repeated facts",
+      "hi": "स्तंभ लिखो और दोहराए तथ्य पहचानो",
+      "hinglish": "Columns likho aur repeated facts pehchaano"
+     },
+     {
+      "en": "Make each cell hold one value (1NF)",
+      "hi": "हर खाने में एक मान रखो (1NF)",
+      "hinglish": "Har cell mein ek value rakho (1NF)"
+     },
+     {
+      "en": "Move columns that depend on part of the key (2NF)",
+      "hi": "कुंजी के हिस्से पर निर्भर स्तंभ हटाओ (2NF)",
+      "hinglish": "Key ke hisse par depend columns hatao (2NF)"
+     },
+     {
+      "en": "Move columns that depend on non-key columns (3NF)",
+      "hi": "गैर-कुंजी स्तंभों पर निर्भर स्तंभ हटाओ (3NF)",
+      "hinglish": "Non-key columns par depend columns hatao (3NF)"
+     },
+     {
+      "en": "Write the JOIN that rebuilds the report",
+      "hi": "रिपोर्ट फिर बनाने वाला JOIN लिखो",
+      "hinglish": "Report phir banane wala JOIN likho"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "explain": {
+     "en": "Each normal form builds on the one before it.",
+     "hi": "हर सामान्य रूप पिछले पर टिका है।",
+     "hinglish": "Har normal form pichhle wale par tika hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are good primary keys? (choose all)",
+     "hi": "कौन-सी अच्छी प्राइमरी कुंजियाँ हैं? (सभी चुनो)",
+     "hinglish": "Kaunsi acchi primary keys hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "roll_no in students",
+      "hi": "students में roll_no",
+      "hinglish": "students mein roll_no"
+     },
+     {
+      "en": "(roll_no, date) in attendance",
+      "hi": "attendance में (roll_no, date)",
+      "hinglish": "attendance mein (roll_no, date)"
+     },
+     {
+      "en": "name in students",
+      "hi": "students में name",
+      "hinglish": "students mein name"
+     },
+     {
+      "en": "present in attendance",
+      "hi": "attendance में present",
+      "hinglish": "attendance mein present"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": {
+     "en": "A key must be unique for every row. Two students can share a name, and present is only 1 or 0.",
+     "hi": "कुंजी हर पंक्ति के लिए अनूठी होनी चाहिए। दो छात्रों का नाम एक हो सकता है, और present सिर्फ़ 1 या 0 है।",
+     "hinglish": "Key har row ke liye unique honi chahiye. Do students ka naam ek ho sakta hai, aur present sirf 1 ya 0 hai."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "topics": [
+  "data.modelling-keys",
+  "data.sql-join-group",
+  "data.databases"
+ ],
+ "sources": [
+  {
+   "title": "E. F. Codd, A Relational Model of Data for Large Shared Data Banks (Communications of the ACM, 1970)",
+   "url": "https://dl.acm.org/doi/10.1145/362384.362685",
+   "licence": "fact reference"
+  },
+  {
+   "title": "SQLite documentation — SELECT (joins)",
+   "url": "https://www.sqlite.org/lang_select.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "CBSE Academic — Senior Secondary curriculum (Computer Science)",
+   "url": "https://cbseacademic.nic.in/curriculum_2025.html",
+   "licence": "fact reference"
+  }
+ ]
+}

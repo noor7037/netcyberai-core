@@ -1,0 +1,844 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.data.05",
+ "level": 2,
+ "classes": [
+  6,
+  7,
+  8
+ ],
+ "unit": "data",
+ "title": {
+  "en": "Project: a classroom budget tracker",
+  "hi": "प्रोजेक्ट: कक्षा का बजट ट्रैकर",
+  "hinglish": "Project: classroom budget tracker"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L2.data.04"
+ ],
+ "topics": [
+  "data.tables",
+  "ds.formulas",
+  "ds.charts"
+ ],
+ "outcomes": [
+  {
+   "en": "Arrange monthly spending as structured data: one row per month, one column per item",
+   "hi": "मासिक ख़र्च को व्यवस्थित डेटा में रख सकते हो: हर महीने की एक पंक्ति, हर चीज़ का एक कॉलम",
+   "hinglish": "Monthly kharch ko structured data mein rakh sakte ho: har mahine ki ek row, har item ka ek column"
+  },
+  {
+   "en": "Write SUM, AVERAGE and COUNT formulas with cell ranges",
+   "hi": "सेल रेंज के साथ SUM, AVERAGE और COUNT सूत्र लिख सकते हो",
+   "hinglish": "Cell range ke saath SUM, AVERAGE aur COUNT formulas likh sakte ho"
+  },
+  {
+   "en": "Choose a column or pie chart and check a result two ways",
+   "hi": "कॉलम या पाई चार्ट चुन सकते हो और नतीजे को दो तरह से जाँच सकते हो",
+   "hinglish": "Column ya pie chart chun sakte ho aur result ko do tarah se check kar sakte ho"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Structured data",
+   "en": "Data arranged in rows and columns, one fact per cell",
+   "hi": "पंक्तियों और कॉलम में रखा डेटा, हर सेल में एक बात",
+   "hinglish": "Rows aur columns mein rakha data, har cell mein ek baat",
+   "does": {
+    "en": "lets a computer sort, add and chart it",
+    "hi": "कंप्यूटर को उसे छाँटने, जोड़ने और चार्ट बनाने देता है",
+    "hinglish": "computer ko use sort, add aur chart karne deta hai"
+   },
+   "where": {
+    "en": "spreadsheets, databases, registers",
+    "hi": "स्प्रेडशीट, डेटाबेस, रजिस्टर",
+    "hinglish": "spreadsheets, databases, registers"
+   }
+  },
+  {
+   "term": "Cell reference",
+   "en": "The name of a cell from its column letter and row number, such as B2",
+   "hi": "कॉलम के अक्षर और पंक्ति की संख्या से सेल का नाम, जैसे B2",
+   "hinglish": "Column letter aur row number se cell ka naam, jaise B2",
+   "does": {
+    "en": "lets a formula use whatever number is in that cell",
+    "hi": "सूत्र को उस सेल की संख्या इस्तेमाल करने देता है",
+    "hinglish": "formula ko us cell ka number use karne deta hai"
+   },
+   "where": {
+    "en": "every spreadsheet formula",
+    "hi": "हर स्प्रेडशीट सूत्र",
+    "hinglish": "har spreadsheet formula"
+   }
+  },
+  {
+   "term": "Range",
+   "en": "A block of cells written with a colon, such as E2:E5",
+   "hi": "कोलन से लिखा सेलों का समूह, जैसे E2:E5",
+   "hinglish": "Colon se likha cells ka group, jaise E2:E5",
+   "does": {
+    "en": "names many cells at once",
+    "hi": "एक साथ कई सेल बताती है",
+    "hinglish": "ek saath kai cells batati hai"
+   },
+   "where": {
+    "en": "SUM, AVERAGE, COUNT and charts",
+    "hi": "SUM, AVERAGE, COUNT और चार्ट",
+    "hinglish": "SUM, AVERAGE, COUNT aur charts"
+   }
+  },
+  {
+   "term": "Formula",
+   "en": "An instruction in a cell that starts with = and calculates a result",
+   "hi": "सेल में = से शुरू होने वाला निर्देश जो नतीजा निकालता है",
+   "hinglish": "Cell mein = se shuru hone wala instruction jo result nikaalta hai",
+   "does": {
+    "en": "recalculates by itself when the data changes",
+    "hi": "डेटा बदलने पर अपने आप फिर से हिसाब लगाता है",
+    "hinglish": "data badalne par apne aap phir se calculate karta hai"
+   },
+   "where": {
+    "en": "Google Sheets, LibreOffice Calc, Excel",
+    "hi": "Google Sheets, LibreOffice Calc, Excel",
+    "hinglish": "Google Sheets, LibreOffice Calc, Excel"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "First make the notebook into structured data: every row is one month, every column is one kind of item, and every cell holds one number.",
+    "hi": "पहले कॉपी को व्यवस्थित डेटा बनाओ: हर पंक्ति एक महीना, हर कॉलम एक तरह की चीज़, और हर सेल में एक संख्या।",
+    "hinglish": "Pehle notebook ko structured data banao: har row ek mahina, har column ek tarah ka item, aur har cell mein ek number."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Here is row 2 of the sheet, July, filled in column by column.",
+    "hi": "यह शीट की पंक्ति 2 है, जुलाई, कॉलम-दर-कॉलम भरी हुई।",
+    "hinglish": "Yeh sheet ki row 2 hai, July, column by column bhari hui."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "month",
+      "label": {
+       "en": "A · Month",
+       "hi": "A · महीना",
+       "hinglish": "A · Month"
+      },
+      "icon": "📅",
+      "note": {
+       "en": "a label, not a number",
+       "hi": "एक नाम, संख्या नहीं",
+       "hinglish": "ek label, number nahi"
+      }
+     },
+     {
+      "id": "chart",
+      "label": {
+       "en": "B · Chart paper (₹)",
+       "hi": "B · चार्ट पेपर (₹)",
+       "hinglish": "B · Chart paper (₹)"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "one kind of item",
+       "hi": "एक तरह की चीज़",
+       "hinglish": "ek tarah ka item"
+      }
+     },
+     {
+      "id": "markers",
+      "label": {
+       "en": "C · Markers (₹)",
+       "hi": "C · मार्कर (₹)",
+       "hinglish": "C · Markers (₹)"
+      },
+      "icon": "🖍️",
+      "note": {
+       "en": "one kind of item",
+       "hi": "एक तरह की चीज़",
+       "hinglish": "ek tarah ka item"
+      }
+     },
+     {
+      "id": "glue",
+      "label": {
+       "en": "D · Glue (₹)",
+       "hi": "D · गोंद (₹)",
+       "hinglish": "D · Glue (₹)"
+      },
+      "icon": "🧴",
+      "note": {
+       "en": "one kind of item",
+       "hi": "एक तरह की चीज़",
+       "hinglish": "ek tarah ka item"
+      }
+     },
+     {
+      "id": "total",
+      "label": {
+       "en": "E · Month total (₹)",
+       "hi": "E · महीने का कुल (₹)",
+       "hinglish": "E · Month total (₹)"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "worked out by a formula",
+       "hi": "सूत्र से निकाला",
+       "hinglish": "formula se nikaala"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "month",
+      "chart",
+      "markers"
+     ],
+     [
+      "glue",
+      "total"
+     ]
+    ],
+    "links": [
+     {
+      "from": "glue",
+      "to": "total",
+      "label": {
+       "en": "added by SUM",
+       "hi": "SUM से जोड़ा",
+       "hinglish": "SUM se joda"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Cell A2 holds the label July. Labels go in the first column so every row says what it is about.",
+      "hi": "सेल A2 में नाम July है। नाम पहले कॉलम में रहते हैं ताकि हर पंक्ति बताए कि वह किस बारे में है।",
+      "hinglish": "Cell A2 mein label July hai. Labels pehle column mein rehte hain taaki har row bataye ki woh kis baare mein hai."
+     },
+     "focus": "month",
+     "values": {
+      "month": "Jul"
+     }
+    },
+    {
+     "narration": {
+      "en": "B2 is chart paper: ₹120. Only the number goes in, with no ₹ sign typed, so the sheet can add it.",
+      "hi": "B2 चार्ट पेपर है: ₹120। बस संख्या डालते हैं, ₹ का निशान टाइप किए बिना, ताकि शीट उसे जोड़ सके।",
+      "hinglish": "B2 chart paper hai: ₹120. Bas number daalte hain, ₹ ka sign type kiye bina, taaki sheet use jod sake."
+     },
+     "focus": "chart",
+     "values": {
+      "chart": "120"
+     }
+    },
+    {
+     "narration": {
+      "en": "C2 is markers, ₹90, and D2 is glue, ₹40.",
+      "hi": "C2 मार्कर है, ₹90, और D2 गोंद है, ₹40।",
+      "hinglish": "C2 markers hai, ₹90, aur D2 glue hai, ₹40."
+     },
+     "focus": "glue",
+     "values": {
+      "markers": "90",
+      "glue": "40"
+     }
+    },
+    {
+     "narration": {
+      "en": "In E2 you do not type 250. You type the formula =SUM(B2:D2), and the sheet adds B2, C2 and D2 for you.",
+      "hi": "E2 में तुम 250 टाइप नहीं करते। तुम सूत्र =SUM(B2:D2) लिखते हो, और शीट B2, C2 और D2 को तुम्हारे लिए जोड़ती है।",
+      "hinglish": "E2 mein tum 250 type nahi karte. Tum formula =SUM(B2:D2) likhte ho, aur sheet B2, C2 aur D2 ko tumhare liye jodti hai."
+     },
+     "focus": "total",
+     "values": {
+      "total": "=SUM(B2:D2) → 250"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "With the four month totals in E2 to E5, three formulas answer the teacher: SUM for the total, AVERAGE for the average month, COUNT for how many months.",
+    "hi": "E2 से E5 में चार महीनों के कुल के साथ, तीन सूत्र टीचर को जवाब देते हैं: कुल के लिए SUM, औसत महीने के लिए AVERAGE, कितने महीने के लिए COUNT।",
+    "hinglish": "E2 se E5 mein chaar mahinon ke total ke saath, teen formulas teacher ko jawab dete hain: total ke liye SUM, average mahine ke liye AVERAGE, kitne mahine ke liye COUNT."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "The month totals are July 250, August 170, September 320 and October 210.",
+    "hi": "महीनों के कुल हैं: जुलाई 250, अगस्त 170, सितंबर 320 और अक्टूबर 210।",
+    "hinglish": "Mahinon ke total hain: July 250, August 170, September 320 aur October 210."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "totals",
+      "label": {
+       "en": "E2:E5 · month totals",
+       "hi": "E2:E5 · महीनों के कुल",
+       "hinglish": "E2:E5 · month totals"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "250, 170, 320, 210",
+       "hi": "250, 170, 320, 210",
+       "hinglish": "250, 170, 320, 210"
+      }
+     },
+     {
+      "id": "sum",
+      "label": {
+       "en": "E6 · =SUM(E2:E5)",
+       "hi": "E6 · =SUM(E2:E5)",
+       "hinglish": "E6 · =SUM(E2:E5)"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "adds every number in the range",
+       "hi": "रेंज की हर संख्या जोड़ता है",
+       "hinglish": "range ka har number jodta hai"
+      }
+     },
+     {
+      "id": "avg",
+      "label": {
+       "en": "E7 · =AVERAGE(E2:E5)",
+       "hi": "E7 · =AVERAGE(E2:E5)",
+       "hinglish": "E7 · =AVERAGE(E2:E5)"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "total ÷ how many numbers",
+       "hi": "कुल ÷ कितनी संख्याएँ",
+       "hinglish": "total ÷ kitne numbers"
+      }
+     },
+     {
+      "id": "count",
+      "label": {
+       "en": "E8 · =COUNT(E2:E5)",
+       "hi": "E8 · =COUNT(E2:E5)",
+       "hinglish": "E8 · =COUNT(E2:E5)"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "how many cells hold numbers",
+       "hi": "कितने सेल में संख्याएँ हैं",
+       "hinglish": "kitne cells mein numbers hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "totals"
+     ],
+     [
+      "sum",
+      "avg",
+      "count"
+     ]
+    ],
+    "links": [
+     {
+      "from": "totals",
+      "to": "sum"
+     },
+     {
+      "from": "totals",
+      "to": "avg"
+     },
+     {
+      "from": "totals",
+      "to": "count"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "E2:E5 is a range: every cell from E2 down to E5. One range names all four month totals at once.",
+      "hi": "E2:E5 एक रेंज है: E2 से नीचे E5 तक हर सेल। एक रेंज चारों महीनों के कुल को एक साथ बताती है।",
+      "hinglish": "E2:E5 ek range hai: E2 se neeche E5 tak har cell. Ek range chaaron mahinon ke total ko ek saath batati hai."
+     },
+     "focus": "totals"
+    },
+    {
+     "narration": {
+      "en": "=SUM(E2:E5) adds them: 250 + 170 + 320 + 210 = 950. The class spent ₹950 in the term.",
+      "hi": "=SUM(E2:E5) उन्हें जोड़ता है: 250 + 170 + 320 + 210 = 950। क्लास ने टर्म में ₹950 ख़र्च किए।",
+      "hinglish": "=SUM(E2:E5) unhe jodta hai: 250 + 170 + 320 + 210 = 950. Class ne term mein ₹950 kharch kiye."
+     },
+     "focus": "sum",
+     "values": {
+      "sum": "950"
+     }
+    },
+    {
+     "narration": {
+      "en": "=AVERAGE(E2:E5) divides the total by the number of values: 950 ÷ 4 = 237.5. An average month cost ₹237.50.",
+      "hi": "=AVERAGE(E2:E5) कुल को संख्याओं की गिनती से भाग देता है: 950 ÷ 4 = 237.5। औसत महीना ₹237.50 का रहा।",
+      "hinglish": "=AVERAGE(E2:E5) total ko values ki ginti se divide karta hai: 950 ÷ 4 = 237.5. Average mahina ₹237.50 ka raha."
+     },
+     "focus": "avg",
+     "values": {
+      "avg": "237.5"
+     }
+    },
+    {
+     "narration": {
+      "en": "=COUNT(E2:E5) counts the cells that hold numbers: 4 months. Add November in row 6 and widen the range to E2:E6, and all three update themselves.",
+      "hi": "=COUNT(E2:E5) संख्या वाले सेल गिनता है: 4 महीने। पंक्ति 6 में नवंबर जोड़ो और रेंज E2:E6 कर दो, तो तीनों अपने आप बदल जाते हैं।",
+      "hinglish": "=COUNT(E2:E5) number wale cells ginta hai: 4 mahine. Row 6 mein November jodo aur range E2:E6 kar do, to teeno apne aap update ho jaate hain."
+     },
+     "focus": "count",
+     "values": {
+      "count": "4"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Pick the chart that answers the question: a column chart compares months; a pie chart shows each item's share of the whole term.",
+    "hi": "वह चार्ट चुनो जो सवाल का जवाब दे: कॉलम चार्ट महीनों की तुलना करता है; पाई चार्ट पूरे टर्म में हर चीज़ का हिस्सा दिखाता है।",
+    "hinglish": "Woh chart chuno jo question ka jawab de: column chart mahinon ko compare karta hai; pie chart poore term mein har item ka hissa dikhata hai."
+   },
+   "visual": "compare:📊 Column chart: one bar per month; September (₹320) is the tallest, August (₹170) the shortest|🥧 Pie chart: chart paper ₹450, markers ₹340, glue ₹160, slices of the whole ₹950",
+   "narration": {
+    "en": "Select the Month column and the Total column, then insert a column chart. For the pie, use the three item totals, because a pie only makes sense when the slices add up to one whole.",
+    "hi": "महीना और कुल वाले कॉलम चुनो, फिर कॉलम चार्ट डालो। पाई के लिए तीनों चीज़ों के कुल लो, क्योंकि पाई तभी सही है जब टुकड़े मिलकर एक पूरा बनें।",
+    "hinglish": "Month aur Total wale columns select karo, phir column chart insert karo. Pie ke liye teeno items ke total lo, kyunki pie tabhi sahi hai jab tukde milkar ek poora banein."
+   }
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Check the result two different ways. If both routes give the same number, you can trust the sheet.",
+    "hi": "नतीजे को दो अलग तरीक़ों से जाँचो। अगर दोनों रास्ते एक ही संख्या दें, तो शीट पर भरोसा कर सकते हो।",
+    "hinglish": "Result ko do alag tareekon se check karo. Agar dono raaste ek hi number dein, to sheet par bharosa kar sakte ho."
+   },
+   "visual": "flow:➕ Add the rows: 250 + 170 + 320 + 210 = 950|➕ Add the columns: 450 + 340 + 160 = 950|✔️ Both give 950|🔁 Average × count: 237.5 × 4 = 950|🔍 Spot a typo: is any month far bigger than the rest?",
+   "narration": {
+    "en": "A spreadsheet adds a mistyped 1200 as happily as a correct 120. Checking catches the mistakes the formula cannot see.",
+    "hi": "स्प्रेडशीट ग़लत टाइप किए 1200 को भी सही 120 जितनी ख़ुशी से जोड़ देती है। जाँच उन ग़लतियों को पकड़ती है जो सूत्र नहीं देख सकता।",
+    "hinglish": "Spreadsheet galat type kiye 1200 ko bhi sahi 120 jitni khushi se jod deti hai. Checking un galtiyon ko pakadti hai jo formula nahi dekh sakta."
+   }
+  }
+ ],
+ "play": {
+  "lab": "sheet-lab",
+  "config": {
+   "tab": "sheet"
+  },
+  "goal": {
+   "en": "Write the Total and Average formulas in the yellow cells, the same SUM and AVERAGE you used in the budget tracker.",
+   "hi": "पीले सेल में कुल और औसत के सूत्र लिखो, वही SUM और AVERAGE जो तुमने बजट ट्रैकर में इस्तेमाल किए।",
+   "hinglish": "Yellow cells mein Total aur Average ke formulas likho, wahi SUM aur AVERAGE jo tumne budget tracker mein use kiye."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "Why formulas, not typed answers",
+    "hi": "सूत्र क्यों, टाइप किए जवाब क्यों नहीं",
+    "hinglish": "Formulas kyun, type kiye answers kyun nahi"
+   },
+   "body": {
+    "en": "A formula starts with = and uses cell references such as B2 and ranges such as B2:D2, not the numbers themselves. When a bill changes, every formula that uses that cell recalculates at once. SUM adds the numbers in a range, AVERAGE divides their total by how many there are, and COUNT counts how many cells hold numbers (it skips text and empty cells). Typing the answer yourself would go out of date the moment a number changed.",
+    "hi": "सूत्र = से शुरू होता है और ख़ुद संख्याओं की जगह B2 जैसे सेल रेफ़रेंस और B2:D2 जैसी रेंज इस्तेमाल करता है। कोई बिल बदले तो उस सेल को इस्तेमाल करने वाला हर सूत्र तुरंत फिर से हिसाब लगाता है। SUM रेंज की संख्याएँ जोड़ता है, AVERAGE उनके कुल को उनकी गिनती से भाग देता है, और COUNT गिनता है कि कितने सेल में संख्याएँ हैं (टेक्स्ट और ख़ाली सेल छोड़ देता है)। जवाब ख़ुद टाइप करोगे तो संख्या बदलते ही वह पुराना हो जाएगा।",
+    "hinglish": "Formula = se shuru hota hai aur khud numbers ki jagah B2 jaise cell references aur B2:D2 jaisi ranges use karta hai. Koi bill badle to us cell ko use karne wala har formula turant phir se calculate karta hai. SUM range ke numbers jodta hai, AVERAGE unke total ko unki ginti se divide karta hai, aur COUNT ginta hai ki kitne cells mein numbers hain (text aur khaali cells chhod deta hai). Jawab khud type karoge to number badalte hi woh purana ho jaayega."
+   },
+   "analogy": {
+    "en": "A formula is like a standing instruction to the monitor: “Whenever a new bill comes, redo the total.” You give the instruction once, and it is followed every time.",
+    "hi": "सूत्र मॉनिटर को दिए स्थायी निर्देश जैसा है: “जब भी नया बिल आए, कुल फिर से निकालो।” निर्देश एक बार देते हो, और वह हर बार माना जाता है।",
+    "hinglish": "Formula monitor ko diye standing instruction jaisa hai: “Jab bhi naya bill aaye, total phir se nikaalo.” Instruction ek baar dete ho, aur woh har baar follow hota hai."
+   },
+   "limit": {
+    "en": "A monitor would notice that ₹1,200 for glue looks wrong. A formula never questions its inputs; it only calculates.",
+    "hi": "मॉनिटर देख लेता कि गोंद के ₹1,200 ग़लत लग रहे हैं। सूत्र कभी अपने इनपुट पर सवाल नहीं करता; बस हिसाब लगाता है।",
+    "hinglish": "Monitor dekh leta ki glue ke ₹1,200 galat lag rahe hain. Formula kabhi apne input par sawaal nahi karta; bas calculate karta hai."
+   },
+   "realExample": {
+    "en": "Many shops, school offices and housing societies keep their accounts in spreadsheets such as Google Sheets or LibreOffice Calc, using the same SUM and AVERAGE.",
+    "hi": "कई दुकानें, स्कूल ऑफ़िस और हाउसिंग सोसाइटी अपना हिसाब Google Sheets या LibreOffice Calc जैसी स्प्रेडशीट में रखते हैं, इन्हीं SUM और AVERAGE से।",
+    "hinglish": "Kai dukaanein, school offices aur housing societies apna hisaab Google Sheets ya LibreOffice Calc jaisi spreadsheets mein rakhte hain, inhi SUM aur AVERAGE se."
+   }
+  },
+  {
+   "heading": {
+    "en": "Reading the numbers honestly",
+    "hi": "संख्याओं को ईमानदारी से पढ़ना",
+    "hinglish": "Numbers ko imaandaari se padhna"
+   },
+   "body": {
+    "en": "The average, ₹237.50, is not any real month: no month cost exactly that. It summarises the term in one number, but it hides the spread from ₹170 to ₹320. So report the average together with the highest and lowest months. A column chart makes the spread easy to see; a pie chart answers a different question, which item took the biggest share.",
+    "hi": "औसत, ₹237.50, कोई असली महीना नहीं है: किसी महीने में ठीक इतना नहीं लगा। यह पूरे टर्म को एक संख्या में बताता है, पर ₹170 से ₹320 तक का फैलाव छिपा देता है। इसलिए औसत के साथ सबसे ऊँचा और सबसे नीचा महीना भी बताओ। कॉलम चार्ट फैलाव आसानी से दिखाता है; पाई चार्ट दूसरे सवाल का जवाब देता है, किस चीज़ का हिस्सा सबसे बड़ा था।",
+    "hinglish": "Average, ₹237.50, koi asli mahina nahi hai: kisi mahine mein theek itna nahi laga. Yeh poore term ko ek number mein batata hai, par ₹170 se ₹320 tak ka spread chhupa deta hai. Isliye average ke saath sabse ooncha aur sabse neecha mahina bhi batao. Column chart spread aasaani se dikhata hai; pie chart doosre question ka jawab deta hai, kis item ka hissa sabse bada tha."
+   },
+   "analogy": {
+    "en": "Saying “on average, each of us is 140 cm tall” describes the class, but no one may be exactly 140 cm, and it does not tell you who is tallest.",
+    "hi": "“औसतन हम सब 140 सेमी लंबे हैं” कहना क्लास के बारे में बताता है, पर हो सकता है कोई ठीक 140 सेमी न हो, और इससे पता नहीं चलता कि सबसे लंबा कौन है।",
+    "hinglish": "“Average mein hum sab 140 cm lambe hain” kehna class ke baare mein batata hai, par ho sakta hai koi theek 140 cm na ho, aur isse pata nahi chalta ki sabse lamba kaun hai."
+   },
+   "limit": {
+    "en": "Heights are measured once; spending keeps changing, so the budget's average must be worked out again each month, which the formula does for you.",
+    "hi": "लंबाई एक बार नापी जाती है; ख़र्च बदलता रहता है, इसलिए बजट का औसत हर महीने फिर निकालना पड़ता है, जो सूत्र तुम्हारे लिए करता है।",
+    "hinglish": "Height ek baar naapi jaati hai; kharch badalta rehta hai, isliye budget ka average har mahine phir nikaalna padta hai, jo formula tumhare liye karta hai."
+   },
+   "realExample": {
+    "en": "Family monthly budgets work the same way: groceries, milk, electricity and mobile recharge in columns, months in rows, and a total at the bottom.",
+    "hi": "घर का मासिक बजट भी ऐसे ही चलता है: किराना, दूध, बिजली और मोबाइल रिचार्ज कॉलम में, महीने पंक्तियों में, और नीचे कुल।",
+    "hinglish": "Ghar ka monthly budget bhi aise hi chalta hai: kirana, doodh, bijli aur mobile recharge columns mein, mahine rows mein, aur neeche total."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Make a real budget tracker for one thing you spend on, such as stationery or a class trip fund, for at least three months. Use SUM, AVERAGE and COUNT, add one chart, and check the total two ways.",
+   "hi": "किसी एक ख़र्च के लिए, जैसे स्टेशनरी या क्लास ट्रिप फ़ंड, कम से कम तीन महीने का असली बजट ट्रैकर बनाओ। SUM, AVERAGE और COUNT इस्तेमाल करो, एक चार्ट जोड़ो, और कुल को दो तरह से जाँचो।",
+   "hinglish": "Kisi ek kharch ke liye, jaise stationery ya class trip fund, kam se kam teen mahine ka asli budget tracker banao. SUM, AVERAGE aur COUNT use karo, ek chart jodo, aur total ko do tarah se check karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {
+     "en": "August is in row 3 (chart paper in B3, markers in C3, glue in D3). Which formula gives August's total?",
+     "hi": "अगस्त पंक्ति 3 में है (चार्ट पेपर B3, मार्कर C3, गोंद D3)। कौन-सा सूत्र अगस्त का कुल देगा?",
+     "hinglish": "August row 3 mein hai (chart paper B3, markers C3, glue D3). Kaunsa formula August ka total dega?"
+    },
+    "options": [
+     "=SUM(B3:D3)",
+     "=SUM(B2:B5)",
+     "=AVERAGE(B3:D3)",
+     "SUM B3 D3"
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "=SUM(B3:D3) adds the three cells of row 3: 80 + 60 + 30 = 170. B2:B5 would add chart paper for all months, and a formula must start with =.",
+     "hi": "=SUM(B3:D3) पंक्ति 3 के तीन सेल जोड़ता है: 80 + 60 + 30 = 170। B2:B5 सभी महीनों का चार्ट पेपर जोड़ता, और सूत्र = से शुरू होना चाहिए।",
+     "hinglish": "=SUM(B3:D3) row 3 ke teen cells jodta hai: 80 + 60 + 30 = 170. B2:B5 saare mahinon ka chart paper jodta, aur formula = se shuru hona chahiye."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each function with what it does.",
+     "hi": "हर फ़ंक्शन को उसके काम से मिलाओ।",
+     "hinglish": "Har function ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "SUM",
+      "AVERAGE",
+      "COUNT"
+     ],
+     "right": [
+      {
+       "en": "Counts how many cells hold numbers",
+       "hi": "गिनता है कितने सेल में संख्याएँ हैं",
+       "hinglish": "Ginta hai kitne cells mein numbers hain"
+      },
+      {
+       "en": "Adds all the numbers",
+       "hi": "सभी संख्याएँ जोड़ता है",
+       "hinglish": "Saare numbers jodta hai"
+      },
+      {
+       "en": "Divides the total by how many numbers there are",
+       "hi": "कुल को संख्याओं की गिनती से भाग देता है",
+       "hinglish": "Total ko numbers ki ginti se divide karta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "SUM adds, AVERAGE is total ÷ count, COUNT counts the number cells.",
+     "hi": "SUM जोड़ता है, AVERAGE कुल ÷ गिनती है, COUNT संख्या वाले सेल गिनता है।",
+     "hinglish": "SUM jodta hai, AVERAGE total ÷ count hai, COUNT number wale cells ginta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "November's total, ₹300, is added in E6. Which formula now gives the correct average, and what is it?",
+     "hi": "नवंबर का कुल, ₹300, E6 में जोड़ा गया। अब कौन-सा सूत्र सही औसत देगा, और वह कितना है?",
+     "hinglish": "November ka total, ₹300, E6 mein joda gaya. Ab kaunsa formula sahi average dega, aur woh kitna hai?"
+    },
+    "options": [
+     {
+      "en": "=AVERAGE(E2:E5), ₹237.50",
+      "hi": "=AVERAGE(E2:E5), ₹237.50",
+      "hinglish": "=AVERAGE(E2:E5), ₹237.50"
+     },
+     {
+      "en": "=AVERAGE(E2:E6), ₹250",
+      "hi": "=AVERAGE(E2:E6), ₹250",
+      "hinglish": "=AVERAGE(E2:E6), ₹250"
+     },
+     {
+      "en": "=SUM(E2:E6), ₹1,250",
+      "hi": "=SUM(E2:E6), ₹1,250",
+      "hinglish": "=SUM(E2:E6), ₹1,250"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "The range must grow to include E6. The total becomes 950 + 300 = 1,250, and 1,250 ÷ 5 = 250. ₹1,250 is the new total, not the average.",
+     "hi": "रेंज को E6 तक बढ़ाना होगा। कुल 950 + 300 = 1,250 हो जाता है, और 1,250 ÷ 5 = 250। ₹1,250 नया कुल है, औसत नहीं।",
+     "hinglish": "Range ko E6 tak badhana hoga. Total 950 + 300 = 1,250 ho jaata hai, aur 1,250 ÷ 5 = 250. ₹1,250 naya total hai, average nahi."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "short",
+    "prompt": {
+     "en": "What does =AVERAGE(B2:B4) show if B2 = 100, B3 = 200 and B4 = 300?",
+     "hi": "अगर B2 = 100, B3 = 200 और B4 = 300 है तो =AVERAGE(B2:B4) क्या दिखाएगा?",
+     "hinglish": "Agar B2 = 100, B3 = 200 aur B4 = 300 hai to =AVERAGE(B2:B4) kya dikhayega?"
+    },
+    "answer": [
+     "200",
+     "200.0",
+     "₹200"
+    ],
+    "explain": {
+     "en": "(100 + 200 + 300) ÷ 3 = 600 ÷ 3 = 200.",
+     "hi": "(100 + 200 + 300) ÷ 3 = 600 ÷ 3 = 200।",
+     "hinglish": "(100 + 200 + 300) ÷ 3 = 600 ÷ 3 = 200."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are good ways to check the budget's ₹950 total? (choose all)",
+     "hi": "बजट के ₹950 कुल को जाँचने के अच्छे तरीक़े कौन-से हैं? (सभी चुनो)",
+     "hinglish": "Budget ke ₹950 total ko check karne ke achhe tareeke kaunse hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Add the item columns and compare with the month totals",
+      "hi": "चीज़ों के कॉलम जोड़कर महीनों के कुल से मिलाओ",
+      "hinglish": "Item columns jodkar mahinon ke total se milao"
+     },
+     {
+      "en": "Check that average × count gives the total",
+      "hi": "जाँचो कि औसत × गिनती कुल देता है",
+      "hinglish": "Check karo ki average × count total deta hai"
+     },
+     {
+      "en": "Trust it because a computer made it",
+      "hi": "भरोसा करो क्योंकि कंप्यूटर ने बनाया",
+      "hinglish": "Bharosa karo kyunki computer ne banaya"
+     },
+     {
+      "en": "Look for a month that is far bigger than the others",
+      "hi": "ऐसा महीना ढूँढो जो बाक़ियों से बहुत बड़ा हो",
+      "hinglish": "Aisa mahina dhoondho jo baakiyon se bahut bada ho"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "explain": {
+     "en": "Two routes to the same total, and a look for odd values, catch typing mistakes. A formula is only as right as the numbers typed into it.",
+     "hi": "एक ही कुल तक दो रास्ते, और अजीब संख्याओं की तलाश, टाइपिंग की ग़लतियाँ पकड़ते हैं। सूत्र उतना ही सही है जितनी उसमें डाली संख्याएँ।",
+     "hinglish": "Ek hi total tak do raaste, aur ajeeb values ki talaash, typing ki galtiyan pakadte hain. Formula utna hi sahi hai jitne usme daale numbers."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "order",
+    "prompt": {
+     "en": "Put the steps of building the tracker in order.",
+     "hi": "ट्रैकर बनाने के चरण क्रम में लगाओ।",
+     "hinglish": "Tracker banane ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Insert a column chart",
+      "hi": "कॉलम चार्ट डालो",
+      "hinglish": "Column chart insert karo"
+     },
+     {
+      "en": "Type the headings: Month, Chart paper, Markers, Glue, Total",
+      "hi": "शीर्षक लिखो: महीना, चार्ट पेपर, मार्कर, गोंद, कुल",
+      "hinglish": "Headings likho: Month, Chart paper, Markers, Glue, Total"
+     },
+     {
+      "en": "Write =SUM for each month's total",
+      "hi": "हर महीने के कुल के लिए =SUM लिखो",
+      "hinglish": "Har mahine ke total ke liye =SUM likho"
+     },
+     {
+      "en": "Enter each month's bills as numbers",
+      "hi": "हर महीने के बिल संख्याओं में भरो",
+      "hinglish": "Har mahine ke bills numbers mein bharo"
+     },
+     {
+      "en": "Check the total two ways",
+      "hi": "कुल को दो तरह से जाँचो",
+      "hinglish": "Total ko do tarah se check karo"
+     }
+    ],
+    "answer": [
+     1,
+     3,
+     2,
+     0,
+     4
+    ],
+    "explain": {
+     "en": "Structure first (headings), then data, then formulas, then a chart, then a check.",
+     "hi": "पहले ढाँचा (शीर्षक), फिर डेटा, फिर सूत्र, फिर चार्ट, फिर जाँच।",
+     "hinglish": "Pehle structure (headings), phir data, phir formulas, phir chart, phir check."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q7",
+    "type": "lab-check",
+    "prompt": {
+     "en": "In the sheet lab, get all 4 yellow formula cells correct.",
+     "hi": "शीट लैब में चारों पीले सूत्र सेल सही करो।",
+     "hinglish": "Sheet lab mein chaaron yellow formula cells sahi karo."
+    },
+    "answer": {
+     "lab": "sheet-lab",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "The same SUM and AVERAGE with ranges that run your budget tracker.",
+     "hi": "रेंज के साथ वही SUM और AVERAGE जो तुम्हारा बजट ट्रैकर चलाते हैं।",
+     "hinglish": "Range ke saath wahi SUM aur AVERAGE jo tumhara budget tracker chalate hain."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence and Computational Thinking curriculum (Classes 6–8)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NCERT — Textbooks and e-resources",
+   "url": "https://ncert.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "LibreOffice Calc — Help: SUM, AVERAGE and COUNT functions",
+   "url": "https://help.libreoffice.org/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, your class monitor collects money every month for chart paper, markers and glue, and writes every bill in a notebook.",
+   "hi": "{{name}}, तुम्हारा क्लास मॉनिटर हर महीने चार्ट पेपर, मार्कर और गोंद के लिए पैसे इकट्ठा करता है, और हर बिल एक कॉपी में लिखता है।",
+   "hinglish": "{{name}}, tumhara class monitor har mahine chart paper, markers aur glue ke liye paise collect karta hai, aur har bill ek notebook mein likhta hai."
+  },
+  "question": {
+   "en": "At the end of term the teacher asks: how much did we spend in all, what was the average month, and which month cost the most? How can you answer in a minute, without adding by hand?",
+   "hi": "टर्म के आख़िर में टीचर पूछते हैं: कुल कितना ख़र्च हुआ, औसत महीना कितना रहा, और कौन-सा महीना सबसे महँगा था? बिना हाथ से जोड़े एक मिनट में कैसे जवाब दोगे?",
+   "hinglish": "Term ke aakhir mein teacher poochhte hain: kul kitna kharch hua, average mahina kitna raha, aur kaunsa mahina sabse mehenga tha? Bina haath se jode ek minute mein kaise jawab doge?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "July cost ₹250, August ₹170, September ₹320 and October ₹210. What is the average per month?",
+   "hi": "जुलाई में ₹250, अगस्त में ₹170, सितंबर में ₹320 और अक्टूबर में ₹210 लगे। हर महीने का औसत कितना है?",
+   "hinglish": "July mein ₹250, August mein ₹170, September mein ₹320 aur October mein ₹210 lage. Har mahine ka average kitna hai?"
+  },
+  "options": [
+   {
+    "en": "₹950",
+    "hi": "₹950",
+    "hinglish": "₹950"
+   },
+   {
+    "en": "₹237.50",
+    "hi": "₹237.50",
+    "hinglish": "₹237.50"
+   },
+   {
+    "en": "₹320",
+    "hi": "₹320",
+    "hinglish": "₹320"
+   },
+   {
+    "en": "₹245",
+    "hi": "₹245",
+    "hinglish": "₹245"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "Average = total ÷ number of months. 250 + 170 + 320 + 210 = 950, and 950 ÷ 4 = 237.5. ₹950 is the total, and ₹320 is the highest month, not the average.",
+   "hi": "औसत = कुल ÷ महीनों की संख्या। 250 + 170 + 320 + 210 = 950, और 950 ÷ 4 = 237.5। ₹950 कुल है, और ₹320 सबसे ऊँचा महीना है, औसत नहीं।",
+   "hinglish": "Average = total ÷ mahinon ki sankhya. 250 + 170 + 320 + 210 = 950, aur 950 ÷ 4 = 237.5. ₹950 total hai, aur ₹320 sabse ooncha mahina hai, average nahi."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to your class monitor how the budget tracker answers the teacher's three questions.",
+   "hi": "अपने क्लास मॉनिटर को समझाओ कि बजट ट्रैकर टीचर के तीनों सवालों का जवाब कैसे देता है।",
+   "hinglish": "Apne class monitor ko samjhao ki budget tracker teacher ke teeno questions ka jawab kaise deta hai."
+  },
+  "checklist": [
+   {
+    "en": "Each row is a month, each column an item, each cell one number.",
+    "hi": "हर पंक्ति एक महीना, हर कॉलम एक चीज़, हर सेल एक संख्या।",
+    "hinglish": "Har row ek mahina, har column ek item, har cell ek number."
+   },
+   {
+    "en": "=SUM(E2:E5) gives the total, =AVERAGE the average month, =COUNT how many months.",
+    "hi": "=SUM(E2:E5) कुल देता है, =AVERAGE औसत महीना, =COUNT कितने महीने।",
+    "hinglish": "=SUM(E2:E5) total deta hai, =AVERAGE average mahina, =COUNT kitne mahine."
+   },
+   {
+    "en": "A column chart shows which month cost the most.",
+    "hi": "कॉलम चार्ट दिखाता है कि कौन-सा महीना सबसे महँगा था।",
+    "hinglish": "Column chart dikhata hai ki kaunsa mahina sabse mehenga tha."
+   },
+   {
+    "en": "The total is checked two ways, because a formula trusts whatever is typed in.",
+    "hi": "कुल दो तरह से जाँचा जाता है, क्योंकि सूत्र जो भी टाइप हो उस पर भरोसा करता है।",
+    "hinglish": "Total do tarah se check hota hai, kyunki formula jo bhi type ho us par bharosa karta hai."
+   }
+  ]
+ }
+}

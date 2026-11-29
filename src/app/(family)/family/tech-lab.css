@@ -215,3 +215,57 @@ button.tl-opt { font: inherit; }
 /* A lesson's sources: each link a full 44 px target. */
 details .tl-outcomes a { display: inline-flex; align-items: center; min-height: 44px; }
 .tl details > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800; }
+
+/* C558: the one-page lesson */
+.tl-onepage { display: grid; gap: 14px; }
+.tl-onepage [data-block] { scroll-margin-block: 96px 160px; }
+.tl-idea h3 { font-size: 1.12rem; line-height: 1.4; }
+.tl-intro .tl-intro-first { font-weight: 800; font-size: 1.1rem; }
+.tl-intro p { margin: 0; font-weight: 700; line-height: 1.5; }
+.tl-beats { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tl-reading { outline: 3px solid #e8702a; outline-offset: 3px; border-radius: 1.25rem; }
+.tl-lab-inline .tl-labframe { width: 100%; min-height: 520px; border: 0; border-radius: 1rem; background: #fff; }
+.tl-practice-title { margin: 8px 0 0; font-size: 1.25rem; font-weight: 800; }
+.tl-band-player .tl-start { margin-top: 4px; }
+/* C558: a real object, its lit part and its parts list */
+.tl-stage-object { display: block; background: #fff; }
+.tl-stage-object.dark { background: #f4f6fb; color: #1c1b1a; }
+.tl-object { margin: 0; display: grid; gap: 8px; }
+.tl-object-pic { position: relative; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; border-radius: 12px; }
+.tl-object-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tl-object-hit { position: absolute; border: 3px solid #e8702a; border-radius: 10px; box-shadow: 0 0 0 4000px rgb(255 255 255 / 0.35), 0 0 0 5px rgb(232 112 42 / 0.3); transition: all 0.3s ease; }
+.tl-object figcaption { text-align: center; font-size: 0.95rem; }
+.tl-object-part { font-weight: 800; color: #b4500f; }
+.tl-object-parts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 0.8rem; }
+.tl-object-parts li { padding: 4px 10px; border-radius: 999px; background: #f4efe7; color: #1c1b1a; }
+.tl-object-parts li.on { background: #b4500f; color: #fff; font-weight: 800; }
+
+/* Real objects in 3D (C559): the model the child turns is the main picture; the labelled drawing and the real photo sit
+   below it on a phone and beside it from 1024 px. Without 3D the drawing is the main picture again. */
+.tl-object-stage { display: grid; gap: 12px; min-width: 0; }
+.tl-object-figs { display: grid; gap: 12px; min-width: 0; align-items: start; }
+.tl-object-fig { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.tl-object-fig .tl-object-pic { border: 1px solid var(--tl-line); background: #fff; }
+.tl-object.has3d .tl-object-fig:first-child .tl-object-pic { max-width: 340px; }
+.tl-object-photo .tl-object-pic { max-width: 520px; }
+.tl-object-tag { font-size: 0.78rem; font-weight: 800; color: var(--tl-muted); }
+.tl-object-credit { max-width: 100%; font-size: 0.75rem; line-height: 1.4; color: var(--tl-muted); text-align: center; overflow-wrap: anywhere; }
+.tl-object-credit a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #b4500f; font-weight: 700; text-decoration: underline; }
+.tl-object-credit a:focus-visible, .tl-o3d-btn:focus-visible { outline: 3px solid var(--tl-saffron); outline-offset: 2px; }
+.tl-o3d { position: relative; min-width: 0; display: grid; border-radius: 16px; overflow: hidden; border: 1px solid var(--tl-line); background: radial-gradient(circle at 50% 38%, #fff 0%, #fff 35%, var(--tl-sunk) 100%); }
+.tl-o3d-canvas { display: block; width: 100%; aspect-ratio: 5 / 4; max-height: 70vh; cursor: grab; }
+.tl-o3d-canvas:active { cursor: grabbing; }
+.tl-o3d-note { margin: 0; padding: 8px 12px; border-top: 1px solid var(--tl-line); background: var(--tl-card); color: var(--tl-ink); font-size: 0.85rem; text-align: center; overflow-wrap: anywhere; }
+.tl-o3d-note b { color: #b4500f; }
+.tl-o3d-ask { display: flex; justify-content: center; }
+.tl-o3d-btn { flex: 0 1 auto; gap: 8px; }
+@media (min-width: 640px) {
+  .tl-o3d-canvas { aspect-ratio: 4 / 3; }
+  .tl-object.has3d.hasphoto .tl-object-figs, .tl-object.hasphoto:not(.has3d) .tl-object-figs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  .tl-object.has3d .tl-object-stage { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .tl-object.has3d.hasphoto .tl-object-figs { grid-template-columns: minmax(0, 1fr); }
+  .tl-object.has3d .tl-object-fig:first-child .tl-object-pic { max-width: 100%; }
+  .tl-object.hasphoto:not(.has3d) .tl-object-figs { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}

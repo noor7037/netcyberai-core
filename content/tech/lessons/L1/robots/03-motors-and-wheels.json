@@ -146,6 +146,54 @@
   },
   {
    "step": 2,
+   "visual": "object:sensor-robot",
+   "caption": {
+    "en": "From battery to wheels on a real robot.",
+    "hi": "एक असली रोबोट पर बैटरी से पहियों तक।",
+    "hinglish": "Ek asli robot par battery se wheels tak."
+   },
+   "narration": {
+    "en": "Follow the electricity through this robot car until the wheels turn.",
+    "hi": "इस रोबोट कार में बिजली को पहिए घूमने तक देखो।",
+    "hinglish": "Is robot car mein bijli ko wheels ghoomne tak follow karo."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The battery pack stores the electricity that every part of the robot needs.",
+      "hi": "बैटरी पैक वह बिजली रखता है जिसकी रोबोट के हर हिस्से को ज़रूरत है।",
+      "hinglish": "Battery pack woh bijli rakhta hai jiski robot ke har part ko zaroorat hai."
+     },
+     "focus": "battery-pack"
+    },
+    {
+     "narration": {
+      "en": "The controller board decides how much electricity to send to each motor.",
+      "hi": "कंट्रोलर बोर्ड तय करता है कि हर मोटर को कितनी बिजली भेजनी है।",
+      "hinglish": "Controller board decide karta hai ki har motor ko kitni bijli bhejni hai."
+     },
+     "focus": "controller-board"
+    },
+    {
+     "narration": {
+      "en": "Each motor turns electricity into spinning; more electricity, faster spin.",
+      "hi": "हर मोटर बिजली को घूमने में बदलती है; ज़्यादा बिजली, तेज़ घुमाव।",
+      "hinglish": "Har motor bijli ko ghoomne mein badalti hai; zyada bijli, tez spin."
+     },
+     "focus": "motors"
+    },
+    {
+     "narration": {
+      "en": "Each wheel has its own motor, so one can go slower than the other and the robot turns.",
+      "hi": "हर पहिए की अपनी मोटर होती है, इसलिए एक दूसरे से धीमा चल सकता है और रोबोट मुड़ जाता है।",
+      "hinglish": "Har wheel ki apni motor hoti hai, isliye ek doosre se dheema chal sakta hai aur robot mud jaata hai."
+     },
+     "focus": "wheels"
+    }
+   ]
+  },
+  {
+   "step": 3,
    "visual": "scene:L1.robots.03.s2",
    "caption": {
     "en": "Both wheels same speed: straight ahead.",
@@ -159,7 +207,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "visual": "scene:L1.robots.03.s3",
    "caption": {
     "en": "One wheel slower: the robot turns.",

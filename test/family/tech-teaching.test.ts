@@ -16,7 +16,7 @@ const all = () => courseCatalog().units.flatMap((unit) => unit.lessons.map((row)
 describe('every lesson file', () => {
   it('names only picture kinds that have a renderer or an honest stand-in, and is complete in three languages', () => {
     const lessons = all();
-    expect(lessons.length).toBe(281);
+    expect(lessons.length).toBe(304);
     const problems = lessons.flatMap((lesson) => lessonProblems(lesson));
     expect(problems).toEqual([]);
   });
@@ -81,7 +81,8 @@ describe('Guided Teacher Mode', () => {
   it('a lesson without beats or a hook still plays: steps and cards in order, a general opening', () => {
     const plain = lessonById('L2.cloud.02')!;
     const t = guideTimeline({ ...plain, hook: undefined }, me);
-    expect(t.length).toBe(1 + plain.see!.length + plain.understand!.length + 1);
+    const beats = plain.see!.reduce((n, step) => n + (step.beats ?? []).length, 0);
+    expect(t.length).toBe(1 + plain.see!.length + beats + plain.understand!.length + 1);
     expect(introLines(plain.id, 'en', me)[0]).toContain('Alsifa');
   });
 });
@@ -115,6 +116,40 @@ describe('the reference chapters', () => {
       for (const q of copy.try!.questions!) {
         expect(q.answer).toBeUndefined();
         expect(q.explain).toBeUndefined();
+      }
+    }
+  });
+});
+
+describe('the real-object pictures (C558)', () => {
+  it('every object picture names a drawn object, and every beat on it lights one of its parts', async () => {
+    const { TECH_OBJECTS } = await import('@/lib/family/tech/objects');
+    let used = 0;
+    for (const lesson of all()) {
+      (lesson.see ?? []).forEach((step, i) => {
+        const spec = String(step.visual ?? '');
+        if (!spec.startsWith('object:')) return;
+        used += 1;
+        const object = TECH_OBJECTS[spec.slice(7)];
+        expect(object, `${lesson.id} see ${i + 1}: ${spec}`).toBeDefined();
+        const parts = new Set(object!.parts.map((p) => p.id));
+        for (const beat of step.beats ?? []) if (beat.focus) expect(parts.has(beat.focus), `${lesson.id} see ${i + 1}: ${beat.focus}`).toBe(true);
+      });
+    }
+    expect(used).toBeGreaterThan(36);
+  });
+
+  it('each drawing is plain, safe SVG with every part box inside the picture', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { TECH_OBJECTS } = await import('@/lib/family/tech/objects');
+    for (const object of Object.values(TECH_OBJECTS)) {
+      const svg = readFileSync(`public/family/tech/objects/${object.id}.svg`, 'utf8');
+      expect(svg, object.id).not.toMatch(/<script|<foreignObject|<!DOCTYPE|<!ENTITY|\son[a-z]+\s*=/i);
+      expect(svg, object.id).not.toMatch(/(?:xlink:)?href\s*=\s*["'](?!#)/i);
+      expect(svg.length, object.id).toBeLessThan(60_000);
+      for (const part of object.parts) {
+        const [x, y, w, h] = part.box;
+        expect(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 100.5 && y + h <= 100.5, `${object.id}.${part.id}`).toBe(true);
       }
     }
   });

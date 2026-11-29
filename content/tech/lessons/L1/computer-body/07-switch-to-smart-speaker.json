@@ -1,0 +1,1106 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L1.computer-body.07",
+ "level": 1,
+ "classes": [
+  3,
+  4,
+  5
+ ],
+ "unit": "computer-body",
+ "title": {
+  "en": "From a switch to a smart speaker: how it all connects",
+  "hi": "स्विच से स्मार्ट स्पीकर तक: सब कैसे जुड़ता है",
+  "hinglish": "Switch se smart speaker tak: sab kaise judta hai"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L1.computer-body.06"
+ ],
+ "topics": [
+  "elec.circuits",
+  "os.what-is-os",
+  "ai.everyday-ai"
+ ],
+ "outcomes": [
+  {
+   "en": "Name the six layers of technology, from switches to AI, in order.",
+   "hi": "तकनीक की छह परतें, स्विच से AI तक, क्रम में बता सकते हो।",
+   "hinglish": "Technology ki chhe layers, switch se AI tak, order mein bata sakte ho."
+  },
+  {
+   "en": "Follow one voice question from the microphone to a data centre and back.",
+   "hi": "एक आवाज़ वाले सवाल को माइक्रोफ़ोन से डेटा सेंटर तक और वापस समझा सकते हो।",
+   "hinglish": "Ek voice question ko microphone se data centre tak aur wapas samjha sakte ho."
+  },
+  {
+   "en": "Explain why a smart speaker cannot answer when the internet is off.",
+   "hi": "समझा सकते हो कि इंटरनेट बंद हो तो स्मार्ट स्पीकर जवाब क्यों नहीं दे पाता।",
+   "hinglish": "Samjha sakte ho ki internet band ho to smart speaker jawab kyun nahi de paata."
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Switch",
+   "en": "Something that makes a path for electricity (ON) or breaks it (OFF)",
+   "hi": "वह चीज़ जो बिजली का रास्ता बनाती (ON) या तोड़ती (OFF) है",
+   "hinglish": "Woh cheez jo bijli ka raasta banati (ON) ya todti (OFF) hai",
+   "does": {
+    "en": "controls whether electricity flows",
+    "hi": "तय करता है कि बिजली बहे या नहीं",
+    "hinglish": "tay karta hai ki bijli bahe ya nahi"
+   },
+   "where": {
+    "en": "room lights, and billions of tiny ones inside every chip",
+    "hi": "कमरे की लाइट, और हर चिप के अंदर अरबों छोटे-छोटे",
+    "hinglish": "kamre ki light, aur har chip ke andar arabon chhote-chhote"
+   }
+  },
+  {
+   "term": "Operating system",
+   "en": "The main program that manages a device, like a school principal",
+   "hi": "डिवाइस को सँभालने वाला मुख्य प्रोग्राम, स्कूल के प्रिंसिपल जैसा",
+   "hinglish": "Device ko sambhaalne wala main program, school ke principal jaisa",
+   "does": {
+    "en": "shares memory, battery, screen and microphone between apps",
+    "hi": "मेमोरी, बैटरी, स्क्रीन और माइक को ऐप्स में बाँटता है",
+    "hinglish": "memory, battery, screen aur mic ko apps mein baant-ta hai"
+   },
+   "where": {
+    "en": "Android or iOS on phones, Windows or Linux on computers",
+    "hi": "फ़ोन पर Android या iOS, कंप्यूटर पर Windows या Linux",
+    "hinglish": "phone par Android ya iOS, computer par Windows ya Linux"
+   }
+  },
+  {
+   "term": "Server",
+   "en": "An always-on computer in a data centre that answers requests",
+   "hi": "डेटा सेंटर में हमेशा चालू कंप्यूटर जो अनुरोधों का जवाब देता है",
+   "hinglish": "Data centre mein hamesha ON computer jo requests ka jawab deta hai",
+   "does": {
+    "en": "stores data and runs programs for many people at once",
+    "hi": "एक साथ कई लोगों के लिए डेटा रखता और प्रोग्राम चलाता है",
+    "hinglish": "ek saath kai logon ke liye data rakhta aur programs chalata hai"
+   },
+   "where": {
+    "en": "data centres in cities such as Mumbai or Hyderabad",
+    "hi": "मुंबई या हैदराबाद जैसे शहरों के डेटा सेंटर",
+    "hinglish": "Mumbai ya Hyderabad jaise shehron ke data centres"
+   }
+  },
+  {
+   "term": "Voice assistant",
+   "en": "A program that listens to your question and speaks an answer",
+   "hi": "वह प्रोग्राम जो तुम्हारा सवाल सुनकर जवाब बोलता है",
+   "hinglish": "Woh program jo tumhara sawaal sun kar jawab bolta hai",
+   "does": {
+    "en": "turns your voice into words, finds an answer, and speaks it",
+    "hi": "तुम्हारी आवाज़ को शब्दों में बदलता है, जवाब ढूँढता है, और बोलता है",
+    "hinglish": "tumhari awaaz ko words mein badalta hai, jawab dhoondta hai, aur bolta hai"
+   },
+   "where": {
+    "en": "smart speakers, phones, smart TVs",
+    "hi": "स्मार्ट स्पीकर, फ़ोन, स्मार्ट टीवी",
+    "hinglish": "smart speakers, phones, smart TVs"
+   }
+  },
+  {
+   "term": "Wake word",
+   "en": "The special word that tells a voice assistant to start listening",
+   "hi": "वह ख़ास शब्द जिससे वॉइस असिस्टेंट सुनना शुरू करता है",
+   "hinglish": "Woh khaas word jisse voice assistant sunna shuru karta hai",
+   "does": {
+    "en": "starts the assistant so it sends your question",
+    "hi": "असिस्टेंट को शुरू करता है ताकि वह सवाल भेजे",
+    "hinglish": "assistant ko shuru karta hai taaki woh sawaal bheje"
+   },
+   "where": {
+    "en": "the wake word, a special name the speaker listens for",
+    "hi": "वेक वर्ड, एक ख़ास नाम जिसे स्पीकर सुनता रहता है",
+    "hinglish": "wake word, ek khaas naam jise speaker sunta rehta hai"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "Layer 1: everything starts with electricity and a switch that is ON or OFF.",
+    "hi": "परत 1: सब कुछ बिजली और एक स्विच से शुरू होता है जो ON या OFF है।",
+    "hinglish": "Layer 1: sab kuch bijli aur ek switch se shuru hota hai jo ON ya OFF hai."
+   },
+   "visual": "object:bulb-circuit",
+   "narration": {
+    "en": "Press the switch in your room and the light comes on. A computer chip works the same way, with billions of tiny switches that turn ON and OFF very fast. ON is written 1 and OFF is written 0.",
+    "hi": "अपने कमरे का स्विच दबाओ और लाइट जल जाती है। कंप्यूटर चिप भी ऐसे ही काम करती है, अरबों छोटे स्विचों से जो बहुत तेज़ी से ON और OFF होते हैं। ON को 1 और OFF को 0 लिखते हैं।",
+    "hinglish": "Apne kamre ka switch dabao aur light jal jaati hai. Computer chip bhi aise hi kaam karti hai, arabon chhote switches se jo bahut tezi se ON aur OFF hote hain. ON ko 1 aur OFF ko 0 likhte hain."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The cell pushes electricity around the circuit.",
+      "hi": "सेल बिजली को सर्किट में घुमाता है।",
+      "hinglish": "Cell bijli ko circuit mein ghumaata hai."
+     },
+     "focus": "cell"
+    },
+    {
+     "narration": {
+      "en": "The wires make a path, out from the cell and back again.",
+      "hi": "तार रास्ता बनाते हैं, सेल से बाहर और वापस।",
+      "hinglish": "Taar raasta banate hain, cell se bahar aur wapas."
+     },
+     "focus": "wires"
+    },
+    {
+     "narration": {
+      "en": "The switch closes the path (ON, 1) or opens a gap (OFF, 0).",
+      "hi": "स्विच रास्ता जोड़ता है (ON, 1) या उसमें गैप करता है (OFF, 0)।",
+      "hinglish": "Switch raasta jodta hai (ON, 1) ya usme gap karta hai (OFF, 0)."
+     },
+     "focus": "switch"
+    },
+    {
+     "narration": {
+      "en": "When the path is closed, the bulb glows. Patterns of many ONs and OFFs can stand for numbers, letters and sounds.",
+      "hi": "रास्ता जुड़ा हो तो बल्ब जलता है। बहुत सारे ON और OFF के पैटर्न संख्याएँ, अक्षर और आवाज़ें दिखा सकते हैं।",
+      "hinglish": "Raasta juda ho to bulb jalta hai. Bahut saare ON aur OFF ke patterns numbers, letters aur awaazein dikha sakte hain."
+     },
+     "focus": "bulb"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Layer 2: parts. A smart speaker has microphones to hear and a speaker to talk.",
+    "hi": "परत 2: पुर्ज़े। स्मार्ट स्पीकर में सुनने के लिए माइक और बोलने के लिए स्पीकर होता है।",
+    "hinglish": "Layer 2: parts. Smart speaker mein sunne ke liye mic aur bolne ke liye speaker hota hai."
+   },
+   "visual": "object:smart-speaker",
+   "narration": {
+    "en": "You say: \"(wake word), what is the weather?\" The parts made of those tiny switches get to work.",
+    "hi": "तुम कहते हो: \"(वेक वर्ड), मौसम कैसा है?\" उन्हीं छोटे स्विचों से बने पुर्ज़े काम पर लग जाते हैं।",
+    "hinglish": "Tum kehte ho: \"(wake word), mausam kaisa hai?\" Unhi chhote switches se bane parts kaam par lag jaate hain."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A ring of small microphones hears your voice and turns the sound into numbers.",
+      "hi": "छोटे माइक्रोफ़ोनों का घेरा तुम्हारी आवाज़ सुनता है और उसे संख्याओं में बदलता है।",
+      "hinglish": "Chhote microphones ka ghera tumhari awaaz sunta hai aur use numbers mein badalta hai."
+     },
+     "focus": "mic-array"
+    },
+    {
+     "narration": {
+      "en": "After the wake word, the light ring glows to show it is now sending your question.",
+      "hi": "वेक वर्ड के बाद लाइट रिंग जलती है, यह दिखाने के लिए कि अब वह तुम्हारा सवाल भेज रहा है।",
+      "hinglish": "Wake word ke baad light ring jalti hai, yeh dikhane ke liye ki ab woh tumhara sawaal bhej raha hai."
+     },
+     "focus": "light-ring"
+    },
+    {
+     "narration": {
+      "en": "One button can switch the microphones off when you want privacy.",
+      "hi": "एक बटन से माइक बंद किए जा सकते हैं जब तुम्हें निजता चाहिए।",
+      "hinglish": "Ek button se mic band kiye ja sakte hain jab tumhe privacy chahiye."
+     },
+     "focus": "buttons"
+    },
+    {
+     "narration": {
+      "en": "Behind this grille is the speaker that will say the answer.",
+      "hi": "इस जाली के पीछे स्पीकर है जो जवाब बोलेगा।",
+      "hinglish": "Is jaali ke peeche speaker hai jo jawab bolega."
+     },
+     "focus": "speaker-grille"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Layer 3: the operating system is like the school principal of the device.",
+    "hi": "परत 3: ऑपरेटिंग सिस्टम डिवाइस के स्कूल प्रिंसिपल जैसा है।",
+    "hinglish": "Layer 3: operating system device ke school principal jaisa hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "A principal decides which class uses the lab and when the bell rings. The operating system decides which app gets the processor, the memory, the battery and the microphone.",
+    "hi": "प्रिंसिपल तय करते हैं कि लैब कौन-सी क्लास इस्तेमाल करेगी और घंटी कब बजेगी। ऑपरेटिंग सिस्टम तय करता है कि किस ऐप को प्रोसेसर, मेमोरी, बैटरी और माइक मिलेगा।",
+    "hinglish": "Principal tay karte hain ki lab kaun si class use karegi aur ghanti kab bajegi. Operating system tay karta hai ki kis app ko processor, memory, battery aur mic milega."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "the principal",
+       "hi": "प्रिंसिपल",
+       "hinglish": "principal"
+      }
+     },
+     {
+      "id": "cpu",
+      "label": {
+       "en": "Processor",
+       "hi": "प्रोसेसर",
+       "hinglish": "Processor"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "who works now?",
+       "hi": "अभी कौन काम करे?",
+       "hinglish": "abhi kaun kaam kare?"
+      }
+     },
+     {
+      "id": "memory",
+      "label": {
+       "en": "Memory",
+       "hi": "मेमोरी",
+       "hinglish": "Memory"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "space for open apps",
+       "hi": "खुले ऐप्स की जगह",
+       "hinglish": "khule apps ki jagah"
+      }
+     },
+     {
+      "id": "mic",
+      "label": {
+       "en": "Microphone",
+       "hi": "माइक्रोफ़ोन",
+       "hinglish": "Microphone"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "only with permission",
+       "hi": "सिर्फ़ अनुमति से",
+       "hinglish": "sirf permission se"
+      }
+     },
+     {
+      "id": "battery",
+      "label": {
+       "en": "Battery",
+       "hi": "बैटरी",
+       "hinglish": "Battery"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "saves power",
+       "hi": "बिजली बचाता है",
+       "hinglish": "bijli bachata hai"
+      }
+     },
+     {
+      "id": "apps",
+      "label": {
+       "en": "Apps",
+       "hi": "ऐप्स",
+       "hinglish": "Apps"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "the classes",
+       "hi": "क्लासें",
+       "hinglish": "classes"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cpu",
+      "memory",
+      "mic"
+     ],
+     [
+      "os"
+     ],
+     [
+      "battery",
+      "apps"
+     ]
+    ],
+    "links": [
+     {
+      "from": "os",
+      "to": "cpu"
+     },
+     {
+      "from": "os",
+      "to": "memory"
+     },
+     {
+      "from": "os",
+      "to": "mic"
+     },
+     {
+      "from": "os",
+      "to": "battery"
+     },
+     {
+      "from": "os",
+      "to": "apps"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Many apps want to work at once, like many classes wanting the same lab.",
+      "hi": "कई ऐप एक साथ काम करना चाहते हैं, जैसे कई क्लासें एक ही लैब चाहती हैं।",
+      "hinglish": "Kai apps ek saath kaam karna chahte hain, jaise kai classes ek hi lab chahti hain."
+     },
+     "focus": "apps"
+    },
+    {
+     "narration": {
+      "en": "The operating system gives each app a turn on the processor, switching very quickly between them.",
+      "hi": "ऑपरेटिंग सिस्टम हर ऐप को प्रोसेसर पर बारी देता है, उनके बीच बहुत तेज़ी से बदलते हुए।",
+      "hinglish": "Operating system har app ko processor par baari deta hai, unke beech bahut tezi se badalte hue."
+     },
+     "focus": "cpu"
+    },
+    {
+     "narration": {
+      "en": "It gives each open app some memory, and closes old ones when space runs out.",
+      "hi": "यह हर खुले ऐप को कुछ मेमोरी देता है, और जगह कम हो तो पुराने बंद करता है।",
+      "hinglish": "Yeh har khule app ko kuch memory deta hai, aur jagah kam ho to purane band karta hai."
+     },
+     "focus": "memory"
+    },
+    {
+     "narration": {
+      "en": "An app may use the microphone only if you allowed it. The operating system checks.",
+      "hi": "कोई ऐप माइक तभी इस्तेमाल कर सकता है जब तुमने अनुमति दी हो। ऑपरेटिंग सिस्टम यह जाँचता है।",
+      "hinglish": "Koi app mic tabhi use kar sakta hai jab tumne permission di ho. Operating system yeh jaanchta hai."
+     },
+     "focus": "mic"
+    },
+    {
+     "narration": {
+      "en": "It also dims the screen and rests unused parts to save battery.",
+      "hi": "यह स्क्रीन धीमी करके और बेकार पुर्ज़ों को आराम देकर बैटरी भी बचाता है।",
+      "hinglish": "Yeh screen dheemi karke aur bekaar parts ko aaraam dekar battery bhi bachata hai."
+     },
+     "focus": "battery"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Layers 4, 5 and 6: the app sends your question over the network to AI on big computers, and the answer comes back.",
+    "hi": "परत 4, 5 और 6: ऐप तुम्हारा सवाल नेटवर्क से बड़े कंप्यूटरों पर चल रहे AI तक भेजता है, और जवाब लौट आता है।",
+    "hinglish": "Layer 4, 5 aur 6: app tumhara sawaal network se bade computers par chal rahe AI tak bhejta hai, aur jawab laut aata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Follow \"(wake word), what is the weather?\" through every layer, out and back, in about a second or two.",
+    "hi": "\"(वेक वर्ड), मौसम कैसा है?\" को हर परत से होकर, जाते और लौटते, लगभग एक-दो सेकंड में देखो।",
+    "hinglish": "\"(wake word), mausam kaisa hai?\" ko har layer se hokar, jaate aur laut-te, lagbhag ek-do second mein dekho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "voice",
+      "label": {
+       "en": "Your voice",
+       "hi": "तुम्हारी आवाज़",
+       "hinglish": "Tumhari awaaz"
+      },
+      "icon": "🗣️",
+      "note": {
+       "en": "\"what is the weather?\"",
+       "hi": "\"मौसम कैसा है?\"",
+       "hinglish": "\"mausam kaisa hai?\""
+      }
+     },
+     {
+      "id": "device",
+      "label": {
+       "en": "Switches and parts",
+       "hi": "स्विच और पुर्ज़े",
+       "hinglish": "Switches aur parts"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "layers 1 and 2",
+       "hi": "परत 1 और 2",
+       "hinglish": "layer 1 aur 2"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "layer 3",
+       "hi": "परत 3",
+       "hinglish": "layer 3"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "Assistant app",
+       "hi": "असिस्टेंट ऐप",
+       "hinglish": "Assistant app"
+      },
+      "icon": "📲",
+      "note": {
+       "en": "layer 4",
+       "hi": "परत 4",
+       "hinglish": "layer 4"
+      }
+     },
+     {
+      "id": "network",
+      "label": {
+       "en": "Wi-Fi, towers, cables",
+       "hi": "वाई-फ़ाई, टावर, केबल",
+       "hinglish": "Wi-Fi, towers, cables"
+      },
+      "icon": "📡",
+      "note": {
+       "en": "layer 5",
+       "hi": "परत 5",
+       "hinglish": "layer 5"
+      }
+     },
+     {
+      "id": "ai",
+      "label": {
+       "en": "AI on servers",
+       "hi": "सर्वर पर AI",
+       "hinglish": "Server par AI"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "layer 6",
+       "hi": "परत 6",
+       "hinglish": "layer 6"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "voice",
+      "device",
+      "os"
+     ],
+     [
+      "app",
+      "network",
+      "ai"
+     ]
+    ],
+    "links": [
+     {
+      "from": "voice",
+      "to": "device"
+     },
+     {
+      "from": "device",
+      "to": "os"
+     },
+     {
+      "from": "os",
+      "to": "app"
+     },
+     {
+      "from": "app",
+      "to": "network"
+     },
+     {
+      "from": "network",
+      "to": "ai",
+      "label": {
+       "en": "question",
+       "hi": "सवाल",
+       "hinglish": "sawaal"
+      }
+     },
+     {
+      "from": "ai",
+      "to": "network",
+      "label": {
+       "en": "answer",
+       "hi": "जवाब",
+       "hinglish": "jawab"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You speak. Sound is just air shaking.",
+      "hi": "तुम बोलते हो। आवाज़ बस हवा का काँपना है।",
+      "hinglish": "Tum bolte ho. Awaaz bas hawa ka kaanpna hai."
+     },
+     "focus": "voice"
+    },
+    {
+     "narration": {
+      "en": "The microphones turn the shaking air into numbers, made of ONs and OFFs.",
+      "hi": "माइक काँपती हवा को ON और OFF से बनी संख्याओं में बदलते हैं।",
+      "hinglish": "Mic kaanpti hawa ko ON aur OFF se bani numbers mein badalte hain."
+     },
+     "focus": "device"
+    },
+    {
+     "narration": {
+      "en": "The operating system passes the sound to the assistant app, which has permission to use the mic.",
+      "hi": "ऑपरेटिंग सिस्टम आवाज़ को असिस्टेंट ऐप को देता है, जिसे माइक की अनुमति है।",
+      "hinglish": "Operating system awaaz ko assistant app ko deta hai, jise mic ki permission hai."
+     },
+     "focus": "os"
+    },
+    {
+     "narration": {
+      "en": "The app packs your question into small packets to send.",
+      "hi": "ऐप तुम्हारे सवाल को भेजने के लिए छोटे पैकेटों में बाँधता है।",
+      "hinglish": "App tumhare sawaal ko bhejne ke liye chhote packets mein baandhta hai."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "The packets travel through the home Wi-Fi router, then cables and towers, to a data centre that may be in another city.",
+      "hi": "पैकेट घर के वाई-फ़ाई राउटर से, फिर केबल और टावरों से, किसी डेटा सेंटर तक जाते हैं जो दूसरे शहर में हो सकता है।",
+      "hinglish": "Packets ghar ke Wi-Fi router se, phir cables aur towers se, kisi data centre tak jaate hain jo doosre shehar mein ho sakta hai."
+     },
+     "focus": "network"
+    },
+    {
+     "narration": {
+      "en": "There, an AI program turns the sound into words, works out that you asked about the weather, and finds the forecast. The answer travels back the same way and the speaker says it.",
+      "hi": "वहाँ एक AI प्रोग्राम आवाज़ को शब्दों में बदलता है, समझता है कि तुमने मौसम पूछा, और पूर्वानुमान ढूँढता है। जवाब उसी रास्ते लौटता है और स्पीकर उसे बोलता है।",
+      "hinglish": "Wahan ek AI program awaaz ko words mein badalta hai, samajhta hai ki tumne mausam poochha, aur forecast dhoondta hai. Jawab usi raaste lautta hai aur speaker use bolta hai."
+     },
+     "focus": "ai"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "The AI runs on servers: always-on computers in a data centre.",
+    "hi": "AI सर्वरों पर चलता है: डेटा सेंटर में हमेशा चालू रहने वाले कंप्यूटर।",
+    "hinglish": "AI servers par chalta hai: data centre mein hamesha ON rehne wale computers."
+   },
+   "visual": "object:server-rack",
+   "narration": {
+    "en": "A data centre is a big building full of racks like this one, for example in a city like Mumbai or Hyderabad. It works day and night, so millions of questions can be answered.",
+    "hi": "डेटा सेंटर ऐसी रैकों से भरी बड़ी इमारत है, जैसे मुंबई या हैदराबाद जैसे शहर में। यह दिन-रात चलता है, ताकि लाखों सवालों के जवाब मिल सकें।",
+    "hinglish": "Data centre aisi racks se bhari badi building hai, jaise Mumbai ya Hyderabad jaise shehar mein. Yeh din-raat chalta hai, taaki laakhon sawaalon ke jawab mil sakein."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The network switch sends each arriving question to a server that is free.",
+      "hi": "नेटवर्क स्विच हर आने वाले सवाल को किसी ख़ाली सर्वर तक भेजता है।",
+      "hinglish": "Network switch har aane wale sawaal ko kisi khaali server tak bhejta hai."
+     },
+     "focus": "network-switch"
+    },
+    {
+     "narration": {
+      "en": "Each server is a computer with no screen. Many of them together run the big maths program we call AI.",
+      "hi": "हर सर्वर बिना स्क्रीन का कंप्यूटर है। कई सर्वर मिलकर वह बड़ा गणित वाला प्रोग्राम चलाते हैं जिसे हम AI कहते हैं।",
+      "hinglish": "Har server bina screen ka computer hai. Kai servers milkar woh bada maths wala program chalate hain jise hum AI kehte hain."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "All those switches make heat, so cool air is blown through the vents all the time.",
+      "hi": "इतने सारे स्विच गर्मी बनाते हैं, इसलिए वेंट से हर समय ठंडी हवा चलाई जाती है।",
+      "hinglish": "Itne saare switches garmi banate hain, isliye vents se har samay thandi hawa chalaai jaati hai."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "Backup batteries keep the servers running even if the power goes for a moment.",
+      "hi": "बैकअप बैटरी सर्वरों को चलाती रहती है, भले ही बिजली एक पल को चली जाए।",
+      "hinglish": "Backup battery servers ko chalaati rehti hai, bhale hi bijli ek pal ko chali jaaye."
+     },
+     "focus": "ups"
+    }
+   ]
+  }
+ ],
+ "play": {
+  "lab": "net-travel",
+  "config": {
+   "mode": "server"
+  },
+  "goal": {
+   "en": "Ask the servers for three pages and watch each answer travel back to you: the same trip a smart speaker's question makes.",
+   "hi": "सर्वर से तीन पेज माँगो और हर जवाब को अपने तक लौटते देखो: वही सफ़र जो स्मार्ट स्पीकर का सवाल करता है।",
+   "hinglish": "Server se teen pages maango aur har jawab ko apne tak laut-te dekho: wahi safar jo smart speaker ka sawaal karta hai."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "How can ON and OFF make a whole computer?",
+    "hi": "सिर्फ़ ON और OFF से पूरा कंप्यूटर कैसे बनता है?",
+    "hinglish": "Sirf ON aur OFF se poora computer kaise banta hai?"
+   },
+   "body": {
+    "en": "One switch can only say ON or OFF, 1 or 0. But eight switches side by side can make 256 different patterns, enough for every letter and number on a keyboard. A chip has billions of tiny switches, so it can hold and change huge patterns: a photo, a song, your voice. Every layer above is built from these patterns.",
+    "hi": "एक स्विच बस ON या OFF, 1 या 0 कह सकता है। पर आठ स्विच साथ-साथ 256 अलग पैटर्न बना सकते हैं, जो कीबोर्ड के हर अक्षर और अंक के लिए काफ़ी हैं। चिप में अरबों छोटे स्विच होते हैं, इसलिए वह बहुत बड़े पैटर्न रख और बदल सकती है: एक फ़ोटो, एक गाना, तुम्हारी आवाज़। ऊपर की हर परत इन्हीं पैटर्नों से बनी है।",
+    "hinglish": "Ek switch bas ON ya OFF, 1 ya 0 keh sakta hai. Par aath switches saath-saath 256 alag patterns bana sakte hain, jo keyboard ke har letter aur number ke liye kaafi hain. Chip mein arabon chhote switches hote hain, isliye woh bahut bade patterns rakh aur badal sakti hai: ek photo, ek gaana, tumhari awaaz. Upar ki har layer inhi patterns se bani hai."
+   },
+   "analogy": {
+    "en": "It is like a row of room lights: by choosing which are on and which are off, you can signal many different messages.",
+    "hi": "यह कमरे की लाइटों की एक कतार जैसा है: कौन-सी जली और कौन-सी बुझी, यह चुनकर कई अलग संदेश भेज सकते हो।",
+    "hinglish": "Yeh kamre ki lights ki ek line jaisa hai: kaun si jali aur kaun si bujhi, yeh chun kar kai alag messages bhej sakte ho."
+   },
+   "limit": {
+    "en": "Room switches are pressed by fingers and have moving parts. A chip's switches have no moving parts; electricity itself flips them, billions of times every second.",
+    "hi": "कमरे के स्विच उँगली से दबते हैं और उनमें हिलने वाले हिस्से होते हैं। चिप के स्विचों में कोई हिलने वाला हिस्सा नहीं; बिजली ख़ुद उन्हें हर सेकंड अरबों बार बदलती है।",
+    "hinglish": "Kamre ke switches ungli se dabte hain aur unme hilne wale parts hote hain. Chip ke switches mein koi hilne wala part nahi; bijli khud unhe har second arabon baar badalti hai."
+   },
+   "realExample": {
+    "en": "The power icon ⏻ on your phone is a 1 (the line) inside a 0 (the circle): the ON and OFF that everything starts from.",
+    "hi": "फ़ोन का पावर आइकन ⏻ एक 0 (गोले) के अंदर 1 (रेखा) है: वही ON और OFF जिनसे सब शुरू होता है।",
+    "hinglish": "Phone ka power icon ⏻ ek 0 (gole) ke andar 1 (line) hai: wahi ON aur OFF jinse sab shuru hota hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "The operating system: the principal of the device",
+    "hi": "ऑपरेटिंग सिस्टम: डिवाइस का प्रिंसिपल",
+    "hinglish": "Operating system: device ka principal"
+   },
+   "body": {
+    "en": "A phone may have many apps open, but it has one processor, a fixed amount of memory and one battery. The operating system shares them out: it gives each app short turns on the processor, gives it memory, and lets it use the camera or microphone only if you said yes. Apps ask the operating system; they do not grab the parts themselves.",
+    "hi": "फ़ोन में कई ऐप खुले हो सकते हैं, पर प्रोसेसर एक है, मेमोरी तय है और बैटरी एक है। ऑपरेटिंग सिस्टम इन्हें बाँटता है: हर ऐप को प्रोसेसर पर छोटी बारी देता है, मेमोरी देता है, और कैमरा या माइक तभी देता है जब तुमने हाँ कहा हो। ऐप ऑपरेटिंग सिस्टम से माँगते हैं; पुर्ज़े ख़ुद नहीं पकड़ते।",
+    "hinglish": "Phone mein kai apps khule ho sakte hain, par processor ek hai, memory fixed hai aur battery ek hai. Operating system inhe baant-ta hai: har app ko processor par chhoti baari deta hai, memory deta hai, aur camera ya mic tabhi deta hai jab tumne haan kaha ho. Apps operating system se maangte hain; parts khud nahi pakadte."
+   },
+   "analogy": {
+    "en": "It is like the school principal, who decides which class uses the computer lab, when the bell rings and who may use the microphone in the assembly.",
+    "hi": "यह स्कूल के प्रिंसिपल जैसा है, जो तय करते हैं कि कंप्यूटर लैब कौन-सी क्लास इस्तेमाल करेगी, घंटी कब बजेगी और सभा में माइक कौन इस्तेमाल करेगा।",
+    "hinglish": "Yeh school ke principal jaisa hai, jo tay karte hain ki computer lab kaun si class use karegi, ghanti kab bajegi aur assembly mein mic kaun use karega."
+   },
+   "limit": {
+    "en": "A principal is a person who thinks and can make a new choice. The operating system is a program that follows rules people wrote, and it switches between apps thousands of times a second, far faster than any bell.",
+    "hi": "प्रिंसिपल एक इंसान हैं जो सोचते हैं और नया फ़ैसला ले सकते हैं। ऑपरेटिंग सिस्टम एक प्रोग्राम है जो लोगों के लिखे नियम मानता है, और ऐप्स के बीच हर सेकंड हज़ारों बार बदलता है, किसी भी घंटी से कहीं तेज़।",
+    "hinglish": "Principal ek insaan hain jo sochte hain aur naya faisla le sakte hain. Operating system ek program hai jo logon ke likhe rules maanta hai, aur apps ke beech har second hazaaron baar badalta hai, kisi bhi ghanti se kahin tez."
+   },
+   "realExample": {
+    "en": "When an app first wants the microphone, your phone shows a box asking \"Allow?\". That box comes from the operating system, not from the app.",
+    "hi": "जब कोई ऐप पहली बार माइक माँगता है, फ़ोन एक बॉक्स दिखाता है \"अनुमति दें?\"। वह बॉक्स ऑपरेटिंग सिस्टम का है, ऐप का नहीं।",
+    "hinglish": "Jab koi app pehli baar mic maangta hai, phone ek box dikhata hai \"Allow?\". Woh box operating system ka hai, app ka nahi."
+   }
+  },
+  {
+   "heading": {
+    "en": "Where does the answer really come from?",
+    "hi": "जवाब असल में आता कहाँ से है?",
+    "hinglish": "Jawab asal mein aata kahan se hai?"
+   },
+   "body": {
+    "en": "The small speaker on your table cannot answer by itself. It listens only for its wake word. After that, it sends your question over the internet to servers. There an AI program, a very big maths program, turns sound into words, matches them to what you most likely asked, and fetches a weather forecast. It does not think like a person, and it can mishear.",
+    "hi": "मेज़ पर रखा छोटा स्पीकर ख़ुद जवाब नहीं दे सकता। वह सिर्फ़ अपने वेक वर्ड को सुनता रहता है। उसके बाद वह तुम्हारा सवाल इंटरनेट से सर्वरों तक भेजता है। वहाँ एक AI प्रोग्राम, यानी बहुत बड़ा गणित का प्रोग्राम, आवाज़ को शब्दों में बदलता है, देखता है कि तुमने सबसे ज़्यादा संभव क्या पूछा, और मौसम का पूर्वानुमान लाता है। वह इंसान की तरह नहीं सोचता, और ग़लत सुन भी सकता है।",
+    "hinglish": "Table par rakha chhota speaker khud jawab nahi de sakta. Woh sirf apne wake word ko sunta rehta hai. Uske baad woh tumhara sawaal internet se servers tak bhejta hai. Wahan ek AI program, yaani bahut bada maths ka program, awaaz ko words mein badalta hai, dekhta hai ki tumne sabse zyaada sambhav kya poochha, aur mausam ka forecast laata hai. Woh insaan ki tarah nahi sochta, aur galat sun bhi sakta hai."
+   },
+   "analogy": {
+    "en": "The smart speaker is like a postbox at your gate: you drop in a letter, it travels to a big office far away, and the reply comes back to the same box.",
+    "hi": "स्मार्ट स्पीकर तुम्हारे गेट के लेटरबॉक्स जैसा है: तुम चिट्ठी डालते हो, वह दूर के बड़े दफ़्तर तक जाती है, और जवाब उसी बॉक्स में लौटता है।",
+    "hinglish": "Smart speaker tumhare gate ke letterbox jaisa hai: tum chitthi daalte ho, woh door ke bade office tak jaati hai, aur jawab usi box mein lautta hai."
+   },
+   "limit": {
+    "en": "A letter takes days and a person reads it. Your question takes about a second, and a program, not a person, makes the answer.",
+    "hi": "चिट्ठी में दिन लगते हैं और उसे इंसान पढ़ता है। तुम्हारे सवाल में लगभग एक सेकंड लगता है, और जवाब कोई इंसान नहीं, एक प्रोग्राम बनाता है।",
+    "hinglish": "Chitthi mein din lagte hain aur use insaan padhta hai. Tumhare sawaal mein lagbhag ek second lagta hai, aur jawab koi insaan nahi, ek program banata hai."
+   },
+   "realExample": {
+    "en": "If the home Wi-Fi is down, a smart speaker usually says it is having trouble connecting. The AI is far away in the data centre, so no internet means no answer. The weather itself is measured by weather services with instruments; in India this is done by the India Meteorological Department.",
+    "hi": "अगर घर का वाई-फ़ाई बंद हो, तो स्मार्ट स्पीकर आमतौर पर कहता है कि कनेक्ट करने में दिक़्क़त है। AI दूर डेटा सेंटर में है, इसलिए इंटरनेट नहीं तो जवाब नहीं। मौसम ख़ुद मौसम सेवाएँ यंत्रों से मापती हैं; भारत में यह भारत मौसम विज्ञान विभाग करता है।",
+    "hinglish": "Agar ghar ka Wi-Fi band ho, to smart speaker aam taur par kehta hai ki connect karne mein dikkat hai. AI door data centre mein hai, isliye internet nahi to jawab nahi. Mausam khud weather services instruments se naapti hain; Bharat mein yeh India Meteorological Department karta hai."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "Draw six boxes on a page, one above the other: switches, parts, operating system, app, network, AI. Draw an arrow showing your question going up and the answer coming down.",
+   "hi": "एक पन्ने पर छह डिब्बे एक के ऊपर एक बनाओ: स्विच, पुर्ज़े, ऑपरेटिंग सिस्टम, ऐप, नेटवर्क, AI। तीर बनाओ जो सवाल को ऊपर जाते और जवाब को नीचे आते दिखाए।",
+   "hinglish": "Ek page par chhe dibbe ek ke upar ek banao: switches, parts, operating system, app, network, AI. Arrow banao jo sawaal ko upar jaate aur jawab ko neeche aate dikhaye."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the six layers in order, from the bottom to the top.",
+     "hi": "छह परतों को नीचे से ऊपर क्रम में लगाओ।",
+     "hinglish": "Chhe layers ko neeche se upar order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Apps",
+      "hi": "ऐप्स",
+      "hinglish": "Apps"
+     },
+     {
+      "en": "Switches (ON/OFF)",
+      "hi": "स्विच (ON/OFF)",
+      "hinglish": "Switches (ON/OFF)"
+     },
+     {
+      "en": "AI on big computers",
+      "hi": "बड़े कंप्यूटरों पर AI",
+      "hinglish": "Bade computers par AI"
+     },
+     {
+      "en": "Operating system",
+      "hi": "ऑपरेटिंग सिस्टम",
+      "hinglish": "Operating system"
+     },
+     {
+      "en": "Parts (mic, processor, memory)",
+      "hi": "पुर्ज़े (माइक, प्रोसेसर, मेमोरी)",
+      "hinglish": "Parts (mic, processor, memory)"
+     },
+     {
+      "en": "Network, towers and servers",
+      "hi": "नेटवर्क, टावर और सर्वर",
+      "hinglish": "Network, towers aur servers"
+     }
+    ],
+    "answer": [
+     1,
+     4,
+     3,
+     0,
+     5,
+     2
+    ],
+    "explain": {
+     "en": "Switches build parts; the operating system manages parts; apps run on it; the network carries data to servers; AI runs on those big computers.",
+     "hi": "स्विच से पुर्ज़े बनते हैं; ऑपरेटिंग सिस्टम पुर्ज़े सँभालता है; उस पर ऐप चलते हैं; नेटवर्क डेटा सर्वर तक ले जाता है; उन बड़े कंप्यूटरों पर AI चलता है।",
+     "hinglish": "Switches se parts bante hain; operating system parts sambhaalta hai; us par apps chalte hain; network data servers tak le jaata hai; un bade computers par AI chalta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q2",
+    "type": "match",
+    "prompt": {
+     "en": "Match each layer with its job in the weather question.",
+     "hi": "मौसम वाले सवाल में हर परत को उसके काम से मिलाओ।",
+     "hinglish": "Mausam wale sawaal mein har layer ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      {
+       "en": "Microphone",
+       "hi": "माइक्रोफ़ोन",
+       "hinglish": "Microphone"
+      },
+      {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      {
+       "en": "Network",
+       "hi": "नेटवर्क",
+       "hinglish": "Network"
+      },
+      {
+       "en": "AI on servers",
+       "hi": "सर्वर पर AI",
+       "hinglish": "Server par AI"
+      }
+     ],
+     "right": [
+      {
+       "en": "Carries the packets to the data centre",
+       "hi": "पैकेट डेटा सेंटर तक ले जाता है",
+       "hinglish": "Packets data centre tak le jaata hai"
+      },
+      {
+       "en": "Turns sound into words and finds the forecast",
+       "hi": "आवाज़ को शब्दों में बदलकर पूर्वानुमान ढूँढता है",
+       "hinglish": "Awaaz ko words mein badal kar forecast dhoondta hai"
+      },
+      {
+       "en": "Turns your voice into numbers",
+       "hi": "तुम्हारी आवाज़ को संख्याओं में बदलता है",
+       "hinglish": "Tumhari awaaz ko numbers mein badalta hai"
+      },
+      {
+       "en": "Lets the assistant app use the mic",
+       "hi": "असिस्टेंट ऐप को माइक इस्तेमाल करने देता है",
+       "hinglish": "Assistant app ko mic use karne deta hai"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "Mic: voice to numbers. Operating system: gives the app the mic. Network: carries packets. AI: understands and answers.",
+     "hi": "माइक: आवाज़ से संख्या। ऑपरेटिंग सिस्टम: ऐप को माइक देता है। नेटवर्क: पैकेट ले जाता है। AI: समझकर जवाब देता है।",
+     "hinglish": "Mic: awaaz se numbers. Operating system: app ko mic deta hai. Network: packets le jaata hai. AI: samajh kar jawab deta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "The Wi-Fi at Rohan's home stops working. He asks the smart speaker, \"What is the weather?\" What will most likely happen?",
+     "hi": "रोहन के घर का वाई-फ़ाई बंद हो गया। वह स्मार्ट स्पीकर से पूछता है, \"मौसम कैसा है?\" सबसे ज़्यादा क्या होगा?",
+     "hinglish": "Rohan ke ghar ka Wi-Fi band ho gaya. Woh smart speaker se poochta hai, \"Mausam kaisa hai?\" Sabse zyaada kya hoga?"
+    },
+    "options": [
+     {
+      "en": "It answers as usual, because the AI lives inside the speaker",
+      "hi": "वह हमेशा की तरह जवाब देगा, क्योंकि AI स्पीकर के अंदर है",
+      "hinglish": "Woh hamesha ki tarah jawab dega, kyunki AI speaker ke andar hai"
+     },
+     {
+      "en": "It says it cannot connect, because the question cannot reach the servers",
+      "hi": "वह कहेगा कि कनेक्ट नहीं हो पा रहा, क्योंकि सवाल सर्वर तक नहीं पहुँच सकता",
+      "hinglish": "Woh kahega ki connect nahi ho pa raha, kyunki sawaal server tak nahi pahunch sakta"
+     },
+     {
+      "en": "It makes up a weather report",
+      "hi": "वह मौसम की ख़बर ख़ुद बना देगा",
+      "hinglish": "Woh mausam ki khabar khud bana dega"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "Layer 5 is broken, so the question never reaches layer 6, the AI on servers far away.",
+     "hi": "परत 5 टूटी है, इसलिए सवाल परत 6, यानी दूर सर्वरों पर चल रहे AI, तक पहुँचता ही नहीं।",
+     "hinglish": "Layer 5 tooti hai, isliye sawaal layer 6, yaani door servers par chal rahe AI, tak pahunchta hi nahi."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "Which part of the phone decides which app may use the microphone?",
+     "hi": "फ़ोन का कौन-सा हिस्सा तय करता है कि कौन-सा ऐप माइक इस्तेमाल करे?",
+     "hinglish": "Phone ka kaun sa hissa tay karta hai ki kaun sa app mic use kare?"
+    },
+    "options": [
+     {
+      "en": "The operating system",
+      "hi": "ऑपरेटिंग सिस्टम",
+      "hinglish": "Operating system"
+     },
+     {
+      "en": "The battery",
+      "hi": "बैटरी",
+      "hinglish": "Battery"
+     },
+     {
+      "en": "The charging cable",
+      "hi": "चार्जिंग तार",
+      "hinglish": "Charging cable"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Like a principal, the operating system shares the parts and checks your permission.",
+     "hi": "प्रिंसिपल की तरह ऑपरेटिंग सिस्टम पुर्ज़े बाँटता है और तुम्हारी अनुमति जाँचता है।",
+     "hinglish": "Principal ki tarah operating system parts baant-ta hai aur tumhari permission jaanchta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are TRUE about servers in a data centre? (choose all)",
+     "hi": "डेटा सेंटर के सर्वरों के बारे में क्या सच है? (सभी चुनो)",
+     "hinglish": "Data centre ke servers ke baare mein kya sach hai? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "They stay on day and night",
+      "hi": "वे दिन-रात चालू रहते हैं",
+      "hinglish": "Woh din-raat ON rehte hain"
+     },
+     {
+      "en": "They need cooling because they make heat",
+      "hi": "उन्हें ठंडक चाहिए क्योंकि वे गर्मी बनाते हैं",
+      "hinglish": "Unhe thandak chahiye kyunki woh garmi banate hain"
+     },
+     {
+      "en": "They are inside the smart speaker",
+      "hi": "वे स्मार्ट स्पीकर के अंदर हैं",
+      "hinglish": "Woh smart speaker ke andar hain"
+     },
+     {
+      "en": "They answer questions from many people at once",
+      "hi": "वे एक साथ कई लोगों के सवालों का जवाब देते हैं",
+      "hinglish": "Woh ek saath kai logon ke sawaalon ka jawab dete hain"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "explain": {
+     "en": "Servers are always-on, cooled computers in a building far away, serving many people. The speaker only holds layers 1 to 4.",
+     "hi": "सर्वर दूर किसी इमारत में हमेशा चालू, ठंडे रखे कंप्यूटर हैं, जो कई लोगों की सेवा करते हैं। स्पीकर में सिर्फ़ परत 1 से 4 हैं।",
+     "hinglish": "Servers door kisi building mein hamesha ON, thande rakhe computers hain, jo kai logon ki seva karte hain. Speaker mein sirf layer 1 se 4 hain."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "short",
+    "prompt": {
+     "en": "Every chip is built from tiny switches. A switch that is ON is written as which digit?",
+     "hi": "हर चिप छोटे स्विचों से बनी है। ON स्विच को किस अंक से लिखते हैं?",
+     "hinglish": "Har chip chhote switches se bani hai. ON switch ko kis digit se likhte hain?"
+    },
+    "answer": [
+     "1",
+     "one",
+     "One",
+     "एक",
+     "ek"
+    ],
+    "explain": {
+     "en": "ON is 1 and OFF is 0.",
+     "hi": "ON है 1 और OFF है 0।",
+     "hinglish": "ON hai 1 aur OFF hai 0."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "NCERT Class 6 Science – Electricity and Circuits (fact reference)",
+   "url": "https://ncert.nic.in/textbook.php",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Android – What is Android (fact reference)",
+   "url": "https://www.android.com/what-is-android/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "India Meteorological Department (fact reference)",
+   "url": "https://mausam.imd.gov.in/",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "Hey {{name}}! You ask the smart speaker, \"What is the weather?\" and in a second it answers.",
+   "hi": "अरे {{name}}! तुम स्मार्ट स्पीकर से पूछते हो, \"मौसम कैसा है?\" और एक सेकंड में वह जवाब देता है।",
+   "hinglish": "Hey {{name}}! Tum smart speaker se poochte ho, \"Mausam kaisa hai?\" aur ek second mein woh jawab deta hai."
+  },
+  "question": {
+   "en": "Does the little speaker know the weather by itself, or does your question go somewhere?",
+   "hi": "क्या छोटा-सा स्पीकर ख़ुद मौसम जानता है, या तुम्हारा सवाल कहीं जाता है?",
+   "hinglish": "Kya chhota sa speaker khud mausam jaanta hai, ya tumhara sawaal kahin jaata hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Where is the answer to \"What is the weather?\" worked out?",
+   "hi": "\"मौसम कैसा है?\" का जवाब कहाँ निकलता है?",
+   "hinglish": "\"Mausam kaisa hai?\" ka jawab kahan nikalta hai?"
+  },
+  "options": [
+   {
+    "en": "Inside the speaker's light ring",
+    "hi": "स्पीकर की लाइट रिंग के अंदर",
+    "hinglish": "Speaker ki light ring ke andar"
+   },
+   {
+    "en": "On big computers in a data centre, reached over the internet",
+    "hi": "इंटरनेट से जुड़े डेटा सेंटर के बड़े कंप्यूटरों पर",
+    "hinglish": "Internet se jude data centre ke bade computers par"
+   },
+   {
+    "en": "A person on the phone reads it out",
+    "hi": "फ़ोन पर कोई इंसान पढ़कर सुनाता है",
+    "hinglish": "Phone par koi insaan padh kar sunaata hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "The speaker hears you and sends your question through Wi-Fi, cables and towers to servers. An AI program there works out the answer and sends it back for the speaker to say.",
+   "hi": "स्पीकर तुम्हें सुनकर सवाल वाई-फ़ाई, केबल और टावरों से सर्वरों तक भेजता है। वहाँ एक AI प्रोग्राम जवाब निकालकर वापस भेजता है और स्पीकर उसे बोलता है।",
+   "hinglish": "Speaker tumhe sun kar sawaal Wi-Fi, cables aur towers se servers tak bhejta hai. Wahan ek AI program jawab nikaal kar wapas bhejta hai aur speaker use bolta hai."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to someone at home what happens between your question and the smart speaker's answer.",
+   "hi": "घर पर किसी को समझाओ कि तुम्हारे सवाल और स्मार्ट स्पीकर के जवाब के बीच क्या होता है।",
+   "hinglish": "Ghar par kisi ko samjhao ki tumhare sawaal aur smart speaker ke jawab ke beech kya hota hai."
+  },
+  "checklist": [
+   {
+    "en": "Everything is built from tiny switches that are ON (1) or OFF (0).",
+    "hi": "सब कुछ छोटे स्विचों से बना है जो ON (1) या OFF (0) हैं।",
+    "hinglish": "Sab kuch chhote switches se bana hai jo ON (1) ya OFF (0) hain."
+   },
+   {
+    "en": "The microphones hear me; the operating system lets the assistant app use them.",
+    "hi": "माइक मुझे सुनते हैं; ऑपरेटिंग सिस्टम असिस्टेंट ऐप को उन्हें इस्तेमाल करने देता है।",
+    "hinglish": "Mic mujhe sunte hain; operating system assistant app ko unhe use karne deta hai."
+   },
+   {
+    "en": "The question travels over the network to servers in a data centre.",
+    "hi": "सवाल नेटवर्क से डेटा सेंटर के सर्वरों तक जाता है।",
+    "hinglish": "Sawaal network se data centre ke servers tak jaata hai."
+   },
+   {
+    "en": "AI on those servers finds the answer, and it comes back the same way.",
+    "hi": "उन सर्वरों पर AI जवाब ढूँढता है, और वह उसी रास्ते लौटता है।",
+    "hinglish": "Un servers par AI jawab dhoondta hai, aur woh usi raaste lautta hai."
+   }
+  ]
+ }
+}

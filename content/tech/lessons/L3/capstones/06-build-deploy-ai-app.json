@@ -1,0 +1,1159 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.capstones.06",
+ "level": 3,
+ "classes": [
+  11,
+  12
+ ],
+ "unit": "capstones",
+ "title": {
+  "en": "Capstone: build and deploy an AI-connected app end to end",
+  "hi": "कैपस्टोन: AI से जुड़ा ऐप शुरू से अंत तक बनाओ और चलाओ",
+  "hinglish": "Capstone: AI-connected app end to end banao aur deploy karo"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.capstones.05"
+ ],
+ "outcomes": [
+  {
+   "en": "Plan a school-problem app as a pipeline: data → model or API → web front end → deploy → test",
+   "hi": "स्कूल की समस्या वाले ऐप की योजना एक पाइपलाइन की तरह बनाओ: डेटा → मॉडल या API → वेब फ़्रंट एंड → डिप्लॉय → टेस्ट",
+   "hinglish": "School problem wale app ka plan ek pipeline ki tarah banao: data → model ya API → web front end → deploy → test"
+  },
+  {
+   "en": "Judge an AI component against a simple baseline before trusting it",
+   "hi": "AI हिस्से पर भरोसा करने से पहले उसे एक सरल आधार-रेखा से परखो",
+   "hinglish": "AI component par bharosa karne se pehle use ek simple baseline se parkho"
+  },
+  {
+   "en": "Write an ethics and privacy impact statement and ship the four deliverables",
+   "hi": "नैतिकता और निजता प्रभाव कथन लिखो और चारों डिलीवरेबल्स सौंपो",
+   "hinglish": "Ethics aur privacy impact statement likho aur chaaron deliverables ship karo"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, after lunch the school canteen's bins fill with leftover rice and dal. Some days there is far more waste than others, and nobody is sure why.",
+   "hi": "{{name}}, लंच के बाद स्कूल कैंटीन के डिब्बे बचे चावल और दाल से भर जाते हैं। कुछ दिन बाक़ी दिनों से कहीं ज़्यादा बर्बादी होती है, और किसी को पक्का नहीं पता क्यों।",
+   "hinglish": "{{name}}, lunch ke baad school canteen ke bins bache chawal aur dal se bhar jaate hain. Kuch din baaki dinon se kahin zyaada waste hota hai, aur kisi ko pakka nahi pata kyun."
+  },
+  "question": {
+   "en": "Could your team build an app that helps the canteen cook closer to what students will actually eat — and what must that app never do with students' data?",
+   "hi": "क्या तुम्हारी टीम ऐसा ऐप बना सकती है जो कैंटीन को उतना पकाने में मदद करे जितना छात्र सच में खाएँगे — और उस ऐप को छात्रों के डेटा के साथ क्या कभी नहीं करना चाहिए?",
+   "hinglish": "Kya tumhari team aisa app bana sakti hai jo canteen ko utna pakaane mein madad kare jitna students sach mein khayenge — aur us app ko students ke data ke saath kya kabhi nahi karna chahiye?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "Your team has four weeks. Where should most of the first week go?",
+   "hi": "तुम्हारी टीम के पास चार हफ़्ते हैं। पहले हफ़्ते का ज़्यादातर समय कहाँ लगना चाहिए?",
+   "hinglish": "Tumhari team ke paas chaar hafte hain. Pehle hafte ka zyaadatar time kahan lagna chahiye?"
+  },
+  "options": [
+   {
+    "en": "Training the most advanced AI model you can find",
+    "hi": "सबसे उन्नत AI मॉडल ट्रेन करने में",
+    "hinglish": "Sabse advanced AI model train karne mein"
+   },
+   {
+    "en": "Agreeing the problem with the canteen and collecting honest data",
+    "hi": "कैंटीन के साथ समस्या तय करने और ईमानदार डेटा इकट्ठा करने में",
+    "hinglish": "Canteen ke saath problem tay karne aur honest data ikattha karne mein"
+   },
+   {
+    "en": "Designing the logo and colours",
+    "hi": "लोगो और रंग डिज़ाइन करने में",
+    "hinglish": "Logo aur colours design karne mein"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "No model can learn from data you do not have. A clear question agreed with the people who will use the app, and a few weeks of clean records, decide whether the project works at all.",
+   "hi": "जो डेटा तुम्हारे पास नहीं, उससे कोई मॉडल नहीं सीख सकता। ऐप इस्तेमाल करने वालों के साथ तय किया साफ़ सवाल, और कुछ हफ़्तों के साफ़ रिकॉर्ड, यही तय करते हैं कि प्रोजेक्ट चलेगा भी या नहीं।",
+   "hinglish": "Jo data tumhare paas nahi, usse koi model nahi seekh sakta. App use karne walon ke saath tay kiya saaf sawaal, aur kuch hafton ke clean records, yahi decide karte hain ki project chalega bhi ya nahi."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "An AI-connected app is a pipeline. A clear problem decides what data to collect; the data feeds a small model or an AI API; a web page lets people use it; deployment puts it online; tests and an ethics review decide if it is safe to use.",
+    "hi": "AI से जुड़ा ऐप एक पाइपलाइन है। साफ़ समस्या तय करती है कि कौन-सा डेटा इकट्ठा करें; डेटा एक छोटे मॉडल या AI API को जाता है; एक वेब पेज लोगों को उसका इस्तेमाल करने देता है; डिप्लॉयमेंट उसे ऑनलाइन लाता है; टेस्ट और नैतिक समीक्षा तय करते हैं कि उसका इस्तेमाल सुरक्षित है या नहीं।",
+    "hinglish": "AI-connected app ek pipeline hai. Saaf problem decide karti hai ki kaunsa data collect karein; data ek chhote model ya AI API ko jaata hai; ek web page logon ko use use karne deta hai; deployment use online laata hai; tests aur ethics review decide karte hain ki use karna safe hai ya nahi."
+   },
+   "narration": {
+    "en": "Each box is a deliverable you can show. If one box is weak, everything after it inherits the weakness.",
+    "hi": "हर डिब्बा एक डिलीवरेबल है जिसे तुम दिखा सकते हो। अगर एक डिब्बा कमज़ोर है, तो उसके बाद का सब कुछ वह कमज़ोरी पाता है।",
+    "hinglish": "Har box ek deliverable hai jise tum dikha sakte ho. Agar ek box weak hai, toh uske baad ka sab kuch woh weakness paata hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "problem",
+      "label": {
+       "en": "Problem",
+       "hi": "समस्या",
+       "hinglish": "Problem"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "e.g. predict tomorrow's plates to cut waste",
+       "hi": "जैसे बर्बादी घटाने के लिए कल की थालियों का अनुमान",
+       "hinglish": "jaise waste ghatane ke liye kal ki plates ka andaaza"
+      }
+     },
+     {
+      "id": "data",
+      "label": {
+       "en": "Data + EDA",
+       "hi": "डेटा + EDA",
+       "hinglish": "Data + EDA"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "daily canteen records, explored",
+       "hi": "कैंटीन के रोज़ के रिकॉर्ड, जाँचे हुए",
+       "hinglish": "canteen ke daily records, explore kiye hue"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model or API",
+       "hi": "मॉडल या API",
+       "hinglish": "Model ya API"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "the AI component",
+       "hi": "AI हिस्सा",
+       "hinglish": "AI component"
+      }
+     },
+     {
+      "id": "web",
+      "label": {
+       "en": "Web front end",
+       "hi": "वेब फ़्रंट एंड",
+       "hinglish": "Web front end"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "a page the canteen staff can use",
+       "hi": "कैंटीन कर्मचारी जो पेज इस्तेमाल कर सकें",
+       "hinglish": "ek page jo canteen staff use kar sake"
+      }
+     },
+     {
+      "id": "deploy",
+      "label": {
+       "en": "Deploy",
+       "hi": "डिप्लॉय",
+       "hinglish": "Deploy"
+      },
+      "icon": "🚀",
+      "note": {
+       "en": "hosted online with a link",
+       "hi": "एक लिंक के साथ ऑनलाइन",
+       "hinglish": "ek link ke saath online"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "Test + ethics",
+       "hi": "टेस्ट + नैतिकता",
+       "hinglish": "Test + ethics"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "does it work, and is it fair and private?",
+       "hi": "क्या यह चलता है, और क्या यह न्यायपूर्ण और निजी है?",
+       "hinglish": "kya yeh chalta hai, aur kya yeh fair aur private hai?"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "problem",
+      "data",
+      "model"
+     ],
+     [
+      "web",
+      "deploy",
+      "test"
+     ]
+    ],
+    "links": [
+     {
+      "from": "problem",
+      "to": "data"
+     },
+     {
+      "from": "data",
+      "to": "model"
+     },
+     {
+      "from": "model",
+      "to": "web"
+     },
+     {
+      "from": "web",
+      "to": "deploy"
+     },
+     {
+      "from": "deploy",
+      "to": "test"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Write the problem as one measurable question, agreed with the canteen: how many plates of each dish will be eaten tomorrow?",
+      "hi": "समस्या को एक मापने लायक सवाल के रूप में लिखो, कैंटीन के साथ तय किया: कल हर व्यंजन की कितनी थालियाँ खाई जाएँगी?",
+      "hinglish": "Problem ko ek measurable sawaal ki tarah likho, canteen ke saath tay kiya: kal har dish ki kitni plates khayi jayengi?"
+     },
+     "focus": "problem"
+    },
+    {
+     "narration": {
+      "en": "Collect the data that question needs, and explore it before modelling.",
+      "hi": "उस सवाल को जिस डेटा की ज़रूरत है वह इकट्ठा करो, और मॉडल से पहले उसे जाँचो।",
+      "hinglish": "Us sawaal ko jis data ki zaroorat hai woh collect karo, aur model se pehle use explore karo."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "Choose the AI component: a small model you train, or a hosted AI service you call through an API.",
+      "hi": "AI हिस्सा चुनो: तुम्हारा ट्रेन किया छोटा मॉडल, या API से बुलाई जाने वाली होस्ट की गई AI सेवा।",
+      "hinglish": "AI component chuno: tumhara train kiya chhota model, ya API se bulayi jaane wali hosted AI service."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "Wrap it in a simple web page: enter tomorrow's menu and expected attendance, see a suggested number of plates.",
+      "hi": "इसे एक सरल वेब पेज में लपेटो: कल का मेन्यू और अनुमानित उपस्थिति डालो, थालियों की सुझाई संख्या देखो।",
+      "hinglish": "Ise ek simple web page mein wrap karo: kal ka menu aur expected attendance daalo, plates ki suggested sankhya dekho."
+     },
+     "focus": "web"
+    },
+    {
+     "narration": {
+      "en": "Deploy it so the canteen can open it from a phone browser.",
+      "hi": "इसे डिप्लॉय करो ताकि कैंटीन फ़ोन ब्राउज़र से खोल सके।",
+      "hinglish": "Ise deploy karo taaki canteen phone browser se khol sake."
+     },
+     "focus": "deploy"
+    },
+    {
+     "narration": {
+      "en": "Test it on days it has never seen, and write the ethics and privacy impact statement before anyone relies on it.",
+      "hi": "इसे उन दिनों पर जाँचो जो इसने कभी नहीं देखे, और किसी के भरोसा करने से पहले नैतिकता और निजता प्रभाव कथन लिखो।",
+      "hinglish": "Ise un dinon par test karo jo isne kabhi nahi dekhe, aur kisi ke bharosa karne se pehle ethics aur privacy impact statement likho."
+     },
+     "focus": "test"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Collect only what the question needs: date, weekday, menu, students present, plates cooked, and leftover weight in kg. Then build an EDA dashboard: waste by weekday, by dish, and against attendance.",
+    "hi": "सिर्फ़ वही इकट्ठा करो जो सवाल को चाहिए: तारीख़, सप्ताह का दिन, मेन्यू, उपस्थित छात्र, पकी थालियाँ, और बचे खाने का वज़न किलो में। फिर एक EDA डैशबोर्ड बनाओ: दिन के हिसाब से, व्यंजन के हिसाब से, और उपस्थिति के सामने बर्बादी।",
+    "hinglish": "Sirf wahi collect karo jo sawaal ko chahiye: date, weekday, menu, students present, plates cooked, aur leftover weight kg mein. Phir ek EDA dashboard banao: weekday ke hisaab se, dish ke hisaab se, aur attendance ke saamne waste."
+   },
+   "narration": {
+    "en": "Notice what is missing: no student names, no roll numbers. Counts are enough to answer the question.",
+    "hi": "ग़ौर करो क्या नहीं है: कोई छात्र का नाम नहीं, कोई रोल नंबर नहीं। सवाल का जवाब देने के लिए गिनती काफ़ी है।",
+    "hinglish": "Gaur karo kya nahi hai: koi student naam nahi, koi roll number nahi. Sawaal ka jawab dene ke liye counts kaafi hain."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "sheet",
+      "label": {
+       "en": "canteen.csv",
+       "hi": "canteen.csv",
+       "hinglish": "canteen.csv"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "one row per school day",
+       "hi": "हर स्कूल दिन की एक पंक्ति",
+       "hinglish": "har school day ki ek row"
+      }
+     },
+     {
+      "id": "clean",
+      "label": {
+       "en": "Clean",
+       "hi": "सफ़ाई",
+       "hinglish": "Clean"
+      },
+      "icon": "🧹",
+      "note": {
+       "en": "missing days, typos, holidays",
+       "hi": "छूटे दिन, टाइपो, छुट्टियाँ",
+       "hinglish": "missing days, typos, holidays"
+      }
+     },
+     {
+      "id": "weekday",
+      "label": {
+       "en": "Waste by weekday",
+       "hi": "दिन के हिसाब से बर्बादी",
+       "hinglish": "Weekday ke hisaab se waste"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "bar chart",
+       "hi": "बार चार्ट",
+       "hinglish": "bar chart"
+      }
+     },
+     {
+      "id": "dish",
+      "label": {
+       "en": "Waste by dish",
+       "hi": "व्यंजन के हिसाब से बर्बादी",
+       "hinglish": "Dish ke hisaab se waste"
+      },
+      "icon": "🍛",
+      "note": {
+       "en": "bar chart, sorted",
+       "hi": "बार चार्ट, क्रम में",
+       "hinglish": "bar chart, sorted"
+      }
+     },
+     {
+      "id": "scatter",
+      "label": {
+       "en": "Waste vs attendance",
+       "hi": "बर्बादी बनाम उपस्थिति",
+       "hinglish": "Waste vs attendance"
+      },
+      "icon": "🔵",
+      "note": {
+       "en": "scatter plot",
+       "hi": "स्कैटर प्लॉट",
+       "hinglish": "scatter plot"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sheet",
+      "clean"
+     ],
+     [
+      "weekday",
+      "dish",
+      "scatter"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sheet",
+      "to": "clean"
+     },
+     {
+      "from": "clean",
+      "to": "weekday"
+     },
+     {
+      "from": "clean",
+      "to": "dish"
+     },
+     {
+      "from": "clean",
+      "to": "scatter"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The canteen fills one row per day, on paper or in a shared sheet.",
+      "hi": "कैंटीन हर दिन की एक पंक्ति भरता है, काग़ज़ पर या साझा शीट में।",
+      "hinglish": "Canteen har din ki ek row bharta hai, paper par ya shared sheet mein."
+     },
+     "focus": "sheet",
+     "values": {
+      "sheet": "aim: 6+ weeks"
+     }
+    },
+    {
+     "narration": {
+      "en": "Clean it with pandas: drop holidays, fix impossible weights, and log what you changed.",
+      "hi": "pandas से साफ़ करो: छुट्टियाँ हटाओ, असंभव वज़न ठीक करो, और जो बदला उसका लॉग रखो।",
+      "hinglish": "pandas se clean karo: holidays hatao, impossible weights fix karo, aur jo badla uska log rakho."
+     },
+     "focus": "clean"
+    },
+    {
+     "narration": {
+      "en": "A weekday chart may show a pattern, for example more waste on days with an assembly or a test.",
+      "hi": "दिन वाला चार्ट कोई पैटर्न दिखा सकता है, जैसे प्रार्थना-सभा या परीक्षा वाले दिन ज़्यादा बर्बादी।",
+      "hinglish": "Weekday chart koi pattern dikha sakta hai, jaise assembly ya test wale din zyaada waste."
+     },
+     "focus": "weekday"
+    },
+    {
+     "narration": {
+      "en": "A dish chart shows which items come back most — useful even without any AI.",
+      "hi": "व्यंजन वाला चार्ट दिखाता है कि कौन-सी चीज़ें सबसे ज़्यादा लौटती हैं — बिना किसी AI के भी उपयोगी।",
+      "hinglish": "Dish chart dikhata hai ki kaunsi items sabse zyaada wapas aati hain — bina kisi AI ke bhi useful."
+     },
+     "focus": "dish"
+    },
+    {
+     "narration": {
+      "en": "A scatter of waste against attendance tells you whether attendance is worth using as an input to the model.",
+      "hi": "उपस्थिति के सामने बर्बादी का स्कैटर बताता है कि उपस्थिति को मॉडल के इनपुट के रूप में लेना ठीक है या नहीं।",
+      "hinglish": "Attendance ke saamne waste ka scatter batata hai ki attendance ko model ke input ki tarah lena theek hai ya nahi."
+     },
+     "focus": "scatter"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Choose the AI component deliberately. A small model you train (for example linear regression in scikit-learn) keeps data in school and is easy to explain. A hosted AI API can do more, but the data you send leaves the school and the key must be kept secret.",
+    "hi": "AI हिस्सा सोच-समझकर चुनो। तुम्हारा ट्रेन किया छोटा मॉडल (जैसे scikit-learn में लीनियर रिग्रेशन) डेटा स्कूल में रखता है और समझाना आसान है। होस्ट की गई AI API ज़्यादा कर सकती है, पर भेजा गया डेटा स्कूल से बाहर जाता है और कुंजी गुप्त रखनी पड़ती है।",
+    "hinglish": "AI component soch-samajhkar chuno. Tumhara train kiya chhota model (jaise scikit-learn mein linear regression) data school mein rakhta hai aur samjhana aasaan hai. Hosted AI API zyaada kar sakti hai, par bheja gaya data school se bahar jaata hai aur key secret rakhni padti hai."
+   },
+   "narration": {
+    "en": "Either way, compare it with a baseline such as 'cook the same as last week's same weekday'. If the model cannot beat that, it is not ready.",
+    "hi": "दोनों हालात में इसकी तुलना एक आधार-रेखा से करो, जैसे 'पिछले हफ़्ते के उसी दिन जितना पकाओ'। अगर मॉडल उसे नहीं हरा पाता, तो वह तैयार नहीं है।",
+    "hinglish": "Dono haalat mein iski tulna ek baseline se karo, jaise 'pichhle hafte ke usi din jitna pakao'. Agar model use nahi hara paata, toh woh ready nahi hai."
+   },
+   "visual": "compare:🧮 Small model you train: data stays in school, cheap, explainable, needs your own data|☁️ AI API you call: powerful, but data leaves school, costs or limits apply, key must stay secret"
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Ship it: a small web app (for example Flask or Streamlit) serves a form, calls the model, and shows the answer. Deploy it to a hosting service, keep secrets in environment variables, and test with days the model never saw.",
+    "hi": "इसे भेजो: एक छोटा वेब ऐप (जैसे Flask या Streamlit) एक फ़ॉर्म दिखाता है, मॉडल को बुलाता है, और जवाब दिखाता है। इसे किसी होस्टिंग सेवा पर डिप्लॉय करो, गुप्त चीज़ें एनवायरनमेंट वेरिएबल में रखो, और उन दिनों से जाँचो जो मॉडल ने कभी नहीं देखे।",
+    "hinglish": "Ise ship karo: ek chhota web app (jaise Flask ya Streamlit) ek form dikhata hai, model ko call karta hai, aur jawab dikhata hai. Ise kisi hosting service par deploy karo, secrets environment variables mein rakho, aur un dinon se test karo jo model ne kabhi nahi dekhe."
+   },
+   "narration": {
+    "en": "The phone in the canteen kitchen is the real test: it must load quickly, be readable at a glance, and behave sensibly when an input is missing.",
+    "hi": "कैंटीन रसोई का फ़ोन असली परीक्षा है: वह जल्दी खुले, एक नज़र में पढ़ा जा सके, और कोई इनपुट छूटने पर समझदारी से बर्ताव करे।",
+    "hinglish": "Canteen kitchen ka phone asli test hai: woh jaldi khule, ek nazar mein padha ja sake, aur koi input chhootne par samajhdaari se behave kare."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "phone",
+      "label": {
+       "en": "Phone browser",
+       "hi": "फ़ोन ब्राउज़र",
+       "hinglish": "Phone browser"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "canteen staff open a link",
+       "hi": "कैंटीन कर्मचारी लिंक खोलते हैं",
+       "hinglish": "canteen staff link kholte hain"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "Web app",
+       "hi": "वेब ऐप",
+       "hinglish": "Web app"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "form + result page",
+       "hi": "फ़ॉर्म + नतीजा पेज",
+       "hinglish": "form + result page"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model / API",
+       "hi": "मॉडल / API",
+       "hinglish": "Model / API"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "returns suggested plates",
+       "hi": "सुझाई थालियाँ लौटाता है",
+       "hinglish": "suggested plates lautata hai"
+      }
+     },
+     {
+      "id": "secrets",
+      "label": {
+       "en": "Environment variables",
+       "hi": "एनवायरनमेंट वेरिएबल",
+       "hinglish": "Environment variables"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "API keys, never in the repo",
+       "hi": "API कुंजियाँ, repo में कभी नहीं",
+       "hinglish": "API keys, repo mein kabhi nahi"
+      }
+     },
+     {
+      "id": "tests",
+      "label": {
+       "en": "Tests",
+       "hi": "टेस्ट",
+       "hinglish": "Tests"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "held-out days, empty inputs",
+       "hi": "अलग रखे दिन, खाली इनपुट",
+       "hinglish": "held-out days, khaali inputs"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phone",
+      "app",
+      "model"
+     ],
+     [
+      "secrets",
+      "tests"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phone",
+      "to": "app",
+      "label": {
+       "en": "HTTPS",
+       "hi": "HTTPS",
+       "hinglish": "HTTPS"
+      }
+     },
+     {
+      "from": "app",
+      "to": "model"
+     },
+     {
+      "from": "secrets",
+      "to": "app"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Staff open the link on a phone; the request travels over HTTPS to your hosted app.",
+      "hi": "कर्मचारी फ़ोन पर लिंक खोलते हैं; अनुरोध HTTPS से तुम्हारे होस्ट किए ऐप तक जाता है।",
+      "hinglish": "Staff phone par link kholte hain; request HTTPS se tumhare hosted app tak jaati hai."
+     },
+     "focus": "phone"
+    },
+    {
+     "narration": {
+      "en": "The app reads the form: menu and expected attendance.",
+      "hi": "ऐप फ़ॉर्म पढ़ता है: मेन्यू और अनुमानित उपस्थिति।",
+      "hinglish": "App form padhta hai: menu aur expected attendance."
+     },
+     "focus": "app",
+     "values": {
+      "app": "menu + attendance"
+     }
+    },
+    {
+     "narration": {
+      "en": "It passes them to the model and gets back a suggested number of plates, shown with a range rather than false precision.",
+      "hi": "यह उन्हें मॉडल को देता है और थालियों की सुझाई संख्या पाता है, जो झूठी सटीकता की जगह एक दायरे के साथ दिखाई जाती है।",
+      "hinglish": "Yeh unhe model ko deta hai aur plates ki suggested sankhya paata hai, jo jhoothi precision ki jagah ek range ke saath dikhayi jaati hai."
+     },
+     "focus": "model",
+     "values": {
+      "app": "menu + attendance",
+      "model": "suggested range"
+     }
+    },
+    {
+     "narration": {
+      "en": "Any API key is read from an environment variable on the server. It never appears in the code, the repo or the web page.",
+      "hi": "कोई भी API कुंजी सर्वर पर एनवायरनमेंट वेरिएबल से पढ़ी जाती है। वह कभी कोड, repo या वेब पेज में नहीं दिखती।",
+      "hinglish": "Koi bhi API key server par environment variable se padhi jaati hai. Woh kabhi code, repo ya web page mein nahi dikhti."
+     },
+     "focus": "secrets"
+    },
+    {
+     "narration": {
+      "en": "Tests check the last two weeks the model never trained on, plus odd inputs like a blank attendance box.",
+      "hi": "टेस्ट उन आख़िरी दो हफ़्तों को जाँचते हैं जिन पर मॉडल ने कभी ट्रेनिंग नहीं ली, साथ ही खाली उपस्थिति जैसे अजीब इनपुट।",
+      "hinglish": "Tests un aakhri do hafton ko check karte hain jin par model ne kabhi train nahi kiya, saath hi khaali attendance jaise odd inputs."
+     },
+     "focus": "tests",
+     "values": {
+      "tests": "held-out weeks"
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "End with an ethics and privacy impact statement: what data you collect and why, who can see it and for how long, who could be harmed and how, and what you did to reduce each risk.",
+    "hi": "अंत में नैतिकता और निजता प्रभाव कथन लिखो: कौन-सा डेटा इकट्ठा करते हो और क्यों, कौन देख सकता है और कब तक, किसे और कैसे नुक़सान हो सकता है, और हर जोखिम घटाने के लिए तुमने क्या किया।",
+    "hinglish": "End mein ethics aur privacy impact statement likho: kaunsa data collect karte ho aur kyun, kaun dekh sakta hai aur kab tak, kise aur kaise nuksaan ho sakta hai, aur har risk ghatane ke liye tumne kya kiya."
+   },
+   "narration": {
+    "en": "For the canteen app, a short statement might say: daily totals only, no names; stored in the school's account for one year; the risk is under-cooking on a busy day, so staff can always override the suggestion.",
+    "hi": "कैंटीन ऐप के लिए छोटा कथन कह सकता है: सिर्फ़ रोज़ के कुल आँकड़े, कोई नाम नहीं; स्कूल के खाते में एक साल तक रखा; जोखिम भीड़ वाले दिन कम पकाने का है, इसलिए कर्मचारी सुझाव को हमेशा बदल सकते हैं।",
+    "hinglish": "Canteen app ke liye chhota statement keh sakta hai: sirf daily totals, koi naam nahi; school ke account mein ek saal tak rakha; risk busy din kam pakaane ka hai, isliye staff suggestion ko hamesha override kar sakte hain."
+   },
+   "visual": "stack:📦 Data: what is collected, and why each field is needed|👀 Access: who sees it, where it is stored, when it is deleted|⚠️ Harms: who could be affected if the app is wrong or the data leaks|🛡️ Mitigations: counts not names, human override, consent where needed"
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Beat a baseline before you call it AI",
+    "hi": "AI कहने से पहले आधार-रेखा को हराओ",
+    "hinglish": "AI kehne se pehle baseline ko harao"
+   },
+   "body": {
+    "en": "A baseline is the simplest sensible guess, such as 'the same as last week's same weekday'. Measure both the baseline and your model on days the model never saw, using mean absolute error (MAE): the average size of the mistake, in plates or kg. Split by time — train on earlier weeks, test on later weeks — because mixing future days into training lets the model 'peek' and look better than it is.",
+    "hi": "आधार-रेखा सबसे सरल समझदार अनुमान है, जैसे 'पिछले हफ़्ते के उसी दिन जितना'। आधार-रेखा और अपने मॉडल दोनों को उन दिनों पर मापो जो मॉडल ने कभी नहीं देखे, माध्य निरपेक्ष त्रुटि (MAE) से: ग़लती का औसत आकार, थालियों या किलो में। समय से बाँटो — पहले के हफ़्तों पर ट्रेन, बाद के हफ़्तों पर टेस्ट — क्योंकि ट्रेनिंग में भविष्य के दिन मिलाने से मॉडल 'झाँक' लेता है और असल से बेहतर दिखता है।",
+    "hinglish": "Baseline sabse simple sensible guess hai, jaise 'pichhle hafte ke usi din jitna'. Baseline aur apne model dono ko un dinon par measure karo jo model ne kabhi nahi dekhe, mean absolute error (MAE) se: galti ka average size, plates ya kg mein. Time se split karo — pehle ke hafton par train, baad ke hafton par test — kyunki training mein future ke din milaane se model 'jhaank' leta hai aur asal se better dikhta hai."
+   },
+   "analogy": {
+    "en": "Before you buy an expensive alarm clock, check it wakes you more reliably than your mother calling your name.",
+    "hi": "महँगी अलार्म घड़ी ख़रीदने से पहले जाँचो कि वह तुम्हें माँ के नाम पुकारने से ज़्यादा भरोसे से जगाती है।",
+    "hinglish": "Mehngi alarm clock khareedne se pehle check karo ki woh tumhe maa ke naam pukaarne se zyaada bharose se jagaati hai."
+   },
+   "limit": {
+    "en": "The alarm clock either rings or not. A model's errors vary from day to day, so look at the worst days too, not only the average.",
+    "hi": "अलार्म घड़ी या तो बजती है या नहीं। मॉडल की ग़लतियाँ रोज़ बदलती हैं, इसलिए सिर्फ़ औसत नहीं, सबसे बुरे दिन भी देखो।",
+    "hinglish": "Alarm clock ya toh bajti hai ya nahi. Model ki galtiyan roz badalti hain, isliye sirf average nahi, sabse bure din bhi dekho."
+   },
+   "realExample": {
+    "en": "In the canteen project, the EDA dashboard alone — showing which dish is most often left over — may already cut waste, even before any model is added.",
+    "hi": "कैंटीन प्रोजेक्ट में अकेला EDA डैशबोर्ड — यह दिखाता कि कौन-सा व्यंजन सबसे ज़्यादा बचता है — किसी मॉडल के जुड़ने से पहले ही बर्बादी घटा सकता है।",
+    "hinglish": "Canteen project mein akela EDA dashboard — yeh dikhata ki kaunsi dish sabse zyaada bachti hai — kisi model ke judne se pehle hi waste ghata sakta hai."
+   },
+   "advanced": {
+    "en": "With only a few weeks of data, a model with many inputs will overfit. Prefer few, meaningful features (weekday, dish, expected attendance), and use time-series cross-validation (scikit-learn's TimeSeriesSplit) to estimate error more reliably than one split.",
+    "hi": "सिर्फ़ कुछ हफ़्तों के डेटा के साथ बहुत इनपुट वाला मॉडल ओवरफ़िट होगा। कम, अर्थपूर्ण फ़ीचर चुनो (दिन, व्यंजन, अनुमानित उपस्थिति), और त्रुटि का अनुमान एक बँटवारे से ज़्यादा भरोसे से लगाने के लिए समय-श्रृंखला क्रॉस-वैलिडेशन (scikit-learn का TimeSeriesSplit) इस्तेमाल करो।",
+    "hinglish": "Sirf kuch hafton ke data ke saath bahut inputs wala model overfit karega. Kam, meaningful features chuno (weekday, dish, expected attendance), aur error ka estimate ek split se zyaada reliably lagane ke liye time-series cross-validation (scikit-learn ka TimeSeriesSplit) use karo."
+   }
+  },
+  {
+   "heading": {
+    "en": "Privacy by design: collect less",
+    "hi": "डिज़ाइन से निजता: कम इकट्ठा करो",
+    "hinglish": "Privacy by design: kam collect karo"
+   },
+   "body": {
+    "en": "The safest data is data you never collect. For the canteen, daily totals answer the question, so names, roll numbers and photos are not needed. India's Digital Personal Data Protection Act, 2023 requires personal data to be collected for a stated purpose, and requires verifiable consent from a parent before a child's personal data is processed. If your idea truly needs personal data, involve the school, ask for consent, store it securely, and delete it when the project ends.",
+    "hi": "सबसे सुरक्षित डेटा वह है जो तुम कभी इकट्ठा ही नहीं करते। कैंटीन के लिए रोज़ के कुल आँकड़े सवाल का जवाब देते हैं, इसलिए नाम, रोल नंबर और फ़ोटो की ज़रूरत नहीं। भारत का डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 कहता है कि व्यक्तिगत डेटा एक बताए गए उद्देश्य के लिए लिया जाए, और बच्चे का व्यक्तिगत डेटा संसाधित करने से पहले अभिभावक की सत्यापन-योग्य सहमति ली जाए। अगर तुम्हारे विचार को सच में व्यक्तिगत डेटा चाहिए, तो स्कूल को शामिल करो, सहमति लो, उसे सुरक्षित रखो, और प्रोजेक्ट ख़त्म होने पर मिटा दो।",
+    "hinglish": "Sabse safe data woh hai jo tum kabhi collect hi nahi karte. Canteen ke liye daily totals sawaal ka jawab dete hain, isliye naam, roll numbers aur photos ki zaroorat nahi. India ka Digital Personal Data Protection Act, 2023 kehta hai ki personal data ek bataye gaye purpose ke liye liya jaaye, aur bachche ka personal data process karne se pehle parent ki verifiable consent li jaaye. Agar tumhare idea ko sach mein personal data chahiye, toh school ko involve karo, consent lo, use securely rakho, aur project khatam hone par delete kar do."
+   },
+   "analogy": {
+    "en": "Packing for a one-day school trip: take what the day needs, not your whole cupboard. Less to carry means less to lose.",
+    "hi": "एक दिन की स्कूल यात्रा के लिए सामान बाँधना: उतना लो जितना उस दिन चाहिए, पूरी अलमारी नहीं। कम सामान यानी कम खोने का डर।",
+    "hinglish": "Ek din ki school trip ke liye packing: utna lo jitna us din chahiye, poori almirah nahi. Kam saamaan matlab kam khone ka darr."
+   },
+   "limit": {
+    "en": "A lost bag affects only you. Leaked data can affect every student in it, for years, and cannot be taken back.",
+    "hi": "खोया बैग सिर्फ़ तुम्हें प्रभावित करता है। लीक हुआ डेटा उसमें शामिल हर छात्र को सालों तक प्रभावित कर सकता है, और वापस नहीं लिया जा सकता।",
+    "hinglish": "Khoya bag sirf tumhe affect karta hai. Leak hua data usmein shamil har student ko saalon tak affect kar sakta hai, aur wapas nahi liya ja sakta."
+   },
+   "realExample": {
+    "en": "If you call a hosted AI API, read its terms on how submitted data is stored or used, and send only what is needed — for example the menu and a number, never a student list.",
+    "hi": "अगर तुम होस्ट की गई AI API बुलाते हो, तो उसकी शर्तें पढ़ो कि भेजा गया डेटा कैसे रखा या इस्तेमाल होता है, और सिर्फ़ ज़रूरी चीज़ भेजो — जैसे मेन्यू और एक संख्या, छात्रों की सूची कभी नहीं।",
+    "hinglish": "Agar tum hosted AI API call karte ho, toh uski terms padho ki bheja gaya data kaise store ya use hota hai, aur sirf zaroori cheez bhejo — jaise menu aur ek number, students ki list kabhi nahi."
+   }
+  },
+  {
+   "heading": {
+    "en": "The four deliverables",
+    "hi": "चार डिलीवरेबल्स",
+    "hinglish": "Chaar deliverables"
+   },
+   "body": {
+    "en": "1) A code repository with a README that explains the problem, how to run the app, the data sources, and requirements.txt listing the libraries. 2) An EDA dashboard: three to five honest charts with titles, units and axes that start at zero for bars. 3) The AI component: the model or API call, with its baseline comparison and test results. 4) The ethics and privacy impact statement, one page, written in plain language that the canteen staff and parents can read.",
+    "hi": "1) एक कोड रिपॉज़िटरी जिसकी README समस्या, ऐप चलाने का तरीक़ा, डेटा स्रोत समझाए, और requirements.txt जिसमें लाइब्रेरियाँ हों। 2) एक EDA डैशबोर्ड: शीर्षक, इकाइयों और शून्य से शुरू होने वाले बार-अक्षों के साथ तीन से पाँच ईमानदार चार्ट। 3) AI हिस्सा: मॉडल या API कॉल, उसकी आधार-रेखा तुलना और टेस्ट नतीजों के साथ। 4) नैतिकता और निजता प्रभाव कथन, एक पन्ना, सादी भाषा में जिसे कैंटीन कर्मचारी और अभिभावक पढ़ सकें।",
+    "hinglish": "1) Ek code repository jiski README problem, app chalane ka tareeka, data sources samjhaye, aur requirements.txt jismein libraries hon. 2) Ek EDA dashboard: titles, units aur zero se shuru hone wale bar axes ke saath teen se paanch honest charts. 3) AI component: model ya API call, uske baseline comparison aur test results ke saath. 4) Ethics aur privacy impact statement, ek page, simple language mein jise canteen staff aur parents padh sakein."
+   },
+   "analogy": {
+    "en": "Like a science fair entry: the working model, the chart board, the method notebook, and a safety note — judges look at all four.",
+    "hi": "विज्ञान मेले की प्रविष्टि जैसा: चलता मॉडल, चार्ट बोर्ड, विधि की कॉपी, और सुरक्षा नोट — निर्णायक चारों देखते हैं।",
+    "hinglish": "Science fair entry jaisa: chalta model, chart board, method notebook, aur safety note — judges chaaron dekhte hain."
+   },
+   "limit": {
+    "en": "A science fair ends on the day. A deployed app keeps running after you hand it in, so someone must own it, or it should be switched off.",
+    "hi": "विज्ञान मेला उसी दिन ख़त्म हो जाता है। डिप्लॉय किया ऐप जमा करने के बाद भी चलता रहता है, इसलिए किसी को उसकी ज़िम्मेदारी लेनी होगी, या उसे बंद करना चाहिए।",
+    "hinglish": "Science fair usi din khatam ho jaata hai. Deployed app submit karne ke baad bhi chalta rehta hai, isliye kisi ko uski zimmedaari leni hogi, ya use band karna chahiye."
+   },
+   "realExample": {
+    "en": "The CBSE AI curriculum for Classes 11 and 12 includes a capstone project that follows a similar cycle: problem scoping, data acquisition, exploration, modelling and evaluation.",
+    "hi": "कक्षा 11 और 12 के CBSE AI पाठ्यक्रम में एक कैपस्टोन प्रोजेक्ट है जो ऐसा ही चक्र अपनाता है: समस्या का दायरा, डेटा जुटाना, खोज, मॉडलिंग और मूल्यांकन।",
+    "hinglish": "Class 11 aur 12 ke CBSE AI curriculum mein ek capstone project hai jo aisa hi cycle follow karta hai: problem scoping, data acquisition, exploration, modelling aur evaluation."
+   }
+  }
+ ],
+ "play": {
+  "lab": "data-lab",
+  "config": {
+   "mode": "chart",
+   "question": 3
+  },
+  "goal": {
+   "en": "Practise the dashboard part of your capstone: pick the right chart, then toggle the 'dramatic' y-axis and decide which version belongs in an honest EDA dashboard.",
+   "hi": "अपने कैपस्टोन के डैशबोर्ड वाले हिस्से का अभ्यास करो: सही चार्ट चुनो, फिर 'नाटकीय' y-अक्ष बदलकर देखो और तय करो कि ईमानदार EDA डैशबोर्ड में कौन-सा रूप जाना चाहिए।",
+   "hinglish": "Apne capstone ke dashboard wale hisse ki practice karo: sahi chart chuno, phir 'dramatic' y-axis toggle karo aur decide karo ki honest EDA dashboard mein kaunsa version jaana chahiye."
+  }
+ },
+ "vocab": [
+  {
+   "term": "EDA",
+   "en": "Exploratory data analysis: charts and summaries to understand data before modelling",
+   "hi": "अन्वेषणात्मक डेटा विश्लेषण: मॉडल से पहले डेटा समझने के लिए चार्ट और सारांश",
+   "hinglish": "Exploratory data analysis: model se pehle data samajhne ke liye charts aur summaries",
+   "does": {
+    "en": "finds patterns, gaps and errors early",
+    "hi": "पैटर्न, खाली जगहें और ग़लतियाँ जल्दी पकड़ता है",
+    "hinglish": "patterns, gaps aur galtiyan jaldi pakadta hai"
+   },
+   "where": {
+    "en": "the waste-by-dish and waste-by-weekday charts",
+    "hi": "व्यंजन और दिन के हिसाब से बर्बादी के चार्ट",
+    "hinglish": "dish aur weekday ke hisaab se waste ke charts"
+   }
+  },
+  {
+   "term": "Baseline",
+   "en": "The simplest sensible prediction a model must beat",
+   "hi": "सबसे सरल समझदार अनुमान जिसे मॉडल को हराना होता है",
+   "hinglish": "Sabse simple sensible prediction jise model ko harana hota hai",
+   "does": {
+    "en": "shows whether the AI adds real value",
+    "hi": "दिखाती है कि AI सच में कोई मूल्य जोड़ता है या नहीं",
+    "hinglish": "dikhati hai ki AI sach mein koi value jodta hai ya nahi"
+   },
+   "where": {
+    "en": "'cook the same as last week's same weekday'",
+    "hi": "'पिछले हफ़्ते के उसी दिन जितना पकाओ'",
+    "hinglish": "'pichhle hafte ke usi din jitna pakao'"
+   }
+  },
+  {
+   "term": "API",
+   "en": "A defined way for one program to ask another for a service over the network",
+   "hi": "नेटवर्क पर एक प्रोग्राम का दूसरे से सेवा माँगने का तय तरीक़ा",
+   "hinglish": "Network par ek program ka doosre se service maangne ka tay tareeka",
+   "does": {
+    "en": "lets your app use a hosted AI model",
+    "hi": "तुम्हारे ऐप को होस्ट किया AI मॉडल इस्तेमाल करने देती है",
+    "hinglish": "tumhare app ko hosted AI model use karne deti hai"
+   },
+   "where": {
+    "en": "a request with your key, read from an environment variable",
+    "hi": "तुम्हारी कुंजी के साथ अनुरोध, एनवायरनमेंट वेरिएबल से पढ़ी",
+    "hinglish": "tumhari key ke saath request, environment variable se padhi"
+   }
+  },
+  {
+   "term": "Deploy",
+   "en": "Put an app on a server so others can use it through a link",
+   "hi": "ऐप को सर्वर पर रखना ताकि दूसरे लिंक से उसका इस्तेमाल कर सकें",
+   "hinglish": "App ko server par rakhna taaki doosre link se use kar sakein",
+   "does": {
+    "en": "turns code on your laptop into a working service",
+    "hi": "तुम्हारे लैपटॉप के कोड को चलती सेवा बनाता है",
+    "hinglish": "tumhare laptop ke code ko chalti service banata hai"
+   },
+   "where": {
+    "en": "the canteen opening the app on a phone browser",
+    "hi": "कैंटीन का फ़ोन ब्राउज़र पर ऐप खोलना",
+    "hinglish": "canteen ka phone browser par app kholna"
+   }
+  },
+  {
+   "term": "Impact statement",
+   "en": "A short document on what data an app uses, who it could harm, and how risks are reduced",
+   "hi": "ऐप कौन-सा डेटा इस्तेमाल करता है, किसे नुक़सान हो सकता है, और जोखिम कैसे घटाए गए, इस पर छोटा दस्तावेज़",
+   "hinglish": "App kaunsa data use karta hai, kise nuksaan ho sakta hai, aur risks kaise ghataye gaye, is par chhota document",
+   "does": {
+    "en": "makes the team think about harm before launch",
+    "hi": "टीम को लॉन्च से पहले नुक़सान के बारे में सोचने पर मजबूर करता है",
+    "hinglish": "team ko launch se pehle nuksaan ke baare mein sochne par majboor karta hai"
+   },
+   "where": {
+    "en": "the fourth capstone deliverable",
+    "hi": "कैपस्टोन का चौथा डिलीवरेबल",
+    "hinglish": "capstone ka chautha deliverable"
+   }
+  }
+ ],
+ "teachBack": {
+  "prompt": {
+   "en": "Pitch your capstone to the principal in one minute: the problem, the pipeline, how you know it works, and how you protect students.",
+   "hi": "प्रधानाचार्य को एक मिनट में अपना कैपस्टोन बताओ: समस्या, पाइपलाइन, तुम्हें कैसे पता कि यह चलता है, और तुम छात्रों की रक्षा कैसे करते हो।",
+   "hinglish": "Principal ko ek minute mein apna capstone pitch karo: problem, pipeline, tumhe kaise pata ki yeh chalta hai, aur tum students ki raksha kaise karte ho."
+  },
+  "checklist": [
+   {
+    "en": "One measurable problem agreed with the people who will use the app.",
+    "hi": "ऐप इस्तेमाल करने वालों के साथ तय एक मापने लायक समस्या।",
+    "hinglish": "App use karne walon ke saath tay ek measurable problem."
+   },
+   {
+    "en": "Data → EDA → model or API → web app → deploy, each shown as a deliverable.",
+    "hi": "डेटा → EDA → मॉडल या API → वेब ऐप → डिप्लॉय, हर एक डिलीवरेबल के रूप में।",
+    "hinglish": "Data → EDA → model ya API → web app → deploy, har ek deliverable ki tarah."
+   },
+   {
+    "en": "The model beats a simple baseline on days it never saw.",
+    "hi": "मॉडल उन दिनों पर एक सरल आधार-रेखा को हराता है जो उसने कभी नहीं देखे।",
+    "hinglish": "Model un dinon par ek simple baseline ko harata hai jo usne kabhi nahi dekhe."
+   },
+   {
+    "en": "Counts not names, secrets out of the repo, human override, written impact statement.",
+    "hi": "नाम नहीं गिनती, repo से बाहर गुप्त चीज़ें, इंसान का अंतिम फ़ैसला, लिखा प्रभाव कथन।",
+    "hinglish": "Naam nahi counts, repo se bahar secrets, human override, likha impact statement."
+   }
+  ]
+ },
+ "try": {
+  "mission": {
+   "en": "In a team of three or four, pick one real school problem (canteen waste, library queues, lost-and-found, bus delays). Write the one-line question, collect or find data for at least four weeks, and deliver the four pieces: repo with README, EDA dashboard, AI component with a baseline comparison, and a one-page ethics and privacy impact statement.",
+   "hi": "तीन-चार की टीम में स्कूल की एक असली समस्या चुनो (कैंटीन की बर्बादी, पुस्तकालय की कतार, खोया-पाया, बस की देरी)। एक पंक्ति का सवाल लिखो, कम से कम चार हफ़्ते का डेटा इकट्ठा करो या ढूँढो, और चारों हिस्से सौंपो: README वाला repo, EDA डैशबोर्ड, आधार-रेखा तुलना वाला AI हिस्सा, और एक पन्ने का नैतिकता और निजता प्रभाव कथन।",
+   "hinglish": "Teen-chaar ki team mein school ki ek asli problem chuno (canteen waste, library queues, lost-and-found, bus delays). Ek line ka sawaal likho, kam se kam chaar hafte ka data collect karo ya dhoondho, aur chaaron pieces deliver karo: README wala repo, EDA dashboard, baseline comparison wala AI component, aur ek page ka ethics aur privacy impact statement."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the capstone pipeline in order.",
+     "hi": "कैपस्टोन पाइपलाइन क्रम में लगाओ।",
+     "hinglish": "Capstone pipeline order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Agree a measurable problem",
+      "hi": "एक मापने लायक समस्या तय करो",
+      "hinglish": "Ek measurable problem tay karo"
+     },
+     {
+      "en": "Collect and explore data (EDA)",
+      "hi": "डेटा इकट्ठा करो और जाँचो (EDA)",
+      "hinglish": "Data collect karo aur explore karo (EDA)"
+     },
+     {
+      "en": "Build the model or connect the API",
+      "hi": "मॉडल बनाओ या API जोड़ो",
+      "hinglish": "Model banao ya API jodo"
+     },
+     {
+      "en": "Build the web front end",
+      "hi": "वेब फ़्रंट एंड बनाओ",
+      "hinglish": "Web front end banao"
+     },
+     {
+      "en": "Deploy and test on unseen days",
+      "hi": "डिप्लॉय करो और अनदेखे दिनों पर जाँचो",
+      "hinglish": "Deploy karo aur unseen dinon par test karo"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "explain": {
+     "en": "The ethics review runs alongside every step and is written up at the end.",
+     "hi": "नैतिक समीक्षा हर कदम के साथ चलती है और अंत में लिखी जाती है।",
+     "hinglish": "Ethics review har step ke saath chalta hai aur end mein likha jaata hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are the required capstone deliverables? (choose all)",
+     "hi": "कैपस्टोन के ज़रूरी डिलीवरेबल्स कौन-से हैं? (सभी चुनो)",
+     "hinglish": "Capstone ke zaroori deliverables kaunse hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "A code repository with a README",
+      "hi": "README वाली कोड रिपॉज़िटरी",
+      "hinglish": "README wali code repository"
+     },
+     {
+      "en": "An EDA dashboard",
+      "hi": "एक EDA डैशबोर्ड",
+      "hinglish": "Ek EDA dashboard"
+     },
+     {
+      "en": "The AI component with test results",
+      "hi": "टेस्ट नतीजों के साथ AI हिस्सा",
+      "hinglish": "Test results ke saath AI component"
+     },
+     {
+      "en": "An ethics and privacy impact statement",
+      "hi": "नैतिकता और निजता प्रभाव कथन",
+      "hinglish": "Ethics aur privacy impact statement"
+     },
+     {
+      "en": "A paid app-store listing",
+      "hi": "एक भुगतान वाली ऐप-स्टोर सूची",
+      "hinglish": "Ek paid app-store listing"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explain": {
+     "en": "The four deliverables show the code, the evidence, the AI and the responsibility. Publishing to a store is not needed.",
+     "hi": "चारों डिलीवरेबल्स कोड, सबूत, AI और ज़िम्मेदारी दिखाते हैं। स्टोर पर प्रकाशित करना ज़रूरी नहीं।",
+     "hinglish": "Chaaron deliverables code, evidence, AI aur zimmedaari dikhate hain. Store par publish karna zaroori nahi."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "On the last two weeks, your model's MAE is 6 kg of waste. The baseline 'same as last week's same weekday' has MAE 5 kg. What should you conclude?",
+     "hi": "आख़िरी दो हफ़्तों पर तुम्हारे मॉडल का MAE 6 किलो बर्बादी है। आधार-रेखा 'पिछले हफ़्ते के उसी दिन जितना' का MAE 5 किलो है। क्या निष्कर्ष निकालोगे?",
+     "hinglish": "Aakhri do hafton par tumhare model ka MAE 6 kg waste hai. Baseline 'pichhle hafte ke usi din jitna' ka MAE 5 kg hai. Kya conclusion nikaloge?"
+    },
+    "options": [
+     {
+      "en": "The model is not useful yet; the simple rule is better",
+      "hi": "मॉडल अभी उपयोगी नहीं; सरल नियम बेहतर है",
+      "hinglish": "Model abhi useful nahi; simple rule better hai"
+     },
+     {
+      "en": "The model is better because it is AI",
+      "hi": "मॉडल बेहतर है क्योंकि वह AI है",
+      "hinglish": "Model better hai kyunki woh AI hai"
+     },
+     {
+      "en": "MAE does not matter",
+      "hi": "MAE मायने नहीं रखता",
+      "hinglish": "MAE matter nahi karta"
+     },
+     {
+      "en": "Test on the training data instead",
+      "hi": "उसकी जगह ट्रेनिंग डेटा पर जाँचो",
+      "hinglish": "Uski jagah training data par test karo"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Lower MAE is better. Report it honestly, then try better features or more data — or ship the baseline plus the dashboard.",
+     "hi": "कम MAE बेहतर है। इसे ईमानदारी से बताओ, फिर बेहतर फ़ीचर या ज़्यादा डेटा आज़माओ — या आधार-रेखा और डैशबोर्ड ही दे दो।",
+     "hinglish": "Kam MAE better hai. Ise honestly report karo, phir better features ya zyaada data try karo — ya baseline aur dashboard hi ship kar do."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "New situation: another team builds a library-book recommender. Which data plan best respects privacy?",
+     "hi": "नई स्थिति: एक दूसरी टीम पुस्तकालय की किताब सुझाने वाला ऐप बनाती है। कौन-सी डेटा योजना निजता का सबसे ज़्यादा सम्मान करती है?",
+     "hinglish": "Nayi situation: ek doosri team library-book recommender banati hai. Kaunsa data plan privacy ka sabse zyaada samman karta hai?"
+    },
+    "options": [
+     {
+      "en": "Use only how often each book is borrowed per class, with no student names",
+      "hi": "सिर्फ़ यह कि हर कक्षा में हर किताब कितनी बार ली गई, बिना छात्रों के नाम",
+      "hinglish": "Sirf yeh ki har class mein har book kitni baar li gayi, bina students ke naam"
+     },
+     {
+      "en": "Upload every student's full borrowing history with names to an AI API",
+      "hi": "हर छात्र का नाम सहित पूरा उधार-इतिहास AI API पर भेजो",
+      "hinglish": "Har student ka naam samet poora borrowing history AI API par bhejo"
+     },
+     {
+      "en": "Post the borrowing list on the notice board",
+      "hi": "उधार सूची सूचना-पट पर लगाओ",
+      "hinglish": "Borrowing list notice board par lagao"
+     },
+     {
+      "en": "Collect everything now and decide later",
+      "hi": "अभी सब इकट्ठा करो और बाद में तय करो",
+      "hinglish": "Abhi sab collect karo aur baad mein decide karo"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Aggregated counts answer 'what do students in Class 9 like to read?' without revealing what any one child reads. Collecting everything first is the opposite of data minimisation.",
+     "hi": "कुल गिनती 'कक्षा 9 के छात्र क्या पढ़ना पसंद करते हैं?' का जवाब देती है, बिना यह बताए कि कोई एक बच्चा क्या पढ़ता है। पहले सब इकट्ठा करना डेटा न्यूनीकरण का उलटा है।",
+     "hinglish": "Aggregated counts 'Class 9 ke students kya padhna pasand karte hain?' ka jawab dete hain, bina yeh bataye ki koi ek bachcha kya padhta hai. Pehle sab collect karna data minimisation ka ulta hai."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q5",
+    "type": "match",
+    "prompt": {
+     "en": "Match each risk to its mitigation.",
+     "hi": "हर जोखिम को उसके बचाव से मिलाओ।",
+     "hinglish": "Har risk ko uske bachaav se milao."
+    },
+    "options": {
+     "left": [
+      {
+       "en": "API key leaks on GitHub",
+       "hi": "API कुंजी GitHub पर लीक",
+       "hinglish": "API key GitHub par leak"
+      },
+      {
+       "en": "Model under-cooks on a busy day",
+       "hi": "मॉडल भीड़ वाले दिन कम पकवाता है",
+       "hinglish": "Model busy din kam pakwata hai"
+      },
+      {
+       "en": "Students identifiable in the data",
+       "hi": "डेटा में छात्र पहचाने जा सकते हैं",
+       "hinglish": "Data mein students pehchaane ja sakte hain"
+      },
+      {
+       "en": "Results look better than they are",
+       "hi": "नतीजे असल से बेहतर दिखते हैं",
+       "hinglish": "Results asal se better dikhte hain"
+      }
+     ],
+     "right": [
+      {
+       "en": "Store daily counts only, no names",
+       "hi": "सिर्फ़ रोज़ की गिनती रखो, नाम नहीं",
+       "hinglish": "Sirf daily counts rakho, naam nahi"
+      },
+      {
+       "en": "Test on later weeks the model never saw",
+       "hi": "उन बाद के हफ़्तों पर जाँचो जो मॉडल ने नहीं देखे",
+       "hinglish": "Un baad ke hafton par test karo jo model ne nahi dekhe"
+      },
+      {
+       "en": "Keep it in an environment variable, never in code",
+       "hi": "इसे एनवायरनमेंट वेरिएबल में रखो, कोड में कभी नहीं",
+       "hinglish": "Ise environment variable mein rakho, code mein kabhi nahi"
+      },
+      {
+       "en": "Staff can always override the suggestion",
+       "hi": "कर्मचारी सुझाव को हमेशा बदल सकते हैं",
+       "hinglish": "Staff suggestion ko hamesha override kar sakte hain"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "Each risk in the impact statement should have a matching, concrete mitigation.",
+     "hi": "प्रभाव कथन के हर जोखिम का एक मेल खाता, ठोस बचाव होना चाहिए।",
+     "hinglish": "Impact statement ke har risk ka ek matching, concrete mitigation hona chahiye."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "mcq",
+    "prompt": {
+     "en": "Where should the app's AI API key be kept?",
+     "hi": "ऐप की AI API कुंजी कहाँ रखनी चाहिए?",
+     "hinglish": "App ki AI API key kahan rakhni chahiye?"
+    },
+    "options": [
+     {
+      "en": "In an environment variable or secret setting on the server",
+      "hi": "सर्वर पर एनवायरनमेंट वेरिएबल या सीक्रेट सेटिंग में",
+      "hinglish": "Server par environment variable ya secret setting mein"
+     },
+     {
+      "en": "In the README so teammates can find it",
+      "hi": "README में ताकि साथी ढूँढ सकें",
+      "hinglish": "README mein taaki teammates dhoondh sakein"
+     },
+     {
+      "en": "In the web page's JavaScript",
+      "hi": "वेब पेज की JavaScript में",
+      "hinglish": "Web page ki JavaScript mein"
+     },
+     {
+      "en": "In a comment at the top of app.py",
+      "hi": "app.py के ऊपर एक टिप्पणी में",
+      "hinglish": "app.py ke upar ek comment mein"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Anything in the repo or the web page can be read by others. The server reads the key from its environment at run time.",
+     "hi": "repo या वेब पेज में रखी कोई भी चीज़ दूसरे पढ़ सकते हैं। सर्वर चलते समय कुंजी अपने एनवायरनमेंट से पढ़ता है।",
+     "hinglish": "Repo ya web page mein rakhi koi bhi cheez doosre padh sakte hain. Server run time par key apne environment se padhta hai."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "topics": [
+  "ai.ml-supervised",
+  "ai.ethics",
+  "cyber.dpdp-law"
+ ],
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence curriculum",
+   "url": "https://cbseacademic.nic.in/ai.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "MeitY — Digital Personal Data Protection Act, 2023",
+   "url": "https://www.meity.gov.in/data-protection-framework",
+   "licence": "fact reference"
+  },
+  {
+   "title": "UNESCO — Recommendation on the Ethics of Artificial Intelligence",
+   "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+   "licence": "fact reference"
+  }
+ ]
+}

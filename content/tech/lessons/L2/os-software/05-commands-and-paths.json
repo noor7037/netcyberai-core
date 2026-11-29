@@ -1,0 +1,781 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L2.os-software.05",
+ "level": 2,
+ "classes": [
+  7,
+  8
+ ],
+ "unit": "os-software",
+ "title": {
+  "en": "Commands and file paths: talking to the computer in text",
+  "hi": "कमांड और फ़ाइल पाथ: कंप्यूटर से लिखकर बात करना",
+  "hinglish": "Commands aur file paths: computer se likh kar baat karna"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L2.os-software.04"
+ ],
+ "topics": [
+  "os.command-line",
+  "os.files-folders",
+  "os.paths"
+ ],
+ "outcomes": [
+  {
+   "en": "Use basic commands to list, enter, create and copy (ls/dir, cd, mkdir, cp/copy)",
+   "hi": "सूची देखने, अंदर जाने, बनाने और कॉपी करने की बुनियादी कमांड इस्तेमाल कर सकते हो (ls/dir, cd, mkdir, cp/copy)",
+   "hinglish": "List, andar jaane, banane aur copy karne ki basic commands use kar sakte ho (ls/dir, cd, mkdir, cp/copy)"
+  },
+  {
+   "en": "Tell an absolute path from a relative path and write both",
+   "hi": "एब्सोल्यूट और रिलेटिव पाथ में फ़र्क़ बता सकते हो और दोनों लिख सकते हो",
+   "hinglish": "Absolute aur relative path mein fark bata sakte ho aur dono likh sakte ho"
+  },
+  {
+   "en": "Follow safe habits before running any command",
+   "hi": "कोई भी कमांड चलाने से पहले सुरक्षित आदतें अपना सकते हो",
+   "hinglish": "Koi bhi command chalane se pehle safe habits follow kar sakte ho"
+  }
+ ],
+ "vocab": [
+  {
+   "term": "Terminal",
+   "en": "A window where you type commands to the computer and read its replies",
+   "hi": "वह विंडो जिसमें कंप्यूटर को कमांड लिखते हो और उसके जवाब पढ़ते हो",
+   "hinglish": "Woh window jisme computer ko commands type karte ho aur uske replies padhte ho",
+   "does": {
+    "en": "lets you control files and programs by typing",
+    "hi": "लिखकर फ़ाइलें और प्रोग्राम चलाने देता है",
+    "hinglish": "type karke files aur programs control karne deta hai"
+   },
+   "where": {
+    "en": "Command Prompt on Windows, Terminal on Linux and macOS",
+    "hi": "Windows पर कमांड प्रॉम्प्ट, Linux और macOS पर टर्मिनल",
+    "hinglish": "Windows par Command Prompt, Linux aur macOS par Terminal"
+   }
+  },
+  {
+   "term": "Command",
+   "en": "One typed instruction: a verb such as ls or cd, then what it acts on",
+   "hi": "एक लिखा निर्देश: ls या cd जैसी क्रिया, फिर जिस पर वह काम करे",
+   "hinglish": "Ek type kiya instruction: ls ya cd jaisa verb, phir jis par woh kaam kare",
+   "does": {
+    "en": "tells the operating system to do one job",
+    "hi": "ऑपरेटिंग सिस्टम को एक काम करने को कहता है",
+    "hinglish": "operating system ko ek kaam karne ko kehta hai"
+   },
+   "where": {
+    "en": "terminals, scripts, servers",
+    "hi": "टर्मिनल, स्क्रिप्ट, सर्वर",
+    "hinglish": "terminals, scripts, servers"
+   }
+  },
+  {
+   "term": "Path",
+   "en": "The address of a file or folder: the folders on the way, joined by / or \\",
+   "hi": "किसी फ़ाइल या फ़ोल्डर का पता: रास्ते के फ़ोल्डर, / या \\ से जुड़े",
+   "hinglish": "File ya folder ka address: raaste ke folders, / ya \\ se jude",
+   "does": {
+    "en": "tells a command exactly which file to use",
+    "hi": "कमांड को ठीक-ठीक बताता है कि कौन-सी फ़ाइल लेनी है",
+    "hinglish": "command ko theek-theek batata hai ki kaunsi file leni hai"
+   },
+   "where": {
+    "en": "terminals, file managers, website links",
+    "hi": "टर्मिनल, फ़ाइल मैनेजर, वेबसाइट लिंक",
+    "hinglish": "terminals, file managers, website links"
+   }
+  },
+  {
+   "term": "Absolute path",
+   "en": "A path that starts from the root, such as /home/student/notes.txt",
+   "hi": "रूट से शुरू होने वाला पाथ, जैसे /home/student/notes.txt",
+   "hinglish": "Root se shuru hone wala path, jaise /home/student/notes.txt",
+   "does": {
+    "en": "points to the same file from anywhere",
+    "hi": "कहीं से भी उसी फ़ाइल की ओर इशारा करता है",
+    "hinglish": "kahin se bhi usi file ki taraf point karta hai"
+   },
+   "where": {
+    "en": "settings, backups, scripts that run on their own",
+    "hi": "सेटिंग, बैकअप, अपने आप चलने वाली स्क्रिप्ट",
+    "hinglish": "settings, backups, apne aap chalne wali scripts"
+   }
+  },
+  {
+   "term": "Relative path",
+   "en": "A path that starts from the folder you are in now, such as science/notes.txt or ../maths",
+   "hi": "तुम अभी जिस फ़ोल्डर में हो वहाँ से शुरू होने वाला पाथ, जैसे science/notes.txt या ../maths",
+   "hinglish": "Tum abhi jis folder mein ho wahan se shuru hone wala path, jaise science/notes.txt ya ../maths",
+   "does": {
+    "en": "keeps paths short and lets a folder be moved",
+    "hi": "पाथ छोटे रखता है और फ़ोल्डर को हटाने देता है",
+    "hinglish": "paths chhote rakhta hai aur folder ko move karne deta hai"
+   },
+   "where": {
+    "en": "website links, project folders",
+    "hi": "वेबसाइट लिंक, प्रोजेक्ट फ़ोल्डर",
+    "hinglish": "website links, project folders"
+   }
+  }
+ ],
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "There are two ways to tell the operating system what to do: click pictures (a GUI), or type commands in a terminal.",
+    "hi": "ऑपरेटिंग सिस्टम को काम बताने के दो तरीक़े हैं: तस्वीरों पर क्लिक करना (GUI), या टर्मिनल में कमांड लिखना।",
+    "hinglish": "Operating system ko kaam batane ke do tareeke hain: pictures par click karna (GUI), ya terminal mein commands type karna."
+   },
+   "visual": "compare:🖱️ GUI: click icons, open folders, drag files|⌨️ Terminal: type a command, press Enter, read the reply",
+   "narration": {
+    "en": "Both reach the same files. Typing is faster for repeated jobs, and it is how engineers manage servers that have no screen at all.",
+    "hi": "दोनों एक ही फ़ाइलों तक पहुँचते हैं। बार-बार के कामों के लिए लिखना तेज़ है, और बिना स्क्रीन वाले सर्वरों को इंजीनियर ऐसे ही चलाते हैं।",
+    "hinglish": "Dono same files tak pahunchte hain. Baar-baar ke kaamon ke liye type karna tez hai, aur bina screen wale servers ko engineers aise hi chalate hain."
+   }
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Files live in a tree of folders. A path is the address of a file: the folders you pass through, joined by / (or \\ on Windows).",
+    "hi": "फ़ाइलें फ़ोल्डरों के पेड़ में रहती हैं। पाथ किसी फ़ाइल का पता है: जिन फ़ोल्डरों से होकर जाते हो, / से जुड़े (Windows पर \\ से)।",
+    "hinglish": "Files folders ke tree mein rehti hain. Path kisi file ka address hai: jin folders se hokar jaate ho, / se jude (Windows par \\ se)."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "Follow the path from the very top folder down to one file, notes.txt.",
+    "hi": "सबसे ऊपर वाले फ़ोल्डर से नीचे एक फ़ाइल notes.txt तक का पाथ देखो।",
+    "hinglish": "Sabse upar wale folder se neeche ek file notes.txt tak ka path dekho."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "root",
+      "label": {
+       "en": "/ (root)",
+       "hi": "/ (रूट)",
+       "hinglish": "/ (root)"
+      },
+      "icon": "🌳",
+      "note": {
+       "en": "the top of the tree; C:\\ on Windows",
+       "hi": "पेड़ का सबसे ऊपरी हिस्सा; Windows पर C:\\",
+       "hinglish": "tree ka sabse upar ka hissa; Windows par C:\\"
+      }
+     },
+     {
+      "id": "home",
+      "label": {
+       "en": "home",
+       "hi": "home",
+       "hinglish": "home"
+      },
+      "icon": "🏠",
+      "note": {
+       "en": "where users' folders are kept",
+       "hi": "जहाँ उपयोगकर्ताओं के फ़ोल्डर रहते हैं",
+       "hinglish": "jahan users ke folders rehte hain"
+      }
+     },
+     {
+      "id": "student",
+      "label": {
+       "en": "student",
+       "hi": "student",
+       "hinglish": "student"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "your own folder",
+       "hi": "तुम्हारा अपना फ़ोल्डर",
+       "hinglish": "tumhara apna folder"
+      }
+     },
+     {
+      "id": "school",
+      "label": {
+       "en": "school",
+       "hi": "school",
+       "hinglish": "school"
+      },
+      "icon": "🎒",
+      "note": {
+       "en": "schoolwork",
+       "hi": "स्कूल का काम",
+       "hinglish": "school ka kaam"
+      }
+     },
+     {
+      "id": "maths",
+      "label": {
+       "en": "maths",
+       "hi": "maths",
+       "hinglish": "maths"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "a folder beside science",
+       "hi": "science के बगल वाला फ़ोल्डर",
+       "hinglish": "science ke bagal wala folder"
+      }
+     },
+     {
+      "id": "science",
+      "label": {
+       "en": "science",
+       "hi": "science",
+       "hinglish": "science"
+      },
+      "icon": "🔬",
+      "note": {
+       "en": "a folder inside school",
+       "hi": "school के अंदर का फ़ोल्डर",
+       "hinglish": "school ke andar ka folder"
+      }
+     },
+     {
+      "id": "notes",
+      "label": {
+       "en": "notes.txt",
+       "hi": "notes.txt",
+       "hinglish": "notes.txt"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "the file we want",
+       "hi": "जो फ़ाइल हमें चाहिए",
+       "hinglish": "jo file hume chahiye"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "root",
+      "home",
+      "student"
+     ],
+     [
+      "school"
+     ],
+     [
+      "maths",
+      "science",
+      "notes"
+     ]
+    ],
+    "links": [
+     {
+      "from": "root",
+      "to": "home"
+     },
+     {
+      "from": "home",
+      "to": "student"
+     },
+     {
+      "from": "student",
+      "to": "school"
+     },
+     {
+      "from": "school",
+      "to": "maths"
+     },
+     {
+      "from": "school",
+      "to": "science"
+     },
+     {
+      "from": "science",
+      "to": "notes",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "mein hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Every path that starts at the top begins with / (on Windows, with a drive such as C:\\).",
+      "hi": "ऊपर से शुरू होने वाला हर पाथ / से शुरू होता है (Windows पर C:\\ जैसी ड्राइव से)।",
+      "hinglish": "Upar se shuru hone wala har path / se shuru hota hai (Windows par C:\\ jaisi drive se)."
+     },
+     "focus": "root",
+     "values": {
+      "root": "/"
+     }
+    },
+    {
+     "narration": {
+      "en": "Go down into home, then into student. The path grows one folder at a time.",
+      "hi": "नीचे home में जाओ, फिर student में। पाथ एक-एक फ़ोल्डर करके बढ़ता है।",
+      "hinglish": "Neeche home mein jao, phir student mein. Path ek-ek folder karke badhta hai."
+     },
+     "focus": "student",
+     "values": {
+      "root": "/",
+      "home": "/home",
+      "student": "/home/student"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then school, then science.",
+      "hi": "फिर school, फिर science।",
+      "hinglish": "Phir school, phir science."
+     },
+     "focus": "science",
+     "values": {
+      "school": "/home/student/school",
+      "science": "/home/student/school/science"
+     }
+    },
+    {
+     "narration": {
+      "en": "The full address is /home/student/school/science/notes.txt. Because it starts from the root, it is an absolute path: it works from anywhere.",
+      "hi": "पूरा पता है /home/student/school/science/notes.txt। क्योंकि यह रूट से शुरू होता है, यह एब्सोल्यूट पाथ है: कहीं से भी काम करता है।",
+      "hinglish": "Poora address hai /home/student/school/science/notes.txt. Kyunki yeh root se shuru hota hai, yeh absolute path hai: kahin se bhi kaam karta hai."
+     },
+     "focus": "notes",
+     "values": {
+      "notes": "/home/student/school/science/notes.txt"
+     }
+    },
+    {
+     "narration": {
+      "en": "If you are already standing in school, you only need science/notes.txt. That is a relative path: it starts from where you are now.",
+      "hi": "अगर तुम पहले से school में हो, तो बस science/notes.txt चाहिए। यह रिलेटिव पाथ है: तुम अभी जहाँ हो वहाँ से शुरू होता है।",
+      "hinglish": "Agar tum pehle se school mein ho, to bas science/notes.txt chahiye. Yeh relative path hai: tum abhi jahan ho wahan se shuru hota hai."
+     },
+     "focus": "school",
+     "values": {
+      "school": "you are here",
+      "notes": "science/notes.txt"
+     }
+    },
+    {
+     "narration": {
+      "en": "Two dots, .., mean “the folder one level up”. From science, ../maths takes you to maths.",
+      "hi": "दो बिंदु, .., का मतलब “एक स्तर ऊपर वाला फ़ोल्डर”। science से ../maths तुम्हें maths में ले जाता है।",
+      "hinglish": "Do dots, .., ka matlab “ek level upar wala folder”. Science se ../maths tumhe maths mein le jaata hai."
+     },
+     "focus": "maths",
+     "values": {
+      "science": "you are here",
+      "maths": "../maths"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "A command is a verb followed by what it acts on. Five commands cover most everyday work.",
+    "hi": "कमांड एक क्रिया है, उसके बाद वह चीज़ जिस पर वह काम करती है। पाँच कमांड से रोज़ का ज़्यादातर काम हो जाता है।",
+    "hinglish": "Command ek verb hai, uske baad woh cheez jis par woh kaam karti hai. Paanch commands se roz ka zyaadatar kaam ho jaata hai."
+   },
+   "visual": "flow:📍 pwd: where am I?|📋 ls (dir on Windows): what is here?|🚪 cd science: go into science|➕ mkdir project: make a folder|📄 cp notes.txt project (copy on Windows): copy a file",
+   "narration": {
+    "en": "Linux and macOS use ls and cp; Windows Command Prompt uses dir and copy. cd and mkdir work on both. After each command, read the reply before typing the next one.",
+    "hi": "Linux और macOS में ls और cp चलते हैं; Windows कमांड प्रॉम्प्ट में dir और copy। cd और mkdir दोनों पर चलते हैं। हर कमांड के बाद अगली लिखने से पहले जवाब पढ़ो।",
+    "hinglish": "Linux aur macOS mein ls aur cp chalte hain; Windows Command Prompt mein dir aur copy. cd aur mkdir dono par chalte hain. Har command ke baad agli type karne se pehle reply padho."
+   }
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "The terminal does exactly what you type, at once, with no “Are you sure?” and often no Recycle Bin.",
+    "hi": "टर्मिनल ठीक वही करता है जो तुम लिखते हो, तुरंत, बिना “क्या तुम पक्का हो?” पूछे और अक्सर बिना रीसायकल बिन के।",
+    "hinglish": "Terminal theek wahi karta hai jo tum type karte ho, turant, bina “Are you sure?” pooche aur aksar bina Recycle Bin ke."
+   },
+   "visual": "compare:✅ Safe habits: check with pwd and ls first, practise in a test folder, read each reply|⚠️ Be careful: delete commands (rm, del) skip the Recycle Bin; never paste a command from a stranger or a video",
+   "narration": {
+    "en": "A file deleted with rm or del is usually gone for good. If a message or video asks you to paste a command “to get free coins”, do not: it can delete files or install harmful software. Ask a teacher first.",
+    "hi": "rm या del से मिटाई फ़ाइल आमतौर पर हमेशा के लिए चली जाती है। अगर कोई संदेश या वीडियो कहे “फ़्री कॉइन के लिए यह कमांड पेस्ट करो”, तो मत करो: इससे फ़ाइलें मिट सकती हैं या नुक़सानदेह सॉफ़्टवेयर आ सकता है। पहले टीचर से पूछो।",
+    "hinglish": "rm ya del se delete ki file aam taur par hamesha ke liye chali jaati hai. Agar koi message ya video kahe “free coins ke liye yeh command paste karo”, to mat karo: isse files delete ho sakti hain ya harmful software aa sakta hai. Pehle teacher se poochho."
+   }
+  }
+ ],
+ "play": {
+  "lab": "os-sim",
+  "config": {
+   "tab": "files"
+  },
+  "goal": {
+   "en": "Sort all 8 files into the right folders, and read each file's full path as you place it.",
+   "hi": "सभी 8 फ़ाइलों को सही फ़ोल्डरों में रखो, और रखते समय हर फ़ाइल का पूरा पाथ पढ़ो।",
+   "hinglish": "Saari 8 files ko sahi folders mein rakho, aur rakhte time har file ka poora path padho."
+  }
+ },
+ "understand": [
+  {
+   "heading": {
+    "en": "What happens when you press Enter",
+    "hi": "Enter दबाने पर क्या होता है",
+    "hinglish": "Enter dabane par kya hota hai"
+   },
+   "body": {
+    "en": "The terminal window runs a program called a shell. When you press Enter, the shell splits your line into words. The first word is the command; the rest are its arguments, such as a file or folder name. The shell finds the program with that name and asks the operating system to run it on those files. The program prints a reply, or an error such as “No such file or directory” if the path is wrong.",
+    "hi": "टर्मिनल विंडो में शेल नाम का एक प्रोग्राम चलता है। Enter दबाने पर शेल तुम्हारी लाइन को शब्दों में बाँटता है। पहला शब्द कमांड है; बाक़ी उसके आर्गुमेंट, जैसे किसी फ़ाइल या फ़ोल्डर का नाम। शेल उस नाम का प्रोग्राम ढूँढता है और ऑपरेटिंग सिस्टम से उसे उन फ़ाइलों पर चलाने को कहता है। प्रोग्राम जवाब छापता है, या पाथ ग़लत हो तो “No such file or directory” जैसी त्रुटि।",
+    "hinglish": "Terminal window mein shell naam ka ek program chalta hai. Enter dabane par shell tumhari line ko words mein baant-ta hai. Pehla word command hai; baaki uske arguments, jaise kisi file ya folder ka naam. Shell us naam ka program dhoondhta hai aur operating system se use un files par chalane ko kehta hai. Program reply print karta hai, ya path galat ho to “No such file or directory” jaisa error."
+   },
+   "analogy": {
+    "en": "It is like giving the school office a written chit: “Copy register from Class 7 to Library.” The action comes first, then exactly which thing and where.",
+    "hi": "यह स्कूल ऑफ़िस को लिखी पर्ची देने जैसा है: “रजिस्टर कॉपी करो, कक्षा 7 से लाइब्रेरी में।” पहले काम, फिर ठीक-ठीक कौन-सी चीज़ और कहाँ।",
+    "hinglish": "Yeh school office ko likhi parchi dene jaisa hai: “Register copy karo, Class 7 se Library mein.” Pehle kaam, phir theek-theek kaunsi cheez aur kahan."
+   },
+   "limit": {
+    "en": "A person in the office would guess what you meant if you misspelt “registr”. The shell never guesses: one wrong letter gives “command not found” or the wrong file.",
+    "hi": "ऑफ़िस का व्यक्ति “रजिस्टर” की ग़लत स्पेलिंग पर भी समझ जाता। शेल कभी अंदाज़ा नहीं लगाता: एक ग़लत अक्षर से “command not found” या ग़लत फ़ाइल।",
+    "hinglish": "Office ka insaan “registr” jaisi galat spelling par bhi samajh jaata. Shell kabhi guess nahi karta: ek galat letter se “command not found” ya galat file."
+   },
+   "realExample": {
+    "en": "The servers that run websites and apps usually have no screen or mouse. Engineers manage them from far away by typing commands over the network.",
+    "hi": "वेबसाइट और ऐप चलाने वाले सर्वरों में आमतौर पर न स्क्रीन होती है न माउस। इंजीनियर उन्हें दूर से नेटवर्क पर कमांड लिखकर चलाते हैं।",
+    "hinglish": "Websites aur apps chalane wale servers mein aam taur par na screen hoti hai na mouse. Engineers unhe door se network par commands type karke chalate hain."
+   }
+  },
+  {
+   "heading": {
+    "en": "Absolute and relative paths",
+    "hi": "एब्सोल्यूट और रिलेटिव पाथ",
+    "hinglish": "Absolute aur relative paths"
+   },
+   "body": {
+    "en": "An absolute path starts from the root (/ or C:\\) and gives every folder on the way, so it means the same file wherever you are. A relative path starts from your current folder, so it is shorter but depends on where you are standing. Inside a relative path, . means “this folder” and .. means “one folder up”. pwd tells you where you are standing.",
+    "hi": "एब्सोल्यूट पाथ रूट (/ या C:\\) से शुरू होता है और रास्ते का हर फ़ोल्डर बताता है, इसलिए तुम कहीं भी हो, वह एक ही फ़ाइल बताता है। रिलेटिव पाथ तुम्हारे मौजूदा फ़ोल्डर से शुरू होता है, इसलिए छोटा है पर इस पर निर्भर है कि तुम कहाँ खड़े हो। रिलेटिव पाथ में . का मतलब “यही फ़ोल्डर” और .. का मतलब “एक फ़ोल्डर ऊपर”। pwd बताता है कि तुम कहाँ खड़े हो।",
+    "hinglish": "Absolute path root (/ ya C:\\) se shuru hota hai aur raaste ka har folder batata hai, isliye tum kahin bhi ho, woh ek hi file batata hai. Relative path tumhare current folder se shuru hota hai, isliye chhota hai par is par depend karta hai ki tum kahan khade ho. Relative path mein . ka matlab “yahi folder” aur .. ka matlab “ek folder upar”. pwd batata hai ki tum kahan khade ho."
+   },
+   "analogy": {
+    "en": "An absolute path is like a full postal address with the PIN code. A relative path is like saying “the second house after the temple”: perfect if you are already on that street.",
+    "hi": "एब्सोल्यूट पाथ पिन कोड वाले पूरे डाक पते जैसा है। रिलेटिव पाथ “मंदिर के बाद दूसरा घर” कहने जैसा है: बढ़िया, अगर तुम पहले से उसी गली में हो।",
+    "hinglish": "Absolute path PIN code wale poore postal address jaisa hai. Relative path “mandir ke baad doosra ghar” kehne jaisa hai: badhiya, agar tum pehle se usi gali mein ho."
+   },
+   "limit": {
+    "en": "A person can ask the way if “the temple” is unclear. A computer just reports that the path does not exist.",
+    "hi": "“मंदिर” साफ़ न हो तो इंसान रास्ता पूछ सकता है। कंप्यूटर बस बता देता है कि पाथ मौजूद नहीं है।",
+    "hinglish": "“Mandir” clear na ho to insaan raasta pooch sakta hai. Computer bas bata deta hai ki path exist nahi karta."
+   },
+   "realExample": {
+    "en": "A school website links its logo as images/logo.png, a relative path, so the site still works when the whole folder is moved to a new server.",
+    "hi": "स्कूल की वेबसाइट अपना लोगो images/logo.png जैसे रिलेटिव पाथ से जोड़ती है, ताकि पूरा फ़ोल्डर नए सर्वर पर ले जाने पर भी साइट चलती रहे।",
+    "hinglish": "School ki website apna logo images/logo.png jaise relative path se jodti hai, taaki poora folder naye server par le jaane par bhi site chalti rahe."
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "On a school or home computer, open the terminal with an adult, type pwd and then ls (or cd and dir on Windows), and write down the path of the folder you are in. Do not delete anything.",
+   "hi": "स्कूल या घर के कंप्यूटर पर किसी बड़े के साथ टर्मिनल खोलो, pwd और फिर ls लिखो (Windows पर cd और dir), और जिस फ़ोल्डर में हो उसका पाथ लिखो। कुछ भी मत मिटाओ।",
+   "hinglish": "School ya ghar ke computer par kisi bade ke saath terminal kholo, pwd aur phir ls type karo (Windows par cd aur dir), aur jis folder mein ho uska path likho. Kuch bhi delete mat karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {
+     "en": "Match each command with its job.",
+     "hi": "हर कमांड को उसके काम से मिलाओ।",
+     "hinglish": "Har command ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "ls / dir",
+      "cd",
+      "mkdir",
+      "cp / copy"
+     ],
+     "right": [
+      {
+       "en": "Make a new folder",
+       "hi": "नया फ़ोल्डर बनाना",
+       "hinglish": "Naya folder banana"
+      },
+      {
+       "en": "Copy a file",
+       "hi": "फ़ाइल कॉपी करना",
+       "hinglish": "File copy karna"
+      },
+      {
+       "en": "List what is in this folder",
+       "hi": "इस फ़ोल्डर में क्या है, उसकी सूची",
+       "hinglish": "Is folder mein kya hai, uski list"
+      },
+      {
+       "en": "Move into another folder",
+       "hi": "दूसरे फ़ोल्डर में जाना",
+       "hinglish": "Doosre folder mein jaana"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "ls or dir lists, cd changes folder, mkdir makes a directory, cp or copy copies.",
+     "hi": "ls या dir सूची, cd फ़ोल्डर बदलना, mkdir फ़ोल्डर बनाना, cp या copy कॉपी।",
+     "hinglish": "ls ya dir list, cd folder change, mkdir folder banana, cp ya copy copy."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "You are in /home/student/school. Which relative path reaches notes.txt inside science?",
+     "hi": "तुम /home/student/school में हो। कौन-सा रिलेटिव पाथ science के अंदर notes.txt तक पहुँचता है?",
+     "hinglish": "Tum /home/student/school mein ho. Kaunsa relative path science ke andar notes.txt tak pahunchta hai?"
+    },
+    "options": [
+     "science/notes.txt",
+     "/science/notes.txt",
+     "notes.txt",
+     "../notes.txt"
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Start from where you are (school), go into science, then the file. A leading / would start from the root instead, and .. would go up out of school.",
+     "hi": "जहाँ हो (school) वहाँ से शुरू करो, science में जाओ, फिर फ़ाइल। शुरू में / लगाने से रूट से शुरू होता, और .. school से बाहर ऊपर ले जाता।",
+     "hinglish": "Jahan ho (school) wahan se shuru karo, science mein jao, phir file. Shuru mein / lagane se root se shuru hota, aur .. school se bahar upar le jaata."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "order",
+    "prompt": {
+     "en": "You are in school. Put the commands in order to make a project folder inside science, copy notes.txt into it and check.",
+     "hi": "तुम school में हो। science के अंदर project फ़ोल्डर बनाने, उसमें notes.txt कॉपी करने और जाँचने के लिए कमांड क्रम में लगाओ।",
+     "hinglish": "Tum school mein ho. Science ke andar project folder banane, usme notes.txt copy karne aur check karne ke liye commands order mein lagao."
+    },
+    "options": [
+     "cp notes.txt project",
+     "ls project",
+     "cd science",
+     "mkdir project"
+    ],
+    "answer": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "explain": {
+     "en": "First go into science, then make the folder, then copy the file into it, then list the folder to check the copy is there.",
+     "hi": "पहले science में जाओ, फिर फ़ोल्डर बनाओ, फिर उसमें फ़ाइल कॉपी करो, फिर फ़ोल्डर की सूची देखकर जाँचो कि कॉपी पहुँची।",
+     "hinglish": "Pehle science mein jao, phir folder banao, phir usme file copy karo, phir folder ki list dekhkar check karo ki copy pahunchi."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "mcq",
+    "prompt": {
+     "en": "A gaming video says: “Paste this command into your terminal to unlock free diamonds.” What should you do?",
+     "hi": "एक गेमिंग वीडियो कहता है: “फ़्री डायमंड के लिए यह कमांड अपने टर्मिनल में पेस्ट करो।” तुम्हें क्या करना चाहिए?",
+     "hinglish": "Ek gaming video kehta hai: “Free diamonds ke liye yeh command apne terminal mein paste karo.” Tumhe kya karna chahiye?"
+    },
+    "options": [
+     {
+      "en": "Paste it quickly before the offer ends",
+      "hi": "ऑफ़र ख़त्म होने से पहले जल्दी पेस्ट करो",
+      "hinglish": "Offer khatam hone se pehle jaldi paste karo"
+     },
+     {
+      "en": "Do not run it; show it to a teacher or parent",
+      "hi": "मत चलाओ; टीचर या माता-पिता को दिखाओ",
+      "hinglish": "Mat chalao; teacher ya parents ko dikhao"
+     },
+     {
+      "en": "Run it in the root folder so it works better",
+      "hi": "उसे रूट फ़ोल्डर में चलाओ ताकि बेहतर चले",
+      "hinglish": "Use root folder mein chalao taaki behtar chale"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "A command you do not understand can delete files or install harmful software, and the terminal will not stop it. Never run commands from strangers.",
+     "hi": "जो कमांड तुम नहीं समझते वह फ़ाइलें मिटा सकती है या नुक़सानदेह सॉफ़्टवेयर डाल सकती है, और टर्मिनल उसे नहीं रोकेगा। अनजान लोगों की कमांड कभी मत चलाओ।",
+     "hinglish": "Jo command tum nahi samajhte woh files delete kar sakti hai ya harmful software daal sakti hai, aur terminal use nahi rokega. Anjaan logon ki commands kabhi mat chalao."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "short",
+    "prompt": {
+     "en": "Which two characters mean “the folder one level up” in a path?",
+     "hi": "पाथ में कौन-से दो चिह्न “एक स्तर ऊपर वाला फ़ोल्डर” बताते हैं?",
+     "hinglish": "Path mein kaunse do characters “ek level upar wala folder” batate hain?"
+    },
+    "answer": [
+     "..",
+     "two dots",
+     "दो बिंदु"
+    ],
+    "explain": {
+     "en": "Two dots, .., mean the parent folder. cd .. moves you one level up.",
+     "hi": "दो बिंदु, .., मूल (ऊपर वाला) फ़ोल्डर बताते हैं। cd .. तुम्हें एक स्तर ऊपर ले जाता है।",
+     "hinglish": "Do dots, .., parent folder batate hain. cd .. tumhe ek level upar le jaata hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q6",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are absolute paths? (choose all)",
+     "hi": "कौन-से एब्सोल्यूट पाथ हैं? (सभी चुनो)",
+     "hinglish": "Kaunse absolute paths hain? (saare chuno)"
+    },
+    "options": [
+     "/home/student/school",
+     "C:\\Users\\student\\notes.txt",
+     "science/notes.txt",
+     "../maths"
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": {
+     "en": "Absolute paths start at the root: / on Linux and macOS, a drive such as C:\\ on Windows. The other two start from the current folder.",
+     "hi": "एब्सोल्यूट पाथ रूट से शुरू होते हैं: Linux और macOS पर /, Windows पर C:\\ जैसी ड्राइव। बाक़ी दो मौजूदा फ़ोल्डर से शुरू होते हैं।",
+     "hinglish": "Absolute paths root se shuru hote hain: Linux aur macOS par /, Windows par C:\\ jaisi drive. Baaki do current folder se shuru hote hain."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q7",
+    "type": "lab-check",
+    "prompt": {
+     "en": "Sort all 8 files in the OS lab's Files tab.",
+     "hi": "OS लैब के फ़ाइलें टैब में सभी 8 फ़ाइलें छाँटो।",
+     "hinglish": "OS lab ke Files tab mein saari 8 files sort karo."
+    },
+    "answer": {
+     "lab": "os-sim",
+     "event": "mission:complete"
+    },
+    "explain": {
+     "en": "Each file ends up at a path made of the folders above it.",
+     "hi": "हर फ़ाइल ऊपर के फ़ोल्डरों से बने पाथ पर पहुँचती है।",
+     "hinglish": "Har file upar ke folders se bane path par pahunchti hai."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "CBSE Academic — Artificial Intelligence and Computational Thinking curriculum (Classes 6–8)",
+   "url": "https://cbseacademic.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "NCERT — Textbooks and e-resources",
+   "url": "https://ncert.nic.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Ubuntu — The Linux command line for beginners (tutorial)",
+   "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+   "licence": "fact reference"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, in the school computer lab your teacher types one short line into a black window, presses Enter, and a whole folder of class projects is copied in a moment.",
+   "hi": "{{name}}, स्कूल की कंप्यूटर लैब में तुम्हारे टीचर एक काली खिड़की में एक छोटी-सी लाइन लिखते हैं, Enter दबाते हैं, और पूरी क्लास के प्रोजेक्ट का फ़ोल्डर पल भर में कॉपी हो जाता है।",
+   "hinglish": "{{name}}, school ki computer lab mein tumhare teacher ek kaali window mein ek chhoti si line type karte hain, Enter dabate hain, aur poori class ke projects ka folder pal bhar mein copy ho jaata hai."
+  },
+  "question": {
+   "en": "No clicking, no dragging. How can a few typed words tell the computer exactly which files to copy and where to put them?",
+   "hi": "न क्लिक, न खींचना। कुछ लिखे शब्द कंप्यूटर को ठीक-ठीक कैसे बताते हैं कि कौन-सी फ़ाइलें कॉपी करनी हैं और कहाँ रखनी हैं?",
+   "hinglish": "Na click, na drag. Kuch type kiye words computer ko theek-theek kaise batate hain ki kaunsi files copy karni hain aur kahan rakhni hain?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "You are inside a folder called school. You type cd science and press Enter. What happens?",
+   "hi": "तुम school नाम के फ़ोल्डर के अंदर हो। तुम cd science लिखकर Enter दबाते हो। क्या होगा?",
+   "hinglish": "Tum school naam ke folder ke andar ho. Tum cd science type karke Enter dabate ho. Kya hoga?"
+  },
+  "options": [
+   {
+    "en": "The science folder is deleted",
+    "hi": "science फ़ोल्डर मिट जाता है",
+    "hinglish": "Science folder delete ho jaata hai"
+   },
+   {
+    "en": "You move into the science folder inside school",
+    "hi": "तुम school के अंदर वाले science फ़ोल्डर में पहुँच जाते हो",
+    "hinglish": "Tum school ke andar wale science folder mein pahunch jaate ho"
+   },
+   {
+    "en": "A new folder called science is made",
+    "hi": "science नाम का नया फ़ोल्डर बनता है",
+    "hinglish": "Science naam ka naya folder banta hai"
+   },
+   {
+    "en": "The computer searches the internet for science",
+    "hi": "कंप्यूटर इंटरनेट पर science खोजता है",
+    "hinglish": "Computer internet par science search karta hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "cd means “change directory”: it moves you into another folder, like double-clicking a folder. Nothing is created or deleted. To make a new folder you would type mkdir science.",
+   "hi": "cd का मतलब “change directory”: यह तुम्हें दूसरे फ़ोल्डर में ले जाता है, जैसे फ़ोल्डर पर डबल-क्लिक करना। कुछ बनता या मिटता नहीं। नया फ़ोल्डर बनाने के लिए mkdir science लिखते।",
+   "hinglish": "cd ka matlab “change directory”: yeh tumhe doosre folder mein le jaata hai, jaise folder par double-click karna. Kuch banta ya mit-ta nahi. Naya folder banane ke liye mkdir science likhte."
+  }
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a friend how to reach notes.txt from the terminal, using both an absolute and a relative path.",
+   "hi": "किसी दोस्त को समझाओ कि टर्मिनल से notes.txt तक कैसे पहुँचें, एब्सोल्यूट और रिलेटिव दोनों पाथ से।",
+   "hinglish": "Kisi dost ko samjhao ki terminal se notes.txt tak kaise pahunchein, absolute aur relative dono path se."
+  },
+  "checklist": [
+   {
+    "en": "A command is a verb (ls, cd, mkdir, cp) followed by what it acts on.",
+    "hi": "कमांड एक क्रिया (ls, cd, mkdir, cp) है, उसके बाद जिस पर वह काम करे।",
+    "hinglish": "Command ek verb (ls, cd, mkdir, cp) hai, uske baad jis par woh kaam kare."
+   },
+   {
+    "en": "An absolute path starts from the root, / or C:\\.",
+    "hi": "एब्सोल्यूट पाथ रूट, / या C:\\, से शुरू होता है।",
+    "hinglish": "Absolute path root, / ya C:\\, se shuru hota hai."
+   },
+   {
+    "en": "A relative path starts from the current folder, and .. means one level up.",
+    "hi": "रिलेटिव पाथ मौजूदा फ़ोल्डर से शुरू होता है, और .. का मतलब एक स्तर ऊपर।",
+    "hinglish": "Relative path current folder se shuru hota hai, aur .. ka matlab ek level upar."
+   },
+   {
+    "en": "Check with pwd and ls first, and never run a command you do not understand.",
+    "hi": "पहले pwd और ls से जाँचो, और जो कमांड न समझो उसे कभी मत चलाओ।",
+    "hinglish": "Pehle pwd aur ls se check karo, aur jo command na samjho use kabhi mat chalao."
+   }
+  ]
+ }
+}

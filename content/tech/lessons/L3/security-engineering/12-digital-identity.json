@@ -1,0 +1,970 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.security-engineering.12",
+ "level": 3,
+ "classes": [
+  9,
+  10
+ ],
+ "unit": "security-engineering",
+ "title": {
+  "en": "Digital identity: DigiLocker, APAAR and Aadhaar OTP",
+  "hi": "डिजिटल पहचान: डिजिलॉकर, APAAR और आधार OTP",
+  "hinglish": "Digital identity: DigiLocker, APAAR aur Aadhaar OTP"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.security-engineering.11"
+ ],
+ "topics": [
+  "cyber.mfa",
+  "cyber.otp-never-share",
+  "cyber.dpdp-law"
+ ],
+ "outcomes": [
+  {
+   "en": "Explain what a digital identity is and the roles of issuer, holder and verifier",
+   "hi": "समझाओ डिजिटल पहचान क्या है और जारीकर्ता, धारक व सत्यापनकर्ता की भूमिका",
+   "hinglish": "Samjhao digital identity kya hai aur issuer, holder aur verifier ka role"
+  },
+  {
+   "en": "Describe what an OTP proves, and what it does not",
+   "hi": "बताओ OTP क्या साबित करता है, और क्या नहीं",
+   "hinglish": "Batao OTP kya prove karta hai, aur kya nahi"
+  },
+  {
+   "en": "Share verified documents with consent and protect your identity data",
+   "hi": "सहमति से सत्यापित दस्तावेज़ साझा करो और अपनी पहचान का डेटा सुरक्षित रखो",
+   "hinglish": "Consent se verified documents share karo aur apna identity data protect karo"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, you are joining a new school for Class 11. The office asks for your Class 10 marksheet. Your parent opens DigiLocker on the phone instead of hunting for a photocopy.",
+   "hi": "{{name}}, तुम कक्षा 11 के लिए नए स्कूल में जा रहे हो। दफ़्तर कक्षा 10 की अंकतालिका माँगता है। तुम्हारे माता-पिता फ़ोटोकॉपी ढूँढने के बजाय फ़ोन पर डिजिलॉकर खोलते हैं।",
+   "hinglish": "{{name}}, tum Class 11 ke liye naye school mein ja rahe ho. Office Class 10 ki marksheet maangta hai. Tumhare parent photocopy dhoondhne ke bajaay phone pe DigiLocker kholte hain."
+  },
+  "question": {
+   "en": "How can the school trust a document on a phone screen, and how does the app know it is really your family signing in?",
+   "hi": "स्कूल फ़ोन की स्क्रीन पर दस्तावेज़ पर भरोसा कैसे करे, और ऐप कैसे जाने कि सच में तुम्हारा परिवार साइन इन कर रहा है?",
+   "hinglish": "School phone ki screen pe document pe trust kaise kare, aur app kaise jaane ki sach mein tumhari family sign in kar rahi hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "While signing in, a one-time code (OTP) arrives on your parent's phone and they type it in. What does that prove?",
+   "hi": "साइन इन करते समय तुम्हारे माता-पिता के फ़ोन पर एक बार का कोड (OTP) आता है और वे उसे डालते हैं। इससे क्या साबित होता है?",
+   "hinglish": "Sign in karte waqt tumhare parent ke phone pe ek one-time code (OTP) aata hai aur woh use type karte hain. Isse kya prove hota hai?"
+  },
+  "options": [
+   {
+    "en": "That they are an honest person",
+    "hi": "कि वे ईमानदार हैं",
+    "hinglish": "Ki woh honest hain"
+   },
+   {
+    "en": "That whoever is signing in has the phone with the registered number, right now",
+    "hi": "कि जो साइन इन कर रहा है उसके पास अभी पंजीकृत नंबर वाला फ़ोन है",
+    "hinglish": "Ki jo sign in kar raha hai uske paas abhi registered number wala phone hai"
+   },
+   {
+    "en": "That their password is strong",
+    "hi": "कि उनका पासवर्ड मज़बूत है",
+    "hinglish": "Ki unka password strong hai"
+   },
+   {
+    "en": "That nobody else knows their Aadhaar number",
+    "hi": "कि किसी और को उनका आधार नंबर नहीं पता",
+    "hinglish": "Ki kisi aur ko unka Aadhaar number nahi pata"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "An OTP proves possession: the code went only to the registered mobile number, so typing it shows you hold that phone now. It does not prove who is holding it, which is why you never read an OTP out to anyone.",
+   "hi": "OTP क़ब्ज़ा साबित करता है: कोड सिर्फ़ पंजीकृत मोबाइल नंबर पर गया, तो उसे डालना दिखाता है कि वह फ़ोन अभी तुम्हारे पास है। यह साबित नहीं करता कि फ़ोन किसके हाथ में है, इसलिए OTP कभी किसी को मत बताओ।",
+   "hinglish": "OTP possession prove karta hai: code sirf registered mobile number pe gaya, to use type karna dikhata hai ki woh phone abhi tumhare paas hai. Yeh prove nahi karta ki phone kiske haath mein hai, isliye OTP kabhi kisi ko mat batao."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "A digital identity has three roles: an issuer vouches for a fact, you hold it, and a verifier checks it.",
+    "hi": "डिजिटल पहचान में तीन भूमिकाएँ हैं: जारीकर्ता किसी तथ्य की गवाही देता है, तुम उसे रखते हो, और सत्यापनकर्ता उसे जाँचता है।",
+    "hinglish": "Digital identity mein teen roles hain: issuer kisi fact ki guarantee deta hai, tum use hold karte ho, aur verifier use check karta hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "It is the same as on paper: the board prints the marksheet, you keep it, the new school looks at it. Online, each step has to be provable.",
+    "hi": "यह काग़ज़ जैसा ही है: बोर्ड अंकतालिका छापता है, तुम रखते हो, नया स्कूल देखता है। ऑनलाइन हर कदम साबित करने लायक होना चाहिए।",
+    "hinglish": "Yeh paper jaisa hi hai: board marksheet chhapta hai, tum rakhte ho, naya school dekhta hai. Online har step prove karne layak hona chahiye."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "issuer",
+      "label": {
+       "en": "Issuer",
+       "hi": "जारीकर्ता",
+       "hinglish": "Issuer"
+      },
+      "icon": "🏛️",
+      "note": {
+       "en": "the exam board that holds the official record",
+       "hi": "परीक्षा बोर्ड जिसके पास आधिकारिक रिकॉर्ड है",
+       "hinglish": "exam board jiske paas official record hai"
+      }
+     },
+     {
+      "id": "wallet",
+      "label": {
+       "en": "DigiLocker",
+       "hi": "डिजिलॉकर",
+       "hinglish": "DigiLocker"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "fetches the document from the issuer for you",
+       "hi": "तुम्हारे लिए जारीकर्ता से दस्तावेज़ लाता है",
+       "hinglish": "tumhare liye issuer se document laata hai"
+      }
+     },
+     {
+      "id": "holder",
+      "label": {
+       "en": "Holder (you)",
+       "hi": "धारक (तुम)",
+       "hinglish": "Holder (tum)"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "the person the document is about; decides whom to share with",
+       "hi": "जिसके बारे में दस्तावेज़ है; तय करता है किसे दिखाना है",
+       "hinglish": "jiske baare mein document hai; decide karta hai kise share karna hai"
+      }
+     },
+     {
+      "id": "verifier",
+      "label": {
+       "en": "Verifier",
+       "hi": "सत्यापनकर्ता",
+       "hinglish": "Verifier"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "the new school that needs to trust it",
+       "hi": "नया स्कूल जिसे भरोसा करना है",
+       "hinglish": "naya school jise trust karna hai"
+      }
+     },
+     {
+      "id": "apaar",
+      "label": {
+       "en": "APAAR ID",
+       "hi": "APAAR आईडी",
+       "hinglish": "APAAR ID"
+      },
+      "icon": "🆔",
+      "note": {
+       "en": "a student's academic ID that links records across schools",
+       "hi": "विद्यार्थी की शैक्षणिक आईडी जो स्कूलों के रिकॉर्ड जोड़ती है",
+       "hinglish": "student ki academic ID jo schools ke records jodti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "issuer",
+      "apaar"
+     ],
+     [
+      "wallet"
+     ],
+     [
+      "holder",
+      "verifier"
+     ]
+    ],
+    "links": [
+     {
+      "from": "issuer",
+      "to": "wallet",
+      "label": {
+       "en": "issues",
+       "hi": "जारी",
+       "hinglish": "issue"
+      }
+     },
+     {
+      "from": "wallet",
+      "to": "holder"
+     },
+     {
+      "from": "holder",
+      "to": "verifier",
+      "label": {
+       "en": "shares with consent",
+       "hi": "सहमति से साझा",
+       "hinglish": "consent se share"
+      }
+     },
+     {
+      "from": "apaar",
+      "to": "wallet"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The issuer is whoever holds the official record: here, the exam board that published your Class 10 result.",
+      "hi": "जारीकर्ता वह है जिसके पास आधिकारिक रिकॉर्ड है: यहाँ, वह परीक्षा बोर्ड जिसने तुम्हारा कक्षा 10 का परिणाम दिया।",
+      "hinglish": "Issuer woh hai jiske paas official record hai: yahan, woh exam board jisne tumhara Class 10 result diya."
+     },
+     "focus": "issuer"
+    },
+    {
+     "narration": {
+      "en": "DigiLocker, run by the Government of India, fetches that document straight from the issuer's system and keeps it for you.",
+      "hi": "भारत सरकार द्वारा चलाया जाने वाला डिजिलॉकर वह दस्तावेज़ सीधे जारीकर्ता के सिस्टम से लाकर तुम्हारे लिए रखता है।",
+      "hinglish": "DigiLocker, jo Government of India chalati hai, woh document seedha issuer ke system se la ke tumhare liye rakhta hai."
+     },
+     "focus": "wallet"
+    },
+    {
+     "narration": {
+      "en": "APAAR ID, set up under the National Education Policy 2020, is a student's academic ID; schools create it with a parent's consent, and records linked to it can be seen through DigiLocker.",
+      "hi": "राष्ट्रीय शिक्षा नीति 2020 के तहत बनी APAAR आईडी विद्यार्थी की शैक्षणिक आईडी है; स्कूल इसे माता-पिता की सहमति से बनाते हैं, और इससे जुड़े रिकॉर्ड डिजिलॉकर में देखे जा सकते हैं।",
+      "hinglish": "National Education Policy 2020 ke tahat bani APAAR ID student ki academic ID hai; schools ise parent ki consent se banate hain, aur isse jude records DigiLocker mein dekhe ja sakte hain."
+     },
+     "focus": "apaar"
+    },
+    {
+     "narration": {
+      "en": "You, the holder, decide who sees it. Nothing is shared until you or your parent say yes.",
+      "hi": "तुम, धारक, तय करते हो कौन देखे। जब तक तुम या माता-पिता हाँ न कहें, कुछ साझा नहीं होता।",
+      "hinglish": "Tum, holder, decide karte ho kaun dekhe. Jab tak tum ya parent haan na kahein, kuch share nahi hota."
+     },
+     "focus": "holder"
+    },
+    {
+     "narration": {
+      "en": "The verifier, your new school, can check that the document really came from the board and was not edited.",
+      "hi": "सत्यापनकर्ता, तुम्हारा नया स्कूल, जाँच सकता है कि दस्तावेज़ सच में बोर्ड से आया और बदला नहीं गया।",
+      "hinglish": "Verifier, tumhara naya school, check kar sakta hai ki document sach mein board se aaya aur edit nahi hua."
+     },
+     "focus": "verifier"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "An OTP sign-in proves you hold the registered phone: the code is sent only there, works once, and expires within minutes.",
+    "hi": "OTP साइन-इन साबित करता है कि पंजीकृत फ़ोन तुम्हारे पास है: कोड सिर्फ़ वहीं जाता है, एक बार चलता है, और मिनटों में ख़त्म हो जाता है।",
+    "hinglish": "OTP sign-in prove karta hai ki registered phone tumhare paas hai: code sirf wahin jaata hai, ek baar chalta hai, aur minutes mein expire ho jaata hai."
+   },
+   "visual": "diagram",
+   "narration": {
+    "en": "With Aadhaar OTP, the code goes to the mobile number registered with your Aadhaar. The general flow is the same for most OTP sign-ins.",
+    "hi": "आधार OTP में कोड उस मोबाइल नंबर पर जाता है जो तुम्हारे आधार के साथ पंजीकृत है। ज़्यादातर OTP साइन-इन का तरीक़ा यही है।",
+    "hinglish": "Aadhaar OTP mein code us mobile number pe jaata hai jo tumhare Aadhaar ke saath registered hai. Zyadatar OTP sign-ins ka flow yahi hai."
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "enter",
+      "label": {
+       "en": "You enter your ID",
+       "hi": "तुम अपनी आईडी डालते हो",
+       "hinglish": "Tum apni ID daalte ho"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "for example a mobile or Aadhaar number",
+       "hi": "जैसे मोबाइल या आधार नंबर",
+       "hinglish": "jaise mobile ya Aadhaar number"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "Identity server",
+       "hi": "पहचान सर्वर",
+       "hinglish": "Identity server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "makes a random code and remembers it briefly",
+       "hi": "एक रैंडम कोड बनाता है और थोड़ी देर याद रखता है",
+       "hinglish": "ek random code banata hai aur thodi der yaad rakhta hai"
+      }
+     },
+     {
+      "id": "sms",
+      "label": {
+       "en": "Registered phone",
+       "hi": "पंजीकृत फ़ोन",
+       "hinglish": "Registered phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "the only place the code is sent",
+       "hi": "एकमात्र जगह जहाँ कोड जाता है",
+       "hinglish": "ekmatra jagah jahan code jaata hai"
+      }
+     },
+     {
+      "id": "type",
+      "label": {
+       "en": "You type the code",
+       "hi": "तुम कोड डालते हो",
+       "hinglish": "Tum code type karte ho"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "on the same site you started on",
+       "hi": "उसी साइट पर जहाँ शुरू किया",
+       "hinglish": "usi site pe jahan shuru kiya"
+      }
+     },
+     {
+      "id": "check",
+      "label": {
+       "en": "Check",
+       "hi": "जाँच",
+       "hinglish": "Check"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "matches, not used before, not expired",
+       "hi": "मेल खाता, पहले न इस्तेमाल हुआ, समय बाक़ी",
+       "hinglish": "match karta, pehle use nahi hua, expire nahi hua"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "enter",
+      "server"
+     ],
+     [
+      "sms",
+      "type"
+     ],
+     [
+      "check"
+     ]
+    ],
+    "links": [
+     {
+      "from": "enter",
+      "to": "server"
+     },
+     {
+      "from": "server",
+      "to": "sms",
+      "label": {
+       "en": "sends code",
+       "hi": "कोड भेजता",
+       "hinglish": "code bhejta"
+      }
+     },
+     {
+      "from": "sms",
+      "to": "type"
+     },
+     {
+      "from": "type",
+      "to": "check"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You type an ID on the official site or app. Typing someone's number proves nothing yet: numbers can be copied.",
+      "hi": "तुम आधिकारिक साइट या ऐप पर आईडी डालते हो। किसी का नंबर डालना अभी कुछ साबित नहीं करता: नंबर कॉपी हो सकते हैं।",
+      "hinglish": "Tum official site ya app pe ID daalte ho. Kisi ka number daalna abhi kuch prove nahi karta: numbers copy ho sakte hain."
+     },
+     "focus": "enter"
+    },
+    {
+     "narration": {
+      "en": "The server makes a fresh random code just for this attempt.",
+      "hi": "सर्वर सिर्फ़ इस प्रयास के लिए एक नया रैंडम कोड बनाता है।",
+      "hinglish": "Server sirf is attempt ke liye ek naya random code banata hai."
+     },
+     "focus": "server",
+     "values": {
+      "server": "one-time code"
+     }
+    },
+    {
+     "narration": {
+      "en": "It sends the code only to the phone number registered with that ID, not to whatever number someone types.",
+      "hi": "वह कोड सिर्फ़ उस आईडी के साथ पंजीकृत फ़ोन नंबर पर भेजता है, किसी के भी डाले नंबर पर नहीं।",
+      "hinglish": "Woh code sirf us ID ke saath registered phone number pe bhejta hai, kisi ke bhi daale number pe nahi."
+     },
+     "focus": "sms",
+     "values": {
+      "server": "one-time code",
+      "sms": "registered number only"
+     }
+    },
+    {
+     "narration": {
+      "en": "You type it back on the same site. This is the only place it should ever go: never into a call, chat or a link someone sent.",
+      "hi": "तुम उसे उसी साइट पर डालते हो। यही एकमात्र जगह है जहाँ उसे जाना चाहिए: कभी कॉल, चैट या किसी के भेजे लिंक में नहीं।",
+      "hinglish": "Tum use usi site pe type karte ho. Yahi ekmatra jagah hai jahan use jaana chahiye: kabhi call, chat ya kisi ke bheje link mein nahi."
+     },
+     "focus": "type",
+     "values": {
+      "server": "one-time code",
+      "sms": "registered number only"
+     }
+    },
+    {
+     "narration": {
+      "en": "The server checks it matches, has not been used and has not expired. Then you are in. A stolen old code is useless.",
+      "hi": "सर्वर जाँचता है कि मेल खाता है, इस्तेमाल नहीं हुआ और समय ख़त्म नहीं हुआ। तब तुम अंदर। चुराया पुराना कोड बेकार है।",
+      "hinglish": "Server check karta hai ki match karta hai, use nahi hua aur expire nahi hua. Tab tum andar. Chura hua purana code bekaar hai."
+     },
+     "focus": "check",
+     "values": {
+      "server": "one-time code",
+      "sms": "registered number only",
+      "check": "valid once, for minutes"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "A document pulled from the issuer can be trusted more than an uploaded scan, because the issuer's digital signature shows any change.",
+    "hi": "जारीकर्ता से लाया दस्तावेज़ अपलोड किए स्कैन से ज़्यादा भरोसेमंद है, क्योंकि जारीकर्ता का डिजिटल हस्ताक्षर कोई भी बदलाव दिखा देता है।",
+    "hinglish": "Issuer se laaya document upload kiye scan se zyada trustworthy hai, kyunki issuer ka digital signature koi bhi badlaav dikha deta hai."
+   },
+   "visual": "flow:🏛️ The board keeps the official result|🔗 DigiLocker fetches it from the board|✍️ The board's digital signature stays on it|✅ The school checks the signature, not just the look",
+   "narration": {
+    "en": "Anyone can edit a photo of a marksheet. Editing a signed document breaks the signature, so the verifier can tell at once.",
+    "hi": "कोई भी अंकतालिका की फ़ोटो बदल सकता है। हस्ताक्षरित दस्तावेज़ बदलने से हस्ताक्षर टूट जाता है, तो सत्यापनकर्ता तुरंत जान लेता है।",
+    "hinglish": "Koi bhi marksheet ki photo edit kar sakta hai. Signed document edit karne se signature toot jaata hai, to verifier turant jaan leta hai."
+   }
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Consent means you see who is asking, for which document and why, and then choose. A request for your OTP is never consent; it is a scam.",
+    "hi": "सहमति का मतलब है तुम देखते हो कौन, कौन-सा दस्तावेज़ और क्यों माँग रहा है, फिर चुनते हो। OTP माँगना कभी सहमति नहीं; वह धोखा है।",
+    "hinglish": "Consent ka matlab hai tum dekhte ho kaun, kaun sa document aur kyun maang raha hai, phir chunte ho. OTP maangna kabhi consent nahi; woh scam hai."
+   },
+   "visual": "compare:✅ Real consent: on the official app you see the school's name, the one document it wants and the purpose, then tap Allow or Deny|🚫 Scam: a caller says \"read me the OTP to verify your Aadhaar or DigiLocker\". No real official ever needs your OTP",
+   "narration": {
+    "en": "If someone asks for an OTP, hang up and tell an adult. Fraud can be reported on the 1930 helpline or at cybercrime.gov.in.",
+    "hi": "अगर कोई OTP माँगे, फ़ोन काटो और किसी बड़े को बताओ। धोखाधड़ी की शिकायत 1930 हेल्पलाइन या cybercrime.gov.in पर हो सकती है।",
+    "hinglish": "Agar koi OTP maange, phone kaato aur kisi bade ko batao. Fraud ki complaint 1930 helpline ya cybercrime.gov.in pe ho sakti hai."
+   }
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Possession is not identity",
+    "hi": "क़ब्ज़ा पहचान नहीं है",
+    "hinglish": "Possession identity nahi hai"
+   },
+   "body": {
+    "en": "Security checks use three kinds of factor: something you know (a PIN), something you have (a phone that receives an OTP), and something you are (a fingerprint). An OTP checks the \"have\" factor. If a scammer tricks you into reading the code aloud, or gets a duplicate SIM for your number, they \"have\" it too. That is why services combine factors, and why the code must stay on the screen where you started.",
+    "hi": "सुरक्षा जाँच तीन तरह के कारक लेती है: जो तुम जानते हो (पिन), जो तुम्हारे पास है (OTP पाने वाला फ़ोन), और जो तुम हो (उँगली की छाप)। OTP \"पास है\" कारक जाँचता है। अगर ठग तुमसे कोड बुलवा ले, या तुम्हारे नंबर की नकली सिम ले ले, तो उसके \"पास\" भी हो जाता है। इसीलिए सेवाएँ कारक मिलाती हैं, और कोड वहीं रहना चाहिए जहाँ तुमने शुरू किया।",
+    "hinglish": "Security checks teen tarah ke factors lete hain: jo tum jaante ho (PIN), jo tumhare paas hai (OTP paane wala phone), aur jo tum ho (fingerprint). OTP \"have\" factor check karta hai. Agar scammer tumse code bulwa le, ya tumhare number ki duplicate SIM le le, to uske \"paas\" bhi ho jaata hai. Isiliye services factors combine karti hain, aur code wahin rehna chahiye jahan tumne shuru kiya."
+   },
+   "analogy": {
+    "en": "An OTP is like a token at a temple shoe stand: whoever holds the token gets the shoes, whether or not they are yours.",
+    "hi": "OTP मंदिर के जूता-स्टैंड के टोकन जैसा है: जिसके पास टोकन, उसे जूते मिलते हैं, चाहे वे उसके हों या नहीं।",
+    "hinglish": "OTP mandir ke shoe stand ke token jaisa hai: jiske paas token, use joote milte hain, chahe woh uske hon ya nahi."
+   },
+   "limit": {
+    "en": "A token is handed over in person; an OTP can be stolen from far away just by talking you into reading it out.",
+    "hi": "टोकन हाथ में दिया जाता है; OTP दूर बैठे सिर्फ़ बातों में फँसाकर बुलवाकर चुराया जा सकता है।",
+    "hinglish": "Token haath mein diya jaata hai; OTP door baithe sirf baaton mein phansa ke bulwa ke churaya ja sakta hai."
+   },
+   "realExample": {
+    "en": "Banks, UIDAI and DigiLocker never call to ask for your OTP; a message that contains an OTP usually also says \"do not share it with anyone\".",
+    "hi": "बैंक, UIDAI और डिजिलॉकर कभी OTP माँगने के लिए फ़ोन नहीं करते; OTP वाले संदेश में अक्सर लिखा होता है \"इसे किसी से साझा न करें\"।",
+    "hinglish": "Banks, UIDAI aur DigiLocker kabhi OTP maangne ke liye call nahi karte; OTP wale message mein aksar likha hota hai \"ise kisi se share na karein\"."
+   }
+  },
+  {
+   "heading": {
+    "en": "Why a signed document is hard to fake",
+    "hi": "हस्ताक्षरित दस्तावेज़ की नक़ल मुश्किल क्यों",
+    "hinglish": "Signed document ka fake mushkil kyun"
+   },
+   "body": {
+    "en": "When the issuer publishes a document, its system computes a fingerprint (hash) of the exact contents and signs it with the issuer's private key. Anyone can check the signature with the issuer's public key. Change one mark and the fingerprint no longer matches, so the check fails. The verifier no longer has to guess from how the page looks.",
+    "hi": "जब जारीकर्ता दस्तावेज़ जारी करता है, उसका सिस्टम सटीक सामग्री का फ़िंगरप्रिंट (हैश) बनाता है और उसे अपनी निजी कुंजी से हस्ताक्षरित करता है। कोई भी जारीकर्ता की सार्वजनिक कुंजी से हस्ताक्षर जाँच सकता है। एक अंक बदलो और फ़िंगरप्रिंट मेल नहीं खाता, जाँच फ़ेल। सत्यापनकर्ता को अब पन्ने के रूप से अंदाज़ा नहीं लगाना पड़ता।",
+    "hinglish": "Jab issuer document publish karta hai, uska system exact contents ka fingerprint (hash) banata hai aur use apni private key se sign karta hai. Koi bhi issuer ki public key se signature check kar sakta hai. Ek mark badlo aur fingerprint match nahi karta, check fail. Verifier ko ab page ke look se guess nahi karna padta."
+   },
+   "analogy": {
+    "en": "Like a sealed tiffin from a caterer: if the seal is broken, you know someone opened it, even if the food looks fine.",
+    "hi": "जैसे कैटरर का सीलबंद टिफ़िन: सील टूटी हो तो पता चल जाता है किसी ने खोला, चाहे खाना ठीक दिखे।",
+    "hinglish": "Jaise caterer ka sealed tiffin: seal tooti ho to pata chal jaata hai kisi ne khola, chahe khana theek dikhe."
+   },
+   "limit": {
+    "en": "A paper seal can be copied by a skilled forger; a digital signature cannot be made without the issuer's private key.",
+    "hi": "काग़ज़ की सील कुशल जालसाज़ नक़ल कर सकता है; डिजिटल हस्ताक्षर जारीकर्ता की निजी कुंजी के बिना नहीं बन सकता।",
+    "hinglish": "Paper seal skilled forger copy kar sakta hai; digital signature issuer ki private key ke bina nahi ban sakta."
+   },
+   "realExample": {
+    "en": "DigiLocker separates \"issued documents\", fetched from issuers such as exam boards and transport departments, from files you upload yourself; the issued ones are the ones verifiers can rely on.",
+    "hi": "डिजिलॉकर \"जारी दस्तावेज़\", जो परीक्षा बोर्ड और परिवहन विभाग जैसे जारीकर्ताओं से आते हैं, को तुम्हारी अपनी अपलोड की फ़ाइलों से अलग रखता है; सत्यापनकर्ता जारी वालों पर भरोसा कर सकते हैं।",
+    "hinglish": "DigiLocker \"issued documents\", jo exam boards aur transport departments jaise issuers se aate hain, ko tumhari khud upload ki files se alag rakhta hai; verifiers issued wale pe bharosa kar sakte hain."
+   },
+   "advanced": {
+    "en": "This is the public-key signature you met in the encryption lesson: sign with the private key, verify with the public key.",
+    "hi": "यह वही सार्वजनिक-कुंजी हस्ताक्षर है जो एन्क्रिप्शन पाठ में मिला: निजी कुंजी से हस्ताक्षर, सार्वजनिक कुंजी से जाँच।",
+    "hinglish": "Yeh wahi public-key signature hai jo encryption lesson mein mila: private key se sign, public key se verify."
+   }
+  },
+  {
+   "heading": {
+    "en": "Share the least, with consent",
+    "hi": "कम से कम साझा करो, सहमति से",
+    "hinglish": "Kam se kam share karo, consent se"
+   },
+   "body": {
+    "en": "Identity data is powerful: with enough of it, someone can open accounts in your name. Good practice is data minimisation: share only the document a verifier needs, for a stated purpose. Use a masked Aadhaar, which shows only the last 4 digits, when the full number is not required. Under India's DPDP Act, 2023, personal data must be processed for a lawful purpose with consent, and a child's data needs verifiable consent from a parent.",
+    "hi": "पहचान का डेटा ताक़तवर है: काफ़ी डेटा से कोई तुम्हारे नाम पर खाते खोल सकता है। अच्छा तरीका है डेटा न्यूनीकरण: सत्यापनकर्ता को सिर्फ़ ज़रूरी दस्तावेज़, बताए उद्देश्य के लिए। जब पूरा नंबर ज़रूरी न हो, मास्क्ड आधार लो, जिसमें सिर्फ़ आख़िरी 4 अंक दिखते हैं। भारत के DPDP अधिनियम, 2023 के तहत व्यक्तिगत डेटा वैध उद्देश्य और सहमति से प्रोसेस होना चाहिए, और बच्चे के डेटा के लिए माता-पिता की सत्यापित सहमति चाहिए।",
+    "hinglish": "Identity data powerful hai: kaafi data se koi tumhare naam pe accounts khol sakta hai. Achhi practice hai data minimisation: verifier ko sirf zaroori document, bataye purpose ke liye. Jab poora number zaroori na ho, masked Aadhaar lo, jisme sirf last 4 digits dikhte hain. India ke DPDP Act, 2023 ke tahat personal data lawful purpose aur consent se process hona chahiye, aur bachche ke data ke liye parent ki verifiable consent chahiye."
+   },
+   "analogy": {
+    "en": "Like showing your ticket to the TTE: you show the ticket, not your whole bag.",
+    "hi": "जैसे TTE को टिकट दिखाना: टिकट दिखाते हो, पूरा बैग नहीं।",
+    "hinglish": "Jaise TTE ko ticket dikhana: ticket dikhate ho, poora bag nahi."
+   },
+   "limit": {
+    "en": "A TTE hands the ticket back; once a digital copy is shared it can be stored, so think before you allow, and remove access you no longer need.",
+    "hi": "TTE टिकट लौटा देता है; डिजिटल कॉपी एक बार साझा हुई तो रखी जा सकती है, इसलिए अनुमति से पहले सोचो, और जो पहुँच अब ज़रूरी नहीं उसे हटाओ।",
+    "hinglish": "TTE ticket wapas de deta hai; digital copy ek baar share hui to store ho sakti hai, isliye allow karne se pehle socho, aur jo access ab zaroori nahi use hatao."
+   },
+   "realExample": {
+    "en": "UIDAI lets people download a masked Aadhaar for sharing, so the full 12-digit number need not be handed out.",
+    "hi": "UIDAI लोगों को साझा करने के लिए मास्क्ड आधार डाउनलोड करने देता है, ताकि पूरा 12 अंकों का नंबर न देना पड़े।",
+    "hinglish": "UIDAI logon ko share karne ke liye masked Aadhaar download karne deta hai, taaki poora 12-digit number na dena pade."
+   }
+  }
+ ],
+ "play": {
+  "lab": "password-lab",
+  "config": {
+   "seed": 7
+  },
+  "goal": {
+   "en": "Make a strong passphrase and see how long it would take to guess. Then read why even a strong password needs a second factor, such as an OTP or a passkey, and why that code must never be shared.",
+   "hi": "एक मज़बूत पासफ़्रेज़ बनाओ और देखो उसे अनुमान लगाने में कितना समय लगेगा। फिर पढ़ो कि मज़बूत पासवर्ड को भी दूसरा कारक, जैसे OTP या पासकी, क्यों चाहिए, और वह कोड कभी साझा क्यों न हो।",
+   "hinglish": "Ek strong passphrase banao aur dekho use guess karne mein kitna time lagega. Phir padho ki strong password ko bhi second factor, jaise OTP ya passkey, kyun chahiye, aur woh code kabhi share kyun na ho."
+  }
+ },
+ "vocab": [
+  {
+   "term": "Digital identity",
+   "en": "Digital identity",
+   "hi": "डिजिटल पहचान",
+   "hinglish": "Digital identity",
+   "does": {
+    "en": "proves online who you are, or that a fact about you is true",
+    "hi": "ऑनलाइन साबित करती है तुम कौन हो, या तुम्हारे बारे में कोई तथ्य सच है",
+    "hinglish": "online prove karti hai tum kaun ho, ya tumhare baare mein koi fact sach hai"
+   },
+   "where": {
+    "en": "signing in, admissions, bank accounts, exams",
+    "hi": "साइन इन, दाख़िले, बैंक खाते, परीक्षाएँ",
+    "hinglish": "sign in, admissions, bank accounts, exams"
+   }
+  },
+  {
+   "term": "OTP",
+   "en": "OTP (one-time password)",
+   "hi": "OTP (एक बार का पासवर्ड)",
+   "hinglish": "OTP (one-time password)",
+   "does": {
+    "en": "proves you hold the registered phone; works once, expires soon",
+    "hi": "साबित करता है पंजीकृत फ़ोन तुम्हारे पास है; एक बार चलता है, जल्दी ख़त्म",
+    "hinglish": "prove karta hai registered phone tumhare paas hai; ek baar chalta hai, jaldi expire"
+   },
+   "where": {
+    "en": "Aadhaar sign-in, UPI, bank and DigiLocker logins",
+    "hi": "आधार साइन-इन, UPI, बैंक और डिजिलॉकर लॉगिन",
+    "hinglish": "Aadhaar sign-in, UPI, bank aur DigiLocker logins"
+   }
+  },
+  {
+   "term": "Issuer",
+   "en": "Issuer",
+   "hi": "जारीकर्ता",
+   "hinglish": "Issuer",
+   "does": {
+    "en": "creates and vouches for an official document",
+    "hi": "आधिकारिक दस्तावेज़ बनाता है और उसकी गवाही देता है",
+    "hinglish": "official document banata hai aur uski guarantee deta hai"
+   },
+   "where": {
+    "en": "exam boards, transport departments, universities",
+    "hi": "परीक्षा बोर्ड, परिवहन विभाग, विश्वविद्यालय",
+    "hinglish": "exam boards, transport departments, universities"
+   }
+  },
+  {
+   "term": "Consent",
+   "en": "Consent",
+   "hi": "सहमति",
+   "hinglish": "Consent",
+   "does": {
+    "en": "a clear yes from you, for a stated purpose, that you can see and refuse",
+    "hi": "तुम्हारी साफ़ हाँ, बताए उद्देश्य के लिए, जिसे देख और मना कर सको",
+    "hinglish": "tumhari clear haan, bataye purpose ke liye, jise dekh aur mana kar sako"
+   },
+   "where": {
+    "en": "every time a verifier asks for your documents",
+    "hi": "हर बार जब सत्यापनकर्ता दस्तावेज़ माँगे",
+    "hinglish": "har baar jab verifier documents maange"
+   }
+  },
+  {
+   "term": "APAAR ID",
+   "en": "APAAR ID",
+   "hi": "APAAR आईडी",
+   "hinglish": "APAAR ID",
+   "does": {
+    "en": "links a student's academic records across schools",
+    "hi": "विद्यार्थी के शैक्षणिक रिकॉर्ड स्कूलों में जोड़ती है",
+    "hinglish": "student ke academic records schools mein jodti hai"
+   },
+   "where": {
+    "en": "Indian schools and colleges, under NEP 2020",
+    "hi": "भारतीय स्कूल और कॉलेज, NEP 2020 के तहत",
+    "hinglish": "Indian schools aur colleges, NEP 2020 ke tahat"
+   }
+  }
+ ],
+ "try": {
+  "mission": {
+   "en": "With a parent, open DigiLocker together. Find one issued document, see which issuer it came from, and look at what the app shows before anything is shared. Do not share anything; just notice the consent screen.",
+   "hi": "माता-पिता के साथ डिजिलॉकर खोलो। एक जारी दस्तावेज़ ढूँढो, देखो किस जारीकर्ता से आया, और देखो साझा करने से पहले ऐप क्या दिखाता है। कुछ साझा मत करो; बस सहमति स्क्रीन पर ध्यान दो।",
+   "hinglish": "Parent ke saath DigiLocker kholo. Ek issued document dhoondho, dekho kis issuer se aaya, aur dekho share karne se pehle app kya dikhata hai. Kuch share mat karo; bas consent screen notice karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "match",
+    "prompt": {
+     "en": "Match each role with who plays it when you join a new school.",
+     "hi": "नए स्कूल में जाते समय हर भूमिका को उससे मिलाओ जो उसे निभाता है।",
+     "hinglish": "Naye school mein jaate waqt har role ko usse milao jo use nibhata hai."
+    },
+    "options": {
+     "left": [
+      "Issuer",
+      "Holder",
+      "Verifier",
+      "Wallet"
+     ],
+     "right": [
+      {
+       "en": "The new school",
+       "hi": "नया स्कूल",
+       "hinglish": "Naya school"
+      },
+      {
+       "en": "DigiLocker",
+       "hi": "डिजिलॉकर",
+       "hinglish": "DigiLocker"
+      },
+      {
+       "en": "The exam board",
+       "hi": "परीक्षा बोर्ड",
+       "hinglish": "Exam board"
+      },
+      {
+       "en": "You, the student",
+       "hi": "तुम, विद्यार्थी",
+       "hinglish": "Tum, student"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "explain": {
+     "en": "The board issues, you hold, the school verifies, and DigiLocker keeps and fetches the document.",
+     "hi": "बोर्ड जारी करता है, तुम रखते हो, स्कूल जाँचता है, और डिजिलॉकर दस्तावेज़ लाता और रखता है।",
+     "hinglish": "Board issue karta hai, tum hold karte ho, school verify karta hai, aur DigiLocker document laata aur rakhta hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "Why is an OTP sent only to the registered mobile number, not to any number you type?",
+     "hi": "OTP सिर्फ़ पंजीकृत मोबाइल नंबर पर क्यों भेजा जाता है, तुम्हारे डाले किसी भी नंबर पर नहीं?",
+     "hinglish": "OTP sirf registered mobile number pe kyun bheja jaata hai, tumhare daale kisi bhi number pe nahi?"
+    },
+    "options": [
+     {
+      "en": "To save SMS costs",
+      "hi": "SMS का ख़र्च बचाने के लिए",
+      "hinglish": "SMS ka kharcha bachane ke liye"
+     },
+     {
+      "en": "So that only the person who holds that phone can complete the sign-in",
+      "hi": "ताकि सिर्फ़ वह फ़ोन रखने वाला साइन-इन पूरा कर सके",
+      "hinglish": "Taaki sirf woh phone rakhne wala sign-in complete kar sake"
+     },
+     {
+      "en": "Because typed numbers are always wrong",
+      "hi": "क्योंकि डाले गए नंबर हमेशा गलत होते हैं",
+      "hinglish": "Kyunki type kiye numbers hamesha galat hote hain"
+     },
+     {
+      "en": "So the code can be longer",
+      "hi": "ताकि कोड लंबा हो सके",
+      "hinglish": "Taaki code lamba ho sake"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "If anyone could choose where the code goes, an attacker would send it to their own phone. Tying it to the registered number is what makes it a \"something you have\" check.",
+     "hi": "अगर कोई भी चुन सकता कि कोड कहाँ जाए, हमलावर उसे अपने फ़ोन पर भेज लेता। पंजीकृत नंबर से जोड़ना ही इसे \"जो तुम्हारे पास है\" जाँच बनाता है।",
+     "hinglish": "Agar koi bhi choose kar sakta ki code kahan jaaye, attacker use apne phone pe bhej leta. Registered number se jodna hi ise \"something you have\" check banata hai."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "A caller says: \"I am from the DigiLocker office. Your account will be blocked. Read me the OTP you just got.\" What should you do?",
+     "hi": "एक कॉलर कहता है: \"मैं डिजिलॉकर दफ़्तर से हूँ। आपका खाता बंद हो जाएगा। अभी आया OTP बताइए।\" तुम्हें क्या करना चाहिए?",
+     "hinglish": "Ek caller kehta hai: \"Main DigiLocker office se hoon. Aapka account block ho jaayega. Abhi aaya OTP bataiye.\" Tumhe kya karna chahiye?"
+    },
+    "options": [
+     {
+      "en": "Read it quickly so the account is not blocked",
+      "hi": "खाता बंद न हो, इसलिए जल्दी बता दो",
+      "hinglish": "Account block na ho, isliye jaldi bata do"
+     },
+     {
+      "en": "Read only half of it",
+      "hi": "सिर्फ़ आधा बताओ",
+      "hinglish": "Sirf aadha batao"
+     },
+     {
+      "en": "Hang up, do not share it, tell a parent, and report it on 1930 or cybercrime.gov.in",
+      "hi": "फ़ोन काटो, मत बताओ, माता-पिता को बताओ, और 1930 या cybercrime.gov.in पर शिकायत करो",
+      "hinglish": "Phone kaato, mat batao, parent ko batao, aur 1930 ya cybercrime.gov.in pe report karo"
+     },
+     {
+      "en": "Ask them to send it again",
+      "hi": "उनसे दोबारा भेजने को कहो",
+      "hinglish": "Unse dobara bhejne ko kaho"
+     }
+    ],
+    "answer": 2,
+    "explain": {
+     "en": "No real official needs your OTP. Someone asking for it is trying to sign in as you. Even half a code helps them.",
+     "hi": "किसी असली अधिकारी को तुम्हारा OTP नहीं चाहिए। जो माँग रहा है वह तुम्हारे नाम से साइन इन करना चाहता है। आधा कोड भी उसकी मदद करता है।",
+     "hinglish": "Kisi real official ko tumhara OTP nahi chahiye. Jo maang raha hai woh tumhare naam se sign in karna chahta hai. Aadha code bhi uski help karta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "Which are safe identity habits? (choose all)",
+     "hi": "पहचान की कौन-सी आदतें सुरक्षित हैं? (सभी चुनो)",
+     "hinglish": "Identity ki kaun si habits safe hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Using a masked Aadhaar when the full number is not needed",
+      "hi": "जब पूरा नंबर ज़रूरी न हो, मास्क्ड आधार लेना",
+      "hinglish": "Jab poora number zaroori na ho, masked Aadhaar lena"
+     },
+     {
+      "en": "Sharing only the one document a verifier asks for",
+      "hi": "सत्यापनकर्ता जो एक दस्तावेज़ माँगे, सिर्फ़ वही देना",
+      "hinglish": "Verifier jo ek document maange, sirf wahi dena"
+     },
+     {
+      "en": "Posting a photo of your Aadhaar card in a class group",
+      "hi": "कक्षा के ग्रुप में आधार कार्ड की फ़ोटो डालना",
+      "hinglish": "Class group mein Aadhaar card ki photo daalna"
+     },
+     {
+      "en": "Typing an OTP only on the official app or site where you started",
+      "hi": "OTP सिर्फ़ उसी आधिकारिक ऐप या साइट पर डालना जहाँ शुरू किया",
+      "hinglish": "OTP sirf usi official app ya site pe daalna jahan shuru kiya"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "explain": {
+     "en": "Share the least, and keep codes on the screen where you started. A photo of an ID card in a group can be copied by anyone in it.",
+     "hi": "कम से कम साझा करो, और कोड वहीं रखो जहाँ शुरू किया। ग्रुप में पहचान पत्र की फ़ोटो कोई भी कॉपी कर सकता है।",
+     "hinglish": "Kam se kam share karo, aur codes wahin rakho jahan shuru kiya. Group mein ID card ki photo koi bhi copy kar sakta hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "A college gets two copies of a marksheet: a scanned photo emailed by the student, and an issued copy shared through DigiLocker. Which can it trust more, and why?",
+     "hi": "एक कॉलेज को अंकतालिका की दो प्रतियाँ मिलती हैं: विद्यार्थी की ईमेल की स्कैन फ़ोटो, और डिजिलॉकर से साझा जारी प्रति। किस पर ज़्यादा भरोसा करे, और क्यों?",
+     "hinglish": "Ek college ko marksheet ki do copies milti hain: student ki email ki scanned photo, aur DigiLocker se share ki issued copy. Kis pe zyada trust kare, aur kyun?"
+    },
+    "options": [
+     {
+      "en": "The scan, because it looks clearer",
+      "hi": "स्कैन, क्योंकि वह साफ़ दिखता है",
+      "hinglish": "Scan, kyunki woh clear dikhta hai"
+     },
+     {
+      "en": "The issued copy, because it came from the board and its digital signature shows any change",
+      "hi": "जारी प्रति, क्योंकि वह बोर्ड से आई और उसका डिजिटल हस्ताक्षर कोई भी बदलाव दिखाता है",
+      "hinglish": "Issued copy, kyunki woh board se aayi aur uska digital signature koi bhi badlaav dikhata hai"
+     },
+     {
+      "en": "Both are exactly the same",
+      "hi": "दोनों बिल्कुल एक जैसी",
+      "hinglish": "Dono bilkul same"
+     },
+     {
+      "en": "Neither; only paper is real",
+      "hi": "कोई नहीं; सिर्फ़ काग़ज़ असली है",
+      "hinglish": "Koi nahi; sirf paper real hai"
+     }
+    ],
+    "answer": 1,
+    "explain": {
+     "en": "A photo can be edited and still look perfect. A signed issued document fails the signature check if a single mark is changed.",
+     "hi": "फ़ोटो बदलकर भी बिल्कुल सही दिख सकती है। हस्ताक्षरित जारी दस्तावेज़ में एक अंक भी बदले तो हस्ताक्षर जाँच फ़ेल होती है।",
+     "hinglish": "Photo edit ho ke bhi perfect dikh sakti hai. Signed issued document mein ek mark bhi badle to signature check fail hota hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q6",
+    "type": "order",
+    "prompt": {
+     "en": "Put sharing a document with your new school in a safe order.",
+     "hi": "नए स्कूल के साथ दस्तावेज़ साझा करने को सुरक्षित क्रम में लगाओ।",
+     "hinglish": "Naye school ke saath document share karne ko safe order mein lagao."
+    },
+    "options": [
+     {
+      "en": "Tap Allow for that one document",
+      "hi": "उस एक दस्तावेज़ के लिए Allow दबाओ",
+      "hinglish": "Us ek document ke liye Allow dabao"
+     },
+     {
+      "en": "Sign in on the official app with the OTP sent to your registered phone",
+      "hi": "पंजीकृत फ़ोन पर आए OTP से आधिकारिक ऐप में साइन इन करो",
+      "hinglish": "Registered phone pe aaye OTP se official app mein sign in karo"
+     },
+     {
+      "en": "Read who is asking, which document and why",
+      "hi": "पढ़ो कौन, कौन-सा दस्तावेज़ और क्यों माँग रहा है",
+      "hinglish": "Padho kaun, kaun sa document aur kyun maang raha hai"
+     },
+     {
+      "en": "Later, remove access the school no longer needs",
+      "hi": "बाद में, वह पहुँच हटाओ जो स्कूल को अब नहीं चाहिए",
+      "hinglish": "Baad mein, woh access hatao jo school ko ab nahi chahiye"
+     }
+    ],
+    "answer": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "explain": {
+     "en": "Sign in safely, read the request, allow only what is needed, and clean up later.",
+     "hi": "सुरक्षित साइन इन, अनुरोध पढ़ो, सिर्फ़ ज़रूरी की अनुमति, और बाद में सफ़ाई।",
+     "hinglish": "Safe sign in, request padho, sirf zaroori ki permission, aur baad mein cleanup."
+    },
+    "difficulty": 2
+   }
+  ]
+ },
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a younger cousin how DigiLocker lets a new school trust your marksheet, and why they must never share an OTP.",
+   "hi": "छोटे भाई या बहन को समझाओ कि डिजिलॉकर से नया स्कूल तुम्हारी अंकतालिका पर कैसे भरोसा करता है, और OTP कभी साझा क्यों न करें।",
+   "hinglish": "Chhote cousin ko samjhao ki DigiLocker se naya school tumhari marksheet pe kaise trust karta hai, aur OTP kabhi share kyun na karein."
+  },
+  "checklist": [
+   {
+    "en": "Issuer, holder and verifier, with the board, you and the school",
+    "hi": "जारीकर्ता, धारक और सत्यापनकर्ता: बोर्ड, तुम और स्कूल",
+    "hinglish": "Issuer, holder aur verifier: board, tum aur school"
+   },
+   {
+    "en": "An OTP proves you hold the registered phone, not who you are",
+    "hi": "OTP साबित करता है पंजीकृत फ़ोन तुम्हारे पास है, तुम कौन हो यह नहीं",
+    "hinglish": "OTP prove karta hai registered phone tumhare paas hai, tum kaun ho yeh nahi"
+   },
+   {
+    "en": "Issued documents carry the issuer's digital signature, so edits show",
+    "hi": "जारी दस्तावेज़ों पर जारीकर्ता का डिजिटल हस्ताक्षर होता है, तो बदलाव दिखते हैं",
+    "hinglish": "Issued documents pe issuer ka digital signature hota hai, to edits dikhte hain"
+   },
+   {
+    "en": "Consent, share the least, and never read out an OTP; report fraud on 1930",
+    "hi": "सहमति, कम से कम साझा, और OTP कभी न बताओ; धोखे की शिकायत 1930 पर",
+    "hinglish": "Consent, kam se kam share, aur OTP kabhi na batao; fraud report 1930 pe"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "DigiLocker — Government of India (MeitY)",
+   "url": "https://www.digilocker.gov.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "UIDAI — Unique Identification Authority of India",
+   "url": "https://uidai.gov.in/",
+   "licence": "fact reference"
+  },
+  {
+   "title": "APAAR — Automated Permanent Academic Account Registry, Ministry of Education",
+   "url": "https://apaar.education.gov.in/",
+   "licence": "fact reference"
+  }
+ ]
+}

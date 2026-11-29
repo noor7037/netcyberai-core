@@ -1,0 +1,1260 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.data-science.06",
+ "level": 3,
+ "classes": [
+  11,
+  12
+ ],
+ "unit": "data-science",
+ "title": {
+  "en": "Pandas: DataFrames, filtering and cleaning",
+  "hi": "Pandas: डेटाफ़्रेम, छँटाई और सफ़ाई",
+  "hinglish": "Pandas: DataFrames, filtering aur cleaning"
+ },
+ "minutes": 12,
+ "xp": 45,
+ "prereq": [
+  "L3.data-science.05"
+ ],
+ "outcomes": [
+  {
+   "en": "Read a CSV into a DataFrame and select columns and rows with a filter",
+   "hi": "CSV को डेटाफ़्रेम में पढ़ो और फ़िल्टर से स्तंभ और पंक्तियाँ चुनो",
+   "hinglish": "CSV ko DataFrame mein padho aur filter se columns aur rows chuno"
+  },
+  {
+   "en": "Find missing values and choose whether to drop or fill them, with a reason",
+   "hi": "छूटे मान ढूँढो और कारण के साथ तय करो कि उन्हें हटाना है या भरना",
+   "hinglish": "Missing values dhoondho aur reason ke saath decide karo ki unhe drop karna hai ya fill"
+  },
+  {
+   "en": "Read describe() output to spot typos, gaps and skew",
+   "hi": "describe() के नतीजे से टाइपो, खाली जगहें और झुकाव पहचानो",
+   "hinglish": "describe() ke output se typos, gaps aur skew pehchaano"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, your class teacher exports the term marks of all 40 students from the school's spreadsheet as a file called marks.csv. A few cells are blank, and one maths mark says 910.",
+   "hi": "{{name}}, तुम्हारी कक्षा-अध्यापिका स्कूल की स्प्रेडशीट से सभी 40 छात्रों के सत्र के अंक marks.csv नाम की फ़ाइल में निकालती हैं। कुछ खाने खाली हैं, और एक गणित का अंक 910 लिखा है।",
+   "hinglish": "{{name}}, tumhari class teacher school ki spreadsheet se saare 40 students ke term marks marks.csv naam ki file mein export karti hain. Kuch cells khaali hain, aur ek maths ka mark 910 likha hai."
+  },
+  "question": {
+   "en": "How would you find the Class 11 average in maths without scrolling through every row — and without the blank cells and the 910 spoiling the answer?",
+   "hi": "हर पंक्ति पढ़े बिना कक्षा 11 का गणित औसत कैसे निकालोगे — और वह भी ऐसे कि खाली खाने और 910 जवाब न बिगाड़ें?",
+   "hinglish": "Har row scroll kiye bina Class 11 ka maths average kaise nikaloge — aur aise ki khaali cells aur 910 answer na bigaadein?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "A marks column has 5 rows: 70, 80, blank, 90, 60. In pandas the blank becomes NaN. What does df['marks'].mean() give?",
+   "hi": "एक marks स्तंभ में 5 पंक्तियाँ हैं: 70, 80, खाली, 90, 60। pandas में खाली खाना NaN बन जाता है। df['marks'].mean() क्या देगा?",
+   "hinglish": "Ek marks column mein 5 rows hain: 70, 80, khaali, 90, 60. Pandas mein khaali cell NaN ban jaata hai. df['marks'].mean() kya dega?"
+  },
+  "options": [
+   {
+    "en": "An error, because one value is missing",
+    "hi": "एक त्रुटि, क्योंकि एक मान छूटा है",
+    "hinglish": "Error, kyunki ek value missing hai"
+   },
+   {
+    "en": "75 — the average of the 4 filled values",
+    "hi": "75 — भरे हुए 4 मानों का औसत",
+    "hinglish": "75 — bhare hue 4 values ka average"
+   },
+   {
+    "en": "60 — the blank counts as 0",
+    "hi": "60 — खाली को 0 गिना जाता है",
+    "hinglish": "60 — khaali ko 0 gina jaata hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "By default pandas skips NaN when it averages, so (70+80+90+60) ÷ 4 = 75. That is convenient but silent: you must still count the blanks with isna() and decide what they mean.",
+   "hi": "pandas औसत निकालते समय अपने-आप NaN को छोड़ देता है, इसलिए (70+80+90+60) ÷ 4 = 75। यह सुविधाजनक है पर चुपचाप होता है: खाली खानों को isna() से गिनना और उनका मतलब तय करना फिर भी तुम्हारा काम है।",
+   "hinglish": "Default mein pandas average karte waqt NaN ko skip kar deta hai, isliye (70+80+90+60) ÷ 4 = 75. Yeh convenient hai par chupchaap hota hai: blanks ko isna() se ginna aur unka matlab decide karna phir bhi tumhara kaam hai."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "A DataFrame is a table inside Python, like the class register: each row is one student, each column is one kind of fact. You load it with df = pd.read_csv('marks.csv').",
+    "hi": "डेटाफ़्रेम Python के अंदर एक तालिका है, कक्षा के रजिस्टर जैसी: हर पंक्ति एक छात्र, हर स्तंभ एक तरह की जानकारी। इसे df = pd.read_csv('marks.csv') से लोड करते हैं।",
+    "hinglish": "DataFrame Python ke andar ek table hai, class register jaisi: har row ek student, har column ek tarah ki jaankari. Ise df = pd.read_csv('marks.csv') se load karte hain."
+   },
+   "narration": {
+    "en": "Each column has a name and one data type. The row numbers on the left are the index, which pandas uses to keep rows lined up.",
+    "hi": "हर स्तंभ का एक नाम और एक डेटा प्रकार होता है। बाईं ओर की पंक्ति-संख्याएँ इंडेक्स हैं, जिससे pandas पंक्तियों को सही क्रम में जोड़े रखता है।",
+    "hinglish": "Har column ka ek naam aur ek data type hota hai. Left side ke row numbers index hain, jisse pandas rows ko line mein rakhta hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "file",
+      "label": {
+       "en": "marks.csv",
+       "hi": "marks.csv",
+       "hinglish": "marks.csv"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "plain text: values separated by commas",
+       "hi": "सादा टेक्स्ट: अल्पविराम से अलग मान",
+       "hinglish": "plain text: commas se alag values"
+      }
+     },
+     {
+      "id": "index",
+      "label": {
+       "en": "Index",
+       "hi": "इंडेक्स",
+       "hinglish": "Index"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "row labels 0, 1, 2 …",
+       "hi": "पंक्ति लेबल 0, 1, 2 …",
+       "hinglish": "row labels 0, 1, 2 …"
+      }
+     },
+     {
+      "id": "columns",
+      "label": {
+       "en": "Columns",
+       "hi": "स्तंभ",
+       "hinglish": "Columns"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "name, class, maths, science",
+       "hi": "name, class, maths, science",
+       "hinglish": "name, class, maths, science"
+      }
+     },
+     {
+      "id": "row",
+      "label": {
+       "en": "A row",
+       "hi": "एक पंक्ति",
+       "hinglish": "Ek row"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "one student's record",
+       "hi": "एक छात्र का रिकॉर्ड",
+       "hinglish": "ek student ka record"
+      }
+     },
+     {
+      "id": "dtype",
+      "label": {
+       "en": "Data type",
+       "hi": "डेटा प्रकार",
+       "hinglish": "Data type"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "int, float, text (object)",
+       "hi": "int, float, टेक्स्ट (object)",
+       "hinglish": "int, float, text (object)"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "file"
+     ],
+     [
+      "index",
+      "columns",
+      "row"
+     ],
+     [
+      "dtype"
+     ]
+    ],
+    "links": [
+     {
+      "from": "file",
+      "to": "columns",
+      "label": {
+       "en": "pd.read_csv()",
+       "hi": "pd.read_csv()",
+       "hinglish": "pd.read_csv()"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "read_csv reads the file and uses the first line as column names.",
+      "hi": "read_csv फ़ाइल पढ़ता है और पहली पंक्ति को स्तंभों के नाम बनाता है।",
+      "hinglish": "read_csv file padhta hai aur pehli line ko column names banata hai."
+     },
+     "focus": "file",
+     "values": {
+      "file": "40 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "df.columns lists them: name, class, maths, science.",
+      "hi": "df.columns उन्हें दिखाता है: name, class, maths, science।",
+      "hinglish": "df.columns unhe dikhata hai: name, class, maths, science."
+     },
+     "focus": "columns",
+     "values": {
+      "columns": "4 columns"
+     }
+    },
+    {
+     "narration": {
+      "en": "df.shape is (40, 4): 40 rows and 4 columns.",
+      "hi": "df.shape (40, 4) है: 40 पंक्तियाँ और 4 स्तंभ।",
+      "hinglish": "df.shape (40, 4) hai: 40 rows aur 4 columns."
+     },
+     "focus": "index",
+     "values": {
+      "index": "0 … 39"
+     }
+    },
+    {
+     "narration": {
+      "en": "df.head() shows the first five rows, like row 0: Aanya, 11, 78, 82.",
+      "hi": "df.head() पहली पाँच पंक्तियाँ दिखाता है, जैसे पंक्ति 0: Aanya, 11, 78, 82।",
+      "hinglish": "df.head() pehli paanch rows dikhata hai, jaise row 0: Aanya, 11, 78, 82."
+     },
+     "focus": "row",
+     "values": {
+      "row": "Aanya · 11 · 78 · 82"
+     }
+    },
+    {
+     "narration": {
+      "en": "df.dtypes shows each column's type. If someone typed 'AB' for absent, the whole maths column becomes text and maths averages will fail.",
+      "hi": "df.dtypes हर स्तंभ का प्रकार दिखाता है। अगर किसी ने अनुपस्थित के लिए 'AB' लिख दिया, तो पूरा maths स्तंभ टेक्स्ट बन जाता है और औसत नहीं निकलेगा।",
+      "hinglish": "df.dtypes har column ka type dikhata hai. Agar kisi ne absent ke liye 'AB' likh diya, toh poora maths column text ban jaata hai aur average fail hoga."
+     },
+     "focus": "dtype",
+     "values": {
+      "dtype": "maths: float64"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Pick a column with df['maths']. Keep only some rows with a filter: df[df['class'] == 11] keeps the rows where the test is True.",
+    "hi": "df['maths'] से एक स्तंभ चुनो। फ़िल्टर से कुछ ही पंक्तियाँ रखो: df[df['class'] == 11] सिर्फ़ वे पंक्तियाँ रखता है जहाँ जाँच True है।",
+    "hinglish": "df['maths'] se ek column chuno. Filter se sirf kuch rows rakho: df[df['class'] == 11] sirf woh rows rakhta hai jahan test True hai."
+   },
+   "narration": {
+    "en": "The test df['class'] == 11 makes a column of True and False, one per row, called a Boolean mask. Putting the mask inside df[ ] keeps the True rows.",
+    "hi": "जाँच df['class'] == 11 हर पंक्ति के लिए True या False का एक स्तंभ बनाती है, जिसे बूलियन मास्क कहते हैं। मास्क को df[ ] के अंदर रखने पर True वाली पंक्तियाँ बचती हैं।",
+    "hinglish": "Test df['class'] == 11 har row ke liye True ya False ka ek column banata hai, jise Boolean mask kehte hain. Mask ko df[ ] ke andar rakhne par True wali rows bachti hain."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "all",
+      "label": {
+       "en": "All rows",
+       "hi": "सभी पंक्तियाँ",
+       "hinglish": "Saari rows"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "classes 11 and 12 mixed",
+       "hi": "कक्षा 11 और 12 मिली-जुली",
+       "hinglish": "class 11 aur 12 mixed"
+      }
+     },
+     {
+      "id": "mask",
+      "label": {
+       "en": "Mask: class == 11",
+       "hi": "मास्क: class == 11",
+       "hinglish": "Mask: class == 11"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "True / False for every row",
+       "hi": "हर पंक्ति के लिए True / False",
+       "hinglish": "har row ke liye True / False"
+      }
+     },
+     {
+      "id": "kept",
+      "label": {
+       "en": "Kept rows",
+       "hi": "बची पंक्तियाँ",
+       "hinglish": "Bachi rows"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "only Class 11",
+       "hi": "सिर्फ़ कक्षा 11",
+       "hinglish": "sirf Class 11"
+      }
+     },
+     {
+      "id": "col",
+      "label": {
+       "en": "One column",
+       "hi": "एक स्तंभ",
+       "hinglish": "Ek column"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "['maths'] picks the marks",
+       "hi": "['maths'] अंक चुनता है",
+       "hinglish": "['maths'] marks chunta hai"
+      }
+     },
+     {
+      "id": "answer",
+      "label": {
+       "en": ".mean()",
+       "hi": ".mean()",
+       "hinglish": ".mean()"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "the class average",
+       "hi": "कक्षा का औसत",
+       "hinglish": "class average"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "all",
+      "mask",
+      "kept"
+     ],
+     [
+      "col",
+      "answer"
+     ]
+    ],
+    "links": [
+     {
+      "from": "all",
+      "to": "mask"
+     },
+     {
+      "from": "mask",
+      "to": "kept"
+     },
+     {
+      "from": "kept",
+      "to": "col"
+     },
+     {
+      "from": "col",
+      "to": "answer"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with all 40 rows.",
+      "hi": "सभी 40 पंक्तियों से शुरू करो।",
+      "hinglish": "Saari 40 rows se shuru karo."
+     },
+     "focus": "all",
+     "values": {
+      "all": "40 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "The mask says True for 22 rows and False for 18.",
+      "hi": "मास्क 22 पंक्तियों के लिए True और 18 के लिए False कहता है।",
+      "hinglish": "Mask 22 rows ke liye True aur 18 ke liye False kehta hai."
+     },
+     "focus": "mask",
+     "values": {
+      "all": "40 rows",
+      "mask": "22 True · 18 False"
+     }
+    },
+    {
+     "narration": {
+      "en": "df[mask] keeps the 22 Class 11 rows. For two conditions use & and brackets: df[(df['class'] == 11) & (df['maths'] > 80)].",
+      "hi": "df[mask] कक्षा 11 की 22 पंक्तियाँ रखता है। दो शर्तों के लिए & और कोष्ठक लगाओ: df[(df['class'] == 11) & (df['maths'] > 80)]।",
+      "hinglish": "df[mask] Class 11 ki 22 rows rakhta hai. Do conditions ke liye & aur brackets lagao: df[(df['class'] == 11) & (df['maths'] > 80)]."
+     },
+     "focus": "kept",
+     "values": {
+      "mask": "22 True · 18 False",
+      "kept": "22 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then ['maths'] takes just the maths column of those rows.",
+      "hi": "फिर ['maths'] उन पंक्तियों का सिर्फ़ गणित स्तंभ लेता है।",
+      "hinglish": "Phir ['maths'] un rows ka sirf maths column leta hai."
+     },
+     "focus": "col",
+     "values": {
+      "kept": "22 rows",
+      "col": "22 marks"
+     }
+    },
+    {
+     "narration": {
+      "en": ".mean() gives one number, the Class 11 maths average — but check for blanks and typos before you trust it.",
+      "hi": ".mean() एक संख्या देता है, कक्षा 11 का गणित औसत — पर भरोसा करने से पहले खाली खाने और टाइपो जाँचो।",
+      "hinglish": ".mean() ek number deta hai, Class 11 ka maths average — par bharosa karne se pehle blanks aur typos check karo."
+     },
+     "focus": "answer",
+     "values": {
+      "col": "22 marks",
+      "answer": "one number"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Find the gaps before you average: df.isna().sum() counts the blank (NaN) cells in each column. Then choose: drop those rows, or fill them, and write down why.",
+    "hi": "औसत से पहले खाली जगहें ढूँढो: df.isna().sum() हर स्तंभ में खाली (NaN) खाने गिनता है। फिर चुनो: उन पंक्तियों को हटाओ या भरो, और कारण लिखो।",
+    "hinglish": "Average se pehle gaps dhoondho: df.isna().sum() har column mein khaali (NaN) cells ginta hai. Phir chuno: un rows ko drop karo ya fill karo, aur reason likho."
+   },
+   "narration": {
+    "en": "A blank can mean absent, not entered yet, or lost. Dropping hides those students; filling invents a value. Neither is free.",
+    "hi": "खाली खाने का मतलब अनुपस्थित, अभी दर्ज नहीं हुआ, या खो गया — कुछ भी हो सकता है। हटाने से वे छात्र छिप जाते हैं; भरने से एक मान गढ़ा जाता है। दोनों की क़ीमत है।",
+    "hinglish": "Blank ka matlab absent, abhi enter nahi hua, ya kho gaya — kuch bhi ho sakta hai. Drop karne se woh students chhup jaate hain; fill karne se ek value banayi jaati hai. Dono ki keemat hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "raw",
+      "label": {
+       "en": "maths column",
+       "hi": "maths स्तंभ",
+       "hinglish": "maths column"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "78, NaN, 91, 910, NaN …",
+       "hi": "78, NaN, 91, 910, NaN …",
+       "hinglish": "78, NaN, 91, 910, NaN …"
+      }
+     },
+     {
+      "id": "count",
+      "label": {
+       "en": "isna().sum()",
+       "hi": "isna().sum()",
+       "hinglish": "isna().sum()"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "how many are missing",
+       "hi": "कितने छूटे हैं",
+       "hinglish": "kitne missing hain"
+      }
+     },
+     {
+      "id": "typo",
+      "label": {
+       "en": "Impossible values",
+       "hi": "असंभव मान",
+       "hinglish": "Impossible values"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "a mark above 100",
+       "hi": "100 से ऊपर अंक",
+       "hinglish": "100 se upar mark"
+      }
+     },
+     {
+      "id": "drop",
+      "label": {
+       "en": "dropna()",
+       "hi": "dropna()",
+       "hinglish": "dropna()"
+      },
+      "icon": "🗑️",
+      "note": {
+       "en": "remove rows with gaps",
+       "hi": "खाली वाली पंक्तियाँ हटाओ",
+       "hinglish": "gaps wali rows hatao"
+      }
+     },
+     {
+      "id": "fill",
+      "label": {
+       "en": "fillna(value)",
+       "hi": "fillna(value)",
+       "hinglish": "fillna(value)"
+      },
+      "icon": "🩹",
+      "note": {
+       "en": "put in a chosen value",
+       "hi": "चुना हुआ मान भरो",
+       "hinglish": "chuni hui value bharo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "raw"
+     ],
+     [
+      "count",
+      "typo"
+     ],
+     [
+      "drop",
+      "fill"
+     ]
+    ],
+    "links": [
+     {
+      "from": "raw",
+      "to": "count"
+     },
+     {
+      "from": "raw",
+      "to": "typo"
+     },
+     {
+      "from": "count",
+      "to": "drop"
+     },
+     {
+      "from": "count",
+      "to": "fill"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The maths column has blanks and one impossible 910.",
+      "hi": "maths स्तंभ में खाली खाने हैं और एक असंभव 910।",
+      "hinglish": "Maths column mein blanks hain aur ek impossible 910."
+     },
+     "focus": "raw",
+     "values": {
+      "raw": "40 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "df['maths'].isna().sum() says 2 are missing.",
+      "hi": "df['maths'].isna().sum() बताता है कि 2 छूटे हैं।",
+      "hinglish": "df['maths'].isna().sum() batata hai ki 2 missing hain."
+     },
+     "focus": "count",
+     "values": {
+      "raw": "40 rows",
+      "count": "2 NaN"
+     }
+    },
+    {
+     "narration": {
+      "en": "df[df['maths'] > 100] finds the 910. It was probably meant to be 91: check the paper record, or set it to NaN — never guess silently.",
+      "hi": "df[df['maths'] > 100] 910 ढूँढ लेता है। शायद यह 91 था: काग़ज़ी रिकॉर्ड जाँचो, या इसे NaN कर दो — चुपचाप अंदाज़ा कभी मत लगाओ।",
+      "hinglish": "df[df['maths'] > 100] 910 dhoondh leta hai. Shayad yeh 91 tha: paper record check karo, ya ise NaN kar do — chupchaap guess kabhi mat karo."
+     },
+     "focus": "typo",
+     "values": {
+      "count": "2 NaN",
+      "typo": "1 row: 910"
+     }
+    },
+    {
+     "narration": {
+      "en": "dropna(subset=['maths']) removes the rows with no maths mark; the average then covers fewer students.",
+      "hi": "dropna(subset=['maths']) बिना गणित अंक वाली पंक्तियाँ हटाता है; फिर औसत कम छात्रों का होता है।",
+      "hinglish": "dropna(subset=['maths']) bina maths mark wali rows hatata hai; phir average kam students ka hota hai."
+     },
+     "focus": "drop",
+     "values": {
+      "drop": "38 rows left"
+     }
+    },
+    {
+     "narration": {
+      "en": "fillna(df['maths'].median()) keeps every row but adds made-up values. Report which choice you made and how many cells it touched.",
+      "hi": "fillna(df['maths'].median()) हर पंक्ति रखता है पर गढ़े हुए मान जोड़ता है। बताओ कि तुमने क्या चुना और कितने खाने बदले।",
+      "hinglish": "fillna(df['maths'].median()) har row rakhta hai par banaye hue values jodta hai. Batao ki tumne kya chuna aur kitne cells badle."
+     },
+     "focus": "fill",
+     "values": {
+      "drop": "38 rows left",
+      "fill": "40 rows, 2 filled"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "df.describe() gives a summary of every number column in one table: count, mean, std, min, the quartiles (25%, 50%, 75%) and max. Read it like a health check.",
+    "hi": "df.describe() हर संख्या वाले स्तंभ का सार एक तालिका में देता है: count, mean, std, min, चतुर्थक (25%, 50%, 75%) और max। इसे स्वास्थ्य-जाँच की तरह पढ़ो।",
+    "hinglish": "df.describe() har number column ka summary ek table mein deta hai: count, mean, std, min, quartiles (25%, 50%, 75%) aur max. Ise health check ki tarah padho."
+   },
+   "narration": {
+    "en": "count lower than the number of rows means gaps; a max that cannot be real means a typo; a mean far from the 50% (median) means skew or an outlier.",
+    "hi": "पंक्तियों से कम count यानी खाली जगहें; असंभव max यानी टाइपो; 50% (माध्यिका) से बहुत दूर mean यानी झुकाव या कोई बाहरी मान।",
+    "hinglish": "Rows se kam count matlab gaps; impossible max matlab typo; 50% (median) se bahut door mean matlab skew ya outlier."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "count",
+      "label": {
+       "en": "count",
+       "hi": "count",
+       "hinglish": "count"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "filled cells only",
+       "hi": "सिर्फ़ भरे खाने",
+       "hinglish": "sirf bhare cells"
+      }
+     },
+     {
+      "id": "mean",
+      "label": {
+       "en": "mean",
+       "hi": "mean",
+       "hinglish": "mean"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "pulled by extreme values",
+       "hi": "चरम मानों से खिंचता है",
+       "hinglish": "extreme values se khinchta hai"
+      }
+     },
+     {
+      "id": "median",
+      "label": {
+       "en": "50% (median)",
+       "hi": "50% (माध्यिका)",
+       "hinglish": "50% (median)"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "the middle value",
+       "hi": "बीच का मान",
+       "hinglish": "beech ki value"
+      }
+     },
+     {
+      "id": "std",
+      "label": {
+       "en": "std",
+       "hi": "std",
+       "hinglish": "std"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "typical spread around the mean",
+       "hi": "mean के आसपास सामान्य फैलाव",
+       "hinglish": "mean ke aaspaas typical spread"
+      }
+     },
+     {
+      "id": "max",
+      "label": {
+       "en": "min / max",
+       "hi": "min / max",
+       "hinglish": "min / max"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "first place to spot typos",
+       "hi": "टाइपो पकड़ने की पहली जगह",
+       "hinglish": "typos pakadne ki pehli jagah"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "count",
+      "mean",
+      "median"
+     ],
+     [
+      "std",
+      "max"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "count is 38, not 40: two marks are missing.",
+      "hi": "count 38 है, 40 नहीं: दो अंक छूटे हैं।",
+      "hinglish": "count 38 hai, 40 nahi: do marks missing hain."
+     },
+     "focus": "count",
+     "values": {
+      "count": "38"
+     }
+    },
+    {
+     "narration": {
+      "en": "max is 910: a typo, since marks are out of 100.",
+      "hi": "max 910 है: टाइपो, क्योंकि अंक 100 में से हैं।",
+      "hinglish": "max 910 hai: typo, kyunki marks 100 mein se hain."
+     },
+     "focus": "max",
+     "values": {
+      "count": "38",
+      "max": "12 / 910"
+     }
+    },
+    {
+     "narration": {
+      "en": "That one 910 pulls the mean up to about 94, while the median stays near 73.",
+      "hi": "वह एक 910 mean को लगभग 94 तक खींच देता है, जबकि माध्यिका 73 के पास रहती है।",
+      "hinglish": "Woh ek 910 mean ko lagbhag 94 tak kheench deta hai, jabki median 73 ke paas rehti hai."
+     },
+     "focus": "mean",
+     "values": {
+      "count": "38",
+      "max": "12 / 910",
+      "mean": "≈ 94",
+      "median": "≈ 73"
+     }
+    },
+    {
+     "narration": {
+      "en": "After fixing 910 to 91, run describe() again: the mean drops to about 72, close to the median, and std shrinks.",
+      "hi": "910 को 91 करके describe() फिर चलाओ: mean लगभग 72 पर आ जाता है, माध्यिका के पास, और std घटता है।",
+      "hinglish": "910 ko 91 karke describe() phir chalao: mean lagbhag 72 par aa jaata hai, median ke paas, aur std ghatta hai."
+     },
+     "focus": "std",
+     "values": {
+      "count": "38",
+      "max": "12 / 91",
+      "mean": "≈ 72",
+      "median": "≈ 73",
+      "std": "smaller"
+     }
+    }
+   ]
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "Why a DataFrame and not a plain list",
+    "hi": "सादी सूची की जगह डेटाफ़्रेम क्यों",
+    "hinglish": "Plain list ki jagah DataFrame kyun"
+   },
+   "body": {
+    "en": "A DataFrame stores each column as one typed array (pandas is built on NumPy), with an index that keeps rows aligned. So df['maths'] > 80 checks all 40 rows in one step instead of a for loop, and operations between columns match rows by index, not by luck. The price: every value in a column must fit the column's type, so one stray word turns a number column into text (dtype object).",
+    "hi": "डेटाफ़्रेम हर स्तंभ को एक प्रकार वाले ऐरे की तरह रखता है (pandas NumPy पर बना है), और इंडेक्स पंक्तियों को एक सीध में रखता है। इसलिए df['maths'] > 80 for लूप के बिना एक ही कदम में सभी 40 पंक्तियाँ जाँच लेता है, और स्तंभों के बीच गणना इंडेक्स से पंक्तियाँ मिलाती है। क़ीमत: स्तंभ का हर मान उसके प्रकार में फ़िट होना चाहिए, इसलिए एक भटका शब्द संख्या वाले स्तंभ को टेक्स्ट (dtype object) बना देता है।",
+    "hinglish": "DataFrame har column ko ek typed array ki tarah rakhta hai (pandas NumPy par bana hai), aur index rows ko line mein rakhta hai. Isliye df['maths'] > 80 for loop ke bina ek hi step mein saari 40 rows check kar leta hai, aur columns ke beech calculation index se rows match karti hai. Keemat: column ki har value uske type mein fit honi chahiye, isliye ek bhatka word number column ko text (dtype object) bana deta hai."
+   },
+   "analogy": {
+    "en": "A DataFrame is like a printed class register with fixed column headings: Roll no, Name, Maths. Everyone writes in the same boxes.",
+    "hi": "डेटाफ़्रेम छपे हुए कक्षा रजिस्टर जैसा है जिसके स्तंभ-शीर्षक तय हैं: रोल नं., नाम, गणित। सब उन्हीं खानों में लिखते हैं।",
+    "hinglish": "DataFrame ek printed class register jaisa hai jiske column headings fixed hain: Roll no, Name, Maths. Sab unhi boxes mein likhte hain."
+   },
+   "limit": {
+    "en": "In a paper register a teacher can scribble 'AB' in the Maths box and everyone understands. In a DataFrame that scribble changes the type of the whole column, so absences should be NaN plus a separate 'absent' column.",
+    "hi": "काग़ज़ के रजिस्टर में अध्यापक गणित के खाने में 'AB' लिख दें तो सब समझ जाते हैं। डेटाफ़्रेम में वह लिखावट पूरे स्तंभ का प्रकार बदल देती है, इसलिए अनुपस्थिति को NaN और एक अलग 'absent' स्तंभ से दिखाना चाहिए।",
+    "hinglish": "Paper register mein teacher Maths box mein 'AB' likh dein toh sab samajh jaate hain. DataFrame mein woh scribble poore column ka type badal deta hai, isliye absence ko NaN aur ek alag 'absent' column se dikhana chahiye."
+   },
+   "realExample": {
+    "en": "India's Open Government Data platform, data.gov.in, publishes many datasets as CSV files; pd.read_csv can load such a file directly so you can look at it with head() and dtypes.",
+    "hi": "भारत का ओपन गवर्नमेंट डेटा प्लेटफ़ॉर्म, data.gov.in, कई डेटासेट CSV फ़ाइलों के रूप में प्रकाशित करता है; pd.read_csv ऐसी फ़ाइल सीधे लोड कर सकता है ताकि तुम head() और dtypes से उसे देख सको।",
+    "hinglish": "India ka Open Government Data platform, data.gov.in, kai datasets CSV files ke roop mein publish karta hai; pd.read_csv aisi file seedhe load kar sakta hai taaki tum head() aur dtypes se use dekh sako."
+   },
+   "advanced": {
+    "en": "Use df.loc[mask, 'maths'] to select rows and a column in one step. Chained indexing such as df[mask]['maths'] = 0 may change a temporary copy instead of df, which pandas warns about.",
+    "hi": "पंक्तियाँ और स्तंभ एक साथ चुनने के लिए df.loc[mask, 'maths'] लिखो। df[mask]['maths'] = 0 जैसी जुड़ी इंडेक्सिंग df की जगह एक अस्थायी कॉपी बदल सकती है, जिसकी चेतावनी pandas देता है।",
+    "hinglish": "Rows aur column ek saath chunne ke liye df.loc[mask, 'maths'] likho. df[mask]['maths'] = 0 jaisi chained indexing df ki jagah ek temporary copy badal sakti hai, jiski warning pandas deta hai."
+   }
+  },
+  {
+   "heading": {
+    "en": "Drop or fill? Missing data is a decision",
+    "hi": "हटाएँ या भरें? छूटा डेटा एक फ़ैसला है",
+    "hinglish": "Drop ya fill? Missing data ek decision hai"
+   },
+   "body": {
+    "en": "First ask why the value is missing. If a few cells are missing at random, dropna() is honest and simple. If many are missing, dropping can shrink the data and bias it (for example, if only weaker students skipped the test). Filling with the median keeps rows but makes the column look less spread out than it really is. Whatever you choose, count the cells affected and say so next to your result.",
+    "hi": "पहले पूछो कि मान छूटा क्यों है। अगर कुछ खाने संयोग से छूटे हैं, तो dropna() ईमानदार और सरल है। अगर बहुत छूटे हैं, तो हटाने से डेटा घटता है और झुक सकता है (जैसे अगर सिर्फ़ कमज़ोर छात्रों ने परीक्षा छोड़ी)। माध्यिका से भरने पर पंक्तियाँ बचती हैं पर स्तंभ असल से कम फैला दिखता है। जो भी चुनो, बदले खाने गिनो और नतीजे के साथ लिखो।",
+    "hinglish": "Pehle poocho ki value missing kyun hai. Agar kuch cells random tarah se missing hain, toh dropna() honest aur simple hai. Agar bahut missing hain, toh drop karne se data ghat-ta hai aur bias ho sakta hai (jaise agar sirf weaker students ne test chhoda). Median se fill karne par rows bachti hain par column asal se kam spread dikhta hai. Jo bhi chuno, affected cells gino aur result ke saath likho."
+   },
+   "analogy": {
+    "en": "A blank in the attendance register: was the student absent, or did the monitor forget to mark? You would ask before deciding.",
+    "hi": "हाज़िरी रजिस्टर में एक खाली खाना: छात्र अनुपस्थित था, या मॉनिटर निशान लगाना भूल गया? फ़ैसले से पहले तुम पूछोगे।",
+    "hinglish": "Attendance register mein ek khaali box: student absent tha, ya monitor mark karna bhool gaya? Decide karne se pehle tum poochoge."
+   },
+   "limit": {
+    "en": "In class you can ask the monitor. In a big downloaded file there is often no one to ask, so you state your assumption instead of knowing the truth.",
+    "hi": "कक्षा में तुम मॉनिटर से पूछ सकते हो। बड़ी डाउनलोड की गई फ़ाइल में अक्सर पूछने वाला कोई नहीं होता, इसलिए सच जानने की जगह तुम अपनी मान्यता लिखते हो।",
+    "hinglish": "Class mein tum monitor se pooch sakte ho. Badi downloaded file mein aksar poochne wala koi nahi hota, isliye sach jaanne ki jagah tum apna assumption likhte ho."
+   },
+   "realExample": {
+    "en": "A weather or air-quality monitor that loses power for a few hours leaves blank readings in its downloaded data. Filling a long gap with one average would hide a real spike.",
+    "hi": "कोई मौसम या वायु-गुणवत्ता मॉनिटर कुछ घंटे बिजली जाने पर अपने डाउनलोड डेटा में खाली रीडिंग छोड़ देता है। लंबी खाली जगह को एक ही औसत से भरने पर असली उछाल छिप सकता है।",
+    "hinglish": "Koi weather ya air-quality monitor kuch ghante power jaane par apne downloaded data mein khaali readings chhod deta hai. Lambe gap ko ek hi average se bharne par asli spike chhup sakti hai."
+   },
+   "advanced": {
+    "en": "Statisticians separate 'missing completely at random' from 'missing for a reason linked to the value'. Only the first is safe to drop. For time series, df.interpolate() fills short gaps from neighbouring readings, which suits slowly changing values but not sudden events.",
+    "hi": "सांख्यिकीविद 'पूरी तरह संयोग से छूटा' और 'मान से जुड़े कारण से छूटा' को अलग मानते हैं। सिर्फ़ पहले को हटाना सुरक्षित है। समय-श्रृंखला में df.interpolate() पास की रीडिंग से छोटी खाली जगहें भरता है, जो धीरे बदलने वाले मानों के लिए ठीक है, अचानक घटनाओं के लिए नहीं।",
+    "hinglish": "Statisticians 'missing completely at random' aur 'value se jude reason se missing' ko alag maante hain. Sirf pehle wale ko drop karna safe hai. Time series mein df.interpolate() paas ki readings se chhote gaps bharta hai, jo dheere badalne wali values ke liye theek hai, achanak events ke liye nahi."
+   }
+  },
+  {
+   "heading": {
+    "en": "Reading describe() like a detective",
+    "hi": "describe() को जासूस की तरह पढ़ना",
+    "hinglish": "describe() ko detective ki tarah padhna"
+   },
+   "body": {
+    "en": "describe() is the fastest first look at numbers. Compare count with len(df) to find gaps. Look at min and max for values that cannot exist (negative ages, marks over 100). Compare the mean with the 50% value: if the mean is much higher, a few large values are pulling it, so the median is the fairer 'typical' value. For text columns, df['class'].value_counts() does the same job.",
+    "hi": "describe() संख्याओं को देखने का सबसे तेज़ पहला तरीक़ा है। खाली जगहें ढूँढने के लिए count की तुलना len(df) से करो। min और max में ऐसे मान देखो जो हो ही नहीं सकते (ऋणात्मक उम्र, 100 से ज़्यादा अंक)। mean की तुलना 50% मान से करो: अगर mean बहुत ज़्यादा है, तो कुछ बड़े मान उसे खींच रहे हैं, इसलिए माध्यिका ज़्यादा न्यायपूर्ण 'सामान्य' मान है। टेक्स्ट स्तंभों के लिए df['class'].value_counts() यही काम करता है।",
+    "hinglish": "describe() numbers ko dekhne ka sabse tez pehla tareeka hai. Gaps dhoondhne ke liye count ko len(df) se compare karo. min aur max mein aisi values dekho jo ho hi nahi sakti (negative age, 100 se zyaada marks). Mean ko 50% value se compare karo: agar mean bahut zyaada hai, toh kuch badi values use kheench rahi hain, isliye median zyaada fair 'typical' value hai. Text columns ke liye df['class'].value_counts() yahi kaam karta hai."
+   },
+   "analogy": {
+    "en": "It is like a doctor's first check — temperature, pulse, weight — before any detailed test.",
+    "hi": "यह डॉक्टर की पहली जाँच जैसा है — बुख़ार, नब्ज़, वज़न — किसी बड़ी जाँच से पहले।",
+    "hinglish": "Yeh doctor ke pehle check jaisa hai — temperature, pulse, weight — kisi detailed test se pehle."
+   },
+   "limit": {
+    "en": "A normal check-up can miss a hidden illness; describe() can also look fine while the data has duplicated rows or wrong labels, so also run df.duplicated().sum().",
+    "hi": "सामान्य जाँच छिपी बीमारी चूक सकती है; describe() भी ठीक दिख सकता है जबकि डेटा में दोहराई पंक्तियाँ या ग़लत लेबल हों, इसलिए df.duplicated().sum() भी चलाओ।",
+    "hinglish": "Normal check-up chhupi bimaari miss kar sakta hai; describe() bhi theek dikh sakta hai jabki data mein duplicate rows ya galat labels hon, isliye df.duplicated().sum() bhi chalao."
+   },
+   "realExample": {
+    "en": "In the CBSE Informatics Practices course for Classes 11 and 12, students use pandas Series and DataFrames to load, filter and summarise data like this.",
+    "hi": "कक्षा 11 और 12 के CBSE इन्फ़ॉर्मेटिक्स प्रैक्टिसेज़ पाठ्यक्रम में छात्र ऐसे ही डेटा को लोड, फ़िल्टर और सारांशित करने के लिए pandas Series और DataFrame इस्तेमाल करते हैं।",
+    "hinglish": "Class 11 aur 12 ke CBSE Informatics Practices course mein students aise hi data ko load, filter aur summarise karne ke liye pandas Series aur DataFrames use karte hain."
+   }
+  }
+ ],
+ "play": {
+  "lab": "data-lab",
+  "config": {
+   "mode": "dist",
+   "dataset": "screen"
+  },
+  "goal": {
+   "en": "Read the summary boxes (mean, median, range) like describe(). Then add an outlier and watch which number jumps — decide whether you would drop it, fix it or keep it, and why.",
+   "hi": "सारांश डिब्बे (mean, माध्यिका, परिसर) describe() की तरह पढ़ो। फिर एक बाहरी मान जोड़ो और देखो कौन-सी संख्या उछलती है — तय करो कि तुम उसे हटाओगे, ठीक करोगे या रखोगे, और क्यों।",
+   "hinglish": "Summary boxes (mean, median, range) describe() ki tarah padho. Phir ek outlier jodo aur dekho kaunsa number jump karta hai — decide karo ki tum use drop karoge, fix karoge ya rakhoge, aur kyun."
+  }
+ },
+ "vocab": [
+  {
+   "term": "DataFrame",
+   "en": "A table in pandas: named columns, one type per column, rows with an index",
+   "hi": "pandas की तालिका: नाम वाले स्तंभ, हर स्तंभ का एक प्रकार, इंडेक्स वाली पंक्तियाँ",
+   "hinglish": "Pandas ki table: naam wale columns, har column ka ek type, index wali rows",
+   "does": {
+    "en": "holds a whole dataset so you can filter and summarise it in a few lines",
+    "hi": "पूरा डेटासेट रखता है ताकि कुछ पंक्तियों में छाँटा और सारांशित किया जा सके",
+    "hinglish": "poora dataset rakhta hai taaki kuch lines mein filter aur summarise kar sako"
+   },
+   "where": {
+    "en": "df = pd.read_csv('marks.csv')",
+    "hi": "df = pd.read_csv('marks.csv')",
+    "hinglish": "df = pd.read_csv('marks.csv')"
+   }
+  },
+  {
+   "term": "Series",
+   "en": "One column of a DataFrame, with the same index",
+   "hi": "डेटाफ़्रेम का एक स्तंभ, उसी इंडेक्स के साथ",
+   "hinglish": "DataFrame ka ek column, usi index ke saath",
+   "does": {
+    "en": "lets you average, count or compare one kind of fact",
+    "hi": "एक तरह की जानकारी का औसत, गिनती या तुलना करने देता है",
+    "hinglish": "ek tarah ki jaankari ka average, count ya compare karne deta hai"
+   },
+   "where": {
+    "en": "df['maths']",
+    "hi": "df['maths']",
+    "hinglish": "df['maths']"
+   }
+  },
+  {
+   "term": "Boolean mask",
+   "en": "A True/False value for every row, used to keep only matching rows",
+   "hi": "हर पंक्ति के लिए True/False, जिससे सिर्फ़ मेल खाती पंक्तियाँ रखी जाती हैं",
+   "hinglish": "Har row ke liye True/False, jisse sirf matching rows rakhi jaati hain",
+   "does": {
+    "en": "filters rows without writing a loop",
+    "hi": "बिना लूप लिखे पंक्तियाँ छाँटता है",
+    "hinglish": "bina loop likhe rows filter karta hai"
+   },
+   "where": {
+    "en": "df[df['class'] == 11]",
+    "hi": "df[df['class'] == 11]",
+    "hinglish": "df[df['class'] == 11]"
+   }
+  },
+  {
+   "term": "NaN",
+   "en": "'Not a Number': how pandas marks a missing value",
+   "hi": "'Not a Number': pandas छूटे मान को ऐसे दिखाता है",
+   "hinglish": "'Not a Number': pandas missing value ko aise dikhata hai",
+   "does": {
+    "en": "marks a gap so it can be counted, dropped or filled",
+    "hi": "खाली जगह को चिह्नित करता है ताकि उसे गिना, हटाया या भरा जा सके",
+    "hinglish": "gap ko mark karta hai taaki use gina, drop ya fill kiya ja sake"
+   },
+   "where": {
+    "en": "df.isna().sum(), dropna(), fillna()",
+    "hi": "df.isna().sum(), dropna(), fillna()",
+    "hinglish": "df.isna().sum(), dropna(), fillna()"
+   }
+  },
+  {
+   "term": "describe()",
+   "en": "A summary table: count, mean, std, min, quartiles, max",
+   "hi": "एक सारांश तालिका: count, mean, std, min, चतुर्थक, max",
+   "hinglish": "Ek summary table: count, mean, std, min, quartiles, max",
+   "does": {
+    "en": "gives a first health check of every number column",
+    "hi": "हर संख्या स्तंभ की पहली स्वास्थ्य-जाँच देता है",
+    "hinglish": "har number column ka pehla health check deta hai"
+   },
+   "where": {
+    "en": "df.describe() right after loading",
+    "hi": "लोड करने के ठीक बाद df.describe()",
+    "hinglish": "load karne ke turant baad df.describe()"
+   }
+  }
+ ],
+ "teachBack": {
+  "prompt": {
+   "en": "Explain to a friend how you would get a trustworthy Class 11 maths average from marks.csv.",
+   "hi": "एक दोस्त को समझाओ कि marks.csv से कक्षा 11 का भरोसेमंद गणित औसत तुम कैसे निकालोगे।",
+   "hinglish": "Ek dost ko samjhao ki marks.csv se Class 11 ka bharosemand maths average tum kaise nikaloge."
+  },
+  "checklist": [
+   {
+    "en": "Load it with pd.read_csv and look at head(), shape and dtypes.",
+    "hi": "pd.read_csv से लोड करो और head(), shape और dtypes देखो।",
+    "hinglish": "pd.read_csv se load karo aur head(), shape aur dtypes dekho."
+   },
+   {
+    "en": "Count gaps with isna().sum() and find impossible values like 910.",
+    "hi": "isna().sum() से खाली जगहें गिनो और 910 जैसे असंभव मान ढूँढो।",
+    "hinglish": "isna().sum() se gaps gino aur 910 jaise impossible values dhoondho."
+   },
+   {
+    "en": "Decide to drop or fill, and write down why and how many cells.",
+    "hi": "हटाने या भरने का फ़ैसला करो, और कारण व कितने खाने, यह लिखो।",
+    "hinglish": "Drop ya fill decide karo, aur reason aur kitne cells, yeh likho."
+   },
+   {
+    "en": "Filter with df[df['class'] == 11]['maths'].mean() and check it against describe().",
+    "hi": "df[df['class'] == 11]['maths'].mean() से छाँटो और describe() से मिलाओ।",
+    "hinglish": "df[df['class'] == 11]['maths'].mean() se filter karo aur describe() se match karo."
+   }
+  ]
+ },
+ "try": {
+  "mission": {
+   "en": "Download any small CSV from data.gov.in (or make one of your class's heights). Load it, list the columns and types, count the missing values, fix or drop them with a written reason, filter one group and compare its describe() with the whole table.",
+   "hi": "data.gov.in से कोई छोटी CSV डाउनलोड करो (या अपनी कक्षा की ऊँचाइयों की एक बनाओ)। उसे लोड करो, स्तंभ और प्रकार लिखो, छूटे मान गिनो, लिखे कारण के साथ उन्हें ठीक करो या हटाओ, एक समूह छाँटो और उसका describe() पूरी तालिका से मिलाओ।",
+   "hinglish": "data.gov.in se koi chhoti CSV download karo (ya apni class ki heights ki ek banao). Use load karo, columns aur types likho, missing values gino, likhe reason ke saath unhe fix ya drop karo, ek group filter karo aur uska describe() poori table se compare karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "mcq",
+    "prompt": {
+     "en": "Which line keeps only the rows where maths is above 80?",
+     "hi": "कौन-सी पंक्ति सिर्फ़ वे पंक्तियाँ रखती है जहाँ maths 80 से ऊपर है?",
+     "hinglish": "Kaunsi line sirf woh rows rakhti hai jahan maths 80 se upar hai?"
+    },
+    "options": [
+     {
+      "en": "df[df['maths'] > 80]",
+      "hi": "df[df['maths'] > 80]",
+      "hinglish": "df[df['maths'] > 80]"
+     },
+     {
+      "en": "df['maths'] > 80",
+      "hi": "df['maths'] > 80",
+      "hinglish": "df['maths'] > 80"
+     },
+     {
+      "en": "df.maths(80)",
+      "hi": "df.maths(80)",
+      "hinglish": "df.maths(80)"
+     },
+     {
+      "en": "df[80]",
+      "hi": "df[80]",
+      "hinglish": "df[80]"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "df['maths'] > 80 alone only makes the True/False mask. Putting it inside df[ ] keeps the True rows.",
+     "hi": "अकेला df['maths'] > 80 सिर्फ़ True/False मास्क बनाता है। उसे df[ ] के अंदर रखने पर True पंक्तियाँ बचती हैं।",
+     "hinglish": "Akela df['maths'] > 80 sirf True/False mask banata hai. Use df[ ] ke andar rakhne par True rows bachti hain."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "order",
+    "prompt": {
+     "en": "Put the cleaning steps in a sensible order.",
+     "hi": "सफ़ाई के कदम सही क्रम में लगाओ।",
+     "hinglish": "Cleaning ke steps sahi order mein lagao."
+    },
+    "options": [
+     {
+      "en": "pd.read_csv() to load the file",
+      "hi": "फ़ाइल लोड करने के लिए pd.read_csv()",
+      "hinglish": "File load karne ke liye pd.read_csv()"
+     },
+     {
+      "en": "head() and dtypes to look at it",
+      "hi": "देखने के लिए head() और dtypes",
+      "hinglish": "Dekhne ke liye head() aur dtypes"
+     },
+     {
+      "en": "isna().sum() to count gaps",
+      "hi": "खाली जगहें गिनने के लिए isna().sum()",
+      "hinglish": "Gaps ginne ke liye isna().sum()"
+     },
+     {
+      "en": "dropna() or fillna() with a written reason",
+      "hi": "लिखे कारण के साथ dropna() या fillna()",
+      "hinglish": "Likhe reason ke saath dropna() ya fillna()"
+     },
+     {
+      "en": "describe() to check the cleaned numbers",
+      "hi": "साफ़ संख्याएँ जाँचने के लिए describe()",
+      "hinglish": "Clean numbers check karne ke liye describe()"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "explain": {
+     "en": "Look before you change anything, and check again after cleaning.",
+     "hi": "कुछ भी बदलने से पहले देखो, और सफ़ाई के बाद फिर जाँचो।",
+     "hinglish": "Kuch bhi badalne se pehle dekho, aur cleaning ke baad phir check karo."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q3",
+    "type": "match",
+    "prompt": {
+     "en": "Match each pandas call to its job.",
+     "hi": "हर pandas कॉल को उसके काम से मिलाओ।",
+     "hinglish": "Har pandas call ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "read_csv()",
+      "isna().sum()",
+      "fillna()",
+      "describe()"
+     ],
+     "right": [
+      {
+       "en": "Summary of every number column",
+       "hi": "हर संख्या स्तंभ का सारांश",
+       "hinglish": "Har number column ka summary"
+      },
+      {
+       "en": "Load a file into a DataFrame",
+       "hi": "फ़ाइल को डेटाफ़्रेम में लोड करना",
+       "hinglish": "File ko DataFrame mein load karna"
+      },
+      {
+       "en": "Put a chosen value into gaps",
+       "hi": "खाली जगहों में चुना मान भरना",
+       "hinglish": "Gaps mein chuni value bharna"
+      },
+      {
+       "en": "Count missing values per column",
+       "hi": "हर स्तंभ में छूटे मान गिनना",
+       "hinglish": "Har column mein missing values ginna"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "Load, count gaps, fill them, then summarise.",
+     "hi": "लोड, खाली जगहें गिनो, भरो, फिर सारांश।",
+     "hinglish": "Load, gaps gino, fill karo, phir summary."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q4",
+    "type": "multi",
+    "prompt": {
+     "en": "A 40-row file's describe() shows maths: count 38, mean 94, 50% 73, max 910. Which statements are true? (choose all)",
+     "hi": "40 पंक्तियों की फ़ाइल का describe() दिखाता है maths: count 38, mean 94, 50% 73, max 910। कौन-से कथन सही हैं? (सभी चुनो)",
+     "hinglish": "40 rows ki file ka describe() dikhata hai maths: count 38, mean 94, 50% 73, max 910. Kaunse statements sahi hain? (saare chuno)"
+    },
+    "options": [
+     {
+      "en": "Two maths marks are missing",
+      "hi": "दो गणित अंक छूटे हैं",
+      "hinglish": "Do maths marks missing hain"
+     },
+     {
+      "en": "910 is almost certainly a data-entry error",
+      "hi": "910 लगभग निश्चित रूप से एंट्री की गलती है",
+      "hinglish": "910 lagbhag pakka data-entry error hai"
+     },
+     {
+      "en": "The mean is being pulled up by an extreme value",
+      "hi": "mean को एक चरम मान ऊपर खींच रहा है",
+      "hinglish": "Mean ko ek extreme value upar kheench rahi hai"
+     },
+     {
+      "en": "The class did very well, since the mean is 94",
+      "hi": "कक्षा ने बहुत अच्छा किया, क्योंकि mean 94 है",
+      "hinglish": "Class ne bahut accha kiya, kyunki mean 94 hai"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "explain": {
+     "en": "count 38 < 40 means two gaps; a mean far above the median, with max 910, shows one typo inflating it. The median of 73 is the fairer picture until it is fixed.",
+     "hi": "count 38 < 40 यानी दो खाली जगहें; माध्यिका से बहुत ऊपर mean, साथ में max 910, दिखाता है कि एक टाइपो उसे फुला रहा है। ठीक होने तक 73 की माध्यिका ज़्यादा सही तस्वीर है।",
+     "hinglish": "count 38 < 40 matlab do gaps; median se bahut upar mean, saath mein max 910, dikhata hai ki ek typo use fula raha hai. Fix hone tak 73 ka median zyaada sahi picture hai."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "New situation: the canteen's sales.csv has a price column with values like '₹20' and '₹35'. df['price'].mean() fails. What is the real problem?",
+     "hi": "नई स्थिति: कैंटीन की sales.csv में price स्तंभ में '₹20' और '₹35' जैसे मान हैं। df['price'].mean() नहीं चलता। असली समस्या क्या है?",
+     "hinglish": "Nayi situation: canteen ki sales.csv mein price column mein '₹20' aur '₹35' jaise values hain. df['price'].mean() fail hota hai. Asli problem kya hai?"
+    },
+    "options": [
+     {
+      "en": "The column is text (object), so remove '₹' and convert it to numbers first",
+      "hi": "स्तंभ टेक्स्ट (object) है, इसलिए पहले '₹' हटाकर संख्या में बदलो",
+      "hinglish": "Column text (object) hai, isliye pehle '₹' hatakar number mein badlo"
+     },
+     {
+      "en": "pandas cannot average money",
+      "hi": "pandas पैसों का औसत नहीं निकाल सकता",
+      "hinglish": "Pandas paison ka average nahi nikaal sakta"
+     },
+     {
+      "en": "There are missing values",
+      "hi": "कुछ मान छूटे हैं",
+      "hinglish": "Kuch values missing hain"
+     },
+     {
+      "en": "The file is too big",
+      "hi": "फ़ाइल बहुत बड़ी है",
+      "hinglish": "File bahut badi hai"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Check dtypes: the symbol makes every value a string. df['price'].str.replace('₹', '').astype(int) turns them into numbers you can average.",
+     "hi": "dtypes जाँचो: चिह्न हर मान को स्ट्रिंग बना देता है। df['price'].str.replace('₹', '').astype(int) उन्हें संख्याओं में बदलता है जिनका औसत निकल सके।",
+     "hinglish": "dtypes check karo: symbol har value ko string bana deta hai. df['price'].str.replace('₹', '').astype(int) unhe numbers mein badalta hai jinka average nikal sake."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q6",
+    "type": "short",
+    "prompt": {
+     "en": "df.shape prints (40, 5). How many columns does the DataFrame have?",
+     "hi": "df.shape (40, 5) छापता है। डेटाफ़्रेम में कितने स्तंभ हैं?",
+     "hinglish": "df.shape (40, 5) print karta hai. DataFrame mein kitne columns hain?"
+    },
+    "answer": {
+     "accept": [
+      "5",
+      "five",
+      "paanch",
+      "पाँच"
+     ]
+    },
+    "explain": {
+     "en": "shape is (rows, columns): 40 rows and 5 columns.",
+     "hi": "shape (पंक्तियाँ, स्तंभ) है: 40 पंक्तियाँ और 5 स्तंभ।",
+     "hinglish": "shape (rows, columns) hai: 40 rows aur 5 columns."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "topics": [
+  "ds.analysis-python",
+  "ds.collect",
+  "ds.averages"
+ ],
+ "sources": [
+  {
+   "title": "pandas documentation — Working with missing data",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "CBSE Academic — Senior Secondary curriculum (Informatics Practices)",
+   "url": "https://cbseacademic.nic.in/curriculum_2025.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "Open Government Data Platform India",
+   "url": "https://data.gov.in/",
+   "licence": "fact reference"
+  }
+ ]
+}

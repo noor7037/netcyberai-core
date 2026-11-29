@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { StrandInfo, TechDiagram } from '@/lib/family/tech/types';
 import { pick, type TechLang } from '@/lib/family/tech/text';
+import { TECH_OBJECTS } from '@/lib/family/tech/objects';
+import { TECH_PHOTOS } from '@/lib/family/tech/photos';
 import { tw } from '@/lib/family/tech/words';
+import { Object3D, type Object3DMode } from './Object3D';
 
 // The See-step pictures from the prototype (tl.js visual): flow, cycle, stack, tokens, compare, bits, a Level 1 scene,
 // and (C557) an emoji, a parts diagram that lights the part being explained, and honest stand-ins: a lab step shows a
@@ -127,6 +130,16 @@ export function SeeVisual({ spec, level, strand, lang, extras = {} }: { spec: st
         <Diagram diagram={extras.diagram} lang={lang} focus={extras.focus} values={extras.values} motion={motion} />
       </div>
     );
+  }
+  if (kind === 'object') {
+    const object = TECH_OBJECTS[body.trim()];
+    if (object) {
+      return (
+        <div ref={stage.ref} className={`tl-stage tl-stage-object${dark ? ' dark' : ''}`} data-visual="object">
+          <ObjectPic id={object.id} lang={lang} focus={extras.focus} motion={motion} />
+        </div>
+      );
+    }
   }
   if (kind === 'icon') {
     return (
@@ -298,6 +311,63 @@ function Diagram({ diagram, lang, focus, values = {}, motion }: { diagram: TechD
         </ul>
       )}
       {lit?.note && <figcaption className="tl-dnote" aria-live="polite">{`${pick(lang, lit.label)}: ${pick(lang, lit.note)}`}</figcaption>}
+    </figure>
+  );
+}
+
+// A real object (C558, C559): the 3D model the child can turn is the main picture, with the part being explained glowing
+// on it; beside it (below on a phone) the labelled drawing with that part outlined, and a real photo with its credit when
+// there is one. Without 3D (no WebGL, no model, a failure) the drawing is the main picture again; with the data-saver on,
+// a button starts the 3D view. Its name and the part sit under the pictures, and the parts are listed so they can be read
+// without any picture. A part the child taps on the model is lit until the voice moves to the next part.
+function ObjectPic({ id, lang, focus, motion }: { id: string; lang: TechLang; focus?: string; motion: boolean }) {
+  const object = TECH_OBJECTS[id];
+  const photo = TECH_PHOTOS[id];
+  const [mode, setMode] = useState<Object3DMode>('3d');
+  const [tapped, setTapped] = useState<string | null>(null);
+  useEffect(() => setTapped(null), [focus, id]);
+  const onPick = useCallback((part: string | null) => setTapped(part), []);
+  const litId = tapped ?? focus ?? null;
+  const lit = object.parts.find((part) => part.id === litId);
+  const [w, h] = object.viewBox;
+  const three = mode === '3d';
+  return (
+    <figure className={`tl-object${three ? ' has3d' : ''}${photo ? ' hasphoto' : ''}`}>
+      <div className="tl-object-stage">
+        <Object3D object={object} lang={lang} lit={lit?.id ?? null} motion={motion} onPick={onPick} onMode={setMode} />
+        <div className="tl-object-figs">
+          <div className="tl-object-fig">
+            <div className="tl-object-pic" style={{ aspectRatio: `${w} / ${h}` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/family/tech/objects/${id}.svg`} alt={pick(lang, object.name)} width={w} height={h} loading="lazy" decoding="async" />
+              {lit && <span className="tl-object-hit" style={{ left: `${lit.box[0]}%`, top: `${lit.box[1]}%`, width: `${lit.box[2]}%`, height: `${lit.box[3]}%` }} aria-hidden="true" />}
+            </div>
+            {(three || photo) && <span className="tl-object-tag">{tw(lang, 'drawing')}</span>}
+          </div>
+          {photo && (
+            <div className="tl-object-fig tl-object-photo">
+              <div className="tl-object-pic" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/family/tech/photos/${photo.file}`} alt={[tw(lang, 'realPhoto'), pick(lang, object.name)].join(': ')} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+              </div>
+              <span className="tl-object-tag">{tw(lang, 'realPhoto')}</span>
+              <small className="tl-object-credit">
+                {`${tw(lang, 'photoBy')} ${photo.author} · `}
+                <a href={photo.licenceUrl} target="_blank" rel="noopener noreferrer">{photo.licence}</a>
+                {' · '}
+                <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">{tw(lang, 'photoSource')}</a>
+              </small>
+            </div>
+          )}
+        </div>
+      </div>
+      <figcaption>
+        <b>{pick(lang, object.name)}</b>
+        {lit && <span className="tl-object-part" aria-live="polite">{` · ${pick(lang, lit.label)}`}</span>}
+      </figcaption>
+      <ul className="tl-object-parts">
+        {object.parts.map((part) => <li key={part.id} className={part.id === litId ? 'on' : undefined}>{pick(lang, part.label)}</li>)}
+      </ul>
     </figure>
   );
 }

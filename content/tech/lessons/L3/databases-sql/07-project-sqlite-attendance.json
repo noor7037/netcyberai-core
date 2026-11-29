@@ -1,0 +1,1062 @@
+{
+ "schema": "nca-techlab/1",
+ "id": "L3.databases-sql.07",
+ "level": 3,
+ "classes": [
+  9,
+  10
+ ],
+ "unit": "databases-sql",
+ "title": {
+  "en": "Project: a Python + SQLite attendance manager",
+  "hi": "प्रोजेक्ट: Python + SQLite हाज़िरी प्रबंधक",
+  "hinglish": "Project: Python + SQLite attendance manager"
+ },
+ "minutes": 12,
+ "xp": 50,
+ "prereq": [
+  "L3.databases-sql.02"
+ ],
+ "outcomes": [
+  {
+   "en": "Create an attendance table, insert records and query a class average with SQL",
+   "hi": "हाज़िरी तालिका बनाओ, रिकॉर्ड डालो और SQL से कक्षा का औसत निकालो",
+   "hinglish": "Attendance table banao, records insert karo aur SQL se class average nikalo"
+  },
+  {
+   "en": "Use Python's sqlite3: connect, execute, commit and close",
+   "hi": "Python का sqlite3 इस्तेमाल करो: connect, execute, commit और close",
+   "hinglish": "Python ka sqlite3 use karo: connect, execute, commit aur close"
+  },
+  {
+   "en": "Explain why parameterised queries (?) protect against SQL injection",
+   "hi": "समझाओ कि पैरामीटर वाली क्वेरी (?) SQL इंजेक्शन से कैसे बचाती हैं",
+   "hinglish": "Samjhao ki parameterised queries (?) SQL injection se kaise bachati hain"
+  }
+ ],
+ "hook": {
+  "text": {
+   "en": "{{name}}, every morning the class monitor ticks the attendance register. At the end of the month the teacher sits with a calculator to work out each student's percentage, one page at a time.",
+   "hi": "{{name}}, हर सुबह कक्षा मॉनिटर हाज़िरी रजिस्टर में निशान लगाता है। महीने के अंत में अध्यापक कैलकुलेटर लेकर एक-एक पन्ना पलटते हुए हर छात्र का प्रतिशत निकालते हैं।",
+   "hinglish": "{{name}}, har subah class monitor attendance register mein tick lagata hai. Mahine ke end mein teacher calculator lekar ek-ek page palatte hue har student ka percentage nikaalte hain."
+  },
+  "question": {
+   "en": "Could a short Python program store every tick safely in a file and answer 'what is each student's attendance this month?' in one query?",
+   "hi": "क्या एक छोटा Python प्रोग्राम हर निशान को सुरक्षित रूप से एक फ़ाइल में रख सकता है और 'इस महीने हर छात्र की हाज़िरी कितनी है?' का जवाब एक क्वेरी में दे सकता है?",
+   "hinglish": "Kya ek chhota Python program har tick ko safely ek file mein rakh sakta hai aur 'is mahine har student ki attendance kitni hai?' ka jawab ek query mein de sakta hai?"
+  }
+ },
+ "predict": {
+  "prompt": {
+   "en": "A search box builds SQL by gluing text: \"SELECT * FROM students WHERE name = '\" + typed + \"'\". Someone types  x' OR '1'='1  . What happens?",
+   "hi": "एक खोज-बॉक्स टेक्स्ट जोड़कर SQL बनाता है: \"SELECT * FROM students WHERE name = '\" + typed + \"'\"। कोई  x' OR '1'='1  लिख देता है। क्या होगा?",
+   "hinglish": "Ek search box text jodkar SQL banata hai: \"SELECT * FROM students WHERE name = '\" + typed + \"'\". Koi  x' OR '1'='1  likh deta hai. Kya hoga?"
+  },
+  "options": [
+   {
+    "en": "No student is found",
+    "hi": "कोई छात्र नहीं मिलता",
+    "hinglish": "Koi student nahi milta"
+   },
+   {
+    "en": "Every student's record is returned",
+    "hi": "हर छात्र का रिकॉर्ड लौट आता है",
+    "hinglish": "Har student ka record wapas aa jaata hai"
+   },
+   {
+    "en": "Python refuses to run the line",
+    "hi": "Python वह पंक्ति चलाने से मना कर देता है",
+    "hinglish": "Python woh line chalane se mana kar deta hai"
+   }
+  ],
+  "answer": 1,
+  "explain": {
+   "en": "The typed quote closes the text early, so the database reads OR '1'='1' as part of the command, and that is true for every row. This is SQL injection. The fix is a placeholder: execute(\"... WHERE name = ?\", (typed,)) keeps the typed text as data only.",
+   "hi": "लिखा गया उद्धरण-चिह्न टेक्स्ट को जल्दी बंद कर देता है, इसलिए डेटाबेस OR '1'='1' को आदेश का हिस्सा पढ़ता है, जो हर पंक्ति के लिए सच है। यही SQL इंजेक्शन है। सुधार प्लेसहोल्डर है: execute(\"... WHERE name = ?\", (typed,)) लिखे टेक्स्ट को सिर्फ़ डेटा रखता है।",
+   "hinglish": "Likha gaya quote text ko jaldi band kar deta hai, isliye database OR '1'='1' ko command ka hissa padhta hai, jo har row ke liye true hai. Yahi SQL injection hai. Fix placeholder hai: execute(\"... WHERE name = ?\", (typed,)) likhe text ko sirf data rakhta hai."
+  }
+ },
+ "see": [
+  {
+   "step": 1,
+   "caption": {
+    "en": "SQLite is a whole database in one file. Python already includes it: import sqlite3, then conn = sqlite3.connect('attendance.db') opens the file (or creates it) and cur = conn.cursor() gives you a way to send SQL.",
+    "hi": "SQLite एक फ़ाइल में पूरा डेटाबेस है। Python में यह पहले से शामिल है: import sqlite3, फिर conn = sqlite3.connect('attendance.db') फ़ाइल खोलता है (या बनाता है) और cur = conn.cursor() SQL भेजने का रास्ता देता है।",
+    "hinglish": "SQLite ek file mein poora database hai. Python mein yeh pehle se included hai: import sqlite3, phir conn = sqlite3.connect('attendance.db') file kholta hai (ya banata hai) aur cur = conn.cursor() SQL bhejne ka raasta deta hai."
+   },
+   "narration": {
+    "en": "No server to install: the program talks to a file on the same computer. That makes SQLite ideal for a class project, and it is also used inside many phone apps.",
+    "hi": "कोई सर्वर इंस्टॉल नहीं करना: प्रोग्राम उसी कंप्यूटर की एक फ़ाइल से बात करता है। इसलिए SQLite कक्षा प्रोजेक्ट के लिए एकदम सही है, और कई फ़ोन ऐप के अंदर भी इस्तेमाल होता है।",
+    "hinglish": "Koi server install nahi karna: program usi computer ki ek file se baat karta hai. Isliye SQLite class project ke liye perfect hai, aur kai phone apps ke andar bhi use hota hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "py",
+      "label": {
+       "en": "Your Python program",
+       "hi": "तुम्हारा Python प्रोग्राम",
+       "hinglish": "Tumhara Python program"
+      },
+      "icon": "🐍",
+      "note": {
+       "en": "asks questions, adds records",
+       "hi": "सवाल पूछता है, रिकॉर्ड जोड़ता है",
+       "hinglish": "sawaal poochta hai, records jodta hai"
+      }
+     },
+     {
+      "id": "lib",
+      "label": {
+       "en": "sqlite3 module",
+       "hi": "sqlite3 मॉड्यूल",
+       "hinglish": "sqlite3 module"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "part of Python's standard library",
+       "hi": "Python की मानक लाइब्रेरी का हिस्सा",
+       "hinglish": "Python ki standard library ka hissa"
+      }
+     },
+     {
+      "id": "cursor",
+      "label": {
+       "en": "Cursor",
+       "hi": "कर्सर",
+       "hinglish": "Cursor"
+      },
+      "icon": "✒️",
+      "note": {
+       "en": "sends SQL and fetches rows",
+       "hi": "SQL भेजता है और पंक्तियाँ लाता है",
+       "hinglish": "SQL bhejta hai aur rows laata hai"
+      }
+     },
+     {
+      "id": "file",
+      "label": {
+       "en": "attendance.db",
+       "hi": "attendance.db",
+       "hinglish": "attendance.db"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "one file on disk holds all tables",
+       "hi": "डिस्क की एक फ़ाइल में सारी तालिकाएँ",
+       "hinglish": "disk ki ek file mein saari tables"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "py",
+      "lib"
+     ],
+     [
+      "cursor",
+      "file"
+     ]
+    ],
+    "links": [
+     {
+      "from": "py",
+      "to": "lib"
+     },
+     {
+      "from": "lib",
+      "to": "cursor"
+     },
+     {
+      "from": "cursor",
+      "to": "file",
+      "label": {
+       "en": "SQL",
+       "hi": "SQL",
+       "hinglish": "SQL"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Your program decides what to store and what to ask.",
+      "hi": "तुम्हारा प्रोग्राम तय करता है कि क्या रखना है और क्या पूछना है।",
+      "hinglish": "Tumhara program decide karta hai ki kya rakhna hai aur kya poochna hai."
+     },
+     "focus": "py"
+    },
+    {
+     "narration": {
+      "en": "import sqlite3 — nothing extra to download.",
+      "hi": "import sqlite3 — कुछ अलग से डाउनलोड नहीं।",
+      "hinglish": "import sqlite3 — kuch alag se download nahi."
+     },
+     "focus": "lib"
+    },
+    {
+     "narration": {
+      "en": "connect() opens attendance.db; if it does not exist, an empty one is created.",
+      "hi": "connect() attendance.db खोलता है; अगर नहीं है, तो एक खाली बन जाती है।",
+      "hinglish": "connect() attendance.db kholta hai; agar nahi hai, toh ek khaali ban jaati hai."
+     },
+     "focus": "file",
+     "values": {
+      "file": "0 tables"
+     }
+    },
+    {
+     "narration": {
+      "en": "conn.cursor() gives the cursor that carries each SQL command to the file and brings results back.",
+      "hi": "conn.cursor() कर्सर देता है जो हर SQL आदेश फ़ाइल तक ले जाता है और नतीजे वापस लाता है।",
+      "hinglish": "conn.cursor() cursor deta hai jo har SQL command file tak le jaata hai aur results wapas laata hai."
+     },
+     "focus": "cursor",
+     "values": {
+      "file": "0 tables",
+      "cursor": "ready"
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
+    "en": "Create the table once: CREATE TABLE IF NOT EXISTS attendance (roll_no INTEGER, day TEXT, present INTEGER, PRIMARY KEY (roll_no, day)). present is 1 for present and 0 for absent.",
+    "hi": "तालिका एक बार बनाओ: CREATE TABLE IF NOT EXISTS attendance (roll_no INTEGER, day TEXT, present INTEGER, PRIMARY KEY (roll_no, day))। present उपस्थित के लिए 1 और अनुपस्थित के लिए 0 है।",
+    "hinglish": "Table ek baar banao: CREATE TABLE IF NOT EXISTS attendance (roll_no INTEGER, day TEXT, present INTEGER, PRIMARY KEY (roll_no, day)). present present ke liye 1 aur absent ke liye 0 hai."
+   },
+   "narration": {
+    "en": "Storing 1 and 0 is a deliberate choice: the average of present is then the attendance fraction, so SQL can do the maths for you.",
+    "hi": "1 और 0 रखना सोचा-समझा फ़ैसला है: तब present का औसत ही हाज़िरी का अंश होता है, इसलिए SQL तुम्हारे लिए हिसाब कर सकता है।",
+    "hinglish": "1 aur 0 rakhna socha-samjha decision hai: tab present ka average hi attendance ka fraction hota hai, isliye SQL tumhare liye hisaab kar sakta hai."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "roll",
+      "label": {
+       "en": "roll_no INTEGER",
+       "hi": "roll_no INTEGER",
+       "hinglish": "roll_no INTEGER"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "which student",
+       "hi": "कौन-सा छात्र",
+       "hinglish": "kaunsa student"
+      }
+     },
+     {
+      "id": "day",
+      "label": {
+       "en": "day TEXT",
+       "hi": "day TEXT",
+       "hinglish": "day TEXT"
+      },
+      "icon": "📅",
+      "note": {
+       "en": "date as '2026-11-02'",
+       "hi": "तारीख़ '2026-11-02' के रूप में",
+       "hinglish": "date '2026-11-02' ki tarah"
+      }
+     },
+     {
+      "id": "present",
+      "label": {
+       "en": "present INTEGER",
+       "hi": "present INTEGER",
+       "hinglish": "present INTEGER"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "1 = present, 0 = absent",
+       "hi": "1 = उपस्थित, 0 = अनुपस्थित",
+       "hinglish": "1 = present, 0 = absent"
+      }
+     },
+     {
+      "id": "pk",
+      "label": {
+       "en": "PRIMARY KEY (roll_no, day)",
+       "hi": "PRIMARY KEY (roll_no, day)",
+       "hinglish": "PRIMARY KEY (roll_no, day)"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "one mark per student per day",
+       "hi": "हर छात्र का हर दिन एक निशान",
+       "hinglish": "har student ka har din ek mark"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "roll",
+      "day",
+      "present"
+     ],
+     [
+      "pk"
+     ]
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "roll_no says who the row is about.",
+      "hi": "roll_no बताता है कि पंक्ति किसकी है।",
+      "hinglish": "roll_no batata hai ki row kiski hai."
+     },
+     "focus": "roll"
+    },
+    {
+     "narration": {
+      "en": "day is stored as year-month-day text, so sorting the text also sorts the dates.",
+      "hi": "day साल-महीना-दिन टेक्स्ट के रूप में रखा है, इसलिए टेक्स्ट क्रम से तारीख़ें भी क्रम में आती हैं।",
+      "hinglish": "day saal-mahina-din text ki tarah rakha hai, isliye text sort karne se dates bhi sort hoti hain."
+     },
+     "focus": "day",
+     "values": {
+      "day": "'2026-11-02'"
+     }
+    },
+    {
+     "narration": {
+      "en": "present holds 1 or 0.",
+      "hi": "present में 1 या 0 होता है।",
+      "hinglish": "present mein 1 ya 0 hota hai."
+     },
+     "focus": "present",
+     "values": {
+      "day": "'2026-11-02'",
+      "present": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "The composite primary key refuses a second mark for the same student on the same day, so a double tap cannot count twice.",
+      "hi": "संयुक्त प्राइमरी कुंजी एक ही छात्र के एक ही दिन दूसरा निशान मना कर देती है, इसलिए दो बार टैप होने पर भी दो बार नहीं गिना जाता।",
+      "hinglish": "Composite primary key ek hi student ke ek hi din doosra mark mana kar deti hai, isliye double tap bhi do baar nahi gina jaata."
+     },
+     "focus": "pk",
+     "values": {
+      "pk": "duplicate → error"
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
+    "en": "Add records with placeholders, then commit: cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (7, '2026-11-02', 1)), and after the whole class conn.commit().",
+    "hi": "प्लेसहोल्डर से रिकॉर्ड जोड़ो, फिर commit करो: cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (7, '2026-11-02', 1)), और पूरी कक्षा के बाद conn.commit()।",
+    "hinglish": "Placeholders se records jodo, phir commit karo: cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (7, '2026-11-02', 1)), aur poori class ke baad conn.commit()."
+   },
+   "narration": {
+    "en": "Changes wait in a transaction until commit() writes them to the file. If the program crashes before commit, the half-finished day is not saved, which keeps the file consistent.",
+    "hi": "बदलाव एक ट्रांज़ैक्शन में रुके रहते हैं जब तक commit() उन्हें फ़ाइल में नहीं लिखता। अगर प्रोग्राम commit से पहले बंद हो जाए, तो अधूरा दिन सेव नहीं होता, जिससे फ़ाइल सही बनी रहती है।",
+    "hinglish": "Changes ek transaction mein ruke rehte hain jab tak commit() unhe file mein nahi likhta. Agar program commit se pehle crash ho jaaye, toh adhoora din save nahi hota, jisse file consistent rehti hai."
+   },
+   "visual": "flow:✍️ execute(INSERT …, values)|⏳ Rows wait in a transaction|💾 conn.commit() writes them to the file|🔒 conn.close() when done"
+  },
+  {
+   "step": 4,
+   "caption": {
+    "en": "Ask SQL for the answer: SELECT roll_no, ROUND(AVG(present) * 100, 1) AS pct FROM attendance GROUP BY roll_no. Then rows = cur.fetchall() brings the results into Python.",
+    "hi": "जवाब SQL से माँगो: SELECT roll_no, ROUND(AVG(present) * 100, 1) AS pct FROM attendance GROUP BY roll_no। फिर rows = cur.fetchall() नतीजे Python में लाता है।",
+    "hinglish": "Jawab SQL se maango: SELECT roll_no, ROUND(AVG(present) * 100, 1) AS pct FROM attendance GROUP BY roll_no. Phir rows = cur.fetchall() results Python mein laata hai."
+   },
+   "narration": {
+    "en": "Without GROUP BY, SELECT AVG(present) * 100 FROM attendance gives one number: the whole class's average attendance.",
+    "hi": "GROUP BY के बिना, SELECT AVG(present) * 100 FROM attendance एक संख्या देता है: पूरी कक्षा की औसत हाज़िरी।",
+    "hinglish": "GROUP BY ke bina, SELECT AVG(present) * 100 FROM attendance ek number deta hai: poori class ki average attendance."
+   },
+   "visual": "diagram",
+   "diagram": {
+    "parts": [
+     {
+      "id": "rows",
+      "label": {
+       "en": "Roll 7's rows",
+       "hi": "रोल 7 की पंक्तियाँ",
+       "hinglish": "Roll 7 ki rows"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "1, 1, 0, 1, …",
+       "hi": "1, 1, 0, 1, …",
+       "hinglish": "1, 1, 0, 1, …"
+      }
+     },
+     {
+      "id": "sum",
+      "label": {
+       "en": "SUM(present)",
+       "hi": "SUM(present)",
+       "hinglish": "SUM(present)"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "days present",
+       "hi": "उपस्थित दिन",
+       "hinglish": "present days"
+      }
+     },
+     {
+      "id": "count",
+      "label": {
+       "en": "COUNT(*)",
+       "hi": "COUNT(*)",
+       "hinglish": "COUNT(*)"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "school days recorded",
+       "hi": "दर्ज स्कूल दिन",
+       "hinglish": "record kiye school days"
+      }
+     },
+     {
+      "id": "avg",
+      "label": {
+       "en": "AVG(present) × 100",
+       "hi": "AVG(present) × 100",
+       "hinglish": "AVG(present) × 100"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "attendance %",
+       "hi": "हाज़िरी %",
+       "hinglish": "attendance %"
+      }
+     },
+     {
+      "id": "py",
+      "label": {
+       "en": "fetchall()",
+       "hi": "fetchall()",
+       "hinglish": "fetchall()"
+      },
+      "icon": "🐍",
+      "note": {
+       "en": "list of (roll_no, pct)",
+       "hi": "(roll_no, pct) की सूची",
+       "hinglish": "(roll_no, pct) ki list"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "rows"
+     ],
+     [
+      "sum",
+      "count"
+     ],
+     [
+      "avg",
+      "py"
+     ]
+    ],
+    "links": [
+     {
+      "from": "rows",
+      "to": "sum"
+     },
+     {
+      "from": "rows",
+      "to": "count"
+     },
+     {
+      "from": "sum",
+      "to": "avg"
+     },
+     {
+      "from": "count",
+      "to": "avg"
+     },
+     {
+      "from": "avg",
+      "to": "py"
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "GROUP BY roll_no gathers each student's rows together.",
+      "hi": "GROUP BY roll_no हर छात्र की पंक्तियाँ एक साथ इकट्ठा करता है।",
+      "hinglish": "GROUP BY roll_no har student ki rows ek saath ikattha karta hai."
+     },
+     "focus": "rows",
+     "values": {
+      "rows": "20 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "Roll 7 was present on 18 days…",
+      "hi": "रोल 7 18 दिन उपस्थित था…",
+      "hinglish": "Roll 7 18 din present tha…"
+     },
+     "focus": "sum",
+     "values": {
+      "rows": "20 rows",
+      "sum": "18"
+     }
+    },
+    {
+     "narration": {
+      "en": "…out of 20 recorded days.",
+      "hi": "…20 दर्ज दिनों में से।",
+      "hinglish": "…20 record kiye dinon mein se."
+     },
+     "focus": "count",
+     "values": {
+      "sum": "18",
+      "count": "20"
+     }
+    },
+    {
+     "narration": {
+      "en": "The average of the 1s and 0s is 18 ÷ 20 = 0.9, so 90%.",
+      "hi": "1 और 0 का औसत 18 ÷ 20 = 0.9 है, यानी 90%।",
+      "hinglish": "1 aur 0 ka average 18 ÷ 20 = 0.9 hai, yaani 90%."
+     },
+     "focus": "avg",
+     "values": {
+      "sum": "18",
+      "count": "20",
+      "avg": "90.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "fetchall() returns rows like (7, 90.0) that your program can print or check against a 75% rule.",
+      "hi": "fetchall() (7, 90.0) जैसी पंक्तियाँ लौटाता है जिन्हें प्रोग्राम छाप सकता है या 75% नियम से जाँच सकता है।",
+      "hinglish": "fetchall() (7, 90.0) jaisi rows lautata hai jinhe program print kar sakta hai ya 75% rule se check kar sakta hai."
+     },
+     "focus": "py",
+     "values": {
+      "avg": "90.0",
+      "py": "[(7, 90.0), …]"
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "caption": {
+    "en": "Never build SQL by joining strings with user input. Use ? placeholders and pass the values separately, so whatever the user types is treated as data, never as part of the command.",
+    "hi": "उपयोगकर्ता के इनपुट को स्ट्रिंग जोड़कर कभी SQL मत बनाओ। ? प्लेसहोल्डर इस्तेमाल करो और मान अलग से दो, ताकि उपयोगकर्ता जो भी लिखे, वह डेटा माना जाए, आदेश का हिस्सा कभी नहीं।",
+    "hinglish": "User input ko strings jodkar kabhi SQL mat banao. ? placeholders use karo aur values alag se do, taaki user jo bhi likhe, woh data maana jaaye, command ka hissa kabhi nahi."
+   },
+   "narration": {
+    "en": "With a placeholder, the database receives the command and the value separately, so a typed quote mark is just a character in a name.",
+    "hi": "प्लेसहोल्डर के साथ डेटाबेस को आदेश और मान अलग-अलग मिलते हैं, इसलिए लिखा गया उद्धरण-चिह्न नाम का बस एक अक्षर रह जाता है।",
+    "hinglish": "Placeholder ke saath database ko command aur value alag-alag milte hain, isliye likha gaya quote mark naam ka bas ek character reh jaata hai."
+   },
+   "visual": "compare:❌ f\"… WHERE name = '{typed}'\" — typed text becomes part of the SQL command|✅ execute(\"… WHERE name = ?\", (typed,)) — typed text is only ever a value"
+  }
+ ],
+ "understand": [
+  {
+   "heading": {
+    "en": "connect, execute, commit, close",
+    "hi": "connect, execute, commit, close",
+    "hinglish": "connect, execute, commit, close"
+   },
+   "body": {
+    "en": "connect() opens the database file. execute() sends one SQL statement; for a SELECT, fetchone() or fetchall() collects the rows. Statements that change data run inside a transaction: they become permanent only on commit(), and rollback() can undo them. close() releases the file. Writing with sqlite3.connect('attendance.db') as conn: commits automatically if the block succeeds and rolls back if an error happens, but it does not close the connection.",
+    "hi": "connect() डेटाबेस फ़ाइल खोलता है। execute() एक SQL कथन भेजता है; SELECT के लिए fetchone() या fetchall() पंक्तियाँ इकट्ठा करते हैं। डेटा बदलने वाले कथन एक ट्रांज़ैक्शन में चलते हैं: वे सिर्फ़ commit() पर स्थायी होते हैं, और rollback() उन्हें वापस ले सकता है। close() फ़ाइल छोड़ देता है। with sqlite3.connect('attendance.db') as conn: लिखने पर ब्लॉक सफल हो तो अपने-आप commit होता है और त्रुटि हो तो rollback, पर कनेक्शन बंद नहीं होता।",
+    "hinglish": "connect() database file kholta hai. execute() ek SQL statement bhejta hai; SELECT ke liye fetchone() ya fetchall() rows ikattha karte hain. Data badalne wale statements ek transaction mein chalte hain: woh sirf commit() par permanent hote hain, aur rollback() unhe undo kar sakta hai. close() file chhod deta hai. with sqlite3.connect('attendance.db') as conn: likhne par block successful ho toh automatically commit hota hai aur error ho toh rollback, par connection close nahi hota."
+   },
+   "analogy": {
+    "en": "Filling the register in pencil first, then going over it in pen once the whole class has been called. commit() is the pen.",
+    "hi": "पहले रजिस्टर पेंसिल से भरना, फिर पूरी कक्षा का नाम पुकारने के बाद पेन से पक्का करना। commit() पेन है।",
+    "hinglish": "Pehle register pencil se bharna, phir poori class ka naam pukaarne ke baad pen se pakka karna. commit() pen hai."
+   },
+   "limit": {
+    "en": "Pencil marks stay on the page if you get interrupted. Uncommitted changes vanish when the program ends, so commit after each finished task.",
+    "hi": "रुकावट आने पर भी पेंसिल के निशान पन्ने पर रहते हैं। बिना commit के बदलाव प्रोग्राम ख़त्म होते ही मिट जाते हैं, इसलिए हर पूरे काम के बाद commit करो।",
+    "hinglish": "Rukaawat aane par bhi pencil ke nishaan page par rehte hain. Bina commit ke changes program khatam hote hi mit jaate hain, isliye har poore kaam ke baad commit karo."
+   },
+   "realExample": {
+    "en": "Android includes SQLite, and many phone apps keep their local data — saved messages, settings, offline lists — in SQLite files.",
+    "hi": "Android में SQLite शामिल है, और कई फ़ोन ऐप अपना स्थानीय डेटा — सेव संदेश, सेटिंग, ऑफ़लाइन सूचियाँ — SQLite फ़ाइलों में रखते हैं।",
+    "hinglish": "Android mein SQLite included hai, aur kai phone apps apna local data — saved messages, settings, offline lists — SQLite files mein rakhte hain."
+   },
+   "advanced": {
+    "en": "SQLite transactions are ACID: atomic (all or nothing), consistent (constraints like the primary key hold), isolated (other readers never see a half-written day) and durable (committed data survives a power cut).",
+    "hi": "SQLite ट्रांज़ैक्शन ACID हैं: परमाणु (सब या कुछ नहीं), संगत (प्राइमरी कुंजी जैसे नियम बने रहते हैं), पृथक (दूसरे पढ़ने वाले कभी अधूरा लिखा दिन नहीं देखते) और टिकाऊ (commit किया डेटा बिजली जाने पर भी बचा रहता है)।",
+    "hinglish": "SQLite transactions ACID hain: atomic (sab ya kuch nahi), consistent (primary key jaise rules bane rehte hain), isolated (doosre readers kabhi adhoora likha din nahi dekhte) aur durable (commit kiya data power cut mein bhi bacha rehta hai)."
+   }
+  },
+  {
+   "heading": {
+    "en": "Why placeholders stop SQL injection",
+    "hi": "प्लेसहोल्डर SQL इंजेक्शन कैसे रोकते हैं",
+    "hinglish": "Placeholders SQL injection kaise rokte hain"
+   },
+   "body": {
+    "en": "When you glue user text into a SQL string, the database cannot tell which parts you wrote and which parts the user typed, so a typed quote mark can end your text and add new SQL. With execute(sql, values), the SQL is prepared first with ? marks and the values are bound afterwards, so they are never read as SQL. Use placeholders for every value that comes from outside the program: form fields, files, even data from your own database.",
+    "hi": "जब तुम उपयोगकर्ता का टेक्स्ट SQL स्ट्रिंग में जोड़ते हो, तो डेटाबेस नहीं बता सकता कि कौन-सा हिस्सा तुमने लिखा और कौन-सा उपयोगकर्ता ने, इसलिए लिखा गया उद्धरण-चिह्न तुम्हारा टेक्स्ट ख़त्म करके नया SQL जोड़ सकता है। execute(sql, values) में SQL पहले ? निशानों के साथ तैयार होता है और मान बाद में जोड़े जाते हैं, इसलिए वे कभी SQL के रूप में नहीं पढ़े जाते। प्रोग्राम के बाहर से आने वाले हर मान के लिए प्लेसहोल्डर लगाओ: फ़ॉर्म के खाने, फ़ाइलें, यहाँ तक कि अपने डेटाबेस का डेटा भी।",
+    "hinglish": "Jab tum user ka text SQL string mein jodte ho, toh database nahi bata sakta ki kaunsa hissa tumne likha aur kaunsa user ne, isliye likha gaya quote mark tumhara text khatam karke naya SQL jod sakta hai. execute(sql, values) mein SQL pehle ? marks ke saath prepare hota hai aur values baad mein bind hoti hain, isliye woh kabhi SQL ki tarah nahi padhi jaati. Program ke bahar se aane wali har value ke liye placeholder lagao: form fields, files, yahan tak ki apne database ka data bhi."
+   },
+   "analogy": {
+    "en": "An admission form with printed boxes: whatever a parent writes in the Name box stays a name. Nobody can write a new instruction for the office into it.",
+    "hi": "छपे खानों वाला प्रवेश फ़ॉर्म: अभिभावक नाम वाले खाने में जो भी लिखें, वह नाम ही रहता है। कोई उसमें दफ़्तर के लिए नया निर्देश नहीं लिख सकता।",
+    "hinglish": "Printed boxes wala admission form: parent Name box mein jo bhi likhein, woh naam hi rehta hai. Koi usmein office ke liye naya instruction nahi likh sakta."
+   },
+   "limit": {
+    "en": "A person reading the form might still be fooled by a note scribbled in the margin. A placeholder is stricter: the database never interprets the value at all.",
+    "hi": "फ़ॉर्म पढ़ने वाला इंसान हाशिये में लिखे नोट से फिर भी धोखा खा सकता है। प्लेसहोल्डर ज़्यादा सख़्त है: डेटाबेस मान को कभी आदेश की तरह समझता ही नहीं।",
+    "hinglish": "Form padhne wala insaan margin mein likhe note se phir bhi dhokha kha sakta hai. Placeholder zyaada strict hai: database value ko kabhi command ki tarah samajhta hi nahi."
+   },
+   "realExample": {
+    "en": "The OWASP Top 10, a widely used list of web-application security risks, includes injection, and OWASP's guidance names parameterised queries as the main defence.",
+    "hi": "OWASP Top 10, वेब-ऐप सुरक्षा जोखिमों की व्यापक रूप से इस्तेमाल सूची, में इंजेक्शन शामिल है, और OWASP का मार्गदर्शन पैरामीटर वाली क्वेरी को मुख्य बचाव बताता है।",
+    "hinglish": "OWASP Top 10, web-app security risks ki widely used list, mein injection shamil hai, aur OWASP ki guidance parameterised queries ko main defence batati hai."
+   },
+   "advanced": {
+    "en": "Placeholders work only for values, not for table or column names. If a user may choose a column to sort by, check it against a fixed list of allowed names in Python before building the SQL.",
+    "hi": "प्लेसहोल्डर सिर्फ़ मानों के लिए काम करते हैं, तालिका या स्तंभ के नामों के लिए नहीं। अगर उपयोगकर्ता क्रम के लिए स्तंभ चुन सकता है, तो SQL बनाने से पहले Python में उसे अनुमत नामों की तय सूची से जाँचो।",
+    "hinglish": "Placeholders sirf values ke liye kaam karte hain, table ya column names ke liye nahi. Agar user sort ke liye column chun sakta hai, toh SQL banane se pehle Python mein use allowed names ki fixed list se check karo."
+   }
+  },
+  {
+   "heading": {
+    "en": "Let the database guard the data",
+    "hi": "डेटा की रखवाली डेटाबेस को करने दो",
+    "hinglish": "Data ki rakhwaali database ko karne do"
+   },
+   "body": {
+    "en": "Rules written into the table are checked on every insert, by every program. PRIMARY KEY (roll_no, day) blocks double marking; CHECK (present IN (0, 1)) blocks a stray 5; NOT NULL blocks a missing day. A rule written only in Python protects only that one program. For corrections, use INSERT ... ON CONFLICT(roll_no, day) DO UPDATE SET present = excluded.present, so a corrected mark replaces the old one instead of failing.",
+    "hi": "तालिका में लिखे नियम हर इंसर्ट पर, हर प्रोग्राम के लिए जाँचे जाते हैं। PRIMARY KEY (roll_no, day) दोहरा निशान रोकता है; CHECK (present IN (0, 1)) भटका 5 रोकता है; NOT NULL छूटा दिन रोकता है। सिर्फ़ Python में लिखा नियम सिर्फ़ उसी एक प्रोग्राम की रक्षा करता है। सुधार के लिए INSERT ... ON CONFLICT(roll_no, day) DO UPDATE SET present = excluded.present लिखो, ताकि सुधारा गया निशान विफल होने की जगह पुराने को बदल दे।",
+    "hinglish": "Table mein likhe rules har insert par, har program ke liye check hote hain. PRIMARY KEY (roll_no, day) double marking rokta hai; CHECK (present IN (0, 1)) bhatka 5 rokta hai; NOT NULL missing day rokta hai. Sirf Python mein likha rule sirf usi ek program ki raksha karta hai. Correction ke liye INSERT ... ON CONFLICT(roll_no, day) DO UPDATE SET present = excluded.present likho, taaki corrected mark fail hone ki jagah purane ko replace kare."
+   },
+   "analogy": {
+    "en": "A school gate guard checks every visitor, whichever door of the office they were sent from.",
+    "hi": "स्कूल गेट का गार्ड हर आगंतुक को जाँचता है, चाहे उसे दफ़्तर के किसी भी दरवाज़े से भेजा गया हो।",
+    "hinglish": "School gate ka guard har visitor ko check karta hai, chahe use office ke kisi bhi darwaaze se bheja gaya ho."
+   },
+   "limit": {
+    "en": "A guard can use judgement about a special case. A constraint cannot: it applies the rule exactly as written, so write the rule carefully.",
+    "hi": "गार्ड किसी ख़ास मामले में समझ से काम ले सकता है। नियम ऐसा नहीं कर सकता: वह ठीक लिखे अनुसार लागू होता है, इसलिए नियम सोच-समझकर लिखो।",
+    "hinglish": "Guard kisi khaas case mein samajh se kaam le sakta hai. Constraint aisa nahi kar sakta: woh theek likhe anusaar laagu hota hai, isliye rule soch-samajhkar likho."
+   },
+   "realExample": {
+    "en": "Many schools follow a minimum-attendance rule for exams; a query such as ... HAVING AVG(present) < 0.75 lists the students the class teacher should talk to early.",
+    "hi": "कई स्कूल परीक्षा के लिए न्यूनतम-हाज़िरी नियम मानते हैं; ... HAVING AVG(present) < 0.75 जैसी क्वेरी उन छात्रों की सूची देती है जिनसे कक्षा-अध्यापक को जल्दी बात करनी चाहिए।",
+    "hinglish": "Kai schools exam ke liye minimum-attendance rule follow karte hain; ... HAVING AVG(present) < 0.75 jaisi query un students ki list deti hai jinse class teacher ko jaldi baat karni chahiye."
+   }
+  }
+ ],
+ "play": {
+  "lab": "sql-playground",
+  "config": {
+   "mode": "sqli"
+  },
+  "goal": {
+   "en": "Try the unsafe login and the safe login side by side. See why the same typed text breaks the string-joined query but stays harmless with a placeholder, then explain the difference in one sentence.",
+   "hi": "असुरक्षित और सुरक्षित लॉगिन साथ-साथ आज़माओ। देखो कि वही लिखा टेक्स्ट स्ट्रिंग जोड़ी क्वेरी को क्यों तोड़ता है पर प्लेसहोल्डर के साथ बेअसर रहता है, फिर अंतर एक वाक्य में समझाओ।",
+   "hinglish": "Unsafe aur safe login saath-saath try karo. Dekho ki wahi likha text string-joined query ko kyun todta hai par placeholder ke saath harmless rehta hai, phir difference ek sentence mein samjhao."
+  }
+ },
+ "vocab": [
+  {
+   "term": "SQLite",
+   "en": "A complete SQL database stored in a single file, built into Python",
+   "hi": "एक फ़ाइल में रखा पूरा SQL डेटाबेस, Python में पहले से शामिल",
+   "hinglish": "Ek file mein rakha poora SQL database, Python mein pehle se included",
+   "does": {
+    "en": "stores tables without needing a database server",
+    "hi": "डेटाबेस सर्वर के बिना तालिकाएँ रखता है",
+    "hinglish": "database server ke bina tables rakhta hai"
+   },
+   "where": {
+    "en": "attendance.db opened with sqlite3.connect()",
+    "hi": "sqlite3.connect() से खोली attendance.db",
+    "hinglish": "sqlite3.connect() se kholi attendance.db"
+   }
+  },
+  {
+   "term": "Cursor",
+   "en": "The object that sends SQL to the database and returns the rows",
+   "hi": "वह वस्तु जो डेटाबेस को SQL भेजती है और पंक्तियाँ लौटाती है",
+   "hinglish": "Woh object jo database ko SQL bhejta hai aur rows lautata hai",
+   "does": {
+    "en": "runs execute() and fetchall()",
+    "hi": "execute() और fetchall() चलाता है",
+    "hinglish": "execute() aur fetchall() chalata hai"
+   },
+   "where": {
+    "en": "cur = conn.cursor()",
+    "hi": "cur = conn.cursor()",
+    "hinglish": "cur = conn.cursor()"
+   }
+  },
+  {
+   "term": "Commit",
+   "en": "Make the changes of a transaction permanent in the file",
+   "hi": "ट्रांज़ैक्शन के बदलावों को फ़ाइल में स्थायी करना",
+   "hinglish": "Transaction ke changes ko file mein permanent karna",
+   "does": {
+    "en": "saves inserted attendance so it survives the program ending",
+    "hi": "डाली गई हाज़िरी सेव करता है ताकि प्रोग्राम बंद होने पर भी बची रहे",
+    "hinglish": "daali gayi attendance save karta hai taaki program band hone par bhi bachi rahe"
+   },
+   "where": {
+    "en": "conn.commit() after marking the whole class",
+    "hi": "पूरी कक्षा दर्ज करने के बाद conn.commit()",
+    "hinglish": "poori class mark karne ke baad conn.commit()"
+   }
+  },
+  {
+   "term": "Parameterised query",
+   "en": "SQL with ? placeholders whose values are passed separately",
+   "hi": "? प्लेसहोल्डर वाला SQL जिसके मान अलग से दिए जाते हैं",
+   "hinglish": "? placeholders wala SQL jiski values alag se di jaati hain",
+   "does": {
+    "en": "keeps user input as data, never as SQL",
+    "hi": "उपयोगकर्ता इनपुट को डेटा रखता है, SQL कभी नहीं",
+    "hinglish": "user input ko data rakhta hai, SQL kabhi nahi"
+   },
+   "where": {
+    "en": "cur.execute(\"... WHERE roll_no = ?\", (roll,))",
+    "hi": "cur.execute(\"... WHERE roll_no = ?\", (roll,))",
+    "hinglish": "cur.execute(\"... WHERE roll_no = ?\", (roll,))"
+   }
+  },
+  {
+   "term": "SQL injection",
+   "en": "An attack where typed input changes the meaning of a SQL command",
+   "hi": "एक हमला जिसमें लिखा इनपुट SQL आदेश का अर्थ बदल देता है",
+   "hinglish": "Ek attack jismein likha input SQL command ka matlab badal deta hai",
+   "does": {
+    "en": "is the risk that placeholders defend against",
+    "hi": "वह जोखिम है जिससे प्लेसहोल्डर बचाते हैं",
+    "hinglish": "woh risk hai jisse placeholders bachate hain"
+   },
+   "where": {
+    "en": "login and search boxes built by joining strings",
+    "hi": "स्ट्रिंग जोड़कर बने लॉगिन और खोज-बॉक्स",
+    "hinglish": "strings jodkar bane login aur search boxes"
+   }
+  }
+ ],
+ "teachBack": {
+  "prompt": {
+   "en": "Walk a friend through your attendance manager: how a tick becomes a stored row, how you get a percentage, and why your search box is safe.",
+   "hi": "एक दोस्त को अपना हाज़िरी प्रबंधक समझाओ: एक निशान रखी पंक्ति कैसे बनता है, प्रतिशत कैसे निकलता है, और तुम्हारा खोज-बॉक्स सुरक्षित क्यों है।",
+   "hinglish": "Ek dost ko apna attendance manager samjhao: ek tick stored row kaise banta hai, percentage kaise nikalta hai, aur tumhara search box safe kyun hai."
+  },
+  "checklist": [
+   {
+    "en": "connect() opens attendance.db; CREATE TABLE has PRIMARY KEY (roll_no, day).",
+    "hi": "connect() attendance.db खोलता है; CREATE TABLE में PRIMARY KEY (roll_no, day) है।",
+    "hinglish": "connect() attendance.db kholta hai; CREATE TABLE mein PRIMARY KEY (roll_no, day) hai."
+   },
+   {
+    "en": "INSERT with ? placeholders, then commit() to save.",
+    "hi": "? प्लेसहोल्डर के साथ INSERT, फिर सेव करने के लिए commit()।",
+    "hinglish": "? placeholders ke saath INSERT, phir save karne ke liye commit()."
+   },
+   {
+    "en": "AVG(present) × 100 with GROUP BY roll_no gives each student's percentage.",
+    "hi": "GROUP BY roll_no के साथ AVG(present) × 100 हर छात्र का प्रतिशत देता है।",
+    "hinglish": "GROUP BY roll_no ke saath AVG(present) × 100 har student ka percentage deta hai."
+   },
+   {
+    "en": "Placeholders keep typed text as data, so it cannot change the SQL.",
+    "hi": "प्लेसहोल्डर लिखे टेक्स्ट को डेटा रखते हैं, इसलिए वह SQL नहीं बदल सकता।",
+    "hinglish": "Placeholders likhe text ko data rakhte hain, isliye woh SQL nahi badal sakta."
+   }
+  ]
+ },
+ "try": {
+  "mission": {
+   "en": "Write attendance.py: create the table, mark five students for three days (with one absence), commit, print each student's percentage with one GROUP BY query, and add a search-by-roll-number input that uses a ? placeholder. Test it by typing a quote mark into the search.",
+   "hi": "attendance.py लिखो: तालिका बनाओ, पाँच छात्रों को तीन दिन दर्ज करो (एक अनुपस्थिति के साथ), commit करो, एक GROUP BY क्वेरी से हर छात्र का प्रतिशत छापो, और रोल नंबर से खोज वाला इनपुट जोड़ो जो ? प्लेसहोल्डर इस्तेमाल करे। खोज में उद्धरण-चिह्न लिखकर जाँचो।",
+   "hinglish": "attendance.py likho: table banao, paanch students ko teen din mark karo (ek absence ke saath), commit karo, ek GROUP BY query se har student ka percentage print karo, aur roll number se search wala input jodo jo ? placeholder use kare. Search mein quote mark likhkar test karo."
+  },
+  "questions": [
+   {
+    "id": "q1",
+    "type": "order",
+    "prompt": {
+     "en": "Put the program's steps in order.",
+     "hi": "प्रोग्राम के कदम क्रम में लगाओ।",
+     "hinglish": "Program ke steps order mein lagao."
+    },
+    "options": [
+     {
+      "en": "conn = sqlite3.connect('attendance.db')",
+      "hi": "conn = sqlite3.connect('attendance.db')",
+      "hinglish": "conn = sqlite3.connect('attendance.db')"
+     },
+     {
+      "en": "CREATE TABLE IF NOT EXISTS attendance …",
+      "hi": "CREATE TABLE IF NOT EXISTS attendance …",
+      "hinglish": "CREATE TABLE IF NOT EXISTS attendance …"
+     },
+     {
+      "en": "INSERT the day's marks with ? placeholders",
+      "hi": "? प्लेसहोल्डर से दिन के निशान INSERT करो",
+      "hinglish": "? placeholders se din ke marks INSERT karo"
+     },
+     {
+      "en": "conn.commit()",
+      "hi": "conn.commit()",
+      "hinglish": "conn.commit()"
+     },
+     {
+      "en": "SELECT … GROUP BY roll_no and fetchall()",
+      "hi": "SELECT … GROUP BY roll_no और fetchall()",
+      "hinglish": "SELECT … GROUP BY roll_no aur fetchall()"
+     },
+     {
+      "en": "conn.close()",
+      "hi": "conn.close()",
+      "hinglish": "conn.close()"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "explain": {
+     "en": "Open, make sure the table exists, write, save, read, close.",
+     "hi": "खोलो, तालिका पक्की करो, लिखो, सेव करो, पढ़ो, बंद करो।",
+     "hinglish": "Kholo, table pakki karo, likho, save karo, padho, band karo."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q2",
+    "type": "mcq",
+    "prompt": {
+     "en": "A program inserts a full day's attendance but never calls commit() before it ends. What is in the file next time?",
+     "hi": "एक प्रोग्राम पूरे दिन की हाज़िरी डालता है पर ख़त्म होने से पहले commit() नहीं करता। अगली बार फ़ाइल में क्या होगा?",
+     "hinglish": "Ek program poore din ki attendance daalta hai par khatam hone se pehle commit() nahi karta. Agli baar file mein kya hoga?"
+    },
+    "options": [
+     {
+      "en": "None of that day's rows",
+      "hi": "उस दिन की कोई पंक्ति नहीं",
+      "hinglish": "Us din ki koi row nahi"
+     },
+     {
+      "en": "All of that day's rows",
+      "hi": "उस दिन की सारी पंक्तियाँ",
+      "hinglish": "Us din ki saari rows"
+     },
+     {
+      "en": "Only the first row",
+      "hi": "सिर्फ़ पहली पंक्ति",
+      "hinglish": "Sirf pehli row"
+     },
+     {
+      "en": "An error message stored in the table",
+      "hi": "तालिका में रखा त्रुटि संदेश",
+      "hinglish": "Table mein rakha error message"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Uncommitted changes are rolled back when the connection closes without commit.",
+     "hi": "बिना commit कनेक्शन बंद होने पर बिना commit के बदलाव वापस ले लिए जाते हैं।",
+     "hinglish": "Bina commit connection band hone par uncommitted changes rollback ho jaate hain."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q3",
+    "type": "mcq",
+    "prompt": {
+     "en": "Which line safely saves a mark for a roll number typed by the user?",
+     "hi": "उपयोगकर्ता के लिखे रोल नंबर का निशान कौन-सी पंक्ति सुरक्षित रूप से सेव करती है?",
+     "hinglish": "User ke likhe roll number ka mark kaunsi line safely save karti hai?"
+    },
+    "options": [
+     {
+      "en": "cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (roll, day, 1))",
+      "hi": "cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (roll, day, 1))",
+      "hinglish": "cur.execute(\"INSERT INTO attendance VALUES (?, ?, ?)\", (roll, day, 1))"
+     },
+     {
+      "en": "cur.execute(f\"INSERT INTO attendance VALUES ({roll}, '{day}', 1)\")",
+      "hi": "cur.execute(f\"INSERT INTO attendance VALUES ({roll}, '{day}', 1)\")",
+      "hinglish": "cur.execute(f\"INSERT INTO attendance VALUES ({roll}, '{day}', 1)\")"
+     },
+     {
+      "en": "cur.execute(\"INSERT INTO attendance VALUES (\" + roll + \")\")",
+      "hi": "cur.execute(\"INSERT INTO attendance VALUES (\" + roll + \")\")",
+      "hinglish": "cur.execute(\"INSERT INTO attendance VALUES (\" + roll + \")\")"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Only the first passes the values separately. The f-string and + versions put typed text inside the SQL itself.",
+     "hi": "सिर्फ़ पहली मान अलग से देती है। f-string और + वाले रूप लिखे टेक्स्ट को SQL के अंदर ही रख देते हैं।",
+     "hinglish": "Sirf pehli values alag se deti hai. f-string aur + wale versions likhe text ko SQL ke andar hi rakh dete hain."
+    },
+    "difficulty": 2
+   },
+   {
+    "id": "q4",
+    "type": "match",
+    "prompt": {
+     "en": "Match each sqlite3 call to its job.",
+     "hi": "हर sqlite3 कॉल को उसके काम से मिलाओ।",
+     "hinglish": "Har sqlite3 call ko uske kaam se milao."
+    },
+    "options": {
+     "left": [
+      "connect()",
+      "execute()",
+      "commit()",
+      "fetchall()"
+     ],
+     "right": [
+      {
+       "en": "Return all rows of the last SELECT",
+       "hi": "पिछले SELECT की सारी पंक्तियाँ लौटाना",
+       "hinglish": "Pichhle SELECT ki saari rows lautana"
+      },
+      {
+       "en": "Open or create the database file",
+       "hi": "डेटाबेस फ़ाइल खोलना या बनाना",
+       "hinglish": "Database file kholna ya banana"
+      },
+      {
+       "en": "Make changes permanent",
+       "hi": "बदलाव स्थायी करना",
+       "hinglish": "Changes permanent karna"
+      },
+      {
+       "en": "Run one SQL statement",
+       "hi": "एक SQL कथन चलाना",
+       "hinglish": "Ek SQL statement chalana"
+      }
+     ]
+    },
+    "answer": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "explain": {
+     "en": "Open, run, save, read back.",
+     "hi": "खोलो, चलाओ, सेव करो, वापस पढ़ो।",
+     "hinglish": "Kholo, chalao, save karo, wapas padho."
+    },
+    "difficulty": 1
+   },
+   {
+    "id": "q5",
+    "type": "mcq",
+    "prompt": {
+     "en": "New situation: you build a library app where students type a book title to search. What is the safe way to run the search?",
+     "hi": "नई स्थिति: तुम एक पुस्तकालय ऐप बनाते हो जिसमें छात्र किताब का नाम लिखकर खोजते हैं। खोज चलाने का सुरक्षित तरीक़ा क्या है?",
+     "hinglish": "Nayi situation: tum ek library app banate ho jismein students book ka title likhkar search karte hain. Search chalane ka safe tareeka kya hai?"
+    },
+    "options": [
+     {
+      "en": "execute(\"SELECT * FROM books WHERE title LIKE ?\", ('%' + typed + '%',))",
+      "hi": "execute(\"SELECT * FROM books WHERE title LIKE ?\", ('%' + typed + '%',))",
+      "hinglish": "execute(\"SELECT * FROM books WHERE title LIKE ?\", ('%' + typed + '%',))"
+     },
+     {
+      "en": "Remove every letter 'a' from the input",
+      "hi": "इनपुट से हर 'a' अक्षर हटा दो",
+      "hinglish": "Input se har 'a' letter hata do"
+     },
+     {
+      "en": "Glue the title into the SQL, because book titles are harmless",
+      "hi": "नाम को SQL में जोड़ दो, क्योंकि किताबों के नाम हानिरहित हैं",
+      "hinglish": "Title ko SQL mein jod do, kyunki book titles harmless hain"
+     },
+     {
+      "en": "Ask students to promise not to type quotes",
+      "hi": "छात्रों से वादा लो कि वे उद्धरण-चिह्न नहीं लिखेंगे",
+      "hinglish": "Students se promise lo ki woh quotes nahi likhenge"
+     }
+    ],
+    "answer": 0,
+    "explain": {
+     "en": "Any typed value is untrusted. The % wildcards are added in Python, and the whole pattern still goes in as one value through the placeholder.",
+     "hi": "हर लिखा मान अविश्वसनीय है। % वाइल्डकार्ड Python में जोड़े जाते हैं, और पूरा पैटर्न फिर भी प्लेसहोल्डर से एक मान के रूप में जाता है।",
+     "hinglish": "Har likhi value untrusted hai. % wildcards Python mein jode jaate hain, aur poora pattern phir bhi placeholder se ek value ki tarah jaata hai."
+    },
+    "difficulty": 3
+   },
+   {
+    "id": "q6",
+    "type": "short",
+    "prompt": {
+     "en": "A student was present on 18 of 20 recorded days. What attendance percentage does AVG(present) * 100 give?",
+     "hi": "एक छात्र 20 दर्ज दिनों में से 18 दिन उपस्थित था। AVG(present) * 100 कितना प्रतिशत देगा?",
+     "hinglish": "Ek student 20 record kiye dinon mein se 18 din present tha. AVG(present) * 100 kitna percentage dega?"
+    },
+    "answer": {
+     "accept": [
+      "90",
+      "90%",
+      "90.0",
+      "90 %"
+     ]
+    },
+    "explain": {
+     "en": "The average of eighteen 1s and two 0s is 0.9; × 100 = 90.",
+     "hi": "अठारह 1 और दो 0 का औसत 0.9 है; × 100 = 90।",
+     "hinglish": "Atthaarah 1 aur do 0 ka average 0.9 hai; × 100 = 90."
+    },
+    "difficulty": 1
+   }
+  ]
+ },
+ "topics": [
+  "data.databases",
+  "data.sql-select",
+  "cyber.web-vulns-defence"
+ ],
+ "sources": [
+  {
+   "title": "Python documentation — sqlite3: DB-API 2.0 interface for SQLite databases",
+   "url": "https://docs.python.org/3/library/sqlite3.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "OWASP Cheat Sheet Series — SQL Injection Prevention",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+   "licence": "fact reference"
+  },
+  {
+   "title": "SQLite — About SQLite",
+   "url": "https://www.sqlite.org/about.html",
+   "licence": "fact reference"
+  }
+ ]
+}

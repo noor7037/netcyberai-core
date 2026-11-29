@@ -155,6 +155,54 @@
   {
    "step": 2,
    "caption": {
+    "en": "Below the caches sits main memory: DRAM chips on a stick, a few centimetres from the CPU.",
+    "hi": "कैश के नीचे मुख्य मेमोरी है: एक स्टिक पर DRAM चिप, CPU से कुछ सेंटीमीटर दूर।",
+    "hinglish": "Cache ke neeche main memory hai: ek stick par DRAM chips, CPU se kuch centimetre door."
+   },
+   "visual": "object:ram-stick",
+   "narration": {
+    "en": "Registers and caches are inside the CPU; RAM is the first level you can hold in your hand.",
+    "hi": "रजिस्टर और कैश CPU के अंदर हैं; RAM पहला स्तर है जिसे तुम हाथ में पकड़ सकते हो।",
+    "hinglish": "Registers aur cache CPU ke andar hain; RAM pehla level hai jise tum haath mein pakad sakte ho."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each memory chip stores bits as charge in billions of tiny capacitors, which leak and must be refreshed many times a second.",
+      "hi": "हर मेमोरी चिप बिट को अरबों छोटे कैपेसिटर में चार्ज के रूप में रखती है, जो रिसते हैं और हर सेकंड कई बार ताज़ा करने पड़ते हैं।",
+      "hinglish": "Har memory chip bits ko billions chhote capacitors mein charge ke roop mein rakhti hai, jo leak hote hain aur har second kai baar refresh karne padte hain."
+     },
+     "focus": "memory-chips"
+    },
+    {
+     "narration": {
+      "en": "That leaking is why RAM is volatile: cut the power and the charge, and your data, is gone.",
+      "hi": "इसी रिसाव के कारण RAM अस्थायी (volatile) है: बिजली काटो तो चार्ज, और तुम्हारा डेटा, ख़त्म।",
+      "hinglish": "Isi leak ki wajah se RAM volatile hai: power kaato to charge, aur tumhara data, khatam."
+     },
+     "focus": "memory-chips"
+    },
+    {
+     "narration": {
+      "en": "The gold contacts form a wide bus to the memory controller in the CPU, moving 64 bits at a time.",
+      "hi": "सुनहरे संपर्क CPU के मेमोरी कंट्रोलर तक चौड़ी बस बनाते हैं, जो एक बार में 64 बिट ले जाती है।",
+      "hinglish": "Gold contacts CPU ke memory controller tak chaudi bus banate hain, jo ek baar mein 64 bits le jaati hai."
+     },
+     "focus": "gold-contacts"
+    },
+    {
+     "narration": {
+      "en": "The notch sits in a different place for each memory generation, so a stick cannot go into the wrong kind of slot.",
+      "hi": "हर मेमोरी पीढ़ी में खाँचा अलग जगह होता है, ताकि स्टिक ग़लत तरह के स्लॉट में न लगे।",
+      "hinglish": "Har memory generation mein notch alag jagah hota hai, taaki stick galat type ke slot mein na lage."
+     },
+     "focus": "notch"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "Scale it to human time: if an L1 hit took 1 second, RAM would take about 2 minutes and an SSD read about 14 hours.",
     "hi": "मानव समय में सोचो: अगर L1 हिट 1 सेकंड ले, तो RAM लगभग 2 मिनट और SSD पढ़ना लगभग 14 घंटे लेगा।",
     "hinglish": "Insaani time mein socho: agar L1 hit 1 second le, to RAM lagbhag 2 minute aur SSD read lagbhag 14 ghante lega."
@@ -167,7 +215,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "RAM and caches are volatile: switch off and they forget. SSDs and disks keep data without power.",
     "hi": "RAM और कैश अस्थिर हैं: बंद करो तो भूल जाते हैं। SSD और डिस्क बिना बिजली डेटा रखते हैं।",
@@ -181,7 +229,47 @@
    }
   },
   {
-   "step": 4,
+   "step": 5,
+   "caption": {
+    "en": "One level down is the SSD: slower than RAM, but it keeps data with the power off.",
+    "hi": "एक स्तर नीचे SSD है: RAM से धीमा, पर बिजली बंद होने पर भी डेटा रखता है।",
+    "hinglish": "Ek level neeche SSD hai: RAM se slow, par power off hone par bhi data rakhta hai."
+   },
+   "visual": "object:ssd",
+   "narration": {
+    "en": "This is an M.2 NVMe SSD, the size of a stick of gum.",
+    "hi": "यह M.2 NVMe SSD है, च्युइंग गम की पट्टी जितना।",
+    "hinglish": "Yeh M.2 NVMe SSD hai, chewing gum ki stick jitna."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The flash chips trap charge in insulated cells, so the bits stay put without power: that is what makes storage non-volatile.",
+      "hi": "फ़्लैश चिप चार्ज को इंसुलेटेड सेल में बंद कर देते हैं, इसलिए बिना बिजली भी बिट बने रहते हैं: यही स्टोरेज को non-volatile बनाता है।",
+      "hinglish": "Flash chips charge ko insulated cells mein band kar dete hain, isliye bina power bhi bits bane rehte hain: yahi storage ko non-volatile banata hai."
+     },
+     "focus": "flash-chips"
+    },
+    {
+     "narration": {
+      "en": "The controller chip is a small processor of its own: it spreads writes across the cells and keeps a map of where each block lives.",
+      "hi": "कंट्रोलर चिप ख़ुद एक छोटा प्रोसेसर है: यह लिखने को सेलों में बाँटता है और नक्शा रखता है कि हर ब्लॉक कहाँ है।",
+      "hinglish": "Controller chip khud ek chhota processor hai: yeh writes ko cells mein baant-ta hai aur map rakhta hai ki har block kahan hai."
+     },
+     "focus": "controller"
+    },
+    {
+     "narration": {
+      "en": "The gold connector plugs into the M.2 slot and talks to the CPU over PCIe lanes, which is why NVMe is much faster than an old SATA drive.",
+      "hi": "सुनहरा कनेक्टर M.2 स्लॉट में लगता है और PCIe लेन से CPU से बात करता है, इसीलिए NVMe पुराने SATA ड्राइव से बहुत तेज़ है।",
+      "hinglish": "Gold connector M.2 slot mein lagta hai aur PCIe lanes se CPU se baat karta hai, isiliye NVMe purane SATA drive se bahut tez hai."
+     },
+     "focus": "connector"
+    }
+   ]
+  },
+  {
+   "step": 6,
    "caption": {
     "en": "That is why unsaved work is lost in a power cut, and why apps load from storage into RAM before they run.",
     "hi": "इसीलिए बिजली जाने पर बिना सहेजा काम खो जाता है, और ऐप चलने से पहले भंडारण से RAM में लोड होते हैं।",

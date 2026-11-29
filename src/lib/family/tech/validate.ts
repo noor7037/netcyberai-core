@@ -4,7 +4,8 @@
 import type { TechLesson } from './types';
 
 // Picture kinds SeeVisual draws as a picture of their own.
-export const DRAWN_KINDS = ['scene', 'flow', 'cycle', 'stack', 'tokens', 'compare', 'bits', 'icon', 'diagram'] as const;
+// `object`: an accurate drawing of a real object with its parts (C558; public/family/tech/objects, objects.ts).
+export const DRAWN_KINDS = ['scene', 'flow', 'cycle', 'stack', 'tokens', 'compare', 'bits', 'icon', 'diagram', 'object'] as const;
 // Kinds with an explicit, honest stand-in: a lab step shows a card that opens that lab; a code step shows the rule or
 // formula in code type; an animation that has not been drawn yet shows the step's own key idea and its terms, marked as
 // such (never an unrelated picture).
@@ -40,8 +41,9 @@ export function lessonProblems(lesson: TechLesson): string[] {
     for (const link of step.diagram?.links ?? []) if (!parts.has(link.from) || !parts.has(link.to)) out.push(`${at}: diagram link names an unknown part`);
     (step.beats ?? []).forEach((beat, b) => {
       if (!filled(beat.narration)) out.push(`${at} beat ${b + 1}: narration missing in a language`);
-      if (beat.focus && !parts.has(beat.focus)) out.push(`${at} beat ${b + 1}: focus "${beat.focus}" is not a part of the diagram`);
-      for (const id of Object.keys(beat.values ?? {})) if (!parts.has(id)) out.push(`${at} beat ${b + 1}: value for unknown part "${id}"`);
+      // A beat on a diagram lights one of its parts; a beat on an object picture is checked against the objects list.
+      if (step.diagram && beat.focus && !parts.has(beat.focus)) out.push(`${at} beat ${b + 1}: focus "${beat.focus}" is not a part of the diagram`);
+      if (step.diagram) for (const id of Object.keys(beat.values ?? {})) if (!parts.has(id)) out.push(`${at} beat ${b + 1}: value for unknown part "${id}"`);
     });
   });
   if (lesson.hook && !(filled(lesson.hook.text) && filled(lesson.hook.question))) out.push(`${lesson.id}: hook incomplete in a language`);
