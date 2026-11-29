@@ -158,6 +158,54 @@
   {
    "step": 2,
    "caption": {
+    "en": "A line follower is a closed loop on wheels. Here are the parts that close the loop.",
+    "hi": "लाइन फ़ॉलोअर पहियों पर चलता बंद लूप है। ये वे हिस्से हैं जो लूप बंद करते हैं।",
+    "hinglish": "Line follower wheels par chalta closed loop hai. Yeh woh parts hain jo loop band karte hain."
+   },
+   "visual": "object:sensor-robot",
+   "narration": {
+    "en": "Sense, decide, act, then sense again, many times a second.",
+    "hi": "महसूस करो, तय करो, करो, फिर महसूस करो, एक सेकंड में कई बार।",
+    "hinglish": "Sense karo, decide karo, act karo, phir sense karo, ek second mein kai baar."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The two line sensors underneath sit either side of the black line and report whether each one sees dark or light floor.",
+      "hi": "नीचे के दो लाइन सेंसर काली लाइन के दोनों ओर रहते हैं और बताते हैं कि हर एक को गहरा फ़र्श दिख रहा है या हल्का।",
+      "hinglish": "Neeche ke do line sensors kaali line ke dono taraf rehte hain aur batate hain ki har ek ko dark floor dikh raha hai ya light."
+     },
+     "focus": "line-sensors"
+    },
+    {
+     "narration": {
+      "en": "The controller board compares the two readings with the goal of keeping the line in the middle.",
+      "hi": "कंट्रोलर बोर्ड दोनों रीडिंग की तुलना इस लक्ष्य से करता है कि लाइन बीच में रहे।",
+      "hinglish": "Controller board dono readings ki tulna is goal se karta hai ki line beech mein rahe."
+     },
+     "focus": "controller-board"
+    },
+    {
+     "narration": {
+      "en": "To correct, it slows the motor on the side the line has drifted to and keeps the other running.",
+      "hi": "सुधारने के लिए यह उस तरफ़ की मोटर धीमी करता है जिधर लाइन खिसकी है, और दूसरी चलती रखता है।",
+      "hinglish": "Correct karne ke liye yeh us side ki motor slow karta hai jidhar line khiski hai, aur doosri chalti rakhta hai."
+     },
+     "focus": "motors"
+    },
+    {
+     "narration": {
+      "en": "The wheels turn the car back over the line, and the sensors check again straight away.",
+      "hi": "पहिए कार को फिर लाइन के ऊपर मोड़ देते हैं, और सेंसर तुरंत फिर जाँचते हैं।",
+      "hinglish": "Wheels car ko phir line ke upar mod dete hain, aur sensors turant phir check karte hain."
+     },
+     "focus": "wheels"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "A line follower has two sensors near the line. If only the left one sees black, the line is on the left — turn left. Program it in the lab.",
     "hi": "लाइन फ़ॉलोअर के दो सेंसर रेखा के पास हैं। अगर केवल बायाँ काला देखे, रेखा बाईं ओर है — बाएँ मुड़ो। लैब में प्रोग्राम करो।",
     "hinglish": "Line follower ke do sensors line ke paas hain. Agar sirf left wala kaala dekhe, line left mein hai — left mudo. Lab mein program karo."
@@ -170,7 +218,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "The same loop runs in an AC, an iron and a car’s cruise control: measure, compare with the set point, correct.",
     "hi": "यही लूप AC, इस्त्री और कार के क्रूज़ कंट्रोल में चलता है: मापो, लक्ष्य से तुलना करो, सुधारो।",

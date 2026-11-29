@@ -176,6 +176,54 @@
   {
    "step": 3,
    "caption": {
+    "en": "On a microcontroller board, the ADC is built into the main chip and wired to the analog input pins.",
+    "hi": "माइक्रोकंट्रोलर बोर्ड पर ADC मुख्य चिप में ही बना है और एनालॉग इनपुट पिनों से जुड़ा है।",
+    "hinglish": "Microcontroller board par ADC main chip mein hi bana hai aur analog input pins se juda hai."
+   },
+   "visual": "object:microcontroller",
+   "narration": {
+    "en": "Follow a sensor's voltage from the pin to a number on your laptop.",
+    "hi": "सेंसर के वोल्टेज को पिन से लेकर लैपटॉप पर एक संख्या तक पहुँचते देखो।",
+    "hinglish": "Sensor ke voltage ko pin se lekar laptop par ek number tak pahunchte dekho."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A sensor such as a thermistor or light sensor connects to an analog input pin, which carries a smoothly changing voltage.",
+      "hi": "थर्मिस्टर या लाइट सेंसर जैसा सेंसर एनालॉग इनपुट पिन से जुड़ता है, जिस पर लगातार बदलता वोल्टेज आता है।",
+      "hinglish": "Thermistor ya light sensor jaisa sensor analog input pin se judta hai, jis par smoothly badalta voltage aata hai."
+     },
+     "focus": "pins"
+    },
+    {
+     "narration": {
+      "en": "Inside the processor, the ADC samples that voltage and rounds it to one of its levels, for example 0 to 1,023 for 10 bits.",
+      "hi": "प्रोसेसर के अंदर ADC उस वोल्टेज का नमूना लेता है और उसे अपने किसी स्तर पर गोल करता है, जैसे 10 बिट के लिए 0 से 1,023।",
+      "hinglish": "Processor ke andar ADC us voltage ka sample leta hai aur use apne kisi level par round karta hai, jaise 10 bits ke liye 0 se 1,023."
+     },
+     "focus": "processor"
+    },
+    {
+     "narration": {
+      "en": "The supply voltage usually sets the reference: a 5 V reference makes each of the 1,024 steps about 4.9 mV, so a noisy supply gives noisy readings.",
+      "hi": "सप्लाई वोल्टेज आमतौर पर संदर्भ तय करता है: 5 V संदर्भ से 1,024 में से हर कदम लगभग 4.9 mV होता है, इसलिए शोर वाली सप्लाई से रीडिंग भी हिलती है।",
+      "hinglish": "Supply voltage aam taur par reference set karta hai: 5 V reference se 1,024 mein se har step lagbhag 4.9 mV hota hai, isliye noisy supply se readings bhi hilti hain."
+     },
+     "focus": "power-jack"
+    },
+    {
+     "narration": {
+      "en": "The program sends each digital reading over the USB port, so you can watch the numbers or plot them on a laptop.",
+      "hi": "प्रोग्राम हर डिजिटल रीडिंग USB पोर्ट से भेजता है, ताकि तुम लैपटॉप पर संख्याएँ देख या ग्राफ़ बना सको।",
+      "hinglish": "Program har digital reading USB port se bhejta hai, taaki tum laptop par numbers dekh ya graph bana sako."
+     },
+     "focus": "usb-port"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "caption": {
     "en": "10 bits = 1,024 levels. With 5 V reference, each step is 5 ÷ 1,024 ≈ 4.9 mV.",
     "hi": "10 बिट = 1,024 स्तर। 5 V संदर्भ पर हर चरण 5 ÷ 1,024 ≈ 4.9 mV।",
     "hinglish": "10 bits = 1,024 levels. 5 V reference par har step 5 ÷ 1,024 ≈ 4.9 mV."
@@ -188,7 +236,7 @@
    }
   },
   {
-   "step": 4,
+   "step": 5,
    "caption": {
     "en": "Sample more than twice as fast as the fastest wiggle, or you see a fake wave.",
     "hi": "सबसे तेज़ हिलाव से दोगुने से ज़्यादा तेज़ नमूना लो, वरना नकली तरंग दिखेगी।",

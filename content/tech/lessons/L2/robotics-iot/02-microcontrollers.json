@@ -158,6 +158,70 @@
   {
    "step": 2,
    "caption": {
+    "en": "This is a microcontroller board, the kind makers use to build their own smart gadgets.",
+    "hi": "यह माइक्रोकंट्रोलर बोर्ड है, जैसा मेकर अपने स्मार्ट गैजेट बनाने में इस्तेमाल करते हैं।",
+    "hinglish": "Yeh microcontroller board hai, jaisa makers apne smart gadgets banane mein use karte hain."
+   },
+   "visual": "object:microcontroller",
+   "narration": {
+    "en": "The whole tiny computer is one chip; the board around it makes it easy to connect.",
+    "hi": "पूरा छोटा कंप्यूटर एक चिप है; उसके आसपास का बोर्ड उसे जोड़ना आसान बनाता है।",
+    "hinglish": "Poora chhota computer ek chip hai; uske aas-paas ka board use connect karna aasaan banata hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The processor chip is the brain: its CPU, memory and storage for your program are all inside this one chip.",
+      "hi": "प्रोसेसर चिप दिमाग है: इसका CPU, मेमोरी और तुम्हारे प्रोग्राम का स्टोरेज सब इसी एक चिप में है।",
+      "hinglish": "Processor chip dimaag hai: iska CPU, memory aur tumhare program ka storage sab isi ek chip mein hai."
+     },
+     "focus": "processor"
+    },
+    {
+     "narration": {
+      "en": "The USB port lets a laptop send your program into the chip, and it can power the board too.",
+      "hi": "USB पोर्ट से लैपटॉप तुम्हारा प्रोग्राम चिप में भेजता है, और इससे बोर्ड को बिजली भी मिल सकती है।",
+      "hinglish": "USB port se laptop tumhara program chip mein bhejta hai, aur isse board ko power bhi mil sakti hai."
+     },
+     "focus": "usb-port"
+    },
+    {
+     "narration": {
+      "en": "The power jack lets the board run from a battery or adapter, with no laptop attached.",
+      "hi": "पावर जैक से बोर्ड बैटरी या एडैप्टर पर चल सकता है, बिना लैपटॉप के।",
+      "hinglish": "Power jack se board battery ya adapter par chal sakta hai, bina laptop ke."
+     },
+     "focus": "power-jack"
+    },
+    {
+     "narration": {
+      "en": "The rows of pins are the inputs and outputs: sensors connect here to be read, and LEDs or motors connect here to be switched.",
+      "hi": "पिनों की पंक्तियाँ इनपुट और आउटपुट हैं: सेंसर यहाँ पढ़े जाने के लिए जुड़ते हैं, और LED या मोटर चालू-बंद होने के लिए।",
+      "hinglish": "Pins ki rows inputs aur outputs hain: sensors yahan padhe jaane ke liye judte hain, aur LEDs ya motors switch hone ke liye."
+     },
+     "focus": "pins"
+    },
+    {
+     "narration": {
+      "en": "The on-board LED is joined to one pin, so your first program can blink it with nothing else attached.",
+      "hi": "बोर्ड पर लगा LED एक पिन से जुड़ा है, ताकि तुम्हारा पहला प्रोग्राम बिना कुछ और जोड़े उसे टिमटिमा सके।",
+      "hinglish": "Board par laga LED ek pin se juda hai, taaki tumhara pehla program bina kuch aur jode use blink kara sake."
+     },
+     "focus": "onboard-led"
+    },
+    {
+     "narration": {
+      "en": "The reset button restarts your program from the beginning of its loop.",
+      "hi": "रीसेट बटन तुम्हारे प्रोग्राम को उसके लूप की शुरुआत से फिर चलाता है।",
+      "hinglish": "Reset button tumhare program ko uske loop ki shuruaat se phir chalata hai."
+     },
+     "focus": "reset-button"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "It runs one loop forever: read the input pins, decide, set the output pins.",
     "hi": "यह हमेशा एक लूप चलाता है: इनपुट पिन पढ़ो, निर्णय लो, आउटपुट पिन सेट करो।",
     "hinglish": "Yeh hamesha ek loop chalata hai: input pins padho, decide karo, output pins set karo."
@@ -171,7 +235,7 @@
    "code": "# micro:bit-style Python\nwhile True:\n    d = sonar.distance_cm()      # input pin\n    if d < 15:\n        servo.angle(90)          # output: open gate\n        display.show(\"✔\")\n    else:\n        servo.angle(0)\n        display.show(\"✖\")"
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "Build a smart gate on the virtual micro:bit: a car comes close → the servo opens the gate.",
     "hi": "आभासी micro:bit पर स्मार्ट गेट बनाओ: कार पास आए → सर्वो गेट खोले।",

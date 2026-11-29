@@ -161,6 +161,54 @@
   },
   {
    "step": 3,
+   "visual": "object:server-rack",
+   "caption": {
+    "en": "Where power goes in and heat comes out.",
+    "hi": "बिजली कहाँ जाती है और गर्मी कहाँ से निकलती है।",
+    "hinglish": "Bijli kahan jaati hai aur garmi kahan se nikalti hai."
+   },
+   "narration": {
+    "en": "Look at one rack to see how a data centre keeps its servers powered and cool.",
+    "hi": "एक रैक देखो कि डेटा सेंटर अपने सर्वरों को बिजली और ठंडक कैसे देता है।",
+    "hinglish": "Ek rack dekho ki data centre apne servers ko bijli aur thandak kaise deta hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Every server uses electricity all the time, and almost all of it turns into heat.",
+      "hi": "हर सर्वर हर समय बिजली इस्तेमाल करता है, और उसका लगभग सारा हिस्सा गर्मी बन जाता है।",
+      "hinglish": "Har server har samay bijli use karta hai, aur uska lagbhag saara hissa garmi ban jaata hai."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "Fans pull cool air in through the vents and push the hot air out the back.",
+      "hi": "पंखे जालियों से ठंडी हवा अंदर खींचते हैं और गरम हवा पीछे से बाहर धकेलते हैं।",
+      "hinglish": "Fans vents se thandi hawa andar kheenchte hain aur garam hawa peeche se bahar dhakelte hain."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "If the power cuts, the UPS batteries take over at once, until the big generators start.",
+      "hi": "बिजली कटे तो UPS की बैटरियाँ तुरंत काम सँभाल लेती हैं, जब तक बड़े जनरेटर चालू न हो जाएँ।",
+      "hinglish": "Bijli kate to UPS ki batteries turant kaam sambhaal leti hain, jab tak bade generators chaalu na ho jaayein."
+     },
+     "focus": "ups"
+    },
+    {
+     "narration": {
+      "en": "The network switch needs power too; if it stops, no server can answer.",
+      "hi": "नेटवर्क स्विच को भी बिजली चाहिए; यह रुके तो कोई सर्वर जवाब नहीं दे सकता।",
+      "hinglish": "Network switch ko bhi bijli chahiye; yeh ruke to koi server jawab nahi de sakta."
+     },
+     "focus": "network-switch"
+    }
+   ]
+  },
+  {
+   "step": 4,
    "visual": "scene:L1.servers.05.s3",
    "caption": {
     "en": "Power cut? Batteries, then generators take over.",
@@ -174,7 +222,7 @@
    }
   },
   {
-   "step": 4,
+   "step": 5,
    "visual": "scene:L1.servers.05.s4",
    "caption": {
     "en": "Sun and wind can power data centres.",

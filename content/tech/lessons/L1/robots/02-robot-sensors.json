@@ -168,6 +168,54 @@
   },
   {
    "step": 3,
+   "visual": "object:sensor-robot",
+   "caption": {
+    "en": "Find the sensors on a real robot.",
+    "hi": "एक असली रोबोट पर सेंसर ढूँढो।",
+    "hinglish": "Ek asli robot par sensors dhoondho."
+   },
+   "narration": {
+    "en": "This small robot car has sensors at the front and underneath. Let us find them.",
+    "hi": "इस छोटी रोबोट कार के आगे और नीचे सेंसर हैं। चलो उन्हें ढूँढें।",
+    "hinglish": "Is chhoti robot car ke aage aur neeche sensors hain. Chalo unhe dhoondhein."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The two round eyes at the front are the ultrasonic sensor: one sends a sound ping, the other hears the echo.",
+      "hi": "आगे की दो गोल आँखें अल्ट्रासोनिक सेंसर हैं: एक आवाज़ की पिंग भेजती है, दूसरी गूँज सुनती है।",
+      "hinglish": "Aage ki do gol aankhein ultrasonic sensor hain: ek awaaz ki ping bhejti hai, doosri echo sunti hai."
+     },
+     "focus": "ultrasonic-sensor"
+    },
+    {
+     "narration": {
+      "en": "The line sensors underneath shine light down: white floor bounces it back, a black line soaks it up.",
+      "hi": "नीचे के लाइन सेंसर नीचे रोशनी डालते हैं: सफ़ेद फ़र्श उसे लौटाता है, काली लाइन उसे सोख लेती है।",
+      "hinglish": "Neeche ke line sensors neeche roshni daalte hain: safed floor use lautata hai, kaali line use sokh leti hai."
+     },
+     "focus": "line-sensors"
+    },
+    {
+     "narration": {
+      "en": "The controller board reads every sensor and decides what to do next.",
+      "hi": "कंट्रोलर बोर्ड हर सेंसर को पढ़ता है और तय करता है कि आगे क्या करना है।",
+      "hinglish": "Controller board har sensor ko padhta hai aur decide karta hai ki aage kya karna hai."
+     },
+     "focus": "controller-board"
+    },
+    {
+     "narration": {
+      "en": "Then the motors act on that choice: stop, go or turn.",
+      "hi": "फिर मोटर उस फ़ैसले पर काम करते हैं: रुको, चलो या मुड़ो।",
+      "hinglish": "Phir motors us faisle par kaam karte hain: ruko, chalo ya mudo."
+     },
+     "focus": "motors"
+    }
+   ]
+  },
+  {
+   "step": 4,
    "visual": "scene:L1.robots.02.s3",
    "caption": {
     "en": "Robots have many kinds of sensors.",

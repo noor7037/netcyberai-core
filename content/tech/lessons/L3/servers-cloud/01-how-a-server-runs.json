@@ -155,6 +155,62 @@
   {
    "step": 2,
    "caption": {
+    "en": "Servers are mounted in racks, with the network and backup power built in.",
+    "hi": "सर्वर रैक में लगाए जाते हैं, जिनमें नेटवर्क और बैकअप बिजली पहले से होती है।",
+    "hinglish": "Servers racks mein lagaaye jaate hain, jinmein network aur backup power pehle se hoti hai."
+   },
+   "visual": "object:server-rack",
+   "narration": {
+    "en": "Every part of the rack is there to keep the servers running without a break.",
+    "hi": "रैक का हर हिस्सा सर्वरों को बिना रुके चलाए रखने के लिए है।",
+    "hinglish": "Rack ka har hissa servers ko bina ruke chalaye rakhne ke liye hai."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each 1U or 2U server slides in like a drawer and has two power supplies, so one can fail without the server going down.",
+      "hi": "हर 1U या 2U सर्वर दराज़ की तरह अंदर जाता है और उसमें दो पावर सप्लाई होती हैं, ताकि एक ख़राब हो तो भी सर्वर न रुके।",
+      "hinglish": "Har 1U ya 2U server draawer ki tarah andar jaata hai aur usmein do power supplies hoti hain, taaki ek kharab ho to bhi server na ruke."
+     },
+     "focus": "servers"
+    },
+    {
+     "narration": {
+      "en": "The top-of-rack switch connects every server's network card to the data-centre network, often with two links each for redundancy.",
+      "hi": "टॉप-ऑफ़-रैक स्विच हर सर्वर के नेटवर्क कार्ड को डेटा-सेंटर नेटवर्क से जोड़ता है, अक्सर हर एक के लिए दो लिंक के साथ ताकि एक टूटे तो दूसरा चले।",
+      "hinglish": "Top-of-rack switch har server ke network card ko data-centre network se jodta hai, aksar har ek ke liye do links ke saath taaki ek toote to doosra chale."
+     },
+     "focus": "network-switch"
+    },
+    {
+     "narration": {
+      "en": "The patch panel is the fixed meeting point for cables coming from outside, so changes are made with short patch leads, not by rewiring.",
+      "hi": "पैच पैनल बाहर से आने वाले केबलों का तय मिलन-बिंदु है, ताकि बदलाव छोटे पैच तारों से हों, पूरी वायरिंग बदलकर नहीं।",
+      "hinglish": "Patch panel bahar se aane wale cables ka fixed meeting point hai, taaki changes chhote patch leads se hon, poori wiring badal kar nahi."
+     },
+     "focus": "patch-panel"
+    },
+    {
+     "narration": {
+      "en": "Air flows front to back through the vents; hot servers slow themselves down, so cooling is part of keeping them available.",
+      "hi": "हवा छेदों से आगे से पीछे बहती है; गर्म सर्वर ख़ुद धीमे हो जाते हैं, इसलिए ठंडा रखना उन्हें उपलब्ध रखने का हिस्सा है।",
+      "hinglish": "Hawa vents se aage se peeche behti hai; garam servers khud slow ho jaate hain, isliye cooling unhe available rakhne ka hissa hai."
+     },
+     "focus": "cooling-vents"
+    },
+    {
+     "narration": {
+      "en": "The UPS bridges a power cut until generators start, and can signal servers to shut down cleanly if the power stays off.",
+      "hi": "UPS बिजली जाने पर जनरेटर चालू होने तक काम चलाता है, और बिजली न लौटे तो सर्वरों को ठीक से बंद होने का संकेत दे सकता है।",
+      "hinglish": "UPS power cut mein generators start hone tak kaam chalata hai, aur power na laute to servers ko theek se shut down hone ka signal de sakta hai."
+     },
+     "focus": "ups"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "caption": {
     "en": "Most internet servers run Linux. A program like nginx starts at boot as a service and listens on ports 80 and 443, waiting for connections.",
     "hi": "ज़्यादातर इंटरनेट सर्वर लिनक्स चलाते हैं। nginx जैसा प्रोग्राम बूट पर सेवा के रूप में शुरू होता है और पोर्ट 80 और 443 पर कनेक्शन का इंतज़ार करता है।",
     "hinglish": "Zyaadatar internet servers Linux chalate hain. nginx jaisa program boot par service ke roop mein shuru hota hai aur ports 80 aur 443 par connections ka intezaar karta hai."
@@ -167,7 +223,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "One physical machine can host many virtual machines, each with its own OS. Containers are lighter: they share the kernel and start in about a second.",
     "hi": "एक भौतिक मशीन कई वर्चुअल मशीनें चला सकती है, हर एक का अपना ओएस। कंटेनर हल्के हैं: कर्नेल साझा करते हैं और लगभग एक सेकंड में शुरू होते हैं।",
@@ -181,7 +237,7 @@
    }
   },
   {
-   "step": 4,
+   "step": 5,
    "caption": {
     "en": "Admins log in with SSH keys, not passwords, read logs to spot problems, and an orchestrator like Kubernetes restarts crashed containers automatically.",
     "hi": "एडमिन पासवर्ड नहीं, SSH कुंजी से लॉगिन करते हैं, समस्या पकड़ने के लिए लॉग पढ़ते हैं, और Kubernetes जैसा ऑर्केस्ट्रेटर गिरे कंटेनर अपने-आप फिर शुरू करता है।",

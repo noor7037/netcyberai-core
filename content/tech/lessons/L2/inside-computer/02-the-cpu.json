@@ -145,6 +145,54 @@
   {
    "step": 1,
    "caption": {
+    "en": "This is a real CPU: a square chip about the size of a postage stamp that sits in the CPU socket on the motherboard.",
+    "hi": "यह असली CPU है: डाक टिकट जितनी चौकोर चिप, जो मदरबोर्ड के CPU सॉकेट में बैठती है।",
+    "hinglish": "Yeh asli CPU hai: postage stamp jitni square chip, jo motherboard ke CPU socket mein baithti hai."
+   },
+   "visual": "object:cpu-chip",
+   "narration": {
+    "en": "Let us look at the chip itself before we see what it does.",
+    "hi": "यह क्या करती है, यह देखने से पहले चिप को ही देखते हैं।",
+    "hinglish": "Yeh kya karti hai, dekhne se pehle chip ko hi dekhte hain."
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The metal lid on top is the heat spreader: it protects the tiny silicon die underneath and carries its heat to the cooler.",
+      "hi": "ऊपर का धातु का ढक्कन हीट स्प्रेडर है: यह नीचे की छोटी सिलिकॉन डाई को बचाता है और उसकी गर्मी कूलर तक पहुँचाता है।",
+      "hinglish": "Upar ka metal ka dhakkan heat spreader hai: yeh neeche ki chhoti silicon die ko bachata hai aur uski garmi cooler tak pahunchata hai."
+     },
+     "focus": "heat-spreader"
+    },
+    {
+     "narration": {
+      "en": "Under that lid, the die holds billions of transistors, the tiny switches that do every fetch, decode and execute.",
+      "hi": "उस ढक्कन के नीचे डाई में अरबों ट्रांज़िस्टर हैं, वे छोटे स्विच जो हर fetch, decode और execute करते हैं।",
+      "hinglish": "Us dhakkan ke neeche die mein billions transistors hain, woh chhote switches jo har fetch, decode aur execute karte hain."
+     },
+     "focus": "heat-spreader"
+    },
+    {
+     "narration": {
+      "en": "On the underside, hundreds of gold contacts touch the pins of the socket, carrying power and data between the CPU and the rest of the computer.",
+      "hi": "नीचे की ओर सैकड़ों सुनहरे संपर्क सॉकेट की पिनों को छूते हैं, और CPU व बाकी कंप्यूटर के बीच बिजली और डेटा ले जाते हैं।",
+      "hinglish": "Neeche ki taraf saikdon gold contacts socket ki pins ko chhoote hain, aur CPU aur baaki computer ke beech power aur data le jaate hain."
+     },
+     "focus": "contacts"
+    },
+    {
+     "narration": {
+      "en": "The small triangle in one corner must line up with a mark on the socket, so the chip can only go in the right way round.",
+      "hi": "एक कोने का छोटा त्रिकोण सॉकेट के निशान से मिलाना होता है, ताकि चिप सिर्फ़ सही दिशा में ही लगे।",
+      "hinglish": "Ek kone ka chhota triangle socket ke mark se milaana hota hai, taaki chip sirf sahi direction mein hi lage."
+     },
+     "focus": "alignment-mark"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "caption": {
     "en": "The CPU repeats three steps forever: FETCH an instruction from memory, DECODE what it means, EXECUTE it.",
     "hi": "CPU हमेशा तीन क़दम दोहराता है: मेमोरी से निर्देश लाना (FETCH), अर्थ समझना (DECODE), चलाना (EXECUTE)।",
     "hinglish": "CPU hamesha teen steps dohrata hai: memory se instruction FETCH, uska matlab DECODE, phir EXECUTE."
@@ -157,7 +205,7 @@
    }
   },
   {
-   "step": 2,
+   "step": 3,
    "caption": {
     "en": "A clock ticks billions of times a second to keep every step in time. 3 GHz = 3,000,000,000 ticks per second.",
     "hi": "एक घड़ी हर सेकंड अरबों बार टिक करती है ताकि हर क़दम समय पर हो। 3 GHz = प्रति सेकंड 3,00,00,00,000 टिक।",
@@ -171,7 +219,7 @@
    }
   },
   {
-   "step": 3,
+   "step": 4,
    "caption": {
     "en": "Modern CPUs have several cores, and a small fast cache so they don’t wait for RAM.",
     "hi": "आधुनिक CPU में कई कोर और छोटा तेज़ कैश होता है ताकि RAM का इंतज़ार न करें।",
