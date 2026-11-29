@@ -348,7 +348,7 @@ function ObjectPic({ id, lang, focus, motion }: { id: string; lang: TechLang; fo
             <div className="tl-object-fig tl-object-photo">
               <div className="tl-object-pic" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/family/tech/photos/${photo.file}`} alt={`${tw(lang, 'realPhoto')}: ${pick(lang, object.name)}`} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                <img src={`/family/tech/photos/${photo.file}`} alt={[tw(lang, 'realPhoto'), pick(lang, object.name)].join(': ')} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
               </div>
               <span className="tl-object-tag">{tw(lang, 'realPhoto')}</span>
               <small className="tl-object-credit">
