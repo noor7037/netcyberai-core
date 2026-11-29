@@ -53,3 +53,23 @@ describe('Tech Lab 3D objects', () => {
     expect(buildObject3D('mouse')!.children.length).toBeGreaterThan(0);
   });
 });
+
+describe('the real photos (C559)', () => {
+  it('each is a local file under a free licence that allows any use, with its author and source credited', async () => {
+    const { existsSync, statSync } = await import('node:fs');
+    const { TECH_PHOTOS } = await import('@/lib/family/tech/photos');
+    const { TECH_OBJECTS } = await import('@/lib/family/tech/objects');
+    expect(Object.keys(TECH_PHOTOS).length).toBeGreaterThanOrEqual(25);
+    for (const [id, photo] of Object.entries(TECH_PHOTOS)) {
+      expect(TECH_OBJECTS[id], id).toBeDefined();
+      const path = `public/family/tech/photos/${photo.file}`;
+      expect(existsSync(path), id).toBe(true);
+      expect(statSync(path).size, id).toBeLessThan(160_000);
+      expect(photo.licence, id).toMatch(/^(CC0|Public domain|CC BY(-SA)? \d\.\d)/i);
+      expect(photo.licence, id).not.toMatch(/NC|ND/);
+      expect(photo.author.trim().length, id).toBeGreaterThan(0);
+      expect(photo.sourceUrl, id).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      expect(photo.licenceUrl, id).toMatch(/^https:\/\//);
+    }
+  });
+});

@@ -276,6 +276,9 @@ export const FAMILY_SCREENS = [
   ['full', 'family-tech-ref-l1', '/family/tech/lesson/L1.using-devices.01', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-predict]', steps: [{ tap: '[data-predict] .tl-opt:nth-child(2)', wait: '[data-predict] .tl-feedback' }] }],
   ['full', 'family-tech-ref-l3-beat', '/family/tech/lesson/L3.computer-architecture.01', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-intro]', steps: [{ tap: '[data-block$=".see.2"] [data-beats] li:nth-child(6) button', wait: '.tl-dpart.on' }, { scroll: '[data-block$=".see.2"]' }] }],
   ['full', 'family-tech-guided', '/family/tech/lesson/L2.inside-computer.01', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-guide-start]', steps: [{ tap: '[data-guide-start]', wait: '[data-guide]' }, { pause: 2500 }, { tap: '[data-guide-pause]', wait: '[data-guide-resume]' }] }],
+  // C559: a real object, its labelled drawing and its real photo with the credit (the harness has no WebGL, so the 3D
+  // view falls back to the drawing, as on a phone without it).
+  ['full', 'family-tech-object', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]', steps: [{ scroll: '.tl-object-pic' }] }],
   ['full', 'family-tech-parent', '/family/parent/tech/f0000000-0000-4000-8000-0000000fc001', { parent: true, settle: '[data-tech-parent]' }],
   ['full', 'family-settings', '/family/settings', { settle: '[data-setting="readAloud"]' }],
   ['full', 'family-study', '/family/study', {}],
