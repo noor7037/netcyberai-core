@@ -109,7 +109,7 @@ export function Object3D({ object, lang, lit, motion, onPick, onMode }: { object
     return (
       <div className="tl-o3d-ask">
         <button type="button" className="tl-btn tl-btn-soft tl-o3d-btn" onClick={() => setAsked(true)}>
-          <span aria-hidden="true">🧊</span> {tw(lang, 'turn3d')}
+          {tw(lang, 'turn3d')}
         </button>
       </div>
     );
