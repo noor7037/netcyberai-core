@@ -142,12 +142,188 @@
     "hi": "नक्शे को ग्रिड बनाओ: ख़ाली कोठरियाँ, दीवारें, और धीमी \"कीचड़\" कोठरियाँ जिनकी लागत ज़्यादा।",
     "hinglish": "Map ko grid banao: khaali cells, deewarein, aur dheemi \"keechad\" cells jinki cost zyada."
    },
-   "visual": "anim:grid",
+   "visual": "diagram",
    "narration": {
     "en": "Turn the map into a grid: free cells, walls, and slow \"mud\" cells that cost more.",
     "hi": "नक्शे को ग्रिड बनाओ: ख़ाली कोठरियाँ, दीवारें, और धीमी \"कीचड़\" कोठरियाँ जिनकी लागत ज़्यादा।",
     "hinglish": "Map ko grid banao: khaali cells, deewarein, aur dheemi \"keechad\" cells jinki cost zyada."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "map",
+      "label": {
+       "en": "real map",
+       "hi": "असली नक्शा",
+       "hinglish": "real map"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "rooms, walls, rough floor",
+       "hi": "कमरे, दीवारें, खुरदरा फ़र्श",
+       "hinglish": "rooms, walls, rough floor"
+      }
+     },
+     {
+      "id": "free",
+      "label": {
+       "en": "free cell",
+       "hi": "खाली खाना",
+       "hinglish": "free cell"
+      },
+      "icon": "⬜",
+      "note": {
+       "en": "cost 1 to enter",
+       "hi": "जाने की कीमत 1",
+       "hinglish": "jaane ki cost 1"
+      }
+     },
+     {
+      "id": "wall",
+      "label": {
+       "en": "wall cell",
+       "hi": "दीवार का खाना",
+       "hinglish": "wall cell"
+      },
+      "icon": "⬛",
+      "note": {
+       "en": "blocked, cannot enter",
+       "hi": "बंद, नहीं जा सकते",
+       "hinglish": "band, nahi ja sakte"
+      }
+     },
+     {
+      "id": "mud",
+      "label": {
+       "en": "mud cell",
+       "hi": "कीचड़ का खाना",
+       "hinglish": "mud cell"
+      },
+      "icon": "🟫",
+      "note": {
+       "en": "slow, costs more",
+       "hi": "धीमा, ज़्यादा कीमत",
+       "hinglish": "slow, zyada cost"
+      }
+     },
+     {
+      "id": "grid",
+      "label": {
+       "en": "grid graph",
+       "hi": "ग्रिड ग्राफ़",
+       "hinglish": "grid graph"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "cells are nodes, moves are edges",
+       "hi": "खाने nodes, चालें edges",
+       "hinglish": "cells nodes, moves edges"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "map"
+     ],
+     [
+      "free",
+      "wall",
+      "mud"
+     ],
+     [
+      "grid"
+     ]
+    ],
+    "links": [
+     {
+      "from": "map",
+      "to": "free",
+      "label": {
+       "en": "becomes",
+       "hi": "बनता है",
+       "hinglish": "banta hai"
+      }
+     },
+     {
+      "from": "map",
+      "to": "wall",
+      "label": {
+       "en": "becomes",
+       "hi": "बनता है",
+       "hinglish": "banta hai"
+      }
+     },
+     {
+      "from": "map",
+      "to": "mud",
+      "label": {
+       "en": "becomes",
+       "hi": "बनता है",
+       "hinglish": "banta hai"
+      }
+     },
+     {
+      "from": "free",
+      "to": "grid",
+      "label": {
+       "en": "nodes",
+       "hi": "nodes",
+       "hinglish": "nodes"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We start from the real map the robot must cross.",
+      "hi": "हम उस असली नक्शे से शुरू करते हैं जिसे रोबोट पार करेगा।",
+      "hinglish": "Hum us real map se shuru karte hain jise robot paar karega."
+     },
+     "focus": "map"
+    },
+    {
+     "narration": {
+      "en": "Open floor becomes free cells. Entering one costs 1.",
+      "hi": "खुला फ़र्श खाली खाने बनता है। एक में जाने की कीमत 1।",
+      "hinglish": "Khula floor free cells banta hai. Ek mein jaane ki cost 1."
+     },
+     "focus": "free",
+     "values": {
+      "free": "cost 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Walls become blocked cells that can never be entered.",
+      "hi": "दीवारें बंद खाने बनती हैं जिनमें कभी नहीं जा सकते।",
+      "hinglish": "Walls blocked cells banti hain jinmein kabhi nahi ja sakte."
+     },
+     "focus": "wall",
+     "values": {
+      "wall": "blocked"
+     }
+    },
+    {
+     "narration": {
+      "en": "Mud is slow, so it costs more than free floor, for example 5.",
+      "hi": "कीचड़ धीमा है, इसलिए खाली फ़र्श से महँगा, जैसे 5।",
+      "hinglish": "Mud slow hai, isliye free floor se mehnga, jaise 5."
+     },
+     "focus": "mud",
+     "values": {
+      "mud": "cost 5"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now the map is a graph, and a search can find the cheapest path.",
+      "hi": "अब नक्शा एक graph है, और search सबसे सस्ता रास्ता खोज सकती है।",
+      "hinglish": "Ab map ek graph hai, aur search sabse sasta path dhoondh sakti hai."
+     },
+     "focus": "grid"
+    }
+   ]
   },
   {
    "step": 2,

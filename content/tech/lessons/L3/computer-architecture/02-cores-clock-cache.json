@@ -145,12 +145,154 @@
     "hi": "प्रदर्शन ≈ घड़ी गति × प्रति टिक निर्देश × असल में इस्तेमाल कोर।",
     "hinglish": "Performance ≈ clock speed × instructions per clock × asal mein use hue cores."
    },
-   "visual": "anim:perf-formula",
+   "visual": "diagram",
    "narration": {
     "en": "Performance ≈ clock speed × instructions per clock × number of cores actually used.",
     "hi": "प्रदर्शन ≈ घड़ी गति × प्रति टिक निर्देश × असल में इस्तेमाल कोर।",
     "hinglish": "Performance ≈ clock speed × instructions per clock × asal mein use hue cores."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "clock",
+      "label": {
+       "en": "Clock speed",
+       "hi": "क्लॉक स्पीड",
+       "hinglish": "Clock speed"
+      },
+      "icon": "⏱️",
+      "note": {
+       "en": "cycles per second, e.g. 3 GHz",
+       "hi": "चक्र प्रति सेकंड, जैसे 3 GHz",
+       "hinglish": "cycles per second, jaise 3 GHz"
+      }
+     },
+     {
+      "id": "ipc",
+      "label": {
+       "en": "Instructions per clock",
+       "hi": "निर्देश प्रति क्लॉक",
+       "hinglish": "Instructions per clock"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "work done in each cycle",
+       "hi": "हर चक्र में होने वाला काम",
+       "hinglish": "har cycle mein hone wala kaam"
+      }
+     },
+     {
+      "id": "cores",
+      "label": {
+       "en": "Cores actually used",
+       "hi": "असल में उपयोग हुए कोर",
+       "hinglish": "Cores actually used"
+      },
+      "icon": "🧩",
+      "note": {
+       "en": "only if the program is parallel",
+       "hi": "तभी जब प्रोग्राम पैरेलल हो",
+       "hinglish": "tabhi jab program parallel ho"
+      }
+     },
+     {
+      "id": "perf",
+      "label": {
+       "en": "Performance",
+       "hi": "प्रदर्शन",
+       "hinglish": "Performance"
+      },
+      "icon": "🚀",
+      "note": {
+       "en": "roughly the three multiplied",
+       "hi": "लगभग तीनों का गुणनफल",
+       "hinglish": "lagbhag teeno ka product"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "clock",
+      "ipc",
+      "cores"
+     ],
+     [
+      "perf"
+     ]
+    ],
+    "links": [
+     {
+      "from": "clock",
+      "to": "perf",
+      "label": {
+       "en": "×",
+       "hi": "×",
+       "hinglish": "×"
+      }
+     },
+     {
+      "from": "ipc",
+      "to": "perf",
+      "label": {
+       "en": "×",
+       "hi": "×",
+       "hinglish": "×"
+      }
+     },
+     {
+      "from": "cores",
+      "to": "perf",
+      "label": {
+       "en": "×",
+       "hi": "×",
+       "hinglish": "×"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Clock speed counts how many cycles the CPU ticks each second.",
+      "hi": "क्लॉक स्पीड गिनती है कि CPU हर सेकंड कितने चक्र चलाता है।",
+      "hinglish": "Clock speed ginti hai ki CPU har second kitne cycles chalata hai."
+     },
+     "focus": "clock",
+     "values": {
+      "clock": "3 GHz"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each cycle can finish several instructions, depending on the design.",
+      "hi": "डिज़ाइन के अनुसार हर चक्र में कई निर्देश पूरे हो सकते हैं।",
+      "hinglish": "Design ke hisaab se har cycle mein kai instructions poore ho sakte hain."
+     },
+     "focus": "ipc",
+     "values": {
+      "ipc": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "More cores help only if the program splits its work across them.",
+      "hi": "ज़्यादा कोर तभी मदद करते हैं जब प्रोग्राम काम उनमें बाँटे।",
+      "hinglish": "Zyada cores tabhi madad karte hain jab program kaam unme baante."
+     },
+     "focus": "cores",
+     "values": {
+      "cores": "2 used"
+     }
+    },
+    {
+     "narration": {
+      "en": "Multiply them: more of any one helps, but a gap in one limits the total.",
+      "hi": "तीनों को गुणा करें: किसी एक का बढ़ना मदद करता है, पर एक की कमी कुल को सीमित करती है।",
+      "hinglish": "Teeno ko guna karo: kisi ek ka badhna madad karta hai, par ek ki kami total ko limit karti hai."
+     },
+     "focus": "perf"
+    }
+   ]
   },
   {
    "step": 2,
@@ -173,12 +315,189 @@
     "hi": "फ़ोन बड़े तेज़ कोर और छोटे कुशल कोर मिलाते हैं, और बैटरी बचाने के लिए OS चुनता है कौन-सा कोर कौन-सा काम करे।",
     "hinglish": "Phones bade tez cores aur chhote efficient cores milate hain, aur battery bachane ke liye OS chunta hai kaunsa core kaunsa kaam kare."
    },
-   "visual": "anim:big-little",
+   "visual": "diagram",
    "narration": {
     "en": "Phones mix big fast cores with small efficient cores, and the OS picks which one runs each task to save battery.",
     "hi": "फ़ोन बड़े तेज़ कोर और छोटे कुशल कोर मिलाते हैं, और बैटरी बचाने के लिए OS चुनता है कौन-सा कोर कौन-सा काम करे।",
     "hinglish": "Phones bade tez cores aur chhote efficient cores milate hain, aur battery bachane ke liye OS chunta hai kaunsa core kaunsa kaam kare."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system scheduler",
+       "hi": "ऑपरेटिंग सिस्टम शेड्यूलर",
+       "hinglish": "OS scheduler"
+      },
+      "icon": "🧑‍✈️",
+      "note": {
+       "en": "decides which core runs what",
+       "hi": "तय करता है कौन सा कोर क्या चलाए",
+       "hinglish": "decide karta hai kaun sa core kya chalaye"
+      }
+     },
+     {
+      "id": "task1",
+      "label": {
+       "en": "Heavy task",
+       "hi": "भारी काम",
+       "hinglish": "Heavy task"
+      },
+      "icon": "🎮",
+      "note": {
+       "en": "a game or camera burst",
+       "hi": "गेम या कैमरा बर्स्ट",
+       "hinglish": "game ya camera burst"
+      }
+     },
+     {
+      "id": "task2",
+      "label": {
+       "en": "Light task",
+       "hi": "हल्का काम",
+       "hinglish": "Light task"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "notifications, music in background",
+       "hi": "नोटिफ़िकेशन, पृष्ठभूमि में संगीत",
+       "hinglish": "notifications, background mein music"
+      }
+     },
+     {
+      "id": "big",
+      "label": {
+       "en": "Big core",
+       "hi": "बड़ा कोर",
+       "hinglish": "Big core"
+      },
+      "icon": "🏎️",
+      "note": {
+       "en": "fast, uses more power",
+       "hi": "तेज़, ज़्यादा बिजली",
+       "hinglish": "tez, zyada power"
+      }
+     },
+     {
+      "id": "little",
+      "label": {
+       "en": "Small core",
+       "hi": "छोटा कोर",
+       "hinglish": "Small core"
+      },
+      "icon": "🚲",
+      "note": {
+       "en": "slower, saves battery",
+       "hi": "धीमा, बैटरी बचाता है",
+       "hinglish": "slow, battery bachata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "os",
+      "task1",
+      "task2"
+     ],
+     [
+      "big",
+      "little"
+     ]
+    ],
+    "links": [
+     {
+      "from": "task1",
+      "to": "os",
+      "label": {
+       "en": "arrives",
+       "hi": "आता है",
+       "hinglish": "aata hai"
+      }
+     },
+     {
+      "from": "task2",
+      "to": "os",
+      "label": {
+       "en": "arrives",
+       "hi": "आता है",
+       "hinglish": "aata hai"
+      }
+     },
+     {
+      "from": "os",
+      "to": "big",
+      "label": {
+       "en": "fast job",
+       "hi": "तेज़ काम",
+       "hinglish": "tez kaam"
+      }
+     },
+     {
+      "from": "os",
+      "to": "little",
+      "label": {
+       "en": "easy job",
+       "hi": "आसान काम",
+       "hinglish": "aasaan kaam"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The OS scheduler sees every task and must pick a core for each.",
+      "hi": "OS शेड्यूलर हर काम देखता है और हर के लिए कोर चुनता है।",
+      "hinglish": "OS scheduler har task dekhta hai aur har ek ke liye core chunta hai."
+     },
+     "focus": "os"
+    },
+    {
+     "narration": {
+      "en": "A heavy task like a game needs speed now.",
+      "hi": "गेम जैसे भारी काम को अभी रफ़्तार चाहिए।",
+      "hinglish": "Game jaise heavy task ko abhi speed chahiye."
+     },
+     "focus": "task1",
+     "values": {
+      "task1": "needs speed"
+     }
+    },
+    {
+     "narration": {
+      "en": "So it goes to a big core: fast, but it drinks battery.",
+      "hi": "इसलिए वह बड़े कोर पर जाता है: तेज़, पर बैटरी पीता है।",
+      "hinglish": "Isliye woh bade core par jaata hai: tez, par battery peeta hai."
+     },
+     "focus": "big",
+     "values": {
+      "big": "on"
+     }
+    },
+    {
+     "narration": {
+      "en": "A light task like a notification can take its time.",
+      "hi": "नोटिफ़िकेशन जैसा हल्का काम आराम से हो सकता है।",
+      "hinglish": "Notification jaisa light task aaraam se ho sakta hai."
+     },
+     "focus": "task2",
+     "values": {
+      "task2": "can wait"
+     }
+    },
+    {
+     "narration": {
+      "en": "It goes to a small core, which does it slowly on very little power.",
+      "hi": "वह छोटे कोर पर जाता है, जो उसे धीरे पर बहुत कम बिजली में करता है।",
+      "hinglish": "Woh chhote core par jaata hai, jo use dheere par bahut kam power mein karta hai."
+     },
+     "focus": "little",
+     "values": {
+      "little": "on"
+     }
+    }
+   ]
   },
   {
    "step": 4,

@@ -131,7 +131,7 @@ describe('simulations', () => {
   });
   it('an answer without a sim shows photos only; one with a sim loads the card on demand', () => {
     const src = readFileSync('src/components/family/blocks/ElaborationView.tsx', 'utf8');
-    expect(src).toContain('{b.sim && <SimCard');
+    expect(src).toMatch(/k === "try_it" && b.sim && \([\s\S]*?<SimCard/); // C560: across the try-it row, only when there is a sim
     expect(src).toContain('dynamic(() => import("./SimCard")');
   });
   it('the seed file reads whole and every address is on its source host', () => {

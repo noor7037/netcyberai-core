@@ -147,12 +147,129 @@
     "hi": "SELECT name, city FROM students — आप स्तंभ चुनते हो। * का मतलब सभी स्तंभ।",
     "hinglish": "SELECT name, city FROM students — tum columns chunte ho. * matlab saare columns."
    },
-   "visual": "anim:sql-select-cols",
+   "visual": "diagram",
    "narration": {
     "en": "SELECT name, city FROM students — you choose the columns. * means all columns.",
     "hi": "SELECT name, city FROM students — आप स्तंभ चुनते हो। * का मतलब सभी स्तंभ।",
     "hinglish": "SELECT name, city FROM students — tum columns chunte ho. * matlab saare columns."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "table",
+      "label": {
+       "en": "students table",
+       "hi": "students तालिका",
+       "hinglish": "students table"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "id, name, class, city, …",
+       "hi": "id, name, class, city, …",
+       "hinglish": "id, name, class, city, …"
+      }
+     },
+     {
+      "id": "select",
+      "label": {
+       "en": "SELECT name, city",
+       "hi": "SELECT name, city",
+       "hinglish": "SELECT name, city"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "you choose the columns",
+       "hi": "आप स्तंभ चुनते हैं",
+       "hinglish": "aap columns chunte ho"
+      }
+     },
+     {
+      "id": "result",
+      "label": {
+       "en": "Result",
+       "hi": "नतीजा",
+       "hinglish": "Result"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "only name and city",
+       "hi": "सिर्फ़ name और city",
+       "hinglish": "sirf name aur city"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "table"
+     ],
+     [
+      "select"
+     ],
+     [
+      "result"
+     ]
+    ],
+    "links": [
+     {
+      "from": "table",
+      "to": "select",
+      "label": {
+       "en": "FROM students",
+       "hi": "FROM students",
+       "hinglish": "FROM students"
+      }
+     },
+     {
+      "from": "select",
+      "to": "result",
+      "label": {
+       "en": "returns",
+       "hi": "लौटाता है",
+       "hinglish": "return karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The students table has many columns, such as id, name, class and city.",
+      "hi": "students तालिका में कई स्तंभ हैं, जैसे id, name, class और city।",
+      "hinglish": "students table mein kai columns hain, jaise id, name, class aur city."
+     },
+     "focus": "table"
+    },
+    {
+     "narration": {
+      "en": "SELECT name, city picks just those two columns.",
+      "hi": "SELECT name, city सिर्फ़ वही दो स्तंभ चुनता है।",
+      "hinglish": "SELECT name, city sirf wahi do columns chunta hai."
+     },
+     "focus": "select",
+     "values": {
+      "select": "2 columns"
+     }
+    },
+    {
+     "narration": {
+      "en": "The result shows only name and city, for every row.",
+      "hi": "नतीजा हर पंक्ति के सिर्फ़ name और city दिखाता है।",
+      "hinglish": "Result har row ke sirf name aur city dikhata hai."
+     },
+     "focus": "result"
+    },
+    {
+     "narration": {
+      "en": "SELECT * means all columns instead.",
+      "hi": "SELECT * का मतलब सारे स्तंभ।",
+      "hinglish": "SELECT * ka matlab saare columns."
+     },
+     "focus": "select",
+     "values": {
+      "select": "*  = all"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -175,12 +292,185 @@
     "hi": "शर्तें जोड़ो: AND (दोनों सच), OR (कोई एक), सूची के लिए IN ('Pune','Chennai'), \"a है\" के लिए LIKE '%a%'।",
     "hinglish": "Conditions jodo: AND (dono sach), OR (koi ek), list ke liye IN ('Pune','Chennai'), \"a hai\" ke liye LIKE '%a%'."
    },
-   "visual": "anim:sql-and-or",
+   "visual": "diagram",
    "narration": {
     "en": "Combine conditions: AND (both true), OR (either), IN ('Pune','Chennai') for a list, LIKE '%a%' for \"contains a\".",
     "hi": "शर्तें जोड़ो: AND (दोनों सच), OR (कोई एक), सूची के लिए IN ('Pune','Chennai'), \"a है\" के लिए LIKE '%a%'।",
     "hinglish": "Conditions jodo: AND (dono sach), OR (koi ek), list ke liye IN ('Pune','Chennai'), \"a hai\" ke liye LIKE '%a%'."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "and",
+      "label": {
+       "en": "AND",
+       "hi": "AND",
+       "hinglish": "AND"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "both conditions true",
+       "hi": "दोनों शर्तें सही",
+       "hinglish": "dono conditions true"
+      }
+     },
+     {
+      "id": "or",
+      "label": {
+       "en": "OR",
+       "hi": "OR",
+       "hinglish": "OR"
+      },
+      "icon": "〰️",
+      "note": {
+       "en": "either condition true",
+       "hi": "कोई एक शर्त सही",
+       "hinglish": "koi ek condition true"
+      }
+     },
+     {
+      "id": "in",
+      "label": {
+       "en": "IN ('Pune','Chennai')",
+       "hi": "IN ('Pune','Chennai')",
+       "hinglish": "IN ('Pune','Chennai')"
+      },
+      "icon": "📃",
+      "note": {
+       "en": "matches any value in a list",
+       "hi": "सूची के किसी भी मान से मेल",
+       "hinglish": "list ki kisi bhi value se match"
+      }
+     },
+     {
+      "id": "like",
+      "label": {
+       "en": "LIKE '%a%'",
+       "hi": "LIKE '%a%'",
+       "hinglish": "LIKE '%a%'"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "text contains the letter a",
+       "hi": "टेक्स्ट में अक्षर a है",
+       "hinglish": "text mein letter a hai"
+      }
+     },
+     {
+      "id": "rows",
+      "label": {
+       "en": "Rows that pass",
+       "hi": "जो पंक्तियाँ पास हों",
+       "hinglish": "Jo rows pass hon"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "shown in the result",
+       "hi": "नतीजे में दिखती हैं",
+       "hinglish": "result mein dikhti hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "and",
+      "or"
+     ],
+     [
+      "in",
+      "like"
+     ],
+     [
+      "rows"
+     ]
+    ],
+    "links": [
+     {
+      "from": "and",
+      "to": "rows",
+      "label": {
+       "en": "narrows",
+       "hi": "सीमित करता",
+       "hinglish": "narrow karta hai"
+      }
+     },
+     {
+      "from": "or",
+      "to": "rows",
+      "label": {
+       "en": "widens",
+       "hi": "बढ़ाता",
+       "hinglish": "widen karta hai"
+      }
+     },
+     {
+      "from": "in",
+      "to": "rows",
+      "label": {
+       "en": "shortcut for OR",
+       "hi": "OR का शॉर्टकट",
+       "hinglish": "OR ka shortcut"
+      }
+     },
+     {
+      "from": "like",
+      "to": "rows",
+      "label": {
+       "en": "pattern match",
+       "hi": "पैटर्न मेल",
+       "hinglish": "pattern match"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "AND keeps a row only if both conditions are true.",
+      "hi": "AND पंक्ति तभी रखता है जब दोनों शर्तें सही हों।",
+      "hinglish": "AND row tabhi rakhta hai jab dono conditions true hon."
+     },
+     "focus": "and",
+     "values": {
+      "and": "both"
+     }
+    },
+    {
+     "narration": {
+      "en": "OR keeps a row if either condition is true, so it returns more rows.",
+      "hi": "OR पंक्ति रखता है यदि कोई एक शर्त सही हो, इसलिए ज़्यादा पंक्तियाँ आती हैं।",
+      "hinglish": "OR row rakhta hai agar koi ek condition true ho, isliye zyada rows aati hain."
+     },
+     "focus": "or",
+     "values": {
+      "or": "either"
+     }
+    },
+    {
+     "narration": {
+      "en": "IN ('Pune','Chennai') is a short way to write city = 'Pune' OR city = 'Chennai'.",
+      "hi": "IN ('Pune','Chennai') यह लिखने का छोटा तरीका है: city = 'Pune' OR city = 'Chennai'।",
+      "hinglish": "IN ('Pune','Chennai') yeh likhne ka chhota tarika hai: city = 'Pune' OR city = 'Chennai'."
+     },
+     "focus": "in"
+    },
+    {
+     "narration": {
+      "en": "LIKE '%a%' matches any text that contains an a, anywhere.",
+      "hi": "LIKE '%a%' ऐसा हर टेक्स्ट पकड़ता है जिसमें कहीं भी a हो।",
+      "hinglish": "LIKE '%a%' aisa har text pakadta hai jisme kahin bhi a ho."
+     },
+     "focus": "like"
+    },
+    {
+     "narration": {
+      "en": "Only the rows that pass the test appear in the result.",
+      "hi": "सिर्फ़ जाँच पास करने वाली पंक्तियाँ नतीजे में आती हैं।",
+      "hinglish": "Sirf test pass karne wali rows result mein aati hain."
+     },
+     "focus": "rows"
+    }
+   ]
   },
   {
    "step": 4,

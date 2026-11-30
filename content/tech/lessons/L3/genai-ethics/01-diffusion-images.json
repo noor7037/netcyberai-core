@@ -159,12 +159,192 @@
     "hi": "नेटवर्क हर कदम पर डाले गए शोर का अनुमान लगाना सीखता है, ताकि उसे घटा सके।",
     "hinglish": "Network har step par daale gaye noise ko predict karna seekhta hai, taaki use ghata sake."
    },
-   "visual": "anim:predict-noise",
+   "visual": "diagram",
    "narration": {
     "en": "The network learns to predict the noise added at each step, so it can subtract it.",
     "hi": "नेटवर्क हर कदम पर डाले गए शोर का अनुमान लगाना सीखता है, ताकि उसे घटा सके।",
     "hinglish": "Network har step par daale gaye noise ko predict karna seekhta hai, taaki use ghata sake."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "img",
+      "label": {
+       "en": "Noisy image",
+       "hi": "शोर वाली तस्वीर",
+       "hinglish": "Noisy image"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "step t: picture + noise",
+       "hi": "चरण t: तस्वीर + शोर",
+       "hinglish": "step t: picture + noise"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "Denoising network",
+       "hi": "डीनॉइज़िंग नेटवर्क",
+       "hinglish": "Denoising network"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "U-Net / transformer",
+       "hi": "U-Net / ट्रांसफ़ॉर्मर",
+       "hinglish": "U-Net / transformer"
+      }
+     },
+     {
+      "id": "pred",
+      "label": {
+       "en": "Predicted noise",
+       "hi": "अनुमानित शोर",
+       "hinglish": "Predicted noise"
+      },
+      "icon": "🔮",
+      "note": {
+       "en": "its guess of what was added",
+       "hi": "जो जोड़ा गया उसका अनुमान",
+       "hinglish": "jo add hua uska guess"
+      }
+     },
+     {
+      "id": "sub",
+      "label": {
+       "en": "Subtract",
+       "hi": "घटाओ",
+       "hinglish": "Subtract"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "remove the guessed noise",
+       "hi": "अनुमानित शोर हटाओ",
+       "hinglish": "guessed noise hatao"
+      }
+     },
+     {
+      "id": "clean",
+      "label": {
+       "en": "Slightly cleaner image",
+       "hi": "थोड़ी साफ़ तस्वीर",
+       "hinglish": "Slightly cleaner image"
+      },
+      "icon": "✨",
+      "note": {
+       "en": "input for step t−1",
+       "hi": "चरण t−1 का इनपुट",
+       "hinglish": "step t−1 ka input"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "img",
+      "net",
+      "pred"
+     ],
+     [
+      "sub",
+      "clean"
+     ]
+    ],
+    "links": [
+     {
+      "from": "img",
+      "to": "net",
+      "label": {
+       "en": "fed in with step number",
+       "hi": "चरण संख्या के साथ दिया",
+       "hinglish": "step number ke saath diya"
+      }
+     },
+     {
+      "from": "net",
+      "to": "pred",
+      "label": {
+       "en": "outputs",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     },
+     {
+      "from": "pred",
+      "to": "sub",
+      "label": {
+       "en": "used to",
+       "hi": "से",
+       "hinglish": "se"
+      }
+     },
+     {
+      "from": "img",
+      "to": "sub",
+      "label": {
+       "en": "start from",
+       "hi": "से शुरू",
+       "hinglish": "se start"
+      }
+     },
+     {
+      "from": "sub",
+      "to": "clean",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Training adds a known amount of noise to a real picture.",
+      "hi": "ट्रेनिंग में असली तस्वीर में जाना-पहचाना शोर जोड़ा जाता है।",
+      "hinglish": "Training mein real picture mein known noise add kiya jata hai।"
+     },
+     "focus": "img",
+     "values": {
+      "img": "step t"
+     }
+    },
+    {
+     "narration": {
+      "en": "The network sees the noisy picture and the step number.",
+      "hi": "नेटवर्क शोर वाली तस्वीर और चरण संख्या देखता है।",
+      "hinglish": "Network noisy picture aur step number dekhta hai।"
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "It predicts the noise; the error against the true noise is its training loss.",
+      "hi": "यह शोर का अनुमान लगाता है; असली शोर से अंतर ही ट्रेनिंग लॉस है।",
+      "hinglish": "Yeh noise predict karta hai; true noise se difference hi training loss hai।"
+     },
+     "focus": "pred"
+    },
+    {
+     "narration": {
+      "en": "Subtracting the predicted noise removes a little of it.",
+      "hi": "अनुमानित शोर घटाने से थोड़ा शोर हटता है।",
+      "hinglish": "Predicted noise subtract karne se thoda noise hatta hai।"
+     },
+     "focus": "sub"
+    },
+    {
+     "narration": {
+      "en": "Repeated many steps, pure noise turns into a new picture.",
+      "hi": "कई चरण दोहराने पर शुद्ध शोर नई तस्वीर बन जाता है।",
+      "hinglish": "Kai steps repeat karne par pure noise nayi picture ban jata hai।"
+     },
+     "focus": "clean",
+     "values": {
+      "clean": "step t−1"
+     }
+    }
+   ]
   },
   {
    "step": 3,

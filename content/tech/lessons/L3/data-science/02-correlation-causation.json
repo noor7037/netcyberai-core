@@ -146,12 +146,130 @@
     "hi": "पढ़ाई के घंटे बनाम अंक: बिंदु बाएँ से दाएँ चढ़ते हैं; r ≈ 0.8, मज़बूत धनात्मक संबंध।",
     "hinglish": "Study hours vs marks: points left se right chadhte hain; r ≈ 0.8, strong positive link."
    },
-   "visual": "anim:scatter-up",
+   "visual": "diagram",
    "narration": {
     "en": "Study hours vs marks: points climb from left to right; r ≈ 0.8, a strong positive link.",
     "hi": "पढ़ाई के घंटे बनाम अंक: बिंदु बाएँ से दाएँ चढ़ते हैं; r ≈ 0.8, मज़बूत धनात्मक संबंध।",
     "hinglish": "Study hours vs marks: points left se right chadhte hain; r ≈ 0.8, strong positive link."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "hours",
+      "label": {
+       "en": "Study hours",
+       "hi": "पढ़ाई के घंटे",
+       "hinglish": "Study hours"
+      },
+      "icon": "⏳",
+      "note": {
+       "en": "x axis, more to the right",
+       "hi": "x अक्ष, दाएँ ज़्यादा",
+       "hinglish": "x axis, right mein zyada"
+      }
+     },
+     {
+      "id": "marks",
+      "label": {
+       "en": "Marks",
+       "hi": "अंक",
+       "hinglish": "Marks"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "y axis, higher is more",
+       "hi": "y अक्ष, ऊपर ज़्यादा",
+       "hinglish": "y axis, upar zyada"
+      }
+     },
+     {
+      "id": "pattern",
+      "label": {
+       "en": "Points climb",
+       "hi": "बिंदु ऊपर चढ़ते हैं",
+       "hinglish": "Points upar chadhte hain"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "r ≈ 0.8: strong positive link",
+       "hi": "r ≈ 0.8: मज़बूत धनात्मक संबंध",
+       "hinglish": "r ≈ 0.8: strong positive link"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "hours",
+      "marks"
+     ],
+     [
+      "pattern"
+     ]
+    ],
+    "links": [
+     {
+      "from": "hours",
+      "to": "pattern",
+      "label": {
+       "en": "more hours",
+       "hi": "ज़्यादा घंटे",
+       "hinglish": "zyada hours"
+      }
+     },
+     {
+      "from": "pattern",
+      "to": "marks",
+      "label": {
+       "en": "tend to go with more marks",
+       "hi": "के साथ ज़्यादा अंक",
+       "hinglish": "ke saath zyada marks"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each dot is a student; further right means more study hours.",
+      "hi": "हर बिंदु एक विद्यार्थी है; दाएँ का मतलब ज़्यादा घंटे।",
+      "hinglish": "Har dot ek student hai; right ka matlab zyada hours."
+     },
+     "focus": "hours",
+     "values": {
+      "hours": "more →"
+     }
+    },
+    {
+     "narration": {
+      "en": "Higher up means more marks.",
+      "hi": "ऊपर का मतलब ज़्यादा अंक।",
+      "hinglish": "Upar ka matlab zyada marks."
+     },
+     "focus": "marks",
+     "values": {
+      "marks": "higher ↑"
+     }
+    },
+    {
+     "narration": {
+      "en": "The dots climb from left to right: when one goes up, so does the other.",
+      "hi": "बिंदु बाएँ से दाएँ चढ़ते हैं: एक बढ़े तो दूसरा भी बढ़ता है।",
+      "hinglish": "Dots left se right chadhte hain: ek badhe to doosra bhi badhta hai."
+     },
+     "focus": "pattern",
+     "values": {
+      "pattern": "r ≈ 0.8"
+     }
+    },
+    {
+     "narration": {
+      "en": "r ≈ 0.8 means a strong positive correlation, not a proof of cause.",
+      "hi": "r ≈ 0.8 का अर्थ मज़बूत धनात्मक सहसंबंध है, कारण का प्रमाण नहीं।",
+      "hinglish": "r ≈ 0.8 ka matlab strong positive correlation hai, cause ka proof nahi."
+     },
+     "focus": "pattern"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +278,165 @@
     "hi": "आइसक्रीम बिक्री बनाम डूबना: यह भी r ≈ 0.8! क्या आइसक्रीम से लोग डूबते हैं?",
     "hinglish": "Ice-cream sales vs drownings: yeh bhi r ≈ 0.8! Kya ice-cream se log doobte hain?"
    },
-   "visual": "anim:scatter-ice",
+   "visual": "diagram",
    "narration": {
     "en": "Ice-cream sales vs drownings: also r ≈ 0.8! Does ice-cream make people drown?",
     "hi": "आइसक्रीम बिक्री बनाम डूबना: यह भी r ≈ 0.8! क्या आइसक्रीम से लोग डूबते हैं?",
     "hinglish": "Ice-cream sales vs drownings: yeh bhi r ≈ 0.8! Kya ice-cream se log doobte hain?"
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ice",
+      "label": {
+       "en": "Ice-cream sales",
+       "hi": "आइसक्रीम की बिक्री",
+       "hinglish": "Ice-cream sales"
+      },
+      "icon": "🍦",
+      "note": {
+       "en": "rise in summer",
+       "hi": "गर्मी में बढ़ती है",
+       "hinglish": "summer mein badhti hai"
+      }
+     },
+     {
+      "id": "drown",
+      "label": {
+       "en": "Drownings",
+       "hi": "डूबने की घटनाएँ",
+       "hinglish": "Drownings"
+      },
+      "icon": "🏊",
+      "note": {
+       "en": "rise in summer, more swimming",
+       "hi": "गर्मी में बढ़ती हैं, ज़्यादा तैराकी",
+       "hinglish": "summer mein badhti hain, zyada swimming"
+      }
+     },
+     {
+      "id": "heat",
+      "label": {
+       "en": "Hot weather",
+       "hi": "गर्म मौसम",
+       "hinglish": "Hot weather"
+      },
+      "icon": "☀️",
+      "note": {
+       "en": "the hidden third factor",
+       "hi": "छिपा हुआ तीसरा कारक",
+       "hinglish": "chhupa hua teesra factor"
+      }
+     },
+     {
+      "id": "lesson",
+      "label": {
+       "en": "r ≈ 0.8 but no cause",
+       "hi": "r ≈ 0.8 पर कारण नहीं",
+       "hinglish": "r ≈ 0.8 par cause nahi"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "correlation is not causation",
+       "hi": "सहसंबंध कारण नहीं है",
+       "hinglish": "correlation causation nahi hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ice",
+      "drown"
+     ],
+     [
+      "heat"
+     ],
+     [
+      "lesson"
+     ]
+    ],
+    "links": [
+     {
+      "from": "heat",
+      "to": "ice",
+      "label": {
+       "en": "drives",
+       "hi": "बढ़ाता है",
+       "hinglish": "badhata hai"
+      }
+     },
+     {
+      "from": "heat",
+      "to": "drown",
+      "label": {
+       "en": "drives",
+       "hi": "बढ़ाता है",
+       "hinglish": "badhata hai"
+      }
+     },
+     {
+      "from": "ice",
+      "to": "drown",
+      "label": {
+       "en": "r ≈ 0.8",
+       "hi": "r ≈ 0.8",
+       "hinglish": "r ≈ 0.8"
+      }
+     },
+     {
+      "from": "ice",
+      "to": "lesson",
+      "label": {
+       "en": "no cause",
+       "hi": "कारण नहीं",
+       "hinglish": "cause nahi"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Ice-cream sales and drownings move together, with r ≈ 0.8.",
+      "hi": "आइसक्रीम की बिक्री और डूबने की घटनाएँ साथ चलती हैं, r ≈ 0.8।",
+      "hinglish": "Ice-cream sales aur drownings saath chalti hain, r ≈ 0.8."
+     },
+     "focus": "ice",
+     "values": {
+      "ice": "up"
+     }
+    },
+    {
+     "narration": {
+      "en": "Does ice-cream cause drowning? Think before you answer.",
+      "hi": "क्या आइसक्रीम डूबने का कारण है? उत्तर से पहले सोचें।",
+      "hinglish": "Kya ice-cream drowning ka cause hai? Answer se pehle socho."
+     },
+     "focus": "drown",
+     "values": {
+      "drown": "up"
+     }
+    },
+    {
+     "narration": {
+      "en": "Hot weather makes people buy ice-cream and also swim more: a confounder.",
+      "hi": "गर्म मौसम लोगों से आइसक्रीम खिलवाता है और तैरवाता भी है: कन्फ़ाउंडर।",
+      "hinglish": "Garam mausam logon se ice-cream khilvata hai aur tairvata bhi hai: confounder."
+     },
+     "focus": "heat",
+     "values": {
+      "heat": "hot"
+     }
+    },
+    {
+     "narration": {
+      "en": "So a strong correlation can exist with no cause between the two.",
+      "hi": "इसलिए दोनों के बीच कारण के बिना भी मज़बूत सहसंबंध हो सकता है।",
+      "hinglish": "Isliye dono ke beech cause ke bina bhi strong correlation ho sakta hai."
+     },
+     "focus": "lesson"
+    }
+   ]
   },
   {
    "step": 3,
@@ -188,12 +459,150 @@
     "hi": "रोल नंबर बनाम ऊँचाई: r ≈ 0, बिना पैटर्न का बादल।",
     "hinglish": "Roll number vs height: r ≈ 0, bina pattern ka baadal."
    },
-   "visual": "anim:cloud",
+   "visual": "diagram",
    "narration": {
     "en": "Roll number vs height: r ≈ 0, a cloud with no pattern.",
     "hi": "रोल नंबर बनाम ऊँचाई: r ≈ 0, बिना पैटर्न का बादल।",
     "hinglish": "Roll number vs height: r ≈ 0, bina pattern ka baadal."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "roll",
+      "label": {
+       "en": "Roll number",
+       "hi": "रोल नंबर",
+       "hinglish": "Roll number"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "just a label, 1 to 30",
+       "hi": "सिर्फ़ एक लेबल, 1 से 30",
+       "hinglish": "bas ek label, 1 se 30"
+      }
+     },
+     {
+      "id": "height",
+      "label": {
+       "en": "Height",
+       "hi": "क़द",
+       "hinglish": "Height"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "depends on age, genes, food",
+       "hi": "उम्र, जीन, भोजन पर निर्भर",
+       "hinglish": "age, genes, khaane par depend"
+      }
+     },
+     {
+      "id": "cloud",
+      "label": {
+       "en": "Cloud of points",
+       "hi": "बिंदुओं का बादल",
+       "hinglish": "Points ka cloud"
+      },
+      "icon": "☁️",
+      "note": {
+       "en": "no rise, no fall",
+       "hi": "न चढ़ाव, न उतार",
+       "hinglish": "na chadhav, na utaar"
+      }
+     },
+     {
+      "id": "r0",
+      "label": {
+       "en": "r ≈ 0",
+       "hi": "r ≈ 0",
+       "hinglish": "r ≈ 0"
+      },
+      "icon": "0️⃣",
+      "note": {
+       "en": "no linear relationship",
+       "hi": "कोई रैखिक संबंध नहीं",
+       "hinglish": "koi linear relationship nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "roll",
+      "height"
+     ],
+     [
+      "cloud"
+     ],
+     [
+      "r0"
+     ]
+    ],
+    "links": [
+     {
+      "from": "roll",
+      "to": "cloud",
+      "label": {
+       "en": "x",
+       "hi": "x",
+       "hinglish": "x"
+      }
+     },
+     {
+      "from": "height",
+      "to": "cloud",
+      "label": {
+       "en": "y",
+       "hi": "y",
+       "hinglish": "y"
+      }
+     },
+     {
+      "from": "cloud",
+      "to": "r0",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Roll number is only a label; it says nothing about a student.",
+      "hi": "रोल नंबर सिर्फ़ लेबल है; वह विद्यार्थी के बारे में कुछ नहीं बताता।",
+      "hinglish": "Roll number sirf label hai; woh student ke baare mein kuch nahi batata."
+     },
+     "focus": "roll"
+    },
+    {
+     "narration": {
+      "en": "Height depends on other things like age and genes.",
+      "hi": "क़द उम्र और जीन जैसी चीज़ों पर निर्भर है।",
+      "hinglish": "Height age aur genes jaisi cheezon par depend hai."
+     },
+     "focus": "height"
+    },
+    {
+     "narration": {
+      "en": "Plot them and the points form a shapeless cloud: no rise, no fall.",
+      "hi": "इन्हें बनाएँ तो बिंदु बेआकार बादल बनाते हैं: न चढ़ाव, न उतार।",
+      "hinglish": "Inhe plot karo to points shapeless cloud banate hain: na chadhav, na utaar."
+     },
+     "focus": "cloud"
+    },
+    {
+     "narration": {
+      "en": "The correlation is r ≈ 0: no linear link.",
+      "hi": "सहसंबंध r ≈ 0 है: कोई रैखिक संबंध नहीं।",
+      "hinglish": "Correlation r ≈ 0 hai: koi linear link nahi."
+     },
+     "focus": "r0",
+     "values": {
+      "r0": "≈ 0"
+     }
+    }
+   ]
   }
  ],
  "play": {

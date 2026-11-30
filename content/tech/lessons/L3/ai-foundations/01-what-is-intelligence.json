@@ -165,12 +165,148 @@
     "hi": "आज आप जो भी एआई इस्तेमाल करते हैं वह संकीर्ण (narrow) है: एक काम में शानदार। गूगल मैप्स कविता नहीं लिख सकता; शतरंज इंजन गाड़ी नहीं चला सकता।",
     "hinglish": "Aaj jo bhi AI tum use karte ho woh narrow hai: ek kaam mein zabardast. Google Maps kavita nahi likh sakta; chess engine gaadi nahi chala sakta."
    },
-   "visual": "anim:narrow-ai-cards",
+   "visual": "diagram",
    "narration": {
     "en": "Today every AI you use is narrow: brilliant at one job. Google Maps cannot write poems; a chess engine cannot drive.",
     "hi": "आज आप जो भी एआई इस्तेमाल करते हैं वह संकीर्ण (narrow) है: एक काम में शानदार। गूगल मैप्स कविता नहीं लिख सकता; शतरंज इंजन गाड़ी नहीं चला सकता।",
     "hinglish": "Aaj jo bhi AI tum use karte ho woh narrow hai: ek kaam mein zabardast. Google Maps kavita nahi likh sakta; chess engine gaadi nahi chala sakta."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "maps",
+      "label": {
+       "en": "Google Maps",
+       "hi": "गूगल मैप्स",
+       "hinglish": "Google Maps"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "finds routes and traffic",
+       "hi": "रास्ते और ट्रैफ़िक ढूँढता है",
+       "hinglish": "routes aur traffic dhoondhta hai"
+      }
+     },
+     {
+      "id": "chess",
+      "label": {
+       "en": "Chess engine",
+       "hi": "शतरंज इंजन",
+       "hinglish": "Chess engine"
+      },
+      "icon": "♟️",
+      "note": {
+       "en": "searches moves, plays chess",
+       "hi": "चालें खोजकर शतरंज खेलता है",
+       "hinglish": "moves search karke chess khelta hai"
+      }
+     },
+     {
+      "id": "face",
+      "label": {
+       "en": "Face unlock",
+       "hi": "फ़ेस अनलॉक",
+       "hinglish": "Face unlock"
+      },
+      "icon": "🙂",
+      "note": {
+       "en": "matches one face to one phone",
+       "hi": "एक चेहरे को एक फ़ोन से मिलाता है",
+       "hinglish": "ek face ko ek phone se match karta hai"
+      }
+     },
+     {
+      "id": "wall",
+      "label": {
+       "en": "Outside its job",
+       "hi": "अपने काम से बाहर",
+       "hinglish": "Apne job ke bahar"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "poems, driving, cooking: no skill",
+       "hi": "कविता, गाड़ी चलाना, खाना: कोई हुनर नहीं",
+       "hinglish": "poems, driving, cooking: koi skill nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "maps",
+      "chess",
+      "face"
+     ],
+     [
+      "wall"
+     ]
+    ],
+    "links": [
+     {
+      "from": "maps",
+      "to": "wall",
+      "label": {
+       "en": "cannot write poems",
+       "hi": "कविता नहीं लिख सकता",
+       "hinglish": "poems nahi likh sakta"
+      }
+     },
+     {
+      "from": "chess",
+      "to": "wall",
+      "label": {
+       "en": "cannot drive",
+       "hi": "गाड़ी नहीं चला सकता",
+       "hinglish": "drive nahi kar sakta"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Google Maps is excellent at one job: finding the quickest route.",
+      "hi": "गूगल मैप्स एक काम में माहिर है: सबसे तेज़ रास्ता ढूँढना।",
+      "hinglish": "Google Maps ek kaam mein maahir hai: sabse tez route dhoondhna."
+     },
+     "focus": "maps",
+     "values": {
+      "maps": "routes only"
+     }
+    },
+    {
+     "narration": {
+      "en": "A chess engine beats champions at chess but knows nothing else.",
+      "hi": "शतरंज इंजन चैंपियनों को हराता है पर और कुछ नहीं जानता।",
+      "hinglish": "Chess engine champions ko haraata hai par aur kuch nahi jaanta."
+     },
+     "focus": "chess",
+     "values": {
+      "chess": "chess only"
+     }
+    },
+    {
+     "narration": {
+      "en": "Face unlock only compares faces; it cannot answer a question.",
+      "hi": "फ़ेस अनलॉक सिर्फ़ चेहरे मिलाता है, सवाल का जवाब नहीं दे सकता।",
+      "hinglish": "Face unlock sirf faces match karta hai, sawaal ka jawab nahi de sakta."
+     },
+     "focus": "face",
+     "values": {
+      "face": "faces only"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each one hits a wall outside its job: that is what narrow AI means.",
+      "hi": "हर एक अपने काम के बाहर दीवार से टकराता है: यही narrow AI है।",
+      "hinglish": "Har ek apne kaam ke bahar deewar se takraata hai: yahi narrow AI hai."
+     },
+     "focus": "wall",
+     "values": {
+      "wall": "no transfer"
+     }
+    }
+   ]
   },
   {
    "step": 4,
@@ -179,12 +315,191 @@
     "hi": "बड़े भाषा मॉडल सामान्य लगते हैं क्योंकि भाषा हर विषय को छूती है, पर वे अब भी ऐसी गलतियाँ करते हैं जो इंसान नहीं करते, इसलिए हम उन्हें ध्यान से जाँचते हैं।",
     "hinglish": "LLMs general lagte hain kyunki language har topic ko chhooti hai, par woh abhi bhi aisi galtiyan karte hain jo insaan nahi karte, isliye hum unhe dhyan se test karte hain."
    },
-   "visual": "anim:llm-general-feel",
+   "visual": "diagram",
    "narration": {
     "en": "Large language models feel general because language touches every topic, but they still fail in ways humans do not, so we test them carefully.",
     "hi": "बड़े भाषा मॉडल सामान्य लगते हैं क्योंकि भाषा हर विषय को छूती है, पर वे अब भी ऐसी गलतियाँ करते हैं जो इंसान नहीं करते, इसलिए हम उन्हें ध्यान से जाँचते हैं।",
     "hinglish": "LLMs general lagte hain kyunki language har topic ko chhooti hai, par woh abhi bhi aisi galtiyan karte hain jo insaan nahi karte, isliye hum unhe dhyan se test karte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "lang",
+      "label": {
+       "en": "Language",
+       "hi": "भाषा",
+       "hinglish": "Language"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "touches every topic",
+       "hi": "हर विषय को छूती है",
+       "hinglish": "har topic ko chhooti hai"
+      }
+     },
+     {
+      "id": "llm",
+      "label": {
+       "en": "Large language model",
+       "hi": "बड़ा भाषा मॉडल",
+       "hinglish": "Large language model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "predicts the next word",
+       "hi": "अगला शब्द अनुमान लगाता है",
+       "hinglish": "agla word predict karta hai"
+      }
+     },
+     {
+      "id": "topics",
+      "label": {
+       "en": "Many topics",
+       "hi": "कई विषय",
+       "hinglish": "Kai topics"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "maths, law, code, poems",
+       "hi": "गणित, कानून, कोड, कविता",
+       "hinglish": "maths, law, code, poems"
+      }
+     },
+     {
+      "id": "fail",
+      "label": {
+       "en": "Odd failures",
+       "hi": "अजीब गलतियाँ",
+       "hinglish": "Ajeeb galtiyan"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "confident wrong answers",
+       "hi": "आत्मविश्वास से गलत उत्तर",
+       "hinglish": "confidently galat answers"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "Careful testing",
+       "hi": "सावधान परीक्षा",
+       "hinglish": "Careful testing"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "benchmarks and human checks",
+       "hi": "बेंचमार्क और इंसानी जाँच",
+       "hinglish": "benchmarks aur human checks"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "lang",
+      "llm"
+     ],
+     [
+      "topics",
+      "fail"
+     ],
+     [
+      "test"
+     ]
+    ],
+    "links": [
+     {
+      "from": "lang",
+      "to": "llm",
+      "label": {
+       "en": "trained on text",
+       "hi": "टेक्स्ट पर प्रशिक्षित",
+       "hinglish": "text par trained"
+      }
+     },
+     {
+      "from": "llm",
+      "to": "topics",
+      "label": {
+       "en": "feels general",
+       "hi": "सामान्य लगता है",
+       "hinglish": "general lagta hai"
+      }
+     },
+     {
+      "from": "llm",
+      "to": "fail",
+      "label": {
+       "en": "but can slip",
+       "hi": "पर चूक सकता है",
+       "hinglish": "par chook sakta hai"
+      }
+     },
+     {
+      "from": "fail",
+      "to": "test",
+      "label": {
+       "en": "so we test",
+       "hi": "इसलिए परखते हैं",
+       "hinglish": "isliye test karte hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Language is how we talk about everything, so a model trained on text meets every topic.",
+      "hi": "भाषा से हम हर चीज़ के बारे में बात करते हैं, इसलिए टेक्स्ट पर प्रशिक्षित मॉडल हर विषय से मिलता है।",
+      "hinglish": "Language se hum har cheez ke baare mein baat karte hain, isliye text par trained model har topic se milta hai."
+     },
+     "focus": "lang"
+    },
+    {
+     "narration": {
+      "en": "The model learns to predict the next word from huge amounts of text.",
+      "hi": "मॉडल बहुत सारे टेक्स्ट से अगला शब्द अनुमान लगाना सीखता है।",
+      "hinglish": "Model bahut saare text se agla word predict karna seekhta hai."
+     },
+     "focus": "llm",
+     "values": {
+      "llm": "next word"
+     }
+    },
+    {
+     "narration": {
+      "en": "Because of that it can answer on maths, law, code and poems, so it feels general.",
+      "hi": "इसलिए वह गणित, कानून, कोड और कविता पर उत्तर दे सकता है, और सामान्य लगता है।",
+      "hinglish": "Isliye woh maths, law, code aur poems par answer de sakta hai, aur general lagta hai."
+     },
+     "focus": "topics",
+     "values": {
+      "topics": "feels general"
+     }
+    },
+    {
+     "narration": {
+      "en": "But it can still give a confident wrong answer, in ways a human would not.",
+      "hi": "पर वह अब भी आत्मविश्वास से गलत उत्तर दे सकता है, जैसा इंसान नहीं देगा।",
+      "hinglish": "Par woh ab bhi confidently galat answer de sakta hai, jaisa insaan nahi dega."
+     },
+     "focus": "fail",
+     "values": {
+      "fail": "can be wrong"
+     }
+    },
+    {
+     "narration": {
+      "en": "So we test it carefully with benchmarks and human checks before trusting it.",
+      "hi": "इसलिए भरोसा करने से पहले बेंचमार्क और इंसानी जाँच से उसे परखते हैं।",
+      "hinglish": "Isliye bharosa karne se pehle benchmarks aur human checks se use parakhte hain."
+     },
+     "focus": "test",
+     "values": {
+      "test": "verify first"
+     }
+    }
+   ]
   }
  ],
  "play": {

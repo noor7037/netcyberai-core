@@ -162,12 +162,215 @@
     "hi": "“डिजिटल अरेस्ट” होता ही नहीं। असली पुलिस कभी वीडियो कॉल पर गिरफ़्तार नहीं करती या “नाम साफ़ करने” के पैसे नहीं माँगती।",
     "hinglish": "“Digital arrest” hota hi nahi. Asli police kabhi video call pe arrest nahi karti ya “naam saaf karne” ke paise nahi maangti."
    },
-   "visual": "lab:scam-inbox",
+   "visual": "diagram",
    "narration": {
     "en": "Open the voice note and the video call in the lab and find the flags.",
     "hi": "लैब में वॉइस नोट और वीडियो कॉल खोलो और संकेत ढूँढो।",
     "hinglish": "Lab mein voice note aur video call kholo aur flags dhoondo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "call",
+      "label": {
+       "en": "Video call from \"police\"",
+       "hi": "\"पुलिस\" की वीडियो कॉल",
+       "hinglish": "\"Police\" ki video call"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "uniform, office background",
+       "hi": "वर्दी, दफ़्तर जैसी पृष्ठभूमि",
+       "hinglish": "uniform, office background"
+      }
+     },
+     {
+      "id": "claim",
+      "label": {
+       "en": "\"Digital arrest\"",
+       "hi": "\"डिजिटल अरेस्ट\"",
+       "hinglish": "\"Digital arrest\""
+      },
+      "icon": "🗣️",
+      "note": {
+       "en": "a claim that does not exist in law",
+       "hi": "ऐसा दावा जो कानून में है ही नहीं",
+       "hinglish": "aisa claim jo law mein hai hi nahi"
+      }
+     },
+     {
+      "id": "press",
+      "label": {
+       "en": "Pressure and secrecy",
+       "hi": "दबाव और गोपनीयता",
+       "hinglish": "Pressure aur secrecy"
+      },
+      "icon": "⏰",
+      "note": {
+       "en": "\"do not tell anyone\"",
+       "hi": "\"किसी को मत बताओ\"",
+       "hinglish": "\"kisi ko mat batao\""
+      }
+     },
+     {
+      "id": "pay",
+      "label": {
+       "en": "Money demand",
+       "hi": "पैसे की माँग",
+       "hinglish": "Money demand"
+      },
+      "icon": "💸",
+      "note": {
+       "en": "to \"clear your name\"",
+       "hi": "\"नाम साफ़ करने\" के लिए",
+       "hinglish": "\"naam saaf karne\" ke liye"
+      }
+     },
+     {
+      "id": "real",
+      "label": {
+       "en": "What real police do",
+       "hi": "असली पुलिस क्या करती है",
+       "hinglish": "Real police kya karti hai"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "never arrest or take money by video call",
+       "hi": "वीडियो कॉल पर न गिरफ़्तारी, न पैसे",
+       "hinglish": "video call par na arrest, na paise"
+      }
+     },
+     {
+      "id": "act",
+      "label": {
+       "en": "Hang up and tell",
+       "hi": "कॉल काटो और बताओ",
+       "hinglish": "Call kaato aur batao"
+      },
+      "icon": "📵",
+      "note": {
+       "en": "tell an adult, call 1930",
+       "hi": "बड़े को बताओ, 1930 पर कॉल करो",
+       "hinglish": "bade ko batao, 1930 par call karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "call",
+      "claim",
+      "press"
+     ],
+     [
+      "pay",
+      "real",
+      "act"
+     ]
+    ],
+    "links": [
+     {
+      "from": "call",
+      "to": "claim",
+      "label": {
+       "en": "says",
+       "hi": "कहती है",
+       "hinglish": "kehti hai"
+      }
+     },
+     {
+      "from": "claim",
+      "to": "press",
+      "label": {
+       "en": "with",
+       "hi": "साथ में",
+       "hinglish": "saath mein"
+      }
+     },
+     {
+      "from": "press",
+      "to": "pay",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "pay",
+      "to": "real",
+      "label": {
+       "en": "compare with",
+       "hi": "की तुलना",
+       "hinglish": "se compare"
+      }
+     },
+     {
+      "from": "real",
+      "to": "act",
+      "label": {
+       "en": "so",
+       "hi": "इसलिए",
+       "hinglish": "isliye"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A video call arrives from someone in a police-style uniform.",
+      "hi": "पुलिस जैसी वर्दी में किसी की वीडियो कॉल आती है।",
+      "hinglish": "Police jaisi uniform mein kisi ki video call aati hai."
+     },
+     "focus": "call"
+    },
+    {
+     "narration": {
+      "en": "They say you are under \"digital arrest\", but that does not exist in Indian law.",
+      "hi": "वे कहते हैं कि आप \"डिजिटल अरेस्ट\" में हैं, पर भारतीय कानून में ऐसा कुछ नहीं।",
+      "hinglish": "Woh kehte hain aap \"digital arrest\" mein ho, par Indian law mein aisa kuch nahi."
+     },
+     "focus": "claim",
+     "values": {
+      "claim": "does not exist"
+     }
+    },
+    {
+     "narration": {
+      "en": "They hurry and frighten you, and tell you to keep it secret.",
+      "hi": "वे जल्दी मचाते हैं, डराते हैं और इसे गुप्त रखने को कहते हैं।",
+      "hinglish": "Woh jaldi machaate hain, daraate hain aur ise secret rakhne ko kehte hain."
+     },
+     "focus": "press"
+    },
+    {
+     "narration": {
+      "en": "Finally they ask for money to \"clear your name\".",
+      "hi": "आख़िर में वे \"नाम साफ़ करने\" के लिए पैसे माँगते हैं।",
+      "hinglish": "Aakhir mein woh \"naam saaf karne\" ke liye paise maangte hain."
+     },
+     "focus": "pay",
+     "values": {
+      "pay": "red flag"
+     }
+    },
+    {
+     "narration": {
+      "en": "Real police never arrest anyone or collect money over a video call.",
+      "hi": "असली पुलिस वीडियो कॉल पर न गिरफ़्तार करती है, न पैसे लेती है।",
+      "hinglish": "Real police video call par na arrest karti hai, na paise leti hai."
+     },
+     "focus": "real"
+    },
+    {
+     "narration": {
+      "en": "So hang up, tell a trusted adult, and report on 1930.",
+      "hi": "इसलिए कॉल काटो, किसी भरोसेमंद बड़े को बताओ और 1930 पर रिपोर्ट करो।",
+      "hinglish": "Isliye call kaato, kisi trusted bade ko batao aur 1930 par report karo."
+     },
+     "focus": "act"
+    }
+   ]
   },
   {
    "step": 3,

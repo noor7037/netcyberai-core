@@ -145,12 +145,145 @@
     "hi": "\"क्लाउड\" किसी और का डेटा सेंटर है जिसे आप मिनट के हिसाब से किराये पर लेते हो: माँग पर कंप्यूटर, स्टोरेज और नेटवर्क।",
     "hinglish": "\"Cloud\" kisi aur ka data centre hai jise tum minute ke hisaab se kiraye par lete ho: demand par computers, storage aur networks."
    },
-   "visual": "anim:cloud-rent",
+   "visual": "diagram",
    "narration": {
     "en": "\"The cloud\" is someone else's data centre that you rent by the minute: computers, storage and networks on demand.",
     "hi": "\"क्लाउड\" किसी और का डेटा सेंटर है जिसे आप मिनट के हिसाब से किराये पर लेते हो: माँग पर कंप्यूटर, स्टोरेज और नेटवर्क।",
     "hinglish": "\"Cloud\" kisi aur ka data centre hai jise tum minute ke hisaab se kiraye par lete ho: demand par computers, storage aur networks."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "you",
+      "label": {
+       "en": "you",
+       "hi": "तुम",
+       "hinglish": "tum"
+      },
+      "icon": "🧑‍💻",
+      "note": {
+       "en": "need computing for a while",
+       "hi": "कुछ समय के लिए computing चाहिए",
+       "hinglish": "kuch time ke liye computing chahiye"
+      }
+     },
+     {
+      "id": "rent",
+      "label": {
+       "en": "rent by the minute",
+       "hi": "मिनट के हिसाब से किराया",
+       "hinglish": "minute ke hisaab se rent"
+      },
+      "icon": "🧾",
+      "note": {
+       "en": "pay only for what you use",
+       "hi": "जितना उपयोग उतना भुगतान",
+       "hinglish": "jitna use utna payment"
+      }
+     },
+     {
+      "id": "dc",
+      "label": {
+       "en": "provider's data centre",
+       "hi": "provider का data centre",
+       "hinglish": "provider ka data centre"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "computers, storage, networks",
+       "hi": "कंप्यूटर, storage, नेटवर्क",
+       "hinglish": "computers, storage, networks"
+      }
+     },
+     {
+      "id": "vm",
+      "label": {
+       "en": "resources on demand",
+       "hi": "माँगने पर संसाधन",
+       "hinglish": "resources on demand"
+      },
+      "icon": "☁️",
+      "note": {
+       "en": "start in minutes, stop any time",
+       "hi": "मिनटों में शुरू, कभी भी बंद",
+       "hinglish": "minutes mein start, kabhi bhi stop"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "you",
+      "rent"
+     ],
+     [
+      "dc",
+      "vm"
+     ]
+    ],
+    "links": [
+     {
+      "from": "you",
+      "to": "rent",
+      "label": {
+       "en": "ask",
+       "hi": "माँगते हो",
+       "hinglish": "maangte ho"
+      }
+     },
+     {
+      "from": "rent",
+      "to": "dc",
+      "label": {
+       "en": "from",
+       "hi": "से",
+       "hinglish": "se"
+      }
+     },
+     {
+      "from": "dc",
+      "to": "vm",
+      "label": {
+       "en": "provides",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You need some computing power, maybe only for a few hours.",
+      "hi": "तुम्हें कुछ computing power चाहिए, शायद कुछ घंटे के लिए।",
+      "hinglish": "Tumhe kuch computing power chahiye, shayad kuch ghante ke liye."
+     },
+     "focus": "you"
+    },
+    {
+     "narration": {
+      "en": "\"The cloud\" is someone else's data centre.",
+      "hi": "\"क्लाउड\" किसी और का data centre है।",
+      "hinglish": "\"Cloud\" kisi aur ka data centre hai."
+     },
+     "focus": "dc"
+    },
+    {
+     "narration": {
+      "en": "They give you computers, storage and networks on demand.",
+      "hi": "वे तुम्हें माँगने पर कंप्यूटर, storage और नेटवर्क देते हैं।",
+      "hinglish": "Woh tumhe maangne par computers, storage aur network dete hain."
+     },
+     "focus": "vm"
+    },
+    {
+     "narration": {
+      "en": "You pay by the minute and stop when you are done.",
+      "hi": "तुम मिनट के हिसाब से भुगतान करते हो और काम खत्म होने पर रुकते हो।",
+      "hinglish": "Tum minute ke hisaab se pay karte ho aur kaam khatam hone par ruk jaate ho."
+     },
+     "focus": "rent"
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +292,169 @@
     "hi": "IaaS: आपको वर्चुअल मशीन मिलती है और ओएस व ऐप आप सँभालते हो। PaaS: आप कोड डालते हो। SaaS: आप बस ऐप इस्तेमाल करते हो, जैसे जीमेल या गूगल क्लासरूम।",
     "hinglish": "IaaS: tumhe virtual machine milti hai aur OS aur app tum sambhalte ho. PaaS: tum code daalte ho. SaaS: tum bas app use karte ho, jaise Gmail ya Google Classroom."
    },
-   "visual": "anim:pizza-stack",
+   "visual": "diagram",
    "narration": {
     "en": "IaaS: you get a virtual machine and manage the OS and app. PaaS: you upload code. SaaS: you just use the app, like Gmail or Google Classroom.",
     "hi": "IaaS: आपको वर्चुअल मशीन मिलती है और ओएस व ऐप आप सँभालते हो। PaaS: आप कोड डालते हो। SaaS: आप बस ऐप इस्तेमाल करते हो, जैसे जीमेल या गूगल क्लासरूम।",
     "hinglish": "IaaS: tumhe virtual machine milti hai aur OS aur app tum sambhalte ho. PaaS: tum code daalte ho. SaaS: tum bas app use karte ho, jaise Gmail ya Google Classroom."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "iaas",
+      "label": {
+       "en": "IaaS",
+       "hi": "IaaS",
+       "hinglish": "IaaS"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "you get a virtual machine",
+       "hi": "तुम्हें virtual machine मिलती है",
+       "hinglish": "tumhe virtual machine milti hai"
+      }
+     },
+     {
+      "id": "paas",
+      "label": {
+       "en": "PaaS",
+       "hi": "PaaS",
+       "hinglish": "PaaS"
+      },
+      "icon": "🧰",
+      "note": {
+       "en": "you upload code",
+       "hi": "तुम code अपलोड करते हो",
+       "hinglish": "tum code upload karte ho"
+      }
+     },
+     {
+      "id": "saas",
+      "label": {
+       "en": "SaaS",
+       "hi": "SaaS",
+       "hinglish": "SaaS"
+      },
+      "icon": "📬",
+      "note": {
+       "en": "you just use the app",
+       "hi": "तुम सिर्फ़ app इस्तेमाल करते हो",
+       "hinglish": "tum sirf app use karte ho"
+      }
+     },
+     {
+      "id": "you",
+      "label": {
+       "en": "you manage",
+       "hi": "तुम संभालते हो",
+       "hinglish": "tum sambhalte ho"
+      },
+      "icon": "🧑‍💻",
+      "note": {
+       "en": "less and less going right",
+       "hi": "दाईं ओर कम होता जाता है",
+       "hinglish": "right ki taraf kam hota jaata hai"
+      }
+     },
+     {
+      "id": "prov",
+      "label": {
+       "en": "provider manages",
+       "hi": "provider संभालता है",
+       "hinglish": "provider sambhalta hai"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "more and more going right",
+       "hi": "दाईं ओर बढ़ता जाता है",
+       "hinglish": "right ki taraf badhta jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "iaas",
+      "paas",
+      "saas"
+     ],
+     [
+      "you",
+      "prov"
+     ]
+    ],
+    "links": [
+     {
+      "from": "iaas",
+      "to": "paas",
+      "label": {
+       "en": "more done for you",
+       "hi": "और ज़्यादा provider करता है",
+       "hinglish": "aur zyada provider karta hai"
+      }
+     },
+     {
+      "from": "paas",
+      "to": "saas",
+      "label": {
+       "en": "more done for you",
+       "hi": "और ज़्यादा provider करता है",
+       "hinglish": "aur zyada provider karta hai"
+      }
+     },
+     {
+      "from": "you",
+      "to": "prov",
+      "label": {
+       "en": "shift",
+       "hi": "खिसकती है",
+       "hinglish": "khisakti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "IaaS: you get a virtual machine and manage the OS and the app yourself.",
+      "hi": "IaaS: तुम्हें virtual machine मिलती है और OS व app खुद संभालते हो।",
+      "hinglish": "IaaS: tumhe virtual machine milti hai aur OS aur app khud sambhalte ho."
+     },
+     "focus": "iaas",
+     "values": {
+      "iaas": "you: OS + app"
+     }
+    },
+    {
+     "narration": {
+      "en": "PaaS: you only upload your code. The provider runs the OS and servers.",
+      "hi": "PaaS: तुम सिर्फ़ code अपलोड करते हो। OS और servers provider चलाता है।",
+      "hinglish": "PaaS: tum sirf code upload karte ho. OS aur servers provider chalata hai."
+     },
+     "focus": "paas",
+     "values": {
+      "paas": "you: code only"
+     }
+    },
+    {
+     "narration": {
+      "en": "SaaS: you just use the finished app, like Gmail or Google Classroom.",
+      "hi": "SaaS: तुम तैयार app बस इस्तेमाल करते हो, जैसे Gmail या Google Classroom।",
+      "hinglish": "SaaS: tum tayyar app bas use karte ho, jaise Gmail ya Google Classroom."
+     },
+     "focus": "saas",
+     "values": {
+      "saas": "you: just use"
+     }
+    },
+    {
+     "narration": {
+      "en": "Moving from IaaS to SaaS, the provider does more and you control less.",
+      "hi": "IaaS से SaaS की ओर provider ज़्यादा करता है और तुम्हारा नियंत्रण कम होता है।",
+      "hinglish": "IaaS se SaaS ki taraf provider zyada karta hai aur tumhara control kam hota hai."
+     },
+     "focus": "prov"
+    }
+   ]
   },
   {
    "step": 3,

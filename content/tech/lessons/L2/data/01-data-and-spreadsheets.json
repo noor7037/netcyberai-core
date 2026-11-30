@@ -167,12 +167,191 @@
     "hi": "हर सेल का पता है: स्तंभ अक्षर + पंक्ति संख्या। B3 = स्तंभ B, पंक्ति 3।",
     "hinglish": "Har cell ka address hai: column letter + row number. B3 = column B, row 3."
    },
-   "visual": "lab:sheet-lab#sheet",
+   "visual": "diagram",
    "narration": {
     "en": "Tap a cell in the lab to see its address and formula.",
     "hi": "लैब में किसी सेल पर टैप करो और उसका पता और फ़ॉर्मूला देखो।",
     "hinglish": "Lab mein cell tap karke uska address aur formula dekho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "col",
+      "label": {
+       "en": "Column letter",
+       "hi": "कॉलम का अक्षर",
+       "hinglish": "Column letter"
+      },
+      "icon": "🔠",
+      "note": {
+       "en": "A, B, C ... across the top",
+       "hi": "ऊपर A, B, C ...",
+       "hinglish": "upar A, B, C ..."
+      }
+     },
+     {
+      "id": "row",
+      "label": {
+       "en": "Row number",
+       "hi": "पंक्ति की संख्या",
+       "hinglish": "Row number"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "1, 2, 3 ... down the side",
+       "hi": "बगल में 1, 2, 3 ...",
+       "hinglish": "side mein 1, 2, 3 ..."
+      }
+     },
+     {
+      "id": "cell",
+      "label": {
+       "en": "Cell",
+       "hi": "सेल",
+       "hinglish": "Cell"
+      },
+      "icon": "🟩",
+      "note": {
+       "en": "where a column and row meet",
+       "hi": "जहाँ कॉलम और पंक्ति मिलते हैं",
+       "hinglish": "jahan column aur row milte hain"
+      }
+     },
+     {
+      "id": "addr",
+      "label": {
+       "en": "Cell address",
+       "hi": "सेल का पता",
+       "hinglish": "Cell address"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "column letter first, then row",
+       "hi": "पहले कॉलम अक्षर, फिर पंक्ति",
+       "hinglish": "pehle column letter, phir row"
+      }
+     },
+     {
+      "id": "form",
+      "label": {
+       "en": "Formula",
+       "hi": "सूत्र (फ़ॉर्मूला)",
+       "hinglish": "Formula"
+      },
+      "icon": "ƒ",
+      "note": {
+       "en": "starts with =, uses addresses",
+       "hi": "= से शुरू, पते इस्तेमाल करता है",
+       "hinglish": "= se shuru, addresses use karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "col",
+      "row"
+     ],
+     [
+      "cell",
+      "addr"
+     ],
+     [
+      "form"
+     ]
+    ],
+    "links": [
+     {
+      "from": "col",
+      "to": "cell",
+      "label": {
+       "en": "meets",
+       "hi": "मिलते हैं",
+       "hinglish": "milte hain"
+      }
+     },
+     {
+      "from": "row",
+      "to": "cell",
+      "label": {
+       "en": "meets",
+       "hi": "मिलते हैं",
+       "hinglish": "milte hain"
+      }
+     },
+     {
+      "from": "cell",
+      "to": "addr",
+      "label": {
+       "en": "named",
+       "hi": "नाम",
+       "hinglish": "naam"
+      }
+     },
+     {
+      "from": "addr",
+      "to": "form",
+      "label": {
+       "en": "used in",
+       "hi": "में उपयोग",
+       "hinglish": "mein use"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Columns run across and are named with letters.",
+      "hi": "कॉलम आड़े चलते हैं और अक्षरों से नाम पाते हैं।",
+      "hinglish": "Columns aade chalte hain aur letters se naam paate hain."
+     },
+     "focus": "col",
+     "values": {
+      "col": "B"
+     }
+    },
+    {
+     "narration": {
+      "en": "Rows run down and are numbered.",
+      "hi": "पंक्तियाँ नीचे चलती हैं और गिनती से नाम पाती हैं।",
+      "hinglish": "Rows neeche chalti hain aur numbers se naam paati hain."
+     },
+     "focus": "row",
+     "values": {
+      "row": "3"
+     }
+    },
+    {
+     "narration": {
+      "en": "Where column B meets row 3 sits one cell.",
+      "hi": "जहाँ कॉलम B और पंक्ति 3 मिलते हैं, वहाँ एक सेल है।",
+      "hinglish": "Jahan column B aur row 3 milte hain, wahan ek cell hai."
+     },
+     "focus": "cell"
+    },
+    {
+     "narration": {
+      "en": "Its address is the column letter and row number together: B3.",
+      "hi": "इसका पता कॉलम अक्षर और पंक्ति संख्या एक साथ है: B3।",
+      "hinglish": "Iska address column letter aur row number saath mein hai: B3."
+     },
+     "focus": "addr",
+     "values": {
+      "addr": "B3"
+     }
+    },
+    {
+     "narration": {
+      "en": "A formula uses addresses, so =B3+B4 adds whatever those two cells hold.",
+      "hi": "फ़ॉर्मूला पतों का उपयोग करता है, इसलिए =B3+B4 उन दो सेलों के मान जोड़ता है।",
+      "hinglish": "Formula addresses use karta hai, isliye =B3+B4 un do cells ke values jodta hai."
+     },
+     "focus": "form",
+     "values": {
+      "form": "=B3+B4"
+     }
+    }
+   ]
   },
   {
    "step": 3,

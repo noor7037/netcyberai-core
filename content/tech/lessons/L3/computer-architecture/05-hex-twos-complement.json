@@ -150,12 +150,135 @@
     "hi": "8 बिट से 2^8 = 256 पैटर्न: 0 से 255। बाएँ से बिट मान: 128, 64, 32, 16, 8, 4, 2, 1।",
     "hinglish": "8 bits se 2^8 = 256 patterns: 0 se 255. Left se bit values: 128, 64, 32, 16, 8, 4, 2, 1."
    },
-   "visual": "anim:byte-weights",
+   "visual": "diagram",
    "narration": {
     "en": "8 bits give 2^8 = 256 patterns: 0 to 255. Bit values from left: 128, 64, 32, 16, 8, 4, 2, 1.",
     "hi": "8 बिट से 2^8 = 256 पैटर्न: 0 से 255। बाएँ से बिट मान: 128, 64, 32, 16, 8, 4, 2, 1।",
     "hinglish": "8 bits se 2^8 = 256 patterns: 0 se 255. Left se bit values: 128, 64, 32, 16, 8, 4, 2, 1."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bits",
+      "label": {
+       "en": "8 bits",
+       "hi": "8 बिट",
+       "hinglish": "8 bits"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "each is 0 or 1, 256 patterns",
+       "hi": "हर एक 0 या 1, 256 पैटर्न",
+       "hinglish": "har ek 0 ya 1, 256 patterns"
+      }
+     },
+     {
+      "id": "w",
+      "label": {
+       "en": "Place values",
+       "hi": "स्थान मान",
+       "hinglish": "Place values"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "128, 64, 32, 16, 8, 4, 2, 1",
+       "hi": "128, 64, 32, 16, 8, 4, 2, 1",
+       "hinglish": "128, 64, 32, 16, 8, 4, 2, 1"
+      }
+     },
+     {
+      "id": "sum",
+      "label": {
+       "en": "Add where bit = 1",
+       "hi": "जहाँ बिट = 1 वहाँ जोड़ें",
+       "hinglish": "Jahan bit = 1 wahan jodo"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "0 to 255",
+       "hi": "0 से 255",
+       "hinglish": "0 se 255"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bits"
+     ],
+     [
+      "w"
+     ],
+     [
+      "sum"
+     ]
+    ],
+    "links": [
+     {
+      "from": "bits",
+      "to": "w",
+      "label": {
+       "en": "each bit has",
+       "hi": "हर बिट का",
+       "hinglish": "har bit ka"
+      }
+     },
+     {
+      "from": "w",
+      "to": "sum",
+      "label": {
+       "en": "add the ones",
+       "hi": "एक वाले जोड़ें",
+       "hinglish": "ones jodo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Eight bits give 2⁸ = 256 different patterns.",
+      "hi": "आठ बिट 2⁸ = 256 अलग पैटर्न देते हैं।",
+      "hinglish": "Aath bits 2⁸ = 256 alag patterns dete hain."
+     },
+     "focus": "bits",
+     "values": {
+      "bits": "01000001"
+     }
+    },
+    {
+     "narration": {
+      "en": "From the left the places are worth 128, 64, 32, 16, 8, 4, 2, 1.",
+      "hi": "बाएँ से स्थानों का मान 128, 64, 32, 16, 8, 4, 2, 1 है।",
+      "hinglish": "Left se places ki value 128, 64, 32, 16, 8, 4, 2, 1 hai."
+     },
+     "focus": "w",
+     "values": {
+      "w": "64 and 1 are on"
+     }
+    },
+    {
+     "narration": {
+      "en": "Add the places whose bit is 1: 64 + 1 = 65.",
+      "hi": "जिन स्थानों पर बिट 1 है उन्हें जोड़ें: 64 + 1 = 65।",
+      "hinglish": "Jin places par bit 1 hai unhe jodo: 64 + 1 = 65."
+     },
+     "focus": "sum",
+     "values": {
+      "sum": "65"
+     }
+    },
+    {
+     "narration": {
+      "en": "All eight ones give 255, so a byte holds 0 to 255.",
+      "hi": "आठों बिट 1 हों तो 255 मिलता है, इसलिए एक बाइट 0 से 255 रखता है।",
+      "hinglish": "Aathon bits 1 hon to 255 milta hai, isliye ek byte 0 se 255 rakhta hai."
+     },
+     "focus": "sum",
+     "values": {
+      "sum": "255 max"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -178,12 +301,159 @@
     "hi": "टूज़ कॉम्प्लिमेंट ऊपरी बिट को −128 का भार देता है। तो 1111 1111 = −128 + 127 = −1, और 1000 0000 = −128।",
     "hinglish": "Two's complement upar ke bit ko −128 ka weight deta hai. To 1111 1111 = −128 + 127 = −1, aur 1000 0000 = −128."
    },
-   "visual": "anim:sign-weight",
+   "visual": "diagram",
    "narration": {
     "en": "Two's complement gives the top bit a weight of −128. So 1111 1111 = −128 + 127 = −1, and 1000 0000 = −128.",
     "hi": "टूज़ कॉम्प्लिमेंट ऊपरी बिट को −128 का भार देता है। तो 1111 1111 = −128 + 127 = −1, और 1000 0000 = −128।",
     "hinglish": "Two's complement upar ke bit ko −128 ka weight deta hai. To 1111 1111 = −128 + 127 = −1, aur 1000 0000 = −128."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "top",
+      "label": {
+       "en": "Top bit: −128",
+       "hi": "ऊपरी बिट: −128",
+       "hinglish": "Top bit: −128"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "negative weight in two's complement",
+       "hi": "टू'ज़ कॉम्प्लीमेंट में ऋणात्मक वज़न",
+       "hinglish": "two's complement mein negative weight"
+      }
+     },
+     {
+      "id": "rest",
+      "label": {
+       "en": "Other 7 bits",
+       "hi": "बाकी 7 बिट",
+       "hinglish": "Baaki 7 bits"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "64, 32, 16, 8, 4, 2, 1 as usual",
+       "hi": "64, 32, 16, 8, 4, 2, 1 सामान्य",
+       "hinglish": "64, 32, 16, 8, 4, 2, 1 as usual"
+      }
+     },
+     {
+      "id": "ex",
+      "label": {
+       "en": "1111 1111",
+       "hi": "1111 1111",
+       "hinglish": "1111 1111"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "−128 + 127 = −1",
+       "hi": "−128 + 127 = −1",
+       "hinglish": "−128 + 127 = −1"
+      }
+     },
+     {
+      "id": "min",
+      "label": {
+       "en": "1000 0000",
+       "hi": "1000 0000",
+       "hinglish": "1000 0000"
+      },
+      "icon": "🔻",
+      "note": {
+       "en": "−128 + 0 = −128",
+       "hi": "−128 + 0 = −128",
+       "hinglish": "−128 + 0 = −128"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "top"
+     ],
+     [
+      "rest"
+     ],
+     [
+      "ex",
+      "min"
+     ]
+    ],
+    "links": [
+     {
+      "from": "top",
+      "to": "ex",
+      "label": {
+       "en": "top bit on",
+       "hi": "ऊपरी बिट चालू",
+       "hinglish": "top bit on"
+      }
+     },
+     {
+      "from": "rest",
+      "to": "ex",
+      "label": {
+       "en": "all on",
+       "hi": "सब चालू",
+       "hinglish": "sab on"
+      }
+     },
+     {
+      "from": "top",
+      "to": "min",
+      "label": {
+       "en": "only top on",
+       "hi": "सिर्फ़ ऊपरी चालू",
+       "hinglish": "sirf top on"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In two's complement the top bit is worth −128, not +128.",
+      "hi": "टू'ज़ कॉम्प्लीमेंट में ऊपरी बिट का मान +128 नहीं, −128 है।",
+      "hinglish": "Two's complement mein top bit ki value +128 nahi, −128 hai."
+     },
+     "focus": "top",
+     "values": {
+      "top": "−128"
+     }
+    },
+    {
+     "narration": {
+      "en": "The other seven bits keep their usual weights, adding up to at most 127.",
+      "hi": "बाकी सात बिट अपने सामान्य वज़न रखते हैं, कुल अधिकतम 127।",
+      "hinglish": "Baaki saat bits apne usual weights rakhte hain, total max 127."
+     },
+     "focus": "rest",
+     "values": {
+      "rest": "0 to 127"
+     }
+    },
+    {
+     "narration": {
+      "en": "1111 1111: −128 + 127 = −1, so all ones means minus one.",
+      "hi": "1111 1111: −128 + 127 = −1, यानी सब 1 का मतलब −1।",
+      "hinglish": "1111 1111: −128 + 127 = −1, yaani sab 1 ka matlab −1."
+     },
+     "focus": "ex",
+     "values": {
+      "ex": "−1"
+     }
+    },
+    {
+     "narration": {
+      "en": "1000 0000: only the top bit is on, so −128, the smallest value.",
+      "hi": "1000 0000: सिर्फ़ ऊपरी बिट चालू, इसलिए −128, सबसे छोटा मान।",
+      "hinglish": "1000 0000: sirf top bit on, isliye −128, sabse chhoti value."
+     },
+     "focus": "min",
+     "values": {
+      "min": "−128"
+     }
+    }
+   ]
   },
   {
    "step": 4,

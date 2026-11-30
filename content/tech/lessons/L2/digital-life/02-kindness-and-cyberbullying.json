@@ -163,12 +163,214 @@
     "hi": "लैब में 3 असली स्थितियों में सबसे अच्छा जवाब चुनो।",
     "hinglish": "Lab mein 3 real situations mein best response chuno."
    },
-   "visual": "lab:cyber-lab#kind",
+   "visual": "diagram",
    "narration": {
     "en": "Never reply with anger — it gives the bully what they want.",
     "hi": "ग़ुस्से से कभी जवाब मत दो — यही बुली चाहता है।",
     "hinglish": "Gusse se kabhi reply mat karo — yahi bully chahta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "msg",
+      "label": {
+       "en": "A hurtful message",
+       "hi": "चोट पहुँचाने वाला संदेश",
+       "hinglish": "Hurtful message"
+      },
+      "icon": "😞",
+      "note": {
+       "en": "someone is being unkind to you",
+       "hi": "कोई आपके साथ बुरा बर्ताव कर रहा है",
+       "hinglish": "koi aapke saath unkind hai"
+      }
+     },
+     {
+      "id": "ang",
+      "label": {
+       "en": "Reply with anger",
+       "hi": "गुस्से में जवाब",
+       "hinglish": "Gusse mein reply"
+      },
+      "icon": "😡",
+      "note": {
+       "en": "gives the bully what they want",
+       "hi": "बुली को वही देता है जो वह चाहता है",
+       "hinglish": "bully ko wahi deta hai jo woh chahta hai"
+      }
+     },
+     {
+      "id": "proof",
+      "label": {
+       "en": "Save proof",
+       "hi": "सबूत सहेजो",
+       "hinglish": "Proof save karo"
+      },
+      "icon": "📸",
+      "note": {
+       "en": "screenshot, do not delete",
+       "hi": "स्क्रीनशॉट लो, मिटाओ मत",
+       "hinglish": "screenshot lo, delete mat karo"
+      }
+     },
+     {
+      "id": "blk",
+      "label": {
+       "en": "Block and report",
+       "hi": "ब्लॉक और रिपोर्ट",
+       "hinglish": "Block aur report"
+      },
+      "icon": "🚫",
+      "note": {
+       "en": "use the app's tools",
+       "hi": "ऐप के टूल इस्तेमाल करो",
+       "hinglish": "app ke tools use karo"
+      }
+     },
+     {
+      "id": "adult",
+      "label": {
+       "en": "Tell a trusted adult",
+       "hi": "भरोसेमंद बड़े को बताओ",
+       "hinglish": "Trusted bade ko batao"
+      },
+      "icon": "🧑‍🏫",
+      "note": {
+       "en": "parent, teacher, counsellor",
+       "hi": "माता-पिता, शिक्षक, काउंसलर",
+       "hinglish": "parent, teacher, counsellor"
+      }
+     },
+     {
+      "id": "safe",
+      "label": {
+       "en": "Safer for you and others",
+       "hi": "आपके और दूसरों के लिए सुरक्षित",
+       "hinglish": "Aapke aur doosron ke liye safer"
+      },
+      "icon": "💚",
+      "note": {
+       "en": "the bullying loses its power",
+       "hi": "बुलिंग की ताकत घटती है",
+       "hinglish": "bullying ki power ghatti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "msg",
+      "ang"
+     ],
+     [
+      "proof",
+      "blk",
+      "adult"
+     ],
+     [
+      "safe"
+     ]
+    ],
+    "links": [
+     {
+      "from": "msg",
+      "to": "ang",
+      "label": {
+       "en": "do not",
+       "hi": "मत करो",
+       "hinglish": "mat karo"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "proof",
+      "label": {
+       "en": "do",
+       "hi": "करो",
+       "hinglish": "karo"
+      }
+     },
+     {
+      "from": "proof",
+      "to": "blk",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "blk",
+      "to": "adult",
+      "label": {
+       "en": "and",
+       "hi": "और",
+       "hinglish": "aur"
+      }
+     },
+     {
+      "from": "adult",
+      "to": "safe",
+      "label": {
+       "en": "leads to",
+       "hi": "से मिलता है",
+       "hinglish": "se milta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A hurtful message arrives and it stings.",
+      "hi": "चोट पहुँचाने वाला संदेश आता है और बुरा लगता है।",
+      "hinglish": "Hurtful message aata hai aur bura lagta hai."
+     },
+     "focus": "msg"
+    },
+    {
+     "narration": {
+      "en": "Replying with anger gives the bully the reaction they want, so do not.",
+      "hi": "गुस्से में जवाब देने से बुली को वही प्रतिक्रिया मिलती है जो वह चाहता है, इसलिए मत दो।",
+      "hinglish": "Gusse mein reply dene se bully ko wahi reaction milta hai jo woh chahta hai, isliye mat do."
+     },
+     "focus": "ang",
+     "values": {
+      "ang": "do not"
+     }
+    },
+    {
+     "narration": {
+      "en": "Take screenshots as proof instead of deleting the message.",
+      "hi": "संदेश मिटाने की जगह सबूत के लिए स्क्रीनशॉट लो।",
+      "hinglish": "Message delete karne ki jagah proof ke liye screenshots lo."
+     },
+     "focus": "proof"
+    },
+    {
+     "narration": {
+      "en": "Block the sender and report the account on the app.",
+      "hi": "भेजने वाले को ब्लॉक करो और ऐप पर अकाउंट की रिपोर्ट करो।",
+      "hinglish": "Sender ko block karo aur app par account report karo."
+     },
+     "focus": "blk"
+    },
+    {
+     "narration": {
+      "en": "Tell a trusted adult; you do not have to handle it alone.",
+      "hi": "किसी भरोसेमंद बड़े को बताओ; आपको अकेले नहीं सँभालना है।",
+      "hinglish": "Kisi trusted bade ko batao; aapko akele nahi sambhalna hai."
+     },
+     "focus": "adult"
+    },
+    {
+     "narration": {
+      "en": "Together these steps keep you safe and help stop it for others.",
+      "hi": "ये सारे कदम मिलकर आपको सुरक्षित रखते हैं और दूसरों के लिए भी इसे रोकते हैं।",
+      "hinglish": "Yeh saare steps milkar aapko safe rakhte hain aur doosron ke liye bhi ise rokte hain."
+     },
+     "focus": "safe"
+    }
+   ]
   },
   {
    "step": 3,

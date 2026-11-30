@@ -149,12 +149,189 @@
     "hi": "आपका संदेश पैकेटों में काटा जाता है। हर एक पर हेडर: किससे, किसको, और क्रम संख्या।",
     "hinglish": "Aapka message packets mein kaata jaata hai. Har ek pe header: kisse, kisko, aur sequence number."
    },
-   "visual": "lab:packet-tracer",
+   "visual": "diagram",
    "narration": {
     "en": "Like posting a big book as numbered parcels.",
     "hi": "जैसे एक मोटी किताब को नंबर वाले पार्सलों में भेजना।",
     "hinglish": "Jaise badi kitaab ko numbered parcels mein bhejna."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "message",
+      "label": {
+       "en": "Your message",
+       "hi": "आपका संदेश",
+       "hinglish": "Your message"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "one big piece of data",
+       "hi": "डेटा का एक बड़ा टुकड़ा",
+       "hinglish": "data ka ek bada tukda"
+      }
+     },
+     {
+      "id": "split",
+      "label": {
+       "en": "Cut into packets",
+       "hi": "पैकेट में कटा",
+       "hinglish": "Cut into packets"
+      },
+      "icon": "✂️",
+      "note": {
+       "en": "small, equal-sized pieces",
+       "hi": "छोटे, बराबर टुकड़े",
+       "hinglish": "chhote, equal pieces"
+      }
+     },
+     {
+      "id": "header",
+      "label": {
+       "en": "Header on each",
+       "hi": "हर पर हेडर",
+       "hinglish": "Header on each"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "from, to, sequence number",
+       "hi": "कहाँ से, कहाँ तक, क्रम संख्या",
+       "hinglish": "from, to, sequence number"
+      }
+     },
+     {
+      "id": "network",
+      "label": {
+       "en": "Network",
+       "hi": "नेटवर्क",
+       "hinglish": "Network"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "packets may take different routes",
+       "hi": "पैकेट अलग-अलग रास्ते ले सकते हैं",
+       "hinglish": "packets alag routes le sakte hain"
+      }
+     },
+     {
+      "id": "rebuild",
+      "label": {
+       "en": "Rebuilt in order",
+       "hi": "क्रम में जोड़ा गया",
+       "hinglish": "Rebuilt in order"
+      },
+      "icon": "🧩",
+      "note": {
+       "en": "using sequence numbers",
+       "hi": "क्रम संख्याओं से",
+       "hinglish": "sequence numbers se"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "message",
+      "split",
+      "header"
+     ],
+     [
+      "network",
+      "rebuild"
+     ]
+    ],
+    "links": [
+     {
+      "from": "message",
+      "to": "split",
+      "label": {
+       "en": "cut",
+       "hi": "काटो",
+       "hinglish": "kaato"
+      }
+     },
+     {
+      "from": "split",
+      "to": "header",
+      "label": {
+       "en": "label",
+       "hi": "लेबल लगाओ",
+       "hinglish": "label lagao"
+      }
+     },
+     {
+      "from": "header",
+      "to": "network",
+      "label": {
+       "en": "send",
+       "hi": "भेजो",
+       "hinglish": "bhejo"
+      }
+     },
+     {
+      "from": "network",
+      "to": "rebuild",
+      "label": {
+       "en": "arrive",
+       "hi": "पहुँचे",
+       "hinglish": "pahunche"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Your message is too big to send in one go.",
+      "hi": "आपका संदेश एक बार में भेजने के लिए बहुत बड़ा है।",
+      "hinglish": "Aapka message ek baar mein bhejne ke liye bahut bada hai."
+     },
+     "focus": "message"
+    },
+    {
+     "narration": {
+      "en": "It is cut into small packets, like a book split into parcels.",
+      "hi": "इसे छोटे पैकेटों में काटा जाता है, जैसे किताब को पार्सलों में बाँटना।",
+      "hinglish": "Ise chhote packets mein kaata jaata hai, jaise book ko parcels mein baantna."
+     },
+     "focus": "split",
+     "values": {
+      "split": "packets 1, 2, 3, 4"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each packet gets a header: from, to and a sequence number.",
+      "hi": "हर पैकेट को हेडर मिलता है: कहाँ से, कहाँ तक और क्रम संख्या।",
+      "hinglish": "Har packet ko header milta hai: from, to aur sequence number."
+     },
+     "focus": "header",
+     "values": {
+      "header": "from · to · #1…#4"
+     }
+    },
+    {
+     "narration": {
+      "en": "The packets travel separately, and may arrive in a different order.",
+      "hi": "पैकेट अलग-अलग यात्रा करते हैं और अलग क्रम में पहुँच सकते हैं।",
+      "hinglish": "Packets alag-alag travel karte hain aur alag order mein pahunch sakte hain."
+     },
+     "focus": "network",
+     "values": {
+      "network": "arrive 2, 1, 4, 3"
+     }
+    },
+    {
+     "narration": {
+      "en": "The receiver uses the sequence numbers to put them back in order.",
+      "hi": "प्राप्तकर्ता क्रम संख्याओं से उन्हें सही क्रम में लगाता है।",
+      "hinglish": "Receiver sequence numbers se unhe sahi order mein lagata hai."
+     },
+     "focus": "rebuild",
+     "values": {
+      "rebuild": "1, 2, 3, 4"
+     }
+    }
+   ]
   },
   {
    "step": 2,

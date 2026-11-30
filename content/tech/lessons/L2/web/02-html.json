@@ -178,12 +178,175 @@
     "hi": "स्टूडियो में HTML बदलो और पूर्वावलोकन तुरंत बदलता है।",
     "hinglish": "Studio mein HTML badlo aur preview turant update hota hai."
    },
-   "visual": "lab:web-studio#html",
+   "visual": "diagram",
    "narration": {
     "en": "This is exactly how web developers work: change, look, change again.",
     "hi": "वेब डेवलपर ठीक ऐसे ही काम करते हैं: बदलो, देखो, फिर बदलो।",
     "hinglish": "Web developers bilkul aise hi kaam karte hain: badlo, dekho, phir badlo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "code",
+      "label": {
+       "en": "HTML code",
+       "hi": "HTML कोड",
+       "hinglish": "HTML code"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "tags like <h1> and <p>",
+       "hi": "<h1> और <p> जैसे टैग",
+       "hinglish": "<h1> aur <p> jaise tags"
+      }
+     },
+     {
+      "id": "browser",
+      "label": {
+       "en": "Browser",
+       "hi": "ब्राउज़र",
+       "hinglish": "Browser"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "reads the tags",
+       "hi": "टैग पढ़ता है",
+       "hinglish": "tags padhta hai"
+      }
+     },
+     {
+      "id": "preview",
+      "label": {
+       "en": "Preview",
+       "hi": "प्रीव्यू",
+       "hinglish": "Preview"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "the page you see",
+       "hi": "जो पेज आप देखते हैं",
+       "hinglish": "jo page aap dekhte hain"
+      }
+     },
+     {
+      "id": "edit",
+      "label": {
+       "en": "You edit",
+       "hi": "आप बदलते हैं",
+       "hinglish": "You edit"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "change a word or tag",
+       "hi": "शब्द या टैग बदलो",
+       "hinglish": "word ya tag badlo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "code",
+      "browser",
+      "preview"
+     ],
+     [
+      "edit"
+     ]
+    ],
+    "links": [
+     {
+      "from": "code",
+      "to": "browser",
+      "label": {
+       "en": "text sent",
+       "hi": "टेक्स्ट भेजा",
+       "hinglish": "text bheja"
+      }
+     },
+     {
+      "from": "browser",
+      "to": "preview",
+      "label": {
+       "en": "draws",
+       "hi": "बनाता है",
+       "hinglish": "draw karta hai"
+      }
+     },
+     {
+      "from": "edit",
+      "to": "code",
+      "label": {
+       "en": "changes",
+       "hi": "बदलता है",
+       "hinglish": "badalta hai"
+      }
+     },
+     {
+      "from": "preview",
+      "to": "edit",
+      "label": {
+       "en": "look, then change",
+       "hi": "देखो, फिर बदलो",
+       "hinglish": "look, phir change"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The HTML says <h1>My school</h1>.",
+      "hi": "HTML में लिखा है <h1>My school</h1>।",
+      "hinglish": "HTML mein likha hai <h1>My school</h1>."
+     },
+     "focus": "code",
+     "values": {
+      "code": "<h1>My school</h1>"
+     }
+    },
+    {
+     "narration": {
+      "en": "The browser reads the tag and knows this is a big heading.",
+      "hi": "ब्राउज़र टैग पढ़ता है और जानता है कि यह बड़ा शीर्षक है।",
+      "hinglish": "Browser tag padhta hai aur jaanta hai ki yeh bada heading hai."
+     },
+     "focus": "browser"
+    },
+    {
+     "narration": {
+      "en": "It draws My school as a heading in the preview.",
+      "hi": "वह My school को प्रीव्यू में शीर्षक की तरह बनाता है।",
+      "hinglish": "Woh My school ko preview mein heading ki tarah draw karta hai."
+     },
+     "focus": "preview",
+     "values": {
+      "preview": "My school (heading)"
+     }
+    },
+    {
+     "narration": {
+      "en": "You change h1 to p in the code.",
+      "hi": "आप कोड में h1 को p कर देते हो।",
+      "hinglish": "Aap code mein h1 ko p kar dete ho."
+     },
+     "focus": "edit",
+     "values": {
+      "edit": "<p>My school</p>",
+      "code": "<p>My school</p>"
+     }
+    },
+    {
+     "narration": {
+      "en": "The preview updates at once and it is now ordinary text. Change, look, change again.",
+      "hi": "प्रीव्यू तुरंत बदलता है और अब यह सामान्य टेक्स्ट है। बदलो, देखो, फिर बदलो।",
+      "hinglish": "Preview turant badalta hai aur ab yeh normal text hai. Change karo, dekho, phir change karo."
+     },
+     "focus": "preview",
+     "values": {
+      "preview": "My school (plain text)"
+     }
+    }
+   ]
   }
  ],
  "play": {

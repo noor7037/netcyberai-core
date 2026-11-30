@@ -163,12 +163,220 @@
     "hi": "आम चालें: नक़ली ख़रीदार “कलेक्ट रिक्वेस्ट” भेजता है, “पैसे पाने” का QR कोड, या स्क्रीन-शेयरिंग ऐप डलवाता है।",
     "hinglish": "Common tricks: nakli buyer “collect request” bhejta hai, “paise paane” ka QR code, ya screen-sharing app install karwata hai."
    },
-   "visual": "lab:scam-inbox",
+   "visual": "diagram",
    "narration": {
     "en": "Open the UPI request in the lab and look at who is asking whom to pay.",
     "hi": "लैब में UPI अनुरोध खोलो और देखो कौन किससे भुगतान करवा रहा है।",
     "hinglish": "Lab mein UPI request kholo aur dekho kaun kisse pay karwa raha hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "buyer",
+      "label": {
+       "en": "Fake buyer",
+       "hi": "नकली खरीदार",
+       "hinglish": "Fake buyer"
+      },
+      "icon": "🧑‍💼",
+      "note": {
+       "en": "\"I will pay you now\"",
+       "hi": "\"मैं अभी पैसे दूँगा\"",
+       "hinglish": "\"Main abhi pay karunga\""
+      }
+     },
+     {
+      "id": "collect",
+      "label": {
+       "en": "Collect request",
+       "hi": "कलेक्ट रिक्वेस्ट",
+       "hinglish": "Collect request"
+      },
+      "icon": "📩",
+      "note": {
+       "en": "asks YOU to pay",
+       "hi": "आपसे पैसे माँगता है",
+       "hinglish": "aapse paise maangta hai"
+      }
+     },
+     {
+      "id": "qr",
+      "label": {
+       "en": "QR to \"receive\"",
+       "hi": "\"पाने\" वाला QR",
+       "hinglish": "\"Receive\" wala QR"
+      },
+      "icon": "🔳",
+      "note": {
+       "en": "scanning a QR pays out",
+       "hi": "QR स्कैन करने पर पैसे जाते हैं",
+       "hinglish": "QR scan karne par paise jaate hain"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "Screen-sharing app",
+       "hi": "स्क्रीन-शेयरिंग ऐप",
+       "hinglish": "Screen-sharing app"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "scammer sees your PIN and OTP",
+       "hi": "ठग आपका PIN और OTP देखता है",
+       "hinglish": "scammer aapka PIN aur OTP dekhta hai"
+      }
+     },
+     {
+      "id": "pin",
+      "label": {
+       "en": "You enter UPI PIN",
+       "hi": "आप UPI PIN डालते हैं",
+       "hinglish": "Aap UPI PIN daalte ho"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "a PIN is only for sending money",
+       "hi": "PIN सिर्फ़ पैसे भेजने के लिए है",
+       "hinglish": "PIN sirf paise bhejne ke liye hai"
+      }
+     },
+     {
+      "id": "loss",
+      "label": {
+       "en": "Money leaves your account",
+       "hi": "आपके खाते से पैसे जाते हैं",
+       "hinglish": "Aapke account se paise jaate hain"
+      },
+      "icon": "💸",
+      "note": {
+       "en": "receiving never needs a PIN",
+       "hi": "पाने के लिए PIN कभी नहीं चाहिए",
+       "hinglish": "paane ke liye PIN kabhi nahi chahiye"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "buyer"
+     ],
+     [
+      "collect",
+      "qr",
+      "app"
+     ],
+     [
+      "pin",
+      "loss"
+     ]
+    ],
+    "links": [
+     {
+      "from": "buyer",
+      "to": "collect",
+      "label": {
+       "en": "trick 1",
+       "hi": "चाल 1",
+       "hinglish": "trick 1"
+      }
+     },
+     {
+      "from": "buyer",
+      "to": "qr",
+      "label": {
+       "en": "trick 2",
+       "hi": "चाल 2",
+       "hinglish": "trick 2"
+      }
+     },
+     {
+      "from": "buyer",
+      "to": "app",
+      "label": {
+       "en": "trick 3",
+       "hi": "चाल 3",
+       "hinglish": "trick 3"
+      }
+     },
+     {
+      "from": "collect",
+      "to": "pin",
+      "label": {
+       "en": "you approve",
+       "hi": "आप मंज़ूर करते हैं",
+       "hinglish": "aap approve karte ho"
+      }
+     },
+     {
+      "from": "pin",
+      "to": "loss",
+      "label": {
+       "en": "pay out",
+       "hi": "पैसे जाते हैं",
+       "hinglish": "paise jaate hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A \"buyer\" says they will pay you, then uses one of three tricks.",
+      "hi": "एक \"खरीदार\" कहता है कि वह पैसे देगा, फिर तीन चालों में से एक चलता है।",
+      "hinglish": "Ek \"buyer\" kehta hai woh paise dega, phir teen tricks mein se ek chalta hai."
+     },
+     "focus": "buyer"
+    },
+    {
+     "narration": {
+      "en": "Trick one: a collect request, which asks you to pay, not to receive.",
+      "hi": "चाल एक: कलेक्ट रिक्वेस्ट, जो आपसे पैसे माँगती है, देती नहीं।",
+      "hinglish": "Trick one: collect request, jo aapse paise maangti hai, deti nahi."
+     },
+     "focus": "collect",
+     "values": {
+      "collect": "asks you to pay"
+     }
+    },
+    {
+     "narration": {
+      "en": "Trick two: a QR code \"to receive money\"; scanning a QR only ever sends money.",
+      "hi": "चाल दो: \"पैसे पाने\" वाला QR; QR स्कैन करने से सिर्फ़ पैसे जाते हैं।",
+      "hinglish": "Trick two: \"paise paane\" wala QR; QR scan karne se sirf paise jaate hain."
+     },
+     "focus": "qr"
+    },
+    {
+     "narration": {
+      "en": "Trick three: a screen-sharing app that lets the scammer watch your screen and OTPs.",
+      "hi": "चाल तीन: स्क्रीन-शेयरिंग ऐप जिससे ठग आपकी स्क्रीन और OTP देखता है।",
+      "hinglish": "Trick three: screen-sharing app jisse scammer aapki screen aur OTPs dekhta hai."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "Every trick ends the same way: asking you to type your UPI PIN.",
+      "hi": "हर चाल एक ही जगह खत्म होती है: आपसे UPI PIN डलवाना।",
+      "hinglish": "Har trick ek hi jagah khatam hoti hai: aapse UPI PIN daalwana."
+     },
+     "focus": "pin",
+     "values": {
+      "pin": "PIN = pay"
+     }
+    },
+    {
+     "narration": {
+      "en": "Money you hoped to receive leaves instead; remember, receiving money never needs a PIN.",
+      "hi": "जो पैसे आपको मिलने थे, उलटे चले जाते हैं; याद रखो, पैसे पाने में PIN नहीं लगता।",
+      "hinglish": "Jo paise aapko milne the, ulte chale jaate hain; yaad rakho, paise paane mein PIN nahi lagta."
+     },
+     "focus": "loss",
+     "values": {
+      "loss": "no PIN to receive"
+     }
+    }
+   ]
   },
   {
    "step": 3,

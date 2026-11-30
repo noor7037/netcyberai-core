@@ -178,12 +178,212 @@
     "hi": "लैब में पूरे स्कैम इनबॉक्स पर अभ्यास करो: तय करो क्या धोखा है और क्या रिपोर्ट करोगे।",
     "hinglish": "Lab mein poore scam inbox pe practice karo: decide karo kya scam hai aur kya report karoge."
    },
-   "visual": "lab:scam-inbox",
+   "visual": "diagram",
    "narration": {
     "en": "Every scam you report helps protect someone else.",
     "hi": "हर रिपोर्ट किया धोखा किसी और को बचाता है।",
     "hinglish": "Har report kiya scam kisi aur ko bachata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "msg",
+      "label": {
+       "en": "A suspicious message",
+       "hi": "संदिग्ध संदेश",
+       "hinglish": "Suspicious message"
+      },
+      "icon": "📨",
+      "note": {
+       "en": "from the scam inbox",
+       "hi": "स्कैम इनबॉक्स से",
+       "hinglish": "scam inbox se"
+      }
+     },
+     {
+      "id": "judge",
+      "label": {
+       "en": "Decide: scam or real?",
+       "hi": "तय करो: ठगी या असली?",
+       "hinglish": "Decide karo: scam ya real?"
+      },
+      "icon": "🧐",
+      "note": {
+       "en": "look for the red flags",
+       "hi": "लाल झंडे खोजो",
+       "hinglish": "red flags dhoondo"
+      }
+     },
+     {
+      "id": "stop",
+      "label": {
+       "en": "Stop",
+       "hi": "रुको",
+       "hinglish": "Stop"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "do not reply, click or pay",
+       "hi": "जवाब, क्लिक या भुगतान मत करो",
+       "hinglish": "reply, click ya pay mat karo"
+      }
+     },
+     {
+      "id": "bank",
+      "label": {
+       "en": "Tell your bank",
+       "hi": "बैंक को बताओ",
+       "hinglish": "Bank ko batao"
+      },
+      "icon": "🏦",
+      "note": {
+       "en": "if money or a card is involved",
+       "hi": "अगर पैसे या कार्ड शामिल हों",
+       "hinglish": "agar paise ya card involved ho"
+      }
+     },
+     {
+      "id": "rep",
+      "label": {
+       "en": "Report: 1930",
+       "hi": "रिपोर्ट: 1930",
+       "hinglish": "Report: 1930"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "the cyber crime helpline",
+       "hi": "साइबर क्राइम हेल्पलाइन",
+       "hinglish": "cyber crime helpline"
+      }
+     },
+     {
+      "id": "web",
+      "label": {
+       "en": "cybercrime.gov.in",
+       "hi": "cybercrime.gov.in",
+       "hinglish": "cybercrime.gov.in"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "the national reporting portal",
+       "hi": "राष्ट्रीय रिपोर्टिंग पोर्टल",
+       "hinglish": "national reporting portal"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "msg",
+      "judge",
+      "stop"
+     ],
+     [
+      "bank",
+      "rep",
+      "web"
+     ]
+    ],
+    "links": [
+     {
+      "from": "msg",
+      "to": "judge",
+      "label": {
+       "en": "read",
+       "hi": "पढ़ो",
+       "hinglish": "padho"
+      }
+     },
+     {
+      "from": "judge",
+      "to": "stop",
+      "label": {
+       "en": "scam",
+       "hi": "ठगी",
+       "hinglish": "scam"
+      }
+     },
+     {
+      "from": "stop",
+      "to": "bank",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "stop",
+      "to": "rep",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "stop",
+      "to": "web",
+      "label": {
+       "en": "or",
+       "hi": "या",
+       "hinglish": "ya"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A message arrives; you do not trust it yet.",
+      "hi": "एक संदेश आता है; आप अभी उस पर भरोसा नहीं करते।",
+      "hinglish": "Ek message aata hai; aap abhi us par bharosa nahi karte."
+     },
+     "focus": "msg"
+    },
+    {
+     "narration": {
+      "en": "Look for red flags and decide whether it is a scam.",
+      "hi": "लाल झंडे देखो और तय करो कि यह ठगी है या नहीं।",
+      "hinglish": "Red flags dekho aur decide karo ki yeh scam hai ya nahi."
+     },
+     "focus": "judge"
+    },
+    {
+     "narration": {
+      "en": "If it is a scam, do not reply, click or pay.",
+      "hi": "अगर ठगी है तो जवाब मत दो, क्लिक मत करो, पैसे मत दो।",
+      "hinglish": "Agar scam hai toh reply mat do, click mat karo, pay mat karo."
+     },
+     "focus": "stop"
+    },
+    {
+     "narration": {
+      "en": "If money moved, tell your bank at once so it can try to block it.",
+      "hi": "अगर पैसे गए हैं तो तुरंत बैंक को बताओ ताकि वह रोकने की कोशिश करे।",
+      "hinglish": "Agar paise gaye hain toh turant bank ko batao taaki woh rokne ki koshish kare."
+     },
+     "focus": "bank"
+    },
+    {
+     "narration": {
+      "en": "Call the cyber crime helpline 1930; the sooner, the better.",
+      "hi": "साइबर क्राइम हेल्पलाइन 1930 पर कॉल करो; जितना जल्दी, उतना अच्छा।",
+      "hinglish": "Cyber crime helpline 1930 par call karo; jitna jaldi, utna achha."
+     },
+     "focus": "rep",
+     "values": {
+      "rep": "1930"
+     }
+    },
+    {
+     "narration": {
+      "en": "You can also report online at cybercrime.gov.in; every report helps protect someone else.",
+      "hi": "आप cybercrime.gov.in पर ऑनलाइन भी रिपोर्ट कर सकते हैं; हर रिपोर्ट किसी और को बचाती है।",
+      "hinglish": "Aap cybercrime.gov.in par online bhi report kar sakte ho; har report kisi aur ko bachati hai."
+     },
+     "focus": "web"
+    }
+   ]
   }
  ],
  "play": {

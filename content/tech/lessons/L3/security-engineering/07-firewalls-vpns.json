@@ -160,12 +160,174 @@
     "hi": "आपका घरेलू राउटर पहले से ऐसा करता है: NAT और स्टेटफ़ुल फ़ायरवॉल जवाब आने देते हैं पर कनेक्शन शुरू करने वाले अजनबियों को रोकते हैं।",
     "hinglish": "Tumhara home router pehle se aisa karta hai: NAT plus stateful firewall replies aane dete hain par connection shuru karne wale ajnabiyon ko rokte hain."
    },
-   "visual": "anim:nat-shield",
+   "visual": "diagram",
    "narration": {
     "en": "Your home router already acts like one: NAT plus a stateful firewall lets replies in but blocks strangers who start connections.",
     "hi": "आपका घरेलू राउटर पहले से ऐसा करता है: NAT और स्टेटफ़ुल फ़ायरवॉल जवाब आने देते हैं पर कनेक्शन शुरू करने वाले अजनबियों को रोकते हैं।",
     "hinglish": "Tumhara home router pehle se aisa karta hai: NAT plus stateful firewall replies aane dete hain par connection shuru karne wale ajnabiyon ko rokte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "lan",
+      "label": {
+       "en": "home devices",
+       "hi": "घर के उपकरण",
+       "hinglish": "home devices"
+      },
+      "icon": "💻",
+      "note": {
+       "en": "private addresses, e.g. 192.168.1.5",
+       "hi": "निजी पते, जैसे 192.168.1.5",
+       "hinglish": "private addresses, jaise 192.168.1.5"
+      }
+     },
+     {
+      "id": "router",
+      "label": {
+       "en": "router: NAT + stateful firewall",
+       "hi": "router: NAT + stateful firewall",
+       "hinglish": "router: NAT + stateful firewall"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "remembers each outgoing connection",
+       "hi": "हर बाहर जाने वाला कनेक्शन याद रखता है",
+       "hinglish": "har outgoing connection yaad rakhta hai"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "internet website",
+       "hi": "इंटरनेट वेबसाइट",
+       "hinglish": "internet website"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "answers the request",
+       "hi": "अनुरोध का जवाब देती है",
+       "hinglish": "request ka jawab deti hai"
+      }
+     },
+     {
+      "id": "stranger",
+      "label": {
+       "en": "stranger",
+       "hi": "अजनबी",
+       "hinglish": "stranger"
+      },
+      "icon": "🕵️",
+      "note": {
+       "en": "starts a connection from outside",
+       "hi": "बाहर से कनेक्शन शुरू करता है",
+       "hinglish": "bahar se connection shuru karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "lan",
+      "router",
+      "net"
+     ],
+     [
+      "stranger"
+     ]
+    ],
+    "links": [
+     {
+      "from": "lan",
+      "to": "router",
+      "label": {
+       "en": "request out",
+       "hi": "अनुरोध बाहर",
+       "hinglish": "request out"
+      }
+     },
+     {
+      "from": "router",
+      "to": "net",
+      "label": {
+       "en": "public address",
+       "hi": "सार्वजनिक पता",
+       "hinglish": "public address"
+      }
+     },
+     {
+      "from": "net",
+      "to": "router",
+      "label": {
+       "en": "reply",
+       "hi": "जवाब",
+       "hinglish": "reply"
+      }
+     },
+     {
+      "from": "stranger",
+      "to": "router",
+      "label": {
+       "en": "unsolicited",
+       "hi": "बिन बुलाया",
+       "hinglish": "unsolicited"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A phone at home asks for a website. Its address is private, 192.168.1.5.",
+      "hi": "घर का फ़ोन वेबसाइट माँगता है। उसका पता निजी है, 192.168.1.5।",
+      "hinglish": "Ghar ka phone website maangta hai. Uska address private hai, 192.168.1.5."
+     },
+     "focus": "lan",
+     "values": {
+      "lan": "192.168.1.5"
+     }
+    },
+    {
+     "narration": {
+      "en": "NAT swaps in the router's public address and the firewall remembers the connection.",
+      "hi": "NAT router का सार्वजनिक पता लगाता है और firewall कनेक्शन याद रखता है।",
+      "hinglish": "NAT router ka public address lagata hai aur firewall connection yaad rakhta hai."
+     },
+     "focus": "router",
+     "values": {
+      "router": "connection remembered"
+     }
+    },
+    {
+     "narration": {
+      "en": "The website sends its reply to the router's public address.",
+      "hi": "वेबसाइट अपना जवाब router के सार्वजनिक पते पर भेजती है।",
+      "hinglish": "Website apna reply router ke public address par bhejti hai."
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "The reply matches a remembered connection, so it is passed to the phone.",
+      "hi": "जवाब याद रखे कनेक्शन से मिलता है, इसलिए फ़ोन तक जाता है।",
+      "hinglish": "Reply yaad rakhe connection se milta hai, isliye phone tak jaata hai."
+     },
+     "focus": "router",
+     "values": {
+      "router": "match: allow"
+     }
+    },
+    {
+     "narration": {
+      "en": "A stranger who starts a connection matches nothing, so it is dropped.",
+      "hi": "जो अजनबी कनेक्शन शुरू करता है उससे कुछ नहीं मिलता, इसलिए वह गिरा दिया जाता है।",
+      "hinglish": "Jo stranger connection shuru karta hai usse kuch match nahi hota, isliye woh drop ho jaata hai."
+     },
+     "focus": "stranger",
+     "values": {
+      "stranger": "no match: drop"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -174,12 +336,178 @@
     "hi": "स्कूल सर्वर कहीं से भी TCP 443 (HTTPS) आने देता है, SSH 22 सिर्फ़ आईटी कमरे से, और बाक़ी सब रोकता है।",
     "hinglish": "School server kahin se bhi TCP 443 (HTTPS) aane deta hai, SSH 22 sirf IT room se, aur baaki sab rokta hai."
    },
-   "visual": "anim:fw-allowlist",
+   "visual": "diagram",
    "narration": {
     "en": "A school server allows TCP 443 (HTTPS) from anywhere, SSH 22 only from the IT room, and denies everything else.",
     "hi": "स्कूल सर्वर कहीं से भी TCP 443 (HTTPS) आने देता है, SSH 22 सिर्फ़ आईटी कमरे से, और बाक़ी सब रोकता है।",
     "hinglish": "School server kahin se bhi TCP 443 (HTTPS) aane deta hai, SSH 22 sirf IT room se, aur baaki sab rokta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "net",
+      "label": {
+       "en": "internet",
+       "hi": "इंटरनेट",
+       "hinglish": "internet"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "anyone, anywhere",
+       "hi": "कोई भी, कहीं भी",
+       "hinglish": "koi bhi, kahin bhi"
+      }
+     },
+     {
+      "id": "fw",
+      "label": {
+       "en": "school firewall",
+       "hi": "स्कूल firewall",
+       "hinglish": "school firewall"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "rules read top to bottom",
+       "hi": "नियम ऊपर से नीचे पढ़े जाते हैं",
+       "hinglish": "rules upar se neeche padhe jaate hain"
+      }
+     },
+     {
+      "id": "web",
+      "label": {
+       "en": "web: TCP 443",
+       "hi": "web: TCP 443",
+       "hinglish": "web: TCP 443"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "HTTPS from anywhere: allow",
+       "hi": "कहीं से भी HTTPS: अनुमति",
+       "hinglish": "kahin se bhi HTTPS: allow"
+      }
+     },
+     {
+      "id": "ssh",
+      "label": {
+       "en": "SSH: TCP 22",
+       "hi": "SSH: TCP 22",
+       "hinglish": "SSH: TCP 22"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "only from the IT room: allow",
+       "hi": "सिर्फ़ IT कक्ष से: अनुमति",
+       "hinglish": "sirf IT room se: allow"
+      }
+     },
+     {
+      "id": "deny",
+      "label": {
+       "en": "everything else",
+       "hi": "बाकी सब",
+       "hinglish": "baaki sab"
+      },
+      "icon": "⛔",
+      "note": {
+       "en": "default deny",
+       "hi": "डिफ़ॉल्ट रूप से मना",
+       "hinglish": "default deny"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "net",
+      "fw"
+     ],
+     [
+      "web",
+      "ssh",
+      "deny"
+     ]
+    ],
+    "links": [
+     {
+      "from": "net",
+      "to": "fw",
+      "label": {
+       "en": "connection attempt",
+       "hi": "कनेक्शन की कोशिश",
+       "hinglish": "connection attempt"
+      }
+     },
+     {
+      "from": "fw",
+      "to": "web",
+      "label": {
+       "en": "443 any",
+       "hi": "443 कोई भी",
+       "hinglish": "443 any"
+      }
+     },
+     {
+      "from": "fw",
+      "to": "ssh",
+      "label": {
+       "en": "22 from IT room",
+       "hi": "22 IT कक्ष से",
+       "hinglish": "22 IT room se"
+      }
+     },
+     {
+      "from": "fw",
+      "to": "deny",
+      "label": {
+       "en": "no rule matched",
+       "hi": "कोई नियम नहीं मिला",
+       "hinglish": "koi rule match nahi"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Connections arrive from the internet at the school firewall.",
+      "hi": "कनेक्शन इंटरनेट से स्कूल firewall पर आते हैं।",
+      "hinglish": "Connections internet se school firewall par aate hain."
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "Rule 1: TCP 443 (HTTPS) from anywhere is allowed.",
+      "hi": "नियम 1: कहीं से भी TCP 443 (HTTPS) की अनुमति है।",
+      "hinglish": "Rule 1: kahin se bhi TCP 443 (HTTPS) allowed hai."
+     },
+     "focus": "web",
+     "values": {
+      "web": "allow"
+     }
+    },
+    {
+     "narration": {
+      "en": "Rule 2: SSH on port 22 is allowed only from the IT room.",
+      "hi": "नियम 2: पोर्ट 22 पर SSH सिर्फ़ IT कक्ष से मान्य है।",
+      "hinglish": "Rule 2: port 22 par SSH sirf IT room se allowed hai."
+     },
+     "focus": "ssh",
+     "values": {
+      "ssh": "allow IT room only"
+     }
+    },
+    {
+     "narration": {
+      "en": "Last rule: everything else is denied.",
+      "hi": "आख़िरी नियम: बाकी सब मना है।",
+      "hinglish": "Last rule: baaki sab deny hai."
+     },
+     "focus": "deny",
+     "values": {
+      "deny": "deny"
+     }
+    }
+   ]
   },
   {
    "step": 4,

@@ -163,12 +163,199 @@
     "hi": "लैब में स्वस्थ स्कूल दिन बनाओ — घंटे ठीक 24 होने चाहिए।",
     "hinglish": "Lab mein healthy school day plan karo — ghante exactly 24 hone chahiye."
    },
-   "visual": "lab:life-lab#time",
+   "visual": "diagram",
    "narration": {
     "en": "Every extra hour of screens comes from sleep, play or family.",
     "hi": "स्क्रीन का हर अतिरिक्त घंटा नींद, खेल या परिवार से आता है।",
     "hinglish": "Screen ka har extra ghanta neend, khel ya family se aata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sleep",
+      "label": {
+       "en": "Sleep",
+       "hi": "नींद",
+       "hinglish": "Sleep"
+      },
+      "icon": "😴",
+      "note": {
+       "en": "the biggest block",
+       "hi": "सबसे बड़ा हिस्सा",
+       "hinglish": "sabse bada block"
+      }
+     },
+     {
+      "id": "school",
+      "label": {
+       "en": "School",
+       "hi": "स्कूल",
+       "hinglish": "School"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "lessons and travel",
+       "hi": "पढ़ाई और आना-जाना",
+       "hinglish": "lessons aur travel"
+      }
+     },
+     {
+      "id": "study",
+      "label": {
+       "en": "Homework",
+       "hi": "गृहकार्य",
+       "hinglish": "Homework"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "study time",
+       "hi": "पढ़ने का समय",
+       "hinglish": "study time"
+      }
+     },
+     {
+      "id": "play",
+      "label": {
+       "en": "Play and exercise",
+       "hi": "खेल और व्यायाम",
+       "hinglish": "Play aur exercise"
+      },
+      "icon": "⚽",
+      "note": {
+       "en": "moving the body",
+       "hi": "शरीर चलाना",
+       "hinglish": "body ko move karna"
+      }
+     },
+     {
+      "id": "screen",
+      "label": {
+       "en": "Screens for fun",
+       "hi": "मनोरंजन की स्क्रीन",
+       "hinglish": "Fun ke liye screens"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "what is left over",
+       "hi": "जो बचे",
+       "hinglish": "jo bache"
+      }
+     },
+     {
+      "id": "fam",
+      "label": {
+       "en": "Family and meals",
+       "hi": "परिवार और भोजन",
+       "hinglish": "Family aur meals"
+      },
+      "icon": "👨‍👩‍👧",
+      "note": {
+       "en": "time with people",
+       "hi": "लोगों के साथ समय",
+       "hinglish": "logon ke saath time"
+      }
+     },
+     {
+      "id": "tot",
+      "label": {
+       "en": "Total",
+       "hi": "कुल",
+       "hinglish": "Total"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "must equal 24 hours",
+       "hi": "24 घंटे होना चाहिए",
+       "hinglish": "24 hours hona chahiye"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sleep",
+      "school",
+      "study"
+     ],
+     [
+      "play",
+      "screen",
+      "fam"
+     ],
+     [
+      "tot"
+     ]
+    ],
+    "links": []
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with sleep, the biggest block of a healthy day.",
+      "hi": "स्वस्थ दिन के सबसे बड़े हिस्से, नींद, से शुरू करो।",
+      "hinglish": "Healthy din ke sabse bade block, sleep, se shuru karo."
+     },
+     "focus": "sleep",
+     "values": {
+      "sleep": "9 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "School takes its fixed hours.",
+      "hi": "स्कूल अपने तय घंटे लेता है।",
+      "hinglish": "School apne fixed hours leta hai."
+     },
+     "focus": "school",
+     "values": {
+      "school": "6 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "Add time for homework.",
+      "hi": "गृहकार्य के लिए समय जोड़ो।",
+      "hinglish": "Homework ke liye time jodo."
+     },
+     "focus": "study",
+     "values": {
+      "study": "2 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "Protect time for play and exercise.",
+      "hi": "खेल और व्यायाम का समय बचाओ।",
+      "hinglish": "Play aur exercise ka time bachao."
+     },
+     "focus": "play",
+     "values": {
+      "play": "3 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "Screens for fun get only what remains, because every extra hour comes from somewhere else.",
+      "hi": "मनोरंजन की स्क्रीन को सिर्फ़ बचा समय मिलता है, क्योंकि हर अतिरिक्त घंटा कहीं और से कटता है।",
+      "hinglish": "Fun ke liye screens ko sirf bacha time milta hai, kyunki har extra ghanta kahin aur se katta hai."
+     },
+     "focus": "screen",
+     "values": {
+      "screen": "2 h",
+      "fam": "2 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "An example plan: 9 + 6 + 2 + 3 + 2 + 2 add up to exactly 24 hours.",
+      "hi": "एक उदाहरण योजना: 9 + 6 + 2 + 3 + 2 + 2 ठीक 24 घंटे होते हैं।",
+      "hinglish": "Ek example plan: 9 + 6 + 2 + 3 + 2 + 2 theek 24 hours hote hain."
+     },
+     "focus": "tot",
+     "values": {
+      "tot": "24 h"
+     }
+    }
+   ]
   },
   {
    "step": 3,

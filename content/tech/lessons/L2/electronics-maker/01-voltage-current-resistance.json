@@ -181,12 +181,170 @@
     "hi": "लैब में वोल्टेज और प्रतिरोध खिसकाओ और इलेक्ट्रॉनों को तेज़ या धीमा होते देखो।",
     "hinglish": "Lab mein voltage aur resistance slide karo aur electrons ko tez ya dheema hote dekho."
    },
-   "visual": "lab:circuit-lab#ohm",
+   "visual": "diagram",
    "narration": {
     "en": "Double the voltage → double the current. Double the resistance → half the current.",
     "hi": "वोल्टेज दोगुना → धारा दोगुनी। प्रतिरोध दोगुना → धारा आधी।",
     "hinglish": "Voltage double → current double. Resistance double → current aadha."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bat",
+      "label": {
+       "en": "Voltage (V)",
+       "hi": "वोल्टेज (V)",
+       "hinglish": "Voltage (V)"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "the push on the electrons",
+       "hi": "इलेक्ट्रॉनों पर धक्का",
+       "hinglish": "electrons par dhakka"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Resistance (R)",
+       "hi": "प्रतिरोध (R)",
+       "hinglish": "Resistance (R)"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "how much the path resists",
+       "hi": "रास्ता कितना रोकता है",
+       "hinglish": "raasta kitna rokta hai"
+      }
+     },
+     {
+      "id": "cur",
+      "label": {
+       "en": "Current (I)",
+       "hi": "धारा (I)",
+       "hinglish": "Current (I)"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "electrons flowing per second",
+       "hi": "प्रति सेकंड बहते इलेक्ट्रॉन",
+       "hinglish": "per second behte electrons"
+      }
+     },
+     {
+      "id": "law",
+      "label": {
+       "en": "Ohm's law",
+       "hi": "ओम का नियम",
+       "hinglish": "Ohm's law"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "I = V ÷ R",
+       "hi": "I = V ÷ R",
+       "hinglish": "I = V ÷ R"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bat",
+      "res"
+     ],
+     [
+      "cur",
+      "law"
+     ]
+    ],
+    "links": [
+     {
+      "from": "bat",
+      "to": "cur",
+      "label": {
+       "en": "pushes",
+       "hi": "धकेलता है",
+       "hinglish": "push karta hai"
+      }
+     },
+     {
+      "from": "res",
+      "to": "cur",
+      "label": {
+       "en": "limits",
+       "hi": "सीमित करता है",
+       "hinglish": "limit karta hai"
+      }
+     },
+     {
+      "from": "cur",
+      "to": "law",
+      "label": {
+       "en": "follows",
+       "hi": "पालन करती है",
+       "hinglish": "follow karti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Voltage is the push; take 3 V.",
+      "hi": "वोल्टेज धक्का है; मान लो 3 V।",
+      "hinglish": "Voltage push hai; maan lo 3 V."
+     },
+     "focus": "bat",
+     "values": {
+      "bat": "3 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "Resistance holds back the flow; take 100 Ω.",
+      "hi": "प्रतिरोध बहाव को रोकता है; मान लो 100 Ω।",
+      "hinglish": "Resistance flow ko rokta hai; maan lo 100 Ω."
+     },
+     "focus": "res",
+     "values": {
+      "res": "100 Ω"
+     }
+    },
+    {
+     "narration": {
+      "en": "Current is V ÷ R = 3 ÷ 100 = 0.03 A, which is 30 mA.",
+      "hi": "धारा V ÷ R = 3 ÷ 100 = 0.03 A, यानी 30 mA।",
+      "hinglish": "Current V ÷ R = 3 ÷ 100 = 0.03 A, yaani 30 mA."
+     },
+     "focus": "cur",
+     "values": {
+      "cur": "30 mA"
+     }
+    },
+    {
+     "narration": {
+      "en": "Double the voltage to 6 V and the current doubles.",
+      "hi": "वोल्टेज दोगुना 6 V करो तो धारा दोगुनी हो जाती है।",
+      "hinglish": "Voltage double karke 6 V karo toh current double ho jaata hai."
+     },
+     "focus": "bat",
+     "values": {
+      "bat": "6 V",
+      "cur": "60 mA"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now double the resistance to 200 Ω and the current halves.",
+      "hi": "अब प्रतिरोध दोगुना 200 Ω करो तो धारा आधी हो जाती है।",
+      "hinglish": "Ab resistance double karke 200 Ω karo toh current aadhi ho jaati hai."
+     },
+     "focus": "res",
+     "values": {
+      "res": "200 Ω",
+      "cur": "30 mA"
+     }
+    }
+   ]
   }
  ],
  "play": {

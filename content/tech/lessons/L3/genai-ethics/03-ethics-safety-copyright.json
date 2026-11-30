@@ -146,12 +146,203 @@
     "hi": "लगभग हर ढाँचे में पाँच सिद्धांत हैं: निष्पक्षता, पारदर्शिता, निजता, सुरक्षा और जवाबदेही।",
     "hinglish": "Lagbhag har framework mein paanch principles hain: fairness, transparency, privacy, safety aur accountability."
    },
-   "visual": "anim:five-pillars",
+   "visual": "diagram",
    "narration": {
     "en": "Five principles appear in almost every framework: fairness, transparency, privacy, safety and accountability.",
     "hi": "लगभग हर ढाँचे में पाँच सिद्धांत हैं: निष्पक्षता, पारदर्शिता, निजता, सुरक्षा और जवाबदेही।",
     "hinglish": "Lagbhag har framework mein paanch principles hain: fairness, transparency, privacy, safety aur accountability."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ai",
+      "label": {
+       "en": "AI system",
+       "hi": "AI सिस्टम",
+       "hinglish": "AI system"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "must meet all five",
+       "hi": "पाँचों पूरे करने होंगे",
+       "hinglish": "paanchon poore karne honge"
+      }
+     },
+     {
+      "id": "fair",
+      "label": {
+       "en": "Fairness",
+       "hi": "निष्पक्षता",
+       "hinglish": "Fairness"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "no group is treated worse",
+       "hi": "किसी समूह से बुरा व्यवहार नहीं",
+       "hinglish": "kisi group se bura behaviour nahi"
+      }
+     },
+     {
+      "id": "trans",
+      "label": {
+       "en": "Transparency",
+       "hi": "पारदर्शिता",
+       "hinglish": "Transparency"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "people can see why",
+       "hi": "लोग कारण देख सकें",
+       "hinglish": "log reason dekh sakein"
+      }
+     },
+     {
+      "id": "priv",
+      "label": {
+       "en": "Privacy",
+       "hi": "निजता",
+       "hinglish": "Privacy"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "personal data protected",
+       "hi": "निजी डेटा सुरक्षित",
+       "hinglish": "personal data safe"
+      }
+     },
+     {
+      "id": "safe",
+      "label": {
+       "en": "Safety",
+       "hi": "सुरक्षा",
+       "hinglish": "Safety"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "avoids harm",
+       "hi": "नुकसान से बचाव",
+       "hinglish": "harm se bachav"
+      }
+     },
+     {
+      "id": "acc",
+      "label": {
+       "en": "Accountability",
+       "hi": "जवाबदेही",
+       "hinglish": "Accountability"
+      },
+      "icon": "🧾",
+      "note": {
+       "en": "a person answers for it",
+       "hi": "कोई व्यक्ति जवाबदेह",
+       "hinglish": "koi person jawabdeh"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ai"
+     ],
+     [
+      "fair",
+      "trans",
+      "priv"
+     ],
+     [
+      "safe",
+      "acc"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ai",
+      "to": "fair",
+      "label": {
+       "en": "pillar 1",
+       "hi": "स्तंभ 1",
+       "hinglish": "pillar 1"
+      }
+     },
+     {
+      "from": "ai",
+      "to": "trans",
+      "label": {
+       "en": "pillar 2",
+       "hi": "स्तंभ 2",
+       "hinglish": "pillar 2"
+      }
+     },
+     {
+      "from": "ai",
+      "to": "priv",
+      "label": {
+       "en": "pillar 3",
+       "hi": "स्तंभ 3",
+       "hinglish": "pillar 3"
+      }
+     },
+     {
+      "from": "ai",
+      "to": "safe",
+      "label": {
+       "en": "pillar 4",
+       "hi": "स्तंभ 4",
+       "hinglish": "pillar 4"
+      }
+     },
+     {
+      "from": "ai",
+      "to": "acc",
+      "label": {
+       "en": "pillar 5",
+       "hi": "स्तंभ 5",
+       "hinglish": "pillar 5"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Fairness: results should not be worse for people because of language, gender or region.",
+      "hi": "निष्पक्षता: भाषा, लिंग या क्षेत्र के कारण नतीजे ख़राब न हों।",
+      "hinglish": "Fairness: language, gender ya region ki wajah se results kharab na hon।"
+     },
+     "focus": "fair"
+    },
+    {
+     "narration": {
+      "en": "Transparency: people should know AI is used and why it decided as it did.",
+      "hi": "पारदर्शिता: लोगों को पता हो कि AI लगा है और उसने ऐसा क्यों तय किया।",
+      "hinglish": "Transparency: logon ko pata ho AI use hua aur usne aisa kyun decide kiya।"
+     },
+     "focus": "trans"
+    },
+    {
+     "narration": {
+      "en": "Privacy: collect only the data needed and protect it.",
+      "hi": "निजता: सिर्फ़ ज़रूरी डेटा लो और उसे सुरक्षित रखो।",
+      "hinglish": "Privacy: sirf zaroori data lo aur use protect karo।"
+     },
+     "focus": "priv"
+    },
+    {
+     "narration": {
+      "en": "Safety: test for harm before and after release.",
+      "hi": "सुरक्षा: रिलीज़ से पहले और बाद नुकसान की जाँच करो।",
+      "hinglish": "Safety: release se pehle aur baad harm test karo।"
+     },
+     "focus": "safe"
+    },
+    {
+     "narration": {
+      "en": "Accountability: a named person or company answers when it goes wrong.",
+      "hi": "जवाबदेही: गड़बड़ होने पर कोई नामित व्यक्ति या कंपनी जवाब दे।",
+      "hinglish": "Accountability: gadbad hone par koi named person ya company jawab de।"
+     },
+     "focus": "acc"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +351,186 @@
     "hi": "सुरक्षा आज के दुरुपयोग (ठगी, डीपफ़ेक, असुरक्षित सलाह) से लेकर बहुत सक्षम सिस्टमों को मानवीय इरादे के अनुरूप रखने के दीर्घकालिक सवाल तक है।",
     "hinglish": "Safety aaj ke misuse (scams, deepfakes, unsafe advice) se lekar bahut capable systems ko human intent ke saath aligned rakhne ke long-term sawaal tak hai."
    },
-   "visual": "anim:safety-spectrum",
+   "visual": "diagram",
    "narration": {
     "en": "Safety ranges from today's misuse (scams, deepfakes, unsafe advice) to the long-term question of keeping very capable systems aligned with human intent.",
     "hi": "सुरक्षा आज के दुरुपयोग (ठगी, डीपफ़ेक, असुरक्षित सलाह) से लेकर बहुत सक्षम सिस्टमों को मानवीय इरादे के अनुरूप रखने के दीर्घकालिक सवाल तक है।",
     "hinglish": "Safety aaj ke misuse (scams, deepfakes, unsafe advice) se lekar bahut capable systems ko human intent ke saath aligned rakhne ke long-term sawaal tak hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "now",
+      "label": {
+       "en": "Today's misuse",
+       "hi": "आज का दुरुपयोग",
+       "hinglish": "Today's misuse"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "scams, deepfakes, unsafe advice",
+       "hi": "ठगी, डीपफ़ेक, असुरक्षित सलाह",
+       "hinglish": "scams, deepfakes, unsafe advice"
+      }
+     },
+     {
+      "id": "bias",
+      "label": {
+       "en": "Errors and bias",
+       "hi": "गलतियाँ और पक्षपात",
+       "hinglish": "Errors and bias"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "wrong or unfair outputs",
+       "hi": "गलत या अनुचित नतीजे",
+       "hinglish": "wrong ya unfair outputs"
+      }
+     },
+     {
+      "id": "auto",
+      "label": {
+       "en": "Autonomous agents",
+       "hi": "स्वायत्त एजेंट",
+       "hinglish": "Autonomous agents"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "act with little human review",
+       "hi": "कम मानव जाँच के साथ काम",
+       "hinglish": "kam human review ke saath kaam"
+      }
+     },
+     {
+      "id": "align",
+      "label": {
+       "en": "Alignment",
+       "hi": "अलाइनमेंट",
+       "hinglish": "Alignment"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "goals match human intent",
+       "hi": "लक्ष्य मानवीय इरादे से मेल खाएँ",
+       "hinglish": "goals human intent se match karein"
+      }
+     },
+     {
+      "id": "ctrl",
+      "label": {
+       "en": "Safeguards",
+       "hi": "सुरक्षा उपाय",
+       "hinglish": "Safeguards"
+      },
+      "icon": "🧰",
+      "note": {
+       "en": "testing, limits, oversight",
+       "hi": "परीक्षण, सीमाएँ, निगरानी",
+       "hinglish": "testing, limits, oversight"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "now",
+      "bias",
+      "auto"
+     ],
+     [
+      "align",
+      "ctrl"
+     ]
+    ],
+    "links": [
+     {
+      "from": "now",
+      "to": "bias",
+      "label": {
+       "en": "grows into",
+       "hi": "बढ़कर",
+       "hinglish": "badhkar"
+      }
+     },
+     {
+      "from": "bias",
+      "to": "auto",
+      "label": {
+       "en": "more capable →",
+       "hi": "और सक्षम →",
+       "hinglish": "aur capable →"
+      }
+     },
+     {
+      "from": "auto",
+      "to": "align",
+      "label": {
+       "en": "raises the question of",
+       "hi": "सवाल उठाता है",
+       "hinglish": "sawal uthata hai"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "now",
+      "label": {
+       "en": "reduce",
+       "hi": "घटाते हैं",
+       "hinglish": "kam karte hain"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "align",
+      "label": {
+       "en": "support",
+       "hi": "सहारा देते हैं",
+       "hinglish": "support karte hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Near term: criminals use AI for scams and deepfakes, and chatbots can give unsafe advice.",
+      "hi": "निकट भविष्य: अपराधी ठगी और डीपफ़ेक के लिए AI लगाते हैं, चैटबॉट असुरक्षित सलाह दे सकते हैं।",
+      "hinglish": "Near term: criminals scams aur deepfakes ke liye AI lagate hain, chatbots unsafe advice de sakte hain।"
+     },
+     "focus": "now"
+    },
+    {
+     "narration": {
+      "en": "Models also make confident mistakes and can treat groups unfairly.",
+      "hi": "मॉडल आत्मविश्वास से गलतियाँ भी करते हैं और समूहों से अनुचित व्यवहार कर सकते हैं।",
+      "hinglish": "Models confident mistakes bhi karte hain aur groups se unfair ho sakte hain।"
+     },
+     "focus": "bias"
+    },
+    {
+     "narration": {
+      "en": "As systems get more capable and act on their own, mistakes matter more.",
+      "hi": "जैसे-जैसे सिस्टम सक्षम होकर खुद काम करते हैं, गलतियाँ ज़्यादा मायने रखती हैं।",
+      "hinglish": "Jaise systems capable hokar khud kaam karte hain, mistakes zyada matter karti hain।"
+     },
+     "focus": "auto"
+    },
+    {
+     "narration": {
+      "en": "Alignment asks how to keep a very capable system doing what humans actually intend.",
+      "hi": "अलाइनमेंट पूछता है कि बहुत सक्षम सिस्टम को वही करता कैसे रखें जो इंसान चाहते हैं।",
+      "hinglish": "Alignment poochta hai ki bahut capable system ko wahi karta kaise rakhein jo humans chahte hain।"
+     },
+     "focus": "align"
+    },
+    {
+     "narration": {
+      "en": "Testing, limits and human oversight help at every point on this spectrum.",
+      "hi": "परीक्षण, सीमाएँ और मानव निगरानी इस पूरे स्पेक्ट्रम में काम आती हैं।",
+      "hinglish": "Testing, limits aur human oversight is poore spectrum mein kaam aate hain।"
+     },
+     "focus": "ctrl"
+    }
+   ]
   },
   {
    "step": 3,
@@ -174,12 +539,186 @@
     "hi": "कॉपीराइट: मॉडल लोगों की बनाई किताबों, कला और कोड से सीखते हैं। भारत समेत दुनिया भर की अदालतें अब तय कर रही हैं क्या अनुमत है।",
     "hinglish": "Copyright: models logon ki banaayi kitaabon, art aur code se seekhte hain. India samet duniya bhar ki courts ab decide kar rahi hain kya allowed hai."
    },
-   "visual": "anim:copyright-scales",
+   "visual": "diagram",
    "narration": {
     "en": "Copyright: models learn from books, art and code made by people. Courts worldwide, including in India, are now deciding what is allowed.",
     "hi": "कॉपीराइट: मॉडल लोगों की बनाई किताबों, कला और कोड से सीखते हैं। भारत समेत दुनिया भर की अदालतें अब तय कर रही हैं क्या अनुमत है।",
     "hinglish": "Copyright: models logon ki banaayi kitaabon, art aur code se seekhte hain. India samet duniya bhar ki courts ab decide kar rahi hain kya allowed hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "work",
+      "label": {
+       "en": "Creators' work",
+       "hi": "रचनाकारों का काम",
+       "hinglish": "Creators' work"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "books, art, code",
+       "hi": "किताबें, कला, कोड",
+       "hinglish": "books, art, code"
+      }
+     },
+     {
+      "id": "train",
+      "label": {
+       "en": "Model training",
+       "hi": "मॉडल ट्रेनिंग",
+       "hinglish": "Model training"
+      },
+      "icon": "🏋️",
+      "note": {
+       "en": "copies data to learn patterns",
+       "hi": "पैटर्न सीखने को डेटा लेता है",
+       "hinglish": "patterns seekhne ko data leta hai"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Model output",
+       "hi": "मॉडल का आउटपुट",
+       "hinglish": "Model output"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "new text or image",
+       "hi": "नया पाठ या चित्र",
+       "hinglish": "naya text ya image"
+      }
+     },
+     {
+      "id": "court",
+      "label": {
+       "en": "Courts and law",
+       "hi": "अदालतें और कानून",
+       "hinglish": "Courts and law"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "what is fair use or dealing?",
+       "hi": "क्या उचित उपयोग है?",
+       "hinglish": "kya fair use/dealing hai?"
+      }
+     },
+     {
+      "id": "rule",
+      "label": {
+       "en": "Likely outcome",
+       "hi": "संभावित नतीजा",
+       "hinglish": "Likely outcome"
+      },
+      "icon": "🤝",
+      "note": {
+       "en": "licences, opt-outs, credit",
+       "hi": "लाइसेंस, ऑप्ट-आउट, श्रेय",
+       "hinglish": "licences, opt-outs, credit"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "work",
+      "train",
+      "out"
+     ],
+     [
+      "court",
+      "rule"
+     ]
+    ],
+    "links": [
+     {
+      "from": "work",
+      "to": "train",
+      "label": {
+       "en": "learned from",
+       "hi": "से सीखा",
+       "hinglish": "se seekha"
+      }
+     },
+     {
+      "from": "train",
+      "to": "out",
+      "label": {
+       "en": "produces",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     },
+     {
+      "from": "work",
+      "to": "court",
+      "label": {
+       "en": "owners ask",
+       "hi": "मालिक पूछते हैं",
+       "hinglish": "owners poochte hain"
+      }
+     },
+     {
+      "from": "out",
+      "to": "court",
+      "label": {
+       "en": "is it a copy?",
+       "hi": "क्या यह नकल है?",
+       "hinglish": "kya yeh copy hai?"
+      }
+     },
+     {
+      "from": "court",
+      "to": "rule",
+      "label": {
+       "en": "decides",
+       "hi": "तय करती है",
+       "hinglish": "decide karti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "People wrote the books, drew the art and wrote the code that models learn from.",
+      "hi": "किताबें, कला और कोड लोगों ने बनाए हैं, जिनसे मॉडल सीखते हैं।",
+      "hinglish": "Books, art aur code logon ne banaye hain, jinse models seekhte hain।"
+     },
+     "focus": "work"
+    },
+    {
+     "narration": {
+      "en": "Training makes copies of this material to learn patterns.",
+      "hi": "ट्रेनिंग में पैटर्न सीखने के लिए इस सामग्री की प्रतियाँ बनती हैं।",
+      "hinglish": "Training mein patterns seekhne ke liye is material ki copies banti hain।"
+     },
+     "focus": "train"
+    },
+    {
+     "narration": {
+      "en": "The output may be new, or in rare cases close to the original.",
+      "hi": "आउटपुट नया हो सकता है, या कभी-कभी मूल के बहुत करीब।",
+      "hinglish": "Output naya ho sakta hai, ya kabhi-kabhi original ke bahut kareeb।"
+     },
+     "focus": "out"
+    },
+    {
+     "narration": {
+      "en": "Courts, including in India, are deciding whether such use is allowed.",
+      "hi": "भारत समेत अदालतें तय कर रही हैं कि ऐसा उपयोग अनुमत है या नहीं।",
+      "hinglish": "India sameet courts decide kar rahi hain ki aisa use allowed hai ya nahi।"
+     },
+     "focus": "court"
+    },
+    {
+     "narration": {
+      "en": "Until settled, many companies use licences and let creators opt out.",
+      "hi": "जब तक फ़ैसला नहीं होता, कई कंपनियाँ लाइसेंस लेती हैं और रचनाकारों को ऑप्ट-आउट देती हैं।",
+      "hinglish": "Jab tak settle nahi hota, kai companies licences leti hain aur creators ko opt-out deti hain।"
+     },
+     "focus": "rule"
+    }
+   ]
   }
  ],
  "play": {

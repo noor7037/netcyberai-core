@@ -205,12 +205,174 @@
     "hi": "एक सर्वर एक साथ हज़ारों क्लाइंट को जवाब दे सकता है; लोकप्रिय ऐप हज़ारों सर्वर उपयोग करते हैं।",
     "hinglish": "Ek server ek saath hazaaron clients ko jawab de sakta hai; popular apps hazaaron servers use karte hain."
    },
-   "visual": "lab:packet-tracer",
+   "visual": "diagram",
    "narration": {
     "en": "In the packet tracer, the chat server passes packets between you and Riya.",
     "hi": "पैकेट ट्रेसर में चैट सर्वर आपके और रिया के बीच पैकेट पहुँचाता है।",
     "hinglish": "Packet tracer mein chat server aapke aur Riya ke beech packets pahunchata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "you",
+      "label": {
+       "en": "You (client)",
+       "hi": "आप (क्लाइंट)",
+       "hinglish": "Aap (client)"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "sends a chat message",
+       "hi": "चैट संदेश भेजते हैं",
+       "hinglish": "chat message bhejte ho"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "Chat server",
+       "hi": "चैट सर्वर",
+       "hinglish": "Chat server"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "passes packets between clients",
+       "hi": "क्लाइंटों के बीच पैकेट पहुँचाता है",
+       "hinglish": "clients ke beech packets pahunchata hai"
+      }
+     },
+     {
+      "id": "riya",
+      "label": {
+       "en": "Riya (client)",
+       "hi": "रिया (क्लाइंट)",
+       "hinglish": "Riya (client)"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "receives the message",
+       "hi": "संदेश पाती है",
+       "hinglish": "message receive karti hai"
+      }
+     },
+     {
+      "id": "lb",
+      "label": {
+       "en": "Load balancer",
+       "hi": "लोड बैलेंसर",
+       "hinglish": "Load balancer"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "shares clients among servers",
+       "hi": "क्लाइंटों को सर्वरों में बाँटता है",
+       "hinglish": "clients ko servers mein baantta hai"
+      }
+     },
+     {
+      "id": "farm",
+      "label": {
+       "en": "Many servers",
+       "hi": "कई सर्वर",
+       "hinglish": "Many servers"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "popular apps use thousands",
+       "hi": "लोकप्रिय ऐप हज़ारों इस्तेमाल करते हैं",
+       "hinglish": "popular apps hazaaron use karte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "you",
+      "server",
+      "riya"
+     ],
+     [
+      "lb",
+      "farm"
+     ]
+    ],
+    "links": [
+     {
+      "from": "you",
+      "to": "server",
+      "label": {
+       "en": "request packet",
+       "hi": "अनुरोध पैकेट",
+       "hinglish": "request packet"
+      }
+     },
+     {
+      "from": "server",
+      "to": "riya",
+      "label": {
+       "en": "forwards packet",
+       "hi": "पैकेट आगे भेजता है",
+       "hinglish": "packet forward karta hai"
+      }
+     },
+     {
+      "from": "lb",
+      "to": "farm",
+      "label": {
+       "en": "spreads load",
+       "hi": "भार बाँटता है",
+       "hinglish": "load baantta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You type a message; your phone, the client, packs it into a packet addressed to the chat server.",
+      "hi": "आप संदेश लिखते हैं; आपका फ़ोन, यानी क्लाइंट, उसे चैट सर्वर के पते वाले पैकेट में बाँधता है।",
+      "hinglish": "Aap message likhte ho; aapka phone, yaani client, use chat server ke address wale packet mein pack karta hai."
+     },
+     "focus": "you"
+    },
+    {
+     "narration": {
+      "en": "The chat server reads the packet and sees it is meant for Riya.",
+      "hi": "चैट सर्वर पैकेट पढ़ता है और देखता है कि वह रिया के लिए है।",
+      "hinglish": "Chat server packet padhta hai aur dekhta hai ki woh Riya ke liye hai."
+     },
+     "focus": "server",
+     "values": {
+      "server": "packet: you → Riya"
+     }
+    },
+    {
+     "narration": {
+      "en": "It forwards the packet and Riya's phone shows your message.",
+      "hi": "वह पैकेट आगे भेजता है और रिया का फ़ोन आपका संदेश दिखाता है।",
+      "hinglish": "Woh packet aage bhejta hai aur Riya ka phone aapka message dikhata hai."
+     },
+     "focus": "riya",
+     "values": {
+      "riya": "message shown"
+     }
+    },
+    {
+     "narration": {
+      "en": "One server can answer thousands of clients, but when too many arrive a load balancer takes over.",
+      "hi": "एक सर्वर हज़ारों क्लाइंटों को जवाब दे सकता है, पर बहुत ज़्यादा आएँ तो लोड बैलेंसर सँभालता है।",
+      "hinglish": "Ek server hazaaron clients ko jawab de sakta hai, par bahut zyada aayein toh load balancer sambhalta hai."
+     },
+     "focus": "lb"
+    },
+    {
+     "narration": {
+      "en": "It sends each new client to a different server, which is how popular apps serve millions.",
+      "hi": "वह हर नए क्लाइंट को अलग सर्वर पर भेजता है, इसी तरह लोकप्रिय ऐप करोड़ों को सेवा देते हैं।",
+      "hinglish": "Woh har naye client ko alag server par bhejta hai, isi tarah popular apps millions ko serve karte hain."
+     },
+     "focus": "farm"
+    }
+   ]
   }
  ],
  "play": {

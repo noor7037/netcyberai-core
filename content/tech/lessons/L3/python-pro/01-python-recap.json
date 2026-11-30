@@ -143,12 +143,119 @@
     "hi": "marks = [72, 85, 91, 64] — चार int की सूची। total = 0 संचायक शुरू करता है।",
     "hinglish": "marks = [72, 85, 91, 64] — chaar int ki list. total = 0 accumulator shuru karta hai."
    },
-   "visual": "anim:list-boxes",
+   "visual": "diagram",
    "narration": {
     "en": "marks = [72, 85, 91, 64] — a list of four ints. total = 0 starts an accumulator.",
     "hi": "marks = [72, 85, 91, 64] — चार int की सूची। total = 0 संचायक शुरू करता है।",
     "hinglish": "marks = [72, 85, 91, 64] — chaar int ki list. total = 0 accumulator shuru karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "marks",
+      "label": {
+       "en": "marks list",
+       "hi": "marks सूची",
+       "hinglish": "marks list"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "marks = [72, 85, 91, 64]",
+       "hi": "marks = [72, 85, 91, 64]",
+       "hinglish": "marks = [72, 85, 91, 64]"
+      }
+     },
+     {
+      "id": "total",
+      "label": {
+       "en": "total (accumulator)",
+       "hi": "total (जोड़ने वाला)",
+       "hinglish": "total (accumulator)"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "starts at 0, collects the running sum",
+       "hi": "0 से शुरू, चलता जोड़ जमा करता है",
+       "hinglish": "0 se shuru, chalta sum jama karta hai"
+      }
+     },
+     {
+      "id": "loop",
+      "label": {
+       "en": "for loop",
+       "hi": "for लूप",
+       "hinglish": "for loop"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "visits each mark once",
+       "hi": "हर marks पर एक बार जाता है",
+       "hinglish": "har mark par ek baar jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "marks"
+     ],
+     [
+      "loop",
+      "total"
+     ]
+    ],
+    "links": [
+     {
+      "from": "marks",
+      "to": "loop",
+      "label": {
+       "en": "next item",
+       "hi": "अगला तत्व",
+       "hinglish": "agla item"
+      }
+     },
+     {
+      "from": "loop",
+      "to": "total",
+      "label": {
+       "en": "total += m",
+       "hi": "total += m",
+       "hinglish": "total += m"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A list holds four ints in order: 72, 85, 91, 64.",
+      "hi": "list में चार पूर्णांक क्रम से हैं: 72, 85, 91, 64।",
+      "hinglish": "List mein chaar ints order mein hain: 72, 85, 91, 64."
+     },
+     "focus": "marks"
+    },
+    {
+     "narration": {
+      "en": "total = 0 makes an accumulator that starts empty.",
+      "hi": "total = 0 एक खाली जोड़ने वाला बनाता है।",
+      "hinglish": "total = 0 ek khaali accumulator banata hai."
+     },
+     "focus": "total",
+     "values": {
+      "total": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "The loop adds 72, then 85, then 91, then 64 into total.",
+      "hi": "लूप 72, फिर 85, 91 और 64 को total में जोड़ता है।",
+      "hinglish": "Loop 72, phir 85, 91 aur 64 ko total mein jodta hai."
+     },
+     "focus": "loop",
+     "values": {
+      "total": "72 → 157 → 248 → 312"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -171,12 +278,146 @@
     "hi": "total / len(marks) देता है 78.0 — / हमेशा float देता है; // पूर्णांक तक घटाता है।",
     "hinglish": "total / len(marks) deta hai 78.0 — / hamesha float deta hai; // int tak neeche karta hai."
    },
-   "visual": "anim:divide",
+   "visual": "diagram",
    "narration": {
     "en": "total / len(marks) gives 78.0 — / always returns a float; // floors to an int.",
     "hi": "total / len(marks) देता है 78.0 — / हमेशा float देता है; // पूर्णांक तक घटाता है।",
     "hinglish": "total / len(marks) deta hai 78.0 — / hamesha float deta hai; // int tak neeche karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "total",
+      "label": {
+       "en": "total = 312",
+       "hi": "total = 312",
+       "hinglish": "total = 312"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "the sum of the marks",
+       "hi": "marks का जोड़",
+       "hinglish": "marks ka sum"
+      }
+     },
+     {
+      "id": "len",
+      "label": {
+       "en": "len(marks) = 4",
+       "hi": "len(marks) = 4",
+       "hinglish": "len(marks) = 4"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "how many items",
+       "hi": "कितने तत्व",
+       "hinglish": "kitne items"
+      }
+     },
+     {
+      "id": "slash",
+      "label": {
+       "en": "/ true division",
+       "hi": "/ सच्चा भाग",
+       "hinglish": "/ true division"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "always gives a float",
+       "hi": "हमेशा float देता है",
+       "hinglish": "hamesha float deta hai"
+      }
+     },
+     {
+      "id": "floor",
+      "label": {
+       "en": "// floor division",
+       "hi": "// फ़्लोर भाग",
+       "hinglish": "// floor division"
+      },
+      "icon": "🪜",
+      "note": {
+       "en": "rounds down to an int",
+       "hi": "नीचे गोल कर int देता है",
+       "hinglish": "neeche round karke int deta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "total",
+      "len"
+     ],
+     [
+      "slash",
+      "floor"
+     ]
+    ],
+    "links": [
+     {
+      "from": "total",
+      "to": "slash",
+      "label": {
+       "en": "312 / 4",
+       "hi": "312 / 4",
+       "hinglish": "312 / 4"
+      }
+     },
+     {
+      "from": "len",
+      "to": "slash",
+      "label": {
+       "en": "÷ 4",
+       "hi": "÷ 4",
+       "hinglish": "÷ 4"
+      }
+     },
+     {
+      "from": "total",
+      "to": "floor",
+      "label": {
+       "en": "312 // 4",
+       "hi": "312 // 4",
+       "hinglish": "312 // 4"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "312 / 4 gives 78.0, a float, even when the answer is whole.",
+      "hi": "312 / 4 का उत्तर 78.0 है, float, भले ही पूर्ण संख्या हो।",
+      "hinglish": "312 / 4 ka answer 78.0 hai, float, chahe poori sankhya ho."
+     },
+     "focus": "slash",
+     "values": {
+      "slash": "78.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "312 // 4 floors the result to the int 78.",
+      "hi": "312 // 4 नतीजे को नीचे गोल कर int 78 देता है।",
+      "hinglish": "312 // 4 result ko neeche round karke int 78 deta hai."
+     },
+     "focus": "floor",
+     "values": {
+      "floor": "78"
+     }
+    },
+    {
+     "narration": {
+      "en": "With 313 // 4 the answer would still be 78: floor drops the .25.",
+      "hi": "313 // 4 भी 78 ही देता: floor .25 हटा देता है।",
+      "hinglish": "313 // 4 bhi 78 hi deta: floor .25 hata deta hai."
+     },
+     "focus": "floor",
+     "values": {
+      "floor": "313 // 4 = 78"
+     }
+    }
+   ]
   },
   {
    "step": 4,
@@ -185,12 +426,147 @@
     "hi": "if avg >= 75: एक शाखा चुनता है। if / elif / else में से एक ही चलती है।",
     "hinglish": "if avg >= 75: ek branch chunta hai. if / elif / else mein se ek hi chalti hai."
    },
-   "visual": "anim:branch",
+   "visual": "diagram",
    "narration": {
     "en": "if avg >= 75: picks one branch. Only one of if / elif / else ever runs.",
     "hi": "if avg >= 75: एक शाखा चुनता है। if / elif / else में से एक ही चलती है।",
     "hinglish": "if avg >= 75: ek branch chunta hai. if / elif / else mein se ek hi chalti hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "test",
+      "label": {
+       "en": "avg >= 75 ?",
+       "hi": "avg >= 75 ?",
+       "hinglish": "avg >= 75 ?"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "the condition is checked top to bottom",
+       "hi": "शर्त ऊपर से नीचे जाँची जाती है",
+       "hinglish": "condition upar se neeche check hoti hai"
+      }
+     },
+     {
+      "id": "yes",
+      "label": {
+       "en": "if branch",
+       "hi": "if शाखा",
+       "hinglish": "if branch"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "runs when the test is True",
+       "hi": "test True हो तो चलती है",
+       "hinglish": "test True ho to chalti hai"
+      }
+     },
+     {
+      "id": "elif",
+      "label": {
+       "en": "elif branch",
+       "hi": "elif शाखा",
+       "hinglish": "elif branch"
+      },
+      "icon": "↪️",
+      "note": {
+       "en": "next test, only if the first failed",
+       "hi": "पहला फेल हो तभी अगली जाँच",
+       "hinglish": "pehla fail ho tabhi agli check"
+      }
+     },
+     {
+      "id": "else",
+      "label": {
+       "en": "else branch",
+       "hi": "else शाखा",
+       "hinglish": "else branch"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "runs when nothing above matched",
+       "hi": "ऊपर कुछ न मिले तब चलती है",
+       "hinglish": "upar kuch na mile tab chalti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "test"
+     ],
+     [
+      "yes",
+      "elif",
+      "else"
+     ]
+    ],
+    "links": [
+     {
+      "from": "test",
+      "to": "yes",
+      "label": {
+       "en": "True",
+       "hi": "True",
+       "hinglish": "True"
+      }
+     },
+     {
+      "from": "test",
+      "to": "elif",
+      "label": {
+       "en": "False",
+       "hi": "False",
+       "hinglish": "False"
+      }
+     },
+     {
+      "from": "elif",
+      "to": "else",
+      "label": {
+       "en": "False",
+       "hi": "False",
+       "hinglish": "False"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Python evaluates avg >= 75 first. Here avg is 78.0.",
+      "hi": "Python पहले avg >= 75 जाँचता है। यहाँ avg 78.0 है।",
+      "hinglish": "Python pehle avg >= 75 check karta hai. Yahan avg 78.0 hai."
+     },
+     "focus": "test",
+     "values": {
+      "test": "78.0 >= 75"
+     }
+    },
+    {
+     "narration": {
+      "en": "It is True, so the if branch runs.",
+      "hi": "यह True है, इसलिए if शाखा चलती है।",
+      "hinglish": "Yeh True hai, isliye if branch chalti hai."
+     },
+     "focus": "yes",
+     "values": {
+      "yes": "runs"
+     }
+    },
+    {
+     "narration": {
+      "en": "elif and else are skipped. Only one branch ever runs.",
+      "hi": "elif और else छोड़ दिए जाते हैं। केवल एक शाखा चलती है।",
+      "hinglish": "elif aur else skip ho jaate hain. Sirf ek branch chalti hai."
+     },
+     "focus": "elif",
+     "values": {
+      "elif": "skipped",
+      "else": "skipped"
+     }
+    }
+   ]
   }
  ],
  "play": {

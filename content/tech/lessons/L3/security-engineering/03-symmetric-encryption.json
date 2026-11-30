@@ -147,12 +147,153 @@
     "hi": "सीज़र हर अक्षर को कुंजी से खिसकाता है: कुंजी 3 पर A→D, B→E। जूलियस सीज़र ने इसे 2,000 साल पहले इस्तेमाल किया।",
     "hinglish": "Caesar har letter ko key se khiskata hai: key 3 par A→D, B→E. Julius Caesar ne ise 2,000 saal pehle use kiya."
    },
-   "visual": "anim:caesar-wheel",
+   "visual": "diagram",
    "narration": {
     "en": "Caesar shifts every letter by a key: with key 3, A→D, B→E. Julius Caesar used this over 2,000 years ago.",
     "hi": "सीज़र हर अक्षर को कुंजी से खिसकाता है: कुंजी 3 पर A→D, B→E। जूलियस सीज़र ने इसे 2,000 साल पहले इस्तेमाल किया।",
     "hinglish": "Caesar har letter ko key se khiskata hai: key 3 par A→D, B→E. Julius Caesar ne ise 2,000 saal pehle use kiya."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "plain",
+      "label": {
+       "en": "plaintext HELLO",
+       "hi": "plaintext HELLO",
+       "hinglish": "plaintext HELLO"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "readable message",
+       "hi": "पढ़ने योग्य संदेश",
+       "hinglish": "readable message"
+      }
+     },
+     {
+      "id": "key",
+      "label": {
+       "en": "key = 3",
+       "hi": "key = 3",
+       "hinglish": "key = 3"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "shift each letter by 3",
+       "hi": "हर अक्षर 3 आगे",
+       "hinglish": "har letter 3 aage"
+      }
+     },
+     {
+      "id": "wheel",
+      "label": {
+       "en": "Caesar wheel",
+       "hi": "Caesar पहिया",
+       "hinglish": "Caesar wheel"
+      },
+      "icon": "🎡",
+      "note": {
+       "en": "A→D, B→E, C→F…",
+       "hi": "A→D, B→E, C→F…",
+       "hinglish": "A→D, B→E, C→F…"
+      }
+     },
+     {
+      "id": "cipher",
+      "label": {
+       "en": "ciphertext KHOOR",
+       "hi": "ciphertext KHOOR",
+       "hinglish": "ciphertext KHOOR"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "scrambled message",
+       "hi": "गड़बड़ संदेश",
+       "hinglish": "scrambled message"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "plain",
+      "key"
+     ],
+     [
+      "wheel"
+     ],
+     [
+      "cipher"
+     ]
+    ],
+    "links": [
+     {
+      "from": "plain",
+      "to": "wheel",
+      "label": {
+       "en": "each letter",
+       "hi": "हर अक्षर",
+       "hinglish": "har letter"
+      }
+     },
+     {
+      "from": "key",
+      "to": "wheel",
+      "label": {
+       "en": "shift by",
+       "hi": "इतना खिसकाओ",
+       "hinglish": "itna khiskao"
+      }
+     },
+     {
+      "from": "wheel",
+      "to": "cipher",
+      "label": {
+       "en": "output",
+       "hi": "नतीजा",
+       "hinglish": "output"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with the readable message HELLO.",
+      "hi": "पढ़ने योग्य संदेश HELLO से शुरू करो।",
+      "hinglish": "Readable message HELLO se shuru karo."
+     },
+     "focus": "plain"
+    },
+    {
+     "narration": {
+      "en": "The shared secret key is 3.",
+      "hi": "साझा गुप्त key 3 है।",
+      "hinglish": "Shared secret key 3 hai."
+     },
+     "focus": "key",
+     "values": {
+      "key": "3"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each letter moves three places: H→K, E→H, L→O, L→O, O→R.",
+      "hi": "हर अक्षर तीन जगह खिसकता है: H→K, E→H, L→O, L→O, O→R।",
+      "hinglish": "Har letter teen jagah khisakta hai: H→K, E→H, L→O, L→O, O→R."
+     },
+     "focus": "wheel"
+    },
+    {
+     "narration": {
+      "en": "The ciphertext is KHOOR. Shifting back by 3 decrypts it.",
+      "hi": "ciphertext KHOOR है। 3 पीछे खिसकाने से वापस मिलता है।",
+      "hinglish": "Ciphertext KHOOR hai. 3 peeche khiskane se wapas milta hai."
+     },
+     "focus": "cipher",
+     "values": {
+      "cipher": "KHOOR"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -161,12 +302,162 @@
     "hi": "सिर्फ़ 25 कुंजियों के साथ, हमलावर सब आज़मा लेता है — या अक्षर गिनता है, क्योंकि अंग्रेज़ी में E सबसे आम है।",
     "hinglish": "Sirf 25 keys ke saath, attacker sab try kar leta hai — ya letters ginta hai, kyunki English mein E sabse common hai."
    },
-   "visual": "anim:freq-bars",
+   "visual": "diagram",
    "narration": {
     "en": "With only 25 keys, an attacker just tries them all — or counts letters, since E is the most common in English.",
     "hi": "सिर्फ़ 25 कुंजियों के साथ, हमलावर सब आज़मा लेता है — या अक्षर गिनता है, क्योंकि अंग्रेज़ी में E सबसे आम है।",
     "hinglish": "Sirf 25 keys ke saath, attacker sab try kar leta hai — ya letters ginta hai, kyunki English mein E sabse common hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "cipher",
+      "label": {
+       "en": "ciphertext",
+       "hi": "ciphertext",
+       "hinglish": "ciphertext"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "the attacker only has this",
+       "hi": "हमलावर के पास सिर्फ़ यही है",
+       "hinglish": "attacker ke paas sirf yahi hai"
+      }
+     },
+     {
+      "id": "brute",
+      "label": {
+       "en": "try all 25 keys",
+       "hi": "सब 25 keys आज़माओ",
+       "hinglish": "try all 25 keys"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "a computer does it instantly",
+       "hi": "कंप्यूटर तुरंत कर देता है",
+       "hinglish": "computer turant kar deta hai"
+      }
+     },
+     {
+      "id": "freq",
+      "label": {
+       "en": "count letters",
+       "hi": "अक्षर गिनो",
+       "hinglish": "count letters"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "E is most common in English",
+       "hi": "अंग्रेज़ी में E सबसे आम है",
+       "hinglish": "English mein E sabse common hai"
+      }
+     },
+     {
+      "id": "broke",
+      "label": {
+       "en": "cipher broken",
+       "hi": "cipher टूटा",
+       "hinglish": "cipher broken"
+      },
+      "icon": "💥",
+      "note": {
+       "en": "plaintext recovered",
+       "hi": "plaintext मिल गया",
+       "hinglish": "plaintext mil gaya"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cipher"
+     ],
+     [
+      "brute",
+      "freq"
+     ],
+     [
+      "broke"
+     ]
+    ],
+    "links": [
+     {
+      "from": "cipher",
+      "to": "brute",
+      "label": {
+       "en": "method 1",
+       "hi": "तरीक़ा 1",
+       "hinglish": "method 1"
+      }
+     },
+     {
+      "from": "cipher",
+      "to": "freq",
+      "label": {
+       "en": "method 2",
+       "hi": "तरीक़ा 2",
+       "hinglish": "method 2"
+      }
+     },
+     {
+      "from": "brute",
+      "to": "broke",
+      "label": {
+       "en": "reads sense",
+       "hi": "अर्थ दिखता है",
+       "hinglish": "sense dikhta hai"
+      }
+     },
+     {
+      "from": "freq",
+      "to": "broke",
+      "label": {
+       "en": "most common = E",
+       "hi": "सबसे आम = E",
+       "hinglish": "sabse common = E"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An attacker sees only the ciphertext, not the key.",
+      "hi": "हमलावर सिर्फ़ ciphertext देखता है, key नहीं।",
+      "hinglish": "Attacker sirf ciphertext dekhta hai, key nahi."
+     },
+     "focus": "cipher"
+    },
+    {
+     "narration": {
+      "en": "With only 25 possible shifts, trying them all takes no time.",
+      "hi": "सिर्फ़ 25 संभावित खिसकाव हैं, सब आज़माने में समय नहीं लगता।",
+      "hinglish": "Sirf 25 possible shifts hain, sab try karne mein time nahi lagta."
+     },
+     "focus": "brute",
+     "values": {
+      "brute": "25 keys"
+     }
+    },
+    {
+     "narration": {
+      "en": "Or count letters: the most common one probably stands for E.",
+      "hi": "या अक्षर गिनो: सबसे आम शायद E है।",
+      "hinglish": "Ya letters gino: sabse common shayad E hai."
+     },
+     "focus": "freq",
+     "values": {
+      "freq": "top letter ≈ E"
+     }
+    },
+    {
+     "narration": {
+      "en": "Either way the message is recovered. A small key space is weak.",
+      "hi": "दोनों तरह संदेश मिल जाता है। छोटा key space कमज़ोर है।",
+      "hinglish": "Dono tarah message mil jaata hai. Chhota key space weak hai."
+     },
+     "focus": "broke"
+    }
+   ]
   },
   {
    "step": 3,
@@ -189,12 +480,188 @@
     "hi": "AES-128 में 2^128 कुंजियाँ हैं। एक खरब कुंजी प्रति सेकंड आज़माने पर भी ब्रह्मांड की उम्र से कहीं ज़्यादा समय लगेगा।",
     "hinglish": "AES-128 mein 2^128 keys hain. Ek trillion keys per second try karne par bhi universe ki umar se kahin zyaada time lagega."
    },
-   "visual": "anim:aes-rounds",
+   "visual": "diagram",
    "narration": {
     "en": "AES-128 has 2^128 keys. Trying a trillion keys a second would still take far longer than the age of the universe.",
     "hi": "AES-128 में 2^128 कुंजियाँ हैं। एक खरब कुंजी प्रति सेकंड आज़माने पर भी ब्रह्मांड की उम्र से कहीं ज़्यादा समय लगेगा।",
     "hinglish": "AES-128 mein 2^128 keys hain. Ek trillion keys per second try karne par bhi universe ki umar se kahin zyaada time lagega."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "plain",
+      "label": {
+       "en": "plaintext block",
+       "hi": "plaintext block",
+       "hinglish": "plaintext block"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "16 bytes at a time",
+       "hi": "एक बार में 16 bytes",
+       "hinglish": "ek baar mein 16 bytes"
+      }
+     },
+     {
+      "id": "key",
+      "label": {
+       "en": "128-bit key",
+       "hi": "128-bit key",
+       "hinglish": "128-bit key"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "2^128 possible keys",
+       "hi": "2^128 संभावित keys",
+       "hinglish": "2^128 possible keys"
+      }
+     },
+     {
+      "id": "rounds",
+      "label": {
+       "en": "10 rounds",
+       "hi": "10 चक्र",
+       "hinglish": "10 rounds"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "substitute, shift, mix, add key",
+       "hi": "बदलो, खिसकाओ, मिलाओ, key जोड़ो",
+       "hinglish": "substitute, shift, mix, key add"
+      }
+     },
+     {
+      "id": "cipher",
+      "label": {
+       "en": "ciphertext block",
+       "hi": "ciphertext block",
+       "hinglish": "ciphertext block"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "looks random",
+       "hi": "यादृच्छिक दिखता है",
+       "hinglish": "random dikhta hai"
+      }
+     },
+     {
+      "id": "brute",
+      "label": {
+       "en": "guess every key",
+       "hi": "हर key का अनुमान",
+       "hinglish": "har key ka guess"
+      },
+      "icon": "⏳",
+      "note": {
+       "en": "a trillion a second still takes ~10^19 years",
+       "hi": "प्रति सेकंड खरब पर भी ~10^19 साल",
+       "hinglish": "ek trillion per second par bhi ~10^19 saal"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "plain",
+      "key"
+     ],
+     [
+      "rounds"
+     ],
+     [
+      "cipher",
+      "brute"
+     ]
+    ],
+    "links": [
+     {
+      "from": "plain",
+      "to": "rounds",
+      "label": {
+       "en": "enter",
+       "hi": "प्रवेश",
+       "hinglish": "enter"
+      }
+     },
+     {
+      "from": "key",
+      "to": "rounds",
+      "label": {
+       "en": "mixed in each round",
+       "hi": "हर चक्र में मिलती है",
+       "hinglish": "har round mein milti hai"
+      }
+     },
+     {
+      "from": "rounds",
+      "to": "cipher",
+      "label": {
+       "en": "output",
+       "hi": "नतीजा",
+       "hinglish": "output"
+      }
+     },
+     {
+      "from": "cipher",
+      "to": "brute",
+      "label": {
+       "en": "attacker",
+       "hi": "हमलावर",
+       "hinglish": "attacker"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "AES encrypts the message in blocks of 16 bytes.",
+      "hi": "AES संदेश को 16 bytes के blocks में एन्क्रिप्ट करता है।",
+      "hinglish": "AES message ko 16 bytes ke blocks mein encrypt karta hai."
+     },
+     "focus": "plain"
+    },
+    {
+     "narration": {
+      "en": "A 128-bit key gives 2^128 possible keys, about 3.4 × 10^38.",
+      "hi": "128-bit key से 2^128 संभावित keys, लगभग 3.4 × 10^38।",
+      "hinglish": "128-bit key se 2^128 possible keys, lagbhag 3.4 × 10^38."
+     },
+     "focus": "key",
+     "values": {
+      "key": "2^128 keys"
+     }
+    },
+    {
+     "narration": {
+      "en": "Ten rounds of substitute, shift, mix and add-key scramble every block.",
+      "hi": "दस चक्र बदलना, खिसकाना, मिलाना और key जोड़ना हर block को गड़बड़ करते हैं।",
+      "hinglish": "Das rounds substitute, shift, mix aur add-key har block ko scramble karte hain."
+     },
+     "focus": "rounds",
+     "values": {
+      "rounds": "round 1 … 10"
+     }
+    },
+    {
+     "narration": {
+      "en": "The ciphertext looks like random bytes.",
+      "hi": "ciphertext यादृच्छिक bytes जैसा दिखता है।",
+      "hinglish": "Ciphertext random bytes jaisa dikhta hai."
+     },
+     "focus": "cipher"
+    },
+    {
+     "narration": {
+      "en": "Even a trillion guesses a second needs about 10^19 years, far longer than the universe's age.",
+      "hi": "खरब अनुमान प्रति सेकंड पर भी लगभग 10^19 साल लगें, ब्रह्मांड की उम्र से बहुत ज़्यादा।",
+      "hinglish": "Ek trillion guesses per second par bhi lagbhag 10^19 saal lagenge, universe ki umar se bahut zyada."
+     },
+     "focus": "brute",
+     "values": {
+      "brute": "~10^19 years"
+     }
+    }
+   ]
   }
  ],
  "play": {

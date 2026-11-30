@@ -155,12 +155,220 @@
     "hi": "OS ऐप्स के बीच CPU बाँटता है, हर एक को मेमोरी देता है, फ़ाइलें सहेजता है, और विंडो व सूचनाएँ दिखाता है।",
     "hinglish": "OS apps ke beech CPU baantta hai, har ek ko memory deta hai, files save karta hai, aur windows aur notifications dikhata hai."
    },
-   "visual": "lab:os-sim#tasks",
+   "visual": "diagram",
    "narration": {
     "en": "Open three apps in the simulator and watch the OS give each one a slice of CPU and RAM.",
     "hi": "सिम्युलेटर में तीन ऐप खोलो और देखो OS हर एक को CPU और RAM का हिस्सा कैसे देता है।",
     "hinglish": "Simulator mein teen apps kholo aur dekho OS har ek ko CPU aur RAM ka hissa kaise deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "apps",
+      "label": {
+       "en": "Apps",
+       "hi": "ऐप्स",
+       "hinglish": "Apps"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "browser, game, music",
+       "hi": "ब्राउज़र, गेम, संगीत",
+       "hinglish": "browser, game, music"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "the manager of the device",
+       "hi": "डिवाइस का प्रबंधक",
+       "hinglish": "device ka manager"
+      }
+     },
+     {
+      "id": "cpu",
+      "label": {
+       "en": "CPU",
+       "hi": "CPU",
+       "hinglish": "CPU"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "shared in tiny time slices",
+       "hi": "छोटे समय-टुकड़ों में बाँटा जाता है",
+       "hinglish": "chhote time slices mein baanta jaata hai"
+      }
+     },
+     {
+      "id": "ram",
+      "label": {
+       "en": "RAM",
+       "hi": "RAM",
+       "hinglish": "RAM"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "a separate area for each app",
+       "hi": "हर ऐप के लिए अलग हिस्सा",
+       "hinglish": "har app ke liye alag hissa"
+      }
+     },
+     {
+      "id": "storage",
+      "label": {
+       "en": "Storage",
+       "hi": "स्टोरेज",
+       "hinglish": "Storage"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "files are saved here",
+       "hi": "फ़ाइलें यहाँ सेव होती हैं",
+       "hinglish": "files yahan save hoti hain"
+      }
+     },
+     {
+      "id": "screen",
+      "label": {
+       "en": "Screen",
+       "hi": "स्क्रीन",
+       "hinglish": "Screen"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "windows and notifications",
+       "hi": "विंडो और नोटिफ़िकेशन",
+       "hinglish": "windows aur notifications"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "apps"
+     ],
+     [
+      "os"
+     ],
+     [
+      "cpu",
+      "ram",
+      "storage",
+      "screen"
+     ]
+    ],
+    "links": [
+     {
+      "from": "apps",
+      "to": "os",
+      "label": {
+       "en": "ask for resources",
+       "hi": "संसाधन माँगते हैं",
+       "hinglish": "resources maangte hain"
+      }
+     },
+     {
+      "from": "os",
+      "to": "cpu",
+      "label": {
+       "en": "time slices",
+       "hi": "समय-टुकड़े",
+       "hinglish": "time slices"
+      }
+     },
+     {
+      "from": "os",
+      "to": "ram",
+      "label": {
+       "en": "memory",
+       "hi": "मेमोरी",
+       "hinglish": "memory"
+      }
+     },
+     {
+      "from": "os",
+      "to": "storage",
+      "label": {
+       "en": "save and open",
+       "hi": "सेव और खोलना",
+       "hinglish": "save aur open"
+      }
+     },
+     {
+      "from": "os",
+      "to": "screen",
+      "label": {
+       "en": "draw",
+       "hi": "दिखाना",
+       "hinglish": "draw"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Three apps are open and each wants the CPU, memory and the screen.",
+      "hi": "तीन ऐप खुले हैं और हर एक को CPU, मेमोरी और स्क्रीन चाहिए।",
+      "hinglish": "Teen apps khule hain aur har ek ko CPU, memory aur screen chahiye."
+     },
+     "focus": "apps",
+     "values": {
+      "apps": "3 open"
+     }
+    },
+    {
+     "narration": {
+      "en": "They never talk to the hardware directly. The OS decides who gets what.",
+      "hi": "वे हार्डवेयर से सीधे बात नहीं करते। OS तय करता है किसे क्या मिलेगा।",
+      "hinglish": "Woh hardware se seedhe baat nahi karte. OS decide karta hai kisko kya milega."
+     },
+     "focus": "os"
+    },
+    {
+     "narration": {
+      "en": "The OS gives each app a slice of CPU time, switching so fast it looks simultaneous.",
+      "hi": "OS हर ऐप को CPU समय का टुकड़ा देता है और इतनी तेज़ी से बदलता है कि एक साथ लगता है।",
+      "hinglish": "OS har app ko CPU time ka slice deta hai aur itni tezi se badalta hai ki ek saath lagta hai."
+     },
+     "focus": "cpu",
+     "values": {
+      "cpu": "A → B → C → A"
+     }
+    },
+    {
+     "narration": {
+      "en": "It gives each app its own area of RAM so they do not overwrite each other.",
+      "hi": "वह हर ऐप को RAM का अपना हिस्सा देता है ताकि वे एक-दूसरे को न बदलें।",
+      "hinglish": "Woh har app ko RAM ka apna hissa deta hai taaki woh ek-doosre ko overwrite na karein."
+     },
+     "focus": "ram",
+     "values": {
+      "ram": "separate areas"
+     }
+    },
+    {
+     "narration": {
+      "en": "It saves and finds your files on storage.",
+      "hi": "वह आपकी फ़ाइलें स्टोरेज में सेव करता और ढूँढता है।",
+      "hinglish": "Woh aapki files storage mein save karta aur dhundta hai."
+     },
+     "focus": "storage"
+    },
+    {
+     "narration": {
+      "en": "And it draws the windows and notifications on the screen.",
+      "hi": "और स्क्रीन पर विंडो और नोटिफ़िकेशन दिखाता है।",
+      "hinglish": "Aur screen par windows aur notifications dikhata hai."
+     },
+     "focus": "screen"
+    }
+   ]
   },
   {
    "step": 3,

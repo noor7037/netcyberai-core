@@ -174,12 +174,189 @@
     "hi": "निचले बैंड (700–900 MHz) दूर तक और दीवारों के पार जाते हैं। मध्य बैंड (3.3–3.6 GHz, n78) दूरी और गति में संतुलन रखता है। mmWave (26 GHz) बहुत तेज़ पर कम दूरी वाला है।",
     "hinglish": "Low bands (700–900 MHz) door tak aur deewaron ke paar jaate hain. Mid band (3.3–3.6 GHz, n78) range aur speed mein balance rakhta hai. mmWave (26 GHz) bahut tez par short-range hai."
    },
-   "visual": "anim:band-range",
+   "visual": "diagram",
    "narration": {
     "en": "Low bands (700–900 MHz) travel far and through walls. Mid band (3.3–3.6 GHz, n78) balances range and speed. mmWave (26 GHz) is very fast but short-range.",
     "hi": "निचले बैंड (700–900 MHz) दूर तक और दीवारों के पार जाते हैं। मध्य बैंड (3.3–3.6 GHz, n78) दूरी और गति में संतुलन रखता है। mmWave (26 GHz) बहुत तेज़ पर कम दूरी वाला है।",
     "hinglish": "Low bands (700–900 MHz) door tak aur deewaron ke paar jaate hain. Mid band (3.3–3.6 GHz, n78) range aur speed mein balance rakhta hai. mmWave (26 GHz) bahut tez par short-range hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "low",
+      "label": {
+       "en": "Low band",
+       "hi": "निम्न बैंड",
+       "hinglish": "Low band"
+      },
+      "icon": "🏔️",
+      "note": {
+       "en": "700–900 MHz",
+       "hi": "700–900 MHz",
+       "hinglish": "700–900 MHz"
+      }
+     },
+     {
+      "id": "mid",
+      "label": {
+       "en": "Mid band n78",
+       "hi": "मध्य बैंड n78",
+       "hinglish": "Mid band n78"
+      },
+      "icon": "🏙️",
+      "note": {
+       "en": "3.3–3.6 GHz",
+       "hi": "3.3–3.6 GHz",
+       "hinglish": "3.3–3.6 GHz"
+      }
+     },
+     {
+      "id": "mm",
+      "label": {
+       "en": "mmWave",
+       "hi": "mmWave",
+       "hinglish": "mmWave"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "26 GHz",
+       "hi": "26 GHz",
+       "hinglish": "26 GHz"
+      }
+     },
+     {
+      "id": "tw",
+      "label": {
+       "en": "Tower",
+       "hi": "टावर",
+       "hinglish": "Tower"
+      },
+      "icon": "🗼",
+      "note": {
+       "en": "same site, three choices",
+       "hi": "एक ही जगह, तीन विकल्प",
+       "hinglish": "same site, teen choices"
+      }
+     },
+     {
+      "id": "tr",
+      "label": {
+       "en": "Trade-off",
+       "hi": "समझौता",
+       "hinglish": "Trade-off"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "range against speed",
+       "hi": "दूरी बनाम गति",
+       "hinglish": "range vs speed"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tw"
+     ],
+     [
+      "low",
+      "mid",
+      "mm"
+     ],
+     [
+      "tr"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tw",
+      "to": "low",
+      "label": {
+       "en": "far, walls ok",
+       "hi": "दूर, दीवारें ठीक",
+       "hinglish": "far, walls ok"
+      }
+     },
+     {
+      "from": "tw",
+      "to": "mid",
+      "label": {
+       "en": "balance",
+       "hi": "संतुलन",
+       "hinglish": "balance"
+      }
+     },
+     {
+      "from": "tw",
+      "to": "mm",
+      "label": {
+       "en": "very fast, short",
+       "hi": "बहुत तेज़, छोटी दूरी",
+       "hinglish": "very fast, short"
+      }
+     },
+     {
+      "from": "low",
+      "to": "tr",
+      "label": {
+       "en": "long range, slower",
+       "hi": "लंबी दूरी, धीमा",
+       "hinglish": "long range, slower"
+      }
+     },
+     {
+      "from": "mm",
+      "to": "tr",
+      "label": {
+       "en": "short range, fastest",
+       "hi": "छोटी दूरी, सबसे तेज़",
+       "hinglish": "short range, fastest"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Low bands (700–900 MHz) travel far and pass through walls, but carry less data.",
+      "hi": "निम्न बैंड (700–900 MHz) दूर जाते हैं और दीवारें पार करते हैं, पर कम डेटा ले जाते हैं।",
+      "hinglish": "Low bands (700–900 MHz) door jaate hain aur walls paar karte hain, par kam data le jaate hain।"
+     },
+     "focus": "low",
+     "values": {
+      "low": "long range"
+     }
+    },
+    {
+     "narration": {
+      "en": "The mid band, 3.3–3.6 GHz (n78), balances coverage and speed.",
+      "hi": "मध्य बैंड, 3.3–3.6 GHz (n78), कवरेज और गति का संतुलन देता है।",
+      "hinglish": "Mid band, 3.3–3.6 GHz (n78), coverage aur speed ka balance deta hai।"
+     },
+     "focus": "mid",
+     "values": {
+      "mid": "balanced"
+     }
+    },
+    {
+     "narration": {
+      "en": "mmWave at 26 GHz is very fast but short-range and easily blocked.",
+      "hi": "26 GHz का mmWave बहुत तेज़ है पर कम दूरी का और आसानी से अवरुद्ध होता है।",
+      "hinglish": "26 GHz ka mmWave bahut fast hai par short-range aur aasaani se block hota hai।"
+     },
+     "focus": "mm",
+     "values": {
+      "mm": "short range"
+     }
+    },
+    {
+     "narration": {
+      "en": "Higher frequency means more bandwidth but weaker reach, so networks mix all three.",
+      "hi": "ऊँची आवृत्ति यानी ज़्यादा बैंडविड्थ पर कम पहुँच, इसलिए नेटवर्क तीनों मिलाते हैं।",
+      "hinglish": "Higher frequency matlab zyada bandwidth par kam reach, isliye networks teenon mix karte hain।"
+     },
+     "focus": "tr"
+    }
+   ]
   },
   {
    "step": 4,
@@ -188,12 +365,179 @@
     "hi": "भारत ने 1 अक्टूबर 2022 को 5G शुरू किया और दुनिया के सबसे तेज़ विस्तारों में से एक किया। 5G नेटवर्क स्लाइसिंग जोड़ता है: जैसे एम्बुलेंस और वीडियो के लिए अलग आभासी नेटवर्क।",
     "hinglish": "India ne 1 October 2022 ko 5G launch kiya aur duniya ke sabse tez roll-outs mein se ek kiya. 5G network slicing jodta hai: jaise ambulance aur video ke liye alag virtual networks."
    },
-   "visual": "anim:5g-slices",
+   "visual": "diagram",
    "narration": {
     "en": "India launched 5G on 1 October 2022 and built one of the fastest roll-outs in the world. 5G adds network slicing: separate virtual networks for, say, ambulances and video.",
     "hi": "भारत ने 1 अक्टूबर 2022 को 5G शुरू किया और दुनिया के सबसे तेज़ विस्तारों में से एक किया। 5G नेटवर्क स्लाइसिंग जोड़ता है: जैसे एम्बुलेंस और वीडियो के लिए अलग आभासी नेटवर्क।",
     "hinglish": "India ne 1 October 2022 ko 5G launch kiya aur duniya ke sabse tez roll-outs mein se ek kiya. 5G network slicing jodta hai: jaise ambulance aur video ke liye alag virtual networks."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "net",
+      "label": {
+       "en": "One 5G network",
+       "hi": "एक 5G नेटवर्क",
+       "hinglish": "One 5G network"
+      },
+      "icon": "📡",
+      "note": {
+       "en": "shared radio and core",
+       "hi": "साझा रेडियो और कोर",
+       "hinglish": "shared radio aur core"
+      }
+     },
+     {
+      "id": "s1",
+      "label": {
+       "en": "Slice: ambulances",
+       "hi": "स्लाइस: एम्बुलेंस",
+       "hinglish": "Slice: ambulances"
+      },
+      "icon": "🚑",
+      "note": {
+       "en": "low delay, high reliability",
+       "hi": "कम देरी, ज़्यादा भरोसा",
+       "hinglish": "low delay, high reliability"
+      }
+     },
+     {
+      "id": "s2",
+      "label": {
+       "en": "Slice: video",
+       "hi": "स्लाइस: वीडियो",
+       "hinglish": "Slice: video"
+      },
+      "icon": "🎬",
+      "note": {
+       "en": "high bandwidth",
+       "hi": "ज़्यादा बैंडविड्थ",
+       "hinglish": "high bandwidth"
+      }
+     },
+     {
+      "id": "s3",
+      "label": {
+       "en": "Slice: sensors",
+       "hi": "स्लाइस: सेंसर",
+       "hinglish": "Slice: sensors"
+      },
+      "icon": "🌡️",
+      "note": {
+       "en": "many tiny devices",
+       "hi": "बहुत से छोटे उपकरण",
+       "hinglish": "bahut se chhote devices"
+      }
+     },
+     {
+      "id": "sla",
+      "label": {
+       "en": "Guarantee per slice",
+       "hi": "स्लाइस की गारंटी",
+       "hinglish": "Guarantee per slice"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "separate virtual network",
+       "hi": "अलग वर्चुअल नेटवर्क",
+       "hinglish": "alag virtual network"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "net"
+     ],
+     [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     [
+      "sla"
+     ]
+    ],
+    "links": [
+     {
+      "from": "net",
+      "to": "s1",
+      "label": {
+       "en": "slice 1",
+       "hi": "स्लाइस 1",
+       "hinglish": "slice 1"
+      }
+     },
+     {
+      "from": "net",
+      "to": "s2",
+      "label": {
+       "en": "slice 2",
+       "hi": "स्लाइस 2",
+       "hinglish": "slice 2"
+      }
+     },
+     {
+      "from": "net",
+      "to": "s3",
+      "label": {
+       "en": "slice 3",
+       "hi": "स्लाइस 3",
+       "hinglish": "slice 3"
+      }
+     },
+     {
+      "from": "s1",
+      "to": "sla",
+      "label": {
+       "en": "own rules",
+       "hi": "अपने नियम",
+       "hinglish": "apne rules"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "5G launched in India on 1 October 2022 and spread quickly.",
+      "hi": "भारत में 5G 1 अक्टूबर 2022 को शुरू हुआ और तेज़ी से फैला।",
+      "hinglish": "India mein 5G 1 October 2022 ko shuru hua aur tezi se phaila।"
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "Network slicing carves one physical network into separate virtual networks.",
+      "hi": "नेटवर्क स्लाइसिंग एक भौतिक नेटवर्क को अलग-अलग वर्चुअल नेटवर्क में काटती है।",
+      "hinglish": "Network slicing ek physical network ko alag virtual networks mein kaat deti hai।"
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "An ambulance slice can be tuned for low delay and high reliability.",
+      "hi": "एम्बुलेंस स्लाइस को कम देरी और ज़्यादा भरोसे के लिए ट्यून किया जा सकता है।",
+      "hinglish": "Ambulance slice ko low delay aur high reliability ke liye tune kiya ja sakta hai।"
+     },
+     "focus": "s1"
+    },
+    {
+     "narration": {
+      "en": "A video slice is tuned for bandwidth instead.",
+      "hi": "वीडियो स्लाइस की जगह बैंडविड्थ के लिए ट्यून होता है।",
+      "hinglish": "Video slice bandwidth ke liye tune hota hai।"
+     },
+     "focus": "s2"
+    },
+    {
+     "narration": {
+      "en": "Heavy video traffic then cannot crowd out the ambulances.",
+      "hi": "भारी वीडियो ट्रैफ़िक एम्बुलेंस को दबा नहीं सकता।",
+      "hinglish": "Heavy video traffic ambulances ko dabaa nahi sakta।"
+     },
+     "focus": "sla"
+    }
+   ]
   }
  ],
  "play": {

@@ -145,12 +145,206 @@
     "hi": "छह वक्र: O(1) सपाट, O(log n) लगभग सपाट, O(n) सीधी रेखा, O(n²) वक्र, O(2ⁿ) दीवार।",
     "hinglish": "Chhe curves: O(1) flat, O(log n) lagbhag flat, O(n) seedhi line, O(n²) curve, O(2ⁿ) deewar."
    },
-   "visual": "anim:growth-curves",
+   "visual": "diagram",
    "narration": {
     "en": "Six curves: O(1) flat, O(log n) almost flat, O(n) a straight line, O(n²) a curve, O(2ⁿ) a wall.",
     "hi": "छह वक्र: O(1) सपाट, O(log n) लगभग सपाट, O(n) सीधी रेखा, O(n²) वक्र, O(2ⁿ) दीवार।",
     "hinglish": "Chhe curves: O(1) flat, O(log n) lagbhag flat, O(n) seedhi line, O(n²) curve, O(2ⁿ) deewar."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "c1",
+      "label": {
+       "en": "O(1)",
+       "hi": "O(1)",
+       "hinglish": "O(1)"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "flat: same work for any n",
+       "hi": "सपाट: किसी भी n पर वही काम",
+       "hinglish": "flat: kisi bhi n par wahi kaam"
+      }
+     },
+     {
+      "id": "clog",
+      "label": {
+       "en": "O(log n)",
+       "hi": "O(log n)",
+       "hinglish": "O(log n)"
+      },
+      "icon": "🌱",
+      "note": {
+       "en": "almost flat: halve each step",
+       "hi": "लगभग सपाट: हर कदम पर आधा",
+       "hinglish": "almost flat: har step par aadha"
+      }
+     },
+     {
+      "id": "cn",
+      "label": {
+       "en": "O(n)",
+       "hi": "O(n)",
+       "hinglish": "O(n)"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "straight line: one pass",
+       "hi": "सीधी रेखा: एक पास",
+       "hinglish": "seedhi line: ek pass"
+      }
+     },
+     {
+      "id": "cnlog",
+      "label": {
+       "en": "O(n log n)",
+       "hi": "O(n log n)",
+       "hinglish": "O(n log n)"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "a little steeper than a line",
+       "hi": "रेखा से थोड़ा तीखा",
+       "hinglish": "line se thoda teekha"
+      }
+     },
+     {
+      "id": "cn2",
+      "label": {
+       "en": "O(n²)",
+       "hi": "O(n²)",
+       "hinglish": "O(n²)"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "a curve: nested loops",
+       "hi": "वक्र: भीतर-भीतर लूप",
+       "hinglish": "curve: nested loops"
+      }
+     },
+     {
+      "id": "c2n",
+      "label": {
+       "en": "O(2ⁿ)",
+       "hi": "O(2ⁿ)",
+       "hinglish": "O(2ⁿ)"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "a wall: doubles per extra item",
+       "hi": "दीवार: हर नए तत्व पर दोगुना",
+       "hinglish": "wall: har naye item par double"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "c1",
+      "clog",
+      "cn"
+     ],
+     [
+      "cnlog",
+      "cn2",
+      "c2n"
+     ]
+    ],
+    "links": [
+     {
+      "from": "c1",
+      "to": "clog",
+      "label": {
+       "en": "slower growth to faster",
+       "hi": "धीमी से तेज़ वृद्धि",
+       "hinglish": "dheemi se tez growth"
+      }
+     },
+     {
+      "from": "cn",
+      "to": "cnlog",
+      "label": {
+       "en": "→",
+       "hi": "→",
+       "hinglish": "→"
+      }
+     },
+     {
+      "from": "cn2",
+      "to": "c2n",
+      "label": {
+       "en": "→",
+       "hi": "→",
+       "hinglish": "→"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "O(1) is flat: the work does not grow as n grows.",
+      "hi": "O(1) सपाट है: n बढ़ने पर काम नहीं बढ़ता।",
+      "hinglish": "O(1) flat hai: n badhne par kaam nahi badhta."
+     },
+     "focus": "c1",
+     "values": {
+      "c1": "1 step"
+     }
+    },
+    {
+     "narration": {
+      "en": "O(log n) is almost flat: doubling n adds just one step.",
+      "hi": "O(log n) लगभग सपाट है: n दोगुना करने पर बस एक कदम बढ़ता है।",
+      "hinglish": "O(log n) almost flat hai: n double karne par bas ek step badhta hai."
+     },
+     "focus": "clog",
+     "values": {
+      "clog": "+1 per ×2"
+     }
+    },
+    {
+     "narration": {
+      "en": "O(n) is a straight line: double the items, double the work.",
+      "hi": "O(n) सीधी रेखा है: तत्व दोगुने तो काम दोगुना।",
+      "hinglish": "O(n) seedhi line hai: items double to kaam double."
+     },
+     "focus": "cn",
+     "values": {
+      "cn": "×2 → ×2"
+     }
+    },
+    {
+     "narration": {
+      "en": "O(n log n) is slightly steeper than a line; good sorting sits here.",
+      "hi": "O(n log n) रेखा से थोड़ा तीखा है; अच्छी सॉर्टिंग यहाँ आती है।",
+      "hinglish": "O(n log n) line se thoda teekha hai; achhi sorting yahan aati hai."
+     },
+     "focus": "cnlog"
+    },
+    {
+     "narration": {
+      "en": "O(n²) bends upward: double the items, four times the work.",
+      "hi": "O(n²) ऊपर मुड़ता है: तत्व दोगुने तो काम चार गुना।",
+      "hinglish": "O(n²) upar mudta hai: items double to kaam chaar guna."
+     },
+     "focus": "cn2",
+     "values": {
+      "cn2": "×2 → ×4"
+     }
+    },
+    {
+     "narration": {
+      "en": "O(2ⁿ) is a wall: each extra item doubles the work, so only tiny n is possible.",
+      "hi": "O(2ⁿ) दीवार है: हर अतिरिक्त तत्व काम दोगुना करता है, इसलिए केवल छोटा n चलता है।",
+      "hinglish": "O(2ⁿ) wall hai: har extra item kaam double karta hai, isliye sirf chhota n chalta hai."
+     },
+     "focus": "c2n",
+     "values": {
+      "c2n": "×2 per item"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +353,198 @@
     "hi": "n = 1,000 पर अंतर छोटे हैं। n = 10 लाख पर O(n²) को 10¹² चरण चाहिए — घंटों।",
     "hinglish": "n = 1,000 par gaps chhote hain. n = 10 lakh par O(n²) ko 10¹² steps chahiye — ghante."
    },
-   "visual": "anim:table-blowup",
+   "visual": "diagram",
    "narration": {
     "en": "At n = 1,000 the gaps are small. At n = 10 lakh, O(n²) needs 10¹² steps — hours.",
     "hi": "n = 1,000 पर अंतर छोटे हैं। n = 10 लाख पर O(n²) को 10¹² चरण चाहिए — घंटों।",
     "hinglish": "n = 1,000 par gaps chhote hain. n = 10 lakh par O(n²) ko 10¹² steps chahiye — ghante."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "small",
+      "label": {
+       "en": "n = 1,000",
+       "hi": "n = 1,000",
+       "hinglish": "n = 1,000"
+      },
+      "icon": "🔹",
+      "note": {
+       "en": "the gaps look small",
+       "hi": "अंतर छोटे लगते हैं",
+       "hinglish": "gaps chhote lagte hain"
+      }
+     },
+     {
+      "id": "big",
+      "label": {
+       "en": "n = 10 lakh",
+       "hi": "n = 10 लाख",
+       "hinglish": "n = 10 lakh"
+      },
+      "icon": "🔷",
+      "note": {
+       "en": "1,000,000 items",
+       "hi": "10,00,000 तत्व",
+       "hinglish": "10,00,000 items"
+      }
+     },
+     {
+      "id": "lin",
+      "label": {
+       "en": "O(n)",
+       "hi": "O(n)",
+       "hinglish": "O(n)"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "10 lakh steps: a blink",
+       "hi": "10 लाख कदम: पलक झपकते",
+       "hinglish": "10 lakh steps: palak jhapakte"
+      }
+     },
+     {
+      "id": "sq",
+      "label": {
+       "en": "O(n²)",
+       "hi": "O(n²)",
+       "hinglish": "O(n²)"
+      },
+      "icon": "🐌",
+      "note": {
+       "en": "10¹² steps: hours",
+       "hi": "10¹² कदम: घंटों",
+       "hinglish": "10¹² steps: ghanton"
+      }
+     },
+     {
+      "id": "verdict",
+      "label": {
+       "en": "Algorithm choice matters",
+       "hi": "एल्गोरिदम का चुनाव मायने रखता है",
+       "hinglish": "Algorithm ka chunaav matter karta hai"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "grows with n",
+       "hi": "n के साथ बढ़ता है",
+       "hinglish": "n ke saath badhta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "small",
+      "big"
+     ],
+     [
+      "lin",
+      "sq"
+     ],
+     [
+      "verdict"
+     ]
+    ],
+    "links": [
+     {
+      "from": "small",
+      "to": "lin",
+      "label": {
+       "en": "1,000 steps",
+       "hi": "1,000 कदम",
+       "hinglish": "1,000 steps"
+      }
+     },
+     {
+      "from": "small",
+      "to": "sq",
+      "label": {
+       "en": "10 lakh steps",
+       "hi": "10 लाख कदम",
+       "hinglish": "10 lakh steps"
+      }
+     },
+     {
+      "from": "big",
+      "to": "lin",
+      "label": {
+       "en": "10 lakh steps",
+       "hi": "10 लाख कदम",
+       "hinglish": "10 lakh steps"
+      }
+     },
+     {
+      "from": "big",
+      "to": "sq",
+      "label": {
+       "en": "10¹² steps",
+       "hi": "10¹² कदम",
+       "hinglish": "10¹² steps"
+      }
+     },
+     {
+      "from": "sq",
+      "to": "verdict",
+      "label": {
+       "en": "so choose well",
+       "hi": "इसलिए सोचकर चुनें",
+       "hinglish": "isliye soch kar chuno"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "At n = 1,000, O(n) takes 1,000 steps and O(n²) takes 10 lakh: both finish instantly.",
+      "hi": "n = 1,000 पर O(n) के 1,000 कदम और O(n²) के 10 लाख कदम: दोनों तुरंत पूरे।",
+      "hinglish": "n = 1,000 par O(n) ke 1,000 steps aur O(n²) ke 10 lakh steps: dono turant poore."
+     },
+     "focus": "small",
+     "values": {
+      "lin": "1,000",
+      "sq": "10 lakh"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now take n = 10 lakh, a normal size for a big app.",
+      "hi": "अब n = 10 लाख लें, जो बड़े ऐप के लिए सामान्य है।",
+      "hinglish": "Ab n = 10 lakh lo, jo bade app ke liye normal hai."
+     },
+     "focus": "big"
+    },
+    {
+     "narration": {
+      "en": "O(n) needs 10 lakh steps: a fraction of a second.",
+      "hi": "O(n) को 10 लाख कदम चाहिए: एक सेकंड से कम।",
+      "hinglish": "O(n) ko 10 lakh steps chahiye: ek second se kam."
+     },
+     "focus": "lin",
+     "values": {
+      "lin": "10⁶"
+     }
+    },
+    {
+     "narration": {
+      "en": "O(n²) needs 10¹² steps: at about a billion steps a second that is roughly 17 minutes or more, hours on slower machines.",
+      "hi": "O(n²) को 10¹² कदम चाहिए: लगभग एक अरब कदम प्रति सेकंड पर करीब 17 मिनट या ज़्यादा, धीमी मशीन पर घंटे।",
+      "hinglish": "O(n²) ko 10¹² steps chahiye: lagbhag ek billion steps per second par kareeb 17 minutes ya zyada, slow machine par ghante."
+     },
+     "focus": "sq",
+     "values": {
+      "sq": "10¹²"
+     }
+    },
+    {
+     "narration": {
+      "en": "The gap grows with n, so check the complexity before the data gets big.",
+      "hi": "अंतर n के साथ बढ़ता है, इसलिए डेटा बड़ा होने से पहले जटिलता जाँचें।",
+      "hinglish": "Gap n ke saath badhta hai, isliye data bada hone se pehle complexity check karo."
+     },
+     "focus": "verdict"
+    }
+   ]
   },
   {
    "step": 3,
@@ -187,12 +567,185 @@
     "hi": "बेहतर एल्गोरिदम तेज़ हार्डवेयर से जीतते हैं: बड़े n पर फ़ोन पर O(n log n) सुपरकंप्यूटर पर O(n²) से तेज़।",
     "hinglish": "Behtar algorithms tez hardware se jeet-te hain: bade n par phone par O(n log n) supercomputer par O(n²) se tez."
    },
-   "visual": "anim:phone-vs-super",
+   "visual": "diagram",
    "narration": {
     "en": "Better algorithms beat faster hardware: O(n log n) on a phone beats O(n²) on a supercomputer for big n.",
     "hi": "बेहतर एल्गोरिदम तेज़ हार्डवेयर से जीतते हैं: बड़े n पर फ़ोन पर O(n log n) सुपरकंप्यूटर पर O(n²) से तेज़।",
     "hinglish": "Behtar algorithms tez hardware se jeet-te hain: bade n par phone par O(n log n) supercomputer par O(n²) se tez."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "phone",
+      "label": {
+       "en": "Phone",
+       "hi": "फ़ोन",
+       "hinglish": "Phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "slower hardware",
+       "hi": "धीमा हार्डवेयर",
+       "hinglish": "slow hardware"
+      }
+     },
+     {
+      "id": "super",
+      "label": {
+       "en": "Supercomputer",
+       "hi": "सुपरकंप्यूटर",
+       "hinglish": "Supercomputer"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "much faster hardware",
+       "hi": "बहुत तेज़ हार्डवेयर",
+       "hinglish": "bahut tez hardware"
+      }
+     },
+     {
+      "id": "algo1",
+      "label": {
+       "en": "O(n log n)",
+       "hi": "O(n log n)",
+       "hinglish": "O(n log n)"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "smart algorithm",
+       "hi": "बेहतर एल्गोरिदम",
+       "hinglish": "smart algorithm"
+      }
+     },
+     {
+      "id": "algo2",
+      "label": {
+       "en": "O(n²)",
+       "hi": "O(n²)",
+       "hinglish": "O(n²)"
+      },
+      "icon": "🐢",
+      "note": {
+       "en": "slow algorithm",
+       "hi": "धीमा एल्गोरिदम",
+       "hinglish": "slow algorithm"
+      }
+     },
+     {
+      "id": "win",
+      "label": {
+       "en": "Phone wins for big n",
+       "hi": "बड़े n पर फ़ोन जीतता है",
+       "hinglish": "Bade n par phone jeetta hai"
+      },
+      "icon": "🏆",
+      "note": {
+       "en": "the steps ratio beats the speed ratio",
+       "hi": "कदमों का अनुपात गति के अनुपात से बड़ा",
+       "hinglish": "steps ka ratio speed ratio se bada"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phone",
+      "super"
+     ],
+     [
+      "algo1",
+      "algo2"
+     ],
+     [
+      "win"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phone",
+      "to": "algo1",
+      "label": {
+       "en": "runs",
+       "hi": "चलाता",
+       "hinglish": "chalata hai"
+      }
+     },
+     {
+      "from": "super",
+      "to": "algo2",
+      "label": {
+       "en": "runs",
+       "hi": "चलाता",
+       "hinglish": "chalata hai"
+      }
+     },
+     {
+      "from": "algo1",
+      "to": "win",
+      "label": {
+       "en": "few steps",
+       "hi": "कम कदम",
+       "hinglish": "kam steps"
+      }
+     },
+     {
+      "from": "algo2",
+      "to": "win",
+      "label": {
+       "en": "many steps",
+       "hi": "ज़्यादा कदम",
+       "hinglish": "zyada steps"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A phone is far slower than a supercomputer, but give it the smarter algorithm.",
+      "hi": "फ़ोन सुपरकंप्यूटर से बहुत धीमा है, पर उसे बेहतर एल्गोरिदम दें।",
+      "hinglish": "Phone supercomputer se bahut slow hai, par use smarter algorithm do."
+     },
+     "focus": "phone"
+    },
+    {
+     "narration": {
+      "en": "O(n log n) at n = 10 lakh needs only about 2 crore steps.",
+      "hi": "n = 10 लाख पर O(n log n) को केवल लगभग 2 करोड़ कदम चाहिए।",
+      "hinglish": "n = 10 lakh par O(n log n) ko sirf lagbhag 2 crore steps chahiye."
+     },
+     "focus": "algo1",
+     "values": {
+      "algo1": "~2 × 10⁷"
+     }
+    },
+    {
+     "narration": {
+      "en": "The supercomputer, though fast, is given the O(n²) algorithm.",
+      "hi": "सुपरकंप्यूटर तेज़ है, पर उसे O(n²) एल्गोरिदम दिया गया है।",
+      "hinglish": "Supercomputer tez hai, par use O(n²) algorithm diya gaya hai."
+     },
+     "focus": "super"
+    },
+    {
+     "narration": {
+      "en": "O(n²) at the same n needs 10¹² steps, about 50,000 times more.",
+      "hi": "उसी n पर O(n²) को 10¹² कदम चाहिए, लगभग 50,000 गुना ज़्यादा।",
+      "hinglish": "Usi n par O(n²) ko 10¹² steps chahiye, lagbhag 50,000 guna zyada."
+     },
+     "focus": "algo2",
+     "values": {
+      "algo2": "10¹²"
+     }
+    },
+    {
+     "narration": {
+      "en": "Unless the supercomputer is 50,000 times faster, the phone finishes first.",
+      "hi": "जब तक सुपरकंप्यूटर 50,000 गुना तेज़ न हो, फ़ोन पहले पूरा करता है।",
+      "hinglish": "Jab tak supercomputer 50,000 guna tez na ho, phone pehle poora karta hai."
+     },
+     "focus": "win"
+    }
+   ]
   }
  ],
  "play": {

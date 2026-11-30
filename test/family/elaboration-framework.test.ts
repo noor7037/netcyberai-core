@@ -257,8 +257,9 @@ describe("the reply on screen: five steps, each with a picture, text and voice",
       [...out.matchAll(/data-elab-level="(\w+)"/g)].map((m) => m[1]),
     ).toEqual(["basic", "intermediate", "advanced"]);
     expect(out).toMatch(/data-elab-level="basic" data-lead/);
-    // the whiteboard beside the conversation
-    expect(out).toContain("data-whiteboard");
+    // C560: no side column; every step uses the whole width (its picture beside its words on a wide screen)
+    expect(out).not.toContain("data-whiteboard");
+    expect(out).toMatch(/data-elab-step="1"[^>]*class="grid [^"]*lg:grid-cols-/);
     // the try-it has its choices
     expect([...out.matchAll(/data-elab-option="\d"/g)]).toHaveLength(3);
   });

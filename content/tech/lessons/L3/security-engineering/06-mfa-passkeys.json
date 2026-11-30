@@ -147,12 +147,148 @@
     "hi": "तीन कारक: जो आप जानते हो (पिन), जो आपके पास है (फ़ोन, सुरक्षा कुंजी), जो आप हो (उँगली-छाप)।",
     "hinglish": "Teen factors: jo tum jaante ho (PIN), jo tumhare paas hai (phone, security key), jo tum ho (fingerprint)."
    },
-   "visual": "anim:three-factors",
+   "visual": "diagram",
    "narration": {
     "en": "Three factors: something you know (PIN), something you have (phone, security key), something you are (fingerprint).",
     "hi": "तीन कारक: जो आप जानते हो (पिन), जो आपके पास है (फ़ोन, सुरक्षा कुंजी), जो आप हो (उँगली-छाप)।",
     "hinglish": "Teen factors: jo tum jaante ho (PIN), jo tumhare paas hai (phone, security key), jo tum ho (fingerprint)."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "login",
+      "label": {
+       "en": "login",
+       "hi": "लॉगिन",
+       "hinglish": "login"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "needs more than one proof",
+       "hi": "एक से ज़्यादा प्रमाण चाहिए",
+       "hinglish": "ek se zyada proof chahiye"
+      }
+     },
+     {
+      "id": "know",
+      "label": {
+       "en": "something you know",
+       "hi": "कुछ जो तुम जानते हो",
+       "hinglish": "something you know"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "PIN, password",
+       "hi": "PIN, पासवर्ड",
+       "hinglish": "PIN, password"
+      }
+     },
+     {
+      "id": "have",
+      "label": {
+       "en": "something you have",
+       "hi": "कुछ जो तुम्हारे पास है",
+       "hinglish": "something you have"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "phone, security key",
+       "hi": "फ़ोन, security key",
+       "hinglish": "phone, security key"
+      }
+     },
+     {
+      "id": "are",
+      "label": {
+       "en": "something you are",
+       "hi": "कुछ जो तुम हो",
+       "hinglish": "something you are"
+      },
+      "icon": "👆",
+      "note": {
+       "en": "fingerprint, face",
+       "hi": "उँगली की छाप, चेहरा",
+       "hinglish": "fingerprint, face"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "login"
+     ],
+     [
+      "know",
+      "have",
+      "are"
+     ]
+    ],
+    "links": [
+     {
+      "from": "know",
+      "to": "login",
+      "label": {
+       "en": "factor 1",
+       "hi": "कारक 1",
+       "hinglish": "factor 1"
+      }
+     },
+     {
+      "from": "have",
+      "to": "login",
+      "label": {
+       "en": "factor 2",
+       "hi": "कारक 2",
+       "hinglish": "factor 2"
+      }
+     },
+     {
+      "from": "are",
+      "to": "login",
+      "label": {
+       "en": "factor 3",
+       "hi": "कारक 3",
+       "hinglish": "factor 3"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Knowledge factor: a PIN or password only you know.",
+      "hi": "ज्ञान कारक: PIN या पासवर्ड जो सिर्फ़ तुम जानते हो।",
+      "hinglish": "Knowledge factor: PIN ya password jo sirf tum jaante ho."
+     },
+     "focus": "know"
+    },
+    {
+     "narration": {
+      "en": "Possession factor: your phone or a security key.",
+      "hi": "स्वामित्व कारक: तुम्हारा फ़ोन या security key।",
+      "hinglish": "Possession factor: tumhara phone ya security key."
+     },
+     "focus": "have"
+    },
+    {
+     "narration": {
+      "en": "Inherence factor: your fingerprint or face.",
+      "hi": "स्वाभाविक कारक: तुम्हारी उँगली की छाप या चेहरा।",
+      "hinglish": "Inherence factor: tumhari fingerprint ya face."
+     },
+     "focus": "are"
+    },
+    {
+     "narration": {
+      "en": "MFA combines two different kinds, so one stolen thing is not enough.",
+      "hi": "MFA दो अलग तरह के कारक मिलाता है, इसलिए एक चुराई चीज़ काफ़ी नहीं।",
+      "hinglish": "MFA do alag kism ke factors milata hai, isliye ek churayi cheez kaafi nahi."
+     },
+     "focus": "login",
+     "values": {
+      "login": "2 kinds needed"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -175,12 +311,156 @@
     "hi": "पर कोड फ़िश हो सकते हैं: नक़ली साइट आपका OTP माँगकर तुरंत इस्तेमाल करती है। OTP कभी न बताओ — कोई बैंक या कंपनी उसे नहीं माँगती।",
     "hinglish": "Par codes phish ho sakte hain: nakli site tumhara OTP maangkar turant use karti hai. OTP kabhi mat batao — koi bank ya company use nahi maangti."
    },
-   "visual": "anim:otp-phish",
+   "visual": "diagram",
    "narration": {
     "en": "But codes can be phished: a fake site asks for your OTP and uses it instantly. Never share an OTP — no bank or company asks for it.",
     "hi": "पर कोड फ़िश हो सकते हैं: नक़ली साइट आपका OTP माँगकर तुरंत इस्तेमाल करती है। OTP कभी न बताओ — कोई बैंक या कंपनी उसे नहीं माँगती।",
     "hinglish": "Par codes phish ho sakte hain: nakli site tumhara OTP maangkar turant use karti hai. OTP kabhi mat batao — koi bank ya company use nahi maangti."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "user",
+      "label": {
+       "en": "you",
+       "hi": "तुम",
+       "hinglish": "tum"
+      },
+      "icon": "🧑",
+      "note": {
+       "en": "receive a real OTP by SMS",
+       "hi": "असली OTP SMS से पाते हो",
+       "hinglish": "real OTP SMS se paate ho"
+      }
+     },
+     {
+      "id": "fake",
+      "label": {
+       "en": "fake website",
+       "hi": "नकली वेबसाइट",
+       "hinglish": "fake website"
+      },
+      "icon": "🎭",
+      "note": {
+       "en": "looks like your bank",
+       "hi": "तुम्हारे बैंक जैसी दिखती है",
+       "hinglish": "tumhare bank jaisi dikhti hai"
+      }
+     },
+     {
+      "id": "real",
+      "label": {
+       "en": "real bank site",
+       "hi": "असली बैंक साइट",
+       "hinglish": "real bank site"
+      },
+      "icon": "🏦",
+      "note": {
+       "en": "accepts a valid OTP",
+       "hi": "वैध OTP स्वीकार करती है",
+       "hinglish": "valid OTP accept karti hai"
+      }
+     },
+     {
+      "id": "pass",
+      "label": {
+       "en": "passkey",
+       "hi": "passkey",
+       "hinglish": "passkey"
+      },
+      "icon": "🪪",
+      "note": {
+       "en": "tied to the real site's domain",
+       "hi": "असली साइट के डोमेन से बँधी",
+       "hinglish": "real site ke domain se bandhi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "user",
+      "fake",
+      "real"
+     ],
+     [
+      "pass"
+     ]
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "fake",
+      "label": {
+       "en": "types OTP",
+       "hi": "OTP लिखता है",
+       "hinglish": "OTP likhta hai"
+      }
+     },
+     {
+      "from": "fake",
+      "to": "real",
+      "label": {
+       "en": "relays at once",
+       "hi": "तुरंत आगे भेजती है",
+       "hinglish": "turant aage bhejti hai"
+      }
+     },
+     {
+      "from": "pass",
+      "to": "fake",
+      "label": {
+       "en": "refuses",
+       "hi": "मना करती है",
+       "hinglish": "mana karti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A real OTP arrives on your phone after you tried to log in.",
+      "hi": "लॉगिन की कोशिश के बाद तुम्हारे फ़ोन पर असली OTP आता है।",
+      "hinglish": "Login ki koshish ke baad tumhare phone par real OTP aata hai."
+     },
+     "focus": "user"
+    },
+    {
+     "narration": {
+      "en": "A fake site asks you to type it in, and it looks convincing.",
+      "hi": "नकली साइट उसे लिखने को कहती है, और वह विश्वसनीय दिखती है।",
+      "hinglish": "Fake site use likhne ko kehti hai, aur woh convincing dikhti hai."
+     },
+     "focus": "fake"
+    },
+    {
+     "narration": {
+      "en": "It forwards the code to the real site immediately, so it works for a thief.",
+      "hi": "वह कोड तुरंत असली साइट को भेजती है, इसलिए चोर के लिए चल जाता है।",
+      "hinglish": "Woh code turant real site ko bhejti hai, isliye chor ke liye chal jaata hai."
+     },
+     "focus": "real"
+    },
+    {
+     "narration": {
+      "en": "A passkey only answers the real domain, so a fake site gets nothing.",
+      "hi": "passkey सिर्फ़ असली डोमेन को जवाब देती है, नकली साइट को कुछ नहीं मिलता।",
+      "hinglish": "Passkey sirf real domain ko jawab deti hai, fake site ko kuch nahi milta."
+     },
+     "focus": "pass",
+     "values": {
+      "pass": "domain mismatch: no answer"
+     }
+    },
+    {
+     "narration": {
+      "en": "Rule: never share an OTP. No bank or company will ask you for it.",
+      "hi": "नियम: OTP कभी साझा मत करो। कोई बैंक या कंपनी इसे नहीं माँगती।",
+      "hinglish": "Rule: OTP kabhi share mat karo. Koi bank ya company ise nahi maangti."
+     },
+     "focus": "user"
+    }
+   ]
   },
   {
    "step": 4,

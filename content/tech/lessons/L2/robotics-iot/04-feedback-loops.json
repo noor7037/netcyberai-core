@@ -210,12 +210,205 @@
     "hi": "लाइन फ़ॉलोअर के दो सेंसर रेखा के पास हैं। अगर केवल बायाँ काला देखे, रेखा बाईं ओर है — बाएँ मुड़ो। लैब में प्रोग्राम करो।",
     "hinglish": "Line follower ke do sensors line ke paas hain. Agar sirf left wala kaala dekhe, line left mein hai — left mudo. Lab mein program karo."
    },
-   "visual": "lab:robot-lab#line",
+   "visual": "diagram",
    "narration": {
     "en": "Tiny corrections hundreds of times a second keep it on track.",
     "hi": "सेकंड में सैकड़ों छोटे सुधार उसे ट्रैक पर रखते हैं।",
     "hinglish": "Second mein saikdon chhote corrections use track pe rakhte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ls",
+      "label": {
+       "en": "Left sensor",
+       "hi": "बायाँ सेंसर",
+       "hinglish": "Left sensor"
+      },
+      "icon": "👁️",
+      "note": {
+       "en": "sees black line or white floor",
+       "hi": "काली रेखा या सफ़ेद फर्श देखता है",
+       "hinglish": "black line ya white floor dekhta hai"
+      }
+     },
+     {
+      "id": "rs",
+      "label": {
+       "en": "Right sensor",
+       "hi": "दायाँ सेंसर",
+       "hinglish": "Right sensor"
+      },
+      "icon": "👁️",
+      "note": {
+       "en": "sees black line or white floor",
+       "hi": "काली रेखा या सफ़ेद फर्श देखता है",
+       "hinglish": "black line ya white floor dekhta hai"
+      }
+     },
+     {
+      "id": "ctrl",
+      "label": {
+       "en": "Controller",
+       "hi": "कंट्रोलर",
+       "hinglish": "Controller"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "compares the two readings",
+       "hi": "दोनों रीडिंग की तुलना करता है",
+       "hinglish": "dono readings compare karta hai"
+      }
+     },
+     {
+      "id": "lm",
+      "label": {
+       "en": "Left motor",
+       "hi": "बायाँ मोटर",
+       "hinglish": "Left motor"
+      },
+      "icon": "🌀",
+      "note": {
+       "en": "slows to turn left",
+       "hi": "बाएँ मुड़ने के लिए धीमी",
+       "hinglish": "left mudne ke liye slow"
+      }
+     },
+     {
+      "id": "rm",
+      "label": {
+       "en": "Right motor",
+       "hi": "दायाँ मोटर",
+       "hinglish": "Right motor"
+      },
+      "icon": "🌀",
+      "note": {
+       "en": "keeps its speed",
+       "hi": "अपनी गति रखती है",
+       "hinglish": "apni speed rakhti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ls",
+      "ctrl",
+      "lm"
+     ],
+     [
+      "rs",
+      "rm"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ls",
+      "to": "ctrl",
+      "label": {
+       "en": "reading",
+       "hi": "रीडिंग",
+       "hinglish": "reading"
+      }
+     },
+     {
+      "from": "rs",
+      "to": "ctrl",
+      "label": {
+       "en": "reading",
+       "hi": "रीडिंग",
+       "hinglish": "reading"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "lm",
+      "label": {
+       "en": "speed",
+       "hi": "गति",
+       "hinglish": "speed"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "rm",
+      "label": {
+       "en": "speed",
+       "hi": "गति",
+       "hinglish": "speed"
+      }
+     },
+     {
+      "from": "lm",
+      "to": "ls",
+      "label": {
+       "en": "new position, read again",
+       "hi": "नई स्थिति, फिर पढ़ो",
+       "hinglish": "new position, phir padho"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Both sensors see white, so the line is between them. The robot goes straight.",
+      "hi": "दोनों सेंसर सफ़ेद देखते हैं, तो रेखा बीच में है। रोबोट सीधा चलता है।",
+      "hinglish": "Dono sensors white dekhte hain, to line beech mein hai. Robot seedha chalta hai."
+     },
+     "focus": "ls",
+     "values": {
+      "ls": "white",
+      "rs": "white"
+     }
+    },
+    {
+     "narration": {
+      "en": "The robot drifts and only the left sensor now sees black.",
+      "hi": "रोबोट भटकता है और अब सिर्फ़ बायाँ सेंसर काला देखता है।",
+      "hinglish": "Robot bhatakta hai aur ab sirf left sensor black dekhta hai."
+     },
+     "focus": "ls",
+     "values": {
+      "ls": "black",
+      "rs": "white"
+     }
+    },
+    {
+     "narration": {
+      "en": "The controller concludes that the line is on the left, so it must turn left.",
+      "hi": "कंट्रोलर निष्कर्ष निकालता है कि रेखा बाईं ओर है, इसलिए बाएँ मुड़ना है।",
+      "hinglish": "Controller nikalta hai ki line left mein hai, isliye left mudna hai."
+     },
+     "focus": "ctrl",
+     "values": {
+      "ctrl": "line is left"
+     }
+    },
+    {
+     "narration": {
+      "en": "It slows the left motor while the right keeps its speed.",
+      "hi": "वह बाएँ मोटर को धीमा करता है जबकि दायाँ अपनी गति रखता है।",
+      "hinglish": "Woh left motor ko slow karta hai jabki right apni speed rakhta hai."
+     },
+     "focus": "lm",
+     "values": {
+      "lm": "slow",
+      "rm": "normal"
+     }
+    },
+    {
+     "narration": {
+      "en": "The robot turns back onto the line, and the sensors are read again. Tiny corrections repeat hundreds of times a second.",
+      "hi": "रोबोट वापस रेखा पर मुड़ता है और सेंसर फिर पढ़े जाते हैं। छोटे सुधार एक सेकंड में सैकड़ों बार दोहराते हैं।",
+      "hinglish": "Robot wapas line par mudta hai aur sensors phir padhe jaate hain. Chhote corrections ek second mein sainkdon baar repeat hote hain."
+     },
+     "focus": "ls",
+     "values": {
+      "ls": "white",
+      "rs": "white"
+     }
+    }
+   ]
   },
   {
    "step": 4,

@@ -133,12 +133,151 @@
     "hi": "1950: एलन ट्यूरिंग पूछते हैं \"क्या मशीनें सोच सकती हैं?\" और नकल का खेल प्रस्तावित करते हैं। 1956: डार्टमाउथ कार्यशाला इस क्षेत्र को नाम देती है।",
     "hinglish": "1950: Alan Turing poochhte hain \"Kya machines soch sakti hain?\" aur imitation game propose karte hain. 1956: Dartmouth workshop field ko naam deta hai."
    },
-   "visual": "anim:timeline-1950",
+   "visual": "diagram",
    "narration": {
     "en": "1950: Alan Turing asks \"Can machines think?\" and proposes the imitation game. 1956: the Dartmouth workshop names the field.",
     "hi": "1950: एलन ट्यूरिंग पूछते हैं \"क्या मशीनें सोच सकती हैं?\" और नकल का खेल प्रस्तावित करते हैं। 1956: डार्टमाउथ कार्यशाला इस क्षेत्र को नाम देती है।",
     "hinglish": "1950: Alan Turing poochhte hain \"Kya machines soch sakti hain?\" aur imitation game propose karte hain. 1956: Dartmouth workshop field ko naam deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "t50",
+      "label": {
+       "en": "1950 Turing paper",
+       "hi": "1950 ट्यूरिंग का पेपर",
+       "hinglish": "1950 Turing paper"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "Computing Machinery and Intelligence",
+       "hi": "कंप्यूटिंग मशीनरी एंड इंटेलिजेंस",
+       "hinglish": "Computing Machinery and Intelligence"
+      }
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "Can machines think?",
+       "hi": "क्या मशीनें सोच सकती हैं?",
+       "hinglish": "Kya machines soch sakti hain?"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "Turing's big question",
+       "hi": "ट्यूरिंग का बड़ा सवाल",
+       "hinglish": "Turing ka bada sawaal"
+      }
+     },
+     {
+      "id": "ig",
+      "label": {
+       "en": "Imitation game",
+       "hi": "इमिटेशन गेम",
+       "hinglish": "Imitation game"
+      },
+      "icon": "🎭",
+      "note": {
+       "en": "judge cannot tell machine from human",
+       "hi": "जज मशीन और इंसान में फ़र्क नहीं कर पाता",
+       "hinglish": "judge machine aur insaan mein farq nahi kar paata"
+      }
+     },
+     {
+      "id": "d56",
+      "label": {
+       "en": "1956 Dartmouth",
+       "hi": "1956 डार्टमाउथ",
+       "hinglish": "1956 Dartmouth"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "workshop names the field",
+       "hi": "कार्यशाला ने क्षेत्र को नाम दिया",
+       "hinglish": "workshop ne field ko naam diya"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "t50",
+      "d56"
+     ],
+     [
+      "q",
+      "ig"
+     ]
+    ],
+    "links": [
+     {
+      "from": "t50",
+      "to": "q",
+      "label": {
+       "en": "asks",
+       "hi": "पूछता है",
+       "hinglish": "poochta hai"
+      }
+     },
+     {
+      "from": "q",
+      "to": "ig",
+      "label": {
+       "en": "tests with",
+       "hi": "परखने को",
+       "hinglish": "test karne ke liye"
+      }
+     },
+     {
+      "from": "ig",
+      "to": "d56",
+      "label": {
+       "en": "six years later",
+       "hi": "छह साल बाद",
+       "hinglish": "chhe saal baad"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In 1950 Alan Turing publishes a paper on machines and intelligence.",
+      "hi": "1950 में एलन ट्यूरिंग मशीनों और बुद्धि पर एक पेपर छापते हैं।",
+      "hinglish": "1950 mein Alan Turing machines aur intelligence par ek paper chhaapte hain."
+     },
+     "focus": "t50",
+     "values": {
+      "t50": "1950"
+     }
+    },
+    {
+     "narration": {
+      "en": "He asks: can machines think?",
+      "hi": "वे पूछते हैं: क्या मशीनें सोच सकती हैं?",
+      "hinglish": "Woh poochte hain: kya machines soch sakti hain?"
+     },
+     "focus": "q"
+    },
+    {
+     "narration": {
+      "en": "To test it he proposes the imitation game: can a judge tell a machine from a person by chatting?",
+      "hi": "परखने के लिए वे इमिटेशन गेम सुझाते हैं: क्या जज बातचीत से मशीन और इंसान को पहचान सकता है?",
+      "hinglish": "Parakhne ke liye woh imitation game sujhaate hain: kya judge baatcheet se machine aur insaan ko pehchaan sakta hai?"
+     },
+     "focus": "ig"
+    },
+    {
+     "narration": {
+      "en": "In 1956 the Dartmouth workshop gives the field its name: artificial intelligence.",
+      "hi": "1956 में डार्टमाउथ कार्यशाला क्षेत्र को नाम देती है: आर्टिफ़िशियल इंटेलिजेंस।",
+      "hinglish": "1956 mein Dartmouth workshop field ko naam deti hai: artificial intelligence."
+     },
+     "focus": "d56",
+     "values": {
+      "d56": "1956"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -147,12 +286,142 @@
     "hi": "1958 परसेप्ट्रॉन, 1970-80 के दशक में एक्सपर्ट सिस्टम, फिर दो एआई विंटर जब वादे नतीजों से आगे निकल गए।",
     "hinglish": "1958 perceptron, 1970s-80s expert systems, phir do AI winters jab promises results se aage nikal gaye."
    },
-   "visual": "anim:timeline-winters",
+   "visual": "diagram",
    "narration": {
     "en": "1958 perceptron, 1970s–80s expert systems, then two AI winters when promises outran results.",
     "hi": "1958 परसेप्ट्रॉन, 1970-80 के दशक में एक्सपर्ट सिस्टम, फिर दो एआई विंटर जब वादे नतीजों से आगे निकल गए।",
     "hinglish": "1958 perceptron, 1970s-80s expert systems, phir do AI winters jab promises results se aage nikal gaye."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "perc",
+      "label": {
+       "en": "1958 Perceptron",
+       "hi": "1958 परसेप्ट्रॉन",
+       "hinglish": "1958 Perceptron"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "first learning neuron",
+       "hi": "पहला सीखने वाला न्यूरॉन",
+       "hinglish": "pehla learning neuron"
+      }
+     },
+     {
+      "id": "expert",
+      "label": {
+       "en": "Expert systems",
+       "hi": "विशेषज्ञ प्रणालियाँ",
+       "hinglish": "Expert systems"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "hand-written if-then rules, 1970s–80s",
+       "hi": "हाथ से लिखे if-then नियम, 1970-80 के दशक",
+       "hinglish": "haath se likhe if-then rules, 1970s–80s"
+      }
+     },
+     {
+      "id": "w1",
+      "label": {
+       "en": "First AI winter",
+       "hi": "पहली AI विंटर",
+       "hinglish": "Pehli AI winter"
+      },
+      "icon": "❄️",
+      "note": {
+       "en": "funding fell, 1970s",
+       "hi": "फ़ंडिंग घटी, 1970 के दशक में",
+       "hinglish": "funding giri, 1970s mein"
+      }
+     },
+     {
+      "id": "w2",
+      "label": {
+       "en": "Second AI winter",
+       "hi": "दूसरी AI विंटर",
+       "hinglish": "Doosri AI winter"
+      },
+      "icon": "🥶",
+      "note": {
+       "en": "rule systems too costly, late 1980s",
+       "hi": "नियम प्रणालियाँ बहुत महँगी, 1980 के अंत में",
+       "hinglish": "rule systems bahut mehngi, 1980s ke ant mein"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "perc",
+      "expert"
+     ],
+     [
+      "w1",
+      "w2"
+     ]
+    ],
+    "links": [
+     {
+      "from": "perc",
+      "to": "w1",
+      "label": {
+       "en": "promises outran results",
+       "hi": "वादे नतीजों से आगे निकले",
+       "hinglish": "promises results se aage nikle"
+      }
+     },
+     {
+      "from": "expert",
+      "to": "w2",
+      "label": {
+       "en": "hard to maintain",
+       "hi": "सँभालना कठिन",
+       "hinglish": "maintain karna mushkil"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In 1958 the perceptron shows a machine can learn weights from examples.",
+      "hi": "1958 में परसेप्ट्रॉन दिखाता है कि मशीन उदाहरणों से वज़न सीख सकती है।",
+      "hinglish": "1958 mein perceptron dikhata hai ki machine examples se weights seekh sakti hai."
+     },
+     "focus": "perc",
+     "values": {
+      "perc": "1958"
+     }
+    },
+    {
+     "narration": {
+      "en": "Promises ran ahead of results, money dried up: the first AI winter.",
+      "hi": "वादे नतीजों से आगे निकल गए, पैसा सूख गया: पहली AI विंटर।",
+      "hinglish": "Promises results se aage nikal gaye, paisa sookh gaya: pehli AI winter."
+     },
+     "focus": "w1"
+    },
+    {
+     "narration": {
+      "en": "In the 1980s expert systems encode knowledge as hand-written rules.",
+      "hi": "1980 के दशक में विशेषज्ञ प्रणालियाँ ज्ञान को हाथ से लिखे नियमों में रखती हैं।",
+      "hinglish": "1980s mein expert systems knowledge ko haath se likhe rules mein rakhti hain."
+     },
+     "focus": "expert",
+     "values": {
+      "expert": "if-then"
+     }
+    },
+    {
+     "narration": {
+      "en": "They were costly to keep updated and brittle, so a second winter followed.",
+      "hi": "उन्हें अद्यतन रखना महँगा और वे नाज़ुक थीं, इसलिए दूसरी विंटर आई।",
+      "hinglish": "Unhe update rakhna mehnga aur woh nazuk thi, isliye doosri winter aayi."
+     },
+     "focus": "w2"
+    }
+   ]
   },
   {
    "step": 3,
@@ -161,12 +430,151 @@
     "hi": "1997 डीप ब्लू ने शतरंज में कास्पारोव को हराया। 2012 एलेक्सनेट ने जीपीयू से इमेजनेट जीता और डीप लर्निंग उड़ान भरने लगी। 2016 अल्फ़ागो ने ली सेडोल को हराया।",
     "hinglish": "1997 Deep Blue ne chess mein Kasparov ko haraya. 2012 AlexNet ne GPUs ke saath ImageNet jeeta aur deep learning udne laga. 2016 AlphaGo ne Lee Sedol ko haraya."
    },
-   "visual": "anim:timeline-deep",
+   "visual": "diagram",
    "narration": {
     "en": "1997 Deep Blue beats Kasparov at chess. 2012 AlexNet wins ImageNet with GPUs and deep learning takes off. 2016 AlphaGo beats Lee Sedol.",
     "hi": "1997 डीप ब्लू ने शतरंज में कास्पारोव को हराया। 2012 एलेक्सनेट ने जीपीयू से इमेजनेट जीता और डीप लर्निंग उड़ान भरने लगी। 2016 अल्फ़ागो ने ली सेडोल को हराया।",
     "hinglish": "1997 Deep Blue ne chess mein Kasparov ko haraya. 2012 AlexNet ne GPUs ke saath ImageNet jeeta aur deep learning udne laga. 2016 AlphaGo ne Lee Sedol ko haraya."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "db",
+      "label": {
+       "en": "1997 Deep Blue",
+       "hi": "1997 डीप ब्लू",
+       "hinglish": "1997 Deep Blue"
+      },
+      "icon": "♜",
+      "note": {
+       "en": "beats Kasparov at chess",
+       "hi": "शतरंज में कास्पारोव को हराया",
+       "hinglish": "chess mein Kasparov ko haraya"
+      }
+     },
+     {
+      "id": "alex",
+      "label": {
+       "en": "2012 AlexNet",
+       "hi": "2012 एलेक्सनेट",
+       "hinglish": "2012 AlexNet"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "wins ImageNet using GPUs",
+       "hi": "GPU से ImageNet जीता",
+       "hinglish": "GPUs se ImageNet jeeta"
+      }
+     },
+     {
+      "id": "ago",
+      "label": {
+       "en": "2016 AlphaGo",
+       "hi": "2016 अल्फ़ागो",
+       "hinglish": "2016 AlphaGo"
+      },
+      "icon": "⚫",
+      "note": {
+       "en": "beats Lee Sedol at Go",
+       "hi": "ली सेडोल को Go में हराया",
+       "hinglish": "Lee Sedol ko Go mein haraya"
+      }
+     },
+     {
+      "id": "note",
+      "label": {
+       "en": "Deep learning era",
+       "hi": "डीप लर्निंग का दौर",
+       "hinglish": "Deep learning ka daur"
+      },
+      "icon": "🚀",
+      "note": {
+       "en": "data + GPUs + neural nets",
+       "hi": "डेटा + GPU + न्यूरल नेट",
+       "hinglish": "data + GPUs + neural nets"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "db",
+      "alex"
+     ],
+     [
+      "ago",
+      "note"
+     ]
+    ],
+    "links": [
+     {
+      "from": "db",
+      "to": "alex",
+      "label": {
+       "en": "brute search to learning",
+       "hi": "खोज से सीखने तक",
+       "hinglish": "search se learning tak"
+      }
+     },
+     {
+      "from": "alex",
+      "to": "ago",
+      "label": {
+       "en": "deeper networks",
+       "hi": "गहरे नेटवर्क",
+       "hinglish": "deeper networks"
+      }
+     },
+     {
+      "from": "ago",
+      "to": "note",
+      "label": {
+       "en": "takes off",
+       "hi": "तेज़ी पकड़ता है",
+       "hinglish": "tez hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In 1997 Deep Blue beats world chess champion Kasparov by searching moves very fast.",
+      "hi": "1997 में डीप ब्लू चालें बहुत तेज़ खोजकर विश्व शतरंज चैंपियन कास्पारोव को हराता है।",
+      "hinglish": "1997 mein Deep Blue chaalein bahut tez search karke world chess champion Kasparov ko haraata hai."
+     },
+     "focus": "db",
+     "values": {
+      "db": "search"
+     }
+    },
+    {
+     "narration": {
+      "en": "In 2012 AlexNet, a deep neural network trained on GPUs, wins ImageNet by a wide margin.",
+      "hi": "2012 में GPU पर प्रशिक्षित गहरा न्यूरल नेटवर्क एलेक्सनेट ImageNet बड़े अंतर से जीतता है।",
+      "hinglish": "2012 mein GPUs par trained deep neural network AlexNet ImageNet bade antar se jeetta hai."
+     },
+     "focus": "alex",
+     "values": {
+      "alex": "learning"
+     }
+    },
+    {
+     "narration": {
+      "en": "In 2016 AlphaGo beats Lee Sedol at Go, a game too big to search fully.",
+      "hi": "2016 में अल्फ़ागो Go में ली सेडोल को हराता है, जो पूरी खोज के लिए बहुत बड़ा खेल है।",
+      "hinglish": "2016 mein AlphaGo Go mein Lee Sedol ko haraata hai, jo poori search ke liye bahut bada game hai."
+     },
+     "focus": "ago"
+    },
+    {
+     "narration": {
+      "en": "Since then deep learning has driven most of AI.",
+      "hi": "तब से AI का ज़्यादातर हिस्सा डीप लर्निंग से चलता है।",
+      "hinglish": "Tab se AI ka zyaadatar hissa deep learning se chalta hai."
+     },
+     "focus": "note"
+    }
+   ]
   },
   {
    "step": 4,
@@ -175,12 +583,151 @@
     "hi": "2017 ट्रांसफ़ॉर्मर पेपर। नवंबर 2022 चैटजीपीटी कुछ ही दिनों में लाखों तक पहुँचा। 2024–2026: मल्टीमॉडल मॉडल और औज़ार चलाने वाले एआई एजेंट।",
     "hinglish": "2017 Transformer paper. Nov 2022 ChatGPT kuch hi dinon mein millions tak pahuncha. 2024-2026: multimodal models aur tools use karne wale AI agents."
    },
-   "visual": "anim:timeline-llm",
+   "visual": "diagram",
    "narration": {
     "en": "2017 the Transformer paper. Nov 2022 ChatGPT reaches millions in days. 2024–2026: multimodal models and AI agents that use tools.",
     "hi": "2017 ट्रांसफ़ॉर्मर पेपर। नवंबर 2022 चैटजीपीटी कुछ ही दिनों में लाखों तक पहुँचा। 2024–2026: मल्टीमॉडल मॉडल और औज़ार चलाने वाले एआई एजेंट।",
     "hinglish": "2017 Transformer paper. Nov 2022 ChatGPT kuch hi dinon mein millions tak pahuncha. 2024-2026: multimodal models aur tools use karne wale AI agents."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tr",
+      "label": {
+       "en": "2017 Transformer",
+       "hi": "2017 ट्रांसफ़ॉर्मर",
+       "hinglish": "2017 Transformer"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "attention-based model design",
+       "hi": "अटेंशन पर आधारित मॉडल डिज़ाइन",
+       "hinglish": "attention-based model design"
+      }
+     },
+     {
+      "id": "chat",
+      "label": {
+       "en": "Nov 2022 ChatGPT",
+       "hi": "नवंबर 2022 ChatGPT",
+       "hinglish": "Nov 2022 ChatGPT"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "reaches millions in days",
+       "hi": "कुछ दिनों में लाखों तक पहुँचा",
+       "hinglish": "kuch dinon mein millions tak pahuncha"
+      }
+     },
+     {
+      "id": "mm",
+      "label": {
+       "en": "Multimodal models",
+       "hi": "मल्टीमॉडल मॉडल",
+       "hinglish": "Multimodal models"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "text, images, audio together",
+       "hi": "टेक्स्ट, चित्र, ऑडियो साथ",
+       "hinglish": "text, images, audio saath"
+      }
+     },
+     {
+      "id": "ag",
+      "label": {
+       "en": "AI agents",
+       "hi": "AI एजेंट",
+       "hinglish": "AI agents"
+      },
+      "icon": "🛠️",
+      "note": {
+       "en": "use tools to finish tasks",
+       "hi": "काम पूरा करने को टूल इस्तेमाल करते हैं",
+       "hinglish": "tasks poore karne ke liye tools use karte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tr",
+      "chat"
+     ],
+     [
+      "mm",
+      "ag"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tr",
+      "to": "chat",
+      "label": {
+       "en": "scaled up",
+       "hi": "बड़े पैमाने पर",
+       "hinglish": "scale up hua"
+      }
+     },
+     {
+      "from": "chat",
+      "to": "mm",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "mm",
+      "to": "ag",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In 2017 the Transformer paper introduces attention, the design behind modern language models.",
+      "hi": "2017 का ट्रांसफ़ॉर्मर पेपर अटेंशन लाता है, जो आधुनिक भाषा मॉडलों की बुनियाद है।",
+      "hinglish": "2017 ka Transformer paper attention laata hai, jo modern language models ki buniyaad hai."
+     },
+     "focus": "tr",
+     "values": {
+      "tr": "2017"
+     }
+    },
+    {
+     "narration": {
+      "en": "In November 2022 ChatGPT reaches millions of people within days.",
+      "hi": "नवंबर 2022 में ChatGPT कुछ दिनों में लाखों लोगों तक पहुँचता है।",
+      "hinglish": "November 2022 mein ChatGPT kuch dinon mein lakhon logon tak pahunchta hai."
+     },
+     "focus": "chat",
+     "values": {
+      "chat": "2022"
+     }
+    },
+    {
+     "narration": {
+      "en": "Models then learn to read images and audio as well as text.",
+      "hi": "फिर मॉडल टेक्स्ट के साथ चित्र और ऑडियो भी समझने लगते हैं।",
+      "hinglish": "Phir models text ke saath images aur audio bhi samajhne lagte hain."
+     },
+     "focus": "mm"
+    },
+    {
+     "narration": {
+      "en": "From 2024 to 2026 agents appear that call tools, such as search or code, to finish tasks.",
+      "hi": "2024 से 2026 में एजेंट आते हैं जो काम पूरा करने को खोज या कोड जैसे टूल बुलाते हैं।",
+      "hinglish": "2024 se 2026 mein agents aate hain jo tasks poore karne ke liye search ya code jaise tools bulaate hain."
+     },
+     "focus": "ag"
+    }
+   ]
   }
  ],
  "play": {

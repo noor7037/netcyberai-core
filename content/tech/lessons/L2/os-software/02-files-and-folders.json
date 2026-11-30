@@ -147,12 +147,196 @@
     "hi": "फ़ाइलें फ़ोल्डरों में रहती हैं, और फ़ोल्डर फ़ोल्डरों में — उल्टे पेड़ की तरह।",
     "hinglish": "Files folders mein rehti hain, aur folders folders mein — ulte ped ki tarah."
    },
-   "visual": "lab:os-sim#files",
+   "visual": "diagram",
    "narration": {
     "en": "The top folder is called the root. Every other folder branches from it.",
     "hi": "सबसे ऊपर के फ़ोल्डर को रूट कहते हैं। बाक़ी हर फ़ोल्डर उसी से निकलता है।",
     "hinglish": "Sabse upar wala folder root kehlaata hai. Baaki sab usi se nikalte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "root",
+      "label": {
+       "en": "Root folder",
+       "hi": "रूट फ़ोल्डर",
+       "hinglish": "Root folder"
+      },
+      "icon": "🌳",
+      "note": {
+       "en": "the top of the tree",
+       "hi": "पेड़ का सबसे ऊपरी हिस्सा",
+       "hinglish": "tree ka sabse upar ka hissa"
+      }
+     },
+     {
+      "id": "docs",
+      "label": {
+       "en": "Documents",
+       "hi": "Documents",
+       "hinglish": "Documents"
+      },
+      "icon": "📁",
+      "note": {
+       "en": "a folder inside root",
+       "hi": "रूट के अंदर फ़ोल्डर",
+       "hinglish": "root ke andar folder"
+      }
+     },
+     {
+      "id": "pics",
+      "label": {
+       "en": "Pictures",
+       "hi": "Pictures",
+       "hinglish": "Pictures"
+      },
+      "icon": "📁",
+      "note": {
+       "en": "another folder inside root",
+       "hi": "रूट के अंदर दूसरा फ़ोल्डर",
+       "hinglish": "root ke andar doosra folder"
+      }
+     },
+     {
+      "id": "school",
+      "label": {
+       "en": "School",
+       "hi": "School",
+       "hinglish": "School"
+      },
+      "icon": "📁",
+      "note": {
+       "en": "a folder inside Documents",
+       "hi": "Documents के अंदर फ़ोल्डर",
+       "hinglish": "Documents ke andar folder"
+      }
+     },
+     {
+      "id": "file",
+      "label": {
+       "en": "essay.txt",
+       "hi": "essay.txt",
+       "hinglish": "essay.txt"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "a file at the end of a branch",
+       "hi": "शाखा के अंत में फ़ाइल",
+       "hinglish": "branch ke end par file"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "root"
+     ],
+     [
+      "docs",
+      "pics"
+     ],
+     [
+      "school"
+     ],
+     [
+      "file"
+     ]
+    ],
+    "links": [
+     {
+      "from": "root",
+      "to": "docs",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "contains"
+      }
+     },
+     {
+      "from": "root",
+      "to": "pics",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "contains"
+      }
+     },
+     {
+      "from": "docs",
+      "to": "school",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "contains"
+      }
+     },
+     {
+      "from": "school",
+      "to": "file",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "contains"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Every file system starts at one top folder, the root.",
+      "hi": "हर फ़ाइल सिस्टम एक सबसे ऊपरी फ़ोल्डर, रूट, से शुरू होता है।",
+      "hinglish": "Har file system ek sabse upar ke folder, root, se shuru hota hai."
+     },
+     "focus": "root",
+     "values": {
+      "root": "/"
+     }
+    },
+    {
+     "narration": {
+      "en": "Folders branch out from the root, and a folder can hold other folders.",
+      "hi": "फ़ोल्डर रूट से शाखाओं में फैलते हैं और एक फ़ोल्डर में दूसरे फ़ोल्डर हो सकते हैं।",
+      "hinglish": "Folders root se branches mein faalte hain aur ek folder mein doosre folders ho sakte hain."
+     },
+     "focus": "docs",
+     "values": {
+      "docs": "/Documents"
+     }
+    },
+    {
+     "narration": {
+      "en": "Another branch holds pictures, separate from documents.",
+      "hi": "दूसरी शाखा में चित्र हैं, दस्तावेज़ों से अलग।",
+      "hinglish": "Doosri branch mein pictures hain, documents se alag."
+     },
+     "focus": "pics",
+     "values": {
+      "pics": "/Pictures"
+     }
+    },
+    {
+     "narration": {
+      "en": "Folders keep going down, one level at a time.",
+      "hi": "फ़ोल्डर एक-एक स्तर नीचे चलते जाते हैं।",
+      "hinglish": "Folders ek-ek level neeche chalte jaate hain."
+     },
+     "focus": "school",
+     "values": {
+      "school": "/Documents/School"
+     }
+    },
+    {
+     "narration": {
+      "en": "A file sits at the end. Its path lists every folder from the root down to it.",
+      "hi": "फ़ाइल अंत में होती है। उसका पाथ रूट से उस तक हर फ़ोल्डर गिनाता है।",
+      "hinglish": "File end mein hoti hai. Uska path root se us tak har folder ginata hai."
+     },
+     "focus": "file",
+     "values": {
+      "file": "/Documents/School/essay.txt"
+     }
+    }
+   ]
   },
   {
    "step": 2,

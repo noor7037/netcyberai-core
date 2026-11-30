@@ -161,12 +161,145 @@
     "hi": "कैश में जवाब नहीं? रिज़ॉल्वर रूट सर्वर से पूछता है: \".in सर्वरों से पूछो।\" 13 रूट पहचानें (a से m) हैं जिन्हें दुनिया भर में 1,900 से ज़्यादा मशीनें चलाती हैं।",
     "hinglish": "Cache mein jawab nahi? Resolver root server se poochta hai: \".in servers se poocho.\" 13 root identities (a se m) hain jinhe duniya bhar mein 1,900 se zyaada machines chalati hain."
    },
-   "visual": "anim:dns-root",
+   "visual": "diagram",
    "narration": {
     "en": "No cached answer? The resolver asks a root server: \"Ask the .in servers.\" There are 13 root identities (a to m) served by more than 1,900 machines worldwide.",
     "hi": "कैश में जवाब नहीं? रिज़ॉल्वर रूट सर्वर से पूछता है: \".in सर्वरों से पूछो।\" 13 रूट पहचानें (a से m) हैं जिन्हें दुनिया भर में 1,900 से ज़्यादा मशीनें चलाती हैं।",
     "hinglish": "Cache mein jawab nahi? Resolver root server se poochta hai: \".in servers se poocho.\" 13 root identities (a se m) hain jinhe duniya bhar mein 1,900 se zyaada machines chalati hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "res",
+      "label": {
+       "en": "Resolver",
+       "hi": "रिज़ॉल्वर",
+       "hinglish": "Resolver"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "no cached answer",
+       "hi": "कैश में उत्तर नहीं",
+       "hinglish": "cache mein answer nahi"
+      }
+     },
+     {
+      "id": "root",
+      "label": {
+       "en": "Root server",
+       "hi": "रूट सर्वर",
+       "hinglish": "Root server"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "13 identities, 1,900+ machines",
+       "hi": "13 पहचानें, 1,900+ मशीनें",
+       "hinglish": "13 identities, 1,900+ machines"
+      }
+     },
+     {
+      "id": "ref",
+      "label": {
+       "en": "Referral",
+       "hi": "निर्देश",
+       "hinglish": "Referral"
+      },
+      "icon": "👉",
+      "note": {
+       "en": "'ask the .in servers'",
+       "hi": "'.in सर्वरों से पूछो'",
+       "hinglish": "'.in servers se pucho'"
+      }
+     },
+     {
+      "id": "tld",
+      "label": {
+       "en": "TLD servers (.in)",
+       "hi": "TLD सर्वर (.in)",
+       "hinglish": "TLD servers (.in)"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "next step",
+       "hi": "अगला कदम",
+       "hinglish": "next step"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "res",
+      "root"
+     ],
+     [
+      "ref",
+      "tld"
+     ]
+    ],
+    "links": [
+     {
+      "from": "res",
+      "to": "root",
+      "label": {
+       "en": "myschool.in?",
+       "hi": "myschool.in?",
+       "hinglish": "myschool.in?"
+      }
+     },
+     {
+      "from": "root",
+      "to": "ref",
+      "label": {
+       "en": "does not know the IP",
+       "hi": "IP नहीं जानता",
+       "hinglish": "IP nahi janta"
+      }
+     },
+     {
+      "from": "ref",
+      "to": "tld",
+      "label": {
+       "en": "resolver goes to",
+       "hi": "रिज़ॉल्वर जाता है",
+       "hinglish": "resolver jata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The resolver has no cached answer for myschool.in, so it starts at the top.",
+      "hi": "रिज़ॉल्वर के पास myschool.in का कैश उत्तर नहीं, इसलिए वह शीर्ष से शुरू करता है।",
+      "hinglish": "Resolver ke paas myschool.in ka cached answer nahi, isliye woh top se start karta hai।"
+     },
+     "focus": "res"
+    },
+    {
+     "narration": {
+      "en": "It asks a root server, one of 13 identities served by 1,900+ machines.",
+      "hi": "वह रूट सर्वर से पूछता है, जो 13 पहचानों में से एक है और 1,900+ मशीनों से चलता है।",
+      "hinglish": "Woh root server se poochta hai, jo 13 identities mein se ek hai aur 1,900+ machines se chalta hai।"
+     },
+     "focus": "root"
+    },
+    {
+     "narration": {
+      "en": "The root does not know the IP; it only says 'ask the .in servers'.",
+      "hi": "रूट को IP नहीं पता; वह बस कहता है '.in सर्वरों से पूछो'।",
+      "hinglish": "Root ko IP nahi pata; woh bas kehta hai '.in servers se pucho'।"
+     },
+     "focus": "ref"
+    },
+    {
+     "narration": {
+      "en": "The resolver follows this referral to the .in servers next.",
+      "hi": "रिज़ॉल्वर इसी निर्देश पर अगले .in सर्वरों के पास जाता है।",
+      "hinglish": "Resolver is referral par agle .in servers ke paas jata hai।"
+     },
+     "focus": "tld"
+    }
+   ]
   },
   {
    "step": 3,
@@ -175,12 +308,157 @@
     "hi": ".in टीएलडी सर्वर (NIXI के लिए चलाए जाते) कहते हैं: \"myschool.in का जवाब ns1.myschool-dns.in देता है।\" वह प्रामाणिक सर्वर A रिकॉर्ड देता है: 203.0.113.25।",
     "hinglish": ".in TLD servers (NIXI ke liye chalaye jaate) kehte hain: \"myschool.in ka jawab ns1.myschool-dns.in deta hai.\" Woh authoritative server A record deta hai: 203.0.113.25."
    },
-   "visual": "anim:dns-tld-auth",
+   "visual": "diagram",
    "narration": {
     "en": "The .in TLD servers (run for NIXI) say: \"myschool.in is answered by ns1.myschool-dns.in.\" That authoritative server gives the A record: 203.0.113.25.",
     "hi": ".in टीएलडी सर्वर (NIXI के लिए चलाए जाते) कहते हैं: \"myschool.in का जवाब ns1.myschool-dns.in देता है।\" वह प्रामाणिक सर्वर A रिकॉर्ड देता है: 203.0.113.25।",
     "hinglish": ".in TLD servers (NIXI ke liye chalaye jaate) kehte hain: \"myschool.in ka jawab ns1.myschool-dns.in deta hai.\" Woh authoritative server A record deta hai: 203.0.113.25."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "res",
+      "label": {
+       "en": "Resolver",
+       "hi": "रिज़ॉल्वर",
+       "hinglish": "Resolver"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "asks the next level",
+       "hi": "अगले स्तर से पूछता है",
+       "hinglish": "next level se poochta hai"
+      }
+     },
+     {
+      "id": "tld",
+      "label": {
+       "en": "TLD servers (.in)",
+       "hi": "TLD सर्वर (.in)",
+       "hinglish": "TLD servers (.in)"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "run for NIXI",
+       "hi": "NIXI के लिए चलते हैं",
+       "hinglish": "NIXI ke liye chalte hain"
+      }
+     },
+     {
+      "id": "ns",
+      "label": {
+       "en": "Authoritative server",
+       "hi": "आधिकारिक सर्वर",
+       "hinglish": "Authoritative server"
+      },
+      "icon": "📇",
+      "note": {
+       "en": "ns1.myschool-dns.in",
+       "hi": "ns1.myschool-dns.in",
+       "hinglish": "ns1.myschool-dns.in"
+      }
+     },
+     {
+      "id": "rec",
+      "label": {
+       "en": "A record",
+       "hi": "A रिकॉर्ड",
+       "hinglish": "A record"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "the final answer",
+       "hi": "अंतिम उत्तर",
+       "hinglish": "final answer"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "res",
+      "tld"
+     ],
+     [
+      "ns",
+      "rec"
+     ]
+    ],
+    "links": [
+     {
+      "from": "res",
+      "to": "tld",
+      "label": {
+       "en": "myschool.in?",
+       "hi": "myschool.in?",
+       "hinglish": "myschool.in?"
+      }
+     },
+     {
+      "from": "tld",
+      "to": "ns",
+      "label": {
+       "en": "points to",
+       "hi": "की ओर इशारा",
+       "hinglish": "ki taraf ishara"
+      }
+     },
+     {
+      "from": "res",
+      "to": "ns",
+      "label": {
+       "en": "asks",
+       "hi": "पूछता है",
+       "hinglish": "poochta hai"
+      }
+     },
+     {
+      "from": "ns",
+      "to": "rec",
+      "label": {
+       "en": "returns",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The resolver now asks the .in TLD servers.",
+      "hi": "रिज़ॉल्वर अब .in TLD सर्वरों से पूछता है।",
+      "hinglish": "Resolver ab .in TLD servers se poochta hai।"
+     },
+     "focus": "res"
+    },
+    {
+     "narration": {
+      "en": "They answer: myschool.in is handled by ns1.myschool-dns.in.",
+      "hi": "वे जवाब देते हैं: myschool.in को ns1.myschool-dns.in सँभालता है।",
+      "hinglish": "Woh jawab dete hain: myschool.in ko ns1.myschool-dns.in sambhalta hai।"
+     },
+     "focus": "tld"
+    },
+    {
+     "narration": {
+      "en": "The authoritative server is the one that holds the real record for the name.",
+      "hi": "आधिकारिक सर्वर वही है जिसके पास नाम का असली रिकॉर्ड होता है।",
+      "hinglish": "Authoritative server wahi hai jiske paas naam ka real record hota hai।"
+     },
+     "focus": "ns"
+    },
+    {
+     "narration": {
+      "en": "It returns the A record, the IP address 203.0.113.25.",
+      "hi": "वह A रिकॉर्ड, यानी IP पता 203.0.113.25 देता है।",
+      "hinglish": "Woh A record, yaani IP address 203.0.113.25 deta hai।"
+     },
+     "focus": "rec",
+     "values": {
+      "rec": "203.0.113.25"
+     }
+    }
+   ]
   },
   {
    "step": 4,
@@ -189,12 +467,171 @@
     "hi": "रिज़ॉल्वर जवाब को उसके TTL (मान लो 3,600 सेकंड) तक कैश करता है। अगले छात्र की खोज का जवाब कैश से तुरंत मिलता है।",
     "hinglish": "Resolver jawab ko uske TTL (maan lo 3,600 s) tak cache karta hai. Agle student ki lookup ka jawab cache se turant milta hai."
    },
-   "visual": "anim:dns-cache",
+   "visual": "diagram",
    "narration": {
     "en": "The resolver caches the answer for its TTL (say 3,600 s). The next student's lookup is answered instantly from cache.",
     "hi": "रिज़ॉल्वर जवाब को उसके TTL (मान लो 3,600 सेकंड) तक कैश करता है। अगले छात्र की खोज का जवाब कैश से तुरंत मिलता है।",
     "hinglish": "Resolver jawab ko uske TTL (maan lo 3,600 s) tak cache karta hai. Agle student ki lookup ka jawab cache se turant milta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "res",
+      "label": {
+       "en": "Resolver",
+       "hi": "रिज़ॉल्वर",
+       "hinglish": "Resolver"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "keeps a cache",
+       "hi": "कैश रखता है",
+       "hinglish": "cache rakhta hai"
+      }
+     },
+     {
+      "id": "cache",
+      "label": {
+       "en": "Cache",
+       "hi": "कैश",
+       "hinglish": "Cache"
+      },
+      "icon": "🗃️",
+      "note": {
+       "en": "answer + TTL",
+       "hi": "उत्तर + TTL",
+       "hinglish": "answer + TTL"
+      }
+     },
+     {
+      "id": "s1",
+      "label": {
+       "en": "Student 1",
+       "hi": "छात्र 1",
+       "hinglish": "Student 1"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "full lookup",
+       "hi": "पूरी खोज",
+       "hinglish": "full lookup"
+      }
+     },
+     {
+      "id": "s2",
+      "label": {
+       "en": "Student 2",
+       "hi": "छात्र 2",
+       "hinglish": "Student 2"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "answered from cache",
+       "hi": "कैश से उत्तर",
+       "hinglish": "cache se answer"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "s1",
+      "res",
+      "cache"
+     ],
+     [
+      "s2"
+     ]
+    ],
+    "links": [
+     {
+      "from": "s1",
+      "to": "res",
+      "label": {
+       "en": "asks first",
+       "hi": "पहले पूछता है",
+       "hinglish": "pehle poochta hai"
+      }
+     },
+     {
+      "from": "res",
+      "to": "cache",
+      "label": {
+       "en": "stores",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     },
+     {
+      "from": "s2",
+      "to": "res",
+      "label": {
+       "en": "asks later",
+       "hi": "बाद में पूछता है",
+       "hinglish": "baad mein poochta hai"
+      }
+     },
+     {
+      "from": "cache",
+      "to": "s2",
+      "label": {
+       "en": "instant reply",
+       "hi": "तुरंत उत्तर",
+       "hinglish": "instant reply"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The first student's lookup needs the full root, TLD and authoritative chain.",
+      "hi": "पहले छात्र की खोज में पूरी रूट, TLD और आधिकारिक कड़ी लगती है।",
+      "hinglish": "Pehle student ki lookup mein poori root, TLD aur authoritative chain lagti hai।"
+     },
+     "focus": "s1"
+    },
+    {
+     "narration": {
+      "en": "The resolver saves the answer for its TTL.",
+      "hi": "रिज़ॉल्वर उत्तर को उसके TTL तक सहेजता है।",
+      "hinglish": "Resolver answer ko uske TTL tak save karta hai।"
+     },
+     "focus": "cache",
+     "values": {
+      "cache": "203.0.113.25, TTL 3600 s"
+     }
+    },
+    {
+     "narration": {
+      "en": "The next student asks within that hour.",
+      "hi": "अगला छात्र उसी घंटे के भीतर पूछता है।",
+      "hinglish": "Agla student usi hour ke andar poochta hai।"
+     },
+     "focus": "s2"
+    },
+    {
+     "narration": {
+      "en": "The resolver finds a fresh entry and replies without asking anyone.",
+      "hi": "रिज़ॉल्वर को ताज़ा प्रविष्टि मिलती है और वह किसी से पूछे बिना उत्तर देता है।",
+      "hinglish": "Resolver ko fresh entry milti hai aur woh kisi se poochhe bina reply deta hai।"
+     },
+     "focus": "res",
+     "values": {
+      "cache": "TTL 3,412 s left"
+     }
+    },
+    {
+     "narration": {
+      "en": "When the TTL runs out, the entry expires and the next lookup starts again.",
+      "hi": "TTL खत्म होने पर प्रविष्टि समाप्त हो जाती है और अगली खोज फिर शुरू होती है।",
+      "hinglish": "TTL khatam hone par entry expire ho jati hai aur agli lookup phir start hoti hai।"
+     },
+     "focus": "cache",
+     "values": {
+      "cache": "expired"
+     }
+    }
+   ]
   }
  ],
  "play": {

@@ -128,12 +128,148 @@
     "hi": "लक्ष्य \"तथ्य-जाँचा स्कूल न्यूज़लेटर लिखो\" एक ऑर्केस्ट्रेटर एजेंट को जाता है।",
     "hinglish": "Goal \"Fact-checked school newsletter likho\" ek orchestrator agent ko jaata hai."
    },
-   "visual": "anim:orchestrator",
+   "visual": "diagram",
    "narration": {
     "en": "A goal \"Write a fact-checked school newsletter\" goes to an orchestrator agent.",
     "hi": "लक्ष्य \"तथ्य-जाँचा स्कूल न्यूज़लेटर लिखो\" एक ऑर्केस्ट्रेटर एजेंट को जाता है।",
     "hinglish": "Goal \"Fact-checked school newsletter likho\" ek orchestrator agent ko jaata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "goal",
+      "label": {
+       "en": "goal",
+       "hi": "लक्ष्य",
+       "hinglish": "goal"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "Write a fact-checked school newsletter",
+       "hi": "तथ्य-जाँचा स्कूल न्यूज़लेटर लिखो",
+       "hinglish": "Fact-checked school newsletter likho"
+      }
+     },
+     {
+      "id": "orch",
+      "label": {
+       "en": "orchestrator agent",
+       "hi": "orchestrator agent",
+       "hinglish": "orchestrator agent"
+      },
+      "icon": "🎛️",
+      "note": {
+       "en": "splits the goal and tracks the work",
+       "hi": "लक्ष्य बाँटता है और काम पर नज़र रखता है",
+       "hinglish": "goal baantata hai aur kaam track karta hai"
+      }
+     },
+     {
+      "id": "tasks",
+      "label": {
+       "en": "sub-tasks",
+       "hi": "उप-कार्य",
+       "hinglish": "sub-tasks"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "gather, draft, translate, check",
+       "hi": "जुटाओ, लिखो, अनुवाद, जाँचो",
+       "hinglish": "gather, draft, translate, check"
+      }
+     },
+     {
+      "id": "human",
+      "label": {
+       "en": "human teacher",
+       "hi": "शिक्षक (इंसान)",
+       "hinglish": "human teacher"
+      },
+      "icon": "🧑‍🏫",
+      "note": {
+       "en": "approves at the end",
+       "hi": "अंत में मंज़ूरी देता है",
+       "hinglish": "ant mein approve karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "goal",
+      "orch",
+      "tasks"
+     ],
+     [
+      "human"
+     ]
+    ],
+    "links": [
+     {
+      "from": "goal",
+      "to": "orch",
+      "label": {
+       "en": "handed to",
+       "hi": "को सौंपा",
+       "hinglish": "ko diya"
+      }
+     },
+     {
+      "from": "orch",
+      "to": "tasks",
+      "label": {
+       "en": "splits into",
+       "hi": "में बाँटता है",
+       "hinglish": "mein baantata hai"
+      }
+     },
+     {
+      "from": "tasks",
+      "to": "human",
+      "label": {
+       "en": "final approval",
+       "hi": "अंतिम मंज़ूरी",
+       "hinglish": "final approval"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "One goal arrives: write a fact-checked school newsletter.",
+      "hi": "एक लक्ष्य आता है: तथ्य-जाँचा स्कूल न्यूज़लेटर लिखो।",
+      "hinglish": "Ek goal aata hai: fact-checked school newsletter likho."
+     },
+     "focus": "goal"
+    },
+    {
+     "narration": {
+      "en": "The orchestrator is the manager agent. It does not do everything itself.",
+      "hi": "orchestrator प्रबंधक agent है। वह सब खुद नहीं करता।",
+      "hinglish": "Orchestrator manager agent hai. Woh sab khud nahi karta."
+     },
+     "focus": "orch"
+    },
+    {
+     "narration": {
+      "en": "It splits the goal into sub-tasks for specialist agents.",
+      "hi": "वह लक्ष्य को विशेषज्ञ agents के उप-कार्यों में बाँटता है।",
+      "hinglish": "Woh goal ko specialist agents ke sub-tasks mein baantata hai."
+     },
+     "focus": "tasks",
+     "values": {
+      "tasks": "3 sub-tasks"
+     }
+    },
+    {
+     "narration": {
+      "en": "A human teacher still approves before anything is sent.",
+      "hi": "कुछ भी भेजने से पहले शिक्षक अब भी मंज़ूरी देता है।",
+      "hinglish": "Kuch bhejne se pehle teacher ab bhi approve karta hai."
+     },
+     "focus": "human"
+    }
+   ]
   },
   {
    "step": 2,
@@ -142,12 +278,188 @@
     "hi": "वह समानांतर काम बाँटता है: शोधकर्ता सूचनाएँ जुटाता है, लेखक हिंग्लिश में मसौदा बनाता है, अनुवादक हिंदी और अंग्रेज़ी रूप बनाता है।",
     "hinglish": "Woh parallel kaam baant-ta hai: researcher notices jodta hai, writer Hinglish mein draft banata hai, translator Hindi aur English versions banata hai."
    },
-   "visual": "anim:parallel-workers",
+   "visual": "diagram",
    "narration": {
     "en": "It hands off in parallel: a researcher gathers notices, a writer drafts in Hinglish, a translator makes Hindi and English versions.",
     "hi": "वह समानांतर काम बाँटता है: शोधकर्ता सूचनाएँ जुटाता है, लेखक हिंग्लिश में मसौदा बनाता है, अनुवादक हिंदी और अंग्रेज़ी रूप बनाता है।",
     "hinglish": "Woh parallel kaam baant-ta hai: researcher notices jodta hai, writer Hinglish mein draft banata hai, translator Hindi aur English versions banata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "orch",
+      "label": {
+       "en": "orchestrator",
+       "hi": "orchestrator",
+       "hinglish": "orchestrator"
+      },
+      "icon": "🎛️",
+      "note": {
+       "en": "hands off and collects results",
+       "hi": "काम सौंपता और नतीजे जमा करता है",
+       "hinglish": "kaam deta aur results collect karta hai"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "researcher agent",
+       "hi": "researcher agent",
+       "hinglish": "researcher agent"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "gathers the school notices",
+       "hi": "स्कूल के नोटिस जुटाता है",
+       "hinglish": "school notices jutata hai"
+      }
+     },
+     {
+      "id": "writer",
+      "label": {
+       "en": "writer agent",
+       "hi": "writer agent",
+       "hinglish": "writer agent"
+      },
+      "icon": "✍️",
+      "note": {
+       "en": "drafts in Hinglish",
+       "hi": "Hinglish में मसौदा लिखता है",
+       "hinglish": "Hinglish mein draft likhta hai"
+      }
+     },
+     {
+      "id": "trans",
+      "label": {
+       "en": "translator agent",
+       "hi": "translator agent",
+       "hinglish": "translator agent"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "makes Hindi and English versions",
+       "hi": "हिन्दी और अंग्रेज़ी संस्करण बनाता है",
+       "hinglish": "Hindi aur English versions banata hai"
+      }
+     },
+     {
+      "id": "merge",
+      "label": {
+       "en": "combined draft",
+       "hi": "संयुक्त मसौदा",
+       "hinglish": "combined draft"
+      },
+      "icon": "📰",
+      "note": {
+       "en": "results collected back",
+       "hi": "नतीजे वापस जमा",
+       "hinglish": "results wapas collect"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "orch"
+     ],
+     [
+      "res",
+      "writer",
+      "trans"
+     ],
+     [
+      "merge"
+     ]
+    ],
+    "links": [
+     {
+      "from": "orch",
+      "to": "res",
+      "label": {
+       "en": "task 1",
+       "hi": "कार्य 1",
+       "hinglish": "task 1"
+      }
+     },
+     {
+      "from": "orch",
+      "to": "writer",
+      "label": {
+       "en": "task 2",
+       "hi": "कार्य 2",
+       "hinglish": "task 2"
+      }
+     },
+     {
+      "from": "orch",
+      "to": "trans",
+      "label": {
+       "en": "task 3",
+       "hi": "कार्य 3",
+       "hinglish": "task 3"
+      }
+     },
+     {
+      "from": "writer",
+      "to": "merge",
+      "label": {
+       "en": "draft",
+       "hi": "मसौदा",
+       "hinglish": "draft"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The orchestrator hands out three tasks at the same time.",
+      "hi": "orchestrator तीन काम एक साथ बाँटता है।",
+      "hinglish": "Orchestrator teen kaam ek saath baantata hai."
+     },
+     "focus": "orch"
+    },
+    {
+     "narration": {
+      "en": "The researcher gathers the notices and dates.",
+      "hi": "researcher नोटिस और तारीखें जुटाता है।",
+      "hinglish": "Researcher notices aur dates jutata hai."
+     },
+     "focus": "res",
+     "values": {
+      "res": "notices found"
+     }
+    },
+    {
+     "narration": {
+      "en": "The writer drafts the newsletter in Hinglish.",
+      "hi": "writer न्यूज़लेटर का मसौदा Hinglish में लिखता है।",
+      "hinglish": "Writer newsletter ka draft Hinglish mein likhta hai."
+     },
+     "focus": "writer",
+     "values": {
+      "writer": "draft written"
+     }
+    },
+    {
+     "narration": {
+      "en": "The translator makes the Hindi and English versions.",
+      "hi": "अनुवादक हिन्दी और अंग्रेज़ी संस्करण बनाता है।",
+      "hinglish": "Translator Hindi aur English versions banata hai."
+     },
+     "focus": "trans",
+     "values": {
+      "trans": "2 versions"
+     }
+    },
+    {
+     "narration": {
+      "en": "Parallel work finishes sooner. The orchestrator collects everything into one draft.",
+      "hi": "समानांतर काम जल्दी निपटता है। orchestrator सब एक मसौदे में जमा करता है।",
+      "hinglish": "Parallel kaam jaldi nipatta hai. Orchestrator sab ek draft mein collect karta hai."
+     },
+     "focus": "merge"
+    }
+   ]
   },
   {
    "step": 3,

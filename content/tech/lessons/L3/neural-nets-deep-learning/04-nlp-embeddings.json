@@ -159,12 +159,183 @@
     "hi": "एम्बेडिंग हर शब्द को अंतरिक्ष में एक बिंदु बनाती है। \"राजा\" और \"रानी\" पास; \"राजा\" और \"टमाटर\" दूर।",
     "hinglish": "Embeddings har word ko space mein ek point banati hain. \"Raja\" aur \"Rani\" paas; \"Raja\" aur \"Tamatar\" door."
    },
-   "visual": "anim:embedding-3d",
+   "visual": "diagram",
    "narration": {
     "en": "Embeddings place each word as a point in space. \"Raja\" and \"Rani\" sit close; \"Raja\" and \"Tamatar\" are far apart.",
     "hi": "एम्बेडिंग हर शब्द को अंतरिक्ष में एक बिंदु बनाती है। \"राजा\" और \"रानी\" पास; \"राजा\" और \"टमाटर\" दूर।",
     "hinglish": "Embeddings har word ko space mein ek point banati hain. \"Raja\" aur \"Rani\" paas; \"Raja\" aur \"Tamatar\" door."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "w1",
+      "label": {
+       "en": "Raja",
+       "hi": "राजा",
+       "hinglish": "Raja"
+      },
+      "icon": "👑",
+      "note": {
+       "en": "vector [0.9, 0.8, …]",
+       "hi": "वेक्टर [0.9, 0.8, …]",
+       "hinglish": "vector [0.9, 0.8, …]"
+      }
+     },
+     {
+      "id": "w2",
+      "label": {
+       "en": "Rani",
+       "hi": "रानी",
+       "hinglish": "Rani"
+      },
+      "icon": "👸",
+      "note": {
+       "en": "vector [0.9, 0.7, …]",
+       "hi": "वेक्टर [0.9, 0.7, …]",
+       "hinglish": "vector [0.9, 0.7, …]"
+      }
+     },
+     {
+      "id": "w3",
+      "label": {
+       "en": "Tamatar",
+       "hi": "टमाटर",
+       "hinglish": "Tamatar"
+      },
+      "icon": "🍅",
+      "note": {
+       "en": "vector [−0.6, 0.1, …]",
+       "hi": "वेक्टर [−0.6, 0.1, …]",
+       "hinglish": "vector [−0.6, 0.1, …]"
+      }
+     },
+     {
+      "id": "sp",
+      "label": {
+       "en": "Embedding space",
+       "hi": "एम्बेडिंग स्पेस",
+       "hinglish": "Embedding space"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "hundreds of dimensions",
+       "hi": "सैकड़ों आयाम",
+       "hinglish": "hundreds of dimensions"
+      }
+     },
+     {
+      "id": "d",
+      "label": {
+       "en": "Distance",
+       "hi": "दूरी",
+       "hinglish": "Distance"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "near = similar meaning",
+       "hi": "पास = मिलता अर्थ",
+       "hinglish": "near = similar meaning"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "w1",
+      "w2",
+      "w3"
+     ],
+     [
+      "sp",
+      "d"
+     ]
+    ],
+    "links": [
+     {
+      "from": "w1",
+      "to": "sp",
+      "label": {
+       "en": "placed as a point",
+       "hi": "एक बिंदु के रूप में",
+       "hinglish": "ek point ke roop mein"
+      }
+     },
+     {
+      "from": "w2",
+      "to": "sp",
+      "label": {
+       "en": "placed as a point",
+       "hi": "एक बिंदु के रूप में",
+       "hinglish": "ek point ke roop mein"
+      }
+     },
+     {
+      "from": "w3",
+      "to": "sp",
+      "label": {
+       "en": "placed as a point",
+       "hi": "एक बिंदु के रूप में",
+       "hinglish": "ek point ke roop mein"
+      }
+     },
+     {
+      "from": "sp",
+      "to": "d",
+      "label": {
+       "en": "measure",
+       "hi": "मापो",
+       "hinglish": "measure"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each word is turned into a list of numbers, a vector.",
+      "hi": "हर शब्द संख्याओं की सूची, यानी वेक्टर, में बदलता है।",
+      "hinglish": "Har word numbers ki list, yaani vector, mein badalta hai।"
+     },
+     "focus": "w1"
+    },
+    {
+     "narration": {
+      "en": "That vector is a point in a space with hundreds of dimensions.",
+      "hi": "वह वेक्टर सैकड़ों आयामों वाले स्पेस का एक बिंदु है।",
+      "hinglish": "Woh vector hundreds of dimensions wale space ka ek point hai।"
+     },
+     "focus": "sp"
+    },
+    {
+     "narration": {
+      "en": "'Raja' and 'Rani' appear in similar sentences, so training puts them close.",
+      "hi": "'राजा' और 'रानी' समान वाक्यों में आते हैं, इसलिए ट्रेनिंग उन्हें पास रखती है।",
+      "hinglish": "'Raja' aur 'Rani' similar sentences mein aate hain, isliye training unhe paas rakhti hai।"
+     },
+     "focus": "w2",
+     "values": {
+      "d": "Raja–Rani: small"
+     }
+    },
+    {
+     "narration": {
+      "en": "'Tamatar' appears in very different sentences, so it lands far away.",
+      "hi": "'टमाटर' बहुत अलग वाक्यों में आता है, इसलिए दूर जा गिरता है।",
+      "hinglish": "'Tamatar' bahut alag sentences mein aata hai, isliye door ja girta hai।"
+     },
+     "focus": "w3",
+     "values": {
+      "d": "Raja–Tamatar: large"
+     }
+    },
+    {
+     "narration": {
+      "en": "Small distance means similar meaning, so the numbers capture meaning.",
+      "hi": "छोटी दूरी का मतलब मिलता अर्थ, इसलिए संख्याएँ अर्थ पकड़ती हैं।",
+      "hinglish": "Chhoti distance ka matlab similar meaning, isliye numbers meaning capture karte hain।"
+     },
+     "focus": "d"
+    }
+   ]
   },
   {
    "step": 3,
@@ -173,12 +344,177 @@
     "hi": "दिशाओं में अर्थ है: किंग − मैन + वुमन क्वीन के पास पहुँचता है। हिंदी और तमिल के मिलते-जुलते वाक्य एक ही पड़ोस में आ सकते हैं।",
     "hinglish": "Directions mein matlab hai: king − man + woman queen ke paas pahunchta hai. Hindi aur Tamil ke milte-julte sentences ek hi neighbourhood mein aa sakte hain."
    },
-   "visual": "anim:vector-arithmetic",
+   "visual": "diagram",
    "narration": {
     "en": "Directions carry meaning: king − man + woman lands near queen. Similar sentences in Hindi and Tamil can land in the same neighbourhood.",
     "hi": "दिशाओं में अर्थ है: किंग − मैन + वुमन क्वीन के पास पहुँचता है। हिंदी और तमिल के मिलते-जुलते वाक्य एक ही पड़ोस में आ सकते हैं।",
     "hinglish": "Directions mein matlab hai: king − man + woman queen ke paas pahunchta hai. Hindi aur Tamil ke milte-julte sentences ek hi neighbourhood mein aa sakte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "k",
+      "label": {
+       "en": "king",
+       "hi": "king",
+       "hinglish": "king"
+      },
+      "icon": "👑",
+      "note": {
+       "en": "vector",
+       "hi": "वेक्टर",
+       "hinglish": "vector"
+      }
+     },
+     {
+      "id": "m",
+      "label": {
+       "en": "− man",
+       "hi": "− man",
+       "hinglish": "− man"
+      },
+      "icon": "🧔",
+      "note": {
+       "en": "subtract 'male'",
+       "hi": "'पुरुष' घटाओ",
+       "hinglish": "'male' subtract karo"
+      }
+     },
+     {
+      "id": "w",
+      "label": {
+       "en": "+ woman",
+       "hi": "+ woman",
+       "hinglish": "+ woman"
+      },
+      "icon": "👩",
+      "note": {
+       "en": "add 'female'",
+       "hi": "'स्त्री' जोड़ो",
+       "hinglish": "'female' add karo"
+      }
+     },
+     {
+      "id": "r",
+      "label": {
+       "en": "Result point",
+       "hi": "नतीजा बिंदु",
+       "hinglish": "Result point"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "a new vector",
+       "hi": "एक नया वेक्टर",
+       "hinglish": "ek naya vector"
+      }
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "queen",
+       "hi": "queen",
+       "hinglish": "queen"
+      },
+      "icon": "👸",
+      "note": {
+       "en": "nearest word",
+       "hi": "निकटतम शब्द",
+       "hinglish": "nearest word"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "k",
+      "m",
+      "w"
+     ],
+     [
+      "r",
+      "q"
+     ]
+    ],
+    "links": [
+     {
+      "from": "k",
+      "to": "m",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "m",
+      "to": "w",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "w",
+      "to": "r",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     },
+     {
+      "from": "r",
+      "to": "q",
+      "label": {
+       "en": "nearest word is",
+       "hi": "निकटतम शब्द है",
+       "hinglish": "nearest word hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start from the vector for 'king'.",
+      "hi": "'king' के वेक्टर से शुरू करो।",
+      "hinglish": "'king' ke vector se start karo।"
+     },
+     "focus": "k"
+    },
+    {
+     "narration": {
+      "en": "Subtracting 'man' removes the male direction.",
+      "hi": "'man' घटाने से पुरुष वाली दिशा हट जाती है।",
+      "hinglish": "'man' subtract karne se male direction hat jati hai।"
+     },
+     "focus": "m"
+    },
+    {
+     "narration": {
+      "en": "Adding 'woman' adds the female direction.",
+      "hi": "'woman' जोड़ने से स्त्री वाली दिशा जुड़ती है।",
+      "hinglish": "'woman' add karne se female direction judti hai।"
+     },
+     "focus": "w"
+    },
+    {
+     "narration": {
+      "en": "The result is a new point in the space.",
+      "hi": "नतीजा स्पेस का एक नया बिंदु है।",
+      "hinglish": "Result space ka ek naya point hai।"
+     },
+     "focus": "r"
+    },
+    {
+     "narration": {
+      "en": "The nearest word to that point is 'queen', so directions carry meaning, even across Hindi and Tamil.",
+      "hi": "उस बिंदु का निकटतम शब्द 'queen' है, यानी दिशाएँ अर्थ रखती हैं, हिंदी और तमिल के पार भी।",
+      "hinglish": "Us point ka nearest word 'queen' hai, yaani directions meaning rakhti hain, Hindi aur Tamil ke paar bhi।"
+     },
+     "focus": "q"
+    }
+   ]
   }
  ],
  "play": {

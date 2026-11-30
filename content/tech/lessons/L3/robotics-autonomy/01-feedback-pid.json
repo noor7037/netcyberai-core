@@ -155,12 +155,168 @@
     "hi": "P त्रुटि के अनुपात में धक्का देता है। अकेला यह ड्रोन को लक्ष्य से नीचे लटकाता है।",
     "hinglish": "P error ke anupaat mein dhakka deta hai. Akela yeh drone ko target se neeche latkata hai."
    },
-   "visual": "anim:p-only",
+   "visual": "diagram",
    "narration": {
     "en": "P pushes in proportion to the error. Alone it leaves the drone hanging below the target.",
     "hi": "P त्रुटि के अनुपात में धक्का देता है। अकेला यह ड्रोन को लक्ष्य से नीचे लटकाता है।",
     "hinglish": "P error ke anupaat mein dhakka deta hai. Akela yeh drone ko target se neeche latkata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "target",
+      "label": {
+       "en": "target height",
+       "hi": "लक्ष्य ऊँचाई",
+       "hinglish": "target height"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "setpoint: 10 m",
+       "hi": "setpoint: 10 m",
+       "hinglish": "setpoint: 10 m"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "error",
+       "hi": "त्रुटि",
+       "hinglish": "error"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "target minus measured",
+       "hi": "लक्ष्य घटा मापा",
+       "hinglish": "target minus measured"
+      }
+     },
+     {
+      "id": "p",
+      "label": {
+       "en": "P: Kp × error",
+       "hi": "P: Kp × error",
+       "hinglish": "P: Kp × error"
+      },
+      "icon": "✖️",
+      "note": {
+       "en": "push in proportion to error",
+       "hi": "त्रुटि के अनुपात में धक्का",
+       "hinglish": "error ke anupaat mein push"
+      }
+     },
+     {
+      "id": "drone",
+      "label": {
+       "en": "drone",
+       "hi": "ड्रोन",
+       "hinglish": "drone"
+      },
+      "icon": "🚁",
+      "note": {
+       "en": "gravity pulls it down all the time",
+       "hi": "गुरुत्व लगातार नीचे खींचता है",
+       "hinglish": "gravity lagatar neeche kheenchta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "target",
+      "err"
+     ],
+     [
+      "drone",
+      "p"
+     ]
+    ],
+    "links": [
+     {
+      "from": "target",
+      "to": "err",
+      "label": {
+       "en": "10 m",
+       "hi": "10 m",
+       "hinglish": "10 m"
+      }
+     },
+     {
+      "from": "err",
+      "to": "p",
+      "label": {
+       "en": "error",
+       "hi": "त्रुटि",
+       "hinglish": "error"
+      }
+     },
+     {
+      "from": "p",
+      "to": "drone",
+      "label": {
+       "en": "thrust",
+       "hi": "थ्रस्ट",
+       "hinglish": "thrust"
+      }
+     },
+     {
+      "from": "drone",
+      "to": "err",
+      "label": {
+       "en": "measured",
+       "hi": "मापा",
+       "hinglish": "measured"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The drone should hover at 10 m.",
+      "hi": "ड्रोन को 10 m पर टिकना है।",
+      "hinglish": "Drone ko 10 m par tikna hai."
+     },
+     "focus": "target",
+     "values": {
+      "target": "10 m"
+     }
+    },
+    {
+     "narration": {
+      "en": "Far below, the error is big, so P pushes hard.",
+      "hi": "बहुत नीचे त्रुटि बड़ी है, इसलिए P ज़ोर से धक्का देता है।",
+      "hinglish": "Bahut neeche error bada hai, isliye P zor se push deta hai."
+     },
+     "focus": "err",
+     "values": {
+      "err": "8 m"
+     }
+    },
+    {
+     "narration": {
+      "en": "As it rises the error shrinks, so the push shrinks too.",
+      "hi": "ऊपर उठते त्रुटि घटती है, इसलिए धक्का भी घटता है।",
+      "hinglish": "Upar uthte error ghatti hai, isliye push bhi ghatta hai."
+     },
+     "focus": "p",
+     "values": {
+      "err": "1 m",
+      "p": "small push"
+     }
+    },
+    {
+     "narration": {
+      "en": "Gravity needs a steady push, but P gives only a little at small error. It settles just below the target.",
+      "hi": "गुरुत्व को स्थिर धक्का चाहिए, पर छोटी त्रुटि पर P थोड़ा ही देता है। ड्रोन लक्ष्य से ज़रा नीचे टिक जाता है।",
+      "hinglish": "Gravity ko steady push chahiye, par chhoti error par P thoda hi deta hai. Drone target se zara neeche tik jaata hai."
+     },
+     "focus": "drone",
+     "values": {
+      "drone": "hangs ~1 m low",
+      "err": "1 m stays"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -183,12 +339,186 @@
     "hi": "ट्यून PID: तेज़, कम अधिक्रमण, कोई टिकी त्रुटि नहीं — हवा के झोंके के बाद भी।",
     "hinglish": "Tuned PID: tez, kam overshoot, koi tikne wali error nahi — hawa ke jhonke ke baad bhi."
    },
-   "visual": "anim:pid-tuned",
+   "visual": "diagram",
    "narration": {
     "en": "Tuned PID: fast, little overshoot, zero lasting error — even after a wind gust.",
     "hi": "ट्यून PID: तेज़, कम अधिक्रमण, कोई टिकी त्रुटि नहीं — हवा के झोंके के बाद भी।",
     "hinglish": "Tuned PID: tez, kam overshoot, koi tikne wali error nahi — hawa ke jhonke ke baad bhi."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "p",
+      "label": {
+       "en": "P (present)",
+       "hi": "P (वर्तमान)",
+       "hinglish": "P (present)"
+      },
+      "icon": "⬆️",
+      "note": {
+       "en": "fast push toward target",
+       "hi": "लक्ष्य की ओर तेज़ धक्का",
+       "hinglish": "target ki taraf tez push"
+      }
+     },
+     {
+      "id": "i",
+      "label": {
+       "en": "I (past)",
+       "hi": "I (अतीत)",
+       "hinglish": "I (past)"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "adds up leftover error, removes it",
+       "hi": "बची त्रुटि जोड़कर हटाता है",
+       "hinglish": "bachi error jodkar hataata hai"
+      }
+     },
+     {
+      "id": "d",
+      "label": {
+       "en": "D (future)",
+       "hi": "D (भविष्य)",
+       "hinglish": "D (future)"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "brakes before overshoot",
+       "hi": "overshoot से पहले ब्रेक",
+       "hinglish": "overshoot se pehle brake"
+      }
+     },
+     {
+      "id": "drone",
+      "label": {
+       "en": "drone height",
+       "hi": "ड्रोन की ऊँचाई",
+       "hinglish": "drone height"
+      },
+      "icon": "🚁",
+      "note": {
+       "en": "reaches 10 m and holds",
+       "hi": "10 m पर पहुँचकर टिकता है",
+       "hinglish": "10 m par pahunchkar tikta hai"
+      }
+     },
+     {
+      "id": "wind",
+      "label": {
+       "en": "wind gust",
+       "hi": "हवा का झोंका",
+       "hinglish": "wind gust"
+      },
+      "icon": "💨",
+      "note": {
+       "en": "a sudden push off target",
+       "hi": "अचानक लक्ष्य से धकेलता है",
+       "hinglish": "achanak target se dhakelta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "p",
+      "i",
+      "d"
+     ],
+     [
+      "wind",
+      "drone"
+     ]
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "drone",
+      "label": {
+       "en": "fast rise",
+       "hi": "तेज़ चढ़ाई",
+       "hinglish": "tez chadhai"
+      }
+     },
+     {
+      "from": "i",
+      "to": "drone",
+      "label": {
+       "en": "removes leftover",
+       "hi": "बचा हटाता है",
+       "hinglish": "bacha hataata hai"
+      }
+     },
+     {
+      "from": "d",
+      "to": "drone",
+      "label": {
+       "en": "soft landing",
+       "hi": "नरम ठहराव",
+       "hinglish": "naram thehraav"
+      }
+     },
+     {
+      "from": "wind",
+      "to": "drone",
+      "label": {
+       "en": "disturbs",
+       "hi": "बिगाड़ता है",
+       "hinglish": "bigaadta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "P gives a quick climb toward 10 m.",
+      "hi": "P 10 m की ओर तेज़ चढ़ाई देता है।",
+      "hinglish": "P 10 m ki taraf tez chadhai deta hai."
+     },
+     "focus": "p"
+    },
+    {
+     "narration": {
+      "en": "D sees the speed and brakes early, so there is little overshoot.",
+      "hi": "D गति देखकर जल्दी ब्रेक लगाता है, इसलिए overshoot कम है।",
+      "hinglish": "D speed dekhkar jaldi brake lagata hai, isliye overshoot kam hai."
+     },
+     "focus": "d"
+    },
+    {
+     "narration": {
+      "en": "I keeps adding up the small leftover error until it is zero.",
+      "hi": "I बची छोटी त्रुटि को शून्य होने तक जोड़ता रहता है।",
+      "hinglish": "I bachi chhoti error ko zero hone tak jodta rehta hai."
+     },
+     "focus": "i",
+     "values": {
+      "drone": "10 m, error 0"
+     }
+    },
+    {
+     "narration": {
+      "en": "A gust pushes the drone off target.",
+      "hi": "झोंका ड्रोन को लक्ष्य से हटा देता है।",
+      "hinglish": "Gust drone ko target se hata deta hai."
+     },
+     "focus": "wind",
+     "values": {
+      "drone": "dips below 10 m"
+     }
+    },
+    {
+     "narration": {
+      "en": "The PID loop corrects again and it returns to 10 m with zero lasting error.",
+      "hi": "PID लूप फिर सुधारता है और ड्रोन बिना स्थायी त्रुटि के 10 m पर लौटता है।",
+      "hinglish": "PID loop phir sudhaarta hai aur drone bina lasting error ke 10 m par laut aata hai."
+     },
+     "focus": "drone",
+     "values": {
+      "drone": "back to 10 m"
+     }
+    }
+   ]
   }
  ],
  "play": {

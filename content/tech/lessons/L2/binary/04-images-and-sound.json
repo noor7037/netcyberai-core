@@ -154,12 +154,148 @@
     "hi": "किसी भी फ़ोटो को ज़ूम करो तो छोटे वर्ग मिलेंगे: पिक्सेल। हर पिक्सेल कुछ संख्याएँ है।",
     "hinglish": "Kisi bhi photo ko zoom karo to chhote squares milenge: pixels. Har pixel bas kuch numbers hai."
    },
-   "visual": "lab:bit-lab#pixel",
+   "visual": "diagram",
    "narration": {
     "en": "A picture is a grid. In black and white, 1 can mean a lit pixel and 0 a dark one.",
     "hi": "चित्र एक जाली है। काले-सफ़ेद में 1 का अर्थ जलता पिक्सेल और 0 का अँधेरा हो सकता है।",
     "hinglish": "Picture ek grid hai. Black and white mein 1 = jalta pixel, 0 = dark."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pic",
+      "label": {
+       "en": "Picture",
+       "hi": "तस्वीर",
+       "hinglish": "Picture"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "what you see",
+       "hi": "जो आप देखते हैं",
+       "hinglish": "jo aap dekhte ho"
+      }
+     },
+     {
+      "id": "grid",
+      "label": {
+       "en": "Grid of squares",
+       "hi": "वर्गों की ग्रिड",
+       "hinglish": "Squares ka grid"
+      },
+      "icon": "▦",
+      "note": {
+       "en": "rows and columns",
+       "hi": "पंक्तियाँ और स्तंभ",
+       "hinglish": "rows aur columns"
+      }
+     },
+     {
+      "id": "pix",
+      "label": {
+       "en": "One pixel",
+       "hi": "एक पिक्सल",
+       "hinglish": "Ek pixel"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "the smallest square",
+       "hi": "सबसे छोटा वर्ग",
+       "hinglish": "sabse chhota square"
+      }
+     },
+     {
+      "id": "bits",
+      "label": {
+       "en": "Bits of one row",
+       "hi": "एक पंक्ति के बिट",
+       "hinglish": "Ek row ke bits"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "1 = lit, 0 = dark",
+       "hi": "1 = जला, 0 = अँधेरा",
+       "hinglish": "1 = lit, 0 = dark"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pic",
+      "grid",
+      "pix"
+     ],
+     [
+      "bits"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pic",
+      "to": "grid",
+      "label": {
+       "en": "zoom in",
+       "hi": "ज़ूम करो",
+       "hinglish": "zoom in karo"
+      }
+     },
+     {
+      "from": "grid",
+      "to": "pix",
+      "label": {
+       "en": "one square",
+       "hi": "एक वर्ग",
+       "hinglish": "ek square"
+      }
+     },
+     {
+      "from": "pix",
+      "to": "bits",
+      "label": {
+       "en": "stored as",
+       "hi": "ऐसे सहेजा जाता है",
+       "hinglish": "aise store hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Any photo looks smooth from far away.",
+      "hi": "कोई भी फ़ोटो दूर से चिकनी दिखती है।",
+      "hinglish": "Koi bhi photo door se smooth dikhti hai."
+     },
+     "focus": "pic"
+    },
+    {
+     "narration": {
+      "en": "Zoom in and it is a grid of tiny squares.",
+      "hi": "ज़ूम करो तो वह छोटे वर्गों की ग्रिड है।",
+      "hinglish": "Zoom karo toh woh tiny squares ka grid hai."
+     },
+     "focus": "grid"
+    },
+    {
+     "narration": {
+      "en": "Each square is a pixel with its own value.",
+      "hi": "हर वर्ग एक पिक्सल है जिसका अपना मान है।",
+      "hinglish": "Har square ek pixel hai jiska apna value hai."
+     },
+     "focus": "pix"
+    },
+    {
+     "narration": {
+      "en": "In black and white, a lit pixel is 1 and a dark one is 0, so one row becomes a short binary number.",
+      "hi": "काले-सफ़ेद में जला पिक्सल 1 और अँधेरा 0 है, इसलिए एक पंक्ति छोटी बाइनरी संख्या बन जाती है।",
+      "hinglish": "Black-white mein lit pixel 1 aur dark 0 hai, isliye ek row chhota binary number ban jaati hai."
+     },
+     "focus": "bits",
+     "values": {
+      "bits": "0 1 1 0 0 1 1 0"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -168,12 +304,192 @@
     "hi": "रंगीन पिक्सेल लाल, हरी और नीली रोशनी मिलाते हैं। हर एक की चमक 0 से 255 — हर एक एक बाइट।",
     "hinglish": "Colour pixels red, green, blue light mix karte hain. Har ek ki brightness 0 se 255 — har ek ek byte."
    },
-   "visual": "lab:bit-lab#colour",
+   "visual": "diagram",
    "narration": {
     "en": "Red 255, green 255, blue 0 makes yellow. Three bytes for every single dot on your screen.",
     "hi": "लाल 255, हरा 255, नीला 0 से पीला बनता है। आपकी स्क्रीन के हर एक बिंदु के लिए तीन बाइट।",
     "hinglish": "Red 255, green 255, blue 0 = yellow. Screen ke har dot ke liye teen bytes."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "r",
+      "label": {
+       "en": "Red byte",
+       "hi": "लाल बाइट",
+       "hinglish": "Red byte"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "0 to 255",
+       "hi": "0 से 255",
+       "hinglish": "0 se 255"
+      }
+     },
+     {
+      "id": "g",
+      "label": {
+       "en": "Green byte",
+       "hi": "हरा बाइट",
+       "hinglish": "Green byte"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "0 to 255",
+       "hi": "0 से 255",
+       "hinglish": "0 se 255"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Blue byte",
+       "hi": "नीला बाइट",
+       "hinglish": "Blue byte"
+      },
+      "icon": "🔵",
+      "note": {
+       "en": "0 to 255",
+       "hi": "0 से 255",
+       "hinglish": "0 se 255"
+      }
+     },
+     {
+      "id": "mix",
+      "label": {
+       "en": "Mixed colour",
+       "hi": "मिला हुआ रंग",
+       "hinglish": "Mixed colour"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "light of three colours added",
+       "hi": "तीन रंगों की रोशनी जुड़ती है",
+       "hinglish": "teen colours ki light judti hai"
+      }
+     },
+     {
+      "id": "size",
+      "label": {
+       "en": "3 bytes per pixel",
+       "hi": "प्रति पिक्सल 3 बाइट",
+       "hinglish": "Per pixel 3 bytes"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "for every dot on the screen",
+       "hi": "स्क्रीन के हर बिंदु के लिए",
+       "hinglish": "screen ke har dot ke liye"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "r",
+      "g",
+      "b"
+     ],
+     [
+      "mix",
+      "size"
+     ]
+    ],
+    "links": [
+     {
+      "from": "r",
+      "to": "mix",
+      "label": {
+       "en": "adds",
+       "hi": "जुड़ता है",
+       "hinglish": "judta hai"
+      }
+     },
+     {
+      "from": "g",
+      "to": "mix",
+      "label": {
+       "en": "adds",
+       "hi": "जुड़ता है",
+       "hinglish": "judta hai"
+      }
+     },
+     {
+      "from": "b",
+      "to": "mix",
+      "label": {
+       "en": "adds",
+       "hi": "जुड़ता है",
+       "hinglish": "judta hai"
+      }
+     },
+     {
+      "from": "mix",
+      "to": "size",
+      "label": {
+       "en": "stored in",
+       "hi": "में सहेजा",
+       "hinglish": "mein store"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "One byte says how bright the red light is, from 0 to 255.",
+      "hi": "एक बाइट बताता है कि लाल रोशनी कितनी तेज़ है, 0 से 255 तक।",
+      "hinglish": "Ek byte batata hai ki red light kitni tez hai, 0 se 255 tak."
+     },
+     "focus": "r",
+     "values": {
+      "r": "255"
+     }
+    },
+    {
+     "narration": {
+      "en": "Another byte does the same for green.",
+      "hi": "दूसरा बाइट हरे के लिए यही करता है।",
+      "hinglish": "Doosra byte green ke liye yahi karta hai."
+     },
+     "focus": "g",
+     "values": {
+      "g": "255"
+     }
+    },
+    {
+     "narration": {
+      "en": "A third byte sets blue; here it is zero, so no blue light.",
+      "hi": "तीसरा बाइट नीला तय करता है; यहाँ शून्य है, यानी नीली रोशनी नहीं।",
+      "hinglish": "Teesra byte blue set karta hai; yahan zero hai, yaani blue light nahi."
+     },
+     "focus": "b",
+     "values": {
+      "b": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Red and green light together look yellow.",
+      "hi": "लाल और हरी रोशनी साथ में पीली दिखती है।",
+      "hinglish": "Red aur green light saath mein yellow dikhti hai."
+     },
+     "focus": "mix",
+     "values": {
+      "mix": "yellow"
+     }
+    },
+    {
+     "narration": {
+      "en": "So every dot on your screen needs three bytes.",
+      "hi": "इसलिए आपकी स्क्रीन के हर बिंदु को तीन बाइट चाहिए।",
+      "hinglish": "Isliye aapki screen ke har dot ko teen bytes chahiye."
+     },
+     "focus": "size",
+     "values": {
+      "size": "3 bytes = 24 bits"
+     }
+    }
+   ]
   },
   {
    "step": 3,

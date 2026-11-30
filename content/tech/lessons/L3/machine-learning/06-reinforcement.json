@@ -140,12 +140,195 @@
     "hi": "ग्रिड में एक रोबोट को चार्जर पर +10 और गड्ढे में −10 मिलता है। शुरुआत में उसे कुछ नहीं पता।",
     "hinglish": "Grid mein robot ko charger par +10 aur gaddhe mein −10 milta hai. Shuru mein use kuch nahi pata."
    },
-   "visual": "anim:rl-grid-start",
+   "visual": "diagram",
    "narration": {
     "en": "A robot in a grid gets +10 at the charger and −10 in a pit. It starts knowing nothing.",
     "hi": "ग्रिड में एक रोबोट को चार्जर पर +10 और गड्ढे में −10 मिलता है। शुरुआत में उसे कुछ नहीं पता।",
     "hinglish": "Grid mein robot ko charger par +10 aur gaddhe mein −10 milta hai. Shuru mein use kuch nahi pata."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "agent",
+      "label": {
+       "en": "Agent",
+       "hi": "एजेंट",
+       "hinglish": "Agent"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "starts knowing nothing",
+       "hi": "कुछ नहीं जानता",
+       "hinglish": "kuch nahi janta"
+      }
+     },
+     {
+      "id": "env",
+      "label": {
+       "en": "Grid world",
+       "hi": "ग्रिड संसार",
+       "hinglish": "Grid world"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "the environment",
+       "hi": "पर्यावरण",
+       "hinglish": "environment"
+      }
+     },
+     {
+      "id": "pit",
+      "label": {
+       "en": "Pit",
+       "hi": "गड्ढा",
+       "hinglish": "Pit"
+      },
+      "icon": "🕳️",
+      "note": {
+       "en": "reward −10",
+       "hi": "इनाम −10",
+       "hinglish": "reward −10"
+      }
+     },
+     {
+      "id": "chg",
+      "label": {
+       "en": "Charger",
+       "hi": "चार्जर",
+       "hinglish": "Charger"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "reward +10",
+       "hi": "इनाम +10",
+       "hinglish": "reward +10"
+      }
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "Value table",
+       "hi": "मान तालिका",
+       "hinglish": "Value table"
+      },
+      "icon": "📒",
+      "note": {
+       "en": "all zeros at start",
+       "hi": "शुरू में सब शून्य",
+       "hinglish": "start mein sab zero"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "agent",
+      "env"
+     ],
+     [
+      "pit",
+      "chg",
+      "q"
+     ]
+    ],
+    "links": [
+     {
+      "from": "agent",
+      "to": "env",
+      "label": {
+       "en": "action",
+       "hi": "क्रिया",
+       "hinglish": "action"
+      }
+     },
+     {
+      "from": "env",
+      "to": "agent",
+      "label": {
+       "en": "state + reward",
+       "hi": "स्थिति + इनाम",
+       "hinglish": "state + reward"
+      }
+     },
+     {
+      "from": "env",
+      "to": "pit",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "mein hai"
+      }
+     },
+     {
+      "from": "env",
+      "to": "chg",
+      "label": {
+       "en": "contains",
+       "hi": "में है",
+       "hinglish": "mein hai"
+      }
+     },
+     {
+      "from": "agent",
+      "to": "q",
+      "label": {
+       "en": "learns into",
+       "hi": "में सीखता है",
+       "hinglish": "mein seekhta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The robot is the agent: it chooses moves but knows nothing yet.",
+      "hi": "रोबोट एजेंट है: चाल चुनता है पर अभी कुछ नहीं जानता।",
+      "hinglish": "Robot agent hai: moves chunta hai par abhi kuch nahi janta।"
+     },
+     "focus": "agent"
+    },
+    {
+     "narration": {
+      "en": "It moves around a grid, which is its environment.",
+      "hi": "वह ग्रिड पर घूमता है, जो उसका पर्यावरण है।",
+      "hinglish": "Woh grid par ghoomta hai, jo uska environment hai।"
+     },
+     "focus": "env"
+    },
+    {
+     "narration": {
+      "en": "Stepping into the pit gives a reward of −10.",
+      "hi": "गड्ढे में कदम रखने पर इनाम −10 मिलता है।",
+      "hinglish": "Pit mein kadam rakhne par reward −10 milta hai।"
+     },
+     "focus": "pit",
+     "values": {
+      "pit": "−10"
+     }
+    },
+    {
+     "narration": {
+      "en": "Reaching the charger gives +10.",
+      "hi": "चार्जर तक पहुँचने पर +10 मिलता है।",
+      "hinglish": "Charger tak pahunchne par +10 milta hai।"
+     },
+     "focus": "chg",
+     "values": {
+      "chg": "+10"
+     }
+    },
+    {
+     "narration": {
+      "en": "Every cell's value starts at 0, so the first moves are random.",
+      "hi": "हर खाने का मान 0 से शुरू होता है, इसलिए पहली चालें यादृच्छिक होती हैं।",
+      "hinglish": "Har cell ki value 0 se shuru hoti hai, isliye pehli moves random hoti hain।"
+     },
+     "focus": "q",
+     "values": {
+      "q": "all 0"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -154,12 +337,192 @@
     "hi": "एपिसोड दर एपिसोड वह चालें आज़माता है, और हर खाने के तीर धीरे-धीरे चार्जर की ओर मुड़ते हैं: नीति बन रही है।",
     "hinglish": "Episode dar episode woh moves try karta hai, aur har cell ke arrows dheere-dheere charger ki taraf mudte hain: policy ban rahi hai."
    },
-   "visual": "anim:rl-policy-arrows",
+   "visual": "diagram",
    "narration": {
     "en": "Episode after episode it tries moves, and arrows on each cell slowly point towards the charger: the policy is forming.",
     "hi": "एपिसोड दर एपिसोड वह चालें आज़माता है, और हर खाने के तीर धीरे-धीरे चार्जर की ओर मुड़ते हैं: नीति बन रही है।",
     "hinglish": "Episode dar episode woh moves try karta hai, aur har cell ke arrows dheere-dheere charger ki taraf mudte hain: policy ban rahi hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ep",
+      "label": {
+       "en": "Episode",
+       "hi": "एपिसोड",
+       "hinglish": "Episode"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "one try, start to end",
+       "hi": "एक कोशिश, शुरू से अंत",
+       "hinglish": "ek try, start se end"
+      }
+     },
+     {
+      "id": "rew",
+      "label": {
+       "en": "Reward",
+       "hi": "इनाम",
+       "hinglish": "Reward"
+      },
+      "icon": "🎁",
+      "note": {
+       "en": "+10 or −10 at the end",
+       "hi": "अंत में +10 या −10",
+       "hinglish": "end mein +10 ya −10"
+      }
+     },
+     {
+      "id": "upd",
+      "label": {
+       "en": "Update values",
+       "hi": "मान अपडेट",
+       "hinglish": "Update values"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "credit the moves that led here",
+       "hi": "इस तक ले गई चालों को श्रेय",
+       "hinglish": "yahan tak laayi moves ko credit"
+      }
+     },
+     {
+      "id": "pol",
+      "label": {
+       "en": "Policy arrows",
+       "hi": "पॉलिसी तीर",
+       "hinglish": "Policy arrows"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "best move in each cell",
+       "hi": "हर खाने की सबसे अच्छी चाल",
+       "hinglish": "har cell ki best move"
+      }
+     },
+     {
+      "id": "goal",
+      "label": {
+       "en": "Charger reached",
+       "hi": "चार्जर तक पहुँचा",
+       "hinglish": "Charger reached"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "fast and safe route",
+       "hi": "तेज़ और सुरक्षित रास्ता",
+       "hinglish": "fast aur safe route"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ep",
+      "rew",
+      "upd"
+     ],
+     [
+      "pol",
+      "goal"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ep",
+      "to": "rew",
+      "label": {
+       "en": "ends with",
+       "hi": "अंत में",
+       "hinglish": "end mein"
+      }
+     },
+     {
+      "from": "rew",
+      "to": "upd",
+      "label": {
+       "en": "feeds",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     },
+     {
+      "from": "upd",
+      "to": "pol",
+      "label": {
+       "en": "reshapes",
+       "hi": "बदलता है",
+       "hinglish": "badalta hai"
+      }
+     },
+     {
+      "from": "pol",
+      "to": "ep",
+      "label": {
+       "en": "guides the next",
+       "hi": "अगली को निर्देश",
+       "hinglish": "agli ko guide karta hai"
+      }
+     },
+     {
+      "from": "pol",
+      "to": "goal",
+      "label": {
+       "en": "eventually",
+       "hi": "आख़िरकार",
+       "hinglish": "aakhir mein"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In each episode the robot tries moves from start until it ends.",
+      "hi": "हर एपिसोड में रोबोट शुरू से अंत तक चालें आज़माता है।",
+      "hinglish": "Har episode mein robot start se end tak moves try karta hai।"
+     },
+     "focus": "ep"
+    },
+    {
+     "narration": {
+      "en": "The episode ends with a reward: charger +10 or pit −10.",
+      "hi": "एपिसोड इनाम पर ख़त्म होता है: चार्जर +10 या गड्ढा −10।",
+      "hinglish": "Episode reward par khatam hota hai: charger +10 ya pit −10।"
+     },
+     "focus": "rew",
+     "values": {
+      "rew": "+10"
+     }
+    },
+    {
+     "narration": {
+      "en": "Values of the moves along the path are nudged up or down by that reward.",
+      "hi": "रास्ते की चालों के मान उस इनाम से थोड़े ऊपर या नीचे होते हैं।",
+      "hinglish": "Path ki moves ki values us reward se thodi upar ya neeche hoti hain।"
+     },
+     "focus": "upd"
+    },
+    {
+     "narration": {
+      "en": "The best-value move in each cell forms the policy, drawn as arrows.",
+      "hi": "हर खाने की सबसे ऊँचे मान वाली चाल पॉलिसी बनाती है, जिसे तीरों से दिखाते हैं।",
+      "hinglish": "Har cell ki highest-value move policy banati hai, jise arrows se dikhate hain।"
+     },
+     "focus": "pol"
+    },
+    {
+     "narration": {
+      "en": "After many episodes the arrows lead safely to the charger.",
+      "hi": "कई एपिसोड के बाद तीर सुरक्षित रूप से चार्जर तक ले जाते हैं।",
+      "hinglish": "Kai episodes ke baad arrows safely charger tak le jaate hain।"
+     },
+     "focus": "goal",
+     "values": {
+      "goal": "policy learned"
+     }
+    }
+   ]
   },
   {
    "step": 3,

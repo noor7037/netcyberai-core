@@ -147,12 +147,123 @@
     "hi": "पाँच रिकॉर्ड: (name, house, marks)। लक्ष्य: हर हाउस के औसत अंक।",
     "hinglish": "Paanch records: (name, house, marks). Goal: har house ke average marks."
    },
-   "visual": "anim:rows",
+   "visual": "diagram",
    "narration": {
     "en": "Five records: (name, house, marks). Goal: the average marks of each house.",
     "hi": "पाँच रिकॉर्ड: (name, house, marks)। लक्ष्य: हर हाउस के औसत अंक।",
     "hinglish": "Paanch records: (name, house, marks). Goal: har house ke average marks."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "rec",
+      "label": {
+       "en": "Five records",
+       "hi": "पाँच रिकॉर्ड",
+       "hinglish": "Paanch records"
+      },
+      "icon": "🗒️",
+      "note": {
+       "en": "(name, house, marks)",
+       "hi": "(नाम, हाउस, अंक)",
+       "hinglish": "(name, house, marks)"
+      }
+     },
+     {
+      "id": "group",
+      "label": {
+       "en": "Group by house",
+       "hi": "हाउस से समूह",
+       "hinglish": "House se group"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "put rows with same house together",
+       "hi": "एक हाउस की पंक्तियाँ साथ रखें",
+       "hinglish": "same house ki rows saath rakho"
+      }
+     },
+     {
+      "id": "avg",
+      "label": {
+       "en": "Average per group",
+       "hi": "हर समूह का औसत",
+       "hinglish": "Har group ka average"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "sum of marks ÷ count",
+       "hi": "अंकों का योग ÷ गिनती",
+       "hinglish": "marks ka sum ÷ count"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "rec"
+     ],
+     [
+      "group"
+     ],
+     [
+      "avg"
+     ]
+    ],
+    "links": [
+     {
+      "from": "rec",
+      "to": "group",
+      "label": {
+       "en": "split",
+       "hi": "बाँटें",
+       "hinglish": "baanto"
+      }
+     },
+     {
+      "from": "group",
+      "to": "avg",
+      "label": {
+       "en": "summarise",
+       "hi": "सार निकालें",
+       "hinglish": "summarise karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We have five records, each with a name, a house and marks.",
+      "hi": "हमारे पास पाँच रिकॉर्ड हैं, हर एक में नाम, हाउस और अंक।",
+      "hinglish": "Hamare paas paanch records hain, har ek mein name, house aur marks."
+     },
+     "focus": "rec"
+    },
+    {
+     "narration": {
+      "en": "The goal: the average marks of each house, not of each student.",
+      "hi": "लक्ष्य: हर हाउस के औसत अंक, हर विद्यार्थी के नहीं।",
+      "hinglish": "Goal: har house ke average marks, har student ke nahi."
+     },
+     "focus": "rec"
+    },
+    {
+     "narration": {
+      "en": "First group the rows by house so each house's marks sit together.",
+      "hi": "पहले पंक्तियाँ हाउस से बाँटें ताकि हर हाउस के अंक साथ हों।",
+      "hinglish": "Pehle rows house se group karo taaki har house ke marks saath hon."
+     },
+     "focus": "group"
+    },
+    {
+     "narration": {
+      "en": "Then add each group's marks and divide by its count.",
+      "hi": "फिर हर समूह के अंक जोड़कर उसकी गिनती से भाग दें।",
+      "hinglish": "Phir har group ke marks jodkar uski count se divide karo."
+     },
+     "focus": "avg"
+    }
+   ]
   },
   {
    "step": 2,
@@ -189,12 +300,119 @@
     "hi": "Green एक छात्र से \"जीतता\" है। औसत के साथ हमेशा गिनती (n) बताओ।",
     "hinglish": "Green ek student se \"jeet-ta\" hai. Average ke saath hamesha count (n) batao."
    },
-   "visual": "anim:small-n",
+   "visual": "diagram",
    "narration": {
     "en": "Green \"wins\" with one student. Always report the count (n) next to an average.",
     "hi": "Green एक छात्र से \"जीतता\" है। औसत के साथ हमेशा गिनती (n) बताओ।",
     "hinglish": "Green ek student se \"jeet-ta\" hai. Average ke saath hamesha count (n) batao."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "green",
+      "label": {
+       "en": "Green house",
+       "hi": "ग्रीन हाउस",
+       "hinglish": "Green house"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "n = 1 student",
+       "hi": "n = 1 विद्यार्थी",
+       "hinglish": "n = 1 student"
+      }
+     },
+     {
+      "id": "blue",
+      "label": {
+       "en": "Blue house",
+       "hi": "ब्लू हाउस",
+       "hinglish": "Blue house"
+      },
+      "icon": "🔵",
+      "note": {
+       "en": "many students",
+       "hi": "कई विद्यार्थी",
+       "hinglish": "many students"
+      }
+     },
+     {
+      "id": "warn",
+      "label": {
+       "en": "Report n with the average",
+       "hi": "औसत के साथ n बताएँ",
+       "hinglish": "Average ke saath n batao"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "a high average from one value proves little",
+       "hi": "एक मान से ऊँचा औसत कम सिद्ध करता है",
+       "hinglish": "ek value se high average kam prove karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "green",
+      "blue"
+     ],
+     [
+      "warn"
+     ]
+    ],
+    "links": [
+     {
+      "from": "green",
+      "to": "warn",
+      "label": {
+       "en": "high average, tiny n",
+       "hi": "ऊँचा औसत, छोटा n",
+       "hinglish": "high average, tiny n"
+      }
+     },
+     {
+      "from": "blue",
+      "to": "warn",
+      "label": {
+       "en": "steadier",
+       "hi": "ज़्यादा स्थिर",
+       "hinglish": "zyada steady"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Green 'wins' with the top average, but it is just one student.",
+      "hi": "ग्रीन सबसे ऊँचे औसत से 'जीतता' है, पर वह सिर्फ़ एक विद्यार्थी है।",
+      "hinglish": "Green sabse high average se 'jeetta' hai, par woh sirf ek student hai."
+     },
+     "focus": "green",
+     "values": {
+      "green": "n = 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Blue's average rests on many students, so it is far more trustworthy.",
+      "hi": "ब्लू का औसत कई विद्यार्थियों पर टिका है, इसलिए ज़्यादा भरोसेमंद है।",
+      "hinglish": "Blue ka average kai students par tika hai, isliye zyada bharosemand hai."
+     },
+     "focus": "blue",
+     "values": {
+      "blue": "n large"
+     }
+    },
+    {
+     "narration": {
+      "en": "So always print the count n next to an average.",
+      "hi": "इसलिए औसत के साथ गिनती n ज़रूर दिखाएँ।",
+      "hinglish": "Isliye average ke saath count n zaroor dikhao."
+     },
+     "focus": "warn"
+    }
+   ]
   }
  ],
  "play": {

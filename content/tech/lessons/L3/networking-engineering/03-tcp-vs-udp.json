@@ -174,12 +174,183 @@
     "hi": "यूडीपी बस डेटाग्राम भेजता है: न हैंडशेक, न क्रम, न दोबारा कोशिश। हल्का और तेज़, और नुक़सान पर क्या करना है ऐप तय करता है।",
     "hinglish": "UDP bas datagrams bhejta hai: na handshake, na ordering, na retries. Halka aur tez, aur loss par kya karna hai app decide karta hai."
    },
-   "visual": "anim:udp-burst",
+   "visual": "diagram",
    "narration": {
     "en": "UDP just sends datagrams: no handshake, no ordering, no retries. Lighter and faster, and the app decides what to do about loss.",
     "hi": "यूडीपी बस डेटाग्राम भेजता है: न हैंडशेक, न क्रम, न दोबारा कोशिश। हल्का और तेज़, और नुक़सान पर क्या करना है ऐप तय करता है।",
     "hinglish": "UDP bas datagrams bhejta hai: na handshake, na ordering, na retries. Halka aur tez, aur loss par kya karna hai app decide karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "Video call app",
+       "hi": "वीडियो कॉल ऐप",
+       "hinglish": "Video call app"
+      },
+      "icon": "🎥",
+      "note": {
+       "en": "sends frames continuously",
+       "hi": "लगातार फ़्रेम भेजता है",
+       "hinglish": "continuously frames bhejta hai"
+      }
+     },
+     {
+      "id": "udp",
+      "label": {
+       "en": "UDP",
+       "hi": "UDP",
+       "hinglish": "UDP"
+      },
+      "icon": "💨",
+      "note": {
+       "en": "no handshake, no ordering, no retries",
+       "hi": "न हैंडशेक, न क्रम, न पुनः प्रयास",
+       "hinglish": "no handshake, no ordering, no retries"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "Network",
+       "hi": "नेटवर्क",
+       "hinglish": "Network"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "may drop or reorder",
+       "hi": "गिरा या उलट सकता है",
+       "hinglish": "drop ya reorder kar sakta hai"
+      }
+     },
+     {
+      "id": "rcv",
+      "label": {
+       "en": "Receiver",
+       "hi": "प्राप्तकर्ता",
+       "hinglish": "Receiver"
+      },
+      "icon": "📺",
+      "note": {
+       "en": "plays whatever arrives",
+       "hi": "जो आए वही चलाता है",
+       "hinglish": "jo aaye wahi chalata hai"
+      }
+     },
+     {
+      "id": "dec",
+      "label": {
+       "en": "App decides",
+       "hi": "ऐप तय करता है",
+       "hinglish": "App decides"
+      },
+      "icon": "🧩",
+      "note": {
+       "en": "skip, hide or conceal loss",
+       "hi": "छोड़े, छिपाए या ढके",
+       "hinglish": "skip, hide ya conceal karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app",
+      "udp",
+      "net"
+     ],
+     [
+      "dec",
+      "rcv"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "udp",
+      "label": {
+       "en": "datagrams",
+       "hi": "डेटाग्राम",
+       "hinglish": "datagrams"
+      }
+     },
+     {
+      "from": "udp",
+      "to": "net",
+      "label": {
+       "en": "sent at once",
+       "hi": "तुरंत भेजे",
+       "hinglish": "turant bheje"
+      }
+     },
+     {
+      "from": "net",
+      "to": "rcv",
+      "label": {
+       "en": "some lost",
+       "hi": "कुछ खोए",
+       "hinglish": "kuch lost"
+      }
+     },
+     {
+      "from": "rcv",
+      "to": "dec",
+      "label": {
+       "en": "gap noticed",
+       "hi": "कमी पता चली",
+       "hinglish": "gap notice hua"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The app produces a new video frame dozens of times a second.",
+      "hi": "ऐप सेकंड में दर्जनों बार नया वीडियो फ़्रेम बनाता है।",
+      "hinglish": "App second mein dozens baar naya video frame banata hai।"
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "UDP sends each datagram immediately: no handshake, no waiting, no resend.",
+      "hi": "UDP हर डेटाग्राम तुरंत भेजता है: न हैंडशेक, न इंतज़ार, न दोबारा भेजना।",
+      "hinglish": "UDP har datagram turant bhejta hai: no handshake, no waiting, no resend।"
+     },
+     "focus": "udp",
+     "values": {
+      "udp": "datagram 1, 2, 3, 4"
+     }
+    },
+    {
+     "narration": {
+      "en": "The network may lose or reorder some of them.",
+      "hi": "नेटवर्क उनमें से कुछ खो या उलट सकता है।",
+      "hinglish": "Network inmein se kuch lose ya reorder kar sakta hai।"
+     },
+     "focus": "net",
+     "values": {
+      "net": "3 lost"
+     }
+    },
+    {
+     "narration": {
+      "en": "The receiver gets what arrives and plays on.",
+      "hi": "प्राप्तकर्ता को जो मिलता है वह चलाता रहता है।",
+      "hinglish": "Receiver ko jo milta hai woh chalata rehta hai।"
+     },
+     "focus": "rcv"
+    },
+    {
+     "narration": {
+      "en": "The app decides what to do about the gap; a late frame is useless in a live call, so it skips it.",
+      "hi": "कमी का क्या करना है, ऐप तय करता है; लाइव कॉल में देर से आया फ़्रेम बेकार है, इसलिए उसे छोड़ देता है।",
+      "hinglish": "Gap ka kya karna hai app decide karta hai; live call mein late frame bekaar hai, isliye use skip karta hai।"
+     },
+     "focus": "dec"
+    }
+   ]
   },
   {
    "step": 4,

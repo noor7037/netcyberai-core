@@ -145,12 +145,157 @@
     "hi": "स्टैक: push 1, push 2, pop → 2 पहले निकलता है। थालियों के ढेर जैसा।",
     "hinglish": "Stack: push 1, push 2, pop → 2 pehle nikalta hai. Plates ke dher jaisa."
    },
-   "visual": "anim:plates",
+   "visual": "diagram",
    "narration": {
     "en": "Stack: push 1, push 2, pop → 2 comes out first. Like a pile of plates.",
     "hi": "स्टैक: push 1, push 2, pop → 2 पहले निकलता है। थालियों के ढेर जैसा।",
     "hinglish": "Stack: push 1, push 2, pop → 2 pehle nikalta hai. Plates ke dher jaisa."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "push1",
+      "label": {
+       "en": "push 1",
+       "hi": "push 1",
+       "hinglish": "push 1"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "1 goes on the pile",
+       "hi": "1 ढेर पर रखा गया",
+       "hinglish": "1 pile par rakha gaya"
+      }
+     },
+     {
+      "id": "push2",
+      "label": {
+       "en": "push 2",
+       "hi": "push 2",
+       "hinglish": "push 2"
+      },
+      "icon": "2️⃣",
+      "note": {
+       "en": "2 goes on top of 1",
+       "hi": "2, 1 के ऊपर रखा गया",
+       "hinglish": "2, 1 ke upar rakha gaya"
+      }
+     },
+     {
+      "id": "stack",
+      "label": {
+       "en": "Stack (pile of plates)",
+       "hi": "स्टैक (प्लेटों का ढेर)",
+       "hinglish": "Stack (plates ka pile)"
+      },
+      "icon": "🍽️",
+      "note": {
+       "en": "only the top is reachable",
+       "hi": "सिर्फ़ ऊपर वाला पहुँच में",
+       "hinglish": "sirf top reachable"
+      }
+     },
+     {
+      "id": "pop",
+      "label": {
+       "en": "pop",
+       "hi": "pop",
+       "hinglish": "pop"
+      },
+      "icon": "📤",
+      "note": {
+       "en": "removes the top: 2",
+       "hi": "ऊपर वाला हटाता है: 2",
+       "hinglish": "top hataata hai: 2"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "push1",
+      "push2"
+     ],
+     [
+      "stack"
+     ],
+     [
+      "pop"
+     ]
+    ],
+    "links": [
+     {
+      "from": "push1",
+      "to": "stack",
+      "label": {
+       "en": "onto",
+       "hi": "पर",
+       "hinglish": "par"
+      }
+     },
+     {
+      "from": "push2",
+      "to": "stack",
+      "label": {
+       "en": "onto",
+       "hi": "पर",
+       "hinglish": "par"
+      }
+     },
+     {
+      "from": "stack",
+      "to": "pop",
+      "label": {
+       "en": "top leaves first",
+       "hi": "ऊपर वाला पहले निकलता है",
+       "hinglish": "top pehle nikalta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "push 1: the first plate goes down.",
+      "hi": "push 1: पहली प्लेट नीचे रखी गई।",
+      "hinglish": "push 1: pehli plate neeche rakhi gayi."
+     },
+     "focus": "push1",
+     "values": {
+      "stack": "[1]"
+     }
+    },
+    {
+     "narration": {
+      "en": "push 2: the next plate goes on top.",
+      "hi": "push 2: अगली प्लेट ऊपर रखी गई।",
+      "hinglish": "push 2: agli plate upar rakhi gayi."
+     },
+     "focus": "push2",
+     "values": {
+      "stack": "[1, 2]"
+     }
+    },
+    {
+     "narration": {
+      "en": "You can only touch the top plate: last in, first out (LIFO).",
+      "hi": "आप सिर्फ़ ऊपर की प्लेट छू सकते हैं: आख़िर में आया, पहले गया (LIFO)।",
+      "hinglish": "Aap sirf upar ki plate chhoo sakte ho: last in, first out (LIFO)."
+     },
+     "focus": "stack"
+    },
+    {
+     "narration": {
+      "en": "pop gives back 2, not 1, and leaves 1 on the stack.",
+      "hi": "pop 1 नहीं, 2 लौटाता है, और 1 स्टैक में बचा रहता है।",
+      "hinglish": "pop 1 nahi, 2 return karta hai, aur 1 stack mein bacha rehta hai."
+     },
+     "focus": "pop",
+     "values": {
+      "pop": "2",
+      "stack": "[1]"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +332,195 @@
     "hi": "\"([)]\" विफल: बंद ) को ऊपर [ मिलता है। आपका कोड एडिटर ठीक यही जाँच करता है।",
     "hinglish": "\"([)]\" fail: closer ) ko upar [ milta hai. Tumhara code editor theek yahi check karta hai."
    },
-   "visual": "anim:bracket-fail",
+   "visual": "diagram",
    "narration": {
     "en": "\"([)]\" fails: the closer ) meets [ on top. Your code editor uses exactly this check.",
     "hi": "\"([)]\" विफल: बंद ) को ऊपर [ मिलता है। आपका कोड एडिटर ठीक यही जाँच करता है।",
     "hinglish": "\"([)]\" fail: closer ) ko upar [ milta hai. Tumhara code editor theek yahi check karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "text",
+      "label": {
+       "en": "Text ([)]",
+       "hi": "टेक्स्ट ([)]",
+       "hinglish": "Text ([)]"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "read one character at a time",
+       "hi": "एक-एक अक्षर पढ़ें",
+       "hinglish": "ek-ek character padho"
+      }
+     },
+     {
+      "id": "open",
+      "label": {
+       "en": "Opener: push",
+       "hi": "खोलने वाला: push",
+       "hinglish": "Opener: push"
+      },
+      "icon": "📥",
+      "note": {
+       "en": "( then [ are pushed",
+       "hi": "( फिर [ push होते हैं",
+       "hinglish": "( phir [ push hote hain"
+      }
+     },
+     {
+      "id": "stk",
+      "label": {
+       "en": "Stack",
+       "hi": "स्टैक",
+       "hinglish": "Stack"
+      },
+      "icon": "🍽️",
+      "note": {
+       "en": "( at the bottom, [ on top",
+       "hi": "( नीचे, [ ऊपर",
+       "hinglish": "( neeche, [ upar"
+      }
+     },
+     {
+      "id": "bad",
+      "label": {
+       "en": "Closer ) arrives",
+       "hi": "बंद करने वाला ) आता है",
+       "hinglish": "Closer ) aata hai"
+      },
+      "icon": "❌",
+      "note": {
+       "en": "needs ( but top is [",
+       "hi": "( चाहिए पर ऊपर [ है",
+       "hinglish": "( chahiye par top [ hai"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Mismatch error",
+       "hi": "बेमेल त्रुटि",
+       "hinglish": "Mismatch error"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "your editor flags it",
+       "hi": "आपका एडिटर इसे दिखाता है",
+       "hinglish": "aapka editor ise flag karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "text",
+      "open"
+     ],
+     [
+      "stk",
+      "bad"
+     ],
+     [
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "text",
+      "to": "open",
+      "label": {
+       "en": "( [",
+       "hi": "( [",
+       "hinglish": "( ["
+      }
+     },
+     {
+      "from": "open",
+      "to": "stk",
+      "label": {
+       "en": "push",
+       "hi": "push",
+       "hinglish": "push"
+      }
+     },
+     {
+      "from": "text",
+      "to": "bad",
+      "label": {
+       "en": "then )",
+       "hi": "फिर )",
+       "hinglish": "phir )"
+      }
+     },
+     {
+      "from": "stk",
+      "to": "bad",
+      "label": {
+       "en": "compare top",
+       "hi": "ऊपर वाले से तुलना",
+       "hinglish": "top se compare"
+      }
+     },
+     {
+      "from": "bad",
+      "to": "res",
+      "label": {
+       "en": "fails",
+       "hi": "विफल",
+       "hinglish": "fail"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The editor reads ([)] one character at a time.",
+      "hi": "एडिटर ([)] को एक-एक अक्षर पढ़ता है।",
+      "hinglish": "Editor ([)] ko ek-ek character padhta hai."
+     },
+     "focus": "text"
+    },
+    {
+     "narration": {
+      "en": "Every opener, ( then [, is pushed on the stack.",
+      "hi": "हर खोलने वाला, ( फिर [, स्टैक पर push होता है।",
+      "hinglish": "Har opener, ( phir [, stack par push hota hai."
+     },
+     "focus": "open",
+     "values": {
+      "stk": "( [",
+      "open": "push"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now ) arrives, and it must close the most recent opener.",
+      "hi": "अब ) आता है, और उसे सबसे हाल का opener बंद करना है।",
+      "hinglish": "Ab ) aata hai, aur use sabse recent opener band karna hai."
+     },
+     "focus": "bad"
+    },
+    {
+     "narration": {
+      "en": "But the top of the stack is [, not (.",
+      "hi": "पर स्टैक का ऊपरी तत्व [ है, ( नहीं।",
+      "hinglish": "Par stack ka top [ hai, ( nahi."
+     },
+     "focus": "stk",
+     "values": {
+      "stk": "top = ["
+     }
+    },
+    {
+     "narration": {
+      "en": "They do not match, so the brackets are wrongly nested and an error is reported.",
+      "hi": "वे मेल नहीं खाते, इसलिए कोष्ठक गलत ढंग से जुड़े हैं और त्रुटि दिखती है।",
+      "hinglish": "Woh match nahi karte, isliye brackets galat nested hain aur error dikhta hai."
+     },
+     "focus": "res"
+    }
+   ]
   }
  ],
  "play": {

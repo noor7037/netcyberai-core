@@ -148,12 +148,177 @@
     "hi": "याद रखो: मॉडल संभावित शब्द चुनता है, जाँचे तथ्य नहीं। जब उसके पास अच्छा पैटर्न न हो, वह फिर भी कुछ धाराप्रवाह लिखता है।",
     "hinglish": "Yaad rakho: model likely words chunta hai, checked facts nahi. Jab uske paas achha pattern na ho, woh phir bhi kuch fluent likhta hai."
    },
-   "visual": "lab:ai-lab#words",
+   "visual": "diagram",
    "narration": {
     "en": "Catch the false fact in the lab.",
     "hi": "लैब में ग़लत तथ्य पकड़ो।",
     "hinglish": "Lab mein false fact pakdo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "prompt",
+      "label": {
+       "en": "Your question",
+       "hi": "आपका सवाल",
+       "hinglish": "Your question"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "asks about something obscure",
+       "hi": "कुछ अनजानी चीज़ के बारे में पूछता है",
+       "hinglish": "kisi obscure cheez ke baare mein poochta hai"
+      }
+     },
+     {
+      "id": "patterns",
+      "label": {
+       "en": "Learned patterns",
+       "hi": "सीखे पैटर्न",
+       "hinglish": "Learned patterns"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "only which words usually go together",
+       "hi": "बस यह कि कौन से शब्द साथ आते हैं",
+       "hinglish": "bas yeh ki kaun se words saath aate hain"
+      }
+     },
+     {
+      "id": "gap",
+      "label": {
+       "en": "No good pattern",
+       "hi": "कोई अच्छा पैटर्न नहीं",
+       "hinglish": "No good pattern"
+      },
+      "icon": "🕳️",
+      "note": {
+       "en": "the model has seen little on this topic",
+       "hi": "मॉडल ने इस विषय पर कम देखा है",
+       "hinglish": "model ne is topic par kam dekha hai"
+      }
+     },
+     {
+      "id": "text",
+      "label": {
+       "en": "Fluent answer",
+       "hi": "धाराप्रवाह उत्तर",
+       "hinglish": "Fluent answer"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "sounds sure, may be false",
+       "hi": "भरोसे वाला लगता है, पर गलत हो सकता है",
+       "hinglish": "confident lagta hai, par galat ho sakta hai"
+      }
+     },
+     {
+      "id": "check",
+      "label": {
+       "en": "Your check",
+       "hi": "आपकी जाँच",
+       "hinglish": "Your check"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "compare with a reliable source",
+       "hi": "भरोसेमंद स्रोत से मिलाओ",
+       "hinglish": "reliable source se milao"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "prompt",
+      "patterns",
+      "gap"
+     ],
+     [
+      "text",
+      "check"
+     ]
+    ],
+    "links": [
+     {
+      "from": "prompt",
+      "to": "patterns",
+      "label": {
+       "en": "goes in",
+       "hi": "अंदर जाता है",
+       "hinglish": "andar jaata hai"
+      }
+     },
+     {
+      "from": "patterns",
+      "to": "gap",
+      "label": {
+       "en": "runs out",
+       "hi": "खत्म हो जाते हैं",
+       "hinglish": "khatam ho jaate hain"
+      }
+     },
+     {
+      "from": "text",
+      "to": "check",
+      "label": {
+       "en": "verify",
+       "hi": "जाँचो",
+       "hinglish": "verify karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You ask about something rare, for example a small village's history.",
+      "hi": "आप कुछ दुर्लभ पूछते हैं, जैसे किसी छोटे गाँव का इतिहास।",
+      "hinglish": "Aap kuch rare poochte hain, jaise kisi chhote gaon ki history."
+     },
+     "focus": "prompt"
+    },
+    {
+     "narration": {
+      "en": "The model has only patterns of which words usually follow which. It has no database of checked facts.",
+      "hi": "मॉडल के पास बस पैटर्न हैं कि कौन सा शब्द किसके बाद आता है। जाँचे हुए तथ्यों का डेटाबेस नहीं।",
+      "hinglish": "Model ke paas bas patterns hain ki kaun sa word kiske baad aata hai. Checked facts ka database nahi."
+     },
+     "focus": "patterns"
+    },
+    {
+     "narration": {
+      "en": "Here the patterns run thin, but the model still has to pick a next word.",
+      "hi": "यहाँ पैटर्न कमज़ोर हैं, फिर भी मॉडल को अगला शब्द चुनना ही है।",
+      "hinglish": "Yahan patterns kamzor hain, phir bhi model ko next word chunna hi hai."
+     },
+     "focus": "gap",
+     "values": {
+      "gap": "weak"
+     }
+    },
+    {
+     "narration": {
+      "en": "So it writes smooth, confident text that can be false. This is called a hallucination.",
+      "hi": "इसलिए वह सहज, भरोसे वाला पाठ लिखता है जो गलत हो सकता है। इसे हैलुसिनेशन कहते हैं।",
+      "hinglish": "Isliye woh smooth, confident text likhta hai jo galat ho sakta hai. Ise hallucination kehte hain."
+     },
+     "focus": "text",
+     "values": {
+      "text": "fluent, maybe false"
+     }
+    },
+    {
+     "narration": {
+      "en": "Fluent is not the same as true, so check important facts yourself.",
+      "hi": "धाराप्रवाह का मतलब सच नहीं होता, इसलिए ज़रूरी तथ्य खुद जाँचो।",
+      "hinglish": "Fluent ka matlab true nahi hota, isliye important facts khud check karo."
+     },
+     "focus": "check",
+     "values": {
+      "check": "verified"
+     }
+    }
+   ]
   },
   {
    "step": 2,

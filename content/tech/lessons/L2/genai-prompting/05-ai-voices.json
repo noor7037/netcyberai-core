@@ -162,12 +162,180 @@
     "hi": "शोध प्रणालियाँ कुछ सेकंड की ऑडियो से आवाज़ की नक़ल कर सकती हैं। ठग इसका उपयोग पापा या “पुलिस अधिकारी” जैसा सुनाई देने के लिए करते हैं।",
     "hinglish": "Research systems kuch seconds ki audio se voice ki nakal kar sakte hain. Scammers isse Papa ya “police officer” jaisa sunai dene ke liye use karte hain."
    },
-   "visual": "lab:scam-inbox",
+   "visual": "diagram",
    "narration": {
     "en": "Find the warning signs in the voice note and the fake police call.",
     "hi": "वॉइस नोट और नक़ली पुलिस कॉल में चेतावनी संकेत ढूँढो।",
     "hinglish": "Voice note aur nakli police call mein warning signs dhoondo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sample",
+      "label": {
+       "en": "Short audio sample",
+       "hi": "छोटा ऑडियो नमूना",
+       "hinglish": "Short audio sample"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "a few seconds of someone's voice",
+       "hi": "किसी की आवाज़ के कुछ सेकंड",
+       "hinglish": "kisi ki awaaz ke kuch seconds"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Voice model",
+       "hi": "वॉइस मॉडल",
+       "hinglish": "Voice model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "imitates pitch and speed",
+       "hi": "आवाज़ की पिच और रफ़्तार की नकल",
+       "hinglish": "pitch aur speed ki nakal"
+      }
+     },
+     {
+      "id": "fake",
+      "label": {
+       "en": "Fake call or voice note",
+       "hi": "नकली कॉल या वॉइस नोट",
+       "hinglish": "Fake call or voice note"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "sounds like Papa or an officer",
+       "hi": "पापा या अधिकारी जैसी लगती है",
+       "hinglish": "Papa ya officer jaisi lagti hai"
+      }
+     },
+     {
+      "id": "signs",
+      "label": {
+       "en": "Warning signs",
+       "hi": "चेतावनी के संकेत",
+       "hinglish": "Warning signs"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "urgency, secrecy, money request",
+       "hi": "जल्दबाज़ी, गोपनीयता, पैसे की माँग",
+       "hinglish": "urgency, secrecy, paise ki demand"
+      }
+     },
+     {
+      "id": "verify",
+      "label": {
+       "en": "Hang up, call back",
+       "hi": "काटो, वापस कॉल करो",
+       "hinglish": "Hang up, call back"
+      },
+      "icon": "📲",
+      "note": {
+       "en": "on the number you already know",
+       "hi": "जो नंबर आप पहले से जानते हो",
+       "hinglish": "us number par jo aap pehle se jaante ho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sample",
+      "model",
+      "fake"
+     ],
+     [
+      "signs",
+      "verify"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sample",
+      "to": "model",
+      "label": {
+       "en": "copied from",
+       "hi": "से नकल",
+       "hinglish": "se copy"
+      }
+     },
+     {
+      "from": "model",
+      "to": "fake",
+      "label": {
+       "en": "generates",
+       "hi": "बनाता है",
+       "hinglish": "generate karta hai"
+      }
+     },
+     {
+      "from": "signs",
+      "to": "verify",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A scammer needs only a few seconds of audio, for example from a video you posted.",
+      "hi": "ठग को बस कुछ सेकंड का ऑडियो चाहिए, जैसे आपके डाले वीडियो से।",
+      "hinglish": "Scammer ko bas kuch seconds ka audio chahiye, jaise aapke post kiye video se."
+     },
+     "focus": "sample",
+     "values": {
+      "sample": "a few seconds"
+     }
+    },
+    {
+     "narration": {
+      "en": "A voice model copies the pitch, accent and speed.",
+      "hi": "वॉइस मॉडल पिच, लहजा और रफ़्तार की नकल करता है।",
+      "hinglish": "Voice model pitch, accent aur speed copy karta hai."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "It then speaks any script, so \"Papa\" or a \"police officer\" asks you for money.",
+      "hi": "फिर वह कोई भी स्क्रिप्ट बोलता है, तो \"पापा\" या \"पुलिस अफसर\" पैसे माँगते हैं।",
+      "hinglish": "Phir woh koi bhi script bolta hai, to \"Papa\" ya \"police officer\" paise maangte hain."
+     },
+     "focus": "fake",
+     "values": {
+      "fake": "asks for money"
+     }
+    },
+    {
+     "narration": {
+      "en": "Warning signs: hurry, \"tell no one\", and a request for money or OTP.",
+      "hi": "संकेत: जल्दी, \"किसी को मत बताना\", और पैसे या OTP की माँग।",
+      "hinglish": "Signs: jaldi, \"kisi ko mat batana\", aur paise ya OTP ki maang."
+     },
+     "focus": "signs",
+     "values": {
+      "signs": "hurry + secret + money"
+     }
+    },
+    {
+     "narration": {
+      "en": "Hang up and call back on the number you already know. A real person will not mind.",
+      "hi": "फोन काटो और जाना-पहचाना नंबर मिलाओ। असली व्यक्ति बुरा नहीं मानेगा।",
+      "hinglish": "Phone kaato aur jaana-pehchana number milao. Asli insaan bura nahi manega."
+     },
+     "focus": "verify",
+     "values": {
+      "verify": "call known number"
+     }
+    }
+   ]
   },
   {
    "step": 3,

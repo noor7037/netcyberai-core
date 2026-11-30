@@ -160,12 +160,152 @@
     "hi": "ब्लॉक और टेक्स्ट एक ही प्रोग्राम लिखने के दो तरीक़े हैं। हर ब्लॉक कोड की एक लाइन बनता है।",
     "hinglish": "Blocks aur text ek hi program likhne ke do tareeke hain. Har block code ki ek line banta hai."
    },
-   "visual": "lab:microbit-sim#code",
+   "visual": "diagram",
    "narration": {
     "en": "In the lab, every block you add appears instantly as MicroPython code.",
     "hi": "लैब में आप जो भी ब्लॉक जोड़ते हो, वह तुरंत MicroPython कोड में दिखता है।",
     "hinglish": "Lab mein jo bhi block jodo, woh turant MicroPython code mein dikhta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "blocks",
+      "label": {
+       "en": "Blocks",
+       "hi": "ब्लॉक",
+       "hinglish": "Blocks"
+      },
+      "icon": "🧩",
+      "note": {
+       "en": "drag and snap together",
+       "hi": "खींचो और जोड़ो",
+       "hinglish": "drag karo aur jodo"
+      }
+     },
+     {
+      "id": "convert",
+      "label": {
+       "en": "Translate",
+       "hi": "अनुवाद",
+       "hinglish": "Translate"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "each block becomes one line",
+       "hi": "हर ब्लॉक एक पंक्ति बनता है",
+       "hinglish": "har block ek line banta hai"
+      }
+     },
+     {
+      "id": "code",
+      "label": {
+       "en": "Python text code",
+       "hi": "पाइथन टेक्स्ट कोड",
+       "hinglish": "Python text code"
+      },
+      "icon": "🐍",
+      "note": {
+       "en": "the same program, typed",
+       "hi": "वही प्रोग्राम, टाइप किया हुआ",
+       "hinglish": "wahi program, typed"
+      }
+     },
+     {
+      "id": "run",
+      "label": {
+       "en": "Runs on the micro:bit",
+       "hi": "micro:bit पर चलता है",
+       "hinglish": "Runs on the micro:bit"
+      },
+      "icon": "📟",
+      "note": {
+       "en": "same result either way",
+       "hi": "दोनों तरह एक ही नतीजा",
+       "hinglish": "dono tarah same result"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "blocks",
+      "convert",
+      "code",
+      "run"
+     ]
+    ],
+    "links": [
+     {
+      "from": "blocks",
+      "to": "convert",
+      "label": {
+       "en": "each block",
+       "hi": "हर ब्लॉक",
+       "hinglish": "each block"
+      }
+     },
+     {
+      "from": "convert",
+      "to": "code",
+      "label": {
+       "en": "one line",
+       "hi": "एक पंक्ति",
+       "hinglish": "one line"
+      }
+     },
+     {
+      "from": "code",
+      "to": "run",
+      "label": {
+       "en": "same behaviour",
+       "hi": "वही व्यवहार",
+       "hinglish": "same behaviour"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Drag a \"show icon heart\" block into the workspace.",
+      "hi": "\"show icon heart\" ब्लॉक को कार्यक्षेत्र में खींचो।",
+      "hinglish": "\"show icon heart\" block ko workspace mein kheencho."
+     },
+     "focus": "blocks",
+     "values": {
+      "blocks": "show icon ♥"
+     }
+    },
+    {
+     "narration": {
+      "en": "The editor turns that block into text.",
+      "hi": "एडिटर उस ब्लॉक को टेक्स्ट में बदलता है।",
+      "hinglish": "Editor us block ko text mein badalta hai."
+     },
+     "focus": "convert"
+    },
+    {
+     "narration": {
+      "en": "It appears as one line: display.show(Image.HEART).",
+      "hi": "वह एक पंक्ति के रूप में दिखता है: display.show(Image.HEART)।",
+      "hinglish": "Woh ek line ke roop mein dikhta hai: display.show(Image.HEART)."
+     },
+     "focus": "code",
+     "values": {
+      "code": "display.show(Image.HEART)"
+     }
+    },
+    {
+     "narration": {
+      "en": "Blocks or text, the micro:bit does the same thing: shows a heart.",
+      "hi": "ब्लॉक हों या टेक्स्ट, micro:bit वही करता है: दिल दिखाता है।",
+      "hinglish": "Blocks hon ya text, micro:bit wahi karta hai: heart dikhata hai."
+     },
+     "focus": "run",
+     "values": {
+      "run": "♥ on LEDs"
+     }
+    }
+   ]
   },
   {
    "step": 3,

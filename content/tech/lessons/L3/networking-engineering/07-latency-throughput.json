@@ -161,12 +161,186 @@
     "hi": "फ़ाइबर में प्रकाश लगभग 2,00,000 किमी प्रति सेकंड चलता है: 5 µs प्रति किमी। मुंबई से चेन्नई, सीधी रेखा में लगभग 1,030 किमी, कभी भी लगभग 10 ms राउंड ट्रिप से तेज़ नहीं हो सकता।",
     "hinglish": "Fibre mein light lagbhag 2,00,000 km per second chalti hai: 5 µs per km. Mumbai se Chennai, seedhi line mein lagbhag 1,030 km, kabhi bhi lagbhag 10 ms round trip se tez nahi ho sakta."
    },
-   "visual": "anim:light-fibre",
+   "visual": "diagram",
    "narration": {
     "en": "Light in fibre travels about 200,000 km per second: 5 µs per km. Mumbai to Chennai, about 1,030 km in a straight line, can never be faster than about 10 ms round trip.",
     "hi": "फ़ाइबर में प्रकाश लगभग 2,00,000 किमी प्रति सेकंड चलता है: 5 µs प्रति किमी। मुंबई से चेन्नई, सीधी रेखा में लगभग 1,030 किमी, कभी भी लगभग 10 ms राउंड ट्रिप से तेज़ नहीं हो सकता।",
     "hinglish": "Fibre mein light lagbhag 2,00,000 km per second chalti hai: 5 µs per km. Mumbai se Chennai, seedhi line mein lagbhag 1,030 km, kabhi bhi lagbhag 10 ms round trip se tez nahi ho sakta."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "src",
+      "label": {
+       "en": "Mumbai",
+       "hi": "मुंबई",
+       "hinglish": "Mumbai"
+      },
+      "icon": "🏙️",
+      "note": {
+       "en": "sender",
+       "hi": "भेजने वाला",
+       "hinglish": "sender"
+      }
+     },
+     {
+      "id": "fib",
+      "label": {
+       "en": "Fibre",
+       "hi": "फ़ाइबर",
+       "hinglish": "Fibre"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "light ≈ 200,000 km/s",
+       "hi": "प्रकाश ≈ 200,000 किमी/से",
+       "hinglish": "light ≈ 200,000 km/s"
+      }
+     },
+     {
+      "id": "dst",
+      "label": {
+       "en": "Chennai",
+       "hi": "चेन्नई",
+       "hinglish": "Chennai"
+      },
+      "icon": "🏖️",
+      "note": {
+       "en": "receiver",
+       "hi": "पाने वाला",
+       "hinglish": "receiver"
+      }
+     },
+     {
+      "id": "one",
+      "label": {
+       "en": "One way",
+       "hi": "एक तरफ़",
+       "hinglish": "One way"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "1,030 km × 5 µs = 5.15 ms",
+       "hi": "1,030 किमी × 5 µs = 5.15 ms",
+       "hinglish": "1,030 km × 5 µs = 5.15 ms"
+      }
+     },
+     {
+      "id": "rtt",
+      "label": {
+       "en": "Round trip",
+       "hi": "आना-जाना",
+       "hinglish": "Round trip"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "never below about 10 ms",
+       "hi": "लगभग 10 ms से कम नहीं",
+       "hinglish": "about 10 ms se kam nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "src",
+      "fib",
+      "dst"
+     ],
+     [
+      "one",
+      "rtt"
+     ]
+    ],
+    "links": [
+     {
+      "from": "src",
+      "to": "fib",
+      "label": {
+       "en": "light pulse",
+       "hi": "प्रकाश स्पंद",
+       "hinglish": "light pulse"
+      }
+     },
+     {
+      "from": "fib",
+      "to": "dst",
+      "label": {
+       "en": "5 µs per km",
+       "hi": "5 µs प्रति किमी",
+       "hinglish": "5 µs per km"
+      }
+     },
+     {
+      "from": "fib",
+      "to": "one",
+      "label": {
+       "en": "distance × 5 µs",
+       "hi": "दूरी × 5 µs",
+       "hinglish": "distance × 5 µs"
+      }
+     },
+     {
+      "from": "one",
+      "to": "rtt",
+      "label": {
+       "en": "× 2",
+       "hi": "× 2",
+       "hinglish": "× 2"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A message leaves Mumbai as pulses of light.",
+      "hi": "संदेश मुंबई से प्रकाश के स्पंदों में निकलता है।",
+      "hinglish": "Message Mumbai se light pulses mein nikalta hai।"
+     },
+     "focus": "src"
+    },
+    {
+     "narration": {
+      "en": "In glass, light covers about 200,000 km per second, which is 5 µs per km.",
+      "hi": "काँच में प्रकाश लगभग 200,000 किमी प्रति सेकंड चलता है, यानी 5 µs प्रति किमी।",
+      "hinglish": "Glass mein light lagbhag 200,000 km per second chalti hai, yaani 5 µs per km।"
+     },
+     "focus": "fib",
+     "values": {
+      "fib": "5 µs / km"
+     }
+    },
+    {
+     "narration": {
+      "en": "Chennai is about 1,030 km away in a straight line.",
+      "hi": "चेन्नई सीधी रेखा में लगभग 1,030 किमी दूर है।",
+      "hinglish": "Chennai seedhi line mein lagbhag 1,030 km door hai।"
+     },
+     "focus": "dst"
+    },
+    {
+     "narration": {
+      "en": "1,030 km × 5 µs is about 5 ms one way.",
+      "hi": "1,030 किमी × 5 µs लगभग 5 ms एक तरफ़ है।",
+      "hinglish": "1,030 km × 5 µs lagbhag 5 ms ek taraf hai।"
+     },
+     "focus": "one",
+     "values": {
+      "one": "≈ 5 ms"
+     }
+    },
+    {
+     "narration": {
+      "en": "The reply must come back, so the round trip can never beat about 10 ms, whatever the equipment.",
+      "hi": "जवाब लौटना भी है, इसलिए उपकरण कैसे भी हों, आना-जाना लगभग 10 ms से कम नहीं हो सकता।",
+      "hinglish": "Reply wapas bhi aana hai, isliye equipment kaisa bhi ho, round trip lagbhag 10 ms se kam nahi ho sakta।"
+     },
+     "focus": "rtt",
+     "values": {
+      "rtt": "≥ 10 ms"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -175,12 +349,177 @@
     "hi": "नेटवर्क गति बिट में होती है; फ़ाइल आकार बाइट में। 8 बिट = 1 बाइट, तो 100 Mbit/s लाइन अधिकतम 12.5 MB प्रति सेकंड ले जाती है।",
     "hinglish": "Network speeds bits mein hoti hain; file sizes bytes mein. 8 bits = 1 byte, to 100 Mbit/s line maximum 12.5 MB per second le jaati hai."
    },
-   "visual": "anim:bits-bytes",
+   "visual": "diagram",
    "narration": {
     "en": "Network speeds are in bits; file sizes are in bytes. 8 bits = 1 byte, so a 100 Mbit/s line moves at most 12.5 MB per second.",
     "hi": "नेटवर्क गति बिट में होती है; फ़ाइल आकार बाइट में। 8 बिट = 1 बाइट, तो 100 Mbit/s लाइन अधिकतम 12.5 MB प्रति सेकंड ले जाती है।",
     "hinglish": "Network speeds bits mein hoti hain; file sizes bytes mein. 8 bits = 1 byte, to 100 Mbit/s line maximum 12.5 MB per second le jaati hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bit",
+      "label": {
+       "en": "Bit",
+       "hi": "बिट",
+       "hinglish": "Bit"
+      },
+      "icon": "🔹",
+      "note": {
+       "en": "0 or 1; network speeds",
+       "hi": "0 या 1; नेटवर्क गति",
+       "hinglish": "0 ya 1; network speeds"
+      }
+     },
+     {
+      "id": "byte",
+      "label": {
+       "en": "Byte",
+       "hi": "बाइट",
+       "hinglish": "Byte"
+      },
+      "icon": "🔷",
+      "note": {
+       "en": "8 bits; file sizes",
+       "hi": "8 बिट; फ़ाइल आकार",
+       "hinglish": "8 bits; file sizes"
+      }
+     },
+     {
+      "id": "line",
+      "label": {
+       "en": "100 Mbit/s line",
+       "hi": "100 Mbit/s लाइन",
+       "hinglish": "100 Mbit/s line"
+      },
+      "icon": "🛣️",
+      "note": {
+       "en": "advertised in bits",
+       "hi": "बिट में बताई जाती है",
+       "hinglish": "bits mein advertise hoti hai"
+      }
+     },
+     {
+      "id": "calc",
+      "label": {
+       "en": "Divide by 8",
+       "hi": "8 से भाग",
+       "hinglish": "Divide by 8"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "100 ÷ 8 = 12.5",
+       "hi": "100 ÷ 8 = 12.5",
+       "hinglish": "100 ÷ 8 = 12.5"
+      }
+     },
+     {
+      "id": "file",
+      "label": {
+       "en": "File speed",
+       "hi": "फ़ाइल की गति",
+       "hinglish": "File speed"
+      },
+      "icon": "📁",
+      "note": {
+       "en": "at most 12.5 MB/s",
+       "hi": "अधिकतम 12.5 MB/s",
+       "hinglish": "at most 12.5 MB/s"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bit",
+      "byte"
+     ],
+     [
+      "line",
+      "calc",
+      "file"
+     ]
+    ],
+    "links": [
+     {
+      "from": "bit",
+      "to": "byte",
+      "label": {
+       "en": "× 8 =",
+       "hi": "× 8 =",
+       "hinglish": "× 8 ="
+      }
+     },
+     {
+      "from": "line",
+      "to": "calc",
+      "label": {
+       "en": "convert",
+       "hi": "बदलो",
+       "hinglish": "convert"
+      }
+     },
+     {
+      "from": "calc",
+      "to": "file",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Network speeds are quoted in bits per second (small b).",
+      "hi": "नेटवर्क गति बिट प्रति सेकंड में बताई जाती है (छोटा b)।",
+      "hinglish": "Network speeds bits per second mein quote hoti hain (small b)।"
+     },
+     "focus": "bit"
+    },
+    {
+     "narration": {
+      "en": "File sizes are in bytes (capital B), and 8 bits make 1 byte.",
+      "hi": "फ़ाइल का आकार बाइट में होता है (बड़ा B), और 8 बिट से 1 बाइट बनता है।",
+      "hinglish": "File sizes bytes mein hote hain (capital B), aur 8 bits se 1 byte banta hai।"
+     },
+     "focus": "byte"
+    },
+    {
+     "narration": {
+      "en": "A plan says 100 Mbit/s.",
+      "hi": "प्लान कहता है 100 Mbit/s।",
+      "hinglish": "Plan kehta hai 100 Mbit/s।"
+     },
+     "focus": "line",
+     "values": {
+      "line": "100 Mbit/s"
+     }
+    },
+    {
+     "narration": {
+      "en": "Dividing by 8 turns bits into bytes.",
+      "hi": "8 से भाग देने पर बिट बाइट में बदलते हैं।",
+      "hinglish": "8 se divide karne par bits bytes mein badalte hain।"
+     },
+     "focus": "calc",
+     "values": {
+      "calc": "100 ÷ 8"
+     }
+    },
+    {
+     "narration": {
+      "en": "So a file downloads at most 12.5 MB per second, less after overheads.",
+      "hi": "इसलिए फ़ाइल अधिकतम 12.5 MB प्रति सेकंड से डाउनलोड होती है, ओवरहेड के बाद कम।",
+      "hinglish": "Isliye file maximum 12.5 MB per second se download hoti hai, overheads ke baad kam।"
+     },
+     "focus": "file",
+     "values": {
+      "file": "≤ 12.5 MB/s"
+     }
+    }
+   ]
   },
   {
    "step": 4,

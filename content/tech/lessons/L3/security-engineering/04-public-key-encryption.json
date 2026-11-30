@@ -146,12 +146,182 @@
     "hi": "ऐसा ताला जिसे कोई भी बंद कर सके, पर खोलने की चाबी सिर्फ़ आपके पास: यही सार्वजनिक कुंजी (ताला) और निजी कुंजी (चाबी) है।",
     "hinglish": "Aisa taala jise koi bhi band kar sake, par kholne ki chaabi sirf tumhare paas: yahi public key (taala) aur private key (chaabi) hai."
    },
-   "visual": "anim:padlock-pair",
+   "visual": "diagram",
    "narration": {
     "en": "A padlock anyone can snap shut, but only you have the key to open: that is a public key (padlock) and private key (key).",
     "hi": "ऐसा ताला जिसे कोई भी बंद कर सके, पर खोलने की चाबी सिर्फ़ आपके पास: यही सार्वजनिक कुंजी (ताला) और निजी कुंजी (चाबी) है।",
     "hinglish": "Aisa taala jise koi bhi band kar sake, par kholne ki chaabi sirf tumhare paas: yahi public key (taala) aur private key (chaabi) hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "asha",
+      "label": {
+       "en": "Asha (receiver)",
+       "hi": "आशा (पाने वाली)",
+       "hinglish": "Asha (receiver)"
+      },
+      "icon": "👧",
+      "note": {
+       "en": "owns a key pair",
+       "hi": "के पास key जोड़ी है",
+       "hinglish": "ke paas key pair hai"
+      }
+     },
+     {
+      "id": "pub",
+      "label": {
+       "en": "public key (padlock)",
+       "hi": "public key (ताला)",
+       "hinglish": "public key (padlock)"
+      },
+      "icon": "🔓",
+      "note": {
+       "en": "given to everyone",
+       "hi": "सबको दिया जाता है",
+       "hinglish": "sabko diya jaata hai"
+      }
+     },
+     {
+      "id": "priv",
+      "label": {
+       "en": "private key (key)",
+       "hi": "private key (चाबी)",
+       "hinglish": "private key (key)"
+      },
+      "icon": "🗝️",
+      "note": {
+       "en": "never leaves Asha",
+       "hi": "आशा से बाहर नहीं जाती",
+       "hinglish": "Asha se bahar nahi jaati"
+      }
+     },
+     {
+      "id": "ravi",
+      "label": {
+       "en": "Ravi (sender)",
+       "hi": "रवि (भेजने वाला)",
+       "hinglish": "Ravi (sender)"
+      },
+      "icon": "👦",
+      "note": {
+       "en": "locks the message",
+       "hi": "संदेश पर ताला लगाता है",
+       "hinglish": "message par lock lagata hai"
+      }
+     },
+     {
+      "id": "msg",
+      "label": {
+       "en": "locked message",
+       "hi": "बंद संदेश",
+       "hinglish": "locked message"
+      },
+      "icon": "✉️",
+      "note": {
+       "en": "only Asha can open",
+       "hi": "सिर्फ़ आशा खोल सकती है",
+       "hinglish": "sirf Asha khol sakti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "asha"
+     ],
+     [
+      "pub",
+      "priv"
+     ],
+     [
+      "ravi",
+      "msg"
+     ]
+    ],
+    "links": [
+     {
+      "from": "asha",
+      "to": "pub",
+      "label": {
+       "en": "publishes",
+       "hi": "बाँटती है",
+       "hinglish": "baantti hai"
+      }
+     },
+     {
+      "from": "pub",
+      "to": "ravi",
+      "label": {
+       "en": "used by",
+       "hi": "प्रयोग करता है",
+       "hinglish": "use karta hai"
+      }
+     },
+     {
+      "from": "ravi",
+      "to": "msg",
+      "label": {
+       "en": "encrypts",
+       "hi": "एन्क्रिप्ट करता है",
+       "hinglish": "encrypt karta hai"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "priv",
+      "label": {
+       "en": "opened by",
+       "hi": "से खुलता है",
+       "hinglish": "se khulta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Asha makes a pair of keys that belong together.",
+      "hi": "आशा साथ-साथ चलने वाली keys की जोड़ी बनाती है।",
+      "hinglish": "Asha saath chalne wali keys ki jodi banati hai."
+     },
+     "focus": "asha"
+    },
+    {
+     "narration": {
+      "en": "The public key is like an open padlock anyone can snap shut.",
+      "hi": "public key खुले ताले जैसी है जिसे कोई भी बंद कर सकता है।",
+      "hinglish": "Public key khule padlock jaisi hai jise koi bhi band kar sakta hai."
+     },
+     "focus": "pub"
+    },
+    {
+     "narration": {
+      "en": "Ravi uses the public key to lock his message.",
+      "hi": "रवि public key से अपना संदेश बंद करता है।",
+      "hinglish": "Ravi public key se apna message lock karta hai."
+     },
+     "focus": "ravi"
+    },
+    {
+     "narration": {
+      "en": "Even Ravi cannot unlock it again now.",
+      "hi": "अब रवि भी इसे दोबारा नहीं खोल सकता।",
+      "hinglish": "Ab Ravi bhi ise dobara nahi khol sakta."
+     },
+     "focus": "msg"
+    },
+    {
+     "narration": {
+      "en": "Only Asha's private key opens it, and it never leaves her.",
+      "hi": "सिर्फ़ आशा की private key इसे खोलती है, जो उससे बाहर नहीं जाती।",
+      "hinglish": "Sirf Asha ki private key ise kholti hai, jo usse bahar nahi jaati."
+     },
+     "focus": "priv",
+     "values": {
+      "priv": "stays secret"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +330,195 @@
     "hi": "डिफ़ी–हेलमैन (1976): आशा और रवि एक सार्वजनिक रंग में अपना गुप्त रंग मिलाते हैं, मिश्रण बदलते हैं, और दोनों को एक ही अंतिम रंग मिलता है — जो कभी भेजा नहीं गया।",
     "hinglish": "Diffie–Hellman (1976): Asha aur Ravi ek public colour mein apna secret colour milate hain, mixes swap karte hain, aur dono ko same final colour milta hai — jo kabhi bheja nahi gaya."
    },
-   "visual": "anim:dh-paint",
+   "visual": "diagram",
    "narration": {
     "en": "Diffie–Hellman (1976): Asha and Ravi mix a public colour with their own secret colour, swap the mixes, and each ends up with the same final colour — never sent.",
     "hi": "डिफ़ी–हेलमैन (1976): आशा और रवि एक सार्वजनिक रंग में अपना गुप्त रंग मिलाते हैं, मिश्रण बदलते हैं, और दोनों को एक ही अंतिम रंग मिलता है — जो कभी भेजा नहीं गया।",
     "hinglish": "Diffie–Hellman (1976): Asha aur Ravi ek public colour mein apna secret colour milate hain, mixes swap karte hain, aur dono ko same final colour milta hai — jo kabhi bheja nahi gaya."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pubc",
+      "label": {
+       "en": "public colour",
+       "hi": "सार्वजनिक रंग",
+       "hinglish": "public colour"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "agreed in the open: g = 5, p = 23",
+       "hi": "खुले में तय: g = 5, p = 23",
+       "hinglish": "khule mein tay: g = 5, p = 23"
+      }
+     },
+     {
+      "id": "asha",
+      "label": {
+       "en": "Asha's secret",
+       "hi": "आशा का राज़",
+       "hinglish": "Asha ka secret"
+      },
+      "icon": "👧",
+      "note": {
+       "en": "a = 6, never sent",
+       "hi": "a = 6, कभी नहीं भेजा",
+       "hinglish": "a = 6, kabhi nahi bheja"
+      }
+     },
+     {
+      "id": "ravi",
+      "label": {
+       "en": "Ravi's secret",
+       "hi": "रवि का राज़",
+       "hinglish": "Ravi ka secret"
+      },
+      "icon": "👦",
+      "note": {
+       "en": "b = 15, never sent",
+       "hi": "b = 15, कभी नहीं भेजा",
+       "hinglish": "b = 15, kabhi nahi bheja"
+      }
+     },
+     {
+      "id": "mix",
+      "label": {
+       "en": "swapped mixes",
+       "hi": "बदले हुए मिश्रण",
+       "hinglish": "swapped mixes"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "A = 5^6 mod 23 = 8; B = 5^15 mod 23 = 19",
+       "hi": "A = 5^6 mod 23 = 8; B = 5^15 mod 23 = 19",
+       "hinglish": "A = 5^6 mod 23 = 8; B = 5^15 mod 23 = 19"
+      }
+     },
+     {
+      "id": "final",
+      "label": {
+       "en": "same final colour",
+       "hi": "वही अंतिम रंग",
+       "hinglish": "same final colour"
+      },
+      "icon": "🤝",
+      "note": {
+       "en": "19^6 mod 23 = 8^15 mod 23 = 2",
+       "hi": "19^6 mod 23 = 8^15 mod 23 = 2",
+       "hinglish": "19^6 mod 23 = 8^15 mod 23 = 2"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pubc"
+     ],
+     [
+      "asha",
+      "ravi"
+     ],
+     [
+      "mix"
+     ],
+     [
+      "final"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pubc",
+      "to": "asha",
+      "label": {
+       "en": "given",
+       "hi": "दिया",
+       "hinglish": "diya"
+      }
+     },
+     {
+      "from": "pubc",
+      "to": "ravi",
+      "label": {
+       "en": "given",
+       "hi": "दिया",
+       "hinglish": "diya"
+      }
+     },
+     {
+      "from": "asha",
+      "to": "mix",
+      "label": {
+       "en": "sends A",
+       "hi": "A भेजती है",
+       "hinglish": "A bhejti hai"
+      }
+     },
+     {
+      "from": "ravi",
+      "to": "mix",
+      "label": {
+       "en": "sends B",
+       "hi": "B भेजता है",
+       "hinglish": "B bhejta hai"
+      }
+     },
+     {
+      "from": "mix",
+      "to": "final",
+      "label": {
+       "en": "each combines",
+       "hi": "हर एक मिलाता है",
+       "hinglish": "har ek milata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Asha and Ravi agree openly on a public colour. Here the numbers g = 5 and p = 23.",
+      "hi": "आशा और रवि खुले में सार्वजनिक रंग तय करते हैं। यहाँ g = 5 और p = 23।",
+      "hinglish": "Asha aur Ravi khule mein public colour tay karte hain. Yahan g = 5 aur p = 23."
+     },
+     "focus": "pubc",
+     "values": {
+      "pubc": "g = 5, p = 23"
+     }
+    },
+    {
+     "narration": {
+      "en": "Asha picks a secret a = 6 and Ravi picks b = 15. Neither is ever sent.",
+      "hi": "आशा a = 6 और रवि b = 15 चुनते हैं। कोई भेजा नहीं जाता।",
+      "hinglish": "Asha a = 6 aur Ravi b = 15 chunte hain. Koi bheja nahi jaata."
+     },
+     "focus": "asha",
+     "values": {
+      "asha": "a = 6",
+      "ravi": "b = 15"
+     }
+    },
+    {
+     "narration": {
+      "en": "They mix and swap: Asha sends A = 8, Ravi sends B = 19. An eavesdropper sees only these.",
+      "hi": "वे मिलाकर बदलते हैं: आशा A = 8, रवि B = 19 भेजते हैं। सुनने वाला सिर्फ़ यही देखता है।",
+      "hinglish": "Woh milakar swap karte hain: Asha A = 8, Ravi B = 19 bhejte hain. Eavesdropper sirf yahi dekhta hai."
+     },
+     "focus": "mix",
+     "values": {
+      "mix": "A = 8, B = 19"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each mixes their own secret into what they received. Both get 2, which was never sent.",
+      "hi": "हर एक अपना राज़ मिले हुए में मिलाता है। दोनों को 2 मिलता है, जो कभी भेजा नहीं गया।",
+      "hinglish": "Har ek apna secret mile hue mein milata hai. Dono ko 2 milta hai, jo kabhi bheja nahi gaya."
+     },
+     "focus": "final",
+     "values": {
+      "final": "shared secret = 2"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -174,12 +527,156 @@
     "hi": "RSA (1977): n = p × q सार्वजनिक है, पर 2048-बिट n से p और q निकालना आज व्यावहारिक रूप से असंभव है। यही एकतरफ़ा अंतर सुरक्षा है।",
     "hinglish": "RSA (1977): n = p × q public hai, par 2048-bit n se p aur q nikaalna aaj practically namumkin hai. Yahi one-way gap security hai."
    },
-   "visual": "anim:rsa-factor",
+   "visual": "diagram",
    "narration": {
     "en": "RSA (1977): n = p × q is public, but finding p and q from a 2048-bit n is practically impossible today. That one-way gap is the security.",
     "hi": "RSA (1977): n = p × q सार्वजनिक है, पर 2048-बिट n से p और q निकालना आज व्यावहारिक रूप से असंभव है। यही एकतरफ़ा अंतर सुरक्षा है।",
     "hinglish": "RSA (1977): n = p × q public hai, par 2048-bit n se p aur q nikaalna aaj practically namumkin hai. Yahi one-way gap security hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "p",
+      "label": {
+       "en": "secret primes p, q",
+       "hi": "गुप्त अभाज्य p, q",
+       "hinglish": "secret primes p, q"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "for example 61 and 53",
+       "hi": "जैसे 61 और 53",
+       "hinglish": "jaise 61 aur 53"
+      }
+     },
+     {
+      "id": "mult",
+      "label": {
+       "en": "multiply",
+       "hi": "गुणा",
+       "hinglish": "multiply"
+      },
+      "icon": "✖️",
+      "note": {
+       "en": "easy and fast",
+       "hi": "आसान और तेज़",
+       "hinglish": "easy aur fast"
+      }
+     },
+     {
+      "id": "n",
+      "label": {
+       "en": "public n = p × q",
+       "hi": "सार्वजनिक n = p × q",
+       "hinglish": "public n = p × q"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "3233 in this tiny example",
+       "hi": "इस छोटे उदाहरण में 3233",
+       "hinglish": "is chhote example mein 3233"
+      }
+     },
+     {
+      "id": "factor",
+      "label": {
+       "en": "factor n back",
+       "hi": "n को वापस तोड़ना",
+       "hinglish": "n ko wapas todna"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "hopeless for 2048 bits",
+       "hi": "2048 bits के लिए असंभव सा",
+       "hinglish": "2048 bits ke liye practically impossible"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "p",
+      "mult"
+     ],
+     [
+      "n"
+     ],
+     [
+      "factor"
+     ]
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "mult",
+      "label": {
+       "en": "inputs",
+       "hi": "इनपुट",
+       "hinglish": "inputs"
+      }
+     },
+     {
+      "from": "mult",
+      "to": "n",
+      "label": {
+       "en": "output",
+       "hi": "नतीजा",
+       "hinglish": "output"
+      }
+     },
+     {
+      "from": "n",
+      "to": "factor",
+      "label": {
+       "en": "reverse",
+       "hi": "उलटा",
+       "hinglish": "reverse"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Pick two big secret primes p and q. Tiny example: 61 and 53.",
+      "hi": "दो बड़ी गुप्त अभाज्य संख्याएँ p और q चुनो। छोटा उदाहरण: 61 और 53।",
+      "hinglish": "Do badi secret primes p aur q chuno. Chhota example: 61 aur 53."
+     },
+     "focus": "p",
+     "values": {
+      "p": "61, 53"
+     }
+    },
+    {
+     "narration": {
+      "en": "Multiplying them is quick.",
+      "hi": "गुणा करना तेज़ है।",
+      "hinglish": "Multiply karna tez hai."
+     },
+     "focus": "mult"
+    },
+    {
+     "narration": {
+      "en": "The product n = 3233 is published as part of the public key.",
+      "hi": "गुणनफल n = 3233 public key के हिस्से के रूप में छपता है।",
+      "hinglish": "Product n = 3233 public key ke hisse ke roop mein publish hota hai."
+     },
+     "focus": "n",
+     "values": {
+      "n": "3233"
+     }
+    },
+    {
+     "narration": {
+      "en": "Going backwards means finding p and q. For a 2048-bit n that is practically impossible today. That gap is the security.",
+      "hi": "उलटा जाने का मतलब p और q ढूँढना। 2048-bit n के लिए आज यह लगभग असंभव है। यही अंतर सुरक्षा है।",
+      "hinglish": "Ulta jaane ka matlab p aur q dhoondhna. 2048-bit n ke liye aaj yeh practically impossible hai. Yahi gap security hai."
+     },
+     "focus": "factor",
+     "values": {
+      "factor": "2048-bit: infeasible"
+     }
+    }
+   ]
   },
   {
    "step": 4,

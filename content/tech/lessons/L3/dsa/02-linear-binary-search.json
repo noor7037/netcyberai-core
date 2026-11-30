@@ -145,12 +145,133 @@
     "hi": "32 क्रमबद्ध संख्याएँ। 88 की रैखिक खोज सूचकांक 0, 1, 2, … जाँचती है और 25 जाँच के बाद सूचकांक 24 पर पाती है।",
     "hinglish": "32 sorted numbers. 88 ka linear search index 0, 1, 2, … check karta hai aur 25 checks ke baad index 24 par paata hai."
    },
-   "visual": "anim:linear-scan",
+   "visual": "diagram",
    "narration": {
     "en": "32 sorted numbers. Linear search for 88 checks index 0, 1, 2, … and finds it at index 24 after 25 checks.",
     "hi": "32 क्रमबद्ध संख्याएँ। 88 की रैखिक खोज सूचकांक 0, 1, 2, … जाँचती है और 25 जाँच के बाद सूचकांक 24 पर पाती है।",
     "hinglish": "32 sorted numbers. 88 ka linear search index 0, 1, 2, … check karta hai aur 25 checks ke baad index 24 par paata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "32 sorted numbers",
+       "hi": "32 क्रमबद्ध संख्याएँ",
+       "hinglish": "32 sorted numbers"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "index 0 to 31",
+       "hi": "इंडेक्स 0 से 31",
+       "hinglish": "index 0 se 31"
+      }
+     },
+     {
+      "id": "scan",
+      "label": {
+       "en": "Linear search",
+       "hi": "लीनियर सर्च",
+       "hinglish": "Linear search"
+      },
+      "icon": "👉",
+      "note": {
+       "en": "check index 0, 1, 2, … in order",
+       "hi": "इंडेक्स 0, 1, 2, … क्रम से जाँचें",
+       "hinglish": "index 0, 1, 2, … order mein check karo"
+      }
+     },
+     {
+      "id": "found",
+      "label": {
+       "en": "88 found",
+       "hi": "88 मिला",
+       "hinglish": "88 mila"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "at index 24, after 25 checks",
+       "hi": "इंडेक्स 24 पर, 25 जाँच के बाद",
+       "hinglish": "index 24 par, 25 checks ke baad"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list"
+     ],
+     [
+      "scan"
+     ],
+     [
+      "found"
+     ]
+    ],
+    "links": [
+     {
+      "from": "list",
+      "to": "scan",
+      "label": {
+       "en": "look for 88",
+       "hi": "88 खोजें",
+       "hinglish": "88 dhoondho"
+      }
+     },
+     {
+      "from": "scan",
+      "to": "found",
+      "label": {
+       "en": "stop when equal",
+       "hi": "बराबर मिलने पर रुकें",
+       "hinglish": "equal milne par ruko"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We have 32 numbers in sorted order and want to find 88.",
+      "hi": "हमारे पास 32 क्रमबद्ध संख्याएँ हैं और 88 खोजना है।",
+      "hinglish": "Hamare paas 32 sorted numbers hain aur 88 dhoondhna hai."
+     },
+     "focus": "list"
+    },
+    {
+     "narration": {
+      "en": "Linear search starts at index 0 and checks each one in turn.",
+      "hi": "लीनियर सर्च इंडेक्स 0 से शुरू होकर एक-एक जाँचता है।",
+      "hinglish": "Linear search index 0 se shuru hokar ek-ek check karta hai."
+     },
+     "focus": "scan",
+     "values": {
+      "scan": "index 0"
+     }
+    },
+    {
+     "narration": {
+      "en": "It keeps going, index 1, 2, 3, never skipping.",
+      "hi": "वह चलता रहता है, इंडेक्स 1, 2, 3, कभी छोड़ता नहीं।",
+      "hinglish": "Woh chalta rehta hai, index 1, 2, 3, kabhi chhodta nahi."
+     },
+     "focus": "scan",
+     "values": {
+      "scan": "index 12"
+     }
+    },
+    {
+     "narration": {
+      "en": "It finds 88 at index 24, after 25 checks.",
+      "hi": "उसे 88 इंडेक्स 24 पर मिलता है, 25 जाँच के बाद।",
+      "hinglish": "Use 88 index 24 par milta hai, 25 checks ke baad."
+     },
+     "focus": "found",
+     "values": {
+      "scan": "index 24",
+      "found": "25 checks"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +308,152 @@
     "hi": "10 लाख वस्तुएँ: रैखिक को 10 लाख तक जाँच; द्विआधारी को अधिकतम 20, क्योंकि 2²⁰ ≈ 10.5 लाख।",
     "hinglish": "10 lakh items: linear ko 10 lakh tak checks; binary ko maximum 20, kyunki 2²⁰ ≈ 10.5 lakh."
    },
-   "visual": "anim:million",
+   "visual": "diagram",
    "narration": {
     "en": "10 lakh items: linear needs up to 10 lakh checks; binary needs at most 20, because 2²⁰ ≈ 10.5 lakh.",
     "hi": "10 लाख वस्तुएँ: रैखिक को 10 लाख तक जाँच; द्विआधारी को अधिकतम 20, क्योंकि 2²⁰ ≈ 10.5 लाख।",
     "hinglish": "10 lakh items: linear ko 10 lakh tak checks; binary ko maximum 20, kyunki 2²⁰ ≈ 10.5 lakh."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "n",
+      "label": {
+       "en": "10 lakh items",
+       "hi": "10 लाख तत्व",
+       "hinglish": "10 lakh items"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "sorted list",
+       "hi": "क्रमबद्ध सूची",
+       "hinglish": "sorted list"
+      }
+     },
+     {
+      "id": "lin",
+      "label": {
+       "en": "Linear search",
+       "hi": "लीनियर सर्च",
+       "hinglish": "Linear search"
+      },
+      "icon": "🐢",
+      "note": {
+       "en": "up to 10 lakh checks",
+       "hi": "अधिकतम 10 लाख जाँच",
+       "hinglish": "zyada se zyada 10 lakh checks"
+      }
+     },
+     {
+      "id": "bin",
+      "label": {
+       "en": "Binary search",
+       "hi": "बाइनरी सर्च",
+       "hinglish": "Binary search"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "at most 20 checks",
+       "hi": "अधिकतम 20 जाँच",
+       "hinglish": "zyada se zyada 20 checks"
+      }
+     },
+     {
+      "id": "why",
+      "label": {
+       "en": "Halving",
+       "hi": "आधा करना",
+       "hinglish": "Halving"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "2²⁰ ≈ 10.5 lakh",
+       "hi": "2²⁰ ≈ 10.5 लाख",
+       "hinglish": "2²⁰ ≈ 10.5 lakh"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "n",
+      "lin",
+      "bin"
+     ],
+     [
+      "why"
+     ]
+    ],
+    "links": [
+     {
+      "from": "n",
+      "to": "lin",
+      "label": {
+       "en": "one by one",
+       "hi": "एक-एक करके",
+       "hinglish": "ek-ek karke"
+      }
+     },
+     {
+      "from": "n",
+      "to": "bin",
+      "label": {
+       "en": "halve each time",
+       "hi": "हर बार आधा",
+       "hinglish": "har baar aadha"
+      }
+     },
+     {
+      "from": "bin",
+      "to": "why",
+      "label": {
+       "en": "explained by",
+       "hi": "समझाया गया",
+       "hinglish": "samjhaya gaya"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Take a sorted list of 10 lakh items.",
+      "hi": "10 लाख तत्वों की क्रमबद्ध सूची लें।",
+      "hinglish": "10 lakh items ki sorted list lo."
+     },
+     "focus": "n"
+    },
+    {
+     "narration": {
+      "en": "Linear search may have to check all of them: up to 10 lakh checks.",
+      "hi": "लीनियर सर्च को सभी जाँचने पड़ सकते हैं: अधिकतम 10 लाख जाँच।",
+      "hinglish": "Linear search ko sabhi check karne pad sakte hain: zyada se zyada 10 lakh checks."
+     },
+     "focus": "lin",
+     "values": {
+      "lin": "10 lakh"
+     }
+    },
+    {
+     "narration": {
+      "en": "Binary search throws away half the list with every check.",
+      "hi": "बाइनरी सर्च हर जाँच में आधी सूची हटा देता है।",
+      "hinglish": "Binary search har check mein aadhi list hata deta hai."
+     },
+     "focus": "bin"
+    },
+    {
+     "narration": {
+      "en": "Halving 10 lakh to 1 takes about 20 steps, because 2²⁰ is about 10.5 lakh.",
+      "hi": "10 लाख को आधा करते-करते 1 तक पहुँचने में लगभग 20 कदम लगते हैं, क्योंकि 2²⁰ लगभग 10.5 लाख है।",
+      "hinglish": "10 lakh ko aadha karte-karte 1 tak pahunchne mein lagbhag 20 steps lagte hain, kyunki 2²⁰ lagbhag 10.5 lakh hai."
+     },
+     "focus": "why",
+     "values": {
+      "bin": "20",
+      "why": "20 halvings"
+     }
+    }
+   ]
   }
  ],
  "play": {

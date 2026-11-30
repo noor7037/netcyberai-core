@@ -145,12 +145,183 @@
     "hi": "भंडारण बस क्रमांकित ब्लॉक हैं (अक्सर 4 KB)। फ़ाइल सिस्टम तय करता है कौन-से ब्लॉक किस फ़ाइल के।",
     "hinglish": "Storage bas numbered blocks hain (aksar 4 KB). File system tay karta hai kaunse blocks kis file ke."
    },
-   "visual": "anim:blocks-grid",
+   "visual": "diagram",
    "narration": {
     "en": "Storage is just numbered blocks (often 4 KB). The file system decides which blocks belong to which file.",
     "hi": "भंडारण बस क्रमांकित ब्लॉक हैं (अक्सर 4 KB)। फ़ाइल सिस्टम तय करता है कौन-से ब्लॉक किस फ़ाइल के।",
     "hinglish": "Storage bas numbered blocks hain (aksar 4 KB). File system tay karta hai kaunse blocks kis file ke."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "disk",
+      "label": {
+       "en": "Storage device",
+       "hi": "स्टोरेज डिवाइस",
+       "hinglish": "Storage device"
+      },
+      "icon": "💽",
+      "note": {
+       "en": "just numbered blocks",
+       "hi": "सिर्फ़ क्रमांकित ब्लॉक",
+       "hinglish": "sirf numbered blocks"
+      }
+     },
+     {
+      "id": "blk",
+      "label": {
+       "en": "Blocks",
+       "hi": "ब्लॉक",
+       "hinglish": "Blocks"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "often 4 KB each",
+       "hi": "अक्सर 4 KB प्रत्येक",
+       "hinglish": "aksar 4 KB each"
+      }
+     },
+     {
+      "id": "fs",
+      "label": {
+       "en": "File system",
+       "hi": "फ़ाइल सिस्टम",
+       "hinglish": "File system"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "decides who owns which block",
+       "hi": "तय करता है कौन-सा ब्लॉक किसका",
+       "hinglish": "tay karta hai kaun sa block kiska"
+      }
+     },
+     {
+      "id": "map",
+      "label": {
+       "en": "File → block list",
+       "hi": "फ़ाइल → ब्लॉक सूची",
+       "hinglish": "File → block list"
+      },
+      "icon": "📇",
+      "note": {
+       "en": "stored in metadata",
+       "hi": "मेटाडेटा में रखी",
+       "hinglish": "metadata mein rakhi"
+      }
+     },
+     {
+      "id": "file",
+      "label": {
+       "en": "A file",
+       "hi": "एक फ़ाइल",
+       "hinglish": "A file"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "what you see",
+       "hi": "जो आप देखते हैं",
+       "hinglish": "jo aap dekhte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "disk",
+      "blk",
+      "fs"
+     ],
+     [
+      "map",
+      "file"
+     ]
+    ],
+    "links": [
+     {
+      "from": "disk",
+      "to": "blk",
+      "label": {
+       "en": "divided into",
+       "hi": "बाँटा गया",
+       "hinglish": "divided into"
+      }
+     },
+     {
+      "from": "blk",
+      "to": "fs",
+      "label": {
+       "en": "managed by",
+       "hi": "द्वारा प्रबंधित",
+       "hinglish": "ke dwara managed"
+      }
+     },
+     {
+      "from": "fs",
+      "to": "map",
+      "label": {
+       "en": "keeps",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     },
+     {
+      "from": "map",
+      "to": "file",
+      "label": {
+       "en": "presents as",
+       "hi": "के रूप में दिखाता है",
+       "hinglish": "ke roop mein dikhata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A disk or SSD knows nothing about files, only numbered locations.",
+      "hi": "डिस्क या SSD फ़ाइलों के बारे में कुछ नहीं जानता, सिर्फ़ क्रमांकित जगहें।",
+      "hinglish": "Disk ya SSD files ke baare mein kuch nahi janta, sirf numbered locations।"
+     },
+     "focus": "disk"
+    },
+    {
+     "narration": {
+      "en": "It is split into fixed-size blocks, often 4 KB.",
+      "hi": "यह तय आकार के ब्लॉक में बँटा है, अक्सर 4 KB।",
+      "hinglish": "Yeh fixed-size blocks mein bata hai, aksar 4 KB।"
+     },
+     "focus": "blk",
+     "values": {
+      "blk": "block 0, 1, 2, …"
+     }
+    },
+    {
+     "narration": {
+      "en": "The file system decides which blocks belong to which file and which are free.",
+      "hi": "फ़ाइल सिस्टम तय करता है कि कौन-से ब्लॉक किस फ़ाइल के हैं और कौन-से खाली।",
+      "hinglish": "File system tay karta hai kaun se blocks kis file ke hain aur kaun se free।"
+     },
+     "focus": "fs"
+    },
+    {
+     "narration": {
+      "en": "For each file it records the list of blocks, for example 12, 13 and 40.",
+      "hi": "हर फ़ाइल के लिए वह ब्लॉकों की सूची रखता है, जैसे 12, 13 और 40।",
+      "hinglish": "Har file ke liye woh blocks ki list rakhta hai, jaise 12, 13 aur 40।"
+     },
+     "focus": "map",
+     "values": {
+      "map": "marks.csv → 12, 13, 40"
+     }
+    },
+    {
+     "narration": {
+      "en": "You see one tidy file, even though its blocks may be scattered.",
+      "hi": "आपको एक साफ़ फ़ाइल दिखती है, भले ही उसके ब्लॉक बिखरे हों।",
+      "hinglish": "Aapko ek tidy file dikhti hai, chahe uske blocks bikhre hon।"
+     },
+     "focus": "file"
+    }
+   ]
   },
   {
    "step": 2,
@@ -173,12 +344,183 @@
     "hi": "ls -l वह मेटाडेटा दिखाता है: हर फ़ाइल की अनुमतियाँ, मालिक, आकार और तारीख़।",
     "hinglish": "ls -l woh metadata dikhata hai: har file ki permissions, owner, size aur date."
    },
-   "visual": "anim:ls-l",
+   "visual": "diagram",
    "narration": {
     "en": "ls -l shows that metadata: permissions, owner, size and date for each file.",
     "hi": "ls -l वह मेटाडेटा दिखाता है: हर फ़ाइल की अनुमतियाँ, मालिक, आकार और तारीख़।",
     "hinglish": "ls -l woh metadata dikhata hai: har file ki permissions, owner, size aur date."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "cmd",
+      "label": {
+       "en": "ls -l",
+       "hi": "ls -l",
+       "hinglish": "ls -l"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "long listing",
+       "hi": "लंबी सूची",
+       "hinglish": "long listing"
+      }
+     },
+     {
+      "id": "ino",
+      "label": {
+       "en": "Inode / metadata",
+       "hi": "इनोड / मेटाडेटा",
+       "hinglish": "Inode / metadata"
+      },
+      "icon": "📇",
+      "note": {
+       "en": "kept per file",
+       "hi": "हर फ़ाइल का रखा",
+       "hinglish": "har file ka rakha"
+      }
+     },
+     {
+      "id": "perm",
+      "label": {
+       "en": "Permissions",
+       "hi": "अनुमतियाँ",
+       "hinglish": "Permissions"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "-rw-r--r--",
+       "hi": "-rw-r--r--",
+       "hinglish": "-rw-r--r--"
+      }
+     },
+     {
+      "id": "own",
+      "label": {
+       "en": "Owner and group",
+       "hi": "मालिक और समूह",
+       "hinglish": "Owner and group"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "riya, students",
+       "hi": "riya, students",
+       "hinglish": "riya, students"
+      }
+     },
+     {
+      "id": "sd",
+      "label": {
+       "en": "Size and date",
+       "hi": "आकार और तारीख",
+       "hinglish": "Size and date"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "bytes, last modified",
+       "hi": "बाइट, आख़िरी बदलाव",
+       "hinglish": "bytes, last modified"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cmd",
+      "ino"
+     ],
+     [
+      "perm",
+      "own",
+      "sd"
+     ]
+    ],
+    "links": [
+     {
+      "from": "cmd",
+      "to": "ino",
+      "label": {
+       "en": "reads",
+       "hi": "पढ़ता है",
+       "hinglish": "padhta hai"
+      }
+     },
+     {
+      "from": "ino",
+      "to": "perm",
+      "label": {
+       "en": "holds",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     },
+     {
+      "from": "ino",
+      "to": "own",
+      "label": {
+       "en": "holds",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     },
+     {
+      "from": "ino",
+      "to": "sd",
+      "label": {
+       "en": "holds",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "ls -l asks the file system for each file's details.",
+      "hi": "ls -l फ़ाइल सिस्टम से हर फ़ाइल का ब्योरा माँगता है।",
+      "hinglish": "ls -l file system se har file ka detail maangta hai।"
+     },
+     "focus": "cmd"
+    },
+    {
+     "narration": {
+      "en": "That detail is metadata, stored separately from the file's contents.",
+      "hi": "वह ब्योरा मेटाडेटा है, जो फ़ाइल की सामग्री से अलग रखा जाता है।",
+      "hinglish": "Woh detail metadata hai, jo file ke contents se alag rakha jata hai।"
+     },
+     "focus": "ino"
+    },
+    {
+     "narration": {
+      "en": "The first column shows the type and permissions.",
+      "hi": "पहला कॉलम प्रकार और अनुमतियाँ दिखाता है।",
+      "hinglish": "Pehla column type aur permissions dikhata hai।"
+     },
+     "focus": "perm",
+     "values": {
+      "perm": "-rw-r--r--"
+     }
+    },
+    {
+     "narration": {
+      "en": "Next come the owner and the group.",
+      "hi": "फिर मालिक और समूह आते हैं।",
+      "hinglish": "Phir owner aur group aate hain।"
+     },
+     "focus": "own",
+     "values": {
+      "own": "riya  students"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then the size in bytes and the last-modified date.",
+      "hi": "फिर बाइट में आकार और आख़िरी बदलाव की तारीख।",
+      "hinglish": "Phir bytes mein size aur last-modified date।"
+     },
+     "focus": "sd"
+    }
+   ]
   },
   {
    "step": 4,

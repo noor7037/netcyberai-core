@@ -145,12 +145,201 @@
     "hi": "\"जानवर सड़क पार नहीं कर पाया क्योंकि वह थका था।\" \"वह\" का मतलब क्या? अटेंशन \"वह\" को हर शब्द पर पीछे देखने देता है।",
     "hinglish": "\"The animal didn't cross the road because it was tired.\" \"It\" ka matlab kya? Attention \"it\" ko har word par peeche dekhne deta hai."
    },
-   "visual": "anim:attention-it",
+   "visual": "diagram",
    "narration": {
     "en": "\"The animal didn't cross the road because it was tired.\" What does \"it\" mean? Attention lets \"it\" look back at every word.",
     "hi": "\"जानवर सड़क पार नहीं कर पाया क्योंकि वह थका था।\" \"वह\" का मतलब क्या? अटेंशन \"वह\" को हर शब्द पर पीछे देखने देता है।",
     "hinglish": "\"The animal didn't cross the road because it was tired.\" \"It\" ka matlab kya? Attention \"it\" ko har word par peeche dekhne deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "the",
+      "label": {
+       "en": "The",
+       "hi": "The",
+       "hinglish": "The"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "article, low weight",
+       "hi": "आर्टिकल, कम भार",
+       "hinglish": "article, low weight"
+      }
+     },
+     {
+      "id": "animal",
+      "label": {
+       "en": "animal",
+       "hi": "animal",
+       "hinglish": "animal"
+      },
+      "icon": "🐘",
+      "note": {
+       "en": "weight 0.55",
+       "hi": "भार 0.55",
+       "hinglish": "weight 0.55"
+      }
+     },
+     {
+      "id": "road",
+      "label": {
+       "en": "road",
+       "hi": "road",
+       "hinglish": "road"
+      },
+      "icon": "🛣️",
+      "note": {
+       "en": "weight 0.10",
+       "hi": "भार 0.10",
+       "hinglish": "weight 0.10"
+      }
+     },
+     {
+      "id": "tired",
+      "label": {
+       "en": "tired",
+       "hi": "tired",
+       "hinglish": "tired"
+      },
+      "icon": "😴",
+      "note": {
+       "en": "weight 0.30",
+       "hi": "भार 0.30",
+       "hinglish": "weight 0.30"
+      }
+     },
+     {
+      "id": "it",
+      "label": {
+       "en": "it",
+       "hi": "it",
+       "hinglish": "it"
+      },
+      "icon": "👉",
+      "note": {
+       "en": "the word asking the question",
+       "hi": "सवाल पूछने वाला शब्द",
+       "hinglish": "sawal poochne wala word"
+      }
+     },
+     {
+      "id": "mix",
+      "label": {
+       "en": "Context-aware 'it'",
+       "hi": "संदर्भ-युक्त 'it'",
+       "hinglish": "Context-aware 'it'"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "weighted mix of values",
+       "hi": "मानों का भारित मिश्रण",
+       "hinglish": "values ka weighted mix"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "the",
+      "animal",
+      "road",
+      "tired"
+     ],
+     [
+      "it",
+      "mix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "it",
+      "to": "animal",
+      "label": {
+       "en": "query · key",
+       "hi": "क्वेरी · की",
+       "hinglish": "query · key"
+      }
+     },
+     {
+      "from": "it",
+      "to": "road",
+      "label": {
+       "en": "query · key",
+       "hi": "क्वेरी · की",
+       "hinglish": "query · key"
+      }
+     },
+     {
+      "from": "it",
+      "to": "tired",
+      "label": {
+       "en": "query · key",
+       "hi": "क्वेरी · की",
+       "hinglish": "query · key"
+      }
+     },
+     {
+      "from": "animal",
+      "to": "mix",
+      "label": {
+       "en": "value × weight",
+       "hi": "वैल्यू × भार",
+       "hinglish": "value × weight"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The word 'it' makes a query: which earlier word am I about?",
+      "hi": "'it' एक क्वेरी बनाता है: मैं किस पहले वाले शब्द के बारे में हूँ?",
+      "hinglish": "'it' ek query banata hai: main kis pehle word ke baare mein hoon?"
+     },
+     "focus": "it"
+    },
+    {
+     "narration": {
+      "en": "Its query is compared with each word's key; 'road' scores low.",
+      "hi": "इसकी क्वेरी की तुलना हर शब्द की की से होती है; 'road' का स्कोर कम है।",
+      "hinglish": "Iski query ki har word ki key se comparison hoti hai; 'road' ka score kam hai।"
+     },
+     "focus": "road",
+     "values": {
+      "road": "0.10"
+     }
+    },
+    {
+     "narration": {
+      "en": "'tired' gets some weight because only animals get tired.",
+      "hi": "'tired' को कुछ भार मिलता है क्योंकि थकते जानवर हैं।",
+      "hinglish": "'tired' ko kuch weight milta hai kyunki sirf animals thakte hain।"
+     },
+     "focus": "tired",
+     "values": {
+      "tired": "0.30"
+     }
+    },
+    {
+     "narration": {
+      "en": "'animal' scores highest, since the weights come from softmax and sum to 1.",
+      "hi": "'animal' का स्कोर सबसे ज़्यादा है; भार softmax से आते हैं और जोड़ 1 होता है।",
+      "hinglish": "'animal' ka score sabse zyada hai; weights softmax se aate hain aur sum 1 hota hai।"
+     },
+     "focus": "animal",
+     "values": {
+      "animal": "0.55"
+     }
+    },
+    {
+     "narration": {
+      "en": "The new vector for 'it' is a mix of the values, mostly 'animal'.",
+      "hi": "'it' का नया वेक्टर वैल्यू का मिश्रण है, ज़्यादातर 'animal'।",
+      "hinglish": "'it' ka naya vector values ka mix hai, zyadatar 'animal'।"
+     },
+     "focus": "mix"
+    }
+   ]
   },
   {
    "step": 2,

@@ -139,12 +139,151 @@
     "hi": "लक्ष्य: \"30 छात्रों के लिए दिल्ली के विज्ञान संग्रहालय की ₹3,000 में एक दिन की कक्षा यात्रा की योजना बनाओ।\"",
     "hinglish": "Goal: \"30 students ke liye Delhi ke science museum ki ₹3,000 mein ek din ki class trip plan karo.\""
    },
-   "visual": "anim:plan-goal",
+   "visual": "diagram",
    "narration": {
     "en": "Goal: \"Plan a ₹3,000 one-day class trip to a science museum in Delhi for 30 students.\"",
     "hi": "लक्ष्य: \"30 छात्रों के लिए दिल्ली के विज्ञान संग्रहालय की ₹3,000 में एक दिन की कक्षा यात्रा की योजना बनाओ।\"",
     "hinglish": "Goal: \"30 students ke liye Delhi ke science museum ki ₹3,000 mein ek din ki class trip plan karo.\""
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "goal",
+      "label": {
+       "en": "goal",
+       "hi": "लक्ष्य",
+       "hinglish": "goal"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "Plan a ₹3,000 trip for 30 students",
+       "hi": "30 छात्रों की ₹3,000 की यात्रा की योजना",
+       "hinglish": "30 students ki ₹3,000 ki trip ka plan"
+      }
+     },
+     {
+      "id": "planner",
+      "label": {
+       "en": "planner (LLM)",
+       "hi": "योजनाकार (LLM)",
+       "hinglish": "planner (LLM)"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "breaks a big goal into small steps",
+       "hi": "बड़े लक्ष्य को छोटे कदमों में बाँटता है",
+       "hinglish": "bade goal ko chhote steps mein todta hai"
+      }
+     },
+     {
+      "id": "steps",
+      "label": {
+       "en": "step list",
+       "hi": "कदमों की सूची",
+       "hinglish": "step list"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "each step is small enough for a tool",
+       "hi": "हर कदम इतना छोटा कि tool कर सके",
+       "hinglish": "har step itna chhota ki tool kar sake"
+      }
+     },
+     {
+      "id": "budget",
+      "label": {
+       "en": "constraint: ₹3,000",
+       "hi": "सीमा: ₹3,000",
+       "hinglish": "constraint: ₹3,000"
+      },
+      "icon": "💰",
+      "note": {
+       "en": "the plan must stay inside it",
+       "hi": "योजना इसके अंदर रहनी चाहिए",
+       "hinglish": "plan iske andar rehna chahiye"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "goal",
+      "planner"
+     ],
+     [
+      "budget",
+      "steps"
+     ]
+    ],
+    "links": [
+     {
+      "from": "goal",
+      "to": "planner",
+      "label": {
+       "en": "given",
+       "hi": "दिया गया",
+       "hinglish": "diya gaya"
+      }
+     },
+     {
+      "from": "planner",
+      "to": "steps",
+      "label": {
+       "en": "writes",
+       "hi": "लिखता है",
+       "hinglish": "likhta hai"
+      }
+     },
+     {
+      "from": "budget",
+      "to": "planner",
+      "label": {
+       "en": "limits",
+       "hi": "सीमित करता है",
+       "hinglish": "limit karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The user gives one big goal: a one-day museum trip for 30 students.",
+      "hi": "उपयोगकर्ता एक बड़ा लक्ष्य देता है: 30 छात्रों की एक दिन की संग्रहालय यात्रा।",
+      "hinglish": "User ek bada goal deta hai: 30 students ki ek din ki museum trip."
+     },
+     "focus": "goal"
+    },
+    {
+     "narration": {
+      "en": "The goal carries a limit the plan must respect: ₹3,000 in total.",
+      "hi": "लक्ष्य के साथ एक सीमा है जिसे योजना माने: कुल ₹3,000।",
+      "hinglish": "Goal ke saath ek limit hai jo plan maane: kul ₹3,000."
+     },
+     "focus": "budget",
+     "values": {
+      "budget": "₹3,000 max"
+     }
+    },
+    {
+     "narration": {
+      "en": "The planner does not act yet. It thinks about which steps are needed.",
+      "hi": "योजनाकार अभी काम नहीं करता। वह सोचता है कि कौन से कदम चाहिए।",
+      "hinglish": "Planner abhi kaam nahi karta. Woh sochta hai kaun se steps chahiye."
+     },
+     "focus": "planner"
+    },
+    {
+     "narration": {
+      "en": "It writes an ordered list of small steps, each one a task a tool can do.",
+      "hi": "वह छोटे कदमों की क्रमबद्ध सूची लिखता है, हर कदम एक tool-योग्य काम।",
+      "hinglish": "Woh chhote steps ki ordered list likhta hai, har step tool-yogya kaam."
+     },
+     "focus": "steps",
+     "values": {
+      "steps": "5 steps"
+     }
+    }
+   ]
   },
   {
    "step": 2,

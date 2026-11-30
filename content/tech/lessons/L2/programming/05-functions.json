@@ -164,12 +164,193 @@
     "hi": "फ़ंक्शन कॉल होते ही स्थानीय वेरिएबल का नया “फ़्रेम” बनता है, return पर मिट जाता है।",
     "hinglish": "Function call hote hi local variables ka naya “frame” banta hai, return pe mit jaata hai."
    },
-   "visual": "lab:py-tracer#function",
+   "visual": "diagram",
    "narration": {
     "en": "Watch length and width pop up inside area() in Memory, then vanish.",
     "hi": "मेमोरी में length और width को area() के अंदर आते और फिर ग़ायब होते देखो।",
     "hinglish": "Memory mein dekho length aur width area() ke andar aate hain, phir gayab."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "call",
+      "label": {
+       "en": "Call: area(5, 3)",
+       "hi": "कॉल: area(5, 3)",
+       "hinglish": "Call: area(5, 3)"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "main program asks for help",
+       "hi": "मुख्य प्रोग्राम मदद माँगता है",
+       "hinglish": "main program help maangta hai"
+      }
+     },
+     {
+      "id": "frame",
+      "label": {
+       "en": "Frame of local variables",
+       "hi": "लोकल वेरिएबल का फ़्रेम",
+       "hinglish": "Frame of local variables"
+      },
+      "icon": "🗃️",
+      "note": {
+       "en": "made fresh for this call",
+       "hi": "इस कॉल के लिए नया बना",
+       "hinglish": "is call ke liye naya bana"
+      }
+     },
+     {
+      "id": "calc",
+      "label": {
+       "en": "Function body",
+       "hi": "फ़ंक्शन का बॉडी",
+       "hinglish": "Function body"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "length * width",
+       "hi": "length * width",
+       "hinglish": "length * width"
+      }
+     },
+     {
+      "id": "ret",
+      "label": {
+       "en": "return",
+       "hi": "return",
+       "hinglish": "return"
+      },
+      "icon": "↩️",
+      "note": {
+       "en": "sends the answer back",
+       "hi": "उत्तर वापस भेजता है",
+       "hinglish": "answer wapas bhejta hai"
+      }
+     },
+     {
+      "id": "result",
+      "label": {
+       "en": "Result in main",
+       "hi": "main में नतीजा",
+       "hinglish": "Result in main"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "the frame is deleted",
+       "hi": "फ़्रेम मिट जाता है",
+       "hinglish": "frame delete ho jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "call",
+      "frame",
+      "calc"
+     ],
+     [
+      "ret",
+      "result"
+     ]
+    ],
+    "links": [
+     {
+      "from": "call",
+      "to": "frame",
+      "label": {
+       "en": "arguments in",
+       "hi": "आर्गुमेंट अंदर",
+       "hinglish": "arguments andar"
+      }
+     },
+     {
+      "from": "frame",
+      "to": "calc",
+      "label": {
+       "en": "uses",
+       "hi": "उपयोग",
+       "hinglish": "use"
+      }
+     },
+     {
+      "from": "calc",
+      "to": "ret",
+      "label": {
+       "en": "value",
+       "hi": "मान",
+       "hinglish": "value"
+      }
+     },
+     {
+      "from": "ret",
+      "to": "result",
+      "label": {
+       "en": "goes back",
+       "hi": "वापस जाता है",
+       "hinglish": "wapas jaata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The main program calls area(5, 3).",
+      "hi": "मुख्य प्रोग्राम area(5, 3) को बुलाता है।",
+      "hinglish": "Main program area(5, 3) ko bulata hai."
+     },
+     "focus": "call",
+     "values": {
+      "call": "area(5, 3)"
+     }
+    },
+    {
+     "narration": {
+      "en": "A fresh frame appears with length = 5 and width = 3.",
+      "hi": "नया फ़्रेम बनता है जिसमें length = 5 और width = 3 है।",
+      "hinglish": "Naya frame banta hai jisme length = 5 aur width = 3 hai."
+     },
+     "focus": "frame",
+     "values": {
+      "frame": "length=5, width=3"
+     }
+    },
+    {
+     "narration": {
+      "en": "The body works out 5 * 3.",
+      "hi": "बॉडी 5 * 3 निकालती है।",
+      "hinglish": "Body 5 * 3 nikalti hai."
+     },
+     "focus": "calc",
+     "values": {
+      "calc": "5 * 3 = 15"
+     }
+    },
+    {
+     "narration": {
+      "en": "return sends 15 back to the caller.",
+      "hi": "return 15 को कॉल करने वाले के पास वापस भेजता है।",
+      "hinglish": "return 15 ko caller ke paas wapas bhejta hai."
+     },
+     "focus": "ret",
+     "values": {
+      "ret": "15"
+     }
+    },
+    {
+     "narration": {
+      "en": "The frame disappears and length and width are gone. Only the result 15 remains.",
+      "hi": "फ़्रेम मिट जाता है और length व width चले जाते हैं। सिर्फ़ नतीजा 15 बचता है।",
+      "hinglish": "Frame gone ho jaata hai aur length aur width chale jaate hain. Sirf result 15 bachta hai."
+     },
+     "focus": "result",
+     "values": {
+      "frame": "deleted",
+      "result": "15"
+     }
+    }
+   ]
   },
   {
    "step": 3,

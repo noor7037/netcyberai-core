@@ -146,12 +146,121 @@
     "hi": "ज़रूरत: \"छात्र, उनकी कक्षाएँ, विषय, शिक्षक और परीक्षा अंक रखो।\" संज्ञाओं को रेखांकित करो — वही एंटिटी बनती हैं।",
     "hinglish": "Zaroorat: \"Students, unki classes, subjects, teachers aur exam marks track karo.\" Nouns ko underline karo — wahi entities bante hain."
    },
-   "visual": "anim:er-nouns",
+   "visual": "diagram",
    "narration": {
     "en": "Requirement: \"Track students, their classes, subjects, teachers and exam marks.\" Underline the nouns — those become entities.",
     "hi": "ज़रूरत: \"छात्र, उनकी कक्षाएँ, विषय, शिक्षक और परीक्षा अंक रखो।\" संज्ञाओं को रेखांकित करो — वही एंटिटी बनती हैं।",
     "hinglish": "Zaroorat: \"Students, unki classes, subjects, teachers aur exam marks track karo.\" Nouns ko underline karo — wahi entities bante hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "req",
+      "label": {
+       "en": "Requirement",
+       "hi": "ज़रूरत",
+       "hinglish": "Requirement"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "track students, classes, subjects, teachers, marks",
+       "hi": "विद्यार्थी, कक्षाएँ, विषय, शिक्षक, अंक का रिकॉर्ड",
+       "hinglish": "students, classes, subjects, teachers, marks ka record"
+      }
+     },
+     {
+      "id": "nouns",
+      "label": {
+       "en": "Underline the nouns",
+       "hi": "संज्ञाओं को रेखांकित करें",
+       "hinglish": "Nouns ko underline karo"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "each noun is a candidate entity",
+       "hi": "हर संज्ञा संभावित इकाई है",
+       "hinglish": "har noun candidate entity hai"
+      }
+     },
+     {
+      "id": "tables",
+      "label": {
+       "en": "Entities become tables",
+       "hi": "इकाइयाँ तालिकाएँ बनती हैं",
+       "hinglish": "Entities tables ban jaati hain"
+      },
+      "icon": "🗃️",
+      "note": {
+       "en": "students, classes, subjects, teachers, marks",
+       "hi": "students, classes, subjects, teachers, marks",
+       "hinglish": "students, classes, subjects, teachers, marks"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "req"
+     ],
+     [
+      "nouns"
+     ],
+     [
+      "tables"
+     ]
+    ],
+    "links": [
+     {
+      "from": "req",
+      "to": "nouns",
+      "label": {
+       "en": "read",
+       "hi": "पढ़ें",
+       "hinglish": "padho"
+      }
+     },
+     {
+      "from": "nouns",
+      "to": "tables",
+      "label": {
+       "en": "one table each",
+       "hi": "हर एक की एक तालिका",
+       "hinglish": "har ek ki ek table"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start from the requirement in plain words: track students, classes, subjects, teachers and exam marks.",
+      "hi": "सादे शब्दों में ज़रूरत से शुरू करें: विद्यार्थी, कक्षाएँ, विषय, शिक्षक और परीक्षा अंक।",
+      "hinglish": "Saade shabdon mein requirement se shuru karo: students, classes, subjects, teachers aur exam marks."
+     },
+     "focus": "req"
+    },
+    {
+     "narration": {
+      "en": "Underline the nouns: those are the entities, the things we store.",
+      "hi": "संज्ञाएँ रेखांकित करें: ये इकाइयाँ हैं, जो चीज़ें हम सहेजते हैं।",
+      "hinglish": "Nouns underline karo: yeh entities hain, jo cheezein hum store karte hain."
+     },
+     "focus": "nouns",
+     "values": {
+      "nouns": "5 nouns"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each entity becomes a table, and its facts become columns.",
+      "hi": "हर इकाई एक तालिका बनती है और उसके तथ्य स्तंभ।",
+      "hinglish": "Har entity ek table banti hai aur uske facts columns."
+     },
+     "focus": "tables",
+     "values": {
+      "tables": "5 tables"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +269,162 @@
     "hi": "एक बड़ी शीट हर पंक्ति में शिक्षक का फ़ोन दोहराती है। एक बार बदलो तो पुरानी कॉपियाँ मेल नहीं खातीं — अपडेट विसंगति।",
     "hinglish": "Ek badi sheet har row mein teacher ka phone repeat karti hai. Ek baar badlo to purani copies match nahi karti — update anomaly."
    },
-   "visual": "anim:anomaly-flash",
+   "visual": "diagram",
    "narration": {
     "en": "One giant sheet repeats the teacher's phone in every row. Change it once and the old copies disagree — an update anomaly.",
     "hi": "एक बड़ी शीट हर पंक्ति में शिक्षक का फ़ोन दोहराती है। एक बार बदलो तो पुरानी कॉपियाँ मेल नहीं खातीं — अपडेट विसंगति।",
     "hinglish": "Ek badi sheet har row mein teacher ka phone repeat karti hai. Ek baar badlo to purani copies match nahi karti — update anomaly."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sheet",
+      "label": {
+       "en": "One giant sheet",
+       "hi": "एक विशाल शीट",
+       "hinglish": "Ek giant sheet"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "student, subject, teacher, teacher's phone",
+       "hi": "विद्यार्थी, विषय, शिक्षक, शिक्षक का फ़ोन",
+       "hinglish": "student, subject, teacher, teacher ka phone"
+      }
+     },
+     {
+      "id": "r1",
+      "label": {
+       "en": "Row 1",
+       "hi": "पंक्ति 1",
+       "hinglish": "Row 1"
+      },
+      "icon": "🗒️",
+      "note": {
+       "en": "teacher phone: new number",
+       "hi": "शिक्षक फ़ोन: नया नंबर",
+       "hinglish": "teacher phone: naya number"
+      }
+     },
+     {
+      "id": "r2",
+      "label": {
+       "en": "Row 2",
+       "hi": "पंक्ति 2",
+       "hinglish": "Row 2"
+      },
+      "icon": "🗒️",
+      "note": {
+       "en": "teacher phone: old number",
+       "hi": "शिक्षक फ़ोन: पुराना नंबर",
+       "hinglish": "teacher phone: purana number"
+      }
+     },
+     {
+      "id": "bug",
+      "label": {
+       "en": "Update anomaly",
+       "hi": "अपडेट एनॉमली",
+       "hinglish": "Update anomaly"
+      },
+      "icon": "💥",
+      "note": {
+       "en": "copies disagree",
+       "hi": "प्रतियाँ आपस में अलग",
+       "hinglish": "copies aapas mein alag"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sheet"
+     ],
+     [
+      "r1",
+      "r2"
+     ],
+     [
+      "bug"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sheet",
+      "to": "r1",
+      "label": {
+       "en": "repeats phone",
+       "hi": "फ़ोन दोहराता है",
+       "hinglish": "phone repeat karta hai"
+      }
+     },
+     {
+      "from": "sheet",
+      "to": "r2",
+      "label": {
+       "en": "repeats phone",
+       "hi": "फ़ोन दोहराता है",
+       "hinglish": "phone repeat karta hai"
+      }
+     },
+     {
+      "from": "r1",
+      "to": "bug",
+      "label": {
+       "en": "edited",
+       "hi": "बदली",
+       "hinglish": "edit hui"
+      }
+     },
+     {
+      "from": "r2",
+      "to": "bug",
+      "label": {
+       "en": "missed",
+       "hi": "छूटी",
+       "hinglish": "chhoot gayi"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "One giant sheet writes the teacher's phone number again in every row.",
+      "hi": "एक विशाल शीट शिक्षक का फ़ोन नंबर हर पंक्ति में फिर से लिखती है।",
+      "hinglish": "Ek giant sheet teacher ka phone number har row mein phir se likhti hai."
+     },
+     "focus": "sheet"
+    },
+    {
+     "narration": {
+      "en": "The teacher changes number, and someone updates row 1.",
+      "hi": "शिक्षक नंबर बदलते हैं और कोई पंक्ति 1 अपडेट करता है।",
+      "hinglish": "Teacher number badalte hain aur koi row 1 update karta hai."
+     },
+     "focus": "r1",
+     "values": {
+      "r1": "new"
+     }
+    },
+    {
+     "narration": {
+      "en": "Row 2 is missed, so it still shows the old number.",
+      "hi": "पंक्ति 2 छूट जाती है, इसलिए पुराना नंबर ही दिखता है।",
+      "hinglish": "Row 2 chhoot jaati hai, isliye purana number hi dikhta hai."
+     },
+     "focus": "r2",
+     "values": {
+      "r2": "old"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now the copies disagree: an update anomaly. Storing the phone once in a teachers table avoids it.",
+      "hi": "अब प्रतियाँ अलग हैं: अपडेट एनॉमली। फ़ोन एक बार teachers तालिका में रखने से यह नहीं होता।",
+      "hinglish": "Ab copies alag hain: update anomaly. Phone ek baar teachers table mein rakhne se yeh nahi hota."
+     },
+     "focus": "bug"
+    }
+   ]
   },
   {
    "step": 3,
@@ -188,12 +447,188 @@
     "hi": "नियम जोड़ो: score CHECK (score BETWEEN 0 AND 100), marks(student_id) पर इंडेक्स, और फ़ोन नंबर सिर्फ़ ज़रूरतमंद कर्मचारियों को दिखें।",
     "hinglish": "Rules jodo: score CHECK (score BETWEEN 0 AND 100), marks(student_id) par index, aur phone numbers sirf zaroorat wale staff ko dikhein."
    },
-   "visual": "anim:constraint-shield",
+   "visual": "diagram",
    "narration": {
     "en": "Add rules: score CHECK (score BETWEEN 0 AND 100), an index on marks(student_id), and keep phone numbers visible only to staff who need them.",
     "hi": "नियम जोड़ो: score CHECK (score BETWEEN 0 AND 100), marks(student_id) पर इंडेक्स, और फ़ोन नंबर सिर्फ़ ज़रूरतमंद कर्मचारियों को दिखें।",
     "hinglish": "Rules jodo: score CHECK (score BETWEEN 0 AND 100), marks(student_id) par index, aur phone numbers sirf zaroorat wale staff ko dikhein."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "check",
+      "label": {
+       "en": "CHECK constraint",
+       "hi": "CHECK नियम",
+       "hinglish": "CHECK constraint"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "score BETWEEN 0 AND 100",
+       "hi": "score BETWEEN 0 AND 100",
+       "hinglish": "score BETWEEN 0 AND 100"
+      }
+     },
+     {
+      "id": "index",
+      "label": {
+       "en": "Index",
+       "hi": "इंडेक्स",
+       "hinglish": "Index"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "on marks(student_id) for fast lookup",
+       "hi": "तेज़ खोज के लिए marks(student_id) पर",
+       "hinglish": "fast lookup ke liye marks(student_id) par"
+      }
+     },
+     {
+      "id": "priv",
+      "label": {
+       "en": "Access control",
+       "hi": "एक्सेस नियंत्रण",
+       "hinglish": "Access control"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "phones visible only to staff who need them",
+       "hi": "फ़ोन सिर्फ़ ज़रूरी स्टाफ़ को दिखें",
+       "hinglish": "phones sirf zaroori staff ko dikhein"
+      }
+     },
+     {
+      "id": "marks",
+      "label": {
+       "en": "marks table",
+       "hi": "marks तालिका",
+       "hinglish": "marks table"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "the data being protected",
+       "hi": "जिस डेटा की रक्षा हो रही है",
+       "hinglish": "jis data ki raksha ho rahi hai"
+      }
+     },
+     {
+      "id": "db",
+      "label": {
+       "en": "Trustworthy database",
+       "hi": "भरोसेमंद डेटाबेस",
+       "hinglish": "Bharosemand database"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "valid, fast and private",
+       "hi": "सही, तेज़ और निजी",
+       "hinglish": "valid, fast aur private"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "check",
+      "index",
+      "priv"
+     ],
+     [
+      "marks"
+     ],
+     [
+      "db"
+     ]
+    ],
+    "links": [
+     {
+      "from": "check",
+      "to": "marks",
+      "label": {
+       "en": "rejects bad scores",
+       "hi": "गलत अंक रोकता है",
+       "hinglish": "galat scores rokta hai"
+      }
+     },
+     {
+      "from": "index",
+      "to": "marks",
+      "label": {
+       "en": "speeds queries",
+       "hi": "क्वेरी तेज़ करता है",
+       "hinglish": "queries tez karta hai"
+      }
+     },
+     {
+      "from": "priv",
+      "to": "marks",
+      "label": {
+       "en": "limits who sees",
+       "hi": "देखने वाले सीमित",
+       "hinglish": "dekhne wale limit"
+      }
+     },
+     {
+      "from": "marks",
+      "to": "db",
+      "label": {
+       "en": "=",
+       "hi": "=",
+       "hinglish": "="
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The marks table is where the school's exam results live.",
+      "hi": "marks तालिका में स्कूल के परीक्षा परिणाम रहते हैं।",
+      "hinglish": "marks table mein school ke exam results rehte hain."
+     },
+     "focus": "marks"
+    },
+    {
+     "narration": {
+      "en": "A CHECK rule refuses any score outside 0 to 100, such as 150 or −5.",
+      "hi": "CHECK नियम 0 से 100 के बाहर का हर अंक, जैसे 150 या −5, ठुकरा देता है।",
+      "hinglish": "CHECK rule 0 se 100 ke bahar ka har score, jaise 150 ya −5, thukra deta hai."
+     },
+     "focus": "check",
+     "values": {
+      "check": "150 rejected"
+     }
+    },
+    {
+     "narration": {
+      "en": "An index on student_id lets the database find one student's marks without scanning every row.",
+      "hi": "student_id पर इंडेक्स डेटाबेस को हर पंक्ति देखे बिना एक विद्यार्थी के अंक ढूँढने देता है।",
+      "hinglish": "student_id par index database ko har row dekhe bina ek student ke marks dhoondhne deta hai."
+     },
+     "focus": "index",
+     "values": {
+      "index": "fast"
+     }
+    },
+    {
+     "narration": {
+      "en": "Phone numbers are personal data, so only staff who need them can see them.",
+      "hi": "फ़ोन नंबर निजी डेटा हैं, इसलिए सिर्फ़ ज़रूरी स्टाफ़ ही देख सकता है।",
+      "hinglish": "Phone numbers personal data hain, isliye sirf zaroori staff hi dekh sakta hai."
+     },
+     "focus": "priv",
+     "values": {
+      "priv": "staff only"
+     }
+    },
+    {
+     "narration": {
+      "en": "Together: correct, quick and private.",
+      "hi": "मिलकर: सही, तेज़ और निजी।",
+      "hinglish": "Milkar: sahi, tez aur private."
+     },
+     "focus": "db"
+    }
+   ]
   }
  ],
  "play": {

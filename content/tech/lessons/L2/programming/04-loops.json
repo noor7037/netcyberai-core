@@ -168,12 +168,196 @@
     "hi": "हर चक्कर में लूप वेरिएबल अगला मान लेता है। n और total को बदलते देखो।",
     "hinglish": "Har round mein loop variable agla value leta hai. n aur total ko badalte dekho."
    },
-   "visual": "lab:py-tracer#loop",
+   "visual": "diagram",
    "narration": {
     "en": "This running total pattern is used everywhere — bills, scores, step counters.",
     "hi": "यह चालू योग पैटर्न हर जगह उपयोग होता है — बिल, स्कोर, कदम गिनने वाले।",
     "hinglish": "Yeh running total pattern har jagah use hota hai — bills, scores, step counters."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "head",
+      "label": {
+       "en": "for n in range(1, 4)",
+       "hi": "for n in range(1, 4)",
+       "hinglish": "for n in range(1, 4)"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "n takes 1, then 2, then 3",
+       "hi": "n क्रम से 1, 2, 3 लेता है",
+       "hinglish": "n kram se 1, 2, 3 leta hai"
+      }
+     },
+     {
+      "id": "n",
+      "label": {
+       "en": "Loop variable n",
+       "hi": "लूप वेरिएबल n",
+       "hinglish": "Loop variable n"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "the next value each round",
+       "hi": "हर चक्कर में अगला मान",
+       "hinglish": "har round mein next value"
+      }
+     },
+     {
+      "id": "body",
+      "label": {
+       "en": "total = total + n",
+       "hi": "total = total + n",
+       "hinglish": "total = total + n"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "the body repeated each round",
+       "hi": "हर चक्कर में दोहराया जाने वाला हिस्सा",
+       "hinglish": "har round mein repeat hone wala hissa"
+      }
+     },
+     {
+      "id": "total",
+      "label": {
+       "en": "total",
+       "hi": "total",
+       "hinglish": "total"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "starts at 0, grows each round",
+       "hi": "0 से शुरू, हर चक्कर में बढ़ता है",
+       "hinglish": "0 se shuru, har round mein badhta hai"
+      }
+     },
+     {
+      "id": "end",
+      "label": {
+       "en": "Loop ends",
+       "hi": "लूप खत्म",
+       "hinglish": "Loop ends"
+      },
+      "icon": "🏁",
+      "note": {
+       "en": "no values left in range",
+       "hi": "range में मान नहीं बचे",
+       "hinglish": "range mein values nahi bache"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "head",
+      "n",
+      "body"
+     ],
+     [
+      "total",
+      "end"
+     ]
+    ],
+    "links": [
+     {
+      "from": "head",
+      "to": "n",
+      "label": {
+       "en": "next value",
+       "hi": "अगला मान",
+       "hinglish": "next value"
+      }
+     },
+     {
+      "from": "n",
+      "to": "body",
+      "label": {
+       "en": "used in",
+       "hi": "में उपयोग",
+       "hinglish": "use hota hai"
+      }
+     },
+     {
+      "from": "body",
+      "to": "total",
+      "label": {
+       "en": "updates",
+       "hi": "बदलता है",
+       "hinglish": "update karta hai"
+      }
+     },
+     {
+      "from": "total",
+      "to": "end",
+      "label": {
+       "en": "after last round",
+       "hi": "आखिरी चक्कर के बाद",
+       "hinglish": "last round ke baad"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Before the loop: total = 0.",
+      "hi": "लूप से पहले: total = 0।",
+      "hinglish": "Loop se pehle: total = 0."
+     },
+     "focus": "total",
+     "values": {
+      "total": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Round 1: n = 1, so total = 0 + 1 = 1.",
+      "hi": "चक्कर 1: n = 1, तो total = 0 + 1 = 1।",
+      "hinglish": "Round 1: n = 1, to total = 0 + 1 = 1."
+     },
+     "focus": "n",
+     "values": {
+      "n": "1",
+      "total": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Round 2: n = 2, so total = 1 + 2 = 3.",
+      "hi": "चक्कर 2: n = 2, तो total = 1 + 2 = 3।",
+      "hinglish": "Round 2: n = 2, to total = 1 + 2 = 3."
+     },
+     "focus": "n",
+     "values": {
+      "n": "2",
+      "total": "3"
+     }
+    },
+    {
+     "narration": {
+      "en": "Round 3: n = 3, so total = 3 + 3 = 6.",
+      "hi": "चक्कर 3: n = 3, तो total = 3 + 3 = 6।",
+      "hinglish": "Round 3: n = 3, to total = 3 + 3 = 6."
+     },
+     "focus": "n",
+     "values": {
+      "n": "3",
+      "total": "6"
+     }
+    },
+    {
+     "narration": {
+      "en": "No values left in range, so the loop stops with total = 6.",
+      "hi": "range में मान नहीं बचे, तो लूप total = 6 पर रुकता है।",
+      "hinglish": "Range mein values nahi bache, to loop total = 6 par ruk jaata hai."
+     },
+     "focus": "end",
+     "values": {
+      "end": "stop",
+      "total": "6"
+     }
+    }
+   ]
   },
   {
    "step": 3,

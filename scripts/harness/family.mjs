@@ -279,6 +279,8 @@ export const FAMILY_SCREENS = [
   // C559: a real object, its labelled drawing and its real photo with the credit (the harness has no WebGL, so the 3D
   // view falls back to the drawing, as on a phone without it).
   ['full', 'family-tech-object', '/family/tech/lesson/L2.inside-computer.06', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]', steps: [{ scroll: '.tl-object-pic' }] }],
+  // C560: a picture that was a stand-in is now a diagram whose part lights as its beat is read (packets and TCP).
+  ['full', 'family-tech-diagram', '/family/tech/lesson/L2.networking.04', { langs: ['en'], child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-intro]', steps: [{ tap: '[data-block$=".see.1"] [data-beats] li:nth-child(3) button', wait: '.tl-dpart.on' }, { scroll: '[data-block$=".see.1"]' }] }],
   ['full', 'family-tech-parent', '/family/parent/tech/f0000000-0000-4000-8000-0000000fc001', { parent: true, settle: '[data-tech-parent]' }],
   ['full', 'family-settings', '/family/settings', { settle: '[data-setting="readAloud"]' }],
   ['full', 'family-study', '/family/study', {}],

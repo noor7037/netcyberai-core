@@ -144,12 +144,186 @@
     "hi": "कंप्यूटर के लिए तस्वीर संख्याओं की ग्रिड है: 224×224 रंगीन फ़ोटो में 224×224×3 ≈ 1.5 लाख मान।",
     "hinglish": "Computer ke liye image numbers ki grid hai: 224×224 colour photo mein 224×224×3 ≈ 1.5 lakh values."
    },
-   "visual": "anim:pixel-grid-zoom",
+   "visual": "diagram",
    "narration": {
     "en": "To a computer an image is a grid of numbers: a 224×224 colour photo is 224×224×3 ≈ 1.5 lakh values.",
     "hi": "कंप्यूटर के लिए तस्वीर संख्याओं की ग्रिड है: 224×224 रंगीन फ़ोटो में 224×224×3 ≈ 1.5 लाख मान।",
     "hinglish": "Computer ke liye image numbers ki grid hai: 224×224 colour photo mein 224×224×3 ≈ 1.5 lakh values."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "img",
+      "label": {
+       "en": "Photo",
+       "hi": "फ़ोटो",
+       "hinglish": "Photo"
+      },
+      "icon": "📷",
+      "note": {
+       "en": "224 × 224 pixels",
+       "hi": "224 × 224 पिक्सल",
+       "hinglish": "224 × 224 pixels"
+      }
+     },
+     {
+      "id": "grid",
+      "label": {
+       "en": "Pixel grid",
+       "hi": "पिक्सल ग्रिड",
+       "hinglish": "Pixel grid"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "each cell a number 0–255",
+       "hi": "हर खाना 0–255 की संख्या",
+       "hinglish": "har cell 0–255 ka number"
+      }
+     },
+     {
+      "id": "ch",
+      "label": {
+       "en": "3 colour channels",
+       "hi": "3 रंग चैनल",
+       "hinglish": "3 colour channels"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "red, green, blue",
+       "hi": "लाल, हरा, नीला",
+       "hinglish": "red, green, blue"
+      }
+     },
+     {
+      "id": "tot",
+      "label": {
+       "en": "Input size",
+       "hi": "इनपुट आकार",
+       "hinglish": "Input size"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "224 × 224 × 3 ≈ 1.5 lakh",
+       "hi": "224 × 224 × 3 ≈ 1.5 लाख",
+       "hinglish": "224 × 224 × 3 ≈ 1.5 lakh"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "CNN",
+       "hi": "CNN",
+       "hinglish": "CNN"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "works on these numbers",
+       "hi": "इन संख्याओं पर काम करता है",
+       "hinglish": "in numbers par kaam karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "img",
+      "grid",
+      "ch"
+     ],
+     [
+      "tot",
+      "net"
+     ]
+    ],
+    "links": [
+     {
+      "from": "img",
+      "to": "grid",
+      "label": {
+       "en": "zoom in",
+       "hi": "पास जाओ",
+       "hinglish": "zoom in"
+      }
+     },
+     {
+      "from": "grid",
+      "to": "ch",
+      "label": {
+       "en": "one per colour",
+       "hi": "हर रंग का एक",
+       "hinglish": "har colour ka ek"
+      }
+     },
+     {
+      "from": "ch",
+      "to": "tot",
+      "label": {
+       "en": "multiply",
+       "hi": "गुणा",
+       "hinglish": "multiply"
+      }
+     },
+     {
+      "from": "tot",
+      "to": "net",
+      "label": {
+       "en": "fed in",
+       "hi": "इनपुट में",
+       "hinglish": "input mein"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "To us it is a picture; to a computer it is only numbers.",
+      "hi": "हमारे लिए यह तस्वीर है; कंप्यूटर के लिए सिर्फ़ संख्याएँ।",
+      "hinglish": "Hamare liye yeh picture hai; computer ke liye sirf numbers।"
+     },
+     "focus": "img"
+    },
+    {
+     "narration": {
+      "en": "Zoom in and it is a grid of pixels, each a brightness from 0 to 255.",
+      "hi": "पास जाओ तो यह पिक्सल का ग्रिड है, हर एक की चमक 0 से 255।",
+      "hinglish": "Zoom in karo to yeh pixels ka grid hai, har ek ki brightness 0 se 255।"
+     },
+     "focus": "grid",
+     "values": {
+      "grid": "0 – 255"
+     }
+    },
+    {
+     "narration": {
+      "en": "A colour photo has three such grids: red, green and blue.",
+      "hi": "रंगीन फ़ोटो में ऐसे तीन ग्रिड होते हैं: लाल, हरा और नीला।",
+      "hinglish": "Colour photo mein aise teen grids hote hain: red, green aur blue।"
+     },
+     "focus": "ch",
+     "values": {
+      "ch": "R, G, B"
+     }
+    },
+    {
+     "narration": {
+      "en": "224 × 224 × 3 gives 150,528 values, about 1.5 lakh.",
+      "hi": "224 × 224 × 3 से 1,50,528 मान बनते हैं, लगभग 1.5 लाख।",
+      "hinglish": "224 × 224 × 3 se 150,528 values bante hain, lagbhag 1.5 lakh।"
+     },
+     "focus": "tot",
+     "values": {
+      "tot": "150,528"
+     }
+    },
+    {
+     "narration": {
+      "en": "A CNN reads all of these numbers to find what is in the picture.",
+      "hi": "CNN इन सभी संख्याओं से पता लगाता है कि तस्वीर में क्या है।",
+      "hinglish": "CNN in sabhi numbers se pata lagata hai ki picture mein kya hai।"
+     },
+     "focus": "net"
+    }
+   ]
   },
   {
    "step": 2,
@@ -158,12 +332,192 @@
     "hi": "3×3 फ़िल्टर सरकता है, गुणा करके जोड़ता है। किनारा-फ़िल्टर वहाँ चमकता है जहाँ चमक अचानक बदले।",
     "hinglish": "3×3 filter sarakta hai, multiply karke jodta hai. Edge filter wahan chamakta hai jahan brightness achanak badle."
    },
-   "visual": "anim:conv-slide",
+   "visual": "diagram",
    "narration": {
     "en": "A 3×3 filter slides across, multiplying and adding. An edge filter lights up where brightness changes sharply.",
     "hi": "3×3 फ़िल्टर सरकता है, गुणा करके जोड़ता है। किनारा-फ़िल्टर वहाँ चमकता है जहाँ चमक अचानक बदले।",
     "hinglish": "3×3 filter sarakta hai, multiply karke jodta hai. Edge filter wahan chamakta hai jahan brightness achanak badle."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "img",
+      "label": {
+       "en": "Image patch",
+       "hi": "छवि का टुकड़ा",
+       "hinglish": "Image patch"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "3 × 3 pixels",
+       "hi": "3 × 3 पिक्सल",
+       "hinglish": "3 × 3 pixels"
+      }
+     },
+     {
+      "id": "fil",
+      "label": {
+       "en": "3×3 filter",
+       "hi": "3×3 फ़िल्टर",
+       "hinglish": "3×3 filter"
+      },
+      "icon": "🔳",
+      "note": {
+       "en": "edge detector weights",
+       "hi": "एज डिटेक्टर के भार",
+       "hinglish": "edge detector weights"
+      }
+     },
+     {
+      "id": "mul",
+      "label": {
+       "en": "Multiply and add",
+       "hi": "गुणा और जोड़",
+       "hinglish": "Multiply and add"
+      },
+      "icon": "✖️",
+      "note": {
+       "en": "cell by cell, then sum",
+       "hi": "खाना-खाना, फिर जोड़",
+       "hinglish": "cell by cell, phir sum"
+      }
+     },
+     {
+      "id": "map",
+      "label": {
+       "en": "Feature map",
+       "hi": "फ़ीचर मैप",
+       "hinglish": "Feature map"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "one output number per position",
+       "hi": "हर स्थिति पर एक संख्या",
+       "hinglish": "har position par ek number"
+      }
+     },
+     {
+      "id": "edge",
+      "label": {
+       "en": "Edge found",
+       "hi": "किनारा मिला",
+       "hinglish": "Edge found"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "high value where brightness jumps",
+       "hi": "चमक कूदने पर ऊँचा मान",
+       "hinglish": "brightness jump par high value"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "img",
+      "fil",
+      "mul"
+     ],
+     [
+      "map",
+      "edge"
+     ]
+    ],
+    "links": [
+     {
+      "from": "fil",
+      "to": "img",
+      "label": {
+       "en": "slides across",
+       "hi": "पर खिसकता है",
+       "hinglish": "par slide karta hai"
+      }
+     },
+     {
+      "from": "img",
+      "to": "mul",
+      "label": {
+       "en": "pixels",
+       "hi": "पिक्सल",
+       "hinglish": "pixels"
+      }
+     },
+     {
+      "from": "fil",
+      "to": "mul",
+      "label": {
+       "en": "weights",
+       "hi": "भार",
+       "hinglish": "weights"
+      }
+     },
+     {
+      "from": "mul",
+      "to": "map",
+      "label": {
+       "en": "writes one value",
+       "hi": "एक मान लिखता है",
+       "hinglish": "ek value likhta hai"
+      }
+     },
+     {
+      "from": "map",
+      "to": "edge",
+      "label": {
+       "en": "bright = edge",
+       "hi": "चमकीला = किनारा",
+       "hinglish": "bright = edge"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A small 3×3 filter, a grid of weights, sits on one patch of the image.",
+      "hi": "एक छोटा 3×3 फ़िल्टर, भारों का ग्रिड, छवि के एक टुकड़े पर रखा जाता है।",
+      "hinglish": "Ek chhota 3×3 filter, weights ka grid, image ke ek patch par rakha jata hai।"
+     },
+     "focus": "fil"
+    },
+    {
+     "narration": {
+      "en": "It multiplies each pixel by the matching weight and adds the nine products.",
+      "hi": "यह हर पिक्सल को संबंधित भार से गुणा करके नौ गुणनफल जोड़ता है।",
+      "hinglish": "Yeh har pixel ko matching weight se multiply karke nau products add karta hai।"
+     },
+     "focus": "mul",
+     "values": {
+      "mul": "sum = 3"
+     }
+    },
+    {
+     "narration": {
+      "en": "That sum goes into the feature map at this position; then the filter slides one step.",
+      "hi": "वह योग इस स्थिति पर फ़ीचर मैप में जाता है; फिर फ़िल्टर एक कदम खिसकता है।",
+      "hinglish": "Woh sum is position par feature map mein jata hai; phir filter ek step slide karta hai।"
+     },
+     "focus": "map"
+    },
+    {
+     "narration": {
+      "en": "An edge filter gives a high value only where brightness changes sharply, so edges light up.",
+      "hi": "एज फ़िल्टर सिर्फ़ वहीं ऊँचा मान देता है जहाँ चमक तेज़ी से बदलती है, इसलिए किनारे चमकते हैं।",
+      "hinglish": "Edge filter sirf wahin high value deta hai jahan brightness tezi se badalti hai, isliye edges chamakte hain।"
+     },
+     "focus": "edge",
+     "values": {
+      "edge": "high"
+     }
+    },
+    {
+     "narration": {
+      "en": "The same weights are reused everywhere, and training learns the best filters.",
+      "hi": "वही भार हर जगह दोबारा उपयोग होते हैं, और ट्रेनिंग सबसे अच्छे फ़िल्टर सीखती है।",
+      "hinglish": "Wahi weights har jagah reuse hote hain, aur training best filters seekhti hai।"
+     },
+     "focus": "fil"
+    }
+   ]
   },
   {
    "step": 3,

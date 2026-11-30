@@ -147,12 +147,179 @@
     "hi": "रैनसमवेयर आम तौर पर फ़िशिंग, रिमोट पहुँच पर चोरी पासवर्ड, या बिना अपडेट सर्वर से आता है।",
     "hinglish": "Ransomware aam taur par phishing, remote access par chori password, ya unpatched server se aata hai."
    },
-   "visual": "anim:ransom-entry",
+   "visual": "diagram",
    "narration": {
     "en": "Ransomware usually arrives by phishing, a stolen password on remote access, or an unpatched server.",
     "hi": "रैनसमवेयर आम तौर पर फ़िशिंग, रिमोट पहुँच पर चोरी पासवर्ड, या बिना अपडेट सर्वर से आता है।",
     "hinglish": "Ransomware aam taur par phishing, remote access par chori password, ya unpatched server se aata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "phish",
+      "label": {
+       "en": "phishing email",
+       "hi": "phishing ईमेल",
+       "hinglish": "phishing email"
+      },
+      "icon": "🎣",
+      "note": {
+       "en": "a click installs malware",
+       "hi": "क्लिक से malware आता है",
+       "hinglish": "click se malware aata hai"
+      }
+     },
+     {
+      "id": "pwd",
+      "label": {
+       "en": "stolen password",
+       "hi": "चुराया पासवर्ड",
+       "hinglish": "stolen password"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "used on remote access",
+       "hi": "remote access पर प्रयोग",
+       "hinglish": "remote access par use"
+      }
+     },
+     {
+      "id": "unp",
+      "label": {
+       "en": "unpatched server",
+       "hi": "बिना patch का server",
+       "hinglish": "unpatched server"
+      },
+      "icon": "🩹",
+      "note": {
+       "en": "a known flaw left open",
+       "hi": "खुली छोड़ी ज्ञात कमज़ोरी",
+       "hinglish": "khuli chhodi known flaw"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "inside the network",
+       "hi": "नेटवर्क के अंदर",
+       "hinglish": "inside the network"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "attacker has a foothold",
+       "hi": "हमलावर को पैर जमाने की जगह",
+       "hinglish": "attacker ko foothold mila"
+      }
+     },
+     {
+      "id": "enc",
+      "label": {
+       "en": "files encrypted",
+       "hi": "फ़ाइलें एन्क्रिप्ट",
+       "hinglish": "files encrypted"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "a ransom is demanded",
+       "hi": "फिरौती माँगी जाती है",
+       "hinglish": "ransom maangi jaati hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phish",
+      "pwd",
+      "unp"
+     ],
+     [
+      "net"
+     ],
+     [
+      "enc"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phish",
+      "to": "net",
+      "label": {
+       "en": "way in 1",
+       "hi": "रास्ता 1",
+       "hinglish": "way in 1"
+      }
+     },
+     {
+      "from": "pwd",
+      "to": "net",
+      "label": {
+       "en": "way in 2",
+       "hi": "रास्ता 2",
+       "hinglish": "way in 2"
+      }
+     },
+     {
+      "from": "unp",
+      "to": "net",
+      "label": {
+       "en": "way in 3",
+       "hi": "रास्ता 3",
+       "hinglish": "way in 3"
+      }
+     },
+     {
+      "from": "net",
+      "to": "enc",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Way one: a phishing email gets someone to run malware.",
+      "hi": "रास्ता एक: phishing ईमेल से कोई malware चला देता है।",
+      "hinglish": "Way one: phishing email se koi malware chala deta hai."
+     },
+     "focus": "phish"
+    },
+    {
+     "narration": {
+      "en": "Way two: a stolen password works on a remote-access service.",
+      "hi": "रास्ता दो: चुराया पासवर्ड remote access सेवा पर चल जाता है।",
+      "hinglish": "Way two: churaya password remote-access service par chal jaata hai."
+     },
+     "focus": "pwd"
+    },
+    {
+     "narration": {
+      "en": "Way three: an unpatched server has a flaw that is already known.",
+      "hi": "रास्ता तीन: बिना patch के server में पहले से ज्ञात कमज़ोरी है।",
+      "hinglish": "Way three: unpatched server mein pehle se known flaw hai."
+     },
+     "focus": "unp"
+    },
+    {
+     "narration": {
+      "en": "Any one of them gives the attacker a place inside the network.",
+      "hi": "इनमें से कोई भी हमलावर को नेटवर्क के अंदर जगह देता है।",
+      "hinglish": "Inme se koi bhi attacker ko network ke andar jagah deta hai."
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "From inside, the malware encrypts files and demands payment. Closing the three doors is the defence.",
+      "hi": "अंदर से malware फ़ाइलें एन्क्रिप्ट कर भुगतान माँगता है। तीनों दरवाज़े बंद करना बचाव है।",
+      "hinglish": "Andar se malware files encrypt karke payment maangta hai. Teeno doors band karna defence hai."
+     },
+     "focus": "enc"
+    }
+   ]
   },
   {
    "step": 2,
@@ -175,12 +342,148 @@
     "hi": "नवंबर 2022 में रैनसमवेयर हमले ने एम्स दिल्ली के सर्वर लगभग दो हफ़्ते बाधित किए; कर्मचारी काग़ज़ पर लौटे।",
     "hinglish": "November 2022 mein ransomware attack ne AIIMS Delhi ke servers lagbhag do hafte disrupt kiye; staff kaagaz par laute."
    },
-   "visual": "anim:hospital-paper",
+   "visual": "diagram",
    "narration": {
     "en": "In November 2022 a ransomware attack disrupted AIIMS Delhi's servers for about two weeks; staff fell back to paper.",
     "hi": "नवंबर 2022 में रैनसमवेयर हमले ने एम्स दिल्ली के सर्वर लगभग दो हफ़्ते बाधित किए; कर्मचारी काग़ज़ पर लौटे।",
     "hinglish": "November 2022 mein ransomware attack ne AIIMS Delhi ke servers lagbhag do hafte disrupt kiye; staff kaagaz par laute."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "attack",
+      "label": {
+       "en": "ransomware, Nov 2022",
+       "hi": "ransomware, नवंबर 2022",
+       "hinglish": "ransomware, Nov 2022"
+      },
+      "icon": "💥",
+      "note": {
+       "en": "AIIMS Delhi servers disrupted",
+       "hi": "AIIMS दिल्ली के servers बाधित",
+       "hinglish": "AIIMS Delhi ke servers disrupted"
+      }
+     },
+     {
+      "id": "servers",
+      "label": {
+       "en": "hospital servers",
+       "hi": "अस्पताल के servers",
+       "hinglish": "hospital servers"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "records and appointments offline",
+       "hi": "रिकॉर्ड और अपॉइंटमेंट ऑफ़लाइन",
+       "hinglish": "records aur appointments offline"
+      }
+     },
+     {
+      "id": "staff",
+      "label": {
+       "en": "doctors and staff",
+       "hi": "डॉक्टर और कर्मचारी",
+       "hinglish": "doctors aur staff"
+      },
+      "icon": "🧑‍⚕️",
+      "note": {
+       "en": "cannot use the computers",
+       "hi": "कंप्यूटर इस्तेमाल नहीं कर पाते",
+       "hinglish": "computers use nahi kar paate"
+      }
+     },
+     {
+      "id": "paper",
+      "label": {
+       "en": "paper forms",
+       "hi": "काग़ज़ के फ़ॉर्म",
+       "hinglish": "paper forms"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "care continues, slowly",
+       "hi": "इलाज चलता है, धीरे",
+       "hinglish": "care chalti hai, dheere"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "attack",
+      "servers"
+     ],
+     [
+      "staff",
+      "paper"
+     ]
+    ],
+    "links": [
+     {
+      "from": "attack",
+      "to": "servers",
+      "label": {
+       "en": "hits",
+       "hi": "चोट",
+       "hinglish": "hit karta hai"
+      }
+     },
+     {
+      "from": "servers",
+      "to": "staff",
+      "label": {
+       "en": "unavailable",
+       "hi": "उपलब्ध नहीं",
+       "hinglish": "unavailable"
+      }
+     },
+     {
+      "from": "staff",
+      "to": "paper",
+      "label": {
+       "en": "fall back",
+       "hi": "वापस जाते हैं",
+       "hinglish": "wapas jaate hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In November 2022 a ransomware attack hit AIIMS Delhi.",
+      "hi": "नवंबर 2022 में AIIMS दिल्ली पर ransomware हमला हुआ।",
+      "hinglish": "November 2022 mein AIIMS Delhi par ransomware attack hua."
+     },
+     "focus": "attack"
+    },
+    {
+     "narration": {
+      "en": "Its servers were disrupted for about two weeks.",
+      "hi": "इसके servers लगभग दो हफ़्ते बाधित रहे।",
+      "hinglish": "Iske servers lagbhag do hafte disrupted rahe."
+     },
+     "focus": "servers",
+     "values": {
+      "servers": "~2 weeks disrupted"
+     }
+    },
+    {
+     "narration": {
+      "en": "Staff could not use the digital systems they depend on.",
+      "hi": "कर्मचारी जिन डिजिटल सिस्टम पर निर्भर थे, वे उपयोग नहीं कर सके।",
+      "hinglish": "Staff jin digital systems par depend the, woh use nahi kar sake."
+     },
+     "focus": "staff"
+    },
+    {
+     "narration": {
+      "en": "They fell back to paper, which kept care going but slowly. Availability is real life.",
+      "hi": "वे काग़ज़ पर लौटे, इलाज चला पर धीरे। उपलब्धता असली ज़िंदगी है।",
+      "hinglish": "Woh paper par laute, care chali par dheere. Availability real life hai."
+     },
+     "focus": "paper"
+    }
+   ]
   },
   {
    "step": 4,
@@ -189,12 +492,179 @@
     "hi": "बचाव: अपडेट, MFA, न्यूनतम अधिकार — और 3-2-1 बैकअप जिसमें एक कॉपी ऑफ़लाइन, असल में बहाल करके परखी।",
     "hinglish": "Defence: patches, MFA, least privilege — aur 3-2-1 backups jismein ek copy offline, asal mein restore karke tested."
    },
-   "visual": "anim:backup-321",
+   "visual": "diagram",
    "narration": {
     "en": "Defence: patches, MFA, least privilege — and 3-2-1 backups with one copy offline, tested by actually restoring.",
     "hi": "बचाव: अपडेट, MFA, न्यूनतम अधिकार — और 3-2-1 बैकअप जिसमें एक कॉपी ऑफ़लाइन, असल में बहाल करके परखी।",
     "hinglish": "Defence: patches, MFA, least privilege — aur 3-2-1 backups jismein ek copy offline, asal mein restore karke tested."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "prod",
+      "label": {
+       "en": "original data",
+       "hi": "मूल डेटा",
+       "hinglish": "original data"
+      },
+      "icon": "💻",
+      "note": {
+       "en": "1 copy in use",
+       "hi": "1 प्रति उपयोग में",
+       "hinglish": "1 copy use mein"
+      }
+     },
+     {
+      "id": "copy2",
+      "label": {
+       "en": "second copy",
+       "hi": "दूसरी प्रति",
+       "hinglish": "second copy"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "a different type of media",
+       "hi": "अलग प्रकार का media",
+       "hinglish": "alag type ka media"
+      }
+     },
+     {
+      "id": "off",
+      "label": {
+       "en": "offline copy",
+       "hi": "ऑफ़लाइन प्रति",
+       "hinglish": "offline copy"
+      },
+      "icon": "☁️",
+      "note": {
+       "en": "one copy kept offline or offsite",
+       "hi": "एक प्रति ऑफ़लाइन या बाहर",
+       "hinglish": "ek copy offline ya offsite"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "test the restore",
+       "hi": "restore जाँचो",
+       "hinglish": "restore test karo"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "a backup never restored is a guess",
+       "hi": "कभी restore न हुआ backup अंदाज़ा है",
+       "hinglish": "kabhi restore na hua backup andaza hai"
+      }
+     },
+     {
+      "id": "def",
+      "label": {
+       "en": "patches, MFA, least privilege",
+       "hi": "patches, MFA, न्यूनतम अधिकार",
+       "hinglish": "patches, MFA, least privilege"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "keep attackers out first",
+       "hi": "पहले हमलावर को बाहर रखो",
+       "hinglish": "pehle attacker ko bahar rakho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "def"
+     ],
+     [
+      "prod",
+      "copy2",
+      "off"
+     ],
+     [
+      "test"
+     ]
+    ],
+    "links": [
+     {
+      "from": "prod",
+      "to": "copy2",
+      "label": {
+       "en": "copy",
+       "hi": "प्रति",
+       "hinglish": "copy"
+      }
+     },
+     {
+      "from": "prod",
+      "to": "off",
+      "label": {
+       "en": "copy",
+       "hi": "प्रति",
+       "hinglish": "copy"
+      }
+     },
+     {
+      "from": "off",
+      "to": "test",
+      "label": {
+       "en": "prove it works",
+       "hi": "चलता है यह साबित करो",
+       "hinglish": "prove it works"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "First keep attackers out: patch, use MFA, give least privilege.",
+      "hi": "पहले हमलावर को बाहर रखो: patch करो, MFA लगाओ, न्यूनतम अधिकार दो।",
+      "hinglish": "Pehle attacker ko bahar rakho: patch karo, MFA lagao, least privilege do."
+     },
+     "focus": "def"
+    },
+    {
+     "narration": {
+      "en": "3-2-1: three copies of the data in total.",
+      "hi": "3-2-1: डेटा की कुल तीन प्रतियाँ।",
+      "hinglish": "3-2-1: data ki kul teen copies."
+     },
+     "focus": "prod",
+     "values": {
+      "prod": "3 copies"
+     }
+    },
+    {
+     "narration": {
+      "en": "On two different kinds of media.",
+      "hi": "दो अलग प्रकार के media पर।",
+      "hinglish": "Do alag kism ke media par."
+     },
+     "focus": "copy2",
+     "values": {
+      "copy2": "2 media"
+     }
+    },
+    {
+     "narration": {
+      "en": "With one copy offline or offsite, so ransomware cannot reach it.",
+      "hi": "एक प्रति ऑफ़लाइन या बाहर, ताकि ransomware वहाँ न पहुँचे।",
+      "hinglish": "Ek copy offline ya offsite, taaki ransomware wahan na pahunche."
+     },
+     "focus": "off",
+     "values": {
+      "off": "1 offline"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then actually restore from it to check that it works.",
+      "hi": "फिर उससे सच में restore करके जाँचो कि वह चलता है।",
+      "hinglish": "Phir usse sach mein restore karke check karo ki woh chalta hai."
+     },
+     "focus": "test"
+    }
+   ]
   }
  ],
  "play": {

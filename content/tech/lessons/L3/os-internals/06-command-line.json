@@ -145,12 +145,189 @@
     "hi": "pwd बताता है आप कहाँ हो; ls फ़ाइलें दिखाता है; cd आगे ले जाता है; mkdir फ़ोल्डर बनाता है। प्रॉम्प्ट अगले कमांड का इंतज़ार करता है।",
     "hinglish": "pwd batata hai tum kahan ho; ls files dikhata hai; cd aage le jaata hai; mkdir folder banata hai. Prompt agle command ka intezaar karta hai."
    },
-   "visual": "anim:prompt",
+   "visual": "diagram",
    "narration": {
     "en": "pwd tells you where you are; ls lists files; cd moves you; mkdir makes a folder. The prompt waits for your next command.",
     "hi": "pwd बताता है आप कहाँ हो; ls फ़ाइलें दिखाता है; cd आगे ले जाता है; mkdir फ़ोल्डर बनाता है। प्रॉम्प्ट अगले कमांड का इंतज़ार करता है।",
     "hinglish": "pwd batata hai tum kahan ho; ls files dikhata hai; cd aage le jaata hai; mkdir folder banata hai. Prompt agle command ka intezaar karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pr",
+      "label": {
+       "en": "Prompt",
+       "hi": "प्रॉम्प्ट",
+       "hinglish": "Prompt"
+      },
+      "icon": "💲",
+      "note": {
+       "en": "waits for you",
+       "hi": "आपका इंतज़ार",
+       "hinglish": "aapka wait"
+      }
+     },
+     {
+      "id": "pwd",
+      "label": {
+       "en": "pwd",
+       "hi": "pwd",
+       "hinglish": "pwd"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "where am I",
+       "hi": "मैं कहाँ हूँ",
+       "hinglish": "main kahan hoon"
+      }
+     },
+     {
+      "id": "ls",
+      "label": {
+       "en": "ls",
+       "hi": "ls",
+       "hinglish": "ls"
+      },
+      "icon": "📃",
+      "note": {
+       "en": "list files",
+       "hi": "फ़ाइलें दिखाओ",
+       "hinglish": "files dikhao"
+      }
+     },
+     {
+      "id": "cd",
+      "label": {
+       "en": "cd",
+       "hi": "cd",
+       "hinglish": "cd"
+      },
+      "icon": "🚶",
+      "note": {
+       "en": "move to a folder",
+       "hi": "फ़ोल्डर में जाओ",
+       "hinglish": "folder mein jao"
+      }
+     },
+     {
+      "id": "mk",
+      "label": {
+       "en": "mkdir",
+       "hi": "mkdir",
+       "hinglish": "mkdir"
+      },
+      "icon": "📁",
+      "note": {
+       "en": "make a folder",
+       "hi": "फ़ोल्डर बनाओ",
+       "hinglish": "folder banao"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pr"
+     ],
+     [
+      "pwd",
+      "ls",
+      "cd",
+      "mk"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pr",
+      "to": "pwd",
+      "label": {
+       "en": "type",
+       "hi": "लिखो",
+       "hinglish": "type karo"
+      }
+     },
+     {
+      "from": "pr",
+      "to": "ls",
+      "label": {
+       "en": "type",
+       "hi": "लिखो",
+       "hinglish": "type karo"
+      }
+     },
+     {
+      "from": "pr",
+      "to": "cd",
+      "label": {
+       "en": "type",
+       "hi": "लिखो",
+       "hinglish": "type karo"
+      }
+     },
+     {
+      "from": "pr",
+      "to": "mk",
+      "label": {
+       "en": "type",
+       "hi": "लिखो",
+       "hinglish": "type karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The prompt shows the shell is ready and waiting for a command.",
+      "hi": "प्रॉम्प्ट दिखाता है कि शेल तैयार है और कमांड का इंतज़ार कर रहा है।",
+      "hinglish": "Prompt dikhata hai ki shell ready hai aur command ka wait kar raha hai।"
+     },
+     "focus": "pr"
+    },
+    {
+     "narration": {
+      "en": "pwd prints where you are.",
+      "hi": "pwd बताता है कि आप कहाँ हैं।",
+      "hinglish": "pwd batata hai aap kahan hain।"
+     },
+     "focus": "pwd",
+     "values": {
+      "pwd": "/home/riya"
+     }
+    },
+    {
+     "narration": {
+      "en": "ls lists what is in this folder.",
+      "hi": "ls इस फ़ोल्डर की चीज़ें दिखाता है।",
+      "hinglish": "ls is folder ki cheezein dikhata hai।"
+     },
+     "focus": "ls",
+     "values": {
+      "ls": "marks.csv notes/"
+     }
+    },
+    {
+     "narration": {
+      "en": "cd notes moves you into the notes folder.",
+      "hi": "cd notes आपको notes फ़ोल्डर में ले जाता है।",
+      "hinglish": "cd notes aapko notes folder mein le jata hai।"
+     },
+     "focus": "cd",
+     "values": {
+      "cd": "/home/riya/notes"
+     }
+    },
+    {
+     "narration": {
+      "en": "mkdir ideas makes a new folder, and the prompt waits again.",
+      "hi": "mkdir ideas नया फ़ोल्डर बनाता है, और प्रॉम्प्ट फिर इंतज़ार करता है।",
+      "hinglish": "mkdir ideas naya folder banata hai, aur prompt phir wait karta hai।"
+     },
+     "focus": "mk",
+     "values": {
+      "mk": "ideas/ created"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +364,177 @@
     "hi": "sudo apt update && sudo apt upgrade Debian/Ubuntu प्रणाली को अपडेट रखता है। चलाने से पहले पढ़ो — rm में रीसायकल बिन नहीं।",
     "hinglish": "sudo apt update && sudo apt upgrade Debian/Ubuntu system ko patched rakhta hai. Chalane se pehle padho — rm mein recycle bin nahi."
    },
-   "visual": "anim:apt-update",
+   "visual": "diagram",
    "narration": {
     "en": "sudo apt update && sudo apt upgrade keeps a Debian/Ubuntu system patched. Read before you run — rm has no recycle bin.",
     "hi": "sudo apt update && sudo apt upgrade Debian/Ubuntu प्रणाली को अपडेट रखता है। चलाने से पहले पढ़ो — rm में रीसायकल बिन नहीं।",
     "hinglish": "sudo apt update && sudo apt upgrade Debian/Ubuntu system ko patched rakhta hai. Chalane se pehle padho — rm mein recycle bin nahi."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "up",
+      "label": {
+       "en": "sudo apt update",
+       "hi": "sudo apt update",
+       "hinglish": "sudo apt update"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "refresh the package list",
+       "hi": "पैकेज सूची ताज़ा करो",
+       "hinglish": "package list refresh karo"
+      }
+     },
+     {
+      "id": "and",
+      "label": {
+       "en": "&&",
+       "hi": "&&",
+       "hinglish": "&&"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "run next only if this worked",
+       "hi": "अगला तभी चले जब यह सफल हो",
+       "hinglish": "next tabhi chale jab yeh successful ho"
+      }
+     },
+     {
+      "id": "upg",
+      "label": {
+       "en": "sudo apt upgrade",
+       "hi": "sudo apt upgrade",
+       "hinglish": "sudo apt upgrade"
+      },
+      "icon": "⬆️",
+      "note": {
+       "en": "install newer versions",
+       "hi": "नए संस्करण लगाओ",
+       "hinglish": "newer versions install karo"
+      }
+     },
+     {
+      "id": "sec",
+      "label": {
+       "en": "Patched system",
+       "hi": "पैच किया सिस्टम",
+       "hinglish": "Patched system"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "known holes closed",
+       "hi": "ज्ञात छेद बंद",
+       "hinglish": "known holes closed"
+      }
+     },
+     {
+      "id": "rm",
+      "label": {
+       "en": "Careful: rm",
+       "hi": "सावधान: rm",
+       "hinglish": "Careful: rm"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "no recycle bin",
+       "hi": "कोई रीसायकल बिन नहीं",
+       "hinglish": "no recycle bin"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "up",
+      "and",
+      "upg"
+     ],
+     [
+      "sec",
+      "rm"
+     ]
+    ],
+    "links": [
+     {
+      "from": "up",
+      "to": "and",
+      "label": {
+       "en": "if OK",
+       "hi": "ठीक हो तो",
+       "hinglish": "if OK"
+      }
+     },
+     {
+      "from": "and",
+      "to": "upg",
+      "label": {
+       "en": "then",
+       "hi": "तब",
+       "hinglish": "then"
+      }
+     },
+     {
+      "from": "upg",
+      "to": "sec",
+      "label": {
+       "en": "results in",
+       "hi": "का नतीजा",
+       "hinglish": "ka result"
+      }
+     },
+     {
+      "from": "sec",
+      "to": "rm",
+      "label": {
+       "en": "but read first",
+       "hi": "पर पहले पढ़ो",
+       "hinglish": "par pehle padho"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "apt update downloads the latest list of available packages.",
+      "hi": "apt update उपलब्ध पैकेजों की नई सूची डाउनलोड करता है।",
+      "hinglish": "apt update available packages ki latest list download karta hai।"
+     },
+     "focus": "up"
+    },
+    {
+     "narration": {
+      "en": "&& means: run the next command only if this one succeeded.",
+      "hi": "&& का मतलब: अगली कमांड तभी चले जब यह सफल हो।",
+      "hinglish": "&& ka matlab: agli command tabhi chale jab yeh successful ho।"
+     },
+     "focus": "and"
+    },
+    {
+     "narration": {
+      "en": "apt upgrade then installs the newer versions it found.",
+      "hi": "apt upgrade फिर मिले हुए नए संस्करण लगाता है।",
+      "hinglish": "apt upgrade phir mile hue newer versions install karta hai।"
+     },
+     "focus": "upg"
+    },
+    {
+     "narration": {
+      "en": "Regular updates close known security holes.",
+      "hi": "नियमित अपडेट ज्ञात सुरक्षा छेद बंद करते हैं।",
+      "hinglish": "Regular updates known security holes close karte hain।"
+     },
+     "focus": "sec"
+    },
+    {
+     "narration": {
+      "en": "Read every command before running it: rm deletes for good, with no recycle bin.",
+      "hi": "चलाने से पहले हर कमांड पढ़ो: rm हमेशा के लिए मिटा देता है, रीसायकल बिन नहीं।",
+      "hinglish": "Chalane se pehle har command padho: rm hamesha ke liye delete karta hai, recycle bin nahi।"
+     },
+     "focus": "rm"
+    }
+   ]
   }
  ],
  "play": {

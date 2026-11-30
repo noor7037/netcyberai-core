@@ -224,12 +224,189 @@
     "hi": "परिपथ न चले तो क्रम से जाँचो: बिजली, ध्रुवता, जोड़, भाग।",
     "hinglish": "Circuit na chale to order mein check karo: power, polarity, connections, parts."
    },
-   "visual": "lab:circuit-lab#fix",
+   "visual": "diagram",
    "narration": {
     "en": "The lab has three broken circuits. Find each fault.",
     "hi": "लैब में तीन टूटे परिपथ हैं। हर ख़राबी ढूँढो।",
     "hinglish": "Lab mein teen toote circuits hain. Har fault dhoondo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pw",
+      "label": {
+       "en": "1. Power",
+       "hi": "1. बिजली",
+       "hinglish": "1. Power"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "is the battery connected and fresh?",
+       "hi": "क्या बैटरी जुड़ी और ठीक है?",
+       "hinglish": "kya battery connected aur theek hai?"
+      }
+     },
+     {
+      "id": "pol",
+      "label": {
+       "en": "2. Polarity",
+       "hi": "2. ध्रुवता",
+       "hinglish": "2. Polarity"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "LED and battery the right way round?",
+       "hi": "LED और बैटरी सही दिशा में?",
+       "hinglish": "LED aur battery sahi direction mein?"
+      }
+     },
+     {
+      "id": "con",
+      "label": {
+       "en": "3. Connections",
+       "hi": "3. जुड़ाव",
+       "hinglish": "3. Connections"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "wires in the right holes, no loose ends",
+       "hi": "तार सही छेदों में, कोई ढीला सिरा नहीं",
+       "hinglish": "wires sahi holes mein, koi loose end nahi"
+      }
+     },
+     {
+      "id": "part",
+      "label": {
+       "en": "4. Parts",
+       "hi": "4. पुर्ज़े",
+       "hinglish": "4. Parts"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "a burnt LED or wrong resistor",
+       "hi": "जला LED या गलत प्रतिरोधक",
+       "hinglish": "burnt LED ya wrong resistor"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "Fault found and fixed",
+       "hi": "दोष मिला और ठीक किया",
+       "hinglish": "Fault mila aur fix kiya"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "test the circuit again",
+       "hi": "परिपथ फिर जाँचो",
+       "hinglish": "circuit phir test karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pw",
+      "pol",
+      "con"
+     ],
+     [
+      "part",
+      "fix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pw",
+      "to": "pol",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "pol",
+      "to": "con",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "con",
+      "to": "part",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "part",
+      "to": "fix",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with power: a dead or disconnected battery explains many failures.",
+      "hi": "बिजली से शुरू करो: मरी या अलग हुई बैटरी कई खराबियों की वजह है।",
+      "hinglish": "Power se shuru karo: dead ya disconnected battery kai failures ki wajah hai."
+     },
+     "focus": "pw",
+     "values": {
+      "pw": "check"
+     }
+    },
+    {
+     "narration": {
+      "en": "Next polarity: an LED only lights one way round.",
+      "hi": "फिर ध्रुवता: LED सिर्फ़ एक दिशा में जलती है।",
+      "hinglish": "Phir polarity: LED sirf ek direction mein jalti hai."
+     },
+     "focus": "pol",
+     "values": {
+      "pol": "check"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then connections: a wire in the wrong row or a loose end breaks the path.",
+      "hi": "फिर जुड़ाव: गलत पंक्ति का तार या ढीला सिरा रास्ता तोड़ देता है।",
+      "hinglish": "Phir connections: galat row ka wire ya loose end raasta tod deta hai."
+     },
+     "focus": "con",
+     "values": {
+      "con": "check"
+     }
+    },
+    {
+     "narration": {
+      "en": "Last the parts: replace a burnt LED or a wrong resistor.",
+      "hi": "आख़िर में पुर्ज़े: जला LED या गलत प्रतिरोधक बदलो।",
+      "hinglish": "Aakhir mein parts: burnt LED ya wrong resistor badlo."
+     },
+     "focus": "part",
+     "values": {
+      "part": "check"
+     }
+    },
+    {
+     "narration": {
+      "en": "Always go in this order and change one thing at a time, then test.",
+      "hi": "हमेशा इसी क्रम में जाओ और एक बार में एक चीज़ बदलो, फिर जाँचो।",
+      "hinglish": "Hamesha isi order mein jao aur ek baar mein ek cheez badlo, phir test karo."
+     },
+     "focus": "fix"
+    }
+   ]
   },
   {
    "step": 4,

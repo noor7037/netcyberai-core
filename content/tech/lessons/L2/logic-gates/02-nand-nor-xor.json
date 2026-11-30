@@ -137,12 +137,196 @@
     "hi": "NAND = AND के बाद NOT। आउटपुट केवल तब 0 जब दोनों इनपुट 1 हों।",
     "hinglish": "NAND = AND ke baad NOT. Output sirf tab 0 jab dono inputs 1 hon."
    },
-   "visual": "lab:bit-lab#gates-NAND",
+   "visual": "diagram",
    "narration": {
     "en": "The little circle on the gate symbol means NOT.",
     "hi": "गेट चिह्न पर छोटा गोला NOT का अर्थ है।",
     "hinglish": "Gate symbol pe chhota circle matlab NOT."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Input A",
+       "hi": "इनपुट A",
+       "hinglish": "Input A"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "0 or 1",
+       "hi": "0 या 1",
+       "hinglish": "0 ya 1"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Input B",
+       "hi": "इनपुट B",
+       "hinglish": "Input B"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "0 or 1",
+       "hi": "0 या 1",
+       "hinglish": "0 ya 1"
+      }
+     },
+     {
+      "id": "and",
+      "label": {
+       "en": "AND gate",
+       "hi": "AND गेट",
+       "hinglish": "AND gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "1 only if both are 1",
+       "hi": "1 तभी जब दोनों 1 हों",
+       "hinglish": "1 tabhi jab dono 1 hon"
+      }
+     },
+     {
+      "id": "not",
+      "label": {
+       "en": "NOT (the little circle)",
+       "hi": "NOT (छोटा गोला)",
+       "hinglish": "NOT (chhota circle)"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "flips the AND result",
+       "hi": "AND का नतीजा पलटता है",
+       "hinglish": "AND ka result flip karta hai"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "NAND output",
+       "hi": "NAND आउटपुट",
+       "hinglish": "NAND output"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "opposite of AND",
+       "hi": "AND का उल्टा",
+       "hinglish": "AND ka ulta"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "and",
+      "not",
+      "out"
+     ],
+     [
+      "b"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "and",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "b",
+      "to": "and",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "and",
+      "to": "not",
+      "label": {
+       "en": "AND result",
+       "hi": "AND का नतीजा",
+       "hinglish": "AND ka result"
+      }
+     },
+     {
+      "from": "not",
+      "to": "out",
+      "label": {
+       "en": "flipped",
+       "hi": "पलटा हुआ",
+       "hinglish": "flipped"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Take A = 0 and B = 1.",
+      "hi": "A = 0 और B = 1 लो।",
+      "hinglish": "A = 0 aur B = 1 lo."
+     },
+     "focus": "a",
+     "values": {
+      "a": "0",
+      "b": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "The AND part gives 0, because the inputs are not both 1.",
+      "hi": "AND वाला हिस्सा 0 देता है, क्योंकि दोनों इनपुट 1 नहीं हैं।",
+      "hinglish": "AND wala hissa 0 deta hai, kyunki dono inputs 1 nahi hain."
+     },
+     "focus": "and",
+     "values": {
+      "and": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "The circle (NOT) flips 0 to 1.",
+      "hi": "गोला (NOT) 0 को 1 कर देता है।",
+      "hinglish": "Circle (NOT) 0 ko 1 kar deta hai."
+     },
+     "focus": "not",
+     "values": {
+      "not": "0 → 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "So NAND = 1 here.",
+      "hi": "इसलिए यहाँ NAND = 1।",
+      "hinglish": "Isliye yahan NAND = 1."
+     },
+     "focus": "out",
+     "values": {
+      "out": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only with A = 1 and B = 1 does AND give 1, so NAND gives 0.",
+      "hi": "सिर्फ़ A = 1 और B = 1 पर AND 1 देता है, तब NAND 0 देता है।",
+      "hinglish": "Sirf A = 1 aur B = 1 par AND 1 deta hai, tab NAND 0 deta hai."
+     },
+     "focus": "and",
+     "values": {
+      "a": "1",
+      "b": "1",
+      "and": "1",
+      "out": "0"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -151,12 +335,166 @@
     "hi": "XOR तब 1 जब इनपुट अलग हों — सीढ़ी की बत्ती के लिए एकदम सही।",
     "hinglish": "XOR tab 1 jab inputs alag hon — seedhi ki light ke liye perfect."
    },
-   "visual": "lab:bit-lab#gates-XOR",
+   "visual": "diagram",
    "narration": {
     "en": "Flip either switch and the light changes.",
     "hi": "कोई भी स्विच पलटो और बत्ती बदल जाती है।",
     "hinglish": "Koi bhi switch palto, light badal jaati hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Switch A (bottom of stairs)",
+       "hi": "स्विच A (सीढ़ी के नीचे)",
+       "hinglish": "Switch A (stairs ke neeche)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "0 or 1",
+       "hi": "0 या 1",
+       "hinglish": "0 ya 1"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Switch B (top of stairs)",
+       "hi": "स्विच B (सीढ़ी के ऊपर)",
+       "hinglish": "Switch B (stairs ke upar)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "0 or 1",
+       "hi": "0 या 1",
+       "hinglish": "0 ya 1"
+      }
+     },
+     {
+      "id": "gate",
+      "label": {
+       "en": "XOR gate",
+       "hi": "XOR गेट",
+       "hinglish": "XOR gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "1 when the inputs are different",
+       "hi": "इनपुट अलग हों तो 1",
+       "hinglish": "inputs alag hon to 1"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Staircase light",
+       "hi": "सीढ़ी की लाइट",
+       "hinglish": "Staircase light"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "1 = on",
+       "hi": "1 = जलती है",
+       "hinglish": "1 = on"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "gate",
+      "out"
+     ],
+     [
+      "b"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "b",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "gate",
+      "to": "out",
+      "label": {
+       "en": "result",
+       "hi": "नतीजा",
+       "hinglish": "result"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Both switches at 0: same, so light is off.",
+      "hi": "दोनों स्विच 0 पर: समान, इसलिए लाइट बंद।",
+      "hinglish": "Dono switches 0 par: same, isliye light off."
+     },
+     "focus": "a",
+     "values": {
+      "a": "0",
+      "b": "0",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flip A to 1: the inputs now differ, light on.",
+      "hi": "A को 1 करो: इनपुट अलग हैं, लाइट जलती है।",
+      "hinglish": "A ko 1 karo: inputs alag hain, light on."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "0",
+      "out": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flip B to 1 as well: both 1, same again, light off.",
+      "hi": "B भी 1 करो: दोनों 1, फिर समान, लाइट बंद।",
+      "hinglish": "B bhi 1 karo: dono 1, phir same, light off."
+     },
+     "focus": "b",
+     "values": {
+      "a": "1",
+      "b": "1",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flip A back to 0: different again, light on. XOR is 1 only when the inputs differ.",
+      "hi": "A को वापस 0 करो: फिर अलग, लाइट जलती है। XOR तभी 1 है जब इनपुट अलग हों।",
+      "hinglish": "A ko wapas 0 karo: phir alag, light on. XOR tabhi 1 hai jab inputs alag hon."
+     },
+     "focus": "gate",
+     "values": {
+      "a": "0",
+      "b": "1",
+      "gate": "XOR",
+      "out": "1"
+     }
+    }
+   ]
   },
   {
    "step": 3,

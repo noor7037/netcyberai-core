@@ -186,12 +186,181 @@
     "hi": "शक्ति P = V × I। 5 V, 2 A फ़ोन चार्जर 10 W तक देता है।",
     "hinglish": "Power P = V × I. 5 V, 2 A phone charger 10 W tak deta hai."
    },
-   "visual": "anim:power",
+   "visual": "diagram",
    "narration": {
     "en": "Power P = V × I. A 5 V, 2 A phone charger delivers up to 10 W.",
     "hi": "शक्ति P = V × I। 5 V, 2 A फ़ोन चार्जर 10 W तक देता है।",
     "hinglish": "Power P = V × I. 5 V, 2 A phone charger 10 W tak deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "src",
+      "label": {
+       "en": "Charger",
+       "hi": "चार्जर",
+       "hinglish": "Charger"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "5 V supply",
+       "hi": "5 V स्रोत",
+       "hinglish": "5 V supply"
+      }
+     },
+     {
+      "id": "v",
+      "label": {
+       "en": "Voltage V",
+       "hi": "वोल्टेज V",
+       "hinglish": "Voltage V"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "the push on charge",
+       "hi": "आवेश पर धक्का",
+       "hinglish": "charge par push"
+      }
+     },
+     {
+      "id": "i",
+      "label": {
+       "en": "Current I",
+       "hi": "धारा I",
+       "hinglish": "Current I"
+      },
+      "icon": "🌊",
+      "note": {
+       "en": "charge flowing per second",
+       "hi": "प्रति सेकंड बहता आवेश",
+       "hinglish": "har second behta charge"
+      }
+     },
+     {
+      "id": "p",
+      "label": {
+       "en": "Power P",
+       "hi": "शक्ति P",
+       "hinglish": "Power P"
+      },
+      "icon": "🔥",
+      "note": {
+       "en": "P = V × I, in watts",
+       "hi": "P = V × I, वाट में",
+       "hinglish": "P = V × I, watt mein"
+      }
+     },
+     {
+      "id": "ph",
+      "label": {
+       "en": "Phone",
+       "hi": "फ़ोन",
+       "hinglish": "Phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "the load that uses the power",
+       "hi": "शक्ति लेने वाला लोड",
+       "hinglish": "power lene wala load"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "src",
+      "v",
+      "i"
+     ],
+     [
+      "p",
+      "ph"
+     ]
+    ],
+    "links": [
+     {
+      "from": "src",
+      "to": "v",
+      "label": {
+       "en": "sets the push",
+       "hi": "धक्का तय करता है",
+       "hinglish": "push tay karta hai"
+      }
+     },
+     {
+      "from": "v",
+      "to": "p",
+      "label": {
+       "en": "multiplies with",
+       "hi": "से गुणा",
+       "hinglish": "se multiply"
+      }
+     },
+     {
+      "from": "i",
+      "to": "p",
+      "label": {
+       "en": "multiplies with",
+       "hi": "से गुणा",
+       "hinglish": "se multiply"
+      }
+     },
+     {
+      "from": "p",
+      "to": "ph",
+      "label": {
+       "en": "delivered to",
+       "hi": "को मिलती है",
+       "hinglish": "ko milti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The charger supplies a fixed 5 V push.",
+      "hi": "चार्जर 5 V का तय धक्का देता है।",
+      "hinglish": "Charger 5 V ka fixed push deta hai।"
+     },
+     "focus": "src",
+     "values": {
+      "v": "5 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "The phone draws 2 A of current through the cable.",
+      "hi": "फ़ोन तार से 2 A धारा खींचता है।",
+      "hinglish": "Phone cable se 2 A current kheenchta hai।"
+     },
+     "focus": "i",
+     "values": {
+      "i": "2 A"
+     }
+    },
+    {
+     "narration": {
+      "en": "Power is voltage times current: 5 V × 2 A.",
+      "hi": "शक्ति वोल्टेज गुणा धारा है: 5 V × 2 A।",
+      "hinglish": "Power voltage guna current hai: 5 V × 2 A।"
+     },
+     "focus": "p",
+     "values": {
+      "p": "10 W"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the phone can receive up to 10 W; more current would mean more watts.",
+      "hi": "इसलिए फ़ोन को अधिकतम 10 W मिल सकता है; ज़्यादा धारा यानी ज़्यादा वाट।",
+      "hinglish": "Isliye phone ko maximum 10 W mil sakta hai; zyada current matlab zyada watt।"
+     },
+     "focus": "ph",
+     "values": {
+      "ph": "≤ 10 W"
+     }
+    }
+   ]
   }
  ],
  "play": {

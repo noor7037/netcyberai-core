@@ -149,12 +149,155 @@
     "hi": "स्कैन, राशि, PIN। आपका ऐप अपने बैंक (PSP) को एन्क्रिप्टेड अनुरोध भेजता है।",
     "hinglish": "Scan, amount, PIN. Aapka app apne bank (PSP) ko encrypted request bhejta hai."
    },
-   "visual": "lab:packet-tracer#upi",
+   "visual": "diagram",
    "narration": {
     "en": "Your PIN is encrypted on your phone; no one on the way can read it.",
     "hi": "आपका PIN आपके फ़ोन पर ही एन्क्रिप्ट होता है; रास्ते में कोई उसे पढ़ नहीं सकता।",
     "hinglish": "Aapka PIN phone pe hi encrypt hota hai; raaste mein koi nahi padh sakta."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "phone",
+      "label": {
+       "en": "Your UPI app",
+       "hi": "आपका UPI ऐप",
+       "hinglish": "Your UPI app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "scan, amount, PIN",
+       "hi": "स्कैन, राशि, PIN",
+       "hinglish": "scan, amount, PIN"
+      }
+     },
+     {
+      "id": "psp",
+      "label": {
+       "en": "Your bank (PSP)",
+       "hi": "आपका बैंक (PSP)",
+       "hinglish": "Your bank (PSP)"
+      },
+      "icon": "🏦",
+      "note": {
+       "en": "receives the encrypted request",
+       "hi": "एन्क्रिप्टेड अनुरोध पाता है",
+       "hinglish": "encrypted request receive karta hai"
+      }
+     },
+     {
+      "id": "npci",
+      "label": {
+       "en": "NPCI UPI switch",
+       "hi": "NPCI UPI स्विच",
+       "hinglish": "NPCI UPI switch"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "routes the payment",
+       "hi": "भुगतान को आगे भेजता है",
+       "hinglish": "payment ko route karta hai"
+      }
+     },
+     {
+      "id": "shop",
+      "label": {
+       "en": "Shop's bank",
+       "hi": "दुकान का बैंक",
+       "hinglish": "Shop's bank"
+      },
+      "icon": "🏪",
+      "note": {
+       "en": "credits the shopkeeper",
+       "hi": "दुकानदार के खाते में जमा करता है",
+       "hinglish": "shopkeeper ke account mein credit karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phone",
+      "psp",
+      "npci",
+      "shop"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phone",
+      "to": "psp",
+      "label": {
+       "en": "encrypted request",
+       "hi": "एन्क्रिप्टेड अनुरोध",
+       "hinglish": "encrypted request"
+      }
+     },
+     {
+      "from": "psp",
+      "to": "npci",
+      "label": {
+       "en": "payment request",
+       "hi": "भुगतान अनुरोध",
+       "hinglish": "payment request"
+      }
+     },
+     {
+      "from": "npci",
+      "to": "shop",
+      "label": {
+       "en": "credit request",
+       "hi": "जमा अनुरोध",
+       "hinglish": "credit request"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You scan the QR, enter the amount and then your PIN.",
+      "hi": "आप QR स्कैन करते हैं, राशि और फिर PIN डालते हैं।",
+      "hinglish": "Aap QR scan karte hain, amount aur phir PIN daalte hain."
+     },
+     "focus": "phone",
+     "values": {
+      "phone": "PIN → encrypted"
+     }
+    },
+    {
+     "narration": {
+      "en": "The app sends an encrypted request to your bank. No one on the way can read the PIN.",
+      "hi": "ऐप आपके बैंक को एन्क्रिप्टेड अनुरोध भेजता है। रास्ते में कोई PIN नहीं पढ़ सकता।",
+      "hinglish": "App aapke bank ko encrypted request bhejta hai. Raaste mein koi PIN nahi padh sakta."
+     },
+     "focus": "psp",
+     "values": {
+      "psp": "checks PIN"
+     }
+    },
+    {
+     "narration": {
+      "en": "Your bank passes the payment to NPCI, which finds the shop's bank.",
+      "hi": "आपका बैंक भुगतान NPCI को देता है, जो दुकान का बैंक ढूँढता है।",
+      "hinglish": "Aapka bank payment NPCI ko deta hai, jo shop ka bank dhundta hai."
+     },
+     "focus": "npci",
+     "values": {
+      "npci": "routing"
+     }
+    },
+    {
+     "narration": {
+      "en": "The shop's bank credits the shopkeeper and the confirmation travels back the same way.",
+      "hi": "दुकान का बैंक दुकानदार के खाते में जमा करता है और पुष्टि उसी रास्ते लौटती है।",
+      "hinglish": "Shop ka bank shopkeeper ko credit karta hai aur confirmation usi raaste wapas aati hai."
+     },
+     "focus": "shop",
+     "values": {
+      "shop": "credited"
+     }
+    }
+   ]
   },
   {
    "step": 2,

@@ -152,12 +152,186 @@
     "hi": "असली दुनिया एनालॉग है: तापमान, प्रकाश और ध्वनि सहज रूप से बदलते हैं।",
     "hinglish": "Asli duniya analog hai: temperature, light aur sound smoothly badalte hain."
    },
-   "visual": "anim:wave",
+   "visual": "diagram",
    "narration": {
     "en": "The real world is analog: temperature, light and sound change smoothly.",
     "hi": "असली दुनिया एनालॉग है: तापमान, प्रकाश और ध्वनि सहज रूप से बदलते हैं।",
     "hinglish": "Asli duniya analog hai: temperature, light aur sound smoothly badalte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "w",
+      "label": {
+       "en": "Real world",
+       "hi": "असली दुनिया",
+       "hinglish": "Real world"
+      },
+      "icon": "🌡️",
+      "note": {
+       "en": "temperature, light, sound",
+       "hi": "तापमान, रोशनी, ध्वनि",
+       "hinglish": "temperature, light, sound"
+      }
+     },
+     {
+      "id": "a",
+      "label": {
+       "en": "Analog signal",
+       "hi": "एनालॉग सिग्नल",
+       "hinglish": "Analog signal"
+      },
+      "icon": "〰️",
+      "note": {
+       "en": "any value, smoothly",
+       "hi": "कोई भी मान, लगातार",
+       "hinglish": "koi bhi value, smoothly"
+      }
+     },
+     {
+      "id": "s",
+      "label": {
+       "en": "Sampling",
+       "hi": "सैंपलिंग",
+       "hinglish": "Sampling"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "measure at fixed instants",
+       "hi": "तय पलों पर मापना",
+       "hinglish": "fixed pal par measure"
+      }
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "Quantise",
+       "hi": "क्वांटाइज़",
+       "hinglish": "Quantise"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "round to nearest level",
+       "hi": "निकटतम स्तर पर गोल",
+       "hinglish": "nearest level par round"
+      }
+     },
+     {
+      "id": "d",
+      "label": {
+       "en": "Digital numbers",
+       "hi": "डिजिटल संख्याएँ",
+       "hinglish": "Digital numbers"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "0s and 1s a chip can store",
+       "hi": "0 और 1 जो चिप रख सके",
+       "hinglish": "0 aur 1 jo chip store kar sake"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "w",
+      "a",
+      "s"
+     ],
+     [
+      "q",
+      "d"
+     ]
+    ],
+    "links": [
+     {
+      "from": "w",
+      "to": "a",
+      "label": {
+       "en": "sensor turns it into voltage",
+       "hi": "सेंसर इसे वोल्टेज बनाता है",
+       "hinglish": "sensor ise voltage banata hai"
+      }
+     },
+     {
+      "from": "a",
+      "to": "s",
+      "label": {
+       "en": "ADC samples",
+       "hi": "ADC सैंपल लेता है",
+       "hinglish": "ADC sample leta hai"
+      }
+     },
+     {
+      "from": "s",
+      "to": "q",
+      "label": {
+       "en": "each sample",
+       "hi": "हर सैंपल",
+       "hinglish": "har sample"
+      }
+     },
+     {
+      "from": "q",
+      "to": "d",
+      "label": {
+       "en": "as a binary code",
+       "hi": "बाइनरी कोड में",
+       "hinglish": "binary code mein"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Temperature, light and sound change smoothly, with no steps.",
+      "hi": "तापमान, रोशनी और ध्वनि बिना सीढ़ी के लगातार बदलते हैं।",
+      "hinglish": "Temperature, light aur sound bina steps ke smoothly badalte hain।"
+     },
+     "focus": "w"
+    },
+    {
+     "narration": {
+      "en": "A sensor turns the real quantity into a smoothly varying voltage.",
+      "hi": "सेंसर असली मात्रा को लगातार बदलते वोल्टेज में बदलता है।",
+      "hinglish": "Sensor real quantity ko smoothly badalte voltage mein badalta hai।"
+     },
+     "focus": "a",
+     "values": {
+      "a": "1.63 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "The ADC measures that voltage at regular instants, many times a second.",
+      "hi": "ADC उस वोल्टेज को नियमित पलों पर, सेकंड में कई बार मापता है।",
+      "hinglish": "ADC us voltage ko regular pal par, second mein kai baar measure karta hai।"
+     },
+     "focus": "s"
+    },
+    {
+     "narration": {
+      "en": "Each sample is rounded to the nearest of a fixed set of levels.",
+      "hi": "हर सैंपल तय स्तरों में से निकटतम पर गोल होता है।",
+      "hinglish": "Har sample fixed levels mein se nearest par round hota hai।"
+     },
+     "focus": "q",
+     "values": {
+      "q": "level 83 of 255"
+     }
+    },
+    {
+     "narration": {
+      "en": "The result is a number a microcontroller can store and process.",
+      "hi": "नतीजा एक संख्या है जिसे माइक्रोकंट्रोलर रख और प्रोसेस कर सकता है।",
+      "hinglish": "Result ek number hai jise microcontroller store aur process kar sakta hai।"
+     },
+     "focus": "d",
+     "values": {
+      "d": "01010011"
+     }
+    }
+   ]
   },
   {
    "step": 2,

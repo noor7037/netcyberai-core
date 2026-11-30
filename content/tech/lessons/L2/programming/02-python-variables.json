@@ -164,12 +164,131 @@
     "hi": "age = age + 1: पहले दायाँ भाग हल करो (13), फिर वापस रखो। पुराना मान हट जाता है।",
     "hinglish": "age = age + 1: pehle right side solve karo (13), phir wapas rakho. Purana value hat jaata hai."
    },
-   "visual": "lab:py-tracer#variables",
+   "visual": "diagram",
    "narration": {
     "en": "Step through and watch the Memory box flash when age changes.",
     "hi": "कदम-दर-कदम चलाओ और age बदलने पर मेमोरी डिब्बे को चमकते देखो।",
     "hinglish": "Step karke dekho age badalne pe Memory box kaise chamakta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "line",
+      "label": {
+       "en": "Line of code",
+       "hi": "कोड की पंक्ति",
+       "hinglish": "Line of code"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "age = age + 1",
+       "hi": "age = age + 1",
+       "hinglish": "age = age + 1"
+      }
+     },
+     {
+      "id": "calc",
+      "label": {
+       "en": "1. Work out the right side",
+       "hi": "1. दाईं ओर का हिसाब",
+       "hinglish": "1. Right side calculate karo"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "read age, add 1",
+       "hi": "age पढ़ो, 1 जोड़ो",
+       "hinglish": "age padho, 1 jodo"
+      }
+     },
+     {
+      "id": "mem",
+      "label": {
+       "en": "2. Memory box: age",
+       "hi": "2. मेमोरी बॉक्स: age",
+       "hinglish": "2. Memory box: age"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "the new value replaces the old",
+       "hi": "नया मान पुराने को बदल देता है",
+       "hinglish": "naya value purane ko replace karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "line",
+      "calc",
+      "mem"
+     ]
+    ],
+    "links": [
+     {
+      "from": "line",
+      "to": "calc",
+      "label": {
+       "en": "right side first",
+       "hi": "पहले दाईं ओर",
+       "hinglish": "pehle right side"
+      }
+     },
+     {
+      "from": "calc",
+      "to": "mem",
+      "label": {
+       "en": "store back",
+       "hi": "वापस रखो",
+       "hinglish": "wapas store karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Before the line, the box age holds 12.",
+      "hi": "पंक्ति से पहले बॉक्स age में 12 है।",
+      "hinglish": "Line se pehle box age mein 12 hai."
+     },
+     "focus": "mem",
+     "values": {
+      "mem": "12"
+     }
+    },
+    {
+     "narration": {
+      "en": "Python reads the line: age = age + 1.",
+      "hi": "पाइथन पंक्ति पढ़ता है: age = age + 1।",
+      "hinglish": "Python line padhta hai: age = age + 1."
+     },
+     "focus": "line",
+     "values": {
+      "line": "age = age + 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "First it works out the right side: 12 + 1 = 13.",
+      "hi": "पहले दाईं ओर का हिसाब: 12 + 1 = 13।",
+      "hinglish": "Pehle right side ka hisaab: 12 + 1 = 13."
+     },
+     "focus": "calc",
+     "values": {
+      "calc": "12 + 1 = 13"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then 13 is stored in the box, and the old value 12 is gone.",
+      "hi": "फिर 13 बॉक्स में रखा जाता है और पुराना 12 मिट जाता है।",
+      "hinglish": "Phir 13 box mein store hota hai aur purana 12 chala jaata hai."
+     },
+     "focus": "mem",
+     "values": {
+      "mem": "13"
+     }
+    }
+   ]
   },
   {
    "step": 3,

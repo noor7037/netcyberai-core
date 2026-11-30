@@ -145,12 +145,180 @@
     "hi": "ls -l दिखाता है -rw-r--r-- riya students marks.csv। पहला अक्षर प्रकार है (- फ़ाइल, d डायरेक्टरी)।",
     "hinglish": "ls -l dikhata hai -rw-r--r-- riya students marks.csv. Pehla character type hai (- file, d directory)."
    },
-   "visual": "anim:perm-string",
+   "visual": "diagram",
    "narration": {
     "en": "ls -l shows -rw-r--r-- riya students marks.csv. The first character is the type (- file, d directory).",
     "hi": "ls -l दिखाता है -rw-r--r-- riya students marks.csv। पहला अक्षर प्रकार है (- फ़ाइल, d डायरेक्टरी)।",
     "hinglish": "ls -l dikhata hai -rw-r--r-- riya students marks.csv. Pehla character type hai (- file, d directory)."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "t",
+      "label": {
+       "en": "Type",
+       "hi": "प्रकार",
+       "hinglish": "Type"
+      },
+      "icon": "➖",
+      "note": {
+       "en": "- file, d directory",
+       "hi": "- फ़ाइल, d डायरेक्टरी",
+       "hinglish": "- file, d directory"
+      }
+     },
+     {
+      "id": "pm",
+      "label": {
+       "en": "Permission string",
+       "hi": "अनुमति स्ट्रिंग",
+       "hinglish": "Permission string"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "-rw-r--r--",
+       "hi": "-rw-r--r--",
+       "hinglish": "-rw-r--r--"
+      }
+     },
+     {
+      "id": "o",
+      "label": {
+       "en": "Owner",
+       "hi": "मालिक",
+       "hinglish": "Owner"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "riya",
+       "hi": "riya",
+       "hinglish": "riya"
+      }
+     },
+     {
+      "id": "g",
+      "label": {
+       "en": "Group",
+       "hi": "समूह",
+       "hinglish": "Group"
+      },
+      "icon": "👥",
+      "note": {
+       "en": "students",
+       "hi": "students",
+       "hinglish": "students"
+      }
+     },
+     {
+      "id": "f",
+      "label": {
+       "en": "File name",
+       "hi": "फ़ाइल नाम",
+       "hinglish": "File name"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "marks.csv",
+       "hi": "marks.csv",
+       "hinglish": "marks.csv"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "t",
+      "pm"
+     ],
+     [
+      "o",
+      "g",
+      "f"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pm",
+      "to": "t",
+      "label": {
+       "en": "first character",
+       "hi": "पहला अक्षर",
+       "hinglish": "first character"
+      }
+     },
+     {
+      "from": "pm",
+      "to": "o",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "o",
+      "to": "g",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "g",
+      "to": "f",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "ls -l prints one line: -rw-r--r-- riya students marks.csv.",
+      "hi": "ls -l एक पंक्ति छापता है: -rw-r--r-- riya students marks.csv।",
+      "hinglish": "ls -l ek line print karta hai: -rw-r--r-- riya students marks.csv।"
+     },
+     "focus": "pm"
+    },
+    {
+     "narration": {
+      "en": "The first character is the type: '-' for a normal file, 'd' for a directory.",
+      "hi": "पहला अक्षर प्रकार है: '-' सामान्य फ़ाइल, 'd' डायरेक्टरी।",
+      "hinglish": "Pehla character type hai: '-' normal file, 'd' directory।"
+     },
+     "focus": "t",
+     "values": {
+      "t": "-"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then the owner's name: riya.",
+      "hi": "फिर मालिक का नाम: riya।",
+      "hinglish": "Phir owner ka naam: riya।"
+     },
+     "focus": "o"
+    },
+    {
+     "narration": {
+      "en": "Then the owning group: students.",
+      "hi": "फिर स्वामी समूह: students।",
+      "hinglish": "Phir owning group: students।"
+     },
+     "focus": "g"
+    },
+    {
+     "narration": {
+      "en": "Last, the file name: marks.csv.",
+      "hi": "अंत में फ़ाइल का नाम: marks.csv।",
+      "hinglish": "Aakhir mein file ka naam: marks.csv।"
+     },
+     "focus": "f"
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +327,189 @@
     "hi": "फिर rwx के तीन समूह: मालिक (riya: rw-), समूह (students: r--), अन्य (r--)। हर कोई marks.csv पढ़ सकता है!",
     "hinglish": "Phir rwx ke teen groups: owner (riya: rw-), group (students: r--), others (r--). Har koi marks.csv padh sakta hai!"
    },
-   "visual": "anim:perm-triplets",
+   "visual": "diagram",
    "narration": {
     "en": "Then three groups of rwx: owner (riya: rw-), group (students: r--), others (r--). Everyone can read marks.csv!",
     "hi": "फिर rwx के तीन समूह: मालिक (riya: rw-), समूह (students: r--), अन्य (r--)। हर कोई marks.csv पढ़ सकता है!",
     "hinglish": "Phir rwx ke teen groups: owner (riya: rw-), group (students: r--), others (r--). Har koi marks.csv padh sakta hai!"
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "own",
+      "label": {
+       "en": "Owner: rw-",
+       "hi": "मालिक: rw-",
+       "hinglish": "Owner: rw-"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "riya can read and write",
+       "hi": "riya पढ़ और लिख सकती है",
+       "hinglish": "riya read aur write kar sakti hai"
+      }
+     },
+     {
+      "id": "grp",
+      "label": {
+       "en": "Group: r--",
+       "hi": "समूह: r--",
+       "hinglish": "Group: r--"
+      },
+      "icon": "👥",
+      "note": {
+       "en": "students can read",
+       "hi": "students पढ़ सकते हैं",
+       "hinglish": "students read kar sakte hain"
+      }
+     },
+     {
+      "id": "oth",
+      "label": {
+       "en": "Others: r--",
+       "hi": "अन्य: r--",
+       "hinglish": "Others: r--"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "everyone else can read",
+       "hi": "बाकी सब पढ़ सकते हैं",
+       "hinglish": "baaki sab read kar sakte hain"
+      }
+     },
+     {
+      "id": "bits",
+      "label": {
+       "en": "r = 4, w = 2, x = 1",
+       "hi": "r = 4, w = 2, x = 1",
+       "hinglish": "r = 4, w = 2, x = 1"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "add per triplet",
+       "hi": "हर तिकड़ी में जोड़ो",
+       "hinglish": "har triplet mein jodo"
+      }
+     },
+     {
+      "id": "mode",
+      "label": {
+       "en": "Mode 644",
+       "hi": "मोड 644",
+       "hinglish": "Mode 644"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "same as rw-r--r--",
+       "hi": "rw-r--r-- के बराबर",
+       "hinglish": "rw-r--r-- ke barabar"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "own",
+      "grp",
+      "oth"
+     ],
+     [
+      "bits",
+      "mode"
+     ]
+    ],
+    "links": [
+     {
+      "from": "own",
+      "to": "bits",
+      "label": {
+       "en": "4+2+0 = 6",
+       "hi": "4+2+0 = 6",
+       "hinglish": "4+2+0 = 6"
+      }
+     },
+     {
+      "from": "grp",
+      "to": "bits",
+      "label": {
+       "en": "4+0+0 = 4",
+       "hi": "4+0+0 = 4",
+       "hinglish": "4+0+0 = 4"
+      }
+     },
+     {
+      "from": "oth",
+      "to": "bits",
+      "label": {
+       "en": "4+0+0 = 4",
+       "hi": "4+0+0 = 4",
+       "hinglish": "4+0+0 = 4"
+      }
+     },
+     {
+      "from": "bits",
+      "to": "mode",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The first triplet is the owner's: rw- means riya can read and write but not run.",
+      "hi": "पहली तिकड़ी मालिक की है: rw- का मतलब riya पढ़-लिख सकती है पर चला नहीं सकती।",
+      "hinglish": "Pehli triplet owner ki hai: rw- ka matlab riya read-write kar sakti hai par run nahi."
+     },
+     "focus": "own",
+     "values": {
+      "own": "6"
+     }
+    },
+    {
+     "narration": {
+      "en": "The second triplet is the group's: students can only read.",
+      "hi": "दूसरी तिकड़ी समूह की है: students सिर्फ़ पढ़ सकते हैं।",
+      "hinglish": "Doosri triplet group ki hai: students sirf read kar sakte hain।"
+     },
+     "focus": "grp",
+     "values": {
+      "grp": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "The third triplet is for everyone else, also read only: anyone can read marks.csv.",
+      "hi": "तीसरी तिकड़ी बाकी सबकी है, वह भी सिर्फ़ पढ़ना: कोई भी marks.csv पढ़ सकता है।",
+      "hinglish": "Teesri triplet baaki sabki hai, woh bhi read only: koi bhi marks.csv padh sakta hai।"
+     },
+     "focus": "oth",
+     "values": {
+      "oth": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each triplet adds up as r = 4, w = 2, x = 1.",
+      "hi": "हर तिकड़ी r = 4, w = 2, x = 1 जोड़कर बनती है।",
+      "hinglish": "Har triplet r = 4, w = 2, x = 1 jodkar banti hai।"
+     },
+     "focus": "bits"
+    },
+    {
+     "narration": {
+      "en": "So rw-r--r-- is mode 644; chmod 600 would hide it from others.",
+      "hi": "इसलिए rw-r--r-- मोड 644 है; chmod 600 इसे दूसरों से छिपा देता।",
+      "hinglish": "Isliye rw-r--r-- mode 644 hai; chmod 600 ise doosron se hide kar deta।"
+     },
+     "focus": "mode",
+     "values": {
+      "mode": "644"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -187,12 +532,180 @@
     "hi": "root कुछ भी कर सकता है, इसलिए प्रशासक सामान्य उपयोगकर्ता से लॉगिन करते हैं और ज़रूरत पर ही sudo — न्यूनतम अधिकार।",
     "hinglish": "root kuch bhi kar sakta hai, isliye admins normal users se login karte hain aur zaroorat par hi sudo — least privilege."
    },
-   "visual": "anim:sudo-key",
+   "visual": "diagram",
    "narration": {
     "en": "root can do anything, so admins log in as normal users and use sudo only when needed — least privilege.",
     "hi": "root कुछ भी कर सकता है, इसलिए प्रशासक सामान्य उपयोगकर्ता से लॉगिन करते हैं और ज़रूरत पर ही sudo — न्यूनतम अधिकार।",
     "hinglish": "root kuch bhi kar sakta hai, isliye admins normal users se login karte hain aur zaroorat par hi sudo — least privilege."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "usr",
+      "label": {
+       "en": "Normal user",
+       "hi": "सामान्य यूज़र",
+       "hinglish": "Normal user"
+      },
+      "icon": "🧑",
+      "note": {
+       "en": "daily work, limited power",
+       "hi": "रोज़ का काम, सीमित शक्ति",
+       "hinglish": "daily kaam, limited power"
+      }
+     },
+     {
+      "id": "cmd",
+      "label": {
+       "en": "sudo command",
+       "hi": "sudo कमांड",
+       "hinglish": "sudo command"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "ask for root, for one task",
+       "hi": "एक काम के लिए root माँगो",
+       "hinglish": "ek kaam ke liye root maango"
+      }
+     },
+     {
+      "id": "chk",
+      "label": {
+       "en": "Password + sudoers",
+       "hi": "पासवर्ड + sudoers",
+       "hinglish": "Password + sudoers"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "is this user allowed?",
+       "hi": "क्या यह यूज़र अनुमत है?",
+       "hinglish": "kya yeh user allowed hai?"
+      }
+     },
+     {
+      "id": "root",
+      "label": {
+       "en": "root",
+       "hi": "root",
+       "hinglish": "root"
+      },
+      "icon": "👑",
+      "note": {
+       "en": "can do anything",
+       "hi": "कुछ भी कर सकता है",
+       "hinglish": "kuch bhi kar sakta hai"
+      }
+     },
+     {
+      "id": "log",
+      "label": {
+       "en": "Log",
+       "hi": "लॉग",
+       "hinglish": "Log"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "who ran what",
+       "hi": "किसने क्या चलाया",
+       "hinglish": "kisne kya chalaya"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "usr",
+      "cmd",
+      "chk"
+     ],
+     [
+      "root",
+      "log"
+     ]
+    ],
+    "links": [
+     {
+      "from": "usr",
+      "to": "cmd",
+      "label": {
+       "en": "types",
+       "hi": "टाइप करता है",
+       "hinglish": "type karta hai"
+      }
+     },
+     {
+      "from": "cmd",
+      "to": "chk",
+      "label": {
+       "en": "verified by",
+       "hi": "जाँचा जाता है",
+       "hinglish": "check hota hai"
+      }
+     },
+     {
+      "from": "chk",
+      "to": "root",
+      "label": {
+       "en": "if allowed",
+       "hi": "अनुमत हो तो",
+       "hinglish": "allowed ho to"
+      }
+     },
+     {
+      "from": "root",
+      "to": "log",
+      "label": {
+       "en": "recorded in",
+       "hi": "दर्ज होता है",
+       "hinglish": "record hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Admins log in as ordinary users, so a mistake or malware has limited reach.",
+      "hi": "एडमिन सामान्य यूज़र के रूप में लॉग इन करते हैं, इसलिए गलती या मैलवेयर की पहुँच सीमित रहती है।",
+      "hinglish": "Admins ordinary users ke roop mein log in karte hain, isliye mistake ya malware ki reach limited rehti hai।"
+     },
+     "focus": "usr"
+    },
+    {
+     "narration": {
+      "en": "When a task needs power, they prefix the command with sudo.",
+      "hi": "जब काम को शक्ति चाहिए, वे कमांड से पहले sudo लगाते हैं।",
+      "hinglish": "Jab kaam ko power chahiye, woh command se pehle sudo lagate hain।"
+     },
+     "focus": "cmd"
+    },
+    {
+     "narration": {
+      "en": "The system checks their password and that they are listed as allowed.",
+      "hi": "सिस्टम उनका पासवर्ड और सूची में अनुमति जाँचता है।",
+      "hinglish": "System unka password aur list mein permission check karta hai।"
+     },
+     "focus": "chk"
+    },
+    {
+     "narration": {
+      "en": "Only that one command runs as root, then power is dropped again.",
+      "hi": "सिर्फ़ वही एक कमांड root की तरह चलती है, फिर शक्ति वापस छूट जाती है।",
+      "hinglish": "Sirf wahi ek command root ki tarah chalti hai, phir power wapas chhoot jati hai।"
+     },
+     "focus": "root",
+     "values": {
+      "root": "one command"
+     }
+    },
+    {
+     "narration": {
+      "en": "The use is logged, so there is a record: least privilege plus accountability.",
+      "hi": "उपयोग लॉग होता है, इसलिए रिकॉर्ड रहता है: न्यूनतम विशेषाधिकार और जवाबदेही।",
+      "hinglish": "Use log hota hai, isliye record rehta hai: least privilege aur accountability।"
+     },
+     "focus": "log"
+    }
+   ]
   }
  ],
  "play": {

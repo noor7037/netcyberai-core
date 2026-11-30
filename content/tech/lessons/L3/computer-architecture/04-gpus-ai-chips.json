@@ -159,12 +159,156 @@
     "hi": "ग्राफ़िक्स: हर पिक्सेल का रंग एक साथ निकाला जा सकता है। 4K स्क्रीन में लगभग 83 लाख पिक्सेल, हर सेकंड 60+ बार दोबारा बनते हैं।",
     "hinglish": "Graphics: har pixel ka colour ek saath nikaala ja sakta hai. 4K screen mein lagbhag 83 lakh pixels, har second 60+ baar dobaara bante hain."
    },
-   "visual": "anim:pixels-parallel",
+   "visual": "diagram",
    "narration": {
     "en": "Graphics: every pixel's colour can be computed at the same time. A 4K screen has about 8.3 million pixels, redrawn 60+ times a second.",
     "hi": "ग्राफ़िक्स: हर पिक्सेल का रंग एक साथ निकाला जा सकता है। 4K स्क्रीन में लगभग 83 लाख पिक्सेल, हर सेकंड 60+ बार दोबारा बनते हैं।",
     "hinglish": "Graphics: har pixel ka colour ek saath nikaala ja sakta hai. 4K screen mein lagbhag 83 lakh pixels, har second 60+ baar dobaara bante hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "screen",
+      "label": {
+       "en": "4K screen",
+       "hi": "4K स्क्रीन",
+       "hinglish": "4K screen"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "about 8.3 million pixels",
+       "hi": "लगभग 83 लाख पिक्सल",
+       "hinglish": "lagbhag 83 lakh pixels"
+      }
+     },
+     {
+      "id": "pix",
+      "label": {
+       "en": "One pixel's colour",
+       "hi": "एक पिक्सल का रंग",
+       "hinglish": "Ek pixel ka colour"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "does not depend on its neighbours",
+       "hi": "पड़ोसियों पर निर्भर नहीं",
+       "hinglish": "padosiyon par depend nahi"
+      }
+     },
+     {
+      "id": "gpu",
+      "label": {
+       "en": "Thousands of GPU cores",
+       "hi": "हज़ारों GPU कोर",
+       "hinglish": "Hazaaron GPU cores"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "each handles a few pixels",
+       "hi": "हर एक कुछ पिक्सल सँभालता है",
+       "hinglish": "har ek kuch pixels sambhalta hai"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "New frame",
+       "hi": "नया फ़्रेम",
+       "hinglish": "Naya frame"
+      },
+      "icon": "🎞️",
+      "note": {
+       "en": "redrawn 60+ times a second",
+       "hi": "सेकंड में 60+ बार दोबारा बनता है",
+       "hinglish": "second mein 60+ baar dobara banta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "screen"
+     ],
+     [
+      "pix",
+      "gpu"
+     ],
+     [
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "screen",
+      "to": "pix",
+      "label": {
+       "en": "split into",
+       "hi": "बाँटा गया",
+       "hinglish": "baanta gaya"
+      }
+     },
+     {
+      "from": "pix",
+      "to": "gpu",
+      "label": {
+       "en": "all at once",
+       "hi": "एक साथ",
+       "hinglish": "ek saath"
+      }
+     },
+     {
+      "from": "gpu",
+      "to": "out",
+      "label": {
+       "en": "combine",
+       "hi": "मिलकर",
+       "hinglish": "milkar"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A 4K screen has about 8.3 million pixels, each needing a colour.",
+      "hi": "4K स्क्रीन में लगभग 83 लाख पिक्सल हैं, हर एक को रंग चाहिए।",
+      "hinglish": "4K screen mein lagbhag 83 lakh pixels hain, har ek ko colour chahiye."
+     },
+     "focus": "screen",
+     "values": {
+      "screen": "8.3 M"
+     }
+    },
+    {
+     "narration": {
+      "en": "One pixel's colour does not wait for any other pixel, so they are independent jobs.",
+      "hi": "एक पिक्सल का रंग किसी और पिक्सल का इंतज़ार नहीं करता, इसलिए ये स्वतंत्र काम हैं।",
+      "hinglish": "Ek pixel ka colour kisi aur pixel ka intezaar nahi karta, isliye yeh independent jobs hain."
+     },
+     "focus": "pix"
+    },
+    {
+     "narration": {
+      "en": "A GPU has thousands of small cores, so it works on many pixels at the same time.",
+      "hi": "GPU में हज़ारों छोटे कोर होते हैं, इसलिए वह कई पिक्सल एक ही समय में करता है।",
+      "hinglish": "GPU mein hazaaron chhote cores hote hain, isliye woh kai pixels ek hi time par karta hai."
+     },
+     "focus": "gpu",
+     "values": {
+      "gpu": "parallel"
+     }
+    },
+    {
+     "narration": {
+      "en": "The finished frame is redrawn 60 or more times every second.",
+      "hi": "पूरा फ़्रेम हर सेकंड 60 या अधिक बार दोबारा बनता है।",
+      "hinglish": "Poora frame har second 60 ya zyada baar dobara banta hai."
+     },
+     "focus": "out",
+     "values": {
+      "out": "60+ fps"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -173,12 +317,161 @@
     "hi": "तंत्रिका नेटवर्क की परत एक बड़ा मैट्रिक्स गुणा है: लाखों गुणा-जोड़ जो एक-दूसरे पर निर्भर नहीं — GPU के लिए एकदम सही।",
     "hinglish": "Neural network layer ek bada matrix multiply hai: laakhon multiply-adds jo ek-doosre par depend nahi — GPUs ke liye perfect."
    },
-   "visual": "anim:matmul-grid",
+   "visual": "diagram",
    "narration": {
     "en": "A neural network layer is a big matrix multiply: millions of multiply-adds that do not depend on each other — perfect for GPUs.",
     "hi": "तंत्रिका नेटवर्क की परत एक बड़ा मैट्रिक्स गुणा है: लाखों गुणा-जोड़ जो एक-दूसरे पर निर्भर नहीं — GPU के लिए एकदम सही।",
     "hinglish": "Neural network layer ek bada matrix multiply hai: laakhon multiply-adds jo ek-doosre par depend nahi — GPUs ke liye perfect."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "x",
+      "label": {
+       "en": "Input numbers",
+       "hi": "इनपुट संख्याएँ",
+       "hinglish": "Input numbers"
+      },
+      "icon": "📥",
+      "note": {
+       "en": "a row of values entering the layer",
+       "hi": "परत में आती मानों की पंक्ति",
+       "hinglish": "layer mein aate values ki row"
+      }
+     },
+     {
+      "id": "w",
+      "label": {
+       "en": "Weights",
+       "hi": "वज़न",
+       "hinglish": "Weights"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "a big learned table of numbers",
+       "hi": "सीखी हुई संख्याओं की बड़ी तालिका",
+       "hinglish": "seekhi hui numbers ki badi table"
+      }
+     },
+     {
+      "id": "mm",
+      "label": {
+       "en": "Matrix multiply",
+       "hi": "मैट्रिक्स गुणा",
+       "hinglish": "Matrix multiply"
+      },
+      "icon": "✖️",
+      "note": {
+       "en": "millions of multiply-adds",
+       "hi": "लाखों गुणा-जोड़",
+       "hinglish": "lakhon multiply-adds"
+      }
+     },
+     {
+      "id": "y",
+      "label": {
+       "en": "Layer output",
+       "hi": "परत का आउटपुट",
+       "hinglish": "Layer output"
+      },
+      "icon": "📤",
+      "note": {
+       "en": "passed to the next layer",
+       "hi": "अगली परत को जाता है",
+       "hinglish": "agli layer ko jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "x",
+      "w"
+     ],
+     [
+      "mm"
+     ],
+     [
+      "y"
+     ]
+    ],
+    "links": [
+     {
+      "from": "x",
+      "to": "mm",
+      "label": {
+       "en": "feed",
+       "hi": "डालें",
+       "hinglish": "daalo"
+      }
+     },
+     {
+      "from": "w",
+      "to": "mm",
+      "label": {
+       "en": "feed",
+       "hi": "डालें",
+       "hinglish": "daalo"
+      }
+     },
+     {
+      "from": "mm",
+      "to": "y",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A neural-network layer takes in a row of input numbers.",
+      "hi": "न्यूरल नेटवर्क की परत संख्याओं की एक पंक्ति लेती है।",
+      "hinglish": "Neural-network layer numbers ki ek row leti hai."
+     },
+     "focus": "x"
+    },
+    {
+     "narration": {
+      "en": "It also holds a large table of learned weights.",
+      "hi": "उसके पास सीखे हुए वज़नों की बड़ी तालिका भी होती है।",
+      "hinglish": "Uske paas seekhe hue weights ki badi table bhi hoti hai."
+     },
+     "focus": "w"
+    },
+    {
+     "narration": {
+      "en": "Combining them is one matrix multiply: millions of multiply-adds.",
+      "hi": "इन्हें मिलाना एक मैट्रिक्स गुणा है: लाखों गुणा-जोड़।",
+      "hinglish": "Inhe milana ek matrix multiply hai: lakhon multiply-adds."
+     },
+     "focus": "mm",
+     "values": {
+      "mm": "millions"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each multiply-add does not depend on the others, so a GPU can run thousands together.",
+      "hi": "हर गुणा-जोड़ दूसरों पर निर्भर नहीं, इसलिए GPU हज़ारों एक साथ चला सकता है।",
+      "hinglish": "Har multiply-add doosron par depend nahi karta, isliye GPU hazaaron ek saath chala sakta hai."
+     },
+     "focus": "mm",
+     "values": {
+      "mm": "parallel"
+     }
+    },
+    {
+     "narration": {
+      "en": "The result goes to the next layer, which repeats the same pattern.",
+      "hi": "नतीजा अगली परत को जाता है, जो वही तरीका दोहराती है।",
+      "hinglish": "Result agli layer ko jaata hai, jo wahi pattern repeat karti hai."
+     },
+     "focus": "y"
+    }
+   ]
   },
   {
    "step": 4,
@@ -187,12 +480,203 @@
     "hi": "बड़े भाषा मॉडल का प्रशिक्षण हफ़्तों तक हज़ारों GPU लेता है। आपके फ़ोन का NPU फ़ोटो, आवाज़ और अनुवाद के लिए छोटे मॉडल स्थानीय रूप से चलाता है।",
     "hinglish": "Bade language model ki training hafton tak hazaaron GPUs leti hai. Tumhare phone ka NPU photos, voice aur translation ke liye chhote models locally chalata hai."
    },
-   "visual": "anim:datacentre-phone",
+   "visual": "diagram",
    "narration": {
     "en": "Training a large language model uses thousands of GPUs for weeks. Your phone's NPU runs smaller models locally for photos, voice and translation.",
     "hi": "बड़े भाषा मॉडल का प्रशिक्षण हफ़्तों तक हज़ारों GPU लेता है। आपके फ़ोन का NPU फ़ोटो, आवाज़ और अनुवाद के लिए छोटे मॉडल स्थानीय रूप से चलाता है।",
     "hinglish": "Bade language model ki training hafton tak hazaaron GPUs leti hai. Tumhare phone ka NPU photos, voice aur translation ke liye chhote models locally chalata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "train",
+      "label": {
+       "en": "Data-centre training",
+       "hi": "डेटा सेंटर में प्रशिक्षण",
+       "hinglish": "Data-centre training"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "thousands of GPUs for weeks",
+       "hi": "हज़ारों GPU हफ़्तों तक",
+       "hinglish": "hazaaron GPUs hafton tak"
+      }
+     },
+     {
+      "id": "phone",
+      "label": {
+       "en": "Your phone",
+       "hi": "आपका फ़ोन",
+       "hinglish": "Aapka phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "runs the model locally",
+       "hi": "मॉडल यहीं चलाता है",
+       "hinglish": "model locally chalata hai"
+      }
+     },
+     {
+      "id": "gpus",
+      "label": {
+       "en": "GPU cluster",
+       "hi": "GPU क्लस्टर",
+       "hinglish": "GPU cluster"
+      },
+      "icon": "🔥",
+      "note": {
+       "en": "huge power and cooling",
+       "hi": "भारी बिजली और ठंडक",
+       "hinglish": "bhari power aur cooling"
+      }
+     },
+     {
+      "id": "npu",
+      "label": {
+       "en": "NPU",
+       "hi": "NPU",
+       "hinglish": "NPU"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "low-power AI chip",
+       "hi": "कम बिजली वाली AI चिप",
+       "hinglish": "low-power AI chip"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Large language model",
+       "hi": "बड़ा भाषा मॉडल",
+       "hinglish": "Large language model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "learned once, shared",
+       "hi": "एक बार सीखा, साझा",
+       "hinglish": "ek baar seekha, shared"
+      }
+     },
+     {
+      "id": "small",
+      "label": {
+       "en": "Smaller local model",
+       "hi": "छोटा स्थानीय मॉडल",
+       "hinglish": "Chhota local model"
+      },
+      "icon": "✨",
+      "note": {
+       "en": "photos, voice, translation",
+       "hi": "फ़ोटो, आवाज़, अनुवाद",
+       "hinglish": "photos, voice, translation"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "train",
+      "phone"
+     ],
+     [
+      "gpus",
+      "npu"
+     ],
+     [
+      "model",
+      "small"
+     ]
+    ],
+    "links": [
+     {
+      "from": "train",
+      "to": "gpus",
+      "label": {
+       "en": "uses",
+       "hi": "इस्तेमाल करता है",
+       "hinglish": "use karta hai"
+      }
+     },
+     {
+      "from": "gpus",
+      "to": "model",
+      "label": {
+       "en": "produces",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     },
+     {
+      "from": "phone",
+      "to": "npu",
+      "label": {
+       "en": "uses",
+       "hi": "इस्तेमाल करता है",
+       "hinglish": "use karta hai"
+      }
+     },
+     {
+      "from": "npu",
+      "to": "small",
+      "label": {
+       "en": "runs",
+       "hi": "चलाता है",
+       "hinglish": "chalata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Training a large language model happens in a data centre.",
+      "hi": "बड़े भाषा मॉडल का प्रशिक्षण डेटा सेंटर में होता है।",
+      "hinglish": "Large language model ki training data centre mein hoti hai."
+     },
+     "focus": "train"
+    },
+    {
+     "narration": {
+      "en": "It takes thousands of GPUs running for weeks, with heavy power and cooling.",
+      "hi": "इसमें हज़ारों GPU हफ़्तों चलते हैं, भारी बिजली और ठंडक के साथ।",
+      "hinglish": "Isme hazaaron GPUs hafton chalte hain, bhari power aur cooling ke saath."
+     },
+     "focus": "gpus",
+     "values": {
+      "gpus": "weeks"
+     }
+    },
+    {
+     "narration": {
+      "en": "The result is a model that can serve many users.",
+      "hi": "नतीजा एक मॉडल है जो कई उपयोगकर्ताओं को सेवा दे सकता है।",
+      "hinglish": "Result ek model hai jo kai users ko service de sakta hai."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "Your phone has an NPU, a chip built to do AI maths on little power.",
+      "hi": "आपके फ़ोन में NPU है, कम बिजली में AI गणित करने वाली चिप।",
+      "hinglish": "Aapke phone mein NPU hai, kam power mein AI maths karne wali chip."
+     },
+     "focus": "npu",
+     "values": {
+      "npu": "low power"
+     }
+    },
+    {
+     "narration": {
+      "en": "It runs smaller models on the phone for photos, voice and translation.",
+      "hi": "वह फ़ोन पर छोटे मॉडल चलाता है: फ़ोटो, आवाज़ और अनुवाद के लिए।",
+      "hinglish": "Woh phone par chhote models chalata hai: photos, voice aur translation ke liye."
+     },
+     "focus": "small",
+     "values": {
+      "small": "on-device"
+     }
+    }
+   ]
   }
  ],
  "play": {

@@ -185,12 +185,179 @@
     "hi": "लिनक्स (एंड्रॉइड, सर्वर और ज़्यादातर क्लाउड में), Windows NT, और ऐप्पल का XNU (macOS, iOS) आज के बड़े कर्नेल हैं।",
     "hinglish": "Linux (Android, servers aur zyaadatar cloud mein), Windows NT, aur Apple ka XNU (macOS, iOS) aaj ke bade kernels hain."
    },
-   "visual": "anim:kernel-logos",
+   "visual": "diagram",
    "narration": {
     "en": "Linux (in Android, servers and most of the cloud), Windows NT, and Apple's XNU (macOS, iOS) are the big kernels today.",
     "hi": "लिनक्स (एंड्रॉइड, सर्वर और ज़्यादातर क्लाउड में), Windows NT, और ऐप्पल का XNU (macOS, iOS) आज के बड़े कर्नेल हैं।",
     "hinglish": "Linux (Android, servers aur zyaadatar cloud mein), Windows NT, aur Apple ka XNU (macOS, iOS) aaj ke bade kernels hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "lin",
+      "label": {
+       "en": "Linux",
+       "hi": "Linux",
+       "hinglish": "Linux"
+      },
+      "icon": "🐧",
+      "note": {
+       "en": "Android, servers, most of the cloud",
+       "hi": "Android, सर्वर, अधिकांश क्लाउड",
+       "hinglish": "Android, servers, most of the cloud"
+      }
+     },
+     {
+      "id": "nt",
+      "label": {
+       "en": "Windows NT",
+       "hi": "Windows NT",
+       "hinglish": "Windows NT"
+      },
+      "icon": "🪟",
+      "note": {
+       "en": "Windows PCs and servers",
+       "hi": "Windows PC और सर्वर",
+       "hinglish": "Windows PCs aur servers"
+      }
+     },
+     {
+      "id": "xnu",
+      "label": {
+       "en": "XNU",
+       "hi": "XNU",
+       "hinglish": "XNU"
+      },
+      "icon": "🍎",
+      "note": {
+       "en": "macOS, iOS",
+       "hi": "macOS, iOS",
+       "hinglish": "macOS, iOS"
+      }
+     },
+     {
+      "id": "k",
+      "label": {
+       "en": "Kernel job",
+       "hi": "कर्नल का काम",
+       "hinglish": "Kernel job"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "processes, memory, devices, files",
+       "hi": "प्रोसेस, मेमोरी, डिवाइस, फ़ाइलें",
+       "hinglish": "processes, memory, devices, files"
+      }
+     },
+     {
+      "id": "app",
+      "label": {
+       "en": "Your apps",
+       "hi": "आपके ऐप",
+       "hinglish": "Your apps"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "use system calls",
+       "hi": "सिस्टम कॉल लगाते हैं",
+       "hinglish": "system calls use karte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "lin",
+      "nt",
+      "xnu"
+     ],
+     [
+      "k"
+     ],
+     [
+      "app"
+     ]
+    ],
+    "links": [
+     {
+      "from": "lin",
+      "to": "k",
+      "label": {
+       "en": "does",
+       "hi": "करता है",
+       "hinglish": "karta hai"
+      }
+     },
+     {
+      "from": "nt",
+      "to": "k",
+      "label": {
+       "en": "does",
+       "hi": "करता है",
+       "hinglish": "karta hai"
+      }
+     },
+     {
+      "from": "xnu",
+      "to": "k",
+      "label": {
+       "en": "does",
+       "hi": "करता है",
+       "hinglish": "karta hai"
+      }
+     },
+     {
+      "from": "app",
+      "to": "k",
+      "label": {
+       "en": "system calls",
+       "hi": "सिस्टम कॉल",
+       "hinglish": "system calls"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Linux is the kernel of Android, most servers and most of the cloud.",
+      "hi": "Linux Android, अधिकांश सर्वर और अधिकांश क्लाउड का कर्नल है।",
+      "hinglish": "Linux Android, zyadatar servers aur zyadatar cloud ka kernel hai।"
+     },
+     "focus": "lin"
+    },
+    {
+     "narration": {
+      "en": "Windows NT is the kernel under Windows.",
+      "hi": "Windows NT, Windows के नीचे का कर्नल है।",
+      "hinglish": "Windows NT, Windows ke neeche ka kernel hai।"
+     },
+     "focus": "nt"
+    },
+    {
+     "narration": {
+      "en": "Apple's XNU runs macOS and iOS.",
+      "hi": "Apple का XNU macOS और iOS चलाता है।",
+      "hinglish": "Apple ka XNU macOS aur iOS chalata hai।"
+     },
+     "focus": "xnu"
+    },
+    {
+     "narration": {
+      "en": "Different code, same job: share the CPU, memory and devices safely.",
+      "hi": "कोड अलग, काम वही: CPU, मेमोरी और डिवाइस सुरक्षित रूप से बाँटना।",
+      "hinglish": "Code alag, kaam wahi: CPU, memory aur devices safely baantna।"
+     },
+     "focus": "k"
+    },
+    {
+     "narration": {
+      "en": "Apps reach the hardware only by asking the kernel through system calls.",
+      "hi": "ऐप हार्डवेयर तक सिर्फ़ सिस्टम कॉल से कर्नल को कहकर पहुँचते हैं।",
+      "hinglish": "Apps hardware tak sirf system calls se kernel ko kehkar pahunchte hain।"
+     },
+     "focus": "app"
+    }
+   ]
   }
  ],
  "play": {

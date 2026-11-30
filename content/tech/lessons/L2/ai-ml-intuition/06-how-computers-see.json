@@ -149,12 +149,194 @@
     "hi": "कंप्यूटर के लिए फ़ोटो बस संख्याओं का जाल है। काला = 0, सफ़ेद = 255; रंगीन पिक्सेल में तीन संख्याएँ (R, G, B) होती हैं।",
     "hinglish": "Computer ke liye photo bas numbers ka grid hai. Kaala = 0, safed = 255; colour pixels mein teen numbers (R, G, B) hote hain."
    },
-   "visual": "lab:bit-lab#pixel",
+   "visual": "diagram",
    "narration": {
     "en": "Draw a picture with pixels in the lab and see the numbers behind it.",
     "hi": "लैब में पिक्सेल से चित्र बनाओ और उसके पीछे की संख्याएँ देखो।",
     "hinglish": "Lab mein pixels se tasveer banao aur uske peeche ke numbers dekho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "photo",
+      "label": {
+       "en": "Photo",
+       "hi": "फ़ोटो",
+       "hinglish": "Photo"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "what we see",
+       "hi": "जो हम देखते हैं",
+       "hinglish": "jo hum dekhte hain"
+      }
+     },
+     {
+      "id": "grid",
+      "label": {
+       "en": "Grid of pixels",
+       "hi": "पिक्सल की ग्रिड",
+       "hinglish": "Pixels ka grid"
+      },
+      "icon": "▦",
+      "note": {
+       "en": "rows and columns of tiny squares",
+       "hi": "छोटे वर्गों की पंक्तियाँ और स्तंभ",
+       "hinglish": "tiny squares ki rows aur columns"
+      }
+     },
+     {
+      "id": "grey",
+      "label": {
+       "en": "Grey pixel",
+       "hi": "ग्रे पिक्सल",
+       "hinglish": "Grey pixel"
+      },
+      "icon": "⬜",
+      "note": {
+       "en": "one number, 0 to 255",
+       "hi": "एक संख्या, 0 से 255",
+       "hinglish": "ek number, 0 se 255"
+      }
+     },
+     {
+      "id": "rgb",
+      "label": {
+       "en": "Colour pixel",
+       "hi": "रंगीन पिक्सल",
+       "hinglish": "Colour pixel"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "three numbers: R, G, B",
+       "hi": "तीन संख्याएँ: R, G, B",
+       "hinglish": "teen numbers: R, G, B"
+      }
+     },
+     {
+      "id": "nums",
+      "label": {
+       "en": "What the computer sees",
+       "hi": "कंप्यूटर क्या देखता है",
+       "hinglish": "Computer kya dekhta hai"
+      },
+      "icon": "💻",
+      "note": {
+       "en": "only numbers",
+       "hi": "सिर्फ़ संख्याएँ",
+       "hinglish": "sirf numbers"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "photo",
+      "grid"
+     ],
+     [
+      "grey",
+      "rgb"
+     ],
+     [
+      "nums"
+     ]
+    ],
+    "links": [
+     {
+      "from": "photo",
+      "to": "grid",
+      "label": {
+       "en": "zoom in",
+       "hi": "ज़ूम करो",
+       "hinglish": "zoom in karo"
+      }
+     },
+     {
+      "from": "grid",
+      "to": "grey",
+      "label": {
+       "en": "black and white",
+       "hi": "काला-सफ़ेद",
+       "hinglish": "black and white"
+      }
+     },
+     {
+      "from": "grid",
+      "to": "rgb",
+      "label": {
+       "en": "colour",
+       "hi": "रंगीन",
+       "hinglish": "colour"
+      }
+     },
+     {
+      "from": "grey",
+      "to": "nums",
+      "label": {
+       "en": "numbers",
+       "hi": "संख्याएँ",
+       "hinglish": "numbers"
+      }
+     },
+     {
+      "from": "rgb",
+      "to": "nums",
+      "label": {
+       "en": "numbers",
+       "hi": "संख्याएँ",
+       "hinglish": "numbers"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "To you this is a picture of a mango tree.",
+      "hi": "आपको यह आम के पेड़ की तस्वीर दिखती है।",
+      "hinglish": "Aapko yeh aam ke ped ki tasveer dikhti hai."
+     },
+     "focus": "photo"
+    },
+    {
+     "narration": {
+      "en": "Zoom in and the picture is a grid of tiny squares called pixels.",
+      "hi": "ज़ूम करो तो तस्वीर पिक्सल नाम के छोटे वर्गों की ग्रिड है।",
+      "hinglish": "Zoom karo toh tasveer pixels naam ke tiny squares ka grid hai."
+     },
+     "focus": "grid"
+    },
+    {
+     "narration": {
+      "en": "A grey pixel is one number: 0 is black, 255 is white, in between are greys.",
+      "hi": "ग्रे पिक्सल एक संख्या है: 0 काला, 255 सफ़ेद, बीच में ग्रे।",
+      "hinglish": "Grey pixel ek number hai: 0 black, 255 white, beech mein greys."
+     },
+     "focus": "grey",
+     "values": {
+      "grey": "0 = black, 255 = white"
+     }
+    },
+    {
+     "narration": {
+      "en": "A colour pixel has three numbers: how much red, green and blue.",
+      "hi": "रंगीन पिक्सल में तीन संख्याएँ हैं: कितना लाल, हरा और नीला।",
+      "hinglish": "Colour pixel mein teen numbers hain: kitna red, green aur blue."
+     },
+     "focus": "rgb",
+     "values": {
+      "rgb": "(255, 0, 0) = red"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the computer never sees a mango, only a big table of numbers.",
+      "hi": "इसलिए कंप्यूटर आम नहीं देखता, सिर्फ़ संख्याओं की बड़ी तालिका देखता है।",
+      "hinglish": "Isliye computer aam nahi dekhta, sirf numbers ki badi table dekhta hai."
+     },
+     "focus": "nums"
+    }
+   ]
   },
   {
    "step": 2,

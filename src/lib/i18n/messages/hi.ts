@@ -10342,6 +10342,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.elab.extra.whatif': 'अगर ऐसा हो तो क्या होगा?',
   'fam.elab.view3d': 'उंगली से घुमाओ, ज़ूम के लिए पिंच करो',
   'fam.elab.trySim': 'खुद करके देखो',
+  'fam.elab.simFull': 'पूरी स्क्रीन',
   'fam.elab.simOpen': 'सिमुलेशन खोलो',
   'fam.elab.simFrom': 'सिमुलेशन का स्रोत:',
   'fam.elab.labOpen': 'लैब खोलो',

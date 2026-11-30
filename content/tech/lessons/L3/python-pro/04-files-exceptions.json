@@ -145,12 +145,192 @@
     "hi": "int(\"12\") चलता है, int(\"abc\") से ValueError, 100 / 0 से ZeroDivisionError।",
     "hinglish": "int(\"12\") chalta hai, int(\"abc\") se ValueError, 100 / 0 se ZeroDivisionError."
    },
-   "visual": "anim:error-bubble",
+   "visual": "diagram",
    "narration": {
     "en": "int(\"12\") works, int(\"abc\") raises ValueError, 100 / 0 raises ZeroDivisionError.",
     "hi": "int(\"12\") चलता है, int(\"abc\") से ValueError, 100 / 0 से ZeroDivisionError।",
     "hinglish": "int(\"12\") chalta hai, int(\"abc\") se ValueError, 100 / 0 se ZeroDivisionError."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "try",
+      "label": {
+       "en": "try: block",
+       "hi": "try: block",
+       "hinglish": "try: block"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "code that might fail",
+       "hi": "जो कोड फेल हो सकता है",
+       "hinglish": "jo code fail ho sakta hai"
+      }
+     },
+     {
+      "id": "ok",
+      "label": {
+       "en": "int(\"12\") = 12",
+       "hi": "int(\"12\") = 12",
+       "hinglish": "int(\"12\") = 12"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "works, no error",
+       "hi": "चलता है, कोई error नहीं",
+       "hinglish": "chalta hai, koi error nahi"
+      }
+     },
+     {
+      "id": "val",
+      "label": {
+       "en": "ValueError",
+       "hi": "ValueError",
+       "hinglish": "ValueError"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "int(\"abc\"): text is not a number",
+       "hi": "int(\"abc\"): text संख्या नहीं",
+       "hinglish": "int(\"abc\"): text number nahi"
+      }
+     },
+     {
+      "id": "zero",
+      "label": {
+       "en": "ZeroDivisionError",
+       "hi": "ZeroDivisionError",
+       "hinglish": "ZeroDivisionError"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "100 / 0: cannot divide by zero",
+       "hi": "100 / 0: शून्य से भाग नहीं",
+       "hinglish": "100 / 0: zero se divide nahi"
+      }
+     },
+     {
+      "id": "exc",
+      "label": {
+       "en": "except handler",
+       "hi": "except handler",
+       "hinglish": "except handler"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "catches the error, program goes on",
+       "hi": "error पकड़ता है, प्रोग्राम चलता रहता है",
+       "hinglish": "error pakadta hai, program chalta rehta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "try"
+     ],
+     [
+      "ok",
+      "val",
+      "zero"
+     ],
+     [
+      "exc"
+     ]
+    ],
+    "links": [
+     {
+      "from": "try",
+      "to": "ok",
+      "label": {
+       "en": "fine",
+       "hi": "ठीक",
+       "hinglish": "theek"
+      }
+     },
+     {
+      "from": "try",
+      "to": "val",
+      "label": {
+       "en": "raises",
+       "hi": "उठाता है",
+       "hinglish": "raise karta hai"
+      }
+     },
+     {
+      "from": "try",
+      "to": "zero",
+      "label": {
+       "en": "raises",
+       "hi": "उठाता है",
+       "hinglish": "raise karta hai"
+      }
+     },
+     {
+      "from": "val",
+      "to": "exc",
+      "label": {
+       "en": "caught",
+       "hi": "पकड़ा",
+       "hinglish": "pakda"
+      }
+     },
+     {
+      "from": "zero",
+      "to": "exc",
+      "label": {
+       "en": "caught",
+       "hi": "पकड़ा",
+       "hinglish": "pakda"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "int(\"12\") works and gives 12.",
+      "hi": "int(\"12\") चलता है और 12 देता है।",
+      "hinglish": "int(\"12\") chalta hai aur 12 deta hai."
+     },
+     "focus": "ok",
+     "values": {
+      "ok": "12"
+     }
+    },
+    {
+     "narration": {
+      "en": "int(\"abc\") cannot make a number, so Python raises ValueError.",
+      "hi": "int(\"abc\") संख्या नहीं बना सकता, इसलिए Python ValueError उठाता है।",
+      "hinglish": "int(\"abc\") number nahi bana sakta, isliye Python ValueError raise karta hai."
+     },
+     "focus": "val",
+     "values": {
+      "val": "ValueError"
+     }
+    },
+    {
+     "narration": {
+      "en": "100 / 0 raises ZeroDivisionError.",
+      "hi": "100 / 0 ZeroDivisionError उठाता है।",
+      "hinglish": "100 / 0 ZeroDivisionError raise karta hai."
+     },
+     "focus": "zero",
+     "values": {
+      "zero": "ZeroDivisionError"
+     }
+    },
+    {
+     "narration": {
+      "en": "An except block catches the error and the program does not crash.",
+      "hi": "except block error पकड़ता है और प्रोग्राम क्रैश नहीं होता।",
+      "hinglish": "except block error pakadta hai aur program crash nahi hota."
+     },
+     "focus": "exc",
+     "values": {
+      "exc": "handled"
+     }
+    }
+   ]
   },
   {
    "step": 2,

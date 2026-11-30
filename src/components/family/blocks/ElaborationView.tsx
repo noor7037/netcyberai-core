@@ -99,7 +99,6 @@ function TryIt({ b, w }: { b: Elaboration; w: Words }) {
           {b.try_it.right}
         </p>
       )}
-      {b.sim && <SimCard sim={b.sim} w={w} />}
     </div>
   );
 }
@@ -265,77 +264,45 @@ export function ElaborationView({
           {b.icon && <span aria-hidden="true">{b.icon}</span>}
           {b.term}
         </h2>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-6">
-          <figure
-            data-whiteboard
-            data-whiteboard-step={shown + 1}
-            aria-label={w["fam.elab.board"]}
-            className="hidden self-start rounded-3xl bg-off-white p-3 ring-1 ring-slate/10 lg:sticky lg:top-4 lg:flex lg:flex-col lg:gap-2"
-          >
-            <div
-              data-whiteboard-pic
-              className="cursor-pointer overflow-hidden rounded-2xl bg-white"
-              onClick={() => choose((shown + 1) % ELAB_KEYS.length)}
+        {/* C560 (founder, 30 Nov 2026): the whole width is the answer's. Each step is a full row: on a wide screen its
+            picture and its words side by side, a simulation across the whole row; on a phone, one under the other. */}
+        <ol
+          data-elab-steps
+          aria-label={w["fam.elab.steps"]}
+          className="flex flex-col gap-3"
+        >
+          {ELAB_KEYS.map((k, i) => (
+            <li
+              key={k}
+              data-elab-step={i + 1}
+              data-elab-key={k}
+              data-active={shown === i || undefined}
+              className={`grid gap-3 rounded-2xl px-2 py-3 ring-1 transition-colors sm:rounded-3xl sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-6 ${shown === i ? "bg-lesson-lilac ring-grape/40" : "bg-off-white ring-slate/10"}`}
+              onClick={() => choose(i)}
             >
-              <Pic
-                pic={b.pics[shown] ?? null}
-                n={shown + 1}
-                w={w}
-                className="mx-auto block h-auto max-h-[56vh] w-full object-contain"
-              />
-            </div>
-            <figcaption className="text-base font-semibold text-slate">
-              {b.pics[shown]?.caption}
-            </figcaption>
-            <div className="flex" role="group" aria-label={w["fam.elab.steps"]}>
-              {ELAB_KEYS.map((k, i) => (
-                <button
-                  key={k}
-                  type="button"
-                  data-whiteboard-dot={i + 1}
-                  aria-label={[String(i + 1), label(k)].join('. ')}
-                  aria-current={i === shown ? "step" : undefined}
-                  onClick={() => choose(i)}
-                  className="fam-press group flex min-h-[44px] flex-1 items-center px-0.5"
+              <div className="flex items-center gap-2 lg:col-span-2">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-grape-deep text-base font-black text-white"
                 >
-                  <span className={`h-2 w-full rounded-full group-focus-visible:ring-2 group-focus-visible:ring-ink ${i === shown ? "bg-grape-deep" : "bg-slate/15"}`} />
-                </button>
-              ))}
-            </div>
-          </figure>
-          <ol
-            data-elab-steps
-            aria-label={w["fam.elab.steps"]}
-            className="flex flex-col gap-3 lg:pb-24"
-          >
-            {ELAB_KEYS.map((k, i) => (
-              <li
-                key={k}
-                data-elab-step={i + 1}
-                data-elab-key={k}
-                data-active={shown === i || undefined}
-                className={`flex flex-col gap-2 rounded-2xl px-2 py-3 ring-1 transition-colors sm:rounded-3xl sm:p-3 ${shown === i ? "bg-lesson-lilac ring-grape/40" : "bg-off-white ring-slate/10"}`}
-                onClick={() => choose(i)}
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-grape-deep text-base font-black text-white"
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className="min-w-0 flex-1 break-words text-base font-extrabold text-slate">
-                    {label(k)}
-                  </h3>
+                  {i + 1}
+                </span>
+                <h3 className="min-w-0 flex-1 break-words text-base font-extrabold text-slate lg:text-lg">
+                  {label(k)}
+                </h3>
+              </div>
+              <div className="self-start overflow-hidden rounded-2xl bg-white">
+                <Pic pic={b.pics[i] ?? null} n={i + 1} w={w} className="mx-auto block h-auto max-h-[34vh] w-full object-contain lg:max-h-[52vh]" />
+              </div>
+              <div className="min-w-0 self-start lg:text-lg">{body(k)}</div>
+              {k === "try_it" && b.sim && (
+                <div className="min-w-0 lg:col-span-2">
+                  <SimCard sim={b.sim} w={w} />
                 </div>
-                <div className="overflow-hidden rounded-2xl bg-white lg:hidden">
-                  <Pic pic={b.pics[i] ?? null} n={i + 1} w={w} />
-                </div>
-                {body(k)}
-              </li>
-            ))}
-          </ol>
-        </div>
+              )}
+            </li>
+          ))}
+        </ol>
         {b.checks.length > 0 && (
           <div data-elab-checks className="flex flex-col gap-2">
             <h3 className="text-base font-extrabold text-slate">{w["fam.elab.checks"]}</h3>

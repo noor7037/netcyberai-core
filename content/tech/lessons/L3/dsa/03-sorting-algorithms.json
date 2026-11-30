@@ -145,12 +145,176 @@
     "hi": "बबल सॉर्ट पड़ोसियों की तुलना करके अदला-बदली करता है; बड़े मान अंत तक \"बुलबुले\" बनते हैं। O(n²)।",
     "hinglish": "Bubble sort neighbours compare karke swap karta hai; badi values end tak \"bubble\" karti hain. O(n²)."
    },
-   "visual": "anim:bubble",
+   "visual": "diagram",
    "narration": {
     "en": "Bubble sort compares neighbours and swaps; big values \"bubble\" to the end. O(n²).",
     "hi": "बबल सॉर्ट पड़ोसियों की तुलना करके अदला-बदली करता है; बड़े मान अंत तक \"बुलबुले\" बनते हैं। O(n²)।",
     "hinglish": "Bubble sort neighbours compare karke swap karta hai; badi values end tak \"bubble\" karti hain. O(n²)."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "row",
+      "label": {
+       "en": "5 3 8 1",
+       "hi": "5 3 8 1",
+       "hinglish": "5 3 8 1"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "an unsorted row",
+       "hi": "बिना क्रम की पंक्ति",
+       "hinglish": "bina order ki row"
+      }
+     },
+     {
+      "id": "cmp",
+      "label": {
+       "en": "Compare neighbours",
+       "hi": "पड़ोसियों की तुलना",
+       "hinglish": "Neighbours compare karo"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "is the left one bigger?",
+       "hi": "क्या बायाँ बड़ा है?",
+       "hinglish": "kya left wala bada hai?"
+      }
+     },
+     {
+      "id": "swap",
+      "label": {
+       "en": "Swap",
+       "hi": "अदला-बदली",
+       "hinglish": "Swap"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "if out of order",
+       "hi": "क्रम गलत हो तो",
+       "hinglish": "order galat ho to"
+      }
+     },
+     {
+      "id": "end",
+      "label": {
+       "en": "Biggest at the end",
+       "hi": "सबसे बड़ा अंत में",
+       "hinglish": "Sabse bada end mein"
+      },
+      "icon": "🫧",
+      "note": {
+       "en": "after one pass",
+       "hi": "एक पास के बाद",
+       "hinglish": "ek pass ke baad"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "row"
+     ],
+     [
+      "cmp",
+      "swap"
+     ],
+     [
+      "end"
+     ]
+    ],
+    "links": [
+     {
+      "from": "row",
+      "to": "cmp",
+      "label": {
+       "en": "start at left",
+       "hi": "बाएँ से शुरू",
+       "hinglish": "left se shuru"
+      }
+     },
+     {
+      "from": "cmp",
+      "to": "swap",
+      "label": {
+       "en": "yes",
+       "hi": "हाँ",
+       "hinglish": "haan"
+      }
+     },
+     {
+      "from": "swap",
+      "to": "cmp",
+      "label": {
+       "en": "next pair",
+       "hi": "अगला जोड़ा",
+       "hinglish": "agla pair"
+      }
+     },
+     {
+      "from": "cmp",
+      "to": "end",
+      "label": {
+       "en": "after last pair",
+       "hi": "आख़िरी जोड़े के बाद",
+       "hinglish": "aakhri pair ke baad"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with the unsorted row 5 3 8 1.",
+      "hi": "बिना क्रम की पंक्ति 5 3 8 1 से शुरू करें।",
+      "hinglish": "Bina order ki row 5 3 8 1 se shuru karo."
+     },
+     "focus": "row",
+     "values": {
+      "row": "5 3 8 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Compare the first two: 5 is bigger than 3, so they are out of order.",
+      "hi": "पहले दो की तुलना करें: 5, 3 से बड़ा है, इसलिए क्रम गलत है।",
+      "hinglish": "Pehle do compare karo: 5, 3 se bada hai, isliye order galat hai."
+     },
+     "focus": "cmp"
+    },
+    {
+     "narration": {
+      "en": "Swap them: the row becomes 3 5 8 1.",
+      "hi": "अदला-बदली करें: पंक्ति 3 5 8 1 हो जाती है।",
+      "hinglish": "Swap karo: row 3 5 8 1 ho jaati hai."
+     },
+     "focus": "swap",
+     "values": {
+      "row": "3 5 8 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Move on: 5 and 8 are fine, but 8 and 1 are not, so swap them too.",
+      "hi": "आगे बढ़ें: 5 और 8 ठीक हैं, पर 8 और 1 नहीं, तो उन्हें भी बदलें।",
+      "hinglish": "Aage badho: 5 aur 8 theek hain, par 8 aur 1 nahi, to unhe bhi badlo."
+     },
+     "focus": "cmp",
+     "values": {
+      "row": "3 5 1 8"
+     }
+    },
+    {
+     "narration": {
+      "en": "After one pass the biggest value, 8, has bubbled to the end. Repeat for the rest: O(n²).",
+      "hi": "एक पास के बाद सबसे बड़ा मान 8 अंत तक पहुँच गया। बाकी के लिए दोहराएँ: O(n²)।",
+      "hinglish": "Ek pass ke baad sabse bada value 8 end tak pahunch gaya. Baaki ke liye repeat karo: O(n²)."
+     },
+     "focus": "end",
+     "values": {
+      "end": "8"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +323,167 @@
     "hi": "इंसर्शन सॉर्ट हर नई वस्तु को बाएँ सही जगह खिसकाता है — हाथ में ताश जमाने जैसा। लगभग क्रमबद्ध हो तो बहुत तेज़।",
     "hinglish": "Insertion sort har nayi item ko left sahi jagah khiskaata hai — haath mein taash jamaane jaisa. Lagbhag sorted ho to bahut tez."
    },
-   "visual": "anim:insertion",
+   "visual": "diagram",
    "narration": {
     "en": "Insertion sort slides each new item left into place — like sorting cards in your hand. Very fast if nearly sorted.",
     "hi": "इंसर्शन सॉर्ट हर नई वस्तु को बाएँ सही जगह खिसकाता है — हाथ में ताश जमाने जैसा। लगभग क्रमबद्ध हो तो बहुत तेज़।",
     "hinglish": "Insertion sort har nayi item ko left sahi jagah khiskaata hai — haath mein taash jamaane jaisa. Lagbhag sorted ho to bahut tez."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sorted",
+      "label": {
+       "en": "Sorted part",
+       "hi": "क्रमबद्ध हिस्सा",
+       "hinglish": "Sorted part"
+      },
+      "icon": "🂡",
+      "note": {
+       "en": "like cards already in order in hand",
+       "hi": "जैसे हाथ में पहले से क्रम में पत्ते",
+       "hinglish": "jaise haath mein pehle se order mein patte"
+      }
+     },
+     {
+      "id": "new",
+      "label": {
+       "en": "Next item",
+       "hi": "अगला तत्व",
+       "hinglish": "Agla item"
+      },
+      "icon": "🃏",
+      "note": {
+       "en": "the new card, e.g. 4",
+       "hi": "नया पत्ता, जैसे 4",
+       "hinglish": "naya patta, jaise 4"
+      }
+     },
+     {
+      "id": "slide",
+      "label": {
+       "en": "Slide left",
+       "hi": "बाएँ खिसकाएँ",
+       "hinglish": "Left slide karo"
+      },
+      "icon": "⬅️",
+      "note": {
+       "en": "past every bigger value",
+       "hi": "हर बड़े मान के पार",
+       "hinglish": "har bade value ke paar"
+      }
+     },
+     {
+      "id": "done",
+      "label": {
+       "en": "Right place",
+       "hi": "सही जगह",
+       "hinglish": "Sahi jagah"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "sorted part grew by one",
+       "hi": "क्रमबद्ध हिस्सा एक बढ़ा",
+       "hinglish": "sorted part ek se badha"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sorted",
+      "new"
+     ],
+     [
+      "slide"
+     ],
+     [
+      "done"
+     ]
+    ],
+    "links": [
+     {
+      "from": "new",
+      "to": "slide",
+      "label": {
+       "en": "insert",
+       "hi": "डालें",
+       "hinglish": "daalo"
+      }
+     },
+     {
+      "from": "sorted",
+      "to": "slide",
+      "label": {
+       "en": "compare with",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     },
+     {
+      "from": "slide",
+      "to": "done",
+      "label": {
+       "en": "stop at smaller",
+       "hi": "छोटे पर रुकें",
+       "hinglish": "chhote par ruko"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The left part of the list is already sorted, like cards in your hand: 1 3 6.",
+      "hi": "सूची का बायाँ हिस्सा पहले से क्रमबद्ध है, हाथ के पत्तों जैसा: 1 3 6।",
+      "hinglish": "List ka left hissa pehle se sorted hai, haath ke patton jaisa: 1 3 6."
+     },
+     "focus": "sorted",
+     "values": {
+      "sorted": "1 3 6"
+     }
+    },
+    {
+     "narration": {
+      "en": "Take the next item, 4, like picking up a new card.",
+      "hi": "अगला तत्व 4 लें, नया पत्ता उठाने जैसा।",
+      "hinglish": "Agla item 4 lo, naya patta uthane jaisa."
+     },
+     "focus": "new",
+     "values": {
+      "new": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "Slide it left past 6, because 6 is bigger.",
+      "hi": "उसे 6 के पार बाएँ खिसकाएँ, क्योंकि 6 बड़ा है।",
+      "hinglish": "Use 6 ke paar left khiskao, kyunki 6 bada hai."
+     },
+     "focus": "slide",
+     "values": {
+      "sorted": "1 3 _ 6"
+     }
+    },
+    {
+     "narration": {
+      "en": "Stop when the value on the left is smaller: 4 sits after 3, giving 1 3 4 6.",
+      "hi": "जब बाएँ का मान छोटा हो तो रुकें: 4, 3 के बाद बैठता है, यानी 1 3 4 6।",
+      "hinglish": "Jab left ka value chhota ho to ruko: 4, 3 ke baad baithta hai, yaani 1 3 4 6."
+     },
+     "focus": "done",
+     "values": {
+      "done": "1 3 4 6"
+     }
+    },
+    {
+     "narration": {
+      "en": "On a nearly sorted list most items barely move, so it is very fast.",
+      "hi": "लगभग क्रमबद्ध सूची में ज़्यादातर तत्व मुश्किल से हिलते हैं, इसलिए यह बहुत तेज़ है।",
+      "hinglish": "Lagbhag sorted list mein zyadatar items mushkil se hilte hain, isliye yeh bahut tez hai."
+     },
+     "focus": "done"
+    }
+   ]
   },
   {
    "step": 3,

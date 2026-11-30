@@ -168,12 +168,198 @@
     "hi": "अब परीक्षक बनो: बग वाला प्रोग्राम चलाओ, त्रुटि पढ़ो, एक ग़लत लाइन ठीक करो और फिर चलाओ।",
     "hinglish": "Ab tester bano: buggy program chalao, error padho, ek galat line theek karo aur phir chalao."
    },
-   "visual": "lab:py-tracer",
+   "visual": "diagram",
    "narration": {
     "en": "Test → fix → test again is the heart of software work.",
     "hi": "परीक्षण → सुधार → फिर परीक्षण सॉफ़्टवेयर काम का दिल है।",
     "hinglish": "Test → fix → dobara test software kaam ka dil hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "run",
+      "label": {
+       "en": "Run the buggy program",
+       "hi": "गलती वाला प्रोग्राम चलाओ",
+       "hinglish": "Run the buggy program"
+      },
+      "icon": "▶️",
+      "note": {
+       "en": "see what happens",
+       "hi": "देखो क्या होता है",
+       "hinglish": "dekho kya hota hai"
+      }
+     },
+     {
+      "id": "error",
+      "label": {
+       "en": "Read the error",
+       "hi": "त्रुटि पढ़ो",
+       "hinglish": "Read the error"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "it names the kind and the line",
+       "hi": "वह प्रकार और पंक्ति बताती है",
+       "hinglish": "woh type aur line batati hai"
+      }
+     },
+     {
+      "id": "find",
+      "label": {
+       "en": "Find the wrong line",
+       "hi": "गलत पंक्ति ढूँढो",
+       "hinglish": "Find the wrong line"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "think about why it fails",
+       "hi": "सोचो यह क्यों फेल हुई",
+       "hinglish": "socho yeh kyun fail hui"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "Fix that one line",
+       "hi": "वह एक पंक्ति सुधारो",
+       "hinglish": "Fix that one line"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "change only what is wrong",
+       "hi": "बस जो गलत है वही बदलो",
+       "hinglish": "bas jo galat hai wahi badlo"
+      }
+     },
+     {
+      "id": "pass",
+      "label": {
+       "en": "Test again",
+       "hi": "फिर टेस्ट करो",
+       "hinglish": "Test again"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "does it work now?",
+       "hi": "क्या अब चलता है?",
+       "hinglish": "kya ab chalta hai?"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "run",
+      "error",
+      "find"
+     ],
+     [
+      "fix",
+      "pass"
+     ]
+    ],
+    "links": [
+     {
+      "from": "run",
+      "to": "error",
+      "label": {
+       "en": "fails",
+       "hi": "फेल होता है",
+       "hinglish": "fail hota hai"
+      }
+     },
+     {
+      "from": "error",
+      "to": "find",
+      "label": {
+       "en": "points to",
+       "hi": "इशारा करता है",
+       "hinglish": "point karta hai"
+      }
+     },
+     {
+      "from": "find",
+      "to": "fix",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "fix",
+      "to": "pass",
+      "label": {
+       "en": "re-run",
+       "hi": "फिर चलाओ",
+       "hinglish": "re-run"
+      }
+     },
+     {
+      "from": "pass",
+      "to": "run",
+      "label": {
+       "en": "still wrong? repeat",
+       "hi": "अब भी गलत? दोहराओ",
+       "hinglish": "ab bhi galat? repeat"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Run the buggy program as the tester.",
+      "hi": "टेस्टर बनकर गलती वाला प्रोग्राम चलाओ।",
+      "hinglish": "Tester ban kar buggy program chalao."
+     },
+     "focus": "run",
+     "values": {
+      "run": "crashes"
+     }
+    },
+    {
+     "narration": {
+      "en": "Read the error: the kind of error and the line number.",
+      "hi": "त्रुटि पढ़ो: त्रुटि का प्रकार और पंक्ति संख्या।",
+      "hinglish": "Error padho: error ka type aur line number."
+     },
+     "focus": "error",
+     "values": {
+      "error": "error + line"
+     }
+    },
+    {
+     "narration": {
+      "en": "Look at that line and ask why it fails.",
+      "hi": "उस पंक्ति को देखो और पूछो वह क्यों फेल हुई।",
+      "hinglish": "Us line ko dekho aur pucho woh kyun fail hui."
+     },
+     "focus": "find"
+    },
+    {
+     "narration": {
+      "en": "Fix just that one line.",
+      "hi": "बस वही एक पंक्ति सुधारो।",
+      "hinglish": "Bas wahi ek line sudharo."
+     },
+     "focus": "fix",
+     "values": {
+      "fix": "1 line changed"
+     }
+    },
+    {
+     "narration": {
+      "en": "Test again. If it works, you are done. If not, repeat. Test, fix, test again is the heart of software work.",
+      "hi": "फिर टेस्ट करो। चले तो काम पूरा, नहीं तो दोहराओ। टेस्ट, सुधार, फिर टेस्ट सॉफ़्टवेयर के काम का दिल है।",
+      "hinglish": "Phir test karo. Chale to kaam poora, nahi to repeat. Test, fix, phir test software ke kaam ka dil hai."
+     },
+     "focus": "pass",
+     "values": {
+      "pass": "works"
+     }
+    }
+   ]
   }
  ],
  "play": {

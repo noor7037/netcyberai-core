@@ -145,12 +145,125 @@
     "hi": "fact(4) = 4 × fact(3)। यह अभी पूरा नहीं हो सकता, इसलिए स्टैक पर रुकता है।",
     "hinglish": "fact(4) = 4 × fact(3). Yeh abhi poora nahi ho sakta, isliye stack par rukta hai."
    },
-   "visual": "anim:stack-grow",
+   "visual": "diagram",
    "narration": {
     "en": "fact(4) = 4 × fact(3). It cannot finish yet, so it waits on the stack.",
     "hi": "fact(4) = 4 × fact(3)। यह अभी पूरा नहीं हो सकता, इसलिए स्टैक पर रुकता है।",
     "hinglish": "fact(4) = 4 × fact(3). Yeh abhi poora nahi ho sakta, isliye stack par rukta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "f4",
+      "label": {
+       "en": "fact(4)",
+       "hi": "fact(4)",
+       "hinglish": "fact(4)"
+      },
+      "icon": "4️⃣",
+      "note": {
+       "en": "= 4 × fact(3)",
+       "hi": "= 4 × fact(3)",
+       "hinglish": "= 4 × fact(3)"
+      }
+     },
+     {
+      "id": "f3",
+      "label": {
+       "en": "fact(3)",
+       "hi": "fact(3)",
+       "hinglish": "fact(3)"
+      },
+      "icon": "3️⃣",
+      "note": {
+       "en": "called now, still unknown",
+       "hi": "अभी बुलाया, अभी अज्ञात",
+       "hinglish": "abhi bulaya, abhi unknown"
+      }
+     },
+     {
+      "id": "wait",
+      "label": {
+       "en": "Call stack",
+       "hi": "कॉल स्टैक",
+       "hinglish": "Call stack"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "fact(4) waits underneath",
+       "hi": "fact(4) नीचे इंतज़ार करता है",
+       "hinglish": "fact(4) neeche wait karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "f4"
+     ],
+     [
+      "f3"
+     ],
+     [
+      "wait"
+     ]
+    ],
+    "links": [
+     {
+      "from": "f4",
+      "to": "f3",
+      "label": {
+       "en": "calls",
+       "hi": "बुलाता है",
+       "hinglish": "bulata hai"
+      }
+     },
+     {
+      "from": "f4",
+      "to": "wait",
+      "label": {
+       "en": "paused on",
+       "hi": "रुका है",
+       "hinglish": "ruka hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "fact(4) is 4 × fact(3), but fact(3) is not known yet.",
+      "hi": "fact(4) = 4 × fact(3) है, पर fact(3) अभी ज्ञात नहीं।",
+      "hinglish": "fact(4) = 4 × fact(3) hai, par fact(3) abhi known nahi."
+     },
+     "focus": "f4",
+     "values": {
+      "f4": "4 × ?"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the computer saves fact(4) on the call stack and waits.",
+      "hi": "इसलिए कंप्यूटर fact(4) को कॉल स्टैक पर रखकर इंतज़ार करता है।",
+      "hinglish": "Isliye computer fact(4) ko call stack par rakhkar wait karta hai."
+     },
+     "focus": "wait",
+     "values": {
+      "wait": "fact(4)"
+     }
+    },
+    {
+     "narration": {
+      "en": "It then starts fact(3), which will itself need fact(2).",
+      "hi": "फिर वह fact(3) शुरू करता है, जिसे आगे fact(2) चाहिए।",
+      "hinglish": "Phir woh fact(3) shuru karta hai, jisko aage fact(2) chahiye."
+     },
+     "focus": "f3",
+     "values": {
+      "f3": "3 × ?",
+      "wait": "fact(4)"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -173,12 +286,133 @@
     "hi": "fact(0) आधार स्थिति है: बिना कुछ बुलाए 1 लौटाता है।",
     "hinglish": "fact(0) base case hai: bina kuch bulaaye 1 return karta hai."
    },
-   "visual": "anim:base",
+   "visual": "diagram",
    "narration": {
     "en": "fact(0) is the base case: it returns 1 without calling anything.",
     "hi": "fact(0) आधार स्थिति है: बिना कुछ बुलाए 1 लौटाता है।",
     "hinglish": "fact(0) base case hai: bina kuch bulaaye 1 return karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "f1",
+      "label": {
+       "en": "fact(1)",
+       "hi": "fact(1)",
+       "hinglish": "fact(1)"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "= 1 × fact(0)",
+       "hi": "= 1 × fact(0)",
+       "hinglish": "= 1 × fact(0)"
+      }
+     },
+     {
+      "id": "f0",
+      "label": {
+       "en": "fact(0): base case",
+       "hi": "fact(0): आधार स्थिति",
+       "hinglish": "fact(0): base case"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "returns 1, calls nothing",
+       "hi": "1 लौटाता है, कुछ नहीं बुलाता",
+       "hinglish": "1 return karta hai, kuch nahi bulata"
+      }
+     },
+     {
+      "id": "ret",
+      "label": {
+       "en": "Unwind",
+       "hi": "वापसी",
+       "hinglish": "Unwind"
+      },
+      "icon": "↩️",
+      "note": {
+       "en": "answers flow back up the stack",
+       "hi": "उत्तर स्टैक में वापस ऊपर जाते हैं",
+       "hinglish": "answers stack mein wapas upar jaate hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "f1"
+     ],
+     [
+      "f0"
+     ],
+     [
+      "ret"
+     ]
+    ],
+    "links": [
+     {
+      "from": "f1",
+      "to": "f0",
+      "label": {
+       "en": "calls",
+       "hi": "बुलाता है",
+       "hinglish": "bulata hai"
+      }
+     },
+     {
+      "from": "f0",
+      "to": "ret",
+      "label": {
+       "en": "1",
+       "hi": "1",
+       "hinglish": "1"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "fact(1) needs fact(0) to finish.",
+      "hi": "fact(1) को पूरा होने के लिए fact(0) चाहिए।",
+      "hinglish": "fact(1) ko poora hone ke liye fact(0) chahiye."
+     },
+     "focus": "f1",
+     "values": {
+      "f1": "1 × ?"
+     }
+    },
+    {
+     "narration": {
+      "en": "fact(0) is the base case: it returns 1 and calls nothing, so the chain stops.",
+      "hi": "fact(0) आधार स्थिति है: वह 1 लौटाता है और कुछ नहीं बुलाता, इसलिए श्रृंखला रुकती है।",
+      "hinglish": "fact(0) base case hai: woh 1 return karta hai aur kuch nahi bulata, isliye chain rukti hai."
+     },
+     "focus": "f0",
+     "values": {
+      "f0": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now answers return up the stack: fact(1) = 1, fact(2) = 2, fact(3) = 6, fact(4) = 24.",
+      "hi": "अब उत्तर स्टैक में लौटते हैं: fact(1) = 1, fact(2) = 2, fact(3) = 6, fact(4) = 24।",
+      "hinglish": "Ab answers stack mein lautte hain: fact(1) = 1, fact(2) = 2, fact(3) = 6, fact(4) = 24."
+     },
+     "focus": "ret",
+     "values": {
+      "f1": "1",
+      "ret": "24 at the top"
+     }
+    },
+    {
+     "narration": {
+      "en": "Without a base case the calls would never stop and the stack would overflow.",
+      "hi": "आधार स्थिति के बिना कॉल कभी नहीं रुकते और स्टैक ओवरफ़्लो हो जाता।",
+      "hinglish": "Base case ke bina calls kabhi nahi rukte aur stack overflow ho jaata."
+     },
+     "focus": "f0"
+    }
+   ]
   },
   {
    "step": 4,
