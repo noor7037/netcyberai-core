@@ -161,12 +161,164 @@
     "hi": "लैब में अभ्यास करो: 8 पोस्ट को शेयर ठीक, निजी रखो, या पहले जाँचो में छाँटो।",
     "hinglish": "Lab mein practice karo: 8 posts ko share OK, private rakho, ya pehle check mein sort karo."
    },
-   "visual": "lab:cyber-lab#share",
+   "visual": "diagram",
    "narration": {
     "en": "School ID, live location and OTPs are always private.",
     "hi": "स्कूल ID, लाइव लोकेशन और OTP हमेशा निजी हैं।",
     "hinglish": "School ID, live location aur OTP hamesha private hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "post",
+      "label": {
+       "en": "A post to share",
+       "hi": "साझा करने वाली पोस्ट",
+       "hinglish": "Share karne wali post"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "stop and sort it first",
+       "hi": "पहले रुककर छाँटो",
+       "hinglish": "pehle ruk kar sort karo"
+      }
+     },
+     {
+      "id": "ok",
+      "label": {
+       "en": "OK to share",
+       "hi": "साझा करना ठीक",
+       "hinglish": "Share karna OK"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "a school sports-day photo with friends' consent",
+       "hi": "दोस्तों की सहमति से खेल-दिवस की फ़ोटो",
+       "hinglish": "friends ki consent se sports-day photo"
+      }
+     },
+     {
+      "id": "chk",
+      "label": {
+       "en": "Check first",
+       "hi": "पहले जाँचो",
+       "hinglish": "Pehle check karo"
+      },
+      "icon": "🟡",
+      "note": {
+       "en": "a friend's photo, a rumour",
+       "hi": "दोस्त की फ़ोटो, कोई अफ़वाह",
+       "hinglish": "friend ki photo, ek rumour"
+      }
+     },
+     {
+      "id": "priv",
+      "label": {
+       "en": "Keep private",
+       "hi": "निजी रखो",
+       "hinglish": "Private rakho"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "school ID, live location, OTP",
+       "hi": "स्कूल ID, लाइव लोकेशन, OTP",
+       "hinglish": "school ID, live location, OTP"
+      }
+     },
+     {
+      "id": "foot",
+      "label": {
+       "en": "Digital footprint",
+       "hi": "डिजिटल पदचिह्न",
+       "hinglish": "Digital footprint"
+      },
+      "icon": "👣",
+      "note": {
+       "en": "what stays online and can be copied",
+       "hi": "जो ऑनलाइन रहता और कॉपी हो सकता है",
+       "hinglish": "jo online rehta aur copy ho sakta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "post"
+     ],
+     [
+      "ok",
+      "chk",
+      "priv"
+     ],
+     [
+      "foot"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ok",
+      "to": "foot",
+      "label": {
+       "en": "adds to",
+       "hi": "में जुड़ता है",
+       "hinglish": "mein judta hai"
+      }
+     },
+     {
+      "from": "chk",
+      "to": "foot",
+      "label": {
+       "en": "may add to",
+       "hi": "जुड़ सकता है",
+       "hinglish": "judh sakta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Before posting, ask: where does this go, and who can copy it?",
+      "hi": "पोस्ट करने से पहले पूछो: यह कहाँ जाएगा और इसे कौन कॉपी कर सकता है?",
+      "hinglish": "Post karne se pehle poocho: yeh kahan jaayega aur ise kaun copy kar sakta hai?"
+     },
+     "focus": "post"
+    },
+    {
+     "narration": {
+      "en": "Safe things, shared with permission, go in the green group.",
+      "hi": "सुरक्षित चीज़ें, अनुमति के साथ, हरे समूह में जाती हैं।",
+      "hinglish": "Safe cheezein, permission ke saath, green group mein jaati hain."
+     },
+     "focus": "ok"
+    },
+    {
+     "narration": {
+      "en": "Anything that involves someone else or may be untrue goes to check first.",
+      "hi": "जिसमें कोई और शामिल है या जो गलत हो सकता है, वह पहले जाँच में जाता है।",
+      "hinglish": "Jisme koi aur involved hai ya jo galat ho sakta hai, woh pehle check mein jaata hai."
+     },
+     "focus": "chk"
+    },
+    {
+     "narration": {
+      "en": "School ID, live location and OTPs are always private.",
+      "hi": "स्कूल ID, लाइव लोकेशन और OTP हमेशा निजी हैं।",
+      "hinglish": "School ID, live location aur OTPs hamesha private hain."
+     },
+     "focus": "priv",
+     "values": {
+      "priv": "always private"
+     }
+    },
+    {
+     "narration": {
+      "en": "Everything you do share adds to your footprint, which is hard to erase.",
+      "hi": "जो भी साझा करते हो वह आपके पदचिह्न में जुड़ता है, जिसे मिटाना कठिन है।",
+      "hinglish": "Jo bhi share karte ho woh aapke footprint mein judta hai, jise mitana mushkil hai."
+     },
+     "focus": "foot"
+    }
+   ]
   },
   {
    "step": 3,

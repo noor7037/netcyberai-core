@@ -147,12 +147,148 @@
     "hi": "एक लॉगिन पाठ जोड़कर SQL बनाता है: \"…WHERE name = '\" + input + \"'\"। इनपुट तय करता है कि उद्धरण कहाँ ख़त्म हो।",
     "hinglish": "Ek login text jodkar SQL banata hai: \"…WHERE name = '\" + input + \"'\". Input tay karta hai ki quote kahan khatam ho."
    },
-   "visual": "anim:sqli-glue",
+   "visual": "diagram",
    "narration": {
     "en": "A login builds SQL by gluing text: \"…WHERE name = '\" + input + \"'\". The input decides where the quote ends.",
     "hi": "एक लॉगिन पाठ जोड़कर SQL बनाता है: \"…WHERE name = '\" + input + \"'\"। इनपुट तय करता है कि उद्धरण कहाँ ख़त्म हो।",
     "hinglish": "Ek login text jodkar SQL banata hai: \"…WHERE name = '\" + input + \"'\". Input tay karta hai ki quote kahan khatam ho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "input",
+      "label": {
+       "en": "user input",
+       "hi": "उपयोगकर्ता का input",
+       "hinglish": "user input"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "typed into the login box",
+       "hi": "login box में लिखा",
+       "hinglish": "login box mein likha"
+      }
+     },
+     {
+      "id": "glue",
+      "label": {
+       "en": "string glue",
+       "hi": "string जोड़ना",
+       "hinglish": "string glue"
+      },
+      "icon": "🧷",
+      "note": {
+       "en": "\"…WHERE name = '\" + input + \"'\"",
+       "hi": "\"…WHERE name = '\" + input + \"'\"",
+       "hinglish": "\"…WHERE name = '\" + input + \"'\""
+      }
+     },
+     {
+      "id": "sql",
+      "label": {
+       "en": "final SQL text",
+       "hi": "अंतिम SQL text",
+       "hinglish": "final SQL text"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "data and code mixed in one string",
+       "hi": "डेटा और कोड एक string में मिले",
+       "hinglish": "data aur code ek string mein mile"
+      }
+     },
+     {
+      "id": "db",
+      "label": {
+       "en": "database",
+       "hi": "database",
+       "hinglish": "database"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "cannot tell data from code",
+       "hi": "डेटा और कोड में फ़र्क़ नहीं कर पाता",
+       "hinglish": "data aur code mein fark nahi kar paata"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "input",
+      "glue"
+     ],
+     [
+      "sql",
+      "db"
+     ]
+    ],
+    "links": [
+     {
+      "from": "input",
+      "to": "glue",
+      "label": {
+       "en": "inserted",
+       "hi": "जोड़ा गया",
+       "hinglish": "joda gaya"
+      }
+     },
+     {
+      "from": "glue",
+      "to": "sql",
+      "label": {
+       "en": "builds",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     },
+     {
+      "from": "sql",
+      "to": "db",
+      "label": {
+       "en": "executed",
+       "hi": "चलाया जाता है",
+       "hinglish": "execute hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The login form sends whatever the user typed. Treat it as untrusted.",
+      "hi": "login form वही भेजता है जो उपयोगकर्ता ने लिखा। इसे अविश्वसनीय मानो।",
+      "hinglish": "Login form wahi bhejta hai jo user ne likha. Ise untrusted maano."
+     },
+     "focus": "input"
+    },
+    {
+     "narration": {
+      "en": "The code glues that text into the middle of a SQL string.",
+      "hi": "कोड उस text को SQL string के बीच में चिपका देता है।",
+      "hinglish": "Code us text ko SQL string ke beech mein chipka deta hai."
+     },
+     "focus": "glue"
+    },
+    {
+     "narration": {
+      "en": "Now the input decides where the quote ends, so data can become code.",
+      "hi": "अब input तय करता है कि quote कहाँ खत्म हो, इसलिए डेटा कोड बन सकता है।",
+      "hinglish": "Ab input tay karta hai ki quote kahan khatam ho, isliye data code ban sakta hai."
+     },
+     "focus": "sql",
+     "values": {
+      "sql": "data mixed with code"
+     }
+    },
+    {
+     "narration": {
+      "en": "The database simply runs the whole string. The fix is to keep them apart.",
+      "hi": "database पूरी string चला देता है। इलाज है इन्हें अलग रखना।",
+      "hinglish": "Database poori string chala deta hai. Ilaaj hai inhe alag rakhna."
+     },
+     "focus": "db"
+    }
+   ]
   },
   {
    "step": 2,
@@ -161,12 +297,186 @@
     "hi": "' OR '1'='1 जैसा इनपुट उद्धरण बंद करके हमेशा सच शर्त जोड़ता है — डेटाबेस हर उपयोगकर्ता लौटा देता है।",
     "hinglish": "' OR '1'='1 jaisa input quote band karke hamesha sach condition jodta hai — database har user lauta deta hai."
    },
-   "visual": "anim:sqli-true",
+   "visual": "diagram",
    "narration": {
     "en": "Input like ' OR '1'='1 closes the quote and adds a condition that is always true — the database returns every user.",
     "hi": "' OR '1'='1 जैसा इनपुट उद्धरण बंद करके हमेशा सच शर्त जोड़ता है — डेटाबेस हर उपयोगकर्ता लौटा देता है।",
     "hinglish": "' OR '1'='1 jaisa input quote band karke hamesha sach condition jodta hai — database har user lauta deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "input",
+      "label": {
+       "en": "input: ' OR '1'='1",
+       "hi": "input: ' OR '1'='1",
+       "hinglish": "input: ' OR '1'='1"
+      },
+      "icon": "⌨️",
+      "note": {
+       "en": "a defender studies this pattern",
+       "hi": "रक्षक इस पैटर्न को पढ़ते हैं",
+       "hinglish": "defenders is pattern ko padhte hain"
+      }
+     },
+     {
+      "id": "quote",
+      "label": {
+       "en": "closes the quote",
+       "hi": "quote बंद करता है",
+       "hinglish": "closes the quote"
+      },
+      "icon": "✂️",
+      "note": {
+       "en": "the name check ends early",
+       "hi": "नाम की जाँच जल्दी खत्म",
+       "hinglish": "name check jaldi khatam"
+      }
+     },
+     {
+      "id": "cond",
+      "label": {
+       "en": "'1'='1' is always true",
+       "hi": "'1'='1' हमेशा सही है",
+       "hinglish": "'1'='1' hamesha true"
+      },
+      "icon": "✔️",
+      "note": {
+       "en": "the WHERE test passes for every row",
+       "hi": "WHERE जाँच हर पंक्ति पर पास",
+       "hinglish": "WHERE test har row par pass"
+      }
+     },
+     {
+      "id": "all",
+      "label": {
+       "en": "all users returned",
+       "hi": "सारे उपयोगकर्ता लौटे",
+       "hinglish": "all users returned"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "login would wrongly succeed",
+       "hi": "लॉगिन ग़लत ढंग से सफल",
+       "hinglish": "login galat tarah se succeed"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "parameterised query",
+       "hi": "parameterised query",
+       "hinglish": "parameterised query"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "input is only ever data",
+       "hi": "input सिर्फ़ डेटा रहता है",
+       "hinglish": "input sirf data rehta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "input",
+      "quote",
+      "cond"
+     ],
+     [
+      "all",
+      "fix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "input",
+      "to": "quote",
+      "label": {
+       "en": "first part",
+       "hi": "पहला हिस्सा",
+       "hinglish": "pehla hissa"
+      }
+     },
+     {
+      "from": "input",
+      "to": "cond",
+      "label": {
+       "en": "second part",
+       "hi": "दूसरा हिस्सा",
+       "hinglish": "doosra hissa"
+      }
+     },
+     {
+      "from": "cond",
+      "to": "all",
+      "label": {
+       "en": "every row",
+       "hi": "हर पंक्ति",
+       "hinglish": "har row"
+      }
+     },
+     {
+      "from": "fix",
+      "to": "input",
+      "label": {
+       "en": "treats as plain text",
+       "hi": "सादा text मानता है",
+       "hinglish": "plain text maanta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The text contains a quote followed by an OR condition.",
+      "hi": "text में quote और उसके बाद OR शर्त है।",
+      "hinglish": "Text mein quote aur uske baad OR condition hai."
+     },
+     "focus": "input"
+    },
+    {
+     "narration": {
+      "en": "The quote ends the name early, so the rest is read as SQL.",
+      "hi": "quote नाम को जल्दी खत्म कर देता है, इसलिए बाकी SQL पढ़ा जाता है।",
+      "hinglish": "Quote naam ko jaldi khatam kar deta hai, isliye baaki SQL padha jaata hai."
+     },
+     "focus": "quote"
+    },
+    {
+     "narration": {
+      "en": "'1'='1' is always true, so the WHERE test passes for every row.",
+      "hi": "'1'='1' हमेशा सही है, इसलिए WHERE जाँच हर पंक्ति पर पास होती है।",
+      "hinglish": "'1'='1' hamesha true hai, isliye WHERE test har row par pass hota hai."
+     },
+     "focus": "cond",
+     "values": {
+      "cond": "true"
+     }
+    },
+    {
+     "narration": {
+      "en": "The database returns every user. This is the bug to prevent.",
+      "hi": "database हर उपयोगकर्ता लौटाता है। यही bug रोकना है।",
+      "hinglish": "Database har user return karta hai. Yahi bug rokna hai."
+     },
+     "focus": "all",
+     "values": {
+      "all": "every user"
+     }
+    },
+    {
+     "narration": {
+      "en": "A parameterised query sends the input separately, so the quote is just a character.",
+      "hi": "parameterised query input को अलग भेजती है, इसलिए quote सिर्फ़ एक अक्षर है।",
+      "hinglish": "Parameterised query input ko alag bhejti hai, isliye quote sirf ek character hai."
+     },
+     "focus": "fix",
+     "values": {
+      "fix": "no match, no leak"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -189,12 +499,171 @@
     "hi": "XSS HTML में वही ग़लती है: <script> वाली टिप्पणी हर पाठक के लिए चलती है जब तक पेज उसे पाठ की तरह एन्कोड न करे।",
     "hinglish": "XSS HTML mein wahi galti hai: <script> wala comment har reader ke liye chalta hai jab tak page use text ki tarah encode na kare."
    },
-   "visual": "anim:xss-comment",
+   "visual": "diagram",
    "narration": {
     "en": "XSS is the same mistake in HTML: a comment containing <script> runs for every reader unless the page encodes it as text.",
     "hi": "XSS HTML में वही ग़लती है: <script> वाली टिप्पणी हर पाठक के लिए चलती है जब तक पेज उसे पाठ की तरह एन्कोड न करे।",
     "hinglish": "XSS HTML mein wahi galti hai: <script> wala comment har reader ke liye chalta hai jab tak page use text ki tarah encode na kare."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "comment",
+      "label": {
+       "en": "comment with <script>",
+       "hi": "<script> वाली टिप्पणी",
+       "hinglish": "comment with <script>"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "stored on the page",
+       "hi": "पेज पर रखी जाती है",
+       "hinglish": "page par store hoti hai"
+      }
+     },
+     {
+      "id": "page",
+      "label": {
+       "en": "page builds HTML",
+       "hi": "पेज HTML बनाता है",
+       "hinglish": "page builds HTML"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "puts the comment inside",
+       "hi": "टिप्पणी अंदर रखता है",
+       "hinglish": "comment andar rakhta hai"
+      }
+     },
+     {
+      "id": "enc",
+      "label": {
+       "en": "HTML encoding",
+       "hi": "HTML encoding",
+       "hinglish": "HTML encoding"
+      },
+      "icon": "🔡",
+      "note": {
+       "en": "< becomes &lt;, shown as text",
+       "hi": "< बनता है &lt;, text दिखता है",
+       "hinglish": "< banta hai &lt;, text dikhta hai"
+      }
+     },
+     {
+      "id": "reader",
+      "label": {
+       "en": "every reader's browser",
+       "hi": "हर पाठक का browser",
+       "hinglish": "har reader ka browser"
+      },
+      "icon": "👀",
+      "note": {
+       "en": "runs script if it is raw HTML",
+       "hi": "raw HTML हो तो script चलाता है",
+       "hinglish": "raw HTML ho to script chalata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "comment",
+      "page"
+     ],
+     [
+      "enc",
+      "reader"
+     ]
+    ],
+    "links": [
+     {
+      "from": "comment",
+      "to": "page",
+      "label": {
+       "en": "inserted",
+       "hi": "डाली गई",
+       "hinglish": "daali gayi"
+      }
+     },
+     {
+      "from": "page",
+      "to": "reader",
+      "label": {
+       "en": "raw HTML runs",
+       "hi": "raw HTML चलता है",
+       "hinglish": "raw HTML chalta hai"
+      }
+     },
+     {
+      "from": "enc",
+      "to": "reader",
+      "label": {
+       "en": "only text shown",
+       "hi": "सिर्फ़ text दिखता है",
+       "hinglish": "sirf text dikhta hai"
+      }
+     },
+     {
+      "from": "page",
+      "to": "enc",
+      "label": {
+       "en": "fix",
+       "hi": "इलाज",
+       "hinglish": "fix"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A comment contains <script> instead of plain words.",
+      "hi": "टिप्पणी में सादे शब्दों की जगह <script> है।",
+      "hinglish": "Comment mein plain words ki jagah <script> hai."
+     },
+     "focus": "comment"
+    },
+    {
+     "narration": {
+      "en": "If the page puts it into HTML as it is, the browser sees real code.",
+      "hi": "पेज उसे जैसा है वैसा HTML में डाले तो browser असली कोड देखता है।",
+      "hinglish": "Page ise jaisa hai waisa HTML mein daale to browser real code dekhta hai."
+     },
+     "focus": "page"
+    },
+    {
+     "narration": {
+      "en": "Then the script runs for every reader. This is XSS, the same mistake as SQL injection.",
+      "hi": "तब script हर पाठक के लिए चलती है। यह XSS है, SQL injection जैसी ही ग़लती।",
+      "hinglish": "Tab script har reader ke liye chalti hai. Yeh XSS hai, SQL injection jaisi hi galti."
+     },
+     "focus": "reader",
+     "values": {
+      "reader": "script runs: bad"
+     }
+    },
+    {
+     "narration": {
+      "en": "The fix: encode the comment, so < becomes &lt;.",
+      "hi": "इलाज: टिप्पणी को encode करो, ताकि < बने &lt;।",
+      "hinglish": "Fix: comment ko encode karo, taaki < bane &lt;."
+     },
+     "focus": "enc",
+     "values": {
+      "enc": "&lt;script&gt;"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now the browser shows it as harmless text.",
+      "hi": "अब browser इसे हानिरहित text के रूप में दिखाता है।",
+      "hinglish": "Ab browser ise harmless text ke roop mein dikhata hai."
+     },
+     "focus": "reader",
+     "values": {
+      "reader": "shown as text: safe"
+     }
+    }
+   ]
   }
  ],
  "play": {

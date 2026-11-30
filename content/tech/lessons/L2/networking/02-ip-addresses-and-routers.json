@@ -232,12 +232,190 @@
     "hi": "राउटर हर पैकेट का गंतव्य पता पढ़कर उसे एक क़दम आगे भेजते हैं, जैसे डाकघर चिट्ठी आगे बढ़ाते हैं।",
     "hinglish": "Routers har packet ka destination address padh ke usse ek hop aage bhejte hain, jaise post offices chitthi aage badhaate hain."
    },
-   "visual": "lab:packet-tracer",
+   "visual": "diagram",
    "narration": {
     "en": "No single router knows the whole route — each only knows the best next step.",
     "hi": "कोई एक राउटर पूरा रास्ता नहीं जानता — हर एक केवल अगला सबसे अच्छा कदम जानता है।",
     "hinglish": "Kisi ek router ko poora raasta nahi pata — har ek sirf agla best step jaanta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "phone",
+      "label": {
+       "en": "Your phone",
+       "hi": "आपका फ़ोन",
+       "hinglish": "Your phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "sends a packet",
+       "hi": "एक पैकेट भेजता है",
+       "hinglish": "ek packet bhejta hai"
+      }
+     },
+     {
+      "id": "r1",
+      "label": {
+       "en": "Router 1",
+       "hi": "राउटर 1",
+       "hinglish": "Router 1"
+      },
+      "icon": "📡",
+      "note": {
+       "en": "your home router",
+       "hi": "आपका घर का राउटर",
+       "hinglish": "aapka ghar ka router"
+      }
+     },
+     {
+      "id": "r2",
+      "label": {
+       "en": "Router 2",
+       "hi": "राउटर 2",
+       "hinglish": "Router 2"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "an ISP router",
+       "hi": "ISP का राउटर",
+       "hinglish": "ISP ka router"
+      }
+     },
+     {
+      "id": "r3",
+      "label": {
+       "en": "Router 3",
+       "hi": "राउटर 3",
+       "hinglish": "Router 3"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "closer to the server",
+       "hi": "सर्वर के पास",
+       "hinglish": "server ke paas"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "Server",
+       "hi": "सर्वर",
+       "hinglish": "Server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "address 203.0.113.9",
+       "hi": "पता 203.0.113.9",
+       "hinglish": "address 203.0.113.9"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "phone",
+      "r1",
+      "r2",
+      "r3",
+      "server"
+     ]
+    ],
+    "links": [
+     {
+      "from": "phone",
+      "to": "r1",
+      "label": {
+       "en": "hop 1",
+       "hi": "हॉप 1",
+       "hinglish": "hop 1"
+      }
+     },
+     {
+      "from": "r1",
+      "to": "r2",
+      "label": {
+       "en": "hop 2",
+       "hi": "हॉप 2",
+       "hinglish": "hop 2"
+      }
+     },
+     {
+      "from": "r2",
+      "to": "r3",
+      "label": {
+       "en": "hop 3",
+       "hi": "हॉप 3",
+       "hinglish": "hop 3"
+      }
+     },
+     {
+      "from": "r3",
+      "to": "server",
+      "label": {
+       "en": "delivered",
+       "hi": "पहुँचा",
+       "hinglish": "pahuncha"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The packet carries one destination address: 203.0.113.9.",
+      "hi": "पैकेट पर एक गंतव्य पता है: 203.0.113.9।",
+      "hinglish": "Packet par ek destination address hai: 203.0.113.9."
+     },
+     "focus": "phone",
+     "values": {
+      "phone": "to 203.0.113.9"
+     }
+    },
+    {
+     "narration": {
+      "en": "Router 1 reads the address, checks its table and sends it to the next router. It does not know the whole route.",
+      "hi": "राउटर 1 पता पढ़ता है, अपनी तालिका देखता है और अगले राउटर को भेजता है। उसे पूरा रास्ता नहीं पता।",
+      "hinglish": "Router 1 address padhta hai, apni table dekhta hai aur next router ko bhejta hai. Use poora route nahi pata."
+     },
+     "focus": "r1",
+     "values": {
+      "r1": "next: R2"
+     }
+    },
+    {
+     "narration": {
+      "en": "Router 2 does the same: one hop closer.",
+      "hi": "राउटर 2 भी यही करता है: एक हॉप और पास।",
+      "hinglish": "Router 2 bhi yahi karta hai: ek hop aur paas."
+     },
+     "focus": "r2",
+     "values": {
+      "r2": "next: R3"
+     }
+    },
+    {
+     "narration": {
+      "en": "Router 3 sees that the server is directly connected to it.",
+      "hi": "राउटर 3 देखता है कि सर्वर सीधे उससे जुड़ा है।",
+      "hinglish": "Router 3 dekhta hai ki server seedha usse juda hai."
+     },
+     "focus": "r3",
+     "values": {
+      "r3": "next: server"
+     }
+    },
+    {
+     "narration": {
+      "en": "The packet arrives. Each router knew only the best next step, like post offices passing a letter.",
+      "hi": "पैकेट पहुँच गया। हर राउटर बस अगला सबसे अच्छा कदम जानता था, जैसे डाकघर चिट्ठी आगे बढ़ाते हैं।",
+      "hinglish": "Packet pahunch gaya. Har router bas best next step jaanta tha, jaise post offices chitthi aage badhate hain."
+     },
+     "focus": "server",
+     "values": {
+      "server": "received"
+     }
+    }
+   ]
   }
  ],
  "play": {

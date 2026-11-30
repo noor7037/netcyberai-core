@@ -159,12 +159,226 @@
     "hi": "पाँच ख़तरे के संकेत देखो: जल्दबाज़ी, अनजान भेजने वाला, अजीब लिंक, PIN/OTP/पासवर्ड की माँग, और सच होने से अच्छा ऑफ़र।",
     "hinglish": "Paanch red flags dekho: urgency, anjaan sender, ajeeb link, PIN/OTP/password ki maang, aur sach hone se achha offer."
    },
-   "visual": "lab:scam-inbox",
+   "visual": "diagram",
    "narration": {
     "en": "Tap the suspicious parts of each message in the lab to reveal the flags.",
     "hi": "लैब में हर संदेश के संदिग्ध हिस्से दबाकर संकेत देखो।",
     "hinglish": "Lab mein har message ke shaky parts tap karo aur flags dekho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "msg",
+      "label": {
+       "en": "Suspicious message",
+       "hi": "संदिग्ध संदेश",
+       "hinglish": "Suspicious message"
+      },
+      "icon": "✉️",
+      "note": {
+       "en": "check it before you act",
+       "hi": "कुछ करने से पहले जाँचो",
+       "hinglish": "kuch karne se pehle check karo"
+      }
+     },
+     {
+      "id": "urg",
+      "label": {
+       "en": "Urgency",
+       "hi": "जल्दबाज़ी",
+       "hinglish": "Urgency"
+      },
+      "icon": "⏰",
+      "note": {
+       "en": "\"Act within 1 hour!\"",
+       "hi": "\"1 घंटे में करो!\"",
+       "hinglish": "\"1 ghante mein karo!\""
+      }
+     },
+     {
+      "id": "send",
+      "label": {
+       "en": "Unknown sender",
+       "hi": "अनजान भेजने वाला",
+       "hinglish": "Unknown sender"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "not in your contacts",
+       "hi": "आपके संपर्क में नहीं",
+       "hinglish": "aapke contacts mein nahi"
+      }
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Strange link",
+       "hi": "अजीब लिंक",
+       "hinglish": "Strange link"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "domain does not match the company",
+       "hi": "डोमेन कंपनी से मेल नहीं खाता",
+       "hinglish": "domain company se match nahi karta"
+      }
+     },
+     {
+      "id": "pin",
+      "label": {
+       "en": "Asks PIN / OTP / password",
+       "hi": "PIN / OTP / पासवर्ड माँगता है",
+       "hinglish": "PIN / OTP / password maangta hai"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "real banks never ask",
+       "hi": "असली बैंक कभी नहीं माँगते",
+       "hinglish": "real banks kabhi nahi maangte"
+      }
+     },
+     {
+      "id": "deal",
+      "label": {
+       "en": "Too good to be true",
+       "hi": "बहुत अच्छा ऑफ़र",
+       "hinglish": "Too good to be true"
+      },
+      "icon": "🎁",
+      "note": {
+       "en": "free prize, huge cashback",
+       "hi": "मुफ़्त इनाम, भारी कैशबैक",
+       "hinglish": "free prize, huge cashback"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "msg"
+     ],
+     [
+      "urg",
+      "send",
+      "link"
+     ],
+     [
+      "pin",
+      "deal"
+     ]
+    ],
+    "links": [
+     {
+      "from": "msg",
+      "to": "urg",
+      "label": {
+       "en": "flag 1",
+       "hi": "निशान 1",
+       "hinglish": "flag 1"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "send",
+      "label": {
+       "en": "flag 2",
+       "hi": "निशान 2",
+       "hinglish": "flag 2"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "link",
+      "label": {
+       "en": "flag 3",
+       "hi": "निशान 3",
+       "hinglish": "flag 3"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "pin",
+      "label": {
+       "en": "flag 4",
+       "hi": "निशान 4",
+       "hinglish": "flag 4"
+      }
+     },
+     {
+      "from": "msg",
+      "to": "deal",
+      "label": {
+       "en": "flag 5",
+       "hi": "निशान 5",
+       "hinglish": "flag 5"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Before replying, read the message slowly and hunt for five red flags.",
+      "hi": "जवाब देने से पहले संदेश धीरे पढ़ो और पाँच लाल झंडे खोजो।",
+      "hinglish": "Reply karne se pehle message dheere padho aur paanch red flags dhoondo."
+     },
+     "focus": "msg"
+    },
+    {
+     "narration": {
+      "en": "Flag one is urgency: scammers want you to act before you think.",
+      "hi": "पहला निशान जल्दबाज़ी है: ठग चाहते हैं कि आप सोचने से पहले करें।",
+      "hinglish": "Pehla flag urgency hai: scammers chahte hain aap sochne se pehle karo."
+     },
+     "focus": "urg",
+     "values": {
+      "urg": "flag"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flag two is a sender you do not know.",
+      "hi": "दूसरा निशान अनजान भेजने वाला है।",
+      "hinglish": "Doosra flag aisa sender hai jise aap nahi jaante."
+     },
+     "focus": "send",
+     "values": {
+      "send": "flag"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flag three is a link whose domain is not the real company's.",
+      "hi": "तीसरा निशान ऐसा लिंक है जिसका डोमेन असली कंपनी का नहीं।",
+      "hinglish": "Teesra flag aisa link hai jiska domain real company ka nahi."
+     },
+     "focus": "link",
+     "values": {
+      "link": "flag"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flag four is a request for your PIN, OTP or password, which nobody honest asks for.",
+      "hi": "चौथा निशान PIN, OTP या पासवर्ड की माँग है, जो कोई ईमानदार नहीं माँगता।",
+      "hinglish": "Chautha flag PIN, OTP ya password ki maang hai, jo koi honest nahi maangta."
+     },
+     "focus": "pin",
+     "values": {
+      "pin": "flag"
+     }
+    },
+    {
+     "narration": {
+      "en": "Flag five is an offer too good to be true; one flag is enough to stop and check.",
+      "hi": "पाँचवाँ निशान बहुत अच्छा ऑफ़र है; एक भी निशान रुककर जाँचने के लिए काफ़ी है।",
+      "hinglish": "Paanchwa flag too-good-to-be-true offer hai; ek bhi flag ruk kar check karne ke liye kaafi hai."
+     },
+     "focus": "deal",
+     "values": {
+      "deal": "flag"
+     }
+    }
+   ]
   },
   {
    "step": 3,

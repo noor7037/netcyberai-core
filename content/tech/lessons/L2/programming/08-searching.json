@@ -153,12 +153,180 @@
     "hi": "रैखिक खोज: मिलने तक हर चीज़ देखो — जैसे नोटबुक का हर पन्ना।",
     "hinglish": "Linear search: milne tak har item dekho — jaise notebook ka har page."
    },
-   "visual": "lab:py-tracer#linear",
+   "visual": "diagram",
    "narration": {
     "en": "Easy and works on any list, but slow on huge lists.",
     "hi": "आसान और किसी भी लिस्ट पर चलती है, पर बहुत बड़ी लिस्ट पर धीमी।",
     "hinglish": "Aasaan aur kisi bhi list pe chalta hai, par badi lists pe slow."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "List",
+       "hi": "सूची",
+       "hinglish": "List"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "[14, 7, 31, 22, 9]",
+       "hi": "[14, 7, 31, 22, 9]",
+       "hinglish": "[14, 7, 31, 22, 9]"
+      }
+     },
+     {
+      "id": "look",
+      "label": {
+       "en": "Look at one item",
+       "hi": "एक आइटम देखो",
+       "hinglish": "Look at one item"
+      },
+      "icon": "👉",
+      "note": {
+       "en": "starting from the first",
+       "hi": "पहले से शुरू करके",
+       "hinglish": "pehle se shuru karke"
+      }
+     },
+     {
+      "id": "cmp",
+      "label": {
+       "en": "Equal to the target?",
+       "hi": "क्या लक्ष्य के बराबर?",
+       "hinglish": "Equal to the target?"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "target = 22",
+       "hi": "लक्ष्य = 22",
+       "hinglish": "target = 22"
+      }
+     },
+     {
+      "id": "found",
+      "label": {
+       "en": "Found",
+       "hi": "मिल गया",
+       "hinglish": "Found"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "stop and report the position",
+       "hi": "रुको और स्थान बताओ",
+       "hinglish": "ruko aur position batao"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list",
+      "look",
+      "cmp",
+      "found"
+     ]
+    ],
+    "links": [
+     {
+      "from": "list",
+      "to": "look",
+      "label": {
+       "en": "one by one",
+       "hi": "एक-एक करके",
+       "hinglish": "ek-ek karke"
+      }
+     },
+     {
+      "from": "look",
+      "to": "cmp",
+      "label": {
+       "en": "check",
+       "hi": "जाँचो",
+       "hinglish": "check"
+      }
+     },
+     {
+      "from": "cmp",
+      "to": "found",
+      "label": {
+       "en": "yes",
+       "hi": "हाँ",
+       "hinglish": "haan"
+      }
+     },
+     {
+      "from": "cmp",
+      "to": "look",
+      "label": {
+       "en": "no: next item",
+       "hi": "नहीं: अगला आइटम",
+       "hinglish": "nahi: next item"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We look for 22 in [14, 7, 31, 22, 9], starting at the first item.",
+      "hi": "हम [14, 7, 31, 22, 9] में 22 ढूँढते हैं, पहले आइटम से शुरू करके।",
+      "hinglish": "Hum [14, 7, 31, 22, 9] mein 22 dhundte hain, pehle item se shuru karke."
+     },
+     "focus": "list",
+     "values": {
+      "list": "target 22"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 1 is 14.",
+      "hi": "आइटम 1 है 14।",
+      "hinglish": "Item 1 hai 14."
+     },
+     "focus": "look",
+     "values": {
+      "look": "14",
+      "cmp": "14 ≠ 22"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 2 is 7, not equal either.",
+      "hi": "आइटम 2 है 7, यह भी बराबर नहीं।",
+      "hinglish": "Item 2 hai 7, yeh bhi equal nahi."
+     },
+     "focus": "look",
+     "values": {
+      "look": "7",
+      "cmp": "7 ≠ 22"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 3 is 31, still not equal.",
+      "hi": "आइटम 3 है 31, फिर भी बराबर नहीं।",
+      "hinglish": "Item 3 hai 31, phir bhi equal nahi."
+     },
+     "focus": "look",
+     "values": {
+      "look": "31",
+      "cmp": "31 ≠ 22"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 4 is 22, so it is found after 4 checks. This works on any list but is slow for huge ones.",
+      "hi": "आइटम 4 है 22, तो 4 जाँचों के बाद मिल गया। यह किसी भी सूची पर चलता है पर बहुत बड़ी सूची में धीमा है।",
+      "hinglish": "Item 4 hai 22, to 4 checks ke baad mil gaya. Yeh kisi bhi list par chalta hai par bahut badi list mein slow hai."
+     },
+     "focus": "found",
+     "values": {
+      "look": "22",
+      "cmp": "22 = 22",
+      "found": "position 4"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -167,12 +335,200 @@
     "hi": "द्विआधारी खोज: क्रमबद्ध लिस्ट में बीच देखो, फिर केवल वह आधा रखो जिसमें लक्ष्य हो सकता है।",
     "hinglish": "Binary search: sorted list mein beech dekho, phir sirf woh aadha rakho jisme target ho sakta hai."
    },
-   "visual": "lab:py-tracer#binary",
+   "visual": "diagram",
    "narration": {
     "en": "Watch lo, mid and hi pointers close in on the answer.",
     "hi": "देखो lo, mid और hi सूचक उत्तर की ओर कैसे बढ़ते हैं।",
     "hinglish": "Dekho lo, mid aur hi pointers jawab ki taraf kaise badhte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "Sorted list",
+       "hi": "क्रमबद्ध सूची",
+       "hinglish": "Sorted list"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "[3, 8, 12, 19, 25, 31, 40]",
+       "hi": "[3, 8, 12, 19, 25, 31, 40]",
+       "hinglish": "[3, 8, 12, 19, 25, 31, 40]"
+      }
+     },
+     {
+      "id": "lo",
+      "label": {
+       "en": "lo",
+       "hi": "lo",
+       "hinglish": "lo"
+      },
+      "icon": "⬅️",
+      "note": {
+       "en": "left end of the search area",
+       "hi": "खोज क्षेत्र का बायाँ सिरा",
+       "hinglish": "search area ka left end"
+      }
+     },
+     {
+      "id": "mid",
+      "label": {
+       "en": "mid",
+       "hi": "mid",
+       "hinglish": "mid"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "the middle item we check",
+       "hi": "बीच का आइटम जो हम जाँचते हैं",
+       "hinglish": "beech ka item jo hum check karte hain"
+      }
+     },
+     {
+      "id": "hi",
+      "label": {
+       "en": "hi",
+       "hi": "hi",
+       "hinglish": "hi"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "right end of the search area",
+       "hi": "खोज क्षेत्र का दायाँ सिरा",
+       "hinglish": "search area ka right end"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Result",
+       "hi": "नतीजा",
+       "hinglish": "Result"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "target 25 found",
+       "hi": "लक्ष्य 25 मिला",
+       "hinglish": "target 25 mil gaya"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list"
+     ],
+     [
+      "lo",
+      "mid",
+      "hi"
+     ],
+     [
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "lo",
+      "to": "mid",
+      "label": {
+       "en": "middle of",
+       "hi": "के बीच में",
+       "hinglish": "ke beech mein"
+      }
+     },
+     {
+      "from": "mid",
+      "to": "hi",
+      "label": {
+       "en": "middle of",
+       "hi": "के बीच में",
+       "hinglish": "ke beech mein"
+      }
+     },
+     {
+      "from": "hi",
+      "to": "res",
+      "label": {
+       "en": "close in",
+       "hi": "पास आते हैं",
+       "hinglish": "paas aate hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Search for 25 in a sorted list of 7 items. Start with lo = 0 and hi = 6.",
+      "hi": "7 आइटम की क्रमबद्ध सूची में 25 ढूँढो। lo = 0 और hi = 6 से शुरू करो।",
+      "hinglish": "7 items ki sorted list mein 25 dhundo. lo = 0 aur hi = 6 se shuru karo."
+     },
+     "focus": "list",
+     "values": {
+      "lo": "0",
+      "hi": "6"
+     }
+    },
+    {
+     "narration": {
+      "en": "mid = 3, the item is 19. 25 is bigger, so the left half can be dropped.",
+      "hi": "mid = 3, आइटम 19 है। 25 बड़ा है, तो बायाँ आधा हटाया जा सकता है।",
+      "hinglish": "mid = 3, item 19 hai. 25 bada hai, to left half hata sakte hain."
+     },
+     "focus": "mid",
+     "values": {
+      "mid": "3 → 19"
+     }
+    },
+    {
+     "narration": {
+      "en": "So lo moves to 4. Only 3 items are left to search.",
+      "hi": "तो lo 4 पर जाता है। खोजने को सिर्फ़ 3 आइटम बचे।",
+      "hinglish": "To lo 4 par jaata hai. Search karne ko sirf 3 items bache."
+     },
+     "focus": "lo",
+     "values": {
+      "lo": "4",
+      "hi": "6"
+     }
+    },
+    {
+     "narration": {
+      "en": "mid = 5, the item is 31. 25 is smaller, so drop the right part.",
+      "hi": "mid = 5, आइटम 31 है। 25 छोटा है, तो दायाँ हिस्सा हटाओ।",
+      "hinglish": "mid = 5, item 31 hai. 25 chhota hai, to right part hatao."
+     },
+     "focus": "mid",
+     "values": {
+      "mid": "5 → 31"
+     }
+    },
+    {
+     "narration": {
+      "en": "So hi moves to 4, and lo = hi = 4.",
+      "hi": "तो hi 4 पर जाता है और lo = hi = 4।",
+      "hinglish": "To hi 4 par jaata hai aur lo = hi = 4."
+     },
+     "focus": "hi",
+     "values": {
+      "lo": "4",
+      "hi": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "mid = 4, the item is 25: found in 3 checks.",
+      "hi": "mid = 4, आइटम 25 है: 3 जाँचों में मिल गया।",
+      "hinglish": "mid = 4, item 25 hai: 3 checks mein mil gaya."
+     },
+     "focus": "res",
+     "values": {
+      "mid": "4 → 25",
+      "res": "found"
+     }
+    }
+   ]
   },
   {
    "step": 3,

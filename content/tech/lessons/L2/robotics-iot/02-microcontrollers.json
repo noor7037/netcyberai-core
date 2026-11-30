@@ -241,12 +241,179 @@
     "hi": "आभासी micro:bit पर स्मार्ट गेट बनाओ: कार पास आए → सर्वो गेट खोले।",
     "hinglish": "Virtual micro:bit pe smart gate banao: car paas aaye → servo gate khole."
    },
-   "visual": "lab:microbit-sim",
+   "visual": "diagram",
    "narration": {
     "en": "Test it with the distance slider.",
     "hi": "दूरी स्लाइडर से जाँचो।",
     "hinglish": "Distance slider se test karo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sensor",
+      "label": {
+       "en": "Distance sensor",
+       "hi": "दूरी सेंसर",
+       "hinglish": "Distance sensor"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "measures how far the car is",
+       "hi": "कार कितनी दूर है मापता है",
+       "hinglish": "car kitni door hai naapta hai"
+      }
+     },
+     {
+      "id": "mb",
+      "label": {
+       "en": "micro:bit",
+       "hi": "micro:bit",
+       "hinglish": "micro:bit"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "the program: if distance < 20 cm",
+       "hi": "प्रोग्राम: अगर दूरी < 20 cm",
+       "hinglish": "program: agar distance < 20 cm"
+      }
+     },
+     {
+      "id": "servo",
+      "label": {
+       "en": "Servo motor",
+       "hi": "सर्वो मोटर",
+       "hinglish": "Servo motor"
+      },
+      "icon": "🦾",
+      "note": {
+       "en": "turns to the angle it is told",
+       "hi": "बताए कोण पर घूमता है",
+       "hinglish": "bataye gaye angle par ghoomta hai"
+      }
+     },
+     {
+      "id": "gate",
+      "label": {
+       "en": "Gate arm",
+       "hi": "गेट की भुजा",
+       "hinglish": "Gate arm"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "closed at 0°, open at 90°",
+       "hi": "बंद 0° पर, खुला 90° पर",
+       "hinglish": "band 0° par, khula 90° par"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sensor",
+      "mb",
+      "servo",
+      "gate"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sensor",
+      "to": "mb",
+      "label": {
+       "en": "distance reading",
+       "hi": "दूरी का मान",
+       "hinglish": "distance reading"
+      }
+     },
+     {
+      "from": "mb",
+      "to": "servo",
+      "label": {
+       "en": "angle command",
+       "hi": "कोण का आदेश",
+       "hinglish": "angle command"
+      }
+     },
+     {
+      "from": "servo",
+      "to": "gate",
+      "label": {
+       "en": "moves",
+       "hi": "हिलाता है",
+       "hinglish": "hilata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A car is far away and the sensor reads 80 cm.",
+      "hi": "कार दूर है और सेंसर 80 cm पढ़ता है।",
+      "hinglish": "Car door hai aur sensor 80 cm padhta hai."
+     },
+     "focus": "sensor",
+     "values": {
+      "sensor": "80 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "The micro:bit checks 80 < 20. It is False, so nothing changes.",
+      "hi": "micro:bit जाँचता है 80 < 20। यह False है, इसलिए कुछ नहीं बदलता।",
+      "hinglish": "micro:bit check karta hai 80 < 20. Yeh False hai, isliye kuch nahi badalta."
+     },
+     "focus": "mb",
+     "values": {
+      "mb": "80 < 20 → False"
+     }
+    },
+    {
+     "narration": {
+      "en": "The gate stays closed at 0°.",
+      "hi": "गेट 0° पर बंद रहता है।",
+      "hinglish": "Gate 0° par band rehta hai."
+     },
+     "focus": "gate",
+     "values": {
+      "servo": "0°",
+      "gate": "closed"
+     }
+    },
+    {
+     "narration": {
+      "en": "The car comes closer and the sensor reads 15 cm.",
+      "hi": "कार पास आती है और सेंसर 15 cm पढ़ता है।",
+      "hinglish": "Car paas aati hai aur sensor 15 cm padhta hai."
+     },
+     "focus": "sensor",
+     "values": {
+      "sensor": "15 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now 15 < 20 is True, so the program tells the servo to go to 90°.",
+      "hi": "अब 15 < 20 True है, तो प्रोग्राम सर्वो को 90° पर जाने को कहता है।",
+      "hinglish": "Ab 15 < 20 True hai, to program servo ko 90° par jaane ko kehta hai."
+     },
+     "focus": "mb",
+     "values": {
+      "mb": "15 < 20 → True"
+     }
+    },
+    {
+     "narration": {
+      "en": "The servo turns and the gate opens.",
+      "hi": "सर्वो घूमता है और गेट खुल जाता है।",
+      "hinglish": "Servo ghoomta hai aur gate khul jaata hai."
+     },
+     "focus": "gate",
+     "values": {
+      "servo": "90°",
+      "gate": "open"
+     }
+    }
+   ]
   }
  ],
  "play": {

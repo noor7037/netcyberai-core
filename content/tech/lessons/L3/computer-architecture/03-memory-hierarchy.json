@@ -207,12 +207,128 @@
     "hi": "मानव समय में सोचो: अगर L1 हिट 1 सेकंड ले, तो RAM लगभग 2 मिनट और SSD पढ़ना लगभग 14 घंटे लेगा।",
     "hinglish": "Insaani time mein socho: agar L1 hit 1 second le, to RAM lagbhag 2 minute aur SSD read lagbhag 14 ghante lega."
    },
-   "visual": "anim:human-scale",
+   "visual": "diagram",
    "narration": {
     "en": "Scale it to human time: if an L1 hit took 1 second, RAM would take about 2 minutes and an SSD read about 14 hours.",
     "hi": "मानव समय में सोचो: अगर L1 हिट 1 सेकंड ले, तो RAM लगभग 2 मिनट और SSD पढ़ना लगभग 14 घंटे लेगा।",
     "hinglish": "Insaani time mein socho: agar L1 hit 1 second le, to RAM lagbhag 2 minute aur SSD read lagbhag 14 ghante lega."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "l1",
+      "label": {
+       "en": "L1 cache hit",
+       "hi": "L1 कैश हिट",
+       "hinglish": "L1 cache hit"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "scaled: 1 second",
+       "hi": "पैमाने पर: 1 सेकंड",
+       "hinglish": "scaled: 1 second"
+      }
+     },
+     {
+      "id": "ram",
+      "label": {
+       "en": "RAM access",
+       "hi": "RAM एक्सेस",
+       "hinglish": "RAM access"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "scaled: about 2 minutes",
+       "hi": "पैमाने पर: लगभग 2 मिनट",
+       "hinglish": "scaled: lagbhag 2 minutes"
+      }
+     },
+     {
+      "id": "ssd",
+      "label": {
+       "en": "SSD read",
+       "hi": "SSD रीड",
+       "hinglish": "SSD read"
+      },
+      "icon": "💽",
+      "note": {
+       "en": "scaled: about 14 hours",
+       "hi": "पैमाने पर: लगभग 14 घंटे",
+       "hinglish": "scaled: lagbhag 14 hours"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "l1",
+      "ram",
+      "ssd"
+     ]
+    ],
+    "links": [
+     {
+      "from": "l1",
+      "to": "ram",
+      "label": {
+       "en": "about 120× slower",
+       "hi": "लगभग 120 गुना धीमा",
+       "hinglish": "lagbhag 120× slow"
+      }
+     },
+     {
+      "from": "ram",
+      "to": "ssd",
+      "label": {
+       "en": "about 400× slower still",
+       "hi": "उससे लगभग 400 गुना धीमा",
+       "hinglish": "usse lagbhag 400× slow"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Imagine an L1 cache hit takes 1 second: it is the book already in your hand.",
+      "hi": "मान लें L1 कैश हिट 1 सेकंड लेता है: किताब आपके हाथ में ही है।",
+      "hinglish": "Maan lo L1 cache hit 1 second leta hai: book aapke haath mein hi hai."
+     },
+     "focus": "l1",
+     "values": {
+      "l1": "1 s"
+     }
+    },
+    {
+     "narration": {
+      "en": "RAM, at the same scale, takes about 2 minutes: walking to the shelf.",
+      "hi": "उसी पैमाने पर RAM लगभग 2 मिनट लेती है: अलमारी तक चलकर जाना।",
+      "hinglish": "Usi scale par RAM lagbhag 2 minutes leti hai: shelf tak chalkar jaana."
+     },
+     "focus": "ram",
+     "values": {
+      "ram": "~2 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "An SSD read takes about 14 hours: a trip to another city's library.",
+      "hi": "SSD रीड लगभग 14 घंटे लेती है: दूसरे शहर की लाइब्रेरी की यात्रा।",
+      "hinglish": "SSD read lagbhag 14 hours leta hai: doosre shehar ki library ki yatra."
+     },
+     "focus": "ssd",
+     "values": {
+      "ssd": "~14 h"
+     }
+    },
+    {
+     "narration": {
+      "en": "This is why caches exist: keep what you use most close.",
+      "hi": "इसीलिए कैश है: जो सबसे ज़्यादा काम आए उसे पास रखो।",
+      "hinglish": "Isiliye cache hai: jo sabse zyada kaam aaye use paas rakho."
+     },
+     "focus": "l1"
+    }
+   ]
   },
   {
    "step": 4,

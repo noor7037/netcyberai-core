@@ -164,12 +164,152 @@
     "hi": "लैब में चुनो तुम्हें क्या पसंद है और मेल खाते करियर देखो।",
     "hinglish": "Lab mein chuno tumhe kya pasand hai aur matching careers explore karo."
    },
-   "visual": "lab:life-lab#career",
+   "visual": "diagram",
    "narration": {
     "en": "Open at least 3 careers and read the India path.",
     "hi": "कम से कम 3 करियर खोलो और भारत का रास्ता पढ़ो।",
     "hinglish": "Kam se kam 3 careers kholo aur India path padho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "love",
+      "label": {
+       "en": "What you enjoy",
+       "hi": "आपको क्या पसंद है",
+       "hinglish": "Aapko kya pasand hai"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "start from interests",
+       "hi": "रुचि से शुरू करो",
+       "hinglish": "interest se shuru karo"
+      }
+     },
+     {
+      "id": "make",
+      "label": {
+       "en": "Making and designing",
+       "hi": "बनाना और डिज़ाइन",
+       "hinglish": "Making aur designing"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "e.g. UX designer, game artist",
+       "hi": "जैसे UX डिज़ाइनर, गेम आर्टिस्ट",
+       "hinglish": "jaise UX designer, game artist"
+      }
+     },
+     {
+      "id": "code",
+      "label": {
+       "en": "Building software",
+       "hi": "सॉफ़्टवेयर बनाना",
+       "hinglish": "Software building"
+      },
+      "icon": "💻",
+      "note": {
+       "en": "e.g. developer, AI engineer",
+       "hi": "जैसे डेवलपर, AI इंजीनियर",
+       "hinglish": "jaise developer, AI engineer"
+      }
+     },
+     {
+      "id": "guard",
+      "label": {
+       "en": "Protecting people",
+       "hi": "लोगों की सुरक्षा",
+       "hinglish": "Logon ki protection"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "e.g. cybersecurity analyst",
+       "hi": "जैसे साइबर सुरक्षा विश्लेषक",
+       "hinglish": "jaise cybersecurity analyst"
+      }
+     },
+     {
+      "id": "path",
+      "label": {
+       "en": "India path",
+       "hi": "भारत में रास्ता",
+       "hinglish": "India path"
+      },
+      "icon": "🛤️",
+      "note": {
+       "en": "subjects, skills, entrance, first job",
+       "hi": "विषय, कौशल, प्रवेश, पहली नौकरी",
+       "hinglish": "subjects, skills, entrance, first job"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "love"
+     ],
+     [
+      "make",
+      "code",
+      "guard"
+     ],
+     [
+      "path"
+     ]
+    ],
+    "links": [
+     {
+      "from": "code",
+      "to": "path",
+      "label": {
+       "en": "explore",
+       "hi": "खोजो",
+       "hinglish": "explore karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start from what you enjoy, not from a job title.",
+      "hi": "नौकरी के नाम से नहीं, अपनी पसंद से शुरू करो।",
+      "hinglish": "Job title se nahi, apni pasand se shuru karo."
+     },
+     "focus": "love"
+    },
+    {
+     "narration": {
+      "en": "If you like creating, careers like design and game art fit.",
+      "hi": "अगर बनाना पसंद है तो डिज़ाइन और गेम आर्ट जैसे करियर जमते हैं।",
+      "hinglish": "Agar banana pasand hai toh design aur game art jaise careers fit hote hain."
+     },
+     "focus": "make"
+    },
+    {
+     "narration": {
+      "en": "If you like solving with code, look at software and AI.",
+      "hi": "अगर कोड से हल करना पसंद है तो सॉफ़्टवेयर और AI देखो।",
+      "hinglish": "Agar code se solve karna pasand hai toh software aur AI dekho."
+     },
+     "focus": "code"
+    },
+    {
+     "narration": {
+      "en": "If you like protecting people, look at cybersecurity.",
+      "hi": "अगर लोगों की रक्षा पसंद है तो साइबर सुरक्षा देखो।",
+      "hinglish": "Agar logon ki raksha pasand hai toh cybersecurity dekho."
+     },
+     "focus": "guard"
+    },
+    {
+     "narration": {
+      "en": "For each career, read the India path: which subjects, skills and steps lead there.",
+      "hi": "हर करियर के लिए भारत का रास्ता पढ़ो: कौन-से विषय, कौशल और कदम वहाँ ले जाते हैं।",
+      "hinglish": "Har career ke liye India path padho: kaun se subjects, skills aur steps wahan le jaate hain."
+     },
+     "focus": "path"
+    }
+   ]
   },
   {
    "step": 3,

@@ -177,12 +177,167 @@
     "hi": "स्टूडियो में CSS बदलो और वही HTML बदलते देखो।",
     "hinglish": "Studio mein CSS badlo aur wahi HTML badalte dekho."
    },
-   "visual": "lab:web-studio#css",
+   "visual": "diagram",
    "narration": {
     "en": "Same structure, completely new look.",
     "hi": "वही ढाँचा, बिल्कुल नया रूप।",
     "hinglish": "Same dhaancha, bilkul naya look."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "html",
+      "label": {
+       "en": "HTML",
+       "hi": "HTML",
+       "hinglish": "HTML"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "the structure stays the same",
+       "hi": "ढाँचा वही रहता है",
+       "hinglish": "structure wahi rehta hai"
+      }
+     },
+     {
+      "id": "css",
+      "label": {
+       "en": "CSS rule",
+       "hi": "CSS नियम",
+       "hinglish": "CSS rule"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "h1 { color: ...; }",
+       "hi": "h1 { color: ...; }",
+       "hinglish": "h1 { color: ...; }"
+      }
+     },
+     {
+      "id": "browser",
+      "label": {
+       "en": "Browser",
+       "hi": "ब्राउज़र",
+       "hinglish": "Browser"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "applies the rule to matching tags",
+       "hi": "मेल खाते टैग पर नियम लगाता है",
+       "hinglish": "matching tags par rule lagata hai"
+      }
+     },
+     {
+      "id": "look",
+      "label": {
+       "en": "Page look",
+       "hi": "पेज का रूप",
+       "hinglish": "Page look"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "colour, size, spacing",
+       "hi": "रंग, आकार, दूरी",
+       "hinglish": "colour, size, spacing"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "html",
+      "css",
+      "browser",
+      "look"
+     ]
+    ],
+    "links": [
+     {
+      "from": "html",
+      "to": "browser",
+      "label": {
+       "en": "structure",
+       "hi": "ढाँचा",
+       "hinglish": "structure"
+      }
+     },
+     {
+      "from": "css",
+      "to": "browser",
+      "label": {
+       "en": "style rules",
+       "hi": "शैली के नियम",
+       "hinglish": "style rules"
+      }
+     },
+     {
+      "from": "browser",
+      "to": "look",
+      "label": {
+       "en": "draws",
+       "hi": "बनाता है",
+       "hinglish": "draw karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The HTML has one heading: <h1>My school</h1>.",
+      "hi": "HTML में एक शीर्षक है: <h1>My school</h1>।",
+      "hinglish": "HTML mein ek heading hai: <h1>My school</h1>."
+     },
+     "focus": "html",
+     "values": {
+      "html": "<h1>My school</h1>"
+     }
+    },
+    {
+     "narration": {
+      "en": "CSS says h1 { color: navy; }.",
+      "hi": "CSS कहता है h1 { color: navy; }।",
+      "hinglish": "CSS kehta hai h1 { color: navy; }."
+     },
+     "focus": "css",
+     "values": {
+      "css": "h1 { color: navy; }"
+     }
+    },
+    {
+     "narration": {
+      "en": "The browser finds every h1 and applies the rule.",
+      "hi": "ब्राउज़र हर h1 ढूँढकर नियम लगाता है।",
+      "hinglish": "Browser har h1 dhundkar rule lagata hai."
+     },
+     "focus": "browser",
+     "values": {
+      "browser": "match h1"
+     }
+    },
+    {
+     "narration": {
+      "en": "The heading is now navy blue.",
+      "hi": "शीर्षक अब नेवी नीला है।",
+      "hinglish": "Heading ab navy blue hai."
+     },
+     "focus": "look",
+     "values": {
+      "look": "navy heading"
+     }
+    },
+    {
+     "narration": {
+      "en": "Change the rule to red with a bigger size and the same HTML looks completely new.",
+      "hi": "नियम को लाल और बड़े आकार का करो, वही HTML पूरी तरह नया दिखता है।",
+      "hinglish": "Rule ko red aur bigger size ka karo, wahi HTML bilkul naya dikhta hai."
+     },
+     "focus": "css",
+     "values": {
+      "css": "h1 { color: red; font-size: 40px; }",
+      "look": "big red heading"
+     }
+    }
+   ]
   }
  ],
  "play": {

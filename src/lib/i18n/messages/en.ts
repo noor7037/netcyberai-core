@@ -10356,6 +10356,7 @@ export const en = {
   'fam.elab.extra.whatif': 'What would happen if...?',
   'fam.elab.view3d': 'Turn it with your finger, pinch to zoom',
   'fam.elab.trySim': 'Try it yourself',
+  'fam.elab.simFull': 'Full screen',
   'fam.elab.simOpen': 'Open the simulation',
   'fam.elab.simFrom': 'Simulation from',
   'fam.elab.labOpen': 'Open lab',

@@ -145,12 +145,191 @@
     "hi": "डेटा सेंटर रैकों का हॉल है, हर रैक में दर्जनों सर्वर, फ़ाइबर स्विचों से जुड़े और दो अलग बिजली लाइनों से चलते।",
     "hinglish": "Data centre racks ka hall hai, har rack mein darjanon servers, fibre switches se jude aur do alag bijli lines se chalte."
    },
-   "visual": "anim:dc-hall",
+   "visual": "diagram",
    "narration": {
     "en": "A data centre is a hall of racks, each holding dozens of servers, joined by fibre switches and fed by two separate power lines.",
     "hi": "डेटा सेंटर रैकों का हॉल है, हर रैक में दर्जनों सर्वर, फ़ाइबर स्विचों से जुड़े और दो अलग बिजली लाइनों से चलते।",
     "hinglish": "Data centre racks ka hall hai, har rack mein darjanon servers, fibre switches se jude aur do alag bijli lines se chalte."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "rack",
+      "label": {
+       "en": "racks of servers",
+       "hi": "servers के racks",
+       "hinglish": "racks of servers"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "dozens of servers in each rack",
+       "hi": "हर rack में दर्जनों servers",
+       "hinglish": "har rack mein dozens servers"
+      }
+     },
+     {
+      "id": "switch",
+      "label": {
+       "en": "fibre switches",
+       "hi": "fibre switches",
+       "hinglish": "fibre switches"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "join racks into one network",
+       "hi": "racks को एक नेटवर्क में जोड़ते हैं",
+       "hinglish": "racks ko ek network mein jodte hain"
+      }
+     },
+     {
+      "id": "feedA",
+      "label": {
+       "en": "power line A",
+       "hi": "बिजली लाइन A",
+       "hinglish": "power line A"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "one of two separate feeds",
+       "hi": "दो अलग लाइनों में एक",
+       "hinglish": "do alag feeds mein se ek"
+      }
+     },
+     {
+      "id": "feedB",
+      "label": {
+       "en": "power line B",
+       "hi": "बिजली लाइन B",
+       "hinglish": "power line B"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "takes over if A fails",
+       "hi": "A फेल हो तो संभालती है",
+       "hinglish": "A fail ho to sambhalti hai"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "internet",
+       "hi": "इंटरनेट",
+       "hinglish": "internet"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "traffic enters through the switches",
+       "hi": "ट्रैफ़िक switches से आता है",
+       "hinglish": "traffic switches se aata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "net"
+     ],
+     [
+      "switch"
+     ],
+     [
+      "rack"
+     ],
+     [
+      "feedA",
+      "feedB"
+     ]
+    ],
+    "links": [
+     {
+      "from": "net",
+      "to": "switch",
+      "label": {
+       "en": "traffic",
+       "hi": "ट्रैफ़िक",
+       "hinglish": "traffic"
+      }
+     },
+     {
+      "from": "switch",
+      "to": "rack",
+      "label": {
+       "en": "fibre",
+       "hi": "fibre",
+       "hinglish": "fibre"
+      }
+     },
+     {
+      "from": "feedA",
+      "to": "rack",
+      "label": {
+       "en": "power",
+       "hi": "बिजली",
+       "hinglish": "power"
+      }
+     },
+     {
+      "from": "feedB",
+      "to": "rack",
+      "label": {
+       "en": "backup power",
+       "hi": "बैकअप बिजली",
+       "hinglish": "backup power"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The hall is full of racks, each holding dozens of servers.",
+      "hi": "हॉल racks से भरा है, हर एक में दर्जनों servers।",
+      "hinglish": "Hall racks se bhara hai, har ek mein dozens servers."
+     },
+     "focus": "rack",
+     "values": {
+      "rack": "dozens per rack"
+     }
+    },
+    {
+     "narration": {
+      "en": "Fibre switches join all the racks into one fast network.",
+      "hi": "fibre switches सभी racks को एक तेज़ नेटवर्क में जोड़ते हैं।",
+      "hinglish": "Fibre switches sabhi racks ko ek fast network mein jodte hain."
+     },
+     "focus": "switch"
+    },
+    {
+     "narration": {
+      "en": "Internet traffic reaches the racks through those switches.",
+      "hi": "इंटरनेट ट्रैफ़िक उन्हीं switches से racks तक पहुँचता है।",
+      "hinglish": "Internet traffic unhi switches se racks tak pahunchta hai."
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "Power comes in on line A.",
+      "hi": "बिजली लाइन A से आती है।",
+      "hinglish": "Power line A se aati hai."
+     },
+     "focus": "feedA",
+     "values": {
+      "feedA": "on"
+     }
+    },
+    {
+     "narration": {
+      "en": "A second, separate line B waits, so one failure does not stop the hall.",
+      "hi": "दूसरी अलग लाइन B तैयार है, इसलिए एक खराबी से हॉल नहीं रुकता।",
+      "hinglish": "Doosri alag line B ready hai, isliye ek failure se hall nahi rukta."
+     },
+     "focus": "feedB",
+     "values": {
+      "feedA": "failed",
+      "feedB": "on"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -173,12 +352,177 @@
     "hi": "सर्वर की लगभग हर वॉट गर्मी बन जाती है। शीतलन — चिलर, बाहरी हवा, या एआई सर्वरों के लिए सीधे चिप तक तरल — ऊर्जा का बड़ा हिस्सा ले सकता है।",
     "hinglish": "Server ki lagbhag har watt garmi ban jaati hai. Cooling — chillers, bahar ki hawa, ya AI servers ke liye seedhe chips tak liquid — energy ka bada hissa le sakti hai."
    },
-   "visual": "anim:hot-cold-aisle",
+   "visual": "diagram",
    "narration": {
     "en": "Almost every watt a server uses turns into heat. Cooling — chillers, outside air, or liquid straight to the chips for AI servers — can use a big share of the energy.",
     "hi": "सर्वर की लगभग हर वॉट गर्मी बन जाती है। शीतलन — चिलर, बाहरी हवा, या एआई सर्वरों के लिए सीधे चिप तक तरल — ऊर्जा का बड़ा हिस्सा ले सकता है।",
     "hinglish": "Server ki lagbhag har watt garmi ban jaati hai. Cooling — chillers, bahar ki hawa, ya AI servers ke liye seedhe chips tak liquid — energy ka bada hissa le sakti hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "it",
+      "label": {
+       "en": "servers (IT load)",
+       "hi": "servers (IT load)",
+       "hinglish": "servers (IT load)"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "nearly every watt becomes heat",
+       "hi": "लगभग हर वाट गर्मी बनता है",
+       "hinglish": "lagbhag har watt heat banta hai"
+      }
+     },
+     {
+      "id": "hot",
+      "label": {
+       "en": "hot aisle",
+       "hi": "गर्म गलियारा",
+       "hinglish": "hot aisle"
+      },
+      "icon": "🔥",
+      "note": {
+       "en": "hot exhaust air collects here",
+       "hi": "गर्म निकासी हवा यहाँ जमा",
+       "hinglish": "garam exhaust air yahan jama"
+      }
+     },
+     {
+      "id": "cool",
+      "label": {
+       "en": "cooling system",
+       "hi": "ठंडा करने की प्रणाली",
+       "hinglish": "cooling system"
+      },
+      "icon": "❄️",
+      "note": {
+       "en": "chillers, outside air or liquid",
+       "hi": "chillers, बाहरी हवा या तरल",
+       "hinglish": "chillers, outside air ya liquid"
+      }
+     },
+     {
+      "id": "cold",
+      "label": {
+       "en": "cold aisle",
+       "hi": "ठंडा गलियारा",
+       "hinglish": "cold aisle"
+      },
+      "icon": "🧊",
+      "note": {
+       "en": "cool air blown into server fronts",
+       "hi": "सर्वर के आगे ठंडी हवा",
+       "hinglish": "server ke aage thandi hawa"
+      }
+     },
+     {
+      "id": "energy",
+      "label": {
+       "en": "cooling energy share",
+       "hi": "ठंडा करने का ऊर्जा हिस्सा",
+       "hinglish": "cooling energy share"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "can be a big share of the total",
+       "hi": "कुल का बड़ा हिस्सा हो सकता है",
+       "hinglish": "total ka bada hissa ho sakta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cold",
+      "it",
+      "hot"
+     ],
+     [
+      "cool",
+      "energy"
+     ]
+    ],
+    "links": [
+     {
+      "from": "cold",
+      "to": "it",
+      "label": {
+       "en": "cool air in",
+       "hi": "ठंडी हवा अंदर",
+       "hinglish": "cool air in"
+      }
+     },
+     {
+      "from": "it",
+      "to": "hot",
+      "label": {
+       "en": "hot air out",
+       "hi": "गर्म हवा बाहर",
+       "hinglish": "hot air out"
+      }
+     },
+     {
+      "from": "hot",
+      "to": "cool",
+      "label": {
+       "en": "removed by",
+       "hi": "हटाई जाती है",
+       "hinglish": "hataayi jaati hai"
+      }
+     },
+     {
+      "from": "cool",
+      "to": "cold",
+      "label": {
+       "en": "chilled air",
+       "hi": "ठंडी हवा",
+       "hinglish": "chilled air"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Servers turn almost every watt they use into heat.",
+      "hi": "servers जितना वाट लेते हैं, लगभग सब गर्मी बन जाता है।",
+      "hinglish": "Servers jitna watt lete hain, lagbhag sab heat ban jaata hai."
+     },
+     "focus": "it"
+    },
+    {
+     "narration": {
+      "en": "The hot exhaust air is collected in a hot aisle.",
+      "hi": "गर्म निकासी हवा गर्म गलियारे में जमा होती है।",
+      "hinglish": "Garam exhaust air hot aisle mein jama hoti hai."
+     },
+     "focus": "hot"
+    },
+    {
+     "narration": {
+      "en": "Chillers, outside air or liquid cooling carry the heat away.",
+      "hi": "chillers, बाहरी हवा या तरल कूलिंग गर्मी हटाते हैं।",
+      "hinglish": "Chillers, outside air ya liquid cooling heat hataate hain."
+     },
+     "focus": "cool"
+    },
+    {
+     "narration": {
+      "en": "Cooled air returns through the cold aisle to the server fronts.",
+      "hi": "ठंडी हवा ठंडे गलियारे से servers के आगे लौटती है।",
+      "hinglish": "Cooled air cold aisle se servers ke aage lautti hai."
+     },
+     "focus": "cold"
+    },
+    {
+     "narration": {
+      "en": "This cooling can use a big share of the building's energy.",
+      "hi": "यह कूलिंग इमारत की ऊर्जा का बड़ा हिस्सा ले सकती है।",
+      "hinglish": "Yeh cooling building ki energy ka bada hissa le sakti hai."
+     },
+     "focus": "energy"
+    }
+   ]
   },
   {
    "step": 4,

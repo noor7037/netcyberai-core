@@ -134,12 +134,186 @@
     "hi": "मुख्य रूप से शहरी लहजे पर प्रशिक्षित वॉइस असिस्टेंट भोजपुरी लहजे वाली हिंदी बोलने वाले किसान को गलत सुनता है।",
     "hinglish": "Zyaadatar city accents par trained voice assistant Bhojpuri-accent wali Hindi bolne wale kisan ko galat sunta hai."
    },
-   "visual": "anim:accent-mishear",
+   "visual": "diagram",
    "narration": {
     "en": "A voice assistant trained mostly on city accents mishears a farmer speaking Bhojpuri-accented Hindi.",
     "hi": "मुख्य रूप से शहरी लहजे पर प्रशिक्षित वॉइस असिस्टेंट भोजपुरी लहजे वाली हिंदी बोलने वाले किसान को गलत सुनता है।",
     "hinglish": "Zyaadatar city accents par trained voice assistant Bhojpuri-accent wali Hindi bolne wale kisan ko galat sunta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "train",
+      "label": {
+       "en": "Training data",
+       "hi": "ट्रेनिंग डेटा",
+       "hinglish": "Training data"
+      },
+      "icon": "🏙️",
+      "note": {
+       "en": "mostly city accents",
+       "hi": "ज़्यादातर शहरी लहजे",
+       "hinglish": "mostly city accents"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Voice model",
+       "hi": "वॉइस मॉडल",
+       "hinglish": "Voice model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "learns what it hears most",
+       "hi": "जो ज़्यादा सुनता है वही सीखता है",
+       "hinglish": "jo zyada sunta hai wahi seekhta hai"
+      }
+     },
+     {
+      "id": "city",
+      "label": {
+       "en": "City speaker",
+       "hi": "शहरी वक्ता",
+       "hinglish": "City speaker"
+      },
+      "icon": "👩‍💼",
+      "note": {
+       "en": "understood well",
+       "hi": "अच्छे से समझा गया",
+       "hinglish": "achhe se samjha gaya"
+      }
+     },
+     {
+      "id": "farm",
+      "label": {
+       "en": "Farmer, Bhojpuri accent",
+       "hi": "किसान, भोजपुरी लहजा",
+       "hinglish": "Farmer, Bhojpuri accent"
+      },
+      "icon": "🧑‍🌾",
+      "note": {
+       "en": "few examples in training",
+       "hi": "ट्रेनिंग में कम उदाहरण",
+       "hinglish": "training mein kam examples"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "Fix",
+       "hi": "सुधार",
+       "hinglish": "Fix"
+      },
+      "icon": "🛠️",
+      "note": {
+       "en": "collect diverse data, test per group",
+       "hi": "विविध डेटा जुटाओ, हर समूह पर जाँचो",
+       "hinglish": "diverse data jutao, har group par test karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "train",
+      "model"
+     ],
+     [
+      "city",
+      "farm",
+      "fix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "train",
+      "to": "model",
+      "label": {
+       "en": "shapes",
+       "hi": "आकार देता है",
+       "hinglish": "shape deta hai"
+      }
+     },
+     {
+      "from": "model",
+      "to": "city",
+      "label": {
+       "en": "works",
+       "hi": "ठीक चलता है",
+       "hinglish": "theek chalta hai"
+      }
+     },
+     {
+      "from": "model",
+      "to": "farm",
+      "label": {
+       "en": "mishears",
+       "hi": "गलत सुनता है",
+       "hinglish": "galat sunta hai"
+      }
+     },
+     {
+      "from": "fix",
+      "to": "train",
+      "label": {
+       "en": "improves",
+       "hi": "सुधारता है",
+       "hinglish": "improve karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The training recordings are mostly from city speakers.",
+      "hi": "ट्रेनिंग की रिकॉर्डिंग ज़्यादातर शहरी वक्ताओं की हैं।",
+      "hinglish": "Training recordings zyadatar city speakers ki hain।"
+     },
+     "focus": "train",
+     "values": {
+      "train": "few farm voices"
+     }
+    },
+    {
+     "narration": {
+      "en": "The model learns the sounds it hears most, a pattern of the data, not malice.",
+      "hi": "मॉडल वही आवाज़ें सीखता है जो ज़्यादा सुनता है; यह डेटा का पैटर्न है, द्वेष नहीं।",
+      "hinglish": "Model wahi sounds seekhta hai jo zyada sunta hai; yeh data ka pattern hai, malice nahi।"
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "City speakers are recognised well.",
+      "hi": "शहरी वक्ता अच्छी तरह पहचाने जाते हैं।",
+      "hinglish": "City speakers achhe se recognise hote hain।"
+     },
+     "focus": "city",
+     "values": {
+      "city": "high accuracy"
+     }
+    },
+    {
+     "narration": {
+      "en": "The Bhojpuri-accented farmer is misheard far more often.",
+      "hi": "भोजपुरी लहजे वाले किसान को कहीं ज़्यादा बार गलत सुना जाता है।",
+      "hinglish": "Bhojpuri accent wale farmer ko kahin zyada baar galat suna jata hai।"
+     },
+     "focus": "farm",
+     "values": {
+      "farm": "more errors"
+     }
+    },
+    {
+     "narration": {
+      "en": "Fix it by collecting varied voices and measuring accuracy for each group.",
+      "hi": "इसे ठीक करने के लिए विविध आवाज़ें जुटाओ और हर समूह की सटीकता नापो।",
+      "hinglish": "Ise fix karne ke liye varied voices jutao aur har group ki accuracy napo।"
+     },
+     "focus": "fix"
+    }
+   ]
   },
   {
    "step": 2,

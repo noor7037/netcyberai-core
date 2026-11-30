@@ -145,12 +145,151 @@
     "hi": "गोपनीयता: आपके अंक और आधार संख्या सिर्फ़ सही लोग देखें। एन्क्रिप्शन और पहुँच नियंत्रण इसे बचाते हैं।",
     "hinglish": "Confidentiality: tumhare marks aur Aadhaar number sirf sahi log dekhein. Encryption aur access control ise bachate hain."
    },
-   "visual": "anim:cia-lock",
+   "visual": "diagram",
    "narration": {
     "en": "Confidentiality: your marks and Aadhaar number are seen only by the right people. Encryption and access control protect it.",
     "hi": "गोपनीयता: आपके अंक और आधार संख्या सिर्फ़ सही लोग देखें। एन्क्रिप्शन और पहुँच नियंत्रण इसे बचाते हैं।",
     "hinglish": "Confidentiality: tumhare marks aur Aadhaar number sirf sahi log dekhein. Encryption aur access control ise bachate hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "label": {
+       "en": "marks, Aadhaar number",
+       "hi": "marks, आधार नंबर",
+       "hinglish": "marks, Aadhaar number"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "private data",
+       "hi": "निजी डेटा",
+       "hinglish": "private data"
+      }
+     },
+     {
+      "id": "lock",
+      "label": {
+       "en": "encryption + access control",
+       "hi": "एन्क्रिप्शन + पहुँच नियंत्रण",
+       "hinglish": "encryption + access control"
+      },
+      "icon": "🔐",
+      "note": {
+       "en": "protects what is stored and sent",
+       "hi": "जो रखा और भेजा जाता है उसे बचाता है",
+       "hinglish": "jo rakha aur bheja jaata hai use bachata hai"
+      }
+     },
+     {
+      "id": "right",
+      "label": {
+       "en": "right person",
+       "hi": "सही व्यक्ति",
+       "hinglish": "right person"
+      },
+      "icon": "🧑‍🏫",
+      "note": {
+       "en": "allowed to see it",
+       "hi": "देखने की अनुमति वाला",
+       "hinglish": "dekhne ki permission wala"
+      }
+     },
+     {
+      "id": "wrong",
+      "label": {
+       "en": "stranger",
+       "hi": "अजनबी",
+       "hinglish": "stranger"
+      },
+      "icon": "🕵️",
+      "note": {
+       "en": "sees only scrambled data",
+       "hi": "सिर्फ़ गड़बड़ डेटा देखता है",
+       "hinglish": "sirf scrambled data dekhta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "data",
+      "lock"
+     ],
+     [
+      "right",
+      "wrong"
+     ]
+    ],
+    "links": [
+     {
+      "from": "data",
+      "to": "lock",
+      "label": {
+       "en": "protected by",
+       "hi": "से सुरक्षित",
+       "hinglish": "se protected"
+      }
+     },
+     {
+      "from": "lock",
+      "to": "right",
+      "label": {
+       "en": "opens for",
+       "hi": "के लिए खुलता है",
+       "hinglish": "ke liye khulta hai"
+      }
+     },
+     {
+      "from": "lock",
+      "to": "wrong",
+      "label": {
+       "en": "stays shut",
+       "hi": "बंद रहता है",
+       "hinglish": "band rehta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Confidentiality: marks and an Aadhaar number are private.",
+      "hi": "गोपनीयता: marks और आधार नंबर निजी हैं।",
+      "hinglish": "Confidentiality: marks aur Aadhaar number private hain."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "Encryption scrambles data and access control checks who is asking.",
+      "hi": "एन्क्रिप्शन डेटा गड़बड़ करता है और पहुँच नियंत्रण पूछने वाले को जाँचता है।",
+      "hinglish": "Encryption data scramble karta hai aur access control puchne wale ko check karta hai."
+     },
+     "focus": "lock"
+    },
+    {
+     "narration": {
+      "en": "The right person is allowed in.",
+      "hi": "सही व्यक्ति को अंदर आने दिया जाता है।",
+      "hinglish": "Sahi person ko andar aane diya jaata hai."
+     },
+     "focus": "right",
+     "values": {
+      "right": "allowed"
+     }
+    },
+    {
+     "narration": {
+      "en": "A stranger gets nothing readable.",
+      "hi": "अजनबी को पढ़ने लायक कुछ नहीं मिलता।",
+      "hinglish": "Stranger ko padhne layak kuch nahi milta."
+     },
+     "focus": "wrong",
+     "values": {
+      "wrong": "denied"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +298,185 @@
     "hi": "अखंडता: कोई चुपके से ₹500 को ₹5,000 न करे या परिणाम न बदले। हैश, डिजिटल हस्ताक्षर और ऑडिट लॉग छेड़छाड़ दिखाते हैं।",
     "hinglish": "Integrity: koi chupke se ₹500 ko ₹5,000 na kare ya result na badle. Hashes, digital signatures aur audit logs chhedchhaad dikhate hain."
    },
-   "visual": "anim:cia-hash",
+   "visual": "diagram",
    "narration": {
     "en": "Integrity: nobody secretly changes ₹500 into ₹5,000 or edits a result. Hashes, digital signatures and audit logs reveal tampering.",
     "hi": "अखंडता: कोई चुपके से ₹500 को ₹5,000 न करे या परिणाम न बदले। हैश, डिजिटल हस्ताक्षर और ऑडिट लॉग छेड़छाड़ दिखाते हैं।",
     "hinglish": "Integrity: koi chupke se ₹500 ko ₹5,000 na kare ya result na badle. Hashes, digital signatures aur audit logs chhedchhaad dikhate hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "orig",
+      "label": {
+       "en": "original: ₹500",
+       "hi": "मूल: ₹500",
+       "hinglish": "original: ₹500"
+      },
+      "icon": "💵",
+      "note": {
+       "en": "hash of this is stored",
+       "hi": "इसका hash रखा जाता है",
+       "hinglish": "iska hash store hota hai"
+      }
+     },
+     {
+      "id": "alt",
+      "label": {
+       "en": "edited: ₹5,000",
+       "hi": "बदला: ₹5,000",
+       "hinglish": "edited: ₹5,000"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "someone changed it secretly",
+       "hi": "किसी ने चुपके से बदला",
+       "hinglish": "kisi ne chupke se badla"
+      }
+     },
+     {
+      "id": "hash",
+      "label": {
+       "en": "hash / signature",
+       "hi": "hash / हस्ताक्षर",
+       "hinglish": "hash / signature"
+      },
+      "icon": "#️⃣",
+      "note": {
+       "en": "a fingerprint of the data",
+       "hi": "डेटा की उँगलियों की छाप",
+       "hinglish": "data ki fingerprint"
+      }
+     },
+     {
+      "id": "check",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "stored fingerprint vs new one",
+       "hi": "रखी छाप बनाम नई छाप",
+       "hinglish": "rakhi fingerprint vs nayi fingerprint"
+      }
+     },
+     {
+      "id": "log",
+      "label": {
+       "en": "audit log",
+       "hi": "audit log",
+       "hinglish": "audit log"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "records who changed what and when",
+       "hi": "किसने क्या कब बदला दर्ज करता है",
+       "hinglish": "kisne kya kab badla record karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "orig",
+      "alt"
+     ],
+     [
+      "hash"
+     ],
+     [
+      "check",
+      "log"
+     ]
+    ],
+    "links": [
+     {
+      "from": "orig",
+      "to": "hash",
+      "label": {
+       "en": "fingerprint saved",
+       "hi": "छाप रखी",
+       "hinglish": "fingerprint saved"
+      }
+     },
+     {
+      "from": "alt",
+      "to": "hash",
+      "label": {
+       "en": "new fingerprint",
+       "hi": "नई छाप",
+       "hinglish": "nayi fingerprint"
+      }
+     },
+     {
+      "from": "hash",
+      "to": "check",
+      "label": {
+       "en": "differ",
+       "hi": "अलग",
+       "hinglish": "alag"
+      }
+     },
+     {
+      "from": "check",
+      "to": "log",
+      "label": {
+       "en": "alert",
+       "hi": "चेतावनी",
+       "hinglish": "alert"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The original amount is ₹500 and its fingerprint is saved.",
+      "hi": "मूल रकम ₹500 है और उसकी छाप रखी जाती है।",
+      "hinglish": "Original amount ₹500 hai aur uski fingerprint save hoti hai."
+     },
+     "focus": "orig"
+    },
+    {
+     "narration": {
+      "en": "Someone secretly edits it to ₹5,000.",
+      "hi": "कोई चुपके से इसे ₹5,000 कर देता है।",
+      "hinglish": "Koi chupke se ise ₹5,000 kar deta hai."
+     },
+     "focus": "alt"
+    },
+    {
+     "narration": {
+      "en": "Hashing the edited value gives a completely different fingerprint.",
+      "hi": "बदली हुई रकम का hash बिल्कुल अलग छाप देता है।",
+      "hinglish": "Badli hui value ka hash bilkul alag fingerprint deta hai."
+     },
+     "focus": "hash",
+     "values": {
+      "hash": "fingerprints differ"
+     }
+    },
+    {
+     "narration": {
+      "en": "The two fingerprints do not match, so tampering is revealed.",
+      "hi": "दोनों छापें नहीं मिलतीं, इसलिए छेड़छाड़ पकड़ी जाती है।",
+      "hinglish": "Dono fingerprints match nahi karti, isliye tampering pakdi jaati hai."
+     },
+     "focus": "check",
+     "values": {
+      "check": "mismatch"
+     }
+    },
+    {
+     "narration": {
+      "en": "The audit log shows who changed it and when.",
+      "hi": "audit log बताता है किसने कब बदला।",
+      "hinglish": "Audit log batata hai kisne kab badla."
+     },
+     "focus": "log"
+    }
+   ]
   },
   {
    "step": 3,
@@ -173,12 +485,186 @@
     "hi": "उपलब्धता: परिणाम दिवस पर परिणाम साइट चलती रहे। बैकअप, अतिरिक्त सर्वर और DDoS सुरक्षा इसे चालू रखते हैं।",
     "hinglish": "Availability: results day par results site chalti rahe. Backups, spare servers aur DDoS protection ise chaalu rakhte hain."
    },
-   "visual": "anim:cia-uptime",
+   "visual": "diagram",
    "narration": {
     "en": "Availability: the results site stays up on results day. Backups, spare servers and DDoS protection keep it running.",
     "hi": "उपलब्धता: परिणाम दिवस पर परिणाम साइट चलती रहे। बैकअप, अतिरिक्त सर्वर और DDoS सुरक्षा इसे चालू रखते हैं।",
     "hinglish": "Availability: results day par results site chalti rahe. Backups, spare servers aur DDoS protection ise chaalu rakhte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "users",
+      "label": {
+       "en": "students and parents",
+       "hi": "छात्र और अभिभावक",
+       "hinglish": "students aur parents"
+      },
+      "icon": "👨‍👩‍👧",
+      "note": {
+       "en": "all open the results site at once",
+       "hi": "सब एक साथ results site खोलते हैं",
+       "hinglish": "sab ek saath results site kholte hain"
+      }
+     },
+     {
+      "id": "shield",
+      "label": {
+       "en": "DDoS protection",
+       "hi": "DDoS सुरक्षा",
+       "hinglish": "DDoS protection"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "filters flood traffic",
+       "hi": "बाढ़ वाला ट्रैफ़िक छानता है",
+       "hinglish": "flood traffic filter karta hai"
+      }
+     },
+     {
+      "id": "main",
+      "label": {
+       "en": "main server",
+       "hi": "मुख्य server",
+       "hinglish": "main server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "serves the results page",
+       "hi": "results पेज दिखाता है",
+       "hinglish": "results page dikhata hai"
+      }
+     },
+     {
+      "id": "spare",
+      "label": {
+       "en": "spare server",
+       "hi": "अतिरिक्त server",
+       "hinglish": "spare server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "takes over if main fails",
+       "hi": "main फेल हो तो संभालता है",
+       "hinglish": "main fail ho to sambhalta hai"
+      }
+     },
+     {
+      "id": "backup",
+      "label": {
+       "en": "backups",
+       "hi": "बैकअप",
+       "hinglish": "backups"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "restore after a data loss",
+       "hi": "डेटा खोने पर वापस लाते हैं",
+       "hinglish": "data loss ke baad wapas laate hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "users",
+      "shield"
+     ],
+     [
+      "main",
+      "spare"
+     ],
+     [
+      "backup"
+     ]
+    ],
+    "links": [
+     {
+      "from": "users",
+      "to": "shield",
+      "label": {
+       "en": "requests",
+       "hi": "अनुरोध",
+       "hinglish": "requests"
+      }
+     },
+     {
+      "from": "shield",
+      "to": "main",
+      "label": {
+       "en": "clean traffic",
+       "hi": "साफ़ ट्रैफ़िक",
+       "hinglish": "clean traffic"
+      }
+     },
+     {
+      "from": "main",
+      "to": "spare",
+      "label": {
+       "en": "failover",
+       "hi": "failover",
+       "hinglish": "failover"
+      }
+     },
+     {
+      "from": "main",
+      "to": "backup",
+      "label": {
+       "en": "copies",
+       "hi": "प्रतियाँ",
+       "hinglish": "copies"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "On results day a huge crowd arrives at the same time.",
+      "hi": "results के दिन भारी भीड़ एक साथ आती है।",
+      "hinglish": "Results ke din bhaari bheed ek saath aati hai."
+     },
+     "focus": "users"
+    },
+    {
+     "narration": {
+      "en": "DDoS protection filters out junk floods so real users get through.",
+      "hi": "DDoS सुरक्षा बेकार बाढ़ छानती है ताकि असली उपयोगकर्ता पहुँचें।",
+      "hinglish": "DDoS protection junk flood filter karti hai taaki real users pahunchein."
+     },
+     "focus": "shield"
+    },
+    {
+     "narration": {
+      "en": "The main server answers the real requests.",
+      "hi": "मुख्य server असली अनुरोधों का जवाब देता है।",
+      "hinglish": "Main server real requests ka jawab deta hai."
+     },
+     "focus": "main",
+     "values": {
+      "main": "serving"
+     }
+    },
+    {
+     "narration": {
+      "en": "If the main server fails, the spare takes over and the site stays up.",
+      "hi": "main server फेल हो तो अतिरिक्त संभालता है और साइट चालू रहती है।",
+      "hinglish": "Main server fail ho to spare sambhalta hai aur site up rehti hai."
+     },
+     "focus": "spare",
+     "values": {
+      "main": "failed",
+      "spare": "serving"
+     }
+    },
+    {
+     "narration": {
+      "en": "Backups protect the data itself if something is lost.",
+      "hi": "कुछ खो जाए तो बैकअप डेटा बचाते हैं।",
+      "hinglish": "Kuch kho jaaye to backups data bachate hain."
+     },
+     "focus": "backup"
+    }
+   ]
   },
   {
    "step": 4,
@@ -187,12 +673,168 @@
     "hi": "नैतिकता: रक्षक सिर्फ़ अपनी या लिखित अनुमति वाली प्रणालियाँ जाँचते हैं। बिना अनुमति \"मदद के लिए\" घुसना भी आईटी अधिनियम के तहत अपराध है।",
     "hinglish": "Ethics: defenders sirf apne ya written permission wale systems test karte hain. Bina permission \"madad ke liye\" ghusna bhi IT Act ke tahat crime hai."
    },
-   "visual": "anim:permission-scroll",
+   "visual": "diagram",
    "narration": {
     "en": "Ethics: defenders test only systems they own or have written permission for. Breaking in \"to help\" without permission is a crime under the IT Act.",
     "hi": "नैतिकता: रक्षक सिर्फ़ अपनी या लिखित अनुमति वाली प्रणालियाँ जाँचते हैं। बिना अनुमति \"मदद के लिए\" घुसना भी आईटी अधिनियम के तहत अपराध है।",
     "hinglish": "Ethics: defenders sirf apne ya written permission wale systems test karte hain. Bina permission \"madad ke liye\" ghusna bhi IT Act ke tahat crime hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "owner",
+      "label": {
+       "en": "your own system",
+       "hi": "तुम्हारा अपना सिस्टम",
+       "hinglish": "your own system"
+      },
+      "icon": "🏫",
+      "note": {
+       "en": "you own it or have written permission",
+       "hi": "तुम्हारा है या लिखित अनुमति है",
+       "hinglish": "tumhara hai ya written permission hai"
+      }
+     },
+     {
+      "id": "perm",
+      "label": {
+       "en": "written permission",
+       "hi": "लिखित अनुमति",
+       "hinglish": "written permission"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "scope, dates, what you may test",
+       "hi": "दायरा, तारीख़ें, क्या जाँच सकते हैं",
+       "hinglish": "scope, dates, kya test kar sakte ho"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "security test",
+       "hi": "सुरक्षा जाँच",
+       "hinglish": "security test"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "finds weaknesses to fix",
+       "hi": "कमज़ोरियाँ ढूँढता है सुधारने के लिए",
+       "hinglish": "kamzoriyan dhoondta hai fix karne ke liye"
+      }
+     },
+     {
+      "id": "other",
+      "label": {
+       "en": "someone else's system",
+       "hi": "किसी और का सिस्टम",
+       "hinglish": "kisi aur ka system"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "no permission: stop",
+       "hi": "अनुमति नहीं: रुको",
+       "hinglish": "permission nahi: ruko"
+      }
+     },
+     {
+      "id": "law",
+      "label": {
+       "en": "IT Act offence",
+       "hi": "IT Act का अपराध",
+       "hinglish": "IT Act offence"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "breaking in \"to help\" is still a crime",
+       "hi": "\"मदद\" के लिए घुसना भी अपराध है",
+       "hinglish": "\"help\" ke liye ghusna bhi crime hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "owner",
+      "perm",
+      "test"
+     ],
+     [
+      "other",
+      "law"
+     ]
+    ],
+    "links": [
+     {
+      "from": "owner",
+      "to": "perm",
+      "label": {
+       "en": "get",
+       "hi": "लो",
+       "hinglish": "lo"
+      }
+     },
+     {
+      "from": "perm",
+      "to": "test",
+      "label": {
+       "en": "allows",
+       "hi": "अनुमति देती है",
+       "hinglish": "allow karti hai"
+      }
+     },
+     {
+      "from": "other",
+      "to": "law",
+      "label": {
+       "en": "without permission",
+       "hi": "बिना अनुमति",
+       "hinglish": "bina permission"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Defenders test only systems they own.",
+      "hi": "रक्षक सिर्फ़ अपने सिस्टम की जाँच करते हैं।",
+      "hinglish": "Defenders sirf apne systems test karte hain."
+     },
+     "focus": "owner"
+    },
+    {
+     "narration": {
+      "en": "Or a system where the owner gave written permission with a clear scope.",
+      "hi": "या ऐसे सिस्टम की जहाँ मालिक ने साफ़ दायरे के साथ लिखित अनुमति दी हो।",
+      "hinglish": "Ya aise system ki jahan owner ne clear scope ke saath written permission di ho."
+     },
+     "focus": "perm"
+    },
+    {
+     "narration": {
+      "en": "Then the test is ethical, and the weaknesses found are fixed.",
+      "hi": "तब जाँच नैतिक है, और मिली कमज़ोरियाँ सुधारी जाती हैं।",
+      "hinglish": "Tab test ethical hai, aur mili weaknesses fix ki jaati hain."
+     },
+     "focus": "test"
+    },
+    {
+     "narration": {
+      "en": "Someone else's system without permission is off limits, even with good intentions.",
+      "hi": "बिना अनुमति किसी और का सिस्टम वर्जित है, नीयत अच्छी हो तब भी।",
+      "hinglish": "Bina permission kisi aur ka system off limits hai, niyat achhi ho tab bhi."
+     },
+     "focus": "other"
+    },
+    {
+     "narration": {
+      "en": "That is an offence under the IT Act. Report problems instead.",
+      "hi": "यह IT Act के तहत अपराध है। समस्या की रिपोर्ट करो।",
+      "hinglish": "Yeh IT Act ke tahat offence hai. Problem report karo."
+     },
+     "focus": "law"
+    }
+   ]
   }
  ],
  "play": {

@@ -158,12 +158,197 @@
     "hi": "लैब में शिक्षक-शैली का प्रॉम्प्ट लिखो: भूमिका, काम, संदर्भ, प्रारूप और सीमाएँ जो AI से सिखाने को कहें, करने को नहीं।",
     "hinglish": "Lab mein tutor-style prompt likho: role, task, context, format aur limits jo AI se sikhane ko kahein, karne ko nahi."
    },
-   "visual": "lab:ai-lab#prompt",
+   "visual": "diagram",
    "narration": {
     "en": "Add a limit like “do not give the final answer”.",
     "hi": "“अंतिम उत्तर मत दो” जैसी सीमा जोड़ो।",
     "hinglish": "“Final answer mat do” jaisi limit jodo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "role",
+      "label": {
+       "en": "Role: tutor",
+       "hi": "भूमिका: ट्यूटर",
+       "hinglish": "Role: tutor"
+      },
+      "icon": "🎓",
+      "note": {
+       "en": "teaches, does not just answer",
+       "hi": "सिखाता है, सिर्फ़ उत्तर नहीं देता",
+       "hinglish": "sikhata hai, sirf answer nahi deta"
+      }
+     },
+     {
+      "id": "task",
+      "label": {
+       "en": "Task",
+       "hi": "काम",
+       "hinglish": "Task"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "help me understand fractions",
+       "hi": "भिन्न समझने में मदद करो",
+       "hinglish": "fractions samajhne mein help karo"
+      }
+     },
+     {
+      "id": "context",
+      "label": {
+       "en": "Context",
+       "hi": "संदर्भ",
+       "hinglish": "Context"
+      },
+      "icon": "📎",
+      "note": {
+       "en": "my class and where I am stuck",
+       "hi": "मेरी कक्षा और कहाँ अटका हूँ",
+       "hinglish": "meri class aur kahan atka hoon"
+      }
+     },
+     {
+      "id": "format",
+      "label": {
+       "en": "Format",
+       "hi": "प्रारूप",
+       "hinglish": "Format"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "one hint at a time, then ask me",
+       "hi": "एक बार में एक संकेत, फिर मुझसे पूछो",
+       "hinglish": "ek time par ek hint, phir mujhse pucho"
+      }
+     },
+     {
+      "id": "limit",
+      "label": {
+       "en": "Limit",
+       "hi": "सीमा",
+       "hinglish": "Limit"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "do not give the final answer",
+       "hi": "अंतिम उत्तर मत दो",
+       "hinglish": "final answer mat do"
+      }
+     },
+     {
+      "id": "learn",
+      "label": {
+       "en": "I learn",
+       "hi": "मैं सीखता हूँ",
+       "hinglish": "I learn"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "then I can do it myself",
+       "hi": "फिर मैं खुद कर सकता हूँ",
+       "hinglish": "phir main khud kar sakta hoon"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "role",
+      "task",
+      "context"
+     ],
+     [
+      "format",
+      "limit",
+      "learn"
+     ]
+    ],
+    "links": [
+     {
+      "from": "context",
+      "to": "format",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "limit",
+      "to": "learn",
+      "label": {
+       "en": "result",
+       "hi": "नतीजा",
+       "hinglish": "result"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with a role: \"Act as a patient maths tutor.\"",
+      "hi": "भूमिका से शुरू करो: \"धैर्यवान गणित ट्यूटर बनो।\"",
+      "hinglish": "Role se shuru karo: \"Act as a patient maths tutor.\""
+     },
+     "focus": "role",
+     "values": {
+      "role": "maths tutor"
+     }
+    },
+    {
+     "narration": {
+      "en": "Say the task as learning: \"help me understand\", not \"do my homework\".",
+      "hi": "काम को सीखने के रूप में कहो: \"समझने में मदद करो\", \"होमवर्क कर दो\" नहीं।",
+      "hinglish": "Task ko learning ki tarah bolo: \"help me understand\", \"do my homework\" nahi."
+     },
+     "focus": "task"
+    },
+    {
+     "narration": {
+      "en": "Add context: your class and the exact step where you are stuck.",
+      "hi": "संदर्भ जोड़ो: आपकी कक्षा और ठीक कौन सा चरण अटका है।",
+      "hinglish": "Context jodo: aapki class aur exact kaun sa step atka hai."
+     },
+     "focus": "context",
+     "values": {
+      "context": "class 7, stuck at step 2"
+     }
+    },
+    {
+     "narration": {
+      "en": "Ask for a format: one hint at a time, then a question back to you.",
+      "hi": "प्रारूप माँगो: एक बार में एक संकेत, फिर आपसे एक सवाल।",
+      "hinglish": "Format maango: ek time par ek hint, phir aapse ek sawaal."
+     },
+     "focus": "format",
+     "values": {
+      "format": "1 hint + 1 question"
+     }
+    },
+    {
+     "narration": {
+      "en": "The key limit: \"do not give the final answer\".",
+      "hi": "मुख्य सीमा: \"अंतिम उत्तर मत दो\"।",
+      "hinglish": "Key limit: \"do not give the final answer\"."
+     },
+     "focus": "limit",
+     "values": {
+      "limit": "no final answer"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now the AI guides while you do the thinking, so you really learn.",
+      "hi": "अब AI रास्ता दिखाता है और सोचना आपको है, इसलिए आप सचमुच सीखते हो।",
+      "hinglish": "Ab AI guide karta hai aur sochna aapko hai, isliye aap sach mein seekhte ho."
+     },
+     "focus": "learn",
+     "values": {
+      "learn": "you do the thinking"
+     }
+    }
+   ]
   },
   {
    "step": 3,

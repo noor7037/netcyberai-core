@@ -220,12 +220,154 @@
     "hi": "मोटर उसकी मांसपेशियाँ हैं: DC मोटर पहिए घुमाती हैं, सर्वो कोण पर घूमते हैं, स्टेपर सटीक छोटे कदम चलते हैं।",
     "hinglish": "Motors uski muscles hain: DC motors pahiye ghumaati hain, servos angle pe ghoomte hain, steppers exact chhote steps chalte hain."
    },
-   "visual": "lab:robot-lab#arm",
+   "visual": "diagram",
    "narration": {
     "en": "Move the two servos of the arm and watch the pulse values.",
     "hi": "भुजा के दो सर्वो हिलाओ और पल्स मान देखो।",
     "hinglish": "Arm ke do servos hilao aur pulse values dekho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ctrl",
+      "label": {
+       "en": "Controller",
+       "hi": "कंट्रोलर",
+       "hinglish": "Controller"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "sends the commands",
+       "hi": "आदेश भेजता है",
+       "hinglish": "commands bhejta hai"
+      }
+     },
+     {
+      "id": "dc",
+      "label": {
+       "en": "DC motor",
+       "hi": "DC मोटर",
+       "hinglish": "DC motor"
+      },
+      "icon": "🌀",
+      "note": {
+       "en": "spins round and round, drives wheels",
+       "hi": "लगातार घूमती है, पहिए चलाती है",
+       "hinglish": "lagataar ghoomti hai, wheels chalati hai"
+      }
+     },
+     {
+      "id": "servo",
+      "label": {
+       "en": "Servo motor",
+       "hi": "सर्वो मोटर",
+       "hinglish": "Servo motor"
+      },
+      "icon": "🦾",
+      "note": {
+       "en": "turns to a chosen angle and holds it",
+       "hi": "चुने कोण तक घूमकर वहीं रुकती है",
+       "hinglish": "chune angle tak ghoom kar wahin rukti hai"
+      }
+     },
+     {
+      "id": "step",
+      "label": {
+       "en": "Stepper motor",
+       "hi": "स्टेपर मोटर",
+       "hinglish": "Stepper motor"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "moves in exact tiny steps",
+       "hi": "ठीक छोटे-छोटे कदमों में चलती है",
+       "hinglish": "exact chhote steps mein chalti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ctrl"
+     ],
+     [
+      "dc",
+      "servo",
+      "step"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ctrl",
+      "to": "dc",
+      "label": {
+       "en": "power on / off, speed",
+       "hi": "चालू/बंद, गति",
+       "hinglish": "power on / off, speed"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "servo",
+      "label": {
+       "en": "pulse = angle",
+       "hi": "पल्स = कोण",
+       "hinglish": "pulse = angle"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "step",
+      "label": {
+       "en": "pulse = one step",
+       "hi": "पल्स = एक कदम",
+       "hinglish": "pulse = ek step"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Motors are the muscles. The controller tells each type what to do in a different way.",
+      "hi": "मोटरें मांसपेशियाँ हैं। कंट्रोलर हर प्रकार को अलग तरह से आदेश देता है।",
+      "hinglish": "Motors muscles hain. Controller har type ko alag tarah se command deta hai."
+     },
+     "focus": "ctrl"
+    },
+    {
+     "narration": {
+      "en": "A DC motor just spins when powered. More power means more speed, which suits wheels.",
+      "hi": "DC मोटर बिजली मिलने पर बस घूमती है। ज़्यादा बिजली, ज़्यादा गति, जो पहियों के लिए ठीक है।",
+      "hinglish": "DC motor power milne par bas ghoomti hai. Zyada power, zyada speed, jo wheels ke liye theek hai."
+     },
+     "focus": "dc",
+     "values": {
+      "dc": "spinning"
+     }
+    },
+    {
+     "narration": {
+      "en": "A servo gets a pulse whose length means an angle, and it turns there and holds it.",
+      "hi": "सर्वो को ऐसा पल्स मिलता है जिसकी लंबाई कोण बताती है, और वह वहाँ घूमकर रुकता है।",
+      "hinglish": "Servo ko aisa pulse milta hai jiski length angle batati hai, aur woh wahan ghoom kar rukta hai."
+     },
+     "focus": "servo",
+     "values": {
+      "servo": "pulse → 90°"
+     }
+    },
+    {
+     "narration": {
+      "en": "A stepper moves one fixed small step for each pulse, so you can count exactly how far it turned.",
+      "hi": "स्टेपर हर पल्स पर एक तय छोटा कदम चलता है, इसलिए गिन सकते हैं कि कितना घूमा।",
+      "hinglish": "Stepper har pulse par ek fixed chhota step chalta hai, isliye gin sakte hain ki kitna ghooma."
+     },
+     "focus": "step",
+     "values": {
+      "step": "1 pulse = 1 step"
+     }
+    }
+   ]
   },
   {
    "step": 4,

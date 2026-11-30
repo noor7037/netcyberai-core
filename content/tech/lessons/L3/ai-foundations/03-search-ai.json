@@ -139,12 +139,158 @@
     "hi": "भूलभुलैया एक स्टेट स्पेस है: हर खाना एक स्टेट, हर चाल (ऊपर, नीचे, बाएँ, दाएँ) एक एक्शन।",
     "hinglish": "Maze ek state space hai: har cell ek state, har move (up, down, left, right) ek action."
    },
-   "visual": "anim:maze-states",
+   "visual": "diagram",
    "narration": {
     "en": "A maze is a state space: each cell is a state, each move (up, down, left, right) is an action.",
     "hi": "भूलभुलैया एक स्टेट स्पेस है: हर खाना एक स्टेट, हर चाल (ऊपर, नीचे, बाएँ, दाएँ) एक एक्शन।",
     "hinglish": "Maze ek state space hai: har cell ek state, har move (up, down, left, right) ek action."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "state",
+      "label": {
+       "en": "State",
+       "hi": "अवस्था",
+       "hinglish": "State"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "one cell, e.g. (row 2, col 3)",
+       "hi": "एक कक्ष, जैसे (पंक्ति 2, स्तंभ 3)",
+       "hinglish": "ek cell, jaise (row 2, col 3)"
+      }
+     },
+     {
+      "id": "action",
+      "label": {
+       "en": "Action",
+       "hi": "क्रिया",
+       "hinglish": "Action"
+      },
+      "icon": "⬆️",
+      "note": {
+       "en": "up, down, left or right",
+       "hi": "ऊपर, नीचे, बाएँ या दाएँ",
+       "hinglish": "up, down, left ya right"
+      }
+     },
+     {
+      "id": "next",
+      "label": {
+       "en": "New state",
+       "hi": "नई अवस्था",
+       "hinglish": "New state"
+      },
+      "icon": "🔲",
+      "note": {
+       "en": "the neighbouring cell",
+       "hi": "पास का कक्ष",
+       "hinglish": "padosi cell"
+      }
+     },
+     {
+      "id": "goal",
+      "label": {
+       "en": "Goal state",
+       "hi": "लक्ष्य अवस्था",
+       "hinglish": "Goal state"
+      },
+      "icon": "🏁",
+      "note": {
+       "en": "the exit cell",
+       "hi": "निकास कक्ष",
+       "hinglish": "exit cell"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "state",
+      "action"
+     ],
+     [
+      "next",
+      "goal"
+     ]
+    ],
+    "links": [
+     {
+      "from": "state",
+      "to": "action",
+      "label": {
+       "en": "choose",
+       "hi": "चुनें",
+       "hinglish": "chuno"
+      }
+     },
+     {
+      "from": "action",
+      "to": "next",
+      "label": {
+       "en": "leads to",
+       "hi": "ले जाती है",
+       "hinglish": "le jaati hai"
+      }
+     },
+     {
+      "from": "next",
+      "to": "goal",
+      "label": {
+       "en": "repeat until",
+       "hi": "दोहराएँ जब तक",
+       "hinglish": "repeat karo jab tak"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Every cell of the maze is a state: where you are now.",
+      "hi": "भूलभुलैया का हर कक्ष एक अवस्था है: आप अभी कहाँ हैं।",
+      "hinglish": "Maze ka har cell ek state hai: aap abhi kahan hain."
+     },
+     "focus": "state",
+     "values": {
+      "state": "(1,1)"
+     }
+    },
+    {
+     "narration": {
+      "en": "From a state you choose an action: up, down, left or right, if no wall blocks it.",
+      "hi": "अवस्था से आप क्रिया चुनते हैं: ऊपर, नीचे, बाएँ या दाएँ, अगर दीवार न हो।",
+      "hinglish": "State se aap action chunte hain: up, down, left ya right, agar deewar na ho."
+     },
+     "focus": "action",
+     "values": {
+      "action": "right"
+     }
+    },
+    {
+     "narration": {
+      "en": "The action leads to a new state, the neighbouring cell.",
+      "hi": "क्रिया नई अवस्था यानी पास के कक्ष में ले जाती है।",
+      "hinglish": "Action nayi state yaani padosi cell mein le jaati hai."
+     },
+     "focus": "next",
+     "values": {
+      "state": "(1,2)",
+      "next": "(1,2)"
+     }
+    },
+    {
+     "narration": {
+      "en": "Search repeats this until the state is the goal.",
+      "hi": "खोज यह तब तक दोहराती है जब तक अवस्था लक्ष्य न हो।",
+      "hinglish": "Search yeh tab tak repeat karti hai jab tak state goal na ho."
+     },
+     "focus": "goal",
+     "values": {
+      "goal": "exit"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -153,12 +299,194 @@
     "hi": "बीएफ़एस तालाब की लहरों की तरह फैलता है और हमेशा सबसे कम कदम वाला रास्ता ढूँढता है, पर बहुत से खाने देखता है।",
     "hinglish": "BFS talaab ki lehron ki tarah failta hai aur hamesha sabse kam steps wala rasta dhoondhta hai, par bahut cells visit karta hai."
    },
-   "visual": "anim:bfs-ripple",
+   "visual": "diagram",
    "narration": {
     "en": "BFS spreads like ripples in a pond and always finds the shortest path in steps, but visits many cells.",
     "hi": "बीएफ़एस तालाब की लहरों की तरह फैलता है और हमेशा सबसे कम कदम वाला रास्ता ढूँढता है, पर बहुत से खाने देखता है।",
     "hinglish": "BFS talaab ki lehron ki tarah failta hai aur hamesha sabse kam steps wala rasta dhoondhta hai, par bahut cells visit karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "start",
+      "label": {
+       "en": "Start",
+       "hi": "शुरुआत",
+       "hinglish": "Start"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "distance 0",
+       "hi": "दूरी 0",
+       "hinglish": "distance 0"
+      }
+     },
+     {
+      "id": "l1",
+      "label": {
+       "en": "Ring 1",
+       "hi": "घेरा 1",
+       "hinglish": "Ring 1"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "all cells 1 step away",
+       "hi": "1 कदम दूर सभी कक्ष",
+       "hinglish": "1 step door saari cells"
+      }
+     },
+     {
+      "id": "l2",
+      "label": {
+       "en": "Ring 2",
+       "hi": "घेरा 2",
+       "hinglish": "Ring 2"
+      },
+      "icon": "2️⃣",
+      "note": {
+       "en": "all cells 2 steps away",
+       "hi": "2 कदम दूर सभी कक्ष",
+       "hinglish": "2 steps door saari cells"
+      }
+     },
+     {
+      "id": "found",
+      "label": {
+       "en": "Goal found",
+       "hi": "लक्ष्य मिला",
+       "hinglish": "Goal mila"
+      },
+      "icon": "🏁",
+      "note": {
+       "en": "first time it is reached",
+       "hi": "पहली बार पहुँचते ही",
+       "hinglish": "pehli baar reach hote hi"
+      }
+     },
+     {
+      "id": "cost",
+      "label": {
+       "en": "Cost",
+       "hi": "कीमत",
+       "hinglish": "Cost"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "queue holds a whole ring",
+       "hi": "कतार में पूरा घेरा रहता है",
+       "hinglish": "queue mein poora ring rehta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "start"
+     ],
+     [
+      "l1",
+      "l2"
+     ],
+     [
+      "found",
+      "cost"
+     ]
+    ],
+    "links": [
+     {
+      "from": "start",
+      "to": "l1",
+      "label": {
+       "en": "expand",
+       "hi": "फैलाएँ",
+       "hinglish": "expand karo"
+      }
+     },
+     {
+      "from": "l1",
+      "to": "l2",
+      "label": {
+       "en": "expand",
+       "hi": "फैलाएँ",
+       "hinglish": "expand karo"
+      }
+     },
+     {
+      "from": "l2",
+      "to": "found",
+      "label": {
+       "en": "until",
+       "hi": "जब तक",
+       "hinglish": "jab tak"
+      }
+     },
+     {
+      "from": "l2",
+      "to": "cost",
+      "label": {
+       "en": "many visited",
+       "hi": "बहुत देखे गए",
+       "hinglish": "bahut visit hue"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "BFS begins at the start cell and puts it in a queue.",
+      "hi": "BFS शुरुआती कक्ष से शुरू होकर उसे कतार में डालता है।",
+      "hinglish": "BFS start cell se shuru hota hai aur use queue mein daalta hai."
+     },
+     "focus": "start",
+     "values": {
+      "start": "d=0"
+     }
+    },
+    {
+     "narration": {
+      "en": "It visits all cells one step away before any cell two steps away.",
+      "hi": "वह दो कदम वाले किसी भी कक्ष से पहले एक कदम वाले सभी कक्ष देखता है।",
+      "hinglish": "Woh do step wale kisi bhi cell se pehle ek step wale saare cells dekhta hai."
+     },
+     "focus": "l1",
+     "values": {
+      "l1": "d=1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then the ring of cells two steps away: spreading like ripples in a pond.",
+      "hi": "फिर दो कदम वाला घेरा: तालाब की लहरों की तरह फैलना।",
+      "hinglish": "Phir do step wala ring: talaab ki lehron ki tarah failna."
+     },
+     "focus": "l2",
+     "values": {
+      "l2": "d=2"
+     }
+    },
+    {
+     "narration": {
+      "en": "The first time it reaches the goal, that path has the fewest steps.",
+      "hi": "जब वह पहली बार लक्ष्य पर पहुँचता है, वह रास्ता सबसे कम कदमों का होता है।",
+      "hinglish": "Jab woh pehli baar goal par pahunchta hai, woh path sabse kam steps ka hota hai."
+     },
+     "focus": "found",
+     "values": {
+      "found": "shortest"
+     }
+    },
+    {
+     "narration": {
+      "en": "The price: it visits and stores many cells that lead nowhere useful.",
+      "hi": "कीमत: वह बहुत से बेकार कक्ष देखता और सहेजता है।",
+      "hinglish": "Keemat: woh bahut se bekaar cells dekhta aur store karta hai."
+     },
+     "focus": "cost",
+     "values": {
+      "cost": "many cells"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -167,12 +495,188 @@
     "hi": "ए-स्टार एक कम्पास जोड़ता है: वह उन खानों को चुनता है जिनकी अब तक की दूरी और बची हुई अनुमानित दूरी (f = g + h) सबसे कम हो।",
     "hinglish": "A* ek compass jodta hai: woh un cells ko pasand karta hai jinka ab tak ka distance plus bacha hua andaazan distance (f = g + h) sabse kam ho."
    },
-   "visual": "anim:astar-compass",
+   "visual": "diagram",
    "narration": {
     "en": "A* adds a compass: it prefers cells whose distance-so-far plus estimated distance-left (f = g + h) is smallest.",
     "hi": "ए-स्टार एक कम्पास जोड़ता है: वह उन खानों को चुनता है जिनकी अब तक की दूरी और बची हुई अनुमानित दूरी (f = g + h) सबसे कम हो।",
     "hinglish": "A* ek compass jodta hai: woh un cells ko pasand karta hai jinka ab tak ka distance plus bacha hua andaazan distance (f = g + h) sabse kam ho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "g",
+      "label": {
+       "en": "g: cost so far",
+       "hi": "g: अब तक की दूरी",
+       "hinglish": "g: ab tak ka cost"
+      },
+      "icon": "👣",
+      "note": {
+       "en": "steps already walked",
+       "hi": "अब तक चले कदम",
+       "hinglish": "ab tak chale steps"
+      }
+     },
+     {
+      "id": "h",
+      "label": {
+       "en": "h: estimate left",
+       "hi": "h: बची दूरी का अनुमान",
+       "hinglish": "h: bacha estimate"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "e.g. straight-line distance to goal",
+       "hi": "जैसे लक्ष्य तक सीधी दूरी",
+       "hinglish": "jaise goal tak seedhi doori"
+      }
+     },
+     {
+      "id": "f",
+      "label": {
+       "en": "f = g + h",
+       "hi": "f = g + h",
+       "hinglish": "f = g + h"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "total estimated path cost",
+       "hi": "कुल अनुमानित रास्ते की कीमत",
+       "hinglish": "total estimated path cost"
+      }
+     },
+     {
+      "id": "pick",
+      "label": {
+       "en": "Pick smallest f",
+       "hi": "सबसे छोटा f चुनें",
+       "hinglish": "Sabse chhota f chuno"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "expand that cell next",
+       "hi": "उसी कक्ष को आगे बढ़ाएँ",
+       "hinglish": "usi cell ko aage badhao"
+      }
+     },
+     {
+      "id": "goal",
+      "label": {
+       "en": "Goal",
+       "hi": "लक्ष्य",
+       "hinglish": "Goal"
+      },
+      "icon": "🏁",
+      "note": {
+       "en": "fewer cells visited than BFS",
+       "hi": "BFS से कम कक्ष देखे गए",
+       "hinglish": "BFS se kam cells visit hue"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "g",
+      "h"
+     ],
+     [
+      "f"
+     ],
+     [
+      "pick",
+      "goal"
+     ]
+    ],
+    "links": [
+     {
+      "from": "g",
+      "to": "f",
+      "label": {
+       "en": "add",
+       "hi": "जोड़ें",
+       "hinglish": "jodo"
+      }
+     },
+     {
+      "from": "h",
+      "to": "f",
+      "label": {
+       "en": "add",
+       "hi": "जोड़ें",
+       "hinglish": "jodo"
+      }
+     },
+     {
+      "from": "f",
+      "to": "pick",
+      "label": {
+       "en": "compare cells",
+       "hi": "कक्षों की तुलना",
+       "hinglish": "cells compare karo"
+      }
+     },
+     {
+      "from": "pick",
+      "to": "goal",
+      "label": {
+       "en": "heads toward",
+       "hi": "की ओर बढ़ता",
+       "hinglish": "ki taraf badhta"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "g is the exact number of steps walked from the start to this cell.",
+      "hi": "g शुरुआत से इस कक्ष तक चले गए कदमों की सही संख्या है।",
+      "hinglish": "g start se is cell tak chale gaye steps ki sahi sankhya hai."
+     },
+     "focus": "g",
+     "values": {
+      "g": "3"
+     }
+    },
+    {
+     "narration": {
+      "en": "h is a guess of the steps still left, like the straight-line distance to the exit.",
+      "hi": "h बचे कदमों का अनुमान है, जैसे निकास तक की सीधी दूरी।",
+      "hinglish": "h bache steps ka guess hai, jaise exit tak ki seedhi doori."
+     },
+     "focus": "h",
+     "values": {
+      "h": "4"
+     }
+    },
+    {
+     "narration": {
+      "en": "Add them: f = g + h = 3 + 4 = 7, the best-guess total path through this cell.",
+      "hi": "जोड़ें: f = g + h = 3 + 4 = 7, इस कक्ष से होकर कुल रास्ते का अनुमान।",
+      "hinglish": "Jodo: f = g + h = 3 + 4 = 7, is cell se hokar total path ka guess."
+     },
+     "focus": "f",
+     "values": {
+      "f": "7"
+     }
+    },
+    {
+     "narration": {
+      "en": "A* always expands the cell with the smallest f, so it leans toward the goal.",
+      "hi": "A* हमेशा सबसे छोटे f वाले कक्ष को बढ़ाता है, इसलिए लक्ष्य की ओर झुकता है।",
+      "hinglish": "A* hamesha sabse chhote f wale cell ko badhata hai, isliye goal ki taraf jhukta hai."
+     },
+     "focus": "pick"
+    },
+    {
+     "narration": {
+      "en": "With a good h it finds the shortest path while visiting fewer cells than BFS.",
+      "hi": "अच्छे h के साथ वह BFS से कम कक्ष देखकर सबसे छोटा रास्ता पा लेता है।",
+      "hinglish": "Achhe h ke saath woh BFS se kam cells dekhkar sabse chhota path pa leta hai."
+     },
+     "focus": "goal"
+    }
+   ]
   }
  ],
  "play": {

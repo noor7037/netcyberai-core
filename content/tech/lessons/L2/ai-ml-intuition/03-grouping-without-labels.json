@@ -161,12 +161,200 @@
     "hi": "k-means दो कदम दोहराता है: ① हर बिंदु अपने निकटतम केंद्र ⭐ से जुड़ता है, ② हर ⭐ अपने बिंदुओं के बीच जाता है।",
     "hinglish": "k-means do steps dohraata hai: ① har point apne nearest centre ⭐ se judta hai, ② har ⭐ apne points ke beech jaata hai."
    },
-   "visual": "lab:ai-lab#cluster",
+   "visual": "diagram",
    "narration": {
     "en": "It stops when no point changes group.",
     "hi": "जब कोई बिंदु समूह नहीं बदलता, रुक जाता है।",
     "hinglish": "Jab koi point group nahi badalta, ruk jaata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "points",
+      "label": {
+       "en": "Points, no labels",
+       "hi": "बिना लेबल के बिंदु",
+       "hinglish": "Points, bina labels ke"
+      },
+      "icon": "⚫",
+      "note": {
+       "en": "the data to group",
+       "hi": "जिन्हें समूह में बाँटना है",
+       "hinglish": "jinhe group mein baantna hai"
+      }
+     },
+     {
+      "id": "centres",
+      "label": {
+       "en": "k centres",
+       "hi": "k केंद्र",
+       "hinglish": "k centres"
+      },
+      "icon": "⭐",
+      "note": {
+       "en": "start at random places",
+       "hi": "शुरू में कहीं भी",
+       "hinglish": "shuru mein random jagah"
+      }
+     },
+     {
+      "id": "assign",
+      "label": {
+       "en": "Step 1: join nearest centre",
+       "hi": "चरण 1: सबसे पास के केंद्र से जुड़ो",
+       "hinglish": "Step 1: nearest centre se judo"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "each point picks a group",
+       "hi": "हर बिंदु अपना समूह चुनता है",
+       "hinglish": "har point apna group chunta hai"
+      }
+     },
+     {
+      "id": "move",
+      "label": {
+       "en": "Step 2: centre moves to the middle",
+       "hi": "चरण 2: केंद्र बीच में जाता है",
+       "hinglish": "Step 2: centre beech mein jaata hai"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "average position of its points",
+       "hi": "अपने बिंदुओं की औसत जगह",
+       "hinglish": "apne points ki average jagah"
+      }
+     },
+     {
+      "id": "stop",
+      "label": {
+       "en": "Stop",
+       "hi": "रुको",
+       "hinglish": "Stop"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "when no point changes group",
+       "hi": "जब कोई बिंदु समूह नहीं बदलता",
+       "hinglish": "jab koi point group nahi badalta"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "points",
+      "centres"
+     ],
+     [
+      "assign",
+      "move"
+     ],
+     [
+      "stop"
+     ]
+    ],
+    "links": [
+     {
+      "from": "points",
+      "to": "centres",
+      "label": {
+       "en": "place k ⭐",
+       "hi": "k ⭐ रखो",
+       "hinglish": "k ⭐ rakho"
+      }
+     },
+     {
+      "from": "centres",
+      "to": "assign",
+      "label": {
+       "en": "distances",
+       "hi": "दूरियाँ",
+       "hinglish": "distances"
+      }
+     },
+     {
+      "from": "assign",
+      "to": "move",
+      "label": {
+       "en": "groups formed",
+       "hi": "समूह बने",
+       "hinglish": "groups bane"
+      }
+     },
+     {
+      "from": "move",
+      "to": "assign",
+      "label": {
+       "en": "repeat",
+       "hi": "दोहराओ",
+       "hinglish": "repeat"
+      }
+     },
+     {
+      "from": "move",
+      "to": "stop",
+      "label": {
+       "en": "no change",
+       "hi": "कोई बदलाव नहीं",
+       "hinglish": "koi change nahi"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We start by dropping k centres ⭐ at random places among the points.",
+      "hi": "पहले हम बिंदुओं के बीच k केंद्र ⭐ कहीं भी रख देते हैं।",
+      "hinglish": "Pehle hum points ke beech k centres ⭐ random jagah rakh dete hain."
+     },
+     "focus": "centres"
+    },
+    {
+     "narration": {
+      "en": "Step 1: every point joins the group of its nearest centre.",
+      "hi": "चरण 1: हर बिंदु अपने सबसे पास वाले केंद्र के समूह में जुड़ता है।",
+      "hinglish": "Step 1: har point apne sabse paas wale centre ke group mein judta hai."
+     },
+     "focus": "assign",
+     "values": {
+      "assign": "round 1: 5 points changed group"
+     }
+    },
+    {
+     "narration": {
+      "en": "Step 2: each centre moves to the middle (average) of the points in its group.",
+      "hi": "चरण 2: हर केंद्र अपने समूह के बिंदुओं के बीच (औसत) में चला जाता है।",
+      "hinglish": "Step 2: har centre apne group ke points ke beech (average) mein chala jaata hai."
+     },
+     "focus": "move",
+     "values": {
+      "move": "centres shifted"
+     }
+    },
+    {
+     "narration": {
+      "en": "Repeat step 1 with the new centres; fewer points switch now.",
+      "hi": "नए केंद्रों के साथ चरण 1 दोहराओ; अब कम बिंदु बदलते हैं।",
+      "hinglish": "Naye centres ke saath step 1 repeat karo; ab kam points badalte hain."
+     },
+     "focus": "assign",
+     "values": {
+      "assign": "round 2: 1 point changed group"
+     }
+    },
+    {
+     "narration": {
+      "en": "When a round changes no group, the clusters are final.",
+      "hi": "जब किसी चक्कर में कोई समूह नहीं बदलता, तब क्लस्टर तय हैं।",
+      "hinglish": "Jab kisi round mein koi group nahi badalta, tab clusters final hain."
+     },
+     "focus": "stop",
+     "values": {
+      "stop": "0 points changed"
+     }
+    }
+   ]
   },
   {
    "step": 3,

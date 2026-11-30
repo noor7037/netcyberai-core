@@ -167,12 +167,178 @@
     "hi": "लिस्ट पर लूप चलाकर योग बनाओ और सबसे अच्छा अंक पकड़ो।",
     "hinglish": "List pe loop chala ke total banao aur best score track karo."
    },
-   "visual": "lab:py-tracer#lists",
+   "visual": "diagram",
    "narration": {
     "en": "The bars show the list; watch best update only when a bigger mark appears.",
     "hi": "बार लिस्ट दिखाते हैं; देखो best केवल बड़ा अंक आने पर बदलता है।",
     "hinglish": "Bars list dikhate hain; dekho best sirf tab badalta hai jab bada mark aata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "marks list",
+       "hi": "marks सूची",
+       "hinglish": "marks list"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "[62, 88, 75, 94, 70]",
+       "hi": "[62, 88, 75, 94, 70]",
+       "hinglish": "[62, 88, 75, 94, 70]"
+      }
+     },
+     {
+      "id": "item",
+      "label": {
+       "en": "Current item",
+       "hi": "वर्तमान आइटम",
+       "hinglish": "Current item"
+      },
+      "icon": "👉",
+      "note": {
+       "en": "the loop variable",
+       "hi": "लूप वेरिएबल",
+       "hinglish": "loop variable"
+      }
+     },
+     {
+      "id": "total",
+      "label": {
+       "en": "total",
+       "hi": "total",
+       "hinglish": "total"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "adds every item",
+       "hi": "हर आइटम जोड़ता है",
+       "hinglish": "har item add karta hai"
+      }
+     },
+     {
+      "id": "best",
+      "label": {
+       "en": "best",
+       "hi": "best",
+       "hinglish": "best"
+      },
+      "icon": "🏆",
+      "note": {
+       "en": "changes only for a bigger mark",
+       "hi": "सिर्फ़ बड़े अंक पर बदलता है",
+       "hinglish": "sirf bade mark par badalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list",
+      "item"
+     ],
+     [
+      "total",
+      "best"
+     ]
+    ],
+    "links": [
+     {
+      "from": "list",
+      "to": "item",
+      "label": {
+       "en": "for each mark",
+       "hi": "हर अंक के लिए",
+       "hinglish": "har mark ke liye"
+      }
+     },
+     {
+      "from": "item",
+      "to": "total",
+      "label": {
+       "en": "add",
+       "hi": "जोड़ो",
+       "hinglish": "add"
+      }
+     },
+     {
+      "from": "item",
+      "to": "best",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Item 1 is 62: total = 62 and best = 62.",
+      "hi": "पहला आइटम 62: total = 62 और best = 62।",
+      "hinglish": "Pehla item 62: total = 62 aur best = 62."
+     },
+     "focus": "item",
+     "values": {
+      "item": "62",
+      "total": "62",
+      "best": "62"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 2 is 88: total = 150 and best becomes 88, because 88 is bigger.",
+      "hi": "दूसरा आइटम 88: total = 150 और best 88 हो जाता है, क्योंकि 88 बड़ा है।",
+      "hinglish": "Doosra item 88: total = 150 aur best 88 ho jaata hai, kyunki 88 bada hai."
+     },
+     "focus": "item",
+     "values": {
+      "item": "88",
+      "total": "150",
+      "best": "88"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 3 is 75: total = 225, but best stays 88.",
+      "hi": "तीसरा आइटम 75: total = 225, पर best 88 ही रहता है।",
+      "hinglish": "Teesra item 75: total = 225, par best 88 hi rehta hai."
+     },
+     "focus": "item",
+     "values": {
+      "item": "75",
+      "total": "225",
+      "best": "88"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 4 is 94: total = 319 and best becomes 94.",
+      "hi": "चौथा आइटम 94: total = 319 और best 94 हो जाता है।",
+      "hinglish": "Chautha item 94: total = 319 aur best 94 ho jaata hai."
+     },
+     "focus": "item",
+     "values": {
+      "item": "94",
+      "total": "319",
+      "best": "94"
+     }
+    },
+    {
+     "narration": {
+      "en": "Item 5 is 70: total = 389 and best stays 94, the highest mark.",
+      "hi": "पाँचवाँ आइटम 70: total = 389 और best 94 रहता है, सबसे ऊँचा अंक।",
+      "hinglish": "Paanchva item 70: total = 389 aur best 94 rehta hai, sabse ooncha mark."
+     },
+     "focus": "best",
+     "values": {
+      "item": "70",
+      "total": "389",
+      "best": "94"
+     }
+    }
+   ]
   },
   {
    "step": 3,

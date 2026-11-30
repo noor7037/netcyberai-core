@@ -145,12 +145,122 @@
     "hi": "ग्राफ़: सड़कों (किनारों) से जुड़े स्थान (नोड)। भूलभुलैया ग्रिड एक ग्राफ़ है — हर खुला खाना पड़ोसियों से जुड़ा।",
     "hinglish": "Graph: sadkon (edges) se jude places (nodes). Maze grid ek graph hai — har khula cell neighbours se juda."
    },
-   "visual": "anim:graph",
+   "visual": "diagram",
    "narration": {
     "en": "A graph: places (nodes) joined by roads (edges). A maze grid is a graph — each open cell links to its neighbours.",
     "hi": "ग्राफ़: सड़कों (किनारों) से जुड़े स्थान (नोड)। भूलभुलैया ग्रिड एक ग्राफ़ है — हर खुला खाना पड़ोसियों से जुड़ा।",
     "hinglish": "Graph: sadkon (edges) se jude places (nodes). Maze grid ek graph hai — har khula cell neighbours se juda."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "nodes",
+      "label": {
+       "en": "Nodes",
+       "hi": "नोड",
+       "hinglish": "Nodes"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "places, e.g. towns",
+       "hi": "स्थान, जैसे शहर",
+       "hinglish": "places, jaise towns"
+      }
+     },
+     {
+      "id": "edges",
+      "label": {
+       "en": "Edges",
+       "hi": "एज",
+       "hinglish": "Edges"
+      },
+      "icon": "🛣️",
+      "note": {
+       "en": "roads joining two nodes",
+       "hi": "दो नोड जोड़ने वाली सड़कें",
+       "hinglish": "do nodes jodne wali roads"
+      }
+     },
+     {
+      "id": "grid",
+      "label": {
+       "en": "Maze grid",
+       "hi": "भूलभुलैया ग्रिड",
+       "hinglish": "Maze grid"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "each open cell is a node",
+       "hi": "हर खुला कक्ष एक नोड",
+       "hinglish": "har open cell ek node"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "nodes",
+      "edges"
+     ],
+     [
+      "grid"
+     ]
+    ],
+    "links": [
+     {
+      "from": "nodes",
+      "to": "edges",
+      "label": {
+       "en": "joined by",
+       "hi": "जुड़े हैं",
+       "hinglish": "jude hain"
+      }
+     },
+     {
+      "from": "edges",
+      "to": "grid",
+      "label": {
+       "en": "same idea",
+       "hi": "वही विचार",
+       "hinglish": "wahi idea"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A graph has nodes: the places we care about.",
+      "hi": "ग्राफ़ में नोड होते हैं: वे स्थान जो हमारे काम के हैं।",
+      "hinglish": "Graph mein nodes hote hain: woh places jo hamare kaam ke hain."
+     },
+     "focus": "nodes",
+     "values": {
+      "nodes": "towns"
+     }
+    },
+    {
+     "narration": {
+      "en": "Edges are the roads that join two nodes.",
+      "hi": "एज वे सड़कें हैं जो दो नोड जोड़ती हैं।",
+      "hinglish": "Edges woh roads hain jo do nodes jodti hain."
+     },
+     "focus": "edges",
+     "values": {
+      "edges": "roads"
+     }
+    },
+    {
+     "narration": {
+      "en": "A maze grid is also a graph: every open cell is a node, linked to its neighbours.",
+      "hi": "भूलभुलैया ग्रिड भी ग्राफ़ है: हर खुला कक्ष एक नोड है, जो पड़ोसियों से जुड़ा है।",
+      "hinglish": "Maze grid bhi graph hai: har open cell ek node hai, jo padosiyon se juda hai."
+     },
+     "focus": "grid",
+     "values": {
+      "grid": "cells = nodes"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +297,150 @@
     "hi": "पेड़ बिना चक्र वाला ग्राफ़ है: फ़ोल्डर, HTML DOM, वंश वृक्ष, निर्णय वृक्ष।",
     "hinglish": "Tree bina loops wala graph hai: folders, HTML DOM, family tree, decision tree."
    },
-   "visual": "anim:tree",
+   "visual": "diagram",
    "narration": {
     "en": "A tree is a graph with no loops: folders, the HTML DOM, a family tree, a decision tree.",
     "hi": "पेड़ बिना चक्र वाला ग्राफ़ है: फ़ोल्डर, HTML DOM, वंश वृक्ष, निर्णय वृक्ष।",
     "hinglish": "Tree bina loops wala graph hai: folders, HTML DOM, family tree, decision tree."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "root",
+      "label": {
+       "en": "Root",
+       "hi": "रूट",
+       "hinglish": "Root"
+      },
+      "icon": "🌳",
+      "note": {
+       "en": "the single top node",
+       "hi": "सबसे ऊपर का अकेला नोड",
+       "hinglish": "sabse upar ka akela node"
+      }
+     },
+     {
+      "id": "kids",
+      "label": {
+       "en": "Children",
+       "hi": "संतान नोड",
+       "hinglish": "Children"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "each has exactly one parent",
+       "hi": "हर का ठीक एक पैरेंट",
+       "hinglish": "har ka bilkul ek parent"
+      }
+     },
+     {
+      "id": "leaf",
+      "label": {
+       "en": "Leaves",
+       "hi": "पत्ते",
+       "hinglish": "Leaves"
+      },
+      "icon": "🍃",
+      "note": {
+       "en": "nodes with no children",
+       "hi": "बिना संतान वाले नोड",
+       "hinglish": "bina children wale nodes"
+      }
+     },
+     {
+      "id": "examples",
+      "label": {
+       "en": "Examples",
+       "hi": "उदाहरण",
+       "hinglish": "Examples"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "folders, HTML DOM, family tree, decision tree",
+       "hi": "फ़ोल्डर, HTML DOM, वंश-वृक्ष, डिसीज़न ट्री",
+       "hinglish": "folders, HTML DOM, family tree, decision tree"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "root"
+     ],
+     [
+      "kids"
+     ],
+     [
+      "leaf",
+      "examples"
+     ]
+    ],
+    "links": [
+     {
+      "from": "root",
+      "to": "kids",
+      "label": {
+       "en": "branches to",
+       "hi": "शाखाएँ",
+       "hinglish": "branch hota hai"
+      }
+     },
+     {
+      "from": "kids",
+      "to": "leaf",
+      "label": {
+       "en": "ends at",
+       "hi": "अंत में",
+       "hinglish": "end hota hai"
+      }
+     },
+     {
+      "from": "leaf",
+      "to": "examples",
+      "label": {
+       "en": "seen in",
+       "hi": "दिखता है",
+       "hinglish": "dikhta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A tree starts at one root node.",
+      "hi": "ट्री एक रूट नोड से शुरू होता है।",
+      "hinglish": "Tree ek root node se shuru hota hai."
+     },
+     "focus": "root"
+    },
+    {
+     "narration": {
+      "en": "Each node below has exactly one parent, so there are no loops.",
+      "hi": "नीचे के हर नोड का ठीक एक पैरेंट होता है, इसलिए लूप नहीं होते।",
+      "hinglish": "Neeche ke har node ka bilkul ek parent hota hai, isliye loops nahi hote."
+     },
+     "focus": "kids",
+     "values": {
+      "kids": "1 parent each"
+     }
+    },
+    {
+     "narration": {
+      "en": "Branches end in leaves, nodes with no children.",
+      "hi": "शाखाएँ पत्तों पर खत्म होती हैं, यानी बिना संतान वाले नोड।",
+      "hinglish": "Branches leaves par khatam hoti hain, yaani bina children wale nodes."
+     },
+     "focus": "leaf"
+    },
+    {
+     "narration": {
+      "en": "Folders, the HTML DOM, a family tree and a decision tree are all trees.",
+      "hi": "फ़ोल्डर, HTML DOM, वंश-वृक्ष और डिसीज़न ट्री सब ट्री हैं।",
+      "hinglish": "Folders, HTML DOM, family tree aur decision tree sab trees hain."
+     },
+     "focus": "examples"
+    }
+   ]
   }
  ],
  "play": {

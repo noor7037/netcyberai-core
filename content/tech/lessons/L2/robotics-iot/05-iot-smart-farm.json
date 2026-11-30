@@ -161,12 +161,201 @@
     "hi": "लैब में स्मार्ट खेत चलाओ: तय करो पंप कब शुरू हो, और क्लाउड को मौसम पूर्वानुमान उपयोग करने दो।",
     "hinglish": "Lab mein smart farm chalao: set karo pump kab shuru ho, aur cloud ko weather forecast use karne do."
    },
-   "visual": "lab:robot-lab#farm",
+   "visual": "diagram",
    "narration": {
     "en": "Too low → plants dry; too high or ignoring rain → waterlogged and wasted water.",
     "hi": "बहुत कम → पौधे सूखे; बहुत ज़्यादा या बारिश अनदेखी → पानी भरा और बर्बाद।",
     "hinglish": "Bahut kam → paudhe sookhe; bahut zyada ya baarish ignore → paani bhara aur waste."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "soil",
+      "label": {
+       "en": "Soil moisture sensor",
+       "hi": "मिट्टी की नमी का सेंसर",
+       "hinglish": "Soil moisture sensor"
+      },
+      "icon": "🌱",
+      "note": {
+       "en": "measures how wet the soil is",
+       "hi": "मिट्टी कितनी गीली है मापता है",
+       "hinglish": "mitti kitni geeli hai naapta hai"
+      }
+     },
+     {
+      "id": "cloud",
+      "label": {
+       "en": "Cloud",
+       "hi": "क्लाउड",
+       "hinglish": "Cloud"
+      },
+      "icon": "☁️",
+      "note": {
+       "en": "the rule: pump if soil is below the set level",
+       "hi": "नियम: मिट्टी तय स्तर से कम हो तो पंप चलाओ",
+       "hinglish": "rule: soil set level se kam ho to pump chalao"
+      }
+     },
+     {
+      "id": "weather",
+      "label": {
+       "en": "Weather forecast",
+       "hi": "मौसम पूर्वानुमान",
+       "hinglish": "Weather forecast"
+      },
+      "icon": "🌦️",
+      "note": {
+       "en": "rain coming or not",
+       "hi": "बारिश आने वाली है या नहीं",
+       "hinglish": "rain aane wali hai ya nahi"
+      }
+     },
+     {
+      "id": "pump",
+      "label": {
+       "en": "Water pump",
+       "hi": "पानी का पंप",
+       "hinglish": "Water pump"
+      },
+      "icon": "🚰",
+      "note": {
+       "en": "switched on or off",
+       "hi": "चालू या बंद",
+       "hinglish": "on ya off"
+      }
+     },
+     {
+      "id": "field",
+      "label": {
+       "en": "Field",
+       "hi": "खेत",
+       "hinglish": "Field"
+      },
+      "icon": "🌾",
+      "note": {
+       "en": "stays neither dry nor waterlogged",
+       "hi": "न सूखा, न जलभराव",
+       "hinglish": "na sukha, na waterlogged"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "soil",
+      "cloud",
+      "pump"
+     ],
+     [
+      "weather",
+      "field"
+     ]
+    ],
+    "links": [
+     {
+      "from": "soil",
+      "to": "cloud",
+      "label": {
+       "en": "moisture reading",
+       "hi": "नमी का मान",
+       "hinglish": "moisture reading"
+      }
+     },
+     {
+      "from": "weather",
+      "to": "cloud",
+      "label": {
+       "en": "forecast",
+       "hi": "पूर्वानुमान",
+       "hinglish": "forecast"
+      }
+     },
+     {
+      "from": "cloud",
+      "to": "pump",
+      "label": {
+       "en": "on / off command",
+       "hi": "चालू/बंद आदेश",
+       "hinglish": "on / off command"
+      }
+     },
+     {
+      "from": "pump",
+      "to": "field",
+      "label": {
+       "en": "water",
+       "hi": "पानी",
+       "hinglish": "water"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The sensor reports soil moisture, for example 25 %, over the internet.",
+      "hi": "सेंसर इंटरनेट से मिट्टी की नमी बताता है, जैसे 25 %।",
+      "hinglish": "Sensor internet se soil moisture batata hai, jaise 25 %."
+     },
+     "focus": "soil",
+     "values": {
+      "soil": "25 %"
+     }
+    },
+    {
+     "narration": {
+      "en": "The cloud compares it with the level you set, say 30 %. 25 is below 30.",
+      "hi": "क्लाउड उसकी तुलना आपके तय स्तर, मान लो 30 %, से करता है। 25, 30 से कम है।",
+      "hinglish": "Cloud use aapke set level, maan lo 30 %, se compare karta hai. 25, 30 se kam hai."
+     },
+     "focus": "cloud",
+     "values": {
+      "cloud": "25 < 30"
+     }
+    },
+    {
+     "narration": {
+      "en": "The cloud also checks the forecast: no rain today.",
+      "hi": "क्लाउड पूर्वानुमान भी देखता है: आज बारिश नहीं।",
+      "hinglish": "Cloud forecast bhi dekhta hai: aaj rain nahi."
+     },
+     "focus": "weather",
+     "values": {
+      "weather": "no rain"
+     }
+    },
+    {
+     "narration": {
+      "en": "So it sends ON to the pump.",
+      "hi": "इसलिए वह पंप को चालू का आदेश भेजता है।",
+      "hinglish": "Isliye woh pump ko ON command bhejta hai."
+     },
+     "focus": "pump",
+     "values": {
+      "pump": "ON"
+     }
+    },
+    {
+     "narration": {
+      "en": "Had rain been forecast, the cloud would skip watering and save water.",
+      "hi": "अगर बारिश का पूर्वानुमान होता, तो क्लाउड सिंचाई छोड़ देता और पानी बचाता।",
+      "hinglish": "Agar rain ka forecast hota, to cloud watering skip kar deta aur paani bachata."
+     },
+     "focus": "weather",
+     "values": {
+      "weather": "rain",
+      "pump": "OFF"
+     }
+    },
+    {
+     "narration": {
+      "en": "Set the level too low and plants dry. Too high, or ignoring rain, and water is wasted.",
+      "hi": "स्तर बहुत कम रखो तो पौधे सूखते हैं। बहुत ज़्यादा या बारिश को अनदेखा करो तो पानी बर्बाद होता है।",
+      "hinglish": "Level bahut kam rakho to plants sookhte hain. Bahut zyada ya rain ignore karo to paani waste hota hai."
+     },
+     "focus": "field"
+    }
+   ]
   },
   {
    "step": 3,

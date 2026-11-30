@@ -146,12 +146,154 @@
     "hi": "30 छात्रों की ऊँचाई घंटी का आकार बनाती है: ज़्यादातर 158 सेमी के पास, कुछ बहुत छोटे या लंबे।",
     "hinglish": "30 students ki height ghanti ka shape banati hai: zyaadatar 158 cm ke paas, kuch bahut chhote ya lambe."
    },
-   "visual": "anim:bell",
+   "visual": "diagram",
    "narration": {
     "en": "Heights of 30 students form a bell shape: most near 158 cm, few very short or tall.",
     "hi": "30 छात्रों की ऊँचाई घंटी का आकार बनाती है: ज़्यादातर 158 सेमी के पास, कुछ बहुत छोटे या लंबे।",
     "hinglish": "30 students ki height ghanti ka shape banati hai: zyaadatar 158 cm ke paas, kuch bahut chhote ya lambe."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "short",
+      "label": {
+       "en": "Few very short",
+       "hi": "बहुत कम बहुत छोटे",
+       "hinglish": "Bahut kam bahut chhote"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "well below 158 cm",
+       "hi": "158 सेमी से काफ़ी नीचे",
+       "hinglish": "158 cm se kaafi neeche"
+      }
+     },
+     {
+      "id": "mid",
+      "label": {
+       "en": "Most near the middle",
+       "hi": "ज़्यादातर बीच के पास",
+       "hinglish": "Zyadatar beech ke paas"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "around 158 cm",
+       "hi": "लगभग 158 सेमी",
+       "hinglish": "lagbhag 158 cm"
+      }
+     },
+     {
+      "id": "tall",
+      "label": {
+       "en": "Few very tall",
+       "hi": "बहुत कम बहुत लंबे",
+       "hinglish": "Bahut kam bahut lambe"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "well above 158 cm",
+       "hi": "158 सेमी से काफ़ी ऊपर",
+       "hinglish": "158 cm se kaafi upar"
+      }
+     },
+     {
+      "id": "shape",
+      "label": {
+       "en": "Bell shape",
+       "hi": "घंटी का आकार",
+       "hinglish": "Bell shape"
+      },
+      "icon": "🔔",
+      "note": {
+       "en": "tall in the middle, thin tails",
+       "hi": "बीच में ऊँचा, किनारे पतले",
+       "hinglish": "beech mein ooncha, kinare patle"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "short",
+      "mid",
+      "tall"
+     ],
+     [
+      "shape"
+     ]
+    ],
+    "links": [
+     {
+      "from": "short",
+      "to": "shape",
+      "label": {
+       "en": "thin tail",
+       "hi": "पतला सिरा",
+       "hinglish": "patla tail"
+      }
+     },
+     {
+      "from": "mid",
+      "to": "shape",
+      "label": {
+       "en": "tall bar",
+       "hi": "ऊँची पट्टी",
+       "hinglish": "ooncha bar"
+      }
+     },
+     {
+      "from": "tall",
+      "to": "shape",
+      "label": {
+       "en": "thin tail",
+       "hi": "पतला सिरा",
+       "hinglish": "patla tail"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Of 30 students, only a few are very short.",
+      "hi": "30 विद्यार्थियों में बहुत छोटे कुछ ही हैं।",
+      "hinglish": "30 students mein bahut chhote kuch hi hain."
+     },
+     "focus": "short",
+     "values": {
+      "short": "few"
+     }
+    },
+    {
+     "narration": {
+      "en": "Most heights bunch near 158 cm, so the middle bar is tallest.",
+      "hi": "ज़्यादातर क़द 158 सेमी के पास जमा हैं, इसलिए बीच की पट्टी सबसे ऊँची है।",
+      "hinglish": "Zyadatar heights 158 cm ke paas jama hain, isliye beech ka bar sabse ooncha hai."
+     },
+     "focus": "mid",
+     "values": {
+      "mid": "most"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only a few are very tall.",
+      "hi": "बहुत लंबे भी कुछ ही हैं।",
+      "hinglish": "Bahut lambe bhi kuch hi hain."
+     },
+     "focus": "tall",
+     "values": {
+      "tall": "few"
+     }
+    },
+    {
+     "narration": {
+      "en": "Draw all three bars and the outline is a bell: the shape of many natural measurements.",
+      "hi": "तीनों पट्टियाँ बनाएँ तो रूपरेखा घंटी जैसी है: कई प्राकृतिक मापों का आकार।",
+      "hinglish": "Teeno bars banao to outline bell jaisi hai: kai natural measurements ka shape."
+     },
+     "focus": "shape"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +302,162 @@
     "hi": "डेटा सममित हो तो माध्य (पीली डैश) और माध्यिका (फ़िरोज़ी रेखा) लगभग मिल जाते हैं।",
     "hinglish": "Data symmetric ho to mean (peeli dash) aur median (teal line) lagbhag mil jaate hain."
    },
-   "visual": "anim:mean-median",
+   "visual": "diagram",
    "narration": {
     "en": "Mean (yellow dashes) and median (teal line) almost overlap when data is symmetric.",
     "hi": "डेटा सममित हो तो माध्य (पीली डैश) और माध्यिका (फ़िरोज़ी रेखा) लगभग मिल जाते हैं।",
     "hinglish": "Data symmetric ho to mean (peeli dash) aur median (teal line) lagbhag mil jaate hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "label": {
+       "en": "Symmetric data",
+       "hi": "सममित डेटा",
+       "hinglish": "Symmetric data"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "left and right sides match",
+       "hi": "बाएँ और दाएँ पक्ष बराबर",
+       "hinglish": "left aur right sides match"
+      }
+     },
+     {
+      "id": "mean",
+      "label": {
+       "en": "Mean",
+       "hi": "माध्य",
+       "hinglish": "Mean"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "sum divided by count: 158.0 cm",
+       "hi": "योग को गिनती से भाग: 158.0 सेमी",
+       "hinglish": "sum ko count se divide: 158.0 cm"
+      }
+     },
+     {
+      "id": "median",
+      "label": {
+       "en": "Median",
+       "hi": "माध्यिका",
+       "hinglish": "Median"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "middle value: 158.0 cm",
+       "hi": "बीच का मान: 158.0 सेमी",
+       "hinglish": "beech ki value: 158.0 cm"
+      }
+     },
+     {
+      "id": "verdict",
+      "label": {
+       "en": "Almost the same",
+       "hi": "लगभग बराबर",
+       "hinglish": "Lagbhag same"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "either is a fine 'typical' value",
+       "hi": "दोनों ठीक 'सामान्य' मान हैं",
+       "hinglish": "dono theek 'typical' value hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "data"
+     ],
+     [
+      "mean",
+      "median"
+     ],
+     [
+      "verdict"
+     ]
+    ],
+    "links": [
+     {
+      "from": "data",
+      "to": "mean",
+      "label": {
+       "en": "average",
+       "hi": "औसत",
+       "hinglish": "average"
+      }
+     },
+     {
+      "from": "data",
+      "to": "median",
+      "label": {
+       "en": "middle",
+       "hi": "बीच",
+       "hinglish": "middle"
+      }
+     },
+     {
+      "from": "mean",
+      "to": "verdict",
+      "label": {
+       "en": "≈",
+       "hi": "≈",
+       "hinglish": "≈"
+      }
+     },
+     {
+      "from": "median",
+      "to": "verdict",
+      "label": {
+       "en": "≈",
+       "hi": "≈",
+       "hinglish": "≈"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "When data is symmetric, both halves look alike around the centre.",
+      "hi": "जब डेटा सममित हो, केंद्र के दोनों ओर आधे एक जैसे दिखते हैं।",
+      "hinglish": "Jab data symmetric ho, centre ke dono taraf aadhe ek jaise dikhte hain."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "The mean adds all values and divides by how many: here 158.0 cm.",
+      "hi": "माध्य सब मान जोड़कर गिनती से भाग देता है: यहाँ 158.0 सेमी।",
+      "hinglish": "Mean saari values jodkar count se divide karta hai: yahan 158.0 cm."
+     },
+     "focus": "mean",
+     "values": {
+      "mean": "158.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "The median is the middle value when sorted: here also 158.0 cm.",
+      "hi": "माध्यिका क्रम में रखने पर बीच का मान है: यहाँ भी 158.0 सेमी।",
+      "hinglish": "Median sort karne par beech ki value hai: yahan bhi 158.0 cm."
+     },
+     "focus": "median",
+     "values": {
+      "median": "158.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the two almost overlap, which signals a symmetric shape.",
+      "hi": "इसलिए दोनों लगभग एक ही जगह हैं, जो सममित आकार का संकेत है।",
+      "hinglish": "Isliye dono lagbhag ek hi jagah hain, jo symmetric shape ka sanket hai."
+     },
+     "focus": "verdict"
+    }
+   ]
   },
   {
    "step": 3,

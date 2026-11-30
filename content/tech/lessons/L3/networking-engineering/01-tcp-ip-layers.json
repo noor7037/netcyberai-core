@@ -172,12 +172,179 @@
     "hi": "इंटरनेट परत (IP): स्रोत और गंतव्य आईपी पते ताकि राउटर इसे दुनिया भर आगे भेज सकें। लिंक परत (वाई-फ़ाई, ईथरनेट): इसी एक केबल या रेडियो पर अगला पड़ाव।",
     "hinglish": "Internet layer (IP): source aur destination IP addresses taaki routers ise duniya bhar aage bhej sakein. Link layer (Wi-Fi, Ethernet): isi ek cable ya radio par agla padaav."
    },
-   "visual": "anim:layer-stack-bottom",
+   "visual": "diagram",
    "narration": {
     "en": "Internet layer (IP): source and destination IP addresses so routers can forward it across the world. Link layer (Wi-Fi, Ethernet): the next hop on this one cable or radio.",
     "hi": "इंटरनेट परत (IP): स्रोत और गंतव्य आईपी पते ताकि राउटर इसे दुनिया भर आगे भेज सकें। लिंक परत (वाई-फ़ाई, ईथरनेट): इसी एक केबल या रेडियो पर अगला पड़ाव।",
     "hinglish": "Internet layer (IP): source aur destination IP addresses taaki routers ise duniya bhar aage bhej sakein. Link layer (Wi-Fi, Ethernet): isi ek cable ya radio par agla padaav."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "Application",
+       "hi": "एप्लिकेशन",
+       "hinglish": "Application"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "HTTP request",
+       "hi": "HTTP अनुरोध",
+       "hinglish": "HTTP request"
+      }
+     },
+     {
+      "id": "tr",
+      "label": {
+       "en": "Transport",
+       "hi": "ट्रांसपोर्ट",
+       "hinglish": "Transport"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "TCP: ports, ordering",
+       "hi": "TCP: पोर्ट, क्रम",
+       "hinglish": "TCP: ports, ordering"
+      }
+     },
+     {
+      "id": "ip",
+      "label": {
+       "en": "Internet (IP)",
+       "hi": "इंटरनेट (IP)",
+       "hinglish": "Internet (IP)"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "source and destination IP",
+       "hi": "स्रोत और गंतव्य IP",
+       "hinglish": "source aur destination IP"
+      }
+     },
+     {
+      "id": "link",
+      "label": {
+       "en": "Link",
+       "hi": "लिंक",
+       "hinglish": "Link"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "Wi-Fi / Ethernet, next hop",
+       "hi": "Wi-Fi / ईथरनेट, अगला हॉप",
+       "hinglish": "Wi-Fi / Ethernet, next hop"
+      }
+     },
+     {
+      "id": "rtr",
+      "label": {
+       "en": "Router",
+       "hi": "राउटर",
+       "hinglish": "Router"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "reads only the IP header",
+       "hi": "सिर्फ़ IP हेडर पढ़ता है",
+       "hinglish": "sirf IP header padhta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app"
+     ],
+     [
+      "tr"
+     ],
+     [
+      "ip"
+     ],
+     [
+      "link",
+      "rtr"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "tr",
+      "label": {
+       "en": "data down",
+       "hi": "डेटा नीचे",
+       "hinglish": "data neeche"
+      }
+     },
+     {
+      "from": "tr",
+      "to": "ip",
+      "label": {
+       "en": "segment down",
+       "hi": "सेगमेंट नीचे",
+       "hinglish": "segment neeche"
+      }
+     },
+     {
+      "from": "ip",
+      "to": "link",
+      "label": {
+       "en": "packet down",
+       "hi": "पैकेट नीचे",
+       "hinglish": "packet neeche"
+      }
+     },
+     {
+      "from": "link",
+      "to": "rtr",
+      "label": {
+       "en": "frame sent",
+       "hi": "फ़्रेम भेजा",
+       "hinglish": "frame bheja"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The internet layer wraps the segment in an IP packet with source and destination addresses.",
+      "hi": "इंटरनेट परत सेगमेंट को स्रोत और गंतव्य पते वाले IP पैकेट में लपेटती है।",
+      "hinglish": "Internet layer segment ko source aur destination addresses wale IP packet mein lapetti hai।"
+     },
+     "focus": "ip",
+     "values": {
+      "ip": "src → dst IP"
+     }
+    },
+    {
+     "narration": {
+      "en": "The link layer wraps that packet in a frame for just the next hop, on this Wi-Fi or cable.",
+      "hi": "लिंक परत उस पैकेट को सिर्फ़ अगले हॉप के लिए फ़्रेम में लपेटती है, इस Wi-Fi या तार पर।",
+      "hinglish": "Link layer us packet ko sirf next hop ke liye frame mein lapetti hai, is Wi-Fi ya cable par।"
+     },
+     "focus": "link",
+     "values": {
+      "link": "next-hop MAC"
+     }
+    },
+    {
+     "narration": {
+      "en": "The router strips the frame, reads the IP address, and sends it on in a new frame.",
+      "hi": "राउटर फ़्रेम हटाता है, IP पता पढ़ता है और नए फ़्रेम में आगे भेजता है।",
+      "hinglish": "Router frame hatata hai, IP address padhta hai aur naye frame mein aage bhejta hai।"
+     },
+     "focus": "rtr"
+    },
+    {
+     "narration": {
+      "en": "The IP addresses stay the same all the way; only the link frame changes at each hop.",
+      "hi": "IP पते पूरे रास्ते वही रहते हैं; हर हॉप पर सिर्फ़ लिंक फ़्रेम बदलता है।",
+      "hinglish": "IP addresses poore raaste wahi rehte hain; har hop par sirf link frame badalta hai।"
+     },
+     "focus": "ip"
+    }
+   ]
   },
   {
    "step": 4,

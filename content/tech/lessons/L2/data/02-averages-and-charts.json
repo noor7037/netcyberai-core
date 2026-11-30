@@ -170,12 +170,179 @@
     "hi": "बार श्रेणियों की तुलना, रेखा समय के साथ बदलाव, पाई पूरे के हिस्से दिखाती है।",
     "hinglish": "Bars categories compare karte hain, lines time ke saath change dikhati hain, pie poore ke parts dikhata hai."
    },
-   "visual": "lab:sheet-lab#chart",
+   "visual": "diagram",
    "narration": {
     "en": "Switch the chart type in the lab and see which one tells the story best.",
     "hi": "लैब में चार्ट का प्रकार बदलो और देखो कौन-सा कहानी सबसे अच्छी बताता है।",
     "hinglish": "Lab mein chart type badlo aur dekho kaunsa kahani sabse achhi batata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tab",
+      "label": {
+       "en": "Table of numbers",
+       "hi": "संख्याओं की तालिका",
+       "hinglish": "Numbers ki table"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "the data to show",
+       "hi": "जो डेटा दिखाना है",
+       "hinglish": "jo data dikhana hai"
+      }
+     },
+     {
+      "id": "bar",
+      "label": {
+       "en": "Bar chart",
+       "hi": "बार चार्ट",
+       "hinglish": "Bar chart"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "compares categories",
+       "hi": "श्रेणियों की तुलना",
+       "hinglish": "categories ki comparison"
+      }
+     },
+     {
+      "id": "line",
+      "label": {
+       "en": "Line chart",
+       "hi": "लाइन चार्ट",
+       "hinglish": "Line chart"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "shows change over time",
+       "hi": "समय के साथ बदलाव",
+       "hinglish": "time ke saath change"
+      }
+     },
+     {
+      "id": "pie",
+      "label": {
+       "en": "Pie chart",
+       "hi": "पाई चार्ट",
+       "hinglish": "Pie chart"
+      },
+      "icon": "🥧",
+      "note": {
+       "en": "shows parts of a whole",
+       "hi": "पूरे के हिस्से",
+       "hinglish": "poore ke hisse"
+      }
+     },
+     {
+      "id": "pick",
+      "label": {
+       "en": "Pick by the question",
+       "hi": "सवाल के हिसाब से चुनो",
+       "hinglish": "Question ke hisaab se chuno"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "which chart tells the story?",
+       "hi": "कौन-सा चार्ट कहानी बताता है?",
+       "hinglish": "kaun sa chart story batata hai?"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tab"
+     ],
+     [
+      "bar",
+      "line",
+      "pie"
+     ],
+     [
+      "pick"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tab",
+      "to": "bar",
+      "label": {
+       "en": "categories",
+       "hi": "श्रेणियाँ",
+       "hinglish": "categories"
+      }
+     },
+     {
+      "from": "tab",
+      "to": "line",
+      "label": {
+       "en": "over time",
+       "hi": "समय के साथ",
+       "hinglish": "time ke saath"
+      }
+     },
+     {
+      "from": "tab",
+      "to": "pie",
+      "label": {
+       "en": "shares",
+       "hi": "हिस्से",
+       "hinglish": "shares"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The same table of numbers can be drawn in different ways.",
+      "hi": "संख्याओं की वही तालिका अलग-अलग तरीके से बनाई जा सकती है।",
+      "hinglish": "Numbers ki wahi table alag-alag tareeke se banayi ja sakti hai."
+     },
+     "focus": "tab"
+    },
+    {
+     "narration": {
+      "en": "Use bars to compare categories, such as the marks of five students.",
+      "hi": "श्रेणियों की तुलना के लिए बार लो, जैसे पाँच विद्यार्थियों के अंक।",
+      "hinglish": "Categories compare karne ke liye bars lo, jaise paanch students ke marks."
+     },
+     "focus": "bar",
+     "values": {
+      "bar": "compare"
+     }
+    },
+    {
+     "narration": {
+      "en": "Use a line to show change over time, such as temperature month by month.",
+      "hi": "समय के साथ बदलाव के लिए लाइन लो, जैसे महीने-दर-महीने तापमान।",
+      "hinglish": "Time ke saath change dikhane ke liye line lo, jaise mahine-dar-mahine temperature."
+     },
+     "focus": "line",
+     "values": {
+      "line": "trend"
+     }
+    },
+    {
+     "narration": {
+      "en": "Use a pie for parts of one whole, such as how a day is shared.",
+      "hi": "एक पूरे के हिस्सों के लिए पाई लो, जैसे दिन का बँटवारा।",
+      "hinglish": "Ek poore ke hisson ke liye pie lo, jaise din ka batwara."
+     },
+     "focus": "pie",
+     "values": {
+      "pie": "shares"
+     }
+    },
+    {
+     "narration": {
+      "en": "Always choose the chart that answers your question best.",
+      "hi": "हमेशा वह चार्ट चुनो जो आपके सवाल का सबसे अच्छा जवाब दे।",
+      "hinglish": "Hamesha woh chart chuno jo aapke sawal ka sabse achha jawab de."
+     },
+     "focus": "pick"
+    }
+   ]
   },
   {
    "step": 3,

@@ -160,12 +160,156 @@
     "hi": "दो पासे: 36 बराबर संभावित जोड़े। उनमें छह का योग 7, तो P(7) = 6/36 = 1/6।",
     "hinglish": "Do dice: 36 barabar likely pairs. Unmein chhe ka sum 7, to P(7) = 6/36 = 1/6."
    },
-   "visual": "anim:dice-grid",
+   "visual": "diagram",
    "narration": {
     "en": "Two dice: 36 equally likely pairs. Six of them sum to 7, so P(7) = 6/36 = 1/6.",
     "hi": "दो पासे: 36 बराबर संभावित जोड़े। उनमें छह का योग 7, तो P(7) = 6/36 = 1/6।",
     "hinglish": "Do dice: 36 barabar likely pairs. Unmein chhe ka sum 7, to P(7) = 6/36 = 1/6."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "dice",
+      "label": {
+       "en": "Two dice",
+       "hi": "दो पासे",
+       "hinglish": "Do dice"
+      },
+      "icon": "🎲",
+      "note": {
+       "en": "each shows 1 to 6",
+       "hi": "हर एक 1 से 6 दिखाता है",
+       "hinglish": "har ek 1 se 6 dikhata hai"
+      }
+     },
+     {
+      "id": "pairs",
+      "label": {
+       "en": "36 pairs",
+       "hi": "36 जोड़े",
+       "hinglish": "36 pairs"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "6 × 6, all equally likely",
+       "hi": "6 × 6, सब समान संभावित",
+       "hinglish": "6 × 6, sab equally likely"
+      }
+     },
+     {
+      "id": "fav",
+      "label": {
+       "en": "Pairs that sum to 7",
+       "hi": "जोड़ 7 वाले जोड़े",
+       "hinglish": "Sum 7 wale pairs"
+      },
+      "icon": "7️⃣",
+      "note": {
+       "en": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1",
+       "hi": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1",
+       "hinglish": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1"
+      }
+     },
+     {
+      "id": "p",
+      "label": {
+       "en": "P(7) = 6/36",
+       "hi": "P(7) = 6/36",
+       "hinglish": "P(7) = 6/36"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "= 1/6",
+       "hi": "= 1/6",
+       "hinglish": "= 1/6"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "dice",
+      "pairs"
+     ],
+     [
+      "fav"
+     ],
+     [
+      "p"
+     ]
+    ],
+    "links": [
+     {
+      "from": "dice",
+      "to": "pairs",
+      "label": {
+       "en": "combine",
+       "hi": "मिलकर",
+       "hinglish": "milkar"
+      }
+     },
+     {
+      "from": "pairs",
+      "to": "fav",
+      "label": {
+       "en": "pick the ones that sum to 7",
+       "hi": "जोड़ 7 वाले चुनें",
+       "hinglish": "sum 7 wale chuno"
+      }
+     },
+     {
+      "from": "fav",
+      "to": "p",
+      "label": {
+       "en": "favourable ÷ total",
+       "hi": "अनुकूल ÷ कुल",
+       "hinglish": "favourable ÷ total"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Roll two fair dice; each one shows 1 to 6.",
+      "hi": "दो निष्पक्ष पासे फेंकें; हर एक 1 से 6 दिखाता है।",
+      "hinglish": "Do fair dice phenko; har ek 1 se 6 dikhata hai."
+     },
+     "focus": "dice"
+    },
+    {
+     "narration": {
+      "en": "That makes 6 × 6 = 36 pairs, all equally likely.",
+      "hi": "इससे 6 × 6 = 36 जोड़े बनते हैं, सब समान संभावित।",
+      "hinglish": "Isse 6 × 6 = 36 pairs bante hain, sab equally likely."
+     },
+     "focus": "pairs",
+     "values": {
+      "pairs": "36"
+     }
+    },
+    {
+     "narration": {
+      "en": "Count the pairs that sum to 7: there are six.",
+      "hi": "जोड़ 7 वाले जोड़े गिनें: छह हैं।",
+      "hinglish": "Sum 7 wale pairs gino: chhe hain."
+     },
+     "focus": "fav",
+     "values": {
+      "fav": "6"
+     }
+    },
+    {
+     "narration": {
+      "en": "P(7) = favourable ÷ total = 6/36 = 1/6.",
+      "hi": "P(7) = अनुकूल ÷ कुल = 6/36 = 1/6।",
+      "hinglish": "P(7) = favourable ÷ total = 6/36 = 1/6."
+     },
+     "focus": "p",
+     "values": {
+      "p": "1/6"
+     }
+    }
+   ]
   },
   {
    "step": 3,

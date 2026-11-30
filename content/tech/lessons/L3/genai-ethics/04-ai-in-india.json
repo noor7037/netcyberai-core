@@ -139,12 +139,183 @@
     "hi": "यूपीआई हर महीने लगभग 20 अरब भुगतान संभालता है। हर एक पूरा होने से पहले मिलीसेकंड में धोखाधड़ी जोखिम के लिए आँका जाता है।",
     "hinglish": "UPI har mahine lagbhag 20 billion payments sambhaalta hai. Har ek complete hone se pehle milliseconds mein fraud risk ke liye score hota hai."
    },
-   "visual": "anim:upi-stream",
+   "visual": "diagram",
    "narration": {
     "en": "UPI handles roughly 20 billion payments a month. Each one is scored for fraud risk in milliseconds before it completes.",
     "hi": "यूपीआई हर महीने लगभग 20 अरब भुगतान संभालता है। हर एक पूरा होने से पहले मिलीसेकंड में धोखाधड़ी जोखिम के लिए आँका जाता है।",
     "hinglish": "UPI har mahine lagbhag 20 billion payments sambhaalta hai. Har ek complete hone se pehle milliseconds mein fraud risk ke liye score hota hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pay",
+      "label": {
+       "en": "UPI payment",
+       "hi": "UPI भुगतान",
+       "hinglish": "UPI payment"
+      },
+      "icon": "📲",
+      "note": {
+       "en": "amount, payer, payee, device",
+       "hi": "राशि, भुगतानकर्ता, पाने वाला, डिवाइस",
+       "hinglish": "amount, payer, payee, device"
+      }
+     },
+     {
+      "id": "feat",
+      "label": {
+       "en": "Features",
+       "hi": "फ़ीचर",
+       "hinglish": "Features"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "history, location, amount pattern",
+       "hi": "इतिहास, स्थान, राशि का पैटर्न",
+       "hinglish": "history, location, amount pattern"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Fraud model",
+       "hi": "फ्रॉड मॉडल",
+       "hinglish": "Fraud model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "scores risk 0 to 1",
+       "hi": "जोखिम 0 से 1 आँकता है",
+       "hinglish": "risk 0 se 1 score karta hai"
+      }
+     },
+     {
+      "id": "dec",
+      "label": {
+       "en": "Decision",
+       "hi": "निर्णय",
+       "hinglish": "Decision"
+      },
+      "icon": "🚦",
+      "note": {
+       "en": "allow, ask OTP, or block",
+       "hi": "अनुमति, OTP, या रोक",
+       "hinglish": "allow, OTP maango, ya block"
+      }
+     },
+     {
+      "id": "done",
+      "label": {
+       "en": "Payment completes",
+       "hi": "भुगतान पूरा",
+       "hinglish": "Payment completes"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "all in milliseconds",
+       "hi": "सब मिलीसेकंड में",
+       "hinglish": "sab milliseconds mein"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pay",
+      "feat",
+      "model"
+     ],
+     [
+      "dec",
+      "done"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pay",
+      "to": "feat",
+      "label": {
+       "en": "turned into",
+       "hi": "में बदला",
+       "hinglish": "mein badla"
+      }
+     },
+     {
+      "from": "feat",
+      "to": "model",
+      "label": {
+       "en": "input to",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "model",
+      "to": "dec",
+      "label": {
+       "en": "risk score",
+       "hi": "जोखिम स्कोर",
+       "hinglish": "risk score"
+      }
+     },
+     {
+      "from": "dec",
+      "to": "done",
+      "label": {
+       "en": "if low risk",
+       "hi": "कम जोखिम पर",
+       "hinglish": "low risk par"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A payment arrives with amount, payer, payee and device details.",
+      "hi": "भुगतान राशि, भुगतानकर्ता, पाने वाले और डिवाइस की जानकारी के साथ आता है।",
+      "hinglish": "Payment amount, payer, payee aur device details ke saath aata hai।"
+     },
+     "focus": "pay"
+    },
+    {
+     "narration": {
+      "en": "The system turns these into features such as usual spend and unusual location.",
+      "hi": "सिस्टम इन्हें फ़ीचर में बदलता है, जैसे सामान्य खर्च और असामान्य स्थान।",
+      "hinglish": "System inhe features mein badalta hai, jaise usual spend aur unusual location।"
+     },
+     "focus": "feat"
+    },
+    {
+     "narration": {
+      "en": "A trained model gives the payment a fraud-risk score.",
+      "hi": "प्रशिक्षित मॉडल भुगतान को फ्रॉड-जोखिम स्कोर देता है।",
+      "hinglish": "Trained model payment ko fraud-risk score deta hai।"
+     },
+     "focus": "model",
+     "values": {
+      "model": "risk 0.03"
+     }
+    },
+    {
+     "narration": {
+      "en": "A low score passes; a high score triggers extra checks or a block.",
+      "hi": "कम स्कोर पास होता है; ज़्यादा स्कोर पर अतिरिक्त जाँच या रोक लगती है।",
+      "hinglish": "Low score pass hota hai; high score par extra check ya block lagta hai।"
+     },
+     "focus": "dec",
+     "values": {
+      "dec": "allow"
+     }
+    },
+    {
+     "narration": {
+      "en": "All of this finishes in milliseconds, so you never notice it.",
+      "hi": "यह सब मिलीसेकंड में होता है, इसलिए आपको पता भी नहीं चलता।",
+      "hinglish": "Yeh sab milliseconds mein hota hai, isliye aapko pata bhi nahi chalta।"
+     },
+     "focus": "done"
+    }
+   ]
   },
   {
    "step": 2,
@@ -153,12 +324,177 @@
     "hi": "आधार ने 130 करोड़ से ज़्यादा पहचान जारी की हैं; उस पैमाने पर उँगलियों के निशान और आँख की पुतली मिलाना राष्ट्रीय पैमाने की पैटर्न पहचान है।",
     "hinglish": "Aadhaar ne 130 crore se zyada IDs jaari ki hain; us scale par fingerprints aur iris match karna national scale ki pattern recognition hai."
    },
-   "visual": "anim:aadhaar-scale",
+   "visual": "diagram",
    "narration": {
     "en": "Aadhaar has issued over 130 crore IDs; matching fingerprints and iris at that scale is pattern recognition on a national scale.",
     "hi": "आधार ने 130 करोड़ से ज़्यादा पहचान जारी की हैं; उस पैमाने पर उँगलियों के निशान और आँख की पुतली मिलाना राष्ट्रीय पैमाने की पैटर्न पहचान है।",
     "hinglish": "Aadhaar ne 130 crore se zyada IDs jaari ki hain; us scale par fingerprints aur iris match karna national scale ki pattern recognition hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "enrol",
+      "label": {
+       "en": "Enrolment",
+       "hi": "नामांकन",
+       "hinglish": "Enrolment"
+      },
+      "icon": "🪪",
+      "note": {
+       "en": "fingerprints, iris, photo stored",
+       "hi": "उँगलियों के निशान, आँख की पुतली, फ़ोटो",
+       "hinglish": "fingerprints, iris, photo stored"
+      }
+     },
+     {
+      "id": "scan",
+      "label": {
+       "en": "New scan",
+       "hi": "नया स्कैन",
+       "hinglish": "New scan"
+      },
+      "icon": "👆",
+      "note": {
+       "en": "person authenticates",
+       "hi": "व्यक्ति प्रमाणित होता है",
+       "hinglish": "person authenticate karta hai"
+      }
+     },
+     {
+      "id": "match",
+      "label": {
+       "en": "Pattern matching",
+       "hi": "पैटर्न मिलान",
+       "hinglish": "Pattern matching"
+      },
+      "icon": "🔬",
+      "note": {
+       "en": "compare features",
+       "hi": "फ़ीचर की तुलना",
+       "hinglish": "features compare"
+      }
+     },
+     {
+      "id": "score",
+      "label": {
+       "en": "Match score",
+       "hi": "मिलान स्कोर",
+       "hinglish": "Match score"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "above threshold = same person",
+       "hi": "सीमा से ऊपर = वही व्यक्ति",
+       "hinglish": "threshold ke upar = same person"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Yes / No",
+       "hi": "हाँ / नहीं",
+       "hinglish": "Yes / No"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "identity confirmed or not",
+       "hi": "पहचान पुष्ट या नहीं",
+       "hinglish": "identity confirmed ya nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "enrol",
+      "scan",
+      "match"
+     ],
+     [
+      "score",
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "enrol",
+      "to": "match",
+      "label": {
+       "en": "stored template",
+       "hi": "सुरक्षित टेम्पलेट",
+       "hinglish": "stored template"
+      }
+     },
+     {
+      "from": "scan",
+      "to": "match",
+      "label": {
+       "en": "live sample",
+       "hi": "ताज़ा नमूना",
+       "hinglish": "live sample"
+      }
+     },
+     {
+      "from": "match",
+      "to": "score",
+      "label": {
+       "en": "computes",
+       "hi": "निकालता है",
+       "hinglish": "nikalta hai"
+      }
+     },
+     {
+      "from": "score",
+      "to": "res",
+      "label": {
+       "en": "compared with threshold",
+       "hi": "सीमा से तुलना",
+       "hinglish": "threshold se compare"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "At enrolment, a person's fingerprints and iris are recorded as templates.",
+      "hi": "नामांकन में व्यक्ति की उँगलियों और पुतली के निशान टेम्पलेट के रूप में दर्ज होते हैं।",
+      "hinglish": "Enrolment mein person ke fingerprints aur iris templates ke roop mein record hote hain।"
+     },
+     "focus": "enrol"
+    },
+    {
+     "narration": {
+      "en": "Later, a fresh scan is taken at a bank or ration shop.",
+      "hi": "बाद में बैंक या राशन दुकान पर नया स्कैन लिया जाता है।",
+      "hinglish": "Baad mein bank ya ration shop par fresh scan liya jata hai।"
+     },
+     "focus": "scan"
+    },
+    {
+     "narration": {
+      "en": "The system compares patterns in the scan against the stored template.",
+      "hi": "सिस्टम स्कैन के पैटर्न की तुलना सुरक्षित टेम्पलेट से करता है।",
+      "hinglish": "System scan ke patterns ko stored template se compare karta hai।"
+     },
+     "focus": "match"
+    },
+    {
+     "narration": {
+      "en": "It outputs a similarity score; at this scale even tiny error rates affect many people.",
+      "hi": "यह समानता स्कोर देता है; इस पैमाने पर छोटी त्रुटि दर भी कई लोगों को प्रभावित करती है।",
+      "hinglish": "Yeh similarity score deta hai; is scale par chhoti error rate bhi kai logon ko affect karti hai।"
+     },
+     "focus": "score"
+    },
+    {
+     "narration": {
+      "en": "Above the threshold the identity is accepted; below it, the person must retry.",
+      "hi": "सीमा से ऊपर पहचान मान ली जाती है; नीचे होने पर दोबारा कोशिश करनी पड़ती है।",
+      "hinglish": "Threshold se upar identity accept hoti hai; neeche hone par dobara try karna padta hai।"
+     },
+     "focus": "res"
+    }
+   ]
   },
   {
    "step": 3,
@@ -167,12 +503,186 @@
     "hi": "भाषिणी किसान को भोजपुरी में बोलने और भोजपुरी में जवाब सुनने देती है; फ़सल ऐप फ़ोटो से पत्ती का रोग पहचानता है।",
     "hinglish": "Bhashini kisan ko Bhojpuri mein bolne aur Bhojpuri mein jawab sunne deti hai; crop app photo se patti ka rog pehchanta hai."
    },
-   "visual": "anim:bhashini-farm",
+   "visual": "diagram",
    "narration": {
     "en": "Bhashini lets a farmer speak in Bhojpuri and hear a reply in Bhojpuri; a crop app spots leaf disease from a photo.",
     "hi": "भाषिणी किसान को भोजपुरी में बोलने और भोजपुरी में जवाब सुनने देती है; फ़सल ऐप फ़ोटो से पत्ती का रोग पहचानता है।",
     "hinglish": "Bhashini kisan ko Bhojpuri mein bolne aur Bhojpuri mein jawab sunne deti hai; crop app photo se patti ka rog pehchanta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "farm",
+      "label": {
+       "en": "Farmer",
+       "hi": "किसान",
+       "hinglish": "Farmer"
+      },
+      "icon": "🧑‍🌾",
+      "note": {
+       "en": "speaks Bhojpuri",
+       "hi": "भोजपुरी बोलता है",
+       "hinglish": "Bhojpuri bolta hai"
+      }
+     },
+     {
+      "id": "asr",
+      "label": {
+       "en": "Speech to text",
+       "hi": "वाणी से पाठ",
+       "hinglish": "Speech to text"
+      },
+      "icon": "👂",
+      "note": {
+       "en": "ASR in Bhojpuri",
+       "hi": "भोजपुरी में ASR",
+       "hinglish": "Bhojpuri mein ASR"
+      }
+     },
+     {
+      "id": "mt",
+      "label": {
+       "en": "Translation",
+       "hi": "अनुवाद",
+       "hinglish": "Translation"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "language model",
+       "hi": "भाषा मॉडल",
+       "hinglish": "language model"
+      }
+     },
+     {
+      "id": "tts",
+      "label": {
+       "en": "Text to speech",
+       "hi": "पाठ से वाणी",
+       "hinglish": "Text to speech"
+      },
+      "icon": "🔊",
+      "note": {
+       "en": "voice reply in Bhojpuri",
+       "hi": "भोजपुरी में उत्तर की आवाज़",
+       "hinglish": "Bhojpuri mein reply voice"
+      }
+     },
+     {
+      "id": "leaf",
+      "label": {
+       "en": "Leaf photo",
+       "hi": "पत्ती की फ़ोटो",
+       "hinglish": "Leaf photo"
+      },
+      "icon": "🍃",
+      "note": {
+       "en": "crop app classifies disease",
+       "hi": "क्रॉप ऐप बीमारी पहचानता है",
+       "hinglish": "crop app disease classify karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "farm",
+      "asr",
+      "mt"
+     ],
+     [
+      "leaf",
+      "tts"
+     ]
+    ],
+    "links": [
+     {
+      "from": "farm",
+      "to": "asr",
+      "label": {
+       "en": "voice",
+       "hi": "आवाज़",
+       "hinglish": "voice"
+      }
+     },
+     {
+      "from": "asr",
+      "to": "mt",
+      "label": {
+       "en": "text",
+       "hi": "पाठ",
+       "hinglish": "text"
+      }
+     },
+     {
+      "from": "mt",
+      "to": "tts",
+      "label": {
+       "en": "answer text",
+       "hi": "उत्तर पाठ",
+       "hinglish": "answer text"
+      }
+     },
+     {
+      "from": "tts",
+      "to": "farm",
+      "label": {
+       "en": "spoken reply",
+       "hi": "बोला उत्तर",
+       "hinglish": "spoken reply"
+      }
+     },
+     {
+      "from": "leaf",
+      "to": "mt",
+      "label": {
+       "en": "diagnosis feeds answer",
+       "hi": "निदान उत्तर में जाता है",
+       "hinglish": "diagnosis answer mein jata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A farmer speaks a question in Bhojpuri, in his own words.",
+      "hi": "किसान अपनी भाषा भोजपुरी में सवाल बोलता है।",
+      "hinglish": "Farmer apni language Bhojpuri mein sawal bolta hai।"
+     },
+     "focus": "farm"
+    },
+    {
+     "narration": {
+      "en": "Speech recognition turns the sound into text.",
+      "hi": "स्पीच रिकग्निशन आवाज़ को पाठ में बदलता है।",
+      "hinglish": "Speech recognition sound ko text mein badalta hai।"
+     },
+     "focus": "asr"
+    },
+    {
+     "narration": {
+      "en": "A language model understands or translates it and finds the answer.",
+      "hi": "भाषा मॉडल इसे समझता या अनुवाद करता है और उत्तर खोजता है।",
+      "hinglish": "Language model ise samajhta ya translate karta hai aur answer dhoondhta hai।"
+     },
+     "focus": "mt"
+    },
+    {
+     "narration": {
+      "en": "Separately, an image model classifies a leaf photo as healthy or diseased.",
+      "hi": "अलग से, इमेज मॉडल पत्ती की फ़ोटो को स्वस्थ या बीमार बताता है।",
+      "hinglish": "Alag se, image model leaf photo ko healthy ya diseased batata hai।"
+     },
+     "focus": "leaf"
+    },
+    {
+     "narration": {
+      "en": "Text-to-speech reads the answer back in Bhojpuri.",
+      "hi": "टेक्स्ट-टू-स्पीच उत्तर भोजपुरी में सुनाता है।",
+      "hinglish": "Text-to-speech answer Bhojpuri mein sunata hai।"
+     },
+     "focus": "tts"
+    }
+   ]
   }
  ],
  "play": {

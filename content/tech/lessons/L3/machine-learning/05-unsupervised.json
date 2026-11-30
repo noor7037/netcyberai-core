@@ -135,12 +135,189 @@
     "hi": "बिना लेबल वाले बिंदु स्क्रीन पर हैं। के-मीन्स 3 यादृच्छिक केंद्र रखता है।",
     "hinglish": "Bina label ke points screen par hain. k-means 3 random centres rakhta hai."
    },
-   "visual": "anim:kmeans-init",
+   "visual": "diagram",
    "narration": {
     "en": "Unlabelled points float on the screen. k-means drops 3 random centres.",
     "hi": "बिना लेबल वाले बिंदु स्क्रीन पर हैं। के-मीन्स 3 यादृच्छिक केंद्र रखता है।",
     "hinglish": "Bina label ke points screen par hain. k-means 3 random centres rakhta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pts",
+      "label": {
+       "en": "Unlabelled points",
+       "hi": "बिना लेबल के बिंदु",
+       "hinglish": "Unlabelled points"
+      },
+      "icon": "⚪",
+      "note": {
+       "en": "no answers given",
+       "hi": "कोई उत्तर नहीं",
+       "hinglish": "koi answers nahi"
+      }
+     },
+     {
+      "id": "init",
+      "label": {
+       "en": "k = 3 random centres",
+       "hi": "k = 3 यादृच्छिक केंद्र",
+       "hinglish": "k = 3 random centres"
+      },
+      "icon": "📍",
+      "note": {
+       "en": "starting guesses",
+       "hi": "शुरुआती अनुमान",
+       "hinglish": "starting guesses"
+      }
+     },
+     {
+      "id": "assign",
+      "label": {
+       "en": "Assign",
+       "hi": "आवंटन",
+       "hinglish": "Assign"
+      },
+      "icon": "🎨",
+      "note": {
+       "en": "each point → nearest centre",
+       "hi": "हर बिंदु → निकटतम केंद्र",
+       "hinglish": "har point → nearest centre"
+      }
+     },
+     {
+      "id": "move",
+      "label": {
+       "en": "Move centres",
+       "hi": "केंद्र खिसकाओ",
+       "hinglish": "Move centres"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "to the mean of its points",
+       "hi": "अपने बिंदुओं के औसत पर",
+       "hinglish": "apne points ke mean par"
+      }
+     },
+     {
+      "id": "done",
+      "label": {
+       "en": "Clusters",
+       "hi": "क्लस्टर",
+       "hinglish": "Clusters"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "stop when nothing changes",
+       "hi": "कुछ न बदले तो रुको",
+       "hinglish": "kuch na badle to ruko"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pts",
+      "init",
+      "assign"
+     ],
+     [
+      "move",
+      "done"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pts",
+      "to": "init",
+      "label": {
+       "en": "drop",
+       "hi": "डालो",
+       "hinglish": "daalo"
+      }
+     },
+     {
+      "from": "init",
+      "to": "assign",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "assign",
+      "to": "move",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "move",
+      "to": "assign",
+      "label": {
+       "en": "repeat",
+       "hi": "दोहराओ",
+       "hinglish": "repeat"
+      }
+     },
+     {
+      "from": "move",
+      "to": "done",
+      "label": {
+       "en": "until stable",
+       "hi": "स्थिर होने तक",
+       "hinglish": "stable hone tak"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "We have points with no labels; we want groups.",
+      "hi": "हमारे पास बिना लेबल के बिंदु हैं; हमें समूह चाहिए।",
+      "hinglish": "Hamare paas bina labels ke points hain; hamein groups chahiye।"
+     },
+     "focus": "pts"
+    },
+    {
+     "narration": {
+      "en": "k-means drops k = 3 centres at random.",
+      "hi": "k-means k = 3 केंद्र यादृच्छिक रूप से डालता है।",
+      "hinglish": "k-means k = 3 centres random daalta hai।"
+     },
+     "focus": "init",
+     "values": {
+      "init": "k = 3"
+     }
+    },
+    {
+     "narration": {
+      "en": "Every point joins the nearest centre, which colours the groups.",
+      "hi": "हर बिंदु निकटतम केंद्र से जुड़ता है, जिससे समूहों पर रंग चढ़ता है।",
+      "hinglish": "Har point nearest centre se judta hai, jisse groups ko colour milta hai।"
+     },
+     "focus": "assign"
+    },
+    {
+     "narration": {
+      "en": "Each centre moves to the average position of its points.",
+      "hi": "हर केंद्र अपने बिंदुओं की औसत स्थिति पर चला जाता है।",
+      "hinglish": "Har centre apne points ki average position par chala jata hai।"
+     },
+     "focus": "move"
+    },
+    {
+     "narration": {
+      "en": "Repeat assign and move until no point changes group.",
+      "hi": "आवंटन और खिसकाना तब तक दोहराओ जब तक कोई बिंदु समूह न बदले।",
+      "hinglish": "Assign aur move tab tak repeat karo jab tak koi point group na badle।"
+     },
+     "focus": "done"
+    }
+   ]
   },
   {
    "step": 2,
@@ -163,12 +340,183 @@
     "hi": "हर समूह से दूर का बिंदु विसंगति है: शायद धोखाधड़ी, खराब सेंसर या नई तरह की घटना।",
     "hinglish": "Har cluster se door wala point anomaly hai: shayad fraud, kharab sensor ya naya event."
    },
-   "visual": "anim:anomaly-pulse",
+   "visual": "diagram",
    "narration": {
     "en": "A point far from every cluster is an anomaly: maybe fraud, a faulty sensor or a new kind of event.",
     "hi": "हर समूह से दूर का बिंदु विसंगति है: शायद धोखाधड़ी, खराब सेंसर या नई तरह की घटना।",
     "hinglish": "Har cluster se door wala point anomaly hai: shayad fraud, kharab sensor ya naya event."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "cl",
+      "label": {
+       "en": "Normal clusters",
+       "hi": "सामान्य क्लस्टर",
+       "hinglish": "Normal clusters"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "where most points live",
+       "hi": "जहाँ ज़्यादातर बिंदु हैं",
+       "hinglish": "jahan zyadatar points hain"
+      }
+     },
+     {
+      "id": "pt",
+      "label": {
+       "en": "Far-off point",
+       "hi": "दूर का बिंदु",
+       "hinglish": "Far-off point"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "far from every cluster",
+       "hi": "हर क्लस्टर से दूर",
+       "hinglish": "har cluster se door"
+      }
+     },
+     {
+      "id": "dist",
+      "label": {
+       "en": "Distance score",
+       "hi": "दूरी स्कोर",
+       "hinglish": "Distance score"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "to nearest cluster",
+       "hi": "निकटतम क्लस्टर तक",
+       "hinglish": "nearest cluster tak"
+      }
+     },
+     {
+      "id": "th",
+      "label": {
+       "en": "Threshold",
+       "hi": "सीमा",
+       "hinglish": "Threshold"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "above this = anomaly",
+       "hi": "इससे ऊपर = असामान्य",
+       "hinglish": "iske upar = anomaly"
+      }
+     },
+     {
+      "id": "act",
+      "label": {
+       "en": "Alert / review",
+       "hi": "अलर्ट / समीक्षा",
+       "hinglish": "Alert / review"
+      },
+      "icon": "🔔",
+      "note": {
+       "en": "fraud, faulty sensor, new event",
+       "hi": "फ्रॉड, खराब सेंसर, नई घटना",
+       "hinglish": "fraud, faulty sensor, new event"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cl",
+      "pt",
+      "dist"
+     ],
+     [
+      "th",
+      "act"
+     ]
+    ],
+    "links": [
+     {
+      "from": "cl",
+      "to": "dist",
+      "label": {
+       "en": "reference",
+       "hi": "संदर्भ",
+       "hinglish": "reference"
+      }
+     },
+     {
+      "from": "pt",
+      "to": "dist",
+      "label": {
+       "en": "measure",
+       "hi": "मापो",
+       "hinglish": "measure"
+      }
+     },
+     {
+      "from": "dist",
+      "to": "th",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     },
+     {
+      "from": "th",
+      "to": "act",
+      "label": {
+       "en": "if exceeded",
+       "hi": "पार होने पर",
+       "hinglish": "paar hone par"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Most points sit in a few dense clusters that define normal.",
+      "hi": "ज़्यादातर बिंदु कुछ घने क्लस्टर में हैं जो सामान्य तय करते हैं।",
+      "hinglish": "Zyadatar points kuch dense clusters mein hain jo normal define karte hain।"
+     },
+     "focus": "cl"
+    },
+    {
+     "narration": {
+      "en": "One point lands far from every cluster.",
+      "hi": "एक बिंदु हर क्लस्टर से दूर आ गिरता है।",
+      "hinglish": "Ek point har cluster se door aa girta hai।"
+     },
+     "focus": "pt"
+    },
+    {
+     "narration": {
+      "en": "We compute its distance to the nearest cluster.",
+      "hi": "हम उसकी निकटतम क्लस्टर तक दूरी निकालते हैं।",
+      "hinglish": "Hum uski nearest cluster tak distance nikalte hain।"
+     },
+     "focus": "dist",
+     "values": {
+      "dist": "6.2 (typical 1)"
+     }
+    },
+    {
+     "narration": {
+      "en": "If the distance passes a threshold, it is flagged as an anomaly.",
+      "hi": "दूरी सीमा पार करे तो उसे असामान्य चिह्नित किया जाता है।",
+      "hinglish": "Distance threshold paar kare to use anomaly flag kiya jata hai।"
+     },
+     "focus": "th",
+     "values": {
+      "th": "3.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "A person checks it: fraud, a faulty sensor, or a genuinely new event.",
+      "hi": "कोई व्यक्ति जाँचता है: फ्रॉड, खराब सेंसर, या सचमुच नई घटना।",
+      "hinglish": "Koi person check karta hai: fraud, faulty sensor, ya genuinely new event।"
+     },
+     "focus": "act"
+    }
+   ]
   }
  ],
  "play": {

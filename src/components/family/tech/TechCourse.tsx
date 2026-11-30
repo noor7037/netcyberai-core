@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { colors, lessonColors, lessonTints } from '@/lib/design-tokens';
 import { useEffect, useMemo, useState } from 'react';
 import { classWord, tw } from '@/lib/family/tech/words';
 import { mergeProgress, readLocalProgress } from '@/lib/family/tech/local-progress';
@@ -11,16 +12,18 @@ import { childPath, type PathStep } from '@/lib/family/tech/personal';
 import type { CourseCatalog, TechProgress } from '@/lib/family/tech/types';
 
 const CLASSES = [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const STRAND_BG: Record<string, string> = { hw: '#A9D6F5', elec: '#FFE7A3', os: '#D9CCF6', sw: '#B8E6CF', prog: '#FFB4A2', web: '#A9D6F5', net: '#B8E6CF', cloud: '#E3EEF9', data: '#FFE7A3', cyber: '#FBE6E3', robo: '#D9CCF6', ai: '#EFE9FB', ds: '#E4F3EA', cit: '#FBF1D3', career: '#FFE7A3' };
+// C560: strand and level colours come from the design tokens, never written here.
+const T = lessonTints;
+const STRAND_BG: Record<string, string> = { hw: T.sky.tint, elec: T.butter.tint, os: T.lilac.tint, sw: T.mint.tint, prog: T.blush.tint, web: T.sky.tint, net: T.mint.tint, cloud: T.sky.tint, data: T.butter.tint, cyber: T.blush.tint, robo: T.lilac.tint, ai: T.lilac.tint, ds: T.mint.tint, cit: T.butter.tint, career: T.butter.tint };
 
 function Ring({ done, total, colour }: { done: number; total: number; colour: string }) {
   const share = total ? done / total : 0;
   const sweep = 2 * Math.PI * 16;
   return (
     <svg className="tl-ring" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="16" fill="none" stroke="#E7E1D6" strokeWidth="5" />
+      <circle cx="20" cy="20" r="16" fill="none" stroke={lessonColors.line} strokeWidth="5" />
       <circle cx="20" cy="20" r="16" fill="none" stroke={colour} strokeWidth="5" strokeLinecap="round" strokeDasharray={`${share * sweep} ${sweep}`} transform="rotate(-90 20 20)" />
-      <text x="20" y="24" textAnchor="middle" fontSize="11" fontWeight="800" fill="#1C1B1A">{`${done}/${total}`}</text>
+      <text x="20" y="24" textAnchor="middle" fontSize="11" fontWeight="800" fill={lessonColors.ink}>{`${done}/${total}`}</text>
     </svg>
   );
 }
@@ -62,13 +65,13 @@ export function TechCourse({ catalog, progress, classLevel, initialLang, view, c
   const unitCard = (unit: (typeof inLevel)[number]) => {
     const info = catalog.strands[unit.strand] || { e: '✨', en: '' };
     const done = unit.lessons.filter((lesson) => state.done[lesson.key]).length;
-    const colour = unit.level === 1 ? '#F5B90A' : unit.level === 2 ? '#0F766E' : '#6D28D9';
+    const colour = unit.level === 1 ? colors.gold : unit.level === 2 ? lessonColors.teal : lessonColors.plum;
     const isOpen = opened === unit.id;
     const range = unit.classes.length ? `${unit.classes[0] <= 0 ? classWord(lang, unit.classes[0]) : unit.classes[0]}–${unit.classes[unit.classes.length - 1]}` : '';
     return (
       <article key={unit.id} className="tl-card tl-unit" data-unit={unit.id}>
         <button type="button" className="tl-press" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : unit.id)}>
-          <span className="tl-ico" style={{ background: STRAND_BG[unit.strand] || '#E3EEF9' }}>{info.e}</span>
+          <span className="tl-ico" style={{ background: STRAND_BG[unit.strand] || T.sky.tint }}>{info.e}</span>
           <span className="tl-unit-copy">
             <span className="tl-pill">{pick(lang, info)}</span>
             <h3>{pick(lang, unit.title)}</h3>

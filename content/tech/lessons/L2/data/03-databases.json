@@ -169,13 +169,155 @@
     "hi": "क्वेरी प्रश्न पूछती है। SELECT name FROM students WHERE marks > 80 उन छात्रों के नाम देती है जिनके 80 से ज़्यादा अंक।",
     "hinglish": "Query sawaal poochti hai. SELECT name FROM students WHERE marks > 80 un students ke naam deti hai jinke 80 se zyada marks."
    },
-   "visual": "lab:sheet-lab#db",
+   "visual": "diagram",
    "narration": {
     "en": "Build the query from blocks and watch the matching rows light up.",
     "hi": "ब्लॉक से क्वेरी बनाओ और मेल खाती पंक्तियों को जगमगाते देखो।",
     "hinglish": "Blocks se query banao aur matching rows ko chamakte dekho."
    },
-   "code": "SELECT name, marks\nFROM students\nWHERE class = 8 AND marks > 80\nORDER BY marks DESC;"
+   "code": "SELECT name, marks\nFROM students\nWHERE class = 8 AND marks > 80\nORDER BY marks DESC;",
+   "diagram": {
+    "parts": [
+     {
+      "id": "tab",
+      "label": {
+       "en": "students table",
+       "hi": "students तालिका",
+       "hinglish": "students table"
+      },
+      "icon": "🗃️",
+      "note": {
+       "en": "one row per student",
+       "hi": "हर विद्यार्थी की एक पंक्ति",
+       "hinglish": "har student ki ek row"
+      }
+     },
+     {
+      "id": "where",
+      "label": {
+       "en": "WHERE marks > 80",
+       "hi": "WHERE marks > 80",
+       "hinglish": "WHERE marks > 80"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "keep only matching rows",
+       "hi": "सिर्फ़ मेल खाती पंक्तियाँ रखो",
+       "hinglish": "sirf matching rows rakho"
+      }
+     },
+     {
+      "id": "sel",
+      "label": {
+       "en": "SELECT name",
+       "hi": "SELECT name",
+       "hinglish": "SELECT name"
+      },
+      "icon": "📌",
+      "note": {
+       "en": "show only the name column",
+       "hi": "सिर्फ़ name कॉलम दिखाओ",
+       "hinglish": "sirf name column dikhao"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Result",
+       "hi": "परिणाम",
+       "hinglish": "Result"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "the answer to the question",
+       "hi": "सवाल का उत्तर",
+       "hinglish": "sawal ka answer"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tab",
+      "where"
+     ],
+     [
+      "sel",
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tab",
+      "to": "where",
+      "label": {
+       "en": "each row",
+       "hi": "हर पंक्ति",
+       "hinglish": "har row"
+      }
+     },
+     {
+      "from": "where",
+      "to": "sel",
+      "label": {
+       "en": "kept rows",
+       "hi": "बची पंक्तियाँ",
+       "hinglish": "bachi rows"
+      }
+     },
+     {
+      "from": "sel",
+      "to": "res",
+      "label": {
+       "en": "names",
+       "hi": "नाम",
+       "hinglish": "names"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The table holds one row per student: Asha 92, Ravi 75, Meera 88, Kabir 80.",
+      "hi": "तालिका में हर विद्यार्थी की एक पंक्ति है: आशा 92, रवि 75, मीरा 88, कबीर 80।",
+      "hinglish": "Table mein har student ki ek row hai: Asha 92, Ravi 75, Meera 88, Kabir 80."
+     },
+     "focus": "tab",
+     "values": {
+      "tab": "4 rows"
+     }
+    },
+    {
+     "narration": {
+      "en": "WHERE tests each row: marks greater than 80. Kabir's 80 is not greater than 80.",
+      "hi": "WHERE हर पंक्ति जाँचता है: अंक 80 से ज़्यादा। कबीर के 80, 80 से ज़्यादा नहीं हैं।",
+      "hinglish": "WHERE har row check karta hai: marks 80 se zyaada. Kabir ke 80, 80 se zyaada nahi hain."
+     },
+     "focus": "where",
+     "values": {
+      "where": "92 yes, 75 no, 88 yes, 80 no"
+     }
+    },
+    {
+     "narration": {
+      "en": "SELECT then keeps only the name column of the rows that passed.",
+      "hi": "SELECT फिर पास हुई पंक्तियों का सिर्फ़ name कॉलम रखता है।",
+      "hinglish": "SELECT phir pass hui rows ka sirf name column rakhta hai."
+     },
+     "focus": "sel"
+    },
+    {
+     "narration": {
+      "en": "The result is the list of names that answers the question.",
+      "hi": "परिणाम उन नामों की सूची है जो सवाल का उत्तर हैं।",
+      "hinglish": "Result un names ki list hai jo sawal ka answer hai."
+     },
+     "focus": "res",
+     "values": {
+      "res": "Asha, Meera"
+     }
+    }
+   ]
   },
   {
    "step": 3,

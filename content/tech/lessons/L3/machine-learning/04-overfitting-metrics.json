@@ -168,12 +168,185 @@
     "hi": "कन्फ़्यूज़न मैट्रिक्स सच्चे पॉज़िटिव, झूठे पॉज़िटिव, झूठे नेगेटिव और सच्चे नेगेटिव गिनता है।",
     "hinglish": "Confusion matrix true positives, false positives, false negatives aur true negatives ginta hai."
    },
-   "visual": "anim:confusion-matrix",
+   "visual": "diagram",
    "narration": {
     "en": "A confusion matrix counts true positives, false positives, false negatives and true negatives.",
     "hi": "कन्फ़्यूज़न मैट्रिक्स सच्चे पॉज़िटिव, झूठे पॉज़िटिव, झूठे नेगेटिव और सच्चे नेगेटिव गिनता है।",
     "hinglish": "Confusion matrix true positives, false positives, false negatives aur true negatives ginta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tp",
+      "label": {
+       "en": "True positive",
+       "hi": "सही धनात्मक",
+       "hinglish": "True positive"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "spam, caught",
+       "hi": "स्पैम, पकड़ा गया",
+       "hinglish": "spam, pakda gaya"
+      }
+     },
+     {
+      "id": "fp",
+      "label": {
+       "en": "False positive",
+       "hi": "गलत धनात्मक",
+       "hinglish": "False positive"
+      },
+      "icon": "🚨",
+      "note": {
+       "en": "good mail marked spam",
+       "hi": "अच्छा मेल स्पैम बताया",
+       "hinglish": "good mail spam bataya"
+      }
+     },
+     {
+      "id": "fn",
+      "label": {
+       "en": "False negative",
+       "hi": "गलत ऋणात्मक",
+       "hinglish": "False negative"
+      },
+      "icon": "🫥",
+      "note": {
+       "en": "spam that slipped through",
+       "hi": "स्पैम जो निकल गया",
+       "hinglish": "spam jo nikal gaya"
+      }
+     },
+     {
+      "id": "tn",
+      "label": {
+       "en": "True negative",
+       "hi": "सही ऋणात्मक",
+       "hinglish": "True negative"
+      },
+      "icon": "☑️",
+      "note": {
+       "en": "good mail, kept",
+       "hi": "अच्छा मेल, रखा",
+       "hinglish": "good mail, rakha"
+      }
+     },
+     {
+      "id": "met",
+      "label": {
+       "en": "Metrics",
+       "hi": "मापक",
+       "hinglish": "Metrics"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "precision, recall, accuracy",
+       "hi": "प्रिसिज़न, रिकॉल, एक्यूरेसी",
+       "hinglish": "precision, recall, accuracy"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tp",
+      "fp"
+     ],
+     [
+      "fn",
+      "tn"
+     ],
+     [
+      "met"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tp",
+      "to": "met",
+      "label": {
+       "en": "precision = TP/(TP+FP)",
+       "hi": "प्रिसिज़न = TP/(TP+FP)",
+       "hinglish": "precision = TP/(TP+FP)"
+      }
+     },
+     {
+      "from": "fn",
+      "to": "met",
+      "label": {
+       "en": "recall = TP/(TP+FN)",
+       "hi": "रिकॉल = TP/(TP+FN)",
+       "hinglish": "recall = TP/(TP+FN)"
+      }
+     },
+     {
+      "from": "tn",
+      "to": "met",
+      "label": {
+       "en": "accuracy = (TP+TN)/all",
+       "hi": "एक्यूरेसी = (TP+TN)/कुल",
+       "hinglish": "accuracy = (TP+TN)/all"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "True positives: spam correctly flagged as spam.",
+      "hi": "सही धनात्मक: स्पैम सही स्पैम बताया गया।",
+      "hinglish": "True positives: spam sahi spam flag hua।"
+     },
+     "focus": "tp",
+     "values": {
+      "tp": "40"
+     }
+    },
+    {
+     "narration": {
+      "en": "False positives: good mail wrongly flagged, which annoys users.",
+      "hi": "गलत धनात्मक: अच्छा मेल गलती से स्पैम बताया गया, जो उपयोगकर्ता को खलता है।",
+      "hinglish": "False positives: good mail galti se flag hua, jo users ko khalta hai।"
+     },
+     "focus": "fp",
+     "values": {
+      "fp": "10"
+     }
+    },
+    {
+     "narration": {
+      "en": "False negatives: spam the model missed.",
+      "hi": "गलत ऋणात्मक: स्पैम जिसे मॉडल चूक गया।",
+      "hinglish": "False negatives: spam jise model chook gaya।"
+     },
+     "focus": "fn",
+     "values": {
+      "fn": "20"
+     }
+    },
+    {
+     "narration": {
+      "en": "True negatives: good mail correctly left alone.",
+      "hi": "सही ऋणात्मक: अच्छा मेल सही छोड़ा गया।",
+      "hinglish": "True negatives: good mail sahi chhoda gaya।"
+     },
+     "focus": "tn",
+     "values": {
+      "tn": "930"
+     }
+    },
+    {
+     "narration": {
+      "en": "From these four counts: precision 40/50 = 0.80, recall 40/60 ≈ 0.67, accuracy 970/1000 = 0.97.",
+      "hi": "इन चार गिनतियों से: प्रिसिज़न 40/50 = 0.80, रिकॉल 40/60 ≈ 0.67, एक्यूरेसी 970/1000 = 0.97।",
+      "hinglish": "In four counts se: precision 40/50 = 0.80, recall 40/60 ≈ 0.67, accuracy 970/1000 = 0.97।"
+     },
+     "focus": "met",
+     "values": {
+      "met": "P 0.80, R 0.67"
+     }
+    }
+   ]
   }
  ],
  "play": {

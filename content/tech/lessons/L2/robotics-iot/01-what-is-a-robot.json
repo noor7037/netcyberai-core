@@ -170,12 +170,201 @@
     "hi": "लैब में फ़ैक्टरी जैसी रोबोट भुजा आज़माओ: तुम उसके नियंत्रक हो, कोण चुनते हो।",
     "hinglish": "Lab mein factory jaisi robot arm try karo: tum uske controller ho, angles chunte ho."
    },
-   "visual": "lab:robot-lab#arm",
+   "visual": "diagram",
    "narration": {
     "en": "Pick up the mango and place it in the basket.",
     "hi": "आम उठाओ और टोकरी में रखो।",
     "hinglish": "Aam uthao aur tokri mein rakho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ctrl",
+      "label": {
+       "en": "Controller",
+       "hi": "कंट्रोलर",
+       "hinglish": "Controller"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "you choose the angles",
+       "hi": "आप कोण चुनते हैं",
+       "hinglish": "aap angles chunte hain"
+      }
+     },
+     {
+      "id": "shoulder",
+      "label": {
+       "en": "Shoulder servo",
+       "hi": "शोल्डर सर्वो",
+       "hinglish": "Shoulder servo"
+      },
+      "icon": "🦾",
+      "note": {
+       "en": "swings the whole arm",
+       "hi": "पूरी भुजा घुमाता है",
+       "hinglish": "poori arm ghumata hai"
+      }
+     },
+     {
+      "id": "elbow",
+      "label": {
+       "en": "Elbow servo",
+       "hi": "एल्बो सर्वो",
+       "hinglish": "Elbow servo"
+      },
+      "icon": "🦾",
+      "note": {
+       "en": "reaches out or folds in",
+       "hi": "बाहर बढ़ाता या मोड़ता है",
+       "hinglish": "bahar badhata ya modta hai"
+      }
+     },
+     {
+      "id": "grip",
+      "label": {
+       "en": "Gripper",
+       "hi": "ग्रिपर",
+       "hinglish": "Gripper"
+      },
+      "icon": "🤏",
+      "note": {
+       "en": "opens and closes",
+       "hi": "खुलता और बंद होता है",
+       "hinglish": "khulta aur band hota hai"
+      }
+     },
+     {
+      "id": "mango",
+      "label": {
+       "en": "Mango and basket",
+       "hi": "आम और टोकरी",
+       "hinglish": "Mango and basket"
+      },
+      "icon": "🥭",
+      "note": {
+       "en": "pick here, place there",
+       "hi": "यहाँ से उठाओ, वहाँ रखो",
+       "hinglish": "yahan se uthao, wahan rakho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ctrl",
+      "shoulder",
+      "elbow"
+     ],
+     [
+      "grip",
+      "mango"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ctrl",
+      "to": "shoulder",
+      "label": {
+       "en": "angle",
+       "hi": "कोण",
+       "hinglish": "angle"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "elbow",
+      "label": {
+       "en": "angle",
+       "hi": "कोण",
+       "hinglish": "angle"
+      }
+     },
+     {
+      "from": "ctrl",
+      "to": "grip",
+      "label": {
+       "en": "open / close",
+       "hi": "खोलो / बंद करो",
+       "hinglish": "open / close"
+      }
+     },
+     {
+      "from": "grip",
+      "to": "mango",
+      "label": {
+       "en": "holds",
+       "hi": "पकड़ता है",
+       "hinglish": "pakadta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The controller sends an angle to each joint, so you are the robot's brain.",
+      "hi": "कंट्रोलर हर जोड़ को एक कोण भेजता है, यानी आप रोबोट का दिमाग हैं।",
+      "hinglish": "Controller har joint ko ek angle bhejta hai, yaani aap robot ka dimaag hain."
+     },
+     "focus": "ctrl"
+    },
+    {
+     "narration": {
+      "en": "Turn the shoulder to 40° so the arm swings towards the mango.",
+      "hi": "शोल्डर को 40° पर घुमाओ ताकि भुजा आम की ओर जाए।",
+      "hinglish": "Shoulder ko 40° par ghumao taaki arm mango ki taraf jaye."
+     },
+     "focus": "shoulder",
+     "values": {
+      "shoulder": "40°"
+     }
+    },
+    {
+     "narration": {
+      "en": "Extend the elbow to 90° to reach down.",
+      "hi": "नीचे पहुँचने के लिए एल्बो को 90° तक बढ़ाओ।",
+      "hinglish": "Neeche pahunchne ke liye elbow ko 90° tak badhao."
+     },
+     "focus": "elbow",
+     "values": {
+      "elbow": "90°"
+     }
+    },
+    {
+     "narration": {
+      "en": "Close the gripper to hold the mango.",
+      "hi": "आम पकड़ने के लिए ग्रिपर बंद करो।",
+      "hinglish": "Mango pakadne ke liye gripper band karo."
+     },
+     "focus": "grip",
+     "values": {
+      "grip": "closed"
+     }
+    },
+    {
+     "narration": {
+      "en": "Swing the shoulder to the basket at 120°.",
+      "hi": "शोल्डर को टोकरी की ओर 120° पर घुमाओ।",
+      "hinglish": "Shoulder ko basket ki taraf 120° par ghumao."
+     },
+     "focus": "shoulder",
+     "values": {
+      "shoulder": "120°"
+     }
+    },
+    {
+     "narration": {
+      "en": "Open the gripper to drop the mango into the basket.",
+      "hi": "आम को टोकरी में गिराने के लिए ग्रिपर खोलो।",
+      "hinglish": "Mango ko basket mein girane ke liye gripper kholo."
+     },
+     "focus": "grip",
+     "values": {
+      "grip": "open",
+      "mango": "in basket"
+     }
+    }
+   ]
   }
  ],
  "play": {

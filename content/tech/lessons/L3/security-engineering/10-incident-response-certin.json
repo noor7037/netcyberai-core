@@ -146,12 +146,174 @@
     "hi": "02:14 पर अलर्ट: एक पते से दो मिनट में \"admin\" के 50 विफल लॉगिन, फिर एक सफल।",
     "hinglish": "02:14 par alert: ek address se do minute mein \"admin\" ke 50 failed logins, phir ek success."
    },
-   "visual": "anim:log-alert",
+   "visual": "diagram",
    "narration": {
     "en": "Alert at 02:14: 50 failed logins for \"admin\" in two minutes from one address, then one success.",
     "hi": "02:14 पर अलर्ट: एक पते से दो मिनट में \"admin\" के 50 विफल लॉगिन, फिर एक सफल।",
     "hinglish": "02:14 par alert: ek address se do minute mein \"admin\" ke 50 failed logins, phir ek success."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "logs",
+      "label": {
+       "en": "login logs",
+       "hi": "login logs",
+       "hinglish": "login logs"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "every attempt is recorded",
+       "hi": "हर कोशिश दर्ज होती है",
+       "hinglish": "har attempt record hoti hai"
+      }
+     },
+     {
+      "id": "rule",
+      "label": {
+       "en": "alert rule",
+       "hi": "alert नियम",
+       "hinglish": "alert rule"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "many failures in a short time",
+       "hi": "थोड़े समय में कई विफलताएँ",
+       "hinglish": "thode time mein kai failures"
+      }
+     },
+     {
+      "id": "alert",
+      "label": {
+       "en": "alert at 02:14",
+       "hi": "02:14 पर alert",
+       "hinglish": "alert at 02:14"
+      },
+      "icon": "🚨",
+      "note": {
+       "en": "50 failed logins for \"admin\" in 2 minutes",
+       "hi": "\"admin\" के 2 मिनट में 50 विफल लॉगिन",
+       "hinglish": "\"admin\" ke 2 minute mein 50 failed logins"
+      }
+     },
+     {
+      "id": "ok",
+      "label": {
+       "en": "then one success",
+       "hi": "फिर एक सफल",
+       "hinglish": "phir ek success"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "same address got in",
+       "hi": "उसी पते से प्रवेश मिला",
+       "hinglish": "usi address se entry mili"
+      }
+     },
+     {
+      "id": "team",
+      "label": {
+       "en": "on-call defender",
+       "hi": "on-call रक्षक",
+       "hinglish": "on-call defender"
+      },
+      "icon": "👩‍💻",
+      "note": {
+       "en": "gets the alert and starts the response",
+       "hi": "alert पाकर प्रतिक्रिया शुरू करता है",
+       "hinglish": "alert paakar response shuru karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "logs",
+      "rule",
+      "alert"
+     ],
+     [
+      "ok",
+      "team"
+     ]
+    ],
+    "links": [
+     {
+      "from": "logs",
+      "to": "rule",
+      "label": {
+       "en": "scanned by",
+       "hi": "जाँचे जाते हैं",
+       "hinglish": "scan hote hain"
+      }
+     },
+     {
+      "from": "rule",
+      "to": "alert",
+      "label": {
+       "en": "fires",
+       "hi": "चल पड़ता है",
+       "hinglish": "fire hota hai"
+      }
+     },
+     {
+      "from": "alert",
+      "to": "team",
+      "label": {
+       "en": "notifies",
+       "hi": "सूचित करता है",
+       "hinglish": "notify karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Every login try is written to the logs.",
+      "hi": "हर लॉगिन कोशिश logs में लिखी जाती है।",
+      "hinglish": "Har login try logs mein likhi jaati hai."
+     },
+     "focus": "logs"
+    },
+    {
+     "narration": {
+      "en": "A rule watches for many failures in a short time.",
+      "hi": "एक नियम थोड़े समय में कई विफलताओं पर नज़र रखता है।",
+      "hinglish": "Ek rule thode time mein kai failures par nazar rakhta hai."
+     },
+     "focus": "rule"
+    },
+    {
+     "narration": {
+      "en": "At 02:14 it fires: 50 failed logins for \"admin\" in two minutes from one address.",
+      "hi": "02:14 पर वह चलता है: एक पते से \"admin\" के दो मिनट में 50 विफल लॉगिन।",
+      "hinglish": "02:14 par woh fire hota hai: ek address se \"admin\" ke do minute mein 50 failed logins."
+     },
+     "focus": "alert",
+     "values": {
+      "alert": "50 failures / 2 min"
+     }
+    },
+    {
+     "narration": {
+      "en": "Then comes one success from the same address. That is serious.",
+      "hi": "फिर उसी पते से एक सफलता आती है। यह गंभीर है।",
+      "hinglish": "Phir usi address se ek success aati hai. Yeh serious hai."
+     },
+     "focus": "ok",
+     "values": {
+      "ok": "1 success"
+     }
+    },
+    {
+     "narration": {
+      "en": "The on-call defender is paged and the response begins.",
+      "hi": "on-call रक्षक को सूचना जाती है और प्रतिक्रिया शुरू होती है।",
+      "hinglish": "On-call defender ko page jaata hai aur response shuru hota hai."
+     },
+     "focus": "team"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +322,143 @@
     "hi": "पहचानो और विश्लेषण करो: उस पते के लिए लॉग में grep करो, समय-रेखा बनाओ, और गंभीरता तय करो।",
     "hinglish": "Detect aur analyse karo: us address ke liye logs mein grep karo, timeline banao, aur kitna serious hai tay karo."
    },
-   "visual": "anim:timeline-build",
+   "visual": "diagram",
    "narration": {
     "en": "Detect and analyse: grep the logs for that address, build a timeline, and decide how serious it is.",
     "hi": "पहचानो और विश्लेषण करो: उस पते के लिए लॉग में grep करो, समय-रेखा बनाओ, और गंभीरता तय करो।",
     "hinglish": "Detect aur analyse karo: us address ke liye logs mein grep karo, timeline banao, aur kitna serious hai tay karo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "logs",
+      "label": {
+       "en": "server logs",
+       "hi": "server logs",
+       "hinglish": "server logs"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "grep for the one address",
+       "hi": "एक पते के लिए grep",
+       "hinglish": "ek address ke liye grep"
+      }
+     },
+     {
+      "id": "grep",
+      "label": {
+       "en": "grep the address",
+       "hi": "पते को grep करो",
+       "hinglish": "address ko grep karo"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "pull out only its lines",
+       "hi": "सिर्फ़ उसकी पंक्तियाँ निकालो",
+       "hinglish": "sirf uski lines nikalo"
+      }
+     },
+     {
+      "id": "time",
+      "label": {
+       "en": "timeline",
+       "hi": "समय-रेखा",
+       "hinglish": "timeline"
+      },
+      "icon": "🕰️",
+      "note": {
+       "en": "what happened, in order",
+       "hi": "क्या हुआ, क्रम से",
+       "hinglish": "kya hua, order mein"
+      }
+     },
+     {
+      "id": "sev",
+      "label": {
+       "en": "severity",
+       "hi": "गंभीरता",
+       "hinglish": "severity"
+      },
+      "icon": "🌡️",
+      "note": {
+       "en": "what was touched and how bad",
+       "hi": "क्या छुआ गया और कितना बुरा",
+       "hinglish": "kya touch hua aur kitna bura"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "logs",
+      "grep",
+      "time",
+      "sev"
+     ]
+    ],
+    "links": [
+     {
+      "from": "logs",
+      "to": "grep",
+      "label": {
+       "en": "filter",
+       "hi": "छानो",
+       "hinglish": "filter karo"
+      }
+     },
+     {
+      "from": "grep",
+      "to": "time",
+      "label": {
+       "en": "sort by time",
+       "hi": "समय से लगाओ",
+       "hinglish": "time se lagao"
+      }
+     },
+     {
+      "from": "time",
+      "to": "sev",
+      "label": {
+       "en": "judge",
+       "hi": "आकलन",
+       "hinglish": "judge karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start from the logs, which are the evidence.",
+      "hi": "logs से शुरू करो, वही सबूत हैं।",
+      "hinglish": "Logs se shuru karo, wahi evidence hain."
+     },
+     "focus": "logs"
+    },
+    {
+     "narration": {
+      "en": "Grep for the suspicious address to keep only its lines.",
+      "hi": "संदिग्ध पते के लिए grep करो ताकि सिर्फ़ उसकी पंक्तियाँ रहें।",
+      "hinglish": "Suspicious address ke liye grep karo taaki sirf uski lines rahein."
+     },
+     "focus": "grep"
+    },
+    {
+     "narration": {
+      "en": "Sort them by time to build a timeline: failures, then the success, then what it did.",
+      "hi": "उन्हें समय से लगाकर समय-रेखा बनाओ: विफलताएँ, फिर सफलता, फिर उसने क्या किया।",
+      "hinglish": "Unhe time se lagakar timeline banao: failures, phir success, phir usne kya kiya."
+     },
+     "focus": "time"
+    },
+    {
+     "narration": {
+      "en": "From the timeline decide how serious it is and who must be told.",
+      "hi": "समय-रेखा से तय करो कितना गंभीर है और किसे बताना है।",
+      "hinglish": "Timeline se tay karo kitna serious hai aur kise batana hai."
+     },
+     "focus": "sev"
+    }
+   ]
   },
   {
    "step": 3,
@@ -174,12 +467,179 @@
     "hi": "रोको: खाता बंद करो, पता ब्लॉक करो, सर्वर अलग करो। मिटाओ: पिछले दरवाज़े हटाओ, पासवर्ड बदलो, अपडेट करो।",
     "hinglish": "Contain: account lock karo, address block karo, server isolate karo. Eradicate: backdoors hatao, passwords reset karo, patch karo."
    },
-   "visual": "anim:contain-wall",
+   "visual": "diagram",
    "narration": {
     "en": "Contain: lock the account, block the address, isolate the server. Eradicate: remove backdoors, reset passwords, patch.",
     "hi": "रोको: खाता बंद करो, पता ब्लॉक करो, सर्वर अलग करो। मिटाओ: पिछले दरवाज़े हटाओ, पासवर्ड बदलो, अपडेट करो।",
     "hinglish": "Contain: account lock karo, address block karo, server isolate karo. Eradicate: backdoors hatao, passwords reset karo, patch karo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "lock",
+      "label": {
+       "en": "lock the account",
+       "hi": "account लॉक करो",
+       "hinglish": "lock the account"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "the stolen login stops working",
+       "hi": "चुराया लॉगिन चलना बंद",
+       "hinglish": "churaya login kaam karna band"
+      }
+     },
+     {
+      "id": "block",
+      "label": {
+       "en": "block the address",
+       "hi": "पता ब्लॉक करो",
+       "hinglish": "block the address"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "no more traffic from it",
+       "hi": "उससे और ट्रैफ़िक नहीं",
+       "hinglish": "usse aur traffic nahi"
+      }
+     },
+     {
+      "id": "iso",
+      "label": {
+       "en": "isolate the server",
+       "hi": "server अलग करो",
+       "hinglish": "isolate the server"
+      },
+      "icon": "🏝️",
+      "note": {
+       "en": "cut it off from the network",
+       "hi": "नेटवर्क से काट दो",
+       "hinglish": "network se kaat do"
+      }
+     },
+     {
+      "id": "erad",
+      "label": {
+       "en": "eradicate",
+       "hi": "जड़ से हटाओ",
+       "hinglish": "eradicate"
+      },
+      "icon": "🧹",
+      "note": {
+       "en": "remove backdoors, reset passwords, patch",
+       "hi": "backdoor हटाओ, पासवर्ड बदलो, patch करो",
+       "hinglish": "backdoor hatao, passwords reset karo, patch karo"
+      }
+     },
+     {
+      "id": "rec",
+      "label": {
+       "en": "recover",
+       "hi": "वापस सामान्य",
+       "hinglish": "recover"
+      },
+      "icon": "♻️",
+      "note": {
+       "en": "restore and watch closely",
+       "hi": "restore करके कड़ी निगरानी",
+       "hinglish": "restore karke kadi nigrani"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "lock",
+      "block",
+      "iso"
+     ],
+     [
+      "erad"
+     ],
+     [
+      "rec"
+     ]
+    ],
+    "links": [
+     {
+      "from": "lock",
+      "to": "erad",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "block",
+      "to": "erad",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "iso",
+      "to": "erad",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "erad",
+      "to": "rec",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Contain first: lock the account so the login stops working.",
+      "hi": "पहले रोको: account लॉक करो ताकि लॉगिन बंद हो जाए।",
+      "hinglish": "Pehle roko: account lock karo taaki login band ho jaaye."
+     },
+     "focus": "lock"
+    },
+    {
+     "narration": {
+      "en": "Block the address so it cannot try again.",
+      "hi": "पता ब्लॉक करो ताकि वह फिर कोशिश न कर सके।",
+      "hinglish": "Address block karo taaki woh phir try na kar sake."
+     },
+     "focus": "block"
+    },
+    {
+     "narration": {
+      "en": "Isolate the server so the problem cannot spread.",
+      "hi": "server अलग करो ताकि समस्या फैल न सके।",
+      "hinglish": "Server isolate karo taaki problem fail na sake."
+     },
+     "focus": "iso"
+    },
+    {
+     "narration": {
+      "en": "Eradicate the cause: remove backdoors, reset passwords and patch the hole.",
+      "hi": "जड़ हटाओ: backdoor हटाओ, पासवर्ड बदलो और कमज़ोरी पर patch लगाओ।",
+      "hinglish": "Jad hatao: backdoor hatao, passwords reset karo aur hole par patch lagao."
+     },
+     "focus": "erad"
+    },
+    {
+     "narration": {
+      "en": "Then recover carefully and keep watching the logs.",
+      "hi": "फिर सावधानी से वापस सामान्य करो और logs पर नज़र रखो।",
+      "hinglish": "Phir savdhaani se recover karo aur logs par nazar rakho."
+     },
+     "focus": "rec"
+    }
+   ]
   },
   {
    "step": 4,

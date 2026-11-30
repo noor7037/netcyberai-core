@@ -162,12 +162,200 @@
     "hi": "क्रिएटिव कॉमन्स लाइसेंस चार खंडों से बने हैं: BY (श्रेय), NC (ग़ैर-व्यावसायिक), ND (कोई बदलाव नहीं), SA (समान साझा)। CC0 सब कुछ दे देता है।",
     "hinglish": "Creative Commons licences chaar blocks se bane hain: BY (credit), NC (non-commercial), ND (no changes), SA (share alike). CC0 sab kuch de deta hai."
    },
-   "visual": "lab:life-lab#licence",
+   "visual": "diagram",
    "narration": {
     "en": "Decide which pictures your magazine can use.",
     "hi": "तय करो तुम्हारी पत्रिका कौन-से चित्र उपयोग कर सकती है।",
     "hinglish": "Decide karo tumhari magazine kaunsi pictures use kar sakti hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "by",
+      "label": {
+       "en": "BY: credit",
+       "hi": "BY: श्रेय",
+       "hinglish": "BY: credit"
+      },
+      "icon": "👤",
+      "note": {
+       "en": "name the creator",
+       "hi": "रचनाकार का नाम दो",
+       "hinglish": "creator ka naam do"
+      }
+     },
+     {
+      "id": "nc",
+      "label": {
+       "en": "NC: non-commercial",
+       "hi": "NC: गैर-व्यावसायिक",
+       "hinglish": "NC: non-commercial"
+      },
+      "icon": "💰",
+      "note": {
+       "en": "not for making money",
+       "hi": "पैसे कमाने के लिए नहीं",
+       "hinglish": "paise kamane ke liye nahi"
+      }
+     },
+     {
+      "id": "nd",
+      "label": {
+       "en": "ND: no changes",
+       "hi": "ND: बदलाव नहीं",
+       "hinglish": "ND: no changes"
+      },
+      "icon": "✂️",
+      "note": {
+       "en": "use the work as it is",
+       "hi": "काम जैसा है वैसा इस्तेमाल करो",
+       "hinglish": "work jaisa hai waisa use karo"
+      }
+     },
+     {
+      "id": "sa",
+      "label": {
+       "en": "SA: share alike",
+       "hi": "SA: उसी शर्त पर साझा",
+       "hinglish": "SA: share alike"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "new work gets the same licence",
+       "hi": "नए काम पर वही लाइसेंस",
+       "hinglish": "naye work par wahi licence"
+      }
+     },
+     {
+      "id": "zero",
+      "label": {
+       "en": "CC0",
+       "hi": "CC0",
+       "hinglish": "CC0"
+      },
+      "icon": "🆓",
+      "note": {
+       "en": "creator gives everything away",
+       "hi": "रचनाकार सब कुछ छोड़ देता है",
+       "hinglish": "creator sab kuch chhod deta hai"
+      }
+     },
+     {
+      "id": "mag",
+      "label": {
+       "en": "Your school magazine",
+       "hi": "आपकी स्कूल पत्रिका",
+       "hinglish": "Aapki school magazine"
+      },
+      "icon": "📰",
+      "note": {
+       "en": "check the licence of each picture",
+       "hi": "हर तस्वीर का लाइसेंस देखो",
+       "hinglish": "har picture ka licence dekho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "by",
+      "nc",
+      "nd",
+      "sa"
+     ],
+     [
+      "zero",
+      "mag"
+     ]
+    ],
+    "links": [
+     {
+      "from": "by",
+      "to": "mag",
+      "label": {
+       "en": "must do",
+       "hi": "करना होगा",
+       "hinglish": "karna hoga"
+      }
+     },
+     {
+      "from": "nc",
+      "to": "mag",
+      "label": {
+       "en": "check",
+       "hi": "जाँचो",
+       "hinglish": "check karo"
+      }
+     },
+     {
+      "from": "nd",
+      "to": "mag",
+      "label": {
+       "en": "do not edit",
+       "hi": "बदलो मत",
+       "hinglish": "edit mat karo"
+      }
+     },
+     {
+      "from": "zero",
+      "to": "mag",
+      "label": {
+       "en": "free to use",
+       "hi": "बेझिझक उपयोग",
+       "hinglish": "free to use"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A licence is built from blocks; BY means always credit the creator.",
+      "hi": "लाइसेंस ब्लॉकों से बनता है; BY का मतलब है रचनाकार को हमेशा श्रेय दो।",
+      "hinglish": "Licence blocks se banta hai; BY ka matlab hai creator ko hamesha credit do."
+     },
+     "focus": "by"
+    },
+    {
+     "narration": {
+      "en": "NC means non-commercial: not for making money.",
+      "hi": "NC यानी गैर-व्यावसायिक: पैसे कमाने के लिए नहीं।",
+      "hinglish": "NC yaani non-commercial: paise kamane ke liye nahi."
+     },
+     "focus": "nc"
+    },
+    {
+     "narration": {
+      "en": "ND means no changes: do not crop or edit the picture.",
+      "hi": "ND यानी कोई बदलाव नहीं: तस्वीर को क्रॉप या एडिट मत करो।",
+      "hinglish": "ND yaani no changes: picture ko crop ya edit mat karo."
+     },
+     "focus": "nd"
+    },
+    {
+     "narration": {
+      "en": "SA means share alike: your new work gets the same licence.",
+      "hi": "SA यानी उसी शर्त पर साझा: आपके नए काम पर वही लाइसेंस लगेगा।",
+      "hinglish": "SA yaani share alike: aapke naye work par wahi licence lagega."
+     },
+     "focus": "sa"
+    },
+    {
+     "narration": {
+      "en": "CC0 gives everything away: no credit needed, though crediting is polite.",
+      "hi": "CC0 में सब कुछ छोड़ दिया गया है: श्रेय ज़रूरी नहीं, फिर भी देना अच्छा है।",
+      "hinglish": "CC0 mein sab kuch chhod diya gaya hai: credit zaroori nahi, phir bhi dena achha hai."
+     },
+     "focus": "zero"
+    },
+    {
+     "narration": {
+      "en": "For your magazine, read each picture's blocks and follow them before using it.",
+      "hi": "अपनी पत्रिका के लिए हर तस्वीर के ब्लॉक पढ़ो और इस्तेमाल से पहले उनका पालन करो।",
+      "hinglish": "Apni magazine ke liye har picture ke blocks padho aur use karne se pehle follow karo."
+     },
+     "focus": "mag"
+    }
+   ]
   },
   {
    "step": 3,

@@ -170,12 +170,192 @@
     "hi": "पैकेट ट्रेसर में बैंगनी बिंदु DNS खोज है — कोई संदेश पैकेट निकलने से पहले होती है।",
     "hinglish": "Packet tracer mein purple dot DNS lookup hai — koi message packet nikalne se pehle hota hai."
    },
-   "visual": "lab:packet-tracer",
+   "visual": "diagram",
    "narration": {
     "en": "No address, no delivery. DNS comes first.",
     "hi": "पता नहीं, तो डिलीवरी नहीं। DNS पहले आता है।",
     "hinglish": "Address nahi to delivery nahi. DNS pehle."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "browser",
+      "label": {
+       "en": "Browser",
+       "hi": "ब्राउज़र",
+       "hinglish": "Browser"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "you type ncert.nic.in",
+       "hi": "आप ncert.nic.in लिखते हैं",
+       "hinglish": "aap ncert.nic.in likhte hain"
+      }
+     },
+     {
+      "id": "resolver",
+      "label": {
+       "en": "DNS resolver",
+       "hi": "DNS रिज़ॉल्वर",
+       "hinglish": "DNS resolver"
+      },
+      "icon": "📖",
+      "note": {
+       "en": "the phone book of the internet",
+       "hi": "इंटरनेट की फ़ोन-बुक",
+       "hinglish": "internet ki phone book"
+      }
+     },
+     {
+      "id": "dns",
+      "label": {
+       "en": "DNS records",
+       "hi": "DNS रिकॉर्ड",
+       "hinglish": "DNS records"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "name → IP address",
+       "hi": "नाम → IP पता",
+       "hinglish": "name → IP address"
+      }
+     },
+     {
+      "id": "packet",
+      "label": {
+       "en": "Message packet",
+       "hi": "संदेश पैकेट",
+       "hinglish": "Message packet"
+      },
+      "icon": "✉️",
+      "note": {
+       "en": "needs a numeric address",
+       "hi": "को संख्या वाला पता चाहिए",
+       "hinglish": "ko numeric address chahiye"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "Web server",
+       "hi": "वेब सर्वर",
+       "hinglish": "Web server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "finally receives the request",
+       "hi": "आखिर में अनुरोध पाता है",
+       "hinglish": "aakhir mein request paata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "browser",
+      "resolver",
+      "dns"
+     ],
+     [
+      "packet",
+      "server"
+     ]
+    ],
+    "links": [
+     {
+      "from": "browser",
+      "to": "resolver",
+      "label": {
+       "en": "1. who is this name?",
+       "hi": "1. यह नाम किसका है?",
+       "hinglish": "1. yeh name kiska hai?"
+      }
+     },
+     {
+      "from": "resolver",
+      "to": "dns",
+      "label": {
+       "en": "2. look up",
+       "hi": "2. खोजो",
+       "hinglish": "2. look up"
+      }
+     },
+     {
+      "from": "dns",
+      "to": "packet",
+      "label": {
+       "en": "3. IP address back",
+       "hi": "3. IP पता वापस",
+       "hinglish": "3. IP address wapas"
+      }
+     },
+     {
+      "from": "packet",
+      "to": "server",
+      "label": {
+       "en": "4. sent to the IP",
+       "hi": "4. IP पर भेजा",
+       "hinglish": "4. IP par bheja"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "You type a name. Computers cannot route a name, only numbers.",
+      "hi": "आप नाम लिखते हैं। कंप्यूटर नाम से नहीं, संख्याओं से रास्ता ढूँढते हैं।",
+      "hinglish": "Aap name likhte hain. Computers name se nahi, numbers se route karte hain."
+     },
+     "focus": "browser",
+     "values": {
+      "browser": "ncert.nic.in"
+     }
+    },
+    {
+     "narration": {
+      "en": "The browser first asks the DNS resolver for the address. This is the purple dot.",
+      "hi": "ब्राउज़र पहले DNS रिज़ॉल्वर से पता पूछता है। यही बैंगनी बिंदु है।",
+      "hinglish": "Browser pehle DNS resolver se address poochta hai. Yahi purple dot hai."
+     },
+     "focus": "resolver",
+     "values": {
+      "resolver": "asking…"
+     }
+    },
+    {
+     "narration": {
+      "en": "The resolver finds the record that matches the name.",
+      "hi": "रिज़ॉल्वर नाम से मेल खाता रिकॉर्ड ढूँढता है।",
+      "hinglish": "Resolver name se match karta record dhundta hai."
+     },
+     "focus": "dns",
+     "values": {
+      "dns": "name → IP"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only now can the packet get a destination IP address.",
+      "hi": "अब जाकर पैकेट को गंतव्य IP पता मिलता है।",
+      "hinglish": "Ab jaakar packet ko destination IP address milta hai."
+     },
+     "focus": "packet",
+     "values": {
+      "packet": "to the IP"
+     }
+    },
+    {
+     "narration": {
+      "en": "The packet leaves for the server. No address, no delivery, so DNS comes first.",
+      "hi": "पैकेट सर्वर के लिए निकलता है। पता नहीं तो डिलीवरी नहीं, इसलिए DNS पहले आता है।",
+      "hinglish": "Packet server ke liye nikalta hai. Address nahi to delivery nahi, isliye DNS pehle aata hai."
+     },
+     "focus": "server",
+     "values": {
+      "server": "request arrives"
+     }
+    }
+   ]
   }
  ],
  "play": {

@@ -141,12 +141,182 @@
     "hi": "नियोक्ताओं को 2030 तक कर्मचारियों के 39% मूल कौशल बदलने की उम्मीद है (WEF, 2025)।",
     "hinglish": "Employers ko 2030 tak workers ke 39% core skills badalne ki umeed hai (WEF, 2025)."
    },
-   "visual": "anim:skills-shift",
+   "visual": "diagram",
    "narration": {
     "en": "Employers expect 39% of workers’ core skills to change by 2030 (WEF, 2025).",
     "hi": "नियोक्ताओं को 2030 तक कर्मचारियों के 39% मूल कौशल बदलने की उम्मीद है (WEF, 2025)।",
     "hinglish": "Employers ko 2030 tak workers ke 39% core skills badalne ki umeed hai (WEF, 2025)."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "now",
+      "label": {
+       "en": "Skills today",
+       "hi": "आज के कौशल",
+       "hinglish": "Aaj ki skills"
+      },
+      "icon": "💼",
+      "note": {
+       "en": "tools, software, techniques",
+       "hi": "टूल, सॉफ़्टवेयर, तकनीकें",
+       "hinglish": "tools, software, techniques"
+      }
+     },
+     {
+      "id": "change",
+      "label": {
+       "en": "About 39% change",
+       "hi": "लगभग 39% बदलेंगे",
+       "hinglish": "Lagbhag 39% badlenge"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "employers' view for 2030 (WEF, 2025)",
+       "hi": "2030 के लिए नियोक्ताओं की राय (WEF, 2025)",
+       "hinglish": "2030 ke liye employers ki raay (WEF, 2025)"
+      }
+     },
+     {
+      "id": "fade",
+      "label": {
+       "en": "Tool skills fade",
+       "hi": "टूल कौशल पुराने पड़ते हैं",
+       "hinglish": "Tool skills purane padte hain"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "one software version replaced",
+       "hi": "सॉफ़्टवेयर का एक संस्करण बदल जाता है",
+       "hinglish": "ek software version replace ho jaata hai"
+      }
+     },
+     {
+      "id": "keep",
+      "label": {
+       "en": "Lasting skills",
+       "hi": "टिकाऊ कौशल",
+       "hinglish": "Tikaoo skills"
+      },
+      "icon": "🌱",
+      "note": {
+       "en": "thinking, learning, communication",
+       "hi": "सोचना, सीखना, संवाद",
+       "hinglish": "thinking, learning, communication"
+      }
+     },
+     {
+      "id": "plan",
+      "label": {
+       "en": "Your plan",
+       "hi": "आपकी योजना",
+       "hinglish": "Aapka plan"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "keep learning, build the lasting ones",
+       "hi": "सीखते रहें, टिकाऊ कौशल बनाएँ",
+       "hinglish": "seekhte raho, lasting skills banao"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "now",
+      "change"
+     ],
+     [
+      "fade",
+      "keep"
+     ],
+     [
+      "plan"
+     ]
+    ],
+    "links": [
+     {
+      "from": "now",
+      "to": "change",
+      "label": {
+       "en": "by 2030",
+       "hi": "2030 तक",
+       "hinglish": "2030 tak"
+      }
+     },
+     {
+      "from": "change",
+      "to": "fade",
+      "label": {
+       "en": "some",
+       "hi": "कुछ",
+       "hinglish": "kuch"
+      }
+     },
+     {
+      "from": "change",
+      "to": "keep",
+      "label": {
+       "en": "others",
+       "hi": "बाकी",
+       "hinglish": "baaki"
+      }
+     },
+     {
+      "from": "keep",
+      "to": "plan",
+      "label": {
+       "en": "invest in",
+       "hi": "में निवेश",
+       "hinglish": "mein invest"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Today's jobs ask for a set of skills, many tied to particular tools.",
+      "hi": "आज की नौकरियाँ कुछ कौशल माँगती हैं, जिनमें कई खास टूल से जुड़े हैं।",
+      "hinglish": "Aaj ki jobs kuch skills maangti hain, jinme kai khaas tools se jude hain."
+     },
+     "focus": "now"
+    },
+    {
+     "narration": {
+      "en": "Employers expect about 39% of workers' core skills to change by 2030 (WEF, 2025).",
+      "hi": "नियोक्ता मानते हैं कि 2030 तक कामगारों के लगभग 39% मुख्य कौशल बदलेंगे (WEF, 2025)।",
+      "hinglish": "Employers maante hain ki 2030 tak workers ke lagbhag 39% core skills badlenge (WEF, 2025)."
+     },
+     "focus": "change",
+     "values": {
+      "change": "39%"
+     }
+    },
+    {
+     "narration": {
+      "en": "Narrow tool skills age fastest when the software changes.",
+      "hi": "सॉफ़्टवेयर बदलने पर संकरे टूल कौशल सबसे जल्दी पुराने पड़ते हैं।",
+      "hinglish": "Software badalne par narrow tool skills sabse jaldi purane padte hain."
+     },
+     "focus": "fade"
+    },
+    {
+     "narration": {
+      "en": "Thinking, learning, communication and teamwork carry over to every new tool.",
+      "hi": "सोचना, सीखना, संवाद और टीमवर्क हर नए टूल में काम आते हैं।",
+      "hinglish": "Thinking, learning, communication aur teamwork har naye tool mein kaam aate hain."
+     },
+     "focus": "keep"
+    },
+    {
+     "narration": {
+      "en": "So keep learning new tools, and build the lasting skills on purpose.",
+      "hi": "इसलिए नए टूल सीखते रहें और टिकाऊ कौशल जानबूझकर बनाएँ।",
+      "hinglish": "Isliye naye tools seekhte raho aur lasting skills jaanbujhkar banao."
+     },
+     "focus": "plan"
+    }
+   ]
   },
   {
    "step": 2,

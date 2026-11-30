@@ -145,12 +145,185 @@
     "hi": "जॉर्ज बूल (1854) ने तर्क को बीजगणित की तरह लिखा। क्लॉड शैनन (1937) ने दिखाया कि स्विच परिपथ इसे गणना कर सकते हैं — डिजिटल तर्क का जन्म।",
     "hinglish": "George Boole (1854) ne logic ko algebra ki tarah likha. Claude Shannon (1937) ne dikhaya ki switch circuits ise compute kar sakte hain — digital logic ka janm."
    },
-   "visual": "anim:boole-shannon",
+   "visual": "diagram",
    "narration": {
     "en": "George Boole (1854) wrote logic as algebra. Claude Shannon (1937) showed switch circuits could compute it — the birth of digital logic.",
     "hi": "जॉर्ज बूल (1854) ने तर्क को बीजगणित की तरह लिखा। क्लॉड शैनन (1937) ने दिखाया कि स्विच परिपथ इसे गणना कर सकते हैं — डिजिटल तर्क का जन्म।",
     "hinglish": "George Boole (1854) ne logic ko algebra ki tarah likha. Claude Shannon (1937) ne dikhaya ki switch circuits ise compute kar sakte hain — digital logic ka janm."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "boole",
+      "label": {
+       "en": "George Boole, 1854",
+       "hi": "जॉर्ज बूल, 1854",
+       "hinglish": "George Boole, 1854"
+      },
+      "icon": "📖",
+      "note": {
+       "en": "logic written as algebra",
+       "hi": "तर्क को बीजगणित में लिखा",
+       "hinglish": "logic ko algebra mein likha"
+      }
+     },
+     {
+      "id": "shannon",
+      "label": {
+       "en": "Claude Shannon, 1937",
+       "hi": "क्लॉड शैनन, 1937",
+       "hinglish": "Claude Shannon, 1937"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "switch circuits can compute it",
+       "hi": "स्विच सर्किट इसे हल कर सकते हैं",
+       "hinglish": "switch circuits ise compute kar sakte hain"
+      }
+     },
+     {
+      "id": "algebra",
+      "label": {
+       "en": "True / false algebra",
+       "hi": "सही / गलत बीजगणित",
+       "hinglish": "True / false algebra"
+      },
+      "icon": "➗",
+      "note": {
+       "en": "AND, OR, NOT on 1 and 0",
+       "hi": "1 और 0 पर AND, OR, NOT",
+       "hinglish": "1 aur 0 par AND, OR, NOT"
+      }
+     },
+     {
+      "id": "circuit",
+      "label": {
+       "en": "Switches in series and parallel",
+       "hi": "श्रेणी और समानांतर स्विच",
+       "hinglish": "Switches series aur parallel"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "series = AND, parallel = OR",
+       "hi": "श्रेणी = AND, समानांतर = OR",
+       "hinglish": "series = AND, parallel = OR"
+      }
+     },
+     {
+      "id": "logic",
+      "label": {
+       "en": "Digital logic",
+       "hi": "डिजिटल लॉजिक",
+       "hinglish": "Digital logic"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "the base of every chip",
+       "hi": "हर चिप की नींव",
+       "hinglish": "har chip ki neenv"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "boole",
+      "shannon"
+     ],
+     [
+      "algebra",
+      "circuit"
+     ],
+     [
+      "logic"
+     ]
+    ],
+    "links": [
+     {
+      "from": "boole",
+      "to": "algebra",
+      "label": {
+       "en": "invents",
+       "hi": "रचा",
+       "hinglish": "banaya"
+      }
+     },
+     {
+      "from": "shannon",
+      "to": "circuit",
+      "label": {
+       "en": "maps to",
+       "hi": "जोड़ा",
+       "hinglish": "jodta hai"
+      }
+     },
+     {
+      "from": "algebra",
+      "to": "logic",
+      "label": {
+       "en": "+",
+       "hi": "+",
+       "hinglish": "+"
+      }
+     },
+     {
+      "from": "circuit",
+      "to": "logic",
+      "label": {
+       "en": "=",
+       "hi": "=",
+       "hinglish": "="
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "In 1854 George Boole shows that logical thinking can be written as algebra.",
+      "hi": "1854 में जॉर्ज बूल दिखाते हैं कि तार्किक सोच को बीजगणित में लिखा जा सकता है।",
+      "hinglish": "1854 mein George Boole dikhate hain ki logical thinking ko algebra mein likha ja sakta hai."
+     },
+     "focus": "boole"
+    },
+    {
+     "narration": {
+      "en": "Its values are only true and false, 1 and 0, with AND, OR and NOT.",
+      "hi": "इसके मान सिर्फ़ सही और गलत, यानी 1 और 0, और AND, OR, NOT हैं।",
+      "hinglish": "Iske values sirf true aur false, yaani 1 aur 0, aur AND, OR, NOT hain."
+     },
+     "focus": "algebra",
+     "values": {
+      "algebra": "1 / 0"
+     }
+    },
+    {
+     "narration": {
+      "en": "In 1937 Claude Shannon sees that electrical switches can do this algebra.",
+      "hi": "1937 में क्लॉड शैनन देखते हैं कि बिजली के स्विच यह बीजगणित कर सकते हैं।",
+      "hinglish": "1937 mein Claude Shannon dekhte hain ki electrical switches yeh algebra kar sakte hain."
+     },
+     "focus": "shannon"
+    },
+    {
+     "narration": {
+      "en": "Two switches in series pass current only if both are on: AND. In parallel, if either is on: OR.",
+      "hi": "श्रेणी में दो स्विच तभी धारा देते हैं जब दोनों चालू हों: AND। समानांतर में कोई एक: OR।",
+      "hinglish": "Series mein do switches tabhi current dete hain jab dono on hon: AND. Parallel mein koi ek: OR."
+     },
+     "focus": "circuit",
+     "values": {
+      "circuit": "AND / OR"
+     }
+    },
+    {
+     "narration": {
+      "en": "Together they are digital logic, the base of every chip.",
+      "hi": "दोनों मिलकर डिजिटल लॉजिक हैं, हर चिप की नींव।",
+      "hinglish": "Dono milkar digital logic hain, har chip ki neenv."
+     },
+     "focus": "logic"
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +332,215 @@
     "hi": "हर गेट कुछ ट्रांज़िस्टर है। AND सिर्फ़ तब 1 जब दोनों इनपुट 1; XOR तब 1 जब वे अलग।",
     "hinglish": "Har gate kuch transistors hai. AND sirf tab 1 jab dono inputs 1; XOR tab 1 jab woh alag."
    },
-   "visual": "anim:gate-lamps",
+   "visual": "diagram",
    "narration": {
     "en": "Each gate is a few transistors. AND outputs 1 only if both inputs are 1; XOR outputs 1 if they differ.",
     "hi": "हर गेट कुछ ट्रांज़िस्टर है। AND सिर्फ़ तब 1 जब दोनों इनपुट 1; XOR तब 1 जब वे अलग।",
     "hinglish": "Har gate kuch transistors hai. AND sirf tab 1 jab dono inputs 1; XOR tab 1 jab woh alag."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Input A",
+       "hi": "इनपुट A",
+       "hinglish": "Input A"
+      },
+      "icon": "🅰️",
+      "note": {
+       "en": "0 or 1 (a voltage)",
+       "hi": "0 या 1 (एक वोल्टेज)",
+       "hinglish": "0 ya 1 (ek voltage)"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Input B",
+       "hi": "इनपुट B",
+       "hinglish": "Input B"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "0 or 1 (a voltage)",
+       "hi": "0 या 1 (एक वोल्टेज)",
+       "hinglish": "0 ya 1 (ek voltage)"
+      }
+     },
+     {
+      "id": "and",
+      "label": {
+       "en": "AND gate",
+       "hi": "AND गेट",
+       "hinglish": "AND gate"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "1 only if both are 1",
+       "hi": "1 सिर्फ़ जब दोनों 1",
+       "hinglish": "1 sirf jab dono 1"
+      }
+     },
+     {
+      "id": "xor",
+      "label": {
+       "en": "XOR gate",
+       "hi": "XOR गेट",
+       "hinglish": "XOR gate"
+      },
+      "icon": "↔️",
+      "note": {
+       "en": "1 if they differ",
+       "hi": "1 अगर अलग हों",
+       "hinglish": "1 agar alag hon"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Output lamp",
+       "hi": "आउटपुट लैंप",
+       "hinglish": "Output lamp"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "lit when output is 1",
+       "hi": "आउटपुट 1 हो तो जलता है",
+       "hinglish": "output 1 ho to jalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "and",
+      "xor"
+     ],
+     [
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "and",
+      "label": {
+       "en": "in",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "b",
+      "to": "and",
+      "label": {
+       "en": "in",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "a",
+      "to": "xor",
+      "label": {
+       "en": "in",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "b",
+      "to": "xor",
+      "label": {
+       "en": "in",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "and",
+      "to": "out",
+      "label": {
+       "en": "out",
+       "hi": "आउट",
+       "hinglish": "output"
+      }
+     },
+     {
+      "from": "xor",
+      "to": "out",
+      "label": {
+       "en": "out",
+       "hi": "आउट",
+       "hinglish": "output"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each gate is a few transistors; its inputs A and B are voltages meaning 0 or 1.",
+      "hi": "हर गेट कुछ ट्रांज़िस्टर है; इनपुट A और B वोल्टेज हैं जिनका अर्थ 0 या 1 है।",
+      "hinglish": "Har gate kuch transistors hai; inputs A aur B voltages hain jinka matlab 0 ya 1 hai."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "AND outputs 1 only if both inputs are 1: here 1 AND 1 gives 1.",
+      "hi": "AND तभी 1 देता है जब दोनों इनपुट 1 हों: यहाँ 1 AND 1 = 1।",
+      "hinglish": "AND tabhi 1 deta hai jab dono inputs 1 hon: yahan 1 AND 1 = 1."
+     },
+     "focus": "and",
+     "values": {
+      "and": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "XOR outputs 1 if the inputs differ: here both are 1, so XOR gives 0.",
+      "hi": "XOR तब 1 देता है जब इनपुट अलग हों: यहाँ दोनों 1 हैं, इसलिए 0।",
+      "hinglish": "XOR tab 1 deta hai jab inputs alag hon: yahan dono 1 hain, isliye 0."
+     },
+     "focus": "xor",
+     "values": {
+      "xor": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Change B to 0 and the answers flip: AND becomes 0, XOR becomes 1.",
+      "hi": "B को 0 करें तो उत्तर पलटते हैं: AND 0, XOR 1।",
+      "hinglish": "B ko 0 karo to answers palatte hain: AND 0, XOR 1."
+     },
+     "focus": "b",
+     "values": {
+      "b": "0",
+      "and": "0",
+      "xor": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "The lamp shows the output of whichever gate you watch.",
+      "hi": "लैंप उस गेट का आउटपुट दिखाता है जिसे आप देख रहे हैं।",
+      "hinglish": "Lamp us gate ka output dikhata hai jise aap dekh rahe ho."
+     },
+     "focus": "out",
+     "values": {
+      "out": "on"
+     }
+    }
+   ]
   },
   {
    "step": 3,

@@ -167,12 +167,167 @@
     "hi": "समानांतर में हर बल्ब की अपनी शाखा है। एक निकालो, बाक़ी जलते रहते हैं।",
     "hinglish": "Parallel mein har bulb ki apni branch hai. Ek nikaalo, baaki jalte rehte hain."
    },
-   "visual": "lab:circuit-lab#sp",
+   "visual": "diagram",
    "narration": {
     "en": "Try it: remove a bulb in each circuit in the lab and compare.",
     "hi": "आज़माओ: लैब में हर परिपथ से एक बल्ब निकालो और तुलना करो।",
     "hinglish": "Try karo: lab mein har circuit se ek bulb nikaalo aur compare karo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bat",
+      "label": {
+       "en": "Battery",
+       "hi": "बैटरी",
+       "hinglish": "Battery"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "same battery for both",
+       "hi": "दोनों में वही बैटरी",
+       "hinglish": "dono mein wahi battery"
+      }
+     },
+     {
+      "id": "ser",
+      "label": {
+       "en": "Series circuit",
+       "hi": "श्रेणी परिपथ",
+       "hinglish": "Series circuit"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "one path through every bulb",
+       "hi": "हर बल्ब से होकर एक ही रास्ता",
+       "hinglish": "har bulb se hokar ek hi raasta"
+      }
+     },
+     {
+      "id": "par",
+      "label": {
+       "en": "Parallel circuit",
+       "hi": "समांतर परिपथ",
+       "hinglish": "Parallel circuit"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "each bulb has its own branch",
+       "hi": "हर बल्ब की अपनी शाखा",
+       "hinglish": "har bulb ki apni branch"
+      }
+     },
+     {
+      "id": "sout",
+      "label": {
+       "en": "Series: remove one",
+       "hi": "श्रेणी: एक हटाओ",
+       "hinglish": "Series: ek hatao"
+      },
+      "icon": "🌑",
+      "note": {
+       "en": "the path breaks",
+       "hi": "रास्ता टूट जाता है",
+       "hinglish": "raasta toot jaata hai"
+      }
+     },
+     {
+      "id": "pout",
+      "label": {
+       "en": "Parallel: remove one",
+       "hi": "समांतर: एक हटाओ",
+       "hinglish": "Parallel: ek hatao"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "other branches still work",
+       "hi": "बाकी शाखाएँ चलती हैं",
+       "hinglish": "baaki branches chalti hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bat"
+     ],
+     [
+      "ser",
+      "par"
+     ],
+     [
+      "sout",
+      "pout"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ser",
+      "to": "sout",
+      "label": {
+       "en": "take a bulb out",
+       "hi": "बल्ब निकालो",
+       "hinglish": "bulb nikalo"
+      }
+     },
+     {
+      "from": "par",
+      "to": "pout",
+      "label": {
+       "en": "take a bulb out",
+       "hi": "बल्ब निकालो",
+       "hinglish": "bulb nikalo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Build two circuits from the same battery.",
+      "hi": "एक ही बैटरी से दो परिपथ बनाओ।",
+      "hinglish": "Ek hi battery se do circuits banao."
+     },
+     "focus": "bat"
+    },
+    {
+     "narration": {
+      "en": "In series, the current has a single path through all the bulbs.",
+      "hi": "श्रेणी में धारा के पास सभी बल्बों से होकर एक ही रास्ता है।",
+      "hinglish": "Series mein current ke paas saare bulbs se hokar ek hi raasta hai."
+     },
+     "focus": "ser"
+    },
+    {
+     "narration": {
+      "en": "Remove one bulb and the path is broken, so all go dark.",
+      "hi": "एक बल्ब निकालो तो रास्ता टूटता है और सब बुझ जाते हैं।",
+      "hinglish": "Ek bulb nikalo toh raasta tootta hai aur sab bujh jaate hain."
+     },
+     "focus": "sout",
+     "values": {
+      "sout": "all off"
+     }
+    },
+    {
+     "narration": {
+      "en": "In parallel, each bulb sits on its own branch from the battery.",
+      "hi": "समांतर में हर बल्ब बैटरी से अपनी शाखा पर है।",
+      "hinglish": "Parallel mein har bulb battery se apni branch par hai."
+     },
+     "focus": "par"
+    },
+    {
+     "narration": {
+      "en": "Remove one bulb and the other branches still have a complete path, so they stay bright.",
+      "hi": "एक बल्ब निकालो तो बाकी शाखाओं का रास्ता पूरा रहता है, इसलिए वे जलते रहते हैं।",
+      "hinglish": "Ek bulb nikalo toh baaki branches ka raasta poora rehta hai, isliye woh jalte rehte hain."
+     },
+     "focus": "pout",
+     "values": {
+      "pout": "others stay bright"
+     }
+    }
+   ]
   },
   {
    "step": 3,

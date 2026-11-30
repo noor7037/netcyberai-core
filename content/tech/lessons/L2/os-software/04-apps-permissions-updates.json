@@ -151,12 +151,189 @@
     "hi": "हर ऐप को कैमरा, माइक्रोफ़ोन, लोकेशन या संपर्क उपयोग से पहले OS से अनुमति माँगनी होती है।",
     "hinglish": "Har app ko camera, mic, location ya contacts use karne se pehle OS se permission maangni hoti hai."
    },
-   "visual": "lab:os-sim#perms",
+   "visual": "diagram",
    "narration": {
     "en": "A torch app asking for your contacts is a red flag.",
     "hi": "टॉर्च ऐप का आपके संपर्क माँगना ख़तरे का संकेत है।",
     "hinglish": "Torch app aapke contacts maange to red flag hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "App",
+       "hi": "ऐप",
+       "hinglish": "App"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "wants to use a feature",
+       "hi": "किसी सुविधा का उपयोग करना चाहता है",
+       "hinglish": "kisi feature ko use karna chahta hai"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "the gatekeeper",
+       "hi": "द्वारपाल",
+       "hinglish": "gatekeeper"
+      }
+     },
+     {
+      "id": "ask",
+      "label": {
+       "en": "Permission prompt",
+       "hi": "अनुमति का सवाल",
+       "hinglish": "Permission prompt"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "\"Allow camera?\"",
+       "hi": "\"कैमरा की अनुमति दें?\"",
+       "hinglish": "\"Allow camera?\""
+      }
+     },
+     {
+      "id": "you",
+      "label": {
+       "en": "You decide",
+       "hi": "आप तय करते हैं",
+       "hinglish": "You decide"
+      },
+      "icon": "🧑",
+      "note": {
+       "en": "Allow, Deny or only while using",
+       "hi": "अनुमति, मना या सिर्फ़ उपयोग के समय",
+       "hinglish": "Allow, Deny ya only while using"
+      }
+     },
+     {
+      "id": "hw",
+      "label": {
+       "en": "Camera, mic, location, contacts",
+       "hi": "कैमरा, माइक, लोकेशन, संपर्क",
+       "hinglish": "Camera, mic, location, contacts"
+      },
+      "icon": "📷",
+      "note": {
+       "en": "reached only if allowed",
+       "hi": "सिर्फ़ अनुमति मिलने पर",
+       "hinglish": "sirf allow hone par"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app",
+      "os",
+      "ask"
+     ],
+     [
+      "you",
+      "hw"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "os",
+      "label": {
+       "en": "request",
+       "hi": "अनुरोध",
+       "hinglish": "request"
+      }
+     },
+     {
+      "from": "os",
+      "to": "ask",
+      "label": {
+       "en": "shows",
+       "hi": "दिखाता है",
+       "hinglish": "dikhata hai"
+      }
+     },
+     {
+      "from": "ask",
+      "to": "you",
+      "label": {
+       "en": "your answer",
+       "hi": "आपका उत्तर",
+       "hinglish": "aapka answer"
+      }
+     },
+     {
+      "from": "you",
+      "to": "hw",
+      "label": {
+       "en": "allow only if needed",
+       "hi": "ज़रूरत हो तभी अनुमति",
+       "hinglish": "zaroorat ho tabhi allow"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An app cannot touch the camera, mic, location or contacts by itself.",
+      "hi": "ऐप खुद कैमरा, माइक, लोकेशन या संपर्कों को नहीं छू सकता।",
+      "hinglish": "App khud camera, mic, location ya contacts ko nahi chhu sakta."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "It must ask the OS, which guards these resources.",
+      "hi": "उसे OS से माँगना पड़ता है, जो इन संसाधनों की रक्षा करता है।",
+      "hinglish": "Use OS se maangna padta hai, jo in resources ko guard karta hai."
+     },
+     "focus": "os",
+     "values": {
+      "os": "guarding"
+     }
+    },
+    {
+     "narration": {
+      "en": "The OS shows you a prompt, for example \"Allow contacts?\".",
+      "hi": "OS आपको सवाल दिखाता है, जैसे \"संपर्कों की अनुमति दें?\"।",
+      "hinglish": "OS aapko prompt dikhata hai, jaise \"Allow contacts?\"."
+     },
+     "focus": "ask",
+     "values": {
+      "ask": "Allow contacts?"
+     }
+    },
+    {
+     "narration": {
+      "en": "Ask yourself: does this app really need it? A torch app wanting contacts is a red flag.",
+      "hi": "खुद से पूछो: क्या इस ऐप को सच में चाहिए? टॉर्च ऐप का संपर्क माँगना खतरे का संकेत है।",
+      "hinglish": "Khud se pucho: kya is app ko sach mein chahiye? Torch app ka contacts maangna red flag hai."
+     },
+     "focus": "you",
+     "values": {
+      "you": "torch app + contacts → Deny"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only what you allow is opened to the app, and you can change it later in Settings.",
+      "hi": "ऐप के लिए सिर्फ़ वही खुलता है जो आप अनुमति दें, और बाद में सेटिंग्स में बदल सकते हैं।",
+      "hinglish": "App ke liye sirf wahi khulta hai jo aap allow karein, aur baad mein Settings mein badal sakte hain."
+     },
+     "focus": "hw",
+     "values": {
+      "hw": "only allowed items"
+     }
+    }
+   ]
   },
   {
    "step": 2,

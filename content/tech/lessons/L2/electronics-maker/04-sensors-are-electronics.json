@@ -183,12 +183,193 @@
     "hi": "सीमा से रीडिंग निर्णय बनती है: अगर दूरी < 20 cm, बीप। आभासी micro:bit पर बनाओ।",
     "hinglish": "Threshold se reading decision banti hai: agar distance < 20 cm, beep. Virtual micro:bit pe banao."
    },
-   "visual": "lab:microbit-sim",
+   "visual": "diagram",
    "narration": {
     "en": "Test both sides of the threshold: near AND far.",
     "hi": "सीमा के दोनों ओर जाँचो: पास और दूर।",
     "hinglish": "Threshold ke dono taraf test karo: paas AUR door."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sen",
+      "label": {
+       "en": "Distance sensor",
+       "hi": "दूरी सेंसर",
+       "hinglish": "Distance sensor"
+      },
+      "icon": "📡",
+      "note": {
+       "en": "measures how far an object is",
+       "hi": "वस्तु कितनी दूर है नापता है",
+       "hinglish": "object kitni door hai naapta hai"
+      }
+     },
+     {
+      "id": "rd",
+      "label": {
+       "en": "Reading",
+       "hi": "रीडिंग",
+       "hinglish": "Reading"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "a number in cm",
+       "hi": "सेंटीमीटर में एक संख्या",
+       "hinglish": "cm mein ek number"
+      }
+     },
+     {
+      "id": "th",
+      "label": {
+       "en": "Threshold",
+       "hi": "सीमा (थ्रेशोल्ड)",
+       "hinglish": "Threshold"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "if distance < 20 cm",
+       "hi": "अगर दूरी < 20 cm",
+       "hinglish": "agar distance < 20 cm"
+      }
+     },
+     {
+      "id": "dec",
+      "label": {
+       "en": "Decision",
+       "hi": "निर्णय",
+       "hinglish": "Decision"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "yes or no",
+       "hi": "हाँ या नहीं",
+       "hinglish": "yes ya no"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Buzzer",
+       "hi": "बज़र",
+       "hinglish": "Buzzer"
+      },
+      "icon": "🔔",
+      "note": {
+       "en": "beeps only when the decision is yes",
+       "hi": "निर्णय हाँ होने पर ही बजता है",
+       "hinglish": "decision yes hone par hi bajta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sen",
+      "rd",
+      "th"
+     ],
+     [
+      "dec",
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sen",
+      "to": "rd",
+      "label": {
+       "en": "measures",
+       "hi": "नापता है",
+       "hinglish": "naapta hai"
+      }
+     },
+     {
+      "from": "rd",
+      "to": "th",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     },
+     {
+      "from": "th",
+      "to": "dec",
+      "label": {
+       "en": "gives",
+       "hi": "देती है",
+       "hinglish": "deti hai"
+      }
+     },
+     {
+      "from": "dec",
+      "to": "out",
+      "label": {
+       "en": "if yes",
+       "hi": "हाँ हो तो",
+       "hinglish": "yes ho toh"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The sensor measures the distance in front of it.",
+      "hi": "सेंसर अपने सामने की दूरी नापता है।",
+      "hinglish": "Sensor apne saamne ki distance naapta hai."
+     },
+     "focus": "sen"
+    },
+    {
+     "narration": {
+      "en": "Far case: the reading is 35 cm.",
+      "hi": "दूर वाला मामला: रीडिंग 35 cm है।",
+      "hinglish": "Door wala case: reading 35 cm hai."
+     },
+     "focus": "rd",
+     "values": {
+      "rd": "35 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "35 is not less than 20, so the decision is no and the buzzer stays silent.",
+      "hi": "35, 20 से कम नहीं, इसलिए निर्णय नहीं है और बज़र चुप रहता है।",
+      "hinglish": "35, 20 se kam nahi, isliye decision no hai aur buzzer chup rehta hai."
+     },
+     "focus": "dec",
+     "values": {
+      "th": "35 < 20 ?",
+      "dec": "no",
+      "out": "silent"
+     }
+    },
+    {
+     "narration": {
+      "en": "Near case: the reading is 12 cm.",
+      "hi": "पास वाला मामला: रीडिंग 12 cm है।",
+      "hinglish": "Paas wala case: reading 12 cm hai."
+     },
+     "focus": "rd",
+     "values": {
+      "rd": "12 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "12 is less than 20, so the decision is yes and the buzzer beeps; always test both sides.",
+      "hi": "12, 20 से कम है, इसलिए निर्णय हाँ है और बज़र बजता है; हमेशा दोनों तरफ़ जाँचो।",
+      "hinglish": "12, 20 se kam hai, isliye decision yes hai aur buzzer bajta hai; hamesha dono taraf test karo."
+     },
+     "focus": "out",
+     "values": {
+      "th": "12 < 20 ?",
+      "dec": "yes",
+      "out": "beep"
+     }
+    }
+   ]
   }
  ],
  "play": {

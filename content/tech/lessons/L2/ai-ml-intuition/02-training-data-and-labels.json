@@ -164,12 +164,212 @@
     "hi": "3-निकटतम-पड़ोसी मॉडल नए आम के सबसे पास के 3 प्रशिक्षण उदाहरण ढूँढकर वोट लेता है।",
     "hinglish": "3-nearest-neighbours model naye aam ke sabse paas ke 3 training examples dhoondh ke vote leta hai."
    },
-   "visual": "lab:ai-lab#learn",
+   "visual": "diagram",
    "narration": {
     "en": "Two ripe neighbours and one raw → it predicts ripe.",
     "hi": "दो पके पड़ोसी और एक कच्चा → वह पका अनुमान लगाता है।",
     "hinglish": "Do pakke padosi aur ek kachcha → woh pakka predict karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "train",
+      "label": {
+       "en": "Training examples",
+       "hi": "ट्रेनिंग उदाहरण",
+       "hinglish": "Training examples"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "labelled mangoes: ripe or raw",
+       "hi": "लेबल वाले आम: पका या कच्चा",
+       "hinglish": "labelled aam: ripe ya raw"
+      }
+     },
+     {
+      "id": "new",
+      "label": {
+       "en": "New mango",
+       "hi": "नया आम",
+       "hinglish": "New mango"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "no label yet",
+       "hi": "अभी लेबल नहीं",
+       "hinglish": "abhi label nahi"
+      }
+     },
+     {
+      "id": "dist",
+      "label": {
+       "en": "Measure distance",
+       "hi": "दूरी नापो",
+       "hinglish": "Distance measure karo"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "how close is it to each example",
+       "hi": "हर उदाहरण से कितना पास",
+       "hinglish": "har example se kitna paas"
+      }
+     },
+     {
+      "id": "nbrs",
+      "label": {
+       "en": "3 nearest neighbours",
+       "hi": "3 सबसे पास के पड़ोसी",
+       "hinglish": "3 nearest neighbours"
+      },
+      "icon": "🤝",
+      "note": {
+       "en": "keep the closest three",
+       "hi": "सबसे पास के तीन रखो",
+       "hinglish": "sabse paas ke teen rakho"
+      }
+     },
+     {
+      "id": "vote",
+      "label": {
+       "en": "Vote",
+       "hi": "वोट",
+       "hinglish": "Vote"
+      },
+      "icon": "🗳️",
+      "note": {
+       "en": "majority label wins",
+       "hi": "ज़्यादा वोट वाला लेबल जीतता है",
+       "hinglish": "majority label jeetta hai"
+      }
+     },
+     {
+      "id": "pred",
+      "label": {
+       "en": "Prediction",
+       "hi": "भविष्यवाणी",
+       "hinglish": "Prediction"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "the label we give",
+       "hi": "जो लेबल हम देते हैं",
+       "hinglish": "jo label hum dete hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "train",
+      "new"
+     ],
+     [
+      "dist",
+      "nbrs"
+     ],
+     [
+      "vote",
+      "pred"
+     ]
+    ],
+    "links": [
+     {
+      "from": "new",
+      "to": "dist",
+      "label": {
+       "en": "compare with all",
+       "hi": "सबसे तुलना",
+       "hinglish": "sabse compare"
+      }
+     },
+     {
+      "from": "train",
+      "to": "dist",
+      "label": {
+       "en": "each example",
+       "hi": "हर उदाहरण",
+       "hinglish": "har example"
+      }
+     },
+     {
+      "from": "dist",
+      "to": "nbrs",
+      "label": {
+       "en": "smallest 3",
+       "hi": "सबसे छोटी 3",
+       "hinglish": "sabse chhoti 3"
+      }
+     },
+     {
+      "from": "nbrs",
+      "to": "vote",
+      "label": {
+       "en": "their labels",
+       "hi": "उनके लेबल",
+       "hinglish": "unke labels"
+      }
+     },
+     {
+      "from": "vote",
+      "to": "pred",
+      "label": {
+       "en": "majority",
+       "hi": "बहुमत",
+       "hinglish": "majority"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A new mango arrives with no label; the model must guess it.",
+      "hi": "एक नया आम आता है जिसका लेबल नहीं है; मॉडल को अनुमान लगाना है।",
+      "hinglish": "Ek naya aam aata hai jiska label nahi hai; model ko guess karna hai."
+     },
+     "focus": "new"
+    },
+    {
+     "narration": {
+      "en": "It measures how far the new mango is from every training example.",
+      "hi": "यह नए आम की हर ट्रेनिंग उदाहरण से दूरी नापता है।",
+      "hinglish": "Yeh naye aam ki har training example se distance naapta hai."
+     },
+     "focus": "dist"
+    },
+    {
+     "narration": {
+      "en": "It keeps only the three closest examples, its 3 nearest neighbours.",
+      "hi": "यह सिर्फ़ सबसे पास के तीन उदाहरण रखता है, यानी 3 nearest neighbours।",
+      "hinglish": "Yeh sirf sabse paas ke teen examples rakhta hai, yaani 3 nearest neighbours."
+     },
+     "focus": "nbrs",
+     "values": {
+      "nbrs": "ripe, ripe, raw"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each neighbour votes with its label; two ripe beat one raw.",
+      "hi": "हर पड़ोसी अपने लेबल से वोट देता है; दो पके एक कच्चे पर भारी हैं।",
+      "hinglish": "Har neighbour apne label se vote deta hai; do ripe ek raw par bhaari hain."
+     },
+     "focus": "vote",
+     "values": {
+      "vote": "ripe 2 : raw 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "So the model predicts ripe.",
+      "hi": "इसलिए मॉडल कहता है: पका।",
+      "hinglish": "Isliye model kehta hai: ripe."
+     },
+     "focus": "pred",
+     "values": {
+      "pred": "ripe"
+     }
+    }
+   ]
   },
   {
    "step": 3,

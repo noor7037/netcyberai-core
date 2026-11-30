@@ -146,12 +146,145 @@
     "hi": "ClientHello: ब्राउज़र समर्थित सिफ़र और अपना कुंजी हिस्सा (ECDHE सार्वजनिक मान) तुरंत भेजता है।",
     "hinglish": "ClientHello: browser supported ciphers aur apna key share (ECDHE public value) turant bhejta hai."
    },
-   "visual": "anim:tls-hello",
+   "visual": "diagram",
    "narration": {
     "en": "ClientHello: the browser sends supported ciphers and its key share (an ECDHE public value) right away.",
     "hi": "ClientHello: ब्राउज़र समर्थित सिफ़र और अपना कुंजी हिस्सा (ECDHE सार्वजनिक मान) तुरंत भेजता है।",
     "hinglish": "ClientHello: browser supported ciphers aur apna key share (ECDHE public value) turant bhejta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "browser",
+      "label": {
+       "en": "browser (client)",
+       "hi": "browser (client)",
+       "hinglish": "browser (client)"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "starts the conversation",
+       "hi": "बातचीत शुरू करता है",
+       "hinglish": "baatcheet shuru karta hai"
+      }
+     },
+     {
+      "id": "hello",
+      "label": {
+       "en": "ClientHello",
+       "hi": "ClientHello",
+       "hinglish": "ClientHello"
+      },
+      "icon": "👋",
+      "note": {
+       "en": "ciphers it supports + its key share",
+       "hi": "समर्थित ciphers + इसका key share",
+       "hinglish": "supported ciphers + apna key share"
+      }
+     },
+     {
+      "id": "share",
+      "label": {
+       "en": "ECDHE key share",
+       "hi": "ECDHE key share",
+       "hinglish": "ECDHE key share"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "a public value, safe to send",
+       "hi": "सार्वजनिक मान, भेजना सुरक्षित",
+       "hinglish": "public value, bhejna safe"
+      }
+     },
+     {
+      "id": "server",
+      "label": {
+       "en": "server",
+       "hi": "server",
+       "hinglish": "server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "receives the hello",
+       "hi": "hello पाता है",
+       "hinglish": "hello receive karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "browser",
+      "hello"
+     ],
+     [
+      "share",
+      "server"
+     ]
+    ],
+    "links": [
+     {
+      "from": "browser",
+      "to": "hello",
+      "label": {
+       "en": "builds",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     },
+     {
+      "from": "hello",
+      "to": "server",
+      "label": {
+       "en": "sent in the clear",
+       "hi": "खुले में भेजा",
+       "hinglish": "khule mein bheja"
+      }
+     },
+     {
+      "from": "share",
+      "to": "hello",
+      "label": {
+       "en": "included in",
+       "hi": "इसमें शामिल",
+       "hinglish": "isme shamil"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The browser opens the conversation first.",
+      "hi": "browser बातचीत पहले शुरू करता है।",
+      "hinglish": "Browser baatcheet pehle shuru karta hai."
+     },
+     "focus": "browser"
+    },
+    {
+     "narration": {
+      "en": "ClientHello lists the ciphers the browser supports.",
+      "hi": "ClientHello में browser के समर्थित ciphers की सूची होती है।",
+      "hinglish": "ClientHello mein browser ke supported ciphers ki list hoti hai."
+     },
+     "focus": "hello"
+    },
+    {
+     "narration": {
+      "en": "It already carries a key share, so keys can be agreed in one round trip.",
+      "hi": "इसमें key share पहले से है, इसलिए keys एक चक्कर में तय हो सकती हैं।",
+      "hinglish": "Isme key share pehle se hai, isliye keys ek round trip mein tay ho sakti hain."
+     },
+     "focus": "share"
+    },
+    {
+     "narration": {
+      "en": "The server receives it and can answer at once.",
+      "hi": "server इसे पाकर तुरंत जवाब दे सकता है।",
+      "hinglish": "Server ise receive karke turant answer de sakta hai."
+     },
+     "focus": "server"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +293,185 @@
     "hi": "ServerHello: सर्वर सिफ़र चुनता है, अपना कुंजी हिस्सा भेजता है, और दोनों एक ही सत्र कुंजी निकालते हैं। उसके बाद सब एन्क्रिप्टेड।",
     "hinglish": "ServerHello: server cipher chunta hai, apna key share bhejta hai, aur dono same session key nikaalte hain. Uske baad sab encrypted."
    },
-   "visual": "anim:tls-keys",
+   "visual": "diagram",
    "narration": {
     "en": "ServerHello: the server picks a cipher, sends its key share, and both compute the same session key. Everything after is encrypted.",
     "hi": "ServerHello: सर्वर सिफ़र चुनता है, अपना कुंजी हिस्सा भेजता है, और दोनों एक ही सत्र कुंजी निकालते हैं। उसके बाद सब एन्क्रिप्टेड।",
     "hinglish": "ServerHello: server cipher chunta hai, apna key share bhejta hai, aur dono same session key nikaalte hain. Uske baad sab encrypted."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "server",
+      "label": {
+       "en": "server",
+       "hi": "server",
+       "hinglish": "server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "picks a cipher, sends its key share",
+       "hi": "cipher चुनता है, key share भेजता है",
+       "hinglish": "cipher chunta hai, key share bhejta hai"
+      }
+     },
+     {
+      "id": "browser",
+      "label": {
+       "en": "browser",
+       "hi": "browser",
+       "hinglish": "browser"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "has its own key share",
+       "hi": "इसका अपना key share है",
+       "hinglish": "iska apna key share hai"
+      }
+     },
+     {
+      "id": "both",
+      "label": {
+       "en": "combine both shares",
+       "hi": "दोनों share मिलाओ",
+       "hinglish": "combine both shares"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "each side computes alone",
+       "hi": "हर तरफ़ अलग से निकालता है",
+       "hinglish": "har taraf alag se nikaalta hai"
+      }
+     },
+     {
+      "id": "key",
+      "label": {
+       "en": "same session key",
+       "hi": "वही session key",
+       "hinglish": "same session key"
+      },
+      "icon": "🗝️",
+      "note": {
+       "en": "never sent over the wire",
+       "hi": "तार पर कभी नहीं भेजी गई",
+       "hinglish": "wire par kabhi nahi bheji gayi"
+      }
+     },
+     {
+      "id": "data",
+      "label": {
+       "en": "encrypted traffic",
+       "hi": "एन्क्रिप्टेड ट्रैफ़िक",
+       "hinglish": "encrypted traffic"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "everything after this",
+       "hi": "इसके बाद सब कुछ",
+       "hinglish": "iske baad sab kuch"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "server",
+      "browser"
+     ],
+     [
+      "both"
+     ],
+     [
+      "key",
+      "data"
+     ]
+    ],
+    "links": [
+     {
+      "from": "server",
+      "to": "both",
+      "label": {
+       "en": "ServerHello + share",
+       "hi": "ServerHello + share",
+       "hinglish": "ServerHello + share"
+      }
+     },
+     {
+      "from": "browser",
+      "to": "both",
+      "label": {
+       "en": "its own secret",
+       "hi": "अपना राज़",
+       "hinglish": "apna secret"
+      }
+     },
+     {
+      "from": "both",
+      "to": "key",
+      "label": {
+       "en": "same result",
+       "hi": "वही नतीजा",
+       "hinglish": "same result"
+      }
+     },
+     {
+      "from": "key",
+      "to": "data",
+      "label": {
+       "en": "protects",
+       "hi": "सुरक्षित करती है",
+       "hinglish": "protect karti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "ServerHello picks one cipher and sends the server's key share.",
+      "hi": "ServerHello एक cipher चुनता है और server का key share भेजता है।",
+      "hinglish": "ServerHello ek cipher chunta hai aur server ka key share bhejta hai."
+     },
+     "focus": "server"
+    },
+    {
+     "narration": {
+      "en": "The browser combines the server's share with its own secret.",
+      "hi": "browser server के share को अपने राज़ से मिलाता है।",
+      "hinglish": "Browser server ke share ko apne secret se milata hai."
+     },
+     "focus": "browser"
+    },
+    {
+     "narration": {
+      "en": "The server does the same with the browser's share. Both land on the same value.",
+      "hi": "server भी browser के share के साथ यही करता है। दोनों एक ही मान पाते हैं।",
+      "hinglish": "Server bhi browser ke share ke saath yahi karta hai. Dono ek hi value paate hain."
+     },
+     "focus": "both"
+    },
+    {
+     "narration": {
+      "en": "That value becomes the session key. It was never sent.",
+      "hi": "वह मान session key बनता है। वह कभी भेजा नहीं गया।",
+      "hinglish": "Woh value session key banti hai. Woh kabhi bheja nahi gaya."
+     },
+     "focus": "key",
+     "values": {
+      "key": "derived on both sides"
+     }
+    },
+    {
+     "narration": {
+      "en": "Everything after this is encrypted with the session key.",
+      "hi": "इसके बाद सब कुछ session key से एन्क्रिप्ट होता है।",
+      "hinglish": "Iske baad sab kuch session key se encrypt hota hai."
+     },
+     "focus": "data",
+     "values": {
+      "data": "encrypted"
+     }
+    }
+   ]
   },
   {
    "step": 3,

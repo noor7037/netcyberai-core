@@ -145,12 +145,122 @@
     "hi": "सूची क्रम और दोहराव रखती है: words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]।",
     "hinglish": "List order aur duplicates rakhti hai: words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]."
    },
-   "visual": "anim:list-boxes",
+   "visual": "diagram",
    "narration": {
     "en": "A list keeps order and duplicates: words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"].",
     "hi": "सूची क्रम और दोहराव रखती है: words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]।",
     "hinglish": "List order aur duplicates rakhti hai: words = [\"to\", \"be\", \"or\", \"not\", \"to\", \"be\"]."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "words list",
+       "hi": "words सूची",
+       "hinglish": "words list"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "[\"to\",\"be\",\"or\",\"not\",\"to\",\"be\"]",
+       "hi": "[\"to\",\"be\",\"or\",\"not\",\"to\",\"be\"]",
+       "hinglish": "[\"to\",\"be\",\"or\",\"not\",\"to\",\"be\"]"
+      }
+     },
+     {
+      "id": "order",
+      "label": {
+       "en": "order kept",
+       "hi": "क्रम बना रहता है",
+       "hinglish": "order kept"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "index 0 to 5, position matters",
+       "hi": "index 0 से 5, स्थान मायने रखता है",
+       "hinglish": "index 0 se 5, position matter karti hai"
+      }
+     },
+     {
+      "id": "dup",
+      "label": {
+       "en": "duplicates allowed",
+       "hi": "दोहराव मान्य",
+       "hinglish": "duplicates allowed"
+      },
+      "icon": "👯",
+      "note": {
+       "en": "to and be appear twice",
+       "hi": "to और be दो बार आते हैं",
+       "hinglish": "to aur be do baar aate hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list"
+     ],
+     [
+      "order",
+      "dup"
+     ]
+    ],
+    "links": [
+     {
+      "from": "list",
+      "to": "order",
+      "label": {
+       "en": "words[0]",
+       "hi": "words[0]",
+       "hinglish": "words[0]"
+      }
+     },
+     {
+      "from": "list",
+      "to": "dup",
+      "label": {
+       "en": "count 6 items",
+       "hi": "6 तत्व",
+       "hinglish": "6 items"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A list is written in square brackets with six strings.",
+      "hi": "list वर्गाकार कोष्ठक में छह strings के साथ लिखी जाती है।",
+      "hinglish": "List square brackets mein chhe strings ke saath likhi jaati hai."
+     },
+     "focus": "list",
+     "values": {
+      "list": "len = 6"
+     }
+    },
+    {
+     "narration": {
+      "en": "Order is kept: words[0] is \"to\", words[3] is \"not\".",
+      "hi": "क्रम बना रहता है: words[0] \"to\" है, words[3] \"not\"।",
+      "hinglish": "Order bana rehta hai: words[0] \"to\" hai, words[3] \"not\"."
+     },
+     "focus": "order",
+     "values": {
+      "order": "words[3] = \"not\""
+     }
+    },
+    {
+     "narration": {
+      "en": "Duplicates stay: \"to\" and \"be\" each appear twice.",
+      "hi": "दोहराव रहते हैं: \"to\" और \"be\" दो-दो बार हैं।",
+      "hinglish": "Duplicates rehte hain: \"to\" aur \"be\" do-do baar hain."
+     },
+     "focus": "dup",
+     "values": {
+      "dup": "\"to\" ×2, \"be\" ×2"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +269,157 @@
     "hi": "डिक्ट कुंजियों को मानों से जोड़ता है। count.get(w, 0) + 1 बिना KeyError हर शब्द गिनता है।",
     "hinglish": "Dict keys ko values se jodta hai. count.get(w, 0) + 1 bina KeyError har word ginta hai."
    },
-   "visual": "anim:dict-keys",
+   "visual": "diagram",
    "narration": {
     "en": "A dict maps keys to values. count.get(w, 0) + 1 counts each word without a KeyError.",
     "hi": "डिक्ट कुंजियों को मानों से जोड़ता है। count.get(w, 0) + 1 बिना KeyError हर शब्द गिनता है।",
     "hinglish": "Dict keys ko values se jodta hai. count.get(w, 0) + 1 bina KeyError har word ginta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "word",
+      "label": {
+       "en": "each word w",
+       "hi": "हर शब्द w",
+       "hinglish": "har word w"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "taken from words one by one",
+       "hi": "words से एक-एक करके",
+       "hinglish": "words se ek-ek karke"
+      }
+     },
+     {
+      "id": "get",
+      "label": {
+       "en": "count.get(w, 0)",
+       "hi": "count.get(w, 0)",
+       "hinglish": "count.get(w, 0)"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "returns 0 if key is new, no KeyError",
+       "hi": "नया key हो तो 0, KeyError नहीं",
+       "hinglish": "naya key ho to 0, KeyError nahi"
+      }
+     },
+     {
+      "id": "dict",
+      "label": {
+       "en": "count dict",
+       "hi": "count dict",
+       "hinglish": "count dict"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "key → value pairs",
+       "hi": "key → value जोड़े",
+       "hinglish": "key → value pairs"
+      }
+     },
+     {
+      "id": "plus",
+      "label": {
+       "en": "+ 1",
+       "hi": "+ 1",
+       "hinglish": "+ 1"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "stores the new count back",
+       "hi": "नई गिनती वापस रखता है",
+       "hinglish": "nayi ginti wapas rakhta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "word",
+      "get"
+     ],
+     [
+      "plus",
+      "dict"
+     ]
+    ],
+    "links": [
+     {
+      "from": "word",
+      "to": "get",
+      "label": {
+       "en": "look up",
+       "hi": "खोजो",
+       "hinglish": "dhoondo"
+      }
+     },
+     {
+      "from": "get",
+      "to": "plus",
+      "label": {
+       "en": "old count",
+       "hi": "पुरानी गिनती",
+       "hinglish": "purani ginti"
+      }
+     },
+     {
+      "from": "plus",
+      "to": "dict",
+      "label": {
+       "en": "count[w] = ...",
+       "hi": "count[w] = ...",
+       "hinglish": "count[w] = ..."
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "First w is \"to\", which is not in the dict yet.",
+      "hi": "पहला w \"to\" है, जो dict में अभी नहीं है।",
+      "hinglish": "Pehla w \"to\" hai, jo dict mein abhi nahi hai."
+     },
+     "focus": "word",
+     "values": {
+      "dict": "{}"
+     }
+    },
+    {
+     "narration": {
+      "en": "get(\"to\", 0) returns 0, so a missing key does not crash.",
+      "hi": "get(\"to\", 0) 0 देता है, इसलिए गायब key से क्रैश नहीं होता।",
+      "hinglish": "get(\"to\", 0) 0 deta hai, isliye missing key se crash nahi hota."
+     },
+     "focus": "get",
+     "values": {
+      "get": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "0 + 1 = 1 is stored for \"to\".",
+      "hi": "\"to\" के लिए 0 + 1 = 1 रखा जाता है।",
+      "hinglish": "\"to\" ke liye 0 + 1 = 1 store hota hai."
+     },
+     "focus": "plus",
+     "values": {
+      "dict": "{\"to\": 1}"
+     }
+    },
+    {
+     "narration": {
+      "en": "At the end the dict is {\"to\": 2, \"be\": 2, \"or\": 1, \"not\": 1}.",
+      "hi": "अंत में dict {\"to\": 2, \"be\": 2, \"or\": 1, \"not\": 1} बनता है।",
+      "hinglish": "Ant mein dict {\"to\": 2, \"be\": 2, \"or\": 1, \"not\": 1} ban jaata hai."
+     },
+     "focus": "dict",
+     "values": {
+      "dict": "to 2, be 2, or 1, not 1"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -187,12 +442,153 @@
     "hi": "(\"be\", 2) जैसा टपल बदल नहीं सकता — निर्देशांक जैसे स्थिर रिकॉर्ड के लिए सुरक्षित।",
     "hinglish": "(\"be\", 2) jaisa tuple badal nahi sakta — coordinates jaise fixed records ke liye safe."
    },
-   "visual": "anim:tuple-lock",
+   "visual": "diagram",
    "narration": {
     "en": "A tuple like (\"be\", 2) cannot change — safe for fixed records such as coordinates.",
     "hi": "(\"be\", 2) जैसा टपल बदल नहीं सकता — निर्देशांक जैसे स्थिर रिकॉर्ड के लिए सुरक्षित।",
     "hinglish": "(\"be\", 2) jaisa tuple badal nahi sakta — coordinates jaise fixed records ke liye safe."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tup",
+      "label": {
+       "en": "tuple (\"be\", 2)",
+       "hi": "tuple (\"be\", 2)",
+       "hinglish": "tuple (\"be\", 2)"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "round brackets, fixed record",
+       "hi": "गोल कोष्ठक, स्थिर रिकॉर्ड",
+       "hinglish": "gol brackets, fixed record"
+      }
+     },
+     {
+      "id": "read",
+      "label": {
+       "en": "read t[0], t[1]",
+       "hi": "पढ़ना t[0], t[1]",
+       "hinglish": "read t[0], t[1]"
+      },
+      "icon": "👀",
+      "note": {
+       "en": "reading is always allowed",
+       "hi": "पढ़ना हमेशा मान्य",
+       "hinglish": "padhna hamesha allowed"
+      }
+     },
+     {
+      "id": "write",
+      "label": {
+       "en": "t[1] = 3",
+       "hi": "t[1] = 3",
+       "hinglish": "t[1] = 3"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "assignment is not allowed",
+       "hi": "मान बदलना मान्य नहीं",
+       "hinglish": "value badalna allowed nahi"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "TypeError",
+       "hi": "TypeError",
+       "hinglish": "TypeError"
+      },
+      "icon": "⛔",
+      "note": {
+       "en": "tuple does not support item assignment",
+       "hi": "tuple में item assignment नहीं",
+       "hinglish": "tuple mein item assignment nahi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tup"
+     ],
+     [
+      "read",
+      "write"
+     ],
+     [
+      "err"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tup",
+      "to": "read",
+      "label": {
+       "en": "get",
+       "hi": "पाओ",
+       "hinglish": "pao"
+      }
+     },
+     {
+      "from": "tup",
+      "to": "write",
+      "label": {
+       "en": "try change",
+       "hi": "बदलने की कोशिश",
+       "hinglish": "badalne ki koshish"
+      }
+     },
+     {
+      "from": "write",
+      "to": "err",
+      "label": {
+       "en": "raises",
+       "hi": "उठाता है",
+       "hinglish": "raise karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A tuple is a fixed record, like a word and its count.",
+      "hi": "tuple एक स्थिर रिकॉर्ड है, जैसे शब्द और उसकी गिनती।",
+      "hinglish": "Tuple ek fixed record hai, jaise word aur uski ginti."
+     },
+     "focus": "tup"
+    },
+    {
+     "narration": {
+      "en": "Reading works: t[0] is \"be\" and t[1] is 2.",
+      "hi": "पढ़ना चलता है: t[0] \"be\" और t[1] 2 है।",
+      "hinglish": "Padhna chalta hai: t[0] \"be\" aur t[1] 2 hai."
+     },
+     "focus": "read",
+     "values": {
+      "read": "\"be\", 2"
+     }
+    },
+    {
+     "narration": {
+      "en": "Trying t[1] = 3 is refused.",
+      "hi": "t[1] = 3 करने की कोशिश नकार दी जाती है।",
+      "hinglish": "t[1] = 3 karne ki koshish refuse hoti hai."
+     },
+     "focus": "write"
+    },
+    {
+     "narration": {
+      "en": "Python raises TypeError, so the record stays safe, e.g. coordinates.",
+      "hi": "Python TypeError उठाता है, इसलिए रिकॉर्ड सुरक्षित रहता है, जैसे निर्देशांक।",
+      "hinglish": "Python TypeError raise karta hai, isliye record safe rehta hai, jaise coordinates."
+     },
+     "focus": "err",
+     "values": {
+      "err": "TypeError"
+     }
+    }
+   ]
   }
  ],
  "play": {

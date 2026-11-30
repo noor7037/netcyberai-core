@@ -145,12 +145,186 @@
     "hi": "आपका फ़ोन सैकड़ों थ्रेड चलाता है पर कोर लगभग 8 हैं। शेड्यूलर तय करता है कौन, किस कोर पर, कितनी देर चले।",
     "hinglish": "Tumhara phone saikdon threads chalata hai par cores lagbhag 8 hain. Scheduler tay karta hai kaun, kis core par, kitni der chale."
    },
-   "visual": "anim:thread-crowd",
+   "visual": "diagram",
    "narration": {
     "en": "Your phone runs hundreds of threads but has 8 or so cores. The scheduler decides who runs, on which core, for how long.",
     "hi": "आपका फ़ोन सैकड़ों थ्रेड चलाता है पर कोर लगभग 8 हैं। शेड्यूलर तय करता है कौन, किस कोर पर, कितनी देर चले।",
     "hinglish": "Tumhara phone saikdon threads chalata hai par cores lagbhag 8 hain. Scheduler tay karta hai kaun, kis core par, kitni der chale."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "th",
+      "label": {
+       "en": "Hundreds of threads",
+       "hi": "सैकड़ों थ्रेड",
+       "hinglish": "Hundreds of threads"
+      },
+      "icon": "🧵",
+      "note": {
+       "en": "apps, music, sync, UI",
+       "hi": "ऐप, संगीत, सिंक, UI",
+       "hinglish": "apps, music, sync, UI"
+      }
+     },
+     {
+      "id": "q",
+      "label": {
+       "en": "Ready queue",
+       "hi": "रेडी कतार",
+       "hinglish": "Ready queue"
+      },
+      "icon": "🚶",
+      "note": {
+       "en": "waiting for a turn",
+       "hi": "बारी के इंतज़ार में",
+       "hinglish": "turn ka wait"
+      }
+     },
+     {
+      "id": "sch",
+      "label": {
+       "en": "Scheduler",
+       "hi": "शेड्यूलर",
+       "hinglish": "Scheduler"
+      },
+      "icon": "🧑‍⚖️",
+      "note": {
+       "en": "picks who, where, how long",
+       "hi": "तय करता है कौन, कहाँ, कितनी देर",
+       "hinglish": "tay karta hai kaun, kahan, kitni der"
+      }
+     },
+     {
+      "id": "core",
+      "label": {
+       "en": "8 CPU cores",
+       "hi": "8 CPU कोर",
+       "hinglish": "8 CPU cores"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "run one thread each",
+       "hi": "एक-एक थ्रेड चलाते हैं",
+       "hinglish": "ek-ek thread chalate hain"
+      }
+     },
+     {
+      "id": "slice",
+      "label": {
+       "en": "Time slice",
+       "hi": "समय-खंड",
+       "hinglish": "Time slice"
+      },
+      "icon": "⏱️",
+      "note": {
+       "en": "a few milliseconds",
+       "hi": "कुछ मिलीसेकंड",
+       "hinglish": "kuch milliseconds"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "th",
+      "q",
+      "sch"
+     ],
+     [
+      "core",
+      "slice"
+     ]
+    ],
+    "links": [
+     {
+      "from": "th",
+      "to": "q",
+      "label": {
+       "en": "ready threads join",
+       "hi": "तैयार थ्रेड जुड़ते हैं",
+       "hinglish": "ready threads judte hain"
+      }
+     },
+     {
+      "from": "q",
+      "to": "sch",
+      "label": {
+       "en": "next in line",
+       "hi": "अगला",
+       "hinglish": "next in line"
+      }
+     },
+     {
+      "from": "sch",
+      "to": "core",
+      "label": {
+       "en": "assigns",
+       "hi": "सौंपता है",
+       "hinglish": "assign karta hai"
+      }
+     },
+     {
+      "from": "sch",
+      "to": "slice",
+      "label": {
+       "en": "limits to",
+       "hi": "सीमित करता है",
+       "hinglish": "limit karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A phone has hundreds of threads: apps, music, sync, the screen.",
+      "hi": "फ़ोन में सैकड़ों थ्रेड होते हैं: ऐप, संगीत, सिंक, स्क्रीन।",
+      "hinglish": "Phone mein hundreds of threads hote hain: apps, music, sync, screen।"
+     },
+     "focus": "th",
+     "values": {
+      "th": "≈ 300 threads"
+     }
+    },
+    {
+     "narration": {
+      "en": "But it has only about 8 cores, so at most 8 threads run at one instant.",
+      "hi": "पर इसमें लगभग 8 कोर हैं, इसलिए एक पल में अधिकतम 8 थ्रेड चलते हैं।",
+      "hinglish": "Par isme lagbhag 8 cores hain, isliye ek pal mein maximum 8 threads chalte hain।"
+     },
+     "focus": "core",
+     "values": {
+      "core": "8 running"
+     }
+    },
+    {
+     "narration": {
+      "en": "The rest wait in the ready queue.",
+      "hi": "बाकी रेडी कतार में इंतज़ार करते हैं।",
+      "hinglish": "Baaki ready queue mein wait karte hain।"
+     },
+     "focus": "q",
+     "values": {
+      "q": "≈ 290 waiting"
+     }
+    },
+    {
+     "narration": {
+      "en": "The scheduler chooses which thread gets which core.",
+      "hi": "शेड्यूलर चुनता है कि किस थ्रेड को कौन-सा कोर मिले।",
+      "hinglish": "Scheduler chunta hai ki kis thread ko kaun sa core mile।"
+     },
+     "focus": "sch"
+    },
+    {
+     "narration": {
+      "en": "Each thread runs for a few milliseconds, then yields, so all seem to run together.",
+      "hi": "हर थ्रेड कुछ मिलीसेकंड चलकर हट जाता है, इसलिए सब साथ चलते लगते हैं।",
+      "hinglish": "Har thread kuch milliseconds chalkar hat jata hai, isliye sab saath chalte lagte hain।"
+     },
+     "focus": "slice"
+    }
+   ]
   },
   {
    "step": 2,

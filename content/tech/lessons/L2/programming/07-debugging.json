@@ -164,12 +164,189 @@
     "hi": "इस प्रोग्राम को “Total: 125” छापना चाहिए पर यह टूटता है। एक ग़लत लाइन ढूँढो।",
     "hinglish": "Is program ko “Total: 125” print karna chahiye par yeh crash hota hai. Ek galat line dhoondo."
    },
-   "visual": "lab:py-tracer#bug",
+   "visual": "diagram",
    "narration": {
     "en": "Fix: str(total) turns the number into text, so it can be joined.",
     "hi": "सुधार: str(total) संख्या को टेक्स्ट बनाता है, ताकि वह जुड़ सके।",
     "hinglish": "Fix: str(total) number ko text bana deta hai, taaki jud sake."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "code",
+      "label": {
+       "en": "The code",
+       "hi": "कोड",
+       "hinglish": "The code"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "print(\"Total: \" + total)",
+       "hi": "print(\"Total: \" + total)",
+       "hinglish": "print(\"Total: \" + total)"
+      }
+     },
+     {
+      "id": "run",
+      "label": {
+       "en": "Run it",
+       "hi": "चलाओ",
+       "hinglish": "Run it"
+      },
+      "icon": "▶️",
+      "note": {
+       "en": "total holds the number 125",
+       "hi": "total में संख्या 125 है",
+       "hinglish": "total mein number 125 hai"
+      }
+     },
+     {
+      "id": "error",
+      "label": {
+       "en": "Error message",
+       "hi": "त्रुटि संदेश",
+       "hinglish": "Error message"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "TypeError on that line",
+       "hi": "उसी पंक्ति पर TypeError",
+       "hinglish": "usi line par TypeError"
+      }
+     },
+     {
+      "id": "cause",
+      "label": {
+       "en": "Cause",
+       "hi": "कारण",
+       "hinglish": "Cause"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "text + number cannot be joined",
+       "hi": "टेक्स्ट + संख्या नहीं जुड़ सकते",
+       "hinglish": "text + number join nahi ho sakte"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "Fix",
+       "hi": "सुधार",
+       "hinglish": "Fix"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "str(total) turns it into text",
+       "hi": "str(total) इसे टेक्स्ट बना देता है",
+       "hinglish": "str(total) ise text bana deta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "code",
+      "run",
+      "error"
+     ],
+     [
+      "cause",
+      "fix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "code",
+      "to": "run",
+      "label": {
+       "en": "execute",
+       "hi": "चलाओ",
+       "hinglish": "execute"
+      }
+     },
+     {
+      "from": "run",
+      "to": "error",
+      "label": {
+       "en": "crashes",
+       "hi": "क्रैश होता है",
+       "hinglish": "crash hota hai"
+      }
+     },
+     {
+      "from": "error",
+      "to": "cause",
+      "label": {
+       "en": "read",
+       "hi": "पढ़ो",
+       "hinglish": "padho"
+      }
+     },
+     {
+      "from": "cause",
+      "to": "fix",
+      "label": {
+       "en": "apply",
+       "hi": "लगाओ",
+       "hinglish": "apply karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The program should print Total: 125.",
+      "hi": "प्रोग्राम को Total: 125 छापना चाहिए।",
+      "hinglish": "Program ko Total: 125 print karna chahiye."
+     },
+     "focus": "code"
+    },
+    {
+     "narration": {
+      "en": "Run it: total is the number 125.",
+      "hi": "चलाओ: total संख्या 125 है।",
+      "hinglish": "Chalao: total number 125 hai."
+     },
+     "focus": "run",
+     "values": {
+      "run": "total = 125 (int)"
+     }
+    },
+    {
+     "narration": {
+      "en": "It crashes and names the line with a TypeError, so start there.",
+      "hi": "वह क्रैश होता है और TypeError के साथ पंक्ति बताता है, वहीं से शुरू करो।",
+      "hinglish": "Woh crash hota hai aur TypeError ke saath line batata hai, wahin se shuru karo."
+     },
+     "focus": "error",
+     "values": {
+      "error": "TypeError"
+     }
+    },
+    {
+     "narration": {
+      "en": "The + joins text with text, but total is a number, so they cannot be joined.",
+      "hi": "+ टेक्स्ट को टेक्स्ट से जोड़ता है, पर total संख्या है, इसलिए नहीं जुड़ते।",
+      "hinglish": "+ text ko text se jodta hai, par total number hai, isliye join nahi hote."
+     },
+     "focus": "cause",
+     "values": {
+      "cause": "str + int"
+     }
+    },
+    {
+     "narration": {
+      "en": "Change it to \"Total: \" + str(total). Run again and it prints Total: 125.",
+      "hi": "इसे \"Total: \" + str(total) करो। फिर चलाओ तो Total: 125 छपता है।",
+      "hinglish": "Ise \"Total: \" + str(total) karo. Phir chalao to Total: 125 print hota hai."
+     },
+     "focus": "fix",
+     "values": {
+      "fix": "Total: 125"
+     }
+    }
+   ]
   },
   {
    "step": 3,

@@ -177,12 +177,215 @@
     "hi": "लैब में सात लिंक आँको। उत्तर देने पर असली डोमेन चमकता है।",
     "hinglish": "Lab mein saat links judge karo. Answer dene pe asli domain highlight hota hai."
    },
-   "visual": "lab:cyber-lab#url",
+   "visual": "diagram",
    "narration": {
     "en": "Watch for .gov.in — only Indian government sites can use it.",
     "hi": ".gov.in पर ध्यान दो — केवल भारतीय सरकारी साइटें उपयोग कर सकती हैं।",
     "hinglish": ".gov.in pe dhyaan do — sirf Indian sarkari sites use kar sakti hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "url",
+      "label": {
+       "en": "A link",
+       "hi": "एक लिंक",
+       "hinglish": "Ek link"
+      },
+      "icon": "🔗",
+      "note": {
+       "en": "https://sbi.co.in.secure-login.xyz/verify",
+       "hi": "https://sbi.co.in.secure-login.xyz/verify",
+       "hinglish": "https://sbi.co.in.secure-login.xyz/verify"
+      }
+     },
+     {
+      "id": "lock",
+      "label": {
+       "en": "https://",
+       "hi": "https://",
+       "hinglish": "https://"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "padlock = encrypted, not trusted",
+       "hi": "ताला = एन्क्रिप्टेड, भरोसेमंद नहीं",
+       "hinglish": "padlock = encrypted, trusted nahi"
+      }
+     },
+     {
+      "id": "sub",
+      "label": {
+       "en": "Words on the left",
+       "hi": "बाईं ओर के शब्द",
+       "hinglish": "Left ke words"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "can be anything the owner types",
+       "hi": "मालिक कुछ भी लिख सकता है",
+       "hinglish": "owner kuch bhi likh sakta hai"
+      }
+     },
+     {
+      "id": "dom",
+      "label": {
+       "en": "Real domain",
+       "hi": "असली डोमेन",
+       "hinglish": "Real domain"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "the last two parts before the first /",
+       "hi": "पहले / से पहले के आख़िरी दो हिस्से",
+       "hinglish": "pehle / se pehle ke aakhri do parts"
+      }
+     },
+     {
+      "id": "gov",
+      "label": {
+       "en": ".gov.in",
+       "hi": ".gov.in",
+       "hinglish": ".gov.in"
+      },
+      "icon": "🇮🇳",
+      "note": {
+       "en": "only Indian government sites",
+       "hi": "सिर्फ़ भारत सरकार की साइटें",
+       "hinglish": "sirf Indian government sites"
+      }
+     },
+     {
+      "id": "verd",
+      "label": {
+       "en": "Verdict",
+       "hi": "निष्कर्ष",
+       "hinglish": "Verdict"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "who really owns the link?",
+       "hi": "लिंक असल में किसका है?",
+       "hinglish": "link asal mein kiska hai?"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "url",
+      "lock"
+     ],
+     [
+      "sub",
+      "dom",
+      "gov"
+     ],
+     [
+      "verd"
+     ]
+    ],
+    "links": [
+     {
+      "from": "url",
+      "to": "lock",
+      "label": {
+       "en": "starts with",
+       "hi": "से शुरू",
+       "hinglish": "se shuru"
+      }
+     },
+     {
+      "from": "url",
+      "to": "sub",
+      "label": {
+       "en": "read from /",
+       "hi": "/ से पीछे पढ़ो",
+       "hinglish": "/ se peeche padho"
+      }
+     },
+     {
+      "from": "sub",
+      "to": "dom",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "dom",
+      "to": "verd",
+      "label": {
+       "en": "decides",
+       "hi": "तय करता है",
+       "hinglish": "decide karta hai"
+      }
+     },
+     {
+      "from": "gov",
+      "to": "verd",
+      "label": {
+       "en": "trusted only if real",
+       "hi": "असली हो तभी भरोसा",
+       "hinglish": "real ho tabhi trust"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The padlock only means the connection is encrypted; scammers can have it too.",
+      "hi": "ताला सिर्फ़ यह बताता है कि कनेक्शन एन्क्रिप्टेड है; ठगों के पास भी हो सकता है।",
+      "hinglish": "Padlock sirf batata hai ki connection encrypted hai; scammers ke paas bhi ho sakta hai."
+     },
+     "focus": "lock"
+    },
+    {
+     "narration": {
+      "en": "\"sbi.co.in\" on the left is just decoration the owner typed.",
+      "hi": "बाईं ओर का \"sbi.co.in\" सिर्फ़ सजावट है जो मालिक ने लिखी।",
+      "hinglish": "Left ka \"sbi.co.in\" sirf decoration hai jo owner ne likhi."
+     },
+     "focus": "sub",
+     "values": {
+      "sub": "sbi.co.in"
+     }
+    },
+    {
+     "narration": {
+      "en": "The real domain is the last part before the first slash.",
+      "hi": "असली डोमेन पहले स्लैश से पहले का आख़िरी हिस्सा है।",
+      "hinglish": "Real domain pehle slash se pehle ka aakhri part hai."
+     },
+     "focus": "dom",
+     "values": {
+      "dom": "secure-login.xyz"
+     }
+    },
+    {
+     "narration": {
+      "en": "A real Indian government site ends in .gov.in; nobody else can use it.",
+      "hi": "असली भारत सरकार की साइट .gov.in पर खत्म होती है; कोई और इसे नहीं ले सकता।",
+      "hinglish": "Real Indian government site .gov.in par khatam hoti hai; koi aur ise nahi le sakta."
+     },
+     "focus": "gov",
+     "values": {
+      "gov": "not here"
+     }
+    },
+    {
+     "narration": {
+      "en": "So this link belongs to secure-login.xyz, not the bank: do not enter anything.",
+      "hi": "तो यह लिंक secure-login.xyz का है, बैंक का नहीं: कुछ मत भरो।",
+      "hinglish": "Toh yeh link secure-login.xyz ka hai, bank ka nahi: kuch mat bharo."
+     },
+     "focus": "verd",
+     "values": {
+      "verd": "fake"
+     }
+    }
+   ]
   }
  ],
  "play": {

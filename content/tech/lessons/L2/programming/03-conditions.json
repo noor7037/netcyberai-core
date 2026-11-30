@@ -163,12 +163,192 @@
     "hi": "elif अगली शर्त तभी जाँचता है जब पिछली असत्य हों। पहली सत्य शाखा जीतती है; बाक़ी छूट जाती हैं।",
     "hinglish": "elif agli condition tabhi check karta hai jab pichhli False hon. Pehli True branch jeet-ti hai; baaki skip."
    },
-   "visual": "lab:py-tracer#ifelse",
+   "visual": "diagram",
    "narration": {
     "en": "Watch the yellow line jump over the branches that are not chosen.",
     "hi": "देखो पीली लाइन न चुनी गई शाखाओं को कैसे लाँघ जाती है।",
     "hinglish": "Dekho yellow line un branches ko kaise kood jaati hai jo chuni nahi gayi."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "start",
+      "label": {
+       "en": "marks = 82",
+       "hi": "marks = 82",
+       "hinglish": "marks = 82"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "the value being tested",
+       "hi": "जिस मान की जाँच है",
+       "hinglish": "jis value ko test kar rahe hain"
+      }
+     },
+     {
+      "id": "c1",
+      "label": {
+       "en": "if marks >= 90",
+       "hi": "if marks >= 90",
+       "hinglish": "if marks >= 90"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "checked first",
+       "hi": "सबसे पहले जाँचा जाता है",
+       "hinglish": "sabse pehle check hota hai"
+      }
+     },
+     {
+      "id": "c2",
+      "label": {
+       "en": "elif marks >= 75",
+       "hi": "elif marks >= 75",
+       "hinglish": "elif marks >= 75"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "checked only if the one above was False",
+       "hi": "ऊपर वाली False हो तभी जाँचा जाता है",
+       "hinglish": "upar wali False ho tabhi check hota hai"
+      }
+     },
+     {
+      "id": "c3",
+      "label": {
+       "en": "else",
+       "hi": "else",
+       "hinglish": "else"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "only if every condition above was False",
+       "hi": "ऊपर की हर शर्त False हो तभी",
+       "hinglish": "upar ki har condition False ho tabhi"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "print(\"B\")",
+       "hi": "print(\"B\")",
+       "hinglish": "print(\"B\")"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "the first True branch runs",
+       "hi": "पहली True शाखा चलती है",
+       "hinglish": "pehli True branch chalti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "start",
+      "c1",
+      "c2",
+      "c3"
+     ],
+     [
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "start",
+      "to": "c1",
+      "label": {
+       "en": "test",
+       "hi": "जाँचो",
+       "hinglish": "test"
+      }
+     },
+     {
+      "from": "c1",
+      "to": "c2",
+      "label": {
+       "en": "False → next",
+       "hi": "False → अगली",
+       "hinglish": "False → next"
+      }
+     },
+     {
+      "from": "c2",
+      "to": "out",
+      "label": {
+       "en": "True → run",
+       "hi": "True → चलाओ",
+       "hinglish": "True → run"
+      }
+     },
+     {
+      "from": "c2",
+      "to": "c3",
+      "label": {
+       "en": "skipped",
+       "hi": "छोड़ी गई",
+       "hinglish": "skip hui"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "marks is 82.",
+      "hi": "marks 82 है।",
+      "hinglish": "marks 82 hai."
+     },
+     "focus": "start",
+     "values": {
+      "start": "82"
+     }
+    },
+    {
+     "narration": {
+      "en": "Is 82 >= 90? False, so move to the next check.",
+      "hi": "क्या 82 >= 90? False, तो अगली जाँच पर जाओ।",
+      "hinglish": "Kya 82 >= 90? False, to next check par jao."
+     },
+     "focus": "c1",
+     "values": {
+      "c1": "False"
+     }
+    },
+    {
+     "narration": {
+      "en": "Is 82 >= 75? True, so this branch is chosen.",
+      "hi": "क्या 82 >= 75? True, तो यह शाखा चुनी जाती है।",
+      "hinglish": "Kya 82 >= 75? True, to yeh branch chuni jaati hai."
+     },
+     "focus": "c2",
+     "values": {
+      "c2": "True"
+     }
+    },
+    {
+     "narration": {
+      "en": "Its code runs and prints B.",
+      "hi": "इसका कोड चलता है और B छापता है।",
+      "hinglish": "Iska code chalta hai aur B print karta hai."
+     },
+     "focus": "out",
+     "values": {
+      "out": "B"
+     }
+    },
+    {
+     "narration": {
+      "en": "The else branch is skipped, because the first True branch wins.",
+      "hi": "else शाखा छोड़ दी जाती है, क्योंकि पहली True शाखा जीतती है।",
+      "hinglish": "else branch skip ho jaati hai, kyunki pehli True branch jeet jaati hai."
+     },
+     "focus": "c3",
+     "values": {
+      "c3": "skipped"
+     }
+    }
+   ]
   },
   {
    "step": 3,

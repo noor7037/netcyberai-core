@@ -160,12 +160,188 @@
     "hi": "INNER JOIN सिर्फ़ मिलते जोड़े रखता है। LEFT JOIN हर छात्र रखता है, उसे भी जिसके अभी अंक नहीं — ग़ायब स्तंभ NULL दिखाते हैं।",
     "hinglish": "INNER JOIN sirf matching pairs rakhta hai. LEFT JOIN har student rakhta hai, use bhi jiske abhi marks nahi — missing columns NULL dikhate hain."
    },
-   "visual": "anim:join-venn",
+   "visual": "diagram",
    "narration": {
     "en": "INNER JOIN keeps only pairs that match. LEFT JOIN keeps every student, even one with no marks yet — the missing columns show NULL.",
     "hi": "INNER JOIN सिर्फ़ मिलते जोड़े रखता है। LEFT JOIN हर छात्र रखता है, उसे भी जिसके अभी अंक नहीं — ग़ायब स्तंभ NULL दिखाते हैं।",
     "hinglish": "INNER JOIN sirf matching pairs rakhta hai. LEFT JOIN har student rakhta hai, use bhi jiske abhi marks nahi — missing columns NULL dikhate hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "stu",
+      "label": {
+       "en": "students",
+       "hi": "students",
+       "hinglish": "students"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "every student has an id",
+       "hi": "हर विद्यार्थी का id है",
+       "hinglish": "har student ka id hai"
+      }
+     },
+     {
+      "id": "marks",
+      "label": {
+       "en": "marks",
+       "hi": "marks",
+       "hinglish": "marks"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "rows with student_id",
+       "hi": "student_id वाली पंक्तियाँ",
+       "hinglish": "student_id wali rows"
+      }
+     },
+     {
+      "id": "inner",
+      "label": {
+       "en": "INNER JOIN",
+       "hi": "INNER JOIN",
+       "hinglish": "INNER JOIN"
+      },
+      "icon": "🤝",
+      "note": {
+       "en": "only pairs that match",
+       "hi": "सिर्फ़ मेल खाने वाले जोड़े",
+       "hinglish": "sirf match karne wale pairs"
+      }
+     },
+     {
+      "id": "left",
+      "label": {
+       "en": "LEFT JOIN",
+       "hi": "LEFT JOIN",
+       "hinglish": "LEFT JOIN"
+      },
+      "icon": "⬅️",
+      "note": {
+       "en": "every student, matched or not",
+       "hi": "हर विद्यार्थी, मेल हो या न हो",
+       "hinglish": "har student, match ho ya na ho"
+      }
+     },
+     {
+      "id": "null",
+      "label": {
+       "en": "NULL",
+       "hi": "NULL",
+       "hinglish": "NULL"
+      },
+      "icon": "∅",
+      "note": {
+       "en": "shown where no marks exist yet",
+       "hi": "जहाँ अभी अंक नहीं वहाँ दिखता है",
+       "hinglish": "jahan abhi marks nahi wahan dikhta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "stu",
+      "marks"
+     ],
+     [
+      "inner",
+      "left"
+     ],
+     [
+      "null"
+     ]
+    ],
+    "links": [
+     {
+      "from": "stu",
+      "to": "inner",
+      "label": {
+       "en": "id = student_id",
+       "hi": "id = student_id",
+       "hinglish": "id = student_id"
+      }
+     },
+     {
+      "from": "marks",
+      "to": "inner",
+      "label": {
+       "en": "id = student_id",
+       "hi": "id = student_id",
+       "hinglish": "id = student_id"
+      }
+     },
+     {
+      "from": "stu",
+      "to": "left",
+      "label": {
+       "en": "all kept",
+       "hi": "सब रखे",
+       "hinglish": "sab rakhe"
+      }
+     },
+     {
+      "from": "left",
+      "to": "null",
+      "label": {
+       "en": "no match gives",
+       "hi": "मेल न हो तो",
+       "hinglish": "match na ho to"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The students table lists every student.",
+      "hi": "students तालिका हर विद्यार्थी की सूची है।",
+      "hinglish": "students table har student ki list hai."
+     },
+     "focus": "stu"
+    },
+    {
+     "narration": {
+      "en": "The marks table has rows only for students who took the exam.",
+      "hi": "marks तालिका में सिर्फ़ उन विद्यार्थियों की पंक्तियाँ हैं जिन्होंने परीक्षा दी।",
+      "hinglish": "marks table mein sirf un students ki rows hain jinhone exam diya."
+     },
+     "focus": "marks"
+    },
+    {
+     "narration": {
+      "en": "INNER JOIN keeps only students that have a matching marks row.",
+      "hi": "INNER JOIN सिर्फ़ उन विद्यार्थियों को रखता है जिनकी marks पंक्ति मिलती है।",
+      "hinglish": "INNER JOIN sirf un students ko rakhta hai jinki marks row milti hai."
+     },
+     "focus": "inner",
+     "values": {
+      "inner": "matches only"
+     }
+    },
+    {
+     "narration": {
+      "en": "LEFT JOIN keeps every student, even one with no marks yet.",
+      "hi": "LEFT JOIN हर विद्यार्थी को रखता है, भले अभी अंक न हों।",
+      "hinglish": "LEFT JOIN har student ko rakhta hai, bhale abhi marks na hon."
+     },
+     "focus": "left",
+     "values": {
+      "left": "all students"
+     }
+    },
+    {
+     "narration": {
+      "en": "For that student the missing marks columns show NULL.",
+      "hi": "उस विद्यार्थी के लिए गायब marks स्तंभ NULL दिखाते हैं।",
+      "hinglish": "Us student ke liye missing marks columns NULL dikhate hain."
+     },
+     "focus": "null",
+     "values": {
+      "null": "NULL"
+     }
+    }
+   ]
   },
   {
    "step": 3,

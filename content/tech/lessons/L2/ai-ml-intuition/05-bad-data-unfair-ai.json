@@ -162,12 +162,222 @@
     "hi": "लैब में जाँचो: कुल मिलाकर ठीक लगता है, पर हर लंगड़ा आम पर विफल। हर समूह अलग से जाँचो।",
     "hinglish": "Lab mein test karo: overall theek lagta hai, par har Langra aam pe fail. Har group alag se check karo."
    },
-   "visual": "lab:ai-lab#learn",
+   "visual": "diagram",
    "narration": {
     "en": "67% overall can hide 0% for one group.",
     "hi": "कुल 67% एक समूह के 0% को छिपा सकता है।",
     "hinglish": "67% overall ek group ke 0% ko chhupa sakta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "label": {
+       "en": "Training data",
+       "hi": "ट्रेनिंग डेटा",
+       "hinglish": "Training data"
+      },
+      "icon": "🥭",
+      "note": {
+       "en": "mostly Dussehri, almost no Langra",
+       "hi": "ज़्यादातर दशहरी, लगभग कोई लंगड़ा नहीं",
+       "hinglish": "zyaada Dussehri, lagbhag koi Langra nahi"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "learns what it was shown",
+       "hi": "जो दिखाया गया वही सीखता है",
+       "hinglish": "jo dikhaya gaya wahi seekhta hai"
+      }
+     },
+     {
+      "id": "overall",
+      "label": {
+       "en": "Overall score",
+       "hi": "कुल स्कोर",
+       "hinglish": "Overall score"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "looks okay",
+       "hi": "ठीक दिखता है",
+       "hinglish": "theek dikhta hai"
+      }
+     },
+     {
+      "id": "dus",
+      "label": {
+       "en": "Dussehri group",
+       "hi": "दशहरी समूह",
+       "hinglish": "Dussehri group"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "score for this group alone",
+       "hi": "सिर्फ़ इस समूह का स्कोर",
+       "hinglish": "sirf is group ka score"
+      }
+     },
+     {
+      "id": "lang",
+      "label": {
+       "en": "Langra group",
+       "hi": "लंगड़ा समूह",
+       "hinglish": "Langra group"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "score for this group alone",
+       "hi": "सिर्फ़ इस समूह का स्कोर",
+       "hinglish": "sirf is group ka score"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "Fix: add Langra examples",
+       "hi": "सुधार: लंगड़ा उदाहरण जोड़ो",
+       "hinglish": "Fix: Langra examples jodo"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "better data, then test again",
+       "hi": "बेहतर डेटा, फिर जाँच",
+       "hinglish": "better data, phir test"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "data",
+      "model"
+     ],
+     [
+      "overall"
+     ],
+     [
+      "dus",
+      "lang"
+     ],
+     [
+      "fix"
+     ]
+    ],
+    "links": [
+     {
+      "from": "data",
+      "to": "model",
+      "label": {
+       "en": "trains",
+       "hi": "सिखाता है",
+       "hinglish": "train karta hai"
+      }
+     },
+     {
+      "from": "model",
+      "to": "overall",
+      "label": {
+       "en": "test",
+       "hi": "जाँच",
+       "hinglish": "test"
+      }
+     },
+     {
+      "from": "overall",
+      "to": "dus",
+      "label": {
+       "en": "split by group",
+       "hi": "समूह में बाँटो",
+       "hinglish": "group mein baanto"
+      }
+     },
+     {
+      "from": "overall",
+      "to": "lang",
+      "label": {
+       "en": "split by group",
+       "hi": "समूह में बाँटो",
+       "hinglish": "group mein baanto"
+      }
+     },
+     {
+      "from": "lang",
+      "to": "fix",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The training data has many Dussehri mangoes but almost no Langra.",
+      "hi": "ट्रेनिंग डेटा में दशहरी बहुत हैं पर लंगड़ा लगभग नहीं।",
+      "hinglish": "Training data mein Dussehri bahut hain par Langra lagbhag nahi."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "The model learned only what the data showed, so it never learned green-ripe Langra.",
+      "hi": "मॉडल ने सिर्फ़ वही सीखा जो डेटा में था, इसलिए वह हरे-पके लंगड़ा को नहीं सीख पाया।",
+      "hinglish": "Model ne sirf wahi seekha jo data mein tha, isliye woh green-ripe Langra nahi seekh paya."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "On six test mangoes it gets four right: a score of 67%, which looks acceptable.",
+      "hi": "छह टेस्ट आमों में चार सही: 67% स्कोर, जो ठीक लगता है।",
+      "hinglish": "Chhe test aamon mein chaar sahi: 67% score, jo theek lagta hai."
+     },
+     "focus": "overall",
+     "values": {
+      "overall": "4 of 6 = 67%"
+     }
+    },
+    {
+     "narration": {
+      "en": "Checked alone, the Dussehri group is perfect.",
+      "hi": "अकेले देखें तो दशहरी समूह पूरी तरह सही है।",
+      "hinglish": "Akele dekhein toh Dussehri group poora sahi hai."
+     },
+     "focus": "dus",
+     "values": {
+      "dus": "4 of 4 = 100%"
+     }
+    },
+    {
+     "narration": {
+      "en": "Checked alone, the Langra group fails every time: an unfair AI.",
+      "hi": "अकेले देखें तो लंगड़ा समूह हर बार गलत है: यह अनुचित AI है।",
+      "hinglish": "Akele dekhein toh Langra group har baar galat hai: yeh unfair AI hai."
+     },
+     "focus": "lang",
+     "values": {
+      "lang": "0 of 2 = 0%"
+     }
+    },
+    {
+     "narration": {
+      "en": "The fix is better data: add Langra examples and test every group again.",
+      "hi": "इलाज बेहतर डेटा है: लंगड़ा उदाहरण जोड़ो और हर समूह को फिर जाँचो।",
+      "hinglish": "Ilaaj better data hai: Langra examples jodo aur har group ko phir test karo."
+     },
+     "focus": "fix"
+    }
+   ]
   },
   {
    "step": 3,

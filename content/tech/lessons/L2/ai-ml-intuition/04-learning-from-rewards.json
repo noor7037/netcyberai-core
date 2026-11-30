@@ -157,12 +157,195 @@
     "hi": "लैब में रोबोट को प्रशिक्षित करो और तीरों (उसकी नीति) को हर प्रयास में बेहतर होते देखो।",
     "hinglish": "Lab mein robot ko train karo aur arrows (uski policy) ko har try mein better hote dekho."
    },
-   "visual": "lab:ai-lab#reward",
+   "visual": "diagram",
    "narration": {
     "en": "Brighter squares = the robot expects more reward from there.",
     "hi": "चमकीले वर्ग = रोबोट को वहाँ से ज़्यादा इनाम की उम्मीद है।",
     "hinglish": "Chamkeele squares = robot ko wahan se zyada reward ki ummeed hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "robot",
+      "label": {
+       "en": "Robot (agent)",
+       "hi": "रोबोट (एजेंट)",
+       "hinglish": "Robot (agent)"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "chooses by its policy",
+       "hi": "अपनी पॉलिसी से चुनता है",
+       "hinglish": "apni policy se chunta hai"
+      }
+     },
+     {
+      "id": "action",
+      "label": {
+       "en": "Action",
+       "hi": "क्रिया",
+       "hinglish": "Action"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "up, down, left, right",
+       "hi": "ऊपर, नीचे, बाएँ, दाएँ",
+       "hinglish": "up, down, left, right"
+      }
+     },
+     {
+      "id": "world",
+      "label": {
+       "en": "Grid world",
+       "hi": "ग्रिड की दुनिया",
+       "hinglish": "Grid world"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "walls, empty squares, goal",
+       "hi": "दीवारें, खाली खाने, लक्ष्य",
+       "hinglish": "walls, empty squares, goal"
+      }
+     },
+     {
+      "id": "reward",
+      "label": {
+       "en": "Reward",
+       "hi": "इनाम",
+       "hinglish": "Reward"
+      },
+      "icon": "🏆",
+      "note": {
+       "en": "a number after each move",
+       "hi": "हर चाल के बाद एक संख्या",
+       "hinglish": "har move ke baad ek number"
+      }
+     },
+     {
+      "id": "policy",
+      "label": {
+       "en": "Policy (arrows)",
+       "hi": "पॉलिसी (तीर)",
+       "hinglish": "Policy (arrows)"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "best move from each square",
+       "hi": "हर खाने से सबसे अच्छी चाल",
+       "hinglish": "har square se best move"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "robot",
+      "action",
+      "world"
+     ],
+     [
+      "policy",
+      "reward"
+     ]
+    ],
+    "links": [
+     {
+      "from": "robot",
+      "to": "action",
+      "label": {
+       "en": "picks",
+       "hi": "चुनता है",
+       "hinglish": "chunta hai"
+      }
+     },
+     {
+      "from": "action",
+      "to": "world",
+      "label": {
+       "en": "moves",
+       "hi": "चलता है",
+       "hinglish": "chalta hai"
+      }
+     },
+     {
+      "from": "world",
+      "to": "reward",
+      "label": {
+       "en": "gives",
+       "hi": "देती है",
+       "hinglish": "deti hai"
+      }
+     },
+     {
+      "from": "reward",
+      "to": "policy",
+      "label": {
+       "en": "updates",
+       "hi": "बदलता है",
+       "hinglish": "update karta hai"
+      }
+     },
+     {
+      "from": "policy",
+      "to": "robot",
+      "label": {
+       "en": "guides",
+       "hi": "राह दिखाती है",
+       "hinglish": "guide karti hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "At the start the robot has no idea, so it tries moves almost at random.",
+      "hi": "शुरू में रोबोट को कुछ पता नहीं, इसलिए वह लगभग यूँ ही चालें चलता है।",
+      "hinglish": "Shuru mein robot ko kuch pata nahi, isliye woh lagbhag random moves chalta hai."
+     },
+     "focus": "robot"
+    },
+    {
+     "narration": {
+      "en": "It takes one action, for example moving right.",
+      "hi": "वह एक क्रिया करता है, जैसे दाएँ चलना।",
+      "hinglish": "Woh ek action leta hai, jaise right chalna."
+     },
+     "focus": "action"
+    },
+    {
+     "narration": {
+      "en": "The world answers with a reward: a small penalty for a step, a big prize at the goal.",
+      "hi": "दुनिया इनाम से जवाब देती है: हर कदम पर छोटा जुर्माना, लक्ष्य पर बड़ा इनाम।",
+      "hinglish": "World reward se jawab deti hai: har step par chhota penalty, goal par bada prize."
+     },
+     "focus": "reward",
+     "values": {
+      "reward": "step −1, goal +10"
+     }
+    },
+    {
+     "narration": {
+      "en": "Good rewards make the arrow for that square stronger; bad ones weaken it.",
+      "hi": "अच्छा इनाम उस खाने का तीर मज़बूत करता है; बुरा कमज़ोर।",
+      "hinglish": "Achha reward us square ka arrow strong karta hai; bura weak."
+     },
+     "focus": "policy",
+     "values": {
+      "policy": "arrows improve each try"
+     }
+    },
+    {
+     "narration": {
+      "en": "After many tries, following the arrows takes the robot to the goal fast.",
+      "hi": "कई कोशिशों के बाद तीरों पर चलकर रोबोट जल्दी लक्ष्य तक पहुँचता है।",
+      "hinglish": "Kai tries ke baad arrows par chalkar robot jaldi goal tak pahunchta hai."
+     },
+     "focus": "robot",
+     "values": {
+      "robot": "reaches goal"
+     }
+    }
+   ]
   },
   {
    "step": 3,

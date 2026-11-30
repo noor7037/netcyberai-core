@@ -187,12 +187,179 @@
     "hi": "वही एपीआई एंड्रॉइड ऐप, वेबसाइट और अभिभावक ऐप को डेटा दे सकता है — यही साफ़ एपीआई की ताक़त है।",
     "hinglish": "Wahi API Android app, website aur parents' app ko data de sakta hai — yahi clean API ki taakat hai."
    },
-   "visual": "anim:one-api-many-apps",
+   "visual": "diagram",
    "narration": {
     "en": "The same API can feed the Android app, the website and the parents' app — that is the power of a clean API.",
     "hi": "वही एपीआई एंड्रॉइड ऐप, वेबसाइट और अभिभावक ऐप को डेटा दे सकता है — यही साफ़ एपीआई की ताक़त है।",
     "hinglish": "Wahi API Android app, website aur parents' app ko data de sakta hai — yahi clean API ki taakat hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "api",
+      "label": {
+       "en": "one API",
+       "hi": "एक API",
+       "hinglish": "one API"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "/api/v1/marks, same rules for all",
+       "hi": "/api/v1/marks, सबके लिए वही नियम",
+       "hinglish": "/api/v1/marks, sabke liye wahi rules"
+      }
+     },
+     {
+      "id": "android",
+      "label": {
+       "en": "Android app",
+       "hi": "Android app",
+       "hinglish": "Android app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "a client",
+       "hi": "एक client",
+       "hinglish": "ek client"
+      }
+     },
+     {
+      "id": "web",
+      "label": {
+       "en": "website",
+       "hi": "वेबसाइट",
+       "hinglish": "website"
+      },
+      "icon": "💻",
+      "note": {
+       "en": "a client",
+       "hi": "एक client",
+       "hinglish": "ek client"
+      }
+     },
+     {
+      "id": "parent",
+      "label": {
+       "en": "parents' app",
+       "hi": "अभिभावक app",
+       "hinglish": "parents' app"
+      },
+      "icon": "👨‍👩‍👧",
+      "note": {
+       "en": "a client",
+       "hi": "एक client",
+       "hinglish": "ek client"
+      }
+     },
+     {
+      "id": "db",
+      "label": {
+       "en": "database",
+       "hi": "database",
+       "hinglish": "database"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "one source of truth",
+       "hi": "सच्चाई का एक स्रोत",
+       "hinglish": "sach ka ek source"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "android",
+      "web",
+      "parent"
+     ],
+     [
+      "api"
+     ],
+     [
+      "db"
+     ]
+    ],
+    "links": [
+     {
+      "from": "android",
+      "to": "api",
+      "label": {
+       "en": "requests",
+       "hi": "अनुरोध",
+       "hinglish": "requests"
+      }
+     },
+     {
+      "from": "web",
+      "to": "api",
+      "label": {
+       "en": "requests",
+       "hi": "अनुरोध",
+       "hinglish": "requests"
+      }
+     },
+     {
+      "from": "parent",
+      "to": "api",
+      "label": {
+       "en": "requests",
+       "hi": "अनुरोध",
+       "hinglish": "requests"
+      }
+     },
+     {
+      "from": "api",
+      "to": "db",
+      "label": {
+       "en": "one place",
+       "hi": "एक जगह",
+       "hinglish": "ek jagah"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "One clean API sits in front of the data.",
+      "hi": "एक साफ़ API डेटा के सामने है।",
+      "hinglish": "Ek clean API data ke saamne hai."
+     },
+     "focus": "api"
+    },
+    {
+     "narration": {
+      "en": "The Android app calls it.",
+      "hi": "Android app इसे बुलाता है।",
+      "hinglish": "Android app ise bulata hai."
+     },
+     "focus": "android"
+    },
+    {
+     "narration": {
+      "en": "The website calls the very same endpoints.",
+      "hi": "वेबसाइट बिल्कुल वही endpoints बुलाती है।",
+      "hinglish": "Website bilkul wahi endpoints bulati hai."
+     },
+     "focus": "web"
+    },
+    {
+     "narration": {
+      "en": "So does the parents' app.",
+      "hi": "अभिभावक app भी।",
+      "hinglish": "Parents' app bhi."
+     },
+     "focus": "parent"
+    },
+    {
+     "narration": {
+      "en": "Rules like login and permissions are written once, and every client gets the same answers.",
+      "hi": "लॉगिन और अनुमति जैसे नियम एक बार लिखे जाते हैं, और हर client को वही जवाब मिलते हैं।",
+      "hinglish": "Login aur permission jaise rules ek baar likhe jaate hain, aur har client ko wahi answers milte hain."
+     },
+     "focus": "db"
+    }
+   ]
   }
  ],
  "play": {

@@ -146,12 +146,183 @@
     "hi": "142.250.x.x को जाता पैकेट फ़ोन छोड़ता है। घर का राउटर पूरा इंटरनेट नहीं जानता — वह बस जानता है \"बाक़ी सब मेरे ISP को\"।",
     "hinglish": "142.250.x.x ko jaata packet phone chhodta hai. Ghar ka router poora internet nahi jaanta — woh bas jaanta hai \"baaki sab mere ISP ko\"."
    },
-   "visual": "anim:default-route",
+   "visual": "diagram",
    "narration": {
     "en": "A packet to 142.250.x.x leaves your phone. Your home router does not know the whole internet — it just knows \"everything else goes to my ISP\".",
     "hi": "142.250.x.x को जाता पैकेट फ़ोन छोड़ता है। घर का राउटर पूरा इंटरनेट नहीं जानता — वह बस जानता है \"बाक़ी सब मेरे ISP को\"।",
     "hinglish": "142.250.x.x ko jaata packet phone chhodta hai. Ghar ka router poora internet nahi jaanta — woh bas jaanta hai \"baaki sab mere ISP ko\"."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ph",
+      "label": {
+       "en": "Phone",
+       "hi": "फ़ोन",
+       "hinglish": "Phone"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "to 142.250.x.x",
+       "hi": "142.250.x.x को",
+       "hinglish": "142.250.x.x ko"
+      }
+     },
+     {
+      "id": "rt",
+      "label": {
+       "en": "Home router",
+       "hi": "घर का राउटर",
+       "hinglish": "Home router"
+      },
+      "icon": "📡",
+      "note": {
+       "en": "knows only its own LAN",
+       "hi": "सिर्फ़ अपना LAN जानता है",
+       "hinglish": "sirf apna LAN janta hai"
+      }
+     },
+     {
+      "id": "def",
+      "label": {
+       "en": "Default route",
+       "hi": "डिफ़ॉल्ट रूट",
+       "hinglish": "Default route"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "0.0.0.0/0 → ISP",
+       "hi": "0.0.0.0/0 → ISP",
+       "hinglish": "0.0.0.0/0 → ISP"
+      }
+     },
+     {
+      "id": "isp",
+      "label": {
+       "en": "ISP router",
+       "hi": "ISP राउटर",
+       "hinglish": "ISP router"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "knows more routes",
+       "hi": "ज़्यादा रूट जानता है",
+       "hinglish": "zyada routes janta hai"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "The wider internet",
+       "hi": "बाहरी इंटरनेट",
+       "hinglish": "The wider internet"
+      },
+      "icon": "🌍",
+      "note": {
+       "en": "Google and the rest",
+       "hi": "Google और बाकी",
+       "hinglish": "Google aur baaki"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ph",
+      "rt",
+      "def"
+     ],
+     [
+      "isp",
+      "net"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ph",
+      "to": "rt",
+      "label": {
+       "en": "packet",
+       "hi": "पैकेट",
+       "hinglish": "packet"
+      }
+     },
+     {
+      "from": "rt",
+      "to": "def",
+      "label": {
+       "en": "no specific match",
+       "hi": "कोई विशिष्ट मेल नहीं",
+       "hinglish": "no specific match"
+      }
+     },
+     {
+      "from": "def",
+      "to": "isp",
+      "label": {
+       "en": "send to",
+       "hi": "भेजो",
+       "hinglish": "bhejo"
+      }
+     },
+     {
+      "from": "isp",
+      "to": "net",
+      "label": {
+       "en": "forwards",
+       "hi": "आगे बढ़ाता है",
+       "hinglish": "aage badhata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The phone sends a packet addressed to 142.250.x.x.",
+      "hi": "फ़ोन 142.250.x.x के पते पर पैकेट भेजता है।",
+      "hinglish": "Phone 142.250.x.x ke address par packet bhejta hai।"
+     },
+     "focus": "ph"
+    },
+    {
+     "narration": {
+      "en": "The home router checks its table: it only knows the home network.",
+      "hi": "घर का राउटर अपनी तालिका देखता है: वह सिर्फ़ घर का नेटवर्क जानता है।",
+      "hinglish": "Home router apni table dekhta hai: woh sirf home network janta hai।"
+     },
+     "focus": "rt",
+     "values": {
+      "rt": "192.168.1.0/24 local"
+     }
+    },
+    {
+     "narration": {
+      "en": "No specific route matches, so the default route 'everything else' applies.",
+      "hi": "कोई विशिष्ट रूट मेल नहीं खाता, इसलिए डिफ़ॉल्ट रूट 'बाकी सब' लागू होता है।",
+      "hinglish": "Koi specific route match nahi karta, isliye default route 'baaki sab' lagu hota hai।"
+     },
+     "focus": "def",
+     "values": {
+      "def": "→ ISP"
+     }
+    },
+    {
+     "narration": {
+      "en": "The ISP's router knows many more routes and takes it from there.",
+      "hi": "ISP का राउटर कहीं ज़्यादा रूट जानता है और वहाँ से आगे सँभालता है।",
+      "hinglish": "ISP ka router kahin zyada routes janta hai aur wahan se aage sambhalta hai।"
+     },
+     "focus": "isp"
+    },
+    {
+     "narration": {
+      "en": "Hop by hop, the packet reaches Google.",
+      "hi": "हॉप दर हॉप पैकेट Google तक पहुँचता है।",
+      "hinglish": "Hop by hop packet Google tak pahunchta hai।"
+     },
+     "focus": "net"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +331,183 @@
     "hi": "हर राउटर तालिका में गंतव्य देखता है, सबसे विशिष्ट मिलता प्रीफ़िक्स चुनता है, फिर पैकेट उस अगले पड़ाव को देता है।",
     "hinglish": "Har router table mein destination dekhta hai, sabse specific matching prefix chunta hai, phir packet us next hop ko deta hai."
    },
-   "visual": "anim:lpm-table",
+   "visual": "diagram",
    "narration": {
     "en": "Each router looks up the destination in its table and picks the most specific matching prefix, then passes the packet to that next hop.",
     "hi": "हर राउटर तालिका में गंतव्य देखता है, सबसे विशिष्ट मिलता प्रीफ़िक्स चुनता है, फिर पैकेट उस अगले पड़ाव को देता है।",
     "hinglish": "Har router table mein destination dekhta hai, sabse specific matching prefix chunta hai, phir packet us next hop ko deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pkt",
+      "label": {
+       "en": "Packet",
+       "hi": "पैकेट",
+       "hinglish": "Packet"
+      },
+      "icon": "📦",
+      "note": {
+       "en": "dst 10.1.2.77",
+       "hi": "गंतव्य 10.1.2.77",
+       "hinglish": "dst 10.1.2.77"
+      }
+     },
+     {
+      "id": "tab",
+      "label": {
+       "en": "Routing table",
+       "hi": "रूटिंग तालिका",
+       "hinglish": "Routing table"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "prefix → next hop",
+       "hi": "प्रीफ़िक्स → अगला हॉप",
+       "hinglish": "prefix → next hop"
+      }
+     },
+     {
+      "id": "m",
+      "label": {
+       "en": "Matches",
+       "hi": "मेल",
+       "hinglish": "Matches"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "10.0.0.0/8, 10.1.0.0/16, 0.0.0.0/0",
+       "hi": "10.0.0.0/8, 10.1.0.0/16, 0.0.0.0/0",
+       "hinglish": "10.0.0.0/8, 10.1.0.0/16, 0.0.0.0/0"
+      }
+     },
+     {
+      "id": "lpm",
+      "label": {
+       "en": "Longest prefix wins",
+       "hi": "सबसे लंबा प्रीफ़िक्स जीतता",
+       "hinglish": "Longest prefix wins"
+      },
+      "icon": "🏆",
+      "note": {
+       "en": "most specific route",
+       "hi": "सबसे विशिष्ट रूट",
+       "hinglish": "most specific route"
+      }
+     },
+     {
+      "id": "nh",
+      "label": {
+       "en": "Next hop",
+       "hi": "अगला हॉप",
+       "hinglish": "Next hop"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "forward the packet",
+       "hi": "पैकेट आगे भेजो",
+       "hinglish": "packet aage bhejo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pkt",
+      "tab",
+      "m"
+     ],
+     [
+      "lpm",
+      "nh"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pkt",
+      "to": "tab",
+      "label": {
+       "en": "look up",
+       "hi": "खोजो",
+       "hinglish": "look up"
+      }
+     },
+     {
+      "from": "tab",
+      "to": "m",
+      "label": {
+       "en": "several entries fit",
+       "hi": "कई प्रविष्टियाँ मेल खाती",
+       "hinglish": "kai entries match"
+      }
+     },
+     {
+      "from": "m",
+      "to": "lpm",
+      "label": {
+       "en": "choose",
+       "hi": "चुनो",
+       "hinglish": "choose"
+      }
+     },
+     {
+      "from": "lpm",
+      "to": "nh",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A packet arrives for 10.1.2.77; the router must pick where it goes next.",
+      "hi": "10.1.2.77 के लिए पैकेट आता है; राउटर को अगला रास्ता चुनना है।",
+      "hinglish": "10.1.2.77 ke liye packet aata hai; router ko agla raasta chunna hai।"
+     },
+     "focus": "pkt"
+    },
+    {
+     "narration": {
+      "en": "The router looks the destination up in its table of prefixes.",
+      "hi": "राउटर गंतव्य को प्रीफ़िक्स की तालिका में खोजता है।",
+      "hinglish": "Router destination ko prefixes ki table mein dhoondhta hai।"
+     },
+     "focus": "tab"
+    },
+    {
+     "narration": {
+      "en": "Three entries match: /8, /16 and the default /0.",
+      "hi": "तीन प्रविष्टियाँ मेल खाती हैं: /8, /16 और डिफ़ॉल्ट /0।",
+      "hinglish": "Teen entries match karti hain: /8, /16 aur default /0।"
+     },
+     "focus": "m",
+     "values": {
+      "m": "/8, /16, /0 match"
+     }
+    },
+    {
+     "narration": {
+      "en": "The longest matching prefix, /16, is the most specific and wins.",
+      "hi": "सबसे लंबा मेल खाता प्रीफ़िक्स /16 सबसे विशिष्ट है और जीतता है।",
+      "hinglish": "Longest matching prefix /16 sabse specific hai aur jeet jata hai।"
+     },
+     "focus": "lpm",
+     "values": {
+      "lpm": "10.1.0.0/16"
+     }
+    },
+    {
+     "narration": {
+      "en": "The packet is passed to that route's next hop.",
+      "hi": "पैकेट उस रूट के अगले हॉप को दे दिया जाता है।",
+      "hinglish": "Packet us route ke next hop ko de diya jata hai।"
+     },
+     "focus": "nh"
+    }
+   ]
   },
   {
    "step": 3,
@@ -188,12 +530,177 @@
     "hi": "कंपनियों के बीच बीजीपी रास्ते ले जाता है: जियो, एयरटेल, बीएसएनएल, गूगल और लगभग 75,000+ अन्य स्वायत्त प्रणालियाँ बताती हैं वे कौन-से पते तक पहुँच सकती हैं।",
     "hinglish": "Companies ke beech BGP routes le jaata hai: Jio, Airtel, BSNL, Google aur lagbhag 75,000+ aur autonomous systems announce karte hain woh kaunse addresses tak pahunch sakte hain."
    },
-   "visual": "anim:bgp-map",
+   "visual": "diagram",
    "narration": {
     "en": "Between companies, BGP carries routes: Jio, Airtel, BSNL, Google and about 75,000+ other autonomous systems announce which addresses they can reach.",
     "hi": "कंपनियों के बीच बीजीपी रास्ते ले जाता है: जियो, एयरटेल, बीएसएनएल, गूगल और लगभग 75,000+ अन्य स्वायत्त प्रणालियाँ बताती हैं वे कौन-से पते तक पहुँच सकती हैं।",
     "hinglish": "Companies ke beech BGP routes le jaata hai: Jio, Airtel, BSNL, Google aur lagbhag 75,000+ aur autonomous systems announce karte hain woh kaunse addresses tak pahunch sakte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "AS: Jio",
+       "hi": "AS: Jio",
+       "hinglish": "AS: Jio"
+      },
+      "icon": "🅰️",
+      "note": {
+       "en": "announces its prefixes",
+       "hi": "अपने प्रीफ़िक्स बताता है",
+       "hinglish": "apne prefixes announce karta hai"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "AS: Airtel",
+       "hi": "AS: Airtel",
+       "hinglish": "AS: Airtel"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "learns and passes on",
+       "hi": "सीखता और आगे देता है",
+       "hinglish": "seekhta aur aage deta hai"
+      }
+     },
+     {
+      "id": "c",
+      "label": {
+       "en": "AS: BSNL",
+       "hi": "AS: BSNL",
+       "hinglish": "AS: BSNL"
+      },
+      "icon": "🅲",
+      "note": {
+       "en": "another network",
+       "hi": "एक और नेटवर्क",
+       "hinglish": "ek aur network"
+      }
+     },
+     {
+      "id": "g",
+      "label": {
+       "en": "AS: Google",
+       "hi": "AS: Google",
+       "hinglish": "AS: Google"
+      },
+      "icon": "🔍",
+      "note": {
+       "en": "has its own prefixes",
+       "hi": "उसके अपने प्रीफ़िक्स",
+       "hinglish": "uske apne prefixes"
+      }
+     },
+     {
+      "id": "bgp",
+      "label": {
+       "en": "BGP sessions",
+       "hi": "BGP सेशन",
+       "hinglish": "BGP sessions"
+      },
+      "icon": "🤝",
+      "note": {
+       "en": "share route announcements",
+       "hi": "रूट घोषणाएँ साझा करते हैं",
+       "hinglish": "route announcements share karte hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "b",
+      "c"
+     ],
+     [
+      "g",
+      "bgp"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": {
+       "en": "BGP",
+       "hi": "BGP",
+       "hinglish": "BGP"
+      }
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "label": {
+       "en": "BGP",
+       "hi": "BGP",
+       "hinglish": "BGP"
+      }
+     },
+     {
+      "from": "g",
+      "to": "b",
+      "label": {
+       "en": "BGP",
+       "hi": "BGP",
+       "hinglish": "BGP"
+      }
+     },
+     {
+      "from": "b",
+      "to": "bgp",
+      "label": {
+       "en": "builds table from",
+       "hi": "से तालिका बनाता है",
+       "hinglish": "se table banata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each company is an autonomous system; Jio announces which address blocks it can reach.",
+      "hi": "हर कंपनी एक स्वायत्त सिस्टम है; Jio बताता है कि वह किन पते-ब्लॉक तक पहुँच सकता है।",
+      "hinglish": "Har company ek autonomous system hai; Jio batata hai woh kin address blocks tak pahunch sakta hai।"
+     },
+     "focus": "a"
+    },
+    {
+     "narration": {
+      "en": "Airtel hears that over BGP and tells its own neighbours, adding itself to the path.",
+      "hi": "Airtel यह BGP पर सुनता है और अपने पड़ोसियों को बताता है, रास्ते में खुद को जोड़कर।",
+      "hinglish": "Airtel yeh BGP par sunta hai aur apne neighbours ko batata hai, path mein khud ko jodkar।"
+     },
+     "focus": "b"
+    },
+    {
+     "narration": {
+      "en": "Google, and about 75,000 other networks, announce theirs the same way.",
+      "hi": "Google और लगभग 75,000 अन्य नेटवर्क अपने प्रीफ़िक्स ऐसे ही बताते हैं।",
+      "hinglish": "Google aur lagbhag 75,000 doosre networks apne prefixes aise hi batate hain।"
+     },
+     "focus": "g"
+    },
+    {
+     "narration": {
+      "en": "Routers collect these announcements and prefer the best path for each prefix.",
+      "hi": "राउटर ये घोषणाएँ जमा करते हैं और हर प्रीफ़िक्स के लिए सबसे अच्छा रास्ता चुनते हैं।",
+      "hinglish": "Routers yeh announcements collect karte hain aur har prefix ke liye best path chunte hain।"
+     },
+     "focus": "bgp"
+    },
+    {
+     "narration": {
+      "en": "So any network can reach any other through a chain of companies.",
+      "hi": "इसलिए कोई भी नेटवर्क कंपनियों की कड़ी से किसी भी दूसरे तक पहुँच सकता है।",
+      "hinglish": "Isliye koi bhi network companies ki chain se kisi bhi doosre tak pahunch sakta hai।"
+     },
+     "focus": "c"
+    }
+   ]
   }
  ],
  "play": {

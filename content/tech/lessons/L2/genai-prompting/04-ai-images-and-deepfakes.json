@@ -177,12 +177,180 @@
     "hi": "लैब में अभ्यास करो: “चौंकाने वाला बाढ़ वीडियो” AI-निर्मित हो सकता है। हर पोस्ट छाँटो — शेयर, निजी, या पहले जाँचो।",
     "hinglish": "Lab mein practice karo: “shocking flood video” AI-bana ho sakta hai. Har post sort karo — share, private, ya pehle check."
    },
-   "visual": "lab:cyber-lab#share",
+   "visual": "diagram",
    "narration": {
     "en": "Shocking + urgent + no source = check first.",
     "hi": "चौंकाने वाला + जल्दी + कोई स्रोत नहीं = पहले जाँचो।",
     "hinglish": "Shocking + urgent + no source = pehle check."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Shocking post",
+       "hi": "चौंकाने वाली पोस्ट",
+       "hinglish": "Shocking post"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "\"flood video!\" with no source",
+       "hi": "\"बाढ़ का वीडियो!\" बिना स्रोत",
+       "hinglish": "\"flood video!\" bina source"
+      }
+     },
+     {
+      "id": "signs",
+      "label": {
+       "en": "Red flags",
+       "hi": "चेतावनी के संकेत",
+       "hinglish": "Red flags"
+      },
+      "icon": "🚩",
+      "note": {
+       "en": "shocking, urgent, no source",
+       "hi": "चौंकाने वाला, जल्दबाज़ी, कोई स्रोत नहीं",
+       "hinglish": "shocking, urgent, no source"
+      }
+     },
+     {
+      "id": "pause",
+      "label": {
+       "en": "Pause",
+       "hi": "रुको",
+       "hinglish": "Pause"
+      },
+      "icon": "✋",
+      "note": {
+       "en": "do not share yet",
+       "hi": "अभी शेयर मत करो",
+       "hinglish": "abhi share mat karo"
+      }
+     },
+     {
+      "id": "check",
+      "label": {
+       "en": "Check first",
+       "hi": "पहले जाँचो",
+       "hinglish": "Check first"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "trusted news, reverse image search",
+       "hi": "भरोसेमंद समाचार, रिवर्स इमेज सर्च",
+       "hinglish": "trusted news, reverse image search"
+      }
+     },
+     {
+      "id": "share",
+      "label": {
+       "en": "Share or keep private",
+       "hi": "शेयर करो या निजी रखो",
+       "hinglish": "Share or keep private"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "only after it is confirmed",
+       "hi": "पुष्टि के बाद ही",
+       "hinglish": "confirm hone ke baad hi"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "post",
+      "signs",
+      "pause"
+     ],
+     [
+      "check",
+      "share"
+     ]
+    ],
+    "links": [
+     {
+      "from": "post",
+      "to": "signs",
+      "label": {
+       "en": "look for",
+       "hi": "ढूँढो",
+       "hinglish": "dhundho"
+      }
+     },
+     {
+      "from": "signs",
+      "to": "pause",
+      "label": {
+       "en": "if all three",
+       "hi": "अगर तीनों हों",
+       "hinglish": "agar teeno hon"
+      }
+     },
+     {
+      "from": "check",
+      "to": "share",
+      "label": {
+       "en": "confirmed?",
+       "hi": "पुष्टि हुई?",
+       "hinglish": "confirm hua?"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A post shows a dramatic \"flood video\". It could be AI-made.",
+      "hi": "एक पोस्ट में नाटकीय \"बाढ़ का वीडियो\" है। यह AI से बना हो सकता है।",
+      "hinglish": "Ek post mein dramatic \"flood video\" hai. Yeh AI se bana ho sakta hai."
+     },
+     "focus": "post"
+    },
+    {
+     "narration": {
+      "en": "Ask three questions: is it shocking, is it urgent, is there a source?",
+      "hi": "तीन सवाल पूछो: चौंकाने वाला है, जल्दी है, स्रोत है?",
+      "hinglish": "Teen sawaal poocho: shocking hai, urgent hai, source hai?"
+     },
+     "focus": "signs",
+     "values": {
+      "signs": "shocking + urgent + no source"
+     }
+    },
+    {
+     "narration": {
+      "en": "Shocking, urgent and no source means stop before sharing.",
+      "hi": "चौंकाने वाला, जल्दी और बिना स्रोत मतलब शेयर करने से पहले रुको।",
+      "hinglish": "Shocking, urgent aur bina source matlab share karne se pehle ruko."
+     },
+     "focus": "pause",
+     "values": {
+      "pause": "do not share"
+     }
+    },
+    {
+     "narration": {
+      "en": "Look for the same news from trusted outlets or run a reverse image search.",
+      "hi": "वही खबर भरोसेमंद जगहों पर खोजो या रिवर्स इमेज सर्च करो।",
+      "hinglish": "Wahi news trusted jagah par dhundho ya reverse image search karo."
+     },
+     "focus": "check",
+     "values": {
+      "check": "search"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only after it is confirmed, share it, or keep it private if unsure.",
+      "hi": "पुष्टि के बाद ही शेयर करो, शक हो तो निजी रखो।",
+      "hinglish": "Confirm hone ke baad hi share karo, shak ho to private rakho."
+     },
+     "focus": "share",
+     "values": {
+      "share": "only if confirmed"
+     }
+    }
+   ]
   }
  ],
  "play": {

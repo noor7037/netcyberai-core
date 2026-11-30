@@ -167,12 +167,224 @@
     "hi": "देखो: योग बिट XOR जैसा, हासिल AND जैसा। तो XOR + AND = हाफ़ ऐडर।",
     "hinglish": "Dekho: sum bit XOR jaisa, carry AND jaisa. To XOR + AND = half adder."
    },
-   "visual": "lab:bit-lab#gates-XOR",
+   "visual": "diagram",
    "narration": {
     "en": "Compare the XOR truth table with the sum column. They match exactly.",
     "hi": "XOR सत्य तालिका की तुलना योग वाले स्तंभ से करो। दोनों बिल्कुल मेल खाते हैं।",
     "hinglish": "XOR truth table ko sum column se milao. Bilkul same."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Bit A",
+       "hi": "बिट A",
+       "hinglish": "Bit A"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "first number to add",
+       "hi": "जोड़ने की पहली संख्या",
+       "hinglish": "add karne ki pehli number"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Bit B",
+       "hi": "बिट B",
+       "hinglish": "Bit B"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "second number to add",
+       "hi": "जोड़ने की दूसरी संख्या",
+       "hinglish": "add karne ki doosri number"
+      }
+     },
+     {
+      "id": "xor",
+      "label": {
+       "en": "XOR gate",
+       "hi": "XOR गेट",
+       "hinglish": "XOR gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "gives the sum bit",
+       "hi": "सम (योग) बिट देता है",
+       "hinglish": "sum bit deta hai"
+      }
+     },
+     {
+      "id": "and",
+      "label": {
+       "en": "AND gate",
+       "hi": "AND गेट",
+       "hinglish": "AND gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "gives the carry bit",
+       "hi": "कैरी बिट देता है",
+       "hinglish": "carry bit deta hai"
+      }
+     },
+     {
+      "id": "sum",
+      "label": {
+       "en": "Sum",
+       "hi": "सम",
+       "hinglish": "Sum"
+      },
+      "icon": "➕",
+      "note": {
+       "en": "the digit written down",
+       "hi": "जो अंक लिखा जाता है",
+       "hinglish": "jo digit likha jaata hai"
+      }
+     },
+     {
+      "id": "carry",
+      "label": {
+       "en": "Carry",
+       "hi": "कैरी",
+       "hinglish": "Carry"
+      },
+      "icon": "⬆️",
+      "note": {
+       "en": "moves to the next column",
+       "hi": "अगले कॉलम में जाता है",
+       "hinglish": "next column mein jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "xor",
+      "sum"
+     ],
+     [
+      "b",
+      "and",
+      "carry"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "xor",
+      "label": {
+       "en": "into both",
+       "hi": "दोनों में",
+       "hinglish": "dono mein"
+      }
+     },
+     {
+      "from": "b",
+      "to": "and",
+      "label": {
+       "en": "into both",
+       "hi": "दोनों में",
+       "hinglish": "dono mein"
+      }
+     },
+     {
+      "from": "xor",
+      "to": "sum",
+      "label": {
+       "en": "sum bit",
+       "hi": "सम बिट",
+       "hinglish": "sum bit"
+      }
+     },
+     {
+      "from": "and",
+      "to": "carry",
+      "label": {
+       "en": "carry bit",
+       "hi": "कैरी बिट",
+       "hinglish": "carry bit"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Add 1 + 0: A = 1, B = 0.",
+      "hi": "1 + 0 जोड़ो: A = 1, B = 0।",
+      "hinglish": "1 + 0 add karo: A = 1, B = 0."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Inputs differ, so XOR gives sum = 1.",
+      "hi": "इनपुट अलग हैं, तो XOR से सम = 1।",
+      "hinglish": "Inputs alag hain, to XOR se sum = 1."
+     },
+     "focus": "xor",
+     "values": {
+      "xor": "1",
+      "sum": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Not both 1, so AND gives carry = 0. Result 01.",
+      "hi": "दोनों 1 नहीं, तो AND से कैरी = 0। नतीजा 01।",
+      "hinglish": "Dono 1 nahi, to AND se carry = 0. Result 01."
+     },
+     "focus": "and",
+     "values": {
+      "and": "0",
+      "carry": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now add 1 + 1: A = 1, B = 1.",
+      "hi": "अब 1 + 1 जोड़ो: A = 1, B = 1।",
+      "hinglish": "Ab 1 + 1 add karo: A = 1, B = 1."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Inputs are the same, so XOR gives sum = 0.",
+      "hi": "इनपुट समान हैं, तो XOR से सम = 0।",
+      "hinglish": "Inputs same hain, to XOR se sum = 0."
+     },
+     "focus": "xor",
+     "values": {
+      "xor": "0",
+      "sum": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Both are 1, so AND gives carry = 1. Result 10, which is 2.",
+      "hi": "दोनों 1 हैं, तो AND से कैरी = 1। नतीजा 10, यानी 2।",
+      "hinglish": "Dono 1 hain, to AND se carry = 1. Result 10, yaani 2."
+     },
+     "focus": "and",
+     "values": {
+      "and": "1",
+      "carry": "1"
+     }
+    }
+   ]
   },
   {
    "step": 3,

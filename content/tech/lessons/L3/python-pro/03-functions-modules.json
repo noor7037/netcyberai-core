@@ -145,12 +145,154 @@
     "hi": "def with_gst(price, rate=5): फ़ंक्शन बनाता है। बुलाए जाने तक कुछ नहीं चलता।",
     "hinglish": "def with_gst(price, rate=5): function banata hai. Call hone tak kuch nahi chalta."
    },
-   "visual": "anim:def-box",
+   "visual": "diagram",
    "narration": {
     "en": "def with_gst(price, rate=5): defines a function. Nothing runs until it is called.",
     "hi": "def with_gst(price, rate=5): फ़ंक्शन बनाता है। बुलाए जाने तक कुछ नहीं चलता।",
     "hinglish": "def with_gst(price, rate=5): function banata hai. Call hone tak kuch nahi chalta."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "def",
+      "label": {
+       "en": "def with_gst(price, rate=5)",
+       "hi": "def with_gst(price, rate=5)",
+       "hinglish": "def with_gst(price, rate=5)"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "defines the recipe, runs nothing",
+       "hi": "नुस्खा बनाता है, कुछ चलाता नहीं",
+       "hinglish": "recipe banata hai, kuch chalata nahi"
+      }
+     },
+     {
+      "id": "call",
+      "label": {
+       "en": "with_gst(200)",
+       "hi": "with_gst(200)",
+       "hinglish": "with_gst(200)"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "a call runs the body",
+       "hi": "call से body चलती है",
+       "hinglish": "call se body chalti hai"
+      }
+     },
+     {
+      "id": "body",
+      "label": {
+       "en": "function body",
+       "hi": "function body",
+       "hinglish": "function body"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "price + price * rate / 100",
+       "hi": "price + price * rate / 100",
+       "hinglish": "price + price * rate / 100"
+      }
+     },
+     {
+      "id": "ret",
+      "label": {
+       "en": "return value",
+       "hi": "return मान",
+       "hinglish": "return value"
+      },
+      "icon": "📤",
+      "note": {
+       "en": "handed back to the caller",
+       "hi": "बुलाने वाले को वापस मिलता है",
+       "hinglish": "bulane wale ko wapas milta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "def",
+      "call"
+     ],
+     [
+      "body",
+      "ret"
+     ]
+    ],
+    "links": [
+     {
+      "from": "call",
+      "to": "def",
+      "label": {
+       "en": "finds",
+       "hi": "ढूँढता है",
+       "hinglish": "dhoondta hai"
+      }
+     },
+     {
+      "from": "call",
+      "to": "body",
+      "label": {
+       "en": "price=200, rate=5",
+       "hi": "price=200, rate=5",
+       "hinglish": "price=200, rate=5"
+      }
+     },
+     {
+      "from": "body",
+      "to": "ret",
+      "label": {
+       "en": "result",
+       "hi": "नतीजा",
+       "hinglish": "result"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "def only stores the function. Nothing runs yet.",
+      "hi": "def सिर्फ़ function रखता है। अभी कुछ नहीं चलता।",
+      "hinglish": "def sirf function store karta hai. Abhi kuch nahi chalta."
+     },
+     "focus": "def"
+    },
+    {
+     "narration": {
+      "en": "with_gst(200) is the call. Now Python jumps into the function.",
+      "hi": "with_gst(200) call है। अब Python function में जाता है।",
+      "hinglish": "with_gst(200) call hai. Ab Python function ke andar jaata hai."
+     },
+     "focus": "call",
+     "values": {
+      "call": "price=200, rate=5 (default)"
+     }
+    },
+    {
+     "narration": {
+      "en": "The body computes 200 + 200 * 5 / 100.",
+      "hi": "body 200 + 200 * 5 / 100 निकालती है।",
+      "hinglish": "Body 200 + 200 * 5 / 100 nikaalti hai."
+     },
+     "focus": "body",
+     "values": {
+      "body": "200 + 10.0"
+     }
+    },
+    {
+     "narration": {
+      "en": "It returns 210.0 to the caller.",
+      "hi": "यह 210.0 बुलाने वाले को लौटाता है।",
+      "hinglish": "Yeh 210.0 caller ko return karta hai."
+     },
+     "focus": "ret",
+     "values": {
+      "ret": "210.0"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +329,147 @@
     "hi": "import math, from statistics import mean, या अपनी gst.py फ़ाइल से import gst।",
     "hinglish": "import math, from statistics import mean, ya apni gst.py file se import gst."
    },
-   "visual": "anim:import",
+   "visual": "diagram",
    "narration": {
     "en": "import math, from statistics import mean, or import gst from your own gst.py file.",
     "hi": "import math, from statistics import mean, या अपनी gst.py फ़ाइल से import gst।",
     "hinglish": "import math, from statistics import mean, ya apni gst.py file se import gst."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "mine",
+      "label": {
+       "en": "your gst.py",
+       "hi": "तुम्हारी gst.py",
+       "hinglish": "tumhari gst.py"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "a file you wrote: def with_gst",
+       "hi": "तुम्हारी लिखी फ़ाइल: def with_gst",
+       "hinglish": "tumhari likhi file: def with_gst"
+      }
+     },
+     {
+      "id": "std",
+      "label": {
+       "en": "standard library",
+       "hi": "standard library",
+       "hinglish": "standard library"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "math, statistics: ships with Python",
+       "hi": "math, statistics: Python के साथ आती है",
+       "hinglish": "math, statistics: Python ke saath aati hai"
+      }
+     },
+     {
+      "id": "imp",
+      "label": {
+       "en": "import statement",
+       "hi": "import कथन",
+       "hinglish": "import statement"
+      },
+      "icon": "📥",
+      "note": {
+       "en": "finds the module and loads it once",
+       "hi": "module ढूँढकर एक बार लोड करता है",
+       "hinglish": "module dhoondh kar ek baar load karta hai"
+      }
+     },
+     {
+      "id": "prog",
+      "label": {
+       "en": "your program",
+       "hi": "तुम्हारा प्रोग्राम",
+       "hinglish": "tumhara program"
+      },
+      "icon": "🐍",
+      "note": {
+       "en": "uses the names it imported",
+       "hi": "import किए नामों का उपयोग करता है",
+       "hinglish": "import kiye names use karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "mine",
+      "std"
+     ],
+     [
+      "imp"
+     ],
+     [
+      "prog"
+     ]
+    ],
+    "links": [
+     {
+      "from": "mine",
+      "to": "imp",
+      "label": {
+       "en": "import gst",
+       "hi": "import gst",
+       "hinglish": "import gst"
+      }
+     },
+     {
+      "from": "std",
+      "to": "imp",
+      "label": {
+       "en": "from statistics import mean",
+       "hi": "from statistics import mean",
+       "hinglish": "from statistics import mean"
+      }
+     },
+     {
+      "from": "imp",
+      "to": "prog",
+      "label": {
+       "en": "names ready",
+       "hi": "नाम तैयार",
+       "hinglish": "names ready"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "import math loads the whole math module; call math.sqrt(9).",
+      "hi": "import math पूरा math module लाता है; math.sqrt(9) बुलाओ।",
+      "hinglish": "import math poora math module laata hai; math.sqrt(9) bulao."
+     },
+     "focus": "std"
+    },
+    {
+     "narration": {
+      "en": "from statistics import mean brings in just one name.",
+      "hi": "from statistics import mean सिर्फ़ एक नाम लाता है।",
+      "hinglish": "from statistics import mean sirf ek name laata hai."
+     },
+     "focus": "std"
+    },
+    {
+     "narration": {
+      "en": "import gst loads your own gst.py from the same folder.",
+      "hi": "import gst उसी फ़ोल्डर से तुम्हारी अपनी gst.py लाता है।",
+      "hinglish": "import gst usi folder se tumhari apni gst.py laata hai."
+     },
+     "focus": "mine"
+    },
+    {
+     "narration": {
+      "en": "Now the program can call gst.with_gst(200): one function, reused everywhere.",
+      "hi": "अब प्रोग्राम gst.with_gst(200) बुला सकता है: एक function, हर जगह दोबारा इस्तेमाल।",
+      "hinglish": "Ab program gst.with_gst(200) bula sakta hai: ek function, har jagah reuse."
+     },
+     "focus": "prog"
+    }
+   ]
   }
  ],
  "play": {

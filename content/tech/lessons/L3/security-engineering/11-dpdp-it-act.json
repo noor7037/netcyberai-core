@@ -146,12 +146,148 @@
     "hi": "एक ऐप सिर्फ़ क्रिकेट स्कोर दिखाने के लिए आपके संपर्क, स्थान और फ़ोटो माँगता है। DPDP के तहत डेटा बताए उद्देश्य तक सीमित होना चाहिए।",
     "hinglish": "Ek app sirf cricket scores dikhane ke liye tumhare contacts, location aur photos maangta hai. DPDP ke tahat data bataye purpose tak limited hona chahiye."
    },
-   "visual": "anim:permission-pile",
+   "visual": "diagram",
    "narration": {
     "en": "An app asks for your contacts, location and photos just to show cricket scores. Under DPDP, data must be limited to a stated purpose.",
     "hi": "एक ऐप सिर्फ़ क्रिकेट स्कोर दिखाने के लिए आपके संपर्क, स्थान और फ़ोटो माँगता है। DPDP के तहत डेटा बताए उद्देश्य तक सीमित होना चाहिए।",
     "hinglish": "Ek app sirf cricket scores dikhane ke liye tumhare contacts, location aur photos maangta hai. DPDP ke tahat data bataye purpose tak limited hona chahiye."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "cricket-score app",
+       "hi": "क्रिकेट-स्कोर app",
+       "hinglish": "cricket-score app"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "needs only what it shows scores with",
+       "hi": "स्कोर दिखाने भर की ज़रूरत",
+       "hinglish": "score dikhane bhar ki zaroorat"
+      }
+     },
+     {
+      "id": "ask",
+      "label": {
+       "en": "asks for contacts, location, photos",
+       "hi": "संपर्क, लोकेशन, फ़ोटो माँगता है",
+       "hinglish": "contacts, location, photos maangta hai"
+      },
+      "icon": "🙋",
+      "note": {
+       "en": "far more than the purpose",
+       "hi": "उद्देश्य से कहीं ज़्यादा",
+       "hinglish": "purpose se kahin zyada"
+      }
+     },
+     {
+      "id": "purpose",
+      "label": {
+       "en": "stated purpose",
+       "hi": "बताया गया उद्देश्य",
+       "hinglish": "stated purpose"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "show cricket scores",
+       "hi": "क्रिकेट स्कोर दिखाना",
+       "hinglish": "cricket scores dikhana"
+      }
+     },
+     {
+      "id": "limit",
+      "label": {
+       "en": "data limited to purpose",
+       "hi": "डेटा उद्देश्य तक सीमित",
+       "hinglish": "data limited to purpose"
+      },
+      "icon": "✂️",
+      "note": {
+       "en": "collect only what is needed",
+       "hi": "सिर्फ़ ज़रूरी इकट्ठा करो",
+       "hinglish": "sirf zaroori collect karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app",
+      "ask"
+     ],
+     [
+      "purpose",
+      "limit"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "ask",
+      "label": {
+       "en": "requests",
+       "hi": "माँगता है",
+       "hinglish": "maangta hai"
+      }
+     },
+     {
+      "from": "ask",
+      "to": "purpose",
+      "label": {
+       "en": "compare with",
+       "hi": "से तुलना",
+       "hinglish": "se compare"
+      }
+     },
+     {
+      "from": "purpose",
+      "to": "limit",
+      "label": {
+       "en": "DPDP requires",
+       "hi": "DPDP माँगता है",
+       "hinglish": "DPDP maangta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An app only needs to show cricket scores.",
+      "hi": "app को सिर्फ़ क्रिकेट स्कोर दिखाने हैं।",
+      "hinglish": "App ko sirf cricket scores dikhane hain."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "But it asks for contacts, location and photos.",
+      "hi": "पर वह संपर्क, लोकेशन और फ़ोटो माँगता है।",
+      "hinglish": "Par woh contacts, location aur photos maangta hai."
+     },
+     "focus": "ask",
+     "values": {
+      "ask": "3 permissions"
+     }
+    },
+    {
+     "narration": {
+      "en": "The stated purpose is just scores. Nothing above is needed for it.",
+      "hi": "बताया गया उद्देश्य सिर्फ़ स्कोर है। ऊपर कुछ भी इसके लिए नहीं चाहिए।",
+      "hinglish": "Stated purpose sirf scores hai. Upar kuch bhi iske liye nahi chahiye."
+     },
+     "focus": "purpose"
+    },
+    {
+     "narration": {
+      "en": "Under DPDP, data must be limited to the stated purpose.",
+      "hi": "DPDP के तहत डेटा बताए गए उद्देश्य तक सीमित होना चाहिए।",
+      "hinglish": "DPDP ke tahat data stated purpose tak limited hona chahiye."
+     },
+     "focus": "limit"
+    }
+   ]
   },
   {
    "step": 2,
@@ -160,12 +296,154 @@
     "hi": "सहमति स्पष्ट हो और देने जितनी आसानी से वापस ली जा सके। सूचना अंग्रेज़ी या 22 अनुसूचित भारतीय भाषाओं में उपलब्ध हो।",
     "hinglish": "Consent clear ho aur dene jitni aasaani se wapas li ja sake. Notice English ya 22 scheduled Indian languages mein available ho."
    },
-   "visual": "anim:consent-toggle",
+   "visual": "diagram",
    "narration": {
     "en": "Consent must be clear and as easy to withdraw as to give. Notices must be available in English or any of the 22 scheduled Indian languages.",
     "hi": "सहमति स्पष्ट हो और देने जितनी आसानी से वापस ली जा सके। सूचना अंग्रेज़ी या 22 अनुसूचित भारतीय भाषाओं में उपलब्ध हो।",
     "hinglish": "Consent clear ho aur dene jitni aasaani se wapas li ja sake. Notice English ya 22 scheduled Indian languages mein available ho."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "notice",
+      "label": {
+       "en": "clear notice",
+       "hi": "साफ़ सूचना",
+       "hinglish": "clear notice"
+      },
+      "icon": "📢",
+      "note": {
+       "en": "in English or any of the 22 scheduled languages",
+       "hi": "अंग्रेज़ी या 22 अनुसूचित भाषाओं में से किसी में",
+       "hinglish": "English ya 22 scheduled languages mein se kisi mein"
+      }
+     },
+     {
+      "id": "give",
+      "label": {
+       "en": "give consent",
+       "hi": "सहमति दो",
+       "hinglish": "give consent"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "one clear tap",
+       "hi": "एक साफ़ टैप",
+       "hinglish": "ek clear tap"
+      }
+     },
+     {
+      "id": "withdraw",
+      "label": {
+       "en": "withdraw consent",
+       "hi": "सहमति वापस लो",
+       "hinglish": "withdraw consent"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "just as easy as giving",
+       "hi": "देने जितना ही आसान",
+       "hinglish": "dene jitna hi easy"
+      }
+     },
+     {
+      "id": "stop",
+      "label": {
+       "en": "processing stops",
+       "hi": "प्रोसेसिंग रुकती है",
+       "hinglish": "processing stops"
+      },
+      "icon": "🛑",
+      "note": {
+       "en": "company must act on it",
+       "hi": "कंपनी को अमल करना होगा",
+       "hinglish": "company ko amal karna hoga"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "notice",
+      "give"
+     ],
+     [
+      "withdraw",
+      "stop"
+     ]
+    ],
+    "links": [
+     {
+      "from": "notice",
+      "to": "give",
+      "label": {
+       "en": "read, then",
+       "hi": "पढ़कर",
+       "hinglish": "padhkar"
+      }
+     },
+     {
+      "from": "give",
+      "to": "withdraw",
+      "label": {
+       "en": "later",
+       "hi": "बाद में",
+       "hinglish": "baad mein"
+      }
+     },
+     {
+      "from": "withdraw",
+      "to": "stop",
+      "label": {
+       "en": "leads to",
+       "hi": "से होता है",
+       "hinglish": "se hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The company shows a clear notice in a language you understand.",
+      "hi": "कंपनी तुम्हारी समझ की भाषा में साफ़ सूचना दिखाती है।",
+      "hinglish": "Company tumhari samajh ki language mein clear notice dikhati hai."
+     },
+     "focus": "notice"
+    },
+    {
+     "narration": {
+      "en": "You give consent knowingly, with one clear action.",
+      "hi": "तुम जानकर, एक साफ़ क्रिया से सहमति देते हो।",
+      "hinglish": "Tum jaankar, ek clear action se consent dete ho."
+     },
+     "focus": "give",
+     "values": {
+      "give": "consent on"
+     }
+    },
+    {
+     "narration": {
+      "en": "Withdrawing must be as easy as giving: no maze of menus.",
+      "hi": "वापस लेना देने जितना आसान हो: मेनू की भूलभुलैया नहीं।",
+      "hinglish": "Wapas lena dene jitna easy ho: menus ka maze nahi."
+     },
+     "focus": "withdraw",
+     "values": {
+      "withdraw": "as easy as giving"
+     }
+    },
+    {
+     "narration": {
+      "en": "After withdrawal the company must stop processing that data.",
+      "hi": "वापस लेने के बाद कंपनी को वह डेटा प्रोसेस करना बंद करना होगा।",
+      "hinglish": "Wapas lene ke baad company ko woh data process karna band karna hoga."
+     },
+     "focus": "stop",
+     "values": {
+      "stop": "stopped"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -174,12 +452,151 @@
     "hi": "18 से कम किसी के लिए कंपनियों को सत्यापन योग्य अभिभावक सहमति चाहिए, और वे बच्चों को ट्रैक या उन पर विज्ञापन लक्षित नहीं कर सकतीं।",
     "hinglish": "18 se kam kisi ke liye companies ko verifiable parental consent chahiye, aur woh bachchon ko track ya un par ads target nahi kar sakti."
    },
-   "visual": "anim:child-shield",
+   "visual": "diagram",
    "narration": {
     "en": "For anyone under 18, companies need verifiable parental consent, and must not track or target ads at children.",
     "hi": "18 से कम किसी के लिए कंपनियों को सत्यापन योग्य अभिभावक सहमति चाहिए, और वे बच्चों को ट्रैक या उन पर विज्ञापन लक्षित नहीं कर सकतीं।",
     "hinglish": "18 se kam kisi ke liye companies ko verifiable parental consent chahiye, aur woh bachchon ko track ya un par ads target nahi kar sakti."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "child",
+      "label": {
+       "en": "user under 18",
+       "hi": "18 से कम का उपयोगकर्ता",
+       "hinglish": "user under 18"
+      },
+      "icon": "🧒",
+      "note": {
+       "en": "a child in law",
+       "hi": "क़ानून में बच्चा",
+       "hinglish": "law mein bachcha"
+      }
+     },
+     {
+      "id": "parent",
+      "label": {
+       "en": "verifiable parental consent",
+       "hi": "सत्यापन योग्य अभिभावक सहमति",
+       "hinglish": "verifiable parental consent"
+      },
+      "icon": "👨‍👩‍👧",
+      "note": {
+       "en": "required before processing",
+       "hi": "प्रोसेसिंग से पहले आवश्यक",
+       "hinglish": "processing se pehle zaroori"
+      }
+     },
+     {
+      "id": "co",
+      "label": {
+       "en": "company",
+       "hi": "कंपनी",
+       "hinglish": "company"
+      },
+      "icon": "🏢",
+      "note": {
+       "en": "must obtain it first",
+       "hi": "पहले यह लेनी होगी",
+       "hinglish": "pehle yeh leni hogi"
+      }
+     },
+     {
+      "id": "noads",
+      "label": {
+       "en": "no tracking, no targeted ads",
+       "hi": "कोई ट्रैकिंग नहीं, लक्षित विज्ञापन नहीं",
+       "hinglish": "no tracking, no targeted ads"
+      },
+      "icon": "🚫",
+      "note": {
+       "en": "not allowed for children",
+       "hi": "बच्चों के लिए मना",
+       "hinglish": "bachchon ke liye mana"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "child",
+      "parent"
+     ],
+     [
+      "co",
+      "noads"
+     ]
+    ],
+    "links": [
+     {
+      "from": "co",
+      "to": "parent",
+      "label": {
+       "en": "asks",
+       "hi": "माँगती है",
+       "hinglish": "maangti hai"
+      }
+     },
+     {
+      "from": "parent",
+      "to": "child",
+      "label": {
+       "en": "protects",
+       "hi": "सुरक्षित करती है",
+       "hinglish": "protect karti hai"
+      }
+     },
+     {
+      "from": "co",
+      "to": "noads",
+      "label": {
+       "en": "must not",
+       "hi": "नहीं कर सकती",
+       "hinglish": "nahi kar sakti"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Anyone under 18 is treated as a child under the law.",
+      "hi": "18 से कम कोई भी क़ानून में बच्चा माना जाता है।",
+      "hinglish": "18 se kam koi bhi law mein bachcha maana jaata hai."
+     },
+     "focus": "child"
+    },
+    {
+     "narration": {
+      "en": "A company that wants their data must act first.",
+      "hi": "जो कंपनी उनका डेटा चाहती है उसे पहले कदम उठाना होगा।",
+      "hinglish": "Jo company unka data chahti hai use pehle action lena hoga."
+     },
+     "focus": "co"
+    },
+    {
+     "narration": {
+      "en": "It needs verifiable consent from a parent or guardian.",
+      "hi": "इसे माता-पिता या अभिभावक की सत्यापन योग्य सहमति चाहिए।",
+      "hinglish": "Ise parent ya guardian ki verifiable consent chahiye."
+     },
+     "focus": "parent",
+     "values": {
+      "parent": "verified"
+     }
+    },
+    {
+     "narration": {
+      "en": "It must not track children or target ads at them.",
+      "hi": "वह बच्चों को ट्रैक नहीं कर सकती और न उन्हें लक्षित विज्ञापन दे सकती है।",
+      "hinglish": "Woh bachchon ko track nahi kar sakti aur na unhe targeted ads de sakti hai."
+     },
+     "focus": "noads",
+     "values": {
+      "noads": "not allowed"
+     }
+    }
+   ]
   },
   {
    "step": 4,
@@ -188,12 +605,148 @@
     "hi": "लीक की सूचना बोर्ड और प्रभावित लोगों को देनी होगी। डेटा न बचाने पर जुर्माना प्रति उल्लंघन ₹250 करोड़ तक।",
     "hinglish": "Breaches ki report Board aur affected logon ko deni hogi. Data na bachane par penalty per breach ₹250 crore tak."
    },
-   "visual": "anim:penalty-scale",
+   "visual": "diagram",
    "narration": {
     "en": "Breaches must be reported to the Board and to affected people. Penalties reach ₹250 crore per breach for failing to protect data.",
     "hi": "लीक की सूचना बोर्ड और प्रभावित लोगों को देनी होगी। डेटा न बचाने पर जुर्माना प्रति उल्लंघन ₹250 करोड़ तक।",
     "hinglish": "Breaches ki report Board aur affected logon ko deni hogi. Data na bachane par penalty per breach ₹250 crore tak."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "breach",
+      "label": {
+       "en": "data breach",
+       "hi": "डेटा उल्लंघन",
+       "hinglish": "data breach"
+      },
+      "icon": "💥",
+      "note": {
+       "en": "personal data exposed",
+       "hi": "निजी डेटा उजागर",
+       "hinglish": "personal data exposed"
+      }
+     },
+     {
+      "id": "board",
+      "label": {
+       "en": "report to the Board",
+       "hi": "Board को रिपोर्ट",
+       "hinglish": "report to the Board"
+      },
+      "icon": "🏛️",
+      "note": {
+       "en": "the Data Protection Board",
+       "hi": "डेटा संरक्षण बोर्ड",
+       "hinglish": "Data Protection Board"
+      }
+     },
+     {
+      "id": "people",
+      "label": {
+       "en": "tell affected people",
+       "hi": "प्रभावित लोगों को बताओ",
+       "hinglish": "tell affected people"
+      },
+      "icon": "👥",
+      "note": {
+       "en": "so they can protect themselves",
+       "hi": "ताकि वे खुद को बचा सकें",
+       "hinglish": "taaki woh khud ko bacha sakein"
+      }
+     },
+     {
+      "id": "fine",
+      "label": {
+       "en": "penalty up to ₹250 crore",
+       "hi": "दंड ₹250 करोड़ तक",
+       "hinglish": "penalty up to ₹250 crore"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "for failing to protect data",
+       "hi": "डेटा की रक्षा न करने पर",
+       "hinglish": "data ki raksha na karne par"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "breach",
+      "board",
+      "people"
+     ],
+     [
+      "fine"
+     ]
+    ],
+    "links": [
+     {
+      "from": "breach",
+      "to": "board",
+      "label": {
+       "en": "must report",
+       "hi": "रिपोर्ट करनी होगी",
+       "hinglish": "report karni hogi"
+      }
+     },
+     {
+      "from": "breach",
+      "to": "people",
+      "label": {
+       "en": "must tell",
+       "hi": "बताना होगा",
+       "hinglish": "batana hoga"
+      }
+     },
+     {
+      "from": "breach",
+      "to": "fine",
+      "label": {
+       "en": "if safeguards missing",
+       "hi": "सुरक्षा उपाय न हों तो",
+       "hinglish": "safeguards na hon to"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A breach exposes personal data.",
+      "hi": "उल्लंघन निजी डेटा उजागर करता है।",
+      "hinglish": "Breach personal data expose karta hai."
+     },
+     "focus": "breach"
+    },
+    {
+     "narration": {
+      "en": "The company must report it to the Data Protection Board.",
+      "hi": "कंपनी को इसे डेटा संरक्षण बोर्ड को बताना होगा।",
+      "hinglish": "Company ko ise Data Protection Board ko batana hoga."
+     },
+     "focus": "board"
+    },
+    {
+     "narration": {
+      "en": "It must also tell the affected people.",
+      "hi": "उसे प्रभावित लोगों को भी बताना होगा।",
+      "hinglish": "Use affected people ko bhi batana hoga."
+     },
+     "focus": "people"
+    },
+    {
+     "narration": {
+      "en": "Failing to protect data can cost up to ₹250 crore per breach.",
+      "hi": "डेटा की रक्षा में चूक पर प्रति उल्लंघन ₹250 करोड़ तक का दंड हो सकता है।",
+      "hinglish": "Data ki raksha mein chook par per breach ₹250 crore tak ka penalty ho sakta hai."
+     },
+     "focus": "fine",
+     "values": {
+      "fine": "up to ₹250 crore"
+     }
+    }
+   ]
   }
  ],
  "play": {

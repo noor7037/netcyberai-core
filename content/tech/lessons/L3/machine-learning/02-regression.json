@@ -140,12 +140,186 @@
     "hi": "बिंदु पढ़ाई के घंटे बनाम अंक दिखाते हैं। हमें वह रेखा चाहिए जो सबके सबसे पास से गुज़रे।",
     "hinglish": "Points padhai ke ghante vs marks dikhate hain. Hume woh line chahiye jo sabke sabse paas se guzre."
    },
-   "visual": "anim:scatter-line",
+   "visual": "diagram",
    "narration": {
     "en": "Points show study hours vs marks. We want the line that passes closest to all of them.",
     "hi": "बिंदु पढ़ाई के घंटे बनाम अंक दिखाते हैं। हमें वह रेखा चाहिए जो सबके सबसे पास से गुज़रे।",
     "hinglish": "Points padhai ke ghante vs marks dikhate hain. Hume woh line chahiye jo sabke sabse paas se guzre."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "label": {
+       "en": "Data points",
+       "hi": "डेटा बिंदु",
+       "hinglish": "Data points"
+      },
+      "icon": "🔵",
+      "note": {
+       "en": "hours (x) vs marks (y)",
+       "hi": "घंटे (x) बनाम अंक (y)",
+       "hinglish": "hours (x) vs marks (y)"
+      }
+     },
+     {
+      "id": "line",
+      "label": {
+       "en": "Candidate line",
+       "hi": "प्रत्याशी रेखा",
+       "hinglish": "Candidate line"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "y = m·x + c",
+       "hi": "y = m·x + c",
+       "hinglish": "y = m·x + c"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "Errors",
+       "hi": "त्रुटियाँ",
+       "hinglish": "Errors"
+      },
+      "icon": "↕️",
+      "note": {
+       "en": "vertical gap per point",
+       "hi": "हर बिंदु की ऊर्ध्वाधर दूरी",
+       "hinglish": "har point ka vertical gap"
+      }
+     },
+     {
+      "id": "loss",
+      "label": {
+       "en": "Squared-error loss",
+       "hi": "वर्ग-त्रुटि लॉस",
+       "hinglish": "Squared-error loss"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "sum of gaps squared",
+       "hi": "दूरियों के वर्गों का जोड़",
+       "hinglish": "gaps ke squares ka sum"
+      }
+     },
+     {
+      "id": "best",
+      "label": {
+       "en": "Best-fit line",
+       "hi": "सर्वश्रेष्ठ रेखा",
+       "hinglish": "Best-fit line"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "smallest loss",
+       "hi": "सबसे कम लॉस",
+       "hinglish": "smallest loss"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "data",
+      "line",
+      "err"
+     ],
+     [
+      "loss",
+      "best"
+     ]
+    ],
+    "links": [
+     {
+      "from": "data",
+      "to": "line",
+      "label": {
+       "en": "draw a",
+       "hi": "खींचो",
+       "hinglish": "draw a"
+      }
+     },
+     {
+      "from": "line",
+      "to": "err",
+      "label": {
+       "en": "measure",
+       "hi": "मापो",
+       "hinglish": "measure"
+      }
+     },
+     {
+      "from": "err",
+      "to": "loss",
+      "label": {
+       "en": "square and add",
+       "hi": "वर्ग करके जोड़ो",
+       "hinglish": "square karke add karo"
+      }
+     },
+     {
+      "from": "loss",
+      "to": "best",
+      "label": {
+       "en": "adjust m, c to shrink",
+       "hi": "m, c बदलकर घटाओ",
+       "hinglish": "m, c badalkar kam karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each dot is one student: hours studied across, marks up.",
+      "hi": "हर बिंदु एक छात्र है: आड़े घंटे, खड़े अंक।",
+      "hinglish": "Har dot ek student hai: across hours, up marks।"
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "Start with any line, say with a poor slope m and intercept c.",
+      "hi": "किसी भी रेखा से शुरू करो, जैसे खराब ढलान m और अंतःखंड c से।",
+      "hinglish": "Kisi bhi line se start karo, jaise poor slope m aur intercept c se।"
+     },
+     "focus": "line",
+     "values": {
+      "line": "m=2, c=10"
+     }
+    },
+    {
+     "narration": {
+      "en": "For each point, measure the vertical gap between line and dot.",
+      "hi": "हर बिंदु के लिए रेखा और बिंदु के बीच की ऊर्ध्वाधर दूरी मापो।",
+      "hinglish": "Har point ke liye line aur dot ke beech ka vertical gap measure karo।"
+     },
+     "focus": "err"
+    },
+    {
+     "narration": {
+      "en": "Square the gaps and add them: one number for how bad the line is.",
+      "hi": "दूरियों का वर्ग करके जोड़ो: रेखा कितनी खराब है, इसका एक संख्या।",
+      "hinglish": "Gaps ka square karke add karo: line kitni buri hai uska ek number।"
+     },
+     "focus": "loss",
+     "values": {
+      "loss": "high"
+     }
+    },
+    {
+     "narration": {
+      "en": "Adjusting m and c until this loss is smallest gives the best-fit line.",
+      "hi": "m और c तब तक बदलो जब यह लॉस सबसे कम हो, यही सर्वश्रेष्ठ रेखा है।",
+      "hinglish": "m aur c tab tak badlo jab yeh loss smallest ho, wahi best-fit line hai।"
+     },
+     "focus": "best",
+     "values": {
+      "best": "loss low"
+     }
+    }
+   ]
   },
   {
    "step": 2,

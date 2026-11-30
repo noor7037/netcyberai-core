@@ -176,12 +176,154 @@
     "hi": "लैब में पीले नियम और सीखने वाले दिमाग़ के बीच बदलो, और दोनों को छह आमों पर जाँचो।",
     "hinglish": "Lab mein yellow rule aur learning brain ke beech switch karo, aur dono ko chhe aamon pe test karo."
    },
-   "visual": "lab:ai-lab#learn",
+   "visual": "diagram",
    "narration": {
     "en": "Then add examples so the learner beats the rule.",
     "hi": "फिर उदाहरण जोड़ो ताकि सीखने वाला नियम को हरा दे।",
     "hinglish": "Phir examples jodo taaki learner rule ko hara de."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "rule",
+      "label": {
+       "en": "Fixed rule",
+       "hi": "तय नियम",
+       "hinglish": "Fixed rule"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "a person writes: yellow = ripe",
+       "hi": "इंसान लिखता है: पीला = पका",
+       "hinglish": "insaan likhta hai: yellow = ripe"
+      }
+     },
+     {
+      "id": "data",
+      "label": {
+       "en": "Examples",
+       "hi": "उदाहरण",
+       "hinglish": "Examples"
+      },
+      "icon": "🥭",
+      "note": {
+       "en": "mangoes with the right answer",
+       "hi": "सही उत्तर वाले आम",
+       "hinglish": "sahi answer wale aam"
+      }
+     },
+     {
+      "id": "learner",
+      "label": {
+       "en": "Learner",
+       "hi": "सीखने वाला मॉडल",
+       "hinglish": "Learner (model)"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "finds the pattern itself",
+       "hi": "पैटर्न खुद ढूँढता है",
+       "hinglish": "pattern khud dhoondhta hai"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "Test on 6 mangoes",
+       "hi": "6 आमों पर जाँच",
+       "hinglish": "6 aamon par test"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "compare both on new mangoes",
+       "hi": "दोनों को नए आमों पर परखो",
+       "hinglish": "dono ko naye aamon par parkho"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "rule",
+      "test"
+     ],
+     [
+      "data",
+      "learner"
+     ]
+    ],
+    "links": [
+     {
+      "from": "rule",
+      "to": "test",
+      "label": {
+       "en": "Same 6 mangoes",
+       "hi": "वही 6 आम",
+       "hinglish": "wahi 6 aam"
+      }
+     },
+     {
+      "from": "data",
+      "to": "learner",
+      "label": {
+       "en": "learns from examples",
+       "hi": "उदाहरणों से सीखता है",
+       "hinglish": "examples se seekhta hai"
+      }
+     },
+     {
+      "from": "learner",
+      "to": "test",
+      "label": {
+       "en": "tested too",
+       "hi": "इसकी भी जाँच",
+       "hinglish": "iska bhi test"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The yellow rule is fixed: it calls every yellow mango ripe, even a raw yellow one.",
+      "hi": "पीले वाला नियम तय है: वह हर पीले आम को पका कहता है, कच्चा पीला भी।",
+      "hinglish": "Yellow rule fixed hai: woh har yellow aam ko ripe kehta hai, raw yellow bhi."
+     },
+     "focus": "rule",
+     "values": {
+      "rule": "4 of 6 right"
+     }
+    },
+    {
+     "narration": {
+      "en": "The learner is given examples: mangoes with colour, softness and the true label.",
+      "hi": "सीखने वाले को उदाहरण मिलते हैं: रंग, नरमी और सही लेबल वाले आम।",
+      "hinglish": "Learner ko examples milte hain: colour, softness aur sahi label wale aam."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "With few examples it also makes mistakes, but each new example improves it.",
+      "hi": "कम उदाहरणों में यह भी गलती करता है, पर हर नया उदाहरण इसे सुधारता है।",
+      "hinglish": "Kam examples mein yeh bhi galti karta hai, par har naya example ise sudharta hai."
+     },
+     "focus": "learner",
+     "values": {
+      "learner": "3 → 6 of 6 right"
+     }
+    },
+    {
+     "narration": {
+      "en": "Test both on the same six mangoes: with enough examples the learner beats the rule.",
+      "hi": "दोनों को वही छह आम दो: काफी उदाहरणों के बाद सीखने वाला नियम से बेहतर निकलता है।",
+      "hinglish": "Dono ko wahi chhe aam do: kaafi examples ke baad learner rule se behtar nikalta hai."
+     },
+     "focus": "test",
+     "values": {
+      "test": "learner wins"
+     }
+    }
+   ]
   }
  ],
  "play": {

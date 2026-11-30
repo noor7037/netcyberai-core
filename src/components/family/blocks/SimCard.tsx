@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Words } from '@/lib/family/fill';
 import { simMode, type ElabSim } from '@/lib/family/sim-hosts';
 import { LabLinkCard } from './LabLinkCard';
@@ -15,12 +15,27 @@ const NAMES = SIM_SOURCE_NAMES;
 
 export function SimCard({ sim, w }: { sim: ElabSim; w: Words }) {
   const [open, setOpen] = useState(false);
+  // C560: the simulation can fill the whole screen, where the phone or browser allows it.
+  const box = useRef<HTMLDivElement>(null);
+  const [canFull, setCanFull] = useState(false);
+  useEffect(() => setCanFull(typeof document !== 'undefined' && !!document.fullscreenEnabled), []);
+  const full = () => {
+    box.current?.requestFullscreen?.().catch(() => undefined);
+  };
   const from = NAMES[sim.source] ?? sim.source;
   if (simMode(sim) === 'link') return <LabLinkCard sim={sim} from={from} w={w} />;
   return (
     <section data-elab-sim={sim.source} aria-label={w['fam.elab.trySim']} className="flex flex-col gap-2">
-      <h4 className="text-sm font-extrabold text-slate">{w['fam.elab.trySim']}</h4>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-sm font-extrabold text-slate">{w['fam.elab.trySim']}</h4>
+        {open && canFull && (
+          <button type="button" data-elab-sim-full onClick={full} className="fam-press min-h-[44px] rounded-full bg-white px-4 text-sm font-bold text-ink ring-1 ring-ink/20">
+            {w['fam.elab.simFull']}
+          </button>
+        )}
+      </div>
       {/* 18 Nov 2026: a wide 16:9 lab, never a tall box. */}
+      <div ref={box} className="bg-paper [&:fullscreen_[data-media-frame]]:aspect-auto [&:fullscreen_[data-media-frame]]:h-full">
       <MediaFrame>
         {open ? (
             <iframe
@@ -49,6 +64,7 @@ export function SimCard({ sim, w }: { sim: ElabSim; w: Words }) {
             </button>
           )}
       </MediaFrame>
+      </div>
       <p className="text-xs text-slate/80">
         {w['fam.elab.simFrom']}{' '}
         <a href={sim.page} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-1 underline">

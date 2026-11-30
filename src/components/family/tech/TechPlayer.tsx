@@ -14,6 +14,7 @@ import { stopLine } from '@/components/family/voice/lineVoice';
 import { SeeVisual } from './SeeVisual';
 import { readLines } from './read-lines';
 import { useGuide } from './useGuide';
+import { handOffScroll } from './scroll-handoff';
 
 // One lesson on ONE page (C558, the founder's ask): no tabs. Top to bottom: the lesson's own opening and a prediction,
 // then each idea explained first and its picture right after it (the beats light the part being explained), the deeper
@@ -21,8 +22,25 @@ import { useGuide } from './useGuide';
 // teach-back and the practice questions. One "Listen to the whole lesson" reads the page in that order (Guided Teacher
 // Mode): the page follows the voice, the part being read is marked, and a tap on any part moves the reading there.
 
-function shuffled(count: number): number[] {
-  return Array.from({ length: count }, (_, index) => index).sort((left, right) => ((left * 7 + 3) % Math.max(count, 1)) - ((right * 7 + 3) % Math.max(count, 1)));
+// C560: a fresh order each time the lesson opens (the old fixed formula left 7 choices in their written order), never the
+// written order itself when there is more than one choice. `seed` is 0 on the server and on the first paint.
+export function shuffled(count: number, seed: number): number[] {
+  const order = Array.from({ length: count }, (_, index) => index);
+  if (count < 2) return order;
+  let state = (seed >>> 0) || 0x9e3779b9;
+  const next = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let i = count - 1; i > 0; i -= 1) {
+    const j = Math.floor(next() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  if (order.every((value, index) => value === index)) order.push(order.shift()!);
+  return order;
 }
 
 function matchColumns(question: TechQuestion): { lefts: unknown[]; rights: unknown[] } | null {
@@ -68,6 +86,19 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
   const [captions, setCaptions] = useState(true);
   const [reading, setReading] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
+  // C560: a swipe on the lab moves the page once the lab has nothing left to scroll (./scroll-handoff.ts).
+  const handoff = useRef<(() => void) | null>(null);
+  const chainScroll = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+    handoff.current?.();
+    handoff.current = null;
+    try {
+      const inner = event.currentTarget.contentWindow;
+      if (inner?.document) handoff.current = handOffScroll(inner, window, window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch {
+      // A lab on another origin keeps the browser's own behaviour.
+    }
+  };
+  useEffect(() => () => handoff.current?.(), []);
   const questions = lesson.try?.questions ?? [];
   const level = lesson.level === 1 || lesson.level === 2 || lesson.level === 3 ? lesson.level : 2;
   const say = (value: unknown) => named(pick(lang, value), personal.name);
@@ -193,7 +224,9 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
   };
 
   const question = questions[qi];
-  const orderSeed = useMemo(() => (question?.type === 'order' && Array.isArray(question.options) ? shuffled(question.options.length) : []), [question]);
+  const [seed, setSeed] = useState(0);
+  useEffect(() => setSeed(Math.floor(Math.random() * 4294967296)), []);
+  const orderSeed = useMemo(() => (question?.type === 'order' && Array.isArray(question.options) ? shuffled(question.options.length, seed) : []), [question, seed]);
 
   useEffect(() => {
     if (!question || answers[question.id] != null) return;
@@ -338,7 +371,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
             <span className="tl-pill tl-pill-lab">{`🧪 ${tw(lang, 'labNow')}`}</span>
             <p className="tl-analogy" data-to-play>{toPlayLine(lesson.id, lang, personal.name)}</p>
             <h3>{say(lesson.play?.goal) || tw(lang, 'play')}</h3>
-            <iframe ref={frame} className="tl-labframe" title={say(lesson.play?.goal) || tw(lang, 'play')} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen" src={labSrc} />
+            <iframe ref={frame} onLoad={chainScroll} className="tl-labframe" title={say(lesson.play?.goal) || tw(lang, 'play')} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms" allow="fullscreen" src={labSrc} />
             <a className="tl-chip tl-press" href={labSrc.replace('&embed=1', '')} target="_blank" rel="noopener">{tw(lang, 'labFull')}</a>
           </section>
         )}
@@ -390,6 +423,7 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
         <h2 className="tl-practice-title" data-practice>{`🎯 ${tw(lang, 'practice')}`}</h2>
         {!finished && question && (
           <QuestionCard
+            seed={seed}
             lang={lang}
             question={question}
             index={qi}
@@ -458,7 +492,8 @@ export function TechPlayer({ lesson, strand, nextKey, backHref, initialLang, voi
   );
 }
 
-function QuestionCard({ lang, question, index, total, mission, name, praise, answer, result, confirmed, busy, onAnswer, onCheck, onNext }: {
+function QuestionCard({ seed, lang, question, index, total, mission, name, praise, answer, result, confirmed, busy, onAnswer, onCheck, onNext }: {
+  seed: number;
   lang: TechLang;
   name: string;
   praise: string | null;
@@ -477,7 +512,7 @@ function QuestionCard({ lang, question, index, total, mission, name, praise, ans
   const checked = !!result;
   const options = Array.isArray(question.options) ? question.options : [];
   const columns = matchColumns(question);
-  const perm = columns ? shuffled(columns.rights.length) : [];
+  const perm = columns ? shuffled(columns.rights.length, seed) : [];
   return (
     <>
       {mission && (

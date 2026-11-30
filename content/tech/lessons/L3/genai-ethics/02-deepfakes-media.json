@@ -139,12 +139,195 @@
     "hi": "एक वायरल क्लिप में एक क्रिकेटर सट्टेबाज़ी ऐप का प्रचार करता दिखता है। होंठ थोड़े बेमेल हैं, और आवाज़ में साँस नहीं।",
     "hinglish": "Viral clip mein ek cricketer betting app endorse karta dikhta hai. Hothon ka sync thoda galat hai, aur awaaz mein saans nahi."
    },
-   "visual": "anim:deepfake-clues",
+   "visual": "diagram",
    "narration": {
     "en": "A viral clip shows a cricketer endorsing a betting app. His lips are slightly out of sync, and the voice has no breaths.",
     "hi": "एक वायरल क्लिप में एक क्रिकेटर सट्टेबाज़ी ऐप का प्रचार करता दिखता है। होंठ थोड़े बेमेल हैं, और आवाज़ में साँस नहीं।",
     "hinglish": "Viral clip mein ek cricketer betting app endorse karta dikhta hai. Hothon ka sync thoda galat hai, aur awaaz mein saans nahi."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "clip",
+      "label": {
+       "en": "Viral clip",
+       "hi": "वायरल क्लिप",
+       "hinglish": "Viral clip"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "cricketer 'endorses' a betting app",
+       "hi": "क्रिकेटर 'बेटिंग ऐप' का प्रचार करता है",
+       "hinglish": "cricketer betting app ko 'endorse' karta hai"
+      }
+     },
+     {
+      "id": "lips",
+      "label": {
+       "en": "Lip sync",
+       "hi": "होंठ मिलान",
+       "hinglish": "Lip sync"
+      },
+      "icon": "👄",
+      "note": {
+       "en": "mouth slightly off the sound",
+       "hi": "होंठ आवाज़ से थोड़े अलग",
+       "hinglish": "mouth sound se thoda off"
+      }
+     },
+     {
+      "id": "voice",
+      "label": {
+       "en": "Voice",
+       "hi": "आवाज़",
+       "hinglish": "Voice"
+      },
+      "icon": "🎙️",
+      "note": {
+       "en": "no breaths, flat rhythm",
+       "hi": "साँसें नहीं, सपाट लय",
+       "hinglish": "no breaths, flat rhythm"
+      }
+     },
+     {
+      "id": "src",
+      "label": {
+       "en": "Source check",
+       "hi": "स्रोत जाँच",
+       "hinglish": "Source check"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "does his official page say it?",
+       "hi": "क्या उनके आधिकारिक पेज पर है?",
+       "hinglish": "kya official page par hai?"
+      }
+     },
+     {
+      "id": "verdict",
+      "label": {
+       "en": "Verdict",
+       "hi": "निष्कर्ष",
+       "hinglish": "Verdict"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "treat as fake until verified",
+       "hi": "सत्यापित होने तक नकली मानो",
+       "hinglish": "verify hone tak fake maano"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "clip",
+      "lips",
+      "voice"
+     ],
+     [
+      "src",
+      "verdict"
+     ]
+    ],
+    "links": [
+     {
+      "from": "clip",
+      "to": "lips",
+      "label": {
+       "en": "look at",
+       "hi": "देखो",
+       "hinglish": "dekho"
+      }
+     },
+     {
+      "from": "clip",
+      "to": "voice",
+      "label": {
+       "en": "listen to",
+       "hi": "सुनो",
+       "hinglish": "suno"
+      }
+     },
+     {
+      "from": "lips",
+      "to": "src",
+      "label": {
+       "en": "clue 1 →",
+       "hi": "संकेत 1 →",
+       "hinglish": "clue 1 →"
+      }
+     },
+     {
+      "from": "voice",
+      "to": "src",
+      "label": {
+       "en": "clue 2 →",
+       "hi": "संकेत 2 →",
+       "hinglish": "clue 2 →"
+      }
+     },
+     {
+      "from": "src",
+      "to": "verdict",
+      "label": {
+       "en": "then decide",
+       "hi": "फिर तय करो",
+       "hinglish": "phir decide karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A cricketer seems to push a betting app, which is a classic scam setup.",
+      "hi": "क्रिकेटर बेटिंग ऐप का प्रचार करता दिखता है, जो ठगी का पुराना तरीका है।",
+      "hinglish": "Cricketer betting app promote karta dikhta hai, jo scam ka classic setup hai।"
+     },
+     "focus": "clip"
+    },
+    {
+     "narration": {
+      "en": "Clue one: the lips drift slightly out of sync with the words.",
+      "hi": "संकेत एक: होंठ शब्दों से थोड़े बेमेल हैं।",
+      "hinglish": "Clue ek: lips words se thode out of sync hain।"
+     },
+     "focus": "lips",
+     "values": {
+      "lips": "off by a beat"
+     }
+    },
+    {
+     "narration": {
+      "en": "Clue two: the voice never pauses to breathe, as synthetic speech often does.",
+      "hi": "संकेत दो: आवाज़ साँस लेने को कभी नहीं रुकती, जैसा बनावटी आवाज़ में अक्सर होता है।",
+      "hinglish": "Clue do: voice saans lene ke liye kabhi nahi rukti, jaisa synthetic speech mein aksar hota hai।"
+     },
+     "focus": "voice",
+     "values": {
+      "voice": "no breaths"
+     }
+    },
+    {
+     "narration": {
+      "en": "Clues only raise suspicion; check whether his own verified accounts posted it.",
+      "hi": "संकेत सिर्फ़ शक बढ़ाते हैं; देखो कि उनके सत्यापित खातों ने इसे डाला या नहीं।",
+      "hinglish": "Clues sirf shak badhate hain; dekho unke verified accounts ne post kiya ya nahi।"
+     },
+     "focus": "src",
+     "values": {
+      "src": "not found"
+     }
+    },
+    {
+     "narration": {
+      "en": "No trusted source: treat it as a deepfake and do not share or pay.",
+      "hi": "कोई भरोसेमंद स्रोत नहीं: इसे डीपफ़ेक मानो, शेयर या भुगतान मत करो।",
+      "hinglish": "Koi trusted source nahi: ise deepfake maano, share ya payment mat karo।"
+     },
+     "focus": "verdict"
+    }
+   ]
   },
   {
    "step": 2,

@@ -148,12 +148,171 @@
     "hi": "चरण 1: मॉडल पाठ का विशाल पुस्तकालय पढ़ता है और एक कौशल सीखता है — अगला शब्द अनुमानित करना। लैब में यह कौशल आज़माओ।",
     "hinglish": "Stage 1: model text ki huge library padhta hai aur ek skill seekhta hai — agla word predict karna. Lab mein yeh skill try karo."
    },
-   "visual": "lab:ai-lab#words",
+   "visual": "diagram",
    "narration": {
     "en": "A chatbot is a very large next-word predictor.",
     "hi": "चैटबॉट एक बहुत बड़ा अगला-शब्द अनुमानक है।",
     "hinglish": "Chatbot ek bahut bada next-word predictor hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "library",
+      "label": {
+       "en": "Training text",
+       "hi": "ट्रेनिंग टेक्स्ट",
+       "hinglish": "Training text"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "a huge library of books, websites and articles",
+       "hi": "किताबों, वेबसाइटों और लेखों की विशाल लाइब्रेरी",
+       "hinglish": "books, websites aur articles ki huge library"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Language model",
+       "hi": "लैंग्वेज मॉडल",
+       "hinglish": "Language model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "stores patterns of which words follow which",
+       "hi": "कौन से शब्द किसके बाद आते हैं, उसके पैटर्न रखता है",
+       "hinglish": "patterns rakhta hai ki kaun se words kiske baad aate hain"
+      }
+     },
+     {
+      "id": "word",
+      "label": {
+       "en": "Next word",
+       "hi": "अगला शब्द",
+       "hinglish": "Next word"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "the most likely word is picked",
+       "hi": "सबसे संभावित शब्द चुना जाता है",
+       "hinglish": "sabse likely word chuna jaata hai"
+      }
+     },
+     {
+      "id": "prompt",
+      "label": {
+       "en": "Your prompt",
+       "hi": "आपका प्रॉम्प्ट",
+       "hinglish": "Your prompt"
+      },
+      "icon": "✍️",
+      "note": {
+       "en": "the words typed so far",
+       "hi": "अब तक लिखे शब्द",
+       "hinglish": "ab tak likhe words"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "library",
+      "model",
+      "word"
+     ],
+     [
+      "prompt"
+     ]
+    ],
+    "links": [
+     {
+      "from": "library",
+      "to": "model",
+      "label": {
+       "en": "learns patterns",
+       "hi": "पैटर्न सीखता है",
+       "hinglish": "patterns seekhta hai"
+      }
+     },
+     {
+      "from": "prompt",
+      "to": "model",
+      "label": {
+       "en": "your words go in",
+       "hi": "आपके शब्द अंदर जाते हैं",
+       "hinglish": "aapke words andar jaate hain"
+      }
+     },
+     {
+      "from": "model",
+      "to": "word",
+      "label": {
+       "en": "predicts",
+       "hi": "अनुमान लगाता है",
+       "hinglish": "predict karta hai"
+      }
+     },
+     {
+      "from": "word",
+      "to": "prompt",
+      "label": {
+       "en": "added, then repeat",
+       "hi": "जुड़ता है, फिर दोहराओ",
+       "hinglish": "judta hai, phir repeat"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Stage 1: the model reads a huge library of text.",
+      "hi": "चरण 1: मॉडल पाठ की विशाल लाइब्रेरी पढ़ता है।",
+      "hinglish": "Stage 1: model text ki huge library padhta hai."
+     },
+     "focus": "library"
+    },
+    {
+     "narration": {
+      "en": "From it, it learns one skill: which word is likely to come next.",
+      "hi": "इससे वह एक हुनर सीखता है: आगे कौन सा शब्द आने की संभावना है।",
+      "hinglish": "Isse woh ek skill seekhta hai: aage kaun sa word aane ki sambhavna hai."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "You type \"The sun rises in the\".",
+      "hi": "आप लिखते हैं \"The sun rises in the\"।",
+      "hinglish": "Aap likhte hain \"The sun rises in the\"."
+     },
+     "focus": "prompt",
+     "values": {
+      "prompt": "The sun rises in the"
+     }
+    },
+    {
+     "narration": {
+      "en": "The model picks a likely next word, such as \"east\".",
+      "hi": "मॉडल एक संभावित अगला शब्द चुनता है, जैसे \"east\"।",
+      "hinglish": "Model ek likely next word chunta hai, jaise \"east\"."
+     },
+     "focus": "word",
+     "values": {
+      "word": "east"
+     }
+    },
+    {
+     "narration": {
+      "en": "The word is added to the text and the loop repeats, one word at a time.",
+      "hi": "शब्द पाठ में जुड़ जाता है और चक्र दोहराता है, एक बार में एक शब्द।",
+      "hinglish": "Word text mein judta hai aur loop repeat hota hai, ek time par ek word."
+     },
+     "focus": "prompt",
+     "values": {
+      "prompt": "The sun rises in the east"
+     }
+    }
+   ]
   },
   {
    "step": 2,

@@ -146,12 +146,189 @@
     "hi": "IPv4 पता 32 बिट का होता है, चार संख्याओं (0–255) में लिखा: 192.168.1.37। इससे लगभग 4.3 अरब पते बनते हैं — धरती के लोगों से भी कम।",
     "hinglish": "IPv4 address 32 bits ka hota hai, chaar numbers (0–255) mein likha: 192.168.1.37. Isse lagbhag 4.3 billion addresses bante hain — duniya ke logon se bhi kam."
    },
-   "visual": "anim:ipv4-bits",
+   "visual": "diagram",
    "narration": {
     "en": "An IPv4 address is 32 bits, written as four numbers 0–255: 192.168.1.37. That gives about 4.3 billion addresses — fewer than the number of people on Earth.",
     "hi": "IPv4 पता 32 बिट का होता है, चार संख्याओं (0–255) में लिखा: 192.168.1.37। इससे लगभग 4.3 अरब पते बनते हैं — धरती के लोगों से भी कम।",
     "hinglish": "IPv4 address 32 bits ka hota hai, chaar numbers (0–255) mein likha: 192.168.1.37. Isse lagbhag 4.3 billion addresses bante hain — duniya ke logon se bhi kam."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "dot",
+      "label": {
+       "en": "Dotted decimal",
+       "hi": "डॉटेड डेसिमल",
+       "hinglish": "Dotted decimal"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "what people read",
+       "hi": "जो लोग पढ़ते हैं",
+       "hinglish": "jo log padhte hain"
+      }
+     },
+     {
+      "id": "oct",
+      "label": {
+       "en": "Four octets",
+       "hi": "चार ऑक्टेट",
+       "hinglish": "Four octets"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "each 0 to 255",
+       "hi": "हर एक 0 से 255",
+       "hinglish": "har ek 0 se 255"
+      }
+     },
+     {
+      "id": "bits",
+      "label": {
+       "en": "32 bits",
+       "hi": "32 बिट",
+       "hinglish": "32 bits"
+      },
+      "icon": "0️⃣",
+      "note": {
+       "en": "8 + 8 + 8 + 8",
+       "hi": "8 + 8 + 8 + 8",
+       "hinglish": "8 + 8 + 8 + 8"
+      }
+     },
+     {
+      "id": "cnt",
+      "label": {
+       "en": "2³² addresses",
+       "hi": "2³² पते",
+       "hinglish": "2³² addresses"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "about 4.3 billion",
+       "hi": "लगभग 4.3 अरब",
+       "hinglish": "lagbhag 4.3 billion"
+      }
+     },
+     {
+      "id": "lim",
+      "label": {
+       "en": "Not enough",
+       "hi": "काफ़ी नहीं",
+       "hinglish": "Not enough"
+      },
+      "icon": "⚠️",
+      "note": {
+       "en": "fewer than people on Earth",
+       "hi": "पृथ्वी की आबादी से कम",
+       "hinglish": "Earth ki population se kam"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "dot",
+      "oct",
+      "bits"
+     ],
+     [
+      "cnt",
+      "lim"
+     ]
+    ],
+    "links": [
+     {
+      "from": "dot",
+      "to": "oct",
+      "label": {
+       "en": "split at dots",
+       "hi": "बिंदुओं पर बाँटा",
+       "hinglish": "dots par split"
+      }
+     },
+     {
+      "from": "oct",
+      "to": "bits",
+      "label": {
+       "en": "each is 8 bits",
+       "hi": "हर एक 8 बिट",
+       "hinglish": "har ek 8 bits"
+      }
+     },
+     {
+      "from": "bits",
+      "to": "cnt",
+      "label": {
+       "en": "2 raised to 32",
+       "hi": "2 की घात 32",
+       "hinglish": "2 to the power 32"
+      }
+     },
+     {
+      "from": "cnt",
+      "to": "lim",
+      "label": {
+       "en": "so",
+       "hi": "इसलिए",
+       "hinglish": "isliye"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An IPv4 address is written as four numbers, such as 192.168.1.37.",
+      "hi": "IPv4 पता चार संख्याओं में लिखा जाता है, जैसे 192.168.1.37।",
+      "hinglish": "IPv4 address chaar numbers mein likha jata hai, jaise 192.168.1.37।"
+     },
+     "focus": "dot",
+     "values": {
+      "dot": "192.168.1.37"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each number is one octet, from 0 to 255.",
+      "hi": "हर संख्या एक ऑक्टेट है, 0 से 255 तक।",
+      "hinglish": "Har number ek octet hai, 0 se 255 tak।"
+     },
+     "focus": "oct",
+     "values": {
+      "oct": "192 · 168 · 1 · 37"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each octet is 8 bits, so the address is 32 bits.",
+      "hi": "हर ऑक्टेट 8 बिट है, इसलिए पता 32 बिट का है।",
+      "hinglish": "Har octet 8 bits ka hai, isliye address 32 bits ka hai।"
+     },
+     "focus": "bits",
+     "values": {
+      "bits": "11000000.10101000.00000001.00100101"
+     }
+    },
+    {
+     "narration": {
+      "en": "32 bits give 2³² = about 4.3 billion different addresses.",
+      "hi": "32 बिट से 2³² = लगभग 4.3 अरब अलग पते बनते हैं।",
+      "hinglish": "32 bits se 2³² = lagbhag 4.3 billion alag addresses bante hain।"
+     },
+     "focus": "cnt",
+     "values": {
+      "cnt": "4,294,967,296"
+     }
+    },
+    {
+     "narration": {
+      "en": "That is fewer than the people on Earth, let alone their devices.",
+      "hi": "यह पृथ्वी के लोगों से कम है, उनके उपकरणों की बात तो छोड़ो।",
+      "hinglish": "Yeh Earth ke logon se kam hai, unke devices ki baat chhodo।"
+     },
+     "focus": "lim"
+    }
+   ]
   },
   {
    "step": 2,
@@ -188,12 +365,180 @@
     "hi": "IPv6 में 128 बिट (2001:db8::1), लगभग 3.4 × 10³⁸ पते — हर उपकरण को अपना पता देने के लिए काफ़ी। भारत का ज़्यादातर मोबाइल ट्रैफ़िक पहले से IPv6 पर है।",
     "hinglish": "IPv6 mein 128 bits (2001:db8::1), lagbhag 3.4 × 10³⁸ addresses — har device ko apna address dene ke liye kaafi. India ka zyaadatar mobile traffic pehle se IPv6 par hai."
    },
-   "visual": "anim:ipv6-sky",
+   "visual": "diagram",
    "narration": {
     "en": "IPv6 uses 128 bits (2001:db8::1), about 3.4 × 10³⁸ addresses — enough for every device to have its own. Most Indian mobile traffic already uses IPv6.",
     "hi": "IPv6 में 128 बिट (2001:db8::1), लगभग 3.4 × 10³⁸ पते — हर उपकरण को अपना पता देने के लिए काफ़ी। भारत का ज़्यादातर मोबाइल ट्रैफ़िक पहले से IPv6 पर है।",
     "hinglish": "IPv6 mein 128 bits (2001:db8::1), lagbhag 3.4 × 10³⁸ addresses — har device ko apna address dene ke liye kaafi. India ka zyaadatar mobile traffic pehle se IPv6 par hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "v6",
+      "label": {
+       "en": "IPv6 address",
+       "hi": "IPv6 पता",
+       "hinglish": "IPv6 address"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "written in hex groups",
+       "hi": "हेक्स समूहों में लिखा",
+       "hinglish": "hex groups mein likha"
+      }
+     },
+     {
+      "id": "bits",
+      "label": {
+       "en": "128 bits",
+       "hi": "128 बिट",
+       "hinglish": "128 bits"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "eight groups of 16 bits",
+       "hi": "16 बिट के आठ समूह",
+       "hinglish": "16 bits ke aath groups"
+      }
+     },
+     {
+      "id": "cnt",
+      "label": {
+       "en": "2¹²⁸ addresses",
+       "hi": "2¹²⁸ पते",
+       "hinglish": "2¹²⁸ addresses"
+      },
+      "icon": "♾️",
+      "note": {
+       "en": "about 3.4 × 10³⁸",
+       "hi": "लगभग 3.4 × 10³⁸",
+       "hinglish": "lagbhag 3.4 × 10³⁸"
+      }
+     },
+     {
+      "id": "dev",
+      "label": {
+       "en": "Every device",
+       "hi": "हर उपकरण",
+       "hinglish": "Every device"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "its own public address",
+       "hi": "अपना सार्वजनिक पता",
+       "hinglish": "apna public address"
+      }
+     },
+     {
+      "id": "use",
+      "label": {
+       "en": "In use",
+       "hi": "उपयोग में",
+       "hinglish": "In use"
+      },
+      "icon": "📶",
+      "note": {
+       "en": "most Indian mobile traffic",
+       "hi": "अधिकांश भारतीय मोबाइल ट्रैफ़िक",
+       "hinglish": "zyadatar Indian mobile traffic"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "v6",
+      "bits",
+      "cnt"
+     ],
+     [
+      "dev",
+      "use"
+     ]
+    ],
+    "links": [
+     {
+      "from": "v6",
+      "to": "bits",
+      "label": {
+       "en": "is",
+       "hi": "है",
+       "hinglish": "hai"
+      }
+     },
+     {
+      "from": "bits",
+      "to": "cnt",
+      "label": {
+       "en": "2 to the 128",
+       "hi": "2 की घात 128",
+       "hinglish": "2 to the power 128"
+      }
+     },
+     {
+      "from": "cnt",
+      "to": "dev",
+      "label": {
+       "en": "enough for",
+       "hi": "के लिए काफ़ी",
+       "hinglish": "ke liye kaafi"
+      }
+     },
+     {
+      "from": "dev",
+      "to": "use",
+      "label": {
+       "en": "already",
+       "hi": "पहले से",
+       "hinglish": "pehle se"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An IPv6 address is written in hex groups; '::' stands for a run of zeros.",
+      "hi": "IPv6 पता हेक्स समूहों में लिखा जाता है; '::' शून्यों की शृंखला दर्शाता है।",
+      "hinglish": "IPv6 address hex groups mein likha jata hai; '::' zeros ki run dikhata hai।"
+     },
+     "focus": "v6",
+     "values": {
+      "v6": "2001:db8::1"
+     }
+    },
+    {
+     "narration": {
+      "en": "It has 128 bits, four times IPv4's length.",
+      "hi": "इसमें 128 बिट हैं, IPv4 से चार गुना।",
+      "hinglish": "Ismein 128 bits hain, IPv4 se chaar guna।"
+     },
+     "focus": "bits"
+    },
+    {
+     "narration": {
+      "en": "That gives about 3.4 × 10³⁸ addresses.",
+      "hi": "इससे लगभग 3.4 × 10³⁸ पते मिलते हैं।",
+      "hinglish": "Isse lagbhag 3.4 × 10³⁸ addresses milte hain।"
+     },
+     "focus": "cnt"
+    },
+    {
+     "narration": {
+      "en": "So every phone, sensor and bulb can have its own address, no sharing tricks.",
+      "hi": "इसलिए हर फ़ोन, सेंसर और बल्ब का अपना पता हो सकता है, बिना साझा करने की जुगत के।",
+      "hinglish": "Isliye har phone, sensor aur bulb ka apna address ho sakta hai, bina sharing tricks ke।"
+     },
+     "focus": "dev"
+    },
+    {
+     "narration": {
+      "en": "Most Indian mobile traffic already uses IPv6.",
+      "hi": "अधिकांश भारतीय मोबाइल ट्रैफ़िक पहले से IPv6 इस्तेमाल करता है।",
+      "hinglish": "Zyadatar Indian mobile traffic pehle se IPv6 use karta hai।"
+     },
+     "focus": "use"
+    }
+   ]
   }
  ],
  "play": {

@@ -134,12 +134,176 @@
     "hi": "AND गेट तभी 1 देता है जब दोनों इनपुट 1 हों।",
     "hinglish": "AND gate tabhi 1 deta hai jab DONO inputs 1 hon."
    },
-   "visual": "lab:bit-lab#gates-AND",
+   "visual": "diagram",
    "narration": {
     "en": "Two switches in a row: the bulb glows only if both are on.",
     "hi": "एक के बाद एक दो स्विच: बल्ब तभी जलता है जब दोनों चालू हों।",
     "hinglish": "Line mein do switches: bulb tabhi jalega jab dono ON hon."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Input A (switch)",
+       "hi": "इनपुट A (स्विच)",
+       "hinglish": "Input A (switch)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "1 = on, 0 = off",
+       "hi": "1 = चालू, 0 = बंद",
+       "hinglish": "1 = on, 0 = off"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Input B (switch)",
+       "hi": "इनपुट B (स्विच)",
+       "hinglish": "Input B (switch)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "1 = on, 0 = off",
+       "hi": "1 = चालू, 0 = बंद",
+       "hinglish": "1 = on, 0 = off"
+      }
+     },
+     {
+      "id": "gate",
+      "label": {
+       "en": "AND gate",
+       "hi": "AND गेट",
+       "hinglish": "AND gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "two switches in a row",
+       "hi": "एक के बाद एक दो स्विच",
+       "hinglish": "line mein do switches"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Output (bulb)",
+       "hi": "आउटपुट (बल्ब)",
+       "hinglish": "Output (bulb)"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "1 = glows",
+       "hi": "1 = जलता है",
+       "hinglish": "1 = jalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "gate",
+      "out"
+     ],
+     [
+      "b"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "b",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "gate",
+      "to": "out",
+      "label": {
+       "en": "result",
+       "hi": "नतीजा",
+       "hinglish": "result"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with both switches off: A = 0, B = 0.",
+      "hi": "दोनों स्विच बंद से शुरू करो: A = 0, B = 0।",
+      "hinglish": "Dono switches off se shuru karo: A = 0, B = 0."
+     },
+     "focus": "a",
+     "values": {
+      "a": "0",
+      "b": "0",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Switch only A on: A = 1, B = 0. The current still cannot pass B.",
+      "hi": "सिर्फ़ A चालू: A = 1, B = 0। करंट B से नहीं गुज़र सकता।",
+      "hinglish": "Sirf A on: A = 1, B = 0. Current B se pass nahi kar sakta."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "0",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Switch only B on: A = 0, B = 1. The current is stopped at A.",
+      "hi": "सिर्फ़ B चालू: A = 0, B = 1। करंट A पर रुक जाता है।",
+      "hinglish": "Sirf B on: A = 0, B = 1. Current A par ruk jaata hai."
+     },
+     "focus": "b",
+     "values": {
+      "a": "0",
+      "b": "1",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Switch both on: A = 1, B = 1. The path is complete.",
+      "hi": "दोनों चालू: A = 1, B = 1। रास्ता पूरा है।",
+      "hinglish": "Dono on: A = 1, B = 1. Path complete hai."
+     },
+     "focus": "gate",
+     "values": {
+      "a": "1",
+      "b": "1",
+      "gate": "AND"
+     }
+    },
+    {
+     "narration": {
+      "en": "Output = 1 only then, so AND means both must be 1.",
+      "hi": "आउटपुट तभी = 1, इसलिए AND का मतलब दोनों 1 होने चाहिए।",
+      "hinglish": "Output tabhi = 1, isliye AND ka matlab dono 1 hone chahiye."
+     },
+     "focus": "out",
+     "values": {
+      "out": "1"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -148,12 +312,166 @@
     "hi": "OR गेट तब 1 देता है जब कम से कम एक इनपुट 1 हो।",
     "hinglish": "OR gate tab 1 deta hai jab KAM SE KAM EK input 1 ho."
    },
-   "visual": "lab:bit-lab#gates-OR",
+   "visual": "diagram",
    "narration": {
     "en": "Two switches side by side: either one can light the bulb.",
     "hi": "बग़ल-बग़ल दो स्विच: कोई भी एक बल्ब जला सकता है।",
     "hinglish": "Do switches side by side: koi bhi ek bulb jala sakta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Input A (switch)",
+       "hi": "इनपुट A (स्विच)",
+       "hinglish": "Input A (switch)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "one of two parallel paths",
+       "hi": "दो समानांतर रास्तों में से एक",
+       "hinglish": "do parallel paths mein se ek"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Input B (switch)",
+       "hi": "इनपुट B (स्विच)",
+       "hinglish": "Input B (switch)"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "the other parallel path",
+       "hi": "दूसरा समानांतर रास्ता",
+       "hinglish": "doosra parallel path"
+      }
+     },
+     {
+      "id": "gate",
+      "label": {
+       "en": "OR gate",
+       "hi": "OR गेट",
+       "hinglish": "OR gate"
+      },
+      "icon": "🚪",
+      "note": {
+       "en": "two switches side by side",
+       "hi": "अगल-बगल दो स्विच",
+       "hinglish": "side by side do switches"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Output (bulb)",
+       "hi": "आउटपुट (बल्ब)",
+       "hinglish": "Output (bulb)"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "1 = glows",
+       "hi": "1 = जलता है",
+       "hinglish": "1 = jalta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "gate",
+      "out"
+     ],
+     [
+      "b"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "b",
+      "to": "gate",
+      "label": {
+       "en": "signal",
+       "hi": "संकेत",
+       "hinglish": "signal"
+      }
+     },
+     {
+      "from": "gate",
+      "to": "out",
+      "label": {
+       "en": "result",
+       "hi": "नतीजा",
+       "hinglish": "result"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Both switches off: A = 0, B = 0, no path, bulb off.",
+      "hi": "दोनों बंद: A = 0, B = 0, कोई रास्ता नहीं, बल्ब बंद।",
+      "hinglish": "Dono off: A = 0, B = 0, koi path nahi, bulb off."
+     },
+     "focus": "a",
+     "values": {
+      "a": "0",
+      "b": "0",
+      "out": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only A on: current flows through A's path, bulb on.",
+      "hi": "सिर्फ़ A चालू: करंट A के रास्ते से बहता है, बल्ब जलता है।",
+      "hinglish": "Sirf A on: current A ke path se behta hai, bulb on."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1",
+      "b": "0",
+      "out": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only B on: current flows through B's path, bulb on.",
+      "hi": "सिर्फ़ B चालू: करंट B के रास्ते से बहता है, बल्ब जलता है।",
+      "hinglish": "Sirf B on: current B ke path se behta hai, bulb on."
+     },
+     "focus": "b",
+     "values": {
+      "a": "0",
+      "b": "1",
+      "out": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Both on: still on. OR is 1 when at least one input is 1.",
+      "hi": "दोनों चालू: फिर भी जलता है। OR तब 1 होता है जब कम से कम एक इनपुट 1 हो।",
+      "hinglish": "Dono on: phir bhi on. OR tab 1 hota hai jab kam se kam ek input 1 ho."
+     },
+     "focus": "gate",
+     "values": {
+      "a": "1",
+      "b": "1",
+      "gate": "OR",
+      "out": "1"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -162,12 +480,142 @@
     "hi": "NOT गेट अपने एक इनपुट को उलट देता है: 0 → 1, 1 → 0।",
     "hinglish": "NOT gate apne ek input ko ulta kar deta hai: 0 → 1, 1 → 0."
    },
-   "visual": "lab:bit-lab#gates-NOT",
+   "visual": "diagram",
    "narration": {
     "en": "NOT is the “opposite” machine.",
     "hi": "NOT “उल्टा” करने वाली मशीन है।",
     "hinglish": "NOT “ulta” karne wali machine hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a",
+      "label": {
+       "en": "Input A",
+       "hi": "इनपुट A",
+       "hinglish": "Input A"
+      },
+      "icon": "🔘",
+      "note": {
+       "en": "a single input",
+       "hi": "सिर्फ़ एक इनपुट",
+       "hinglish": "sirf ek input"
+      }
+     },
+     {
+      "id": "gate",
+      "label": {
+       "en": "NOT gate (inverter)",
+       "hi": "NOT गेट (इनवर्टर)",
+       "hinglish": "NOT gate (inverter)"
+      },
+      "icon": "🔁",
+      "note": {
+       "en": "the “opposite” machine",
+       "hi": "\"उल्टा\" करने वाली मशीन",
+       "hinglish": "\"opposite\" machine"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Output",
+       "hi": "आउटपुट",
+       "hinglish": "Output"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "always the opposite of A",
+       "hi": "हमेशा A का उल्टा",
+       "hinglish": "hamesha A ka ulta"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a",
+      "gate",
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "gate",
+      "label": {
+       "en": "0 or 1",
+       "hi": "0 या 1",
+       "hinglish": "0 ya 1"
+      }
+     },
+     {
+      "from": "gate",
+      "to": "out",
+      "label": {
+       "en": "flipped",
+       "hi": "पलटा हुआ",
+       "hinglish": "flipped"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Feed in A = 0.",
+      "hi": "A = 0 डालो।",
+      "hinglish": "A = 0 daalo."
+     },
+     "focus": "a",
+     "values": {
+      "a": "0"
+     }
+    },
+    {
+     "narration": {
+      "en": "The NOT gate flips it.",
+      "hi": "NOT गेट उसे पलट देता है।",
+      "hinglish": "NOT gate use flip kar deta hai."
+     },
+     "focus": "gate",
+     "values": {
+      "gate": "flip"
+     }
+    },
+    {
+     "narration": {
+      "en": "Output = 1.",
+      "hi": "आउटपुट = 1।",
+      "hinglish": "Output = 1."
+     },
+     "focus": "out",
+     "values": {
+      "out": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now feed in A = 1.",
+      "hi": "अब A = 1 डालो।",
+      "hinglish": "Ab A = 1 daalo."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Output = 0. NOT always gives the opposite.",
+      "hi": "आउटपुट = 0। NOT हमेशा उल्टा देता है।",
+      "hinglish": "Output = 0. NOT hamesha ulta deta hai."
+     },
+     "focus": "out",
+     "values": {
+      "out": "0"
+     }
+    }
+   ]
   }
  ],
  "play": {

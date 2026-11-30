@@ -139,12 +139,177 @@
     "hi": "कॉन्टेक्स्ट विंडो मॉडल की काम की मेज़ है: आपका प्रॉम्प्ट, अब तक की बातचीत, फ़ाइलें और उसका जवाब सब उसमें आना चाहिए।",
     "hinglish": "Context window model ki kaam ki table hai: tumhara prompt, ab tak ki chat, files aur uska jawab sab usmein aana chahiye."
    },
-   "visual": "anim:context-desk",
+   "visual": "diagram",
    "narration": {
     "en": "The context window is the model's working desk: your prompt, the chat so far, files and its own reply must all fit.",
     "hi": "कॉन्टेक्स्ट विंडो मॉडल की काम की मेज़ है: आपका प्रॉम्प्ट, अब तक की बातचीत, फ़ाइलें और उसका जवाब सब उसमें आना चाहिए।",
     "hinglish": "Context window model ki kaam ki table hai: tumhara prompt, ab tak ki chat, files aur uska jawab sab usmein aana chahiye."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "sys",
+      "label": {
+       "en": "System prompt",
+       "hi": "सिस्टम प्रॉम्प्ट",
+       "hinglish": "System prompt"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "rules for the assistant",
+       "hi": "सहायक के नियम",
+       "hinglish": "assistant ke rules"
+      }
+     },
+     {
+      "id": "hist",
+      "label": {
+       "en": "Chat so far",
+       "hi": "अब तक की बातचीत",
+       "hinglish": "Chat so far"
+      },
+      "icon": "🗂️",
+      "note": {
+       "en": "earlier messages",
+       "hi": "पुराने संदेश",
+       "hinglish": "purane messages"
+      }
+     },
+     {
+      "id": "file",
+      "label": {
+       "en": "Files and prompt",
+       "hi": "फ़ाइलें और प्रॉम्प्ट",
+       "hinglish": "Files and prompt"
+      },
+      "icon": "📎",
+      "note": {
+       "en": "your new request",
+       "hi": "आपका नया अनुरोध",
+       "hinglish": "aapka naya request"
+      }
+     },
+     {
+      "id": "win",
+      "label": {
+       "en": "Context window",
+       "hi": "कॉन्टेक्स्ट विंडो",
+       "hinglish": "Context window"
+      },
+      "icon": "🪟",
+      "note": {
+       "en": "limit in tokens",
+       "hi": "टोकन में सीमा",
+       "hinglish": "tokens mein limit"
+      }
+     },
+     {
+      "id": "reply",
+      "label": {
+       "en": "Model's reply",
+       "hi": "मॉडल का उत्तर",
+       "hinglish": "Model's reply"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "also uses tokens",
+       "hi": "यह भी टोकन लेता है",
+       "hinglish": "yeh bhi tokens leta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "sys",
+      "hist",
+      "file"
+     ],
+     [
+      "win",
+      "reply"
+     ]
+    ],
+    "links": [
+     {
+      "from": "sys",
+      "to": "win",
+      "label": {
+       "en": "tokens",
+       "hi": "टोकन",
+       "hinglish": "tokens"
+      }
+     },
+     {
+      "from": "hist",
+      "to": "win",
+      "label": {
+       "en": "tokens",
+       "hi": "टोकन",
+       "hinglish": "tokens"
+      }
+     },
+     {
+      "from": "file",
+      "to": "win",
+      "label": {
+       "en": "tokens",
+       "hi": "टोकन",
+       "hinglish": "tokens"
+      }
+     },
+     {
+      "from": "win",
+      "to": "reply",
+      "label": {
+       "en": "what is left",
+       "hi": "जो बचा",
+       "hinglish": "jo bacha"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The system prompt takes the first slice of the desk.",
+      "hi": "सिस्टम प्रॉम्प्ट डेस्क का पहला हिस्सा लेता है।",
+      "hinglish": "System prompt desk ka pehla hissa leta hai।"
+     },
+     "focus": "sys"
+    },
+    {
+     "narration": {
+      "en": "The whole chat so far is re-read each turn and also takes space.",
+      "hi": "अब तक की पूरी बातचीत हर बार दोबारा पढ़ी जाती है और जगह लेती है।",
+      "hinglish": "Ab tak ki poori chat har turn dobara padhi jaati hai aur jagah leti hai।"
+     },
+     "focus": "hist"
+    },
+    {
+     "narration": {
+      "en": "Your files and new prompt are added next.",
+      "hi": "आपकी फ़ाइलें और नया प्रॉम्प्ट आगे जुड़ते हैं।",
+      "hinglish": "Aapki files aur naya prompt aage jud te hain।"
+     },
+     "focus": "file"
+    },
+    {
+     "narration": {
+      "en": "Everything must fit inside the window; when it overflows, old text is dropped or the call fails.",
+      "hi": "सब कुछ विंडो में समाना चाहिए; भरने पर पुराना पाठ हटता है या कॉल विफल होती है।",
+      "hinglish": "Sab kuch window mein fit hona chahiye; overflow par purana text hatta hai ya call fail hoti hai।"
+     },
+     "focus": "win"
+    },
+    {
+     "narration": {
+      "en": "The reply also uses tokens from the same window.",
+      "hi": "उत्तर भी उसी विंडो के टोकन लेता है।",
+      "hinglish": "Reply bhi usi window ke tokens leta hai।"
+     },
+     "focus": "reply"
+    }
+   ]
   },
   {
    "step": 2,
@@ -167,12 +332,177 @@
     "hi": "बचाव: उसे स्रोत दो (आरएजी), हवाला देने और \"मुझे नहीं पता\" कहने को कहो, गणित के लिए औज़ार इस्तेमाल करो, और ज़रूरी दावे हमेशा जाँचो।",
     "hinglish": "Bachaav: use sources do (RAG), cite karne aur \"mujhe nahi pata\" kehne ko kaho, maths ke liye tools use karo, aur important claims hamesha verify karo."
    },
-   "visual": "anim:verify-shield",
+   "visual": "diagram",
    "narration": {
     "en": "Defences: give it sources (RAG), ask it to cite and to say \"I don't know\", use tools for maths, and always verify important claims.",
     "hi": "बचाव: उसे स्रोत दो (आरएजी), हवाला देने और \"मुझे नहीं पता\" कहने को कहो, गणित के लिए औज़ार इस्तेमाल करो, और ज़रूरी दावे हमेशा जाँचो।",
     "hinglish": "Bachaav: use sources do (RAG), cite karne aur \"mujhe nahi pata\" kehne ko kaho, maths ke liye tools use karo, aur important claims hamesha verify karo."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "q",
+      "label": {
+       "en": "Question",
+       "hi": "सवाल",
+       "hinglish": "Question"
+      },
+      "icon": "❓",
+      "note": {
+       "en": "needs a fact",
+       "hi": "तथ्य चाहिए",
+       "hinglish": "fact chahiye"
+      }
+     },
+     {
+      "id": "rag",
+      "label": {
+       "en": "Sources (RAG)",
+       "hi": "स्रोत (RAG)",
+       "hinglish": "Sources (RAG)"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "retrieve real documents",
+       "hi": "असली दस्तावेज़ निकालो",
+       "hinglish": "real documents retrieve karo"
+      }
+     },
+     {
+      "id": "llm",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "cite, or say 'I don't know'",
+       "hi": "हवाला दे, या 'पता नहीं' कहे",
+       "hinglish": "cite kare, ya 'pata nahi' bole"
+      }
+     },
+     {
+      "id": "tool",
+      "label": {
+       "en": "Tools",
+       "hi": "टूल",
+       "hinglish": "Tools"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "calculator, search, code",
+       "hi": "कैलकुलेटर, सर्च, कोड",
+       "hinglish": "calculator, search, code"
+      }
+     },
+     {
+      "id": "human",
+      "label": {
+       "en": "Human check",
+       "hi": "इंसानी जाँच",
+       "hinglish": "Human check"
+      },
+      "icon": "🧑",
+      "note": {
+       "en": "verify important claims",
+       "hi": "अहम दावे जाँचो",
+       "hinglish": "important claims verify karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "q",
+      "rag",
+      "llm"
+     ],
+     [
+      "tool",
+      "human"
+     ]
+    ],
+    "links": [
+     {
+      "from": "q",
+      "to": "rag",
+      "label": {
+       "en": "look up",
+       "hi": "खोजो",
+       "hinglish": "dhoondo"
+      }
+     },
+     {
+      "from": "rag",
+      "to": "llm",
+      "label": {
+       "en": "grounds answer",
+       "hi": "उत्तर का आधार",
+       "hinglish": "answer ka base"
+      }
+     },
+     {
+      "from": "tool",
+      "to": "llm",
+      "label": {
+       "en": "exact results",
+       "hi": "सटीक नतीजे",
+       "hinglish": "exact results"
+      }
+     },
+     {
+      "from": "llm",
+      "to": "human",
+      "label": {
+       "en": "answer + citations",
+       "hi": "उत्तर + हवाले",
+       "hinglish": "answer + citations"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A question that needs a fact is where the model is most likely to invent.",
+      "hi": "तथ्य वाले सवाल पर मॉडल के गढ़ने की संभावना सबसे ज़्यादा है।",
+      "hinglish": "Fact wale sawal par model ke invent karne ki chance sabse zyada hai।"
+     },
+     "focus": "q"
+    },
+    {
+     "narration": {
+      "en": "Retrieval fetches real documents so the answer rests on sources.",
+      "hi": "रिट्रीवल असली दस्तावेज़ लाता है ताकि उत्तर स्रोतों पर टिके।",
+      "hinglish": "Retrieval real documents laata hai taaki answer sources par tike।"
+     },
+     "focus": "rag"
+    },
+    {
+     "narration": {
+      "en": "The model is asked to cite and to say 'I don't know' when sources are silent.",
+      "hi": "मॉडल से कहा जाता है कि हवाला दे और स्रोत चुप हों तो 'पता नहीं' कहे।",
+      "hinglish": "Model se kaha jata hai cite kare aur sources chup hon to 'pata nahi' bole।"
+     },
+     "focus": "llm"
+    },
+    {
+     "narration": {
+      "en": "For maths and exact data, a calculator or search tool beats guessing.",
+      "hi": "गणित और सटीक डेटा के लिए कैलकुलेटर या सर्च टूल अंदाज़े से बेहतर है।",
+      "hinglish": "Maths aur exact data ke liye calculator ya search tool guess se behtar hai।"
+     },
+     "focus": "tool"
+    },
+    {
+     "narration": {
+      "en": "Finally a person verifies anything important before relying on it.",
+      "hi": "अंत में कोई इंसान भरोसा करने से पहले अहम बातें जाँचता है।",
+      "hinglish": "Aakhir mein koi person rely karne se pehle important cheezein verify karta hai।"
+     },
+     "focus": "human"
+    }
+   ]
   }
  ],
  "play": {

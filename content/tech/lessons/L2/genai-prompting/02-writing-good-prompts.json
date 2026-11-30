@@ -157,12 +157,200 @@
     "hi": "लैब में मज़बूत प्रॉम्प्ट बनाओ: पाँचों खानों के लिए सबसे अच्छा विकल्प चुनो और उत्तर सुधरता देखो।",
     "hinglish": "Lab mein strong prompt banao: paancho slots ke liye best option chuno aur answer improve hota dekho."
    },
-   "visual": "lab:ai-lab#prompt",
+   "visual": "diagram",
    "narration": {
     "en": "Each slot removes one guess.",
     "hi": "हर खाना एक अंदाज़ा हटा देता है।",
     "hinglish": "Har slot ek guess hata deta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "role",
+      "label": {
+       "en": "Role",
+       "hi": "भूमिका",
+       "hinglish": "Role"
+      },
+      "icon": "🎭",
+      "note": {
+       "en": "who the AI should act as",
+       "hi": "AI को किस रूप में काम करना है",
+       "hinglish": "AI ko kis role mein kaam karna hai"
+      }
+     },
+     {
+      "id": "task",
+      "label": {
+       "en": "Task",
+       "hi": "काम",
+       "hinglish": "Task"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "what exactly to do",
+       "hi": "ठीक-ठीक क्या करना है",
+       "hinglish": "exactly kya karna hai"
+      }
+     },
+     {
+      "id": "context",
+      "label": {
+       "en": "Context",
+       "hi": "संदर्भ",
+       "hinglish": "Context"
+      },
+      "icon": "📎",
+      "note": {
+       "en": "facts about you and the situation",
+       "hi": "आपके और स्थिति के बारे में तथ्य",
+       "hinglish": "aapke aur situation ke baare mein facts"
+      }
+     },
+     {
+      "id": "format",
+      "label": {
+       "en": "Format",
+       "hi": "प्रारूप",
+       "hinglish": "Format"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "how the answer should look",
+       "hi": "उत्तर कैसा दिखे",
+       "hinglish": "answer kaisa dikhe"
+      }
+     },
+     {
+      "id": "limits",
+      "label": {
+       "en": "Limits",
+       "hi": "सीमाएँ",
+       "hinglish": "Limits"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "length, tone, what to avoid",
+       "hi": "लंबाई, लहजा, क्या न करें",
+       "hinglish": "length, tone, kya avoid karna hai"
+      }
+     },
+     {
+      "id": "answer",
+      "label": {
+       "en": "Answer",
+       "hi": "उत्तर",
+       "hinglish": "Answer"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "fewer guesses, better match",
+       "hi": "कम अंदाज़े, बेहतर मेल",
+       "hinglish": "kam guesses, better match"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "role",
+      "task",
+      "context"
+     ],
+     [
+      "format",
+      "limits",
+      "answer"
+     ]
+    ],
+    "links": [
+     {
+      "from": "context",
+      "to": "format",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "limits",
+      "to": "answer",
+      "label": {
+       "en": "all slots feed",
+       "hi": "सभी स्लॉट मिलते हैं",
+       "hinglish": "sab slots milte hain"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Slot 1, role: \"You are a kind science tutor.\" This removes the guess about tone and level.",
+      "hi": "स्लॉट 1, भूमिका: \"तुम एक दयालु साइंस ट्यूटर हो।\" इससे लहजे और स्तर का अंदाज़ा हटता है।",
+      "hinglish": "Slot 1, role: \"You are a kind science tutor.\" Isse tone aur level ka guess hat jaata hai."
+     },
+     "focus": "role",
+     "values": {
+      "role": "science tutor"
+     }
+    },
+    {
+     "narration": {
+      "en": "Slot 2, task: say exactly what to do, such as \"explain photosynthesis\".",
+      "hi": "स्लॉट 2, काम: साफ़ बताओ क्या करना है, जैसे \"प्रकाश-संश्लेषण समझाओ\"।",
+      "hinglish": "Slot 2, task: saaf batao kya karna hai, jaise \"explain photosynthesis\"."
+     },
+     "focus": "task",
+     "values": {
+      "task": "explain photosynthesis"
+     }
+    },
+    {
+     "narration": {
+      "en": "Slot 3, context: \"for a class 7 student who knows plants\". Now the AI knows the reader.",
+      "hi": "स्लॉट 3, संदर्भ: \"कक्षा 7 के छात्र के लिए जो पौधों के बारे में जानता है\"। अब AI पाठक को जानता है।",
+      "hinglish": "Slot 3, context: \"for a class 7 student who knows plants\". Ab AI reader ko jaanta hai."
+     },
+     "focus": "context",
+     "values": {
+      "context": "class 7"
+     }
+    },
+    {
+     "narration": {
+      "en": "Slot 4, format: \"in 3 short steps\". The shape of the answer is fixed.",
+      "hi": "स्लॉट 4, प्रारूप: \"3 छोटे चरणों में\"। उत्तर का आकार तय हो गया।",
+      "hinglish": "Slot 4, format: \"in 3 short steps\". Answer ka shape fix ho gaya."
+     },
+     "focus": "format",
+     "values": {
+      "format": "3 steps"
+     }
+    },
+    {
+     "narration": {
+      "en": "Slot 5, limits: \"under 80 words, no jargon\". The AI now has little left to guess.",
+      "hi": "स्लॉट 5, सीमाएँ: \"80 शब्दों से कम, कठिन शब्द नहीं\"। अब AI के पास अंदाज़े के लिए बहुत कम बचा।",
+      "hinglish": "Slot 5, limits: \"under 80 words, no jargon\". Ab AI ke paas guess karne ko kam bacha."
+     },
+     "focus": "limits",
+     "values": {
+      "limits": "< 80 words"
+     }
+    },
+    {
+     "narration": {
+      "en": "With every slot filled, the answer matches what you wanted.",
+      "hi": "हर स्लॉट भरने पर उत्तर वही होता है जो आप चाहते थे।",
+      "hinglish": "Har slot bharne par answer wahi hota hai jo aap chahte the."
+     },
+     "focus": "answer",
+     "values": {
+      "answer": "5 of 5 slots"
+     }
+    }
+   ]
   },
   {
    "step": 3,

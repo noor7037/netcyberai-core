@@ -148,12 +148,181 @@
     "hi": "बबल सॉर्ट पड़ोसियों की तुलना करता है और बायाँ बड़ा हो तो अदला-बदली।",
     "hinglish": "Bubble sort padosiyon ko compare karta hai aur left wala bada ho to swap."
    },
-   "visual": "lab:py-tracer#bubble",
+   "visual": "diagram",
    "narration": {
     "en": "Watch the bars: after each pass, the biggest remaining bar reaches the end.",
     "hi": "बार देखो: हर दौर के बाद बचा हुआ सबसे बड़ा बार अंत तक पहुँचता है।",
     "hinglish": "Bars dekho: har pass ke baad sabse badi bachi bar end tak pahunchti hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "list",
+      "label": {
+       "en": "List of bars",
+       "hi": "पट्टियों की सूची",
+       "hinglish": "List of bars"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "[5, 2, 9, 1]",
+       "hi": "[5, 2, 9, 1]",
+       "hinglish": "[5, 2, 9, 1]"
+      }
+     },
+     {
+      "id": "cmp",
+      "label": {
+       "en": "Compare neighbours",
+       "hi": "पड़ोसियों की तुलना",
+       "hinglish": "Compare neighbours"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "left bigger than right?",
+       "hi": "बायाँ दाएँ से बड़ा?",
+       "hinglish": "left right se bada?"
+      }
+     },
+     {
+      "id": "swap",
+      "label": {
+       "en": "Swap",
+       "hi": "अदला-बदली",
+       "hinglish": "Swap"
+      },
+      "icon": "🔄",
+      "note": {
+       "en": "if the left is bigger",
+       "hi": "अगर बायाँ बड़ा है",
+       "hinglish": "agar left bada hai"
+      }
+     },
+     {
+      "id": "end",
+      "label": {
+       "en": "Sorted end",
+       "hi": "क्रमबद्ध सिरा",
+       "hinglish": "Sorted end"
+      },
+      "icon": "🏁",
+      "note": {
+       "en": "biggest remaining bar settles here",
+       "hi": "बचा सबसे बड़ा बार यहाँ बैठता है",
+       "hinglish": "bacha sabse bada bar yahan baithta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "list",
+      "cmp"
+     ],
+     [
+      "swap",
+      "end"
+     ]
+    ],
+    "links": [
+     {
+      "from": "list",
+      "to": "cmp",
+      "label": {
+       "en": "pair by pair",
+       "hi": "जोड़ी-जोड़ी",
+       "hinglish": "pair by pair"
+      }
+     },
+     {
+      "from": "cmp",
+      "to": "swap",
+      "label": {
+       "en": "if out of order",
+       "hi": "क्रम गलत हो तो",
+       "hinglish": "order galat ho to"
+      }
+     },
+     {
+      "from": "swap",
+      "to": "end",
+      "label": {
+       "en": "after a pass",
+       "hi": "एक दौर के बाद",
+       "hinglish": "ek pass ke baad"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Start with [5, 2, 9, 1].",
+      "hi": "[5, 2, 9, 1] से शुरू करो।",
+      "hinglish": "[5, 2, 9, 1] se shuru karo."
+     },
+     "focus": "list",
+     "values": {
+      "list": "5, 2, 9, 1"
+     }
+    },
+    {
+     "narration": {
+      "en": "Pass 1: compare 5 and 2. 5 is bigger.",
+      "hi": "दौर 1: 5 और 2 की तुलना। 5 बड़ा है।",
+      "hinglish": "Pass 1: 5 aur 2 compare karo. 5 bada hai."
+     },
+     "focus": "cmp",
+     "values": {
+      "cmp": "5 > 2"
+     }
+    },
+    {
+     "narration": {
+      "en": "Swap them: [2, 5, 9, 1]. Then 5 and 9 are in order, but 9 and 1 are not, so swap: [2, 5, 1, 9].",
+      "hi": "उन्हें बदलो: [2, 5, 9, 1]। फिर 5 और 9 ठीक हैं, पर 9 और 1 नहीं, तो बदलो: [2, 5, 1, 9]।",
+      "hinglish": "Unhe swap karo: [2, 5, 9, 1]. Phir 5 aur 9 theek hain, par 9 aur 1 nahi, to swap: [2, 5, 1, 9]."
+     },
+     "focus": "swap",
+     "values": {
+      "list": "2, 5, 1, 9",
+      "swap": "2 swaps"
+     }
+    },
+    {
+     "narration": {
+      "en": "After pass 1, the biggest bar, 9, has reached the end.",
+      "hi": "दौर 1 के बाद सबसे बड़ा बार, 9, अंत में पहुँच गया।",
+      "hinglish": "Pass 1 ke baad sabse bada bar, 9, end mein pahunch gaya."
+     },
+     "focus": "end",
+     "values": {
+      "end": "9"
+     }
+    },
+    {
+     "narration": {
+      "en": "Pass 2 swaps 5 and 1: [2, 1, 5, 9]. Pass 3 swaps 2 and 1: [1, 2, 5, 9].",
+      "hi": "दौर 2 में 5 और 1 बदलते हैं: [2, 1, 5, 9]। दौर 3 में 2 और 1: [1, 2, 5, 9]।",
+      "hinglish": "Pass 2 mein 5 aur 1 swap: [2, 1, 5, 9]. Pass 3 mein 2 aur 1: [1, 2, 5, 9]."
+     },
+     "focus": "swap",
+     "values": {
+      "list": "1, 2, 5, 9",
+      "end": "5, 9"
+     }
+    },
+    {
+     "narration": {
+      "en": "No more swaps are needed, so the list is sorted: [1, 2, 5, 9].",
+      "hi": "और बदलाव ज़रूरी नहीं, सूची क्रमबद्ध है: [1, 2, 5, 9]।",
+      "hinglish": "Aur swaps ki zaroorat nahi, list sorted hai: [1, 2, 5, 9]."
+     },
+     "focus": "list",
+     "values": {
+      "list": "sorted"
+     }
+    }
+   ]
   },
   {
    "step": 2,

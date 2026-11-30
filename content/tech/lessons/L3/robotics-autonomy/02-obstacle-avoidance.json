@@ -211,12 +211,183 @@
     "hi": "तीन किरणें — बाएँ, सामने, दाएँ — रोबोट को बताती हैं कि जगह कहाँ है।",
     "hinglish": "Teen rays — left, front, right — robot ko batati hain ki jagah kahan hai."
    },
-   "visual": "anim:rays",
+   "visual": "diagram",
    "narration": {
     "en": "Three rays — left, front, right — tell the robot where space is.",
     "hi": "तीन किरणें — बाएँ, सामने, दाएँ — रोबोट को बताती हैं कि जगह कहाँ है।",
     "hinglish": "Teen rays — left, front, right — robot ko batati hain ki jagah kahan hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "robot",
+      "label": {
+       "en": "robot",
+       "hi": "रोबोट",
+       "hinglish": "robot"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "one sensor, three directions",
+       "hi": "एक sensor, तीन दिशाएँ",
+       "hinglish": "ek sensor, teen directions"
+      }
+     },
+     {
+      "id": "left",
+      "label": {
+       "en": "left ray",
+       "hi": "बायाँ किरण",
+       "hinglish": "left ray"
+      },
+      "icon": "↖️",
+      "note": {
+       "en": "distance on the left",
+       "hi": "बाईं ओर की दूरी",
+       "hinglish": "left ki doori"
+      }
+     },
+     {
+      "id": "front",
+      "label": {
+       "en": "front ray",
+       "hi": "सामने की किरण",
+       "hinglish": "front ray"
+      },
+      "icon": "⬆️",
+      "note": {
+       "en": "distance straight ahead",
+       "hi": "सीधे आगे की दूरी",
+       "hinglish": "seedhe aage ki doori"
+      }
+     },
+     {
+      "id": "right",
+      "label": {
+       "en": "right ray",
+       "hi": "दायाँ किरण",
+       "hinglish": "right ray"
+      },
+      "icon": "↗️",
+      "note": {
+       "en": "distance on the right",
+       "hi": "दाईं ओर की दूरी",
+       "hinglish": "right ki doori"
+      }
+     },
+     {
+      "id": "map",
+      "label": {
+       "en": "where is space?",
+       "hi": "जगह कहाँ है?",
+       "hinglish": "space kahan hai?"
+      },
+      "icon": "🗺️",
+      "note": {
+       "en": "the longest ray is the open side",
+       "hi": "सबसे लंबी किरण खुला रास्ता है",
+       "hinglish": "sabse lambi ray khula raasta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "robot"
+     ],
+     [
+      "left",
+      "front",
+      "right"
+     ],
+     [
+      "map"
+     ]
+    ],
+    "links": [
+     {
+      "from": "robot",
+      "to": "left",
+      "label": {
+       "en": "ping",
+       "hi": "पिंग",
+       "hinglish": "ping"
+      }
+     },
+     {
+      "from": "robot",
+      "to": "front",
+      "label": {
+       "en": "ping",
+       "hi": "पिंग",
+       "hinglish": "ping"
+      }
+     },
+     {
+      "from": "robot",
+      "to": "right",
+      "label": {
+       "en": "ping",
+       "hi": "पिंग",
+       "hinglish": "ping"
+      }
+     },
+     {
+      "from": "front",
+      "to": "map",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The left ray measures free space on the left.",
+      "hi": "बायाँ किरण बाईं ओर की खाली जगह मापती है।",
+      "hinglish": "Left ray left ki khaali jagah maapti hai."
+     },
+     "focus": "left",
+     "values": {
+      "left": "80 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "The front ray measures what is straight ahead.",
+      "hi": "सामने की किरण सीधे आगे की दूरी मापती है।",
+      "hinglish": "Front ray seedhe aage ki doori maapti hai."
+     },
+     "focus": "front",
+     "values": {
+      "front": "15 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "The right ray measures the right side.",
+      "hi": "दायाँ किरण दाईं ओर मापती है।",
+      "hinglish": "Right ray right side maapti hai."
+     },
+     "focus": "right",
+     "values": {
+      "right": "40 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "Front is close and left is longest, so the open way is left.",
+      "hi": "सामने पास है और बायाँ सबसे लंबा, इसलिए खुला रास्ता बाईं ओर है।",
+      "hinglish": "Front paas hai aur left sabse lamba, isliye khula raasta left hai."
+     },
+     "focus": "map",
+     "values": {
+      "map": "turn left"
+     }
+    }
+   ]
   },
   {
    "step": 4,

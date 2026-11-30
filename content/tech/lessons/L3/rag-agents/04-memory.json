@@ -139,12 +139,151 @@
     "hi": "एक बातचीत के अंदर एजेंट \"याद रखता\" है क्योंकि सब अब भी कॉन्टेक्स्ट विंडो में है।",
     "hinglish": "Ek chat ke andar agent \"yaad rakhta\" hai kyunki sab abhi bhi context window mein hai."
    },
-   "visual": "anim:memory-desk",
+   "visual": "diagram",
    "narration": {
     "en": "Inside one chat, the agent \"remembers\" because everything is still in the context window.",
     "hi": "एक बातचीत के अंदर एजेंट \"याद रखता\" है क्योंकि सब अब भी कॉन्टेक्स्ट विंडो में है।",
     "hinglish": "Ek chat ke andar agent \"yaad rakhta\" hai kyunki sab abhi bhi context window mein hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "user",
+      "label": {
+       "en": "user messages",
+       "hi": "उपयोगकर्ता के संदेश",
+       "hinglish": "user messages"
+      },
+      "icon": "🧑‍🎓",
+      "note": {
+       "en": "turn 1, turn 2, turn 3",
+       "hi": "बारी 1, 2, 3",
+       "hinglish": "turn 1, turn 2, turn 3"
+      }
+     },
+     {
+      "id": "window",
+      "label": {
+       "en": "context window",
+       "hi": "context window",
+       "hinglish": "context window"
+      },
+      "icon": "🪟",
+      "note": {
+       "en": "everything said in this chat so far",
+       "hi": "इस चैट में अब तक सब कुछ",
+       "hinglish": "is chat mein ab tak sab kuch"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "model",
+       "hi": "model",
+       "hinglish": "model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "reads the whole window each turn",
+       "hi": "हर बार पूरी window पढ़ता है",
+       "hinglish": "har baar poori window padhta hai"
+      }
+     },
+     {
+      "id": "gone",
+      "label": {
+       "en": "new chat",
+       "hi": "नई चैट",
+       "hinglish": "new chat"
+      },
+      "icon": "🌫️",
+      "note": {
+       "en": "the window starts empty again",
+       "hi": "window फिर खाली शुरू होती है",
+       "hinglish": "window phir khaali shuru hoti hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "user",
+      "window",
+      "model"
+     ],
+     [
+      "gone"
+     ]
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "window",
+      "label": {
+       "en": "appended",
+       "hi": "जुड़ता है",
+       "hinglish": "judta hai"
+      }
+     },
+     {
+      "from": "window",
+      "to": "model",
+      "label": {
+       "en": "read in full",
+       "hi": "पूरी पढ़ी जाती है",
+       "hinglish": "poori padhi jaati hai"
+      }
+     },
+     {
+      "from": "window",
+      "to": "gone",
+      "label": {
+       "en": "chat ends",
+       "hi": "चैट खत्म",
+       "hinglish": "chat khatam"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each message you send is added to the chat.",
+      "hi": "तुम्हारा हर संदेश चैट में जुड़ता है।",
+      "hinglish": "Tumhara har message chat mein judta hai."
+     },
+     "focus": "user"
+    },
+    {
+     "narration": {
+      "en": "All of it sits in the context window, so the agent can look back.",
+      "hi": "यह सब context window में रहता है, इसलिए agent पीछे देख सकता है।",
+      "hinglish": "Yeh sab context window mein rehta hai, isliye agent peeche dekh sakta hai."
+     },
+     "focus": "window",
+     "values": {
+      "window": "turns 1 to 3 kept"
+     }
+    },
+    {
+     "narration": {
+      "en": "That is why it seems to remember: it re-reads the window every turn.",
+      "hi": "इसलिए लगता है कि वह याद रखता है: वह हर बार window दोबारा पढ़ता है।",
+      "hinglish": "Isliye lagta hai woh yaad rakhta hai: woh har baar window dobara padhta hai."
+     },
+     "focus": "model"
+    },
+    {
+     "narration": {
+      "en": "In a new chat the window is empty, so that memory is gone.",
+      "hi": "नई चैट में window खाली है, इसलिए वह याद चली जाती है।",
+      "hinglish": "Nayi chat mein window khaali hai, isliye woh yaad chali jaati hai."
+     },
+     "focus": "gone",
+     "values": {
+      "window": "empty"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -167,12 +306,151 @@
     "hi": "मेमोरी उपयोगकर्ता को दिखनी, बदलनी और मिटानी संभव होनी चाहिए, और ओटीपी या पासवर्ड जैसे राज़ कभी नहीं रखने चाहिए।",
     "hinglish": "Memory user ko dikhni, edit aur delete ho sakni chahiye, aur OTP ya password jaise secrets kabhi nahi rakhne chahiye."
    },
-   "visual": "anim:memory-privacy",
+   "visual": "diagram",
    "narration": {
     "en": "Memory must be visible, editable and deletable by the user, and must never store secrets like OTPs or passwords.",
     "hi": "मेमोरी उपयोगकर्ता को दिखनी, बदलनी और मिटानी संभव होनी चाहिए, और ओटीपी या पासवर्ड जैसे राज़ कभी नहीं रखने चाहिए।",
     "hinglish": "Memory user ko dikhni, edit aur delete ho sakni chahiye, aur OTP ya password jaise secrets kabhi nahi rakhne chahiye."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "store",
+      "label": {
+       "en": "memory store",
+       "hi": "memory store",
+       "hinglish": "memory store"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "notes the agent saved",
+       "hi": "agent के सहेजे नोट",
+       "hinglish": "agent ke saheje notes"
+      }
+     },
+     {
+      "id": "view",
+      "label": {
+       "en": "user can see it",
+       "hi": "उपयोगकर्ता देख सके",
+       "hinglish": "user dekh sake"
+      },
+      "icon": "👁️",
+      "note": {
+       "en": "a clear list of what is kept",
+       "hi": "क्या रखा है उसकी साफ़ सूची",
+       "hinglish": "kya rakha hai uski saaf list"
+      }
+     },
+     {
+      "id": "edit",
+      "label": {
+       "en": "edit or delete",
+       "hi": "बदलना या मिटाना",
+       "hinglish": "edit ya delete"
+      },
+      "icon": "✏️",
+      "note": {
+       "en": "the user stays in control",
+       "hi": "नियंत्रण उपयोगकर्ता के पास",
+       "hinglish": "control user ke paas"
+      }
+     },
+     {
+      "id": "block",
+      "label": {
+       "en": "never store secrets",
+       "hi": "राज़ कभी न रखें",
+       "hinglish": "secrets kabhi nahi"
+      },
+      "icon": "🚫",
+      "note": {
+       "en": "OTPs, passwords, card numbers",
+       "hi": "OTP, पासवर्ड, कार्ड नंबर",
+       "hinglish": "OTP, password, card number"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "store",
+      "block"
+     ],
+     [
+      "view",
+      "edit"
+     ]
+    ],
+    "links": [
+     {
+      "from": "block",
+      "to": "store",
+      "label": {
+       "en": "filter before saving",
+       "hi": "सहेजने से पहले छानें",
+       "hinglish": "save se pehle filter"
+      }
+     },
+     {
+      "from": "store",
+      "to": "view",
+      "label": {
+       "en": "shown",
+       "hi": "दिखाया जाता है",
+       "hinglish": "dikhaya jaata hai"
+      }
+     },
+     {
+      "from": "view",
+      "to": "edit",
+      "label": {
+       "en": "change",
+       "hi": "बदलाव",
+       "hinglish": "badlav"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A memory store holds notes like \"Aarav prefers Hinglish\".",
+      "hi": "memory store में \"Aarav को Hinglish पसंद है\" जैसे नोट रहते हैं।",
+      "hinglish": "Memory store mein \"Aarav ko Hinglish pasand hai\" jaise notes rehte hain."
+     },
+     "focus": "store"
+    },
+    {
+     "narration": {
+      "en": "A filter stops secrets before they are saved: no OTPs, no passwords.",
+      "hi": "एक फ़िल्टर राज़ सहेजने से पहले रोकता है: कोई OTP या पासवर्ड नहीं।",
+      "hinglish": "Ek filter secrets ko save hone se pehle rokta hai: koi OTP ya password nahi."
+     },
+     "focus": "block",
+     "values": {
+      "block": "OTP rejected"
+     }
+    },
+    {
+     "narration": {
+      "en": "The user can open the list and see exactly what is remembered.",
+      "hi": "उपयोगकर्ता सूची खोलकर देख सकता है कि क्या याद है।",
+      "hinglish": "User list kholkar dekh sakta hai ki kya yaad hai."
+     },
+     "focus": "view"
+    },
+    {
+     "narration": {
+      "en": "The user can correct a note or delete it, and it is really gone.",
+      "hi": "उपयोगकर्ता नोट सुधार या मिटा सकता है, और वह सच में हट जाता है।",
+      "hinglish": "User note sudhaar ya delete kar sakta hai, aur woh sach mein hat jaata hai."
+     },
+     "focus": "edit",
+     "values": {
+      "store": "note deleted"
+     }
+    }
+   ]
   }
  ],
  "play": {

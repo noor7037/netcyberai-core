@@ -163,12 +163,204 @@
     "hi": "2012 से: डेटा से सीखना छा गया — चित्रों के लिए AlexNet, AlphaGo (2016) ने आंशिक रूप से इनाम से ख़ुद से खेलकर गो सीखा, हमारे लैब रोबोट की तरह।",
     "hinglish": "2012 se: data se seekhna chha gaya — images ke liye AlexNet, AlphaGo (2016) ne partly rewards se khud se khel kar Go seekha, hamare lab robot ki tarah."
    },
-   "visual": "lab:ai-lab#reward",
+   "visual": "diagram",
    "narration": {
     "en": "Train the robot: trial, error and reward.",
     "hi": "रोबोट को प्रशिक्षित करो: प्रयास, ग़लती और इनाम।",
     "hinglish": "Robot ko train karo: try, galti aur reward."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "old",
+      "label": {
+       "en": "Before 2012",
+       "hi": "2012 से पहले",
+       "hinglish": "2012 se pehle"
+      },
+      "icon": "📜",
+      "note": {
+       "en": "people wrote rules by hand",
+       "hi": "लोग नियम हाथ से लिखते थे",
+       "hinglish": "log rules haath se likhte the"
+      }
+     },
+     {
+      "id": "data",
+      "label": {
+       "en": "Huge data",
+       "hi": "विशाल डेटा",
+       "hinglish": "Huge data"
+      },
+      "icon": "🗃️",
+      "note": {
+       "en": "millions of labelled pictures",
+       "hi": "लाखों लेबल वाली तस्वीरें",
+       "hinglish": "millions labelled pictures"
+      }
+     },
+     {
+      "id": "gpu",
+      "label": {
+       "en": "Fast chips (GPUs)",
+       "hi": "तेज़ चिप (GPU)",
+       "hinglish": "Fast chips (GPUs)"
+      },
+      "icon": "⚡",
+      "note": {
+       "en": "many calculations at once",
+       "hi": "एक साथ कई गणनाएँ",
+       "hinglish": "ek saath kai calculations"
+      }
+     },
+     {
+      "id": "alex",
+      "label": {
+       "en": "AlexNet, 2012",
+       "hi": "AlexNet, 2012",
+       "hinglish": "AlexNet, 2012"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "learned to recognise images",
+       "hi": "तस्वीरें पहचानना सीखा",
+       "hinglish": "images pehchaanna seekha"
+      }
+     },
+     {
+      "id": "go",
+      "label": {
+       "en": "AlphaGo, 2016",
+       "hi": "AlphaGo, 2016",
+       "hinglish": "AlphaGo, 2016"
+      },
+      "icon": "♟️",
+      "note": {
+       "en": "learned Go partly by playing itself",
+       "hi": "आंशिक रूप से खुद से खेलकर Go सीखा",
+       "hinglish": "partly khud se khel kar Go seekha"
+      }
+     },
+     {
+      "id": "rew",
+      "label": {
+       "en": "Reward",
+       "hi": "इनाम",
+       "hinglish": "Reward"
+      },
+      "icon": "🏆",
+      "note": {
+       "en": "win = good, loss = bad",
+       "hi": "जीत = अच्छा, हार = बुरा",
+       "hinglish": "win = good, loss = bad"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "old"
+     ],
+     [
+      "data",
+      "gpu"
+     ],
+     [
+      "alex",
+      "go"
+     ],
+     [
+      "rew"
+     ]
+    ],
+    "links": [
+     {
+      "from": "old",
+      "to": "data",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "data",
+      "to": "alex",
+      "label": {
+       "en": "trains",
+       "hi": "सिखाता है",
+       "hinglish": "train karta hai"
+      }
+     },
+     {
+      "from": "gpu",
+      "to": "alex",
+      "label": {
+       "en": "speeds up",
+       "hi": "तेज़ करती है",
+       "hinglish": "tez karti hai"
+      }
+     },
+     {
+      "from": "go",
+      "to": "rew",
+      "label": {
+       "en": "learns from",
+       "hi": "से सीखता है",
+       "hinglish": "se seekhta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "For decades, AI meant people writing rules by hand.",
+      "hi": "दशकों तक AI का मतलब था लोगों का हाथ से नियम लिखना।",
+      "hinglish": "Decades tak AI ka matlab tha log haath se rules likhte the."
+     },
+     "focus": "old"
+    },
+    {
+     "narration": {
+      "en": "Then came huge collections of data, such as millions of labelled pictures.",
+      "hi": "फिर विशाल डेटा आया, जैसे लाखों लेबल वाली तस्वीरें।",
+      "hinglish": "Phir huge data aaya, jaise millions labelled pictures."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "Fast chips called GPUs made learning from that data practical.",
+      "hi": "GPU नाम की तेज़ चिपों ने उस डेटा से सीखना संभव बनाया।",
+      "hinglish": "GPU naam ki tez chips ne us data se seekhna possible banaya."
+     },
+     "focus": "gpu"
+    },
+    {
+     "narration": {
+      "en": "In 2012 AlexNet showed that learning beats hand-written rules for images.",
+      "hi": "2012 में AlexNet ने दिखाया कि तस्वीरों में सीखना हाथ के नियमों से बेहतर है।",
+      "hinglish": "2012 mein AlexNet ne dikhaya ki images mein learning hand-written rules se behtar hai."
+     },
+     "focus": "alex"
+    },
+    {
+     "narration": {
+      "en": "In 2016 AlphaGo learned Go partly by playing itself, like our lab robot.",
+      "hi": "2016 में AlphaGo ने कुछ हद तक खुद से खेलकर Go सीखा, हमारे लैब रोबोट की तरह।",
+      "hinglish": "2016 mein AlphaGo ne kuch had tak khud se khel kar Go seekha, hamare lab robot ki tarah."
+     },
+     "focus": "go"
+    },
+    {
+     "narration": {
+      "en": "Winning gave a reward, losing a penalty: trial, error and reward.",
+      "hi": "जीत पर इनाम, हार पर जुर्माना: कोशिश, गलती और इनाम।",
+      "hinglish": "Jeet par reward, haar par penalty: trial, error aur reward."
+     },
+     "focus": "rew"
+    }
+   ]
   },
   {
    "step": 3,

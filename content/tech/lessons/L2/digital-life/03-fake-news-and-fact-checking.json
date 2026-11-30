@@ -162,12 +162,214 @@
     "hi": "लैब में पोस्ट छाँटो: नमक-पानी का “इलाज” और “अभी बाढ़” वीडियो दोनों को जाँच चाहिए।",
     "hinglish": "Lab mein posts sort karo: namak-paani ka “ilaaj” aur “abhi baadh” video dono ko check chahiye."
    },
-   "visual": "lab:cyber-lab#share",
+   "visual": "diagram",
    "narration": {
     "en": "Old videos are often re-shared as if they are new.",
     "hi": "पुराने वीडियो अक्सर नए बताकर दोबारा शेयर होते हैं।",
     "hinglish": "Purane videos aksar naye bata kar dobara share hote hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Shocking post",
+       "hi": "चौंकाने वाली पोस्ट",
+       "hinglish": "Shocking post"
+      },
+      "icon": "📲",
+      "note": {
+       "en": "\"flood right now!\" or a salt-water \"cure\"",
+       "hi": "\"अभी बाढ़!\" या नमक-पानी का \"इलाज\"",
+       "hinglish": "\"flood right now!\" ya salt-water \"cure\""
+      }
+     },
+     {
+      "id": "pause",
+      "label": {
+       "en": "Pause before sharing",
+       "hi": "शेयर करने से पहले रुको",
+       "hinglish": "Share karne se pehle ruko"
+      },
+      "icon": "⏸️",
+      "note": {
+       "en": "feelings make us share fast",
+       "hi": "भावनाएँ जल्दी शेयर करवाती हैं",
+       "hinglish": "feelings jaldi share karwati hain"
+      }
+     },
+     {
+      "id": "src",
+      "label": {
+       "en": "Who posted it?",
+       "hi": "किसने पोस्ट की?",
+       "hinglish": "Kisne post ki?"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "a known, trusted source?",
+       "hi": "जानी-मानी, भरोसेमंद स्रोत?",
+       "hinglish": "known, trusted source?"
+      }
+     },
+     {
+      "id": "oth",
+      "label": {
+       "en": "Other sources",
+       "hi": "दूसरे स्रोत",
+       "hinglish": "Other sources"
+      },
+      "icon": "🔎",
+      "note": {
+       "en": "do reliable news sites report it?",
+       "hi": "क्या भरोसेमंद समाचार साइटें बता रही हैं?",
+       "hinglish": "kya reliable news sites report kar rahi hain?"
+      }
+     },
+     {
+      "id": "date",
+      "label": {
+       "en": "Date of the video",
+       "hi": "वीडियो की तारीख",
+       "hinglish": "Video ki date"
+      },
+      "icon": "🕰️",
+      "note": {
+       "en": "old videos are often re-shared",
+       "hi": "पुराने वीडियो अक्सर दोबारा शेयर होते हैं",
+       "hinglish": "purane videos aksar dobara share hote hain"
+      }
+     },
+     {
+      "id": "ver",
+      "label": {
+       "en": "Verdict",
+       "hi": "निष्कर्ष",
+       "hinglish": "Verdict"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "true, false or not sure",
+       "hi": "सच, झूठ या पक्का नहीं",
+       "hinglish": "true, false ya not sure"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "post",
+      "pause"
+     ],
+     [
+      "src",
+      "oth",
+      "date"
+     ],
+     [
+      "ver"
+     ]
+    ],
+    "links": [
+     {
+      "from": "post",
+      "to": "pause",
+      "label": {
+       "en": "first",
+       "hi": "पहले",
+       "hinglish": "pehle"
+      }
+     },
+     {
+      "from": "pause",
+      "to": "src",
+      "label": {
+       "en": "check",
+       "hi": "जाँचो",
+       "hinglish": "check"
+      }
+     },
+     {
+      "from": "pause",
+      "to": "oth",
+      "label": {
+       "en": "check",
+       "hi": "जाँचो",
+       "hinglish": "check"
+      }
+     },
+     {
+      "from": "pause",
+      "to": "date",
+      "label": {
+       "en": "check",
+       "hi": "जाँचो",
+       "hinglish": "check"
+      }
+     },
+     {
+      "from": "oth",
+      "to": "ver",
+      "label": {
+       "en": "decide",
+       "hi": "तय करो",
+       "hinglish": "decide karo"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A post shocks you; the salt-water \"cure\" and the \"flood right now\" video both need checking.",
+      "hi": "एक पोस्ट चौंकाती है; नमक-पानी का \"इलाज\" और \"अभी बाढ़\" वाला वीडियो, दोनों की जाँच ज़रूरी है।",
+      "hinglish": "Ek post chaunkati hai; salt-water \"cure\" aur \"flood right now\" video, dono ko check karna zaroori hai."
+     },
+     "focus": "post"
+    },
+    {
+     "narration": {
+      "en": "Pause: strong feelings are what fake posts rely on.",
+      "hi": "रुको: फ़र्ज़ी पोस्ट तेज़ भावनाओं पर ही टिकी होती हैं।",
+      "hinglish": "Ruko: fake posts strong feelings par hi tiki hoti hain."
+     },
+     "focus": "pause"
+    },
+    {
+     "narration": {
+      "en": "Ask who posted it and whether they are a known, trusted source.",
+      "hi": "पूछो कि किसने पोस्ट की और क्या वह जानी-मानी, भरोसेमंद स्रोत है।",
+      "hinglish": "Poocho kisne post ki aur kya woh known, trusted source hai."
+     },
+     "focus": "src"
+    },
+    {
+     "narration": {
+      "en": "Search for the same news on other reliable sources.",
+      "hi": "वही खबर दूसरे भरोसेमंद स्रोतों पर खोजो।",
+      "hinglish": "Wahi khabar doosre reliable sources par dhoondo."
+     },
+     "focus": "oth"
+    },
+    {
+     "narration": {
+      "en": "Check the date: old videos are often re-shared as if they are new.",
+      "hi": "तारीख जाँचो: पुराने वीडियो अक्सर नए बताकर दोबारा शेयर होते हैं।",
+      "hinglish": "Date check karo: purane videos aksar naye bata kar dobara share hote hain."
+     },
+     "focus": "date",
+     "values": {
+      "date": "older than the claim?"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only share when it holds up; otherwise do not pass it on.",
+      "hi": "तभी शेयर करो जब बात टिके; वरना आगे मत बढ़ाओ।",
+      "hinglish": "Tabhi share karo jab baat tike; warna aage mat badhao."
+     },
+     "focus": "ver"
+    }
+   ]
   },
   {
    "step": 3,

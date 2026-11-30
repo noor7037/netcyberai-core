@@ -145,12 +145,148 @@
     "hi": "लॉन्च से पहले हेल्प-डेस्क एजेंट 200 परीक्षण कामों का सामना करता है: ज्ञात सही जवाब और कार्यों वाले असली अभिभावक सवाल।",
     "hinglish": "Launch se pehle help-desk agent 200 test tasks face karta hai: known correct answers aur actions wale asli parent sawaal."
    },
-   "visual": "anim:eval-grid",
+   "visual": "diagram",
    "narration": {
     "en": "Before launch, the help-desk agent faces 200 test tasks: real parent questions with known correct answers and actions.",
     "hi": "लॉन्च से पहले हेल्प-डेस्क एजेंट 200 परीक्षण कामों का सामना करता है: ज्ञात सही जवाब और कार्यों वाले असली अभिभावक सवाल।",
     "hinglish": "Launch se pehle help-desk agent 200 test tasks face karta hai: known correct answers aur actions wale asli parent sawaal."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "tasks",
+      "label": {
+       "en": "200 test tasks",
+       "hi": "200 परीक्षा कार्य",
+       "hinglish": "200 test tasks"
+      },
+      "icon": "📝",
+      "note": {
+       "en": "real parent questions",
+       "hi": "असली अभिभावक प्रश्न",
+       "hinglish": "real parent questions"
+      }
+     },
+     {
+      "id": "agent",
+      "label": {
+       "en": "help-desk agent",
+       "hi": "help-desk agent",
+       "hinglish": "help-desk agent"
+      },
+      "icon": "🤖",
+      "note": {
+       "en": "answers or acts on each task",
+       "hi": "हर कार्य पर उत्तर देता या कदम उठाता है",
+       "hinglish": "har task par answer deta ya action leta hai"
+      }
+     },
+     {
+      "id": "key",
+      "label": {
+       "en": "answer key",
+       "hi": "उत्तर-कुंजी",
+       "hinglish": "answer key"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "the known correct answer or action",
+       "hi": "ज्ञात सही उत्तर या कदम",
+       "hinglish": "known sahi answer ya action"
+      }
+     },
+     {
+      "id": "score",
+      "label": {
+       "en": "score report",
+       "hi": "स्कोर रिपोर्ट",
+       "hinglish": "score report"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "how many passed, which failed",
+       "hi": "कितने पास, कौन फेल",
+       "hinglish": "kitne pass, kaun fail"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "tasks",
+      "agent"
+     ],
+     [
+      "key",
+      "score"
+     ]
+    ],
+    "links": [
+     {
+      "from": "tasks",
+      "to": "agent",
+      "label": {
+       "en": "run each",
+       "hi": "हर एक चलाओ",
+       "hinglish": "har ek chalao"
+      }
+     },
+     {
+      "from": "agent",
+      "to": "key",
+      "label": {
+       "en": "compare",
+       "hi": "तुलना",
+       "hinglish": "compare"
+      }
+     },
+     {
+      "from": "key",
+      "to": "score",
+      "label": {
+       "en": "count",
+       "hi": "गिनती",
+       "hinglish": "ginti"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Before launch we prepare 200 real parent questions.",
+      "hi": "लॉन्च से पहले 200 असली अभिभावक प्रश्न तैयार किए जाते हैं।",
+      "hinglish": "Launch se pehle 200 real parent questions taiyaar kiye jaate hain."
+     },
+     "focus": "tasks",
+     "values": {
+      "tasks": "200"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each one has a known correct answer or action written beforehand.",
+      "hi": "हर एक का सही उत्तर या कदम पहले से लिखा होता है।",
+      "hinglish": "Har ek ka sahi answer ya action pehle se likha hota hai."
+     },
+     "focus": "key"
+    },
+    {
+     "narration": {
+      "en": "The agent runs all of them without seeing the answer key.",
+      "hi": "agent उन सबको उत्तर-कुंजी देखे बिना चलाता है।",
+      "hinglish": "Agent un sabko answer key dekhe bina chalata hai."
+     },
+     "focus": "agent"
+    },
+    {
+     "narration": {
+      "en": "We compare and count passes. The failures show what to fix before launch.",
+      "hi": "हम तुलना कर पास गिनते हैं। फेल बताते हैं कि लॉन्च से पहले क्या सुधारें।",
+      "hinglish": "Hum compare karke pass ginte hain. Fails batate hain launch se pehle kya sudhaarein."
+     },
+     "focus": "score"
+    }
+   ]
   },
   {
    "step": 2,

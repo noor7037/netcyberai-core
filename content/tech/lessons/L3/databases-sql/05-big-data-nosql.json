@@ -145,12 +145,113 @@
     "hi": "यूपीआई ने 2025 में एक महीने में 20 अरब से ज़्यादा लेन-देन सँभाले। अकेला एक सर्वर इतना न रख सकता है न चला सकता है।",
     "hinglish": "UPI ne 2025 mein ek mahine mein 20 billion se zyaada transactions sambhaale. Akela ek server itna na rakh sakta hai na chala sakta hai."
    },
-   "visual": "anim:upi-counter",
+   "visual": "diagram",
    "narration": {
     "en": "UPI handled over 20 billion transactions in a single month in 2025. One server cannot hold or process that alone.",
     "hi": "यूपीआई ने 2025 में एक महीने में 20 अरब से ज़्यादा लेन-देन सँभाले। अकेला एक सर्वर इतना न रख सकता है न चला सकता है।",
     "hinglish": "UPI ne 2025 mein ek mahine mein 20 billion se zyaada transactions sambhaale. Akela ek server itna na rakh sakta hai na chala sakta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "upi",
+      "label": {
+       "en": "UPI",
+       "hi": "UPI",
+       "hinglish": "UPI"
+      },
+      "icon": "💳",
+      "note": {
+       "en": "over 20 billion transactions in one month, 2025",
+       "hi": "2025 में एक महीने में 20 अरब से ज़्यादा लेनदेन",
+       "hinglish": "2025 mein ek mahine mein 20 billion se zyada transactions"
+      }
+     },
+     {
+      "id": "one",
+      "label": {
+       "en": "One server",
+       "hi": "एक सर्वर",
+       "hinglish": "Ek server"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "limited disk, memory and speed",
+       "hi": "सीमित डिस्क, मेमोरी और गति",
+       "hinglish": "limited disk, memory aur speed"
+      }
+     },
+     {
+      "id": "need",
+      "label": {
+       "en": "Many servers working together",
+       "hi": "कई सर्वर साथ काम करते हुए",
+       "hinglish": "Kai servers saath kaam karte hue"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "split storage and work",
+       "hi": "भंडारण और काम बाँटें",
+       "hinglish": "storage aur kaam baanto"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "upi",
+      "one"
+     ],
+     [
+      "need"
+     ]
+    ],
+    "links": [
+     {
+      "from": "upi",
+      "to": "one",
+      "label": {
+       "en": "too much for",
+       "hi": "बहुत ज़्यादा",
+       "hinglish": "bahut zyada"
+      }
+     },
+     {
+      "from": "one",
+      "to": "need",
+      "label": {
+       "en": "so we need",
+       "hi": "इसलिए चाहिए",
+       "hinglish": "isliye chahiye"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "UPI handled over 20 billion transactions in a single month in 2025.",
+      "hi": "UPI ने 2025 में एक ही महीने में 20 अरब से ज़्यादा लेनदेन सँभाले।",
+      "hinglish": "UPI ne 2025 mein ek hi mahine mein 20 billion se zyada transactions sambhaale."
+     },
+     "focus": "upi"
+    },
+    {
+     "narration": {
+      "en": "One server has a fixed amount of disk, memory and speed, so it cannot hold or process that alone.",
+      "hi": "एक सर्वर के पास तय डिस्क, मेमोरी और गति है, इसलिए अकेला इसे रख या चला नहीं सकता।",
+      "hinglish": "Ek server ke paas fixed disk, memory aur speed hai, isliye akela ise rakh ya chala nahi sakta."
+     },
+     "focus": "one"
+    },
+    {
+     "narration": {
+      "en": "The answer is many servers sharing the data and the work.",
+      "hi": "उत्तर है: कई सर्वर डेटा और काम बाँट लें।",
+      "hinglish": "Answer hai: kai servers data aur kaam baant lein."
+     },
+     "focus": "need"
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +260,188 @@
     "hi": "शार्डिंग उपयोगकर्ताओं को सर्वरों में बाँटता है: id 1–1 करोड़ शार्ड A पर, अगला करोड़ शार्ड B पर। हर शार्ड की प्रतिकृतियाँ भी होती हैं अगर कोई बंद हो जाए।",
     "hinglish": "Sharding users ko servers mein baant-ta hai: ids 1–1 crore shard A par, agla crore shard B par. Har shard ki replicas bhi hoti hain agar koi band ho jaaye."
    },
-   "visual": "anim:shards",
+   "visual": "diagram",
    "narration": {
     "en": "Sharding splits users across servers: ids 1–1 crore on shard A, the next crore on shard B. Each shard also has replicas in case one dies.",
     "hi": "शार्डिंग उपयोगकर्ताओं को सर्वरों में बाँटता है: id 1–1 करोड़ शार्ड A पर, अगला करोड़ शार्ड B पर। हर शार्ड की प्रतिकृतियाँ भी होती हैं अगर कोई बंद हो जाए।",
     "hinglish": "Sharding users ko servers mein baant-ta hai: ids 1–1 crore shard A par, agla crore shard B par. Har shard ki replicas bhi hoti hain agar koi band ho jaaye."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "app",
+      "label": {
+       "en": "App request",
+       "hi": "ऐप अनुरोध",
+       "hinglish": "App request"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "finds the shard from the user id",
+       "hi": "user id से शार्ड पहचानता है",
+       "hinglish": "user id se shard pehchanta hai"
+      }
+     },
+     {
+      "id": "a",
+      "label": {
+       "en": "Shard A",
+       "hi": "शार्ड A",
+       "hinglish": "Shard A"
+      },
+      "icon": "🅰️",
+      "note": {
+       "en": "user ids 1 to 1 crore",
+       "hi": "user id 1 से 1 करोड़",
+       "hinglish": "user ids 1 se 1 crore"
+      }
+     },
+     {
+      "id": "b",
+      "label": {
+       "en": "Shard B",
+       "hi": "शार्ड B",
+       "hinglish": "Shard B"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "next crore of ids",
+       "hi": "अगले एक करोड़ id",
+       "hinglish": "agle ek crore ids"
+      }
+     },
+     {
+      "id": "ra",
+      "label": {
+       "en": "Replica of A",
+       "hi": "A की प्रतिकृति",
+       "hinglish": "A ki replica"
+      },
+      "icon": "📑",
+      "note": {
+       "en": "copy kept on another server",
+       "hi": "दूसरे सर्वर पर प्रति",
+       "hinglish": "doosre server par copy"
+      }
+     },
+     {
+      "id": "rb",
+      "label": {
+       "en": "Replica of B",
+       "hi": "B की प्रतिकृति",
+       "hinglish": "B ki replica"
+      },
+      "icon": "📑",
+      "note": {
+       "en": "copy kept on another server",
+       "hi": "दूसरे सर्वर पर प्रति",
+       "hinglish": "doosre server par copy"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "app"
+     ],
+     [
+      "a",
+      "b"
+     ],
+     [
+      "ra",
+      "rb"
+     ]
+    ],
+    "links": [
+     {
+      "from": "app",
+      "to": "a",
+      "label": {
+       "en": "id in A's range",
+       "hi": "id A की सीमा में",
+       "hinglish": "id A ki range mein"
+      }
+     },
+     {
+      "from": "app",
+      "to": "b",
+      "label": {
+       "en": "id in B's range",
+       "hi": "id B की सीमा में",
+       "hinglish": "id B ki range mein"
+      }
+     },
+     {
+      "from": "a",
+      "to": "ra",
+      "label": {
+       "en": "copies to",
+       "hi": "प्रति भेजता",
+       "hinglish": "copy bhejta hai"
+      }
+     },
+     {
+      "from": "b",
+      "to": "rb",
+      "label": {
+       "en": "copies to",
+       "hi": "प्रति भेजता",
+       "hinglish": "copy bhejta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Sharding splits the users across servers by id, so each server holds only a part.",
+      "hi": "शार्डिंग उपयोगकर्ताओं को id से सर्वरों में बाँटती है, इसलिए हर सर्वर पर सिर्फ़ एक हिस्सा है।",
+      "hinglish": "Sharding users ko id se servers mein baanti hai, isliye har server par sirf ek hissa hai."
+     },
+     "focus": "app"
+    },
+    {
+     "narration": {
+      "en": "Shard A holds ids 1 to 1 crore.",
+      "hi": "शार्ड A में id 1 से 1 करोड़ हैं।",
+      "hinglish": "Shard A mein ids 1 se 1 crore hain."
+     },
+     "focus": "a",
+     "values": {
+      "a": "1 – 1 crore"
+     }
+    },
+    {
+     "narration": {
+      "en": "Shard B holds the next crore of ids, so the load is shared.",
+      "hi": "शार्ड B में अगले एक करोड़ id हैं, इसलिए भार बँट जाता है।",
+      "hinglish": "Shard B mein agle ek crore ids hain, isliye load baant jaata hai."
+     },
+     "focus": "b",
+     "values": {
+      "b": "next crore"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each shard has a replica on another server.",
+      "hi": "हर शार्ड की एक प्रतिकृति दूसरे सर्वर पर है।",
+      "hinglish": "Har shard ki ek replica doosre server par hai."
+     },
+     "focus": "ra"
+    },
+    {
+     "narration": {
+      "en": "If a server dies, its replica takes over and no data is lost.",
+      "hi": "कोई सर्वर बंद हो तो उसकी प्रतिकृति काम सँभाल लेती है और डेटा नहीं खोता।",
+      "hinglish": "Koi server band ho to uski replica kaam sambhal leti hai aur data nahi khota."
+     },
+     "focus": "rb",
+     "values": {
+      "rb": "takes over"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -173,12 +450,148 @@
     "hi": "NoSQL के रूप: की-वैल्यू (सत्र → डेटा), डॉक्यूमेंट (पूरी JSON प्रोफ़ाइल), वाइड-कॉलम (सेंसर समय-श्रृंखला), ग्राफ़ (कौन किसे फ़ॉलो करता है)।",
     "hinglish": "NoSQL shapes: key-value (session → data), document (poori JSON profile), wide-column (sensor time series), graph (kaun kise follow karta hai)."
    },
-   "visual": "anim:nosql-shapes",
+   "visual": "diagram",
    "narration": {
     "en": "NoSQL shapes: key-value (session → data), document (a whole JSON profile), wide-column (sensor time series), graph (who follows whom).",
     "hi": "NoSQL के रूप: की-वैल्यू (सत्र → डेटा), डॉक्यूमेंट (पूरी JSON प्रोफ़ाइल), वाइड-कॉलम (सेंसर समय-श्रृंखला), ग्राफ़ (कौन किसे फ़ॉलो करता है)।",
     "hinglish": "NoSQL shapes: key-value (session → data), document (poori JSON profile), wide-column (sensor time series), graph (kaun kise follow karta hai)."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "kv",
+      "label": {
+       "en": "Key-value",
+       "hi": "की-वैल्यू",
+       "hinglish": "Key-value"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "session id → session data",
+       "hi": "session id → session डेटा",
+       "hinglish": "session id → session data"
+      }
+     },
+     {
+      "id": "doc",
+      "label": {
+       "en": "Document",
+       "hi": "डॉक्यूमेंट",
+       "hinglish": "Document"
+      },
+      "icon": "📄",
+      "note": {
+       "en": "a whole JSON profile in one record",
+       "hi": "एक रिकॉर्ड में पूरा JSON प्रोफ़ाइल",
+       "hinglish": "ek record mein poora JSON profile"
+      }
+     },
+     {
+      "id": "wide",
+      "label": {
+       "en": "Wide-column",
+       "hi": "वाइड-कॉलम",
+       "hinglish": "Wide-column"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "sensor readings over time",
+       "hi": "समय के साथ सेंसर रीडिंग",
+       "hinglish": "time ke saath sensor readings"
+      }
+     },
+     {
+      "id": "graph",
+      "label": {
+       "en": "Graph",
+       "hi": "ग्राफ़",
+       "hinglish": "Graph"
+      },
+      "icon": "🕸️",
+      "note": {
+       "en": "who follows whom",
+       "hi": "कौन किसे फ़ॉलो करता है",
+       "hinglish": "kaun kise follow karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "kv",
+      "doc"
+     ],
+     [
+      "wide",
+      "graph"
+     ]
+    ],
+    "links": [
+     {
+      "from": "kv",
+      "to": "doc",
+      "label": {
+       "en": "lookup vs record",
+       "hi": "खोज बनाम रिकॉर्ड",
+       "hinglish": "lookup vs record"
+      }
+     },
+     {
+      "from": "wide",
+      "to": "graph",
+      "label": {
+       "en": "series vs links",
+       "hi": "श्रृंखला बनाम कड़ियाँ",
+       "hinglish": "series vs links"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Key-value: look up one key, such as a session id, and get its data back fast.",
+      "hi": "की-वैल्यू: एक की, जैसे session id, खोजें और उसका डेटा तेज़ी से पाएँ।",
+      "hinglish": "Key-value: ek key, jaise session id, dhoondho aur uska data tezi se pao."
+     },
+     "focus": "kv",
+     "values": {
+      "kv": "session → data"
+     }
+    },
+    {
+     "narration": {
+      "en": "Document: a whole profile stored as one JSON record.",
+      "hi": "डॉक्यूमेंट: पूरा प्रोफ़ाइल एक JSON रिकॉर्ड के रूप में।",
+      "hinglish": "Document: poora profile ek JSON record ke roop mein."
+     },
+     "focus": "doc",
+     "values": {
+      "doc": "JSON"
+     }
+    },
+    {
+     "narration": {
+      "en": "Wide-column: many readings per sensor stored by time.",
+      "hi": "वाइड-कॉलम: हर सेंसर की कई रीडिंग समय के क्रम में।",
+      "hinglish": "Wide-column: har sensor ki kai readings time ke order mein."
+     },
+     "focus": "wide",
+     "values": {
+      "wide": "time series"
+     }
+    },
+    {
+     "narration": {
+      "en": "Graph: people are nodes and follows are links between them.",
+      "hi": "ग्राफ़: लोग नोड हैं और फ़ॉलो उनके बीच की कड़ियाँ।",
+      "hinglish": "Graph: log nodes hain aur follows unke beech ki links."
+     },
+     "focus": "graph",
+     "values": {
+      "graph": "follows"
+     }
+    }
+   ]
   },
   {
    "step": 4,

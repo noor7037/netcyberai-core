@@ -159,12 +159,177 @@
     "hi": "फ़्यू-शॉट: जो ढंग चाहिए उसके 2 उदाहरण दिखाओ, और मॉडल तीसरे के लिए पैटर्न दोहराता है।",
     "hinglish": "Few-shot: jo format chahiye uske 2 examples dikhao, aur model teesre ke liye pattern copy karta hai."
    },
-   "visual": "anim:few-shot",
+   "visual": "diagram",
    "narration": {
     "en": "Few-shot: show 2 examples of the format you want, and the model copies the pattern for the third.",
     "hi": "फ़्यू-शॉट: जो ढंग चाहिए उसके 2 उदाहरण दिखाओ, और मॉडल तीसरे के लिए पैटर्न दोहराता है।",
     "hinglish": "Few-shot: jo format chahiye uske 2 examples dikhao, aur model teesre ke liye pattern copy karta hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "ex1",
+      "label": {
+       "en": "Example 1",
+       "hi": "उदाहरण 1",
+       "hinglish": "Example 1"
+      },
+      "icon": "1️⃣",
+      "note": {
+       "en": "'great film' → Positive",
+       "hi": "'great film' → Positive",
+       "hinglish": "'great film' → Positive"
+      }
+     },
+     {
+      "id": "ex2",
+      "label": {
+       "en": "Example 2",
+       "hi": "उदाहरण 2",
+       "hinglish": "Example 2"
+      },
+      "icon": "2️⃣",
+      "note": {
+       "en": "'waste of time' → Negative",
+       "hi": "'waste of time' → Negative",
+       "hinglish": "'waste of time' → Negative"
+      }
+     },
+     {
+      "id": "new",
+      "label": {
+       "en": "Your new input",
+       "hi": "आपका नया इनपुट",
+       "hinglish": "Your new input"
+      },
+      "icon": "3️⃣",
+      "note": {
+       "en": "'loved the music' → ?",
+       "hi": "'loved the music' → ?",
+       "hinglish": "'loved the music' → ?"
+      }
+     },
+     {
+      "id": "llm",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "spots the pattern in context",
+       "hi": "संदर्भ में पैटर्न पहचानता है",
+       "hinglish": "context mein pattern pehchanta hai"
+      }
+     },
+     {
+      "id": "out",
+      "label": {
+       "en": "Output",
+       "hi": "आउटपुट",
+       "hinglish": "Output"
+      },
+      "icon": "✅",
+      "note": {
+       "en": "Positive",
+       "hi": "Positive",
+       "hinglish": "Positive"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "ex1",
+      "ex2",
+      "new"
+     ],
+     [
+      "llm",
+      "out"
+     ]
+    ],
+    "links": [
+     {
+      "from": "ex1",
+      "to": "llm",
+      "label": {
+       "en": "in the prompt",
+       "hi": "प्रॉम्प्ट में",
+       "hinglish": "prompt mein"
+      }
+     },
+     {
+      "from": "ex2",
+      "to": "llm",
+      "label": {
+       "en": "in the prompt",
+       "hi": "प्रॉम्प्ट में",
+       "hinglish": "prompt mein"
+      }
+     },
+     {
+      "from": "new",
+      "to": "llm",
+      "label": {
+       "en": "same format",
+       "hi": "वही रूप",
+       "hinglish": "same format"
+      }
+     },
+     {
+      "from": "llm",
+      "to": "out",
+      "label": {
+       "en": "copies the pattern",
+       "hi": "पैटर्न दोहराता है",
+       "hinglish": "pattern copy karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The prompt first shows one input with the answer in the exact format you want.",
+      "hi": "प्रॉम्प्ट पहले एक इनपुट दिखाता है, उत्तर उसी रूप में जो आप चाहते हैं।",
+      "hinglish": "Prompt pehle ek input dikhata hai, answer usi format mein jo aap chahte hain।"
+     },
+     "focus": "ex1"
+    },
+    {
+     "narration": {
+      "en": "A second example shows the pattern holds, with the other label.",
+      "hi": "दूसरा उदाहरण दिखाता है कि पैटर्न दूसरे लेबल पर भी वही है।",
+      "hinglish": "Doosra example dikhata hai ki pattern doosre label par bhi wahi hai।"
+     },
+     "focus": "ex2"
+    },
+    {
+     "narration": {
+      "en": "Then you give the new input and leave the answer blank.",
+      "hi": "फिर आप नया इनपुट देते हैं और उत्तर खाली छोड़ते हैं।",
+      "hinglish": "Phir aap naya input dete hain aur answer blank chhodte hain।"
+     },
+     "focus": "new"
+    },
+    {
+     "narration": {
+      "en": "The model notices the pattern in the context; no weights are changed.",
+      "hi": "मॉडल संदर्भ में पैटर्न पहचानता है; कोई भार नहीं बदलता।",
+      "hinglish": "Model context mein pattern pehchanta hai; koi weights nahi badalte।"
+     },
+     "focus": "llm"
+    },
+    {
+     "narration": {
+      "en": "It completes the third line in the same format.",
+      "hi": "वह तीसरी पंक्ति उसी रूप में पूरी करता है।",
+      "hinglish": "Woh teesri line usi format mein poori karta hai।"
+     },
+     "focus": "out"
+    }
+   ]
   },
   {
    "step": 3,

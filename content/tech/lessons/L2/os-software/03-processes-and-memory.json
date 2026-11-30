@@ -142,12 +142,190 @@
     "hi": "स्टोरेज पर रखा ऐप प्रोग्राम है। चलते ही OS उसे प्रोसेस कहता है और RAM देता है।",
     "hinglish": "Storage pe rakha app program hai. Chalte hi OS usse process kehta hai aur RAM deta hai."
    },
-   "visual": "lab:os-sim#tasks",
+   "visual": "diagram",
    "narration": {
     "en": "A recipe in a book is a program; actually cooking it is a process.",
     "hi": "किताब में लिखी रेसिपी प्रोग्राम है; उसे सच में पकाना प्रोसेस है।",
     "hinglish": "Kitaab mein recipe = program; asal mein pakana = process."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "storage",
+      "label": {
+       "en": "Storage",
+       "hi": "स्टोरेज",
+       "hinglish": "Storage"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "the app is saved as a program",
+       "hi": "ऐप प्रोग्राम के रूप में सेव है",
+       "hinglish": "app program ke roop mein save hai"
+      }
+     },
+     {
+      "id": "os",
+      "label": {
+       "en": "Operating system",
+       "hi": "ऑपरेटिंग सिस्टम",
+       "hinglish": "Operating system"
+      },
+      "icon": "🧭",
+      "note": {
+       "en": "loads and starts it",
+       "hi": "इसे लोड और शुरू करता है",
+       "hinglish": "ise load aur start karta hai"
+      }
+     },
+     {
+      "id": "process",
+      "label": {
+       "en": "Process",
+       "hi": "प्रोसेस",
+       "hinglish": "Process"
+      },
+      "icon": "🏃",
+      "note": {
+       "en": "a program that is running",
+       "hi": "चलता हुआ प्रोग्राम",
+       "hinglish": "chalta hua program"
+      }
+     },
+     {
+      "id": "ram",
+      "label": {
+       "en": "RAM",
+       "hi": "RAM",
+       "hinglish": "RAM"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "working space given to the process",
+       "hi": "प्रोसेस को दी गई कार्य-जगह",
+       "hinglish": "process ko di gayi kaam ki jagah"
+      }
+     },
+     {
+      "id": "cpu",
+      "label": {
+       "en": "CPU",
+       "hi": "CPU",
+       "hinglish": "CPU"
+      },
+      "icon": "⚙️",
+      "note": {
+       "en": "runs its instructions",
+       "hi": "इसके निर्देश चलाता है",
+       "hinglish": "iske instructions chalata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "storage",
+      "os",
+      "process"
+     ],
+     [
+      "ram",
+      "cpu"
+     ]
+    ],
+    "links": [
+     {
+      "from": "storage",
+      "to": "os",
+      "label": {
+       "en": "you tap the app",
+       "hi": "आप ऐप टैप करते हैं",
+       "hinglish": "aap app tap karte hain"
+      }
+     },
+     {
+      "from": "os",
+      "to": "process",
+      "label": {
+       "en": "creates",
+       "hi": "बनाता है",
+       "hinglish": "create karta hai"
+      }
+     },
+     {
+      "from": "os",
+      "to": "ram",
+      "label": {
+       "en": "gives space",
+       "hi": "जगह देता है",
+       "hinglish": "space deta hai"
+      }
+     },
+     {
+      "from": "process",
+      "to": "cpu",
+      "label": {
+       "en": "gets CPU time",
+       "hi": "CPU समय पाता है",
+       "hinglish": "CPU time paata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "On storage the app is only a program, like a recipe in a book.",
+      "hi": "स्टोरेज पर ऐप सिर्फ़ प्रोग्राम है, जैसे किताब में रेसिपी।",
+      "hinglish": "Storage par app sirf program hai, jaise book mein recipe."
+     },
+     "focus": "storage",
+     "values": {
+      "storage": "program"
+     }
+    },
+    {
+     "narration": {
+      "en": "You tap it, and the OS loads the program.",
+      "hi": "आप टैप करते हैं और OS प्रोग्राम को लोड करता है।",
+      "hinglish": "Aap tap karte hain aur OS program ko load karta hai."
+     },
+     "focus": "os"
+    },
+    {
+     "narration": {
+      "en": "The OS gives it a part of RAM to work in.",
+      "hi": "OS उसे काम करने के लिए RAM का हिस्सा देता है।",
+      "hinglish": "OS use kaam karne ke liye RAM ka hissa deta hai."
+     },
+     "focus": "ram",
+     "values": {
+      "ram": "space for it"
+     }
+    },
+    {
+     "narration": {
+      "en": "Now it is a process, which is cooking the recipe, not just reading it.",
+      "hi": "अब वह प्रोसेस है, यानी रेसिपी पका रहा है, सिर्फ़ पढ़ नहीं रहा।",
+      "hinglish": "Ab woh process hai, yaani recipe pakaa raha hai, sirf padh nahi raha."
+     },
+     "focus": "process",
+     "values": {
+      "process": "running"
+     }
+    },
+    {
+     "narration": {
+      "en": "The CPU runs its instructions, and when you close it the RAM is freed.",
+      "hi": "CPU इसके निर्देश चलाता है और बंद करने पर RAM खाली हो जाती है।",
+      "hinglish": "CPU iske instructions chalata hai aur close karne par RAM free ho jaati hai."
+     },
+     "focus": "cpu",
+     "values": {
+      "cpu": "executing",
+      "ram": "freed on close"
+     }
+    }
+   ]
   },
   {
    "step": 2,

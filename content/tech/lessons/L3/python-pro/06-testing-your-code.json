@@ -145,12 +145,117 @@
     "hi": "average(nums) ठीक दिखता है और पहला परीक्षण पास करता है: average([2, 4, 6]) == 4।",
     "hinglish": "average(nums) theek dikhta hai aur pehla test pass karta hai: average([2, 4, 6]) == 4."
    },
-   "visual": "anim:test-green",
+   "visual": "diagram",
    "narration": {
     "en": "average(nums) looks fine and passes the first test: average([2, 4, 6]) == 4.",
     "hi": "average(nums) ठीक दिखता है और पहला परीक्षण पास करता है: average([2, 4, 6]) == 4।",
     "hinglish": "average(nums) theek dikhta hai aur pehla test pass karta hai: average([2, 4, 6]) == 4."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "fn",
+      "label": {
+       "en": "average(nums)",
+       "hi": "average(nums)",
+       "hinglish": "average(nums)"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "sum(nums) / len(nums)",
+       "hi": "sum(nums) / len(nums)",
+       "hinglish": "sum(nums) / len(nums)"
+      }
+     },
+     {
+      "id": "test",
+      "label": {
+       "en": "test_average",
+       "hi": "test_average",
+       "hinglish": "test_average"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "assert average([2, 4, 6]) == 4",
+       "hi": "assert average([2, 4, 6]) == 4",
+       "hinglish": "assert average([2, 4, 6]) == 4"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "result: pass",
+       "hi": "नतीजा: pass",
+       "hinglish": "result: pass"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "12 / 3 = 4.0, equals 4",
+       "hi": "12 / 3 = 4.0, 4 के बराबर",
+       "hinglish": "12 / 3 = 4.0, 4 ke barabar"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "fn",
+      "test",
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "test",
+      "to": "fn",
+      "label": {
+       "en": "call",
+       "hi": "बुलाओ",
+       "hinglish": "bulao"
+      }
+     },
+     {
+      "from": "fn",
+      "to": "res",
+      "label": {
+       "en": "4.0",
+       "hi": "4.0",
+       "hinglish": "4.0"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "average adds the numbers and divides by how many there are.",
+      "hi": "average संख्याएँ जोड़ता है और गिनती से भाग देता है।",
+      "hinglish": "average numbers jodta hai aur ginti se divide karta hai."
+     },
+     "focus": "fn"
+    },
+    {
+     "narration": {
+      "en": "The test calls average([2, 4, 6]) and expects 4.",
+      "hi": "test average([2, 4, 6]) बुलाता है और 4 की उम्मीद करता है।",
+      "hinglish": "Test average([2, 4, 6]) bulata hai aur 4 expect karta hai."
+     },
+     "focus": "test",
+     "values": {
+      "test": "expects 4"
+     }
+    },
+    {
+     "narration": {
+      "en": "Sum 12 over 3 items gives 4.0. The test passes, so the code looks fine.",
+      "hi": "12 का 3 पर भाग 4.0 देता है। test पास, कोड ठीक दिखता है।",
+      "hinglish": "12 ka 3 par bhaag 4.0 deta hai. Test pass, code theek dikhta hai."
+     },
+     "focus": "res",
+     "values": {
+      "res": "4.0 == 4 pass"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +264,154 @@
     "hi": "सीमांत स्थिति: average([]) len([]) = 0 से भाग देता है → ZeroDivisionError। परीक्षण विफल।",
     "hinglish": "Edge case: average([]) len([]) = 0 se divide karta hai → ZeroDivisionError. Test fail."
    },
-   "visual": "anim:test-red",
+   "visual": "diagram",
    "narration": {
     "en": "Edge case: average([]) divides by len([]) = 0 → ZeroDivisionError. The test fails.",
     "hi": "सीमांत स्थिति: average([]) len([]) = 0 से भाग देता है → ZeroDivisionError। परीक्षण विफल।",
     "hinglish": "Edge case: average([]) len([]) = 0 se divide karta hai → ZeroDivisionError. Test fail."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "test",
+      "label": {
+       "en": "test_empty",
+       "hi": "test_empty",
+       "hinglish": "test_empty"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "average([]) on an empty list",
+       "hi": "खाली list पर average([])",
+       "hinglish": "khaali list par average([])"
+      }
+     },
+     {
+      "id": "fn",
+      "label": {
+       "en": "average(nums)",
+       "hi": "average(nums)",
+       "hinglish": "average(nums)"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "sum([]) / len([])",
+       "hi": "sum([]) / len([])",
+       "hinglish": "sum([]) / len([])"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "ZeroDivisionError",
+       "hi": "ZeroDivisionError",
+       "hinglish": "ZeroDivisionError"
+      },
+      "icon": "🔴",
+      "note": {
+       "en": "0 / 0 is not allowed",
+       "hi": "0 / 0 मान्य नहीं",
+       "hinglish": "0 / 0 allowed nahi"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "result: fail",
+       "hi": "नतीजा: fail",
+       "hinglish": "result: fail"
+      },
+      "icon": "❌",
+      "note": {
+       "en": "the test shows the bug",
+       "hi": "test bug दिखाता है",
+       "hinglish": "test bug dikhata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "test",
+      "fn"
+     ],
+     [
+      "err",
+      "res"
+     ]
+    ],
+    "links": [
+     {
+      "from": "test",
+      "to": "fn",
+      "label": {
+       "en": "call",
+       "hi": "बुलाओ",
+       "hinglish": "bulao"
+      }
+     },
+     {
+      "from": "fn",
+      "to": "err",
+      "label": {
+       "en": "len = 0",
+       "hi": "len = 0",
+       "hinglish": "len = 0"
+      }
+     },
+     {
+      "from": "err",
+      "to": "res",
+      "label": {
+       "en": "test fails",
+       "hi": "test फेल",
+       "hinglish": "test fail"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "An edge case: what if the list is empty?",
+      "hi": "किनारे का मामला: list खाली हो तो?",
+      "hinglish": "Edge case: list khaali ho to?"
+     },
+     "focus": "test",
+     "values": {
+      "test": "average([])"
+     }
+    },
+    {
+     "narration": {
+      "en": "sum([]) is 0 and len([]) is 0, so it divides 0 by 0.",
+      "hi": "sum([]) 0 और len([]) 0 है, यानी 0 को 0 से भाग।",
+      "hinglish": "sum([]) 0 aur len([]) 0 hai, yaani 0 ko 0 se divide."
+     },
+     "focus": "fn"
+    },
+    {
+     "narration": {
+      "en": "Python raises ZeroDivisionError.",
+      "hi": "Python ZeroDivisionError उठाता है।",
+      "hinglish": "Python ZeroDivisionError raise karta hai."
+     },
+     "focus": "err",
+     "values": {
+      "err": "ZeroDivisionError"
+     }
+    },
+    {
+     "narration": {
+      "en": "The test fails and exposes the bug before a user hits it.",
+      "hi": "test फेल होकर bug दिखाता है, उपयोगकर्ता से पहले।",
+      "hinglish": "Test fail hokar bug dikhata hai, user se pehle."
+     },
+     "focus": "res",
+     "values": {
+      "res": "fail"
+     }
+    }
+   ]
   },
   {
    "step": 3,
@@ -187,12 +434,151 @@
     "hi": "परीक्षण रखो: यह बग लौटने से बचाता है। pytest हर test_ फ़ंक्शन अपने-आप चलाता है।",
     "hinglish": "Test rakho: yeh bug wapas aane se bachata hai. pytest har test_ function apne aap chalata hai."
    },
-   "visual": "anim:shield",
+   "visual": "diagram",
    "narration": {
     "en": "Keep the test: it guards against the bug returning. pytest runs every test_ function automatically.",
     "hi": "परीक्षण रखो: यह बग लौटने से बचाता है। pytest हर test_ फ़ंक्शन अपने-आप चलाता है।",
     "hinglish": "Test rakho: yeh bug wapas aane se bachata hai. pytest har test_ function apne aap chalata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "test",
+      "label": {
+       "en": "test_empty",
+       "hi": "test_empty",
+       "hinglish": "test_empty"
+      },
+      "icon": "🧪",
+      "note": {
+       "en": "kept in the test file",
+       "hi": "test फ़ाइल में रखा",
+       "hinglish": "test file mein rakha"
+      }
+     },
+     {
+      "id": "pytest",
+      "label": {
+       "en": "pytest",
+       "hi": "pytest",
+       "hinglish": "pytest"
+      },
+      "icon": "▶️",
+      "note": {
+       "en": "finds every test_ function and runs it",
+       "hi": "हर test_ function ढूँढकर चलाता है",
+       "hinglish": "har test_ function dhoondh kar chalata hai"
+      }
+     },
+     {
+      "id": "fix",
+      "label": {
+       "en": "fixed average",
+       "hi": "ठीक किया average",
+       "hinglish": "fixed average"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "if not nums: return 0",
+       "hi": "if not nums: return 0",
+       "hinglish": "if not nums: return 0"
+      }
+     },
+     {
+      "id": "green",
+      "label": {
+       "en": "all tests green",
+       "hi": "सारे test हरे",
+       "hinglish": "saare tests green"
+      },
+      "icon": "🟢",
+      "note": {
+       "en": "a bug returning would show red",
+       "hi": "bug लौटा तो लाल दिखेगा",
+       "hinglish": "bug wapas aaya to red dikhega"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "test",
+      "pytest"
+     ],
+     [
+      "fix",
+      "green"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pytest",
+      "to": "test",
+      "label": {
+       "en": "runs",
+       "hi": "चलाता है",
+       "hinglish": "chalata hai"
+      }
+     },
+     {
+      "from": "pytest",
+      "to": "fix",
+      "label": {
+       "en": "checks",
+       "hi": "जाँचता है",
+       "hinglish": "check karta hai"
+      }
+     },
+     {
+      "from": "pytest",
+      "to": "green",
+      "label": {
+       "en": "report",
+       "hi": "रिपोर्ट",
+       "hinglish": "report"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "After fixing the code, keep the failing test as a permanent test.",
+      "hi": "कोड ठीक करने के बाद फेल हुए test को स्थायी test रखो।",
+      "hinglish": "Code fix karne ke baad fail hua test permanent test rakho."
+     },
+     "focus": "test"
+    },
+    {
+     "narration": {
+      "en": "pytest runs every function whose name starts with test_ automatically.",
+      "hi": "pytest हर वह function चलाता है जिसका नाम test_ से शुरू हो।",
+      "hinglish": "pytest har wo function chalata hai jiska naam test_ se shuru ho."
+     },
+     "focus": "pytest"
+    },
+    {
+     "narration": {
+      "en": "The fixed average now returns 0 for an empty list.",
+      "hi": "ठीक किया average खाली list पर 0 लौटाता है।",
+      "hinglish": "Fixed average khaali list par 0 return karta hai."
+     },
+     "focus": "fix",
+     "values": {
+      "fix": "average([]) = 0"
+     }
+    },
+    {
+     "narration": {
+      "en": "Every test passes. If the bug ever returns, the test turns red.",
+      "hi": "सारे test पास। bug लौटे तो test लाल हो जाएगा।",
+      "hinglish": "Saare tests pass. Bug wapas aaya to test red ho jaayega."
+     },
+     "focus": "green",
+     "values": {
+      "green": "2 passed"
+     }
+    }
+   ]
   }
  ],
  "play": {

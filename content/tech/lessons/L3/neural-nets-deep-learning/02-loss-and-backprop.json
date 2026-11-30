@@ -153,12 +153,183 @@
     "hi": "लॉस चूक को मापता है। अगर जवाब बिल्ली था, तो लॉस = −log(0.7) ≈ 0.36। कम बेहतर है।",
     "hinglish": "Loss miss ko naapta hai. Agar jawab cat tha, loss = −log(0.7) ≈ 0.36. Kam behtar hai."
    },
-   "visual": "anim:loss-meter",
+   "visual": "diagram",
    "narration": {
     "en": "Loss measures the miss. If the answer was cat, loss = −log(0.7) ≈ 0.36. Lower is better.",
     "hi": "लॉस चूक को मापता है। अगर जवाब बिल्ली था, तो लॉस = −log(0.7) ≈ 0.36। कम बेहतर है।",
     "hinglish": "Loss miss ko naapta hai. Agar jawab cat tha, loss = −log(0.7) ≈ 0.36. Kam behtar hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "in",
+      "label": {
+       "en": "Input",
+       "hi": "इनपुट",
+       "hinglish": "Input"
+      },
+      "icon": "🖼️",
+      "note": {
+       "en": "a photo of a cat",
+       "hi": "बिल्ली की फ़ोटो",
+       "hinglish": "cat ki photo"
+      }
+     },
+     {
+      "id": "net",
+      "label": {
+       "en": "Network",
+       "hi": "नेटवर्क",
+       "hinglish": "Network"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "outputs probabilities",
+       "hi": "संभावनाएँ देता है",
+       "hinglish": "probabilities deta hai"
+      }
+     },
+     {
+      "id": "p",
+      "label": {
+       "en": "P(cat)",
+       "hi": "P(बिल्ली)",
+       "hinglish": "P(cat)"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "probability for the true class",
+       "hi": "सही वर्ग की संभावना",
+       "hinglish": "true class ki probability"
+      }
+     },
+     {
+      "id": "loss",
+      "label": {
+       "en": "Loss = −log p",
+       "hi": "लॉस = −log p",
+       "hinglish": "Loss = −log p"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "big when p is small",
+       "hi": "p छोटा तो बड़ा",
+       "hinglish": "p chhota to bada"
+      }
+     },
+     {
+      "id": "low",
+      "label": {
+       "en": "Goal",
+       "hi": "लक्ष्य",
+       "hinglish": "Goal"
+      },
+      "icon": "🎯",
+      "note": {
+       "en": "make loss small",
+       "hi": "लॉस घटाओ",
+       "hinglish": "loss kam karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "in",
+      "net",
+      "p"
+     ],
+     [
+      "loss",
+      "low"
+     ]
+    ],
+    "links": [
+     {
+      "from": "in",
+      "to": "net",
+      "label": {
+       "en": "forward",
+       "hi": "आगे",
+       "hinglish": "forward"
+      }
+     },
+     {
+      "from": "net",
+      "to": "p",
+      "label": {
+       "en": "softmax",
+       "hi": "सॉफ़्टमैक्स",
+       "hinglish": "softmax"
+      }
+     },
+     {
+      "from": "p",
+      "to": "loss",
+      "label": {
+       "en": "−log",
+       "hi": "−log",
+       "hinglish": "−log"
+      }
+     },
+     {
+      "from": "loss",
+      "to": "low",
+      "label": {
+       "en": "train to reduce",
+       "hi": "घटाने को ट्रेन",
+       "hinglish": "reduce karne ko train"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The photo is truly a cat, and we know it.",
+      "hi": "फ़ोटो सच में बिल्ली की है, और हमें यह पता है।",
+      "hinglish": "Photo sach mein cat ki hai, aur hamein pata hai।"
+     },
+     "focus": "in"
+    },
+    {
+     "narration": {
+      "en": "The network outputs a probability for each class.",
+      "hi": "नेटवर्क हर वर्ग की संभावना देता है।",
+      "hinglish": "Network har class ki probability deta hai।"
+     },
+     "focus": "net"
+    },
+    {
+     "narration": {
+      "en": "It gives cat only 0.7, so it is not fully sure.",
+      "hi": "यह बिल्ली को सिर्फ़ 0.7 देता है, यानी पूरी तरह निश्चित नहीं।",
+      "hinglish": "Yeh cat ko sirf 0.7 deta hai, yaani poori tarah sure nahi।"
+     },
+     "focus": "p",
+     "values": {
+      "p": "0.7"
+     }
+    },
+    {
+     "narration": {
+      "en": "Loss is −log(0.7) ≈ 0.36; at p = 0.99 it would be about 0.01.",
+      "hi": "लॉस −log(0.7) ≈ 0.36 है; p = 0.99 पर यह लगभग 0.01 होता।",
+      "hinglish": "Loss −log(0.7) ≈ 0.36 hai; p = 0.99 par yeh lagbhag 0.01 hota।"
+     },
+     "focus": "loss",
+     "values": {
+      "loss": "0.36"
+     }
+    },
+    {
+     "narration": {
+      "en": "Training changes weights to push this loss down.",
+      "hi": "ट्रेनिंग भार बदलकर इस लॉस को घटाती है।",
+      "hinglish": "Training weights badalkar is loss ko ghatati hai।"
+     },
+     "focus": "low"
+    }
+   ]
   },
   {
    "step": 3,

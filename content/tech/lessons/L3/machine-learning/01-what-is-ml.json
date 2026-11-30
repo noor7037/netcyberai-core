@@ -154,12 +154,192 @@
     "hi": "हर उदाहरण एक पंक्ति है: फ़ीचर (इनपुट) और लेबल (जवाब)। हज़ारों पंक्तियाँ पैटर्न सिखाती हैं।",
     "hinglish": "Har example ek row hai: features (inputs) aur label (jawab). Hazaaron rows pattern sikhati hain."
    },
-   "visual": "anim:feature-label-table",
+   "visual": "diagram",
    "narration": {
     "en": "Each example is a row: features (inputs) and a label (the answer). Thousands of rows teach the pattern.",
     "hi": "हर उदाहरण एक पंक्ति है: फ़ीचर (इनपुट) और लेबल (जवाब)। हज़ारों पंक्तियाँ पैटर्न सिखाती हैं।",
     "hinglish": "Har example ek row hai: features (inputs) aur label (jawab). Hazaaron rows pattern sikhati hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "rows",
+      "label": {
+       "en": "Examples (rows)",
+       "hi": "उदाहरण (पंक्तियाँ)",
+       "hinglish": "Examples (rows)"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "thousands of them",
+       "hi": "हज़ारों",
+       "hinglish": "hazaaron"
+      }
+     },
+     {
+      "id": "feat",
+      "label": {
+       "en": "Features (inputs)",
+       "hi": "फ़ीचर (इनपुट)",
+       "hinglish": "Features (inputs)"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "hours studied, attendance",
+       "hi": "पढ़ाई के घंटे, उपस्थिति",
+       "hinglish": "hours studied, attendance"
+      }
+     },
+     {
+      "id": "label",
+      "label": {
+       "en": "Label (answer)",
+       "hi": "लेबल (उत्तर)",
+       "hinglish": "Label (answer)"
+      },
+      "icon": "🏷️",
+      "note": {
+       "en": "pass or fail",
+       "hi": "पास या फ़ेल",
+       "hinglish": "pass ya fail"
+      }
+     },
+     {
+      "id": "learn",
+      "label": {
+       "en": "Learning algorithm",
+       "hi": "लर्निंग एल्गोरिद्म",
+       "hinglish": "Learning algorithm"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "finds feature → label pattern",
+       "hi": "फ़ीचर → लेबल पैटर्न खोजता है",
+       "hinglish": "feature → label pattern dhoondta hai"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "predicts labels for new rows",
+       "hi": "नई पंक्तियों के लेबल बताता है",
+       "hinglish": "nayi rows ke labels predict karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "rows",
+      "feat",
+      "label"
+     ],
+     [
+      "learn",
+      "model"
+     ]
+    ],
+    "links": [
+     {
+      "from": "rows",
+      "to": "feat",
+      "label": {
+       "en": "each row has",
+       "hi": "हर पंक्ति में",
+       "hinglish": "har row mein"
+      }
+     },
+     {
+      "from": "rows",
+      "to": "label",
+      "label": {
+       "en": "and one",
+       "hi": "और एक",
+       "hinglish": "aur ek"
+      }
+     },
+     {
+      "from": "feat",
+      "to": "learn",
+      "label": {
+       "en": "X",
+       "hi": "X",
+       "hinglish": "X"
+      }
+     },
+     {
+      "from": "label",
+      "to": "learn",
+      "label": {
+       "en": "y",
+       "hi": "y",
+       "hinglish": "y"
+      }
+     },
+     {
+      "from": "learn",
+      "to": "model",
+      "label": {
+       "en": "produces",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Each example is one row, like one student.",
+      "hi": "हर उदाहरण एक पंक्ति है, जैसे एक छात्र।",
+      "hinglish": "Har example ek row hai, jaise ek student।"
+     },
+     "focus": "rows"
+    },
+    {
+     "narration": {
+      "en": "The features are the inputs we know: hours studied, attendance.",
+      "hi": "फ़ीचर वे इनपुट हैं जो हमें पता हैं: पढ़ाई के घंटे, उपस्थिति।",
+      "hinglish": "Features woh inputs hain jo hamein pata hain: hours studied, attendance।"
+     },
+     "focus": "feat",
+     "values": {
+      "feat": "6 h, 92%"
+     }
+    },
+    {
+     "narration": {
+      "en": "The label is the answer we want to predict, known for these rows.",
+      "hi": "लेबल वह उत्तर है जो हम अनुमानित करना चाहते हैं, इन पंक्तियों के लिए पता है।",
+      "hinglish": "Label woh answer hai jo hum predict karna chahte hain, in rows ke liye pata hai।"
+     },
+     "focus": "label",
+     "values": {
+      "label": "pass"
+     }
+    },
+    {
+     "narration": {
+      "en": "The algorithm searches for the pattern linking features to labels.",
+      "hi": "एल्गोरिद्म फ़ीचर को लेबल से जोड़ने वाला पैटर्न खोजता है।",
+      "hinglish": "Algorithm features ko labels se jodne wala pattern dhoondta hai।"
+     },
+     "focus": "learn"
+    },
+    {
+     "narration": {
+      "en": "The trained model then predicts the label for a new row with no label.",
+      "hi": "प्रशिक्षित मॉडल फिर बिना लेबल वाली नई पंक्ति का लेबल बताता है।",
+      "hinglish": "Trained model phir bina label wali nayi row ka label batata hai।"
+     },
+     "focus": "model"
+    }
+   ]
   },
   {
    "step": 3,

@@ -145,12 +145,153 @@
     "hi": "रिलेशनल डेटाबेस डेटा को तालिकाओं में रखता है। हर पंक्ति एक चीज़ है — एक छात्र — और हर स्तंभ उसकी एक बात: नाम, कक्षा, शहर।",
     "hinglish": "Relational database data ko tables mein rakhta hai. Har row ek cheez hai — ek student — aur har column uski ek baat: naam, class, city."
    },
-   "visual": "anim:table-rows",
+   "visual": "diagram",
    "narration": {
     "en": "A relational database stores data in tables. Each row is one thing — one student — and each column is one fact about it: name, class, city.",
     "hi": "रिलेशनल डेटाबेस डेटा को तालिकाओं में रखता है। हर पंक्ति एक चीज़ है — एक छात्र — और हर स्तंभ उसकी एक बात: नाम, कक्षा, शहर।",
     "hinglish": "Relational database data ko tables mein rakhta hai. Har row ek cheez hai — ek student — aur har column uski ek baat: naam, class, city."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "db",
+      "label": {
+       "en": "Relational database",
+       "hi": "रिलेशनल डेटाबेस",
+       "hinglish": "Relational database"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "stores data in tables",
+       "hi": "डेटा तालिकाओं में रखता है",
+       "hinglish": "data tables mein rakhta hai"
+      }
+     },
+     {
+      "id": "table",
+      "label": {
+       "en": "Table: students",
+       "hi": "तालिका: students",
+       "hinglish": "Table: students"
+      },
+      "icon": "📋",
+      "note": {
+       "en": "one table per kind of thing",
+       "hi": "हर तरह की चीज़ की एक तालिका",
+       "hinglish": "har tarah ki cheez ki ek table"
+      }
+     },
+     {
+      "id": "row",
+      "label": {
+       "en": "Row",
+       "hi": "पंक्ति",
+       "hinglish": "Row"
+      },
+      "icon": "➡️",
+      "note": {
+       "en": "one student, e.g. Aanya",
+       "hi": "एक विद्यार्थी, जैसे आन्या",
+       "hinglish": "ek student, jaise Aanya"
+      }
+     },
+     {
+      "id": "col",
+      "label": {
+       "en": "Column",
+       "hi": "स्तंभ",
+       "hinglish": "Column"
+      },
+      "icon": "⬇️",
+      "note": {
+       "en": "one fact: name, class, city",
+       "hi": "एक तथ्य: नाम, कक्षा, शहर",
+       "hinglish": "ek fact: name, class, city"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "db"
+     ],
+     [
+      "table"
+     ],
+     [
+      "row",
+      "col"
+     ]
+    ],
+    "links": [
+     {
+      "from": "db",
+      "to": "table",
+      "label": {
+       "en": "holds",
+       "hi": "रखता है",
+       "hinglish": "rakhta hai"
+      }
+     },
+     {
+      "from": "table",
+      "to": "row",
+      "label": {
+       "en": "many",
+       "hi": "कई",
+       "hinglish": "kai"
+      }
+     },
+     {
+      "from": "table",
+      "to": "col",
+      "label": {
+       "en": "few",
+       "hi": "कुछ",
+       "hinglish": "kuch"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A relational database keeps its data in tables.",
+      "hi": "रिलेशनल डेटाबेस अपना डेटा तालिकाओं में रखता है।",
+      "hinglish": "Relational database apna data tables mein rakhta hai."
+     },
+     "focus": "db"
+    },
+    {
+     "narration": {
+      "en": "Each table is about one kind of thing, such as students.",
+      "hi": "हर तालिका एक तरह की चीज़ के बारे में होती है, जैसे विद्यार्थी।",
+      "hinglish": "Har table ek tarah ki cheez ke baare mein hoti hai, jaise students."
+     },
+     "focus": "table"
+    },
+    {
+     "narration": {
+      "en": "Each row is one thing: one student.",
+      "hi": "हर पंक्ति एक चीज़ है: एक विद्यार्थी।",
+      "hinglish": "Har row ek cheez hai: ek student."
+     },
+     "focus": "row",
+     "values": {
+      "row": "one student"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each column is one fact about every row: name, class or city.",
+      "hi": "हर स्तंभ हर पंक्ति का एक तथ्य है: नाम, कक्षा या शहर।",
+      "hinglish": "Har column har row ka ek fact hai: name, class ya city."
+     },
+     "focus": "col",
+     "values": {
+      "col": "city"
+     }
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +300,151 @@
     "hi": "दो छात्र दोनों आन्या हो सकते हैं, इसलिए हर पंक्ति को id = 1 जैसी प्राथमिक कुंजी मिलती है जो कभी दोहराई नहीं जाती।",
     "hinglish": "Do students dono Aanya ho sakte hain, isliye har row ko id = 1 jaisi primary key milti hai jo kabhi repeat nahi hoti."
    },
-   "visual": "anim:pk-badge",
+   "visual": "diagram",
    "narration": {
     "en": "Two students can both be called Aanya, so each row gets a primary key such as id = 1 that is never repeated.",
     "hi": "दो छात्र दोनों आन्या हो सकते हैं, इसलिए हर पंक्ति को id = 1 जैसी प्राथमिक कुंजी मिलती है जो कभी दोहराई नहीं जाती।",
     "hinglish": "Do students dono Aanya ho sakte hain, isliye har row ko id = 1 jaisi primary key milti hai jo kabhi repeat nahi hoti."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "a1",
+      "label": {
+       "en": "Aanya, id 1",
+       "hi": "आन्या, id 1",
+       "hinglish": "Aanya, id 1"
+      },
+      "icon": "🙋",
+      "note": {
+       "en": "class 10, Pune",
+       "hi": "कक्षा 10, पुणे",
+       "hinglish": "class 10, Pune"
+      }
+     },
+     {
+      "id": "a2",
+      "label": {
+       "en": "Aanya, id 2",
+       "hi": "आन्या, id 2",
+       "hinglish": "Aanya, id 2"
+      },
+      "icon": "🙋",
+      "note": {
+       "en": "class 11, Delhi",
+       "hi": "कक्षा 11, दिल्ली",
+       "hinglish": "class 11, Delhi"
+      }
+     },
+     {
+      "id": "pk",
+      "label": {
+       "en": "Primary key: id",
+       "hi": "प्राइमरी की: id",
+       "hinglish": "Primary key: id"
+      },
+      "icon": "🔑",
+      "note": {
+       "en": "unique per row",
+       "hi": "हर पंक्ति के लिए अलग",
+       "hinglish": "har row ke liye unique"
+      }
+     },
+     {
+      "id": "rule",
+      "label": {
+       "en": "No repeat, never empty",
+       "hi": "दोहराव नहीं, कभी खाली नहीं",
+       "hinglish": "Repeat nahi, kabhi khaali nahi"
+      },
+      "icon": "🚫",
+      "note": {
+       "en": "the DBMS rejects a duplicate id",
+       "hi": "DBMS दोहराया id अस्वीकार करता है",
+       "hinglish": "DBMS duplicate id reject karta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "a1",
+      "a2"
+     ],
+     [
+      "pk"
+     ],
+     [
+      "rule"
+     ]
+    ],
+    "links": [
+     {
+      "from": "a1",
+      "to": "pk",
+      "label": {
+       "en": "identified by",
+       "hi": "पहचान",
+       "hinglish": "identified by"
+      }
+     },
+     {
+      "from": "a2",
+      "to": "pk",
+      "label": {
+       "en": "identified by",
+       "hi": "पहचान",
+       "hinglish": "identified by"
+      }
+     },
+     {
+      "from": "pk",
+      "to": "rule",
+      "label": {
+       "en": "enforced as",
+       "hi": "लागू होता है",
+       "hinglish": "enforce hota hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "One student is called Aanya, in class 10.",
+      "hi": "एक विद्यार्थी का नाम आन्या है, कक्षा 10 में।",
+      "hinglish": "Ek student ka naam Aanya hai, class 10 mein."
+     },
+     "focus": "a1"
+    },
+    {
+     "narration": {
+      "en": "Another is also called Aanya: the name alone cannot tell them apart.",
+      "hi": "एक और भी आन्या है: अकेला नाम उन्हें अलग नहीं कर सकता।",
+      "hinglish": "Ek aur bhi Aanya hai: akela naam unhe alag nahi kar sakta."
+     },
+     "focus": "a2"
+    },
+    {
+     "narration": {
+      "en": "So each row gets a primary key: id 1 for the first, id 2 for the second.",
+      "hi": "इसलिए हर पंक्ति को प्राइमरी की मिलती है: पहली को id 1, दूसरी को id 2।",
+      "hinglish": "Isliye har row ko primary key milti hai: pehli ko id 1, doosri ko id 2."
+     },
+     "focus": "pk",
+     "values": {
+      "a1": "id = 1",
+      "a2": "id = 2"
+     }
+    },
+    {
+     "narration": {
+      "en": "The id is never repeated and never empty, so one row is always found exactly.",
+      "hi": "id कभी दोहराया या खाली नहीं होता, इसलिए एक पंक्ति हमेशा ठीक-ठीक मिलती है।",
+      "hinglish": "id kabhi repeat ya khaali nahi hota, isliye ek row hamesha bilkul sahi milti hai."
+     },
+     "focus": "rule"
+    }
+   ]
   },
   {
    "step": 3,
@@ -187,12 +467,185 @@
     "hi": "DBMS नियम लागू करता है (कोई दोहरी id नहीं, कोई छात्र ऐसे सदन में नहीं जो है ही नहीं), हज़ारों उपयोगकर्ताओं को एक साथ काम करने देता है और पक्का किया बदलाव कभी नहीं खोता।",
     "hinglish": "DBMS rules lagu karta hai (koi duplicate id nahi, koi student aise house mein nahi jo hai hi nahi), hazaaron users ko ek saath kaam karne deta hai aur committed change kabhi nahi khota."
    },
-   "visual": "anim:dbms-guard",
+   "visual": "diagram",
    "narration": {
     "en": "The DBMS enforces rules (no duplicate ids, no student in a house that does not exist), lets thousands of users work at once and never loses a committed change.",
     "hi": "DBMS नियम लागू करता है (कोई दोहरी id नहीं, कोई छात्र ऐसे सदन में नहीं जो है ही नहीं), हज़ारों उपयोगकर्ताओं को एक साथ काम करने देता है और पक्का किया बदलाव कभी नहीं खोता।",
     "hinglish": "DBMS rules lagu karta hai (koi duplicate id nahi, koi student aise house mein nahi jo hai hi nahi), hazaaron users ko ek saath kaam karne deta hai aur committed change kabhi nahi khota."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "users",
+      "label": {
+       "en": "Thousands of users",
+       "hi": "हज़ारों उपयोगकर्ता",
+       "hinglish": "Hazaaron users"
+      },
+      "icon": "👥",
+      "note": {
+       "en": "reading and writing together",
+       "hi": "एक साथ पढ़ते-लिखते",
+       "hinglish": "ek saath padhte-likhte"
+      }
+     },
+     {
+      "id": "dbms",
+      "label": {
+       "en": "DBMS",
+       "hi": "DBMS",
+       "hinglish": "DBMS"
+      },
+      "icon": "🛡️",
+      "note": {
+       "en": "the guard between users and data",
+       "hi": "उपयोगकर्ताओं और डेटा के बीच पहरेदार",
+       "hinglish": "users aur data ke beech guard"
+      }
+     },
+     {
+      "id": "rules",
+      "label": {
+       "en": "Rules",
+       "hi": "नियम",
+       "hinglish": "Rules"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "no duplicate id, valid house only",
+       "hi": "दोहराया id नहीं, सिर्फ़ मान्य हाउस",
+       "hinglish": "duplicate id nahi, sirf valid house"
+      }
+     },
+     {
+      "id": "safe",
+      "label": {
+       "en": "Committed = kept",
+       "hi": "कमिट हुआ = सुरक्षित",
+       "hinglish": "Committed = safe"
+      },
+      "icon": "💾",
+      "note": {
+       "en": "survives a crash",
+       "hi": "क्रैश के बाद भी बचा रहता है",
+       "hinglish": "crash ke baad bhi bacha rehta hai"
+      }
+     },
+     {
+      "id": "data",
+      "label": {
+       "en": "Tables",
+       "hi": "तालिकाएँ",
+       "hinglish": "Tables"
+      },
+      "icon": "🗄️",
+      "note": {
+       "en": "students, houses, marks",
+       "hi": "students, houses, marks",
+       "hinglish": "students, houses, marks"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "users",
+      "dbms"
+     ],
+     [
+      "rules",
+      "safe"
+     ],
+     [
+      "data"
+     ]
+    ],
+    "links": [
+     {
+      "from": "users",
+      "to": "dbms",
+      "label": {
+       "en": "requests",
+       "hi": "अनुरोध",
+       "hinglish": "requests"
+      }
+     },
+     {
+      "from": "dbms",
+      "to": "rules",
+      "label": {
+       "en": "checks",
+       "hi": "जाँचता है",
+       "hinglish": "check karta hai"
+      }
+     },
+     {
+      "from": "rules",
+      "to": "data",
+      "label": {
+       "en": "only valid changes",
+       "hi": "सिर्फ़ मान्य बदलाव",
+       "hinglish": "sirf valid changes"
+      }
+     },
+     {
+      "from": "dbms",
+      "to": "safe",
+      "label": {
+       "en": "logs the change",
+       "hi": "बदलाव दर्ज करता है",
+       "hinglish": "change log karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Thousands of users may read and change the data at the same moment.",
+      "hi": "हज़ारों उपयोगकर्ता एक ही पल में डेटा पढ़ और बदल सकते हैं।",
+      "hinglish": "Hazaaron users ek hi pal mein data padh aur badal sakte hain."
+     },
+     "focus": "users"
+    },
+    {
+     "narration": {
+      "en": "Every request goes through the DBMS, which acts as the guard.",
+      "hi": "हर अनुरोध DBMS से होकर जाता है, जो पहरेदार का काम करता है।",
+      "hinglish": "Har request DBMS se hokar jaati hai, jo guard ka kaam karta hai."
+     },
+     "focus": "dbms"
+    },
+    {
+     "narration": {
+      "en": "It enforces the rules: no duplicate id, no student in a house that does not exist.",
+      "hi": "वह नियम लागू करता है: कोई दोहराया id नहीं, ऐसे हाउस में विद्यार्थी नहीं जो है ही नहीं।",
+      "hinglish": "Woh rules lagu karta hai: koi duplicate id nahi, aise house mein student nahi jo hai hi nahi."
+     },
+     "focus": "rules",
+     "values": {
+      "rules": "bad data rejected"
+     }
+    },
+    {
+     "narration": {
+      "en": "Only valid changes reach the tables, even with many users at once.",
+      "hi": "कई उपयोगकर्ताओं के बावजूद सिर्फ़ मान्य बदलाव ही तालिकाओं तक पहुँचते हैं।",
+      "hinglish": "Kai users ke bawajood sirf valid changes hi tables tak pahunchte hain."
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "Once a change is committed, it is never lost, even if the power fails.",
+      "hi": "एक बार बदलाव कमिट हो जाए तो बिजली जाने पर भी वह नहीं खोता।",
+      "hinglish": "Ek baar change commit ho jaaye to power jaane par bhi woh nahi khota."
+     },
+     "focus": "safe",
+     "values": {
+      "safe": "kept"
+     }
+    }
+   ]
   }
  ],
  "play": {

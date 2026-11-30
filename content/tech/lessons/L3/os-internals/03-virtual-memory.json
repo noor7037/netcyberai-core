@@ -145,12 +145,188 @@
     "hi": "हर प्रोसेस सोचता है कि उसके पास पता 0 से शुरू होने वाली विशाल निजी मेमोरी है। यह भ्रम वर्चुअल मेमोरी है।",
     "hinglish": "Har process sochta hai ki uske paas address 0 se shuru hone wali bahut badi private memory hai. Yeh illusion virtual memory hai."
    },
-   "visual": "anim:vm-illusion",
+   "visual": "diagram",
    "narration": {
     "en": "Every process thinks it owns a huge, private memory starting at address 0. That illusion is virtual memory.",
     "hi": "हर प्रोसेस सोचता है कि उसके पास पता 0 से शुरू होने वाली विशाल निजी मेमोरी है। यह भ्रम वर्चुअल मेमोरी है।",
     "hinglish": "Har process sochta hai ki uske paas address 0 se shuru hone wali bahut badi private memory hai. Yeh illusion virtual memory hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pa",
+      "label": {
+       "en": "Process A",
+       "hi": "प्रोसेस A",
+       "hinglish": "Process A"
+      },
+      "icon": "🅰️",
+      "note": {
+       "en": "sees addresses from 0",
+       "hi": "पते 0 से देखता है",
+       "hinglish": "addresses 0 se dekhta hai"
+      }
+     },
+     {
+      "id": "pb",
+      "label": {
+       "en": "Process B",
+       "hi": "प्रोसेस B",
+       "hinglish": "Process B"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "also sees addresses from 0",
+       "hi": "वह भी 0 से देखता है",
+       "hinglish": "woh bhi 0 se dekhta hai"
+      }
+     },
+     {
+      "id": "mmu",
+      "label": {
+       "en": "MMU + page tables",
+       "hi": "MMU + पेज टेबल",
+       "hinglish": "MMU + page tables"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "translate virtual → physical",
+       "hi": "वर्चुअल → भौतिक अनुवाद",
+       "hinglish": "virtual → physical translate"
+      }
+     },
+     {
+      "id": "ram",
+      "label": {
+       "en": "Physical RAM",
+       "hi": "भौतिक RAM",
+       "hinglish": "Physical RAM"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "small, shared, real",
+       "hi": "छोटी, साझा, असली",
+       "hinglish": "chhoti, shared, real"
+      }
+     },
+     {
+      "id": "ill",
+      "label": {
+       "en": "The illusion",
+       "hi": "भ्रम",
+       "hinglish": "The illusion"
+      },
+      "icon": "✨",
+      "note": {
+       "en": "each owns a huge private memory",
+       "hi": "हर एक के पास विशाल निजी मेमोरी",
+       "hinglish": "har ek ke paas huge private memory"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pa",
+      "pb"
+     ],
+     [
+      "mmu"
+     ],
+     [
+      "ram",
+      "ill"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pa",
+      "to": "mmu",
+      "label": {
+       "en": "virtual address",
+       "hi": "वर्चुअल पता",
+       "hinglish": "virtual address"
+      }
+     },
+     {
+      "from": "pb",
+      "to": "mmu",
+      "label": {
+       "en": "virtual address",
+       "hi": "वर्चुअल पता",
+       "hinglish": "virtual address"
+      }
+     },
+     {
+      "from": "mmu",
+      "to": "ram",
+      "label": {
+       "en": "physical address",
+       "hi": "भौतिक पता",
+       "hinglish": "physical address"
+      }
+     },
+     {
+      "from": "ram",
+      "to": "ill",
+      "label": {
+       "en": "hidden behind",
+       "hi": "के पीछे छिपा",
+       "hinglish": "ke peeche hidden"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Process A believes it owns a huge memory starting at address 0.",
+      "hi": "प्रोसेस A मानता है कि उसके पास पता 0 से शुरू होने वाली विशाल मेमोरी है।",
+      "hinglish": "Process A maanta hai ki uske paas address 0 se shuru hone wali huge memory hai।"
+     },
+     "focus": "pa",
+     "values": {
+      "pa": "address 0x1000"
+     }
+    },
+    {
+     "narration": {
+      "en": "Process B believes exactly the same about its own memory.",
+      "hi": "प्रोसेस B अपनी मेमोरी के बारे में बिल्कुल यही मानता है।",
+      "hinglish": "Process B apni memory ke baare mein bilkul yahi maanta hai।"
+     },
+     "focus": "pb",
+     "values": {
+      "pb": "address 0x1000"
+     }
+    },
+    {
+     "narration": {
+      "en": "The hardware MMU translates every virtual address using that process's page table.",
+      "hi": "हार्डवेयर MMU हर वर्चुअल पते को उस प्रोसेस की पेज टेबल से अनुवादित करता है।",
+      "hinglish": "Hardware MMU har virtual address ko us process ki page table se translate karta hai।"
+     },
+     "focus": "mmu"
+    },
+    {
+     "narration": {
+      "en": "The same virtual address lands at different places in real RAM.",
+      "hi": "एक ही वर्चुअल पता असली RAM में अलग जगहों पर पड़ता है।",
+      "hinglish": "Same virtual address real RAM mein alag jagahon par padta hai।"
+     },
+     "focus": "ram",
+     "values": {
+      "ram": "A → frame 7, B → frame 42"
+     }
+    },
+    {
+     "narration": {
+      "en": "So each process has a private, huge memory even though RAM is small and shared. That is virtual memory.",
+      "hi": "इसलिए RAM छोटी और साझा होने पर भी हर प्रोसेस के पास निजी, विशाल मेमोरी है। यही वर्चुअल मेमोरी है।",
+      "hinglish": "Isliye RAM chhoti aur shared hone par bhi har process ke paas private, huge memory hai. Yahi virtual memory hai।"
+     },
+     "focus": "ill"
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +363,177 @@
     "hi": "प्रोसेस A, प्रोसेस B की मेमोरी का नाम भी नहीं ले सकता: उसकी पेज तालिका में उसकी प्रविष्टि ही नहीं। यही अलगाव है।",
     "hinglish": "Process A, process B ki memory ka naam bhi nahi le sakta: uski page table mein uski entry hi nahi. Yahi isolation hai."
    },
-   "visual": "anim:isolation",
+   "visual": "diagram",
    "narration": {
     "en": "Process A cannot even name process B's memory: its page table simply has no entry for it. That is isolation.",
     "hi": "प्रोसेस A, प्रोसेस B की मेमोरी का नाम भी नहीं ले सकता: उसकी पेज तालिका में उसकी प्रविष्टि ही नहीं। यही अलगाव है।",
     "hinglish": "Process A, process B ki memory ka naam bhi nahi le sakta: uski page table mein uski entry hi nahi. Yahi isolation hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "pa",
+      "label": {
+       "en": "Process A",
+       "hi": "प्रोसेस A",
+       "hinglish": "Process A"
+      },
+      "icon": "🅰️",
+      "note": {
+       "en": "wants to touch B's memory",
+       "hi": "B की मेमोरी छूना चाहता है",
+       "hinglish": "B ki memory chhoona chahta hai"
+      }
+     },
+     {
+      "id": "ta",
+      "label": {
+       "en": "A's page table",
+       "hi": "A की पेज टेबल",
+       "hinglish": "A's page table"
+      },
+      "icon": "📒",
+      "note": {
+       "en": "only A's own pages",
+       "hi": "सिर्फ़ A के अपने पेज",
+       "hinglish": "sirf A ke apne pages"
+      }
+     },
+     {
+      "id": "mmu",
+      "label": {
+       "en": "MMU",
+       "hi": "MMU",
+       "hinglish": "MMU"
+      },
+      "icon": "🔀",
+      "note": {
+       "en": "no entry found",
+       "hi": "कोई प्रविष्टि नहीं मिली",
+       "hinglish": "koi entry nahi mili"
+      }
+     },
+     {
+      "id": "fault",
+      "label": {
+       "en": "Page fault → kernel",
+       "hi": "पेज फ़ॉल्ट → कर्नल",
+       "hinglish": "Page fault → kernel"
+      },
+      "icon": "🚫",
+      "note": {
+       "en": "access denied, A is stopped",
+       "hi": "पहुँच नहीं, A रुकता है",
+       "hinglish": "access denied, A ruk jata hai"
+      }
+     },
+     {
+      "id": "pb",
+      "label": {
+       "en": "Process B's memory",
+       "hi": "प्रोसेस B की मेमोरी",
+       "hinglish": "Process B's memory"
+      },
+      "icon": "🅱️",
+      "note": {
+       "en": "untouched",
+       "hi": "अछूती",
+       "hinglish": "untouched"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "pa",
+      "ta",
+      "mmu"
+     ],
+     [
+      "fault",
+      "pb"
+     ]
+    ],
+    "links": [
+     {
+      "from": "pa",
+      "to": "ta",
+      "label": {
+       "en": "address lookup",
+       "hi": "पता खोज",
+       "hinglish": "address lookup"
+      }
+     },
+     {
+      "from": "ta",
+      "to": "mmu",
+      "label": {
+       "en": "lookup fails",
+       "hi": "खोज विफल",
+       "hinglish": "lookup fails"
+      }
+     },
+     {
+      "from": "mmu",
+      "to": "fault",
+      "label": {
+       "en": "raises",
+       "hi": "उठाता है",
+       "hinglish": "raise karta hai"
+      }
+     },
+     {
+      "from": "fault",
+      "to": "pb",
+      "label": {
+       "en": "protects",
+       "hi": "बचाता है",
+       "hinglish": "protect karta hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Process A tries to use an address that belongs to process B.",
+      "hi": "प्रोसेस A ऐसे पते का उपयोग करने की कोशिश करता है जो प्रोसेस B का है।",
+      "hinglish": "Process A aise address ko use karne ki koshish karta hai jo process B ka hai।"
+     },
+     "focus": "pa"
+    },
+    {
+     "narration": {
+      "en": "A's page table lists only A's own pages; B's frames simply are not in it.",
+      "hi": "A की पेज टेबल सिर्फ़ A के अपने पेज बताती है; B के फ़्रेम उसमें हैं ही नहीं।",
+      "hinglish": "A ki page table sirf A ke apne pages batati hai; B ke frames usme hain hi nahi।"
+     },
+     "focus": "ta"
+    },
+    {
+     "narration": {
+      "en": "The MMU finds no valid entry, so it cannot translate the address.",
+      "hi": "MMU को कोई वैध प्रविष्टि नहीं मिलती, इसलिए पता अनुवादित नहीं हो सकता।",
+      "hinglish": "MMU ko koi valid entry nahi milti, isliye address translate nahi ho sakta।"
+     },
+     "focus": "mmu"
+    },
+    {
+     "narration": {
+      "en": "A page fault passes control to the kernel, which stops A, often with a 'segmentation fault'.",
+      "hi": "पेज फ़ॉल्ट नियंत्रण कर्नल को देता है, जो A को रोकता है, अक्सर 'segmentation fault' के साथ।",
+      "hinglish": "Page fault control kernel ko deta hai, jo A ko rok deta hai, aksar 'segmentation fault' ke saath।"
+     },
+     "focus": "fault"
+    },
+    {
+     "narration": {
+      "en": "B's memory is never touched: that is isolation.",
+      "hi": "B की मेमोरी कभी छुई नहीं जाती: यही अलगाव है।",
+      "hinglish": "B ki memory kabhi chhui nahi jati: yahi isolation hai।"
+     },
+     "focus": "pb"
+    }
+   ]
   }
  ],
  "play": {

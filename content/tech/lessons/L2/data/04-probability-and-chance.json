@@ -162,12 +162,154 @@
     "hi": "अनुमान लगाओ, फिर जाँचो: आभासी पासा सैकड़ों बार फेंको और दंड देखो।",
     "hinglish": "Predict karo, phir test karo: virtual dice saikdon baar pheko aur bars dekho."
    },
-   "visual": "lab:sheet-lab#chance",
+   "visual": "diagram",
    "narration": {
     "en": "10 rolls look messy; 300 rolls look fair.",
     "hi": "10 फेंक बिखरे लगते हैं; 300 फेंक निष्पक्ष लगते हैं।",
     "hinglish": "10 rolls messy lagte hain; 300 rolls fair lagte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "die",
+      "label": {
+       "en": "Fair die",
+       "hi": "निष्पक्ष पासा",
+       "hinglish": "Fair die"
+      },
+      "icon": "🎲",
+      "note": {
+       "en": "6 faces, equal chance",
+       "hi": "6 फलक, बराबर संभावना",
+       "hinglish": "6 faces, equal chance"
+      }
+     },
+     {
+      "id": "exp",
+      "label": {
+       "en": "Expected chance",
+       "hi": "अपेक्षित संभावना",
+       "hinglish": "Expected chance"
+      },
+      "icon": "⚖️",
+      "note": {
+       "en": "1 in 6 for each face",
+       "hi": "हर फलक के लिए 6 में 1",
+       "hinglish": "har face ke liye 6 mein 1"
+      }
+     },
+     {
+      "id": "few",
+      "label": {
+       "en": "10 rolls",
+       "hi": "10 बार फेंकना",
+       "hinglish": "10 rolls"
+      },
+      "icon": "🔟",
+      "note": {
+       "en": "bars look uneven",
+       "hi": "बार असमान दिखते हैं",
+       "hinglish": "bars uneven dikhte hain"
+      }
+     },
+     {
+      "id": "many",
+      "label": {
+       "en": "300 rolls",
+       "hi": "300 बार फेंकना",
+       "hinglish": "300 rolls"
+      },
+      "icon": "📈",
+      "note": {
+       "en": "bars even out",
+       "hi": "बार लगभग बराबर हो जाते हैं",
+       "hinglish": "bars lagbhag barabar ho jaate hain"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "die",
+      "exp"
+     ],
+     [
+      "few",
+      "many"
+     ]
+    ],
+    "links": [
+     {
+      "from": "die",
+      "to": "exp",
+      "label": {
+       "en": "predict",
+       "hi": "अनुमान",
+       "hinglish": "predict"
+      }
+     },
+     {
+      "from": "exp",
+      "to": "few",
+      "label": {
+       "en": "test",
+       "hi": "जाँच",
+       "hinglish": "test"
+      }
+     },
+     {
+      "from": "few",
+      "to": "many",
+      "label": {
+       "en": "more rolls",
+       "hi": "और बार फेंको",
+       "hinglish": "aur rolls"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "A fair die has six faces and each is equally likely.",
+      "hi": "निष्पक्ष पासे के छह फलक हैं और हर एक की संभावना बराबर है।",
+      "hinglish": "Fair die ke chhe faces hain aur har ek ki chance barabar hai."
+     },
+     "focus": "die"
+    },
+    {
+     "narration": {
+      "en": "So we predict each number should come up 1 time in 6, about 17%.",
+      "hi": "इसलिए अनुमान है कि हर संख्या 6 में 1 बार आएगी, लगभग 17%।",
+      "hinglish": "Isliye prediction hai ki har number 6 mein 1 baar aayega, lagbhag 17%."
+     },
+     "focus": "exp",
+     "values": {
+      "exp": "1/6 ≈ 17%"
+     }
+    },
+    {
+     "narration": {
+      "en": "After only 10 rolls the bars look messy; luck dominates.",
+      "hi": "सिर्फ़ 10 बार के बाद बार बेतरतीब दिखते हैं; किस्मत हावी है।",
+      "hinglish": "Sirf 10 rolls ke baad bars messy dikhte hain; luck haavi hai."
+     },
+     "focus": "few",
+     "values": {
+      "few": "uneven"
+     }
+    },
+    {
+     "narration": {
+      "en": "After 300 rolls every bar comes close to the prediction.",
+      "hi": "300 बार के बाद हर बार अनुमान के पास आ जाता है।",
+      "hinglish": "300 rolls ke baad har bar prediction ke paas aa jaata hai."
+     },
+     "focus": "many",
+     "values": {
+      "many": "close to 1/6"
+     }
+    }
+   ]
   },
   {
    "step": 3,

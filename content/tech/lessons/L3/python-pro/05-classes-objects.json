@@ -145,12 +145,116 @@
     "hi": "class Account: एक नक़्शा है। riya = Account(\"Riya\", 500) उससे एक ऑब्जेक्ट बनाता है।",
     "hinglish": "class Account: ek blueprint hai. riya = Account(\"Riya\", 500) usse ek object banata hai."
    },
-   "visual": "anim:blueprint",
+   "visual": "diagram",
    "narration": {
     "en": "class Account: is a blueprint. riya = Account(\"Riya\", 500) builds one object from it.",
     "hi": "class Account: एक नक़्शा है। riya = Account(\"Riya\", 500) उससे एक ऑब्जेक्ट बनाता है।",
     "hinglish": "class Account: ek blueprint hai. riya = Account(\"Riya\", 500) usse ek object banata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "cls",
+      "label": {
+       "en": "class Account",
+       "hi": "class Account",
+       "hinglish": "class Account"
+      },
+      "icon": "📐",
+      "note": {
+       "en": "the blueprint: fields and methods",
+       "hi": "नक्शा: fields और methods",
+       "hinglish": "blueprint: fields aur methods"
+      }
+     },
+     {
+      "id": "riya",
+      "label": {
+       "en": "riya object",
+       "hi": "riya object",
+       "hinglish": "riya object"
+      },
+      "icon": "👧",
+      "note": {
+       "en": "Account(\"Riya\", 500)",
+       "hi": "Account(\"Riya\", 500)",
+       "hinglish": "Account(\"Riya\", 500)"
+      }
+     },
+     {
+      "id": "other",
+      "label": {
+       "en": "another object",
+       "hi": "दूसरा object",
+       "hinglish": "doosra object"
+      },
+      "icon": "🧒",
+      "note": {
+       "en": "its own name and balance",
+       "hi": "अपना नाम और बैलेंस",
+       "hinglish": "apna naam aur balance"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "cls"
+     ],
+     [
+      "riya",
+      "other"
+     ]
+    ],
+    "links": [
+     {
+      "from": "cls",
+      "to": "riya",
+      "label": {
+       "en": "build one",
+       "hi": "एक बनाओ",
+       "hinglish": "ek banao"
+      }
+     },
+     {
+      "from": "cls",
+      "to": "other",
+      "label": {
+       "en": "build another",
+       "hi": "दूसरा बनाओ",
+       "hinglish": "doosra banao"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The class is only a blueprint: it describes fields and methods.",
+      "hi": "class सिर्फ़ नक्शा है: यह fields और methods बताती है।",
+      "hinglish": "Class sirf blueprint hai: yeh fields aur methods batati hai."
+     },
+     "focus": "cls"
+    },
+    {
+     "narration": {
+      "en": "riya = Account(\"Riya\", 500) builds one real object from it.",
+      "hi": "riya = Account(\"Riya\", 500) उससे एक असली object बनाता है।",
+      "hinglish": "riya = Account(\"Riya\", 500) usse ek real object banata hai."
+     },
+     "focus": "riya",
+     "values": {
+      "riya": "owner Riya, balance 500"
+     }
+    },
+    {
+     "narration": {
+      "en": "Each object keeps its own data: another account has its own balance.",
+      "hi": "हर object अपना डेटा रखता है: दूसरे account का अपना बैलेंस होता है।",
+      "hinglish": "Har object apna data rakhta hai: doosre account ka apna balance hota hai."
+     },
+     "focus": "other"
+    }
+   ]
   },
   {
    "step": 2,
@@ -187,12 +291,159 @@
     "hi": "withdraw पहले नियम जाँचता है और ज़्यादा राशि पर ValueError उठाता है — ऑब्जेक्ट अपना डेटा ख़ुद बचाता है।",
     "hinglish": "withdraw pehle rule check karta hai aur zyaada amount par ValueError raise karta hai — object apna data khud bachata hai."
    },
-   "visual": "anim:shield",
+   "visual": "diagram",
    "narration": {
     "en": "withdraw checks the rule first and raises ValueError for too much — the object guards its own data.",
     "hi": "withdraw पहले नियम जाँचता है और ज़्यादा राशि पर ValueError उठाता है — ऑब्जेक्ट अपना डेटा ख़ुद बचाता है।",
     "hinglish": "withdraw pehle rule check karta hai aur zyaada amount par ValueError raise karta hai — object apna data khud bachata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "call",
+      "label": {
+       "en": "riya.withdraw(800)",
+       "hi": "riya.withdraw(800)",
+       "hinglish": "riya.withdraw(800)"
+      },
+      "icon": "📞",
+      "note": {
+       "en": "a request from outside",
+       "hi": "बाहर से अनुरोध",
+       "hinglish": "bahar se request"
+      }
+     },
+     {
+      "id": "rule",
+      "label": {
+       "en": "rule check",
+       "hi": "नियम जाँच",
+       "hinglish": "rule check"
+      },
+      "icon": "📏",
+      "note": {
+       "en": "amount > balance ?",
+       "hi": "amount > balance ?",
+       "hinglish": "amount > balance ?"
+      }
+     },
+     {
+      "id": "bal",
+      "label": {
+       "en": "balance (private data)",
+       "hi": "balance (निजी डेटा)",
+       "hinglish": "balance (private data)"
+      },
+      "icon": "💰",
+      "note": {
+       "en": "only methods change it",
+       "hi": "इसे सिर्फ़ methods बदलती हैं",
+       "hinglish": "ise sirf methods badalti hain"
+      }
+     },
+     {
+      "id": "err",
+      "label": {
+       "en": "ValueError",
+       "hi": "ValueError",
+       "hinglish": "ValueError"
+      },
+      "icon": "⛔",
+      "note": {
+       "en": "too much: refused",
+       "hi": "बहुत ज़्यादा: मना",
+       "hinglish": "bahut zyada: refused"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "call"
+     ],
+     [
+      "rule"
+     ],
+     [
+      "bal",
+      "err"
+     ]
+    ],
+    "links": [
+     {
+      "from": "call",
+      "to": "rule",
+      "label": {
+       "en": "amount",
+       "hi": "रकम",
+       "hinglish": "amount"
+      }
+     },
+     {
+      "from": "rule",
+      "to": "err",
+      "label": {
+       "en": "too much",
+       "hi": "ज़्यादा",
+       "hinglish": "zyada"
+      }
+     },
+     {
+      "from": "rule",
+      "to": "bal",
+      "label": {
+       "en": "if allowed",
+       "hi": "अनुमति हो तो",
+       "hinglish": "allowed ho to"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Someone asks for withdraw(800) on an account holding 500.",
+      "hi": "500 वाले account पर withdraw(800) माँगा जाता है।",
+      "hinglish": "500 wale account par withdraw(800) maanga jaata hai."
+     },
+     "focus": "call",
+     "values": {
+      "bal": "500"
+     }
+    },
+    {
+     "narration": {
+      "en": "The method checks the rule first: 800 > 500.",
+      "hi": "method पहले नियम जाँचती है: 800 > 500।",
+      "hinglish": "Method pehle rule check karti hai: 800 > 500."
+     },
+     "focus": "rule",
+     "values": {
+      "rule": "800 > 500: True"
+     }
+    },
+    {
+     "narration": {
+      "en": "It raises ValueError instead of changing anything.",
+      "hi": "यह कुछ बदलने के बजाय ValueError उठाती है।",
+      "hinglish": "Yeh kuch badalne ki jagah ValueError raise karti hai."
+     },
+     "focus": "err",
+     "values": {
+      "err": "ValueError"
+     }
+    },
+    {
+     "narration": {
+      "en": "The balance stays 500: the object guards its own data.",
+      "hi": "बैलेंस 500 ही रहता है: object अपने डेटा की रक्षा करता है।",
+      "hinglish": "Balance 500 hi rehta hai: object apne data ki raksha karta hai."
+     },
+     "focus": "bal",
+     "values": {
+      "bal": "500 (unchanged)"
+     }
+    }
+   ]
   }
  ],
  "play": {

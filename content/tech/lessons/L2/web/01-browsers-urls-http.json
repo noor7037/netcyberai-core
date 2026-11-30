@@ -162,12 +162,155 @@
     "hi": "URL के भाग: https:// (स्कीम) + ncert.nic.in (डोमेन) + /textbook.php (पथ) + ?class=7 (क्वेरी)।",
     "hinglish": "URL ke parts: https:// (scheme) + ncert.nic.in (domain) + /textbook.php (path) + ?class=7 (query)."
    },
-   "visual": "lab:web-studio#url",
+   "visual": "diagram",
    "narration": {
     "en": "Tap each colour in the lab to see what that part means.",
     "hi": "लैब में हर रंग दबाकर देखो वह भाग क्या बताता है।",
     "hinglish": "Lab mein har colour pe tap karke dekho woh hissa kya batata hai."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "scheme",
+      "label": {
+       "en": "https://",
+       "hi": "https://",
+       "hinglish": "https://"
+      },
+      "icon": "🔒",
+      "note": {
+       "en": "the scheme: how to talk, securely",
+       "hi": "स्कीम: कैसे बात करनी है, सुरक्षित तरीके से",
+       "hinglish": "scheme: kaise baat karni hai, securely"
+      }
+     },
+     {
+      "id": "domain",
+      "label": {
+       "en": "ncert.nic.in",
+       "hi": "ncert.nic.in",
+       "hinglish": "ncert.nic.in"
+      },
+      "icon": "🏠",
+      "note": {
+       "en": "the domain: which website",
+       "hi": "डोमेन: कौन सी वेबसाइट",
+       "hinglish": "domain: kaun si website"
+      }
+     },
+     {
+      "id": "path",
+      "label": {
+       "en": "/textbook.php",
+       "hi": "/textbook.php",
+       "hinglish": "/textbook.php"
+      },
+      "icon": "📂",
+      "note": {
+       "en": "the path: which page on it",
+       "hi": "पाथ: उस पर कौन सा पेज",
+       "hinglish": "path: us par kaun sa page"
+      }
+     },
+     {
+      "id": "query",
+      "label": {
+       "en": "?class=7",
+       "hi": "?class=7",
+       "hinglish": "?class=7"
+      },
+      "icon": "❔",
+      "note": {
+       "en": "the query: extra details",
+       "hi": "क्वेरी: अतिरिक्त जानकारी",
+       "hinglish": "query: extra details"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "scheme",
+      "domain",
+      "path",
+      "query"
+     ]
+    ],
+    "links": [
+     {
+      "from": "scheme",
+      "to": "domain",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "domain",
+      "to": "path",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     },
+     {
+      "from": "path",
+      "to": "query",
+      "label": {
+       "en": "then",
+       "hi": "फिर",
+       "hinglish": "phir"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The URL begins with the scheme https://, which means use the secure web protocol.",
+      "hi": "URL स्कीम https:// से शुरू होता है, यानी सुरक्षित वेब प्रोटोकॉल इस्तेमाल करो।",
+      "hinglish": "URL scheme https:// se shuru hota hai, yaani secure web protocol use karo."
+     },
+     "focus": "scheme",
+     "values": {
+      "scheme": "https://"
+     }
+    },
+    {
+     "narration": {
+      "en": "The domain ncert.nic.in names the website, and DNS turns it into an address.",
+      "hi": "डोमेन ncert.nic.in वेबसाइट का नाम है, और DNS उसे पते में बदलता है।",
+      "hinglish": "Domain ncert.nic.in website ka naam hai, aur DNS ise address mein badalta hai."
+     },
+     "focus": "domain",
+     "values": {
+      "domain": "ncert.nic.in"
+     }
+    },
+    {
+     "narration": {
+      "en": "The path /textbook.php picks one page on that website.",
+      "hi": "पाथ /textbook.php उस वेबसाइट का एक पेज चुनता है।",
+      "hinglish": "Path /textbook.php us website ka ek page chunta hai."
+     },
+     "focus": "path",
+     "values": {
+      "path": "/textbook.php"
+     }
+    },
+    {
+     "narration": {
+      "en": "The query ?class=7 sends an extra detail, here the class.",
+      "hi": "क्वेरी ?class=7 एक अतिरिक्त जानकारी भेजती है, यहाँ कक्षा।",
+      "hinglish": "Query ?class=7 ek extra detail bhejti hai, yahan class."
+     },
+     "focus": "query",
+     "values": {
+      "query": "class = 7"
+     }
+    }
+   ]
   },
   {
    "step": 3,

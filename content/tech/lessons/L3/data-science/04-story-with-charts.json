@@ -161,12 +161,156 @@
     "hi": "दिसंबर UPI लेन-देन: लगभग 1.3 अरब (2019) से 16.7 अरब (2024) प्रति माह — लगभग 13×।",
     "hinglish": "December UPI transactions: lagbhag 1.3 billion (2019) se 16.7 billion (2024) per month — lagbhag 13×."
    },
-   "visual": "anim:upi",
+   "visual": "diagram",
    "narration": {
     "en": "December UPI transactions: about 1.3 billion (2019) to 16.7 billion (2024) per month — roughly 13×.",
     "hi": "दिसंबर UPI लेन-देन: लगभग 1.3 अरब (2019) से 16.7 अरब (2024) प्रति माह — लगभग 13×।",
     "hinglish": "December UPI transactions: lagbhag 1.3 billion (2019) se 16.7 billion (2024) per month — lagbhag 13×."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "y19",
+      "label": {
+       "en": "December 2019",
+       "hi": "दिसंबर 2019",
+       "hinglish": "December 2019"
+      },
+      "icon": "📱",
+      "note": {
+       "en": "about 1.3 billion UPI transactions",
+       "hi": "लगभग 1.3 अरब UPI लेनदेन",
+       "hinglish": "lagbhag 1.3 billion UPI transactions"
+      }
+     },
+     {
+      "id": "y24",
+      "label": {
+       "en": "December 2024",
+       "hi": "दिसंबर 2024",
+       "hinglish": "December 2024"
+      },
+      "icon": "📲",
+      "note": {
+       "en": "about 16.7 billion UPI transactions",
+       "hi": "लगभग 16.7 अरब UPI लेनदेन",
+       "hinglish": "lagbhag 16.7 billion UPI transactions"
+      }
+     },
+     {
+      "id": "x",
+      "label": {
+       "en": "Growth factor",
+       "hi": "वृद्धि का गुणक",
+       "hinglish": "Growth factor"
+      },
+      "icon": "✖️",
+      "note": {
+       "en": "16.7 ÷ 1.3 ≈ 13",
+       "hi": "16.7 ÷ 1.3 ≈ 13",
+       "hinglish": "16.7 ÷ 1.3 ≈ 13"
+      }
+     },
+     {
+      "id": "claim",
+      "label": {
+       "en": "Headline",
+       "hi": "शीर्षक",
+       "hinglish": "Headline"
+      },
+      "icon": "📣",
+      "note": {
+       "en": "roughly 13 times in five years",
+       "hi": "पाँच साल में लगभग 13 गुना",
+       "hinglish": "paanch saal mein lagbhag 13 guna"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "y19",
+      "y24"
+     ],
+     [
+      "x"
+     ],
+     [
+      "claim"
+     ]
+    ],
+    "links": [
+     {
+      "from": "y19",
+      "to": "x",
+      "label": {
+       "en": "start",
+       "hi": "शुरू",
+       "hinglish": "start"
+      }
+     },
+     {
+      "from": "y24",
+      "to": "x",
+      "label": {
+       "en": "end",
+       "hi": "अंत",
+       "hinglish": "end"
+      }
+     },
+     {
+      "from": "x",
+      "to": "claim",
+      "label": {
+       "en": "say it plainly",
+       "hi": "सीधे कहें",
+       "hinglish": "seedha kaho"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "December 2019 had about 1.3 billion UPI transactions in the month.",
+      "hi": "दिसंबर 2019 में महीने भर में लगभग 1.3 अरब UPI लेनदेन हुए।",
+      "hinglish": "December 2019 mein mahine bhar mein lagbhag 1.3 billion UPI transactions hue."
+     },
+     "focus": "y19",
+     "values": {
+      "y19": "1.3 bn"
+     }
+    },
+    {
+     "narration": {
+      "en": "December 2024 had about 16.7 billion.",
+      "hi": "दिसंबर 2024 में लगभग 16.7 अरब हुए।",
+      "hinglish": "December 2024 mein lagbhag 16.7 billion hue."
+     },
+     "focus": "y24",
+     "values": {
+      "y24": "16.7 bn"
+     }
+    },
+    {
+     "narration": {
+      "en": "Divide 16.7 by 1.3 and you get roughly 13.",
+      "hi": "16.7 को 1.3 से भाग दें तो लगभग 13 मिलता है।",
+      "hinglish": "16.7 ko 1.3 se divide karo to lagbhag 13 milta hai."
+     },
+     "focus": "x",
+     "values": {
+      "x": "≈ 13×"
+     }
+    },
+    {
+     "narration": {
+      "en": "A clear chart carries one message: about 13 times in five years.",
+      "hi": "साफ़ चार्ट एक संदेश देता है: पाँच साल में लगभग 13 गुना।",
+      "hinglish": "Clear chart ek message deta hai: paanch saal mein lagbhag 13 guna."
+     },
+     "focus": "claim"
+    }
+   ]
   },
   {
    "step": 3,

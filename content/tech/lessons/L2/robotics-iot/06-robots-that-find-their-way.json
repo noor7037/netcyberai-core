@@ -148,12 +148,186 @@
     "hi": "पहला कदम है चीज़ों से न टकराना: अल्ट्रासोनिक सेंसर गूँज का समय नापकर दूरी मापता है, बिल्कुल चमगादड़ की तरह।",
     "hinglish": "Step 1 hai cheezon se na takraana: ultrasonic sensor echo ka time naap kar distance measure karta hai, bilkul chamgaadad ki tarah."
    },
-   "visual": "lab:microbit-sim",
+   "visual": "diagram",
    "narration": {
     "en": "Program a parking sensor: closer than 20 cm → beep.",
     "hi": "पार्किंग सेंसर प्रोग्राम करो: 20 cm से पास → बीप।",
     "hinglish": "Parking sensor program karo: 20 cm se paas → beep."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "trig",
+      "label": {
+       "en": "Trigger pulse",
+       "hi": "ट्रिगर पल्स",
+       "hinglish": "Trigger pulse"
+      },
+      "icon": "📤",
+      "note": {
+       "en": "the sensor sends out a sound burst",
+       "hi": "सेंसर ध्वनि का झटका भेजता है",
+       "hinglish": "sensor sound burst bhejta hai"
+      }
+     },
+     {
+      "id": "obj",
+      "label": {
+       "en": "Object",
+       "hi": "वस्तु",
+       "hinglish": "Object"
+      },
+      "icon": "🧱",
+      "note": {
+       "en": "the sound bounces back",
+       "hi": "ध्वनि टकराकर लौटती है",
+       "hinglish": "sound takes bounce hoke wapas aati hai"
+      }
+     },
+     {
+      "id": "echo",
+      "label": {
+       "en": "Echo received",
+       "hi": "प्रतिध्वनि मिली",
+       "hinglish": "Echo received"
+      },
+      "icon": "📥",
+      "note": {
+       "en": "the sensor times the round trip",
+       "hi": "सेंसर आने-जाने का समय मापता है",
+       "hinglish": "sensor round trip ka time naapta hai"
+      }
+     },
+     {
+      "id": "calc",
+      "label": {
+       "en": "Distance = speed × time ÷ 2",
+       "hi": "दूरी = चाल × समय ÷ 2",
+       "hinglish": "Distance = speed × time ÷ 2"
+      },
+      "icon": "🧮",
+      "note": {
+       "en": "÷ 2 because the sound went and came back",
+       "hi": "÷ 2 क्योंकि ध्वनि गई और लौटी",
+       "hinglish": "÷ 2 kyunki sound gayi aur lauti"
+      }
+     },
+     {
+      "id": "beep",
+      "label": {
+       "en": "Parking beep",
+       "hi": "पार्किंग बीप",
+       "hinglish": "Parking beep"
+      },
+      "icon": "🔔",
+      "note": {
+       "en": "beeps if closer than 20 cm",
+       "hi": "20 cm से पास हो तो बीप",
+       "hinglish": "20 cm se paas ho to beep"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "trig",
+      "obj",
+      "echo"
+     ],
+     [
+      "calc",
+      "beep"
+     ]
+    ],
+    "links": [
+     {
+      "from": "trig",
+      "to": "obj",
+      "label": {
+       "en": "sound goes out",
+       "hi": "ध्वनि जाती है",
+       "hinglish": "sound jaati hai"
+      }
+     },
+     {
+      "from": "obj",
+      "to": "echo",
+      "label": {
+       "en": "sound comes back",
+       "hi": "ध्वनि लौटती है",
+       "hinglish": "sound lautti hai"
+      }
+     },
+     {
+      "from": "echo",
+      "to": "calc",
+      "label": {
+       "en": "time",
+       "hi": "समय",
+       "hinglish": "time"
+      }
+     },
+     {
+      "from": "calc",
+      "to": "beep",
+      "label": {
+       "en": "distance",
+       "hi": "दूरी",
+       "hinglish": "distance"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Like a bat, the sensor sends out a short burst of ultrasound too high to hear.",
+      "hi": "चमगादड़ की तरह सेंसर अल्ट्रासाउंड का छोटा झटका भेजता है जो सुनाई नहीं देता।",
+      "hinglish": "Chamgadad ki tarah sensor ultrasound ka chhota burst bhejta hai jo sunai nahi deta."
+     },
+     "focus": "trig"
+    },
+    {
+     "narration": {
+      "en": "The sound hits an object and bounces back.",
+      "hi": "ध्वनि वस्तु से टकराकर लौटती है।",
+      "hinglish": "Sound object se takrakar lautti hai."
+     },
+     "focus": "obj"
+    },
+    {
+     "narration": {
+      "en": "The sensor measures the round-trip time, for example 580 microseconds.",
+      "hi": "सेंसर आने-जाने का समय मापता है, जैसे 580 माइक्रोसेकंड।",
+      "hinglish": "Sensor round-trip time naapta hai, jaise 580 microseconds."
+     },
+     "focus": "echo",
+     "values": {
+      "echo": "580 µs"
+     }
+    },
+    {
+     "narration": {
+      "en": "Sound travels about 343 m/s, so distance = 343 × 0.00058 ÷ 2, which is about 10 cm.",
+      "hi": "ध्वनि लगभग 343 m/s चलती है, तो दूरी = 343 × 0.00058 ÷ 2, यानी लगभग 10 cm।",
+      "hinglish": "Sound lagbhag 343 m/s chalti hai, to distance = 343 × 0.00058 ÷ 2, yaani lagbhag 10 cm."
+     },
+     "focus": "calc",
+     "values": {
+      "calc": "≈ 10 cm"
+     }
+    },
+    {
+     "narration": {
+      "en": "10 is less than 20, so the parking sensor beeps.",
+      "hi": "10, 20 से कम है, इसलिए पार्किंग सेंसर बीप करता है।",
+      "hinglish": "10, 20 se kam hai, isliye parking sensor beep karta hai."
+     },
+     "focus": "beep",
+     "values": {
+      "beep": "BEEP"
+     }
+    }
+   ]
   },
   {
    "step": 2,

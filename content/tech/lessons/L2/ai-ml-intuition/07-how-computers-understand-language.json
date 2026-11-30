@@ -163,12 +163,212 @@
     "hi": "भाषा मॉडल बहुत सारे पाठ में गिने पैटर्न से अगला शब्द अनुमानित करता है। लैब में आज़माओ।",
     "hinglish": "Language model bahut saare text mein gine patterns se agla word guess karta hai. Lab mein try karo."
    },
-   "visual": "lab:ai-lab#words",
+   "visual": "diagram",
    "narration": {
     "en": "Slide temperature up for surprise, down for the safest word.",
     "hi": "चौंकाने के लिए तापमान बढ़ाओ, सबसे सुरक्षित शब्द के लिए घटाओ।",
     "hinglish": "Surprise ke liye temperature badhao, safest word ke liye ghatao."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "text",
+      "label": {
+       "en": "Lots of text",
+       "hi": "बहुत सारा पाठ",
+       "hinglish": "Bahut saara text"
+      },
+      "icon": "📚",
+      "note": {
+       "en": "books, websites, chats",
+       "hi": "किताबें, वेबसाइट, चैट",
+       "hinglish": "books, websites, chats"
+      }
+     },
+     {
+      "id": "count",
+      "label": {
+       "en": "Count patterns",
+       "hi": "पैटर्न गिनो",
+       "hinglish": "Patterns count karo"
+      },
+      "icon": "🔢",
+      "note": {
+       "en": "which word follows which",
+       "hi": "कौन-सा शब्द किसके बाद आता है",
+       "hinglish": "kaun sa word kiske baad aata hai"
+      }
+     },
+     {
+      "id": "ctx",
+      "label": {
+       "en": "Words so far",
+       "hi": "अब तक के शब्द",
+       "hinglish": "Ab tak ke words"
+      },
+      "icon": "✍️",
+      "note": {
+       "en": "\"I like to eat ...\"",
+       "hi": "\"मुझे खाना पसंद है ...\"",
+       "hinglish": "\"I like to eat ...\""
+      }
+     },
+     {
+      "id": "probs",
+      "label": {
+       "en": "Chances of next word",
+       "hi": "अगले शब्द की संभावनाएँ",
+       "hinglish": "Next word ki chances"
+      },
+      "icon": "📊",
+      "note": {
+       "en": "a list of guesses with scores",
+       "hi": "अंदाज़ों की सूची, स्कोर सहित",
+       "hinglish": "guesses ki list, scores ke saath"
+      }
+     },
+     {
+      "id": "temp",
+      "label": {
+       "en": "Temperature",
+       "hi": "तापमान (टेम्परेचर)",
+       "hinglish": "Temperature"
+      },
+      "icon": "🌡️",
+      "note": {
+       "en": "low = safest, high = surprising",
+       "hi": "कम = सबसे सुरक्षित, ज़्यादा = चौंकाने वाला",
+       "hinglish": "low = safest, high = surprising"
+      }
+     },
+     {
+      "id": "pick",
+      "label": {
+       "en": "Pick a word",
+       "hi": "एक शब्द चुनो",
+       "hinglish": "Ek word chuno"
+      },
+      "icon": "🎲",
+      "note": {
+       "en": "then repeat for the next one",
+       "hi": "फिर अगले के लिए दोहराओ",
+       "hinglish": "phir agle ke liye repeat karo"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "text",
+      "count"
+     ],
+     [
+      "ctx",
+      "probs"
+     ],
+     [
+      "temp",
+      "pick"
+     ]
+    ],
+    "links": [
+     {
+      "from": "text",
+      "to": "count",
+      "label": {
+       "en": "learn from",
+       "hi": "से सीखो",
+       "hinglish": "se seekho"
+      }
+     },
+     {
+      "from": "count",
+      "to": "probs",
+      "label": {
+       "en": "gives",
+       "hi": "देता है",
+       "hinglish": "deta hai"
+      }
+     },
+     {
+      "from": "ctx",
+      "to": "probs",
+      "label": {
+       "en": "input",
+       "hi": "इनपुट",
+       "hinglish": "input"
+      }
+     },
+     {
+      "from": "temp",
+      "to": "pick",
+      "label": {
+       "en": "controls",
+       "hi": "नियंत्रित करता है",
+       "hinglish": "control karta hai"
+      }
+     },
+     {
+      "from": "probs",
+      "to": "pick",
+      "label": {
+       "en": "choose from",
+       "hi": "में से चुनो",
+       "hinglish": "mein se chuno"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The model reads a huge amount of text.",
+      "hi": "मॉडल बहुत सारा पाठ पढ़ता है।",
+      "hinglish": "Model bahut saara text padhta hai."
+     },
+     "focus": "text"
+    },
+    {
+     "narration": {
+      "en": "It counts which words tend to follow which words.",
+      "hi": "वह गिनता है कि कौन-से शब्द किन शब्दों के बाद आते हैं।",
+      "hinglish": "Woh count karta hai ki kaun se words kin words ke baad aate hain."
+     },
+     "focus": "count"
+    },
+    {
+     "narration": {
+      "en": "For \"I like to eat\" it scores possible next words (an example, not real data).",
+      "hi": "\"I like to eat\" के लिए यह अगले संभव शब्दों को स्कोर देता है (उदाहरण, असली आँकड़ा नहीं)।",
+      "hinglish": "\"I like to eat\" ke liye yeh agle possible words ko score deta hai (example, asli data nahi)."
+     },
+     "focus": "probs",
+     "values": {
+      "probs": "mango 50%, rice 30%, cake 20%"
+     }
+    },
+    {
+     "narration": {
+      "en": "Low temperature always takes the top word; high temperature allows surprising ones.",
+      "hi": "कम तापमान हमेशा सबसे ऊपर वाला शब्द लेता है; ज़्यादा तापमान चौंकाने वाले शब्द भी आने देता है।",
+      "hinglish": "Low temperature hamesha top word leta hai; high temperature surprising words bhi aane deta hai."
+     },
+     "focus": "temp",
+     "values": {
+      "temp": "low = mango every time"
+     }
+    },
+    {
+     "narration": {
+      "en": "One word is picked, added to the text, and the guessing starts again.",
+      "hi": "एक शब्द चुना जाता है, पाठ में जुड़ता है, और अंदाज़ा फिर शुरू होता है।",
+      "hinglish": "Ek word chuna jaata hai, text mein judta hai, aur guessing phir shuru hoti hai."
+     },
+     "focus": "pick",
+     "values": {
+      "pick": "\"mango\" added"
+     }
+    }
+   ]
   },
   {
    "step": 3,

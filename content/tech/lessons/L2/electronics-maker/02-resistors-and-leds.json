@@ -239,12 +239,174 @@
     "hi": "लैब में बैटरी और प्रतिरोधक चुनो। बहुत कम प्रतिरोध और LED फट जाएगा!",
     "hinglish": "Lab mein battery aur resistor chuno. Bahut kam resistance aur LED phat jaayega!"
    },
-   "visual": "lab:circuit-lab#led",
+   "visual": "diagram",
    "narration": {
     "en": "Aim for 10–20 mA: bright and safe.",
     "hi": "10–20 mA का लक्ष्य रखो: चमकदार और सुरक्षित।",
     "hinglish": "10–20 mA ka target rakho: chamakdaar aur safe."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "bat",
+      "label": {
+       "en": "Battery",
+       "hi": "बैटरी",
+       "hinglish": "Battery"
+      },
+      "icon": "🔋",
+      "note": {
+       "en": "the supply voltage",
+       "hi": "आपूर्ति वोल्टेज",
+       "hinglish": "supply voltage"
+      }
+     },
+     {
+      "id": "res",
+      "label": {
+       "en": "Resistor",
+       "hi": "प्रतिरोधक",
+       "hinglish": "Resistor"
+      },
+      "icon": "🚧",
+      "note": {
+       "en": "takes the extra voltage",
+       "hi": "अतिरिक्त वोल्टेज सोख लेता है",
+       "hinglish": "extra voltage absorb karta hai"
+      }
+     },
+     {
+      "id": "led",
+      "label": {
+       "en": "LED",
+       "hi": "LED",
+       "hinglish": "LED"
+      },
+      "icon": "💡",
+      "note": {
+       "en": "needs a safe current",
+       "hi": "सुरक्षित धारा चाहिए",
+       "hinglish": "safe current chahiye"
+      }
+     },
+     {
+      "id": "cur",
+      "label": {
+       "en": "Current",
+       "hi": "धारा",
+       "hinglish": "Current"
+      },
+      "icon": "🔌",
+      "note": {
+       "en": "aim for 10 to 20 mA",
+       "hi": "10 से 20 mA रखो",
+       "hinglish": "10 se 20 mA rakho"
+      }
+     },
+     {
+      "id": "pop",
+      "label": {
+       "en": "No resistor",
+       "hi": "प्रतिरोधक नहीं",
+       "hinglish": "No resistor"
+      },
+      "icon": "💥",
+      "note": {
+       "en": "too much current, the LED pops",
+       "hi": "बहुत धारा, LED जल जाता है",
+       "hinglish": "bahut current, LED pop ho jaata hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "bat",
+      "res",
+      "led"
+     ],
+     [
+      "cur",
+      "pop"
+     ]
+    ],
+    "links": [
+     {
+      "from": "led",
+      "to": "cur",
+      "label": {
+       "en": "sets",
+       "hi": "तय करता है",
+       "hinglish": "set karta hai"
+      }
+     },
+     {
+      "from": "pop",
+      "to": "cur",
+      "label": {
+       "en": "too high",
+       "hi": "बहुत ज़्यादा",
+       "hinglish": "bahut zyaada"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "The battery gives 5 V.",
+      "hi": "बैटरी 5 V देती है।",
+      "hinglish": "Battery 5 V deti hai."
+     },
+     "focus": "bat",
+     "values": {
+      "bat": "5 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "A typical LED itself uses about 2 V and cannot limit its own current.",
+      "hi": "एक सामान्य LED खुद लगभग 2 V लेती है और अपनी धारा सीमित नहीं कर सकती।",
+      "hinglish": "Ek typical LED khud lagbhag 2 V leti hai aur apni current limit nahi kar sakti."
+     },
+     "focus": "led",
+     "values": {
+      "led": "about 2 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "The resistor must take the other 3 V; with 200 Ω, I = 3 ÷ 200.",
+      "hi": "प्रतिरोधक को बाकी 3 V लेना है; 200 Ω के साथ I = 3 ÷ 200।",
+      "hinglish": "Resistor ko baaki 3 V lena hai; 200 Ω ke saath I = 3 ÷ 200."
+     },
+     "focus": "res",
+     "values": {
+      "res": "200 Ω takes 3 V"
+     }
+    },
+    {
+     "narration": {
+      "en": "That gives 15 mA: bright and safe.",
+      "hi": "इससे 15 mA मिलता है: चमकदार और सुरक्षित।",
+      "hinglish": "Isse 15 mA milta hai: bright aur safe."
+     },
+     "focus": "cur",
+     "values": {
+      "cur": "15 mA"
+     }
+    },
+    {
+     "narration": {
+      "en": "Take the resistor away and the current is far too high, so the LED pops.",
+      "hi": "प्रतिरोधक हटा दो तो धारा बहुत ज़्यादा हो जाती है और LED जल जाती है।",
+      "hinglish": "Resistor hata do toh current bahut zyaada ho jaati hai aur LED pop ho jaati hai."
+     },
+     "focus": "pop",
+     "values": {
+      "pop": "LED burns out"
+     }
+    }
+   ]
   }
  ],
  "play": {

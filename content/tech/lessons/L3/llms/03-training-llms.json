@@ -145,12 +145,192 @@
     "hi": "चरण 1, प्री-ट्रेनिंग: किताबों, वेबसाइटों और कोड के खरबों टोकन; मॉडल अगला टोकन अनुमान लगाना सीखता है। इसमें हज़ारों जीपीयू पर हफ़्ते लगते हैं।",
     "hinglish": "Stage 1, pre-training: kitaabon, websites aur code ke trillions tokens; model agla token predict karna seekhta hai. Hazaaron GPUs par hafte lagte hain."
    },
-   "visual": "anim:pretrain-firehose",
+   "visual": "diagram",
    "narration": {
     "en": "Stage 1, pre-training: trillions of tokens of books, websites and code; the model learns to predict the next token. This costs weeks on thousands of GPUs.",
     "hi": "चरण 1, प्री-ट्रेनिंग: किताबों, वेबसाइटों और कोड के खरबों टोकन; मॉडल अगला टोकन अनुमान लगाना सीखता है। इसमें हज़ारों जीपीयू पर हफ़्ते लगते हैं।",
     "hinglish": "Stage 1, pre-training: kitaabon, websites aur code ke trillions tokens; model agla token predict karna seekhta hai. Hazaaron GPUs par hafte lagte hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "data",
+      "label": {
+       "en": "Web, books, code",
+       "hi": "वेब, किताबें, कोड",
+       "hinglish": "Web, books, code"
+      },
+      "icon": "🌐",
+      "note": {
+       "en": "trillions of tokens",
+       "hi": "खरबों टोकन",
+       "hinglish": "trillions of tokens"
+      }
+     },
+     {
+      "id": "tok",
+      "label": {
+       "en": "Tokeniser",
+       "hi": "टोकनाइज़र",
+       "hinglish": "Tokeniser"
+      },
+      "icon": "🔤",
+      "note": {
+       "en": "text → token ids",
+       "hi": "पाठ → टोकन आईडी",
+       "hinglish": "text → token ids"
+      }
+     },
+     {
+      "id": "model",
+      "label": {
+       "en": "Model",
+       "hi": "मॉडल",
+       "hinglish": "Model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "predicts the next token",
+       "hi": "अगला टोकन अनुमानित करता है",
+       "hinglish": "next token predict karta hai"
+      }
+     },
+     {
+      "id": "loss",
+      "label": {
+       "en": "Loss",
+       "hi": "लॉस",
+       "hinglish": "Loss"
+      },
+      "icon": "📉",
+      "note": {
+       "en": "how wrong the guess was",
+       "hi": "अनुमान कितना गलत था",
+       "hinglish": "guess kitna galat tha"
+      }
+     },
+     {
+      "id": "gpu",
+      "label": {
+       "en": "GPU cluster",
+       "hi": "GPU क्लस्टर",
+       "hinglish": "GPU cluster"
+      },
+      "icon": "🖥️",
+      "note": {
+       "en": "weeks on thousands of GPUs",
+       "hi": "हज़ारों GPU पर हफ़्ते",
+       "hinglish": "hazaaron GPUs par hafte"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "data",
+      "tok",
+      "model"
+     ],
+     [
+      "gpu",
+      "loss"
+     ]
+    ],
+    "links": [
+     {
+      "from": "data",
+      "to": "tok",
+      "label": {
+       "en": "raw text",
+       "hi": "कच्चा पाठ",
+       "hinglish": "raw text"
+      }
+     },
+     {
+      "from": "tok",
+      "to": "model",
+      "label": {
+       "en": "token ids",
+       "hi": "टोकन आईडी",
+       "hinglish": "token ids"
+      }
+     },
+     {
+      "from": "model",
+      "to": "loss",
+      "label": {
+       "en": "guess vs real next token",
+       "hi": "अनुमान बनाम असली अगला टोकन",
+       "hinglish": "guess vs real next token"
+      }
+     },
+     {
+      "from": "loss",
+      "to": "gpu",
+      "label": {
+       "en": "gradients update weights",
+       "hi": "ग्रेडिएंट भार बदलते हैं",
+       "hinglish": "gradients weights update karte hain"
+      }
+     },
+     {
+      "from": "gpu",
+      "to": "model",
+      "label": {
+       "en": "new weights",
+       "hi": "नए भार",
+       "hinglish": "new weights"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "Pre-training reads a huge pile of books, websites and code.",
+      "hi": "प्री-ट्रेनिंग किताबों, वेबसाइटों और कोड का विशाल ढेर पढ़ती है।",
+      "hinglish": "Pre-training books, websites aur code ka huge pile padhti hai।"
+     },
+     "focus": "data"
+    },
+    {
+     "narration": {
+      "en": "The tokeniser chops text into tokens, each a number.",
+      "hi": "टोकनाइज़र पाठ को टोकन में काटता है, हर एक एक संख्या।",
+      "hinglish": "Tokeniser text ko tokens mein kaatta hai, har ek number।"
+     },
+     "focus": "tok"
+    },
+    {
+     "narration": {
+      "en": "The model sees tokens so far and guesses the next one.",
+      "hi": "मॉडल अब तक के टोकन देखकर अगला अनुमानित करता है।",
+      "hinglish": "Model ab tak ke tokens dekhkar agla guess karta hai।"
+     },
+     "focus": "model",
+     "values": {
+      "model": "next = 'road'?"
+     }
+    },
+    {
+     "narration": {
+      "en": "Loss measures how far the guess was from the real next token.",
+      "hi": "लॉस बताता है कि अनुमान असली अगले टोकन से कितना दूर था।",
+      "hinglish": "Loss batata hai guess real next token se kitna door tha।"
+     },
+     "focus": "loss",
+     "values": {
+      "loss": "falls over time"
+     }
+    },
+    {
+     "narration": {
+      "en": "Thousands of GPUs repeat this for weeks, nudging billions of weights.",
+      "hi": "हज़ारों GPU हफ़्तों यह दोहराते हैं, अरबों भार थोड़ा-थोड़ा बदलते हुए।",
+      "hinglish": "Hazaaron GPUs hafton yeh repeat karte hain, arbon weights thoda-thoda badalte hue।"
+     },
+     "focus": "gpu"
+    }
+   ]
   },
   {
    "step": 2,
@@ -159,12 +339,148 @@
     "hi": "चरण 2, सुपरवाइज़्ड फ़ाइन-ट्यूनिंग: लोगों के लिखे हज़ारों उदाहरण संवाद मॉडल को निर्देश मानना सिखाते हैं।",
     "hinglish": "Stage 2, supervised fine-tuning: logon ke likhe hazaaron example conversations model ko instructions follow karna sikhate hain."
    },
-   "visual": "anim:sft-examples",
+   "visual": "diagram",
    "narration": {
     "en": "Stage 2, supervised fine-tuning: tens of thousands of example conversations written by people teach the model to follow instructions.",
     "hi": "चरण 2, सुपरवाइज़्ड फ़ाइन-ट्यूनिंग: लोगों के लिखे हज़ारों उदाहरण संवाद मॉडल को निर्देश मानना सिखाते हैं।",
     "hinglish": "Stage 2, supervised fine-tuning: logon ke likhe hazaaron example conversations model ko instructions follow karna sikhate hain."
-   }
+   },
+   "diagram": {
+    "parts": [
+     {
+      "id": "base",
+      "label": {
+       "en": "Pre-trained model",
+       "hi": "प्री-ट्रेंड मॉडल",
+       "hinglish": "Pre-trained model"
+      },
+      "icon": "🧠",
+      "note": {
+       "en": "continues text, ignores requests",
+       "hi": "पाठ आगे बढ़ाता है, अनुरोध नहीं मानता",
+       "hinglish": "text continue karta hai, request nahi maanta"
+      }
+     },
+     {
+      "id": "ex",
+      "label": {
+       "en": "Human examples",
+       "hi": "मानव उदाहरण",
+       "hinglish": "Human examples"
+      },
+      "icon": "✍️",
+      "note": {
+       "en": "question → ideal answer",
+       "hi": "सवाल → आदर्श उत्तर",
+       "hinglish": "question → ideal answer"
+      }
+     },
+     {
+      "id": "tune",
+      "label": {
+       "en": "Fine-tuning",
+       "hi": "फ़ाइन-ट्यूनिंग",
+       "hinglish": "Fine-tuning"
+      },
+      "icon": "🔧",
+      "note": {
+       "en": "same next-token loss, on these",
+       "hi": "वही लॉस, इन उदाहरणों पर",
+       "hinglish": "same loss, in examples par"
+      }
+     },
+     {
+      "id": "chat",
+      "label": {
+       "en": "Instruction-following model",
+       "hi": "निर्देश मानने वाला मॉडल",
+       "hinglish": "Instruction-following model"
+      },
+      "icon": "💬",
+      "note": {
+       "en": "answers like an assistant",
+       "hi": "सहायक की तरह उत्तर देता है",
+       "hinglish": "assistant ki tarah answer deta hai"
+      }
+     }
+    ],
+    "rows": [
+     [
+      "base",
+      "ex"
+     ],
+     [
+      "tune",
+      "chat"
+     ]
+    ],
+    "links": [
+     {
+      "from": "base",
+      "to": "tune",
+      "label": {
+       "en": "start from",
+       "hi": "से शुरू",
+       "hinglish": "se start"
+      }
+     },
+     {
+      "from": "ex",
+      "to": "tune",
+      "label": {
+       "en": "teach with",
+       "hi": "से सिखाओ",
+       "hinglish": "se sikhao"
+      }
+     },
+     {
+      "from": "tune",
+      "to": "chat",
+      "label": {
+       "en": "produces",
+       "hi": "बनाता है",
+       "hinglish": "banata hai"
+      }
+     }
+    ]
+   },
+   "beats": [
+    {
+     "narration": {
+      "en": "After pre-training, the model only continues text; it may not answer your question.",
+      "hi": "प्री-ट्रेनिंग के बाद मॉडल बस पाठ आगे बढ़ाता है; शायद आपके सवाल का उत्तर न दे।",
+      "hinglish": "Pre-training ke baad model sirf text continue karta hai; shayad aapke sawal ka answer na de।"
+     },
+     "focus": "base"
+    },
+    {
+     "narration": {
+      "en": "People write tens of thousands of example conversations with good answers.",
+      "hi": "लोग अच्छे उत्तरों वाली हज़ारों उदाहरण बातचीत लिखते हैं।",
+      "hinglish": "Log achhe answers wali hazaaron example conversations likhte hain।"
+     },
+     "focus": "ex",
+     "values": {
+      "ex": "10,000s of pairs"
+     }
+    },
+    {
+     "narration": {
+      "en": "Training continues on just these examples, a much smaller and cheaper run.",
+      "hi": "ट्रेनिंग सिर्फ़ इन उदाहरणों पर जारी रहती है, जो बहुत छोटी और सस्ती होती है।",
+      "hinglish": "Training sirf in examples par jaari rehti hai, jo bahut chhoti aur sasti hoti hai।"
+     },
+     "focus": "tune"
+    },
+    {
+     "narration": {
+      "en": "The model now follows instructions and replies in the helpful format.",
+      "hi": "मॉडल अब निर्देश मानता है और मददगार रूप में उत्तर देता है।",
+      "hinglish": "Model ab instructions follow karta hai aur helpful format mein reply deta hai।"
+     },
+     "focus": "chat"
+    }
+   ]
   },
   {
    "step": 3,
