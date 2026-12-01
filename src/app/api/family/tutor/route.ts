@@ -3,6 +3,8 @@ import { familyRun, jsonBody, requireFamily } from '@/lib/family/request';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { isSubject } from '@/lib/family/subjects';
 import { ownsBookChapter } from '@/lib/family/tutor-context';
+import { requestSchoolBooks } from '@/lib/family/school';
+import { familyClaims } from '@/lib/family/db';
 import { listChats, newChat, readFeed, tutorChild } from '@/lib/family/tutor';
 import { listConversations } from '@/lib/family/tutor-conversations';
 
@@ -37,6 +39,8 @@ export async function GET(req: NextRequest) {
   const subject = req.nextUrl.searchParams.get('subject');
   if (!isSubject(subject)) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
+  // C561: a chapter of the school's own book is this child's too.
+  const schoolBooks = req.nextUrl.searchParams.get('chapterKey') !== null ? await requestSchoolBooks(familyClaims(g.session), chosen).catch(() => [] as string[]) : [];
   return familyRun(g.session, async (db) => {
     const who = await tutorChild(db, g.session.accountId, chosen);
     if (!who.ok) return NextResponse.json({ error: who.error }, { status: who.status });
@@ -46,7 +50,7 @@ export async function GET(req: NextRequest) {
     const withTurns = req.nextUrl.searchParams.get('turns') !== '0';
     // W23-C: `chapterKey` (a chapter of this child's book): the feed of that chapter alone, for the book page's sheet.
     const scope = req.nextUrl.searchParams.get('chapterKey');
-    if (scope !== null && !ownsBookChapter(who.child, scope)) return NextResponse.json({ error: 'not_found' }, { status: 404 });
+    if (scope !== null && !ownsBookChapter({ ...who.child, schoolBooks }, scope)) return NextResponse.json({ error: 'not_found' }, { status: 404 });
     const turns = withTurns ? await readFeed(db, g.session.accountId, who.child.childId, subject, scope) : [];
     const res = NextResponse.json({ chats, chatId, turns });
     res.headers.set('Cache-Control', 'no-store');

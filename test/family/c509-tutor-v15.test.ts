@@ -102,8 +102,8 @@ describe('prompt v15 (C509)', () => {
 
   it('lists the books of the class that exist', () => {
     const books: Book[] = [
-      { id: 'b1', boards: ['cbse'], classLevel: 1, subject: 'english', chapters: [] },
-      { id: 'b2', boards: ['cbse'], classLevel: 2, subject: 'evs', chapters: [] },
+      { id: 'b1', boards: ['cbse'], classLevel: 1, subject: 'english', chapters: [], folder: 'c01/english', audience: 'board', title: null },
+      { id: 'b2', boards: ['cbse'], classLevel: 2, subject: 'evs', chapters: [], folder: 'c02/evs', audience: 'board', title: null },
     ];
     expect(bookSubjects({ classLevel: 1, board: 'cbse', subjects: ['english', 'evs'] }, books)).toEqual(['english']);
   });

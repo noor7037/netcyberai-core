@@ -5,6 +5,7 @@ import { sayEvent, type SayBudget } from '@/lib/family/call-say';
 import { REFUSAL_MESSAGE, dailyRequestsLeft, prepareModeration } from '@/lib/ai/platform';
 import { tutorTurn } from '@/lib/ai/agents/orchestrator';
 import { activeChild, boardNameOf, listChildren, type FamilyChild } from '@/lib/family/children';
+import { requestSchoolBooks } from '@/lib/family/school';
 import { consentState } from '@/lib/family/consent';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { familyModuleOn } from '@/lib/family/flags';
@@ -136,9 +137,11 @@ export async function POST(req: NextRequest) {
   let keepTurn: { childId: string; text: string; chapterKey: string | null; blockId: string | null; files: string[]; windowSubject: string; lang: string; scope: string | null; plain: boolean; young: boolean } | null = null;
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
   // W23-C: what the tutor is told about where the window was opened (null: not a place this child may open).
+  // C561: the books the child's school adopted (empty for a child with no school link), read once for this request.
+  const schoolBooks = await requestSchoolBooks(claims, chosen).catch(() => [] as string[]);
   const scopeOf = (db: Parameters<typeof syllabusLine>[0], child: FamilyChild, subject: string, question: string) =>
     where
-      ? buildScope(where, { board: child.board, classLevel: child.classLevel, language: child.language, boardId: syllabusBoardOf(child) }, subject, question, {
+      ? buildScope(where, { board: child.board, classLevel: child.classLevel, language: child.language, boardId: syllabusBoardOf(child), schoolBooks }, subject, question, {
           topicLine: async (key) => {
             const line = await syllabusLine(db, child, { kind: 'topic', key });
             return line ? { subject: line.subject, chapterEn: line.chapterEn, topicEn: line.topicEn } : null;
@@ -283,7 +286,8 @@ export async function POST(req: NextRequest) {
         // 1. The checks and reads, and the AI platform's own checks (the daily cap taken), in one short transaction.
         const prepare = () => withFamilyContext(claims, async (db): Promise<Pending | null> => {
           const children = await listChildren(db, session.accountId);
-          const child = activeChild(children, chosen);
+          const found = activeChild(children, chosen);
+          const child = found ? { ...found, schoolBooks } : null;
           const words = (key: string, params?: Record<string, string>) => (isMessageKey(key) ? t(child?.language ?? 'en', key, params) : key);
           if (!child) return stop({ t: 'refused', reason: 'not_found', message: words('fam.understand.noChild') });
           if (!(await consentState(db, session.accountId)).study_core) return stop({ t: 'refused', reason: 'not_found', message: words('fam.err.consent_required') });

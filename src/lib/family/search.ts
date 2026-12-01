@@ -1,6 +1,6 @@
 import { t, type Lang, type MessageKey } from '@/lib/i18n';
 import { indiaDate } from '@/lib/time/india';
-import { BOOKS, bookHref } from './books';
+import { BOOKS, bookFor, bookHref } from './books';
 import { academicYearOf, classSubjects } from './catalog';
 import { syllabusBoardOf, type FamilyChild } from './children';
 import { openSubjects } from './learning';
@@ -102,8 +102,10 @@ export async function searchEntries(db: Db, child: FamilyChild, today = indiaDat
     entries.push({ kind: 'subject', subject: s, titles: [nameOf(s, 'en'), nameOf(s, 'hi'), ...(SUBJECT_ALIASES[s] ?? [])], title: subjectName(s), context: null, href: `/family/study?subject=${encodeURIComponent(s)}` });
   }
   const inBook = new Set<string>();
+  // The child's own book per subject: their school's when it adopted one (C561), else their board's.
   for (const book of BOOKS) {
-    if (book.classLevel !== child.classLevel || !book.boards.includes(board) || !mine.some((s) => s === book.subject)) continue;
+    if (book.classLevel !== child.classLevel || !mine.some((s) => s === book.subject)) continue;
+    if (bookFor({ board, classLevel: child.classLevel, subject: book.subject, schoolBooks: child.schoolBooks })?.id !== book.id) continue;
     for (const c of book.chapters) {
       if (c.catalogKey) inBook.add(c.catalogKey);
       entries.push({ kind: 'book_chapter', subject: book.subject, titles: [c.title.en, c.title.hi], title: c.title, context: subjectName(book.subject), href: bookHref(c.key) });

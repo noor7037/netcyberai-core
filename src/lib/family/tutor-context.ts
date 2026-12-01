@@ -70,7 +70,7 @@ export const scopeKeyOf = (
 
 // A chapter of the book this child reads (their board, class and subject), by its key; false for anything else.
 export function ownsBookChapter(
-  child: { board: string; stateCode: string; classLevel: number },
+  child: { board: string; stateCode: string; classLevel: number; schoolBooks?: readonly string[] },
   key: string,
 ): boolean {
   const found = bookChapter(key);
@@ -79,6 +79,7 @@ export function ownsBookChapter(
     board: syllabusBoardOf(child),
     classLevel: child.classLevel,
     subject: found.book.subject,
+    schoolBooks: child.schoolBooks,
   });
   return !!mine && mine.id === found.book.id;
 }
@@ -167,9 +168,8 @@ async function jsonOf(
   }
 }
 
-const classDir = (book: Book) => `c${String(book.classLevel).padStart(2, "0")}`;
 const chapterFile = (book: Book, chapter: BookChapter) =>
-  `reader/content/${classDir(book)}/${book.subject}/${chapter.key}.json`;
+  `reader/content/${book.folder}/${chapter.key}.json`;
 
 // ---- text helpers ----------------------------------------------------------------------------------------------------
 
@@ -435,6 +435,8 @@ export type ScopeChild = {
   board: string;
   classLevel: number;
   language: string;
+  // C561: the books the child's school adopted for their class.
+  schoolBooks?: readonly string[];
 };
 export type ScopeDeps = {
   files?: Files;
@@ -511,6 +513,7 @@ export async function buildScope(
     board: child.boardId,
     classLevel: child.classLevel,
     subject: found.book.subject,
+    schoolBooks: child.schoolBooks,
   });
   if (!mine || mine.id !== found.book.id) return null;
   const ch = await jsonOf(files, chapterFile(found.book, found.chapter));

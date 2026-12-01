@@ -500,7 +500,7 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
     ...(input.kind === 'question' && input.memory ? { memory: input.memory } : {}),
     ...(input.kind === 'question' && input.sketch ? { sketch: true } : {}),
     // C509: which of the class's subjects have a published book, so the answer says "not from your book" only where one exists.
-    ...(input.kind === 'question' ? { bookSubjects: bookSubjects({ classLevel: child.classLevel, board: syllabusBoardOf(child), subjects: ofClass }) } : {}),
+    ...(input.kind === 'question' ? { bookSubjects: bookSubjects({ classLevel: child.classLevel, board: syllabusBoardOf(child), subjects: ofClass, schoolBooks: child.schoolBooks }) } : {}),
     ...(lang ?? {}),
   };
   // The default plan (v8's own rule: a question at medium depth, a chapter or topic whole) until the planner answers.
@@ -575,7 +575,7 @@ async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, l
   const typedFree = input.kind === 'question' && !input.check && !input.chapterKey && !input.scope;
   const passages =
     library.length === 0 && (typedFree || (input.kind === 'question' && !input.check))
-      ? await bookPassages({ question: input.text, classLevel: child.classLevel, board: syllabusBoardOf(child), subject: hint, lang: child.language, subjects: ofClass })
+      ? await bookPassages({ question: input.text, classLevel: child.classLevel, board: syllabusBoardOf(child), subject: hint, lang: child.language, subjects: ofClass, schoolBooks: child.schoolBooks })
       : library;
   const ai = { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day };
   // v19 (oneBoard): LKG to Class 5 have a fixed shape (the planner only picks their visual), so its call is skipped: one model call less before the first word.

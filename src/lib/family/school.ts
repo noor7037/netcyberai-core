@@ -1,4 +1,5 @@
-import type { FamilyClaims } from './db';
+import { withFamilyContext, type FamilyClaims } from './db';
+import { activeChild, listChildren } from './children';
 import type { PoolClient } from 'pg';
 import { SUBJECT_IDS, type Subject } from '@/lib/contracts/subjects';
 import type { SchoolProgress } from '@/lib/contracts/progress-report';
@@ -38,6 +39,7 @@ import {
   readSchoolHpc,
   ReportCardUnavailableError,
   readSchoolSyllabus,
+  readSchoolBooks,
   readSchoolTutors,
   readSchoolToday,
   readSchoolWeek,
@@ -232,6 +234,32 @@ export async function schoolSyllabusFor(claims: Claims, linkId: string, studentI
     if (e instanceof SchoolLinkGoneError) return null;
     throw e;
   }
+}
+
+// C561: the school books of a linked child: the ids of the books the child's school reads for the child's own class
+// (src/lib/family/books.ts picks them over the board's book). Empty for a child with no school link, a link the school
+// closed, or a child not yet consented.
+export async function schoolBooksFor(claims: Claims, links: readonly FamilySchoolLink[], childId: string): Promise<string[]> {
+  const m = links.flatMap((l) => l.children.filter((c) => c.childId === childId).map((c) => ({ linkId: l.linkId, studentId: c.studentId })))[0];
+  if (!m) return [];
+  try {
+    return await readSchoolBooks(claims, m.linkId, m.studentId);
+  } catch (e) {
+    if (e instanceof SchoolLinkGoneError) return [];
+    throw e;
+  }
+}
+
+// The school books of the child a family request is for (the chosen child, as activeChild picks it), read once before
+// the request's own transaction: the family's links, then the school's books as the guardian. Empty with no link.
+export async function requestSchoolBooks(claims: Claims, chosen: string | undefined): Promise<string[]> {
+  const got = await withFamilyContext(claims, async (db) => {
+    const links = await activeLinks(db, claims.accountId);
+    if (links.length === 0) return null;
+    const child = activeChild(await listChildren(db, claims.accountId), chosen);
+    return child ? { links, childId: child.childId } : null;
+  });
+  return got ? schoolBooksFor(claims, got.links, got.childId) : [];
 }
 
 // A school names its subjects in its own words ("Maths", "SST"); the app's subject ids are fixed. They match when the

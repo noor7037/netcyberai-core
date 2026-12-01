@@ -654,10 +654,10 @@
   // The book on show comes from the address: ?book=c10/science, or the folder at the start of the #chapter link;
   // with neither, the first book in the registry (content/books.json, written by scripts/index.mjs).
   const SUBJ = { english: ['English', 'अंग्रेज़ी'], hindi: ['Hindi', 'हिंदी'], mathematics: ['Mathematics', 'गणित'], sanskrit: ['Sanskrit', 'संस्कृत'], science: ['Science', 'विज्ञान'], social_science: ['Social Science', 'सामाजिक विज्ञान'], evs: ['Environmental Studies (EVS)', 'पर्यावरण अध्ययन (EVS)'] };
-  const hashBook = () => ((decodeURIComponent(location.hash.slice(1)).match(/^(c\d\d\/[a-z_]+)\//) || [])[1]) || '';
+  const hashBook = () => ((decodeURIComponent(location.hash.slice(1)).match(/^(c\d\d\/[a-z_]+(?:\.[a-z0-9]+)?)\//) || [])[1]) || '';
   let BOOK = new URLSearchParams(location.search).get('book') || hashBook();
   const subjName = (id) => { const e = SUBJ[id]; return e ? t({ en: e[0], hi: e[1] }) : String(id || '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()); };
-  const bookLabel = () => { const m = BOOK.match(/^c(\d\d)\/(.+)$/); const i = S.idx; return i ? `${t(U.cls)} ${i.class} · ${subjName(i.subject_id)}` : m ? `${t(U.cls)} ${+m[1]} · ${subjName(m[2])}` : ''; };
+  const bookLabel = () => { const m = BOOK.match(/^c(\d\d)\/([a-z_]+)/); const i = S.idx; return i ? (i.title ? `${i.title} · ${t(U.cls)} ${i.class}` : `${t(U.cls)} ${i.class} · ${subjName(i.subject_id)}`) : m ? `${t(U.cls)} ${+m[1]} · ${subjName(m[2])}` : ''; };
   let ALL_BOOKS = null;
   async function loadBooks() {
     if (ALL_BOOKS) return ALL_BOOKS;

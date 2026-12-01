@@ -37,7 +37,7 @@ import { quizCards, waitingBySubject } from '@/lib/family/quiz';
 import { TonightPractice } from '@/components/family/TonightPractice';
 import { TEST_LIST_KEYS, TestList } from '@/components/family/school-test/TestList';
 import { childOnlineTests } from '@/lib/family/online-tests';
-import { activeLinks, schoolStudyFor } from '@/lib/family/school';
+import { activeLinks, schoolBooksFor, schoolStudyFor } from '@/lib/family/school';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { tutorParts } from '@/lib/family/tutor-parts';
@@ -106,6 +106,8 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   // The school's own syllabus for this subject (C230-AA), for a child matched to a connected school's student.
   const [switches, links] = await familyPageRead(page, (db) => Promise.all([readFamilySwitches(db, page.session.accountId), access.open ? activeLinks(db, page.session.accountId) : Promise.resolve([])]));
   const school = links.length && sourceShown(mode, 'school') ? await schoolStudyFor(familyClaims(page.session), links, child.childId, subject) : { chapters: null, tonight: [] };
+  // C561: the book the child's school reads for this class, in place of the board's book.
+  const schoolBooks = links.length ? await schoolBooksFor(familyClaims(page.session), links, child.childId) : [];
   // AQ-4 (C365): the school's online tests for the child's class, coming up or open now, whatever the subject chosen.
   const testLinks = access.open ? links : await familyPageRead(page, (db) => activeLinks(db, page.session.accountId));
   const tests = testLinks.length ? await childOnlineTests(familyClaims(page.session), testLinks, child.childId) : [];
@@ -160,7 +162,7 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   };
   // The child's book (founder, 9 Nov 2026; src/lib/family/books.ts): its chapters first, in the book's order, each
   // opening the chapter reader, with the catalog chapter it teaches (Explain, topics, offline pack) on the same row.
-  const book = access.open && sourceShown(mode, 'catalog') ? bookFor({ board, classLevel: child.classLevel, subject }) : null;
+  const book = access.open && sourceShown(mode, 'catalog') ? bookFor({ board, classLevel: child.classLevel, subject, schoolBooks }) : null;
   const catalogByKey = new Map((catalog?.chapters ?? []).map((c) => [c.key, c]));
   const inBook = new Set(book?.chapters.map((c) => c.catalogKey).filter((k): k is string => !!k && catalogByKey.has(k)) ?? []);
   const rows: SyllabusListChapter[] = [
@@ -171,7 +173,8 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
       // W22-S1 (C488): no "Explain this chapter" on a book row: the reader and its tutor teach the chapter.
       return c ? { ...catalogRow(c), key: bc.key, title, reader, href: undefined, hrefLabel: undefined } : { key: bc.key, title, reader, status: publishedBadge, topics: [] };
     }),
-    ...(catalog?.chapters ?? []).filter((c) => !inBook.has(c.key)).map(catalogRow),
+    // A school's own book is the whole syllabus of its subject (C561): the board's catalog chapters are not added under it.
+    ...(book?.audience === 'school' ? [] : (catalog?.chapters ?? []).filter((c) => !inBook.has(c.key)).map(catalogRow)),
     // S1 (C374), S3 (C376): a published chapter to read and hear that is not in the catalog (the parent's own, the showcase).
     // Only the child's own chapters, and published ones of this class: a trial or test chapter of another class (or with
     // no class) is not listed (founder, 16 Nov: the list showed a harness chapter and mixed classes).

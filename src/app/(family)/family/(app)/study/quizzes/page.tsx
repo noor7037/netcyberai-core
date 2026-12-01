@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { QuizCards } from '@/components/family/QuizCards';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { bookFor, bookHref } from '@/lib/family/books';
+import { familyClaims } from '@/lib/family/db';
+import { requestSchoolBooks } from '@/lib/family/school';
 import { classSubjects } from '@/lib/family/catalog';
 import { syllabusBoardOf } from '@/lib/family/children';
 import { classText, fill } from '@/lib/family/fill';
@@ -27,7 +29,8 @@ export default async function FamilyQuizzesPage({ searchParams }: { searchParams
   if (!subject) redirect('/family/study');
   const cards = await familyPageRead(page, (db) => quizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { subject, all: true }));
   const name = t(lang, `fam.subject.${subject}` as MessageKey);
-  const book = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject });
+  const schoolBooks = await requestSchoolBooks(familyClaims(page.session), child.childId);
+  const book = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject, schoolBooks });
   const back = `/family/study?subject=${encodeURIComponent(subject)}`;
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
