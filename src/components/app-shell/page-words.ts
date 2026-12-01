@@ -45,7 +45,7 @@ export const PAGE_WORDS = {
     'login.', 'moduleOff.', 'modules.', 'onb.consent.', 'onb.flags.', 'onb.invite.', 'onb.pilot.', 'onb.stage.', 'rails.', 'set.', 'viewAs.', 'control.invite.', 'control.school.staff.',
     'login.', 'moduleOff.', 'modules.', 'onb.consent.', 'onb.flags.', 'onb.invite.', 'onb.pilot.', 'onb.stage.', 'rails.', 'set.', 'viewAs.', 'control.invite.', 'control.school.attendance.',
     'login.', 'moduleOff.', 'modules.', 'onb.consent.', 'onb.flags.', 'onb.invite.', 'onb.pilot.', 'onb.stage.', 'rails.', 'set.', 'viewAs.', 'control.invite.', 'control.school.fees.', 'pay.method.',
-    'school.aiPages.',
+    'school.aiPages.', 'control.school.books.',
   ],
   '/control/system-settings': ['control.sys.', 'control.m6.sys.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel'],
   '/control/templates': ['tpl.', 'control.m6.tpl.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry'],

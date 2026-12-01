@@ -52,6 +52,22 @@ function parseCSV(text) {
   return rows.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 const chapters = new Map(parseCSV(fs.readFileSync(path.join(ROOT, 'data/content/universal/syllabus/chapters.csv'), 'utf8')).map((c) => [c.key, c]));
+// A school book's chapters (C561): reader/content/c<NN>/<subject>.<code>/book.json with audience "school" makes every key
+// u.c<NN>.<subject>.<code>.chNN a chapter of that class and subject (the book is not in the national syllabus).
+const schoolBooks = [];
+const readerContent = path.join(ROOT, 'reader/content');
+for (const c of fs.existsSync(readerContent) ? fs.readdirSync(readerContent).filter((d) => /^c\d\d$/.test(d)) : []) {
+  for (const f of fs.readdirSync(path.join(readerContent, c)).filter((d) => /^[a-z_]+\.[a-z0-9]+$/.test(d))) {
+    try {
+      const meta = JSON.parse(fs.readFileSync(path.join(readerContent, c, f, 'book.json'), 'utf8'));
+      if (meta.audience === 'school') schoolBooks.push({ prefix: `u.${c}.${f}.ch`, class: String(+c.slice(1)), subject_id: f.split('.')[0] });
+    } catch (e) {}
+  }
+}
+const syllabusRow = (key) => chapters.get(key) || (() => {
+  const b = schoolBooks.find((x) => typeof key === 'string' && key.startsWith(x.prefix) && /^\d\d$/.test(key.slice(x.prefix.length)));
+  return b ? { class: b.class, subject_id: b.subject_id } : undefined;
+})();
 
 // ---- labs ----
 const DEV = /[ऀ-ॿ]/;
@@ -75,7 +91,7 @@ for (const file of templatesOnly ? [] : walk(fs.statSync(target).isDirectory() ?
   const errs = [];
   let ch;
   try { ch = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { problems.push({ file: rel, errors: ['not valid JSON: ' + e.message] }); continue; }
-  const syl = chapters.get(ch.chapter_key);
+  const syl = syllabusRow(ch.chapter_key);
   if (!syl) errs.push(`chapter_key ${ch.chapter_key} is not in the syllabus`);
   else {
     if (Number(syl.class) !== ch.class) errs.push(`class ${ch.class} does not match the syllabus (${syl.class})`);

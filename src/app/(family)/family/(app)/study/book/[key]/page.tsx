@@ -4,6 +4,8 @@ import { DrawItCard } from '@/components/family/draw/templates/DrawItCard';
 import { drawAllowed } from '@/lib/family/draw-done';
 import { DRAW_MODULE, templateForChapter } from '@/lib/family/draw-templates';
 import { DRAW_TEMPLATE_KEYS } from '@/lib/family/draw-template-words';
+import { requestSchoolBooks } from '@/lib/family/school';
+import { familyClaims } from '@/lib/family/db';
 import { bookChapter, bookFor, readerSrc } from '@/lib/family/books';
 import { loadChildSettings } from '@/lib/family/child-settings';
 import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
@@ -41,7 +43,9 @@ export default async function BookChapterPage({ params, searchParams }: { params
   if (isPrePrimary(child.classLevel)) redirect('/family/study');
   const found = bookChapter(decodeURIComponent(params.key));
   if (!found) notFound();
-  const mine = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject: found.book.subject });
+  // C561: a chapter of the book the child's school adopted is theirs too (read only for a school book's chapter).
+  const schoolBooks = found.book.audience === 'school' ? await requestSchoolBooks(familyClaims(page.session), child.childId) : [];
+  const mine = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject: found.book.subject, schoolBooks });
   if (!mine || mine.id !== found.book.id) notFound();
   const lang = page.childLang;
   const title = found.chapter.title[lang === 'hi' ? 'hi' : 'en'];

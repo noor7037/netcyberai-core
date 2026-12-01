@@ -32,6 +32,8 @@ export type BookSearchAsk = {
   // null: every book of the class.
   subject: string | null;
   lang: 'en' | 'hi';
+  // The books the child's school adopted (C561), read before the board's.
+  schoolBooks?: readonly string[];
 };
 export type BookHit = { bookId: string; subject: string; topic: SearchTopic; score: number; text: string };
 
@@ -322,14 +324,14 @@ export const hitPassage = (h: BookHit, lang: 'en' | 'hi'): Passage => ({ chapter
 
 // The books this child may be taught from: for each subject of the class (and only the asked one, when given) the book
 // bookFor offers for their board and class, and only subjects their class has (`subjects`, from the catalog).
-export function childBooks(q: { classLevel: number; board: string; subject: string | null; subjects: readonly string[] }, books: readonly Book[] = BOOKS): Book[] {
+export function childBooks(q: { classLevel: number; board: string; subject: string | null; subjects: readonly string[]; schoolBooks?: readonly string[] }, books: readonly Book[] = BOOKS): Book[] {
   const wanted = [...new Set(books.filter((b) => b.classLevel === q.classLevel).map((b) => b.subject))].filter((s) => q.subjects.includes(s) && (q.subject === null || s === q.subject));
-  return wanted.map((subject) => bookFor({ board: q.board, classLevel: q.classLevel, subject }, books)).filter((b): b is Book => !!b);
+  return wanted.map((subject) => bookFor({ board: q.board, classLevel: q.classLevel, subject, schoolBooks: q.schoolBooks }, books)).filter((b): b is Book => !!b);
 }
 
 // C509: the subjects of the class that have a published book for this child's board: an answer in one of them that no
 // passage matched is honestly "not from your book"; in any other subject there is no book to name, so nothing is said.
-export function bookSubjects(q: { classLevel: number; board: string; subjects: readonly string[] }, books: readonly Book[] = BOOKS): string[] {
+export function bookSubjects(q: { classLevel: number; board: string; subjects: readonly string[]; schoolBooks?: readonly string[] }, books: readonly Book[] = BOOKS): string[] {
   return childBooks({ ...q, subject: null }, books).map((b) => b.subject);
 }
 
@@ -341,7 +343,7 @@ export function resetBookSearch(): void {
 async function loadIndex(files: Files, book: Book): Promise<SearchIndex | null> {
   const cache = caches.get(files) ?? new Map<string, Promise<SearchIndex | null>>();
   caches.set(files, cache);
-  const rel = `reader/content/c${String(book.classLevel).padStart(2, '0')}/${book.subject}/search.json`;
+  const rel = `reader/content/${book.folder}/search.json`;
   let p = cache.get(rel);
   if (!p) {
     p = (async () => {
@@ -363,7 +365,7 @@ async function loadIndex(files: Files, book: Book): Promise<SearchIndex | null> 
 
 // The passages of the child's own books for a typed question: [] when none is good enough or a file cannot be read.
 export async function bookPassages(a: BookSearchAsk & { subjects: readonly string[] }, files: Files = diskFiles, books: readonly Book[] = BOOKS): Promise<Passage[]> {
-  const mine = childBooks({ classLevel: a.classLevel, board: a.board, subject: a.subject, subjects: a.subjects }, books);
+  const mine = childBooks({ classLevel: a.classLevel, board: a.board, subject: a.subject, subjects: a.subjects, schoolBooks: a.schoolBooks }, books);
   if (mine.length === 0) return [];
   const indexes = (await Promise.all(mine.map((b) => loadIndex(files, b)))).filter((x): x is SearchIndex => !!x);
   return searchBooks(indexes, a).map((h) => hitPassage(h, a.lang));

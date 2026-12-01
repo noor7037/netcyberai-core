@@ -1,4 +1,5 @@
 import { createHash, randomInt } from 'crypto';
+import { classLevelOf } from '@/lib/academics/syllabus-library';
 import type { PoolClient } from 'pg';
 import { withGuardianContext, withPlatformService, SchoolLinkGoneError, type FamilyClaims } from '@/lib/auth/db';
 import { writeAuditLog } from '@/lib/audit/log';
@@ -596,6 +597,22 @@ export async function readSchoolSyllabus(claims: Claims, linkId: string, student
       c.topics.push(r.topic);
     }
     return { subjects, tonight: await taughtToday(db, studentId, today) };
+  });
+}
+
+// C561: the ids of the books the linked student's school reads for the student's own class (a publisher's book in place of
+// the board's), read as the guardian (school_books_no_parent lets a guardian read the books of their own children's
+// school). Only for a consented child.
+export async function readSchoolBooks(claims: Claims, linkId: string, studentId: string): Promise<string[]> {
+  return withGuardianContext(claims, linkId, async (db, link) => {
+    if (!(await consented(db, link.schoolId, studentId))) return [];
+    const cls = (await db.query(`select c.grade, c.name from students s join classes c on c.school_id = s.school_id and c.class_id = s.class_id where s.student_id = $1`, [studentId])).rows[0] as
+      | { grade: string | null; name: string }
+      | undefined;
+    const level = cls ? classLevelOf(cls.grade, cls.name) : null;
+    if (level === null) return [];
+    const rows = (await db.query(`select book_id from school_books where class_level = $1 order by subject`, [level])).rows as { book_id: string }[];
+    return rows.map((r) => r.book_id);
   });
 }
 

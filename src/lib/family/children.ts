@@ -45,6 +45,9 @@ export type FamilyChild = {
   freeSubject: Subject | null;
   // Classes 11 and 12 only (S4, C377); null while none is chosen.
   stream?: Stream | null;
+  // C561: the books the child's linked school adopted for the child's class, when the caller has read them
+  // (src/lib/family/school.ts, schoolBooksFor); the book lists prefer them over the board's book.
+  schoolBooks?: readonly string[];
 };
 export type ChildInput = Omit<FamilyChild, 'childId' | 'freeSubject'>;
 export type ChildProblem = 'first_name' | 'class' | 'board' | 'language' | 'style' | 'state' | 'stream';

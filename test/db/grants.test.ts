@@ -30,6 +30,7 @@ const APP_USER: Record<string, string> = {
   bulk_runs: 'INSERT,SELECT,UPDATE',
   agent_requests: 'INSERT,SELECT,UPDATE',
   agent_messages: 'INSERT,SELECT',
+  school_books: 'DELETE,INSERT,SELECT,UPDATE', // C561: the office's choice of book per class and subject
   captured_documents: 'DELETE,INSERT,SELECT,UPDATE',
   certificate_requests: 'DELETE,INSERT,SELECT,UPDATE',
   certificate_request_events: 'INSERT,SELECT', // the request's timeline, written once (W21-M7)

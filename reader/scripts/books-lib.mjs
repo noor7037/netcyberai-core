@@ -19,9 +19,12 @@ export function bookFolders(root = path.join(READER, 'content')) {
   const out = [];
   for (const c of dirs(root).filter((d) => /^c\d\d$/.test(d))) {
     for (const s of dirs(path.join(root, c))) {
+      // A board's book lives in c<NN>/<subject>/; a school book beside it in c<NN>/<subject>.<code>/ (C561), so one class
+      // and subject can hold the NCERT book and any number of publishers' books.
+      if (!/^[a-z_]+(\.[a-z0-9]+)?$/.test(s)) continue;
       const dir = path.join(root, c, s);
       const files = fs.readdirSync(dir);
-      if (files.includes('book.json') || files.some((f) => /^u\..*\.json$/.test(f))) out.push({ cls: c, subject: s, dir, rel: `${c}/${s}`, files });
+      if (files.includes('book.json') || files.some((f) => /^u\..*\.json$/.test(f))) out.push({ cls: c, subject: s.split('.')[0], dir, rel: `${c}/${s}`, files });
     }
   }
   return out;
@@ -50,7 +53,11 @@ export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = 
     }
     return out;
   });
-  return { id: meta.id, class: +folder.cls.slice(1), subject_id: folder.subject, boards: meta.boards, catalog_board: (meta.catalog && meta.catalog.board) || null, chapters };
+  const book = { id: meta.id, class: +folder.cls.slice(1), subject_id: folder.subject, boards: meta.boards, catalog_board: (meta.catalog && meta.catalog.board) || null, chapters };
+  // A school book (C561): its own folder, shown only to the children of a school that adopted it, with its printed name.
+  if (folder.rel !== `${folder.cls}/${folder.subject}`) book.folder = folder.rel;
+  if (meta.audience === 'school') Object.assign(book, { audience: 'school', title: meta.title, publisher: meta.publisher || null });
+  return book;
 }
 
 export const serialize = (x) => JSON.stringify(x, null, 1) + '\n';

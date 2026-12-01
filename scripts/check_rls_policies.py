@@ -261,6 +261,8 @@ ALLOWED_PERMISSIVE = (
         # P2 5d (C147): tenant isolation only; narrowed by the RESTRICTIVE
         # teacher_scope and staff_insert/delete, required below.
         ("syllabus_units", "syllabus_units_tenant_isolation"),
+        # C561: tenant isolation only; narrowed by the RESTRICTIVE office_insert/update/delete and no_parent, required below.
+        ("school_books", "school_books_tenant_isolation"),
         # C148: tenant isolation only; narrowed by the RESTRICTIVE staff and teacher_scope, required below.
         ("pulse_followups", "pulse_followups_tenant_isolation"),
         # P2 5e (C150): tenant isolation only; narrowed by the RESTRICTIVE *_staff and *_teacher_scope, required below.
@@ -701,6 +703,11 @@ REQUIRED_RESTRICTIVE = {
     ("syllabus_units", "syllabus_units_teacher_scope"),
     ("syllabus_units", "syllabus_units_staff_insert"),
     ("syllabus_units", "syllabus_units_staff_delete"),
+    # C561: the office chooses the school's books; a guardian reads those of their own children's school.
+    ("school_books", "school_books_office_insert"),
+    ("school_books", "school_books_office_update"),
+    ("school_books", "school_books_office_delete"),
+    ("school_books", "school_books_no_parent"),
     ("pulse_messages", "teacher_scope_pulse_messages"),
     # C148: the needs-help queue is for those who teach or run the school; a teacher, their own classes.
     ("pulse_followups", "pulse_followups_staff"),

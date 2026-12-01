@@ -11,6 +11,7 @@ import { SchoolStaffPanel } from '@/components/control/SchoolStaffPanel';
 import { SchoolAttendancePanel } from '@/components/control/SchoolAttendancePanel';
 import { SchoolFeesPanel } from '@/components/control/SchoolFeesPanel';
 import { SchoolChecklistPanel } from '@/components/control/SchoolChecklistPanel';
+import { SchoolBooksPanel } from '@/components/control/SchoolBooksPanel';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { getLang } from '@/lib/i18n/server';
 import { onboardingChecklist, type ChecklistItem } from '@/lib/setup/checklist';
@@ -81,6 +82,8 @@ export default async function SchoolDetailPage({ params }: { params: { schoolId:
     if (tab.id === 'staff' && school) return { id: tab.id, label: tab.label, content: <SchoolStaffPanel schoolId={school.school_id} /> };
     if (tab.id === 'attendance' && school) return { id: tab.id, label: tab.label, content: <SchoolAttendancePanel schoolId={school.school_id} /> };
     if (tab.id === 'fees' && school) return { id: tab.id, label: tab.label, content: <SchoolFeesPanel schoolId={school.school_id} /> };
+    // The school's own books (C561): a publisher's book a class reads in place of the board's.
+    if (tab.id === 'academics' && school) return { id: tab.id, label: tab.label, content: <SchoolBooksPanel schoolId={school.school_id} /> };
     return {
       id: tab.id,
       label: tab.label,

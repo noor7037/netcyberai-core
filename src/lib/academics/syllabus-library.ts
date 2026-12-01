@@ -2,6 +2,8 @@ import type { PoolClient } from 'pg';
 import { writeAuditLog } from '@/lib/audit/log';
 import { SUBJECT_IDS } from '@/lib/contracts/subjects';
 import type { Actor } from './taught';
+import { BOOKS } from '@/lib/contracts/reader-books';
+import { bookLines } from './book-lines';
 
 // "Use the NetCyberAI syllabus" (W14-I): a school with no syllabus map copies the library's chapters and topics
 // (content.*, titles only) for a class and subject into its own syllabus_units, in order, marked source 'library'.
@@ -53,7 +55,7 @@ export function classLevelOf(grade: string | null, name: string): number | null 
   return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null;
 }
 
-type Line = { class_level: number; subject: string; place: number; chapter: string; topic: string };
+type Line = { class_level: number; subject: string; place: number; chapter: string; topic: string; book_key?: string };
 type Base = Named & { level: number | null; units: number };
 
 async function load(db: PoolClient, actor: Actor, only: { classId: string; subjectId: string } | null) {
@@ -74,9 +76,17 @@ async function load(db: PoolClient, actor: Actor, only: { classId: string; subje
   const levels = [...new Set(pairs.map((p) => p.level).filter((n): n is number => n !== null))];
   const lines: Line[] =
     board && levels.length ? (await db.query(`select class_level, subject, place, chapter, topic from public.library_syllabus_lines($1, $2::smallint[])`, [board, levels])).rows : [];
+  // C561: a class and subject whose school adopted its own book follows the book, not the board's library.
+  const adopted = (await db.query(`select class_level, subject, book_id from school_books where school_id = $1`, [actor.schoolId])).rows as { class_level: number; subject: string; book_id: string }[];
+  const bookOf = (level: number, subject: string): Line[] | null => {
+    const a = adopted.find((x) => Number(x.class_level) === level && x.subject === subject);
+    const book = a ? BOOKS.find((b) => b.id === a.book_id && b.audience === 'school') : undefined;
+    return book ? bookLines(book).map((l, i) => ({ class_level: level, subject, place: i + 1, chapter: l.chapter, topic: l.topic, book_key: l.bookKey })) : null;
+  };
   const linesOf = (p: Base): Line[] => {
     const id = librarySubjectOf(p.subjectName);
-    return id && p.level !== null ? lines.filter((l) => l.class_level === p.level && l.subject === id) : [];
+    if (!id || p.level === null) return [];
+    return bookOf(p.level, id) ?? lines.filter((l) => l.class_level === p.level && l.subject === id);
   };
   return { board, pairs, linesOf };
 }
@@ -97,7 +107,7 @@ export async function copyFromLibrary(db: PoolClient, actor: Actor, only: { clas
   if (only && pairs.length === 0) return { ok: false, reason: 'not_allowed' };
   if (!board) return { ok: false, reason: 'no_board' };
   const run: LibraryRun = { board, copied: [], leftAlone: [], noMatch: [], unitsCopied: 0 };
-  const cls: string[] = [], sub: string[] = [], pos: number[] = [], chap: string[] = [], top: string[] = [];
+  const cls: string[] = [], sub: string[] = [], pos: number[] = [], chap: string[] = [], top: string[] = [], key: (string | null)[] = [];
   for (const p of pairs) {
     if (p.units > 0) {
       run.leftAlone.push({ ...named(p), units: p.units });
@@ -114,17 +124,18 @@ export async function copyFromLibrary(db: PoolClient, actor: Actor, only: { clas
       pos.push(i + 1);
       chap.push(l.chapter);
       top.push(l.topic);
+      key.push(l.book_key ?? null);
     });
     run.copied.push({ ...named(p), units: lines.length });
   }
   if (cls.length) {
     const { rows } = await db.query(
-      `insert into syllabus_units (school_id, class_id, subject_id, position, chapter, topic, created_by, source)
-       select $1, n.class_id, n.subject_id, n.position, n.chapter, n.topic, $2, 'library'
-         from unnest($3::uuid[], $4::uuid[], $5::int[], $6::text[], $7::text[]) as n(class_id, subject_id, position, chapter, topic)
+      `insert into syllabus_units (school_id, class_id, subject_id, position, chapter, topic, created_by, source, book_key)
+       select $1, n.class_id, n.subject_id, n.position, n.chapter, n.topic, $2, case when n.book_key is null then 'library' else 'book' end, n.book_key
+         from unnest($3::uuid[], $4::uuid[], $5::int[], $6::text[], $7::text[], $8::text[]) as n(class_id, subject_id, position, chapter, topic, book_key)
         where not exists (select 1 from syllabus_units u where u.school_id = $1 and u.class_id = n.class_id and u.subject_id = n.subject_id)
        returning class_id, subject_id`,
-      [actor.schoolId, actor.userId, cls, sub, pos, chap, top]
+      [actor.schoolId, actor.userId, cls, sub, pos, chap, top, key]
     );
     // A pair another person filled a moment ago keeps theirs; only what this run wrote is counted.
     const wrote = new Set(rows.map((r) => `${r.class_id}:${r.subject_id}`));

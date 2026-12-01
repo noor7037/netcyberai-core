@@ -38,7 +38,13 @@ for (const f of folders) {
   try { meta = JSON.parse(fs.readFileSync(path.join(f.dir, 'book.json'), 'utf8')); } catch (e) { bad(`${where}/book.json: not valid JSON: ${e.message}`); continue; }
   if (!/^[a-z]+\.[a-z0-9]+$/.test(meta.id || '')) { bad(`${where}/book.json: id must look like ncert.jesc1`); continue; }
   const code = meta.id.split('.')[1];
-  if (!Array.isArray(meta.boards) || !meta.boards.length) bad(`${where}/book.json: boards must list at least one board`);
+  const school = meta.audience === 'school';
+  if (meta.audience !== undefined && !school) bad(`${where}/book.json: audience, when given, is "school"`);
+  if (school && (typeof meta.title !== 'string' || !meta.title.trim())) bad(`${where}/book.json: a school book needs its printed title`);
+  if (school && f.rel === `${f.cls}/${f.subject}`) bad(`${where}: a school book lives in its own folder, ${f.cls}/${f.subject}.${code}`);
+  if (!school && f.rel !== `${f.cls}/${f.subject}`) bad(`${where}: a folder named <subject>.<code> holds a school book (audience "school")`);
+  if (school && f.rel !== `${f.cls}/${f.subject}.${code}`) bad(`${where}: a school book's folder is ${f.cls}/${f.subject}.${code}`);
+  if (!Array.isArray(meta.boards) || (!school && !meta.boards.length)) bad(`${where}/book.json: boards must list at least one board`);
   else for (const b of meta.boards) if (!boards.has(b)) bad(`${where}/book.json: unknown board ${b} (known: ${[...boards].sort().join(', ')})`);
   metas.set(f.rel, meta);
 
@@ -81,7 +87,7 @@ for (const [rel, text] of Object.entries(files)) {
   else if (fs.readFileSync(f, 'utf8') !== text) bad(`reader/content/${rel} is stale: run node reader/scripts/index.mjs`);
 }
 for (const b of books) {
-  const rel = `c${String(b.class).padStart(2, '0')}/${b.subject_id}`;
+  const rel = b.folder || `c${String(b.class).padStart(2, '0')}/${b.subject_id}`;
   const fs2 = folders.find((x) => x.rel === rel);
   for (const file of fs2.files.filter((x) => /^u\..*\.json$/.test(x))) {
     if (!b.chapters.some((c) => c.file === `${rel}/${file}`)) bad(`reader/content/${rel}/${file} is not in the book's index (no labs/defs file for it?)`);

@@ -359,6 +359,26 @@ A book (one class, one subject, one NCERT book) appears in the right child's Stu
 4. Run `node reader/scripts/check.mjs` (chapter quality) and `node reader/scripts/check_books.mjs` (the book: every chapter file in its index, indexes not stale, boards known, catalog keys real in `data/catalog/*.csv`, labs defs present and every lab named exists).
 5. Merge. The book's chapters show for a child whose board, class and subject match, the reader opens them (`reader/index.html#c<NN>/<subject>/<key>`, or `?book=c<NN>/<subject>` for its home), and `next.config.js` ships the class's lab files because it reads the registry. One book per class and subject folder.
 
+## 8b. A school's own book (C561)
+
+Many schools teach a class from a publisher's book, not the board's. Such a book is configured once and every school
+that uses it gets it:
+
+1. **Photos to reference.** The pages are read into one reference per lesson (the book's text, its Hindi, its word list
+   and its exercises with our answer key: `src/lib/content/book-ref.ts`). It is the publisher's text, so it is kept
+   outside this public repository and loaded into the database only (`npx tsx scripts/content/book_refs_sql.ts --book
+   <id> --key u.c<NN>.<subject>.<code> --dir <private folder>`, run in the test database's SQL editor as Control).
+2. **Lessons.** NetCyberAI's own lessons for each lesson of the book, in `reader/content/c<NN>/<subject>.<code>/` with a
+   `book.json` of audience `school` (id `<publisher>.<code>`, its printed title and publisher, `boards: []`), and their
+   lab defs in `labs/defs/c<NN>/<subject>/`. Never a sentence of the book: the story retold, its words taught, its
+   exercises' skills practised with new examples. Then `node reader/scripts/index.mjs` and the three checkers.
+3. **Adopt.** Control → the school → Academics → School books: choose the book, and tick "write its lessons into the
+   syllabus map". The next school with the same book repeats only this step.
+
+What follows: the school's linked children see that book in Study (with the tutor, quizzes and labs); the syllabus map,
+Taught today and the Curriculum Gap list its lessons; and AI marking reads the lessons a paper's questions come from with
+their answer key (C562).
+
 ## 9. Production order and size
 
 About 3,000–3,500 topics across Classes 1–12 (roughly 750 for 1–5, 1,400 for 6–10, 1,100 for 11–12), each about
