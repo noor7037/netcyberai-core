@@ -1,0 +1,1457 @@
+{
+ "chapter_key": "u.c03.english.eau3.ch02",
+ "class": 3,
+ "subject_id": "english",
+ "title": "Aladin",
+ "source": "NetCyberAI original lessons for the school book English Around Us 3",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Story: Aladin and the Lamp",
+   "labs": [
+    "c03-english-eau3-ch02-aladin-panels"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "New words of the story",
+   "labs": [
+    "c03-english-eau3-ch02-word-match"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "in, into and with",
+   "labs": [
+    "c03-english-eau3-ch02-in-into-with"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Putting things in order",
+   "labs": [
+    "c03-english-eau3-ch02-morning-order"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Asking questions with \"Did\"",
+   "labs": [
+    "c03-english-eau3-ch02-did-questions"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6",
+   "title": "True or false",
+   "labs": [
+    "c03-english-eau3-ch02-true-false"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c03-english-eau3-ch02-aladin-panels",
+   "topic": "1",
+   "template": "reader",
+   "title": {
+    "en": "Aladin in pictures",
+    "hi": "अलादीन चित्रों में"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "panels",
+    "lang": "en",
+    "passage": {
+     "title": {
+      "en": "Aladin and the lamp",
+      "hi": "अलादीन और चिराग़"
+     },
+     "lines": [
+      "Aladin is a poor boy who lives with his old mother.",
+      "A fat, old man meets him in the street and takes him to a garden.",
+      "Aladin lifts a flat stone and finds a door to a cave.",
+      "The old man gives him a ring and tells him to bring a lamp.",
+      "Aladin brings the lamp, but he cannot get out without help.",
+      "He says, \"Help me out first.\" The old man is angry and shuts the door.",
+      "Aladin weeps in the dark and rubs his hands. A giant appears and helps him out.",
+      "At home his mother rubs the lamp, and a second giant comes. They are never poor again."
+     ]
+    },
+    "question": {
+     "q": {
+      "en": "Who helped Aladin come out of the cave?",
+      "hi": "गुफा से बाहर आने में अलादीन की मदद किसने की?"
+     },
+     "options": [
+      {
+       "en": "A giant, the slave of the ring",
+       "hi": "अँगूठी का सेवक, एक जिन्न"
+      },
+      {
+       "en": "The old man",
+       "hi": "बूढ़े आदमी ने"
+      },
+      {
+       "en": "His neighbour",
+       "hi": "उसके पड़ोसी ने"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "When Aladin rubbed his hands, a giant appeared and helped him out.",
+      "hi": "जब अलादीन ने हाथ रगड़े तो एक जिन्न आया और उसने उसे बाहर निकाला।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "played",
+     "say": {
+      "en": "Tap Play and listen to the story in short lines.",
+      "hi": "Play दबाओ और छोटी लाइनों में कहानी सुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The old man wants the lamp. What will Aladin say in the cave?",
+      "hi": "बूढ़ा चिराग़ चाहता है। गुफा में अलादीन क्या कहेगा?"
+     },
+     "options": [
+      {
+       "id": "help",
+       "en": "Help me out first",
+       "hi": "पहले मुझे निकालो"
+      },
+      {
+       "id": "give",
+       "en": "Take the lamp, please",
+       "hi": "लो चिराग़ ले लो"
+      },
+      {
+       "id": "sleep",
+       "en": "I want to sleep",
+       "hi": "मुझे सोना है"
+      }
+     ],
+     "answer": "help"
+    },
+    {
+     "kind": "do",
+     "target": "line:6",
+     "expect": "line:6",
+     "say": {
+      "en": "Tap the seventh panel to see who comes to help.",
+      "hi": "सातवीं पट्टी पर टैप करके देखो कि मदद करने कौन आता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question under the panels.",
+      "hi": "पट्टियों के नीचे का सवाल हल करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The story goes in order: Aladin meets the old man, lifts the stone, gets the ring, brings the lamp, is shut in the cave, is helped by the giant of the ring, and at home the lamp brings a second giant. At the end they are never poor again.",
+      "hi": "कहानी क्रम से चलती है: अलादीन बूढ़े से मिलता है, पत्थर उठाता है, अँगूठी पाता है, चिराग़ लाता है, गुफा में बंद हो जाता है, अँगूठी का जिन्न उसे निकालता है, और घर पर चिराग़ से दूसरा जिन्न आता है। आख़िर में वे फिर कभी ग़रीब नहीं रहते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why did the old man become angry?",
+        "hi": "बूढ़ा आदमी ग़ुस्सा क्यों हुआ?"
+       },
+       "options": [
+        {
+         "en": "Aladin lost the ring",
+         "hi": "अलादीन ने अँगूठी खो दी"
+        },
+        {
+         "en": "Aladin did not lift the stone",
+         "hi": "अलादीन ने पत्थर नहीं उठाया"
+        },
+        {
+         "en": "Aladin would not give the lamp before he was helped out",
+         "hi": "अलादीन ने बाहर निकाले जाने से पहले चिराग़ नहीं दिया"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. Aladin said, \"Help me out first.\"",
+        "hi": "हाँ। अलादीन ने कहा था, \"पहले मुझे निकालो।\""
+       },
+       "wrong": [
+        {
+         "en": "Aladin did not lose the ring.",
+         "hi": "अलादीन ने अँगूठी नहीं खोई।"
+        },
+        {
+         "en": "Aladin did lift the stone.",
+         "hi": "अलादीन ने पत्थर उठाया था।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "How does the story end?",
+        "hi": "कहानी का अंत कैसे होता है?"
+       },
+       "options": [
+        {
+         "en": "Aladin and his mother are never poor again",
+         "hi": "अलादीन और उसकी माँ फिर कभी ग़रीब नहीं रहते"
+        },
+        {
+         "en": "The old man gets the lamp",
+         "hi": "बूढ़े को चिराग़ मिल जाता है"
+        },
+        {
+         "en": "Aladin stays in the cave",
+         "hi": "अलादीन गुफा में ही रहता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Yes. The giant of the lamp helps them.",
+        "hi": "हाँ। चिराग़ का जिन्न उनकी मदद करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "He went away without the lamp.",
+         "hi": "वह चिराग़ के बिना चला गया।"
+        },
+        {
+         "en": "The giant took him out.",
+         "hi": "जिन्न उसे बाहर ले आया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap every panel and tell the story to a friend in your own words.",
+      "hi": "हर पट्टी पर टैप करो और कहानी अपने शब्दों में दोस्त को सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch02-word-match",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Match the word to its meaning",
+    "hi": "शब्द को उसके मतलब से मिलाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "poor",
+      "left": {
+       "en": "poor",
+       "hi": "poor (ग़रीब)"
+      },
+      "right": {
+       "en": "Without money",
+       "hi": "बिना पैसे वाला"
+      },
+      "why": {
+       "en": "poor: without money.",
+       "hi": "poor: बिना पैसे वाला।"
+      }
+     },
+     {
+      "id": "street",
+      "left": {
+       "en": "street",
+       "hi": "street (गली)"
+      },
+      "right": {
+       "en": "A small road with houses",
+       "hi": "घरों वाली छोटी सड़क"
+      },
+      "why": {
+       "en": "street: a small road with houses.",
+       "hi": "street: घरों वाली छोटी सड़क।"
+      }
+     },
+     {
+      "id": "flat",
+      "left": {
+       "en": "flat",
+       "hi": "flat (चपटा)"
+      },
+      "right": {
+       "en": "Smooth and level, not round",
+       "hi": "सपाट, गोल नहीं"
+      },
+      "why": {
+       "en": "flat: smooth and level, not round.",
+       "hi": "flat: सपाट, गोल नहीं।"
+      }
+     },
+     {
+      "id": "stone",
+      "left": {
+       "en": "stone",
+       "hi": "stone (पत्थर)"
+      },
+      "right": {
+       "en": "A hard piece of rock",
+       "hi": "चट्टान का सख़्त टुकड़ा"
+      },
+      "why": {
+       "en": "stone: a hard piece of rock.",
+       "hi": "stone: चट्टान का सख़्त टुकड़ा।"
+      }
+     },
+     {
+      "id": "cave",
+      "left": {
+       "en": "cave",
+       "hi": "cave (गुफा)"
+      },
+      "right": {
+       "en": "A big hollow place in a hill",
+       "hi": "पहाड़ के अंदर की जगह"
+      },
+      "why": {
+       "en": "cave: a big hollow place in a hill.",
+       "hi": "cave: पहाड़ के अंदर की जगह।"
+      }
+     },
+     {
+      "id": "please",
+      "left": {
+       "en": "please",
+       "hi": "please (कृपया)"
+      },
+      "right": {
+       "en": "A word we use to ask nicely",
+       "hi": "प्यार से माँगने का शब्द"
+      },
+      "why": {
+       "en": "please: a word we use to ask nicely.",
+       "hi": "please: प्यार से माँगने का शब्द।"
+      }
+     },
+     {
+      "id": "weep",
+      "left": {
+       "en": "weep",
+       "hi": "weep (रोना)"
+      },
+      "right": {
+       "en": "To cry with tears",
+       "hi": "आँसू बहाकर रोना"
+      },
+      "why": {
+       "en": "weep: to cry with tears.",
+       "hi": "weep: आँसू बहाकर रोना।"
+      }
+     },
+     {
+      "id": "rub",
+      "left": {
+       "en": "rub",
+       "hi": "rub (रगड़ना)"
+      },
+      "right": {
+       "en": "To press and move your hand",
+       "hi": "हाथ दबाकर चलाना"
+      },
+      "why": {
+       "en": "rub: to press and move your hand.",
+       "hi": "rub: हाथ दबाकर चलाना।"
+      }
+     },
+     {
+      "id": "slave",
+      "left": {
+       "en": "slave",
+       "hi": "slave (सेवक)"
+      },
+      "right": {
+       "en": "One who must obey the master",
+       "hi": "जो मालिक का हुक्म माने"
+      },
+      "why": {
+       "en": "slave: one who must obey the master.",
+       "hi": "slave: जो मालिक का हुक्म माने।"
+      }
+     },
+     {
+      "id": "giant",
+      "left": {
+       "en": "giant",
+       "hi": "giant (जिन्न)"
+      },
+      "right": {
+       "en": "A huge, very strong person",
+       "hi": "बहुत बड़ा, ताक़तवर इंसान"
+      },
+      "why": {
+       "en": "giant: a huge, very strong person.",
+       "hi": "giant: बहुत बड़ा, ताक़तवर इंसान।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which meaning goes with \"cave\"?",
+      "hi": "\"cave\" के साथ कौन-सा मतलब जाएगा?"
+     },
+     "options": [
+      {
+       "id": "hole",
+       "en": "A big hollow place in a hill",
+       "hi": "पहाड़ के अंदर की जगह"
+      },
+      {
+       "id": "road",
+       "en": "A small road with houses",
+       "hi": "घरों वाली छोटी सड़क"
+      },
+      {
+       "id": "tears",
+       "en": "To cry with tears",
+       "hi": "आँसू बहाकर रोना"
+      }
+     ],
+     "answer": "hole"
+    },
+    {
+     "kind": "do",
+     "target": "left:cave",
+     "expect": "matched:cave",
+     "say": {
+      "en": "Tap \"cave\". Then tap its meaning.",
+      "hi": "\"cave\" पर टैप करो। फिर उसके मतलब पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:weep",
+     "expect": "matched:weep",
+     "say": {
+      "en": "Now match \"weep\" with its meaning.",
+      "hi": "अब \"weep\" को उसके मतलब से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Learn each word with its picture and its meaning: poor, street, flat, stone, cave, please, weep, rub, slave and giant. When you write a word in your notebook, write its meaning beside it.",
+      "hi": "हर शब्द को उसके चित्र और मतलब के साथ सीखो: poor, street, flat, stone, cave, please, weep, rub, slave और giant। कॉपी में शब्द लिखो तो उसके पास उसका मतलब भी लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does \"weep\" mean?",
+        "hi": "\"weep\" का मतलब क्या है?"
+       },
+       "options": [
+        {
+         "en": "To laugh loudly",
+         "hi": "ज़ोर से हँसना"
+        },
+        {
+         "en": "To cry with tears",
+         "hi": "आँसू बहाकर रोना"
+        },
+        {
+         "en": "To jump high",
+         "hi": "ऊँचा कूदना"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Yes. Aladin wept in the dark.",
+        "hi": "हाँ। अलादीन अँधेरे में रोया।"
+       },
+       "wrong": [
+        {
+         "en": "Laugh is the opposite.",
+         "hi": "हँसना उलटा है।"
+        },
+        "",
+        {
+         "en": "Jumping is not crying.",
+         "hi": "कूदना रोना नहीं है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What is a \"giant\"?",
+        "hi": "\"giant\" क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "A tiny insect",
+         "hi": "एक छोटा कीड़ा"
+        },
+        {
+         "en": "A small toy",
+         "hi": "एक छोटा खिलौना"
+        },
+        {
+         "en": "A huge, very strong person",
+         "hi": "बहुत बड़ा, ताक़तवर इंसान"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. The giant in the story was huge and strong.",
+        "hi": "हाँ। कहानी का जिन्न बहुत बड़ा और ताक़तवर था।"
+       },
+       "wrong": [
+        {
+         "en": "Tiny is the opposite of giant.",
+         "hi": "Tiny, giant का उलटा है।"
+        },
+        {
+         "en": "A toy is not a giant.",
+         "hi": "खिलौना giant नहीं होता।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match all ten and press Check. Then say one sentence with \"weep\" or \"rub\".",
+      "hi": "सभी दस मिलाओ और Check दबाओ। फिर \"weep\" या \"rub\" से एक वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch02-in-into-with",
+   "topic": "3",
+   "template": "sort",
+   "title": {
+    "en": "in, into or with?",
+    "hi": "in, into या with?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "in",
+      "label": {
+       "en": "in",
+       "hi": "in (अंदर रुकना)"
+      }
+     },
+     {
+      "id": "into",
+      "label": {
+       "en": "into",
+       "hi": "into (अंदर जाना)"
+      }
+     },
+     {
+      "id": "with",
+      "label": {
+       "en": "with",
+       "hi": "with (साथ में)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "Ravi sits ___ the classroom.",
+       "hi": "Ravi sits ___ the classroom. (रवि कक्षा में बैठा है।)"
+      },
+      "bin": "in",
+      "why": {
+       "en": "He stays inside, so we use \"in\".",
+       "hi": "वह अंदर रुका है, इसलिए \"in\" लगता है।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "The frog jumped ___ the pond.",
+       "hi": "The frog jumped ___ the pond. (मेंढक तालाब में कूदा।)"
+      },
+      "bin": "into",
+      "why": {
+       "en": "It moves from outside to inside, so \"into\".",
+       "hi": "वह बाहर से अंदर जाता है, इसलिए \"into\"।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "Meena plays ___ her friend.",
+       "hi": "Meena plays ___ her friend. (मीना सहेली के साथ खेलती है।)"
+      },
+      "bin": "with",
+      "why": {
+       "en": "It means together, so \"with\".",
+       "hi": "इसका मतलब साथ में है, इसलिए \"with\"।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "Grandmother lives ___ a small house.",
+       "hi": "Grandmother lives ___ a small house. (दादी का घर)"
+      },
+      "bin": "in",
+      "why": {
+       "en": "She stays there, so \"in\".",
+       "hi": "वह वहीं रहती है, इसलिए \"in\"।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "A bird flew ___ the open window.",
+       "hi": "A bird flew ___ the open window. (खुली खिड़की)"
+      },
+      "bin": "into",
+      "why": {
+       "en": "It goes from outside to inside, so \"into\".",
+       "hi": "वह बाहर से अंदर आता है, इसलिए \"into\"।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "I cut the fruit ___ a knife.",
+       "hi": "I cut the fruit ___ a knife. (मैं चाक़ू से फल काटता हूँ।)"
+      },
+      "bin": "with",
+      "why": {
+       "en": "A tool is used, so \"with\".",
+       "hi": "औज़ार इस्तेमाल होता है, इसलिए \"with\"।"
+      }
+     },
+     {
+      "id": "c7",
+      "text": {
+       "en": "The keys are ___ my bag.",
+       "hi": "The keys are ___ my bag. (चाबियाँ मेरे बैग में हैं।)"
+      },
+      "bin": "in",
+      "why": {
+       "en": "They are already inside, so \"in\".",
+       "hi": "वे पहले से अंदर हैं, इसलिए \"in\"।"
+      }
+     },
+     {
+      "id": "c8",
+      "text": {
+       "en": "The kitten ran ___ the box.",
+       "hi": "The kitten ran ___ the box. (डिब्बा)"
+      },
+      "bin": "into",
+      "why": {
+       "en": "It ran from outside to inside, so \"into\".",
+       "hi": "वह बाहर से अंदर दौड़ा, इसलिए \"into\"।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"The frog jumped ___ the pond.\" Which word fits?",
+      "hi": "\"The frog jumped ___ the pond.\" कौन-सा शब्द ठीक बैठता है?"
+     },
+     "options": [
+      {
+       "id": "into",
+       "en": "into",
+       "hi": "into (के अंदर की ओर)"
+      },
+      {
+       "id": "in",
+       "en": "in",
+       "hi": "in (में)"
+      },
+      {
+       "id": "with",
+       "en": "with",
+       "hi": "with (के साथ)"
+      }
+     ],
+     "answer": "into"
+    },
+    {
+     "kind": "do",
+     "target": "card:c1",
+     "expect": "correct:c1",
+     "say": {
+      "en": "Tap the first card. Then tap the right bin.",
+      "hi": "पहला कार्ड टैप करो। फिर सही डिब्बा टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:c2",
+     "expect": "correct:c2",
+     "say": {
+      "en": "Now sort the frog sentence.",
+      "hi": "अब मेंढक वाला वाक्य छाँटो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Use \"in\" for staying inside a place. Use \"into\" for moving from outside to inside. Use \"with\" for together, or for a tool. In your notebook write the whole sentence with the right word.",
+      "hi": "किसी जगह के अंदर रुकने के लिए \"in\" लगाओ। बाहर से अंदर जाने के लिए \"into\" लगाओ। साथ में होने या औज़ार के लिए \"with\" लगाओ। कॉपी में सही शब्द के साथ पूरा वाक्य लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does \"into\" show?",
+        "hi": "\"into\" क्या दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "Staying in one place",
+         "hi": "एक ही जगह रुके रहना"
+        },
+        {
+         "en": "Being together",
+         "hi": "साथ में होना"
+        },
+        {
+         "en": "Moving from outside to inside",
+         "hi": "बाहर से अंदर जाना"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. \"Into\" has a little movement in it.",
+        "hi": "हाँ। \"into\" में थोड़ी हरकत होती है।"
+       },
+       "wrong": [
+        {
+         "en": "That is \"in\".",
+         "hi": "वह \"in\" है।"
+        },
+        {
+         "en": "That is \"with\".",
+         "hi": "वह \"with\" है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "The frog jumped ___ the pond.",
+        "hi": "The frog jumped ___ the pond. (मेंढक तालाब में कूदा।)"
+       },
+       "options": [
+        {
+         "en": "in",
+         "hi": "in (में)"
+        },
+        {
+         "en": "with",
+         "hi": "with (के साथ)"
+        },
+        {
+         "en": "into",
+         "hi": "into (के अंदर की ओर)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. The frog moved from outside to inside the water.",
+        "hi": "हाँ। मेंढक बाहर से पानी के अंदर गया।"
+       },
+       "wrong": [
+        {
+         "en": "\"In\" is for staying inside, not for moving inside.",
+         "hi": "\"in\" अंदर रहने के लिए है, अंदर जाने के लिए नहीं।"
+        },
+        {
+         "en": "A pond is a place, not a friend.",
+         "hi": "तालाब एक जगह है, साथी नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all eight cards. Then make your own sentence with \"into\".",
+      "hi": "आठों कार्ड छाँटो। फिर \"into\" से अपना वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch02-morning-order",
+   "topic": "4",
+   "template": "sequence",
+   "title": {
+    "en": "Put the morning in order",
+    "hi": "सुबह के काम क्रम में लगाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "wake",
+      "text": {
+       "en": "First, Ravi wakes up.",
+       "hi": "सबसे पहले रवि उठता है।"
+      }
+     },
+     {
+      "id": "brush",
+      "text": {
+       "en": "Then he brushes his teeth.",
+       "hi": "फिर वह दाँत साफ़ करता है।"
+      }
+     },
+     {
+      "id": "eat",
+      "text": {
+       "en": "Next, he eats breakfast.",
+       "hi": "उसके बाद वह नाश्ता करता है।"
+      }
+     },
+     {
+      "id": "bag",
+      "text": {
+       "en": "After that, he packs his bag.",
+       "hi": "इसके बाद वह बैग लगाता है।"
+      }
+     },
+     {
+      "id": "go",
+      "text": {
+       "en": "Last, he goes to school.",
+       "hi": "आख़िर में वह स्कूल जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which step comes first in Ravi's morning?",
+      "hi": "रवि की सुबह में सबसे पहला काम कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "wake",
+       "en": "He wakes up",
+       "hi": "वह उठता है"
+      },
+      {
+       "id": "go",
+       "en": "He goes to school",
+       "hi": "वह स्कूल जाता है"
+      },
+      {
+       "id": "eat",
+       "en": "He eats breakfast",
+       "hi": "वह नाश्ता करता है"
+      }
+     ],
+     "answer": "wake"
+    },
+    {
+     "kind": "do",
+     "target": "item:wake",
+     "expect": "placed:wake",
+     "say": {
+      "en": "Tap the card about waking up. Then tap place 1.",
+      "hi": "उठने वाला कार्ड टैप करो। फिर स्थान 1 टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:brush",
+     "expect": "placed:brush",
+     "say": {
+      "en": "Next, put the teeth-brushing card in place 2.",
+      "hi": "अब दाँत साफ़ करने वाला कार्ड स्थान 2 पर रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Words like first, then, next, after that and last show the order. Put the steps in the order they happen. In the notebook you can write 1, 2, 3, 4, 5 beside the sentences.",
+      "hi": "first, then, next, after that और last जैसे शब्द क्रम बताते हैं। काम जिस क्रम में होते हैं, उसी में रखो। कॉपी में वाक्यों के पास 1, 2, 3, 4, 5 लिख सकते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Ravi wakes up, brushes his teeth, then ___.",
+        "hi": "रवि उठता है, दाँत साफ़ करता है, फिर ___।"
+       },
+       "options": [
+        {
+         "en": "goes to bed",
+         "hi": "सोने चला जाता है"
+        },
+        {
+         "en": "eats breakfast",
+         "hi": "नाश्ता करता है"
+        },
+        {
+         "en": "wakes up",
+         "hi": "उठता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Yes. Breakfast comes after brushing.",
+        "hi": "हाँ। दाँत साफ़ करने के बाद नाश्ता आता है।"
+       },
+       "wrong": [
+        {
+         "en": "He has just woken up.",
+         "hi": "वह अभी उठा है।"
+        },
+        "",
+        {
+         "en": "He has already woken up.",
+         "hi": "वह पहले ही उठ चुका है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What comes just before \"he goes to school\"?",
+        "hi": "\"he goes to school\" से ठीक पहले क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "he wakes up",
+         "hi": "वह उठता है"
+        },
+        {
+         "en": "he packs his bag",
+         "hi": "वह बैग लगाता है"
+        },
+        {
+         "en": "he brushes his teeth",
+         "hi": "वह दाँत साफ़ करता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Yes. He packs the bag, then he goes.",
+        "hi": "हाँ। वह बैग लगाता है, फिर जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Waking up is the first step.",
+         "hi": "उठना पहला क़दम है।"
+        },
+        "",
+        {
+         "en": "That is step two.",
+         "hi": "वह दूसरा क़दम है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put all five in order and press Check. Then tell your own morning in order.",
+      "hi": "पाँचों क्रम में लगाओ और Check दबाओ। फिर अपनी सुबह क्रम से बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch02-did-questions",
+   "topic": "5",
+   "template": "grammar",
+   "title": {
+    "en": "Make questions with Did",
+    "hi": "Did से सवाल बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "transform",
+    "lang": "en",
+    "items": [
+     {
+      "id": "mango",
+      "sentence": "Ravi ate a mango.",
+      "task": {
+       "en": "Change it into a question.",
+       "hi": "इसे सवाल में बदलो।"
+      },
+      "answer": "Did Ravi eat a mango?",
+      "rule": {
+       "en": "For a question about the past, start with \"Did\" and use the plain action word. End with a question mark.",
+       "hi": "बीते हुए काम के सवाल में \"Did\" से शुरू करो और सादा काम वाला शब्द लगाओ। आख़िर में सवाल का चिह्न लगाओ।"
+      }
+     },
+     {
+      "id": "bird",
+      "sentence": "Meena saw a bird.",
+      "task": {
+       "en": "Change it into a question.",
+       "hi": "इसे सवाल में बदलो।"
+      },
+      "answer": "Did Meena see a bird?",
+      "rule": {
+       "en": "For a question about the past, start with \"Did\" and use the plain action word. End with a question mark.",
+       "hi": "बीते हुए काम के सवाल में \"Did\" से शुरू करो और सादा काम वाला शब्द लगाओ। आख़िर में सवाल का चिह्न लगाओ।"
+      }
+     },
+     {
+      "id": "book",
+      "sentence": "Father bought a book.",
+      "task": {
+       "en": "Change it into a question.",
+       "hi": "इसे सवाल में बदलो।"
+      },
+      "answer": "Did Father buy a book?",
+      "rule": {
+       "en": "For a question about the past, start with \"Did\" and use the plain action word. End with a question mark.",
+       "hi": "बीते हुए काम के सवाल में \"Did\" से शुरू करो और सादा काम वाला शब्द लगाओ। आख़िर में सवाल का चिह्न लगाओ।"
+      }
+     },
+     {
+      "id": "bus",
+      "sentence": "The girls took the bus.",
+      "task": {
+       "en": "Change it into a question.",
+       "hi": "इसे सवाल में बदलो।"
+      },
+      "answer": "Did the girls take the bus?",
+      "rule": {
+       "en": "For a question about the past, start with \"Did\" and use the plain action word. End with a question mark.",
+       "hi": "बीते हुए काम के सवाल में \"Did\" से शुरू करो और सादा काम वाला शब्द लगाओ। आख़िर में सवाल का चिह्न लगाओ।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"Ravi ate a mango.\" Which word starts the question?",
+      "hi": "\"Ravi ate a mango.\" सवाल कौन-सा शब्द शुरू करेगा?"
+     },
+     "options": [
+      {
+       "id": "did",
+       "en": "Did",
+       "hi": "Did (क्या ... किया)"
+      },
+      {
+       "id": "ate",
+       "en": "Ate",
+       "hi": "Ate (खाया)"
+      },
+      {
+       "id": "mango",
+       "en": "Mango",
+       "hi": "Mango (आम)"
+      }
+     ],
+     "answer": "did"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Type the question in the box. Then tap Check.",
+      "hi": "सवाल डिब्बे में लिखो। फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "After \"Did\" we use the plain action word: eat, see, buy, take. So \"ate\" becomes \"eat\", \"saw\" becomes \"see\", \"bought\" becomes \"buy\" and \"took\" becomes \"take\". A question ends with a question mark.",
+      "hi": "\"Did\" के बाद सादा काम वाला शब्द आता है: eat, see, buy, take। इसलिए ate से eat, saw से see, bought से buy और took से take बनता है। सवाल के आख़िर में सवाल का चिह्न लगता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Did the children ___ cricket yesterday?",
+        "hi": "Did the children ___ cricket yesterday? (क्या बच्चे कल क्रिकेट खेले?)"
+       },
+       "options": [
+        {
+         "en": "played",
+         "hi": "played (खेला)"
+        },
+        {
+         "en": "playing",
+         "hi": "playing (खेलते हुए)"
+        },
+        {
+         "en": "play",
+         "hi": "play (खेले)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. After \"Did\" we use the plain word \"play\".",
+        "hi": "हाँ। \"Did\" के बाद सादा शब्द \"play\" आता है।"
+       },
+       "wrong": [
+        {
+         "en": "The past form is not needed after \"Did\".",
+         "hi": "\"Did\" के बाद बीते हुए रूप की ज़रूरत नहीं।"
+        },
+        {
+         "en": "\"Playing\" does not fit after \"Did\".",
+         "hi": "\"Did\" के बाद \"playing\" नहीं बैठता।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "What mark do we put at the end of a question?",
+        "hi": "सवाल के आख़िर में कौन-सा चिह्न लगाते हैं?"
+       },
+       "options": [
+        {
+         "en": "A full stop (.)",
+         "hi": "पूर्ण विराम (.)"
+        },
+        {
+         "en": "A comma (,)",
+         "hi": "कॉमा (,)"
+        },
+        {
+         "en": "A question mark (?)",
+         "hi": "सवाल का चिह्न (?)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Yes. A question ends with \"?\".",
+        "hi": "हाँ। सवाल \"?\" पर ख़त्म होता है।"
+       },
+       "wrong": [
+        {
+         "en": "A full stop ends a telling sentence.",
+         "hi": "पूर्ण विराम बताने वाले वाक्य के आख़िर में लगता है।"
+        },
+        {
+         "en": "A comma is a short pause, not the end.",
+         "hi": "कॉमा छोटा ठहराव है, अंत नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Do all four sentences. Then ask a \"Did\" question about your day.",
+      "hi": "चारों वाक्य करो। फिर अपने दिन के बारे में एक \"Did\" वाला सवाल पूछो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch02-true-false",
+   "topic": "6",
+   "template": "sort",
+   "title": {
+    "en": "True or false?",
+    "hi": "सही या ग़लत?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "true",
+      "label": {
+       "en": "True",
+       "hi": "True (सही)"
+      }
+     },
+     {
+      "id": "false",
+      "label": {
+       "en": "False",
+       "hi": "False (ग़लत)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "The giant helped Aladin out of the cave.",
+       "hi": "जिन्न ने अलादीन को गुफा से निकाला।"
+      },
+      "bin": "true",
+      "why": {
+       "en": "The story says the giant of the ring helped him.",
+       "hi": "कहानी में लिखा है कि अँगूठी के जिन्न ने मदद की।"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "Aladin was happy in the dark cave.",
+       "hi": "अलादीन अँधेरी गुफा में ख़ुश था।"
+      },
+      "bin": "false",
+      "why": {
+       "en": "He was afraid and began to weep.",
+       "hi": "वह डरा हुआ था और रोने लगा।"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "Aladin's mother rubbed the lamp to clean it.",
+       "hi": "अलादीन की माँ ने चिराग़ साफ़ करने के लिए रगड़ा।"
+      },
+      "bin": "true",
+      "why": {
+       "en": "She rubbed off the dust, and a giant appeared.",
+       "hi": "उसने धूल साफ़ की और जिन्न आ गया।"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "The old man shut the door and went away.",
+       "hi": "बूढ़े ने दरवाज़ा बंद किया और चला गया।"
+      },
+      "bin": "true",
+      "why": {
+       "en": "Aladin was left alone in the cave.",
+       "hi": "अलादीन गुफा में अकेला रह गया।"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "Aladin gave the lamp inside the cave.",
+       "hi": "अलादीन ने गुफा के अंदर चिराग़ दे दिया।"
+      },
+      "bin": "false",
+      "why": {
+       "en": "He said, \"Help me out first.\"",
+       "hi": "उसने कहा, \"पहले मुझे निकालो।\""
+      }
+     },
+     {
+      "id": "s6",
+      "text": {
+       "en": "Aladin and his mother stayed poor.",
+       "hi": "अलादीन और उसकी माँ ग़रीब ही रहे।"
+      },
+      "bin": "false",
+      "why": {
+       "en": "They were never poor again.",
+       "hi": "वे फिर कभी ग़रीब नहीं रहे।"
+      }
+     },
+     {
+      "id": "s7",
+      "text": {
+       "en": "Aladin lifted the flat stone.",
+       "hi": "अलादीन ने चपटा पत्थर उठाया।"
+      },
+      "bin": "true",
+      "why": {
+       "en": "The old man asked him to lift it, and he did.",
+       "hi": "बूढ़े ने उठाने को कहा और उसने उठाया।"
+      }
+     },
+     {
+      "id": "s8",
+      "text": {
+       "en": "The giant of the lamp came before the giant of the ring.",
+       "hi": "चिराग़ का जिन्न अँगूठी के जिन्न से पहले आया।"
+      },
+      "bin": "false",
+      "why": {
+       "en": "The giant of the ring came first, in the cave.",
+       "hi": "अँगूठी का जिन्न पहले आया, गुफा में।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"Aladin and his mother stayed poor.\" Is it true or false?",
+      "hi": "\"Aladin and his mother stayed poor.\" यह सही है या ग़लत?"
+     },
+     "options": [
+      {
+       "id": "false",
+       "en": "False",
+       "hi": "False (ग़लत)"
+      },
+      {
+       "id": "true",
+       "en": "True",
+       "hi": "True (सही)"
+      }
+     ],
+     "answer": "false"
+    },
+    {
+     "kind": "do",
+     "target": "card:s1",
+     "expect": "correct:s1",
+     "say": {
+      "en": "Tap the first card. Then tap True or False.",
+      "hi": "पहला कार्ड टैप करो। फिर True या False टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s2",
+     "expect": "correct:s2",
+     "say": {
+      "en": "Now sort the sentence about the dark cave.",
+      "hi": "अब अँधेरी गुफा वाला वाक्य छाँटो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "To decide true or false, read the sentence and look back at the story for the proof. If the story says the same, it is true. If the story says something different, it is false. In the notebook write the number and T or F.",
+      "hi": "सही या ग़लत तय करने के लिए वाक्य पढ़ो और सबूत के लिए कहानी में वापस देखो। कहानी वही कहे तो सही। कहानी कुछ और कहे तो ग़लत। कॉपी में नंबर और T या F लिखो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "True or false: Aladin was happy in the dark cave.",
+        "hi": "सही या ग़लत: अलादीन अँधेरी गुफा में ख़ुश था।"
+       },
+       "options": [
+        {
+         "en": "False",
+         "hi": "ग़लत"
+        },
+        {
+         "en": "True",
+         "hi": "सही"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right. He was afraid and began to weep.",
+        "hi": "सही। वह डर गया था और रोने लगा।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "He was afraid in the dark.",
+         "hi": "वह अँधेरे में डरा हुआ था।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "True or false: Aladin gave the lamp to the old man inside the cave.",
+        "hi": "सही या ग़लत: अलादीन ने गुफा के अंदर ही बूढ़े को चिराग़ दे दिया।"
+       },
+       "options": [
+        {
+         "en": "True",
+         "hi": "सही"
+        },
+        {
+         "en": "False",
+         "hi": "ग़लत"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right. Aladin said, \"Help me out first.\"",
+        "hi": "सही। अलादीन ने कहा, \"पहले मुझे निकालो।\""
+       },
+       "wrong": [
+        {
+         "en": "He did not give it in the cave.",
+         "hi": "उसने गुफा में उसे नहीं दिया।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort all eight cards. Then make one true and one false sentence about the story.",
+      "hi": "आठों कार्ड छाँटो। फिर कहानी के बारे में एक सही और एक ग़लत वाक्य बनाओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

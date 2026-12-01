@@ -1,0 +1,978 @@
+{
+ "chapter_key": "u.c03.english.eau3.ch09",
+ "class": 3,
+ "subject_id": "english",
+ "title": "The Letter",
+ "source": "VANI Books International, English Around Us 3 (lesson 9)",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Poem: The Letter",
+   "labs": [
+    "c03-english-eau3-ch09-letter-steps"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "New words from the poem",
+   "labs": [
+    "c03-english-eau3-ch09-word-meanings"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Rhyming words",
+   "labs": [
+    "c03-english-eau3-ch09-rhyme-pairs"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": "Making sentences",
+   "labs": [
+    "c03-english-eau3-ch09-build-sentences"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "5",
+   "title": "Writing a letter",
+   "labs": [
+    "c03-english-eau3-ch09-letter-parts"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c03-english-eau3-ch09-letter-steps",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "The girl's steps",
+    "hi": "लड़की के क़दम"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "top",
+      "text": {
+       "en": "She writes the date and the address",
+       "hi": "वह तारीख़ और पता लिखती है"
+      }
+     },
+     {
+      "id": "slow",
+      "text": {
+       "en": "She writes slowly to keep it neat",
+       "hi": "वह साफ़ रखने के लिए धीरे लिखती है"
+      }
+     },
+     {
+      "id": "blot",
+      "text": {
+       "en": "She dries the ink with pink blotting paper",
+       "hi": "वह गुलाबी ब्लॉटिंग पेपर से स्याही सुखाती है"
+      }
+     },
+     {
+      "id": "turn",
+      "text": {
+       "en": "She turns the page and writes more",
+       "hi": "वह पन्ना पलटकर और लिखती है"
+      }
+     },
+     {
+      "id": "stamp",
+      "text": {
+       "en": "She sticks on the stamp",
+       "hi": "वह डाक टिकट चिपकाती है"
+      }
+     },
+     {
+      "id": "post",
+      "text": {
+       "en": "She runs to the post box",
+       "hi": "वह पोस्ट बॉक्स तक दौड़ती है"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "item:top",
+     "expect": "placed:top",
+     "say": {
+      "en": "Tap what she writes first. Then tap place 1.",
+      "hi": "जो वह पहले लिखती है उस पर टैप करो। फिर स्थान 1 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does she stick on the stamp before or after she writes the letter?",
+      "hi": "क्या वह डाक टिकट चिट्ठी लिखने से पहले लगाती है या बाद में?"
+     },
+     "options": [
+      {
+       "id": "after",
+       "en": "After",
+       "hi": "बाद में"
+      },
+      {
+       "id": "before",
+       "en": "Before",
+       "hi": "पहले"
+      },
+      {
+       "id": "never",
+       "en": "Never",
+       "hi": "कभी नहीं"
+      }
+     ],
+     "answer": "after"
+    },
+    {
+     "kind": "do",
+     "target": "item:stamp",
+     "expect": "placed:stamp",
+     "say": {
+      "en": "Put the stamp step in place 5.",
+      "hi": "डाक टिकट वाले क़दम को स्थान 5 पर रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "First the girl writes the date and address. She writes slowly, dries the ink, turns the page, sticks on the stamp and runs to the post box.",
+      "hi": "पहले लड़की तारीख़ और पता लिखती है। वह धीरे लिखती है, स्याही सुखाती है, पन्ना पलटती है, डाक टिकट लगाती है और पोस्ट बॉक्स तक दौड़ती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does she do just before posting?",
+        "hi": "पोस्ट करने से ठीक पहले वह क्या करती है?"
+       },
+       "options": [
+        {
+         "en": "Sticks on the stamp",
+         "hi": "डाक टिकट चिपकाती है"
+        },
+        {
+         "en": "Dries the ink",
+         "hi": "स्याही सुखाती है"
+        },
+        {
+         "en": "Writes the date",
+         "hi": "तारीख़ लिखती है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The stamp is stuck on just before posting.",
+        "hi": "पोस्ट करने से ठीक पहले डाक टिकट लगता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The ink is dried earlier.",
+         "hi": "स्याही पहले सुखाई जाती है।"
+        },
+        {
+         "en": "The date is written first.",
+         "hi": "तारीख़ पहले लिखी जाती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put all six steps in order and press Check. Then tell a friend how to post a letter.",
+      "hi": "छहों क़दम क्रम में लगाओ और Check दबाओ। फिर दोस्त को बताओ कि चिट्ठी कैसे डालते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch09-word-meanings",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Words and meanings",
+    "hi": "शब्द और मतलब"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "person",
+      "left": {
+       "en": "person",
+       "hi": "इंसान"
+      },
+      "right": {
+       "en": "a man, woman or child",
+       "hi": "आदमी, औरत या बच्चा"
+      },
+      "why": {
+       "en": "Person means a man, woman or child.",
+       "hi": "person का मतलब है आदमी, औरत या बच्चा।"
+      }
+     },
+     {
+      "id": "address",
+      "left": {
+       "en": "address",
+       "hi": "पता"
+      },
+      "right": {
+       "en": "the place where someone lives",
+       "hi": "वह जगह जहाँ कोई रहता है"
+      },
+      "why": {
+       "en": "Address means the place where someone lives.",
+       "hi": "address का मतलब है वह जगह जहाँ कोई रहता है।"
+      }
+     },
+     {
+      "id": "clearly",
+      "left": {
+       "en": "clearly",
+       "hi": "साफ़-साफ़"
+      },
+      "right": {
+       "en": "in a way that is easy to read",
+       "hi": "पढ़ने में आसान तरीक़े से"
+      },
+      "why": {
+       "en": "Clearly means in a way that is easy to read.",
+       "hi": "clearly का मतलब है पढ़ने में आसान तरीक़े से।"
+      }
+     },
+     {
+      "id": "anxious",
+      "left": {
+       "en": "anxious",
+       "hi": "उतावला"
+      },
+      "right": {
+       "en": "eager or worried about what will happen",
+       "hi": "आगे क्या होगा, इसकी बेचैनी"
+      },
+      "why": {
+       "en": "Anxious means eager or worried about what will happen.",
+       "hi": "anxious का मतलब है आगे क्या होगा, इसकी बेचैनी।"
+      }
+     },
+     {
+      "id": "blotting",
+      "left": {
+       "en": "blotting paper",
+       "hi": "ब्लॉटिंग पेपर"
+      },
+      "right": {
+       "en": "soft paper that soaks up wet ink",
+       "hi": "नरम काग़ज़ जो गीली स्याही सोखता है"
+      },
+      "why": {
+       "en": "Blotting paper means soft paper that soaks up wet ink.",
+       "hi": "blotting paper का मतलब है नरम काग़ज़ जो गीली स्याही सोखता है।"
+      }
+     },
+     {
+      "id": "postbox",
+      "left": {
+       "en": "post box",
+       "hi": "पोस्ट बॉक्स"
+      },
+      "right": {
+       "en": "a box where we drop letters",
+       "hi": "चिट्ठियाँ डालने का डिब्बा"
+      },
+      "why": {
+       "en": "Post box means a box where we drop letters.",
+       "hi": "post box का मतलब है चिट्ठियाँ डालने का डिब्बा।"
+      }
+     },
+     {
+      "id": "dryup",
+      "left": {
+       "en": "dry up",
+       "hi": "सुखाना"
+      },
+      "right": {
+       "en": "to take away the wetness",
+       "hi": "गीलापन ख़त्म करना"
+      },
+      "why": {
+       "en": "Dry up means to take away the wetness.",
+       "hi": "dry up का मतलब है गीलापन ख़त्म करना।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word means 'eager or worried about what will happen'?",
+      "hi": "'आगे क्या होगा, इसकी बेचैनी' किस शब्द का मतलब है?"
+     },
+     "options": [
+      {
+       "id": "anxious",
+       "en": "anxious",
+       "hi": "anxious (उतावला)"
+      },
+      {
+       "id": "clearly",
+       "en": "clearly",
+       "hi": "clearly (साफ़-साफ़)"
+      },
+      {
+       "id": "person",
+       "en": "person",
+       "hi": "person (इंसान)"
+      }
+     ],
+     "answer": "anxious"
+    },
+    {
+     "kind": "do",
+     "target": "left:anxious",
+     "expect": "matched:anxious",
+     "say": {
+      "en": "Tap 'anxious'. Then tap its meaning.",
+      "hi": "'anxious' पर टैप करो। फिर उसके मतलब पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:address",
+     "expect": "matched:address",
+     "say": {
+      "en": "Now match 'address'.",
+      "hi": "अब 'address' को मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An address is where someone lives. Anxious means eager or worried. Match the other words in the same way.",
+      "hi": "address वह जगह है जहाँ कोई रहता है। anxious का मतलब है उतावला या बेचैन। बाक़ी शब्द भी ऐसे ही मिलाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which paper soaks up wet ink?",
+        "hi": "कौन-सा काग़ज़ गीली स्याही सोखता है?"
+       },
+       "options": [
+        {
+         "en": "blotting paper",
+         "hi": "blotting paper (ब्लॉटिंग पेपर)"
+        },
+        {
+         "en": "gift paper",
+         "hi": "gift paper (तोहफ़े वाला काग़ज़)"
+        },
+        {
+         "en": "envelope",
+         "hi": "envelope (लिफ़ाफ़ा)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Blotting paper soaks up ink.",
+        "hi": "ब्लॉटिंग पेपर स्याही सोखता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Gift paper is for wrapping.",
+         "hi": "तोहफ़े वाला काग़ज़ लपेटने के लिए होता है।"
+        },
+        {
+         "en": "An envelope holds a letter.",
+         "hi": "लिफ़ाफ़े में चिट्ठी रखी जाती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match all seven words. Then use two of them in sentences of your own.",
+      "hi": "सातों शब्द मिलाओ। फिर दो शब्दों से अपने वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch09-rhyme-pairs",
+   "topic": "3",
+   "template": "match",
+   "title": {
+    "en": "Match the rhymes",
+    "hi": "तुक वाले शब्द मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "cat",
+      "left": {
+       "en": "cat",
+       "hi": "cat (बिल्ली)"
+      },
+      "right": {
+       "en": "hat",
+       "hi": "hat (टोपी)"
+      },
+      "why": {
+       "en": "Cat and hat end with the same sound.",
+       "hi": "cat और hat की आख़िरी आवाज़ एक है।"
+      }
+     },
+     {
+      "id": "dog",
+      "left": {
+       "en": "dog",
+       "hi": "dog (कुत्ता)"
+      },
+      "right": {
+       "en": "log",
+       "hi": "log (लट्ठा)"
+      },
+      "why": {
+       "en": "Dog and log end with the same sound.",
+       "hi": "dog और log की आख़िरी आवाज़ एक है।"
+      }
+     },
+     {
+      "id": "bee",
+      "left": {
+       "en": "bee",
+       "hi": "bee (मधुमक्खी)"
+      },
+      "right": {
+       "en": "tree",
+       "hi": "tree (पेड़)"
+      },
+      "why": {
+       "en": "Bee and tree end with the same sound.",
+       "hi": "bee और tree की आख़िरी आवाज़ एक है।"
+      }
+     },
+     {
+      "id": "sun",
+      "left": {
+       "en": "sun",
+       "hi": "sun (सूरज)"
+      },
+      "right": {
+       "en": "fun",
+       "hi": "fun (मज़ा)"
+      },
+      "why": {
+       "en": "Sun and fun end with the same sound.",
+       "hi": "sun और fun की आख़िरी आवाज़ एक है।"
+      }
+     },
+     {
+      "id": "boat",
+      "left": {
+       "en": "boat",
+       "hi": "boat (नाव)"
+      },
+      "right": {
+       "en": "coat",
+       "hi": "coat (कोट)"
+      },
+      "why": {
+       "en": "Boat and coat end with the same sound.",
+       "hi": "boat और coat की आख़िरी आवाज़ एक है।"
+      }
+     },
+     {
+      "id": "bell",
+      "left": {
+       "en": "bell",
+       "hi": "bell (घंटी)"
+      },
+      "right": {
+       "en": "shell",
+       "hi": "shell (सीप)"
+      },
+      "why": {
+       "en": "Bell and shell end with the same sound.",
+       "hi": "bell और shell की आख़िरी आवाज़ एक है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word rhymes with 'cat'?",
+      "hi": "कौन-सा शब्द 'cat' से तुक मिलाता है?"
+     },
+     "options": [
+      {
+       "id": "hat",
+       "en": "hat",
+       "hi": "hat (टोपी)"
+      },
+      {
+       "id": "cup",
+       "en": "cup",
+       "hi": "cup (कप)"
+      },
+      {
+       "id": "dog",
+       "en": "dog",
+       "hi": "dog (कुत्ता)"
+      }
+     ],
+     "answer": "hat"
+    },
+    {
+     "kind": "do",
+     "target": "left:cat",
+     "expect": "matched:cat",
+     "say": {
+      "en": "Tap 'cat'. Then tap the word that rhymes.",
+      "hi": "'cat' पर टैप करो। फिर तुक मिलाने वाले शब्द पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:bee",
+     "expect": "matched:bee",
+     "say": {
+      "en": "Now match 'bee'.",
+      "hi": "अब 'bee' को मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Rhyming words end with the same sound: cat and hat, bee and tree.",
+      "hi": "तुक वाले शब्द एक जैसी आवाज़ पर ख़त्म होते हैं: cat और hat, bee और tree।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pair rhymes?",
+        "hi": "कौन-सी जोड़ी तुक मिलाती है?"
+       },
+       "options": [
+        {
+         "en": "boat, coat",
+         "hi": "boat, coat (नाव, कोट)"
+        },
+        {
+         "en": "boat, bus",
+         "hi": "boat, bus (नाव, बस)"
+        },
+        {
+         "en": "boat, bed",
+         "hi": "boat, bed (नाव, पलंग)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Both end with -oat.",
+        "hi": "दोनों -oat पर ख़त्म होते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Bus ends differently.",
+         "hi": "bus का अंत अलग है।"
+        },
+        {
+         "en": "Bed ends differently.",
+         "hi": "bed का अंत अलग है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match all six pairs. Then think of a word that rhymes with 'mat'.",
+      "hi": "छहों जोड़ियाँ मिलाओ। फिर 'mat' से तुक मिलाने वाला शब्द सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch09-build-sentences",
+   "topic": "4",
+   "template": "grammar",
+   "title": {
+    "en": "Build the sentence",
+    "hi": "वाक्य बनाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "lang": "en",
+    "items": [
+     {
+      "id": "quiet",
+      "words": [
+       "The",
+       "library",
+       "is",
+       "quiet",
+       "."
+      ],
+      "answer": "The library is quiet.",
+      "task": {
+       "en": "Use the word 'quiet'.",
+       "hi": "'quiet' शब्द का इस्तेमाल करो।"
+      },
+      "rule": {
+       "en": "A sentence tells who or what, and what it is like.",
+       "hi": "वाक्य बताता है कि कौन या क्या, और वह कैसा है।"
+      }
+     },
+     {
+      "id": "kind",
+      "words": [
+       "My",
+       "mother",
+       "is",
+       "kind",
+       "."
+      ],
+      "answer": "My mother is kind.",
+      "task": {
+       "en": "Use the word 'kind'.",
+       "hi": "'kind' शब्द का इस्तेमाल करो।"
+      },
+      "rule": {
+       "en": "Begin with a capital letter and end with a full stop.",
+       "hi": "capital letter से शुरू करो और full stop पर ख़त्म करो।"
+      }
+     },
+     {
+      "id": "empty",
+      "words": [
+       "The",
+       "glass",
+       "is",
+       "empty",
+       "."
+      ],
+      "answer": "The glass is empty.",
+      "task": {
+       "en": "Use the word 'empty'.",
+       "hi": "'empty' शब्द का इस्तेमाल करो।"
+      },
+      "rule": {
+       "en": "Empty tells that nothing is inside.",
+       "hi": "empty बताता है कि अंदर कुछ नहीं है।"
+      }
+     },
+     {
+      "id": "brave",
+      "words": [
+       "Rina",
+       "is",
+       "brave",
+       "."
+      ],
+      "answer": "Rina is brave.",
+      "task": {
+       "en": "Use the word 'brave'.",
+       "hi": "'brave' शब्द का इस्तेमाल करो।"
+      },
+      "rule": {
+       "en": "A name begins with a capital letter.",
+       "hi": "नाम बड़े अक्षर से शुरू होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "word:0",
+     "expect": "built:quiet",
+     "say": {
+      "en": "Tap the tiles in order to build the first sentence.",
+      "hi": "पहला वाक्य बनाने के लिए टाइलों को क्रम से दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which tile should come first in a sentence?",
+      "hi": "वाक्य में सबसे पहले कौन-सी टाइल आनी चाहिए?"
+     },
+     "options": [
+      {
+       "id": "cap",
+       "en": "A word with a capital letter",
+       "hi": "बड़े अक्षर वाला शब्द"
+      },
+      {
+       "id": "dot",
+       "en": "The full stop",
+       "hi": "फुल स्टॉप (.)"
+      },
+      {
+       "id": "small",
+       "en": "A small-letter word",
+       "hi": "छोटे अक्षर वाला शब्द"
+      }
+     ],
+     "answer": "cap"
+    },
+    {
+     "kind": "do",
+     "target": "item:kind",
+     "expect": "built:kind",
+     "say": {
+      "en": "Open the second sentence and build it.",
+      "hi": "दूसरा वाक्य खोलो और उसे बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A sentence tells who or what and what it is like. It begins with a capital letter and ends with a full stop.",
+      "hi": "वाक्य बताता है कि कौन या क्या और वह कैसा है। वह capital letter से शुरू होता है और full stop पर ख़त्म होता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a full sentence?",
+        "hi": "कौन-सा पूरा वाक्य है?"
+       },
+       "options": [
+        {
+         "en": "The glass is empty.",
+         "hi": "The glass is empty. (गिलास ख़ाली है।)"
+        },
+        {
+         "en": "The glass",
+         "hi": "The glass (गिलास)"
+        },
+        {
+         "en": "is empty",
+         "hi": "is empty (ख़ाली है)"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It tells what the glass is like.",
+        "hi": "यह बताता है कि गिलास कैसा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "It does not say anything about the glass.",
+         "hi": "इसमें गिलास के बारे में कुछ नहीं बताया।"
+        },
+        {
+         "en": "It does not say who or what.",
+         "hi": "इसमें नहीं है कि कौन या क्या।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build all four sentences. Then make a sentence of your own with the word 'happy'.",
+      "hi": "चारों वाक्य बनाओ। फिर 'happy' शब्द से अपना वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c03-english-eau3-ch09-letter-parts",
+   "topic": "5",
+   "template": "sequence",
+   "title": {
+    "en": "The parts of a letter",
+    "hi": "चिट्ठी के हिस्से"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "top",
+      "text": {
+       "en": "Address and date at the top",
+       "hi": "ऊपर पता और तारीख़"
+      }
+     },
+     {
+      "id": "greet",
+      "text": {
+       "en": "Greeting: Dear Grandma,",
+       "hi": "संबोधन: Dear Grandma,"
+      }
+     },
+     {
+      "id": "msg",
+      "text": {
+       "en": "Message in short neat lines",
+       "hi": "छोटी साफ़ लाइनों में संदेश"
+      }
+     },
+     {
+      "id": "close",
+      "text": {
+       "en": "Closing: Yours lovingly,",
+       "hi": "अंत: Yours lovingly,"
+      }
+     },
+     {
+      "id": "name",
+      "text": {
+       "en": "Your name",
+       "hi": "तुम्हारा नाम"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "item:top",
+     "expect": "placed:top",
+     "say": {
+      "en": "Tap the part that goes first. Then tap place 1.",
+      "hi": "जो हिस्सा सबसे पहले आता है उस पर टैप करो। फिर स्थान 1 पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which part comes last in a letter?",
+      "hi": "चिट्ठी में सबसे आख़िर में कौन-सा हिस्सा आता है?"
+     },
+     "options": [
+      {
+       "id": "name",
+       "en": "Your name",
+       "hi": "तुम्हारा नाम"
+      },
+      {
+       "id": "greet",
+       "en": "The greeting",
+       "hi": "संबोधन"
+      },
+      {
+       "id": "top",
+       "en": "The date",
+       "hi": "तारीख़"
+      }
+     ],
+     "answer": "name"
+    },
+    {
+     "kind": "do",
+     "target": "item:greet",
+     "expect": "placed:greet",
+     "say": {
+      "en": "Put the greeting in place 2.",
+      "hi": "संबोधन को स्थान 2 पर रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A letter goes in this order: address and date, greeting, message, closing and your name.",
+      "hi": "चिट्ठी इस क्रम में चलती है: पता और तारीख़, संबोधन, संदेश, अंत की लाइन और तुम्हारा नाम।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What comes right after the greeting?",
+        "hi": "संबोधन के ठीक बाद क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "The message",
+         "hi": "संदेश"
+        },
+        {
+         "en": "The date",
+         "hi": "तारीख़"
+        },
+        {
+         "en": "The name",
+         "hi": "नाम"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The message follows the greeting.",
+        "hi": "संबोधन के बाद संदेश आता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The date is at the top.",
+         "hi": "तारीख़ ऊपर होती है।"
+        },
+        {
+         "en": "The name is last.",
+         "hi": "नाम सबसे आख़िर में है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Put all five parts in order and press Check. Then write a short letter to a friend.",
+      "hi": "पाँचों हिस्से क्रम में लगाओ और Check दबाओ। फिर किसी दोस्त को छोटी चिट्ठी लिखो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

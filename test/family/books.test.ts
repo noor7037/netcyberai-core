@@ -81,12 +81,13 @@ describe('how a book reaches the app: the generated registry (W22-S4)', () => {
   const content = path.join(ROOT, 'reader/content');
   const folders = readdirSync(content, { withFileTypes: true })
     .filter((e) => e.isDirectory() && /^c\d\d$/.test(e.name))
-    .flatMap((c) => readdirSync(path.join(content, c.name), { withFileTypes: true }).filter((s) => s.isDirectory() && existsSync(path.join(content, c.name, s.name, 'book.json'))).map((s) => ({ cls: +c.name.slice(1), subject: s.name })));
+    .flatMap((c) => readdirSync(path.join(content, c.name), { withFileTypes: true }).filter((s) => s.isDirectory() && existsSync(path.join(content, c.name, s.name, 'book.json'))).map((s) => ({ cls: +c.name.slice(1), subject: s.name.split('.')[0], rel: `${c.name}/${s.name}` })));
 
   it('lists every book folder, each with its boards and its catalog chapter carried over from book.json', () => {
     expect(folders.length).toBeGreaterThan(0);
-    expect(BOOKS.map((b) => `${b.classLevel}/${b.subject}`).sort()).toEqual(folders.map((f) => `${f.cls}/${f.subject}`).sort());
-    for (const b of BOOKS) expect(b.boards.length, b.id).toBeGreaterThan(0);
+    expect(BOOKS.map((b) => b.folder).sort()).toEqual(folders.map((f) => f.rel).sort());
+    // A board's book names its boards; a school's own book (C561) has none and reaches children only by adoption.
+    for (const b of BOOKS) expect(b.audience === 'school' ? b.boards.length === 0 : b.boards.length > 0, b.id).toBe(true);
     const sci = bookFor({ board: 'CBSE', classLevel: 10, subject: 'science' })!;
     expect(sci.chapters.find((c) => c.number === 2)?.catalogKey).toBe('cbse.c10.science.u1.ch03');
     expect(sci.chapters.every((c) => c.topicTitles!.length === c.topics)).toBe(true);
