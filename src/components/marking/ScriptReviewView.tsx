@@ -417,7 +417,7 @@ export function ScriptReviewView({ paperId, sheetId }: { paperId: string; sheetI
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-20 lg:w-5/12 lg:flex-none">
           {detail.pages.length === 0 && detail.picturesGone === 0 && <OnlineAnswers sheetId={sheetId} questions={detail.questions} active={active} onFound={setOnline} />}
-          {!sheetIsScript && !online && <PagesPane ref={pane} pages={detail.pages} badges={badges} active={active} />}
+          {!sheetIsScript && !online && <PagesPane ref={pane} pages={detail.pages} badges={badges} active={active} pen={detail.questions.flatMap((q) => (q.pen ?? []).map((m) => ({ ...m, questionId: q.questionId })))} />}
           {bubble?.view && <BubbleSheetPane ref={sheetPane} detail={bubble} active={active} busy={busy} onPutOn={() => void doBubble('put_on')} onNotThis={() => void doBubble('not_this')} />}
         </div>
 
@@ -499,6 +499,15 @@ export function ScriptReviewView({ paperId, sheetId }: { paperId: string; sheetI
                               </ul>
                             )}
                             {q.ai.reason && <p data-ai-reason className="text-slate/80"><span className="font-semibold">{t('mk.q.why')}</span> {q.ai.reason}</p>}
+                            {(q.pen ?? []).some((m) => m.mark !== 'tick') && (
+                              <p data-ai-pen className="text-red-800">
+                                <span className="font-semibold">{t('mk.pen.title')}</span>{' '}
+                                {(q.pen ?? [])
+                                  .filter((m) => m.mark !== 'tick')
+                                  .map((m) => `${m.kind ? t(`mk.pen.kind.${m.kind}` as MessageKey) : m.mark === 'cross' ? t('mk.pen.cross') : t('mk.pen.other')}${m.fix ? `: ${m.fix}` : ''}`)
+                                  .join(' · ')}
+                              </p>
+                            )}
                             {q.ai.checks && q.ai.checks.length > 0 && <p data-ai-check className="text-amber-text"><span className="font-semibold">{t('mk.check.title')}</span> {q.ai.checks.map((c) => t(CHECK_KEYS[c])).join(' ')}</p>}
 
                             <Textarea id={`mk-note-${q.questionId}`} label={t('mk.q.noteFor')} rows={2} maxLength={1000} disabled={!editable} value={noteOf(q, draft)} onFocus={() => setActive(q.questionId)} onChange={(e) => setQuestion(q.questionId, { note: e.target.value })} />

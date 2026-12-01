@@ -19,11 +19,12 @@ const ask = {
 };
 const q = (over: Partial<Parameters<typeof markChecks>[0] & object> = {}) => ({ attempted: true, marks: 1, steps: [], reason: '"x = 5" Correct value of x.', confidence: 0.8, ...over });
 
-describe('prompt v2 (W14-C)', () => {
-  it('is the active version, keeps v1’s JSON answer and states the five rules', () => {
-    const v2 = markPrompt(null);
-    expect(v2.version).toBe('v2');
-    const system = v2.system(ask);
+describe('prompt v2 (W14-C), and v3 (C562) which keeps its rules', () => {
+  it.each(['v2', 'v3'])('%s keeps v1’s JSON answer and states the five rules', (version) => {
+    expect(markPrompt(null).version).toBe('v3');
+    const chosen = markPrompt(version);
+    expect(chosen.version).toBe(version);
+    const system = chosen.system(ask);
     const v1 = markPrompt('v1').system(ask);
     // The same answer schema as v1, so parse.ts and store.ts read both.
     for (const field of ['"questions"', '"attempted"', '"marks"', '"steps"', '"awarded"', '"reason"', '"error_type"', '"confidence"', '"y_from"', '"strengths"', '"practice"']) {

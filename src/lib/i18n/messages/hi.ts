@@ -3745,6 +3745,22 @@ export const hi: Record<keyof typeof en, string> = {
   'boards.err.replaces_other_board': 'प्रीसेट उसी बोर्ड के प्रीसेट से बदला जाता है।',
   'boards.err.not_found': 'वह स्कूल नहीं मिला।',
   'boards.err.other': 'यह सहेजा नहीं गया। फिर कोशिश करें।',
+  // C562 begin
+  'mk.pages.penShow': 'लाल पेन दिखाएँ',
+  'mk.pages.penHide': 'लाल पेन छिपाएँ',
+  'mk.pen.title': 'लाल पेन',
+  'mk.pen.kind.spelling': 'स्पेलिंग',
+  'mk.pen.kind.grammar': 'ग्रामर',
+  'mk.pen.kind.capital': 'कैपिटल लेटर',
+  'mk.pen.kind.punctuation': 'फ़ुल स्टॉप या कॉमा',
+  'mk.pen.kind.missing_word': 'छूटा हुआ शब्द',
+  'mk.pen.kind.wrong_word': 'गलत शब्द',
+  'mk.pen.kind.wrong_fact': 'गलत बात',
+  'mk.pen.kind.incomplete': 'अधूरा',
+  'mk.pen.tick': 'सही',
+  'mk.pen.cross': 'गलत जवाब',
+  'mk.pen.other': 'निशान',
+  // C562 end
   // C561 begin
   'control.school.books.title': 'स्कूल की किताबें',
   'control.school.books.how': 'जो स्कूल किसी क्लास और सब्जेक्ट को अपनी किताब से पढ़ाता है (किसी पब्लिशर की रीडर, बोर्ड की किताब नहीं), वह किताब यहाँ चुनता है। फिर उसके बच्चों को फ़ैमिली ऐप में उसी किताब के NetCyberAI लेसन मिलते हैं, सिलेबस मैप में उसके लेसन आते हैं, और AI मार्किंग किताब की एक्सरसाइज़ और आंसर की से जवाब जाँचती है।',

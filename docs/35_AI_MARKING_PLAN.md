@@ -165,3 +165,10 @@ shows the date and warns seven days before (one database rule for the sweep and 
 no-wait capture flow (roll order, on-device outbox, `by_child` uploads with a `mismatch` flag, one exceptions list;
 1600 px at JPEG 0.5, median 131 KB a page); one step to outputs (publish and notify, progress reports, merit and
 participation certificates).
+
+**Built (C562):** marking prompt v3. When the paper's class reads its own book (C561), the marker is given the lessons
+its questions come from (the question's unit, else the book exercise the question matches; at most three) with their
+answer key, and a question left without a key takes the book's. Every answer also gets the red-pen marks a teacher draws
+(tick, cross, circle, underline, caret, strike, each with its correction and its place on the page), kept in
+`marking_marks.ai_pen` and drawn on the review screen, where the teacher can hide them. They never set a mark. Open:
+whether families' checked copy shows the red pen (today its margin marks have no red). Migration `c562_marking_pen`.
