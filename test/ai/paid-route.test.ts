@@ -17,7 +17,8 @@ const OTHER = 'f5040000-0000-4000-8000-0000000000a3';
 const SCHOOL = 'f5040000-0000-4000-8000-0000000000c1';
 const FOUNDER = 'f5040000-0000-4000-8000-0000000000f1';
 const PARENT = 'f5040000-0000-4000-8000-0000000000d1';
-const DAY = '2026-11-12';
+// Today in India: the month's paid spend counts this month's ledger days only (a fixed day stops counting once its month ends).
+const DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const by = { userId: FOUNDER };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
