@@ -103,7 +103,8 @@ export async function applyBookToSyllabus(db: Sql, actor: { schoolId: string; us
       `insert into syllabus_units (school_id, class_id, subject_id, position, chapter, topic, created_by, source, book_key)
        select $1, $2, $3, n.position, n.chapter, n.topic, $4, 'book', n.book_key
          from unnest($5::int[], $6::text[], $7::text[], $8::text[]) as n(position, chapter, topic, book_key)`,
-      [actor.schoolId, c.class_id, subject.subject_id, actor.userId, lines.map((_, i) => i + 1), lines.map((l) => l.chapter), lines.map((l) => l.topic), lines.map((l) => l.bookKey)]
+      // created_by names a user of the school (a foreign key): NetCyberAI staff writing from Control are not one.
+      [actor.schoolId, c.class_id, subject.subject_id, actor.role === 'super_admin' ? null : actor.userId, lines.map((_, i) => i + 1), lines.map((l) => l.chapter), lines.map((l) => l.topic), lines.map((l) => l.bookKey)]
     );
     run.classes.push({ classId: c.class_id, className: c.name, units: lines.length, left: false });
   }
