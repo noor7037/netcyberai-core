@@ -105,8 +105,9 @@ export async function copyFromLibrary(db: PoolClient, actor: Actor, only: { clas
   const { board, pairs, linesOf } = await load(db, actor, only);
   // A named class and subject the person may not map (not theirs, or not a pair at all) is refused.
   if (only && pairs.length === 0) return { ok: false, reason: 'not_allowed' };
-  if (!board) return { ok: false, reason: 'no_board' };
-  const run: LibraryRun = { board, copied: [], leftAlone: [], noMatch: [], unitsCopied: 0 };
+  // A school with no board can still copy a book it adopted (C561); only the board's library needs the board.
+  if (!board && !pairs.some((p) => p.units === 0 && linesOf(p).length > 0)) return { ok: false, reason: 'no_board' };
+  const run: LibraryRun = { board: board ?? '', copied: [], leftAlone: [], noMatch: [], unitsCopied: 0 };
   const cls: string[] = [], sub: string[] = [], pos: number[] = [], chap: string[] = [], top: string[] = [], key: (string | null)[] = [];
   for (const p of pairs) {
     if (p.units > 0) {

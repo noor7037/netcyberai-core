@@ -168,7 +168,6 @@ async function jsonOf(
   }
 }
 
-const classDir = (book: Book) => `c${String(book.classLevel).padStart(2, "0")}`;
 const chapterFile = (book: Book, chapter: BookChapter) =>
   `reader/content/${book.folder}/${chapter.key}.json`;
 

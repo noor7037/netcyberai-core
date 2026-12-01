@@ -54,12 +54,17 @@ create policy school_books_office_update on public.school_books as restrictive f
   with check (current_setting('app.current_role', true) = any (array['principal', 'school_admin', 'academic_coordinator', 'super_admin']));
 create policy school_books_office_delete on public.school_books as restrictive for delete
   using (current_setting('app.current_role', true) = any (array['principal', 'school_admin', 'academic_coordinator', 'super_admin']));
--- A linked guardian reads the books of a school where one of their children studies, and writes none.
+-- A linked guardian reads the books of a school where one of their children studies with core-records consent on the
+-- school's ledger (latest decision granted; a test school's fictional children need none, as syllabus_units), and writes none.
 create policy school_books_no_parent on public.school_books as restrictive for all
   using (coalesce(current_setting('app.current_role', true), '') <> 'parent'
          or exists (select 1 from public.students s join public.parent_student_map m on m.student_id = s.student_id
                      where m.parent_id = nullif(current_setting('app.current_user_id', true), '')::uuid
-                       and s.school_id = school_books.school_id))
+                       and s.school_id = school_books.school_id
+                       and (exists (select 1 from public.schools sc where sc.school_id = s.school_id and sc.is_test_fixture)
+                            or (select c.granted from public.consent_ledger c
+                                 where c.student_id = s.student_id and c.purpose = 'core_records'
+                                 order by c.created_at desc limit 1))))
   with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
 
 -- 3.
