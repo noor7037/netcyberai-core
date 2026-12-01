@@ -1,5 +1,6 @@
 import { activePromptVersion, prepareText, type AiRefusal, type ChatImage, type PreparedText } from '@/lib/ai/platform';
 import { markPrompt } from '@/lib/ai/prompts/exams.mark';
+import { bookContextFor } from './book-context';
 import { readPagesPrompt } from '@/lib/ai/prompts/exams.read_pages';
 import { MAX_MARKING_ATTEMPTS, MAX_SHEET_PAGES } from '@/lib/contracts/marking';
 import { isUuid } from '@/lib/frameworks/custom-fields';
@@ -256,6 +257,8 @@ export function markingMarkHandler(deps: MarkingJobDeps): JobHandler {
         return null;
       }
       const prompt = markPrompt(await activePromptVersion(db, 'exams.mark'));
+      // C562: the class's own book, the lessons these questions come from (null when the class reads the board's book).
+      const book = await bookContextFor(db, schoolId, taken.paper, taken.grade, taken.questions);
       const ask = {
         grade: taken.grade,
         subject: taken.paper.subjectName,
@@ -266,13 +269,14 @@ export function markingMarkHandler(deps: MarkingJobDeps): JobHandler {
           maxMarks: q.maxMarks,
           kind: q.kind,
           prompt: q.prompt,
-          answerKey: q.answerKey,
+          answerKey: q.answerKey.trim() ? q.answerKey : book?.keys.get(q.label) ?? q.answerKey,
           steps: q.steps,
           chapter: q.unitId ? units.get(q.unitId)?.chapter ?? null : null,
           topic: q.unitId ? units.get(q.unitId)?.topic ?? null : null,
         })),
         topics: taken.paper.units.map((u) => ({ chapter: u.chapter, topic: u.topic })),
         pages: taken.pages.length,
+        book: book?.text ?? null,
       };
       const system = prompt.system(ask);
       const user = prompt.user(ask);

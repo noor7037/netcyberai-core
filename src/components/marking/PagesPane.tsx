@@ -5,6 +5,7 @@ import { useT } from '@/components/app-shell/LangContext';
 import { TAP } from '@/components/exams/SchemeParts';
 import type { SheetPage } from '@/lib/contracts/marking';
 import type { BadgeKind, BadgePlacement } from '@/lib/marking/margin';
+import { PenLayer, type PlacedPen } from './PenLayer';
 
 // The scanned pages of one script, one above the next, zoomable and scrolling, with each question's mark in the margin at
 // its answer's place (C347). A badge is a label on the picture, not a button: the question list beside the pages is where
@@ -32,9 +33,11 @@ const BRACKET_LOOK: Record<BadgeKind, string> = {
   out: 'bg-slate/40',
 };
 
-export const PagesPane = forwardRef<PagesPaneHandle, { pages: SheetPage[]; badges: BadgePlacement[]; active: string | null }>(function PagesPane({ pages, badges, active }, ref) {
+export const PagesPane = forwardRef<PagesPaneHandle, { pages: SheetPage[]; badges: BadgePlacement[]; active: string | null; pen?: readonly PlacedPen[] }>(function PagesPane({ pages, badges, active, pen = [] }, ref) {
   const { t } = useT();
   const [zoom, setZoom] = useState<(typeof ZOOMS)[number]>(1);
+  // C562: the AI's red pen on the pages, shown until the teacher hides it.
+  const [showPen, setShowPen] = useState(true);
   const [broken, setBroken] = useState<string[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -66,6 +69,11 @@ export const PagesPane = forwardRef<PagesPaneHandle, { pages: SheetPage[]; badge
           <span className="sr-only">{t('mk.pages.zoomIn')}</span>
         </button>
         <button type="button" className={TAP} disabled={zoom === 1} onClick={() => setZoom(1)}>{t('mk.pages.fit')}</button>
+        {pen.length > 0 && (
+          <button type="button" data-pen-toggle className={TAP} aria-pressed={showPen} onClick={() => setShowPen(!showPen)}>
+            {t(showPen ? 'mk.pages.penHide' : 'mk.pages.penShow')}
+          </button>
+        )}
       </div>
       <div
         ref={scroller}
@@ -87,6 +95,7 @@ export const PagesPane = forwardRef<PagesPaneHandle, { pages: SheetPage[]; badge
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.url} width={p.width} height={p.height} alt={t('mk.pages.alt', { n: p.position, total: pages.length })} loading={p.position <= 2 ? 'eager' : 'lazy'} draggable={false} className="block h-full w-full select-none" onError={() => setBroken((b) => (b.includes(p.pageId) ? b : [...b, p.pageId]))} />
                 )}
+                {showPen && <PenLayer width={p.width} height={p.height} marks={pen.filter((m) => m.pageId === p.pageId)} active={active} />}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                   {mine.map((b) => (
                     <div key={b.questionId} data-badge={b.questionId} data-badge-kind={b.kind} className="absolute inset-x-0" style={{ top: `${b.top}%`, height: `${Math.max(b.height, 0)}%` }}>

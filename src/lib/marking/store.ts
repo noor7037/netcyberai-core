@@ -1,4 +1,4 @@
-import { ERROR_TYPES, MAX_MARKING_ATTEMPTS, MAX_SHEET_PAGES, type ErrorType, type MarkingLanguage, type MarkingPaper, type MarkingQuestion, type PageReading, type PageState, type SheetFlag, type SheetResult, type UploadMode } from '@/lib/contracts/marking';
+import { ERROR_TYPES, MAX_MARKING_ATTEMPTS, MAX_SHEET_PAGES, PEN_PER_QUESTION, type ErrorType, type MarkingLanguage, type MarkingPaper, type MarkingQuestion, type PageReading, type PageState, type SheetFlag, type SheetResult, type UploadMode } from '@/lib/contracts/marking';
 import { applyChildRead, paperSitting } from '@/lib/bubbles/apply';
 import { onBubbleSheet } from '@/lib/bubbles/layout';
 import type { Sql } from '@/lib/jobs/types';
@@ -205,14 +205,16 @@ export async function recordSheetResult(db: Sql, schoolId: string, sheetId: stri
     const place = r && r.pageId && pageIds.has(r.pageId) && typeof r.yFrom === 'number' && typeof r.yTo === 'number' ? { pageId: r.pageId, yFrom: clamp01(r.yFrom) as number, yTo: clamp01(r.yTo) as number } : null;
     const errorType: ErrorType | null = r?.errorType && (ERROR_TYPES as readonly string[]).includes(r.errorType) ? r.errorType : attempted === false ? 'not_attempted' : null;
     const steps = (r?.steps ?? []).slice(0, 12).map((s) => ({ step: short(s.step, 300) ?? '', awarded: typeof s.awarded === 'number' && Number.isFinite(s.awarded) ? Math.max(0, Math.round(s.awarded * 10) / 10) : 0, note: short(s.note, 300) })).filter((s) => s.step);
+    // C562: the red-pen marks, only on this script's own pages, none for a question not attempted.
+    const pen = attempted === false ? [] : (r?.pen ?? []).filter((m) => pageIds.has(m.pageId)).slice(0, PEN_PER_QUESTION);
     await db.query(
-      `insert into marking_marks (school_id, sheet_id, paper_id, question_id, attempted, ai_marks, ai_steps, ai_note, ai_reason, error_type, confidence, page_id, y_from, y_to, check_reason)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+      `insert into marking_marks (school_id, sheet_id, paper_id, question_id, attempted, ai_marks, ai_steps, ai_note, ai_reason, error_type, confidence, page_id, y_from, y_to, check_reason, ai_pen)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        on conflict (school_id, sheet_id, question_id) do update set attempted = excluded.attempted, ai_marks = excluded.ai_marks, ai_steps = excluded.ai_steps,
          ai_note = excluded.ai_note, ai_reason = excluded.ai_reason, error_type = excluded.error_type, confidence = excluded.confidence,
-         page_id = excluded.page_id, y_from = excluded.y_from, y_to = excluded.y_to, check_reason = excluded.check_reason`,
+         page_id = excluded.page_id, y_from = excluded.y_from, y_to = excluded.y_to, check_reason = excluded.check_reason, ai_pen = excluded.ai_pen`,
       [schoolId, sheetId, paper.paperId, q.questionId, attempted, marks, JSON.stringify(steps), short(r?.note, 1000), short(r?.reason, 1500), errorType, confidence,
-        place?.pageId ?? null, place ? Math.min(place.yFrom, place.yTo) : null, place ? Math.max(place.yFrom, place.yTo) : null, checkReasonOf(checks)]
+        place?.pageId ?? null, place ? Math.min(place.yFrom, place.yTo) : null, place ? Math.max(place.yFrom, place.yTo) : null, checkReasonOf(checks), JSON.stringify(pen)]
     );
   }
   if (onSheet.size) {

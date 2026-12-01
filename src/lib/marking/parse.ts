@@ -1,4 +1,4 @@
-import { ERROR_TYPES, type ErrorType, type MarkingQuestion, type MarkingUnit, type PageReading, type QuestionResult, type SheetResult } from '@/lib/contracts/marking';
+import { ERROR_TYPES, PEN_KINDS, PEN_MARKS, PEN_PER_QUESTION, type ErrorType, type PenKind, type PenMark, type PenMarkType, type MarkingQuestion, type MarkingUnit, type PageReading, type QuestionResult, type SheetResult } from '@/lib/contracts/marking';
 
 // The AI's answers for AI marking, read as data (C347, C349): exams.read_pages (what each page shows) and exams.mark
 // (one script's marks). Pure. The answer is one JSON object, found even with code fences or a few words around it;
@@ -126,6 +126,44 @@ export const labelKey = (label: string) => label.replace(/\s+/g, '').toLowerCase
 // One script's marks, from the AI's answer: each entry matched to a question of the paper by its label, a page number
 // (1 is the script's first page) to its page, and a practice topic's number (1 is the first of `units`) to its unit.
 // Null when the answer has no usable question at all: then the script fails on its own, and the class goes on.
+// C562: an answer's red-pen marks, as given, each checked: a known mark, a page of the script, a box inside the page
+// (a little outside is pulled in; a box of no size or far off the page is dropped), a short correction, a known kind. At
+// most PEN_PER_QUESTION; anything else is dropped. The teacher sees them on the page and may hide them; they never set
+// a mark.
+const FIX_MAX = 80;
+export function penMarks(v: unknown, pageIds: readonly string[]): PenMark[] {
+  if (!Array.isArray(v)) return [];
+  const out: PenMark[] = [];
+  for (const m of v.slice(0, 60)) {
+    if (!isObj(m) || out.length >= PEN_PER_QUESTION) continue;
+    const mark = own(m, 'mark');
+    if (typeof mark !== 'string' || !(PEN_MARKS as readonly string[]).includes(mark)) continue;
+    const page = wholeIn(own(m, 'page'), 1, pageIds.length);
+    const num = (k: string) => {
+      const n = own(m, k);
+      return typeof n === 'number' && Number.isFinite(n) ? n : null;
+    };
+    const [x, y, w, h] = ['x', 'y', 'w', 'h'].map(num);
+    if (page === null || x === null || y === null || w === null || h === null) continue;
+    if (x < -0.05 || y < -0.05 || x > 1 || y > 1 || w <= 0 || h <= 0 || w > 1.05 || h > 0.5) continue;
+    const cx = Math.max(0, Math.min(x, 0.99));
+    const cy = Math.max(0, Math.min(y, 0.99));
+    const round = (n: number) => Math.round(n * 1000) / 1000;
+    const kind = own(m, 'kind');
+    out.push({
+      mark: mark as PenMarkType,
+      pageId: pageIds[page - 1],
+      x: round(cx),
+      y: round(cy),
+      w: round(Math.min(w, 1 - cx)),
+      h: round(Math.min(h, 1 - cy)),
+      fix: mark === 'tick' ? null : words(own(m, 'fix'), FIX_MAX),
+      kind: typeof kind === 'string' && (PEN_KINDS as readonly string[]).includes(kind) ? (kind as PenKind) : null,
+    });
+  }
+  return out;
+}
+
 export function parseMarking(text: string, questions: readonly Pick<MarkingQuestion, 'questionId' | 'label' | 'maxMarks'>[], pageIds: readonly string[], units: readonly Pick<MarkingUnit, 'unitId'>[]): SheetResult | null {
   const root = jsonObjectIn(text, 'questions');
   const given = root ? own(root, 'questions') : null;
@@ -151,6 +189,7 @@ export function parseMarking(text: string, questions: readonly Pick<MarkingQuest
     const yFrom = fraction(own(raw, 'y_from'));
     const yTo = fraction(own(raw, 'y_to'));
     const placed = page !== null && yFrom !== null && yTo !== null;
+    const pen = penMarks(own(raw, 'pen'), pageIds);
     results.push({
       questionId: q.questionId,
       attempted,
@@ -164,6 +203,7 @@ export function parseMarking(text: string, questions: readonly Pick<MarkingQuest
       pageId: placed ? pageIds[page - 1] : null,
       yFrom: placed ? Math.min(yFrom, yTo) : null,
       yTo: placed ? Math.max(yFrom, yTo) : null,
+      ...(pen.length ? { pen } : {}),
     });
   }
   if (results.length === 0) return null;

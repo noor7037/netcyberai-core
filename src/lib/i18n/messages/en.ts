@@ -3751,6 +3751,22 @@ export const en = {
   'boards.err.replaces_other_board': 'A preset is replaced by one of the same board.',
   'boards.err.not_found': 'That school was not found.',
   'boards.err.other': 'It was not saved. Try again.',
+  // C562 begin
+  'mk.pages.penShow': 'Show the red pen',
+  'mk.pages.penHide': 'Hide the red pen',
+  'mk.pen.title': 'Red pen',
+  'mk.pen.kind.spelling': 'Spelling',
+  'mk.pen.kind.grammar': 'Grammar',
+  'mk.pen.kind.capital': 'Capital letter',
+  'mk.pen.kind.punctuation': 'Full stop or comma',
+  'mk.pen.kind.missing_word': 'Missing word',
+  'mk.pen.kind.wrong_word': 'Wrong word',
+  'mk.pen.kind.wrong_fact': 'Wrong fact',
+  'mk.pen.kind.incomplete': 'Incomplete',
+  'mk.pen.tick': 'Right',
+  'mk.pen.cross': 'Wrong answer',
+  'mk.pen.other': 'Marked',
+  // C562 end
   // C561 begin
   'control.school.books.title': 'School books',
   'control.school.books.how': 'A school that teaches a class and subject from its own book (a publisher\'s reader, not the board\'s book) adopts that book here. Its children then get NetCyberAI\'s lessons for that book in the Family app, the syllabus map lists its lessons, and AI marking checks answers against the book\'s exercises and answer key.',

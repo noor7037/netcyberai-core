@@ -172,6 +172,16 @@ export type PageReading = {
 };
 
 // What the AI gave one script (exams.mark), checked against the paper's questions before it is kept.
+// A teacher's red-pen mark on a script page (C562): what a teacher draws on a copy. `pageId` is the page picture it is on,
+// x/y/w/h the box of the word or line it marks, as fractions of the page (0 at the top left). `fix` is the right word or a
+// short correction (for a circled spelling, the right spelling); `kind` what was wrong.
+export const PEN_MARKS = ['tick', 'cross', 'circle', 'underline', 'caret', 'strike'] as const;
+export type PenMarkType = (typeof PEN_MARKS)[number];
+export const PEN_KINDS = ['spelling', 'grammar', 'capital', 'punctuation', 'missing_word', 'wrong_word', 'wrong_fact', 'incomplete'] as const;
+export type PenKind = (typeof PEN_KINDS)[number];
+export type PenMark = { mark: PenMarkType; pageId: string; x: number; y: number; w: number; h: number; fix: string | null; kind: PenKind | null };
+export const PEN_PER_QUESTION = 12;
+
 export type QuestionResult = {
   questionId: string;
   attempted: boolean;
@@ -184,6 +194,7 @@ export type QuestionResult = {
   pageId: string | null; // where the answer is
   yFrom: number | null; // 0 (top) to 1 (bottom) of that page
   yTo: number | null;
+  pen?: PenMark[]; // C562: the AI's red-pen marks for this answer (none from a prompt before v3)
 };
 export type SheetResult = {
   questions: QuestionResult[];
@@ -264,6 +275,7 @@ export type SheetQuestion = MarkingQuestion & {
   final: number | null; // the teacher's mark when changed, else the AI's
   counted: boolean; // false: left out by internal choice
   place: { pageId: string; yFrom: number; yTo: number } | null;
+  pen?: PenMark[]; // C562: the AI's red-pen marks on the pages
 };
 
 export type SheetDetail = {

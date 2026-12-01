@@ -1,10 +1,11 @@
 import { writeAuditLog } from '@/lib/audit/log';
-import { ERROR_TYPES, MAX_MARKING_ATTEMPTS, PAGE_STATES, type ErrorType, type MarkingException, type MarkingOverview, type MarkingPaper, type MarkingQuestion, type PageState, type PicturesUntil, type QuestionResult, type RosterChild, type SheetChangeInput, type SheetDetail, type SheetFlag, type SheetRow, type SheetState } from '@/lib/contracts/marking';
+import { ERROR_TYPES, MAX_MARKING_ATTEMPTS, PAGE_STATES, type ErrorType, type MarkingException, type MarkingOverview, type MarkingPaper, type MarkingQuestion, type PageState, type PenMark, type PicturesUntil, type QuestionResult, type RosterChild, type SheetChangeInput, type SheetDetail, type SheetFlag, type SheetRow, type SheetState } from '@/lib/contracts/marking';
 import { saveMarks, type SaveProblem } from '@/lib/exams/marks';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { Sql } from '@/lib/jobs/types';
 import { markRange } from './answers';
 import { checksOf } from './check';
+import { penMarks } from './parse';
 import { aiMarkingState, markingPaper, markingSettings, paperRoster, type Actor } from './context';
 import { markedParts, partTotals, countedQuestions, round1, structureProblems } from './rollup';
 import { questionsOf } from './setup';
@@ -190,6 +191,7 @@ export async function sheetDetail(db: Sql, actor: Actor, sheetId: string): Promi
       state: g.state as PageState,
       odd: g.state === 'not_answer' ? (g.reading?.idDocument === true ? ('id_document' as const) : ('not_answer' as const)) : null,
     }));
+  const keptPages: ReadonlySet<string> = new Set(pages.map((g) => g.pageId));
   const parts = markedParts(paper.components, questions);
   const note = (s.match_note ?? {}) as { read?: { name: string | null; rollNo: string | null; seatNo: string | null } | null; candidates?: string[] };
   const rosterById = new Map(roster.map((c) => [c.studentId, c]));
@@ -234,6 +236,8 @@ export async function sheetDetail(db: Sql, actor: Actor, sheetId: string): Promi
         final: final.get(q.questionId) ?? null,
         counted: counted.has(q.questionId),
         place: m?.page_id && m.y_from !== null ? { pageId: m.page_id, yFrom: Number(m.y_from), yTo: Number(m.y_to) } : null,
+        // C562: the red pen, only on the pages whose pictures are kept.
+        pen: penOnPages(m?.ai_pen, keptPages),
       };
     }),
     totals: partTotals(parts, questions, final, counts).map((t) => ({ ...t, name: parts.find((p) => p.key === t.component)?.name ?? t.component })),
@@ -243,6 +247,16 @@ export async function sheetDetail(db: Sql, actor: Actor, sheetId: string): Promi
     mayChange: paper.mayMark && !paper.published && s.state !== 'set_aside',
     next,
   };
+}
+
+// C562: the stored red-pen marks of a question, read again as data (penMarks checks each), on the kept pages only.
+function penOnPages(v: unknown, kept: ReadonlySet<string>): PenMark[] {
+  const list = Array.isArray(v) ? v : [];
+  const pageIds = [...new Set(list.map((m) => (m && typeof m === 'object' ? (m as { pageId?: unknown }).pageId : null)).filter((x): x is string => typeof x === 'string' && kept.has(x)))];
+  return penMarks(
+    list.map((m) => (m && typeof m === 'object' ? { ...(m as object), page: pageIds.indexOf(String((m as { pageId?: unknown }).pageId)) + 1 } : m)),
+    pageIds
+  );
 }
 
 // ---- the teacher's changes ------------------------------------------------------------------------------------------

@@ -31,6 +31,8 @@ export type MarkAsk = {
   // The class's syllabus topics, numbered from 1 in this order, for the practice lines.
   topics: { chapter: string; topic: string }[];
   pages: number;
+  // C562 (v3 and later): the class's own book, the lessons these questions come from, with their answer key.
+  book?: string | null;
 };
 
 const KIND: Record<QuestionKind, string> = {
