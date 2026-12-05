@@ -59,7 +59,7 @@ export function ClassIdCardsView({ classes, classId, school, template, cards, wi
   return (
     <ModulePage
       moduleId="students"
-      help="student-id-cards"
+      help="student-id-cards" tour="id-card"
       title={t('idc.class.title')}
       purpose={t('idc.class.purpose', { n: perSheet })}
       hideHeaderInPrint
