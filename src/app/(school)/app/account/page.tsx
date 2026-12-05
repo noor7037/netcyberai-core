@@ -1,6 +1,7 @@
 import { AuthenticatorPanel } from '@/components/account/AuthenticatorPanel';
 import { ChangePasswordForm } from '@/components/account/ChangePasswordForm';
 import { MyLeavePanel } from '@/components/account/MyLeavePanel';
+import { MyPayslipsPanel } from '@/components/payroll/PayslipView';
 import { MyQualificationsPanel } from '@/components/account/MyQualificationsPanel';
 import { MySubjectsPanel } from '@/components/account/MySubjectsPanel';
 import { deviceWords } from '@/components/account/device-words';
@@ -29,9 +30,12 @@ export default async function AccountPage() {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   const leaveOff = (await moduleOffReason('staff', { roles: SCHOOL_ROLES })) ?? ((await featureOff('staff-leave')) ? 'not_in_plan' : null);
+  // "My payslips" (C573): the approved and paid months a person is paid in, their own only. A part of Payroll: left out when it is off.
+  const payslipsOff = await moduleOffReason('payroll', { roles: SCHOOL_ROLES });
   return (
     <ModulePage help="set-up-authenticator" title={t(lang, 'account.page.title')} purpose={t(lang, leaveOff ? 'account.page.purpose' : 'account.page.purposeLeave')} icon="lock" tone="sapphire" eyebrow={t(lang, 'shell.account')}>
       {!leaveOff && <MyLeavePanel />}
+      {!payslipsOff && <MyPayslipsPanel />}
       {session && REGISTER_ROLES.includes(session.role) && <MyQualificationsPanel />}
       {session?.role === 'teacher' && <MySubjectsPanel />}
       <ChangePasswordForm />

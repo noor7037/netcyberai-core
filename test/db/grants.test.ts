@@ -316,6 +316,21 @@ const APP_USER: Record<string, string> = {
   career_counsellor_notes: 'INSERT,SELECT', // append-only (C574)
   career_suggestions: 'INSERT,SELECT,UPDATE', // a decision, once (C574)
   // c570-c574 end
+  // c573 begin
+  payroll_settings: 'INSERT,SELECT,UPDATE', // lop_basis (C573)
+  payroll_payees: 'INSERT,SELECT,UPDATE', // never deleted: made inactive
+  payroll_salary_lines: 'INSERT,SELECT', // append-only: a change is a new dated row
+  payroll_statutory_rules: 'SELECT', // NetCyberAI's rows: written only by the platform role
+  payroll_pt_slabs: 'INSERT,SELECT', // append-only: NetCyberAI's or the school's own table
+  payroll_payee_flags: 'INSERT,SELECT,UPDATE',
+  payroll_runs: 'INSERT,SELECT,UPDATE', // never deleted; a paid month never changes (trigger)
+  payroll_run_events: 'INSERT,SELECT', // append-only history of a month
+  payroll_run_inputs: 'DELETE,INSERT,SELECT,UPDATE', // typed loss-of-pay days, while a draft
+  payroll_run_adjustments: 'DELETE,INSERT,SELECT', // one-off lines, while a draft
+  payroll_run_payees: 'DELETE,INSERT,SELECT', // rebuilt while a draft
+  payroll_run_lines: 'DELETE,INSERT,SELECT', // rebuilt while a draft
+  payroll_bank_details: '', // sealed account number and PAN: only the platform role, as payment_credentials
+  // c573 end
 };
 
 // The platform role (nca_super) holds what the app's role holds, except here.
@@ -542,6 +557,20 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   career_counsellor_notes: '',
   career_suggestions: '',
   // c570-c574 end
+  // c573 begin
+  payroll_settings: '',
+  payroll_payees: '',
+  payroll_salary_lines: '',
+  payroll_statutory_rules: 'INSERT,SELECT', // Control types the rules
+  payroll_payee_flags: '',
+  payroll_runs: '',
+  payroll_run_events: '',
+  payroll_run_inputs: '',
+  payroll_run_adjustments: '',
+  payroll_run_payees: '',
+  payroll_run_lines: '',
+  payroll_bank_details: 'INSERT,SELECT,UPDATE', // the app seals and opens them as the platform role
+  // c573 end
 };
 // Every other role that holds anything on a table.
 const OTHER_ROLES: Record<string, Record<string, string>> = {
