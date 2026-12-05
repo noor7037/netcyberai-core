@@ -210,7 +210,8 @@ function Footer({ accountHref }: { accountHref: string }) {
           // that it will not count, and signs out all the same.
           const { place, failed } = await placeForSignOut();
           if (failed && !window.confirm(t('pres.btn.signOutNoPlace'))) return;
-          await fetch('/api/auth/logout', { method: 'POST', ...(place ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geo: place }) } : {}) }).catch(() => undefined);
+          const sent = place ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geo: place }) } : {};
+          await fetch('/api/auth/logout', { method: 'POST', ...sent }).catch(() => undefined);
           await clear();
           await clearScanOutbox();
           router.push('/login');

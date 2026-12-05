@@ -45,6 +45,8 @@ const ALLOWED: Record<string, Record<string, string>> = {
   'src/app/api/control/schools/route.ts': { 'opaque:row': 'a school as Control makes it: its id, name, board, type, jurisdiction, stage and flags' },
   'src/app/api/control/schools/[schoolId]/features/route.ts': { 'opaque:beforeFeatures': 'the school’s feature flags: codes', 'opaque:rows[0].enabled_features': 'the school’s feature flags: codes' },
   'src/lib/school/branding.ts': { 'key:nameChanged': 'true or false: whether the school’s name changed, never the name' },
+  'src/lib/automation/engine.ts': { 'key:outcome': 'a code: done, nothing or failed (C570)' },
+  'src/lib/automation/approval.ts': { 'value:gate': 'the send-gate status codes only, never a reason’s words or a number (C570)' },
   'src/lib/bank/match.ts': { 'key:outcome': 'a code: credited, seen_not_credited or needs_person' },
   'src/lib/payments/upi.ts': { 'key:outcome': 'a code: credited or seen_not_credited' },
   // W20-B (C474): the chronic-absence tell: the rule's own words ("absent 4 of the last 10 school days") and whether an

@@ -103,7 +103,7 @@ export async function addPayee(db: Sql, actor: Actor, input: { name: string; des
   const designation = input.designation ? oneLine(String(input.designation)) : null;
   if (name.length < 1 || name.length > 120 || (designation !== null && designation.length > 80)) return { ok: false, reason: 'name' };
   const { rows } = await db.query(`insert into payroll_payees (school_id, display_name, designation, created_by) values ($1, $2, $3, $4) returning payee_id`, [actor.schoolId, name, designation, actor.userId]);
-  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'payroll.payee_added', targetType: 'payroll_payees', targetId: rows[0].payee_id, afterState: { name, designation } });
+  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'payroll.payee_added', targetType: 'payroll_payees', targetId: rows[0].payee_id, afterState: { designationGiven: designation !== null && designation !== undefined && designation !== '' } });
   return { ok: true, payeeId: rows[0].payee_id };
 }
 
@@ -147,7 +147,7 @@ export async function addSalaryLine(db: Sql, actor: Actor, payeeId: string, inpu
   );
   await writeAuditLog(db, {
     schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'payroll.salary_line_added', targetType: 'payroll_salary_lines', targetId: rows[0].line_id,
-    afterState: { payeeId, headName, kind: input.kind, calc: input.calc, amountMinor: amount, percentBp: percent, ofHeads: of, countsForStatutory: counts, effectiveFrom: input.effectiveFrom },
+    afterState: { payeeId, kind: input.kind, calc: input.calc, amountMinor: amount, percentBp: percent, ofHeads: of, countsForStatutory: counts, effectiveFrom: input.effectiveFrom },
   });
   return { ok: true };
 }
@@ -194,7 +194,7 @@ export async function saveSettings(db: Sql, actor: Actor, input: { lopBasis: str
     `insert into payroll_settings (school_id, lop_basis, updated_by) values ($1, $2, $3) on conflict (school_id) do update set lop_basis = excluded.lop_basis, updated_by = excluded.updated_by, updated_at = now()`,
     [actor.schoolId, input.lopBasis, actor.userId]
   );
-  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'payroll.settings_saved', targetType: 'payroll_settings', targetId: actor.schoolId, beforeState: before, afterState: { lopBasis: input.lopBasis } });
+  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'payroll.settings_saved', targetType: 'payroll_settings', targetId: actor.schoolId, beforeState: before ? { lopBasis: (before as { lopBasis?: string }).lopBasis ?? null } : null, afterState: { lopBasis: input.lopBasis } });
   return { ok: true };
 }
 
@@ -488,7 +488,7 @@ export async function markPaid(db: Sql, actor: Actor, runId: string, reference: 
   if (run.state !== 'approved') return { ok: false, reason: 'wrong_state' };
   await db.query(`update payroll_runs set state = 'paid', paid_ref = $3 where school_id = $1 and run_id = $2`, [actor.schoolId, runId, ref]);
   await event(db, actor, runId, 'paid', ref);
-  await audit(db, actor, 'run_paid', runId, { state: 'paid', month: run.month, reference: ref }, { state: 'approved' });
+  await audit(db, actor, 'run_paid', runId, { state: 'paid', month: run.month, referenceGiven: true }, { state: 'approved' });
   return { ok: true };
 }
 
@@ -510,7 +510,7 @@ export async function setLopDays(db: Sql, actor: Actor, runId: string, payeeId: 
        on conflict (run_id, payee_id) do update set lop_days = excluded.lop_days, reason = excluded.reason, entered_by = excluded.entered_by, entered_at = now()`,
       [actor.schoolId, runId, payeeId, days, why, actor.userId]
     );
-    await audit(db, actor, 'lop_typed', runId, { payeeId, days, reason: why });
+    await audit(db, actor, 'lop_typed', runId, { payeeId, days, reasonGiven: why.length > 0 });
   } else {
     await db.query(`delete from payroll_run_inputs where school_id = $1 and run_id = $2 and payee_id = $3`, [actor.schoolId, runId, payeeId]);
     await audit(db, actor, 'lop_removed', runId, { payeeId });
@@ -532,7 +532,7 @@ export async function addAdjustment(db: Sql, actor: Actor, runId: string, input:
   if (!minor(input.amountMinor) || input.amountMinor < 1) return { ok: false, reason: 'amount' };
   if (why.length < 3 || why.length > 300) return { ok: false, reason: 'reason' };
   const { rows } = await db.query(`insert into payroll_run_adjustments (school_id, run_id, payee_id, head_name, kind, amount_minor, reason, created_by) values ($1, $2, $3, $4, $5, $6, $7, $8) returning adjustment_id`, [actor.schoolId, runId, input.payeeId, head, input.kind, input.amountMinor, why, actor.userId]);
-  await audit(db, actor, 'adjustment_added', runId, { adjustmentId: rows[0].adjustment_id, payeeId: input.payeeId, headName: head, kind: input.kind, amountMinor: input.amountMinor, reason: why });
+  await audit(db, actor, 'adjustment_added', runId, { adjustmentId: rows[0].adjustment_id, payeeId: input.payeeId, kind: input.kind, amountMinor: input.amountMinor, reasonGiven: why.length > 0 });
   await persist(db, actor, run);
   return { ok: true };
 }

@@ -147,7 +147,7 @@ describe('payroll runs', () => {
     expect(nita?.lines.find((l) => l.source === 'lop')).toMatchObject({ amountMinor: 200_000, lopDays: 3, basisDays: 30 });
     expect(nita?.notes).toMatchObject({ lopSource: 'typed', lopReason: 'Three days without leave' });
     expect(nita?.netMinor).toBe(2_000_000 + 50_000 - 200_000);
-    expect((await sql(db, `select count(*)::int as n from audit_log where event_action = 'payroll.lop_typed' and after_state->>'reason' = 'Three days without leave'`))[0].n).toBe(1);
+    expect((await sql(db, `select count(*)::int as n from audit_log where event_action = 'payroll.lop_typed' and after_state->>'reasonGiven' = 'true'`))[0].n).toBe(1);
     // The setting: a working-day basis changes what a day is.
     await sql(db, `insert into payroll_settings (school_id, lop_basis) values ($1, 'working_days')`, [A]);
     await draft('2026-11');

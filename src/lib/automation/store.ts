@@ -60,7 +60,7 @@ export async function listDrafts(db: PoolClient, schoolId: string, decidedLimit 
     `(select d.*, s.name as student_name, c.name as class_name, c.section from automation_drafts d
         join students s on s.school_id = d.school_id and s.student_id = d.student_id
         join classes c on c.school_id = d.school_id and c.class_id = d.class_id
-       where d.school_id = $1 and d.state = 'waiting' order by d.created_at, d.draft_id)
+       where d.school_id = $1 and d.state = 'waiting' order by d.created_at, c.name, c.section, s.name, d.draft_id)
      union all
      (select d.*, s.name as student_name, c.name as class_name, c.section from automation_drafts d
         join students s on s.school_id = d.school_id and s.student_id = d.student_id
