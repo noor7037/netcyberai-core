@@ -7,9 +7,12 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { explainError } from '@/lib/errors/catalogue';
+import { useWords } from '@/components/app-shell/Words';
+import { DANGER } from './StaffAccounts';
 
 // Invite staff (C98): the principal or school admin picks the role; the
 // invitee gets an email to set a password. No parent or student accounts.
+// C564: an invitation not sent yet (or stopped for support) can be withdrawn, after a plain in-page "are you sure".
 type Invitation = {
   invitation_id: string;
   email: string;
@@ -40,6 +43,8 @@ const ERRORS: Record<string, string> = {
 };
 
 export function StaffInvitations() {
+  const { t } = useWords();
+  const [withdrawing, setWithdrawing] = useState<string | null>(null);
   const [invitations, setInvitations] = useState<Invitation[] | null>(null);
   const [roles, setRoles] = useState<string[]>([]);
   const [name, setName] = useState('');
@@ -92,6 +97,15 @@ export function StaffInvitations() {
     await load();
   }
 
+  async function withdraw(id: string) {
+    setBusy(true);
+    const res = await fetch(`/api/app/staff/invitations/${id}`, { method: 'DELETE' }).catch(() => null);
+    setBusy(false);
+    setWithdrawing(null);
+    setMessage(res?.ok ? { ok: true, text: t('staff.logins.withdrawn') } : { ok: false, text: t('staff.logins.bad') });
+    await load();
+  }
+
   if (invitations === null) return null;
 
   return (
@@ -130,10 +144,30 @@ export function StaffInvitations() {
                 <strong>{i.display_name}</strong> · {ROLE_LABELS[i.role] ?? i.role} · {i.email}
                 <span className="block text-slate/70">{STATUS_LABELS[i.status]}</span>
               </span>
-              {(i.status === 'sent' || i.status === 'pending') && (
-                <Button type="button" variant="outline" disabled={busy} onClick={() => resend(i.invitation_id)}>
-                  Resend
-                </Button>
+              <span className="flex flex-wrap gap-2">
+                {(i.status === 'sent' || i.status === 'pending') && (
+                  <Button type="button" variant="outline" disabled={busy} onClick={() => resend(i.invitation_id)}>
+                    Resend
+                  </Button>
+                )}
+                {(i.status === 'pending' || i.status === 'needs_founder') && withdrawing !== i.invitation_id && (
+                  <Button type="button" variant="outline" disabled={busy} data-invite-withdraw onClick={() => setWithdrawing(i.invitation_id)}>
+                    {t('staff.logins.withdraw')}
+                  </Button>
+                )}
+              </span>
+              {withdrawing === i.invitation_id && (
+                <div role="group" aria-label={t('staff.logins.withdraw')} className="flex w-full flex-col gap-2 rounded-md border-2 border-red-800 p-3">
+                  <p className="text-sm font-medium text-slate">{t('staff.logins.withdraw.ask', { name: i.display_name })}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" disabled={busy} data-invite-withdraw-confirm onClick={() => withdraw(i.invitation_id)} className={DANGER}>
+                      {t('staff.logins.withdraw')}
+                    </button>
+                    <Button type="button" variant="outline" disabled={busy} onClick={() => setWithdrawing(null)}>
+                      {t('staff.logins.cancel')}
+                    </Button>
+                  </div>
+                </div>
               )}
             </li>
           ))}
