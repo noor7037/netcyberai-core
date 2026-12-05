@@ -12450,6 +12450,7 @@ export const en = {
   'today.automation-absent-streak.why': 'This child has been absent for several school days in a row. Call the family or check how the child is. The card goes away by itself when the child is back in school.',
   // c570 automation end
   // C571 twin begin
+  'moduleOff.automation': '“Automation OS” leaves the office’s menu. No rule runs at night, no card or family draft is made, and waiting drafts cannot be approved. Cards, drafts and runs on record are kept.',
   'moduleOff.twin': '“Digital Twin” leaves the office’s menu. Nobody can ask a question or open the past ones. Questions already asked are kept.',
   'twin.page.title': 'Digital Twin',
   'twin.page.purpose': 'Ask a “what if” about your school and see a range, never a promise.',
@@ -12529,7 +12530,6 @@ export const en = {
   'tour.twin.3.text': 'If your records are too short, it says so and shows no figure. For a fee change you may type your own figure; it is marked “Your assumption”.',
   // C571 twin end
   // C574 career
-  'moduleOff.career': '“Career Graph” leaves the menu. Nobody can decide a suggestion or add a counsellor note. Suggestions and notes on record are kept.',
   'tour.career.1.title': 'Off until the decisions are made',
   'tour.career.1.text': 'Career Graph is set up but not switched on. It does not look at any child until the school’s framework and the legal check are done.',
   'tour.career.2.title': 'A person decides',

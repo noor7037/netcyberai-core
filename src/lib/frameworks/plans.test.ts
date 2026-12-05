@@ -39,10 +39,10 @@ describe('plans', () => {
   });
 
   it('a chosen list is kept as chosen; a module the registry no longer has is dropped; one not built yet waits', () => {
-    const plan = planFromRow(row({ module_ids: ['students', 'a-module-that-was-removed', 'fees', 'twin'] }));
+    const plan = planFromRow(row({ module_ids: ['students', 'a-module-that-was-removed', 'fees', 'career'] }));
     expect(plan.moduleIds).toEqual(['students', 'fees']);
-    expect(plan.waitingModuleIds).toEqual(['twin']);
-    expect(MODULE_REGISTRY.find((m) => m.id === 'twin')!.status).not.toMatch(/^(live|partial)$/);
+    expect(plan.waitingModuleIds).toEqual(['career']);
+    expect(MODULE_REGISTRY.find((m) => m.id === 'career')!.status).not.toMatch(/^(live|partial)$/);
     expect(plan.allWorkingModules).toBe(false);
   });
 
