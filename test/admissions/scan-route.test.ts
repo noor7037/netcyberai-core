@@ -23,6 +23,7 @@ vi.mock('@/lib/auth/db', async (original) => ({
 vi.mock('@/lib/capture/ocr', () => ({
   runOcr: async () => {
     ocr.read++;
+    if (ocr.text === '__fail__') throw new Error('ocr down');
     return { rawText: ocr.text, words: [] };
   },
 }));
@@ -140,6 +141,15 @@ describe('scanning an admission document', () => {
     const rows = await audits();
     expect(rows).toEqual([{ actor_role: 'school_admin', after_state: { source: 'ai', ai: 'read', fields: 6, document: 'transfer_certificate', numberLeftOut: true, provider: 'gemini', model: 'vision-test' } }]);
     expect(JSON.stringify(rows)).not.toMatch(/Meera|Sunil|Karnal|98123/);
+  });
+
+  it('when the server’s own look fails, the photo is never sent to the AI (fail closed)', async () => {
+    ocr.text = '__fail__';
+    ai.answer = JSON.stringify({ document: 'birth_certificate', child_name: 'Meera Example' });
+    const before = ai.asked.length;
+    await send(admin);
+    expect(ai.asked).toHaveLength(before);
+    ocr.text = '';
   });
 
   it('an Aadhaar card (by the server’s own OCR) is never sent to the AI; its number is never returned', async () => {

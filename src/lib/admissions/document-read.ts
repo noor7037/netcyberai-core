@@ -94,12 +94,15 @@ export async function readAdmissionDocument(
   const ocrText = await ocrWithin(opts.ocr ?? captureOcr, bytes, opts.ocrMs ?? SCAN_OCR_MS);
   const aadhaarCard = ocrText !== null && (readsAsAadhaarCard(ocrText) || hasAadhaarNumber(ocrText));
 
-  // 3. The AI gateway, for any photo that is not an Aadhaar card.
+  // 3. The AI gateway, only for a photo the server's own look read and found not to be an Aadhaar card. When that look
+  //    failed or ran out of time, the photo is not sent at all (fail closed, C566 review): an unchecked Aadhaar card
+  //    must never reach a vendor.
+  const unchecked = ocrText === null;
   let read: ReadFields | null = null;
   let source: ScanSource = 'ocr';
   let ai: { code: 'read' | 'not_json' | 'failed' | AiRefusal | 'skipped_aadhaar'; provider: string | null; model: string | null } = { code: 'skipped_aadhaar', provider: null, model: null };
   let record: ((db: PoolClient) => Promise<void>) | null = null;
-  if (!aadhaarCard) {
+  if (!aadhaarCard && !unchecked) {
     const day = today;
     const prepared = await tenant(async (db) => {
       const prompt = documentReadPrompt(await activePromptVersion(db, 'admissions.document_read'));
