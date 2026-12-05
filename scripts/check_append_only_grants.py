@@ -75,6 +75,7 @@ APPEND_ONLY_TABLES = {"audit_log", "consent_ledger", "entitlement_change_reasons
 APPEND_ONLY_TABLES.add("subscription_payments")  # P5 8e (C204): NetCyberAI's own payments from schools, corrected by a new row
 APPEND_ONLY_TABLES.add("twin_runs")  # C571: every question asked of the Digital Twin, with its data window; a later question is a new row
 APPEND_ONLY_TABLES.add("early_warning_actions")  # P5 8j (C209): what a person did about a flag; a later outcome is a new row
+APPEND_ONLY_TABLES.add("career_counsellor_notes")  # C574: a counsellor note is never edited; a correction is a new note
 APPEND_ONLY_TABLES.add("rte_claim_receipts")  # C225: the state's payments on an RTE claim; a mistake is a reversing row
 APPEND_ONLY_TABLES.add("admission_events")  # C221: an enquiry's steps; only a definer function deletes them, with the enquiry (C224)
 APPEND_ONLY_TABLES.add("timetable_changes")  # W21-M3: every change of a period, kept

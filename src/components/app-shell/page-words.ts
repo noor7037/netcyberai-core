@@ -52,6 +52,7 @@ export const PAGE_WORDS = {
   '/control/users': ['sprof.', 'staff.reset.', 'staff.logins.'],
   '/control/whatsapp': ['wa.', 'control.m6.wa.', 'control.m6.col.', 'control.m6.testSchool', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry', 'control.m6.noSchools'],
   // The school app's pages that show a component Control shares.
+  '/app/career': ['career.'],
   '/app/exams/*': ['gs.'],
   '/app/learning-genome': ['gs.'],
   '/app/settings': ['branding.', 'fee.failed', 'rails.', 'set.off', 'set.on'],

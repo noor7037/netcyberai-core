@@ -77,6 +77,9 @@ export const TOURS = {
   // p5-8j begin
   'early-warning': { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   // p5-8j end
+  // c574 begin
+  career: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
