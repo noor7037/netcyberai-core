@@ -369,6 +369,8 @@ ALLOWED_PERMISSIVE = (
         ("career_counsellor_notes", "career_counsellor_notes_tenant_isolation"),
         ("career_suggestions", "career_suggestions_tenant_isolation"),
         # c574 end
+        # C571: the Digital Twin's own runs, tenant isolation only (append-only; the no-parent restrictive policy narrows it).
+        ("twin_runs", "twin_runs_tenant_isolation"),
         # c572 begin
         # C572: tenant isolation only; narrowed by the RESTRICTIVE policies required below.
         ("staff_presence_config", "staff_presence_config_tenant_isolation"),
