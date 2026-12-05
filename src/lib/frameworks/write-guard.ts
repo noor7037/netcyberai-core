@@ -51,6 +51,10 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // Staff presence (C572) belongs to Staff too: switched off, nobody checks in, and the office changes nothing.
   ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): switched off, nobody drafts, checks, approves or pays a month, and no head, flag or bank detail changes.
+  ['payroll/**', 'payroll'],
+  // c573 end
   // p5-8c begin
   // Proxy Auto (C202): switched off, nobody assigns or undoes a cover.
   ['proxy/**', 'proxy'],
@@ -238,6 +242,11 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // A person's own day and month, the office's register and the school's switch (C572).
   ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): the office's picture and months, and a person's own payslip, are read only while Payroll is on.
+  ['payroll/**', 'payroll'],
+  ['payroll', 'payroll'],
+  // c573 end
   // p5-8c begin
   // The periods to cover for the people who arrange it, and a teacher's own covers (C202).
   ['proxy', 'proxy'],

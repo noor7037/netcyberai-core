@@ -1044,6 +1044,54 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['check in', 'check out', 'staff presence', 'location', 'geofence', 'late', 'absent', 'चेक-इन'],
   },
   // c572 end
+  // c573 begin
+  {
+    slug: 'run-payroll',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Run a month’s payroll', hi: 'किसी महीने का वेतन चलाएँ' },
+    summary: {
+      en: 'The accountant drafts the month from each person’s salary heads and attendance, checks it, the principal approves it, and it is marked paid with the bank’s reference. A paid month never changes.',
+      hi: 'अकाउंटेंट हर व्यक्ति के वेतन-मद और उपस्थिति से महीना तैयार करता है, जाँचता है, प्रिंसिपल मंज़ूर करते हैं, और बैंक के रेफ़रेंस के साथ “भुगतान हुआ” दर्ज होता है। भुगतान हुआ महीना कभी नहीं बदलता।',
+    },
+    steps: [
+      { en: 'Open “People and salary”. For each person add their heads (basic, allowances, deductions) with the date each starts, say whether provident fund, ESI and professional tax apply, and add their bank details. Staff accounts come in by themselves; use “Add a person” for a cook, driver or guard.', hi: '“People and salary” खोलें। हर व्यक्ति के मद (बेसिक, भत्ते, कटौतियाँ) शुरू होने की तारीख़ के साथ जोड़ें, बताएँ कि प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स लागू हैं या नहीं, और बैंक विवरण जोड़ें। स्टाफ़ खाते अपने-आप आ जाते हैं; रसोइये, ड्राइवर या गार्ड के लिए “Add a person” इस्तेमाल करें।' },
+      { en: 'Open “Run”, choose the month and press “Draft this month”. Anything that stops the month is written in plain words beside the person: a rule NetCyberAI has not typed yet, a professional tax table that is missing, or attendance not closed.', hi: '“Run” खोलें, महीना चुनें और “Draft this month” दबाएँ। जो भी महीने को रोकता है वह व्यक्ति के पास सरल शब्दों में लिखा होता है: ऐसा नियम जो NetCyberAI ने अभी नहीं डाला, प्रोफ़ेशनल टैक्स की तालिका का न होना, या उपस्थिति का बंद न होना।' },
+      { en: 'Loss of pay comes from staff attendance (absent days). If attendance is off, or a person has no login, type their days under “Loss of pay days” with a reason. Add one-off lines (a bonus, a correction of a paid month) under “One-off lines”.', hi: 'वेतन-कटौती (loss of pay) स्टाफ़ उपस्थिति के अनुपस्थित दिनों से आती है। उपस्थिति बंद हो या व्यक्ति का लॉगिन न हो तो “Loss of pay days” में कारण के साथ दिन लिखें। एक-बार की पंक्तियाँ (बोनस, भुगतान हुए महीने का सुधार) “One-off lines” में जोड़ें।' },
+      { en: 'The accountant presses “Check”. The principal opens the month and presses “Approve”. The person who checked cannot approve the same month; the school admin may do either step, never both.', hi: 'अकाउंटेंट “Check” दबाता है। प्रिंसिपल महीना खोलकर “Approve” दबाते हैं। जिसने जाँचा वह उसी महीने को मंज़ूर नहीं कर सकता; स्कूल एडमिन कोई एक चरण कर सकता है, दोनों कभी नहीं।' },
+      { en: 'Press “Download the bank file”, pay in the bank, then type the bank’s reference and press “Mark paid”. Each person now sees their payslip on “My account”.', hi: '“Download the bank file” दबाएँ, बैंक में भुगतान करें, फिर बैंक का रेफ़रेंस लिखकर “Mark paid” दबाएँ। अब हर व्यक्ति अपनी पेस्लिप “My account” में देखता है।' },
+    ],
+    tips: [
+      { en: 'No rate or limit is built in. Provident fund, ESI and professional tax apply only from rules NetCyberAI (or the school, for professional tax) has typed with their source and date. A person flagged for a rule that is missing stops the month; it is never taken as zero.', hi: 'कोई दर या सीमा पहले से नहीं भरी है। प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स केवल उन नियमों से लागू होते हैं जो NetCyberAI (या प्रोफ़ेशनल टैक्स के लिए स्कूल) ने स्रोत और तारीख़ के साथ डाले हैं। जिस नियम का इंतज़ार है उसके लिए चिह्नित व्यक्ति महीने को रोकता है; उसे कभी शून्य नहीं माना जाता।' },
+      { en: 'A paid month cannot be changed. A mistake is put right as a one-off line in the next month. A raise typed late for an earlier paid month comes as an “Arrears” line.', hi: 'भुगतान हुआ महीना बदला नहीं जा सकता। ग़लती अगले महीने की एक-बार की पंक्ति से सुधरती है। पहले के भुगतान हुए महीने की देर से डाली गई वेतन-वृद्धि “Arrears” पंक्ति बनकर आती है।' },
+      { en: 'The bank file is a generic payment list. The format of a particular bank comes later, from that bank’s own document.', hi: 'बैंक फ़ाइल एक सामान्य भुगतान-सूची है। किसी विशेष बैंक का प्रारूप बाद में, उसी बैंक के अपने दस्तावेज़ से आएगा।' },
+    ],
+    start: { href: '/app/payroll', label: { en: 'Payroll', hi: 'पेरोल (Payroll)' } },
+    related: ['staff-check-in', 'read-my-payslip'],
+    keywords: ['payroll', 'salary', 'payslip', 'provident fund', 'pf', 'esi', 'professional tax', 'tds', 'loss of pay', 'bank file', 'वेतन', 'पेरोल'],
+  },
+  {
+    slug: 'read-my-payslip',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Read and print my payslip', hi: 'अपनी पेस्लिप देखें और प्रिंट करें' },
+    summary: {
+      en: 'Once the principal has approved a month, your payslip is on “My account”. You see only your own.',
+      hi: 'प्रिंसिपल के महीना मंज़ूर करने के बाद आपकी पेस्लिप “My account” में होती है। आप केवल अपनी देखते हैं।',
+    },
+    steps: [
+      { en: 'Open “My account”. Under “My payslips” each approved or paid month is listed with what you are paid.', hi: '“My account” खोलें। “My payslips” में हर मंज़ूर या भुगतान हुआ महीना, आपको मिलने वाली राशि के साथ, लिखा होता है।' },
+      { en: 'Press the month. The payslip lists every earning and deduction, the loss of pay with its days, and the net.', hi: 'महीने को दबाएँ। पेस्लिप में हर आय और कटौती, दिनों के साथ वेतन-कटौती, और शुद्ध राशि होती है।' },
+      { en: 'Press “Print or save as PDF” to keep a copy.', hi: 'प्रति रखने के लिए “Print or save as PDF” दबाएँ।' },
+    ],
+    tips: [
+      { en: 'If a figure looks wrong, tell the accountant. A paid month is not changed; the fix comes as a line in the next month.', hi: 'कोई राशि ग़लत लगे तो अकाउंटेंट को बताएँ। भुगतान हुआ महीना नहीं बदलता; सुधार अगले महीने की पंक्ति में आता है।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['run-payroll', 'staff-check-in'],
+    keywords: ['payslip', 'salary slip', 'salary', 'print', 'वेतन पर्ची', 'पेस्लिप'],
+  },
+  // c573 end
   // p5-8c begin
   {
     slug: 'cover-a-class',

@@ -389,7 +389,7 @@ describe('each term carries a reason, dates and an audit row, is never edited, a
     expect(await term(G, { kind: 'price', priceMonthMinor: 25.5, priceYearMinor: 255 })).toEqual({ ok: false, reason: 'price' });
     expect(await term(G, { kind: 'discount', discountBp: 10001 })).toEqual({ ok: false, reason: 'percent' });
     expect(await term(G, { kind: 'minimum', minimumStudents: -1 })).toEqual({ ok: false, reason: 'minimum' });
-    expect(await term(G, { kind: 'complimentary', moduleId: 'payroll', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // not built
+    expect(await term(G, { kind: 'complimentary', moduleId: 'twin', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // not built
     expect(await term(G, { kind: 'complimentary', moduleId: 'help-center', endsOn: day(5) })).toEqual({ ok: false, reason: 'module' }); // always on anyway
     expect(await term(G, { kind: 'complimentary', moduleId: 'events' })).toEqual({ ok: false, reason: 'ends_on' }); // always has a last day
     expect(await term(G, { kind: 'minimum', minimumStudents: 5, startsOn: day(-1) })).toEqual({ ok: false, reason: 'starts_on' });

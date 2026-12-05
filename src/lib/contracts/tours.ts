@@ -52,6 +52,10 @@ export const TOURS = {
   'staff-presence': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   'my-attendance': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   // p5-8b end
+  // c573 begin
+  payroll: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  payslip: { steps: [{ slot: 'body' }] },
+  // c573 end
   // p5-8c begin
   proxy: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   'proxy-covers': { steps: [{ slot: 'body' }, { slot: 'body' }] },

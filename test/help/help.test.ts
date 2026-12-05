@@ -28,6 +28,10 @@ describe('the guides', () => {
       'staff-leave',
       'staff-check-in',
       // p5-8b end
+      // c573 begin
+      'run-payroll',
+      'read-my-payslip',
+      // c573 end
       // p5-8c begin
       'cover-a-class',
       // p5-8c end

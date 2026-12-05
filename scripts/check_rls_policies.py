@@ -364,6 +364,23 @@ ALLOWED_PERMISSIVE = (
         ("staff_presence_consents", "staff_presence_consents_tenant_isolation"),
         ("staff_presence_overrides", "staff_presence_overrides_tenant_isolation"),
         # c572 end
+        # c573 begin
+        # C573: tenant isolation only, narrowed by the RESTRICTIVE policies required below; and two reads of NetCyberAI's own rows (no school).
+        ("payroll_bank_details", "payroll_bank_details_tenant_isolation"),
+        ("payroll_payee_flags", "payroll_payee_flags_tenant_isolation"),
+        ("payroll_payees", "payroll_payees_tenant_isolation"),
+        ("payroll_pt_slabs", "payroll_pt_slabs_tenant_isolation"),
+        ("payroll_run_adjustments", "payroll_run_adjustments_tenant_isolation"),
+        ("payroll_run_events", "payroll_run_events_tenant_isolation"),
+        ("payroll_run_inputs", "payroll_run_inputs_tenant_isolation"),
+        ("payroll_run_lines", "payroll_run_lines_tenant_isolation"),
+        ("payroll_run_payees", "payroll_run_payees_tenant_isolation"),
+        ("payroll_runs", "payroll_runs_tenant_isolation"),
+        ("payroll_salary_lines", "payroll_salary_lines_tenant_isolation"),
+        ("payroll_settings", "payroll_settings_tenant_isolation"),
+        ("payroll_statutory_rules", "payroll_statutory_rules_office_read"),
+        ("payroll_pt_slabs", "payroll_pt_slabs_platform_read"),
+        # c573 end
         # c210-rls begin
         # c210-rls end
         # c210-leave begin
@@ -875,6 +892,54 @@ REQUIRED_RESTRICTIVE = {
     ("staff_presence_overrides", "staff_presence_overrides_by_office"),
     ("audit_log", "audit_presence_rows_own_or_office"),
     # c572 end
+    # c573 begin
+    # C573: payroll is the payroll office's (the accountant, principal and school admin); a person reads their own payslip lines once the month is approved; nobody else.
+    ("payroll_bank_details", "payroll_bank_details_nobody"),
+    ("payroll_settings", "payroll_settings_office"),
+    ("payroll_payees", "payroll_payees_read"),
+    ("payroll_payees", "payroll_payees_insert"),
+    ("payroll_payees", "payroll_payees_update"),
+    ("payroll_salary_lines", "payroll_salary_lines_read"),
+    ("payroll_salary_lines", "payroll_salary_lines_insert"),
+    ("payroll_payee_flags", "payroll_payee_flags_read"),
+    ("payroll_payee_flags", "payroll_payee_flags_insert"),
+    ("payroll_payee_flags", "payroll_payee_flags_update"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_office_read"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_office_insert"),
+    ("payroll_runs", "payroll_runs_read"),
+    ("payroll_runs", "payroll_runs_insert"),
+    ("payroll_runs", "payroll_runs_update"),
+    ("payroll_run_events", "payroll_run_events_read"),
+    ("payroll_run_events", "payroll_run_events_insert"),
+    ("payroll_run_inputs", "payroll_run_inputs_read"),
+    ("payroll_run_inputs", "payroll_run_inputs_insert"),
+    ("payroll_run_inputs", "payroll_run_inputs_update"),
+    ("payroll_run_inputs", "payroll_run_inputs_delete"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_read"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_insert"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_delete"),
+    ("payroll_run_payees", "payroll_run_payees_read"),
+    ("payroll_run_payees", "payroll_run_payees_insert"),
+    ("payroll_run_payees", "payroll_run_payees_delete"),
+    ("payroll_run_lines", "payroll_run_lines_read"),
+    ("payroll_run_lines", "payroll_run_lines_insert"),
+    ("payroll_run_lines", "payroll_run_lines_delete"),
+    ("payroll_settings", "payroll_settings_no_parent"),
+    ("payroll_payees", "payroll_payees_no_parent"),
+    ("payroll_salary_lines", "payroll_salary_lines_no_parent"),
+    ("payroll_statutory_rules", "payroll_statutory_rules_no_parent"),
+    ("payroll_pt_slabs", "payroll_pt_slabs_no_parent"),
+    ("payroll_payee_flags", "payroll_payee_flags_no_parent"),
+    ("payroll_runs", "payroll_runs_no_parent"),
+    ("payroll_run_events", "payroll_run_events_no_parent"),
+    ("payroll_run_inputs", "payroll_run_inputs_no_parent"),
+    ("payroll_run_adjustments", "payroll_run_adjustments_no_parent"),
+    ("payroll_run_payees", "payroll_run_payees_no_parent"),
+    ("payroll_run_lines", "payroll_run_lines_no_parent"),
+    ("payroll_bank_details", "payroll_bank_details_no_parent"),
+    ("audit_log", "audit_payroll_rows_office_or_actor"),
+    ("audit_log", "audit_payroll_rows_office_or_actor"),
+    # c573 end
     # c210-rls begin
     # C210: the four tables the dashboard's registry alone held by role now carry role policies of their own: each
     # role reads and writes them exactly as the app does (the access map is in the migration's header).
