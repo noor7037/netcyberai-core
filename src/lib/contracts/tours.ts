@@ -71,6 +71,9 @@ export const TOURS = {
   'ai-tutors': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   // w16-a3 end
   // p5-8i end
+  // c571-twin begin
+  twin: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c571-twin end
   // p5-8j begin
   'early-warning': { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   // p5-8j end

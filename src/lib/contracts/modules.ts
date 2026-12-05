@@ -170,7 +170,7 @@ const ROWS: readonly Row[] = [
   // W16-A3 end
   { id: 'career', label: 'Career Graph', group: 'ai-intelligence', icon: 'career', roles: OFFICE, phase: 'P7', status: 'spec-v0',
     capabilities: ['From class 9', 'Interests and subject performance → career clusters', 'Stream guidance', 'Counsellor notes'] },
-  { id: 'twin', label: 'Digital Twin', group: 'ai-intelligence', icon: 'twin', roles: OFFICE, phase: 'P7', status: 'spec-v0',
+  { id: 'twin', label: 'Digital Twin', group: 'ai-intelligence', icon: 'twin', roles: OFFICE, phase: 'P7', phaseNote: 'Three what-ifs on the school’s own records (a fee change, hiring teachers, an attendance target), each a range with every assumption and the dates it rests on; no AI model, and too little history is said, never guessed', status: 'partial',
     capabilities: ['What-if simulator on the school’s own data', 'Stated assumptions'] },
   { id: 'automation', label: 'Automation OS', group: 'ai-intelligence', icon: 'automation', roles: OFFICE, phase: 'P7', status: 'spec-v0',
     capabilities: ['Rule builder: trigger → condition → action', 'Prebuilt automations', 'Every run audited', 'Human approval for parent-facing actions'] },
