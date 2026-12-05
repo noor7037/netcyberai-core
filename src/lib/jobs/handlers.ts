@@ -38,7 +38,6 @@ import { LEAD_REPLY_JOB, leadReplyHandler } from '@/lib/leads/reply';
 import { recordHandledTypes } from './handled-types';
 import { jobQueue } from './pg-queue';
 import { runJobs, KICK_BUDGET_MS, RUN_BATCH_CAP, type RunSummary } from './runner';
-import { NIGHTLY_CHECK_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHandler, earlyWarningNightlyHandler } from './school-checks';
 import { AUTOMATION_NIGHTLY_JOB, automationNightlyHandler } from '@/lib/automation/job';
 import { NIGHTLY_CHECK_JOB, PRESENCE_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHandler, earlyWarningNightlyHandler, staffPresenceCloseHandler } from './school-checks';
 import { asSchool } from './school-context';
