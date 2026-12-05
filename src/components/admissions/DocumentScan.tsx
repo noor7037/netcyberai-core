@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent, type ReactNode } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import type { DocumentFields, DocumentKind } from '@/lib/admissions/document-fields';
-import { PHOTO_PICK_ACCEPT, shrinkPhoto } from '@/lib/family/photo-shrink';
+import { IMAGE_PICK_ACCEPT, shrinkImage } from '@/lib/capture/image-shrink';
 import type { MessageKey } from '@/lib/i18n';
 
 // "Scan a document" on the admission form (C566). The office takes a photo of the child's document (or chooses one);
@@ -45,7 +45,7 @@ export function DocumentScan({ id, onRead, busy = false }: { id: string; onRead:
     try {
       let photo: Blob;
       try {
-        photo = await shrinkPhoto(file);
+        photo = await shrinkImage(file);
       } catch {
         setLine({ ok: false, text: t('adm.scan.err.not_a_page') });
         return;
@@ -77,7 +77,7 @@ export function DocumentScan({ id, onRead, busy = false }: { id: string; onRead:
         <label htmlFor={`${id}-gallery`} className={`${TAP} ${reading || busy ? 'pointer-events-none opacity-60' : ''}`}>
           {t('adm.scan.choose')}
         </label>
-        <input id={`${id}-gallery`} data-adm-scan-gallery type="file" accept={PHOTO_PICK_ACCEPT} className="sr-only" disabled={reading || busy} onChange={(e) => void picked(e)} />
+        <input id={`${id}-gallery`} data-adm-scan-gallery type="file" accept={IMAGE_PICK_ACCEPT} className="sr-only" disabled={reading || busy} onChange={(e) => void picked(e)} />
       </div>
       {reading && <p role="status" className="text-sm font-semibold">{t('adm.scan.reading')}</p>}
       {line && (
