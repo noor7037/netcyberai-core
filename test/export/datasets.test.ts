@@ -1,9 +1,9 @@
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
-import { csvCell } from './csv';
-import { DATASETS, DATASET_IDS, buildDatasetQuery, datasetById, mayDownloadData, readDataRange, readFilters } from './datasets';
-import { dataDownload } from './data-download';
-import { presetRange } from './presets';
+import { csvCell } from '@/lib/export/csv';
+import { DATASETS, DATASET_IDS, buildDatasetQuery, datasetById, mayDownloadData, readDataRange, readFilters } from '@/lib/export/datasets';
+import { dataDownload } from '@/lib/export/data-download';
+import { presetRange } from '@/lib/export/presets';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
 
