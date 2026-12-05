@@ -43,8 +43,10 @@ describe('module registry', () => {
     // Homework Recovery (C152, confirmed C153) and Teacher Copilot (C154) left this list when their v1 was built.
     expect(moduleById('teacher-copilot')).toMatchObject({ status: 'live', phase: 'P2' });
     expect(moduleById('recovery')).toMatchObject({ status: 'partial', phase: 'P2' });
+    // Digital Twin (C571) left this list when its v1 was built.
+    expect(moduleById('twin')).toMatchObject({ status: 'partial', phase: 'P7' });
     expect(MODULE_REGISTRY.filter((m) => m.status === 'spec-v0').map((m) => m.id).sort()).toEqual(
-      ['career', 'payroll', 'twin'].sort()
+      ['career', 'payroll'].sort()
     );
     for (const m of MODULE_REGISTRY) expect(m.capabilities.length).toBeGreaterThan(0);
   });

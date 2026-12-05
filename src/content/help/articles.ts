@@ -1136,6 +1136,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['auditor', 'check-up', 'checkup', 'health', 'school health', 'checks', 'audit', 'fix list', 'जाँच', 'सेहत', 'ऑडिट'],
   },
   // p5-8i end
+  // c571-twin begin
+  {
+    slug: 'twin-what-if',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Ask a “what if” about your school', hi: 'अपने स्कूल के बारे में “अगर ऐसा हो तो” पूछें' },
+    summary: {
+      en: 'The Digital Twin answers three questions from your school’s own records: what a fee change would bring in, what hiring teachers does to each teacher’s periods, and what an attendance target needs. Each answer is a range, with every assumption written out.',
+      hi: 'Digital Twin आपके स्कूल के अपने रिकॉर्ड से तीन सवालों के जवाब देता है: फ़ीस बदलने से कितनी आमदनी होगी, शिक्षक रखने से हर शिक्षक के पीरियड कैसे बदलेंगे, और हाज़िरी के लक्ष्य के लिए क्या चाहिए। हर जवाब एक दायरा है, जिसमें हर मान्यता लिखी है।',
+    },
+    steps: [
+      { en: 'Open “Digital Twin” and pick one of the three questions.', hi: '“Digital Twin” खोलें और तीन सवालों में से एक चुनें।' },
+      { en: 'Fill the small form under it: a fee change in percent, how many teachers to add, or the attendance target.', hi: 'उसके नीचे का छोटा फ़ॉर्म भरें: फ़ीस में बदलाव प्रतिशत में, कितने शिक्षक जोड़ने हैं, या हाज़िरी का लक्ष्य।' },
+      { en: 'Press “Show me the range”. The answer has a low and a high figure, what it is based on, every assumption and the dates of the records used.', hi: '“Show me the range” दबाएँ। जवाब में एक कम और एक ज़्यादा आँकड़ा, उसका आधार, हर मान्यता और इस्तेमाल हुए रिकॉर्ड की तारीख़ें होती हैं।' },
+      { en: 'Read “What this does not cover” before you decide anything.', hi: 'कुछ तय करने से पहले “What this does not cover” पढ़ें।' },
+      { en: 'Earlier questions stay at the bottom, each with its assumptions and dates.', hi: 'पिछले सवाल नीचे रहते हैं, हर एक अपनी मान्यताओं और तारीख़ों के साथ।' },
+    ],
+    tips: [
+      { en: 'It is a range from your own history, never a promise. If your records are too short it says so and shows no figure.', hi: 'यह आपके अपने इतिहास से बना दायरा है, कोई वादा नहीं। रिकॉर्ड बहुत छोटे हों तो यह कह देता है और कोई आँकड़ा नहीं दिखाता।' },
+      { en: 'For a fee change you can type your own figure for families who leave in a year; the answer is then marked “Your assumption”.', hi: 'फ़ीस में बदलाव के लिए आप साल में जाने वाले परिवारों का अपना आँकड़ा लिख सकते हैं; तब जवाब पर “Your assumption” लिखा होता है।' },
+      { en: 'Only the principal and the school admin can ask and read. No AI model is used.', hi: 'सिर्फ़ प्रिंसिपल और स्कूल एडमिन पूछ और पढ़ सकते हैं। कोई AI मॉडल इस्तेमाल नहीं होता।' },
+    ],
+    start: { href: '/app/twin', label: { en: 'Digital Twin', hi: 'डिजिटल ट्विन (Digital Twin)' } },
+    related: ['read-the-dashboard', 'school-check-up'],
+    keywords: ['twin', 'digital twin', 'what if', 'simulation', 'fee change', 'hiring', 'attendance target', 'range', 'assumption', 'अगर', 'फ़ीस', 'अनुमान'],
+  },
+  // c571-twin end
   // p5-8j begin
   {
     slug: 'early-warning-flags',

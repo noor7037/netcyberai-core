@@ -45,6 +45,9 @@ describe('the guides', () => {
       // p5-8i begin
       'school-check-up',
       // p5-8i end
+      // c571-twin begin
+      'twin-what-if',
+      // c571-twin end
       // p5-8j begin
       'early-warning-flags',
       // p5-8j end
