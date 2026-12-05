@@ -24,6 +24,7 @@ export default async function SetupMasterSheetPage() {
     <ModulePage
       moduleId="setup"
       help="set-up-your-school"
+      tour="setup"
       title={t(lang, 'msheet.page.title')}
       purpose={t(lang, 'msheet.page.purpose')}
       about={t(lang, 'msheet.page.about')}
