@@ -36,6 +36,7 @@ import AccountPage from '@/app/(school)/app/account/page';
 import StaffPage from '@/app/(school)/app/staff/page';
 import { MyLeavePanel } from '@/components/account/MyLeavePanel';
 import { StaffAccounts } from '@/components/account/StaffAccounts';
+import { StaffCreateLogin } from '@/components/account/StaffCreateLogin';
 import { StaffInvitations } from '@/components/account/StaffInvitations';
 import { TeacherSubjects } from '@/components/staff/TeacherSubjects';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
@@ -906,7 +907,9 @@ describe('on the real schema', () => {
     const step = (who: Who, id: string, body: unknown) => call(who, () => stepLeave(req('POST', `/api/app/staff/leave/${id}`, body), { params: { leaveId: id } }));
     const staffModule = (enabled: boolean, school = A) => db.pg.query(`insert into school_module_entitlements (school_id, module_id, enabled, source) values ($1, 'staff', $2, 'plan') on conflict (school_id, module_id) do update set enabled = excluded.enabled`, [school, enabled]);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const parts = (page: any) => Children.toArray(pageContent(page)).map((k: any) => k.type);
+    // A layout wrapper (C564: Invite staff and Create a login side by side) counts as the panels inside it.
+    const parts = (page: any): unknown[] =>
+      Children.toArray(pageContent(page)).flatMap((k: any) => (k.type === 'div' ? Children.toArray(k.props.children).map((c: any) => c.type) : [k.type]));
 
     it('the migration switches Staff on for every school there is', async () => {
       // The file is found by its name's end: its first part is the version the database recorded.
@@ -995,7 +998,7 @@ describe('on the real schema', () => {
         state.claims = claims(tara);
         expect(parts(await AccountPage())).not.toContain(MyLeavePanel);
         state.claims = claims(principal);
-        expect(parts(await StaffPage({}))).toEqual([StaffInvitations, TeacherSubjects, StaffAccounts]);
+        expect(parts(await StaffPage({}))).toEqual([StaffInvitations, StaffCreateLogin, TeacherSubjects, StaffAccounts]);
       } finally {
         await staffModule(true);
       }
@@ -1004,7 +1007,7 @@ describe('on the real schema', () => {
         expect(parts(await AccountPage())[0], who.role).toBe(MyLeavePanel);
       }
       state.claims = claims(principal);
-      expect(parts(await StaffPage({}))).toEqual([StaffLeaveOffice, StaffInvitations, TeacherSubjects, StaffAccounts]);
+      expect(parts(await StaffPage({}))).toEqual([StaffLeaveOffice, StaffInvitations, StaffCreateLogin, TeacherSubjects, StaffAccounts]);
       state.claims = claims(admin);
       expect(parts(await StaffPage({}))[0]).toBe(StaffLeaveOffice);
       // Staff stays the office's screen: a teacher is shown no part of it.
