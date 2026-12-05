@@ -44,3 +44,8 @@ create policy twin_runs_as_self on twin_runs as restrictive for insert with chec
 insert into school_module_entitlements (school_id, module_id, enabled, source)
 select s.school_id, 'twin', true, 'plan' from schools s
 on conflict (school_id, module_id) do nothing;
+
+-- No parent session reaches these tables (C230-D).
+create policy twin_runs_no_parent on public.twin_runs as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');

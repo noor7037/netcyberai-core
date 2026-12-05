@@ -216,3 +216,17 @@ begin
     perform cron.schedule('automation-nightly', '10 19 * * *', 'select public.automation_nightly_enqueue()');
   end if;
 end $$;
+
+-- No parent session reaches these tables (C230-D).
+create policy automation_rules_no_parent on public.automation_rules as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy automation_runs_no_parent on public.automation_runs as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy automation_cards_no_parent on public.automation_cards as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy automation_drafts_no_parent on public.automation_drafts as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');

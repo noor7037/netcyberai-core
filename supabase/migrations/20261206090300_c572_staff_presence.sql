@@ -254,3 +254,20 @@ begin
     perform cron.schedule('staff-presence-close', '55 18 * * *', 'select public.staff_presence_close_enqueue()');
   end if;
 end $$;
+
+-- No parent session reaches these tables (C230-D).
+create policy staff_presence_config_no_parent on public.staff_presence_config as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy staff_presence_days_no_parent on public.staff_presence_days as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy staff_presence_events_no_parent on public.staff_presence_events as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy staff_presence_consents_no_parent on public.staff_presence_consents as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy staff_presence_overrides_no_parent on public.staff_presence_overrides as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');

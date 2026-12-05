@@ -303,6 +303,19 @@ const APP_USER: Record<string, string> = {
   question_bank: 'DELETE,INSERT,SELECT,UPDATE', // the school's questions (C363): only a draft is removed (row level security)
   paper_generations: 'INSERT,SELECT,UPDATE', // one making of a paper's questions (C362): asked, moved on by its job, never removed
   // aq-2 end
+  // c570-c574 begin
+  automation_rules: 'INSERT,SELECT', // a school's prebuilt rules; UPDATE of enabled/settings is a column grant (C570)
+  automation_runs: 'INSERT,SELECT', // append-only: one row a rule a night (C570)
+  automation_cards: 'INSERT,SELECT', // UPDATE of state/closed_at is a column grant (C570)
+  automation_drafts: 'INSERT,SELECT', // UPDATE of the decision columns is a column grant (C570)
+  twin_runs: 'INSERT,SELECT', // append-only: each question and its answer (C571)
+  career_frameworks: 'SELECT', // platform content, read when adopted (C574)
+  career_clusters: 'SELECT',
+  career_stream_rules: 'SELECT',
+  career_interest_responses: 'INSERT,SELECT', // C574 scaffold
+  career_counsellor_notes: 'INSERT,SELECT', // append-only (C574)
+  career_suggestions: 'INSERT,SELECT,UPDATE', // a decision, once (C574)
+  // c570-c574 end
 };
 
 // The platform role (nca_super) holds what the app's role holds, except here.
@@ -516,6 +529,19 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   question_bank: '', // a school's own questions and papers: the platform role reads nothing here (C362, C363)
   paper_generations: '',
   // aq-2 end
+  // c570-c574 begin
+  automation_rules: '', // a school's own automations: the platform role reads nothing (C570)
+  automation_runs: '',
+  automation_cards: '',
+  automation_drafts: '',
+  twin_runs: '', // a school's own questions (C571)
+  career_frameworks: 'DELETE,INSERT,SELECT,UPDATE', // platform content, typed by NetCyberAI (C574)
+  career_clusters: 'DELETE,INSERT,SELECT,UPDATE',
+  career_stream_rules: 'DELETE,INSERT,SELECT,UPDATE',
+  career_interest_responses: '',
+  career_counsellor_notes: '',
+  career_suggestions: '',
+  // c570-c574 end
 };
 // Every other role that holds anything on a table.
 const OTHER_ROLES: Record<string, Record<string, string>> = {

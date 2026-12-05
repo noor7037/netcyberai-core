@@ -189,3 +189,23 @@ create policy audit_career_rows_office_or_actor on audit_log as restrictive for 
     or current_setting('app.current_role', true) in ('principal', 'school_admin')
     or actor_user_id = (nullif(current_setting('app.current_user_id', true), ''))::uuid
   );
+
+-- No parent session reaches these tables (C230-D).
+create policy career_frameworks_no_parent on public.career_frameworks as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy career_clusters_no_parent on public.career_clusters as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy career_stream_rules_no_parent on public.career_stream_rules as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy career_interest_responses_no_parent on public.career_interest_responses as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy career_counsellor_notes_no_parent on public.career_counsellor_notes as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');
+create policy career_suggestions_no_parent on public.career_suggestions as restrictive for all
+  using (coalesce(current_setting('app.current_role', true), '') <> 'parent')
+  with check (coalesce(current_setting('app.current_role', true), '') <> 'parent');

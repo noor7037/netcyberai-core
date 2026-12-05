@@ -12530,7 +12530,7 @@ export const en = {
   // C571 twin end
   // C574 career
   'moduleOff.career': '“Career Graph” leaves the menu. Nobody can decide a suggestion or add a counsellor note. Suggestions and notes on record are kept.',
-  'tour.career.1.title': 'Switched off until the decisions are made',
+  'tour.career.1.title': 'Off until the decisions are made',
   'tour.career.1.text': 'Career Graph is set up but not switched on. It does not look at any child until the school’s framework and the legal check are done.',
   'tour.career.2.title': 'A person decides',
   'tour.career.2.text': 'When it is on, a rule drafts a suggestion from the child’s own marks and interests. Nothing is seen by a teacher or a parent until you approve it.',
