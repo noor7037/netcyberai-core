@@ -1017,6 +1017,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['leave', 'day off', 'sick leave', 'casual leave', 'approve leave', 'refuse leave', 'withdraw leave', 'chutti', 'chhutti', 'छुट्टी', 'अवकाश'],
   },
   // p5-8b end
+  // c572 begin
+  {
+    slug: 'staff-check-in',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Check in at school, and see your days', hi: 'स्कूल में चेक-इन करें, और अपने दिन देखें' },
+    summary: {
+      en: 'Staff check in and out with the button at the top of every screen, only at the school. The phone’s place is read when you tap, and only the distance is kept. The principal turns it on.',
+      hi: 'स्टाफ़ हर स्क्रीन के ऊपर के बटन से स्कूल में ही चेक-इन और चेक-आउट करता है। फ़ोन की जगह टैप के समय पढ़ी जाती है, और केवल दूरी रखी जाती है। प्रिंसिपल इसे चालू करते हैं।',
+    },
+    steps: [
+      { en: 'The principal opens “Staff presence”, presses “Use this device’s location” while at the school, adjusts the point if needed, chooses the radius (100 metres to start), and presses “Turn on”.', hi: 'प्रिंसिपल “Staff presence” खोलते हैं, स्कूल में रहते हुए “Use this device’s location” दबाते हैं, ज़रूरत हो तो जगह ठीक करते हैं, दायरा चुनते हैं (शुरू में 100 मीटर), और “Turn on” दबाते हैं।' },
+      { en: 'On arrival at school, tap “Check in” at the top of the screen. The first time, read the short notice and press “I agree”. Allow location when the phone asks.', hi: 'स्कूल पहुँचकर स्क्रीन के ऊपर “Check in” टैप करें। पहली बार छोटी सूचना पढ़कर “I agree” दबाएँ। फ़ोन पूछे तो लोकेशन की अनुमति दें।' },
+      { en: 'You see at once if it passed. If you are too far, it says how far, and nothing is marked.', hi: 'तुरंत दिखता है कि हुआ या नहीं। अगर आप बहुत दूर हैं तो लिखा आता है कितनी दूर, और कुछ दर्ज नहीं होता।' },
+      { en: 'When you leave, tap “Check out”. Signing out while checked in also asks for your place; if you are outside the school you are signed out all the same, and it does not count as a check-out.', hi: 'जाते समय “Check out” टैप करें। चेक-इन रहते हुए साइन-आउट करने पर भी जगह माँगी जाती है; अगर आप स्कूल के बाहर हैं तब भी आप साइन-आउट हो जाते हैं, पर वह चेक-आउट नहीं गिना जाता।' },
+      { en: 'Open “My attendance” from the same button to see your month: each day, the times, whether each check was inside the school and how far, and your leave. “Apply for leave” opens the same leave form as “My account”.', hi: 'उसी बटन से “My attendance” खोलें: आपका महीना, हर दिन, समय, हर जाँच स्कूल के अंदर थी या नहीं और कितनी दूर, और आपकी छुट्टी। “Apply for leave” वही फ़ॉर्म खोलता है जो “My account” में है।' },
+    ],
+    tips: [
+      { en: 'Opening the app marks nothing. Only a tap on the Attendance button does. You may turn location off after checking in; nothing is tracked.', hi: 'ऐप खोलने से कुछ दर्ज नहीं होता। केवल Attendance बटन का टैप करता है। चेक-इन के बाद आप लोकेशन बंद कर सकते हैं; कुछ ट्रैक नहीं होता।' },
+      { en: 'The school keeps only the distance, the accuracy, inside or outside, and the time. Never your coordinates.', hi: 'स्कूल केवल दूरी, सटीकता, अंदर या बाहर, और समय रखता है। आपके निर्देशांक कभी नहीं।' },
+      { en: 'A day the school is closed, or a day of approved leave, is never marked absent. The principal can correct a day, with a reason, on “Staff presence”.', hi: 'स्कूल बंद होने का दिन, या मंज़ूर छुट्टी का दिन, कभी अनुपस्थित नहीं गिना जाता। प्रिंसिपल “Staff presence” पर कारण लिखकर किसी दिन को ठीक कर सकते हैं।' },
+    ],
+    start: { href: '/app/my-attendance', label: { en: 'My attendance', hi: 'मेरी उपस्थिति (My attendance)' } },
+    related: ['staff-leave', 'use-my-day'],
+    keywords: ['check in', 'check out', 'staff presence', 'location', 'geofence', 'late', 'absent', 'चेक-इन'],
+  },
+  // c572 end
   // p5-8c begin
   {
     slug: 'cover-a-class',

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getServerSession } from '@/lib/auth/server-session';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 import { StaffAccounts } from '@/components/account/StaffAccounts';
@@ -39,7 +40,15 @@ export default async function StaffPage({ searchParams = {} }: { searchParams?: 
   const { lang } = getLang(session.sub);
   const shown = isStaffShow(searchParams.show) ? searchParams.show : null;
   return (
-    <ModulePage moduleId="staff" help="send-staff-reset-code" tour="staff" title={t(lang, 'staff.page.title')} purpose={t(lang, 'staff.page.purpose')} about={t(lang, 'staff.page.about')} more={<ListExport lists={['staff']} />}>
+    <ModulePage moduleId="staff" help="send-staff-reset-code" tour="staff" title={t(lang, 'staff.page.title')} purpose={t(lang, 'staff.page.purpose')} about={t(lang, 'staff.page.about')} more={
+        <>
+          <ListExport lists={['staff']} />
+          {/* C572: who is at school today, late, absent or on leave: the staff presence register. */}
+          <Link href="/app/staff/presence" data-staff-presence-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-royal underline">
+            {t(lang, 'pres.reg.title')}
+          </Link>
+        </>
+      }>
       <WordsProvider words={pageWords(lang, '/app/staff')}>
       {!leaveOff && shown && <StaffLeaveShown show={shown} />}
       {!leaveOff && <StaffLeaveOffice shownAbove={shown !== null} />}

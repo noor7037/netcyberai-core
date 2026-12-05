@@ -4,6 +4,7 @@ import { runCheckUp } from '@/lib/auditor/run';
 import { recordWeeklyCheckUp } from '@/lib/auditor/store';
 import { runCheck } from '@/lib/early-warning/early-warning';
 import { NIGHTLY_CHECK_JOB } from '@/lib/early-warning/rules';
+import { closeDays, PRESENCE_JOB } from '@/lib/staff/presence';
 import { indiaDate } from '@/lib/time/india';
 import { entitlementsIfOn, schoolOfJob, type AsSchool } from './school-context';
 import { PermanentJobError, type JobHandler } from './types';
@@ -21,7 +22,7 @@ import { PermanentJobError, type JobHandler } from './types';
 //   - A school whose module was switched off, or that became read-only or suspended, after the job was queued is left
 //     as it is: the job does nothing and succeeds. A failure is retried by the queue. Rules only: no language model.
 
-export { NIGHTLY_CHECK_JOB, WEEKLY_CHECK_UP_JOB };
+export { NIGHTLY_CHECK_JOB, WEEKLY_CHECK_UP_JOB, PRESENCE_JOB };
 
 export type CheckOutcome = 'done' | 'already' | 'off';
 type Deps = { asSchool: AsSchool; now?: () => Date; onDone?: (schoolId: string, outcome: CheckOutcome) => void };
@@ -51,6 +52,23 @@ export function auditorWeeklyHandler(deps: Deps): JobHandler {
       if ((await db.query(`select 1 from school_health_runs where school_id = $1 and run_date between $2::date and $3::date limit 1`, [schoolId, weekStart(today), today])).rows[0]) return 'already';
       const checkUp = await runCheckUp(db, { schoolId, userId: NO_PERSON, role: 'principal' }, entitlements, { today });
       return (await recordWeeklyCheckUp(db, schoolId, checkUp)) ? 'done' : 'already';
+    });
+    deps.onDone?.(schoolId, outcome);
+  };
+}
+
+// STAFF PRESENCE, EACH NIGHT (staff_presence.close_day, just after midnight in India, C572): closeDays writes absent for
+// a working day on which a member of staff has no check-in and no approved leave, and on_leave for approved leave. A
+// day the school does not work (its working days and holidays) is never marked. A second run changes nothing. A school
+// that switched it off, or went read-only, after the job was queued is left as it is.
+export function staffPresenceCloseHandler(deps: Deps): JobHandler {
+  return async (job) => {
+    const now = (deps.now ?? (() => new Date()))();
+    const schoolId = schoolOfJob(job, 'date', indiaDate(now));
+    const outcome = await deps.asSchool(schoolId, PRESENCE_JOB, async (db): Promise<CheckOutcome> => {
+      if (!(await entitlementsIfOn(db, schoolId, 'staff'))) return 'off';
+      const done = await closeDays(db, schoolId, now);
+      return done.days > 0 ? 'done' : 'already';
     });
     deps.onDone?.(schoolId, outcome);
   };

@@ -112,6 +112,52 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
     ],
   },
+  // Staff presence (C572): when the school day starts for staff, and when a check-in is late or a person is shown
+  // absent. In the school's own time zone. The switch, the point and the radius are on the Staff presence screen.
+  {
+    moduleId: 'staff',
+    version: 1,
+    check: (v) => (Number(v.late_after_min) > Number(v.absent_after_min) ? [{ key: 'late_after_min', message: 'cannot be more than the minutes after which a person is shown absent' }] : []),
+    fields: [
+      {
+        key: 'start_time',
+        label: 'Staff start time',
+        help: 'When the school day starts for staff, in the school’s own time. A check-in after this time and the grace below is late.',
+        section: 'Staff presence',
+        type: 'time',
+        default: '08:00',
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+      {
+        key: 'late_after_min',
+        label: 'Minutes of grace before late',
+        help: 'A check-in up to this many minutes after the start time is still on time, from 0 to 120.',
+        section: 'Staff presence',
+        type: 'number',
+        default: 0,
+        min: 0,
+        max: 120,
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+      {
+        key: 'absent_after_min',
+        label: 'Minutes after start before absent',
+        help: 'A member of staff with no check-in and no approved leave is shown absent this many minutes after the start time, from 15 to 480, and is marked absent when the day closes at night. A day the school is closed is never marked.',
+        section: 'Staff presence',
+        type: 'number',
+        default: 120,
+        min: 15,
+        max: 480,
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
+    ],
+  },
   // Homework Recovery (C152): who is listed for a catch-up plan.
   {
     moduleId: 'recovery',

@@ -3,6 +3,7 @@ import { withBackendConnection } from '@/lib/auth/db';
 import { clearSessionCookies } from '@/lib/auth/cookies';
 import { verifyAccessToken } from '@/lib/auth/jwt';
 import { accessCookieOf, sessionOf, surfaceForRole, surfaceOfRequest, SURFACES } from '@/lib/auth/surfaces';
+import { parseGeo } from '@/lib/staff/presence-rules';
 import { STEP_UP_COOKIE } from '@/lib/auth/step-up';
 import { TOURS_COOKIE } from '@/lib/contracts/tours';
 import { LANG_COOKIE } from '@/lib/i18n';
@@ -13,6 +14,14 @@ export async function POST(req: NextRequest) {
   const get = (name: string) => req.cookies.get(name)?.value;
   let session = asked ? await sessionOf(get, asked) : null;
   if (!asked) for (const s of SURFACES) session ??= await sessionOf(get, s);
+  // Staff presence (C572): a person who is checked in may send the place of this tap; a good reading inside the school
+  // counts as their check-out. SIGNING OUT IS NEVER BLOCKED: whatever happens here, the session ends below.
+  if (session) {
+    const body = await req.json().catch(() => null);
+    const geo = parseGeo((body as { geo?: unknown } | null)?.geo);
+    // Loaded only when a place was sent: a sign-out with none (every one of a school that has this off) touches nothing of it.
+    if (geo) await import('@/lib/auth/presence-gate').then((m) => m.noteSignOutFor(session, geo)).catch(() => undefined);
+  }
   if (session) {
     await withBackendConnection((client) =>
       client.query(`update sessions set revoked_at = now() where session_id = $1`, [session.sessionId])

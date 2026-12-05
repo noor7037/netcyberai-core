@@ -3,7 +3,7 @@ import { verifyPendingToken } from '@/lib/auth/jwt';
 import { selectSchool } from '@/lib/auth/resolve';
 import { AuthError } from '@/lib/auth/errors';
 import { PENDING_COOKIE } from '@/lib/auth/cookies';
-import { keepSignedIn, signInResponse } from '@/lib/auth/outcome-response';
+import { keepSignedIn, geoOf, signInResponse } from '@/lib/auth/outcome-response';
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (outcome.status !== 'ok') {
       return NextResponse.json({ error: 'unexpected outcome after selection' }, { status: 500 });
     }
-    return await signInResponse(outcome, keepSignedIn(req, body));
+    return await signInResponse(outcome, keepSignedIn(req, body), geoOf(body));
   } catch (err) {
     if (err instanceof AuthError) {
       return NextResponse.json({ error: err.code }, { status: 403 });

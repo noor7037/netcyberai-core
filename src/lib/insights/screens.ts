@@ -108,6 +108,8 @@ export const screenFor = {
   complaints: (show: ComplaintShow) => `/app/complaints?show=${show}`,
   ptmComing: () => `/app/ptm?show=${PTM_SHOW}`,
   staffLeave: (show: StaffShow) => `/app/staff?show=${show}`,
+  // The staff presence register for today (C572).
+  staffPresence: () => '/app/staff/presence?show=today',
   // Proxy Auto opened on today's periods that still need cover: it draws those periods and no others, under a
   // title that says how many of the day's periods they are. (Without the filter it draws the covered periods too.)
   coverToday: () => `/app/proxy?show=${PROXY_SHOW}`,

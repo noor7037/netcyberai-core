@@ -26,6 +26,7 @@ describe('the guides', () => {
       // p5-8a end
       // p5-8b begin
       'staff-leave',
+      'staff-check-in',
       // p5-8b end
       // p5-8c begin
       'cover-a-class',

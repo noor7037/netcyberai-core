@@ -15,7 +15,7 @@ import { agentWords } from '@/components/agent/words';
 import { schoolShellMenu } from '@/components/app-shell/shell-nav';
 import { ToastProvider } from '@/components/ui/Toast';
 import { accessNoticeText, schoolAccessNotice, schoolTrialNotice, trialNoticeText, type AccessNotice, type TrialNotice } from '@/lib/control/billing-notice';
-import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
+import { isModuleEnabled, type SchoolEntitlements } from '@/lib/contracts/entitlements';
 import type { SchoolRole } from '@/lib/contracts/modules';
 import { buildNavigation } from '@/lib/contracts/navigation';
 import { buildQuickAdd } from '@/lib/contracts/quick-add';
@@ -27,6 +27,8 @@ import { logoAddress } from '@/lib/school/logo-file';
 import { storageHealth, type StorageHealth } from '@/lib/observability/storage-health';
 import { showsStorageAlert, StorageAlert } from '@/components/app-shell/StorageAlert';
 import { shellWords } from '@/components/app-shell/shell-words';
+import { AttendanceButton } from '@/components/presence/AttendanceButton';
+import { PRESENCE_ROLES, presenceEnabled } from '@/lib/staff/presence';
 
 // C556: its own installable app with its own sign-in, beside the others on one phone.
 export const metadata = { manifest: '/school.webmanifest' };
@@ -72,8 +74,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   let accessNotice: AccessNotice | null = null;
   // In the free month, for the principal and the school admin: the days left, and the notice from 7 days before (C226).
   let trialNotice: TrialNotice | null = null;
+  // The Attendance button (C572): only for staff of a school that has staff presence on (its point pinned, the switch on).
+  let showAttendance = false;
   try {
-    ({ entitlements, schoolName, logoVersion, theme, personName, viewAs, accessNotice, trialNotice } = await withTenantContext(session!, async (db) => {
+    ({ entitlements, schoolName, logoVersion, theme, personName, viewAs, accessNotice, trialNotice, showAttendance } = await withTenantContext(session!, async (db) => {
       const brand = await loadSchoolBrand(db, schoolId);
       const person = (await db.query(`select display_name from users where user_id = $1`, [session!.sub])).rows[0];
       const imp = session!.impersonation
@@ -90,6 +94,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         // The last reads of this transaction: if one fails, the menu above is still whole and its line is left out.
         accessNotice: await schoolAccessNotice(db, loaded).catch(() => null),
         trialNotice: await schoolTrialNotice(db, schoolId, role).catch(() => null),
+        showAttendance: PRESENCE_ROLES.includes(role) && isModuleEnabled(loaded, 'staff') && (await presenceEnabled(db, schoolId).catch(() => false)),
       };
     }));
   } catch (err) {
@@ -132,6 +137,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         action={
           <span className="flex items-center gap-2">
             {/* The school agent (C546): one tap from every screen. */}
+            {showAttendance && !viewAs && <AttendanceButton />}
             <ModeSwitch mode={mode} lang={lang} />
             <a href="/app/ask" className="inline-flex min-h-[44px] items-center rounded-full bg-tangerine px-4 text-sm font-bold text-slate">{agentWords(lang).title}</a>
             {isTeacher && <ScanButton onDark />}

@@ -19,7 +19,7 @@ export const DASHBOARD_GROUPS: readonly { id: 'today' | 'money' | 'learning' | '
   { id: 'learning', tone: 'azure', facts: ['attendance.present_rate', 'homework.set', 'homework.checked', 'homework.not_done', 'syllabus.coverage', 'followups.open'] },
   { id: 'parents', tone: 'cyan', facts: ['pulse.sent', 'pulse.understood', 'pulse.needs_help', 'messages.total', 'complaints.open', 'notices.waiting', 'ptm.coming', 'events.coming', 'parent_ai.drafts'] },
   // Staff leave and covers (8b, 8c) are here as counts for running the day: never a list of who, never an order of people.
-  { id: 'running', tone: 'sapphire', facts: ['students.active', 'students.waiting_consent', 'admissions.conversion', 'staff.leave_waiting', 'staff.on_leave_today', 'proxy.uncovered_today', 'whatsapp.spend', 'tickets.open'] },
+  { id: 'running', tone: 'sapphire', facts: ['students.active', 'students.waiting_consent', 'admissions.conversion', 'staff.leave_waiting', 'staff.on_leave_today', 'staff.presence_today', 'proxy.uncovered_today', 'whatsapp.spend', 'tickets.open'] },
 ];
 export type DashboardGroupId = (typeof DASHBOARD_GROUPS)[number]['id'];
 
@@ -150,7 +150,7 @@ export function sayValue(lang: Lang, fact: FactResult): string {
   // "x of y" where the whole is part of the number's meaning; a rate's total is its days, said under the number.
   return saysWhole(fact) ? t(lang, 'dash.of', { value: sayNumber(fact.value, fact.unit), total: sayNumber(fact.total as number, fact.unit) }) : sayNumber(fact.value, fact.unit);
 }
-const WITH_WHOLE: readonly FactId[] = ['attendance.classes_marked', 'attendance.classes_unmarked', 'attendance.students_marked', 'homework.checked', 'whatsapp.spend', 'proxy.uncovered_today'];
+const WITH_WHOLE: readonly FactId[] = ['attendance.classes_marked', 'attendance.classes_unmarked', 'attendance.students_marked', 'homework.checked', 'whatsapp.spend', 'proxy.uncovered_today', 'staff.presence_today'];
 // Whether the tile says this fact as "x of y". The screen and the CSV's "Out of" column both ask here.
 // A count out of nothing is said as the count alone: on a day with no period to cover the tile says "0", not "0 of 0".
 const saysWhole = (fact: FactResult): boolean => fact.state === 'ok' && fact.total !== undefined && fact.unit !== 'percent' && WITH_WHOLE.includes(fact.id) && !(fact.unit === 'count' && fact.total === 0);
