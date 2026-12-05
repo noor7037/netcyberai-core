@@ -1,7 +1,9 @@
 import { getServerSession } from '@/lib/auth/server-session';
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 import { StaffAccounts } from '@/components/account/StaffAccounts';
+import { StaffCreateLogin } from '@/components/account/StaffCreateLogin';
 import { StaffInvitations } from '@/components/account/StaffInvitations';
+import { schoolLoginRoles } from '@/lib/auth/school-logins';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { ListExport } from '@/components/export/ListExport';
 import { StaffLeaveOffice } from '@/components/staff/StaffLeaveOffice';
@@ -16,7 +18,8 @@ import { pageWords } from '@/components/app-shell/page-words';
 
 // Staff, for the principal and the school admin: leave (the requests waiting, who is away, recording leave for
 // someone who phoned in; C201), inviting staff (C98), who teaches what with the teachers' proposals (Setup, C231)
-// and the school's staff accounts (C89).
+// and the school's staff accounts (C89). C564: the principal or school admin also creates a colleague's login on the
+// spot, and turns a login off, on again, or deletes it, from the staff accounts list.
 //
 // Leave is the Staff module's own part: it is left out when the school has Staff switched off or its account is
 // paused, and its API refuses in the same way. Inviting colleagues and sending a reset code is running the
@@ -40,9 +43,13 @@ export default async function StaffPage({ searchParams = {} }: { searchParams?: 
       <WordsProvider words={pageWords(lang, '/app/staff')}>
       {!leaveOff && shown && <StaffLeaveShown show={shown} />}
       {!leaveOff && <StaffLeaveOffice shownAbove={shown !== null} />}
-      <StaffInvitations />
+      {/* C564: "Create a login" beside "Invite staff": side by side on a wide screen, one under the other on a phone. */}
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+        <StaffInvitations />
+        <StaffCreateLogin roles={schoolLoginRoles(session.role)} />
+      </div>
       <TeacherSubjects />
-      <StaffAccounts endpoint="/api/app/users" profileBase="/app/staff" />
+      <StaffAccounts endpoint="/api/app/users" profileBase="/app/staff" manage={{ currentUserId: session.sub, actorRole: session.role }} />
       </WordsProvider>
     </ModulePage>
   );

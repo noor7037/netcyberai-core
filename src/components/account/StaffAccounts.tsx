@@ -9,12 +9,26 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { FounderAccountTools } from './FounderAccountTools';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
+import { useStepUp } from '@/components/auth/StepUp';
+import type { MessageKey } from '@/lib/i18n';
 
 // Account list with "send reset code" (C89). Used by principals and school
 // admins for their own school (/app/staff, endpoint /api/app/users) and by
 // super_admin for every account (/control/users, endpoint /api/control/users).
 // A reset emails the person a one-time code; nobody but them ever sees or
 // chooses their password.
+//
+// C564: on the school's own list (`manage`), the principal or school admin can also "Turn off login", "Turn on
+// again" or "Delete login" for a colleague, after a plain in-page confirmation, behind the step-up check. Never for
+// themselves, and a school admin never for a principal (the server says the same, and refuses the last principal).
+
+// Sent by "Create a login" beside the list, so the list reads the accounts again.
+export const STAFF_LOGINS_CHANGED = 'staff-logins-changed';
+// The confirming button of a step that cannot be undone (as in Control's people panel).
+export const DANGER = 'min-h-[44px] rounded-md bg-red-800 px-5 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal disabled:opacity-60';
+type Manage = { currentUserId: string; actorRole: string };
+type LoginAct = 'off' | 'on' | 'delete';
+const ACT_BAD = ['own_account', 'not_allowed', 'last_principal', 'not_found', 'account_not_deleted'];
 
 type Account = {
   userId: string;
@@ -47,6 +61,7 @@ export function StaffAccounts({
   founderTools = false,
   currentUserId,
   profileBase,
+  manage,
 }: {
   endpoint: string;
   showSchools?: boolean;
@@ -56,8 +71,12 @@ export function StaffAccounts({
   // The school's staff list (C235-D): each member of staff's name opens their profile at `${profileBase}/${userId}`
   // (a parent's login, listed here for its reset code, has no staff profile).
   profileBase?: string;
+  // The school's own list (C564): who is signed in and their role, for the login buttons each row may show.
+  manage?: Manage;
 }) {
   const { t } = useWords();
+  const { stepUpFetch } = useStepUp();
+  const [asking, setAsking] = useState<{ userId: string; act: LoginAct } | null>(null);
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -82,7 +101,35 @@ export function StaffAccounts({
 
   useEffect(() => {
     load();
+    const again = () => void load();
+    window.addEventListener(STAFF_LOGINS_CHANGED, again);
+    return () => window.removeEventListener(STAFF_LOGINS_CHANGED, again);
   }, [load]);
+
+  async function actOn(a: Account, act: LoginAct) {
+    setBusy(a.userId);
+    setResult(null);
+    const res = await stepUpFetch(`${endpoint}/${a.userId}`, {
+      method: act === 'delete' ? 'DELETE' : 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      ...(act === 'delete' ? {} : { body: JSON.stringify({ active: act === 'on' }) }),
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
+    setBusy(null);
+    setAsking(null);
+    if (res?.ok) {
+      setResult({ userId: a.userId, ok: true, text: t(`staff.logins.done.${act}` as MessageKey) });
+      await load();
+      return;
+    }
+    // The step-up dialog was closed: nothing was done and nothing needs saying.
+    if (data?.error === 'step_up_required') return;
+    const why = ACT_BAD.includes(data?.error) ? (data.error as string) : null;
+    setResult({ userId: a.userId, ok: false, text: t(why ? (`staff.logins.bad.${why}` as MessageKey) : 'staff.logins.bad') });
+  }
+
+  // Which login buttons a row shows: none for yourself, a parent's login, or (for a school admin) a principal.
+  const canManage = (a: Account) => Boolean(manage) && a.userId !== manage?.currentUserId && a.role !== 'parent' && !(a.role === 'principal' && manage?.actorRole !== 'principal');
 
   async function sendReset(a: Account) {
     setBusy(a.userId);
@@ -177,9 +224,39 @@ export function StaffAccounts({
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:items-end">
                 <Button type="button" variant="outline" disabled={!a.email || busy !== null} onClick={() => sendReset(a)}>
-                  {busy === a.userId ? 'Sending…' : 'Email reset code'}
+                  {busy === a.userId && !asking ? 'Sending…' : 'Email reset code'}
                 </Button>
+                {/* A deleted login (switched off, no email left) has nothing to turn on again. */}
+                {canManage(a) && (a.isActive || a.email) && asking?.userId !== a.userId && (
+                  <div className="flex flex-wrap gap-2 sm:justify-end">
+                    <Button type="button" variant="outline" data-login-act={a.isActive ? 'off' : 'on'} disabled={busy !== null} onClick={() => setAsking({ userId: a.userId, act: a.isActive ? 'off' : 'on' })}>
+                      {t(a.isActive ? 'staff.logins.off' : 'staff.logins.on')}
+                    </Button>
+                    <Button type="button" variant="outline" data-login-act="delete" disabled={busy !== null} onClick={() => setAsking({ userId: a.userId, act: 'delete' })}>
+                      {t('staff.logins.delete')}
+                    </Button>
+                  </div>
+                )}
               </div>
+              {asking?.userId === a.userId && (
+                <div role="group" aria-label={t(`staff.logins.${asking.act}` as MessageKey)} data-login-confirm={asking.act} className="flex w-full flex-col gap-2 rounded-md border-2 border-red-800 p-3 sm:basis-full">
+                  <p className="text-sm font-medium text-slate">{t(`staff.logins.${asking.act}.ask` as MessageKey, { name: a.displayName })}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {asking.act === 'on' ? (
+                      <Button type="button" disabled={busy !== null} onClick={() => actOn(a, 'on')}>
+                        {t('staff.logins.on')}
+                      </Button>
+                    ) : (
+                      <button type="button" disabled={busy !== null} data-login-confirm-go onClick={() => actOn(a, asking.act)} className={DANGER}>
+                        {t(`staff.logins.${asking.act}` as MessageKey)}
+                      </button>
+                    )}
+                    <Button type="button" variant="outline" disabled={busy !== null} onClick={() => setAsking(null)}>
+                      {t('staff.logins.cancel')}
+                    </Button>
+                  </div>
+                </div>
+              )}
               {founderTools && (
                 <div className="w-full sm:basis-full">
                   <FounderAccountTools userId={a.userId} name={a.displayName} isSelf={a.userId === currentUserId} />

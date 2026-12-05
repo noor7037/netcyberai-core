@@ -49,7 +49,7 @@ export const PAGE_WORDS = {
   ],
   '/control/system-settings': ['control.sys.', 'control.m6.sys.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel'],
   '/control/templates': ['tpl.', 'control.m6.tpl.', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.save', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry'],
-  '/control/users': ['sprof.', 'staff.reset.'],
+  '/control/users': ['sprof.', 'staff.reset.', 'staff.logins.'],
   '/control/whatsapp': ['wa.', 'control.m6.wa.', 'control.m6.col.', 'control.m6.testSchool', 'control.m6.reason', 'control.m6.notSaved', 'control.m6.cancel', 'control.m6.loadError', 'control.m6.retry', 'control.m6.noSchools'],
   // The school app's pages that show a component Control shares.
   '/app/exams/*': ['gs.'],
@@ -57,7 +57,8 @@ export const PAGE_WORDS = {
   '/app/settings': ['branding.', 'fee.failed', 'rails.', 'set.off', 'set.on'],
   // The master sheet (C568), the same component as Control's.
   '/app/setup/master-sheet': ['msheet.'],
-  '/app/staff': ['sprof.open', 'staff.reset.'],
+  // C564: the school's own "Create a login" reads the Control dialog's words (login.*) and its own (staff.logins.).
+  '/app/staff': ['sprof.open', 'staff.reset.', 'staff.logins.', 'login.create', 'login.field.', 'login.newPassword', 'login.shared.', 'login.copy', 'login.copied', 'login.share.', 'login.bad'],
   '/design-system/shell/control': ['billing.form.', 'billing.source.', 'moduleOff.', 'modules.', 'school.aiPages.'],
 } as const satisfies Record<string, readonly string[]>;
 
