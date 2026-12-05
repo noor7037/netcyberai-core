@@ -4540,7 +4540,7 @@ const admissionsPipeline = async (page) => {
   await page.locator('[data-adm-open] [data-enquiry][data-stage="visited"]', { hasText: ADM_CHILD }).waitFor({ timeout: 20000 });
   // Admit.
   await card().locator('[data-adm-admit]').click();
-  await card().locator('[data-adm-admit-form] input').first().fill('H-0103');
+  await card().locator('[data-adm-admit-form] input[id^="adm-no-"]').fill('H-0103');
   await card().locator('[data-adm-admit-confirm]').click();
   await page.locator('[data-adm-note]', { hasText: 'is admitted' }).waitFor({ timeout: 20000 });
   await page.locator('[data-adm-waiting] [data-shown-row]', { hasText: ADM_CHILD }).waitFor({ timeout: 30000 });
@@ -4571,6 +4571,32 @@ const admissionsPipelineDone = async () => {
   if (!seen || seen.due !== '1' || seen.quiet !== '1' || !seen.quietRow.includes('Kabir Example Q') || !seen.quietRow.includes('20 days') || !seen.note.includes('5-A’s fee structure') || seen.steps !== 'recorded,note,stage,follow_up,stage') throw new Error(`the screen: ${JSON.stringify(seen)}`);
 };
 // p7-10a end
+// c566-scan begin
+// The admission form's "Scan a document" and the Admit form's photo step (C566): the new-enquiry form open with its
+// scan section, and an enquiry's Admit form open with the scan, the gender and the student photo. Nothing is scanned
+// here (the reading is the route's tests', test/admissions/scan-route.test.ts); the picture is the forms.
+const admissionsScan = async (page) => {
+  await clearAdmissions();
+  await db.pg.exec(`set session_replication_role = replica;
+    insert into admission_enquiries (enquiry_id, school_id, child_name, guardian_name, phone, class_id, source, stage, owner_id, next_follow_up, next_step, created_by, created_at) values
+      ('${ADM_DUE}', '${SCHOOL}', 'Anaya Example D', 'Kavita Example D', '+919800000102', '00000000-0000-4000-8000-0000000c0061', 'phone_call', 'visited', '${PEOPLE.principal.sub}', ${TODAY_SQL}, 'Bring the birth certificate', '${PEOPLE.principal.sub}', now() - interval '3 days');
+    insert into admission_events (school_id, enquiry_id, kind, stage_to, owner_id, by_user, at, n) values
+      ('${SCHOOL}', '${ADM_DUE}', 'recorded', 'visited', '${PEOPLE.principal.sub}', '${PEOPLE.principal.sub}', now() - interval '3 days', 1);
+    set session_replication_role = origin;`);
+  await db.pg.query(`update users set tours_seen = array_append(tours_seen, 'admissions') where user_id = $1 and not ('admissions' = any (tours_seen))`, [PEOPLE.principal.sub]);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-adm-new-open]').click();
+  await page.locator('[data-adm-new] [data-adm-scan]').waitFor({ timeout: 20000 });
+  const card = page.locator('[data-adm-open] [data-enquiry]', { hasText: 'Anaya Example D' });
+  await card.locator('[data-adm-admit]').click();
+  await card.locator('[data-adm-admit-form] [data-adm-scan]').waitFor({ timeout: 20000 });
+  await card.locator('[data-adm-admit-form] [data-adm-photo]').waitFor({ timeout: 20000 });
+  await page.locator('[data-adm-new]').scrollIntoViewIfNeeded();
+};
+const admissionsScanDone = async () => {
+  await clearAdmissions();
+};
+// c566-scan end
 // p7-10b begin
 // The student data check (C222). The principal types what Aadhaar prints for a child of 5-A (an Aadhaar number is
 // refused on the screen first, and nothing is saved), asks a parent about another child's differences (the draft is
@@ -7625,6 +7651,9 @@ const SCREENS = [
   // p7-10a begin
   ['principal', 'app-admissions-pipeline', '/app/admissions', admissionsPipeline, admissionsPipelineDone],
   // p7-10a end
+  // c566-scan begin
+  ['principal', 'app-admissions-scan', '/app/admissions', admissionsScan, admissionsScanDone],
+  // c566-scan end
   // p7-10b begin
   ['principal', 'app-data-check', '/app/students/data-check', dataCheckScreen, dataCheckScreenDone],
   ['teacher', 'app-data-check-teacher', '/app/students/data-check', dataCheckTeacher, dataCheckTeacherDone],

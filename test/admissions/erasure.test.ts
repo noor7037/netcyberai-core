@@ -252,7 +252,7 @@ describe('on the real schema, as the app’s own role', () => {
     // Admit's own record of the student made: its class and state, never the child's name or date of birth.
     const made = rows.filter((r: { event_action: string }) => r.event_action === 'student.create');
     expect(made.length).toBeGreaterThan(0);
-    for (const r of made) expect(Object.keys(r.after_state).sort()).toEqual(['classId', 'fromEnquiry', 'status', 'withAdmissionNo', 'withDob']);
+    for (const r of made) expect(Object.keys(r.after_state).sort()).toEqual(['classId', 'fromEnquiry', 'status', 'withAdmissionNo', 'withDob', 'withGender']);
   });
 
   it('one Aadhaar rule (C223-A answer 6): every free-text column of Admissions refuses what hasAadhaarNumber refuses, and keeps what it keeps', async () => {

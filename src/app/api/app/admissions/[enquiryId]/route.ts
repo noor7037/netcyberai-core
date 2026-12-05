@@ -8,7 +8,7 @@ import { appRoute, jsonError, readJson, ruleError } from '@/lib/frameworks/route
 //   POST  { action: 'outcome', note, stage, nextStep, followUp, reason }   what happened (the tool's "Record what happened")
 //         { action: 'give', ownerId }                                      give it to someone else in the office
 //         { action: 'details', childName, guardianName, phone, classId, source }   correct what was written down
-//         { action: 'admit', admissionNo | null, dob | null }              make the child's student record
+//         { action: 'admit', admissionNo | null, dob | null, gender | null }   make the child's student record
 //   DELETE                                                                 delete it, with its steps (not an admitted one:
 //                                                                          that is the child's record) (C224)
 export async function GET(req: NextRequest, { params }: { params: { enquiryId: string } }) {
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: { enquiryId: 
     const actor = { schoolId: claims.schoolId, userId: claims.sub, role: claims.role };
     const id = params.enquiryId;
     if (b.action === 'admit') {
-      const done = await admit(db, actor, id, { admissionNo: b.admissionNo, dob: b.dob });
+      const done = await admit(db, actor, id, { admissionNo: b.admissionNo, dob: b.dob, gender: b.gender });
       if (done.ok) return NextResponse.json({ studentId: done.studentId, className: done.className, fees: done.fees, monthRaised: done.monthRaised });
       return refused(done.reason);
     }

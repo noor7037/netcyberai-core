@@ -10,7 +10,10 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { admitProposal, enquiryProposal, fillEmpty, type DocumentKind, type NoteLabel } from '@/lib/admissions/document-fields';
 import type { MessageKey } from '@/lib/i18n';
+import { DocumentScan, Filled, scanSummary, type ScanAnswer } from './DocumentScan';
+import { StudentPhoto } from './StudentPhoto';
 import { AdmissionsBoard } from './AdmissionsBoard';
 import { AdmissionsConversion, type ConversionData } from './AdmissionsConversion';
 import { OnlineFormLink } from './OnlineFormLink';
@@ -41,12 +44,27 @@ const sourcesFor = (current: SourceCode): SourceCode[] => (current === 'online' 
 const STAGES: StageCode[] = ['enquiry', 'visit_booked', 'visited', 'form_taken', 'form_submitted', 'admitted', 'not_joining'];
 const MOVABLE = STAGES.filter((s) => s !== 'admitted');
 const isOpen = (s: StageCode) => s !== 'admitted' && s !== 'not_joining';
-const ERRORS = ['child_name', 'guardian_name', 'phone', 'class', 'source', 'owner', 'stage', 'follow_up', 'next_step', 'reason', 'note', 'nothing', 'aadhaar', 'closed', 'admitted', 'admission_no', 'admission_no_taken', 'dob', 'changed'];
+const ERRORS = ['child_name', 'guardian_name', 'phone', 'class', 'source', 'owner', 'stage', 'follow_up', 'next_step', 'reason', 'note', 'nothing', 'aadhaar', 'closed', 'admitted', 'admission_no', 'admission_no_taken', 'dob', 'gender', 'changed'];
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 bg-white px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const DANGER = 'min-h-[44px] rounded-md border border-red-800/30 bg-white px-4 text-sm font-semibold text-red-800 disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 const LINK = 'inline-flex min-h-[44px] items-center font-semibold text-sapphire underline';
 const BLANK = { childName: '', classId: '', guardianName: '', phone: '', source: 'walk_in' as SourceCode, ownerId: '', followUp: '', nextStep: '', note: '' };
+// C566: a scanned document the office chose to keep goes into the child's record as one of these captured documents
+// (an Aadhaar card or a parent's ID is never kept from here; the guardian's ID has its own path on the student page).
+const KEEP_TYPES = ['birth_certificate', 'previous_school_tc', 'previous_report_card', 'address_proof'] as const;
+type KeepType = (typeof KEEP_TYPES)[number];
+const KEEP_OF: Partial<Record<DocumentKind, KeepType>> = { birth_certificate: 'birth_certificate', transfer_certificate: 'previous_school_tc', report_card: 'previous_report_card', other: 'address_proof' };
+type Tell = (ok: boolean, text: string) => void;
+// A photo or document kept after Admit: through the student documents route, with its own checks (the Aadhaar check
+// of what the file shows among them). True when it was saved.
+async function keepFile(studentId: string, file: Blob, docType: string): Promise<boolean> {
+  const form = new FormData();
+  form.append('file', new File([file], docType === 'student_photograph' ? 'student-photo.jpg' : 'document.jpg', { type: 'image/jpeg' }));
+  form.append('docType', docType);
+  const res = await fetch(`/api/app/students/${studentId}/documents`, { method: 'POST', body: form }).catch(() => null);
+  return Boolean(res?.ok);
+}
 
 // A card starts again from what is saved whenever the enquiry changes (its forms hold what is being typed).
 const cardKey = (r: Row) => [r.enquiry_id, r.stage, r.next_follow_up, r.next_step, r.closed_reason, r.owner_id, r.class_id, r.child_name, r.guardian_name, r.phone, r.source].join('|');
@@ -68,6 +86,17 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
   const [form, setForm] = useState(BLANK);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  // The fields of the new-enquiry form a scanned document filled (C566), marked until the form is sent.
+  const [scanned, setScanned] = useState<string[]>([]);
+  const tell: Tell = (ok, text) => setNote({ ok, text });
+  const onEnquiryScan = (answer: ScanAnswer) => {
+    const label = (k: NoteLabel) => t(`adm.scan.note.${k}` as MessageKey);
+    const proposed = enquiryProposal(answer.fields, label, (g) => t(`sdc.gender.${g}` as MessageKey));
+    const { next, filled } = fillEmpty(form, proposed);
+    setForm(next);
+    setScanned((was) => Array.from(new Set([...was, ...(filled as string[])])));
+    return scanSummary(t, filled.length, answer);
+  };
 
   const load = useCallback(async () => {
     const res = await fetch('/api/app/admissions').catch(() => null);
@@ -137,16 +166,23 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               <h2 className="text-base font-bold">{t('adm.new.title')}</h2>
               <InfoTip>{t(data.enquiries.length === 0 ? 'adm.new.first' : 'adm.new.how')}</InfoTip>
             </div>
+            <DocumentScan id="adm-new-scan" busy={busy} onRead={(answer) => onEnquiryScan(answer)} />
             <div className="grid gap-3 sm:grid-cols-2">
-              <Input id="adm-child" label={t('adm.form.child')} maxLength={60} value={form.childName} onChange={(e) => setForm({ ...form, childName: e.target.value })} />
+              <Filled on={scanned.includes('childName')}>
+                <Input id="adm-child" label={t('adm.form.child')} maxLength={60} value={form.childName} onChange={(e) => setForm({ ...form, childName: e.target.value })} />
+              </Filled>
               <Select id="adm-class" label={t('adm.form.class')} value={form.classId} onChange={(e) => setForm({ ...form, classId: e.target.value })}>
                 <option value="">{t('adm.choose')}</option>
                 {data.classes.map((c) => (
                   <option key={c.class_id} value={c.class_id}>{c.name}</option>
                 ))}
               </Select>
-              <Input id="adm-guardian" label={t('adm.form.guardian')} maxLength={60} value={form.guardianName} onChange={(e) => setForm({ ...form, guardianName: e.target.value })} />
-              <Input id="adm-phone" type="tel" inputMode="tel" label={t('adm.form.phone')} maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              <Filled on={scanned.includes('guardianName')}>
+                <Input id="adm-guardian" label={t('adm.form.guardian')} maxLength={60} value={form.guardianName} onChange={(e) => setForm({ ...form, guardianName: e.target.value })} />
+              </Filled>
+              <Filled on={scanned.includes('phone')}>
+                <Input id="adm-phone" type="tel" inputMode="tel" label={t('adm.form.phone')} maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+              </Filled>
               <Select id="adm-source" label={t('adm.form.source')} value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value as SourceCode })}>
                 {SOURCES.map((s) => (
                   <option key={s} value={s}>{t(`adm.source.${s}` as MessageKey)}</option>
@@ -161,7 +197,9 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               <Input id="adm-follow-up" type="date" label={t('adm.form.followUp')} min={data.today} value={form.followUp} onChange={(e) => setForm({ ...form, followUp: e.target.value })} />
               <Input id="adm-next-step" label={t('adm.form.nextStep')} maxLength={120} value={form.nextStep} onChange={(e) => setForm({ ...form, nextStep: e.target.value })} />
               <div className="sm:col-span-2">
-                <Textarea id="adm-note" label={t('adm.form.note')} helperText={t('adm.form.noAadhaar')} rows={2} maxLength={500} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+                <Filled on={scanned.includes('note')}>
+                  <Textarea id="adm-note" label={t('adm.form.note')} helperText={t('adm.form.noAadhaar')} rows={scanned.includes('note') ? 5 : 2} maxLength={500} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
+                </Filled>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -170,12 +208,12 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
                 data-adm-record
                 disabled={busy || !form.childName.trim() || !form.guardianName.trim() || !form.phone.trim() || !form.classId || !owner}
                 className={PRIMARY}
-                onClick={() => void send('/api/app/admissions', { ...form, ownerId: owner, followUp: form.followUp || null, nextStep: form.nextStep || null, note: form.note || null }, () => t('adm.recorded'), () => { setForm(BLANK); setAdding(false); })}
+                onClick={() => void send('/api/app/admissions', { ...form, ownerId: owner, followUp: form.followUp || null, nextStep: form.nextStep || null, note: form.note || null }, () => t('adm.recorded'), () => { setForm(BLANK); setScanned([]); setAdding(false); })}
               >
                 {t('adm.new.record')}
               </button>
               {data.enquiries.length > 0 && (
-                <button type="button" className={TAP} onClick={() => setAdding(false)}>
+                <button type="button" className={TAP} onClick={() => { setAdding(false); setScanned([]); }}>
                   {t('adm.cancel')}
                 </button>
               )}
@@ -232,7 +270,7 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               ) : (
                 <ul className="flex flex-col gap-3">
                   {open.map((r) => (
-                    <EnquiryCard key={cardKey(r)} r={r} data={data} busy={busy} send={send} words={words} />
+                    <EnquiryCard key={cardKey(r)} r={r} data={data} busy={busy} send={send} tell={tell} words={words} />
                   ))}
                 </ul>
               )}
@@ -242,7 +280,7 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
                 <summary className="flex min-h-[44px] cursor-pointer items-center text-base font-bold">{t('adm.closed.title', { count: closed.length })}</summary>
                 <ul className="mt-3 flex flex-col gap-3">
                   {closed.map((r) => (
-                    <EnquiryCard key={cardKey(r)} r={r} data={data} busy={busy} send={send} words={words} />
+                    <EnquiryCard key={cardKey(r)} r={r} data={data} busy={busy} send={send} tell={tell} words={words} />
                   ))}
                 </ul>
               </details>
@@ -271,11 +309,16 @@ function ListedRow({ kind, r, words, line }: { kind: 'due' | 'quiet'; r: Row; wo
 }
 
 // One enquiry: what is known, "Record what happened", "Admit", give it to someone, and its steps.
-function EnquiryCard({ r, data, busy, send, words }: { r: Row; data: Data; busy: boolean; send: Send; words: Words }) {
+function EnquiryCard({ r, data, busy, send, tell, words }: { r: Row; data: Data; busy: boolean; send: Send; tell: Tell; words: Words }) {
   const { t, tCount, lang } = words;
   const fresh = { note: '', stage: r.stage === 'admitted' ? ('enquiry' as StageCode) : r.stage, nextStep: r.next_step ?? '', followUp: r.next_follow_up ?? '', reason: r.closed_reason ?? '' };
   const [o, setO] = useState(fresh);
-  const [admitting, setAdmitting] = useState<{ admissionNo: string; dob: string } | null>(null);
+  const [admitting, setAdmitting] = useState<{ admissionNo: string; dob: string; gender: string } | null>(null);
+  // C566: what Admit keeps beside the record: the passport photo, and a scanned document the office chose to keep.
+  const [photo, setPhoto] = useState<Blob | null>(null);
+  const [doc, setDoc] = useState<{ blob: Blob; keepable: boolean; type: KeepType; keep: boolean } | null>(null);
+  const [scanned, setScanned] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [steps, setSteps] = useState<Step[] | null>(null);
   const [fix, setFix] = useState({ childName: r.child_name ?? '', guardianName: r.guardian_name ?? '', phone: r.phone ?? '', classId: r.class_id, source: r.source });
@@ -301,6 +344,43 @@ function EnquiryCard({ r, data, busy, send, words }: { r: Row; data: Data; busy:
       a.fees ? t('adm.fees.on', { class: a.className, year: a.fees.academic_year, from: dayIn(lang, a.fees.effective_from) }) : t('adm.fees.none', { class: a.className }),
       a.fees ? t(a.monthRaised ? 'adm.fees.raiseAgain' : 'adm.fees.next', { class: a.className }) : '',
     ].filter(Boolean).join(' ');
+  const onAdmitScan = (answer: ScanAnswer, blob: Blob) => {
+    if (!admitting) return '';
+    const { next, filled } = fillEmpty(admitting, admitProposal(answer.fields));
+    setAdmitting(next);
+    setScanned((was) => Array.from(new Set([...was, ...(filled as string[])])));
+    const keepable = !answer.aadhaarNotCopied && answer.document !== 'aadhaar_card' && answer.document !== 'parent_id';
+    setDoc({ blob, keepable, type: KEEP_OF[answer.document] ?? 'address_proof', keep: false });
+    return scanSummary(t, filled.length, answer);
+  };
+  const closeAdmit = () => {
+    setAdmitting(null);
+    setPhoto(null);
+    setDoc(null);
+    setScanned([]);
+  };
+  const admit = async () => {
+    if (!admitting) return;
+    let made: Admitted | null = null;
+    let said = '';
+    const ok = await send(`/api/app/admissions/${r.enquiry_id}`, { action: 'admit', admissionNo: admitting.admissionNo || null, dob: admitting.dob || null, gender: admitting.gender || null }, (got) => {
+      made = got as unknown as Admitted;
+      said = admitted(made);
+      return said;
+    });
+    const student = made as Admitted | null;
+    if (!ok || !student) return;
+    const keep: [Blob, string][] = [];
+    if (photo) keep.push([photo, 'student_photograph']);
+    if (doc?.keep && doc.keepable) keep.push([doc.blob, doc.type]);
+    if (keep.length === 0) return;
+    setSaving(true);
+    tell(true, `${said} ${t('adm.photo.saving')}`);
+    const saved = await Promise.all(keep.map(([blob, type]) => keepFile(student.studentId, blob, type)));
+    setSaving(false);
+    const lines = keep.map(([, type], i) => t(type === 'student_photograph' ? (saved[i] ? 'adm.photo.saved' : 'adm.photo.notSaved') : saved[i] ? 'adm.keep.saved' : 'adm.keep.notSaved'));
+    tell(saved.every(Boolean), [said, ...lines].join(' '));
+  };
 
   return (
     <li id={`enquiry-${r.enquiry_id}`} data-enquiry={r.enquiry_id} data-stage={r.stage} data-erased={r.erased_on ? '' : undefined} className="flex min-w-0 scroll-mt-4 flex-col gap-2 rounded-md border border-slate/10 p-3">
@@ -353,21 +433,50 @@ function EnquiryCard({ r, data, busy, send, words }: { r: Row; data: Data; busy:
       {isOpen(r.stage) && (
         <div className="flex flex-col gap-2">
           {!admitting ? (
-            <button type="button" data-adm-admit disabled={busy} className={`${TAP} self-start`} onClick={() => setAdmitting({ admissionNo: '', dob: '' })}>
+            <button type="button" data-adm-admit disabled={busy || saving} className={`${TAP} self-start`} onClick={() => setAdmitting({ admissionNo: '', dob: '', gender: '' })}>
               {t('adm.admit.open')}
             </button>
           ) : (
             <div data-adm-admit-form className="flex flex-col gap-3 rounded-md border border-slate/10 p-3">
               <p>{t('adm.admit.how', { child: r.child_name ?? '', class: r.class_name })}</p>
+              <DocumentScan id={`adm-scan-${r.enquiry_id}`} busy={busy} onRead={onAdmitScan} />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input id={`adm-no-${r.enquiry_id}`} label={t('adm.admit.no')} maxLength={40} value={admitting.admissionNo} onChange={(e) => setAdmitting({ ...admitting, admissionNo: e.target.value })} />
-                <Input id={`adm-dob-${r.enquiry_id}`} type="date" label={t('adm.admit.dob')} max={data.today} value={admitting.dob} onChange={(e) => setAdmitting({ ...admitting, dob: e.target.value })} />
+                <Filled on={scanned.includes('dob')}>
+                  <Input id={`adm-dob-${r.enquiry_id}`} type="date" label={t('adm.admit.dob')} max={data.today} value={admitting.dob} onChange={(e) => setAdmitting({ ...admitting, dob: e.target.value })} />
+                </Filled>
+                <Filled on={scanned.includes('gender')}>
+                  <Select id={`adm-gender-${r.enquiry_id}`} label={t('students.gender.label')} value={admitting.gender} onChange={(e) => setAdmitting({ ...admitting, gender: e.target.value })}>
+                    <option value="">{t('sdc.gender.not_given')}</option>
+                    {(['male', 'female', 'transgender'] as const).map((g) => (
+                      <option key={g} value={g}>{t(`sdc.gender.${g}`)}</option>
+                    ))}
+                  </Select>
+                </Filled>
               </div>
+              {doc?.keepable && (
+                <div data-adm-keep className="flex flex-col gap-2 rounded-md border border-slate/10 p-3 sm:flex-row sm:items-end">
+                  <label className="flex min-h-[44px] items-center gap-2 text-sm font-semibold">
+                    <input type="checkbox" className="h-5 w-5" checked={doc.keep} onChange={(e) => setDoc({ ...doc, keep: e.target.checked })} />
+                    {t('adm.keep.label')}
+                  </label>
+                  {doc.keep && (
+                    <div className="sm:max-w-xs">
+                      <Select id={`adm-keep-type-${r.enquiry_id}`} label={t('adm.keep.type')} value={doc.type} onChange={(e) => setDoc({ ...doc, type: e.target.value as KeepType })}>
+                        {KEEP_TYPES.map((k) => (
+                          <option key={k} value={k}>{t(`adm.keep.type.${k}` as MessageKey)}</option>
+                        ))}
+                      </Select>
+                    </div>
+                  )}
+                </div>
+              )}
+              <StudentPhoto id={`adm-photo-${r.enquiry_id}`} disabled={busy || saving} onChange={setPhoto} />
               <div className="flex flex-wrap gap-2">
-                <button type="button" data-adm-admit-confirm disabled={busy} className={PRIMARY} onClick={() => void send(`/api/app/admissions/${r.enquiry_id}`, { action: 'admit', admissionNo: admitting.admissionNo || null, dob: admitting.dob || null }, (got) => admitted(got as unknown as Admitted))}>
+                <button type="button" data-adm-admit-confirm disabled={busy || saving} className={PRIMARY} onClick={() => void admit()}>
                   {t('adm.admit.confirm', { class: r.class_name })}
                 </button>
-                <button type="button" className={TAP} onClick={() => setAdmitting(null)}>
+                <button type="button" className={TAP} onClick={closeAdmit}>
                   {t('adm.cancel')}
                 </button>
               </div>
