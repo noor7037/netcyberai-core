@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import type { MessageKey } from '@/lib/i18n';
@@ -12,9 +13,19 @@ export type ExportListName = 'students' | 'staff' | 'classes';
 
 export function ListExport({ lists, status }: { lists: readonly ExportListName[]; status?: string }) {
   const { t } = useT();
+  // Optional days (C567): the students recorded, or the staff who joined, in these days. Both or neither; the server
+  // refuses anything else. A class list has no date, so its links carry none.
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const range = from !== '' && to !== '' && from <= to;
+  const dated = lists.some((l) => l !== 'classes');
   const href = (list: ExportListName, format: 'xlsx' | 'csv') => {
     const q = new URLSearchParams({ format });
     if (list === 'students' && status) q.set('status', status);
+    if (list !== 'classes' && range) {
+      q.set('from', from);
+      q.set('to', to);
+    }
     return `/api/app/${list}/export?${q.toString()}`;
   };
   return (
@@ -26,6 +37,19 @@ export function ListExport({ lists, status }: { lists: readonly ExportListName[]
         {t('xport.download')}
       </summary>
       <div className="absolute left-0 z-20 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-1 rounded-md border border-slate/10 bg-white p-2 shadow-lg">
+        {dated && (
+          <div className="flex flex-wrap items-end gap-2 px-3 pb-1 pt-1" data-export-range>
+            <label className="flex flex-col text-xs font-semibold text-slate/80">
+              {t('xport.from')}
+              <input type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="mt-1 min-h-[44px] rounded border border-slate/20 px-2 text-sm text-slate" />
+            </label>
+            <label className="flex flex-col text-xs font-semibold text-slate/80">
+              {t('xport.to')}
+              <input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="mt-1 min-h-[44px] rounded border border-slate/20 px-2 text-sm text-slate" />
+            </label>
+            <p className="w-full text-xs text-slate/70">{t('xport.rangeHint')}</p>
+          </div>
+        )}
         {lists.map((list) => {
           const name = t(`xport.list.${list}` as MessageKey);
           return (

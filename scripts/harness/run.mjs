@@ -2343,6 +2343,35 @@ const reportsHindiDone = async (page) => {
   if (problems.length) throw new Error(`reports in Hindi: ${problems.join('; ')}`);
 };
 // p5-8h end
+// Download data (C567): every dataset is asked for by its address on the harness database (so each SQL text is run
+// against the real schema), each answer is a CSV with a byte order mark and a header, and one audit row is written
+// for each, with no filter value in it.
+let downloadSeen = null;
+const dataDownloadScreen = async (page) => {
+  await page.locator('[data-data-download]').waitFor({ timeout: 60000 });
+  const ids = await page.locator('[data-dataset]').evaluateAll((els) => els.map((e) => e.getAttribute('data-dataset')));
+  const before = Number((await db.pg.query(`select count(*)::int as n from audit_log where school_id = $1 and event_action = 'data_download.downloaded'`, [SCHOOL])).rows[0].n);
+  const answers = {};
+  for (const id of ids) {
+    const res = await page.request.get(`${base}/api/app/reports/download?dataset=${id}&from=2023-01-01&to=2030-12-31`);
+    const body = await res.body();
+    answers[id] = { status: res.status(), bom: body.length > 3 && body[0] === 0xef && body[1] === 0xbb && body[2] === 0xbf, lines: body.toString('utf8').split('\r\n').length - 1 };
+  }
+  const refused = (await page.request.get(`${base}/api/app/reports/download?dataset=students&from=2026-01-01`)).status();
+  downloadSeen = { ids, before, answers, refused };
+};
+const dataDownloadDone = async () => {
+  const s = downloadSeen;
+  if (!s) throw new Error('the Download data screen was not read');
+  const after = Number((await db.pg.query(`select count(*)::int as n from audit_log where school_id = $1 and event_action = 'data_download.downloaded'`, [SCHOOL])).rows[0].n);
+  const problems = [];
+  if (s.ids.length !== 15) problems.push(`${s.ids.length} datasets offered`);
+  for (const [id, a] of Object.entries(s.answers)) if (a.status !== 200 || !a.bom || a.lines < 1) problems.push(`${id}: ${JSON.stringify(a)}`);
+  if (s.refused !== 400) problems.push(`a half range answered ${s.refused}`);
+  if (after - s.before !== s.ids.length) problems.push(`${after - s.before} audit rows for ${s.ids.length} downloads`);
+  downloadSeen = null;
+  if (problems.length) throw new Error(`download data: ${problems.join('; ')}`);
+};
 // p5-8i begin
 // School Health Auditor v1 (C208). A brand-new school's first visit: no check-up yet, and what one does. Then the
 // principal runs the day's first check-up on the illustrative school, sees the checks that need attention with their
@@ -7553,6 +7582,7 @@ const SCREENS = [
   ['principal', 'app-reports', '/app/reports', reportsScreen, reportsScreenDone],
   ['principal', 'app-reports-accountant', '/app/reports', reportsAsAccountant, reportsAsAccountantDone],
   ['principal', 'app-reports-hindi', '/app/reports?report=absentees&range=30d', reportsHindi, reportsHindiDone],
+  ['principal', 'app-data-download', '/app/reports/download', dataDownloadScreen, dataDownloadDone],
   // p5-8h end
   // p5-8i begin
   ['principal', 'app-school-auditor-first', '/app/school-auditor', auditorFirst],

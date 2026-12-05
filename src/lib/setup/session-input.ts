@@ -26,3 +26,14 @@ export function parseSessionInput(body: unknown): { ok: true; value: SessionInpu
   if (b.endDate <= b.startDate) return { ok: false, code: 'session_order' };
   return { ok: true, value: { label, startDate: b.startDate, endDate: b.endDate } };
 }
+
+// The session to offer when the principal adds one (C567), so nothing has to be typed for the usual case: an Indian school
+// year, 1 April to 31 March, named like 2026-27. The first one is the year that today falls in; after that, the year
+// right after the latest one the school has.
+export function suggestSession(today: string, latestEnd: string | null): SessionInput {
+  const [y, m] = today.split('-').map(Number);
+  let startYear = m >= 4 ? y : y - 1;
+  // A latest session ending in January to March (the usual) is followed by the April of that year; one ending later, by the next year's.
+  if (latestEnd && isRealDate(latestEnd)) startYear = Number(latestEnd.slice(0, 4)) + (Number(latestEnd.slice(5, 7)) <= 3 ? 0 : 1);
+  return { label: `${startYear}-${String((startYear + 1) % 100).padStart(2, '0')}`, startDate: `${startYear}-04-01`, endDate: `${startYear + 1}-03-31` };
+}
