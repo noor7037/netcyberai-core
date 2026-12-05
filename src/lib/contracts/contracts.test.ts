@@ -44,7 +44,7 @@ describe('module registry', () => {
     expect(moduleById('teacher-copilot')).toMatchObject({ status: 'live', phase: 'P2' });
     expect(moduleById('recovery')).toMatchObject({ status: 'partial', phase: 'P2' });
     expect(MODULE_REGISTRY.filter((m) => m.status === 'spec-v0').map((m) => m.id).sort()).toEqual(
-      ['automation', 'career', 'payroll', 'twin'].sort()
+      ['career', 'payroll', 'twin'].sort()
     );
     for (const m of MODULE_REGISTRY) expect(m.capabilities.length).toBeGreaterThan(0);
   });

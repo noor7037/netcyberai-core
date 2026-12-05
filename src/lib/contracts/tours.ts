@@ -137,6 +137,9 @@ export const TOURS = {
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  automation: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c570 end
   // c235d begin
   // A member of staff's profile (C235-D): what the record holds, and the papers on it.
   'staff-profile': { steps: [{ slot: 'body' }, { slot: 'primary' }] },
