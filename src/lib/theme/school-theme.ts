@@ -91,3 +91,12 @@ export function paletteFor(id: SchoolThemeId, dark: boolean) {
   };
 }
 export const CLASSIC_CHART = chartSeries;
+
+// C565: something printed that is shown inside the school app (the student ID card) keeps the light token colours on
+// screen too, whatever the school's theme or dark mode: every colour variable the themes set is reset to 'initial'
+// on it, so each utility falls back to its own token (tailwind.config.ts reads var(--x, <token>)).
+export function lightPaperVars(): Record<string, string> {
+  const keys = new Set<string>();
+  for (const id of SCHOOL_THEME_IDS) for (const k of [...Object.keys(themeVars(id)), ...Object.keys(darkVars(id))]) if (k.startsWith('--')) keys.add(k);
+  return { ...Object.fromEntries([...keys].map((k) => [k, 'initial'])), colorScheme: 'light' };
+}

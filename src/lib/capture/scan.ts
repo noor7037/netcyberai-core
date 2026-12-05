@@ -1,6 +1,7 @@
 import { withSuperAdminBypass, withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
 import { signedDocumentUrl } from './storage';
+import { describeShape, payloadShape } from './qr-payload';
 
 export const SCAN_PURPOSES = ['lookup', 'gate_entry', 'exam_verify', 'event_checkin', 'library', 'lab'] as const;
 export type ScanPurpose = (typeof SCAN_PURPOSES)[number];
@@ -50,9 +51,12 @@ export async function resolveQrScan(
   tokenFromPayload: (payload: string) => string | null
 ): Promise<ScanOutcome> {
   const token = tokenFromPayload(payload);
+  // C565: an unknown scan also logs the payload's SHAPE (its form, length, spaces), never its value, in the free-text
+  // device_hint column, so a scan that keeps failing can be understood without a migration.
+  const unknownHint = `${describeShape(payloadShape(payload))} ${deviceHint ?? ''}`.trim().slice(0, 300);
 
   if (!token) {
-    await logScan(claims.schoolId, claims.sub, null, null, purpose, 'unknown_token', deviceHint);
+    await logScan(claims.schoolId, claims.sub, null, null, purpose, 'unknown_token', unknownHint);
     return { result: 'unknown_token' };
   }
 
@@ -65,7 +69,7 @@ export async function resolveQrScan(
   });
 
   if (!tokenRow) {
-    await logScan(claims.schoolId, claims.sub, null, null, purpose, 'unknown_token', deviceHint);
+    await logScan(claims.schoolId, claims.sub, null, null, purpose, 'unknown_token', unknownHint);
     return { result: 'unknown_token' };
   }
 
