@@ -66,6 +66,9 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // p5-8h end
   // Digital Twin (C571): switched off, nobody asks a question.
   ['twin/run', 'twin'],
+  // Automation OS (C570): switched off, no rule is changed and no draft is decided.
+  ['automation/rules/*', 'automation'],
+  ['automation/drafts/*', 'automation'],
   // p5-8i begin
   // School Health Auditor (C208): switched off, nobody runs a check-up.
   ['school-auditor', 'school-auditor'],
@@ -262,6 +265,9 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // p5-8h end
   // The last twenty questions of the Digital Twin (C571).
   ['twin/runs', 'twin'],
+  // Automation OS rules and runs (C570).
+  ['automation/rules', 'automation'],
+  ['automation/runs', 'automation'],
   // p5-8i begin
   // The latest check-up and the last ones, for the principal and the school admin (C208).
   ['school-auditor', 'school-auditor'],
