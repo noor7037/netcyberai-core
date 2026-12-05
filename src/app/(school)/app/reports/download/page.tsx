@@ -36,6 +36,7 @@ export default async function DownloadDataPage() {
     <ModulePage
       moduleId="reports"
       help="run-a-report"
+      tour="reports"
       title={t(lang, 'dx.page.title')}
       purpose={t(lang, 'dx.page.purpose')}
       about={t(lang, 'dx.page.about')}
