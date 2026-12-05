@@ -215,11 +215,12 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     summary: { en: 'Each card carries a QR code that opens that student’s record for staff of your school only.', hi: 'हर कार्ड पर एक QR कोड होता है जो केवल आपके स्कूल के स्टाफ़ के लिए उस विद्यार्थी का रिकॉर्ड खोलता है।' },
     steps: [
       { en: 'Open “Students”, open the student, and press “ID card”.', hi: '“Students” खोलें, विद्यार्थी को खोलें और “ID card” दबाएँ।' },
-      { en: 'Press “Issue ID card”. The card appears with its QR code.', hi: '“Issue ID card” दबाएँ। कार्ड अपने QR कोड के साथ दिखता है।' },
-      { en: 'Press “Print” and print it on card paper.', hi: '“Print” दबाएँ और इसे कार्ड पेपर पर प्रिंट करें।' },
-      { en: 'To use it: press “Scan” in the app and point the phone’s camera at the card. The student’s record opens.', hi: 'उपयोग के लिए: ऐप में “Scan” दबाएँ और फ़ोन का कैमरा कार्ड की ओर करें। विद्यार्थी का रिकॉर्ड खुल जाता है।' },
-      { en: 'Card lost? Open the same page and press “Report lost / revoke”. The old QR code stops working at once.', hi: 'कार्ड खो गया? वही पेज खोलें और “Report lost / revoke” दबाएँ। पुराना QR कोड तुरंत बंद हो जाता है।' },
-      { en: 'To give a new card, press “Reissue (invalidates current card)” and print again.', hi: 'नया कार्ड देने के लिए “Reissue (invalidates current card)” दबाएँ और फिर प्रिंट करें।' },
+      { en: 'Choose one of the five card designs. The preview shows the front and the back at the real card size. The principal’s or school admin’s choice is kept for the whole school.', hi: 'पाँच कार्ड डिज़ाइन में से एक चुनें। झलक में कार्ड का आगे और पीछे का हिस्सा असली नाप में दिखता है। प्रधानाचार्य या स्कूल एडमिन की पसंद पूरे स्कूल के लिए रहती है।' },
+      { en: 'Press “Issue ID card”. The card appears with its small QR code.', hi: '“Issue ID card” दबाएँ। कार्ड अपने छोटे QR कोड के साथ दिखता है।' },
+      { en: 'Press “Print” and print it on card paper. For a whole class, press “Print cards for a class”, choose the class, issue any missing cards, and print: the cards come at their exact size, several to an A4 sheet.', hi: '“Print” दबाएँ और इसे कार्ड पेपर पर प्रिंट करें। पूरी कक्षा के लिए “Print cards for a class” दबाएँ, कक्षा चुनें, बाकी कार्ड जारी करें और प्रिंट करें: कार्ड असली नाप में, एक A4 शीट पर कई आते हैं।' },
+      { en: 'To use it: press “Scan” in the app and point the phone’s camera at the card. If the camera does not open, press “Take a photo of the card”. The phone’s own camera or Google Lens also opens the card; staff who are signed in then see the student.', hi: 'उपयोग के लिए: ऐप में “Scan” दबाएँ और फ़ोन का कैमरा कार्ड की ओर करें। कैमरा न खुले तो “Take a photo of the card” दबाएँ। फ़ोन का अपना कैमरा या Google Lens भी कार्ड खोल देता है; साइन इन किया हुआ स्टाफ़ तब विद्यार्थी को देखता है।' },
+      { en: 'Card lost? Open the same page and press “Report lost / cancel”. The old QR code stops working at once.', hi: 'कार्ड खो गया? वही पेज खोलें और “Report lost / cancel” दबाएँ। पुराना QR कोड तुरंत बंद हो जाता है।' },
+      { en: 'To give a new card, press “Reissue (the current card stops working)” and print again.', hi: 'नया कार्ड देने के लिए “Reissue (the current card stops working)” दबाएँ और फिर प्रिंट करें।' },
     ],
     tips: [
       { en: 'A card from another school, or a revoked one, shows a message and opens nothing.', hi: 'किसी दूसरे स्कूल का या रद्द किया गया कार्ड केवल एक संदेश दिखाता है और कुछ नहीं खोलता।' },

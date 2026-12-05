@@ -11,7 +11,11 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const payload = typeof body?.payload === 'string' ? body.payload : '';
   const purpose: ScanPurpose = SCAN_PURPOSES.includes(body?.purpose) ? body.purpose : 'lookup';
-  const deviceHint = typeof body?.deviceHint === 'string' ? body.deviceHint.slice(0, 200) : null;
+  // C565: how the code was read (live camera, a photo of the card, or typed), kept with the device so a failing scan
+  // can be told apart by method.
+  const source = ['camera', 'photo', 'manual'].includes(body?.source) ? `${body.source}: ` : '';
+  const ua = typeof body?.deviceHint === 'string' ? body.deviceHint.slice(0, 200) : '';
+  const deviceHint = source || ua ? `${source}${ua}`.slice(0, 220) : null;
 
   try {
     const outcome = await resolveQrScan(guard.claims, payload, purpose, deviceHint, qrPayloadToToken);

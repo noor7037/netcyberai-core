@@ -71,6 +71,25 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
         editableBy: OFFICE,
         affectsExistingRecords: false,
       },
+      // C565: the student ID card's design, chosen on the ID card page and remembered for the whole school.
+      {
+        key: 'id_card_template',
+        label: 'Student ID card design',
+        help: 'The design printed on every student ID card. Change it on any student\'s ID card page, where you can see it first.',
+        section: 'ID cards',
+        type: 'select',
+        default: 'classic',
+        options: [
+          { value: 'classic', label: 'Classic navy and gold' },
+          { value: 'band', label: 'Modern colour band' },
+          { value: 'minimal', label: 'Minimal white' },
+          { value: 'lanyard', label: 'Upright lanyard' },
+          { value: 'heritage', label: 'Heritage crest' },
+        ],
+        required: true,
+        editableBy: OFFICE,
+        affectsExistingRecords: false,
+      },
     ],
   },
   // Attendance (C146): how far back the office may enter or correct a day.
