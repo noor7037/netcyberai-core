@@ -69,6 +69,7 @@ export type ProfileId =
   | 'exams.mark'
   | 'exams.write_questions'
   | 'students.register_ocr'
+  | 'admissions.document_read'
   | 'school_agent.plan';
 export type Capability = 'text' | 'speech_to_text' | 'moderation' | 'text_to_speech' | 'realtime';
 // `audience`: a family profile counts against the family's daily cap; a school profile's limit is the school's own
@@ -164,6 +165,12 @@ export const PROFILES: readonly AiProfile[] = [
   // reader's chain (a vision chain on the school side), and keeps its own switch, prompt and limits. The office reads
   // it while waiting, so its chain gets the reader's time. Nothing it returns is saved until the office imports it.
   { id: 'students.register_ocr', carriesChildWords: true, capability: 'text', audience: 'school', callMs: 90_000, chainFrom: 'exams.read_pages', needs: ['vision'] },
+  // C566: one photo of a child's admission document (a birth certificate, a TC or report card, a parent's ID), read into
+  // the admission form's EMPTY fields for the office to check (src/lib/admissions/document-read.ts). It reads a child's
+  // name, date of birth and address, so only a provider cleared for children may serve it. Like the register reader it
+  // runs on the marking page reader's vision chain until Control gives it its own. A photo the server's own OCR reads
+  // as an Aadhaar card is never sent to it.
+  { id: 'admissions.document_read', carriesChildWords: true, capability: 'text', audience: 'school', callMs: 60_000, chainFrom: 'exams.read_pages', needs: ['vision'] },
   // C546: the school agent's planner (src/lib/agent/loop.ts). It reads the school's own data through the school app's
   // routes, as the person asking, and writes a JSON plan of those routes; students reach it as tokens, never by name.
   // It describes children's school records, so only a provider cleared for minors may serve it. It follows
