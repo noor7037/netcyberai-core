@@ -77,6 +77,10 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   ['early-warning/**', 'early-warning'],
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // Career Graph (C574): spec-v0, so not in the standard plan; each route calls checkModuleAccess itself, then the platform switch.
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -266,6 +270,10 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // The flags a person may read, with their reasons, evidence and what was done (C209).
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // The suggestions a person may read (C574).
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin

@@ -48,6 +48,9 @@ describe('the guides', () => {
       // p5-8j begin
       'early-warning-flags',
       // p5-8j end
+      // c574 begin
+      'career-graph',
+      // c574 end
       // c210-rls begin
       // c210-rls end
       // c210-leave begin

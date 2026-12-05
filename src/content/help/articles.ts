@@ -1166,6 +1166,30 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['early warning', 'flag', 'at risk', 'attendance', 'absent', 'homework', 'needs help', 'check now', 'chetavni', 'चेतावनी', 'संकेत', 'अनुपस्थित'],
   },
   // p5-8j end
+  // c574 begin
+  {
+    slug: 'career-graph',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Career Graph: decide a career suggestion', hi: 'Career Graph: करियर सुझाव पर फ़ैसला करें' },
+    summary: {
+      en: 'Career Graph drafts career suggestions from a child’s own marks and interests, from class 9, using only a framework the school has adopted. A person approves or rejects each draft with a note. It is switched off until the school’s framework and the legal check are done.',
+      hi: 'Career Graph कक्षा 9 से बच्चे के अपने अंकों और रुचियों से करियर सुझाव का मसौदा बनाता है, केवल स्कूल के अपनाए ढाँचे से। हर मसौदे को कोई व्यक्ति टिप्पणी के साथ मंज़ूर या अस्वीकार करता है। स्कूल का ढाँचा और क़ानूनी जाँच पूरी होने तक यह बंद रहता है।',
+    },
+    steps: [
+      { en: 'Open “Career Graph” from the menu. While it is switched off the page says so, and shows nothing about any child.', hi: 'मेनू से “Career Graph” खोलें। बंद रहने पर पेज यही बताता है और किसी बच्चे के बारे में कुछ नहीं दिखाता।' },
+      { en: 'When it is on, read each draft under “Drafts to decide”: the cluster, and “What it rests on”, the child’s own marks and interests.', hi: 'चालू होने पर “Drafts to decide” में हर मसौदा पढ़ें: करियर समूह, और “What it rests on”, यानी बच्चे के अपने अंक और रुचियाँ।' },
+      { en: 'Write a note saying why, then press “Approve” or “Reject”. A note is required.', hi: 'वजह बताती टिप्पणी लिखें, फिर “Approve” या “Reject” दबाएँ। टिप्पणी ज़रूरी है।' },
+    ],
+    tips: [
+      { en: 'A child’s marks are read only against that child’s own earlier marks, never against classmates.', hi: 'बच्चे के अंक केवल उसी के पहले के अंकों से देखे जाते हैं, कभी सहपाठियों से नहीं।' },
+      { en: 'A teacher or a parent sees a suggestion only after it is approved.', hi: 'कोई शिक्षक या अभिभावक सुझाव को मंज़ूर होने के बाद ही देखता है।' },
+    ],
+    start: { href: '/app/career', label: { en: 'Career Graph', hi: 'Career Graph' } },
+    related: ['early-warning-flags', 'needs-help-queue'],
+    keywords: ['career', 'stream', 'counsellor', 'class 9', 'suggestion', 'करियर'],
+  },
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin

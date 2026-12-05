@@ -356,6 +356,19 @@ ALLOWED_PERMISSIVE = (
         ("early_warning_flags", "early_warning_flags_tenant_isolation"),
         ("early_warning_actions", "early_warning_actions_tenant_isolation"),
         # p5-8j end
+        # c574 begin
+        # C574 Career scaffold: platform content (no school_id) is written by nca_super and read by school roles only
+        # when its framework is adopted; the per-student tables are tenant isolation narrowed by RESTRICTIVE policies.
+        ("career_frameworks", "career_frameworks_platform_all"),
+        ("career_clusters", "career_clusters_platform_all"),
+        ("career_stream_rules", "career_stream_rules_platform_all"),
+        ("career_frameworks", "career_frameworks_school_read"),
+        ("career_clusters", "career_clusters_school_read"),
+        ("career_stream_rules", "career_stream_rules_school_read"),
+        ("career_interest_responses", "career_interest_responses_tenant_isolation"),
+        ("career_counsellor_notes", "career_counsellor_notes_tenant_isolation"),
+        ("career_suggestions", "career_suggestions_tenant_isolation"),
+        # c574 end
         # c210-rls begin
         # c210-rls end
         # c210-leave begin
@@ -850,6 +863,15 @@ REQUIRED_RESTRICTIVE = {
     ("early_warning_actions", "early_warning_actions_as_self"),
     ("audit_log", "audit_early_warning_rows_office_or_actor"),
     # p5-8j end
+    # c574 begin
+    ("career_interest_responses", "career_interest_responses_office"),
+    ("career_counsellor_notes", "career_counsellor_notes_office"),
+    ("career_counsellor_notes", "career_counsellor_notes_as_self"),
+    ("career_suggestions", "career_suggestions_readers"),
+    ("career_suggestions", "career_suggestions_made_as_draft"),
+    ("career_suggestions", "career_suggestions_decided_by_office"),
+    ("audit_log", "audit_career_rows_office_or_actor"),
+    # c574 end
     # c210-rls begin
     # C210: the four tables the dashboard's registry alone held by role now carry role policies of their own: each
     # role reads and writes them exactly as the app does (the access map is in the migration's header).
