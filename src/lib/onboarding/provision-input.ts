@@ -10,7 +10,10 @@ export const MAX_STUDENT_CSV_CHARS = 2_000_000;
 // The columns of the students list. name, class and section are needed; the guardian's phone links a guardian.
 export const PROVISION_STUDENT_COLUMNS = ['name', 'class', 'section', 'guardian_phone', 'guardian_name', 'admission_no', 'roll_no', 'dob'] as const;
 
-export type ProvisionTeacher = { name: string; email: string; className: string };
+// `role`: the master sheet (C568) may invite office and accounts staff too; the form's list is always teachers.
+export const SHEET_INVITE_ROLES = ['teacher', 'school_admin', 'accountant', 'academic_coordinator'] as const;
+export type SheetInviteRole = (typeof SHEET_INVITE_ROLES)[number];
+export type ProvisionTeacher = { name: string; email: string; className: string; role?: SheetInviteRole };
 export type ProvisionSession = { label: string; startDate: string; endDate: string };
 
 // The body the screen posts.
@@ -25,6 +28,10 @@ export type ProvisionRequest = {
   principal: { name: string; email: string };
   teachers: ProvisionTeacher[];
   studentsCsv: string;
+  // The master sheet (C568): the exact classes to make ("5-A", "5-C"), in place of grades × sections, and the
+  // subjects the school teaches. The form sends neither.
+  classes?: string[];
+  subjects?: string[];
   // Set when the founder chose "add to the existing school" after a name match.
   existingSchoolId?: string | null;
   // true: everything is checked and counted in a transaction that is then undone.

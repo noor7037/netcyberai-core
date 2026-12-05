@@ -44,7 +44,8 @@ const nextConfig = {
     // function; this controls whether the module is bundled at all.
     // pdfkit (src/lib/pdf/unicode-pdf.ts, W17-B5) is kept external for the same reason: it reads its own files by a
     // __dirname-relative path, which a webpack bundle breaks.
-    serverComponentsExternalPackages: ['tesseract.js', 'tesseract.js-core', 'pdfkit'],
+    // exceljs (the master sheet's template and upload, C568) is loaded on the server only, when a sheet is handled.
+    serverComponentsExternalPackages: ['tesseract.js', 'tesseract.js-core', 'pdfkit', 'exceljs'],
     outputFileTracingIncludes: {
       '/api/**/*': [
         './node_modules/tesseract.js/src/worker-script/**',

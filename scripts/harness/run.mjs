@@ -7714,6 +7714,30 @@ const SCREENS = [
   ['principal', 'app-setup-sessions', '/app/setup/sessions', setupSessionsScreen, setupSessionsDone],
   ['principal', 'app-setup-subjects', '/app/setup/subjects', setupSubjectsScreen, setupSubjectsDone],
   ['principal', 'app-setup-promotion', '/app/setup/promotion', setupPromotionScreen, setupPromotionDone],
+  // c568 begin
+  // Setup → Set up from one sheet (C568): three tabs uploaded as CSV files and checked (a dry run: nothing is kept),
+  // so the picture shows the counts a tab and what Apply would add.
+  [
+    'principal',
+    'app-setup-master-sheet',
+    '/app/setup/master-sheet',
+    async (page) => {
+      page.setDefaultTimeout(30000);
+      const csv = (name, text) => ({ name: `Harness school - ${name}.csv`, mimeType: 'text/csv', buffer: Buffer.from(text) });
+      await page.locator('[data-master-sheet-file]').setInputFiles([
+        csv('Classes', 'Class,Section\n9,D\n'),
+        csv('Teachers', 'Name,Email,Role,Class teacher of\nNila Bose,nila@harness.example,teacher,9-D\n'),
+        csv('Students', 'Name,Class,Section,Guardian phone\nOm Das,9,D,9800000201\nPia Sen,9,D,9800000202\n'),
+      ]);
+      await page.locator('[data-master-sheet-check]').click();
+      await page.locator('[data-master-sheet-result="preview"]').waitFor({ timeout: 30000 });
+    },
+    async () => {
+      const kept = (await db.pg.query(`select count(*)::int as n from classes where school_id = $1 and name = '9-D'`, [SCHOOL])).rows[0].n;
+      if (kept !== 0) throw new Error(`the check kept a class: ${kept}`);
+    },
+  ],
+  // c568 end
   ['principal', 'app-my-day-setup', '/app/my-day', setupMyDay, setupMyDayDone],
   ['founder', 'control-school-setup', `/control/schools/${SCHOOL}`, setupInControl, setupInControlDone],
   ['principal', 'app-staff-teacher-subjects', '/app/staff', staffSubjects, staffSubjectsDone],
