@@ -106,6 +106,9 @@ describe('the guides', () => {
       // c225 end
       // c226 begin
       // c226 end
+      // c570 begin
+      'automation-approvals',
+      // c570 end
       // c235d begin
       'attach-documents',
       // c235d end

@@ -1576,6 +1576,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  {
+    slug: 'automation-approvals',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Switch on an Automation rule and approve its messages', hi: 'ऑटोमेशन का नियम चालू करें और उसके संदेश मंज़ूर करें' },
+    summary: {
+      en: 'A prebuilt rule runs each night after midnight and makes work for people: a card for a teacher, and a message for the family that waits for the principal. Nothing goes to a family until the principal approves it.',
+      hi: 'पहले से बना नियम हर रात आधी रात के बाद चलता है और लोगों के लिए काम बनाता है: शिक्षक के लिए कार्ड, और परिवार के लिए संदेश जो प्रिंसिपल का इंतज़ार करता है। प्रिंसिपल के मंज़ूर करने तक परिवार को कुछ नहीं जाता।',
+    },
+    steps: [
+      { en: 'Open “Automation” from the menu. Under “Rules”, press “Turn on” for “A student absent 3 school days in a row”.', hi: 'मेनू से “Automation” खोलें। “Rules” में “A student absent 3 school days in a row” के आगे “Turn on” दबाएँ।' },
+      { en: 'The rule runs tonight after midnight. For each student absent 3 school days in a row it makes a card for the class teacher, which shows on their “My Day”, and a message for the family.', hi: 'नियम आज रात आधी रात के बाद चलता है। लगातार 3 स्कूली दिन अनुपस्थित हर विद्यार्थी के लिए वह कक्षा शिक्षक का कार्ड बनाता है, जो उनके “My Day” पर दिखता है, और परिवार के लिए एक संदेश।' },
+      { en: 'The principal opens “Approvals”, reads each message, and presses “Approve” or “Reject”.', hi: 'प्रिंसिपल “Approvals” खोलते हैं, हर संदेश पढ़ते हैं, और “Approve” या “Reject” दबाते हैं।' },
+      { en: 'After “Approve”, the WhatsApp gate checks the family’s consent, opt-outs and quiet hours. If it holds a message back, the page says why.', hi: '“Approve” के बाद WhatsApp गेट परिवार की सहमति, रोक और शांत घंटे जाँचता है। संदेश रोकने पर पेज कारण बताता है।' },
+      { en: 'Open “Runs” to see when each rule ran, what it found and what it made.', hi: '“Runs” खोलकर देखें कि हर नियम कब चला, उसे क्या मिला और उसने क्या बनाया।' },
+    ],
+    tips: [
+      { en: 'The principal and the school admin can turn a rule on or off. Only the principal can approve or reject a message.', hi: 'प्रिंसिपल और स्कूल एडमिन नियम चालू या बंद कर सकते हैं। संदेश को केवल प्रिंसिपल मंज़ूर या नामंज़ूर कर सकते हैं।' },
+      { en: 'A family is told once in 7 days for the same student, whether by this rule or by “Tell the family” in Attendance.', hi: 'एक ही विद्यार्थी के लिए परिवार को 7 दिन में एक बार बताया जाता है, चाहे इस नियम से या Attendance के “Tell the family” से।' },
+      { en: 'The card goes away by itself when the child is back in school.', hi: 'बच्चे के स्कूल लौटते ही कार्ड अपने आप हट जाता है।' },
+    ],
+    start: { href: '/app/automation', label: { en: 'Automation', hi: 'ऑटोमेशन (Automation)' } },
+    related: ['early-warning-flags', 'send-a-notice'],
+    keywords: ['automation', 'rule', 'absent', 'absent 3 days', 'approve', 'approval', 'draft', 'whatsapp', 'ऑटोमेशन', 'नियम', 'अनुपस्थित', 'मंज़ूरी'],
+  },
+  // c570 end
   // c235d begin
   {
     slug: 'attach-documents',

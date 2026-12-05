@@ -88,6 +88,9 @@ export const TODAY_CARD_TYPES = [
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  'automation-absent-streak',
+  // c570 end
 ] as const;
 export type TodayCardType = (typeof TODAY_CARD_TYPES)[number];
 

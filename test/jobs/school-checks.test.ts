@@ -178,7 +178,8 @@ describe('the session a check runs in is reachable from the job runner only', ()
 
   it('only the jobs folder opens it, and nothing a request reaches imports the jobs that use it', () => {
     expect(importing(/\bwithSchoolJobContext\b/)).toEqual(['src/lib/auth/db.ts', 'src/lib/jobs/school-context.ts']);
-    expect(importing(/from '(@\/lib\/jobs|\.)\/school-context'/)).toEqual(['src/lib/jobs/school-checks.ts', 'src/lib/jobs/handlers.ts'].sort());
+    // C570: Automation's nightly job (src/lib/automation/job.ts and the engine it runs) is a job of the same kind.
+    expect(importing(/from '(@\/lib\/jobs|\.)\/school-context'/)).toEqual(['src/lib/jobs/school-checks.ts', 'src/lib/jobs/handlers.ts', 'src/lib/automation/job.ts', 'src/lib/automation/engine.ts'].sort());
     expect(importing(/from '(@\/lib\/jobs|\.)\/school-checks'/)).toEqual(['src/lib/jobs/handlers.ts']);
     // The job's name is set in one place only.
     expect(importing(/set_config\('app\.current_job'/)).toEqual(['src/lib/auth/db.ts']);

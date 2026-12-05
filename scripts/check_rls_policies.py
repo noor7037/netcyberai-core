@@ -434,6 +434,13 @@ ALLOWED_PERMISSIVE = (
         # c225 begin
         ("rte_claim_receipts", "rte_claim_receipts_tenant_isolation"),
         # c225 end
+        # c570 begin
+        # C570: Automation OS. Tenant isolation, narrowed by the RESTRICTIVE policies required below.
+        ("automation_rules", "automation_rules_tenant_isolation"),
+        ("automation_runs", "automation_runs_tenant_isolation"),
+        ("automation_cards", "automation_cards_tenant_isolation"),
+        ("automation_drafts", "automation_drafts_tenant_isolation"),
+        # c570 end
         # c226 begin
         # C226: the free month. Tenant isolation, narrowed to the principal and the school admin by the RESTRICTIVE
         # policy required below; the app role holds SELECT only, so a school never writes it.
@@ -1040,6 +1047,22 @@ REQUIRED_RESTRICTIVE = {
     ("rte_claim_receipts", "rte_claim_receipts_finance"),
     ("rte_claim_receipts", "rte_claim_receipts_recorded_as_self"),
     # c225 end
+    # c570 begin
+    # C570: rules, runs and drafts are the principal's and the school admin's; a teacher reads only their own cards; the nightly
+    # job writes runs, cards and drafts; only the principal decides a draft, in their own name.
+    ("automation_rules", "automation_rules_office"),
+    ("automation_rules", "automation_rules_set_as_self"),
+    ("automation_rules", "automation_rules_changed_as_self"),
+    ("automation_runs", "automation_runs_office"),
+    ("automation_runs", "automation_runs_written_by_job"),
+    ("automation_cards", "automation_cards_readers"),
+    ("automation_cards", "automation_cards_made_by_job"),
+    ("automation_cards", "automation_cards_closed_by_job"),
+    ("automation_drafts", "automation_drafts_office"),
+    ("automation_drafts", "automation_drafts_written_by_job"),
+    ("automation_drafts", "automation_drafts_decided_by_principal"),
+    ("audit_log", "audit_automation_rows_office_or_actor"),
+    # c570 end
     # c226 begin
     # C226: a school's free month, and its audit rows, are read by its principal and school admin only.
     ("school_trials", "school_trials_office"),

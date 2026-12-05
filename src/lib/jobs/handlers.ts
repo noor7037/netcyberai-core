@@ -39,6 +39,7 @@ import { recordHandledTypes } from './handled-types';
 import { jobQueue } from './pg-queue';
 import { runJobs, KICK_BUDGET_MS, RUN_BATCH_CAP, type RunSummary } from './runner';
 import { NIGHTLY_CHECK_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHandler, earlyWarningNightlyHandler } from './school-checks';
+import { AUTOMATION_NIGHTLY_JOB, automationNightlyHandler } from '@/lib/automation/job';
 import { asSchool } from './school-context';
 import { PENDING_SWEEP_JOB, pendingSweepHandler } from './pending-sweep';
 import { supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
@@ -93,6 +94,8 @@ export function productionHandlers(): Record<string, JobHandler> {
     [NIGHTLY_CHECK_JOB]: earlyWarningNightlyHandler({ asSchool }),
     // Early each Monday in India, one job a school with the auditor on: the week's check-up, the same way (C210).
     [WEEKLY_CHECK_UP_JOB]: auditorWeeklyHandler({ asSchool }),
+    // C570: each night at 00:40 in India, one job a school with Automation OS on: the rules it switched on, in the school's own session, with no person. Cards and drafts only; nothing is sent.
+    [AUTOMATION_NIGHTLY_JOB]: automationNightlyHandler({ asSchool }),
     // Each hour: every school's record documents sent and never confirmed, older than 15 minutes, are removed (C237).
     [PENDING_SWEEP_JOB]: pendingSweepHandler({ platform, storage: supabaseFileStorage, storageWorks: async () => (await storageHealth()) === 'ok' }),
     // W2 (C316): the AI smoke test, and preparing chapters' explanations for review one line per run.

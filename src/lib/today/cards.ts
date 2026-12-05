@@ -597,6 +597,22 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  {
+    // Automation OS (C570): the class teacher's own cards from the nightly rule "absent 3 days": "Call or check on <child>:
+    // absent 3 days". Row level security gives a teacher the cards that are theirs and no others; a card closes when the
+    // child is back in school. The link is the child's own page, which a teacher may open for their own classes.
+    type: 'automation-absent-streak',
+    moduleId: 'automation',
+    roles: ['teacher'],
+    async load(db, ctx) {
+      const { listOpenCards } = await import('@/lib/automation/store');
+      return (await listOpenCards(db as never, ctx.schoolId, ctx.userId)).map((c): TodayCard => ({
+        id: `automation-absent-streak:${c.studentId}`, type: 'automation-absent-streak', moduleId: 'automation', state: 'todo', count: c.days, subject: c.studentName, href: `/app/students/${c.studentId}`,
+      }));
+    },
+  },
+  // c570 end
 ];
 
 // Which providers are this person's: their role, and a module the school has on.
