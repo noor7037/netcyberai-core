@@ -95,6 +95,31 @@ const PEOPLE = {
 
 // Every screen moved onto ModulePage in P1c-2, plus the two dashboards.
 // `prepare` runs in the page before the picture (choose a class, and so on).
+// C565: the student ID card with a card issued, in one of the five designs (the principal's pick is saved for the
+// school, so each screen picks its own); the class print page after issuing the class's missing cards.
+const idCardIn = (template) => async (page) => {
+  await page.locator('[data-id-card-picker]').waitFor({ timeout: 20000 });
+  if (!(await page.locator('[data-id-card-qr]').count())) {
+    await page.locator('[data-id-card-issue]').click();
+    await page.locator('[data-id-card-qr]').first().waitFor({ timeout: 15000 });
+  }
+  await page.click(`[data-id-card-template="${template}"]`);
+  await page.locator(`[data-id-card="${template}"]`).first().waitFor({ timeout: 10000 });
+  await page.waitForTimeout(800);
+  await page.locator('button[aria-label="Dismiss"]').first().click({ timeout: 3000 }).catch(() => undefined); // the "saved" toast
+  await page.waitForTimeout(500);
+};
+const classIdCards = async (page) => {
+  const issue = page.locator('[data-class-cards-issue]');
+  if (await issue.count()) {
+    await issue.click();
+    await page.locator('[data-class-cards-issue]').waitFor({ state: 'detached', timeout: 15000 });
+  }
+  await page.locator('[data-class-cards-preview]').waitFor({ timeout: 15000 });
+  await page.waitForTimeout(800);
+  await page.locator('button[aria-label="Dismiss"]').first().click({ timeout: 3000 }).catch(() => undefined);
+  await page.waitForTimeout(500);
+};
 const chooseClass = async (page) => {
   await page.selectOption('select', { label: '5-A' }).catch(() => undefined);
   await page.waitForTimeout(800);
@@ -7412,7 +7437,12 @@ const SCREENS = [
   ['principal', 'app-students', '/app/students'],
   ['principal', 'app-students-read-register', '/app/students/read-register', registerPage],
   ['principal', 'app-student-profile', `/app/students/${STUDENT}`],
-  ['principal', 'app-student-id-card', `/app/students/${STUDENT}/id-card`],
+  ['principal', 'app-student-id-card', `/app/students/${STUDENT}/id-card`, idCardIn('classic')],
+  ['principal', 'app-student-id-card-band', `/app/students/${STUDENT}/id-card`, idCardIn('band')],
+  ['principal', 'app-student-id-card-minimal', `/app/students/${STUDENT}/id-card`, idCardIn('minimal')],
+  ['principal', 'app-student-id-card-lanyard', `/app/students/${STUDENT}/id-card`, idCardIn('lanyard')],
+  ['principal', 'app-student-id-card-heritage', `/app/students/${STUDENT}/id-card`, idCardIn('heritage')],
+  ['principal', 'app-student-id-cards-class', `/app/students/id-cards?class=${CLASS_5A}`, classIdCards],
   ['principal', 'app-admissions', '/app/admissions'],
   ['principal', 'app-attendance', '/app/attendance', chooseClass],
   ['principal', 'app-fees', '/app/fees', feesSetup, feesSetupDone],
