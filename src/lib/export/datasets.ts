@@ -20,7 +20,7 @@ export const mayDownloadData = (role: string): boolean => (DATA_EXPORT_ROLES as 
 
 export const DATASET_IDS = [
   'students', 'guardians', 'staff', 'classes', 'subjects', 'attendance', 'homework', 'marks', 'fees', 'payments',
-  'admissions', 'leave', 'complaints', 'tickets', 'events',
+  'admissions', 'leave', 'presence', 'complaints', 'tickets', 'events',
 ] as const;
 export type DatasetId = (typeof DATASET_IDS)[number];
 
@@ -279,6 +279,23 @@ export const DATASETS: readonly DatasetDef[] = [
     ],
     filters: [enumFilter('status', 'xport.col.status', 'l.status', ['waiting', 'approved', 'refused', 'withdrawn']), enumFilter('kind', 'dx.col.leaveKind', 'l.kind', ['casual', 'sick', 'other'])],
     orderBy: 'l.from_date, u.display_name, l.leave_id',
+  },
+  {
+    // C572: the days staff presence keeps (present, late, absent, on leave), with the times. Never a person's place:
+    // only the day, the status, the times of the first check-in and last check-out and where the mark came from.
+    id: 'presence', label: 'dx.set.presence', school: 'd.school_id',
+    from: `staff_presence_days d left join users u on u.school_id = d.school_id and u.user_id = d.user_id`,
+    date: { kind: 'day', sql: 'd.on_date' },
+    columns: [
+      { key: 'name', label: 'xport.col.name', sql: 'u.display_name' },
+      { key: 'date', label: 'dx.col.date', sql: 'd.on_date::text' },
+      { key: 'status', label: 'xport.col.status', sql: 'd.status' },
+      { key: 'first_in', label: 'dx.col.firstIn', sql: `to_char(d.first_in_at at time zone 'Asia/Kolkata', 'HH24:MI')` },
+      { key: 'last_out', label: 'dx.col.lastOut', sql: `to_char(d.last_out_at at time zone 'Asia/Kolkata', 'HH24:MI')` },
+      { key: 'source', label: 'dx.col.source', sql: 'd.source' },
+    ],
+    filters: [enumFilter('status', 'xport.col.status', 'd.status', ['present', 'late', 'absent', 'on_leave'])],
+    orderBy: 'd.on_date, u.display_name, d.user_id',
   },
   {
     id: 'complaints', label: 'dx.set.complaints', school: 'k.school_id',

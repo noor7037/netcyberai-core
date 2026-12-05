@@ -190,6 +190,11 @@ export const ERROR_TEXT: Record<string, string> = {
     'This account needs an authenticator app. It is set up only after signing in with your password and then the code from our email. Sign in that way to set it up, or contact support.',
   mfa_already_enrolled: 'An authenticator app is already set up for this account. Sign in again and enter its code.',
   mfa_enroll_failed: 'We could not start the authenticator setup. Please try again.',
+  // Staff presence (C572): a school that asks its staff to sign in from the school (a switch the principal turns on).
+  location_needed: 'This school asks staff to sign in from the school. Tap “Allow location and sign in”.',
+  outside_school: 'You are outside the school’s radius, so you were not signed in. Sign in from the school, or ask the principal to allow you.',
+  location_weak: 'Your location was not exact enough to check. Move to open sky and tap “Allow location and sign in” again.',
+  location_unverified: 'Your phone says its location is set by an app. Switch that off and sign in again.',
   admin_reset_needs_founder:
     'This platform admin account has no authenticator app, so its password cannot be reset by email. Ask another platform admin to set a temporary password for you.',
 };

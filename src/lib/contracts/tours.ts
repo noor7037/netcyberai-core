@@ -48,6 +48,9 @@ export const TOURS = {
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
+  // C572: staff presence, the office's register and a person's own month.
+  'staff-presence': { steps: [{ slot: 'body' }, { slot: 'body' }] },
+  'my-attendance': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   // p5-8b end
   // p5-8c begin
   proxy: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },

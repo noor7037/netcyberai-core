@@ -356,6 +356,14 @@ ALLOWED_PERMISSIVE = (
         ("early_warning_flags", "early_warning_flags_tenant_isolation"),
         ("early_warning_actions", "early_warning_actions_tenant_isolation"),
         # p5-8j end
+        # c572 begin
+        # C572: tenant isolation only; narrowed by the RESTRICTIVE policies required below.
+        ("staff_presence_config", "staff_presence_config_tenant_isolation"),
+        ("staff_presence_days", "staff_presence_days_tenant_isolation"),
+        ("staff_presence_events", "staff_presence_events_tenant_isolation"),
+        ("staff_presence_consents", "staff_presence_consents_tenant_isolation"),
+        ("staff_presence_overrides", "staff_presence_overrides_tenant_isolation"),
+        # c572 end
         # c210-rls begin
         # c210-rls end
         # c210-leave begin
@@ -850,6 +858,23 @@ REQUIRED_RESTRICTIVE = {
     ("early_warning_actions", "early_warning_actions_as_self"),
     ("audit_log", "audit_early_warning_rows_office_or_actor"),
     # p5-8j end
+    # c572 begin
+    # C572: the office changes the school's switch; a person's days are read by them, the office and the accountant (payroll)
+    # and written in one's own name (or by the nightly close); events, consents and off-site permissions are read by the
+    # person and the office and made in one's own name (the office's, for a permission).
+    ("staff_presence_config", "staff_presence_config_office_insert"),
+    ("staff_presence_config", "staff_presence_config_office_update"),
+    ("staff_presence_days", "staff_presence_days_read"),
+    ("staff_presence_days", "staff_presence_days_insert"),
+    ("staff_presence_days", "staff_presence_days_update"),
+    ("staff_presence_events", "staff_presence_events_read"),
+    ("staff_presence_events", "staff_presence_events_as_self"),
+    ("staff_presence_consents", "staff_presence_consents_read"),
+    ("staff_presence_consents", "staff_presence_consents_as_self"),
+    ("staff_presence_overrides", "staff_presence_overrides_read"),
+    ("staff_presence_overrides", "staff_presence_overrides_by_office"),
+    ("audit_log", "audit_presence_rows_own_or_office"),
+    # c572 end
     # c210-rls begin
     # C210: the four tables the dashboard's registry alone held by role now carry role policies of their own: each
     # role reads and writes them exactly as the app does (the access map is in the migration's header).

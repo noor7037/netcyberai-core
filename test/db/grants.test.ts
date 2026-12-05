@@ -150,6 +150,11 @@ const APP_USER: Record<string, string> = {
   // p5-8a end
   // p5-8b begin
   staff_leave: 'INSERT,SELECT,UPDATE', // never deleted: withdrawn or cancelled (C201)
+  staff_presence_config: 'INSERT,SELECT,UPDATE', // the school's switch, point and radius (C572)
+  staff_presence_days: 'INSERT,SELECT,UPDATE', // a person's day; never deleted (C572)
+  staff_presence_events: 'INSERT,SELECT', // append-only: every try, as pass or fail with the distance (C572)
+  staff_presence_consents: 'INSERT,SELECT', // append-only: the notice a person accepted or withdrew (C572)
+  staff_presence_overrides: 'INSERT,SELECT', // append-only: the office's off-site permission (C572)
   // p5-8b end
   // p5-8c begin
   substitutions: 'INSERT,SELECT,UPDATE', // never deleted: a cover is undone (C202)
@@ -353,6 +358,11 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
   // p5-8a end
   // p5-8b begin
   staff_leave: '', // the platform role has no business in a person's leave
+  staff_presence_config: 'INSERT,SELECT,UPDATE', // Control edits a school's point, radius and switch (C572)
+  staff_presence_days: '', // the platform role has no business in a person's days
+  staff_presence_events: '',
+  staff_presence_consents: '',
+  staff_presence_overrides: '',
   // p5-8b end
   // p5-8c begin
   substitutions: '', // nothing is sent or scheduled for a cover, so the platform role has no business in it

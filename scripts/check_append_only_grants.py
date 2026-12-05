@@ -86,6 +86,7 @@ APPEND_ONLY_TABLES.add("control.ai_reply_checks")  # C390: the safety checks per
 APPEND_ONLY_TABLES.add("control.ai_qc_results")  # W16-A5: the quality check each tutor answer took, written only through control.record_qc_result()
 APPEND_ONLY_TABLES.add("promotion_runs")  # W21-M2: every promotion and its undo; an undo is a new run
 APPEND_ONLY_TABLES.add("promotion_events")  # W21-M2: each student and class a promotion moved; an undo writes the reverse
+APPEND_ONLY_TABLES.update({"staff_presence_events", "staff_presence_consents", "staff_presence_overrides"})  # C572: every try, every consent and every off-site permission; a change is a new row
 
 # "Non-privileged, app-facing": any role a real request -- ordinary or
 # this app's own super_admin bypass -- can run as, or any role
