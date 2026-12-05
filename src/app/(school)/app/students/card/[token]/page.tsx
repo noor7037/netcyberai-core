@@ -31,7 +31,7 @@ export default async function StudentCardLookupPage({ params }: { params: { toke
   if (outcome.result === 'resolved' && outcome.student) redirect(`/app/students/${outcome.student.studentId}`);
   const { lang } = getLang(session.sub);
   return (
-    <ModulePage moduleId="students" help="student-id-cards" title={t(lang, 'idc.lookup.title')} purpose={t(lang, 'idc.lookup.purpose')} crumbs={[{ label: t(lang, 'idc.lookup.title') }]}>
+    <ModulePage moduleId="students" help="student-id-cards" tour="id-card" title={t(lang, 'idc.lookup.title')} purpose={t(lang, 'idc.lookup.purpose')} crumbs={[{ label: t(lang, 'idc.lookup.title') }]}>
       <div className="flex flex-col gap-3" data-card-lookup={outcome.result}>
         <p className="rounded-md border border-slate/10 bg-white p-4 text-sm font-semibold text-slate">{t(lang, MESSAGE[outcome.result])}</p>
         <a href="/app" className="inline-flex min-h-[44px] items-center self-start rounded-md border border-slate/20 bg-white px-4 text-sm font-semibold text-slate">
