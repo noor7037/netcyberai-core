@@ -4,7 +4,7 @@ import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { providersFor, TODAY_PROVIDERS } from '@/lib/today/cards';
 import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { MODULE_REGISTRY, SCHOOL_ROLES } from '@/lib/contracts/modules';
-import { checklistProgress, CHECKLIST_HREFS, CHECKLIST_IDS, onboardingChecklist, type ChecklistId } from '@/lib/setup/checklist';
+import { checklistProgress, CHECKLIST_HREFS, CHECKLIST_IDS, OPTIONAL_STEPS, onboardingChecklist, type ChecklistId } from '@/lib/setup/checklist';
 
 // The onboarding checklist (docs/28 slice 10g, C244), on the whole schema as the app's own database role: it is
 // counted from the rows that exist, never stored. Start from an empty school and add the rows one at a time: each step
@@ -63,11 +63,11 @@ beforeAll(async () => {
 afterAll(async () => db?.stop());
 
 describe('the onboarding checklist, from an empty school', () => {
-  it('names ten steps, each with the screen where it is done; a school with nothing has none done, whatever another school has', async () => {
+  it('names ten steps (three of them optional), each with the screen where it is done; a school with nothing has none done, whatever another school has', async () => {
     expect(CHECKLIST_IDS).toEqual(['session', 'classes', 'subjects', 'staff', 'teachers', 'syllabus', 'students', 'fees', 'timetable', 'logo']);
     const items = await read();
     expect(Object.keys(items)).toEqual([...CHECKLIST_IDS]);
-    for (const id of CHECKLIST_IDS) expect(items[id], id).toEqual({ id, done: false, count: 0, without: 0, href: CHECKLIST_HREFS[id] });
+    for (const id of CHECKLIST_IDS) expect(items[id], id).toEqual({ id, done: false, count: 0, without: 0, href: CHECKLIST_HREFS[id], optional: OPTIONAL_STEPS.includes(id) });
     expect(CHECKLIST_HREFS).toEqual({
       session: '/app/setup/sessions',
       classes: '/app/students?classes=1',
@@ -80,7 +80,7 @@ describe('the onboarding checklist, from an empty school', () => {
       timetable: '/app/timetable',
       logo: '/app/settings',
     });
-    expect(checklistProgress(Object.values(items))).toEqual({ done: 0, total: 10, complete: false });
+    expect(checklistProgress(Object.values(items))).toEqual({ done: 0, total: 7, complete: false });
     // School B, read as its own principal, has every step.
     const b = Object.fromEntries((await as('principal', B_PRINCIPAL, B, (c) => onboardingChecklist(c, B))).map((i) => [i.id, i]));
     expect(doneIds(b)).toEqual([...CHECKLIST_IDS]);
@@ -173,7 +173,7 @@ describe('the onboarding checklist, from an empty school', () => {
   it('every step is done; the principal and the school admin read the same list; a step opens again when its rows go', async () => {
     const all = await read();
     expect(doneIds(all)).toEqual([...CHECKLIST_IDS]);
-    expect(checklistProgress(Object.values(all))).toEqual({ done: 10, total: 10, complete: true });
+    expect(checklistProgress(Object.values(all))).toEqual({ done: 7, total: 7, complete: true });
     const admin = await as('school_admin', ADMIN, A, (c) => onboardingChecklist(c, A));
     expect(admin).toEqual(Object.values(all));
     // The platform role (Control) reads any school it is given, and counts that school's rows only.
@@ -187,7 +187,7 @@ describe('the onboarding checklist, from an empty school', () => {
     await owner(`update academic_sessions set is_current = false where school_id = $1`, [A]);
     const after = await read();
     expect(doneIds(after)).toEqual(['classes', 'subjects', 'staff', 'teachers', 'syllabus', 'students', 'fees']);
-    expect(checklistProgress(Object.values(after))).toEqual({ done: 7, total: 10, complete: false });
+    expect(checklistProgress(Object.values(after))).toEqual({ done: 6, total: 7, complete: false });
     // School B is the same as before.
     const b = await as('principal', B_PRINCIPAL, B, (c) => onboardingChecklist(c, B));
     expect(b.filter((i) => i.done)).toHaveLength(10);
@@ -213,13 +213,13 @@ describe('the setup card on My Day', () => {
 
   it('is one card with the steps done out of all of them while any is open, linking to Setup; none when every step is done', async () => {
     // The state the checklist test left School A in: session, logo and timetable were taken away again.
-    expect(await card(A, PRINCIPAL, 'principal')).toEqual([{ id: 'setup-checklist', type: 'setup-checklist', moduleId: 'setup', state: 'todo', count: 7, total: 10, href: '/app/setup' }]);
+    expect(await card(A, PRINCIPAL, 'principal')).toEqual([{ id: 'setup-checklist', type: 'setup-checklist', moduleId: 'setup', state: 'todo', count: 6, total: 7, href: '/app/setup' }]);
     expect(await card(A, ADMIN, 'school_admin')).toHaveLength(1);
     await owner(`update academic_sessions set is_current = true where session_id = $1`, [SESSION_1]);
     await owner(`insert into timetable_entries (school_id, class_id, weekday, period, subject_id, teacher_user_id) values ($1, $2, 1, 1, $3, $4)`, [A, CLASS_5A, MATHS, TARA]);
     await owner(`update schools set logo_path = $2 where school_id = $1`, [A, `${A}/branding/logo-${u(98)}.png`]);
     expect(await card(A, PRINCIPAL, 'principal')).toEqual([]);
     await owner(`delete from fee_structures where school_id = $1`, [A]);
-    expect(await card(A, PRINCIPAL, 'principal')).toEqual([{ id: 'setup-checklist', type: 'setup-checklist', moduleId: 'setup', state: 'todo', count: 9, total: 10, href: '/app/setup' }]);
+    expect(await card(A, PRINCIPAL, 'principal')).toEqual([{ id: 'setup-checklist', type: 'setup-checklist', moduleId: 'setup', state: 'todo', count: 6, total: 7, href: '/app/setup' }]);
   });
 });

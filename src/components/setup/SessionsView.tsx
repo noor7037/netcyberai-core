@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/Input';
 import { useToast } from '@/components/ui/Toast';
 import { explainError } from '@/lib/errors/catalogue';
 import type { MessageKey } from '@/lib/i18n';
-import { MAX_SESSION_LABEL, type SessionRow } from '@/lib/setup/session-input';
+import { MAX_SESSION_LABEL, suggestSession, type SessionRow } from '@/lib/setup/session-input';
 
 // Setup -> Academic sessions (docs/28 slice 10g, C244), for the principal and the school admin: the school's years,
 // which one is current, adding a session and making one current. Making one current first says what follows the
@@ -71,11 +71,28 @@ export function SessionsView() {
     return Boolean(res?.ok);
   }
 
+  // The form starts filled with the usual next school year (C567), so adding one is a tap, not three typed fields.
+  const latestEnd = sessions && sessions.length > 0 ? sessions[0].endDate : null;
+  const suggestion = sessions ? suggestSession(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }), latestEnd) : EMPTY;
+  const [edited, setEdited] = useState(false);
+  const shown = edited ? form : suggestion;
+
   async function add(e: React.FormEvent) {
     e.preventDefault();
-    if (await send('/api/app/setup/sessions', form)) {
+    const first = (sessions?.length ?? 0) === 0;
+    const added = await send('/api/app/setup/sessions', shown);
+    if (added) {
       setForm(EMPTY);
+      setEdited(false);
       toast.show(t('setup.sessions.added'), 'success');
+      // The school's first session has nothing before it to hand over from: it becomes the current one in the same
+      // step, so the checklist's first step is one tap instead of add, find, confirm (C567).
+      if (first) {
+        const res = await fetch('/api/app/setup/sessions', { cache: 'no-store' }).catch(() => null);
+        const body = res?.ok ? ((await res.json().catch(() => null)) as { sessions?: SessionRow[] } | null) : null;
+        const only = body?.sessions?.length === 1 ? body.sessions[0] : null;
+        if (only && (await send(`/api/app/setup/sessions/${only.sessionId}/current`))) toast.show(t('setup.sessions.madeCurrent', { label: only.label }), 'success');
+      }
       await load();
     }
   }
@@ -156,10 +173,10 @@ export function SessionsView() {
           {t('setup.sessions.add')}
         </h2>
         <form data-session-form onSubmit={(e) => void add(e)} className="grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-start">
-          <Input id="session-label" label={t('setup.sessions.label')} maxLength={MAX_SESSION_LABEL} required value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
-          <Input id="session-start" type="date" label={t('setup.sessions.start')} required value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
-          <Input id="session-end" type="date" label={t('setup.sessions.end')} required value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
-          <button type="submit" data-session-save disabled={busy || !form.label.trim() || !form.startDate || !form.endDate} className={`${PRIMARY} sm:mt-0`}>
+          <Input id="session-label" label={t('setup.sessions.label')} maxLength={MAX_SESSION_LABEL} required value={shown.label} onChange={(e) => { setForm({ ...shown, label: e.target.value }); setEdited(true); }} />
+          <Input id="session-start" type="date" label={t('setup.sessions.start')} required value={shown.startDate} onChange={(e) => { setForm({ ...shown, startDate: e.target.value }); setEdited(true); }} />
+          <Input id="session-end" type="date" label={t('setup.sessions.end')} required value={shown.endDate} onChange={(e) => { setForm({ ...shown, endDate: e.target.value }); setEdited(true); }} />
+          <button type="submit" data-session-save disabled={busy || !shown.label.trim() || !shown.startDate || !shown.endDate} className={`${PRIMARY} sm:mt-0`}>
             {t('setup.sessions.save')}
           </button>
         </form>

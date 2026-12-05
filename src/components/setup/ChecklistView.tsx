@@ -70,12 +70,12 @@ export function ChecklistView({ items, lang, linked = true, titleKey = 'setup.ch
                 <span className="block text-sm font-bold text-slate md:text-base">{title}</span>
                 <span className="block text-sm text-slate/70">{words(lang, it)}</span>
               </span>
-              <span className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-sm font-semibold text-slate ${it.done ? 'bg-emerald/10' : 'bg-amber/15'}`}>{t(lang, it.done ? 'setup.check.done' : 'setup.check.todo')}</span>
+              <span className={`inline-flex shrink-0 items-center rounded-full px-3 py-1 text-sm font-semibold text-slate ${it.done ? 'bg-emerald/10' : it.optional ? 'bg-slate/10' : 'bg-amber/15'}`}>{t(lang, it.done ? 'setup.check.done' : it.optional ? 'setup.check.optional' : 'setup.check.todo')}</span>
               {linked && <Icon name="chevronRight" className="h-5 w-5 shrink-0 text-slate/70" aria-hidden="true" />}
             </>
           );
           return (
-            <li key={it.id} data-check={it.id} data-check-done={it.done ? 'yes' : 'no'} data-check-count={it.count}>
+            <li key={it.id} data-check={it.id} data-check-done={it.done ? 'yes' : 'no'} data-check-count={it.count} data-check-optional={it.optional ? 'yes' : 'no'}>
               {linked ? (
                 <Link href={it.href} className="flex min-h-[56px] items-center gap-3 rounded-xl px-1 py-2 hover:bg-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
                   {body}

@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { SchoolChecklistPanel } from '@/components/control/SchoolChecklistPanel';
 import { ChecklistView } from '@/components/setup/ChecklistView';
 import { isMessageKey } from '@/lib/i18n';
-import { CHECKLIST_HREFS, CHECKLIST_IDS, type ChecklistItem } from '@/lib/setup/checklist';
-import { isRealDate, MAX_SESSION_LABEL, parseSessionInput } from '@/lib/setup/session-input';
+import { CHECKLIST_HREFS, CHECKLIST_IDS, OPTIONAL_STEPS, type ChecklistItem } from '@/lib/setup/checklist';
+import { isRealDate, MAX_SESSION_LABEL, parseSessionInput, suggestSession } from '@/lib/setup/session-input';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
 
@@ -13,7 +13,7 @@ import { hi } from '@/lib/i18n/messages/hi';
 // in both languages, the words every step needs, and what a new session is asked for.
 
 const items = (over: Partial<Record<(typeof CHECKLIST_IDS)[number], Partial<ChecklistItem>>> = {}): ChecklistItem[] =>
-  CHECKLIST_IDS.map((id) => ({ id, done: false, count: 0, without: 0, href: CHECKLIST_HREFS[id], ...over[id] }));
+  CHECKLIST_IDS.map((id) => ({ id, done: false, count: 0, without: 0, href: CHECKLIST_HREFS[id], optional: OPTIONAL_STEPS.includes(id), ...over[id] }));
 const text = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 describe('the words of the checklist', () => {
@@ -42,8 +42,8 @@ describe('the checklist drawn', () => {
     const html = view(items({ session: { done: true, count: 1 }, classes: { done: true, count: 3 }, subjects: { count: 4, without: 2 }, staff: { count: 0 } }), 'en');
     const words = text(html);
     expect(html).toContain('data-done="2"');
-    expect(html).toContain('data-total="10"');
-    expect(words).toContain('2 of 10 steps done');
+    expect(html).toContain('data-total="7"');
+    expect(words).toContain('2 of 7 steps done');
     expect(words).toContain('A session is current.');
     expect(words).toContain('3 classes');
     expect(words).toContain('4 subjects added. 2 classes have no subject taught yet.');
@@ -68,7 +68,7 @@ describe('the checklist drawn', () => {
   it('says it is complete when every step is done, and nothing is a link where it is only read', () => {
     const all = items(Object.fromEntries(CHECKLIST_IDS.map((id) => [id, { done: true, count: 1 }])));
     const html = view(all, 'en');
-    expect(text(html)).toContain('10 of 10 steps done');
+    expect(text(html)).toContain('7 of 7 steps done');
     expect(text(html)).toContain('Every step is done. Your school is set up.');
     expect(view(all, 'en', false)).not.toContain('<a ');
     expect(html).toContain('<a ');
@@ -77,7 +77,7 @@ describe('the checklist drawn', () => {
   it('speaks Hindi when the person does: no English key or sentence is left in it', () => {
     const html = view(items({ session: { done: true, count: 1 }, subjects: { count: 2, without: 1 } }), 'hi');
     const words = text(html);
-    expect(words).toContain('10 में से 1 कदम पूरे');
+    expect(words).toContain('7 में से 1 कदम पूरे');
     expect(words).toContain('चालू शैक्षणिक सत्र');
     expect(words).not.toMatch(/setup\.check|No session|steps done/);
     expect(html).toContain('lang="hi"');
@@ -113,5 +113,23 @@ describe('what a new session is asked for', () => {
     ] as const) expect(parseSessionInput(body), JSON.stringify(body)).toEqual({ ok: false, code });
     expect(isRealDate('2024-02-29')).toBe(true);
     expect(isRealDate('2026-02-29')).toBe(false);
+  });
+});
+
+describe('what Setup offers so less is typed (C567)', () => {
+  it('suggests the school year that today is in, and after that the year right after the latest session', () => {
+    expect(suggestSession('2026-12-05', null)).toEqual({ label: '2026-27', startDate: '2026-04-01', endDate: '2027-03-31' });
+    expect(suggestSession('2027-02-10', null)).toEqual({ label: '2026-27', startDate: '2026-04-01', endDate: '2027-03-31' });
+    expect(suggestSession('2026-12-05', '2027-03-31')).toEqual({ label: '2027-28', startDate: '2027-04-01', endDate: '2028-03-31' });
+    expect(suggestSession('2026-12-05', '2026-12-31')).toEqual({ label: '2027-28', startDate: '2027-04-01', endDate: '2028-03-31' });
+    expect(suggestSession('2026-12-05', '2099-03-31').label).toBe('2099-00');
+    for (const day of ['2026-04-01', '2027-03-31', '2026-12-05']) expect(parseSessionInput(suggestSession(day, null)).ok, day).toBe(true);
+  });
+
+  it('marks the logo, the syllabus and the timetable as able to wait, and counts only the other steps', () => {
+    const html = renderToStaticMarkup(h(ChecklistView, { items: items({ session: { done: true, count: 1 } }), lang: 'en' }));
+    expect(html).toContain('data-total="7"');
+    expect([...html.matchAll(/data-check="(\w+)"[^>]*data-check-optional="(yes|no)"/g)].filter((m) => m[2] === 'yes').map((m) => m[1])).toEqual(['syllabus', 'timetable', 'logo']);
+    expect(text(html)).toContain('Can wait');
   });
 });

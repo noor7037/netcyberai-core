@@ -40,7 +40,12 @@ export type ChecklistItem = {
   without: number;
   // The screen where the step is done.
   href: string;
+  // A step the school can leave for later (C567): it is shown, but it does not hold up "complete" and is not counted in
+  // the progress. The logo, the syllabus maps and the timetable are real work that a school does after its first week.
+  optional: boolean;
 };
+
+export const OPTIONAL_STEPS: readonly ChecklistId[] = ['syllabus', 'timetable', 'logo'];
 
 export const CHECKLIST_HREFS: Record<ChecklistId, string> = {
   session: '/app/setup/sessions',
@@ -85,7 +90,7 @@ export async function onboardingChecklist(db: Sql, schoolId: string): Promise<Ch
   const r = rows[0] ?? {};
   const n = (v: unknown) => Number(v ?? 0);
   if (n(r.visible) === 0) return [];
-  const item = (id: ChecklistId, done: boolean, count: number, without = 0): ChecklistItem => ({ id, done, count, without, href: CHECKLIST_HREFS[id] });
+  const item = (id: ChecklistId, done: boolean, count: number, without = 0): ChecklistItem => ({ id, done, count, without, href: CHECKLIST_HREFS[id], optional: OPTIONAL_STEPS.includes(id) });
   const classes = n(r.classes);
   const withoutSubject = classes > 0 ? n(r.classes_without_subject) : 0;
   return [
@@ -102,8 +107,10 @@ export async function onboardingChecklist(db: Sql, schoolId: string): Promise<Ch
   ];
 }
 
-// How many steps are done, out of how many. No steps at all is not "complete".
+// How many of the steps that cannot wait are done, out of how many (C567: the optional steps are not counted). No steps
+// at all is not "complete".
 export function checklistProgress(items: readonly ChecklistItem[]): { done: number; total: number; complete: boolean } {
-  const done = items.filter((i) => i.done).length;
-  return { done, total: items.length, complete: items.length > 0 && done === items.length };
+  const required = items.filter((i) => !i.optional);
+  const done = required.filter((i) => i.done).length;
+  return { done, total: required.length, complete: required.length > 0 && done === required.length };
 }
