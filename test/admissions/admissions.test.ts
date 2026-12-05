@@ -269,9 +269,12 @@ describe('on the real schema', () => {
       expect(await as(admin, (c) => admit(c, actor(admin), RIYA, { admissionNo: 'A-1', dob: null }))).toEqual({ ok: false, reason: 'admission_no_taken' });
       expect(await as(admin, (c) => admit(c, actor(admin), RIYA, { admissionNo: null, dob: day(1) }))).toEqual({ ok: false, reason: 'dob' });
       expect(await studentsNamed('Riya Example')).toEqual([]); // a refusal leaves nothing behind
-      const done = await as(admin, (c) => admit(c, actor(admin), RIYA, { admissionNo: 'A-2', dob: '2019-06-01' }));
+      expect(await as(admin, (c) => admit(c, actor(admin), RIYA, { admissionNo: null, dob: null, gender: 'girl' }))).toEqual({ ok: false, reason: 'gender' });
+      // C566: the gender, as Aadhaar prints it (often filled from the child's document), is kept on the record.
+      const done = await as(admin, (c) => admit(c, actor(admin), RIYA, { admissionNo: 'A-2', dob: '2019-06-01', gender: 'female' }));
       expect(done).toMatchObject({ ok: true, className: '5-A', fees: { structure_id: STRUCTURE, academic_year: '2026-27', heads: 1 }, monthRaised: false });
       const made = await studentsNamed('Riya Example');
+      expect((await db.pg.query(`select gender from students where student_id = $1`, [(done as { studentId: string }).studentId])).rows[0].gender).toBe('female');
       expect(made).toEqual([{ student_id: (done as { studentId: string }).studentId, class_id: C5A, status: 'pending_consent', admission_no: 'A-2' }]);
       const row = (await as(admin, (c) => listEnquiries(c, A))).find((r) => r.enquiry_id === RIYA)!;
       expect([row.stage, row.student_id, row.next_follow_up, row.next_step]).toEqual(['admitted', made[0].student_id, null, null]);

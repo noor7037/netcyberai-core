@@ -7,6 +7,7 @@ import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { readSettings } from '@/lib/frameworks/settings-store';
 import { CLOSED_STAGES, ENQUIRY_MAX, QUIET_DAYS_DEFAULT, SOURCES, STAGES, followUps, isIsoDate, type Enquiry, type Source, type Stage } from '@/lib/free-tools/admissions-tracker';
 import { hasAadhaarNumber } from '@/lib/students/data-check-rules';
+import { readGender } from '@/lib/students/gender';
 import { indiaDate } from '@/lib/time/india';
 import { normalizePhone } from '@/lib/whatsapp/phone';
 import { classOrderSql } from '@/lib/classes/class-order';
@@ -220,7 +221,7 @@ export async function waitingForConsent(db: Sql, schoolId: string): Promise<{ to
 
 // ---- Checking what a person typed ------------------------------------------------------------------------------
 
-export type Problem = 'not_allowed' | 'not_found' | 'child_name' | 'guardian_name' | 'phone' | 'class' | 'source' | 'owner' | 'stage' | 'follow_up' | 'next_step' | 'reason' | 'note' | 'nothing' | 'aadhaar' | 'closed' | 'admitted' | 'admission_no' | 'admission_no_taken' | 'dob' | 'changed';
+export type Problem = 'not_allowed' | 'not_found' | 'child_name' | 'guardian_name' | 'phone' | 'class' | 'source' | 'owner' | 'stage' | 'follow_up' | 'next_step' | 'reason' | 'note' | 'nothing' | 'aadhaar' | 'closed' | 'admitted' | 'admission_no' | 'admission_no_taken' | 'dob' | 'gender' | 'changed';
 type Checked<T> = { ok: true; value: T } | { ok: false; reason: Problem };
 
 const oneLine = (v: string) => v.replace(/\s+/g, ' ').trim();
@@ -374,7 +375,7 @@ export async function correctDetails(db: Sql, actor: Actor, enquiryId: string, d
 
 // ---- Admit -------------------------------------------------------------------------------------------------------
 
-export type AdmitInput = { admissionNo: unknown; dob: unknown };
+export type AdmitInput = { admissionNo: unknown; dob: unknown; gender?: unknown };
 export type FeePlan = { structure_id: string; academic_year: string; effective_from: string; heads: number } | null;
 export type AdmitResult =
   | { ok: true; enquiryId: string; studentId: string; className: string; fees: FeePlan; monthRaised: boolean }
@@ -386,6 +387,10 @@ export async function admit(db: Sql, actor: Actor, enquiryId: string, input: Adm
   if (admissionNo !== null && (typeof admissionNo !== 'string' || admissionNo.trim().length > ADMISSION_NO_MAX || hasAadhaarNumber(admissionNo))) return { ok: false, reason: 'admission_no' };
   const dob = input.dob === null || input.dob === undefined || input.dob === '' ? null : input.dob;
   if (dob !== null && (typeof dob !== 'string' || !isIsoDate(dob) || dob > today)) return { ok: false, reason: 'dob' };
+  // The gender, as Aadhaar prints it (C566: the admission form takes it, often filled from the child's document). The
+  // office records it, as on the student form (src/lib/students/gender.ts); not given is the record's own default.
+  const gender = readGender(input.gender, actor.role);
+  if (!gender.ok) return { ok: false, reason: gender.reason === 'not_allowed' ? 'not_allowed' : 'gender' };
   // Every check before the first write: a refusal leaves nothing behind. The row lock makes a second press wait,
   // and then find the enquiry admitted.
   const e = await lockEnquiry(db, actor.schoolId, enquiryId);
@@ -399,13 +404,13 @@ export async function admit(db: Sql, actor: Actor, enquiryId: string, input: Adm
 
   // The child's record, exactly as a new pupil enters today (POST /api/app/students): waiting for consent.
   const student = (await db.query(
-    `insert into students (school_id, admission_no, name, class_id, roll_no, dob, status)
-     values ($1, $2, $3, $4, $5, $6, 'pending_consent')
+    `insert into students (school_id, admission_no, name, class_id, roll_no, dob, gender, status)
+     values ($1, $2, $3, $4, $5, $6, $7, 'pending_consent')
      returning student_id, class_id, status`,
-    [actor.schoolId, no, e.child_name, e.class_id, roll, dob]
+    [actor.schoolId, no, e.child_name, e.class_id, roll, dob, gender.value ?? 'not_given']
   )).rows[0];
   // The record made, never the child's name or date of birth (C224): its class and state, and which details it has.
-  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'student.create', targetType: 'students', targetId: student.student_id, afterState: { classId: student.class_id, status: student.status, withAdmissionNo: no !== null, withDob: dob !== null, fromEnquiry: enquiryId } });
+  await writeAuditLog(db, { schoolId: actor.schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'student.create', targetType: 'students', targetId: student.student_id, afterState: { classId: student.class_id, status: student.status, withAdmissionNo: no !== null, withDob: dob !== null, withGender: gender.value !== null, fromEnquiry: enquiryId } });
 
   // The class's fee structure in force today, in the session running today (the fees library's own "in force").
   const session = (await db.query(
