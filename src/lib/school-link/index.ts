@@ -101,13 +101,13 @@ export async function disconnectGuardian(db: Sql, staff: Staff, parentId: string
 
 // Spends a code in the family's own transaction (the family role, its own account) and makes the account's link to
 // that guardian, or keeps the open one; null when the code is unknown, used or expired.
-export async function redeemConnectCode(db: Sql, accountId: string, typed: unknown): Promise<{ linkId: string; schoolName: string } | null> {
+export async function redeemConnectCode(db: Sql, accountId: string, typed: unknown): Promise<{ linkId: string; schoolName: string; replaced: number } | null> {
   const normalized = normalizeConnectCode(typed);
   if (!normalized) return null;
-  const row = (await db.query(`select link_id, school_name from public.family_redeem_connect_code($1, $2)`, [hashConnectCode(normalized), accountId])).rows[0] as
-    | { link_id: string; school_name: string }
+  const row = (await db.query(`select link_id, school_name, replaced from public.family_redeem_connect_code($1, $2)`, [hashConnectCode(normalized), accountId])).rows[0] as
+    | { link_id: string; school_name: string; replaced: number }
     | undefined;
-  return row ? { linkId: row.link_id, schoolName: row.school_name } : null;
+  return row ? { linkId: row.link_id, schoolName: row.school_name, replaced: Number(row.replaced) } : null;
 }
 
 type Claims = FamilyClaims;

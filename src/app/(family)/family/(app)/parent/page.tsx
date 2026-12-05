@@ -186,7 +186,7 @@ export default async function FamilyParentPage() {
   // What the app tells the parent about (M3-8a, C338), once a school is connected or the home plan is open to them.
   const off = await familyPageRead(page, (db) => notifyOff(db, page.session.accountId));
   const claims = familyClaims(page.session);
-  const schools = (await Promise.all(links.map(async (l) => ({ l, school: await linkedSchool(claims, l.linkId, l.children.map((c) => c.studentId)) })))).flatMap(({ l, school }) => (school ? [{ linkId: l.linkId, school, pairs: l.children }] : []));
+  const schools = (await Promise.all(links.map(async (l) => ({ l, school: await linkedSchool(claims, l.linkId, l.children.map((c) => c.studentId)) })))).flatMap(({ l, school }) => (school ? [{ linkId: l.linkId, schoolId: l.schoolId, school, pairs: l.children }] : []));
   // The home plan after a parent-teacher meeting (M3-7, C337; Plus): with the module on and Control's Family Plus open
   // for the pilot. Each child's open plan; with none, the catalog of each subject the child can open, to choose from.
   const plans = await familyPageRead(page, async (db) => {

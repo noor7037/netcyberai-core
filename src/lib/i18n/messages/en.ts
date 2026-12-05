@@ -12368,4 +12368,15 @@ export const en = {
   'control.future.noteSeed': 'Importer note',
   'control.future.openSource': 'Source',
   // future-tab end
+  // C569 family-link
+  'guardian.link.title': 'Link an existing guardian',
+  'guardian.link.help': 'Search by name. A guardian already on record is linked to this child; no new record is made.',
+  'guardian.link.search': 'Guardian name',
+  'guardian.link.button': 'Link',
+  'guardian.link.none': 'No guardian with that name.',
+  'guardian.link.already': 'Already linked',
+  'guardian.link.done': 'Guardian linked',
+  'guardian.link.failed': 'The guardian was not linked. Try again.',
+  'guardian.link.phone': 'Phone ending {last4}',
+  'guardian.link.orNew': 'Or add a new guardian',
 } as const;

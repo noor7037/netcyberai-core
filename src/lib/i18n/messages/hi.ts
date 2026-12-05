@@ -12354,4 +12354,15 @@ export const hi: Record<keyof typeof en, string> = {
   'control.future.noteSeed': 'इंपोर्ट की टिप्पणी',
   'control.future.openSource': 'स्रोत',
   // future-tab end
+  // C569 family-link
+  'guardian.link.title': 'पहले से दर्ज अभिभावक को जोड़ें',
+  'guardian.link.help': 'नाम से खोजें। रिकॉर्ड में पहले से मौजूद अभिभावक इस बच्चे से जुड़ जाते हैं; नया रिकॉर्ड नहीं बनता।',
+  'guardian.link.search': 'अभिभावक का नाम',
+  'guardian.link.button': 'जोड़ें',
+  'guardian.link.none': 'इस नाम का कोई अभिभावक नहीं मिला।',
+  'guardian.link.already': 'पहले से जुड़े हैं',
+  'guardian.link.done': 'अभिभावक जुड़ गए',
+  'guardian.link.failed': 'अभिभावक नहीं जुड़ पाए। फिर कोशिश करें।',
+  'guardian.link.phone': 'फ़ोन का अंत {last4}',
+  'guardian.link.orNew': 'या नया अभिभावक जोड़ें',
 };
