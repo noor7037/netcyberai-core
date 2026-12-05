@@ -3,7 +3,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { cropPassport } from '@/lib/admissions/passport-photo';
-import { PHOTO_PICK_ACCEPT, shrinkPhoto } from '@/lib/family/photo-shrink';
+import { IMAGE_PICK_ACCEPT, shrinkImage } from '@/lib/capture/image-shrink';
 import { TAP } from './DocumentScan';
 
 // "Student photo" on the Admit form (C566): the passport-size photo the ID card prints. Taken or chosen, cropped here
@@ -60,7 +60,7 @@ export function StudentPhoto({ id, onChange, disabled = false }: { id: string; o
       setSource(file);
     } catch {
       try {
-        setSource(await shrinkPhoto(file));
+        setSource(await shrinkImage(file));
       } catch {
         setProblem(true);
       }
@@ -81,7 +81,7 @@ export function StudentPhoto({ id, onChange, disabled = false }: { id: string; o
           <label htmlFor={`${id}-camera`} className={`${TAP} ${off}`}>{t(preview ? 'adm.photo.retake' : 'adm.photo.take')}</label>
           <input id={`${id}-camera`} data-adm-photo-camera type="file" accept="image/*" capture="user" className="sr-only" disabled={disabled} onChange={(e) => void picked(e)} />
           <label htmlFor={`${id}-gallery`} className={`${TAP} ${off}`}>{t('adm.photo.choose')}</label>
-          <input id={`${id}-gallery`} data-adm-photo-gallery type="file" accept={PHOTO_PICK_ACCEPT} className="sr-only" disabled={disabled} onChange={(e) => void picked(e)} />
+          <input id={`${id}-gallery`} data-adm-photo-gallery type="file" accept={IMAGE_PICK_ACCEPT} className="sr-only" disabled={disabled} onChange={(e) => void picked(e)} />
           {preview && (
             <>
               <button type="button" className={TAP} disabled={disabled || shift <= -1} onClick={() => setShift((s) => Math.max(-1, s - 0.5))}>{t('adm.photo.up')}</button>
