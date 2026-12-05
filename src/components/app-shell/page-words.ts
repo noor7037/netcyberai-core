@@ -37,7 +37,7 @@ export const PAGE_WORDS = {
   '/control/messaging-cost': ['cost.'],
   '/control/monitoring': ['monitoring.jobs.'],
   '/control/onboarding/applications/[applicationId]': ['onb.apps.'],
-  '/control/onboarding/provision': ['control.provision.', 'control.invite.'],
+  '/control/onboarding/provision': ['control.provision.', 'control.invite.', 'msheet.'],
   '/control/leads': ['control.leads.'],
   '/control/schools/[schoolId]': [
     'billing.form.', 'billing.source.', 'boards.err.', 'boards.school.', 'branding.', 'fee.', 'gs.bands.', 'gs.board.', 'gs.comp.', 'gs.types.',
@@ -55,6 +55,8 @@ export const PAGE_WORDS = {
   '/app/exams/*': ['gs.'],
   '/app/learning-genome': ['gs.'],
   '/app/settings': ['branding.', 'fee.failed', 'rails.', 'set.off', 'set.on'],
+  // The master sheet (C568), the same component as Control's.
+  '/app/setup/master-sheet': ['msheet.'],
   '/app/staff': ['sprof.open', 'staff.reset.'],
   '/design-system/shell/control': ['billing.form.', 'billing.source.', 'moduleOff.', 'modules.', 'school.aiPages.'],
 } as const satisfies Record<string, readonly string[]>;

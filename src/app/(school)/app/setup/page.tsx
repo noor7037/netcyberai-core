@@ -1,6 +1,7 @@
 import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
-import { ModulePage } from '@/components/app-ui/ModulePage';
+import Link from 'next/link';
+import { ModulePage, QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import { SetupChecklist } from '@/components/setup/SetupChecklist';
 import { getServerSession } from '@/lib/auth/server-session';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
@@ -19,7 +20,14 @@ export default async function SetupPage() {
   if (off) return <ModuleOffPage moduleId="setup" reason={off} />;
   const { lang } = getLang(session.sub);
   return (
-    <ModulePage moduleId="setup" help="set-up-your-school" tour="setup" title={t(lang, 'setup.page.title')} purpose={t(lang, 'setup.page.purpose')} about={t(lang, 'setup.page.about')}>
+    <ModulePage moduleId="setup" help="set-up-your-school" tour="setup" title={t(lang, 'setup.page.title')} purpose={t(lang, 'setup.page.purpose')} about={t(lang, 'setup.page.about')}
+      more={
+        // The master sheet (C568): the whole setup from one spreadsheet.
+        <Link href="/app/setup/master-sheet" className={QUIET_ACTION} data-master-sheet-link>
+          {t(lang, 'msheet.page.title')}
+        </Link>
+      }
+    >
       <SetupChecklist />
     </ModulePage>
   );

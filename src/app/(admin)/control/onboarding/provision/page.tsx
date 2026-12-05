@@ -2,6 +2,7 @@ import { getServerSession } from '@/lib/auth/server-session';
 import { withTenantContext } from '@/lib/auth/db';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { ProvisionSchool } from '@/components/control/ProvisionSchool';
+import { MasterSheetUpload } from '@/components/onboarding/MasterSheetUpload';
 import { INDIAN_STATES } from '@/lib/contracts/indian-states';
 import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
@@ -25,6 +26,10 @@ export default async function ProvisionPage() {
   return (
     <ModulePage title={t(lang, 'control.provision.title')} purpose={t(lang, 'control.provision.purpose')} icon="admissions" tone="turquoise" eyebrow={t(lang, 'group.control')}>
       <WordsProvider words={pageWords(lang, '/control/onboarding/provision')}>
+      {/* The master sheet (C568): the same provisioning from one uploaded workbook, beside the form. */}
+      <div className="mb-6">
+        <MasterSheetUpload scope="control" />
+      </div>
       <ProvisionSchool boards={boards} states={[...INDIAN_STATES]} initialSession={defaultSession(indiaDate())} />
       </WordsProvider>
     </ModulePage>

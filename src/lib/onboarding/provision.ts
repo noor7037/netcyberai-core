@@ -11,14 +11,16 @@ import { importStudentRecords, readStudentCsv, ImportFileError, type RowError } 
 import type { JobQueue, Sql } from '@/lib/jobs/types';
 import { addSession, makeSessionCurrent } from '@/lib/setup/sessions';
 import { parseSessionInput } from '@/lib/setup/session-input';
-import { createInvitation, InvitationExistsError } from './invitations';
+import { canInvite, createInvitation, InvitationExistsError } from './invitations';
 import {
   MAX_SECTIONS,
   MAX_STUDENT_CSV_CHARS,
   MAX_TEACHERS,
   PROVISION_GRADES,
   provisionClassNames,
+  SHEET_INVITE_ROLES,
   type ProvisionSession,
+  type SheetInviteRole,
 } from './provision-input';
 
 // One-screen school provisioning (W6-E, founder's decision C230-AU; Decision Log C399). One transaction, as the
@@ -33,9 +35,14 @@ import {
 // subjects, syllabus units, invitations and a byte-identical students list are each made once. Every step writes its
 // audit row, with ids and counts only (C56). A dry run makes all of it and then undoes it (ProvisionDryRun).
 
-export type Actor = { userId: string; role: 'super_admin' };
+// The founder in Control, or (the master sheet, C568) a school's own principal or school admin for their own school.
+export type Actor = { userId: string; role: 'super_admin' | 'principal' | 'school_admin' };
+// 'control': Control's provisioning, as it always was. 'school': a school's own master sheet (C568): the school is the
+// session's, never the request's; its board and plan are never changed; there is no principal to invite; and the
+// syllabus is not mapped (the school's role cannot read the catalog: Setup → Syllabus library maps it).
+export type ProvisionScope = 'control' | 'school';
 
-export type ProvisionField = 'school_name' | 'board' | 'state' | 'city' | 'grades' | 'sections' | 'session' | 'principal_name' | 'principal_email' | 'teacher' | 'students';
+export type ProvisionField = 'school_name' | 'board' | 'state' | 'city' | 'grades' | 'sections' | 'classes' | 'subjects' | 'session' | 'principal_name' | 'principal_email' | 'teacher' | 'students';
 // `options`: the class names a teacher's class could mean, for the screen to list ("use 6-A or 6-B").
 export type ProvisionProblem = { field: ProvisionField; code: string; line?: number; options?: string[] };
 
@@ -47,9 +54,14 @@ export type ProvisionInput = {
   grades: string[];
   sections: number;
   session: ProvisionSession;
-  principal: { name: string; email: string };
-  teachers: { line: number; name: string; email: string; className: string | null }[];
+  // null for a school's own master sheet (C568): the principal is the one uploading it.
+  principal: { name: string; email: string } | null;
+  teachers: { line: number; name: string; email: string; className: string | null; role: SheetInviteRole }[];
   students: { records: Record<string, string>[]; rowErrors: Map<number, string[]>; hash: string } | null;
+  // The classes to make, in class order: the grades × sections chosen, or the master sheet's own list (C568).
+  classNames: string[];
+  // Subjects the master sheet names (C568), made once each; the form names none.
+  subjects: string[];
 };
 
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
@@ -81,43 +93,68 @@ function readStudents(raw: string): NonNullable<ProvisionInput['students']> | Pr
     const out: Record<string, string> = { name: rec.name ?? '', class_name: grade && section ? `${grade}-${section}` : '' };
     for (const k of ['admission_no', 'roll_no', 'dob', 'gender'] as const) if (rec[k]) out[k] = rec[k];
     // A guardian's name goes with a phone that reads, as it always has: without one there is no guardian to add.
+    // The master sheet (C568) also gives the relation and an email, which the importer reads and checks itself.
     if (checked?.ok) {
       out.guardian_phone = checked.digits;
-      if (rec.guardian_name) out.guardian_name = rec.guardian_name;
+      for (const k of ['guardian_name', 'guardian_relation', 'guardian_email'] as const) if (rec[k]) out[k] = rec[k];
     }
     return out;
   });
   return { records, rowErrors, hash: createHash('sha256').update(raw).digest('hex') };
 }
 
-// The request, checked. Every problem is listed at once, so the screen can show them all.
-export function parseProvisionInput(body: unknown): { ok: true; value: ProvisionInput } | { ok: false; problems: ProvisionProblem[] } {
+// The master sheet's class list (C568), each name read as a grade and a section ("5-A"), in class order, once each.
+function readClassList(raw: unknown[], problems: ProvisionProblem[]): string[] {
+  const names = new Map<string, string>();
+  raw.forEach((v, i) => {
+    const typed = text(v, 20);
+    const cut = typed.lastIndexOf('-');
+    const grade = cut > 0 ? readGrade(typed.slice(0, cut)) : null;
+    const section = cut > 0 ? readSection(typed.slice(cut + 1)) : null;
+    if (!grade || !section) problems.push({ field: 'classes', code: 'class', line: i + 1 });
+    else names.set(classKey(`${grade}-${section}`), `${grade}-${section}`);
+  });
+  const order = (n: string) => PROVISION_GRADES.indexOf(n.slice(0, n.lastIndexOf('-')));
+  return [...names.values()].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+}
+
+// The request, checked. Every problem is listed at once, so the screen can show them all. `scope` 'school' (a school's
+// own master sheet, C568) needs no board, state, city, principal or class (the school has them);
+// `knownClasses` are the school's own classes, which its teachers and students may name.
+export function parseProvisionInput(
+  body: unknown,
+  opts: { scope?: ProvisionScope; knownClasses?: readonly string[] } = {}
+): { ok: true; value: ProvisionInput } | { ok: false; problems: ProvisionProblem[] } {
   const b = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
+  const forSchool = opts.scope === 'school';
   const problems: ProvisionProblem[] = [];
   const schoolName = text(b.schoolName, 200);
-  if (schoolName.length < 2) problems.push({ field: 'school_name', code: 'required' });
+  if (!forSchool && schoolName.length < 2) problems.push({ field: 'school_name', code: 'required' });
   const boardId = typeof b.boardId === 'string' && BOARD_ID.test(b.boardId) ? b.boardId : '';
-  if (!boardId) problems.push({ field: 'board', code: 'required' });
+  if (!forSchool && !boardId) problems.push({ field: 'board', code: 'required' });
   const stateCode = isIndianState(b.stateCode) ? (b.stateCode as string) : '';
-  if (!stateCode) problems.push({ field: 'state', code: 'required' });
+  if (!forSchool && !stateCode) problems.push({ field: 'state', code: 'required' });
   const city = text(b.city, 100);
-  if (!city) problems.push({ field: 'city', code: 'required' });
+  if (!forSchool && !city) problems.push({ field: 'city', code: 'required' });
+  const listed = Array.isArray(b.classes) ? readClassList(b.classes, problems) : null;
   const asked = Array.isArray(b.grades) ? b.grades : [];
-  const grades = PROVISION_GRADES.filter((g) => asked.includes(g));
-  if (grades.length === 0) problems.push({ field: 'grades', code: 'required' });
-  const sections = Number(b.sections);
-  if (!Number.isInteger(sections) || sections < 1 || sections > MAX_SECTIONS) problems.push({ field: 'sections', code: 'range' });
+  const grades = listed ? PROVISION_GRADES.filter((g) => listed.some((c) => c.slice(0, c.lastIndexOf('-')) === g)) : PROVISION_GRADES.filter((g) => asked.includes(g));
+  if (grades.length === 0 && !(forSchool && listed)) problems.push({ field: listed ? 'classes' : 'grades', code: 'required' });
+  // A listed class names its own section, so any letter is allowed; the form's count stays 1 to MAX_SECTIONS.
+  const sections = listed ? Math.max(1, ...grades.map((g) => listed.filter((c) => c.startsWith(`${g}-`)).length)) : Number(b.sections);
+  if (!listed && (!Number.isInteger(sections) || sections < 1 || sections > MAX_SECTIONS)) problems.push({ field: 'sections', code: 'range' });
   const session = parseSessionInput(b.session);
   if (!session.ok) problems.push({ field: 'session', code: session.code });
 
   const p = (typeof b.principal === 'object' && b.principal !== null ? b.principal : {}) as Record<string, unknown>;
   const principalName = text(p.name, 200);
   const principalEmail = emailKey(p.email);
-  if (principalName.length < 2) problems.push({ field: 'principal_name', code: 'required' });
-  if (!principalEmail) problems.push({ field: 'principal_email', code: 'email' });
+  if (!forSchool && principalName.length < 2) problems.push({ field: 'principal_name', code: 'required' });
+  if (!forSchool && !principalEmail) problems.push({ field: 'principal_email', code: 'email' });
 
-  const chosenClasses = provisionClassNames(grades, Number.isInteger(sections) ? sections : 1);
-  const seen = new Set<string>(principalEmail ? [principalEmail] : []);
+  const classNames = listed ?? provisionClassNames(grades, Number.isInteger(sections) ? sections : 1);
+  const chosenClasses = [...classNames, ...(opts.knownClasses ?? []).filter((k) => !classNames.some((c) => classKey(c) === classKey(k)))];
+  const seen = new Set<string>(principalEmail && !forSchool ? [principalEmail] : []);
   const rawTeachers = Array.isArray(b.teachers) ? b.teachers : [];
   if (rawTeachers.length > MAX_TEACHERS) problems.push({ field: 'teacher', code: 'too_many' });
   const teachers: ProvisionInput['teachers'] = [];
@@ -134,8 +171,17 @@ export function parseProvisionInput(body: unknown): { ok: true; value: Provision
     if (!email) problems.push({ field: 'teacher', code: 'email', line });
     else if (seen.has(email)) problems.push({ field: 'teacher', code: 'email_twice', line });
     if (cls && !cls.ok) problems.push({ field: 'teacher', code: cls.code, line, options: cls.options });
+    const role = r.role === undefined || r.role === '' ? 'teacher' : (SHEET_INVITE_ROLES as readonly unknown[]).includes(r.role) ? (r.role as SheetInviteRole) : null;
+    if (!role) problems.push({ field: 'teacher', code: 'role', line });
     if (email) seen.add(email);
-    teachers.push({ line, name, email: email ?? '', className });
+    teachers.push({ line, name, email: email ?? '', className, role: role ?? 'teacher' });
+  });
+
+  const subjects: string[] = [];
+  (Array.isArray(b.subjects) ? b.subjects : []).forEach((v, i) => {
+    const name = text(v, 60);
+    if (name.length < 2) problems.push({ field: 'subjects', code: 'required', line: i + 1 });
+    else if (!subjects.some((s) => s.toLowerCase() === name.toLowerCase())) subjects.push(name);
   });
 
   let students: ProvisionInput['students'] = null;
@@ -148,7 +194,20 @@ export function parseProvisionInput(body: unknown): { ok: true; value: Provision
   if (problems.length > 0 || !session.ok) return { ok: false, problems };
   return {
     ok: true,
-    value: { schoolName, boardId, stateCode, city, grades, sections, session: session.value, principal: { name: principalName, email: principalEmail! }, teachers, students },
+    value: {
+      schoolName,
+      boardId,
+      stateCode,
+      city,
+      grades,
+      sections,
+      session: session.value,
+      principal: forSchool ? null : { name: principalName, email: principalEmail! },
+      teachers,
+      students,
+      classNames,
+      subjects,
+    },
   };
 }
 
@@ -167,7 +226,7 @@ export function teacherClass(typed: string, chosen: readonly string[]): { ok: tr
 
 // ---- the database ---------------------------------------------------------------------------------------------
 
-export type InvitationOutcome = { invitationId: string | null; displayName: string; role: 'principal' | 'teacher'; status: 'queued' | 'already_invited'; className: string | null };
+export type InvitationOutcome = { invitationId: string | null; displayName: string; role: 'principal' | SheetInviteRole; status: 'queued' | 'already_invited'; className: string | null };
 export type ProvisionResult = {
   schoolId: string;
   schoolName: string;
@@ -175,9 +234,13 @@ export type ProvisionResult = {
   plan: { planId: string; name: string; modules: number } | null;
   session: { label: string; created: boolean };
   classes: { created: number; alreadyThere: number };
-  syllabus: { classesMapped: number; subjects: number; units: number; classesWithoutCatalog: number };
+  // `skipped`: a school's own master sheet does not map the catalog's syllabus (C568).
+  syllabus: { classesMapped: number; subjects: number; units: number; classesWithoutCatalog: number; skipped?: boolean };
+  // The master sheet's subjects (C568): made, or already the school's under the same name.
+  subjects: { created: number; alreadyThere: number };
   invitations: InvitationOutcome[];
-  students: { imported: number; alreadyImported: boolean; onRecordGuardians: number };
+  // `onRecord`: master-sheet rows (C568) left out because that student is already the school's.
+  students: { imported: number; alreadyImported: boolean; onRecordGuardians: number; onRecord: number };
   guardians: { created: number; linked: number };
   jobKeys: string[];
 };
@@ -348,11 +411,62 @@ async function mapSyllabus(db: Sql, schoolId: string, actor: Actor, boardId: str
   return result;
 }
 
-// In the caller's platform transaction (withTenantContext for the founder). The caller commits, then runs the jobs.
-export async function provisionSchool(db: Sql, queue: JobQueue, actor: Actor, input: ProvisionInput, opts: { origin: string; existingSchoolId: string | null; today?: string }): Promise<ProvisionOutcome> {
-  // Two founders provisioning the same name at once take turns, so the second finds the first's school.
-  await db.query(`select pg_advisory_xact_lock(hashtext($1))`, [`provision:${input.schoolName.toLowerCase()}`]);
-  if (!(await db.query(`select 1 from boards where board_id = $1`, [input.boardId])).rows[0]) return { ok: false, reason: 'board' };
+// The master sheet's students (C568) less those the school already has: a row whose admission number is on record, or
+// (with no admission number) whose name is on record in the same class. So a corrected or longer sheet uploaded again
+// adds only the new children and never a second copy; a child on record is left exactly as it is. A row with its own
+// problems is kept, so the problem is shown. `rowsBack`: each kept row's row in the sheet's list (1 = first child).
+async function leaveOutStudentsOnRecord(db: Sql, schoolId: string, list: NonNullable<ProvisionInput['students']>): Promise<{ list: ProvisionInput['students']; rowsBack: number[]; onRecord: number }> {
+  const { rows } = await db.query(
+    `select lower(btrim(s.admission_no)) as a, lower(btrim(s.name)) as n, lower(btrim(c.name)) as c
+       from students s left join classes c on c.class_id = s.class_id where s.school_id = $1`,
+    [schoolId]
+  );
+  const admissions = new Set(rows.flatMap((r) => (r.a ? [r.a as string] : [])));
+  const named = new Set(rows.map((r) => `${r.n}|${r.c ?? ''}`));
+  const records: Record<string, string>[] = [];
+  const rowErrors = new Map<number, string[]>();
+  const rowsBack: number[] = [];
+  list.records.forEach((rec, i) => {
+    const errors = list.rowErrors.get(i + 1);
+    const admission = (rec.admission_no ?? '').trim().toLowerCase();
+    const onRecord = admission ? admissions.has(admission) : named.has(`${(rec.name ?? '').trim().toLowerCase()}|${(rec.class_name ?? '').trim().toLowerCase()}`);
+    if (onRecord && !errors) return;
+    records.push(rec);
+    rowsBack.push(i + 1);
+    if (errors) rowErrors.set(records.length, errors);
+  });
+  const onRecord = list.records.length - records.length;
+  if (records.length === 0) return { list: null, rowsBack, onRecord };
+  return { list: { records, rowErrors, hash: createHash('sha256').update(JSON.stringify(records)).digest('hex') }, rowsBack, onRecord };
+}
+
+// The master sheet's subjects (C568), each made once: a subject the school has under the same name (in any case, in
+// use or retired) is left as it is.
+async function ensureSubjects(db: Sql, schoolId: string, actor: Actor, names: string[]): Promise<ProvisionResult['subjects']> {
+  if (names.length === 0) return { created: 0, alreadyThere: 0 };
+  const have = new Set((await db.query(`select lower(btrim(name)) as k from subjects where school_id = $1`, [schoolId])).rows.map((r) => r.k as string));
+  const missing = names.filter((n) => !have.has(n.toLowerCase()));
+  if (missing.length > 0) await db.query(`insert into subjects (school_id, name) select $1, n from unnest($2::text[]) as n on conflict do nothing`, [schoolId, missing]);
+  await writeAuditLog(db, { schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'subject.provisioned', targetType: 'subjects', afterState: { created: missing.length, already_there: names.length - missing.length } });
+  return { created: missing.length, alreadyThere: names.length - missing.length };
+}
+
+// In the caller's transaction (withTenantContext: the founder's platform role, or for scope 'school' the school's own
+// principal or school admin, whose school RLS keeps it to). The caller commits, then runs the jobs. `skipStudentsOnRecord`
+// (the master sheet, C568): students the school already has are left out, not refused, so uploading again is safe.
+export async function provisionSchool(
+  db: Sql,
+  queue: JobQueue,
+  actor: Actor,
+  input: ProvisionInput,
+  opts: { origin: string; existingSchoolId: string | null; today?: string; scope?: ProvisionScope; skipStudentsOnRecord?: boolean }
+): Promise<ProvisionOutcome> {
+  const forSchool = opts.scope === 'school';
+  if (forSchool && !opts.existingSchoolId) return { ok: false, reason: 'not_found' };
+  // Two founders provisioning the same name at once take turns, so the second finds the first's school; two uploads of
+  // one school's own sheet take turns too.
+  await db.query(`select pg_advisory_xact_lock(hashtext($1))`, [forSchool ? `provision:school:${opts.existingSchoolId}` : `provision:${input.schoolName.toLowerCase()}`]);
+  if (!forSchool && !(await db.query(`select 1 from boards where board_id = $1`, [input.boardId])).rows[0]) return { ok: false, reason: 'board' };
 
   let schoolId: string;
   let schoolName = input.schoolName;
@@ -363,9 +477,11 @@ export async function provisionSchool(db: Sql, queue: JobQueue, actor: Actor, in
     if (!rows[0]) return { ok: false, reason: 'not_found' };
     schoolId = rows[0].school_id as string;
     schoolName = rows[0].name as string;
-    // A board the school already records is not changed from here (Control → Boards changes it).
-    if (!rows[0].board_id) await setSchoolBoard(db, actor, schoolId, input.boardId);
+    // A board the school already records is not changed from here (Control → Boards changes it); a school's own sheet
+    // never sets one (C568).
+    if (!rows[0].board_id && !forSchool && actor.role === 'super_admin') await setSchoolBoard(db, { userId: actor.userId, role: 'super_admin' }, schoolId, input.boardId);
   } else {
+    if (actor.role !== 'super_admin') return { ok: false, reason: 'not_found' };
     const same = await findSchoolByName(db, input.schoolName);
     if (same) return { ok: false, reason: 'school_exists', schoolId: same.schoolId, schoolName: same.name };
     const widest = await widestPlan(db);
@@ -377,25 +493,30 @@ export async function provisionSchool(db: Sql, queue: JobQueue, actor: Actor, in
     );
     schoolId = rows[0].school_id as string;
     await writeAuditLog(db, { schoolId, actorUserId: actor.userId, actorRole: actor.role, eventAction: 'school.create', targetType: 'schools', targetId: schoolId, afterState: { provisioned: true } });
-    await setSchoolBoard(db, actor, schoolId, input.boardId);
+    await setSchoolBoard(db, { userId: actor.userId, role: 'super_admin' }, schoolId, input.boardId);
     const applied = await applyPlan(db, schoolId, widest.planId, actor, 'school provisioned in Control');
     if (!applied.ok) return { ok: false, reason: 'no_plan' };
     plan = { planId: widest.planId, name: widest.name, modules: applied.modules.length };
   }
 
   const session = await ensureSession(db, schoolId, actor, input.session);
-  const classes = await ensureClasses(db, schoolId, actor, provisionClassNames(input.grades, input.sections), session.sessionId);
+  const classes = input.classNames.length > 0 ? await ensureClasses(db, schoolId, actor, input.classNames, session.sessionId) : { created: 0, alreadyThere: 0 };
+  const subjects = await ensureSubjects(db, schoolId, actor, input.subjects);
   // The board the school records (for an existing school, possibly not the one on the screen).
   const recorded = (await db.query(`select board_id from schools where school_id = $1`, [schoolId])).rows[0]?.board_id as string | null;
-  const syllabus = await mapSyllabus(db, schoolId, actor, recorded ?? input.boardId);
+  const syllabus: ProvisionResult['syllabus'] = forSchool
+    ? { classesMapped: 0, subjects: 0, units: 0, classesWithoutCatalog: 0, skipped: true }
+    : await mapSyllabus(db, schoolId, actor, recorded ?? input.boardId);
 
   const invitations: InvitationOutcome[] = [];
   const jobKeys: string[] = [];
-  const people = [
-    { name: input.principal.name, email: input.principal.email, role: 'principal' as const, className: null },
-    ...input.teachers.map((t) => ({ name: t.name, email: t.email, role: 'teacher' as const, className: t.className })),
+  const people: { name: string; email: string; role: InvitationOutcome['role']; className: string | null }[] = [
+    ...(input.principal ? [{ name: input.principal.name, email: input.principal.email, role: 'principal' as const, className: null }] : []),
+    ...input.teachers.map((t) => ({ name: t.name, email: t.email, role: t.role, className: t.className })),
   ];
   for (const p of people) {
+    // The route checks this first and says which row; this is the last word (a school admin invites no school admin).
+    if (!canInvite(actor.role, p.role)) throw new Error('provisioning: this role may not invite that role');
     try {
       const made = await createInvitation(db, queue, { schoolId, email: p.email, displayName: p.name, role: p.role, source: 'staff', invitedBy: actor, redirectTo: `${opts.origin}/login` });
       jobKeys.push(...made.jobKeys);
@@ -406,21 +527,33 @@ export async function provisionSchool(db: Sql, queue: JobQueue, actor: Actor, in
     }
   }
 
-  const students = { imported: 0, alreadyImported: false, onRecordGuardians: 0 };
+  const students = { imported: 0, alreadyImported: false, onRecordGuardians: 0, onRecord: 0 };
   const guardians = { created: 0, linked: 0 };
-  if (input.students) {
-    const imported = await importStudentRecords(db, { schoolId, sub: actor.userId, role: actor.role }, input.students.records, input.students.hash, 'provisioning.csv', {
-      rowErrors: input.students.rowErrors,
+  let list = input.students;
+  let rowsBack: number[] | null = null;
+  if (list && opts.skipStudentsOnRecord) {
+    const left = await leaveOutStudentsOnRecord(db, schoolId, list);
+    list = left.list;
+    rowsBack = left.rowsBack;
+    students.onRecord = left.onRecord;
+  }
+  if (list) {
+    const imported = await importStudentRecords(db, { schoolId, sub: actor.userId, role: actor.role }, list.records, list.hash, forSchool ? 'master-sheet.csv' : 'provisioning.csv', {
+      rowErrors: list.rowErrors,
       withIds: true,
-      // No account of this school exists yet to name (C399): the file is recorded with no importer.
-      importedBy: null,
+      // In Control no account of this school exists yet to name (C399): the file is recorded with no importer. A
+      // school's own sheet names the person who uploaded it (C568).
+      importedBy: forSchool ? actor.userId : null,
       // One guardian a phone number in the list, linked to that number's students; a number a guardian of the school
       // already has is not given a second guardian, and nothing is linked to it (C116).
       guardianFromPhone: true,
       guardianAuditAction: 'guardian.provisioned',
       ...(opts.today ? { today: opts.today } : {}),
     });
-    if (imported.refused) throw new ProvisionRefused({ ok: false, reason: 'students', errors: imported.errors });
+    if (imported.refused) {
+      const back = rowsBack;
+      throw new ProvisionRefused({ ok: false, reason: 'students', errors: back ? imported.errors.map((e) => ({ ...e, row: back[e.row - 1] ?? e.row })) : imported.errors });
+    }
     students.imported = imported.importedCount;
     students.alreadyImported = imported.alreadyImported;
     if (imported.guardians) {
@@ -430,18 +563,20 @@ export async function provisionSchool(db: Sql, queue: JobQueue, actor: Actor, in
     }
   }
 
-  const result: ProvisionResult = { schoolId, schoolName, newSchool, plan, session: { label: session.label, created: session.created }, classes, syllabus, invitations, students, guardians, jobKeys };
+  const result: ProvisionResult = { schoolId, schoolName, newSchool, plan, session: { label: session.label, created: session.created }, classes, syllabus, subjects, invitations, students, guardians, jobKeys };
   await writeAuditLog(db, {
     schoolId,
     actorUserId: actor.userId,
     actorRole: actor.role,
-    eventAction: 'school.provisioned',
+    eventAction: forSchool ? 'school.master_sheet_applied' : 'school.provisioned',
     targetType: 'schools',
     targetId: schoolId,
     afterState: {
       new_school: newSchool,
       plan: plan?.planId ?? null,
       classes_created: classes.created,
+      subjects_created: subjects.created,
+      students_on_record: students.onRecord,
       syllabus_units: syllabus.units,
       invitations: invitations.filter((i) => i.status === 'queued').map((i) => i.invitationId),
       students: students.imported,
