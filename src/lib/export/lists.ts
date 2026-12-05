@@ -4,6 +4,7 @@ import { writeAuditLog } from '@/lib/audit/log';
 import { jsonError, ruleError, type AppClaims } from '@/lib/frameworks/route';
 import { DEFAULT_LANG, LANG_COOKIE, readLangCookie, t, type Lang, type MessageKey } from '@/lib/i18n';
 import { csvResponse, toCsv } from './csv';
+import { readDataRange, type DataRange } from './datasets';
 import { toXlsx, xlsxResponse, type XlsxValue } from './xlsx';
 
 // The office's list exports (C235-D): students, staff and classes, as Excel (.xlsx) or CSV, from their list screens.
@@ -34,7 +35,9 @@ type Table = { title: MessageKey; header: MessageKey[]; rows: XlsxValue[][] };
 const rollNumber = (v: string | null): XlsxValue => (v && /^[1-9][0-9]{0,5}$/.test(v) ? Number(v) : v);
 const day = (v: Date | string | null): string | null => (v ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date(v)) : null);
 
-async function readList(db: PoolClient, schoolId: string, list: ExportList, lang: Lang, status: string | null): Promise<Table> {
+// `range` (C567, optional ?from=&to=): the days the student was recorded, or the staff member joined; classes ignore it.
+const DAY_IST = (col: string) => `(${col} at time zone 'Asia/Kolkata')::date`;
+async function readList(db: PoolClient, schoolId: string, list: ExportList, lang: Lang, status: string | null, range: DataRange): Promise<Table> {
   const limit = EXPORT_MAX_ROWS + 1;
   if (list === 'students') {
     const { rows } = await db.query(
@@ -42,9 +45,10 @@ async function readList(db: PoolClient, schoolId: string, list: ExportList, lang
          from students s
          left join classes c on c.school_id = s.school_id and c.class_id = s.class_id
         where s.school_id = $1 and ($2::text is null or s.status::text = $2)
+          and ($4::date is null or ${DAY_IST('s.created_at')} between $4::date and $5::date)
         order by s.name asc
         limit $3`,
-      [schoolId, status, limit]
+      [schoolId, status, limit, range?.from ?? null, range?.to ?? null]
     );
     return {
       title: 'xport.list.students',
@@ -69,9 +73,10 @@ async function readList(db: PoolClient, schoolId: string, list: ExportList, lang
          join users u on u.user_id = m.user_id
          left join staff_profiles p on p.school_id = m.school_id and p.user_id = m.user_id
         where m.school_id = $1 and u.role <> 'super_admin' and m.role::text <> 'parent'
+          and ($3::date is null or ${DAY_IST('m.created_at')} between $3::date and $4::date)
         order by m.role, u.display_name
         limit $2`,
-      [schoolId, limit]
+      [schoolId, limit, range?.from ?? null, range?.to ?? null]
     );
     return {
       title: 'xport.list.staff',
@@ -105,15 +110,17 @@ async function readList(db: PoolClient, schoolId: string, list: ExportList, lang
   };
 }
 
-// GET /api/app/<list>/export?format=xlsx|csv[&status=…, students only], inside the route's own appRoute transaction.
+// GET /api/app/<list>/export?format=xlsx|csv[&status=…, students only][&from=&to=, students and staff], inside the route's own appRoute transaction.
 export async function listExport({ claims, db }: { claims: AppClaims; db: PoolClient }, req: NextRequest, list: ExportList): Promise<NextResponse> {
   if (!mayExportLists(claims.role)) return ruleError(403, 'not_allowed');
   const format = req.nextUrl.searchParams.get('format') ?? 'xlsx';
   if (!EXPORT_FORMATS.some((f) => f === format)) return ruleError(400, 'not_sent_properly');
   const status = list === 'students' ? req.nextUrl.searchParams.get('status') : null;
   if (status !== null && !STUDENT_STATUSES.some((s) => s === status)) return ruleError(400, 'not_sent_properly');
+  const asked = readDataRange(req.nextUrl.searchParams.get('from'), req.nextUrl.searchParams.get('to'));
+  if (!asked.ok) return ruleError(400, 'not_sent_properly');
   const lang = readLangCookie(req.cookies.get(LANG_COOKIE)?.value, claims.sub) ?? DEFAULT_LANG;
-  const table = await readList(db, claims.schoolId, list, lang, status);
+  const table = await readList(db, claims.schoolId, list, lang, status, asked.range);
   if (table.rows.length > EXPORT_MAX_ROWS) return jsonError(413, 'the list is too long to export in one file', { code: 'too_many_rows', max: EXPORT_MAX_ROWS });
   await writeAuditLog(db, {
     schoolId: claims.schoolId,
@@ -122,7 +129,7 @@ export async function listExport({ claims, db }: { claims: AppClaims; db: PoolCl
     eventAction: 'list_export.downloaded',
     targetType: 'list',
     targetId: list,
-    afterState: { list, format, rows: table.rows.length, ...(status ? { status } : {}), language: lang },
+    afterState: { list, format, rows: table.rows.length, ...(status ? { status } : {}), ...(asked.range ? { dateRange: true } : {}), language: lang },
   });
   const header = table.header.map((k) => t(lang, k));
   const name = `${list}-${day(new Date())}`;
