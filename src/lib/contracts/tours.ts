@@ -48,7 +48,14 @@ export const TOURS = {
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
+  // C572: staff presence, the office's register and a person's own month.
+  'staff-presence': { steps: [{ slot: 'body' }, { slot: 'body' }] },
+  'my-attendance': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   // p5-8b end
+  // c573 begin
+  payroll: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  payslip: { steps: [{ slot: 'body' }] },
+  // c573 end
   // p5-8c begin
   proxy: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   'proxy-covers': { steps: [{ slot: 'body' }, { slot: 'body' }] },
@@ -71,9 +78,15 @@ export const TOURS = {
   'ai-tutors': { steps: [{ slot: 'body' }, { slot: 'body' }] },
   // w16-a3 end
   // p5-8i end
+  // c571-twin begin
+  twin: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c571-twin end
   // p5-8j begin
   'early-warning': { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
   // p5-8j end
+  // c574 begin
+  career: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -137,6 +150,9 @@ export const TOURS = {
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  automation: { steps: [{ slot: 'body' }, { slot: 'body' }, { slot: 'body' }] },
+  // c570 end
   // c235d begin
   // A member of staff's profile (C235-D): what the record holds, and the papers on it.
   'staff-profile': { steps: [{ slot: 'body' }, { slot: 'primary' }] },

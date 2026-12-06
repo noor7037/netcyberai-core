@@ -174,7 +174,20 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
     ),
     attendance: (
       <div data-staff-attendance className="flex flex-col gap-4">
-        <p className="text-sm text-slate">{t('sprof.leave.noDaily')}</p>
+        {profile.presence ? (
+          <div data-staff-presence className="flex flex-col gap-2">
+            <p className="text-sm text-slate">{t('sprof.presence.month', { month: profile.presence.month })}</p>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'presence-present', label: t('pres.state.present'), value: profile.presence.present, unit: 'count' }} />
+              <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'presence-late', label: t('pres.state.late'), value: profile.presence.late, unit: 'count' }} />
+              <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'presence-absent', label: t('pres.state.absent'), value: profile.presence.absent, unit: 'count' }} />
+              <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'presence-on-leave', label: t('pres.state.on_leave'), value: profile.presence.onLeave, unit: 'count' }} />
+            </div>
+            {office && <Link href={`/app/staff/presence?month=${profile.presence.month}`} className="min-h-[44px] content-center text-sm font-semibold text-royal underline">{t('sprof.presence.register')}</Link>}
+          </div>
+        ) : (
+          <p className="text-sm text-slate">{t('sprof.leave.noDaily')}</p>
+        )}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'leave-taken', label: t('sprof.kpi.leaveTaken'), value: profile.leave.daysTaken, unit: 'count' }} />
           <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'leave-waiting', label: t('sprof.kpi.waiting'), value: profile.leave.waiting, unit: 'count' }} />

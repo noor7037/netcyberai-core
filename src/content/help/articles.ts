@@ -1017,6 +1017,81 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['leave', 'day off', 'sick leave', 'casual leave', 'approve leave', 'refuse leave', 'withdraw leave', 'chutti', 'chhutti', 'छुट्टी', 'अवकाश'],
   },
   // p5-8b end
+  // c572 begin
+  {
+    slug: 'staff-check-in',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Check in at school, and see your days', hi: 'स्कूल में चेक-इन करें, और अपने दिन देखें' },
+    summary: {
+      en: 'Staff check in and out with the button at the top of every screen, only at the school. The phone’s place is read when you tap, and only the distance is kept. The principal turns it on.',
+      hi: 'स्टाफ़ हर स्क्रीन के ऊपर के बटन से स्कूल में ही चेक-इन और चेक-आउट करता है। फ़ोन की जगह टैप के समय पढ़ी जाती है, और केवल दूरी रखी जाती है। प्रिंसिपल इसे चालू करते हैं।',
+    },
+    steps: [
+      { en: 'The principal opens “Staff presence”, presses “Use this device’s location” while at the school, adjusts the point if needed, chooses the radius (100 metres to start), and presses “Turn on”.', hi: 'प्रिंसिपल “Staff presence” खोलते हैं, स्कूल में रहते हुए “Use this device’s location” दबाते हैं, ज़रूरत हो तो जगह ठीक करते हैं, दायरा चुनते हैं (शुरू में 100 मीटर), और “Turn on” दबाते हैं।' },
+      { en: 'On arrival at school, tap “Check in” at the top of the screen. The first time, read the short notice and press “I agree”. Allow location when the phone asks.', hi: 'स्कूल पहुँचकर स्क्रीन के ऊपर “Check in” टैप करें। पहली बार छोटी सूचना पढ़कर “I agree” दबाएँ। फ़ोन पूछे तो लोकेशन की अनुमति दें।' },
+      { en: 'You see at once if it passed. If you are too far, it says how far, and nothing is marked.', hi: 'तुरंत दिखता है कि हुआ या नहीं। अगर आप बहुत दूर हैं तो लिखा आता है कितनी दूर, और कुछ दर्ज नहीं होता।' },
+      { en: 'When you leave, tap “Check out”. Signing out while checked in also asks for your place; if you are outside the school you are signed out all the same, and it does not count as a check-out.', hi: 'जाते समय “Check out” टैप करें। चेक-इन रहते हुए साइन-आउट करने पर भी जगह माँगी जाती है; अगर आप स्कूल के बाहर हैं तब भी आप साइन-आउट हो जाते हैं, पर वह चेक-आउट नहीं गिना जाता।' },
+      { en: 'Open “My attendance” from the same button to see your month: each day, the times, whether each check was inside the school and how far, and your leave. “Apply for leave” opens the same leave form as “My account”.', hi: 'उसी बटन से “My attendance” खोलें: आपका महीना, हर दिन, समय, हर जाँच स्कूल के अंदर थी या नहीं और कितनी दूर, और आपकी छुट्टी। “Apply for leave” वही फ़ॉर्म खोलता है जो “My account” में है।' },
+    ],
+    tips: [
+      { en: 'Opening the app marks nothing. Only a tap on the Attendance button does. You may turn location off after checking in; nothing is tracked.', hi: 'ऐप खोलने से कुछ दर्ज नहीं होता। केवल Attendance बटन का टैप करता है। चेक-इन के बाद आप लोकेशन बंद कर सकते हैं; कुछ ट्रैक नहीं होता।' },
+      { en: 'The school keeps only the distance, the accuracy, inside or outside, and the time. Never your coordinates.', hi: 'स्कूल केवल दूरी, सटीकता, अंदर या बाहर, और समय रखता है। आपके निर्देशांक कभी नहीं।' },
+      { en: 'A day the school is closed, or a day of approved leave, is never marked absent. The principal can correct a day, with a reason, on “Staff presence”.', hi: 'स्कूल बंद होने का दिन, या मंज़ूर छुट्टी का दिन, कभी अनुपस्थित नहीं गिना जाता। प्रिंसिपल “Staff presence” पर कारण लिखकर किसी दिन को ठीक कर सकते हैं।' },
+    ],
+    start: { href: '/app/my-attendance', label: { en: 'My attendance', hi: 'मेरी उपस्थिति (My attendance)' } },
+    related: ['staff-leave', 'use-my-day'],
+    keywords: ['check in', 'check out', 'staff presence', 'location', 'geofence', 'late', 'absent', 'चेक-इन'],
+  },
+  // c572 end
+  // c573 begin
+  {
+    slug: 'run-payroll',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Run a month’s payroll', hi: 'किसी महीने का वेतन चलाएँ' },
+    summary: {
+      en: 'The accountant drafts the month from each person’s salary heads and attendance, checks it, the principal approves it, and it is marked paid with the bank’s reference. A paid month never changes.',
+      hi: 'अकाउंटेंट हर व्यक्ति के वेतन-मद और उपस्थिति से महीना तैयार करता है, जाँचता है, प्रिंसिपल मंज़ूर करते हैं, और बैंक के रेफ़रेंस के साथ “भुगतान हुआ” दर्ज होता है। भुगतान हुआ महीना कभी नहीं बदलता।',
+    },
+    steps: [
+      { en: 'Open “People and salary”. For each person add their heads (basic, allowances, deductions) with the date each starts, say whether provident fund, ESI and professional tax apply, and add their bank details. Staff accounts come in by themselves; use “Add a person” for a cook, driver or guard.', hi: '“People and salary” खोलें। हर व्यक्ति के मद (बेसिक, भत्ते, कटौतियाँ) शुरू होने की तारीख़ के साथ जोड़ें, बताएँ कि प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स लागू हैं या नहीं, और बैंक विवरण जोड़ें। स्टाफ़ खाते अपने-आप आ जाते हैं; रसोइये, ड्राइवर या गार्ड के लिए “Add a person” इस्तेमाल करें।' },
+      { en: 'Open “Run”, choose the month and press “Draft this month”. Anything that stops the month is written in plain words beside the person: a rule NetCyberAI has not typed yet, a professional tax table that is missing, or attendance not closed.', hi: '“Run” खोलें, महीना चुनें और “Draft this month” दबाएँ। जो भी महीने को रोकता है वह व्यक्ति के पास सरल शब्दों में लिखा होता है: ऐसा नियम जो NetCyberAI ने अभी नहीं डाला, प्रोफ़ेशनल टैक्स की तालिका का न होना, या उपस्थिति का बंद न होना।' },
+      { en: 'Loss of pay comes from staff attendance (absent days). If attendance is off, or a person has no login, type their days under “Loss of pay days” with a reason. Add one-off lines (a bonus, a correction of a paid month) under “One-off lines”.', hi: 'वेतन-कटौती (loss of pay) स्टाफ़ उपस्थिति के अनुपस्थित दिनों से आती है। उपस्थिति बंद हो या व्यक्ति का लॉगिन न हो तो “Loss of pay days” में कारण के साथ दिन लिखें। एक-बार की पंक्तियाँ (बोनस, भुगतान हुए महीने का सुधार) “One-off lines” में जोड़ें।' },
+      { en: 'The accountant presses “Check”. The principal opens the month and presses “Approve”. The person who checked cannot approve the same month; the school admin may do either step, never both.', hi: 'अकाउंटेंट “Check” दबाता है। प्रिंसिपल महीना खोलकर “Approve” दबाते हैं। जिसने जाँचा वह उसी महीने को मंज़ूर नहीं कर सकता; स्कूल एडमिन कोई एक चरण कर सकता है, दोनों कभी नहीं।' },
+      { en: 'Press “Download the bank file”, pay in the bank, then type the bank’s reference and press “Mark paid”. Each person now sees their payslip on “My account”.', hi: '“Download the bank file” दबाएँ, बैंक में भुगतान करें, फिर बैंक का रेफ़रेंस लिखकर “Mark paid” दबाएँ। अब हर व्यक्ति अपनी पेस्लिप “My account” में देखता है।' },
+    ],
+    tips: [
+      { en: 'No rate or limit is built in. Provident fund, ESI and professional tax apply only from rules NetCyberAI (or the school, for professional tax) has typed with their source and date. A person flagged for a rule that is missing stops the month; it is never taken as zero.', hi: 'कोई दर या सीमा पहले से नहीं भरी है। प्रोविडेंट फ़ंड, ESI और प्रोफ़ेशनल टैक्स केवल उन नियमों से लागू होते हैं जो NetCyberAI (या प्रोफ़ेशनल टैक्स के लिए स्कूल) ने स्रोत और तारीख़ के साथ डाले हैं। जिस नियम का इंतज़ार है उसके लिए चिह्नित व्यक्ति महीने को रोकता है; उसे कभी शून्य नहीं माना जाता।' },
+      { en: 'A paid month cannot be changed. A mistake is put right as a one-off line in the next month. A raise typed late for an earlier paid month comes as an “Arrears” line.', hi: 'भुगतान हुआ महीना बदला नहीं जा सकता। ग़लती अगले महीने की एक-बार की पंक्ति से सुधरती है। पहले के भुगतान हुए महीने की देर से डाली गई वेतन-वृद्धि “Arrears” पंक्ति बनकर आती है।' },
+      { en: 'The bank file is a generic payment list. The format of a particular bank comes later, from that bank’s own document.', hi: 'बैंक फ़ाइल एक सामान्य भुगतान-सूची है। किसी विशेष बैंक का प्रारूप बाद में, उसी बैंक के अपने दस्तावेज़ से आएगा।' },
+    ],
+    start: { href: '/app/payroll', label: { en: 'Payroll', hi: 'पेरोल (Payroll)' } },
+    related: ['staff-check-in', 'read-my-payslip'],
+    keywords: ['payroll', 'salary', 'payslip', 'provident fund', 'pf', 'esi', 'professional tax', 'tds', 'loss of pay', 'bank file', 'वेतन', 'पेरोल'],
+  },
+  {
+    slug: 'read-my-payslip',
+    category: 'daily',
+    audience: 'everyone',
+    title: { en: 'Read and print my payslip', hi: 'अपनी पेस्लिप देखें और प्रिंट करें' },
+    summary: {
+      en: 'Once the principal has approved a month, your payslip is on “My account”. You see only your own.',
+      hi: 'प्रिंसिपल के महीना मंज़ूर करने के बाद आपकी पेस्लिप “My account” में होती है। आप केवल अपनी देखते हैं।',
+    },
+    steps: [
+      { en: 'Open “My account”. Under “My payslips” each approved or paid month is listed with what you are paid.', hi: '“My account” खोलें। “My payslips” में हर मंज़ूर या भुगतान हुआ महीना, आपको मिलने वाली राशि के साथ, लिखा होता है।' },
+      { en: 'Press the month. The payslip lists every earning and deduction, the loss of pay with its days, and the net.', hi: 'महीने को दबाएँ। पेस्लिप में हर आय और कटौती, दिनों के साथ वेतन-कटौती, और शुद्ध राशि होती है।' },
+      { en: 'Press “Print or save as PDF” to keep a copy.', hi: 'प्रति रखने के लिए “Print or save as PDF” दबाएँ।' },
+    ],
+    tips: [
+      { en: 'If a figure looks wrong, tell the accountant. A paid month is not changed; the fix comes as a line in the next month.', hi: 'कोई राशि ग़लत लगे तो अकाउंटेंट को बताएँ। भुगतान हुआ महीना नहीं बदलता; सुधार अगले महीने की पंक्ति में आता है।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['run-payroll', 'staff-check-in'],
+    keywords: ['payslip', 'salary slip', 'salary', 'print', 'वेतन पर्ची', 'पेस्लिप'],
+  },
+  // c573 end
   // p5-8c begin
   {
     slug: 'cover-a-class',
@@ -1136,6 +1211,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['auditor', 'check-up', 'checkup', 'health', 'school health', 'checks', 'audit', 'fix list', 'जाँच', 'सेहत', 'ऑडिट'],
   },
   // p5-8i end
+  // c571-twin begin
+  {
+    slug: 'twin-what-if',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Ask a “what if” about your school', hi: 'अपने स्कूल के बारे में “अगर ऐसा हो तो” पूछें' },
+    summary: {
+      en: 'The Digital Twin answers three questions from your school’s own records: what a fee change would bring in, what hiring teachers does to each teacher’s periods, and what an attendance target needs. Each answer is a range, with every assumption written out.',
+      hi: 'Digital Twin आपके स्कूल के अपने रिकॉर्ड से तीन सवालों के जवाब देता है: फ़ीस बदलने से कितनी आमदनी होगी, शिक्षक रखने से हर शिक्षक के पीरियड कैसे बदलेंगे, और हाज़िरी के लक्ष्य के लिए क्या चाहिए। हर जवाब एक दायरा है, जिसमें हर मान्यता लिखी है।',
+    },
+    steps: [
+      { en: 'Open “Digital Twin” and pick one of the three questions.', hi: '“Digital Twin” खोलें और तीन सवालों में से एक चुनें।' },
+      { en: 'Fill the small form under it: a fee change in percent, how many teachers to add, or the attendance target.', hi: 'उसके नीचे का छोटा फ़ॉर्म भरें: फ़ीस में बदलाव प्रतिशत में, कितने शिक्षक जोड़ने हैं, या हाज़िरी का लक्ष्य।' },
+      { en: 'Press “Show me the range”. The answer has a low and a high figure, what it is based on, every assumption and the dates of the records used.', hi: '“Show me the range” दबाएँ। जवाब में एक कम और एक ज़्यादा आँकड़ा, उसका आधार, हर मान्यता और इस्तेमाल हुए रिकॉर्ड की तारीख़ें होती हैं।' },
+      { en: 'Read “What this does not cover” before you decide anything.', hi: 'कुछ तय करने से पहले “What this does not cover” पढ़ें।' },
+      { en: 'Earlier questions stay at the bottom, each with its assumptions and dates.', hi: 'पिछले सवाल नीचे रहते हैं, हर एक अपनी मान्यताओं और तारीख़ों के साथ।' },
+    ],
+    tips: [
+      { en: 'It is a range from your own history, never a promise. If your records are too short it says so and shows no figure.', hi: 'यह आपके अपने इतिहास से बना दायरा है, कोई वादा नहीं। रिकॉर्ड बहुत छोटे हों तो यह कह देता है और कोई आँकड़ा नहीं दिखाता।' },
+      { en: 'For a fee change you can type your own figure for families who leave in a year; the answer is then marked “Your assumption”.', hi: 'फ़ीस में बदलाव के लिए आप साल में जाने वाले परिवारों का अपना आँकड़ा लिख सकते हैं; तब जवाब पर “Your assumption” लिखा होता है।' },
+      { en: 'Only the principal and the school admin can ask and read. No AI model is used.', hi: 'सिर्फ़ प्रिंसिपल और स्कूल एडमिन पूछ और पढ़ सकते हैं। कोई AI मॉडल इस्तेमाल नहीं होता।' },
+    ],
+    start: { href: '/app/twin', label: { en: 'Digital Twin', hi: 'डिजिटल ट्विन (Digital Twin)' } },
+    related: ['read-the-dashboard', 'school-check-up'],
+    keywords: ['twin', 'digital twin', 'what if', 'simulation', 'fee change', 'hiring', 'attendance target', 'range', 'assumption', 'अगर', 'फ़ीस', 'अनुमान'],
+  },
+  // c571-twin end
   // p5-8j begin
   {
     slug: 'early-warning-flags',
@@ -1166,6 +1268,30 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     keywords: ['early warning', 'flag', 'at risk', 'attendance', 'absent', 'homework', 'needs help', 'check now', 'chetavni', 'चेतावनी', 'संकेत', 'अनुपस्थित'],
   },
   // p5-8j end
+  // c574 begin
+  {
+    slug: 'career-graph',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Career Graph: decide a career suggestion', hi: 'Career Graph: करियर सुझाव पर फ़ैसला करें' },
+    summary: {
+      en: 'Career Graph drafts career suggestions from a child’s own marks and interests, from class 9, using only a framework the school has adopted. A person approves or rejects each draft with a note. It is switched off until the school’s framework and the legal check are done.',
+      hi: 'Career Graph कक्षा 9 से बच्चे के अपने अंकों और रुचियों से करियर सुझाव का मसौदा बनाता है, केवल स्कूल के अपनाए ढाँचे से। हर मसौदे को कोई व्यक्ति टिप्पणी के साथ मंज़ूर या अस्वीकार करता है। स्कूल का ढाँचा और क़ानूनी जाँच पूरी होने तक यह बंद रहता है।',
+    },
+    steps: [
+      { en: 'Open “Career Graph” from the menu. While it is switched off the page says so, and shows nothing about any child.', hi: 'मेनू से “Career Graph” खोलें। बंद रहने पर पेज यही बताता है और किसी बच्चे के बारे में कुछ नहीं दिखाता।' },
+      { en: 'When it is on, read each draft under “Drafts to decide”: the cluster, and “What it rests on”, the child’s own marks and interests.', hi: 'चालू होने पर “Drafts to decide” में हर मसौदा पढ़ें: करियर समूह, और “What it rests on”, यानी बच्चे के अपने अंक और रुचियाँ।' },
+      { en: 'Write a note saying why, then press “Approve” or “Reject”. A note is required.', hi: 'वजह बताती टिप्पणी लिखें, फिर “Approve” या “Reject” दबाएँ। टिप्पणी ज़रूरी है।' },
+    ],
+    tips: [
+      { en: 'A child’s marks are read only against that child’s own earlier marks, never against classmates.', hi: 'बच्चे के अंक केवल उसी के पहले के अंकों से देखे जाते हैं, कभी सहपाठियों से नहीं।' },
+      { en: 'A teacher or a parent sees a suggestion only after it is approved.', hi: 'कोई शिक्षक या अभिभावक सुझाव को मंज़ूर होने के बाद ही देखता है।' },
+    ],
+    start: { href: '/app/career', label: { en: 'Career Graph', hi: 'Career Graph' } },
+    related: ['early-warning-flags', 'needs-help-queue'],
+    keywords: ['career', 'stream', 'counsellor', 'class 9', 'suggestion', 'करियर'],
+  },
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -1576,6 +1702,33 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
   // c225 end
   // c226 begin
   // c226 end
+  // c570 begin
+  {
+    slug: 'automation-approvals',
+    category: 'daily',
+    audience: 'office',
+    title: { en: 'Switch on an Automation rule and approve its messages', hi: 'ऑटोमेशन का नियम चालू करें और उसके संदेश मंज़ूर करें' },
+    summary: {
+      en: 'A prebuilt rule runs each night after midnight and makes work for people: a card for a teacher, and a message for the family that waits for the principal. Nothing goes to a family until the principal approves it.',
+      hi: 'पहले से बना नियम हर रात आधी रात के बाद चलता है और लोगों के लिए काम बनाता है: शिक्षक के लिए कार्ड, और परिवार के लिए संदेश जो प्रिंसिपल का इंतज़ार करता है। प्रिंसिपल के मंज़ूर करने तक परिवार को कुछ नहीं जाता।',
+    },
+    steps: [
+      { en: 'Open “Automation” from the menu. Under “Rules”, press “Turn on” for “A student absent 3 school days in a row”.', hi: 'मेनू से “Automation” खोलें। “Rules” में “A student absent 3 school days in a row” के आगे “Turn on” दबाएँ।' },
+      { en: 'The rule runs tonight after midnight. For each student absent 3 school days in a row it makes a card for the class teacher, which shows on their “My Day”, and a message for the family.', hi: 'नियम आज रात आधी रात के बाद चलता है। लगातार 3 स्कूली दिन अनुपस्थित हर विद्यार्थी के लिए वह कक्षा शिक्षक का कार्ड बनाता है, जो उनके “My Day” पर दिखता है, और परिवार के लिए एक संदेश।' },
+      { en: 'The principal opens “Approvals”, reads each message, and presses “Approve” or “Reject”.', hi: 'प्रिंसिपल “Approvals” खोलते हैं, हर संदेश पढ़ते हैं, और “Approve” या “Reject” दबाते हैं।' },
+      { en: 'After “Approve”, the WhatsApp gate checks the family’s consent, opt-outs and quiet hours. If it holds a message back, the page says why.', hi: '“Approve” के बाद WhatsApp गेट परिवार की सहमति, रोक और शांत घंटे जाँचता है। संदेश रोकने पर पेज कारण बताता है।' },
+      { en: 'Open “Runs” to see when each rule ran, what it found and what it made.', hi: '“Runs” खोलकर देखें कि हर नियम कब चला, उसे क्या मिला और उसने क्या बनाया।' },
+    ],
+    tips: [
+      { en: 'The principal and the school admin can turn a rule on or off. Only the principal can approve or reject a message.', hi: 'प्रिंसिपल और स्कूल एडमिन नियम चालू या बंद कर सकते हैं। संदेश को केवल प्रिंसिपल मंज़ूर या नामंज़ूर कर सकते हैं।' },
+      { en: 'A family is told once in 7 days for the same student, whether by this rule or by “Tell the family” in Attendance.', hi: 'एक ही विद्यार्थी के लिए परिवार को 7 दिन में एक बार बताया जाता है, चाहे इस नियम से या Attendance के “Tell the family” से।' },
+      { en: 'The card goes away by itself when the child is back in school.', hi: 'बच्चे के स्कूल लौटते ही कार्ड अपने आप हट जाता है।' },
+    ],
+    start: { href: '/app/automation', label: { en: 'Automation', hi: 'ऑटोमेशन (Automation)' } },
+    related: ['early-warning-flags', 'send-a-notice'],
+    keywords: ['automation', 'rule', 'absent', 'absent 3 days', 'approve', 'approval', 'draft', 'whatsapp', 'ऑटोमेशन', 'नियम', 'अनुपस्थित', 'मंज़ूरी'],
+  },
+  // c570 end
   // c235d begin
   {
     slug: 'attach-documents',

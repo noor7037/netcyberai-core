@@ -26,7 +26,12 @@ describe('the guides', () => {
       // p5-8a end
       // p5-8b begin
       'staff-leave',
+      'staff-check-in',
       // p5-8b end
+      // c573 begin
+      'run-payroll',
+      'read-my-payslip',
+      // c573 end
       // p5-8c begin
       'cover-a-class',
       // p5-8c end
@@ -45,9 +50,15 @@ describe('the guides', () => {
       // p5-8i begin
       'school-check-up',
       // p5-8i end
+      // c571-twin begin
+      'twin-what-if',
+      // c571-twin end
       // p5-8j begin
       'early-warning-flags',
       // p5-8j end
+      // c574 begin
+      'career-graph',
+      // c574 end
       // c210-rls begin
       // c210-rls end
       // c210-leave begin
@@ -106,6 +117,9 @@ describe('the guides', () => {
       // c225 end
       // c226 begin
       // c226 end
+      // c570 begin
+      'automation-approvals',
+      // c570 end
       // c235d begin
       'attach-documents',
       // c235d end

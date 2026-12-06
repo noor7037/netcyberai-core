@@ -13,6 +13,7 @@ import type { Lang, MessageKey } from '@/lib/i18n';
 import { fillWord, type Words } from '@/lib/i18n/words';
 import { clearScanOutbox, scanPagesOnPhone } from '@/lib/marking/outbox-clear';
 import { brandInitials } from '@/lib/school/logo-file';
+import { placeForSignOut } from '@/lib/staff/presence-client';
 import { GlobalSearch } from './GlobalSearch';
 import { QuickAdd } from './QuickAdd';
 import type { TourId } from '@/lib/contracts/tours';
@@ -204,7 +205,13 @@ function Footer({ accountHref }: { accountHref: string }) {
           // Scanned answer-sheet pages not sent yet are children's work: the person is told, and they go with the sign-out (C230-AJ).
           const pages = await scanPagesOnPhone();
           if (pages > 0 && !window.confirm(t('mk.scan.signOutWaiting', { n: pages }))) return;
-          await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
+          // Staff presence (C572): a person who is checked in sends the place of this tap, once; a good reading inside the
+          // school counts as their check-out. SIGNING OUT IS NEVER BLOCKED: with location off the person is only told
+          // that it will not count, and signs out all the same.
+          const { place, failed } = await placeForSignOut();
+          if (failed && !window.confirm(t('pres.btn.signOutNoPlace'))) return;
+          const sent = place ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geo: place }) } : {};
+          await fetch('/api/auth/logout', { method: 'POST', ...sent }).catch(() => undefined);
           await clear();
           await clearScanOutbox();
           router.push('/login');

@@ -33,7 +33,7 @@ describe('module registry', () => {
   it('carries the 17 §3 status and phase', () => {
     expect(moduleById('students')).toMatchObject({ status: 'live', phase: 'P7' });
     expect(moduleById('fees')).toMatchObject({ status: 'partial', phase: 'P3' }); // heads and structures live (C157)
-    expect(moduleById('payroll')).toMatchObject({ status: 'spec-v0', phase: 'P7' });
+    expect(moduleById('payroll')).toMatchObject({ status: 'partial', phase: 'P7' });
     // C102: Fees comes before WhatsApp, and both before Exams.
     const at = (id: ModuleId) => PHASES.indexOf(moduleById(id).phase);
     expect(at('fees')).toBeLessThan(at('communication'));
@@ -43,8 +43,10 @@ describe('module registry', () => {
     // Homework Recovery (C152, confirmed C153) and Teacher Copilot (C154) left this list when their v1 was built.
     expect(moduleById('teacher-copilot')).toMatchObject({ status: 'live', phase: 'P2' });
     expect(moduleById('recovery')).toMatchObject({ status: 'partial', phase: 'P2' });
+    // Digital Twin (C571) left this list when its v1 was built.
+    expect(moduleById('twin')).toMatchObject({ status: 'partial', phase: 'P7' });
     expect(MODULE_REGISTRY.filter((m) => m.status === 'spec-v0').map((m) => m.id).sort()).toEqual(
-      ['automation', 'career', 'payroll', 'twin'].sort()
+      ['career'].sort()
     );
     for (const m of MODULE_REGISTRY) expect(m.capabilities.length).toBeGreaterThan(0);
   });

@@ -169,9 +169,9 @@ describe('the dashboard on the whole schema', () => {
       }
     }
     expect(model.groups.map((g) => g.id)).toEqual(['today', 'money', 'learning', 'parents', 'running']);
-    expect(model.groups.reduce((n, g) => n + g.tiles.length, 0)).toBe(33);
+    expect(model.groups.reduce((n, g) => n + g.tiles.length, 0)).toBe(34);
     // Leave and covers sit with running the school, as three counts: who is away is never listed on the dashboard.
-    expect(model.groups.find((g) => g.id === 'running')!.tiles.map((f) => f.id)).toEqual(['students.active', 'students.waiting_consent', 'admissions.conversion', 'staff.leave_waiting', 'staff.on_leave_today', 'proxy.uncovered_today', 'whatsapp.spend', 'tickets.open']);
+    expect(model.groups.find((g) => g.id === 'running')!.tiles.map((f) => f.id)).toEqual(['students.active', 'students.waiting_consent', 'admissions.conversion', 'staff.leave_waiting', 'staff.on_leave_today', 'staff.presence_today', 'proxy.uncovered_today', 'whatsapp.spend', 'tickets.open']);
     for (const name of ['Tarun', 'Tara Teacher', 'Tina', 'Asif Admin']) expect(html, name).not.toContain(name);
     const tileOf = (id: string) => new RegExp(`<li data-fact="${id.replace('.', '\\.')}"[^>]*>(.*?)</li>`, 's').exec(html)?.[1] ?? '';
     expect([tileOf('staff.leave_waiting').includes('>2<'), tileOf('staff.on_leave_today').includes('>1<'), tileOf('proxy.uncovered_today').includes('>2 of 3<')]).toEqual([true, true, true]);
@@ -310,7 +310,7 @@ describe('the dashboard on the whole schema', () => {
     const tiles = model.groups.flatMap((g) => g.tiles);
     const tileRows = expected.slice(model.attention.length, model.attention.length + tiles.length);
     tiles.forEach((f, i) => expect(tileRows[i][3] !== null, f.id).toBe(/ of /.test(sayValue('en', f))));
-    expect(tiles.filter((_, i) => tileRows[i][3] !== null).map((f) => f.id)).toEqual(['attendance.classes_marked', 'homework.checked', 'proxy.uncovered_today', 'whatsapp.spend']);
+    expect(tiles.filter((_, i) => tileRows[i][3] !== null).map((f) => f.id)).toEqual(['attendance.classes_marked', 'homework.checked', 'staff.presence_today', 'proxy.uncovered_today', 'whatsapp.spend']);
     expect(lines.find((l) => l[0] === 'Running the school' && l[1] === 'Periods without cover today')!.slice(2, 10)).toEqual(['2', '3', 'count', `${TODAY} / ${TODAY}`, expect.any(String), expect.stringContaining('have no teacher'), 'timetable_entries staff_leave substitutions', '/app/proxy?show=needs-cover']);
     expect(lines.find((l) => l[0] === 'Running the school' && l[1] === 'Staff on leave today')!.slice(2, 5)).toEqual(['1', '', 'count']);
     expect(lines.find((l) => l[0] === 'Needs your attention' && l[1] === 'Leave requests waiting')!.slice(2, 4)).toEqual(['2', '']);

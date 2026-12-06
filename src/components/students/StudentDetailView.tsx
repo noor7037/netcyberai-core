@@ -34,6 +34,7 @@ type Student = {
 };
 const GENDERS = ['not_given', 'female', 'male', 'transgender'] as const;
 
+type ExistingGuardian = { parent_id: string; name: string; relation: string | null; phone_last4: string };
 type Guardian = { parent_id: string; name: string; phone: string; email: string | null; relation: string | null };
 
 const STATUS_VARIANT: Record<Student['status'], 'neutral' | 'success' | 'warning' | 'danger'> = {
@@ -52,6 +53,11 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
   const [familyKey, setFamilyKey] = useState(0);
   const [suggestions, setSuggestions] = useState<SiblingSuggestion[]>([]);
   const [confirming, setConfirming] = useState<string | null>(null);
+  // C569: find a guardian already on record and link them, instead of making a second record for the same person.
+  const [linkQuery, setLinkQuery] = useState('');
+  const [linkResults, setLinkResults] = useState<ExistingGuardian[] | null>(null);
+  const [linkBusy, setLinkBusy] = useState<string | null>(null);
+  const [linkedIds, setLinkedIds] = useState<string[]>([]);
   const toast = useToast();
   const { t } = useT();
   const genderWord = (g: string | undefined) => t(`sdc.gender.${GENDERS.find((x) => x === g) ?? 'not_given'}` as MessageKey);
@@ -159,6 +165,47 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
     setSuggestions([]);
     setAddOpen(false);
     toast.show('Guardian added', 'success');
+  }
+
+  useEffect(() => {
+    const term = linkQuery.trim();
+    if (!addOpen || term.length < 2) {
+      setLinkResults(null);
+      return;
+    }
+    const timer = setTimeout(() => {
+      fetch(`/api/app/guardians?q=${encodeURIComponent(term)}`)
+        .then((r) => r.json())
+        .then((b) => setLinkResults(Array.isArray(b?.guardians) ? b.guardians : []))
+        .catch(() => setLinkResults([]));
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [linkQuery, addOpen]);
+
+  async function linkExisting(g: ExistingGuardian) {
+    setLinkBusy(g.parent_id);
+    const res = await fetch(`/api/app/students/${student.student_id}/guardians`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ parentId: g.parent_id }),
+    });
+    setLinkBusy(null);
+    if (res.status === 409) {
+      setLinkedIds((ids) => [...ids, g.parent_id]);
+      toast.show(t('guardian.link.already'), 'info');
+      return;
+    }
+    if (!res.ok) {
+      toast.show(t('guardian.link.failed'), 'danger');
+      return;
+    }
+    const { guardian } = await res.json();
+    setGuardians((prev) => [...(prev ?? []), guardian]);
+    setFamilyKey((k) => k + 1);
+    setLinkQuery('');
+    setLinkResults(null);
+    setAddOpen(false);
+    toast.show(t('guardian.link.done'), 'success');
   }
 
   async function handleUnlink(parentId: string) {
@@ -292,9 +339,41 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
         onClose={() => {
           setAddOpen(false);
           setSuggestions([]);
+          setLinkQuery('');
+          setLinkResults(null);
         }}
         title="Add guardian"
       >
+        <section data-link-existing className="mb-4 flex flex-col gap-3 border-b border-slate/20 pb-4">
+          <h3 className="text-base font-semibold text-slate">{t('guardian.link.title')}</h3>
+          <Input id="g-link-search" label={t('guardian.link.search')} value={linkQuery} onChange={(e) => setLinkQuery(e.target.value)} helperText={t('guardian.link.help')} autoComplete="off" />
+          {linkResults !== null && linkResults.length === 0 && <p className="text-sm text-slate">{t('guardian.link.none')}</p>}
+          {linkResults !== null && linkResults.length > 0 && (
+            <ul className="flex flex-col gap-2">
+              {linkResults.map((g) => {
+                const already = linkedIds.includes(g.parent_id) || (guardians ?? []).some((x) => x.parent_id === g.parent_id);
+                return (
+                  <li key={g.parent_id} className="flex items-center justify-between gap-3 rounded-md bg-off-white p-2">
+                    <span className="text-sm text-slate">
+                      <span className="font-semibold">{g.name}</span>
+                      {g.relation ? `, ${g.relation}` : ''}
+                      <br />
+                      {t('guardian.link.phone').replace('{last4}', g.phone_last4)}
+                    </span>
+                    {already ? (
+                      <span className="text-sm font-semibold text-slate">{t('guardian.link.already')}</span>
+                    ) : (
+                      <button type="button" disabled={linkBusy === g.parent_id} onClick={() => void linkExisting(g)} className="min-h-[44px] rounded-md bg-sapphire px-4 text-sm font-semibold text-white disabled:opacity-60">
+                        {t('guardian.link.button')}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p className="text-sm font-semibold text-slate">{t('guardian.link.orNew')}</p>
+        </section>
         <form onSubmit={handleAddGuardian} className="flex flex-col gap-4">
           <Input id="g-name" name="name" label="Full name" required />
           <Input id="g-phone" name="phone" label="Phone (WhatsApp)" required onBlur={(e) => checkSiblings(e.currentTarget.form)} />

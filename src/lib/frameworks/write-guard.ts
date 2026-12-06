@@ -48,7 +48,13 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // staff/** (invitations) stays the account's own, below.
   ['staff/leave/**', 'staff'],
   ['staff/leave', 'staff'],
+  // Staff presence (C572) belongs to Staff too: switched off, nobody checks in, and the office changes nothing.
+  ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): switched off, nobody drafts, checks, approves or pays a month, and no head, flag or bank detail changes.
+  ['payroll/**', 'payroll'],
+  // c573 end
   // p5-8c begin
   // Proxy Auto (C202): switched off, nobody assigns or undoes a cover.
   ['proxy/**', 'proxy'],
@@ -64,6 +70,11 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   // p5-8g end
   // p5-8h begin
   // p5-8h end
+  // Digital Twin (C571): switched off, nobody asks a question.
+  ['twin/run', 'twin'],
+  // Automation OS (C570): switched off, no rule is changed and no draft is decided.
+  ['automation/rules/*', 'automation'],
+  ['automation/drafts/*', 'automation'],
   // p5-8i begin
   // School Health Auditor (C208): switched off, nobody runs a check-up.
   ['school-auditor', 'school-auditor'],
@@ -77,6 +88,10 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   ['early-warning/**', 'early-warning'],
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // Career Graph (C574): spec-v0, so not in the standard plan; each route calls checkModuleAccess itself, then the platform switch.
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin
@@ -233,7 +248,14 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // p5-8b begin
   // A person's own leave, and the office's lists of it (C201).
   ['staff/leave', 'staff'],
+  // A person's own day and month, the office's register and the school's switch (C572).
+  ['staff/presence/**', 'staff'],
   // p5-8b end
+  // c573 begin
+  // Payroll (C573): the office's picture and months, and a person's own payslip, are read only while Payroll is on.
+  ['payroll/**', 'payroll'],
+  ['payroll', 'payroll'],
+  // c573 end
   // p5-8c begin
   // The periods to cover for the people who arrange it, and a teacher's own covers (C202).
   ['proxy', 'proxy'],
@@ -254,6 +276,11 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   ['reports/**', 'reports'],
   ['reports', 'reports'],
   // p5-8h end
+  // The last twenty questions of the Digital Twin (C571).
+  ['twin/runs', 'twin'],
+  // Automation OS rules and runs (C570).
+  ['automation/rules', 'automation'],
+  ['automation/runs', 'automation'],
   // p5-8i begin
   // The latest check-up and the last ones, for the principal and the school admin (C208).
   ['school-auditor', 'school-auditor'],
@@ -266,6 +293,10 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // The flags a person may read, with their reasons, evidence and what was done (C209).
   ['early-warning', 'early-warning'],
   // p5-8j end
+  // c574 begin
+  // The suggestions a person may read (C574).
+  ['career/**', 'checks-itself'],
+  // c574 end
   // c210-rls begin
   // c210-rls end
   // c210-leave begin

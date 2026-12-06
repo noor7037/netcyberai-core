@@ -106,7 +106,7 @@ const ROWS: readonly Row[] = [
     capabilities: ['Profile', 'CSV import', 'Document scan with OCR autofill', 'QR ID cards', 'Siblings', 'Promotions', 'Transfers', 'History', 'Student 360 search'] },
   { id: 'parents', label: 'Parents', group: 'school-people', icon: 'parent', roles: OFFICE, phase: 'P4', phaseNote: 'One screen a guardian: children, consent, number, data requests. A teacher opens a guardian of their own classes from Communication', status: 'partial',
     capabilities: ['Guardians', 'Verification', 'DPDP consent', 'Data requests', 'Contact preferences', 'WhatsApp linkage'] },
-  { id: 'staff', label: 'Staff', group: 'school-people', icon: 'staff', roles: OFFICE, phase: 'P5', phaseNote: 'Invitations, accounts and leave (ask on My account, the office decides, the leave calendar) are live; staff records, documents, workload and staff attendance later', status: 'partial',
+  { id: 'staff', label: 'Staff', group: 'school-people', icon: 'staff', roles: OFFICE, phase: 'P5', phaseNote: 'Invitations, accounts and leave (ask on My account, the office decides, the leave calendar) are live; staff attendance by check-in at the school is built and stays off until the principal pins the school’s point and turns it on; staff records, documents and workload later', status: 'partial',
     capabilities: ['Staff records', 'Roles', 'Documents', 'Leave requests and approvals', 'Workload', 'Attendance', 'Staff invitations'] },
 
   { id: 'academics', label: 'Academics', group: 'teaching-learning', icon: 'academics', roles: TEACHING, teacherScope: 'ownClassesOnly', phase: 'P2', status: 'partial',
@@ -137,7 +137,7 @@ const ROWS: readonly Row[] = [
 
   { id: 'fees', label: 'Fees', group: 'finance', icon: 'fees', roles: FINANCE, phase: 'P3', phaseNote: 'Structures, dues, concessions, RTE marks and the RTE claim desk, counter payments and receipts are live; payment links and reminders next (email in P3, WhatsApp from P4)', status: 'partial',
     capabilities: ['Heads and structures', 'Concessions and scholarships', 'Late-fee rules', 'Ledger', 'Razorpay payment link and UPI QR', 'Receipts', 'Auto reminders', 'Reconciliation', 'Clearance gate'] },
-  { id: 'payroll', label: 'Payroll', group: 'finance', icon: 'finance', roles: FINANCE, phase: 'P7', status: 'spec-v0',
+  { id: 'payroll', label: 'Payroll', group: 'finance', icon: 'finance', roles: FINANCE, phase: 'P7', phaseNote: 'Salary heads with dates, a month drafted, checked, approved and marked paid (never by the same person), payslips and a generic bank file are built; statutory rates and professional tax tables are typed by NetCyberAI with their source, none is built in; bank-specific formats, statutory returns and Form 16 later', status: 'partial',
     capabilities: ['Salary structures', 'Statutory rules as configuration', 'Monthly run state machine', 'Payslip PDF', 'Bank export', 'Loans and advances from Staff'] },
 
   { id: 'documents', label: 'Documents & Certificates', group: 'records-compliance', icon: 'certificate', roles: OFFICE, phase: 'P7', phaseNote: 'Transfer, bonafide, character and study certificates from the student record are live: for one child or a class, behind the fee clearance or the principal’s waiver with a reason, numbered per kind in one issue register, withdrawn with a reason, checked by anyone from the QR code on the paper, and sent to the family through the send-gate; ID cards stay with Students', status: 'partial', href: '/app/documents-id-cards',
@@ -170,9 +170,9 @@ const ROWS: readonly Row[] = [
   // W16-A3 end
   { id: 'career', label: 'Career Graph', group: 'ai-intelligence', icon: 'career', roles: OFFICE, phase: 'P7', status: 'spec-v0',
     capabilities: ['From class 9', 'Interests and subject performance → career clusters', 'Stream guidance', 'Counsellor notes'] },
-  { id: 'twin', label: 'Digital Twin', group: 'ai-intelligence', icon: 'twin', roles: OFFICE, phase: 'P7', status: 'spec-v0',
+  { id: 'twin', label: 'Digital Twin', group: 'ai-intelligence', icon: 'twin', roles: OFFICE, phase: 'P7', phaseNote: 'Three what-ifs on the school’s own records (a fee change, hiring teachers, an attendance target), each a range with every assumption and the dates it rests on; no AI model, and too little history is said, never guessed', status: 'partial',
     capabilities: ['What-if simulator on the school’s own data', 'Stated assumptions'] },
-  { id: 'automation', label: 'Automation OS', group: 'ai-intelligence', icon: 'automation', roles: OFFICE, phase: 'P7', status: 'spec-v0',
+  { id: 'automation', label: 'Automation OS', group: 'ai-intelligence', icon: 'automation', roles: OFFICE, phase: 'P7', phaseNote: 'v1 is live: one prebuilt rule (a student absent 3 school days in a row) makes a card for the class teacher and a draft for the principal to approve; every run is kept and nothing is sent without approval', status: 'partial',
     capabilities: ['Rule builder: trigger → condition → action', 'Prebuilt automations', 'Every run audited', 'Human approval for parent-facing actions'] },
 
   { id: 'help-center', label: 'Help Center', group: 'help', icon: 'support', roles: ALL, phase: 'P1', status: 'live', href: '/app/help',

@@ -84,7 +84,7 @@ export async function activeLinks(db: Sql, accountId: string): Promise<FamilySch
   }));
 }
 
-export type ConnectResult = { ok: true; linkId: string; schoolName: string } | { ok: false; reason: 'bad_code' | 'too_many_tries' };
+export type ConnectResult = { ok: true; linkId: string; schoolName: string; replaced: number } | { ok: false; reason: 'bad_code' | 'too_many_tries' };
 
 // The parent enters the code the school gave them. A code is spent once; the same guardian linked twice keeps one link.
 export async function connectSchool(db: Sql, accountId: string, typed: unknown, today: string): Promise<ConnectResult> {
@@ -98,7 +98,7 @@ export async function connectSchool(db: Sql, accountId: string, typed: unknown, 
   if (Number(tries.n) > CONNECT_TRIES_PER_DAY) return { ok: false, reason: 'too_many_tries' };
   const spent = await redeemConnectCode(db, accountId, typed);
   if (!spent) return { ok: false, reason: 'bad_code' };
-  return { ok: true, linkId: spent.linkId, schoolName: spent.schoolName };
+  return { ok: true, linkId: spent.linkId, schoolName: spent.schoolName, replaced: spent.replaced };
 }
 
 // Which family child is which school child: the parent chooses, never a guess. `pairs` names every school child of

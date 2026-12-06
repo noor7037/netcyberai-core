@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import Link from 'next/link';
 import { Input } from '@/components/ui/Input';
+import { readPlaceOnce, type Place } from '@/lib/staff/presence-client';
 import { AuthenticatorEnrolment, type EnrolmentView } from '@/components/account/AuthenticatorEnrolment';
 import {
   AUTHENTICATOR_NOT_EMAIL,
@@ -59,13 +60,21 @@ function formatRole(role: string): string {
     .join(' ');
 }
 
+// Staff presence (C572): a school may ask its staff to sign in from the school. The place is read once, at the tap of
+// "Allow location and sign in", held in memory only until this sign-in ends, and sent with each step of it.
+let presencePlace: Place | null = null;
+let onLocationRefused: (() => void) | null = null;
+
 async function post(url: string, body: unknown): Promise<{ ok: boolean; data: Record<string, unknown> }> {
+  const sent = presencePlace && typeof body === 'object' && body !== null ? { ...body, geo: presencePlace } : body;
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: JSON.stringify(sent),
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 403 && data.status === 'location_refused') onLocationRefused?.();
+  if (res.ok && data.status === 'ok') presencePlace = null;
   return { ok: res.ok, data };
 }
 
@@ -84,6 +93,8 @@ export default function LoginPage() {
   // (only the identifier, in this browser's storage), and "Show password".
   const [keep, setKeep] = useState(true);
   const [rememberId, setRememberId] = useState(false);
+  // The school asked for the place (C572): the sign-in starts again after "Allow location and sign in".
+  const [needPlace, setNeedPlace] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   // When the newest emailed code was sent (C96): shown in the guide.
   const [codeSentAt, setCodeSentAt] = useState<Date | null>(null);
@@ -103,6 +114,17 @@ export default function LoginPage() {
     setNow(Date.now());
     setCooldownUntil(Date.now() + seconds * 1000);
   }
+
+  useEffect(() => {
+    onLocationRefused = () => {
+      setNeedPlace(true);
+      setStep({ kind: 'credentials' });
+    };
+    return () => {
+      onLocationRefused = null;
+      presencePlace = null;
+    };
+  }, []);
 
   // A remembered email or mobile number fills itself in (never a password: the browser's own password manager keeps
   // that, offered through the autocomplete attributes below).
@@ -207,6 +229,18 @@ export default function LoginPage() {
       if (!ok) return setError(humanError(data.error, 'Sign-in failed. Please try again.'));
       signedIn(data);
     });
+  };
+
+  // Reads the place of this phone once, at this tap, then signs in again with it.
+  const allowPlace = async () => {
+    setSubmitting(true);
+    const read = await readPlaceOnce();
+    setSubmitting(false);
+    if (!read.ok) return setError('Location is off for this site. Allow location in your phone’s settings, then tap “Allow location and sign in” again.');
+    presencePlace = read.place;
+    setNeedPlace(false);
+    setError(null);
+    await submitCredentials({ preventDefault() {} } as React.FormEvent);
   };
 
   const submitEmailStep = (e: React.FormEvent) => {
@@ -533,6 +567,11 @@ export default function LoginPage() {
               <Button type="submit" disabled={submitting} className="w-full">
                 {submitting ? 'Signing in…' : 'Sign in'}
               </Button>
+              {needPlace && (
+                <Button type="button" disabled={submitting} className="w-full" onClick={allowPlace}>
+                  Allow location and sign in
+                </Button>
+              )}
               <Button type="button" variant="secondary" disabled={submitting} className="w-full" onClick={() => go({ kind: 'code_request' })}>
                 Email me a sign-in code instead
               </Button>
