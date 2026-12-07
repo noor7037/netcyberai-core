@@ -140,7 +140,7 @@ export function CostMonthView({ data, lang, tab = 'spend' }: { data: CostMonth; 
                 <ul className="divide-y divide-slate/10">
                   {flagged.map((s) => (
                     <li key={s.schoolId} data-cost-flag={s.state} className="flex flex-wrap items-center gap-2 px-4 py-3 text-sm text-slate">
-                      <span className="font-bold">{s.schoolName}</span>
+                      <Link href={`/control/schools/${s.schoolId}`} className="inline-flex min-h-[44px] items-center font-bold text-royal underline">{s.schoolName}</Link>
                       <StatusChip tone={s.state === 'near' ? 'watch' : 'fault'}>{t(lang, LIMIT_STATE_KEY[s.state])}</StatusChip>
                       <span>{t(lang, 'cost.month.flagged.line', { counted: rupees(s.countedPaise), limit: rupees(s.budgetPaise ?? 0), held: count(s.heldForBudget) })}</span>
                     </li>
@@ -217,7 +217,7 @@ export function CostMonthView({ data, lang, tab = 'spend' }: { data: CostMonth; 
                       s.categories.map((c, i) => (
                         <tr key={`${s.schoolId}-${c.category}`} className="border-b border-slate/10">
                           <th scope="row" className={`${TD} text-left font-semibold`}>
-                            {i === 0 ? s.schoolName : ''}
+                            {i === 0 ? <Link href={`/control/schools/${s.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">{s.schoolName}</Link> : ''}
                           </th>
                           <td className={TD}>{category(c.category)}</td>
                           <CategoryNumbers line={c} />
@@ -271,7 +271,9 @@ export function CostMonthView({ data, lang, tab = 'spend' }: { data: CostMonth; 
                   {data.history.schools.map((s) => (
                     <tr key={s.schoolId} data-cost-history-row={s.schoolId} className="border-b border-slate/10 last:border-0">
                       <th scope="row" className={`${TD} text-left font-semibold`}>
-                        {s.schoolName}
+                        <Link href={`/control/schools/${s.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">
+                          {s.schoolName}
+                        </Link>
                       </th>
                       {s.spentPaise.map((paise, i) => (
                         <td key={data.history.months[i]} className={TD}>

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
@@ -110,7 +111,7 @@ export function BillingSchools({ data, busy, send }: { data: BillingOverview; bu
           return (
             <li key={s.schoolId} id={`billing-school-${s.schoolId}`} data-billing-school={s.schoolId} className="flex flex-col gap-2 rounded-md border border-slate/10 p-3">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-base font-bold">{s.schoolName}</p>
+                <p className="text-base font-bold"><Link href={`/control/schools/${s.schoolId}?tab=fees`} className="inline-flex min-h-[44px] items-center text-royal underline">{s.schoolName}</Link></p>
                 <Badge variant={STATE_VARIANT[s.state]} data-billing-state={s.state}>
                   {t(`billing.state.${s.state}` as MessageKey)}
                 </Badge>

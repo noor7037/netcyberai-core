@@ -5,9 +5,11 @@ import { canAccessControl } from '@/lib/auth/guards';
 import { withTenantContext } from '@/lib/auth/db';
 import { AppShell } from '@/components/app-shell/AppShell';
 import { controlShellGroups } from '@/components/app-shell/shell-nav';
-import { t } from '@/lib/i18n';
+import { t, type MessageKey } from '@/lib/i18n';
 import { getLang, getToursSeen } from '@/lib/i18n/server';
 import { controlNav } from '@/lib/nav/nav-items';
+import { CONTROL_RELATED } from '@/lib/nav/control-related';
+import { RelatedAreas } from '@/components/control/console/RelatedAreas';
 import { storageHealth } from '@/lib/observability/storage-health';
 import { StorageAlert } from '@/components/app-shell/StorageAlert';
 import { shellWords } from '@/components/app-shell/shell-words';
@@ -47,6 +49,7 @@ export default async function ControlLayout({ children }: { children: React.Reac
   const name = await withTenantContext(session!, async (db) => ((await db.query(`select display_name from users where user_id = $1`, [session!.sub])).rows[0]?.display_name as string | undefined)?.trim() ?? '').catch(() => '');
   const role = t(lang, 'role.super_admin');
   const storageState = await storage;
+  const related = Object.fromEntries(Object.entries(CONTROL_RELATED).map(([area, links]) => [area, links.map((l) => ({ id: l.id, href: l.href, label: t(lang, l.labelKey as MessageKey), why: t(lang, l.whyKey as MessageKey) }))]));
   const rawMode = cookies().get(THEME_COOKIE)?.value;
   const mode = isSchoolMode(rawMode) ? rawMode : 'light';
   return (
@@ -56,6 +59,7 @@ export default async function ControlLayout({ children }: { children: React.Reac
     <AppShell {...shellWords(lang)} groups={controlShellGroups(controlNav, undefined, lang)} brand={t(lang, 'shell.brand.control')} logoSrc="/brand/logo-mark.svg" person={name ? { name, role } : null} roleLabel={role} navLabel={t(lang, 'shell.nav.control')} accountHref="/control/account" action={<ModeSwitch mode={mode} lang={lang} />} lang={lang} langKnown={known} toursSeen={getToursSeen(session!.sub)} scope="control">
       {storageState !== 'ok' && <StorageAlert state={storageState} scope="control" lang={lang} />}
       {children}
+      <RelatedAreas sets={related} title={t(lang, 'control.rel.title')} label={t(lang, 'control.rel.nav')} />
     </AppShell>
     </div>
   );

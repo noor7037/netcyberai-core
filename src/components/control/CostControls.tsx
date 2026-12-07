@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
@@ -98,7 +99,7 @@ export function CostControls({ section }: { section: 'rate' | 'budgets' }) {
             const draft = budget[s.schoolId] ?? { rupees: '', reason: '' };
             return (
               <li key={s.schoolId} data-cost-school className="flex flex-col gap-2 px-4 py-3">
-                <p className="font-bold">{s.schoolName}</p>
+                <p className="font-bold"><Link href={`/control/schools/${s.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">{s.schoolName}</Link></p>
                 <p>{s.budgetPaise === null ? t('cost.budget.notSet') : t('cost.budget.line', { budget: rupees(s.budgetPaise), spent: rupees(s.spentPaise), delivered: s.delivered })}</p>
                 <p className="text-slate/70">{t('cost.budget.more', { onItsWay: s.onItsWay, onItsWayCost: rupees(s.onItsWayPaise), held: s.heldForBudget })}</p>
                 <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">

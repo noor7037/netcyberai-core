@@ -1,6 +1,7 @@
 'use client';
 
 import { codeWords, shortId } from './code-words';
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { Panel, StatStrip, type Stat } from '@/components/control/console/Console';
@@ -85,7 +86,7 @@ export function AuditLogsPanel() {
     { key: 'time', header: t('control.audit.col.time'), render: (r) => <time dateTime={r.at}>{when.format(new Date(r.at))}</time> },
     { key: 'action', header: t('control.audit.col.action'), render: (r) => <span title={r.action} className="break-words font-medium text-slate">{codeWords(r.action)}</span> },
     { key: 'actor', header: t('control.audit.col.actor'), render: (r) => r.actorName ?? t('control.audit.noActor') },
-    { key: 'school', header: t('control.audit.col.school'), render: (r) => r.schoolName ?? t('control.audit.platform') },
+    { key: 'school', header: t('control.audit.col.school'), render: (r) => (r.schoolName && r.schoolId ? <Link href={`/control/schools/${r.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">{r.schoolName}</Link> : r.schoolName ?? t('control.audit.platform')) },
     {
       key: 'target',
       header: t('control.audit.col.target'),

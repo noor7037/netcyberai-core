@@ -79,10 +79,10 @@ export function TemplatesPanel() {
   const stats: Stat[] = [
     { id: 'templates', label: t('tpl.c576.stat.templates'), value: String(names.length), note: t('tpl.c576.stat.versions', { n: rows.length }), tone: 'info' },
     { id: 'ours', label: t('tpl.c576.stat.ours'), value: String(ours), note: t('tpl.c576.stat.ours.note'), tone: ours > 0 ? 'watch' : 'ok', href: '/control/monitoring?tab=messages' },
-    { id: 'meta', label: t('tpl.c576.stat.meta'), value: String(atMeta), note: t('tpl.c576.stat.meta.note'), tone: atMeta > 0 ? 'watch' : 'ok' },
+    { id: 'meta', label: t('tpl.c576.stat.meta'), value: String(atMeta), note: t('tpl.c576.stat.meta.note'), tone: atMeta > 0 ? 'watch' : 'ok', href: '/control/whatsapp?tab=account' },
     { id: 'refused', label: t('tpl.c576.stat.refused'), value: String(refused), note: t('tpl.c576.stat.refused.note'), tone: refused > 0 ? 'fault' : 'ok', href: '/control/monitoring?tab=messages' },
     { id: 'hindi', label: t('tpl.c576.stat.hindi'), value: String(hindi), note: t('tpl.c576.stat.hindi.note'), tone: hindi > 0 ? 'watch' : 'ok' },
-    { id: 'sending', label: t('tpl.c576.stat.sending'), value: String(sending), note: t('tpl.c576.stat.sending.note'), tone: 'ok' },
+    { id: 'sending', label: t('tpl.c576.stat.sending'), value: String(sending), note: t('tpl.c576.stat.sending.note'), tone: 'ok', href: '/control/monitoring?tab=messages' },
   ];
   return (
     <section lang={lang} data-templates className="flex flex-col gap-4">
