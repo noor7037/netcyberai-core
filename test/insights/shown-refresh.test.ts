@@ -36,7 +36,7 @@ describe('a list drawn above a screen is read again after a change made in the s
   it('Complaints, PTM and Staff leave each run it after a change that succeeded, once their own list has been read again', () => {
     for (const file of ['src/components/complaints/ComplaintsView.tsx', 'src/components/ptm/PtmView.tsx', 'src/components/staff/StaffLeaveOffice.tsx']) {
       const text = read(file);
-      expect(text, file).toMatch(/\(\{ shownAbove = false \}: \{ shownAbove\?: boolean \}/);
+      expect(text, file).toMatch(/\(\{ shownAbove = false(, tab)? \}: \{ shownAbove\?: boolean(; tab\?: string)? \}/);
       expect(text, file).toContain('const refreshShown = useShownRefresh(shownAbove);');
       // Every change of the screen goes through its one `send`. A refusal returns before the list is read again;
       // after a success the screen's own list is read first, and then the list above.
@@ -57,7 +57,7 @@ describe('a list drawn above a screen is read again after a change made in the s
   it('Notices, Events and Parent AI run it in their one send, after a success, once their own list has been read again', () => {
     for (const file of ['src/components/communication/NoticesView.tsx', 'src/components/events/EventsView.tsx', 'src/components/parent-ai/ParentAiView.tsx']) {
       const text = read(file);
-      expect(text, file).toMatch(/\(\{ shownAbove = false \}: \{ shownAbove\?: boolean \}/);
+      expect(text, file).toMatch(/\(\{ shownAbove = false(, tab)? \}: \{ shownAbove\?: boolean(; tab\?: string)? \}/);
       expect(text, file).toContain('const refreshShown = useShownRefresh(shownAbove);');
       const send = /const send = async \([\s\S]*?\n  \};/.exec(text)?.[0] ?? '';
       expect(send, file).toMatch(/if \(!res\?\.ok\) return /);

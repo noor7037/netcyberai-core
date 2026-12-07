@@ -99,7 +99,7 @@ describe('a page that reads a filter from its address', () => {
     const defaulted = all.filter((file) => /export default (?:async )?function \w*\([^\n]*=\s*\{\s*\}\s*\)\s*\{/.test(readFileSync(file, 'utf8'))).map((file) => path.relative(root, file));
     expect(defaulted).toEqual([]);
     for (const page of ['(school)/app/staff/page.tsx', '(school)/app/proxy/page.tsx', '(school)/app/complaints/page.tsx', '(school)/app/ptm/page.tsx']) {
-      expect(readFileSync(path.join(root, page), 'utf8'), page).toMatch(/export default async function \w+\(\{ searchParams = \{\} \}: \{ searchParams\?: \{ show\?: string \} \}\) \{/);
+      expect(readFileSync(path.join(root, page), 'utf8'), page).toMatch(/export default async function \w+\(\{ searchParams = \{\} \}: \{ searchParams\?: \{ show\?: string(?:; tab\?: string)? \} \}\) \{/);
     }
   });
 });

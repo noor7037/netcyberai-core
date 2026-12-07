@@ -381,7 +381,7 @@ describe('school facts on the whole schema', () => {
       // Two screens ARE the list as they stand and need no filter: the students waiting for consent and the
       // needs-help queue. The month's spend is a figure the Communication screen says itself. Proxy Auto as it
       // stands draws the covered periods too, so its number carries a filter like the rest.
-      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse', 'whatsapp.spend': '/app/communication', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
+      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse?tab=help', 'whatsapp.spend': '/app/communication?tab=budget', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
       if (plainAddress[f.id]) expect(f.href, f.id).toBe(plainAddress[f.id]);
       else expect(f.href, f.id).toMatch(/\?(show|status|state|from)=/);
     }

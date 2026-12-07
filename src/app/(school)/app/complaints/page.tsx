@@ -11,7 +11,7 @@ import { getLang } from '@/lib/i18n/server';
 // Complaints from parents (docs/25 slice 7m, C195).
 // ?show=open | overdue comes from a dashboard number and lists the complaints behind it first (C203). The
 // screen below is told that a list is drawn above it, so a change made there has that list read again.
-export default async function ComplaintsPage({ searchParams = {} }: { searchParams?: { show?: string } }) {
+export default async function ComplaintsPage({ searchParams = {} }: { searchParams?: { show?: string; tab?: string } }) {
   const off = await moduleOffReason('complaints');
   if (off) return <ModuleOffPage moduleId="complaints" reason={off} />;
   const session = await getServerSession();
@@ -20,7 +20,7 @@ export default async function ComplaintsPage({ searchParams = {} }: { searchPara
   return (
     <ModulePage moduleId="complaints" help="handle-a-complaint" tour="complaints" title={t(lang, 'cmp.page.title')} purpose={t(lang, 'cmp.page.purpose')}>
       {shown && <ComplaintsShown show={shown} />}
-      <ComplaintsView shownAbove={shown !== null} />
+      <ComplaintsView shownAbove={shown !== null} tab={searchParams.tab} />
     </ModulePage>
   );
 }
