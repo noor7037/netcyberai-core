@@ -7378,6 +7378,8 @@ const controlAi = (hindi) => async (page) => {
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('[data-ai-ledger]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
+  // C575: the route editor folds behind "Change"; open it first.
+  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-edit] > summary`).click();
   await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
   // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
   const seen = await page.evaluate((profile) => ({

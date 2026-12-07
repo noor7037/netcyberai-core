@@ -7,6 +7,9 @@ import { ApprovalModeToggle } from '@/components/control/ApprovalModeToggle';
 import { APPLICATION_STATES, STATE_BADGE, STATE_LABELS, isApplicationState, type ApplicationState } from '@/lib/onboarding/application-machine';
 import { applicationCounts, approvalMode, listApplications } from '@/lib/onboarding/applications';
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { t } from '@/lib/i18n';
+import { getLang } from '@/lib/i18n/server';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // School applications from /register-school (C98), newest first, filtered
 // by state. Each opens to its detail, decisions and history.
@@ -15,6 +18,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function ApplicationsPage({ searchParams }: { searchParams: { status?: string } }) {
   const session = await getServerSession();
+  const { lang } = getLang(session?.sub ?? '');
   const filter = isApplicationState(searchParams.status) ? searchParams.status : null;
   const data = session
     ? await withTenantContext(session, async (db) => ({
@@ -38,11 +42,10 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
 
   return (
     <ModulePage
-      title="School applications"
-      purpose="From the public “Register your school” form."
-      icon="admissions"
-      tone="turquoise"
-      eyebrow="Onboarding"
+      title={t(lang, 'control.applications.title')}
+      purpose={t(lang, 'control.applications.purpose')}
+      {...controlHeader('/control/onboarding', lang)}
+      eyebrow={t(lang, 'control.onboarding.title')}
       more={
         <Link href="/control/onboarding" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
           ← Onboarding

@@ -9,6 +9,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Boards & grading (docs/27 row 9a, C213). The boards and their presets are rows: CBSE and CISCE copied
 // from their official documents, a state board's from its circular when a school from it signs. A preset is never
@@ -23,7 +24,7 @@ export default async function BoardsPage() {
   // The layout has already refused anyone but NetCyberAI staff; this runs as the platform role.
   const data = session ? await withTenantContext(session, async (db) => ({ exam: await controlBoards(db), family: await listFamilyBoardsForControl(db) })) : null;
   return (
-    <ModulePage title={t(lang, 'boards.title')} purpose={t(lang, 'boards.purpose')} about={t(lang, 'boards.about')} icon="exams" tone="royal" eyebrow={t(lang, 'group.control')} headerLang={lang}>
+    <ModulePage title={t(lang, 'boards.title')} purpose={t(lang, 'boards.purpose')} about={t(lang, 'boards.about')} {...controlHeader('/control/boards', lang)} headerLang={lang}>
       <WordsProvider words={pageWords(lang, '/control/boards')}>
       {data && (
         <div className="flex flex-col gap-4">

@@ -17,6 +17,7 @@ import { getLang } from '@/lib/i18n/server';
 import { onboardingChecklist, type ChecklistItem } from '@/lib/setup/checklist';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Prompt E fills in the real Overview tab (onboarding stage, pilot
 // status, consent meter, feature flags, invite, impersonation), and
@@ -100,8 +101,7 @@ export default async function SchoolDetailPage({ params }: { params: { schoolId:
     <ModulePage
       title={school ? school.name : 'School detail'}
       purpose={params.schoolId === 'shell-preview' ? 'Shell preview: no real school exists behind this id yet.' : school ? `School id: ${params.schoolId}` : `No school found for id: ${params.schoolId}`}
-      icon="school"
-      tone="sapphire"
+      {...controlHeader('/control/schools', lang)}
       eyebrow="School"
     >
       <WordsProvider words={pageWords(lang, '/control/schools/[schoolId]')}>

@@ -13,6 +13,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Content (M1-4, docs/family-app/10 §4): the syllabus library. Import a catalog CSV, review and approve it
 // (two people), look at it as a family will in staff preview, release it to everyone, compare versions and roll back.
@@ -29,7 +30,7 @@ export default async function ContentPage() {
   // The video finder's picks and channels (M2-5, C279).
   const videos = session ? await withTenantContext(session, (db) => listVideoReview(db, { today: indiaDate() })) : null;
   return (
-    <ModulePage title={t(lang, 'control.content.title')} purpose={t(lang, 'control.content.purpose')} about={t(lang, 'control.content.about')} icon="academics" tone="royal" eyebrow={t(lang, 'group.control')} headerLang={lang}
+    <ModulePage title={t(lang, 'control.content.title')} purpose={t(lang, 'control.content.purpose')} about={t(lang, 'control.content.about')} {...controlHeader('/control/content', lang)} headerLang={lang}
       more={
         <div className="flex flex-wrap gap-x-5">
           <Link href="/control/content/studio" data-studio-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">

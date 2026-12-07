@@ -5,6 +5,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // The platform's own settings, read only (W13-E): each with the Control screen that changes it. The layout has
 // already refused anyone but the founder.
@@ -14,7 +15,7 @@ export default async function SystemSettingsPage() {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   return (
-    <ModulePage title={t(lang, 'control.sys.title')} purpose={t(lang, 'control.sys.purpose')} about={t(lang, 'control.sys.about')} icon="operations" tone="royal" eyebrow={t(lang, 'group.control')} headerLang={lang}>
+    <ModulePage title={t(lang, 'control.sys.title')} purpose={t(lang, 'control.sys.purpose')} about={t(lang, 'control.sys.about')} {...controlHeader('/control/system-settings', lang)} headerLang={lang}>
       <WordsProvider words={pageWords(lang, '/control/system-settings')}>
         <SystemSettingsPanel />
       </WordsProvider>

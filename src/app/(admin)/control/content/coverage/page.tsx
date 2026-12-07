@@ -9,6 +9,7 @@ import { coverage } from '@/lib/content/coverage';
 import { EMPTY_PILOT_SCOPE, readPilotScope } from '@/lib/content/pilot-scope';
 import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Content → Coverage (W9-D, docs/39 §4): what the library holds against the syllabus, unit by unit. The layout
 // already admits only NetCyberAI staff; /api/control/content/coverage/export checks again for the export,
@@ -24,9 +25,7 @@ export default async function CoveragePage() {
       title={t(lang, 'control.coverage.title')}
       purpose={t(lang, 'control.coverage.purpose')}
       about={t(lang, 'control.coverage.about')}
-      icon="academics"
-      tone="royal"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/content', lang)}
       headerLang={lang}
       more={
         <Link href="/control/content" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">

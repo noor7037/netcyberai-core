@@ -39,7 +39,7 @@ export default function TicketsPreviewPage({ searchParams }: { searchParams: { s
   );
   return control ? (
     <AppShell {...shellWords('en')}
-      groups={controlShellGroups(controlNav, (h) => (h === '/control/support' ? here : h))}
+      groups={controlShellGroups(controlNav, (h) => (h === '/control/tickets' ? here : h))}
       brand="NetCyberAI Control"
       roleLabel="Platform admin"
       navLabel="Platform 2 navigation"

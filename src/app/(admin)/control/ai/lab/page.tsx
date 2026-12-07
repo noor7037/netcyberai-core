@@ -13,6 +13,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → AI → Quality Lab (G4, C372): the same made-up questions to two to four models side by side, scored 1–5 by
 // the founder and exported. The founder only (the layout), and only after the authenticator's step (aal2), as
@@ -32,9 +33,7 @@ export default async function QualityLabPage() {
       title={t(lang, 'control.ai.lab.title')}
       purpose={t(lang, 'control.ai.lab.purpose')}
       about={t(lang, 'control.ai.lab.about')}
-      icon="sparkle"
-      tone="grape"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/ai', lang)}
       headerLang={lang}
       more={
         <Link href="/control/ai" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">

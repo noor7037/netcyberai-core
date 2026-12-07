@@ -11,6 +11,7 @@ import { LEVEL_KEY } from '@/lib/family/careers/labels';
 import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { indiaDate } from '@/lib/time/india';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ export default async function CareersControlPage({ searchParams }: { searchParam
   const seedCount = buildBundle().careers.length;
   const word = (k: Parameters<typeof t>[1]) => t(lang, k);
   return (
-    <ModulePage title={word('control.careers.title')} purpose={word('control.careers.purpose')} about={word('control.careers.about')} icon="academics" tone="royal" eyebrow={word('control.content.title')} headerLang={lang}
+    <ModulePage title={word('control.careers.title')} purpose={word('control.careers.purpose')} about={word('control.careers.about')} {...controlHeader('/control/content', lang)} eyebrow={word('control.content.title')} headerLang={lang}
       more={<Link href="/control/content" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">{word('control.content.title')}</Link>}
     >
       <WordsProvider words={pageWords(lang, '/control/content/careers')}>

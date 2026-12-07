@@ -8,6 +8,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Content → Future: the founder's review queue (approve, edit, reject) and the official sites Apply may open.
 // NetCyberAI staff only (the layout refuses anyone else); read as the platform role.
@@ -18,7 +19,7 @@ export default async function FuturePage() {
   const { lang } = getLang(session?.sub ?? '');
   const data = session ? await withTenantContext(session, async (db) => ({ listings: await listForReview(db, 'pending'), domains: await listDomains(db), pendingCount: await countPending(db) })) : null;
   return (
-    <ModulePage title={t(lang, 'control.future.title')} purpose={t(lang, 'control.future.purpose')} about={t(lang, 'control.future.about')} icon="academics" tone="royal" eyebrow={t(lang, 'control.content.title')} headerLang={lang}
+    <ModulePage title={t(lang, 'control.future.title')} purpose={t(lang, 'control.future.purpose')} about={t(lang, 'control.future.about')} {...controlHeader('/control/content', lang)} eyebrow={t(lang, 'control.content.title')} headerLang={lang}
       more={
         <Link href="/control/content" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
           {t(lang, 'control.content.title')}

@@ -226,7 +226,7 @@ export function WhatsAppAccountPanel() {
           </div>
         </div>
         <label className="flex min-h-[44px] items-center gap-2 text-sm font-medium">
-          <input type="checkbox" data-wa-show className="h-5 w-5" checked={show} onChange={(e) => setShow(e.target.checked)} />
+          <input type="checkbox" data-wa-show className="h-5 w-5 shrink-0" checked={show} onChange={(e) => setShow(e.target.checked)} />
           {t('wa.show')}
         </label>
         <button type="button" data-wa-save disabled={busy || !state.keyAvailable || (!secretOnly && ACCOUNT_FIELDS.some((f) => !form[f].trim()))} className={`${PRIMARY} self-start`} onClick={secretOnly ? saveSecret : save}>

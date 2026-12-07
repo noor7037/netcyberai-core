@@ -16,6 +16,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { pageWords } from '@/components/app-shell/page-words';
 import { WordsProvider } from '@/components/app-shell/Words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Family (docs/family-app/10 §9, M1-7): counts of the Family app, read only. They come from
 // family.control_counts(), the only door Control has to family data; no name, child, answer or email is read. Below
@@ -37,7 +38,7 @@ export default async function ControlFamilyPage() {
   const lists = data?.lists ?? null;
   const tutors = data?.tutors ?? null;
   return (
-    <ModulePage title={t(lang, 'control.family.title')} purpose={t(lang, 'control.family.purpose')} about={t(lang, 'control.family.about')} icon="users" tone="turquoise" eyebrow={t(lang, 'group.control')} headerLang={lang}>
+    <ModulePage title={t(lang, 'control.family.title')} purpose={t(lang, 'control.family.purpose')} about={t(lang, 'control.family.about')} {...controlHeader('/control/family', lang)} headerLang={lang}>
       <p className="mb-4">
         <Link href="/control/family/people" data-people-link className="inline-flex min-h-[44px] items-center font-semibold text-royal underline">
           {t(lang, 'control.family.peopleLink')}

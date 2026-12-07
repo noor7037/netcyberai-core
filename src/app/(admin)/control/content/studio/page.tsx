@@ -15,6 +15,7 @@ import { getLang } from '@/lib/i18n/server';
 import '@/app/(family)/family/family.css';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → Content → Studio (S3, C376): the missing-chapter queue and the chapter editor. NetCyberAI staff with the
 // authenticator (the layout refuses anyone else; the aal2 step is checked here, as the studio routes check it). The
@@ -44,9 +45,7 @@ export default async function StudioPage({ searchParams }: { searchParams: { key
       title={t(lang, 'control.studio.title')}
       purpose={t(lang, 'control.studio.purpose')}
       about={t(lang, 'control.studio.about')}
-      icon="academics"
-      tone="royal"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/content', lang)}
       headerLang={lang}
       more={
         <Link href="/control/content" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">

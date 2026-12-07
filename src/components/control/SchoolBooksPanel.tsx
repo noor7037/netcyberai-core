@@ -113,7 +113,7 @@ export function SchoolBooksPanel({ schoolId }: { schoolId: string }) {
           </Select>
         </div>
         <label className="flex min-h-[44px] items-center gap-2">
-          <input type="checkbox" className="h-5 w-5" checked={syllabus} onChange={(e) => setSyllabus(e.target.checked)} />
+          <input type="checkbox" className="h-5 w-5 shrink-0" checked={syllabus} onChange={(e) => setSyllabus(e.target.checked)} />
           <span>{t('control.school.books.syllabus')}</span>
         </label>
         <div>

@@ -12,6 +12,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → AI (docs/family-app/10 §3, C249): the AI services and their clearance for children's words, each
 // service's key (write-only: its last four characters, who saved it and when), the features with their service,
@@ -33,9 +34,7 @@ export default async function AiControlPage() {
       title={t(lang, 'control.ai.title')}
       purpose={t(lang, 'control.ai.purpose')}
       about={t(lang, 'control.ai.about')}
-      icon="sparkle"
-      tone="grape"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/ai', lang)}
       headerLang={lang}
       more={
         <Link href="/control/ai/lab" data-ai-lab-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">

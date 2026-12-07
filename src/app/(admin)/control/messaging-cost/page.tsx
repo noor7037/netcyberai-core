@@ -9,6 +9,7 @@ import { getLang } from '@/lib/i18n/server';
 import { indiaMonth, monthToShow } from '@/lib/whatsapp/cost';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Messaging & Cost (T7, C140; by month since docs/26 slice 8f, C205). One month of India's calendar, chosen in the
 // address (?month=YYYY-MM): this month when none is given, and never a month after this one. For that month: each
@@ -31,9 +32,7 @@ export default async function MessagingCostPage({ searchParams }: { searchParams
       title={t(lang, 'cost.title')}
       purpose={t(lang, 'cost.month.purpose')}
       about={t(lang, 'cost.month.about')}
-      icon="chat"
-      tone="cyan"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/messaging-cost', lang)}
       headerLang={lang}
       primary={
         data && (

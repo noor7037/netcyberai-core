@@ -35,7 +35,7 @@ export function SubjectListForm({ list, subjects, initial }: { list: 'open_subje
         <legend className="sr-only">{t(`control.family.${k}.title` as MessageKey)}</legend>
         {subjects.map((s) => (
           <label key={s} className="flex min-h-[44px] items-center gap-2 rounded-xl px-2 text-sm text-slate hover:bg-off-white">
-            <input type="checkbox" className="h-5 w-5" checked={chosen.includes(s)} onChange={(e) => setChosen((c) => (e.target.checked ? [...c, s] : c.filter((x) => x !== s)))} />
+            <input type="checkbox" className="h-5 w-5 shrink-0" checked={chosen.includes(s)} onChange={(e) => setChosen((c) => (e.target.checked ? [...c, s] : c.filter((x) => x !== s)))} />
             {t(`fam.subject.${s}` as MessageKey)}
           </label>
         ))}

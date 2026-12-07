@@ -8,6 +8,7 @@ import { InfoTip } from '@/components/app-ui/InfoTip';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 const STAGE_LABELS: Record<string, string> = {
   tenant_created: 'Tenant Created',
@@ -61,7 +62,7 @@ export default async function OnboardingPage() {
     : { inProgress: [], leads: [] };
 
   return (
-    <ModulePage title="Onboarding" purpose="Bring a school on, step by step." icon="admissions" tone="turquoise" eyebrow="Control">
+    <ModulePage title={t(lang, 'control.onboarding.title')} purpose={t(lang, 'control.onboarding.purpose')} {...controlHeader('/control/onboarding', lang)}>
 
       <Link
         href="/control/onboarding/provision"
