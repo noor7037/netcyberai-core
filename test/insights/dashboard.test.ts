@@ -265,6 +265,17 @@ describe('the dashboard on the whole schema', () => {
     expect(drawn.props).toMatchObject({ tour: 'dashboard', help: 'read-the-dashboard', lang: 'en' });
     expect(drawn.props.data).toMatchObject({ schoolName: 'School A', rangeId: '7d', range: { from: day(6), to: TODAY }, failed: 0 });
     expect(drawn.props.data.facts).toHaveLength(FACT_IDS.length);
+    // C578 school b: any days from the address, the tab, and the days before loaded in the same session.
+    signIn(principal);
+    const custom: any = await DashboardPage({ searchParams: { from: day(20), to: day(10), tab: 'money' } });
+    expect(custom.props).toMatchObject({ rangeId: 'custom', range: { from: day(20), to: day(10) }, tab: 'money', problem: null });
+    const refused: any = await DashboardPage({ searchParams: { range: '7d', from: day(10), to: day(20), tab: 'nonsense' } });
+    expect(refused.props).toMatchObject({ rangeId: '7d', tab: 'today', problem: 'order' });
+    const loaded: any = await OfficeDashboard({ session: claimsOf(principal) as never, rangeId: 'custom', range: { from: day(20), to: day(10) }, tab: 'learning', lang: 'en' });
+    expect(loaded.props.data).toMatchObject({ rangeId: 'custom', tab: 'learning', previous: { from: day(31), to: day(21) }, failed: 0 });
+    expect(loaded.props.data.before.length).toBeGreaterThan(0);
+    expect(loaded.props.data.before.every((f: FactResult) => f.period === 'range')).toBe(true);
+    expect(loaded.props.data.insights.weekdays).toBeDefined();
   });
 
   it('switched off for the school, the dashboard page shows the "module off" state', async () => {
@@ -358,9 +369,14 @@ describe('the dashboard on the whole schema', () => {
     const bad = await get('?range=90d');
     expect(bad.status).toBe(400);
     expect((await bad.json()).code).toBe('not_sent_properly');
+    // Any days: a real custom range is exported (named by its days); one that is not is refused.
+    const custom = await get(`?from=${day(20)}&to=${day(10)}`);
+    expect(custom.status).toBe(200);
+    expect(custom.headers.get('content-disposition')).toContain(`${day(20)}_${day(10)}`);
+    for (const query of [`?from=${day(10)}&to=${day(20)}`, `?from=${day(10)}&to=${day(-3)}`, `?from=${day(500)}&to=${day(10)}`, `?from=${day(10)}`]) expect((await get(query)).status, query).toBe(400);
     signIn(null);
     expect((await get()).status).toBe(401);
-    expect(await audits()).toHaveLength(before + 1); // the school admin's one export
+    expect(await audits()).toHaveLength(before + 2); // the school admin's two exports
   });
 
   it('when a number could not be worked out the file says so in its first row, as the screen does', async () => {
