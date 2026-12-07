@@ -43,6 +43,9 @@ import { ModuleComingPage } from '@/components/app-shell/ModuleComingPage';
 import { LangProvider } from '@/components/app-shell/LangContext';
 import { LeaveSummary, myLeaveHow, ownRequestLine } from '@/components/staff/leave-parts';
 import { StaffLeaveOffice } from '@/components/staff/StaffLeaveOffice';
+import { StaffPeopleList } from '@/components/staff/StaffPeopleList';
+import { StaffSummary } from '@/components/staff/StaffSummary';
+import { StaffTabs } from '@/components/staff/StaffTabs';
 import type { LeaveRow } from '@/lib/staff/leave-rules';
 import { pageContent } from '../i18n/with-words';
 
@@ -910,6 +913,14 @@ describe('on the real schema', () => {
     // A layout wrapper (C564: Invite staff and Create a login side by side) counts as the panels inside it.
     const parts = (page: any): unknown[] =>
       Children.toArray(pageContent(page)).flatMap((k: any) => (k.type === 'div' ? Children.toArray(k.props.children).map((c: any) => c.type) : [k.type]));
+    // Every component anywhere under a page's content (C578: the Staff page is tabs, and a tab's parts sit in sections).
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const deep = (page: any): unknown[] => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const walk = (n: any): unknown[] => Children.toArray(n?.props?.children).flatMap((k: any) => [k.type, ...walk(k)]);
+      return walk({ props: { children: pageContent(page) } });
+    };
+    const staffTab = async (tab: string) => StaffPage({ searchParams: { tab } });
 
     it('the migration switches Staff on for every school there is', async () => {
       // The file is found by its name's end: its first part is the version the database recorded.
@@ -993,12 +1004,17 @@ describe('on the real schema', () => {
         expect(await step(principal, id, { action: 'approve' })).toMatchObject({ status: 403, body: { code: 'module_off' } });
         expect((await row(id)).status).toBe('waiting');
         expect(await sees(tarun)).toBe(0);
-        // The screens: "My leave" is hidden, and the Staff page keeps accounts, invitations and who teaches what (Setup,
-        // C231) without leave.
+        // The screens: "My leave" is hidden, and the Staff page keeps the people, accounts, invitations and who teaches
+        // what (Setup, C231) without leave (and without Today, its other Staff part): a link to either lands on People.
         state.claims = claims(tara);
         expect(parts(await AccountPage())).not.toContain(MyLeavePanel);
         state.claims = claims(principal);
-        expect(parts(await StaffPage({}))).toEqual([StaffInvitations, StaffCreateLogin, TeacherSubjects, StaffAccounts]);
+        expect(parts(await StaffPage({}))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
+        expect(parts(await staffTab('leave'))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
+        expect(parts(await staffTab('today'))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
+        expect(parts(await staffTab('teaching'))).toEqual([StaffSummary, StaffTabs, TeacherSubjects]);
+        expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffCreateLogin, StaffAccounts]));
+        expect(deep(await staffTab('logins'))).not.toContain(StaffLeaveOffice);
       } finally {
         await staffModule(true);
       }
@@ -1007,9 +1023,12 @@ describe('on the real schema', () => {
         expect(parts(await AccountPage())[0], who.role).toBe(MyLeavePanel);
       }
       state.claims = claims(principal);
-      expect(parts(await StaffPage({}))).toEqual([StaffLeaveOffice, StaffInvitations, StaffCreateLogin, TeacherSubjects, StaffAccounts]);
+      expect(parts(await StaffPage({}))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
+      expect(parts(await staffTab('leave'))).toEqual([StaffSummary, StaffTabs, StaffLeaveOffice]);
+      expect(deep(await staffTab('logins'))).toEqual(expect.arrayContaining([StaffInvitations, StaffCreateLogin, StaffAccounts]));
+      expect(parts(await staffTab('teaching'))).toEqual([StaffSummary, StaffTabs, TeacherSubjects]);
       state.claims = claims(admin);
-      expect(parts(await StaffPage({}))[0]).toBe(StaffLeaveOffice);
+      expect(parts(await staffTab('leave'))[2]).toBe(StaffLeaveOffice);
       // Staff stays the office's screen: a teacher is shown no part of it.
       state.claims = claims(tara);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

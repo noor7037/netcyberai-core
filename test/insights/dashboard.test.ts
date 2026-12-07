@@ -600,12 +600,15 @@ describe('the dashboard on the whole schema', () => {
     expect(has(await StaffPage({}), StaffLeaveShown)).toBeNull();
     // The list comes first on its screen, above the screen's own content.
     const staff: any = await StaffPage({ searchParams: { show: 'leave-waiting' } });
-    expect(([] as any[]).concat(pageContent(staff)).filter(Boolean).slice(0, 2).map((el: any) => el.type)).toEqual([StaffLeaveShown, StaffLeaveOffice]);
+    // C578: a dashboard number opens the Leave tab of the Staff hub, where the list is the first thing in the panel.
+    const panel: any = ([] as any[]).concat(pageContent(staff)).filter(Boolean).at(-1);
+    expect(([] as any[]).concat(panel.props.children).filter(Boolean).slice(0, 2).map((el: any) => el.type)).toEqual([StaffLeaveShown, StaffLeaveOffice]);
     // The screen below is told when a list is drawn above it, so that a change made below (a complaint closed, a
     // leave request decided, a meeting cancelled) has the list above read again; with no list above, it is not.
     expect([has(await ComplaintsPage({ searchParams: { show: 'overdue' } }), ComplaintsView)?.props, has(await ComplaintsPage({ searchParams: { show: 'closed' } }), ComplaintsView)?.props, has(await ComplaintsPage({}), ComplaintsView)?.props]).toEqual([{ shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
     expect([has(await PtmPage({ searchParams: { show: 'coming' } }), PtmView)?.props, has(await PtmPage({ searchParams: { show: 'past' } }), PtmView)?.props, has(await PtmPage({}), PtmView)?.props]).toEqual([{ shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
-    expect([has(staff, StaffLeaveOffice)?.props, has(await StaffPage({ searchParams: { show: 'on-leave-today' } }), StaffLeaveOffice)?.props, has(await StaffPage({ searchParams: { show: 'everyone' } }), StaffLeaveOffice)?.props, has(await StaffPage({}), StaffLeaveOffice)?.props]).toEqual([{ shownAbove: true }, { shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
+    // C578: the leave office is on the Leave tab; the same four screens, opened there.
+    expect([has(staff, StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { show: 'on-leave-today' } }), StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { tab: 'leave', show: 'everyone' } }), StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { tab: 'leave' } }), StaffLeaveOffice)?.props.shownAbove]).toEqual([true, true, false, false]);
     // Proxy Auto is handed its one filter, and draws the filtered periods itself (it has no list above it).
     expect([has(await ProxyPage({ searchParams: { show: 'needs-cover' } }), ProxyView)?.props, has(await ProxyPage({ searchParams: { show: 'covered' } }), ProxyView)?.props, has(await ProxyPage({}), ProxyView)?.props]).toEqual([{ show: 'needs-cover' }, {}, {}]);
     // C210: every other screen a dashboard number opens is told the same, with the filter and only with it, so a

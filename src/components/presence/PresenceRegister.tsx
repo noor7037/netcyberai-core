@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { BOX, FIELD, PRIMARY, TAP } from '@/components/staff/leave-parts';
 import { Badge } from '@/components/ui/Badge';
@@ -8,36 +9,51 @@ import type { MessageKey } from '@/lib/i18n';
 import { readPlaceOnce } from '@/lib/staff/presence-client';
 import { RADIUS_DEFAULT, RADIUS_MAX, RADIUS_MIN, type ShownState } from '@/lib/staff/presence-rules';
 import type { MonthRegister, RegisterPerson, TodayCounts } from '@/lib/staff/presence';
+import { DayKey, PresenceMonthGrid } from './PresenceMonthGrid';
 
-// The staff presence register (C572, FEAT-TCH-01 part E), for the principal and the school admin: today, or any day
-// of the last two months, for everyone on the staff list, filterable; the month, person by person; the office's
-// correction of a day, with a reason; the permission to sign in or check in off the site, for a window and a reason;
-// and the school's own switch: pin the school's point (from this device's location, then adjusted), the radius, and
-// turn it on. Nothing here shows where a person is: only whether they were inside and the distance.
+// Who is in today, for the principal and the school admin (C572, FEAT-TCH-01; redesigned C578): four big counts
+// (in on time, late, not in yet, on leave) that are also the filter, then one row per person with a coloured chip, the
+// time they checked in and how. Any day of the last two months can be opened. The Month view is a row of squares per
+// person with a key and totals. Insights (people late three times or more this month; periods with no cover) sit
+// beside the list. "Presence settings" (the school's point, the distance, the switch) is a clearly named section.
+// The office's two tools for a person (correct a day, allow check-in off the site, each with a reason) are kept, under
+// "Office tools" on each row. Nothing here shows where a person is: only whether they were inside and the distance.
 
 type Day = { today: string; date: string; people: RegisterPerson[]; counts: TodayCounts; active: boolean; working: boolean; trackingFrom: string | null };
 type Month = MonthRegister & { today: string };
 type Config = { enabled: boolean; loginGate: boolean; pinned: boolean; radiusM: number; office: boolean; point: { lat: number; lng: number } | null };
 type Note = { ok: boolean; text: string } | null;
-type Filter = 'all' | 'present' | 'late' | 'absent' | 'on_leave' | 'not_marked';
+type Bucket = 'in' | 'late' | 'notin' | 'leave';
+export type CoverSummary = { open: number; total: number } | null;
 
+const CARD = 'rounded-xl border border-slate/10 bg-white p-4 shadow-sm';
 const BADGE: Record<string, 'success' | 'warning' | 'danger' | 'neutral'> = { present: 'success', late: 'warning', absent: 'danger', on_leave: 'neutral', not_marked: 'neutral', not_working: 'neutral', not_tracked: 'neutral' };
-const LETTER: Record<ShownState, string> = { present: 'P', late: 'L', absent: 'A', on_leave: 'V', not_marked: '·', not_working: '–', not_tracked: ' ' };
-const CELL: Record<ShownState, string> = { present: 'bg-emerald/20', late: 'bg-amber/25', absent: 'bg-coral/20', on_leave: 'bg-azure/15', not_marked: 'bg-off-white', not_working: 'bg-off-white', not_tracked: 'bg-white' };
-const FILTERS: readonly Filter[] = ['all', 'present', 'late', 'absent', 'on_leave', 'not_marked'];
+const CHIP: Record<ShownState, MessageKey> = { present: 'c578d.chip.present', late: 'c578d.chip.late', absent: 'c578d.chip.absent', on_leave: 'c578d.chip.leave', not_marked: 'c578d.chip.notIn', not_working: 'c578d.chip.closed', not_tracked: 'c578d.chip.notTracked' };
+const BUCKET_OF: Partial<Record<ShownState, Bucket>> = { present: 'in', late: 'late', not_marked: 'notin', absent: 'notin', on_leave: 'leave' };
+const CARD_EDGE: Record<Bucket, string> = { in: 'border-l-emerald', late: 'border-l-amber', notin: 'border-l-coral', leave: 'border-l-azure' };
+const HOW: Record<string, MessageKey> = { self: 'c578d.how.self', office: 'c578d.how.office', leave: 'c578d.how.leave', system: 'c578d.how.system' };
 
-export function PresenceRegister({ initialShow, initialMonth }: { initialShow: 'today' | 'month'; initialMonth: string | null }) {
+const shiftMonth = (month: string, by: number) => {
+  const d = new Date(Date.parse(`${month}-01T00:00:00Z`));
+  d.setUTCMonth(d.getUTCMonth() + by);
+  return d.toISOString().slice(0, 7);
+};
+
+export function PresenceRegister({ initialShow, initialMonth, cover }: { initialShow: 'today' | 'month'; initialMonth: string | null; cover: CoverSummary }) {
   const { t, lang } = useT();
   const [view, setView] = useState<'day' | 'month'>(initialShow === 'month' || initialMonth ? 'month' : 'day');
   const [date, setDate] = useState<string | null>(null);
   const [month, setMonth] = useState<string | null>(initialMonth);
   const [day, setDay] = useState<Day | null>(null);
   const [grid, setGrid] = useState<Month | null>(null);
+  // This month's register, for the insights, whichever month the Month view shows.
+  const [thisMonth, setThisMonth] = useState<Month | null>(null);
   const [config, setConfig] = useState<Config | null>(null);
   const [failed, setFailed] = useState(false);
-  const [filter, setFilter] = useState<Filter>('all');
+  const [bucket, setBucket] = useState<Bucket | null>(null);
   const [query, setQuery] = useState('');
   const [note, setNote] = useState<Note>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const loadConfig = useCallback(async () => {
     const res = await fetch('/api/app/staff/presence/config').catch(() => null);
@@ -69,107 +85,201 @@ export function PresenceRegister({ initialShow, initialMonth }: { initialShow: '
   useEffect(() => {
     if (view === 'month' && !grid) void loadMonth(month);
   }, [view, grid, month, loadMonth]);
+  // The insights read this month once the register has said which day today is (the school's, not this device's).
+  const todayIs = day?.today ?? null;
+  useEffect(() => {
+    if (!todayIs) return;
+    void (async () => {
+      const res = await fetch(`/api/app/staff/presence/register?month=${todayIs.slice(0, 7)}`).catch(() => null);
+      const got = res?.ok ? ((await res.json().catch(() => null)) as Month | null) : null;
+      if (got) setThisMonth(got);
+    })();
+  }, [todayIs]);
 
   const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
   const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : '');
+  const dayWords = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+  const monthWords = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'long', year: 'numeric' });
   const shown = useMemo(
-    () => (day?.people ?? []).filter((p) => (filter === 'all' || p.state === filter) && (query.trim() === '' || p.name.toLowerCase().includes(query.trim().toLowerCase()))),
-    [day, filter, query]
+    () => (day?.people ?? []).filter((p) => (bucket === null || BUCKET_OF[p.state] === bucket) && (query.trim() === '' || p.name.toLowerCase().includes(query.trim().toLowerCase()))),
+    [day, bucket, query]
   );
 
   if (failed && !day && !grid) return <p role="alert" className={`${BOX} max-w-3xl text-sm text-slate`}>{t('pres.reg.failed')}</p>;
 
+  const openSettings = () => {
+    setSettingsOpen(true);
+    window.setTimeout(() => document.getElementById('presence-settings')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 0);
+  };
+  const late = (thisMonth?.people ?? []).filter((p) => p.late >= 3);
+  const insights = (
+    <section data-presence-insights className={`${CARD} flex flex-col gap-3`} aria-labelledby="presence-insights-h">
+      <h2 id="presence-insights-h" className="text-base font-bold text-slate">{t('c578d.ins.title')}</h2>
+      <div className="flex flex-col gap-1">
+        <h3 className="text-sm font-semibold text-slate">{t('c578d.ins.late')}</h3>
+        {!config?.enabled || !thisMonth ? (
+          <p className="text-sm text-slate/70">{config && !config.enabled ? t('c578d.ins.lateOff') : t('c578d.ins.loading')}</p>
+        ) : late.length === 0 ? (
+          <p className="text-sm text-slate/70">{t('c578d.ins.lateNone')}</p>
+        ) : (
+          <ul className="flex flex-col">
+            {late.map((p) => (
+              <li key={p.userId} className="flex items-center justify-between gap-2 border-b border-slate/10 py-1.5 text-sm last:border-0">
+                <Link href={`/app/staff/${p.userId}?tab=presence`} className="min-h-[24px] font-semibold text-slate underline-offset-2 hover:underline">{p.name}</Link>
+                <span className="text-slate">{t('c578d.ins.lateTimes', { n: p.late })}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {cover && (
+        <div className="flex flex-col gap-1 border-t border-slate/10 pt-3" data-presence-cover>
+          <h3 className="text-sm font-semibold text-slate">{t('c578d.ins.cover')}</h3>
+          <p className="text-sm text-slate">{cover.total === 0 ? t('c578d.ins.coverNone') : cover.open === 0 ? t('c578d.ins.coverAll', { n: cover.total }) : t('c578d.ins.coverOpen', { open: cover.open, total: cover.total })}</p>
+          {cover.open > 0 && <Link href="/app/proxy" className={`${PRIMARY} inline-flex items-center self-start`}>{t('c578d.ins.coverGo')}</Link>}
+        </div>
+      )}
+    </section>
+  );
+  const settings = config && (
+    <section id="presence-settings" data-presence-settings className={`${CARD} flex flex-col gap-3`}>
+      <button type="button" aria-expanded={settingsOpen} aria-controls="presence-settings-body" className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal" onClick={() => setSettingsOpen((o) => !o)}>
+        <span className="flex min-w-0 flex-col">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-base font-bold text-slate">{t('c578d.settings.title')}</span>
+            <Badge variant={config.enabled ? 'success' : 'neutral'}>{t(config.enabled ? 'pres.setup.on' : 'pres.setup.off')}</Badge>
+          </span>
+          <span className="text-sm text-slate/70">{t('c578d.settings.hint')}</span>
+        </span>
+        <span aria-hidden="true" className="shrink-0 text-lg font-bold text-slate">{settingsOpen ? '−' : '+'}</span>
+      </button>
+      <div id="presence-settings-body" hidden={!settingsOpen}>
+        <SetupPanel config={config} reload={loadConfig} reloadDay={() => loadDay(date)} />
+      </div>
+    </section>
+  );
+
   return (
-    <div data-presence-register className="flex w-full max-w-4xl flex-col gap-4 text-sm text-slate">
-      {config && <SetupPanel config={config} reload={loadConfig} reloadDay={() => loadDay(date)} />}
+    <div data-presence-register className="flex w-full flex-col gap-4 text-sm text-slate">
+      {config && !config.enabled && (
+        <section data-presence-off className={`${CARD} flex flex-col gap-2 border-l-4 border-l-amber sm:flex-row sm:items-center sm:justify-between`}>
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-base font-bold text-slate">{t('c578d.off.title')}</h2>
+            <p>{t('c578d.off.body')}</p>
+          </div>
+          <button type="button" className={`${PRIMARY} shrink-0`} onClick={openSettings}>{t('c578d.off.go')}</button>
+        </section>
+      )}
       {note && <p role={note.ok ? 'status' : 'alert'} className={`${BOX} font-semibold`}>{note.text}</p>}
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('pres.reg.views')}>
-        {(['day', 'month'] as const).map((v) => (
-          <button key={v} type="button" role="tab" aria-selected={view === v} className={`${TAP} ${view === v ? 'bg-royal/10' : ''}`} onClick={() => setView(v)}>{t(v === 'day' ? 'pres.reg.viewDay' : 'pres.reg.viewMonth')}</button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-lg border border-slate/20 bg-white p-1" role="tablist" aria-label={t('pres.reg.views')}>
+          {(['day', 'month'] as const).map((v) => (
+            <button key={v} type="button" role="tab" aria-selected={view === v} className={`min-h-[44px] rounded-md px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${view === v ? 'bg-sapphire text-white' : 'text-slate hover:bg-slate/5'}`} onClick={() => setView(v)}>
+              {t(v === 'day' ? 'c578d.view.day' : 'c578d.view.month')}
+            </button>
+          ))}
+        </div>
+        {view === 'day' && day && <a className={`${TAP} inline-flex items-center`} href={`/api/app/reports/download?dataset=presence&from=${day.date.slice(0, 7)}-01&to=${day.date}`} download>{t('pres.reg.download')}</a>}
+        {view === 'month' && grid && <a className={`${TAP} inline-flex items-center`} href={`/api/app/reports/download?dataset=presence&from=${grid.dates[0]}&to=${grid.dates[grid.dates.length - 1]}`} download>{t('pres.reg.download')}</a>}
       </div>
 
       {view === 'day' && day && (
-        <section className={BOX} data-presence-day={day.date}>
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 font-semibold">
-              {t('pres.reg.date')}
-              <input type="date" className={FIELD} value={date ?? day.date} max={day.today} onChange={(e) => e.target.value && loadDay(e.target.value)} />
-            </label>
-            <label className="flex min-w-[10rem] flex-1 flex-col gap-1 font-semibold">
-              {t('pres.reg.search')}
-              <input type="search" className={FIELD} value={query} onChange={(e) => setQuery(e.target.value)} />
-            </label>
-            <a className={`${TAP} inline-flex items-center`} href={`/api/app/reports/download?dataset=presence&from=${day.date.slice(0, 7)}-01&to=${day.date}`} download>{t('pres.reg.download')}</a>
-          </div>
-          {!day.active && <p role="status">{t('pres.reg.notOn')}</p>}
-          {day.active && !day.working && <p role="status">{t('pres.reg.closedDay')}</p>}
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t('pres.reg.filter')}>
-            {FILTERS.map((f) => {
-              const n = f === 'all' ? day.people.length : f === 'present' ? day.counts.present : f === 'late' ? day.counts.late : f === 'absent' ? day.counts.absent : f === 'on_leave' ? day.counts.onLeave : day.counts.notMarked;
-              return (
-                <button key={f} type="button" aria-pressed={filter === f} className={`${TAP} ${filter === f ? 'bg-royal/10' : ''}`} onClick={() => setFilter(f)}>
-                  {t(f === 'all' ? 'pres.reg.all' : (`pres.state.${f}` as MessageKey))} · {n}
-                </button>
-              );
-            })}
-          </div>
-          <ul className="flex flex-col divide-y divide-slate/10">
-            {shown.map((p) => (
-              <PersonRow key={p.userId} person={p} date={day.date} time={time} active={day.active} onChanged={() => loadDay(day.date)} setNote={setNote} />
-            ))}
-            {shown.length === 0 && <li className="py-2">{t('pres.reg.none')}</li>}
-          </ul>
-        </section>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start" data-presence-day={day.date}>
+          <section className="flex min-w-0 flex-col gap-4" aria-label={t('c578d.today.label')}>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold text-slate">{day.date === day.today ? t('c578d.today.is', { day: dayWords.format(new Date(`${day.date}T00:00:00Z`)) }) : dayWords.format(new Date(`${day.date}T00:00:00Z`))}</h2>
+                {day.active && day.working && <p className="text-slate/70">{t('c578d.today.expected', { n: day.counts.expected })}</p>}
+              </div>
+              <label className="flex flex-col gap-1 font-semibold">
+                {t('pres.reg.date')}
+                <input type="date" className={FIELD} value={date ?? day.date} max={day.today} onChange={(e) => e.target.value && loadDay(e.target.value)} />
+              </label>
+            </div>
+            {day.active && !day.working && <p role="status" className={`${CARD}`}>{t('pres.reg.closedDay')}</p>}
+
+            {day.active && day.working && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label={t('pres.reg.filter')}>
+                {([
+                  ['in', day.counts.present, 'c578d.card.in'],
+                  ['late', day.counts.late, 'c578d.card.late'],
+                  ['notin', day.counts.notMarked + day.counts.absent, day.date === day.today ? 'c578d.card.notIn' : 'c578d.card.notInPast'],
+                  ['leave', day.counts.onLeave, 'c578d.card.leave'],
+                ] as [Bucket, number, MessageKey][]).map(([b, n, label]) => (
+                  <button key={b} type="button" aria-pressed={bucket === b} data-presence-count={b} className={`flex min-h-[88px] flex-col items-start justify-between rounded-xl border border-l-4 bg-white p-3 text-left shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${CARD_EDGE[b]} ${bucket === b ? 'border-royal bg-royal/5' : 'border-slate/10'}`} onClick={() => setBucket(bucket === b ? null : b)}>
+                    <span className="text-3xl font-extrabold tabular-nums text-slate">{n}</span>
+                    <span className="text-sm font-semibold text-slate">{t(label)}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {day.active && (
+              <>
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="flex min-w-[12rem] flex-1 flex-col gap-1 font-semibold">
+                {t('pres.reg.search')}
+                <input type="search" className={FIELD} value={query} onChange={(e) => setQuery(e.target.value)} />
+              </label>
+              {bucket && <button type="button" className={TAP} onClick={() => setBucket(null)}>{t('c578d.showAll', { n: day.people.length })}</button>}
+            </div>
+
+            <ul className={`${CARD} flex flex-col divide-y divide-slate/10 py-1`}>
+              {shown.map((p) => (
+                <PersonRow key={p.userId} person={p} date={day.date} time={time} active={day.active} onChanged={() => loadDay(day.date)} setNote={setNote} />
+              ))}
+              {shown.length === 0 && <li className="py-3">{t('pres.reg.none')}</li>}
+            </ul>
+              </>
+            )}
+          </section>
+          <aside className="flex min-w-0 flex-col gap-4">
+            {insights}
+            {settings}
+          </aside>
+        </div>
       )}
 
       {view === 'month' && grid && (
-        <section className={BOX} data-presence-month={grid.month}>
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="flex flex-col gap-1 font-semibold">
-              {t('pres.reg.month')}
-              <input type="month" className={FIELD} value={month ?? grid.month} max={grid.today.slice(0, 7)} onChange={(e) => e.target.value && loadMonth(e.target.value)} />
-            </label>
-            <a className={`${TAP} inline-flex items-center`} href={`/api/app/reports/download?dataset=presence&from=${grid.dates[0]}&to=${grid.dates[grid.dates.length - 1]}`} download>{t('pres.reg.download')}</a>
+        <>
+          <section className={`${CARD} flex flex-col gap-4`} data-presence-month={grid.month}>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="text-lg font-bold text-slate">{monthWords.format(new Date(`${grid.month}-01T00:00:00Z`))}</h2>
+              <div className="flex flex-wrap items-end gap-2">
+                <button type="button" className={TAP} onClick={() => loadMonth(shiftMonth(grid.month, -1))}>{t('pres.my.prev')}</button>
+                <label className="flex flex-col gap-1 font-semibold">
+                  {t('pres.reg.month')}
+                  <input type="month" className={FIELD} value={month ?? grid.month} max={grid.today.slice(0, 7)} onChange={(e) => e.target.value && loadMonth(e.target.value)} />
+                </label>
+                <button type="button" className={TAP} disabled={grid.month >= grid.today.slice(0, 7)} onClick={() => loadMonth(shiftMonth(grid.month, 1))}>{t('pres.my.next')}</button>
+              </div>
+            </div>
+            {config && !config.enabled ? (
+              <p role="status">{t('c578d.notOn')}</p>
+            ) : (
+              <>
+                <DayKey />
+                <PresenceMonthGrid dates={grid.dates} closed={grid.closed ?? []} people={grid.people} />
+                {grid.people.length === 0 && <p>{t('pres.reg.none')}</p>}
+              </>
+            )}
+          </section>
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+            {insights}
+            {settings}
           </div>
-          <p className="text-slate/70">{t('pres.reg.legend')}</p>
-          <div className="overflow-x-auto">
-            <table className="min-w-full border-collapse text-xs">
-              <thead>
-                <tr>
-                  <th scope="col" className="sticky left-0 bg-white p-1 text-left">{t('pres.reg.person')}</th>
-                  {grid.dates.map((d) => <th key={d} scope="col" className="p-1 font-normal">{Number(d.slice(8))}</th>)}
-                  <th scope="col" className="p-1">{t('pres.state.present')}</th>
-                  <th scope="col" className="p-1">{t('pres.state.late')}</th>
-                  <th scope="col" className="p-1">{t('pres.state.absent')}</th>
-                  <th scope="col" className="p-1">{t('pres.state.on_leave')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {grid.people.map((p) => (
-                  <tr key={p.userId}>
-                    <th scope="row" className="sticky left-0 whitespace-nowrap bg-white p-1 text-left font-semibold">{p.name}</th>
-                    {p.days.map((s, i) => <td key={i} title={t(`pres.state.${s}` as MessageKey)} className={`h-7 w-7 text-center ${CELL[s]}`}>{LETTER[s]}</td>)}
-                    <td className="p-1 text-center">{p.present}</td>
-                    <td className="p-1 text-center">{p.late}</td>
-                    <td className="p-1 text-center">{p.absent}</td>
-                    <td className="p-1 text-center">{p.onLeave}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        </>
       )}
+      {view === 'month' && !grid && !failed && <p role="status">{t('c578d.ins.loading')}</p>}
     </div>
   );
 }
 
-// One person on the list: their state and times, and the office's two tools for them.
+// One person on the list: a chip for their state, when they checked in and how, and the office's two tools for them.
 function PersonRow({ person, date, time, active, onChanged, setNote }: { person: RegisterPerson; date: string; time: (iso: string | null) => string; active: boolean; onChanged: () => void; setNote: (n: Note) => void }) {
   const { t } = useT();
-  const [open, setOpen] = useState<'correct' | 'override' | null>(null);
+  const [open, setOpen] = useState<'tools' | 'correct' | 'override' | null>(null);
   const [status, setStatus] = useState('present');
   const [reason, setReason] = useState('');
   const [minutes, setMinutes] = useState('120');
@@ -187,25 +297,44 @@ function PersonRow({ person, date, time, active, onChanged, setNote }: { person:
     onChanged();
   };
 
+  // What the row says in plain words: when they checked in (and out), or why there is no check-in.
+  const detail: ReactNode[] = [];
+  if (person.firstInAt) detail.push(t('c578d.in', { time: time(person.firstInAt) }));
+  if (person.lastOutAt) detail.push(t('c578d.out', { time: time(person.lastOutAt) }));
+  if (!person.firstInAt) detail.push(t(person.state === 'on_leave' ? 'c578d.row.leave' : person.state === 'absent' ? 'c578d.row.absent' : person.state === 'not_marked' ? 'c578d.row.notIn' : person.state === 'not_working' ? 'c578d.row.closed' : 'c578d.row.notTracked'));
+  const how = person.source ? t(HOW[person.source] ?? 'c578d.how.self') : null;
+  const tools = open !== null;
+
   return (
-    <li data-presence-person={person.userId} className="flex flex-col gap-2 py-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="min-w-[8rem] font-bold">{person.name}</span>
-        <Badge variant={BADGE[person.state] ?? 'neutral'}>{t(`pres.state.${person.state}` as MessageKey)}</Badge>
-        {person.leaveWaiting && <Badge variant="warning">{t('pres.my.waiting')}</Badge>}
-        {person.firstInAt && <span>{t('pres.my.in', { time: time(person.firstInAt) })}</span>}
-        {person.lastOutAt && <span>{t('pres.my.out', { time: time(person.lastOutAt) })}</span>}
-        {person.source && <span className="text-slate/70">{t(`pres.source.${person.source}` as MessageKey)}</span>}
-        {active && !person.consented && <span className="text-slate/70">{t('pres.reg.noConsent')}</span>}
+    <li data-presence-person={person.userId} className="flex flex-col gap-2 py-3">
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1.3fr)_auto_minmax(0,1.7fr)_auto] sm:items-center sm:gap-4">
+        <div className="flex min-w-0 flex-col">
+          <Link href={`/app/staff/${person.userId}?tab=presence`} className="min-h-[24px] truncate font-bold text-slate underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal">{person.name}</Link>
+          <span className="text-slate/70">{t(`role.${person.role}` as MessageKey)}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant={BADGE[person.state] ?? 'neutral'}>{t(CHIP[person.state])}</Badge>
+          {person.leaveWaiting && <Badge variant="warning">{t('pres.my.waiting')}</Badge>}
+        </div>
+        <p className="min-w-0 text-slate">
+          {detail.join(' · ')}
+          {how && <span className="text-slate/70">{` · ${how}`}</span>}
+          {active && !person.consented && <span className="block text-slate/70">{t('pres.reg.noConsent')}</span>}
+        </p>
+        {active ? (
+          <button type="button" className={`${TAP} justify-self-start sm:justify-self-end`} aria-expanded={tools} onClick={() => setOpen(tools ? null : 'tools')}>{t('c578d.tools')}</button>
+        ) : (
+          <span />
+        )}
       </div>
-      {active && (
+      {tools && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={TAP} aria-expanded={open === 'correct'} onClick={() => setOpen(open === 'correct' ? null : 'correct')}>{t('pres.reg.correct')}</button>
-          <button type="button" className={TAP} aria-expanded={open === 'override'} onClick={() => setOpen(open === 'override' ? null : 'override')}>{t('pres.reg.override')}</button>
+          <button type="button" className={TAP} aria-expanded={open === 'correct'} onClick={() => setOpen('correct')}>{t('pres.reg.correct')}</button>
+          <button type="button" className={TAP} aria-expanded={open === 'override'} onClick={() => setOpen('override')}>{t('pres.reg.override')}</button>
         </div>
       )}
       {open === 'correct' && (
-        <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void send('/api/app/staff/presence/correct', { userId: person.userId, date, status, reason }, t('pres.reg.corrected')); }}>
+        <form className="flex max-w-md flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void send('/api/app/staff/presence/correct', { userId: person.userId, date, status, reason }, t('pres.reg.corrected')); }}>
           <label className="flex flex-col gap-1 font-semibold">
             {t('pres.reg.setTo')}
             <select className={FIELD} value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -220,7 +349,7 @@ function PersonRow({ person, date, time, active, onChanged, setNote }: { person:
         </form>
       )}
       {open === 'override' && (
-        <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void send('/api/app/staff/presence/override', { userId: person.userId, minutes: Number(minutes), reason }, t('pres.reg.overridden')); }}>
+        <form className="flex max-w-md flex-col gap-2" onSubmit={(e) => { e.preventDefault(); void send('/api/app/staff/presence/override', { userId: person.userId, minutes: Number(minutes), reason }, t('pres.reg.overridden')); }}>
           <p className="text-slate/70">{t('pres.reg.overrideHelp')}</p>
           <label className="flex flex-col gap-1 font-semibold">
             {t('pres.reg.minutes')}
@@ -278,21 +407,17 @@ function SetupPanel({ config, reload, reloadDay }: { config: Config; reload: () 
   const radiusOk = Number.isInteger(Number(radius)) && Number(radius) >= RADIUS_MIN && Number(radius) <= RADIUS_MAX;
 
   return (
-    <section className={BOX} data-presence-setup={config.enabled ? 'on' : 'off'}>
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-base font-bold">{t('pres.setup.title')}</h2>
-        <Badge variant={config.enabled ? 'success' : 'neutral'}>{t(config.enabled ? 'pres.setup.on' : 'pres.setup.off')}</Badge>
-      </div>
+    <div className="flex flex-col gap-3" data-presence-setup={config.enabled ? 'on' : 'off'}>
       <p>{t(config.enabled ? 'pres.setup.helpOn' : config.pinned ? 'pres.setup.helpPinned' : 'pres.setup.helpNew')}</p>
       <div className="flex flex-wrap items-end gap-3">
         <button type="button" className={TAP} disabled={busy} onClick={useHere}>{t('pres.setup.useHere')}</button>
         <label className="flex flex-col gap-1 font-semibold">
           {t('pres.setup.lat')}
-          <input className={FIELD} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
+          <input className={`${FIELD} w-36`} inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} />
         </label>
         <label className="flex flex-col gap-1 font-semibold">
           {t('pres.setup.lng')}
-          <input className={FIELD} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
+          <input className={`${FIELD} w-36`} inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} />
         </label>
       </div>
       {point && (
@@ -322,6 +447,6 @@ function SetupPanel({ config, reload, reloadDay }: { config: Config; reload: () 
       )}
       {config.enabled && <p className="text-slate/70">{t('pres.setup.gateHelp')}</p>}
       {note && <p role={note.ok ? 'status' : 'alert'} className="font-semibold">{note.text}</p>}
-    </section>
+    </div>
   );
 }

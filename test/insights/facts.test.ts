@@ -115,7 +115,16 @@ const PAGES: Record<string, (props: { searchParams: Record<string, string> }) =>
   '/app/complaints': ComplaintsPage as never,
   '/app/ptm': PtmPage as never,
   '/app/staff': StaffPage as never,
-  '/app/staff/presence': StaffPresencePage as never,
+  // C578: the old register address lands on the Today tab of the Staff hub; the register's people are read from its route below.
+  '/app/staff/presence': ((props: Parameters<typeof StaffPresencePage>[0]) => {
+    try {
+      StaffPresencePage(props);
+    } catch (e) {
+      expect(String((e as { digest?: string }).digest ?? e)).toContain('/app/staff?tab=today');
+      return { type: 'div', props: {} };
+    }
+    throw new Error('the register address should send people to the Staff hub');
+  }) as never,
   '/app/proxy': ProxyPage as never,
 };
 // The lists of "the rows behind a number" a page may put on the screen for an address.
