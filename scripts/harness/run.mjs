@@ -932,6 +932,7 @@ const classNotice = async (page) => {
   await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, 'class_notice', 1, 'en', '{{school}}: Notice for {{class}}. {{notice}}', '{school,class,notice}', 'utility', 1440, 'approved', 'harness-7i')`);
   await page.reload({ waitUntil: 'networkidle' });
   await page.locator('[data-notices]').waitFor({ timeout: 20000 });
+  await page.locator('[data-notice-create]').click();
   await page.selectOption('#notice-class', { label: '5-A' });
   await page.locator('#notice-body').fill('The parent meeting is on Saturday at 10 am in the school hall.');
   await page.locator('[data-notice-write]').click();
@@ -1004,6 +1005,7 @@ const ptmScreen = async (page) => {
   await db.pg.query(`update schools set pilot_allow_outbound = true where school_id = $1`, [SCHOOL]);
   for (const [name, variables] of Object.entries(PTM_TEMPLATES)) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7k')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-ptm-create]').click();
   await page.locator('[data-ptm-new]').waitFor({ timeout: 20000 });
   await page.locator('#ptm-title').fill('Term meeting');
   await page.locator('#ptm-date').fill(new Date(Date.now() + 5.5 * 3600000 + 3 * 86400000).toISOString().slice(0, 10));
@@ -1048,6 +1050,7 @@ const eventsScreen = async (page) => {
   await db.pg.query(`update schools set pilot_allow_outbound = true where school_id = $1`, [SCHOOL]);
   for (const [name, variables] of Object.entries({ event_invitation: '{school,title,when,details}', event_cancelled: '{school,title,when}' })) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7l')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-event-create]').click();
   await page.locator('[data-event-new]').waitFor({ timeout: 20000 });
   await page.locator('#event-title').fill('Sports day');
   await page.locator('#event-date').fill(new Date(Date.now() + 5.5 * 3600000 + 4 * 86400000).toISOString().slice(0, 10));
@@ -1086,6 +1089,7 @@ const complaintsScreen = async (page) => {
   await clearComplaints();
   for (const [name, variables] of Object.entries({ complaint_received: '{school,ref,owner,due}', complaint_closed: '{school,ref,note}' })) await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, $1, 1, 'en', '{{school}}: ' || $1, $2, 'utility', 1440, 'approved', 'harness-7m')`, [name, variables]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-complaint-create]').click();
   await page.locator('[data-complaint-new]').waitFor({ timeout: 20000 });
   await page.locator('#complaint-guardian').fill('Example');
   await page.locator('[data-complaint-guardian]').first().click();
@@ -1097,6 +1101,7 @@ const complaintsScreen = async (page) => {
   const closeDisabledWithoutWords = await page.locator('[data-complaint-close]').first().isDisabled();
   await page.locator('[data-complaint="open"] input').first().fill('The bus now leaves ten minutes earlier.');
   await page.locator('[data-complaint-close]').first().click();
+  await page.locator('[data-engagement-tab="closed"]').click();
   await page.locator('[data-complaint="closed"]').waitFor({ timeout: 20000 });
   complaintsSeen = { closeDisabledWithoutWords, steps: await page.locator('[data-complaint="closed"] [data-complaint-step]').evaluateAll((els) => els.map((e) => e.getAttribute('data-complaint-step')).join()) };
 };
@@ -7512,9 +7517,9 @@ const SCREENS = [
   ['principal', 'app-timetable-teachers', '/app/timetable/teachers', timetableTeachers, timetableTeachersDone],
   ['principal', 'app-staff', '/app/staff'],
   ['principal', 'app-compliance', '/app/compliance'],
-  ['principal', 'app-communication', '/app/communication', messageStates, messageStatesDone],
+  ['principal', 'app-communication', '/app/communication?tab=delivery', messageStates, messageStatesDone],
   ['principal', 'app-communication-replies', '/app/communication', parentReplies, parentRepliesDone],
-  ['principal', 'app-communication-notices', '/app/communication', classNotice, classNoticeDone],
+  ['principal', 'app-communication-notices', '/app/communication?tab=notices', classNotice, classNoticeDone],
   ['principal', 'app-parents', '/app/parents', parentsScreen, parentsScreenDone],
   ['principal', 'app-ptm', '/app/ptm', ptmScreen, ptmScreenDone],
   ['principal', 'app-events', '/app/events', eventsScreen, eventsScreenDone],
@@ -7547,7 +7552,7 @@ const SCREENS = [
   ['teacher', 'teacher-homework', '/app/homework', homeworkFlow, homeworkFlowDone],
   ['teacher', 'teacher-copilot', '/app/teacher-copilot', copilotDraft, copilotApprove],
   ['teacher', 'teacher-recovery', '/app/recovery', recoveryList, recoveryApprove],
-  ['teacher', 'teacher-needs-help', '/app/pulse', needsHelp, needsHelpDone],
+  ['teacher', 'teacher-needs-help', '/app/pulse?tab=help', needsHelp, needsHelpDone],
   ['teacher', 'teacher-pulse-message', '/app/pulse', pulseMessage, pulseMessageDone],
   ['teacher', 'teacher-pulse-send', '/app/pulse', pulseSend, pulseSendDone],
   ['teacher', 'teacher-taught-one-tap', '/app/syllabus', oneTapTaught, oneTapTaughtDone],
