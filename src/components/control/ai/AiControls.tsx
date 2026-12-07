@@ -33,8 +33,8 @@ import {
 } from "./shared";
 import { WorkloadCard, draftOf } from "./WorkloadCard";
 
-export const AI_TABS = ["overview", "features", "services", "usage", "changes"] as const;
-export type AiTab = (typeof AI_TABS)[number];
+import type { AiTab } from './ai-tabs';
+export type { AiTab };
 
 // Control → AI (C249; G3, C371). Every save goes to /api/control/ai and the page's data is read again from there,
 // so what is shown is always what the database holds. A key is typed into a password field, sent once and cleared:

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ModulePage } from '@/components/app-ui/ModulePage';
-import { AI_TABS, AiControls } from '@/components/control/ai/AiControls';
+import { AiControls } from '@/components/control/ai/AiControls';
+import { AI_TABS } from '@/components/control/ai/ai-tabs';
 import { pickTab } from '@/components/control/console/Console';
 import { LatencyTiles } from '@/components/control/ai/LatencyTiles';
 import { TutorUseTiles } from '@/components/control/ai/TutorUseTiles';
