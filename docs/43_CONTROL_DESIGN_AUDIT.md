@@ -59,3 +59,11 @@ As in the school app, the group holding the open page starts expanded and the ot
 - The AI page is still long (11,800 px) because of its other panels (prices, latency, ledger, Quality Lab link). A
   second step would give the page in-page tabs; that is a structure change for its own slice.
 - The bodies of Schools detail and School application detail still carry English strings (they stay on the allowlist).
+
+## Console pass (C576)
+
+- One shared kit, `src/components/control/console/Console.tsx`: tabs as links, stat strip, panels, decision list, bar list, heatmap.
+- The dashboard opens on "Decide today" (faults, then what to watch), with Learning, Schools, Pipeline and Platform tabs.
+- All 22 areas carry a stat strip whose numbers link to the tab where they are acted on. Areas whose working surface is one client view (AI lab, content sub-pages, audit trail) keep one page under the strip.
+- Privacy line: Control reads attendance, homework, lessons, fees and usage only. Marks, exams and Early Warning flags are not granted to `nca_super`.
+
