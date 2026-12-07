@@ -195,7 +195,7 @@ export function Heatmap({ rows, cols, cells, low = 50, high = 70, empty }: { row
       <table className="w-full min-w-[32rem] border-separate border-spacing-1 text-sm">
         <thead>
           <tr>
-            <th className="w-24" />
+            <th className="w-40" />
             {cols.map((c) => (
               <th key={c} scope="col" className="px-1 text-center text-xs font-bold text-slate/80">
                 {c}

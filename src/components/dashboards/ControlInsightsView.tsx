@@ -4,7 +4,7 @@ import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
 import { AreaTrend, RingProgress } from '@/components/app-ui/ProgressCharts';
 import { BarList, ConsoleTabs, DecisionList, Heatmap, Panel, StatStrip, StatusChip, TileGrid, TONE_FILL, type Decision, type Stat, type Tile, type Tone } from '@/components/control/console/Console';
 import type { ControlDashboardData } from '@/lib/control/dashboard';
-import type { ControlInsights } from '@/lib/control/insights';
+import { LOW_ATTENDANCE, type ControlInsights } from '@/lib/control/insights';
 import { t, tOr, type Lang } from '@/lib/i18n';
 import { controlHeader } from '@/lib/nav/control-sections';
 import { lastDays } from './dashboard-parts';
@@ -13,6 +13,8 @@ import { lastDays } from './dashboard-parts';
 // then one view at a time: what to decide today, how children are learning, how each school is doing, growth, and the
 // platform. Every figure comes from loadControlInsights / loadControlDashboard (live schools only, C132); with nothing
 // to count it says "No data yet". Children are counted by class, never named: names open in the school's own app.
+// Marks and the Early Warning flags are closed to Control by the database, so learning is read from attendance,
+// homework and the lessons teachers log as taught.
 
 export const DASHBOARD_TABS = ['decide', 'learning', 'schools', 'growth', 'platform'] as const;
 export type DashboardTab = (typeof DASHBOARD_TABS)[number];
@@ -22,20 +24,22 @@ const pctText = (lang: Lang, v: number | null) => (v === null ? t(lang, 'control
 const change = (lang: Lang, now: number | null, prev: number | null): { delta?: string; deltaTone?: Tone } =>
   now === null || prev === null ? {} : { delta: t(lang, 'control.ins.points', { n: now - prev > 0 ? `+${now - prev}` : String(now - prev) }), deltaTone: now > prev ? 'ok' : now < prev ? 'fault' : 'off' };
 const numbers = (vs: (number | null)[]) => vs.filter((v): v is number => v !== null);
+const weekLabel = (lang: Lang, w: number) => (w === 0 ? t(lang, 'control.ins.att.thisWeek') : w === 1 ? t(lang, 'control.ins.att.lastWeek') : t(lang, 'control.ins.att.weeksAgo', { n: w }));
 const band = (v: number | null, low: number, high: number): Tone => (v === null ? 'off' : v < low ? 'fault' : v < high ? 'watch' : 'ok');
 
 export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, lang = 'en', now = new Date() }: { data: ControlDashboardData; ins: ControlInsights; tab: DashboardTab; storageOk: boolean; schoolsTable: ReactNode; lang?: Lang; now?: Date }) {
   const live = data.liveSchools > 0;
   const onboarding = data.schools.filter((s) => !s.isFixture && s.stage !== 'go_live').length;
   const hwShare = ins.homework.checked > 0 ? Math.round((ins.homework.done / ins.homework.checked) * 100) : null;
-  const helpClasses = ins.classes.filter((c) => c.atRisk > 0 || (c.masteryChange !== null && c.masteryChange <= -10)).sort((a, b) => b.atRisk - a.atRisk || (a.masteryChange ?? 0) - (b.masteryChange ?? 0));
-  const greatClasses = ins.classes.filter((c) => c.atRisk === 0 && ((c.masteryChange !== null && c.masteryChange >= 5) || ((c.mastery ?? 0) >= 80 && (c.attendance ?? 0) >= 95)));
+  const drop = (c: ControlInsights['classes'][number]) => (c.attendance !== null && c.attendancePrev !== null ? c.attendance - c.attendancePrev : 0);
+  const helpClasses = ins.classes.filter((c) => c.lowAttendance > 0 || drop(c) <= -5 || (c.homework !== null && c.homework < 60)).sort((a, b) => b.lowAttendance - a.lowAttendance || drop(a) - drop(b));
+  const greatClasses = ins.classes.filter((c) => !helpClasses.includes(c) && (c.attendance ?? 0) >= 95 && (c.homework === null || c.homework >= 90));
 
   const stats: Stat[] = [
     { id: 'attendance', label: t(lang, 'control.ins.kpi.attendance'), value: pctText(lang, ins.attendance), ...change(lang, ins.attendance, ins.attendancePrev), tone: band(ins.attendance, 80, 90), trend: numbers(ins.attendanceWeeks), note: t(lang, 'control.ins.kpi.attendance.note'), href: '/control?tab=learning' },
-    { id: 'mastery', label: t(lang, 'control.ins.kpi.mastery'), value: pctText(lang, ins.mastery), ...change(lang, ins.mastery, ins.masteryPrev), tone: band(ins.mastery, 50, 70), trend: numbers(ins.masteryWeeks), note: t(lang, 'control.ins.kpi.mastery.note'), href: '/control?tab=learning' },
-    { id: 'risk', label: t(lang, 'control.ins.kpi.risk'), value: String(ins.atRisk.open), ...(ins.atRisk.newThisWeek > 0 ? { delta: t(lang, 'control.ins.kpi.risk.new', { n: ins.atRisk.newThisWeek }), deltaTone: 'fault' as Tone } : {}), tone: ins.atRisk.open > 0 ? 'fault' : 'ok', note: t(lang, 'control.ins.kpi.risk.note', { staff: ins.atRisk.staffNotified, parent: ins.atRisk.parentNotified }), href: '/control?tab=learning' },
+    { id: 'low', label: t(lang, 'control.ins.kpi.low', { n: LOW_ATTENDANCE }), value: String(ins.lowAttendance), tone: ins.lowAttendance > 0 ? 'fault' : 'ok', note: t(lang, 'control.ins.kpi.low.note'), href: '/control?tab=learning' },
     { id: 'homework', label: t(lang, 'control.ins.kpi.homework'), value: pctText(lang, hwShare), tone: band(hwShare, 60, 80), note: t(lang, 'control.ins.kpi.homework.note', { done: ins.homework.done, checked: ins.homework.checked }), href: '/control?tab=learning' },
+    { id: 'lessons', label: t(lang, 'control.ins.kpi.lessons'), value: String(ins.lessons.now), ...(ins.lessons.prev > 0 || ins.lessons.now > 0 ? { delta: t(lang, 'control.ins.kpi.lessons.prev', { n: ins.lessons.prev }), deltaTone: (ins.lessons.now >= ins.lessons.prev ? 'ok' : 'watch') as Tone } : {}), tone: 'ai', trend: ins.lessonWeeks, note: t(lang, 'control.ins.kpi.lessons.note', { n: ins.lessons.delayed }), href: '/control?tab=schools' },
     { id: 'fees', label: t(lang, 'control.ins.kpi.fees'), value: pctText(lang, ins.feesCollectedShare), ...(ins.feesOverdueMinor > 0 ? { delta: t(lang, 'control.ins.kpi.fees.overdue', { amount: rupees(ins.feesOverdueMinor) }), deltaTone: 'watch' as Tone } : {}), tone: band(ins.feesCollectedShare, 50, 75), note: t(lang, 'control.ins.kpi.fees.note', { paid: rupees(data.feesCollectedMinor) }), href: '/control?tab=schools' },
     { id: 'schools', label: t(lang, 'control.ins.kpi.schools'), value: String(data.liveSchools), tone: 'info', note: t(lang, 'control.ins.kpi.schools.note', { n: onboarding, students: data.totalStudents }), href: '/control/schools' },
   ];
@@ -45,19 +49,19 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
     ...(storageOk ? [] : [{ id: 'storage', title: t(lang, 'control.ins.dec.storage'), why: t(lang, 'control.ins.dec.storage.why'), area: t(lang, 'control.ins.area.platform'), tone: 'fault' as Tone, href: '/control/monitoring', action: t(lang, 'control.ins.dec.storage.do') }]),
     ...helpClasses.slice(0, 3).map((c) => ({
       id: `class-${c.classId}`,
-      title: c.atRisk > 0 ? t(lang, 'control.ins.dec.risk', { n: c.atRisk, cls: c.className, school: c.school }) : t(lang, 'control.ins.dec.slip', { cls: c.className, school: c.school, n: Math.abs(c.masteryChange ?? 0) }),
-      why: c.atRisk > 0 ? tOr(lang, `control.ins.reason.${c.reason ?? 'both'}`, '') : t(lang, 'control.ins.dec.slip.why', { now: c.mastery ?? 0 }),
+      title: c.lowAttendance > 0 ? t(lang, c.lowAttendance === 1 ? 'control.ins.dec.low.one' : 'control.ins.dec.low', { n: c.lowAttendance, cls: c.className, school: c.school }) : drop(c) <= -5 ? t(lang, 'control.ins.dec.drop', { cls: c.className, school: c.school, n: Math.abs(drop(c)) }) : t(lang, 'control.ins.dec.hw', { cls: c.className, school: c.school, n: c.homework ?? 0 }),
+      why: t(lang, c.lowAttendance > 0 ? 'control.ins.dec.low.why' : 'control.ins.dec.drop.why', { n: LOW_ATTENDANCE, att: c.attendance ?? 0 }),
       area: t(lang, 'control.ins.area.learning'),
-      tone: (c.atRisk > 0 ? 'fault' : 'watch') as Tone,
+      tone: (c.lowAttendance > 0 ? 'fault' : 'watch') as Tone,
       href: `/control/schools/${c.schoolId}`,
       action: t(lang, 'control.ins.dec.risk.do'),
     })),
-    ...(data.ticketsOpen > 0 ? [{ id: 'tickets', title: t(lang, 'control.ins.dec.tickets', { n: data.ticketsOpen }), why: t(lang, 'control.ins.dec.tickets.why'), area: t(lang, 'control.ins.area.schools'), tone: 'fault' as Tone, href: '/control/tickets', action: t(lang, 'control.ins.dec.tickets.do') }] : []),
-    ...(ins.feesOverdueMinor > 0 ? [{ id: 'fees', title: t(lang, 'control.ins.dec.fees', { amount: rupees(ins.feesOverdueMinor), n: ins.feesOverdueChildren }), why: t(lang, 'control.ins.dec.fees.why'), area: t(lang, 'control.ins.area.money'), tone: 'watch' as Tone, href: '/control?tab=schools', action: t(lang, 'control.ins.dec.fees.do') }] : []),
-    ...ins.schools.filter((s) => s.health !== null && s.health < 60).map((s) => ({ id: `health-${s.schoolId}`, title: t(lang, 'control.ins.dec.health', { school: s.name, n: s.health ?? 0 }), why: t(lang, 'control.ins.dec.health.why'), area: t(lang, 'control.ins.area.schools'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.risk.do') })),
+    ...(data.ticketsOpen > 0 ? [{ id: 'tickets', title: t(lang, data.ticketsOpen === 1 ? 'control.ins.dec.tickets.one' : 'control.ins.dec.tickets', { n: data.ticketsOpen }), why: t(lang, 'control.ins.dec.tickets.why'), area: t(lang, 'control.ins.area.schools'), tone: 'fault' as Tone, href: '/control/tickets', action: t(lang, 'control.ins.dec.tickets.do') }] : []),
+    ...(ins.feesOverdueMinor > 0 ? [{ id: 'fees', title: t(lang, ins.feesOverdueChildren === 1 ? 'control.ins.dec.fees.one' : 'control.ins.dec.fees', { amount: rupees(ins.feesOverdueMinor), n: ins.feesOverdueChildren }), why: t(lang, 'control.ins.dec.fees.why'), area: t(lang, 'control.ins.area.money'), tone: 'watch' as Tone, href: '/control?tab=schools', action: t(lang, 'control.ins.dec.fees.do') }] : []),
+    ...ins.schools.filter((s) => s.score !== null && s.score < 60).map((s) => ({ id: `health-${s.schoolId}`, title: t(lang, 'control.ins.dec.health', { school: s.name, n: s.score ?? 0 }), why: t(lang, 'control.ins.dec.health.why'), area: t(lang, 'control.ins.area.schools'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.risk.do') })),
     ...ins.stalled.slice(0, 2).map((s) => ({ id: `stalled-${s.schoolId}`, title: t(lang, 'control.ins.dec.stalled', { school: s.name, days: s.days }), why: t(lang, 'control.ins.dec.stalled.why', { stage: tOr(lang, `onb.stage.${s.stage}`, s.stage.replace(/_/g, ' ')) }), area: t(lang, 'control.ins.area.growth'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.stalled.do') })),
-    ...((ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) > 0 ? [{ id: 'apps', title: t(lang, 'control.ins.dec.apps', { n: (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) }), why: t(lang, 'control.ins.dec.apps.why'), area: t(lang, 'control.ins.area.growth'), tone: 'watch' as Tone, href: '/control/onboarding', action: t(lang, 'control.ins.dec.apps.do') }] : []),
-    ...((ins.leads.new ?? 0) > 0 ? [{ id: 'leads', title: t(lang, 'control.ins.dec.leads', { n: ins.leads.new ?? 0 }), why: t(lang, 'control.ins.dec.leads.why'), area: t(lang, 'control.ins.area.growth'), tone: 'info' as Tone, href: '/control/leads', action: t(lang, 'control.ins.dec.leads.do') }] : []),
+    ...((ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) > 0 ? [{ id: 'apps', title: t(lang, (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) === 1 ? 'control.ins.dec.apps.one' : 'control.ins.dec.apps', { n: (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) }), why: t(lang, 'control.ins.dec.apps.why'), area: t(lang, 'control.ins.area.growth'), tone: 'watch' as Tone, href: '/control/onboarding', action: t(lang, 'control.ins.dec.apps.do') }] : []),
+    ...((ins.leads.new ?? 0) > 0 ? [{ id: 'leads', title: t(lang, ins.leads.new === 1 ? 'control.ins.dec.leads.one' : 'control.ins.dec.leads', { n: ins.leads.new ?? 0 }), why: t(lang, 'control.ins.dec.leads.why'), area: t(lang, 'control.ins.area.growth'), tone: 'info' as Tone, href: '/control/leads', action: t(lang, 'control.ins.dec.leads.do') }] : []),
   ].sort((a, b) => ['fault', 'watch', 'info'].indexOf(a.tone) - ['fault', 'watch', 'info'].indexOf(b.tone));
 
   const tabs = [
@@ -93,14 +97,16 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
         <>
           <Panel id="heat" title={t(lang, 'control.ins.heat.title')} meta={t(lang, 'control.ins.heat.meta')}>
             <Heatmap
-              rows={ins.heat.rows.map((r) => (/^\d+$/.test(r) ? t(lang, 'control.ins.heat.class', { n: r }) : r))}
-              cols={ins.heat.cols}
-              cells={ins.heat.cells.map((row, i) => row.map((c, j) => ({ ...c, href: '/control/analytics', label: t(lang, 'control.ins.heat.cell', { row: ins.heat.rows[i], col: ins.heat.cols[j], v: c.value ?? 0 }) })))}
+              rows={ins.heat.rows}
+              cols={ins.heat.cols.map((w) => weekLabel(lang, w))}
+              cells={ins.heat.cells.map((row, i) => row.map((v, j) => ({ value: v, href: `/control/schools/${ins.classes.find((c) => c.classId === ins.heat.rowIds[i])?.schoolId ?? ''}`, label: t(lang, 'control.ins.heat.cell', { row: ins.heat.rows[i], col: String(ins.heat.cols[j]), v: v ?? 0 }) })))}
+              low={LOW_ATTENDANCE}
+              high={90}
               empty={t(lang, 'control.ins.heat.empty')}
             />
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate/80">
-              <Legend tone="fault" label={t(lang, 'control.ins.heat.low')} />
-              <Legend tone="watch" label={t(lang, 'control.ins.heat.mid')} />
+              <Legend tone="fault" label={t(lang, 'control.ins.heat.low', { n: LOW_ATTENDANCE })} />
+              <Legend tone="watch" label={t(lang, 'control.ins.heat.mid', { n: LOW_ATTENDANCE })} />
               <Legend tone="ok" label={t(lang, 'control.ins.heat.high')} />
             </p>
           </Panel>
@@ -123,22 +129,24 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
                     {[...helpClasses.map((c) => ({ c, great: false })), ...greatClasses.map((c) => ({ c, great: true }))].map(({ c, great }) => (
                       <tr key={`${great}-${c.classId}`} className="hover:bg-royal/5">
                         <td className="px-4 py-2">
-                          <StatusChip tone={great ? 'ok' : c.atRisk > 0 ? 'fault' : 'watch'}>{t(lang, great ? 'control.ins.cls.great' : c.atRisk > 0 ? 'control.ins.cls.help' : 'control.ins.cls.watch')}</StatusChip>
+                          <StatusChip tone={great ? 'ok' : c.lowAttendance > 0 ? 'fault' : 'watch'}>{t(lang, great ? 'control.ins.cls.great' : c.lowAttendance > 0 ? 'control.ins.cls.help' : 'control.ins.cls.watch')}</StatusChip>
                         </td>
                         <td className="px-2 py-2">
                           <Link href={`/control/schools/${c.schoolId}`} className="inline-flex min-h-[44px] items-center font-semibold text-royal underline">
                             {c.school}, {c.className}
                           </Link>
                         </td>
-                        <td className="px-2 py-2 text-right font-bold tabular-nums">{great ? c.children : c.atRisk || c.children}</td>
+                        <td className="px-2 py-2 text-right font-bold tabular-nums">{great ? c.children : c.lowAttendance || c.children}</td>
                         <td className="px-2 py-2 text-slate/85">
                           {great
-                            ? t(lang, 'control.ins.cls.sig.great', { m: c.mastery ?? 0, a: c.attendance ?? 0 })
-                            : c.atRisk > 0
-                              ? tOr(lang, `control.ins.reason.${c.reason ?? 'both'}`, '')
-                              : t(lang, 'control.ins.cls.sig.slip', { n: Math.abs(c.masteryChange ?? 0) })}
+                            ? t(lang, 'control.ins.cls.sig.great', { a: c.attendance ?? 0, h: c.homework ?? 0 })
+                            : c.lowAttendance > 0
+                              ? t(lang, 'control.ins.cls.sig.low', { n: LOW_ATTENDANCE })
+                              : drop(c) <= -5
+                                ? t(lang, 'control.ins.cls.sig.drop', { n: Math.abs(drop(c)) })
+                                : t(lang, 'control.ins.cls.sig.hw', { n: c.homework ?? 0 })}
                         </td>
-                        <td className="px-4 py-2 font-semibold text-slate">{t(lang, great ? 'control.ins.cls.step.great' : c.atRisk > 0 ? 'control.ins.cls.step.help' : 'control.ins.cls.step.watch')}</td>
+                        <td className="px-4 py-2 font-semibold text-slate">{t(lang, great ? 'control.ins.cls.step.great' : c.lowAttendance > 0 ? 'control.ins.cls.step.help' : 'control.ins.cls.step.watch')}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -150,19 +158,16 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
             <Panel id="att" title={t(lang, 'control.ins.att.title')}>
               <BarList
                 of={100}
-                bars={ins.attendanceWeeks.map((v, i) => ({ id: `w${i}`, label: i === 7 ? t(lang, 'control.ins.att.thisWeek') : t(lang, 'control.ins.att.weeksAgo', { n: 7 - i }), value: v ?? 0, display: pctText(lang, v), tone: band(v, 80, 90) }))}
+                bars={ins.attendanceWeeks.flatMap((v, i) => (v === null ? [] : [{ id: `w${i}`, label: weekLabel(lang, 7 - i), value: v, display: pctText(lang, v), tone: band(v, 80, 90) }]))}
               />
+              {ins.attendanceWeeks.every((v) => v === null) && <p className="text-sm text-slate">{t(lang, 'control.ins.heat.empty')}</p>}
             </Panel>
-            <Panel id="risk" title={t(lang, 'control.ins.risk.title')}>
-              <BarList
-                of={Math.max(1, ins.atRisk.open)}
-                bars={[
-                  { id: 'open', label: t(lang, 'control.ins.risk.open'), value: ins.atRisk.open, tone: 'fault' },
-                  { id: 'staff', label: t(lang, 'control.ins.risk.staff'), value: ins.atRisk.staffNotified, tone: 'info' },
-                  { id: 'parent', label: t(lang, 'control.ins.risk.parent'), value: ins.atRisk.parentNotified, tone: 'ok' },
-                ]}
-              />
-              <p className="mt-2 text-sm text-slate/80">{t(lang, 'control.ins.risk.why')}</p>
+            <Panel id="homework" title={t(lang, 'control.ins.hw.title')}>
+              {ins.classes.some((c) => c.homework !== null) ? (
+                <BarList of={100} bars={ins.classes.filter((c) => c.homework !== null).map((c) => ({ id: c.classId, label: `${c.school}, ${c.className}`, value: c.homework ?? 0, display: `${c.homework}%`, tone: band(c.homework, 60, 80), href: `/control/schools/${c.schoolId}` }))} />
+              ) : (
+                <p className="text-sm text-slate">{t(lang, 'control.ins.hw.empty')}</p>
+              )}
             </Panel>
           </div>
         </>
@@ -178,8 +183,8 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
                 <table className="w-full min-w-[56rem] text-sm">
                   <thead>
                     <tr className="text-left text-xs text-slate/80">
-                      {(['school', 'health', 'students', 'attendance', 'mastery', 'homework', 'fees', 'risk', 'consent'] as const).map((k) => (
-                        <th key={k} className={`py-2 font-semibold ${k === 'school' ? 'px-4' : 'px-2'} ${['students', 'attendance', 'mastery', 'homework', 'fees', 'risk', 'consent'].includes(k) ? 'text-right' : ''}`}>
+                      {(['school', 'health', 'students', 'attendance', 'low', 'homework', 'lessons', 'fees', 'consent'] as const).map((k) => (
+                        <th key={k} className={`py-2 font-semibold ${k === 'school' ? 'px-4' : 'px-2'} ${['students', 'attendance', 'low', 'homework', 'lessons', 'fees', 'consent'].includes(k) ? 'text-right' : ''}`}>
                           {t(lang, `control.ins.sch.${k}`)}
                         </th>
                       ))}
@@ -194,23 +199,23 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
                           </Link>
                         </td>
                         <td className="px-2 py-2">
-                          {s.health === null ? (
+                          {s.score === null ? (
                             <span className="text-slate/80">{t(lang, 'control.ins.noData')}</span>
                           ) : (
                             <span className="flex min-w-[8rem] items-center gap-2">
-                              <span className="w-8 font-extrabold tabular-nums">{s.health}</span>
+                              <span className="w-8 font-extrabold tabular-nums">{s.score}</span>
                               <span className="h-2 flex-1 rounded-full bg-slate/10">
-                                <span className={`block h-2 rounded-full ${TONE_FILL[band(s.health, 60, 80)]}`} style={{ width: `${s.health}%` }} />
+                                <span className={`block h-2 rounded-full ${TONE_FILL[band(s.score, 60, 80)]}`} style={{ width: `${s.score}%` }} />
                               </span>
                             </span>
                           )}
                         </td>
                         <td className="px-2 py-2 text-right tabular-nums">{s.students}</td>
                         <td className="px-2 py-2 text-right tabular-nums">{pctText(lang, s.attendance)}</td>
-                        <td className="px-2 py-2 text-right tabular-nums">{pctText(lang, s.mastery)}</td>
+                        <td className={`px-2 py-2 text-right font-bold tabular-nums ${s.lowAttendance > 0 ? 'text-coral-deep' : ''}`}>{s.lowAttendance}</td>
                         <td className="px-2 py-2 text-right tabular-nums">{pctText(lang, s.homework)}</td>
+                        <td className="px-2 py-2 text-right tabular-nums">{s.lessons}</td>
                         <td className="px-2 py-2 text-right tabular-nums">{pctText(lang, s.feesCollected)}</td>
-                        <td className={`px-2 py-2 text-right font-bold tabular-nums ${s.atRisk > 0 ? 'text-coral-deep' : ''}`}>{s.atRisk}</td>
                         <td className="px-2 py-2 text-right tabular-nums">{pctText(lang, s.consent)}</td>
                       </tr>
                     ))}
