@@ -1,5 +1,6 @@
 'use client';
 
+import { codeWords } from './code-words';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
@@ -80,7 +81,10 @@ export function TemplatesPanel() {
       {names.map((name) => (
         <div key={name} data-template={name} className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
           {/* ui-strings: not words -- the template's own name, as Meta will know it */}
-          <h2 className="text-base font-bold text-slate"><code>{name}</code></h2>
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-base font-bold text-slate">{codeWords(name)}</h2>
+            <code className="text-xs text-slate/70">{name}</code>
+          </div>
           {rows.filter((r) => r.name === name).map((r) => (
             <div key={r.id} data-template-version={`${r.language}-${r.version}`} className="flex flex-col gap-2 border-t border-slate/10 pt-3 text-sm text-slate">
               <div className="flex flex-wrap items-center gap-2">

@@ -1,5 +1,6 @@
 'use client';
 
+import { codeWords, shortId } from './code-words';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { Input } from '@/components/ui/Input';
@@ -78,17 +79,18 @@ export function AuditLogsPanel() {
     ) : (
       <code className="break-all text-xs">{p.preview}</code>
     );
+  // The table shows the action as words and a short target; the exact code and full id stay in a tooltip and in Open.
   const columns: TableColumn<Row>[] = [
     { key: 'time', header: t('control.audit.col.time'), render: (r) => <time dateTime={r.at}>{when.format(new Date(r.at))}</time> },
-    { key: 'action', header: t('control.audit.col.action'), render: (r) => <span className="break-all font-mono text-xs">{r.action}</span> },
+    { key: 'action', header: t('control.audit.col.action'), render: (r) => <span title={r.action} className="break-words font-medium text-slate">{codeWords(r.action)}</span> },
     { key: 'actor', header: t('control.audit.col.actor'), render: (r) => r.actorName ?? t('control.audit.noActor') },
     { key: 'school', header: t('control.audit.col.school'), render: (r) => r.schoolName ?? t('control.audit.platform') },
     {
       key: 'target',
       header: t('control.audit.col.target'),
-      render: (r) => (r.targetType || r.targetId ? <span className="break-all">{[r.targetType, r.targetId].filter(Boolean).join(' ')}</span> : null),
+      render: (r) => (r.targetType || r.targetId ? <span className="break-all" title={[r.targetType, r.targetId].filter(Boolean).join(' ')}>{[r.targetType, r.targetId && shortId(r.targetId)].filter(Boolean).join(' ')}</span> : null),
     },
-    { key: 'after', header: t('control.audit.col.after'), render: (r) => (r.afterPreview === null ? null : state({ preview: r.afterPreview, keysOnly: r.keysOnly })) },
+    { key: 'after', header: t('control.audit.col.after'), render: (r) => (r.afterPreview === null ? null : <span className="line-clamp-2 max-w-xs">{state({ preview: r.afterPreview, keysOnly: r.keysOnly })}</span>) },
     {
       key: 'open',
       header: t('control.m6.audit.col.detail'),

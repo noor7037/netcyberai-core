@@ -73,9 +73,10 @@ export function SystemSettingsPanel() {
       key: 'key',
       header: t('control.sys.col.key'),
       render: (r) => (
-        <span className="flex flex-col gap-1">
-          <span className="break-all font-mono text-xs">{r.key}</span>
-          {meaning(r.key) && <span className="text-sm text-slate">{meaning(r.key)}</span>}
+        // The meaning leads; the setting's own key sits under it, small, for anyone who needs it.
+        <span className="flex flex-col gap-0.5">
+          {meaning(r.key) && <span className="text-sm font-medium text-slate">{meaning(r.key)}</span>}
+          <span className="break-all font-mono text-xs text-slate/70">{r.key}</span>
         </span>
       ),
     },

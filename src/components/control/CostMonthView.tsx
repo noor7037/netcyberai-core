@@ -88,9 +88,13 @@ export function CostMonthView({ data, lang }: { data: CostMonth; lang: Lang }) {
         </div>
       )}
 
-      <p data-cost-counts className="max-w-prose rounded-xl border border-slate/10 bg-off-white p-4 text-sm text-slate">
-        {t(lang, 'cost.month.counts', { month })}
-      </p>
+      {/* The definitions fold away so the tables come first; one tap (or Enter) opens them. */}
+      <details className="rounded-xl border border-slate/10 bg-white px-4">
+        <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-sapphire">{t(lang, 'cost.month.counts.summary')}</summary>
+        <p data-cost-counts className="max-w-prose pb-4 text-sm text-slate">
+          {t(lang, 'cost.month.counts', { month })}
+        </p>
+      </details>
 
       <section aria-labelledby="cost-flagged" data-cost-flagged className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-1">

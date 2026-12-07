@@ -69,7 +69,7 @@ export function FounderAccountTools({ userId, name, isSelf = false }: { userId: 
     : null;
 
   return (
-    <div className="flex w-full flex-col gap-3 rounded-md border border-slate/15 bg-off-white p-3">
+    <div data-founder-tools-open className="flex w-full flex-col gap-3 rounded-md border border-slate/15 bg-off-white p-3">
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" disabled={busy} onClick={() => act('signin_link')}>
           Sign-in link

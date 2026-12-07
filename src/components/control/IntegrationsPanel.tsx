@@ -1,5 +1,6 @@
 'use client';
 
+import { serviceName } from './code-words';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
@@ -47,7 +48,16 @@ export function IntegrationsPanel() {
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
   const columns: TableColumn<Row>[] = [
     { key: 'kind', header: t('control.m6.int.col.kind'), render: (r) => word('control.m6.int.kind.', r.kind) },
-    { key: 'name', header: t('control.m6.int.col.name'), render: (r) => <span className="break-all">{r.name}</span> },
+    {
+      key: 'name',
+      header: t('control.m6.int.col.name'),
+      render: (r) => (
+        <span className="flex flex-col gap-0.5">
+          <span className="font-medium text-slate">{serviceName(r.name)}</span>
+          {serviceName(r.name) !== r.name && <span className="break-all font-mono text-xs text-slate/70">{r.name}</span>}
+        </span>
+      ),
+    },
     { key: 'state', header: t('control.m6.int.col.state'), render: (r) => word('control.m6.int.state.', r.state) },
     { key: 'key', header: t('control.m6.int.col.key'), render: (r) => (r.keyLast4 ? <code className="text-xs">{t('control.m6.int.last4', { last4: r.keyLast4 })}</code> : '') },
     {

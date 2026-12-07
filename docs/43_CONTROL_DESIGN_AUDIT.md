@@ -51,14 +51,11 @@ As in the school app, the group holding the open page starts expanded and the ot
 | 6 | Each AI feature card shows its state and "Now: <service · model>"; the editor (pickers, Save, Roll back, paid route, Try it, switch, versions) opens from one "Change" row, by keyboard too. AI page: 17,810 → 11,802 px on desktop, 31,660 → 20,212 px on a phone. |
 | 7 | Control checkboxes no longer shrink (`shrink-0`). |
 | 8 | Support links straight to `/control/tickets` (the old address still redirects). |
+| 10 | Third pass, the rest of the critique: Onboarding's "Provision a school" moves to the banner button and "Data in" / "Contacted" read as words; Users puts "Founder tools" beside "Email reset code" (its panel still opens full width); Integrations names each service ("OpenAI", id below); System Settings leads with the meaning, key below; Audit Logs reads the action as words, shortens ids and clips the change preview (full values in Open); Templates titles each template in words; Messaging & Cost folds its definitions behind "What each column means"; the Apps tile gets its icon; the Boards add form lines up. |
 | 9 | Second pass, after a critique of every screen: the Dashboard schools list moves up under "Needs your attention" and shows the stage in words ("Live", "Data in") and "Test school"; Schools gets a "Start onboarding a school" button on its banner and its table in a card; Billing shows the plans two to a row with the price in bold and "Add a plan" at the top. |
 
 ## Left for later (not in this pass)
 
 - The AI page is still long (11,800 px) because of its other panels (prices, latency, ledger, Quality Lab link). A
   second step would give the page in-page tabs; that is a structure change for its own slice.
-- Found by the critique and not changed in this pass: Onboarding's provision card competes with the banner;
-  Users has buttons laid out differently from the other screens; Integrations, System Settings and Audit Logs show
-  raw ids and JSON in their tables; Messaging & Cost puts a long paragraph before its tables; Templates shows raw
-  template ids; the Apps tile with an empty icon; Boards' add form alignment.
 - The bodies of Schools detail and School application detail still carry English strings (they stay on the allowlist).

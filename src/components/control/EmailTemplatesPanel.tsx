@@ -1,5 +1,6 @@
 'use client';
 
+import { codeWords } from './code-words';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { Input } from '@/components/ui/Input';
@@ -63,7 +64,12 @@ export function EmailTemplatesPanel() {
 
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
   const columns: TableColumn<Row>[] = [
-    { key: 'name', header: t('control.m6.tpl.col.email'), render: (r) => <span className="break-all font-mono text-xs">{r.template}</span> },
+    { key: 'name', header: t('control.m6.tpl.col.email'), render: (r) => (
+        <span className="flex flex-col gap-0.5">
+          <span className="font-medium text-slate">{codeWords(r.template)}</span>
+          <span className="break-all font-mono text-xs text-slate/70">{r.template}</span>
+        </span>
+      ) },
     {
       key: 'state',
       header: t('control.m6.tpl.col.words'),

@@ -12960,5 +12960,6 @@ export const en = {
   'control.account.purpose': 'Password, authenticator, sign-in number and devices.',
   'control.ai.card.change': 'Change service, try it, versions',
   'control.ai.card.now': 'Now: {route}',
+  'cost.month.counts.summary': 'What each column means',
   // c575 control design end
 } as const;

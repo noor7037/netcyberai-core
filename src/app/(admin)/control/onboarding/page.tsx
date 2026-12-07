@@ -5,8 +5,8 @@ import { CreateSchoolForm } from '@/components/control/CreateSchoolForm';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Badge } from '@/components/ui/Badge';
 import { InfoTip } from '@/components/app-ui/InfoTip';
-import { ModulePage } from '@/components/app-ui/ModulePage';
-import { t } from '@/lib/i18n';
+import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
+import { t, tOr } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { controlHeader } from '@/lib/nav/control-sections';
 
@@ -62,23 +62,20 @@ export default async function OnboardingPage() {
     : { inProgress: [], leads: [] };
 
   return (
-    <ModulePage title={t(lang, 'control.onboarding.title')} purpose={t(lang, 'control.onboarding.purpose')} {...controlHeader('/control/onboarding', lang)}>
-
-      <Link
-        href="/control/onboarding/provision"
-        data-provision-link
-        className="flex min-h-[44px] items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-sapphire to-royal p-4 text-off-white shadow-sm motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-md"
-      >
-        <span>
-          <span className="block font-semibold">{t(lang, 'control.provision.link.title')}</span>
-          <span className="block text-sm">{t(lang, 'control.provision.link.lead')}</span>
-        </span>
-        <span className="text-sm font-semibold underline">{t(lang, 'control.provision.link.open')}</span>
-      </Link>
+    <ModulePage
+      title={t(lang, 'control.onboarding.title')}
+      purpose={t(lang, 'control.onboarding.purpose')}
+      {...controlHeader('/control/onboarding', lang)}
+      primary={
+        <Link href="/control/onboarding/provision" data-provision-link className={PRIMARY_ACTION} title={t(lang, 'control.provision.link.lead')}>
+          {t(lang, 'control.provision.link.title')}
+        </Link>
+      }
+    >
 
       <Link
         href="/control/onboarding/applications"
-        className="flex items-center justify-between rounded-md border border-sapphire/30 bg-sapphire/5 p-4 text-slate hover:border-sapphire"
+        className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate/10 bg-white p-4 text-slate hover:border-sapphire/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal"
       >
         <span>
           <span className="block font-semibold">School applications</span>
@@ -102,10 +99,10 @@ export default async function OnboardingPage() {
         ) : (
           <ul className="flex flex-col gap-2">
             {inProgress.map((s) => (
-              <li key={s.school_id} className="flex items-center justify-between rounded-md border border-slate/10 p-3">
+              <li key={s.school_id} className="flex items-center justify-between gap-3 rounded-xl border border-slate/10 bg-white p-3">
                 <div>
                   <p className="font-medium text-slate">{s.name}</p>
-                  <p className="text-sm text-slate/70">{STAGE_LABELS[s.onboarding_stage] ?? s.onboarding_stage}</p>
+                  <p className="text-sm text-slate/70">{tOr(lang, `onb.stage.${s.onboarding_stage}`, STAGE_LABELS[s.onboarding_stage] ?? s.onboarding_stage)}</p>
                 </div>
                 <Link href={`/control/schools/${s.school_id}`} className="inline-flex min-h-[44px] items-center text-sm font-medium text-sapphire underline">
                   Manage →
@@ -126,7 +123,7 @@ export default async function OnboardingPage() {
         ) : (
           <ul className="flex flex-col gap-2">
             {leads.map((l) => (
-              <li key={l.lead_id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-slate/10 p-3">
+              <li key={l.lead_id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate/10 bg-white p-3">
                 <div>
                   <p className="font-medium text-slate">
                     {l.school_name} <span className="font-normal text-slate/70">— {l.contact_name}</span>
@@ -139,7 +136,7 @@ export default async function OnboardingPage() {
                     {new Date(l.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </p>
                 </div>
-                <Badge variant={LEAD_STATUS_VARIANT[l.status] ?? 'neutral'}>{l.status}</Badge>
+                <Badge variant={LEAD_STATUS_VARIANT[l.status] ?? 'neutral'}>{tOr(lang, `control.leads.status.${l.status}`, l.status)}</Badge>
               </li>
             ))}
           </ul>

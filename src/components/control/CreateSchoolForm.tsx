@@ -50,7 +50,7 @@ export function CreateSchoolForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-md border border-slate/10 p-4">
-      <h2 className="text-lg font-bold text-slate">New school (Tenant Created)</h2>
+      <h2 className="text-lg font-bold text-slate">New school</h2>
       <Input id="school-name" label="School name" required value={name} onChange={(e) => setName(e.target.value)} />
       <Select id="school-board" label="Board" required value={board} onChange={(e) => setBoard(e.target.value as typeof board)}>
         {BOARDS.map((b) => (

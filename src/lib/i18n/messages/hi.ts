@@ -12946,5 +12946,6 @@ export const hi: Record<keyof typeof en, string> = {
   'control.account.purpose': 'पासवर्ड, ऑथेंटिकेटर, साइन-इन नंबर और डिवाइस।',
   'control.ai.card.change': 'सेवा बदलें, आज़माएँ, संस्करण',
   'control.ai.card.now': 'अभी: {route}',
+  'cost.month.counts.summary': 'हर कॉलम का मतलब',
   // c575 control design end
 };

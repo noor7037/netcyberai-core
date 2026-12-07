@@ -76,7 +76,7 @@ export function HealthView({ health, lang }: { health: Health; lang: Lang }) {
         )}
       </AppCard>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <StatTile icon="calendar" tone="royal" label={t(lang, 'control.health.plansDone7d')} value={`${count(c.plansDone7d)} / ${count(c.plansBuilt7d)}`} attrs={{ 'data-count': 'plans_done_7d' }} />
+        <StatTile icon="timetable" tone="royal" label={t(lang, 'control.health.plansDone7d')} value={`${count(c.plansDone7d)} / ${count(c.plansBuilt7d)}`} attrs={{ 'data-count': 'plans_done_7d' }} />
         <StatTile icon="student" tone="emerald" label={t(lang, 'control.health.childrenPlanDone7d')} value={count(c.childrenPlanDone7d)} attrs={{ 'data-count': 'children_plan_done_7d' }} />
         <StatTile icon="reports" tone="amber" label={t(lang, 'control.health.revisitsDue')} value={count(c.revisitsDue)} attrs={{ 'data-count': 'revisits_due' }} />
         <StatTile icon="exams" tone="grape" label={t(lang, 'control.health.photoQuestions7d')} value={count(c.photoQuestions7d)} attrs={{ 'data-count': 'photo_questions_7d' }} />

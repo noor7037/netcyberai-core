@@ -157,7 +157,7 @@ export function BoardsView({ initial }: { initial: ControlBoard[] }) {
           <h2 className="text-base font-bold">{t('boards.addBoard.title')}</h2>
           <InfoTip>{t('boards.addBoard.how')}</InfoTip>
         </div>
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+        <div className="grid items-end gap-3 sm:grid-cols-2">
           <Input id="board-id" label={t('boards.addBoard.id')} maxLength={40} value={newBoard.boardId} onChange={(e) => setNewBoard({ ...newBoard, boardId: e.target.value.trim().toLowerCase() })} />
           <Input id="board-name" label={t('boards.addBoard.name')} maxLength={80} value={newBoard.name} onChange={(e) => setNewBoard({ ...newBoard, name: e.target.value })} />
         </div>
