@@ -3,6 +3,7 @@
 import { codeWords, shortId } from './code-words';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { Panel, StatStrip, type Stat } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Select } from '@/components/ui/Select';
@@ -112,41 +113,57 @@ export function AuditLogsPanel() {
     setApplied(NONE);
   };
 
+  const rows = answer?.rows ?? [];
+  const filtersOn = Object.values(applied).filter(Boolean).length;
+  const distinct = (xs: (string | null)[]) => new Set(xs.filter((x): x is string => x !== null)).size;
+  const stats: Stat[] = answer
+    ? [
+        { id: 'events', label: t('control.audit.c576.stat.events'), value: String(rows.length), note: t(answer.hasMore ? 'control.audit.c576.stat.events.more' : 'control.audit.c576.stat.events.last', { page }), tone: 'info' },
+        { id: 'newest', label: t('control.audit.c576.stat.newest'), value: rows[0] ? when.format(new Date(rows[0].at)) : '–', note: t('control.audit.c576.stat.newest.note'), tone: 'info' },
+        { id: 'platform', label: t('control.audit.c576.stat.platform'), value: String(rows.filter((r) => r.schoolId === null).length), note: t('control.audit.c576.stat.platform.note'), tone: 'info' },
+        { id: 'schools', label: t('control.audit.c576.stat.schools'), value: String(distinct(rows.map((r) => r.schoolId))), note: t('control.audit.c576.stat.here'), tone: 'info', href: '/control/schools' },
+        { id: 'people', label: t('control.audit.c576.stat.people'), value: String(distinct(rows.map((r) => r.actorName))), note: t('control.audit.c576.stat.here'), tone: 'info', href: '/control/users' },
+        { id: 'filters', label: t('control.audit.c576.stat.filters'), value: String(filtersOn), note: t(filtersOn > 0 ? 'control.audit.c576.stat.filters.on' : 'control.audit.c576.stat.filters.off'), tone: filtersOn > 0 ? 'watch' : 'off' },
+      ]
+    : [];
+
   return (
     <section lang={lang} data-audit-logs className="flex flex-col gap-4">
-      <form
-        data-audit-filters
-        className="grid grid-cols-1 gap-3 rounded-lg border border-slate/10 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          apply();
-        }}
-      >
-        <Select id="audit-school" label={t('control.audit.filter.school')} value={draft.schoolId} onChange={(e) => setDraft({ ...draft, schoolId: e.target.value })}>
-          <option value="">{t('control.audit.filter.allSchools')}</option>
-          {(answer?.schools ?? []).map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </Select>
-        <Input id="audit-actor" label={t('control.m6.audit.filter.actor')} maxLength={80} value={draft.actor} onChange={(e) => setDraft({ ...draft, actor: e.target.value })} />
-        <Input id="audit-action" label={t('control.m6.audit.filter.actionStart')} maxLength={120} value={draft.action} onChange={(e) => setDraft({ ...draft, action: e.target.value.trim() })} />
-        <Input id="audit-from" type="date" floating={false} label={t('control.audit.filter.from')} value={draft.from} onChange={(e) => setDraft({ ...draft, from: e.target.value })} />
-        <Input id="audit-to" type="date" floating={false} label={t('control.audit.filter.to')} value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
-        <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-5">
-          <button type="submit" className={PRIMARY}>
-            {t('control.audit.filter.apply')}
-          </button>
-          <button type="button" className={TAP} onClick={clear}>
-            {t('control.audit.filter.clear')}
-          </button>
-          <a data-audit-export className={`${TAP} inline-flex items-center`} href={`/api/control/audit-logs?${query(applied, { format: 'csv' })}`} download>
-            {t('control.m6.audit.export')}
-          </a>
-        </div>
-        <p className="text-sm text-slate sm:col-span-2 lg:col-span-5">{t('control.m6.audit.exportHelp')}</p>
-      </form>
+      {answer && <StatStrip stats={stats} label={t('control.audit.c576.stat.aria')} />}
+      <Panel id="audit-filters" title={t('control.audit.c576.filters')} meta={t('control.m6.audit.exportHelp')}>
+        <form
+          data-audit-filters
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+          onSubmit={(e) => {
+            e.preventDefault();
+            apply();
+          }}
+        >
+          <Select id="audit-school" label={t('control.audit.filter.school')} value={draft.schoolId} onChange={(e) => setDraft({ ...draft, schoolId: e.target.value })}>
+            <option value="">{t('control.audit.filter.allSchools')}</option>
+            {(answer?.schools ?? []).map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </Select>
+          <Input id="audit-actor" label={t('control.m6.audit.filter.actor')} maxLength={80} value={draft.actor} onChange={(e) => setDraft({ ...draft, actor: e.target.value })} />
+          <Input id="audit-action" label={t('control.m6.audit.filter.actionStart')} maxLength={120} value={draft.action} onChange={(e) => setDraft({ ...draft, action: e.target.value.trim() })} />
+          <Input id="audit-from" type="date" floating={false} label={t('control.audit.filter.from')} value={draft.from} onChange={(e) => setDraft({ ...draft, from: e.target.value })} />
+          <Input id="audit-to" type="date" floating={false} label={t('control.audit.filter.to')} value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
+          <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-5">
+            <button type="submit" className={PRIMARY}>
+              {t('control.audit.filter.apply')}
+            </button>
+            <button type="button" className={TAP} onClick={clear}>
+              {t('control.audit.filter.clear')}
+            </button>
+            <a data-audit-export className={`${TAP} inline-flex items-center`} href={`/api/control/audit-logs?${query(applied, { format: 'csv' })}`} download>
+              {t('control.m6.audit.export')}
+            </a>
+          </div>
+        </form>
+      </Panel>
 
       {detailFailed && (
         <p role="alert" className="text-sm font-semibold text-red-800">
@@ -154,32 +171,33 @@ export function AuditLogsPanel() {
         </p>
       )}
 
-      <Table
-        columns={columns}
-        rows={answer?.rows ?? []}
-        getRowId={(r) => r.id}
-        state={loading && !answer ? 'loading' : failed ? 'error' : 'ready'}
-        errorMessage={t('control.audit.error')}
-        retryAction={
-          <button type="button" className={TAP} onClick={() => void load()}>
-            {t('control.audit.retry')}
-          </button>
-        }
-        emptyTitle={t('control.audit.empty')}
-        emptyDescription={t('control.audit.emptyHelp')}
-      />
-
-      {answer && (page > 1 || answer.hasMore) && (
-        <nav data-audit-paging className="flex flex-wrap items-center gap-3">
-          <button type="button" className={TAP} disabled={loading || page <= 1} onClick={() => setPage(page - 1)}>
-            {t('control.audit.prev')}
-          </button>
-          <span className="text-sm text-slate">{t('control.audit.page', { page })}</span>
-          <button type="button" className={TAP} disabled={loading || !answer.hasMore} onClick={() => setPage(page + 1)}>
-            {t('control.audit.next')}
-          </button>
-        </nav>
-      )}
+      <Panel id="audit-trail" title={t('control.audit.title')} meta={t('control.audit.page', { page })} flush>
+        <Table
+          columns={columns}
+          rows={answer?.rows ?? []}
+          getRowId={(r) => r.id}
+          state={loading && !answer ? 'loading' : failed ? 'error' : 'ready'}
+          errorMessage={t('control.audit.error')}
+          retryAction={
+            <button type="button" className={TAP} onClick={() => void load()}>
+              {t('control.audit.retry')}
+            </button>
+          }
+          emptyTitle={t('control.audit.empty')}
+          emptyDescription={t('control.audit.emptyHelp')}
+        />
+        {answer && (page > 1 || answer.hasMore) && (
+          <nav data-audit-paging className="flex flex-wrap items-center gap-3 border-t border-slate/10 p-4">
+            <button type="button" className={TAP} disabled={loading || page <= 1} onClick={() => setPage(page - 1)}>
+              {t('control.audit.prev')}
+            </button>
+            <span className="text-sm text-slate">{t('control.audit.page', { page })}</span>
+            <button type="button" className={TAP} disabled={loading || !answer.hasMore} onClick={() => setPage(page + 1)}>
+              {t('control.audit.next')}
+            </button>
+          </nav>
+        )}
+      </Panel>
 
       <Modal open={detail !== null} onClose={() => setDetail(null)} title={t('control.m6.audit.detailTitle')} wide>
         {detail && (

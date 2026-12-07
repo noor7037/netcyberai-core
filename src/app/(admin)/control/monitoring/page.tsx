@@ -1,5 +1,6 @@
 import { ModulePage } from '@/components/app-ui/ModulePage';
-import { MonitoringView } from '@/components/control/MonitoringView';
+import { pickTab } from '@/components/control/console/Console';
+import { MONITORING_TABS, MonitoringView } from '@/components/control/MonitoringView';
 import { withTenantContext } from '@/lib/auth/db';
 import { getServerSession } from '@/lib/auth/server-session';
 import { loadMarkingMonitor } from '@/lib/control/marking-monitor';
@@ -21,9 +22,10 @@ import { controlHeader } from '@/lib/nav/control-sections';
 
 export const dynamic = 'force-dynamic';
 
-export default async function MonitoringPage() {
+export default async function MonitoringPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
+  const tab = pickTab(searchParams?.tab, MONITORING_TABS);
   // The layout has already refused anyone but the founder; this runs as nca_super, in one transaction.
   // File storage's answer first (C236): a slow store must not hold the transaction open.
   const storage = session ? await storageHealth() : 'ok';
@@ -33,7 +35,7 @@ export default async function MonitoringPage() {
   return (
     <ModulePage title={t(lang, 'monitoring.title')} purpose={t(lang, 'monitoring.purpose')} about={t(lang, 'monitoring.about')} {...controlHeader('/control/monitoring', lang)} headerLang={lang}>
       <WordsProvider words={pageWords(lang, '/control/monitoring')}>
-      {read && <MonitoringView data={read.data} invitations={read.invitations} applications={read.applications} marking={read.marking} lang={lang} />}
+      {read && <MonitoringView data={read.data} invitations={read.invitations} applications={read.applications} marking={read.marking} lang={lang} tab={tab} />}
       </WordsProvider>
     </ModulePage>
   );

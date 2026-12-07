@@ -1,6 +1,7 @@
 import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
 import { CostControls } from '@/components/control/CostControls';
-import { CostMonthPicker, CostMonthView } from '@/components/control/CostMonthView';
+import { pickTab } from '@/components/control/console/Console';
+import { COST_TABS, CostMonthPicker, CostMonthView } from '@/components/control/CostMonthView';
 import { withTenantContext } from '@/lib/auth/db';
 import { getServerSession } from '@/lib/auth/server-session';
 import { loadCostMonth } from '@/lib/control/messaging-cost';
@@ -16,13 +17,15 @@ import { controlHeader } from '@/lib/nav/control-sections';
 // live school's delivered spend, what is on its way, what the send-gate counts against the limit, what the limit
 // held back, and the limit (for a month that is over, the one in force at its end); the schools at or near their
 // limit or held back by it; the same month by Meta's category; six months of each school's spend; and the rates.
-// The list of schools downloads as a CSV with the same rows. Below it, a rate is added and a school's limit is set.
+// The list of schools downloads as a CSV with the same rows. Four views (?tab=): the spend, six months of it, the
+// schools' limits (set here) and the rates (added here).
 
 export const dynamic = 'force-dynamic';
 
-export default async function MessagingCostPage({ searchParams }: { searchParams: { month?: string | string[] } }) {
+export default async function MessagingCostPage({ searchParams }: { searchParams: { month?: string | string[]; tab?: string | string[] } }) {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
+  const tab = pickTab(searchParams.tab, COST_TABS);
   const thisMonth = indiaMonth();
   const month = monthToShow(searchParams.month, thisMonth);
   // The layout has already refused anyone but the founder; this runs as nca_super.
@@ -44,9 +47,10 @@ export default async function MessagingCostPage({ searchParams }: { searchParams
       filters={data && <CostMonthPicker data={data} lang={lang} />}
     >
       <WordsProvider words={pageWords(lang, '/control/messaging-cost')}>
-      <div className="flex flex-col gap-5">
-        {data && <CostMonthView data={data} lang={lang} />}
-        <CostControls />
+      <div className="flex flex-col gap-4">
+        {data && <CostMonthView data={data} lang={lang} tab={tab} />}
+        {tab === 'rates' && <CostControls section="rate" />}
+        {tab === 'limits' && <CostControls section="budgets" />}
       </div>
       </WordsProvider>
     </ModulePage>

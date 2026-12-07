@@ -1,11 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { Panel, StatStrip, StatusChip, type Stat, type Tone } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import type { MessageKey } from '@/lib/i18n';
+import { WhatsAppTabs } from './WhatsAppAccountPanel';
 
 // Control → WhatsApp, per school (W21-M6): each school's number and status, today's sends and failures from the
 // delivery log, and the held queue with "Release" where the gate allows. No parent's number, name or words.
@@ -15,7 +18,10 @@ type Held = { logId: string; schoolId: string; schoolName: string; template: str
 const TAP = 'inline-flex min-h-[44px] items-center rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
-export function WhatsAppSchoolsPanel() {
+const STATUS_TONE: Record<string, Tone> = { active: 'ok', platform_default: 'info', not_configured: 'off', pending_verification: 'watch', suspended: 'fault', revoked: 'fault' };
+
+// `section`: each school's number and today's sends (Schools tab), or the queue of held messages (Held tab).
+export function WhatsAppSchoolsPanel({ section }: { section: 'schools' | 'held' }) {
   const { t, lang, has } = useWords();
   const [data, setData] = useState<{ schools: School[]; held: Held[] } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -57,9 +63,9 @@ export function WhatsAppSchoolsPanel() {
     return has(k) ? t(k as MessageKey) : s;
   };
   const schoolCols: TableColumn<School>[] = [
-    { key: 'school', header: t('control.m6.col.school'), render: (r) => <span>{r.schoolName}{r.isFixture ? ` · ${t('control.m6.testSchool')}` : ''}</span> },
+    { key: 'school', header: t('control.m6.col.school'), render: (r) => <Link href={`/control/schools/${r.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">{r.schoolName}{r.isFixture ? ` · ${t('control.m6.testSchool')}` : ''}</Link> },
     { key: 'number', header: t('control.m6.wa.col.number'), render: (r) => r.number ?? t('control.m6.wa.platformNumber') },
-    { key: 'status', header: t('control.m6.wa.col.status'), render: (r) => `${statusWord(r.status)}${r.pilotNoOutbound ? ` · ${t('control.m6.wa.pilot')}` : ''}` },
+    { key: 'status', header: t('control.m6.wa.col.status'), render: (r) => <span className="flex flex-wrap items-center gap-1"><StatusChip tone={STATUS_TONE[r.status] ?? 'off'}>{statusWord(r.status)}</StatusChip>{r.pilotNoOutbound && <StatusChip tone="watch">{t('control.m6.wa.pilot')}</StatusChip>}</span> },
     { key: 'sent', header: t('control.m6.wa.col.sent'), render: (r) => r.sentToday },
     { key: 'failed', header: t('control.m6.wa.col.failed'), render: (r) => r.failedToday },
     { key: 'stopped', header: t('control.m6.wa.col.stopped'), render: (r) => r.stoppedToday },
@@ -85,31 +91,51 @@ export function WhatsAppSchoolsPanel() {
   ];
 
   const tableState = data === null && !failed ? 'loading' : failed ? 'error' : 'ready';
+  const schools = data?.schools ?? [];
+  const sum = (f: (r: School) => number) => schools.reduce((n, r) => n + f(r), 0);
+  const failedToday = sum((r) => r.failedToday);
+  const held = data?.held ?? [];
+  const waitingOnUs = held.filter((h) => h.releasable).length;
+  const stats: Stat[] = data
+    ? [
+        { id: 'sent', label: t('wa.c576.stat.sent'), value: String(sum((r) => r.sentToday)), note: t('wa.c576.stat.today'), tone: 'ok', href: '/control/whatsapp?tab=schools' },
+        { id: 'failed', label: t('wa.c576.stat.failed'), value: String(failedToday), note: t('wa.c576.stat.failed.note'), tone: failedToday > 0 ? 'fault' : 'ok', href: '/control/monitoring?tab=messages' },
+        { id: 'stopped', label: t('wa.c576.stat.stopped'), value: String(sum((r) => r.stoppedToday)), note: t('wa.c576.stat.stopped.note'), tone: 'info', href: '/control/whatsapp?tab=schools' },
+        { id: 'held', label: t('wa.c576.stat.held'), value: String(held.length), note: t('wa.c576.stat.held.note', { n: waitingOnUs }), tone: waitingOnUs > 0 ? 'watch' : 'ok', href: '/control/whatsapp?tab=held' },
+        { id: 'own', label: t('wa.c576.stat.own'), value: String(schools.filter((r) => r.number !== null).length), note: t('wa.c576.stat.own.note', { n: schools.length }), tone: 'info', href: '/control/whatsapp?tab=schools' },
+      ]
+    : [];
   return (
-    <section lang={lang} data-wa-schools className="mt-8 flex flex-col gap-4">
-      <h2 className="text-xl font-bold text-midnight">{t('control.m6.wa.title')}</h2>
-      <p className="text-sm text-slate">{t('control.m6.wa.about')}</p>
-      <Table
-        columns={schoolCols}
-        rows={data?.schools ?? []}
-        getRowId={(r) => r.schoolId}
-        state={tableState}
-        errorMessage={t('control.m6.loadError')}
-        retryAction={
-          <button type="button" className={TAP} onClick={() => void load()}>
-            {t('control.m6.retry')}
-          </button>
-        }
-        emptyTitle={t('control.m6.noSchools')}
-      />
-      <h3 className="text-lg font-bold text-midnight">{t('control.m6.wa.heldTitle')}</h3>
-      <p className="text-sm text-slate">{t('control.m6.wa.heldAbout')}</p>
-      {done && (
-        <p role="status" className="rounded-md border-2 border-emerald-text bg-white px-4 py-3 text-sm font-bold text-emerald-text">
-          {t('control.m6.wa.released')}
-        </p>
+    <section lang={lang} data-wa-schools className="flex flex-col gap-4">
+      {data && <StatStrip stats={stats} label={t('wa.c576.stat.aria.schools')} />}
+      <WhatsAppTabs active={section} label={(k) => t(k)} />
+      {section === 'schools' && (
+        <Panel id="wa-schools" title={t('control.m6.wa.title')} meta={t('control.m6.wa.about')} flush>
+          <Table
+            columns={schoolCols}
+            rows={data?.schools ?? []}
+            getRowId={(r) => r.schoolId}
+            state={tableState}
+            errorMessage={t('control.m6.loadError')}
+            retryAction={
+              <button type="button" className={TAP} onClick={() => void load()}>
+                {t('control.m6.retry')}
+              </button>
+            }
+            emptyTitle={t('control.m6.noSchools')}
+          />
+        </Panel>
       )}
-      <Table columns={heldCols} rows={data?.held ?? []} getRowId={(r) => r.logId} state={tableState} errorMessage={t('control.m6.loadError')} emptyTitle={t('control.m6.wa.heldEmpty')} />
+      {section === 'held' && (
+        <Panel id="wa-held" title={t('control.m6.wa.heldTitle')} meta={t('control.m6.wa.heldAbout')} flush>
+          {done && (
+            <p role="status" className="m-4 rounded-md border-2 border-emerald-text bg-white px-4 py-3 text-sm font-bold text-emerald-text">
+              {t('control.m6.wa.released')}
+            </p>
+          )}
+          <Table columns={heldCols} rows={data?.held ?? []} getRowId={(r) => r.logId} state={tableState} errorMessage={t('control.m6.loadError')} emptyTitle={t('control.m6.wa.heldEmpty')} />
+        </Panel>
+      )}
       <Modal open={releasing !== null} onClose={() => setReleasing(null)} title={releasing ? t('control.m6.wa.releaseFor', { school: releasing.schoolName }) : ''}>
         {releasing && (
           <form

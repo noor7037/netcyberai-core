@@ -4,7 +4,7 @@ import { useStepUp } from '@/components/auth/StepUp';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
-import { Badge } from '@/components/ui/Badge';
+import { ConsoleTabs, Panel, StatStrip, StatusChip, type Stat } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import type { MessageKey } from '@/lib/i18n';
 import { ACCOUNT_FIELDS, ACCOUNT_SHAPE, PROBLEM_FIELD, VERIFY_TOKEN_LENGTH, fieldFault, makeVerifyToken, type AccountField, type AccountProblem } from '@/lib/whatsapp/account-shape';
@@ -33,7 +33,24 @@ const HIDDEN: AccountField[] = ['accessToken', 'appSecret'];
 const NUMERIC: AccountField[] = ['phoneNumberId', 'wabaId'];
 const CHARS_KEY: Record<AccountField, MessageKey> = { phoneNumberId: 'wa.fault.digits', wabaId: 'wa.fault.digits', accessToken: 'wa.fault.chars.accessToken', appSecret: 'wa.fault.chars.appSecret', verifyToken: 'wa.fault.chars.verifyToken' };
 
-export function WhatsAppAccountPanel() {
+// The four views of this page (?tab=): the account, the credentials form, each school's number and the waiting queue.
+export function WhatsAppTabs({ active, label }: { active: 'account' | 'credentials' | 'schools' | 'held'; label: (k: MessageKey) => string }) {
+  return (
+    <ConsoleTabs
+      tabs={[
+        { id: 'account', label: label('wa.c576.tab.account') },
+        { id: 'credentials', label: label('wa.c576.tab.credentials') },
+        { id: 'schools', label: label('wa.c576.tab.schools') },
+        { id: 'held', label: label('wa.c576.tab.held') },
+      ]}
+      active={active}
+      base="/control/whatsapp"
+      label={label('wa.c576.tabs.aria')}
+    />
+  );
+}
+
+export function WhatsAppAccountPanel({ tab }: { tab: 'account' | 'credentials' }) {
   const { stepUpFetch } = useStepUp();
   const { t, lang } = useWords();
   // undefined while loading; null when the server did not answer.
@@ -119,9 +136,12 @@ export function WhatsAppAccountPanel() {
   if (state === undefined) return null;
   if (state === null) {
     return (
-      <p role="alert" data-wa-load-failed lang={lang} className="rounded-md border-2 border-red-600 bg-white px-4 py-3 text-base font-bold text-red-800">
-        {t('wa.loadFailed')}
-      </p>
+      <div lang={lang} className="flex flex-col gap-4">
+        <WhatsAppTabs active={tab} label={(k) => t(k)} />
+        <p role="alert" data-wa-load-failed className="rounded-md border-2 border-red-600 bg-white px-4 py-3 text-base font-bold text-red-800">
+          {t('wa.loadFailed')}
+        </p>
+      </div>
     );
   }
   const a = state.account;
@@ -158,62 +178,84 @@ export function WhatsAppAccountPanel() {
     );
   };
 
+  const stats: Stat[] = [
+    { id: 'connection', label: t('wa.c576.stat.connection'), value: t(!a ? 'wa.c576.stat.notSet' : a.enabled ? 'wa.c576.stat.on' : 'wa.c576.stat.off'), note: t(a ? 'wa.c576.stat.connection.note' : 'wa.c576.stat.connection.none'), tone: !a ? 'watch' : a.enabled ? 'ok' : 'off', href: '/control/whatsapp' },
+    { id: 'test', label: t('wa.c576.stat.test'), value: t(!a || a.testOk === null ? 'wa.c576.stat.notRun' : a.testOk ? 'wa.c576.stat.pass' : 'wa.c576.stat.fail'), note: a?.testedAt ? new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(a.testedAt)) : t('wa.c576.stat.test.none'), tone: !a || a.testOk === null ? 'watch' : a.testOk ? 'ok' : 'fault', href: '/control/whatsapp' },
+    { id: 'token', label: t('wa.c576.stat.token'), value: a ? `…${a.tokenLast4}` : '–', note: a ? t('wa.c576.stat.token.note', { by: a.savedByName ?? '—' }) : t('wa.c576.stat.token.none'), tone: a ? 'info' : 'off', href: '/control/whatsapp?tab=credentials' },
+    { id: 'unknown', label: t('wa.c576.stat.unknown'), value: String(state.unknownSenders ?? 0), note: t('wa.c576.stat.unknown.note'), tone: (state.unknownSenders ?? 0) > 0 ? 'watch' : 'ok', href: '/control/monitoring?tab=messages' },
+    { id: 'key', label: t('wa.c576.stat.key'), value: t(state.keyAvailable ? 'wa.c576.stat.key.yes' : 'wa.c576.stat.key.no'), note: t('wa.c576.stat.key.note'), tone: state.keyAvailable ? 'ok' : 'fault' },
+  ];
+
   return (
     <section lang={lang} data-whatsapp-account className="flex flex-col gap-4">
+      <StatStrip stats={stats} label={t('wa.c576.stat.aria')} />
+      <WhatsAppTabs active={tab} label={(k) => t(k)} />
       {note && (
         <p ref={noteRef} role={note.tone === 'bad' ? 'alert' : 'status'} data-wa-note data-tone={note.tone} className={`rounded-md border-2 bg-white px-4 py-3 text-base font-bold ${note.tone === 'ok' ? 'border-emerald-text text-emerald-text' : 'border-red-600 text-red-800'}`}>
           {note.text}
         </p>
       )}
-      <div className="flex flex-col gap-2 rounded-2xl border border-slate/10 bg-white p-4 text-sm text-slate shadow-sm">
-        {!state.keyAvailable && <p role="alert" data-wa-no-key className="rounded-md border border-tangerine/40 bg-off-white px-3 py-2 font-semibold">{t('wa.noKey')}</p>}
-        <div className="flex flex-wrap items-center gap-x-1">
-          <p data-wa-unknown className="text-slate/80">{t('wa.unknown', { count: state.unknownSenders ?? 0 })}</p>
-          <InfoTip>{t('wa.unknown.how')}</InfoTip>
-        </div>
-      </div>
+      {!state.keyAvailable && (
+        <p role="alert" data-wa-no-key className="rounded-md border border-tangerine/40 bg-off-white px-3 py-2 text-sm font-semibold text-slate">
+          {t('wa.noKey')}
+        </p>
+      )}
 
-      <div data-wa-current className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
-        <h2 className="text-base font-bold">{t('wa.current')}</h2>
-        {!a ? (
-          <p className="rounded-md bg-off-white px-3 py-2">{t('wa.none')}</p>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={a.enabled ? 'success' : 'neutral'}>{t(a.enabled ? 'wa.on' : 'wa.off')}</Badge>
-              <Badge variant={a.testOk === true ? 'success' : a.testOk === false ? 'danger' : 'warning'}>{t(a.testOk === true ? 'wa.test.passed' : a.testOk === false ? 'wa.test.failed' : 'wa.test.none')}</Badge>
-            </div>
-            <p>{t('wa.saved', { phone: a.phoneNumberId, waba: a.wabaId, last4: a.tokenLast4, by: a.savedByName ?? '—' })}</p>
-            {a.testMessage && <p className="text-slate/80">{a.testMessage}</p>}
-            <div className="flex flex-wrap gap-2">
-              <button type="button" data-wa-test disabled={busy} className={TAP} onClick={() => void post({ action: 'test' }, (r) => String(r.message ?? ''))}>{t('wa.test')}</button>
-              {a.enabled ? (
-                <button type="button" data-wa-off disabled={busy} className={TAP} onClick={() => void post({ action: 'off' }, () => t('wa.switchedOff'))}>{t('wa.switchOff')}</button>
-              ) : (
-                <button type="button" data-wa-on disabled={busy || a.testOk !== true} className={PRIMARY} onClick={() => void post({ action: 'on' }, () => t('wa.switchedOn'))}>{t('wa.switchOn')}</button>
-              )}
-            </div>
-          </>
-        )}
-        <div data-wa-webhook className="mt-2 flex flex-col gap-2 rounded-md bg-off-white p-3">
-          <div className="flex flex-wrap items-center gap-x-1">
-            <p className="font-semibold">{t('wa.webhook.url')}</p>
-            <InfoTip tone="white">
-              {t('wa.webhook.where')} {t('wa.webhook.when')}
-            </InfoTip>
+      {tab === 'account' && (
+        <>
+          <div data-wa-current>
+            <Panel id="wa-current" title={t('wa.current')} meta={a ? <StatusChip tone={a.enabled ? 'ok' : 'off'}>{t(a.enabled ? 'wa.on' : 'wa.off')}</StatusChip> : undefined}>
+              <div className="flex flex-col gap-3 text-sm text-slate">
+                {!a ? (
+                  <p className="rounded-md bg-off-white px-3 py-2">{t('wa.none')}</p>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <StatusChip tone={a.testOk === true ? 'ok' : a.testOk === false ? 'fault' : 'watch'}>{t(a.testOk === true ? 'wa.test.passed' : a.testOk === false ? 'wa.test.failed' : 'wa.test.none')}</StatusChip>
+                    </div>
+                    <p>{t('wa.saved', { phone: a.phoneNumberId, waba: a.wabaId, last4: a.tokenLast4, by: a.savedByName ?? '—' })}</p>
+                    {a.testMessage && <p className="text-slate/80">{a.testMessage}</p>}
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" data-wa-test disabled={busy} className={TAP} onClick={() => void post({ action: 'test' }, (r) => String(r.message ?? ''))}>{t('wa.test')}</button>
+                      {a.enabled ? (
+                        <button type="button" data-wa-off disabled={busy} className={TAP} onClick={() => void post({ action: 'off' }, () => t('wa.switchedOff'))}>{t('wa.switchOff')}</button>
+                      ) : (
+                        <button type="button" data-wa-on disabled={busy || a.testOk !== true} className={PRIMARY} onClick={() => void post({ action: 'on' }, () => t('wa.switchedOn'))}>{t('wa.switchOn')}</button>
+                      )}
+                    </div>
+                  </>
+                )}
+                <div className="flex flex-wrap items-center gap-x-1">
+                  <p data-wa-unknown className="text-slate/80">{t('wa.unknown', { count: state.unknownSenders ?? 0 })}</p>
+                  <InfoTip>{t('wa.unknown.how')}</InfoTip>
+                </div>
+              </div>
+            </Panel>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <code className="break-all rounded bg-white px-2 py-1 text-sm">{webhookUrl}</code>
-            <button type="button" data-wa-copy className={TAP} onClick={() => copy(webhookUrl)}>{t(copied ? 'wa.copied' : 'wa.copy')}</button>
+          <div data-wa-webhook>
+            <Panel
+              id="wa-webhook"
+              title={
+                <span className="flex flex-wrap items-center gap-x-1">
+                  {t('wa.webhook.url')}
+                  <InfoTip>
+                    {t('wa.webhook.where')} {t('wa.webhook.when')}
+                  </InfoTip>
+                </span>
+              }
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <code className="break-all rounded bg-off-white px-2 py-1 text-sm text-slate">{webhookUrl}</code>
+                <button type="button" data-wa-copy className={TAP} onClick={() => copy(webhookUrl)}>{t(copied ? 'wa.copied' : 'wa.copy')}</button>
+              </div>
+            </Panel>
           </div>
-        </div>
-      </div>
+        </>
+      )}
 
-      <div className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
-        <div className="flex flex-wrap items-center gap-x-1">
-          <h2 className="text-base font-bold">{t(a ? 'wa.replace' : 'wa.enter')}</h2>
-          <InfoTip>{t('wa.enter.how')}</InfoTip>
-        </div>
+      {tab === 'credentials' && (
+        <Panel id="wa-enter" title={<span className="flex flex-wrap items-center gap-x-1">{t(a ? 'wa.replace' : 'wa.enter')}<InfoTip>{t('wa.enter.how')}</InfoTip></span>}>
+          <div className="flex flex-col gap-3 text-sm text-slate">
         {a && <p data-wa-secret-only>{t('wa.secretOnly')}</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           {field('phoneNumberId')}
@@ -232,7 +274,9 @@ export function WhatsAppAccountPanel() {
         <button type="button" data-wa-save disabled={busy || !state.keyAvailable || (!secretOnly && ACCOUNT_FIELDS.some((f) => !form[f].trim()))} className={`${PRIMARY} self-start`} onClick={secretOnly ? saveSecret : save}>
           {t(secretOnly ? 'wa.saveSecret' : 'wa.save')}
         </button>
-      </div>
+          </div>
+        </Panel>
+      )}
     </section>
   );
 }

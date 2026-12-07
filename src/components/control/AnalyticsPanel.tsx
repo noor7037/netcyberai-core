@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { BarList, ConsoleTabs, Panel, StatStrip, type Stat } from '@/components/control/console/Console';
 import { Input } from '@/components/ui/Input';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import type { MessageKey } from '@/lib/i18n';
@@ -15,17 +16,10 @@ type Data = { range: { from: string; to: string }; asOf: string; schoolsByStage:
 const TAP = 'inline-flex min-h-[44px] items-center rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
-function Tile({ label, value, range }: { label: string; value: number | string; range: string }) {
-  return (
-    <div className="flex flex-col gap-1 rounded-lg border border-slate/10 bg-white p-4">
-      <span className="text-sm font-semibold text-slate">{label}</span>
-      <span className="text-2xl font-bold text-midnight">{value}</span>
-      <span className="text-xs text-slate">{range}</span>
-    </div>
-  );
-}
+export type AnalyticsTab = 'people' | 'ai' | 'whatsapp';
 
-export function AnalyticsPanel() {
+// `tab` is the view the address names (?tab=…); the page has already picked it from the three.
+export function AnalyticsPanel({ tab }: { tab: AnalyticsTab }) {
   const { t, lang, has } = useWords();
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
@@ -79,11 +73,36 @@ export function AnalyticsPanel() {
   ];
   const state = data === null && !failed ? 'loading' : failed ? 'error' : 'ready';
 
+  const sum = (rows: number[]) => rows.reduce((a, b) => a + b, 0);
+  const aiRequests = sum((data?.aiByDay ?? []).map((r) => r.requests));
+  const aiFailures = sum((data?.aiByDay ?? []).map((r) => r.failures));
+  const aiCost = sum((data?.aiByDay ?? []).map((r) => r.costUsd));
+  const waSent = sum((data?.whatsappByDay ?? []).map((r) => r.sent));
+  const waFailed = sum((data?.whatsappByDay ?? []).map((r) => r.failed));
+  const waStopped = sum((data?.whatsappByDay ?? []).map((r) => r.stopped));
+  const stats: Stat[] = data
+    ? [
+        { id: 'active7', label: t('control.m6.an.active7'), value: n.format(data.activeUsers.days7), note: t('control.m6.an.last7'), tone: 'info', href: '/control/users' },
+        { id: 'active30', label: t('control.m6.an.active30'), value: n.format(data.activeUsers.days30), note: t('control.m6.an.last30'), tone: 'info', href: '/control/users' },
+        { id: 'family', label: t('control.m6.an.familyAccounts'), value: n.format(data.family.accounts), note: t('control.m6.an.stat.children', { n: n.format(data.family.children) }), tone: 'info', href: '/control/family/people' },
+        { id: 'ai', label: t('control.m6.an.stat.ai'), value: n.format(aiRequests), note: t('control.m6.an.stat.failed', { n: n.format(aiFailures) }), tone: aiFailures > 0 ? 'watch' : 'ai', href: '/control/analytics?tab=ai' },
+        { id: 'wa', label: t('control.m6.an.stat.wa'), value: n.format(waSent), note: t('control.m6.an.stat.failedStopped', { failed: n.format(waFailed), stopped: n.format(waStopped) }), tone: waFailed > 0 ? 'watch' : 'ok', href: '/control/analytics?tab=whatsapp' },
+        { id: 'schools', label: t('control.m6.an.stat.schools'), value: n.format(data.schoolsByStage.reduce((a, s) => a + s.count, 0)), note: t('control.m6.an.testApart', { n: data.testSchools }), tone: 'info', href: '/control/schools' },
+      ]
+    : [];
+  const tabs = [
+    { id: 'people', label: t('control.m6.an.tab.people') },
+    { id: 'ai', label: t('control.m6.an.tab.ai') },
+    { id: 'whatsapp', label: t('control.m6.an.tab.whatsapp') },
+  ];
+
   return (
-    <section lang={lang} data-analytics className="flex flex-col gap-6">
+    <section lang={lang} data-analytics className="flex flex-col gap-4">
+      {data && <StatStrip stats={stats} label={t('control.m6.an.stat.aria')} />}
+      <ConsoleTabs tabs={tabs} active={tab} base="/control/analytics" label={t('control.m6.an.tabs.aria')} />
       <form
         data-analytics-range
-        className="flex flex-wrap items-end gap-3 rounded-lg border border-slate/10 bg-white p-4"
+        className="flex flex-wrap items-end gap-3"
         onSubmit={(e) => {
           e.preventDefault();
           setApplied({ from, to });
@@ -106,37 +125,28 @@ export function AnalyticsPanel() {
           </button>
         </p>
       )}
-      {data && (
-        <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Tile label={t('control.m6.an.active7')} value={n.format(data.activeUsers.days7)} range={t('control.m6.an.last7')} />
-            <Tile label={t('control.m6.an.active30')} value={n.format(data.activeUsers.days30)} range={t('control.m6.an.last30')} />
-            <Tile label={t('control.m6.an.familyAccounts')} value={n.format(data.family.accounts)} range={now} />
-            <Tile label={t('control.m6.an.children')} value={n.format(data.family.children)} range={now} />
-          </div>
-          <div className="flex flex-col gap-2">
-            <h2 className="text-xl font-bold text-midnight">{t('control.m6.an.schools')}</h2>
-            <p className="text-sm text-slate">
-              {now} · {t('control.m6.an.testApart', { n: data.testSchools })}
-            </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {data.schoolsByStage.length === 0 ? <p className="text-sm text-slate">{t('control.m6.noSchools')}</p> : data.schoolsByStage.map((s) => <Tile key={s.stage} label={stage(s.stage)} value={n.format(s.count)} range={now} />)}
-            </div>
-          </div>
-        </>
+      {tab === 'people' && data && (
+        <Panel id="an-schools" title={t('control.m6.an.schools')} meta={`${now} · ${t('control.m6.an.testApart', { n: data.testSchools })}`}>
+          {data.schoolsByStage.length === 0 ? (
+            <p className="text-sm text-slate">{t('control.m6.noSchools')}</p>
+          ) : (
+            <BarList bars={data.schoolsByStage.map((s) => ({ id: s.stage, label: stage(s.stage), value: s.count, display: n.format(s.count), tone: s.stage === 'go_live' ? 'ok' : 'info', href: '/control/schools' }))} />
+          )}
+        </Panel>
       )}
-      <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold text-midnight">{t('control.m6.an.ai')}</h2>
-        <p className="text-sm text-slate">
-          {span} · {t('control.m6.an.aiAbout')}
-        </p>
-        <Table columns={aiCols} rows={data?.aiByDay ?? []} getRowId={(r) => r.day} state={state} errorMessage={t('control.m6.an.error')} emptyTitle={t('control.m6.an.none')} />
-      </div>
-      <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold text-midnight">{t('control.m6.an.wa')}</h2>
-        <p className="text-sm text-slate">{span}</p>
-        <Table columns={waCols} rows={data?.whatsappByDay ?? []} getRowId={(r) => r.day} state={state} errorMessage={t('control.m6.an.error')} emptyTitle={t('control.m6.an.none')} />
-      </div>
+      {tab === 'ai' && (
+        <Panel id="an-ai" title={t('control.m6.an.ai')} meta={data ? t('control.m6.an.ai.total', { requests: n.format(aiRequests), failures: n.format(aiFailures), cost: usd.format(aiCost) }) : span} flush>
+          <p className="px-4 py-2 text-sm text-slate">
+            {span} · {t('control.m6.an.aiAbout')}
+          </p>
+          <Table columns={aiCols} rows={data?.aiByDay ?? []} getRowId={(r) => r.day} state={state} errorMessage={t('control.m6.an.error')} emptyTitle={t('control.m6.an.none')} />
+        </Panel>
+      )}
+      {tab === 'whatsapp' && (
+        <Panel id="an-wa" title={t('control.m6.an.wa')} meta={span} flush>
+          <Table columns={waCols} rows={data?.whatsappByDay ?? []} getRowId={(r) => r.day} state={state} errorMessage={t('control.m6.an.error')} emptyTitle={t('control.m6.an.none')} />
+        </Panel>
+      )}
     </section>
   );
 }

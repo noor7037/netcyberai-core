@@ -1,4 +1,5 @@
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { pickTab } from '@/components/control/console/Console';
 import { TemplatesPanel } from '@/components/control/TemplatesPanel';
 import { EmailTemplatesPanel } from '@/components/control/EmailTemplatesPanel';
 import { getServerSession } from '@/lib/auth/server-session';
@@ -13,16 +14,16 @@ import { controlHeader } from '@/lib/nav/control-sections';
 // refused anyone but the founder.
 export const dynamic = 'force-dynamic';
 
-export default async function TemplatesPage() {
+const TABS = ['whatsapp', 'email'] as const;
+
+export default async function TemplatesPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
+  const tab = pickTab(searchParams?.tab, TABS);
   return (
     <ModulePage title={t(lang, 'tpl.title')} purpose={t(lang, 'tpl.purpose')} about={t(lang, 'tpl.about')} {...controlHeader('/control/templates', lang)} headerLang={lang}>
       <WordsProvider words={pageWords(lang, '/control/templates')}>
-      <TemplatesPanel />
-      <div className="mt-8">
-        <EmailTemplatesPanel />
-      </div>
+      {tab === 'whatsapp' ? <TemplatesPanel /> : <EmailTemplatesPanel />}
       </WordsProvider>
     </ModulePage>
   );
