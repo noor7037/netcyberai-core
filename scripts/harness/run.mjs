@@ -811,6 +811,8 @@ const messageTemplatesDone = async () => {
 // screen says so in plain words, nothing can be saved, and Meta's webhook address does not exist yet.
 let whatsappSeen = null;
 const whatsappAccount = async (page) => {
+  // The keys are typed on the Credentials tab.
+  await page.goto(`${base}/control/whatsapp?tab=credentials`, { waitUntil: 'networkidle' });
   await page.locator('[data-whatsapp-account]').waitFor({ timeout: 20000 });
   const noKey = await page.locator('[data-wa-no-key]').count();
   await page.locator('#wa-phoneNumberId').fill('106540352242922');
@@ -1157,13 +1159,16 @@ const clearCost = async () => {
 const messagingCost = async (page) => {
   await clearCost();
   budgetsBefore = (await db.pg.query(`select school_id, monthly_budget_paise from schools`)).rows;
-  await page.reload({ waitUntil: 'networkidle' });
+  // The rate form is on the Rates tab and the schools' limits on the Limits tab.
+  await page.goto(`${base}/control/messaging-cost?tab=rates`, { waitUntil: 'networkidle' });
   await page.locator('[data-cost-rate-form]').waitFor({ timeout: 20000 });
   await page.locator('#rate-rupees').fill('0.11');
   await page.locator('#rate-source').fill('https://developers.facebook.com/docs/whatsapp/pricing?harness-7o');
   await page.locator('[data-cost-rate-add]').click();
   await page.waitForFunction(() => /Added/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const school = page.locator('[data-cost-school]').first();
+  await school.waitFor({ timeout: 20000 });
   await school.locator('input').nth(0).fill('500');
   await school.locator('input').nth(1).fill('Agreed with the principal.');
   await school.locator('[data-cost-budget-save]').click();
@@ -1999,15 +2004,17 @@ const costMonth = async (page) => {
       ${row(6, 'sent', false, at(`${thisMonthStarts} - interval '2 days'`))};
     insert into communication_log (school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, provider_used, purpose, created_at) values
       ('${SCHOOL}', '+919000000001', 'whatsapp', 'class_notice', 'utility', false, 0, 0, 'not_billable', 'blocked_budget', 'harness-8f-7', 'platform_default', 'operational_communication', ${at(`${thisMonthStarts} - interval '1 day'`)});`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const form = page.locator('[data-cost-school]').filter({ hasText: 'Illustrative Public School' });
   await form.locator('input').nth(0).fill('9');
   await form.locator('input').nth(1).fill('harness-8f: a made-up limit.');
   await form.locator('[data-cost-budget-save]').click();
   await page.waitForFunction(() => /limit is set/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
-  // Read at once, with no waiting: the list drawn on the server and the line beside the form.
-  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
+  // Read at once, with no waiting: the line beside the form, then the list drawn on the server (the Spend tab).
   const limitBelow = await form.locator('p').nth(1).textContent();
+  await page.locator('[data-console-tab="spend"]').click();
+  await page.locator(`[data-cost-list-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
+  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
   // One step back and one forward by the links, which change the month without loading the page afresh: each time the
   // month switch must name the month now shown, or "Show month" would jump back to the month it still names.
   const thisMonth = await page.locator('[data-cost-month]').getAttribute('data-cost-month');
@@ -2022,6 +2029,16 @@ const costMonth = async (page) => {
   await page.locator(`[data-cost-month="${month}"]`).waitFor({ timeout: 20000 });
   await page.waitForLoadState('networkidle');
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.locator('[data-cost-export]').click()]);
+  const spendView = {
+    address: new URL(page.url()).search,
+    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
+    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
+    sentences: await page.locator('[data-cost-counts]').count(),
+    limitNote: await page.locator('[data-cost-limit-then]').count(),
+  };
+  // Six months of each school's spend is on its own tab.
+  await page.locator('[data-console-tab="trend"]').click();
+  await page.locator(`[data-cost-history-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
   costMonthSeen = {
     month,
     limitAbove,
@@ -2029,11 +2046,7 @@ const costMonth = async (page) => {
     thisMonth,
     pickerEarlier,
     pickerLater,
-    address: new URL(page.url()).search,
-    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
-    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
-    sentences: await page.locator('[data-cost-counts]').count(),
-    limitNote: await page.locator('[data-cost-limit-then]').count(),
+    ...spendView,
     history: await page.locator(`[data-cost-history-row="${SCHOOL}"] td`).allTextContents(),
     later: await page.locator('[data-cost-month-later]').count(),
     fileName: download.suggestedFilename(),
@@ -2094,7 +2107,8 @@ const clearMonitoring = async () => {
     delete from fees_ledger where gateway_order_id = '${MONITORING_KEY}-due';
     set session_replication_role = origin;`);
 };
-const readMonitoring = async (page) => ({
+const monitoringAt = (tab) => `${base}/control/monitoring${tab === 'health' ? '' : `?tab=${tab}`}`;
+const readMonitoringTab = async (page) => ({
   facts: Object.fromEntries(await page.locator('[data-monitoring-fact]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-fact'), Number(e.querySelector('dd').textContent.replace(/,/g, ''))]))),
   states: Object.fromEntries(await page.locator('[data-monitoring-section]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-section'), e.getAttribute('data-monitoring-state')]))),
   groups: Object.fromEntries(await page.locator('[data-monitoring-group]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-group'), e.textContent]))),
@@ -2102,6 +2116,21 @@ const readMonitoring = async (page) => ({
   todo: await page.locator('[data-monitoring-do]').evaluateAll((els) => els.map((e) => e.getAttribute('data-monitoring-do'))),
   text: await page.locator('[data-monitoring]').innerText(),
 });
+// The page shows one view at a time (Health, Jobs, Messages, Schools): read each and put them together.
+const readMonitoring = async (page) => {
+  const all = { facts: {}, states: {}, groups: {}, missing: [], todo: [], text: '' };
+  for (const tab of ['health', 'jobs', 'messages', 'schools']) {
+    await page.goto(monitoringAt(tab), { waitUntil: 'networkidle' });
+    const one = await readMonitoringTab(page);
+    Object.assign(all.facts, one.facts);
+    Object.assign(all.states, one.states);
+    Object.assign(all.groups, one.groups);
+    all.missing.push(...one.missing);
+    all.todo.push(...one.todo);
+    all.text += `\n${one.text}`;
+  }
+  return all;
+};
 const monitoringProblems = async (page) => {
   await clearMonitoring();
   monitoringSeen = null;
@@ -2128,6 +2157,7 @@ const monitoringProblems = async (page) => {
       ('${SCHOOL}', '${STUDENT}', 100000, 0, 100000, (now() at time zone 'Asia/Kolkata')::date + 30, '${MONITORING_KEY}-due', now() - interval '6 days');`);
   await page.reload({ waitUntil: 'networkidle' });
   const after = await readMonitoring(page);
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   const dead = (await db.pg.query(`select job_id from jobs where idempotency_key = $1`, [`${MONITORING_KEY}-dead`])).rows[0].job_id;
   const line = page.locator(`[data-monitoring-job="${dead}"]`);
   const errorShown = await line.locator('[data-monitoring-job-error]').textContent();
@@ -2936,7 +2966,7 @@ const monitoringSchoolChecks = async (page) => {
       ('early_warning.nightly', '{}', 'early_warning.nightly:${SCHOOL}:' || ${SCHOOL_CHECKS_NIGHT}, '${SCHOOL}', 'succeeded', 1, 5, now() - interval '9 hours', null),
       ('early_warning.nightly', '{}', 'early_warning.nightly:b0000000-0000-4000-8000-000000000002:' || ${SCHOOL_CHECKS_NIGHT}, 'b0000000-0000-4000-8000-000000000002', 'dead', 5, 5, now() - interval '8 hours', 'early_warning.nightly: the check was refused (not_allowed)');
     set session_replication_role = origin;`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle' });
   const block = page.locator('[data-monitoring-school-checks]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3057,7 +3087,7 @@ const removeMaskedInvite = () => db.pg.exec(`set session_replication_role = repl
 const monitoringMasked = async (page) => {
   await removeMaskedInvite();
   await db.pg.query(`insert into staff_invitations (invitation_id, school_id, email, email_key, display_name, role, status, source, invited_by) values ($1, $2, $3, $3, 'Harness Staff', 'teacher', 'needs_founder', 'staff', $4)`, [MASKED_INVITE, SCHOOL, MASKED_EMAIL, PEOPLE.principal.sub]);
-  const res = await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
+  const res = await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle', timeout: 90000 });
   const sent = res ? await res.text() : '';
   const line = page.locator('[data-monitoring-invitation]', { hasText: 'h…@staff.example' });
   await line.first().waitFor({ timeout: 30000 });
@@ -7142,7 +7172,7 @@ const am6Monitor = (hindi) => async (page) => {
     `insert into jobs (school_id, type, idempotency_key, status, attempts, max_attempts, last_error, completed_at, updated_at) values ($1, 'marking.mark', $2, 'dead', 3, 3, $3, now() - interval '25 minutes', now() - interval '25 minutes')`,
     [SCHOOL, AM6_JOB_KEY, 'The AI provider did not accept the request: the key was refused (401)']
   );
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   await page.locator('[data-monitoring-section="marking"]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
   const seen = await page.evaluate(() => {
