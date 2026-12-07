@@ -3186,6 +3186,8 @@ export const en = {
   'control.pat.dec.stopped.do': 'Call the principal',
   'control.pat.hw.empty': 'No homework checked in a live school in the last 30 days.',
   // c577 intel b end
+  // c578 school b begin
+  // c578 school b end
   'monitoring.purpose': 'What can stop without anyone noticing.',
   'monitoring.about': 'What can stop without anyone noticing: background jobs, delivery notices, messages that did not go, held replies, the nightly work and templates.',
   'monitoring.summary.clear': 'Nothing here needs a look right now.',
@@ -7719,6 +7721,8 @@ export const en = {
   'control.pl2.jobtype.ai.ops_daily': 'AI daily totals',
   'control.pl2.jobtype.ai.health_probe': 'AI provider check',
   // c577 intel a end
+  // c578 school a begin
+  // c578 school a end
   'control.apps.purpose': 'Everything built is on by default; switch off here. Set who sees a part, and put up a notice.',
   'control.apps.about': 'Every change here takes effect within a minute, needs your authenticator, and is written to the history below with its reason. Each change can be undone in one step. Code is never changed from this screen.',
   'control.apps.app.family': 'Family app',
@@ -13940,6 +13944,8 @@ export const en = {
   'control.rel.title': 'Go next',
   'control.rel.nav': 'Related areas',
   // c577 intel c end
+  // c578 school c begin
+  // c578 school c end
   'control.schools.purpose': 'Every school. Open one for its onboarding, modules and access.',
   'control.schools.col.name': 'Name',
   'control.schools.col.stage': 'Stage',

@@ -3180,6 +3180,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.pat.dec.stopped.do': 'प्रिंसिपल को फ़ोन करें',
   'control.pat.hw.empty': 'पिछले 30 दिन में किसी लाइव स्कूल में होमवर्क चेक नहीं हुआ।',
   // c577 intel b end
+  // c578 school b begin
+  // c578 school b end
   'monitoring.purpose': 'जो बिना किसी के ध्यान में आए रुक सकता है।',
   'monitoring.about': 'जो बिना किसी के ध्यान में आए रुक सकता है: पीछे चलने वाले काम, पहुँच की सूचनाएँ, जो संदेश नहीं गए, रोके गए जवाब, रात का काम और टेम्पलेट।',
   'monitoring.summary.clear': 'अभी यहाँ कुछ भी देखने की ज़रूरत नहीं है।',
@@ -7711,6 +7713,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.pl2.jobtype.ai.ops_daily': 'AI के रोज़ के आँकड़े',
   'control.pl2.jobtype.ai.health_probe': 'AI provider की जाँच',
   // c577 intel a end
+  // c578 school a begin
+  // c578 school a end
   'control.apps.purpose': 'जो बना है वह सब पहले से चालू है; बंद करना हो तो यहाँ बंद करें। तय करें कि किसे दिखे, और सूचना लगाएँ।',
   'control.apps.about': 'यहाँ का हर बदलाव एक मिनट में लागू होता है, आपके ऑथेंटिकेटर से होता है, और कारण के साथ नीचे के इतिहास में लिखा जाता है। हर बदलाव एक क़दम में वापस किया जा सकता है। इस स्क्रीन से कोड कभी नहीं बदलता।',
   'control.apps.app.family': 'फ़ैमिली ऐप',
@@ -13926,6 +13930,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.rel.title': 'आगे जाएँ',
   'control.rel.nav': 'जुड़े हुए areas',
   // c577 intel c end
+  // c578 school c begin
+  // c578 school c end
   'control.schools.purpose': 'हर स्कूल। किसी एक को खोलें: उसकी ऑनबोर्डिंग, मॉड्यूल और एक्सेस।',
   'control.schools.col.name': 'नाम',
   'control.schools.col.stage': 'चरण',
