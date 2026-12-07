@@ -3,7 +3,7 @@ import { Table, type TableColumn } from '@/components/ui/Table';
 import { Button } from '@/components/ui/Button';
 import { getServerSession } from '@/lib/auth/server-session';
 import { withTenantContext } from '@/lib/auth/db';
-import { ModulePage } from '@/components/app-ui/ModulePage';
+import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
 import { Badge } from '@/components/ui/Badge';
 import { t, tOr, type Lang } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
@@ -41,7 +41,14 @@ export default async function SchoolsPage() {
     : [];
 
   return (
-    <ModulePage title={t(lang, 'control.schools.title')} purpose={t(lang, 'control.schools.purpose')} {...controlHeader('/control/schools', lang)}>
+    <ModulePage title={t(lang, 'control.schools.title')} purpose={t(lang, 'control.schools.purpose')} {...controlHeader('/control/schools', lang)}
+      primary={
+        <Link href="/control/onboarding" className={PRIMARY_ACTION}>
+          {t(lang, 'control.schools.empty.action')}
+        </Link>
+      }
+    >
+      <section className="rounded-xl border border-slate/10 bg-white p-2 sm:p-4">
       <Table<SchoolRow>
         columns={columnsFor(lang)}
         rows={rows}
@@ -54,6 +61,7 @@ export default async function SchoolsPage() {
           </Button>
         }
       />
+      </section>
     </ModulePage>
   );
 }

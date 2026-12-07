@@ -140,22 +140,29 @@ export function BillingPlansView({ initial }: { initial: BillingOverview }) {
       )}
 
       <section data-billing-plans className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
-        <div className="flex flex-wrap items-center gap-x-1">
-          <h2 className="text-lg font-bold">{t('billing.plans.title')}</h2>
-          <InfoTip>{t('billing.plans.how')}</InfoTip>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-1">
+            <h2 className="text-lg font-bold">{t('billing.plans.title')}</h2>
+            <InfoTip>{t('billing.plans.how')}</InfoTip>
+          </div>
+          {!draft && (
+            <button type="button" data-billing-plan-add disabled={busy} className={PRIMARY} onClick={startNew}>
+              {t('billing.plans.add')}
+            </button>
+          )}
         </div>
         {data.plans.length === 0 && <p className="rounded-md bg-off-white px-3 py-2">{t('billing.plans.none')}</p>}
-        <ul className="flex flex-col gap-3">
+        <ul className="grid gap-3 lg:grid-cols-2">
           {data.plans.map((p) => (
-            <li key={p.planId} data-billing-plan={p.planId} className="flex flex-col gap-1 rounded-md border border-slate/10 p-3">
+            <li key={p.planId} data-billing-plan={p.planId} className="flex flex-col gap-1 rounded-lg border border-slate/10 p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-base font-bold">{p.name}</p>
+                <p className="text-lg font-bold">{p.name}</p>
                 {data.defaultPlanId === p.planId && <Badge variant="success">{t('billing.plan.default')}</Badge>}
                 {p.retired && <Badge>{t('billing.plan.retired')}</Badge>}
                 {p.testSchoolsOnly && <Badge data-billing-test-only>{t('billing.plan.testOnly')}</Badge>}
               </div>
-              <p className="text-slate/70">{t('billing.plan.id', { id: p.planId })}</p>
-              <p data-billing-price>
+              <p className="text-xs text-slate/70">{t('billing.plan.id', { id: p.planId })}</p>
+              <p data-billing-price className="mt-1 text-base font-bold">
                 {p.priceMonthMinor === null || p.priceYearMinor === null ? t('billing.price.none') : t('billing.pricing.perStudent', { month: rupees(p.priceMonthMinor), year: rupees(p.priceYearMinor) })}
               </p>
               <p>{tCount('billing.plan.grace', p.graceDays)}</p>
@@ -179,7 +186,7 @@ export function BillingPlansView({ initial }: { initial: BillingOverview }) {
                 );
               })}
               <p className="text-slate/70">{tCount('billing.plan.schools', p.schools)}</p>
-              <div className="mt-1 flex flex-wrap gap-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-2">
                 <button type="button" data-billing-plan-edit disabled={busy} className={TAP} onClick={() => startEdit(p)}>
                   {t('billing.plan.edit')}
                 </button>
@@ -195,12 +202,6 @@ export function BillingPlansView({ initial }: { initial: BillingOverview }) {
             </li>
           ))}
         </ul>
-        {!draft && (
-          <button type="button" data-billing-plan-add disabled={busy} className={`${PRIMARY} self-start`} onClick={startNew}>
-            {t('billing.plans.add')}
-          </button>
-        )}
-
         {draft && (
           <form
             data-billing-plan-form
