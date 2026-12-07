@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { StatStrip, type Stat } from '@/components/control/console/Console';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { withTenantContext } from '@/lib/auth/db';
 import { getServerSession } from '@/lib/auth/server-session';
@@ -32,13 +33,22 @@ export default async function CareersControlPage({ searchParams }: { searchParam
     : [];
   const seedCount = buildBundle().careers.length;
   const word = (k: Parameters<typeof t>[1]) => t(lang, k);
+  // The numbers on top are the careers waiting for a check (the importer's own counts) and the rows this filter lists.
+  const pendingAll = pending ? pending.careers + pending.fields + pending.steps + pending.actions + pending.courses + pending.crosses + pending.laterals : 0;
+  const stats: Stat[] = [
+    { id: 'seed', label: word('control.careers.stat.seed'), value: String(seedCount), note: word('control.careers.stat.seed.note') },
+    { id: 'pendingCareers', label: word('control.careers.stat.careers'), value: String(pending?.careers ?? 0), tone: (pending?.careers ?? 0) > 0 ? 'watch' : 'ok', href: '/control/content/careers?state=pending' },
+    { id: 'pendingAll', label: word('control.careers.stat.all'), value: String(pendingAll), tone: pendingAll > 0 ? 'watch' : 'ok', note: word('control.careers.stat.all.note') },
+    { id: 'shown', label: word('control.careers.stat.shown'), value: String(rows.length), note: word('control.careers.stat.shown.note') },
+  ];
   return (
     <ModulePage title={word('control.careers.title')} purpose={word('control.careers.purpose')} about={word('control.careers.about')} {...controlHeader('/control/content', lang)} eyebrow={word('control.content.title')} headerLang={lang}
       more={<Link href="/control/content" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">{word('control.content.title')}</Link>}
     >
       <WordsProvider words={pageWords(lang, '/control/content/careers')}>
         {searchParams.notice === 'saved' && <p className="mb-3 text-sm font-semibold text-ink">{word('control.careers.saved')}</p>}
-        <p className="text-sm text-slate">{word('control.careers.count').replace('{n}', String(seedCount))} · {word('control.careers.batch').replace('{batch}', SEED_BATCH)} · {word('control.careers.basis')}</p>
+        <StatStrip stats={stats} label={word('control.careers.stat.aria')} />
+        <p className="mt-3 text-sm text-slate">{word('control.careers.count').replace('{n}', String(seedCount))} · {word('control.careers.batch').replace('{batch}', SEED_BATCH)} · {word('control.careers.basis')}</p>
         <form method="get" className="mt-3 flex flex-wrap gap-2">
           <label className="text-xs font-extrabold text-ink">{word('control.careers.state')}
             <select name="state" defaultValue={state} className="ml-2 min-h-[44px] rounded-lg border border-slate/30 bg-white px-2 text-sm">

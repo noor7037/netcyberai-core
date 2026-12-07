@@ -26,7 +26,7 @@ export function SubjectListForm({ list, subjects, initial }: { list: 'open_subje
   };
 
   return (
-    <section aria-labelledby={`subjects-${list}`} className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate/10">
+    <section aria-labelledby={`subjects-${list}`} className="flex flex-col gap-3 min-w-0 rounded-xl border border-slate/15 bg-white p-4">
       <h2 id={`subjects-${list}`} className="text-lg font-bold text-slate">
         {t(`control.family.${k}.title` as MessageKey)}
       </h2>

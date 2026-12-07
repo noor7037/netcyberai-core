@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { ConsoleTabs, StatStrip, pickTab, type ConsoleTab, type Stat } from '@/components/control/console/Console';
 import { FamilyCountsView } from '@/components/control/apps/FamilyCountsView';
 import { PlusOpenForm } from '@/components/control/apps/PlusOpenForm';
 import { VoiceAllowanceForm } from '@/components/control/apps/VoiceAllowanceForm';
@@ -27,7 +28,10 @@ import { controlHeader } from '@/lib/nav/control-sections';
 
 export const dynamic = 'force-dynamic';
 
-export default async function ControlFamilyPage() {
+const FAMILY_TABS = ['overview', 'tutors', 'subjects', 'limits'] as const;
+const count = (n: number) => n.toLocaleString('en-IN');
+
+export default async function ControlFamilyPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   // One transaction as the signed-in founder (the layout has already refused anyone else).
@@ -37,28 +41,64 @@ export default async function ControlFamilyPage() {
   const counts = data?.counts ?? null;
   const lists = data?.lists ?? null;
   const tutors = data?.tutors ?? null;
+  const tab = pickTab(searchParams?.tab, FAMILY_TABS);
+  const href = (id: (typeof FAMILY_TABS)[number]) => (id === 'overview' ? '/control/family' : `/control/family?tab=${id}`);
+  // The numbers on top are the counts the page already reads (family.control_counts): numbers only, no name.
+  const stats: Stat[] = counts
+    ? [
+        { id: 'accounts', label: t(lang, 'control.family.accounts'), value: count(counts.accounts), note: t(lang, 'control.family.stat.pin', { n: count(counts.accountsWithPin) }), tone: 'info', href: '/control/family/people' },
+        { id: 'children', label: t(lang, 'control.family.children'), value: count(counts.children), href: href('overview') },
+        { id: 'studyCore', label: t(lang, 'control.family.studyCore'), value: count(counts.studyCoreGranted), href: '/control/family/people' },
+        { id: 'answers', label: t(lang, 'control.family.answers7d'), value: count(counts.answers7d), note: t(lang, 'control.family.stat.answering', { n: count(counts.childrenAnswering7d) }), tone: 'ai' },
+        { id: 'mastered', label: t(lang, 'control.family.topicsMastered'), value: count(counts.topicsMastered), tone: 'ok' },
+        { id: 'ai', label: t(lang, 'control.family.aiToday'), value: count(counts.aiRequestsToday), href: '/control/ai?tab=usage' },
+      ]
+    : [];
+  const tutorsOff = tutors ? tutors.filter((x) => !x.enabled).length : 0;
+  const tabs: ConsoleTab[] = [
+    { id: 'overview', label: t(lang, 'control.family.tab.overview') },
+    { id: 'tutors', label: t(lang, 'control.family.tab.tutors'), count: tutorsOff, tone: 'watch' },
+    { id: 'subjects', label: t(lang, 'control.family.tab.subjects') },
+    { id: 'limits', label: t(lang, 'control.family.tab.limits') },
+  ];
   return (
-    <ModulePage title={t(lang, 'control.family.title')} purpose={t(lang, 'control.family.purpose')} about={t(lang, 'control.family.about')} {...controlHeader('/control/family', lang)} headerLang={lang}>
-      <p className="mb-4">
-        <Link href="/control/family/people" data-people-link className="inline-flex min-h-[44px] items-center font-semibold text-royal underline">
+    <ModulePage
+      title={t(lang, 'control.family.title')}
+      purpose={t(lang, 'control.family.purpose')}
+      about={t(lang, 'control.family.about')}
+      {...controlHeader('/control/family', lang)}
+      headerLang={lang}
+      more={
+        <Link href="/control/family/people" data-people-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-royal underline">
           {t(lang, 'control.family.peopleLink')}
         </Link>
-      </p>
-      {counts && <FamilyCountsView counts={counts} lang={lang} />}
-      {lists && (
-        // The forms' words, picked here (C401): the page never carries the whole message table.
-        <WordsProvider words={pageWords(lang, '/control/family')}>
-        <div className="mt-6 flex flex-col gap-6">
-          {tutors && <TutorsPanel initial={tutors} lang={lang} />}
-          <SubjectListForm list="open_subjects" subjects={SUBJECT_IDS} initial={lists.open} />
-          <SubjectListForm list="reviewed_only" subjects={SUBJECT_IDS} initial={lists.reviewed} />
-          <PlusOpenForm initial={lists.plusOpen} />
-          <VoiceAllowanceForm initial={lists.voiceChars} />
-          <TutorCapsForm initial={lists.tutorCaps} />
-          <DrawDailyForm initial={lists.drawDaily} />
-        </div>
-        </WordsProvider>
-      )}
+      }
+    >
+      <div className="flex flex-col gap-4">
+        {counts && <StatStrip stats={stats} label={t(lang, 'control.family.stat.aria')} />}
+        <ConsoleTabs tabs={tabs} active={tab} base="/control/family" label={t(lang, 'control.family.tab.aria')} />
+        {tab === 'overview' && counts && <FamilyCountsView counts={counts} lang={lang} part="byClass" />}
+        {lists && (
+          // The forms' words, picked here (C401): the page never carries the whole message table.
+          <WordsProvider words={pageWords(lang, '/control/family')}>
+            {tab === 'tutors' && tutors && <TutorsPanel initial={tutors} lang={lang} />}
+            {tab === 'subjects' && (
+              <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+                <SubjectListForm list="open_subjects" subjects={SUBJECT_IDS} initial={lists.open} />
+                <SubjectListForm list="reviewed_only" subjects={SUBJECT_IDS} initial={lists.reviewed} />
+              </div>
+            )}
+            {tab === 'limits' && (
+              <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+                <PlusOpenForm initial={lists.plusOpen} />
+                <VoiceAllowanceForm initial={lists.voiceChars} />
+                <TutorCapsForm initial={lists.tutorCaps} />
+                <DrawDailyForm initial={lists.drawDaily} />
+              </div>
+            )}
+          </WordsProvider>
+        )}
+      </div>
     </ModulePage>
   );
 }

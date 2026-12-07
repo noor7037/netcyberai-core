@@ -17,7 +17,7 @@ const TILES: { id: keyof Omit<TutorUseToday, 'day' | 'cost'>; label: MessageKey 
 export function TutorUseTiles({ use, lang }: { use: TutorUseToday; lang: Lang }) {
   const tt = (key: MessageKey, params?: Record<string, string | number>) => t(lang, key, params);
   return (
-    <section data-ai-tutor-use={use.day} className={`${CARD} mb-6`}>
+    <section data-ai-tutor-use={use.day} className={CARD}>
       <h2 className="text-lg font-bold">{tt('control.ai.use.title')}</h2>
       <p>{tt('control.ai.use.lead')}</p>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
