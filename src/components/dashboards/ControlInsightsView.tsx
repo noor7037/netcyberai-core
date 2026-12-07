@@ -16,7 +16,7 @@ import { lastDays } from './dashboard-parts';
 // Marks and the Early Warning flags are closed to Control by the database, so learning is read from attendance,
 // homework and the lessons teachers log as taught.
 
-export const DASHBOARD_TABS = ['decide', 'learning', 'schools', 'growth', 'platform'] as const;
+export const DASHBOARD_TABS = ['decide', 'learning', 'schools', 'pipeline', 'platform'] as const;
 export type DashboardTab = (typeof DASHBOARD_TABS)[number];
 
 const rupees = (paise: number) => `₹${Math.round(paise / 100).toLocaleString('en-IN')}`;
@@ -59,16 +59,16 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
     ...(data.ticketsOpen > 0 ? [{ id: 'tickets', title: t(lang, data.ticketsOpen === 1 ? 'control.ins.dec.tickets.one' : 'control.ins.dec.tickets', { n: data.ticketsOpen }), why: t(lang, 'control.ins.dec.tickets.why'), area: t(lang, 'control.ins.area.schools'), tone: 'fault' as Tone, href: '/control/tickets', action: t(lang, 'control.ins.dec.tickets.do') }] : []),
     ...(ins.feesOverdueMinor > 0 ? [{ id: 'fees', title: t(lang, ins.feesOverdueChildren === 1 ? 'control.ins.dec.fees.one' : 'control.ins.dec.fees', { amount: rupees(ins.feesOverdueMinor), n: ins.feesOverdueChildren }), why: t(lang, 'control.ins.dec.fees.why'), area: t(lang, 'control.ins.area.money'), tone: 'watch' as Tone, href: '/control?tab=schools', action: t(lang, 'control.ins.dec.fees.do') }] : []),
     ...ins.schools.filter((s) => s.score !== null && s.score < 60).map((s) => ({ id: `health-${s.schoolId}`, title: t(lang, 'control.ins.dec.health', { school: s.name, n: s.score ?? 0 }), why: t(lang, 'control.ins.dec.health.why'), area: t(lang, 'control.ins.area.schools'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.risk.do') })),
-    ...ins.stalled.slice(0, 2).map((s) => ({ id: `stalled-${s.schoolId}`, title: t(lang, 'control.ins.dec.stalled', { school: s.name, days: s.days }), why: t(lang, 'control.ins.dec.stalled.why', { stage: tOr(lang, `onb.stage.${s.stage}`, s.stage.replace(/_/g, ' ')) }), area: t(lang, 'control.ins.area.growth'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.stalled.do') })),
-    ...((ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) > 0 ? [{ id: 'apps', title: t(lang, (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) === 1 ? 'control.ins.dec.apps.one' : 'control.ins.dec.apps', { n: (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) }), why: t(lang, 'control.ins.dec.apps.why'), area: t(lang, 'control.ins.area.growth'), tone: 'watch' as Tone, href: '/control/onboarding', action: t(lang, 'control.ins.dec.apps.do') }] : []),
-    ...((ins.leads.new ?? 0) > 0 ? [{ id: 'leads', title: t(lang, ins.leads.new === 1 ? 'control.ins.dec.leads.one' : 'control.ins.dec.leads', { n: ins.leads.new ?? 0 }), why: t(lang, 'control.ins.dec.leads.why'), area: t(lang, 'control.ins.area.growth'), tone: 'info' as Tone, href: '/control/leads', action: t(lang, 'control.ins.dec.leads.do') }] : []),
+    ...ins.stalled.slice(0, 2).map((s) => ({ id: `stalled-${s.schoolId}`, title: t(lang, 'control.ins.dec.stalled', { school: s.name, days: s.days }), why: t(lang, 'control.ins.dec.stalled.why', { stage: tOr(lang, `onb.stage.${s.stage}`, s.stage.replace(/_/g, ' ')) }), area: t(lang, 'control.ins.area.pipeline'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.stalled.do') })),
+    ...((ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) > 0 ? [{ id: 'apps', title: t(lang, (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) === 1 ? 'control.ins.dec.apps.one' : 'control.ins.dec.apps', { n: (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) }), why: t(lang, 'control.ins.dec.apps.why'), area: t(lang, 'control.ins.area.pipeline'), tone: 'watch' as Tone, href: '/control/onboarding', action: t(lang, 'control.ins.dec.apps.do') }] : []),
+    ...((ins.leads.new ?? 0) > 0 ? [{ id: 'leads', title: t(lang, ins.leads.new === 1 ? 'control.ins.dec.leads.one' : 'control.ins.dec.leads', { n: ins.leads.new ?? 0 }), why: t(lang, 'control.ins.dec.leads.why'), area: t(lang, 'control.ins.area.pipeline'), tone: 'info' as Tone, href: '/control/leads', action: t(lang, 'control.ins.dec.leads.do') }] : []),
   ].sort((a, b) => ['fault', 'watch', 'info'].indexOf(a.tone) - ['fault', 'watch', 'info'].indexOf(b.tone));
 
   const tabs = [
     { id: 'decide', label: t(lang, 'control.ins.tab.decide'), count: decisions.length, tone: decisions.some((d) => d.tone === 'fault') ? ('fault' as Tone) : ('watch' as Tone) },
     { id: 'learning', label: t(lang, 'control.ins.tab.learning'), count: helpClasses.length, tone: 'watch' as Tone },
     { id: 'schools', label: t(lang, 'control.ins.tab.schools') },
-    { id: 'growth', label: t(lang, 'control.ins.tab.growth') },
+    { id: 'pipeline', label: t(lang, 'control.ins.tab.pipeline') },
     { id: 'platform', label: t(lang, 'control.ins.tab.platform'), count: storageOk ? 0 : 1, tone: 'fault' as Tone },
   ];
 
@@ -233,7 +233,7 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
         </>
       )}
 
-      {tab === 'growth' && (
+      {tab === 'pipeline' && (
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel id="leads" title={t(lang, 'control.ins.gr.leads')} meta={t(lang, 'control.ins.gr.leads.meta')}>
             <BarList bars={(['new', 'contacted', 'qualified', 'converted'] as const).map((k) => ({ id: k, label: tOr(lang, `control.leads.status.${k}`, k), value: ins.leads[k] ?? 0, tone: k === 'converted' ? 'ok' : 'info', href: '/control/leads' }))} />
