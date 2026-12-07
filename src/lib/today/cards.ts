@@ -8,6 +8,8 @@ import { classLabel } from '@/lib/frameworks/class-label';
 import { INDIA_TODAY_SQL } from '@/lib/time/india';
 import { periodsToday } from '@/lib/timetable/timetable';
 import { classOrderSql } from '@/lib/classes/class-order';
+import { rupees } from '@/lib/certificates/words';
+import type { SchoolRole } from '@/lib/contracts/modules';
 
 // The "today" cards of the modules that are live (docs/19 rule 2, C136).
 // Each provider runs inside the caller's own tenant context, so row-level
@@ -19,10 +21,12 @@ import { classOrderSql } from '@/lib/classes/class-order';
 
 const TODAY = INDIA_TODAY_SQL;
 const n = (v: unknown) => Number(v ?? 0);
-const OFFICE = ['principal', 'school_admin'] as const;
+const OFFICE: readonly SchoolRole[] = ['principal', 'school_admin'];
 
 // One card when the count is above zero, none otherwise.
-const waiting = (type: TodayCard['type'], moduleId: TodayCard['moduleId'], count: number, href: string): TodayCard[] => (count > 0 ? [{ id: type, type, moduleId, state: 'todo', count, href }] : []);
+// `since` is the oldest waiting record's created time, when the records have one (C578: "waiting 3 hours").
+const sinceIso = (v: unknown): string | undefined => (v ? new Date(v as string | Date).toISOString() : undefined);
+const waiting = (type: TodayCard['type'], moduleId: TodayCard['moduleId'], count: number, href: string, since?: unknown): TodayCard[] => (count > 0 ? [{ id: type, type, moduleId, state: 'todo', count, href, ...(sinceIso(since) ? { since: sinceIso(since) } : {}) }] : []);
 
 // The whole of today in India as a range on a timestamp column, so an index
 // on that column can be used.
@@ -116,8 +120,8 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     moduleId: 'attendance',
     roles: OFFICE,
     async load(db, ctx) {
-      const { rows } = await db.query(`select count(*) as c from attendance_correction_requests where school_id = $1 and status = 'waiting'`, [ctx.schoolId]);
-      return waiting('attendance-requests', 'attendance', n(rows[0]?.c), '/app/attendance');
+      const { rows } = await db.query(`select count(*) as c, min(created_at) as since from attendance_correction_requests where school_id = $1 and status = 'waiting'`, [ctx.schoolId]);
+      return waiting('attendance-requests', 'attendance', n(rows[0]?.c), '/app/attendance', rows[0]?.since);
     },
   },
   {
@@ -195,8 +199,8 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     moduleId: 'fees',
     roles: ['principal', 'accountant', 'school_admin'],
     async load(db, ctx) {
-      const { rows } = await db.query(`select count(*) as c from payment_reports where school_id = $1 and status in ('reported', 'awaiting_principal')`, [ctx.schoolId]);
-      return waiting('payments-to-verify', 'fees', n(rows[0]?.c), '/app/fees');
+      const { rows } = await db.query(`select count(*) as c, min(reported_at) as since from payment_reports where school_id = $1 and status in ('reported', 'awaiting_principal')`, [ctx.schoolId]);
+      return waiting('payments-to-verify', 'fees', n(rows[0]?.c), '/app/fees', rows[0]?.since);
     },
   },
   {
@@ -278,8 +282,8 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     roles: OFFICE,
     async load(db, ctx) {
       if (!(await planHasFeature(db as never, ctx.schoolId, 'staff-leave'))) return []; // a part of the plan (C212)
-      const { rows } = await db.query(`select count(*) as c from staff_leave where school_id = $1 and status = 'waiting' and user_id <> $2`, [ctx.schoolId, ctx.userId]);
-      return waiting('leave-waiting', 'staff', n(rows[0]?.c), '/app/staff');
+      const { rows } = await db.query(`select count(*) as c, min(asked_at) as since from staff_leave where school_id = $1 and status = 'waiting' and user_id <> $2`, [ctx.schoolId, ctx.userId]);
+      return waiting('leave-waiting', 'staff', n(rows[0]?.c), '/app/staff', rows[0]?.since);
     },
   },
   // p5-8b end
@@ -613,6 +617,101 @@ export const TODAY_PROVIDERS: readonly TodayProvider[] = [
     },
   },
   // c570 end
+  // c578 school a begin
+  {
+    // Notices staff wrote that wait for the principal's approval (C191). Only the principal decides, so only the principal's day has it.
+    type: 'notices-waiting',
+    moduleId: 'communication',
+    roles: ['principal'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c, min(written_at) as since from class_notices where school_id = $1 and status = 'waiting'`, [ctx.schoolId]);
+      return waiting('notices-waiting', 'communication', n(rows[0]?.c), '/app/communication?show=notices', rows[0]?.since);
+    },
+  },
+  {
+    // Certificate requests nobody has acted on yet (W21-M7): the office issues them, or holds them for the fee clearance.
+    type: 'certificates-waiting',
+    moduleId: 'documents',
+    roles: OFFICE,
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c, min(created_at) as since from certificate_requests where school_id = $1 and stage = 'requested'`, [ctx.schoolId]);
+      return waiting('certificates-waiting', 'documents', n(rows[0]?.c), '/app/documents-id-cards', rows[0]?.since);
+    },
+  },
+  {
+    // Money in today: the receipts written today (not reversed) and their total. Information, not work: the UPI payments
+    // that wait for a person have their own card (payments-to-verify).
+    type: 'money-in-today',
+    moduleId: 'fees',
+    roles: ['principal', 'school_admin', 'accountant'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c, coalesce(sum(total_minor), 0) as total from receipts where school_id = $1 and reversed_at is null and ${DURING_TODAY('issued_at')}`, [ctx.schoolId]);
+      const count = n(rows[0]?.c);
+      if (count === 0) return [];
+      return [{ id: 'money-in-today', type: 'money-in-today', moduleId: 'fees', state: 'done', count, subject: rupees(n(rows[0]?.total) / 100), href: '/app/fees' }];
+    },
+  },
+  {
+    // Papers of exams set for tomorrow. Row level security shows a teacher the papers of their own classes.
+    type: 'tomorrow-exams',
+    moduleId: 'exams',
+    roles: ['principal', 'school_admin', 'academic_coordinator', 'teacher'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c from exam_papers where school_id = $1 and paper_date = ${TODAY} + 1`, [ctx.schoolId]);
+      const count = n(rows[0]?.c);
+      return count > 0 ? [{ id: 'tomorrow-exams', type: 'tomorrow-exams', moduleId: 'exams', state: 'done', count, href: '/app/exams' }] : [];
+    },
+  },
+  {
+    // PTMs held tomorrow that have been sent to parents. A teacher sees those of their own classes (row level security).
+    type: 'tomorrow-ptm',
+    moduleId: 'ptm',
+    roles: ['principal', 'school_admin', 'teacher'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c, left(string_agg(title, ' · ' order by starts_at), 160) as names from ptm_events where school_id = $1 and held_on = ${TODAY} + 1 and status = 'invited'`, [ctx.schoolId]);
+      const count = n(rows[0]?.c);
+      return count > 0 ? [{ id: 'tomorrow-ptm', type: 'tomorrow-ptm', moduleId: 'ptm', state: 'done', count, subject: String(rows[0]?.names ?? ''), href: '/app/ptm' }] : [];
+    },
+  },
+  {
+    // School events tomorrow that have been sent to parents. A teacher sees the whole-school ones and those of their own classes.
+    type: 'tomorrow-events',
+    moduleId: 'events',
+    roles: ['principal', 'school_admin', 'teacher'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select count(*) as c, left(string_agg(title, ' · ' order by starts_at nulls first, title), 160) as names from school_events where school_id = $1 and held_on = ${TODAY} + 1 and status = 'invited'`, [ctx.schoolId]);
+      const count = n(rows[0]?.c);
+      return count > 0 ? [{ id: 'tomorrow-events', type: 'tomorrow-events', moduleId: 'events', state: 'done', count, subject: String(rows[0]?.names ?? ''), href: '/app/events' }] : [];
+    },
+  },
+  {
+    // Tomorrow is a holiday the school has marked: the people who plan around it should not be surprised.
+    type: 'tomorrow-holiday',
+    moduleId: 'events',
+    roles: ['principal', 'school_admin', 'teacher'],
+    async load(db, ctx) {
+      const { rows } = await db.query(`select name from school_holidays where school_id = $1 and holiday_date = ${TODAY} + 1 order by name limit 1`, [ctx.schoolId]);
+      return rows[0] ? [{ id: 'tomorrow-holiday', type: 'tomorrow-holiday', moduleId: 'events', state: 'done', count: 1, subject: String(rows[0].name), href: '/app/events' }] : [];
+    },
+  },
+  {
+    // What this person cleared today, from the records that name who decided: notices and late attendance. Only the
+    // decisions made today by this person themselves; with none, no card. Leave is left out on purpose: it is counted
+    // for the day only, never by person (test/staff/leave.test.ts).
+    type: 'done-today',
+    moduleId: 'dashboard',
+    roles: OFFICE,
+    async load(db, ctx) {
+      const { rows } = await db.query(
+        `select (select count(*) from class_notices where school_id = $1 and decided_by = $2 and ${DURING_TODAY('decided_at')})
+              + (select count(*) from attendance_correction_requests where school_id = $1 and decided_by = $2 and ${DURING_TODAY('decided_at')}) as c`,
+        [ctx.schoolId, ctx.userId]
+      );
+      const count = n(rows[0]?.c);
+      return count > 0 ? [{ id: 'done-today', type: 'done-today', moduleId: 'dashboard', state: 'done', count, href: '/app/staff' }] : [];
+    },
+  },
+  // c578 school a end
 ];
 
 // Which providers are this person's: their role, and a module the school has on.

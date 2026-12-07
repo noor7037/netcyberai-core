@@ -91,6 +91,9 @@ export const TODAY_CARD_TYPES = [
   // c570 begin
   'automation-absent-streak',
   // c570 end
+  // c578 school a begin
+  'notices-waiting', 'certificates-waiting', 'money-in-today', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today',
+  // c578 school a end
 ] as const;
 export type TodayCardType = (typeof TODAY_CARD_TYPES)[number];
 
@@ -112,6 +115,9 @@ export type TodayCard = {
   // marks-to-enter only (W14-D): how many marked scripts of those papers wait for the teacher's approval in the AI
   // review; the card then opens that review. Absent when there are none.
   approval?: number;
+  // When the oldest of the waiting records was made (an ISO time), so the line can say how long it has waited. Absent
+  // where the records have no created time.
+  since?: string;
 };
 
 // What a provider is told about the person.
@@ -141,4 +147,36 @@ export type MyDay = {
 export function arrangeMyDay(cards: readonly TodayCard[]): MyDay {
   const todo = cards.filter((c) => c.state === 'todo');
   return { cards: [...todo, ...cards.filter((c) => c.state === 'done')], waiting: todo.length };
+}
+
+// The three bands of My Day (C578): what this hour needs, what waits for this person's decision, and what is coming.
+// A card's band follows from its type; a card that is finished (state done) sits in the quiet "done" list instead,
+// except the cards that only inform (information, never work), which keep their band and are never counted as waiting.
+export type MyDayBand = 'now' | 'waiting' | 'later';
+export type MyDayPlace = MyDayBand | 'done';
+
+const WAITING_TYPES: readonly TodayCardType[] = ['leave-waiting', 'attendance-requests', 'notices-waiting', 'certificates-waiting'];
+const LATER_TYPES: readonly TodayCardType[] = ['timetable-today', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday'];
+const INFO_TYPES: readonly TodayCardType[] = ['timetable-today', 'money-in-today', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday'];
+
+export function bandOf(card: Pick<TodayCard, 'type'>): MyDayBand {
+  return WAITING_TYPES.includes(card.type) ? 'waiting' : LATER_TYPES.includes(card.type) ? 'later' : 'now';
+}
+
+export const isInfoCard = (card: Pick<TodayCard, 'type'>): boolean => INFO_TYPES.includes(card.type);
+
+export function placeOf(card: Pick<TodayCard, 'type' | 'state'>): MyDayPlace {
+  if (card.type === 'done-today') return 'done';
+  return card.state === 'done' && !isInfoCard(card) ? 'done' : bandOf(card);
+}
+
+// Whole minutes, hours or days a record has waited, in the largest unit that fits; null when the time is unknown or in the future.
+export function waitedFor(since: string | undefined, now: Date): { unit: 'minute' | 'hour' | 'day'; value: number } | null {
+  if (!since) return null;
+  const ms = now.getTime() - new Date(since).getTime();
+  if (!Number.isFinite(ms) || ms < 0) return null;
+  const minutes = Math.floor(ms / 60000);
+  if (minutes < 60) return { unit: 'minute', value: minutes };
+  const hours = Math.floor(minutes / 60);
+  return hours < 24 ? { unit: 'hour', value: hours } : { unit: 'day', value: Math.floor(hours / 24) };
 }

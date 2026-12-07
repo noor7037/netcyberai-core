@@ -888,7 +888,7 @@ describe('on the real schema', () => {
       await ask(tara, 5, 5);
       await ask(tarun, 6, 6);
       const hers = await ask(principal, 7, 7);
-      expect(await cards(principal)).toEqual([{ id: 'leave-waiting', type: 'leave-waiting', moduleId: 'staff', state: 'todo', count: 2, href: '/app/staff' }]);
+      expect(await cards(principal)).toMatchObject([{ id: 'leave-waiting', type: 'leave-waiting', moduleId: 'staff', state: 'todo', count: 2, href: '/app/staff' }]); // plus `since`, how long the oldest has waited (C578)
       expect((await cards(admin))[0]).toMatchObject({ count: 3 }); // the principal's own request is the school admin's to decide
       await as(admin, (c) => decideLeave(c, actor(admin), hers, 'approve', ''));
       expect((await cards(admin))[0]).toMatchObject({ count: 2 });
