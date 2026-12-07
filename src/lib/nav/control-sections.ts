@@ -88,7 +88,8 @@ export function controlSectionOf(href: string): { section: ControlSection; icon:
 
 // What a Control page's banner takes from its area: the group's tone, the area's icon and the group's name as the
 // eyebrow. Spread into ModulePage: <ModulePage {...controlHeader('/control/ai', lang)} title=… />; a later prop wins.
-export function controlHeader(href: string, lang: Lang): { tone: ColorToken; icon: IconName; eyebrow: string } {
+// The console's compact header (C576) on every Control page.
+export function controlHeader(href: string, lang: Lang): { tone: ColorToken; icon: IconName; eyebrow: string; compact: true } {
   const { section, icon } = controlSectionOf(href);
-  return { tone: section.tone[0], icon, eyebrow: sectionLabel(section, lang) };
+  return { tone: section.tone[0], icon, eyebrow: sectionLabel(section, lang), compact: true };
 }

@@ -340,6 +340,8 @@ export function AppShell({
     wasOpen.current = drawerOpen;
   }, [drawerOpen]);
 
+  // Control's rail is narrower (C576): its longest label fits in 13rem, and the page gets the room.
+  const rail = scope === 'control' ? { w: 'w-52', mdW: 'md:w-52', pl: 'md:pl-52' } : { w: 'w-64', mdW: 'md:w-64', pl: 'md:pl-64' };
   const menu = (onNavigate?: () => void) => <Menu home={home} frequent={frequent} groups={groups} active={active} onNavigate={onNavigate} />;
 
   return (
@@ -351,7 +353,7 @@ export function AppShell({
       {/* The branded bar (C235-B). On wide screens: one sticky, translucent bar the width of the page. On phones its
           parts stand on their own: the brand row sticks to the top, the tools below it scroll away. */}
       <header lang={lang} data-shell-header className="contents md:sticky md:top-0 md:z-40 md:flex md:h-16 md:items-center md:border-b md:border-slate/10 md:bg-white/90 md:backdrop-blur print:hidden">
-        <div data-shell-brand className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full md:w-64 md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none">
+        <div data-shell-brand className={`sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate/10 bg-white/90 pl-1 pr-2 backdrop-blur md:static md:z-auto md:h-full ${rail.mdW} md:shrink-0 md:border-b-0 md:border-r md:bg-transparent md:pr-3 md:backdrop-blur-none`}>
           <button
             ref={toggleRef}
             type="button"
@@ -405,7 +407,7 @@ export function AppShell({
         </Link>
       </header>
 
-      <aside id={sidebarId} lang={lang} data-shell-sidebar={sidebarHidden ? 'hidden' : 'shown'} className={`fixed bottom-0 left-0 top-16 z-30 hidden w-64 flex-col bg-midnight ${sidebarHidden ? '' : 'md:flex'} print:hidden`}>
+      <aside id={sidebarId} lang={lang} data-shell-sidebar={sidebarHidden ? 'hidden' : 'shown'} className={`fixed bottom-0 left-0 top-16 z-30 hidden ${rail.w} flex-col bg-midnight ${sidebarHidden ? '' : 'md:flex'} print:hidden`}>
         <span aria-hidden="true" className="nca-spectrum-bar block h-1" />
         {action && (
           <div lang="en" className="px-3 pb-2 pt-3">
@@ -431,7 +433,7 @@ export function AppShell({
         </>
       )}
 
-      <main className={`${sidebarHidden ? '' : 'md:pl-64'} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>{children}</main>
+      <main className={`${sidebarHidden ? '' : rail.pl} ${bottomItems?.length ? 'pb-20 md:pb-0' : ''}`}>{children}</main>
 
       {bottomItems && bottomItems.length > 0 && (
         <nav lang={lang} aria-label={t('shell.nav.quick')} className="fixed inset-x-0 bottom-0 z-30 grid border-t border-white/10 bg-midnight md:hidden" style={{ gridTemplateColumns: `repeat(${bottomItems.length + 1}, minmax(0, 1fr))` }}>

@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getServerSession } from '@/lib/auth/server-session';
 import { canAccessControl } from '@/lib/auth/guards';
@@ -10,6 +11,9 @@ import { controlNav } from '@/lib/nav/nav-items';
 import { storageHealth } from '@/lib/observability/storage-health';
 import { StorageAlert } from '@/components/app-shell/StorageAlert';
 import { shellWords } from '@/components/app-shell/shell-words';
+import { ModeSwitch } from '@/components/theme/ModeSwitch';
+import { ThemeSync } from '@/components/theme/ThemeSync';
+import { isSchoolMode, schoolThemeCss, THEME_COOKIE } from '@/lib/theme/school-theme';
 
 // C556: its own installable app with its own sign-in, beside the others on one phone.
 export const metadata = { manifest: '/control.webmanifest' };
@@ -30,6 +34,8 @@ export const metadata = { manifest: '/control.webmanifest' };
 // NetCyberAI's mark and name, and the signed-in founder's name and role
 // (C235-B); if the name cannot be read, the role alone. While file storage
 // does not work, a red line on every page says which setting is wrong (C236).
+// Light, dark or like the device (C576): the school app's classic theme and the
+// same switch and cookie, so Control is a console that also works at night.
 
 export default async function ControlLayout({ children }: { children: React.ReactNode }) {
   const session = await getServerSession();
@@ -41,10 +47,16 @@ export default async function ControlLayout({ children }: { children: React.Reac
   const name = await withTenantContext(session!, async (db) => ((await db.query(`select display_name from users where user_id = $1`, [session!.sub])).rows[0]?.display_name as string | undefined)?.trim() ?? '').catch(() => '');
   const role = t(lang, 'role.super_admin');
   const storageState = await storage;
+  const rawMode = cookies().get(THEME_COOKIE)?.value;
+  const mode = isSchoolMode(rawMode) ? rawMode : 'light';
   return (
-    <AppShell {...shellWords(lang)} groups={controlShellGroups(controlNav, undefined, lang)} brand={t(lang, 'shell.brand.control')} logoSrc="/brand/logo-mark.svg" person={name ? { name, role } : null} roleLabel={role} navLabel={t(lang, 'shell.nav.control')} accountHref="/control/account" lang={lang} langKnown={known} toursSeen={getToursSeen(session!.sub)} scope="control">
+    <div data-nca-theme="classic" data-nca-mode={mode} data-control-app className="min-h-screen">
+    <style dangerouslySetInnerHTML={{ __html: schoolThemeCss() }} />
+    <ThemeSync theme="classic" mode={mode} />
+    <AppShell {...shellWords(lang)} groups={controlShellGroups(controlNav, undefined, lang)} brand={t(lang, 'shell.brand.control')} logoSrc="/brand/logo-mark.svg" person={name ? { name, role } : null} roleLabel={role} navLabel={t(lang, 'shell.nav.control')} accountHref="/control/account" action={<ModeSwitch mode={mode} lang={lang} />} lang={lang} langKnown={known} toursSeen={getToursSeen(session!.sub)} scope="control">
       {storageState !== 'ok' && <StorageAlert state={storageState} scope="control" lang={lang} />}
       {children}
     </AppShell>
+    </div>
   );
 }
