@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
-import { PRIMARY, SECTION, TAP } from '@/components/exams/SchemeParts';
+import { PRIMARY, TAP } from '@/components/exams/SchemeParts';
 import { Input } from '@/components/ui/Input';
 import type { FamilyBoard, FamilyBoardProblem } from '@/lib/content/family-boards';
 import type { MessageKey } from '@/lib/i18n';
@@ -13,6 +13,7 @@ import type { MessageKey } from '@/lib/i18n';
 // or correct its names; a board is never deleted. Every change goes to the Control API, which checks the session and
 // writes the audit row.
 
+const SECTION = 'flex min-w-0 flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const PROBLEMS: FamilyBoardProblem[] = ['board_id', 'name_en', 'name_hi', 'id_taken', 'not_found'];
 type Form = { boardId: string; nameEn: string; nameHi: string };
 const EMPTY: Form = { boardId: '', nameEn: '', nameHi: '' };

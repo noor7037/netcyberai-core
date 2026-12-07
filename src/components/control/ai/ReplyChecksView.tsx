@@ -8,7 +8,7 @@ import { CARD, INNER, profileName } from './shared';
 export function ReplyChecksView({ rows, lang }: { rows: ReplyChecks[]; lang: Lang }) {
   const tt = (key: MessageKey, params?: Record<string, string | number>) => t(lang, key, params);
   return (
-    <section data-reply-checks className={`${CARD} mt-6`}>
+    <section data-reply-checks className={`${CARD}`}>
       <h2 className="text-lg font-bold">{tt('control.ai.checks.title')}</h2>
       <p>{tt('control.ai.checks.lead')}</p>
       {rows.length === 0 ? (

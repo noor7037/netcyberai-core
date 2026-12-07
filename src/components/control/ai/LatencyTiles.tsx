@@ -40,7 +40,7 @@ function Metric({ wording, m, emptyWording, lang }: { wording: MessageKey; m: La
 export function LatencyTiles({ tiles, lang }: { tiles: LatencyTile[]; lang: Lang }) {
   const tt = (key: MessageKey, params?: Record<string, string | number>) => t(lang, key, params);
   return (
-    <section data-ai-latency className={`${CARD} mb-6`}>
+    <section data-ai-latency className={CARD}>
       <h2 className="text-lg font-bold">{tt('control.ai.latency.title')}</h2>
       <p>{tt('control.ai.latency.lead')}</p>
       <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

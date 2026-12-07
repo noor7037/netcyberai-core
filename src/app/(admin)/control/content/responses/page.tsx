@@ -1,3 +1,4 @@
+import { StatStrip, type Stat } from '@/components/control/console/Console';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { PrepareExplanationsView, type PreparableVersion } from '@/components/control/content/PrepareExplanationsView';
 import { ResponseQueueView } from '@/components/control/content/ResponseQueueView';
@@ -32,11 +33,24 @@ export default async function ResponsesPage() {
         ).rows.map((r): PreparableVersion => ({ versionId: String(r.version_id), boardId: String(r.board_id), classLevel: Number(r.class_level), subject: String(r.subject), year: String(r.academic_year), versionNo: Number(r.version_no), status: String(r.status) })),
       }))
     : null;
+  const stats: Stat[] = data
+    ? [
+        { id: 'waiting', label: t(lang, 'control.queue.stat.waiting'), value: String(data.responses.length), tone: data.age.overdue ? 'fault' : data.responses.length > 0 ? 'watch' : 'ok', note: t(lang, 'control.queue.stat.waiting.note') },
+        { id: 'oldest', label: t(lang, 'control.queue.stat.oldest'), value: data.age.oldestDays === null ? '0' : String(data.age.oldestDays), tone: data.age.overdue ? 'fault' : undefined, note: t(lang, 'control.queue.stat.oldest.note', { target: data.age.targetDays }) },
+        { id: 'asks', label: t(lang, 'control.queue.stat.asks'), value: data.responses.reduce((a, r) => a + r.asks, 0).toLocaleString('en-IN'), note: t(lang, 'control.queue.stat.asks.note') },
+        { id: 'versions', label: t(lang, 'control.queue.stat.versions'), value: String(data.versions.length), note: t(lang, 'control.queue.stat.versions.note') },
+      ]
+    : [];
   return (
     <ModulePage title={t(lang, 'control.queue.title')} purpose={t(lang, 'control.queue.purpose')} about={t(lang, 'control.queue.about')} {...controlHeader('/control/content', lang)} headerLang={lang}>
       <WordsProvider words={pageWords(lang, '/control/content/responses')}>
-      {data && <PrepareExplanationsView versions={data.versions} />}
-      {data && <ResponseQueueView initial={data.responses} age={data.age} />}
+      {data && (
+        <div className="flex flex-col gap-4">
+          <StatStrip stats={stats} label={t(lang, 'control.queue.stat.aria')} />
+          <PrepareExplanationsView versions={data.versions} />
+          <ResponseQueueView initial={data.responses} age={data.age} />
+        </div>
+      )}
       </WordsProvider>
     </ModulePage>
   );

@@ -13,7 +13,7 @@ import type { MessageKey } from '@/lib/i18n';
 // family's own components (scripts/check_family_boundary.py), so the blocks are drawn here as plain text. No child's
 // data is on this screen: a cached response is a syllabus topic's teaching only.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const LINK = 'inline-flex min-h-[44px] items-center self-start font-semibold text-sapphire underline';
 
 type Age = { oldestDays: number | null; targetDays: number; overdue: boolean };

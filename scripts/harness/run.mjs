@@ -7378,24 +7378,37 @@ const w16b4Done = async () => {
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
-  await page.reload({ waitUntil: 'networkidle' });
+  // C576: the page is in tabs; each part of the check opens the tab it is on.
+  const tab = async (id) => {
+    await page.goto(new URL(`/control/ai?tab=${id}`, page.url()).href, { waitUntil: 'networkidle' });
+  };
+  await tab('usage');
   await page.locator('[data-ai-ledger]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
+  const usage = await page.evaluate(() => ({
+    fellBack: document.querySelectorAll('[data-ai-request-fellback="yes"]').length,
+    requests: document.querySelectorAll('[data-ai-request]').length,
+    cost: document.querySelectorAll('[data-ai-ledger-cost="unknown"]').length,
+  }));
+  await tab('services');
+  await page.locator('[data-ai-providers]').waitFor({ timeout: 20000 });
+  const services = await page.evaluate(() => ({
+    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+    keys: [...document.querySelectorAll('[data-ai-key-meta]')].map((e) => e.textContent ?? ''),
+  }));
+  await tab('features');
+  await page.locator(`[data-ai-profile="${G3.profile}"]`).waitFor({ timeout: 20000 });
   // C575: the route editor folds behind "Change"; open it first.
   await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-edit] > summary`).click();
   await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
   // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
-  const seen = await page.evaluate((profile) => ({
+  const features = await page.evaluate((profile) => ({
     route: [...document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-slot]`)].length,
     promote: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-promote]`).length,
     revisions: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-revision]`).length,
-    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
-    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
-    fellBack: document.querySelectorAll('[data-ai-request-fellback="yes"]').length,
-    requests: document.querySelectorAll('[data-ai-request]').length,
-    cost: document.querySelectorAll('[data-ai-ledger-cost="unknown"]').length,
-    keys: [...document.querySelectorAll('[data-ai-key-meta]')].map((e) => e.textContent ?? ''),
   }), G3.profile);
+  const seen = { ...features, ...services, ...usage };
   // Two attempts written together are one request; the skipped one stands alone (no Primary attempt beside it).
   if (seen.route !== 2 || seen.promote !== 1 || seen.revisions < 3 || seen.openai !== 'circuit_open' || seen.anthropic !== 'degraded' || seen.fellBack !== 1 || seen.requests !== 4 || seen.cost !== 2 || seen.keys.some((k) => k.includes('harness')))
     throw new Error(`Control → AI: ${JSON.stringify(seen)}`);
@@ -7807,12 +7820,12 @@ const SCREENS = [
   ['founder', 'control-ai', '/control/ai', controlAi(false), g3PutBack],
   ['founder', 'control-ai-hindi', '/control/ai', controlAi(true), async (page) => { await g3PutBack(); await backToEnglish(page); }],
   // w16-b4 begin
-  ['founder', 'control-ai-tutor-use', '/control/ai', w16b4Use, w16b4Done],
+  ['founder', 'control-ai-tutor-use', '/control/ai?tab=usage', w16b4Use, w16b4Done],
   // w16-b4 end
   // C386: the server voice's card (Reading aloud), its route editor open: only OpenAI and Google Cloud Text-to-Speech
   // are offered; Google Cloud Text-to-Speech listed as a provider of its own.
-  ['founder', 'control-ai-tts', '/control/ai', controlAiTts(false), async () => {}],
-  ['founder', 'control-ai-tts-hindi', '/control/ai', controlAiTts(true), async (page) => { await backToEnglish(page); }],
+  ['founder', 'control-ai-tts', '/control/ai?tab=features', controlAiTts(false), async () => {}],
+  ['founder', 'control-ai-tts-hindi', '/control/ai?tab=features', controlAiTts(true), async (page) => { await backToEnglish(page); }],
   // m1-3 end
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
@@ -7844,7 +7857,7 @@ const SCREENS = [
   // m2-12 begin
   // Control → Content (C286): the catalog import from a board's PDF (the form, filled; the reading itself needs a
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
-  ['founder', 'control-content-pdf-import', '/control/content', pdfImportForm],
+  ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
   // m2-12 end
   // am-3 begin

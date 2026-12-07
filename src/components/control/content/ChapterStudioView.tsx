@@ -16,7 +16,7 @@ import type { MessageKey } from '@/lib/i18n';
 // publishes it. The preview below the editor is the family's own reader (the page renders it), so what is previewed is
 // what the child gets. A published version never changes: a new version is a copy that keeps the block ids.
 
-const SECTION = 'flex flex-col gap-3 rounded-md border border-slate/10 bg-white p-4';
+const SECTION = 'flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4';
 const CODES = ['not_found', 'bad_request', 'wrong_state', 'open_version', 'exists', 'not_ready', 'problem', 'storage_unavailable'];
 const PROBLEMS = ['bad_key', 'bad_subject', 'title_en', 'title_hi', 'blocks_en', 'blocks_hi', 'block_en', 'block_hi', 'ids_en', 'ids_hi', 'no_devanagari_hi'];
 const REQUEST_VARIANT = { received: 'neutral', digitizing: 'warning', ready: 'success', declined: 'danger' } as const;

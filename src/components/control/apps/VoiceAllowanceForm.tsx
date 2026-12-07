@@ -32,7 +32,7 @@ export function VoiceAllowanceForm({ initial }: { initial: number | null }) {
   };
 
   return (
-    <section aria-labelledby="family-voice-allowance" data-voice-allowance={saved ?? 'unset'} className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate/10">
+    <section aria-labelledby="family-voice-allowance" data-voice-allowance={saved ?? 'unset'} className="flex flex-col gap-3 min-w-0 rounded-xl border border-slate/15 bg-white p-4">
       <h2 id="family-voice-allowance" className="text-lg font-bold text-slate">
         {t('control.family.voice.title')}
       </h2>
