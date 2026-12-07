@@ -1,7 +1,7 @@
 // A system code read as words, for a table that would otherwise show `billing.plan_changed` or
 // `attendance_absence_notification`. Only a reading aid: the exact code stays on screen or in a tooltip.
 export function codeWords(code: string): string {
-  const words = code.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[._-]+/g, ' ').trim().toLowerCase();
+  const words = code.replace(/([a-z])([A-Z])/g, (_, lower: string, upper: string) => `${lower} ${upper}`).replace(/[._-]+/g, ' ').trim().toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
