@@ -140,6 +140,11 @@ describe('the day and the words', () => {
     expect(lib).not.toMatch(/group by|count\(|sum\(|rank\(/i);
     const orders = [...lib.matchAll(/order by ([^`]+?)(?: limit|`)/g)].map((m) => m[1].trim());
     expect(orders).toEqual(['l.from_date desc, l.asked_at desc', 'l.asked_at, l.leave_id', 'l.from_date, u.display_name, l.leave_id', 'u.display_name, u.user_id', 'display_name, user_id']);
+    // The Staff hub's leave-taken read (C578): whole-school days by month only, never by person.
+    const taken = readFileSync(path.join(src, 'lib/staff/people.ts'), 'utf8');
+    const takenFn = taken.slice(taken.indexOf('export async function loadLeaveTaken'));
+    expect(takenFn).not.toMatch(/user_id|display_name|group by|count\(|sum\(|rank\(/i);
+    expect(readFileSync(path.join(src, 'components/staff/StaffLeaveTaken.tsx'), 'utf8')).not.toMatch(/byPerson|userId|\.name\b/);
     // My Day's card counts the requests waiting in the whole school, not anyone's leave.
     const card = readFileSync(path.join(src, 'lib/today/cards.ts'), 'utf8');
     expect(card.match(/from staff_leave[^`]*`/g)).toEqual(["from staff_leave where school_id = $1 and status = 'waiting' and user_id <> $2`"]);
