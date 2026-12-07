@@ -3000,6 +3000,8 @@ export const en = {
   'control.m6.cmp.stat.dead': 'Deletion jobs stopped',
   'control.m6.cmp.stat.dead.note': 'Stopped for good; see Monitoring',
   // c576 console b end
+  // c577 intel b begin
+  // c577 intel b end
   'monitoring.purpose': 'What can stop without anyone noticing.',
   'monitoring.about': 'What can stop without anyone noticing: background jobs, delivery notices, messages that did not go, held replies, the nightly work and templates.',
   'monitoring.summary.clear': 'Nothing here needs a look right now.',
@@ -7386,6 +7388,8 @@ export const en = {
   'boards.tab.school': 'School boards and presets',
   'boards.tab.family': 'Family app boards',
   // c576 console a end
+  // c577 intel a begin
+  // c577 intel a end
   'control.apps.purpose': 'Everything built is on by default; switch off here. Set who sees a part, and put up a notice.',
   'control.apps.about': 'Every change here takes effect within a minute, needs your authenticator, and is written to the history below with its reason. Each change can be undone in one step. Code is never changed from this screen.',
   'control.apps.app.family': 'Family app',
@@ -13411,6 +13415,8 @@ export const en = {
   'control.cc.users.tab.setup': 'Sign-in setup',
   'control.cc.users.tabs.aria': 'Users sections',
   // c576 console c end
+  // c577 intel c begin
+  // c577 intel c end
   'control.schools.purpose': 'Every school. Open one for its onboarding, modules and access.',
   'control.schools.col.name': 'Name',
   'control.schools.col.stage': 'Stage',
@@ -13455,6 +13461,7 @@ export const en = {
   'control.ins.tab.decide': 'Decide today',
   'control.ins.tab.learning': 'Learning',
   'control.ins.tab.schools': 'Schools',
+  'control.ins.tab.people': 'Parents and staff',
   'control.ins.tab.pipeline': 'Pipeline',
   'control.ins.tab.platform': 'Platform',
   'control.ins.area.platform': 'Platform',

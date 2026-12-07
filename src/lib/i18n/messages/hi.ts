@@ -2994,6 +2994,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.m6.cmp.stat.dead': 'रुके हुए हटाने वाले जॉब',
   'control.m6.cmp.stat.dead.note': 'हमेशा के लिए रुके; निगरानी में देखें',
   // c576 console b end
+  // c577 intel b begin
+  // c577 intel b end
   'monitoring.purpose': 'जो बिना किसी के ध्यान में आए रुक सकता है।',
   'monitoring.about': 'जो बिना किसी के ध्यान में आए रुक सकता है: पीछे चलने वाले काम, पहुँच की सूचनाएँ, जो संदेश नहीं गए, रोके गए जवाब, रात का काम और टेम्पलेट।',
   'monitoring.summary.clear': 'अभी यहाँ कुछ भी देखने की ज़रूरत नहीं है।',
@@ -7378,6 +7380,8 @@ export const hi: Record<keyof typeof en, string> = {
   'boards.tab.school': 'स्कूल बोर्ड और प्रीसेट',
   'boards.tab.family': 'फ़ैमिली ऐप के बोर्ड',
   // c576 console a end
+  // c577 intel a begin
+  // c577 intel a end
   'control.apps.purpose': 'जो बना है वह सब पहले से चालू है; बंद करना हो तो यहाँ बंद करें। तय करें कि किसे दिखे, और सूचना लगाएँ।',
   'control.apps.about': 'यहाँ का हर बदलाव एक मिनट में लागू होता है, आपके ऑथेंटिकेटर से होता है, और कारण के साथ नीचे के इतिहास में लिखा जाता है। हर बदलाव एक क़दम में वापस किया जा सकता है। इस स्क्रीन से कोड कभी नहीं बदलता।',
   'control.apps.app.family': 'फ़ैमिली ऐप',
@@ -13397,6 +13401,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.cc.users.tab.setup': 'साइन-इन सेटअप',
   'control.cc.users.tabs.aria': 'यूज़र के हिस्से',
   // c576 console c end
+  // c577 intel c begin
+  // c577 intel c end
   'control.schools.purpose': 'हर स्कूल। किसी एक को खोलें: उसकी ऑनबोर्डिंग, मॉड्यूल और एक्सेस।',
   'control.schools.col.name': 'नाम',
   'control.schools.col.stage': 'चरण',
@@ -13441,6 +13447,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.ins.tab.decide': 'आज का फ़ैसला',
   'control.ins.tab.learning': 'पढ़ाई',
   'control.ins.tab.schools': 'स्कूल',
+  'control.ins.tab.people': 'अभिभावक और स्टाफ़',
   'control.ins.tab.pipeline': 'नए स्कूल',
   'control.ins.tab.platform': 'प्लैटफ़ॉर्म',
   'control.ins.area.platform': 'प्लैटफ़ॉर्म',
