@@ -15,11 +15,11 @@ import type { TicketRoutes, TicketsApi } from './tickets-api';
 // first. A table from 768 px, cards below.
 // `raiseInHeader`: the page already shows "Raise a ticket" as its one primary
 // button (ModulePage), so the list does not repeat it beside the filters.
-export function TicketList({ api, routes, initial, raiseInHeader = false }: { api: TicketsApi; routes: TicketRoutes; initial?: TicketSummary[]; raiseInHeader?: boolean }) {
+export function TicketList({ api, routes, initial, raiseInHeader = false, initialStatus = '' }: { api: TicketsApi; routes: TicketRoutes; initial?: TicketSummary[]; raiseInHeader?: boolean; initialStatus?: TicketStatus | '' }) {
   const platform = api.side === 'platform';
   const [rows, setRows] = useState<TicketSummary[] | null>(initial ?? null);
   const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<TicketStatus | ''>('');
+  const [status, setStatus] = useState<TicketStatus | ''>(initialStatus);
   const [schoolId, setSchoolId] = useState('');
   // Every school seen so far, so the school filter keeps its choices once one is picked.
   const [schools, setSchools] = useState<Record<string, string>>({});

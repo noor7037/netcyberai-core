@@ -131,6 +131,16 @@ export async function listLeads(db: Sql, f: LeadFilters, page: number): Promise<
   return { leads: rows.map(toLead), total, page: p, pageSize: PAGE_SIZE };
 }
 
+// How many leads are in each status, and how long the oldest "new" one has waited (the console's numbers, C576). Read only.
+export type LeadCounts = { byStatus: Record<string, number>; total: number; oldestNewDays: number | null };
+export async function leadCounts(db: Sql): Promise<LeadCounts> {
+  const { rows } = await db.query(`select status, count(*)::int as n, floor(extract(epoch from now() - min(created_at)) / 86400)::int as oldest_days from leads group by status`);
+  const byStatus: Record<string, number> = {};
+  for (const r of rows) byStatus[r.status as string] = Number(r.n);
+  const fresh = rows.find((r) => r.status === 'new');
+  return { byStatus, total: Object.values(byStatus).reduce((a, b) => a + b, 0), oldestNewDays: fresh ? Math.max(0, Number(fresh.oldest_days ?? 0)) : null };
+}
+
 export async function loadLeadsForExport(db: Sql, f: LeadFilters): Promise<Lead[]> {
   const w = where(f);
   const { rows } = await db.query(`select ${COLUMNS} from leads ${w.sql} order by created_at desc, lead_id limit 20000`, w.params);

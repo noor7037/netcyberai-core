@@ -1883,6 +1883,9 @@ const billingPlans = async (page) => {
   await page.locator('#plan-grace').fill('10');
   await page.locator('[data-billing-plan-save]').click();
   await page.waitForFunction(() => /plan is added/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  // The plans and the schools are two tabs (C576): the price is read on the plans tab, then the schools tab is opened.
+  const price = await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent();
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
   const school = page.locator(`[data-billing-school="${SCHOOL}"]`);
   await school.locator('[data-billing-pay]').click();
   await page.locator(`#pay-amount-${SCHOOL}`).fill('12500');
@@ -1896,7 +1899,7 @@ const billingPlans = async (page) => {
   billingSeen = {
     paidNote,
     access: await school.locator('dd', { hasText: /^Full access$/ }).count(),
-    price: await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent(),
+    price,
     state: await school.locator('[data-billing-state]').getAttribute('data-billing-state'),
     payments: await school.locator('[data-billing-payment]').count(),
     payment: await school.locator('[data-billing-payment]').first().textContent(),
@@ -3453,10 +3456,10 @@ const controlBoardsDone = async () => {
 };
 // Control → a school → Exams: the founder records the school's board.
 // W13: the four read-only school tabs; each waits for its panel's table, tiles or empty state before the picture.
-const controlSchoolTab = (name) => async (page) => {
-  await page.getByRole('tab', { name }).click();
+// The school page's tabs are links (?tab=…&sub=…, C576): the flow opens the address, so this only waits for the panel.
+const controlSchoolTab = () => async (page) => {
   await page.waitForLoadState('networkidle');
-  await page.locator('[role="tabpanel"] table, [role="tabpanel"] h2, [role="tabpanel"] h3').first().waitFor({ timeout: 20000 });
+  await page.locator('main table, main h2, main h3').first().waitFor({ timeout: 20000 });
 };
 // W15-D: Control → a school → Modules & access, the Exams row's AI marking page limit: the plan's number beside the
 // school's own (set by hand). Seeds an Exams row with its own number and a plan number, and puts both back.
@@ -3474,7 +3477,6 @@ const controlSchoolAiPages = async (page) => {
     [SCHOOL]
   );
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   const block = page.locator('[data-ai-pages-limit]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3490,7 +3492,6 @@ const controlSchoolAiPagesDone = async () => {
 const controlSchoolBoard = async (page) => {
   await clearGrading();
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Exams' }).click();
   await page.locator('[data-school-board]').waitFor({ timeout: 15000 });
   await page.locator('#school-board').selectOption('cisce');
   await page.locator('[data-school-board-save]').click();
@@ -5930,16 +5931,19 @@ const trialControl = async (page) => {
   await school.locator('[data-billing-trial-extend-save]').click();
   await page.waitForFunction(() => /free month is extended/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
   await school.locator('[data-billing-trial-event="extended"]').waitFor({ timeout: 20000 });
+  // The schools, the free months and the plans are three tabs (C576): each part is read on its own tab.
+  const cardLine = await school.locator('[data-billing-school-trial]').textContent();
+  const events = await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join());
+  const panel = await school.locator('[data-billing-trial-panel]').textContent();
+  await page.goto(new URL('/control/billing-plans?tab=trials', page.url()).href, { waitUntil: 'networkidle' });
+  const listLine = await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent();
+  await page.goto(new URL('/control/billing-plans?tab=plans', page.url()).href, { waitUntil: 'networkidle' });
   const growth = page.locator('[data-billing-plan="growth"]');
-  trialSeen = {
-    prefilled,
-    listLine: await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent(),
-    cardLine: await school.locator('[data-billing-school-trial]').textContent(),
-    events: await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join()),
-    panel: await school.locator('[data-billing-trial-panel]').textContent(),
-    growthFeatures: await growth.locator('[data-billing-features]').textContent(),
-    growthCard: await growth.textContent(),
-  };
+  const growthFeatures = await growth.locator('[data-billing-features]').textContent();
+  const growthCard = await growth.textContent();
+  trialSeen = { prefilled, listLine, cardLine, events, panel, growthFeatures, growthCard };
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
+  await school.locator('[data-billing-trial-open]').click();
   await school.locator('[data-billing-trial-panel]').scrollIntoViewIfNeeded();
 };
 const trialControlDone = async () => {
@@ -6416,7 +6420,7 @@ const viewAsDone = async (page) => {
   const started = (await db.pg.query(`select i.target_user_id, i.target_school_id, i.reason, i.ended_at, u.display_name from impersonation_sessions i join users u on u.user_id = i.target_user_id where i.actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   await page.locator('[data-view-as-end]').click();
   await page.waitForURL(/\/control\/schools\//, { timeout: 30000 });
-  await page.locator('[data-school-people]').waitFor({ timeout: 20000 });
+  await page.locator('[data-onb-stage]').waitFor({ timeout: 20000 });
   const ended = (await db.pg.query(`select ended_at from impersonation_sessions where actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   const audit = (await db.pg.query(`select event_action from audit_log where school_id = $1 and event_action in ('ImpersonationStarted', 'ImpersonationEnded') and occurred_at > now() - interval '5 minutes' order by audit_id desc limit 2`, [SCHOOL])).rows.map((r) => r.event_action);
   await clearViewAs();
@@ -6583,7 +6587,6 @@ const skipAndCheck = (who, thenEnglish = false) => async (page) => {
   await page.context().addCookies([seenAllCookie(who)]);
 };
 const openModulesTab = async (page) => {
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   await page.locator('[data-module-off]').first().waitFor({ state: 'attached', timeout: 15000 });
 };
 // A module switched off for the school (C140): its page shows the "module off" state.
@@ -7430,7 +7433,7 @@ const SCREENS = [
   ['principal', 'app-student-empty', `/app/students/${STUDENT_NO_GUARDIAN}`],
   ['principal', 'app-student-empty-hindi', `/app/students/${STUDENT_NO_GUARDIAN}`, speak('हिन्दी'), backToEnglish],
   ['principal', 'app-settings-hindi', '/app/settings', speak('हिन्दी'), backToEnglish],
-  ['founder', 'control-modules', `/control/schools/${SCHOOL}`, openModulesTab],
+  ['founder', 'control-modules', `/control/schools/${SCHOOL}?tab=settings`, openModulesTab],
   ['principal', 'app-module-off', '/app/attendance', attendanceOff, attendanceOn],
   ['founder', 'control-messaging-cost', '/control/messaging-cost', messagingCost, messagingCostDone],
   ['founder', 'control-whatsapp', '/control/whatsapp', whatsappAccount, whatsappAccountDone],
@@ -7508,18 +7511,18 @@ const SCREENS = [
   ['parent', 'family-home', '/parent', familyHome, familyHomeDone],
   ['founder', 'control-schools', '/control/schools'],
   ['founder', 'control-school', `/control/schools/${SCHOOL}`],
-  ['founder', 'control-school-students', `/control/schools/${SCHOOL}`, controlSchoolTab('Students')],
-  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}`, controlSchoolTab('Staff')],
-  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}`, controlSchoolTab('Attendance')],
-  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}`, controlSchoolTab('Fees')],
-  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}`, controlSchoolAiPages, controlSchoolAiPagesDone],
+  ['founder', 'control-school-students', `/control/schools/${SCHOOL}?tab=people`, controlSchoolTab('Students')],
+  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}?tab=people&sub=staff`, controlSchoolTab('Staff')],
+  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}?tab=attendance`, controlSchoolTab('Attendance')],
+  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}?tab=fees`, controlSchoolTab('Fees')],
+  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}?tab=settings`, controlSchoolAiPages, controlSchoolAiPagesDone],
   ['founder', 'control-audit-logs', '/control/audit-logs'],
   ['founder', 'control-system-settings', '/control/system-settings'],
   // W21-M6: the three Control pages that were stubs, now acting.
   ['founder', 'control-analytics', '/control/analytics'],
   ['founder', 'control-compliance', '/control/compliance'],
   ['founder', 'control-integrations', '/control/integrations'],
-  ['founder', 'control-view-as', `/control/schools/${SCHOOL}`, viewAs, viewAsDone],
+  ['founder', 'control-view-as', `/control/schools/${SCHOOL}?tab=people&sub=logins`, viewAs, viewAsDone],
   ['founder', 'control-users', '/control/users'],
   ['founder', 'control-onboarding', '/control/onboarding'],
   ['founder', 'control-leads', '/control/leads'],
@@ -7568,7 +7571,7 @@ const SCREENS = [
   ['principal', 'app-proxy-rows', '/app/proxy?show=needs-cover', proxyRows, proxyRowsDone],
   // p5-8d end
   // p5-8e begin
-  ['founder', 'control-billing-plans', '/control/billing-plans', billingPlans, billingPlansDone],
+  ['founder', 'control-billing-plans', '/control/billing-plans?tab=plans', billingPlans, billingPlansDone],
   ['principal', 'app-paid-until', '/app/my-day', schoolInGrace, schoolInGraceDone],
   // p5-8e end
   // p5-8f begin
@@ -7626,8 +7629,8 @@ const SCREENS = [
   ['principal', 'app-exams-scheme', '/app/exams/scheme', gradingScheme, gradingSchemeDone],
   ['principal', 'app-exams-scheme-cisce', '/app/exams/scheme', gradingCisce, gradingCisceDone],
   ['founder', 'control-boards', '/control/boards', controlBoards, controlBoardsDone],
-  ['founder', 'control-school-board', `/control/schools/${SCHOOL}`, controlSchoolBoard, controlSchoolBoardDone],
-  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}`, controlSchoolStepUp, controlSchoolStepUpDone],
+  ['founder', 'control-school-board', `/control/schools/${SCHOOL}?tab=academics`, controlSchoolBoard, controlSchoolBoardDone],
+  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}?tab=people&sub=logins`, controlSchoolStepUp, controlSchoolStepUpDone],
   // p6-9a end
   // aj-2 begin
   ['principal', 'aj2-settings-exam-types', '/app/settings', aj2Settings, aj2SettingsDone],
@@ -7677,7 +7680,7 @@ const SCREENS = [
   ['teacher', 'teacher-early-warning-marks', '/app/early-warning', earlyWarningMarksTeacher, earlyWarningMarksTeacherDone],
   // p6-9f end
   // c212-pricing begin
-  ['founder', 'control-billing-plan-form', '/control/billing-plans', pricingForm, pricingFormDone],
+  ['founder', 'control-billing-plan-form', '/control/billing-plans?tab=plans', pricingForm, pricingFormDone],
   ['founder', 'control-billing-terms', '/control/billing-plans', pricingTerms, pricingTermsDone],
   // c212-pricing end
   // p7-10a begin
@@ -7774,7 +7777,7 @@ const SCREENS = [
   ['teacher', 'shell-menu-toggle-teacher', '/app/my-day', menuToggle, menuToggleDone],
   ['principal', 'brand-app-settings', '/app/settings', settingsBranding, settingsBrandingDone],
   ['teacher', 'brand-teacher-settings', '/app/settings', teacherNoBranding, teacherNoBrandingDone],
-  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}`, controlBranding, controlBrandingDone],
+  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}?tab=settings&sub=branding`, controlBranding, controlBrandingDone],
   ['parent', 'brand-family', '/parent', familyBranded, familyBrandedDone],
   // c235-b end
   // c235d begin
