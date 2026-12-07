@@ -49,8 +49,8 @@ export default async function ControlFamilyPage({ searchParams }: { searchParams
         { id: 'accounts', label: t(lang, 'control.family.accounts'), value: count(counts.accounts), note: t(lang, 'control.family.stat.pin', { n: count(counts.accountsWithPin) }), tone: 'info', href: '/control/family/people' },
         { id: 'children', label: t(lang, 'control.family.children'), value: count(counts.children), href: href('overview') },
         { id: 'studyCore', label: t(lang, 'control.family.studyCore'), value: count(counts.studyCoreGranted), href: '/control/family/people' },
-        { id: 'answers', label: t(lang, 'control.family.answers7d'), value: count(counts.answers7d), note: t(lang, 'control.family.stat.answering', { n: count(counts.childrenAnswering7d) }), tone: 'ai' },
-        { id: 'mastered', label: t(lang, 'control.family.topicsMastered'), value: count(counts.topicsMastered), tone: 'ok' },
+        { id: 'answers', label: t(lang, 'control.family.answers7d'), value: count(counts.answers7d), note: t(lang, 'control.family.stat.answering', { n: count(counts.childrenAnswering7d) }), tone: 'ai', href: '/control/analytics?tab=people' },
+        { id: 'mastered', label: t(lang, 'control.family.topicsMastered'), value: count(counts.topicsMastered), tone: 'ok', href: '/control?tab=learning' },
         { id: 'ai', label: t(lang, 'control.family.aiToday'), value: count(counts.aiRequestsToday), href: '/control/ai?tab=usage' },
       ]
     : [];

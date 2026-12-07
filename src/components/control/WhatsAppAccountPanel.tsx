@@ -183,7 +183,7 @@ export function WhatsAppAccountPanel({ tab }: { tab: 'account' | 'credentials' }
     { id: 'test', label: t('wa.c576.stat.test'), value: t(!a || a.testOk === null ? 'wa.c576.stat.notRun' : a.testOk ? 'wa.c576.stat.pass' : 'wa.c576.stat.fail'), note: a?.testedAt ? new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(a.testedAt)) : t('wa.c576.stat.test.none'), tone: !a || a.testOk === null ? 'watch' : a.testOk ? 'ok' : 'fault', href: '/control/whatsapp' },
     { id: 'token', label: t('wa.c576.stat.token'), value: a ? `…${a.tokenLast4}` : '–', note: a ? t('wa.c576.stat.token.note', { by: a.savedByName ?? '—' }) : t('wa.c576.stat.token.none'), tone: a ? 'info' : 'off', href: '/control/whatsapp?tab=credentials' },
     { id: 'unknown', label: t('wa.c576.stat.unknown'), value: String(state.unknownSenders ?? 0), note: t('wa.c576.stat.unknown.note'), tone: (state.unknownSenders ?? 0) > 0 ? 'watch' : 'ok', href: '/control/monitoring?tab=messages' },
-    { id: 'key', label: t('wa.c576.stat.key'), value: t(state.keyAvailable ? 'wa.c576.stat.key.yes' : 'wa.c576.stat.key.no'), note: t('wa.c576.stat.key.note'), tone: state.keyAvailable ? 'ok' : 'fault' },
+    { id: 'key', label: t('wa.c576.stat.key'), value: t(state.keyAvailable ? 'wa.c576.stat.key.yes' : 'wa.c576.stat.key.no'), note: t('wa.c576.stat.key.note'), tone: state.keyAvailable ? 'ok' : 'fault', href: '/control/integrations?tab=all' },
   ];
 
   return (

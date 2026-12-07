@@ -72,7 +72,7 @@ export function WhatsAppSchoolsPanel({ section }: { section: 'schools' | 'held' 
     { key: 'queued', header: t('control.m6.wa.col.queued'), render: (r) => r.queued },
   ];
   const heldCols: TableColumn<Held>[] = [
-    { key: 'school', header: t('control.m6.col.school'), render: (r) => r.schoolName },
+    { key: 'school', header: t('control.m6.col.school'), render: (r) => <Link href={`/control/schools/${r.schoolId}`} className="inline-flex min-h-[44px] items-center text-royal underline">{r.schoolName}</Link> },
     { key: 'template', header: t('control.m6.wa.col.template'), render: (r) => <span className="break-all font-mono text-xs">{r.template}</span> },
     { key: 'made', header: t('control.m6.wa.col.made'), render: (r) => <time dateTime={r.createdAt}>{when.format(new Date(r.createdAt))}</time> },
     { key: 'goes', header: t('control.m6.wa.col.goes'), render: (r) => (r.notBefore ? <time dateTime={r.notBefore}>{when.format(new Date(r.notBefore))}</time> : '') },

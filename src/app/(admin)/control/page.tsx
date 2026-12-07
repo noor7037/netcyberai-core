@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { ControlInsightsView, DASHBOARD_TABS } from '@/components/dashboards/ControlInsightsView';
 import { pickTab } from '@/components/control/console/Console';
 import { loadControlInsights } from '@/lib/control/insights';
+import { loadLearningPatterns } from '@/lib/control/learning-patterns';
+import { loadPlatformPulse } from '@/lib/control/platform-pulse';
 import { storageHealth } from '@/lib/observability/storage-health';
 import { Badge } from '@/components/ui/Badge';
 import { Table, type TableColumn } from '@/components/ui/Table';
@@ -46,9 +48,12 @@ export default async function ControlDashboardPage({ searchParams }: { searchPar
 
   // Platform totals count live schools only; the list below shows every school (C132).
   // The decision console (C576): the measures, then one view at a time, chosen by ?tab=.
-  const [{ data, ins }, storage] = await Promise.all([withTenantContext(session, async (client) => ({ data: await loadControlDashboard(client), ins: await loadControlInsights(client) })), storageHealth()]);
+  const [{ data, ins, pulse, patterns }, storage] = await Promise.all([
+    withTenantContext(session, async (client) => ({ data: await loadControlDashboard(client), ins: await loadControlInsights(client), pulse: await loadPlatformPulse(client), patterns: await loadLearningPatterns(client) })),
+    storageHealth(),
+  ]);
   const { lang } = getLang(session.sub);
   const tab = pickTab(searchParams?.tab, DASHBOARD_TABS);
 
-  return <ControlInsightsView data={data} ins={ins} tab={tab} storageOk={storage === 'ok'} lang={lang} schoolsTable={<Table<SchoolRow> columns={columnsFor(lang)} rows={data.schools} getRowId={(s) => s.id} emptyTitle="No schools onboarded yet" emptyDescription="Schools created through the onboarding pipeline will appear here." />} />;
+  return <ControlInsightsView data={data} ins={ins} pulse={pulse} patterns={patterns} tab={tab} storageOk={storage === 'ok'} lang={lang} schoolsTable={<Table<SchoolRow> columns={columnsFor(lang)} rows={data.schools} getRowId={(s) => s.id} emptyTitle="No schools onboarded yet" emptyDescription="Schools created through the onboarding pipeline will appear here." />} />;
 }

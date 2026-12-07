@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
-import { AreaTrend, RingProgress } from '@/components/app-ui/ProgressCharts';
-import { BarList, ConsoleTabs, DecisionList, Heatmap, Panel, StatStrip, StatusChip, TileGrid, TONE_FILL, type Decision, type Stat, type Tile, type Tone } from '@/components/control/console/Console';
+import { RingProgress } from '@/components/app-ui/ProgressCharts';
+import { BarList, ConsoleTabs, DecisionList, Heatmap, Panel, StatStrip, StatusChip, TONE_FILL, type Decision, type Stat, type Tone } from '@/components/control/console/Console';
 import type { ControlDashboardData } from '@/lib/control/dashboard';
 import { LOW_ATTENDANCE, type ControlInsights } from '@/lib/control/insights';
 import { t, tOr, type Lang } from '@/lib/i18n';
 import { controlHeader } from '@/lib/nav/control-sections';
-import { lastDays } from './dashboard-parts';
+import type { LearningPatterns } from '@/lib/control/learning-patterns';
+import type { PlatformPulse } from '@/lib/control/platform-pulse';
+import { ControlPlatformBoard, platformDecisions } from './ControlPlatformBoard';
+import { LearningPatternPanels, PeoplePanels, SchoolPatternPanels, patternDecisions } from './ControlPatterns';
 
 // The founder's Control dashboard as a decision console (C576, docs/43): the six measures that matter most on top,
 // then one view at a time: what to decide today, how children are learning, how each school is doing, growth, and the
@@ -16,7 +19,7 @@ import { lastDays } from './dashboard-parts';
 // Marks and the Early Warning flags are closed to Control by the database, so learning is read from attendance,
 // homework and the lessons teachers log as taught.
 
-export const DASHBOARD_TABS = ['decide', 'learning', 'schools', 'pipeline', 'platform'] as const;
+export const DASHBOARD_TABS = ['decide', 'learning', 'schools', 'people', 'pipeline', 'platform'] as const;
 export type DashboardTab = (typeof DASHBOARD_TABS)[number];
 
 const rupees = (paise: number) => `₹${Math.round(paise / 100).toLocaleString('en-IN')}`;
@@ -27,7 +30,7 @@ const numbers = (vs: (number | null)[]) => vs.filter((v): v is number => v !== n
 const weekLabel = (lang: Lang, w: number) => (w === 0 ? t(lang, 'control.ins.att.thisWeek') : w === 1 ? t(lang, 'control.ins.att.lastWeek') : t(lang, 'control.ins.att.weeksAgo', { n: w }));
 const band = (v: number | null, low: number, high: number): Tone => (v === null ? 'off' : v < low ? 'fault' : v < high ? 'watch' : 'ok');
 
-export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, lang = 'en', now = new Date() }: { data: ControlDashboardData; ins: ControlInsights; tab: DashboardTab; storageOk: boolean; schoolsTable: ReactNode; lang?: Lang; now?: Date }) {
+export function ControlInsightsView({ data, ins, pulse, patterns, tab, storageOk, schoolsTable, lang = 'en', now = new Date() }: { data: ControlDashboardData; ins: ControlInsights; pulse: PlatformPulse; patterns: LearningPatterns; tab: DashboardTab; storageOk: boolean; schoolsTable: ReactNode; lang?: Lang; now?: Date }) {
   const live = data.liveSchools > 0;
   const onboarding = data.schools.filter((s) => !s.isFixture && s.stage !== 'go_live').length;
   const hwShare = ins.homework.checked > 0 ? Math.round((ins.homework.done / ins.homework.checked) * 100) : null;
@@ -62,14 +65,18 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
     ...ins.stalled.slice(0, 2).map((s) => ({ id: `stalled-${s.schoolId}`, title: t(lang, 'control.ins.dec.stalled', { school: s.name, days: s.days }), why: t(lang, 'control.ins.dec.stalled.why', { stage: tOr(lang, `onb.stage.${s.stage}`, s.stage.replace(/_/g, ' ')) }), area: t(lang, 'control.ins.area.pipeline'), tone: 'watch' as Tone, href: `/control/schools/${s.schoolId}`, action: t(lang, 'control.ins.dec.stalled.do') })),
     ...((ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) > 0 ? [{ id: 'apps', title: t(lang, (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) === 1 ? 'control.ins.dec.apps.one' : 'control.ins.dec.apps', { n: (ins.applications.email_verified ?? 0) + (ins.applications.under_review ?? 0) }), why: t(lang, 'control.ins.dec.apps.why'), area: t(lang, 'control.ins.area.pipeline'), tone: 'watch' as Tone, href: '/control/onboarding', action: t(lang, 'control.ins.dec.apps.do') }] : []),
     ...((ins.leads.new ?? 0) > 0 ? [{ id: 'leads', title: t(lang, ins.leads.new === 1 ? 'control.ins.dec.leads.one' : 'control.ins.dec.leads', { n: ins.leads.new ?? 0 }), why: t(lang, 'control.ins.dec.leads.why'), area: t(lang, 'control.ins.area.pipeline'), tone: 'info' as Tone, href: '/control/leads', action: t(lang, 'control.ins.dec.leads.do') }] : []),
+    ...platformDecisions(pulse, lang),
+    ...patternDecisions(patterns, ins, lang),
   ].sort((a, b) => ['fault', 'watch', 'info'].indexOf(a.tone) - ['fault', 'watch', 'info'].indexOf(b.tone));
+  const platformFaults = (storageOk ? 0 : 1) + platformDecisions(pulse, lang).filter((d) => d.tone === 'fault').length;
 
   const tabs = [
     { id: 'decide', label: t(lang, 'control.ins.tab.decide'), count: decisions.length, tone: decisions.some((d) => d.tone === 'fault') ? ('fault' as Tone) : ('watch' as Tone) },
     { id: 'learning', label: t(lang, 'control.ins.tab.learning'), count: helpClasses.length, tone: 'watch' as Tone },
     { id: 'schools', label: t(lang, 'control.ins.tab.schools') },
+    { id: 'people', label: t(lang, 'control.ins.tab.people') },
     { id: 'pipeline', label: t(lang, 'control.ins.tab.pipeline') },
-    { id: 'platform', label: t(lang, 'control.ins.tab.platform'), count: storageOk ? 0 : 1, tone: 'fault' as Tone },
+    { id: 'platform', label: t(lang, 'control.ins.tab.platform'), count: platformFaults, tone: 'fault' as Tone },
   ];
 
   return (
@@ -170,6 +177,7 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
               )}
             </Panel>
           </div>
+          <LearningPatternPanels p={patterns} ins={ins} lang={lang} />
         </>
       )}
 
@@ -230,8 +238,11 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
             </Panel>
             <RingProgress title={t(lang, 'control.ins.consent')} done={data.consentActive} total={data.consentActive + data.consentPending} noun={t(lang, 'control.ins.consent.noun')} doneWord={t(lang, 'control.ins.consent.done')} tone="emerald" emptyHint={t(lang, 'control.ins.consent.empty')} />
           </div>
+          <SchoolPatternPanels p={patterns} ins={ins} lang={lang} />
         </>
       )}
+
+      {tab === 'people' && <PeoplePanels p={patterns} ins={ins} lang={lang} />}
 
       {tab === 'pipeline' && (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -263,44 +274,7 @@ export function ControlInsightsView({ data, ins, tab, storageOk, schoolsTable, l
         </div>
       )}
 
-      {tab === 'platform' && (
-        <>
-          <Panel id="services" title={t(lang, 'control.ins.pl.title')} flush>
-            <TileGrid
-              label={t(lang, 'control.ins.pl.title')}
-              tiles={
-                [
-                  { id: 'storage', name: t(lang, 'control.ins.pl.storage'), tone: storageOk ? 'ok' : 'fault', state: t(lang, storageOk ? 'control.ins.pl.working' : 'control.ins.pl.fault'), line: t(lang, storageOk ? 'control.ins.pl.storage.ok' : 'control.ins.pl.storage.bad'), href: '/control/monitoring' },
-                  { id: 'messages', name: t(lang, 'control.ins.pl.messages'), tone: data.deliveryRate === null ? 'off' : band(data.deliveryRate, 70, 90), state: pctText(lang, data.deliveryRate), line: t(lang, 'control.ins.pl.messages.line', { n: data.totalComms, held: data.blocked }), href: '/control/messaging-cost' },
-                  { id: 'tickets', name: t(lang, 'control.ins.pl.tickets'), tone: data.ticketsOpen > 0 ? 'fault' : 'ok', state: String(data.ticketsOpen), line: t(lang, 'control.ins.pl.tickets.line', { n: data.ticketsInProgress }), href: '/control/tickets' },
-                  { id: 'ai', name: t(lang, 'control.ins.pl.ai'), tone: 'ai', state: String(ins.aiThisMonth), line: t(lang, 'control.ins.pl.ai.line'), href: '/control/ai' },
-                  { id: 'jobs', name: t(lang, 'control.ins.pl.jobs'), tone: 'info', state: t(lang, 'control.ins.pl.jobs.state'), line: t(lang, 'control.ins.pl.jobs.line'), href: '/control/monitoring' },
-                ] satisfies Tile[]
-              }
-            />
-          </Panel>
-          <AreaTrend title={t(lang, 'control.ins.pl.trend')} seriesLabel={t(lang, 'control.ins.pl.messages')} unit="count" tone="royal" points={live ? lastDays(data.dailySends.map((d) => ({ date: d.day, value: d.sent })), 14, 0, now) : []} emptyHint={t(lang, 'control.ins.pl.trend.empty')} />
-          <Panel id="apps-links" title={t(lang, 'control.dash.apps.title')} flush>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-4" aria-label={t(lang, 'control.dash.apps.aria')}>
-              {(
-                [
-                  { id: 'site', href: '/' },
-                  { id: 'school', href: '/login' },
-                  { id: 'family', href: '/family' },
-                  { id: 'teacher', href: '/control/schools' },
-                ] as const
-              ).map((a) => (
-                <li key={a.id}>
-                  <Link href={a.href} className="flex min-h-[44px] flex-col justify-center border-b border-r border-slate/10 px-4 py-3 hover:bg-royal/5">
-                    <span className="font-semibold text-royal underline">{t(lang, `control.dash.apps.${a.id}`)}</span>
-                    <span className="text-sm text-slate/85">{t(lang, `control.dash.apps.${a.id}.hint`)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </>
-      )}
+      {tab === 'platform' && <ControlPlatformBoard pulse={pulse} data={data} ins={ins} storageOk={storageOk} lang={lang} now={now} />}
     </ModulePage>
   );
 }
