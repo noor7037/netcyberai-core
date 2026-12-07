@@ -369,7 +369,7 @@ function Outcome({ result: r, dryRun, inviteWord }: { result: Result; dryRun: bo
             {!dryRun && (i.sendStatus === 'failing' || i.sendStatus === 'failed') && !i.setting ? (
               <span className="w-full text-xs">
                 {t('control.invite.notSent')}{' '}
-                <Link href={`/control/schools/${r.schoolId}#create-login`} className="font-semibold text-sapphire underline">
+                <Link href={`/control/schools/${r.schoolId}?tab=people&sub=logins#create-login`} className="font-semibold text-sapphire underline">
                   {t('control.invite.createLogin')}
                 </Link>
               </span>

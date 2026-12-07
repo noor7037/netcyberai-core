@@ -43,13 +43,17 @@ function query(status: string, source: string, q: string, page?: number): string
   return s ? `?${s}` : '';
 }
 
-export function LeadsView({ initial, autoReply: initialAutoReply = true }: { initial: Page; autoReply?: boolean }) {
+// `section` (the console's tabs, C576): 'list' is the search, filters and the leads; 'tools' the automatic first reply,
+// export and import. Left out, both show as before. `initialStatus`: the status the page was opened on (?status=).
+export function LeadsView({ initial, autoReply: initialAutoReply = true, section, initialStatus = '' }: { initial: Page; autoReply?: boolean; section?: 'list' | 'tools'; initialStatus?: string }) {
+  const showList = section !== 'tools';
+  const showTools = section !== 'list';
   const { t, lang } = useWords();
   const [data, setData] = useState<Page>(initial);
   const [autoReply, setAutoReply] = useState(initialAutoReply);
   const [autoBusy, setAutoBusy] = useState(false);
   const [autoError, setAutoError] = useState(false);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState(initialStatus);
   const [source, setSource] = useState('');
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
@@ -150,7 +154,8 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
 
   return (
     <div className="flex flex-col gap-4" data-leads-view>
-      <section className="flex flex-col gap-1 rounded-lg border border-slate/20 p-3" data-leads-auto-reply>
+      {showTools && (
+      <section className="flex flex-col gap-1 rounded-xl border border-slate/15 bg-white p-4" data-leads-auto-reply>
         <Switch
           id="leads-auto-reply"
           label={t('control.leads.autoReply.label')}
@@ -166,6 +171,8 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
           </p>
         )}
       </section>
+      )}
+      {showList && (
       <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Input id="leads-search" type="search" floating label={t('control.leads.search')} value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
         <Select id="leads-status" label={t('control.leads.filter.status')} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
@@ -185,8 +192,10 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
           ))}
         </Select>
       </div>
+      )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      {showTools && (
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate/15 bg-white p-4">
         <a
           href={`/api/control/leads/export${query(status, source, q)}`}
           download
@@ -200,6 +209,7 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
         </label>
         <p className="w-full text-xs text-slate/70">{t('control.leads.import.help')}</p>
       </div>
+      )}
 
       {(imported || importError) && (
         <div role="status" className="rounded-xl border border-slate/10 bg-white p-4 text-sm text-slate">
@@ -214,6 +224,8 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
         </div>
       )}
 
+      {showList && (
+      <>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate/70">
         <span aria-live="polite">{loading ? t('control.leads.loading') : t('control.leads.total', { n: data.total })}</span>
         {loadError && <span className="text-red-800">{t('control.leads.error.load')}</span>}
@@ -303,6 +315,8 @@ export function LeadsView({ initial, autoReply: initialAutoReply = true }: { ini
             </nav>
           )}
         </>
+      )}
+      </>
       )}
 
       {open && (

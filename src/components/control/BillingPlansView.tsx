@@ -57,7 +57,9 @@ const proposedYear = (month: string) => {
   return minor === null ? '' : minorToRupees(proposeYearMinor(minor));
 };
 
-export function BillingPlansView({ initial }: { initial: BillingOverview }) {
+// `section` (the console's tabs, C576): 'plans' is the plan cards and their form, 'schools' every school by plan and state,
+// 'trials' the free months. Left out, all three show one below the other as before.
+export function BillingPlansView({ initial, section }: { initial: BillingOverview; section?: 'plans' | 'schools' | 'trials' }) {
   const { t, tCount, lang } = useWords();
   const [data, setData] = useState<BillingOverview>(initial);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -139,7 +141,8 @@ export function BillingPlansView({ initial }: { initial: BillingOverview }) {
         </p>
       )}
 
-      <section data-billing-plans className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
+      {(!section || section === 'plans') && (
+      <section data-billing-plans className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-1">
             <h2 className="text-lg font-bold">{t('billing.plans.title')}</h2>
@@ -307,9 +310,10 @@ export function BillingPlansView({ initial }: { initial: BillingOverview }) {
           </form>
         )}
       </section>
+      )}
 
-      <BillingTrials data={data} />
-      <BillingSchools data={data} busy={busy} send={send} />
+      {(!section || section === 'trials') && <BillingTrials data={data} />}
+      {(!section || section === 'schools') && <BillingSchools data={data} busy={busy} send={send} />}
     </div>
   );
 }
