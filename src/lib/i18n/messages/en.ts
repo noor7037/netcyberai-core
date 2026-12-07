@@ -2824,6 +2824,8 @@ export const en = {
   'monitoring.marking.jobs.none': 'No marking job has given up.',
   'monitoring.marking.jobs.listed': 'The newest {shown} are listed; the count above is of all of them.',
   'monitoring.title': 'Monitoring',
+  // c578 school h begin
+  // c578 school h end
   // c576 console b begin
   'monitoring.tab.health': 'Health',
   'monitoring.tab.jobs': 'Jobs',
@@ -3297,6 +3299,8 @@ export const en = {
   'c578b.load.covers': 'Covers taken',
   'c578b.rule.load': 'Periods are the timetable entries of the teacher in the week; covers are the periods the teacher was assigned to cover (not undone) on dates in the days chosen.',
   // c578 school b end
+  // c578 school e begin
+  // c578 school e end
   'monitoring.purpose': 'What can stop without anyone noticing.',
   'monitoring.about': 'What can stop without anyone noticing: background jobs, delivery notices, messages that did not go, held replies, the nightly work and templates.',
   'monitoring.summary.clear': 'Nothing here needs a look right now.',
@@ -7553,6 +7557,8 @@ export const en = {
   'control.dash.apps.teacher': 'Teacher app (View as)',
   'control.dash.apps.teacher.hint': 'Open a school, then People',
   'control.apps.title': 'Apps',
+  // c578 school g begin
+  // c578 school g end
   // c576 console a begin
   'control.ai.tab.aria': 'AI views',
   'control.ai.tab.overview': 'Overview',
@@ -7867,6 +7873,8 @@ export const en = {
   'today.done-today.done.other': 'You decided {count} requests today',
   'today.done-today.action': 'Open My Day',
   // c578 school a end
+  // c578 school d begin
+  // c578 school d end
   'control.apps.purpose': 'Everything built is on by default; switch off here. Set who sees a part, and put up a notice.',
   'control.apps.about': 'Every change here takes effect within a minute, needs your authenticator, and is written to the history below with its reason. Each change can be undone in one step. Code is never changed from this screen.',
   'control.apps.app.family': 'Family app',
@@ -13726,6 +13734,8 @@ export const en = {
   'control.section.messages': 'Messages',
   'control.section.platform': 'Platform',
   'control.schools.title': 'Schools',
+  // c578 school i begin
+  // c578 school i end
   // c576 console c begin
   'control.cc.account.off': 'Off',
   'control.cc.account.on': 'On',
@@ -14137,6 +14147,8 @@ export const en = {
   'sethome.calendar.workingDays': 'Working days are set under Rules, in Setup',
   'sethome.rules.pick': 'Modules',
   // c578 school c end
+  // c578 school f begin
+  // c578 school f end
   'control.schools.purpose': 'Every school. Open one for its onboarding, modules and access.',
   'control.schools.col.name': 'Name',
   'control.schools.col.stage': 'Stage',

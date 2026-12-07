@@ -2818,6 +2818,8 @@ export const hi: Record<keyof typeof en, string> = {
   'monitoring.marking.jobs.none': 'जाँच का कोई काम हार मान चुका नहीं है।',
   'monitoring.marking.jobs.listed': 'सबसे नए {shown} सूची में हैं; ऊपर की गिनती सबकी है।',
   'monitoring.title': 'निगरानी',
+  // c578 school h begin
+  // c578 school h end
   // c576 console b begin
   'monitoring.tab.health': 'स्वास्थ्य',
   'monitoring.tab.jobs': 'जॉब',
@@ -3291,6 +3293,8 @@ export const hi: Record<keyof typeof en, string> = {
   'c578b.load.covers': 'लिए गए कवर',
   'c578b.rule.load': 'पीरियड वे टाइमटेबल प्रविष्टियाँ हैं जो टीचर के नाम हफ़्ते में हैं; कवर वे पीरियड हैं जो चुने दिनों की तारीख़ों में टीचर को कवर के लिए दिए गए (रद्द नहीं हुए)।',
   // c578 school b end
+  // c578 school e begin
+  // c578 school e end
   'monitoring.purpose': 'जो बिना किसी के ध्यान में आए रुक सकता है।',
   'monitoring.about': 'जो बिना किसी के ध्यान में आए रुक सकता है: पीछे चलने वाले काम, पहुँच की सूचनाएँ, जो संदेश नहीं गए, रोके गए जवाब, रात का काम और टेम्पलेट।',
   'monitoring.summary.clear': 'अभी यहाँ कुछ भी देखने की ज़रूरत नहीं है।',
@@ -7545,6 +7549,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.dash.apps.teacher': 'शिक्षक ऐप (View as)',
   'control.dash.apps.teacher.hint': 'स्कूल खोलें, फिर People',
   'control.apps.title': 'ऐप',
+  // c578 school g begin
+  // c578 school g end
   // c576 console a begin
   'control.ai.tab.aria': 'AI के हिस्से',
   'control.ai.tab.overview': 'सार',
@@ -7859,6 +7865,8 @@ export const hi: Record<keyof typeof en, string> = {
   'today.done-today.done.other': 'आज आपने {count} requests पर फ़ैसला किया',
   'today.done-today.action': 'My Day खोलें',
   // c578 school a end
+  // c578 school d begin
+  // c578 school d end
   'control.apps.purpose': 'जो बना है वह सब पहले से चालू है; बंद करना हो तो यहाँ बंद करें। तय करें कि किसे दिखे, और सूचना लगाएँ।',
   'control.apps.about': 'यहाँ का हर बदलाव एक मिनट में लागू होता है, आपके ऑथेंटिकेटर से होता है, और कारण के साथ नीचे के इतिहास में लिखा जाता है। हर बदलाव एक क़दम में वापस किया जा सकता है। इस स्क्रीन से कोड कभी नहीं बदलता।',
   'control.apps.app.family': 'फ़ैमिली ऐप',
@@ -13712,6 +13720,8 @@ export const hi: Record<keyof typeof en, string> = {
   'control.section.messages': 'संदेश',
   'control.section.platform': 'प्लेटफ़ॉर्म',
   'control.schools.title': 'स्कूल',
+  // c578 school i begin
+  // c578 school i end
   // c576 console c begin
   'control.cc.account.off': 'बंद',
   'control.cc.account.on': 'चालू',
@@ -14123,6 +14133,8 @@ export const hi: Record<keyof typeof en, string> = {
   'sethome.calendar.workingDays': 'कामकाजी दिन नियम में, Setup के अंदर तय होते हैं',
   'sethome.rules.pick': 'मॉड्यूल',
   // c578 school c end
+  // c578 school f begin
+  // c578 school f end
   'control.schools.purpose': 'हर स्कूल। किसी एक को खोलें: उसकी ऑनबोर्डिंग, मॉड्यूल और एक्सेस।',
   'control.schools.col.name': 'नाम',
   'control.schools.col.stage': 'चरण',
