@@ -46,6 +46,7 @@ export function ReportsView() {
   const [dates, setDates] = useState({ from: '', to: '' });
   const [report, setReport] = useState<ReportResult | null>(null);
   const [busy, setBusy] = useState(false);
+  const [query, setQuery] = useState('');
   const [refusal, setRefusal] = useState<string | null>(null);
   const latest = useRef(0);
   const opened = useRef<HTMLElement | null>(null);
@@ -125,29 +126,36 @@ export function ReportsView() {
   const table = shown ? reportTable(lang, shown) : null;
   const nothing = shown ? reportEmpty(lang, shown) : null;
   const twoDates = isRealDay(dates.from) && isRealDay(dates.to);
+  const needle = query.trim().toLowerCase();
+  const matches = listing.reports.filter((r) => needle === '' || `${t(`rpt.${r.id}.title` as MessageKey)} ${t(`rpt.${r.id}.about` as MessageKey)}`.toLowerCase().includes(needle));
 
   return (
-    <div lang={lang} data-reports className="flex flex-col gap-4 text-sm text-slate">
-      <section data-report-list className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
+    <div lang={lang} data-reports className="grid min-w-0 gap-4 text-sm text-slate lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
+      <section data-report-list aria-label={t('rpt.list.title')} className="flex min-w-0 flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
         <div className="flex flex-wrap items-center gap-x-1">
           <h2 className="text-base font-bold">{t('rpt.list.title')}</h2>
           <InfoTip>{t('rpt.list.how')}</InfoTip>
         </div>
-        {REPORT_GROUPS.filter((g) => listing.reports.some((r) => r.group === g)).map((g) => (
+        <Input id="rpt-search" type="search" data-report-search label={t('c578h.rpt.search')} value={query} onChange={(e) => setQuery(e.target.value)} />
+        {matches.length === 0 && <p data-report-nomatch className="rounded-md bg-off-white px-3 py-2">{t('c578h.rpt.nomatch')}</p>}
+        {REPORT_GROUPS.filter((g) => matches.some((r) => r.group === g)).map((g) => (
           <div key={g} data-report-group={g} className="flex flex-col gap-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate">{t(`rpt.group.${g}` as MessageKey)}</h3>
-            <ul className="grid gap-2 md:grid-cols-2">
-              {listing.reports.filter((r) => r.group === g).map((r) => (
-                <li key={r.id}>
-                  <button type="button" data-report-item={r.id} aria-pressed={r.id === open} className={`flex min-h-[44px] w-full flex-col items-start gap-0.5 rounded-md border px-3 py-2 text-left ${r.id === open ? 'border-sapphire bg-off-white' : 'border-slate/10 bg-white'}`}
+            <ul className="flex flex-col gap-2">
+              {matches.filter((r) => r.group === g).map((r) => (
+                <li key={r.id} className={`flex flex-col gap-1 rounded-md border p-2 ${r.id === open ? 'border-sapphire bg-off-white' : 'border-slate/10 bg-white'}`}>
+                  <button type="button" data-report-item={r.id} aria-pressed={r.id === open} className="flex min-h-[44px] w-full flex-col items-start gap-0.5 rounded-md px-1 py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
                     onClick={() => {
                       tapped.current = true;
                       setOpen(r.id);
                     }}
                   >
                     <span className="font-bold text-slate">{t(`rpt.${r.id}.title` as MessageKey)}</span>
-                    <span className="sr-only">{t(`rpt.${r.id}.about` as MessageKey)}</span>
+                    <span className="text-slate/80">{t(`rpt.${r.id}.about` as MessageKey)}</span>
                   </button>
+                  <a href={`/api/app/reports/${r.id}/export${r.period === 'now' ? '' : `?${rangeQuery({ rangeId: DEFAULT_REPORT_RANGE })}`}`} data-report-export-quick className="inline-flex min-h-[44px] items-center self-start px-1 font-semibold text-sapphire underline">
+                    {t('c578h.rpt.export')}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -156,7 +164,7 @@ export function ReportsView() {
       </section>
 
       {!chosen ? (
-        <p data-report-choose className="rounded-md bg-off-white px-3 py-2">{t('rpt.choose')}</p>
+        <p data-report-choose className="rounded-md bg-off-white px-3 py-2 lg:sticky lg:top-4">{t('rpt.choose')}</p>
       ) : (
         <section ref={opened} data-report={chosen.id} data-report-state={busy ? 'loading' : shown ? 'shown' : 'refused'} className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
           <div>

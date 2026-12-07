@@ -173,7 +173,7 @@ describe('B2: a staff member reads their own qualification row, read-only', () =
   it('the accountant reads Form 6 on the Fees page, read-only and with no qualification data; nobody else gets it there', async () => {
     const formOf = async (w: Who) => {
       signIn(w);
-      return elements(await FeesPage({ searchParams: {} })).find((e) => e.type === Form6Panel) as ReactElement<{ initial: Form6Advisory; place: string; canEnter?: boolean }> | undefined;
+      return elements(await FeesPage({ searchParams: { tab: 'more' } })).find((e) => e.type === Form6Panel) as ReactElement<{ initial: Form6Advisory; place: string; canEnter?: boolean }> | undefined;
     };
     const panel = await formOf(accountant);
     expect(panel?.props).toMatchObject({ place: 'fees', initial: { jurisdictionApplies: true } });
@@ -342,7 +342,7 @@ describe('B4: the school reads the reason for each viewing from the viewing’s 
       [FOUNDER, PRINCIPAL, A]
     );
     signIn(principal);
-    const section = elements(await CompliancePage()).find((e) => (e.props as Record<string, unknown>)['data-support-access'] !== undefined)!;
+    const section = elements(await CompliancePage({ searchParams: { tab: 'access' } })).find((e) => (e.props as Record<string, unknown>)['data-support-access'] !== undefined)!;
     const html = renderToStaticMarkup(section);
     expect(html).toContain('Viewed as Priya Principal');
     expect(html).toContain('Reason: Helping the office with the fee import');
@@ -350,7 +350,7 @@ describe('B4: the school reads the reason for each viewing from the viewing’s 
     expect(html.match(/data-support-viewing/g)).toHaveLength(1);
     // Another school sees nothing of it.
     signIn(principalB);
-    const other = renderToStaticMarkup(elements(await CompliancePage()).find((e) => (e.props as Record<string, unknown>)['data-support-access'] !== undefined)!);
+    const other = renderToStaticMarkup(elements(await CompliancePage({ searchParams: { tab: 'access' } })).find((e) => (e.props as Record<string, unknown>)['data-support-access'] !== undefined)!);
     expect(other).not.toContain('Helping the office');
   });
 });
