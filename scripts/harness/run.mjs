@@ -6780,6 +6780,8 @@ const menuState = (page) =>
       hscroll: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
+// Control's sidebar is narrower (208 px) than the school app's (256 px), C576.
+const railPx = (page) => (new URL(page.url()).pathname.startsWith('/control') ? 208 : 256);
 const menuToggle = async (page) => {
   const phone = page.viewportSize().width < 768;
   const button = page.locator('[data-shell-menu-button]');
@@ -6832,7 +6834,7 @@ const menuToggle = async (page) => {
     await page.waitForTimeout(150);
     await open();
   } else {
-    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== 256 || st.mainLeft !== 256) menuFail('on a wide screen it starts with the sidebar shown', st);
+    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== railPx(page) || st.mainLeft !== railPx(page)) menuFail('on a wide screen it starts with the sidebar shown', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6858,7 +6860,7 @@ const menuToggle = async (page) => {
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256) menuFail('with the store refusing, the button did not show the sidebar', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page)) menuFail('with the store refusing, the button did not show the sidebar', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6876,7 +6878,7 @@ const menuToggleDone = async (page) => {
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256 || st.stored !== null) menuFail('the sidebar was not shown again', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page) || st.stored !== null) menuFail('the sidebar was not shown again', st);
   }
 };
 // Settings, as the principal: the school's name changed and saved (the bar follows with no reload, one audit row by
