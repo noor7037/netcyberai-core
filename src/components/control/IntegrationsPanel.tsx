@@ -1,8 +1,10 @@
 'use client';
 
+import { serviceName } from './code-words';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useWords } from '@/components/app-shell/Words';
+import { ConsoleTabs, Panel, StatStrip, StatusChip, type Stat, type Tone } from '@/components/control/console/Console';
 import { Table, type TableColumn } from '@/components/ui/Table';
 import type { MessageKey } from '@/lib/i18n';
 
@@ -12,7 +14,10 @@ import type { MessageKey } from '@/lib/i18n';
 type Row = { id: string; kind: string; name: string; state: string; keyLast4: string | null; testedAt: string | null; testOk: boolean | null; where: string | null; test: { url: string; body: Record<string, string> } | null };
 const TAP = 'inline-flex min-h-[44px] items-center rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 
-export function IntegrationsPanel() {
+const STATE_TONE: Record<string, Tone> = { on: 'ok', saved: 'off', off: 'off', not_set: 'watch', failed: 'fault', not_started: 'off' };
+
+// `tab`: every service, or only those that ask for the founder (a failed test, a test never run, a key not set).
+export function IntegrationsPanel({ tab }: { tab: 'all' | 'attention' }) {
   const { t, lang, has } = useWords();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -47,13 +52,22 @@ export function IntegrationsPanel() {
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
   const columns: TableColumn<Row>[] = [
     { key: 'kind', header: t('control.m6.int.col.kind'), render: (r) => word('control.m6.int.kind.', r.kind) },
-    { key: 'name', header: t('control.m6.int.col.name'), render: (r) => <span className="break-all">{r.name}</span> },
-    { key: 'state', header: t('control.m6.int.col.state'), render: (r) => word('control.m6.int.state.', r.state) },
+    {
+      key: 'name',
+      header: t('control.m6.int.col.name'),
+      render: (r) => (
+        <span className="flex flex-col gap-0.5">
+          <span className="font-medium text-slate">{serviceName(r.name)}</span>
+          {serviceName(r.name) !== r.name && <span className="break-all font-mono text-xs text-slate/70">{r.name}</span>}
+        </span>
+      ),
+    },
+    { key: 'state', header: t('control.m6.int.col.state'), render: (r) => <StatusChip tone={STATE_TONE[r.state] ?? 'off'}>{word('control.m6.int.state.', r.state)}</StatusChip> },
     { key: 'key', header: t('control.m6.int.col.key'), render: (r) => (r.keyLast4 ? <code className="text-xs">{t('control.m6.int.last4', { last4: r.keyLast4 })}</code> : '') },
     {
       key: 'tested',
       header: t('control.m6.int.col.tested'),
-      render: (r) => (r.testedAt ? <span>{t(r.testOk ? 'control.m6.int.passed' : 'control.m6.int.failed')} · <time dateTime={r.testedAt}>{when.format(new Date(r.testedAt))}</time></span> : r.test ? t('control.m6.never') : t('control.m6.int.noTest')),
+      render: (r) => (r.testedAt ? <span className="flex flex-wrap items-center gap-1"><StatusChip tone={r.testOk ? 'ok' : 'fault'}>{t(r.testOk ? 'control.m6.int.passed' : 'control.m6.int.failed')}</StatusChip><time dateTime={r.testedAt}>{when.format(new Date(r.testedAt))}</time></span> : r.test ? t('control.m6.never') : t('control.m6.int.noTest')),
     },
     {
       key: 'act',
@@ -77,26 +91,50 @@ export function IntegrationsPanel() {
     },
   ];
 
+  const all = rows ?? [];
+  const failedTest = (r: Row) => r.state === 'failed' || (r.testedAt !== null && r.testOk === false);
+  const neverTested = (r: Row) => r.test !== null && r.testedAt === null;
+  const notSet = (r: Row) => r.state === 'not_set';
+  const needs = all.filter((r) => failedTest(r) || neverTested(r) || notSet(r));
+  const shown = tab === 'attention' ? needs : all;
+  const stats: Stat[] = rows
+    ? [
+        { id: 'services', label: t('control.m6.int.stat.services'), value: String(all.length), note: t('control.m6.int.stat.services.note'), tone: 'info', href: '/control/integrations' },
+        { id: 'on', label: t('control.m6.int.stat.on'), value: String(all.filter((r) => r.state === 'on').length), note: t('control.m6.int.stat.on.note'), tone: 'ok', href: '/control/integrations' },
+        { id: 'failed', label: t('control.m6.int.stat.failed'), value: String(all.filter(failedTest).length), note: t('control.m6.int.stat.failed.note'), tone: all.some(failedTest) ? 'fault' : 'ok', href: '/control/integrations?tab=attention' },
+        { id: 'untested', label: t('control.m6.int.stat.untested'), value: String(all.filter(neverTested).length), note: t('control.m6.int.stat.untested.note'), tone: all.some(neverTested) ? 'watch' : 'ok', href: '/control/integrations?tab=attention' },
+        { id: 'notSet', label: t('control.m6.int.stat.notSet'), value: String(all.filter(notSet).length), note: t('control.m6.int.stat.notSet.note'), tone: all.some(notSet) ? 'watch' : 'ok', href: '/control/integrations?tab=attention' },
+      ]
+    : [];
+  const tabs = [
+    { id: 'all', label: t('control.m6.int.tab.all') },
+    { id: 'attention', label: t('control.m6.int.tab.attention'), count: needs.length, tone: 'watch' as const },
+  ];
+
   return (
     <section lang={lang} data-integrations className="flex flex-col gap-4">
+      {rows && <StatStrip stats={stats} label={t('control.m6.int.stat.aria')} />}
+      <ConsoleTabs tabs={tabs} active={tab} base="/control/integrations" label={t('control.m6.int.tabs.aria')} />
       {note && (
         <p role={note.ok ? 'status' : 'alert'} className={`rounded-md border-2 bg-white px-4 py-3 text-sm font-bold ${note.ok ? 'border-emerald-text text-emerald-text' : 'border-red-600 text-red-800'}`}>
           {t(note.ok ? 'control.m6.int.testOk' : 'control.m6.int.testBad', { name: note.name })}
         </p>
       )}
-      <Table
-        columns={columns}
-        rows={rows ?? []}
-        getRowId={(r) => r.id}
-        state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
-        errorMessage={t('control.m6.loadError')}
-        retryAction={
-          <button type="button" className={TAP} onClick={() => void load()}>
-            {t('control.m6.retry')}
-          </button>
-        }
-        emptyTitle={t('control.m6.int.empty')}
-      />
+      <Panel id="int-list" title={t(tab === 'attention' ? 'control.m6.int.tab.attention' : 'control.m6.int.title')} meta={t('control.m6.int.stat.services.note')} flush>
+        <Table
+          columns={columns}
+          rows={shown}
+          getRowId={(r) => r.id}
+          state={rows === null && !failed ? 'loading' : failed ? 'error' : 'ready'}
+          errorMessage={t('control.m6.loadError')}
+          retryAction={
+            <button type="button" className={TAP} onClick={() => void load()}>
+              {t('control.m6.retry')}
+            </button>
+          }
+          emptyTitle={t(tab === 'attention' ? 'control.m6.int.nothingToDo' : 'control.m6.int.empty')}
+        />
+      </Panel>
     </section>
   );
 }

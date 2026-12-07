@@ -21,7 +21,7 @@ export const controlNav: NavItem[] = [
   { label: 'Apps', href: '/control/apps' },
   { label: 'Family app', href: '/control/family' },
   { label: 'AI', href: '/control/ai' },
-  { label: 'Support', href: '/control/support' },
+  { label: 'Support', href: '/control/tickets' }, // C575: straight to the queue, so the menu marks Support (the old /control/support redirects)
   { label: 'Audit Logs', href: '/control/audit-logs' },
   { label: 'System Settings', href: '/control/system-settings' },
 ];

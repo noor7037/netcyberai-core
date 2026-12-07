@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { AiControls } from '@/components/control/ai/AiControls';
+import { AI_TABS } from '@/components/control/ai/ai-tabs';
+import { pickTab } from '@/components/control/console/Console';
 import { LatencyTiles } from '@/components/control/ai/LatencyTiles';
 import { TutorUseTiles } from '@/components/control/ai/TutorUseTiles';
 import { loadTutorUse } from '@/lib/ai/tutor-use';
@@ -12,6 +14,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // Control → AI (docs/family-app/10 §3, C249): the AI services and their clearance for children's words, each
 // service's key (write-only: its last four characters, who saved it and when), the features with their service,
@@ -21,21 +24,20 @@ import { pageWords } from '@/components/app-shell/page-words';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AiControlPage() {
+export default async function AiControlPage({ searchParams }: { searchParams?: Record<string, string | string[] | undefined> }) {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   const strong = session?.aal === 'aal2';
   // The layout has already refused anyone but the founder; this runs as nca_super.
   const data = session && strong ? await withTenantContext(session, async (db) => ({ ...(await loadAiOverview(db)), routing: await loadAiRouting(db), latency: await loadLatencyTiles(db), tutorUse: await loadTutorUse(db) })) : null;
+  const tab = pickTab(searchParams?.tab, AI_TABS);
   const { latency, tutorUse, ...overview } = data ?? { latency: null, tutorUse: null };
   return (
     <ModulePage
       title={t(lang, 'control.ai.title')}
       purpose={t(lang, 'control.ai.purpose')}
       about={t(lang, 'control.ai.about')}
-      icon="sparkle"
-      tone="grape"
-      eyebrow={t(lang, 'group.control')}
+      {...controlHeader('/control/ai', lang)}
       headerLang={lang}
       more={
         <Link href="/control/ai/lab" data-ai-lab-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
@@ -51,9 +53,18 @@ export default async function AiControlPage() {
       }
     >
       <WordsProvider words={pageWords(lang, '/control/ai')}>
-      {tutorUse && <TutorUseTiles use={tutorUse} lang={lang} />}
-      {latency && <LatencyTiles tiles={latency} lang={lang} />}
-      {data && <AiControls initial={{ ...(overview as Omit<typeof data, 'latency' | 'tutorUse'>), providerChoices: providerChoices() }} />}
+      {data && (
+        <AiControls
+          tab={tab}
+          initial={{ ...(overview as Omit<typeof data, 'latency' | 'tutorUse'>), providerChoices: providerChoices() }}
+          usageTop={
+            <>
+              {tutorUse && <TutorUseTiles use={tutorUse} lang={lang} />}
+              {latency && <LatencyTiles tiles={latency} lang={lang} />}
+            </>
+          }
+        />
+      )}
       </WordsProvider>
     </ModulePage>
   );

@@ -811,6 +811,8 @@ const messageTemplatesDone = async () => {
 // screen says so in plain words, nothing can be saved, and Meta's webhook address does not exist yet.
 let whatsappSeen = null;
 const whatsappAccount = async (page) => {
+  // The keys are typed on the Credentials tab.
+  await page.goto(`${base}/control/whatsapp?tab=credentials`, { waitUntil: 'networkidle' });
   await page.locator('[data-whatsapp-account]').waitFor({ timeout: 20000 });
   const noKey = await page.locator('[data-wa-no-key]').count();
   await page.locator('#wa-phoneNumberId').fill('106540352242922');
@@ -1157,13 +1159,16 @@ const clearCost = async () => {
 const messagingCost = async (page) => {
   await clearCost();
   budgetsBefore = (await db.pg.query(`select school_id, monthly_budget_paise from schools`)).rows;
-  await page.reload({ waitUntil: 'networkidle' });
+  // The rate form is on the Rates tab and the schools' limits on the Limits tab.
+  await page.goto(`${base}/control/messaging-cost?tab=rates`, { waitUntil: 'networkidle' });
   await page.locator('[data-cost-rate-form]').waitFor({ timeout: 20000 });
   await page.locator('#rate-rupees').fill('0.11');
   await page.locator('#rate-source').fill('https://developers.facebook.com/docs/whatsapp/pricing?harness-7o');
   await page.locator('[data-cost-rate-add]').click();
   await page.waitForFunction(() => /Added/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const school = page.locator('[data-cost-school]').first();
+  await school.waitFor({ timeout: 20000 });
   await school.locator('input').nth(0).fill('500');
   await school.locator('input').nth(1).fill('Agreed with the principal.');
   await school.locator('[data-cost-budget-save]').click();
@@ -1883,6 +1888,9 @@ const billingPlans = async (page) => {
   await page.locator('#plan-grace').fill('10');
   await page.locator('[data-billing-plan-save]').click();
   await page.waitForFunction(() => /plan is added/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
+  // The plans and the schools are two tabs (C576): the price is read on the plans tab, then the schools tab is opened.
+  const price = await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent();
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
   const school = page.locator(`[data-billing-school="${SCHOOL}"]`);
   await school.locator('[data-billing-pay]').click();
   await page.locator(`#pay-amount-${SCHOOL}`).fill('12500');
@@ -1896,7 +1904,7 @@ const billingPlans = async (page) => {
   billingSeen = {
     paidNote,
     access: await school.locator('dd', { hasText: /^Full access$/ }).count(),
-    price: await page.locator(`[data-billing-plan="${BILLING_PLAN}"] [data-billing-price]`).textContent(),
+    price,
     state: await school.locator('[data-billing-state]').getAttribute('data-billing-state'),
     payments: await school.locator('[data-billing-payment]').count(),
     payment: await school.locator('[data-billing-payment]').first().textContent(),
@@ -1996,15 +2004,17 @@ const costMonth = async (page) => {
       ${row(6, 'sent', false, at(`${thisMonthStarts} - interval '2 days'`))};
     insert into communication_log (school_id, to_phone, channel, template_name, billing_category, billable, est_cost_paise, gst_paise, cost_basis, status, dedupe_key, provider_used, purpose, created_at) values
       ('${SCHOOL}', '+919000000001', 'whatsapp', 'class_notice', 'utility', false, 0, 0, 'not_billable', 'blocked_budget', 'harness-8f-7', 'platform_default', 'operational_communication', ${at(`${thisMonthStarts} - interval '1 day'`)});`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(`${base}/control/messaging-cost?tab=limits`, { waitUntil: 'networkidle' });
   const form = page.locator('[data-cost-school]').filter({ hasText: 'Illustrative Public School' });
   await form.locator('input').nth(0).fill('9');
   await form.locator('input').nth(1).fill('harness-8f: a made-up limit.');
   await form.locator('[data-cost-budget-save]').click();
   await page.waitForFunction(() => /limit is set/.test(document.querySelector('[data-cost-note]')?.textContent ?? ''), null, { timeout: 20000 });
-  // Read at once, with no waiting: the list drawn on the server and the line beside the form.
-  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
+  // Read at once, with no waiting: the line beside the form, then the list drawn on the server (the Spend tab).
   const limitBelow = await form.locator('p').nth(1).textContent();
+  await page.locator('[data-console-tab="spend"]').click();
+  await page.locator(`[data-cost-list-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
+  const limitAbove = await page.locator(`[data-cost-list-row="${SCHOOL}"] td`).first().textContent();
   // One step back and one forward by the links, which change the month without loading the page afresh: each time the
   // month switch must name the month now shown, or "Show month" would jump back to the month it still names.
   const thisMonth = await page.locator('[data-cost-month]').getAttribute('data-cost-month');
@@ -2019,6 +2029,16 @@ const costMonth = async (page) => {
   await page.locator(`[data-cost-month="${month}"]`).waitFor({ timeout: 20000 });
   await page.waitForLoadState('networkidle');
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), page.locator('[data-cost-export]').click()]);
+  const spendView = {
+    address: new URL(page.url()).search,
+    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
+    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
+    sentences: await page.locator('[data-cost-counts]').count(),
+    limitNote: await page.locator('[data-cost-limit-then]').count(),
+  };
+  // Six months of each school's spend is on its own tab.
+  await page.locator('[data-console-tab="trend"]').click();
+  await page.locator(`[data-cost-history-row="${SCHOOL}"]`).waitFor({ timeout: 20000 });
   costMonthSeen = {
     month,
     limitAbove,
@@ -2026,11 +2046,7 @@ const costMonth = async (page) => {
     thisMonth,
     pickerEarlier,
     pickerLater,
-    address: new URL(page.url()).search,
-    rows: await page.locator('[data-cost-list-row]').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('th, td')].map((c) => c.textContent.trim()))),
-    flags: await page.locator('[data-cost-flag]').evaluateAll((els) => els.map((e) => e.getAttribute('data-cost-flag'))),
-    sentences: await page.locator('[data-cost-counts]').count(),
-    limitNote: await page.locator('[data-cost-limit-then]').count(),
+    ...spendView,
     history: await page.locator(`[data-cost-history-row="${SCHOOL}"] td`).allTextContents(),
     later: await page.locator('[data-cost-month-later]').count(),
     fileName: download.suggestedFilename(),
@@ -2091,7 +2107,8 @@ const clearMonitoring = async () => {
     delete from fees_ledger where gateway_order_id = '${MONITORING_KEY}-due';
     set session_replication_role = origin;`);
 };
-const readMonitoring = async (page) => ({
+const monitoringAt = (tab) => `${base}/control/monitoring${tab === 'health' ? '' : `?tab=${tab}`}`;
+const readMonitoringTab = async (page) => ({
   facts: Object.fromEntries(await page.locator('[data-monitoring-fact]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-fact'), Number(e.querySelector('dd').textContent.replace(/,/g, ''))]))),
   states: Object.fromEntries(await page.locator('[data-monitoring-section]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-section'), e.getAttribute('data-monitoring-state')]))),
   groups: Object.fromEntries(await page.locator('[data-monitoring-group]').evaluateAll((els) => els.map((e) => [e.getAttribute('data-monitoring-group'), e.textContent]))),
@@ -2099,6 +2116,21 @@ const readMonitoring = async (page) => ({
   todo: await page.locator('[data-monitoring-do]').evaluateAll((els) => els.map((e) => e.getAttribute('data-monitoring-do'))),
   text: await page.locator('[data-monitoring]').innerText(),
 });
+// The page shows one view at a time (Health, Jobs, Messages, Schools): read each and put them together.
+const readMonitoring = async (page) => {
+  const all = { facts: {}, states: {}, groups: {}, missing: [], todo: [], text: '' };
+  for (const tab of ['health', 'jobs', 'messages', 'schools']) {
+    await page.goto(monitoringAt(tab), { waitUntil: 'networkidle' });
+    const one = await readMonitoringTab(page);
+    Object.assign(all.facts, one.facts);
+    Object.assign(all.states, one.states);
+    Object.assign(all.groups, one.groups);
+    all.missing.push(...one.missing);
+    all.todo.push(...one.todo);
+    all.text += `\n${one.text}`;
+  }
+  return all;
+};
 const monitoringProblems = async (page) => {
   await clearMonitoring();
   monitoringSeen = null;
@@ -2125,6 +2157,7 @@ const monitoringProblems = async (page) => {
       ('${SCHOOL}', '${STUDENT}', 100000, 0, 100000, (now() at time zone 'Asia/Kolkata')::date + 30, '${MONITORING_KEY}-due', now() - interval '6 days');`);
   await page.reload({ waitUntil: 'networkidle' });
   const after = await readMonitoring(page);
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   const dead = (await db.pg.query(`select job_id from jobs where idempotency_key = $1`, [`${MONITORING_KEY}-dead`])).rows[0].job_id;
   const line = page.locator(`[data-monitoring-job="${dead}"]`);
   const errorShown = await line.locator('[data-monitoring-job-error]').textContent();
@@ -2933,7 +2966,7 @@ const monitoringSchoolChecks = async (page) => {
       ('early_warning.nightly', '{}', 'early_warning.nightly:${SCHOOL}:' || ${SCHOOL_CHECKS_NIGHT}, '${SCHOOL}', 'succeeded', 1, 5, now() - interval '9 hours', null),
       ('early_warning.nightly', '{}', 'early_warning.nightly:b0000000-0000-4000-8000-000000000002:' || ${SCHOOL_CHECKS_NIGHT}, 'b0000000-0000-4000-8000-000000000002', 'dead', 5, 5, now() - interval '8 hours', 'early_warning.nightly: the check was refused (not_allowed)');
     set session_replication_role = origin;`);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle' });
   const block = page.locator('[data-monitoring-school-checks]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3054,7 +3087,7 @@ const removeMaskedInvite = () => db.pg.exec(`set session_replication_role = repl
 const monitoringMasked = async (page) => {
   await removeMaskedInvite();
   await db.pg.query(`insert into staff_invitations (invitation_id, school_id, email, email_key, display_name, role, status, source, invited_by) values ($1, $2, $3, $3, 'Harness Staff', 'teacher', 'needs_founder', 'staff', $4)`, [MASKED_INVITE, SCHOOL, MASKED_EMAIL, PEOPLE.principal.sub]);
-  const res = await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
+  const res = await page.goto(monitoringAt('schools'), { waitUntil: 'networkidle', timeout: 90000 });
   const sent = res ? await res.text() : '';
   const line = page.locator('[data-monitoring-invitation]', { hasText: 'h…@staff.example' });
   await line.first().waitFor({ timeout: 30000 });
@@ -3453,10 +3486,10 @@ const controlBoardsDone = async () => {
 };
 // Control → a school → Exams: the founder records the school's board.
 // W13: the four read-only school tabs; each waits for its panel's table, tiles or empty state before the picture.
-const controlSchoolTab = (name) => async (page) => {
-  await page.getByRole('tab', { name }).click();
+// The school page's tabs are links (?tab=…&sub=…, C576): the flow opens the address, so this only waits for the panel.
+const controlSchoolTab = () => async (page) => {
   await page.waitForLoadState('networkidle');
-  await page.locator('[role="tabpanel"] table, [role="tabpanel"] h2, [role="tabpanel"] h3').first().waitFor({ timeout: 20000 });
+  await page.locator('main table, main h2, main h3').first().waitFor({ timeout: 20000 });
 };
 // W15-D: Control → a school → Modules & access, the Exams row's AI marking page limit: the plan's number beside the
 // school's own (set by hand). Seeds an Exams row with its own number and a plan number, and puts both back.
@@ -3474,7 +3507,6 @@ const controlSchoolAiPages = async (page) => {
     [SCHOOL]
   );
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   const block = page.locator('[data-ai-pages-limit]');
   await block.waitFor({ timeout: 20000 });
   await block.scrollIntoViewIfNeeded();
@@ -3490,7 +3522,6 @@ const controlSchoolAiPagesDone = async () => {
 const controlSchoolBoard = async (page) => {
   await clearGrading();
   await page.reload({ waitUntil: 'networkidle' });
-  await page.getByRole('tab', { name: 'Exams' }).click();
   await page.locator('[data-school-board]').waitFor({ timeout: 15000 });
   await page.locator('#school-board').selectOption('cisce');
   await page.locator('[data-school-board-save]').click();
@@ -5930,16 +5961,19 @@ const trialControl = async (page) => {
   await school.locator('[data-billing-trial-extend-save]').click();
   await page.waitForFunction(() => /free month is extended/.test(document.querySelector('[data-billing-note]')?.textContent ?? ''), null, { timeout: 20000 });
   await school.locator('[data-billing-trial-event="extended"]').waitFor({ timeout: 20000 });
+  // The schools, the free months and the plans are three tabs (C576): each part is read on its own tab.
+  const cardLine = await school.locator('[data-billing-school-trial]').textContent();
+  const events = await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join());
+  const panel = await school.locator('[data-billing-trial-panel]').textContent();
+  await page.goto(new URL('/control/billing-plans?tab=trials', page.url()).href, { waitUntil: 'networkidle' });
+  const listLine = await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent();
+  await page.goto(new URL('/control/billing-plans?tab=plans', page.url()).href, { waitUntil: 'networkidle' });
   const growth = page.locator('[data-billing-plan="growth"]');
-  trialSeen = {
-    prefilled,
-    listLine: await page.locator(`[data-billing-trial="${SCHOOL}"] [data-billing-trial-line]`).textContent(),
-    cardLine: await school.locator('[data-billing-school-trial]').textContent(),
-    events: await school.locator('[data-billing-trial-event]').evaluateAll((els) => els.map((e) => e.getAttribute('data-billing-trial-event')).join()),
-    panel: await school.locator('[data-billing-trial-panel]').textContent(),
-    growthFeatures: await growth.locator('[data-billing-features]').textContent(),
-    growthCard: await growth.textContent(),
-  };
+  const growthFeatures = await growth.locator('[data-billing-features]').textContent();
+  const growthCard = await growth.textContent();
+  trialSeen = { prefilled, listLine, cardLine, events, panel, growthFeatures, growthCard };
+  await page.goto(new URL('/control/billing-plans', page.url()).href, { waitUntil: 'networkidle' });
+  await school.locator('[data-billing-trial-open]').click();
   await school.locator('[data-billing-trial-panel]').scrollIntoViewIfNeeded();
 };
 const trialControlDone = async () => {
@@ -6416,7 +6450,7 @@ const viewAsDone = async (page) => {
   const started = (await db.pg.query(`select i.target_user_id, i.target_school_id, i.reason, i.ended_at, u.display_name from impersonation_sessions i join users u on u.user_id = i.target_user_id where i.actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   await page.locator('[data-view-as-end]').click();
   await page.waitForURL(/\/control\/schools\//, { timeout: 30000 });
-  await page.locator('[data-school-people]').waitFor({ timeout: 20000 });
+  await page.locator('[data-onb-stage]').waitFor({ timeout: 20000 });
   const ended = (await db.pg.query(`select ended_at from impersonation_sessions where actor_user_id = $1`, [PEOPLE.founder.sub])).rows;
   const audit = (await db.pg.query(`select event_action from audit_log where school_id = $1 and event_action in ('ImpersonationStarted', 'ImpersonationEnded') and occurred_at > now() - interval '5 minutes' order by audit_id desc limit 2`, [SCHOOL])).rows.map((r) => r.event_action);
   await clearViewAs();
@@ -6583,7 +6617,6 @@ const skipAndCheck = (who, thenEnglish = false) => async (page) => {
   await page.context().addCookies([seenAllCookie(who)]);
 };
 const openModulesTab = async (page) => {
-  await page.getByRole('tab', { name: 'Modules & access' }).click();
   await page.locator('[data-module-off]').first().waitFor({ state: 'attached', timeout: 15000 });
 };
 // A module switched off for the school (C140): its page shows the "module off" state.
@@ -6747,6 +6780,8 @@ const menuState = (page) =>
       hscroll: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
+// Control's sidebar is narrower (208 px) than the school app's (256 px), C576.
+const railPx = (page) => (new URL(page.url()).pathname.startsWith('/control') ? 208 : 256);
 const menuToggle = async (page) => {
   const phone = page.viewportSize().width < 768;
   const button = page.locator('[data-shell-menu-button]');
@@ -6799,7 +6834,7 @@ const menuToggle = async (page) => {
     await page.waitForTimeout(150);
     await open();
   } else {
-    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== 256 || st.mainLeft !== 256) menuFail('on a wide screen it starts with the sidebar shown', st);
+    if (st.label !== 'Hide menu' || st.expanded !== 'true' || !st.sidebar || st.sidebar.width !== railPx(page) || st.mainLeft !== railPx(page)) menuFail('on a wide screen it starts with the sidebar shown', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6825,7 +6860,7 @@ const menuToggle = async (page) => {
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256) menuFail('with the store refusing, the button did not show the sidebar', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page)) menuFail('with the store refusing, the button did not show the sidebar', st);
     await button.click();
     await page.waitForTimeout(250);
     st = await menuState(page);
@@ -6843,7 +6878,7 @@ const menuToggleDone = async (page) => {
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
     const st = await menuState(page);
-    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== 256 || st.stored !== null) menuFail('the sidebar was not shown again', st);
+    if (st.label !== 'Hide menu' || !st.sidebar || st.mainLeft !== railPx(page) || st.stored !== null) menuFail('the sidebar was not shown again', st);
   }
 };
 // Settings, as the principal: the school's name changed and saved (the bar follows with no reload, one audit row by
@@ -7139,7 +7174,7 @@ const am6Monitor = (hindi) => async (page) => {
     `insert into jobs (school_id, type, idempotency_key, status, attempts, max_attempts, last_error, completed_at, updated_at) values ($1, 'marking.mark', $2, 'dead', 3, 3, $3, now() - interval '25 minutes', now() - interval '25 minutes')`,
     [SCHOOL, AM6_JOB_KEY, 'The AI provider did not accept the request: the key was refused (401)']
   );
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(monitoringAt('jobs'), { waitUntil: 'networkidle' });
   await page.locator('[data-monitoring-section="marking"]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
   const seen = await page.evaluate(() => {
@@ -7375,22 +7410,37 @@ const w16b4Done = async () => {
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
-  await page.reload({ waitUntil: 'networkidle' });
+  // C576: the page is in tabs; each part of the check opens the tab it is on.
+  const tab = async (id) => {
+    await page.goto(new URL(`/control/ai?tab=${id}`, page.url()).href, { waitUntil: 'networkidle' });
+  };
+  await tab('usage');
   await page.locator('[data-ai-ledger]').waitFor({ timeout: 20000 });
   if (hindi) await speak('हिन्दी')(page);
-  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
-  // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
-  const seen = await page.evaluate((profile) => ({
-    route: [...document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-slot]`)].length,
-    promote: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-promote]`).length,
-    revisions: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-revision]`).length,
-    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
-    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+  const usage = await page.evaluate(() => ({
     fellBack: document.querySelectorAll('[data-ai-request-fellback="yes"]').length,
     requests: document.querySelectorAll('[data-ai-request]').length,
     cost: document.querySelectorAll('[data-ai-ledger-cost="unknown"]').length,
+  }));
+  await tab('services');
+  await page.locator('[data-ai-providers]').waitFor({ timeout: 20000 });
+  const services = await page.evaluate(() => ({
+    openai: document.querySelector('[data-ai-provider="openai"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
+    anthropic: document.querySelector('[data-ai-provider="anthropic"] [data-ai-provider-state]')?.getAttribute('data-ai-provider-state'),
     keys: [...document.querySelectorAll('[data-ai-key-meta]')].map((e) => e.textContent ?? ''),
+  }));
+  await tab('features');
+  await page.locator(`[data-ai-profile="${G3.profile}"]`).waitFor({ timeout: 20000 });
+  // C575: the route editor folds behind "Change"; open it first.
+  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-edit] > summary`).click();
+  await page.locator(`[data-ai-profile="${G3.profile}"] [data-ai-revisions] summary`).click();
+  // W6-C (C397): the slots are always on the card, one "provider · model" drop-down each.
+  const features = await page.evaluate((profile) => ({
+    route: [...document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-slot]`)].length,
+    promote: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-promote]`).length,
+    revisions: document.querySelectorAll(`[data-ai-profile="${profile}"] [data-ai-revision]`).length,
   }), G3.profile);
+  const seen = { ...features, ...services, ...usage };
   // Two attempts written together are one request; the skipped one stands alone (no Primary attempt beside it).
   if (seen.route !== 2 || seen.promote !== 1 || seen.revisions < 3 || seen.openai !== 'circuit_open' || seen.anthropic !== 'degraded' || seen.fellBack !== 1 || seen.requests !== 4 || seen.cost !== 2 || seen.keys.some((k) => k.includes('harness')))
     throw new Error(`Control → AI: ${JSON.stringify(seen)}`);
@@ -7428,7 +7478,7 @@ const SCREENS = [
   ['principal', 'app-student-empty', `/app/students/${STUDENT_NO_GUARDIAN}`],
   ['principal', 'app-student-empty-hindi', `/app/students/${STUDENT_NO_GUARDIAN}`, speak('हिन्दी'), backToEnglish],
   ['principal', 'app-settings-hindi', '/app/settings', speak('हिन्दी'), backToEnglish],
-  ['founder', 'control-modules', `/control/schools/${SCHOOL}`, openModulesTab],
+  ['founder', 'control-modules', `/control/schools/${SCHOOL}?tab=settings`, openModulesTab],
   ['principal', 'app-module-off', '/app/attendance', attendanceOff, attendanceOn],
   ['founder', 'control-messaging-cost', '/control/messaging-cost', messagingCost, messagingCostDone],
   ['founder', 'control-whatsapp', '/control/whatsapp', whatsappAccount, whatsappAccountDone],
@@ -7506,18 +7556,18 @@ const SCREENS = [
   ['parent', 'family-home', '/parent', familyHome, familyHomeDone],
   ['founder', 'control-schools', '/control/schools'],
   ['founder', 'control-school', `/control/schools/${SCHOOL}`],
-  ['founder', 'control-school-students', `/control/schools/${SCHOOL}`, controlSchoolTab('Students')],
-  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}`, controlSchoolTab('Staff')],
-  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}`, controlSchoolTab('Attendance')],
-  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}`, controlSchoolTab('Fees')],
-  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}`, controlSchoolAiPages, controlSchoolAiPagesDone],
+  ['founder', 'control-school-students', `/control/schools/${SCHOOL}?tab=people`, controlSchoolTab('Students')],
+  ['founder', 'control-school-staff', `/control/schools/${SCHOOL}?tab=people&sub=staff`, controlSchoolTab('Staff')],
+  ['founder', 'control-school-attendance', `/control/schools/${SCHOOL}?tab=attendance`, controlSchoolTab('Attendance')],
+  ['founder', 'control-school-fees', `/control/schools/${SCHOOL}?tab=fees`, controlSchoolTab('Fees')],
+  ['founder', 'control-school-ai-pages', `/control/schools/${SCHOOL}?tab=settings`, controlSchoolAiPages, controlSchoolAiPagesDone],
   ['founder', 'control-audit-logs', '/control/audit-logs'],
   ['founder', 'control-system-settings', '/control/system-settings'],
   // W21-M6: the three Control pages that were stubs, now acting.
   ['founder', 'control-analytics', '/control/analytics'],
   ['founder', 'control-compliance', '/control/compliance'],
   ['founder', 'control-integrations', '/control/integrations'],
-  ['founder', 'control-view-as', `/control/schools/${SCHOOL}`, viewAs, viewAsDone],
+  ['founder', 'control-view-as', `/control/schools/${SCHOOL}?tab=people&sub=logins`, viewAs, viewAsDone],
   ['founder', 'control-users', '/control/users'],
   ['founder', 'control-onboarding', '/control/onboarding'],
   ['founder', 'control-leads', '/control/leads'],
@@ -7566,7 +7616,7 @@ const SCREENS = [
   ['principal', 'app-proxy-rows', '/app/proxy?show=needs-cover', proxyRows, proxyRowsDone],
   // p5-8d end
   // p5-8e begin
-  ['founder', 'control-billing-plans', '/control/billing-plans', billingPlans, billingPlansDone],
+  ['founder', 'control-billing-plans', '/control/billing-plans?tab=plans', billingPlans, billingPlansDone],
   ['principal', 'app-paid-until', '/app/my-day', schoolInGrace, schoolInGraceDone],
   // p5-8e end
   // p5-8f begin
@@ -7624,8 +7674,8 @@ const SCREENS = [
   ['principal', 'app-exams-scheme', '/app/exams/scheme', gradingScheme, gradingSchemeDone],
   ['principal', 'app-exams-scheme-cisce', '/app/exams/scheme', gradingCisce, gradingCisceDone],
   ['founder', 'control-boards', '/control/boards', controlBoards, controlBoardsDone],
-  ['founder', 'control-school-board', `/control/schools/${SCHOOL}`, controlSchoolBoard, controlSchoolBoardDone],
-  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}`, controlSchoolStepUp, controlSchoolStepUpDone],
+  ['founder', 'control-school-board', `/control/schools/${SCHOOL}?tab=academics`, controlSchoolBoard, controlSchoolBoardDone],
+  ['founder', 'control-school-stepup', `/control/schools/${SCHOOL}?tab=people&sub=logins`, controlSchoolStepUp, controlSchoolStepUpDone],
   // p6-9a end
   // aj-2 begin
   ['principal', 'aj2-settings-exam-types', '/app/settings', aj2Settings, aj2SettingsDone],
@@ -7675,7 +7725,7 @@ const SCREENS = [
   ['teacher', 'teacher-early-warning-marks', '/app/early-warning', earlyWarningMarksTeacher, earlyWarningMarksTeacherDone],
   // p6-9f end
   // c212-pricing begin
-  ['founder', 'control-billing-plan-form', '/control/billing-plans', pricingForm, pricingFormDone],
+  ['founder', 'control-billing-plan-form', '/control/billing-plans?tab=plans', pricingForm, pricingFormDone],
   ['founder', 'control-billing-terms', '/control/billing-plans', pricingTerms, pricingTermsDone],
   // c212-pricing end
   // p7-10a begin
@@ -7772,7 +7822,7 @@ const SCREENS = [
   ['teacher', 'shell-menu-toggle-teacher', '/app/my-day', menuToggle, menuToggleDone],
   ['principal', 'brand-app-settings', '/app/settings', settingsBranding, settingsBrandingDone],
   ['teacher', 'brand-teacher-settings', '/app/settings', teacherNoBranding, teacherNoBrandingDone],
-  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}`, controlBranding, controlBrandingDone],
+  ['founder', 'brand-control-school', `/control/schools/${SCHOOL}?tab=settings&sub=branding`, controlBranding, controlBrandingDone],
   ['parent', 'brand-family', '/parent', familyBranded, familyBrandedDone],
   // c235-b end
   // c235d begin
@@ -7802,12 +7852,12 @@ const SCREENS = [
   ['founder', 'control-ai', '/control/ai', controlAi(false), g3PutBack],
   ['founder', 'control-ai-hindi', '/control/ai', controlAi(true), async (page) => { await g3PutBack(); await backToEnglish(page); }],
   // w16-b4 begin
-  ['founder', 'control-ai-tutor-use', '/control/ai', w16b4Use, w16b4Done],
+  ['founder', 'control-ai-tutor-use', '/control/ai?tab=usage', w16b4Use, w16b4Done],
   // w16-b4 end
   // C386: the server voice's card (Reading aloud), its route editor open: only OpenAI and Google Cloud Text-to-Speech
   // are offered; Google Cloud Text-to-Speech listed as a provider of its own.
-  ['founder', 'control-ai-tts', '/control/ai', controlAiTts(false), async () => {}],
-  ['founder', 'control-ai-tts-hindi', '/control/ai', controlAiTts(true), async (page) => { await backToEnglish(page); }],
+  ['founder', 'control-ai-tts', '/control/ai?tab=features', controlAiTts(false), async () => {}],
+  ['founder', 'control-ai-tts-hindi', '/control/ai?tab=features', controlAiTts(true), async (page) => { await backToEnglish(page); }],
   // m1-3 end
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
@@ -7839,7 +7889,7 @@ const SCREENS = [
   // m2-12 begin
   // Control → Content (C286): the catalog import from a board's PDF (the form, filled; the reading itself needs a
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
-  ['founder', 'control-content-pdf-import', '/control/content', pdfImportForm],
+  ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
   // m2-12 end
   // am-3 begin

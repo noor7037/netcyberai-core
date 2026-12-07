@@ -9,7 +9,7 @@ import { HINDI_REVIEWED, isLang, isMessageKey, LANG_NAME, langCookieValue, readL
 import { AppShell } from '@/components/app-shell/AppShell';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
-import { controlShellGroups, toShellGroups } from '@/components/app-shell/shell-nav';
+import { controlNavKey, controlShellGroups, toShellGroups } from '@/components/app-shell/shell-nav';
 import { buildNavigation } from '@/lib/contracts/navigation';
 import { controlNav } from '@/lib/nav/nav-items';
 import { shellWords } from '@/components/app-shell/shell-words';
@@ -60,7 +60,7 @@ describe('message files', () => {
       ...SCHOOL_ROLES.map((r) => `role.${r}`),
       'role.super_admin',
       ...TICKET_STATUSES.map((s) => `search.ticket.status.${s}`),
-      ...controlNav.map((n) => `control.nav.${n.href === '/control' ? 'dashboard' : n.href.replace('/control/', '')}`),
+      ...controlNav.map((n) => controlNavKey(n.href)),
     ];
     for (const key of need) expect(isMessageKey(key), key).toBe(true);
   });
@@ -114,7 +114,9 @@ describe('the menu in the person’s language', () => {
   });
 
   it('Control menu in Hindi', () => {
-    const items = controlShellGroups(controlNav, undefined, 'hi')[0].items;
+    const groups = controlShellGroups(controlNav, undefined, 'hi');
+    expect(groups[0].label).toBe('सारांश');
+    const items = groups.flatMap((g) => g.items);
     expect(items.find((i) => i.href === '/control/schools')!.label).toBe('स्कूल');
     expect(items.find((i) => i.href === '/control')!.label).toBe('डैशबोर्ड');
   });

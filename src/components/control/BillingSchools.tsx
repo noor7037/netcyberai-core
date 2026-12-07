@@ -96,7 +96,7 @@ export function BillingSchools({ data, busy, send }: { data: BillingOverview; bu
   };
 
   return (
-    <section data-billing-schools className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
+    <section data-billing-schools className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4">
       <div className="flex flex-wrap items-center gap-x-1">
         <h2 className="text-lg font-bold">{t('billing.schools.title')}</h2>
         <InfoTip>{t('billing.schools.how')}</InfoTip>

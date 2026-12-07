@@ -12,6 +12,7 @@ import { ModulePage } from '@/components/app-ui/ModulePage';
 import { getLang } from '@/lib/i18n/server';
 import { WordsProvider } from '@/components/app-shell/Words';
 import { pageWords } from '@/components/app-shell/page-words';
+import { controlHeader } from '@/lib/nav/control-sections';
 
 // One application: details, decisions, the principal's invitation, the
 // jobs that carry it out, and every recorded step (C98).
@@ -55,8 +56,7 @@ export default async function ApplicationPage({ params }: { params: { applicatio
     <ModulePage
       title={app.school_name}
       purpose="Details, your decision and what has happened."
-      icon="admissions"
-      tone="turquoise"
+      {...controlHeader('/control/onboarding', lang)}
       eyebrow="School application"
       more={
         <>

@@ -113,7 +113,7 @@ export function FamilyPeopleView({ lang, people, q }: { lang: Lang; people: Fami
             <Input id="people-q" name="q" label={t(lang, 'control.people.search')} defaultValue={q.query} maxLength={100} helperText={t(lang, 'control.people.searchHelp')} />
           </div>
           <label htmlFor="people-offers" className="flex min-h-[44px] items-center gap-2 text-sm text-slate">
-            <input id="people-offers" type="checkbox" name="offers" value="1" defaultChecked={q.offersOnly} className="h-5 w-5" />
+            <input id="people-offers" type="checkbox" name="offers" value="1" defaultChecked={q.offersOnly} className="h-5 w-5 shrink-0" />
             {t(lang, 'control.people.offersOnly')}
           </label>
           <Button type="submit">{t(lang, 'control.people.searchButton')}</Button>

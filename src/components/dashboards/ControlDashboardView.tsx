@@ -55,6 +55,11 @@ export function ControlDashboardView({ data, schoolsTable, now = new Date(), lan
         </p>
       )}
 
+      {/* The schools list sits right under what needs attention: it is the founder's most used list. */}
+      <AppCard title="Schools" tone="sapphire">
+        {schoolsTable}
+      </AppCard>
+
       <section aria-label="Charts" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="flex flex-col gap-2">
           <AreaTrend title="Messages logged, last 14 days" seriesLabel="Messages" unit="count" tone="royal" points={live ? lastDays(data.dailySends.map((d) => ({ date: d.day, value: d.sent })), 14, 0, now) : []} emptyHint="Messages from live schools appear here once they start sending." />
@@ -100,9 +105,6 @@ export function ControlDashboardView({ data, schoolsTable, now = new Date(), lan
         ]}
       />
 
-      <AppCard title="Schools" tone="sapphire">
-        {schoolsTable}
-      </AppCard>
     </div>
   );
 }

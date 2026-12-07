@@ -45,17 +45,24 @@ async function jsonOrError(res: Response) {
   return data;
 }
 
+// `section` (the console's tabs, C576): which part of the page's long scroll to show. 'stage' is the stage stepper, the
+// pilot state and consent; 'flags' the feature flags; 'invite' the invitation form. Left out, every part shows as before.
+export type OnboardingSection = 'stage' | 'flags' | 'invite';
+
 export function SchoolOnboardingPanel({
   schoolId,
   initialStage,
   isPilot,
   pilotAllowOutbound,
+  section,
 }: {
   schoolId: string;
   initialStage: string;
   isPilot: boolean;
   pilotAllowOutbound: boolean;
+  section?: OnboardingSection;
 }) {
+  const shows = (s: OnboardingSection) => !section || section === s;
   const router = useRouter();
   const { t } = useWords();
   const [stage, setStage] = useState(initialStage);
@@ -81,8 +88,8 @@ export function SchoolOnboardingPanel({
   }
 
   useEffect(() => {
-    loadConsent();
-    loadFeatures();
+    if (shows('stage')) loadConsent();
+    if (shows('flags')) loadFeatures();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [schoolId]);
 
@@ -150,10 +157,12 @@ export function SchoolOnboardingPanel({
   return (
     <div className="flex flex-col gap-8">
       {/* The school's official name and logo (C235-B): set here while onboarding, shown in its screens at once. */}
-      <SchoolBrandingCard scope="control" schoolId={schoolId} />
+      {!section && <SchoolBrandingCard scope="control" schoolId={schoolId} />}
       {/* Onboarding at a glance (C230-D redesign): the nine stages as one stepper, the pilot state as two badges, and
           consent as one bar; the long notes moved to one quiet line each. */}
-      <section data-onb-stage className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
+      {shows('stage') && (
+      <>
+      <section data-onb-stage className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-white p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-base font-bold text-slate">{t('onb.stage.title')}</h3>
           {nextStage && (
@@ -179,7 +188,7 @@ export function SchoolOnboardingPanel({
       </section>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <section data-onb-pilot className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4">
+        <section data-onb-pilot className="flex flex-col gap-2 rounded-xl border border-slate/15 bg-white p-4">
           <div className="flex flex-wrap items-center gap-x-1">
             <h3 className="text-base font-bold text-slate">{t('onb.pilot.title')}</h3>
             <InfoTip>{t('onb.pilot.how')}</InfoTip>
@@ -190,7 +199,7 @@ export function SchoolOnboardingPanel({
           </div>
         </section>
 
-        <section data-onb-consent className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4">
+        <section data-onb-consent className="flex flex-col gap-2 rounded-xl border border-slate/15 bg-white p-4">
           <div className="flex items-baseline justify-between gap-2">
             <div className="flex flex-wrap items-center gap-x-1">
               <h3 className="text-base font-bold text-slate">{t('onb.consent.title')}</h3>
@@ -215,7 +224,11 @@ export function SchoolOnboardingPanel({
         </section>
       </div>
 
-      <section data-onb-flags>
+      </>
+      )}
+
+      {shows('flags') && (
+      <section data-onb-flags className="rounded-xl border border-slate/15 bg-white p-4">
         <div className="mb-2 flex flex-wrap items-center gap-x-1">
           <h3 className="text-base font-bold text-slate">{t('onb.flags.title')}</h3>
           <InfoTip>{t('onb.flags.how')}</InfoTip>
@@ -257,8 +270,10 @@ export function SchoolOnboardingPanel({
           </p>
         )}
       </section>
+      )}
 
-      <section data-onb-invite>
+      {shows('invite') && (
+      <section data-onb-invite className="rounded-xl border border-slate/15 bg-white p-4">
         <div className="mb-2 flex flex-wrap items-center gap-x-1">
           <h3 className="text-base font-bold text-slate">{t('onb.invite.title')}</h3>
           <InfoTip>{t('onb.invite.how')}</InfoTip>
@@ -284,8 +299,10 @@ export function SchoolOnboardingPanel({
         )}
       </section>
 
-      <SchoolPeoplePanel schoolId={schoolId} />
-      <PaymentRailsPanel scope="control" schoolId={schoolId} />
+      )}
+
+      {!section && <SchoolPeoplePanel schoolId={schoolId} />}
+      {!section && <PaymentRailsPanel scope="control" schoolId={schoolId} />}
     </div>
   );
 }

@@ -265,7 +265,7 @@ export function QualityLab({ initial }: { initial: LabData }) {
             <h2 className="text-lg font-bold">{t('control.ai.lab.table.title')}</h2>
             <div className="flex flex-wrap items-center gap-2">
               <label className="flex min-h-[44px] cursor-pointer items-center gap-2">
-                <input type="checkbox" className="h-5 w-5" checked={blind} onChange={(e) => setBlind(e.target.checked)} />
+                <input type="checkbox" className="h-5 w-5 shrink-0" checked={blind} onChange={(e) => setBlind(e.target.checked)} />
                 <span className="text-sm font-semibold">{t('control.ai.lab.table.blind')}</span>
               </label>
               <a data-lab-export-csv className={`${TAP} inline-flex items-center`} href={`/api/control/ai/lab?runId=${run.runId}&format=csv`} download>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useWords } from '@/components/app-shell/Words';
 import { InfoTip } from '@/components/app-ui/InfoTip';
 import { Input } from '@/components/ui/Input';
+import { Panel } from '@/components/control/console/Console';
 import { Select } from '@/components/ui/Select';
 import type { MessageKey } from '@/lib/i18n';
 
@@ -21,7 +22,8 @@ const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const today = () => new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
 
-export function CostControls() {
+// `section`: the rate form (Rates tab) or the schools' limits (Limits tab); the page picks one with ?tab=.
+export function CostControls({ section }: { section: 'rate' | 'budgets' }) {
   const { t, lang } = useWords();
   const router = useRouter();
   const [schools, setSchools] = useState<School[] | null>(null);
@@ -62,11 +64,10 @@ export function CostControls() {
     <div lang={lang} className="flex flex-col gap-5 text-sm text-slate">
       {note && <p role="status" data-cost-note className={`rounded-md px-3 py-2 font-semibold ${note.ok ? 'bg-off-white text-slate' : 'border border-red-800/30 text-red-800'}`}>{note.text}</p>}
 
-      <section data-cost-rate-form className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
-        <div className="flex flex-wrap items-center gap-x-1">
-          <h2 className="text-lg font-bold">{t('cost.add.title')}</h2>
-          <InfoTip>{t('cost.add.how')}</InfoTip>
-        </div>
+      {section === 'rate' && (
+      <div data-cost-rate-form>
+        <Panel id="cost-add" title={<span className="flex flex-wrap items-center gap-x-1">{t('cost.add.title')}<InfoTip>{t('cost.add.how')}</InfoTip></span>}>
+        <div className="flex flex-col gap-3">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <Select id="rate-category" label={t('cost.category')} value={rate.category} onChange={(e) => setRate({ ...rate, category: e.target.value })}>
             {CATEGORIES.map((c) => (
@@ -82,19 +83,21 @@ export function CostControls() {
         <button type="button" data-cost-rate-add disabled={busy || refreshing || rate.rateRupees.trim() === '' || !rate.source.trim()} className={`${PRIMARY} self-start`} onClick={() => void send({ action: 'rate', category: rate.category, rateRupees: Number(rate.rateRupees), gstPercent: Number(rate.gstPercent), source: rate.source, verifiedOn: rate.verifiedOn, effectiveFrom: rate.effectiveFrom }, 'cost.add.done')}>
           {t('cost.add.save')}
         </button>
-      </section>
-
-      <section data-cost-budgets className="flex flex-col gap-3 rounded-xl border border-slate/10 bg-white p-4">
-        <div className="flex flex-wrap items-center gap-x-1">
-          <h2 className="text-lg font-bold">{t('cost.budget.title')}</h2>
-          <InfoTip>{t('cost.budget.how')}</InfoTip>
         </div>
-        {schools && schools.length === 0 && <p className="rounded-md bg-off-white px-3 py-2">{t('cost.budget.none')}</p>}
-        <ul className="flex flex-col gap-3">
+        </Panel>
+      </div>
+      )}
+
+      {section === 'budgets' && (
+      <div data-cost-budgets>
+        <Panel id="cost-budgets" title={<span className="flex flex-wrap items-center gap-x-1">{t('cost.budget.title')}<InfoTip>{t('cost.budget.how')}</InfoTip></span>} flush>
+        <div className="flex flex-col">
+        {schools && schools.length === 0 && <p className="m-4 rounded-md bg-off-white px-3 py-2">{t('cost.budget.none')}</p>}
+        <ul className="divide-y divide-slate/10">
           {(schools ?? []).map((s) => {
             const draft = budget[s.schoolId] ?? { rupees: '', reason: '' };
             return (
-              <li key={s.schoolId} data-cost-school className="flex flex-col gap-2 rounded-md border border-slate/10 p-3">
+              <li key={s.schoolId} data-cost-school className="flex flex-col gap-2 px-4 py-3">
                 <p className="font-bold">{s.schoolName}</p>
                 <p>{s.budgetPaise === null ? t('cost.budget.notSet') : t('cost.budget.line', { budget: rupees(s.budgetPaise), spent: rupees(s.spentPaise), delivered: s.delivered })}</p>
                 <p className="text-slate/70">{t('cost.budget.more', { onItsWay: s.onItsWay, onItsWayCost: rupees(s.onItsWayPaise), held: s.heldForBudget })}</p>
@@ -109,7 +112,10 @@ export function CostControls() {
             );
           })}
         </ul>
-      </section>
+        </div>
+        </Panel>
+      </div>
+      )}
     </div>
   );
 }

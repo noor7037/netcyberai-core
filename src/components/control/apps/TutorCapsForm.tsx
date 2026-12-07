@@ -42,7 +42,7 @@ export function TutorCapsForm({ initial }: { initial: Caps }) {
   };
 
   return (
-    <section aria-labelledby="family-tutor-caps" data-tutor-caps={`${saved.textTurns}/${saved.voiceMinutes}/${saved.photoDoubts}/${saved.plusMultiplier}`} className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate/10">
+    <section aria-labelledby="family-tutor-caps" data-tutor-caps={`${saved.textTurns}/${saved.voiceMinutes}/${saved.photoDoubts}/${saved.plusMultiplier}`} className="flex flex-col gap-3 min-w-0 rounded-xl border border-slate/15 bg-white p-4">
       <h2 id="family-tutor-caps" className="text-lg font-bold text-slate">
         {t('control.family.caps.title')}
       </h2>

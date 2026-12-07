@@ -49,8 +49,8 @@ export function CreateSchoolForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-md border border-slate/10 p-4">
-      <h2 className="text-lg font-bold text-slate">New school (Tenant Created)</h2>
+    <form onSubmit={onSubmit} className="grid max-w-3xl gap-4 rounded-xl border border-slate/15 bg-white p-4 sm:grid-cols-2">
+      <h2 className="text-base font-bold text-slate sm:col-span-2">New school</h2>
       <Input id="school-name" label="School name" required value={name} onChange={(e) => setName(e.target.value)} />
       <Select id="school-board" label="Board" required value={board} onChange={(e) => setBoard(e.target.value as typeof board)}>
         {BOARDS.map((b) => (
@@ -85,11 +85,11 @@ export function CreateSchoolForm() {
           </option>
         ))}
       </Select>
-      <Button type="submit" disabled={status.kind === 'saving'}>
+      <Button type="submit" className="sm:col-span-2 sm:justify-self-start" disabled={status.kind === 'saving'}>
         {status.kind === 'saving' ? 'Creating...' : 'Create school'}
       </Button>
-      {status.kind === 'error' && <p className="text-sm text-red-800">{status.message}</p>}
-      {status.kind === 'ok' && <p className="text-sm text-emerald-text">{status.message}</p>}
+      {status.kind === 'error' && <p className="text-sm text-red-800 sm:col-span-2">{status.message}</p>}
+      {status.kind === 'ok' && <p className="text-sm text-emerald-text sm:col-span-2">{status.message}</p>}
     </form>
   );
 }

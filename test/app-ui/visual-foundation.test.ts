@@ -12,6 +12,7 @@ import { MODULE_GROUPS, MODULE_REGISTRY } from '@/lib/contracts/modules';
 import { chartRowLabel, chartTitle, dashboardModel } from '@/lib/insights/dashboard';
 import { chartOther, chartSeries, colors, sequentialRoyal, seriesColor } from '@/lib/design-tokens';
 import { controlNav } from '@/lib/nav/nav-items';
+import { controlHeader, controlSectionOf } from '@/lib/nav/control-sections';
 
 // The visual foundation (docs/19 §3, C131): the validated palette, one icon
 // per module, the KPI tile, the new chart forms, the hero band and the two
@@ -47,11 +48,29 @@ describe('module icons', () => {
     expect(render(h(ModuleIcon, { name: 'fees', tone: 'tangerine', variant: 'solid' }))).toContain(TOKEN_TONES.tangerine.solid);
   });
 
-  it('every Control menu item has an icon and a colour', () => {
-    const [group] = controlShellGroups(controlNav);
-    expect(group.items).toHaveLength(controlNav.length);
-    for (const i of group.items) expect(i.icon && i.tone, i.href).toBeTruthy();
+  it('every Control menu item has its own icon, on the tile of its group (C575, docs/19 §3.2)', () => {
+    const groups = controlShellGroups(controlNav);
+    const items = groups.flatMap((g) => g.items);
+    expect(items.map((i) => i.href).sort()).toEqual(controlNav.map((n) => n.href).sort()); // every area once, none lost
+    for (const i of items) expect(i.icon, i.href).toBeTruthy();
+    expect(new Set(items.map((i) => i.icon)).size).toBe(items.length); // one distinct icon per area
+    for (const i of items) expect(i.tone, i.href).toBeUndefined(); // the tile takes the group's tone, not its own
+    expect(new Set(groups.map((g) => g.tone[0])).size).toBe(groups.length); // one colour per group
     expect(controlShellGroups(controlNav, (x) => (x === '/control' ? '/here' : x))[0].items[0].href).toBe('/here');
+  });
+
+  it('a Control page banner wears the tone of its menu group and the icon of its area, and names the group', () => {
+    for (const g of controlShellGroups(controlNav)) {
+      for (const i of g.items) {
+        const head = controlHeader(i.href, 'en');
+        expect(head.tone, i.href).toBe(g.tone[0]);
+        expect(head.icon, i.href).toBe(i.icon);
+        expect(head.eyebrow, i.href).toBe(g.label);
+      }
+    }
+    // A ticket opens under Support's group; an area the table does not know falls into the last group.
+    expect(controlHeader('/control/tickets', 'en').eyebrow).toBe('Schools and people');
+    expect(controlSectionOf('/control/not-a-page').section.id).toBe('platform');
   });
 });
 
