@@ -73,7 +73,7 @@ object OemGuide {
             ),
             OemStep(
                 StepKind.BATTERY,
-                listOf(OemScreen("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity", mapOf("package_name" to SELF, "package_label" to "NetCyberAI Focus"))),
+                listOf(OemScreen("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity", mapOf("package_name" to SELF, "package_label" to "Focus Lock"))),
                 checkable = true,
             ),
         )

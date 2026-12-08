@@ -498,7 +498,7 @@ describe('the Focus Lock’s server (M2b-1, C305)', () => {
   });
 });
 
-// C538: the lock runs in its own app, NetCyberAI Focus. The parent area asks a five-minute pass for the Focus app's
+// C538: the lock runs in its own app, Focus Lock. The parent area asks a five-minute pass for the Focus app's
 // phone id, and the Focus app trades it once, on that phone, for its own family session.
 describe('the Focus app’s pass (C538)', () => {
   const pass = async (cookie: string, device: string) => {

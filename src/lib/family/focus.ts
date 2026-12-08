@@ -321,7 +321,7 @@ export function focusTimeLabel(at: string, lang: 'en' | 'hi'): string {
 }
 
 // ---- the Focus app's pass (C538) ------------------------------------------------------------------------------------
-// The lock runs in its own app, NetCyberAI Focus, beside the Family app on the same phone. The parent connects it from
+// The lock runs in its own app, Focus Lock, beside the Family app on the same phone. The parent connects it from
 // the parent area (parent mode, the PIN) without typing a code: the Family app reads the Focus app's own phone id from
 // it on the phone (only an app signed with the same key may ask), sets the phone up (PUT devices), asks this pass and
 // hands it to the Focus app on the phone. The Focus app trades it for its own family session (POST redeem). The
