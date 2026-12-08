@@ -10,10 +10,10 @@ import type { FactRange, FactUnit } from '@/lib/insights/types';
 export const sayDays = (lang: Lang, range: FactRange): string => (range.from === range.to ? sayDay(lang, range.from) : t(lang, 'dash.period.range', { from: sayDay(lang, range.from), to: sayDay(lang, range.to) }));
 
 const oneDecimal = (v: number) => v.toLocaleString('en-IN', { maximumFractionDigits: 1 });
-// "4.2%" for a count or an amount, "1.5 points" for a rate.
+// A percent change for a count or an amount, a change in points for a rate.
 export const sayAmount = (lang: Lang, change: Pick<Change, 'amount' | 'kind'>): string => (change.kind === 'points' ? t(lang, 'c578b.change.points', { n: oneDecimal(change.amount) }) : `${oneDecimal(change.amount)}%`);
 
-// "Up 4.2% on 1 Oct to 7 Oct".
+// "Up (the change) on (the earlier days)".
 export const sayChange = (lang: Lang, change: Change, previous: FactRange): string =>
   t(lang, `c578b.change.${change.direction}` as MessageKey, { amount: sayAmount(lang, change), period: sayDays(lang, previous) });
 
