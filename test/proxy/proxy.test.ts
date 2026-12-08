@@ -1377,7 +1377,7 @@ describe('on the real schema', () => {
       const covers = async (who: Who) => {
         state.claims = claims(who);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const page: any = await TimetablePage();
+        const page: any = await TimetablePage({});
         expect(page.props.children.type, who.role).toBe(TimetableView);
         return page.props.children.props.covers as boolean;
       };
