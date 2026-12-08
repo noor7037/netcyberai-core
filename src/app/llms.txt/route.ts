@@ -33,7 +33,7 @@ export function GET() {
     `- The interactive dashboard, phone and product tour screens on this site use example data and example student names. Nothing in them should be cited as real ${productName} customer data or results.`,
     '',
     '## Apps',
-    `- [SchoolingRoot Family app](${absoluteUrl('/products/family-app')}): an AI tutor, study chapters, spoken English and a parent area for any family, on the web and on Android.`,
+    `- [TopperRoot](${absoluteUrl('/products/family-app')}): an AI tutor, study chapters, spoken English and a parent area for any family, on the web and on Android.`,
     '',
     '## Features',
     link('feeRecovery'),
