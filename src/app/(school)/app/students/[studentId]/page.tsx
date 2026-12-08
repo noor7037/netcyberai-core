@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { getServerSession } from '@/lib/auth/server-session';
 import { withTenantContext } from '@/lib/auth/db';
 import { StudentDetailView } from '@/components/students/StudentDetailView';
+import { studentOverview } from '@/lib/students/overview';
+import { isStudentTab } from '@/lib/students/tabs';
 
 // dob is read as text (YYYY-MM-DD): the driver would otherwise hand the page
 // a Date object, which cannot be shown as it is and broke this page for
@@ -23,7 +25,7 @@ async function fetchStudent(schoolId: string, studentId: string, claims: Paramet
   });
 }
 
-export default async function StudentDetailPage({ params }: { params: { studentId: string } }) {
+export default async function StudentDetailPage({ params, searchParams }: { params: { studentId: string }; searchParams?: { tab?: string } }) {
   const off = await moduleOffReason('students', { roles: SCHOOL_ROLES });
   if (off) return <ModuleOffPage moduleId="students" reason={off} />;
   const session = await getServerSession();
@@ -32,5 +34,8 @@ export default async function StudentDetailPage({ params }: { params: { studentI
   const student = await fetchStudent(session.schoolId, params.studentId, session);
   if (!student) notFound();
 
-  return <StudentDetailView student={student} canEdit={session.role === 'school_admin' || session.role === 'principal'} />;
+  // The Attendance, Marks and Fees tabs: figures read in the reader's own session (a part that cannot be read is null).
+  const schoolId = session.schoolId;
+  const overview = await withTenantContext(session, (client) => studentOverview(client, schoolId, params.studentId, session.role));
+  return <StudentDetailView student={student} canEdit={session.role === 'school_admin' || session.role === 'principal'} overview={overview} tab={isStudentTab(searchParams?.tab) ? searchParams.tab : 'profile'} />;
 }

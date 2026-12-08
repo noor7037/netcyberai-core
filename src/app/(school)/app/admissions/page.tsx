@@ -2,7 +2,8 @@ import { ModuleOffPage } from '@/components/app-shell/ModuleOffPage';
 import { AdmissionsView } from '@/components/admissions/AdmissionsView';
 import { AdmissionsWaiting } from '@/components/admissions/AdmissionsWaiting';
 import { StudentsView } from '@/components/students/StudentsView';
-import { ADMISSIONS_OFFICE } from '@/lib/admissions/admissions';
+import { ADMISSIONS_OFFICE, waitingForConsent } from '@/lib/admissions/admissions';
+import { withTenantContext } from '@/lib/auth/db';
 import { getServerSession } from '@/lib/auth/server-session';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
 import { SCHOOL_ROLES } from '@/lib/contracts/modules';
@@ -23,8 +24,12 @@ export default async function AdmissionsPage({ searchParams }: { searchParams?: 
     const { lang } = getLang(session?.sub ?? '');
     return <StudentsView title={t(lang, 'adm.waitingPage.title')} description={t(lang, 'adm.waitingPage.purpose')} statusFilter="pending_consent" />;
   }
+  // The strip's count of the children waiting for consent: the list under it counts them the same way (a figure that cannot be read is null).
+  const waiting = session?.schoolId ? await withTenantContext(session, (db) => waitingForConsent(db, session.schoolId!)).then((w) => w.total).catch(() => null) : null;
+  const show = typeof searchParams?.show === 'string' ? searchParams.show : undefined;
+  const tab = typeof searchParams?.tab === 'string' ? searchParams.tab : undefined;
   return (
-    <AdmissionsView office={ADMISSIONS_OFFICE.includes(session?.role ?? '')} show={typeof searchParams?.show === 'string' ? searchParams.show : undefined}>
+    <AdmissionsView office={ADMISSIONS_OFFICE.includes(session?.role ?? '')} show={show} tab={tab ?? (show === 'conversion' ? 'pipeline' : undefined)} waiting={waiting}>
       <AdmissionsWaiting />
     </AdmissionsView>
   );
