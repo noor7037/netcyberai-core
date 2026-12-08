@@ -27,7 +27,8 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
         <div aria-hidden="true" className="nca-spectrum-bar absolute inset-x-0 top-0 h-1" />
         <Container className="relative grid grid-cols-1 items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
           <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              {page.iconSrc ? <img src={page.iconSrc} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl" /> : null}
               <EyebrowOnDark tone={page.tone}>{`${kind} · ${page.name}`}</EyebrowOnDark>
             </div>
             <h1 id="page-title" className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
