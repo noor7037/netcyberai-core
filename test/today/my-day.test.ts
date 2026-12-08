@@ -6,7 +6,7 @@ import { createTestDb, type TestDb } from '../db/pglite-harness';
 import { MyDayView } from '@/components/dashboards/MyDayView';
 import type { SchoolEntitlements } from '@/lib/contracts/entitlements';
 import { MODULE_REGISTRY, SCHOOL_ROLES, type SchoolRole } from '@/lib/contracts/modules';
-import { arrangeMyDay, TODAY_CARD_TYPES, type TodayCard } from '@/lib/contracts/today-cards';
+import { arrangeMyDay, bandOf, isInfoCard, placeOf, waitedFor, TODAY_CARD_TYPES, type TodayCard } from '@/lib/contracts/today-cards';
 import { isMessageKey } from '@/lib/i18n';
 import { loadMyDay, providersFor, TODAY_PROVIDERS } from '@/lib/today/cards';
 
@@ -45,6 +45,19 @@ beforeAll(async () => {
   await db.pg.exec(`create table syllabus_units (school_id uuid not null, class_id uuid not null, subject_id uuid not null); grant select on syllabus_units to app_user, nca_super;`);
   // C570: Automation's cards (the real table is made by its migration, and counted in test/today/automation-card.test.ts).
   await db.pg.exec(`create table automation_cards (card_id uuid primary key default gen_random_uuid(), school_id uuid not null, student_id uuid not null, class_id uuid not null, for_user_id uuid, state text not null default 'open', evidence jsonb not null default '{}'); grant select on automation_cards to app_user, nca_super;`);
+  // C578: the small test database has stubs of some tables; the columns and tables the new cards read, as the migrations make them.
+  await db.pg.exec(`
+    alter table payment_reports add column if not exists reported_at timestamptz not null default now();
+    alter table staff_leave add column if not exists asked_at timestamptz not null default now();
+    alter table staff_leave add column if not exists decided_by uuid;
+    alter table staff_leave add column if not exists decided_at timestamptz;
+    create table class_notices (notice_id uuid primary key default gen_random_uuid(), school_id uuid not null, class_id uuid, body text not null default 'x', status text not null default 'waiting', written_by uuid, written_at timestamptz not null default now(), decided_by uuid, decided_at timestamptz);
+    create table certificate_requests (cert_id uuid primary key default gen_random_uuid(), school_id uuid not null, student_id uuid, stage text not null default 'requested', created_at timestamptz not null default now());
+    create table receipts (receipt_id uuid primary key default gen_random_uuid(), school_id uuid not null, total_minor bigint not null, issued_at timestamptz not null default now(), reversed_at timestamptz);
+    create table ptm_events (ptm_id uuid primary key default gen_random_uuid(), school_id uuid not null, title text not null, held_on date not null, starts_at time not null default '10:00', status text not null default 'invited', class_ids uuid[] not null default '{}');
+    create table school_events (event_id uuid primary key default gen_random_uuid(), school_id uuid not null, title text not null, held_on date not null, starts_at time, status text not null default 'invited', class_ids uuid[] not null default '{}');
+    grant select, insert, update on class_notices, certificate_requests, receipts, ptm_events, school_events to app_user, nca_super;
+  `);
   await db.platform(async (q) => {
     await q.query(`insert into schools (school_id, name, jurisdiction) values ($1, 'A', 'IN-HR'), ($2, 'B', 'IN-DL')`, [A, B]);
     for (const [id, role] of [[principal, 'principal'], [admin, 'school_admin'], [teacher, 'teacher'], [otherTeacher, 'teacher'], [accountant, 'accountant'], [coordinator, 'academic_coordinator']] as const) {
@@ -92,8 +105,10 @@ describe('the contract', () => {
     expect(TODAY_PROVIDERS.map((p) => p.type).sort()).toEqual([...TODAY_CARD_TYPES].sort());
     for (const type of TODAY_CARD_TYPES) {
       expect(isMessageKey(`today.${type}.action`), type).toBe(true);
-      expect(isMessageKey(`today.${type}.why`), type).toBe(true);
-      expect(isMessageKey(`today.${type}.todo`) || isMessageKey(`today.${type}.todo.other`), type).toBe(true);
+      // A card that only informs (tomorrow's papers, the receipts of today) has its words under .done and no "why".
+      const state = isInfoCard({ type }) || type === 'done-today' ? 'done' : 'todo';
+      if (state === 'todo') expect(isMessageKey(`today.${type}.why`), type).toBe(true);
+      expect(isMessageKey(`today.${type}.${state}`) || isMessageKey(`today.${type}.${state}.other`), type).toBe(true);
     }
   });
 
@@ -107,10 +122,10 @@ describe('the contract', () => {
   });
 
   it('a module switched off takes its cards away (docs/19 rule 7); tickets are always on', () => {
-    expect(providersFor('teacher', ents({ attendance: { enabled: false } })).map((p) => p.type).sort()).toEqual(['automation-absent-streak', 'complaints-overdue', 'covers-released', 'covers-today', 'flags-own-classes', 'followups-open', 'homework-to-check', 'marks-to-enter', 'replies-waiting', 'tickets-waiting', 'timetable-today'].sort());
-    expect(providersFor('teacher', ents({ attendance: { enabled: false }, timetable: { enabled: false }, pulse: { enabled: false }, homework: { enabled: false }, communication: { enabled: false }, proxy: { enabled: false }, 'early-warning': { enabled: false }, complaints: { enabled: false }, exams: { enabled: false }, automation: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
+    expect(providersFor('teacher', ents({ attendance: { enabled: false } })).map((p) => p.type).sort()).toEqual(['automation-absent-streak', 'complaints-overdue', 'covers-released', 'covers-today', 'flags-own-classes', 'followups-open', 'homework-to-check', 'marks-to-enter', 'replies-waiting', 'tickets-waiting', 'timetable-today', 'tomorrow-events', 'tomorrow-exams', 'tomorrow-holiday', 'tomorrow-ptm'].sort());
+    expect(providersFor('teacher', ents({ attendance: { enabled: false }, timetable: { enabled: false }, pulse: { enabled: false }, homework: { enabled: false }, communication: { enabled: false }, proxy: { enabled: false }, 'early-warning': { enabled: false }, complaints: { enabled: false }, exams: { enabled: false }, automation: { enabled: false }, ptm: { enabled: false }, events: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
     expect(providersFor('accountant', ents({ fees: { enabled: false } })).map((p) => p.type)).toEqual(['tickets-waiting']);
-    expect(providersFor('principal', ents({ fees: { enabled: false }, communication: { enabled: false } })).map((p) => p.type)).toEqual(['attendance-school', 'attendance-requests', 'followups-open', 'consent-waiting', 'complaints-overdue', 'tickets-waiting', 'leave-waiting', 'periods-uncovered', 'covers-not-needed', 'flags-no-action', 'checkup-attention', 'checkup-not-run', 'grading-scheme', 'admissions-follow-up', 'data-check-answers', 'qualifications-ending', 'timetable-draft', 'setup-checklist']);
+    expect(providersFor('principal', ents({ fees: { enabled: false }, communication: { enabled: false } })).map((p) => p.type)).toEqual(['attendance-school', 'attendance-requests', 'followups-open', 'consent-waiting', 'complaints-overdue', 'tickets-waiting', 'leave-waiting', 'periods-uncovered', 'covers-not-needed', 'flags-no-action', 'checkup-attention', 'checkup-not-run', 'grading-scheme', 'admissions-follow-up', 'data-check-answers', 'qualifications-ending', 'timetable-draft', 'setup-checklist', 'certificates-waiting', 'tomorrow-exams', 'tomorrow-ptm', 'tomorrow-events', 'tomorrow-holiday', 'done-today']);
     expect(providersFor('principal', ents({}, 'suspended')).map((p) => p.type)).toEqual(['tickets-waiting']);
   });
 });
@@ -300,5 +315,98 @@ describe('the screen', () => {
 
   it('everything done: says the day is done', () => {
     expect(render('en', [cards[2]])).toContain('Everything for today is done.');
+  });
+});
+
+describe('the three bands and the new cards (C578)', () => {
+  const tomorrow = `((now() at time zone 'Asia/Kolkata')::date + 1)`;
+  const todayAt = `(now() at time zone 'Asia/Kolkata')::date`;
+
+  it('a card belongs to one band by its type; a finished one goes to the quiet list; information keeps its band', () => {
+    expect(bandOf({ type: 'leave-waiting' })).toBe('waiting');
+    expect(bandOf({ type: 'notices-waiting' })).toBe('waiting');
+    expect(bandOf({ type: 'tomorrow-ptm' })).toBe('later');
+    expect(bandOf({ type: 'fees-overdue' })).toBe('now');
+    expect(placeOf({ type: 'attendance-class', state: 'done' })).toBe('done');
+    expect(placeOf({ type: 'tomorrow-exams', state: 'done' })).toBe('later');
+    expect(placeOf({ type: 'money-in-today', state: 'done' })).toBe('now');
+    expect(placeOf({ type: 'done-today', state: 'done' })).toBe('done');
+  });
+
+  it('how long a record has waited, in the largest unit, never from a time in the future', () => {
+    const now = new Date('2026-12-07T12:00:00Z');
+    expect(waitedFor('2026-12-07T11:59:30Z', now)).toEqual({ unit: 'minute', value: 0 });
+    expect(waitedFor('2026-12-07T11:15:00Z', now)).toEqual({ unit: 'minute', value: 45 });
+    expect(waitedFor('2026-12-07T09:00:00Z', now)).toEqual({ unit: 'hour', value: 3 });
+    expect(waitedFor('2026-12-04T12:00:00Z', now)).toEqual({ unit: 'day', value: 3 });
+    expect(waitedFor('2026-12-08T12:00:00Z', now)).toBeNull();
+    expect(waitedFor(undefined, now)).toBeNull();
+  });
+
+  it('the principal: notices, certificates, leave and late attendance wait with their age; money and tomorrow are counted from records', async () => {
+    const asked = randomUUID();
+    await db.platform(async (q) => {
+      await q.query(`insert into class_notices (school_id, class_id, written_by, written_at) values ($1, $2, $3, now() - interval '3 hours')`, [A, classOwn, teacher]);
+      await q.query(`insert into certificate_requests (school_id, student_id, created_at) values ($1, $2, now() - interval '2 days')`, [A, students[0]]);
+      await q.query(`insert into receipts (school_id, total_minor) values ($1, 150000), ($1, 50000)`, [A]);
+      await q.query(`insert into receipts (school_id, total_minor, reversed_at) values ($1, 999900, now())`, [A]);
+      await q.query(`insert into ptm_events (school_id, title, held_on) values ($1, 'Class 5 PTM', ${tomorrow}), ($1, 'Draft PTM', ${tomorrow})`, [A]);
+      await q.query(`update ptm_events set status = 'draft' where title = 'Draft PTM'`);
+      await q.query(`insert into school_events (school_id, title, held_on) values ($1, 'Sports day', ${tomorrow}), ($1, 'Last week', ${todayAt} - 7)`, [A]);
+      await q.query(`insert into school_holidays (school_id, holiday_date, name) values ($1, ${tomorrow}, 'Founders day')`, [A]);
+      await q.query(`insert into staff_leave (leave_id, school_id, user_id, status, asked_at) values ($1, $2, $3, 'waiting', now() - interval '5 hours')`, [asked, A, teacher]);
+    });
+    const d = await day('principal', principal);
+    expect(d.failed).toBe(0);
+    const notices = card(d.cards, 'notices-waiting');
+    expect(notices).toMatchObject({ count: 1, href: '/app/communication?show=notices' });
+    expect(waitedFor(notices!.since, new Date())).toMatchObject({ unit: 'hour', value: 3 });
+    expect(waitedFor(card(d.cards, 'certificates-waiting')!.since, new Date())).toMatchObject({ unit: 'day', value: 2 });
+    expect(card(d.cards, 'money-in-today')).toMatchObject({ state: 'done', count: 2, subject: '₹2,000.00' });
+    expect(card(d.cards, 'tomorrow-ptm')).toMatchObject({ count: 1, subject: 'Class 5 PTM' });
+    expect(card(d.cards, 'tomorrow-events')).toMatchObject({ count: 1, subject: 'Sports day' });
+    expect(card(d.cards, 'tomorrow-holiday')).toMatchObject({ subject: 'Founders day' });
+    expect(card(d.cards, 'tomorrow-exams')).toBeUndefined();
+    // Information is never counted as waiting; only the todo cards are.
+    expect(d.waiting).toBe(d.cards.filter((c) => c.state === 'todo').length);
+    // A teacher is not asked to approve notices or certificates.
+    const t = await day('teacher', teacher);
+    expect(card(t.cards, 'notices-waiting')).toBeUndefined();
+    expect(card(t.cards, 'certificates-waiting')).toBeUndefined();
+    expect(card(t.cards, 'money-in-today')).toBeUndefined();
+  });
+
+  it('done today counts only the decisions this person made today', async () => {
+    await db.platform(async (q) => {
+      await q.query(`update class_notices set status = 'sent', decided_by = $1, decided_at = now() where school_id = $2`, [principal, A]);
+    });
+    const d = await day('principal', principal);
+    expect(card(d.cards, 'done-today')).toMatchObject({ state: 'done', count: 1 });
+    expect(card(d.cards, 'notices-waiting')).toBeUndefined(); // it disappears when done
+    expect(card((await day('school_admin', admin)).cards, 'done-today')).toBeUndefined();
+    // Leave is never counted by person, so it is not part of this count.
+    expect(TODAY_PROVIDERS.find((p) => p.type === 'done-today')!.load.toString()).not.toContain('staff_leave');
+  });
+
+  it('the screen: three bands, the waited time on a waiting line, and Later beside the rest on a laptop', () => {
+    const now = new Date('2026-12-07T12:00:00Z');
+    const list: TodayCard[] = [
+      { id: 'leave-waiting', type: 'leave-waiting', moduleId: 'staff', state: 'todo', count: 1, href: '/app/staff', since: '2026-12-07T09:00:00Z' },
+      { id: 'tickets-waiting', type: 'tickets-waiting', moduleId: 'raise-ticket', state: 'todo', count: 1, href: '/app/help/ticket' },
+      { id: 'tomorrow-holiday', type: 'tomorrow-holiday', moduleId: 'events', state: 'done', count: 1, subject: 'Founders day', href: '/app/events' },
+    ];
+    const html = renderToStaticMarkup(h(MyDayView, { day: arrangeMyDay(list), lang: 'en', now }));
+    expect(html).toContain('data-band="now"');
+    expect(html).toContain('data-band="waiting"');
+    expect(html).toContain('data-band="later"');
+    expect(html).toContain('Waiting for you');
+    expect(html).toContain('Waiting 3 hours');
+    expect(html).toContain('Holiday tomorrow: Founders day');
+    expect(html).not.toContain('data-band="done"');
+    expect(html.indexOf('data-band="now"')).toBeLessThan(html.indexOf('data-band="waiting"'));
+    expect(html.indexOf('data-band="waiting"')).toBeLessThan(html.indexOf('data-band="later"'));
+    const hi = renderToStaticMarkup(h(MyDayView, { day: arrangeMyDay(list), lang: 'hi', now }));
+    expect(hi).toContain('3 घंटे से इंतज़ार में');
+    expect(hi).toContain('कल छुट्टी है: Founders day');
   });
 });

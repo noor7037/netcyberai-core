@@ -377,14 +377,16 @@ export function AppShell({
               {whoLine}
             </p>
           </div>
-          {action && (
-            <div className="flex shrink-0 items-center md:hidden">
-              <span lang="en">{action}</span>
-            </div>
-          )}
         </div>
         <div data-shell-lang={lang} role="region" aria-label={t('shell.tools')} className="flex flex-wrap items-center gap-2 border-b border-slate/10 bg-white px-4 py-2 md:h-full md:min-w-0 md:flex-1 md:flex-nowrap md:border-b-0 md:bg-transparent md:py-0">
           <GlobalSearch scope={scope} />
+          {/* On a phone the person's tools (check in, Ask, Scan, light or dark) sit in this row, not the top bar, so the
+              school's and the person's names are never cut short. On wide screens they head the menu. */}
+          {action && (
+            <div lang="en" className="flex shrink-0 items-center md:hidden">
+              {action}
+            </div>
+          )}
           <QuickAdd items={quickAdd} />
           {device && <SyncLine />}
           <div className="ml-auto">
@@ -424,7 +426,7 @@ export function AppShell({
         <>
           {/* A tap anywhere outside the drawer closes it. Both sit below the bar, so the button stays in reach. */}
           <div aria-hidden="true" data-shell-scrim onClick={() => setDrawer(false)} className="fixed inset-x-0 bottom-0 top-14 z-40 bg-midnight/60" />
-          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-[85vw] max-w-xs animate-drawer-in flex-col bg-midnight motion-reduce:animate-none">
+          <div id={drawerId} ref={panelRef} lang={lang} role="dialog" aria-label={navLabel} data-shell-drawer className="fixed bottom-0 left-0 top-14 z-40 flex w-max min-w-[15rem] max-w-[80vw] animate-drawer-in flex-col bg-midnight motion-reduce:animate-none">
             <nav aria-label={navLabel} className="flex-1 overflow-y-auto px-2 pb-2 pt-2">
               {menu(() => setDrawer(false))}
             </nav>
