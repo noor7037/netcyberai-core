@@ -37,7 +37,7 @@ export function Hero() {
             <div className="flex flex-col gap-4">
               <p className="text-lg text-slate">
                 One connected ecosystem for Indian schools and families. The School app brings your principal, office and teachers onto
-                one validated record, and parents get honest updates on WhatsApp. The SchoolingRoot Family app gives every child an AI
+                one validated record, and parents get honest updates on WhatsApp. TopperRoot gives every child an AI
                 tutor, study, English, drawing and a look at their future. School Link joins the two.
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -48,7 +48,7 @@ export function Hero() {
                   Get started
                 </Button>
                 <Button href="#family-app" variant="outline">
-                  Meet the Family app
+                  Meet TopperRoot
                 </Button>
                 <Button href="#principal-dashboard" variant="accent">
                   <Icon name="play" className="mr-1.5 h-4 w-4" /> Try the principal dashboard

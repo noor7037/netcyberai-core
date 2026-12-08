@@ -91,13 +91,13 @@ export const features: FeatureDetail[] = [
     icon: 'exams',
     tone: 'product',
     title: 'Online tests children sit on a phone',
-    lead: 'A teacher can set a paper to be sat online instead of in an answer book. Children of families linked through the Family app take it on a phone, in child mode, with one try each and every answer saved as it is given.',
+    lead: 'A teacher can set a paper to be sat online instead of in an answer book. Children of families linked through TopperRoot take it on a phone, in child mode, with one try each and every answer saved as it is given.',
     metaDescription:
-      'Open a paper as an online test: children sit it in the Family app with one try, saved answers and the school’s own clock. Teachers review before marks count.',
+      'Open a paper as an online test: children sit it in TopperRoot with one try, saved answers and the school’s own clock. Teachers review before marks count.',
     howItWorks: [
       { title: 'Set the paper to be sat online', detail: 'The teacher chooses to sit the paper online instead of in an answer book, once the questions make up the paper.' },
       { title: 'Choose the times', detail: 'Set when the test opens and closes and the minutes for each child; the questions and their choices can be shuffled for each child.' },
-      { title: 'Open the test', detail: 'The class’s children see it in the Family app and can start it from the opening time.' },
+      { title: 'Open the test', detail: 'The class’s children see it in TopperRoot and can start it from the opening time.' },
       { title: 'Children sit it', detail: 'One try each, every answer saved as it is given, and the school’s server keeps the time.' },
       { title: 'Watch the class', detail: 'See who has started, who has finished and how often a child left the test screen; no camera or microphone is used.' },
       { title: 'Review and publish', detail: 'Each finished test becomes a script for the teacher to review and approve; families see results only when the school publishes them.' },
@@ -113,10 +113,10 @@ export const features: FeatureDetail[] = [
     whoUsesIt: [
       { role: 'Teacher', text: 'Sets the times, opens the test, watches progress and reviews the scripts.' },
       { role: 'Office', text: 'Can set up and close a test for a class like the subject teacher.' },
-      { role: 'Parent', text: 'Sees the result in the Family app only after the school publishes it.' },
+      { role: 'Parent', text: 'Sees the result in TopperRoot only after the school publishes it.' },
     ],
     faqs: [
-      { question: 'Who can sit an online test?', answer: 'Children of families linked to the school through the Family app, on a phone in child mode.' },
+      { question: 'Who can sit an online test?', answer: 'Children of families linked to the school through TopperRoot, on a phone in child mode.' },
       { question: 'Can a child try twice?', answer: 'No. Each child has one try. If something goes wrong, the teacher can set that attempt aside.' },
       { question: 'Does it watch the child through the camera?', answer: 'No. No camera or microphone is used. The test only counts each time a child leaves the test screen.' },
       { question: 'When do families see marks?', answer: 'Only when the school publishes the class’s result.' },
@@ -182,7 +182,7 @@ export const features: FeatureDetail[] = [
       { title: 'Add remarks and grades', detail: 'The class teacher writes each child’s remark and records co-scholastic grades for the scheme’s areas.' },
       { title: 'Publish the result', detail: 'Publishing freezes the class’s marks and remarks, keeps the scheme version with them and shows each family only their own child’s result.' },
       { title: 'Download the cards', detail: 'Get one child’s report card or the whole class in one PDF, laid out as the scheme says.' },
-      { title: 'Publish the progress cards', detail: 'Each Holistic Progress Card pulls together the session’s published results, co-scholastic grades, attendance and the words written for the child, and families can get it in the Family app.' },
+      { title: 'Publish the progress cards', detail: 'Each Holistic Progress Card pulls together the session’s published results, co-scholastic grades, attendance and the words written for the child, and families can get it in TopperRoot.' },
     ],
     whatYouGet: [
       'Grades and passes worked out from your school’s own scheme',

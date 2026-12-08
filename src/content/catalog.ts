@@ -202,7 +202,7 @@ export const products: CatalogPage[] = [
     outcomes: ['Parents who can talk about school at home', 'Fewer “what happened today?” calls', 'Teachers who know who to follow up with'],
     related: ['communication', 'academics', 'attendance-safety'],
     faqs: [
-      { question: 'Do parents need a smartphone app?', answer: 'No. Parents need no app for school updates: they arrive on WhatsApp, which parents already use. Families who want more for their child at home use the SchoolingRoot Family app.' },
+      { question: 'Do parents need a smartphone app?', answer: 'No. Parents need no app for school updates: they arrive on WhatsApp, which parents already use. Families who want more for their child at home use TopperRoot.' },
       { question: 'Can the Pulse contain something the teacher did not record?', answer: 'No. It is built only from verified class activity, and the teacher approves it before it is sent.' },
       { question: 'What language is it in?', answer: 'Simple Hinglish by default, written for parents with a range of English reading comfort.' },
       { question: 'What if a parent has not consented?', answer: 'Nothing is sent to them. The send gate checks consent and quiet hours for every message.' },
@@ -210,16 +210,16 @@ export const products: CatalogPage[] = [
   },
   {
     slug: 'family-app',
-    name: 'SchoolingRoot Family app',
+    name: 'TopperRoot',
     tone: 'intelligence',
     icon: 'student',
     menuBlurb: 'An AI tutor, study chapters, English and a parent area for the whole family.',
-    title: 'SchoolingRoot Family App',
+    title: 'TopperRoot',
     description:
-      'The SchoolingRoot Family app: an AI tutor that speaks your child’s language, study chapters, spoken English and a parent area, on the web and on Android.',
+      'TopperRoot: an AI tutor that speaks your child’s language, study chapters, spoken English and a parent area, on the web and on Android.',
     heroTitle: 'A tutor at home that speaks your child’s language',
     heroLead:
-      'The SchoolingRoot Family app is for any family, with or without a SchoolingRoot school. A child types, speaks or photographs a book page, and the AI tutor answers in English, Hindi or Hinglish, with pictures and short videos. Parents see progress and choose what is switched on. It runs on the web and on Android.',
+      'TopperRoot is for any family, with or without a SchoolingRoot school. A child types, speaks or photographs a book page, and the AI tutor answers in English, Hindi or Hinglish, with pictures and short videos. Parents see progress and choose what is switched on. It runs on the web and on Android.',
     problem: [
       'A child gets stuck on a homework sum at night, and nobody at home can explain it.',
       'Explanations in a language the child does not think in do not stick.',
@@ -256,7 +256,7 @@ export const products: CatalogPage[] = [
     outcomes: ['A child who can get unstuck at home', 'Parents who see progress and stay in control', 'A family connected to the school, if the school uses SchoolingRoot'],
     related: ['parent-engagement', 'academics', 'school-management'],
     faqs: [
-      { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. The Family app works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
+      { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. TopperRoot works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
       { question: 'How does a family connect to the school?', answer: 'The school gives a one-time code. Once connected, the family sees the child’s attendance, homework, notices, marks and timetable, read under the school’s own rules.' },
       { question: 'Which classes does Study cover today?', answer: 'Classes 1, 2 and 3, and Class 10 Science and Mathematics. More classes are being added.' },
       { question: 'Where does it run?', answer: 'On the web at /family and as an Android app.' },
@@ -875,25 +875,25 @@ export const solutions: CatalogPage[] = [
     name: 'Parents and families',
     tone: 'intelligence',
     icon: 'parent',
-    menuBlurb: 'The Family app for each child, progress, consent and school updates.',
+    menuBlurb: 'TopperRoot for each child, progress, consent and school updates.',
     title: 'For Parents and Families',
     description:
-      'For parents: the SchoolingRoot Family app for each child, with progress and limits, School Link if the school uses it, and school updates on WhatsApp.',
+      'For parents: TopperRoot for each child, with progress and limits, School Link if the school uses it, and school updates on WhatsApp.',
     heroTitle: 'Help at home, and a clear view of how your child is doing',
     heroLead:
-      'Parents want to know what their child studied today. The SchoolingRoot Family app gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects the Family app when the school uses SchoolingRoot.',
+      'Parents want to know what their child studied today. TopperRoot gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
     problem: [
       'Homework gets stuck at night, and nobody at home can explain it.',
       'Parents cannot see what their child studied or how much time goes to study.',
       'School news arrives in several groups and is easy to miss.',
     ],
     solution: [
-      'Each child gets the Family app, with an AI tutor that explains in their own language.',
+      'Each child gets TopperRoot, with an AI tutor that explains in their own language.',
       'A parent area shows progress and lets the parent choose what is switched on.',
-      'School updates arrive on WhatsApp, and School Link connects the Family app when the school uses SchoolingRoot.',
+      'School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',
     ],
     workflow: [
-      { title: 'Add each child', detail: 'Sign in and add each child to the Family app' },
+      { title: 'Add each child', detail: 'Sign in and add each child to TopperRoot' },
       { title: 'Learn', detail: 'The child works with the tutor and Study' },
       { title: 'See progress', detail: 'In the parent area, with limits the family sets' },
       { title: 'Connect the school', detail: 'With a one-time code, if the school uses SchoolingRoot' },
@@ -911,9 +911,9 @@ export const solutions: CatalogPage[] = [
     outcomes: ['Parents see what was studied', 'Children get help in their own language', 'One place for the school link and the family’s limits'],
     related: ['principal', 'teacher'],
     faqs: [
-      { question: 'Do I need to install anything?', answer: 'No. The Family app works on the web, and there is an Android app.' },
-      { question: 'Do I need a SchoolingRoot school?', answer: 'No. Any family can use the Family app. School Link is for families whose school uses SchoolingRoot.' },
-      { question: 'How do I connect to my child’s school?', answer: 'The school gives a one-time code, and you enter it in the Family app.' },
+      { question: 'Do I need to install anything?', answer: 'No. TopperRoot works on the web, and there is an Android app.' },
+      { question: 'Do I need a SchoolingRoot school?', answer: 'No. Any family can use TopperRoot. School Link is for families whose school uses SchoolingRoot.' },
+      { question: 'How do I connect to my child’s school?', answer: 'The school gives a one-time code, and you enter it in TopperRoot.' },
       { question: 'What can I control?', answer: 'You see your child’s progress and the questions they asked, switch each purpose on or off (learning, the English course, photos and files, voice), turn read-aloud on or off, and can delete your child’s data.' },
       { question: 'How much does it cost?', answer: 'Ask us about Family plans.' },
     ],

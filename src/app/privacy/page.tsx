@@ -134,16 +134,16 @@ export default function PrivacyPage() {
         <p className="text-base leading-relaxed text-slate">
           The app shows no advertising and we do not sell data. To delete what we hold for a
           phone, a parent removes the phone in the Focus Lock part of the parent area of the
-          SchoolingRoot Family app, or uninstalls SchoolingRoot Focus, which removes everything it
+          TopperRoot, or uninstalls SchoolingRoot Focus, which removes everything it
           keeps on the phone. A parent can also ask us to delete data at the address in section
           1.
         </p>
       </section>
 
       <section id="delete-account" className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">Deleting a SchoolingRoot Family account</h2>
+        <h2 className="text-xl font-bold text-slate">Deleting a TopperRoot account</h2>
         <p className="text-base leading-relaxed text-slate">
-          In the SchoolingRoot Family app, open the parent area with the parent PIN and tap Delete the
+          In TopperRoot, open the parent area with the parent PIN and tap Delete the
           account. This deletes the account, every child, every answer and all progress, for good.
           A parent can also ask us by email at the address in section 1; we delete the account and
           its data and reply when it is done. Uninstalling SchoolingRoot Focus removes everything it
