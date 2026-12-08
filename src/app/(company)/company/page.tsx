@@ -5,7 +5,10 @@ import {
   brandTagline,
   companyAddress,
   companyName,
+  companyTagline,
   companyUrl,
+  focusAppName,
+  focusTagline,
   contactEmail,
   productName,
   siteUrl,
@@ -95,8 +98,12 @@ export default function CompanyPage() {
             href="#top"
             className="flex min-h-[44px] items-center gap-2 text-xl font-extrabold tracking-tight text-sapphire"
           >
-            <Mark className="h-9 w-9" />
-            {companyName}
+            <Mark className="h-10 w-10" />
+            <span>
+              NetCyber
+              <span className="bg-gradient-to-r from-cyan via-electric to-grape bg-clip-text text-transparent">AI</span>
+              <sup className="ml-0.5 text-[0.5em] font-bold text-slate/70">TM</sup>
+            </span>
           </a>
           <nav
             aria-label={companyName}
@@ -107,6 +114,12 @@ export default function CompanyPage() {
               className="hidden min-h-[44px] items-center rounded-lg px-3 hover:bg-slate/5 sm:inline-flex"
             >
               {productName}
+            </a>
+            <a
+              href="#focus-lock"
+              className="hidden min-h-[44px] items-center rounded-lg px-3 hover:bg-slate/5 md:inline-flex"
+            >
+              {focusAppName}
             </a>
             <a
               href="#services"
@@ -132,7 +145,7 @@ export default function CompanyPage() {
         <Container className="grid grid-cols-1 items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
           <div className="flex min-w-0 flex-col gap-6">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan">
-              {companyName} · {companyAddress}
+              {companyName} · {companyTagline}
             </p>
             <h1 className="max-w-3xl text-balance text-4xl font-extrabold leading-tight sm:text-5xl">
               We build AI products for schools, and IT solutions for businesses.
@@ -140,7 +153,8 @@ export default function CompanyPage() {
             <p className="max-w-2xl text-lg text-off-white/85">
               Our main product is {productName}, a truly AI-powered schooling
               ecosystem for Indian schools, their teachers, their students and
-              their parents.
+              their parents. With it comes {focusAppName}, which keeps a
+              child&apos;s phone on learning first.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -234,6 +248,28 @@ export default function CompanyPage() {
         </Container>
       </section>
 
+      <section id="focus-lock" aria-labelledby="focus-title" className="bg-midnight text-off-white">
+        <Container className="grid grid-cols-1 items-center gap-10 py-16 md:grid-cols-[auto_1fr]">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a fixed vector app icon */}
+          <img src="/brand/focuslock-icon.svg" alt="" width={176} height={176} className="mx-auto h-40 w-40 md:h-44 md:w-44" />
+          <div className="flex min-w-0 flex-col gap-4">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-cyan">Also our product</p>
+            <h2 id="focus-title" className="text-4xl font-extrabold tracking-tight">{focusAppName}</h2>
+            <p className="text-xl font-bold text-sunshine">{focusTagline}</p>
+            <p className="max-w-2xl text-off-white/85">
+              An Android app the parent sets up on the child&apos;s phone: distracting apps stay locked until the
+              day&apos;s learning in {studentAppName} is done.
+            </p>
+            <a
+              href={`${siteUrl}/products/focus-lock`}
+              className="inline-flex min-h-[48px] w-fit items-center rounded-xl bg-tangerine px-6 font-bold text-slate hover:brightness-105"
+            >
+              See {focusAppName}
+            </a>
+          </div>
+        </Container>
+      </section>
+
       <section
         id="services"
         aria-labelledby="services-title"
@@ -315,7 +351,7 @@ export default function CompanyPage() {
         <Container className="flex flex-col gap-3 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-2">
             <Mark className="h-6 w-6" />© {new Date().getFullYear()}{" "}
-            {companyName}. {productName} is a product of {companyName}.
+            {companyName}. {productName} and {focusAppName} are products of {companyName}.
           </p>
           <p className="flex gap-4">
             <a

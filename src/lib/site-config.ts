@@ -9,6 +9,12 @@ export const brandSlogan = 'Smarter Schooling. Brighter Futures.';
 // install themselves (also standalone, with no school).
 export const teacherAppName = 'TeacherRoot';
 export const studentAppName = 'TopperRoot';
+// NetCyberAI's second product (C603): the Android app that keeps a child's distracting apps locked until the day's
+// learning in TopperRoot is done.
+export const focusAppName = 'Focus Lock';
+export const focusTagline = 'Learn First. Unlock Next.';
+// The company's own line under its logo (C603).
+export const companyTagline = 'Intelligence. Engineered.';
 export const contactEmail = 'admin@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 

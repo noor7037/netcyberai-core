@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="88 48 582 582" role="img" aria-label="Focus Lock">
+  <defs>
+    <linearGradient id="fl-tile" x1="88" y1="48" x2="670" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B1A9E"/><stop offset="0.5" stop-color="#140A4A"/><stop offset="1" stop-color="#0B0B3B"/>
+    </linearGradient>
+    <linearGradient id="fl-rim" x1="88" y1="630" x2="670" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4400F0"/><stop offset="0.55" stop-color="#8B3DFF"/><stop offset="1" stop-color="#02CFF9"/>
+    </linearGradient>
+    <linearGradient id="fl-shackle" x1="287" y1="0" x2="457" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="fl-body" x1="225" y1="440" x2="525" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A855F7"/><stop offset="0.5" stop-color="#02CFF9"/><stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="fl-gold" x1="0" y1="260" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#F5B90A"/>
+    </linearGradient>
+    <linearGradient id="fl-wireL" x1="0" y1="170" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFB86B"/>
+    </linearGradient>
+    <linearGradient id="fl-left" x1="870" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#02CFF9"/><stop offset="0.45" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="fl-right" x1="1110" y1="0" x2="1345" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="0.4" stop-color="#E879F9"/><stop offset="1" stop-color="#8B3DFF"/>
+    </linearGradient>
+    <linearGradient id="fl-page" x1="0" y1="460" x2="0" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <linearGradient id="fl-root" x1="0" y1="480" x2="0" y2="575" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#F5B90A"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="92" y="52" width="574" height="574" rx="124" fill="url(#fl-tile)"/>
+  <rect x="92" y="52" width="574" height="574" rx="124" fill="none" stroke="url(#fl-rim)" stroke-width="9"/>
+
+  <!-- neural branches either side of the lock -->
+  <g fill="none" stroke="url(#fl-wireL)" stroke-width="9" stroke-linecap="round">
+    <path d="M240 320 C232 270 228 230 225 192"/>
+    <path d="M236 330 C215 290 195 250 180 224"/>
+    <path d="M232 340 C205 310 180 280 160 266"/>
+    <path d="M510 320 C518 270 522 230 525 192"/>
+    <path d="M514 330 C535 290 555 250 570 224"/>
+    <path d="M518 340 C545 310 570 280 590 266"/>
+  </g>
+  <g fill="#140A4A" stroke-width="9">
+    <circle cx="225" cy="176" r="15" stroke="#02CFF9"/>
+    <circle cx="177" cy="210" r="15" stroke="#38BDF8"/>
+    <circle cx="147" cy="258" r="15" stroke="#22D3EE"/>
+    <circle cx="525" cy="176" r="15" stroke="#FB923C"/>
+    <circle cx="570" cy="210" r="15" stroke="#E879F9"/>
+    <circle cx="600" cy="258" r="15" stroke="#F472B6"/>
+  </g>
+
+  <!-- the padlock: shackle, arched body, and a tick in a gold ring -->
+  <path d="M290 330 L290 205 A82 82 0 0 1 454 205 L454 330" fill="none" stroke="url(#fl-shackle)" stroke-width="44"/>
+  <path d="M222 440 L222 365 A150 160 0 0 1 522 365 L522 440 Z" fill="url(#fl-body)"/>
+  <path d="M262 440 L262 372 A110 120 0 0 1 482 372 L482 440 Z" fill="#160B52"/>
+  <circle cx="372" cy="340" r="64" fill="#1E0F66" stroke="url(#fl-gold)" stroke-width="14"/>
+  <path d="M340 338 L366 362 L410 308" fill="none" stroke="url(#fl-gold)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- roots -->
+  <g fill="none" stroke-width="17" stroke-linecap="round">
+    <path d="M362 480 C340 520 240 500 200 522" stroke="#22D3EE"/>
+    <path d="M366 484 C356 525 296 525 282 548" stroke="#84CC16"/>
+    <path d="M372 484 L372 560" stroke="url(#fl-root)"/>
+    <path d="M378 484 C388 525 448 525 462 548" stroke="#FB923C"/>
+    <path d="M382 480 C404 520 504 500 545 522" stroke="#E879F9"/>
+  </g>
+  <g fill="#140A4A" stroke-width="12">
+    <circle cx="185" cy="530" r="20" stroke="#02CFF9"/>
+    <circle cx="275" cy="560" r="20" stroke="#22C55E"/>
+    <circle cx="372" cy="576" r="22" stroke="#F5B90A"/>
+    <circle cx="465" cy="560" r="20" stroke="#FF7A1A"/>
+    <circle cx="560" cy="530" r="20" stroke="#EC4899"/>
+  </g>
+  <g fill="#FFFFFF"><circle cx="185" cy="530" r="6"/><circle cx="275" cy="560" r="6"/><circle cx="372" cy="576" r="7"/><circle cx="465" cy="560" r="6"/><circle cx="560" cy="530" r="6"/></g>
+
+  <!-- the open book in front of the lock -->
+  <g transform="translate(372 498) scale(1.05 0.8) translate(-1105 -618)">
+  <path fill="url(#fl-left)" d="M1102 618 C1050 566 980 540 880 538 L868 556 C960 560 1040 582 1102 630 Z"/>
+  <path fill="url(#fl-right)" d="M1108 618 C1160 566 1230 540 1330 538 L1342 556 C1250 560 1170 582 1108 630 Z"/>
+  <path fill="url(#fl-left)" d="M1102 612 C1062 540 1000 486 905 462 L884 470 L872 546 C970 552 1046 576 1102 618 Z"/>
+  <path fill="url(#fl-right)" d="M1108 612 C1148 540 1210 486 1305 462 L1326 470 L1338 546 C1240 552 1164 576 1108 618 Z"/>
+  <path fill="url(#fl-page)" opacity="0.85" d="M1098 596 C1060 536 1004 500 926 484 C916 504 910 518 908 528 C982 536 1048 558 1098 596 Z"/>
+  <path fill="url(#fl-page)" opacity="0.85" d="M1112 596 C1150 536 1206 500 1284 484 C1294 504 1300 518 1302 528 C1228 536 1162 558 1112 596 Z"/>
+  </g>
+</svg>
