@@ -13,7 +13,7 @@ export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'l
 export const FOUNDER_NAME = 'Noor';
 // What NetCyberAI does for a school, in one sentence, word for word from the catalogue's School Record module
 // (src/content/catalog.ts; test/control/lead-reply.test.ts checks it is still there). No numbers, no claims.
-export const WHAT_WE_DO = 'NetCyberAI keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
+export const WHAT_WE_DO = 'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record.';
 // Devanagari anywhere in the text: the lead wrote in Hindi (or Marathi, Nepali), so the reply offers Hindi.
 export const hasDevanagari = (text: string) => /[\u0900-\u097F]/.test(text);
 
@@ -25,8 +25,8 @@ type Rendered = { subject: string; html: string; text: string };
 
 export const wrap = (inner: string) =>
   `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1e293b">` +
-  `<p style="font-size:20px;font-weight:800;color:#0b1f4d;margin:0 0 16px">NetCyberAI</p>${inner}` +
-  `<p style="font-size:12px;color:#64748b;margin-top:32px">NetCyberAI · Gurugram, Haryana, India</p></div>`;
+  `<p style="font-size:20px;font-weight:800;color:#0b1f4d;margin:0 0 16px">SchoolingRoot</p>${inner}` +
+  `<p style="font-size:12px;color:#64748b;margin-top:32px">SchoolingRoot · Gurugram, Haryana, India</p></div>`;
 
 function str(data: Record<string, unknown>, key: string): string {
   const v = data[key];
@@ -40,13 +40,13 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const code = str(secret, 'code');
       const school = str(data, 'schoolName');
       return {
-        subject: `${code} is your NetCyberAI code`,
+        subject: `${code} is your SchoolingRoot code`,
         html: wrap(
           `<p>Use this 6-digit code to confirm your email for <strong>${escapeHtml(school)}</strong>'s registration:</p>` +
             `<p style="font-size:32px;font-weight:800;letter-spacing:6px;margin:16px 0">${escapeHtml(code)}</p>` +
-            `<p>It works for 15 minutes. If you did not register a school on NetCyberAI, ignore this email.</p>`
+            `<p>It works for 15 minutes. If you did not register a school on SchoolingRoot, ignore this email.</p>`
         ),
-        text: `Your NetCyberAI code for ${school}'s registration: ${code}\nIt works for 15 minutes. If you did not register a school, ignore this email.`,
+        text: `Your SchoolingRoot code for ${school}'s registration: ${code}\nIt works for 15 minutes. If you did not register a school, ignore this email.`,
       };
     }
     // A website lead's confirmation (W7-L): the request arrived, a person replies. No claims, no numbers.
@@ -72,7 +72,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const wa = whatsappLink();
       const hindi = data.hindi === true;
       const lines = {
-        thanks: `Thank you for asking about NetCyberAI for ${school}.`,
+        thanks: `Thank you for asking about SchoolingRoot for ${school}.`,
         steps: 'There are two easy next steps. Choose whichever suits you:',
         call: 'A 20-minute call, at a time that works for you.',
         pilot: 'A pilot on one class, so your teachers can try it first.',
@@ -142,7 +142,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const body = str(data, 'body');
       const cls = typeof data.className === 'string' && data.className ? data.className : '';
       const head = cls ? `Notice for ${cls} from ${school}` : `Notice from ${school}`;
-      const after = 'This notice was sent through NetCyberAI for the school. For any question, please contact the school office.';
+      const after = 'This notice was sent through SchoolingRoot for the school. For any question, please contact the school office.';
       return {
         subject: head,
         html: wrap(`<p><strong>${escapeHtml(head)}</strong></p>${body.split(/\n{2,}/).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}<p>${escapeHtml(school)}</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
@@ -163,8 +163,8 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const after = t(lang, 'fam.report.email.after');
       return {
         subject: `${head} · ${when}`,
-        html: wrap(`<p><strong>${escapeHtml(head)}</strong><br><span style="color:#64748b">${escapeHtml(when)}</span></p><p>${escapeHtml(sentences.join(' '))}</p><p>${escapeHtml(open)}</p><p>NetCyberAI</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
-        text: `${head}\n${when}\n\n${sentences.join(' ')}\n\n${open}\n\nNetCyberAI\n${after}`,
+        html: wrap(`<p><strong>${escapeHtml(head)}</strong><br><span style="color:#64748b">${escapeHtml(when)}</span></p><p>${escapeHtml(sentences.join(' '))}</p><p>${escapeHtml(open)}</p><p>SchoolingRoot</p><p style="color:#64748b">${escapeHtml(after)}</p>`),
+        text: `${head}\n${when}\n\n${sentences.join(' ')}\n\n${open}\n\nSchoolingRoot\n${after}`,
       };
     }
     // w16-b3 end
@@ -186,12 +186,12 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const school = str(data, 'schoolName');
       const link = str(data, 'loginUrl');
       return {
-        subject: `You have been added to ${school} on NetCyberAI`,
+        subject: `You have been added to ${school} on SchoolingRoot`,
         html: wrap(
-          `<p>You now have access to <strong>${escapeHtml(school)}</strong> with your existing NetCyberAI account.</p>` +
+          `<p>You now have access to <strong>${escapeHtml(school)}</strong> with your existing SchoolingRoot account.</p>` +
             `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Sign in</a> and choose the school.</p>`
         ),
-        text: `You now have access to ${school} on NetCyberAI with your existing account. Sign in: ${link}`,
+        text: `You now have access to ${school} on SchoolingRoot with your existing account. Sign in: ${link}`,
       };
     }
     // To the founder (C127): which school, what kind, and the link. Never
@@ -225,7 +225,7 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
       const lead = data.kind === 'after_7' ? `School fees of ₹${amount} were due on ${due} at ${school} and are still unpaid.` : data.kind === 'due_day' ? `School fees of ₹${amount} are due today (${due}) at ${school}.` : `School fees of ₹${amount} are due on ${due} at ${school}.`;
       const total = typeof data.total === 'string' && data.total ? ` With other fees due soon, ₹${data.total} in all.` : '';
       const how = payUrl ? 'You can pay with any UPI app from the link below. Your receipt is issued once the school has seen the payment in its bank account.' : 'Please pay at the school office.';
-      const after = 'If you have already paid, or need more time, please tell the school office. This is an automatic reminder sent by NetCyberAI for the school.';
+      const after = 'If you have already paid, or need more time, please tell the school office. This is an automatic reminder sent by SchoolingRoot for the school.';
       return {
         subject: `${data.kind === 'after_7' ? 'Fees overdue' : 'Fee reminder'}: ₹${amount}, ${school}`,
         html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(total)}</p><p>${escapeHtml(how)}</p>${payUrl ? `<p><a href="${escapeHtml(payUrl)}" style="color:#1d4ed8">See what is due and pay</a></p>` : ''}<p>${escapeHtml(after)}</p>`),

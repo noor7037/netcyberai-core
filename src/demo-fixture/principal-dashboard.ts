@@ -82,7 +82,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
-    title: 'AI Education OS · NetCyberAI Core',
+    title: 'AI Education OS · SchoolingRoot Core',
     items: [
       { id: 'learning-genome', label: 'Learning Genome', icon: 'core', badge: 'Graph', badgeTone: 'intelligence' },
       { id: 'early-warning', label: 'Early Warning', icon: 'alert', badge: '47 at-risk', badgeTone: 'alert' },

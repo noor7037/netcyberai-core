@@ -295,7 +295,7 @@ describe('the live dashboards', () => {
 
   it('control: tickets waiting come first; totals count live schools and say that test schools are left out', () => {
     const html = render(h(ControlDashboardView, { data: controlDashboardFixture, now: NOW, schoolsTable: null }));
-    expect(html).toContain('NetCyberAI Control');
+    expect(html).toContain('SchoolingRoot Control');
     expect(html).toContain('2 things need you today');
     expect(html).toContain('2</span> support tickets are waiting to be picked up');
     expect(html).toContain('Live schools');

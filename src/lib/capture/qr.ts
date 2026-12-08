@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
 import QRCode from 'qrcode';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { parseQrPayload } from './qr-payload';
 
 export { parseQrPayload, payloadShape, describeShape, type PayloadShape } from './qr-payload';
@@ -18,7 +18,7 @@ export function generateToken(): string {
 // text, and the app's Scan button reads the same address. Cards printed before this carry `nca:s:<token>`, which is
 // still read (qr-payload.ts).
 export function tokenToQrPayload(token: string): string {
-  return `${siteUrl}/id/${token}`;
+  return `${appUrl}/id/${token}`;
 }
 
 export function qrPayloadToToken(payload: string): string | null {

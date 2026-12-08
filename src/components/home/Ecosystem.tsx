@@ -243,7 +243,7 @@ export function Ecosystem() {
 
   return (
     <div className="flex flex-col gap-3 xl:col-start-1 xl:row-start-1">
-      <div ref={wrap} className="relative block" aria-label="How NetCyberAI connects your whole school" role="group">
+      <div ref={wrap} className="relative block" aria-label="How SchoolingRoot connects your whole school" role="group">
         {wires.length > 0 && (
           <svg className="pointer-events-none absolute inset-0" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} aria-hidden="true">
             {wires.map((w) => {
@@ -336,7 +336,7 @@ export function Ecosystem() {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate/70">
-        <span>The complete NetCyberAI platform.</span>
+        <span>The complete SchoolingRoot platform.</span>
         <Link href="/product-tour#modules" className="font-bold text-royal underline-offset-4 hover:underline">
           See which modules are live today →
         </Link>

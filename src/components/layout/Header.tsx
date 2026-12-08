@@ -10,7 +10,7 @@ import { featurePages, products, solutions } from '@/content/catalog';
 import { KIND_LABELS, freeTools, toolsOfKind, type FreeToolKind } from '@/content/free-tools';
 import { tones } from '@/lib/semantic';
 import { useFinePointer } from '@/lib/hooks';
-import { companyName } from '@/lib/site-config';
+import { productName } from '@/lib/site-config';
 
 type MenuKey = 'products' | 'solutions' | 'features' | 'tools';
 
@@ -34,7 +34,7 @@ function Wordmark() {
     <img
       src="/brand/wordmark.webp"
       srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x"
-      alt={companyName}
+      alt={productName}
       width={168}
       height={32}
       className="h-8 w-auto"
@@ -309,7 +309,7 @@ export function Header({ features }: { features: FeatureMenu }) {
   return (
     <header className="nca-site-header sticky top-0 z-50 border-b border-slate/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 print:hidden" onMouseLeave={hoverClose}>
       <Container className="flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${companyName} home`}>
+        <Link href="/" className="flex min-h-[44px] shrink-0 items-center" aria-label={`${productName} home`}>
           <Wordmark />
         </Link>
 

@@ -18,10 +18,10 @@ export default function ResourcesPage() {
         <Container className="relative flex flex-col gap-5 py-16">
           <EyebrowOnDark tone="communication">Resources</EyebrowOnDark>
           <h1 id="resources-title" className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Everything you need to evaluate NetCyberAI
+            Everything you need to evaluate SchoolingRoot
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
-            Real guides and references for Indian school leaders evaluating NetCyberAI — no fabricated case studies or
+            Real guides and references for Indian school leaders evaluating SchoolingRoot — no fabricated case studies or
             testimonials, and no invented statistics. What is published here reflects what the platform actually does
             today, with plainly-marked gaps where a claim has not yet been verified.
           </p>

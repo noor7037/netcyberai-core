@@ -201,7 +201,7 @@ export function StudentDataCheckTool() {
             {msg}
           </p>
           <p className="flex items-start gap-2 text-sm text-slate/70">
-            <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Read in your browser only. Nothing is sent to NetCyberAI, and closing the tab clears the list.
+            <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Read in your browser only. Nothing is sent to SchoolingRoot, and closing the tab clears the list.
           </p>
         </div>
         <div className="flex flex-col gap-3 rounded-3xl bg-off-white p-6">

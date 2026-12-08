@@ -22,12 +22,12 @@ export function ControlDashboardView({ data, schoolsTable, now = new Date(), lan
   const total = (n: number) => (live ? n : null);
   const fromTest = data.ticketsFromTestSchools;
   const attention: AttentionItem[] = [
-    ...(data.ticketsOpen > 0 ? [{ id: 'open', label: data.ticketsOpen === 1 ? 'support ticket is waiting to be picked up' : 'support tickets are waiting to be picked up', count: data.ticketsOpen, href: '/control/tickets', action: 'Open tickets', why: 'A ticket is “open” until someone at NetCyberAI starts work on it or replies.', icon: 'ticket' as const, tone: 'gold' as const }] : []),
+    ...(data.ticketsOpen > 0 ? [{ id: 'open', label: data.ticketsOpen === 1 ? 'support ticket is waiting to be picked up' : 'support tickets are waiting to be picked up', count: data.ticketsOpen, href: '/control/tickets', action: 'Open tickets', why: 'A ticket is “open” until someone at SchoolingRoot starts work on it or replies.', icon: 'ticket' as const, tone: 'gold' as const }] : []),
     ...(data.ticketsInProgress > 0 ? [{ id: 'progress', label: data.ticketsInProgress === 1 ? 'ticket is being worked on' : 'tickets are being worked on', count: data.ticketsInProgress, href: '/control/tickets', action: 'Continue', why: 'These tickets were started and are not resolved yet.', icon: 'support' as const, tone: 'royal' as const }] : []),
   ];
   return (
     <div className="flex flex-col gap-5 p-4 md:p-6">
-      <HeroBand variant="cinematic" greeting={greetingFor(indiaHour(now))} date={indiaDate(now)} title="NetCyberAI Control" chips={[]} needs={attention.length} allClear={fromTest > 0 ? 'No ticket from a live school is waiting for you.' : 'No ticket is waiting for you.'} />
+      <HeroBand variant="cinematic" greeting={greetingFor(indiaHour(now))} date={indiaDate(now)} title="SchoolingRoot Control" chips={[]} needs={attention.length} allClear={fromTest > 0 ? 'No ticket from a live school is waiting for you.' : 'No ticket is waiting for you.'} />
       {fixtures > 0 && (
         <p role="note" className="rounded-md border border-tangerine/40 bg-tangerine/10 p-3 text-sm text-slate">
           {live

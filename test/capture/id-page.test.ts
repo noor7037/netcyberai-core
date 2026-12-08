@@ -65,7 +65,7 @@ describe('/id/<token>, opened by anyone (C565)', () => {
   it('says the same fixed sentence for a real token, an unknown one and another school’s, without reading the database', async () => {
     const a = await publicPage(REAL);
     const b = await publicPage(OTHER);
-    expect(a).toContain('This is a valid NetCyberAI student card. Staff of the school can sign in to see the student.');
+    expect(a).toContain('This is a valid SchoolingRoot student card. Staff of the school can sign in to see the student.');
     expect(a.replaceAll(REAL, 'T')).toBe(b.replaceAll(OTHER, 'T'));
     expect(state.dbTouched).toBe(false);
     expect(state.calls).toHaveLength(0);
@@ -74,7 +74,7 @@ describe('/id/<token>, opened by anyone (C565)', () => {
 
   it('a value that is not a token gets the sentence and no link', async () => {
     const html = await publicPage('not-a-token');
-    expect(html).toContain('This is a valid NetCyberAI student card.');
+    expect(html).toContain('This is a valid SchoolingRoot student card.');
     expect(html).not.toContain('/app/students/card/');
   });
 
@@ -82,7 +82,7 @@ describe('/id/<token>, opened by anyone (C565)', () => {
     state.claims = staff('parent');
     const html = await publicPage(REAL);
     expect(state.redirected).toBeNull();
-    expect(html).toContain('This is a valid NetCyberAI student card.');
+    expect(html).toContain('This is a valid SchoolingRoot student card.');
   });
 
   it('signed-in school staff are sent to the app’s card check, which applies the scan rules', async () => {

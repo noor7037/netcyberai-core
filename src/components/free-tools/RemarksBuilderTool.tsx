@@ -219,7 +219,7 @@ export function RemarksBuilderTool() {
       </section>
 
       <p className="flex items-start gap-2 text-sm text-slate/70">
-        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. The class stays in this tab and is cleared when you close it. Nothing is sent to NetCyberAI. Save the list as a CSV to keep it on your own computer.
+        <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" /> Runs in your browser. The class stays in this tab and is cleared when you close it. Nothing is sent to SchoolingRoot. Save the list as a CSV to keep it on your own computer.
       </p>
 
       {named.length > 0 && (

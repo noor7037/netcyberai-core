@@ -1,5 +1,5 @@
 import { PermanentJobError, type JobHandler, type JobQueue, type Sql } from '@/lib/jobs/types';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { indiaDate } from '@/lib/time/india';
 
 // The AI gateway's upkeep (W5-7, C394; C230-AQ named both gaps), one job each hour (public.ai_upkeep_enqueue):
@@ -46,7 +46,7 @@ export function aiUpkeepHandler(deps: { platform: Platform; queue: JobQueue; now
       await deps.queue.enqueue(db, {
         type: 'email.send',
         idempotencyKey: `email.send:ai_spend_alert:${today}`,
-        payload: { to: 'founders', template: 'ai_spend_alert', data: { day: today, spentUsd: spent.usd.toFixed(2), limitUsd: limit.toFixed(2), unpriced: String(spent.unpriced), url: `${siteUrl}/control/ai` } },
+        payload: { to: 'founders', template: 'ai_spend_alert', data: { day: today, spentUsd: spent.usd.toFixed(2), limitUsd: limit.toFixed(2), unpriced: String(spent.unpriced), url: `${appUrl}/control/ai` } },
         maxAttempts: 4,
       });
     });

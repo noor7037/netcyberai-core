@@ -185,7 +185,7 @@ export function TicketDetail({ api, routes, ticketId, initial, onChanged }: { ap
             {ticket.messages.map((m) => (
               <li key={m.messageId} className={`rounded-lg border p-3 text-sm text-slate ${m.side === 'platform' ? 'border-sapphire/20 bg-sapphire/5' : 'border-slate/10 bg-white'}`}>
                 <p className="mb-1 text-xs font-semibold text-slate/70">
-                  {m.side === 'platform' ? (m.authorName ? `${m.authorName} · NetCyberAI support` : 'NetCyberAI support') : (m.authorName ?? 'School')} · {when(m.createdAt)}
+                  {m.side === 'platform' ? (m.authorName ? `${m.authorName} · SchoolingRoot support` : 'SchoolingRoot support') : (m.authorName ?? 'School')} · {when(m.createdAt)}
                 </p>
                 <p className="whitespace-pre-wrap break-words">{m.body}</p>
               </li>

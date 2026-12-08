@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { colors } from './design-tokens';
 import { ogImageSize } from './seo';
-import { companyName, siteUrl } from './site-config';
+import { productName, siteUrl } from './site-config';
 
 export function renderOgCard({ eyebrow, title }: { eyebrow: string; title: string }) {
   const titleSize = title.length > 70 ? 50 : title.length > 45 ? 58 : 68;
@@ -22,7 +22,7 @@ export function renderOgCard({ eyebrow, title }: { eyebrow: string; title: strin
       >
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ width: 14, height: 44, marginRight: 18, backgroundColor: colors.emerald, borderRadius: 4 }} />
-          <div style={{ fontSize: 34, fontWeight: 700 }}>{companyName}</div>
+          <div style={{ fontSize: 34, fontWeight: 700 }}>{productName}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 26, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 20 }}>{eyebrow}</div>

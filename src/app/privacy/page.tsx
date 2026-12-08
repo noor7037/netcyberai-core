@@ -1,6 +1,6 @@
 import { Container } from '@/components/ui/Container';
 import { Card } from '@/components/ui/Card';
-import { companyAddress, companyName, contactEmail } from '@/lib/site-config';
+import { companyAddress, companyName, contactEmail, productName } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 const LAST_UPDATED = '22 November 2026';
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Privacy Policy</h1>
         <p className="text-lg text-slate">
-          This policy explains what data {companyName} collects today through this website (only
+          This policy explains what data {productName} collects today through this website (only
           the details you type into an enquiry form, with no third-party tracking cookies), what a
           live school deployment processes, and a parent&rsquo;s rights over their child&rsquo;s
           data under India&rsquo;s DPDP Act.
@@ -34,8 +34,8 @@ export default function PrivacyPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold text-slate">1. Who we are</h2>
         <p className="text-base leading-relaxed text-slate">
-          {companyName} ({companyAddress}) operates this website and, for schools that engage us,
-          the NetCyberAI school platform. For queries about this policy, contact{' '}
+          {productName} is a product of {companyName} ({companyAddress}), which operates this website and,
+          for schools that engage us, the {productName} school platform. For queries about this policy, contact{' '}
           <a href={`mailto:${contactEmail}`} className="underline">
             {contactEmail}
           </a>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
           3. What a school deployment will process (once live)
         </h2>
         <p className="text-base leading-relaxed text-slate">
-          For a school that engages {companyName} for the platform itself, the categories of
+          For a school that engages {companyName} for the {productName} platform itself, the categories of
           personal data involved are expected to include: student name, class, roll number, date
           of birth, attendance, academic marks, and fee records; parent/guardian name, phone
           number, and relationship to the student; and staff name, role, and class assignments. No
@@ -88,9 +88,9 @@ export default function PrivacyPage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">5. Focus Lock (NetCyberAI Focus app)</h2>
+        <h2 className="text-xl font-bold text-slate">5. Focus Lock (SchoolingRoot Focus app)</h2>
         <p className="text-base leading-relaxed text-slate">
-          NetCyberAI Focus is a separate Android app for parents. A parent chooses entertainment
+          SchoolingRoot Focus is a separate Android app for parents. A parent chooses entertainment
           apps and study times, and the app keeps those apps closed in those times until the
           child&rsquo;s study for the day is done. It is for a parent to use on a phone their own
           child uses. It runs with a visible &ldquo;Focus Lock is on&rdquo; notification and is
@@ -134,19 +134,19 @@ export default function PrivacyPage() {
         <p className="text-base leading-relaxed text-slate">
           The app shows no advertising and we do not sell data. To delete what we hold for a
           phone, a parent removes the phone in the Focus Lock part of the parent area of the
-          NetCyberAI Family app, or uninstalls NetCyberAI Focus, which removes everything it
+          SchoolingRoot Family app, or uninstalls SchoolingRoot Focus, which removes everything it
           keeps on the phone. A parent can also ask us to delete data at the address in section
           1.
         </p>
       </section>
 
       <section id="delete-account" className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-slate">Deleting a NetCyberAI Family account</h2>
+        <h2 className="text-xl font-bold text-slate">Deleting a SchoolingRoot Family account</h2>
         <p className="text-base leading-relaxed text-slate">
-          In the NetCyberAI Family app, open the parent area with the parent PIN and tap Delete the
+          In the SchoolingRoot Family app, open the parent area with the parent PIN and tap Delete the
           account. This deletes the account, every child, every answer and all progress, for good.
           A parent can also ask us by email at the address in section 1; we delete the account and
-          its data and reply when it is done. Uninstalling NetCyberAI Focus removes everything it
+          its data and reply when it is done. Uninstalling SchoolingRoot Focus removes everything it
           keeps on the phone.
         </p>
       </section>

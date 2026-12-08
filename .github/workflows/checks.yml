@@ -25,6 +25,9 @@ jobs:
       - name: No fabricated numeric claims outside the demo fixture
         run: python3 scripts/check_claims.py
 
+      - name: The product is called SchoolingRoot in user-visible words
+        run: python3 scripts/check_brand.py
+
       - name: Every public page's sitemap date is current
         run: |
           python3 scripts/page_dates.py --self-test

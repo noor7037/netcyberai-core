@@ -7,7 +7,7 @@ const id = (n: number) => `d6000000-0000-4000-8000-${n.toString(16).padStart(12,
 
 export const DEMO_SCHOOL = {
   schoolId: id(0x1),
-  name: 'NetCyberAI Demo School',
+  name: 'SchoolingRoot Demo School',
   board: 'CBSE',
   jurisdiction: 'IN-DL',
 } as const;

@@ -149,7 +149,7 @@ describe('the queue in Control', () => {
     expect(one.blocks.map((b: { type: string }) => b.type)).toEqual(['explanation', 'check', 'practice']);
   });
 
-  it('mark checked writes an audit row, and families then see "Checked by NetCyberAI"', async () => {
+  it('mark checked writes an audit row, and families then see "Checked by SchoolingRoot"', async () => {
     const res = await R.one.POST(request(`/api/control/content/responses/${topicId}`, { action: 'check' }, founder), at(topicId));
     expect(res.status).toBe(200);
     expect((await h.db.pg.query(`select status, checked_by from content.responses where response_id = $1`, [topicId])).rows[0]).toEqual({ status: 'checked', checked_by: FOUNDER });

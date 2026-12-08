@@ -234,7 +234,7 @@ describe('Control and the parent area', () => {
     expect(hindi).toContain('3 गुना');
     // Testing mode lifts every cap: the counts alone, and no Plus line (2 Nov: the section was missing then).
     const free = renderToStaticMarkup(createElement(TutorToday, { rows: [{ ...row, multiplier: 3, uncapped: true }], lang: 'en' }));
-    expect(free).toContain('Today: 7 questions, 3 voice minutes, 1 photos. No limits while NetCyberAI is testing.');
+    expect(free).toContain('Today: 7 questions, 3 voice minutes, 1 photos. No limits while SchoolingRoot is testing.');
     expect(free).not.toContain('3 times');
   });
 

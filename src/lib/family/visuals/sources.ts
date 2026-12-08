@@ -27,7 +27,7 @@ export type Fetcher = typeof fetch;
 export type Adapter = (query: string, env: Env, fetcher: Fetcher) => Promise<CommonsPhoto | null>;
 
 const TIMEOUT_MS = 4000;
-const UA = 'NetCyberAI-Family/1.0 (licensed picture lookup, server side)';
+const UA = 'SchoolingRoot-Family/1.0 (licensed picture lookup, server side)';
 
 async function getJson(url: string, fetcher: Fetcher, headers: Record<string, string> = {}): Promise<unknown> {
   const res = await fetcher(url, { headers: { accept: 'application/json', 'User-Agent': UA, ...headers }, redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) });

@@ -139,7 +139,7 @@ export function PrincipalDashboard({ initialPage = 'dashboard' }: { initialPage?
                   autoFocus
                   onClick={() => {
                     setConfirmLogout(false);
-                    toast('Demo: session ended · Powered by NetCyberAI');
+                    toast('Demo: session ended · Powered by SchoolingRoot');
                   }}
                   className="rounded-md bg-coral px-2.5 py-1 text-xs font-bold text-slate"
                 >
@@ -154,7 +154,7 @@ export function PrincipalDashboard({ initialPage = 'dashboard' }: { initialPage?
 
           {!collapsed && (
             <p className="border-t border-white/10 px-3 py-3 text-[11px] leading-snug opacity-90">
-              Powered by <b>NetCyberAI</b>
+              Powered by <b>SchoolingRoot</b>
               <br />
               Smarter Schools. Brighter Futures.
             </p>

@@ -4,7 +4,7 @@ import { freeTools } from '@/content/free-tools';
 import { resourceSections } from '@/content/resources';
 import { renderOgCard } from '@/lib/og-card';
 import { ogCards, pageMeta } from '@/lib/seo';
-import { companyName } from '@/lib/site-config';
+import { productName } from '@/lib/site-config';
 
 // Each public page's own share card (C471), 1200×630: its section and its title, drawn at build. /og/pricing is the
 // pricing page's card, /og the home page's. Only the pages the site has are drawn (dynamicParams is off), so nobody can
@@ -25,7 +25,7 @@ const SECTION: Readonly<Record<string, string>> = {
 
 function cards(): Map<string, Card> {
   const out = new Map<string, Card>();
-  const eyebrow = (path: string) => SECTION[path.split('/')[1]] ?? companyName;
+  const eyebrow = (path: string) => SECTION[path.split('/')[1]] ?? productName;
   for (const m of Object.values(pageMeta)) out.set(m.path, m.path === '/' ? ogCards.site : { eyebrow: eyebrow(m.path), title: m.title });
   for (const p of products) out.set(`/products/${p.slug}`, { eyebrow: 'Product', title: p.title });
   for (const s of solutions) out.set(`/solutions/${s.slug}`, { eyebrow: 'Solution', title: s.title });

@@ -349,7 +349,7 @@ describe('on the real schema', () => {
       expect(await askWhichSchool({ platform, provider: p.provider }, held[0].held_id)).toBe('not_asked');
       expect(asked).toHaveLength(1);
       expect(asked[0]).toMatchObject({ to: '+919000000007', choices: [{ id: `school:${A}`, title: 'School A' }, { id: `school:${B}`, title: 'School B' }] });
-      expect(asked[0].text).toMatch(/^NetCyberAI: This number is on record with more than one school\. Which school is your message about\?/);
+      expect(asked[0].text).toMatch(/^SchoolingRoot: This number is on record with more than one school\. Which school is your message about\?/);
       // Something else from the number while the question is open is not kept, and the question is not asked again.
       await writes('+919000000007', 'Hello?');
       expect((await db.pg.query(`select count(*)::int as n from held_inbound`)).rows[0].n).toBe(1);

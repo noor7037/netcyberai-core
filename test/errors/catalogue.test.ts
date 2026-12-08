@@ -116,11 +116,11 @@ describe('each rule says what is wrong and how to fix it, in English and Hindi',
     expect(hi('not_sent_properly')).toMatch(DEVANAGARI);
   });
   it('module_off', () => {
-    expect(en('module_off')).toBe('Your school does not have this part switched on. Ask your principal, or raise a ticket to NetCyberAI.');
+    expect(en('module_off')).toBe('Your school does not have this part switched on. Ask your principal, or raise a ticket to SchoolingRoot.');
     expect(hi('module_off')).toMatch(DEVANAGARI);
   });
   it('read_only', () => {
-    expect(en('read_only')).toBe('Your school’s account can be read but not changed right now. Ask your principal, or raise a ticket to NetCyberAI.');
+    expect(en('read_only')).toBe('Your school’s account can be read but not changed right now. Ask your principal, or raise a ticket to SchoolingRoot.');
     expect(hi('read_only')).toMatch(DEVANAGARI);
   });
   it('guardian_not_linked', () => {
@@ -164,7 +164,7 @@ describe('each rule says what is wrong and how to fix it, in English and Hindi',
     expect(hi('already_done')).toMatch(DEVANAGARI);
   });
   it('account_paused', () => {
-    expect(en('account_paused')).toBe('Your school’s account is paused, so nothing can be changed right now. Ask your principal, or raise a ticket to NetCyberAI.');
+    expect(en('account_paused')).toBe('Your school’s account is paused, so nothing can be changed right now. Ask your principal, or raise a ticket to SchoolingRoot.');
     expect(hi('account_paused')).toMatch(DEVANAGARI);
   });
   it('not_saved', () => {
@@ -176,11 +176,11 @@ describe('each rule says what is wrong and how to fix it, in English and Hindi',
     expect(hi('too_fast')).toMatch(DEVANAGARI);
   });
   it('upload_aadhaar_number (C232 part A)', () => {
-    expect(en('upload_aadhaar_number')).toBe('This file shows a number written like an Aadhaar number, and NetCyberAI never keeps one. Cover the number, or choose a copy without it, then upload again.');
+    expect(en('upload_aadhaar_number')).toBe('This file shows a number written like an Aadhaar number, and SchoolingRoot never keeps one. Cover the number, or choose a copy without it, then upload again.');
     expect(hi('upload_aadhaar_number')).toMatch(DEVANAGARI);
   });
   it('upload_aadhaar_card (C232 part A)', () => {
-    expect(en('upload_aadhaar_card')).toBe('This file reads as an Aadhaar card, and NetCyberAI never keeps one. Upload a different document instead.');
+    expect(en('upload_aadhaar_card')).toBe('This file reads as an Aadhaar card, and SchoolingRoot never keeps one. Upload a different document instead.');
     expect(hi('upload_aadhaar_card')).toMatch(DEVANAGARI);
   });
   it('upload_unreadable (C232 part A)', () => {

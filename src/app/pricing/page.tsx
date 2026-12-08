@@ -23,7 +23,7 @@ export const metadata = buildMetadata(pageMeta.pricing);
 const faqs = [
   PRICING_SETUP_FAQ,
   {
-    question: 'How is NetCyberAI pricing structured?',
+    question: 'How is SchoolingRoot pricing structured?',
     answer:
       'There are four plans. Free is a set of browser tools any school can use today without an account. Starter, Growth and Compass are priced per enrolled student, monthly or yearly, and each adds more of the product on top of the last. Yearly billing charges ten months for twelve.',
   },
@@ -35,7 +35,7 @@ const faqs = [
   {
     question: 'What drives WhatsApp messaging cost?',
     answer:
-      'WhatsApp Business messaging is billed by Meta per message, separately from NetCyberAI’s own pricing. The rate depends on the message category and changes on Meta’s schedule, so we show you the current rate card when we quote rather than a fixed figure that could already be out of date.',
+      'WhatsApp Business messaging is billed by Meta per message, separately from SchoolingRoot’s own pricing. The rate depends on the message category and changes on Meta’s schedule, so we show you the current rate card when we quote rather than a fixed figure that could already be out of date.',
   },
   {
     question: 'Can the price be adjusted for our school?',
@@ -43,9 +43,9 @@ const faqs = [
       'Yes. Larger schools and school groups can agree a per-student price with us, add a module at no charge, or receive a discount. Whatever is agreed is recorded and written into your school’s agreement, so it never depends on anyone remembering a conversation.',
   },
   {
-    question: 'Do fees paid by parents go through NetCyberAI?',
+    question: 'Do fees paid by parents go through SchoolingRoot?',
     answer:
-      'No. Parents pay by UPI straight into your school’s own bank account, and the school confirms each payment against its bank before a receipt is issued. NetCyberAI never holds your fee money and takes no cut of it.',
+      'No. Parents pay by UPI straight into your school’s own bank account, and the school confirms each payment against its bank before a receipt is issued. SchoolingRoot never holds your fee money and takes no cut of it.',
   },
 ];
 
@@ -224,7 +224,7 @@ export default function PricingPage() {
             <p className="opacity-90">Message us on WhatsApp or book a demo with your own school’s questions.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={whatsappLink('Hi, I would like to know more about NetCyberAI pricing.')} variant="secondary">
+            <Button href={whatsappLink('Hi, I would like to know more about SchoolingRoot pricing.')} variant="secondary">
               Ask on WhatsApp
             </Button>
             <Button href="/book-demo" variant="outlineLight">

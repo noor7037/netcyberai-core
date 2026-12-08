@@ -94,13 +94,13 @@ describe('the standard parts (C339)', () => {
   });
 
   it('the service worker says only fixed words, and opens only the app’s own pages', () => {
-    expect(sw.pushNotice({ k: 'homework', u: '/family/parent', l: 'en' })).toEqual({ title: 'New homework from school', body: 'Open NetCyberAI Family to see it.', url: '/family/parent', tag: 'nca-homework' });
+    expect(sw.pushNotice({ k: 'homework', u: '/family/parent', l: 'en' })).toEqual({ title: 'New homework from school', body: 'Open SchoolingRoot Family to see it.', url: '/family/parent', tag: 'nca-homework' });
     expect(sw.pushNotice({ k: 'tonight', u: '/family', l: 'hi' }).title).toBe('आज रात का अभ्यास तैयार है');
     // The Future tab's two kinds: fixed words in both languages, and its page is one a push may open.
     expect(sw.pushNotice({ k: 'future_deadline', u: '/family/future', l: 'en' })).toMatchObject({ title: 'A form is about to close', url: '/family/future' });
     expect(sw.pushNotice({ k: 'future_new', u: '/family/future', l: 'hi' })).toMatchObject({ title: 'आपकी कक्षा के लिए कुछ नया', url: '/family/future' });
-    expect(sw.pushNotice({ k: '<b>Aarav got 12/50</b>', u: 'https://evil.example', l: 'en' })).toEqual({ title: 'NetCyberAI Family', body: 'Open NetCyberAI Family to see it.', url: '/family', tag: 'nca-news' });
-    expect(sw.pushNotice({ k: 'body', u: '/family' }).title).toBe('NetCyberAI Family');
+    expect(sw.pushNotice({ k: '<b>Aarav got 12/50</b>', u: 'https://evil.example', l: 'en' })).toEqual({ title: 'SchoolingRoot Family', body: 'Open SchoolingRoot Family to see it.', url: '/family', tag: 'nca-news' });
+    expect(sw.pushNotice({ k: 'body', u: '/family' }).title).toBe('SchoolingRoot Family');
     expect(sw.pushNotice(null).url).toBe('/family');
   });
 });

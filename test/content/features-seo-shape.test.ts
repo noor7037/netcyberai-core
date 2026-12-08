@@ -1,10 +1,10 @@
 // Every data-drawn feature page meets the SEO audit's text rules (scripts/seo_audit.py), checked here without a server
-// (C533): the title with " | NetCyberAI" at most 60 characters, the meta description 150-160, and the page's first
+// (C533): the title with " | SchoolingRoot" at most 60 characters, the meta description 150-160, and the page's first
 // paragraph (the lead) 40-60 words.
 import { describe, expect, it } from 'vitest';
 import { featureDetails } from '@/content/features';
 
-const SUFFIX = ' | NetCyberAI';
+const SUFFIX = ' | SchoolingRoot';
 
 describe('feature pages fit the SEO audit', () => {
   for (const f of featureDetails) {

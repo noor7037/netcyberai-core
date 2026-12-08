@@ -188,7 +188,7 @@ describe('set up (the stand-in voice)', () => {
     expect(after[after.length - 1]).toEqual({ profile_id: 'family.text_to_speech', provider_id: 'stand-in', outcome: 'ok', tokens_in: line0().text.length });
     // The screens say the server voice reads, in both languages.
     expect((await liveGet()).body.status.tts).toBe('ready');
-    for (const [lang, words] of [['en', 'Voice: NetCyberAI voice'], ['hi', 'आवाज़: NetCyberAI की आवाज़']] as const) {
+    for (const [lang, words] of [['en', 'Voice: SchoolingRoot voice'], ['hi', 'आवाज़: SchoolingRoot की आवाज़']] as const) {
       const view = chapterView(showcaseChapter(CHAPTER)!, lang);
       const html = renderToStaticMarkup(h(ChapterReader, { chapterKey: CHAPTER, lang: view.lang, blocks: view.blocks as never, ids: view.ids, script: view.script, start: 0, resumed: false, w: familyWords(lang, READER_KEYS), tone: 'mathematics', serverVoice: true }));
       expect(html).toContain('data-voice-in-use="server"');
@@ -330,7 +330,7 @@ describe('live English: streamed, checked sentence by sentence, spoken by the se
 
   it('the live screen says which voice reads, in English and Hindi', async () => {
     const { body } = await liveGet();
-    for (const [lang, words] of [['en', 'Voice: NetCyberAI voice'], ['hi', 'आवाज़: NetCyberAI की आवाज़']] as const) {
+    for (const [lang, words] of [['en', 'Voice: SchoolingRoot voice'], ['hi', 'आवाज़: SchoolingRoot की आवाज़']] as const) {
       const html = renderToStaticMarkup(h(LivePractice, { w: familyWords(lang, [...LIVE_KEYS, ...VOICE_KEYS, 'fam.english.consentButton']), initial: { state: body } }));
       expect(html).toContain('data-voice-in-use="server"');
       expect(html).toContain(words);

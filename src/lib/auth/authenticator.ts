@@ -33,7 +33,7 @@ import type { LoginOutcome } from './types';
 
 export type Enrolment = { factorId: string; qrCode: string; setupKey: string; uri: string };
 
-const ISSUER = 'NetCyberAI';
+const ISSUER = 'SchoolingRoot';
 
 async function factorsOf(client: SupabaseClient): Promise<FactorSummary[]> {
   const { data, error } = await client.auth.mfa.listFactors();

@@ -88,7 +88,7 @@ export async function markDsrDone(db: Sql, by: { userId: string }, raw: { reques
   if (r.status !== 'logged' && r.status !== 'in_progress') return { ok: false, code: 'closed' };
   await db.query(
     `update data_subject_requests set status = 'completed', notes = concat_ws(E'\\n', notes, $2::text), updated_at = now() where request_id = $1::uuid`,
-    [raw.requestId, `NetCyberAI: ${note}`]
+    [raw.requestId, `SchoolingRoot: ${note}`]
   );
   await writeAuditLog(db, {
     schoolId: r.school_id,

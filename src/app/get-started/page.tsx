@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/Container';
 import { LeadForm } from '@/components/marketing/LeadForm';
 import { PageHero } from '@/components/marketing/PageHero';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { companyName } from '@/lib/site-config';
+import { productName } from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.getStarted);
 
@@ -17,7 +17,7 @@ export default function GetStartedPage() {
         id="getstarted-title"
         eyebrow="Get started"
         tone="product"
-        title={<>Get started with {companyName}</>}
+        title={<>Get started with {productName}</>}
         lead={
           <>
             Tell us about your school. Our team will reach out to walk through pricing, timelines, and what a real rollout looks like for your students, parents, and staff — no invented numbers, no automated sign-up, and no obligation to commit until every question is answered.

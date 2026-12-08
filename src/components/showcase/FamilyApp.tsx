@@ -9,7 +9,7 @@ import { PhoneShell } from './PhoneShell';
 export function FamilyApp() {
   return (
     <PhoneShell
-      label="NetCyberAI Family app, tutor answer (example)"
+      label="SchoolingRoot Family app, tutor answer (example)"
       bar="slate"
       screen=""
       height="h-[34rem]"

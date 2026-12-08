@@ -14,7 +14,7 @@ export default function BlogIndexPage() {
       <div className="flex flex-col gap-4">
         <h1 className="text-2xl font-bold text-sapphire sm:text-3xl">Blog</h1>
         <p className="text-lg text-slate">
-          The NetCyberAI blog publishes practical guides for Indian school principals and staff
+          The SchoolingRoot blog publishes practical guides for Indian school principals and staff
           on WhatsApp fee automation, Haryana Form 6 compliance, digital certificate workflows,
           and parent engagement that does not rely on ranking or comparing students. Every
           numeric claim on this blog traces to a cited, dated source — nothing here is an

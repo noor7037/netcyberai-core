@@ -155,7 +155,7 @@ class Layout {
 export async function unicodePdf(documents: readonly (readonly TextBlock[])[], opts: { title?: string } = {}): Promise<Uint8Array> {
   const f = loadFaces();
   // `font` is given as the file's bytes so pdfkit does not load its default Helvetica from node_modules/pdfkit/js/data.
-  const doc = new PDFDocument({ size: [PAGE.w, PAGE.h], margin: 0, autoFirstPage: false, font: f.regular as unknown as string, info: { Title: opts.title ?? '', Producer: 'NetCyberAI' } });
+  const doc = new PDFDocument({ size: [PAGE.w, PAGE.h], margin: 0, autoFirstPage: false, font: f.regular as unknown as string, info: { Title: opts.title ?? '', Producer: 'SchoolingRoot' } });
   doc.registerFont('Noto', f.regular);
   doc.registerFont('Noto-Bold', f.bold);
   const chunks: Buffer[] = [];

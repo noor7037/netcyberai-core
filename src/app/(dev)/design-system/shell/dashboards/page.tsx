@@ -28,7 +28,7 @@ export default function DashboardsPreview({ searchParams }: { searchParams: { vi
   );
   if (searchParams.view === 'control') {
     return (
-      <AppShell {...shellWords('en')} groups={controlShellGroups(controlNav, (h) => (h === '/control' ? `${here}?view=control` : h))} brand="NetCyberAI Control" roleLabel="Platform admin" navLabel="Platform 2 navigation" accountHref={here}>
+      <AppShell {...shellWords('en')} groups={controlShellGroups(controlNav, (h) => (h === '/control' ? `${here}?view=control` : h))} brand="SchoolingRoot Control" roleLabel="Platform admin" navLabel="Platform 2 navigation" accountHref={here}>
         {note}
         <ControlDashboardView data={controlDashboardFixture} now={NOW} schoolsTable={<p className="text-sm text-slate">{controlDashboardFixture.schools.map((s) => s.name).join(' · ')}</p>} />
       </AppShell>

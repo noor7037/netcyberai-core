@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { SourceLink } from '@/components/content/SourceLink';
-import { companyName, contactEmail, whatsappLink } from '@/lib/site-config';
+import { productName, contactEmail, whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.dataOwnership);
@@ -17,7 +17,7 @@ const faqs = [
   {
     question: 'Where is school data stored?',
     answer:
-      'The NetCyberAI database runs on Supabase in its Mumbai, India region (AWS ap-south-1), so operational school data is stored in India by default.',
+      'The SchoolingRoot database runs on Supabase in its Mumbai, India region (AWS ap-south-1), so operational school data is stored in India by default.',
   },
   {
     question: 'How is children’s data handled under the DPDP Act?',
@@ -30,7 +30,7 @@ const faqs = [
       'This is planned, not live today: on offboarding, a school is intended to receive a full export of its data before deletion, with a specific retention and deletion timeline published once that operational process actually exists and has been tested.',
   },
   {
-    question: 'Does NetCyberAI use third-party analytics?',
+    question: 'Does SchoolingRoot use third-party analytics?',
     answer:
       'No third-party analytics script, advertising pixel, or session-replay tool runs on any authenticated page where school or student data would be visible. This public website itself also sets no third-party tracking cookies.',
   },
@@ -44,7 +44,7 @@ export default function DataOwnershipPage() {
           Data Ownership &amp; Security
         </h1>
         <p className="text-lg text-slate">
-          {companyName} keeps each school&rsquo;s data isolated from every other school, and that
+          {productName} keeps each school&rsquo;s data isolated from every other school, and that
           isolation is enforced today by row-level security in the database itself. Letting a school
           export a full copy of its own records, so it is never locked in, is a locked design
           commitment that is planned but not live yet. This page separates the two plainly.
@@ -54,7 +54,7 @@ export default function DataOwnershipPage() {
       <Card className="border-amber/40 bg-amber/5">
         <p className="text-sm font-semibold text-slate">Current status: pilot build</p>
         <p className="mt-2 text-base leading-relaxed text-slate">
-          The {companyName} database, sign-in and school isolation are live. Enquiries sent through
+          The {productName} database, sign-in and school isolation are live. Enquiries sent through
           this website are stored in that database. Outbound WhatsApp is switched off for every
           school by default and is only enabled deliberately for a pilot. Each section below says
           whether it describes something running today or something still planned.
@@ -161,7 +161,7 @@ export default function DataOwnershipPage() {
         </p>
         <div className="mt-4">
           <Button
-            href={whatsappLink('Hi, I have a question about how NetCyberAI handles school data.')}
+            href={whatsappLink('Hi, I have a question about how SchoolingRoot handles school data.')}
             variant="secondary"
           >
             Ask on WhatsApp

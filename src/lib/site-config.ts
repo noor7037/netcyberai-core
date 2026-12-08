@@ -1,16 +1,22 @@
+// The product is SchoolingRoot; the company that makes and operates it stays NetCyberAI (C600).
+export const productName = 'SchoolingRoot';
 export const companyName = 'NetCyberAI';
+export const brandByline = 'SchoolingRoot by NetCyberAI';
+export const brandSlogan = 'Better Learning. Smarter Operations. Stronger Outcomes.';
 export const contactEmail = 'admin@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 
-// The one host the site is served on (C471). Vercel answers netcyberai.com with a 308 to www, and sign-in, the Android
-// shell, the jobs runner and the WhatsApp links already use www, so every canonical tag, sitemap entry, OG image and
-// link the site writes names www too: no URL it lists is a redirect.
-export const siteUrl = 'https://www.netcyberai.com';
+// Public pages (canonical tags, sitemap, OG, robots, llms.txt, JSON-LD) name the public home (C600). Both hosts serve
+// the same deployment.
+export const siteUrl = 'https://www.schoolingroot.com';
+// Every link that must keep working for people already signed up (sign-in, invites, email and WhatsApp links, jobs,
+// push, QR, Android) stays on the app host until the cutover (C600).
+export const appUrl = 'https://www.netcyberai.com';
 export const siteLanguage = 'en-IN';
 export const ogLocale = 'en_IN';
 export const siteTagline = 'WhatsApp-native parent engagement for Indian schools';
 export const siteDescription =
-  'NetCyberAI is a WhatsApp-native Student Learning Monitoring & Parent Engagement Engine for Indian schools.';
+  'SchoolingRoot is a WhatsApp-native Student Learning Monitoring & Parent Engagement Engine for Indian schools.';
 export const serviceRegion = { addressRegion: 'Haryana', addressCountry: 'IN' } as const;
 
 // Dev fallback is fine. Production without this set is a silent

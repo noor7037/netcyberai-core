@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/visual/Icons';
 import { products, solutions } from '@/content/catalog';
 import { resourceSections } from '@/content/resources';
-import { companyAddress, companyName, contactEmail, whatsappLink } from '@/lib/site-config';
+import { brandByline, brandSlogan, companyAddress, companyName, contactEmail, productName, whatsappLink } from '@/lib/site-config';
 
 const COMPANY = [
   { href: '/about', label: 'About' },
@@ -47,9 +47,10 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <span className="w-fit rounded-xl bg-white px-3 py-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size raster wordmark */}
-              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt={companyName} width={168} height={32} className="h-8 w-auto" />
+              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt={productName} width={168} height={32} className="h-8 w-auto" />
             </span>
-            <p className="text-sm opacity-80">Smarter Schools. Brighter Futures. The connected school platform for India.</p>
+            <p className="text-sm font-semibold">{brandByline}</p>
+            <p className="text-sm opacity-80">{brandSlogan}</p>
             <ul className="flex flex-col gap-1 text-sm">
               <li>
                 <a href={`mailto:${contactEmail}`} className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
@@ -57,7 +58,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={whatsappLink(`Hi, I would like to know more about ${companyName}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
+                <a href={whatsappLink(`Hi, I would like to know more about ${productName}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline">
                   <Icon name="chat" className="h-4 w-4" /> WhatsApp us
                 </a>
               </li>

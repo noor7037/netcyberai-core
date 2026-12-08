@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/visual/Icons';
-import { companyName, whatsappLink } from '@/lib/site-config';
+import { productName, whatsappLink } from '@/lib/site-config';
 
 export function CTASection() {
   return (
@@ -42,7 +42,7 @@ export function CTASection() {
             </li>
             <li>
               <a
-                href={whatsappLink(`Hi, I would like to know more about ${companyName}.`)}
+                href={whatsappLink(`Hi, I would like to know more about ${productName}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-1.5 underline-offset-4 hover:underline"
@@ -55,7 +55,7 @@ export function CTASection() {
         <div className="rounded-3xl bg-white p-6 shadow-2xl">
           <Image
             src="/brand/ecosystem-art.webp"
-            alt="NetCyberAI illustration: a student, a teacher, a family and a school connected by one colourful ribbon"
+            alt="SchoolingRoot illustration: a student, a teacher, a family and a school connected by one colourful ribbon"
             width={880}
             height={716}
             sizes="(min-width: 1024px) 480px, 90vw"

@@ -196,7 +196,7 @@ describe('which authenticator sign-in asks for', () => {
 
 describe('display helpers', () => {
   it('names each enrolment distinctly, to the second', () => {
-    expect(authenticatorFriendlyName(new Date('2026-09-29T12:46:40.123Z'))).toBe('NetCyberAI 2026-09-29 12:46:40 UTC');
+    expect(authenticatorFriendlyName(new Date('2026-09-29T12:46:40.123Z'))).toBe('SchoolingRoot 2026-09-29 12:46:40 UTC');
   });
 
   it('groups the setup key in fours', () => {

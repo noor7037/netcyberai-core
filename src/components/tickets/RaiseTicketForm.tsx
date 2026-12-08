@@ -69,7 +69,7 @@ export function RaiseTicketForm({ api, routes, initialRaised, steps = ['', '', '
   if (raised) {
     return (
       <AppCard title={`Ticket ${raised.ticket.ref} raised`} tone="turquoise">
-        <p className="text-sm text-slate">NetCyberAI has been told. Replies appear on the ticket; check back here.</p>
+        <p className="text-sm text-slate">SchoolingRoot has been told. Replies appear on the ticket; check back here.</p>
         {raised.notAdded.length > 0 && (
           <div role="alert" className={NOTE}>
             <p className="font-semibold">Some screenshots were not added. You can add them from the ticket.</p>

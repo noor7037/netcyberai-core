@@ -10,7 +10,7 @@ function checkPage(p: CatalogPage, siblings: CatalogPage[]) {
   expect(p.description.length, `${p.slug} description length`).toBeLessThanOrEqual(160);
   expect(words(p.heroLead), `${p.slug} hero lead words`).toBeGreaterThanOrEqual(40);
   expect(words(p.heroLead), `${p.slug} hero lead words`).toBeLessThanOrEqual(60);
-  expect(`${p.title} | NetCyberAI`.length, `${p.slug} title length`).toBeLessThanOrEqual(60);
+  expect(`${p.title} | SchoolingRoot`.length, `${p.slug} title length`).toBeLessThanOrEqual(60);
   expect(p.faqs.length, `${p.slug} faq count`).toBeGreaterThanOrEqual(4);
   expect(p.faqs.length, `${p.slug} faq count`).toBeLessThanOrEqual(6);
   for (const r of p.related) {
