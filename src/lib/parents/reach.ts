@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { linkedChildrenForNotice } from '@/lib/school-link';
 import { normalizePhone } from '@/lib/whatsapp/phone';
 
 // How far the school reaches its families (C578), for the Parents strip: of the guardians on the school's list, how many
@@ -14,7 +15,7 @@ export type ParentReach = { guardians: number; noFamilyApp: number; noMessageCon
 export async function parentReach(db: Sql, schoolId: string): Promise<ParentReach> {
   const guardians = (await db.query(`select parent_id, phone from parents where school_id = $1 and merged_into is null`, [schoolId])).rows as { parent_id: string; phone: string | null }[];
   const ids = guardians.map((g) => g.parent_id);
-  const linked = ids.length ? new Set(((await db.query(`select distinct parent_id from family.linked_children_for_notice($1::uuid[])`, [ids])).rows as { parent_id: string }[]).map((r) => r.parent_id)) : new Set<string>();
+  const linked = new Set((await linkedChildrenForNotice(db, ids)).map((r) => r.parentId));
   // A guardian with at least one child whose latest operational_communication row is not a grant (or who has none).
   const noConsent = Number(
     (
