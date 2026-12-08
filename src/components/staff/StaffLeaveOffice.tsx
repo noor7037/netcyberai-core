@@ -226,7 +226,7 @@ export function StaffLeaveOffice({ shownAbove = false, taken = null }: { shownAb
               <InfoTip>{t('leave.office.recordHow')}</InfoTip>
             </div>
             {data.staff.length > 0 && (
-              <button type="button" aria-expanded={recordOpen} className={TAP} onClick={() => setRecordOpen((o) => !o)}>
+              <button type="button" data-leave-record-open aria-expanded={recordOpen} className={TAP} onClick={() => setRecordOpen((o) => !o)}>
                 {t(recordOpen ? 'c578d.leave.recordClose' : 'c578d.leave.recordOpen')}
               </button>
             )}
