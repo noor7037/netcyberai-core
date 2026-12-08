@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="835 196 577 577" role="img" aria-label="TopperRoot">
+  <defs>
+    <linearGradient id="pr-tile" x1="835" y1="196" x2="1412" y2="773" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A21CAF"/><stop offset="0.35" stop-color="#4400F0"/><stop offset="1" stop-color="#1E1065"/>
+    </linearGradient>
+    <linearGradient id="pr-left" x1="870" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#02CFF9"/><stop offset="0.45" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="pr-right" x1="1110" y1="0" x2="1345" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B3DFF"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="pr-page" x1="0" y1="460" x2="0" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDD6FE"/>
+    </linearGradient>
+    <linearGradient id="pr-gold" x1="1105" y1="620" x2="1260" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5820B"/><stop offset="0.5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FFE98A"/>
+    </linearGradient>
+    <linearGradient id="pr-wire" x1="0" y1="250" x2="0" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+    <linearGradient id="pr-root" x1="0" y1="600" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#F5820B"/>
+    </linearGradient>
+    <linearGradient id="pr-body" x1="1035" y1="560" x2="1240" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="839" y="200" width="569" height="569" rx="124" fill="url(#pr-tile)"/>
+  <rect x="839" y="200" width="569" height="569" rx="124" fill="none" stroke="#F5B90A" stroke-opacity="0.55" stroke-width="7"/>
+
+  <!-- neural branches above the learner -->
+  <g fill="none" stroke="url(#pr-wire)" stroke-width="9" stroke-linecap="round">
+    <path d="M1088 410 L1088 268"/>
+    <path d="M1084 400 C1070 350 1050 315 1040 292"/>
+    <path d="M1092 400 C1106 345 1126 310 1136 286"/>
+    <path d="M1080 395 C1050 345 1020 325 1002 318"/>
+    <path d="M1096 395 C1126 350 1146 330 1160 318"/>
+  </g>
+  <g fill="#3B0FA8" stroke-width="9">
+    <circle cx="987" cy="314" r="15" stroke="#02CFF9"/>
+    <circle cx="1033" cy="277" r="15" stroke="#38BDF8"/>
+    <circle cx="1088" cy="251" r="15" stroke="#E879F9"/>
+    <circle cx="1143" cy="271" r="15" stroke="#E879F9"/>
+    <circle cx="1173" cy="308" r="14" stroke="#F472B6"/>
+  </g>
+
+  <!-- roots -->
+  <g fill="none" stroke-width="19" stroke-linecap="round">
+    <path d="M1095 605 C1070 650 980 630 945 650" stroke="#22D3EE"/>
+    <path d="M1100 610 C1090 650 1035 650 1020 670" stroke="#84CC16"/>
+    <path d="M1105 610 L1105 690" stroke="url(#pr-root)"/>
+    <path d="M1110 610 C1120 650 1175 650 1192 670" stroke="#FB923C"/>
+    <path d="M1115 605 C1140 650 1250 630 1290 650" stroke="#E879F9"/>
+  </g>
+  <g fill="#2A0C80" stroke-width="11">
+    <circle cx="930" cy="660" r="19" stroke="#02CFF9"/>
+    <circle cx="1013" cy="684" r="19" stroke="#22C55E"/>
+    <circle cx="1105" cy="702" r="21" stroke="#F5B90A"/>
+    <circle cx="1200" cy="684" r="19" stroke="#FF7A1A"/>
+    <circle cx="1305" cy="660" r="19" stroke="#EC4899"/>
+  </g>
+  <g fill="#FFFFFF"><circle cx="930" cy="660" r="6"/><circle cx="1013" cy="684" r="6"/><circle cx="1105" cy="702" r="7"/><circle cx="1200" cy="684" r="6"/><circle cx="1305" cy="660" r="6"/></g>
+
+  <!-- the open book: covers, then pages -->
+  <path fill="url(#pr-left)" d="M1102 618 C1050 566 980 540 880 538 L868 556 C960 560 1040 582 1102 630 Z"/>
+  <path fill="url(#pr-right)" d="M1108 618 C1160 566 1230 540 1330 538 L1342 556 C1250 560 1170 582 1108 630 Z"/>
+  <path fill="url(#pr-left)" d="M1102 612 C1062 540 1000 486 905 462 L884 470 L872 546 C970 552 1046 576 1102 618 Z"/>
+  <path fill="url(#pr-right)" d="M1108 612 C1148 540 1210 486 1305 462 L1326 470 L1338 546 C1240 552 1164 576 1108 618 Z"/>
+  <path fill="url(#pr-page)" opacity="0.85" d="M1098 596 C1060 536 1004 500 926 484 C916 504 910 518 908 528 C982 536 1048 558 1098 596 Z"/>
+  <path fill="url(#pr-page)" opacity="0.85" d="M1112 596 C1150 536 1206 500 1284 484 C1294 504 1300 518 1302 528 C1228 536 1162 558 1112 596 Z"/>
+
+  <!-- the learner rising out of the book -->
+  <path fill="url(#pr-body)" d="M1032 446 C1080 428 1118 414 1150 406 C1190 388 1220 360 1242 332 C1224 404 1176 452 1136 500 C1114 528 1104 560 1105 596 C1096 546 1100 488 1120 456 C1090 450 1060 450 1032 446 Z"/>
+  <circle cx="1135" cy="372" r="26" fill="#FFFFFF"/>
+
+  <!-- the golden path to the star -->
+  <path d="M1105 622 C1108 548 1138 500 1176 446 C1206 402 1236 354 1252 312" fill="none" stroke="url(#pr-gold)" stroke-width="13" stroke-linecap="round"/>
+  <path fill="url(#pr-gold)" d="M1260 236 C1266 280 1276 290 1318 296 C1276 302 1266 312 1260 356 C1254 312 1244 302 1202 296 C1244 290 1254 280 1260 236 Z"/>
+</svg>

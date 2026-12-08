@@ -1,3 +1,4 @@
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
@@ -51,8 +52,7 @@ export default function BrochurePage() {
           <article className="mx-auto flex max-w-4xl flex-col gap-6 rounded-3xl bg-white p-6 shadow-xl sm:p-10 print:max-w-none print:gap-3 print:rounded-none print:p-0 print:shadow-none">
             <div aria-hidden="true" className="nca-spectrum-bar h-1.5 rounded-full" />
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt="SchoolingRoot" className="h-10 w-auto self-start" />
+              <BrandWordmark className="h-10 self-start" />
               <p className="text-sm font-bold text-slate/70">The connected school platform for India</p>
             </header>
 
