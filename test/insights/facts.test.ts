@@ -115,7 +115,16 @@ const PAGES: Record<string, (props: { searchParams: Record<string, string> }) =>
   '/app/complaints': ComplaintsPage as never,
   '/app/ptm': PtmPage as never,
   '/app/staff': StaffPage as never,
-  '/app/staff/presence': StaffPresencePage as never,
+  // C578: the old register address lands on the Today tab of the Staff hub; the register's people are read from its route below.
+  '/app/staff/presence': ((props: Parameters<typeof StaffPresencePage>[0]) => {
+    try {
+      StaffPresencePage(props);
+    } catch (e) {
+      expect(String((e as { digest?: string }).digest ?? e)).toContain('/app/staff?tab=today');
+      return { type: 'div', props: {} };
+    }
+    throw new Error('the register address should send people to the Staff hub');
+  }) as never,
   '/app/proxy': ProxyPage as never,
 };
 // The lists of "the rows behind a number" a page may put on the screen for an address.
@@ -381,7 +390,7 @@ describe('school facts on the whole schema', () => {
       // Two screens ARE the list as they stand and need no filter: the students waiting for consent and the
       // needs-help queue. The month's spend is a figure the Communication screen says itself. Proxy Auto as it
       // stands draws the covered periods too, so its number carries a filter like the rest.
-      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse', 'whatsapp.spend': '/app/communication', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
+      const plainAddress: Partial<Record<FactId, string>> = { 'students.waiting_consent': '/app/admissions', 'followups.open': '/app/pulse?tab=help', 'whatsapp.spend': '/app/communication?tab=budget', 'syllabus.coverage': '/app/syllabus', 'syllabus.by_class': '/app/syllabus' };
       if (plainAddress[f.id]) expect(f.href, f.id).toBe(plainAddress[f.id]);
       else expect(f.href, f.id).toMatch(/\?(show|status|state|from)=/);
     }

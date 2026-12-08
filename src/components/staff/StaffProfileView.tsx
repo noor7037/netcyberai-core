@@ -8,13 +8,14 @@ import { KpiTile } from '@/components/app-ui/KpiTile';
 import { ModulePage, PRIMARY_ACTION, QUIET_ACTION } from '@/components/app-ui/ModulePage';
 import { RecordDocuments } from '@/components/documents/RecordDocuments';
 import { Badge } from '@/components/ui/Badge';
-import { Tabs } from '@/components/ui/Tabs';
 import type { MessageKey } from '@/lib/i18n';
 import type { StaffLeaveLine, StaffProfile } from '@/lib/staff/profile';
-import { STAFF_PROFILE_TABS, type StaffProfileTab } from '@/lib/staff/profile-rules';
+import { PROFILE_TABS, type ProfileView } from '@/lib/staff/profile-tabs';
 import { useLeaveWords } from './leave-parts';
 import { StaffIdCard, StaffPhoto } from './StaffIdCard';
 import { StaffProfileEdit } from './StaffProfileEdit';
+import { StaffTabs } from './StaffTabs';
+import { PersonPresence } from '@/components/presence/PersonPresence';
 
 // A member of staff's profile (C235-D, C238), to the founder's reference: a header with their photo (or initials),
 // name, designation, staff code and mobile, and the buttons Documents, Edit (the office) and Biodata; then nine tabs:
@@ -22,16 +23,12 @@ import { StaffProfileEdit } from './StaffProfileEdit';
 // Qualifications, Documents, ID card and Biodata (both printable). The office opens anyone's and edits it; a member of
 // staff opens their own, read-only. Skills, experience, Aadhaar, PAN and bank details are not kept, and not shown.
 
-const TAB_LABEL: Record<StaffProfileTab, MessageKey> = {
-  overview: 'sprof.tab.overview',
-  contact: 'sprof.tab.contact',
-  employment: 'sprof.tab.employment',
-  attendance: 'sprof.tab.attendance',
-  teaching: 'sprof.tab.teaching',
-  qualifications: 'sprof.tab.qualifications',
-  documents: 'sprof.tab.documents',
+const TAB_LABEL: Record<(typeof PROFILE_TABS)[number], MessageKey> = {
+  profile: 'c578d.prof.tab.profile',
+  presence: 'c578d.prof.tab.presence',
+  leave: 'c578d.prof.tab.leave',
+  classes: 'c578d.prof.tab.classes',
   'id-card': 'sprof.tab.idCard',
-  biodata: 'sprof.tab.biodata',
 };
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -67,7 +64,7 @@ function LeaveLines({ lines, status }: { lines: StaffLeaveLine[]; status: 'waiti
   );
 }
 
-export function StaffProfileView({ profile, tab, office, schoolName }: { profile: StaffProfile; tab: StaffProfileTab; office: boolean; schoolName: string }) {
+export function StaffProfileView({ profile, tab, office, schoolName }: { profile: StaffProfile; tab: ProfileView; office: boolean; schoolName: string }) {
   const { t, lang } = useLeaveWords();
   const [editing, setEditing] = useState(false);
   const role = t(`role.${profile.role}` as MessageKey);
@@ -76,7 +73,7 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
   const none = <span className="font-normal text-slate/70">{t('sprof.none')}</span>;
   const day = (iso: string | null) => (iso ? new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)) : missing);
   const employment = profile.employmentType ? t(`sprof.employment.${profile.employmentType}` as MessageKey) : missing;
-  const tabHref = (id: StaffProfileTab) => `/app/staff/${profile.userId}?tab=${id}`;
+  const tabHref = (id: ProfileView) => `/app/staff/${profile.userId}?tab=${id}`;
   const teacher = profile.role === 'teacher';
 
   const facts = {
@@ -119,9 +116,9 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
   );
   const kpis = (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {profile.periodsAWeek !== null && <KpiTile tone="royal" icon="timetable" tile={{ kind: 'kpi', id: 'periods', label: t('sprof.kpi.periods'), value: profile.periodsAWeek, unit: 'count', drillHref: tabHref('teaching') }} />}
-      <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'leave-taken', label: t('sprof.kpi.leaveTaken'), value: profile.leave.daysTaken, unit: 'count', drillHref: tabHref('attendance') }} />
-      <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'leave-waiting', label: t('sprof.kpi.waiting'), value: profile.leave.waiting, unit: 'count', drillHref: tabHref('attendance') }} />
+      {profile.periodsAWeek !== null && <KpiTile tone="royal" icon="timetable" tile={{ kind: 'kpi', id: 'periods', label: t('sprof.kpi.periods'), value: profile.periodsAWeek, unit: 'count', drillHref: tabHref('classes') }} />}
+      <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'leave-taken', label: t('sprof.kpi.leaveTaken'), value: profile.leave.daysTaken, unit: 'count', drillHref: tabHref('leave') }} />
+      <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'leave-waiting', label: t('sprof.kpi.waiting'), value: profile.leave.waiting, unit: 'count', drillHref: tabHref('leave') }} />
       <KpiTile tone="sapphire" icon="certificate" tile={{ kind: 'kpi', id: 'documents', label: t('sprof.kpi.documents'), value: profile.documents, unit: 'count', drillHref: tabHref('documents') }} />
     </div>
   );
@@ -137,77 +134,67 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
     </button>
   );
 
-  const panels: Record<StaffProfileTab, ReactNode> = {
-    overview: (
+  const card = 'flex flex-col gap-1 rounded-xl border border-slate/10 bg-white p-4 shadow-sm';
+  const panels: Record<ProfileView, ReactNode> = {
+    profile: (
       <div data-staff-overview className="flex flex-col gap-4">
         {kpis}
-        <dl className="flex flex-col">
-          {facts.designation}
-          {facts.code}
-          {facts.employment}
-          {facts.joining}
-          {facts.account}
-        </dl>
-      </div>
-    ),
-    contact: (
-      <dl data-staff-contact className="flex flex-col">
-        {facts.mobile}
-        {facts.email}
-        {facts.address}
-        {facts.emergency}
-      </dl>
-    ),
-    employment: (
-      <div data-staff-employment className="flex flex-col gap-3">
-        <dl className="flex flex-col">
-          {facts.code}
-          {facts.designation}
-          {facts.role}
-          {facts.employment}
-          {facts.joining}
-          {facts.since}
-          {facts.account}
-        </dl>
-        {notKept}
-      </div>
-    ),
-    attendance: (
-      <div data-staff-attendance className="flex flex-col gap-4">
-        {profile.presence ? (
-          <div data-staff-presence className="flex flex-col gap-2">
-            <p className="text-sm text-slate">{t('sprof.presence.month', { month: profile.presence.month })}</p>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'presence-present', label: t('pres.state.present'), value: profile.presence.present, unit: 'count' }} />
-              <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'presence-late', label: t('pres.state.late'), value: profile.presence.late, unit: 'count' }} />
-              <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'presence-absent', label: t('pres.state.absent'), value: profile.presence.absent, unit: 'count' }} />
-              <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'presence-on-leave', label: t('pres.state.on_leave'), value: profile.presence.onLeave, unit: 'count' }} />
-            </div>
-            {office && <Link href={`/app/staff/presence?month=${profile.presence.month}`} className="min-h-[44px] content-center text-sm font-semibold text-royal underline">{t('sprof.presence.register')}</Link>}
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <section data-staff-employment className={card}>
+            <h2 className="text-base font-bold text-slate">{t('c578d.prof.about')}</h2>
+            <dl className="flex flex-col">
+              {facts.designation}
+              {facts.role}
+              {facts.code}
+              {facts.employment}
+              {facts.joining}
+              {facts.since}
+              {facts.account}
+            </dl>
+            {notKept}
+          </section>
+          <div className="flex flex-col gap-4">
+            <section data-staff-contact className={card}>
+              <h2 className="text-base font-bold text-slate">{t('sprof.tab.contact')}</h2>
+              <dl className="flex flex-col">
+                {facts.mobile}
+                {facts.email}
+                {facts.address}
+                {facts.emergency}
+              </dl>
+            </section>
+            <section data-staff-qualifications className={card}>
+              <h2 className="text-base font-bold text-slate">{t('sprof.tab.qualifications')}</h2>
+              <dl className="flex flex-col">{qualifications}</dl>
+              <p className="text-sm text-slate/70">{t('sprof.qual.where')}</p>
+            </section>
           </div>
-        ) : (
-          <p className="text-sm text-slate">{t('sprof.leave.noDaily')}</p>
-        )}
+        </div>
+      </div>
+    ),
+    presence: <PersonPresence userId={profile.userId} office={office} presenceOn={profile.presence !== null} initialMonth={profile.presence?.month ?? null} />,
+    leave: (
+      <div data-staff-attendance className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <KpiTile tone="turquoise" icon="attendance" tile={{ kind: 'kpi', id: 'leave-taken', label: t('sprof.kpi.leaveTaken'), value: profile.leave.daysTaken, unit: 'count' }} />
           <KpiTile tone="tangerine" icon="bell" tile={{ kind: 'kpi', id: 'leave-waiting', label: t('sprof.kpi.waiting'), value: profile.leave.waiting, unit: 'count' }} />
         </div>
         <p className="text-sm text-slate/70">{profile.leave.session ? t('sprof.leave.session', { session: profile.leave.session }) : t('sprof.leave.allRecord')}</p>
-        <LeaveLines lines={profile.leave.lines} status="waiting" />
-        <LeaveLines lines={profile.leave.lines} status="approved" />
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <LeaveLines lines={profile.leave.lines} status="waiting" />
+          <LeaveLines lines={profile.leave.lines} status="approved" />
+        </div>
+        {office && <Link href="/app/staff?tab=leave" className="min-h-[44px] content-center text-sm font-semibold text-royal underline">{t('c578d.prof.openLeave')}</Link>}
       </div>
     ),
-    teaching: (
-      <dl data-staff-teaching className="flex flex-col">
-        {(teacher || profile.periodsAWeek !== null) && facts.periods}
-        {facts.classTeacher}
-        {facts.teaches}
-      </dl>
-    ),
-    qualifications: (
-      <div data-staff-qualifications className="flex flex-col gap-2">
-        <dl className="flex flex-col">{qualifications}</dl>
-        <p className="text-sm text-slate/70">{t('sprof.qual.where')}</p>
+    classes: (
+      <div data-staff-teaching className="flex flex-col gap-3">
+        <dl className={card}>
+          {(teacher || profile.periodsAWeek !== null) && facts.periods}
+          {facts.classTeacher}
+          {facts.teaches}
+        </dl>
+        {office && <Link href="/app/staff?tab=teaching" className="min-h-[44px] content-center text-sm font-semibold text-royal underline">{t('c578d.prof.openTeaching')}</Link>}
       </div>
     ),
     documents: <RecordDocuments record="staff" recordId={profile.userId} />,
@@ -247,6 +234,7 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
       </article>
     ),
   };
+  const mainTab = (PROFILE_TABS as readonly string[]).includes(tab);
 
   return (
     <ModulePage
@@ -301,16 +289,16 @@ export function StaffProfileView({ profile, tab, office, schoolName }: { profile
       {office && editing ? (
         <StaffProfileEdit profile={profile} onClose={() => setEditing(false)} />
       ) : (
-        <div className="print:[&_[role=tablist]]:hidden">
-          <Tabs
-            key={tab}
-            idPrefix="staff-profile-"
-            label={t('sprof.tabs')}
-            orientation="vertical"
-            defaultActiveId={tab}
-            items={STAFF_PROFILE_TABS.map((id) => ({ id, label: t(TAB_LABEL[id]), content: panels[id] }))}
-          />
-        </div>
+        <>
+          <div className="print:hidden">
+            {mainTab ? (
+              <StaffTabs label={t('sprof.tabs')} current={tab} items={PROFILE_TABS.map((id) => ({ id, label: t(TAB_LABEL[id]), href: tabHref(id) }))} />
+            ) : (
+              <Link href={tabHref('profile')} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-royal underline">{t('c578d.prof.backToProfile')}</Link>
+            )}
+          </div>
+          <div data-staff-panel={tab}>{panels[tab]}</div>
+        </>
       )}
     </ModulePage>
   );

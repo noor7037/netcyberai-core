@@ -6,7 +6,7 @@ import { readSettings } from '@/lib/frameworks/settings-store';
 import { schoolCalendar } from '@/lib/payments/upi';
 import {
   DAY_RULES_DEFAULT, NOTICE_VERSION, OVERRIDE_MAX, OVERRIDE_MIN, PRESENCE_OFFICE, PRESENCE_ROLES, RADIUS_MAX, RADIUS_MIN, REASON_MAX,
-  datesIn, isWorkingDay, judge, localParts, minutesOfHm, monthBounds, plusDays, shownState, statusAt,
+  datesIn, isWorkingDay, judge, weekdayOf, localParts, minutesOfHm, monthBounds, plusDays, shownState, statusAt,
   type Calendar, type DayRules, type Geo, type PresenceStatus, type RefusalReason, type ShownState, type Verdict,
 } from './presence-rules';
 
@@ -446,7 +446,8 @@ export async function registerOn(db: Sql, schoolId: string, date: string, now: D
 }
 
 // The month's register: each person, each day's state, and the month's counts of days.
-export type MonthRegister = { month: string; dates: string[]; people: { userId: string; name: string; role: string; days: ShownState[]; present: number; late: number; absent: number; onLeave: number }[] };
+// `closed`: for each date, why the school is closed that day (a weekday it does not work, or a holiday), or null.
+export type MonthRegister = { month: string; dates: string[]; closed: ('weekend' | 'holiday' | null)[]; people: { userId: string; name: string; role: string; days: ShownState[]; present: number; late: number; absent: number; onLeave: number }[] };
 export async function registerMonth(db: Sql, schoolId: string, month: string, now: Date = new Date()): Promise<MonthRegister> {
   const cfg = await loadConfig(db, schoolId);
   const tz = await schoolTimezone(db, schoolId);
@@ -462,8 +463,10 @@ export async function registerMonth(db: Sql, schoolId: string, month: string, no
   ]);
   const stored = new Map((rows.rows as { user_id: string; date: string; status: PresenceStatus }[]).map((r) => [`${r.user_id}|${r.date}`, r.status]));
   const leaves = leave.rows as { user_id: string; from_date: string; to_date: string }[];
+  const cal = calendar as Calendar;
   return {
     month, dates,
+    closed: dates.map((d) => (cal.holidays.has(d) ? 'holiday' : !cal.weekdays.has(weekdayOf(d)) ? 'weekend' : null)),
     people: staff.map((u) => {
       const joined = localParts(new Date(u.created_at), tz).date;
       const days = dates.map((date): ShownState => {

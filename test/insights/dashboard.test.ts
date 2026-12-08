@@ -48,6 +48,7 @@ import { AttendanceView } from '@/components/attendance/AttendanceView';
 import { MessagesView } from '@/components/communication/MessagesView';
 import { NoticesShown } from '@/components/communication/NoticesShown';
 import { NoticesView } from '@/components/communication/NoticesView';
+import { ThreadsView } from '@/components/communication/ThreadsView';
 import { ComplaintsShown } from '@/components/complaints/ComplaintsShown';
 import { ComplaintsView } from '@/components/complaints/ComplaintsView';
 import { EventsShown } from '@/components/events/EventsShown';
@@ -564,13 +565,15 @@ describe('the dashboard on the whole schema', () => {
     expect(has(await HomeworkPage({ searchParams: { show: 'due', from: TODAY, to: day(6) } }), HomeworkShown)).toBeNull(); // days the wrong way round
     expect(has(await PulsePage({ searchParams: { show: 'sent', ...days } }), PulseShown)?.props).toEqual({ range: days });
     expect(has(await PulsePage({ searchParams: { show: 'drafts', ...days } }), PulseShown)).toBeNull();
-    // Communication: the messages list comes first, opened on the state and the days; without them it is last, as before.
+    // Communication (C578 school f): a dashboard number's state and days open the Delivery tab, on those rows; without
+    // them the page opens on the Inbox, and Delivery is its own tab.
     const opened: any = await CommunicationPage({ searchParams: { state: 'held', ...days } });
     expect(has(opened, MessagesView)?.props).toEqual({ mayRead: true, initialState: 'held', range: days });
-    expect(([] as any[]).concat(opened.props.children.props.children).filter(Boolean)[0].type).toBe(MessagesView);
+    expect(has(opened, ThreadsView)).toBeNull();
     const usual: any = await CommunicationPage({ searchParams: { state: 'nonsense' } });
-    expect(has(usual, MessagesView)?.props).toEqual({ mayRead: true, initialState: undefined, range: undefined });
-    expect(([] as any[]).concat(usual.props.children.props.children).filter(Boolean)[0].type).not.toBe(MessagesView);
+    expect(has(usual, MessagesView)).toBeNull();
+    expect(has(usual, ThreadsView)).toBeTruthy();
+    expect(has(await CommunicationPage({ searchParams: { tab: 'delivery' } }), MessagesView)?.props).toEqual({ mayRead: true, initialState: undefined, range: undefined });
     // Attendance by day: the list of days needs its days; it is not one of today's lists, and they are not it.
     expect(has(await AttendancePage({ searchParams: { show: 'days', ...days } }), AttendanceDays)?.props).toEqual({ range: days });
     expect(has(await AttendancePage({ searchParams: { show: 'days', ...days } }), AttendanceShown)).toBeNull();
@@ -578,7 +581,11 @@ describe('the dashboard on the whole schema', () => {
     expect(has(await AttendancePage({ searchParams: { show: 'absent', ...days } }), AttendanceDays)).toBeNull();
     // Notices waiting come first on Communication; events, draft answers and tickets each open on their one filter.
     const notices: any = await CommunicationPage({ searchParams: { show: 'notices' } });
-    expect(([] as any[]).concat(notices.props.children.props.children).filter(Boolean)[0].type).toBe(NoticesShown);
+    // ... on the Notices tab, above the notices list.
+    const order = (el: any): unknown[] => (!el || typeof el !== 'object' ? [] : [el.type, ...[].concat(el.props?.children ?? []).flatMap(order)]);
+    const drawn = order(notices);
+    expect(drawn.indexOf(NoticesShown)).toBeGreaterThan(-1);
+    expect(drawn.indexOf(NoticesShown)).toBeLessThan(drawn.indexOf(NoticesView));
     for (const show of [undefined, 'all', 'NOTICES']) expect(has(await CommunicationPage({ searchParams: { show } }), NoticesShown), String(show)).toBeNull();
     expect(has(await EventsPage({ searchParams: { show: 'coming' } }), EventsShown)).toBeTruthy();
     for (const show of [undefined, 'all', 'past']) expect(has(await EventsPage({ searchParams: { show } }), EventsShown), String(show)).toBeNull();
@@ -600,12 +607,15 @@ describe('the dashboard on the whole schema', () => {
     expect(has(await StaffPage({}), StaffLeaveShown)).toBeNull();
     // The list comes first on its screen, above the screen's own content.
     const staff: any = await StaffPage({ searchParams: { show: 'leave-waiting' } });
-    expect(([] as any[]).concat(pageContent(staff)).filter(Boolean).slice(0, 2).map((el: any) => el.type)).toEqual([StaffLeaveShown, StaffLeaveOffice]);
+    // C578: a dashboard number opens the Leave tab of the Staff hub, where the list is the first thing in the panel.
+    const panel: any = ([] as any[]).concat(pageContent(staff)).filter(Boolean).at(-1);
+    expect(([] as any[]).concat(panel.props.children).filter(Boolean).slice(0, 2).map((el: any) => el.type)).toEqual([StaffLeaveShown, StaffLeaveOffice]);
     // The screen below is told when a list is drawn above it, so that a change made below (a complaint closed, a
     // leave request decided, a meeting cancelled) has the list above read again; with no list above, it is not.
     expect([has(await ComplaintsPage({ searchParams: { show: 'overdue' } }), ComplaintsView)?.props, has(await ComplaintsPage({ searchParams: { show: 'closed' } }), ComplaintsView)?.props, has(await ComplaintsPage({}), ComplaintsView)?.props]).toEqual([{ shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
     expect([has(await PtmPage({ searchParams: { show: 'coming' } }), PtmView)?.props, has(await PtmPage({ searchParams: { show: 'past' } }), PtmView)?.props, has(await PtmPage({}), PtmView)?.props]).toEqual([{ shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
-    expect([has(staff, StaffLeaveOffice)?.props, has(await StaffPage({ searchParams: { show: 'on-leave-today' } }), StaffLeaveOffice)?.props, has(await StaffPage({ searchParams: { show: 'everyone' } }), StaffLeaveOffice)?.props, has(await StaffPage({}), StaffLeaveOffice)?.props]).toEqual([{ shownAbove: true }, { shownAbove: true }, { shownAbove: false }, { shownAbove: false }]);
+    // C578: the leave office is on the Leave tab; the same four screens, opened there.
+    expect([has(staff, StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { show: 'on-leave-today' } }), StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { tab: 'leave', show: 'everyone' } }), StaffLeaveOffice)?.props.shownAbove, has(await StaffPage({ searchParams: { tab: 'leave' } }), StaffLeaveOffice)?.props.shownAbove]).toEqual([true, true, false, false]);
     // Proxy Auto is handed its one filter, and draws the filtered periods itself (it has no list above it).
     expect([has(await ProxyPage({ searchParams: { show: 'needs-cover' } }), ProxyView)?.props, has(await ProxyPage({ searchParams: { show: 'covered' } }), ProxyView)?.props, has(await ProxyPage({}), ProxyView)?.props]).toEqual([{ show: 'needs-cover' }, {}, {}]);
     // C210: every other screen a dashboard number opens is told the same, with the filter and only with it, so a
@@ -614,7 +624,7 @@ describe('the dashboard on the whole schema', () => {
     // holds what each screen does with it.
     const above = async (page: Promise<unknown> | unknown, View: unknown) => has(await page, View)?.props.shownAbove;
     expect([await above(AttendancePage({ searchParams: { show: 'unmarked' } }), AttendanceView), await above(AttendancePage({ searchParams: { show: 'days', ...days } }), AttendanceView), await above(AttendancePage({ searchParams: { show: 'days' } }), AttendanceView), await above(AttendancePage({ searchParams: {} }), AttendanceView)]).toEqual([true, true, false, false]);
-    expect([await above(CommunicationPage({ searchParams: { show: 'notices' } }), NoticesView), await above(CommunicationPage({ searchParams: { state: 'held', ...days } }), NoticesView), await above(CommunicationPage({}), NoticesView)]).toEqual([true, false, false]);
+    expect([await above(CommunicationPage({ searchParams: { show: 'notices' } }), NoticesView), await above(CommunicationPage({ searchParams: { tab: 'notices' } }), NoticesView)]).toEqual([true, false]);
     expect([await above(EventsPage({ searchParams: { show: 'coming' } }), EventsView), await above(EventsPage({ searchParams: { show: 'past' } }), EventsView), await above(EventsPage({}), EventsView)]).toEqual([true, false, false]);
     expect([await above(FeesPage({ searchParams: { show: 'verify' } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'collected', ...days } }), FeesFirstLoad), await above(FeesPage({ searchParams: { show: 'all' } }), FeesFirstLoad), await above(FeesPage({}), FeesFirstLoad)]).toEqual([true, true, false, false]);
     expect([await above(HomeworkPage({ searchParams: { show: 'due', ...days } }), HomeworkView), await above(HomeworkPage({ searchParams: { show: 'due' } }), HomeworkView), await above(HomeworkPage({}), HomeworkView)]).toEqual([true, false, false]);

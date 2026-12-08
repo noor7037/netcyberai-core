@@ -120,7 +120,7 @@ export function PulseDraftsView({ shownAbove = false, fill }: { shownAbove?: boo
       {state === 'ready' && drafts.length === 0 && <TeachEmpty id="pulse-drafts" href="/app/syllabus" compact />}
       {state === 'ready' && drafts.length > 0 && <p className="text-sm text-slate/70">{tCount('pc.count', drafts.length).replace('{ready}', String(ready))}</p>}
 
-      <ul className="flex flex-col gap-3">
+      <ul className="grid items-start gap-3 lg:grid-cols-2">
         {drafts.map((d) => {
           const l = shown[d.pulse_id] ?? 'en';
           const k = `${d.pulse_id}:${l}`;

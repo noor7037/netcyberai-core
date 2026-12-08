@@ -341,7 +341,7 @@ export const FACTS: readonly FactDefinition[] = [
     id: 'followups.open', moduleId: 'pulse', roles: TEACHING, unit: 'count', period: 'now', drill: 'rows', version: 1, sources: ['pulse_followups'],
     load: async (db, ctx) => {
       const open = (await listFollowups(db as never, ctx.schoolId)).open.length;
-      return { value: open, href: '/app/pulse', attention: open > 0 };
+      return { value: open, href: '/app/pulse?tab=help', attention: open > 0 };
     },
   },
 
@@ -408,8 +408,8 @@ export const FACTS: readonly FactDefinition[] = [
     id: 'whatsapp.spend', moduleId: 'communication', roles: OFFICE, unit: 'inr_paise', period: 'month', drill: 'figure', version: 1, sources: ['communication_log', 'schools'],
     load: async (db, ctx) => {
       const s = await schoolSpend(db as never, ctx.schoolId);
-      if (s.budgetPaise === null) return { ...NOT_SET_UP, href: '/app/communication' };
-      return { value: s.spentPaise, total: s.budgetPaise, href: '/app/communication', parts: [{ key: 'delivered', value: s.delivered }, { key: 'on_its_way', value: s.onItsWay }, { key: 'on_its_way_cost', value: s.onItsWayPaise, unit: 'inr_paise' }, { key: 'held_for_budget', value: s.heldForBudget }] };
+      if (s.budgetPaise === null) return { ...NOT_SET_UP, href: '/app/communication?tab=budget' };
+      return { value: s.spentPaise, total: s.budgetPaise, href: '/app/communication?tab=budget', parts: [{ key: 'delivered', value: s.delivered }, { key: 'on_its_way', value: s.onItsWay }, { key: 'on_its_way_cost', value: s.onItsWayPaise, unit: 'inr_paise' }, { key: 'held_for_budget', value: s.heldForBudget }] };
     },
   },
 
