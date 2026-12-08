@@ -44,7 +44,7 @@ export const pageMeta = {
     path: '/',
     title: 'SchoolingRoot — The Connected School Platform for India',
     description:
-      'SchoolingRoot: a school app for principals and teachers, and a Family app with an AI tutor for children and parents, connected on one validated record in India.',
+      'SchoolingRoot: a school app for principals and teachers, and TopperRoot with an AI tutor for children and parents, connected on one validated record in India.',
     absoluteTitle: true,
   },
   feeRecovery: {
@@ -210,9 +210,9 @@ export const pageMeta = {
   },
   familyInstall: {
     path: '/family/install',
-    title: 'Install SchoolingRoot Family',
+    title: 'Install TopperRoot',
     description:
-      'Install the SchoolingRoot Family app on your phone from this page: an AI tutor, study chapters and practice for your child, and a parent area, on your home screen.',
+      'Install TopperRoot on your phone from this page: an AI tutor, study chapters and practice for your child, and a parent area, on your home screen.',
   },
 } satisfies Record<string, PageMetaInput>;
 

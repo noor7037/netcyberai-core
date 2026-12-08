@@ -39,7 +39,7 @@ export const features: FeatureDetail[] = [
       { question: 'Is it safe for my child?', answer: 'Every question and every answer goes through a safety check. Questions are for school subjects, and personal details such as an ID card in a photo are refused.' },
       { question: 'Do photos and voice need my permission?', answer: 'Yes. Photos and files, and speaking or calling, each need a parent to say yes in the parent area first. A recording is turned into words and not kept.' },
       { question: 'What if my child does not understand the answer?', answer: 'They reply “samajh nahi aaya” and the tutor explains the same problem in a different way.' },
-      { question: 'Does it work without a SchoolingRoot school?', answer: 'Yes. The Family app is for any family, with or without a SchoolingRoot school.' },
+      { question: 'Does it work without a SchoolingRoot school?', answer: 'Yes. TopperRoot is for any family, with or without a SchoolingRoot school.' },
       { question: 'What does it cost?', answer: 'Ask us about Family plans.' },
     ],
     related: ['check-my-work', 'study-chapters-labs', 'parent-controls-progress'],

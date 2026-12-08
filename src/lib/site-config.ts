@@ -2,7 +2,13 @@
 export const productName = 'SchoolingRoot';
 export const companyName = 'NetCyberAI';
 export const brandByline = 'SchoolingRoot by NetCyberAI';
-export const brandSlogan = 'Better Learning. Smarter Operations. Stronger Outcomes.';
+// The founder's tagline (C600): the descriptor line and the slogan line, shown together under the logo.
+export const brandTagline = 'A Truly AI-Powered Schooling Ecosystem';
+export const brandSlogan = 'Smarter Schooling. Brighter Futures.';
+// The three apps, one name each (C600): the school's own app, the teachers' app, and the app students and parents
+// install themselves (also standalone, with no school).
+export const teacherAppName = 'TeacherRoot';
+export const studentAppName = 'TopperRoot';
 export const contactEmail = 'admin@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 

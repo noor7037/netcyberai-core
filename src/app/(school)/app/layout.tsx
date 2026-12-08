@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getServerSession } from '@/lib/auth/server-session';
+import { schoolManifestFor } from '@/lib/brand/app-icons';
 import { canAccessApp, shellForRole } from '@/lib/auth/guards';
 import { SessionRevokedError, withTenantContext } from '@/lib/auth/db';
 import { AppShell } from '@/components/app-shell/AppShell';
@@ -31,7 +32,10 @@ import { AttendanceButton } from '@/components/presence/AttendanceButton';
 import { PRESENCE_ROLES, presenceEnabled } from '@/lib/staff/presence';
 
 // C556: its own installable app with its own sign-in, beside the others on one phone.
-export const metadata = { manifest: '/school.webmanifest' };
+export async function generateMetadata() {
+  const session = await getServerSession();
+  return { manifest: schoolManifestFor(session?.role) };
+}
 
 // Every page under this route group renders through THIS layout by
 // Next.js's own nesting rules. The guard below runs first and is checked
