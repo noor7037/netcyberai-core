@@ -45,6 +45,9 @@ export interface CatalogPage {
   tone: Tone;
   icon: IconName;
   iconSrc?: string;
+  // A product for families, not schools (C603): family wording, its own icon instead of the school screens, and the
+  // family app's install page as the next step.
+  audience?: 'family';
   menuBlurb: string;
   title: string;
   description: string;
@@ -271,6 +274,7 @@ export const products: CatalogPage[] = [
     tone: 'trust',
     icon: 'lock',
     iconSrc: '/brand/focuslock-icon.svg',
+    audience: 'family',
     menuBlurb: 'Learn First. Unlock Next. Games and videos stay closed until today’s study is done.',
     title: 'Focus Lock',
     description:
