@@ -7,7 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/visual/Icons';
 import { products, solutions } from '@/content/catalog';
 import { resourceSections } from '@/content/resources';
-import { brandByline, brandSlogan, brandTagline, companyAddress, companyName, contactEmail, productName, whatsappLink } from '@/lib/site-config';
+import { brandSlogan, brandTagline, companyAddress, companyName, companyUrl, contactEmail, productName, whatsappLink } from '@/lib/site-config';
 
 const COMPANY = [
   { href: '/about', label: 'About' },
@@ -29,7 +29,7 @@ const COMPANY = [
 export function Footer() {
   const pathname = usePathname();
   // Nor below a family's private result link (C351): one child's page, with nothing else on it.
-  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/')) {
+  if (pathname.startsWith('/control') || pathname.startsWith('/app') || pathname === '/family' || pathname.startsWith('/family/') || pathname === '/parent' || pathname.startsWith('/parent/') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/results/') || pathname.startsWith('/enquire/') || pathname === '/company') {
     return null;
   }
 
@@ -49,7 +49,12 @@ export function Footer() {
             <span className="w-fit rounded-xl bg-white px-3 py-2">
               <BrandWordmark />
             </span>
-            <p className="text-sm font-semibold">{brandByline}</p>
+            <p className="text-sm font-semibold">
+              {productName} by{' '}
+              <a href={companyUrl} className="underline-offset-4 hover:underline">
+                {companyName}
+              </a>
+            </p>
             <p className="text-sm opacity-80">{brandTagline}. {brandSlogan}</p>
             <ul className="flex flex-col gap-1 text-sm">
               <li>
