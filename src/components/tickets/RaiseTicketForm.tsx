@@ -18,7 +18,7 @@ const BUILT_MODULES = MODULE_REGISTRY.filter((m) => m.status === 'live' || m.sta
 // Raise a ticket (C126): what it is about, a subject, what happened, and
 // up to five screenshots. The ticket is raised first; screenshots are added
 // to it after, so a screenshot that fails never loses the ticket.
-export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsApi; routes: TicketRoutes; initialRaised?: { ticket: TicketSummary; notAdded: string[] } }) {
+export function RaiseTicketForm({ api, routes, initialRaised, steps = ['', '', '', ''] }: { api: TicketsApi; routes: TicketRoutes; steps?: readonly [string, string, string, string]; initialRaised?: { ticket: TicketSummary; notAdded: string[] } }) {
   const [category, setCategory] = useState('');
   const [moduleId, setModuleId] = useState('');
   const [subject, setSubject] = useState('');
@@ -94,13 +94,13 @@ export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsAp
 
   return (
     <AppCard title="Raise a ticket" description="Do not include passwords or one-time codes." tone="sapphire">
-      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+      <form onSubmit={submit} className="flex max-w-3xl flex-col gap-5" noValidate>
         {error && (
           <p role="alert" className={ALERT}>
             {error}
           </p>
         )}
-        <div className="grid gap-4 md:grid-cols-2">
+        <Step n={1} title={steps[0]}>
           <Select id="ticket-category" label="What is it about?" required value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">Choose…</option>
             {TICKET_CATEGORIES.map((c) => (
@@ -109,6 +109,8 @@ export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsAp
               </option>
             ))}
           </Select>
+        </Step>
+        <Step n={2} title={steps[1]}>
           <Select id="ticket-module" label="Which part of the app? (optional)" value={moduleId} onChange={(e) => setModuleId(e.target.value)}>
             <option value="">Not sure / general</option>
             {BUILT_MODULES.map((m) => (
@@ -117,7 +119,8 @@ export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsAp
               </option>
             ))}
           </Select>
-        </div>
+        </Step>
+        <Step n={3} title={steps[2]}>
         <Input id="ticket-subject" label="Subject" required value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={TICKET_LIMITS.subject[1]} />
         <Textarea
           id="ticket-body"
@@ -159,6 +162,8 @@ export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsAp
             </ul>
           )}
         </div>
+        </Step>
+        <Step n={4} title={steps[3]}>
         <div className="flex flex-wrap gap-2">
           <button type="submit" disabled={!ready} className={PRIMARY}>
             {busy ? 'Sending…' : 'Raise ticket'}
@@ -167,7 +172,21 @@ export function RaiseTicketForm({ api, routes, initialRaised }: { api: TicketsAp
             Cancel
           </Link>
         </div>
+        </Step>
       </form>
     </AppCard>
+  );
+}
+
+// One numbered step of the form: what, where, details, send (C578).
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <fieldset data-ticket-step={n} className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
+      <legend className="mb-1 flex items-center gap-2 p-0 text-base font-bold text-slate">
+        <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-sapphire text-sm font-bold text-white">{n}</span>
+        {title}
+      </legend>
+      {children}
+    </fieldset>
   );
 }

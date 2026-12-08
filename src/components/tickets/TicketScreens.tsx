@@ -18,9 +18,9 @@ export function SchoolTicketList() {
   return <TicketList api={api} routes={SCHOOL_TICKET_ROUTES} raiseInHeader />;
 }
 
-export function SchoolRaiseTicket() {
+export function SchoolRaiseTicket({ steps }: { steps?: readonly [string, string, string, string] }) {
   const api = useMemo(() => httpTicketsApi('school'), []);
-  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} />;
+  return <RaiseTicketForm api={api} routes={SCHOOL_TICKET_ROUTES} steps={steps} />;
 }
 
 // After a change to the ticket the router reads this page again, which also drops what it kept of the pages opened

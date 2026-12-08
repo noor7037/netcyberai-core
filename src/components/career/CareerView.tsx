@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { Badge } from '@/components/ui/Badge';
+import { AiToolShell, AiToolEmpty } from '@/components/ai-tools/AiToolShell';
 
 // Career Graph scaffold (C574): shown only when the platform switch is on. The drafts a person has to decide, with
 // what each rests on, and Approve / Reject with a required note. Nothing ranks a child: the order is the name.
@@ -44,7 +45,6 @@ export function CareerView() {
 
   if (failed && !rows) return <p role="alert" className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('career.loadFailed')}</p>;
   if (!rows) return <p className="text-sm text-slate">{t('career.loading')}</p>;
-  if (rows.length === 0) return <p className="text-sm text-slate">{t('career.empty')}</p>;
   const drafts = rows.filter((r) => r.state === 'draft');
   const decided = rows.filter((r) => r.state !== 'draft');
   const evidenceLine = (e: Evidence) =>
@@ -77,21 +77,24 @@ export function CareerView() {
       )}
     </li>
   );
+  const approved = decided.filter((r) => r.state === 'approved').length;
   return (
     <div className="flex flex-col gap-4" data-career="on">
       {saveFailed && <p role="alert" className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('career.saveFailed')}</p>}
-      {drafts.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-base font-semibold text-slate">{t('career.drafts')}</h2>
-          <ul className="flex flex-col gap-3">{drafts.map(card)}</ul>
-        </section>
-      )}
-      {decided.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-base font-semibold text-slate">{t('career.decided')}</h2>
-          <ul className="flex flex-col gap-3">{decided.map(card)}</ul>
-        </section>
-      )}
+      <AiToolShell
+        id="career"
+        line={t('c578i.line.career')}
+        label={t('c578i.tabs.career')}
+        stats={[
+          { id: 'drafts', label: t('c578i.career.waiting'), value: drafts.length, tab: 'drafts', attention: drafts.length > 0 },
+          { id: 'approved', label: t('c578i.career.approved'), value: approved, tab: 'decided' },
+          { id: 'rejected', label: t('c578i.career.rejected'), value: decided.length - approved, tab: 'decided' },
+        ]}
+        tabs={[
+          { id: 'drafts', label: t('career.drafts'), count: drafts.length, content: drafts.length > 0 ? <ul className="flex flex-col gap-3 lg:grid lg:grid-cols-2">{drafts.map(card)}</ul> : <AiToolEmpty title={rows.length === 0 ? t('c578i.career.noneTitle') : t('c578i.career.allDone')} step={t('career.empty')} /> },
+          { id: 'decided', label: t('career.decided'), count: decided.length, content: decided.length > 0 ? <ul className="flex flex-col gap-3 lg:grid lg:grid-cols-2">{decided.map(card)}</ul> : <p className="rounded-md bg-off-white px-3 py-2">{t('c578i.career.noneDecided')}</p> },
+        ]}
+      />
     </div>
   );
 }
