@@ -18,17 +18,17 @@ export const metadata = buildMetadata(pageMeta.home);
 const faqs = [
   {
     question: `What is ${productName}?`,
-    answer: `${productName} is one connected ecosystem for Indian schools and families. The School app serves principals, office staff and teachers on one validated school record, with honest daily updates for parents on WhatsApp. The ${productName} Family app gives children an AI tutor, interactive study, spoken English, drawing and a look at their future, with a parent area. School Link joins the two when a family’s school uses ${productName}.`,
+    answer: `${productName} is one connected ecosystem for Indian schools and families. The School app serves principals, office staff and teachers on one validated school record, with honest daily updates for parents on WhatsApp. The ${productName} TopperRoot gives children an AI tutor, interactive study, spoken English, drawing and a look at their future, with a parent area. School Link joins the two when a family’s school uses ${productName}.`,
   },
   {
     question: 'Do parents need to install an app?',
     answer:
-      'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home use the SchoolingRoot Family app.',
+      'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home use TopperRoot.',
   },
   {
-    question: 'What is the SchoolingRoot Family app?',
+    question: 'What is TopperRoot?',
     answer:
-      'The Family app is for a child and their parent: an AI tutor that explains in the child’s own language, interactive study chapters, a spoken-English course, a drawing studio, careers, entrance exams and scholarships, and a parent area for progress, consent switches and the child’s data. It runs on the web and as an Android app, and works for any family. If the child’s school uses SchoolingRoot, School Link connects them with a one-time code from the school, so the family also sees that child’s attendance, homework, notices, marks and timetable. Ask us about Family plans.',
+      'TopperRoot is for a child and their parent: an AI tutor that explains in the child’s own language, interactive study chapters, a spoken-English course, a drawing studio, careers, entrance exams and scholarships, and a parent area for progress, consent switches and the child’s data. It runs on the web and as an Android app, and works for any family. If the child’s school uses SchoolingRoot, School Link connects them with a one-time code from the school, so the family also sees that child’s attendance, homework, notices, marks and timetable. Ask us about Family plans.',
   },
   {
     question: 'Which modules are live today?',

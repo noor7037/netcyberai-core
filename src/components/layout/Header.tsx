@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -21,25 +22,15 @@ const PLAIN_LINKS = [
   { href: '/resources', label: 'Resources', xlOnly: false },
   { href: '/about', label: 'About', xlOnly: true },
   { href: '/contact', label: 'Contact', xlOnly: true },
-  { href: '/family/install', label: 'Family app', xlOnly: true },
+  { href: '/family/install', label: 'TopperRoot', xlOnly: true },
   { href: '/school-app', label: 'School app', xlOnly: true },
-  { href: '/teacher-app', label: 'Teacher app', xlOnly: true },
+  { href: '/teacher-app', label: 'TeacherRoot', xlOnly: true },
 ];
 
 const ROLE_SLUGS = ['principal', 'school-admin', 'teacher', 'finance', 'admissions', 'families'];
 
 function Wordmark() {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- the founder's raster wordmark at 1x/2x; next/image adds nothing for a fixed-size logo.
-    <img
-      src="/brand/wordmark.webp"
-      srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x"
-      alt={productName}
-      width={168}
-      height={32}
-      className="h-8 w-auto"
-    />
-  );
+  return <BrandWordmark />;
 }
 
 function ProductsPanel({ onNavigate }: { onNavigate: () => void }) {

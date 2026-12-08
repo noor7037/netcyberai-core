@@ -17,7 +17,7 @@ const DEVICE_TRUST_MS = DEVICE_TRUST_DAYS * 24 * 60 * 60 * 1000;
 // A short name for the account page's list, from the browser's user agent: never the whole string.
 export function deviceLabel(userAgent: string | null | undefined): string {
   const ua = userAgent ?? '';
-  if (/NetCyberAIFamily\//.test(ua)) return 'SchoolingRoot Family app';
+  if (/NetCyberAIFamily\//.test(ua)) return 'TopperRoot';
   const browser = /Edg\//.test(ua)
     ? 'Edge'
     : /SamsungBrowser\//.test(ua)

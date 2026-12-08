@@ -29,7 +29,7 @@ export function FamilySection() {
             id="family-title"
             eyebrow="For families"
             tone="product"
-            title="The SchoolingRoot Family app, for the child at home"
+            title="TopperRoot, for the child at home"
             lead="Any family can use it, with or without a SchoolingRoot school. If the school uses SchoolingRoot, School Link connects the two with a one-time code from the school."
           />
           <ul className="flex flex-col gap-3">
@@ -79,7 +79,7 @@ export function FamilySection() {
               href="/products/family-app"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sapphire px-6 font-bold text-white hover:opacity-90"
             >
-              Explore the Family app <Icon name="arrow" className="h-4 w-4" />
+              Explore TopperRoot <Icon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
         </div>
