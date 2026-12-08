@@ -2899,6 +2899,8 @@ export const hi: Record<keyof typeof en, string> = {
   'c578h.rpt.search': 'रिपोर्ट खोजिए',
   'c578h.rpt.nomatch': 'कोई रिपोर्ट मैच नहीं हुई। सब देखने के लिए सर्च साफ़ कीजिए।',
   'c578h.rpt.export': 'CSV डाउनलोड',
+  'c578h.fee.month': 'इस महीने देय',
+  'c578h.fee.monthCount': '{count} फीस अभी लेट नहीं',
   // c578 school h end
   // c576 console b begin
   'monitoring.tab.health': 'स्वास्थ्य',
@@ -7833,6 +7835,12 @@ export const hi: Record<keyof typeof en, string> = {
   'c578g.pa.strip.firstFifty': 'नाम से पहले 50',
   'c578g.pa.strip.linked': 'बच्चे से जुड़े',
   'c578g.pa.strip.unlinked': 'बिना बच्चे से जुड़े',
+  'c578g.pa.reach.guardians': 'स्कूल के सभी अभिभावक',
+  'c578g.pa.reach.noApp': 'Family app पर नहीं',
+  'c578g.pa.reach.noConsent': 'जिनके बच्चे की स्कूल मैसेज की सहमति नहीं',
+  'c578g.pa.reach.stopped': 'जिन नंबरों ने WhatsApp पर STOP कहा',
+  'c578g.sr.noGuardian': 'रोल पर, पर कोई अभिभावक नहीं जुड़ा',
+  'c578g.sr.noConsent': 'रोल पर, पर सहमति दर्ज नहीं',
   'c578g.pa.tabs': 'इस अभिभावक के हिस्से',
   'c578g.pa.tab.children': 'बच्चे और सहमति',
   'c578g.pa.tab.familyApp': 'फ़ैमिली ऐप',

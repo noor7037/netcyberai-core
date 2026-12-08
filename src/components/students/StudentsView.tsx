@@ -13,6 +13,7 @@ import { Select } from '@/components/ui/Select';
 import { useToast } from '@/components/ui/Toast';
 import { SiblingSuggestions } from './SiblingSuggestions';
 import { SummaryStrip, type StripItem } from './SummaryStrip';
+import type { StudentGaps } from '@/lib/students/gaps';
 import { ListExport } from '@/components/export/ListExport';
 import type { SiblingSuggestion } from '@/lib/contracts/families';
 import { ModulePage, PRIMARY_ACTION, QUIET_ACTION } from '@/components/app-ui/ModulePage';
@@ -72,9 +73,11 @@ type Props = {
   openNew?: boolean;
   // Arrived from the School Health Auditor's class-teacher check (?classes=1): the list of classes opens by itself (C210).
   openClasses?: boolean;
+  // What is missing on the roll (C578), worked out on the server; null when it could not be read.
+  gaps?: StudentGaps | null;
 };
 
-export function StudentsView({ title, description, statusFilter, openNew = false, openClasses = false }: Props) {
+export function StudentsView({ title, description, statusFilter, openNew = false, openClasses = false, gaps = null }: Props) {
   const router = useRouter();
   const { t, tCount } = useT();
   const [students, setStudents] = useState<Student[] | null>(null);
@@ -389,6 +392,12 @@ export function StudentsView({ title, description, statusFilter, openNew = false
     { id: 'waiting', label: t('c578g.sr.waiting'), value: counts?.pending_consent ?? null, href: '/app/admissions', attention: (counts?.pending_consent ?? 0) > 0 },
     { id: 'left', label: t('c578g.sr.left'), value: counts?.left ?? null, pressed: view === 'left', onClick: () => setView('left') },
     { id: 'noClass', label: t('c578g.sr.noClass'), value: listComplete && students ? students.filter((s) => !s.class_id).length : null, note: listComplete ? undefined : t('c578g.sr.noClass.cut'), attention: listComplete && Boolean(students?.some((s) => !s.class_id)) },
+    ...(gaps
+      ? [
+          { id: 'noGuardian', label: t('c578g.sr.noGuardian'), value: gaps.noGuardian, attention: gaps.noGuardian > 0 },
+          { id: 'noConsent', label: t('c578g.sr.noConsent'), value: gaps.noConsent, attention: gaps.noConsent > 0 },
+        ]
+      : []),
   ];
 
   return (

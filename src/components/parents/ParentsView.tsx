@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { GuardianFamilyApp } from './GuardianFamilyApp';
 import { SummaryStrip } from '@/components/students/SummaryStrip';
+import type { ParentReach } from '@/lib/parents/reach';
 import { TabRow } from '@/components/students/TabRow';
 import { explainError } from '@/lib/errors/catalogue';
 import type { MessageKey } from '@/lib/i18n';
@@ -31,7 +32,7 @@ const STATES = ['queued', 'uncertain', 'sent', 'delivered', 'read', 'failed'];
 type GuardianTab = 'children' | 'familyApp' | 'requests';
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate disabled:opacity-60';
 
-export function ParentsView() {
+export function ParentsView({ reach = null }: { reach?: ParentReach | null } = {}) {
   const { t, lang } = useT();
   const [q, setQ] = useState('');
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -100,6 +101,15 @@ export function ParentsView() {
     { id: 'listed', label: t(q ? 'c578g.pa.strip.matching' : 'c578g.pa.strip.listed'), value: rows ? rows.length : null, note: rows && rows.length === 50 ? t('c578g.pa.strip.firstFifty') : undefined },
     { id: 'linked', label: t('c578g.pa.strip.linked'), value: linked },
     { id: 'unlinked', label: t('c578g.pa.strip.unlinked'), value: linked === null || !rows ? null : rows.length - linked, attention: linked !== null && rows !== null && rows.length - linked > 0 },
+    // The whole school's reach (C578), worked out on the server for the principal and the school admin only.
+    ...(reach
+      ? [
+          { id: 'guardians', label: t('c578g.pa.reach.guardians'), value: reach.guardians },
+          { id: 'noApp', label: t('c578g.pa.reach.noApp'), value: reach.noFamilyApp, attention: reach.noFamilyApp > 0 },
+          { id: 'noConsent', label: t('c578g.pa.reach.noConsent'), value: reach.noMessageConsent, attention: reach.noMessageConsent > 0 },
+          { id: 'stopped', label: t('c578g.pa.reach.stopped'), value: reach.whatsappStopped, attention: reach.whatsappStopped > 0 },
+        ]
+      : []),
   ];
 
   return (

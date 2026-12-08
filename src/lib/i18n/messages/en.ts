@@ -2905,6 +2905,8 @@ export const en = {
   'c578h.rpt.search': 'Search reports',
   'c578h.rpt.nomatch': 'No report matches. Clear the search to see them all.',
   'c578h.rpt.export': 'Download CSV',
+  'c578h.fee.month': 'Due this month',
+  'c578h.fee.monthCount': '{count} fee(s) not yet late',
   // c578 school h end
   // c576 console b begin
   'monitoring.tab.health': 'Health',
@@ -7841,6 +7843,12 @@ export const en = {
   'c578g.pa.strip.firstFifty': 'The first 50 by name',
   'c578g.pa.strip.linked': 'With a child linked',
   'c578g.pa.strip.unlinked': 'Without a child linked',
+  'c578g.pa.reach.guardians': 'Guardians in the school',
+  'c578g.pa.reach.noApp': 'Not on the Family app',
+  'c578g.pa.reach.noConsent': 'With a child not agreed to school messages',
+  'c578g.pa.reach.stopped': 'Numbers that said STOP on WhatsApp',
+  'c578g.sr.noGuardian': 'On roll with no guardian linked',
+  'c578g.sr.noConsent': 'On roll without consent on record',
   'c578g.pa.tabs': 'Parts of this guardian',
   'c578g.pa.tab.children': 'Children and consent',
   'c578g.pa.tab.familyApp': 'Family app',
