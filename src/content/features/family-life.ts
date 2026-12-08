@@ -89,7 +89,7 @@ export const features: FeatureDetail[] = [
     blurb: 'See progress and stay in control',
     icon: 'parent',
     tone: 'trust',
-    title: 'The parent area: progress, consent and control',
+    title: 'Parent area: progress, consent and control',
     lead: 'One family account holds several children, each with their own class, language and profile. A parent PIN opens the parent area, where the family sees progress, reports and the child’s saved work, and decides what is switched on. A six-digit PIN keeps settings and account deletion with the parent.',
     metaDescription: 'The Family app’s parent area, opened by PIN: one account for several children, progress, weekly reports, consent switches, the Learning Vault and data deletion.',
     howItWorks: [
@@ -127,9 +127,9 @@ export const features: FeatureDetail[] = [
     blurb: 'Connect the Family app to your school',
     icon: 'link',
     tone: 'communication',
-    title: 'Connect the Family app to your child’s school',
+    title: 'Link the Family app to your child’s school',
     lead: 'A family whose school uses SchoolingRoot connects with a one-time code from the school and sees that child’s attendance, homework, notices, marks and timetable. The school’s own rules decide what a parent may see. The school office makes the code for one guardian, and it works only once.',
-    metaDescription: 'School Link connects the Family app to a SchoolingRoot school with a one-time code: attendance, homework, notices, marks and timetable, under the school’s rules.',
+    metaDescription: 'School Link connects the Family app to a SchoolingRoot school with a one-time code: attendance, homework, notices, marks and timetable, under school rules.',
     howItWorks: [
       { title: 'The school gives a code', detail: 'The school office makes a single-use code for one guardian. It works one time and then it is spent.' },
       { title: 'Enter it in the parent area', detail: 'The parent types the code in the School tab. A wrong or used code is refused, and too many tries in a day are held until tomorrow.' },

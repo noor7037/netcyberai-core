@@ -51,7 +51,7 @@ export const features: FeatureDetail[] = [
     blurb: 'Your own working, marked step by step',
     icon: 'check',
     tone: 'success',
-    title: 'Check my work: a photo of your working, marked',
+    title: 'Check my work: photo of your working, marked',
     lead:
       'Your child photographs the working they wrote by hand and the app marks it line by line. It shows which steps are right and where the first mistake is, so they learn from it instead of just seeing a tick or a cross.',
     metaDescription:
@@ -129,7 +129,7 @@ export const features: FeatureDetail[] = [
     blurb: 'Add your child’s own school syllabus',
     icon: 'timetable',
     tone: 'action',
-    title: 'Add your child’s syllabus, or ask for a chapter',
+    title: 'Add a syllabus, or ask for a chapter',
     lead:
       'If your child’s class or board is not in the app yet, a parent can add the chapters of their own books, read from a PDF of the contents or from photos. Your child then sees them in Study and can ask the tutor to explain any chapter or topic.',
     metaDescription: 'Add your child’s own syllabus from a PDF or photos of the contents pages, or ask us for a missing chapter. Your child studies it in Study, with the tutor.',
