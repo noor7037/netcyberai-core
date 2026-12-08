@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { staffPresenceCloseHandler } from '@/lib/jobs/school-checks';
 import {
-  ACCURACY_MAX_M, accuracyLimit, absentFrom, checkIn, checkOut, closeDays, correctDay, dayRules, distanceMetres, gateSignIn, hasConsent, judge, loadConfig, makeOverride, minutesOfHm, monthBounds, monthDays, myMonth, noteSignOut,
+  ACCURACY_MAX_M, accuracyLimit, absentFrom, checkIn, checkOut, closeDays, correctDay, REGISTER_REASON, dayRules, distanceMetres, gateSignIn, hasConsent, judge, loadConfig, makeOverride, minutesOfHm, monthBounds, monthDays, myMonth, noteSignOut,
   parseGeo, presenceEnabled, recordConsent, registerMonth, registerOn, saveConfig, shownState, statusAt, todayFor, localParts, isWorkingDay, type Calendar, type Geo,
 } from '@/lib/staff/presence';
 
@@ -531,6 +531,50 @@ describe('staff presence on the whole schema', () => {
       const t = month.people.find((p) => p.userId === TARA)!;
       expect(t.days[month.dates.indexOf('2026-12-06')]).toBe('not_working');
       expect(t.days[month.dates.indexOf('2026-12-09')]).toBe('not_marked'); // a day still to come
+    });
+  });
+  describe('the office register (C578)', () => {
+    const registerOn = async () => expect(await as(principal, (c) => saveConfig(c, actor(principal), { mode: 'register', enabled: true }, '2026-12-01'))).toEqual({ ok: true });
+
+    it('the register needs no point and can never have the sign-in gate; the database holds the same', async () => {
+      await wipe();
+      await registerOn();
+      expect(await loadConfig(db.pg, A)).toMatchObject({ enabled: true, mode: 'register', pinned: false, loginGate: false });
+      expect(await presenceEnabled(db.pg, A)).toBe(true);
+      expect(await as(principal, (c) => saveConfig(c, actor(principal), { loginGate: true }, '2026-12-01'))).toEqual({ ok: true });
+      expect((await loadConfig(db.pg, A)).loginGate).toBe(false);
+      expect(await as(principal, (c) => saveConfig(c, actor(principal), { mode: 'elsewhere' as never }, '2026-12-01'))).toEqual({ ok: false, reason: 'mode' });
+      expect(await as(tara, (c) => saveConfig(c, actor(tara), { mode: 'register', enabled: true }, '2026-12-01'))).toEqual({ ok: false, reason: 'not_allowed' });
+      await expect(db.pg.query(`update staff_presence_config set login_gate = true where school_id = $1`, [A])).rejects.toThrow();
+      await expect(db.pg.query(`update staff_presence_config set mode = 'location' where school_id = $1`, [A])).rejects.toThrow(); // on, with no point
+      await expect(db.pg.query(`update staff_presence_config set mode = 'other' where school_id = $1`, [A])).rejects.toThrow();
+      // Switching back to check-in needs the point, as before.
+      expect(await as(principal, (c) => saveConfig(c, actor(principal), { mode: 'location' }, '2026-12-01'))).toEqual({ ok: false, reason: 'needs_point' });
+    });
+
+    it('nobody checks in or is gated; the office marks a day with one tap, written as an office row with the register\u2019s words, audited', async () => {
+      await wipe();
+      await registerOn();
+      await consent(tara);
+      expect(await as(tara, (c) => todayFor(c, actor(tara), T0830))).toMatchObject({ state: 'off' });
+      expect(await as(tara, (c) => checkIn(c, actor(tara), reading(10), T0830))).toEqual({ ok: false, reason: 'not_active' });
+      expect(await as(tara, (c) => gateSignIn(c, actor(tara), reading(5000), T0830))).toEqual({ allow: true });
+      expect(await as(tara, (c) => correctDay(c, actor(tara), { userId: TARUN, date: TUESDAY, status: 'present', reason: '' }, TUESDAY))).toEqual({ ok: false, reason: 'not_allowed' });
+      expect(await as(principal, (c) => correctDay(c, actor(principal), { userId: TARA, date: TUESDAY, status: 'late', reason: '' }, TUESDAY))).toEqual({ ok: true });
+      expect(await sql(`select status, source, reason, corrected_by from staff_presence_days where user_id = $1 and on_date = $2`, [TARA, TUESDAY])).toEqual([{ status: 'late', source: 'office', reason: REGISTER_REASON, corrected_by: PRINCIPAL }]);
+      expect((await sql(`select count(*)::int as n from audit_log where event_action = 'staff_presence.day_corrected'`))[0].n).toBe(1);
+      expect(await sql(`select count(*)::int as n from staff_presence_events`)).toEqual([{ n: 0 }]);
+    });
+
+    it('the nightly close writes approved leave only: a day nobody marked stays not marked, never absent (so payroll cuts no pay for it)', async () => {
+      await wipe();
+      await registerOn();
+      await approvedLeave(TARA, '2026-12-02', '2026-12-02');
+      expect(await as(principal, (c) => correctDay(c, actor(principal), { userId: TARA, date: '2026-12-03', status: 'absent', reason: '' }, TUESDAY))).toEqual({ ok: true });
+      await staffPresenceCloseHandler({ asSchool, now: () => T0830 })({ id: 'j', type: 'staff_presence.close_day', schoolId: A, payload: { date: TUESDAY }, attempts: 1 } as never);
+      expect((await monthDays(db.pg, A, TARA, '2026-12')).map((d) => `${d.date}:${d.status}:${d.source}`)).toEqual(['2026-12-02:on_leave:leave', '2026-12-03:absent:office']);
+      expect(await sql(`select count(*)::int as n from staff_presence_days where source = 'system'`)).toEqual([{ n: 0 }]);
+      expect((await loadConfig(db.pg, A)).closedThrough).toBe('2026-12-07');
     });
   });
 });
