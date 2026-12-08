@@ -711,10 +711,10 @@ const feesOneCall = async (page) => {
     if (u.pathname.startsWith('/api/app/fees/') && r.method() === 'GET') seen.push(u.pathname);
   };
   page.on('request', note);
-  await page.reload({ waitUntil: 'networkidle' });
+  // C578: the fee screens are tabs; Dues holds the summary strip and the recovery list (the bank list is on Payments).
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-fee-overdue]').waitFor({ timeout: 20000 });
   await page.locator('[data-recovery]').waitFor({ timeout: 20000 });
-  await page.locator('[data-bank]').waitFor({ timeout: 20000 });
   page.off('request', note);
   feesCalls = seen;
 };
@@ -1252,6 +1252,8 @@ const staffLeave = async (page) => {
   await page.locator('[data-leave-refuse]').first().click();
   await page.waitForFunction(() => document.querySelectorAll('[data-leave-waiting-row="theirs"]').length === 0, null, { timeout: 20000 });
   // The school admin phoned in this morning: recorded, and approved at once in the principal's name.
+  // C578: the form to record leave opens from its button.
+  await page.locator('[data-leave-record-open]').click();
   await page.selectOption('#leave-record-who', PEOPLE.office.sub);
   await page.locator('#leave-record-from').fill(await leaveDay(0));
   await page.locator('#leave-record-reason').fill('Phoned in unwell this morning.');
@@ -3173,6 +3175,8 @@ const examsPutBackOnly = async () => {
 const settingsExams = async (page) => {
   await examsOn();
   await page.reload({ waitUntil: 'networkidle' });
+  // C578: Settings opens on a home page; each module's rules are under ?tab=rules&module=<id>.
+  await page.goto(new URL('/app/settings?tab=rules&module=exams', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-settings-module="exams"]').scrollIntoViewIfNeeded();
 };
 // AM-5 (C351): "Tell parents on WhatsApp" on a published class's result. The AI-marked 5-A paper published, the
@@ -3669,7 +3673,7 @@ const examsPutBack = async () => {
 let examsMadeSeen = null;
 const examsMake = async (page) => {
   await examsFixture();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   await page.locator('#exam-name').fill('Half-yearly (harness)');
   await page.locator('#exam-term').selectOption('Term 1');
@@ -3685,11 +3689,14 @@ const examsMake = async (page) => {
   await page.locator('[data-exam-make-save]').click();
   await page.locator('[data-exams-note="ok"]').waitFor({ timeout: 20000 });
   await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
-  examsMadeSeen = {
-    exams: await page.locator('[data-exam]').count(),
-    waiting: await page.locator('[data-to-enter]').count(),
-    englishEntered: await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered'),
-  };
+  const exams = await page.locator('[data-exam]').count();
+  const waiting = await page.locator('[data-to-enter]').count();
+  // A paper's own state shows on its exam's Papers step (C578: one exam opens on its steps).
+  await page.goto(new URL(`/app/exams?exam=${X_EXAM}&step=papers`, page.url()).href, { waitUntil: 'networkidle' });
+  const englishEntered = await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered', { timeout: 20000 });
+  examsMadeSeen = { exams, waiting, englishEntered };
+  await page.goto(new URL('/app/exams', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
   await page.evaluate(() => window.scrollTo(0, 0));
 };
 const examsMakeDone = async () => {
@@ -7279,7 +7286,7 @@ let aj2Made = null;
 const aj2ExamMake = async (page) => {
   await examsFixture();
   await aj2SeedTypes();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   const offered = await page.locator('#exam-type option').allTextContents();
   await page.locator('#exam-name').fill('Olympiad (harness)');
@@ -7611,7 +7618,7 @@ const SCREENS = [
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
-  ['principal', 'app-staff-leave', '/app/staff', staffLeave, staffLeaveDone],
+  ['principal', 'app-staff-leave', '/app/staff?tab=leave', staffLeave, staffLeaveDone],
   ['teacher', 'app-account-leave', '/app/account', accountLeave, accountLeaveDone],
   ['principal', 'app-account-leave-alone', '/app/account', accountLeaveAlone, accountLeaveAloneDone],
   // p5-8b end
@@ -7676,7 +7683,7 @@ const SCREENS = [
   // c210-rls end
   // c210-leave begin
   ['principal', 'app-account-leave-self', '/app/account', accountLeaveSelf, accountLeaveSelfDone],
-  ['principal', 'app-staff-leave-releases', '/app/staff', staffLeaveReleases, staffLeaveReleasesDone],
+  ['principal', 'app-staff-leave-releases', '/app/staff?tab=leave', staffLeaveReleases, staffLeaveReleasesDone],
   ['teacher', 'teacher-my-day-released', '/app/my-day', releasedShownAt('[data-today-card="covers-released"]', ['2 covers you had were released: the teacher is back', 'See your covers']), releasedShownDone('[data-today-card="covers-released"]')],
   ['teacher', 'teacher-proxy-released', '/app/proxy', releasedShownAt('[data-proxy-released]', ['Covers released', 'Period 4 · 6-A · English: released', 'Period 5 · 6-A · Mathematics: released']), releasedShownDone('[data-proxy-released]')],
   // c210-leave end
