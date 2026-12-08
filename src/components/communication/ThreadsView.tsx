@@ -180,7 +180,7 @@ export function ThreadsView({ open: openId }: { open?: string }) {
             {parentPanel(true)}
             <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
               {open.messages.map((m) => (
-                <li key={m.id} data-thread-message={m.direction} className={`max-w-[85%] rounded-lg px-3 py-2 sm:max-w-prose ${m.direction === 'in' ? 'self-start bg-off-white' : 'self-end border border-royal/30 bg-royal/10'}`}>
+                <li key={m.id} data-thread-message={m.direction} className={`max-w-[85vw] rounded-lg px-3 py-2 sm:max-w-prose ${m.direction === 'in' ? 'self-start bg-off-white' : 'self-end border border-royal/30 bg-royal/10'}`}>
                   <p className="whitespace-pre-wrap break-words">{m.text ?? (m.template_name ? t('thr.template', { name: m.template_name }) : '')}</p>
                   <p className="text-xs text-slate/70">
                     {when.format(new Date(m.at))}
