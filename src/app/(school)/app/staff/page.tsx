@@ -121,17 +121,7 @@ export default async function StaffPage({ searchParams = {} }: { searchParams?: 
   const tabs: StaffTabItem[] = available.map((id) => ({ id, label: t(lang, TAB_LABEL[id]), href: id === 'people' ? '/app/staff' : `/app/staff?tab=${id}`, count: id === 'leave' ? data.waiting : null }));
   const month = isMonth(searchParams.month) ? searchParams.month : null;
 
-  return (
-    <ModulePage
-      moduleId="staff"
-      help="send-staff-reset-code"
-      tour="staff"
-      title={t(lang, 'staff.page.title')}
-      purpose={t(lang, 'c578d.purpose')}
-      about={t(lang, 'staff.page.about')}
-      primary={<Link href="/app/staff?tab=logins" data-staff-invite-link className={PRIMARY_ACTION}>{t(lang, 'c578d.invite')}</Link>}
-      more={<ListExport lists={['staff']} />}
-    >
+  const body = (
       <WordsProvider words={pageWords(lang, '/app/staff')}>
         <StaffSummary label={t(lang, 'c578d.sum.label')} tiles={tiles} />
         <StaffTabs label={t(lang, 'c578d.tabs')} items={tabs} current={tab} />
@@ -167,6 +157,36 @@ export default async function StaffPage({ searchParams = {} }: { searchParams?: 
         )}
         {tab === 'teaching' && <TeacherSubjects />}
       </WordsProvider>
+  );
+  // The Today tab has the presence tour and guide (C572); the other tabs the hub's.
+  if (tab === 'today') {
+    return (
+      <ModulePage
+        moduleId="staff"
+        help="staff-check-in"
+        tour="staff-presence"
+        title={t(lang, 'staff.page.title')}
+        purpose={t(lang, 'c578d.purpose')}
+        about={t(lang, 'staff.page.about')}
+        primary={<Link href="/app/staff?tab=logins" data-staff-invite-link className={PRIMARY_ACTION}>{t(lang, 'c578d.invite')}</Link>}
+        more={<ListExport lists={['staff']} />}
+      >
+        {body}
+      </ModulePage>
+    );
+  }
+  return (
+    <ModulePage
+      moduleId="staff"
+      help="send-staff-reset-code"
+      tour="staff"
+      title={t(lang, 'staff.page.title')}
+      purpose={t(lang, 'c578d.purpose')}
+      about={t(lang, 'staff.page.about')}
+      primary={<Link href="/app/staff?tab=logins" data-staff-invite-link className={PRIMARY_ACTION}>{t(lang, 'c578d.invite')}</Link>}
+      more={<ListExport lists={['staff']} />}
+    >
+      {body}
     </ModulePage>
   );
 }

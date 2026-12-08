@@ -30,7 +30,7 @@ export default async function AcademicsPage() {
     figures = await withTenantContext(session, (db) => academicsHub(db, actor, indiaDate())).catch(() => NONE);
   }
   return (
-    <ModulePage moduleId="academics" help="enter-exam-marks" title={t(lang, 'ac.page.title')} purpose={t(lang, 'ac.page.purpose')}>
+    <ModulePage moduleId="academics" help="enter-exam-marks" tour="academics" title={t(lang, 'ac.page.title')} purpose={t(lang, 'ac.page.purpose')}>
       <AcademicsHub figures={figures} lang={lang} available={available} />
     </ModulePage>
   );
