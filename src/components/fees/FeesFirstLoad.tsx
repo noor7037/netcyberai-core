@@ -14,7 +14,6 @@ type Part = 'reports' | 'payments' | 'setup' | 'concessions' | 'bank' | 'recover
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the same shape fetch() answers with
 type Answer = { ok: boolean; status: number; json: () => Promise<any> };
 const Ctx = createContext<{ first: () => Promise<Record<string, unknown> | null>; changed: () => void } | null>(null);
-const NOTHING = () => undefined;
 
 export function FeesFirstLoad({ children, shownAbove = false }: { children: ReactNode; shownAbove?: boolean }) {
   const changed = useShownRefresh(shownAbove);
@@ -32,7 +31,13 @@ export function FeesFirstLoad({ children, shownAbove = false }: { children: Reac
 // What a part of the Fees page calls once a change it made has succeeded: the fee rows drawn above the page (a
 // receipt, a UPI payment verified, a promise to pay, dues raised) are read again. Outside the page, nothing.
 export function useFeesChanged(): () => void {
-  return useContext(Ctx)?.changed ?? NOTHING;
+  const changed = useContext(Ctx)?.changed;
+  // The summary strip at the top reads again too (C578): a part that has made a change says so on the window.
+  return useCallback(() => {
+    if (!changed) return;
+    changed();
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('fees:changed'));
+  }, [changed]);
 }
 
 export function useFeesPart(part: Part, url: string): () => Promise<Answer> {

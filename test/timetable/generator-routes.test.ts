@@ -203,15 +203,15 @@ describe('every route of the generator, by role', () => {
     expect(html).toContain('data-ttg-not-in-plan');
     expect(html).toContain('The timetable generator is not part of your school’s plan.');
     expect(html).toContain('href="/app/timetable"');
-    const page = (await TimetablePage()) as { props: { children: { props: { generator: boolean } } } };
+    const page = (await TimetablePage({})) as { props: { children: { props: { generator: boolean } } } };
     expect(page.props.children.props.generator).toBe(false);
     await planOn();
     const on = (await GeneratorPage()) as { props: { children: { type: unknown } } };
     expect(on.props.children.type).toBe(GeneratorView);
-    expect(((await TimetablePage()) as { props: { children: { props: { generator: boolean } } } }).props.children.props.generator).toBe(true);
+    expect(((await TimetablePage({})) as { props: { children: { props: { generator: boolean } } } }).props.children.props.generator).toBe(true);
     // A teacher is sent to the timetable itself, and is not offered the generator there.
     signIn(teacher);
     await expect(GeneratorPage()).rejects.toThrow(/NEXT_REDIRECT/);
-    expect(((await TimetablePage()) as { props: { children: { props: { generator: boolean } } } }).props.children.props.generator).toBe(false);
+    expect(((await TimetablePage({})) as { props: { children: { props: { generator: boolean } } } }).props.children.props.generator).toBe(false);
   });
 });

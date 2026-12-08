@@ -391,7 +391,8 @@ const feesDues = async (page) => {
   }, { session, classId: CLASS_5A });
   if (made.join() !== '201,201') throw new Error(`the head or the structure was not saved: ${made}`);
   duesStudents = (await db.pg.query(`select count(*)::int as n from students where school_id = $1 and class_id = $2 and status in ('active', 'pending_consent')`, [SCHOOL, CLASS_5A])).rows[0].n;
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
   await page.selectOption('#due-class', { label: '5-A' });
   await page.selectOption('#due-session', { label: 'Harness session' });
   await page.locator('#due-date').waitFor({ timeout: 15000 });
@@ -428,6 +429,7 @@ const clearPayments = async () => {
 const feesPay = async (page) => {
   await clearPayments();
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -490,6 +492,7 @@ const payOnline = async (page) => {
   await clearOnline();
   await clearPayments();
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -4948,7 +4951,7 @@ const form6AsAccountant = async (page) => {
     { name: 'nca_access', value: cookie, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
     { name: 'nca_tours', value: `${C241}1.${TOUR_IDS.join(',')}`, domain: '127.0.0.1', path: '/', httpOnly: true, sameSite: 'Lax' },
   ]);
-  await page.goto(`${base}/app/fees`, { waitUntil: 'networkidle', timeout: 90000 });
+  await page.goto(`${base}/app/fees?tab=more`, { waitUntil: 'networkidle', timeout: 90000 });
   // Read-only for the accountant: the card is there, with no "enter" button.
   await page.locator('[data-cdk-form6="fees"]').waitFor({ timeout: 30000 });
   if (await page.locator('[data-cdk-form6="fees"] [data-cdk-f6-enter]').count()) throw new Error('the accountant is offered to enter a Form 6 figure');
@@ -6285,6 +6288,7 @@ const payByUpi = async (page) => {
   await clearUpi();
   await db.pg.query(`insert into payment_methods (school_id, method, enabled, sort_order, settings, updated_by) values ($1, 'direct_upi', true, 1, $2, $3)`, [SCHOOL, JSON.stringify(UPI_SETUP), PEOPLE.principal.sub]);
   await feesDues(page);
+  await page.goto(new URL('/app/fees?tab=collect', page.url()).href, { waitUntil: 'networkidle' });
   await page.selectOption('#pay-class', { label: '5-A' });
   await page.waitForFunction(() => document.querySelectorAll('#pay-student option').length > 1, null, { timeout: 15000 });
   await page.selectOption('#pay-student', { index: 1 });
@@ -6356,6 +6360,7 @@ const siblingRule = async (page) => {
   await db.pg.query(`insert into academic_sessions (school_id, label, start_date, end_date, is_current) select $1, 'Harness session', ${TODAY_SQL} - 30, ${TODAY_SQL} + 300, not exists (select 1 from academic_sessions where school_id = $1 and is_current) where not exists (select 1 from academic_sessions where school_id = $1 and label = 'Harness session')`, [SCHOOL]);
   await db.pg.query(`insert into school_settings (school_id, module_id, schema_version, setting_values, revision, updated_by) values ($1, 'fees', 3, '{"sibling_enabled": true, "sibling_percent": 10}', 1, $2)`, [SCHOOL, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-raise-dues]').evaluate((d) => { d.open = true; });
   await page.locator('[data-sibling-check]').click();
   await page.locator('[data-concession="proposed"]').first().waitFor({ timeout: 20000 });
 };
@@ -7500,17 +7505,17 @@ const SCREENS = [
   ['principal', 'app-student-id-cards-class', `/app/students/id-cards?class=${CLASS_5A}`, classIdCards],
   ['principal', 'app-admissions', '/app/admissions'],
   ['principal', 'app-attendance', '/app/attendance', chooseClass],
-  ['principal', 'app-fees', '/app/fees', feesSetup, feesSetupDone],
-  ['principal', 'app-fees-dues', '/app/fees', feesDues, feesDuesDone],
-  ['principal', 'app-fees-receipt', '/app/fees', feesPay, feesPayDone],
+  ['principal', 'app-fees', '/app/fees?tab=plans', feesSetup, feesSetupDone],
+  ['principal', 'app-fees-dues', '/app/fees?tab=dues', feesDues, feesDuesDone],
+  ['principal', 'app-fees-receipt', '/app/fees?tab=collect', feesPay, feesPayDone],
   ['principal', 'app-fees-overdue', '/app/fees', feesOverdue, feesOverdueDone],
-  ['principal', 'app-fees-sibling', '/app/fees', siblingRule, siblingRuleDone],
-  ['principal', 'app-fees-pay-online', '/app/fees', payOnline, payOnlineDone],
-  ['principal', 'app-fees-pay-upi', '/app/fees', payByUpi, payByUpiDone],
-  ['principal', 'app-fees-recovery', '/app/fees', feeRecovery, feeRecoveryDone],
-  ['principal', 'app-fees-clearance', '/app/fees', feeClearanceScreen, feeClearanceScreenDone],
+  ['principal', 'app-fees-sibling', '/app/fees?tab=dues', siblingRule, siblingRuleDone],
+  ['principal', 'app-fees-pay-online', '/app/fees?tab=collect', payOnline, payOnlineDone],
+  ['principal', 'app-fees-pay-upi', '/app/fees?tab=collect', payByUpi, payByUpiDone],
+  ['principal', 'app-fees-recovery', '/app/fees?tab=dues', feeRecovery, feeRecoveryDone],
+  ['principal', 'app-fees-clearance', '/app/fees?tab=collect', feeClearanceScreen, feeClearanceScreenDone],
   ['principal', 'app-fees-one-call', '/app/fees', feesOneCall, feesOneCallDone],
-  ['principal', 'app-fees-bank', '/app/fees', bankStatement, bankStatementDone],
+  ['principal', 'app-fees-bank', '/app/fees?tab=payments', bankStatement, bankStatementDone],
   ['principal', 'app-attendance-corrections', '/app/attendance', officeCorrections, officeCorrectionsDone],
   ['principal', 'app-timetable', '/app/timetable', chooseClass],
   ['principal', 'app-timetable-clash', '/app/timetable', timetableClash],

@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { BOX, FIELD, PRIMARY, TAP } from '@/components/staff/leave-parts';
 import { Badge } from '@/components/ui/Badge';
 import type { MessageKey } from '@/lib/i18n';
+import type { PayTab } from '@/lib/payroll/tabs';
 import { paiseFromRupees, rupeesText } from '@/lib/payroll/rules';
 import type { PayeeCard, RuleRow, RunHeader, RunView, SlabRow } from '@/lib/payroll/store';
 
@@ -27,9 +28,16 @@ export const inr = (minor: number) => {
 const bpText = (bp: number) => `${(bp / 100).toFixed(2)}%`;
 const monthNow = () => new Date().toISOString().slice(0, 7);
 
-export function PayrollView() {
+export function PayrollView({ initialTab = 'run' }: { initialTab?: PayTab }) {
   const { t, lang } = useT();
-  const [tab, setTab] = useState<'run' | 'people' | 'rules'>('run');
+  const [tab, setTabState] = useState<PayTab>(initialTab);
+  // The tab is carried in the address (?tab=), kept without a page load.
+  const setTab = (next: PayTab) => {
+    setTabState(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', next);
+    window.history.replaceState(null, '', url.toString());
+  };
   const [data, setData] = useState<Overview | null>(null);
   const [failed, setFailed] = useState(false);
   const [note, setNote] = useState<Note>(null);
@@ -49,6 +57,14 @@ export function PayrollView() {
   }, []);
   useEffect(() => { void load(); }, [load]);
   useEffect(() => { void loadRun(open); }, [open, loadRun]);
+  // The current month first: its run opens by itself, else the latest one.
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (autoOpened.current || !data || data.runs.length === 0) return;
+    autoOpened.current = true;
+    const latest = [...data.runs].sort((a, b) => b.month.localeCompare(a.month))[0];
+    setOpen((data.runs.find((r) => r.month === monthNow()) ?? latest).runId);
+  }, [data]);
 
   const words = (code: string) => {
     const key = `pay.err.${code}` as MessageKey;
@@ -71,17 +87,17 @@ export function PayrollView() {
 
   if (failed) return <p role="alert" className={`${BOX} max-w-2xl text-sm text-slate`}>{t('pay.failed')}</p>;
   if (!data) return null;
-  const tabs = [['run', 'pay.tab.run'], ['people', 'pay.tab.people'], ['rules', 'pay.tab.rules']] as const;
+  const tabs = [['run', 'c578h.pay.tab.month'], ['history', 'c578h.pay.tab.history'], ['people', 'pay.tab.people'], ['rules', 'pay.tab.rules']] as const;
 
   return (
-    <div data-payroll className="flex w-full max-w-4xl flex-col gap-4 text-sm text-slate">
-      <div role="tablist" className="flex flex-wrap gap-2">
+    <div data-payroll className="flex w-full max-w-6xl flex-col gap-4 text-sm text-slate">
+      <div role="tablist" aria-label={t('c578h.pay.tabs')} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {tabs.map(([id, key]) => (
-          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`${tab === id ? PRIMARY : TAP}`}>{t(key)}</button>
+          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`shrink-0 whitespace-nowrap ${tab === id ? PRIMARY : TAP}`}>{t(key)}</button>
         ))}
       </div>
       {note && <p role="status" data-payroll-note className={`${BOX} ${note.ok ? '' : 'text-coral-deep'}`}>{note.text}</p>}
-      {tab === 'run' && <RunTab data={data} run={run} open={open} setOpen={setOpen} send={send} t={t} lang={lang} />}
+      {(tab === 'run' || tab === 'history') && <RunTab mode={tab} data={data} run={run} open={open} setOpen={setOpen} send={send} t={t} lang={lang} />}
       {tab === 'people' && <PeopleTab data={data} send={send} t={t} />}
       {tab === 'rules' && <RulesTab data={data} send={send} t={t} />}
     </div>
@@ -95,7 +111,7 @@ function blockerText(t: Tr, b: { code: string; head?: string }) {
   return t(`pay.blocker.${b.code}` as MessageKey, { head: b.head ?? '' });
 }
 
-function RunTab({ data, run, open, setOpen, send, t, lang }: { data: Overview; run: RunView | null; open: string | null; setOpen: (id: string | null) => void; send: Send; t: Tr; lang: string }) {
+function RunTab({ mode, data, run, open, setOpen, send, t, lang }: { mode: 'run' | 'history'; data: Overview; run: RunView | null; open: string | null; setOpen: (id: string | null) => void; send: Send; t: Tr; lang: string }) {
   const [month, setMonth] = useState(monthNow());
   const [reference, setReference] = useState('');
   const monthWords = (m: string) => new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${m}-01T00:00:00Z`));
@@ -104,27 +120,38 @@ function RunTab({ data, run, open, setOpen, send, t, lang }: { data: Overview; r
   const sourceName = (s: string) => t(`pay.source.${s}` as MessageKey);
 
   return (
-    <div className="flex flex-col gap-4">
-      <section className={BOX}>
-        <h2 className="text-base font-bold">{t('pay.run.draftTitle')}</h2>
-        <p>{t('pay.run.draftHelp')}</p>
-        <div className="flex flex-wrap items-end gap-2">
-          <label className="flex flex-col gap-1">{t('pay.run.month')}<input type="month" className={FIELD} value={month} max={monthNow()} onChange={(e) => setMonth(e.target.value)} /></label>
-          <button className={PRIMARY} onClick={() => void send('/api/app/payroll/runs', { month })}>{t('pay.run.draft')}</button>
+    <div className={mode === 'history' ? 'grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start' : 'flex flex-col gap-4'}>
+      {mode === 'history' && (
+        <div className="flex flex-col gap-4">
+          <section className={BOX} data-payroll-months>
+            <h2 className="text-base font-bold">{t('pay.run.months')}</h2>
+            {data.runs.length === 0 && <p>{t('pay.run.none')}</p>}
+            <ul className="flex flex-col gap-2">
+              {data.runs.map((r) => (
+                <li key={r.runId} className="flex flex-wrap items-center gap-2">
+                  <button className={TAP} aria-pressed={open === r.runId} onClick={() => setOpen(open === r.runId ? null : r.runId)}>{monthWords(r.month)}</button>
+                  <Badge variant={STATE_BADGE[r.state]}>{t(`pay.state.${r.state}` as MessageKey)}</Badge>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </section>
-      <section className={BOX} data-payroll-months>
-        <h2 className="text-base font-bold">{t('pay.run.months')}</h2>
-        {data.runs.length === 0 && <p>{t('pay.run.none')}</p>}
-        <ul className="flex flex-col gap-2">
-          {data.runs.map((r) => (
-            <li key={r.runId} className="flex flex-wrap items-center gap-2">
-              <button className={TAP} aria-pressed={open === r.runId} onClick={() => setOpen(open === r.runId ? null : r.runId)}>{monthWords(r.month)}</button>
-              <Badge variant={STATE_BADGE[r.state]}>{t(`pay.state.${r.state}` as MessageKey)}</Badge>
-            </li>
-          ))}
-        </ul>
-      </section>
+      )}
+      <div className="flex min-w-0 flex-col gap-4">
+        {mode === 'run' && (
+          <details open={!run} data-payroll-draft className="rounded-lg border border-slate/10 bg-white">
+            <summary className="flex min-h-[44px] cursor-pointer items-center px-4 text-base font-bold">{t('pay.run.draftTitle')}</summary>
+            <div className="flex flex-col gap-2 px-4 pb-4">
+              <p>{t('pay.run.draftHelp')}</p>
+              <div className="flex flex-wrap items-end gap-2">
+                <label className="flex flex-col gap-1">{t('pay.run.month')}<input type="month" className={FIELD} value={month} max={monthNow()} onChange={(e) => setMonth(e.target.value)} /></label>
+                <button className={PRIMARY} onClick={() => void send('/api/app/payroll/runs', { month })}>{t('pay.run.draft')}</button>
+              </div>
+            </div>
+          </details>
+        )}
+        {run && <RunSteps run={run} t={t} />}
+        {!run && <p data-payroll-no-run className={BOX}>{t('c578h.pay.noRun')}</p>}
       {run && (
         <section className={BOX} data-payroll-run>
           <h2 className="text-base font-bold">{monthWords(run.run.month)} <Badge variant={STATE_BADGE[run.run.state]}>{t(`pay.state.${run.run.state}` as MessageKey)}</Badge></h2>
@@ -187,7 +214,34 @@ function RunTab({ data, run, open, setOpen, send, t, lang }: { data: Overview; r
           </details>
         </section>
       )}
+      </div>
     </div>
+  );
+}
+
+// The month's steps, taken from its state and its blockers: where this month stands and what comes next.
+function RunSteps({ run, t }: { run: RunView; t: Tr }) {
+  const state = run.run.state;
+  const rank = { draft: 0, checked: 1, approved: 2, paid: 3 }[state] ?? 0;
+  const attendanceOpen = run.runBlockers.length > 0;
+  const steps: { id: string; label: MessageKey; done: boolean }[] = [
+    { id: 'attendance', label: 'c578h.pay.step.attendance', done: !attendanceOpen },
+    { id: 'sheet', label: 'c578h.pay.step.sheet', done: true },
+    { id: 'review', label: 'c578h.pay.step.review', done: rank >= 1 },
+    { id: 'approve', label: 'c578h.pay.step.approve', done: rank >= 2 },
+    { id: 'paid', label: 'c578h.pay.step.paid', done: rank >= 3 },
+  ];
+  const current = steps.findIndex((s) => !s.done);
+  return (
+    <ol aria-label={t('c578h.pay.steps')} data-payroll-steps className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible">
+      {steps.map((s, i) => (
+        <li key={s.id} data-step={s.id} aria-current={i === current ? 'step' : undefined} className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold lg:shrink ${s.done ? 'border-emerald/40 bg-emerald/10 text-slate' : i === current ? 'border-royal bg-royal/10 text-royal-deep' : 'border-slate/20 bg-white text-slate/80'}`}>
+          <span aria-hidden className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs">{s.done ? '✓' : i + 1}</span>
+          <span className="whitespace-nowrap">{t(s.label)}</span>
+          <span className="sr-only">{t(s.done ? 'c578h.pay.step.done' : i === current ? 'c578h.pay.step.now' : 'c578h.pay.step.later')}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 

@@ -46,7 +46,7 @@ function PeriodNumber({ period }: { period: number }) {
 }
 const dayKey = (weekday: number) => `tt.day.${WEEKDAYS[weekday - 1]}` as MessageKey;
 
-export function TimetableView({ office, teacher, covers: showCovers = false, generator = false }: { office: boolean; teacher: boolean; covers?: boolean; generator?: boolean }) {
+export function TimetableView({ office, teacher, covers: showCovers = false, generator = false, tab = 'week' }: { office: boolean; teacher: boolean; covers?: boolean; generator?: boolean; tab?: 'week' | 'workload' | 'history' | 'import' }) {
   const { t, tCount, lang } = useT();
   const toast = useToast();
   const [choices, setChoices] = useState<Choices>({ classes: [], subjects: [], teachers: [] });
@@ -175,7 +175,7 @@ export function TimetableView({ office, teacher, covers: showCovers = false, gen
 
   return (
     <section lang={lang} className="flex flex-col gap-4">
-      {!mine && (
+      {tab === 'week' && !mine && (
         <div className="flex flex-wrap items-end gap-3">
           <div className="w-full max-w-xs">
             <Select id="timetable-class" label={t('tt.class')} value={classId} onChange={(e) => setClassId(e.target.value)}>
@@ -196,7 +196,7 @@ export function TimetableView({ office, teacher, covers: showCovers = false, gen
         </div>
       )}
 
-      {mine && covers.length > 0 && (
+      {tab === 'week' && mine && covers.length > 0 && (
         <div data-timetable-covers className="flex flex-col gap-2 rounded-xl border border-slate/20 bg-white p-3">
           <h2 className="text-sm font-bold text-slate">{t('px.tt.title')}</h2>
           <ul className="flex flex-col gap-1">
@@ -212,17 +212,17 @@ export function TimetableView({ office, teacher, covers: showCovers = false, gen
         </div>
       )}
 
-      {state === 'loading' && (
+      {tab === 'week' && state === 'loading' && (
         <p role="status" className="text-sm text-slate/70">
           {t('tt.loading')}
         </p>
       )}
       {state === 'failed' && <TeachEmpty id="not-loaded" />}
-      {state === 'ready' && mine && entries.length === 0 && <TeachEmpty id="timetable-teacher" />}
-      {state === 'ready' && !mine && choices.classes.length === 0 && <TeachEmpty id="timetable-no-classes" href={office ? '/app/students' : undefined} />}
-      {state === 'ready' && !mine && classId && !office && entries.length === 0 && <TeachEmpty id="timetable-empty-view" />}
+      {tab === 'week' && state === 'ready' && mine && entries.length === 0 && <TeachEmpty id="timetable-teacher" />}
+      {tab === 'week' && state === 'ready' && !mine && choices.classes.length === 0 && <TeachEmpty id="timetable-no-classes" href={office ? '/app/students' : undefined} />}
+      {tab === 'week' && state === 'ready' && !mine && classId && !office && entries.length === 0 && <TeachEmpty id="timetable-empty-view" />}
 
-      {state === 'ready' && (mine ? entries.length > 0 : classId && (office || entries.length > 0)) && (
+      {tab === 'week' && state === 'ready' && (mine ? entries.length > 0 : classId && (office || entries.length > 0)) && (
         <div data-timetable className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
           {days.map((d) => (
             <div key={d} data-day={d} className="flex flex-col gap-1 rounded-xl border border-slate/10 bg-white p-3">
@@ -266,11 +266,11 @@ export function TimetableView({ office, teacher, covers: showCovers = false, gen
         </div>
       )}
 
-      {(office || mine) && state !== 'failed' && <TeacherWorkload mine={mine} />}
-      {(office || mine) && state !== 'failed' && <TimetableHistory office={office} />}
+      {tab === 'workload' && (office || mine) && state !== 'failed' && <TeacherWorkload mine={mine} />}
+      {tab === 'history' && (office || mine) && state !== 'failed' && <TimetableHistory office={office} />}
 
-      {office && state !== 'failed' && (
-        <details data-timetable-import className="rounded-xl border border-slate/10 bg-white p-3">
+      {tab === 'import' && office && state !== 'failed' && (
+        <details data-timetable-import open className="rounded-xl border border-slate/10 bg-white p-3">
           <summary className="min-h-[48px] cursor-pointer py-3 text-sm font-semibold text-sapphire">{t('tt.import.title')}</summary>
           <div className="flex flex-col gap-3 pt-2">
             <p className="text-sm text-slate">{t('tt.import.how')}</p>
