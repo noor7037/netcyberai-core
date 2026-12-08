@@ -55,7 +55,7 @@ export const pageMeta = {
   },
   dailyPulse: {
     path: '/features/daily-learning-pulse-hinglish',
-    title: 'Daily Learning Pulse: Hinglish WhatsApp Updates',
+    title: 'Daily Learning Pulse in Hinglish on WhatsApp',
     description:
       'See how the Daily Learning Pulse sends a short Hinglish WhatsApp update to parents every school day, including honest delayed, partial, or not-taught flags.',
   },
@@ -124,13 +124,13 @@ export const pageMeta = {
     path: '/register-school',
     title: 'Register Your School',
     description:
-      'Register your school on SchoolingRoot: tell us about it, confirm the principal’s email with a code, and our team reviews it and invites the principal to sign in.',
+      'Register your school on SchoolingRoot: tell us about it, confirm the principal’s email with a code; our team reviews it and invites the principal to sign in.',
   },
   bookDemo: {
     path: '/book-demo',
     title: 'Book a Demo',
     description:
-      'Pick a preferred date and time, tell us what to cover, and our team will confirm a real product walkthrough of SchoolingRoot for your school, no automated reply.',
+      'Pick a preferred date and time, tell us what to cover, and our team will confirm a real product walkthrough of SchoolingRoot for your school; no auto-reply.',
   },
   products: {
     path: '/products',
@@ -142,7 +142,7 @@ export const pageMeta = {
     path: '/solutions',
     title: 'Solutions',
     description:
-      'SchoolingRoot by role and school type: Principal, School Admin, Teacher, Finance, Admissions, Multi-school groups, CBSE schools, budget-conscious private schools.',
+      'SchoolingRoot by role and school type: Principal, School Admin, Teacher, Finance, Admissions, Multi-school groups, CBSE schools, budget private schools.',
   },
   resources: {
     path: '/resources',
@@ -153,7 +153,7 @@ export const pageMeta = {
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${productName} exists, and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for Indian schools, not an ERP replacement.`,
+    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for Indian schools, not an ERP replacement.`,
   },
   contact: {
     path: '/contact',
