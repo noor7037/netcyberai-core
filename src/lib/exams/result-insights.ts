@@ -82,25 +82,15 @@ export async function examInsights(db: Sql, actor: Actor, examId: string): Promi
   return { examId, classes, subjects, cells, weakChapters: weak, line, approvedPapers };
 }
 
-// Marking progress per person for the exams still open (C578): the papers each has finished, the marks they have
-// entered by hand and the scanned answer sheets they have approved. A paper nobody has begun is counted apart.
-export type TeacherProgress = { userId: string; name: string; papersFinished: number; marksEntered: number; sheetsApproved: number };
-export type ProgressOverview = { teachers: TeacherProgress[]; papersOpen: number; papersNotBegun: number; sheetsWaiting: number };
+export type ProgressOverview = { papersOpen: number; papersNotBegun: number; sheetsWaiting: number };
 
+// Whole-school marking progress of the exams still open: never per teacher (staff work is not scored or compared,
+// docs/26 section 3 rule 4).
 export async function markingProgress(db: Sql, actor: Actor, sessionId: string | null): Promise<ProgressOverview | null> {
   if (!EXAM_RUNNERS.includes(actor.role)) return null;
   const open = `from exam_papers p join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id where p.school_id = $1 and e.status = 'open' and e.session_id is not distinct from $2::uuid and not public.exam_class_published(p.exam_id, p.class_id)`;
   const q = (sql: string) => db.query(sql, [actor.schoolId, sessionId]);
-  const finished = (await q(`select p.entered_by as user_id, count(*)::int as n ${open} and p.entered_by is not null group by p.entered_by`)).rows;
-  const entered = (await q(`select m.entered_by as user_id, count(*)::int as n from marks m join exam_papers p on p.school_id = m.school_id and p.paper_id = m.paper_id join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id where m.school_id = $1 and e.status = 'open' and e.session_id is not distinct from $2::uuid and m.entered_by is not null and not public.exam_class_published(p.exam_id, p.class_id) group by m.entered_by`)).rows;
-  const approved = (await q(`select s.approved_by as user_id, count(*)::int as n from marking_sheets s join exam_papers p on p.school_id = s.school_id and p.paper_id = s.paper_id join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id where s.school_id = $1 and e.status = 'open' and e.session_id is not distinct from $2::uuid and s.state = 'approved' and s.approved_by is not null and not public.exam_class_published(p.exam_id, p.class_id) group by s.approved_by`)).rows;
   const waiting = Number((await q(`select count(*)::int as n from marking_sheets s join exam_papers p on p.school_id = s.school_id and p.paper_id = s.paper_id join exams e on e.school_id = p.school_id and e.exam_id = p.exam_id where s.school_id = $1 and e.status = 'open' and e.session_id is not distinct from $2::uuid and s.state = 'marked' and not public.exam_class_published(p.exam_id, p.class_id)`)).rows[0]?.n ?? 0);
   const totals = (await q(`select count(*)::int as papers, count(*) filter (where not exists (select 1 from marks m where m.school_id = p.school_id and m.paper_id = p.paper_id) and not exists (select 1 from marking_sheets s where s.school_id = p.school_id and s.paper_id = p.paper_id))::int as not_begun ${open}`)).rows[0];
-  const ids = [...new Set([...finished, ...entered, ...approved].map((r) => r.user_id as string))];
-  const names = ids.length ? new Map((await db.query(`select user_id, display_name from users where school_id = $1 and user_id = any ($2::uuid[])`, [actor.schoolId, ids])).rows.map((r) => [r.user_id as string, r.display_name as string])) : new Map<string, string>();
-  const n = (rows: { user_id: unknown; n: unknown }[], id: string) => Number(rows.find((r) => r.user_id === id)?.n ?? 0);
-  const teachers = ids
-    .map((userId) => ({ userId, name: names.get(userId) ?? '', papersFinished: n(finished, userId), marksEntered: n(entered, userId), sheetsApproved: n(approved, userId) }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-  return { teachers, papersOpen: Number(totals?.papers ?? 0), papersNotBegun: Number(totals?.not_begun ?? 0), sheetsWaiting: waiting };
+  return { papersOpen: Number(totals?.papers ?? 0), papersNotBegun: Number(totals?.not_begun ?? 0), sheetsWaiting: waiting };
 }
