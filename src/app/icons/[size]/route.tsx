@@ -8,7 +8,7 @@ import { APPS, ICON_SIZES, iconParams, parseIcon, withoutTile } from '@/lib/bran
 //   /icons/teacher-192, -512, -maskable                    TeacherRoot
 //   /icons/topper-192, -512, -maskable                     TopperRoot (students and parents)
 // "any" icons are the founder's rounded tile as drawn. "maskable" drops the tile's own rounded square and rim and
-// fills the whole square with the tile colour, with the art inside the 80% safe zone Android's shapes keep.
+// fills the whole square with the tile colour, with the art inside the safe zone that Android's icon shapes keep.
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {
