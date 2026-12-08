@@ -969,7 +969,10 @@ const parentsScreen = async (page) => {
   parentTouched = (await db.pg.query(`select parent_id, preferred_language from parents where school_id = $1 and name = $2 order by parent_id limit 1`, [SCHOOL, name])).rows[0];
   await page.selectOption('#guardian-language', 'hi');
   await page.locator('[data-guardian-language="hi"]').waitFor({ timeout: 20000 });
-  parentsSeen = { purposes: await page.locator('[data-guardian-child]').first().locator('[data-consent]').count(), requests: await page.locator('[data-guardian-requests]').count() };
+  const purposes = await page.locator('[data-guardian-child]').first().locator('[data-consent]').count();
+  // The data requests are their own tab on the guardian (C578).
+  await page.locator('[data-tab="requests"]').click();
+  parentsSeen = { purposes, requests: await page.locator('[data-guardian-requests]').count() };
 };
 const parentsScreenDone = async () => {
   const now = (await db.pg.query(`select preferred_language from parents where parent_id = $1`, [parentTouched.parent_id])).rows[0].preferred_language;

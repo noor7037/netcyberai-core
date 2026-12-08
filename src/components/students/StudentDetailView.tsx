@@ -18,6 +18,12 @@ import { FamilyPanel } from './FamilyPanel';
 import { SiblingSuggestions } from './SiblingSuggestions';
 import type { SiblingSuggestion } from '@/lib/contracts/families';
 import { ModulePage, PRIMARY_ACTION } from '@/components/app-ui/ModulePage';
+import { formatValue } from '@/components/app-ui/format';
+import { SummaryStrip, type StripItem } from './SummaryStrip';
+import { TabRow } from './TabRow';
+import { AttendanceTab, FeesTab, MarksTab } from './StudentOverviewTabs';
+import type { StudentOverview } from '@/lib/students/overview';
+import { STUDENT_TABS, type StudentTab } from '@/lib/students/tabs';
 import { explainError } from '@/lib/errors/catalogue';
 
 type Student = {
@@ -44,8 +50,17 @@ const STATUS_VARIANT: Record<Student['status'], 'neutral' | 'success' | 'warning
   transferred: 'danger',
 };
 
-export function StudentDetailView({ student: initial, canEdit }: { student: Student; canEdit: boolean }) {
+export function StudentDetailView({ student: initial, canEdit, overview, tab: openTab = 'profile' }: { student: Student; canEdit: boolean; overview: StudentOverview; tab?: StudentTab }) {
   const [student, setStudent] = useState(initial);
+  // The tab is kept here and in the address (?tab=): changing it asks for nothing from the server.
+  const showFees = overview.fees !== 'hidden';
+  const tabs = STUDENT_TABS.filter((id) => id !== 'fees' || showFees);
+  const [tab, setTab] = useState<StudentTab>(tabs.includes(openTab) ? openTab : 'profile');
+  const tabHref = (id: StudentTab) => `/app/students/${initial.student_id}${id === 'profile' ? '' : `?tab=${id}`}`;
+  const pick = (id: string) => {
+    setTab(id as StudentTab);
+    window.history.replaceState(null, '', tabHref(id as StudentTab));
+  };
   const [editing, setEditing] = useState(false);
   const [guardians, setGuardians] = useState<Guardian[] | null>(null);
   const [guardiansFailed, setGuardiansFailed] = useState(false);
@@ -220,6 +235,17 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
     toast.show('Guardian unlinked', 'success');
   }
 
+  const attended = overview.attendance && overview.attendance.days > 0 ? Math.round(((overview.attendance.present + overview.attendance.late) / overview.attendance.days) * 100) : null;
+  const stripItems: StripItem[] = [
+    { id: 'status', label: t('c578g.sd.strip.status'), value: null, display: t(`c578g.sd.status.${student.status}` as MessageKey), attention: student.status === 'pending_consent', onClick: student.status === 'pending_consent' ? () => pick('family') : undefined },
+    { id: 'class', label: t('c578g.sd.strip.class'), value: null, display: student.class_name ?? t('c578g.sd.strip.noClass') },
+    { id: 'guardians', label: t('c578g.sd.strip.guardians'), value: guardians === null ? null : guardians.length, attention: guardians !== null && guardians.length === 0, onClick: () => pick('family') },
+    { id: 'attendance', label: t('c578g.sd.strip.attendance', { days: 30 }), value: attended, display: attended === null ? undefined : `${attended}%`, note: attended === null ? t('c578g.sd.strip.noData') : undefined, onClick: () => pick('attendance') },
+    ...(overview.fees !== 'hidden' && overview.fees ? [{ id: 'fees', label: t('c578g.sd.strip.overdue'), value: overview.fees.overdueMinor, display: formatValue(overview.fees.overdueMinor, 'inr_paise'), attention: overview.fees.overdueMinor > 0, onClick: () => pick('fees') }] : []),
+  ];
+  const nextOk = t('c578g.sd.next.ok');
+  const nextLine = student.status === 'pending_consent' ? t('c578g.sd.next.consent') : guardians !== null && guardians.length === 0 ? t('c578g.sd.next.guardian') : nextOk;
+
   return (
     <ModulePage
       moduleId="students"
@@ -234,7 +260,12 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
       }
       more={<Badge variant={STATUS_VARIANT[student.status]}>{student.status.replace('_', ' ')}</Badge>}
     >
-      <section className="mb-6 rounded-lg border border-slate/10 p-4">
+      <SummaryStrip label={t('c578g.sd.strip')} items={stripItems} />
+      <TabRow label={t('c578g.sd.tabs')} items={tabs.map((id) => ({ id, label: t(`c578g.sd.tab.${id}` as MessageKey), href: tabHref(id) }))} current={tab} onSelect={pick} />
+
+      {tab === 'profile' && (
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+      <section className="rounded-lg border border-slate/10 p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate">Details</h2>
           {canEdit && !editing && (
@@ -283,6 +314,19 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
         )}
       </section>
 
+          <section data-student-next className="flex flex-col gap-2 rounded-lg border border-slate/10 p-4 text-sm text-slate">
+            <h2 className="text-base font-semibold text-slate">{t('c578g.sd.next.title')}</h2>
+            <p>{nextLine}</p>
+            {nextLine !== nextOk && (
+              <button type="button" onClick={() => pick('family')} className="inline-flex min-h-[44px] items-center self-start font-semibold text-sapphire underline">{t('c578g.sd.next.open')}</button>
+            )}
+          </section>
+        </div>
+      )}
+
+      {tab === 'family' && (
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <div className="flex min-w-0 flex-col gap-4">
       <section className="rounded-lg border border-slate/10 p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate">Guardians</h2>
@@ -320,19 +364,31 @@ export function StudentDetailView({ student: initial, canEdit }: { student: Stud
         )}
       </section>
 
-      <div className="mt-6 flex flex-col gap-6">
-        <FamilyPanel studentId={student.student_id} refreshKey={familyKey} />
-        <ConsentPanel
-          studentId={student.student_id}
-          guardians={guardians ?? []}
-          canManage={canEdit}
-          studentStatus={student.status}
-          onStudentStatusChange={(status) => setStudent((s) => ({ ...s, status }))}
-        />
-        <RecordDocuments record="student" recordId={student.student_id} />
-        <DocumentCapture studentId={student.student_id} guardians={guardians ?? []} />
-        <DsrPanel studentId={student.student_id} canManage={canEdit} />
-      </div>
+            <FamilyPanel studentId={student.student_id} refreshKey={familyKey} />
+          </div>
+          <ConsentPanel
+            studentId={student.student_id}
+            guardians={guardians ?? []}
+            canManage={canEdit}
+            studentStatus={student.status}
+            onStudentStatusChange={(status) => setStudent((s) => ({ ...s, status }))}
+          />
+        </div>
+      )}
+
+      {tab === 'attendance' && <AttendanceTab data={overview.attendance} />}
+      {tab === 'marks' && <MarksTab data={overview.marks} />}
+      {tab === 'fees' && showFees && <FeesTab data={overview.fees === 'hidden' ? null : overview.fees} />}
+
+      {tab === 'documents' && (
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <div className="flex min-w-0 flex-col gap-4">
+            <RecordDocuments record="student" recordId={student.student_id} />
+            <DocumentCapture studentId={student.student_id} guardians={guardians ?? []} />
+          </div>
+          <DsrPanel studentId={student.student_id} canManage={canEdit} />
+        </div>
+      )}
 
       <Modal
         open={addOpen}

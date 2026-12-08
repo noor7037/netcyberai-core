@@ -10,11 +10,14 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { Modal } from '@/components/ui/Modal';
+import { SummaryStrip, type StripItem } from '@/components/students/SummaryStrip';
+import { TabRow } from '@/components/students/TabRow';
 import { admitProposal, enquiryProposal, fillEmpty, type DocumentKind, type NoteLabel } from '@/lib/admissions/document-fields';
 import type { MessageKey } from '@/lib/i18n';
 import { DocumentScan, Filled, scanSummary, type ScanAnswer } from './DocumentScan';
 import { StudentPhoto } from './StudentPhoto';
-import { AdmissionsBoard } from './AdmissionsBoard';
+import { AdmissionsBoard, COLUMNS } from './AdmissionsBoard';
 import { AdmissionsConversion, type ConversionData } from './AdmissionsConversion';
 import { OnlineFormLink } from './OnlineFormLink';
 
@@ -76,13 +79,29 @@ const followUpLine = ({ t, tCount, lang }: Words, r: Row, today: string) => {
   return late > 0 ? tCount('adm.overdue', late) : late === 0 ? t('adm.dueToday') : t('adm.followUpOn', { date: dayIn(lang, r.next_follow_up) });
 };
 
-export function AdmissionsView({ office, show, children }: { office: boolean; show?: string; children: ReactNode }) {
+// The tabs of the page (C578): the pipeline first, with the children waiting for consent under it; then who to call, then every enquiry.
+export const ADMISSIONS_TABS = ['pipeline', 'followup', 'enquiries', 'more'] as const;
+type AdmissionsTab = (typeof ADMISSIONS_TABS)[number];
+
+export function AdmissionsView({ office, show, tab: openTab, waiting = null, children }: { office: boolean; show?: string; tab?: string; waiting?: number | null; children: ReactNode }) {
   const words = useT();
   const { t, tCount, lang } = words;
   const router = useRouter();
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [tab, setTab] = useState<AdmissionsTab>(ADMISSIONS_TABS.find((x) => x === openTab) ?? 'pipeline');
+  const pick = (id: string) => {
+    setTab(id as AdmissionsTab);
+    const q = new URLSearchParams(window.location.search);
+    q.set('tab', id);
+    window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
+  };
+  // A row of "Follow up today" or "Gone quiet" opens the enquiry's card, on the Enquiries tab.
+  const goTo = (enquiryId: string) => {
+    setTab('enquiries');
+    setTimeout(() => document.getElementById(`enquiry-${enquiryId}`)?.scrollIntoView(), 50);
+  };
   const [form, setForm] = useState(BLANK);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
@@ -136,8 +155,20 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
   const quiet = (data?.lists.quiet ?? []).flatMap((q) => (byId.has(q.enquiryId) ? [{ ...q, row: byId.get(q.enquiryId)! }] : []));
   const open = (data?.enquiries ?? []).filter((r) => isOpen(r.stage)).sort((a, b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage) || (a.next_follow_up ?? '9999').localeCompare(b.next_follow_up ?? '9999'));
   const closed = (data?.enquiries ?? []).filter((r) => !isOpen(r.stage));
-  const showForm = office && data !== null && (adding || data.enquiries.length === 0);
+  const showForm = office && data !== null && adding;
   const owner = form.ownerId || (data?.owners.some((o) => o.user_id === data.me) ? data.me : '');
+
+  // The strip over the pipeline (C578): the board's own columns, counted from the enquiries, and the children waiting for consent.
+  const inColumn = (id: string) => (data?.enquiries ?? []).filter((r) => COLUMNS.find((c) => c.id === id)?.stages.includes(r.stage)).length;
+  const stripItems: StripItem[] = [
+    { id: 'enquiry', label: t('adm.board.col.enquiry'), value: inColumn('enquiry'), onClick: () => pick('pipeline') },
+    { id: 'visit', label: t('adm.board.col.visit'), value: inColumn('visit'), onClick: () => pick('pipeline') },
+    { id: 'form', label: t('adm.board.col.form'), value: inColumn('form'), onClick: () => pick('pipeline') },
+    { id: 'waiting', label: t('c578g.ad.waiting'), value: waiting, attention: (waiting ?? 0) > 0, onClick: () => pick('pipeline') },
+    { id: 'admitted', label: t('adm.board.col.admitted'), value: inColumn('admitted'), onClick: () => pick('pipeline') },
+    { id: 'lost', label: t('adm.board.col.lost'), value: inColumn('lost'), onClick: () => pick('enquiries') },
+  ];
+  const tabItems = ADMISSIONS_TABS.map((id) => ({ id, label: t(`c578g.ad.tab.${id}` as MessageKey), href: `?tab=${id}`, count: id === 'followup' ? due.length + quiet.length : id === 'enquiries' ? open.length : null }));
 
   return (
     <ModulePage
@@ -160,10 +191,14 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
         {!office && <p data-adm-office-only className="rounded-md bg-off-white px-3 py-2">{t('adm.officeOnly')}</p>}
         {office && failed && <p role="alert" className="rounded-md bg-off-white px-3 py-2">{t('adm.failed')}</p>}
 
-        {showForm && data && (
-          <section data-adm-new className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
+        {office && data && <SummaryStrip label={t('c578g.ad.strip')} items={stripItems} />}
+        {office && data && <TabRow label={t('c578g.ad.tabs')} items={tabItems} current={tab} onSelect={pick} />}
+
+        <Modal open={showForm} onClose={() => { setAdding(false); setScanned([]); }} title={t('adm.new.title')} wide>
+          {showForm && data && (
+          <section data-adm-new className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-x-1">
-              <h2 className="text-base font-bold">{t('adm.new.title')}</h2>
+              <span className="sr-only">{t('adm.new.title')}</span>
               <InfoTip>{t(data.enquiries.length === 0 ? 'adm.new.first' : 'adm.new.how')}</InfoTip>
             </div>
             <DocumentScan id="adm-new-scan" busy={busy} onRead={(answer) => onEnquiryScan(answer)} />
@@ -212,18 +247,22 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               >
                 {t('adm.new.record')}
               </button>
-              {data.enquiries.length > 0 && (
-                <button type="button" className={TAP} onClick={() => { setAdding(false); setScanned([]); }}>
-                  {t('adm.cancel')}
-                </button>
-              )}
+              <button type="button" className={TAP} onClick={() => { setAdding(false); setScanned([]); }}>
+                {t('adm.cancel')}
+              </button>
             </div>
+          </section>
+          )}
+        </Modal>
+
+        {office && data && data.enquiries.length === 0 && (
+          <section data-adm-empty className="flex flex-col items-start gap-2 rounded-lg border border-slate/10 bg-white p-4">
+            <p>{t('c578g.ad.empty')}</p>
+            <button type="button" className={PRIMARY} onClick={() => setAdding(true)}>{t('adm.new.open')}</button>
           </section>
         )}
 
-        {office && data && <OnlineFormLink url={data.formUrl} />}
-
-        {office && data && data.enquiries.length > 0 && (
+        {office && data && data.enquiries.length > 0 && tab === 'pipeline' && (
           <>
             <AdmissionsBoard
               rows={data.enquiries}
@@ -233,6 +272,10 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               }
             />
             <AdmissionsConversion data={data.conversion} />
+          </>
+        )}
+        {office && data && data.enquiries.length > 0 && tab === 'followup' && (
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
             <section data-adm-due data-count={due.length} className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
               <h2 className="text-base font-bold">{t('adm.due.title', { count: due.length })}</h2>
               {due.length === 0 ? (
@@ -240,7 +283,7 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               ) : (
                 <ul className="flex flex-col gap-2">
                   {due.map((d) => (
-                    <ListedRow key={d.enquiryId} kind="due" r={d.row} words={words} line={d.overdueDays > 0 ? tCount('adm.overdue', d.overdueDays) : t('adm.dueToday')} />
+                    <ListedRow key={d.enquiryId} kind="due" r={d.row} words={words} onGo={goTo} line={d.overdueDays > 0 ? tCount('adm.overdue', d.overdueDays) : t('adm.dueToday')} />
                   ))}
                 </ul>
               )}
@@ -255,11 +298,15 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
               ) : (
                 <ul className="flex flex-col gap-2">
                   {quiet.map((q) => (
-                    <ListedRow key={q.enquiryId} kind="quiet" r={q.row} words={words} line={tCount('adm.quietFor', q.quietDays)} />
+                    <ListedRow key={q.enquiryId} kind="quiet" r={q.row} words={words} onGo={goTo} line={tCount('adm.quietFor', q.quietDays)} />
                   ))}
                 </ul>
               )}
             </section>
+          </div>
+        )}
+        {office && data && data.enquiries.length > 0 && tab === 'enquiries' && (
+          <>
             <section data-adm-open data-count={open.length} className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
               <div>
                 <h2 className="text-base font-bold">{t('adm.open.title', { count: open.length })}</h2>
@@ -287,19 +334,24 @@ export function AdmissionsView({ office, show, children }: { office: boolean; sh
             )}
           </>
         )}
-        {office && data && <FamilyDelete busy={busy} send={send} words={words} />}
-        {children}
+        {office && data && tab === 'more' && (
+          <div className="flex flex-col gap-4">
+          {office && data && <OnlineFormLink url={data.formUrl} />}
+            <FamilyDelete busy={busy} send={send} words={words} />
+          </div>
+        )}
+        {tab === 'pipeline' && children}
       </div>
     </ModulePage>
   );
 }
 
 // One row of "Follow up today" or "Gone quiet": who, and a link to the enquiry's card below, where the work is done.
-function ListedRow({ kind, r, words, line }: { kind: 'due' | 'quiet'; r: Row; words: Words; line: string }) {
+function ListedRow({ kind, r, words, line, onGo }: { kind: 'due' | 'quiet'; r: Row; words: Words; line: string; onGo: (enquiryId: string) => void }) {
   const { t } = words;
   return (
     <li data-adm-row={kind} data-enquiry-row={r.enquiry_id} className="flex min-w-0 flex-col gap-0.5 rounded-md border border-slate/10 p-3">
-      <a href={`#enquiry-${r.enquiry_id}`} className={LINK}>
+      <a href={`#enquiry-${r.enquiry_id}`} onClick={(e) => { e.preventDefault(); onGo(r.enquiry_id); }} className={LINK}>
         {t('adm.childFor', { child: r.child_name ?? '', class: r.class_name })}
       </a>
       <span className="break-words">{[r.guardian_name, r.phone].join(' · ')}</span>
