@@ -6,7 +6,6 @@ import { useT } from '@/components/app-shell/LangContext';
 import { useFeesChanged, useFeesPart } from './FeesFirstLoad';
 import { FeeClearance } from './FeeClearance';
 import { InfoTip } from '@/components/app-ui/InfoTip';
-import { StatTile } from '@/components/app-ui/StatTile';
 import { Badge } from '@/components/ui/Badge';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -24,15 +23,12 @@ import { minorToRupees, rupeesToMinor } from '@/lib/fees/money';
 
 type Due = { fee_id: string; student_id: string; student_name: string; head_name: string | null; period_key: string | null; is_late_fee: boolean; overdue: boolean; due_date: string; balance_minor: number };
 type Receipt = { receipt_id: string; receipt_no: string; issued_at: string; total_minor: number; method: string; student_name: string; reversed_at: string | null };
-type Totals = { netMinor: number; paidMinor: number; balanceMinor: number; problems: unknown[] };
-type Overdue = { minor: number; count: number };
 type PayLink = { linkId: string; token: string; amountMinor: number; payable: boolean };
-type LastRun = { runDate: string; markedOverdue: number; lateFeesRaised: number; problems: number };
 const METHODS = ['cash', 'upi', 'cheque', 'card', 'netbanking'] as const;
 const TAP = 'min-h-[44px] rounded-md border border-slate/20 px-4 text-sm font-semibold text-slate';
 const PRIMARY = 'min-h-[44px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
-export function FeesCollectView() {
+export function FeesCollectView({ part = 'collect' }: { part?: 'collect' | 'receipts' }) {
   const { t, lang } = useT();
   const toast = useToast();
   const getPayments = useFeesPart('payments', '/api/app/fees/payments');
@@ -53,9 +49,6 @@ export function FeesCollectView() {
   const [clientRef, setClientRef] = useState('');
   const [busy, setBusy] = useState(false);
   const [last, setLast] = useState<{ receiptId: string; receiptNo: string } | null>(null);
-  const [totals, setTotals] = useState<Totals | null>(null);
-  const [overdue, setOverdue] = useState<Overdue | null>(null);
-  const [lastRun, setLastRun] = useState<LastRun | null>(null);
   const [link, setLink] = useState<PayLink | null>(null);
   const [online, setOnline] = useState(false);
   const [familyOwed, setFamilyOwed] = useState<number | null>(null);
@@ -67,9 +60,6 @@ export function FeesCollectView() {
     const res = await getPayments().catch(() => null);
     const body = (await res?.json().catch(() => null)) ?? {};
     if (res?.ok) {
-      setTotals(body.totals);
-      setOverdue(body.overdue ?? null);
-      setLastRun(body.lastRun ?? null);
       setReceipts(body.receipts);
       setMayReverse(body.mayReverse === true);
     }
@@ -195,43 +185,7 @@ export function FeesCollectView() {
 
   return (
     <section lang={lang} className="flex flex-col gap-6">
-      {totals && (
-        <div data-fee-totals className="flex flex-col gap-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <StatTile icon="fees" tone="royal" label={t('pay.totals.net')} value={`₹${minorToRupees(totals.netMinor)}`} />
-            <StatTile icon="check" tone="emerald" label={t('pay.totals.paid')} value={`₹${minorToRupees(totals.paidMinor)}`} />
-            <StatTile icon="chart" tone="amber" label={t('pay.totals.balance')} value={`₹${minorToRupees(totals.balanceMinor)}`} valueAttrs={{ 'data-fee-balance': '' }} />
-            <StatTile
-              icon="alert"
-              tone="coral"
-              label={t('pay.totals.overdue')}
-              value={`₹${minorToRupees(overdue?.minor ?? 0)}`}
-              valueAttrs={{ 'data-fee-overdue': '' }}
-              note={
-                <span className="flex flex-wrap items-center gap-x-1">
-                  {t('pay.totals.overdueCount', { count: overdue?.count ?? 0 })}
-                  {(!lastRun || lastRun.problems === 0) && (
-                    <InfoTip>
-                      <p data-fee-nightly>{lastRun ? t('pay.nightly', { date: lastRun.runDate, count: lastRun.markedOverdue, late: lastRun.lateFeesRaised }) : t('pay.nightly.none')}</p>
-                    </InfoTip>
-                  )}
-                </span>
-              }
-            />
-          </div>
-          {lastRun && lastRun.problems > 0 && (
-            <p data-fee-nightly className="text-sm font-semibold text-red-800">
-              {t('pay.nightly.problem', { date: lastRun.runDate, count: lastRun.markedOverdue, late: lastRun.lateFeesRaised })}
-            </p>
-          )}
-          {totals.problems.length > 0 && (
-            <p role="alert" className="text-sm font-semibold text-red-800">
-              {t('pay.totals.problem', { count: totals.problems.length })}
-            </p>
-          )}
-        </div>
-      )}
-
+      {part === 'collect' && (
       <div data-collect className="flex flex-col gap-3 rounded-lg border border-slate/10 bg-white p-4">
         <h2 className="text-base font-bold text-slate">{t('pay.title')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -357,8 +311,10 @@ export function FeesCollectView() {
           </p>
         )}
       </div>
+      )}
 
-      {receipts.length > 0 && (
+      {part === 'receipts' && receipts.length === 0 && <p data-receipts-empty className="rounded-md bg-off-white px-3 py-2 text-sm text-slate">{t('c578h.fee.noReceipts')}</p>}
+      {part === 'receipts' && receipts.length > 0 && (
         <div data-receipts className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4">
           <h2 className="text-base font-bold text-slate">{t('pay.receipts')}</h2>
           {receipts.map((r) => (

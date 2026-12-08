@@ -6,7 +6,15 @@ import { ComplianceView } from '@/components/compliance/ComplianceView';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { TeachEmpty } from '@/components/app-ui/TeachEmpty';
 import { Badge } from '@/components/ui/Badge';
-import { t } from '@/lib/i18n';
+import { ComplianceChecklist } from '@/components/compliance/ComplianceChecklist';
+import { PageTabs } from '@/components/records/PageTabs';
+import { buildChecklist } from '@/lib/compliance/checklist';
+import { computeForm6Advisory, type Form6Advisory } from '@/lib/compliance/form6';
+import { deskInPlan, isDeskRole, loadRegister } from '@/lib/compliance/qualifications';
+import { loadDisclosure } from '@/lib/compliance/disclosure';
+import type { StaffRole } from '@/lib/auth/types';
+import { loadSqaaf } from '@/lib/compliance/sqaaf';
+import { t, type MessageKey } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 
 // Task 5, PRD §2.3: impersonation must be "visible to the impersonated
@@ -16,7 +24,7 @@ import { getLang } from '@/lib/i18n/server';
 // C232 part B): when it started, as whom, when it ended (or its time limit),
 // and why. Row level security lets a school read only the viewings of its
 // own school (impersonation_visible_to_target_school); nothing here widens it.
-export default async function CompliancePage() {
+export default async function CompliancePage({ searchParams }: { searchParams?: { tab?: string } } = {}) {
   const off = await moduleOffReason('compliance');
   if (off) return <ModuleOffPage moduleId="compliance" reason={off} />;
   const session = await getServerSession();
@@ -48,6 +56,23 @@ export default async function CompliancePage() {
       })
     : [];
   const { lang } = getLang(session?.sub ?? '');
+  const TABS = ['checklist', 'rules', 'access'] as const;
+  const tab = TABS.find((x) => x === searchParams?.tab) ?? 'checklist';
+  // The checklist reads the desk's own loaders, in the school's own context; the desk is the principal's and the school
+  // admin's, and a part of the plan, exactly as its own route says. A school outside Haryana has no Form 6 row.
+  const schoolId = session?.schoolId ?? null;
+  const desk = session && schoolId && tab === 'checklist' && isDeskRole(session.role)
+    ? await withTenantContext(session, async (client) => {
+        if (!(await deskInPlan(client, schoolId))) return null;
+        const actor = { schoolId, userId: session.sub, role: session.role as StaffRole };
+        const jurisdiction = String((await client.query(`select jurisdiction from schools where school_id = $1`, [schoolId])).rows[0]?.jurisdiction ?? '');
+        const form6: Form6Advisory | null = await computeForm6Advisory(client, schoolId, jurisdiction).catch(() => null);
+        const sqaaf = await loadSqaaf(client, actor);
+        return { register: await loadRegister(client, actor), disclosure: await loadDisclosure(client, actor), sqaaf, form6 };
+      }).catch(() => null)
+    : null;
+  const rows = buildChecklist({ register: desk?.register ?? null, disclosureCount: desk?.disclosure?.length ?? null, sqaaf: desk?.sqaaf ? { standards: desk.sqaaf.totals.standards, withEvidence: desk.sqaaf.totals.withEvidence } : null, form6: desk?.form6 ?? null });
+  const tabs = TABS.map((id) => ({ id, href: `/app/compliance?tab=${id}`, label: t(lang, `c578h.cl.tab.${id}` as MessageKey) }));
   const when = new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
 
   return (
@@ -65,7 +90,11 @@ export default async function CompliancePage() {
         </a>
       }
     >
-      <ComplianceView canManage={session?.role === 'school_admin' || session?.role === 'principal'} />
+      <div className="flex flex-col gap-4">
+      <PageTabs label={t(lang, 'c578h.cl.tabs')} tabs={tabs} current={tab} />
+      {tab === 'checklist' && <ComplianceChecklist lang={lang} rows={rows} deskAvailable={desk !== null} />}
+      {tab === 'rules' && <ComplianceView canManage={session?.role === 'school_admin' || session?.role === 'principal'} />}
+      {tab === 'access' && (<>
       <section lang={lang} data-support-access>
         <h2 className="mb-2 text-lg font-bold text-slate">{t(lang, 'supportAccess.title')}</h2>
         <p className="mb-3 text-sm text-slate/70">{t(lang, 'supportAccess.how')}</p>
@@ -103,6 +132,8 @@ export default async function CompliancePage() {
           </ul>
         )}
       </section>
+      </>)}
+      </div>
     </ModulePage>
   );
 }

@@ -7,6 +7,8 @@ import { FeesFirstLoad } from '@/components/fees/FeesFirstLoad';
 import { FeesVerifyView } from '@/components/fees/FeesVerifyView';
 import { FeesRecoveryView } from '@/components/fees/FeesRecoveryView';
 import { FeesSetupView } from '@/components/fees/FeesSetupView';
+import { FeesSummaryStrip } from '@/components/fees/FeesSummaryStrip';
+import { PageTabs } from '@/components/records/PageTabs';
 import { FeesShown } from '@/components/fees/FeesShown';
 import { Form6Panel } from '@/components/compliance/Form6Panel';
 import { withTenantContext } from '@/lib/auth/db';
@@ -14,7 +16,7 @@ import { computeForm6Advisory, type Form6Advisory } from '@/lib/compliance/form6
 import { isFeesShow, readRange } from '@/lib/insights/screens';
 import { getServerSession } from '@/lib/auth/server-session';
 import { moduleOffReason } from '@/lib/frameworks/page-access';
-import { t } from '@/lib/i18n';
+import { t, type MessageKey } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 
 // Fees (docs/23, P3). Live so far: fee heads and each class's versioned fee
@@ -22,11 +24,17 @@ import { getLang } from '@/lib/i18n/server';
 // (6b, C159). Payments and receipts follow; the page says what is not there yet.
 // ?show=<filter> (with ?from=&to= for receipts) comes from a dashboard number and lists the rows behind it (C203).
 // The parts below are told that a list is drawn above them, so a change made there has that list read again (C210).
-export default async function FeesPage({ searchParams = {} }: { searchParams?: { show?: string; from?: string; to?: string } }) {
+const TABS = ['dues', 'collect', 'payments', 'plans', 'more'] as const;
+
+export default async function FeesPage({ searchParams = {} }: { searchParams?: { show?: string; from?: string; to?: string; tab?: string } }) {
   const off = await moduleOffReason('fees');
   if (off) return <ModuleOffPage moduleId="fees" reason={off} />;
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
+  const tab = TABS.find((x) => x === searchParams.tab) ?? 'dues';
+  // Each tab carries the other address parts (?show=, ?from=, ?to=) along.
+  const keep = new URLSearchParams(Object.entries(searchParams).filter(([k, v]) => k !== 'tab' && typeof v === 'string') as [string, string][]).toString();
+  const tabs = TABS.map((id) => ({ id, href: `/app/fees?tab=${id}${keep ? `&${keep}` : ''}`, label: t(lang, `c578h.fee.tab.${id}` as MessageKey) }));
   const shown = isFeesShow(searchParams.show) ? searchParams.show : null;
   // The accountant reads Haryana's Form 6 advisory here, read-only (C230-A, C232 part B): the same advisory the
   // compliance desk shows, worked out from the fee structures, with no qualification data. Worked out on the server, so
@@ -41,16 +49,48 @@ export default async function FeesPage({ searchParams = {} }: { searchParams?: {
       : null;
   return (
     <ModulePage moduleId="fees" help="fee-structures" tour="fees" title={t(lang, 'fee.title')} purpose={t(lang, 'fee.purpose')} about={<>{t(lang, 'fee.about')} {t(lang, 'fee.notYet')}</>}>
-      <FeesFirstLoad shownAbove={shown !== null}>
-      <div className="flex flex-col gap-6">
+      <FeesFirstLoad key={tab} shownAbove={shown !== null}>
+      <div className="flex flex-col gap-4">
         {shown && <FeesShown show={shown} range={readRange(searchParams)} />}
-        <FeesVerifyView />
-        <FeesCollectView />
-        <FeesBankView />
-        <FeesRecoveryView />
-        <FeesDuesView />
-        <FeesSetupView />
-        {form6?.jurisdictionApplies && <Form6Panel initial={form6} place="fees" />}
+        <FeesSummaryStrip />
+        <PageTabs label={t(lang, 'c578h.fee.tabs')} tabs={tabs} current={tab} />
+        {tab === 'dues' && (
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+            <FeesRecoveryView />
+            <details data-raise-dues className="rounded-lg border border-slate/10 bg-white lg:sticky lg:top-4">
+              <summary className="flex min-h-[44px] cursor-pointer items-center px-4 text-base font-bold text-slate">{t(lang, 'c578h.fee.raise')}</summary>
+              <div className="px-4 pb-4"><FeesDuesView /></div>
+            </details>
+          </div>
+        )}
+        {tab === 'collect' && (
+          <>
+            <FeesVerifyView />
+            <div className="max-w-3xl"><FeesCollectView part="collect" /></div>
+          </>
+        )}
+        {tab === 'payments' && (
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+            <FeesCollectView part="receipts" />
+            <FeesBankView />
+          </div>
+        )}
+        {tab === 'plans' && <FeesSetupView />}
+        {tab === 'more' && (
+          <div className="flex flex-col gap-4">
+            <ul data-fees-more className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {([['/app/settings?tab=payments', 'c578h.fee.more.pay'], ['/app/fees/rte', 'c578h.fee.more.rte'], ['/app/fees?tab=payments', 'c578h.fee.more.receipts']] as const).filter(([href]) => !href.startsWith('/app/settings') || session?.role === 'principal' || session?.role === 'school_admin').map(([href, key]) => (
+                <li key={href}>
+                  <a href={href} className="flex h-full min-h-[44px] flex-col gap-1 rounded-2xl border border-slate/10 bg-white p-4 text-sm text-slate shadow-sm hover:bg-slate/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
+                    <span className="text-base font-bold">{t(lang, key)}</span>
+                    <span>{t(lang, `${key}.d` as MessageKey)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {form6?.jurisdictionApplies && <Form6Panel initial={form6} place="fees" />}
+          </div>
+        )}
       </div>
       </FeesFirstLoad>
     </ModulePage>
