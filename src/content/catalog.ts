@@ -44,6 +44,7 @@ export interface CatalogPage {
   name: string;
   tone: Tone;
   icon: IconName;
+  iconSrc?: string;
   menuBlurb: string;
   title: string;
   description: string;
@@ -252,15 +253,71 @@ export const products: CatalogPage[] = [
       'Draw, a studio with guided templates tied to what the child studies; drawings stay on the phone',
       'Future: careers, entrance exams, and scholarships and government schemes, each entry reviewed before families see it',
       'School Link shows that child’s attendance, homework, notices, marks and timetable, read under the school’s own rules',
+      'Focus Lock, a separate Android app, keeps games and videos closed until the day’s study is done',
     ],
     outcomes: ['A child who can get unstuck at home', 'Parents who see progress and stay in control', 'A family connected to the school, if the school uses SchoolingRoot'],
-    related: ['parent-engagement', 'academics', 'school-management'],
+    related: ['parent-engagement', 'academics', 'school-management', 'focus-lock'],
     faqs: [
       { question: 'Does a family need a SchoolingRoot school to use it?', answer: 'No. TopperRoot works for any family. If the school uses SchoolingRoot, School Link adds that child’s school information.' },
       { question: 'How does a family connect to the school?', answer: 'The school gives a one-time code. Once connected, the family sees the child’s attendance, homework, notices, marks and timetable, read under the school’s own rules.' },
       { question: 'Which classes does Study cover today?', answer: 'Classes 1, 2 and 3, and Class 10 Science and Mathematics. More classes are being added.' },
       { question: 'Where does it run?', answer: 'On the web at /family and as an Android app.' },
       { question: 'What does it cost?', answer: 'There is no published price yet. Ask us about Family plans through the enquiry page and we will reply.' },
+    ],
+  },
+  {
+    slug: 'focus-lock',
+    name: 'Focus Lock',
+    tone: 'trust',
+    icon: 'lock',
+    iconSrc: '/brand/focuslock-icon.svg',
+    menuBlurb: 'Learn First. Unlock Next. Games and videos stay closed until today’s study is done.',
+    title: 'Focus Lock',
+    description:
+      'Focus Lock, a product of NetCyberAI: an Android app that keeps games and videos closed until your child finishes today’s study in TopperRoot. You set it up.',
+    heroTitle: 'Learn First. Unlock Next.',
+    heroLead:
+      'Focus Lock is an Android app, a product of NetCyberAI, that works with TopperRoot. In the times you choose, games, videos and social apps stay closed on your child’s phone until today’s study in TopperRoot is done. Then they open by themselves. Calls and messages always work. You set it up, and your PIN opens everything.',
+    problem: [
+      'A child picks up the phone for homework and ends up in a game or a video.',
+      'Asking a child to study first turns into an argument every evening.',
+      'Parents cannot be at home to watch the phone all day.',
+    ],
+    solution: [
+      'In the study times you set, the apps you choose stay closed behind a Focus Lock screen.',
+      'The lock opens when today’s study in TopperRoot is done, counted from answers the child has checked, not pages opened.',
+      'The screen a child sees lists what is still pending, so the way to the next lesson is clear.',
+    ],
+    workflow: [
+      { title: 'Parent sets it up', detail: 'Install Focus Lock, connect it to TopperRoot and follow the steps on the phone' },
+      { title: 'Apps and times', detail: 'Games, videos, social apps and browsers are ticked to start; Monday to Friday, 4 pm to 9 pm is ready to use' },
+      { title: 'Locked', detail: 'A locked app shows the Focus Lock screen with the study still pending' },
+      { title: 'Study done', detail: 'Today’s plan in TopperRoot is completed from checked answers' },
+      { title: 'Unlocked', detail: 'The apps open by themselves; the parent PIN can open them at any time' },
+    ],
+    benefits: ['Study before play, without an argument', 'Calls and messages always work', 'App use stays on the phone', 'The parent is told if the lock is switched off'],
+    users: [
+      { role: 'Parent', value: 'Sets the PIN, picks the apps and the lock times, and sees if the lock stops working' },
+      { role: 'Child', value: 'Sees what is left to study and gets the apps back when it is done' },
+    ],
+    screen: 'parent',
+    chart: 'growth',
+    automation: [
+      'You pick the apps to lock, starting from games, videos, social apps and browsers, and the days and times',
+      'A choice to keep WhatsApp open in study times, because on some phones it is the family’s calling line',
+      'Parent time: your PIN opens all apps for a while, and the lock comes back after',
+      'The lock shows a small “Focus Lock is on” note, and the app guides you through the phone’s own permission steps',
+      'The phone reports only that the lock is on, its permissions are on, and whether its clock was changed; you are told in the parent area, and by email, if a permission is switched off, the clock is changed or the reports stop',
+      'Which apps are opened, and when, never leaves the phone',
+    ],
+    outcomes: ['Study that happens before play', 'A phone that stays useful for calls', 'A parent who knows when the lock stops working'],
+    related: ['family-app'],
+    faqs: [
+      { question: 'What is Focus Lock?', answer: 'An Android app, a product of NetCyberAI, that works with TopperRoot. It keeps the apps you choose closed, in the times you set, until today’s study in TopperRoot is done.' },
+      { question: 'Does it need TopperRoot?', answer: 'Yes. The lock opens when today’s study in TopperRoot is complete, so the child studies there and the parent connects the two apps.' },
+      { question: 'Do calls and messages still work?', answer: 'Yes. The phone, contacts and messages are never locked. You choose whether WhatsApp stays open in study times.' },
+      { question: 'Can my child get around it?', answer: 'A phone cannot be made impossible to tamper with. Changing the lock needs your parent PIN, and you are told if a permission is switched off or the clock is changed.' },
+      { question: 'Does it work on iPhone?', answer: 'No. Focus Lock is for Android phones only.' },
     ],
   },
   {
