@@ -18,7 +18,7 @@ const faqs = [
   {
     question: 'Does the system ever block a school from raising fees?',
     answer:
-      'No. NetCyberAI is not the regulator and has no standing to gate a school’s fee decision. The advisory can be muted by a principal, and doing so is itself recorded — quietly turning off a warning is not the same as it never having existed.',
+      'No. SchoolingRoot is not the regulator and has no standing to gate a school’s fee decision. The advisory can be muted by a principal, and doing so is itself recorded — quietly turning off a warning is not the same as it never having existed.',
   },
   {
     question: 'Why does the CPI field say "not configured" instead of a number?',
@@ -137,7 +137,7 @@ export default function HaryanaForm6AdvisoryPage() {
         <h2 className="text-xl font-bold text-slate">What it does not do</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
           <li>It does not tell you a fee structure is legal or illegal — it shows a computed position against a published formula only.</li>
-          <li>It does not block a fee decision. NetCyberAI is not the regulator and has no standing to gate it.</li>
+          <li>It does not block a fee decision. SchoolingRoot is not the regulator and has no standing to gate it.</li>
           <li>It does not invent or hardcode a current-year CPI figure — the field stays empty, clearly marked, until an admin enters a sourced number.</li>
           <li>It does not silently disable itself — muting the advisory is a recorded, auditable action.</li>
         </ul>

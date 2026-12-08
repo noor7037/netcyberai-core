@@ -35,7 +35,7 @@ const STATUS_LABELS: Record<Invitation['status'], string> = {
   sent: 'Invite sent',
   accepted: 'Signed in',
   revoked: 'Withdrawn',
-  needs_founder: 'This email already has a NetCyberAI account. Contact NetCyberAI support to add it to your school.',
+  needs_founder: 'This email already has a SchoolingRoot account. Contact SchoolingRoot support to add it to your school.',
 };
 const ERRORS: Record<string, string> = {
   already_invited: 'This email already has an invitation for this school.',

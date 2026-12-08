@@ -17,7 +17,7 @@ const THINGS: { title: string; body: string; href: string }[] = [
 const STEPS: { title: string; href: string }[] = [
   { title: 'Sign in and add each child', href: '/features/family-app-getting-started' },
   { title: 'The child learns with the tutor and Study', href: '/features/family-ai-tutor' },
-  { title: 'If the school uses NetCyberAI, connect with the school’s code', href: '/features/school-link' },
+  { title: 'If the school uses SchoolingRoot, connect with the school’s code', href: '/features/school-link' },
 ];
 
 export function FamilySection() {
@@ -29,8 +29,8 @@ export function FamilySection() {
             id="family-title"
             eyebrow="For families"
             tone="product"
-            title="The NetCyberAI Family app, for the child at home"
-            lead="Any family can use it, with or without a NetCyberAI school. If the school uses NetCyberAI, School Link connects the two with a one-time code from the school."
+            title="The SchoolingRoot Family app, for the child at home"
+            lead="Any family can use it, with or without a SchoolingRoot school. If the school uses SchoolingRoot, School Link connects the two with a one-time code from the school."
           />
           <ul className="flex flex-col gap-3">
             {THINGS.map((t) => (

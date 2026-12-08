@@ -114,7 +114,7 @@ export function pickPhoto(answer: unknown, accept?: (about: string) => boolean):
 export async function searchCommons(query: string, fetcher: typeof fetch = fetch): Promise<CommonsPhoto | null> {
   try {
     const res = await fetcher(commonsSearchUrl(query), {
-      headers: { accept: 'application/json', 'User-Agent': 'NetCyberAI-Family/1.0 (licensed photo lookup, server side)' },
+      headers: { accept: 'application/json', 'User-Agent': 'SchoolingRoot-Family/1.0 (licensed photo lookup, server side)' },
       redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

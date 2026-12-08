@@ -62,7 +62,7 @@ export const ECO_ROLES: EcoRole[] = [
 ];
 
 export const ECO_CORE = {
-  name: 'NetCyberAI',
+  name: 'SchoolingRoot',
   label: 'INTELLIGENCE CORE',
   flow: ['Data', 'Insights', 'Actions', 'Better Outcomes'],
   ringTop: ['AI & Analytics', 'Automation', 'Personalization'],

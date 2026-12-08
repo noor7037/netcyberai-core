@@ -13,10 +13,10 @@ export const TICKET_STATUS_TONE: Record<TicketStatus, StatusTone> = {
 // What a status means to the person reading it.
 export const TICKET_STATUS_HELP: Record<TicketSide, Record<TicketStatus, string>> = {
   school: {
-    open: 'NetCyberAI has your ticket and will pick it up.',
-    in_progress: 'NetCyberAI is working on it.',
-    waiting_on_school: 'NetCyberAI asked a question. Reply below so work can continue.',
-    resolved: 'NetCyberAI marked this solved. Confirm it, or reopen it if it is not.',
+    open: 'SchoolingRoot has your ticket and will pick it up.',
+    in_progress: 'SchoolingRoot is working on it.',
+    waiting_on_school: 'SchoolingRoot asked a question. Reply below so work can continue.',
+    resolved: 'SchoolingRoot marked this solved. Confirm it, or reopen it if it is not.',
     closed: 'This ticket is closed. Reopen it if the problem comes back.',
   },
   platform: {

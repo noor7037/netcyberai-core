@@ -48,7 +48,7 @@ export const commercialClaims: CommercialClaim[] = [
   {
     id: 'whatsapp-at-cost',
     title: 'WhatsApp costs, stated openly',
-    body: 'Meta bills WhatsApp messages separately from NetCyberAI. We show you the current rate card rather than hiding it inside a bundle.',
+    body: 'Meta bills WhatsApp messages separately from SchoolingRoot. We show you the current rate card rather than hiding it inside a bundle.',
     icon: 'chat',
     tone: 'communication',
     status: 'confirmed',
@@ -84,7 +84,7 @@ export const commercialClaims: CommercialClaim[] = [
   {
     id: 'first-month-free',
     title: 'Free first month with full capabilities',
-    body: 'Your first month on NetCyberAI is free, with every feature and the latest modules, counted from the day your school is set up.',
+    body: 'Your first month on SchoolingRoot is free, with every feature and the latest modules, counted from the day your school is set up.',
     icon: 'sparkle',
     tone: 'achievement',
     status: 'confirmed',

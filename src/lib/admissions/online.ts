@@ -5,7 +5,7 @@ import { writeAuditLog } from '@/lib/audit/log';
 import { classRank, compareClasses, PRE_PRIMARY_GRADES } from '@/lib/classes/class-order';
 import { ENQUIRY_MAX } from '@/lib/free-tools/admissions-tracker';
 import { allowAndRecord, rateKey } from '@/lib/onboarding/intake';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { hasAadhaarNumber } from '@/lib/students/data-check-rules';
 import { normalizePhone } from '@/lib/whatsapp/phone';
 
@@ -41,7 +41,7 @@ const idFrom = (b: Buffer) => b.toString('hex').replace(/^(.{8})(.{4})(.{4})(.{4
 export function formKeyFor(schoolId: string): string {
   return `${idBytes(schoolId).toString('base64url')}${seal(schoolId).toString('base64url')}`;
 }
-export const formUrlFor = (schoolId: string) => `${siteUrl}${FORM_PATH}${formKeyFor(schoolId)}`;
+export const formUrlFor = (schoolId: string) => `${appUrl}${FORM_PATH}${formKeyFor(schoolId)}`;
 
 // The school a key opens, or null for anything the app did not make.
 export function schoolForKey(key: unknown): string | null {

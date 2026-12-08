@@ -24,7 +24,7 @@ export default function SolutionsPage() {
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
             The same platform, shaped around each real role&apos;s own daily reality — not one generic dashboard for
-            everyone. A principal, a school admin, a teacher, and a finance lead each open NetCyberAI to a different
+            everyone. A principal, a school admin, a teacher, and a finance lead each open SchoolingRoot to a different
             first screen, built around what that person actually needs to do that day.
           </p>
           <div className="flex flex-wrap gap-3">

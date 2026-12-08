@@ -44,7 +44,7 @@ export function WhyChoose() {
             <Icon name="trophy" className="h-6 w-6" />
           </span>
           <h2 id="why-title" className="text-2xl font-extrabold text-slate sm:text-3xl">
-            Why Schools Should Choose NetCyberAI
+            Why Schools Should Choose SchoolingRoot
           </h2>
         </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">

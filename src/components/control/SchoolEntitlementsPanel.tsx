@@ -223,7 +223,7 @@ export function SchoolEntitlementsPanel({
 
   const columns: DataColumn<EntitlementHistoryEntry>[] = [
     { key: 'what', header: 'What changed', primary: true, render: (h) => describeEntitlementChange(h, label) },
-    { key: 'who', header: 'Who', render: (h) => h.actorName ?? 'NetCyberAI (automatic)' },
+    { key: 'who', header: 'Who', render: (h) => h.actorName ?? 'SchoolingRoot (automatic)' },
     { key: 'when', header: 'When', render: (h) => when(h.at) },
     { key: 'why', header: 'Reason', render: (h) => h.reason ?? '—' },
   ];

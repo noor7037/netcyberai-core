@@ -66,7 +66,7 @@ const PUSH_WORDS = {
     tonight: 'Tonight’s practice is ready',
     future_deadline: 'A form is about to close',
     future_new: 'Something new for your class',
-    body: 'Open NetCyberAI Family to see it.',
+    body: 'Open SchoolingRoot Family to see it.',
   },
   hi: {
     homework: 'स्कूल से नया गृहकार्य',
@@ -75,7 +75,7 @@ const PUSH_WORDS = {
     tonight: 'आज रात का अभ्यास तैयार है',
     future_deadline: 'एक फ़ॉर्म जल्द बंद होने वाला है',
     future_new: 'आपकी कक्षा के लिए कुछ नया',
-    body: 'देखने के लिए NetCyberAI Family खोलें।',
+    body: 'देखने के लिए SchoolingRoot Family खोलें।',
   },
 };
 const PUSH_PAGES = ['/family', '/family/parent', '/family/future'];
@@ -87,7 +87,7 @@ function pushNotice(data) {
   const words = PUSH_WORDS[lang];
   const kind = data && Object.prototype.hasOwnProperty.call(words, data.k) && data.k !== 'body' ? data.k : null;
   return {
-    title: kind ? words[kind] : 'NetCyberAI Family',
+    title: kind ? words[kind] : 'SchoolingRoot Family',
     body: words.body,
     url: data && PUSH_PAGES.includes(data.u) ? data.u : '/family',
     tag: kind ? `nca-${kind}` : 'nca-news',

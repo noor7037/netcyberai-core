@@ -22,7 +22,7 @@ export default function TicketsPreviewPage({ searchParams }: { searchParams: { s
   const view = searchParams.view ?? '';
   const here = `/design-system/shell/tickets?side=${control ? 'control' : 'school'}`;
   const title = view === 'new' ? 'Raise a ticket' : view ? 'Support ticket' : 'Support tickets';
-  const purpose = view === 'new' ? 'Tell NetCyberAI what you need. Replies appear on the ticket.' : view ? (control ? 'The school’s question, your replies, and the status.' : 'What you asked, the replies, and what happens next.') : control ? 'Tickets from every school. You get an email when one is raised.' : 'Ask NetCyberAI for help and follow the answers here.';
+  const purpose = view === 'new' ? 'Tell SchoolingRoot what you need. Replies appear on the ticket.' : view ? (control ? 'The school’s question, your replies, and the status.' : 'What you asked, the replies, and what happens next.') : control ? 'Tickets from every school. You get an email when one is raised.' : 'Ask SchoolingRoot for help and follow the answers here.';
   const body = (
     <ModulePage
       {...(control ? { icon: 'ticket' as const, tone: 'gold' as const, eyebrow: 'Support' } : { moduleId: 'raise-ticket' as const })}
@@ -40,7 +40,7 @@ export default function TicketsPreviewPage({ searchParams }: { searchParams: { s
   return control ? (
     <AppShell {...shellWords('en')}
       groups={controlShellGroups(controlNav, (h) => (h === '/control/tickets' ? here : h))}
-      brand="NetCyberAI Control"
+      brand="SchoolingRoot Control"
       roleLabel="Platform admin"
       navLabel="Platform 2 navigation"
       accountHref={here}

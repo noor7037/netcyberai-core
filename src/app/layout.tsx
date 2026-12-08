@@ -5,14 +5,14 @@ import { Footer } from '@/components/layout/Footer';
 import { SiteBreadcrumbs } from '@/components/layout/SiteBreadcrumbs';
 import { AuthLinkForwarder } from '@/components/auth/AuthLinkForwarder';
 import { organizationJsonLd, serializeJsonLd, websiteJsonLd } from '@/lib/seo';
-import { companyName, ogLocale, siteDescription, siteLanguage, siteUrl } from '@/lib/site-config';
+import { productName, ogLocale, siteDescription, siteLanguage, siteUrl } from '@/lib/site-config';
 import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: companyName, template: `%s | ${companyName}` },
+  title: { default: productName, template: `%s | ${productName}` },
   description: siteDescription,
-  openGraph: { siteName: companyName, locale: ogLocale, type: 'website' },
+  openGraph: { siteName: productName, locale: ogLocale, type: 'website' },
   twitter: { card: 'summary_large_image' },
   // Search Console and Bing Webmaster Tools ownership (C471): the codes each tool shows, set as Vercel settings at
   // build. Public by design (they are printed on every page), not secrets; with none set, no tag is written.

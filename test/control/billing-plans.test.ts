@@ -383,7 +383,7 @@ describe('the nightly check: grace, then read-only, on dates', () => {
     expect(notice).toEqual({ kind: 'grace', paidUntil: day(-1), worksUntil: day(4) });
     const [english, hindi] = [accessNoticeText('en', notice!), accessNoticeText('hi', notice!)];
     const words = (d: string, locale: string) => new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${d}T00:00:00Z`));
-    expect(english).toBe(`Your school’s subscription was paid until ${words(day(-1), 'en-IN')}. Everything keeps working until the end of ${words(day(4), 'en-IN')}. After that the app can be opened and exported but not changed, until NetCyberAI records the payment.`);
+    expect(english).toBe(`Your school’s subscription was paid until ${words(day(-1), 'en-IN')}. Everything keeps working until the end of ${words(day(4), 'en-IN')}. After that the app can be opened and exported but not changed, until SchoolingRoot records the payment.`);
     expect(hindi).toContain(words(day(4), 'hi-IN'));
     expect(/[ऀ-ॿ]/.test(hindi)).toBe(true);
     for (const text of [english, hindi]) expect(/₹|\bRs\b|50,?000|rupee|रुपय|रक़म/i.test(text)).toBe(false);
@@ -703,7 +703,7 @@ describe('who can read and write: the three tables are the platform’s', () => 
     expect((await stored(A)).paid_until).toBe(day(300));
   });
 
-  it('the Control routes are for NetCyberAI staff alone, and take the school from the address, never from what is sent', () => {
+  it('the Control routes are for SchoolingRoot staff alone, and take the school from the address, never from what is sent', () => {
     const routes = ['src/app/api/control/billing/route.ts', 'src/app/api/control/billing/plans/[planId]/route.ts', 'src/app/api/control/schools/[schoolId]/subscription/route.ts'].map((f) => readFileSync(path.join(ROOT, f), 'utf8'));
     for (const text of routes) {
       const handlers = text.split(/export async function (?:GET|POST)/).slice(1);

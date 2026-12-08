@@ -63,7 +63,7 @@ export function FounderAccountTools({ userId, name, isSelf = false }: { userId: 
 
   const whatsapp = result?.kind === 'link'
     ? `https://wa.me/?text=${encodeURIComponent(
-        `NetCyberAI sign-in for ${name}: open this link within 1 hour (works once): ${result.link}` +
+        `SchoolingRoot sign-in for ${name}: open this link within 1 hour (works once): ${result.link}` +
           (result.code ? `\nOr enter this code on the login page: ${result.code}` : '')
       )}`
     : null;

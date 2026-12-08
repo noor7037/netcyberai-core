@@ -68,7 +68,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
             </div>
             <div className="rounded-3xl border border-turquoise/40 bg-turquoise/10 p-6">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald">
-                <Icon name="check" className="h-4 w-4" /> With NetCyberAI
+                <Icon name="check" className="h-4 w-4" /> With SchoolingRoot
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 {page.solution.map((so) => (
@@ -93,7 +93,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
       <section aria-labelledby="ui-title" className="bg-white">
         <Container className="flex flex-col gap-8 py-16">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading id="ui-title" eyebrow="The product" tone="product" title="What it looks like in NetCyberAI" />
+            <SectionHeading id="ui-title" eyebrow="The product" tone="product" title="What it looks like in SchoolingRoot" />
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="flex flex-col gap-3">

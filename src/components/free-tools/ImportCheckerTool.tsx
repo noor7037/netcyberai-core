@@ -93,7 +93,7 @@ export function ImportCheckerTool() {
               <Icon name="download" className="h-4 w-4" /> Download template
             </button>
           </div>
-          <p className="text-sm text-slate/70">Your file is read by your browser only. Nothing is uploaded to NetCyberAI.</p>
+          <p className="text-sm text-slate/70">Your file is read by your browser only. Nothing is uploaded to SchoolingRoot.</p>
         </div>
         <div className="flex flex-col gap-3 rounded-3xl bg-off-white p-6">
           <p className="text-sm font-bold text-slate">Columns the import understands</p>
@@ -177,7 +177,7 @@ export function ImportCheckerTool() {
             {result.classNames.length > 0 && (
               <div className="rounded-2xl border border-slate/10 bg-white p-4 text-sm text-slate">
                 <p className="font-bold">Class names in your file</p>
-                <p className="text-slate/70">Each must exactly match a class set up in NetCyberAI before importing.</p>
+                <p className="text-slate/70">Each must exactly match a class set up in SchoolingRoot before importing.</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {result.classNames.map((c) => (
                     <li key={c.name} className="rounded-full bg-royal/10 px-3 py-1 font-semibold text-royal-deep">{`${c.name} · ${c.count}`}</li>

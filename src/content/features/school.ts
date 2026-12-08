@@ -11,7 +11,7 @@ export const features: FeatureDetail[] = [
     blurb: 'Handwritten scripts, marked for you',
     icon: 'sparkle',
     tone: 'intelligence',
-    title: 'AI marks handwritten scripts, teacher approves',
+    title: 'AI marks written scripts, teacher approves',
     lead: 'The AI reads each child’s handwritten answer sheet and marks it against the questions, answer key and marking steps the teacher entered. Pages that look wrong are flagged, not marked. Its marks are drafts: nothing counts until the teacher has checked and approved it.',
     metaDescription: 'Upload a class’s handwritten answer sheets, let the AI read and mark them against your answer key and marking steps, then check and approve each script.',
     howItWorks: [
@@ -50,7 +50,7 @@ export const features: FeatureDetail[] = [
     blurb: 'Print, scan and mark choice questions',
     icon: 'check',
     tone: 'action',
-    title: 'Choice-question bubble sheets read on a phone',
+    title: 'Choice-question bubble sheets, read by phone',
     lead: 'Print one bubble sheet for each child, with their name and roll number on it, and read the filled sheets with a phone or from a scanned PDF. Marks follow the answer key and wait for the teacher’s approval before they count.',
     metaDescription: 'Print a bubble sheet for each child, read the filled sheets on a phone or from a scanned PDF, and get marks from your answer key for the teacher to approve.',
     howItWorks: [

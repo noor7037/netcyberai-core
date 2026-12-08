@@ -59,7 +59,7 @@ export function newestCodeLine(at: Date): string {
   return `New code sent at ${clock(at)}. Only the newest code works.`;
 }
 
-const LOST_PHONE = 'Lost the phone with your authenticator app? Contact NetCyberAI support; we remove it and you set up a new one.';
+const LOST_PHONE = 'Lost the phone with your authenticator app? Contact SchoolingRoot support; we remove it and you set up a new one.';
 const NO_EMAIL = 'No email after a minute? Check spam, then use “Send a new code”.';
 const FORGOT = 'Forgot your password? Use “Forgot password?” under the password box.';
 
@@ -79,7 +79,7 @@ export function guidanceFor(kind: StepKind, ctx: GuidanceContext = {}): Guidance
       return {
         position: 'Step 2 of 2',
         title: 'Authenticator code',
-        doNow: `Open ${AUTHENTICATOR_APP} and type the 6-digit code shown for NetCyberAI.`,
+        doNow: `Open ${AUTHENTICATOR_APP} and type the 6-digit code shown for SchoolingRoot.`,
         next: 'You are signed in. If you work in more than one school, you choose which one to open.',
         stuck: ['The code changes every 30 seconds: type the one showing now. We never email this code.', LOST_PHONE],
       };
@@ -123,7 +123,7 @@ export function guidanceFor(kind: StepKind, ctx: GuidanceContext = {}): Guidance
         title: 'Get a password code by email',
         doNow: 'Enter the email or mobile number your school registered. We email you a 6-digit code.',
         next: 'You type that code and choose a new password on the next screen.',
-        stuck: ['Only accounts your school created get an email. Still stuck? Ask your school admin.', 'Signed in with a username? A username gets no email: ask your school office or NetCyberAI for a new password.'],
+        stuck: ['Only accounts your school created get an email. Still stuck? Ask your school admin.', 'Signed in with a username? A username gets no email: ask your school office or SchoolingRoot for a new password.'],
       };
     case 'reset_verify':
       return {
@@ -160,7 +160,7 @@ export function guidanceFor(kind: StepKind, ctx: GuidanceContext = {}): Guidance
         stuck: ['A school missing? Ask that school’s admin to add you.'],
       };
     case 'done':
-      return { position: 'Done', title: 'Opening NetCyberAI', doNow: 'You are signed in.', next: '', stuck: [] };
+      return { position: 'Done', title: 'Opening SchoolingRoot', doNow: 'You are signed in.', next: '', stuck: [] };
   }
 }
 

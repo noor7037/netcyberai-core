@@ -50,7 +50,7 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'Help Center',
     description:
-      'NetCyberAI help center: how onboarding works, where common tasks live, and how to reach a real person for support by email or WhatsApp during a rollout.',
+      'SchoolingRoot help center: how onboarding works, where common tasks live, and how to reach a real person for support by email or WhatsApp during a rollout.',
     heroTitle: 'Help from real people, while the articles are written',
     heroLead:
       'Detailed step-by-step help articles are still being written. Until they are published, every school on a pilot or rollout gets direct help from our team by email or WhatsApp. This page explains how onboarding works, where the most common tasks live in the portal, and how to reach us when something is unclear.',
@@ -69,13 +69,13 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'FAQs',
     description:
-      'Frequently asked questions about NetCyberAI: parent WhatsApp updates, data ownership, pricing, pilots, teacher privacy, recognition and module availability.',
+      'Frequently asked questions about SchoolingRoot: parent WhatsApp updates, data ownership, pricing, pilots, teacher privacy, recognition and module availability.',
     heroTitle: 'Straight answers to common questions',
     heroLead:
       'School leaders ask us the same important questions before they decide anything: do parents need an app, who owns the data, what does it cost, how does a pilot work, and are teachers or students ranked. Here are straight answers. If your question is not here, ask us directly and a real person will reply.',
     items: [],
     faqs: [
-      { question: 'Do parents need to install an app?', answer: 'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home can use the NetCyberAI Family app.' },
+      { question: 'Do parents need to install an app?', answer: 'Parents need no app for school updates: they arrive on WhatsApp. Families who want more for their child at home can use the SchoolingRoot Family app.' },
       { question: 'Who owns the data?', answer: 'The school. PostgreSQL is the single source of truth, and self-serve full export is planned but not live yet.' },
       { question: 'How does a pilot work?', answer: 'Your school is set up with outbound messaging switched off until you are ready, so nothing reaches parents early.' },
       { question: 'Are teachers ranked?', answer: 'No. Each teacher has a private Impact Card, visible only to them and their principal.' },
@@ -91,10 +91,10 @@ export const resourceSections: ResourceSection[] = [
     status: 'coming',
     title: 'Case Studies',
     description:
-      'NetCyberAI case studies will be published only with a school’s written permission and verified results. None are published yet, and we will not invent any.',
+      'SchoolingRoot case studies will be published only with a school’s written permission and verified results. None are published yet, and we will not invent any.',
     heroTitle: 'Case studies, only when they are real',
     heroLead:
-      'We have not published any case studies yet. When pilot schools complete a full term, we will publish what actually happened, with the school’s written permission and results we can verify. Until then, the best way to judge NetCyberAI is to see it working in a demo using your own school’s structure and questions.',
+      'We have not published any case studies yet. When pilot schools complete a full term, we will publish what actually happened, with the school’s written permission and results we can verify. Until then, the best way to judge SchoolingRoot is to see it working in a demo using your own school’s structure and questions.',
     items: [
       { title: 'Nothing published yet', body: 'No customer stories, logos or results appear on this site until they are real and permitted.' },
       { title: 'See it instead', body: 'Book a demo and we will walk through your school’s actual workflows.', href: '/book-demo' },
@@ -108,7 +108,7 @@ export const resourceSections: ResourceSection[] = [
     status: 'coming',
     title: 'Webinars',
     description:
-      'NetCyberAI webinars for principals and office teams are not scheduled yet. Book a live walkthrough for your own school instead, at a time that suits your team.',
+      'SchoolingRoot webinars for principals and office teams are not scheduled yet. Book a live walkthrough for your own school instead, at a time that suits you.',
     heroTitle: 'No webinars scheduled yet',
     heroLead:
       'We are not running public webinars yet. Instead, we do live walkthroughs for individual schools, built around your own questions, your classes and your office’s daily routine. It takes about forty minutes, can include your principal and office staff, and there is no obligation to buy anything afterwards.',
@@ -122,10 +122,10 @@ export const resourceSections: ResourceSection[] = [
     status: 'coming',
     title: 'Videos',
     description:
-      'Recorded NetCyberAI product videos are in preparation. Meanwhile, try the interactive product tour or the working demo principal dashboard on our homepage.',
+      'Recorded SchoolingRoot product videos are in preparation. Meanwhile, try the interactive product tour or the working demo principal dashboard on our homepage.',
     heroTitle: 'Videos are coming; the tour is here now',
     heroLead:
-      'Recorded product videos are still being prepared. In the meantime there are two ways to see NetCyberAI working today: the principal’s dashboard on our homepage, where every module opens with a click, and the product tour, which adds the teacher’s staff app, the parent’s WhatsApp and the honest status of every module.',
+      'Recorded product videos are still being prepared. In the meantime there are two ways to see SchoolingRoot working today: the principal’s dashboard on our homepage, where every module opens with a click, and the product tour, which adds the teacher’s staff app, the parent’s WhatsApp and the honest status of every module.',
     items: [
       { title: 'Principal dashboard', body: 'Every module of the principal’s dashboard, with example data.', href: '/#principal-dashboard' },
       { title: 'Product tour', body: 'Principal, teacher and parent views, plus which modules are live.', href: '/product-tour' },
@@ -139,7 +139,7 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'Compliance resources',
     description:
-      'How NetCyberAI handles consent, school data isolation, audit trails and data export, with links to our privacy policy, terms and the data ownership page.',
+      'How SchoolingRoot handles consent, school data isolation, audit trails and data export, with links to our privacy policy, terms and the data ownership page.',
     heroTitle: 'How your school’s data is handled',
     heroLead:
       'This page gathers what schools ask about before sharing children’s data: how consent is recorded per purpose, how each school is isolated, how changes are audited, and where data export stands. We do not claim any certification; these are the rules the product enforces, so your own legal review can assess them properly.',
@@ -158,10 +158,10 @@ export const resourceSections: ResourceSection[] = [
     status: 'coming',
     title: 'API documentation',
     description:
-      'NetCyberAI does not offer a public API yet. Full data export is planned rather than live yet, and any integration needs are discussed during onboarding.',
+      'SchoolingRoot does not offer a public API yet. Full data export is planned rather than live yet, and any integration needs are discussed during onboarding.',
     heroTitle: 'No public API yet, said plainly',
     heroLead:
-      'There is no public API for NetCyberAI yet, and we would rather say so than publish documentation for something that does not exist. Full data export in standard formats is also planned rather than live, and we will say so here when it ships. If you need an integration, tell us during onboarding and we will discuss it.',
+      'There is no public API for SchoolingRoot yet, and we would rather say so than publish documentation for something that does not exist. Full data export in standard formats is also planned rather than live, and we will say so here when it ships. If you need an integration, tell us during onboarding and we will discuss it.',
     items: [
       { title: 'Full data export', body: 'Planned, not live yet.', href: '/security/data-ownership' },
       { title: 'Integration requests', body: 'Tell us what you need to connect.', href: '/contact' },
@@ -175,10 +175,10 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'Release notes',
     description:
-      'What has been built into the NetCyberAI platform so far: records and imports, attendance, the WhatsApp send gate, tenant isolation and onboarding tools.',
+      'What has been built into the SchoolingRoot platform so far: records and imports, attendance, the WhatsApp send gate, tenant isolation and onboarding tools.',
     heroTitle: 'What has shipped in the platform',
     heroLead:
-      'These notes record what has actually been built into the NetCyberAI platform, newest first. They describe the foundations schools rely on, such as records, attendance, messaging safety and data isolation, rather than marketing features. Modules shown elsewhere on this site with example data are listed here only once they have genuinely shipped.',
+      'These notes record what has actually been built into the SchoolingRoot platform, newest first. They describe the foundations schools rely on, such as records, attendance, messaging safety and data isolation, rather than marketing features. Modules shown elsewhere on this site with example data are listed here only once they have genuinely shipped.',
     items: [
       { title: 'Public website with interactive product tour', body: 'The visual site you are reading, with role explorer, live ecosystem and product previews.' },
       { title: 'Lead capture for demos and onboarding', body: 'Get Started and Book a Demo requests reach the onboarding pipeline.' },

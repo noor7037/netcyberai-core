@@ -25,7 +25,7 @@ export function BeyondErp() {
           eyebrow="Beyond the ERP"
           tone="intelligence"
           title="The work an ordinary school ERP leaves to the office"
-          lead="Recording fees, attendance and marks is the start. NetCyberAI is built for the follow-up work offices still do by hand. Each card says where it stands today, and each has a free tool you can use now."
+          lead="Recording fees, attendance and marks is the start. SchoolingRoot is built for the follow-up work offices still do by hand. Each card says where it stands today, and each has a free tool you can use now."
         />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {differentiators.map((d) => (

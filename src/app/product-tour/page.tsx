@@ -19,10 +19,10 @@ export default function ProductTourPage() {
         <Container className="flex flex-col gap-4 py-10">
           <Eyebrow tone="trust">Product tour</Eyebrow>
           <h1 id="tour-title" className="max-w-3xl text-4xl font-extrabold tracking-tight text-slate sm:text-5xl">
-            Explore NetCyberAI yourself
+            Explore SchoolingRoot yourself
           </h1>
           <p className="max-w-3xl text-lg text-slate">
-            This is a hands-on tour of NetCyberAI with example data. Open any of the principal’s modules, try the
+            This is a hands-on tour of SchoolingRoot with example data. Open any of the principal’s modules, try the
             teacher’s staff app and the parent’s WhatsApp menu, then check the list below to see which modules a school can
             use today and which are still being built.
           </p>

@@ -39,7 +39,7 @@ export function openHeld(providerMessageId: string, row: { ciphertext: string; i
 export const CHOICE_PREFIX = 'school:';
 export const buttonTitle = (name: string) => (name.length <= 20 ? name : `${name.slice(0, 19).trimEnd()}…`);
 export function whichSchoolQuestion(schools: readonly { school_id: string; name: string }[]): { text: string; choices: { id: string; title: string }[] } {
-  const lead = 'NetCyberAI: This number is on record with more than one school. Which school is your message about?';
+  const lead = 'SchoolingRoot: This number is on record with more than one school. Which school is your message about?';
   if (schools.length <= 3) return { text: `${lead} Tap the school, or reply with its number: ${schools.map((s, i) => `${i + 1} for ${s.name}`).join(', ')}.`, choices: schools.map((s) => ({ id: `${CHOICE_PREFIX}${s.school_id}`, title: buttonTitle(s.name) })) };
   return { text: `${lead} Reply with its number: ${schools.map((s, i) => `${i + 1} for ${s.name}`).join(', ')}.`, choices: [] };
 }

@@ -61,7 +61,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Asked while the menu loads (kept 5 minutes per server instance); only the office is shown it.
   const storageAnswer: Promise<StorageHealth> = showsStorageAlert(role) ? storageHealth() : Promise.resolve('ok');
   let entitlements: SchoolEntitlements = { schoolId, plan: 'unassigned', accessMode: 'full', modules: {} };
-  let schoolName = 'NetCyberAI';
+  let schoolName = 'SchoolingRoot';
   // The school's logo version (null: no logo, its initials are shown) and the signed-in person's name (C235-B).
   let logoVersion: string | null = null;
   // The school's theme (C553), the principal's choice for everyone; the person's own light or dark is on their device.
@@ -86,7 +86,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       const loaded = await loadEntitlements(db, schoolId);
       return {
         entitlements: loaded,
-        schoolName: brand?.name ?? 'NetCyberAI',
+        schoolName: brand?.name ?? 'SchoolingRoot',
         logoVersion: brand?.logoVersion ?? null,
         theme: brand?.theme ?? ('classic' as SchoolThemeId),
         personName: (person?.display_name as string | null | undefined)?.trim() ?? '',

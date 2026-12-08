@@ -106,7 +106,7 @@ export function TicketList({ api, routes, initial, raiseInHeader = false, initia
             ? { title: 'No tickets match', whatToDo: 'Change the filters above.' }
             : platform
               ? { title: 'No tickets yet', whatToDo: 'A school’s ticket appears here, and you get an email.' }
-              : { title: 'No tickets yet', whatToDo: 'If you need help, raise a ticket and NetCyberAI will answer here.', action: raise }
+              : { title: 'No tickets yet', whatToDo: 'If you need help, raise a ticket and SchoolingRoot will answer here.', action: raise }
         }
       />
     </div>

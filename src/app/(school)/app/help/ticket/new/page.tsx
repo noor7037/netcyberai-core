@@ -8,7 +8,7 @@ export default async function RaiseTicketPage() {
   const session = await getServerSession();
   const { lang } = getLang(session?.sub ?? '');
   return (
-    <ModulePage moduleId="raise-ticket" help="raise-a-ticket" title="Raise a ticket" purpose="Tell NetCyberAI what you need.">
+    <ModulePage moduleId="raise-ticket" help="raise-a-ticket" title="Raise a ticket" purpose="Tell SchoolingRoot what you need.">
       <SchoolRaiseTicket steps={[t(lang, 'c578i.ticket.what'), t(lang, 'c578i.ticket.where'), t(lang, 'c578i.ticket.details'), t(lang, 'c578i.ticket.send')]} />
     </ModulePage>
   );

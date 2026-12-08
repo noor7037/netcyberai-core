@@ -21,7 +21,7 @@ export default function ControlEntitlementsPreviewPage() {
   return (
     <AppShell {...shellWords('en')}
       groups={controlShellGroups(controlNav, (h) => (h === '/control/schools' ? '/design-system/shell/control' : h))}
-      brand="NetCyberAI Control"
+      brand="SchoolingRoot Control"
       roleLabel="Platform admin"
       navLabel="Platform 2 navigation"
       accountHref="/design-system/shell/control"

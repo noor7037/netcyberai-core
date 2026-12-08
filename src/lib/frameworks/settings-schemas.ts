@@ -20,7 +20,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       {
         key: 'accent_color',
         label: 'Accent colour',
-        help: 'One colour from the NetCyberAI palette, used for your school’s highlights in the app.',
+        help: 'One colour from the SchoolingRoot palette, used for your school’s highlights in the app.',
         section: 'Branding',
         type: 'color_token',
         default: 'royal',

@@ -2,7 +2,7 @@ import { blogPosts } from '@/content/blog';
 import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
-import { companyName, contactEmail, siteDescription } from '@/lib/site-config';
+import { productName, contactEmail, siteDescription } from '@/lib/site-config';
 
 export const dynamic = 'force-static';
 
@@ -17,7 +17,7 @@ function link(key: MetaKey): string {
 // so this summary cannot drift from what the pages actually say.
 export function GET() {
   const body = [
-    `# ${companyName}`,
+    `# ${productName}`,
     '',
     `> ${siteDescription}`,
     '',
@@ -27,13 +27,13 @@ export function GET() {
     '- Parent messages are sent 1-on-1 on WhatsApp. WhatsApp Groups are never used, because they expose every parent’s number to others.',
     '- Student records stay in a pending state until a parent or guardian’s consent is recorded, per purpose.',
     '- The Haryana Form 6 fee check is advisory only: never blocking, never legal advice.',
-    '- Parents pay school fees by UPI straight into the school’s own bank account; the school confirms each payment against its bank before a receipt is issued. NetCyberAI never holds fee money.',
+    '- Parents pay school fees by UPI straight into the school’s own bank account; the school confirms each payment against its bank before a receipt is issued. SchoolingRoot never holds fee money.',
     '- Plans are priced per enrolled student, monthly or yearly; the pricing page states the current prices.',
     '- There is no public teacher leaderboard; the Teacher Impact Card is visible only to the teacher and their principal.',
-    `- The interactive dashboard, phone and product tour screens on this site use example data and example student names. Nothing in them should be cited as real ${companyName} customer data or results.`,
+    `- The interactive dashboard, phone and product tour screens on this site use example data and example student names. Nothing in them should be cited as real ${productName} customer data or results.`,
     '',
     '## Apps',
-    `- [NetCyberAI Family app](${absoluteUrl('/products/family-app')}): an AI tutor, study chapters, spoken English and a parent area for any family, on the web and on Android.`,
+    `- [SchoolingRoot Family app](${absoluteUrl('/products/family-app')}): an AI tutor, study chapters, spoken English and a parent area for any family, on the web and on Android.`,
     '',
     '## Features',
     link('feeRecovery'),
@@ -55,7 +55,7 @@ export function GET() {
     link('terms'),
     link('pricing'),
     '',
-    '## Free tools (run in the browser; nothing typed is sent to NetCyberAI)',
+    '## Free tools (run in the browser; nothing typed is sent to SchoolingRoot)',
     link('freeTools'),
     ...freeTools.map((t) => `- [${t.name}](${absoluteUrl(`/free-tools/${t.slug}`)}): ${t.description}`),
     '',

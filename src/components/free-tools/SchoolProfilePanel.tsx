@@ -135,7 +135,7 @@ export function SchoolProfilePanel({ compact = false }: { compact?: boolean }) {
           </div>
           <p className="flex items-start gap-2 text-sm text-slate/70">
             <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0" />
-            Only the school’s own details are kept, on this device. Nothing is sent to NetCyberAI, and no student’s, parent’s or teacher’s details are ever
+            Only the school’s own details are kept, on this device. Nothing is sent to SchoolingRoot, and no student’s, parent’s or teacher’s details are ever
             saved here.
           </p>
         </form>

@@ -233,7 +233,7 @@ export const UI = {
   assumptions: bi('Assumptions', 'Maanyataayein'),
   lastUpdated: bi('Rules last updated', 'Niyam last update'),
   privacy: bi(
-    'Runs in your browser. Nothing you type is sent to NetCyberAI.',
-    'Ye aapke browser mein chalta hai. Aap jo bhi bharte hain, NetCyberAI ko nahi bheja jata.'
+    'Runs in your browser. Nothing you type is sent to SchoolingRoot.',
+    'Ye aapke browser mein chalta hai. Aap jo bhi bharte hain, SchoolingRoot ko nahi bheja jata.'
   ),
 } as const;

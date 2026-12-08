@@ -25,7 +25,7 @@ import { isUuid } from '@/lib/frameworks/custom-fields';
 import { checkText, validationError, type ErrorRule, type ValidationError } from '@/lib/errors/catalogue';
 import { PermanentJobError, type JobHandler, type JobQueue, type Sql } from '@/lib/jobs/types';
 import { checkUpload } from '@/lib/privacy/upload-check';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { sniffImageType, type FileStorage } from '@/lib/storage/file-storage';
 
 // Raise Ticket (PR-4, C126). Every function runs inside the caller's
@@ -374,7 +374,7 @@ export function ticketNotifyHandler(deps: { platform: <T>(fn: (db: Sql) => Promi
         payload: {
           to: 'founders',
           template: 'ticket_raised',
-          data: { schoolName: t.school_name, category: TICKET_CATEGORY_LABEL[t.category as keyof typeof TICKET_CATEGORY_LABEL] ?? 'Support', ticketUrl: `${siteUrl}/control/tickets/${t.ticket_id}` },
+          data: { schoolName: t.school_name, category: TICKET_CATEGORY_LABEL[t.category as keyof typeof TICKET_CATEGORY_LABEL] ?? 'Support', ticketUrl: `${appUrl}/control/tickets/${t.ticket_id}` },
         },
         maxAttempts: 4,
       });

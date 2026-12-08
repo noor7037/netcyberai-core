@@ -4,7 +4,7 @@ import { retryDeadJob } from '@/lib/jobs/pg-queue';
 import { PermanentJobError, type JobHandler, type JobQueue, type Sql } from '@/lib/jobs/types';
 import { log } from '@/lib/observability/log';
 import { indiaDate, isIsoDate } from '@/lib/time/india';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import { AI_OPS_DAILY_JOB } from './agents/jobs';
 
 // The ops agent's daily look (W16-B4; the agent "ops", job ai.ops_daily), once a day just after midnight in India
@@ -75,7 +75,7 @@ export function aiOpsDailyHandler(deps: OpsDeps): JobHandler {
         await deps.queue.enqueue(db, {
           type: 'email.send',
           idempotencyKey: `email.send:ai_spend_alert:${day}`,
-          payload: { to: 'founders', template: 'ai_spend_alert', data: { day, spentUsd: row.costUsd.toFixed(2), limitUsd: row.limitUsd.toFixed(2), unpriced: String(row.unpriced), url: `${siteUrl}/control/ai` } },
+          payload: { to: 'founders', template: 'ai_spend_alert', data: { day, spentUsd: row.costUsd.toFixed(2), limitUsd: row.limitUsd.toFixed(2), unpriced: String(row.unpriced), url: `${appUrl}/control/ai` } },
           maxAttempts: 4,
         });
       }

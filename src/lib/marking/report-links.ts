@@ -9,7 +9,7 @@ import { childResult, type ResultPaper, type Shown } from '@/lib/exams/results';
 import type { GradingScheme } from '@/lib/exams/scheme';
 import { isUuid } from '@/lib/frameworks/custom-fields';
 import type { Sql } from '@/lib/jobs/types';
-import { siteUrl } from '@/lib/site-config';
+import { appUrl } from '@/lib/site-config';
 import type { Actor } from './context';
 import { checkedPaper, type ViewQuestion } from './family-view';
 
@@ -49,7 +49,7 @@ export function openSealedLink(value: string): string | null {
   const m = /^sealed:([A-Za-z0-9_-]{43}):(en|hi)$/.exec(value);
   return m ? reportLinkUrl(reportKeyFor(m[1]), m[2] as 'en' | 'hi') : null;
 }
-export const reportLinkUrl = (key: string, lang: 'en' | 'hi' = 'en'): string => `${siteUrl}${REPORT_PATH}${key}${lang === 'hi' ? '?lang=hi' : ''}`;
+export const reportLinkUrl = (key: string, lang: 'en' | 'hi' = 'en'): string => `${appUrl}${REPORT_PATH}${key}${lang === 'hi' ? '?lang=hi' : ''}`;
 export const pagePictureUrl = (key: string, pageId: string): string => `/api/public/results/${key}/pages/${pageId}`;
 
 export type MakeLinkResult = { ok: true; key: string; ref: string; version: number; linkNo: number } | { ok: false; reason: 'not_allowed' | 'not_found' | 'not_published' | 'no_consent' | 'exists' | 'limit' };

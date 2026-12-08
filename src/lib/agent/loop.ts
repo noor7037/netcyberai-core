@@ -203,7 +203,7 @@ export async function agentTurn(
     const ai = await streamText(perQueryDb(claims), { accountId: claims.schoolId as string, childFirstNames: [], day: today }, 'school_agent.plan', { system, messages, maxTokens: 4000, responseFormat: 'json' });
     if (!ai.ok) {
       if (ai.reason === 'not_capable' && images.length) {
-        return { say: 'I cannot read photos yet: the assistant’s current AI cannot see pictures. Type the details instead, or ask NetCyberAI to switch on photo reading.', requestId: null, plan: null, run: null, refused: 'no_photos' };
+        return { say: 'I cannot read photos yet: the assistant’s current AI cannot see pictures. Type the details instead, or ask SchoolingRoot to switch on photo reading.', requestId: null, plan: null, run: null, refused: 'no_photos' };
       }
       const off = ai.reason === 'not_switched_on' || ai.reason === 'not_cleared_for_minors' || ai.reason === 'not_capable';
       return { say: off ? 'The assistant is not switched on for schools yet.' : 'The assistant could not answer just now. Please try again.', requestId: null, plan: null, run: null, refused: off ? 'off' : 'failed' };
@@ -254,7 +254,7 @@ export async function agentTurn(
         continue;
       }
       const failed = run.steps.find((s) => !s.ok);
-      messages.push({ role: 'user', content: `PLAN CHECK FAILED at step ${run.steps.length} (${failed?.endpoint}): status ${failed?.status}, ${hideKnownNames(String(redact(failed?.error ?? '', book)), book)}. Answer: ${clip(redact(failed?.answer, book))}. ${failed && isPlatformFault(failed) ? 'This is a fault in the app itself, not your plan: NetCyberAI will be told. Try another way if there is one; otherwise tell the person plainly.' : 'Fix the plan (read more if needed) and send it again.'}` });
+      messages.push({ role: 'user', content: `PLAN CHECK FAILED at step ${run.steps.length} (${failed?.endpoint}): status ${failed?.status}, ${hideKnownNames(String(redact(failed?.error ?? '', book)), book)}. Answer: ${clip(redact(failed?.answer, book))}. ${failed && isPlatformFault(failed) ? 'This is a fault in the app itself, not your plan: SchoolingRoot will be told. Try another way if there is one; otherwise tell the person plainly.' : 'Fix the plan (read more if needed) and send it again.'}` });
       continue;
     }
     if (modules.length === 0 && reads.length === 0 && !help) {
@@ -299,8 +299,8 @@ export async function agentTurn(
   if (!finished && !(plan && run?.ok)) say = NOT_FINISHED;
   if (!say) say = plan ? plan.summary || plan.title : 'I could not finish that. Please say it another way.';
   if (plan && run && !run.ok) say = `${say}\n\nI could not make this work: ${run.steps.find((s) => !s.ok)?.error ?? 'the plan named no route it could run'}. Nothing was changed.`;
-  if (ticket) say = `${say}\n\nSomething in the app itself is not working, so I raised ticket ${ticket} with the NetCyberAI team. They will fix it.`;
-  else if (faults.length) say = `${say}\n\nSomething in the app itself is not working. Please raise a ticket from Help so the NetCyberAI team can fix it.`;
+  if (ticket) say = `${say}\n\nSomething in the app itself is not working, so I raised ticket ${ticket} with the SchoolingRoot team. They will fix it.`;
+  else if (faults.length) say = `${say}\n\nSomething in the app itself is not working. Please raise a ticket from Help so the SchoolingRoot team can fix it.`;
 
   emit({ type: 'status', key: 'saving' });
   const requestId = await inSchool(claims, async (db) => {

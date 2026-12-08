@@ -47,17 +47,17 @@ describe('ticket list', () => {
   });
 
   it('says what to do when there are none', () => {
-    expect(renderToStaticMarkup(h(TicketList, { api: school, routes, initial: [] }))).toContain('raise a ticket and NetCyberAI will answer here');
+    expect(renderToStaticMarkup(h(TicketList, { api: school, routes, initial: [] }))).toContain('raise a ticket and SchoolingRoot will answer here');
     expect(renderToStaticMarkup(h(TicketList, { api: platform, routes, initial: [] }))).toContain('you get an email');
   });
 });
 
 describe('one ticket', () => {
-  it('a school waiting ticket: the question, a reply box, no status buttons, and NetCyberAI without a person’s name', async () => {
+  it('a school waiting ticket: the question, a reply box, no status buttons, and SchoolingRoot without a person’s name', async () => {
     const html = await detail('school', WAITING);
-    expect(html).toContain('NetCyberAI asked a question. Reply below so work can continue.');
+    expect(html).toContain('SchoolingRoot asked a question. Reply below so work can continue.');
     expect(html).toContain('Which date were you marking');
-    expect(html).toContain('NetCyberAI support');
+    expect(html).toContain('SchoolingRoot support');
     expect(html).not.toContain('Illustrative Founder');
     expect(html).toContain('Your reply');
     expect(html).toContain('Send reply');
@@ -70,7 +70,7 @@ describe('one ticket', () => {
   it('the founder on the same ticket: the school’s name, who answered, the moves, and a status with the reply', async () => {
     const html = await detail('platform', WAITING);
     expect(html).toContain('Illustrative Public School');
-    expect(html).toContain('Illustrative Founder · NetCyberAI support');
+    expect(html).toContain('Illustrative Founder · SchoolingRoot support');
     expect(html).toContain('Reply to the school');
     expect(html).toContain('After sending, set the status to');
     for (const label of ['Start work', 'Mark resolved']) expect(html).toContain(label);

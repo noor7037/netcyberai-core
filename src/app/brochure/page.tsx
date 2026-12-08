@@ -30,10 +30,10 @@ export default function BrochurePage() {
       <section aria-labelledby="brochure-title" className="bg-off-white print:hidden">
         <Container className="flex flex-col gap-4 pt-12">
           <h1 id="brochure-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
-            NetCyberAI brochure
+            SchoolingRoot brochure
           </h1>
           <p className="max-w-3xl text-lg text-slate/70">
-            This is the NetCyberAI brochure as a single printable page. It summarises what the connected school
+            This is the SchoolingRoot brochure as a single printable page. It summarises what the connected school
             platform does for principals, teachers, parents and finance teams. Use the button to print it or save
             it as a PDF from your browser, then share it with your management committee or trust.
           </p>
@@ -52,7 +52,7 @@ export default function BrochurePage() {
             <div aria-hidden="true" className="nca-spectrum-bar h-1.5 rounded-full" />
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt="NetCyberAI" className="h-10 w-auto self-start" />
+              <img src="/brand/wordmark.webp" srcSet="/brand/wordmark.webp 1x, /brand/wordmark@2x.webp 2x" alt="SchoolingRoot" className="h-10 w-auto self-start" />
               <p className="text-sm font-bold text-slate/70">The connected school platform for India</p>
             </header>
 
@@ -60,7 +60,7 @@ export default function BrochurePage() {
               <div className="flex flex-col gap-3 sm:col-span-3">
                 <h2 className="text-2xl font-extrabold text-slate sm:text-3xl">One school record. Every role connected.</h2>
                 <p className="text-slate/70">
-                  NetCyberAI keeps students, guardians, classes, attendance, fees and results in one validated record,
+                  SchoolingRoot keeps students, guardians, classes, attendance, fees and results in one validated record,
                   and turns it into a short WhatsApp update parents actually read. Principals see exceptions early,
                   teachers stop retyping, and families know what was taught today.
                 </p>
@@ -113,7 +113,7 @@ export default function BrochurePage() {
             </div>
 
             <p className="text-xs text-slate/70">
-              Module availability varies while NetCyberAI is in its pilot phase. Ask us which modules are live for
+              Module availability varies while SchoolingRoot is in its pilot phase. Ask us which modules are live for
               your school today.
             </p>
 

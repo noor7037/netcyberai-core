@@ -175,7 +175,7 @@ export function textPdf(documents: readonly (readonly TextBlock[])[], opts: { ti
   objects.push('');
   objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  objects.push(`<< /Producer (NetCyberAI) /Title ${literal(opts.title ?? '')} >>`);
+  objects.push(`<< /Producer (SchoolingRoot) /Title ${literal(opts.title ?? '')} >>`);
   for (const ops of p.pages) {
     const content = ops.join('\n');
     const pageId = objects.length + 1;

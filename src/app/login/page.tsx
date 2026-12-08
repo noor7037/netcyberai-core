@@ -749,7 +749,7 @@ export default function LoginPage() {
               <button type="button" className={linkButton} onClick={() => go({ kind: 'reset_request' })}>
                 Set your password
               </button>
-              . New to NetCyberAI?{' '}
+              . New to SchoolingRoot?{' '}
               <Link href="/get-started" className="font-semibold text-royal underline">
                 Get started
               </Link>
