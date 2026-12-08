@@ -29,7 +29,7 @@ export const FEES_PARTS = {
   },
   async payments(db: PoolClient, who: Who) {
     const summary = await loadFeesSummary(db, who.schoolId);
-    return { totals: await reconcile(db, who.schoolId), overdue: { minor: summary.overdueMinor, count: summary.overdueCount }, lastRun: await lastNightlyRun(db, who.schoolId), receipts: await recentReceipts(db, who.schoolId), mayReverse: office(who.role) };
+    return { totals: await reconcile(db, who.schoolId), overdue: { minor: summary.overdueMinor, count: summary.overdueCount }, dueThisMonth: { minor: summary.dueThisMonthMinor, count: summary.dueThisMonthCount }, lastRun: await lastNightlyRun(db, who.schoolId), receipts: await recentReceipts(db, who.schoolId), mayReverse: office(who.role) };
   },
   async setup(db: PoolClient, who: Who) {
     const classes = (await db.query(`select class_id, name from classes where school_id = $1 order by ${classOrderSql('')}, class_id`, [who.schoolId])).rows;

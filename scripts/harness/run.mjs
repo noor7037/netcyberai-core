@@ -331,6 +331,7 @@ const copilotApprove = async (page) => {
   await page.locator('[data-approve]').click();
   if ((await db.pg.query(`select count(*)::int as n from teaching_notes`)).rows[0].n !== 0) throw new Error('approving the words kept a note before "Keep as my lesson plan"');
   await page.locator('[data-keep]').click();
+  await page.locator('#cp-tab-saved').click();
   await page.locator('[data-notes]').waitFor({ timeout: 15000 });
   const { rows } = await db.pg.query(`select (select count(*)::int from teaching_notes where ai_assisted and approved_by = $1 and body like '%(checked)%') as notes, (select count(*)::int from ai_usage where user_id = $1) as uses`, [PEOPLE.teacher.sub]);
   await db.pg.exec(`delete from teaching_notes; delete from ai_usage;`);
@@ -710,10 +711,10 @@ const feesOneCall = async (page) => {
     if (u.pathname.startsWith('/api/app/fees/') && r.method() === 'GET') seen.push(u.pathname);
   };
   page.on('request', note);
-  await page.reload({ waitUntil: 'networkidle' });
+  // C578: the fee screens are tabs; Dues holds the summary strip and the recovery list (the bank list is on Payments).
+  await page.goto(new URL('/app/fees?tab=dues', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-fee-overdue]').waitFor({ timeout: 20000 });
   await page.locator('[data-recovery]').waitFor({ timeout: 20000 });
-  await page.locator('[data-bank]').waitFor({ timeout: 20000 });
   page.off('request', note);
   feesCalls = seen;
 };
@@ -973,7 +974,10 @@ const parentsScreen = async (page) => {
   parentTouched = (await db.pg.query(`select parent_id, preferred_language from parents where school_id = $1 and name = $2 order by parent_id limit 1`, [SCHOOL, name])).rows[0];
   await page.selectOption('#guardian-language', 'hi');
   await page.locator('[data-guardian-language="hi"]').waitFor({ timeout: 20000 });
-  parentsSeen = { purposes: await page.locator('[data-guardian-child]').first().locator('[data-consent]').count(), requests: await page.locator('[data-guardian-requests]').count() };
+  const purposes = await page.locator('[data-guardian-child]').first().locator('[data-consent]').count();
+  // The data requests are their own tab on the guardian (C578).
+  await page.locator('[data-tab="requests"]').click();
+  parentsSeen = { purposes, requests: await page.locator('[data-guardian-requests]').count() };
 };
 const parentsScreenDone = async () => {
   const now = (await db.pg.query(`select preferred_language from parents where parent_id = $1`, [parentTouched.parent_id])).rows[0].preferred_language;
@@ -1133,14 +1137,17 @@ const parentAiScreen = async (page) => {
   await db.pg.query(`insert into whatsapp_templates (school_id, template_name, version, language, body, variables, billing_category, stale_after_minutes, status, meta_template_id) values (null, 'home_help', 1, 'en', '{{school}}: What you can do at home for {{child}}. {{answer}}', '{school,child,answer}', 'utility', 1440, 'approved', 'harness-7n')`);
   await db.pg.query(`insert into pulse_messages (school_id, class_id, topic, body_en, body_hi, body_hinglish, sent_on, status, created_by) select $1, c.class_id, 'Fractions (harness 7n)', 'x', 'हिन्दी', 'x', (now() at time zone 'Asia/Kolkata')::date, 'ready', $2 from classes c where c.school_id = $1 and c.name = '5-A'`, [SCHOOL, PEOPLE.principal.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#pai-tab-new').click();
   await page.locator('[data-parent-ai-new]').waitFor({ timeout: 20000 });
   await page.locator('#parent-ai-guardian').fill('Example');
   await page.locator('[data-parent-ai-guardian]').first().click();
   await page.locator('[data-parent-ai-draft]').click();
+  await page.locator('#pai-tab-waiting').click();
   await page.locator('[data-answer="draft"]').waitFor({ timeout: 20000 });
   const sentAsDraft = (await db.pg.query(`select count(*)::int as n from communication_log where dedupe_key like 'parent-ai:%'`)).rows[0].n;
   const cited = await page.locator('[data-answer="draft"] [data-answer-sources] li').count();
   await page.locator('[data-answer-approve]').click();
+  await page.locator('#pai-tab-sent').click();
   await page.locator('[data-answer="sent"]').waitFor({ timeout: 20000 });
   parentAiSeen = { sentAsDraft, cited: cited > 0 };
 };
@@ -1245,6 +1252,8 @@ const staffLeave = async (page) => {
   await page.locator('[data-leave-refuse]').first().click();
   await page.waitForFunction(() => document.querySelectorAll('[data-leave-waiting-row="theirs"]').length === 0, null, { timeout: 20000 });
   // The school admin phoned in this morning: recorded, and approved at once in the principal's name.
+  // C578: the form to record leave opens from its button.
+  await page.locator('[data-leave-record-open]').click();
   await page.selectOption('#leave-record-who', PEOPLE.office.sub);
   await page.locator('#leave-record-from').fill(await leaveDay(0));
   await page.locator('#leave-record-reason').fill('Phoned in unwell this morning.');
@@ -1288,6 +1297,7 @@ const accountLeave = async (page) => {
   // An earlier request, already answered by the principal.
   await putLeave(PEOPLE.teacher.sub, 20, 21, 'casual', 'A wedding in the family.', PEOPLE.principal.sub);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-tab-link="leave"]').click();
   await page.locator('[data-my-leave]').waitFor({ timeout: 20000 });
   const sendNeedsDaysAndReason = await page.locator('[data-my-leave-send]').isDisabled();
   await page.locator('#my-leave-from').fill(await leaveDay(5));
@@ -1321,12 +1331,15 @@ const accountLeaveDone = async () => {
 // principal is the only one who decides leave, and nobody decides their own. "My leave" must say so, and say what
 // changes it. The account is switched back on after, whatever happened.
 let aloneLeaveSeen = null;
+// C578: the AI tools keep their parts in tabs; a step that reads several parts shows them all at once.
+const showAllPanels = (page) => page.evaluate(() => document.querySelectorAll('[data-ai-panel]').forEach((p) => { p.hidden = false; p.classList.remove('hidden'); p.classList.add('flex'); }));
 const accountLeaveAlone = async (page) => {
   await clearLeave();
   await db.pg.query(`update users set is_active = false where user_id = $1`, [PEOPLE.office.sub]);
   await page.reload({ waitUntil: 'networkidle' });
   // The words are folded under the ⓘ beside "My leave" (C235-C), in the page but hidden: open it, as a reader would, so
   // they are on the picture.
+  await page.locator('[data-tab-link="leave"]').click();
   const how = page.locator('[data-my-leave-how]');
   await how.waitFor({ state: 'attached', timeout: 20000 });
   const tip = await page.locator('[data-info-panel]:has([data-my-leave-how])').getAttribute('id');
@@ -2512,11 +2525,14 @@ const earlyWarningScreen = async (page) => {
     set session_replication_role = origin;`);
   earlyWarningBefore = { sending: await sendingRows(), audit: await earlyWarningAudit() };
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#ew-tab-check').click();
   await page.locator('[data-ew-check-now]').waitFor({ timeout: 20000 });
   const openBeforeCheck = await page.locator('[data-ew-flag="open"]').count();
   await page.locator('[data-ew-check-now]').click();
+  await page.locator('#ew-tab-flags').click();
   const flag = page.locator('[data-ew-flag="open"]', { hasText: 'Aarav Example A' });
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   const checkNote = await page.locator('[data-ew-note]').getAttribute('data-ew-note');
   // Why this: what the flag rests on, the rule and its version.
   await flag.locator('[data-ew-why] summary').click();
@@ -2609,6 +2625,7 @@ const earlyWarningTeacher = async (page) => {
   await page.locator('[data-early-warning="teacher"]').waitFor({ timeout: 20000 });
   const flag = page.locator('[data-ew-flag="open"]').first();
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   await flag.locator('[data-ew-why] summary').click();
   await flag.locator('[data-ew-add-open]').click();
   await flag.locator('[data-ew-kind]').selectOption('extra_help');
@@ -2717,6 +2734,7 @@ const accountLeaveSelf = async (page) => {
   ownLeaveAuditBefore = await countWhere(`audit_log where event_action = 'leave.self_recorded'`);
   await db.pg.query(`update users set is_active = false where user_id = $1`, [PEOPLE.office.sub]);
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-tab-link="leave"]').click();
   const button = page.locator('[data-my-leave-self]');
   await button.waitFor({ timeout: 20000 });
   const why = await page.locator('[data-my-leave-self-why]').innerText();
@@ -3157,6 +3175,8 @@ const examsPutBackOnly = async () => {
 const settingsExams = async (page) => {
   await examsOn();
   await page.reload({ waitUntil: 'networkidle' });
+  // C578: Settings opens on a home page; each module's rules are under ?tab=rules&module=<id>.
+  await page.goto(new URL('/app/settings?tab=rules&module=exams', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-settings-module="exams"]').scrollIntoViewIfNeeded();
 };
 // AM-5 (C351): "Tell parents on WhatsApp" on a published class's result. The AI-marked 5-A paper published, the
@@ -3653,7 +3673,7 @@ const examsPutBack = async () => {
 let examsMadeSeen = null;
 const examsMake = async (page) => {
   await examsFixture();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   await page.locator('#exam-name').fill('Half-yearly (harness)');
   await page.locator('#exam-term').selectOption('Term 1');
@@ -3669,11 +3689,14 @@ const examsMake = async (page) => {
   await page.locator('[data-exam-make-save]').click();
   await page.locator('[data-exams-note="ok"]').waitFor({ timeout: 20000 });
   await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
-  examsMadeSeen = {
-    exams: await page.locator('[data-exam]').count(),
-    waiting: await page.locator('[data-to-enter]').count(),
-    englishEntered: await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered'),
-  };
+  const exams = await page.locator('[data-exam]').count();
+  const waiting = await page.locator('[data-to-enter]').count();
+  // A paper's own state shows on its exam's Papers step (C578: one exam opens on its steps).
+  await page.goto(new URL(`/app/exams?exam=${X_EXAM}&step=papers`, page.url()).href, { waitUntil: 'networkidle' });
+  const englishEntered = await page.locator(`[data-paper="${X_ENGLISH}"]`).getAttribute('data-paper-entered', { timeout: 20000 });
+  examsMadeSeen = { exams, waiting, englishEntered };
+  await page.goto(new URL('/app/exams', page.url()).href, { waitUntil: 'networkidle' });
+  await page.locator('[data-exam] h3', { hasText: 'Half-yearly (harness)' }).waitFor({ timeout: 20000 });
   await page.evaluate(() => window.scrollTo(0, 0));
 };
 const examsMakeDone = async () => {
@@ -4328,10 +4351,13 @@ const earlyWarningMarks = async (page) => {
   await earlyWarningMarksFixture();
   ewmBefore = { sending: await sendingRows() };
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#ew-tab-check').click();
   await page.locator('[data-ew-check-now]').waitFor({ timeout: 20000 });
   await page.locator('[data-ew-check-now]').click();
+  await page.locator('#ew-tab-flags').click();
   const flag = page.locator('[data-ew-flag="open"]', { hasText: 'Aarav Example A' });
   await flag.waitFor({ timeout: 20000 });
+  await showAllPanels(page);
   await flag.locator('[data-ew-why] summary').click();
   await page.locator('[data-ew-rule-now] summary').click();
   const why = await flag.locator('[data-ew-evidence="marks"]').innerText();
@@ -7260,7 +7286,7 @@ let aj2Made = null;
 const aj2ExamMake = async (page) => {
   await examsFixture();
   await aj2SeedTypes();
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.goto(new URL('/app/exams?make=1', page.url()).href, { waitUntil: 'networkidle' });
   await page.locator('[data-exam-make]').waitFor({ timeout: 20000 });
   const offered = await page.locator('#exam-type option').allTextContents();
   await page.locator('#exam-name').fill('Olympiad (harness)');
@@ -7592,7 +7618,7 @@ const SCREENS = [
   // p5-8a begin
   // p5-8a end
   // p5-8b begin
-  ['principal', 'app-staff-leave', '/app/staff', staffLeave, staffLeaveDone],
+  ['principal', 'app-staff-leave', '/app/staff?tab=leave', staffLeave, staffLeaveDone],
   ['teacher', 'app-account-leave', '/app/account', accountLeave, accountLeaveDone],
   ['principal', 'app-account-leave-alone', '/app/account', accountLeaveAlone, accountLeaveAloneDone],
   // p5-8b end
@@ -7657,7 +7683,7 @@ const SCREENS = [
   // c210-rls end
   // c210-leave begin
   ['principal', 'app-account-leave-self', '/app/account', accountLeaveSelf, accountLeaveSelfDone],
-  ['principal', 'app-staff-leave-releases', '/app/staff', staffLeaveReleases, staffLeaveReleasesDone],
+  ['principal', 'app-staff-leave-releases', '/app/staff?tab=leave', staffLeaveReleases, staffLeaveReleasesDone],
   ['teacher', 'teacher-my-day-released', '/app/my-day', releasedShownAt('[data-today-card="covers-released"]', ['2 covers you had were released: the teacher is back', 'See your covers']), releasedShownDone('[data-today-card="covers-released"]')],
   ['teacher', 'teacher-proxy-released', '/app/proxy', releasedShownAt('[data-proxy-released]', ['Covers released', 'Period 4 · 6-A · English: released', 'Period 5 · 6-A · Mathematics: released']), releasedShownDone('[data-proxy-released]')],
   // c210-leave end

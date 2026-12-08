@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import type { MessageKey } from '@/lib/i18n';
 import { TWIN_KINDS, type TwinKind, type TwinResult } from '@/lib/twin/rules';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import { QuestionCard, type TwinOptions } from './QuestionCard';
 import { ResultCard } from './ResultCard';
 
@@ -52,8 +53,18 @@ export function TwinView() {
   const earlier = data.runs.filter((r) => r.runId !== latest?.runId);
   return (
     <div lang={lang} data-twin={data.runs.length === 0 ? 'empty' : 'ready'} className="flex flex-col gap-4 text-sm text-slate">
-      <p className="max-w-prose">{t('twin.intro')}</p>
       {error && <p role="alert" data-twin-error className="rounded-md border border-red-800/30 px-3 py-2 font-semibold text-red-800">{error}</p>}
+      <AiToolShell
+        id="twin"
+        line={t('c578i.line.twin')}
+        label={t('c578i.tabs.twin')}
+        stats={[
+          { id: 'asked', label: t('c578i.twin.asked'), value: data.runs.length, tab: 'past' },
+          ...(data.runs[0] ? [{ id: 'last', label: t('c578i.twin.last'), value: dayWords(lang, data.runs[0].createdAt), tab: 'past' }] : []),
+        ]}
+        tabs={[
+          { id: 'ask', label: t('c578i.twin.askTab'), content: (
+            <>
       <div className="grid min-w-0 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {TWIN_KINDS.map((kind) => (
           <QuestionCard key={kind} kind={kind} options={data.options} busy={busy === kind} onAsk={(body) => void ask(kind, body)} />
@@ -61,14 +72,15 @@ export function TwinView() {
       </div>
 
       {latest && <ResultCard result={latest.result} />}
-
-      {data.runs.length === 0 && !latest ? (
+      {data.runs.length === 0 && !latest && (
         <div data-empty="twin" className="flex flex-col gap-1 rounded-xl border border-dashed border-slate/20 bg-white p-5">
           <p className="text-base font-bold text-slate">{t('twin.empty.title')}</p>
           <p className="max-w-prose">{t('twin.empty.text')}</p>
         </div>
-      ) : (
-        earlier.length > 0 && (
+      )}
+            </>
+          ) },
+          { id: 'past', label: t('twin.past.title'), count: earlier.length, content: earlier.length > 0 ? (
           <section data-twin-history className="flex flex-col gap-2">
             <h2 className="text-base font-extrabold text-slate">{t('twin.past.title')}</h2>
             <ul className="flex flex-col gap-2">
@@ -87,8 +99,10 @@ export function TwinView() {
               ))}
             </ul>
           </section>
-        )
-      )}
+          ) : <p className="rounded-md bg-off-white px-3 py-2">{t('c578i.twin.noPast')}</p> },
+          { id: 'how', label: t('c578i.tab.how'), content: <p className="max-w-prose">{t('twin.intro')}</p> },
+        ]}
+      />
     </div>
   );
 }

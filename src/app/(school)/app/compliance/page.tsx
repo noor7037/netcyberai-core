@@ -24,7 +24,7 @@ import { getLang } from '@/lib/i18n/server';
 // C232 part B): when it started, as whom, when it ended (or its time limit),
 // and why. Row level security lets a school read only the viewings of its
 // own school (impersonation_visible_to_target_school); nothing here widens it.
-export default async function CompliancePage({ searchParams }: { searchParams?: { tab?: string } } = {}) {
+export default async function CompliancePage({ searchParams = {} }: { searchParams?: { tab?: string } }) {
   const off = await moduleOffReason('compliance');
   if (off) return <ModuleOffPage moduleId="compliance" reason={off} />;
   const session = await getServerSession();

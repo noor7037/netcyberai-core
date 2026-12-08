@@ -22,6 +22,7 @@ export function FeesSummaryStrip() {
   const [overdue, setOverdue] = useState<{ minor: number; count: number } | null>(null);
   const [lastRun, setLastRun] = useState<LastRun | null>(null);
   const [families, setFamilies] = useState<number | null>(null);
+  const [month, setMonth] = useState<{ minor: number; count: number } | null>(null);
 
   const load = useCallback(async () => {
     const [p, r] = await Promise.all([getPayments().catch(() => null), getRecovery().catch(() => null)]);
@@ -31,6 +32,7 @@ export function FeesSummaryStrip() {
       setTotals(pb.totals);
       setOverdue(pb.overdue ?? null);
       setLastRun(pb.lastRun ?? null);
+      setMonth(pb.dueThisMonth ?? null);
     }
     if (rb) setFamilies(Array.isArray(rb.followUps) ? rb.followUps.length : null);
   }, [getPayments, getRecovery]);
@@ -46,9 +48,12 @@ export function FeesSummaryStrip() {
   const nightly = lastRun ? t(lastRun.problems > 0 ? 'pay.nightly.problem' : 'pay.nightly', { date: lastRun.runDate, count: lastRun.markedOverdue, late: lastRun.lateFeesRaised }) : t('pay.nightly.none');
   return (
     <section lang={lang} data-fee-totals aria-label={t('c578h.fee.strip')} className="flex flex-col gap-2">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Link href="/app/fees?tab=dues" className={LINK}>
           <StatTile className="h-full" icon="chart" tone="amber" label={t('pay.totals.balance')} value={`₹${minorToRupees(totals.balanceMinor)}`} valueAttrs={{ 'data-fee-balance': '' }} />
+        </Link>
+        <Link href="/app/fees?tab=dues" className={LINK}>
+          <StatTile className="h-full" icon="calendar" tone="sapphire" label={t('c578h.fee.month')} value={month ? `₹${minorToRupees(month.minor)}` : '—'} valueAttrs={{ 'data-fee-month': '' }} note={month ? t('c578h.fee.monthCount', { count: month.count }) : undefined} />
         </Link>
         <Link href="/app/fees?tab=payments" className={LINK}>
           <StatTile className="h-full" icon="check" tone="emerald" label={t('pay.totals.paid')} value={`₹${minorToRupees(totals.paidMinor)}`} note={t('c578h.fee.ofTotal', { amount: minorToRupees(totals.netMinor) })} />

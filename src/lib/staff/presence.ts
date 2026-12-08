@@ -35,8 +35,16 @@ const num = (v: unknown) => Number(v ?? 0);
 
 // ---- the school's switch, point and radius --------------------------------------------
 
+// How the school takes staff attendance (C578): 'location', each person's own check-in at the school's point (C572);
+// 'register', the office marks each person's day and nobody checks in.
+export type PresenceMode = 'location' | 'register';
+export const PRESENCE_MODES: readonly PresenceMode[] = ['location', 'register'];
+// The reason written on a day marked in the office's register (the database asks every office row for one).
+export const REGISTER_REASON = 'Marked in the office register';
+
 export type PresenceConfig = {
   enabled: boolean;
+  mode: PresenceMode;
   loginGate: boolean;
   pinned: boolean;
   point: { lat: number; lng: number } | null;
@@ -44,29 +52,32 @@ export type PresenceConfig = {
   trackingFrom: string | null;
   closedThrough: string | null;
 };
-const OFF: PresenceConfig = { enabled: false, loginGate: false, pinned: false, point: null, radiusM: 100, trackingFrom: null, closedThrough: null };
+const OFF: PresenceConfig = { enabled: false, mode: 'location', loginGate: false, pinned: false, point: null, radiusM: 100, trackingFrom: null, closedThrough: null };
 
 export async function loadConfig(db: Sql, schoolId: string): Promise<PresenceConfig> {
   const r = (await db.query(
-    `select enabled, login_gate, point_lat, point_lng, radius_m, tracking_from::text as tracking_from, closed_through::text as closed_through from staff_presence_config where school_id = $1`,
+    `select enabled, mode, login_gate, point_lat, point_lng, radius_m, tracking_from::text as tracking_from, closed_through::text as closed_through from staff_presence_config where school_id = $1`,
     [schoolId]
   )).rows[0];
   if (!r) return OFF;
   const pinned = r.point_lat !== null && r.point_lng !== null;
   return {
-    enabled: Boolean(r.enabled), loginGate: Boolean(r.login_gate), pinned, point: pinned ? { lat: num(r.point_lat), lng: num(r.point_lng) } : null,
+    enabled: Boolean(r.enabled), mode: r.mode === 'register' ? 'register' : 'location', loginGate: Boolean(r.login_gate), pinned, point: pinned ? { lat: num(r.point_lat), lng: num(r.point_lng) } : null,
     radiusM: num(r.radius_m), trackingFrom: r.tracking_from ?? null, closedThrough: r.closed_through ?? null,
   };
 }
-// Live for the school: switched on, with its point pinned (the database holds that a switch needs a point).
-export const presenceActive = (c: PresenceConfig) => c.enabled && c.pinned && c.point !== null;
+// Live for the school: switched on, by the office's register, or by check-in with its point pinned (the database holds
+// that check-in needs a point).
+export const presenceActive = (c: PresenceConfig) => c.enabled && (c.mode === 'register' || (c.pinned && c.point !== null));
+// The person's own check-in (and check-out, and the sign-in gate): only when the school takes attendance by location.
+export const selfMarking = (c: PresenceConfig) => presenceActive(c) && c.mode === 'location';
 // For payroll and the screens: is staff presence on for this school?
 export async function presenceEnabled(db: Sql, schoolId: string): Promise<boolean> {
   return presenceActive(await loadConfig(db, schoolId));
 }
 
-export type ConfigInput = { lat: number; lng: number; radiusM: number; enabled: boolean; loginGate: boolean };
-export type ConfigSaved = { ok: true } | { ok: false; reason: 'not_allowed' | 'point' | 'radius' | 'needs_point' };
+export type ConfigInput = { lat: number; lng: number; radiusM: number; enabled: boolean; loginGate: boolean; mode: PresenceMode };
+export type ConfigSaved = { ok: true } | { ok: false; reason: 'not_allowed' | 'point' | 'radius' | 'needs_point' | 'mode' };
 
 // The principal (or school admin) pins the school's point, sets the radius and turns the feature on or off; Control
 // edits the same row later (`by`: the platform person; the audit row says so). The point is the SCHOOL'S.
@@ -77,28 +88,31 @@ export async function saveConfig(db: Sql, actor: { schoolId: string; userId: str
   if (point !== null && !(Number.isFinite(point.lat) && Number.isFinite(point.lng) && point.lat >= -90 && point.lat <= 90 && point.lng >= -180 && point.lng <= 180)) return { ok: false, reason: 'point' };
   const radiusM = input.radiusM ?? before.radiusM;
   if (!Number.isInteger(radiusM) || radiusM < RADIUS_MIN || radiusM > RADIUS_MAX) return { ok: false, reason: 'radius' };
+  const mode = input.mode ?? before.mode;
+  if (!PRESENCE_MODES.includes(mode)) return { ok: false, reason: 'mode' };
   const enabled = input.enabled ?? before.enabled;
-  const loginGate = enabled && (input.loginGate ?? before.loginGate);
-  if (enabled && point === null) return { ok: false, reason: 'needs_point' };
+  // The sign-in gate reads the location: it is never on for the register.
+  const loginGate = enabled && mode === 'location' && (input.loginGate ?? before.loginGate);
+  if (enabled && mode === 'location' && point === null) return { ok: false, reason: 'needs_point' };
   // The first day of the stretch the school is tracked: each switch-on starts one today, so nothing before today is
   // ever marked absent for a time the feature was off.
   const switchedOn = enabled && !before.enabled;
   const trackingFrom = switchedOn ? today : before.trackingFrom ?? (enabled ? today : null);
   const pinnedNow = input.lat !== undefined;
   await db.query(
-    `insert into staff_presence_config (school_id, enabled, login_gate, point_lat, point_lng, radius_m, tracking_from, closed_through, pinned_by, pinned_at, updated_at)
-     values ($1, $2, $3, $4, $5, $6, $7::date, case when $8::boolean then $9::date end, case when $10::boolean and $11::boolean then $12::uuid end, case when $10::boolean then now() end, now())
-     on conflict (school_id) do update set enabled = excluded.enabled, login_gate = excluded.login_gate, point_lat = excluded.point_lat, point_lng = excluded.point_lng, radius_m = excluded.radius_m,
+    `insert into staff_presence_config (school_id, enabled, login_gate, point_lat, point_lng, radius_m, tracking_from, closed_through, pinned_by, pinned_at, updated_at, mode)
+     values ($1, $2, $3, $4, $5, $6, $7::date, case when $8::boolean then $9::date end, case when $10::boolean and $11::boolean then $12::uuid end, case when $10::boolean then now() end, now(), $13)
+     on conflict (school_id) do update set enabled = excluded.enabled, mode = excluded.mode, login_gate = excluded.login_gate, point_lat = excluded.point_lat, point_lng = excluded.point_lng, radius_m = excluded.radius_m,
        tracking_from = excluded.tracking_from,
        closed_through = case when $8::boolean then $9::date else staff_presence_config.closed_through end,
        pinned_by = case when $10::boolean and $11::boolean then excluded.pinned_by else staff_presence_config.pinned_by end,
        pinned_at = case when $10::boolean then now() else staff_presence_config.pinned_at end, updated_at = now()`,
-    [actor.schoolId, enabled, loginGate, point?.lat ?? null, point?.lng ?? null, radiusM, trackingFrom, switchedOn, plusDays(today, -1), pinnedNow, actor.role !== 'platform', actor.userId]
+    [actor.schoolId, enabled, loginGate, point?.lat ?? null, point?.lng ?? null, radiusM, trackingFrom, switchedOn, plusDays(today, -1), pinnedNow, actor.role !== 'platform', actor.userId, mode]
   );
   await writeAuditLog(db, {
     schoolId: actor.schoolId, actorUserId: actor.role === 'platform' ? null : actor.userId, actorRole: actor.role === 'platform' ? null : actor.role, eventAction: 'staff_presence.config_changed', targetType: 'staff_presence_config', targetId: actor.schoolId,
-    beforeState: { enabled: before.enabled, loginGate: before.loginGate, radiusM: before.radiusM, pinned: before.pinned },
-    afterState: { enabled, loginGate, radiusM, pinned: point !== null, pointChanged: pinnedNow, ...(actor.role === 'platform' ? { by: 'platform', platformUserId: actor.userId } : {}) },
+    beforeState: { enabled: before.enabled, mode: before.mode, loginGate: before.loginGate, radiusM: before.radiusM, pinned: before.pinned },
+    afterState: { enabled, mode, loginGate, radiusM, pinned: point !== null, pointChanged: pinnedNow, ...(actor.role === 'platform' ? { by: 'platform', platformUserId: actor.userId } : {}) },
   });
   return { ok: true };
 }
@@ -191,7 +205,7 @@ export async function todayFor(db: Sql, actor: Actor, now: Date = new Date()): P
   const tz = await schoolTimezone(db, actor.schoolId);
   const { date } = localParts(now, tz);
   const base = { date, status: null, firstInAt: null, lastOutAt: null, radiusM: cfg.radiusM, workingDay: true, startTime: 0 };
-  if (!presenceActive(cfg) || !PRESENCE_ROLES.includes(actor.role)) return { ...base, state: 'off' };
+  if (!selfMarking(cfg) || !PRESENCE_ROLES.includes(actor.role)) return { ...base, state: 'off' };
   const rules = await dayRules(db, actor.schoolId);
   const calendar = await schoolCalendar(db, actor.schoolId);
   const common = { ...base, workingDay: isWorkingDay(calendar as Calendar, date), startTime: rules.startMin };
@@ -226,7 +240,7 @@ async function refuse(db: Sql, actor: Actor, kind: Kind, verdict: Verdict, date:
 
 export async function checkIn(db: Sql, actor: Actor, geo: Geo, now: Date = new Date()): Promise<Marked> {
   const cfg = await loadConfig(db, actor.schoolId);
-  if (!presenceActive(cfg)) return { ok: false, reason: 'not_active' };
+  if (!selfMarking(cfg)) return { ok: false, reason: 'not_active' };
   if (!PRESENCE_ROLES.includes(actor.role)) return { ok: false, reason: 'not_staff' };
   if (!(await hasConsent(db, actor.schoolId, actor.userId))) return { ok: false, reason: 'no_consent' };
   const tz = await schoolTimezone(db, actor.schoolId);
@@ -250,7 +264,7 @@ export async function checkIn(db: Sql, actor: Actor, geo: Geo, now: Date = new D
 // The time of leaving, written on the person's own day. `kind`: the button ('out') or the sign-out ('logout').
 async function writeOut(db: Sql, actor: Actor, kind: 'out' | 'logout', geo: Geo, now: Date): Promise<Marked> {
   const cfg = await loadConfig(db, actor.schoolId);
-  if (!presenceActive(cfg)) return { ok: false, reason: 'not_active' };
+  if (!selfMarking(cfg)) return { ok: false, reason: 'not_active' };
   if (!PRESENCE_ROLES.includes(actor.role)) return { ok: false, reason: 'not_staff' };
   if (!(await hasConsent(db, actor.schoolId, actor.userId))) return { ok: false, reason: 'no_consent' };
   const tz = await schoolTimezone(db, actor.schoolId);
@@ -281,7 +295,7 @@ export type SignInVerdict = { allow: true } | { allow: false; code: 'location_ne
 export async function gateSignIn(db: Sql, actor: Actor, geo: Geo | null, now: Date = new Date()): Promise<SignInVerdict> {
   if (!PRESENCE_ROLES.includes(actor.role)) return { allow: true };
   const cfg = await loadConfig(db, actor.schoolId);
-  if (!presenceActive(cfg) || !cfg.loginGate) return { allow: true };
+  if (!selfMarking(cfg) || !cfg.loginGate) return { allow: true };
   if (!(await hasConsent(db, actor.schoolId, actor.userId))) return { allow: true };
   const { date } = localParts(now, await schoolTimezone(db, actor.schoolId));
   if (!geo) {
@@ -302,7 +316,7 @@ export async function gateSignIn(db: Sql, actor: Actor, geo: Geo | null, now: Da
 export async function noteSignOut(db: Sql, actor: Actor, geo: Geo | null, now: Date = new Date()): Promise<'checked_out' | 'not_counted' | 'nothing'> {
   if (!PRESENCE_ROLES.includes(actor.role) || !geo) return 'nothing';
   const cfg = await loadConfig(db, actor.schoolId);
-  if (!presenceActive(cfg)) return 'nothing';
+  if (!selfMarking(cfg)) return 'nothing';
   const done = await writeOut(db, actor, 'logout', geo, now);
   return done.ok ? 'checked_out' : done.reason === 'outside' || done.reason === 'accuracy' || done.reason === 'spoofed' ? 'not_counted' : 'nothing';
 }
@@ -317,7 +331,8 @@ export async function correctDay(db: Sql, actor: Actor, input: { userId: string;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || Number.isNaN(Date.parse(`${input.date}T00:00:00Z`)) || input.date > today || input.date < plusDays(today, -62)) return { ok: false, reason: 'date' };
   if (cfg.trackingFrom !== null && input.date < cfg.trackingFrom) return { ok: false, reason: 'before_tracking' };
   if (!['present', 'late', 'absent', 'on_leave'].includes(input.status)) return { ok: false, reason: 'status' };
-  const reason = oneLine(input.reason);
+  // A day marked in the register needs no words of its own; a correction of a check-in says why.
+  const reason = oneLine(input.reason) || (cfg.mode === 'register' ? REGISTER_REASON : '');
   if (!reason || reason.length > REASON_MAX) return { ok: false, reason: 'reason' };
   const person = (await db.query(`select 1 from users where school_id = $1 and user_id = $2 and is_active and role::text = any($3::text[])`, [actor.schoolId, input.userId, [...PRESENCE_ROLES]])).rows[0];
   if (!person) return { ok: false, reason: 'person' };
@@ -512,6 +527,8 @@ export async function closeDays(db: Sql, schoolId: string, now: Date = new Date(
     const statuses: string[] = [];
     for (const u of staff) {
       if (have.has(u.user_id) || localParts(new Date(u.created_at), tz).date > date) continue;
+      // The register: a day the office has not marked stays not marked (never absent, so no pay is cut for it).
+      if (!away.has(u.user_id) && cfg.mode === 'register') continue;
       ids.push(u.user_id);
       statuses.push(away.has(u.user_id) ? 'on_leave' : 'absent');
     }

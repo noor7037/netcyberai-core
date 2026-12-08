@@ -119,17 +119,10 @@ export function AgentView({ lang, scan = false }: { lang: string; scan?: boolean
   const waiting = requests.filter((r) => r.status === 'ready');
   const done = requests.filter((r) => r.status !== 'ready');
   return (
-    <div className="flex flex-col gap-4" lang={lang}>
-      {scan && photos.length === 0 && (
-        <section aria-label={w.scanTitle} data-scan-card className="flex flex-col gap-3 rounded-xl border-2 border-royal bg-white p-4">
-          <h2 className="text-lg font-semibold text-slate">{w.scanTitle}</h2>
-          <p className="text-base text-slate">{w.scanSay}</p>
-          <button type="button" disabled={busy} onClick={() => fileInput.current?.click()} className="min-h-[56px] rounded-lg bg-royal px-5 text-base font-semibold text-white disabled:opacity-50">
-            📷 {w.scanTake}
-          </button>
-          <a href="/app/students/read-register" className="inline-flex min-h-[44px] items-center text-base font-semibold text-sapphire underline">{w.scanRegister}</a>
-        </section>
-      )}
+    <div className="flex min-w-0 flex-col gap-4" lang={lang} data-ai-tool="ask">
+      <p data-ai-line className="max-w-3xl rounded-xl bg-sapphire/5 px-4 py-3 text-sm font-medium text-slate">{w.line}</p>
+      <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+        <div className="flex min-w-0 flex-col gap-4 empty:hidden lg:col-start-2 lg:row-start-1">
       {waiting.length > 0 && (
         <section aria-label={w.ready} className="flex flex-col gap-2">
           {waiting.map((r) => (
@@ -141,6 +134,18 @@ export function AgentView({ lang, scan = false }: { lang: string; scan?: boolean
         </section>
       )}
 
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      {scan && photos.length === 0 && (
+        <section aria-label={w.scanTitle} data-scan-card className="flex flex-col gap-3 rounded-xl border-2 border-royal bg-white p-4">
+          <h2 className="text-lg font-semibold text-slate">{w.scanTitle}</h2>
+          <p className="text-base text-slate">{w.scanSay}</p>
+          <button type="button" disabled={busy} onClick={() => fileInput.current?.click()} className="min-h-[56px] rounded-lg bg-royal px-5 text-base font-semibold text-white disabled:opacity-50">
+            📷 {w.scanTake}
+          </button>
+          <a href="/app/students/read-register" className="inline-flex min-h-[44px] items-center text-base font-semibold text-sapphire underline">{w.scanRegister}</a>
+        </section>
+      )}
       {messages.length > 0 && (
         <button type="button" onClick={() => void startNewChat()} disabled={busy} className="ml-auto min-h-[44px] rounded-full border-2 border-royal px-4 text-sm font-semibold text-royal disabled:opacity-50">
           + {w.newChat}
@@ -245,6 +250,8 @@ export function AgentView({ lang, scan = false }: { lang: string; scan?: boolean
         </div>
       </form>
 
+        </div>
+        <div className="flex min-w-0 flex-col gap-4 empty:hidden lg:col-start-2 lg:row-start-2">
       {done.length > 0 && (
         <section className="flex flex-col gap-1">
           <h2 className="text-sm font-semibold text-slate">{w.requests}</h2>
@@ -256,6 +263,8 @@ export function AgentView({ lang, scan = false }: { lang: string; scan?: boolean
           ))}
         </section>
       )}
+        </div>
+      </div>
     </div>
   );
 }

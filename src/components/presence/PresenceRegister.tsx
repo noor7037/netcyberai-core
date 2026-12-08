@@ -21,7 +21,7 @@ import { DayKey, PresenceMonthGrid } from './PresenceMonthGrid';
 
 type Day = { today: string; date: string; people: RegisterPerson[]; counts: TodayCounts; active: boolean; working: boolean; trackingFrom: string | null };
 type Month = MonthRegister & { today: string };
-type Config = { enabled: boolean; loginGate: boolean; pinned: boolean; radiusM: number; office: boolean; point: { lat: number; lng: number } | null };
+type Config = { enabled: boolean; mode: 'location' | 'register'; loginGate: boolean; pinned: boolean; radiusM: number; office: boolean; point: { lat: number; lng: number } | null };
 type Note = { ok: boolean; text: string } | null;
 type Bucket = 'in' | 'late' | 'notin' | 'leave';
 export type CoverSummary = { open: number; total: number } | null;
@@ -227,7 +227,7 @@ export function PresenceRegister({ initialShow, initialMonth, cover }: { initial
 
             <ul className={`${CARD} flex flex-col divide-y divide-slate/10 py-1`}>
               {shown.map((p) => (
-                <PersonRow key={p.userId} person={p} date={day.date} time={time} active={day.active} onChanged={() => loadDay(day.date)} setNote={setNote} />
+                <PersonRow key={p.userId} person={p} date={day.date} time={time} active={day.active} register={config?.mode === 'register'} onChanged={() => loadDay(day.date)} setNote={setNote} />
               ))}
               {shown.length === 0 && <li className="py-3">{t('pres.reg.none')}</li>}
             </ul>
@@ -277,7 +277,7 @@ export function PresenceRegister({ initialShow, initialMonth, cover }: { initial
 }
 
 // One person on the list: a chip for their state, when they checked in and how, and the office's two tools for them.
-function PersonRow({ person, date, time, active, onChanged, setNote }: { person: RegisterPerson; date: string; time: (iso: string | null) => string; active: boolean; onChanged: () => void; setNote: (n: Note) => void }) {
+function PersonRow({ person, date, time, active, register = false, onChanged, setNote }: { person: RegisterPerson; date: string; time: (iso: string | null) => string; active: boolean; register?: boolean; onChanged: () => void; setNote: (n: Note) => void }) {
   const { t } = useT();
   const [open, setOpen] = useState<'tools' | 'correct' | 'override' | null>(null);
   const [status, setStatus] = useState('present');
@@ -319,14 +319,24 @@ function PersonRow({ person, date, time, active, onChanged, setNote }: { person:
         <p className="min-w-0 text-slate">
           {detail.join(' · ')}
           {how && <span className="text-slate/70">{` · ${how}`}</span>}
-          {active && !person.consented && <span className="block text-slate/70">{t('pres.reg.noConsent')}</span>}
+          {active && !register && !person.consented && <span className="block text-slate/70">{t('pres.reg.noConsent')}</span>}
         </p>
-        {active ? (
+        {active && !register ? (
           <button type="button" className={`${TAP} justify-self-start sm:justify-self-end`} aria-expanded={tools} onClick={() => setOpen(tools ? null : 'tools')}>{t('c578d.tools')}</button>
         ) : (
           <span />
         )}
       </div>
+      {active && register && (
+        // The office's register (C578): one tap marks the day; the server writes it as an office row, audited.
+        <div role="group" aria-label={t('c578d.reg.markFor', { name: person.name })} data-register-marks className="flex flex-wrap gap-2">
+          {(['present', 'late', 'absent', 'on_leave'] as const).map((s) => (
+            <button key={s} type="button" data-register-mark={s} aria-pressed={person.state === s} disabled={busy} className={`${TAP} ${person.state === s ? 'border-royal bg-royal/10' : ''}`} onClick={() => void send('/api/app/staff/presence/correct', { userId: person.userId, date, status: s, reason: '' }, t('c578d.reg.marked'))}>
+              {t(`pres.state.${s}` as MessageKey)}
+            </button>
+          ))}
+        </div>
+      )}
       {tools && (
         <div className="flex flex-wrap gap-2">
           <button type="button" className={TAP} aria-expanded={open === 'correct'} onClick={() => setOpen('correct')}>{t('pres.reg.correct')}</button>
@@ -403,12 +413,36 @@ function SetupPanel({ config, reload, reloadDay }: { config: Config; reload: () 
     const degrees = metres / (axis === 'lat' ? 111_320 : 111_320 * Math.max(0.2, Math.cos((Number(lat) * Math.PI) / 180)));
     (axis === 'lat' ? setLat : setLng)((here + degrees).toFixed(6));
   };
+  const [mode, setMode] = useState<'location' | 'register'>(config.mode);
   const point = lat !== '' && lng !== '' && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
   const radiusOk = Number.isInteger(Number(radius)) && Number(radius) >= RADIUS_MIN && Number(radius) <= RADIUS_MAX;
 
   return (
     <div className="flex flex-col gap-3" data-presence-setup={config.enabled ? 'on' : 'off'}>
-      <p>{t(config.enabled ? 'pres.setup.helpOn' : config.pinned ? 'pres.setup.helpPinned' : 'pres.setup.helpNew')}</p>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 font-semibold">{t('c578d.mode.title')}</legend>
+        {(['location', 'register'] as const).map((m) => (
+          <label key={m} className="flex min-h-[44px] items-start gap-2">
+            <input type="radio" name="presence-mode" className="mt-1 h-5 w-5" value={m} checked={mode === m} disabled={busy} onChange={() => setMode(m)} />
+            <span className="flex flex-col">
+              <span className="font-semibold">{t(`c578d.mode.${m}` as MessageKey)}</span>
+              <span className="text-slate/70">{t(`c578d.mode.${m}.d` as MessageKey)}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      {mode === 'register' ? (
+        <div className="flex flex-col gap-2" data-presence-register-setup>
+          <p>{t(config.enabled && config.mode === 'register' ? 'c578d.mode.registerOn' : 'c578d.mode.registerHelp')}</p>
+          <div className="flex flex-wrap gap-2">
+            {!(config.enabled && config.mode === 'register') && <button type="button" className={PRIMARY} disabled={busy} onClick={() => put({ mode: 'register', enabled: true }, t('c578d.mode.registerTurnedOn'))}>{t('c578d.mode.registerTurnOn')}</button>}
+            {config.enabled && config.mode === 'register' && <button type="button" className={TAP} disabled={busy} onClick={() => put({ enabled: false }, t('pres.setup.turnedOff'))}>{t('pres.setup.turnOff')}</button>}
+          </div>
+          {note && <p role={note.ok ? 'status' : 'alert'} className="font-semibold">{note.text}</p>}
+        </div>
+      ) : (
+      <>
+      <p>{t(config.enabled && config.mode === 'location' ? 'pres.setup.helpOn' : config.pinned ? 'pres.setup.helpPinned' : 'pres.setup.helpNew')}</p>
       <div className="flex flex-wrap items-end gap-3">
         <button type="button" className={TAP} disabled={busy} onClick={useHere}>{t('pres.setup.useHere')}</button>
         <label className="flex flex-col gap-1 font-semibold">
@@ -436,17 +470,19 @@ function SetupPanel({ config, reload, reloadDay }: { config: Config; reload: () 
       </label>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={PRIMARY} disabled={busy || !point || !radiusOk} onClick={() => put({ lat: Number(lat), lng: Number(lng), radiusM: Number(radius) }, t('pres.setup.saved'))}>{t('pres.setup.save')}</button>
-        {!config.enabled && <button type="button" className={PRIMARY} disabled={busy || !radiusOk || (!config.pinned && !point)} onClick={() => put({ ...(point ? { lat: Number(lat), lng: Number(lng) } : {}), radiusM: Number(radius), enabled: true }, t('pres.setup.turnedOn'))}>{t('pres.setup.turnOn')}</button>}
-        {config.enabled && <button type="button" className={TAP} disabled={busy} onClick={() => put({ enabled: false }, t('pres.setup.turnedOff'))}>{t('pres.setup.turnOff')}</button>}
+        {!(config.enabled && config.mode === 'location') && <button type="button" className={PRIMARY} disabled={busy || !radiusOk || (!config.pinned && !point)} onClick={() => put({ ...(point ? { lat: Number(lat), lng: Number(lng) } : {}), radiusM: Number(radius), mode: 'location', enabled: true }, t('pres.setup.turnedOn'))}>{t('pres.setup.turnOn')}</button>}
+        {config.enabled && config.mode === 'location' && <button type="button" className={TAP} disabled={busy} onClick={() => put({ enabled: false }, t('pres.setup.turnedOff'))}>{t('pres.setup.turnOff')}</button>}
       </div>
-      {config.enabled && (
+      {config.enabled && config.mode === 'location' && (
         <label className="flex min-h-[44px] items-center gap-2 font-semibold">
           <input type="checkbox" className="h-5 w-5" checked={config.loginGate} disabled={busy} onChange={(e) => put({ loginGate: e.target.checked }, t(e.target.checked ? 'pres.setup.gateOn' : 'pres.setup.gateOff'))} />
           {t('pres.setup.gate')}
         </label>
       )}
-      {config.enabled && <p className="text-slate/70">{t('pres.setup.gateHelp')}</p>}
+      {config.enabled && config.mode === 'location' && <p className="text-slate/70">{t('pres.setup.gateHelp')}</p>}
       {note && <p role={note.ok ? 'status' : 'alert'} className="font-semibold">{note.text}</p>}
+      </>
+      )}
     </div>
   );
 }
