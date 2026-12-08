@@ -81,7 +81,7 @@ export function RecoveryView() {
         <InfoTip>{t('rec.rule', { threshold: data.threshold, days: data.windowDays, from: data.from })}</InfoTip>
       </div>
       {data.candidates.length === 0 && <TeachEmpty id="recovery" />}
-      <ul className="flex flex-col gap-3">
+      <ul className="grid items-start gap-3 xl:grid-cols-2">
         {data.candidates.map((c) => (
           <li key={c.student_id} data-candidate className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
             <p className="text-base font-semibold">{`${c.student_name} · ${c.class_name}`}</p>

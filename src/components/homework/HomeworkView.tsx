@@ -38,7 +38,7 @@ type KeptRoster = { roster: Row[]; files: FileRow[] };
 const TAP = 'min-h-[48px] rounded-md border px-4 text-sm font-semibold';
 const PRIMARY = 'min-h-[48px] rounded-md bg-sapphire px-5 text-sm font-semibold text-white disabled:opacity-60';
 
-export function HomeworkView({ shownAbove = false }: { shownAbove?: boolean }) {
+export function HomeworkView({ shownAbove = false, setOpen = false }: { shownAbove?: boolean; setOpen?: boolean }) {
   const { t, tCount, lang } = useT();
   const refreshShown = useShownRefresh(shownAbove);
   const { ready, online, store, sync, queue, operations } = useOffline();
@@ -214,15 +214,10 @@ export function HomeworkView({ shownAbove = false }: { shownAbove?: boolean }) {
 
   const toggleClass = (id: string) => setForm((f) => ({ ...f, classIds: f.classIds.includes(id) ? f.classIds.filter((c) => c !== id) : [...f.classIds, id] }));
 
-  return (
-    <section lang={lang} className="flex flex-col gap-5">
-      {state === 'phone' && (
-        <p role="status" data-homework-offline className="rounded-md bg-tangerine/10 px-3 py-2 text-sm font-semibold text-slate">
-          {t('hw.offline.kept')}
-        </p>
-      )}
-
-      <details data-set-homework className="rounded-lg border border-slate/10 bg-white p-4" open={data.assignments.length === 0}>
+  // The form to set homework is behind the page's "Set homework" button (?set=1) and shows above the list then; when
+  // nothing is set yet it is open under the list's empty message (C578).
+  const setPanel = (
+    <details data-set-homework className="rounded-lg border border-slate/10 bg-white p-4" open={setOpen || data.assignments.length === 0}>
         <summary className="min-h-[48px] cursor-pointer py-3 text-base font-bold text-slate">{t('hw.set.title')}</summary>
         {data.classes.length === 0 || data.subjects.length === 0 ? (
           <TeachEmpty id="homework-no-classes" compact />
@@ -259,10 +254,21 @@ export function HomeworkView({ shownAbove = false }: { shownAbove?: boolean }) {
           </div>
         )}
       </details>
+  );
+
+  return (
+    <section lang={lang} className="flex flex-col gap-5">
+      {state === 'phone' && (
+        <p role="status" data-homework-offline className="rounded-md bg-tangerine/10 px-3 py-2 text-sm font-semibold text-slate">
+          {t('hw.offline.kept')}
+        </p>
+      )}
+
+      {setOpen && setPanel}
 
       {data.assignments.length === 0 && <TeachEmpty id="homework" />}
 
-      <ul className="flex flex-col gap-3">
+      <ul className="grid items-start gap-3 xl:grid-cols-2">
         {data.assignments.map((a) => (
           <li key={a.target_id} data-assignment className="flex flex-col gap-2 rounded-lg border border-slate/10 bg-white p-4 text-sm text-slate">
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -333,6 +339,8 @@ export function HomeworkView({ shownAbove = false }: { shownAbove?: boolean }) {
           </li>
         ))}
       </ul>
+
+      {!setOpen && setPanel}
 
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={t('hw.edit.title')}>
         {editing && (
