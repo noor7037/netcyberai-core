@@ -1012,7 +1012,7 @@ describe('on the real schema', () => {
         // The screens: "My leave" is hidden, and the Staff page keeps the people, accounts, invitations and who teaches
         // what (Setup, C231) without leave (and without Today, its other Staff part): a link to either lands on People.
         state.claims = claims(tara);
-        expect(parts(await AccountPage())).not.toContain(MyLeavePanel);
+        expect(deep(await AccountPage({ searchParams: { tab: 'leave' } }))).not.toContain(MyLeavePanel);
         state.claims = claims(principal);
         expect(parts(await StaffPage({}))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
         expect(parts(await staffTab('leave'))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);
@@ -1025,7 +1025,7 @@ describe('on the real schema', () => {
       }
       for (const who of [tara, accountant, coordinator, admin, principal]) {
         state.claims = claims(who);
-        expect(parts(await AccountPage())[0], who.role).toBe(MyLeavePanel);
+        expect(deep(await AccountPage({ searchParams: { tab: 'leave' } })), who.role).toContain(MyLeavePanel);
       }
       state.claims = claims(principal);
       expect(parts(await StaffPage({}))).toEqual([StaffSummary, StaffTabs, StaffPeopleList]);

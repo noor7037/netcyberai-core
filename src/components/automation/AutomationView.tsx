@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
-import { Tabs } from '@/components/ui/Tabs';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import type { DraftView, RuleView, RunView } from '@/lib/automation/store';
 import { explainError } from '@/lib/errors/catalogue';
 import { ApprovalsTab } from './ApprovalsTab';
@@ -47,14 +47,21 @@ export function AutomationView() {
   }
   if (!data) return null;
   const waiting = data.drafts.filter((d) => d.state === 'waiting').length;
+  const on = data.rules.filter((r) => r.enabled).length;
   return (
     <div data-automation="ready">
-      <Tabs
-        idPrefix="automation-"
+      <AiToolShell
+        id="automation"
+        line={t('c578i.line.auto')}
         label={t('auto.tabs.label')}
-        items={[
+        stats={[
+          { id: 'waiting', label: t('c578i.auto.waiting'), value: waiting, tab: 'approvals', attention: waiting > 0 },
+          { id: 'rules', label: t('c578i.auto.rulesOn'), value: `${on}/${data.rules.length}`, tab: 'rules' },
+          { id: 'runs', label: t('c578i.auto.runs'), value: runs.length, tab: 'runs' },
+        ]}
+        tabs={[
+          { id: 'approvals', label: t('auto.tab.approvals'), count: waiting, content: <ApprovalsTab drafts={data.drafts} mayDecide={data.mayDecide} reload={load} /> },
           { id: 'rules', label: t('auto.tab.rules'), content: <RulesTab rules={data.rules} reload={load} /> },
-          { id: 'approvals', label: waiting > 0 ? `${t('auto.tab.approvals')} (${waiting})` : t('auto.tab.approvals'), content: <ApprovalsTab drafts={data.drafts} mayDecide={data.mayDecide} reload={load} /> },
           { id: 'runs', label: t('auto.tab.runs'), content: <RunsTab runs={runs} /> },
         ]}
       />

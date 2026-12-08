@@ -163,7 +163,7 @@ describe('B2: a staff member reads their own qualification row, read-only', () =
     await planOn();
     const panelOf = async (w: Who) => {
       signIn(w);
-      return elements(await AccountPage()).some((e) => e.type === MyQualificationsPanel);
+      return elements(await AccountPage({})).some((e) => e.type === MyQualificationsPanel);
     };
     expect(await panelOf(teacher)).toBe(true);
     expect(await panelOf(coordinator)).toBe(true);

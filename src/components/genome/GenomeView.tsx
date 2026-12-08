@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/components/app-shell/LangContext';
 import { SECTION } from '@/components/exams/SchemeParts';
 import { Select } from '@/components/ui/Select';
+import { AiToolShell } from '@/components/ai-tools/AiToolShell';
 import type { GenomePicker } from '@/lib/genome/genome';
 import type { Genome } from '@/lib/genome/rules';
 import { GenomeChild } from './GenomeChild';
@@ -96,14 +97,25 @@ export function GenomeView({ initialClass, initialChild }: { initialClass: strin
 
   return (
     <div lang={lang} data-genome-view className="flex flex-col gap-4 text-sm text-slate">
-      <section className={SECTION} data-genome-picker>
+      <AiToolShell
+        id="gn"
+        line={t('c578i.line.gn')}
+        label={t('c578i.tabs.gn')}
+        stats={[
+          { id: 'classes', label: t('c578i.gn.classes'), value: picker.classes.length },
+          ...(children ? [{ id: 'children', label: t('c578i.gn.children'), value: children.length }] : []),
+          ...(genome && genome.child.studentId === childId ? [{ id: 'strengths', label: t('gn.strengths.title'), value: genome.strengths.length }, { id: 'gaps', label: t('gn.gaps.title'), value: genome.gaps.length }] : []),
+        ]}
+        tabs={[{ id: 'child', label: t('gn.pick.title'), content: (
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
+      <section className={`${SECTION} lg:sticky lg:top-4`} data-genome-picker>
         <h2 className="text-base font-bold">{t('gn.pick.title')}</h2>
         <p className="text-slate/70">{t('gn.pick.self')}</p>
         {problem === 'not_found' && <p role="alert" data-genome-not-found className="rounded-md bg-off-white px-3 py-2">{t('gn.notFound')}</p>}
         {!picker.classes.length ? (
           <p className="rounded-md bg-off-white px-3 py-2" data-genome-no-classes>{t('gn.pick.noClasses')}</p>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3">
             <Select id="genome-class" label={t('gn.pick.class')} value={classId ?? ''} onChange={(e) => chooseClass(e.target.value)}>
               <option value="">—</option>
               {picker.classes.map((c) => (
@@ -122,7 +134,10 @@ export function GenomeView({ initialClass, initialChild }: { initialClass: strin
         )}
         {children && children.length === 0 && <p className="rounded-md bg-off-white px-3 py-2" data-genome-no-children>{t('gn.pick.noChildren')}</p>}
       </section>
-      {genome && genome.child.studentId === childId && <GenomeChild genome={genome} />}
+      {genome && genome.child.studentId === childId ? <GenomeChild genome={genome} /> : <p data-genome-waiting className="hidden rounded-md bg-off-white px-3 py-2 lg:block">{t('c578i.gn.choose')}</p>}
+      </div>
+        ) }]}
+      />
     </div>
   );
 }
