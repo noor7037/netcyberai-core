@@ -1,8 +1,6 @@
 import { createHmac, randomInt, randomUUID } from 'crypto';
-import { emailSenderFromEnv, noReplyFromAddress, type EmailSender } from '@/lib/email/sender';
-import { escapeHtml, renderOtpEmail } from '@/lib/email/templates';
-import { t, type Lang } from '@/lib/i18n';
-import { contactEmail, productName } from '@/lib/site-config';
+import { emailSenderFromEnv, sendFamilyOtp, type EmailSender } from '@/lib/email/sender';
+import { type Lang } from '@/lib/i18n';
 import { withFamilyGate } from './db';
 import { familyHashKey } from './secret';
 
@@ -83,23 +81,14 @@ export async function requestCode(
   if (issued === 'rate_limited') return { status: 'rate_limited' };
   if (review || !sender) return { status: 'sent' };
   const kind = input.purpose === 'pin_reset' ? 'pinReset' : 'signIn';
-  const rendered = renderOtpEmail({
-    code,
-    subject: t(input.lang, `fam.email.${kind}.subject`),
-    introHtml: escapeHtml(t(input.lang, `fam.email.${kind}.intro`, { product: productName })),
-    expiryMinutes: 10,
-    ignoreHtml: escapeHtml(t(input.lang, `fam.email.${kind}.ignore`)),
-    text: t(input.lang, `fam.email.${kind}.text`, { code }),
-    lang: input.lang,
-  });
   // The email service refusing the address (a 4xx such as an example.com address) or being down is "could not send",
   // not a server fault: the screen then says so in plain words (W14-G).
   try {
-    await sender.send({
-      to: [input.email],
-      from: noReplyFromAddress(),
-      replyTo: contactEmail,
-      ...rendered,
+    await sendFamilyOtp(sender, {
+      to: input.email,
+      code,
+      kind,
+      lang: input.lang,
       idempotencyKey: `family-code-${randomUUID()}`,
     });
   } catch {

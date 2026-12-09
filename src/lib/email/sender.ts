@@ -1,4 +1,7 @@
+import { escapeHtml, renderOtpEmail } from '@/lib/email/templates';
+import { t, type Lang } from '@/lib/i18n';
 import { PermanentJobError } from '@/lib/jobs/types';
+import { contactEmail, productName } from '@/lib/site-config';
 
 // Transactional email from the app itself (C97): verification codes for
 // school applications, and notices to the founder. Supabase Auth keeps
@@ -85,6 +88,30 @@ export function noReplyFromAddress(env: NodeJS.ProcessEnv = process.env): string
 export function contactFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
   const emailFrom = env.EMAIL_FROM?.trim();
   return emailFrom || undefined;
+}
+
+export type FamilyOtpKind = 'signIn' | 'pinReset';
+
+export async function sendFamilyOtp(
+  sender: EmailSender,
+  input: { to: string; code: string; kind: FamilyOtpKind; lang: Lang; idempotencyKey: string }
+): Promise<{ providerId: string }> {
+  const rendered = renderOtpEmail({
+    code: input.code,
+    subject: t(input.lang, `fam.email.${input.kind}.subject`),
+    introHtml: escapeHtml(t(input.lang, `fam.email.${input.kind}.intro`, { product: productName })),
+    expiryMinutes: 10,
+    ignoreHtml: escapeHtml(t(input.lang, `fam.email.${input.kind}.ignore`)),
+    text: t(input.lang, `fam.email.${input.kind}.text`, { code: input.code }),
+    lang: input.lang,
+  });
+  return sender.send({
+    to: [input.to],
+    from: noReplyFromAddress(),
+    replyTo: contactEmail,
+    ...rendered,
+    idempotencyKey: input.idempotencyKey,
+  });
 }
 
 export function emailSenderFromEnv(): EmailSender | null {
