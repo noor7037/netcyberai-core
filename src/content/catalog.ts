@@ -76,7 +76,7 @@ export const products: CatalogPage[] = [
     menuBlurb: 'Students, guardians, classes, admissions and certificates on one record.',
     title: 'School Management',
     description:
-      'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for Indian schools.',
+      'School management on one validated record: students, guardians, classes, admissions and certificates, audited from the first entry and built for schools.',
     heroTitle: 'One validated record for the whole school',
     heroLead:
       'SchoolingRoot keeps students, guardians, classes, sections, admissions and certificates in one validated school record. Every other module reads from it, so attendance, fees and parent messages never disagree, and nothing has to be typed twice. Every change is audited, and self-serve full export is planned but not live yet.',
