@@ -95,6 +95,55 @@ S2. **Round 2's live checks.**
 
 Fixes found there go into ONE follow-up PR, not one per item.
 
+## Part T — the ONE follow-up PR after merge (branch `claude/schoolingroot-growth-1`)
+
+These are real gaps in the codebase today (checked by the lead). Build them in one PR, with local verification as in R5.
+
+T1. **One structured-data identity per app.**
+- Only the home and pricing pages carry `SoftwareApplication`, and only for SchoolingRoot.
+- Add a typed helper `appJsonLd(app)` in `src/lib/seo.ts`, and render it on the four app pages:
+  - `/school-app` → SchoolingRoot;
+  - `/teacher-app` → TeacherRoot;
+  - `/products/family-app` → TopperRoot;
+  - `/products/focus-lock` → Focus Lock.
+- Each one has:
+  - `name` from `site-config`;
+  - `applicationCategory` `EducationalApplication`;
+  - `operatingSystem` exactly as the repo supports it;
+  - `publisher` SchoolingRoot;
+  - `creator` NetCyberAI;
+  - `isPartOf` / `isRelatedTo` the other three apps.
+- No `aggregateRating`, no `review`, and no `offers` where the repo has no price.
+- Test: each page's JSON-LD names its own app, and no rating fields exist anywhere.
+
+T2. **A definition line on top of the app pages.**
+- At the top of each of the four app pages, add a two-sentence "what it is, who it is for" answer. AI answers lift exactly these.
+- The text comes from the existing `heroLead` and catalogue copy: no new claims.
+- `seo_audit.py`'s answer-block check must pass on all four.
+
+T3. **One honest comparison page: `/compare/school-day`.**
+- An HTML table: how a school runs today (paper register, WhatsApp groups, Excel marks, a separate fee book) against the SchoolingRoot way, row by row: attendance, homework, marks, report cards, fees, parent updates.
+- No competitor names, and no numbers unless the repo already cites them.
+- Add it to the sitemap and `llms.txt`, and give it its own share card.
+
+T4. **Video structure, ready for when videos exist.**
+- Add a `videoJsonLd({ youtubeId, name, description, uploadDate, duration })` helper and a `<VideoEmbed>` component (`youtube-nocookie.com`, click to load, no autoplay).
+- Do not ship any video until the founder gives a real public YouTube URL: [GAP: first YouTube video URL]. Ship the helper and the component with a test only.
+
+T5. **Make people search the brand.**
+- In the email footer (`wrap()` in `templates.ts`), add one plain line: "Search SchoolingRoot on Google".
+- Do not touch WhatsApp templates: Meta must re-approve every change.
+- Do not touch the brochure (PR #493).
+
+## Do NOT build these (advice from another AI that is wrong for us)
+
+- **FAQPage schema for search results.** Since August 2023, Google shows FAQ rich results only for authoritative government and health sites. Keep the existing FAQ markup, but add no more expecting a search result.
+- **An invented statistic**, such as "Why 80% of school ERPs fail teachers". It breaks `check_claims`, and it breaks trust.
+- **QR codes on flyers.** QR labels are out of scope by the founder's decision. Print the URL and "Search SchoolingRoot" instead.
+- **"Autocomplete appears when users stay 30+ seconds", and "Chrome clickstream" claims.** Neither is published by Google. Autocomplete comes from real searches, so the only lever is people actually searching the name (T5, and the founder's demos).
+- **Putting both domains in one `sameAs`.** NetCyberAI and SchoolingRoot are different entities: they stay linked by `parentOrganization` / `brand` (done). `sameAs` holds only real social profiles of the same entity.
+- **Any keyword stuffing, AI pages at scale, bought links or engagement pods.**
+
 ## Report format
 
 At most 15 lines:
