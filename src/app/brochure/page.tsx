@@ -1,181 +1,375 @@
-import { BrandWordmark } from '@/components/brand/BrandWordmark';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PrintButton } from '@/components/marketing/PrintButton';
 import { Icon } from '@/components/visual/Icons';
-import { products } from '@/content/catalog';
-import { tones } from '@/lib/semantic';
+import { ScaledStage } from '@/components/home/ScaledStage';
+import { IntelligenceDashboard } from '@/components/showcase/IntelligenceDashboard';
+import { heroChips, heroGuarantee } from '@/content/pricing';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { brandTagline, contactEmail, focusAppName, productName, siteUrl, studentAppName, teacherAppName, whatsappNumber } from '@/lib/site-config';
+import {
+  brandTagline,
+  companyName,
+  contactEmail,
+  focusAppName,
+  productName,
+  siteUrl,
+  studentAppName,
+  teacherAppName,
+  whatsappNumber,
+} from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.brochure);
 
-// The family of apps (C601, C603), shown with their own icons: who each one is for, in a line.
-const APPS = [
-  { name: productName, icon: '/brand/schoolingroot-icon.svg', who: 'The principal and the school office' },
-  { name: teacherAppName, icon: '/brand/teacherroot-icon.svg', who: 'Every teacher, in one-minute steps' },
-  { name: studentAppName, icon: '/brand/topperroot-icon.svg', who: 'Students and parents, at home' },
-  { name: focusAppName, icon: '/brand/focuslock-icon.svg', who: 'Learning first on the child\u2019s phone' },
-];
+// The brochure (founder, C607): ten A4 pages that read as one story, so a principal who starts it finishes it and calls.
+// 1 cover, 2 the question every home asks, 3 TopperRoot on the school's own syllabus, 4 a trial on the weakest students,
+// 5 teachers' evenings back, 6 exam checking, 7 parents and who understood, 8 Focus Lock, 9 the principal's one screen
+// and the office, 10 the promise and the call. Pictures are stills of the founder's masterclass deck (C606) and the
+// intelligence dashboard (C607). On screen each page is an A4 card; printed, each is one sheet.
 
-// Stills of four masterclass slides (C606), captured from public/showcase/schoolingroot-masterclass.html.
-const STILLS = [
-  { id: 'w10-dash', caption: 'The principal’s morning' },
-  { id: 'w24-taught', caption: 'What was taught today, from the teacher' },
-  { id: 'fam-s-home', caption: 'TopperRoot: what the child sees at home' },
-  { id: 'wa-pay', caption: 'Fees paid inside the WhatsApp chat' },
-];
+const page =
+  'relative mx-auto flex w-full max-w-[210mm] flex-col gap-5 overflow-hidden rounded-3xl bg-white p-6 shadow-xl sm:aspect-[210/297] sm:p-[12mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:rounded-none print:p-[12mm] print:shadow-none print:[break-after:page]';
 
-const ROLES = [
-  { role: 'Principal', value: 'School health, exceptions and teaching signals in one view.' },
-  { role: 'Teacher', value: 'One Today screen for attendance, homework and the Pulse.' },
-  { role: 'Student', value: 'An AI tutor that explains in their own language, with study chapters and spoken English.' },
-  { role: 'Parent', value: 'A short WhatsApp update on what was taught, with one-tap replies.' },
-  { role: 'Office', value: 'Admissions, certificates and compliance on the same record.' },
-  { role: 'Finance', value: 'Dues, WhatsApp reminders with a UPI link, and receipts.' },
-];
+function Page({ n, children, dark = false }: { n: number; children: ReactNode; dark?: boolean }) {
+  return (
+    <section aria-label={`Page ${n}`} className={`${page} ${dark ? 'bg-midnight text-off-white' : 'text-slate'}`}>
+      {children}
+      <footer className={`mt-auto flex items-center justify-between border-t pt-3 text-[11px] font-semibold ${dark ? 'border-off-white/15 text-off-white/70' : 'border-slate/10 text-slate/60'}`}>
+        <span>
+          {productName} · {brandTagline}
+        </span>
+        <span>{n} / 10</span>
+      </footer>
+    </section>
+  );
+}
 
-const PRINCIPLES = [
-  'WhatsApp first. Parents need no app for school updates.',
-  'Personal Best recognition, never a public ranking of teachers.',
-  'Consent recorded before anything reaches a parent.',
-  'Every school isolated in the database, every change audited.',
+function Kicker({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+  return <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${dark ? 'text-cyan' : 'text-royal'}`}>{children}</p>;
+}
+
+function Title({ children }: { children: ReactNode }) {
+  return <h2 className="text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.1rem]">{children}</h2>;
+}
+
+function Still({ id, caption, className = '' }: { id: string; caption: string; className?: string }) {
+  return (
+    <figure className={`flex min-w-0 flex-col gap-1 ${className}`}>
+      <Image src={`/showcase/stills/${id}.jpg`} alt={caption} width={1280} height={720} className="h-auto w-full rounded-xl ring-1 ring-slate/10" />
+      <figcaption className="text-[11px] font-semibold text-slate/70">{caption}</figcaption>
+    </figure>
+  );
+}
+
+function Point({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <li className="flex gap-2.5">
+      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-emerald" />
+      <span className="text-sm leading-snug">
+        <b className="font-extrabold">{title}</b> {children}
+      </span>
+    </li>
+  );
+}
+
+const TABS = [
+  { name: 'Home', body: 'Today’s plan, made from what the class covered, in about ten minutes.' },
+  { name: 'Study', body: 'Your own syllabus as interactive chapters: animated diagrams, labs and simulations tied to the real world.' },
+  { name: 'AI Tutor', body: 'Any doubt at 9 PM, by typing, speaking or a photo, answered in the child’s own language. A hint first, then the answer.' },
+  { name: 'English', body: 'Ten minutes of spoken English a day, at the child’s own pace.' },
+  { name: 'Draw', body: 'A drawing studio with guided templates; drawings stay on the phone.' },
+  { name: 'Future', body: 'Careers, entrance exams and scholarships, each entry checked by a person.' },
 ];
 
 export default function BrochurePage() {
+  const chips = heroChips();
+  const guarantee = heroGuarantee();
   return (
     <>
       <section aria-labelledby="brochure-title" className="bg-off-white print:hidden">
         <Container className="flex flex-col gap-4 pt-12">
           <h1 id="brochure-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
-            SchoolingRoot brochure
+            {productName} brochure
           </h1>
           <p className="max-w-3xl text-lg text-slate/70">
-            This is the SchoolingRoot brochure as a single printable page. It summarises what the connected school
-            platform does for principals, teachers, students, parents and the school office. Use the button to print it or save
-            it as a PDF from your browser, then share it with your management committee or trust.
+            Ten pages on what your students, teachers, parents and principal get, and a trial we run on your weakest students.
+            Print it or save it as a PDF, then share it with your management committee or trust.
           </p>
           <div className="flex flex-wrap gap-3">
             <PrintButton />
             <Button href="/book-demo" variant="outline">
-              Book a demo
+              Book a call
             </Button>
           </div>
         </Container>
       </section>
 
-      <section aria-label="Brochure" className="bg-off-white py-10 print:bg-white print:py-0">
-        <Container className="print:px-0">
-          <article className="mx-auto flex max-w-4xl flex-col gap-6 rounded-3xl bg-white p-6 shadow-xl sm:p-10 print:max-w-none print:gap-3 print:rounded-none print:p-0 print:shadow-none">
-            <div aria-hidden="true" className="nca-spectrum-bar h-1.5 rounded-full" />
-            <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <BrandWordmark className="h-10 self-start" />
-              <p className="text-sm font-bold text-slate/70">{brandTagline}</p>
-            </header>
-
-            <div className="flex flex-col items-center gap-4 text-center">
-              <Image
-                src="/brand/ecosystem-art.webp"
-                alt="SchoolingRoot: a student, a teacher, a principal and a family around one school, joined by the SR roots"
-                width={1000}
-                height={568}
-                className="h-auto w-full max-w-2xl print:max-h-56 print:w-auto"
-              />
-              <h2 className="text-balance text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
-                Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>
-              </h2>
-              <p className="text-lg font-bold text-slate">For every school, teacher, student and parent.</p>
-              <p className="max-w-2xl text-slate/70">
-                One validated record for the school, a short WhatsApp update parents actually read, and an AI tutor for
-                every child. Principals see exceptions early, teachers stop retyping, and families know what was taught
-                today.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <h3 className="text-lg font-extrabold text-slate">One family of apps</h3>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {APPS.map((a) => (
-                  <li key={a.name} className="flex flex-col items-center gap-2 rounded-2xl border border-slate/10 p-4 text-center print:break-inside-avoid print:p-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- a fixed vector app icon */}
-                    <img src={a.icon} alt="" width={64} height={64} className="h-16 w-16 print:h-12 print:w-12" />
-                    <span className="font-extrabold text-slate">{a.name}</span>
-                    <span className="text-xs text-slate/70">{a.who}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <h3 className="text-lg font-extrabold text-slate">Inside the product</h3>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 print:gap-2">
-                {STILLS.map((st) => (
-                  <li key={st.id} className="flex flex-col gap-1.5 print:break-inside-avoid">
-                    <Image
-                      src={`/showcase/stills/${st.id}.jpg`}
-                      alt={st.caption}
-                      width={1280}
-                      height={720}
-                      className="h-auto w-full rounded-xl ring-1 ring-slate/10"
-                    />
-                    <span className="text-sm font-semibold text-slate/80">{st.caption}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 print:gap-2">
-              {ROLES.map((r) => (
-                <div key={r.role} className="rounded-2xl border border-slate/10 p-4 print:break-inside-avoid print:p-3">
-                  <p className="font-extrabold text-slate">{r.role}</p>
-                  <p className="text-sm text-slate/70">{r.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <h3 className="text-lg font-extrabold text-slate">What the platform covers</h3>
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {products.map((p) => (
-                  <li key={p.slug} className="flex items-start gap-2 print:break-inside-avoid">
-                    <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${tones[p.tone].solid}`}>
-                      <Icon name={p.icon} className="h-4 w-4" />
-                    </span>
-                    <span className="text-sm">
-                      <span className="font-bold text-slate">{p.name}</span>
-                      <span className="block text-slate/70">{p.menuBlurb}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-2xl bg-off-white p-5 print:p-4">
-              <h3 className="text-lg font-extrabold text-slate">Rules the product keeps</h3>
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {PRINCIPLES.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-sm text-slate">
-                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p className="text-xs text-slate/70">
-              Module availability varies while SchoolingRoot is in its pilot phase. Ask us which modules are live for
-              your school today.
+      <div aria-label="Brochure" className="flex flex-col gap-10 bg-off-white px-4 py-10 print:gap-0 print:bg-white print:p-0">
+        {/* 1 · Cover */}
+        <Page n={1}>
+          <div className="flex items-center justify-between gap-3">
+            <BrandWordmark className="h-11" />
+            <span className="text-xs font-bold text-slate/60">{siteUrl.replace('https://www.', '')}</span>
+          </div>
+          <Image
+            src="/brand/ecosystem-art.webp"
+            alt="SchoolingRoot: a student, a teacher, a principal and a family around one school, joined by the SR roots"
+            width={1000}
+            height={568}
+            priority
+            className="mx-auto h-auto w-full max-w-[150mm]"
+          />
+          <div className="flex flex-col items-center gap-3 text-center">
+            <h2 className="text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>
+            </h2>
+            <p className="text-lg font-bold">{brandTagline}</p>
+            <p className="max-w-xl text-slate/75">
+              One record for the school. A message to every parent, the same day. An AI tutor for every child, on your own
+              syllabus. And a principal who knows who understood what.
             </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              [productName, '/brand/schoolingroot-icon.svg', 'Principal and office'],
+              [teacherAppName, '/brand/teacherroot-icon.svg', 'Teachers'],
+              [studentAppName, '/brand/topperroot-icon.svg', 'Students and parents'],
+              [focusAppName, '/brand/focuslock-icon.svg', 'Study before screens'],
+            ].map(([name, icon, who]) => (
+              <div key={name} className="flex flex-col items-center gap-1.5 rounded-2xl border border-slate/10 p-3 text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a fixed vector app icon */}
+                <img src={icon} alt="" width={52} height={52} className="h-13 w-13" />
+                <b className="text-sm">{name}</b>
+                <span className="text-[11px] text-slate/70">{who}</span>
+              </div>
+            ))}
+          </div>
+        </Page>
 
-            <footer className="flex flex-col gap-1 border-t border-slate/10 pt-4 text-sm text-slate sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <span className="font-bold">{siteUrl.replace('https://', '')}</span>
-              <span>{contactEmail}</span>
-              <span>{`WhatsApp +${whatsappNumber}`}</span>
-            </footer>
-          </article>
-        </Container>
-      </section>
+        {/* 2 · The question every home asks */}
+        <Page n={2} dark>
+          <Kicker dark>Every evening, in every home</Kicker>
+          <p className="text-balance text-4xl font-extrabold leading-tight">
+            “Aaj school mein kya padha?”
+            <br />
+            <span className="text-off-white/60">“Kuch nahi.”</span>
+          </p>
+          <p className="max-w-2xl text-lg text-off-white/85">
+            The parent does not know what was taught. The teacher does not know who understood. The principal finds out at the
+            half-yearly, when it is too late to help. Nobody is careless. The school day is simply not joined up.
+          </p>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[
+              ['The parent', 'What did my child learn today, and how do I help?'],
+              ['The teacher', 'Who understood today’s lesson, and who did not?'],
+              ['The principal', 'Which class is falling behind, and who needs help now?'],
+              ['The child', 'Who helps me at 9 PM when I am stuck?'],
+            ].map(([who, q]) => (
+              <li key={who} className="rounded-2xl border border-off-white/15 bg-off-white/5 p-4">
+                <b className="text-cyan">{who}</b>
+                <p className="mt-1 text-off-white/90">{q}</p>
+              </li>
+            ))}
+          </ul>
+          <Still id="w31-intime" caption="Same child, same marks. Only the day you find out is different." className="[&_figcaption]:text-off-white/70" />
+          <p className="text-xl font-extrabold">{productName} answers all four, the same day. Turn the page.</p>
+        </Page>
+
+        {/* 3 · TopperRoot */}
+        <Page n={3}>
+          <Kicker>{studentAppName} · for every student</Kicker>
+          <Title>Your students, brilliant. On your own syllabus.</Title>
+          <p className="text-slate/80">
+            We map your school’s own syllabus and books, chapter by chapter. So every child studies exactly what was taught in
+            class that day, joined to the real world, and never a generic course.
+          </p>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {TABS.map((t) => (
+              <li key={t.name} className="rounded-2xl bg-off-white p-3">
+                <b className="text-grape">{t.name}</b>
+                <p className="text-sm leading-snug text-slate/80">{t.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="grid grid-cols-2 gap-3">
+            <Still id="w49-labs" caption="A lab, inside the chapter" />
+            <Still id="fam-s-tutor" caption="Stuck at 9 PM? The tutor is awake." />
+            <Still id="fam-s-practice" caption="Tonight’s practice, made from today’s class" />
+            <Still id="w50-english" caption="Ten minutes of spoken English a day" />
+          </div>
+        </Page>
+
+        {/* 4 · The trial */}
+        <Page n={4}>
+          <Kicker>This is how sure we are</Kicker>
+          <Title>Give us your weakest students.</Title>
+          <p className="text-lg text-slate/80">
+            Not your toppers. Pick the children who struggle most in every class, and put them on {productName} for the trial.
+            Then judge us by them.
+          </p>
+          <ol className="flex flex-col gap-3">
+            {[
+              ['You choose', 'the students at the bottom of each class, and tell us where each one is weak.'],
+              ['We map', 'their syllabus and set them up in TopperRoot, with their parents on WhatsApp.'],
+              ['Every day', 'they practise what was taught that day, ask the tutor without fear, and see their Personal Best grow.'],
+              ['At the end', 'you compare, topic by topic, where each child was weak with where the child is now.'],
+            ].map(([a, b], i) => (
+              <li key={a} className="flex gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet font-extrabold text-white">
+                  {i + 1}
+                </span>
+                <p className="pt-1.5">
+                  <b>{a}</b> {b}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <Still id="w47-pb" caption="Compared only with themselves: applause for the child who climbs, not only the topper" />
+          {guarantee && (
+            <p className="flex items-start gap-3 rounded-2xl border-2 border-emerald p-4 text-sm font-bold">
+              <Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-emerald" />
+              {guarantee}
+            </p>
+          )}
+        </Page>
+
+        {/* 5 · Teachers */}
+        <Page n={5}>
+          <Kicker>{teacherAppName} · for every teacher</Kicker>
+          <Title>Give your teachers their evenings back.</Title>
+          <p className="text-slate/80">
+            Your best teachers carry copies home every weekend, retype the same diary three times and answer parents till late.
+            {teacherAppName} takes the typing away, so the time goes back to teaching.
+          </p>
+          <ul className="flex flex-col gap-2.5">
+            <Point title="One tap: “taught today”.">The class diary, tonight’s practice and the parents’ note follow on their own.</Point>
+            <Point title="Attendance in one tap,">even when the signal drops.</Point>
+            <Point title="AI drafts, the teacher decides.">Lesson plans, worksheets and messages drafted in seconds; nothing goes out until she approves it.</Point>
+            <Point title="Respect, not surveillance.">The final word always stays with the teacher.</Point>
+          </ul>
+          <div className="grid grid-cols-2 gap-3">
+            <Still id="w24-taught" caption="One tap, and the rest happens on its own" />
+            <Still id="w29-marking" caption="Forty copies: an evening, not a weekend" />
+          </div>
+        </Page>
+
+        {/* 6 · Exams */}
+        <Page n={6}>
+          <Kicker>Exam days</Kicker>
+          <Title>Copies checked in an evening. Results the same day. No report cards to type.</Title>
+          <ul className="flex flex-col gap-2.5">
+            <Point title="AI checks every script first">and flags the doubtful ones. The teacher looks at the flags and approves the rest in one press.</Point>
+            <Point title="Marks fill the report cards on their own.">No numbers typed into registers, no report cards made by hand: the whole class in one PDF, one click.</Point>
+            <Point title="Parents see the real checked copy,">with each mark beside its answer, the moment the result is published, and it is locked once published.</Point>
+            <Point title="Every lost mark has a name.">When the whole class misses one question, that topic is taught again.</Point>
+          </ul>
+          <div className="grid grid-cols-2 gap-3">
+            <Still id="w35-approve" caption="Look at the flagged copies; approve the rest in one press" />
+            <Still id="fam-p-results" caption="The parent sees the checked copy, not just a number" />
+            <Still id="w37-reportcards" caption="The whole class’s report cards in one click" />
+            <Still id="w33-classmiss" caption="The whole class missed one question? Teach it again" />
+          </div>
+        </Page>
+
+        {/* 7 · Parents */}
+        <Page n={7}>
+          <Kicker>For every parent · on WhatsApp</Kicker>
+          <Title>“Aaj yeh padhaya. Aap usse baat karein.”</Title>
+          <p className="text-slate/80">
+            The moment the teacher records the lesson, every parent gets a short, personal message in Hindi and English: what
+            was taught today, what to ask the child tonight, and how to help. No app to install.
+          </p>
+          <ul className="flex flex-col gap-2.5">
+            <Point title="The parent answers in one tap:">“understood” or “needs help”.</Point>
+            <Point title="The teacher sees it the next morning,">child by child, before the first period.</Point>
+            <Point title="The principal sees it by class and subject:">who knows what, and who does not, on one screen.</Point>
+            <Point title="Fees, notices and PTM slots">arrive in the same chat, paid and booked without a phone call.</Point>
+          </ul>
+          <div className="grid grid-cols-2 gap-3">
+            <Still id="fam-p-daily" caption="“Aaj kya padhaya?” Now Papa knows." />
+            <Still id="wa-pay" caption="The fee reminder, paid inside the chat" />
+          </div>
+          <p className="rounded-2xl bg-off-white p-4 text-sm font-semibold">
+            A data-driven school: the parent, the teacher and the principal see the same day, each from their own side.
+          </p>
+        </Page>
+
+        {/* 8 · Focus Lock */}
+        <Page n={8} dark>
+          <Kicker dark>{focusAppName} · Learn First. Unlock Next.</Kicker>
+          <Title>Screen time, earned.</Title>
+          <p className="text-lg text-off-white/85">
+            Almost every child now has a phone at home, in cities and in villages alike. Games, videos and social media win
+            every evening, unless the phone itself knows what comes first.
+          </p>
+          <ul className="flex flex-col gap-2.5">
+            <Point title="It knows today’s study.">The system knows what was taught in class and what the homework is.</Point>
+            <Point title="Games and videos wait">until that day’s homework and study are done; then they open on their own.</Point>
+            <Point title="Calls and messages always work,">and the parent’s PIN opens everything when needed.</Point>
+            <Point title="A habit, not a fight.">Children earn their entertainment by learning, and get a little better every day.</Point>
+          </ul>
+          <div className="grid grid-cols-2 gap-3 [&_figcaption]:text-off-white/70">
+            <Still id="fam-s-focus" caption="“Bas paanch minute aur?” First, today’s study." />
+            <Still id="w54-focus" caption="The parent sets it once, in the parent area" />
+          </div>
+        </Page>
+
+        {/* 9 · Principal and office */}
+        <Page n={9}>
+          <Kicker>{productName} · for the principal and the office</Kicker>
+          <Title>Your whole school, on one screen.</Title>
+          <p className="text-sm text-slate/80">
+            Attendance, learning, exams, fees and staff, each number explaining itself, with today’s decisions waiting for one
+            click.
+          </p>
+          <div className="overflow-hidden rounded-2xl ring-1 ring-slate/10">
+            <ScaledStage width={1280}>
+              <IntelligenceDashboard />
+            </ScaledStage>
+          </div>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Point title="Staff sign in and out">from their phones, with late arrivals and leave counted for you.</Point>
+            <Point title="Payroll in one click">at month end, from the attendance already recorded.</Point>
+            <Point title="Fees straight to the school’s account,">with numbered receipts and promises to pay followed up.</Point>
+            <Point title="Admissions and certificates">on the same record, without the queue.</Point>
+          </ul>
+        </Page>
+
+        {/* 10 · The promise and the call */}
+        <Page n={10} dark>
+          <Kicker dark>Our promise</Kicker>
+          <p className="text-balance text-4xl font-extrabold leading-tight sm:text-5xl">
+            We only grow when <span className="nca-brighter">your school grows.</span>
+          </p>
+          <p className="max-w-2xl text-lg text-off-white/85">
+            We believe in your growth: your students learning more, your teachers spending their time on teaching, your parents
+            trusting the school. If that does not happen, we have not done our job.
+          </p>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {chips.map((c) => (
+              <li key={c} className="flex items-center gap-2.5 rounded-2xl border border-off-white/15 bg-off-white/5 p-3 font-semibold">
+                <Icon name="check" className="h-5 w-5 shrink-0 text-leaf" />
+                {c}
+              </li>
+            ))}
+          </ul>
+          {guarantee && <p className="rounded-2xl border-2 border-leaf p-4 font-bold">{guarantee}</p>}
+          <div className="flex flex-col gap-3 rounded-3xl bg-off-white p-6 text-slate">
+            <p className="text-2xl font-extrabold">Let’s talk about your school.</p>
+            <p>Book a 30-minute call. We will show {productName} with your own classes, and plan the trial with your weakest students.</p>
+            <ul className="grid grid-cols-1 gap-1 text-lg font-bold sm:grid-cols-3">
+              <li>{siteUrl.replace('https://', '')}/book-demo</li>
+              <li>WhatsApp +{whatsappNumber}</li>
+              <li>{contactEmail}</li>
+            </ul>
+          </div>
+          <p className="text-sm text-off-white/70">
+            {productName} is a product of {companyName}.
+          </p>
+        </Page>
+      </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.brochure)) }} />
     </>
