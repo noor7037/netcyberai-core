@@ -1,6 +1,6 @@
 import { createHmac, randomInt, randomUUID } from 'crypto';
 import { emailSenderFromEnv, noReplyFromAddress, type EmailSender } from '@/lib/email/sender';
-import { renderOtpEmail } from '@/lib/email/templates';
+import { escapeHtml, renderOtpEmail } from '@/lib/email/templates';
 import { t, type Lang } from '@/lib/i18n';
 import { contactEmail, productName } from '@/lib/site-config';
 import { withFamilyGate } from './db';
@@ -83,28 +83,12 @@ export async function requestCode(
   if (issued === 'rate_limited') return { status: 'rate_limited' };
   if (review || !sender) return { status: 'sent' };
   const kind = input.purpose === 'pin_reset' ? 'pinReset' : 'signIn';
-  const introHtml =
-    input.purpose === 'pin_reset'
-      ? input.lang === 'hi'
-        ? `नया पैरेंट PIN बनाने के लिए नीचे दिया गया 6 अंकों का कोड दर्ज करें:`
-        : `Use this 6-digit verification code to set a new parent PIN:`
-      : input.lang === 'hi'
-        ? `अपने ${productName} खाते में साइन इन करने के लिए नीचे दिया गया 6 अंकों का कोड दर्ज करें:`
-        : `Use this 6-digit verification code to sign in to your ${productName} account:`;
-  const ignoreHtml =
-    input.purpose === 'pin_reset'
-      ? input.lang === 'hi'
-        ? `अगर आपने यह अनुरोध नहीं किया था, तो इस ईमेल को अनदेखा कर दें — आपका PIN नहीं बदलेगा।`
-        : `If you did not request this code, you can safely ignore this email — your PIN stays the same.`
-      : input.lang === 'hi'
-        ? `अगर आपने यह कोड नहीं माँगा था, तो इस ईमेल को अनदेखा कर दें।`
-        : `If you did not request this code, you can safely ignore this email.`;
   const rendered = renderOtpEmail({
     code,
     subject: t(input.lang, `fam.email.${kind}.subject`),
-    introHtml,
+    introHtml: escapeHtml(t(input.lang, `fam.email.${kind}.intro`, { product: productName })),
     expiryMinutes: 10,
-    ignoreHtml,
+    ignoreHtml: escapeHtml(t(input.lang, `fam.email.${kind}.ignore`)),
     text: t(input.lang, `fam.email.${kind}.text`, { code }),
     lang: input.lang,
   });

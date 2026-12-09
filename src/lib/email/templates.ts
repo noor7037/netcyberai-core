@@ -5,7 +5,6 @@ import {
   companyAddress,
   contactEmail,
   displayPhone,
-  noReplyEmail,
   productName,
   siteUrl,
   whatsappLink,
@@ -35,7 +34,7 @@ export const wrap = (inner: string, options?: { automated?: boolean }) => {
   const host = siteUrl.replace(/^https?:\/\//, '');
   const links = `<a href="${escapeHtml(siteUrl)}" style="color:#0b1f4d;text-decoration:none">${escapeHtml(host)}</a> &middot; <a href="mailto:${escapeHtml(contactEmail)}" style="color:#0b1f4d;text-decoration:none">${escapeHtml(contactEmail)}</a>`;
   const footerMeta = options?.automated
-    ? `<p style="margin:6px 0 0;color:#64748b">Automated notification from ${escapeHtml(noReplyEmail)} &middot; ${links}</p>`
+    ? `<p style="margin:6px 0 0;color:#64748b">Automated notification &middot; ${links}</p>`
     : `<p style="margin:6px 0 0;color:#64748b">${links}</p>`;
   return (
     `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:16px;color:#1e293b">` +
@@ -62,21 +61,19 @@ export type OtpEmailInput = {
 };
 
 export function renderOtpEmail(input: OtpEmailInput): Rendered {
+  const lang: Lang = input.lang ?? 'en';
   const expiry = input.expiryMinutes ?? 15;
-  const securityNote =
-    input.lang === 'hi'
-      ? `यह कोड ${expiry} मिनट के लिए मान्य है। इसे किसी के साथ साझा न करें — ${escapeHtml(productName)} कभी आपका कोड नहीं माँगेगा।`
-      : `Valid for ${expiry} minutes. Never share this code with anyone — ${escapeHtml(productName)} will never ask for it.`;
-  const textNote =
-    input.lang === 'hi'
-      ? `यह ${noReplyEmail} से एक स्वचालित सुरक्षा ईमेल है। सहायता: ${contactEmail}`
-      : `Automated security email from ${noReplyEmail}. Need help? Contact ${contactEmail}.`;
+  const label = escapeHtml(t(lang, 'fam.email.otp.label'));
+  const securityNote = escapeHtml(
+    t(lang, 'fam.email.otp.security', { minutes: String(expiry), product: productName })
+  );
+  const textNote = t(lang, 'fam.email.otp.automated', { contact: contactEmail });
   return {
     subject: input.subject,
     html: wrap(
       `<p style="margin:0 0 16px">${input.introHtml}</p>` +
         `<div style="margin:20px 0;padding:18px 20px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;text-align:center">` +
-        `<span style="display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;margin-bottom:6px">${input.lang === 'hi' ? 'सत्यापन कोड' : 'Verification Code'}</span>` +
+        `<span style="display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#475569;margin-bottom:6px">${label}</span>` +
         `<span style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:32px;font-weight:800;letter-spacing:8px;color:#0b1f4d">${escapeHtml(input.code)}</span>` +
         `</div>` +
         `<p style="margin:0 0 8px;font-size:13px;color:#334155">${securityNote}</p>` +

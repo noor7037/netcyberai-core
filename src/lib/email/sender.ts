@@ -1,5 +1,4 @@
 import { PermanentJobError } from '@/lib/jobs/types';
-import { contactEmail, noReplyEmail, productName } from '@/lib/site-config';
 
 // Transactional email from the app itself (C97): verification codes for
 // school applications, and notices to the founder. Supabase Auth keeps
@@ -76,14 +75,16 @@ export function leadsFromAddress(env: NodeJS.ProcessEnv = process.env): string |
   return from ? from : undefined;
 }
 
-export function noReplyFromAddress(env: NodeJS.ProcessEnv = process.env): string {
-  const from = env.NOREPLY_FROM_EMAIL?.trim();
-  return from || `${productName} <${noReplyEmail}>`;
+export function noReplyFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const noReply = env.NOREPLY_FROM_EMAIL?.trim();
+  if (noReply) return noReply;
+  const emailFrom = env.EMAIL_FROM?.trim();
+  return emailFrom || undefined;
 }
 
-export function contactFromAddress(env: NodeJS.ProcessEnv = process.env): string {
-  const from = env.EMAIL_FROM?.trim();
-  return from || `${productName} <${contactEmail}>`;
+export function contactFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const emailFrom = env.EMAIL_FROM?.trim();
+  return emailFrom || undefined;
 }
 
 export function emailSenderFromEnv(): EmailSender | null {

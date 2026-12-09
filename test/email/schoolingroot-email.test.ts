@@ -26,18 +26,25 @@ describe('SchoolingRoot email addresses and routing', () => {
     expect(companyContactEmail).toBe('admin@netcyberai.com');
   });
 
-  it('builds no-reply and contact sender headers from env with SchoolingRoot defaults', () => {
-    expect(noReplyFromAddress({} as NodeJS.ProcessEnv)).toBe('SchoolingRoot <noreply@schoolingroot.com>');
-    expect(noReplyFromAddress({ NOREPLY_FROM_EMAIL: 'SchoolingRoot Security <noreply@schoolingroot.com>' } as unknown as NodeJS.ProcessEnv)).toBe(
-      'SchoolingRoot Security <noreply@schoolingroot.com>'
-    );
-    expect(contactFromAddress({} as NodeJS.ProcessEnv)).toBe('SchoolingRoot <contact@schoolingroot.com>');
-    expect(contactFromAddress({ EMAIL_FROM: 'SchoolingRoot <hello@schoolingroot.com>' } as unknown as NodeJS.ProcessEnv)).toBe(
-      'SchoolingRoot <hello@schoolingroot.com>'
-    );
+  it('keeps sender headers inert unless NOREPLY_FROM_EMAIL or EMAIL_FROM is set (R1)', () => {
+    expect(noReplyFromAddress({} as NodeJS.ProcessEnv)).toBeUndefined();
+    expect(contactFromAddress({} as NodeJS.ProcessEnv)).toBeUndefined();
+
+    const withEmailFrom = {
+      EMAIL_FROM: 'NetCyberAI <no-reply@netcyberai.com>',
+    } as unknown as NodeJS.ProcessEnv;
+    expect(noReplyFromAddress(withEmailFrom)).toBe('NetCyberAI <no-reply@netcyberai.com>');
+    expect(contactFromAddress(withEmailFrom)).toBe('NetCyberAI <no-reply@netcyberai.com>');
+
+    const withNoReply = {
+      EMAIL_FROM: 'NetCyberAI <no-reply@netcyberai.com>',
+      NOREPLY_FROM_EMAIL: 'SchoolingRoot <noreply@schoolingroot.com>',
+    } as unknown as NodeJS.ProcessEnv;
+    expect(noReplyFromAddress(withNoReply)).toBe('SchoolingRoot <noreply@schoolingroot.com>');
+    expect(contactFromAddress(withNoReply)).toBe('NetCyberAI <no-reply@netcyberai.com>');
   });
 
-  it('forwards from override and reply_to to Resend HTTP API', async () => {
+  it('uses the env sender when neither variable is set and forwards reply_to (R1)', async () => {
     const calls: { url: string; init: RequestInit }[] = [];
     const fetchStub = (async (url: string | URL | Request, init?: RequestInit) => {
       calls.push({ url: String(url), init: init ?? {} });
@@ -47,11 +54,11 @@ describe('SchoolingRoot email addresses and routing', () => {
       });
     }) as typeof fetch;
 
-    const sender = new ResendEmailSender('re_key', 'SchoolingRoot <contact@schoolingroot.com>', fetchStub);
+    const sender = new ResendEmailSender('re_key', 'NetCyberAI <no-reply@netcyberai.com>', fetchStub);
     const out = await sender.send({
       to: ['parent@example.org'],
-      from: 'SchoolingRoot <noreply@schoolingroot.com>',
-      replyTo: 'contact@schoolingroot.com',
+      from: noReplyFromAddress({} as NodeJS.ProcessEnv),
+      replyTo: contactEmail,
       subject: 'Your verification code',
       html: '<p>Code</p>',
       text: 'Code',
@@ -61,11 +68,26 @@ describe('SchoolingRoot email addresses and routing', () => {
     expect(out).toEqual({ providerId: 're_test_123' });
     expect(calls[0].url).toBe('https://api.resend.com/emails');
     const body = JSON.parse(String(calls[0].init.body));
-    expect(body.from).toBe('SchoolingRoot <noreply@schoolingroot.com>');
-    expect(body.reply_to).toBe('contact@schoolingroot.com');
+    expect(body.from).toBe('NetCyberAI <no-reply@netcyberai.com>');
+    expect(body.reply_to).toBe(contactEmail);
+
+    await sender.send({
+      to: ['parent@example.org'],
+      from: noReplyFromAddress({
+        NOREPLY_FROM_EMAIL: 'SchoolingRoot <noreply@schoolingroot.com>',
+      } as unknown as NodeJS.ProcessEnv),
+      replyTo: contactEmail,
+      subject: 'Your verification code',
+      html: '<p>Code</p>',
+      text: 'Code',
+      idempotencyKey: 'otp-2',
+    });
+    const body2 = JSON.parse(String(calls[1].init.body));
+    expect(body2.from).toBe('SchoolingRoot <noreply@schoolingroot.com>');
+    expect(body2.reply_to).toBe(contactEmail);
   });
 
-  it('renders OTP emails with branded layout, verification card, expiry, security warning, and automated footer', () => {
+  it('renders OTP emails via i18n with branded layout, verification card, expiry, security warning, and Reply-To support (R2)', () => {
     const rendered = renderOtpEmail({
       code: '482913',
       subject: '482913 is your verification code',
@@ -82,10 +104,8 @@ describe('SchoolingRoot email addresses and routing', () => {
     expect(rendered.html).toContain('Verification Code');
     expect(rendered.html).toContain('482913');
     expect(rendered.html).toContain('Valid for 15 minutes');
-    expect(rendered.html).toContain(noReplyEmail);
     expect(rendered.html).toContain(contactEmail);
     expect(rendered.text).toContain('482913');
-    expect(rendered.text).toContain(noReplyEmail);
     expect(rendered.text).toContain(contactEmail);
 
     const hiRendered = renderOtpEmail({
@@ -99,66 +119,97 @@ describe('SchoolingRoot email addresses and routing', () => {
     });
     expect(hiRendered.html).toContain('सत्यापन कोड');
     expect(hiRendered.html).toContain('10 मिनट');
-    expect(hiRendered.text).toContain(noReplyEmail);
+    expect(hiRendered.text).toContain(contactEmail);
 
     const appCode = renderEmail('application_code', { schoolName: 'Sunrise <School>' }, { code: '778899' });
     expect(appCode.subject).toContain('778899');
     expect(appCode.html).toContain('Sunrise &lt;School&gt;');
     expect(appCode.html).toContain('778899');
-    expect(appCode.html).toContain(noReplyEmail);
+    expect(appCode.html).toContain(contactEmail);
   });
 
-  it('routes OTP and automated notification jobs via noreply@ while keeping lead inquiries on contact@', async () => {
-    const sent: EmailMessage[] = [];
-    const sender = {
-      send: async (msg: EmailMessage) => {
-        sent.push(msg);
-        return { providerId: 'ok' };
-      },
-    };
-    const platform = (async (fn: (db: { query: () => Promise<{ rows: never[] }> }) => Promise<unknown>) =>
-      fn({ query: async () => ({ rows: [] }) })) as never;
-    const handler = emailSendHandler({ sender: () => sender, platform });
+  it('routes OTP and lead jobs inertly without NOREPLY_FROM_EMAIL and uses NOREPLY_FROM_EMAIL when set (R1)', async () => {
+    const savedEmailFrom = process.env.EMAIL_FROM;
+    const savedNoReply = process.env.NOREPLY_FROM_EMAIL;
+    delete process.env.EMAIL_FROM;
+    delete process.env.NOREPLY_FROM_EMAIL;
 
-    const jobBase = {
-      type: 'email.send',
-      attempts: 0,
-      maxAttempts: 3,
-      schoolId: null,
-    };
+    try {
+      const sent: EmailMessage[] = [];
+      const sender = {
+        send: async (msg: EmailMessage) => {
+          sent.push(msg);
+          return { providerId: 'ok' };
+        },
+      };
+      const platform = (async (fn: (db: { query: () => Promise<{ rows: never[] }> }) => Promise<unknown>) =>
+        fn({ query: async () => ({ rows: [] }) })) as never;
+      const handler = emailSendHandler({ sender: () => sender, platform });
 
-    await handler({
-      ...jobBase,
-      jobId: 'j1',
-      idempotencyKey: 'otp-job',
-      payload: {
-        to: ['principal@school.example'],
-        template: 'application_code',
-        data: { schoolName: 'Demo School' },
-        secret: { code: '654321' },
-      },
-    });
+      const jobBase = {
+        type: 'email.send',
+        attempts: 0,
+        maxAttempts: 3,
+        schoolId: null,
+      };
 
-    await handler({
-      ...jobBase,
-      jobId: 'j2',
-      idempotencyKey: 'lead-job',
-      payload: {
-        to: ['founder@schoolingroot.com'],
-        template: 'lead_received',
-        data: { schoolName: 'Demo School', contactName: 'Asha' },
-      },
-    });
+      await handler({
+        ...jobBase,
+        jobId: 'j1',
+        idempotencyKey: 'otp-job',
+        payload: {
+          to: ['principal@school.example'],
+          template: 'application_code',
+          data: { schoolName: 'Demo School' },
+          secret: { code: '654321' },
+        },
+      });
+      expect(sent[0].from).toBeUndefined();
+      expect(sent[0].replyTo).toBe(contactEmail);
 
-    expect(sent[0].from).toBe(noReplyFromAddress());
-    expect(sent[0].replyTo).toBe(contactEmail);
-    expect(sent[1].from).toBe(contactFromAddress());
-    expect(sent[1].replyTo).toBe(contactEmail);
+      process.env.NOREPLY_FROM_EMAIL = 'SchoolingRoot <noreply@schoolingroot.com>';
+      await handler({
+        ...jobBase,
+        jobId: 'j2',
+        idempotencyKey: 'otp-job-2',
+        payload: {
+          to: ['principal@school.example'],
+          template: 'application_code',
+          data: { schoolName: 'Demo School' },
+          secret: { code: '654322' },
+        },
+      });
+      expect(sent[1].from).toBe('SchoolingRoot <noreply@schoolingroot.com>');
+      expect(sent[1].replyTo).toBe(contactEmail);
+
+      await handler({
+        ...jobBase,
+        jobId: 'j3',
+        idempotencyKey: 'lead-job',
+        payload: {
+          to: ['founder@schoolingroot.com'],
+          template: 'lead_received',
+          data: { schoolName: 'Demo School', contactName: 'Asha' },
+        },
+      });
+      expect(sent[2].from).toBeUndefined();
+      expect(sent[2].replyTo).toBe(contactEmail);
+    } finally {
+      if (savedEmailFrom === undefined) delete process.env.EMAIL_FROM;
+      else process.env.EMAIL_FROM = savedEmailFrom;
+      if (savedNoReply === undefined) delete process.env.NOREPLY_FROM_EMAIL;
+      else process.env.NOREPLY_FROM_EMAIL = savedNoReply;
+    }
   });
 
-  it('sends Family sign-in and PIN reset OTPs from noreply@ with Reply-To contact@', async () => {
+  it('sends Family sign-in and PIN reset OTPs with i18n strings, Reply-To contact@, and inert default from (R1/R2)', async () => {
     const savedSecret = process.env.APP_SESSION_SECRET;
+    const savedEmailFrom = process.env.EMAIL_FROM;
+    const savedNoReply = process.env.NOREPLY_FROM_EMAIL;
     process.env.APP_SESSION_SECRET ??= 'test-only-secret-for-email-otp-0123456789';
+    delete process.env.EMAIL_FROM;
+    delete process.env.NOREPLY_FROM_EMAIL;
+
     try {
       const sent: EmailMessage[] = [];
       const sender = {
@@ -170,20 +221,36 @@ describe('SchoolingRoot email addresses and routing', () => {
       const run = (async (fn: (db: { query: () => Promise<{ rows: { r: string }[] }> }) => Promise<unknown>) =>
         fn({ query: async () => ({ rows: [{ r: 'ok' }] }) })) as never;
 
-      const res = await requestCode(
+      const enRes = await requestCode(
         { email: 'parent@example.org', purpose: 'sign_in', ip: null, lang: 'en' },
         { sender, run, code: () => '908070' }
       );
-      expect(res).toEqual({ status: 'sent' });
-      expect(sent).toHaveLength(1);
-      expect(sent[0].from).toBe(noReplyFromAddress());
+      expect(enRes).toEqual({ status: 'sent' });
+      expect(sent[0].from).toBeUndefined();
       expect(sent[0].replyTo).toBe(contactEmail);
       expect(sent[0].html).toContain('908070');
       expect(sent[0].html).toContain('Valid for 10 minutes');
-      expect(sent[0].html).toContain(noReplyEmail);
-      expect(sent[0].text).toContain('908070');
+      expect(sent[0].html).toContain('Verification Code');
+
+      process.env.NOREPLY_FROM_EMAIL = 'SchoolingRoot <noreply@schoolingroot.com>';
+      const hiRes = await requestCode(
+        { email: 'parent@example.org', purpose: 'pin_reset', ip: null, lang: 'hi' },
+        { sender, run, code: () => '123456' }
+      );
+      expect(hiRes).toEqual({ status: 'sent' });
+      expect(sent[1].from).toBe('SchoolingRoot <noreply@schoolingroot.com>');
+      expect(sent[1].replyTo).toBe(contactEmail);
+      expect(sent[1].html).toContain('123456');
+      expect(sent[1].html).toContain('सत्यापन कोड');
+      expect(sent[1].html).toContain('10 मिनट');
+      expect(sent[1].html).toContain('नया पैरेंट PIN बनाने के लिए');
     } finally {
-      process.env.APP_SESSION_SECRET = savedSecret;
+      if (savedSecret === undefined) delete process.env.APP_SESSION_SECRET;
+      else process.env.APP_SESSION_SECRET = savedSecret;
+      if (savedEmailFrom === undefined) delete process.env.EMAIL_FROM;
+      else process.env.EMAIL_FROM = savedEmailFrom;
+      if (savedNoReply === undefined) delete process.env.NOREPLY_FROM_EMAIL;
+      else process.env.NOREPLY_FROM_EMAIL = savedNoReply;
     }
   });
 });
