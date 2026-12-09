@@ -19,6 +19,14 @@ const APPS = [
   { name: focusAppName, icon: '/brand/focuslock-icon.svg', who: 'Learning first on the child\u2019s phone' },
 ];
 
+// Stills of four masterclass slides (C606), captured from public/showcase/schoolingroot-masterclass.html.
+const STILLS = [
+  { id: 'w10-dash', caption: 'The principal’s morning' },
+  { id: 'w24-taught', caption: 'What was taught today, from the teacher' },
+  { id: 'fam-s-home', caption: 'TopperRoot: what the child sees at home' },
+  { id: 'wa-pay', caption: 'Fees paid inside the WhatsApp chat' },
+];
+
 const ROLES = [
   { role: 'Principal', value: 'School health, exceptions and teaching signals in one view.' },
   { role: 'Teacher', value: 'One Today screen for attendance, homework and the Pulse.' },
@@ -94,6 +102,24 @@ export default function BrochurePage() {
                     <img src={a.icon} alt="" width={64} height={64} className="h-16 w-16 print:h-12 print:w-12" />
                     <span className="font-extrabold text-slate">{a.name}</span>
                     <span className="text-xs text-slate/70">{a.who}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <h3 className="text-lg font-extrabold text-slate">Inside the product</h3>
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 print:gap-2">
+                {STILLS.map((st) => (
+                  <li key={st.id} className="flex flex-col gap-1.5 print:break-inside-avoid">
+                    <Image
+                      src={`/showcase/stills/${st.id}.jpg`}
+                      alt={st.caption}
+                      width={1280}
+                      height={720}
+                      className="h-auto w-full rounded-xl ring-1 ring-slate/10"
+                    />
+                    <span className="text-sm font-semibold text-slate/80">{st.caption}</span>
                   </li>
                 ))}
               </ul>

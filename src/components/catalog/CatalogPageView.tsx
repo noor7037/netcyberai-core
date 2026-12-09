@@ -9,6 +9,8 @@ import { SpotlightCard } from '@/components/visual/SpotlightCard';
 import { Icon, type IconName } from '@/components/visual/Icons';
 import { ChartByKey, CHART_TITLES, ScreenByKey } from '@/components/visual/ByKey';
 import type { CatalogPage } from '@/content/catalog';
+import { PAGE_SLIDES } from '@/content/deck-slides';
+import { DeckSlideFrame } from '@/components/showcase/DeckSlideFrame';
 import { tones, type Tone } from '@/lib/semantic';
 
 const STEP_TONES: Tone[] = ['trust', 'product', 'communication', 'intelligence', 'success'];
@@ -21,6 +23,7 @@ const ROLE_TONES: Tone[] = ['trust', 'product', 'communication'];
 export function CatalogPageView({ page, kind, related }: { page: CatalogPage; kind: 'Product' | 'Solution'; related: { page: CatalogPage; href: string }[] }) {
   const t = tones[page.tone];
   const family = page.audience === 'family';
+  const slides = PAGE_SLIDES[page.slug] ?? [];
   return (
     <>
       <section aria-labelledby="page-title" className="relative overflow-hidden bg-midnight text-white">
@@ -96,6 +99,22 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
           <FlowStepper steps={page.workflow} tones={STEP_TONES} icons={STEP_ICONS} />
         </Container>
       </section>
+
+      {slides.length > 0 && (
+        <section aria-labelledby="film-title" className="bg-white">
+          <Container className="flex flex-col gap-8 py-16">
+            <SectionHeading id="film-title" eyebrow="In the product" tone={page.tone} title="See it in the product" />
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              {slides.map((sl) => (
+                <DeckSlideFrame key={sl.id} slide={sl} />
+              ))}
+            </div>
+            <Link href="/product-tour#masterclass" className="inline-flex min-h-[44px] w-fit items-center gap-1 font-bold text-royal underline-offset-4 hover:underline">
+              Watch the whole school day <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </Container>
+        </section>
+      )}
 
       {!family && (
       <section aria-labelledby="ui-title" className="bg-white">
