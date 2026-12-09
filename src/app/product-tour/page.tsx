@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { FaqSection } from '@/components/content/FaqSection';
 import { PRODUCT_TOUR_FAQS } from '@/content/faqs';
 import { Container } from '@/components/ui/Container';
@@ -6,6 +7,8 @@ import { SectionHeading } from '@/components/visual/Primitives';
 import { FILM, MASTERCLASS } from '@/content/deck-slides';
 import { AppsSection, ModuleIndex, PrincipalSection } from '@/components/showcase/Sections';
 import { CTASection } from '@/components/home/CTASection';
+import { heroGuarantee } from '@/content/pricing';
+import { productName } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildMetadata(pageMeta.productTour);
@@ -14,6 +17,7 @@ export const metadata = buildMetadata(pageMeta.productTour);
 // app, parent WhatsApp) plus the honest status of every module. Demo
 // fixtures only, never the API.
 export default function ProductTourPage() {
+  const guarantee = heroGuarantee();
   return (
     <>
       <section aria-labelledby="tour-title" className="bg-off-white">
@@ -60,6 +64,42 @@ export default function ProductTourPage() {
             <Button href={FILM} variant="outlineLight">
               The short film
             </Button>
+          </div>
+        </Container>
+      </section>
+      <section aria-labelledby="one-screen-title" className="bg-white">
+        <Container className="flex flex-col gap-6 py-14">
+          <SectionHeading
+            id="one-screen-title"
+            eyebrow="For the principal"
+            tone="intelligence"
+            title="Your whole school, on one screen"
+            lead="Attendance, learning, exams, fees and staff, each number explaining itself, with today's decisions waiting for one click. Staff sign in and out from their phones, and payroll is one click at month end."
+          />
+          <Image
+            src="/showcase/stills/intelligence-dashboard.jpg"
+            alt="The principal's dashboard: attendance, who understood each lesson, exams, fees and staff on one screen"
+            width={2560}
+            height={1640}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            className="h-auto w-full rounded-3xl shadow-2xl ring-1 ring-slate/10"
+          />
+        </Container>
+      </section>
+      <section aria-labelledby="trial-title" className="bg-midnight text-white">
+        <Container className="flex flex-col gap-6 py-14">
+          <SectionHeading
+            dark
+            id="trial-title"
+            eyebrow="The trial"
+            tone="success"
+            title="Give us your weakest students"
+            lead={`Not your toppers. Pick the children who struggle most in every class and put them on ${productName} for the trial. We map their syllabus, they practise what was taught that day, and at the end you compare each child with where they started.`}
+          />
+          <p className="max-w-2xl text-xl font-bold">We only grow when your school grows.</p>
+          {guarantee ? <p className="max-w-2xl rounded-2xl border border-emerald/40 bg-midnight p-4 font-semibold text-off-white">{guarantee}</p> : null}
+          <div>
+            <Button href="/book-demo" variant="secondary">Book a 30-minute call</Button>
           </div>
         </Container>
       </section>

@@ -5,8 +5,6 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PrintButton } from '@/components/marketing/PrintButton';
 import { Icon } from '@/components/visual/Icons';
-import { ScaledStage } from '@/components/home/ScaledStage';
-import { IntelligenceDashboard } from '@/components/showcase/IntelligenceDashboard';
 import { heroChips, heroGuarantee } from '@/content/pricing';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 import {
@@ -30,11 +28,12 @@ export const metadata = buildMetadata(pageMeta.brochure);
 // intelligence dashboard (C607). On screen each page is an A4 card; printed, each is one sheet.
 
 const page =
-  'relative mx-auto flex w-full max-w-[210mm] flex-col gap-5 overflow-hidden rounded-3xl bg-white p-6 shadow-xl sm:aspect-[210/297] sm:p-[12mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:rounded-none print:p-[12mm] print:shadow-none print:[break-after:page]';
+  'relative mx-auto flex w-full max-w-[210mm] flex-col gap-5 overflow-hidden rounded-3xl p-6 shadow-xl sm:aspect-[210/297] sm:p-[12mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:rounded-none print:p-[12mm] print:shadow-none print:[break-after:page]';
 
-function Page({ n, children, dark = false }: { n: number; children: ReactNode; dark?: boolean }) {
+function Page({ n, children, className = 'bg-white text-slate' }: { n: number; children: ReactNode; className?: string }) {
+  const dark = className.includes('bg-midnight');
   return (
-    <section aria-label={`Page ${n}`} className={`${page} ${dark ? 'bg-midnight text-off-white' : 'text-slate'}`}>
+    <section aria-label={`Page ${n}`} className={`${page} ${className}`}>
       {children}
       <footer className={`mt-auto flex items-center justify-between border-t pt-3 text-[11px] font-semibold ${dark ? 'border-off-white/15 text-off-white/70' : 'border-slate/10 text-slate/60'}`}>
         <span>
@@ -57,7 +56,7 @@ function Title({ children }: { children: ReactNode }) {
 function Still({ id, caption, className = '' }: { id: string; caption: string; className?: string }) {
   return (
     <figure className={`flex min-w-0 flex-col gap-1 ${className}`}>
-      <Image src={`/showcase/stills/${id}.jpg`} alt={caption} width={1280} height={720} className="h-auto w-full rounded-xl ring-1 ring-slate/10" />
+      <Image src={`/showcase/stills/${id}.jpg`} alt={caption} width={1280} height={720} loading="eager" className="h-auto w-full rounded-xl ring-1 ring-slate/10" />
       <figcaption className="text-[11px] font-semibold text-slate/70">{caption}</figcaption>
     </figure>
   );
@@ -76,8 +75,8 @@ function Point({ title, children }: { title: string; children: ReactNode }) {
 
 const TABS = [
   { name: 'Home', body: 'Today’s plan, made from what the class covered, in about ten minutes.' },
-  { name: 'Study', body: 'Your own syllabus as interactive chapters: animated diagrams, labs and simulations tied to the real world.' },
-  { name: 'AI Tutor', body: 'Any doubt at 9 PM, by typing, speaking or a photo, answered in the child’s own language. A hint first, then the answer.' },
+  { name: 'Study', body: 'Your syllabus as interactive chapters, with animated diagrams, labs and simulations.' },
+  { name: 'AI Tutor', body: 'Any doubt at 9 PM, typed, spoken or photographed, answered in the child’s language: a hint first, then the answer.' },
   { name: 'English', body: 'Ten minutes of spoken English a day, at the child’s own pace.' },
   { name: 'Draw', body: 'A drawing studio with guided templates; drawings stay on the phone.' },
   { name: 'Future', body: 'Careers, entrance exams and scholarships, each entry checked by a person.' },
@@ -111,7 +110,7 @@ export default function BrochurePage() {
         <Page n={1}>
           <div className="flex items-center justify-between gap-3">
             <BrandWordmark className="h-11" />
-            <span className="text-xs font-bold text-slate/60">{siteUrl.replace('https://www.', '')}</span>
+            <span className="text-xs font-bold text-slate/70">{siteUrl.replace('https://www.', '')}</span>
           </div>
           <Image
             src="/brand/ecosystem-art.webp"
@@ -146,10 +145,31 @@ export default function BrochurePage() {
               </div>
             ))}
           </div>
+          <div className="rounded-2xl bg-off-white p-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-royal">Inside</p>
+            <ol className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+              {[
+                'The question every home asks',
+                'Your students, on your own syllabus',
+                'Give us your weakest students',
+                'Your teachers’ evenings back',
+                'Copies checked, results the same day',
+                'Every parent, the same day',
+                'Screen time, earned',
+                'Your whole school on one screen',
+                'We only grow when you grow',
+              ].map((t, i) => (
+                <li key={t} className="flex gap-2">
+                  <b className="w-5 text-royal">{i + 2}</b>
+                  {t}
+                </li>
+              ))}
+            </ol>
+          </div>
         </Page>
 
         {/* 2 · The question every home asks */}
-        <Page n={2} dark>
+        <Page n={2} className="bg-midnight text-off-white">
           <Kicker dark>Every evening, in every home</Kicker>
           <p className="text-balance text-4xl font-extrabold leading-tight">
             “Aaj school mein kya padha?”
@@ -167,7 +187,7 @@ export default function BrochurePage() {
               ['The principal', 'Which class is falling behind, and who needs help now?'],
               ['The child', 'Who helps me at 9 PM when I am stuck?'],
             ].map(([who, q]) => (
-              <li key={who} className="rounded-2xl border border-off-white/15 bg-off-white/5 p-4">
+              <li key={who} className="rounded-2xl border border-off-white/15 bg-midnight p-4">
                 <b className="text-cyan">{who}</b>
                 <p className="mt-1 text-off-white/90">{q}</p>
               </li>
@@ -182,8 +202,8 @@ export default function BrochurePage() {
           <Kicker>{studentAppName} · for every student</Kicker>
           <Title>Your students, brilliant. On your own syllabus.</Title>
           <p className="text-slate/80">
-            We map your school’s own syllabus and books, chapter by chapter. So every child studies exactly what was taught in
-            class that day, joined to the real world, and never a generic course.
+            We map your school’s own syllabus and books, chapter by chapter, so every child studies exactly what was taught in
+            class that day, joined to the real world.
           </p>
           <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {TABS.map((t) => (
@@ -251,6 +271,8 @@ export default function BrochurePage() {
           </ul>
           <div className="grid grid-cols-2 gap-3">
             <Still id="w24-taught" caption="One tap, and the rest happens on its own" />
+            <Still id="w25-attendance" caption="Attendance in the first period, in one tap" />
+            <Still id="w28-drafts" caption="AI drafts the day; the teacher checks it in a minute" />
             <Still id="w29-marking" caption="Forty copies: an evening, not a weekend" />
           </div>
         </Page>
@@ -289,6 +311,8 @@ export default function BrochurePage() {
           </ul>
           <div className="grid grid-cols-2 gap-3">
             <Still id="fam-p-daily" caption="“Aaj kya padhaya?” Now Papa knows." />
+            <Still id="fam-p-attendance" caption="Attendance and alerts, the same morning" />
+            <Still id="fam-p-notices" caption="Notices and PTM slots, booked in a tap" />
             <Still id="wa-pay" caption="The fee reminder, paid inside the chat" />
           </div>
           <p className="rounded-2xl bg-off-white p-4 text-sm font-semibold">
@@ -297,7 +321,7 @@ export default function BrochurePage() {
         </Page>
 
         {/* 8 · Focus Lock */}
-        <Page n={8} dark>
+        <Page n={8} className="bg-midnight text-off-white">
           <Kicker dark>{focusAppName} · Learn First. Unlock Next.</Kicker>
           <Title>Screen time, earned.</Title>
           <p className="text-lg text-off-white/85">
@@ -310,9 +334,24 @@ export default function BrochurePage() {
             <Point title="Calls and messages always work,">and the parent’s PIN opens everything when needed.</Point>
             <Point title="A habit, not a fight.">Children earn their entertainment by learning, and get a little better every day.</Point>
           </ul>
+          <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {[
+              ['Home from school', 'Games and videos are locked; calls work.'],
+              ['Today’s homework', 'Already on the phone, from the class diary.'],
+              ['Study and practice', 'Made from what was taught today.'],
+              ['Done', 'The apps open on their own. Earned.'],
+            ].map(([a, b], i) => (
+              <li key={a} className="rounded-2xl border border-off-white/15 bg-midnight p-3">
+                <b className="text-sunshine">{i + 1}. {a}</b>
+                <p className="mt-1 text-sm text-off-white/85">{b}</p>
+              </li>
+            ))}
+          </ol>
           <div className="grid grid-cols-2 gap-3 [&_figcaption]:text-off-white/70">
+            <Still id="fam-s-tasks" caption="Homework that cannot get lost" />
             <Still id="fam-s-focus" caption="“Bas paanch minute aur?” First, today’s study." />
             <Still id="w54-focus" caption="The parent sets it once, in the parent area" />
+            <Still id="w51-saver" caption="Low data, and study even without the internet" />
           </div>
         </Page>
 
@@ -324,11 +363,14 @@ export default function BrochurePage() {
             Attendance, learning, exams, fees and staff, each number explaining itself, with today’s decisions waiting for one
             click.
           </p>
-          <div className="overflow-hidden rounded-2xl ring-1 ring-slate/10">
-            <ScaledStage width={1280}>
-              <IntelligenceDashboard />
-            </ScaledStage>
-          </div>
+          <Image
+            src="/showcase/stills/intelligence-dashboard.jpg"
+            alt="The principal's intelligence dashboard: who understood today's lessons, topics missed, early warning, exams, fees, staff and payroll, on one screen"
+            width={2560}
+            height={1640}
+            loading="eager"
+            className="h-auto w-full rounded-2xl ring-1 ring-slate/10"
+          />
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Point title="Staff sign in and out">from their phones, with late arrivals and leave counted for you.</Point>
             <Point title="Payroll in one click">at month end, from the attendance already recorded.</Point>
@@ -338,7 +380,7 @@ export default function BrochurePage() {
         </Page>
 
         {/* 10 · The promise and the call */}
-        <Page n={10} dark>
+        <Page n={10} className="bg-midnight text-off-white">
           <Kicker dark>Our promise</Kicker>
           <p className="text-balance text-4xl font-extrabold leading-tight sm:text-5xl">
             We only grow when <span className="nca-brighter">your school grows.</span>
@@ -349,7 +391,7 @@ export default function BrochurePage() {
           </p>
           <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {chips.map((c) => (
-              <li key={c} className="flex items-center gap-2.5 rounded-2xl border border-off-white/15 bg-off-white/5 p-3 font-semibold">
+              <li key={c} className="flex items-center gap-2.5 rounded-2xl border border-off-white/15 bg-midnight p-3 font-semibold">
                 <Icon name="check" className="h-5 w-5 shrink-0 text-leaf" />
                 {c}
               </li>
@@ -359,7 +401,7 @@ export default function BrochurePage() {
           <div className="flex flex-col gap-3 rounded-3xl bg-off-white p-6 text-slate">
             <p className="text-2xl font-extrabold">Let’s talk about your school.</p>
             <p>Book a 30-minute call. We will show {productName} with your own classes, and plan the trial with your weakest students.</p>
-            <ul className="grid grid-cols-1 gap-1 text-lg font-bold sm:grid-cols-3">
+            <ul className="flex flex-col gap-1 text-lg font-bold">
               <li>{siteUrl.replace('https://', '')}/book-demo</li>
               <li>WhatsApp +{whatsappNumber}</li>
               <li>{contactEmail}</li>
