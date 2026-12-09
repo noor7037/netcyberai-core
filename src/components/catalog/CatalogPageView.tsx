@@ -20,6 +20,7 @@ const ROLE_TONES: Tone[] = ['trust', 'product', 'communication'];
 // roles -> automation -> outcome -> related -> FAQ -> CTA.
 export function CatalogPageView({ page, kind, related }: { page: CatalogPage; kind: 'Product' | 'Solution'; related: { page: CatalogPage; href: string }[] }) {
   const t = tones[page.tone];
+  const family = page.audience === 'family';
   return (
     <>
       <section aria-labelledby="page-title" className="relative overflow-hidden bg-midnight text-white">
@@ -27,7 +28,8 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
         <div aria-hidden="true" className="nca-spectrum-bar absolute inset-x-0 top-0 h-1" />
         <Container className="relative grid grid-cols-1 items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
           <div className="flex flex-col gap-5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              {page.iconSrc && !family ? <img src={page.iconSrc} alt="" width={56} height={56} className="h-14 w-14 rounded-2xl" /> : null}
               <EyebrowOnDark tone={page.tone}>{`${kind} · ${page.name}`}</EyebrowOnDark>
             </div>
             <h1 id="page-title" className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
@@ -35,23 +37,28 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
             </h1>
             <p className="text-lg opacity-90">{page.heroLead}</p>
             <div className="flex flex-wrap gap-3">
-              <Button href="/book-demo" variant="secondary">
-                Book a demo
+              <Button href={family ? '/family/install' : '/book-demo'} variant="secondary">
+                {family ? 'Get TopperRoot' : 'Book a demo'}
               </Button>
-              <Button href="/get-started" variant="outlineLight">
-                Get started
+              <Button href={family ? '/contact' : '/get-started'} variant="outlineLight">
+                {family ? 'Talk to us' : 'Get started'}
               </Button>
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <ScreenByKey k={page.screen} />
+            {family && page.iconSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element -- a fixed vector app icon
+              <img src={page.iconSrc} alt="" width={320} height={320} className="mx-auto h-64 w-64 sm:h-80 sm:w-80" />
+            ) : (
+              <ScreenByKey k={page.screen} />
+            )}
           </div>
         </Container>
       </section>
 
       <section aria-labelledby="ps-title" className="bg-white">
         <Container className="flex flex-col gap-8 py-16">
-          <SectionHeading id="ps-title" eyebrow="The problem, and the change" tone="alert" title="What changes for your school" />
+          <SectionHeading id="ps-title" eyebrow="The problem, and the change" tone="alert" title={family ? 'What changes at home' : 'What changes for your school'} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-coral/30 bg-coral/10 p-6">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-coral-deep">
@@ -68,7 +75,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
             </div>
             <div className="rounded-3xl border border-turquoise/40 bg-turquoise/10 p-6">
               <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-emerald">
-                <Icon name="check" className="h-4 w-4" /> With SchoolingRoot
+                <Icon name="check" className="h-4 w-4" /> {family ? `With ${page.name}` : 'With SchoolingRoot'}
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 {page.solution.map((so) => (
@@ -90,6 +97,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
         </Container>
       </section>
 
+      {!family && (
       <section aria-labelledby="ui-title" className="bg-white">
         <Container className="flex flex-col gap-8 py-16">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -106,6 +114,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
           </div>
         </Container>
       </section>
+      )}
 
       <section aria-labelledby="roles-title" className="relative overflow-hidden bg-sapphire text-white">
         <div aria-hidden="true" className="nca-mesh-dark absolute inset-0" />
@@ -140,7 +149,7 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
             <p className="text-sm text-slate/70">Automation proposes and routes. People with the right permissions decide, and every step is audited.</p>
           </div>
           <div className="flex flex-col gap-6">
-            <SectionHeading id="out-title" eyebrow="Outcome" tone="success" title="What your school gets" />
+            <SectionHeading id="out-title" eyebrow="Outcome" tone="success" title={family ? 'What your family gets' : 'What your school gets'} />
             <ul className="flex flex-col gap-3">
               {page.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-3 rounded-2xl bg-turquoise/15 p-4 text-emerald">
@@ -191,7 +200,21 @@ export function CatalogPageView({ page, kind, related }: { page: CatalogPage; ki
         </Container>
       </section>
 
-      <CTASection />
+      {family ? (
+        <section aria-labelledby="family-next" className="bg-sapphire text-off-white">
+          <Container className="flex flex-col items-start gap-4 py-16">
+            <h2 id="family-next" className="text-3xl font-extrabold">Start with TopperRoot</h2>
+            <p className="max-w-2xl text-off-white/90">
+              {page.name} unlocks from the learning done in TopperRoot, so install TopperRoot on the child&apos;s phone first.
+            </p>
+            <Button href="/family/install" variant="secondary">
+              Install TopperRoot
+            </Button>
+          </Container>
+        </section>
+      ) : (
+        <CTASection />
+      )}
     </>
   );
 }

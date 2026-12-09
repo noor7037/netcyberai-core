@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 // The Family app's side of the Focus app's connection (C538), in the Android app only: the native FocusLink plugin
-// (android/app/src/main/java/com/netcyberai/family/FocusLinkPlugin.java) talks to the NetCyberAI Focus app on the same
+// (android/app/src/main/java/com/netcyberai/family/FocusLinkPlugin.java) talks to the Focus Lock app on the same
 // phone, and only when both apps are signed with the same key.
 export type FocusLinkStatus = { installed: boolean; sameKey: boolean };
 type FocusLink = {

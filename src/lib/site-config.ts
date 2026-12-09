@@ -9,6 +9,12 @@ export const brandSlogan = 'Smarter Schooling. Brighter Futures.';
 // install themselves (also standalone, with no school).
 export const teacherAppName = 'TeacherRoot';
 export const studentAppName = 'TopperRoot';
+// NetCyberAI's second product (C603): the Android app that keeps a child's distracting apps locked until the day's
+// learning in TopperRoot is done.
+export const focusAppName = 'Focus Lock';
+export const focusTagline = 'Learn First. Unlock Next.';
+// The company's own line under its logo (C603).
+export const companyTagline = 'Intelligence. Engineered.';
 export const contactEmail = 'admin@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 
@@ -18,6 +24,8 @@ export const siteUrl = 'https://www.schoolingroot.com';
 // Every link that must keep working for people already signed up (sign-in, invites, email and WhatsApp links, jobs,
 // push, QR, Android) stays on the app host until the cutover (C600).
 export const appUrl = 'https://www.netcyberai.com';
+// The company's own site (C602): netcyberai.com's front page is NetCyberAI's page; SchoolingRoot links back to it.
+export const companyUrl = 'https://www.netcyberai.com/company';
 export const siteLanguage = 'en-IN';
 export const ogLocale = 'en_IN';
 export const siteTagline = 'WhatsApp-native parent engagement for Indian schools';

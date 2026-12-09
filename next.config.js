@@ -141,6 +141,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // NetCyberAI's own home (C602): on netcyberai.com the front page is the company's page, which leads to
+      // SchoolingRoot; every other path on that host (sign-in, /family, /app, links already sent) is unchanged.
+      { source: '/', has: [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }], destination: '/company', permanent: false },
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },

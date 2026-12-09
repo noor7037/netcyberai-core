@@ -53,7 +53,7 @@ export const features: FeatureDetail[] = [
     tone: 'intelligence',
     title: 'Careers, entrance exams and scholarships',
     lead: 'The Future tab shows careers with step-by-step roadmaps from the child’s class, entrance exams, and scholarships and government schemes. Every entry is reviewed by a person before families see it. Each card links to the official site, so families can check the notice themselves.',
-    metaDescription: 'TopperRoot’s Future tab: career roadmaps from your child’s class, entrance exams, scholarships and government schemes, each reviewed before it shows.',
+    metaDescription: 'TopperRoot’s Future tab: career roadmaps from your child’s class, entrance exams, scholarships and government schemes, each one reviewed before it shows.',
     howItWorks: [
       { title: 'Start from the child’s class', detail: 'The tab uses the class and state saved for the child, so a younger child sees what to prepare for and an older child sees what is open now.' },
       { title: 'Explore a career', detail: 'Search careers by field and level, or choose a path after Class 10. A roadmap lays out stages from school to a first job and on to growth.' },
