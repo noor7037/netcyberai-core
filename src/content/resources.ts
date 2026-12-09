@@ -29,7 +29,7 @@ export const resourceSections: ResourceSection[] = [
     status: 'available',
     title: 'Guides',
     description:
-      'Practical guides for Indian school leaders: WhatsApp fee reminders, the Daily Learning Pulse, attendance alerts, recognition, certificates and data ownership.',
+      'Practical guides for school leaders: WhatsApp fee reminders, the Daily Learning Pulse, attendance alerts, recognition, certificates and data ownership.',
     heroTitle: 'Practical guides for running a connected school',
     heroLead:
       'These guides explain how schools can handle everyday operations more calmly: fee reminders on WhatsApp, a daily learning update parents read, attendance alerts that do not spam, fair recognition, and certificates with a proper trail. Each one is written for principals and office teams, and each links to the full article on our blog.',

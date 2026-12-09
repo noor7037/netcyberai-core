@@ -21,7 +21,7 @@ export default function ResourcesPage() {
             Everything you need to evaluate SchoolingRoot
           </h1>
           <p className="max-w-3xl text-lg opacity-90">
-            Real guides and references for Indian school leaders evaluating SchoolingRoot — no fabricated case studies or
+            Real guides and references for school leaders evaluating SchoolingRoot — no fabricated case studies or
             testimonials, and no invented statistics. What is published here reflects what the platform actually does
             today, with plainly-marked gaps where a claim has not yet been verified.
           </p>
