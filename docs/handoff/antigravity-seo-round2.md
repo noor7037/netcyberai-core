@@ -12,7 +12,7 @@ How you work (binding):
 
 ## What is wrong with your report
 
-1. **"All checks passed" is not true for GitHub.** CI never ran on PR #494. Both `verify` jobs ended in 3 seconds with: "The job was not started because recent account payments have failed or your spending limit needs to be increased." Your local run is the only proof. Say that plainly in the PR, and never call a PR green when its CI did not run.
+1. **GitHub CI does not run on this repository, by the founder's decision.** No GitHub billing or subscription. Do not raise it, and do not ask the founder about it. Your local run is the merge gate, so it must be complete and pasted as proof. The founder merges by himself.
 2. **Resend shows DMARC as "Live in Cloudflare", not "Verified".** Also `p=none` with no `rua=` gives no reports at all. It is a placeholder, not protection.
 3. **You changed DNS in two zones but gave no inventory.** I cannot see that nothing else broke: MX for netcyberai.com, the Vercel A and CNAME records, the proxy status.
 
@@ -54,7 +54,7 @@ A4. **Remove two claims the repo does not support.**
 
 A5. **Proof.**
 - Run `npx tsc --noEmit`, the changed tests, `check_claims.py`, `check_brand.py`, `page_dates.py --check`, and `bash scripts/run_seo_audit.sh --skip-build` after `next build`.
-- Paste the last lines of each into the PR description, under the heading "Local verification (GitHub CI did not run: billing)".
+- Paste the last lines of each into the PR description, under the heading "Local verification". This is the only gate, so run all of it.
 
 ## Part B — after the founder merges and Vercel deploys (browser and terminal)
 
