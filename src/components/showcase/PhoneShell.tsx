@@ -32,12 +32,17 @@ export function PhoneShell({
   const screenRef = useRef<HTMLDivElement>(null);
   useScrollHandoff(screenRef);
   return (
-    <div className={`mx-auto w-full max-w-[20rem] rounded-[2.6rem] border-[9px] border-midnight bg-midnight shadow-2xl shadow-slate/30 ${className}`}>
-      <div className={`flex flex-col overflow-hidden rounded-[2rem] bg-white ${height}`}>
-        <div className={`flex items-center justify-between px-5 pb-1 pt-2 text-[11px] font-semibold ${BAR[bar]}`}>
+    // The same iPhone as the homepage WhatsApp (wa-phone.css, founder C604): a 9px black body with a soft highlight
+    // on its edge, a 33px screen corner and the Dynamic Island over the status bar.
+    <div
+      className={`relative mx-auto w-full max-w-[20rem] rounded-[42px] bg-[#0c1015] p-[9px] shadow-[0_32px_70px_rgba(0,35,87,0.25),0_8px_22px_rgba(0,0,0,0.18)] ${className}`}
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[42px] border border-white/30" />
+      <span aria-hidden="true" className="absolute left-1/2 top-[13px] z-10 h-[25px] w-[102px] -translate-x-1/2 rounded-full bg-black" />
+      <div className={`flex flex-col overflow-hidden rounded-[33px] bg-white ${height}`}>
+        <div className={`flex h-8 items-end justify-between px-[18px] pb-1 text-[10px] font-semibold ${BAR[bar]}`}>
           <span>9:41</span>
-          <span aria-hidden="true" className="h-4 w-20 rounded-full bg-midnight" />
-          <span>5G</span>
+          <span aria-hidden="true">▮▮▮ ᯤ ▰</span>
         </div>
         {header}
         <div ref={screenRef} role="region" aria-label={label} tabIndex={0} className={`nca-scroll relative min-h-0 flex-1 overflow-y-auto ${screen} focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-royal`}>

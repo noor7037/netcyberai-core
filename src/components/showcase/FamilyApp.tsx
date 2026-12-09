@@ -15,11 +15,10 @@ export function FamilyApp() {
       height="h-[34rem]"
       header={
         <div className="flex items-center gap-2 px-4 py-2" style={{ background: c.card, borderBottom: `1px solid ${c.line}` }}>
-          <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold" style={{ background: c.plum, color: c.card }}>
-            N
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the app's own vector icon */}
+          <img src="/brand/topperroot-icon.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
           <span className="flex flex-col leading-tight">
-            <b className="text-sm" style={{ color: c.ink }}>Tutor</b>
+            <b className="text-sm" style={{ color: c.ink }}>TopperRoot · Tutor</b>
             <span className="text-xs" style={{ color: c.muted }}>{f.subject}</span>
           </span>
         </div>

@@ -392,7 +392,7 @@ export function ParentApp({ link }: { link: AppLink<ParentAction> }) {
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold">{PARENT.name}</span>
-            <span className="block truncate text-[11px] opacity-90">{`${PARENT.child} · ${PARENT.cls} · Parent app`}</span>
+            <span className="block truncate text-[11px] opacity-90">{`${PARENT.child} · ${PARENT.cls} · TopperRoot`}</span>
           </span>
         </div>
       }

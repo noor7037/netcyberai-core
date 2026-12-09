@@ -478,7 +478,7 @@ export function TeacherApp({ link }: { link?: AppLink<TeacherAction> } = {}) {
           </span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold">{TEACHER.name}</span>
-            <span className="block truncate text-[11px] opacity-90">Sunrise International · Staff app</span>
+            <span className="block truncate text-[11px] opacity-90">Sunrise International · TeacherRoot</span>
           </span>
         </div>
       }
