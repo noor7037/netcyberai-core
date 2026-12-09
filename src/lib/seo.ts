@@ -30,7 +30,7 @@ export const ogCards = {
   feature: {
     route: '/features/opengraph-image',
     eyebrow: 'Product feature',
-    title: `How ${productName} works for Indian schools`,
+    title: `How ${productName} works for schools`,
     alt: `${productName} product feature`,
   },
 } as const;
@@ -46,9 +46,9 @@ export interface PageMetaInput {
 export const pageMeta = {
   home: {
     path: '/',
-    title: 'SchoolingRoot — The Connected School Platform for India',
+    title: 'SchoolingRoot: Smarter Schooling. Brighter Futures.',
     description:
-      'SchoolingRoot: a school app for principals and teachers, and TopperRoot with an AI tutor for children and parents, connected on one validated record in India.',
+      'SchoolingRoot: a school app for principals and teachers, and TopperRoot, an AI tutor for children and parents, joined on one validated record for each school.',
     absoluteTitle: true,
   },
   feeRecovery: {
@@ -140,7 +140,7 @@ export const pageMeta = {
     path: '/products',
     title: 'Products',
     description:
-      'Everything SchoolingRoot covers for an Indian school: School Management, AI Insights, Parent Engagement, Fees, Attendance, Academics, Communication, Reports.',
+      'Everything SchoolingRoot covers for every school: School Management, AI Insights, Parent Engagement, Fees, Attendance, Academics, Communication, Reports.',
   },
   solutions: {
     path: '/solutions',
@@ -152,12 +152,12 @@ export const pageMeta = {
     path: '/resources',
     title: 'Resources',
     description:
-      'Guides, FAQs, case studies, and compliance resources for Indian school leaders evaluating SchoolingRoot and WhatsApp-native parent engagement for their school.',
+      'Guides, FAQs, case studies, and compliance resources for school leaders evaluating SchoolingRoot and WhatsApp-native parent engagement for their school.',
   },
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for Indian schools, not an ERP replacement.`,
+    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for schools, not an ERP replacement.`,
   },
   contact: {
     path: '/contact',
@@ -168,7 +168,7 @@ export const pageMeta = {
     path: '/features',
     title: 'Features',
     description:
-      'SchoolingRoot features for Indian schools: the Daily Learning Pulse, WhatsApp fee recovery, Personal Best, Teacher Impact Card, digital certificates and more.',
+      'SchoolingRoot features for schools: the Daily Learning Pulse, WhatsApp fee recovery, Personal Best, Teacher Impact Card, digital certificates and more.',
   },
   freeTools: {
     path: '/free-tools',

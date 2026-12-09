@@ -57,7 +57,7 @@ export const PARENT_CHAT: ChatMsg[] = [
   { k: 'sep', text: 'TODAY · DAILY LEARNING PULSE' },
   {
     k: 'school',
-    label: '☀️ NETCYBERAI · DAILY LEARNING PULSE',
+    label: '☀️ SCHOOLINGROOT · DAILY LEARNING PULSE',
     title: { en: 'Today’s learning at school / आज स्कूल में राहुल ने क्या सीखा? 👋' },
     paras: [
       {

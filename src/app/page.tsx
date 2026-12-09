@@ -18,7 +18,7 @@ export const metadata = buildMetadata(pageMeta.home);
 const faqs = [
   {
     question: `What is ${productName}?`,
-    answer: `${productName} is one connected ecosystem for Indian schools and families. The School app serves principals, office staff and teachers on one validated school record, with honest daily updates for parents on WhatsApp. The ${productName} TopperRoot gives children an AI tutor, interactive study, spoken English, drawing and a look at their future, with a parent area. School Link joins the two when a family’s school uses ${productName}.`,
+    answer: `${productName} is one connected ecosystem for schools, teachers, students and parents. The School app serves principals, office staff and teachers on one validated school record, with honest daily updates for parents on WhatsApp. The ${productName} TopperRoot gives children an AI tutor, interactive study, spoken English, drawing and a look at their future, with a parent area. School Link joins the two when a family’s school uses ${productName}.`,
   },
   {
     question: 'Do parents need to install an app?',

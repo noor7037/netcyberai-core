@@ -31,9 +31,9 @@ export const appUrl = 'https://www.netcyberai.com';
 export const companyUrl = 'https://www.netcyberai.com/company';
 export const siteLanguage = 'en-IN';
 export const ogLocale = 'en_IN';
-export const siteTagline = 'WhatsApp-native parent engagement for Indian schools';
+export const siteTagline = 'One connected system for schools, teachers, students and parents';
 export const siteDescription =
-  'SchoolingRoot is a WhatsApp-native Student Learning Monitoring & Parent Engagement Engine for Indian schools.';
+  'SchoolingRoot is a truly AI-powered schooling ecosystem: one record for the school, WhatsApp updates for parents and an AI tutor for every child.';
 export const serviceRegion = { addressRegion: 'Haryana', addressCountry: 'IN' } as const;
 
 // Dev fallback is fine. Production without this set is a silent

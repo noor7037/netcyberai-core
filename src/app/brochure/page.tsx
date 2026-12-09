@@ -1,130 +1,658 @@
-import { BrandWordmark } from '@/components/brand/BrandWordmark';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
+import { BrandWordmark } from '@/components/brand/BrandWordmark';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PrintButton } from '@/components/marketing/PrintButton';
-import { Icon } from '@/components/visual/Icons';
-import { products } from '@/content/catalog';
-import { tones } from '@/lib/semantic';
+import { heroChips, heroGuarantee } from '@/content/pricing';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { contactEmail, siteUrl, whatsappNumber } from '@/lib/site-config';
+import {
+  brandTagline,
+  companyName,
+  contactEmail,
+  focusAppName,
+  productName,
+  siteUrl,
+  studentAppName,
+  teacherAppName,
+  whatsappNumber,
+} from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.brochure);
 
-const ROLES = [
-  { role: 'Principal', value: 'School health, exceptions and teaching signals in one view.' },
-  { role: 'Teacher', value: 'One Today screen for attendance, homework and the Pulse.' },
-  { role: 'Parent', value: 'A short WhatsApp update on what was taught, with one-tap replies.' },
-  { role: 'Finance', value: 'Dues, WhatsApp reminders with a UPI link, and receipts.' },
+// The brochure (founder, C608): an overview for school leadership, in ten A4 pages. 1 cover, 2 executive summary,
+// 3 the gap, 4 one platform, 5 students, 6 teachers, 7 assessment, 8 home (parents and Focus Lock), 9 leadership,
+// operations and data protection, 10 the partnership and the call. Every picture is a real product screen rendered
+// by the site's own showcase components (demo data) or a diagram drawn here; trust statements repeat only what the
+// security and data-ownership pages already state. On screen each page is an A4 card; printed, each is one sheet.
+
+const page =
+  'relative mx-auto flex w-full max-w-[210mm] flex-col gap-6 overflow-hidden rounded-3xl p-6 shadow-xl sm:aspect-[210/297] sm:p-[13mm] print:h-[297mm] print:w-[210mm] print:max-w-none print:rounded-none print:p-[13mm] print:shadow-none print:[break-after:page]';
+
+function Page({ n, children, className = 'bg-white text-slate' }: { n: number; children: ReactNode; className?: string }) {
+  const dark = className.includes('bg-midnight');
+  return (
+    <section aria-label={`Page ${n}`} className={`${page} ${className}`}>
+      {children}
+      <footer
+        className={`mt-auto flex items-center justify-between border-t pt-3 text-[10px] font-semibold uppercase tracking-[0.16em] ${dark ? 'border-off-white/15 text-off-white/70' : 'border-slate/10 text-slate/70'}`}
+      >
+        <span>
+          {productName} · {brandTagline}
+        </span>
+        <span>{String(n).padStart(2, '0')}</span>
+      </footer>
+    </section>
+  );
+}
+
+function Running({ n, label, dark = false }: { n: number; label: string; dark?: boolean }) {
+  return (
+    <div className={`flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] ${dark ? 'text-off-white/70' : 'text-slate/70'}`}>
+      <span className={dark ? 'text-cyan' : 'text-royal'}>{String(n).padStart(2, '0')}</span>
+      <span>{label}</span>
+      <span aria-hidden="true" className={`h-px flex-1 ${dark ? 'bg-off-white/20' : 'bg-slate/15'}`} />
+    </div>
+  );
+}
+
+function Headline({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h2 className="text-balance text-[2.15rem] font-extrabold leading-[1.06] tracking-tight">{children}</h2>
+      {lead ? <p className="max-w-[62ch] text-[15px] leading-relaxed text-slate/80">{lead}</p> : null}
+    </div>
+  );
+}
+
+function Phone({ src, alt, tall = false, className = '' }: { src: string; alt: string; tall?: boolean; className?: string }) {
+  return (
+    <Image
+      src={`/showcase/brochure/${src}.webp`}
+      alt={alt}
+      width={tall ? 660 : 640}
+      height={tall ? 1384 : 1190}
+      loading="eager"
+      className={`h-auto rounded-[13%/7%] drop-shadow-[0_18px_28px_rgba(6,18,51,0.22)] ${className}`}
+    />
+  );
+}
+
+function Row({ k, title, children }: { k: string; title: string; children: ReactNode }) {
+  return (
+    <li className="grid grid-cols-[2rem_1fr] gap-3 border-t border-slate/10 pt-3">
+      <span className="text-sm font-extrabold text-royal">{k}</span>
+      <span className="text-[13.5px] leading-snug text-slate/80">
+        <b className="block text-[15px] font-extrabold text-slate">{title}</b>
+        {children}
+      </span>
+    </li>
+  );
+}
+
+function Principle({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="rounded-2xl border-l-4 border-royal bg-sky-50 px-5 py-4">
+      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">{label}</p>
+      <p className="mt-1 text-[15px] font-bold leading-snug text-slate">{children}</p>
+    </div>
+  );
+}
+
+const CONTENTS = [
+  'Executive summary',
+  'The gap every school knows',
+  'One platform, one record',
+  'Students',
+  'Teachers',
+  'Assessment',
+  'Home: parents and screens',
+  'Leadership and trust',
+  'The partnership',
 ];
 
-const PRINCIPLES = [
-  'WhatsApp first. Parents need no app for school updates.',
-  'Personal Best recognition, never a public ranking of teachers.',
-  'Consent recorded before anything reaches a parent.',
-  'Every school isolated in the database, every change audited.',
+const OUTCOMES = [
+  { k: '01', t: 'Every child known', b: 'What each child understood today, by class and topic, instead of at the half-yearly.' },
+  { k: '02', t: 'Teachers’ time returned', b: 'Registers, reminders, first drafts and parent messages handled; every decision stays with the teacher.' },
+  { k: '03', t: 'Parents as partners', b: 'One message each evening on what was taught and how to help. Their reply becomes evidence.' },
+  { k: '04', t: 'Leadership with evidence', b: 'Learning, attendance, fees and staff on one live view, every number traceable to its record.' },
+];
+
+const STAKEHOLDERS = [
+  { who: 'Chairman and principal', q: 'Which classes are falling behind, and why, before the results?', a: 'A daily view of understanding by class and topic.' },
+  { who: 'Teacher', q: 'Who understood today’s lesson, and who did not?', a: 'A morning brief naming who needs the prerequisite and who is ready for more.' },
+  { who: 'Parent', q: 'What was taught today, and how do I help tonight?', a: 'One message each evening, in English and Hindi, with questions to ask.' },
+  { who: 'Student', q: 'Who helps me at 9 PM when I am stuck?', a: 'A tutor on the school’s own syllabus: a hint first, then the answer.' },
+];
+
+const TABS = [
+  { name: 'Home', body: 'Today’s plan, built from what the class covered.' },
+  { name: 'Study', body: 'Your syllabus as interactive chapters, labs and simulations.' },
+  { name: 'AI Tutor', body: 'Doubts typed, spoken or photographed; a hint first, then the answer.' },
+  { name: 'English', body: 'Spoken English practice every day, at the child’s own pace.' },
+  { name: 'Draw', body: 'A drawing studio with guided templates.' },
+  { name: 'Future', body: 'Careers, entrance exams and scholarships, each entry checked by a person.' },
+];
+
+const EXAM_STEPS = [
+  { t: 'Scan', b: 'Answer scripts photographed by the class.' },
+  { t: 'AI marks', b: 'Every script marked; doubtful answers flagged.' },
+  { t: 'Teacher reviews', b: 'Only the flags need a look; the teacher submits.' },
+  { t: 'Principal publishes', b: 'Nothing reaches a parent before this.' },
+  { t: 'Parents and reports', b: 'The checked copy at home; report cards built from approved marks.' },
+];
+
+const FOCUS_STEPS = [
+  { t: 'Locked', b: 'Games, videos and social media wait.' },
+  { t: 'Today’s homework', b: 'Already on the phone, from the class diary.' },
+  { t: 'Study and practice', b: 'Made from what was taught today.' },
+  { t: 'Unlocked', b: 'Entertainment, earned.' },
+];
+
+const PILOT = [
+  { t: 'You choose', b: 'The students who need the most help in each class: not your toppers.' },
+  { t: 'We set up', b: 'Your syllabus mapped, staff trained, parents connected on WhatsApp.' },
+  { t: 'They practise', b: 'Every day, on what was taught that day, with the tutor beside them.' },
+  { t: 'You judge', b: 'Each child compared with their own starting point, topic by topic.' },
 ];
 
 export default function BrochurePage() {
+  const chips = heroChips();
+  const guarantee = heroGuarantee();
   return (
     <>
       <section aria-labelledby="brochure-title" className="bg-off-white print:hidden">
         <Container className="flex flex-col gap-4 pt-12">
           <h1 id="brochure-title" className="text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
-            SchoolingRoot brochure
+            {productName} brochure
           </h1>
           <p className="max-w-3xl text-lg text-slate/70">
-            This is the SchoolingRoot brochure as a single printable page. It summarises what the connected school
-            platform does for principals, teachers, parents and finance teams. Use the button to print it or save
-            it as a PDF from your browser, then share it with your management committee or trust.
+            An overview for school leadership in ten pages: the platform, what it changes for students, teachers, parents and
+            leadership, how children’s data is protected, and how a pilot works. Print it or save it as a PDF for your board.
           </p>
           <div className="flex flex-wrap gap-3">
             <PrintButton />
             <Button href="/book-demo" variant="outline">
-              Book a demo
+              Book a call
             </Button>
           </div>
         </Container>
       </section>
 
-      <section aria-label="Brochure" className="bg-off-white py-10 print:bg-white print:py-0">
-        <Container className="print:px-0">
-          <article className="mx-auto flex max-w-4xl flex-col gap-6 rounded-3xl bg-white p-6 shadow-xl sm:p-10 print:max-w-none print:gap-3 print:rounded-none print:p-0 print:shadow-none">
-            <div aria-hidden="true" className="nca-spectrum-bar h-1.5 rounded-full" />
-            <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <BrandWordmark className="h-10 self-start" />
-              <p className="text-sm font-bold text-slate/70">The connected school platform for India</p>
-            </header>
-
-            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-5">
-              <div className="flex flex-col gap-3 sm:col-span-3">
-                <h2 className="text-2xl font-extrabold text-slate sm:text-3xl">One school record. Every role connected.</h2>
-                <p className="text-slate/70">
-                  SchoolingRoot keeps students, guardians, classes, attendance, fees and results in one validated record,
-                  and turns it into a short WhatsApp update parents actually read. Principals see exceptions early,
-                  teachers stop retyping, and families know what was taught today.
-                </p>
-              </div>
-              <Image
-                src="/brand/ecosystem-art.webp"
-                alt="A student, a teacher and a family connected by one colourful ribbon"
-                width={880}
-                height={716}
-                className="h-auto w-full sm:col-span-2 print:w-36 print:justify-self-end"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:gap-2">
-              {ROLES.map((r) => (
-                <div key={r.role} className="rounded-2xl border border-slate/10 p-4 print:break-inside-avoid print:p-3">
-                  <p className="font-extrabold text-slate">{r.role}</p>
-                  <p className="text-sm text-slate/70">{r.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <h3 className="text-lg font-extrabold text-slate">What the platform covers</h3>
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {products.map((p) => (
-                  <li key={p.slug} className="flex items-start gap-2 print:break-inside-avoid">
-                    <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${tones[p.tone].solid}`}>
-                      <Icon name={p.icon} className="h-4 w-4" />
-                    </span>
-                    <span className="text-sm">
-                      <span className="font-bold text-slate">{p.name}</span>
-                      <span className="block text-slate/70">{p.menuBlurb}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-3 rounded-2xl bg-off-white p-5 print:p-4">
-              <h3 className="text-lg font-extrabold text-slate">Rules the product keeps</h3>
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {PRINCIPLES.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-sm text-slate">
-                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p className="text-xs text-slate/70">
-              Module availability varies while SchoolingRoot is in its pilot phase. Ask us which modules are live for
-              your school today.
+      <div aria-label="Brochure" className="flex flex-col gap-10 bg-off-white px-4 py-10 print:gap-0 print:bg-white print:p-0">
+        {/* 1 · Cover */}
+        <Page n={1}>
+          <div className="flex items-center justify-between gap-3">
+            <BrandWordmark className="h-11" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate/70">An overview for school leadership</span>
+          </div>
+          <div className="mt-6 flex flex-col gap-4">
+            <h2 className="text-balance text-[3.4rem] font-extrabold leading-[0.98] tracking-tight text-slate">
+              Smarter Schooling.
+              <br />
+              <span className="text-royal">Brighter Futures.</span>
+            </h2>
+            <p className="max-w-[44ch] text-lg leading-snug text-slate/80">
+              {brandTagline}: one record for the school, a tutor for every child, a message for every parent, and a principal who
+              knows what was learned today.
             </p>
+          </div>
+          <div aria-hidden="true" className="relative mt-2 h-[390px] overflow-hidden rounded-[28px] bg-gradient-to-br from-royal via-violet to-midnight">
+            <div className="absolute inset-x-0 top-8 flex items-start justify-center gap-5">
+              <Phone src="teacher-brief" alt="" className="mt-14 w-[185px]" />
+              <Phone src="tutor" alt="" className="w-[205px]" />
+              <Phone src="wa-pulse" alt="" tall className="mt-14 w-[185px]" />
+            </div>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-[1fr_1.3fr]">
+            <div className="flex flex-col gap-2 text-[13px] text-slate/80">
+              <p className="font-extrabold text-slate">Four apps, one record</p>
+              <p>
+                {productName} for the principal and office · {teacherAppName} for teachers · {studentAppName} for students and
+                parents · {focusAppName} for study before screens.
+              </p>
+            </div>
+            <ol className="grid grid-cols-1 gap-x-5 gap-y-1 text-[12.5px] text-slate/80 sm:grid-cols-2">
+              {CONTENTS.map((c, i) => (
+                <li key={c} className="flex gap-2 border-t border-slate/10 py-1">
+                  <span className="w-5 font-extrabold text-royal">{String(i + 2).padStart(2, '0')}</span>
+                  {c}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Page>
 
-            <footer className="flex flex-col gap-1 border-t border-slate/10 pt-4 text-sm text-slate sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <span className="font-bold">{siteUrl.replace('https://', '')}</span>
-              <span>{contactEmail}</span>
-              <span>{`WhatsApp +${whatsappNumber}`}</span>
-            </footer>
-          </article>
-        </Container>
-      </section>
+        {/* 2 · Executive summary */}
+        <Page n={2}>
+          <Running n={2} label="Executive summary" />
+          <Headline
+            lead={
+              <>
+                Most schools learn how a term went when the half-yearly results arrive. By then the weeks in which a child fell
+                behind cannot be given back. Teachers spend their evenings on registers, marking and messages; parents hear
+                about problems as marks; leadership manages from reports assembled after the fact.
+              </>
+            }
+          >
+            Every child known. Every day.
+          </Headline>
+          <p className="max-w-[62ch] text-[15px] leading-relaxed text-slate/80">
+            {productName} joins the classroom, the home and the leadership office into one daily loop. What is taught in the
+            morning is practised in the evening, checked with the parent, and visible to the teacher and the principal the next
+            morning. The result is a school that acts while a child can still be helped.
+          </p>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {OUTCOMES.map((o) => (
+              <li key={o.k} className="flex flex-col gap-2.5 rounded-2xl border border-slate/10 p-6">
+                <span className="text-4xl font-extrabold leading-none text-royal">{o.k}</span>
+                <b className="text-xl font-extrabold leading-tight">{o.t}</b>
+                <span className="text-[14.5px] leading-snug text-slate/80">{o.b}</span>
+              </li>
+            ))}
+          </ul>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate/10 sm:grid-cols-4">
+            {[
+              ['Apps', 'Four, one per role'],
+              ['Record', 'One, for the whole school'],
+              ['Languages', 'English and Hindi'],
+              ['Parents', 'On WhatsApp, nothing to install'],
+            ].map(([k, v]) => (
+              <div key={k} className="flex flex-col gap-0.5 bg-white p-4">
+                <dt className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate/70">{k}</dt>
+                <dd className="text-[14px] font-extrabold leading-snug text-slate">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <Principle label="How we engage">
+            Results first. We begin with a pilot on the students who need the most help, and you judge us by their progress.
+            {guarantee ? ` ${guarantee}` : ''}
+          </Principle>
+        </Page>
+
+        {/* 3 · The gap */}
+        <Page n={3}>
+          <Running n={3} label="The gap every school knows" />
+          <Headline lead="Between the lesson and the exam lies a term in which nobody can see learning. That is where children fall behind, quietly.">
+            The first evidence arrives too late.
+          </Headline>
+          <figure className="flex flex-col gap-2.5 rounded-2xl border border-slate/10 p-6">
+            <svg viewBox="0 0 700 200" role="img" aria-label="A term without daily evidence compared with a term with a signal every school day" className="h-auto w-full">
+              <text x="0" y="18" className="fill-slate text-[13px] font-bold">
+                A term today
+              </text>
+              <rect x="0" y="32" width="600" height="40" rx="8" className="fill-slate/5" />
+              <line x1="0" y1="52" x2="600" y2="52" className="stroke-slate/30" strokeWidth="2" strokeDasharray="6 6" />
+              <text x="300" y="57" textAnchor="middle" className="fill-slate/70 text-[12px] font-semibold">
+                No evidence of what was understood
+              </text>
+              <path d="M640 38 L654 52 L640 66 L626 52 Z" className="fill-tangerine" />
+              <text x="700" y="90" textAnchor="end" className="fill-slate text-[12px] font-bold">
+                Half-yearly: the first signal
+              </text>
+              <text x="0" y="128" className="fill-royal text-[13px] font-bold">
+                A term with {productName}
+              </text>
+              <line x1="0" y1="160" x2="654" y2="160" className="stroke-royal" strokeWidth="2" />
+              {Array.from({ length: 30 }, (_, i) => (
+                <circle key={i} cx={8 + i * 22} cy="160" r="4.5" className="fill-emerald" />
+              ))}
+              <text x="0" y="192" className="fill-slate/80 text-[12px] font-semibold">
+                A signal every school day: taught, practised, checked at home, seen by the teacher.
+              </text>
+            </svg>
+          </figure>
+          <div className="overflow-hidden rounded-2xl border border-slate/10">
+            <table className="w-full border-collapse text-left text-[13px] leading-snug">
+              <thead className="bg-slate text-off-white">
+                <tr>
+                  <th className="w-[22%] px-4 py-2.5 font-bold">Who</th>
+                  <th className="w-[39%] px-4 py-2.5 font-bold">The question they cannot answer today</th>
+                  <th className="px-4 py-2.5 font-bold">What they get</th>
+                </tr>
+              </thead>
+              <tbody>
+                {STAKEHOLDERS.map((s) => (
+                  <tr key={s.who} className="border-t border-slate/10 align-top">
+                    <td className="px-4 py-4 font-extrabold text-slate">{s.who}</td>
+                    <td className="px-4 py-4 italic text-slate/80">“{s.q}”</td>
+                    <td className="px-4 py-4 text-slate">{s.a}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-l-4 border-tangerine pl-4 text-2xl font-extrabold leading-snug text-slate">{productName} answers all four, the same day.</p>
+        </Page>
+
+        {/* 4 · One platform */}
+        <Page n={4}>
+          <Running n={4} label="One platform, one record" />
+          <Headline lead="Four apps for four roles, all writing to one school record. Information is entered once and every person who needs it sees it at the same moment, in the form that suits their role.">
+            Enter once. Everyone knows.
+          </Headline>
+          <div className="flex flex-col gap-3">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                { icon: 'schoolingroot', name: productName, who: 'Principal and office', where: 'Web portal' },
+                { icon: 'teacherroot', name: teacherAppName, who: 'Teachers', where: 'On their phone' },
+                { icon: 'topperroot', name: studentAppName, who: 'Students and parents', where: 'Android app' },
+                { icon: 'focuslock', name: focusAppName, who: 'Study before screens', where: `Inside ${studentAppName}` },
+              ].map((a) => (
+                <li key={a.name} className="flex flex-col items-start gap-2 rounded-2xl border border-slate/10 p-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- fixed vector icons */}
+                  <img src={`/brand/${a.icon}-icon.svg`} alt="" width={44} height={44} className="h-11 w-11 rounded-xl" />
+                  <b className="text-[15px] font-extrabold leading-tight">{a.name}</b>
+                  <span className="text-[12.5px] leading-snug text-slate/80">
+                    {a.who}
+                    <br />
+                    {a.where}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div aria-hidden="true" className="mx-auto h-5 w-px bg-royal" />
+            <div className="rounded-2xl bg-slate px-5 py-4 text-off-white">
+              <p className="text-[15px] font-extrabold">One school record</p>
+              <p className="text-[13px] text-off-white/80">
+                Students, classes, lessons, attendance, homework, marks, fees, staff and consent. Parents without the app are
+                reached on WhatsApp; nothing to install.
+              </p>
+            </div>
+          </div>
+          <div className="grid flex-1 grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_170px]">
+            <div className="flex flex-col gap-3">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">One example, 8:45 in the morning</p>
+              <ol className="flex flex-col gap-3">
+                <Row k="1" title="The teacher marks the register">
+                  One tap per class in {teacherAppName}. Aarav is absent.
+                </Row>
+                <Row k="2" title="His parent knows at once">
+                  An alert on the phone, with a one-tap leave note in reply.
+                </Row>
+                <Row k="3" title="The principal’s view updates">
+                  Attendance by class, with absences and late arrivals, without a single phone call.
+                </Row>
+              </ol>
+            </div>
+            <Phone src="parent-alert" alt="The parent's app: Aarav was marked absent in 6-A at 8:45, with a leave note button" className="mx-auto w-[165px]" />
+          </div>
+        </Page>
+
+        {/* 5 · Students */}
+        <Page n={5}>
+          <Running n={5} label={`Students · ${studentAppName}`} />
+          <Headline lead="We map your school’s own syllabus and books, chapter by chapter, so every child studies exactly what was taught in class that day, joined to the real world through labs and simulations.">
+            A personal tutor for every child, on your own syllabus.
+          </Headline>
+          <div className="grid flex-1 grid-cols-1 items-start gap-8 sm:grid-cols-[250px_1fr]">
+            <Phone src="tutor" alt={`${studentAppName}'s AI tutor explaining an equation step by step`} className="mx-auto w-[250px]" />
+            <ul className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
+              {TABS.map((t, i) => (
+                <li key={t.name} className="flex flex-col gap-1 border-t-2 border-royal/80 pt-2.5">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate/70">Tab {i + 1}</span>
+                  <b className="text-[16px] font-extrabold">{t.name}</b>
+                  <span className="text-[13px] leading-snug text-slate/80">{t.body}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {[
+              { t: 'Your books, uploaded', b: 'The school’s own syllabus and textbooks, not a generic course.' },
+              { t: 'Mapped, chapter by chapter', b: 'Every lesson linked to its practice, labs and simulations.' },
+              { t: 'Today’s lesson, tonight’s practice', b: 'What the teacher covered in class is what the child studies at home.' },
+            ].map((s, i) => (
+              <li key={s.t} className="flex flex-col gap-1 rounded-2xl bg-slate/5 p-4">
+                <span className="text-xs font-extrabold text-royal">Step {i + 1}</span>
+                <b className="text-[14.5px] font-extrabold leading-tight">{s.t}</b>
+                <span className="text-[12.5px] leading-snug text-slate/80">{s.b}</span>
+              </li>
+            ))}
+          </ol>
+          <Principle label="Personal Best">
+            Each child is measured against their own past, never against classmates. Small wins are celebrated, so the children
+            who struggle keep going.
+          </Principle>
+        </Page>
+
+        {/* 6 · Teachers */}
+        <Page n={6}>
+          <Running n={6} label={`Teachers · ${teacherAppName}`} />
+          <Headline lead="The best teachers carry the heaviest load: registers, homework chasing, marking and the same message typed three times. We take that work off their evenings and leave every decision with them.">
+            Teachers teach. The system does the rest.
+          </Headline>
+          <div className="grid grid-cols-3 gap-4">
+            {[
+              { src: 'teacher-brief', cap: 'The morning brief' },
+              { src: 'teacher-attendance', cap: 'Attendance in one tap' },
+              { src: 'teacher-homework', cap: 'Homework, tracked' },
+            ].map((p) => (
+              <figure key={p.src} className="flex flex-col items-center gap-2">
+                <Phone src={p.src} alt={`${teacherAppName}: ${p.cap.toLowerCase()}`} className="w-full max-w-[175px]" />
+                <figcaption className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate/70">{p.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ol className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+            <Row k="01" title="Know the class before it starts">
+              Who missed the prerequisite, who is ready for extension work, and who was absent last lesson.
+            </Row>
+            <Row k="02" title="Registers and reminders, handled">
+              Attendance in one tap; parents alerted; pending homework reminded without a phone call.
+            </Row>
+            <Row k="03" title="First drafts in seconds">
+              Lesson plans, worksheets and messages drafted by AI. Nothing goes out until the teacher approves it.
+            </Row>
+            <Row k="04" title="Support, not surveillance">
+              Tools for the teacher, not a monitor of the teacher. The final word always stays with them.
+            </Row>
+          </ol>
+          <p className="border-l-4 border-tangerine pl-4 text-xl font-extrabold leading-snug text-slate">
+            The goal is not a faster teacher. It is a teacher with time to teach, and an evening of their own.
+          </p>
+        </Page>
+
+        {/* 7 · Assessment */}
+        <Page n={7}>
+          <Running n={7} label="Assessment" />
+          <Headline lead="Answer scripts that took a weekend are checked in an evening. Parents see the checked copy, not just a number, and report cards build themselves from the approved marks.">
+            Scripts checked in an evening. Results the same day.
+          </Headline>
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+            {EXAM_STEPS.map((s, i) => (
+              <li key={s.t} className="flex flex-col gap-1.5 rounded-2xl bg-slate/5 p-3.5">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-royal text-xs font-extrabold text-white">{i + 1}</span>
+                <b className="text-[14px] font-extrabold leading-tight">{s.t}</b>
+                <span className="text-[12px] leading-snug text-slate/80">{s.b}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="grid flex-1 grid-cols-1 items-start gap-8 sm:grid-cols-[1fr_215px]">
+            <ol className="flex flex-col gap-3">
+              <Row k="01" title="The real copy reaches home">
+                Each parent sees their child’s checked script with the marks beside each answer, the moment results are
+                published.
+              </Row>
+              <Row k="02" title="No report card is typed">
+                Marks flow from the approved scripts into report cards for the whole class, ready to print.
+              </Row>
+              <Row k="03" title="Every lost mark has a name">
+                When most of a class misses the same question, that topic is flagged to be taught again, before the next exam.
+              </Row>
+              <Row k="04" title="Fair by design">
+                Personal Best compares each child with their own past results, never with classmates.
+              </Row>
+            </ol>
+            <Phone src="teacher-marks" alt={`${teacherAppName}: a fractions check marked out of 20 with Personal Best tags, submitted for approval`} className="mx-auto w-[215px]" />
+          </div>
+          <Principle label="Accountability">
+            AI proposes, the teacher reviews, the principal publishes. No mark reaches a parent before that.
+          </Principle>
+        </Page>
+
+        {/* 8 · Home */}
+        <Page n={8}>
+          <Running n={8} label="Home: parents and screens" />
+          <Headline lead="Every evening each parent receives what was taught today and a few questions to ask at dinner, in English and Hindi. One tap tells the teacher how well the child understood.">
+            The school day continues at home.
+          </Headline>
+          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[340px_1fr]">
+            <div className="flex justify-center gap-4">
+              <Phone src="wa-pulse" alt="The evening WhatsApp message: today's learning for each subject, with questions to ask" tall className="w-[160px]" />
+              <Phone src="wa-check" alt="The parent's one-tap answer: understood well, partly, cannot explain, or not understood" tall className="w-[160px]" />
+            </div>
+            <div className="flex flex-col gap-4">
+              <blockquote className="flex flex-col gap-1">
+                <p lang="hi" className="text-2xl font-extrabold leading-snug text-slate">
+                  “आज ये पढ़ाया। आप उससे बात करें।”
+                </p>
+                <p className="text-[13px] italic text-slate/80">“This is what was taught today. Talk to your child about it.”</p>
+              </blockquote>
+              <ol className="flex flex-col gap-3">
+                <Row k="01" title="Personal, not broadcast">
+                  Each message is about this child’s class, subjects and teachers, on WhatsApp. No app to install.
+                </Row>
+                <Row k="02" title="The parent’s answer is data">
+                  Understood well, partly, cannot explain, or not understood: the teacher and principal see who knows what.
+                </Row>
+              </ol>
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 rounded-[22px] bg-midnight p-6 text-off-white">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-xl font-extrabold">{focusAppName}: Learn first. Unlock next.</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan">Inside {studentAppName}</p>
+            </div>
+            <p className="max-w-[64ch] text-[13.5px] leading-relaxed text-off-white/80">
+              Almost every child now has a phone, and games and social media win every evening. {focusAppName} keeps them locked
+              until the homework and study the school set for today are done. Entertainment becomes something earned, and study
+              becomes a habit, not a fight.
+            </p>
+            <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {FOCUS_STEPS.map((s, i) => (
+                <li key={s.t} className="rounded-xl border border-off-white/15 bg-midnight p-3">
+                  <b className="block text-[13px] font-extrabold text-cyan">
+                    {i + 1}. {s.t}
+                  </b>
+                  <span className="text-[12px] leading-snug text-off-white/80">{s.b}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-[12px] text-off-white/70">Calls and messages always work. The parent’s PIN opens everything when needed.</p>
+          </div>
+        </Page>
+
+        {/* 9 · Leadership and trust */}
+        <Page n={9}>
+          <Running n={9} label="Leadership and trust" />
+          <Headline lead="Learning, attendance, exams, fees and staff on one live view, each number explaining itself and today’s decisions waiting for one click.">
+            Leadership with evidence, not reports.
+          </Headline>
+          <figure className="flex flex-col gap-1.5">
+            <Image
+              src="/showcase/stills/intelligence-dashboard.jpg"
+              alt="The principal's dashboard: who understood today's lessons, attendance, exams, fees and staff on one screen"
+              width={2560}
+              height={1640}
+              loading="eager"
+              className="h-auto w-full rounded-2xl ring-1 ring-slate/10"
+            />
+            <figcaption className="text-[11px] text-slate/70">The principal’s dashboard, shown with an example school’s demo data.</figcaption>
+          </figure>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">The office, run from the same record</p>
+              <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-slate/80">
+                <li>
+                  <b className="text-slate">Staff sign in and out</b> from their phones; late arrivals and leave counted.
+                </li>
+                <li>
+                  <b className="text-slate">Payroll in one click</b> at month end, from attendance already recorded.
+                </li>
+                <li>
+                  <b className="text-slate">Fees</b> straight to the school’s account, with numbered receipts and follow-up.
+                </li>
+                <li>
+                  <b className="text-slate">Admissions and certificates</b> on the same record, without the queue.
+                </li>
+              </ul>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-royal">Children’s data, protected by the product</p>
+              <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-slate/80">
+                <li>
+                  <b className="text-slate">Each school isolated</b> at the database layer; stored in India by default.
+                </li>
+                <li>
+                  <b className="text-slate">Consent on the record</b> per child, guardian and purpose; every message type is off
+                  until a parent opts in.
+                </li>
+                <li>
+                  <b className="text-slate">An append-only audit trail</b> that staff cannot edit or delete.
+                </li>
+                <li>
+                  <b className="text-slate">No advertising or tracking scripts</b> on any signed-in page.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Page>
+
+        {/* 10 · The partnership */}
+        <Page n={10} className="bg-midnight text-off-white">
+          <Running n={10} label="The partnership" dark />
+          <div className="flex flex-col gap-3">
+            <h2 className="text-balance text-[2.6rem] font-extrabold leading-[1.02] tracking-tight">
+              We grow only when
+              <br />
+              <span className="text-cyan">your school grows.</span>
+            </h2>
+            <p className="max-w-[60ch] text-[15px] leading-relaxed text-off-white/80">
+              We believe in your growth: students learning more, teachers teaching more, parents trusting the school more. We
+              would rather earn that trust than ask for it, so we start where results are hardest to fake.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan">The pilot</p>
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+              {PILOT.map((s, i) => (
+                <li key={s.t} className="flex flex-col gap-1.5 border-t-2 border-cyan pt-3">
+                  <span className="text-2xl font-extrabold leading-none text-off-white">{String(i + 1).padStart(2, '0')}</span>
+                  <b className="text-[15px] font-extrabold">{s.t}</b>
+                  <span className="text-[12.5px] leading-snug text-off-white/80">{s.b}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {chips.map((c) => (
+              <li key={c} className="rounded-xl border border-off-white/15 bg-midnight px-4 py-2.5 text-[13px] font-semibold">
+                {c}
+              </li>
+            ))}
+          </ul>
+          {guarantee ? (
+            <p className="rounded-xl border border-cyan/50 bg-midnight px-4 py-3 text-[14px] font-bold text-off-white">{guarantee}</p>
+          ) : null}
+          <div className="mt-auto flex flex-col gap-3 rounded-2xl bg-white p-6 text-slate sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex max-w-[34ch] flex-col gap-1">
+              <p className="text-xl font-extrabold">Let’s talk about your school.</p>
+              <p className="text-[13px] leading-snug text-slate/80">
+                A 30-minute call. We show {productName} running on your own classes and plan the pilot with you.
+              </p>
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate/70">
+                {productName} is a product of {companyName}
+              </p>
+            </div>
+            <ul className="flex flex-col gap-1 text-[13px] font-bold text-slate">
+              <li>{siteUrl.replace(/^https?:\/\//, '')}/book-demo</li>
+              <li>WhatsApp +{whatsappNumber}</li>
+              <li>{contactEmail}</li>
+            </ul>
+          </div>
+        </Page>
+      </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbListJsonLd(pageMeta.brochure)) }} />
     </>

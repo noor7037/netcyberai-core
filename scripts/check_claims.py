@@ -70,6 +70,8 @@ SQL_KEYWORD_RE = re.compile(
     r"\b(select|insert|update|delete|where|values|set_config|returning|from)\b",
     re.IGNORECASE,
 )
+TAILWIND_ARBITRARY_OPEN_RE = re.compile(r"[a-zA-Z0-9_-]+-\[[^\s\]\"'`]*$")
+TAILWIND_ARBITRARY_CLOSE_RE = re.compile(r"[^\s\]\"'`]*\]")
 
 # String/comment spans, so brace matching and "is this inside a comment"
 # checks don't get confused by braces or citation-looking text that only
@@ -197,6 +199,25 @@ def _is_css_calc_shape(
     return ")" not in prefix[calc_idx:]
 
 
+def _is_tailwind_arbitrary_shape(
+    text: str, start: int, end: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> bool:
+    """A percentage inside a Tailwind arbitrary-value class (e.g. `w-[22%]` or
+    `rounded-[13%/7%]`) is CSS layout syntax, not a numeric claim.
+    """
+    if end == 0 or text[end - 1] != "%":
+        return False
+    string_span = _enclosing_string(start, spans, starts)
+    if not string_span:
+        return False
+    prefix = text[string_span[0] + 1 : start]
+    suffix = text[end : string_span[1] - 1]
+    return bool(
+        TAILWIND_ARBITRARY_OPEN_RE.search(prefix)
+        and TAILWIND_ARBITRARY_CLOSE_RE.match(suffix)
+    )
+
+
 def _is_sql_placeholder_shape(
     text: str, start: int, spans: list[tuple[int, int, str]], starts: list[int]
 ) -> bool:
@@ -226,6 +247,9 @@ def find_unsourced_claims(text: str) -> list[tuple[int, str]]:
             continue
 
         if _is_css_calc_shape(text, start, end, spans, starts):
+            continue
+
+        if _is_tailwind_arbitrary_shape(text, start, end, spans, starts):
             continue
 
         if _is_sql_placeholder_shape(text, start, spans, starts):
@@ -383,6 +407,18 @@ def run_self_test() -> int:
         (
             "bare percentage claim that merely follows the word calc in prose",
             "export const claim = 'calc it yourself: fees rose 38% this quarter.';\n",
+            False,
+        ),
+        (
+            "Tailwind arbitrary-value percentages in layout classes",
+            "export function Layout() {\n"
+            "  return <div className=\"inset-[12%] rounded-[13%/7%] w-[22%]\" />;\n"
+            "}\n",
+            True,
+        ),
+        (
+            "bare bracketed percentage claim in prose -- must still FAIL",
+            "export const claim = 'Attendance improved [12%] in this cohort.';\n",
             False,
         ),
     ]

@@ -642,3 +642,27 @@ html {
   --chart-grid: #E2E8F0;
   --chart-text: #475569;
 }
+
+/* NetCyberAI hero (C605): the six lines of work circle the mark slowly; each label turns back so it stays upright. */
+@keyframes nca-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nca-orbit-counter {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.nca-orbit {
+  animation: nca-orbit-spin 60s linear infinite;
+}
+.nca-orbit-label {
+  animation: nca-orbit-counter 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nca-orbit,
+  .nca-orbit-label {
+    animation: none;
+  }
+}

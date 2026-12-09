@@ -32,11 +32,11 @@ export function Hero() {
           <Ecosystem />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 xl:col-span-2 xl:row-start-2">
             <h1 id="hero-title" className="text-6xl font-extrabold leading-[1.04] tracking-tight text-slate">
-              Smarter Schools. <span className="nca-brighter">Brighter Futures.</span>
+              Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>
             </h1>
             <div className="flex flex-col gap-4">
               <p className="text-lg text-slate">
-                One connected ecosystem for Indian schools and families. The School app brings your principal, office and teachers onto
+                One connected ecosystem for every school, teacher, student and parent. The School app brings your principal, office and teachers onto
                 one validated record, and parents get honest updates on WhatsApp. TopperRoot gives every child an AI
                 tutor, study, English, drawing and a look at their future. School Link joins the two.
               </p>
