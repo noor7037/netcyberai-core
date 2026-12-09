@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No fabricated numeric claims outside the demo fixture.
+r"""No fabricated numeric claims outside the demo fixture.
 
 Replaces a blunt grep (`[0-9]+%|\u20b9[0-9]|\$[0-9]`) that could only be
 kept quiet with file-path exclusions. A path exclusion means any future
@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import re
 import sys
+from bisect import bisect_right
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -94,28 +95,36 @@ def _spans(text: str) -> list[tuple[int, int, str]]:
     ]
 
 
-def _enclosing_comment(pos: int, spans: list[tuple[int, int, str]]) -> tuple[int, int] | None:
-    for start, end, kind in spans:
-        if kind == "comment" and start <= pos < end:
-            return start, end
+def _find_span(
+    pos: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> tuple[int, int, str] | None:
+    idx = bisect_right(starts, pos) - 1
+    if idx >= 0:
+        span = spans[idx]
+        if span[0] <= pos < span[1]:
+            return span
     return None
 
 
-def _in_span(pos: int, spans: list[tuple[int, int, str]]) -> bool:
-    return any(start <= pos < end for start, end, _ in spans)
+def _enclosing_comment(
+    pos: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> tuple[int, int] | None:
+    span = _find_span(pos, spans, starts)
+    if span and span[2] == "comment":
+        return span[0], span[1]
+    return None
 
 
-def _enclosing_brace_block(pos: int, text: str, spans: list[tuple[int, int, str]]) -> tuple[int, int]:
+def _enclosing_brace_block(
+    pos: int, text: str, spans: list[tuple[int, int, str]], starts: list[int]
+) -> tuple[int, int]:
     depth = 0
     i = pos - 1
     open_pos = 0
     while i >= 0:
-        if _in_span(i, spans):
-            # Jump past whichever span covers i.
-            for start, end, _ in spans:
-                if start <= i < end:
-                    i = start - 1
-                    break
+        span = _find_span(i, spans, starts)
+        if span:
+            i = span[0] - 1
             continue
         ch = text[i]
         if ch == "}":
@@ -131,12 +140,11 @@ def _enclosing_brace_block(pos: int, text: str, spans: list[tuple[int, int, str]
 
     depth = 0
     j = open_pos + 1
-    while j < len(text):
-        if _in_span(j, spans):
-            for start, end, _ in spans:
-                if start <= j < end:
-                    j = end
-                    break
+    n = len(text)
+    while j < n:
+        span = _find_span(j, spans, starts)
+        if span:
+            j = span[1]
             continue
         ch = text[j]
         if ch == "{":
@@ -146,13 +154,15 @@ def _enclosing_brace_block(pos: int, text: str, spans: list[tuple[int, int, str]
                 return open_pos, j + 1
             depth -= 1
         j += 1
-    return open_pos, len(text)
+    return open_pos, n
 
 
-def _enclosing_string(pos: int, spans: list[tuple[int, int, str]]) -> tuple[int, int] | None:
-    for start, end, kind in spans:
-        if kind == "string" and start <= pos < end:
-            return start, end
+def _enclosing_string(
+    pos: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> tuple[int, int] | None:
+    span = _find_span(pos, spans, starts)
+    if span and span[2] == "string":
+        return span[0], span[1]
     return None
 
 
@@ -167,7 +177,9 @@ def _is_css_value_shape(text: str, start: int, end: int) -> bool:
     return j >= 0 and text[j] == ":"
 
 
-def _is_css_calc_shape(text: str, start: int, end: int, spans: list[tuple[int, int, str]]) -> bool:
+def _is_css_calc_shape(
+    text: str, start: int, end: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> bool:
     """A percentage inside a CSS `calc()` expression -- e.g. Tailwind's
     arbitrary-value `w-[calc(100%-2rem)]` -- is a CSS value, not a claim.
     Distinguished the same shape-based way as `_is_css_value_shape`: an
@@ -175,7 +187,7 @@ def _is_css_calc_shape(text: str, start: int, end: int, spans: list[tuple[int, i
     """
     if end == 0 or text[end - 1] != "%":
         return False
-    string_span = _enclosing_string(start, spans)
+    string_span = _enclosing_string(start, spans, starts)
     if not string_span:
         return False
     prefix = text[string_span[0] + 1 : start]
@@ -185,7 +197,9 @@ def _is_css_calc_shape(text: str, start: int, end: int, spans: list[tuple[int, i
     return ")" not in prefix[calc_idx:]
 
 
-def _is_sql_placeholder_shape(text: str, start: int, spans: list[tuple[int, int, str]]) -> bool:
+def _is_sql_placeholder_shape(
+    text: str, start: int, spans: list[tuple[int, int, str]], starts: list[int]
+) -> bool:
     """A Postgres positional parameter ($1, $2, ...) inside a SQL string,
     not a currency claim. Distinguished by the enclosing string literal
     reading as a SQL statement (a `select`/`insert`/`where`/... keyword
@@ -193,7 +207,7 @@ def _is_sql_placeholder_shape(text: str, start: int, spans: list[tuple[int, int,
     """
     if text[start] != "$":
         return False
-    string_span = _enclosing_string(start, spans)
+    string_span = _enclosing_string(start, spans, starts)
     if not string_span:
         return False
     inner = text[string_span[0] + 1 : string_span[1] - 1]
@@ -203,6 +217,7 @@ def _is_sql_placeholder_shape(text: str, start: int, spans: list[tuple[int, int,
 def find_unsourced_claims(text: str) -> list[tuple[int, str]]:
     """Return (line_number, matched_text) for every claim lacking a source."""
     spans = _spans(text)
+    starts = [s[0] for s in spans]
     results = []
     for m in CLAIM_RE.finditer(text):
         start, end = m.span()
@@ -210,20 +225,20 @@ def find_unsourced_claims(text: str) -> list[tuple[int, str]]:
         if _is_css_value_shape(text, start, end):
             continue
 
-        if _is_css_calc_shape(text, start, end, spans):
+        if _is_css_calc_shape(text, start, end, spans, starts):
             continue
 
-        if _is_sql_placeholder_shape(text, start, spans):
+        if _is_sql_placeholder_shape(text, start, spans, starts):
             continue
 
-        string_span = _enclosing_string(start, spans)
+        string_span = _enclosing_string(start, spans, starts)
         if string_span:
             inner = text[string_span[0] + 1 : string_span[1] - 1].rstrip()
             if inner.endswith("?"):
                 continue
 
-        comment_scope = _enclosing_comment(start, spans)
-        scope = comment_scope if comment_scope else _enclosing_brace_block(start, text, spans)
+        comment_scope = _enclosing_comment(start, spans, starts)
+        scope = comment_scope if comment_scope else _enclosing_brace_block(start, text, spans, starts)
         scope_text = text[scope[0] : scope[1]]
         if CITATION_RE.search(scope_text) or DERIVATION_RE.search(scope_text):
             continue

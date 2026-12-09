@@ -139,11 +139,60 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // Serve NetCyberAI's own company sitemap on netcyberai.com so Search Console never flags SchoolingRoot URLs.
+        {
+          source: '/sitemap.xml',
+          has: [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }],
+          destination: '/company-sitemap.xml',
+        },
+      ],
+    };
+  },
   async redirects() {
+    const netcyberaiHost = [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }];
+    const schoolingRootMarketingRedirects = [
+      '/pricing',
+      '/features',
+      '/features/:path*',
+      '/products',
+      '/products/:path*',
+      '/solutions',
+      '/solutions/:path*',
+      '/free-tools',
+      '/free-tools/:path*',
+      '/blog',
+      '/blog/:path*',
+      '/resources',
+      '/resources/:path*',
+      '/about',
+      '/brochure',
+      '/product-tour',
+      '/book-demo',
+      '/start-pilot',
+      '/school-app',
+      '/teacher-app',
+      '/get-started',
+      '/register-school',
+      '/contact',
+      '/support',
+    ].map((source) => ({
+      source,
+      has: netcyberaiHost,
+      destination: `https://www.schoolingroot.com${source}`,
+      permanent: true,
+    }));
+
     return [
       // NetCyberAI's own home (C602): on netcyberai.com the front page is the company's page, which leads to
-      // SchoolingRoot; every other path on that host (sign-in, /family, /app, links already sent) is unchanged.
-      { source: '/', has: [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }], destination: '/company', permanent: false },
+      // SchoolingRoot; every other app path on that host (sign-in, /family, /app, links already sent) is unchanged.
+      { source: '/', has: netcyberaiHost, destination: '/company', permanent: false },
+      { source: '/demo', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/product-tour', permanent: true },
+      { source: '/security', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/data-ownership', permanent: true },
+      { source: '/security/:path*', has: netcyberaiHost, destination: 'https://www.schoolingroot.com/security/:path*', permanent: true },
+      ...schoolingRootMarketingRedirects,
       { source: '/demo', destination: '/product-tour', permanent: true },
       // /security has no page of its own; its one page is the data-ownership page (C471).
       { source: '/security', destination: '/security/data-ownership', permanent: true },

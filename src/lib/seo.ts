@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import {
+  brandByline,
   companyName,
+  companyUrl,
   productName,
   contactEmail,
   ogLocale,
   serviceRegion,
+  siteDescription,
   siteLanguage,
   siteTagline,
   siteUrl,
@@ -263,15 +266,19 @@ export function serializeJsonLd(data: JsonLd): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-const organizationRef = { '@type': 'Organization', name: companyName, url: siteUrl };
+const organizationRef = { '@type': 'Organization', name: productName, url: siteUrl };
+const companyRef = { '@type': 'Organization', name: companyName, url: companyUrl };
 
 export function organizationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     ...organizationRef,
+    alternateName: brandByline,
+    logo: absoluteUrl('/icons/512'),
     email: contactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
+    parentOrganization: companyRef,
     // Stays empty until real, owned profile URLs exist. A guessed
     // social URL here is a fabricated claim like any other.
     sameAs: [] as string[],
@@ -350,9 +357,12 @@ export function softwareApplicationJsonLd(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: productName,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    description: siteDescription,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web, Android',
     url: siteUrl,
+    publisher: organizationRef,
+    creator: companyRef,
     offers: pricingTiers.map((tier) => {
       const monthly = plans.find((p) => p.name === tier.name)?.price?.monthly;
       return {

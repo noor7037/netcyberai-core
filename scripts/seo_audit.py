@@ -49,9 +49,9 @@ FETCH_TIMEOUT = 15
 # in sitemap.xml (infrastructure routes, not content pages).
 NON_PAGE_ROUTE_SUFFIXES = ("/opengraph-image",)
 # Each page's share card (C471): /og, /og/pricing ... are images, not pages.
-NON_PAGE_ROUTE_PREFIXES = ("/og/",)
-# The school app's install manifest and its icons (C143) are files, not pages.
-NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/llms.txt", "/icon.svg", "/manifest.webmanifest", "/icons/192", "/icons/512", "/icons/maskable"}
+NON_PAGE_ROUTE_PREFIXES = ("/og/", "/icons/")
+# The school app's install manifest and non-page endpoints (C143, C600) are files, not pages.
+NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/company-sitemap.xml", "/llms.txt", "/llms-full.txt", "/icon.svg", "/manifest.webmanifest"}
 
 # Authenticated-only internal shells (src/app/sitemap.ts's own INTERNAL_ROOTS
 # exclusion: the /control admin panel, the /app tenant app, the /family
@@ -61,7 +61,7 @@ NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/llms.txt", "/icon.svg
 # marketing metadata requirements (meta description, hreflang, breadcrumbs,
 # an answer-block paragraph) don't apply to an auth-gated app shell either.
 INTERNAL_ROUTE_PREFIXES = ("/control", "/app", "/family", "/parent")
-INTERNAL_ROUTES = {"/login"}
+INTERNAL_ROUTES = {"/login", "/company"}
 
 
 def is_internal_route(route: str) -> bool:
