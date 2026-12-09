@@ -7,14 +7,24 @@ import { Icon } from '@/components/visual/Icons';
 import { products } from '@/content/catalog';
 import { tones } from '@/lib/semantic';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
-import { contactEmail, siteUrl, whatsappNumber } from '@/lib/site-config';
+import { brandTagline, contactEmail, focusAppName, productName, siteUrl, studentAppName, teacherAppName, whatsappNumber } from '@/lib/site-config';
 
 export const metadata = buildMetadata(pageMeta.brochure);
+
+// The family of apps (C601, C603), shown with their own icons: who each one is for, in a line.
+const APPS = [
+  { name: productName, icon: '/brand/schoolingroot-icon.svg', who: 'The principal and the school office' },
+  { name: teacherAppName, icon: '/brand/teacherroot-icon.svg', who: 'Every teacher, in one-minute steps' },
+  { name: studentAppName, icon: '/brand/topperroot-icon.svg', who: 'Students and parents, at home' },
+  { name: focusAppName, icon: '/brand/focuslock-icon.svg', who: 'Learning first on the child\u2019s phone' },
+];
 
 const ROLES = [
   { role: 'Principal', value: 'School health, exceptions and teaching signals in one view.' },
   { role: 'Teacher', value: 'One Today screen for attendance, homework and the Pulse.' },
+  { role: 'Student', value: 'An AI tutor that explains in their own language, with study chapters and spoken English.' },
   { role: 'Parent', value: 'A short WhatsApp update on what was taught, with one-tap replies.' },
+  { role: 'Office', value: 'Admissions, certificates and compliance on the same record.' },
   { role: 'Finance', value: 'Dues, WhatsApp reminders with a UPI link, and receipts.' },
 ];
 
@@ -35,7 +45,7 @@ export default function BrochurePage() {
           </h1>
           <p className="max-w-3xl text-lg text-slate/70">
             This is the SchoolingRoot brochure as a single printable page. It summarises what the connected school
-            platform does for principals, teachers, parents and finance teams. Use the button to print it or save
+            platform does for principals, teachers, students, parents and the school office. Use the button to print it or save
             it as a PDF from your browser, then share it with your management committee or trust.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -53,28 +63,43 @@ export default function BrochurePage() {
             <div aria-hidden="true" className="nca-spectrum-bar h-1.5 rounded-full" />
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <BrandWordmark className="h-10 self-start" />
-              <p className="text-sm font-bold text-slate/70">The connected school platform for India</p>
+              <p className="text-sm font-bold text-slate/70">{brandTagline}</p>
             </header>
 
-            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-5">
-              <div className="flex flex-col gap-3 sm:col-span-3">
-                <h2 className="text-2xl font-extrabold text-slate sm:text-3xl">One school record. Every role connected.</h2>
-                <p className="text-slate/70">
-                  SchoolingRoot keeps students, guardians, classes, attendance, fees and results in one validated record,
-                  and turns it into a short WhatsApp update parents actually read. Principals see exceptions early,
-                  teachers stop retyping, and families know what was taught today.
-                </p>
-              </div>
+            <div className="flex flex-col items-center gap-4 text-center">
               <Image
                 src="/brand/ecosystem-art.webp"
-                alt="A student, a teacher and a family connected by one colourful ribbon"
+                alt="SchoolingRoot: a student, a teacher, a principal and a family around one school, joined by the SR roots"
                 width={1000}
                 height={568}
-                className="h-auto w-full sm:col-span-2 print:w-36 print:justify-self-end"
+                className="h-auto w-full max-w-2xl print:max-h-56 print:w-auto"
               />
+              <h2 className="text-balance text-3xl font-extrabold tracking-tight text-slate sm:text-4xl">
+                Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>
+              </h2>
+              <p className="text-lg font-bold text-slate">For every school, teacher, student and parent.</p>
+              <p className="max-w-2xl text-slate/70">
+                One validated record for the school, a short WhatsApp update parents actually read, and an AI tutor for
+                every child. Principals see exceptions early, teachers stop retyping, and families know what was taught
+                today.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 print:gap-2">
+            <div className="flex flex-col gap-3">
+              <h3 className="text-lg font-extrabold text-slate">One family of apps</h3>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {APPS.map((a) => (
+                  <li key={a.name} className="flex flex-col items-center gap-2 rounded-2xl border border-slate/10 p-4 text-center print:break-inside-avoid print:p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a fixed vector app icon */}
+                    <img src={a.icon} alt="" width={64} height={64} className="h-16 w-16 print:h-12 print:w-12" />
+                    <span className="font-extrabold text-slate">{a.name}</span>
+                    <span className="text-xs text-slate/70">{a.who}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 print:gap-2">
               {ROLES.map((r) => (
                 <div key={r.role} className="rounded-2xl border border-slate/10 p-4 print:break-inside-avoid print:p-3">
                   <p className="font-extrabold text-slate">{r.role}</p>

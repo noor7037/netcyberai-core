@@ -16,15 +16,16 @@ import { productName } from '@/lib/site-config';
 type MenuKey = 'products' | 'solutions' | 'features' | 'tools';
 
 // `xlOnly` links drop out of the desktop bar between 1024 and 1279px so
-// the bar never wraps; they stay in the mobile menu and the footer.
+// the bar never wraps; they stay in the mobile menu and the footer. The three app links (`wide`) wait for 1536px,
+// so the larger logo (C604) never crowds the bar.
 const PLAIN_LINKS = [
   { href: '/pricing', label: 'Pricing', xlOnly: false },
   { href: '/resources', label: 'Resources', xlOnly: false },
   { href: '/about', label: 'About', xlOnly: true },
   { href: '/contact', label: 'Contact', xlOnly: true },
-  { href: '/family/install', label: 'TopperRoot', xlOnly: true },
-  { href: '/school-app', label: 'School app', xlOnly: true },
-  { href: '/teacher-app', label: 'TeacherRoot', xlOnly: true },
+  { href: '/family/install', label: 'TopperRoot', xlOnly: true, wide: true },
+  { href: '/school-app', label: 'School app', xlOnly: true, wide: true },
+  { href: '/teacher-app', label: 'TeacherRoot', xlOnly: true, wide: true },
 ];
 
 const ROLE_SLUGS = ['principal', 'school-admin', 'teacher', 'finance', 'admissions', 'families'];
@@ -341,7 +342,7 @@ export function Header({ features }: { features: FeatureMenu }) {
               key={l.href}
               href={l.href}
               onMouseEnter={hoverClose}
-              className={`${l.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'} min-h-[44px] items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3`}
+              className={`${'wide' in l ? 'hidden 2xl:inline-flex' : l.xlOnly ? 'hidden xl:inline-flex' : 'inline-flex'} min-h-[44px] items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-slate hover:text-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-royal xl:px-3`}
             >
               {l.label}
             </Link>

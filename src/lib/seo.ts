@@ -42,9 +42,9 @@ export interface PageMetaInput {
 export const pageMeta = {
   home: {
     path: '/',
-    title: 'SchoolingRoot — The Connected School Platform for India',
+    title: 'SchoolingRoot: Smarter Schooling. Brighter Futures.',
     description:
-      'SchoolingRoot: a school app for principals and teachers, and TopperRoot with an AI tutor for children and parents, connected on one validated record in India.',
+      'SchoolingRoot: a school app for principals and teachers, and TopperRoot, an AI tutor for children and parents, joined on one validated record for each school.',
     absoluteTitle: true,
   },
   feeRecovery: {
