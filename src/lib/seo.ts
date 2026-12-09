@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import {
   brandByline,
+  companyContactEmail,
   companyName,
   companyUrl,
   productName,
@@ -292,7 +293,7 @@ export function netcyberaiOrganizationJsonLd(): JsonLd {
     name: companyName,
     url: companyUrl,
     logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
-    email: contactEmail,
+    email: companyContactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
     brand: { '@type': 'Brand', name: productName, url: siteUrl },

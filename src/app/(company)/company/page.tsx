@@ -9,7 +9,7 @@ import {
   companyUrl,
   focusAppName,
   focusTagline,
-  contactEmail,
+  companyContactEmail,
   productName,
   siteLanguage,
   siteUrl,
@@ -334,10 +334,10 @@ export default function CompanyPage() {
             <li>
               Email:{" "}
               <a
-                href={`mailto:${contactEmail}`}
+                href={`mailto:${companyContactEmail}`}
                 className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4"
               >
-                {contactEmail}
+                {companyContactEmail}
               </a>
             </li>
             <li>

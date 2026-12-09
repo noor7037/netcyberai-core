@@ -1,4 +1,5 @@
 import { PermanentJobError } from '@/lib/jobs/types';
+import { contactEmail, noReplyEmail, productName } from '@/lib/site-config';
 
 // Transactional email from the app itself (C97): verification codes for
 // school applications, and notices to the founder. Supabase Auth keeps
@@ -16,8 +17,9 @@ export type EmailMessage = {
   // repeated key (24 hours), so a retried job never sends twice.
   idempotencyKey: string;
   // C421: a message sent as a person (the founder's replies to leads) names its own sender; every other message
-  // goes out as the app (EMAIL_FROM).
+  // goes out as the app (EMAIL_FROM / NOREPLY_FROM_EMAIL).
   from?: string;
+  replyTo?: string | string[];
 };
 
 export interface EmailSender {
@@ -46,7 +48,14 @@ export class ResendEmailSender implements EmailSender {
         'Content-Type': 'application/json',
         'Idempotency-Key': message.idempotencyKey.slice(0, 256),
       },
-      body: JSON.stringify({ from: message.from ?? this.from, to: message.to, subject: message.subject, html: message.html, text: message.text }),
+      body: JSON.stringify({
+        from: message.from ?? this.from,
+        to: message.to,
+        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
+        subject: message.subject,
+        html: message.html,
+        text: message.text,
+      }),
     });
     const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
     if (res.ok && body.id) return { providerId: body.id };
@@ -65,6 +74,16 @@ export class ResendEmailSender implements EmailSender {
 export function leadsFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
   const from = env.LEADS_FROM_EMAIL?.trim();
   return from ? from : undefined;
+}
+
+export function noReplyFromAddress(env: NodeJS.ProcessEnv = process.env): string {
+  const from = env.NOREPLY_FROM_EMAIL?.trim();
+  return from || `${productName} <${noReplyEmail}>`;
+}
+
+export function contactFromAddress(env: NodeJS.ProcessEnv = process.env): string {
+  const from = env.EMAIL_FROM?.trim();
+  return from || `${productName} <${contactEmail}>`;
 }
 
 export function emailSenderFromEnv(): EmailSender | null {

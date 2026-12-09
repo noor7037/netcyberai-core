@@ -1,6 +1,8 @@
 import { createHmac, randomInt, randomUUID } from 'crypto';
-import { emailSenderFromEnv, type EmailSender } from '@/lib/email/sender';
+import { emailSenderFromEnv, noReplyFromAddress, type EmailSender } from '@/lib/email/sender';
+import { renderOtpEmail } from '@/lib/email/templates';
 import { t, type Lang } from '@/lib/i18n';
+import { contactEmail, productName } from '@/lib/site-config';
 import { withFamilyGate } from './db';
 import { familyHashKey } from './secret';
 
@@ -81,14 +83,39 @@ export async function requestCode(
   if (issued === 'rate_limited') return { status: 'rate_limited' };
   if (review || !sender) return { status: 'sent' };
   const kind = input.purpose === 'pin_reset' ? 'pinReset' : 'signIn';
+  const introHtml =
+    input.purpose === 'pin_reset'
+      ? input.lang === 'hi'
+        ? `नया पैरेंट PIN बनाने के लिए नीचे दिया गया 6 अंकों का कोड दर्ज करें:`
+        : `Use this 6-digit verification code to set a new parent PIN:`
+      : input.lang === 'hi'
+        ? `अपने ${productName} खाते में साइन इन करने के लिए नीचे दिया गया 6 अंकों का कोड दर्ज करें:`
+        : `Use this 6-digit verification code to sign in to your ${productName} account:`;
+  const ignoreHtml =
+    input.purpose === 'pin_reset'
+      ? input.lang === 'hi'
+        ? `अगर आपने यह अनुरोध नहीं किया था, तो इस ईमेल को अनदेखा कर दें — आपका PIN नहीं बदलेगा।`
+        : `If you did not request this code, you can safely ignore this email — your PIN stays the same.`
+      : input.lang === 'hi'
+        ? `अगर आपने यह कोड नहीं माँगा था, तो इस ईमेल को अनदेखा कर दें।`
+        : `If you did not request this code, you can safely ignore this email.`;
+  const rendered = renderOtpEmail({
+    code,
+    subject: t(input.lang, `fam.email.${kind}.subject`),
+    introHtml,
+    expiryMinutes: 10,
+    ignoreHtml,
+    text: t(input.lang, `fam.email.${kind}.text`, { code }),
+    lang: input.lang,
+  });
   // The email service refusing the address (a 4xx such as an example.com address) or being down is "could not send",
   // not a server fault: the screen then says so in plain words (W14-G).
   try {
     await sender.send({
       to: [input.email],
-      subject: t(input.lang, `fam.email.${kind}.subject`),
-      text: t(input.lang, `fam.email.${kind}.text`, { code }),
-      html: `<p>${t(input.lang, `fam.email.${kind}.text`, { code: `<strong style="font-size:20px;letter-spacing:4px">${code}</strong>` })}</p>`,
+      from: noReplyFromAddress(),
+      replyTo: contactEmail,
+      ...rendered,
       idempotencyKey: `family-code-${randomUUID()}`,
     });
   } catch {
