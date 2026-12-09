@@ -68,8 +68,8 @@ export default function BrochurePage() {
               <Image
                 src="/brand/ecosystem-art.webp"
                 alt="A student, a teacher and a family connected by one colourful ribbon"
-                width={880}
-                height={716}
+                width={1000}
+                height={568}
                 className="h-auto w-full sm:col-span-2 print:w-36 print:justify-self-end"
               />
             </div>

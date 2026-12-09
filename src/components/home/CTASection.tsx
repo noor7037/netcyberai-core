@@ -55,13 +55,13 @@ export function CTASection() {
         <div className="rounded-3xl bg-white p-6 shadow-2xl">
           <Image
             src="/brand/ecosystem-art.webp"
-            alt="SchoolingRoot illustration: a student, a teacher, a family and a school connected by one colourful ribbon"
-            width={880}
-            height={716}
+            alt="SchoolingRoot: a student, a teacher, a principal and a family around one school, joined by the SR roots"
+            width={1000}
+            height={568}
             sizes="(min-width: 1024px) 480px, 90vw"
             className="h-auto w-full"
           />
-          <p className="mt-3 text-center text-lg font-bold text-slate">Smarter Schools. Brighter Futures.</p>
+          <p className="mt-3 text-center text-lg font-bold text-slate">Smarter Schooling. Brighter Futures.</p>
         </div>
       </Container>
     </section>

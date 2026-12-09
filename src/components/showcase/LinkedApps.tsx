@@ -5,7 +5,8 @@ import { Icon } from '@/components/visual/Icons';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 import { TeacherApp } from './TeacherApp';
 import { ParentApp } from './ParentApp';
-import { CHANNELS, EMPTY_LINK, LOOP_STEPS, type Channel, type LinkCommand, type LinkEvent, type LinkState, type ParentAction, type Side, type TeacherAction } from './link';
+import { studentAppName, teacherAppName } from '@/lib/site-config';
+import { CHANNELS, EMPTY_LINK, LOOP_STEPS, SYNC_SAMPLE, type Channel, type LinkCommand, type LinkEvent, type LinkState, type ParentAction, type Side, type TeacherAction } from './link';
 
 // The homepage's teacher app and parent app side by side, from 1024px
 // (founder, 2026-09-29, Decision Log C84). Between them a sync panel lists
@@ -26,7 +27,7 @@ export function LinkedApps() {
   const reduced = usePrefersReducedMotion();
   const [state, setState] = useState<LinkState>(EMPTY_LINK);
   const [last, setLast] = useState<(LinkEvent & { id: number }) | null>(null);
-  const [log, setLog] = useState<Partial<Record<Channel, { teacher?: string; parent?: string; from: Side }>>>({});
+  const [log, setLog] = useState<Partial<Record<Channel, { teacher?: string; parent?: string; from: Side }>>>(SYNC_SAMPLE);
   const [flash, setFlash] = useState<Flash | null>(null);
   const [tCmd, setTCmd] = useState<LinkCommand<TeacherAction> | null>(null);
   const [pCmd, setPCmd] = useState<LinkCommand<ParentAction> | null>(null);
@@ -48,7 +49,7 @@ export function LinkedApps() {
   const restart = () => {
     setState(EMPTY_LINK);
     setLast(null);
-    setLog({});
+    setLog(SYNC_SAMPLE);
     setFlash(null);
     setTCmd(null);
     setPCmd(null);
@@ -106,11 +107,11 @@ export function LinkedApps() {
         <TeacherApp key={`t-${cycle}`} link={{ state, emit, command: tCmd, last }} />
         <p className="flex items-center justify-center gap-2 text-sm font-extrabold text-slate">
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-emerald" />
-          Teacher staff app
+          {teacherAppName}
         </p>
       </div>
 
-      <section aria-label="Live sync between the teacher app and the parent app" className="flex flex-col gap-3 self-center rounded-3xl border border-slate/10 bg-white p-4 shadow-lg shadow-slate/10">
+      <section aria-label={`Live sync between ${teacherAppName} and ${studentAppName}`} className="flex flex-col gap-3 self-center rounded-3xl border border-slate/10 bg-white p-4 shadow-lg shadow-slate/10">
         <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-wider">
           <span className="text-emerald">Teacher</span>
           <span className="flex items-center gap-1.5 text-slate">
@@ -174,7 +175,6 @@ export function LinkedApps() {
               </button>
             </span>
           </div>
-          <p className="text-[10px] text-slate/70">Example data; a day compressed into under a minute. Nothing is sent.</p>
         </div>
       </section>
 
@@ -182,10 +182,10 @@ export function LinkedApps() {
         <ParentApp key={`p-${cycle}`} link={{ state, emit, command: pCmd, last }} />
         <p className="flex items-center justify-center gap-2 text-sm font-extrabold text-slate">
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-royal" />
-          Parent app · optional
+          {studentAppName} · for parents
         </p>
         <p className="text-center text-[11px] text-slate/70">
-          Coming soon, for families who want deeper insights. WhatsApp stays the main channel: no parent ever has to install anything.
+          Every update also reaches the parent on WhatsApp, with nothing to install.
         </p>
       </div>
     </div>

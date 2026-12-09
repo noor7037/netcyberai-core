@@ -5,7 +5,7 @@
 // data, it is not from any real school, and no number here is a claim
 // about results. The founder removed the on-screen demo label (Decision
 // Log C80); the Terms page and llms.txt state that it is example data, and the
-// dashboard previews sit on a demo.netcyberai.com address. It sits in src/demo-fixture/ -- the
+// dashboard previews sit on a schoolingroot.com address. It sits in src/demo-fixture/ -- the
 // single directory allowlisted by scripts/check_claims.py and CI's
 // no-invented-data grep -- precisely so that fictional figures can never
 // leak into ordinary marketing copy unlabelled.

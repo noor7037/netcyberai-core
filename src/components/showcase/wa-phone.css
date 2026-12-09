@@ -928,10 +928,9 @@
   transform: translate(-50%, 0);
 }
 
-/* Motion: the phone floats; hover, touch or focus holds it still. */
+/* The phone stands still (founder, C604): no floating. */
 .wa-float {
-  animation: wa-float 7s ease-in-out infinite;
-  transition: transform 0.3s ease;
+  animation: none;
 }
 .wa-float:hover,
 .wa-float:focus-within,

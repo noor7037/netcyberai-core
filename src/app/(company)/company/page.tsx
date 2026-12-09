@@ -102,7 +102,6 @@ export default function CompanyPage() {
             <span>
               NetCyber
               <span className="bg-gradient-to-r from-cyan via-electric to-grape bg-clip-text text-transparent">AI</span>
-              <sup className="ml-0.5 text-[0.5em] font-bold text-slate/70">TM</sup>
             </span>
           </a>
           <nav
