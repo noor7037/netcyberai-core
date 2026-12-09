@@ -11,6 +11,7 @@ import {
   focusTagline,
   contactEmail,
   productName,
+  siteLanguage,
   siteUrl,
   studentAppName,
   teacherAppName,
@@ -22,12 +23,12 @@ import {
 // SchoolingRoot site chrome steps aside on this path. Not in SchoolingRoot's sitemap: its address is netcyberai.com.
 const TITLE = `${companyName}: AI products for schools and businesses`;
 const DESCRIPTION =
-  `${companyName} builds ${productName}, a truly AI-powered schooling ecosystem for Indian schools, and offers AI and IT solutions, training and IT staffing.`;
+  `${companyName} builds ${productName}, a truly AI-powered schooling ecosystem for Indian schools, and offers AI and IT solutions, training, and vendor work.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: companyUrl },
+  alternates: { canonical: companyUrl, languages: { [siteLanguage]: companyUrl } },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -35,6 +36,14 @@ export const metadata: Metadata = {
     siteName: companyName,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: new URL("/og/company", companyUrl).toString(),
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+      },
+    ],
   },
   icons: { icon: "/brand/netcyberai-mark.svg" },
 };
@@ -151,10 +160,11 @@ export default function CompanyPage() {
               We build AI products for schools, and IT solutions for businesses.
             </h1>
             <p className="max-w-2xl text-lg text-off-white/85">
-              Our main product is {productName}, a truly AI-powered schooling
-              ecosystem for Indian schools, their teachers, their students and
-              their parents. With it comes {focusAppName}, which keeps a
-              child&apos;s phone on learning first.
+              {companyName} builds {productName}, a truly AI-powered schooling
+              ecosystem for Indian schools, their office staff, {teacherAppName}{" "}
+              for teachers, and {studentAppName} for students and parents,
+              alongside {focusAppName} to keep learning first on phones, plus
+              practical AI automation, IT staffing, and training for businesses.
             </p>
             <div className="flex flex-wrap gap-3">
               <a

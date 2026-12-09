@@ -285,6 +285,22 @@ export function organizationJsonLd(): JsonLd {
   };
 }
 
+export function netcyberaiOrganizationJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: companyName,
+    url: companyUrl,
+    logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
+    email: contactEmail,
+    address: { '@type': 'PostalAddress', ...serviceRegion },
+    areaServed: serviceRegion.addressCountry,
+    brand: { '@type': 'Brand', name: productName, url: siteUrl },
+    subOrganization: organizationRef,
+    sameAs: [] as string[],
+  };
+}
+
 export function websiteJsonLd(): JsonLd {
   // Deliberately no `potentialAction: SearchAction` — that property,
   // not the WebSite type alone, is what grants sitelinks search box
@@ -359,7 +375,8 @@ export function softwareApplicationJsonLd(): JsonLd {
     name: productName,
     description: siteDescription,
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Web, Android',
+    // [GAP: Play Store URL for TopperRoot] — SchoolingRoot itself runs on the web; add MobileApplication once TopperRoot's Play Store URL exists.
+    operatingSystem: 'Web',
     url: siteUrl,
     publisher: organizationRef,
     creator: companyRef,

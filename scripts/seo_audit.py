@@ -51,7 +51,7 @@ NON_PAGE_ROUTE_SUFFIXES = ("/opengraph-image",)
 # Each page's share card (C471): /og, /og/pricing ... are images, not pages.
 NON_PAGE_ROUTE_PREFIXES = ("/og/", "/icons/")
 # The school app's install manifest and non-page endpoints (C143, C600) are files, not pages.
-NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/company-sitemap.xml", "/llms.txt", "/llms-full.txt", "/icon.svg", "/manifest.webmanifest"}
+NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/company-sitemap.xml", "/company-robots.txt", "/llms.txt", "/llms-full.txt", "/icon.svg", "/manifest.webmanifest"}
 
 # Authenticated-only internal shells (src/app/sitemap.ts's own INTERNAL_ROOTS
 # exclusion: the /control admin panel, the /app tenant app, the /family
@@ -61,7 +61,7 @@ NON_PAGE_ROUTES = {"/og", "/robots.txt", "/sitemap.xml", "/company-sitemap.xml",
 # marketing metadata requirements (meta description, hreflang, breadcrumbs,
 # an answer-block paragraph) don't apply to an auth-gated app shell either.
 INTERNAL_ROUTE_PREFIXES = ("/control", "/app", "/family", "/parent")
-INTERNAL_ROUTES = {"/login", "/company"}
+INTERNAL_ROUTES = {"/login"}
 
 
 def is_internal_route(route: str) -> bool:
@@ -82,7 +82,9 @@ REQUIRED_CRAWLERS_DEMO_DISALLOWED = [
 FAQ_FIXED_ROUTES = {"/", "/pricing", "/security/data-ownership"}
 
 # The one host every canonical tag, share card and sitemap entry names (C471): src/lib/site-config.ts's siteUrl.
-SITE_HOST = urlparse(re.search(r"siteUrl = '([^']+)'", (REPO_ROOT / "src" / "lib" / "site-config.ts").read_text()).group(1)).netloc
+_SITE_CONFIG = (REPO_ROOT / "src" / "lib" / "site-config.ts").read_text()
+SITE_HOST = urlparse(re.search(r"siteUrl = '([^']+)'", _SITE_CONFIG).group(1)).netloc
+COMPANY_HOST = urlparse(re.search(r"companyUrl = '([^']+)'", _SITE_CONFIG).group(1)).netloc
 # Internal links not checked as pages: files, images and the app's own routes.
 LINK_SKIP_PREFIXES = ("/_next/", "/api/", "/og", "/icons/", "/brand/", "/fonts/", "/demo/", "/models/")
 BANNED_SCHEMA_STRINGS = ["aggregateRating", "reviewCount", "ratingValue", '"Review"']
@@ -253,8 +255,8 @@ def links_by_rel(links: list[dict], rel: str) -> list[dict]:
 # ---------------------------------------------------------------------
 
 
-def get_sitemap_routes(base_url: str) -> list[str] | None:
-    result = fetch(urljoin(base_url, "/sitemap.xml"))
+def get_sitemap_routes(base_url: str, path: str = "/sitemap.xml") -> list[str] | None:
+    result = fetch(urljoin(base_url, path))
     if result is None or result.status != 200:
         return None
     try:
@@ -264,22 +266,22 @@ def get_sitemap_routes(base_url: str) -> list[str] | None:
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     routes = []
     for loc in root.findall(".//sm:loc", ns):
-        path = urlparse(loc.text).path
-        routes.append(path if path else "/")
+        loc_path = urlparse(loc.text).path
+        routes.append(loc_path if loc_path else "/")
     return sorted(set(routes))
 
 
-def check_sitemap_entries(base_url: str) -> list[Problem]:
-    """Every <url> names the site's one host and carries a <lastmod> (C471)."""
-    result = fetch(urljoin(base_url, "/sitemap.xml"))
+def check_sitemap_entries(base_url: str, path: str = "/sitemap.xml", expected_host: str = SITE_HOST) -> list[Problem]:
+    """Every <url> names the site's host and carries a <lastmod> (C471)."""
+    result = fetch(urljoin(base_url, path))
     if result is None or result.status != 200:
         return []
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     problems = []
     for url in ET.fromstring(result.text).findall(".//sm:url", ns):
         loc = url.findtext("sm:loc", default="", namespaces=ns)
-        if urlparse(loc).netloc != SITE_HOST:
-            problems.append(Problem(urlparse(loc).path or "/", "sitemap host", SITE_HOST, urlparse(loc).netloc))
+        if urlparse(loc).netloc != expected_host:
+            problems.append(Problem(urlparse(loc).path or "/", "sitemap host", expected_host, urlparse(loc).netloc))
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T.*)?", url.findtext("sm:lastmod", default="", namespaces=ns)):
             problems.append(Problem(urlparse(loc).path or "/", "sitemap lastmod", "a date (scripts/page_dates.py)", "missing"))
     return problems
@@ -353,38 +355,39 @@ def parse_robots(text: str) -> dict[str, dict]:
     return blocks
 
 
-def check_robots(base_url: str) -> list[Problem]:
+def check_robots(base_url: str, path: str = "/robots.txt", expected_host: str = SITE_HOST) -> list[Problem]:
     problems: list[Problem] = []
-    result = fetch(urljoin(base_url, "/robots.txt"))
+    result = fetch(urljoin(base_url, path))
     if result is None or result.status != 200:
-        problems.append(Problem("/robots.txt", "reachable", "HTTP 200", f"HTTP {result.status if result else 'unreachable'}"))
+        problems.append(Problem(path, "reachable", "HTTP 200", f"HTTP {result.status if result else 'unreachable'}"))
         return problems
 
     text = result.text
-    if "Sitemap:" not in text:
-        problems.append(Problem("/robots.txt", "sitemap directive", "a Sitemap: line", "none found"))
+    expected_sitemap = f"Sitemap: https://{expected_host}/sitemap.xml"
+    if expected_sitemap not in text:
+        problems.append(Problem(path, "sitemap directive", expected_sitemap, "missing or wrong host"))
 
     blocks = parse_robots(text)
 
     for agent in REQUIRED_CRAWLERS_UNRESTRICTED:
         block = blocks.get(agent)
         if block is None:
-            problems.append(Problem("/robots.txt", f"{agent} block", "present, Allow: /", "missing entirely"))
+            problems.append(Problem(path, f"{agent} block", "present, Allow: /", "missing entirely"))
             continue
         if "/" not in block["allow"]:
-            problems.append(Problem("/robots.txt", f"{agent} allow", "Allow: /", str(block["allow"])))
+            problems.append(Problem(path, f"{agent} allow", "Allow: /", str(block["allow"])))
         if block["disallow"]:
-            problems.append(Problem("/robots.txt", f"{agent} unrestricted", "no Disallow lines", str(block["disallow"])))
+            problems.append(Problem(path, f"{agent} unrestricted", "no Disallow lines", str(block["disallow"])))
 
     for agent in REQUIRED_CRAWLERS_DEMO_DISALLOWED:
         block = blocks.get(agent)
         if block is None:
-            problems.append(Problem("/robots.txt", f"{agent} block", "present, Allow: / + Disallow: /demo", "missing entirely"))
+            problems.append(Problem(path, f"{agent} block", "present, Allow: / + Disallow: /demo", "missing entirely"))
             continue
         if "/" not in block["allow"]:
-            problems.append(Problem("/robots.txt", f"{agent} allow", "Allow: /", str(block["allow"])))
+            problems.append(Problem(path, f"{agent} allow", "Allow: /", str(block["allow"])))
         if "/demo" not in block["disallow"]:
-            problems.append(Problem("/robots.txt", f"{agent} disallow", "Disallow: /demo", str(block["disallow"])))
+            problems.append(Problem(path, f"{agent} disallow", "Disallow: /demo", str(block["disallow"])))
 
     return problems
 
@@ -425,7 +428,7 @@ def check_llms_txt(base_url: str) -> list[Problem]:
 
 
 def route_schema_requirements(route: str) -> dict[str, bool]:
-    is_home = route == "/"
+    is_home = route in ("/", "/company")
     is_feature = route.startswith("/features/")
     is_blog_post = route.startswith("/blog/")  # excludes bare "/blog" index
     return {
@@ -548,14 +551,15 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
             problems.append(Problem(route, "og:image declared dimensions", "width=1200 height=630", f"width={w} height={h}"))
 
     # 2b. One host, and a card of the page's own (C471) -------------------
-    if canonical_href and urlparse(canonical_href).netloc != SITE_HOST:
-        problems.append(Problem(route, "canonical host", SITE_HOST, urlparse(canonical_href).netloc))
+    expected_host = COMPANY_HOST if route == "/company" else SITE_HOST
+    if canonical_href and urlparse(canonical_href).netloc != expected_host:
+        problems.append(Problem(route, "canonical host", expected_host, urlparse(canonical_href).netloc))
     if canonical_href and (urlparse(canonical_href).path or "/") != route:
         problems.append(Problem(route, "canonical names this page", route, urlparse(canonical_href).path or "/"))
     if len(og_image_contents) == 1:
         og = urlparse(og_image_contents[0])
-        if og.netloc != SITE_HOST:
-            problems.append(Problem(route, "og:image host", SITE_HOST, og.netloc))
+        if og.netloc != expected_host:
+            problems.append(Problem(route, "og:image host", expected_host, og.netloc))
         own = {("/og" if route == "/" else f"/og{route}"), f"{route}/opengraph-image"}
         if og.path not in own:
             problems.append(Problem(route, "og:image is this page's own card", " or ".join(sorted(own)), og.path))
@@ -648,6 +652,13 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
     for org in org_blocks:
         if "sameAs" in org and org["sameAs"]:
             problems.append(Problem(route, "Organization.sameAs empty", "[] or absent", str(org["sameAs"])))
+    if route == "/company":
+        has_company_org = any(
+            org.get("name") == "NetCyberAI" and org.get("url") == f"https://{COMPANY_HOST}/company"
+            for org in org_blocks
+        )
+        if not has_company_org:
+            problems.append(Problem(route, "NetCyberAI Organization JSON-LD", f"name=NetCyberAI url=https://{COMPANY_HOST}/company", "missing"))
 
     # 8. Answer-block length (PROXY -- see report) -----------------------
     if p.first_p_text:
@@ -689,12 +700,18 @@ def main() -> int:
 
     # --- route cross-check -------------------------------------------
     sitemap_routes = get_sitemap_routes(base_url)
+    company_routes = get_sitemap_routes(base_url, "/company-sitemap.xml")
     built_routes = get_built_routes()
 
     if sitemap_routes is None:
         all_problems.append(Problem("/sitemap.xml", "reachable and parses", "valid XML", "unreachable or unparsable"))
         print("FATAL: could not get route list from sitemap.xml; aborting.", file=sys.stderr)
         return 2
+    if company_routes is None:
+        all_problems.append(Problem("/company-sitemap.xml", "reachable and parses", "valid XML", "unreachable or unparsable"))
+        company_routes = []
+
+    combined_sitemap_routes = sorted(set(sitemap_routes) | set(company_routes))
 
     if built_routes is None:
         gaps.append(
@@ -705,24 +722,26 @@ def main() -> int:
             "sitemap doesn't list a route Next.js never built, or omit one it did."
         )
     else:
-        only_in_sitemap = sorted(set(sitemap_routes) - set(built_routes))
+        only_in_sitemap = sorted(set(combined_sitemap_routes) - set(built_routes))
         # A page kept out of search on purpose (noindex: a section not published yet, C471) is rightly not listed.
-        only_in_build = sorted(r for r in set(built_routes) - set(sitemap_routes) if not is_noindex(base_url, r))
+        only_in_build = sorted(r for r in set(built_routes) - set(combined_sitemap_routes) if not is_noindex(base_url, r))
         for r in only_in_sitemap:
             all_problems.append(Problem(r, "route cross-check", "route exists in the Next.js build", "in sitemap.xml but NOT in the build manifest (404 risk)"))
         for r in only_in_build:
             all_problems.append(Problem(r, "route cross-check", "route listed in sitemap.xml", "built by Next.js but NOT in sitemap.xml (uncrawlable)"))
-        print(f"Route cross-check: {len(sitemap_routes)} in sitemap, {len(built_routes)} in build manifest, "
+        print(f"Route cross-check: {len(combined_sitemap_routes)} in sitemaps, {len(built_routes)} in build manifest, "
               f"{len(only_in_sitemap)} only-in-sitemap, {len(only_in_build)} only-in-build\n")
 
     # --- robots.txt / llms.txt -----------------------------------------
     all_problems.extend(check_sitemap_entries(base_url))
+    all_problems.extend(check_sitemap_entries(base_url, "/company-sitemap.xml", COMPANY_HOST))
     all_problems.extend(check_robots(base_url))
+    all_problems.extend(check_robots(base_url, "/company-robots.txt", COMPANY_HOST))
     all_problems.extend(check_llms_txt(base_url))
 
     # --- per-page checks -------------------------------------------------
     pages_checked = 0
-    for route in sitemap_routes:
+    for route in combined_sitemap_routes:
         page_problems = check_page(base_url, route)
         all_problems.extend(page_problems)
         pages_checked += 1

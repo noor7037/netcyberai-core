@@ -939,7 +939,7 @@ export const solutions: CatalogPage[] = [
     menuBlurb: 'TopperRoot for each child, progress, consent and school updates.',
     title: 'For Parents and Families',
     description:
-      'For parents: TopperRoot for each child with progress and screen-time limits, School Link if your school uses it, and daily school updates on WhatsApp.',
+      'For parents: TopperRoot for each child with progress tracking, screen-time limits, School Link if your school uses it, and school updates on WhatsApp.',
     heroTitle: 'Help at home, and a clear view of how your child is doing',
     heroLead:
       'Parents want to know what their child studied today. TopperRoot gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',

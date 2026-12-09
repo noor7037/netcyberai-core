@@ -140,13 +140,19 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    const netcyberaiHost = [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }];
     return {
       beforeFiles: [
-        // Serve NetCyberAI's own company sitemap on netcyberai.com so Search Console never flags SchoolingRoot URLs.
+        // Serve NetCyberAI's own sitemap and robots.txt on netcyberai.com so Search Console never sees SchoolingRoot URLs.
         {
           source: '/sitemap.xml',
-          has: [{ type: 'host', value: '(www\\.)?netcyberai\\.com' }],
+          has: netcyberaiHost,
           destination: '/company-sitemap.xml',
+        },
+        {
+          source: '/robots.txt',
+          has: netcyberaiHost,
+          destination: '/company-robots.txt',
         },
       ],
     };
@@ -177,6 +183,8 @@ const nextConfig = {
       '/get-started',
       '/register-school',
       '/contact',
+      '/enquire',
+      '/enquire/:path*',
       '/support',
     ].map((source) => ({
       source,
