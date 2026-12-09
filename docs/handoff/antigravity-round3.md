@@ -7,6 +7,7 @@ How you work (binding, in addition to round 2):
 - Local verification is the gate. The founder merges by himself.
 - **Never write the founder's personal email address anywhere:** reports, PR text, commits, screenshots you post. Your last report printed it. Write "the founder's inbox".
 - Never ask the founder for a dashboard task you can do yourself in the browser (founder workload rule).
+- **Tools: MCP first, browser second.** Use every service connected to you through MCP (Vercel, Cloudflare, GitHub, Supabase, Resend and the rest) through its MCP tools, because they are faster and leave exact output to paste as proof. Use the browser only where no MCP tool covers the job (Search Console, Bing Webmaster, Google Workspace admin, PageSpeed, Rich Results Test), or to show something visually.
 - One PR: everything before merge goes on `claude/schoolingroot-seo-ai`, as new commits only. No rebase, amend, force-push or new branch.
 
 ## Verdict on round 2
