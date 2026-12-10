@@ -31,7 +31,7 @@ export function TrustSecurity() {
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ITEMS.map((it) => (
             <li key={it.title}>
-              <SpotlightCard className="h-full rounded-2xl border border-slate/10 bg-off-white p-5">
+              <SpotlightCard className="nca-card-bleed h-full rounded-2xl border border-slate/10 bg-off-white p-5">
                 <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tones[it.tone].solid}`}>
                   <Icon name={it.icon} className="h-5 w-5" />
                 </span>

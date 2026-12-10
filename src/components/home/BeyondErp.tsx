@@ -30,7 +30,7 @@ export function BeyondErp() {
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {differentiators.map((d) => (
             <li key={d.id}>
-              <article className="flex h-full flex-col gap-4 rounded-3xl border border-slate/10 bg-white p-6">
+              <article className="nca-card-bleed flex h-full flex-col gap-4 rounded-3xl border border-slate/10 bg-white p-6">
                 <div className="flex items-start justify-between gap-3">
                   <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tones[d.tone].solid}`}>
                     <Icon name={d.icon} className="h-6 w-6" />

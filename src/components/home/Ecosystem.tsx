@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from '@/components/visual/Icons';
-import { ECO_CORE, ECO_ROLES, type EcoRoleId } from '@/content/ecosystem';
+import { ECO_CORE, ECO_MODULES, ECO_ROLES, type EcoRoleId } from '@/content/ecosystem';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
 // The founder's "NetCyberAI connects the entire school" artwork, rebuilt
@@ -25,6 +25,8 @@ const COLORS: Record<EcoRoleId, { a: string; b: string; eco: string; bg: string 
   // The AI Copilot tile's colour, so Parent no longer matches Teacher's orange.
   parent: { a: '#B45309', b: '#92400E', eco: '#B45309', bg: 'bg-gold-deep' },
 };
+
+const TILE_BG = ['bg-royal', 'bg-emerald', 'bg-tangerine-deep', 'bg-grape-deep', 'bg-coral-deep', 'bg-azure', 'bg-emerald', 'bg-gold-deep', 'bg-coral-deep', 'bg-sapphire', 'bg-royal-deep'];
 
 const AREA: Record<EcoRoleId, string> = {
   school: '[grid-area:school]',
@@ -156,10 +158,12 @@ export function Ecosystem() {
   const reduced = usePrefersReducedMotion();
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
+  const [tile, setTile] = useState(0);
   const [wires, setWires] = useState<Wire[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const wrap = useRef<HTMLDivElement>(null);
   const core = useRef<HTMLDivElement>(null);
+  const mods = useRef<HTMLDivElement>(null);
   const cards = useRef<Partial<Record<EcoRoleId, HTMLElement | null>>>({});
 
   useEffect(() => {
@@ -167,6 +171,12 @@ export function Ecosystem() {
     const t = window.setInterval(() => setActive((a) => (a + 1) % LOOP.length), 2600);
     return () => window.clearInterval(t);
   }, [reduced, held]);
+
+  useEffect(() => {
+    if (reduced) return;
+    const t = window.setInterval(() => setTile((i) => (i + 1) % ECO_MODULES.length), 750);
+    return () => window.clearInterval(t);
+  }, [reduced]);
 
   // Connectors are measured from the real layout, so they always meet
   // the cards whatever the screen width or font size. On phones the hero
@@ -179,7 +189,7 @@ export function Ecosystem() {
       const W = el.getBoundingClientRect();
       const k = el.offsetWidth ? W.width / el.offsetWidth : 0;
       setSize({ w: el.offsetWidth, h: el.offsetHeight });
-      if (!k || !core.current) return setWires([]);
+      if (!k || !core.current || !mods.current) return setWires([]);
       const at = (b: DOMRect) => ({ left: (b.left - W.left) / k, top: (b.top - W.top) / k, width: b.width / k, height: b.height / k });
       const c = at(core.current.getBoundingClientRect());
       const cx = c.left + c.width / 2;
@@ -211,6 +221,8 @@ export function Ecosystem() {
         const d = id === 'principal' ? `M${sx} ${sy} L${ax} ${ay}` : `M${sx} ${sy} C${mx} ${sy} ${mx} ${ay} ${ax} ${ay}`;
         out.push({ id, d, sx, sy, ax, ay });
       }
+      const my = at(mods.current.getBoundingClientRect()).top;
+      out.push({ id: 'modules', d: `M${cx} ${cy + r} L${cx} ${my}`, sx: cx, sy: cy + r, ax: cx, ay: my });
       setWires(out);
     };
     measure();
@@ -310,6 +322,24 @@ export function Ecosystem() {
           </div>
         </div>
 
+        <div ref={mods} className="nca-eco-platform relative z-10 mt-8 rounded-[2rem] px-3 pb-4 pt-5">
+          <ul className="grid grid-cols-11 gap-x-1.5 gap-y-4" aria-label="Platform modules">
+            {ECO_MODULES.map((m, i) => (
+              <li key={m.label} className="flex flex-col items-center gap-1.5 text-center">
+                <span style={{ color: '#ffffff' }} className={`nca-eco-tile flex h-12 w-12 items-center justify-center rounded-2xl shadow-md ${TILE_BG[i]} ${tile === i && !reduced ? 'is-on' : ''}`}>
+                  <Icon name={m.icon} className="h-6 w-6" />
+                </span>
+                <span className="text-xs font-bold leading-tight text-slate">{m.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate/70">
+        <span>The complete SchoolingRoot platform.</span>
+        <Link href="/product-tour#modules" className="font-bold text-royal underline-offset-4 hover:underline">
+          See which modules are live today →
+        </Link>
       </div>
     </div>
   );

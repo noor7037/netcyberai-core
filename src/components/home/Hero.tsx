@@ -5,6 +5,13 @@ import { WhatsAppPhone } from '@/components/showcase/WhatsAppPhone';
 import { Ecosystem } from './Ecosystem';
 import { ScaledStage } from './ScaledStage';
 import { HeroBackdrop } from './HeroBackdrop';
+import { brandSlogan, brandTagline } from '@/lib/site-config';
+
+// "Smarter Schooling." and "Brighter Futures." from the one slogan, so the gradient falls on the second half.
+const [sloganLead, sloganTail] = (() => {
+  const cut = brandSlogan.indexOf('. ') + 1;
+  return cut > 0 ? [brandSlogan.slice(0, cut), brandSlogan.slice(cut + 1)] : [brandSlogan, ''];
+})();
 
 // Homepage hero (founder, 2026-09-28, Decision Log C79, C81): the
 // NetCyberAI ecosystem, animated and in live text, on top with the
@@ -31,8 +38,17 @@ export function Hero() {
         <ScaledStage width={980} className="nca-hero-stage md:contents" innerClassName="flex flex-col gap-10 max-md:px-6 max-md:pt-6 md:contents">
           <Ecosystem />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-10 xl:col-span-2 xl:row-start-2">
-            <h1 id="hero-title" className="text-6xl font-extrabold leading-[1.04] tracking-tight text-slate">
-              Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>
+            {/* The founder's two-line tagline (C600, C609): the descriptor, then the slogan, as one heading. */}
+            <h1 id="hero-title" className="flex flex-col gap-4 tracking-tight text-slate">
+              <span className="inline-flex items-center gap-3 self-start rounded-full border border-royal/20 bg-white/90 py-2 pl-2 pr-5 text-2xl font-extrabold leading-tight text-royal shadow-md shadow-royal/10">
+                <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal to-violet text-white">
+                  <Icon name="sparkle" className="h-5 w-5" />
+                </span>
+                {brandTagline}
+              </span>
+              <span className="text-6xl font-extrabold leading-[1.04]">
+                {sloganLead} <span className="nca-brighter">{sloganTail}</span>
+              </span>
             </h1>
             <div className="flex flex-col gap-4">
               <p className="text-lg text-slate">

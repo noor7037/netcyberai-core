@@ -18,7 +18,7 @@ export function WhyChoose() {
   return (
     <section aria-labelledby="why-title" className="bg-white">
       <div className="nca-shell flex flex-col gap-6 py-10">
-        <div className="nca-lift grid grid-cols-1 items-center gap-5 rounded-3xl border border-emerald/20 bg-gradient-to-r from-turquoise/15 via-white to-grape/5 p-5 sm:p-6 lg:grid-cols-[auto_1fr_auto]">
+        <div className="nca-card-bleed nca-lift grid grid-cols-1 items-center gap-5 rounded-3xl border border-emerald/20 bg-gradient-to-r from-turquoise/15 via-white to-grape/5 p-5 sm:p-6 lg:grid-cols-[auto_1fr_auto]">
           <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-emerald text-white shadow-lg">
             <Icon name="shield" className="h-11 w-11" />
           </span>
@@ -49,7 +49,7 @@ export function WhyChoose() {
         </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {BENEFITS.map((b) => (
-            <li key={b.title} className={`nca-lift flex flex-col gap-3 rounded-2xl border border-slate/10 bg-gradient-to-b p-4 ${b.card}`}>
+            <li key={b.title} className={`nca-card-bleed nca-lift flex flex-col gap-3 rounded-2xl border border-slate/10 bg-gradient-to-b p-4 ${b.card}`}>
               <span className="flex items-center gap-3">
                 <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${b.chip}`}>
                   <Icon name={b.icon} className="h-5 w-5" />

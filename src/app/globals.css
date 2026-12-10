@@ -347,6 +347,18 @@ dialog.modal-dialog::backdrop {
     animation: none;
   }
 }
+/* Phones (C609): a card on the home page runs to the screen's edges, so its content uses the whole width instead of
+   sitting inside two layers of side padding. From 640px it is a rounded card again. */
+@media (max-width: 639px) {
+  .nca-card-bleed {
+    margin-left: calc(-1 * var(--nca-gutter, 16px));
+    margin-right: calc(-1 * var(--nca-gutter, 16px));
+    border-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+  }
+}
+
 .nca-brighter {
   background: linear-gradient(90deg, #1d4ed8 0%, #6d28d9 50%, #c2410c 100%);
   -webkit-background-clip: text;
