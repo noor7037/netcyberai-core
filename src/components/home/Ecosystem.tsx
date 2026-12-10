@@ -45,21 +45,23 @@ interface Wire {
   ay: number;
 }
 
-function Brain() {
+export function Brain({ idPrefix = 'eco-brain' }: { idPrefix?: string } = {}) {
+  const L = `url(#${idPrefix}-l)`;
+  const R = `url(#${idPrefix}-r)`;
   return (
     <svg viewBox="0 0 100 92" className="h-full w-full" aria-hidden="true">
       <defs>
-        <linearGradient id="eco-brain-l" x1="0" x2="1">
+        <linearGradient id={`${idPrefix}-l`} x1="0" x2="1">
           <stop offset="0" stopColor="#22d3ee" />
           <stop offset="1" stopColor="#6366f1" />
         </linearGradient>
-        <linearGradient id="eco-brain-r" x1="0" x2="1">
+        <linearGradient id={`${idPrefix}-r`} x1="0" x2="1">
           <stop offset="0" stopColor="#a855f7" />
           <stop offset="1" stopColor="#ec4899" />
         </linearGradient>
       </defs>
-      <path d="M49 18C38 9 22 15 22 28 11 30 8 45 17 52 9 60 15 75 28 75c4 10 17 12 21 4Z" fill="url(#eco-brain-l)" fillOpacity=".35" stroke="url(#eco-brain-l)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M51 18c11-9 27-3 27 10 11 2 14 17 5 24 8 8 2 23-11 23-4 10-17 12-21 4Z" fill="url(#eco-brain-r)" fillOpacity=".35" stroke="url(#eco-brain-r)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M49 18C38 9 22 15 22 28 11 30 8 45 17 52 9 60 15 75 28 75c4 10 17 12 21 4Z" fill={L} fillOpacity=".35" stroke={L} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M51 18c11-9 27-3 27 10 11 2 14 17 5 24 8 8 2 23-11 23-4 10-17 12-21 4Z" fill={R} fillOpacity=".35" stroke={R} strokeWidth="3" strokeLinejoin="round" />
       <path d="M30 34c6 0 9 4 9 9M24 54c6-3 12-1 14 4M37 66c0-5 4-8 8-8M70 34c-6 0-9 4-9 9M76 54c-6-3-12-1-14 4M63 66c0-5-4-8-8-8" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="2.2" strokeLinecap="round" />
       {[
         [39, 43],
@@ -302,13 +304,13 @@ export function Ecosystem() {
                       <Icon name={r.icon} className="h-5 w-5" />
                     </span>
                     <span className="min-w-0 leading-tight">
-                      <b className="block text-base">{r.name}</b>
-                      <span className="block text-xs opacity-95">{r.tagline}</span>
+                      <b className="block text-lg">{r.name}</b>
+                      <span className="block text-sm opacity-95">{r.tagline}</span>
                     </span>
                   </Link>
-                  <ul className={`mt-2 grid gap-x-3 gap-y-1 px-1 ${r.id === 'principal' ? 'grid-cols-2' : ''}`}>
+                  <ul className="mt-2 grid gap-y-1 px-1">
                     {r.items.map((it) => (
-                      <li key={it} className="flex items-center gap-2 text-[13px] leading-snug text-slate">
+                      <li key={it} className="flex items-center gap-2 text-[15px] font-medium leading-snug text-slate">
                         <span aria-hidden="true" className="nca-eco-dot flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px]">
                           <span className="h-1.5 w-1.5 rounded-full bg-white" />
                         </span>
@@ -334,12 +336,6 @@ export function Ecosystem() {
             ))}
           </ul>
         </div>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate/70">
-        <span>The complete SchoolingRoot platform.</span>
-        <Link href="/product-tour#modules" className="font-bold text-royal underline-offset-4 hover:underline">
-          See which modules are live today →
-        </Link>
       </div>
     </div>
   );
