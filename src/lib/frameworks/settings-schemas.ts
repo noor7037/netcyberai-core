@@ -2,6 +2,7 @@ import type { ModuleId } from '@/lib/contracts/modules';
 import type { ModuleSettingsSchema } from '@/lib/contracts/settings';
 import { DEFAULT_EXAM_TYPES, EXAM_TYPE_KEY, OTHER_EXAM_TYPE } from '@/lib/contracts/exam-types';
 import { blueprintProblems, DEFAULT_BLUEPRINT_ROWS, DEFAULT_SECTION_ROWS } from '@/lib/papers/blueprint';
+import { studentAppName } from '@/lib/site-config';
 
 // Every module's settings schema, in one registry (17 §1a, C112). A module
 // adds its schema here when it is built (part of the module definition of
@@ -677,7 +678,7 @@ export const SETTINGS_SCHEMAS: readonly ModuleSettingsSchema[] = [
       },
       {
         key: 'children_see_results',
-        label: 'Children see their own published results in the Family app',
+        label: `Children see their own published results in ${studentAppName}`,
         help: 'On: a linked child’s own view shows their published results, checked answer sheets (when families see them) and what to practise. Off: only the parent sees them.',
         section: 'Families',
         type: 'boolean',
