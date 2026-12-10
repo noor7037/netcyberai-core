@@ -6,10 +6,11 @@ import {
   companyName,
   companyTagline,
   companyUrl,
-  contactEmail,
+  companyContactEmail,
   focusAppName,
   focusTagline,
   productName,
+  siteLanguage,
   siteUrl,
   studentAppName,
   teacherAppName,
@@ -22,13 +23,28 @@ import {
 // programmes, B2B and vendor work), then its own products. It has its own header and footer; the SchoolingRoot chrome
 // steps aside on this path. Not in SchoolingRoot's sitemap: its address is netcyberai.com.
 const TITLE = `${companyName}: AI, automation and IT, paid after results`;
-const DESCRIPTION = `${companyName} builds AI products, custom solutions and automation for businesses, schools and institutions. Tell us the result you need; you pay once it is delivered.`;
+const DESCRIPTION = `${companyName} builds AI products, custom solutions and automation for businesses, schools and institutions. Tell us what you need; you pay once it works.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: companyUrl },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: companyUrl, siteName: companyName, type: 'website', locale: 'en_IN' },
+  alternates: { canonical: companyUrl, languages: { [siteLanguage]: companyUrl } },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: companyUrl,
+    siteName: companyName,
+    type: 'website',
+    locale: 'en_IN',
+    images: [
+      {
+        url: new URL('/og/company', companyUrl).toString(),
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+      },
+    ],
+  },
   icons: { icon: '/brand/netcyberai-mark.svg' },
 };
 
@@ -153,8 +169,8 @@ export default function CompanyPage() {
             </h1>
             <p className="max-w-2xl text-lg text-off-white/85">
               {companyName} builds AI products, custom solutions and automation for businesses, schools and institutions in
-              every sector. Everything is designed around the outcome you need, and we do not ask for money before the
-              result.
+              every sector. Everything is designed around the outcome you need, we prove each system working before
+              handover, and we do not ask for money before the result.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -279,8 +295,11 @@ export default function CompanyPage() {
             </li>
             <li>
               Email:{' '}
-              <a href={`mailto:${contactEmail}`} className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4">
-                {contactEmail}
+              <a
+                href={`mailto:${companyContactEmail}`}
+                className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4"
+              >
+                {companyContactEmail}
               </a>
             </li>
             <li className="text-off-white/85">{companyAddress}</li>

@@ -1,6 +1,6 @@
 import { createHmac, randomInt, randomUUID } from 'crypto';
-import { emailSenderFromEnv, type EmailSender } from '@/lib/email/sender';
-import { t, type Lang } from '@/lib/i18n';
+import { emailSenderFromEnv, sendFamilyOtp, type EmailSender } from '@/lib/email/sender';
+import { type Lang } from '@/lib/i18n';
 import { withFamilyGate } from './db';
 import { familyHashKey } from './secret';
 
@@ -84,11 +84,11 @@ export async function requestCode(
   // The email service refusing the address (a 4xx such as an example.com address) or being down is "could not send",
   // not a server fault: the screen then says so in plain words (W14-G).
   try {
-    await sender.send({
-      to: [input.email],
-      subject: t(input.lang, `fam.email.${kind}.subject`),
-      text: t(input.lang, `fam.email.${kind}.text`, { code }),
-      html: `<p>${t(input.lang, `fam.email.${kind}.text`, { code: `<strong style="font-size:20px;letter-spacing:4px">${code}</strong>` })}</p>`,
+    await sendFamilyOtp(sender, {
+      to: input.email,
+      code,
+      kind,
+      lang: input.lang,
       idempotencyKey: `family-code-${randomUUID()}`,
     });
   } catch {

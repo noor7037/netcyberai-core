@@ -46,9 +46,13 @@ describe('homepage promise row (founder, C80)', () => {
     const hits = execSync("grep -rln 'DemoLabel\\|Demo school · fictional numbers' src/app src/components || true").toString().trim();
     expect(hits).toBe('');
   });
-  it('hero headline is the brand line (Smarter Schooling, C604), with no eyebrow above it', () => {
+  it('hero headline is the brand tagline above the slogan (C604, C609), both from site-config', () => {
     const hero = readFileSync('src/components/home/Hero.tsx', 'utf8');
-    expect(hero).toContain('Smarter Schooling. <span className="nca-brighter">Brighter Futures.</span>');
+    const config = readFileSync('src/lib/site-config.ts', 'utf8');
+    expect(config).toContain("brandSlogan = 'Smarter Schooling. Brighter Futures.'");
+    expect(config).toContain("brandTagline = 'A Truly AI-Powered Schooling Ecosystem'");
+    expect(hero).toContain('{brandTagline}');
+    expect(hero).toContain('{sloganLead} <span className="nca-brighter">{sloganTail}</span>');
     expect(hero).not.toMatch(/complete school management platform/i);
     expect(hero).not.toContain('Simpler School Operations');
   });

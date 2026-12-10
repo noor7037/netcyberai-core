@@ -15,7 +15,10 @@ export const focusAppName = 'Focus Lock';
 export const focusTagline = 'Learn First. Unlock Next.';
 // The company's own line under its logo (C603).
 export const companyTagline = 'Intelligence. Engineered.';
-export const contactEmail = 'admin@netcyberai.com';
+export const contactEmail = 'contact@schoolingroot.com';
+export const adminEmail = 'admin@schoolingroot.com';
+export const noReplyEmail = 'noreply@schoolingroot.com';
+export const companyContactEmail = 'admin@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 
 // Public pages (canonical tags, sitemap, OG, robots, llms.txt, JSON-LD) name the public home (C600). Both hosts serve

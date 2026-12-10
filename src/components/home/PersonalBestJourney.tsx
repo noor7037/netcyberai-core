@@ -40,7 +40,7 @@ export function PersonalBestJourney() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <div className="rounded-3xl bg-white p-5 text-slate shadow-2xl">
+            <div className="nca-card-bleed rounded-3xl bg-white p-5 text-slate shadow-2xl">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <p className="font-extrabold text-slate">{`${personalBest.studentName} · ${personalBest.subject}`}</p>
                 <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-slate">

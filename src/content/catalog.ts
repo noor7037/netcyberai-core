@@ -220,7 +220,7 @@ export const products: CatalogPage[] = [
     menuBlurb: 'An AI tutor, study chapters, English and a parent area for the whole family.',
     title: 'TopperRoot',
     description:
-      'TopperRoot: an AI tutor that speaks your child’s language, study chapters, spoken English and a parent area, on the web and on Android.',
+      'TopperRoot: an AI tutor that speaks your child’s language, interactive study chapters, spoken English, and a parent control area on the web and Android.',
     heroTitle: 'A tutor at home that speaks your child’s language',
     heroLead:
       'TopperRoot is for any family, with or without a SchoolingRoot school. A child types, speaks or photographs a book page, and the AI tutor answers in English, Hindi or Hinglish, with pictures and short videos. Parents see progress and choose what is switched on. It runs on the web and on Android.',
@@ -939,7 +939,7 @@ export const solutions: CatalogPage[] = [
     menuBlurb: 'TopperRoot for each child, progress, consent and school updates.',
     title: 'For Parents and Families',
     description:
-      'For parents: TopperRoot for each child, with progress and limits, School Link if the school uses it, and school updates on WhatsApp.',
+      'For parents: TopperRoot for each child with progress tracking, screen-time limits, School Link if your school uses it, and school updates on WhatsApp.',
     heroTitle: 'Help at home, and a clear view of how your child is doing',
     heroLead:
       'Parents want to know what their child studied today. TopperRoot gives each child an AI tutor that explains in English, Hindi or Hinglish, plus study chapters and spoken English. You see progress and choose what is switched on. School updates arrive on WhatsApp, and School Link connects TopperRoot when the school uses SchoolingRoot.',

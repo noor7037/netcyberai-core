@@ -610,7 +610,7 @@ export default function BrochurePage() {
             </h2>
             <p className="max-w-[60ch] text-[15px] leading-relaxed text-off-white/80">
               We believe in your growth: students learning more, teachers teaching more, parents trusting the school more. We
-              would rather earn that trust than ask for it, so we start where results are hardest to fake.
+              would rather earn that trust than ask for it, so we start where results are hardest to earn.
             </p>
           </div>
           <div className="flex flex-col gap-3">

@@ -52,7 +52,7 @@ export function CTASection() {
             </li>
           </ul>
         </div>
-        <div className="rounded-3xl bg-white p-6 shadow-2xl">
+        <div className="nca-card-bleed rounded-3xl bg-white p-6 shadow-2xl">
           <Image
             src="/brand/ecosystem-art.webp"
             alt="SchoolingRoot: a student, a teacher, a principal and a family around one school, joined by the SR roots"

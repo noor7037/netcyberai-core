@@ -191,7 +191,7 @@ export function RoleExplorer() {
               );
             })}
           </div>
-          <div className="min-h-[34rem] rounded-3xl border border-slate/10 bg-off-white p-6" aria-live="polite">
+          <div className="nca-card-bleed min-h-[34rem] rounded-3xl border border-slate/10 bg-off-white p-6" aria-live="polite">
             <RoleDetail role={active} />
           </div>
         </div>

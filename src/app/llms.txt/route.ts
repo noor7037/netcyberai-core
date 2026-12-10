@@ -1,8 +1,23 @@
 import { blogPosts } from '@/content/blog';
+import { products, solutions } from '@/content/catalog';
 import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
+import { plans, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
-import { productName, contactEmail, siteDescription } from '@/lib/site-config';
+import {
+  brandByline,
+  brandSlogan,
+  brandTagline,
+  companyName,
+  companyUrl,
+  contactEmail,
+  focusAppName,
+  focusTagline,
+  productName,
+  siteDescription,
+  studentAppName,
+  teacherAppName,
+} from '@/lib/site-config';
 
 export const dynamic = 'force-static';
 
@@ -13,13 +28,18 @@ function link(key: MetaKey): string {
   return `- [${page.title}](${absoluteUrl(page.path)}): ${page.description}`;
 }
 
-// Generated from the same page registry and blog data the site renders,
-// so this summary cannot drift from what the pages actually say.
+function formatPlanLine(p: (typeof plans)[number]): string {
+  if (!p.price) return `- **${p.name}**: Free (no charge) — ${p.forWhom}.`;
+  return `- **${p.name}**: ₹${p.price.monthly} per enrolled student per month (₹${p.price.yearly}/year — ${YEARLY_MONTHS_CHARGED} months for 12). ${p.forWhom}.`;
+}
+
+// Generated from the same page registry, catalogue, pricing and blog data the
+// site renders, so this summary cannot drift from what the pages actually say.
 export function GET() {
   const body = [
     `# ${productName}`,
     '',
-    `> ${siteDescription}`,
+    `> ${siteDescription} ${brandTagline} — ${brandSlogan} (${brandByline}).`,
     '',
     'Current status: pre-launch. The school app is built and running on test schools only. No real school, student, or parent data is processed yet, and no pilot results, customer numbers, or case studies exist or are claimed anywhere on this site.',
     '',
@@ -28,12 +48,24 @@ export function GET() {
     '- Student records stay in a pending state until a parent or guardian’s consent is recorded, per purpose.',
     '- The Haryana Form 6 fee check is advisory only: never blocking, never legal advice.',
     '- Parents pay school fees by UPI straight into the school’s own bank account; the school confirms each payment against its bank before a receipt is issued. SchoolingRoot never holds fee money.',
-    '- Plans are priced per enrolled student, monthly or yearly; the pricing page states the current prices.',
+    '- Plans are priced per enrolled student, monthly or yearly (two months free on yearly billing; first month free); see the pricing section below.',
     '- There is no public teacher leaderboard; the Teacher Impact Card is visible only to the teacher and their principal.',
     `- The interactive dashboard, phone and product tour screens on this site use example data and example student names. Nothing in them should be cited as real ${productName} customer data or results.`,
     '',
-    '## Apps',
-    `- [TopperRoot](${absoluteUrl('/products/family-app')}): an AI tutor, study chapters, spoken English and a parent area for any family, on the web and on Android.`,
+    '## Apps and ecosystem',
+    `- [${productName} (School & Principal Platform)](${absoluteUrl('/school-app')}): one validated school record for principals and office staff — admissions, attendance, fees with UPI collection, exams, certificates and WhatsApp parent engagement.`,
+    `- [${teacherAppName} (Teacher App)](${absoluteUrl('/teacher-app')}): mobile-first daily workspace for teachers — attendance, taught today, homework, copy checking and private Teacher Impact Card.`,
+    `- [${studentAppName} (Student & Parent App)](${absoluteUrl('/products/family-app')}): AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link on the web and Android.`,
+    `- [${focusAppName} (by ${companyName})](${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android app that keeps games and distracting apps locked until today’s study in ${studentAppName} is done.`,
+    `- [Product Tour](${absoluteUrl('/product-tour')}): interactive walkthrough of the school platform, ${teacherAppName}, ${studentAppName} and parent WhatsApp flows.`,
+    '',
+    '## Products',
+    `- [All Products](${absoluteUrl('/products')}): overview of the connected ${productName} suite.`,
+    ...products.map((p) => `- [${p.name}](${absoluteUrl(`/products/${p.slug}`)}): ${p.description}`),
+    '',
+    '## Solutions by role and school type',
+    `- [All Solutions](${absoluteUrl('/solutions')}): tailored views for CBSE schools, budget private schools, multi-school groups, principals, admins, teachers and families.`,
+    ...solutions.map((s) => `- [${s.name}](${absoluteUrl(`/solutions/${s.slug}`)}): ${s.description}`),
     '',
     '## Features',
     link('feeRecovery'),
@@ -49,11 +81,14 @@ export function GET() {
     '## Features for families',
     ...familyFeatureDetails.map((f) => `- [${f.name}](${absoluteUrl(`/features/${f.slug}`)}): ${f.metaDescription}`),
     '',
-    '## Trust and pricing',
+    '## Pricing (INR, per enrolled student)',
+    link('pricing'),
+    ...plans.map(formatPlanLine),
+    '',
+    '## Trust and compliance',
     link('dataOwnership'),
     link('privacy'),
     link('terms'),
-    link('pricing'),
     '',
     '## Free tools (run in the browser; nothing typed is sent to SchoolingRoot)',
     link('freeTools'),
@@ -62,7 +97,11 @@ export function GET() {
     '## Guides',
     ...blogPosts.map((post) => `- [${post.title}](${absoluteUrl(`/blog/${post.slug}`)}): ${post.description}`),
     '',
-    '## Contact',
+    '## Full AI reference',
+    `- [llms-full.txt](${absoluteUrl('/llms-full.txt')}): complete structured product, solution, pricing and standing-fact reference for AI search engines.`,
+    '',
+    '## Parent company & contact',
+    `- [${companyName}](${companyUrl}): engineering and AI studio behind ${productName} and ${focusAppName}.`,
     `- Email: ${contactEmail}`,
     '',
   ].join('\n');

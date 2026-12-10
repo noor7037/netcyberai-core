@@ -1,4 +1,7 @@
+import { escapeHtml, renderOtpEmail } from '@/lib/email/templates';
+import { t, type Lang } from '@/lib/i18n';
 import { PermanentJobError } from '@/lib/jobs/types';
+import { contactEmail, productName } from '@/lib/site-config';
 
 // Transactional email from the app itself (C97): verification codes for
 // school applications, and notices to the founder. Supabase Auth keeps
@@ -16,8 +19,9 @@ export type EmailMessage = {
   // repeated key (24 hours), so a retried job never sends twice.
   idempotencyKey: string;
   // C421: a message sent as a person (the founder's replies to leads) names its own sender; every other message
-  // goes out as the app (EMAIL_FROM).
+  // goes out as the app (EMAIL_FROM / NOREPLY_FROM_EMAIL).
   from?: string;
+  replyTo?: string | string[];
 };
 
 export interface EmailSender {
@@ -46,7 +50,14 @@ export class ResendEmailSender implements EmailSender {
         'Content-Type': 'application/json',
         'Idempotency-Key': message.idempotencyKey.slice(0, 256),
       },
-      body: JSON.stringify({ from: message.from ?? this.from, to: message.to, subject: message.subject, html: message.html, text: message.text }),
+      body: JSON.stringify({
+        from: message.from ?? this.from,
+        to: message.to,
+        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
+        subject: message.subject,
+        html: message.html,
+        text: message.text,
+      }),
     });
     const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
     if (res.ok && body.id) return { providerId: body.id };
@@ -65,6 +76,42 @@ export class ResendEmailSender implements EmailSender {
 export function leadsFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
   const from = env.LEADS_FROM_EMAIL?.trim();
   return from ? from : undefined;
+}
+
+export function noReplyFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const noReply = env.NOREPLY_FROM_EMAIL?.trim();
+  if (noReply) return noReply;
+  const emailFrom = env.EMAIL_FROM?.trim();
+  return emailFrom || undefined;
+}
+
+export function contactFromAddress(env: NodeJS.ProcessEnv = process.env): string | undefined {
+  const emailFrom = env.EMAIL_FROM?.trim();
+  return emailFrom || undefined;
+}
+
+export type FamilyOtpKind = 'signIn' | 'pinReset';
+
+export async function sendFamilyOtp(
+  sender: EmailSender,
+  input: { to: string; code: string; kind: FamilyOtpKind; lang: Lang; idempotencyKey: string }
+): Promise<{ providerId: string }> {
+  const rendered = renderOtpEmail({
+    code: input.code,
+    subject: t(input.lang, `fam.email.${input.kind}.subject`),
+    introHtml: escapeHtml(t(input.lang, `fam.email.${input.kind}.intro`, { product: productName })),
+    expiryMinutes: 10,
+    ignoreHtml: escapeHtml(t(input.lang, `fam.email.${input.kind}.ignore`)),
+    text: t(input.lang, `fam.email.${input.kind}.text`, { code: input.code }),
+    lang: input.lang,
+  });
+  return sender.send({
+    to: [input.to],
+    from: noReplyFromAddress(),
+    replyTo: contactEmail,
+    ...rendered,
+    idempotencyKey: input.idempotencyKey,
+  });
 }
 
 export function emailSenderFromEnv(): EmailSender | null {

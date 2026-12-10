@@ -1,5 +1,11 @@
-import { EmailNotConfiguredError, type EmailSender } from '@/lib/email/sender';
+import {
+  contactFromAddress,
+  EmailNotConfiguredError,
+  noReplyFromAddress,
+  type EmailSender,
+} from '@/lib/email/sender';
 import { renderEmail } from '@/lib/email/templates';
+import { contactEmail } from '@/lib/site-config';
 import { EDITABLE_EMAILS, readOverride, renderOverride } from '@/lib/email/template-overrides';
 import { PermanentJobError, type JobHandler, type Sql } from './types';
 
@@ -45,7 +51,14 @@ export function emailSendHandler(deps: EmailDeps): JobHandler {
     const rendered = override ? renderOverride(template, override, data as Record<string, unknown>) : renderEmail(template, data as Record<string, unknown>, (secret as Record<string, unknown> | undefined) ?? {});
     const sender = deps.sender();
     if (!sender) throw new EmailNotConfiguredError();
-    await sender.send({ to: recipients, ...rendered, idempotencyKey: job.idempotencyKey });
+    const isLeadInquiry = template === 'lead_received';
+    await sender.send({
+      to: recipients,
+      from: isLeadInquiry ? contactFromAddress() : noReplyFromAddress(),
+      replyTo: contactEmail,
+      ...rendered,
+      idempotencyKey: job.idempotencyKey,
+    });
     return { redact: ['secret'] };
   };
 }

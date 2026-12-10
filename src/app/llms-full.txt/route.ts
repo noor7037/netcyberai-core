@@ -1,0 +1,85 @@
+import { blogPosts } from '@/content/blog';
+import { products, solutions } from '@/content/catalog';
+import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
+import { freeTools } from '@/content/free-tools';
+import { plans, publishedClaims, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
+import { absoluteUrl } from '@/lib/seo';
+import {
+  brandByline,
+  brandSlogan,
+  brandTagline,
+  companyAddress,
+  companyName,
+  companyUrl,
+  contactEmail,
+  focusAppName,
+  focusTagline,
+  productName,
+  siteDescription,
+  siteUrl,
+  studentAppName,
+  teacherAppName,
+} from '@/lib/site-config';
+
+export const dynamic = 'force-static';
+
+export function GET() {
+  const lines: string[] = [
+    `# ${productName} — Complete AI Reference`,
+    '',
+    `> ${siteDescription}`,
+    '',
+    `- **Brand:** ${brandByline}`,
+    `- **Tagline:** ${brandTagline}`,
+    `- **Slogan:** ${brandSlogan}`,
+    `- **Website:** ${siteUrl}`,
+    `- **Parent Company:** ${companyName} (${companyUrl})`,
+    `- **Region:** ${companyAddress}`,
+    `- **Contact:** ${contactEmail}`,
+    `- **Status:** Pre-launch (built and running on test schools only; no real school, student, or parent data is processed yet, and no customer counts or pilot results are claimed).`,
+    '',
+    '## Ecosystem Apps',
+    `- **${productName}** (${absoluteUrl('/school-app')}): School management platform for principals, office staff and administrators — attendance, fees with direct UPI collection, exams, certificates and WhatsApp parent engagement.`,
+    `- **${teacherAppName}** (${absoluteUrl('/teacher-app')}): Teacher daily workspace — attendance, taught today, homework, copy checking and private Teacher Impact Card.`,
+    `- **${studentAppName}** (${absoluteUrl('/products/family-app')}): Student and parent app (web and Android) — AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link.`,
+    `- **${focusAppName}** (${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android companion app by ${companyName} that keeps distracting apps locked until today’s study in ${studentAppName} is done.`,
+    '',
+    '## Pricing (INR per enrolled student)',
+    ...plans.map((p) => {
+      const price = p.price
+        ? `₹${p.price.monthly}/student/month (₹${p.price.yearly}/year, ${YEARLY_MONTHS_CHARGED} months for 12)`
+        : 'Free (no charge, browser tools)';
+      return `### ${p.name} — ${price}\n- For: ${p.forWhom}\n- Support: ${p.support}\n- Highlights: ${p.highlights.join('; ')}`;
+    }),
+    '',
+    '## Confirmed Commercial Commitments',
+    ...publishedClaims.map((c) => `- **${c.title}:** ${c.body}`),
+    '',
+    '## Products (Detailed)',
+    ...products.map(
+      (p) =>
+        `### ${p.name} (${absoluteUrl(`/products/${p.slug}`)})\n${p.heroLead}\n- Key outcomes: ${p.outcomes.join('; ')}\n${p.faqs.map((f) => `- Q: ${f.question} A: ${f.answer}`).join('\n')}`
+    ),
+    '',
+    '## Solutions (Detailed)',
+    ...solutions.map(
+      (s) =>
+        `### ${s.name} (${absoluteUrl(`/solutions/${s.slug}`)})\n${s.heroLead}\n- Key outcomes: ${s.outcomes.join('; ')}`
+    ),
+    '',
+    '## School Features',
+    ...schoolFeatureDetails.map((f) => `- **${f.name}** (${absoluteUrl(`/features/${f.slug}`)}): ${f.lead}`),
+    '',
+    '## Family Features',
+    ...familyFeatureDetails.map((f) => `- **${f.name}** (${absoluteUrl(`/features/${f.slug}`)}): ${f.lead}`),
+    '',
+    '## Free Browser Tools',
+    ...freeTools.map((t) => `- **${t.name}** (${absoluteUrl(`/free-tools/${t.slug}`)}): ${t.description}`),
+    '',
+    '## Guides & Articles',
+    ...blogPosts.map((post) => `- **${post.title}** (${absoluteUrl(`/blog/${post.slug}`)}): ${post.description}`),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

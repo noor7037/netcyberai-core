@@ -47,7 +47,7 @@ export function FamilySection() {
               </li>
             ))}
           </ul>
-          <section aria-labelledby="family-paths" className="rounded-3xl border border-slate/15 bg-off-white p-5">
+          <section aria-labelledby="family-paths" className="nca-card-bleed rounded-3xl border border-slate/15 bg-off-white p-5">
             <h3 id="family-paths" className="text-lg font-bold text-slate">
               Works on its own, or with your school
             </h3>

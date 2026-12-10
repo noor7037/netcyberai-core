@@ -10,8 +10,8 @@ export function BrandWordmark({ className = 'h-11' }: { className?: string }) {
       <img src="/brand/schoolingroot-mark.svg" alt="" width={48} height={44} className="h-full w-auto" />
       <span className="flex flex-col justify-center gap-1">
         <span className="text-2xl font-extrabold leading-none tracking-tight sm:text-[1.7rem]">
-          <span className="bg-gradient-to-r from-electric to-violet bg-clip-text text-transparent">Schooling</span>
-          <span className="bg-gradient-to-r from-[#16A34A] to-[#EA580C] bg-clip-text text-transparent">Root</span>
+          <span className="bg-gradient-to-r from-royal to-grape-deep bg-clip-text text-transparent">Schooling</span>
+          <span className="bg-gradient-to-r from-[#15803D] to-tangerine-deep bg-clip-text text-transparent">Root</span>
         </span>
         <span className="text-[0.62rem] font-bold uppercase leading-none tracking-[0.22em] text-slate/70">by {companyName}</span>
       </span>

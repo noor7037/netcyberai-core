@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import {
+  brandByline,
+  companyContactEmail,
   companyName,
+  companyUrl,
   productName,
   contactEmail,
   ogLocale,
   serviceRegion,
+  siteDescription,
   siteLanguage,
   siteTagline,
   siteUrl,
@@ -263,17 +267,37 @@ export function serializeJsonLd(data: JsonLd): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-const organizationRef = { '@type': 'Organization', name: companyName, url: siteUrl };
+const organizationRef = { '@type': 'Organization', name: productName, url: siteUrl };
+const companyRef = { '@type': 'Organization', name: companyName, url: companyUrl };
 
 export function organizationJsonLd(): JsonLd {
   return {
     '@context': 'https://schema.org',
     ...organizationRef,
+    alternateName: brandByline,
+    logo: absoluteUrl('/icons/512'),
     email: contactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
+    parentOrganization: companyRef,
     // Stays empty until real, owned profile URLs exist. A guessed
     // social URL here is a fabricated claim like any other.
+    sameAs: [] as string[],
+  };
+}
+
+export function netcyberaiOrganizationJsonLd(): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: companyName,
+    url: companyUrl,
+    logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
+    email: companyContactEmail,
+    address: { '@type': 'PostalAddress', ...serviceRegion },
+    areaServed: serviceRegion.addressCountry,
+    brand: { '@type': 'Brand', name: productName, url: siteUrl },
+    subOrganization: organizationRef,
     sameAs: [] as string[],
   };
 }
@@ -350,9 +374,13 @@ export function softwareApplicationJsonLd(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: productName,
-    applicationCategory: 'BusinessApplication',
+    description: siteDescription,
+    applicationCategory: 'EducationalApplication',
+    // [GAP: Play Store URL for TopperRoot] — SchoolingRoot itself runs on the web; add MobileApplication once TopperRoot's Play Store URL exists.
     operatingSystem: 'Web',
     url: siteUrl,
+    publisher: organizationRef,
+    creator: companyRef,
     offers: pricingTiers.map((tier) => {
       const monthly = plans.find((p) => p.name === tier.name)?.price?.monthly;
       return {
