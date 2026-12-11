@@ -58,6 +58,7 @@ export function GET() {
     `- [${studentAppName} (Student & Parent App)](${absoluteUrl('/products/family-app')}): AI tutor in English, Hindi and Hinglish, interactive study chapters, spoken English, Future hubs and School Link on the web and Android.`,
     `- [${focusAppName} (by ${companyName})](${absoluteUrl('/products/focus-lock')}): ${focusTagline} Android app that keeps games and distracting apps locked until today’s study in ${studentAppName} is done.`,
     `- [Product Tour](${absoluteUrl('/product-tour')}): interactive walkthrough of the school platform, ${teacherAppName}, ${studentAppName} and parent WhatsApp flows.`,
+    link('compareSchoolDay'),
     '',
     '## Products',
     `- [All Products](${absoluteUrl('/products')}): overview of the connected ${productName} suite.`,

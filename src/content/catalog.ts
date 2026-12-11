@@ -1,5 +1,6 @@
 import type { Tone } from '@/lib/semantic';
 import type { IconName } from '@/components/visual/Icons';
+import { companyName } from '@/lib/site-config';
 
 // Single source for the product and solution catalogue: the mega-menus,
 // the /products and /solutions hubs, and every detail page read from
@@ -223,7 +224,7 @@ export const products: CatalogPage[] = [
       'TopperRoot: an AI tutor that speaks your child’s language, interactive study chapters, spoken English, and a parent control area on the web and Android.',
     heroTitle: 'A tutor at home that speaks your child’s language',
     heroLead:
-      'TopperRoot is for any family, with or without a SchoolingRoot school. A child types, speaks or photographs a book page, and the AI tutor answers in English, Hindi or Hinglish, with pictures and short videos. Parents see progress and choose what is switched on. It runs on the web and on Android.',
+      'TopperRoot is a bilingual AI tutor and study app for students and parents on the web and Android, with or without a SchoolingRoot school. A child types, speaks or photographs a book page in English, Hindi or Hinglish while parents see progress and control consent.',
     problem: [
       'A child gets stuck on a homework sum at night, and nobody at home can explain it.',
       'Explanations in a language the child does not think in do not stick.',
@@ -281,7 +282,7 @@ export const products: CatalogPage[] = [
       'Focus Lock, a product of NetCyberAI: an Android app that keeps games and videos closed until your child finishes today’s study in TopperRoot. You set it up.',
     heroTitle: 'Learn First. Unlock Next.',
     heroLead:
-      'Focus Lock is an Android app, a product of NetCyberAI, that works with TopperRoot. In the times you choose, games, videos and social apps stay closed on your child’s phone until today’s study in TopperRoot is done. Then they open by themselves. Calls and messages always work. You set it up, and your PIN opens everything.',
+      `Focus Lock is an Android app by ${companyName} that keeps games, videos, social apps and browsers closed on a child’s phone until today’s study in TopperRoot is done. Parents set the lock times and PIN while phone calls and messages continue working.`,
     problem: [
       'A child picks up the phone for homework and ends up in a game or a video.',
       'Asking a child to study first turns into an argument every evening.',

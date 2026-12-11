@@ -4,15 +4,19 @@ import {
   companyContactEmail,
   companyName,
   companyUrl,
-  productName,
   contactEmail,
+  focusAppName,
   ogLocale,
+  productName,
   serviceRegion,
   siteDescription,
   siteLanguage,
   siteTagline,
   siteUrl,
+  studentAppName,
+  teacherAppName,
 } from './site-config';
+import { products } from '@/content/catalog';
 import { plans } from '@/content/pricing';
 import pageDates from '@/content/page-dates.json';
 
@@ -218,6 +222,12 @@ export const pageMeta = {
     description:
       'Install TopperRoot on your phone from this page: an AI tutor, study chapters and practice for your child, and a parent area, on your home screen.',
   },
+  compareSchoolDay: {
+    path: '/compare/school-day',
+    title: 'A school day vs. SchoolingRoot',
+    description:
+      'Compare how an Indian school handles attendance, homework, marks, report cards, fees and parent updates on paper and chat groups versus SchoolingRoot.',
+  },
 } satisfies Record<string, PageMetaInput>;
 
 export function absoluteUrl(path: string): string {
@@ -325,6 +335,7 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
     products: 'Products',
     solutions: 'Solutions',
     resources: 'Resources',
+    compare: 'Compare',
     'free-tools': 'Free tools',
   };
   const segments = page.path.split('/').filter(Boolean);
@@ -344,6 +355,82 @@ export function breadcrumbListJsonLd(page: { path: string; title: string }): Jso
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+export type AppKey = 'school' | 'teacher' | 'family' | 'focus';
+
+const APP_SPECS: Record<AppKey, { name: string; path: string; operatingSystem: string; description: () => string }> = {
+  school: {
+    name: productName,
+    path: '/school-app',
+    operatingSystem: 'Web',
+    description: () => pageMeta.schoolInstall.description,
+  },
+  teacher: {
+    name: teacherAppName,
+    path: '/teacher-app',
+    operatingSystem: 'Web',
+    description: () => pageMeta.teacherInstall.description,
+  },
+  family: {
+    name: studentAppName,
+    path: '/products/family-app',
+    operatingSystem: 'Web, Android',
+    description: () => products.find((p) => p.slug === 'family-app')?.description ?? siteDescription,
+  },
+  focus: {
+    name: focusAppName,
+    path: '/products/focus-lock',
+    operatingSystem: 'Android',
+    description: () => products.find((p) => p.slug === 'focus-lock')?.description ?? siteDescription,
+  },
+};
+
+export function appJsonLd(app: AppKey): JsonLd {
+  const spec = APP_SPECS[app];
+  const related = (Object.keys(APP_SPECS) as AppKey[])
+    .filter((k) => k !== app)
+    .map((k) => ({
+      '@type': 'SoftwareApplication',
+      name: APP_SPECS[k].name,
+      url: absoluteUrl(APP_SPECS[k].path),
+    }));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: spec.name,
+    description: spec.description(),
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: spec.operatingSystem,
+    url: absoluteUrl(spec.path),
+    publisher: organizationRef,
+    creator: companyRef,
+    isPartOf: { '@type': 'SoftwareApplication', name: productName, url: siteUrl },
+    isRelatedTo: related,
+  };
+}
+
+export interface VideoJsonLdInput {
+  youtubeId: string;
+  name: string;
+  description: string;
+  uploadDate: string;
+  duration: string;
+}
+
+// Ready for when public product videos exist. Keep unused until a verified URL is provided: [GAP: first YouTube video URL].
+export function videoJsonLd(input: VideoJsonLdInput): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${input.youtubeId}/hqdefault.jpg`,
+    uploadDate: input.uploadDate,
+    duration: input.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${input.youtubeId}`,
+    publisher: organizationRef,
   };
 }
 
