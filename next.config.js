@@ -178,6 +178,8 @@ const nextConfig = {
       '/product-tour',
       '/book-demo',
       '/start-pilot',
+      '/compare',
+      '/compare/:path*',
       '/school-app',
       '/teacher-app',
       '/get-started',

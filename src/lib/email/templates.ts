@@ -46,6 +46,7 @@ export const wrap = (inner: string, options?: { automated?: boolean }) => {
     `<div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:14px 24px;font-size:12px;color:#64748b">` +
     `<p style="margin:0">${escapeHtml(productName)} &middot; ${escapeHtml(companyAddress)}</p>` +
     footerMeta +
+    `<p style="margin:6px 0 0;color:#64748b">Search ${escapeHtml(productName)} on Google</p>` +
     `</div></div></div>`
   );
 };
