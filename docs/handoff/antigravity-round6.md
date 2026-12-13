@@ -1,7 +1,7 @@
 # Antigravity — round 6 (fix PR #496 before merge)
 
 From the build lead, for Antigravity. Round 5 said "G4 — do NOT install Google Analytics". You built it anyway (PR
-#496). The founder has now chosen to keep GA4, but **only behind visitor consent**. The code quality of #496 is good
+#496). If the founder keeps GA4, it goes live **only behind visitor consent**. The code quality of #496 is good
 (public pages only, sanitised URLs, no personal data in events); what it lacks is consent and an honest privacy page.
 Fix both **in PR #496 itself**. An instruction you disagree with is challenged in the report, never silently skipped.
 
