@@ -38,6 +38,29 @@ Plain words, English and Hindi where the page has Hindi. Update the page's date 
 2. In both GA4 properties, turn off Google signals and ads personalisation; leave the data retention you set.
 3. The Search Console link for netcyberai.com: report which property it is linked to now; do not unlink anything.
 
+## H4 — console-only setup (no code; do after H1–H3)
+
+1. **AI traffic channel:** in both properties add a custom channel group "AI assistants" (referrer matches
+   chatgpt.com, chat.openai.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai, meta.ai), placed
+   above Referral.
+2. **Enquiry funnel** (Explore, SchoolingRoot): landing page → `/pricing` or a product page → `/enquire` →
+   `generate_lead`. Save it as a shared exploration. Also one Path exploration ending at `generate_lead`.
+3. **Search Console link** for netcyberai.com: verify the URL-prefix property `https://www.netcyberai.com/` through
+   the Cloudflare MCP (DNS) and link it. Do not unlink the existing one.
+4. **Internal traffic:** define a filter for the founder's and team's visits by the `traffic_type=internal` parameter
+   (no IP addresses written in the report), set to Testing first, then Active.
+5. **BigQuery export:** do NOT turn on now (the lead decides when there is traffic worth it).
+
+## H5 — do NOT build or turn on (permanent unless the lead reopens it)
+
+- GA4, Firebase or any analytics inside the school, teacher, family/student or Focus Lock apps, or the Android app.
+  India's DPDP Act forbids tracking or behavioural monitoring of children and targeted ads directed at them.
+- User-ID or any signed-in identifier sent to Google; Google signals; demographics; ads personalisation.
+- Consent Mode "advanced" (it sends pings before consent).
+- Google Ads remarketing audiences or predictive audiences (a separate "ads" consent and a lead decision first).
+- Session replay or heatmaps (Microsoft Clarity, Hotjar) and A/B testing tools: not now (no traffic to learn from;
+  replay would record what staff type into free tools).
+
 ## Gate before you report
 
 `tsc`, the FULL `npx vitest run` (report Linux/CI results, not your Mac's), `check_claims`, `check_brand`,
