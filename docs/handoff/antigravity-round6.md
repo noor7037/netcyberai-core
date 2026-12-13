@@ -1,68 +1,53 @@
-# Antigravity — round 6 (fix PR #496 before merge)
+# Antigravity — round 6 (final): no banners, no cookies, cookie-free counting only
 
-From the build lead, for Antigravity. Round 5 said "G4 — do NOT install Google Analytics". You built it anyway (PR
-#496). If the founder keeps GA4, it goes live **only behind visitor consent**. The code quality of #496 is good
-(public pages only, sanitised URLs, no personal data in events); what it lacks is consent and an honest privacy page.
-Fix both **in PR #496 itself**. An instruction you disagree with is challenged in the report, never silently skipped.
+From the build lead, for Antigravity. **Founder decision (13 Dec):** visitors must never see a cookie banner, a consent
+pop-up or any permission prompt; the site stays simple. Traffic comes first, deep analytics later. So Google
+Analytics, which needs a consent banner under India's DPDP Act, does **not** go live. Round 5 said "do NOT install
+Google Analytics" and PR #496 did it anyway: next time, challenge an instruction in your report instead of skipping it.
+Rounds 3–5 rules still bind (MCP first, no keys, no personal addresses, no one-time codes, no home page changes).
 
-## Why
+## H1 — stand down Google Analytics (do first)
 
-`/privacy` promises "no third-party analytics or advertising cookies". GA4 sets cookies and sends IP addresses to
-Google, which counts as personal data under India's DPDP Act. Merging #496 as it stands makes the public promise
-false on a site parents and schools read.
+1. **Close PR #496 without merging** (state: closed; one comment: "Closed by founder decision: no cookie banner, so no
+   GA4. Replaced by cookie-free Vercel Web Analytics."). Do not delete the branch.
+2. **Delete** `NEXT_PUBLIC_GA_SCHOOLINGROOT_ID` and `NEXT_PUBLIC_GA_NETCYBERAI_ID` from Vercel (all environments).
+3. Leave both GA4 properties as they are, with **no tag on any site**. Keep their Search Console links. Turn off
+   Google signals in both. Nothing else in GA4.
 
-## H1 — consent first (Google Consent Mode v2)
+## H2 — cookie-free visitor counts (ONE small PR on `claude/cookie-free-analytics`, from the latest `main`)
 
-1. Before any GA call: `gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',
-   ad_personalization:'denied'})`. **Do not load `gtag/js` at all until the visitor accepts** (stricter than
-   cookieless pings; nothing reaches Google before consent).
-2. A small banner on public pages only (never on the excluded paths): one sentence, "Accept" and "No thanks" buttons of
-   equal size and weight, English and Hindi through the message files, AA contrast, 44 px targets, usable at 360 px,
-   and it must not cover the main call to action on the home page.
-3. On "Accept": `analytics_storage:'granted'` only (ads stay denied), then load GA. On "No thanks": nothing loads.
-   Save the choice in a first-party cookie for 6 months; a "Cookie settings" link in the footer reopens the banner.
-4. `allow_google_signals:false`, `allow_ad_personalization_signals:false`. Remove the dead `anonymize_ip` (GA4
-   ignores it).
-5. Tests: no GA script or request before consent; none after "No thanks"; none on every excluded path even after
-   "Accept"; the choice persists; the banner never renders on the excluded paths.
+Vercel Web Analytics and Speed Insights set no cookies, store no personal data and need no banner.
 
-## H2 — the privacy page, in the same PR
+1. Enable Web Analytics and Speed Insights on the Vercel project `netcyberai-core` (Vercel MCP; dashboard only if the
+   MCP has no operation for it).
+2. Add `@vercel/analytics` and `@vercel/speed-insights` (exact pinned versions). Render them from one small client
+   component **only on public pages**: reuse the excluded-path list from #496's `src/lib/analytics/ga.ts`
+   (`/app`, `/family`, `/parent`, `/control`, `/design-system`, `/tutor-graph`, `/login`, `/pay`, `/results`, `/id`,
+   `/verify`, `/api`) and also drop those paths in `beforeSend`. Strip every query parameter except `utm_*`.
+3. No custom events, no user IDs, no session replay, no heatmaps, no other script.
+4. `/privacy`: keep "no third-party analytics or advertising cookies" (still true) and add one plain sentence, English
+   and Hindi where the page has Hindi: "We count page visits without cookies and without identifying anyone, and never
+   inside the school or family apps." Refresh its date with `page_dates.py --write`.
+5. Tests: the component renders nothing on every excluded path; `beforeSend` drops them; query stripping works.
+   `check_family_budget` must not grow.
 
-Replace the "no third-party analytics" lines on `/privacy` with the truth: Google Analytics on public pages, only if
-the visitor accepts; never in the school, family or student apps; no advertising use; how to change the choice.
-Plain words, English and Hindi where the page has Hindi. Update the page's date with `page_dates.py --write`.
+Gate before opening the PR: `tsc`, the FULL `npx vitest run`, `check_claims`, `check_brand`, `check_ui_strings`,
+`check_family_budget`, `next build`. GitHub CI green on the head.
 
-## H3 — Vercel and consoles
+## H3 — settings only, no code, nothing visitors see
 
-1. Change both `NEXT_PUBLIC_GA_*` variables from All Environments to **Production only**, so previews do not send data.
-2. In both GA4 properties, turn off Google signals and ads personalisation; leave the data retention you set.
-3. The Search Console link for netcyberai.com: report which property it is linked to now; do not unlink anything.
+1. **Search Console:** verify `https://www.netcyberai.com/` (URL-prefix, by DNS through the Cloudflare MCP) if it is
+   not already verified.
+2. **Bing Webmaster:** confirm both sites, both sitemaps and IndexNow (from round 5) are green.
+3. **Google Business Profile:** do not create it; it needs the founder's address and phone. Report it as a founder
+   input.
 
-## H4 — console-only setup (no code; do after H1–H3)
+## Never (permanent unless the lead reopens it)
 
-1. **AI traffic channel:** in both properties add a custom channel group "AI assistants" (referrer matches
-   chatgpt.com, chat.openai.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai, meta.ai), placed
-   above Referral.
-2. **Enquiry funnel** (Explore, SchoolingRoot): landing page → `/pricing` or a product page → `/enquire` →
-   `generate_lead`. Save it as a shared exploration. Also one Path exploration ending at `generate_lead`.
-3. **Search Console link** for netcyberai.com: verify the URL-prefix property `https://www.netcyberai.com/` through
-   the Cloudflare MCP (DNS) and link it. Do not unlink the existing one.
-4. **Internal traffic:** define a filter for the founder's and team's visits by the `traffic_type=internal` parameter
-   (no IP addresses written in the report), set to Testing first, then Active.
-5. **BigQuery export:** do NOT turn on now (the lead decides when there is traffic worth it).
+Any cookie banner, consent pop-up, notification prompt, push permission or chat widget; Google Analytics, Tag Manager,
+Meta Pixel, Microsoft Clarity, Hotjar or any third-party tracker; any analytics inside the school, teacher,
+family/student or Focus Lock apps or the Android app (DPDP: no tracking or behavioural monitoring of children).
 
-## H5 — do NOT build or turn on (permanent unless the lead reopens it)
+## Report (at most 15 lines)
 
-- GA4, Firebase or any analytics inside the school, teacher, family/student or Focus Lock apps, or the Android app.
-  India's DPDP Act forbids tracking or behavioural monitoring of children and targeted ads directed at them.
-- User-ID or any signed-in identifier sent to Google; Google signals; demographics; ads personalisation.
-- Consent Mode "advanced" (it sends pings before consent).
-- Google Ads remarketing audiences or predictive audiences (a separate "ads" consent and a lead decision first).
-- Session replay or heatmaps (Microsoft Clarity, Hotjar) and A/B testing tools: not now (no traffic to learn from;
-  replay would record what staff type into free tools).
-
-## Gate before you report
-
-`tsc`, the FULL `npx vitest run` (report Linux/CI results, not your Mac's), `check_claims`, `check_brand`,
-`check_contrast`, `check_ui_strings`, `check_family_budget`, `next build`, and screenshots of the banner at 390 and 1440.
-GitHub CI green on the new head. Report in at most 15 lines; no keys, no personal addresses, no one-time codes.
+H1–H3 one or two lines each, the PR link, verification results, what is blocked and why.
