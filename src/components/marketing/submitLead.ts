@@ -1,3 +1,5 @@
+import { trackLeadConversion } from '@/lib/analytics/ga';
+
 // One submit path for every website lead form. Resolves only when the
 // API stored the lead (2xx); every other outcome, including a network
 // error or no answer within SUBMIT_TIMEOUT_MS, throws a readable
@@ -17,7 +19,9 @@ export async function submitLead(payload: Record<string, unknown>): Promise<{ is
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body?.error || 'Something went wrong. Please try again.');
-    return { isDuplicate: Boolean(body?.isDuplicate) };
+    const isDuplicate = Boolean(body?.isDuplicate);
+    trackLeadConversion(typeof payload.source === 'string' ? payload.source : 'unknown', isDuplicate);
+    return { isDuplicate };
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error('Our server did not answer in time, so your request may not have been saved. Please try again.');
