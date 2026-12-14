@@ -5,6 +5,8 @@ import { fill, type Words } from '@/lib/family/fill';
 import { Endpointer } from '@/lib/family/endpointer';
 import { EnergyMeter } from '@/lib/family/voice-energy';
 import { familyApi } from '../client';
+import { usePhoneHear } from '../tutor/switches';
+import { hearOnPhone, phoneHearPresent } from './phoneHear';
 
 // Voice input's logic (M2-7, C281), shared by VoiceInput (the English course's talk) and the tutor composer's
 // microphone (W6-A, C395): tap and speak; the recording stops by itself when the child stops speaking (W19-B: about a
@@ -44,7 +46,10 @@ export type VoiceState = 'idle' | 'recording' | 'sending';
 // The tutor's sealed acknowledgement of the words (W19-B), made by the voice route; spoken first on a call.
 export type VoiceAck = { text: string; token: string };
 
-export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, endpoint = '/api/family/voice' }: { w: Words; onText: (text: string, ack?: VoiceAck) => void; secondsLeft?: number; endpoint?: string }) {
+export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, endpoint = '/api/family/voice', lang }: { w: Words; onText: (text: string, ack?: VoiceAck) => void; secondsLeft?: number; endpoint?: string; lang?: 'en' | 'hi' }) {
+  // Slice 3 (docs/48): the Android voice benchmark: with Control's `phone_hear` on, the tutor's microphone tries the
+  // phone's own recognizer first (phoneHear.ts); anything it cannot hear falls back to recording and the server.
+  const phoneHear = usePhoneHear() && endpoint === '/api/family/voice';
   const [state, setState] = useState<VoiceState>('idle');
   const [elapsed, setElapsed] = useState(0);
   const [limit, setLimit] = useState(Math.max(0, Math.min(VOICE_MAX_SECONDS, secondsLeft)));
@@ -120,6 +125,19 @@ export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, e
     if (limit < 1) return setError(say('voice_cap'));
     busy.current = true;
     setError(null);
+    if (phoneHear && phoneHearPresent()) {
+      setState('recording');
+      // The page's language (the family app marks its pages with it) when the caller does not say.
+      const heardIn = lang ?? (document.querySelector('[lang]:not(html)')?.getAttribute('lang') === 'hi' ? 'hi' : 'en');
+      const text = await hearOnPhone(heardIn);
+      if (text) {
+        busy.current = false;
+        setState('idle');
+        onText(text);
+        setHeard(true);
+        return;
+      }
+    }
     const fail = (code: string) => {
       release();
       recorder.current = null;

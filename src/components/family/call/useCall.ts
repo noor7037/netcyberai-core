@@ -11,6 +11,8 @@ import { readChildSettings } from '@/lib/family/child-settings';
 import { familyApi } from '../client';
 import { RECORDING_TYPES, toBase64, VOICE_MAX_SECONDS, voiceSay, type VoiceAck } from '../voice/useVoiceRecorder';
 import { setLineVolume, speakLine, stopLine, type VoiceMode } from '../voice/lineVoice';
+import { currentSpokenName } from '../voice/spoken-name';
+import { nameFiller } from '@/lib/family/name-token';
 import { openCallMic, primeCallMic, type CallMic } from './callMic';
 
 // The call's logic (W16-A4; an open microphone since C511): a real call, hands-free from the first second.
@@ -264,7 +266,8 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
             const e = JSON.parse(line) as ResolverEvent;
             if (e.t === 'block') {
               text1();
-              setBlocks((b) => placeBlock(b, e.block));
+              // Slice 3 (docs/48): [CHILD] becomes the child's first name here, on the phone.
+              setBlocks((b) => placeBlock(b, nameFiller(currentSpokenName())(e.block)));
             } else if (e.t === 'say') {
               text1();
               const fresh = e.lines.filter((l) => typeof l.text === 'string' && typeof l.token === 'string');

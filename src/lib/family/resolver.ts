@@ -23,7 +23,8 @@ import { classSubjects } from './catalog';
 import { openSubjects, reviewedOnlySubjects } from './learning';
 import { subjectAccess } from './modules';
 import { isSubject, nearSubject, type Subject } from './subjects';
-import { nameFiller, withoutName } from './name-token';
+import { markName, withoutName } from './name-token';
+import { withBrain } from './daily-brain';
 import { drawTutorLine } from './draw-templates';
 import { loadChildSettings, meaningLangOf } from './child-settings';
 import { questionLanguage, settingLang } from './question-language';
@@ -123,6 +124,8 @@ export type ResolverContext = {
   preparing?: { versionId: string };
   // W16-A3: the tutor the child chose in the Tutor Hall; one line in the system prompt (src/lib/family/persona.ts).
   persona?: Persona;
+  // Slice 3 (docs/48): the Student Daily Brain (daily-brain.ts), for a typed question only (never kept for another child).
+  brain?: string | null;
 };
 
 // Whom the sealed items are for.
@@ -549,7 +552,8 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
     }
     // C521: under v17 a tutor persona speaks the question's language, not a fixed one.
     const persona = lang && ctx.persona ? { ...ctx.persona, language: 'both' as const } : ctx.persona;
-    return { system: withPersona(withDrawTemplate(withTeachingMove(withMathsSolve(withScope(prompt.system(a), a.scope), solve, elaborate), move), input.kind === 'question' && input.sketch ? input.drawTemplate : undefined), persona), messages: [{ role: 'user', content: `${frame}${prompt.user(a)}` }], responseFormat: undefined };
+    const brain = input.kind === 'question' && !input.check && !cacheable ? ctx.brain : null;
+    return { system: withPersona(withBrain(withDrawTemplate(withTeachingMove(withMathsSolve(withScope(prompt.system(a), a.scope), solve, elaborate), move), input.kind === 'question' && input.sketch ? input.drawTemplate : undefined), brain), persona), messages: [{ role: 'user', content: `${frame}${prompt.user(a)}` }], responseFormat: undefined };
   };
   const prepared = await prepareText(db as never, { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day, childId: ctx.child.childId }, profileId, build(plan)); // w16-b4
   if (!prepared.ok) {
@@ -694,7 +698,8 @@ export async function generate(p: Pending, emit: (e: ResolverEvent) => void, cla
   const kept: Block[] = [];
   const shared: Block[] = [];
   // W22-S3: the name goes in here, on our server, after the safety check (which is the last call that sends words out).
-  const addName = nameFiller(ctx.child.firstName);
+  // Slice 3 (docs/48): the name stays [CHILD] here; the phone fills it (name-token.ts).
+  const addName = markName(ctx.child.firstName);
   // The plan the answer is written from (W9-B): the prepared default until the planner answers.
   let plan: Plan | null = p.plan;
   let objects = 0;

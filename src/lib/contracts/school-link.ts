@@ -140,6 +140,21 @@ export type SchoolSyllabus = { subjects: { name: string; chapters: { title: stri
 // teacher's note.
 export type SchoolTaught = { subject: string; topic: string; chapter: string | null };
 
+// Slice 3 (docs/48): what the child's tutor is told of school, read as the guardian while the school holds the consent
+// for the child's records. Subjects, topics, chapters, dates and a subject's percent only: never a name (the child's,
+// a teacher's or the school's), never a teacher's note, never another child.
+//   today      the child's mark today and what the class was taught;
+//   missed     what the class was taught on a day the child was absent or on leave, the last 14 days;
+//   recent     what the class was taught the 7 days before today, for revision;
+//   needsWork  a subject under half marks in the school's two latest published results.
+export type SchoolDatedTopic = SchoolTaught & { date: string };
+export type SchoolStudyBrain = {
+  today: { date: string; mark: SchoolDayMark | null; taught: SchoolTaught[] };
+  missed: SchoolDatedTopic[];
+  recent: SchoolDatedTopic[];
+  needsWork: { subject: string; percent: number; exam: string; publishedOn: string }[];
+};
+
 // A connect code as the office reads it once: eight letters and digits in two groups of four, no 0/O/1/I.
 export const CONNECT_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CONNECT_CODE_DAYS = 7;

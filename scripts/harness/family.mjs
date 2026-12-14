@@ -250,6 +250,8 @@ export const FAMILY_SCREENS = [
   ['full', 'family-hub-schemes', '/family/future/schemes', { child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-hub-section="state"]' }],
   ['full', 'family-parent-gate', '/family/parent', {}],
   ['full', 'family-parent-area', '/family/parent', { parent: true }],
+  // Slice 3 (docs/48): the Study priorities card, with two priorities chosen for a child (removed after the picture).
+  ['full', 'family-parent-priorities', '/family/parent', { parent: true, settle: '[data-study-priorities] [data-prio-item]', steps: [{ scroll: '[data-study-priorities]' }], prep: "insert into family.study_priorities (account_id, child_id, subject, skill) values ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'mathematics', 'exam_prep'), ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'science', 'understanding')", reset: 'delete from family.study_priorities' }],
   // W6-F (docs/38 §6), C506: the parent area is four tabs (Home, Children, School, Me); the hash opens one (privacy has its own screens below).
   ['full', 'family-parent-area-children', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden])' }],
   ['full', 'family-parent-area-school', '/family/parent#school', { parent: true, settle: '[data-parent-panel="school"]:not([hidden])' }],

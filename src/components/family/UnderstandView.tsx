@@ -19,7 +19,9 @@ import { boardCursorFromSentence } from '@/lib/family/board';
 import { spokenSentences } from '@/lib/family/call';
 
 import { citationOf } from '@/lib/family/citation';
-import { useTutorBoard } from './tutor/switches';
+import { useChildName, useTutorBoard } from './tutor/switches';
+import { nameFiller } from '@/lib/family/name-token';
+import { setSpokenName } from './voice/spoken-name';
 import { CitationChip } from './blocks/CitationChip';
 import { StickyTutorFace } from './avatar/TutorFace';
 import type { Reading } from './voice/AnswerSpeaker';
@@ -212,7 +214,10 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
   // W10-3 (C412), W10-4 (C413): every answer wears the lesson identity (`.fam-lesson`, family.css), a typed question too:
   // a direct-answer card first, the numbered sections, the follow-ups, then the videos.
   // §8 maths: a sum's solution first, then the elaboration and the rest (the videos stay last, below).
-  const drawn = conceptThenSolution(dataSaverBlocks(shown, saving));
+  // Slice 3 (docs/48): [CHILD] becomes the child's first name here, on the phone, as the answer is drawn.
+  const childName = useChildName();
+  useEffect(() => setSpokenName(childName), [childName]);
+  const drawn = conceptThenSolution(dataSaverBlocks(shown, saving)).map((b) => nameFiller(childName)(b));
   const lead = drawn.find((b): b is ExplanationBlock => b.type === 'explanation');
   const model = drawn.some((b) => b.type === 'model_3d');
   // W16-A2: where the answer comes from, first: its chapter as soon as the sources block names it, else, once complete,

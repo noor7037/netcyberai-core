@@ -5,7 +5,9 @@ import { sayEvent, type SayBudget } from '@/lib/family/call-say';
 import { REFUSAL_MESSAGE, dailyRequestsLeft, prepareModeration } from '@/lib/ai/platform';
 import { tutorTurn } from '@/lib/ai/agents/orchestrator';
 import { activeChild, boardNameOf, listChildren, type FamilyChild } from '@/lib/family/children';
-import { requestSchoolBooks } from '@/lib/family/school';
+import { requestSchoolBooks, requestStudyBrain } from '@/lib/family/school';
+import { dailyBrain } from '@/lib/family/daily-brain';
+import { listPriorities } from '@/lib/family/study-priorities';
 import { consentState } from '@/lib/family/consent';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { familyModuleOn } from '@/lib/family/flags';
@@ -139,6 +141,8 @@ export async function POST(req: NextRequest) {
   // W23-C: what the tutor is told about where the window was opened (null: not a place this child may open).
   // C561: the books the child's school adopted (empty for a child with no school link), read once for this request.
   const schoolBooks = await requestSchoolBooks(claims, chosen).catch(() => [] as string[]);
+  // Slice 3 (docs/48): the school's part of the Student Daily Brain, for a typed question only; a failed read is no brain.
+  const schoolDay = input?.kind === 'question' ? await requestStudyBrain(claims, chosen).catch(() => null) : null;
   const scopeOf = (db: Parameters<typeof syllabusLine>[0], child: FamilyChild, subject: string, question: string) =>
     where
       ? buildScope(where, { board: child.board, classLevel: child.classLevel, language: child.language, boardId: syllabusBoardOf(child), schoolBooks }, subject, question, {
@@ -350,6 +354,18 @@ export async function POST(req: NextRequest) {
             } else target = { kind: /\.t\d+$/.test(item.k) ? 'topic' : 'chapter', key: item.k };
           }
           const account = await accountSummary(db, session.accountId);
+          // Slice 3 (docs/48): the Student Daily Brain: the school's day (read above) and the parent's study priorities.
+          let brain: string | null = null;
+          if (target!.kind === 'question') {
+            const priorities = await listPriorities(db, session.accountId, child.childId);
+            const titles = new Map<string, string>();
+            for (const p of priorities) {
+              if (!p.topicKey || titles.has(p.topicKey)) continue;
+              const line = await syllabusLine(db, child, { kind: 'topic', key: p.topicKey }).catch(() => null);
+              if (line?.topicEn) titles.set(p.topicKey, line.topicEn);
+            }
+            brain = dailyBrain({ school: schoolDay, priorities, topicTitle: (k) => titles.get(k) ?? null });
+          }
           return prepareResolve(
             db,
             {
@@ -361,6 +377,7 @@ export async function POST(req: NextRequest) {
               refusalWords: words,
               claimSubject: (tx, subject) => claimSubject(tx, session.accountId, child.childId, subject),
               ...(persona ? { persona } : {}),
+              ...(brain ? { brain } : {}),
             },
             target!,
             followUp,
