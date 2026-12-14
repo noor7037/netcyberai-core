@@ -67,10 +67,10 @@ export function openRefs<T>(grantId: string, value: T): T {
 
 // One answer as the assistant may see it: the agent's redaction with a fresh book, then the book's per-request
 // references and name tokens replaced by the grant's stable ones.
-export function forAssistant(grantId: string, value: unknown, from: string): unknown {
+export function forAssistant(grantId: string, value: unknown, from: string, row = false): unknown {
   const keys = keysFor(grantId);
   const book: NameBook = newNameBook();
-  const shown = redact(value, book, from);
+  const shown = redact(value, book, from, row);
   const swap = (v: unknown): unknown => {
     if (typeof v === 'string') return stable(v, book, grantId, keys);
     if (Array.isArray(v)) return v.map(swap);

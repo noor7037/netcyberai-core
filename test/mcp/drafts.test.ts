@@ -1,0 +1,204 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
+// @ts-expect-error -- a plain .mjs development script, no types
+import { startHarnessDb } from '../../scripts/harness/db.mjs';
+import { A, accessFor, B, B_PRINCIPAL, CLASS_B, CLIENT, grant, M_B_PRINCIPAL, M_PRINCIPAL, PRINCIPAL, RESOURCE, seed, setEnv, staffToken } from './helpers';
+
+// Slice 2 (docs/46): an assistant drafts a change; a person approves it in the School app. Acceptance:
+//   1. a draft is checked and rolled back: nothing in the school changes, one 'ready' request is saved;
+//   2. the assistant gets before → after, the approve link and a reference, never a student's name;
+//   3. a read-only grant, the drafts switch off, a closed route or another grant's reference: refused, nothing saved;
+//   4. the assistant can never make it live; a person in the School app can, and status then says live;
+//   5. outside a draft's own check an assistant's write is refused, and its transactions stay read only;
+//   6. return addresses: ChatGPT's stable one; a computer's own (Gemini CLI) only with mcp.loopback on.
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let db: any;
+const q = async (sql: string, params: unknown[] = []) => (await db.pg.query(sql, params)).rows;
+
+beforeAll(async () => {
+  db = await startHarnessDb({ port: 0 });
+  setEnv(db.url);
+  await seed(db);
+}, 120_000);
+afterAll(async () => {
+  await (await import('@/lib/auth/db')).endPool();
+  await db?.stop();
+});
+beforeEach(async () => {
+  await q(`delete from mcp_rate_windows`);
+  await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.drafts'`);
+  await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.loopback'`);
+});
+
+const rpc = (method: string, params: unknown = {}, id = 1) => ({ jsonrpc: '2.0', id, method, params });
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function call(name: string, args: unknown, bearer: string): Promise<any> {
+  const { POST } = await import('@/app/api/mcp/route');
+  const headers = new Headers({ 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18', authorization: `Bearer ${bearer}` });
+  const res = await POST(new NextRequest(RESOURCE, { method: 'POST', headers, body: JSON.stringify(rpc('tools/call', { name, arguments: args })) }));
+  const json = JSON.parse(await res.text());
+  return JSON.parse(json.result.content[0].text);
+}
+const addClass = (name: string) => ({ title: `Add class ${name}`, summary: 'A new section for the new term', steps: [{ route: 'POST classes', body: { name, grade: '6', section: name.slice(-1) } }] });
+const classes = async () => Number((await q(`select count(*)::int n from classes where school_id = $1`, [A]))[0].n);
+const asPrincipal = () => ({ sub: PRINCIPAL, role: 'principal', schoolId: A, membershipId: M_PRINCIPAL, tokenVersion: 0, aal: 'aal2', sessionId: PRINCIPAL, impersonation: null }) as never;
+
+describe('a draft (acceptance 1, 2)', () => {
+  it('is checked and rolled back, saved once as ready, and comes back as before → after with an approve link', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const before = await classes();
+    const d = await call('school_draft_change', addClass('6-B'), await accessFor(g));
+    expect(d.ok).toBe(true);
+    expect(await classes()).toBe(before); // nothing in the school changed
+    expect(d.status).toBe('ready');
+    expect(d.request).toMatch(/^ref_/);
+    expect(d.approve_url).toMatch(/^https:\/\/www\.netcyberai\.test\/app\/ask\/[0-9a-f-]{36}$/);
+    expect(d.changes.length).toBeGreaterThan(0);
+    expect(JSON.stringify(d.changes)).toContain('6-B');
+    expect(d.note).toContain('Nothing has changed yet');
+    const saved = await q(`select status, channel, mcp_grant_id, created_by, tier from agent_requests where request_id = $1`, [d.approve_url.split('/').pop()]);
+    expect(saved).toEqual([{ status: 'ready', channel: 'mcp', mcp_grant_id: g, created_by: PRINCIPAL, tier: 1 }]);
+    // The call is recorded with its routes, never its words.
+    const rec = await q(`select tool, routes, outcome from mcp_calls where grant_id = $1`, [g]);
+    expect(rec).toEqual([{ tool: 'school_draft_change', routes: ['POST classes'], outcome: 'ok' }]);
+  });
+
+  it('never sends a student’s name back, even for a change to that student', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const list = await call('read', { reads: [{ route: 'GET students', query: { classId: (await q(`select class_id from classes where school_id = $1 and name = '6-A'`, [A]))[0].class_id } }] }, await accessFor(g));
+    const ref = JSON.stringify(list).match(/ref_[A-Za-z0-9_-]{32}/)?.[0] as string;
+    expect(ref).toBeTruthy();
+    const d = await call('school_draft_change', { title: 'Roll number', steps: [{ route: 'PATCH students/:studentId', params: { studentId: ref }, body: { rollNo: '41' } }] }, await accessFor(g));
+    expect(d.ok).toBe(true);
+    expect(JSON.stringify(d)).not.toMatch(/Kumar|Child \d/);
+  });
+});
+
+describe('refusals (acceptance 3): nothing is saved', () => {
+  const ready = async () => Number((await q(`select count(*)::int n from agent_requests where channel = 'mcp'`))[0].n);
+
+  it('a read-only grant, the drafts switch off, a closed route, a read-only plan, too many steps, a reference from another grant', async () => {
+    const n = await ready();
+    const readOnly = await grant(db);
+    expect((await call('school_draft_change', addClass('6-C'), await accessFor(readOnly))).error).toMatch(/may only read/);
+
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const token = await accessFor(g);
+    await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.drafts'`);
+    expect((await call('school_draft_change', addClass('6-C'), token)).error).toMatch(/switched off/);
+    await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.drafts'`);
+
+    for (const route of ['POST staff/logins', 'POST staff/invitations', 'PUT settings/:moduleId', 'DELETE students/:studentId/guardians', 'POST compliance/form6', 'POST recovery']) {
+      const r = await call('school_draft_change', { title: 'x', steps: [{ route, params: {}, body: {} }] }, token);
+      expect(r.error, route).toMatch(/not a route an assistant may use/);
+    }
+    expect((await call('school_draft_change', { title: 'x', steps: [{ route: 'GET students' }] }, token)).error).toMatch(/at least one step must be a write/);
+    const { writeRoutes } = await import('@/lib/mcp/tools');
+    const open = writeRoutes().routes.map((r) => r.route);
+    expect(open).toContain('POST classes');
+    for (const closed of ['POST staff/logins', 'POST communication/messages/:logId/retry', 'POST exams/:examId/classes/:classId/tell-parents', 'PATCH compliance/retention']) expect(open).not.toContain(closed);
+    for (const r of open) expect(r).not.toMatch(/payment|attendance$|control/);
+
+    // A reference another grant was given opens nothing here.
+    const other = await grant(db, B_PRINCIPAL, M_B_PRINCIPAL, B, 'principal', 'read draft');
+    const { encodeRef } = await import('@/lib/mcp/refs');
+    const foreign = encodeRef(other, CLASS_B);
+    expect((await call('school_draft_change', { title: 'x', steps: [{ route: 'PATCH students/:studentId', params: { studentId: foreign }, body: { rollNo: '1' } }] }, token)).error).toMatch(/unknown reference/);
+    expect(await ready()).toBe(n);
+  });
+
+  it('a step that fails: told which step and why; nothing saved', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const n = await ready();
+    const r = await call('school_draft_change', { title: 'x', steps: [{ route: 'POST classes', body: {} }] }, await accessFor(g));
+    expect(r).toMatchObject({ ok: false, step: 1 });
+    expect(r.note).toContain('Nothing was changed or saved');
+    expect(await ready()).toBe(n);
+  });
+});
+
+describe('approval stays a person’s (acceptance 4)', () => {
+  it('the assistant cannot make it live; the principal in the School app can, and status says live', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const token = await accessFor(g);
+    const d = await call('school_draft_change', addClass('6-D'), token);
+    const id = d.approve_url.split('/').pop() as string;
+    const { goLive } = await import('@/lib/agent/requests');
+    const { accessCookieOf } = await import('@/lib/auth/surfaces');
+    const auth = { origin: 'http://localhost', cookie: `${accessCookieOf('app')}=${await staffToken()}`, authorization: '' };
+    const asAssistant = { ...(asPrincipal() as object), mcp: { grantId: g, scope: 'read draft' } } as never;
+    expect(await goLive(asAssistant, id, auth)).toMatchObject({ ok: false });
+    expect((await q(`select status from agent_requests where request_id = $1`, [id]))[0].status).toBe('ready');
+    const before = await classes();
+    const live = await goLive(asPrincipal(), id, auth);
+    expect(live, JSON.stringify(live)).toMatchObject({ ok: true });
+    expect(await classes()).toBe(before + 1);
+    const s = await call('school_change_status', {}, token);
+    expect(s.requests.find((r: { request: string }) => r.request === d.request)).toMatchObject({ status: 'live' });
+  });
+
+  it('the database refuses an assistant saving a request that is not its own ready draft', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const { withTenantContext } = await import('@/lib/auth/db');
+    const { mcpDraft } = await import('@/lib/agent/ctx');
+    const claims = { ...(asPrincipal() as object), mcp: { grantId: g, scope: 'read draft' } } as never;
+    const insert = (status: string, channel: string) =>
+      mcpDraft.run('save', () =>
+        withTenantContext(claims, (c) =>
+          c.query(`insert into agent_requests (school_id, title, steps, tier, diff_hash, created_by, created_role, status, channel, mcp_grant_id) values ('${A}', 't', '[{"endpoint":"POST classes"}]', 1, repeat('d', 64), '${PRINCIPAL}', 'principal', '${status}', '${channel}', ${channel === 'mcp' ? `'${g}'` : 'null'})`)
+        )
+      );
+    await expect(insert('live', 'mcp')).rejects.toThrow(/ready draft/);
+    await expect(insert('ready', 'app')).rejects.toThrow(/ready draft/);
+  });
+});
+
+describe('outside a draft, an assistant stays read only (acceptance 5)', () => {
+  it('a write route called with an assistant’s token is refused by the write guard', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const { POST } = await import('@/app/api/app/classes/route');
+    const token = await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal2', g, 'read draft');
+    const { accessCookieOf } = await import('@/lib/auth/surfaces');
+    const res = await POST(new NextRequest('http://localhost/api/app/classes', { method: 'POST', headers: { 'content-type': 'application/json', cookie: `${accessCookieOf('app')}=${token}` }, body: JSON.stringify({ name: '6-Z' }) }));
+    expect(res.status).toBe(403);
+    expect(await q(`select 1 from classes where school_id = $1 and name = '6-Z'`, [A])).toEqual([]);
+  });
+
+  it('its transactions are read only unless drafting', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const { withTenantContext } = await import('@/lib/auth/db');
+    const claims = { ...(asPrincipal() as object), mcp: { grantId: g, scope: 'read draft' } } as never;
+    await expect(withTenantContext(claims, (c) => c.query(`insert into classes (school_id, name, grade, section) values ('${A}', '6-Y', '6', 'Y')`))).rejects.toThrow(/read-only/);
+  });
+});
+
+describe('return addresses (acceptance 6)', () => {
+  const register = async (uri: string) => (await import('@/lib/mcp/oauth')).registerClient({ client_name: 'Gemini CLI', redirect_uris: [uri] });
+
+  it('ChatGPT’s stable address is accepted; a computer’s own only with mcp.loopback on, and only /oauth/callback', async () => {
+    expect((await register('https://chatgpt.com/connector_platform_oauth_redirect')).ok).toBe(true);
+    expect((await register('https://chatgpt.com/connector/oauth/abc')).ok).toBe(false);
+    expect((await register('http://localhost:7777/oauth/callback')).ok).toBe(false);
+    await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.loopback'`);
+    expect((await register('http://localhost:7777/oauth/callback')).ok).toBe(true);
+    expect((await register('http://127.0.0.1:51234/oauth/callback')).ok).toBe(true);
+    for (const bad of ['http://localhost:7777/callback', 'http://localhost/oauth/callback', 'http://localhost:99999/oauth/callback', 'https://localhost:7777/oauth/callback', 'http://evil.example:7777/oauth/callback', 'http://localhost:7777/oauth/callback?x=1']) {
+      expect((await register(bad)).ok, bad).toBe(false);
+    }
+  });
+
+  it('consent asks for drafts unless the assistant asked for read only; a computer’s own address is flagged', async () => {
+    const { checkAuthorize } = await import('@/lib/mcp/oauth');
+    const base = { response_type: 'code', client_id: CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'A'.repeat(43), code_challenge_method: 'S256' };
+    const scopeOf = async (extra: Record<string, string>) => {
+      const r = await checkAuthorize(new URLSearchParams({ ...base, ...extra }), 'https://www.netcyberai.test');
+      return r.ok ? r.request.scope : r;
+    };
+    expect(await scopeOf({})).toBe('read draft');
+    expect(await scopeOf({ scope: 'read draft' })).toBe('read draft');
+    expect(await scopeOf({ scope: 'read' })).toBe('read');
+    const bad = await checkAuthorize(new URLSearchParams({ ...base, scope: 'read admin' }), 'https://www.netcyberai.test');
+    expect(new URL((bad as { redirect: string }).redirect).searchParams.get('error')).toBe('invalid_scope');
+  });
+});

@@ -16,6 +16,7 @@ export const LIMITS = {
   registerPerIpHour: 200,
   tokenPerIpMinute: 600,
   anonymousPerIpMinute: 300,
+  draftsPerGrantDay: 40,
 } as const;
 
 export async function overLimit(bucket: string, windowSeconds: number, limit: number): Promise<boolean> {

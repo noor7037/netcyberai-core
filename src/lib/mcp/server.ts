@@ -9,7 +9,8 @@ import { accessCookieOf } from '@/lib/auth/surfaces';
 import type { SessionClaims, SessionRole } from '@/lib/auth/types';
 import { liveGrant, publicOrigin, recordCall, resourceUrl } from './oauth';
 import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
-import { findTool, listTool, MAX_READS, readTool, statusTool } from './tools';
+import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
+import { draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
 
 // The staff MCP (docs/45, Slice 1): Streamable HTTP, stateless, plain JSON answers, one server per request. Each call:
 //   1. the bearer is an MCP access token for this address (never a session cookie, never another kind of token);
@@ -20,10 +21,11 @@ import { findTool, listTool, MAX_READS, readTool, statusTool } from './tools';
 // What the tools may do, and what reaches the assistant, is in tools.ts and refs.ts.
 
 const INSTRUCTIONS = [
-  'Read-only access to one school in the School app, as the person who connected you, with their permissions.',
+  'Access to one school in the School app, as the person who connected you, with their permissions.',
   'Start with list (modules) or find (a question), then read up to 5 routes at once.',
   'Students appear as codes such as [SK7Q2MX]; their names never leave the School app. Record ids appear as ref_… references, valid only in this connection.',
-  'You cannot change, approve or send anything. A change is prepared in the School app, and only a person there approves it.',
+  'You change nothing yourself. To change something, call write_routes, then school_draft_change: it checks the change without keeping it and returns what would change and a link.',
+  'A person opens that link in the School app and approves it; then school_change_status shows it live and you may carry on. You can never approve, send or pay anything.',
 ].join(' ');
 
 type Ctx = { claims: SessionClaims; auth: Auth; grantId: string; origin: string };
@@ -52,6 +54,8 @@ async function run(ctx: Ctx, tool: string, work: () => Promise<{ value: unknown;
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
+// A draft saves a change request for a person to approve; it changes nothing in the school by itself.
+const DRAFTS = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } as const;
 const scalar = z.union([z.string().max(200), z.number(), z.boolean()]);
 
 function serverFor(ctx: Ctx): McpServer {
@@ -80,9 +84,35 @@ function serverFor(ctx: Ctx): McpServer {
       })
   );
   server.registerTool(
-    'status',
-    { description: 'Your own change requests in the School app and where each stands. Only a person in the School app approves one.', inputSchema: {}, annotations: READ_ONLY },
-    async () => run(ctx, 'status', async () => ({ value: await statusTool(ctx) }))
+    'school_change_status',
+    { description: 'Your own change requests in the School app and where each stands: ready (waiting for a person), live, stale, failed, discarded or undone. Only a person in the School app approves one.', inputSchema: {}, annotations: READ_ONLY },
+    async () => run(ctx, 'school_change_status', async () => ({ value: await statusTool(ctx) }))
+  );
+  server.registerTool(
+    'write_routes',
+    { description: 'The routes you may use in a draft, with the fields each takes and who approves it (you, or the principal). With a module, only that module.', inputSchema: { module: z.string().max(60).optional() }, annotations: READ_ONLY },
+    async ({ module }) => run(ctx, 'write_routes', async () => ({ value: writeRoutes(module) }))
+  );
+  server.registerTool(
+    'school_draft_change',
+    {
+      description: `Drafts a change (add, update or safely remove records) of 1 to ${MAX_DRAFT_STEPS} steps. It is checked as the person and rolled back: nothing changes and nothing is sent. Returns every change as before → after, the approve_url a person opens in the School app, and the request reference for school_change_status. A step may use an earlier step's answer as $N.field.`,
+      inputSchema: {
+        title: z.string().min(1).max(200),
+        summary: z.string().max(2000).optional(),
+        steps: z
+          .array(z.object({ route: z.string().max(200), params: z.record(scalar).optional(), query: z.record(scalar).optional(), body: z.record(z.unknown()).optional() }))
+          .min(1)
+          .max(MAX_DRAFT_STEPS),
+      },
+      annotations: DRAFTS,
+    },
+    async (ask) =>
+      run(ctx, 'school_draft_change', async () => {
+        const r = await draftTool(ctx, ask);
+        const { routes, ...value } = r as typeof r & { routes?: string[] };
+        return { value, routes: routes ?? [] };
+      })
   );
   return server;
 }
@@ -117,7 +147,7 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
     aal: 'aal2',
     sessionId: token.grantId,
     impersonation: null,
-    mcp: { grantId: token.grantId, scope: 'read' },
+    mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read' },
   };
   // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
   const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };

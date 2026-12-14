@@ -23,6 +23,7 @@ export async function signAccessToken(claims: SessionClaims, ttlSeconds = ACCESS
     // downstream reads them from here and never from a header or the request's async context.
     ch: claims.mcp ? 'mcp' : undefined,
     gid: claims.mcp?.grantId,
+    gsc: claims.mcp ? claims.mcp.scope : undefined,
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(claims.sub)
@@ -45,7 +46,7 @@ export async function verifyAccessToken(token: string): Promise<SessionClaims | 
       aal: payload.aal as 'aal1' | 'aal2',
       sessionId: String(payload.sid),
       impersonation: imp ?? null,
-      mcp: payload.ch === 'mcp' && typeof payload.gid === 'string' ? { grantId: payload.gid, scope: 'read' } : null,
+      mcp: payload.ch === 'mcp' && typeof payload.gid === 'string' ? { grantId: payload.gid, scope: payload.gsc === 'read draft' ? 'read draft' : 'read' } : null,
     };
   } catch (err) {
     if (err instanceof joseErrors.JWTExpired) return null;

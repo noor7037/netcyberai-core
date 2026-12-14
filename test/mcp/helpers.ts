@@ -47,11 +47,11 @@ export async function seed(db: any) {
 
 // A grant straight into the table (the consent flow has its own tests), and an access token for it.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export async function grant(db: any, user = PRINCIPAL, membership = M_PRINCIPAL, school = A, role = 'principal'): Promise<string> {
+export async function grant(db: any, user = PRINCIPAL, membership = M_PRINCIPAL, school = A, role = 'principal', scope: 'read' | 'read draft' = 'read'): Promise<string> {
   const { rows } = await db.pg.query(
     `insert into mcp_grants (user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at)
-     values ($1, $2, $3, $4, '${CLIENT}', 'Claude', 'read', now() + interval '90 days') returning grant_id`,
-    [user, membership, school, role]
+     values ($1, $2, $3, $4, '${CLIENT}', 'Claude', $5, now() + interval '90 days') returning grant_id`,
+    [user, membership, school, role, scope]
   );
   return rows[0].grant_id as string;
 }
@@ -61,8 +61,8 @@ export async function accessFor(grantId: string, user = PRINCIPAL, tokenVersion 
   return signMcpAccessToken({ grantId, userId: user, tokenVersion, audience });
 }
 
-export async function staffToken(user = PRINCIPAL, role = 'principal', school = A, membership = M_PRINCIPAL, aal: 'aal1' | 'aal2' = 'aal2', mcpGrant?: string): Promise<string> {
+export async function staffToken(user = PRINCIPAL, role = 'principal', school = A, membership = M_PRINCIPAL, aal: 'aal1' | 'aal2' = 'aal2', mcpGrant?: string, scope: 'read' | 'read draft' = 'read'): Promise<string> {
   const { signAccessToken } = await import('@/lib/auth/jwt');
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return signAccessToken({ sub: user, role: role as any, schoolId: school, membershipId: membership, tokenVersion: 0, aal, sessionId: u(99), mcp: mcpGrant ? { grantId: mcpGrant, scope: 'read' } : null });
+  return signAccessToken({ sub: user, role: role as any, schoolId: school, membershipId: membership, tokenVersion: 0, aal, sessionId: u(99), mcp: mcpGrant ? { grantId: mcpGrant, scope } : null });
 }
