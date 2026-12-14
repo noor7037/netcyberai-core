@@ -181,18 +181,20 @@ describe('the caps by plan', () => {
     expect(await asFamily(B, (tx) => tutorLimits(tx as never, B))).toMatchObject({ textTurns: 2, plus: false });
   });
 
-  it('testing mode lifts every cap and still counts', async () => {
+  it('Slice 0: testing mode no longer lifts a child\u2019s caps; each still refuses at its limit', async () => {
     await setting('family.tutor.text_turns_per_day', 1);
     await setting('family.tutor.voice_minutes_per_day', 1);
     await setting('family.tutor.photo_doubts_per_day', 1);
     await setting('ai.testing_mode', 'on');
-    for (let i = 0; i < 3; i++) expect((await resolverTurn()).ok).toBe(true);
+    expect((await resolverTurn()).ok).toBe(true);
+    expect(await resolverTurn()).toEqual({ ok: false, reason: 'cap_reached' });
+    expect(await voiceLimitNow()).toBe(60);
     expect(await takeVoice(30)).toBe(30);
     expect(await takeVoice(30)).toBe(60);
-    expect(await takeVoice(30)).toBe(90);
+    expect(await takeVoice(30)).toBeNull();
     expect(await takePhoto()).toBe(true);
-    expect(await takePhoto()).toBe(true);
-    expect(await counts()).toEqual({ text_turns: 3, voice_seconds: 90, photo_questions: 2 });
+    expect(await takePhoto()).toBe(false);
+    expect(await counts()).toEqual({ text_turns: 1, voice_seconds: 60, photo_questions: 1 });
   });
 });
 

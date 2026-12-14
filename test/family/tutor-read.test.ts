@@ -93,6 +93,9 @@ beforeAll(async () => {
       ('${CHILD}', '${ACCOUNT}', 'Riya', 6, 'CBSE', 'en', 'en', 'IN-UP', 'mathematics'), ('${OTHER_CHILD}', '${OTHER}', 'Dev', 6, 'CBSE', 'en', 'en', 'IN-UP', 'mathematics');
     insert into family.tutor_conversations (conversation_id, account_id, child_id, subject) values ('${CONV}', '${ACCOUNT}', '${CHILD}', 'mathematics'), ('${OTHER_CONV}', '${OTHER}', '${OTHER_CHILD}', 'mathematics');
     update control.settings set value = '2'::jsonb where key = 'family.photo_questions_per_day';
+    -- Made-up published lesson text: Slice 0 answers only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c6.mathematics.mensuration', 1, 'mathematics', 'CBSE', 6, 'Mensuration', 'क्षेत्रमिति', '{"en": [{"type": "explanation", "title": "Mensuration", "idea": "The area of a square is side times side; its perimeter is four times the side. What is 7 x 8? Multiply: seven eights.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
   const file = async (n: number, account: string, child: string, conv: string, mime: string, ext: string, bytes: Uint8Array) => {
     await q(`insert into family.tutor_attachments (attachment_id, conversation_id, account_id, child_id, status, mime, size_bytes, storage_key) values ($1, $2, $3, $4, 'ready', $5, $6, $7)`, [id(n), conv, account, child, mime, bytes.length, keyOf(account, child, n, ext)]);
@@ -121,6 +124,9 @@ beforeEach(() => {
   ai.left = 100;
 });
 
+// A typed question the made-up lesson text covers, for the tests about the file messages (Slice 0: no evidence, no
+// answer; a bare "Please help with this" beside a photo of "What is 7 x 8?" has no words the library can search).
+const COVERED = 'What is the area of a square?';
 const ask = async (files: string[], text = 'Please help with this') => {
   const res = await R.understand.POST(new NextRequest('http://localhost/api/family/understand', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ kind: 'question', text, tutor: { subject: 'mathematics', files } }) }));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -159,7 +165,7 @@ describe('a PDF, read on the server', () => {
 describe('a photo, through the vision profile', () => {
   it('is read by family.homework with the picture and no question answered, and its words join the question', async () => {
     const before = (await q(`select coalesce(sum(photo_questions), 0)::int as n from family.day_counts where child_id = $1`, [CHILD]))[0].n;
-    const ev = await ask([id(3)]);
+    const ev = await ask([id(3)], COVERED);
     const read = ai.asked.find((a) => a.profile === 'family.homework');
     expect(read).toMatchObject({ images: 1 });
     expect(read!.system).toContain('Do not answer or explain anything');
@@ -171,7 +177,7 @@ describe('a photo, through the vision profile', () => {
   it('with no vision service set up, the photo is said unread and its day place is given back', async () => {
     ai.photoOff = true;
     const before = (await q(`select coalesce(sum(photo_questions), 0)::int as n from family.day_counts where child_id = $1`, [CHILD]))[0].n;
-    const ev = await ask([id(5)]);
+    const ev = await ask([id(5)], COVERED);
     expect(ev.find((e) => e.t === 'files')?.message).toBe('The tutor read 0 of 1 attached files. Reading photos is not set up yet, so a photo was not read.');
     expect((await q(`select coalesce(sum(photo_questions), 0)::int as n from family.day_counts where child_id = $1`, [CHILD]))[0].n).toBe(before);
     expect(answerAsk()?.content).not.toContain('attached files');
@@ -187,7 +193,7 @@ describe('a photo, through the vision profile', () => {
 
 describe('said, never dropped; never another child’s', () => {
   it('a scanned PDF is said so in the answer', async () => {
-    const ev = await ask([id(2)]);
+    const ev = await ask([id(2)], COVERED);
     expect(ev.find((e) => e.t === 'files')?.message).toContain('has no text the tutor can read');
     expect(ev.some((e) => e.t === 'block')).toBe(true);
   });

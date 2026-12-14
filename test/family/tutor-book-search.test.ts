@@ -78,10 +78,10 @@ describe('a typed question with no chapter open (C505)', () => {
     expect(system).toContain('Write exactly ONE sources block naming the chapter');
   });
 
-  it('is a general answer when neither the library nor the book has it', async () => {
+  it('is refused, and the model not asked, when neither the library nor the book has it (Slice 0: no evidence, no lesson)', async () => {
     const system = await ask('Who won the cricket world cup in 2011?');
-    expect(system).not.toContain('[1] ');
-    expect(system).toContain('Write no sources block');
+    expect(system).toBe('');
+    expect(ai.asked.filter((a) => a.profile === 'family.resolver')).toEqual([]);
   });
 
   it('uses the library’s passage, not the book, when the library has one', async () => {

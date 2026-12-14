@@ -8,7 +8,7 @@ import { searchVideoIds, videoDetails, type VideoCandidate, type VideoKind } fro
 import { watchYoutubeVideo, type VideoScores } from './adapters/gemini-video';
 import { VIDEO_REVIEW_MIN, videoReviewHides } from './video-review-rule';
 import { aiEncryptionKey, unsealAiKey, type SealedRow } from './credentials';
-import { UNCAPPED_LEFT, countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
+import { countDailyRequest, countVoiceChars, dailyLimit, dailyRequestsUsed, giveVoiceCharsBack, takeDailyRequest, takeVoiceChars, testingModeOn, voiceCharLimit, voiceCharsLeft } from './daily-cap';
 import { takeTextTurn, tutorLimits } from '@/lib/family/tutor-meter';
 import { scrubRequest } from './preprocess';
 import { admit, type Admission } from './gateway/circuit';
@@ -37,9 +37,9 @@ import { CALL_TIMEOUT_MS, SPEECH_TIMEOUT_MS, MODERATION_TIMEOUT_MS, VOICE_TEXT_M
 //      (control.ai_usage_ledger, src/lib/ai/gateway/ledger.ts) that also moves the provider's circuit. No prompt or
 //      answer is stored or logged.
 //
-// Testing mode (W8-AI, Control's 'ai.testing_mode', src/lib/ai/daily-cap.ts): while it is on, step 2 reads every
-// provider as cleared, step 4 counts without refusing, the safety pre-check (family.moderation) is skipped, and a text
-// call gets the profile's max_output_tokens as saved. Off, every step is exactly as above.
+// Testing mode (W8-AI, Control's 'ai.testing_mode', src/lib/ai/daily-cap.ts): while it is on, step 4 counts without
+// refusing for a profile that carries no child's words, and a text call gets the profile's max_output_tokens as saved.
+// Slice 0: it lifts nothing that protects a child: the minors check, the safety pre-check and a child's caps always hold.
 //
 // `db` is the caller's family_app client, inside withFamilyContext. The answer is data, never code: callers parse it
 // against their schema and drop anything outside it. The key opened in 3 lives only inside the prepared call (a closure,
@@ -395,8 +395,8 @@ async function gateChain(db: Sql, profile: AiProfile, row: ProfileRow, chain: Li
     // Every provider in the chain must be cleared in Control (C368: the founder's switch is the one gate). A text
     // provider needs its adapter (as before); a provider with no speech adapter is not refused for that alone: it is
     // skipped at step 3.
-    // Testing mode reads every provider as cleared; the founder's switch in Control keeps its own value for later.
-    const cleared = chain.every((l) => (testing || providers.get(l.provider)?.cleared_for_minors === true) && (capability !== 'text' || capableAdapter(profile.id, l.provider, env) !== null));
+    // Slice 0: testing mode no longer reads an uncleared provider as cleared for a profile that carries a child's words.
+    const cleared = chain.every((l) => providers.get(l.provider)?.cleared_for_minors === true && (capability !== 'text' || capableAdapter(profile.id, l.provider, env) !== null));
     if (!cleared) return { ok: false, reason: 'not_cleared_for_minors' };
   }
   // The capability check (G1, C369), on the whole chain: a provider whose adapter lacks what the profile needs is a
@@ -445,8 +445,6 @@ export async function profileReady(db: Sql, ctx: AiContext, profileId: ProfileId
   const profile = profileById(profileId);
   if (!profile) return 'failed';
   const testing = await testingModeOn(db);
-  // Testing mode skips the safety pre-check, so it never stands in a child's way.
-  if (testing && profile.id === 'family.moderation') return 'ready';
   const checked = await checkProfile(db, ctx, profileId, profile.capability, env, testing);
   if (!checked.ok) return checked.reason;
   const find = (p: string) => capableAdapter(profile.id, p, env);
@@ -454,10 +452,9 @@ export async function profileReady(db: Sql, ctx: AiContext, profileId: ProfileId
   return usable.length > 0 ? 'ready' : 'not_switched_on';
 }
 
-// The family's daily requests left today (Control's cap less what the account has used); 0 when the setting is missing;
-// uncapped while testing mode is on.
+// The family's daily requests left today (Control's cap less what the account has used); 0 when the setting is missing.
+// Slice 0: testing mode no longer lifts it.
 export async function dailyRequestsLeft(db: Sql, accountId: string, day: string): Promise<number> {
-  if (await testingModeOn(db)) return UNCAPPED_LEFT;
   const limit = await dailyLimit(db);
   if (limit === null || !UUID.test(accountId) || !DAY.test(day)) return 0;
   return Math.max(0, limit - (await dailyRequestsUsed(db, accountId, day)));
@@ -470,8 +467,8 @@ const isTutorTextTurn = (profile: AiProfile, ctx: AiContext): ctx is AiContext &
 // 4. The family's daily cap, counted before the request leaves.
 async function takeCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link, testing: boolean): Promise<boolean> {
   if (profile.audience !== 'family' || profile.besideCall) return true;
-  // Testing mode: the request is counted, never refused.
-  if (testing) {
+  // Testing mode counts and never refuses, except for a profile that carries a child's words: its caps always hold.
+  if (testing && !profile.carriesChildWords) {
     await countDailyRequest(db, ctx.accountId, ctx.day);
     if (isTutorTextTurn(profile, ctx)) await takeTextTurn(db, ctx.accountId, ctx.childId, ctx.day, null);
     return true;
@@ -500,8 +497,8 @@ async function takeCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link,
 // 4, for a line to speak: the family's voice allowance in characters (C388) instead of a request place.
 async function takeVoiceCap(db: Sql, ctx: AiContext, profile: AiProfile, first: Link, chars: number, testing: boolean): Promise<boolean> {
   if (profile.audience !== 'family') return true;
-  // Testing mode: the characters are counted, never refused.
-  if (testing) return countVoiceChars(db, ctx.accountId, ctx.day, chars);
+  // As above: a child's voice allowance always holds.
+  if (testing && !profile.carriesChildWords) return countVoiceChars(db, ctx.accountId, ctx.day, chars);
   const limit = await voiceCharLimit(db);
   if (limit === null || !(await takeVoiceChars(db, ctx.accountId, ctx.day, chars, limit))) {
     await count(db, ctx.day, profile.id, first, { capRefusals: 1 });
@@ -985,9 +982,7 @@ export async function prepareModeration(db: Sql, ctx: AiContext, replyProfile: P
 async function moderationRun(db: Sql, ctx: AiContext, replyProfile: ProfileId | null, run: Run): Promise<ModerationReady> {
   const env = process.env;
   const testing = await testingModeOn(db);
-  // Testing mode skips the safety pre-check: nothing is sent, nothing is counted, every check reads as safe. Try it
-  // still calls the provider (the founder asked to see it answer), with the minors check read as testing reads it.
-  if (testing && run.source === 'live') return { ok: true, moderation: { check: async () => ({ safe: true, categories: [] }), record: async () => {} } };
+  // Slice 0: the safety pre-check runs whether or not testing mode is on.
   const checked = await checkProfile(db, ctx, 'family.moderation', 'moderation', env, testing);
   if (!checked.ok) return checked;
   const { profile, row, chain, providers } = checked;

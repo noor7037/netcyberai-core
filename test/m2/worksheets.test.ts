@@ -90,10 +90,13 @@ describe('worksheets, end to end', () => {
 
   it('lists the cached items sealed, and answering one records an attempt', async () => {
     await insertResponse(TOPIC, 'v1', blocks({ check: [item('c1'), item('c2')], practice: [item('p1', 'Question c1?'), item('p2')] }));
+    // Slice 0: an AI-made response makes no sheet; once a person has checked it, it does.
+    expect(await (await R.worksheet.GET(get(TOPIC, child))).json()).toEqual({ state: 'none' });
+    await db.pg.query(`update content.responses set status = 'checked', checked_by = 'f7000000-0000-4000-8000-0000000000f1', checked_at = now() where prompt_version = 'v1'`);
     const res = await R.worksheet.GET(get(TOPIC, child));
     expect(res.status).toBe(200);
     const ws = await res.json();
-    expect(ws).toMatchObject({ state: 'ok', label: 'ai_made', title: 'Rational numbers', topicKey: TOPIC });
+    expect(ws).toMatchObject({ state: 'ok', label: 'checked', title: 'Rational numbers', topicKey: TOPIC });
     // c1, c2, p2: the practice repeat of c1's question is dropped.
     expect(ws.items.map((i: { question: string }) => i.question)).toEqual(['Question c1?', 'Question c2?', 'Question p2?']);
     expect(Object.keys(ws.items[0]).sort()).toEqual(['id', 'options', 'question', 'token']);
@@ -111,22 +114,17 @@ describe('worksheets, end to end', () => {
     expect((await db.pg.query(`select free_subject from family.children where child_id = $1`, [CHILD])).rows[0].free_subject).toBe('mathematics');
   });
 
-  it('a checked response comes before an AI-made one, and a withdrawn one never', async () => {
-    await insertResponse(TOPIC, 'v2', blocks({ check: [item('k1', 'Checked question?')], practice: [] }), 'checked');
+  it('only checked responses make a sheet: an AI-made one never adds to it, and a withdrawn one never', async () => {
+    await insertResponse(TOPIC, 'v2', blocks({ check: [item('k1', 'AI-made question?')], practice: [] }));
     let ws = await (await R.worksheet.GET(get(TOPIC, child))).json();
-    // The checked response's item first, then the AI-made ones (so the sheet is not called checked).
-    expect(ws.items.map((i: { question: string }) => i.question)).toEqual(['Checked question?', 'Question c1?', 'Question c2?', 'Question p2?']);
-    expect(ws.label).toBe('ai_made');
-    await db.pg.query(`update content.responses set status = 'withdrawn', checked_by = null where prompt_version = 'v2'`);
+    expect(ws.items.map((i: { question: string }) => i.question)).toEqual(['Question c1?', 'Question c2?', 'Question p2?']);
+    expect(ws.label).toBe('checked');
+    // The checked one withdrawn: the AI-made one left is not served, so there is no sheet.
+    await db.pg.query(`update content.responses set status = 'withdrawn', checked_by = null, checked_at = null where prompt_version = 'v1'`);
+    expect(await (await R.worksheet.GET(get(TOPIC, child))).json()).toEqual({ state: 'none' });
+    await db.pg.query(`update content.responses set status = 'checked', checked_by = 'f7000000-0000-4000-8000-0000000000f1', checked_at = now() where prompt_version = 'v1'`);
     ws = await (await R.worksheet.GET(get(TOPIC, child))).json();
     expect(ws.items.length).toBe(3);
-    await db.pg.query(`update content.responses set status = 'withdrawn'`);
-    expect(await (await R.worksheet.GET(get(TOPIC, child))).json()).toEqual({ state: 'none' });
-    await db.pg.query(`update content.responses set status = 'ai_made' where prompt_version = 'v1'`);
-    // Only checked responses make a "checked" sheet.
-    await db.pg.query(`update content.responses set status = 'checked', checked_by = 'f7000000-0000-4000-8000-0000000000f1', checked_at = now() where prompt_version = 'v1'`);
-    expect(await (await R.worksheet.GET(get(TOPIC, child))).json()).toMatchObject({ label: 'checked' });
-    await db.pg.query(`update content.responses set status = 'ai_made', checked_by = null, checked_at = null where prompt_version = 'v1'`);
   });
 
   it('a subject that is not the child’s free one is refused; an unknown key is not found', async () => {

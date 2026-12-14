@@ -111,6 +111,12 @@ beforeAll(async () => {
       values ('f5000000-0000-4000-8000-0000000000d1', '${VERSION}', 'cbse.c9.mathematics.u1.ch01', 1, 'Number System', 'https://cbseacademic.nic.in/', '4', '2026-10-21');
     insert into content.topics (version_id, chapter_id, topic_key, position, title_en, source_url, source_page, checked_on)
       values ('${VERSION}', 'f5000000-0000-4000-8000-0000000000d1', '${TOPIC}', 1, 'Rational numbers', 'https://cbseacademic.nic.in/', '4', '2026-10-21');
+    -- A published lesson text (made up): the tutor answers only where the library has something to answer from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.mathematics.u1.ch01', 1, 'mathematics', 'CBSE', 9, 'Number System', 'संख्या पद्धति', '{"en": [{"type": "explanation", "title": "Number System", "idea": "Rational numbers are numbers that can be written as a fraction. A prime number has exactly two factors. Adding six and six gives twelve, and equal sums are equal. A circle is the set of points at one distance from a centre. Rational numbers, primes, sums, sets, circles and equal values are the words of this chapter.", "paragraphs": ["Rational numbers, prime numbers, sums, sets, circles, fractions and equal values."], "example": "6 + 6 = 12", "steps": ["Add"], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', 'f5000000-0000-4000-8000-0000000000f1', 'f5000000-0000-4000-8000-0000000000f1', now(), 'f5000000-0000-4000-8000-0000000000f1', now());
+    -- Made-up lesson text holding the words the subject tests ask about, so those questions reach the subject rules.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.science.u9.ch99', 1, 'science', 'CBSE', 9, 'Test words', 'परीक्षा', '{"en": [{"type": "explanation", "title": "Test words", "idea": "Momentum is mass times velocity. Ice floats on water. A ledger and a balance sheet are accountancy words. Tell me a joke about cricket. Ramayana kisne likhi? Barf paani par kyon tairti hai? 6 aur 6 kitne hote hain?", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', 'f5000000-0000-4000-8000-0000000000f1', 'f5000000-0000-4000-8000-0000000000f1', now(), 'f5000000-0000-4000-8000-0000000000f1', now());
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' }), ncf_child: CHILD };
@@ -125,6 +131,16 @@ afterAll(async () => {
 const post = (path: string, body: unknown, j: Record<string, string>) =>
   new NextRequest(`http://localhost${path}`, { method: 'POST', headers: { 'content-type': 'application/json', cookie: Object.entries(j).map(([k, v]) => `${k}=${v}`).join('; ') }, body: JSON.stringify(body) });
 const events = async (res: Response) => (await res.text()).trim().split('\n').map((l) => JSON.parse(l));
+
+describe('no lesson text, no lesson', () => {
+  it('a question the library cannot answer from is refused, and the model is not asked', async () => {
+    const before = ai.calls.length;
+    const ev = await events(await R.understand.POST(post('/api/family/understand', { kind: 'question', text: 'Who won the cricket match yesterday?', subject: 'mathematics' }, jar)));
+    expect(ev.filter((e) => e.t === 'block')).toEqual([]);
+    expect(ev.at(-1)).toMatchObject({ t: 'refused', reason: 'not_found' });
+    expect(ai.calls.length).toBe(before);
+  });
+});
 
 describe('Understand, end to end', () => {
   it('streams checked blocks, never an answer, and keeps a complete topic response as AI-made', async () => {
@@ -144,11 +160,12 @@ describe('Understand, end to end', () => {
     expect(ai.calls[0].system).toMatch(/Hinglish/);
   });
 
-  it('serves the same topic from the library next time, without asking the AI', async () => {
+  it('serves a topic from the library only once it is checked; an AI-made one is never served to the next child', async () => {
     const before = ai.calls.length;
-    const ev = await events(await R.understand.POST(post('/api/family/understand', { kind: 'topic', key: TOPIC }, jar)));
-    expect(ev[0]).toMatchObject({ t: 'meta', cached: true, label: 'ai_made' });
-    expect(ai.calls.length).toBe(before);
+    ai.lines = [...GOOD.map((g) => JSON.stringify(g))];
+    const next = await events(await R.understand.POST(post('/api/family/understand', { kind: 'topic', key: TOPIC }, jar)));
+    expect(next[0]).toMatchObject({ t: 'meta', cached: false });
+    expect(ai.calls.length).toBeGreaterThan(before);
     await db.pg.query(`update content.responses set status = 'checked', checked_by = 'f5000000-0000-4000-8000-0000000000f1', checked_at = now()`);
     const checked = await events(await R.understand.POST(post('/api/family/understand', { kind: 'topic', key: TOPIC }, jar)));
     expect(checked[0]).toMatchObject({ t: 'meta', label: 'checked' });
@@ -166,10 +183,12 @@ describe('Understand, end to end', () => {
       expect(ev[0]).toMatchObject({ t: 'meta', cached: true });
       expect(ev.at(-1)).toEqual({ t: 'done', complete: true, missing: [], cut: false });
       expect(JSON.stringify(ev)).not.toContain('Think of pairs');
-      // A subject not yet claimed (drawing a page never claims one), another subject, or another style: the phone asks.
+      // A subject not yet claimed (drawing a page never claims one), or another subject: the phone asks.
       expect(await libraryResponse(c, { accountId: ACCOUNT, child: { ...child, freeSubject: null } }, line)).toBeNull();
       expect(await libraryResponse(c, { accountId: ACCOUNT, child: { ...child, freeSubject: 'science' } }, line)).toBeNull();
-      expect(await libraryResponse(c, { accountId: ACCOUNT, child: { ...child, style: 'en' } }, line)).toBeNull();
+      // Slice 0: only checked responses are served, so a checked one of another style is served (the child's own style
+      // first), as a "checked explanations only" subject always did (C300), rather than nothing.
+      expect((await libraryResponse(c, { accountId: ACCOUNT, child: { ...child, style: 'en' } }, line))?.[0]).toMatchObject({ t: 'meta', label: 'checked' });
     });
     expect(ai.calls.length).toBe(before);
   });
@@ -228,6 +247,8 @@ describe('Understand, end to end', () => {
         values ('${v}', 'ST-MH', 9, 'mathematics', '2026-27', 1, 'published', 'everyone', 'repository', 'test', 'f5000000-0000-4000-8000-0000000000f1', now());
       insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, source_url, source_page, checked_on)
         values ('f5000000-0000-4000-8000-0000000000d9', '${v}', 'st-mh.c9.mathematics.ch01', 1, 'Sets', 'https://example.org/', '1', '2026-10-22');
+      insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+        values ('st-mh.c9.mathematics.ch01', 1, 'mathematics', 'ST-MH', 9, 'Sets', 'समुच्चय', '{"en": [{"type": "explanation", "title": "Sets", "idea": "A set is a well defined collection of objects. Sets are written in braces.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', 'f5000000-0000-4000-8000-0000000000f1', 'f5000000-0000-4000-8000-0000000000f1', now(), 'f5000000-0000-4000-8000-0000000000f1', now());
       insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code, free_subject)
         values ('${kid}', '${ACCOUNT}', 'Sai', 9, 'STATE', 'en', 'en', 'IN-MH', 'mathematics');
     `);
@@ -407,5 +428,79 @@ describe('the tutor window’s questions (C375)', () => {
     expect(sib).toMatchObject([{ t: 'refused', reason: 'not_found' }]);
     expect(ai.calls.length).toBe(before);
     expect((await R.understand.POST(post('/api/family/understand', { kind: 'question', text: 'What is this?', tutor: { subject: 'cooking' } }, jar))).status).toBe(400);
+  });
+});
+
+// Slice 0, the evidence gate, read at the resolver: what counts as something to teach from.
+describe('the evidence gate', () => {
+  const resolve = async (input: Record<string, unknown>) => {
+    const { prepareResolve, isNoLesson, settleNoLesson } = await import('@/lib/family/resolver');
+    const { withFamilyContext } = await import('@/lib/family/db');
+    const { listChildren } = await import('@/lib/family/children');
+    const emitted: { t: string; reason?: string }[] = [];
+    const prepared = await withFamilyContext({ accountId: ACCOUNT, tokenVersion: 0 }, async (c) => {
+      const child = (await listChildren(c, ACCOUNT)).find((x) => x.childId === CHILD)!;
+      const ctx = { accountId: ACCOUNT, child, childFirstNames: [], parentEmail: 'understand@example.org', day: '2026-12-14', refusalWords: (k: string) => k };
+      return prepareResolve(c, ctx as never, { kind: 'question', subject: null, ...input } as never, null, (e) => emitted.push(e as never));
+    });
+    // A refused question's safety check, made as the route makes it: after the transaction.
+    if (isNoLesson(prepared)) {
+      await settleNoLesson(prepared, (e) => emitted.push(e as never), (fn) => withFamilyContext({ accountId: ACCOUNT, tokenVersion: 0 }, fn as never));
+      return { pending: null, emitted };
+    }
+    return { pending: prepared, emitted };
+  };
+  const NOTHING = 'Who won the cricket match yesterday?';
+
+  it('a scope that only says where the window was opened is not evidence: refused, the model not asked', async () => {
+    const before = ai.calls.length;
+    const meta = await resolve({ text: NOTHING, scope: { about: 'mathematics (Class 9)', text: 'The child opened the tutor from the Study page of mathematics, Class 9.', labs: [], grounded: false } });
+    expect(meta.pending).toBeNull();
+    expect(meta.emitted).toEqual([{ t: 'refused', reason: 'not_found', message: 'fam.understand.noLesson' }]);
+    // A scope with no flag at all is read the same way: only buildScope says a scope carries lesson text.
+    const bare = await resolve({ text: NOTHING, scope: { about: 'x', text: 'Rational numbers are fractions.', labs: [] } });
+    expect(bare.pending).toBeNull();
+    expect(ai.calls.length).toBe(before);
+  });
+
+  it('the window, opened from the Study page, sends a scope that is not evidence (end to end)', async () => {
+    const before = ai.calls.length;
+    const { en } = await import('@/lib/i18n/messages/en');
+    const ev = await events(await R.understand.POST(post('/api/family/understand', { kind: 'question', text: NOTHING, tutor: { subject: 'mathematics', where: { kind: 'study_subject', key: 'mathematics' } } }, jar)));
+    expect(ev.filter((e) => e.t === 'block')).toEqual([]);
+    expect(ev.at(-1)).toMatchObject({ t: 'refused', reason: 'not_found', message: en['fam.understand.noLesson'] });
+    expect(ai.calls.length).toBe(before);
+  });
+
+  it('a scope carrying our own published lesson text (grounded) is answered from it', async () => {
+    const r = await resolve({ text: NOTHING, scope: { about: 'Number System', text: 'Class 9 mathematics, chapter "Number System". Rational numbers are fractions.', labs: [], grounded: true } });
+    expect(r.emitted.filter((e) => e.t === 'refused')).toEqual([]);
+    expect(r.pending).not.toBeNull();
+  });
+
+  it('a follow-up after the child switched chapter is searched on the earlier question, so it still has its passages', async () => {
+    const memory = { summary: null, turns: [{ role: 'child', text: 'What are rational numbers?' }, { role: 'tutor', text: 'Rational numbers can be written as a fraction.' }] };
+    // The chapter now open (the made-up test chapter) has none of these words; the earlier question's chapter has.
+    const r = await resolve({ text: 'samajh nahi aaya', chapterKey: 'cbse.c9.science.u9.ch99', memory });
+    expect(r.emitted.filter((e) => e.t === 'refused')).toEqual([]);
+    expect(r.pending?.teach?.passages.map((p) => p.chapterKey)).toContain('cbse.c9.mathematics.u1.ch01');
+    // The same words with no earlier turn have nothing to teach from.
+    const alone = await resolve({ text: 'samajh nahi aaya', chapterKey: 'cbse.c9.science.u9.ch99' });
+    expect(alone.pending).toBeNull();
+    expect(alone.emitted.at(-1)).toMatchObject({ t: 'refused', reason: 'not_found' });
+    // A plain follow-up that points back ("and why is that?") is searched the same way.
+    const back = await resolve({ text: 'and why is that?', chapterKey: 'cbse.c9.science.u9.ch99', memory });
+    expect(back.pending?.teach?.passages.map((p) => p.chapterKey)).toContain('cbse.c9.mathematics.u1.ch01');
+  });
+
+  it('a new question typed in the same chat borrows no earlier lesson: it is refused', async () => {
+    const memory = { summary: null, turns: [{ role: 'child', text: 'What are rational numbers?' }, { role: 'tutor', text: 'Rational numbers can be written as a fraction.' }] };
+    for (const text of [NOTHING, 'Who won this match?', 'Is it raining today?', 'क्रिकेट मैच किसने जीता, वहाँ कौन था?']) {
+      const r = await resolve({ text, memory });
+      expect(r.pending, text).toBeNull();
+      expect(r.emitted.at(-1), text).toMatchObject({ t: 'refused', reason: 'not_found' });
+    }
+    // A reply with no words of its own does borrow it.
+    for (const text of ['can you show it with an example?', 'aur kyun?', 'इसका मतलब क्या है?']) expect((await resolve({ text, memory })).pending, text).not.toBeNull();
   });
 });

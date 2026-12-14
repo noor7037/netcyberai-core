@@ -12,7 +12,8 @@ import { agentNoPreview } from './ctx';
 import { catalogEntry, normalizeEndpoint, type Auth } from './call';
 import { checkPlan, MAX_STEPS, readSteps } from './engine';
 import { MODULES, catalogFor, systemPrompt } from './prompt';
-import { bookFromJson, bookToJson, hideKnownNames, newNameBook, redact, restoreNames, type NameBook } from './redact';
+import { sealRequest } from './outbound';
+import { bookFromJson, bookToJson, dropRefs, errorForModel, hideKnownNames, newNameBook, redact, resolveRefs, restoreNames, scrub, UnknownReference, type NameBook } from './redact';
 import type { DryRun, Step, StepResult } from './types';
 
 // One turn of the school agent (C546, C549): the person's message (and any photos), the model's rounds of asking for
@@ -121,7 +122,7 @@ async function history(db: PoolClient, claims: SessionClaims): Promise<{ context
     book.byToken.set(t, n);
     book.byName.set(n, t);
   }
-  const lines = rows.reverse().map((r: Record<string, unknown>) => `${r.role === 'person' ? 'Person' : 'You'}: ${String(r.body).slice(0, 600)}`);
+  const lines = rows.reverse().map((r: Record<string, unknown>) => `${r.role === 'person' ? 'Person' : 'You'}: ${dropRefs(String(r.body).replace(/I could not make this work: [\s\S]*?Nothing was changed\./g, 'I could not make this work. Nothing was changed.')).slice(0, 600)}`);
   return { context: lines.join('\n'), book };
 }
 
@@ -139,8 +140,8 @@ async function raiseTicket(claims: SessionClaims, asked: string, faults: StepRes
   const entry = catalogEntry(first.endpoint);
   const body = [
     'The school assistant found a problem in the app while doing a task, and raised this ticket by itself.',
-    `What was asked: ${hideKnownNames(asked, book).slice(0, 400)}`,
-    ...faults.slice(0, 5).map((f) => `Action: ${f.endpoint}; answer ${f.status}; ${hideKnownNames(String(redact(f.error ?? '', book)), book)}`),
+    `What was asked: ${dropRefs(scrub(asked, book)).slice(0, 400)}`,
+    ...faults.slice(0, 5).map((f) => `Action: ${f.endpoint}; answer ${f.status}; ${dropRefs(scrub(String(f.error ?? ''), book))}`),
   ].join('\n');
   try {
     const r = await inSchool(claims, (db) =>
@@ -200,7 +201,7 @@ export async function agentTurn(
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     emit({ type: 'status', key: 'thinking' });
-    const ai = await streamText(perQueryDb(claims), { accountId: claims.schoolId as string, childFirstNames: [], day: today }, 'school_agent.plan', { system, messages, maxTokens: 4000, responseFormat: 'json' });
+    const ai = await streamText(perQueryDb(claims), { accountId: claims.schoolId as string, childFirstNames: [], day: today }, 'school_agent.plan', sealRequest(system, messages, book));
     if (!ai.ok) {
       if (ai.reason === 'not_capable' && images.length) {
         return { say: 'I cannot read photos yet: the assistant’s current AI cannot see pictures. Type the details instead, or ask SchoolingRoot to switch on photo reading.', requestId: null, plan: null, run: null, refused: 'no_photos' };
@@ -216,11 +217,20 @@ export async function agentTurn(
     }
     say = typeof out.say === 'string' ? out.say : '';
     if (typeof out.question === 'string' && out.question.trim()) say = say ? `${say}\n${out.question}` : out.question;
-    links = safeLinks(out.links).length ? safeLinks(out.links) : links;
-
     const modules = Array.isArray(out.modules) ? out.modules.filter((m): m is string => typeof m === 'string' && MODULES.some((x) => x.module === m)).slice(0, 4) : [];
-    const reads = asSteps(out.reads).slice(0, 8);
-    const planSteps = out.plan && typeof out.plan === 'object' ? asSteps((out.plan as Record<string, unknown>).steps) : [];
+    let reads: Step[];
+    let planSteps: Step[];
+    try {
+      reads = asSteps(resolveRefs(out.reads, book)).slice(0, 8);
+      planSteps = out.plan && typeof out.plan === 'object' ? asSteps(resolveRefs((out.plan as Record<string, unknown>).steps, book)) : [];
+      const given = safeLinks(resolveRefs(out.links, book));
+      links = given.length ? given : links;
+    } catch (err) {
+      if (!(err instanceof UnknownReference)) throw err;
+      say = '';
+      messages.push({ role: 'user', content: 'UNKNOWN REFERENCE: you used a reference you were never given. Nothing was run. Read the data again and use only what it shows.' });
+      continue;
+    }
     const help = typeof out.help === 'string' && out.help.trim() ? out.help.trim().slice(0, 200) : '';
 
     // A plan or read naming a route that is not listed goes back to the model at once, with what it should look at.
@@ -254,7 +264,7 @@ export async function agentTurn(
         continue;
       }
       const failed = run.steps.find((s) => !s.ok);
-      messages.push({ role: 'user', content: `PLAN CHECK FAILED at step ${run.steps.length} (${failed?.endpoint}): status ${failed?.status}, ${hideKnownNames(String(redact(failed?.error ?? '', book)), book)}. Answer: ${clip(redact(failed?.answer, book))}. ${failed && isPlatformFault(failed) ? 'This is a fault in the app itself, not your plan: SchoolingRoot will be told. Try another way if there is one; otherwise tell the person plainly.' : 'Fix the plan (read more if needed) and send it again.'}` });
+      messages.push({ role: 'user', content: `PLAN CHECK FAILED at step ${run.steps.length} (${failed?.endpoint}): status ${failed?.status}, ${errorForModel(failed?.error)}. Answer: ${clip(redact(failed?.answer, book, catalogEntry(failed?.endpoint ?? '')?.module))}. ${failed && isPlatformFault(failed) ? 'This is a fault in the app itself, not your plan: SchoolingRoot will be told. Try another way if there is one; otherwise tell the person plainly.' : 'Fix the plan (read more if needed) and send it again.'}` });
       continue;
     }
     if (modules.length === 0 && reads.length === 0 && !help) {
@@ -286,7 +296,7 @@ export async function agentTurn(
       emit({ type: 'status', key: 'reading', detail: reads.map((r) => r.endpoint.replace(/^GET /, '')).join(', ') });
       const results = await readSteps(claims, reads, auth);
       faults.push(...results.filter(isPlatformFault));
-      parts.push(`READ RESULTS:\n${results.map((r, i) => `${i + 1}. ${r.endpoint} → ${r.status}${r.error ? ` (${hideKnownNames(String(redact(r.error, book)), book)})` : ''}: ${clip(redact(r.answer, book))}`).join('\n')}`);
+      parts.push(`READ RESULTS:\n${results.map((r, i) => `${i + 1}. ${r.endpoint} → ${r.status}${r.error ? ` (${errorForModel(r.error)})` : ''}: ${clip(redact(r.answer, book, catalogEntry(r.endpoint)?.module))}`).join('\n')}`);
     }
     messages.push({ role: 'user', content: parts.join('\n\n') });
   }
@@ -302,6 +312,7 @@ export async function agentTurn(
   if (ticket) say = `${say}\n\nSomething in the app itself is not working, so I raised ticket ${ticket} with the SchoolingRoot team. They will fix it.`;
   else if (faults.length) say = `${say}\n\nSomething in the app itself is not working. Please raise a ticket from Help so the SchoolingRoot team can fix it.`;
 
+  say = dropRefs(say);
   emit({ type: 'status', key: 'saving' });
   const requestId = await inSchool(claims, async (db) => {
     let id: string | null = null;

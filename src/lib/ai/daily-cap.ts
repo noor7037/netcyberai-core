@@ -63,10 +63,9 @@ export async function giveVoiceCharsBack(db: Sql, accountId: string, day: string
   await db.query(`update family.ai_daily set voice_chars = greatest(voice_chars - $3::int, 0) where account_id = $1::uuid and day = $2::date`, [accountId, day, chars]);
 }
 
-// The characters left for this account today (a screen says the phone's voice reads before the first line is asked);
-// uncapped while testing mode is on.
+// The characters left for this account today (a screen says the phone's voice reads before the first line is asked).
+// Slice 0: testing mode no longer lifts it.
 export async function voiceCharsLeft(db: Sql, accountId: string, day: string): Promise<number> {
-  if (await testingModeOn(db)) return UNCAPPED_LEFT;
   const limit = await voiceCharLimit(db);
   if (limit === null) return 0;
   const { rows } = await db.query(`select voice_chars from family.ai_daily where account_id = $1::uuid and day = $2::date`, [accountId, day]);
@@ -76,9 +75,9 @@ export async function voiceCharsLeft(db: Sql, accountId: string, day: string): P
 // ---- testing mode (W8-AI) ------------------------------------------------------------------------------------------
 
 // The founder's one switch for the testing phase, Control's setting 'ai.testing_mode' ('on' or 'off'). On: no daily
-// request cap and no voice-characters cap (the counters below still count, nothing refuses), every enabled provider
-// read as cleared for children's words, the safety pre-check skipped and each profile's max_output_tokens used as
-// saved (src/lib/ai/platform.ts). It is switched off before the Play Store release. Anything but the exact 'on' reads
+// request cap for a profile that carries no child's words (the counters still count), and each profile's
+// max_output_tokens used as saved (src/lib/ai/platform.ts). Slice 0: it never lifts the minors check, the safety
+// pre-check or a child's caps. It is switched off before the Play Store release. Anything but the exact 'on' reads
 // as off, so a missing or damaged setting can only make the platform stricter, never looser.
 export const TESTING_MODE_SETTING = 'ai.testing_mode';
 

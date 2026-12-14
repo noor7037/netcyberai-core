@@ -2,7 +2,7 @@ import { activePromptVersion } from '@/lib/ai/platform';
 import { resolverPrompt } from '@/lib/ai/prompts/family.resolver';
 import { indiaDate } from '@/lib/time/india';
 import type { FamilyChild } from './children';
-import { generate, keep, prepareResolve, type ResolverEvent } from './resolver';
+import { generate, keep, isNoLesson, prepareResolve, type ResolverEvent } from './resolver';
 import { isSubject } from './subjects';
 
 // Explanations prepared before children ask (P1 slice 3, C300). NetCyberAI staff make, through the Concept Resolver,
@@ -132,7 +132,7 @@ export async function prepareNext(run: Run, by: { userId: string }, versionId: s
     if (!state || !v || !state.next) return { state, pending: null, want: null, outcome: null };
     const want = state.next;
     let outcome: PrepareOutcome | null = null;
-    const pending = await prepareResolve(
+    const prepared = await prepareResolve(
       db,
       { accountId: by.userId, child: childFor(v, want.language), childFirstNames: [], parentEmail: '', day: indiaDate(), refusalWords: (key) => key, preparing: { versionId } },
       { kind: want.kind, key: want.key },
@@ -142,6 +142,8 @@ export async function prepareNext(run: Run, by: { userId: string }, versionId: s
         else if (e.t === 'done') outcome = 'already';
       }
     );
+    // Staff preparing never meet the evidence gate (ctx.preparing), so a NoLesson cannot come back here.
+    const pending = isNoLesson(prepared) ? null : prepared;
     return { state, pending, want, outcome };
   });
   if (!first.state) return null;

@@ -10828,6 +10828,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.prepare.done': 'कुछ बाकी नहीं है। नई व्याख्याएँ नीचे की सूची में जाँचें।',
   'control.prepare.lineFailed': '{key} ({language}) पर रुका: {reason}। उसे ठीक करके फिर तैयार करें।',
   'control.prepare.failed': 'यह नहीं हुआ। अपने ऑथेंटिकेटर से साइन इन करके फिर कोशिश करें।',
+  'fam.understand.noLesson': 'इसका जाँचा हुआ पाठ अभी मेरे पास नहीं है। अपनी किताब का अध्याय खोलो, या मम्मी-पापा से इसे मँगवाने को कहो।',
   'fam.understand.notReady': 'यह व्याख्या अभी जाँची जा रही है। तब तक इसके बारे में अपना सवाल पूछें।',
   // p1 end
   // w2 begin

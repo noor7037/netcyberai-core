@@ -66,6 +66,9 @@ beforeAll(async () => {
       values ('fc000000-0000-4000-8000-0000000000d1', '${VERSION}', '${CHAPTER}', 1, 'Water', 'पानी', 'https://ncert.nic.in/', '1', '2026-10-22');
     insert into content.topics (version_id, chapter_id, topic_key, position, title_en, title_hi, source_url, source_page, checked_on)
       values ('${VERSION}', 'fc000000-0000-4000-8000-0000000000d1', '${TOPIC}', 1, 'Where water comes from', 'पानी कहाँ से आता है', 'https://ncert.nic.in/', '1', '2026-10-22');
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('${CHAPTER}', 1, 'evs', 'CBSE', 5, 'Water', 'पानी', '{"en": [{"type": "explanation", "title": "Water", "idea": "Water comes from rain, rivers and wells. Rain comes from clouds.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": [{"type": "explanation", "title": "पानी", "idea": "पानी बारिश, नदी और कुएँ से आता है।", "paragraphs": [], "example": "", "steps": [], "terms": []}]}'::jsonb, 'published', 'studio', '${STAFF}', '${STAFF}', now(), '${STAFF}', now());
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' }), ncf_child: CHILD };
