@@ -1,7 +1,7 @@
 import { Pool, PoolClient } from 'pg';
 import { databaseUrl } from './env';
 import type { SessionClaims } from './types';
-import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint } from '@/lib/agent/ctx';
+import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint, mcpDraft } from '@/lib/agent/ctx';
 
 let pool: Pool | null = null;
 function getPool(): Pool {
@@ -220,10 +220,13 @@ async function lockForAssistant(client: PoolClient, claims: SessionClaims): Prom
   ) {
     throw new SessionRevokedError('assistant grant ended');
   }
-  await client.query(`set local transaction_read_only = on`);
+  // Read only, except while drafting (docs/46): the check that is always rolled back, and the one insert of the draft.
+  if (!(claims.mcp?.scope === 'read draft' && mcpDraft.getStore())) await client.query(`set local transaction_read_only = on`);
   await client.query(`set local statement_timeout = '5s'`);
   await client.query(`set local lock_timeout = '1s'`);
   await client.query(`select set_config('app.channel', 'mcp', true)`);
+  // The grant making this call: an assistant's draft must name this grant and no other (agent_requests_mcp_draft_only).
+  await client.query(`select set_config('app.mcp_grant', $1, true)`, [claims.mcp?.grantId ?? '']);
 }
 
 // sessions is not tenant data and carries no RLS policy at all (see the

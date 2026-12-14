@@ -10,13 +10,38 @@ import type { SessionClaims } from '@/lib/auth/types';
 
 export const MCP_PATH = '/api/mcp';
 export const SCOPE = 'read';
+// Slice 2 (docs/46): 'draft' lets an assistant prepare a change that a person approves in the School app. A grant is
+// 'read draft' unless the assistant asked for read only.
+export const SCOPES: readonly string[] = ['read', 'draft'];
+export type GrantScope = 'read' | 'read draft';
+export const grantScope = (asked: string | null): GrantScope => (asked && asked.split(' ').filter(Boolean).every((s) => s === 'read') ? 'read' : 'read draft');
 // D2 (docs/45 §8): principal and office admin only, with the authenticator and a fresh step-up at consent.
 export const CONNECT_ROLES: readonly string[] = ['principal', 'school_admin'];
 export const CODE_TTL_SECONDS = 60;
 export const REFRESH_TTL_DAYS = 30;
 export const GRANT_TTL_DAYS = 90;
-// Slice 1 opens Claude's own connectors only: each address is matched exactly, character for character.
-export const REDIRECT_ALLOWLIST: readonly string[] = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'];
+// Return addresses, each matched exactly, character for character (docs/46 §2): Claude's two, and OpenAI's stable one
+// (offered only to a server that returns `iss`, as this one does).
+export const REDIRECT_ALLOWLIST: readonly string[] = [
+  'https://claude.ai/api/mcp/auth_callback',
+  'https://claude.com/api/mcp/auth_callback',
+  'https://chatgpt.com/connector_platform_oauth_redirect',
+];
+// An address on the person's own computer (RFC 8252 §7.3), as the Gemini CLI uses: only the /oauth/callback path, any
+// port, and only while the platform's mcp.loopback switch is on. It cannot prove which program asks, so the consent page
+// says the name is not checked.
+const LOOPBACK = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\]):([1-9][0-9]{0,4})\/oauth\/callback$/;
+export const isLoopback = (uri: string): boolean => {
+  const m = LOOPBACK.exec(uri);
+  return Boolean(m && Number(m[2]) <= 65535);
+};
+export type Switches = { drafts: boolean; loopback: boolean };
+export async function switches(db?: PoolClient): Promise<Switches> {
+  const read = async (c: PoolClient) => (await c.query(`select drafts, loopback from public.mcp_switches()`)).rows[0];
+  const r = db ? await read(db) : await withBackendConnection(read);
+  return { drafts: r?.drafts === true, loopback: r?.loopback === true };
+}
+const allowed = (uri: string, loopback: boolean) => REDIRECT_ALLOWLIST.includes(uri) || (loopback && isLoopback(uri));
 
 export const resourceUrl = (origin: string) => `${origin}${MCP_PATH}`;
 // The site's public address, worked out the same way on every OAuth and MCP route and on the consent page, so the
@@ -56,7 +81,8 @@ export async function findClient(clientId: string): Promise<McpClient | null> {
 export type Registration = { ok: true; client: McpClient } | { ok: false; error: 'invalid_redirect_uri' | 'invalid_client_metadata'; description: string };
 export async function registerClient(body: Record<string, unknown>): Promise<Registration> {
   const uris = body.redirect_uris;
-  if (!Array.isArray(uris) || uris.length < 1 || uris.length > 5 || !uris.every((u) => typeof u === 'string' && REDIRECT_ALLOWLIST.includes(u))) {
+  const { loopback } = await switches();
+  if (!Array.isArray(uris) || uris.length < 1 || uris.length > 5 || !uris.every((u) => typeof u === 'string' && allowed(u, loopback))) {
     return { ok: false, error: 'invalid_redirect_uri', description: 'only the listed assistant return addresses are accepted' };
   }
   const method = body.token_endpoint_auth_method ?? 'none';
@@ -87,7 +113,7 @@ export async function sweep(db: PoolClient): Promise<void> {
 }
 export const sweepNow = () => Math.random() < 0.01;
 
-export type AuthorizeRequest = { client: McpClient; redirectUri: string; codeChallenge: string; state: string | null };
+export type AuthorizeRequest = { client: McpClient; redirectUri: string; codeChallenge: string; state: string | null; scope: GrantScope; local: boolean };
 // Checks an authorize request. Until the client and its exact return address are known, nothing is sent anywhere: the
 // page shows the error ('show'). After that, errors go back to the assistant ('redirect'), as RFC 6749 §4.1.2.1 says.
 export type AuthorizeCheck =
@@ -107,7 +133,7 @@ export async function checkAuthorize(q: URLSearchParams, origin: string): Promis
   const client = await findClient(q.get('client_id') ?? '');
   if (!client) return { ok: false, show: 'unknown_client' };
   const redirectUri = q.get('redirect_uri') ?? '';
-  if (!client.redirectUris.includes(redirectUri) || !REDIRECT_ALLOWLIST.includes(redirectUri)) return { ok: false, show: 'bad_redirect' };
+  if (!client.redirectUris.includes(redirectUri) || !allowed(redirectUri, (await switches()).loopback)) return { ok: false, show: 'bad_redirect' };
   const state = q.get('state');
   const back = (error: string): AuthorizeCheck => ({ ok: false, redirect: errorRedirect(redirectUri, error, state, origin) });
   if (q.get('response_type') !== 'code') return back('unsupported_response_type');
@@ -115,10 +141,10 @@ export async function checkAuthorize(q: URLSearchParams, origin: string): Promis
   const challenge = q.get('code_challenge') ?? '';
   if (q.get('code_challenge_method') !== 'S256' || !CHALLENGE.test(challenge)) return back('invalid_request');
   const scope = q.get('scope');
-  if (scope && scope.split(' ').some((s) => s !== SCOPE)) return back('invalid_scope');
+  if (scope && scope.split(' ').some((s) => s && !SCOPES.includes(s))) return back('invalid_scope');
   const resource = q.get('resource');
   if (resource && resource !== resourceUrl(origin)) return back('invalid_target');
-  return { ok: true, request: { client, redirectUri, codeChallenge: challenge, state } };
+  return { ok: true, request: { client, redirectUri, codeChallenge: challenge, state, scope: grantScope(scope), local: isLoopback(redirectUri) } };
 }
 
 // After consent: the grant and a one-use code (60 seconds), in one transaction. Returns where the browser goes next.
@@ -128,9 +154,9 @@ export async function grantAndCode(claims: SessionClaims, request: AuthorizeRequ
     await db.query('begin');
     try {
       const { rows } = await db.query(
-        `insert into mcp_grants (user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at)
-         values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(days => $8)) returning grant_id`,
-        [claims.sub, claims.membershipId, claims.schoolId, claims.role, request.client.clientId, request.client.clientName, SCOPE, GRANT_TTL_DAYS]
+        `insert into mcp_grants (user_id, membership_id, school_id, role, client_id, client_name, scope, loopback, expires_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, now() + make_interval(days => $9)) returning grant_id`,
+        [claims.sub, claims.membershipId, claims.schoolId, claims.role, request.client.clientId, request.client.clientName, request.scope, request.local, GRANT_TTL_DAYS]
       );
       await db.query(
         `insert into mcp_auth_codes (code_hash, grant_id, client_id, redirect_uri, code_challenge, expires_at)
@@ -161,7 +187,7 @@ const liveIn = async (db: PoolClient, grantId: string): Promise<LiveGrant | null
 };
 
 // The grant as it stands now: null when it was revoked or ran out, the person or their membership changed, the school
-// is paused, or either switch is off.
+// is paused, either switch is off, or (for a grant made through the person's own computer) the loopback switch is off.
 export async function liveGrant(grantId: string): Promise<LiveGrant | null> {
   if (!/^[0-9a-f-]{36}$/.test(grantId)) return null;
   return withBackendConnection((db) => liveIn(db, grantId));
@@ -184,7 +210,7 @@ async function issue(db: PoolClient, grantId: string, grant: LiveGrant, origin: 
   );
   await db.query(`update mcp_grants set last_used_at = now() where grant_id = $1`, [grantId]);
   const access = await signMcpAccessToken({ grantId, userId: grant.userId, tokenVersion: grant.tokenVersion, audience: resourceUrl(origin) });
-  return { ok: true, body: { access_token: access, token_type: 'Bearer', expires_in: MCP_ACCESS_TTL_SECONDS, refresh_token: refresh, scope: SCOPE } };
+  return { ok: true, body: { access_token: access, token_type: 'Bearer', expires_in: MCP_ACCESS_TTL_SECONDS, refresh_token: refresh, scope: grant.scope === 'read' ? 'read' : 'read draft' } };
 }
 
 // authorization_code: the code is spent by the same statement that reads it, so it works once. A spent code shown
@@ -251,7 +277,7 @@ export async function recordCall(p: { grantId: string; schoolId: string; tool: s
   await withBackendConnection(async (db) => {
     await db.query(
       `insert into mcp_calls (grant_id, school_id, tool, routes, outcome, rows_sent, bytes_sent, ms) values ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [p.grantId, p.schoolId, p.tool, p.routes.slice(0, 5), p.outcome, p.rows, p.bytes, p.ms]
+      [p.grantId, p.schoolId, p.tool, p.routes.slice(0, 15), p.outcome, p.rows, p.bytes, p.ms]
     );
     await db.query(`update mcp_grants set last_used_at = now() where grant_id = $1`, [p.grantId]);
   });

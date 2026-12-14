@@ -49,5 +49,9 @@ if (!g[FETCH_GUARD] && typeof g.fetch === 'function') {
   g[FETCH_GUARD] = true;
 }
 
+// An assistant's draft (docs/46, Slice 2): set only by draftPlan around its rolled-back check and by saveDraft around
+// the one insert of the change request. Inside it, and only there, an assistant's transaction is not read only.
+export const mcpDraft = new AsyncLocalStorage<'check' | 'save'>();
+
 // The agent's own work never runs inside someone's Preview: its checks and its going live start from the live school.
 export const agentNoPreview = new AsyncLocalStorage<true>();

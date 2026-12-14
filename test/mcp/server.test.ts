@@ -71,11 +71,12 @@ describe('the door (test 1): only an MCP access token for this address', () => {
     expect(Object.keys(route).filter((k) => /^[A-Z]+$/.test(k))).toEqual(['POST']);
   });
 
-  it('tools: list, find, read, status, each marked read only; nothing approves', async () => {
+  it('tools: the reads are marked read only, the draft is not destructive; nothing approves', async () => {
     const r = await mcp(rpc('tools/list'), await accessFor(await grant(db)));
     const tools = r.json.result.tools as { name: string; annotations: { readOnlyHint: boolean; destructiveHint: boolean } }[];
-    expect(tools.map((t) => t.name).sort()).toEqual(['find', 'list', 'read', 'status']);
-    for (const t of tools) expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
+    expect(tools.map((t) => t.name).sort()).toEqual(['find', 'list', 'read', 'school_change_status', 'school_draft_change', 'write_routes']);
+    for (const t of tools) expect(t.annotations).toMatchObject({ readOnlyHint: t.name !== 'school_draft_change', destructiveHint: false });
+    expect(tools.map((t) => t.name).join(' ')).not.toMatch(/approve|live|apply/);
   });
 });
 
@@ -189,16 +190,26 @@ describe('no name spelled back by search (D1)', () => {
   });
 });
 
-describe('status: the person’s own change requests, read only', () => {
-  it('lists them with references, never another person’s; approving is not offered', async () => {
+describe('school_change_status: the change requests this connection drafted, read only', () => {
+  it('lists them with references, never another person’s, an in-app one or another connection’s; approving is not offered', async () => {
+    const helpers = await import('./helpers');
+    const g = await grant(db);
+    const other = await grant(db);
+    const draft = (grantId: string, title: string) =>
+      db.pg.exec(
+        `begin; select set_config('app.channel', 'mcp', true), set_config('app.mcp_grant', '${grantId}', true);
+         insert into agent_requests (school_id, title, steps, tier, diff_hash, created_by, created_role, status, channel, mcp_grant_id)
+           values ('${A}', '${title}', '[{"endpoint":"POST classes"}]', 1, repeat('a', 64), '${PRINCIPAL}', 'principal', 'ready', 'mcp', '${grantId}'); commit;`
+      );
+    await draft(g, 'Add 6-B for priya@example.com');
+    await draft(other, 'Another connection');
     await q(
       `insert into agent_requests (school_id, title, steps, tier, diff_hash, created_by, created_role) values
-        ($1, 'Add 6-B for priya@example.com', '[{"endpoint":"POST classes"}]', 1, repeat('b', 64), $2, 'principal'),
+        ($1, 'In the app', '[{"endpoint":"POST classes"}]', 1, repeat('b', 64), $2, 'principal'),
         ($1, 'Someone else', '[{"endpoint":"POST classes"}]', 1, repeat('c', 64), $3, 'school_admin')`,
-      [A, PRINCIPAL, (await import('./helpers')).OFFICE]
+      [A, PRINCIPAL, helpers.OFFICE]
     );
-    const g = await grant(db);
-    const v = value(await call('status', {}, await accessFor(g)));
+    const v = value(await call('school_change_status', {}, await accessFor(g)));
     expect(v.requests).toHaveLength(1);
     expect(Object.keys(v.requests[0]).sort()).toEqual(['applied_at', 'created_at', 'request', 'status', 'tier']);
     expect(JSON.stringify(v)).not.toMatch(/priya|Add 6-B/);

@@ -57,7 +57,7 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
   return (
     <Page>
       <WordsProvider words={pickWords(lang, STEP_UP_KEYS)}>
-        <ConsentCard w={consentWords(lang)} client={check.request.client.clientName} school={school} role={t(lang, `role.${session.role}` as MessageKey)} query={q.toString()} />
+        <ConsentCard w={consentWords(lang)} client={check.request.client.clientName} school={school} role={t(lang, `role.${session.role}` as MessageKey)} query={q.toString()} drafts={check.request.scope === 'read draft'} local={check.request.local} />
       </WordsProvider>
     </Page>
   );

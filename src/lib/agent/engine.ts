@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
-import { agentNoPreview, agentTx } from './ctx';
+import { agentNoPreview, agentTx, mcpDraft } from './ctx';
 import { callStep, catalogEntry, type Auth } from './call';
 import type { Change, DryRun, Step, StepResult, Tier } from './types';
 
@@ -128,6 +128,15 @@ export async function checkPlan(claims: SessionClaims, steps: readonly Step[], a
     throw err;
   }
   throw new Error('unreachable');
+}
+
+// An assistant's draft (docs/46): at most 15 steps, checked as the person in a transaction that is always rolled back.
+// Only here is an assistant's transaction read-write (mcpDraft), and only an assistant with the draft scope gets here.
+export const MAX_DRAFT_STEPS = 15;
+export async function draftPlan(claims: SessionClaims, steps: readonly Step[], auth: Auth): Promise<DryRun> {
+  if (claims.mcp?.scope !== 'read draft') throw new Error('assistant_cannot_draft');
+  if (steps.length === 0 || steps.length > MAX_DRAFT_STEPS) return { steps: [], changes: [], ok: false, hash: '0'.repeat(64), tier: 0 };
+  return mcpDraft.run('check', () => checkPlan(claims, steps, auth));
 }
 
 export type ApplyOutcome = { ok: true; run: DryRun } | { ok: false; why: 'failed' | 'changed_since_review'; run: DryRun };

@@ -1308,7 +1308,7 @@ const mcpOff = async () => {
 };
 const mcpConsent = async (page) => {
   await mcpOn();
-  const q = new URLSearchParams({ response_type: 'code', client_id: MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read' });
+  const q = new URLSearchParams({ response_type: 'code', client_id: MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read draft' });
   await page.goto(new URL(`/oauth/authorize?${q}`, page.url()).toString(), { waitUntil: 'networkidle' });
   await page.locator('[data-mcp-consent]').waitFor({ timeout: 20000 });
 };

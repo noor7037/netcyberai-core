@@ -49,6 +49,6 @@ describe('the Slice 1 migration', () => {
   });
 
   it('the change-request trigger is in place', async () => {
-    expect(await rows(`select tgname from pg_trigger where tgrelid = 'agent_requests'::regclass and not tgisinternal and tgname like '%mcp%'`)).toHaveLength(1);
+    expect(await rows(`select tgname from pg_trigger where tgrelid = 'agent_requests'::regclass and not tgisinternal and tgname = 'agent_requests_no_mcp_live'`)).toHaveLength(1);
   });
 });

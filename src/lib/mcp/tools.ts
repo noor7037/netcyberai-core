@@ -1,15 +1,18 @@
 import { CATALOG } from '@/lib/agent/catalog.generated';
 import { catalogEntry, type Auth } from '@/lib/agent/call';
-import { readSteps } from '@/lib/agent/engine';
+import { draftPlan, MAX_DRAFT_STEPS, readSteps } from '@/lib/agent/engine';
+import { mcpDraft } from '@/lib/agent/ctx';
 import { errorForModel, UnknownReference } from '@/lib/agent/redact';
 import type { CatalogEntry, Step } from '@/lib/agent/types';
 import { withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
+import { switches } from './oauth';
+import { LIMITS, overLimit } from './rate';
 import { encodeRef, forAssistant, openRefs } from './refs';
 
 // The staff MCP's tools (docs/45 §0, Slice 1): list, find, read and status, over the school agent's own route catalog.
-// Read only: `read` takes catalog GET routes only and runs them through readSteps (as the person, in a transaction
-// that is read only and always rolled back). There is no tool that approves anything, in any slice.
+// Reads: `read` takes catalog GET routes only and runs them through readSteps (as the person, in a transaction
+// that is read only and always rolled back). Drafts (Slice 2) are at the end. There is no tool that approves anything.
 
 export const MAX_READS = 5;
 export const MAX_ROWS = 25;
@@ -174,15 +177,15 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
   return { results: out, rows, bytes, routes: entries.filter(Boolean).map((e) => (e as CatalogEntry).id) };
 }
 
-// The person's own change requests, newest first: where each stands. Read only. No title: a title is free text the
+// The change requests this connection drafted, newest first: where each stands. Read only. No title: a title is free text the
 // agent wrote and may name a student (D1); the person reads it in the School app.
 export async function statusTool(ctx: { claims: SessionClaims; grantId: string }) {
   const rows = await withTenantContext(ctx.claims, async (db) =>
     (
       await db.query(
         `select request_id, status, tier, created_at, applied_at from agent_requests
-          where school_id = $1 and created_by = $2 order by created_at desc limit ${MAX_ROWS}`,
-        [ctx.claims.schoolId, ctx.claims.sub]
+          where school_id = $1 and created_by = $2 and channel = 'mcp' and mcp_grant_id = $3 order by created_at desc limit ${MAX_ROWS}`,
+        [ctx.claims.schoolId, ctx.claims.sub, ctx.grantId]
       )
     ).rows
   );
@@ -195,5 +198,151 @@ export async function statusTool(ctx: { claims: SessionClaims; grantId: string }
       applied_at: r.applied_at ? new Date(r.applied_at).toISOString() : null,
     })),
     note: 'Each request is read and approved only by a person in the School app.',
+  };
+}
+
+// ── Slice 2 (docs/46): drafts ────────────────────────────────────────────────────────────────────────────────────
+// Write routes an assistant may put in a draft: every catalog write route, except those that send or reach people,
+// make a login or a token, hold identity, statutory records or files, change a module's settings, or take a guardian
+// off a student. Payment recording, day attendance (C550) and Control were never in the catalog. Named by route id;
+// CLOSED_NET is the second net, as for reads.
+export const CLOSED_WRITES: ReadonlySet<string> = new Set([
+  'POST communication/messages/:logId/retry',
+  'POST exams/:examId/classes/:classId/tell-parents',
+  'POST exams/:examId/classes/:classId/outputs',
+  'POST exams/:examId/classes/:classId/certificates',
+  'POST staff/invitations',
+  'POST staff/invitations/:invitationId/resend',
+  'DELETE staff/invitations/:invitationId',
+  'POST staff/logins',
+  'POST recovery',
+  'DELETE compliance/disclosure/:itemId',
+  'DELETE compliance/qualifications/:userId',
+  'PATCH compliance/retention',
+  'POST compliance/form6',
+  'DELETE students/:studentId/guardians',
+  'POST students/:studentId/qr-token',
+  'POST qr-tokens/:tokenId/revoke',
+  'POST guardians/:parentId/students/:studentId/verification',
+  'POST documents/certificates',
+  'POST setup/master-sheet',
+  'PUT settings/:moduleId',
+]);
+export const ASSISTANT_WRITES: readonly CatalogEntry[] = CATALOG.filter((e) => e.method !== 'GET' && (e.tier === 1 || e.tier === 2) && !CLOSED_WRITES.has(e.id) && !CLOSED_NET.test(e.path));
+const WRITE_BY_ID = new Map(ASSISTANT_WRITES.map((e) => [e.id, e]));
+export const assistantWrite = (route: string): CatalogEntry | null => {
+  const e = catalogEntry(route);
+  return e ? (WRITE_BY_ID.get(e.id) ?? null) : null;
+};
+
+const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you' });
+export function writeRoutes(module?: string) {
+  const routes = ASSISTANT_WRITES.filter((e) => !module || e.module === module).map(describeWrite);
+  return { routes, note: routes.length ? undefined : 'no write route an assistant may draft in that module' };
+}
+
+export type DraftStep = { route: string; params?: Record<string, unknown>; query?: Record<string, unknown>; body?: Record<string, unknown> };
+export type DraftAsk = { title: string; summary?: string; steps: readonly DraftStep[] };
+const MAX_BODY_BYTES = 16 * 1024;
+const MAX_CHANGES_SHOWN = 40;
+
+type Refused = { ok: false; error: string; step?: number };
+// A step may carry an earlier step's answer forward as $N.field, but only an id ($N.class_id, $N.id). Any other field
+// is the route's raw answer, before redaction: copied into a written field (a fee head's name), it would come back to
+// the assistant in the draft's before → after and could carry a student's name or details out (D1).
+const STEP_REF = /^\s*\$\d+/;
+const ID_REF = /^\s*\$\d+(?:\.[A-Za-z0-9_]+)*\.(?:id|[A-Za-z0-9]+_id|[a-z][A-Za-z0-9]*Id)\s*$/;
+const onlyIdRefs = (v: unknown, depth = 0): boolean => {
+  if (depth > 8) return false;
+  if (typeof v === 'string') return !STEP_REF.test(v) || ID_REF.test(v);
+  if (Array.isArray(v)) return v.every((x) => onlyIdRefs(x, depth + 1));
+  if (v && typeof v === 'object') return Object.values(v).every((x) => onlyIdRefs(x, depth + 1));
+  return true;
+};
+function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; steps: Step[] } | Refused {
+  if (asked.length < 1 || asked.length > MAX_DRAFT_STEPS) return { ok: false, error: `a draft has 1 to ${MAX_DRAFT_STEPS} steps` };
+  const steps: Step[] = [];
+  for (const [i, s] of asked.entries()) {
+    const entry = assistantWrite(String(s.route ?? '')) ?? assistantRead(String(s.route ?? ''));
+    if (!entry) return { ok: false, step: i + 1, error: 'not a route an assistant may use in a draft; call write_routes or find' };
+    const query = asStrings(s.query);
+    if (Object.keys(query).some((k) => FREE_TEXT.has(k))) return { ok: false, step: i + 1, error: 'searching by typed text is not open to assistants; filter by class, status or date' };
+    const body = s.body && typeof s.body === 'object' && !Array.isArray(s.body) ? s.body : undefined;
+    if (![s.params, query, body].every((v) => onlyIdRefs(v))) return { ok: false, step: i + 1, error: 'an earlier step’s answer may be used only for an id ($N.id or $N.…_id); give other values yourself' };
+    if (body && Buffer.byteLength(JSON.stringify(body)) > MAX_BODY_BYTES) return { ok: false, step: i + 1, error: 'that step sends too much; split the change' };
+    try {
+      steps.push({ endpoint: entry.id, params: openRefs(grantId, asStrings(s.params)), query: openRefs(grantId, query), ...(body ? { body: openRefs(grantId, body) } : {}) });
+    } catch (err) {
+      if (!(err instanceof UnknownReference)) throw err;
+      return { ok: false, step: i + 1, error: 'unknown reference: use a ref_ from an earlier answer of this connection' };
+    }
+  }
+  if (!steps.some((s) => assistantWrite(s.endpoint))) return { ok: false, error: 'a draft changes something: at least one step must be a write route' };
+  return { ok: true, steps };
+}
+
+const clipText = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+// A summary keeps its line breaks (the School app shows them); other control characters go.
+const clipLines = (v: unknown, max: number) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
+
+// Drafts a change: checks it as the person (rolled back, nothing kept or sent), then saves it as a change request
+// waiting in the School app. The assistant gets what would change, students as [S…] codes, the link where a person
+// approves it, and the request's reference for school_change_status. It never approves anything.
+export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantId: string; origin: string }, ask: DraftAsk) {
+  if (ctx.claims.mcp?.scope !== 'read draft') return { ok: false as const, error: 'this connection may only read; connect again and allow drafts to prepare changes' };
+  if (!(await switches()).drafts) return { ok: false as const, error: 'drafting changes is switched off for assistants; the person can make the change in the School app' };
+  const title = clipText(ask.title, 200);
+  if (!title) return { ok: false as const, error: 'a draft needs a short title saying what it changes' };
+  const parsed = stepsFrom(ctx.grantId, ask.steps ?? []);
+  if (!parsed.ok) return parsed;
+  if (await overLimit(`grant:${ctx.grantId}:drafts`, 86_400, LIMITS.draftsPerGrantDay)) return { ok: false as const, error: 'too many drafts from this connection today; try again tomorrow' };
+
+  const run = await draftPlan(ctx.claims, parsed.steps, ctx.auth);
+  const routes = parsed.steps.map((s) => s.endpoint);
+  if (!run.ok) {
+    const at = run.steps.findIndex((s) => !s.ok);
+    const failed = run.steps[at];
+    return {
+      ok: false as const,
+      step: at >= 0 ? at + 1 : undefined,
+      error: failed ? `step ${at + 1} (${failed.endpoint}) did not work: ${errorForModel(failed.error)}` : 'the draft could not be checked',
+      answer: failed?.answer === undefined ? undefined : forAssistant(ctx.grantId, failed.answer, catalogEntry(failed.endpoint)?.module ?? ''),
+      note: 'Nothing was changed or saved. Fix the steps and draft again.',
+      routes,
+    };
+  }
+  if (run.tier === 0 || run.changes.length === 0) return { ok: false as const, error: 'these steps would change nothing; nothing was saved', routes };
+
+  const requestId = await mcpDraft.run('save', () =>
+    withTenantContext(ctx.claims, async (db) =>
+      String(
+        (
+          await db.query(
+            `insert into agent_requests (school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role, channel, mcp_grant_id)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'mcp', $10) returning request_id`,
+            [ctx.claims.schoolId, title, clipLines(ask.summary, 2000), JSON.stringify(parsed.steps), run.tier, JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }), run.hash, ctx.claims.sub, ctx.claims.role, ctx.grantId]
+          )
+        ).rows[0].request_id
+      )
+    )
+  );
+
+  const changes = run.changes.slice(0, MAX_CHANGES_SHOWN).map((c) => ({
+    action: c.action,
+    record: c.target ?? null,
+    id: c.targetId && /^[0-9a-f-]{36}$/i.test(c.targetId) ? encodeRef(ctx.grantId, c.targetId) : null,
+    before: c.before == null ? null : forAssistant(ctx.grantId, c.before, c.target ?? '', true),
+    after: c.after == null ? null : forAssistant(ctx.grantId, c.after, c.target ?? '', true),
+  }));
+  return {
+    ok: true as const,
+    request: encodeRef(ctx.grantId, requestId),
+    status: 'ready',
+    approver: run.tier === 2 ? 'the principal' : 'the person who connected you',
+    approve_url: `${ctx.origin}/app/ask/${requestId}`,
+    changes,
+    ...(run.changes.length > changes.length ? { more_changes: run.changes.length - changes.length } : {}),
+    note: 'Nothing has changed yet. Ask the person to open approve_url in the School app, check it and approve it. Then call school_change_status; carry on only when it says live.',
+    routes,
   };
 }

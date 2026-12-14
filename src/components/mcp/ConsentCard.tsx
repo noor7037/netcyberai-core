@@ -8,7 +8,7 @@ import { fill, type ConsentWords } from './mcp-words';
 
 // The staff MCP's consent (docs/45 §2): who asks, for which school, and what it can and cannot do. Allowing asks for
 // the authenticator again (step-up); the server checks everything once more before it makes the grant.
-export function ConsentCard({ w, client, school, role, query }: { w: ConsentWords; client: string; school: string; role: string; query: string }) {
+export function ConsentCard({ w, client, school, role, query, drafts, local }: { w: ConsentWords; client: string; school: string; role: string; query: string; drafts: boolean; local: boolean }) {
   const { stepUpFetch } = useStepUp();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -32,10 +32,16 @@ export function ConsentCard({ w, client, school, role, query }: { w: ConsentWord
       <p>{fill(w['mcp.consent.lead'], { client, school, role })}</p>
       <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
         <li>{w['mcp.consent.can']}</li>
-        <li className="font-semibold">{w['mcp.consent.cannot']}</li>
+        {drafts && <li>{w['mcp.consent.drafts']}</li>}
+        <li className="font-semibold">{drafts ? w['mcp.consent.cannotDraft'] : w['mcp.consent.cannot']}</li>
         <li>{w['mcp.consent.names']}</li>
         <li>{w['mcp.consent.stop']}</li>
       </ul>
+      {local && (
+        <p role="note" className="rounded-md border border-amber-text/30 bg-amber/10 p-3 text-sm font-medium text-amber-text">
+          {w['mcp.consent.local']}
+        </p>
+      )}
       <p className="text-sm text-slate/80">{w['mcp.consent.check']}</p>
       {failed && (
         <p role="alert" className="text-sm font-medium text-red-800">
@@ -44,7 +50,7 @@ export function ConsentCard({ w, client, school, role, query }: { w: ConsentWord
       )}
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={() => decide('allow')} disabled={busy} className="min-h-[44px]">
-          {busy ? w['mcp.consent.working'] : w['mcp.consent.allow']}
+          {busy ? w['mcp.consent.working'] : drafts ? w['mcp.consent.allowDrafts'] : w['mcp.consent.allow']}
         </Button>
         <Button type="button" variant="outline" onClick={() => decide('deny')} disabled={busy} className="min-h-[44px]">
           {w['mcp.consent.deny']}

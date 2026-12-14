@@ -319,7 +319,9 @@ describe('the Learning Vault (C375)', () => {
 describe('the word (C375)', () => {
   // The one exception is a crawler's own user-agent name in robots.txt, which names that crawler to keep it out of the
   // school pages; it is never shown to a person.
-  const ALLOWED = new Set(['src/app/robots.ts']);
+  // Machine addresses only, never words a person reads: a crawler's name, and OpenAI's sign-in return address for
+  // assistants (docs/46 §2).
+  const ALLOWED = new Set(['src/app/robots.ts', 'src/lib/mcp/oauth.ts']);
   it('"ChatGPT" appears nowhere in the product: screens, messages or code', () => {
     const root = path.resolve(__dirname, '../..');
     const found: string[] = [];
