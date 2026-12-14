@@ -5,6 +5,9 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useChildName } from './switches';
+import { setSpokenName } from '../voice/spoken-name';
+import { fillName } from '@/lib/family/name-token';
 import { unfilled, type Block, type Explanation } from '@/lib/family/blocks';
 import { fill, type Words } from '@/lib/family/fill';
 import { isSubject, type Subject } from '@/lib/family/subjects';
@@ -647,7 +650,12 @@ function ReplyHead({ w, n, at, uiLang }: { w: Words; n: number; at?: string; uiL
 // was fresh. A check or practice is never kept (tutor.ts keptTutorBlocks), and one that somehow is stays out, as before.
 // The answer owns which sentence its voice is speaking: the read-aloud button and "Teach me" report it, and its boards
 // draw up to the step that sentence reaches.
-export function KeptAnswer({ b, w, tone, lang, speak, tutorKey = null, subject = null }: { b: Block[]; w: Words; tone: string; lang: string; speak: { id: string; serverVoice: boolean }; tutorKey?: string | null; subject?: string | null }) {
+export function KeptAnswer({ b: kept, w, tone, lang, speak, tutorKey = null, subject = null }: { b: Block[]; w: Words; tone: string; lang: string; speak: { id: string; serverVoice: boolean }; tutorKey?: string | null; subject?: string | null }) {
+  // Slice 3 (docs/48): a kept answer holds [CHILD]; the phone fills the name as it draws it. The sentences the voice
+  // reads are cut from the kept words, as the server cuts them, and the phone's own voice fills the name (lineVoice).
+  const childName = useChildName();
+  useEffect(() => setSpokenName(childName), [childName]);
+  const b = kept.map((x) => fillName(childName)(x));
   const [sentence, setSentence] = useState<number | undefined>(undefined);
   // W22-S3: the tutor's face stays on screen while this answer is read aloud.
   const [reading, setReading] = useState<Reading>({ speaking: false, percent: 0 });
@@ -657,7 +665,7 @@ export function KeptAnswer({ b, w, tone, lang, speak, tutorKey = null, subject =
   const cited = citationOf(b, false);
   const shown = b.filter((x): x is Exclude<Block, { type: 'check' } | { type: 'practice' }> => x.type !== 'check' && x.type !== 'practice' && !unfilled(x));
   // The same words the server voice speaks; an answer with nothing to say aloud (a picture alone) has no button.
-  const sentences = spokenSentences(b, Infinity);
+  const sentences = spokenSentences(kept, Infinity);
   const voice = { messageId: speak.id, sentences, lang: lang === 'hi' ? ('hi' as const) : ('en' as const), serverVoice: speak.serverVoice, onSentence: setSentence, onReading: setReading };
   return (
     <div ref={root} lang={lang} data-feed-answer className="fam-lesson flex flex-col gap-3">

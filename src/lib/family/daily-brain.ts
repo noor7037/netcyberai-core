@@ -1,5 +1,4 @@
 import type { SchoolStudyBrain } from '@/lib/contracts/school-link';
-import { appSubjectFor } from './school';
 import type { StudyPriority } from './study-priorities';
 
 // The Student Daily Brain (Slice 3, docs/48): what the tutor is told about this child's school day and the parent's
@@ -30,6 +29,10 @@ export function safeLine(text: string, max = ITEM_MAX): string {
     .trim();
 }
 
+// Words that read as an instruction to the tutor, not a topic: such a line is left out whole.
+const ORDER_WORDS = /\b(ignore|disregard|instruction|instructions|prompt|system|assistant|pretend|roleplay|jailbreak|rules?|you are|you must|act as|forget)\b/i;
+const usable = (t: { subject: string; topic: string }) => !ORDER_WORDS.test(t.topic) && !ORDER_WORDS.test(t.subject) && safeLine(t.topic).length > 0;
+
 const SKILL_WORDS: Record<StudyPriority['skill'], string> = {
   understanding: 'understanding the idea',
   practice: 'more practice questions',
@@ -49,14 +52,15 @@ export function dailyBrain(input: BrainInput): string | null {
   const lines: string[] = [];
   const s = input.school;
   if (s) {
-    const taught = s.today.taught.slice(0, LIST_MAX).map((t) => `${safeLine(t.subject, 30)}: ${safeLine(t.topic)}`);
+    const taught = s.today.taught.filter(usable).slice(0, LIST_MAX).map((t) => `${safeLine(t.subject, 30)}: ${safeLine(t.topic)}`);
     if (s.today.mark || taught.length > 0) {
       lines.push(`Today (${s.today.date})${s.today.mark ? `, at school: ${MARK_WORDS[s.today.mark]}` : ''}${taught.length > 0 ? `. Taught in class: ${taught.join('; ')}` : ''}.`);
     }
-    if (s.missed.length > 0) {
-      lines.push(`Taught while the student was away (may need catching up): ${s.missed.slice(0, LIST_MAX).map((t) => `${t.date} ${safeLine(t.subject, 30)}: ${safeLine(t.topic)}`).join('; ')}.`);
+    const missed = s.missed.filter(usable);
+    if (missed.length > 0) {
+      lines.push(`Taught while the student was away (may need catching up): ${missed.slice(0, LIST_MAX).map((t) => `${t.date} ${safeLine(t.subject, 30)}: ${safeLine(t.topic)}`).join('; ')}.`);
     }
-    const recent = s.recent.filter((r) => !s.missed.some((m) => m.date === r.date && m.topic === r.topic)).slice(0, LIST_MAX);
+    const recent = s.recent.filter(usable).filter((r) => !s.missed.some((m) => m.date === r.date && m.topic === r.topic)).slice(0, LIST_MAX);
     if (recent.length > 0) lines.push(`Taught this past week: ${recent.map((t) => `${safeLine(t.subject, 30)}: ${safeLine(t.topic)}`).join('; ')}.`);
     if (s.needsWork.length > 0) {
       const seen = new Set<string>();
@@ -87,6 +91,3 @@ export function withBrain(system: string, brain: string | null | undefined): str
   const at = system.indexOf('\nRules: ');
   return at < 0 ? `${system}\n${block}` : `${system.slice(0, at)}\n${block}${system.slice(at)}`;
 }
-
-// The app's subject a school subject is, for the Parent Area's progress (null: not one of ours, never guessed).
-export const brainSubject = (schoolSubject: string) => appSubjectFor(schoolSubject);

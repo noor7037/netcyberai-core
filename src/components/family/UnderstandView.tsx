@@ -20,7 +20,7 @@ import { spokenSentences } from '@/lib/family/call';
 
 import { citationOf } from '@/lib/family/citation';
 import { useChildName, useTutorBoard } from './tutor/switches';
-import { nameFiller } from '@/lib/family/name-token';
+import { fillName } from '@/lib/family/name-token';
 import { setSpokenName } from './voice/spoken-name';
 import { CitationChip } from './blocks/CitationChip';
 import { StickyTutorFace } from './avatar/TutorFace';
@@ -217,7 +217,7 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
   // Slice 3 (docs/48): [CHILD] becomes the child's first name here, on the phone, as the answer is drawn.
   const childName = useChildName();
   useEffect(() => setSpokenName(childName), [childName]);
-  const drawn = conceptThenSolution(dataSaverBlocks(shown, saving)).map((b) => nameFiller(childName)(b));
+  const drawn = conceptThenSolution(dataSaverBlocks(shown, saving)).map((b) => fillName(childName)(b));
   const lead = drawn.find((b): b is ExplanationBlock => b.type === 'explanation');
   const model = drawn.some((b) => b.type === 'model_3d');
   // W16-A2: where the answer comes from, first: its chapter as soon as the sources block names it, else, once complete,

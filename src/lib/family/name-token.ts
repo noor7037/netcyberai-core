@@ -64,13 +64,30 @@ export function markName(name: string | null | undefined): <T>(value: T) => T {
   const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
   const own = first ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}_])${first.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{M}\\p{N}_])`, 'giu') : null;
   let used = 0;
+  // The child's own name in the text (a word in the lesson that is also the name: "Ram" in the Ramayana) is held aside
+  // first, so it always comes back whole and is never one of the tokens stripped past the limit.
   const one = (s: string): string => {
-    const named = own ? s.replace(own, CHILD_MARK) : s;
-    if (!HAS_TOKEN.test(named)) return named;
-    return stripName(named.replace(NAME_TOKEN, (m) => (used++ < NAME_USES_MAX ? '\u0001' : m))).replace(/\u0001/g, CHILD_MARK);
+    const held = own ? s.replace(own, '\u0002') : s;
+    const capped = HAS_TOKEN.test(held) ? stripName(held.replace(NAME_TOKEN, (m) => (used++ < NAME_USES_MAX ? '\u0001' : m))) : held;
+    return capped.replace(/[\u0001\u0002]/g, CHILD_MARK);
   };
   const walk = (v: unknown): unknown => {
     if (typeof v === 'string') return one(v);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return ((value: unknown) => walk(value)) as <T>(value: T) => T;
+}
+
+// Slice 3: the phone's side. Every [CHILD] the server sent becomes the name (the server already kept at most
+// NAME_USES_MAX of the model's tokens, and the child's own name where the lesson used it, which must all come back);
+// with no name, every token is stripped. Pure.
+export function fillName(name: string | null | undefined): <T>(value: T) => T {
+  const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
+  if (!first) return withoutName;
+  const walk = (v: unknown): unknown => {
+    if (typeof v === 'string') return v.replace(NAME_TOKEN, () => first);
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, walk(x)]));
     return v;

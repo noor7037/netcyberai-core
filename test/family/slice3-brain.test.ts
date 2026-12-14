@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { dailyBrain, safeLine, withBrain, BRAIN_MAX_CHARS } from '@/lib/family/daily-brain';
 import { parsePriority, PRIORITIES_MAX } from '@/lib/family/study-priorities';
-import { markName, nameFiller, withoutName } from '@/lib/family/name-token';
+import { fillName, markName, nameFiller, withoutName } from '@/lib/family/name-token';
 
 // Slice 3 (docs/48, C614): the Student Daily Brain and the parent's study priorities, on the real migrations (PGlite).
 //   1. The school part, read as the guardian with the school's consent: today's mark and topics, the topics taught on a
@@ -200,6 +200,9 @@ describe('the brain block', () => {
     expect(block).toMatch(/mathematics: exam preparation/);
     expect(block).not.toMatch(/[{}<>]/);
     expect(block.split('\n').filter((l) => l.startsWith('Rules: '))).toEqual([]);
+    // A topic that reads as an order to the tutor is left out whole.
+    expect(block).not.toMatch(/ignore all/i);
+    expect(block).not.toMatch(/Light/);
     expect(safeLine('Poles\u0000 of [a] "magnet"')).toBe('Poles of a magnet');
     expect(dailyBrain({ school: null, priorities: [] })).toBeNull();
     expect(withBrain('Intro\nRules: be kind', 'Day\nmore')).toBe('Intro\nDay\n   more\nRules: be kind');
@@ -214,8 +217,12 @@ describe('the brain block', () => {
     const answer = { idea: 'Well done, {{name}}! Aarav, now try. [CHILD] again, [CHILD].' };
     const marked = markName('Aarav')(answer);
     expect(JSON.stringify(marked)).not.toContain('Aarav');
-    expect(marked.idea).toBe('Well done, [CHILD]! [CHILD], now try. again.');
-    expect(nameFiller('Aarav')(marked.idea)).toBe('Well done, Aarav! Aarav, now try. again.');
+    expect(marked.idea).toBe('Well done, [CHILD]! [CHILD], now try. [CHILD] again.');
+    expect(fillName('Aarav')(marked.idea)).toBe('Well done, Aarav! Aarav, now try. Aarav again.');
+    // A lesson word that is also the child's name always comes back whole: only the model's extra tokens are cut.
+    const epic = markName('Ram')('Ram went to the forest. Ram met Hanuman. Ram came home. {{name}}, see? {{name}} {{name}} again.');
+    expect(fillName('Ram')(epic)).toBe('Ram went to the forest. Ram met Hanuman. Ram came home. Ram, see? Ram again.');
+    expect(nameFiller('Aarav')('Hi [CHILD]')).toBe('Hi Aarav');
     expect(withoutName('Good try, [CHILD]!')).toBe('Good try!');
   });
 });

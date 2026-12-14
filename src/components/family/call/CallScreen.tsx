@@ -6,7 +6,7 @@ import type { Words } from '@/lib/family/fill';
 import { TutorAvatar } from '../TutorAvatar';
 import { useChildName } from '../tutor/switches';
 import { setSpokenName } from '../voice/spoken-name';
-import { nameFiller } from '@/lib/family/name-token';
+import { fillName } from '@/lib/family/name-token';
 import type { CallLine, CallPhase, CallStatus } from './useCall';
 
 // The call screen (C511), drawn to the founder's reference: a small header chip with the tutor's face, name and what it
@@ -190,7 +190,7 @@ export function CallScreen(p: CallScreenProps) {
               <p data-call-caption className="text-lg leading-snug text-ink">
                 {p.lines.map((l, i) => (
                   <span key={i} data-spoken={i === p.current ? 'now' : i < p.current || p.current < 0 ? 'done' : 'next'} className={i === p.current ? 'rounded bg-lesson-butter px-1 font-bold text-ink' : ''}>
-                    {nameFiller(childName)(l.text)}{' '}
+                    {fillName(childName)(l.text)}{' '}
                   </span>
                 ))}
               </p>

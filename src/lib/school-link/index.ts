@@ -572,7 +572,8 @@ export async function readStudyBrain(claims: Claims, linkId: string, studentId: 
       ((await db.query(sql, params)).rows as { date: string; subject: string | null; topic: string | null; chapter: string | null }[])
         .filter((r) => r.subject && r.topic)
         .map((r) => ({ date: r.date, subject: r.subject as string, topic: r.topic as string, chapter: r.chapter }));
-    const TAUGHT = `select p.date::text as date, sub.name as subject, coalesce(nullif(btrim(p.topic), ''), u.topic) as topic, u.chapter
+    // The school's own syllabus topic first (catalogue words), the teacher's typed topic only when none was picked.
+    const TAUGHT = `select p.date::text as date, sub.name as subject, coalesce(u.topic, nullif(btrim(p.topic), '')) as topic, u.chapter
                       from students s
                       join syllabus_progress p on p.school_id = s.school_id and p.class_id = s.class_id and p.status in ('taught', 'partial')
                       left join syllabus_units u on u.school_id = p.school_id and u.unit_id = p.unit_id

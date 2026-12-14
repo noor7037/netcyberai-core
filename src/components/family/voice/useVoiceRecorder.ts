@@ -6,7 +6,7 @@ import { Endpointer } from '@/lib/family/endpointer';
 import { EnergyMeter } from '@/lib/family/voice-energy';
 import { familyApi } from '../client';
 import { usePhoneHear } from '../tutor/switches';
-import { hearOnPhone, phoneHearPresent } from './phoneHear';
+import { hearOnPhone, phoneHearPresent, stopHearing } from './phoneHear';
 
 // Voice input's logic (M2-7, C281), shared by VoiceInput (the English course's talk) and the tutor composer's
 // microphone (W6-A, C395): tap and speak; the recording stops by itself when the child stops speaking (W19-B: about a
@@ -104,6 +104,8 @@ export function useVoiceRecorder({ w, onText, secondsLeft = VOICE_MAX_SECONDS, e
   };
 
   const stop = () => {
+    // The phone's recognizer, when it is the one listening (Slice 3), ends and gives what it heard.
+    if (phoneHear) void stopHearing();
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
     if (recorder.current && recorder.current.state !== 'inactive') recorder.current.stop();

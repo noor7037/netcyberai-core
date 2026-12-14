@@ -1,6 +1,6 @@
 'use client';
 
-import { nameFiller } from '@/lib/family/name-token';
+import { fillName } from '@/lib/family/name-token';
 import { currentSpokenName } from './spoken-name';
 import { setSpeechVolume, speak, stopSpeaking } from '../english/speech';
 import { avatarState, setAvatarLevel, setAvatarMood } from '@/lib/family/avatar-state';
@@ -351,7 +351,7 @@ export async function speakLine(mode: VoiceMode, source: LineSource, phone: { te
   phone.onPlaying?.();
   word = -1e9;
   drive(synth);
-  await speak(nameFiller(currentSpokenName())(phone.text), phone.lang, phone.rate, (c) => {
+  await speak(fillName(currentSpokenName())(phone.text), phone.lang, phone.rate, (c) => {
     word = now();
     phone.onWord?.(c);
   });
