@@ -6,9 +6,11 @@ import { errorForModel, UnknownReference } from '@/lib/agent/redact';
 import type { CatalogEntry, Step } from '@/lib/agent/types';
 import { withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
+import { indiaToday } from './guide';
 import { switches } from './oauth';
 import { LIMITS, overLimit } from './rate';
 import { encodeRef, forAssistant, openRefs } from './refs';
+import { isTeacher, keepOwn, TEACHER_READS, TEACHER_WRITES, teacherScope, teacherStepRefusal, type TeacherScope } from './teacher';
 
 // The staff MCP's tools (docs/45 §0, Slice 1): list, find, read and status, over the school agent's own route catalog.
 // Reads: `read` takes catalog GET routes only and runs them through readSteps (as the person, in a transaction
@@ -63,20 +65,25 @@ export const assistantRead = (route: string): CatalogEntry | null => {
 
 const describe = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, query: e.query.filter((k) => !FREE_TEXT.has(k)) });
 
-export function listTool(module?: string) {
+// The reads open to this person's assistant: a teacher's, only their own (teacher.ts).
+export const readsFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
+  claims?.role === 'teacher' ? ASSISTANT_READS.filter((e) => TEACHER_READS.has(e.id)) : ASSISTANT_READS;
+
+export function listTool(module?: string, claims?: Pick<SessionClaims, 'role'>) {
+  const reads = readsFor(claims);
   if (module) {
-    const routes = ASSISTANT_READS.filter((e) => e.module === module).map(describe);
+    const routes = reads.filter((e) => e.module === module).map(describe);
     return routes.length ? { module, routes } : { module, routes: [], note: 'no such module; call list with no module to see them' };
   }
   const counts = new Map<string, number>();
-  for (const e of ASSISTANT_READS) counts.set(e.module, (counts.get(e.module) ?? 0) + 1);
+  for (const e of reads) counts.set(e.module, (counts.get(e.module) ?? 0) + 1);
   return { modules: [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([m, n]) => ({ module: m, routes: n })) };
 }
 
 const STOP = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'for', 'to', 'and', 'or', 'is', 'are', 'what', 'which', 'who', 'how', 'many', 'my', 'our', 'me', 'show', 'list', 'all', 'with', 'this', 'that', 'by', 'from', 'at']);
-export function findTool(question: string) {
+export function findTool(question: string, claims?: Pick<SessionClaims, 'role'>) {
   const words = [...new Set(question.toLowerCase().match(/[a-z0-9]+/g) ?? [])].filter((w) => w.length > 1 && !STOP.has(w));
-  const scored = ASSISTANT_READS.map((e) => {
+  const scored = readsFor(claims).map((e) => {
     const hay = `${e.path} ${e.module} ${e.doc}`.toLowerCase();
     const inPath = `${e.path} ${e.module}`.toLowerCase();
     const score = words.reduce((s, w) => s + (inPath.includes(w) ? 3 : 0) + (hay.includes(w) ? 1 : 0), 0);
@@ -125,8 +132,10 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
   const steps: Step[] = [];
   const slot: number[] = [];
   const entries: (CatalogEntry | null)[] = [];
+  const scope: TeacherScope | null = isTeacher(ctx.claims) ? await teacherScope(ctx.claims) : null;
   for (const ask of asks.slice(0, MAX_READS)) {
-    const entry = assistantRead(String(ask.route ?? ''));
+    const found = assistantRead(String(ask.route ?? ''));
+    const entry = found && (!scope || TEACHER_READS.has(found.id)) ? found : null;
     entries.push(entry);
     if (!entry) {
       results.push({ route: String(ask.route ?? ''), ok: false, status: 404, error: 'not a route an assistant may read; call find or list' });
@@ -138,7 +147,13 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
       continue;
     }
     try {
-      steps.push({ endpoint: entry.id, params: openRefs(ctx.grantId, asStrings(ask.params)), query: openRefs(ctx.grantId, query) });
+      const step: Step = { endpoint: entry.id, params: openRefs(ctx.grantId, asStrings(ask.params)), query: openRefs(ctx.grantId, query) };
+      const refused = scope ? teacherStepRefusal(scope, step) : null;
+      if (refused) {
+        results.push({ route: entry.id, ok: false, status: 403, error: refused });
+        continue;
+      }
+      steps.push(step);
       slot.push(results.length);
       results.push(null);
     } catch (err) {
@@ -151,7 +166,7 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
     const at = slot[i];
     const entry = entries[at] as CatalogEntry;
     results[at] = r.ok
-      ? { route: entry.id, ok: true, status: r.status, answer: forAssistant(ctx.grantId, r.answer, entry.module) }
+      ? { route: entry.id, ok: true, status: r.status, answer: forAssistant(ctx.grantId, scope ? keepOwn(scope, r.answer) : r.answer, entry.module) }
       : { route: entry.id, ok: false, status: r.status, error: errorForModel(r.error) };
   });
 
@@ -236,8 +251,10 @@ export const assistantWrite = (route: string): CatalogEntry | null => {
 };
 
 const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you' });
-export function writeRoutes(module?: string) {
-  const routes = ASSISTANT_WRITES.filter((e) => !module || e.module === module).map(describeWrite);
+export const writesFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
+  claims?.role === 'teacher' ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id)) : ASSISTANT_WRITES;
+export function writeRoutes(module?: string, claims?: Pick<SessionClaims, 'role'>) {
+  const routes = writesFor(claims).filter((e) => !module || e.module === module).map(describeWrite);
   return { routes, note: routes.length ? undefined : 'no write route an assistant may draft in that module' };
 }
 
@@ -259,11 +276,12 @@ const onlyIdRefs = (v: unknown, depth = 0): boolean => {
   if (v && typeof v === 'object') return Object.values(v).every((x) => onlyIdRefs(x, depth + 1));
   return true;
 };
-function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; steps: Step[] } | Refused {
+function stepsFrom(grantId: string, asked: readonly DraftStep[], scope: TeacherScope | null = null): { ok: true; steps: Step[] } | Refused {
   if (asked.length < 1 || asked.length > MAX_DRAFT_STEPS) return { ok: false, error: `a draft has 1 to ${MAX_DRAFT_STEPS} steps` };
   const steps: Step[] = [];
   for (const [i, s] of asked.entries()) {
-    const entry = assistantWrite(String(s.route ?? '')) ?? assistantRead(String(s.route ?? ''));
+    const found = assistantWrite(String(s.route ?? '')) ?? assistantRead(String(s.route ?? ''));
+    const entry = found && (!scope || TEACHER_WRITES.has(found.id) || TEACHER_READS.has(found.id)) ? found : null;
     if (!entry) return { ok: false, step: i + 1, error: 'not a route an assistant may use in a draft; call write_routes or find' };
     const query = asStrings(s.query);
     if (Object.keys(query).some((k) => FREE_TEXT.has(k))) return { ok: false, step: i + 1, error: 'searching by typed text is not open to assistants; filter by class, status or date' };
@@ -271,7 +289,10 @@ function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; st
     if (![s.params, query, body].every((v) => onlyIdRefs(v))) return { ok: false, step: i + 1, error: 'an earlier step’s answer may be used only for an id ($N.id or $N.…_id); give other values yourself' };
     if (body && Buffer.byteLength(JSON.stringify(body)) > MAX_BODY_BYTES) return { ok: false, step: i + 1, error: 'that step sends too much; split the change' };
     try {
-      steps.push({ endpoint: entry.id, params: openRefs(grantId, asStrings(s.params)), query: openRefs(grantId, query), ...(body ? { body: openRefs(grantId, body) } : {}) });
+      const step: Step = { endpoint: entry.id, params: openRefs(grantId, asStrings(s.params)), query: openRefs(grantId, query), ...(body ? { body: openRefs(grantId, body) } : {}) };
+      const refused = scope ? teacherStepRefusal(scope, step) : null;
+      if (refused) return { ok: false, step: i + 1, error: refused };
+      steps.push(step);
     } catch (err) {
       if (!(err instanceof UnknownReference)) throw err;
       return { ok: false, step: i + 1, error: 'unknown reference: use a ref_ from an earlier answer of this connection' };
@@ -293,7 +314,8 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   if (!(await switches()).drafts) return { ok: false as const, error: 'drafting changes is switched off for assistants; the person can make the change in the School app' };
   const title = clipText(ask.title, 200);
   if (!title) return { ok: false as const, error: 'a draft needs a short title saying what it changes' };
-  const parsed = stepsFrom(ctx.grantId, ask.steps ?? []);
+  const scope = isTeacher(ctx.claims) ? await teacherScope(ctx.claims) : null;
+  const parsed = stepsFrom(ctx.grantId, ask.steps ?? [], scope);
   if (!parsed.ok) return parsed;
   if (await overLimit(`grant:${ctx.grantId}:drafts`, 86_400, LIMITS.draftsPerGrantDay)) return { ok: false as const, error: 'too many drafts from this connection today; try again tomorrow' };
 
@@ -306,7 +328,7 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
       ok: false as const,
       step: at >= 0 ? at + 1 : undefined,
       error: failed ? `step ${at + 1} (${failed.endpoint}) did not work: ${errorForModel(failed.error)}` : 'the draft could not be checked',
-      answer: failed?.answer === undefined ? undefined : forAssistant(ctx.grantId, failed.answer, catalogEntry(failed.endpoint)?.module ?? ''),
+      answer: failed?.answer === undefined ? undefined : forAssistant(ctx.grantId, scope ? keepOwn(scope, failed.answer) : failed.answer, catalogEntry(failed.endpoint)?.module ?? ''),
       note: 'Nothing was changed or saved. Fix the steps and draft again.',
       routes,
     };
@@ -331,8 +353,8 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
     action: c.action,
     record: c.target ?? null,
     id: c.targetId && /^[0-9a-f-]{36}$/i.test(c.targetId) ? encodeRef(ctx.grantId, c.targetId) : null,
-    before: c.before == null ? null : forAssistant(ctx.grantId, c.before, c.target ?? '', true),
-    after: c.after == null ? null : forAssistant(ctx.grantId, c.after, c.target ?? '', true),
+    before: c.before == null ? null : forAssistant(ctx.grantId, scope ? keepOwn(scope, c.before) : c.before, c.target ?? '', true),
+    after: c.after == null ? null : forAssistant(ctx.grantId, scope ? keepOwn(scope, c.after) : c.after, c.target ?? '', true),
   }));
   return {
     ok: true as const,
@@ -344,5 +366,32 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
     ...(run.changes.length > changes.length ? { more_changes: run.changes.length - changes.length } : {}),
     note: 'Nothing has changed yet. Ask the person to open approve_url in the School app, check it and approve it. Then call school_change_status; carry on only when it says live.',
     routes,
+  };
+}
+
+// ── Context (Slice 2B, docs/47 §3) ──────────────────────────────────────────────────────────────────────────────────
+// Who the assistant works for and what it may do, and today's date in India: the facts a model would otherwise guess.
+export async function contextTool(ctx: { claims: SessionClaims; grantId: string }) {
+  const { date, weekday } = indiaToday();
+  const drafts = ctx.claims.mcp?.scope === 'read draft' && (await switches()).drafts;
+  const teacher = isTeacher(ctx.claims);
+  const classes = teacher
+    ? await withTenantContext(ctx.claims, async (db) =>
+        (await db.query(`select class_id, name from classes where school_id = $1 and class_id = any(public.teacher_own_class_ids()) order by grade, section, name`, [ctx.claims.schoolId])).rows.map((r) => ({
+          class: encodeRef(ctx.grantId, String(r.class_id)),
+          name: String(r.name),
+        }))
+      )
+    : undefined;
+  return {
+    today: date,
+    weekday,
+    timezone: 'Asia/Kolkata',
+    you_work_for: { role: ctx.claims.role },
+    may_read: listTool(undefined, ctx.claims).modules?.map((m) => m.module) ?? [],
+    may_draft: drafts ? writesFor(ctx.claims).length > 0 : false,
+    drafts_note: drafts ? 'Drafts wait for a person in the School app.' : ctx.claims.mcp?.scope === 'read draft' ? 'Drafting is switched off for now; you may read.' : 'This connection may only read.',
+    ...(teacher ? { your_classes: classes, scope: 'Only these classes and their students.' } : {}),
+    never_open: ['payments', 'sign-ins', 'day attendance', 'certificates', 'statutory records', 'messages to families'],
   };
 }

@@ -5,11 +5,11 @@ import { canAccessApp } from '@/lib/auth/guards';
 import { requireStepUp } from '@/lib/auth/step-up';
 import { sessionOf } from '@/lib/auth/surfaces';
 import type { AppSessionClaims } from '@/lib/auth/types';
-import { assistantsOpen, CONNECT_ROLES, disconnect, setSchoolSwitch, standingGrants } from '@/lib/mcp/oauth';
+import { assistantsOpen, CONNECT_ROLES, disconnect, setSchoolSwitch, setTeacherSwitch, standingGrants } from '@/lib/mcp/oauth';
 
 // "Connected assistants" on the account page (docs/45 §2): the staff MCP grants still standing. A person sees and
 // disconnects their own; the principal and the office admin see and disconnect any of the school's, and switch
-// assistants off (or on again, after a step-up) for the whole school. Disconnecting needs no step-up: it only takes
+// assistants off (or on again, after a step-up) for the whole school. The principal alone lets teachers connect. Disconnecting needs no step-up: it only takes
 // access away. The School app's own session only.
 export const dynamic = 'force-dynamic';
 const NO_STORE = { 'Cache-Control': 'no-store' };
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
       ids.length ? new Map((await db.query(`select user_id, display_name from users where school_id = $1 and user_id = any($2::uuid[])`, [claims.schoolId, ids])).rows.map((r) => [String(r.user_id), String(r.display_name ?? '')])) : new Map<string, string>()
     );
     const view = grants.map((g) => ({ grantId: g.grantId, clientName: g.clientName, createdAt: g.createdAt, lastUsedAt: g.lastUsedAt, calls30d: g.calls30d, mine: g.userId === claims.sub, byName: names.get(g.userId) ?? '' }));
-    return answer({ grants: view, office, open: await assistantsOpen(claims.schoolId) });
+    return answer({ grants: view, office, principal: claims.role === 'principal', open: await assistantsOpen(claims.schoolId) });
   } catch (err) {
     const resp = sessionErrorResponse(err);
     if (resp) return resp;
@@ -65,6 +65,18 @@ export async function POST(req: NextRequest) {
       if (stepUp) return stepUp;
     }
     await setSchoolSwitch(claims.schoolId, body.enabled, claims.sub);
+    return answer({ ok: true });
+  }
+  // Teachers' assistants (Slice 2B, docs/47): the principal's own choice, not the office's. On asks for the
+  // authenticator; off takes access away at once and needs none.
+  if (body?.action === 'teachers' && typeof body.enabled === 'boolean') {
+    if (claims.role !== 'principal') return answer({ error: 'forbidden' }, 403);
+    if (body.enabled) {
+      if (claims.impersonation) return answer({ error: 'forbidden' }, 403);
+      const stepUp = await requireStepUp(req, claims);
+      if (stepUp) return stepUp;
+    }
+    await setTeacherSwitch(claims.schoolId, body.enabled, claims.sub);
     return answer({ ok: true });
   }
   return answer({ error: 'bad_request' }, 400);

@@ -13,7 +13,7 @@ import { getServerSession } from '@/lib/auth/server-session';
 import { t, type MessageKey } from '@/lib/i18n';
 import { pickWords } from '@/lib/i18n/pick';
 import { getLang } from '@/lib/i18n/server';
-import { assistantsOpen, checkAuthorize, CONNECT_ROLES, publicOrigin } from '@/lib/mcp/oauth';
+import { assistantsOpen, checkAuthorize, mayConnect, publicOrigin } from '@/lib/mcp/oauth';
 
 // The staff MCP's sign-in page (docs/45 §2). The middleware has already required the School app's own sign-in here
 // (and renewed it). An assistant's request is checked before anything is shown: an unknown assistant or a return
@@ -47,9 +47,9 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
     </Page>
   );
   if (!check.ok) return note(check.show === 'unknown_client' ? 'mcp.consent.unknownClient' : 'mcp.consent.badRedirect');
-  if (!CONNECT_ROLES.includes(session.role) || session.impersonation) return note('mcp.consent.role');
-  if (session.aal !== 'aal2') return note('mcp.consent.mfa', { href: '/app/account?tab=security', key: 'mcp.consent.mfaLink' });
   const open = await assistantsOpen(session.schoolId);
+  if (!mayConnect(session.role, open) || session.impersonation) return note(session.role === 'teacher' ? 'mcp.consent.teachersOff' : 'mcp.consent.role');
+  if (session.aal !== 'aal2') return note('mcp.consent.mfa', { href: '/app/account?tab=security', key: 'mcp.consent.mfaLink' });
   if (!open.platform) return note('mcp.assist.platformOff');
   if (!open.school) return note('mcp.assist.switchOff');
   const school = await withTenantContext(session, async (db) => String((await db.query(`select name from schools where school_id = $1`, [session.schoolId])).rows[0]?.name ?? ''));

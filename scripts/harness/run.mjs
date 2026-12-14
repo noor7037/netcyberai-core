@@ -1323,6 +1323,8 @@ const mcpAssistants = async (page) => {
   }
   await page.goto(new URL('/app/account?tab=security', page.url()).toString(), { waitUntil: 'networkidle' });
   await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
+  // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
+  await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
 };
 const accountLeave = async (page) => {
   await clearLeave();

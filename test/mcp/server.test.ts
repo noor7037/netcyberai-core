@@ -74,7 +74,7 @@ describe('the door (test 1): only an MCP access token for this address', () => {
   it('tools: the reads are marked read only, the draft is not destructive; nothing approves', async () => {
     const r = await mcp(rpc('tools/list'), await accessFor(await grant(db)));
     const tools = r.json.result.tools as { name: string; annotations: { readOnlyHint: boolean; destructiveHint: boolean } }[];
-    expect(tools.map((t) => t.name).sort()).toEqual(['find', 'list', 'read', 'school_change_status', 'school_draft_change', 'write_routes']);
+    expect(tools.map((t) => t.name).sort()).toEqual(['context', 'find', 'list', 'read', 'school_change_status', 'school_draft_change', 'write_routes']);
     for (const t of tools) expect(t.annotations).toMatchObject({ readOnlyHint: t.name !== 'school_draft_change', destructiveHint: false });
     expect(tools.map((t) => t.name).join(' ')).not.toMatch(/approve|live|apply/);
   });

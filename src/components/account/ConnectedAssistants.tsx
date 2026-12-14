@@ -10,7 +10,7 @@ import { Card } from '@/components/ui/Card';
 // Disconnect, which stops it at its next call. The principal and the office admin see everyone's at the school and
 // can switch assistants off for the whole school (on again asks for the authenticator).
 type Grant = { grantId: string; clientName: string; createdAt: string; lastUsedAt: string | null; calls30d: number; mine: boolean; byName: string };
-type State = { grants: Grant[]; office: boolean; open: { platform: boolean; school: boolean } };
+type State = { grants: Grant[]; office: boolean; principal?: boolean; open: { platform: boolean; school: boolean; teachers?: boolean } };
 
 export function ConnectedAssistants({ w }: { w: AssistWords }) {
   const { stepUpFetch } = useStepUp();
@@ -78,6 +78,15 @@ export function ConnectedAssistants({ w }: { w: AssistWords }) {
           <span>{state.open.school ? w['mcp.assist.switchOn'] : w['mcp.assist.switchOff']}</span>
           <Button type="button" variant="outline" className="min-h-[44px]" disabled={busy} onClick={() => send({ action: 'school', enabled: !state.open.school }, null)}>
             {state.open.school ? w['mcp.assist.turnOff'] : w['mcp.assist.turnOn']}
+          </Button>
+        </div>
+      )}
+      {state.principal && state.open.platform && state.open.school && (
+        <div data-teachers-switch className="flex flex-col gap-2 border-t border-slate/10 pt-3 text-sm">
+          <span>{state.open.teachers ? w['mcp.assist.teachersOn'] : w['mcp.assist.teachersOff']}</span>
+          <span className="text-slate/80">{w['mcp.assist.teachersHint']}</span>
+          <Button type="button" variant="outline" className="min-h-[44px] self-start" disabled={busy} onClick={() => send({ action: 'teachers', enabled: !state.open.teachers }, null)}>
+            {state.open.teachers ? w['mcp.assist.teachersTurnOff'] : w['mcp.assist.teachersTurnOn']}
           </Button>
         </div>
       )}
