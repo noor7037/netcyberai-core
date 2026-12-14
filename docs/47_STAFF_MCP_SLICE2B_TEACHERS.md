@@ -84,9 +84,9 @@ words.
   Each spells out the steps, so the model works the same way every time.
 - **Tool titles:** every tool has a short title, shown in the client's list of tools.
 
-## 4. Module settings for principal drafts: waiting for the founder
+## 4. Module settings for principal drafts: approved (founder, 2026-12-14, C616)
 
-`PUT settings/:moduleId` stays closed until the founder approves a list. The code has **13** typed settings forms, in
+The founder approved the five forms marked **Open** below. `PUT settings/:moduleId` is open to a principal's assistant for those five only; every other form, and every other role's assistant, is refused. The code has **13** typed settings forms, in
 `src/lib/frameworks/settings-schemas.ts`. The "14" in the earlier count included a type name.
 
 | Form | Fields | Recommendation |
@@ -105,6 +105,7 @@ words.
 | compliance | expiry window | Closed: statutory records |
 | students | family code format, ID card template | Closed: identity documents |
 
-Once approved:
-- each open form is checked field by field against its schema;
-- each draft goes to the principal (tier 2).
+How it works:
+- `write_routes` shows the route to a principal's assistant only, with the five forms it may name;
+- the draft runs the real settings route in the rolled-back check, so every field is checked against its schema, the person's own permission and the module being on;
+- each draft goes to the principal (tier 2), and nothing is saved until the principal approves it in the School app.
