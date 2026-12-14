@@ -1,3 +1,4 @@
+import { withoutName } from '@/lib/family/name-token';
 import { NextRequest, NextResponse } from 'next/server';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { liveAiContext } from '@/lib/family/english/live';
@@ -40,7 +41,8 @@ export async function POST(req: NextRequest) {
       const line = await speakLine(db, session.accountId, chosen, ask);
       if (!line.ok) return fail(line.error, line.status);
       const ctx = await liveAiContext(db, session.accountId, line.children.map((c) => c.firstName));
-      const prepared = await prepareSpeak(db, ctx, VOICE_PROFILE, { text: line.text, language: line.language });
+      // Slice 3 (docs/48): the server voice never says a name: [CHILD] is taken out before the words leave.
+      const prepared = await prepareSpeak(db, ctx, VOICE_PROFILE, { text: withoutName(line.text), language: line.language });
       if (prepared.ok) return prepared.voice;
       if (prepared.reason === 'cap_reached') return fail('voice_allowance_reached', 429);
       return fail(prepared.reason === 'failed' ? 'failed' : 'not_set_up', 503);

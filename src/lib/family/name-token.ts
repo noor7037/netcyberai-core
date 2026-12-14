@@ -3,9 +3,16 @@
 // literal token {{name}} where it would address the learner; this file swaps the token for the child's first name on our own
 // server, after the answer has come back and been safety-checked, and strips the token wherever there is no name to put
 // (a prompt version that never writes one, a child with no first name, a shared answer kept for other children). Pure.
+//
+// Slice 3 (docs/48): the token is now [CHILD] ({{name}} is still read, from older prompt versions). The server no longer
+// puts the name in: markName keeps at most NAME_USES_MAX tokens as [CHILD], and turns the child's own first name into
+// [CHILD] should the model ever write it. The phone fills [CHILD] with the name it already shows (nameFiller), just
+// before it shows or speaks the text; the server voice reads the text with every token stripped (withoutName).
 
-export const NAME_TOKEN = /\{\{\s*name\s*\}\}/gi;
-const HAS_TOKEN = /\{\{\s*name\s*\}\}/i;
+export const CHILD_MARK = '[CHILD]';
+const TOKEN = String.raw`(?:\{\{\s*name\s*\}\}|\[\s*CHILD\s*\])`;
+export const NAME_TOKEN = new RegExp(TOKEN, 'gi');
+const HAS_TOKEN = new RegExp(TOKEN, 'i');
 
 // The most times one answer uses the name: "now and then", never every sentence.
 export const NAME_USES_MAX = 2;
@@ -15,10 +22,10 @@ export const NAME_USES_MAX = 2;
 export function stripName(text: string): string {
   if (!HAS_TOKEN.test(text)) return text;
   let out = text
-    .replace(/\s*,\s*\{\{\s*name\s*\}\}(?=\s*[.!?।;:])/gi, '')
-    .replace(/\s*,\s*\{\{\s*name\s*\}\}\s*,/gi, ',')
-    .replace(/^\s*\{\{\s*name\s*\}\}\s*[,:—-]?\s*/i, '')
-    .replace(/\s*\{\{\s*name\s*\}\}/gi, '');
+    .replace(new RegExp(String.raw`\s*,\s*${TOKEN}(?=\s*[.!?।;:])`, 'gi'), '')
+    .replace(new RegExp(String.raw`\s*,\s*${TOKEN}\s*,`, 'gi'), ',')
+    .replace(new RegExp(String.raw`^\s*${TOKEN}\s*[,:—-]?\s*`, 'i'), '')
+    .replace(new RegExp(String.raw`\s*${TOKEN}`, 'gi'), '');
   // A token that opened the text leaves the next word to begin it.
   if (out !== text && /^[a-z]/.test(out) && !/^\s*[a-z]/.test(text)) out = out[0].toUpperCase() + out.slice(1);
   return out.trim() === '' ? '' : out;
@@ -49,3 +56,41 @@ export function nameFiller(name: string | null | undefined): <T>(value: T) => T 
 
 // The same, for one value with no name: every token stripped (a shared answer, kept for children other than this one).
 export const withoutName = nameFiller(null);
+
+// Slice 3 (docs/48): the server's side, for one answer. The first NAME_USES_MAX tokens stay as [CHILD] and the rest are
+// stripped; the child's own first name, should the model write it (it is never sent one), becomes [CHILD] too, so no
+// name is kept or sent from here. The phone fills [CHILD] (nameFiller).
+export function markName(name: string | null | undefined): <T>(value: T) => T {
+  const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
+  const own = first ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}_])${first.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{M}\\p{N}_])`, 'giu') : null;
+  let used = 0;
+  // The child's own name in the text (a word in the lesson that is also the name: "Ram" in the Ramayana) is held aside
+  // first, so it always comes back whole and is never one of the tokens stripped past the limit.
+  const one = (s: string): string => {
+    const held = own ? s.replace(own, '\u0002') : s;
+    const capped = HAS_TOKEN.test(held) ? stripName(held.replace(NAME_TOKEN, (m) => (used++ < NAME_USES_MAX ? '\u0001' : m))) : held;
+    return capped.replace(/[\u0001\u0002]/g, CHILD_MARK);
+  };
+  const walk = (v: unknown): unknown => {
+    if (typeof v === 'string') return one(v);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return ((value: unknown) => walk(value)) as <T>(value: T) => T;
+}
+
+// Slice 3: the phone's side. Every [CHILD] the server sent becomes the name (the server already kept at most
+// NAME_USES_MAX of the model's tokens, and the child's own name where the lesson used it, which must all come back);
+// with no name, every token is stripped. Pure.
+export function fillName(name: string | null | undefined): <T>(value: T) => T {
+  const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
+  if (!first) return withoutName;
+  const walk = (v: unknown): unknown => {
+    if (typeof v === 'string') return v.replace(NAME_TOKEN, () => first);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return ((value: unknown) => walk(value)) as <T>(value: T) => T;
+}

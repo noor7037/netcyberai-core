@@ -18,7 +18,10 @@ import { NotifySection } from '@/components/family/NotifySection';
 import { vapidPublicKey } from '@/lib/family/web-push';
 import { SchoolSection } from '@/components/family/SchoolSection';
 import { SCHOOL_FEES_KEYS } from '@/lib/family/school-fees-words';
-import { activeLinks, linkedSchool, notifyOff, schoolOverview } from '@/lib/family/school';
+import { activeLinks, linkedSchool, notifyOff, schoolOverview, studyBrainFor } from '@/lib/family/school';
+import { StudyPrioritiesSection, type PriorityChild } from '@/components/family/StudyPrioritiesSection';
+import { STUDY_PRIORITY_KEYS } from '@/lib/family/study-priority-words';
+import { listPriorities } from '@/lib/family/study-priorities';
 import { PinGate } from '@/components/family/PinGate';
 import { TutorToday, type TutorTodayRow } from '@/components/family/TutorToday';
 import { tutorDay } from '@/lib/family/tutor-meter';
@@ -254,6 +257,27 @@ export default async function FamilyParentPage() {
     for (const c of page.children) out.push({ childId: c.childId, firstName: c.firstName, autoPlay: (await loadChildSettings(db, page.session.accountId, c.childId)).autoPlay });
     return out;
   });
+  // Slice 3 (docs/48): each child's study priorities and the school's part of the Daily Brain (counts and subject names).
+  const priorityKids: PriorityChild[] = [];
+  if (page.consents.study_core) {
+    const own = await familyPageRead(page, async (db) => {
+      const out: { c: (typeof page.children)[number]; subjects: Subject[]; priorities: Awaited<ReturnType<typeof listPriorities>> }[] = [];
+      for (const c of page.children.filter((k) => !isPrePrimary(k.classLevel))) {
+        out.push({ c, subjects: (await classSubjects(db, { board: syllabusBoardOf(c), classLevel: c.classLevel, stream: c.stream })) as Subject[], priorities: await listPriorities(db, page.session.accountId, c.childId) });
+      }
+      return out;
+    });
+    for (const k of own) {
+      const day = await studyBrainFor(claims, links, k.c.childId).catch(() => null);
+      priorityKids.push({
+        childId: k.c.childId,
+        firstName: k.c.firstName,
+        subjects: k.subjects,
+        priorities: k.priorities,
+        school: day ? { missed: day.missed.length, weak: [...new Set(day.needsWork.map((n) => n.subject))].slice(0, 4) } : null,
+      });
+    }
+  }
   // What needs the parent now (W6-F): one line and one action each.
   const needs: ParentNeed[] = [];
   const declined = own.requests.filter((r) => r.status === 'declined').length;
@@ -286,6 +310,7 @@ export default async function FamilyParentPage() {
           overview: (
             <>
             <TutorToday rows={tutorToday} lang={lang} />
+            <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />
             {/* S2 (C375): the Learning Vault, each child's questions to the tutor and their files, with a clear. */}
             {page.children.length > 0 && (
               <Link href="/family/parent/vault" data-vault-link className="fam-card fam-press flex min-h-[56px] items-center gap-3 bg-white p-4">

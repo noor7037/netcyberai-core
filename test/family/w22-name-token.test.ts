@@ -102,21 +102,24 @@ describe('the name on its way to the child, never to a provider', () => {
     return { g, events, checked };
   };
 
-  it('swaps the token after the safety check, so the name never leaves the server', async () => {
+  // Slice 3 (C614): the server no longer fills the name; it sends and keeps [CHILD], and the phone fills it.
+  it('turns the token into [CHILD] after the safety check, so the name never leaves the phone', async () => {
     const { g, events, checked } = await run('Asha', [explanation]);
     expect(checked.length).toBeGreaterThan(0);
     for (const c of checked) expect(c).not.toContain('Asha');
-    expect(JSON.stringify(events)).toContain('Good try, Asha, friction slows things down.');
-    expect(JSON.stringify(g.kept)).toContain('Good try, Asha,');
+    expect(JSON.stringify(events)).toContain('Good try, [CHILD], friction slows things down.');
+    expect(JSON.stringify(events)).not.toContain('Asha');
+    expect(JSON.stringify(g.kept)).toContain('Good try, [CHILD],');
+    expect(JSON.stringify(g.kept)).not.toContain('Asha');
     // What a response kept for other children is made of has no name and no token.
     expect(JSON.stringify(g.shared)).not.toContain('Asha');
     expect(JSON.stringify(g.shared)).not.toContain('{{');
     expect(JSON.stringify(g.shared)).toContain('Good try, friction slows things down.');
   });
-  it('strips a token left with no name, and leaves an answer with no token as it was', async () => {
+  it('keeps one marker form, and leaves an answer with no token as it was', async () => {
     const a = await run('', [explanation]);
     expect(JSON.stringify(a.events)).not.toContain('{{');
-    expect(JSON.stringify(a.g.kept)).toContain('Good try, friction slows things down.');
+    expect(JSON.stringify(a.g.kept)).toContain('Good try, [CHILD], friction slows things down.');
     const plain = { ...explanation, idea: 'Friction slows things down.' };
     const b = await run('Asha', [plain]);
     expect(JSON.stringify(b.g.kept)).not.toContain('Asha');

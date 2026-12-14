@@ -67,7 +67,7 @@ export default async function FamilyAppLayout({ children }: { children: React.Re
         {/* C539: a tap on a link shows at once; with no internet, a line says what still opens. */}
         <FamilyNavStatus offlineText={t(lang, 'fam.offline.net')} />
         {/* W16-B5: the drawing board and the simulations follow Control → Apps (tutor_board) on every screen that draws an answer. */}
-        <TutorSwitches board={tutorParts(switches).board}>{children}</TutorSwitches>
+        <TutorSwitches board={tutorParts(switches).board} childName={page.child?.firstName ?? null} phoneHear={switchOn(switches, 'phone_hear')}>{children}</TutorSwitches>
       </div>
       <NoVoiceNotice inApp={shellVersion(headers().get('user-agent')) !== null} words={{ app: t(lang, 'fam.voice.needsApp'), browser: t(lang, 'fam.voice.noBrowserVoice'), close: t(lang, 'fam.voice.close') }} />
       <FamilyTabs tabs={tabs} navLabel={t(lang, 'fam.tab.nav')} labels={{ home: t(lang, 'fam.tab.home'), study: t(lang, 'fam.tab.study'), english: t(lang, 'fam.tab.english'), tech: t(lang, 'fam.tab.tech'), draw: t(lang, 'fam.tab.draw'), future: t(lang, 'fam.tab.future') }} />

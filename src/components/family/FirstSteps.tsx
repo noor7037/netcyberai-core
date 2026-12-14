@@ -18,7 +18,7 @@ export function ConsentStep({ w }: { w: Words }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const items = ['fam.consent.item.child', 'fam.consent.item.answers', 'fam.consent.item.ai', 'fam.consent.item.never', 'fam.consent.item.control'];
+  const items = ['fam.consent.item.child', 'fam.consent.item.answers', 'fam.consent.item.ai', 'fam.consent.item.school', 'fam.consent.item.never', 'fam.consent.item.control'];
   return (
     <GateFrame app={w['fam.app.name']} title={w['fam.consent.title']} lead={w['fam.consent.lead']} art={<Mascot id="welcome" className="h-28 w-32 shrink-0 sm:h-36 sm:w-44" />}>
       <ul className="flex flex-col gap-2">

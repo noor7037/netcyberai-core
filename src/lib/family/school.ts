@@ -4,9 +4,10 @@ import type { PoolClient } from 'pg';
 import { SUBJECT_IDS, type Subject } from '@/lib/contracts/subjects';
 import type { SchoolProgress } from '@/lib/contracts/progress-report';
 import type { SchoolFeeClaimResult, SchoolFeePay, SchoolFeeReminder, SchoolFees, SchoolTutors } from '@/lib/contracts/school-link';
-import type { LinkedSchool, PulseAnswer, SchoolCheckedPaper, SchoolDayMark, SchoolExamPaper, SchoolResult, SchoolSyllabus, SchoolTaught } from '@/lib/contracts/school-link';
+import type { LinkedSchool, PulseAnswer, SchoolCheckedPaper, SchoolDayMark, SchoolExamPaper, SchoolResult, SchoolStudyBrain, SchoolSyllabus, SchoolTaught } from '@/lib/contracts/school-link';
 import {
   answerPulse,
+  readStudyBrain,
   bookFamilySlot,
   cancelFamilyBooking,
   familyCertificateLink,
@@ -227,6 +228,19 @@ export async function schoolTodayFor(
   }
 }
 
+// Slice 3 (docs/48): the tutor's view of school for a matched child: null when not matched, gone, or without the
+// school's consent. Topics and dates only (SchoolStudyBrain).
+export async function studyBrainFor(claims: Claims, links: readonly FamilySchoolLink[], childId: string): Promise<SchoolStudyBrain | null> {
+  const m = matchedStudent(links, childId);
+  if (!m) return null;
+  try {
+    return await readStudyBrain(claims, m.linkId, m.studentId);
+  } catch (e) {
+    if (e instanceof SchoolLinkGoneError) return null;
+    throw e;
+  }
+}
+
 export async function schoolSyllabusFor(claims: Claims, linkId: string, studentId: string): Promise<SchoolSyllabus | null> {
   try {
     return await readSchoolSyllabus(claims, linkId, studentId);
@@ -260,6 +274,18 @@ export async function requestSchoolBooks(claims: Claims, chosen: string | undefi
     return child ? { links, childId: child.childId } : null;
   });
   return got ? schoolBooksFor(claims, got.links, got.childId) : [];
+}
+
+// Slice 3 (docs/48): the school part of the Student Daily Brain for the child a family request is for, read once before
+// the request's own transaction, as requestSchoolBooks does. Null with no link, a link the school closed, or no consent.
+export async function requestStudyBrain(claims: Claims, chosen: string | undefined): Promise<SchoolStudyBrain | null> {
+  const got = await withFamilyContext(claims, async (db) => {
+    const links = await activeLinks(db, claims.accountId);
+    if (links.length === 0) return null;
+    const child = activeChild(await listChildren(db, claims.accountId), chosen);
+    return child ? { links, childId: child.childId } : null;
+  });
+  return got ? studyBrainFor(claims, got.links, got.childId) : null;
 }
 
 // A school names its subjects in its own words ("Maths", "SST"); the app's subject ids are fixed. They match when the

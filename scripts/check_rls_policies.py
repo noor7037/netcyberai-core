@@ -615,6 +615,8 @@ ALLOWED_PERMISSIVE = (
         ("family.session_quizzes", "session_quizzes_own"),
         # W19-C: a child's own settings (switches and a voice speed); own account only (restrictive twins below).
         ("family.child_settings", "child_settings_own"),
+        # Slice 3 (docs/48): a parent's study priorities for a child; own account only (restrictive twins below).
+        ("family.study_priorities", "study_priorities_own"),
         # E1 (C382): a child's live English practice sessions and turns; own account only (restrictive twins below).
         ("family.english_live_sessions", "english_live_sessions_own"),
         ("family.english_live_turns", "english_live_turns_own"),
@@ -1340,6 +1342,11 @@ REQUIRED_RESTRICTIVE = {
     # W19-C: own account, and on a child's own phone that one child.
     ("family.child_settings", "child_settings_own_only"),
     ("family.child_settings", "child_settings_one_child"),
+    # Slice 3 (docs/48): own account; on a child's own phone that child only, and only the parent writes.
+    ("family.study_priorities", "study_priorities_own_only"),
+    ("family.study_priorities", "study_priorities_one_child"),
+    ("family.study_priorities", "study_priorities_parent_adds"),
+    ("family.study_priorities", "study_priorities_parent_removes"),
     # E1 (C382): own account only.
     ("family.english_live_sessions", "english_live_sessions_own_only"),
     ("family.english_live_turns", "english_live_turns_own_only"),
