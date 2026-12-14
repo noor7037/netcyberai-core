@@ -83,6 +83,9 @@ beforeAll(async () => {
       values ('fd000000-0000-4000-8000-0000000000d1', '${VERSION}', 'w2t.c6.science.ch04', 1, 'Exploring Magnets', 'https://ncert.nic.in/', '1', '2026-10-22');
     insert into content.topics (version_id, chapter_id, topic_key, position, title_en, source_url, source_page, checked_on)
       values ('${VERSION}', 'fd000000-0000-4000-8000-0000000000d1', '${TOPIC}', 1, 'Magnetic and non-magnetic materials', 'https://ncert.nic.in/', '1', '2026-10-22');
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('w2t.c6.science.ch04', 1, 'science', 'CBSE', 6, 'Exploring Magnets', 'चुंबक', '{"en": [{"type": "explanation", "title": "Exploring Magnets", "idea": "Magnetic and non-magnetic materials. Meena asks why a magnet can pull a pin: iron is a magnetic material.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', 'fd000000-0000-4000-8000-0000000000f1', 'fd000000-0000-4000-8000-0000000000f1', now(), 'fd000000-0000-4000-8000-0000000000f1', now());
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' }), ncf_child: CHILD };
@@ -155,6 +158,8 @@ describe('the safety check on live answers (C314)', () => {
     ai.lines = BLOCKS;
     await ask({ kind: 'topic', key: TOPIC });
     expect(await kept()).toBe(1);
+    // Slice 0: a family is served only what a person has checked.
+    await db.pg.query(`update content.responses set status = 'checked', checked_by = 'fd000000-0000-4000-8000-0000000000f1', checked_at = now()`);
     ai.checked = [];
     ai.mode = 'off';
     const ev = await ask({ kind: 'topic', key: TOPIC });

@@ -76,7 +76,9 @@ export const FOLLOW_UPS: readonly FollowUp[] = ['simpler', 'another_example', 'd
 // route); it reaches the prompt as `ResolverAsk.sketch`, so the tutor answers with a board that marks up the drawing.
 // W23-C: where the tutor was opened, built on the server from our own content (src/lib/family/tutor-context.ts): the short
 // line the planner reads, the text the tutor is told, and the labs it may show.
-export type QuestionScope = { about: string; text: string; labs: readonly { id: string; title: string; aim: string }[] };
+// grounded: the text is our own published lesson or lab text (a book chapter, topic or lab), read on the server by
+// buildScope; never set from what the phone sent.
+export type QuestionScope = { about: string; text: string; labs: readonly { id: string; title: string; aim: string }[]; grounded?: boolean };
 export type ResolveInput =
   | { kind: 'topic' | 'chapter'; key: string }
   | { kind: 'question'; text: string; subject: Subject | null; about?: string; attached?: string; chapterKey?: string; windowSubject?: string; memory?: ChatMemory; check?: true; sketch?: true; scope?: QuestionScope; drawTemplate?: string };
@@ -171,15 +173,14 @@ function toPublic(b: Block, ctx: Seal, topicKey: string, subject: string): Publi
 // draws (items sealed for this child), or null when there is none. Checked only (C300): any checked response in the
 // child's language, their own style and the current prompt version first, so a new prompt version or another style
 // never hides what a reviewer has checked.
-async function libraryEvents(db: Db, ctx: Seal, line: Line, promptVersion: string, checkedOnly: boolean): Promise<ResolverEvent[] | null> {
+async function libraryEvents(db: Db, ctx: Seal, line: Line, promptVersion: string): Promise<ResolverEvent[] | null> {
   const child = ctx.child;
   const { rows } = await db.query(
     `select response_id, blocks, status from content.responses
-      where board_id = $1 and class_level = $2 and subject = $3 and topic_key = $4 and language = $5 and status <> 'withdrawn'
-        and case when $8::boolean then status = 'checked' else style = $6 and prompt_version = $7 end
+      where board_id = $1 and class_level = $2 and subject = $3 and topic_key = $4 and language = $5 and status = 'checked'
       order by (style = $6) desc, (prompt_version = $7) desc, checked_at desc nulls last
       limit 1`,
-    [syllabusBoardOf(child), child.classLevel, line.subject, line.key, child.language, child.style, promptVersion, checkedOnly]
+    [syllabusBoardOf(child), child.classLevel, line.subject, line.key, child.language, child.style, promptVersion]
   );
   const cached = rows[0];
   if (!cached || !Array.isArray(cached.blocks)) return null;
@@ -210,7 +211,7 @@ async function libraryEvents(db: Db, ctx: Seal, line: Line, promptVersion: strin
 export async function libraryResponse(db: Db, ctx: Seal, line: Line): Promise<ResolverEvent[] | null> {
   if (ctx.child.freeSubject !== line.subject && !(await openSubjects(db as never)).includes(line.subject)) return null;
   const promptVersion = resolverPrompt(await activePromptVersion(db as never, 'family.resolver'), false).version;
-  return libraryEvents(db, ctx, line, promptVersion, (await reviewedOnlySubjects(db)).includes(line.subject));
+  return libraryEvents(db, ctx, line, promptVersion);
 }
 
 // A chapter or topic from one syllabus version, whatever its status: only for staff preparing the library (C300).
@@ -405,7 +406,24 @@ const questionKey = (child: FamilyChild, subject: Subject) => `${syllabusBoardOf
 
 // 1–2 and the AI platform's checks, in the caller's first transaction. null: answered already (a refusal, or the
 // library's response); otherwise the call to make, which needs no database connection.
-export async function prepareResolve(db: Db, ctx: ResolverContext, input: ResolveInput, followUp: FollowUp | null, emit: (e: ResolverEvent) => void, misconception: string | null = null): Promise<Pending | null> {
+// The evidence gate refused a typed question (Slice 0): what the caller does once its transaction has ended. The safety
+// check of the child's words comes first; `then` (a checked card, or "no lesson") only if they pass.
+export type NoLesson = { noLesson: true; moderation: PreparedModeration; asked: string; then: ResolverEvent[]; ctx: ResolverContext };
+export const isNoLesson = (p: Pending | NoLesson | null): p is NoLesson => p !== null && 'noLesson' in p;
+
+// Runs a refused question's safety check with no transaction open, records it in `record`'s own short transaction (the
+// caller keeps the count even when the family was signed out meanwhile), and says the outcome. Always ends the request (no answer is asked for).
+export async function settleNoLesson(n: NoLesson, emit: (e: ResolverEvent) => void, record: (fn: (db: Db) => Promise<void>) => Promise<void>): Promise<void> {
+  const verdict = await n.moderation.check({ user: n.asked });
+  await record((db) => n.moderation.record(db as never));
+  if (!verdict?.safe) {
+    emit(verdict ? { t: 'refused', reason: 'unsafe', message: n.ctx.refusalWords('fam.understand.unsafe') } : { t: 'refused', reason: 'failed', message: n.ctx.refusalWords('fam.understand.safetyFailed') });
+    return;
+  }
+  for (const e of n.then) emit(e);
+}
+
+export async function prepareResolve(db: Db, ctx: ResolverContext, input: ResolveInput, followUp: FollowUp | null, emit: (e: ResolverEvent) => void, misconception: string | null = null): Promise<Pending | NoLesson | null> {
   const child = ctx.child;
   // Nursery, LKG and UKG learn through play and activities, not chapters (Wave B): nothing is explained to them here.
   if (isPrePrimary(child.classLevel)) {
@@ -435,11 +453,11 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   const lang = prompt.readsLanguage && input.kind === 'question' && !ctx.preparing ? await askLanguage(db, ctx, input.text) : null;
   const cacheable = input.kind !== 'question' && followUp === null && misconception === null;
 
-  // 2. The shared library. In a "checked explanations only" subject (C300) a chapter or topic is served a checked
-  // response or nothing: no AI-made one, and none made live.
+  // 2. The shared library: a checked response only (Slice 0). In a "checked explanations only" subject (C300) a chapter
+  // or topic with none is refused here rather than made live, so checkedOnly still decides that.
   if (cacheable && line) {
     const checkedOnly = !ctx.preparing && (await reviewedOnlySubjects(db)).includes(line.subject);
-    const cached = await libraryEvents(db, ctx, line, prompt.version, checkedOnly);
+    const cached = await libraryEvents(db, ctx, line, prompt.version);
     if (cached) {
       for (const e of cached) emit(e);
       return null;
@@ -478,6 +496,24 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   // The problem the chat is on, at the top of the message the model answers (maths-moves.ts followUpFrame).
   const frame = plainQuestion ? followUpFrame(input.text, input.memory, move) : '';
   const teach = (prompt.usesPlan || isCheck) && !ctx.preparing ? await prepareTeach(db, ctx, input, line, known, misconception, ofClass, prompt.visualFirst === true, prompt.oneBoard === true, elaborate) : null;
+  // No evidence, no lesson (Slice 0): with no published passage, and no scope carrying our own lesson or lab text, the
+  // last checked card or a plain refusal. Nothing is asked of the model and no daily place is taken. The passages are
+  // looked up under every prompt version (a topic keeps v1, which takes no plan). A scope that only says where the
+  // window was opened (the Study page, a syllabus topic) is not evidence.
+  // "Check my work" is exempt: it marks the child's own working (the photo or typed sum is what it reads) and gives
+  // no lesson.
+  const grounded = input.kind === 'question' && input.scope?.grounded === true;
+  const evidence = ctx.preparing || grounded || isCheck ? null : (teach?.passages ?? (await findPassages(db, ctx, input, line, known, ofClass)));
+  if (evidence && evidence.length === 0) {
+    const card = line ? await libraryEvents(db, ctx, line, prompt.version) : null;
+    const then: ResolverEvent[] = card ?? [{ t: 'refused', reason: 'not_found', message: ctx.refusalWords('fam.understand.noLesson') }];
+    // A typed question is safety-checked first, so an unsafe one still gets the trusted-adult words (C314), never
+    // "no lesson". The check is an outbound call, so it is not made here: the caller makes it once this transaction has
+    // ended (settleNoLesson), and no database connection is held while it waits.
+    if (moderation && input.kind === 'question') return { noLesson: true, moderation, asked: withAttached(input.text, input.attached), then, ctx };
+    for (const e of then) emit(e);
+    return null;
+  }
   // 3. The AI platform's checks (profile, minors, key, daily cap) and the cleaned request, still in this transaction.
   // v19: a typed question with no window place (no scope) is still offered the labs of the child's class and subject that fit its words.
   const freeLabs: LabOffer[] = prompt.oneBoard && input.kind === 'question' && !input.scope && !input.check && (known ?? tab) ? await labsFor(diskFiles, { classLevel: child.classLevel, subject: (known ?? tab) as string, lang: child.language === 'hi' ? 'hi' : 'en', chapterKey: input.chapterKey ?? null, about: input.about ?? '', question: input.text }).catch(() => []) : [];
@@ -545,9 +581,43 @@ const PLAN_QUESTION_MAX = 2000;
 // asked for; a chapter or topic, and a wrong answer's retry, are taught on the band's default plan.
 async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, line: Line | null, known: Subject | null, misconception: string | null, ofClass: readonly Subject[], visualFirst = false, oneBoard = false, elaborate = false): Promise<Omit<Teach, 'build'>> {
   const child = ctx.child;
-  const hint: Subject | null = known ?? (input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null);
+  const hint = hintOf(input, known);
   // C509: under a prompt that draws first (v15), the youngest children's plan is the board, the explanation and the check.
   const planCtx: PlanContext = { classLevel: child.classLevel, subject: hint, lang: child.language, ...(visualFirst ? { visualFirst: true } : {}), ...(oneBoard ? { oneBoard: true } : {}), ...(elaborate ? { elaborate: true } : {}) };
+  const passages = await findPassages(db, ctx, input, line, known, ofClass);
+  const ai = { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day };
+  // v19 (oneBoard): LKG to Class 5 have a fixed shape (the planner only picks their visual), so its call is skipped: one model call less before the first word.
+  const shapeKnown = elaborate || (oneBoard && child.classLevel <= 5);
+  const call = (passages.length > 0 || (input.kind === 'question' && input.scope?.grounded === true)) && input.kind === 'question' && !input.check && misconception === null && !shapeKnown ? await preparePlan(db as never, ai, { ...planCtx, board: boardNameOf(child), chapter: input.about ?? (input.kind === 'question' ? input.scope?.about : undefined) ?? null, passageTitles: passages.map((p) => p.title) }, withAttached(input.text, input.attached).slice(0, PLAN_QUESTION_MAX)) : null;
+  return { ctx: planCtx, call, passages };
+}
+
+// A follow-up has no words of its own to search: every word is a pointer, a question word or an ask to explain again
+// (English, Hinglish, Hindi). "Can you show it with an example?" and "aur kyun?" are replies; "Who won this match?"
+// ("won", "match") and "Is it raining today?" are new questions.
+const REPLY_WORDS = new Set(
+  (
+    "a an the and but so then also or of to in on at for with by from about as is are was were be been am do does did can could would should will shall may might must " +
+    "i me my you your we us it its this that these those them they he she his her what which who why how when where if please tell show explain give example examples " +
+    "again more once another way simpler simple same ok okay yes no not dont didnt understand get got mean means meaning really just too very there here " +
+    "aur par to toh phir fir ye yeh ise isko iska iski woh wo use usko uska uski kya kyun kyon kaise kaisa matlab samjhao samajhao batao dikhao dobara ek bhi nahi nhi " +
+    "hai hain tha mujhe ko ka ki ke se mein udaharan " +
+    "और पर तो फिर ये यह इसे इसको इसका इसकी वो वह उसे उसको उसका उसकी क्या क्यों कैसे मतलब समझाओ बताओ दिखाओ दोबारा एक भी नहीं है हैं था मुझे को का की के से में उदाहरण"
+  ).split(' ')
+);
+const pointsBack = (text: string): boolean => {
+  // Apostrophes go first, so "don\u2019t" is read as "dont".
+  const words = text.toLowerCase().replace(/[\u0027\u2019]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  return words.length > 0 && words.every((w) => REPLY_WORDS.has(w));
+};
+
+const hintOf = (input: ResolveInput, known: Subject | null): Subject | null => known ?? (input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null);
+
+// The published lesson text a live answer may teach from (Slice 0: the evidence gate reads this under every prompt
+// version, so an answer is never asked for without it). Read only: no model call, no daily place.
+async function findPassages(db: Db, ctx: ResolverContext, input: ResolveInput, line: Line | null, known: Subject | null, ofClass: readonly Subject[]): Promise<Passage[]> {
+  const child = ctx.child;
+  const hint = hintOf(input, known);
   const titles = (
     await db.query(
       `select i.title from family.child_syllabus_items i join family.child_syllabi s on s.syllabus_id = i.syllabus_id
@@ -573,15 +643,38 @@ async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, l
   // published book (book-search.ts): only the books their board and class read, in the subjects their class has. Its
   // passages reach the prompt exactly as the library's do, as quoted data, each named by its chapter and topic.
   const typedFree = input.kind === 'question' && !input.check && !input.chapterKey && !input.scope;
-  const passages =
+  let passages =
     library.length === 0 && (typedFree || (input.kind === 'question' && !input.check))
       ? await bookPassages({ question: input.text, classLevel: child.classLevel, board: syllabusBoardOf(child), subject: hint, lang: child.language, subjects: ofClass, schoolBooks: child.schoolBooks })
       : library;
-  const ai = { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day };
-  // v19 (oneBoard): LKG to Class 5 have a fixed shape (the planner only picks their visual), so its call is skipped: one model call less before the first word.
-  const shapeKnown = elaborate || (oneBoard && child.classLevel <= 5);
-  const call = input.kind === 'question' && !input.check && misconception === null && !shapeKnown ? await preparePlan(db as never, ai, { ...planCtx, board: boardNameOf(child), chapter: input.about ?? (input.kind === 'question' ? input.scope?.about : undefined) ?? null, passageTitles: passages.map((p) => p.title) }, withAttached(input.text, input.attached).slice(0, PLAN_QUESTION_MAX)) : null;
-  return { ctx: planCtx, call, passages };
+  // "Samajh nahi aaya", "and why is that?", "show it with an example": a short reply in a chat with earlier turns has few
+  // words of its own, so it is searched on what the child asked before (the same 160-character bound as a teaching move).
+  // Only a reply with no words of its own counts (a teaching move, or pointsBack): "Who won the cricket match yesterday?"
+  // typed in the same chat is a new question and borrows no earlier lesson.
+  const reply = input.kind === 'question' && (input.memory?.turns.length ?? 0) > 0 && input.text.trim().length <= 160 && (teachingMove(input.text, input.memory) !== null || pointsBack(input.text));
+  // The child's last three questions, newest first; in every subject too when the subject is only the open tab's guess.
+  if (!passages.length && input.kind === 'question' && !input.check && reply) {
+    const earlier = [...(input.memory?.turns ?? [])].reverse().filter((t) => t.role === 'child' && t.text !== input.text).slice(0, 3);
+    search: for (const turn of earlier)
+      for (const subject of known || !hint ? [hint] : [hint, null]) {
+        passages = await retrievePassages(db, { question: turn.text, subject, classLevel: child.classLevel, boardId: syllabusBoardOf(child), lang: child.language, chapterKey: input.chapterKey ?? null, syllabusTitles: subject === hint ? titles : [], childId: child.childId });
+        if (passages.length) break search;
+      }
+  }
+  // "What is this?" with a photo or a PDF: the typed words say little, so the words read from the file are searched
+  // (their content words, any of them, as Check my work searches a reading).
+  if (!passages.length && input.kind === 'question' && !input.check && input.attached) {
+    const words = checkSearchQuery(input.attached.slice(0, 2000));
+    if (words) passages = await retrievePassages(db, { question: words, subject: hint, classLevel: child.classLevel, boardId: syllabusBoardOf(child), lang: child.language, chapterKey: input.chapterKey ?? null, syllabusTitles: titles, childId: child.childId });
+  }
+  // The open tab is only a guess at the subject ("What is photosynthesis?" typed on the Mathematics tab): when it finds
+  // nothing, the published library of the child's class and board is searched in every subject (every word of the
+  // question must match there), as the model then decides the subject itself. Not the book search: it matches on any one
+  // word, and across every subject that lets an off-syllabus question through ("Who won the cricket match yesterday?").
+  if (!passages.length && input.kind === 'question' && !input.check && !known && hint) {
+    passages = await retrievePassages(db, { question: input.text, subject: null, classLevel: child.classLevel, boardId: syllabusBoardOf(child), lang: child.language, chapterKey: input.chapterKey ?? null, syllabusTitles: [], childId: child.childId });
+  }
+  return passages;
 }
 
 // 3–4. The model's answer, checked line by line as it arrives. No database connection is held while the model answers.
@@ -837,6 +930,9 @@ export async function keep(db: Db, p: Pending, g: Generated): Promise<ResolverEv
        on conflict do nothing`,
       [syllabusBoardOf(ctx.child), ctx.child.classLevel, line.subject, line.key, ctx.child.language, ctx.child.style, p.promptVersion, BLOCK_SCHEMA_VERSION, JSON.stringify(complete), result.provider, result.model, ctx.preparing ? ctx.accountId : null]
     );
+    // Slice 0: an AI-made response is never served, so a family's ask is counted on the one waiting for review here
+    // (Control's queue, most asked first); the one just made is not counted.
+    if (!ctx.preparing) await db.query(`select content.count_waiting_ask($1, $2, $3, $4, $5, $6, $7)`, [syllabusBoardOf(ctx.child), ctx.child.classLevel, line.subject, line.key, ctx.child.language, ctx.child.style, p.promptVersion]);
   }
   // Under a plan (W9-B), an answer is complete when every one of the explanation, check and practice it asked for came:
   // a Class 3 answer has no practice by design, and is not "incomplete" for it.

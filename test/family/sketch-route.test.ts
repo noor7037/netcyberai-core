@@ -75,6 +75,9 @@ beforeAll(async () => {
     insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code, free_subject) values
       ('${CHILD}', '${ACCOUNT}', 'Riya', 7, 'CBSE', 'en', 'en', 'IN-UP', 'science');
     insert into family.tutor_conversations (conversation_id, account_id, child_id, subject) values ('${CONV}', '${ACCOUNT}', '${CHILD}', 'science');
+    -- Made-up published lesson text: Slice 0 answers only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c7.science.cells', 1, 'science', 'CBSE', 7, 'Cells', 'कोशिका', '{"en": [{"type": "explanation", "title": "Cells", "idea": "A plant cell has a cell wall, a nucleus and chloroplasts.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
   const file = async (n: number, bytes: Uint8Array, mime: string, ext: string) => {
     const key = `${ACCOUNT}/${CHILD}/${id(n)}.${ext}`;

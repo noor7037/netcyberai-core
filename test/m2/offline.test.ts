@@ -108,19 +108,17 @@ describe('the chapter pack', () => {
     await db.pg.query(`update control.app_flags set enabled = true where app = 'family' and module = 'understand'`);
   });
 
-  it('holds only the library text blocks and sealed items, checked first; a withdrawn response never', async () => {
+  it('holds only the library text blocks and sealed items, checked only (Slice 0); an AI-made or withdrawn response never', async () => {
     const res = await getPack(jar);
     expect(res.headers.get('cache-control')).toBe('no-store');
     const text = await res.text();
     const pack = JSON.parse(text);
     expect(pack.bytes).toBe(Buffer.byteLength(text, 'utf8'));
     expect(pack.childId).toBe(CHILD);
-    expect(pack.topics.map((t: { key: string; label: string }) => [t.key, t.label])).toEqual([
-      [T1, 'checked'],
-      [T2, 'ai_made'],
-    ]);
-    // The withdrawn response is not served: its topic is "not in this pack". The chapter overview is not missing.
-    expect(pack.missing.map((m: { key: string }) => m.key)).toEqual([T3]);
+    expect(pack.topics.map((t: { key: string; label: string }) => [t.key, t.label])).toEqual([[T1, 'checked']]);
+    // The AI-made and the withdrawn responses are not served: their topics are "not in this pack". The chapter
+    // overview is not missing.
+    expect(pack.missing.map((m: { key: string }) => m.key)).toEqual([T2, T3]);
     for (const t of pack.topics) {
       expect(t.blocks.map((b: { type: string }) => b.type)).toEqual(['explanation', 'key_points', 'english_moment']);
       expect(t.check).toHaveLength(1);

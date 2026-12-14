@@ -10841,6 +10841,7 @@ export const en = {
   'control.prepare.done': 'Nothing is missing. Check the new ones in the list below.',
   'control.prepare.lineFailed': 'Stopped at {key} ({language}): {reason}. Fix that, then prepare again.',
   'control.prepare.failed': 'That did not work. Sign in with your authenticator and try again.',
+  'fam.understand.noLesson': 'I don’t have a checked lesson for this yet. Open the chapter in your book, or ask a parent to request it.',
   'fam.understand.notReady': 'This explanation is still being checked. Meanwhile, ask your own question about it.',
   // p1 end
   // w2 begin

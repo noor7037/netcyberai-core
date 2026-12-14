@@ -94,6 +94,9 @@ export type TutorScope = {
   // What a kept question is filed under: the book chapter and, for a topic, its id.
   chapterKey: string | null;
   blockId: string | null;
+  // Slice 0: the text carries our own published lesson or lab text (a book chapter, topic or lab), not only where the
+  // window was opened. Only then may the tutor answer with no library passage (resolver.ts, the evidence gate).
+  grounded: boolean;
 };
 
 type T = { en?: unknown; hi?: unknown } | string | null | undefined;
@@ -481,6 +484,7 @@ export async function buildScope(
       }),
       chapterKey: null,
       blockId: null,
+      grounded: false,
     };
   }
 
@@ -503,6 +507,7 @@ export async function buildScope(
       }),
       chapterKey: null,
       blockId: null,
+      grounded: false,
     };
   }
 
@@ -560,11 +565,11 @@ export async function buildScope(
       title: clip(tx(entry.title, lang) || tx(entry.title, "en"), 80),
       aim: clip(squash(entry.topic_title ?? entry.chapter_title ?? ""), 100),
     };
+    const body = [labText(def, lang), topic ? topicText(topic, lang) : ""];
     const text = within(
       [
         `The child opened the tutor from a lab: "${first.title}" (${head.slice(0, -1)}). Its aim: ${first.aim}.`,
-        labText(def, lang),
-        topic ? topicText(topic, lang) : "",
+        ...body,
       ],
       LAB_CHARS + 1200,
     );
@@ -577,25 +582,30 @@ export async function buildScope(
       ),
       chapterKey: found.chapter.key,
       blockId: where.topicId ?? null,
+      grounded: body.some((b) => b.trim().length > 0),
     };
   }
 
   if (where.kind === "book_topic") {
     if (!topic) return null;
+    const body = topicText(topic, lang);
     return {
       about,
-      text: within([head, topicText(topic, lang)], BOOK_TOPIC_CHARS + 200),
+      text: within([head, body], BOOK_TOPIC_CHARS + 200),
       labs,
       chapterKey: found.chapter.key,
       blockId: where.topicId ?? null,
+      grounded: body.trim().length > 0,
     };
   }
+  const body = chapterText(ch, lang);
   return {
     about,
-    text: within([head, chapterText(ch, lang)], BOOK_CHAPTER_CHARS + 200),
+    text: within([head, body], BOOK_CHAPTER_CHARS + 200),
     labs,
     chapterKey: found.chapter.key,
     blockId: null,
+    grounded: body.trim().length > 0,
   };
 }
 

@@ -196,11 +196,16 @@ describe('the paid route (C504)', () => {
   });
 
   it('the minors gate refuses a paid chain with an uncleared provider: the normal chain answers', async () => {
-    // Saved while testing mode was on (the save check is skipped then), then testing mode off.
+    // Slice 0: testing mode no longer lets the save through either.
     await q(`insert into control.settings (key, value) values ('ai.testing_mode', '"on"'::jsonb) on conflict (key) do update set value = excluded.value`);
-    await q(`update control.ai_paid_routes set provider_id = 'openai', model = 'gpt-paid' where profile_id = 'family.resolver'`);
-    await price('openai', 'gpt-paid');
+    expect(await refused(() => q(`update control.ai_paid_routes set provider_id = 'openai', model = 'gpt-paid' where profile_id = 'family.resolver'`))).toMatch(/not cleared for minors/);
     await q(`update control.settings set value = '"off"'::jsonb where key = 'ai.testing_mode'`);
+    // A route saved before Slice 0 (put in place with the triggers off): the call-level gate still refuses it.
+    await db.pg.transaction(async (tx: { query: (s: string) => Promise<unknown> }) => {
+      await tx.query(`set local session_replication_role = replica`);
+      await tx.query(`update control.ai_paid_routes set provider_id = 'openai', model = 'gpt-paid' where profile_id = 'family.resolver'`);
+    });
+    await price('openai', 'gpt-paid');
     expect(await run(PAYING)).toMatchObject({ ok: true, provider: 'workers-ai' });
     expect(hosts.some((h) => h.includes('openai'))).toBe(false);
     expect(await holds()).toBe(0);

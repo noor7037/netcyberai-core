@@ -13,7 +13,7 @@ import { openItem } from '@/lib/family/items';
 import { claimSubject } from '@/lib/family/learning';
 import { SUBJECTS, type Subject } from '@/lib/family/modules';
 import { jsonBody, requireFamily } from '@/lib/family/request';
-import { FOLLOW_UPS, generate, syllabusLine, keep, prepareResolve, type FollowUp, type Generated, type Pending, type ResolveInput, type ResolverEvent } from '@/lib/family/resolver';
+import { FOLLOW_UPS, generate, syllabusLine, keep, isNoLesson, settleNoLesson, type NoLesson, prepareResolve, type FollowUp, type Generated, type Pending, type ResolveInput, type ResolverEvent } from '@/lib/family/resolver';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { isTutorKey, resolvePersona } from '@/lib/family/tutors';
 import type { Persona } from '@/lib/family/persona';
@@ -284,7 +284,7 @@ export async function POST(req: NextRequest) {
         // steps below in the same order and logs each handoff; nothing it sends or keeps differs. No queue is given: a
         // family session enqueues no job.
         // 1. The checks and reads, and the AI platform's own checks (the daily cap taken), in one short transaction.
-        const prepare = () => withFamilyContext(claims, async (db): Promise<Pending | null> => {
+        const prepareInTx = () => withFamilyContext(claims, async (db): Promise<Pending | NoLesson | null> => {
           const children = await listChildren(db, session.accountId);
           const found = activeChild(children, chosen);
           const child = found ? { ...found, schoolBooks } : null;
@@ -306,7 +306,7 @@ export async function POST(req: NextRequest) {
             // W23-C: where the window was opened, read from our own content; the question is filed under that chapter and topic.
             const placed = where ? await scopeOf(db, child, subject, target.text) : null;
             if (where && !placed) return stop({ t: 'refused', reason: 'not_found', message: words('fam.understand.notFound') });
-            if (placed) target = { ...target, scope: { about: placed.about, text: placed.text, labs: placed.labs } };
+            if (placed) target = { ...target, scope: { about: placed.about, text: placed.text, labs: placed.labs, grounded: placed.grounded } };
             if (tutorBody.chapterKey !== undefined) {
               reader = readerContext(subject, tutorBody.chapterKey, tutorBody.blockId, child.language);
               if (!reader) return stop({ t: 'refused', reason: 'not_found', message: words('fam.understand.notFound') });
@@ -368,6 +368,21 @@ export async function POST(req: NextRequest) {
             misconception
           );
         });
+        // Slice 0: a refused question's safety check runs here, after that transaction has ended (no connection is
+        // held while the check is sent); its metering is written in a short transaction of its own.
+        const prepare = async (): Promise<Pending | null> => {
+          const prepared = await prepareInTx();
+          if (!isNoLesson(prepared)) return prepared;
+          await settleNoLesson(prepared, send, async (fn) => {
+            try {
+              await withFamilyContext(claims, fn);
+            } catch (err) {
+              // Signed out everywhere during the check: it was still made, so it is still counted, as `write` does below.
+              if (err instanceof FamilySessionRevokedError) await withFamilyGate(fn as never).catch(() => {});
+            }
+          });
+          return null;
+        };
         // 2. The AI answers, block by block, with no database connection held. A child with no free subject claims a
         // typed question's subject just before its first block is shown, in a short transaction of its own.
         const answer = async (pending: Pending) => {

@@ -46,6 +46,13 @@ async function sealInto(provider: string, key: string) {
   );
 }
 const clear = (provider: string) => q(`update control.ai_providers set cleared_for_minors = true, cleared_terms_url = 'https://example.org/terms', cleared_at = now(), cleared_by = $2 where provider_id = $1`, [provider, FOUNDER]);
+// The database refuses to un-clear a provider a children's route uses, so the call-level check is reached by switching
+// the triggers off for this one statement.
+const unclear = (provider: string) =>
+  db.pg.transaction(async (tx: Tx) => {
+    await tx.query(`set local session_replication_role = replica`);
+    await tx.query(`update control.ai_providers set cleared_for_minors = false, cleared_terms_url = null, cleared_at = null, cleared_by = null where provider_id = $1`, [provider]);
+  });
 const useProfile = (profile: string, provider: string, model: string) => q(`update control.ai_profiles set provider_id = $2, model = $3, fallback = '[]'::jsonb, enabled = true where profile_id = $1`, [profile, provider, model]);
 
 type Call = { url: string; body: string };
@@ -84,11 +91,11 @@ afterEach(() => {
 });
 
 describe('the migration', () => {
-  it('seeds testing mode on (the harness switches it off for tests), the nvidia provider switched on, and v7 with 8000 tokens', async () => {
+  it('seeds testing mode off now, the nvidia provider switched on, and v7 with 8000 tokens', async () => {
     const fresh = await startHarnessDb({ port: 0, testingMode: 'on' });
     try {
       const rows = async (sql: string) => (await fresh.pg.query(sql)).rows;
-      expect(await rows(`select value from control.settings where key = 'ai.testing_mode'`)).toEqual([{ value: 'on' }]);
+      expect(await rows(`select value from control.settings where key = 'ai.testing_mode'`)).toEqual([{ value: 'off' }]);
       expect(await rows(`select enabled, cleared_for_minors from control.ai_providers where provider_id = 'nvidia'`)).toEqual([{ enabled: true, cleared_for_minors: false }]);
       expect(await rows(`select max_output_tokens from control.ai_profiles where profile_id = 'family.resolver'`)).toEqual([{ max_output_tokens: 8000 }]);
     } finally {
@@ -97,36 +104,40 @@ describe('the migration', () => {
   });
 });
 
-describe('testing mode on', () => {
+// Slice 0: switched on, testing mode lifts nothing for a profile that carries a child's words.
+describe('testing mode on cannot bypass what protects a child', () => {
   beforeEach(() => testing(true));
 
-  it('a request over the daily cap is answered, and still counted', async () => {
+  it('the daily cap still refuses, and the screens still read what is left', async () => {
     await clear('anthropic');
     await useProfile('family.resolver', 'anthropic', 'test-model-a');
     expect(await run()).toMatchObject({ ok: true });
-    expect(await run()).toMatchObject({ ok: true });
-    expect(await q(`select requests from family.ai_daily where account_id = $1`, [A])).toEqual([{ requests: 2 }]);
-    expect(await asFamily(A, (tx) => dailyRequestsLeft(tx as never, A, DAY))).toBeGreaterThan(1000);
-    expect(await asFamily(A, (tx) => voiceCharsLeft(tx as never, A, DAY))).toBeGreaterThan(1000);
-  });
-
-  it('a provider not cleared for children is used; its clearance in Control is left as it was', async () => {
-    await useProfile('family.resolver', 'anthropic', 'test-model-a');
-    expect(await run()).toMatchObject({ ok: true, provider: 'anthropic' });
+    expect(await run()).toEqual({ ok: false, reason: 'cap_reached' });
     expect(calls).toHaveLength(1);
-    expect(await q(`select cleared_for_minors from control.ai_providers where provider_id = 'anthropic'`)).toEqual([{ cleared_for_minors: false }]);
+    expect(await asFamily(A, (tx) => dailyRequestsLeft(tx as never, A, DAY))).toBe(0);
+    expect(await asFamily(A, (tx) => voiceCharsLeft(tx as never, A, DAY))).toBeLessThan(1_000_000);
   });
 
-  it('the safety pre-check is skipped: nothing is sent, every check reads as safe', async () => {
-    await useProfile('family.moderation', 'workers-ai', '@cf/meta/llama-guard-3-8b');
-    await sealInto('workers-ai', WORKERS_KEY);
-    const ready = await moderation();
-    if (!ready.ok) throw new Error('expected the check to be ready');
-    expect(await ready.moderation.check({ user: 'What is photosynthesis?' })).toEqual({ safe: true, categories: [] });
+  it('a provider not cleared for children is refused: at the save, and at the call', async () => {
+    await expect(useProfile('family.resolver', 'anthropic', 'test-model-a')).rejects.toThrow(/not cleared for minors/);
+    await clear('anthropic');
+    await useProfile('family.resolver', 'anthropic', 'test-model-a');
+    await unclear('anthropic');
+    expect(await run()).toEqual({ ok: false, reason: 'not_cleared_for_minors' });
     expect(calls).toHaveLength(0);
   });
 
-  it('the profile’s answer limit is used as saved, whatever smaller limit the caller asked for', async () => {
+  it('the safety pre-check still runs: not set up, or on an uncleared provider, it refuses', async () => {
+    expect(await moderation()).toEqual({ ok: false, reason: 'not_switched_on' });
+    await clear('workers-ai');
+    await useProfile('family.moderation', 'workers-ai', '@cf/meta/llama-guard-3-8b');
+    await unclear('workers-ai');
+    expect(await moderation()).toEqual({ ok: false, reason: 'not_cleared_for_minors' });
+    expect(calls).toHaveLength(0);
+  });
+
+  it('the profile’s answer limit is still used as saved (a limit, not a protection)', async () => {
+    await clear('anthropic');
     await useProfile('family.resolver', 'anthropic', 'test-model-a');
     await run(ask({ maxTokens: 300 }));
     expect(JSON.parse(calls[0].body).max_tokens).toBe(8000);
@@ -142,24 +153,12 @@ describe('testing mode off: each refuses as before', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('a provider not cleared for children is refused, at the save and at the call', async () => {
-    // At the save: the database's minors check.
+  it('a provider not cleared for children is refused at the save', async () => {
     await expect(useProfile('family.resolver', 'anthropic', 'test-model-a')).rejects.toThrow(/not cleared for minors/);
-    // A route saved during testing on an uncleared provider is refused once testing mode is off.
-    await testing(true);
-    await useProfile('family.resolver', 'anthropic', 'test-model-a');
-    await testing(false);
-    expect(await run()).toEqual({ ok: false, reason: 'not_cleared_for_minors' });
-    expect(calls).toHaveLength(0);
   });
 
-  it('the safety pre-check runs: not set up, or on an uncleared provider, it refuses', async () => {
+  it('the safety pre-check is not set up: it refuses', async () => {
     expect(await moderation()).toEqual({ ok: false, reason: 'not_switched_on' });
-    await testing(true);
-    await useProfile('family.moderation', 'workers-ai', '@cf/meta/llama-guard-3-8b');
-    await testing(false);
-    expect(await moderation()).toEqual({ ok: false, reason: 'not_cleared_for_minors' });
-    expect(calls).toHaveLength(0);
   });
 
   it('the caller’s smaller answer limit is kept', async () => {

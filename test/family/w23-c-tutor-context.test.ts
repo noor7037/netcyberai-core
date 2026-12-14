@@ -73,6 +73,7 @@ describe('what the server reads', () => {
     expect(s!.text).toMatch(/The lab's steps: 1\. /);
     expect(s!.labs[0].id).toBe(id);
     expect(s!.chapterKey).toBe(CH);
+    expect(s!.grounded).toBe(true);
   });
   it('a subject and a topic: what the code already knows, no book needed', async () => {
     const sub = await ask({ kind: 'study_subject', key: 'science' });
@@ -84,6 +85,14 @@ describe('what the server reads', () => {
 });
 
 describe('what this child may open', () => {
+  it('Slice 0: only a book chapter, topic or lab carries our lesson text (grounded); the Study page and a syllabus topic do not', async () => {
+    expect((await ask({ kind: 'book_topic', key: CH, topicId: 't07' }))?.grounded).toBe(true);
+    expect((await ask({ kind: 'book_chapter', key: CH }))?.grounded).toBe(true);
+    expect((await ask({ kind: 'study_subject', key: 'science' }))?.grounded).toBe(false);
+    const topic = await buildScope({ kind: 'topic', key: 'k' }, child, 'science', 'acids and bases', { files: diskFiles, topicLine: async () => ({ subject: 'science', chapterEn: 'Acids, Bases and Salts', topicEn: 'Indicators' }) });
+    expect(topic?.grounded).toBe(false);
+  });
+
   it('another class, another board, another subject, an unknown chapter or topic or lab: refused', async () => {
     expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, classLevel: 9 })).toBeNull();
     expect(await ask({ kind: 'book_chapter', key: CH }, 'science', { ...child, board: 'CISCE', boardId: 'CISCE' })).toBeNull();

@@ -112,6 +112,11 @@ beforeAll(async () => {
     update control.ai_profiles set provider_id = 'stand-in', model = 'talk', fallback = '[]', enabled = true where profile_id = 'family.voice_input';
     update control.settings set value = '200'::jsonb where key = 'family.ai.daily_requests';
     update control.settings set value = '20000'::jsonb where key = 'family.voice.daily_characters';
+    -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.mathematics.fractions', 1, 'mathematics', 'CBSE', 9, 'Fractions', 'पाठ', '{"en": [{"type": "explanation", "title": "Fractions", "idea": "Equal fractions: why is 1/2 the same as 2/4? Show it with a roti cut in parts. So 5/10 is a half too. Question 3 to question 7 practise this.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('cbse.c9.science.photosynthesis', 1, 'science', 'CBSE', 9, 'Photosynthesis', 'पाठ', '{"en": [{"type": "explanation", "title": "Photosynthesis", "idea": "Photosynthesis is how a plant makes food from sunlight, water and air.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": []}'::jsonb, 'published', 'studio', '${ACCOUNT}', '${ACCOUNT}', now(), '${ACCOUNT}', now());
   `);
   vi.spyOn(standInVoiceAdapter, 'synthesize').mockImplementation(async (r) => {
     spoken.push(r.text);

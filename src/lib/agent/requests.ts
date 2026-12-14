@@ -159,8 +159,8 @@ export async function discard(claims: SessionClaims, id: string): Promise<Decisi
 
 // Undo asks the agent for the reverse of what went live, as a new change request the person reviews like any other.
 export function undoAsk(v: RequestView, book: NameBook): string {
-  const changes = v.changes.slice(0, 30).map((c) => `${c.action} ${c.target ?? ''} ${c.targetId ?? ''} before=${JSON.stringify(redact(c.before, book))} after=${JSON.stringify(redact(c.after, book))}`).join('\n');
-  return `Undo the change request "${v.title}" that went live: put back what it changed, exactly as it was before. Its steps were: ${v.steps.map((s) => s.endpoint).join('; ')}. What changed:\n${changes}`;
+  const changes = v.changes.slice(0, 30).map((c) => `${c.action} ${c.target ?? ''} ${c.targetId ?? ''} before=${JSON.stringify(redact(c.before, book, c.target ?? '', true))} after=${JSON.stringify(redact(c.after, book, c.target ?? '', true))}`).join('\n');
+  return `Undo a change request that went live: put back what it changed, exactly as it was before. Its steps were: ${v.steps.map((s) => s.endpoint).join('; ')}. What changed:\n${changes}`;
 }
 
 export async function linkReverse(claims: SessionClaims, newId: string, of: string): Promise<void> {
