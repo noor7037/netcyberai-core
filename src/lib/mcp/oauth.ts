@@ -19,6 +19,16 @@ export const GRANT_TTL_DAYS = 90;
 export const REDIRECT_ALLOWLIST: readonly string[] = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'];
 
 export const resourceUrl = (origin: string) => `${origin}${MCP_PATH}`;
+// The site's public address, worked out the same way on every OAuth and MCP route and on the consent page, so the
+// issuer, the resource and the token's audience always agree: the forwarded host (as the platform sets it), else the
+// Host header, else the request's own URL.
+export function publicOrigin(h: { get(name: string): string | null }, fallback?: string): string {
+  const host = h.get('x-forwarded-host')?.split(',')[0].trim() || h.get('host');
+  if (!host) return fallback ?? 'http://localhost';
+  const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  const proto = h.get('x-forwarded-proto')?.split(',')[0].trim() || (local ? 'http' : 'https');
+  return `${proto}://${host}`;
+}
 export const sha256hex = (value: string) => createHash('sha256').update(value).digest('hex');
 export const newSecret = () => randomBytes(32).toString('base64url');
 const CHALLENGE = /^[A-Za-z0-9_-]{43}$/;
@@ -62,14 +72,20 @@ export async function registerClient(body: Record<string, unknown>): Promise<Reg
   const clientId = `mcp_${newSecret().slice(0, 32)}`;
   const redirectUris = [...new Set(uris as string[])];
   await withBackendConnection(async (db) => {
-    // The clean-up rides on registration: assistants never used within a day, codes long spent, old counters.
-    await db.query(`delete from mcp_clients where first_used_at is null and created_at < now() - interval '1 day'`);
-    await db.query(`delete from mcp_auth_codes where expires_at < now() - interval '1 hour'`);
-    await db.query(`delete from mcp_rate_windows where window_start < now() - interval '2 days'`);
+    await sweep(db);
     await db.query(`insert into mcp_clients (client_id, client_name, redirect_uris) values ($1, $2, $3)`, [clientId, clientName, redirectUris]);
   });
   return { ok: true, client: { clientId, clientName, redirectUris } };
 }
+
+// Housekeeping: assistants never used within a day, codes long spent, old counters. Run at every registration and on
+// about one token request in a hundred, so the counters never pile up between registrations.
+export async function sweep(db: PoolClient): Promise<void> {
+  await db.query(`delete from mcp_clients where first_used_at is null and created_at < now() - interval '1 day'`);
+  await db.query(`delete from mcp_auth_codes where expires_at < now() - interval '1 hour'`);
+  await db.query(`delete from mcp_rate_windows where window_start < now() - interval '2 days'`);
+}
+export const sweepNow = () => Math.random() < 0.01;
 
 export type AuthorizeRequest = { client: McpClient; redirectUri: string; codeChallenge: string; state: string | null };
 // Checks an authorize request. Until the client and its exact return address are known, nothing is sent anywhere: the
@@ -191,28 +207,32 @@ export async function exchangeCode(p: { code: string; clientId: string; redirect
     if (!c.fresh || c.client_id !== p.clientId || c.redirect_uri !== p.redirectUri || !pkceMatches(p.verifier, String(c.code_challenge))) return { ok: false, error: 'invalid_grant' };
     const grant = await liveIn(db, String(c.grant_id));
     if (!grant || grant.clientId !== p.clientId) return { ok: false, error: 'invalid_grant' };
+    if (sweepNow()) await sweep(db);
     return issue(db, String(c.grant_id), grant, p.origin);
   });
 }
 
 // refresh_token: rotated at every use. A token already rotated and shown again means two holders: the grant ends.
+// The grant is checked live before the token is spent: while it is paused (a switch off, the school suspended) the
+// token is refused but kept, so the assistant's retry once it is back is not taken for a second holder.
 export async function refreshTokens(p: { refreshToken: string; clientId: string; origin: string }): Promise<TokenAnswer> {
   if (!p.refreshToken || !p.clientId) return { ok: false, error: 'invalid_request' };
   return withBackendConnection(async (db) => {
     const hash = sha256hex(p.refreshToken);
-    const { rows } = await db.query(
-      `update mcp_refresh_tokens set used_at = now() where token_hash = $1 and used_at is null and expires_at > now() returning grant_id, client_id`,
-      [hash]
-    );
-    const r = rows[0];
-    if (!r) {
+    const reuse = async (): Promise<TokenAnswer> => {
       const spent = (await db.query(`select grant_id from mcp_refresh_tokens where token_hash = $1 and used_at is not null`, [hash])).rows[0];
       if (spent) await revokeGrant(db, String(spent.grant_id), 'refresh_reuse', null);
       return { ok: false, error: 'invalid_grant' };
-    }
+    };
+    const r = (await db.query(`select grant_id, client_id from mcp_refresh_tokens where token_hash = $1 and used_at is null and expires_at > now()`, [hash])).rows[0];
+    if (!r) return reuse();
     if (r.client_id !== p.clientId) return { ok: false, error: 'invalid_grant' };
     const grant = await liveIn(db, String(r.grant_id));
     if (!grant) return { ok: false, error: 'invalid_grant' };
+    // Spent by the statement that checks it is unspent: of two requests racing with one token, the second is reuse.
+    const spent = await db.query(`update mcp_refresh_tokens set used_at = now() where token_hash = $1 and used_at is null returning grant_id`, [hash]);
+    if (!spent.rows[0]) return reuse();
+    if (sweepNow()) await sweep(db);
     return issue(db, String(r.grant_id), grant, p.origin);
   });
 }

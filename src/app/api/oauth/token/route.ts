@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { exchangeCode, refreshTokens } from '@/lib/mcp/oauth';
+import { exchangeCode, publicOrigin, refreshTokens } from '@/lib/mcp/oauth';
 import { ipBucket, LIMITS, overLimit } from '@/lib/mcp/rate';
 
 // The staff MCP's token endpoint (docs/45 §2): a one-use code with its PKCE verifier, or a refresh token that is
@@ -20,7 +20,7 @@ async function formOf(req: NextRequest): Promise<URLSearchParams> {
 export async function POST(req: NextRequest) {
   if (await overLimit(ipBucket(req.headers, 'token'), 60, LIMITS.tokenPerIpMinute)) return fail('slow_down', 429);
   const f = await formOf(req);
-  const origin = req.nextUrl.origin;
+  const origin = publicOrigin(req.headers, req.nextUrl.origin);
   const grantType = f.get('grant_type');
   const out =
     grantType === 'authorization_code'

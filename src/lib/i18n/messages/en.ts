@@ -14906,7 +14906,7 @@ export const en = {
   'mcp.consent.lead': '{client} asks to look things up in {school} as you ({role}).',
   'mcp.consent.can': 'It can read what you can read in the School app.',
   'mcp.consent.cannot': 'It can never change, approve or send anything.',
-  'mcp.consent.names': 'Student names are not shared: students appear as codes such as [S3]. Open the School app to see who they are.',
+  'mcp.consent.names': 'Student names are not shared: students appear as codes such as [SK7Q2MX]. Open the School app to see who they are.',
   'mcp.consent.stop': 'You can disconnect it at any time from your account, under Sign-in and security.',
   'mcp.consent.check': 'You will be asked for your authenticator code to confirm it is you.',
   'mcp.consent.allow': 'Allow read-only access',

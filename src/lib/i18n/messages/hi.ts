@@ -14892,7 +14892,7 @@ export const hi: Record<keyof typeof en, string> = {
   'mcp.consent.lead': '{client} आपकी तरह ({role}) {school} में जानकारी देखना चाहता है।',
   'mcp.consent.can': 'यह वही पढ़ सकता है जो आप School app में पढ़ सकते हैं।',
   'mcp.consent.cannot': 'यह कभी कुछ बदल, मंज़ूर या भेज नहीं सकता।',
-  'mcp.consent.names': 'बच्चों के नाम नहीं भेजे जाते: बच्चे [S3] जैसे कोड से दिखते हैं। कौन है, यह देखने के लिए School app खोलें।',
+  'mcp.consent.names': 'बच्चों के नाम नहीं भेजे जाते: बच्चे [SK7Q2MX] जैसे कोड से दिखते हैं। कौन है, यह देखने के लिए School app खोलें।',
   'mcp.consent.stop': 'आप इसे कभी भी अपने अकाउंट में, साइन-इन और सुरक्षा में जाकर हटा सकते हैं।',
   'mcp.consent.check': 'यह आप ही हैं, यह पक्का करने के लिए आपके authenticator का कोड माँगा जाएगा।',
   'mcp.consent.allow': 'सिर्फ़ पढ़ने की अनुमति दें',

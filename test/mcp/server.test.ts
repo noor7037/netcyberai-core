@@ -175,6 +175,20 @@ describe('reads: as the person, read only, D1 names, caps (tests 3, 6, 7)', () =
   });
 });
 
+describe('no name spelled back by search (D1)', () => {
+  it('free-text filters are refused and not offered; the search-only routes are closed', async () => {
+    const { assistantRead } = await import('@/lib/mcp/tools');
+    expect(assistantRead('GET students/search')).toBeNull();
+    expect(assistantRead('GET search')).toBeNull();
+    const g = await grant(db);
+    const listed = value(await call('list', { module: 'students' }, await accessFor(g)));
+    for (const r of listed.routes) expect(r.query).not.toContain('search');
+    const r = value(await call('read', { reads: [{ route: 'GET students', query: { classId: CLASS_A, search: 'Child 001' } }] }, await accessFor(g)));
+    expect(r.results[0]).toMatchObject({ ok: false, status: 400 });
+    expect(JSON.stringify(r)).not.toMatch(/\[S/);
+  });
+});
+
 describe('status: the person’s own change requests, read only', () => {
   it('lists them with references, never another person’s; approving is not offered', async () => {
     await q(
@@ -185,7 +199,9 @@ describe('status: the person’s own change requests, read only', () => {
     );
     const g = await grant(db);
     const v = value(await call('status', {}, await accessFor(g)));
-    expect(v.requests.map((r: { title: string }) => r.title)).toEqual([expect.not.stringContaining('priya@example.com')]);
+    expect(v.requests).toHaveLength(1);
+    expect(Object.keys(v.requests[0]).sort()).toEqual(['applied_at', 'created_at', 'request', 'status', 'tier']);
+    expect(JSON.stringify(v)).not.toMatch(/priya|Add 6-B/);
     expect(v.requests[0].request).toMatch(/^ref_/);
     expect(v.note).toContain('approved only by a person');
   });

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { canAccessApp } from '@/lib/auth/guards';
 import { requireStepUp } from '@/lib/auth/step-up';
 import { sessionOf } from '@/lib/auth/surfaces';
-import { assistantsOpen, checkAuthorize, CONNECT_ROLES, errorRedirect, grantAndCode } from '@/lib/mcp/oauth';
+import { assistantsOpen, checkAuthorize, CONNECT_ROLES, errorRedirect, grantAndCode, publicOrigin } from '@/lib/mcp/oauth';
 
 // The person's answer on the consent page (docs/45 §2). Allowing needs, in this order: the School app's own session
 // (never another area's), this same site as the sender, the principal's or the office admin's role, the authenticator
@@ -13,7 +13,7 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
 const answer = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: NO_STORE });
 
 export async function POST(req: NextRequest) {
-  const origin = req.nextUrl.origin;
+  const origin = publicOrigin(req.headers, req.nextUrl.origin);
   if (req.headers.get('origin') !== origin) return answer({ error: 'cross_site' }, 403);
   const claims = await sessionOf((name) => req.cookies.get(name)?.value, 'app');
   if (!claims || !canAccessApp(claims)) return answer({ error: 'not authenticated' }, 401);

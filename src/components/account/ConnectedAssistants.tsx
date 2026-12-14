@@ -56,7 +56,7 @@ export function ConnectedAssistants({ w }: { w: AssistWords }) {
   );
 
   return (
-    <Card data-connected-assistants className="flex flex-col gap-3 text-slate">
+    <Card data-connected-assistants className="flex w-full max-w-md flex-col gap-3 text-slate">
       <h2 className="text-base font-bold">{w['mcp.assist.title']}</h2>
       <p className="text-sm text-slate/80">{w['mcp.assist.lead']}</p>
       {!state.open.platform && <p className="text-sm">{w['mcp.assist.platformOff']}</p>}

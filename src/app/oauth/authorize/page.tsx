@@ -13,7 +13,7 @@ import { getServerSession } from '@/lib/auth/server-session';
 import { t, type MessageKey } from '@/lib/i18n';
 import { pickWords } from '@/lib/i18n/pick';
 import { getLang } from '@/lib/i18n/server';
-import { assistantsOpen, checkAuthorize, CONNECT_ROLES } from '@/lib/mcp/oauth';
+import { assistantsOpen, checkAuthorize, CONNECT_ROLES, publicOrigin } from '@/lib/mcp/oauth';
 
 // The staff MCP's sign-in page (docs/45 §2). The middleware has already required the School app's own sign-in here
 // (and renewed it). An assistant's request is checked before anything is shown: an unknown assistant or a return
@@ -22,13 +22,6 @@ import { assistantsOpen, checkAuthorize, CONNECT_ROLES } from '@/lib/mcp/oauth';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-function originOf(): string {
-  const h = headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost';
-  const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
-  return `${h.get('x-forwarded-proto') ?? (local ? 'http' : 'https')}://${host}`;
-}
-
 const Page = ({ children }: { children: ReactNode }) => <main className="flex min-h-screen items-start justify-center bg-slate/5 px-4 py-10 sm:items-center">{children}</main>;
 
 export default async function AuthorizePage({ searchParams = {} }: { searchParams?: Record<string, string | string[] | undefined> }) {
@@ -36,7 +29,7 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
   if (!session || !canAccessApp(session)) redirect('/login');
   const { lang } = getLang(session.sub);
   const q = new URLSearchParams(Object.entries(searchParams).filter((e): e is [string, string] => typeof e[1] === 'string'));
-  const origin = originOf();
+  const origin = publicOrigin(headers()); // the same address the consent API and the metadata use
   const check = await checkAuthorize(q, origin);
   if (!check.ok && 'redirect' in check) redirect(check.redirect);
 

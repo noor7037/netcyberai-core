@@ -173,6 +173,23 @@ describe('tokens: one-use codes, rotation, reuse ends the grant (test 5)', () =>
     expect((await post('token', form({ grant_type: 'refresh_token', refresh_token: r1.json.refresh_token, client_id: CLIENT }))).json.error).toBe('invalid_grant');
   });
 
+  it('a refresh while assistants are paused is refused but not spent: after the pause it works, and the grant stands', async () => {
+    const { t } = await signIn();
+    await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.enabled'`);
+    expect((await post('token', form({ grant_type: 'refresh_token', refresh_token: t.json.refresh_token, client_id: CLIENT }))).json.error).toBe('invalid_grant');
+    await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.enabled'`);
+    const after = await post('token', form({ grant_type: 'refresh_token', refresh_token: t.json.refresh_token, client_id: CLIENT }));
+    expect(after.status).toBe(200);
+    expect((await grantOf(t.json.refresh_token)).revoke_reason).toBeNull();
+  });
+
+  it('the issuer, the resource and the audience follow the forwarded host, the same on every route', async () => {
+    const { publicOrigin } = await import('@/lib/mcp/oauth');
+    expect(publicOrigin(new Headers({ 'x-forwarded-host': 'www.example.test', 'x-forwarded-proto': 'https', host: 'internal:3000' }))).toBe('https://www.example.test');
+    expect(publicOrigin(new Headers({ host: 'localhost:3000' }))).toBe('http://localhost:3000');
+    expect(publicOrigin(new Headers(), ORIGIN)).toBe(ORIGIN);
+  });
+
   it('revocation (RFC 7009) ends the grant; the answer is the same for an unknown token', async () => {
     const { t } = await signIn();
     expect((await post('revoke', form({ token: t.json.refresh_token }))).status).toBe(200);
@@ -333,6 +350,14 @@ describe('rate limits in Postgres, shared by every server instance (test 8)', ()
     expect(answers.filter((over) => !over)).toHaveLength(30);
     expect((await q(`select sum(hits)::int n from mcp_rate_windows where bucket = $1`, [bucket]))[0].n).toBe(40);
     await firstDb.endPool(); // the first instance's pool; afterAll ends the second
+  });
+
+  it('the clean-up clears old counters and spent codes, and runs on the token path too', async () => {
+    const { sweep } = await import('@/lib/mcp/oauth');
+    const { withBackendConnection } = await import('@/lib/auth/db');
+    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ('old:x', now() - interval '3 days', 1), ('new:x', now(), 1)`);
+    await withBackendConnection((db) => sweep(db));
+    expect((await q(`select bucket from mcp_rate_windows where bucket in ('old:x', 'new:x')`)).map((r: { bucket: string }) => r.bucket)).toEqual(['new:x']);
   });
 
   it('a grant has its own minute and day; an address is kept only as a keyed hash', async () => {

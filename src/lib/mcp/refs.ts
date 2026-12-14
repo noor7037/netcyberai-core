@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, timingSafeEqual } from 'node:crypto';
 import { mcpTokenSecret } from '@/lib/auth/env';
-import { newNameBook, redact, scrub, UnknownReference, type NameBook } from '@/lib/agent/redact';
+import { newNameBook, redact, UnknownReference, type NameBook } from '@/lib/agent/redact';
 
 // What an assistant sees of a record id and a student's name (docs/45 §4, D1). An MCP conversation spans many calls
 // and the server keeps no memory between them, so both are worked out from the grant's own key, the same every time:
@@ -78,12 +78,6 @@ export function forAssistant(grantId: string, value: unknown, from: string): unk
     return v;
   };
   return swap(shown);
-}
-
-// Free text (a request's title): scrubbed of ids, emails, phone and identity numbers, ids as the grant's references.
-export function textForAssistant(grantId: string, text: string): string {
-  const book = newNameBook();
-  return stable(scrub(text.slice(0, 400), book), book, grantId, keysFor(grantId));
 }
 
 function stable(text: string, book: NameBook, grantId: string, keys: Keys): string {

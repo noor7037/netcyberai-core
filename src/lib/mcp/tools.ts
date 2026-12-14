@@ -5,7 +5,7 @@ import { errorForModel, UnknownReference } from '@/lib/agent/redact';
 import type { CatalogEntry, Step } from '@/lib/agent/types';
 import { withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
-import { encodeRef, forAssistant, openRefs, textForAssistant } from './refs';
+import { encodeRef, forAssistant, openRefs } from './refs';
 
 // The staff MCP's tools (docs/45 §0, Slice 1): list, find, read and status, over the school agent's own route catalog.
 // Read only: `read` takes catalog GET routes only and runs them through readSteps (as the person, in a transaction
@@ -40,8 +40,16 @@ export const CLOSED_TO_ASSISTANTS: ReadonlySet<string> = new Set([
   'staff/presence/month',
   'staff/presence/register',
   'staff/presence/today',
+  // Search by typed text only (D1): see FREE_TEXT.
+  'students/search',
+  'search',
 ]);
 export const CLOSED_NET = /(export|download|bank|file|upload|photo|qr|pdf|csv|sheet|payslip|password|consent|whatsapp|payroll|presence|verification|certificate)/i;
+
+// Free-text filters are never taken from an assistant (D1): which [S…] codes match a typed "a", "ab", "abh" … would
+// spell a student's name back out, and digits would spell a guardian's mobile number. Only structured filters (a class,
+// a status, a date, a reference) are passed on.
+export const FREE_TEXT: ReadonlySet<string> = new Set(['q', 'search']);
 
 export const ASSISTANT_READS: readonly CatalogEntry[] = CATALOG.filter((e) => e.method === 'GET' && e.tier < 3 && !CLOSED_TO_ASSISTANTS.has(e.path) && !CLOSED_NET.test(e.path));
 const BY_ID = new Map(ASSISTANT_READS.map((e) => [e.id, e]));
@@ -50,7 +58,7 @@ export const assistantRead = (route: string): CatalogEntry | null => {
   return e ? (BY_ID.get(e.id) ?? null) : null;
 };
 
-const describe = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, query: e.query });
+const describe = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, query: e.query.filter((k) => !FREE_TEXT.has(k)) });
 
 export function listTool(module?: string) {
   if (module) {
@@ -121,8 +129,13 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
       results.push({ route: String(ask.route ?? ''), ok: false, status: 404, error: 'not a route an assistant may read; call find or list' });
       continue;
     }
+    const query = asStrings(ask.query);
+    if (Object.keys(query).some((k) => FREE_TEXT.has(k))) {
+      results.push({ route: entry.id, ok: false, status: 400, error: 'searching by typed text is not open to assistants; filter by class, status or date' });
+      continue;
+    }
     try {
-      steps.push({ endpoint: entry.id, params: openRefs(ctx.grantId, asStrings(ask.params)), query: openRefs(ctx.grantId, asStrings(ask.query)) });
+      steps.push({ endpoint: entry.id, params: openRefs(ctx.grantId, asStrings(ask.params)), query: openRefs(ctx.grantId, query) });
       slot.push(results.length);
       results.push(null);
     } catch (err) {
@@ -161,12 +174,13 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
   return { results: out, rows, bytes, routes: entries.filter(Boolean).map((e) => (e as CatalogEntry).id) };
 }
 
-// The person's own change requests, newest first: what the in-app agent prepared and where each stands. Read only.
+// The person's own change requests, newest first: where each stands. Read only. No title: a title is free text the
+// agent wrote and may name a student (D1); the person reads it in the School app.
 export async function statusTool(ctx: { claims: SessionClaims; grantId: string }) {
   const rows = await withTenantContext(ctx.claims, async (db) =>
     (
       await db.query(
-        `select request_id, title, status, tier, created_at, applied_at from agent_requests
+        `select request_id, status, tier, created_at, applied_at from agent_requests
           where school_id = $1 and created_by = $2 order by created_at desc limit ${MAX_ROWS}`,
         [ctx.claims.schoolId, ctx.claims.sub]
       )
@@ -175,12 +189,11 @@ export async function statusTool(ctx: { claims: SessionClaims; grantId: string }
   return {
     requests: rows.map((r) => ({
       request: encodeRef(ctx.grantId, String(r.request_id)),
-      title: textForAssistant(ctx.grantId, String(r.title)),
       status: String(r.status),
       tier: Number(r.tier),
       created_at: new Date(r.created_at).toISOString(),
       applied_at: r.applied_at ? new Date(r.applied_at).toISOString() : null,
     })),
-    note: 'Change requests are approved only by a person in the School app.',
+    note: 'Each request is read and approved only by a person in the School app.',
   };
 }

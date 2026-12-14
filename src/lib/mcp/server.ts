@@ -7,7 +7,7 @@ import { SessionRevokedError } from '@/lib/auth/db';
 import { signMcpDelegation, verifyMcpAccessToken } from '@/lib/auth/jwt';
 import { accessCookieOf } from '@/lib/auth/surfaces';
 import type { SessionClaims, SessionRole } from '@/lib/auth/types';
-import { liveGrant, recordCall, resourceUrl } from './oauth';
+import { liveGrant, publicOrigin, recordCall, resourceUrl } from './oauth';
 import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
 import { findTool, listTool, MAX_READS, readTool, statusTool } from './tools';
 
@@ -90,7 +90,7 @@ function serverFor(ctx: Ctx): McpServer {
 const noStore = { 'Cache-Control': 'no-store' };
 
 export async function handleMcp(req: NextRequest): Promise<Response> {
-  const origin = req.nextUrl.origin;
+  const origin = publicOrigin(req.headers, req.nextUrl.origin);
   const unauthorized = (error?: 'invalid_token') =>
     NextResponse.json(
       { error: error ?? 'unauthorized' },
