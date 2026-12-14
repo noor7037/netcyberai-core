@@ -147,6 +147,12 @@ describe('only the teacher’s own classes (acceptance 2, 3)', () => {
     expect(teacherStepRefusal(scope, { body: { userId: TEACHER } })).toBeNull();
     const kept = keepOwn(scope, { classes: [{ class_id: CLASS_A, name: '6-A' }, { class_id: CLASS_OTHER, name: '7-B' }], rows: [{ studentId: OTHER_STUDENT }] });
     expect(kept).toEqual({ classes: [{ class_id: CLASS_A, name: '6-A' }], rows: [] });
+    // Events and PTMs name their classes in one string: only the teacher's own stay.
+    expect(keepOwn({ ...scope, classNames: new Set(['6-A']) }, [{ title: 'Sports day', classes: '6-A, 7-B' }])).toEqual([{ title: 'Sports day', classes: '6-A' }]);
+    // Too deep: refused, and dropped from an answer.
+    let deep: Record<string, unknown> = { classId: CLASS_OTHER };
+    for (let i = 0; i < 12; i++) deep = { x: deep };
+    expect(teacherStepRefusal(scope, { body: deep })).toMatch(/nested too deeply/);
     expect(keepOwn(scope, { class_id: CLASS_OTHER, roll: [] })).toEqual(NOT_YOURS);
   });
 });

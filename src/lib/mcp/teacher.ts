@@ -68,7 +68,8 @@ export const TEACHER_WRITES: ReadonlySet<string> = new Set([
   'POST tickets/:ticketId/messages',
 ]);
 
-export type TeacherScope = { classes: ReadonlySet<string>; students: ReadonlySet<string>; userId: string };
+// `classNames`: the own classes' names, for a list of class names a route gives as one string (events, PTMs).
+export type TeacherScope = { classes: ReadonlySet<string>; students: ReadonlySet<string>; userId: string; classNames?: ReadonlySet<string> };
 
 export const isTeacher = (claims: SessionClaims): boolean => claims.role === 'teacher';
 
@@ -78,12 +79,13 @@ export async function teacherScope(claims: SessionClaims): Promise<TeacherScope>
     (
       await db.query(
         `select coalesce(public.teacher_own_class_ids(), '{}'::uuid[])::text[] as classes,
-                coalesce((select array_agg(s.student_id::text) from students s where s.school_id = $1 and s.class_id = any(public.teacher_own_class_ids())), '{}'::text[]) as students`,
+                coalesce((select array_agg(s.student_id::text) from students s where s.school_id = $1 and s.class_id = any(public.teacher_own_class_ids())), '{}'::text[]) as students,
+                coalesce((select array_agg(c.name) from classes c where c.school_id = $1 and c.class_id = any(public.teacher_own_class_ids())), '{}'::text[]) as names`,
         [claims.schoolId]
       )
     ).rows[0]
   );
-  return { classes: new Set((row?.classes ?? []) as string[]), students: new Set((row?.students ?? []) as string[]), userId: claims.sub };
+  return { classes: new Set((row?.classes ?? []) as string[]), students: new Set((row?.students ?? []) as string[]), userId: claims.sub, classNames: new Set((row?.names ?? []) as string[]) };
 }
 
 const CLASS_KEY = /^(class|section)(_?id|Id)s?$|^classIds?$|^class$/;
@@ -95,7 +97,12 @@ const STEP_REF = /^\s*\$\d+/;
 export function teacherStepRefusal(scope: TeacherScope, step: Pick<Step, 'params' | 'query' | 'body'>): string | null {
   let why: string | null = null;
   const check = (key: string, v: unknown, depth: number): void => {
-    if (why || depth > 8) return;
+    if (why) return;
+    // Deeper than any route reads: refused, never passed unchecked.
+    if (depth > 8) {
+      why = 'that request is nested too deeply';
+      return;
+    }
     if (Array.isArray(v)) return v.forEach((x) => check(key, x, depth + 1));
     if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => check(k, x, depth + 1));
     if (typeof v !== 'string' || v === '') return;
@@ -128,7 +135,12 @@ export const NOT_YOURS = { note: 'not one of your own classes' } as const;
 // The answer with every row of another class, or of a student in another class, taken out. An answer, or a part of
 // one, that is about another class becomes NOT_YOURS.
 export function keepOwn(scope: TeacherScope, value: unknown, depth = 0, key = ''): unknown {
-  if (depth > 12) return value;
+  // Deeper than any answer goes: dropped, never passed unfiltered.
+  if (depth > 12) return null;
+  // A route that names its classes in one string ("6-A, 7-B": events, PTMs) keeps only the teacher's own.
+  if (key === 'classes' && typeof value === 'string' && scope.classNames) {
+    return value.split(/\s*,\s*/).filter((n) => scope.classNames!.has(n)).join(', ');
+  }
   if (Array.isArray(value)) {
     return value
       .filter((v) => !(v && typeof v === 'object' && !Array.isArray(v) && foreign(scope, v as Record<string, unknown>, key)))
