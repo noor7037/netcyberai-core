@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 
-// Slice 0 (migration 20261211060000_slice0_child_safety.sql), on a fresh database and on one that already holds the
+// Slice 0 (migration 20261214153456_slice0_child_safety.sql), on a fresh database and on one that already holds the
 // state the testing phase left behind. testingMode 'on' keeps the harness from switching testing mode off itself, so
 // what is read is what the migration did. Made-up data only.
-const MIGRATION = '20261211060000_slice0_child_safety.sql';
+const MIGRATION = '20261214153456_slice0_child_safety.sql';
 const STAFF = 'f6100000-0000-4000-8000-0000000000f1';
 type Db = { pg: { query: (s: string, p?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>; transaction: <T>(fn: (tx: { query: (s: string, p?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }) => Promise<T>) => Promise<T> }; applied: string[]; stop: () => Promise<void> };
 const rows = async (db: Db, sql: string, p: unknown[] = []) => (await db.pg.query(sql, p)).rows;

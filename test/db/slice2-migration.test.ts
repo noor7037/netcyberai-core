@@ -2,10 +2,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 
-// Slice 2 (migration 20261215090000_slice2_staff_mcp_drafts.sql) on a fresh database: drafting and a computer's own
+// Slice 2 (migration 20261214153605_slice2_staff_mcp_drafts.sql) on a fresh database: drafting and a computer's own
 // return address start switched off, the switches' reader runs only for the roles that need it, and the trigger that
 // keeps an assistant's saved request a ready draft of its own is in place.
-const MIGRATION = '20261215090000_slice2_staff_mcp_drafts.sql';
+const MIGRATION = '20261214153605_slice2_staff_mcp_drafts.sql';
 type Db = { pg: { query: (s: string, p?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }; applied: string[]; stop: () => Promise<void> };
 let db: Db;
 const rows = async (sql: string, p: unknown[] = []) => (await db.pg.query(sql, p)).rows;
