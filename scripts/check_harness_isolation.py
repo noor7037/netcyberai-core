@@ -70,8 +70,10 @@ SIGNER_USERS = {
     "src/app/api/family/pin/unlock/route.ts",
     "src/app/api/family/pin/reset/route.ts",
     # The staff MCP (docs/45): an assistant's access token only after a one-use code with its PKCE verifier, or a
-    # rotated refresh token, each with the grant checked live.
+    # rotated refresh token, each with the grant checked live; the 60-second delegation token only after a valid MCP
+    # token and the same live check, and only on the in-process requests.
     "src/lib/mcp/oauth.ts",
+    "src/lib/mcp/server.ts",
 }
 JOSE_RE = re.compile(r"""(?:from|require\(|import\()\s*['"]jose(?:/[^'"]*)?['"]""")
 SECRET_RE = re.compile(r"\bappSessionSecret\b|\bAPP_SESSION_SECRET\b")
