@@ -241,8 +241,19 @@ export const CLOSED_WRITES: ReadonlySet<string> = new Set([
   'POST guardians/:parentId/students/:studentId/verification',
   'POST documents/certificates',
   'POST setup/master-sheet',
-  'PUT settings/:moduleId',
 ]);
+// Module settings (founder, 2026-12-14; docs/47 §4): a principal's assistant may draft only these five forms. The
+// route checks every field against the form's schema, and the principal approves it in the School app (tier 2). The
+// others (setup, attendance C550, staff, fees, exams, documents, compliance, students) stay closed, as does every
+// other role's assistant.
+export const SETTINGS_ROUTE = 'PUT settings/:moduleId';
+export const OPEN_SETTINGS: ReadonlySet<string> = new Set(['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions']);
+function settingsRefusal(role: string | undefined, step: { params?: Record<string, unknown> }): string | null {
+  if (role !== 'principal') return 'only a principal’s assistant may draft a module’s settings';
+  const moduleId = step.params?.moduleId;
+  if (typeof moduleId !== 'string' || !OPEN_SETTINGS.has(moduleId)) return `settings open to drafts: ${[...OPEN_SETTINGS].join(', ')}`;
+  return null;
+}
 export const ASSISTANT_WRITES: readonly CatalogEntry[] = CATALOG.filter((e) => e.method !== 'GET' && (e.tier === 1 || e.tier === 2) && !CLOSED_WRITES.has(e.id) && !CLOSED_NET.test(e.path));
 const WRITE_BY_ID = new Map(ASSISTANT_WRITES.map((e) => [e.id, e]));
 export const assistantWrite = (route: string): CatalogEntry | null => {
@@ -250,9 +261,13 @@ export const assistantWrite = (route: string): CatalogEntry | null => {
   return e ? (WRITE_BY_ID.get(e.id) ?? null) : null;
 };
 
-const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you' });
+const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you', ...(e.id === SETTINGS_ROUTE ? { only: { moduleId: [...OPEN_SETTINGS] } } : {}) });
 export const writesFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
-  claims?.role === 'teacher' ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id)) : ASSISTANT_WRITES;
+  claims?.role === 'teacher'
+    ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id))
+    : claims?.role === 'principal'
+      ? ASSISTANT_WRITES
+      : ASSISTANT_WRITES.filter((e) => e.id !== SETTINGS_ROUTE);
 export function writeRoutes(module?: string, claims?: Pick<SessionClaims, 'role'>) {
   const routes = writesFor(claims).filter((e) => !module || e.module === module).map(describeWrite);
   return { routes, note: routes.length ? undefined : 'no write route an assistant may draft in that module' };
@@ -276,13 +291,15 @@ const onlyIdRefs = (v: unknown, depth = 0): boolean => {
   if (v && typeof v === 'object') return Object.values(v).every((x) => onlyIdRefs(x, depth + 1));
   return true;
 };
-function stepsFrom(grantId: string, asked: readonly DraftStep[], scope: TeacherScope | null = null): { ok: true; steps: Step[] } | Refused {
+function stepsFrom(grantId: string, asked: readonly DraftStep[], scope: TeacherScope | null = null, role?: string): { ok: true; steps: Step[] } | Refused {
   if (asked.length < 1 || asked.length > MAX_DRAFT_STEPS) return { ok: false, error: `a draft has 1 to ${MAX_DRAFT_STEPS} steps` };
   const steps: Step[] = [];
   for (const [i, s] of asked.entries()) {
     const found = assistantWrite(String(s.route ?? '')) ?? assistantRead(String(s.route ?? ''));
     const entry = found && (!scope || TEACHER_WRITES.has(found.id) || TEACHER_READS.has(found.id)) ? found : null;
     if (!entry) return { ok: false, step: i + 1, error: 'not a route an assistant may use in a draft; call write_routes or find' };
+    const settings = entry.id === SETTINGS_ROUTE ? settingsRefusal(role, s) : null;
+    if (settings) return { ok: false, step: i + 1, error: settings };
     const query = asStrings(s.query);
     if (Object.keys(query).some((k) => FREE_TEXT.has(k))) return { ok: false, step: i + 1, error: 'searching by typed text is not open to assistants; filter by class, status or date' };
     const body = s.body && typeof s.body === 'object' && !Array.isArray(s.body) ? s.body : undefined;
@@ -315,7 +332,7 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   const title = clipText(ask.title, 200);
   if (!title) return { ok: false as const, error: 'a draft needs a short title saying what it changes' };
   const scope = isTeacher(ctx.claims) ? await teacherScope(ctx.claims) : null;
-  const parsed = stepsFrom(ctx.grantId, ask.steps ?? [], scope);
+  const parsed = stepsFrom(ctx.grantId, ask.steps ?? [], scope, ctx.claims.role);
   if (!parsed.ok) return parsed;
   if (await overLimit(`grant:${ctx.grantId}:drafts`, 86_400, LIMITS.draftsPerGrantDay)) return { ok: false as const, error: 'too many drafts from this connection today; try again tomorrow' };
 

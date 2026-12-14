@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
-import { A, accessFor, B, B_PRINCIPAL, CLASS_B, CLIENT, grant, M_B_PRINCIPAL, M_PRINCIPAL, PRINCIPAL, RESOURCE, seed, setEnv, staffToken } from './helpers';
+import { A, accessFor, B, B_PRINCIPAL, CLASS_B, CLIENT, grant, M_B_PRINCIPAL, M_OFFICE, M_PRINCIPAL, OFFICE, PRINCIPAL, RESOURCE, seed, setEnv, staffToken } from './helpers';
 
 // Slice 2 (docs/46): an assistant drafts a change; a person approves it in the School app. Acceptance:
 //   1. a draft is checked and rolled back: nothing in the school changes, one 'ready' request is saved;
@@ -89,11 +89,16 @@ describe('refusals (acceptance 3): nothing is saved', () => {
     expect((await call('school_draft_change', addClass('6-C'), token)).error).toMatch(/switched off/);
     await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.drafts'`);
 
-    for (const route of ['POST staff/logins', 'POST staff/invitations', 'PUT settings/:moduleId', 'DELETE students/:studentId/guardians', 'POST compliance/form6', 'POST recovery']) {
+    for (const route of ['POST staff/logins', 'POST staff/invitations', 'DELETE students/:studentId/guardians', 'POST compliance/form6', 'POST recovery']) {
       const r = await call('school_draft_change', { title: 'x', steps: [{ route, params: {}, body: {} }] }, token);
       expect(r.error, route).toMatch(/not a route an assistant may use/);
     }
     expect((await call('school_draft_change', { title: 'x', steps: [{ route: 'GET students' }] }, token)).error).toMatch(/at least one step must be a write/);
+    // Module settings (docs/47 §4): only the five approved forms; every other form is refused by name.
+    for (const moduleId of ['fees', 'attendance', 'setup', 'staff', 'exams', 'documents', 'compliance', 'students', undefined]) {
+      const r = await call('school_draft_change', { title: 'x', steps: [{ route: 'PUT settings/:moduleId', params: moduleId ? { moduleId } : {}, body: { baseRevision: 0, set: {} } }] }, token);
+      expect(r.error, String(moduleId)).toMatch(/settings open to drafts: timetable, recovery, early-warning, learning-genome, admissions/);
+    }
     const { writeRoutes } = await import('@/lib/mcp/tools');
     const open = writeRoutes().routes.map((r) => r.route);
     expect(open).toContain('POST classes');
@@ -120,6 +125,33 @@ describe('refusals (acceptance 3): nothing is saved', () => {
     expect(r).toMatchObject({ ok: false, step: 1 });
     expect(r.note).toContain('Nothing was changed or saved');
     expect(await ready()).toBe(n);
+  });
+});
+
+describe('module settings for principal drafts (docs/47 §4, founder 2026-12-14)', () => {
+  it('a principal drafts one of the five forms; it waits for the principal and nothing is saved', async () => {
+    // The school has the timetable module on its plan, as a school using the form would.
+    await q(`insert into school_entitlements (school_id, plan) values ($1, 'standard') on conflict (school_id) do update set plan = 'standard', access_mode = 'full'`, [A]);
+    await q(`insert into school_module_entitlements (school_id, module_id, enabled, source) values ($1, 'timetable', true, 'plan') on conflict do nothing`, [A]);
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const stored = async () => (await q(`select count(*)::int n from school_settings where school_id = $1 and module_id = 'timetable'`, [A]))[0].n;
+    const was = await stored();
+    const d = await call('school_draft_change', { title: 'Seven periods a day', steps: [{ route: 'PUT settings/:moduleId', params: { moduleId: 'timetable' }, body: { baseRevision: 0, set: { periods_per_day: 7, max_consecutive: 4 } } }] }, await accessFor(g));
+    expect(d.error, JSON.stringify(d)).toBeUndefined();
+    const saved = await q(`select status, tier from agent_requests where request_id = $1`, [d.approve_url.split('/').pop()]);
+    expect(saved).toEqual([{ status: 'ready', tier: 2 }]);
+    expect(await stored()).toBe(was);
+    const { writeRoutes } = await import('@/lib/mcp/tools');
+    const route = writeRoutes('settings', { role: 'principal' }).routes.find((r) => r.route === 'PUT settings/:moduleId');
+    expect(route).toMatchObject({ approver: 'principal', only: { moduleId: ['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions'] } });
+  });
+
+  it('the office’s assistant may not draft settings at all, and is not offered the route', async () => {
+    const g = await grant(db, OFFICE, M_OFFICE, A, 'school_admin', 'read draft');
+    const r = await call('school_draft_change', { title: 'x', steps: [{ route: 'PUT settings/:moduleId', params: { moduleId: 'timetable' }, body: { baseRevision: 0, set: { periods_per_day: 7 } } }] }, await accessFor(g, OFFICE));
+    expect(r.error).toMatch(/only a principal/);
+    const { writeRoutes } = await import('@/lib/mcp/tools');
+    expect(writeRoutes(undefined, { role: 'school_admin' }).routes.map((x) => x.route)).not.toContain('PUT settings/:moduleId');
   });
 });
 
