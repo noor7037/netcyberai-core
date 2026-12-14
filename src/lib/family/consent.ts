@@ -14,7 +14,9 @@ export const ASKED_PURPOSES: readonly FamilyPurpose[] = ['study_core', 'english_
 // The notice the parent read when tapping (its words are the fam.consent.* messages of this version). fam-notice-2
 // (C230-V): the offers row joined the notice; a tap recorded with -1 was made before it existed. fam-notice-3 (C230-AP):
 // photo_input no longer says "not kept", because files attached in the tutor stay until the parent clears them.
-export const FAMILY_NOTICE_VERSION = 'fam-notice-3';
+// fam-notice-4 (C614): a line says the tutor uses the class syllabus, absent days and subject percentages from school,
+// never with the child's name. Earlier yeses still count (study_core is not asked again).
+export const FAMILY_NOTICE_VERSION = 'fam-notice-4';
 // A purpose whose words changed in a way that matters: a yes given on an older notice no longer counts, so the parent
 // is asked again (the family.control_accounts function in the database holds the same rule).
 export const PURPOSE_NOTICE_FROM: Partial<Record<FamilyPurpose, number>> = { photo_input: 3 };

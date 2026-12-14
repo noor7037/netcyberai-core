@@ -8929,6 +8929,7 @@ export const en = {
   'fam.consent.item.child': 'Your child\'s first name, class, board, language and state.',
   'fam.consent.item.answers': 'Your child\'s answers to checks and practice, and the progress they make.',
   'fam.consent.item.ai': 'Explanations are written by AI. Your child\'s name is never sent to it.',
+  'fam.consent.item.school': "TopperRoot uses your child's class syllabus, the days they were absent and their subject percentages from school to personalise study help. Your child's name is never sent with them.",
   'fam.consent.item.never': 'Never: a surname, a photo, a phone number or an Aadhaar number of your child. No ads. Nothing is sold.',
   'fam.consent.item.control': 'You can see and delete the answers, or delete everything, at any time in the parent area.',
   'fam.consent.agree': 'I am the parent and I agree',

@@ -267,7 +267,8 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
             if (e.t === 'block') {
               text1();
               // Slice 3 (docs/48): [CHILD] becomes the child's first name here, on the phone.
-              setBlocks((b) => placeBlock(b, fillName(currentSpokenName())(e.block)));
+              e.block = fillName(currentSpokenName())(e.block);
+              setBlocks((b) => placeBlock(b, e.block));
             } else if (e.t === 'say') {
               text1();
               const fresh = e.lines.filter((l) => typeof l.text === 'string' && typeof l.token === 'string');

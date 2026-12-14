@@ -80,7 +80,10 @@ FAMILY_DOORS = {
     # read-aloud button speak through the shell's TextToSpeech plugin, from this one file.
     # C538: the parent area connects NetCyberAI Focus on the same phone through the shell's FocusLink plugin, from this
     # one file.
-    "@capacitor/core": {"src/components/family/english/speech.ts", "src/components/family/focus-link.ts"},
+    # Slice 3 (C614): the Android voice benchmark hears through the shell's SpeechRecognition plugin, from this one file
+    # (behind Control's phone_hear, off by default).
+    "@capacitor/core": {"src/components/family/english/speech.ts", "src/components/family/focus-link.ts", "src/components/family/voice/phoneHear.ts"},
+    "@capgo/capacitor-speech-recognition": {"src/components/family/voice/phoneHear.ts"},
     # School Link (C230-AA): the school's records, read as the guardian, only through this one family file.
     "@/lib/school-link": {"src/lib/family/school.ts"},
     # Online tests (AQ-4, C365): School Link's guardian functions for sitting a test in child mode, as the guardian, only

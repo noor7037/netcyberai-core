@@ -8,7 +8,7 @@ import type { MessageKey } from '@/lib/i18n';
 // processed before it.
 const KEYS: MessageKey[] = [
   'fam.app.name',
-  'fam.consent.title', 'fam.consent.lead', 'fam.consent.item.child', 'fam.consent.item.answers', 'fam.consent.item.ai', 'fam.consent.item.never',
+  'fam.consent.title', 'fam.consent.lead', 'fam.consent.item.child', 'fam.consent.item.answers', 'fam.consent.item.ai', 'fam.consent.item.school', 'fam.consent.item.never',
   'fam.consent.item.control', 'fam.consent.agree', 'fam.consent.notNow', 'fam.err.network', 'fam.err.not_signed_in', 'fam.err.parent_pin_required',
 ];
 
