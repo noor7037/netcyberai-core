@@ -13,7 +13,7 @@
 --   mcp_grants.loopback     the grant was made through an address on the person's own computer. mcp_grant_live()
 --                           now ends such a grant at once while 'mcp.loopback' is off, not only new sign-ins.
 --   agent_requests_mcp_draft_only: an assistant saves a change request only as 'ready' and as its own channel, and its
---                           grant must be named. agent_requests_no_mcp_live (Slice 1) still stops it from making one
+--                           grant must be the one making the call (app.mcp_grant). agent_requests_no_mcp_live (Slice 1) still stops it from making one
 --                           live, discarding it or undoing it.
 
 alter table mcp_grants drop constraint mcp_grants_scope_check;
@@ -70,7 +70,8 @@ language plpgsql set search_path = ''
 as $$
 begin
   if coalesce(current_setting('app.channel', true), '') = 'mcp' then
-    if new.status <> 'ready' or new.channel <> 'mcp' or new.mcp_grant_id is null or new.reverse_of is not null then
+    if new.status <> 'ready' or new.channel <> 'mcp' or new.mcp_grant_id is null or new.reverse_of is not null
+       or new.mcp_grant_id::text is distinct from nullif(current_setting('app.mcp_grant', true), '') then
       raise exception 'an assistant saves a change request only as a ready draft of its own' using errcode = '42501';
     end if;
   elsif new.channel = 'mcp' then

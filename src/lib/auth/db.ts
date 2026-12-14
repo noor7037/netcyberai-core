@@ -225,6 +225,8 @@ async function lockForAssistant(client: PoolClient, claims: SessionClaims): Prom
   await client.query(`set local statement_timeout = '5s'`);
   await client.query(`set local lock_timeout = '1s'`);
   await client.query(`select set_config('app.channel', 'mcp', true)`);
+  // The grant making this call: an assistant's draft must name this grant and no other (agent_requests_mcp_draft_only).
+  await client.query(`select set_config('app.mcp_grant', $1, true)`, [claims.mcp?.grantId ?? '']);
 }
 
 // sessions is not tenant data and carries no RLS policy at all (see the

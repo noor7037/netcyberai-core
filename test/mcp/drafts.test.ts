@@ -151,6 +151,14 @@ describe('approval stays a person’s (acceptance 4)', () => {
         )
       );
     await expect(insert('live', 'mcp')).rejects.toThrow(/ready draft/);
+    const other = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    await expect(
+      mcpDraft.run('save', () =>
+        withTenantContext(claims, (c) =>
+          c.query(`insert into agent_requests (school_id, title, steps, tier, diff_hash, created_by, created_role, status, channel, mcp_grant_id) values ('${A}', 't', '[{"endpoint":"POST classes"}]', 1, repeat('d', 64), '${PRINCIPAL}', 'principal', 'ready', 'mcp', '${other}')`)
+        )
+      )
+    ).rejects.toThrow(/ready draft/);
     await expect(insert('ready', 'app')).rejects.toThrow(/ready draft/);
   });
 });

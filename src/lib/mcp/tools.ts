@@ -177,15 +177,15 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
   return { results: out, rows, bytes, routes: entries.filter(Boolean).map((e) => (e as CatalogEntry).id) };
 }
 
-// The person's own change requests, newest first: where each stands. Read only. No title: a title is free text the
+// The change requests this connection drafted, newest first: where each stands. Read only. No title: a title is free text the
 // agent wrote and may name a student (D1); the person reads it in the School app.
 export async function statusTool(ctx: { claims: SessionClaims; grantId: string }) {
   const rows = await withTenantContext(ctx.claims, async (db) =>
     (
       await db.query(
         `select request_id, status, tier, created_at, applied_at from agent_requests
-          where school_id = $1 and created_by = $2 order by created_at desc limit ${MAX_ROWS}`,
-        [ctx.claims.schoolId, ctx.claims.sub]
+          where school_id = $1 and created_by = $2 and channel = 'mcp' and mcp_grant_id = $3 order by created_at desc limit ${MAX_ROWS}`,
+        [ctx.claims.schoolId, ctx.claims.sub, ctx.grantId]
       )
     ).rows
   );
@@ -269,6 +269,8 @@ function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; st
 }
 
 const clipText = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+// A summary keeps its line breaks (the School app shows them); other control characters go.
+const clipLines = (v: unknown, max: number) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
 // Drafts a change: checks it as the person (rolled back, nothing kept or sent), then saves it as a change request
 // waiting in the School app. The assistant gets what would change, students as [S…] codes, the link where a person
@@ -305,7 +307,7 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
           await db.query(
             `insert into agent_requests (school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role, channel, mcp_grant_id)
              values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'mcp', $10) returning request_id`,
-            [ctx.claims.schoolId, title, clipText(ask.summary, 2000), JSON.stringify(parsed.steps), run.tier, JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }), run.hash, ctx.claims.sub, ctx.claims.role, ctx.grantId]
+            [ctx.claims.schoolId, title, clipLines(ask.summary, 2000), JSON.stringify(parsed.steps), run.tier, JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }), run.hash, ctx.claims.sub, ctx.claims.role, ctx.grantId]
           )
         ).rows[0].request_id
       )
