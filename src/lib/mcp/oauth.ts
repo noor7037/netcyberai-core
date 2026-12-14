@@ -154,9 +154,9 @@ export async function grantAndCode(claims: SessionClaims, request: AuthorizeRequ
     await db.query('begin');
     try {
       const { rows } = await db.query(
-        `insert into mcp_grants (user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at)
-         values ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(days => $8)) returning grant_id`,
-        [claims.sub, claims.membershipId, claims.schoolId, claims.role, request.client.clientId, request.client.clientName, request.scope, GRANT_TTL_DAYS]
+        `insert into mcp_grants (user_id, membership_id, school_id, role, client_id, client_name, scope, loopback, expires_at)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, now() + make_interval(days => $9)) returning grant_id`,
+        [claims.sub, claims.membershipId, claims.schoolId, claims.role, request.client.clientId, request.client.clientName, request.scope, request.local, GRANT_TTL_DAYS]
       );
       await db.query(
         `insert into mcp_auth_codes (code_hash, grant_id, client_id, redirect_uri, code_challenge, expires_at)
@@ -187,7 +187,7 @@ const liveIn = async (db: PoolClient, grantId: string): Promise<LiveGrant | null
 };
 
 // The grant as it stands now: null when it was revoked or ran out, the person or their membership changed, the school
-// is paused, or either switch is off.
+// is paused, either switch is off, or (for a grant made through the person's own computer) the loopback switch is off.
 export async function liveGrant(grantId: string): Promise<LiveGrant | null> {
   if (!/^[0-9a-f-]{36}$/.test(grantId)) return null;
   return withBackendConnection((db) => liveIn(db, grantId));

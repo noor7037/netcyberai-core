@@ -124,7 +124,8 @@ describe('approval stays a person’s (acceptance 4)', () => {
     const token = await accessFor(g);
     const d = await call('school_draft_change', addClass('6-D'), token);
     const id = d.approve_url.split('/').pop() as string;
-    const { goLive } = await import('@/lib/agent/requests');
+    const { getRequest, goLive } = await import('@/lib/agent/requests');
+    expect((await getRequest(asPrincipal(), id))?.byAssistant).toBe(true);
     const { accessCookieOf } = await import('@/lib/auth/surfaces');
     const auth = { origin: 'http://localhost', cookie: `${accessCookieOf('app')}=${await staffToken()}`, authorization: '' };
     const asAssistant = { ...(asPrincipal() as object), mcp: { grantId: g, scope: 'read draft' } } as never;
@@ -200,5 +201,19 @@ describe('return addresses (acceptance 6)', () => {
     expect(await scopeOf({ scope: 'read' })).toBe('read');
     const bad = await checkAuthorize(new URLSearchParams({ ...base, scope: 'read admin' }), 'https://www.netcyberai.test');
     expect(new URL((bad as { redirect: string }).redirect).searchParams.get('error')).toBe('invalid_scope');
+  });
+
+  it('turning mcp.loopback off ends a grant made through a computer’s own address at once; other grants stand', async () => {
+    const { liveGrant } = await import('@/lib/mcp/oauth');
+    const local = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    await q(`update mcp_grants set loopback = true where grant_id = $1`, [local]);
+    const other = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    await q(`update control.settings set value = '"on"'::jsonb where key = 'mcp.loopback'`);
+    expect(await liveGrant(local)).not.toBeNull();
+    await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.loopback'`);
+    expect(await liveGrant(local)).toBeNull();
+    expect(await liveGrant(other)).not.toBeNull();
+    const res = await call('school_change_status', {}, await accessFor(local)).catch((e: Error) => e);
+    expect(JSON.stringify(res)).not.toMatch(/"requests"/);
   });
 });

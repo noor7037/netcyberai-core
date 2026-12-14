@@ -14,6 +14,8 @@ export type RequestView = {
   requestId: string; status: string; title: string; summary: string; tier: Tier; createdAt: string; createdBy: string;
   createdByName: string | null; appliedAt: string | null; steps: { endpoint: string; why?: string; status?: number }[];
   changes: Change[]; mayGoLive: boolean; reverseOf: string | null;
+  // Drafted by an assistant the person connected over the staff MCP (Slice 2), not typed in the app.
+  byAssistant: boolean;
   // Pages and files the changes made (a certificate's PDF), once live: this app's own addresses only.
   files: { label: string; href: string }[];
 };
@@ -46,6 +48,7 @@ function view(r: Record<string, unknown>, claims: SessionClaims): RequestView {
     appliedAt: r.applied_at ? new Date(r.applied_at as string).toISOString() : null, steps, changes: preview.applied ?? preview.changes ?? [],
     mayGoLive: r.status === 'ready' && mayApprove(Number(r.tier) as Tier, { role: claims.role, userId: claims.sub, mcp: claims.mcp }, String(r.created_by)),
     reverseOf: (r.reverse_of as string | null) ?? null,
+    byAssistant: r.channel === 'mcp',
     files: preview.files ?? [],
   };
 }
