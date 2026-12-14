@@ -20,7 +20,7 @@ export const CONNECT_ROLES: readonly string[] = ['principal', 'school_admin'];
 export const CODE_TTL_SECONDS = 60;
 export const REFRESH_TTL_DAYS = 30;
 export const GRANT_TTL_DAYS = 90;
-// Return addresses, each matched exactly, character for character (docs/46 §2): Claude's two, and ChatGPT's stable one
+// Return addresses, each matched exactly, character for character (docs/46 §2): Claude's two, and OpenAI's stable one
 // (offered only to a server that returns `iss`, as this one does).
 export const REDIRECT_ALLOWLIST: readonly string[] = [
   'https://claude.ai/api/mcp/auth_callback',
