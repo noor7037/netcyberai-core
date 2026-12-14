@@ -1,5 +1,4 @@
 import { SignJWT, jwtVerify, errors as joseErrors } from 'jose';
-import { randomUUID } from 'node:crypto';
 import { appSessionSecret, mcpTokenSecret } from './env';
 import type { SessionClaims, SessionRole } from './types';
 
@@ -203,7 +202,7 @@ export async function signMcpAccessToken(p: { grantId: string; userId: string; t
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(p.userId)
     .setAudience(p.audience)
-    .setJti(randomUUID())
+    .setJti(crypto.randomUUID())
     .setIssuedAt()
     .setExpirationTime(`${MCP_ACCESS_TTL_SECONDS}s`)
     .sign(mcpKey());

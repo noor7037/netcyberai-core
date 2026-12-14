@@ -111,7 +111,7 @@ describe('reads: as the person, read only, D1 names, caps (tests 3, 6, 7)', () =
     const students = v.results[0].answer.students as unknown[];
     expect(students).toHaveLength(26);
     expect(students[25]).toBe('… and 35 more');
-    expect(JSON.stringify(students[0])).toMatch(/\[S[A-Z2-7]{6}\]/);
+    expect(JSON.stringify(students[0])).toMatch(/\[S[A-HJ-NP-Z2-9]{6}\]/);
     expect(JSON.stringify(students[0])).toMatch(/ref_[A-Za-z0-9_-]{32}/);
     expect(v.names).toBe('Names stay in the School app: https://www.netcyberai.test/app');
     // The same student has the same code and reference on a second call of the same grant.

@@ -22,7 +22,7 @@ import { findTool, listTool, MAX_READS, readTool, statusTool } from './tools';
 const INSTRUCTIONS = [
   'Read-only access to one school in the School app, as the person who connected you, with their permissions.',
   'Start with list (modules) or find (a question), then read up to 5 routes at once.',
-  'Students appear as codes such as [SK7Q2M]; their names never leave the School app. Record ids appear as ref_… references, valid only in this connection.',
+  'Students appear as codes such as [SK7Q2MX]; their names never leave the School app. Record ids appear as ref_… references, valid only in this connection.',
   'You cannot change, approve or send anything. A change is prepared in the School app, and only a person there approves it.',
 ].join(' ');
 
