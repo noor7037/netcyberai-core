@@ -44,7 +44,7 @@ function view(r: Record<string, unknown>, claims: SessionClaims): RequestView {
     requestId: String(r.request_id), status: String(r.status), title: String(r.title), summary: String(r.summary), tier: Number(r.tier) as Tier,
     createdAt: new Date(r.created_at as string).toISOString(), createdBy: String(r.created_by), createdByName: (r.created_by_name as string | null) ?? null,
     appliedAt: r.applied_at ? new Date(r.applied_at as string).toISOString() : null, steps, changes: preview.applied ?? preview.changes ?? [],
-    mayGoLive: r.status === 'ready' && mayApprove(Number(r.tier) as Tier, { role: claims.role, userId: claims.sub }, String(r.created_by)),
+    mayGoLive: r.status === 'ready' && mayApprove(Number(r.tier) as Tier, { role: claims.role, userId: claims.sub, mcp: claims.mcp }, String(r.created_by)),
     reverseOf: (r.reverse_of as string | null) ?? null,
     files: preview.files ?? [],
   };
@@ -124,7 +124,7 @@ export async function goLive(claims: SessionClaims, id: string, auth: Auth): Pro
   const steps = row.steps as Step[];
   // The tier is worked out again from the routes, never taken from the stored row.
   const tier = planTier(steps);
-  if (tier === null || tier === 0 || !mayApprove(tier, { role: claims.role, userId: claims.sub }, current.createdBy)) return { ok: false, status: 403, error: 'not_yours_to_approve' };
+  if (tier === null || tier === 0 || !mayApprove(tier, { role: claims.role, userId: claims.sub, mcp: claims.mcp }, current.createdBy)) return { ok: false, status: 403, error: 'not_yours_to_approve' };
   // Someone approving another person's plan checks it again as themselves: it goes live only if, with their own rights,
   // it changes exactly what the author's check showed (a route can do more for a principal than for a teacher).
   if (claims.sub !== current.createdBy) {

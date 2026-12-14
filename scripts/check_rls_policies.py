@@ -82,7 +82,12 @@ SRC_DIR = REPO_ROOT / "src"
 # UPDATEs are correctly outside this check's concern.
 # trusted_devices (F1-1, C257) is kept exactly like sessions: "Trust this
 # browser" rows, reachable only through app_backend's own grant.
-TABLES_WITHOUT_RLS = {"sessions", "trusted_devices"}
+# The staff MCP's tables (docs/45, Slice 1) are kept the same way: assistants, grants, codes, refresh tokens, counters,
+# the look-up record and the school's switch, reachable only through app_backend's own grants.
+TABLES_WITHOUT_RLS = {
+    "sessions", "trusted_devices",
+    "mcp_clients", "mcp_grants", "mcp_auth_codes", "mcp_refresh_tokens", "mcp_rate_windows", "mcp_calls", "mcp_school_switches",
+}
 
 # Every (table, policy_name) pair this repo's migrations are currently
 # expected to create as PERMISSIVE. Anything PERMISSIVE found that is

@@ -141,6 +141,14 @@ const APP_USER: Record<string, string> = {
   timetable_changes: 'INSERT,SELECT', // the timetable's history, written once (W21-M3)
   timetable_entries: 'DELETE,INSERT,SELECT,UPDATE',
   trusted_devices: '', // F1-1 (C257): like sessions, reached only through app_backend's own grant
+  // The staff MCP (docs/45, Slice 1): like sessions, reached only through app_backend's own grants.
+  mcp_auth_codes: '',
+  mcp_calls: '',
+  mcp_clients: '',
+  mcp_grants: '',
+  mcp_rate_windows: '',
+  mcp_refresh_tokens: '',
+  mcp_school_switches: '',
   usage_events: 'INSERT,SELECT',
   users: 'DELETE,INSERT,SELECT,UPDATE',
   webhook_events: 'INSERT,SELECT',
@@ -574,7 +582,18 @@ const NCA_SUPER_DIFFERS: Record<string, string> = {
 };
 // Every other role that holds anything on a table.
 const OTHER_ROLES: Record<string, Record<string, string>> = {
-  app_backend: { leads: 'INSERT,SELECT', sessions: 'INSERT,SELECT,UPDATE', trusted_devices: 'INSERT,SELECT,UPDATE' },
+  app_backend: {
+    leads: 'INSERT,SELECT',
+    sessions: 'INSERT,SELECT,UPDATE',
+    trusted_devices: 'INSERT,SELECT,UPDATE',
+    mcp_auth_codes: 'DELETE,INSERT,SELECT,UPDATE',
+    mcp_calls: 'INSERT,SELECT',
+    mcp_clients: 'DELETE,INSERT,SELECT,UPDATE',
+    mcp_grants: 'INSERT,SELECT,UPDATE',
+    mcp_rate_windows: 'DELETE,INSERT,SELECT,UPDATE',
+    mcp_refresh_tokens: 'INSERT,SELECT,UPDATE',
+    mcp_school_switches: 'INSERT,SELECT,UPDATE',
+  },
   audit_writer: { audit_log: 'INSERT,SELECT' },
 };
 // Supabase's service_role (the server's secret key) holds nothing here (C167): the app uses that key for

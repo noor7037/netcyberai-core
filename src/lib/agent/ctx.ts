@@ -8,7 +8,9 @@ import type { PoolClient } from 'pg';
 //
 // Inside it nothing may leave the transaction: a context that opens its own connection or reaches the network throws
 // (assertNoAgentTx), so a route that would write elsewhere or send something simply fails in the check.
-export type AgentTx = { client: PoolClient; userId: string; schoolId: string; mode: 'check' | 'preview' | 'apply'; savepoints: number };
+// channel: 'mcp' when an assistant connected over the staff MCP opened it (docs/45): a route joins only a transaction of
+// its own channel, so a person's session never runs inside an assistant's transaction or the other way round.
+export type AgentTx = { client: PoolClient; userId: string; schoolId: string; mode: 'check' | 'preview' | 'apply'; savepoints: number; channel?: 'mcp' };
 export const agentTx = new AsyncLocalStorage<AgentTx>();
 
 export class AgentTxEscape extends Error {

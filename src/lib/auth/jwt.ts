@@ -1,5 +1,5 @@
 import { SignJWT, jwtVerify, errors as joseErrors } from 'jose';
-import { appSessionSecret } from './env';
+import { appSessionSecret, mcpTokenSecret } from './env';
 import type { SessionClaims, SessionRole } from './types';
 
 const ACCESS_TOKEN_TTL_SECONDS = 15 * 60; // PRD 04_SYSTEM_DESIGN_PRD.md §2.3
@@ -19,6 +19,10 @@ export async function signAccessToken(claims: SessionClaims, ttlSeconds = ACCESS
     aal: claims.aal,
     sid: claims.sessionId,
     imp: claims.impersonation ?? undefined,
+    // An assistant's in-process token (docs/45 §3): the channel and the grant ride in the signed claims, so every lock
+    // downstream reads them from here and never from a header or the request's async context.
+    ch: claims.mcp ? 'mcp' : undefined,
+    gid: claims.mcp?.grantId,
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(claims.sub)
@@ -41,6 +45,7 @@ export async function verifyAccessToken(token: string): Promise<SessionClaims | 
       aal: payload.aal as 'aal1' | 'aal2',
       sessionId: String(payload.sid),
       impersonation: imp ?? null,
+      mcp: payload.ch === 'mcp' && typeof payload.gid === 'string' ? { grantId: payload.gid, scope: 'read' } : null,
     };
   } catch (err) {
     if (err instanceof joseErrors.JWTExpired) return null;
@@ -175,4 +180,44 @@ export async function verifyFamilyToken(token: string, typ: FamilyTokenTyp): Pro
   } catch {
     return null;
   }
+}
+
+// Staff MCP (docs/45, Slice 1). Two tokens, neither of which is a session:
+//
+// 1. The access token an assistant holds (15 minutes): typ 'mcp_access', bound to the MCP address (aud) and the grant
+//    (gid), signed with its own secret, so it is never taken for a staff, family or step-up token and none of those
+//    is taken for it. It says only which grant; mcp_grant_live() says, on every call, whether that grant still stands.
+// 2. The delegation token (60 seconds): the person's own access token with the channel 'mcp' and the grant, made by
+//    the MCP route after that live check and put on the in-process request the agent's callStep builds. It never
+//    leaves the server process: it is not set as a cookie, written to a response, logged or stored.
+export const MCP_ACCESS_TTL_SECONDS = 15 * 60;
+export const MCP_DELEGATION_TTL_SECONDS = 60;
+
+function mcpKey(): Uint8Array {
+  return new TextEncoder().encode(mcpTokenSecret());
+}
+
+export async function signMcpAccessToken(p: { grantId: string; userId: string; tokenVersion: number; audience: string }): Promise<string> {
+  return new SignJWT({ typ: 'mcp_access', gid: p.grantId, tv: p.tokenVersion })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(p.userId)
+    .setAudience(p.audience)
+    .setJti(crypto.randomUUID())
+    .setIssuedAt()
+    .setExpirationTime(`${MCP_ACCESS_TTL_SECONDS}s`)
+    .sign(mcpKey());
+}
+
+export async function verifyMcpAccessToken(token: string, audience: string): Promise<{ grantId: string; userId: string; tokenVersion: number } | null> {
+  try {
+    const { payload } = await jwtVerify(token, mcpKey(), { audience, algorithms: ['HS256'] });
+    if (payload.typ !== 'mcp_access' || typeof payload.gid !== 'string' || typeof payload.sub !== 'string') return null;
+    return { grantId: payload.gid, userId: payload.sub, tokenVersion: Number(payload.tv) };
+  } catch {
+    return null;
+  }
+}
+
+export async function signMcpDelegation(claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> }): Promise<string> {
+  return signAccessToken(claims, MCP_DELEGATION_TTL_SECONDS);
 }

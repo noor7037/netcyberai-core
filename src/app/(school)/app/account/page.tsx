@@ -6,6 +6,9 @@ import { MyQualificationsPanel } from '@/components/account/MyQualificationsPane
 import { MySubjectsPanel } from '@/components/account/MySubjectsPanel';
 import { deviceWords } from '@/components/account/device-words';
 import { SecurityPanel } from '@/components/account/SecurityPanel';
+import { ConnectedAssistants } from '@/components/account/ConnectedAssistants';
+import { assistWords } from '@/components/mcp/mcp-words';
+import { CONNECT_ROLES } from '@/lib/mcp/oauth';
 import { AccountLanguage } from '@/components/account/AccountLanguage';
 import { ModulePage } from '@/components/app-ui/ModulePage';
 import { TabLinks, type TabLink } from '@/components/app-ui/TabLinks';
@@ -64,7 +67,11 @@ export default async function AccountPage({ searchParams = {} }: { searchParams?
             <ChangePasswordForm />
             <AuthenticatorPanel />
           </div>
-          <SecurityPanel w={deviceWords(lang)} />
+          <div className="flex min-w-0 flex-col gap-4">
+            <SecurityPanel w={deviceWords(lang)} />
+            {/* Staff MCP (docs/45): only the roles that may connect an assistant see the list and the school's switch. */}
+            {session && CONNECT_ROLES.includes(session.role) && <ConnectedAssistants w={assistWords(lang)} />}
+          </div>
         </div>
       )}
       {active === 'language' && <AccountLanguage lang={lang} title={t(lang, 'lang.label')} lead={t(lang, 'c578i.account.languageLead')} saved={t(lang, 'lang.saved')} />}
