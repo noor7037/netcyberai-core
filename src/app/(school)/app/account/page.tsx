@@ -69,8 +69,8 @@ export default async function AccountPage({ searchParams = {} }: { searchParams?
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <SecurityPanel w={deviceWords(lang)} />
-            {/* Staff MCP (docs/45): only the roles that may connect an assistant see the list and the school's switch. */}
-            {session && CONNECT_ROLES.includes(session.role) && <ConnectedAssistants w={assistWords(lang)} />}
+            {/* Staff MCP (docs/45, docs/47): the roles that may connect an assistant see their list; a teacher, their own. */}
+            {session && (CONNECT_ROLES.includes(session.role) || session.role === 'teacher') && <ConnectedAssistants w={assistWords(lang)} />}
           </div>
         </div>
       )}

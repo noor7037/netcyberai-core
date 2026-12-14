@@ -15,8 +15,11 @@ export const SCOPE = 'read';
 export const SCOPES: readonly string[] = ['read', 'draft'];
 export type GrantScope = 'read' | 'read draft';
 export const grantScope = (asked: string | null): GrantScope => (asked && asked.split(' ').filter(Boolean).every((s) => s === 'read') ? 'read' : 'read draft');
-// D2 (docs/45 §8): principal and office admin only, with the authenticator and a fresh step-up at consent.
+// D2 (docs/45 §8): principal and office admin, with the authenticator and a fresh step-up at consent. A teacher too,
+// once the principal lets teachers connect (Slice 2B, docs/47), and only within their own classes (teacher.ts).
 export const CONNECT_ROLES: readonly string[] = ['principal', 'school_admin'];
+export type Open = { platform: boolean; school: boolean; teachers: boolean };
+export const mayConnect = (role: string, open: Pick<Open, 'teachers'>): boolean => CONNECT_ROLES.includes(role) || (role === 'teacher' && open.teachers);
 export const CODE_TTL_SECONDS = 60;
 export const REFRESH_TTL_DAYS = 30;
 export const GRANT_TTL_DAYS = 90;
@@ -284,9 +287,9 @@ export async function recordCall(p: { grantId: string; schoolId: string; tool: s
 }
 
 // Whether assistants may connect at a school now: the platform switch, and the school's own.
-export async function assistantsOpen(schoolId: string): Promise<{ platform: boolean; school: boolean }> {
-  const { rows } = await withBackendConnection((db) => db.query(`select platform, school from public.mcp_open($1)`, [schoolId]));
-  return { platform: rows[0]?.platform === true, school: rows[0]?.school === true };
+export async function assistantsOpen(schoolId: string): Promise<Open> {
+  const { rows } = await withBackendConnection((db) => db.query(`select platform, school, teachers from public.mcp_open($1)`, [schoolId]));
+  return { platform: rows[0]?.platform === true, school: rows[0]?.school === true, teachers: rows[0]?.teachers === true };
 }
 
 export type GrantRow = { grantId: string; userId: string; clientName: string; createdAt: string; lastUsedAt: string | null; calls30d: number };
@@ -323,6 +326,18 @@ export async function disconnect(grantId: string, by: { userId: string; schoolId
     await revokeGrant(db, grantId, own ? 'person' : 'office', by.userId);
     return true;
   });
+}
+
+// Whether the school's teachers may connect an assistant (the principal's choice). Off stops every teacher's grant at
+// its next call (mcp_grant_live).
+export async function setTeacherSwitch(schoolId: string, teachers: boolean, by: string): Promise<void> {
+  await withBackendConnection((db) =>
+    db.query(
+      `insert into mcp_school_switches (school_id, enabled, teachers, updated_by) values ($1, true, $2, $3)
+       on conflict (school_id) do update set teachers = excluded.teachers, updated_by = excluded.updated_by, updated_at = now()`,
+      [schoolId, teachers, by]
+    )
+  );
 }
 
 // The school's own switch for assistants. Off stops every grant of the school at its next call.

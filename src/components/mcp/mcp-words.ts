@@ -37,6 +37,11 @@ export const ASSIST_KEYS = [
   'mcp.assist.switchOff',
   'mcp.assist.turnOff',
   'mcp.assist.turnOn',
+  'mcp.assist.teachersOn',
+  'mcp.assist.teachersOff',
+  'mcp.assist.teachersHint',
+  'mcp.assist.teachersTurnOn',
+  'mcp.assist.teachersTurnOff',
   'mcp.assist.platformOff',
 ] as const;
 

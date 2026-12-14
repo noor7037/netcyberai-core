@@ -10,7 +10,8 @@ import type { SessionClaims, SessionRole } from '@/lib/auth/types';
 import { liveGrant, publicOrigin, recordCall, resourceUrl } from './oauth';
 import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
 import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
-import { draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
+import { contextTool, draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
+import { instructionsFor, promptsFor } from './guide';
 
 // The staff MCP (docs/45, Slice 1): Streamable HTTP, stateless, plain JSON answers, one server per request. Each call:
 //   1. the bearer is an MCP access token for this address (never a session cookie, never another kind of token);
@@ -20,13 +21,7 @@ import { draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRo
 //   4. the person's claims, marked with the grant, become a 60-second token on the in-process requests only.
 // What the tools may do, and what reaches the assistant, is in tools.ts and refs.ts.
 
-const INSTRUCTIONS = [
-  'Access to one school in the School app, as the person who connected you, with their permissions.',
-  'Start with list (modules) or find (a question), then read up to 5 routes at once.',
-  'Students appear as codes such as [SK7Q2MX]; their names never leave the School app. Record ids appear as ref_… references, valid only in this connection.',
-  'You change nothing yourself. To change something, call write_routes, then school_draft_change: it checks the change without keeping it and returns what would change and a link.',
-  'A person opens that link in the School app and approves it; then school_change_status shows it live and you may carry on. You can never approve, send or pay anything.',
-].join(' ');
+// The model's rules, the context tool and the prompts: guide.ts.
 
 type Ctx = { claims: SessionClaims; auth: Auth; grantId: string; origin: string };
 type ToolText = { content: { type: 'text'; text: string }[]; isError?: boolean };
@@ -59,20 +54,26 @@ const DRAFTS = { readOnlyHint: false, destructiveHint: false, idempotentHint: fa
 const scalar = z.union([z.string().max(200), z.number(), z.boolean()]);
 
 function serverFor(ctx: Ctx): McpServer {
-  const server = new McpServer({ name: 'school-app', version: '1.0.0' }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: 'school-app', title: 'School app', version: '1.1.0' }, { instructions: instructionsFor(ctx.claims) });
+  server.registerTool(
+    'context',
+    { title: 'Who, when and what', description: 'Call first. Today’s date in India, the role you work for, what you may read and draft, and, for a teacher, their own classes. Use this date, never your own.', inputSchema: {}, annotations: READ_ONLY },
+    async () => run(ctx, 'context', async () => ({ value: await contextTool(ctx) }))
+  );
   server.registerTool(
     'list',
-    { description: 'The modules of the School app you may read, or, with a module, its read routes (route id, what it answers, its path values and query).', inputSchema: { module: z.string().max(60).optional() }, annotations: READ_ONLY },
-    async ({ module }) => run(ctx, 'list', async () => ({ value: listTool(module) }))
+    { title: 'Modules and routes', description: 'The modules of the School app you may read, or, with a module, its read routes (route id, what it answers, its path values and query).', inputSchema: { module: z.string().max(60).optional() }, annotations: READ_ONLY },
+    async ({ module }) => run(ctx, 'list', async () => ({ value: listTool(module, ctx.claims) }))
   );
   server.registerTool(
     'find',
-    { description: 'The read routes that may answer a question, best first.', inputSchema: { question: z.string().min(1).max(300) }, annotations: READ_ONLY },
-    async ({ question }) => run(ctx, 'find', async () => ({ value: findTool(question) }))
+    { title: 'Find the route for a question', description: 'The read routes that may answer a question, best first.', inputSchema: { question: z.string().min(1).max(300) }, annotations: READ_ONLY },
+    async ({ question }) => run(ctx, 'find', async () => ({ value: findTool(question, ctx.claims) }))
   );
   server.registerTool(
     'read',
     {
+      title: 'Read the school’s records',
       description: `Runs up to ${MAX_READS} read routes as the person, and returns what they may see: at most 25 rows a list, about 24 KB in all. Path values go in params, filters in query. Use ref_ references from earlier answers for record ids.`,
       inputSchema: { reads: z.array(z.object({ route: z.string().max(200), params: z.record(scalar).optional(), query: z.record(scalar).optional() })).min(1).max(MAX_READS) },
       annotations: READ_ONLY,
@@ -85,17 +86,18 @@ function serverFor(ctx: Ctx): McpServer {
   );
   server.registerTool(
     'school_change_status',
-    { description: 'Your own change requests in the School app and where each stands: ready (waiting for a person), live, stale, failed, discarded or undone. Only a person in the School app approves one.', inputSchema: {}, annotations: READ_ONLY },
+    { title: 'Where your drafts stand', description: 'Your own change requests in the School app and where each stands: ready (waiting for a person), live, stale, failed, discarded or undone. Only a person in the School app approves one.', inputSchema: {}, annotations: READ_ONLY },
     async () => run(ctx, 'school_change_status', async () => ({ value: await statusTool(ctx) }))
   );
   server.registerTool(
     'write_routes',
-    { description: 'The routes you may use in a draft, with the fields each takes and who approves it (you, or the principal). With a module, only that module.', inputSchema: { module: z.string().max(60).optional() }, annotations: READ_ONLY },
-    async ({ module }) => run(ctx, 'write_routes', async () => ({ value: writeRoutes(module) }))
+    { title: 'What you may draft', description: 'The routes you may use in a draft, with the fields each takes and who approves it (you, or the principal). With a module, only that module.', inputSchema: { module: z.string().max(60).optional() }, annotations: READ_ONLY },
+    async ({ module }) => run(ctx, 'write_routes', async () => ({ value: writeRoutes(module, ctx.claims) }))
   );
   server.registerTool(
     'school_draft_change',
     {
+      title: 'Draft a change for approval',
       description: `Drafts a change (add, update or safely remove records) of 1 to ${MAX_DRAFT_STEPS} steps. It is checked as the person and rolled back: nothing changes and nothing is sent. Returns every change as before → after, the approve_url a person opens in the School app, and the request reference for school_change_status. A step may use an earlier step's answer as $N.field.`,
       inputSchema: {
         title: z.string().min(1).max(200),
@@ -114,6 +116,12 @@ function serverFor(ctx: Ctx): McpServer {
         return { value, routes: routes ?? [] };
       })
   );
+  for (const p of promptsFor(ctx.claims)) {
+    const argsSchema = Object.fromEntries(p.args.map((a) => [a.name, a.required ? z.string().max(400).describe(a.description) : z.string().max(400).optional().describe(a.description)]));
+    server.registerPrompt(p.name, { title: p.title, description: p.description, argsSchema }, async (args: Record<string, string | undefined>) => ({
+      messages: [{ role: 'user' as const, content: { type: 'text' as const, text: p.text(args) } }],
+    }));
+  }
   return server;
 }
 
