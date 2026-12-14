@@ -1,0 +1,34 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { exchangeCode, refreshTokens } from '@/lib/mcp/oauth';
+import { ipBucket, LIMITS, overLimit } from '@/lib/mcp/rate';
+
+// The staff MCP's token endpoint (docs/45 §2): a one-use code with its PKCE verifier, or a refresh token that is
+// rotated at every use. Both check the grant live before anything is issued.
+export const dynamic = 'force-dynamic';
+const NO_STORE = { 'Cache-Control': 'no-store', Pragma: 'no-cache' };
+const fail = (error: string, status = 400) => NextResponse.json({ error }, { status, headers: NO_STORE });
+
+async function formOf(req: NextRequest): Promise<URLSearchParams> {
+  const type = req.headers.get('content-type') ?? '';
+  if (type.includes('application/json')) {
+    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    return new URLSearchParams(Object.entries(body).filter(([, v]) => typeof v === 'string') as [string, string][]);
+  }
+  return new URLSearchParams(await req.text().catch(() => ''));
+}
+
+export async function POST(req: NextRequest) {
+  if (await overLimit(ipBucket(req.headers, 'token'), 60, LIMITS.tokenPerIpMinute)) return fail('slow_down', 429);
+  const f = await formOf(req);
+  const origin = req.nextUrl.origin;
+  const grantType = f.get('grant_type');
+  const out =
+    grantType === 'authorization_code'
+      ? await exchangeCode({ code: f.get('code') ?? '', clientId: f.get('client_id') ?? '', redirectUri: f.get('redirect_uri') ?? '', verifier: f.get('code_verifier') ?? '', origin })
+      : grantType === 'refresh_token'
+        ? await refreshTokens({ refreshToken: f.get('refresh_token') ?? '', clientId: f.get('client_id') ?? '', origin })
+        : null;
+  if (!out) return fail('unsupported_grant_type');
+  if (!out.ok) return fail(out.error);
+  return NextResponse.json(out.body, { headers: NO_STORE });
+}

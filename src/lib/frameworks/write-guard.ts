@@ -499,6 +499,9 @@ const refuse = (rule: ErrorRule, status = 403) => NextResponse.json(validationEr
 // refusal to send, or null. One short read in the caller's own tenant
 // context; a path missing from the table is refused, never waved through.
 export async function guardWrite(claims: SessionClaims & { schoolId: string }, pathname: string): Promise<NextResponse | null> {
+  // An assistant connected over the staff MCP is read only in Slice 1 (docs/45 §3): every change is refused here,
+  // before the route runs, whatever the route or the school's switches say.
+  if (claims.mcp) return NextResponse.json({ error: 'assistant_read_only' }, { status: 403 });
   const module = writeModuleFor(pathname);
   if (module === null) {
     console.error('[write-guard] a write route is not in WRITE_ROUTES', pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '*'));

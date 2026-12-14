@@ -35,7 +35,9 @@ export function planTier(steps: readonly Step[]): Tier | null {
 // Who may make a plan live: tier 1 only the person who asked for it (their own role ran every step); tier 2 the
 // principal only. A principal approving someone else's plan first checks it again as themselves (goLive): it goes live
 // only if it changes exactly what the author's check showed.
-export function mayApprove(tier: Tier, approver: { role: string; userId: string }, author: string): boolean {
+// An assistant connected over the staff MCP never approves (docs/45 §3): approval is a person's, in the School app.
+export function mayApprove(tier: Tier, approver: { role: string; userId: string; mcp?: SessionClaims['mcp'] }, author: string): boolean {
+  if (approver.mcp) return false;
   if (tier >= 2) return (PRINCIPAL_ROLES as readonly string[]).includes(approver.role);
   return approver.userId === author;
 }
@@ -85,7 +87,7 @@ async function runSteps(client: PoolClient, claims: SessionClaims, steps: readon
   }
   const mark = Number((await client.query(`select coalesce(max(audit_id), 0) as m from audit_log`)).rows[0]?.m ?? 0);
   const results: StepResult[] = [];
-  await agentTx.run({ client, userId: claims.sub, schoolId: claims.schoolId as string, mode, savepoints: 0 }, async () => {
+  await agentTx.run({ client, userId: claims.sub, schoolId: claims.schoolId as string, mode, savepoints: 0, ...(claims.mcp ? { channel: 'mcp' as const } : {}) }, async () => {
     const answers: unknown[] = [];
     for (const step of steps) {
       const r = await callStep(step, answers, auth, true);
@@ -139,6 +141,7 @@ export async function applyPlan(
   reviewedHash: string,
   inside: (client: PoolClient, run: DryRun) => Promise<void>
 ): Promise<ApplyOutcome> {
+  if (claims.mcp) throw new Error('assistant_cannot_apply');
   try {
     return await agentNoPreview.run(true, () =>
       withTenantContext(claims, async (client) => {
@@ -161,7 +164,7 @@ export async function readSteps(claims: SessionClaims, steps: readonly Step[], a
     await agentNoPreview.run(true, () =>
       withTenantContext(claims, async (client) => {
         const out: StepResult[] = [];
-        await agentTx.run({ client, userId: claims.sub, schoolId: claims.schoolId as string, mode: 'check', savepoints: 0 }, async () => {
+        await agentTx.run({ client, userId: claims.sub, schoolId: claims.schoolId as string, mode: 'check', savepoints: 0, ...(claims.mcp ? { channel: 'mcp' as const } : {}) }, async () => {
           for (const s of steps) out.push(await callStep(s, [], auth, false));
         });
         throw new RolledBack(out);

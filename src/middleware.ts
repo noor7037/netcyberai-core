@@ -60,7 +60,9 @@ async function gate(req: NextRequest, requestId: string): Promise<NextResponse> 
   const { pathname } = req.nextUrl;
   if (pathname === '/family' || pathname.startsWith('/family/')) return familyGate(req, requestId);
   const isControl = pathname.startsWith('/control');
-  const isApp = pathname.startsWith('/app');
+  // The staff MCP's consent page (docs/45 §2) is a School app page: the same sign-in, renewed here like any other.
+  const isConsent = pathname === '/oauth/authorize';
+  const isApp = pathname.startsWith('/app') || isConsent;
   // The school parent home (C230-D, at /parent since C248): a parent's school session only.
   const isFamily = pathname === '/parent' || pathname.startsWith('/parent/');
   if (!isControl && !isApp && !isFamily) return next(req, requestId);
@@ -95,7 +97,10 @@ async function gate(req: NextRequest, requestId: string): Promise<NextResponse> 
   // No session for this area (or only another area's, renewed above and kept): sign in here. Another area's sign-in
   // is never taken for this one, so the founder can be in Control and the School app at once as different people.
   if (!claims || (surface !== 'app' && surfaceForRole(claims.role) !== surface)) {
-    return keep(NextResponse.redirect(new URL('/login', req.url)));
+    // From the consent page, sign-in comes back to it (the only return address login accepts).
+    const login = new URL('/login', req.url);
+    if (isConsent) login.searchParams.set('next', `${pathname}${req.nextUrl.search}`);
+    return keep(NextResponse.redirect(login));
   }
 
   const allowed = isControl ? canAccessControl(claims) : isApp ? canAccessApp(claims) : canAccessFamily(claims);
@@ -122,5 +127,5 @@ function refreshedCookies(headers: Headers) {
 export const config = {
   // The gated shells, plus API routes and sign-in for request ids. Public
   // marketing pages are not matched: they stay static and untouched.
-  matcher: ['/control/:path*', '/app/:path*', '/family/:path*', '/parent/:path*', '/api/:path*', '/login'],
+  matcher: ['/control/:path*', '/app/:path*', '/family/:path*', '/parent/:path*', '/api/:path*', '/login', '/oauth/authorize'],
 };

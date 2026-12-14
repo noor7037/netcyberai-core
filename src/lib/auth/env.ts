@@ -9,6 +9,13 @@ function required(name: string): string {
 export const supabaseUrl = () => required('NEXT_PUBLIC_SUPABASE_URL');
 export const supabaseAnonKey = () => required('NEXT_PUBLIC_SUPABASE_ANON_KEY');
 export const appSessionSecret = () => required('APP_SESSION_SECRET');
+// The staff MCP's own secret (docs/45): the assistants' access tokens and their record references. Never the session
+// secret, so a token of one kind can never be read as the other.
+export function mcpTokenSecret(): string {
+  const value = required('MCP_JWT_SECRET');
+  if (value.length < 32 || value === process.env.APP_SESSION_SECRET) throw new Error('MCP_JWT_SECRET must be its own secret of at least 32 characters');
+  return value;
+}
 
 // Service-role key: bypasses RLS and GoTrue's normal auth checks entirely.
 // Never for login, never for anything a request carrying ordinary user

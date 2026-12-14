@@ -33,6 +33,10 @@ export interface SessionClaims {
   // request, live -- not just at mint time -- so expiry is enforced the
   // same way token_version already is.
   impersonation?: { impersonationId: string; actorUserId: string } | null;
+  // Present only on the 60-second in-process token the staff MCP makes for an assistant's call (docs/45 §3): the
+  // grant it stands on. withTenantContext checks that grant live and makes the transaction read only; the write guard,
+  // the change-request engine and a trigger each refuse it on their own.
+  mcp?: { grantId: string; scope: 'read' } | null;
 }
 
 export interface MembershipRow {
