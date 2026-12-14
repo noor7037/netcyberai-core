@@ -1291,6 +1291,39 @@ const staffLeaveDone = async () => {
   if (JSON.stringify(staffLeaveSeen) !== JSON.stringify(seen)) throw new Error(`leave on the Staff screen: ${JSON.stringify(staffLeaveSeen)}`);
 };
 let accountLeaveSeen = null;
+// Staff MCP (docs/45, Slice 1): the consent page an assistant opens, and Connected assistants on the account page.
+// The platform switch is turned on and an assistant registered for these screens only, then put back. Every value is
+// made up; the assistant's return address is Claude's own callback, which the page only names and never follows.
+const MCP_CLIENT = 'mcp_' + 'H'.repeat(32);
+const MCP_GRANTS = ['00000000-0000-4000-8000-0000000c0d01', '00000000-0000-4000-8000-0000000c0d02'];
+const mcpOn = async () => {
+  await db.pg.query(`update control.settings set value = '"on"'::jsonb where key = 'mcp.enabled'`);
+  await db.pg.query(`insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ($1, 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing`, [MCP_CLIENT]);
+};
+const mcpOff = async () => {
+  await db.pg.query(`delete from mcp_calls where grant_id = any($1::uuid[])`, [MCP_GRANTS]);
+  await db.pg.query(`delete from mcp_grants where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`delete from mcp_clients where client_id = $1`, [MCP_CLIENT]);
+  await db.pg.query(`update control.settings set value = '"off"'::jsonb where key = 'mcp.enabled'`);
+};
+const mcpConsent = async (page) => {
+  await mcpOn();
+  const q = new URLSearchParams({ response_type: 'code', client_id: MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read draft' });
+  await page.goto(new URL(`/oauth/authorize?${q}`, page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-mcp-consent]').waitFor({ timeout: 20000 });
+};
+const mcpAssistants = async (page) => {
+  await mcpOn();
+  const people = [[MCP_GRANTS[0], PEOPLE.principal, 'principal'], [MCP_GRANTS[1], PEOPLE.office, 'school_admin']];
+  for (const [id, who, role] of people) {
+    await db.pg.query(
+      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now()) on conflict do nothing`,
+      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT]
+    );
+  }
+  await page.goto(new URL('/app/account?tab=security', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
+};
 const accountLeave = async (page) => {
   await clearLeave();
   leaveAuditBefore = await leaveAudit();
@@ -7565,6 +7598,8 @@ const SCREENS = [
   ['principal', 'app-settings-holidays', '/app/settings', addHoliday, addHolidayDone],
   ['principal', 'app-settings-payments', '/app/settings', saveGatewayKeys, saveGatewayKeysDone],
   ['principal', 'app-account', '/app/account'],
+  ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
+  ['principal', 'app-account-assistants', '/app/account', mcpAssistants, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],
   ['principal', 'app-ticket-new', '/app/help/ticket/new'],
@@ -8066,6 +8101,8 @@ const childEnv = {
   // One connection: the in-memory database is one session, so requests take turns (see src/lib/auth/db.ts).
   DB_POOL_MAX: '1',
   APP_SESSION_SECRET: secret,
+  // The staff MCP's own secret (docs/45), made for this run only and different from the session secret.
+  MCP_JWT_SECRET: `${secret}-mcp-harness-secret-0123456789`,
   NEXT_PUBLIC_SUPABASE_URL: 'http://127.0.0.1:9',
   NEXT_PUBLIC_SUPABASE_ANON_KEY: 'harness-not-a-key',
   SUPABASE_SERVICE_ROLE_KEY: '',

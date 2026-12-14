@@ -49,6 +49,12 @@ export function RequestReview({ initial, lang }: { initial: RequestView; lang: s
         <h1 className="text-xl font-bold text-slate">{r.title}</h1>
         <p className="text-sm text-slate/70">{w.status[r.status] ?? r.status}{r.createdByName ? ` · ${w.by}: ${r.createdByName}` : ''}</p>
       </div>
+      {r.byAssistant && (
+        <div role="note" className="rounded-lg border border-amber-text/30 bg-amber/10 p-3 text-amber-text">
+          <p className="text-sm font-semibold">{w.byAssistant}</p>
+          <p className="text-sm">{w.byAssistantHint}</p>
+        </div>
+      )}
       {r.summary && <p className="whitespace-pre-wrap text-base text-slate">{r.summary}</p>}
 
       <section className="rounded-lg border border-slate/10 bg-white p-4">

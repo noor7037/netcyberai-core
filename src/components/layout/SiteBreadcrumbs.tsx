@@ -15,12 +15,12 @@ const CookieFreeAnalytics = dynamic(
 );
 
 const isUnder = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
-const NO_ANALYTICS = /^\/(?:app|family|parent|control|design-system|tutor-graph|login|pay|results|id|verify|api)(?:\/|$)/i;
+const NO_ANALYTICS = /^\/(?:app|family|parent|control|design-system|tutor-graph|login|oauth|pay|results|id|verify|api)(?:\/|$)/i;
 
 export function SiteBreadcrumbs() {
   const pathname = usePathname() ?? '';
   const family = isUnder(pathname, '/family');
-  const app = family || isUnder(pathname, '/app') || isUnder(pathname, '/control') || isUnder(pathname, '/parent') || isUnder(pathname, '/results') || isUnder(pathname, '/enquire') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/free-tools/') || pathname === '/company';
+  const app = family || isUnder(pathname, '/app') || isUnder(pathname, '/control') || isUnder(pathname, '/parent') || isUnder(pathname, '/results') || isUnder(pathname, '/enquire') || pathname.startsWith('/design-system/shell') || pathname.startsWith('/free-tools/') || pathname === '/company' || isUnder(pathname, '/oauth');
   return (
     <>
       {!family && <NavDepthTracker />}

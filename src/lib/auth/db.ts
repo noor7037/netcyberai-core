@@ -1,7 +1,7 @@
 import { Pool, PoolClient } from 'pg';
 import { databaseUrl } from './env';
 import type { SessionClaims } from './types';
-import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint } from '@/lib/agent/ctx';
+import { agentNoPreview, agentTx, assertNoAgentTx, inSavepoint, mcpDraft } from '@/lib/agent/ctx';
 
 let pool: Pool | null = null;
 function getPool(): Pool {
@@ -112,6 +112,7 @@ export async function withTenantContext<T>(
   const joined = agentTx.getStore();
   if (joined) {
     if (joined.userId !== claims.sub || joined.schoolId !== claims.schoolId) throw new Error('agent_tx_other_person');
+    if ((joined.channel === 'mcp') !== Boolean(claims.mcp)) throw new Error('agent_tx_other_channel');
     return inSavepoint(joined, fn);
   }
   const client = await getPool().connect();
@@ -170,10 +171,17 @@ export async function withTenantContext<T>(
       await client.query(`select set_config('app.impersonator_user_id', $1, true)`, [claims.impersonation.actorUserId]);
     }
 
+    // An assistant connected over the staff MCP (docs/45 §3), like impersonation above, is checked live here on every
+    // request: the grant, the person's membership and role, the school's account and both switches (mcp_grant_live).
+    // Then the whole transaction is read only, so Postgres itself refuses every write whatever a route tries, with
+    // short limits on how long a statement or a lock may wait. app.channel tells the change-request trigger who asks.
+    if (claims.mcp) await lockForAssistant(client, claims);
+
     // "See it live" (C546): with a change request open in Preview, this request first replays it, as this person, then
     // runs as usual, and always rolls back: the screen shows the school as it would be, and nothing is kept or sent.
     // Only a request that is still ready and this person's to see is previewed; otherwise the request runs as usual.
-    const preview = await previewRequestId(claims);
+    // An assistant never sees a Preview: it reads the live school.
+    const preview = claims.mcp ? null : await previewRequestId(claims);
     if (preview) {
       const { previewSteps, replayForPreview } = await import('@/lib/agent/preview');
       const steps = await previewSteps(client, claims, preview);
@@ -194,6 +202,31 @@ export async function withTenantContext<T>(
     await client.query(stmts.resetRole).catch(() => {});
     client.release();
   }
+}
+
+async function lockForAssistant(client: PoolClient, claims: SessionClaims): Promise<void> {
+  const { rows } = await client.query(
+    `select user_id, school_id, membership_id, role, token_version from public.mcp_grant_live($1)`,
+    [claims.mcp?.grantId]
+  );
+  const g = rows[0];
+  if (
+    !g ||
+    g.user_id !== claims.sub ||
+    g.school_id !== claims.schoolId ||
+    g.membership_id !== claims.membershipId ||
+    g.role !== claims.role ||
+    Number(g.token_version) !== claims.tokenVersion
+  ) {
+    throw new SessionRevokedError('assistant grant ended');
+  }
+  // Read only, except while drafting (docs/46): the check that is always rolled back, and the one insert of the draft.
+  if (!(claims.mcp?.scope === 'read draft' && mcpDraft.getStore())) await client.query(`set local transaction_read_only = on`);
+  await client.query(`set local statement_timeout = '5s'`);
+  await client.query(`set local lock_timeout = '1s'`);
+  await client.query(`select set_config('app.channel', 'mcp', true)`);
+  // The grant making this call: an assistant's draft must name this grant and no other (agent_requests_mcp_draft_only).
+  await client.query(`select set_config('app.mcp_grant', $1, true)`, [claims.mcp?.grantId ?? '']);
 }
 
 // sessions is not tenant data and carries no RLS policy at all (see the
