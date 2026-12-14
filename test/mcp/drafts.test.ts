@@ -105,6 +105,11 @@ describe('refusals (acceptance 3): nothing is saved', () => {
     const { encodeRef } = await import('@/lib/mcp/refs');
     const foreign = encodeRef(other, CLASS_B);
     expect((await call('school_draft_change', { title: 'x', steps: [{ route: 'PATCH students/:studentId', params: { studentId: foreign }, body: { rollNo: '1' } }] }, token)).error).toMatch(/unknown reference/);
+    const leak = await call('school_draft_change', { title: 'x', steps: [{ route: 'GET students' }, { route: 'POST fees/heads', body: { name: '$1.students.0.name' } }] }, token);
+    expect(leak.error).toMatch(/only for an id/);
+    expect(leak.step).toBe(2);
+    const idOnly = await call('school_draft_change', { title: 'x', steps: [{ route: 'POST classes', body: { name: '6-Q', grade: '6', section: 'Q' } }, { route: 'GET classes/:classId', params: { classId: '$1.class_id' } }] }, token);
+    expect(String(idOnly.error ?? '')).not.toMatch(/only for an id/);
     expect(await ready()).toBe(n);
   });
 

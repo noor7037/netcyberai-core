@@ -247,6 +247,18 @@ const MAX_BODY_BYTES = 16 * 1024;
 const MAX_CHANGES_SHOWN = 40;
 
 type Refused = { ok: false; error: string; step?: number };
+// A step may carry an earlier step's answer forward as $N.field, but only an id ($N.class_id, $N.id). Any other field
+// is the route's raw answer, before redaction: copied into a written field (a fee head's name), it would come back to
+// the assistant in the draft's before → after and could carry a student's name or details out (D1).
+const STEP_REF = /^\s*\$\d+/;
+const ID_REF = /^\s*\$\d+(?:\.[A-Za-z0-9_]+)*\.(?:id|[A-Za-z0-9]+_id|[a-z][A-Za-z0-9]*Id)\s*$/;
+const onlyIdRefs = (v: unknown, depth = 0): boolean => {
+  if (depth > 8) return false;
+  if (typeof v === 'string') return !STEP_REF.test(v) || ID_REF.test(v);
+  if (Array.isArray(v)) return v.every((x) => onlyIdRefs(x, depth + 1));
+  if (v && typeof v === 'object') return Object.values(v).every((x) => onlyIdRefs(x, depth + 1));
+  return true;
+};
 function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; steps: Step[] } | Refused {
   if (asked.length < 1 || asked.length > MAX_DRAFT_STEPS) return { ok: false, error: `a draft has 1 to ${MAX_DRAFT_STEPS} steps` };
   const steps: Step[] = [];
@@ -256,6 +268,7 @@ function stepsFrom(grantId: string, asked: readonly DraftStep[]): { ok: true; st
     const query = asStrings(s.query);
     if (Object.keys(query).some((k) => FREE_TEXT.has(k))) return { ok: false, step: i + 1, error: 'searching by typed text is not open to assistants; filter by class, status or date' };
     const body = s.body && typeof s.body === 'object' && !Array.isArray(s.body) ? s.body : undefined;
+    if (![s.params, query, body].every((v) => onlyIdRefs(v))) return { ok: false, step: i + 1, error: 'an earlier step’s answer may be used only for an id ($N.id or $N.…_id); give other values yourself' };
     if (body && Buffer.byteLength(JSON.stringify(body)) > MAX_BODY_BYTES) return { ok: false, step: i + 1, error: 'that step sends too much; split the change' };
     try {
       steps.push({ endpoint: entry.id, params: openRefs(grantId, asStrings(s.params)), query: openRefs(grantId, query), ...(body ? { body: openRefs(grantId, body) } : {}) });
