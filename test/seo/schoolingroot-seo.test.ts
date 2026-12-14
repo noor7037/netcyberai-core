@@ -21,6 +21,9 @@ const KEEP_LIST = new Set([
   '(company)',
   'login',
   'api',
+  // Assistant sign-in (docs/45): OAuth metadata and the consent page, which the assistant opens on this host
+  '.well-known',
+  'oauth',
   // Links already sent to parents
   'pay',
   'results',

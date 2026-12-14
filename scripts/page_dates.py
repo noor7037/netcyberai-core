@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "src" / "app"
 OUT = ROOT / "src" / "content" / "page-dates.json"
 # The signed-in apps and development pages are not public (src/app/sitemap.ts's INTERNAL_ROOTS).
-INTERNAL = {"(admin)", "(school)", "(family)", "(parent)", "(dev)", "(company)", "login"}
+INTERNAL = {"(admin)", "(school)", "(family)", "(parent)", "(dev)", "(company)", "login", "oauth"}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 IMPORT = re.compile(r"""from\s+['"]@/content/([^'"]+)['"]""")
 # Dynamic segments and the collection file each one's entries live in.
@@ -154,7 +154,7 @@ def self_test() -> int:
         if must not in dates or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dates[must]):
             print(f"self-test FAILED: no day for {must}", file=sys.stderr)
             return 1
-    if any(r.startswith(("/app", "/control", "/family", "/login")) for r in dates):
+    if any(r.startswith(("/app", "/control", "/family", "/login", "/oauth")) for r in dates):
         print("self-test FAILED: a signed-in page was dated", file=sys.stderr)
         return 1
     print(f"page_dates self-test: ok ({len(dates)} pages)")
