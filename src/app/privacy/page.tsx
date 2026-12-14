@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/Card';
 import { companyAddress, companyName, contactEmail, productName } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
-const LAST_UPDATED = '22 November 2026';
+const LAST_UPDATED = '14 December 2026';
 
 export const metadata = buildMetadata(pageMeta.privacy);
 
@@ -47,7 +47,8 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-bold text-slate">2. What this website collects today</h2>
         <p className="text-base leading-relaxed text-slate">
           This website does not use third-party analytics or advertising cookies, and browsing it
-          does not require an account. When you submit an enquiry form (Get Started, Book a Demo,
+          does not require an account. We count page visits without cookies and without identifying
+          anyone, and never inside the school or family apps. When you submit an enquiry form (Get Started, Book a Demo,
           Start a Pilot, Contact or Request a Callback), we store what you type: your name, phone
           number, school or organisation, and any optional details such as email, city, school
           size or message. We use it only to reply to your enquiry and to spot repeat requests
