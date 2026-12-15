@@ -218,6 +218,8 @@ export const WRITE_ROUTES: readonly (readonly [string, WriteModule, 'even-read-o
   ['users/**', 'any-module'],
   // The school agent (C546): its own conversation and change requests. Each route it calls is guarded on its own.
   ['agent/**', 'any-module', 'even-read-only'],
+  // The change timeline's Undo (C624): it prepares a ready change request to preview, as Ask's Undo does.
+  ['changes/*/undo', 'any-module', 'even-read-only'],
   ['whatsapp-config', 'communication'],
   ['communication/**', 'communication'],
   ['ptm/**', 'ptm'],
@@ -244,6 +246,8 @@ export const READ_ROUTES: readonly (readonly [string, WriteModule])[] = [
   // --- P5 (docs/26): one block a slice. A slice's lines go between its own two marker lines, nowhere else. ---
   // The school agent's conversation and change requests (C546).
   ['agent/**', 'any-module'],
+  // The change timeline (C624): read as the person, under the school's row level security.
+  ['changes', 'any-module'],
   // p5-8a begin
   // p5-8a end
   // p5-8b begin

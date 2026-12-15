@@ -181,21 +181,30 @@ export async function grantAndCode(claims: SessionClaims, request: AuthorizeRequ
   return url.toString();
 }
 
-export type LiveGrant = { userId: string; schoolId: string; membershipId: string; role: string; tokenVersion: number; scope: string; clientId: string };
+export type LiveGrant = { userId: string; schoolId: string; membershipId: string; role: string; tokenVersion: number; scope: string; clientId: string; areas: string[] | null };
 const liveIn = async (db: PoolClient, grantId: string): Promise<LiveGrant | null> => {
-  const { rows } = await db.query(`select user_id, school_id, membership_id, role, token_version, scope, client_id from public.mcp_grant_live($1)`, [grantId]);
+  const { rows } = await db.query(`select user_id, school_id, membership_id, role, token_version, scope, client_id, areas from public.mcp_grant_live($1)`, [grantId]);
   const r = rows[0];
   return r
-    ? { userId: String(r.user_id), schoolId: String(r.school_id), membershipId: String(r.membership_id), role: String(r.role), tokenVersion: Number(r.token_version), scope: String(r.scope), clientId: String(r.client_id) }
+    ? { userId: String(r.user_id), schoolId: String(r.school_id), membershipId: String(r.membership_id), role: String(r.role), tokenVersion: Number(r.token_version), scope: String(r.scope), clientId: String(r.client_id), areas: (r.areas as string[] | null) ?? null }
     : null;
 };
 
-// The grant as it stands now: null when it was revoked or ran out, the person or their membership changed, the school
+// The grant as it stands now: null when it was revoked, paused or ran out, the person or their membership changed, the school
 // is paused, either switch is off, or (for a grant made through the person's own computer) the loopback switch is off.
 export async function liveGrant(grantId: string): Promise<LiveGrant | null> {
   if (!/^[0-9a-f-]{36}$/.test(grantId)) return null;
   return withBackendConnection((db) => liveIn(db, grantId));
 }
+
+// The person a grant belongs to while it is paused (and otherwise standing); null for any other grant. Lets a paused
+// call be told why, and a refresh be answered as "try again later" rather than as the end of the connection (C625).
+export async function pausedOwner(grantId: string): Promise<string | null> {
+  if (!/^[0-9a-f-]{36}$/.test(grantId)) return null;
+  const { rows } = await withBackendConnection((db) => db.query(`select public.mcp_grant_paused($1) as owner`, [grantId]));
+  return rows[0]?.owner ? String(rows[0].owner) : null;
+}
+export const PAUSED_MESSAGE = 'this connection is paused by the school; ask the person to resume it in the School app';
 
 export type GrantEnd = 'person' | 'office' | 'refresh_reuse' | 'code_reuse';
 export async function revokeGrant(db: PoolClient, grantId: string, reason: GrantEnd, by: string | null): Promise<void> {
@@ -204,7 +213,7 @@ export async function revokeGrant(db: PoolClient, grantId: string, reason: Grant
 
 export type TokenAnswer =
   | { ok: true; body: { access_token: string; token_type: 'Bearer'; expires_in: number; refresh_token: string; scope: string } }
-  | { ok: false; error: 'invalid_grant' | 'invalid_request' };
+  | { ok: false; error: 'invalid_grant' | 'invalid_request' | 'temporarily_unavailable' };
 
 async function issue(db: PoolClient, grantId: string, grant: LiveGrant, origin: string): Promise<TokenAnswer> {
   const refresh = newSecret();
@@ -258,7 +267,12 @@ export async function refreshTokens(p: { refreshToken: string; clientId: string;
     if (!r) return reuse();
     if (r.client_id !== p.clientId) return { ok: false, error: 'invalid_grant' };
     const grant = await liveIn(db, String(r.grant_id));
-    if (!grant) return { ok: false, error: 'invalid_grant' };
+    if (!grant) {
+      // A paused grant is not an ended one: the token is kept and the assistant is told to try again later, so it
+      // does not throw its connection away and ask for a new consent.
+      const paused = (await db.query(`select public.mcp_grant_paused($1) as owner`, [String(r.grant_id)])).rows[0]?.owner;
+      return { ok: false, error: paused ? 'temporarily_unavailable' : 'invalid_grant' };
+    }
     // Spent by the statement that checks it is unspent: of two requests racing with one token, the second is reuse.
     const spent = await db.query(`update mcp_refresh_tokens set used_at = now() where token_hash = $1 and used_at is null returning grant_id`, [hash]);
     if (!spent.rows[0]) return reuse();
@@ -293,12 +307,12 @@ export async function assistantsOpen(schoolId: string): Promise<Open> {
   return { platform: rows[0]?.platform === true, school: rows[0]?.school === true, teachers: rows[0]?.teachers === true };
 }
 
-export type GrantRow = { grantId: string; userId: string; clientName: string; createdAt: string; lastUsedAt: string | null; calls30d: number };
+export type GrantRow = { grantId: string; userId: string; role: string; clientName: string; createdAt: string; lastUsedAt: string | null; calls30d: number; expiresAt: string; pausedAt: string | null; areas: string[] | null };
 // The grants still standing at a school: one person's own, or (for the office) everyone's.
 export async function standingGrants(schoolId: string, userId: string, everyone: boolean): Promise<GrantRow[]> {
   const { rows } = await withBackendConnection((db) =>
     db.query(
-      `select g.grant_id, g.user_id, g.client_name, g.created_at, g.last_used_at,
+      `select g.grant_id, g.user_id, g.role, g.client_name, g.created_at, g.last_used_at, g.expires_at, g.paused_at, g.areas,
               (select count(*)::int from mcp_calls c where c.grant_id = g.grant_id and c.created_at > now() - interval '30 days') as calls
          from mcp_grants g
         where g.school_id = $1 and g.revoked_at is null and g.expires_at > now() and (g.user_id = $2 or $3)
@@ -309,10 +323,14 @@ export async function standingGrants(schoolId: string, userId: string, everyone:
   return rows.map((r) => ({
     grantId: String(r.grant_id),
     userId: String(r.user_id),
+    role: String(r.role),
     clientName: String(r.client_name),
     createdAt: new Date(r.created_at).toISOString(),
     lastUsedAt: r.last_used_at ? new Date(r.last_used_at).toISOString() : null,
     calls30d: Number(r.calls),
+    expiresAt: new Date(r.expires_at).toISOString(),
+    pausedAt: r.paused_at ? new Date(r.paused_at).toISOString() : null,
+    areas: (r.areas as string[] | null) ?? null,
   }));
 }
 
@@ -351,6 +369,72 @@ export async function disconnect(grantId: string, by: { userId: string; schoolId
     await revokeGrant(db, grantId, own ? 'person' : 'office', by.userId);
     return true;
   });
+}
+
+// Per-connection controls (C625): pause and resume, an earlier end date, and the parts of the school a connection may
+// see. The person's own connection, or, for the principal and the office, any of their school's. A pause is not an end:
+// the grant and its refresh tokens stay. An end date only ever brings the end closer, and never earlier than tomorrow.
+export type ConnectionChange =
+  | { kind: 'pause' }
+  | { kind: 'resume' }
+  | { kind: 'end'; date: string } // YYYY-MM-DD, a school day in India
+  | { kind: 'areas'; areas: string[] | null };
+export type ConnectionResult =
+  | { ok: true; before: { pausedAt: string | null; expiresAt: string; areas: string[] | null }; after: { pausedAt: string | null; expiresAt: string; areas: string[] | null } }
+  | { ok: false; error: 'not_found' | 'bad_date' | 'bad_areas' };
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+export async function changeConnection(grantId: string, by: { userId: string; schoolId: string; office: boolean }, change: ConnectionChange, allowedAreas: (role: string) => readonly string[]): Promise<ConnectionResult> {
+  if (!/^[0-9a-f-]{36}$/.test(grantId)) return { ok: false, error: 'not_found' };
+  return withBackendConnection(async (db) => {
+    await db.query('begin');
+    try {
+      const g = (await db.query(`select user_id, school_id, role, paused_at, expires_at, areas from mcp_grants where grant_id = $1 and revoked_at is null and expires_at > now() for update`, [grantId])).rows[0];
+      if (!g || g.school_id !== by.schoolId || (g.user_id !== by.userId && !by.office)) {
+        await db.query('rollback');
+        return { ok: false, error: 'not_found' } as const;
+      }
+      const snap = (r: Record<string, unknown>) => ({ pausedAt: r.paused_at ? new Date(r.paused_at as string).toISOString() : null, expiresAt: new Date(r.expires_at as string).toISOString(), areas: (r.areas as string[] | null) ?? null });
+      const before = snap(g);
+      if (change.kind === 'pause') await db.query(`update mcp_grants set paused_at = coalesce(paused_at, now()) where grant_id = $1`, [grantId]);
+      else if (change.kind === 'resume') await db.query(`update mcp_grants set paused_at = null where grant_id = $1`, [grantId]);
+      else if (change.kind === 'end') {
+        // The end of that day in India (UTC+5:30, no daylight saving), from tomorrow on, and only earlier than now.
+        if (!DATE.test(change.date)) { await db.query('rollback'); return { ok: false, error: 'bad_date' } as const; }
+        const ok = (await db.query(
+          `with d as (select (($2::date + 1)::timestamp at time zone 'Asia/Kolkata') as at)
+           update mcp_grants g set expires_at = d.at from d
+            where g.grant_id = $1 and d.at > (((now() at time zone 'Asia/Kolkata')::date + 1)::timestamp at time zone 'Asia/Kolkata') and d.at <= g.expires_at
+           returning 1`,
+          [grantId, change.date]
+        )).rows[0];
+        if (!ok) { await db.query('rollback'); return { ok: false, error: 'bad_date' } as const; }
+      } else {
+        const allowed = new Set(allowedAreas(String(g.role)));
+        const asked = change.areas === null ? null : [...new Set(change.areas)];
+        if (asked !== null && (asked.length < 1 || !asked.every((a) => allowed.has(a)))) { await db.query('rollback'); return { ok: false, error: 'bad_areas' } as const; }
+        // Every part the role allows, chosen one by one, is the same as no limit.
+        const everything = asked !== null && asked.length === allowed.size;
+        await db.query(`update mcp_grants set areas = $2 where grant_id = $1`, [grantId, asked === null || everything ? null : asked]);
+      }
+      const after = snap((await db.query(`select paused_at, expires_at, areas from mcp_grants where grant_id = $1`, [grantId])).rows[0]);
+      await db.query('commit');
+      return { ok: true, before, after } as const;
+    } catch (err) {
+      await db.query('rollback').catch(() => {});
+      throw err;
+    }
+  });
+}
+
+// The end date a person may pick, in India's calendar: from tomorrow, and not past the day before the grant's own end
+// (an end date is the end of that day, and a connection's end is never moved later).
+const DAY = 86_400_000;
+const IST = 19_800_000;
+const istDay = (ms: number) => new Date(ms + IST).toISOString().slice(0, 10);
+export function endRange(expiresAt: string, now = Date.now()) {
+  const last = istDay(new Date(expiresAt).getTime() - DAY);
+  const first = istDay(now + DAY);
+  return { endsOn: istDay(new Date(expiresAt).getTime() - 1), endMin: first, endMax: last >= first ? last : null };
 }
 
 // Whether the school's teachers may connect an assistant (the principal's choice). Off stops every teacher's grant at

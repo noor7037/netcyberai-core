@@ -1316,9 +1316,11 @@ const mcpAssistants = async (page) => {
   await mcpOn();
   const people = [[MCP_GRANTS[0], PEOPLE.principal, 'principal'], [MCP_GRANTS[1], PEOPLE.office, 'school_admin']];
   for (const [id, who, role] of people) {
+    // C625: the principal's own connection is paused and limited to three parts of the school.
+    const own = id === MCP_GRANTS[0];
     await db.pg.query(
-      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now()) on conflict do nothing`,
-      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT]
+      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at, paused_at, areas) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now(), $7, $8) on conflict do nothing`,
+      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT, own ? new Date().toISOString() : null, own ? ['students', 'attendance', 'fees'] : null]
     );
   }
   // C622: a few made-up lookups, so the Activity list has rows (one refused).
@@ -1338,6 +1340,10 @@ const mcpAssistants = async (page) => {
   // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
   await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
   await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
+  // C625: the paused connection's controls, opened.
+  await page.locator('[data-connection-paused]').waitFor({ timeout: 20000 });
+  await page.locator(`[data-connection-controls="${MCP_GRANTS[0]}"] button[aria-expanded]`).click();
+  await page.locator('[data-connection-area]').first().waitFor({ timeout: 20000 });
 };
 // C623: two changes waiting for the principal (one from a connected assistant's kind of work), so the top bar shows
 // "2 changes to check" on every screen; it opens the list on Ask.
@@ -1354,6 +1360,22 @@ const changesWaiting = async (page) => {
 };
 const changesOff = async () => {
   await db.pg.query(`delete from agent_requests where request_id = any($1::uuid[])`, [CHANGES]);
+};
+// C624: the change timeline on Ask, with a class-teacher change made by hand, and its Undo opened inline.
+const undoTimeline = async (page) => {
+  const { rows } = await db.pg.query(`select c.class_id, c.name, (select user_id from users where school_id = $1 and role = 'teacher' and is_active order by user_id limit 1) as teacher from classes c where c.school_id = $1 order by c.name limit 1`, [SCHOOL]);
+  const c = rows[0];
+  await db.pg.query(`update classes set class_teacher_id = $2 where school_id = $1 and class_id = $3`, [SCHOOL, c.teacher, c.class_id]);
+  await db.pg.query(
+    `insert into audit_log (school_id, actor_user_id, actor_role, event_action, target_type, target_id, before_state, after_state) values ($1, $2, 'principal', 'class.class_teacher', 'classes', $3, '{"class_teacher_id": null}', $4)`,
+    [SCHOOL, PEOPLE.principal.sub, c.class_id, JSON.stringify({ class_teacher_id: c.teacher })]
+  );
+  await page.goto(new URL('/app/ask', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Undo this/ }).first().click();
+  await page.getByRole('button', { name: /Undo now/ }).waitFor({ timeout: 30000 });
+};
+const undoTimelineDone = async () => {
+  await db.pg.query(`delete from agent_requests where school_id = $1 and title like 'Undo:%'`, [SCHOOL]);
 };
 // C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
 const mcpConnectPick = async (page) => {
@@ -7638,6 +7660,7 @@ const SCREENS = [
   ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
   ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
   ['principal', 'app-changes-waiting', '/app/my-day', changesWaiting, changesOff],
+  ['principal', 'app-undo-timeline', '/app/ask', undoTimeline, undoTimelineDone],
   ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],

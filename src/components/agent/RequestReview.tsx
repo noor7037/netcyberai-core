@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { RequestView } from '@/lib/agent/requests';
 import { changeLine } from './change-text';
+import { UndoPanel } from './UndoPanel';
 import { agentWords } from './words';
 
 // One change request (C546): what will change in plain lines, "See it in the app first", and Go live. Going live runs
@@ -12,6 +13,7 @@ export function RequestReview({ initial, lang }: { initial: RequestView; lang: s
   const [r, setR] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [undoView, setUndoView] = useState<RequestView | null>(null);
 
   async function act(action: string) {
     setBusy(true);
@@ -24,7 +26,10 @@ export function RequestReview({ initial, lang }: { initial: RequestView; lang: s
         return;
       }
       if (action === 'undo') {
-        if (out.requestId) window.location.href = `/app/ask/${out.requestId}`;
+        if (out.instant && out.request) setUndoView(out.request);
+        else if (out.error === 'changed_since') setNote(w.undoChangedSince);
+        else if (out.error === 'not_yours_to_approve') setNote(w.undoNotYours);
+        else if (out.requestId) window.location.href = `/app/ask/${out.requestId}`;
         else setNote(String(out.say ?? w.failDone));
         return;
       }
@@ -108,7 +113,10 @@ export function RequestReview({ initial, lang }: { initial: RequestView; lang: s
           ))}
         </section>
       )}
-      {r.status === 'live' && (
+      {undoView && (
+        <UndoPanel prepared={undoView} lang={lang} onDone={(said, ok) => { setUndoView(null); if (said) setNote(said); if (ok) void fetch(`/api/app/agent/requests/${r.requestId}`).then((x) => (x.ok ? x.json() : null)).then((x) => x?.request && setR(x.request)); }} />
+      )}
+      {r.status === 'live' && !undoView && (
         <button type="button" disabled={busy} onClick={() => void act('undo')} className="min-h-[48px] rounded-lg border-2 border-slate/30 px-4 text-base text-slate disabled:opacity-50">
           {w.undo}
         </button>

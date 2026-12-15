@@ -29,6 +29,6 @@ export async function POST(req: NextRequest) {
         ? await refreshTokens({ refreshToken: f.get('refresh_token') ?? '', clientId: f.get('client_id') ?? '', origin })
         : null;
   if (!out) return fail('unsupported_grant_type');
-  if (!out.ok) return fail(out.error);
+  if (!out.ok) return fail(out.error, out.error === 'temporarily_unavailable' ? 503 : 400);
   return NextResponse.json(out.body, { headers: NO_STORE });
 }
