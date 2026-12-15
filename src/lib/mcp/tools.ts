@@ -253,12 +253,31 @@ export const CLOSED_WRITES: ReadonlySet<string> = new Set([
 // others (setup, attendance C550, staff, fees, exams, documents, compliance, students) stay closed, as does every
 // other role's assistant.
 export const SETTINGS_ROUTE = 'PUT settings/:moduleId';
-export const OPEN_SETTINGS: ReadonlySet<string> = new Set(['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions']);
-function settingsRefusal(role: string | undefined, step: { params?: Record<string, unknown> }): string | null {
+// Opened one at a time (founder, 2026-12-15; C627): a module with 'all', or only the fields named. Students: the ID card
+// design only (a picture, seen first on an ID card page); the family number format stays closed (it makes identifiers).
+// Staff presence stays closed: its absent marking feeds loss of pay (payroll/rules.ts).
+export const OPEN_SETTING_FIELDS: Readonly<Record<string, 'all' | readonly string[]>> = {
+  timetable: 'all',
+  recovery: 'all',
+  'early-warning': 'all',
+  'learning-genome': 'all',
+  admissions: 'all',
+  students: ['id_card_template'],
+};
+export const OPEN_SETTINGS: ReadonlySet<string> = new Set(Object.keys(OPEN_SETTING_FIELDS));
+export function settingsRefusal(role: string | undefined, step: { params?: Record<string, unknown>; body?: Record<string, unknown> }): string | null {
   if (role !== 'principal') return 'only a principal’s assistant may draft a module’s settings';
   const moduleId = step.params?.moduleId;
   if (typeof moduleId !== 'string' || !OPEN_SETTINGS.has(moduleId)) return `settings open to drafts: ${[...OPEN_SETTINGS].join(', ')}`;
-  return null;
+  const fields = OPEN_SETTING_FIELDS[moduleId];
+  if (fields === 'all') return null;
+  const set = step.body?.set;
+  const reset = step.body?.resetToDefault;
+  const keys = [...(set && typeof set === 'object' && !Array.isArray(set) ? Object.keys(set) : []), ...(Array.isArray(reset) ? reset.map(String) : [])];
+  if (set !== undefined && (typeof set !== 'object' || set === null || Array.isArray(set))) return 'set must be an object of field values';
+  if (reset !== undefined && !Array.isArray(reset)) return 'resetToDefault must be a list of fields';
+  const closed = keys.filter((k) => !fields.includes(k));
+  return closed.length ? `in ${moduleId} settings only these fields are open to drafts: ${fields.join(', ')}` : null;
 }
 export const ASSISTANT_WRITES: readonly CatalogEntry[] = CATALOG.filter((e) => e.method !== 'GET' && (e.tier === 1 || e.tier === 2) && !CLOSED_WRITES.has(e.id) && !CLOSED_NET.test(e.path));
 const WRITE_BY_ID = new Map(ASSISTANT_WRITES.map((e) => [e.id, e]));
@@ -267,7 +286,7 @@ export const assistantWrite = (route: string): CatalogEntry | null => {
   return e ? (WRITE_BY_ID.get(e.id) ?? null) : null;
 };
 
-const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you', ...(e.id === SETTINGS_ROUTE ? { only: { moduleId: [...OPEN_SETTINGS] } } : {}) });
+const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you', ...(e.id === SETTINGS_ROUTE ? { only: { moduleId: [...OPEN_SETTINGS], fields: OPEN_SETTING_FIELDS } } : {}) });
 export const writesFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
   claims?.role === 'teacher'
     ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id))
