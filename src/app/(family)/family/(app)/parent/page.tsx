@@ -42,7 +42,7 @@ import { readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { focusTimeLabel, parentFocus } from '@/lib/family/focus';
 import { focusOnPlay } from '@/lib/family/focus-play';
 import { parentHabit } from '@/lib/family/habit';
-import { consentsToRenew } from '@/lib/family/consent';
+import { answeredPurposes, consentsToRenew } from '@/lib/family/consent';
 import { familyPageRead, requireFamilyPage } from '@/lib/family/server';
 import { indiaDate } from '@/lib/time/india';
 import { familyStates } from '@/lib/family/states';
@@ -82,7 +82,7 @@ const AREA_KEYS: MessageKey[] = [
   'fam.school.title', 'fam.school.lead', 'fam.school.code', 'fam.school.another', 'fam.school.codeHelp', 'fam.school.connect', 'fam.school.badCode', 'fam.school.tooMany', 'fam.school.connected', 'fam.school.noChildren', 'fam.school.today', 'fam.school.homework', 'fam.school.homeworkNone', 'fam.school.homeworkDue', 'fam.school.homeworkDone', 'fam.school.notices', 'fam.school.noticesNone', 'fam.school.noticeSent', 'fam.school.events', 'fam.school.eventsNone', 'fam.school.eventCancelled', 'fam.school.timetable', 'fam.school.timetableNone', 'fam.school.results', 'fam.school.resultsNone', 'fam.school.resultPublished', 'fam.school.resultOverall', 'fam.school.resultRemark', 'fam.school.resultNotComplete', 'fam.rc.title', 'fam.rc.get', 'fam.rc.getFor', 'fam.rc.notYet', 'fam.w21m4.pb', 'fam.w21m4.mi', 'fam.marks.open', 'fam.marks.openSubject', 'fam.schoolProgress.open', 'fam.marks.timetable', 'fam.marks.timetableNone', 'fam.marks.seat', 'fam.school.pulse', 'fam.school.pulseNone', 'fam.school.pulseFor', 'fam.school.pulseUnderstood', 'fam.school.pulseNeedsHelp', 'fam.school.pulseAnswered', 'fam.school.pulseHelpNote', 'fam.school.pulseReadOnly', 'fam.school.pulseClosed', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none', 'fam.school.present', 'fam.school.due', 'fam.school.whichChild', 'fam.school.notLinked', 'fam.school.awaiting', 'fam.school.addChildFirst', 'fam.school.saveError', 'fam.school.saved', 'fam.school.save', 'fam.school.disconnect', 'fam.school.disconnectNote', 'fam.school.disconnectYes', 'fam.consent.more', 'fam.parent.withdrawNote',
   ...SCHOOL_CERTIFICATE_KEYS,
   'fam.school.title', 'fam.school.lead', 'fam.school.code', 'fam.school.another', 'fam.school.codeHelp', 'fam.school.connect', 'fam.school.badCode', 'fam.school.tooMany', 'fam.school.connected', 'fam.school.noChildren', 'fam.school.today', 'fam.school.homework', 'fam.school.homeworkNone', 'fam.school.homeworkDue', 'fam.school.homeworkDone', 'fam.school.notices', 'fam.school.noticesNone', 'fam.school.noticeSent', 'fam.school.events', 'fam.school.eventsNone', 'fam.school.eventCancelled', 'fam.school.timetable', 'fam.school.timetableNone', 'fam.school.results', 'fam.school.resultsNone', 'fam.school.resultPublished', 'fam.school.resultOverall', 'fam.school.resultRemark', 'fam.school.resultNotComplete', 'fam.rc.title', 'fam.rc.get', 'fam.rc.getFor', 'fam.rc.notYet', 'fam.marks.open', 'fam.marks.openSubject', 'fam.schoolProgress.open', 'fam.marks.timetable', 'fam.marks.timetableNone', 'fam.marks.seat', 'fam.school.pulse', 'fam.school.pulseNone', 'fam.school.pulseFor', 'fam.school.pulseUnderstood', 'fam.school.pulseNeedsHelp', 'fam.school.pulseAnswered', 'fam.school.pulseHelpNote', 'fam.school.pulseReadOnly', 'fam.school.pulseClosed', 'fam.school.mark.present', 'fam.school.mark.absent', 'fam.school.mark.late', 'fam.school.mark.leave', 'fam.school.mark.none', 'fam.school.present', 'fam.school.due', 'fam.school.whichChild', 'fam.school.notLinked', 'fam.school.awaiting', 'fam.school.addChildFirst', 'fam.school.saveError', 'fam.school.saved', 'fam.school.save', 'fam.school.disconnect', 'fam.school.disconnectNote', 'fam.school.disconnectYes', 'fam.consent.more', 'fam.parent.withdrawNote',
-  'fam.consent.short.study_core', 'fam.consent.short.english_programme', 'fam.consent.short.photo_input', 'fam.consent.short.voice_practice', 'fam.consent.short.offers',
+  'fam.consent.short.study_core', 'fam.consent.short.english_programme', 'fam.consent.short.photo_input', 'fam.consent.short.voice_practice', 'fam.consent.short.offers', 'fam.consent.short.school_link', 'fam.parent.needs.schoolLink', 'fam.parent.needs.yes', 'fam.parent.needs.notNow',
   'fam.parent.language', 'fam.parent.signOutTitle', 'fam.parent.signOut', 'fam.parent.signOutAll', 'fam.parent.deleteAccount', 'fam.parent.deleteAccountLead',
   'fam.parent.deleteAccountWord', 'fam.parent.deleteAccountYes', 'fam.consent.purpose.study_core', 'fam.class.label', 'fam.class.nursery', 'fam.class.lkg', 'fam.class.ukg', 'fam.common.cancel', 'fam.lang.label',
   ...SUBJECT_IDS.map((id) => `fam.subject.${id}` as MessageKey), 'fam.parent.ov.title', 'fam.parent.ov.from', 'fam.parent.ov.attendance', 'fam.parent.ov.attendanceNone', 'fam.parent.ov.fees', 'fam.parent.ov.feesNone', 'fam.parent.ov.results', 'fam.parent.ov.resultsNone', 'fam.parent.ov.homework', 'fam.parent.ov.homeworkNone',
@@ -183,6 +183,7 @@ export default async function FamilyParentPage() {
   const habit = switches && switchOn(switches, 'habit') ? await familyPageRead(page, (db) => Promise.all(page.children.map((c) => parentHabit(db, page.session.accountId, c.childId, indiaDate(), lang)))) : null;
   // Your school (C230-AA): each active link read as the guardian; a link the school has closed meanwhile is not shown.
   const links = await familyPageRead(page, (db) => activeLinks(db, page.session.accountId));
+  const schoolAnswered = links.length > 0 && (await familyPageRead(page, (db) => answeredPurposes(db, page.session.accountId))).has('school_link');
   // Children's own phones (M2b-2, C342).
   const phones = await familyPageRead(page, (db) => listChildPhones(db, page.session.accountId));
   const phoneLinking = !!switches && switchOn(switches, 'focus_lock');
@@ -284,6 +285,8 @@ export default async function FamilyParentPage() {
   const preparing = own.requests.filter((r) => r.status === 'received' || r.status === 'digitizing').length;
   if (!page.consents.study_core) needs.push({ kind: 'consent' });
   if (renew) needs.push({ kind: 'renew' });
+  // C617: a linked family is asked once, Yes / Not now, before the tutor uses school days and marks.
+  if (page.consents.study_core && links.length > 0 && !schoolAnswered) needs.push({ kind: 'school_link' });
   if (declined > 0) needs.push({ kind: 'requests_declined', n: declined });
   if (preparing > 0) needs.push({ kind: 'requests_open', n: preparing });
   for (const c of plans ?? []) if (c.linked && c.plan && !c.plan.followupAsked) needs.push({ kind: 'meeting', name: c.firstName });
@@ -295,6 +298,7 @@ export default async function FamilyParentPage() {
         photo={photo}
         voice={voice}
         offers={{ granted: page.consents.offers }}
+        schoolLink={links.length > 0 ? { granted: page.consents.school_link } : null}
         habit={habit}
         calm={calm}
         weeks={weeks}
