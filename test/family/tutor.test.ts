@@ -321,7 +321,8 @@ describe('the word (C375)', () => {
   // school pages; it is never shown to a person.
   // Machine addresses only, never words a person reads: a crawler's name, and OpenAI's sign-in return address for
   // assistants (docs/46 §2).
-  const ALLOWED = new Set(['src/app/robots.ts', 'src/lib/mcp/oauth.ts']);
+  // And the one place the assistants a person may connect are named, for the connect guide and buttons (C619).
+  const ALLOWED = new Set(['src/app/robots.ts', 'src/lib/mcp/oauth.ts', 'src/lib/mcp/assistant-names.ts']);
   it('"ChatGPT" appears nowhere in the product: screens, messages or code', () => {
     const root = path.resolve(__dirname, '../..');
     const found: string[] = [];
