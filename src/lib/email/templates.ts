@@ -13,8 +13,8 @@ import {
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
@@ -316,6 +316,25 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
             `<p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open it in the Control Plane</a></p>`
         ),
         text: `New support ticket from ${school}: ${category}\nOpen: ${link}`,
+      };
+    }
+    // To the principal each evening (C626): the school's day in the principal's language. The sections are already words (counts,
+    // class labels, the school's own terms); no student is named.
+    case 'evening_summary': {
+      const sections = Array.isArray(data.sections) ? (data.sections as { title?: unknown; lines?: unknown }[]) : [];
+      if (!sections.every((s) => typeof s.title === 'string' && Array.isArray(s.lines) && s.lines.every((l) => typeof l === 'string'))) throw new PermanentJobError('email data has bad sections');
+      const parts = sections.map((s) => ({ title: s.title as string, lines: s.lines as string[] }));
+      const link = (url: string, label: string) => `<a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(label)}</a>`;
+      const body = parts.map((s) => `<h3 style="margin:18px 0 6px;font-size:15px;color:#0b1f4d">${escapeHtml(s.title)}</h3><ul style="margin:0;padding-left:20px">${s.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`).join('');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(
+          `<p><strong>${escapeHtml(str(data, 'heading'))}</strong></p><p>${escapeHtml(str(data, 'intro'))}</p>${body}` +
+            `<p style="margin-top:20px">${link(str(data, 'myDayUrl'), str(data, 'openMyDay'))} &middot; ${link(str(data, 'summaryUrl'), str(data, 'openSummary'))}</p>` +
+            `<p style="color:#64748b;font-size:13px">${escapeHtml(str(data, 'footer'))}</p>`,
+          { automated: true }
+        ),
+        text: [str(data, 'heading'), str(data, 'intro'), ...parts.map((s) => `\n${s.title}\n${s.lines.map((l) => `- ${l}`).join('\n')}`), `\n${str(data, 'openMyDay')}: ${str(data, 'myDayUrl')}`, `${str(data, 'openSummary')}: ${str(data, 'summaryUrl')}`, `\n${str(data, 'footer')}`].join('\n'),
       };
     }
     // To a Family app parent (M2b-1, C305), queued by family.focus_sweep(): what happened to the Focus Lock on one of the
