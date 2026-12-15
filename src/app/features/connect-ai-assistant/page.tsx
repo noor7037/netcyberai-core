@@ -71,15 +71,7 @@ const faqs = [
   },
   {
     question: 'What can it never do?',
-    answer: 'Send WhatsApp messages, take or refund payments, mark the day’s attendance, change passwords, logins or consent, or read another school. Those stay with people in the school app.',
-  },
-  {
-    question: 'How do we disconnect?',
-    answer: 'Press Disconnect in AI assistants. The principal or office can disconnect anyone’s assistant, or switch assistants off for the whole school. It stops working on the very next question.',
-  },
-  {
-    question: 'Who pays for the AI?',
-    answer: 'The assistant runs on your own account and plan with its maker, so its questions use your plan, not SchoolingRoot’s AI.',
+    answer: 'Send WhatsApp messages, take or refund payments, mark the day’s attendance, change passwords, logins or consent, or read another school. Those stay with people in the school app. Press Disconnect in AI assistants to end a connection, or switch assistants off for the whole school; it stops on the very next question.',
   },
   {
     question: 'Can our school use it today?',

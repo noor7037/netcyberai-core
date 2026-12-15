@@ -9,10 +9,10 @@ const GPT = ASSISTANT_NAMES.openai;
 // systems already offer AI connectors (docs/49 §3).
 export const connectAiAssistantToSchoolDataSafely: BlogPost = {
   slug: 'connect-ai-assistant-to-school-data-safely',
-  title: `Connecting ${CLAUDE} or ${GPT} to School Data: 7 Questions to Ask`,
+  title: `Connecting ${CLAUDE} or ${GPT} to School Data: 7 Questions`,
   description: `Before a principal connects ${CLAUDE}, ${GPT} or any AI assistant to the school’s records, ask who signs in, what the AI company sees, and who approves changes.`,
   publishedOn: '2026-12-15',
-  answerFirst: `An AI assistant connected to school software through MCP (the Model Context Protocol) can answer a principal’s questions from the school’s own records. Before switching one on, ask seven things: who signs in, what the AI company receives, whether children’s names leave, how many rows one answer can carry, who approves a change, what teachers can see, and how to disconnect. A good connector answers each one plainly.`,
+  answerFirst: `An AI assistant connected to school software through MCP can answer a principal’s questions from the school’s own records. Before switching one on, ask seven things: who signs in, what the AI company receives, whether names leave, how much one answer carries, who approves changes, what teachers see, and how to disconnect.`,
   body: [
     {
       type: 'paragraph',
@@ -78,6 +78,10 @@ export const connectAiAssistantToSchoolDataSafely: BlogPost = {
     {
       question: `Is it safe to connect ${GPT} or ${CLAUDE} to student records?`,
       answer: 'It depends on the connector: who signs in, what leaves the school, and who approves changes. Use the seven questions above and ask to see a real answer as the assistant receives it.',
+    },
+    {
+      question: 'Can a teacher connect an assistant too?',
+      answer: 'That should be the principal’s choice. Ask whether teachers are off until the principal allows them, and whether each teacher then sees only their own classes.',
     },
     {
       question: 'Does the assistant learn from our school’s data?',
