@@ -230,9 +230,13 @@ describe('per-grant limits (test 8, through the door)', () => {
   it('the 31st call in a minute is refused with 429', async () => {
     const g = await grant(db);
     const token = await accessFor(g);
+    // The counter is per clock minute (the database's): start early in one, so a slow machine's 31 calls do not
+    // straddle two windows and pass as two half-full ones.
+    const sec = Number((await q(`select extract(second from now()) as s`))[0].s);
+    if (sec > 30) await new Promise((r) => setTimeout(r, (61 - sec) * 1000));
     for (let i = 0; i < 30; i++) expect((await mcp(rpc('tools/list', {}, i), token)).status).toBe(200);
     const over = await mcp(rpc('tools/list', {}, 31), token);
     expect(over.status).toBe(429);
     expect(over.headers.get('retry-after')).toBe('60');
-  });
+  }, 120_000);
 });

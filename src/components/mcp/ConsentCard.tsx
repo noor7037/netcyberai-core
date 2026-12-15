@@ -1,22 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { useStepUp } from '@/components/auth/StepUp';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { fill, type ConsentWords } from './mcp-words';
 
-// The staff MCP's consent (docs/45 §2): who asks, for which school, and what it can and cannot do. Allowing asks for
-// the authenticator again (step-up); the server checks everything once more before it makes the grant.
+// The staff MCP's consent (docs/45 §2): who asks, for which school, and what it can and cannot do. Allow is one tap
+// (C628); the server checks everything once more before it makes the grant, and emails the person that it did.
 export function ConsentCard({ w, client, school, role, query, drafts, local }: { w: ConsentWords; client: string; school: string; role: string; query: string; drafts: boolean; local: boolean }) {
-  const { stepUpFetch } = useStepUp();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const decide = async (decision: 'allow' | 'deny') => {
     setBusy(true);
     setFailed(false);
-    const res = await stepUpFetch('/api/oauth/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision, query }) }).catch(() => null);
+    const res = await fetch('/api/oauth/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision, query }) }).catch(() => null);
     const data = res ? ((await res.json().catch(() => null)) as { redirect?: string } | null) : null;
     if (res?.ok && data?.redirect) {
       window.location.href = data.redirect;
