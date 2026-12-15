@@ -150,6 +150,22 @@ describe('the school part of the Daily Brain', () => {
     await q(`insert into consent_ledger (school_id, student_id, purpose, granted, verification_method, notice_version) values ($1, $2, 'core_records', true, 'school_attested', 'v1')`, [A, S1]);
     expect(await brainFor()).not.toBeNull();
   });
+
+  it('reaches the tutor only after the parent says yes to school_link, once, and stops on a no (C617)', async () => {
+    const { requestStudyBrain } = await import('@/lib/family/school');
+    const { answeredPurposes, recordParentTap } = await import('@/lib/family/consent');
+    const { withFamilyContext } = await import('@/lib/auth/db');
+    const tap = (granted: boolean) => withFamilyContext(claims, (c) => recordParentTap(c, ACCOUNT, 'school_link', granted));
+    const answered = () => withFamilyContext(claims, (c) => answeredPurposes(c, ACCOUNT));
+    expect((await answered()).has('school_link')).toBe(false);
+    expect(await requestStudyBrain(claims, CHILD)).toBeNull();
+    await tap(true);
+    expect((await answered()).has('school_link')).toBe(true);
+    expect(await requestStudyBrain(claims, CHILD)).not.toBeNull();
+    await tap(false);
+    expect((await answered()).has('school_link')).toBe(true);
+    expect(await requestStudyBrain(claims, CHILD)).toBeNull();
+  });
 });
 
 describe('family.study_priorities', () => {
