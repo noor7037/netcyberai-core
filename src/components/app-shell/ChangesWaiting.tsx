@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useWords } from './Words';
 
-// C623: changes waiting for this person to check and make live, from the in-app assistant or a connected one (Claude,
-// ChatGPT). Shown in the top bar on every screen, only when there are some; it opens the list on Ask, where each one
+// C623: changes waiting for this person to check and make live, from the in-app assistant or a connected assistant.
+// Shown in the top bar on every screen, only when there are some; it opens the list on Ask, where each one
 // has its preview, Go live and, once live, Undo. Counted again on each new screen and when the tab comes back.
 export function ChangesWaiting() {
   const { tCount, lang } = useWords();
