@@ -100,10 +100,12 @@ describe('authorize: PKCE S256 required, return address matched exactly', () => 
 });
 
 describe('consent (D2): principal or office admin, authenticator, step-up, same site', () => {
-  it('refuses a teacher, an account without the authenticator, a missing step-up and another site; Cancel goes back with access_denied', async () => {
+  it('refuses a teacher, a missing step-up (with or without the authenticator) and another site; Cancel goes back with access_denied', async () => {
     const query = authorizeQuery(challengeOf(verifier()));
     expect((await consent(query, { token: await staffToken(TEACHER, 'teacher', A, M_TEACHER), stepUp: await stepUpFor(TEACHER) })).json.error).toBe('role');
-    expect((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1'), stepUp: await stepUpFor(PRINCIPAL) })).json.error).toBe('mfa');
+    // C619: without the authenticator app, the step-up (an emailed code) is the second factor; without it, no grant.
+    expect((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1') })).json.error).toBe('step_up_required');
+    expect(new URL((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1'), stepUp: await stepUpFor(PRINCIPAL) })).json.redirect).searchParams.get('code')).toBeTruthy();
     const noStep = await consent(query, { token: await staffToken() });
     expect(noStep.status).toBe(403);
     expect(noStep.json.error).toBe('step_up_required');
