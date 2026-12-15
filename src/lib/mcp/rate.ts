@@ -10,9 +10,13 @@ import { clientIp } from '@/lib/onboarding/intake';
 // per address on signed-in traffic would hold back every school together. Signed-in calls are limited per grant;
 // addresses only before sign-in (registration, the token endpoint, a call with no valid token), with room for one
 // assistant serving many schools.
+// Per grant, only tool calls count (C629): an assistant such as ChatGPT sends the protocol's own steps (initialize, the tool
+// list, notifications) around every call, and fires several calls at once, so 30 requests a minute stopped it mid-task.
+// The protocol steps have their own generous ceiling, which only a runaway client reaches.
 export const LIMITS = {
-  grantPerMinute: 30,
-  grantPerDay: 600,
+  grantPerMinute: 120,
+  grantPerDay: 5000,
+  grantProtocolPerMinute: 600,
   registerPerIpHour: 200,
   tokenPerIpMinute: 600,
   anonymousPerIpMinute: 300,
@@ -40,8 +44,18 @@ export function ipBucket(headers: Headers, purpose: string): string {
 
 export const grantBucket = (grantId: string, span: 'm' | 'd') => `grant:${grantId}:${span}`;
 
-// A signed-in call: within both of its grant's windows.
-export async function grantOverLimit(grantId: string): Promise<boolean> {
-  if (await overLimit(grantBucket(grantId, 'm'), 60, LIMITS.grantPerMinute)) return true;
-  return overLimit(grantBucket(grantId, 'd'), 86_400, LIMITS.grantPerDay);
+// A signed-in tool call: within both of its grant's windows. `calls` is how many tool calls the request carries.
+export async function grantOverLimit(grantId: string, calls = 1): Promise<boolean> {
+  let over = false;
+  for (let i = 0; i < calls; i++) {
+    if (await overLimit(grantBucket(grantId, 'm'), 60, LIMITS.grantPerMinute)) over = true;
+    else if (await overLimit(grantBucket(grantId, 'd'), 86_400, LIMITS.grantPerDay)) over = true;
+  }
+  return over;
 }
+
+// Any signed-in request, tool call or protocol step: the ceiling for a runaway client.
+export const grantProtocolOverLimit = (grantId: string) => overLimit(`grant:${grantId}:p`, 60, LIMITS.grantProtocolPerMinute);
+
+// Seconds until the current one-minute window ends (what Retry-After says).
+export const secondsToNextMinute = (now = Date.now()) => 60 - Math.floor((now / 1000) % 60);

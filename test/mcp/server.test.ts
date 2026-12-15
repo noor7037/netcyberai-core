@@ -227,16 +227,25 @@ describe('school_change_status: the change requests this connection drafted, rea
 });
 
 describe('per-grant limits (test 8, through the door)', () => {
-  it('the 31st call in a minute is refused with 429', async () => {
+  it('only tool calls count (C629): protocol steps pass; the 121st call in a minute gets a tool answer to wait, not a failure', async () => {
     const g = await grant(db);
     const token = await accessFor(g);
-    // The counter is per clock minute (the database's): start early in one, so a slow machine's 31 calls do not
-    // straddle two windows and pass as two half-full ones.
+    // Start early in a clock minute so the steps below stay in one window on a slow machine.
     const sec = Number((await q(`select extract(second from now()) as s`))[0].s);
-    if (sec > 30) await new Promise((r) => setTimeout(r, (61 - sec) * 1000));
-    for (let i = 0; i < 30; i++) expect((await mcp(rpc('tools/list', {}, i), token)).status).toBe(200);
-    const over = await mcp(rpc('tools/list', {}, 31), token);
-    expect(over.status).toBe(429);
-    expect(over.headers.get('retry-after')).toBe('60');
+    if (sec > 45) await new Promise((r) => setTimeout(r, (61 - sec) * 1000));
+    for (let i = 0; i < 40; i++) expect((await mcp(rpc('tools/list', {}, i), token)).status).toBe(200);
+    // 119 tool calls already counted this minute; the 120th still runs, the 121st is told to wait.
+    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 119)`, [`grant:${g}:m`]);
+    const ok = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 100), token);
+    expect(ok.status).toBe(200);
+    expect(ok.json.result.isError).toBeFalsy();
+    const over = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 101), token);
+    expect(over.status).toBe(200);
+    expect(over.json.id).toBe(101);
+    expect(over.json.result.isError).toBe(true);
+    expect(over.json.result.content[0].text).toMatch(/Wait \d+ seconds/);
+    expect(Number(over.headers.get('retry-after'))).toBeGreaterThan(0);
+    // The protocol steps are still answered.
+    expect((await mcp(rpc('tools/list', {}, 102), token)).status).toBe(200);
   }, 120_000);
 });

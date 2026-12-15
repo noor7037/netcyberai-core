@@ -8,7 +8,7 @@ import { signMcpDelegation, verifyMcpAccessToken } from '@/lib/auth/jwt';
 import { accessCookieOf } from '@/lib/auth/surfaces';
 import type { SessionClaims, SessionRole } from '@/lib/auth/types';
 import { liveGrant, PAUSED_MESSAGE, pausedOwner, publicOrigin, recordCall, resourceUrl } from './oauth';
-import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
+import { grantOverLimit, grantProtocolOverLimit, ipBucket, LIMITS, overLimit, secondsToNextMinute } from './rate';
 import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
 import { contextTool, draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
 import { instructionsFor, promptsFor } from './guide';
@@ -155,7 +155,18 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
     return unauthorized('invalid_token');
   }
   if (grant.userId !== token.userId || grant.tokenVersion !== token.tokenVersion) return unauthorized('invalid_token');
-  if (await grantOverLimit(token.grantId)) return slowDown();
+  if (await grantProtocolOverLimit(token.grantId)) return slowDown();
+  // Only tool calls count against the grant (C629). Over the limit, a single call gets an ordinary tool answer saying
+  // when to try again, so the assistant waits instead of reporting the connection as broken.
+  const messages = await req.clone().json().then((b: unknown) => (Array.isArray(b) ? b : [b]), () => []);
+  const calls = messages.filter((m) => (m as { method?: unknown })?.method === 'tools/call');
+  if (calls.length && (await grantOverLimit(token.grantId, calls.length))) {
+    const wait = secondsToNextMinute();
+    if (messages.length !== 1) return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers: { ...noStore, 'Retry-After': String(wait) } });
+    const id = (calls[0] as { id?: unknown }).id ?? null;
+    const text = `Too many requests from this connection just now. Wait ${wait} seconds, then try again with fewer calls at once.`;
+    return NextResponse.json({ jsonrpc: '2.0', id, result: { isError: true, content: [{ type: 'text', text }] } }, { status: 200, headers: { ...noStore, 'Retry-After': String(wait) } });
+  }
 
   const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
     sub: grant.userId,

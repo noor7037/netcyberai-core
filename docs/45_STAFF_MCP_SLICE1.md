@@ -159,8 +159,10 @@ The principal can see "what Claude looked up" from that log.
   plan allows it, a Vercel Firewall rate-limit rule handles this before our code runs. If it does not, a Postgres fixed window
   keyed by a hashed IP (registration: 10 per IP per day).
 - **After sign-in:** by grant, in Postgres. Each window is one `insert … on conflict do update … returning`:
-  - 30 tool calls a minute;
-  - 600 a day;
+  - 120 tool calls a minute (C629; was 30, which stopped ChatGPT mid-task);
+  - 5,000 tool calls a day (was 600);
+  - protocol steps (initialize, the tool list, notifications) do not count; their own ceiling is 600 a minute;
+  - over the limit, a single call gets a tool answer saying how long to wait, not an HTTP error;
   - 2 in flight at once (an advisory lock per grant).
 
 **Switches, using what exists:**
