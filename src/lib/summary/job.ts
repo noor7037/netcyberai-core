@@ -2,13 +2,14 @@ import { NO_PERSON } from '@/lib/auth/db';
 import { canWrite } from '@/lib/contracts/entitlements';
 import { loadEntitlements } from '@/lib/frameworks/entitlements';
 import { t, type Lang } from '@/lib/i18n';
-import { callAreas } from '@/lib/mcp/activity';
 import type { AsSchool } from '@/lib/jobs/school-context';
 import { schoolOfJob } from '@/lib/jobs/school-context';
 import type { JobHandler, JobQueue, Sql } from '@/lib/jobs/types';
 import { appUrl } from '@/lib/site-config';
 import { indiaDate } from '@/lib/time/india';
 import { buildEveningSummary, isEmptySummary, type AssistantDay } from './evening';
+import { assistantDay } from './assistants';
+export { assistantDay };
 import { dateWords, summarySections } from './words';
 
 // THE EVENING SUMMARY EMAIL (C626, summary.evening). Each evening at 19:00 in India the database queues one job a school
@@ -23,24 +24,6 @@ import { dateWords, summarySections } from './words';
 //     send-gate's outbox, for a principal with a verified number and consent.
 
 export const EVENING_JOB = 'summary.evening';
-
-// What the connected assistants looked up in the 24 hours before `now`, from mcp_calls (which only the backend role
-// reads): the count, how many were refused, and the areas of the school they touched. Never a question or an answer.
-export async function assistantDay(db: Sql, schoolId: string, now: Date): Promise<AssistantDay> {
-  const { rows } = await db.query(
-    `select c.routes, c.outcome
-       from mcp_calls c join mcp_grants g on g.grant_id = c.grant_id
-      where c.school_id = $1 and g.school_id = $1 and c.created_at > $2::timestamptz - interval '24 hours' and c.created_at <= $2::timestamptz`,
-    [schoolId, now.toISOString()]
-  );
-  const count = new Map<string, number>();
-  for (const r of rows) for (const a of callAreas((r.routes as string[] | null) ?? [])) count.set(a, (count.get(a) ?? 0) + 1);
-  return {
-    lookups: rows.length,
-    refused: rows.filter((r) => r.outcome === 'refused').length,
-    areas: [...count.entries()].sort((x, y) => y[1] - x[1]).map(([area, c]) => ({ area: area as AssistantDay['areas'][number]['area'], count: c })),
-  };
-}
 
 type Deps = {
   asSchool: AsSchool;

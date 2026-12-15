@@ -11,7 +11,7 @@ import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import { indiaDate } from '@/lib/time/india';
 import { buildEveningSummary, isEmptySummary, type EveningSummary } from '@/lib/summary/evening';
-import { assistantDay } from '@/lib/summary/job';
+import { assistantDay } from '@/lib/summary/assistants';
 import { dateWords, summarySections } from '@/lib/summary/words';
 
 // The evening summary (C626) for the principal and the office: the school's day as the 19:00 email says it, for today, counted now
