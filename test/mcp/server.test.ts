@@ -66,9 +66,17 @@ describe('the door (test 1): only an MCP access token for this address', () => {
     expect((await mcp(rpc('tools/list'), await accessFor(g2, PRINCIPAL, 7))).status).toBe(401);
   });
 
-  it('POST only: there is no stream (GET) and no session (DELETE)', async () => {
+  it('POST only: there is no stream (GET) and no session (DELETE); a browser is sent to the guide', async () => {
     const route = await import('@/app/api/mcp/route');
-    expect(Object.keys(route).filter((k) => /^[A-Z]+$/.test(k))).toEqual(['POST']);
+    expect(Object.keys(route).filter((k) => /^[A-Z]+$/.test(k)).sort()).toEqual(['GET', 'POST']);
+    const { NextRequest } = await import('next/server');
+    const get = (accept: string) => route.GET(new NextRequest('https://www.netcyberai.com/api/mcp', { headers: { accept, host: 'www.netcyberai.com' } }));
+    const page = get('text/html,application/xhtml+xml');
+    expect(page.status).toBe(303);
+    expect(page.headers.get('location')).toBe('https://www.netcyberai.com/app/help/connect-an-assistant');
+    const stream = get('text/event-stream');
+    expect(stream.status).toBe(405);
+    expect(stream.headers.get('allow')).toBe('POST');
   });
 
   it('tools: the reads are marked read only, the draft is not destructive; nothing approves', async () => {

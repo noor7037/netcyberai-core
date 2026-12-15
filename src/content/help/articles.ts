@@ -1,3 +1,4 @@
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 // Help Center guides (C129): one task per guide, 3 to 7 steps, written from
 // the screens as they are today. Button and field names are quoted exactly
 // as the screen shows them (the app's screens are in English, so the Hindi
@@ -7,6 +8,8 @@
 // HINDI_REVIEWED stays false, and every Hindi page says so, until Noor
 // approves it. test/help/help.test.ts checks every guide has both
 // languages, 3 to 7 steps, and related guides that exist.
+
+const GPT = ASSISTANT_NAMES.openai;
 
 export type HelpLang = 'en' | 'hi';
 export const HELP_LANGS: readonly HelpLang[] = ['en', 'hi'];
@@ -117,6 +120,30 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
     related: ['sign-in', 'forgot-password', 'raise-a-ticket'],
     keywords: ['2fa', 'mfa', 'totp', 'google authenticator', 'microsoft authenticator', 'qr', 'two step', 'security', 'सुरक्षा', 'ऑथेंटिकेटर'],
+  },
+  {
+    slug: 'connect-an-assistant',
+    category: 'account',
+    audience: 'office',
+    title: { en: `Connect Claude or ${GPT} to your school`, hi: `Claude या ${GPT} को अपने स्कूल से जोड़ें` },
+    summary: {
+      en: 'Paste one address into your assistant, sign in and approve. It can look things up and prepare changes; a person approves every change here.',
+      hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
+    },
+    steps: [
+      { en: 'First turn on the authenticator app in “My account”. A principal or office admin needs it to approve an assistant.', hi: 'पहले “My account” में authenticator ऐप चालू करें। असिस्टेंट को मंज़ूरी देने के लिए प्रिंसिपल या ऑफ़िस एडमिन को इसकी ज़रूरत होती है।' },
+      { en: 'Copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
+      { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
+      { en: 'Your assistant opens the SchoolingRoot sign-in. Sign in, type your authenticator code and press Approve.', hi: 'आपका असिस्टेंट SchoolingRoot साइन-इन खोलता है। साइन इन करें, authenticator कोड लिखें और Approve दबाएँ।' },
+      { en: 'It now shows under “Connected assistants” in “My account”. Disconnect it there at any time.', hi: 'अब यह “My account” में “Connected assistants” के नीचे दिखता है। वहाँ से इसे कभी भी हटा सकते हैं।' },
+    ],
+    tips: [
+      { en: 'Opening the address in a web browser brings you to this guide: it works only inside an assistant.', hi: 'यह पता वेब ब्राउज़र में खोलने पर यह गाइड खुलती है: यह केवल असिस्टेंट के अंदर काम करता है।' },
+      { en: 'Students appear to the assistant as codes, never by name.', hi: 'असिस्टेंट को छात्र कोड के रूप में दिखते हैं, नाम से कभी नहीं।' },
+    ],
+    start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
+    related: ['set-up-authenticator', 'sign-in'],
+    keywords: ['mcp', 'claude', GPT.toLowerCase(), 'connector', 'assistant', 'ai', 'connect', 'असिस्टेंट', 'कनेक्टर'],
   },
   {
     slug: 'send-staff-reset-code',
