@@ -1321,10 +1321,18 @@ const mcpAssistants = async (page) => {
       [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT]
     );
   }
-  await page.goto(new URL('/app/account?tab=security', page.url()).toString(), { waitUntil: 'networkidle' });
+  // C620: the AI assistants tab (Connect card, then the list).
+  await page.goto(new URL('/app/account?tab=assistants', page.url()).toString(), { waitUntil: 'networkidle' });
   await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-live]').waitFor({ timeout: 20000 });
   // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
   await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
+};
+// C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
+const mcpConnectPick = async (page) => {
+  await mcpAssistants(page);
+  await page.locator('[data-connect-start="openai"]').click();
+  await page.locator('[data-connect-steps="openai"]').waitFor({ timeout: 20000 });
 };
 const accountLeave = async (page) => {
   await clearLeave();
@@ -7601,7 +7609,8 @@ const SCREENS = [
   ['principal', 'app-settings-payments', '/app/settings', saveGatewayKeys, saveGatewayKeysDone],
   ['principal', 'app-account', '/app/account'],
   ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
-  ['principal', 'app-account-assistants', '/app/account', mcpAssistants, mcpOff],
+  ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
+  ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],
   ['principal', 'app-ticket-new', '/app/help/ticket/new'],
