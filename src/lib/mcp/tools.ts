@@ -478,7 +478,7 @@ export async function contextTool(ctx: { claims: SessionClaims; grantId: string 
 export async function saveDraft(
   claims: SessionClaims,
   grantId: string,
-  d: { title: string; summary: string | null; steps: string; tier: number; preview: string; hash: string }
+  d: { title: string; summary: string; steps: string; tier: number; preview: string; hash: string }
 ): Promise<string> {
   return mcpDraft.run('save', () =>
     withTenantContext(claims, async (db) => {

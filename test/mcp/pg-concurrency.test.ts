@@ -9,6 +9,10 @@ import { A, accessFor, grant, M_PRINCIPAL, PRINCIPAL, RESOURCE, seed } from './h
 // produce a race). Skipped unless MCP_PG_URL names an empty database on a throwaway cluster: run
 // `bash scripts/mcp_pg_concurrency.sh`, which makes one, runs this file and deletes it.
 //
+// Negative control (run by hand, not kept as a switch in product code): delete the `pg_advisory_xact_lock` line in
+// enterInFlight (src/lib/mcp/rate.ts) and the in-flight tests fail (seen: 6 admitted in a round, 22 running at once);
+// delete it in saveDraft (src/lib/mcp/tools.ts) and the save-step test fails (seen: 4 copies saved). Put them back.
+//
 // "Instances": INSTANCES separate copies of the app's modules (vi.resetModules), each with its own connection pool of
 // 10, as separate serverless instances have. Every call below runs on its own Postgres connection, at the same time.
 const URL = process.env.MCP_PG_URL;
@@ -191,4 +195,80 @@ describe.skipIf(!URL)('real PostgreSQL concurrency (C630)', () => {
       expect(new Set(ids)).toEqual(new Set([String(saved[0].request_id)]));
     }
   }, 120_000);
+
+  // Failure and clean-up (C630): an error after entry, a connection that dies holding the lock, and a save that fails
+  // after taking its lock leave no running slot, no half-saved request and no advisory lock behind.
+  const advisoryLocks = async () => Number((await q(`select count(*)::int n from pg_locks where locktype = 'advisory'`))[0].n);
+
+  it('an error after entry (the delegation cannot be signed) still gives the place back', async () => {
+    await q(`delete from mcp_rate_windows`);
+    const g = await grant({ pg: admin }, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read');
+    const token = await accessFor(g);
+    const secret = process.env.APP_SESSION_SECRET;
+    delete process.env.APP_SESSION_SECRET;
+    try {
+      const outcome = await instances[0]
+        .POST(
+          new NextRequest(RESOURCE, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18', authorization: `Bearer ${token}` },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list', arguments: {} } }),
+          })
+        )
+        .then(
+          (r) => `answered ${r.status}`,
+          (e: Error) => `threw ${e.message}`
+        );
+      expect(outcome).toMatch(/APP_SESSION_SECRET|answered 5/);
+    } finally {
+      process.env.APP_SESSION_SECRET = secret;
+    }
+    expect(await inFlightRows()).toBe(0);
+    expect(await advisoryLocks()).toBe(0);
+  }, 60_000);
+
+  it('a connection that dies while holding the entry lock releases it and leaves no row', async () => {
+    await q(`delete from mcp_rate_windows`);
+    const doomed = new Client({ connectionString: URL });
+    await doomed.connect();
+    doomed.on('error', () => {});
+    const prefix = `person:${A}:${PRINCIPAL}:f:`;
+    await doomed.query('begin');
+    await doomed.query(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [prefix]);
+    await doomed.query(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1 || 'doomed', now(), 1)`, [prefix]);
+    const pid = (await doomed.query('select pg_backend_pid() pid')).rows[0].pid;
+    // Another instance trying to enter now waits on the lock; the holder's backend is then killed mid-transaction.
+    const waiting = instances[1].rate.enterInFlight(who);
+    await sleep(200);
+    await q(`select pg_terminate_backend($1)`, [pid]);
+    const leave = await waiting;
+    expect(leave).not.toBeNull(); // admitted once the dead holder's transaction is rolled back
+    expect(await q(`select bucket from mcp_rate_windows where bucket = $1`, [`${prefix}doomed`])).toEqual([]);
+    await leave!();
+    expect(await inFlightRows()).toBe(0);
+    expect(await advisoryLocks()).toBe(0);
+  }, 60_000);
+
+  it('a save that fails after taking its lock saves nothing and frees the lock for the next identical save', async () => {
+    const g = await grant({ pg: admin }, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const claims = { sub: PRINCIPAL, role: 'principal', schoolId: A, membershipId: M_PRINCIPAL, tokenVersion: 0, aal: 'aal2', sessionId: g, impersonation: null, mcp: { grantId: g, scope: 'read draft', areas: [] } } as never;
+    const hash = 'f'.repeat(64);
+    const steps = JSON.stringify([{ endpoint: 'POST classes', body: { name: '9-Y', grade: '9', section: 'Y' } }]);
+    // An empty title breaks the table's check after the lock is taken and the duplicate check has run.
+    const bad = await Promise.allSettled(Array.from({ length: 5 }, (_, i) => instances[i % INSTANCES].tools.saveDraft(claims, g, { title: '', summary: 'A new section', steps, tier: 1, preview: '{}', hash })));
+    expect(bad.every((r) => r.status === 'rejected')).toBe(true);
+    expect(await q(`select request_id from agent_requests where mcp_grant_id = $1`, [g])).toEqual([]);
+    expect(await advisoryLocks()).toBe(0);
+    const started = Date.now();
+    const ids = await Promise.all(Array.from({ length: 5 }, (_, i) => instances[i % INSTANCES].tools.saveDraft(claims, g, { title: 'Add class 9-Y', summary: 'A new section', steps, tier: 1, preview: '{}', hash })));
+    expect(Date.now() - started).toBeLessThan(1_000); // nobody waited on a lock left behind
+    expect(new Set(ids).size).toBe(1);
+    expect(await q(`select count(*)::int n from agent_requests where mcp_grant_id = $1`, [g])).toEqual([{ n: 1 }]);
+    expect(await advisoryLocks()).toBe(0);
+  }, 60_000);
+
+  it('after everything above: no running slot, no advisory lock held anywhere', async () => {
+    expect(await inFlightRows()).toBe(0);
+    expect(await advisoryLocks()).toBe(0);
+  });
 });
