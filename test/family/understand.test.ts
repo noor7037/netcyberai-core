@@ -466,10 +466,14 @@ describe('the evidence gate', () => {
   it('the window, opened from the Study page, sends a scope that is not evidence (end to end)', async () => {
     const before = ai.calls.length;
     const { en } = await import('@/lib/i18n/messages/en');
+    const asked = async () => Number((await db.pg.query(`select coalesce(sum(asks), 0)::int n from content.topic_asks where class_level = 9 and subject = 'mathematics' and topic_key = '*'`)).rows[0].n);
+    const askedBefore = await asked();
     const ev = await events(await R.understand.POST(post('/api/family/understand', { kind: 'question', text: NOTHING, tutor: { subject: 'mathematics', where: { kind: 'study_subject', key: 'mathematics' } } }, jar)));
     expect(ev.filter((e) => e.t === 'block')).toEqual([]);
     expect(ev.at(-1)).toMatchObject({ t: 'refused', reason: 'not_found', message: en['fam.understand.noLesson'] });
     expect(ai.calls.length).toBe(before);
+    // The refusal is counted for the content factory (C634): the subject, no topic, and nothing about the child.
+    expect(await asked()).toBe(askedBefore + 1);
   });
 
   it('a scope carrying our own published lesson text (grounded) is answered from it', async () => {

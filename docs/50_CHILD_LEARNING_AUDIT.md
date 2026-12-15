@@ -217,12 +217,12 @@ Analytics and overlays later, only when a school asks.
 
 ---
 
-## 6. Founder decisions needed (Noor)
+## 6. Founder decisions (Noor, 2026-12-15)
 
-1. **Agree the four decisions in 12 §10**, including the first batch: recommended Class 10 Science chapters 1 and 9,
-   already drafted.
-2. **Ask a lawyer one question** before the library is sold at scale: may lessons in our own words, following NCERT's
-   chapter and topic order, be sold? (E11).
-3. **Confirm the MCP shape in §3.6:** the card is shown to every parent, a connection needs their consent, and the
-   library is readable only when signed in.
+1. **The four choices in 12 §10: agreed as recommended** (C631). First batch: Class 10 Science chapters 1 and 9.
+2. **A lawyer is asked** about selling lessons in our own words that follow NCERT's order (C632). Until then, every
+   word is our own and each version records its sources and rights basis.
+3. **The MCP shape in §3.6: agreed** (C633).
 4. **GAP 1 (retention)** stays open; nothing here needs it yet.
+
+Slice 2 (unmet demand) is C634.

@@ -28,6 +28,7 @@ import { withBrain } from './daily-brain';
 import { drawTutorLine } from './draw-templates';
 import { loadChildSettings, meaningLangOf } from './child-settings';
 import { questionLanguage, settingLang } from './question-language';
+import { oneAtATime } from './savepoint';
 
 // The Concept Resolver, "Understand" (docs/family-app/02 §4, 03 §6; M1-5, C251): a chapter, a topic or a typed
 // question in, typed blocks out, streamed one by one as each passes its checks.
@@ -170,6 +171,22 @@ export async function syllabusLine(db: Db, child: FamilyChild, input: { kind: 't
 function toPublic(b: Block, ctx: Seal, topicKey: string, subject: string): PublicBlock {
   if (b.type !== 'check' && b.type !== 'practice') return b;
   return { type: b.type, items: b.items.map((i) => sealItem(i, { accountId: ctx.accountId, childId: ctx.child.childId, topicKey, subject, kind: b.type as 'check' | 'practice' })) };
+}
+
+// Unmet demand (docs/50, C634): a refusal for want of a checked lesson is counted for the content factory by board,
+// class, subject, topic (or '*' when no syllabus topic was named), language and day. No child, account or words are
+// kept. Under its own savepoint, so a counting failure (or a database the migration has not reached) never costs the
+// child the answer they are being given.
+export async function countUnmetAsk(db: Db, child: FamilyChild, subject: string, topicKey: string | null): Promise<void> {
+  await oneAtATime(db, async () => {
+    await db.query('savepoint unmet_ask');
+    try {
+      await db.query(`select content.count_unmet_ask($1, $2, $3, $4, $5)`, [syllabusBoardOf(child), child.classLevel, subject, topicKey ?? '*', child.language === 'hi' ? 'hi' : 'en']);
+      await db.query('release savepoint unmet_ask');
+    } catch {
+      await db.query('rollback to savepoint unmet_ask').catch(() => {});
+    }
+  });
 }
 
 // A complete response from the shared library for this child's class, language and style, as the events the phone
@@ -466,6 +483,7 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
       return null;
     }
     if (checkedOnly) {
+      await countUnmetAsk(db, child, line.subject, line.key);
       emit({ t: 'refused', reason: 'not_ready', message: ctx.refusalWords('fam.understand.notReady') });
       return null;
     }
@@ -510,6 +528,8 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   if (evidence && evidence.length === 0) {
     const card = line ? await libraryEvents(db, ctx, line, prompt.version) : null;
     const then: ResolverEvent[] = card ?? [{ t: 'refused', reason: 'not_found', message: ctx.refusalWords('fam.understand.noLesson') }];
+    const askedSubject = line?.subject ?? known ?? tab;
+    if (!card && askedSubject) await countUnmetAsk(db, child, askedSubject, line?.key ?? null);
     // A typed question is safety-checked first, so an unsafe one still gets the trusted-adult words (C314), never
     // "no lesson". The check is an outbound call, so it is not made here: the caller makes it once this transaction has
     // ended (settleNoLesson), and no database connection is held while it waits.
