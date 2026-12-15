@@ -158,12 +158,48 @@ The principal can see "what Claude looked up" from that log.
 - **Before sign-in** (the DCR, authorize and token endpoints, and MCP requests without a valid bearer): by IP. Where the hosting
   plan allows it, a Vercel Firewall rate-limit rule handles this before our code runs. If it does not, a Postgres fixed window
   keyed by a hashed IP (registration: 10 per IP per day).
-- **After sign-in:** by grant, in Postgres. Each window is one `insert … on conflict do update … returning`:
-  - 120 tool calls a minute (C629; was 30, which stopped ChatGPT mid-task);
-  - 5,000 tool calls a day (was 600);
-  - protocol steps (initialize, the tool list, notifications) do not count; their own ceiling is 600 a minute;
-  - over the limit, a single call gets a tool answer saying how long to wait, not an HTTP error;
-  - 2 in flight at once (an advisory lock per grant).
+- **After sign-in (C629, C630):** only tool calls count. All layers are fixed windows in `mcp_rate_windows`, counted
+  together in one statement per call (`toolCallOver` in `src/lib/mcp/rate.ts`):
+
+  | Layer | Key | Limit | Env override |
+  |---|---|---:|---|
+  | Person burst | school + user, 5 s | 15 | `MCP_LIMIT_PERSON_BURST` |
+  | Person minute | school + user | 120 | `MCP_LIMIT_PERSON_PER_MINUTE` |
+  | Person day | school + user | 5,000 | `MCP_LIMIT_PERSON_PER_DAY` |
+  | Person in flight | school + user, one-minute row | 5 | `MCP_LIMIT_PERSON_IN_FLIGHT` |
+  | School minute | school | 300 | `MCP_LIMIT_SCHOOL_PER_MINUTE` |
+  | Service minute | everything | 1,200 | `MCP_LIMIT_SERVICE_PER_MINUTE` |
+  | Drafts | grant, day | 40 | — |
+  | Fault tickets | grant, day | 3 | — |
+  | Protocol steps (initialize, tool list, notifications) | grant, minute | 600 | — |
+
+  - An override must be a whole number from 1 to 100,000, or it is ignored; deleting the variable restores the default.
+  - Over a limit, a single call gets an ordinary tool answer: "Nothing was run … wait N seconds", plus `Retry-After`
+    with the seconds left in that window. A batch gets HTTP 429 with the same header. A refused call is recorded in
+    `mcp_calls` as `refused`, with no routes.
+  - A process that dies mid-call leaks its in-flight count for at most the rest of that minute.
+  - Writes: an assistant only drafts. A draft sent again (same grant, same `diff_hash`, still `ready`, within 15 minutes)
+    returns the same request. The server never retries anything itself; the guide tells the assistant to wait the given
+    seconds, then send the same call again.
+
+**Operations (C630).** Every MCP request writes one `mcp.request` log line: request id, school id, grant id, JSON-RPC
+methods, tool names, status, ms, and `limited` and `wait` when held. It never carries arguments, answers, names or
+tokens. Per-call figures are in `mcp_calls`:
+
+```sql
+-- calls per minute, refusals and latency, last hour
+select date_trunc('minute', created_at) m, count(*) calls, count(*) filter (where outcome = 'refused') refused,
+       percentile_cont(0.95) within group (order by ms) p95, percentile_cont(0.99) within group (order by ms) p99
+from mcp_calls where created_at > now() - interval '1 hour' group by 1 order by 1 desc;
+-- error rate per tool and route, last day
+select tool, unnest(coalesce(nullif(routes, '{}'), array['-'])) route, count(*) n, count(*) filter (where outcome = 'failed') failed
+from mcp_calls where created_at > now() - interval '1 day' group by 1, 2 order by failed desc, n desc;
+```
+
+**Rollback.**
+- To loosen or tighten one layer, set its `MCP_LIMIT_*` variable in Vercel and redeploy; delete it to go back.
+- To undo C630 entirely, revert its commit; C629's per-grant 120 a minute comes back.
+- No migration is involved: the layers reuse `mcp_rate_windows`.
 
 **Switches, using what exists:**
 - **Global:** `control.settings` key `mcp.enabled`. Anything but `on` reads as off, as testing mode does.

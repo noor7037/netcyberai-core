@@ -16,6 +16,9 @@ import { A, accessFor, B, B_PRINCIPAL, CLASS_B, CLIENT, grant, M_B_PRINCIPAL, M_
 let db: any;
 const q = async (sql: string, params: unknown[] = []) => (await db.pg.query(sql, params)).rows;
 
+// These tests fire many calls in a few seconds; the person's burst limit (C630) is tested in oauth-bridge and server.
+process.env.MCP_LIMIT_PERSON_BURST = '10000';
+process.env.MCP_LIMIT_PERSON_PER_MINUTE = '10000';
 beforeAll(async () => {
   db = await startHarnessDb({ port: 0 });
   setEnv(db.url);
@@ -62,6 +65,19 @@ describe('a draft (acceptance 1, 2)', () => {
     // The call is recorded with its routes, never its words.
     const rec = await q(`select tool, routes, outcome from mcp_calls where grant_id = $1`, [g]);
     expect(rec).toEqual([{ tool: 'school_draft_change', routes: ['POST classes'], outcome: 'ok' }]);
+  });
+
+  it('the same draft sent again (a retry) is the same request, never a second copy to approve (C630)', async () => {
+    const g = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const token = await accessFor(g);
+    const first = await call('school_draft_change', addClass('6-R'), token);
+    const again = await call('school_draft_change', addClass('6-R'), token);
+    expect(first.ok && again.ok).toBe(true);
+    expect(again.approve_url).toBe(first.approve_url);
+    expect(await q(`select count(*)::int n from agent_requests where mcp_grant_id = $1`, [g])).toEqual([{ n: 1 }]);
+    // A different change is its own request.
+    const other = await call('school_draft_change', addClass('6-S'), token);
+    expect(other.approve_url).not.toBe(first.approve_url);
   });
 
   it('never sends a student’s name back, even for a change to that student', async () => {

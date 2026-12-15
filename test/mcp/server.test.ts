@@ -227,25 +227,39 @@ describe('school_change_status: the change requests this connection drafted, rea
 });
 
 describe('per-grant limits (test 8, through the door)', () => {
-  it('only tool calls count (C629): protocol steps pass; the 121st call in a minute gets a tool answer to wait, not a failure', async () => {
+  it('only tool calls count (C629, C630): protocol steps pass; over the minute the call gets a tool answer to wait, not a failure', async () => {
     const g = await grant(db);
     const token = await accessFor(g);
-    // Start early in a clock minute so the steps below stay in one window on a slow machine.
-    const sec = Number((await q(`select extract(second from now()) as s`))[0].s);
-    if (sec > 45) await new Promise((r) => setTimeout(r, (61 - sec) * 1000));
+    await q(`delete from mcp_rate_windows`);
     for (let i = 0; i < 40; i++) expect((await mcp(rpc('tools/list', {}, i), token)).status).toBe(200);
-    // 119 tool calls already counted this minute; the 120th still runs, the 121st is told to wait.
-    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 119)`, [`grant:${g}:m`]);
+    const minute = `person:${A}:${PRINCIPAL}:m`;
+    const seed = (n: number) => q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), $2) on conflict (bucket, window_start) do update set hits = $2`, [minute, n]);
+    await seed(118);
     const ok = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 100), token);
     expect(ok.status).toBe(200);
     expect(ok.json.result.isError).toBeFalsy();
+    await seed(120);
     const over = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 101), token);
     expect(over.status).toBe(200);
     expect(over.json.id).toBe(101);
     expect(over.json.result.isError).toBe(true);
-    expect(over.json.result.content[0].text).toMatch(/Wait \d+ seconds/);
+    expect(over.json.result.content[0].text).toMatch(/^Nothing was run: .* Wait \d+ seconds/);
     expect(Number(over.headers.get('retry-after'))).toBeGreaterThan(0);
-    // The protocol steps are still answered.
+    // A refused call is on the record as refused, with no routes.
+    expect((await q(`select outcome, routes from mcp_calls where grant_id = $1 order by created_at desc limit 1`, [g]))[0]).toEqual({ outcome: 'refused', routes: [] });
+    // The protocol steps are still answered, and the in-flight count came back down.
     expect((await mcp(rpc('tools/list', {}, 102), token)).status).toBe(200);
+    expect(Number((await q(`select coalesce(sum(hits), 0)::int n from mcp_rate_windows where bucket = $1`, [`person:${A}:${PRINCIPAL}:f`]))[0].n)).toBe(0);
   }, 120_000);
+
+  it('a sixth call while five are running is told to wait, and nothing runs', async () => {
+    const g = await grant(db);
+    const token = await accessFor(g);
+    await q(`delete from mcp_rate_windows`);
+    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 5)`, [`person:${A}:${PRINCIPAL}:f`]);
+    const held = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 7), token);
+    expect(held.json.result.isError).toBe(true);
+    expect(held.json.result.content[0].text).toMatch(/already running/);
+    expect(Number((await q(`select hits from mcp_rate_windows where bucket = $1`, [`person:${A}:${PRINCIPAL}:f`]))[0].hits)).toBe(5);
+  });
 });

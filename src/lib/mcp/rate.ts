@@ -10,18 +10,38 @@ import { clientIp } from '@/lib/onboarding/intake';
 // per address on signed-in traffic would hold back every school together. Signed-in calls are limited per grant;
 // addresses only before sign-in (registration, the token endpoint, a call with no valid token), with room for one
 // assistant serving many schools.
-// Per grant, only tool calls count (C629): an assistant such as ChatGPT sends the protocol's own steps (initialize, the tool
-// list, notifications) around every call, and fires several calls at once, so 30 requests a minute stopped it mid-task.
-// The protocol steps have their own generous ceiling, which only a runaway client reaches.
+// Signed-in tool calls (C629, C630) are limited in layers, all fixed windows counted in one statement:
+//   - the person (one principal, across their assistants): a burst of 15 in 5 seconds, 120 a minute, 5,000 a day,
+//     and 5 calls in flight at once;
+//   - the school (every person and assistant together): 300 a minute;
+//   - the whole service (every school): 1,200 a minute, so one busy school cannot starve the database (60 connections);
+//   - per tool: drafts 40 a day per grant, fault tickets 3 a day per grant (below and in faults.ts).
+// Only tool calls count. The protocol's own steps (initialize, the tool list, notifications), which an assistant such as
+// ChatGPT sends around every call, have their own ceiling per grant that only a runaway client reaches.
 export const LIMITS = {
-  grantPerMinute: 120,
-  grantPerDay: 5000,
+  personBurst: 15,
+  personBurstSeconds: 5,
+  personPerMinute: 120,
+  personPerDay: 5000,
+  personInFlight: 5,
+  schoolPerMinute: 300,
+  servicePerMinute: 1200,
   grantProtocolPerMinute: 600,
   registerPerIpHour: 200,
   tokenPerIpMinute: 600,
   anonymousPerIpMinute: 300,
   draftsPerGrantDay: 40,
 } as const;
+
+// Each tool-call limit can be changed without a code change (C630): MCP_LIMIT_<NAME> in the environment, for example
+// MCP_LIMIT_PERSON_PER_MINUTE=180, read on every call. A value that is not a whole number from 1 to 100,000 is ignored,
+// so a typo never removes a limit. Rollback: delete the variable.
+type Tunable = 'personBurst' | 'personPerMinute' | 'personPerDay' | 'personInFlight' | 'schoolPerMinute' | 'servicePerMinute';
+export function limit(name: Tunable): number {
+  const raw = process.env[`MCP_LIMIT_${name.replace(/[A-Z]/g, (c) => `_${c}`).toUpperCase()}`];
+  const n = Number(raw);
+  return raw && Number.isInteger(n) && n >= 1 && n <= 100_000 ? n : LIMITS[name];
+}
 
 export async function overLimit(bucket: string, windowSeconds: number, limit: number): Promise<boolean> {
   const { rows } = await withBackendConnection((db) =>
@@ -44,18 +64,59 @@ export function ipBucket(headers: Headers, purpose: string): string {
 
 export const grantBucket = (grantId: string, span: 'm' | 'd') => `grant:${grantId}:${span}`;
 
-// A signed-in tool call: within both of its grant's windows. `calls` is how many tool calls the request carries.
-export async function grantOverLimit(grantId: string, calls = 1): Promise<boolean> {
-  let over = false;
-  for (let i = 0; i < calls; i++) {
-    if (await overLimit(grantBucket(grantId, 'm'), 60, LIMITS.grantPerMinute)) over = true;
-    else if (await overLimit(grantBucket(grantId, 'd'), 86_400, LIMITS.grantPerDay)) over = true;
+export type Who = { grantId: string; userId: string; schoolId: string };
+export type Layer = 'burst' | 'minute' | 'day' | 'school' | 'service';
+
+// One statement counts a tool call in every layer and returns the first layer it is over, or null. A refused call is
+// still counted, as before (C629): a client that keeps knocking stays held back.
+export async function toolCallOver(who: Who): Promise<{ layer: Layer; wait: number } | null> {
+  const person = `person:${who.schoolId}:${who.userId}`;
+  const layers: { layer: Layer; bucket: string; seconds: number; limit: number }[] = [
+    { layer: 'burst', bucket: `${person}:b`, seconds: LIMITS.personBurstSeconds, limit: limit('personBurst') },
+    { layer: 'minute', bucket: `${person}:m`, seconds: 60, limit: limit('personPerMinute') },
+    { layer: 'day', bucket: `${person}:d`, seconds: 86_400, limit: limit('personPerDay') },
+    { layer: 'school', bucket: `school:${who.schoolId}:m`, seconds: 60, limit: limit('schoolPerMinute') },
+    { layer: 'service', bucket: 'service:m', seconds: 60, limit: limit('servicePerMinute') },
+  ];
+  const { rows } = await withBackendConnection((db) =>
+    db.query(
+      `insert into mcp_rate_windows (bucket, window_start, hits)
+       select b, to_timestamp(floor(extract(epoch from now()) / w) * w), 1 from unnest($1::text[], $2::int[]) as t(b, w)
+       on conflict (bucket, window_start) do update set hits = mcp_rate_windows.hits + 1
+       returning bucket, hits, extract(epoch from window_start)::bigint as starts`,
+      [layers.map((l) => l.bucket), layers.map((l) => l.seconds)]
+    )
+  );
+  const now = Date.now() / 1000;
+  for (const l of layers) {
+    const r = rows.find((x) => x.bucket === l.bucket);
+    if (r && Number(r.hits) > l.limit) return { layer: l.layer, wait: Math.max(1, Math.ceil(Number(r.starts) + l.seconds - now)) };
   }
-  return over;
+  return null;
 }
 
-// Any signed-in request, tool call or protocol step: the ceiling for a runaway client.
+// Calls in flight for one person (C630): counted up on entry and down on the way out, in a one-minute row so a process
+// that dies mid-call leaks its count for at most a minute. Null when the person already has the limit in flight.
+export async function enterInFlight(who: Who): Promise<(() => Promise<void>) | null> {
+  const bucket = `person:${who.schoolId}:${who.userId}:f`;
+  const { rows } = await withBackendConnection((db) =>
+    db.query(
+      `insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 1)
+       on conflict (bucket, window_start) do update set hits = mcp_rate_windows.hits + 1
+       returning hits, window_start`,
+      [bucket]
+    )
+  );
+  const start = rows[0].window_start as Date;
+  const leave = async () => {
+    await withBackendConnection((db) => db.query(`update mcp_rate_windows set hits = greatest(hits - 1, 0) where bucket = $1 and window_start = $2`, [bucket, start])).catch(() => {});
+  };
+  if (Number(rows[0].hits) > limit('personInFlight')) {
+    await leave();
+    return null;
+  }
+  return leave;
+}
+
 export const grantProtocolOverLimit = (grantId: string) => overLimit(`grant:${grantId}:p`, 60, LIMITS.grantProtocolPerMinute);
 
-// Seconds until the current one-minute window ends (what Retry-After says).
-export const secondsToNextMinute = (now = Date.now()) => 60 - Math.floor((now / 1000) % 60);

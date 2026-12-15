@@ -412,9 +412,18 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   }
   if (run.tier === 0 || run.changes.length === 0) return { ok: false as const, error: 'these steps would change nothing; nothing was saved', routes };
 
+  // Idempotent (C630): the same draft from the same connection, still waiting, within 15 minutes, is that request again;
+  // an assistant that retries after a timeout or a "wait" answer never leaves two copies to approve.
   const requestId = await mcpDraft.run('save', () =>
-    withTenantContext(ctx.claims, async (db) =>
-      String(
+    withTenantContext(ctx.claims, async (db) => {
+      const same = (
+        await db.query(
+          `select request_id from agent_requests where school_id = $1 and mcp_grant_id = $2 and diff_hash = $3 and status = 'ready' and created_at > now() - interval '15 minutes' order by created_at desc limit 1`,
+          [ctx.claims.schoolId, ctx.grantId, run.hash]
+        )
+      ).rows[0];
+      if (same) return String(same.request_id);
+      return String(
         (
           await db.query(
             `insert into agent_requests (school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role, channel, mcp_grant_id)
@@ -422,8 +431,8 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
             [ctx.claims.schoolId, title, clipLines(ask.summary, 2000), JSON.stringify(parsed.steps), run.tier, JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }), run.hash, ctx.claims.sub, ctx.claims.role, ctx.grantId]
           )
         ).rows[0].request_id
-      )
-    )
+      );
+    })
   );
 
   const changes = run.changes.slice(0, MAX_CHANGES_SHOWN).map((c) => ({
