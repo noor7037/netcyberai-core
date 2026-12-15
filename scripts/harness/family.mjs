@@ -498,6 +498,8 @@ export const FAMILY_SCREENS = [
   ['linked', 'family-my-progress', '/family/results/progress', { child: LINKED_CHILD, settle: '[data-my-progress] [data-progress-group]' }],
   // AQ-4 (C365): the school's online test in Study, its start screen, the test being sat (one answer given, so the
   // palette shows both marks), and the done screen; each picture starts afresh (`reset`), since a child sits it once.
+  // C617: a linked parent is asked once, Yes / Not now, before the tutor uses school days and marks.
+  ['linked', 'family-parent-school-link', '/family/parent', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-need^="school_link"]' }],
   ['linked', 'family-school-tests', '/family/study', { child: LINKED_CHILD, settle: '[data-school-tests]' }],
   ['linked', 'family-school-test-start', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]' }],
   ['linked', 'family-school-test-sitting', `/family/study/tests/${ON.test}`, { child: LINKED_CHILD, settle: '[data-test-start]', steps: [{ tap: '[data-test-start]', wait: '[data-test-question]' }, { tap: '[data-test-question] label' }, { wait: '[data-palette="answered"]' }, { wait: '[data-test-save="idle"]' }], reset: 'online' }],
