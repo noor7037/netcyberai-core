@@ -94,11 +94,14 @@ describe('refusals (acceptance 3): nothing is saved', () => {
       expect(r.error, route).toMatch(/not a route an assistant may use/);
     }
     expect((await call('school_draft_change', { title: 'x', steps: [{ route: 'GET students' }] }, token)).error).toMatch(/at least one step must be a write/);
-    // Module settings (docs/47 §4): only the five approved forms; every other form is refused by name.
-    for (const moduleId of ['fees', 'attendance', 'setup', 'staff', 'exams', 'documents', 'compliance', 'students', undefined]) {
+    // Module settings (docs/47 §4, C627): only the opened forms; every other form is refused by name.
+    for (const moduleId of ['fees', 'attendance', 'setup', 'staff', 'exams', 'documents', 'compliance', undefined]) {
       const r = await call('school_draft_change', { title: 'x', steps: [{ route: 'PUT settings/:moduleId', params: moduleId ? { moduleId } : {}, body: { baseRevision: 0, set: {} } }] }, token);
-      expect(r.error, String(moduleId)).toMatch(/settings open to drafts: timetable, recovery, early-warning, learning-genome, admissions/);
+      expect(r.error, String(moduleId)).toMatch(/settings open to drafts: timetable, recovery, early-warning, learning-genome, admissions, students/);
     }
+    // Students is open for the ID card design only (C627).
+    const fam = await call('school_draft_change', { title: 'x', steps: [{ route: 'PUT settings/:moduleId', params: { moduleId: 'students' }, body: { baseRevision: 0, set: { family_code_format: 'F{SEQ:4}' } } }] }, token);
+    expect(fam.error).toMatch(/only these fields are open to drafts: id_card_template/);
     const { writeRoutes } = await import('@/lib/mcp/tools');
     const open = writeRoutes().routes.map((r) => r.route);
     expect(open).toContain('POST classes');
@@ -141,9 +144,13 @@ describe('module settings for principal drafts (docs/47 §4, founder 2026-12-14)
     const saved = await q(`select status, tier from agent_requests where request_id = $1`, [d.approve_url.split('/').pop()]);
     expect(saved).toEqual([{ status: 'ready', tier: 2 }]);
     expect(await stored()).toBe(was);
+    const card = await call('school_draft_change', { title: 'Modern ID cards', steps: [{ route: 'PUT settings/:moduleId', params: { moduleId: 'students' }, body: { baseRevision: 0, set: { id_card_template: 'band' } } }] }, await accessFor(g));
+    expect(card.error, JSON.stringify(card)).toBeUndefined();
+    expect(await q(`select status, tier from agent_requests where request_id = $1`, [card.approve_url.split('/').pop()])).toEqual([{ status: 'ready', tier: 2 }]);
+    expect(await stored()).toBe(was);
     const { writeRoutes } = await import('@/lib/mcp/tools');
     const route = writeRoutes('settings', { role: 'principal' }).routes.find((r) => r.route === 'PUT settings/:moduleId');
-    expect(route).toMatchObject({ approver: 'principal', only: { moduleId: ['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions'] } });
+    expect(route).toMatchObject({ approver: 'principal', only: { moduleId: ['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions', 'students'], fields: { students: ['id_card_template'] } } });
   });
 
   it('the office’s assistant may not draft settings at all, and is not offered the route', async () => {

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { areaOf } from '@/lib/mcp/activity';
-import { CLOSED_WRITES, OPEN_SETTINGS, readsFor, writesFor } from '@/lib/mcp/tools';
+import { CLOSED_WRITES, OPEN_SETTING_FIELDS, readsFor, settingsRefusal, writesFor } from '@/lib/mcp/tools';
 import { CATALOG } from '@/lib/agent/catalog.generated';
 import type { CatalogEntry } from '@/lib/agent/types';
 
@@ -24,7 +24,8 @@ describe('the public list of what an assistant can do', () => {
     const built = {
       office: { reads: byArea(readsFor({ role: 'principal' })), drafts: byArea(writesFor({ role: 'principal' })) },
       teacher: { reads: byArea(readsFor({ role: 'teacher' })), drafts: byArea(writesFor({ role: 'teacher' })) },
-      settings: [...OPEN_SETTINGS].sort(),
+      // 'module' when the whole form is open, 'module:field' for each open field otherwise (C627).
+      settings: Object.entries(OPEN_SETTING_FIELDS).flatMap(([m, f]) => (f === 'all' ? [m] : f.map((k) => `${m}:${k}`))).sort(),
     };
     const text = `${JSON.stringify(built, null, 2)}\n`;
     if (process.env.UPDATE_CAPABILITIES === '1') writeFileSync(FILE, text);
@@ -40,5 +41,17 @@ describe('the public list of what an assistant can do', () => {
     for (const id of ['POST attendance/chronic/tell', 'POST communication/notices/:noticeId', 'POST communication/threads/:threadId', 'POST fees/reports/:reportId', 'POST fees/rte/claims/:claimId', 'POST exams/:examId/classes/:classId/tell-parents']) {
       expect(open.has(id), id).toBe(false);
     }
+  });
+
+  it('a field-level opening refuses every other field of that form (C627)', () => {
+    const step = (moduleId: string, body: Record<string, unknown>) => ({ params: { moduleId }, body });
+    expect(settingsRefusal('principal', step('students', { baseRevision: 1, set: { id_card_template: 'band' } }))).toBeNull();
+    expect(settingsRefusal('principal', step('students', { baseRevision: 1, resetToDefault: ['id_card_template'] }))).toBeNull();
+    expect(settingsRefusal('principal', step('students', { baseRevision: 1, set: { id_card_template: 'band', family_code_format: 'F{SEQ:4}' } }))).toMatch(/only these fields/);
+    expect(settingsRefusal('principal', step('students', { baseRevision: 1, resetToDefault: ['family_code_format'] }))).toMatch(/only these fields/);
+    expect(settingsRefusal('principal', step('students', { baseRevision: 1, set: ['id_card_template'] }))).toMatch(/object/);
+    expect(settingsRefusal('principal', step('staff', { baseRevision: 1, set: { start_time: '09:00' } }))).toMatch(/settings open to drafts/);
+    expect(settingsRefusal('school_admin', step('students', { baseRevision: 1, set: { id_card_template: 'band' } }))).toMatch(/only a principal/);
+    expect(settingsRefusal('principal', step('timetable', { baseRevision: 1, set: { anything: 1 } }))).toBeNull();
   });
 });
