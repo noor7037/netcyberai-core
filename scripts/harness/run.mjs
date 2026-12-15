@@ -1316,9 +1316,11 @@ const mcpAssistants = async (page) => {
   await mcpOn();
   const people = [[MCP_GRANTS[0], PEOPLE.principal, 'principal'], [MCP_GRANTS[1], PEOPLE.office, 'school_admin']];
   for (const [id, who, role] of people) {
+    // C625: the principal's own connection is paused and limited to three parts of the school.
+    const own = id === MCP_GRANTS[0];
     await db.pg.query(
-      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now()) on conflict do nothing`,
-      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT]
+      `insert into mcp_grants (grant_id, user_id, membership_id, school_id, role, client_id, client_name, scope, expires_at, last_used_at, paused_at, areas) values ($1, $2, $3, $4, $5, $6, 'Claude', 'read', now() + interval '90 days', now(), $7, $8) on conflict do nothing`,
+      [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT, own ? new Date().toISOString() : null, own ? ['students', 'attendance', 'fees'] : null]
     );
   }
   // C622: a few made-up lookups, so the Activity list has rows (one refused).
@@ -1338,6 +1340,10 @@ const mcpAssistants = async (page) => {
   // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
   await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
   await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
+  // C625: the paused connection's controls, opened.
+  await page.locator('[data-connection-paused]').waitFor({ timeout: 20000 });
+  await page.locator(`[data-connection-controls="${MCP_GRANTS[0]}"] button[aria-expanded]`).click();
+  await page.locator('[data-connection-area]').first().waitFor({ timeout: 20000 });
 };
 // C623: two changes waiting for the principal (one from a connected assistant's kind of work), so the top bar shows
 // "2 changes to check" on every screen; it opens the list on Ask.

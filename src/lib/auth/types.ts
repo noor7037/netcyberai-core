@@ -36,7 +36,7 @@ export interface SessionClaims {
   // Present only on the 60-second in-process token the staff MCP makes for an assistant's call (docs/45 §3): the
   // grant it stands on. withTenantContext checks that grant live and makes the transaction read only; the write guard,
   // the change-request engine and a trigger each refuse it on their own.
-  mcp?: { grantId: string; scope: 'read' | 'read draft' } | null;
+  mcp?: { grantId: string; scope: 'read' | 'read draft'; areas?: readonly string[] | null } | null;
 }
 
 export interface MembershipRow {

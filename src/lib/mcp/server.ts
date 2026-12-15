@@ -7,7 +7,7 @@ import { SessionRevokedError } from '@/lib/auth/db';
 import { signMcpDelegation, verifyMcpAccessToken } from '@/lib/auth/jwt';
 import { accessCookieOf } from '@/lib/auth/surfaces';
 import type { SessionClaims, SessionRole } from '@/lib/auth/types';
-import { liveGrant, publicOrigin, recordCall, resourceUrl } from './oauth';
+import { liveGrant, PAUSED_MESSAGE, pausedOwner, publicOrigin, recordCall, resourceUrl } from './oauth';
 import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
 import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
 import { contextTool, draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
@@ -16,7 +16,7 @@ import { isFault, raiseFaultTicket, type Fault } from './faults';
 
 // The staff MCP (docs/45, Slice 1): Streamable HTTP, stateless, plain JSON answers, one server per request. Each call:
 //   1. the bearer is an MCP access token for this address (never a session cookie, never another kind of token);
-//   2. its grant is checked live (mcp_grant_live): revoked, expired, the person, their membership and role, the
+//   2. its grant is checked live (mcp_grant_live): revoked, paused, expired, the person, their membership and role, the
 //      school's account, the platform switch and the school's switch;
 //   3. the grant's own limits (per minute, per day), counted in Postgres;
 //   4. the person's claims, marked with the grant, become a 60-second token on the in-process requests only.
@@ -149,7 +149,12 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
     return unauthorized(bearer ? 'invalid_token' : undefined);
   }
   const grant = await liveGrant(token.grantId);
-  if (!grant || grant.userId !== token.userId || grant.tokenVersion !== token.tokenVersion) return unauthorized('invalid_token');
+  if (!grant) {
+    // A paused connection is told why (C625); it stays signed in. Any other end is a plain invalid token.
+    if ((await pausedOwner(token.grantId)) === token.userId) return NextResponse.json({ error: 'paused', error_description: PAUSED_MESSAGE }, { status: 403, headers: noStore });
+    return unauthorized('invalid_token');
+  }
+  if (grant.userId !== token.userId || grant.tokenVersion !== token.tokenVersion) return unauthorized('invalid_token');
   if (await grantOverLimit(token.grantId)) return slowDown();
 
   const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
@@ -161,7 +166,7 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
     aal: 'aal2',
     sessionId: token.grantId,
     impersonation: null,
-    mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read' },
+    mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read', areas: grant.areas },
   };
   // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
   const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };

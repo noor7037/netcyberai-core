@@ -5,10 +5,13 @@ import { canAccessApp } from '@/lib/auth/guards';
 import { requireStepUp } from '@/lib/auth/step-up';
 import { sessionOf } from '@/lib/auth/surfaces';
 import type { AppSessionClaims } from '@/lib/auth/types';
-import { assistantsOpen, CONNECT_ROLES, disconnect, recentCalls, setSchoolSwitch, setTeacherSwitch, standingGrants } from '@/lib/mcp/oauth';
+import { writeAuditLog } from '@/lib/audit/log';
+import { assistantsOpen, changeConnection, CONNECT_ROLES, disconnect, endRange, recentCalls, setSchoolSwitch, setTeacherSwitch, standingGrants, type ConnectionChange } from '@/lib/mcp/oauth';
+import { areasFor } from '@/lib/mcp/tools';
 
 // "Connected assistants" on the account page (docs/45 §2): the staff MCP grants still standing. A person sees and
-// disconnects their own; the principal and the office admin see and disconnect any of the school's, and switch
+// disconnects their own, and may pause or resume them, set an earlier end date and choose the parts of the school they
+// see (C625; the same for the principal and the office on any of the school's); the principal and the office admin see and disconnect any of the school's, and switch
 // assistants off (or on again, after a step-up) for the whole school. The principal alone lets teachers connect. Disconnecting needs no step-up: it only takes
 // access away. The School app's own session only.
 export const dynamic = 'force-dynamic';
@@ -33,7 +36,19 @@ export async function GET(req: NextRequest) {
     const names = await withTenantContext(claims, async (db) =>
       ids.length ? new Map((await db.query(`select user_id, display_name from users where school_id = $1 and user_id = any($2::uuid[])`, [claims.schoolId, ids])).rows.map((r) => [String(r.user_id), String(r.display_name ?? '')])) : new Map<string, string>()
     );
-    const view = grants.map((g) => ({ grantId: g.grantId, clientName: g.clientName, createdAt: g.createdAt, lastUsedAt: g.lastUsedAt, calls30d: g.calls30d, mine: g.userId === claims.sub, byName: names.get(g.userId) ?? '' }));
+    const view = grants.map((g) => ({
+      grantId: g.grantId,
+      clientName: g.clientName,
+      createdAt: g.createdAt,
+      lastUsedAt: g.lastUsedAt,
+      calls30d: g.calls30d,
+      mine: g.userId === claims.sub,
+      byName: names.get(g.userId) ?? '',
+      paused: g.pausedAt !== null,
+      ...endRange(g.expiresAt),
+      areas: g.areas,
+      allowedAreas: areasFor(g.role),
+    }));
     const activity = calls.map((c) => ({ at: c.at, clientName: c.clientName, tool: c.tool, areas: c.areas, rows: c.rows, outcome: c.outcome, mine: c.userId === claims.sub, byName: names.get(c.userId) ?? '' }));
     return answer({ grants: view, activity, office, principal: claims.role === 'principal', open: await assistantsOpen(claims.schoolId) });
   } catch (err) {
@@ -48,7 +63,7 @@ export async function POST(req: NextRequest) {
   const claims = await session(req);
   if (!claims) return answer({ error: 'not authenticated' }, 401);
   const office = CONNECT_ROLES.includes(claims.role);
-  const body = (await req.json().catch(() => null)) as { action?: unknown; grantId?: unknown; enabled?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { action?: unknown; grantId?: unknown; enabled?: unknown; date?: unknown; areas?: unknown } | null;
   try {
     await withTenantContext(claims, async () => null); // the session, checked live
   } catch (err) {
@@ -59,6 +74,45 @@ export async function POST(req: NextRequest) {
   if (body?.action === 'disconnect' && typeof body.grantId === 'string') {
     const done = await disconnect(body.grantId, { userId: claims.sub, schoolId: claims.schoolId, office });
     return done ? answer({ ok: true }) : answer({ error: 'not_found' }, 404);
+  }
+  // C625: one connection's own controls. Resuming and widening what it sees give access back, so they ask for the
+  // authenticator like turning assistants on; pausing, narrowing and an earlier end take access away and ask for nothing.
+  if (typeof body?.grantId === 'string' && (body.action === 'pause' || body.action === 'resume' || body.action === 'end' || body.action === 'areas')) {
+    const mine = (await standingGrants(claims.schoolId, claims.sub, office)).find((g) => g.grantId === body.grantId);
+    if (!mine) return answer({ error: 'not_found' }, 404);
+    let change: ConnectionChange;
+    let widens = body.action === 'resume';
+    if (body.action === 'pause') change = { kind: 'pause' };
+    else if (body.action === 'resume') change = { kind: 'resume' };
+    else if (body.action === 'end') {
+      if (typeof body.date !== 'string') return answer({ error: 'bad_date' }, 400);
+      change = { kind: 'end', date: body.date };
+    } else {
+      const asked = body.areas === null ? null : Array.isArray(body.areas) && body.areas.every((a: unknown) => typeof a === 'string') ? (body.areas as string[]) : undefined;
+      if (asked === undefined) return answer({ error: 'bad_areas' }, 400);
+      change = { kind: 'areas', areas: asked };
+      widens = mine.areas !== null && (asked === null || asked.some((a) => !mine.areas!.includes(a)));
+    }
+    if (widens) {
+      if (claims.impersonation) return answer({ error: 'forbidden' }, 403);
+      const stepUp = await requireStepUp(req, claims);
+      if (stepUp) return stepUp;
+    }
+    const done = await changeConnection(mine.grantId, { userId: claims.sub, schoolId: claims.schoolId, office }, change, areasFor);
+    if (!done.ok) return answer({ error: done.error }, done.error === 'not_found' ? 404 : 400);
+    await withTenantContext(claims, (db) =>
+      writeAuditLog(db, {
+        schoolId: claims.schoolId,
+        actorUserId: claims.sub,
+        actorRole: claims.role,
+        eventAction: `mcp.connection_${body.action === 'end' ? 'end_date' : body.action}`,
+        targetType: 'mcp_grants',
+        targetId: mine.grantId,
+        beforeState: done.before,
+        afterState: done.after,
+      })
+    );
+    return answer({ ok: true });
   }
   if (body?.action === 'school' && typeof body.enabled === 'boolean') {
     if (!office) return answer({ error: 'forbidden' }, 403);
