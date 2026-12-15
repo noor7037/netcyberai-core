@@ -42,6 +42,11 @@ async function mcp(body: unknown, bearer?: string, method = 'POST'): Promise<{ s
   }
   return { status: res.status, json, headers: res.headers };
 }
+// Calls in flight for the principal of school A (C630): one row each, stamped with when it started.
+const IN_FLIGHT = () => `person:${A}:${PRINCIPAL}:f:`;
+const slots = (n: number, secondsAgo: number) =>
+  q(`insert into mcp_rate_windows (bucket, window_start, hits) select $1 || gen_random_uuid()::text, now() - make_interval(secs => $3), 1 from generate_series(1, $2)`, [IN_FLIGHT(), n, secondsAgo]);
+const running = async () => Number((await q(`select count(*)::int n from mcp_rate_windows where bucket like $1`, [`${IN_FLIGHT()}%`]))[0].n);
 const call = (name: string, args: unknown, bearer: string) => mcp(rpc('tools/call', { name, arguments: args }), bearer);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const value = (r: { json: any }) => JSON.parse(r.json.result.content[0].text);
@@ -249,17 +254,36 @@ describe('per-grant limits (test 8, through the door)', () => {
     expect((await q(`select outcome, routes from mcp_calls where grant_id = $1 order by created_at desc limit 1`, [g]))[0]).toEqual({ outcome: 'refused', routes: [] });
     // The protocol steps are still answered, and the in-flight count came back down.
     expect((await mcp(rpc('tools/list', {}, 102), token)).status).toBe(200);
-    expect(Number((await q(`select coalesce(sum(hits), 0)::int n from mcp_rate_windows where bucket = $1`, [`person:${A}:${PRINCIPAL}:f`]))[0].n)).toBe(0);
+    expect(await running()).toBe(0);
   }, 120_000);
 
-  it('a sixth call while five are running is told to wait, and nothing runs', async () => {
+  it('a sixth call while five are running is told to wait, and nothing runs; a batch takes one place per call and is held whole', async () => {
     const g = await grant(db);
     const token = await accessFor(g);
     await q(`delete from mcp_rate_windows`);
-    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 5)`, [`person:${A}:${PRINCIPAL}:f`]);
+    await slots(5, 0);
     const held = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 7), token);
     expect(held.json.result.isError).toBe(true);
     expect(held.json.result.content[0].text).toMatch(/already running/);
-    expect(Number((await q(`select hits from mcp_rate_windows where bucket = $1`, [`person:${A}:${PRINCIPAL}:f`]))[0].hits)).toBe(5);
+    expect(await running()).toBe(5);
+    // Three running: a batch of three tool calls would make six, so all of it is held and none of it runs.
+    await q(`delete from mcp_rate_windows`);
+    await slots(3, 0);
+    const batch = await mcp([rpc('tools/call', { name: 'list', arguments: {} }, 1), rpc('tools/call', { name: 'list', arguments: {} }, 2), rpc('tools/call', { name: 'context', arguments: {} }, 3)], token);
+    expect(batch.status).toBe(429);
+    expect(await running()).toBe(3);
+    expect(await q(`select count(*)::int n from mcp_calls where grant_id = $1 and outcome = 'ok'`, [g])).toEqual([{ n: 0 }]);
+  });
+
+  it('calls started in the last minute still count after the minute turns; a call left by a dead process stops counting after 35 seconds', async () => {
+    const g = await grant(db);
+    const token = await accessFor(g);
+    await q(`delete from mcp_rate_windows`);
+    await slots(5, 20); // started 20 seconds ago, whatever minute that was
+    expect((await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 8), token)).json.result.isError).toBe(true);
+    await q(`delete from mcp_rate_windows`);
+    await slots(5, 40); // left behind 40 seconds ago
+    const ok = await mcp(rpc('tools/call', { name: 'list', arguments: {} }, 9), token);
+    expect(ok.json.result.isError).toBeFalsy();
   });
 });

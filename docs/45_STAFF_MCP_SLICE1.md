@@ -166,7 +166,7 @@ The principal can see "what Claude looked up" from that log.
   | Person burst | school + user, 5 s | 15 | `MCP_LIMIT_PERSON_BURST` |
   | Person minute | school + user | 120 | `MCP_LIMIT_PERSON_PER_MINUTE` |
   | Person day | school + user | 5,000 | `MCP_LIMIT_PERSON_PER_DAY` |
-  | Person in flight | school + user, one-minute row | 5 | `MCP_LIMIT_PERSON_IN_FLIGHT` |
+  | Person in flight | school + user, one row per running call, counted for 35 s | 5 | `MCP_LIMIT_PERSON_IN_FLIGHT` |
   | School minute | school | 300 | `MCP_LIMIT_SCHOOL_PER_MINUTE` |
   | Service minute | everything | 1,200 | `MCP_LIMIT_SERVICE_PER_MINUTE` |
   | Drafts | grant, day | 40 | — |
@@ -177,9 +177,21 @@ The principal can see "what Claude looked up" from that log.
   - Over a limit, a single call gets an ordinary tool answer: "Nothing was run … wait N seconds", plus `Retry-After`
     with the seconds left in that window. A batch gets HTTP 429 with the same header. A refused call is recorded in
     `mcp_calls` as `refused`, with no routes.
-  - A process that dies mid-call leaks its in-flight count for at most the rest of that minute.
+  - In flight: each running tool call writes its own row (a batch writes one per call), then counts the person's rows
+    younger than 35 s; over the limit, it deletes its rows and is told to wait. Each statement commits on its own, so
+    two calls entering at once both see each other: at worst both wait, never both over the limit. The rows are
+    deleted in a `finally` that covers every path after entry, a thrown error included. A row left by a process that
+    died stops counting after 35 s (longer than the route's 30 s).
+  - A batch is counted call by call. The first call over a limit holds the whole batch back (HTTP 429) before any of it
+    runs; the calls counted before it stay counted.
+  - Fixed windows let up to twice a window's limit through across a window boundary (for example 15 just before and
+    15 just after a 5-second edge). This is accepted: the in-flight limit of 5 bounds what one person puts on the
+    database at once, and the service-wide minute bounds everyone. A token bucket would need a migration (state plus a
+    timestamp per key) for little gain at today's volume (C630).
   - Writes: an assistant only drafts. A draft sent again (same grant, same `diff_hash`, still `ready`, within 15 minutes)
-    returns the same request. The server never retries anything itself; the guide tells the assistant to wait the given
+    returns the same request. Two identical drafts at once take turns on a transaction lock keyed on grant and change
+    (`pg_advisory_xact_lock`), so the second finds the first; past `lock_timeout` (1 s) it fails with nothing saved.
+    The server never retries anything itself; the guide tells the assistant to wait the given
     seconds, then send the same call again.
 
 **Operations (C630).** Every MCP request writes one `mcp.request` log line: request id, school id, grant id, JSON-RPC
@@ -195,6 +207,26 @@ from mcp_calls where created_at > now() - interval '1 hour' group by 1 order by 
 select tool, unnest(coalesce(nullif(routes, '{}'), array['-'])) route, count(*) n, count(*) filter (where outcome = 'failed') failed
 from mcp_calls where created_at > now() - interval '1 day' group by 1, 2 order by failed desc, n desc;
 ```
+
+**Alerts (proposed; no alerting service is wired yet; check daily with the queries above until one is):**
+- refused more than 5% of tool calls over 15 minutes;
+- p95 above 2 s, or p99 above 5 s, over 15 minutes;
+- `failed` above 1% over an hour, or any `mcp.request` log line at status 500 or above;
+- the service minute above 900 (75% of 1,200);
+- Postgres connections above 45 of 60 (`select count(*) from pg_stat_activity`).
+
+**Staging load test plan (production is never load-tested without the founder's approval).**
+1. Make a Supabase branch of TEST, which is real Postgres, and a Vercel preview deployment pointed at it, with its
+   own `MCP_JWT_SECRET`. Use only the branch's seeded test school; no real school data.
+2. Make three grants on the branch (two people in one school, one in another) and mint their access tokens with the
+   preview's secret, from a script run by the lead.
+3. From two or more machines at once, so several function instances serve the traffic, send `read GET classes` for 2
+   minutes at each of 10, 30, 60, 120, 180 and 300 calls a minute. Record ok / held / failed, p50, p95 and p99
+   latency, `pg_stat_activity` and the in-flight rows every 10 s.
+4. Separately, send 10 identical drafts at once from two machines and check that one request was saved. Run the
+   in-flight burst (20 calls at once for one person) and check that at most 5 ran together.
+5. Pass: nothing failed outright, held only where a limit says so, p95 under 1 s at 120 a minute, connections under
+   45. Delete the branch afterwards.
 
 **Rollback.**
 - To loosen or tighten one layer, set its `MCP_LIMIT_*` variable in Vercel and redeploy; delete it to go back.

@@ -182,38 +182,46 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
   };
   let leave: (() => Promise<void>) | null = null;
   if (calls.length) {
+    // A batch is counted call by call; the first call over a limit holds the whole batch back before any of it runs.
     for (let i = 0; i < calls.length; i++) {
       const over = await toolCallOver(who);
       if (over) return hold(over.layer, over.wait);
     }
-    leave = await enterInFlight(who);
+    leave = await enterInFlight(who, calls.length);
     if (!leave) return hold('in_flight', 2);
   }
 
-  const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
-    sub: grant.userId,
-    role: grant.role as SessionRole,
-    schoolId: grant.schoolId,
-    membershipId: grant.membershipId,
-    tokenVersion: grant.tokenVersion,
-    aal: 'aal2',
-    sessionId: token.grantId,
-    impersonation: null,
-    mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read', areas: grant.areas },
-  };
-  // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
-  const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };
-  const server = serverFor({ claims, auth, grantId: token.grantId, origin });
-  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
-  await server.connect(transport);
+  // From here on every way out, a thrown error included, gives the in-flight rows back (C630).
   let status = 500;
+  const runMcp = async (): Promise<Response> => {
+    const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
+      sub: grant.userId,
+      role: grant.role as SessionRole,
+      schoolId: grant.schoolId,
+      membershipId: grant.membershipId,
+      tokenVersion: grant.tokenVersion,
+      aal: 'aal2',
+      sessionId: token.grantId,
+      impersonation: null,
+      mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read', areas: grant.areas },
+    };
+    // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
+    const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };
+    const server = serverFor({ claims, auth, grantId: token.grantId, origin });
+    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    await server.connect(transport);
+    try {
+      const res = await transport.handleRequest(req);
+      res.headers.set('Cache-Control', 'no-store');
+      status = res.status;
+      return res;
+    } finally {
+      await server.close().catch(() => {});
+    }
+  };
   try {
-    const res = await transport.handleRequest(req);
-    res.headers.set('Cache-Control', 'no-store');
-    status = res.status;
-    return res;
+    return await runMcp();
   } finally {
-    await server.close().catch(() => {});
     if (leave) await leave();
     done(status);
   }

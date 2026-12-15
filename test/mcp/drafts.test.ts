@@ -78,6 +78,14 @@ describe('a draft (acceptance 1, 2)', () => {
     // A different change is its own request.
     const other = await call('school_draft_change', addClass('6-S'), token);
     expect(other.approve_url).not.toBe(first.approve_url);
+    // Two identical drafts at once still make one request (the transaction lock on grant and change). PGlite runs one
+    // statement at a time, so this does not create contention; the staging plan in docs/45 §5 tests that on Postgres.
+    const [x, y] = await Promise.all([call('school_draft_change', addClass('6-T'), token), call('school_draft_change', addClass('6-T'), token)]);
+    expect(x.approve_url).toBe(y.approve_url);
+    // Another connection of the same person is its own request: each assistant tracks its own drafts.
+    const g2 = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal', 'read draft');
+    const fromOther = await call('school_draft_change', addClass('6-R'), await accessFor(g2));
+    expect(fromOther.approve_url).not.toBe(first.approve_url);
   });
 
   it('never sends a student’s name back, even for a change to that student', async () => {

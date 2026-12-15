@@ -95,23 +95,36 @@ export async function toolCallOver(who: Who): Promise<{ layer: Layer; wait: numb
   return null;
 }
 
-// Calls in flight for one person (C630): counted up on entry and down on the way out, in a one-minute row so a process
-// that dies mid-call leaks its count for at most a minute. Null when the person already has the limit in flight.
-export async function enterInFlight(who: Who): Promise<(() => Promise<void>) | null> {
-  const bucket = `person:${who.schoolId}:${who.userId}:f`;
-  const { rows } = await withBackendConnection((db) =>
-    db.query(
-      `insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), 1)
-       on conflict (bucket, window_start) do update set hits = mcp_rate_windows.hits + 1
-       returning hits, window_start`,
-      [bucket]
-    )
-  );
-  const start = rows[0].window_start as Date;
+// Calls in flight for one person (C630). Each running call holds its own row (a unique bucket under the person's prefix,
+// stamped with its start); a call is admitted when, after its rows are written, the person's rows younger than
+// IN_FLIGHT_EXPIRY_SECONDS number no more than the limit. Every statement commits on its own, so two calls entering at
+// once both see each other: at worst both are told to wait, never both let in over the limit. A row left by a process
+// that died stops counting after the expiry (longer than the route's 30-second limit), and the sweep deletes it later.
+// A batch holds one row per tool call it carries.
+export const IN_FLIGHT_EXPIRY_SECONDS = 35;
+export async function enterInFlight(who: Who, calls = 1): Promise<(() => Promise<void>) | null> {
+  const prefix = `person:${who.schoolId}:${who.userId}:f:`;
+  const mine = await withBackendConnection(async (db) => {
+    const { rows } = await db.query(
+      `insert into mcp_rate_windows (bucket, window_start, hits) select $1 || gen_random_uuid()::text, now(), 1 from generate_series(1, $2) returning bucket`,
+      [prefix, calls]
+    );
+    return rows.map((r) => String(r.bucket));
+  });
   const leave = async () => {
-    await withBackendConnection((db) => db.query(`update mcp_rate_windows set hits = greatest(hits - 1, 0) where bucket = $1 and window_start = $2`, [bucket, start])).catch(() => {});
+    await withBackendConnection((db) => db.query(`delete from mcp_rate_windows where bucket = any($1::text[])`, [mine])).catch(() => {});
   };
-  if (Number(rows[0].hits) > limit('personInFlight')) {
+  const running = await withBackendConnection(async (db) =>
+    Number(
+      (
+        await db.query(`select count(*)::int n from mcp_rate_windows where bucket >= $1 and bucket < $1 || '~' and window_start > now() - make_interval(secs => $2)`, [prefix, IN_FLIGHT_EXPIRY_SECONDS])
+      ).rows[0].n
+    )
+  ).catch(async (err) => {
+    await leave();
+    throw err;
+  });
+  if (running > limit('personInFlight')) {
     await leave();
     return null;
   }

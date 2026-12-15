@@ -416,6 +416,10 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   // an assistant that retries after a timeout or a "wait" answer never leaves two copies to approve.
   const requestId = await mcpDraft.run('save', () =>
     withTenantContext(ctx.claims, async (db) => {
+      // Two identical drafts arriving at once take turns here (a transaction lock on this grant and this change), so the
+      // second sees the first's request instead of saving a copy. If the wait passes lock_timeout (1 s), the draft fails
+      // with nothing saved, never twice.
+      await db.query(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [`mcp-draft:${ctx.grantId}:${run.hash}`]);
       const same = (
         await db.query(
           `select request_id from agent_requests where school_id = $1 and mcp_grant_id = $2 and diff_hash = $3 and status = 'ready' and created_at > now() - interval '15 minutes' order by created_at desc limit 1`,
