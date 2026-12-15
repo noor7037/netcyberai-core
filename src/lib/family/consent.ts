@@ -9,8 +9,10 @@ export type FamilyPurpose = (typeof FAMILY_PURPOSES)[number];
 // homework helper sends a child's photo to a provider, M2-6, C280; 03 §11) and voice_practice (a question spoken
 // instead of typed, M2-7, C281; the English course's voice practice will use the same consent). The others arrive with
 // their milestones. offers (C230-V): news and offers from NetCyberAI by email, optional, off until the parent turns it on;
-// messages about the family's own account or plan need no consent, offers do.
-export const ASKED_PURPOSES: readonly FamilyPurpose[] = ['study_core', 'english_programme', 'photo_input', 'voice_practice', 'offers'];
+// messages about the family's own account or plan need no consent, offers do. school_link (C617): the tutor uses a
+// school-linked child's class syllabus, absent days and subject percentages (the Daily Brain, Slice 3), never the name;
+// asked with one Yes / Not now tap once a child is linked, off until then.
+export const ASKED_PURPOSES: readonly FamilyPurpose[] = ['study_core', 'school_link', 'english_programme', 'photo_input', 'voice_practice', 'offers'];
 // The notice the parent read when tapping (its words are the fam.consent.* messages of this version). fam-notice-2
 // (C230-V): the offers row joined the notice; a tap recorded with -1 was made before it existed. fam-notice-3 (C230-AP):
 // photo_input no longer says "not kept", because files attached in the tutor stay until the parent clears them.
@@ -46,6 +48,12 @@ export async function consentState(db: Db, accountId: string): Promise<Record<Fa
 export async function consentsToRenew(db: Db, accountId: string): Promise<FamilyPurpose[]> {
   const { rows } = await latestRows(db, accountId);
   return rows.filter((r) => isFamilyPurpose(r.purpose) && r.granted === true && !yesStands(r.purpose, r.notice_version)).map((r) => r.purpose as FamilyPurpose);
+}
+
+// The purposes the parent has answered at all, yes or no: a question already answered is not asked again.
+export async function answeredPurposes(db: Db, accountId: string): Promise<Set<FamilyPurpose>> {
+  const { rows } = await latestRows(db, accountId);
+  return new Set(rows.filter((r) => isFamilyPurpose(r.purpose)).map((r) => r.purpose as FamilyPurpose));
 }
 
 export async function recordParentTap(db: Db, accountId: string, purpose: FamilyPurpose, granted: boolean): Promise<void> {

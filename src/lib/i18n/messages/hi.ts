@@ -8434,6 +8434,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.people.consent.photo_input': 'फ़ोटो',
   'control.people.consent.voice_practice': 'आवाज़',
   'control.people.consent.offers': 'ऑफ़र',
+  'control.people.consent.school_link': 'स्कूल से पढ़ाई की मदद',
   'control.people.yes': 'हाँ',
   'control.people.no': 'नहीं',
   'control.people.previewAdd': 'स्टाफ़ प्रीव्यू में जोड़ें',
@@ -9342,6 +9343,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.consent.short.photo_input': 'फ़ोटो और फ़ाइलें',
   'fam.consent.short.voice_practice': 'आवाज़',
   'fam.consent.short.offers': 'ईमेल से समाचार और ऑफ़र',
+  'fam.consent.short.school_link': 'स्कूल से पढ़ाई की मदद',
   'fam.parent.language': 'भाषा',
   'fam.parent.signOutTitle': 'साइन आउट',
   'fam.parent.signOut': 'इस फ़ोन पर साइन आउट करें',
@@ -9394,6 +9396,9 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.parent.needs.renew': 'फ़ोटो से सवाल का नोटिस बदल गया है। इस्तेमाल जारी रखने के लिए फिर से हाँ कहें।',
   'fam.parent.needs.consent': 'आपकी हाँ मिलने तक पढ़ाई बंद है।',
   'fam.parent.needs.meeting': 'टीचर से {name} की घर की योजना पर फ़ॉलो-अप माँगें।',
+  'fam.parent.needs.schoolLink': 'क्या TopperRoot आपके बच्चे की स्कूल की पढ़ाई, छुट्टी के दिन और नंबर देखकर रिवीज़न में मदद करे? बच्चे का नाम कभी नहीं भेजा जाता।',
+  'fam.parent.needs.yes': 'हाँ',
+  'fam.parent.needs.notNow': 'अभी नहीं',
   'fam.parent.learningEmpty': 'चैप्टर माँगने या सिलेबस देने के लिए कक्षा 1 या ऊपर का बच्चा जोड़ें।',
   'fam.parent.goChildren': 'बच्चों पर जाएँ',
   'fam.parent.deleteAccount': 'अकाउंट मिटाएँ',
@@ -10570,6 +10575,7 @@ export const hi: Record<keyof typeof en, string> = {
   // m2-6 end
   // m2-7 begin
   'fam.consent.purpose.voice_practice': 'आवाज़: प्रश्न बोलकर पूछना या बोलकर अभ्यास करना (रिकॉर्डिंग शब्दों में बदली जाती है और रखी नहीं जाती)',
+  'fam.consent.purpose.school_link': 'स्कूल से पढ़ाई की मदद: TopperRoot जुड़े हुए बच्चे की क्लास का सिलेबस, छुट्टी के दिन और विषयों के प्रतिशत से रिवीज़न में मदद करता है (बच्चे का नाम कभी नहीं)',
   'fam.consent.purpose.offers': 'SchoolingRoot की ओर से ईमेल पर समाचार और ऑफ़र (वैकल्पिक; आप इसे कभी भी बंद कर सकते हैं, और आपका ईमेल कभी बेचा या साझा नहीं किया जाता)',
   'fam.voice.speak': 'अपना प्रश्न बोलें',
   'fam.voice.stop': 'रोकें',

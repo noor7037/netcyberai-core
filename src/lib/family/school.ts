@@ -1,5 +1,6 @@
 import { withFamilyContext, type FamilyClaims } from './db';
 import { activeChild, listChildren } from './children';
+import { consentState } from './consent';
 import type { PoolClient } from 'pg';
 import { SUBJECT_IDS, type Subject } from '@/lib/contracts/subjects';
 import type { SchoolProgress } from '@/lib/contracts/progress-report';
@@ -277,9 +278,11 @@ export async function requestSchoolBooks(claims: Claims, chosen: string | undefi
 }
 
 // Slice 3 (docs/48): the school part of the Student Daily Brain for the child a family request is for, read once before
-// the request's own transaction, as requestSchoolBooks does. Null with no link, a link the school closed, or no consent.
+// the request's own transaction, as requestSchoolBooks does. Null with no link, a link the school closed, no school
+// consent, or no parent's yes to school_link (C617).
 export async function requestStudyBrain(claims: Claims, chosen: string | undefined): Promise<SchoolStudyBrain | null> {
   const got = await withFamilyContext(claims, async (db) => {
+    if (!(await consentState(db, claims.accountId)).school_link) return null;
     const links = await activeLinks(db, claims.accountId);
     if (links.length === 0) return null;
     const child = activeChild(await listChildren(db, claims.accountId), chosen);
