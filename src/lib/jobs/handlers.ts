@@ -1,4 +1,4 @@
-import { withPlatformService } from '@/lib/auth/db';
+import { withBackendConnection, withPlatformService } from '@/lib/auth/db';
 import { requestEmailCode } from '@/lib/auth/account';
 import { inviteUserToSchool } from '@/lib/auth/admin-actions';
 import { emailSenderFromEnv } from '@/lib/email/sender';
@@ -41,6 +41,7 @@ import { runJobs, KICK_BUDGET_MS, RUN_BATCH_CAP, type RunSummary } from './runne
 import { AUTOMATION_NIGHTLY_JOB, automationNightlyHandler } from '@/lib/automation/job';
 import { NIGHTLY_CHECK_JOB, PRESENCE_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHandler, earlyWarningNightlyHandler, staffPresenceCloseHandler } from './school-checks';
 import { asSchool } from './school-context';
+import { EVENING_JOB, assistantDay, eveningSummaryHandler } from '@/lib/summary/job';
 import { PENDING_SWEEP_JOB, pendingSweepHandler } from './pending-sweep';
 import { supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
 import { storageHealth } from '@/lib/observability/storage-health';
@@ -98,6 +99,8 @@ export function productionHandlers(): Record<string, JobHandler> {
     [AUTOMATION_NIGHTLY_JOB]: automationNightlyHandler({ asSchool }),
     // C572: each night after midnight in India, one job a school with staff presence on: the day just ended is closed (absent and on-leave rows), never on a day the school does not work.
     [PRESENCE_JOB]: staffPresenceCloseHandler({ asSchool }),
+    // C626: each evening at 19:00 in India, one job a school: the principal's evening summary by email, counted in the school's own session with no person.
+    [EVENING_JOB]: eveningSummaryHandler({ asSchool, platform, queue: jobQueue, assistants: (schoolId, now) => withBackendConnection((db) => assistantDay(db, schoolId, now)) }),
     // Each hour: every school's record documents sent and never confirmed, older than 15 minutes, are removed (C237).
     [PENDING_SWEEP_JOB]: pendingSweepHandler({ platform, storage: supabaseFileStorage, storageWorks: async () => (await storageHealth()) === 'ok' }),
     // W2 (C316): the AI smoke test, and preparing chapters' explanations for review one line per run.

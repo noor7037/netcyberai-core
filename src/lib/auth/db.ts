@@ -374,7 +374,7 @@ export async function withSelfContext<T>(userId: string, fn: (client: PoolClient
 // own name" policy matches nothing, and the older policies that cast the
 // setting straight to a uuid (without nullif) still read a valid uuid, where an
 // empty string would make them fail.
-export const SCHOOL_JOBS = ['early_warning.nightly', 'auditor.weekly', 'marking.pipeline', 'exams.report_cards', 'automation.nightly', 'staff_presence.close_day'] as const;
+export const SCHOOL_JOBS = ['early_warning.nightly', 'auditor.weekly', 'marking.pipeline', 'exams.report_cards', 'automation.nightly', 'staff_presence.close_day', 'summary.evening'] as const;
 export type SchoolJob = (typeof SCHOOL_JOBS)[number];
 export const NO_PERSON = NIL_UUID;
 const SCHOOL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -494,6 +494,20 @@ export async function ownLanguage(userId: string): Promise<'en' | 'hi' | null> {
 export async function setOwnLanguage(userId: string, lang: 'en' | 'hi'): Promise<void> {
   await asAccountService(async (client) => {
     await client.query(`update users set ui_language = $2, updated_at = now() where user_id = $1`, [userId, lang]);
+  });
+}
+
+// Whether the signed-in person gets the evening school summary by email (C626); on until they turn it off.
+export async function ownEveningSummary(userId: string): Promise<boolean> {
+  return asAccountService(async (client) => {
+    const { rows } = await client.query(`select evening_summary_email from users where user_id = $1`, [userId]);
+    return rows[0]?.evening_summary_email !== false;
+  });
+}
+
+export async function setOwnEveningSummary(userId: string, on: boolean): Promise<void> {
+  await asAccountService(async (client) => {
+    await client.query(`update users set evening_summary_email = $2, updated_at = now() where user_id = $1`, [userId, on]);
   });
 }
 
