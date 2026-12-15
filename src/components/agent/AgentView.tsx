@@ -124,7 +124,7 @@ export function AgentView({ lang, scan = false }: { lang: string; scan?: boolean
       <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
         <div className="flex min-w-0 flex-col gap-4 empty:hidden lg:col-start-2 lg:row-start-1">
       {waiting.length > 0 && (
-        <section aria-label={w.ready} className="flex flex-col gap-2">
+        <section id="changes" aria-label={w.ready} className="flex scroll-mt-20 flex-col gap-2">
           {waiting.map((r) => (
             <a key={r.requestId} href={`/app/ask/${r.requestId}`} className="flex min-h-[56px] items-center justify-between gap-3 rounded-lg border-2 border-tangerine bg-tangerine/10 px-4 py-3 text-base font-semibold text-slate">
               <span className="min-w-0">{r.title}</span>

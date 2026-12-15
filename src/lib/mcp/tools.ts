@@ -352,8 +352,9 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
       step: at >= 0 ? at + 1 : undefined,
       error: failed ? `step ${at + 1} (${failed.endpoint}) did not work: ${errorForModel(failed.error)}` : 'the draft could not be checked',
       answer: failed?.answer === undefined ? undefined : forAssistant(ctx.grantId, scope ? keepOwn(scope, failed.answer) : failed.answer, catalogEntry(failed.endpoint)?.module ?? ''),
-      note: 'Nothing was changed or saved. Fix the steps and draft again.',
+      note: failed && failed.status >= 500 ? 'Nothing was changed or saved. This is a fault in the School app itself, not your steps.' : 'Nothing was changed or saved. Fix the steps and draft again.',
       routes,
+      faults: run.steps.filter((s) => !s.ok && s.status >= 500).map((s) => ({ route: s.endpoint, status: s.status })),
     };
   }
   if (run.tier === 0 || run.changes.length === 0) return { ok: false as const, error: 'these steps would change nothing; nothing was saved', routes };
@@ -387,7 +388,8 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
     approve_url: `${ctx.origin}/app/ask/${requestId}`,
     changes,
     ...(run.changes.length > changes.length ? { more_changes: run.changes.length - changes.length } : {}),
-    note: 'Nothing has changed yet. Ask the person to open approve_url in the School app, check it and approve it. Then call school_change_status; carry on only when it says live.',
+    how_to_approve: ['Open approve_url, or tap "changes to check" at the top of any School app screen.', 'Press "See it in the app first" to look around the school with the change shown as a preview; nobody else sees it.', 'Press Go live, or Discard. Once live, "Undo this" on the same page prepares the reverse to check.'],
+    note: 'Nothing has changed yet. Give the person approve_url and how_to_approve. Then call school_change_status; carry on only when it says live.',
     routes,
   };
 }

@@ -7325,6 +7325,8 @@ export const en = {
   'billing.err.trial_over': 'This free month is over: the school is on its plan. Add a complimentary term instead.',
   'billing.err.trial_ends_on': 'Choose a last day after today and later than the one it has now, within the limit shown under the field.',
   // c226 end
+  'shell.changesWaiting.one': '{count} change to check',
+  'shell.changesWaiting.other': '{count} changes to check',
   'sync.saved': 'All saved',
   'sync.offline': 'Offline: showing what was last loaded',
   'sync.sending.one': 'Sending {count} change…',
