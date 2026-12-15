@@ -179,8 +179,8 @@ function toPublic(b: Block, ctx: Seal, topicKey: string, subject: string): Publi
 // child the answer they are being given.
 export async function countUnmetAsk(db: Db, child: FamilyChild, subject: string, topicKey: string | null): Promise<void> {
   await oneAtATime(db, async () => {
-    await db.query('savepoint unmet_ask');
     try {
+      await db.query('savepoint unmet_ask');
       await db.query(`select content.count_unmet_ask($1, $2, $3, $4, $5)`, [syllabusBoardOf(child), child.classLevel, subject, topicKey ?? '*', child.language === 'hi' ? 'hi' : 'en']);
       await db.query('release savepoint unmet_ask');
     } catch {

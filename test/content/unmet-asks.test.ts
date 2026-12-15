@@ -54,6 +54,8 @@ describe('content.topic_asks', () => {
     await asFamily(A, (q) => countUnmetAsk({ query: q }, child(), 'science', null));
     // Class 9 is not this family's: nothing is added.
     await asFamily(A, (q) => countUnmetAsk({ query: q }, child({ classLevel: 9 }), 'science', 'cbse.c9.science.u1.ch01.t01'));
+    // Nor is another board for this family's class.
+    await asFamily(A, (q) => countUnmetAsk({ query: q }, child({ board: 'CISCE' }), 'science', 'cisce.c7.science.u1.ch01.t01'));
     // A state-board child counts under the state's own board, in Hindi.
     await asFamily(B, (q) => countUnmetAsk({ query: q }, child({ classLevel: 9, board: 'STATE', language: 'hi' }), 'mathematics', 'st-ka.c9.mathematics.u1.ch01.t01'));
     const rows = (await db.pg.query(`select board_id, class_level, subject, topic_key, language, asks, day = (now() at time zone 'Asia/Kolkata')::date today from content.topic_asks order by board_id, topic_key`)).rows;

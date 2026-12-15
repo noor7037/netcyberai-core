@@ -20,7 +20,7 @@ unmet as (
   -- Refusals for want of a lesson (C634), the last 90 days; topic '*' is a question that named only a subject.
   select board_id, class_level, subject, sum(asks) as unmet_asks, count(distinct topic_key) filter (where topic_key <> '*') as topics_unmet
     from content.topic_asks
-   where day > current_date - 90
+   where day > (now() at time zone 'Asia/Kolkata')::date - 90
    group by 1, 2, 3
 ),
 chap as (

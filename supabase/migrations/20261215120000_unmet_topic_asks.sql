@@ -21,14 +21,16 @@ alter table content.topic_asks force row level security;
 revoke all on content.topic_asks from public, anon, authenticated, service_role, app_user, family_app;
 grant select on content.topic_asks to nca_super;
 
--- One unmet ask. Only for a class the calling family has a child in, so no family can raise another class's queue
+-- One unmet ask. Only for a board and class the calling family has a child in (the board as syllabusBoardOf names it), so no family can raise another class's queue
 -- (as content.count_waiting_ask). The day is India's, as the rest of the family app counts days.
 create function content.count_unmet_ask(p_board text, p_class integer, p_subject text, p_topic text, p_language text)
 returns void
 language sql security definer set search_path = '' as $$
   insert into content.topic_asks (board_id, class_level, subject, topic_key, language, day, asks)
   select p_board, p_class, p_subject, p_topic, p_language, (now() at time zone 'Asia/Kolkata')::date, 1
-   where exists (select 1 from family.children c where c.account_id = family.current_account() and c.class_level = p_class)
+   where exists (select 1 from family.children c
+                  where c.account_id = family.current_account() and c.class_level = p_class
+                    and p_board = case when c.board_id = 'STATE' then 'ST-' || substr(c.state_code, 4) else c.board_id end)
   on conflict (board_id, class_level, subject, topic_key, language, day) do update set asks = content.topic_asks.asks + 1
 $$;
 revoke all on function content.count_unmet_ask(text, integer, text, text, text) from public, anon, authenticated, service_role;
