@@ -85,6 +85,36 @@ export const PROMPTS: readonly PromptSpec[] = [
     text: () =>
       'Work this way: 1) call context; 2) read attendance/chronic, early-warning, syllabus/coverage and followups; 3) report the five things that most need the principal this week, each with its count and its route; 4) for each, say the one action the School app offers, and offer to draft it with prepare_change. Nothing else: no general advice.',
   },
+  // C620: the one-tap questions on the Connect card, as ready-made workflows inside the assistant.
+  {
+    name: 'today_brief',
+    title: 'Today’s school brief',
+    description: 'Today at a glance: attendance not yet saved, absences, homework, fees due and what waits for approval.',
+    args: [],
+    roles: ['principal', 'school_admin', 'academic_coordinator'],
+    text: () =>
+      'Work this way: 1) call context for today’s date; 2) call find for today’s attendance, homework, fees and approvals; 3) read those routes for today; 4) report in at most six short lines, each with its count and its route: classes without attendance, absent students, homework set, fees due, items waiting for approval, anything flagged; 5) say what could not be read rather than guessing.',
+  },
+  {
+    name: 'fee_followups',
+    title: 'Fee follow-ups this week',
+    description: 'The families whose fees are overdue, grouped by how long, with the follow-up the School app offers.',
+    args: [],
+    roles: ['principal', 'school_admin', 'accountant'],
+    text: () =>
+      'Work this way: 1) call context; 2) call find for overdue fees and follow-ups; 3) read them; 4) group the overdue families (as [S…] codes) by 1–30, 31–60 and over 60 days, with counts and totals; 5) list the follow-ups already due; 6) offer to draft the follow-ups with prepare_change. Never send anything.',
+  },
+  {
+    name: 'children_at_risk',
+    title: 'Children at risk',
+    description: 'Children flagged by attendance, marks or early warning, each with the reason and the next step.',
+    args: [{ name: 'class', description: 'A class, such as 6-A (optional)', required: false }],
+    text: (a) =>
+      [
+        `Class: ${asked(a.class, 'the whole school, or the teacher’s own classes')}`,
+        'Work this way: 1) call context; 2) read early-warning and attendance/chronic, and the latest results if open; 3) list each child as an [S…] code with the reason (attendance, marks or a flag) and the one step the School app offers; 4) most urgent first, at most 15; 5) offer to draft a step with prepare_change.',
+      ].join('\n'),
+  },
 ];
 
 export const promptsFor = (claims: Pick<SessionClaims, 'role'>) => PROMPTS.filter((p) => !p.roles || p.roles.includes(claims.role));

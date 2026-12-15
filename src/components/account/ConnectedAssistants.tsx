@@ -5,7 +5,6 @@ import { useStepUp } from '@/components/auth/StepUp';
 import { fill, type AssistWords } from '@/components/mcp/mcp-words';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { ASSISTANTS } from '@/lib/mcp/assistant-names';
 
 // "Connected assistants" (docs/45 §2): the assistants that can look things up in the school, read only, each with
 // Disconnect, which stops it at its next call. The principal and the office admin see everyone's at the school and
@@ -56,13 +55,11 @@ export function ConnectedAssistants({ w }: { w: AssistWords }) {
     </li>
   );
 
-  const canConnect = state.open.platform && state.open.school && (state.office || state.principal === true || state.open.teachers === true);
   return (
     <Card data-connected-assistants className="flex w-full max-w-md flex-col gap-3 text-slate">
       <h2 className="text-base font-bold">{w['mcp.assist.title']}</h2>
       <p className="text-sm text-slate/80">{w['mcp.assist.lead']}</p>
       {!state.open.platform && <p className="text-sm">{w['mcp.assist.platformOff']}</p>}
-      {canConnect && <ConnectButtons w={w} />}
       {state.grants.length === 0 && <p className="text-sm">{w['mcp.assist.none']}</p>}
       {mine.length > 0 && (
         <section className="flex flex-col gap-1">
@@ -99,40 +96,5 @@ export function ConnectedAssistants({ w }: { w: AssistWords }) {
         </p>
       )}
     </Card>
-  );
-}
-
-// C619: one tap per assistant: our address is copied and the assistant's own connector page opens; the person pastes
-// it there and approves on our page. Only an assistant's directory listing could skip the paste.
-function ConnectButtons({ w }: { w: AssistWords }) {
-  const [copied, setCopied] = useState(false);
-  const address = typeof window === 'undefined' ? '' : `${window.location.origin}/api/mcp`;
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(address);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
-  return (
-    <section data-assist-connect className="flex flex-col gap-2 rounded-lg bg-slate/5 p-3">
-      <h3 className="text-sm font-bold">{w['mcp.assist.connectTitle']}</h3>
-      <p className="text-sm text-slate/80">{w['mcp.assist.connectLead']}</p>
-      <div className="flex flex-wrap gap-2">
-        {ASSISTANTS.map((a) => (
-          <a key={a.id} data-assist-connect-to={a.id} href={a.href} target="_blank" rel="noopener noreferrer" onClick={() => void copy()} className="inline-flex min-h-[44px] items-center rounded-md bg-sapphire px-4 text-sm font-semibold text-white">
-            {fill(w['mcp.assist.connectTo'], { name: a.name })}
-          </a>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="font-semibold">{w['mcp.assist.address']}</span>
-        <code data-assist-address className="break-all rounded bg-white px-2 py-1">{address}</code>
-        <Button variant="outline" onClick={() => void copy()}>
-          {copied ? w['mcp.assist.copied'] : w['mcp.assist.copy']}
-        </Button>
-      </div>
-    </section>
   );
 }

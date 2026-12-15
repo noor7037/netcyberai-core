@@ -172,10 +172,10 @@ describe('how the model is told to work (acceptance 4)', () => {
     expect(init.json.result.instructions).toMatch(/own classes/);
     expect(init.json.result.instructions).toMatch(/never guess/);
     const prompts = (await mcp('prompts/list', {}, token)).json.result.prompts.map((p: { name: string }) => p.name);
-    expect(prompts).toEqual(['school_question', 'prepare_change', 'class_day']);
+    expect(prompts).toEqual(['school_question', 'prepare_change', 'class_day', 'children_at_risk']);
     const principal = await grant(db, PRINCIPAL, M_PRINCIPAL, A, 'principal');
     const pp = (await mcp('prompts/list', {}, await accessFor(principal))).json.result.prompts.map((p: { name: string }) => p.name);
-    expect(pp).toContain('principal_week');
+    expect(pp).toEqual(expect.arrayContaining(['principal_week', 'today_brief', 'fee_followups', 'children_at_risk']));
     const got = (await mcp('prompts/get', { name: 'prepare_change', arguments: { change: 'move [SK7Q2MX] to 6-B' } }, token)).json.result;
     expect(got.messages[0].content.text).toMatch(/school_draft_change/);
     expect(CLIENT).toBeTruthy();

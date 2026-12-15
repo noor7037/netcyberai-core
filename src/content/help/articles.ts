@@ -131,7 +131,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
     },
     steps: [
-      { en: `Easiest: in “My account”, under “Connected assistants”, press Connect Claude or Connect ${GPT}. The address is copied for you.`, hi: `सबसे आसान: “My account” में “Connected assistants” के नीचे Connect Claude या Connect ${GPT} दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
+      { en: `Easiest: in “My account”, open “AI assistants”, pick your assistant and press Open. The address is copied for you.`, hi: `सबसे आसान: “My account” में “AI assistants” खोलें, अपना असिस्टेंट चुनें और Open दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
       { en: 'Or copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'या यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
       { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
       { en: 'Your assistant opens SchoolingRoot. Sign in if asked, press Approve and type the code (from your authenticator app, or the one we email you).', hi: 'आपका असिस्टेंट SchoolingRoot खोलता है। पूछे जाने पर साइन इन करें, Approve दबाएँ और कोड लिखें (authenticator ऐप से, या जो हम ईमेल करते हैं)।' },

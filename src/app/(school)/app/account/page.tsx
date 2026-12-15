@@ -7,7 +7,8 @@ import { MySubjectsPanel } from '@/components/account/MySubjectsPanel';
 import { deviceWords } from '@/components/account/device-words';
 import { SecurityPanel } from '@/components/account/SecurityPanel';
 import { ConnectedAssistants } from '@/components/account/ConnectedAssistants';
-import { assistWords } from '@/components/mcp/mcp-words';
+import { assistWords, connectWords } from '@/components/mcp/mcp-words';
+import { ConnectWizard } from '@/components/mcp/ConnectWizard';
 import { CONNECT_ROLES } from '@/lib/mcp/oauth';
 import { AccountLanguage } from '@/components/account/AccountLanguage';
 import { ModulePage } from '@/components/app-ui/ModulePage';
@@ -42,6 +43,7 @@ export default async function AccountPage({ searchParams = {} }: { searchParams?
   const tabs: TabLink[] = [
     { id: 'profile', label: t(lang, 'c578i.account.profile') },
     { id: 'security', label: t(lang, 'c578i.account.security') },
+    ...(session && (CONNECT_ROLES.includes(session.role) || session.role === 'teacher') ? [{ id: 'assistants', label: t(lang, 'mcp.connect.tab') }] : []),
     { id: 'language', label: t(lang, 'lang.label') },
     ...(!leaveOff ? [{ id: 'leave', label: t(lang, 'c578i.account.leave') }] : []),
     ...(!payslipsOff ? [{ id: 'payslips', label: t(lang, 'c578i.account.payslips') }] : []),
@@ -69,9 +71,14 @@ export default async function AccountPage({ searchParams = {} }: { searchParams?
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <SecurityPanel w={deviceWords(lang)} />
-            {/* Staff MCP (docs/45, docs/47): the roles that may connect an assistant see their list; a teacher, their own. */}
-            {session && (CONNECT_ROLES.includes(session.role) || session.role === 'teacher') && <ConnectedAssistants w={assistWords(lang)} />}
           </div>
+        </div>
+      )}
+      {/* SchoolingRoot Connect (C620): pick the assistant, connect, and the list of connected assistants (docs/45, docs/47). */}
+      {active === 'assistants' && (
+        <div data-account-tab="assistants" className="grid min-w-0 gap-4 lg:grid-cols-2 lg:items-start">
+          <ConnectWizard w={connectWords(lang)} />
+          <ConnectedAssistants w={assistWords(lang)} />
         </div>
       )}
       {active === 'language' && <AccountLanguage lang={lang} title={t(lang, 'lang.label')} lead={t(lang, 'c578i.account.languageLead')} saved={t(lang, 'lang.saved')} />}
