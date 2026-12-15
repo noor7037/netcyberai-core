@@ -18,7 +18,8 @@ import { assistantsOpen, checkAuthorize, mayConnect, publicOrigin } from '@/lib/
 // The staff MCP's sign-in page (docs/45 §2). The middleware has already required the School app's own sign-in here
 // (and renewed it). An assistant's request is checked before anything is shown: an unknown assistant or a return
 // address it did not register is shown as an error and never followed; any other fault goes back to the assistant.
-// Then only the principal or the office admin, with the authenticator on, may answer.
+// Then only the principal or the office admin (or a teacher the principal allows) may answer; Approve asks for the
+// authenticator's code, or an emailed one for an account without it (C619).
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -49,7 +50,6 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
   if (!check.ok) return note(check.show === 'unknown_client' ? 'mcp.consent.unknownClient' : 'mcp.consent.badRedirect');
   const open = await assistantsOpen(session.schoolId);
   if (!mayConnect(session.role, open) || session.impersonation) return note(session.role === 'teacher' ? 'mcp.consent.teachersOff' : 'mcp.consent.role');
-  if (session.aal !== 'aal2') return note('mcp.consent.mfa', { href: '/app/account?tab=security', key: 'mcp.consent.mfaLink' });
   if (!open.platform) return note('mcp.assist.platformOff');
   if (!open.school) return note('mcp.assist.switchOff');
   const school = await withTenantContext(session, async (db) => String((await db.query(`select name from schools where school_id = $1`, [session.schoolId])).rows[0]?.name ?? ''));

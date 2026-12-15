@@ -21,6 +21,12 @@ export const CONSENT_KEYS = [
 ] as const;
 export const ASSIST_KEYS = [
   'mcp.assist.title',
+  'mcp.assist.connectTitle',
+  'mcp.assist.connectLead',
+  'mcp.assist.connectTo',
+  'mcp.assist.address',
+  'mcp.assist.copy',
+  'mcp.assist.copied',
   'mcp.assist.lead',
   'mcp.assist.none',
   'mcp.assist.mine',

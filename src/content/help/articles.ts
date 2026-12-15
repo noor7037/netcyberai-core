@@ -131,10 +131,10 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
       hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
     },
     steps: [
-      { en: 'First turn on the authenticator app in “My account”. A principal or office admin needs it to approve an assistant.', hi: 'पहले “My account” में authenticator ऐप चालू करें। असिस्टेंट को मंज़ूरी देने के लिए प्रिंसिपल या ऑफ़िस एडमिन को इसकी ज़रूरत होती है।' },
-      { en: 'Copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
+      { en: `Easiest: in “My account”, under “Connected assistants”, press Connect Claude or Connect ${GPT}. The address is copied for you.`, hi: `सबसे आसान: “My account” में “Connected assistants” के नीचे Connect Claude या Connect ${GPT} दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
+      { en: 'Or copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'या यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
       { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
-      { en: 'Your assistant opens the SchoolingRoot sign-in. Sign in, type your authenticator code and press Approve.', hi: 'आपका असिस्टेंट SchoolingRoot साइन-इन खोलता है। साइन इन करें, authenticator कोड लिखें और Approve दबाएँ।' },
+      { en: 'Your assistant opens SchoolingRoot. Sign in if asked, press Approve and type the code (from your authenticator app, or the one we email you).', hi: 'आपका असिस्टेंट SchoolingRoot खोलता है। पूछे जाने पर साइन इन करें, Approve दबाएँ और कोड लिखें (authenticator ऐप से, या जो हम ईमेल करते हैं)।' },
       { en: 'It now shows under “Connected assistants” in “My account”. Disconnect it there at any time.', hi: 'अब यह “My account” में “Connected assistants” के नीचे दिखता है। वहाँ से इसे कभी भी हटा सकते हैं।' },
     ],
     tips: [
