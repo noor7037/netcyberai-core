@@ -32,6 +32,13 @@ Class 3 is the Preparatory stage (NCF-SE 2023 / NEP 2020, ages 8–11). It bridg
 - **Language**: Short sentences of 8–12 words. Delhi household spoken Hindi (`तुम` register, English loanwords where natural in Devanagari, zero banned bookish Sanskritised words).
 - **Topic steps**: `hook`, `explain`, `diagram` (or `figure`), `lab` (or `why_no_lab`), `guided`, `keypoints`, `close`. No `examtip` step (never scare young children with board exam talk).
 - **Diagrams**: Flat, modern, bilingual SVG scenes (`viewBox` ~360 wide, fonts $\ge 14$, `data-t` attributes bound to `{ en, hi }` text objects).
+- **Classes 4–5** (checker): the Class 3 rules plus a `misconception` step in every topic, a `worked` step with
+  `faded` in every Mathematics topic, `retrieve` as the first step from topic 2 on, 8–15 minutes, a lab after the
+  explain step in at least 70% of topics, a Chapter Check of 8–10 `mcq`, and no option index above 35% of the
+  chapter's answers. Full rules: `docs/family-app/handover/c4-6/00_UNIVERSAL.md` §4.
+- **Hindi in Classes 4–8** (decision D1, Noor, Dec 2026): subject terms stay in English letters inside Hindi text
+  ("हर fraction के दो हिस्से होते हैं"). The checker accepts a Hindi label of up to 4 words in English letters only, and
+  does not apply the `BARE_EN` rule; a longer Hindi string still needs Devanagari.
 - **Labs**: Predict–observe–explain interactive labs matched to NCERT topics in `labs/defs/c03/<subject>/`. If a topic has no digital lab, provide a practical bilingual `why_no_lab` activity.
 - **Topic check**: Pool of exactly **8 formative items** per topic. The reader draws **5 items**, with a gentle mastery target of **3 of 5** to open the next topic.
 - **Calm retry**: If fewer than 3 items are correct, the child receives warm feedback ("Not yet. Every try helps you learn.") with an unlimited, calm retry without penalty or lock out.
@@ -195,6 +202,10 @@ Common fields: `id` (unique in the chapter, for example `t03-q5` or `test-q12`),
 - Spread the correct option: across a chapter no single index may hold more than 35% of `mcq`/`case` answers.
 - AR options (fixed, shown by the reader): 0 both true and R explains A; 1 both true but R does not explain A;
   2 A true, R false; 3 A false, R true.
+
+**Chapter test, Classes 6–8** (checker; decision D2, Noor, Dec 2026): **20 items**, pass mark 70%, at least 2 `case`, at least 2 `short` and at
+least 1 thinking question (an `mcq` or `case` with Bloom `analyse` or `evaluate`). No `ar`, no `long` and no `examtip`
+anywhere in the chapter (no board exam); topics run 10–15 minutes with 3–6 key points.
 
 **Chapter test** (`test.items`, Classes 9–10): **20 items** in the CBSE Acad-30/2024 theory mix, counted by marks
 as closely as items allow: about 50% competency (`case`, `ar`, source- or data-based `mcq`), 20% plain `mcq`, 30%
