@@ -129,6 +129,15 @@ const nextConfig = {
         source: '/family/:path*',
         headers: [{ key: 'Content-Security-Policy', value: `frame-src 'self' blob: data: ${FAMILY_FRAME_HOSTS.map((h) => `https://${h}`).join(' ')}` }],
       },
+      // The assistant sign-in page (C628): Allow is one tap, so no other site may show it inside a frame and steer the tap.
+      {
+        source: '/oauth/authorize',
+        headers: [
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+        ],
+      },
       {
         source: '/results/:path*',
         headers: [

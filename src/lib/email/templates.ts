@@ -13,8 +13,8 @@ import {
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
@@ -320,6 +320,16 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
     }
     // To the principal each evening (C626): the school's day in the principal's language. The sections are already words (counts,
     // class labels, the school's own terms); no student is named.
+    // To a person who just connected an AI assistant (C628): which one, which school, and where to disconnect it. The words
+    // come already in the person's language.
+    case 'assistant_connected': {
+      const url = str(data, 'url');
+      return {
+        subject: str(data, 'subject'),
+        html: wrap(`<p>${escapeHtml(str(data, 'lead'))}</p><p>${escapeHtml(str(data, 'notYou'))}</p><p><a href="${escapeHtml(url)}" style="color:#1d4ed8">${escapeHtml(str(data, 'open'))}</a></p>`, { automated: true }),
+        text: `${str(data, 'lead')}\n${str(data, 'notYou')}\n${str(data, 'open')}: ${url}`,
+      };
+    }
     case 'evening_summary': {
       const sections = Array.isArray(data.sections) ? (data.sections as { title?: unknown; lines?: unknown }[]) : [];
       if (!sections.every((s) => typeof s.title === 'string' && Array.isArray(s.lines) && s.lines.every((l) => typeof l === 'string'))) throw new PermanentJobError('email data has bad sections');

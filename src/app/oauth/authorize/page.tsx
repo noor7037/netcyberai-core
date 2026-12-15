@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { WordsProvider } from '@/components/app-shell/Words';
-import { STEP_UP_KEYS } from '@/components/auth/step-up-keys';
 import { ConsentCard } from '@/components/mcp/ConsentCard';
 import { consentWords } from '@/components/mcp/mcp-words';
 import { Card } from '@/components/ui/Card';
@@ -11,15 +9,13 @@ import { withTenantContext } from '@/lib/auth/db';
 import { canAccessApp } from '@/lib/auth/guards';
 import { getServerSession } from '@/lib/auth/server-session';
 import { t, type MessageKey } from '@/lib/i18n';
-import { pickWords } from '@/lib/i18n/pick';
 import { getLang } from '@/lib/i18n/server';
 import { assistantsOpen, checkAuthorize, mayConnect, publicOrigin } from '@/lib/mcp/oauth';
 
 // The staff MCP's sign-in page (docs/45 §2). The middleware has already required the School app's own sign-in here
 // (and renewed it). An assistant's request is checked before anything is shown: an unknown assistant or a return
 // address it did not register is shown as an error and never followed; any other fault goes back to the assistant.
-// Then only the principal or the office admin (or a teacher the principal allows) may answer; Approve asks for the
-// authenticator's code, or an emailed one for an account without it (C619).
+// Then only the principal or the office admin (or a teacher the principal allows) may answer; Allow is one tap (C628).
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -56,9 +52,7 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
 
   return (
     <Page>
-      <WordsProvider words={pickWords(lang, STEP_UP_KEYS)}>
-        <ConsentCard w={consentWords(lang)} client={check.request.client.clientName} school={school} role={t(lang, `role.${session.role}` as MessageKey)} query={q.toString()} drafts={check.request.scope === 'read draft'} local={check.request.local} />
-      </WordsProvider>
+      <ConsentCard w={consentWords(lang)} client={check.request.client.clientName} school={school} role={t(lang, `role.${session.role}` as MessageKey)} query={q.toString()} drafts={check.request.scope === 'read draft'} local={check.request.local} />
     </Page>
   );
 }

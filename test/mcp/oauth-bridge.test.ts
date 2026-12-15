@@ -99,22 +99,25 @@ describe('authorize: PKCE S256 required, return address matched exactly', () => 
   });
 });
 
-describe('consent (D2): principal or office admin, authenticator, step-up, same site', () => {
-  it('refuses a teacher, a missing step-up (with or without the authenticator) and another site; Cancel goes back with access_denied', async () => {
+describe('consent (D2, C628): principal or office admin, one tap, same site', () => {
+  it('refuses a teacher and another site; Allow needs no code (C628) and emails the person; Cancel goes back with access_denied', async () => {
     const query = authorizeQuery(challengeOf(verifier()));
-    expect((await consent(query, { token: await staffToken(TEACHER, 'teacher', A, M_TEACHER), stepUp: await stepUpFor(TEACHER) })).json.error).toBe('role');
-    // C619: without the authenticator app, the step-up (an emailed code) is the second factor; without it, no grant.
-    expect((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1') })).json.error).toBe('step_up_required');
-    expect(new URL((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1'), stepUp: await stepUpFor(PRINCIPAL) })).json.redirect).searchParams.get('code')).toBeTruthy();
-    const noStep = await consent(query, { token: await staffToken() });
-    expect(noStep.status).toBe(403);
-    expect(noStep.json.error).toBe('step_up_required');
-    expect((await consent(query, { token: await staffToken(), stepUp: await stepUpFor(PRINCIPAL), origin: 'https://evil.example' })).json.error).toBe('cross_site');
+    expect((await consent(query, { token: await staffToken(TEACHER, 'teacher', A, M_TEACHER) })).json.error).toBe('role');
+    // C628: the session on this device is the proof; no step-up, with or without the authenticator app.
+    expect(new URL((await consent(query, { token: await staffToken(PRINCIPAL, 'principal', A, M_PRINCIPAL, 'aal1') })).json.redirect).searchParams.get('code')).toBeTruthy();
+    const oneTap = await consent(authorizeQuery(challengeOf(verifier())), { token: await staffToken() });
+    expect(oneTap.json).toHaveProperty("redirect");
+    expect(new URL(oneTap.json.redirect).searchParams.get('code')).toBeTruthy();
+    // Each new connection is emailed to the person, with where to disconnect it; nothing from the school's records.
+    const mails = await q(`select payload from jobs where type = 'email.send' and payload->>'template' = 'assistant_connected' and payload->'to' ? (select email from users where user_id = $1)`, [PRINCIPAL]);
+    expect(mails.length).toBeGreaterThanOrEqual(2);
+    expect(mails[0].payload.data.url).toBe(`${ORIGIN}/app/account?tab=assistants`);
+    expect((await consent(query, { token: await staffToken(), origin: 'https://evil.example' })).json.error).toBe('cross_site');
     const cancel = await consent(query, { token: await staffToken(), decision: 'deny' });
     expect(new URL(cancel.json.redirect).searchParams.get('error')).toBe('access_denied');
     // Switched off (the platform, or the school): nobody is asked to connect.
     await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.enabled'`);
-    expect((await consent(query, { token: await staffToken(), stepUp: await stepUpFor(PRINCIPAL) })).json.error).toBe('switched_off');
+    expect((await consent(query, { token: await staffToken() })).json.error).toBe('switched_off');
     expect(await q(`select count(*)::int n from mcp_grants where user_id = $1`, [TEACHER])).toEqual([{ n: 0 }]);
   });
 
