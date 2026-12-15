@@ -15041,4 +15041,8 @@ export const hi: Record<keyof typeof en, string> = {
   'mcp.assist.teachersTurnOff': 'शिक्षकों को जोड़ने से रोकें',
   'mcp.assist.platformOff': 'असिस्टेंट जोड़ना अभी शुरू नहीं हुआ है।',
   // slice1 staff mcp end
+  // c624 undo timeline
+  'c578g.sd.tab.changes': 'बदलाव',
+  'c624.class.changes': 'बदलाव',
+  // c624 end
 };

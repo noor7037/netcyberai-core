@@ -1361,6 +1361,22 @@ const changesWaiting = async (page) => {
 const changesOff = async () => {
   await db.pg.query(`delete from agent_requests where request_id = any($1::uuid[])`, [CHANGES]);
 };
+// C624: the change timeline on Ask, with a class-teacher change made by hand, and its Undo opened inline.
+const undoTimeline = async (page) => {
+  const { rows } = await db.pg.query(`select c.class_id, c.name, (select user_id from users where school_id = $1 and role = 'teacher' and is_active order by user_id limit 1) as teacher from classes c where c.school_id = $1 order by c.name limit 1`, [SCHOOL]);
+  const c = rows[0];
+  await db.pg.query(`update classes set class_teacher_id = $2 where school_id = $1 and class_id = $3`, [SCHOOL, c.teacher, c.class_id]);
+  await db.pg.query(
+    `insert into audit_log (school_id, actor_user_id, actor_role, event_action, target_type, target_id, before_state, after_state) values ($1, $2, 'principal', 'class.class_teacher', 'classes', $3, '{"class_teacher_id": null}', $4)`,
+    [SCHOOL, PEOPLE.principal.sub, c.class_id, JSON.stringify({ class_teacher_id: c.teacher })]
+  );
+  await page.goto(new URL('/app/ask', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /Undo this/ }).first().click();
+  await page.getByRole('button', { name: /Undo now/ }).waitFor({ timeout: 30000 });
+};
+const undoTimelineDone = async () => {
+  await db.pg.query(`delete from agent_requests where school_id = $1 and title like 'Undo:%'`, [SCHOOL]);
+};
 // C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
 const mcpConnectPick = async (page) => {
   await mcpAssistants(page);
@@ -7644,6 +7660,7 @@ const SCREENS = [
   ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
   ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
   ['principal', 'app-changes-waiting', '/app/my-day', changesWaiting, changesOff],
+  ['principal', 'app-undo-timeline', '/app/ask', undoTimeline, undoTimelineDone],
   ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],
