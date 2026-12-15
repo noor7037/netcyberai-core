@@ -39,7 +39,7 @@ export default async function SummaryPage() {
   const on = role === 'principal' ? await ownEveningSummary(session!.sub).catch(() => true) : null;
 
   return (
-    <ModulePage moduleId="dashboard" help="use-my-day" title={t(lang, 'summary.title')} purpose={t(lang, 'summary.purpose')} eyebrow={t(lang, 'summary.for', { date: dateWords(lang, date) })} headerLang={lang}>
+    <ModulePage moduleId="dashboard" help="use-my-day" tour="summary" title={t(lang, 'summary.title')} purpose={t(lang, 'summary.purpose')} eyebrow={t(lang, 'summary.for', { date: dateWords(lang, date) })} headerLang={lang}>
       <div className="flex flex-col gap-5">
         <EveningSummaryView sections={summary && !isEmptySummary(summary) ? summarySections(lang, summary) : []} lang={lang} failed={summary ? summary.failed : 1} />
         {on !== null && <EveningSummarySwitch initial={on} lang={lang} />}
