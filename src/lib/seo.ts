@@ -77,7 +77,7 @@ export const pageMeta = {
   aiAssistants: {
     path: '/features/connect-ai-assistant',
     title: `Connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} to Your School`,
-    description: `Principals ask ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} about attendance, fees and children who need help. No child names leave; changes wait for approval.`,
+    description: `Principals ask ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} about attendance, fees and children who need help. No child’s name leaves the school, and every change waits for approval.`,
   },
   teacherImpact: {
     path: '/features/teacher-impact-card-principal-only',
