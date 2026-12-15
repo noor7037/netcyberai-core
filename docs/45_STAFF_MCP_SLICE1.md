@@ -177,11 +177,11 @@ The principal can see "what Claude looked up" from that log.
   - Over a limit, a single call gets an ordinary tool answer: "Nothing was run … wait N seconds", plus `Retry-After`
     with the seconds left in that window. A batch gets HTTP 429 with the same header. A refused call is recorded in
     `mcp_calls` as `refused`, with no routes.
-  - In flight: each running tool call writes its own row (a batch writes one per call), then counts the person's rows
-    younger than 35 s; over the limit, it deletes its rows and is told to wait. Each statement commits on its own, so
-    two calls entering at once both see each other: at worst both wait, never both over the limit. The rows are
-    deleted in a `finally` that covers every path after entry, a thrown error included. A row left by a process that
-    died stops counting after 35 s (longer than the route's 30 s).
+  - In flight: each running tool call holds its own row (a batch, one per call, all or none). Entry takes turns per
+    person on a transaction lock (`pg_advisory_xact_lock`): count the person's rows younger than 35 s, and write this
+    call's rows only if they fit. Calls arriving together on any number of instances are admitted until the limit,
+    never past it. The rows are deleted in a `finally` that covers every path after entry, a thrown error included. A
+    row left by a process that died stops counting after 35 s (longer than the route's 30 s).
   - A batch is counted call by call. The first call over a limit holds the whole batch back (HTTP 429) before any of it
     runs; the calls counted before it stay counted.
   - Fixed windows let up to twice a window's limit through across a window boundary (for example 15 just before and
@@ -214,6 +214,13 @@ from mcp_calls where created_at > now() - interval '1 day' group by 1, 2 order b
 - `failed` above 1% over an hour, or any `mcp.request` log line at status 500 or above;
 - the service minute above 900 (75% of 1,200);
 - Postgres connections above 45 of 60 (`select count(*) from pg_stat_activity`).
+
+**Real-Postgres concurrency proofs.** `bash scripts/mcp_pg_concurrency.sh` makes a throwaway PostgreSQL cluster,
+applies every migration, runs `test/mcp/pg-concurrency.test.ts` (four app module copies, each with its own pool of
+10), then deletes the cluster. It proves: 20 simultaneous entries admit exactly 5 (20 rounds); 40 workers for 5 s
+never run more than 5 at once; 10 identical saves at the same instant make one change request and all get its id
+(20 rounds); 10 identical drafts through the route all succeed with one request. With either lock removed the same
+tests fail (6 admitted, 22 running at once, 4 copies saved). Not part of CI, which has no PostgreSQL server.
 
 **Staging load test plan (production is never load-tested without the founder's approval).**
 1. Make a Supabase branch of TEST, which is real Postgres, and a Vercel preview deployment pointed at it, with its

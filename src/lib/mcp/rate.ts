@@ -17,7 +17,7 @@ import { clientIp } from '@/lib/onboarding/intake';
 //   - the whole service (every school): 1,200 a minute, so one busy school cannot starve the database (60 connections);
 //   - per tool: drafts 40 a day per grant, fault tickets 3 a day per grant (below and in faults.ts).
 // Only tool calls count. The protocol's own steps (initialize, the tool list, notifications), which an assistant such as
-// ChatGPT sends around every call, have their own ceiling per grant that only a runaway client reaches.
+// an assistant sends around every call, have their own ceiling per grant that only a runaway client reaches.
 export const LIMITS = {
   personBurst: 15,
   personBurstSeconds: 5,
@@ -96,39 +96,40 @@ export async function toolCallOver(who: Who): Promise<{ layer: Layer; wait: numb
 }
 
 // Calls in flight for one person (C630). Each running call holds its own row (a unique bucket under the person's prefix,
-// stamped with its start); a call is admitted when, after its rows are written, the person's rows younger than
-// IN_FLIGHT_EXPIRY_SECONDS number no more than the limit. Every statement commits on its own, so two calls entering at
-// once both see each other: at worst both are told to wait, never both let in over the limit. A row left by a process
-// that died stops counting after the expiry (longer than the route's 30-second limit), and the sweep deletes it later.
-// A batch holds one row per tool call it carries.
+// stamped with its start). Entry takes turns per person on a transaction lock: count the person's rows younger than
+// IN_FLIGHT_EXPIRY_SECONDS, and write this call's rows only if they fit under the limit. So calls arriving together on
+// any number of instances are admitted one after another until the limit is reached, never past it, and never all
+// turned away. A row left by a process that died stops counting after the expiry (longer than the route's 30-second
+// limit), and the sweep deletes it later. A batch takes one row per tool call it carries, all or none.
 export const IN_FLIGHT_EXPIRY_SECONDS = 35;
 export async function enterInFlight(who: Who, calls = 1): Promise<(() => Promise<void>) | null> {
   const prefix = `person:${who.schoolId}:${who.userId}:f:`;
   const mine = await withBackendConnection(async (db) => {
-    const { rows } = await db.query(
-      `insert into mcp_rate_windows (bucket, window_start, hits) select $1 || gen_random_uuid()::text, now(), 1 from generate_series(1, $2) returning bucket`,
-      [prefix, calls]
-    );
-    return rows.map((r) => String(r.bucket));
+    await db.query('begin');
+    try {
+      await db.query(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [prefix]);
+      const running = Number(
+        (await db.query(`select count(*)::int n from mcp_rate_windows where bucket >= $1 and bucket < $1 || '~' and window_start > now() - make_interval(secs => $2)`, [prefix, IN_FLIGHT_EXPIRY_SECONDS])).rows[0].n
+      );
+      if (running + calls > limit('personInFlight')) {
+        await db.query('rollback');
+        return null;
+      }
+      const { rows } = await db.query(
+        `insert into mcp_rate_windows (bucket, window_start, hits) select $1 || gen_random_uuid()::text, now(), 1 from generate_series(1, $2) returning bucket`,
+        [prefix, calls]
+      );
+      await db.query('commit');
+      return rows.map((r) => String(r.bucket));
+    } catch (err) {
+      await db.query('rollback').catch(() => {});
+      throw err;
+    }
   });
-  const leave = async () => {
+  if (!mine) return null;
+  return async () => {
     await withBackendConnection((db) => db.query(`delete from mcp_rate_windows where bucket = any($1::text[])`, [mine])).catch(() => {});
   };
-  const running = await withBackendConnection(async (db) =>
-    Number(
-      (
-        await db.query(`select count(*)::int n from mcp_rate_windows where bucket >= $1 and bucket < $1 || '~' and window_start > now() - make_interval(secs => $2)`, [prefix, IN_FLIGHT_EXPIRY_SECONDS])
-      ).rows[0].n
-    )
-  ).catch(async (err) => {
-    await leave();
-    throw err;
-  });
-  if (running > limit('personInFlight')) {
-    await leave();
-    return null;
-  }
-  return leave;
 }
 
 export const grantProtocolOverLimit = (grantId: string) => overLimit(`grant:${grantId}:p`, 60, LIMITS.grantProtocolPerMinute);
