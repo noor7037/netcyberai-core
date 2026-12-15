@@ -1,3 +1,4 @@
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 // Help Center guides (C129): one task per guide, 3 to 7 steps, written from
 // the screens as they are today. Button and field names are quoted exactly
 // as the screen shows them (the app's screens are in English, so the Hindi
@@ -7,6 +8,8 @@
 // HINDI_REVIEWED stays false, and every Hindi page says so, until Noor
 // approves it. test/help/help.test.ts checks every guide has both
 // languages, 3 to 7 steps, and related guides that exist.
+
+const GPT = ASSISTANT_NAMES.openai;
 
 export type HelpLang = 'en' | 'hi';
 export const HELP_LANGS: readonly HelpLang[] = ['en', 'hi'];
@@ -122,15 +125,15 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     slug: 'connect-an-assistant',
     category: 'account',
     audience: 'office',
-    title: { en: 'Connect Claude or ChatGPT to your school', hi: 'Claude या ChatGPT को अपने स्कूल से जोड़ें' },
+    title: { en: `Connect Claude or ${GPT} to your school`, hi: `Claude या ${GPT} को अपने स्कूल से जोड़ें` },
     summary: {
       en: 'Paste one address into your assistant, sign in and approve. It can look things up and prepare changes; a person approves every change here.',
       hi: 'अपने असिस्टेंट में एक पता डालें, साइन इन करें और मंज़ूरी दें। यह जानकारी देख सकता है और बदलाव तैयार कर सकता है; हर बदलाव यहाँ कोई व्यक्ति मंज़ूर करता है।',
     },
     steps: [
-      { en: 'Easiest: in “My account”, under “Connected assistants”, press “Connect Claude” or “Connect ChatGPT”. The address is copied for you.', hi: 'सबसे आसान: “My account” में “Connected assistants” के नीचे “Connect Claude” या “Connect ChatGPT” दबाएँ। पता अपने-आप कॉपी हो जाता है।' },
+      { en: `Easiest: in “My account”, under “Connected assistants”, press Connect Claude or Connect ${GPT}. The address is copied for you.`, hi: `सबसे आसान: “My account” में “Connected assistants” के नीचे Connect Claude या Connect ${GPT} दबाएँ। पता अपने-आप कॉपी हो जाता है।` },
       { en: 'Or copy this address exactly, with nothing after it: https://www.netcyberai.com/api/mcp', hi: 'या यह पता बिल्कुल ऐसे ही कॉपी करें, इसके बाद कुछ न जोड़ें: https://www.netcyberai.com/api/mcp' },
-      { en: 'Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ChatGPT: open Settings, then Connectors (developer mode may need to be on), and add the address.', hi: 'Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ChatGPT: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।' },
+      { en: `Claude: open Settings, then Connectors, then Add custom connector, and paste the address. ${GPT}: open Settings, then Connectors (developer mode may need to be on), and add the address.`, hi: `Claude: Settings, फिर Connectors, फिर Add custom connector खोलें और पता डालें। ${GPT}: Settings, फिर Connectors खोलें (developer mode चालू करना पड़ सकता है) और पता जोड़ें।` },
       { en: 'Your assistant opens SchoolingRoot. Sign in if asked, press Approve and type the code (from your authenticator app, or the one we email you).', hi: 'आपका असिस्टेंट SchoolingRoot खोलता है। पूछे जाने पर साइन इन करें, Approve दबाएँ और कोड लिखें (authenticator ऐप से, या जो हम ईमेल करते हैं)।' },
       { en: 'It now shows under “Connected assistants” in “My account”. Disconnect it there at any time.', hi: 'अब यह “My account” में “Connected assistants” के नीचे दिखता है। वहाँ से इसे कभी भी हटा सकते हैं।' },
     ],
@@ -140,7 +143,7 @@ export const HELP_ARTICLES: readonly HelpArticle[] = [
     ],
     start: { href: '/app/account', label: { en: 'My account', hi: 'मेरा खाता (My account)' } },
     related: ['set-up-authenticator', 'sign-in'],
-    keywords: ['mcp', 'claude', 'chatgpt', 'connector', 'assistant', 'ai', 'connect', 'असिस्टेंट', 'कनेक्टर'],
+    keywords: ['mcp', 'claude', GPT.toLowerCase(), 'connector', 'assistant', 'ai', 'connect', 'असिस्टेंट', 'कनेक्टर'],
   },
   {
     slug: 'send-staff-reset-code',

@@ -5,6 +5,7 @@ import { useStepUp } from '@/components/auth/StepUp';
 import { fill, type AssistWords } from '@/components/mcp/mcp-words';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { ASSISTANTS } from '@/lib/mcp/assistant-names';
 
 // "Connected assistants" (docs/45 §2): the assistants that can look things up in the school, read only, each with
 // Disconnect, which stops it at its next call. The principal and the office admin see everyone's at the school and
@@ -103,10 +104,6 @@ export function ConnectedAssistants({ w }: { w: AssistWords }) {
 
 // C619: one tap per assistant: our address is copied and the assistant's own connector page opens; the person pastes
 // it there and approves on our page. Only an assistant's directory listing could skip the paste.
-const ASSISTANTS = [
-  { id: 'claude', key: 'mcp.assist.connectClaude', href: 'https://claude.ai/settings/connectors' },
-  { id: 'chatgpt', key: 'mcp.assist.connectChatgpt', href: 'https://chatgpt.com/#settings/Connectors' },
-] as const;
 function ConnectButtons({ w }: { w: AssistWords }) {
   const [copied, setCopied] = useState(false);
   const address = typeof window === 'undefined' ? '' : `${window.location.origin}/api/mcp`;
@@ -125,7 +122,7 @@ function ConnectButtons({ w }: { w: AssistWords }) {
       <div className="flex flex-wrap gap-2">
         {ASSISTANTS.map((a) => (
           <a key={a.id} data-assist-connect-to={a.id} href={a.href} target="_blank" rel="noopener noreferrer" onClick={() => void copy()} className="inline-flex min-h-[44px] items-center rounded-md bg-sapphire px-4 text-sm font-semibold text-white">
-            {w[a.key]}
+            {fill(w['mcp.assist.connectTo'], { name: a.name })}
           </a>
         ))}
       </div>
