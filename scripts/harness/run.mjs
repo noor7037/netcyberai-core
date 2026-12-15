@@ -1339,6 +1339,22 @@ const mcpAssistants = async (page) => {
   await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
   await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
 };
+// C623: two changes waiting for the principal (one from a connected assistant's kind of work), so the top bar shows
+// "2 changes to check" on every screen; it opens the list on Ask.
+const CHANGES = ['5c623000-0000-4000-8000-000000000001', '5c623000-0000-4000-8000-000000000002'];
+const changesWaiting = async (page) => {
+  for (const [id, title] of [[CHANGES[0], 'Move Class 6 maths to period 2 on Mondays'], [CHANGES[1], 'Add a reminder rule for overdue fees']]) {
+    await db.pg.query(
+      `insert into agent_requests (request_id, school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role) values ($1, $2, $3, '', '[{"endpoint":"PUT settings/:moduleId"}]', 1, '{}', repeat('a', 64), $4, 'principal') on conflict do nothing`,
+      [id, SCHOOL, title, PEOPLE.principal.sub]
+    );
+  }
+  await page.goto(new URL('/app/my-day', page.url()).toString(), { waitUntil: 'networkidle' });
+  await page.locator('[data-changes-waiting="2"]').first().waitFor({ timeout: 20000 });
+};
+const changesOff = async () => {
+  await db.pg.query(`delete from agent_requests where request_id = any($1::uuid[])`, [CHANGES]);
+};
 // C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
 const mcpConnectPick = async (page) => {
   await mcpAssistants(page);
@@ -7621,6 +7637,7 @@ const SCREENS = [
   ['principal', 'app-account', '/app/account'],
   ['principal', 'app-oauth-consent', '/oauth/authorize', mcpConsent, mcpOff],
   ['principal', 'app-account-assistants', '/app/account?tab=assistants', mcpAssistants, mcpOff],
+  ['principal', 'app-changes-waiting', '/app/my-day', changesWaiting, changesOff],
   ['principal', 'app-account-connect-steps', '/app/account?tab=assistants', mcpConnectPick, mcpOff],
   ['principal', 'app-help', '/app/help'],
   ['principal', 'app-tickets', '/app/help/ticket'],

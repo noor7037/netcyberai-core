@@ -12,6 +12,7 @@ import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
 import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
 import { contextTool, draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
 import { instructionsFor, promptsFor } from './guide';
+import { isFault, raiseFaultTicket, type Fault } from './faults';
 
 // The staff MCP (docs/45, Slice 1): Streamable HTTP, stateless, plain JSON answers, one server per request. Each call:
 //   1. the bearer is an MCP access token for this address (never a session cookie, never another kind of token);
@@ -27,7 +28,9 @@ type Ctx = { claims: SessionClaims; auth: Auth; grantId: string; origin: string 
 type ToolText = { content: { type: 'text'; text: string }[]; isError?: boolean };
 const text = (value: unknown, isError = false): ToolText => ({ content: [{ type: 'text', text: JSON.stringify(value) }], ...(isError ? { isError: true } : {}) });
 
-async function run(ctx: Ctx, tool: string, work: () => Promise<{ value: unknown; routes?: string[]; rows?: number; bytes?: number }>): Promise<ToolText> {
+// A fault in the School app itself (a route answering 500 or more, or a tool that throws) raises a ticket with the
+// SchoolingRoot team at once, and the answer tells the assistant its number and where the person follows it (C623).
+async function run(ctx: Ctx, tool: string, work: () => Promise<{ value: unknown; routes?: string[]; rows?: number; bytes?: number; faults?: Fault[] }>): Promise<ToolText> {
   const started = Date.now();
   let outcome: 'ok' | 'refused' | 'failed' = 'ok';
   let out: ToolText;
@@ -38,11 +41,13 @@ async function run(ctx: Ctx, tool: string, work: () => Promise<{ value: unknown;
     const done = await work();
     routes = done.routes ?? [];
     rows = done.rows ?? 0;
-    out = text(done.value);
+    const support = done.faults?.length ? await raiseFaultTicket(ctx, tool, done.faults) : null;
+    out = text(support && done.value && typeof done.value === 'object' ? { ...(done.value as object), support } : done.value);
     bytes = done.bytes ?? Buffer.byteLength(out.content[0].text);
   } catch (err) {
     outcome = err instanceof SessionRevokedError ? 'refused' : 'failed';
-    out = text({ error: outcome === 'refused' ? 'this connection has ended; connect again from the School app' : 'the School app could not answer; try again' }, true);
+    const support = outcome === 'failed' ? await raiseFaultTicket(ctx, tool, []) : null;
+    out = text({ error: outcome === 'refused' ? 'this connection has ended; connect again from the School app' : 'the School app could not answer', ...(support ? { support } : {}) }, true);
   }
   await recordCall({ grantId: ctx.grantId, schoolId: ctx.claims.schoolId as string, tool, routes, outcome, rows, bytes, ms: Date.now() - started }).catch(() => {});
   return out;
@@ -81,7 +86,8 @@ function serverFor(ctx: Ctx): McpServer {
     async ({ reads }) =>
       run(ctx, 'read', async () => {
         const r = await readTool(ctx, reads);
-        return { value: { results: r.results, names: `Names stay in the School app: ${ctx.origin}/app` }, routes: r.routes, rows: r.rows, bytes: r.bytes };
+        const faults = r.results.filter((x) => !x.ok && isFault(x.status)).map((x) => ({ route: x.route, status: x.status }));
+        return { value: { results: r.results, names: `Names stay in the School app: ${ctx.origin}/app` }, routes: r.routes, rows: r.rows, bytes: r.bytes, faults };
       })
   );
   server.registerTool(
@@ -112,8 +118,8 @@ function serverFor(ctx: Ctx): McpServer {
     async (ask) =>
       run(ctx, 'school_draft_change', async () => {
         const r = await draftTool(ctx, ask);
-        const { routes, ...value } = r as typeof r & { routes?: string[] };
-        return { value, routes: routes ?? [] };
+        const { routes, faults, ...value } = r as typeof r & { routes?: string[]; faults?: Fault[] };
+        return { value, routes: routes ?? [], faults };
       })
   );
   for (const p of promptsFor(ctx.claims)) {

@@ -7317,6 +7317,8 @@ export const hi: Record<keyof typeof en, string> = {
   'billing.err.trial_over': 'यह मुफ़्त महीना ख़त्म हो चुका है: स्कूल अपने प्लान पर है। इसकी जगह मुफ़्त मॉड्यूल की शर्त जोड़ें।',
   'billing.err.trial_ends_on': 'आज के बाद का और अभी वाले से बाद का आख़िरी दिन चुनें, फ़ील्ड के नीचे बताई सीमा के भीतर।',
   // c226 end
+  'shell.changesWaiting.one': '{count} बदलाव देखना है',
+  'shell.changesWaiting.other': '{count} बदलाव देखने हैं',
   'sync.saved': 'सब सेव है',
   'sync.offline': 'ऑफ़लाइन: पिछली बार जो खुला था वही दिख रहा है',
   'sync.sending.one': '{count} बदलाव भेजा जा रहा है…',
