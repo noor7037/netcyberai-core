@@ -5,7 +5,7 @@ import { canAccessApp } from '@/lib/auth/guards';
 import { requireStepUp } from '@/lib/auth/step-up';
 import { sessionOf } from '@/lib/auth/surfaces';
 import type { AppSessionClaims } from '@/lib/auth/types';
-import { assistantsOpen, CONNECT_ROLES, disconnect, setSchoolSwitch, setTeacherSwitch, standingGrants } from '@/lib/mcp/oauth';
+import { assistantsOpen, CONNECT_ROLES, disconnect, recentCalls, setSchoolSwitch, setTeacherSwitch, standingGrants } from '@/lib/mcp/oauth';
 
 // "Connected assistants" on the account page (docs/45 §2): the staff MCP grants still standing. A person sees and
 // disconnects their own; the principal and the office admin see and disconnect any of the school's, and switch
@@ -26,13 +26,16 @@ export async function GET(req: NextRequest) {
   const office = CONNECT_ROLES.includes(claims.role);
   try {
     const grants = await standingGrants(claims.schoolId, claims.sub, office);
+    // C622: what the assistants looked up (the tool, the areas, rows sent), never the question or the answer.
+    const calls = await recentCalls(claims.schoolId, claims.sub, office);
     // Names of the people who connected, read as this person in their own school (and their session checked live).
-    const ids = [...new Set(grants.map((g) => g.userId))];
+    const ids = [...new Set([...grants.map((g) => g.userId), ...calls.map((c) => c.userId)])];
     const names = await withTenantContext(claims, async (db) =>
       ids.length ? new Map((await db.query(`select user_id, display_name from users where school_id = $1 and user_id = any($2::uuid[])`, [claims.schoolId, ids])).rows.map((r) => [String(r.user_id), String(r.display_name ?? '')])) : new Map<string, string>()
     );
     const view = grants.map((g) => ({ grantId: g.grantId, clientName: g.clientName, createdAt: g.createdAt, lastUsedAt: g.lastUsedAt, calls30d: g.calls30d, mine: g.userId === claims.sub, byName: names.get(g.userId) ?? '' }));
-    return answer({ grants: view, office, principal: claims.role === 'principal', open: await assistantsOpen(claims.schoolId) });
+    const activity = calls.map((c) => ({ at: c.at, clientName: c.clientName, tool: c.tool, areas: c.areas, rows: c.rows, outcome: c.outcome, mine: c.userId === claims.sub, byName: names.get(c.userId) ?? '' }));
+    return answer({ grants: view, activity, office, principal: claims.role === 'principal', open: await assistantsOpen(claims.schoolId) });
   } catch (err) {
     const resp = sessionErrorResponse(err);
     if (resp) return resp;

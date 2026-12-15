@@ -5,6 +5,7 @@ import { useStepUp } from '@/components/auth/StepUp';
 import { AssistantLogo } from '@/components/mcp/AssistantLogo';
 import { fill, type AssistWords, type ConnectWords } from '@/components/mcp/mcp-words';
 import { ASSISTANTS, type Assistant } from '@/lib/mcp/assistant-names';
+import { toolWord, type AreaId } from '@/lib/mcp/activity-words';
 
 // SchoolingRoot Connect (C620): one panel, one row per assistant with its own mark. A row is Connected (Open, Disconnect),
 // Connect (the three steps open in the row: copy the address, open the assistant's connector page, approve here with a
@@ -15,7 +16,8 @@ import { ASSISTANTS, type Assistant } from '@/lib/mcp/assistant-names';
 // a fresh step-up (docs/45 §2).
 
 type Grant = { grantId: string; clientName: string; createdAt: string; lastUsedAt: string | null; calls30d: number; mine: boolean; byName: string };
-type State = { grants: Grant[]; office: boolean; principal?: boolean; open: { platform: boolean; school: boolean; teachers?: boolean } };
+type Activity = { at: string; clientName: string; tool: string; areas: AreaId[]; rows: number; outcome: 'ok' | 'refused' | 'failed'; mine: boolean; byName: string };
+type State = { grants: Grant[]; activity?: Activity[]; office: boolean; principal?: boolean; open: { platform: boolean; school: boolean; teachers?: boolean } };
 
 const QUESTIONS = [
   ['mcp.connect.l.brief', 'mcp.connect.q.brief'],
@@ -50,8 +52,10 @@ export function ConnectWizard({ w, a: aw }: { w: ConnectWords; a: AssistWords })
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [allActivity, setAllActivity] = useState(false);
   const known = useRef<Set<string> | null>(null);
   const address = typeof window === 'undefined' ? '' : `${window.location.origin}/api/mcp`;
+  const when = (iso: string) => new Date(iso).toLocaleString(w.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
   const day = (iso: string) => new Date(iso).toLocaleDateString(w.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const load = useCallback(async () => {
@@ -298,6 +302,49 @@ export function ConnectWizard({ w, a: aw }: { w: ConnectWords; a: AssistWords })
               </li>
             )}
           </ul>
+        </div>
+      )}
+
+      {state.activity && (state.activity.length > 0 || mine.length > 0) && (
+        <div data-connect-activity className="flex flex-col gap-3">
+          <div className="flex flex-col">
+            <h3 className="text-sm font-bold">{w['mcp.activity.title']}</h3>
+            <p className="max-w-[62ch] text-xs text-slate/70">{w['mcp.activity.lead']}</p>
+          </div>
+          {state.activity.length === 0 ? (
+            <p className="text-sm text-slate/70">{w['mcp.activity.empty']}</p>
+          ) : (
+            <ul className="overflow-hidden rounded-2xl border border-slate/10 bg-white text-sm">
+              {(allActivity ? state.activity : state.activity.slice(0, 8)).map((c, i) => {
+                const a = assistantOf(c.clientName);
+                return (
+                  <li key={`${c.at}-${i}`} data-activity-row={c.outcome} className="flex items-start gap-3 border-t border-slate/10 px-4 py-3 first:border-t-0 sm:px-5">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate/10">{a ? <AssistantLogo id={a.id} className="h-4 w-4" /> : null}</span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="font-semibold">{w[toolWord(c.tool)]}</span>
+                        {c.outcome !== 'ok' && (
+                          <span className="rounded-full bg-tangerine/10 px-2 py-0.5 text-xs font-semibold text-slate">{c.outcome === 'refused' ? w['mcp.activity.refused'] : w['mcp.activity.failed']}</span>
+                        )}
+                      </span>
+                      <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate/70">
+                        {[c.areas.map((id) => w[`module.${id}`]).join(', '), c.rows > 0 ? fill(w['mcp.activity.rows'], { n: c.rows }) : '', state.office ? (c.mine ? w['mcp.activity.you'] : c.byName) : '', when(c.at)]
+                          .filter(Boolean)
+                          .map((part) => (
+                            <span key={part}>{part}</span>
+                          ))}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {!allActivity && state.activity.length > 8 && (
+            <button type="button" className={`${quiet} self-start`} onClick={() => setAllActivity(true)}>
+              {fill(w['mcp.activity.more'], { n: state.activity.length })}
+            </button>
+          )}
         </div>
       )}
 
