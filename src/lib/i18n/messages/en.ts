@@ -8446,6 +8446,7 @@ export const en = {
   'control.people.consent.photo_input': 'Photos',
   'control.people.consent.voice_practice': 'Voice',
   'control.people.consent.offers': 'Offers',
+  'control.people.consent.school_link': 'School study help',
   'control.people.yes': 'yes',
   'control.people.no': 'no',
   'control.people.previewAdd': 'Add to staff preview',
@@ -9355,6 +9356,7 @@ export const en = {
   'fam.consent.short.photo_input': 'Photos and files',
   'fam.consent.short.voice_practice': 'Voice',
   'fam.consent.short.offers': 'News and offers by email',
+  'fam.consent.short.school_link': 'Study help from school',
   'fam.parent.language': 'Language',
   'fam.parent.signOutTitle': 'Sign out',
   'fam.parent.signOut': 'Sign out on this phone',
@@ -9407,6 +9409,9 @@ export const en = {
   'fam.parent.needs.renew': 'The photo questions notice changed. Say yes again to keep using them.',
   'fam.parent.needs.consent': 'Study is off until you agree to it.',
   'fam.parent.needs.meeting': 'Ask the teacher to follow up on {name}\'s home plan.',
+  'fam.parent.needs.schoolLink': 'Let TopperRoot use what your child studied at school, the days they missed and their marks, to help them revise? Your child\'s name is never sent.',
+  'fam.parent.needs.yes': 'Yes',
+  'fam.parent.needs.notNow': 'Not now',
   'fam.parent.learningEmpty': 'Add a child in class 1 or above to ask for a chapter or give a syllabus.',
   'fam.parent.goChildren': 'Go to Children',
   'fam.parent.deleteAccount': 'Delete the account',
@@ -10587,6 +10592,7 @@ export const en = {
   // m2-6 end
   // m2-7 begin
   'fam.consent.purpose.voice_practice': 'Voice: speak a question or practise out loud (the recording becomes words and is not kept)',
+  'fam.consent.purpose.school_link': "Study help from school: TopperRoot uses your linked child's class syllabus, absent days and subject percentages to help them revise (never your child's name)",
   'fam.consent.purpose.offers': 'News and offers from SchoolingRoot by email (optional; you can switch it off any time, and your email is never sold or shared)',
   'fam.voice.speak': 'Speak your question',
   'fam.voice.stop': 'Stop',

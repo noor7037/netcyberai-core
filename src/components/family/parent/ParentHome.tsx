@@ -9,7 +9,8 @@ import { DayRow, Icon, ProgressRing, StatChip, type IconName } from './parts';
 // from what the app records: days with checked answers, answers right, topics practised and mastered. The app does
 // not record minutes, so none are shown.
 
-export type HomeNeed = { key: string; icon: IconName; tone: 'action' | 'trust' | 'product'; text: string; onOpen: () => void };
+// `actions`: answer here in one tap (a Yes / Not now question) instead of opening a section.
+export type HomeNeed = { key: string; icon: IconName; tone: 'action' | 'trust' | 'product'; text: string; onOpen: () => void; actions?: { label: string; onTap: () => void; primary?: boolean }[] };
 export type HomeChild = { childId: string; firstName: string; classLevel: number; week: ParentWeek | null; calm: { right: number; topics: number; mastered: number } | null; goalDays: number | null };
 
 const TONE = { action: 'bg-tangerine text-slate', trust: 'bg-emerald text-white', product: 'bg-grape text-white' } as const;
@@ -40,9 +41,19 @@ export function ParentHome({ w, lang, needs, kids, onSeeChild, onAddChild, noNee
                   <Icon name={n.icon} />
                 </span>
                 <span className="min-w-0 flex-1 break-words text-sm font-bold text-slate">{n.text}</span>
-                <button type="button" onClick={n.onOpen} className="fam-press min-h-[44px] shrink-0 rounded-full px-3 text-sm font-bold text-emerald">
-                  {w['fam.parent.needs.open']}
-                </button>
+                {n.actions ? (
+                  <span className="flex shrink-0 flex-col gap-1 sm:flex-row">
+                    {n.actions.map((a) => (
+                      <button key={a.label} type="button" onClick={a.onTap} className={`fam-press min-h-[44px] rounded-full px-4 text-sm font-bold ${a.primary ? 'bg-emerald-text text-white' : 'text-emerald'}`}>
+                        {a.label}
+                      </button>
+                    ))}
+                  </span>
+                ) : (
+                  <button type="button" onClick={n.onOpen} className="fam-press min-h-[44px] shrink-0 rounded-full px-3 text-sm font-bold text-emerald">
+                    {w['fam.parent.needs.open']}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
