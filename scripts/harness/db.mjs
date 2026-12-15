@@ -60,6 +60,43 @@ export const HARNESS_MARKER = 'NCA_SCREENSHOT_HARNESS';
 
 // `before`: SQL run just before the migration whose file name ends with `migration`, for a test of what that
 // migration does to rows that were already there (as test/db/pglite-harness.ts allows).
+// PGlite answers an extended-protocol message that fails (Parse, Bind, Describe, Execute) with ErrorResponse AND
+// ReadyForQuery, then answers the Sync that follows with a second ReadyForQuery. Real Postgres sends one, after Sync
+// only. node-pg treats the stray one as the end of whatever query it sent next: that query resolves with no rows and
+// every later answer on the connection is one behind ("Received unexpected parseComplete message from backend").
+// Seen 2026-12-15: an RLS refusal inside withTenantContext made the next withBackendConnection read miss a row that
+// was there. So, as Postgres does, only a simple Query ('Q') or a Sync ('S') gets a ReadyForQuery.
+const EXTENDED = new Set([0x50, 0x42, 0x44, 0x45, 0x43, 0x48]); // P B D E C H
+export function dropStrayReadyForQuery(out) {
+  const keep = [];
+  let at = 0;
+  while (at + 5 <= out.length) {
+    const len = 1 + ((out[at + 1] << 24) | (out[at + 2] << 16) | (out[at + 3] << 8) | out[at + 4]);
+    if (out[at] !== 0x5a) keep.push(out.subarray(at, at + len)); // 'Z' ReadyForQuery
+    at += len;
+  }
+  if (at < out.length) keep.push(out.subarray(at));
+  return Buffer.concat(keep);
+}
+function postgresLikeReadyForQuery(pg) {
+  return new Proxy(pg, {
+    get(target, key) {
+      if (key === 'execProtocolRawStream') {
+        return async (message, opts) => {
+          if (!EXTENDED.has(message[0])) return target.execProtocolRawStream(message, opts);
+          const chunks = [];
+          const result = await target.execProtocolRawStream(message, { ...opts, onRawData: (d) => chunks.push(Buffer.from(d)) });
+          const out = dropStrayReadyForQuery(Buffer.concat(chunks));
+          if (out.length) opts.onRawData(out);
+          return result;
+        };
+      }
+      const value = Reflect.get(target, key, target);
+      return typeof value === 'function' ? value.bind(target) : value;
+    },
+  });
+}
+
 // `testingMode` (W8-AI): the migrations switch the platform's testing mode on (control.settings 'ai.testing_mode') for
 // the founder's testing phase. Tests assert the behaviour the release ships with, so the harness switches it off unless
 // asked for 'on' (the screenshot harness, which shows Control as the TEST database has it; a test of testing mode).
@@ -83,7 +120,7 @@ export async function startHarnessDb({ port = 54329, seedSql = '', before = null
   }
   if (testingMode !== 'on') await pg.exec(`update control.settings set value = '"off"'::jsonb where key = 'ai.testing_mode'`);
   if (seedSql) await pg.exec(seedSql);
-  const server = new PGLiteSocketServer({ db: pg, port, host: '127.0.0.1', maxConnections: 20 });
+  const server = new PGLiteSocketServer({ db: postgresLikeReadyForQuery(pg), port, host: '127.0.0.1', maxConnections: 20 });
   await server.start();
   // The port actually bound (port 0 lets the system choose one).
   const bound = Number(String(server.getServerConn()).split(':').pop()) || port;
