@@ -23,6 +23,7 @@ import { SummaryStrip, type StripItem } from './SummaryStrip';
 import { TabRow } from './TabRow';
 import { AttendanceTab, FeesTab, MarksTab } from './StudentOverviewTabs';
 import type { StudentOverview } from '@/lib/students/overview';
+import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { STUDENT_TABS, type StudentTab } from '@/lib/students/tabs';
 import { explainError } from '@/lib/errors/catalogue';
 
@@ -74,7 +75,7 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
   const [linkBusy, setLinkBusy] = useState<string | null>(null);
   const [linkedIds, setLinkedIds] = useState<string[]>([]);
   const toast = useToast();
-  const { t } = useT();
+  const { t, lang } = useT();
   const genderWord = (g: string | undefined) => t(`sdc.gender.${GENDERS.find((x) => x === g) ?? 'not_given'}` as MessageKey);
 
   // Sibling suggestions (C116): when the phone or email typed for a new
@@ -379,6 +380,8 @@ export function StudentDetailView({ student: initial, canEdit, overview, tab: op
       {tab === 'attendance' && <AttendanceTab data={overview.attendance} />}
       {tab === 'marks' && <MarksTab data={overview.marks} />}
       {tab === 'fees' && showFees && <FeesTab data={overview.fees === 'hidden' ? null : overview.fees} />}
+
+      {tab === 'changes' && <ChangeTimeline lang={lang} targetType="students" targetId={student.student_id} />}
 
       {tab === 'documents' && (
         <div className="grid gap-4 lg:grid-cols-2 lg:items-start">

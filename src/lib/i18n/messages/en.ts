@@ -15035,4 +15035,8 @@ export const en = {
   'mcp.assist.teachersTurnOff': 'Stop teachers connecting',
   'mcp.assist.platformOff': 'Connecting assistants is not open yet.',
   // slice1 staff mcp end
+  // c624 undo timeline
+  'c578g.sd.tab.changes': 'Changes',
+  'c624.class.changes': 'Changes',
+  // c624 end
 } as const;

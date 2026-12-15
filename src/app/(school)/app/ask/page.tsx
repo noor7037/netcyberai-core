@@ -1,4 +1,5 @@
 import { ModulePage } from '@/components/app-ui/ModulePage';
+import { ChangeTimeline } from '@/components/agent/ChangeTimeline';
 import { AgentView } from '@/components/agent/AgentView';
 import { agentWords } from '@/components/agent/words';
 import { getServerSession } from '@/lib/auth/server-session';
@@ -12,6 +13,9 @@ export default async function AskPage({ searchParams }: { searchParams?: { scan?
   return (
     <ModulePage help="ask-the-assistant" tour="ask" title={w.title} purpose={w.purpose}>
       <AgentView lang={lang} scan={searchParams?.scan === '1'} />
+      <div className="mt-6">
+        <ChangeTimeline lang={lang} />
+      </div>
     </ModulePage>
   );
 }
