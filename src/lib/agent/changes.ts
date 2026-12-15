@@ -5,6 +5,7 @@ import type { Auth } from './call';
 import { checkPlan, mayApprove, planTier } from './engine';
 import { getRequest, type RequestView } from './requests';
 import { isReversibleAction, reverseOf } from './undo';
+import { classLabel } from '@/lib/frameworks/class-label';
 import type { Change } from './types';
 
 // The change timeline (C624): what was changed in the school, by whom, by hand or by an assistant, newest first, with
@@ -20,11 +21,51 @@ const inTenant = <T>(claims: SessionClaims, fn: Parameters<typeof withTenantCont
 
 export type ChangeRow = {
   auditId: string; at: string; who: string | null; byAssistant: boolean; requestId: string | null;
+  // The recorded action as stored (e.g. 'class.class_teacher'); change.action is its readable form.
+  kind: string;
   change: Change; reversible: boolean;
 };
 
 function toChange(r: Record<string, unknown>): Change {
   return { action: String(r.event_action), target: (r.target_type as string | null) ?? null, targetId: (r.target_id as string | null) ?? null, before: r.before_state ?? null, after: r.after_state ?? null };
+}
+
+
+// What a person reads (C624): "6-A: Class teacher — class teacher: Mr Sharma" rather than "class class teacher". The
+// record's own name goes first, and a person or class id among the values is said as their name. For the screens only:
+// the change the undo checks, and anything an assistant is sent, keep the stored values.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+type Db = { query: (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> };
+async function readable(db: Db, schoolId: string, changes: Change[]): Promise<Change[]> {
+  const ids = new Set<string>();
+  const each = (v: unknown, fn: (k: string, x: unknown) => void) => { if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k, x] of Object.entries(v)) fn(k, x); };
+  for (const c of changes) {
+    if (c.targetId && UUID_RE.test(c.targetId)) ids.add(c.targetId);
+    for (const v of [c.before, c.after]) each(v, (k, x) => { if (/_id$/.test(k) && typeof x === 'string' && UUID_RE.test(x)) ids.add(x); });
+  }
+  const names = new Map<string, string>();
+  if (ids.size) {
+    const list = [...ids];
+    const q = async (sql: string, f: (r: Record<string, unknown>) => [string, string | null]) => { for (const r of (await db.query(sql, [schoolId, list])).rows) { const [k, n] = f(r); if (n) names.set(k, n); } };
+    await q(`select user_id, display_name from users where school_id = $1 and user_id = any($2::uuid[])`, (r) => [String(r.user_id), (r.display_name as string | null) ?? null]);
+    await q(`select class_id, name, section from classes where school_id = $1 and class_id = any($2::uuid[])`, (r) => [String(r.class_id), classLabel((r.name as string | null) ?? null, (r.section as string | null) ?? null)]);
+    await q(`select student_id, name from students where school_id = $1 and student_id = any($2::uuid[])`, (r) => [String(r.student_id), (r.name as string | null) ?? null]);
+  }
+  const say = (v: unknown): unknown => {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+      if (/_id$/.test(k) && (x === null || (typeof x === 'string' && UUID_RE.test(x)))) out[k.replace(/_id$/, '')] = x === null ? null : (names.get(x as string) ?? null);
+      else out[k] = x;
+    }
+    return out;
+  };
+  return changes.map((c) => {
+    const kind = c.action.split('.').slice(1).join(' ').replace(/_/g, ' ') || c.action.replace(/[._]/g, ' ');
+    const what = kind.charAt(0).toUpperCase() + kind.slice(1);
+    const record = c.targetId ? names.get(c.targetId) : undefined;
+    return { ...c, action: record ? `${record}: ${what}` : what, before: say(c.before), after: say(c.after) };
+  });
 }
 
 export async function listChanges(claims: SessionClaims, filter: { targetType?: string; targetId?: string } = {}): Promise<ChangeRow[]> {
@@ -45,10 +86,11 @@ export async function listChanges(claims: SessionClaims, filter: { targetType?: 
       )
     ).rows
   );
-  return rows.map((r) => ({
+  const shown = await inTenant(claims, (db) => readable(db, claims.schoolId as string, rows.map(toChange)));
+  return rows.map((r, i) => ({
     auditId: String(r.audit_id), at: new Date(r.occurred_at).toISOString(), who: (r.display_name as string | null) ?? null,
     byAssistant: !!r.request_id, requestId: (r.request_id as string | null) ?? null,
-    change: toChange(r), reversible: isReversibleAction(String(r.event_action)),
+    kind: String(r.event_action), change: shown[i], reversible: isReversibleAction(String(r.event_action)),
   }));
 }
 
@@ -101,5 +143,6 @@ export async function prepareUndo(claims: SessionClaims, auth: Auth, from: { req
       ).rows[0].request_id
     )
   );
-  return { ok: true, view: (await getRequest(claims, id))! };
+  const view = (await getRequest(claims, id))!;
+  return { ok: true, view: { ...view, changes: await inTenant(claims, (db) => readable(db, claims.schoolId as string, view.changes)) } };
 }

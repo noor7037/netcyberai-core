@@ -64,7 +64,7 @@ async function byHand(c: unknown, steps: { endpoint: string; params?: Record<str
   expect((await applyPlan(as(c), steps, auth, run.hash, async () => {})).ok).toBe(true);
 }
 const teacherOf = async () => (await owner(`select class_teacher_id from classes where class_id = $1`, [C6A]))[0].class_teacher_id;
-const lastChange = async (action: string) => (await listChanges(as(principal))).find((r) => r.change.action === action)!;
+const lastChange = async (action: string) => (await listChanges(as(principal))).find((r) => r.kind === action)!;
 
 beforeAll(async () => {
   db = await startHarnessDb({ port: 0 });
@@ -102,7 +102,7 @@ describe('Instant Undo of a hand-made change', () => {
     const row = await lastChange('class.class_teacher');
     expect(row.reversible).toBe(true);
     // The earlier change is no longer the latest: refused, the later one first.
-    const older = (await listChanges(as(principal))).filter((r) => r.change.action === 'class.class_teacher')[1];
+    const older = (await listChanges(as(principal))).filter((r) => r.kind === 'class.class_teacher')[1];
     expect(await prepareUndo(as(principal), auth, { auditId: older.auditId })).toMatchObject({ ok: false, error: 'changed_since' });
 
     const prepared = await prepareUndo(as(principal), auth, { auditId: row.auditId });
@@ -121,7 +121,7 @@ describe('Instant Undo of a hand-made change', () => {
     await byHand(principal, set(6));
     const rev = Number((await owner(`select revision from school_settings where school_id = $1 and module_id = 'timetable'`, [A]))[0].revision);
     await byHand(principal, [{ endpoint: 'PUT settings/:moduleId', params: { moduleId: 'timetable' }, body: { baseRevision: rev, set: { periods_per_day: 7 } } }]);
-    const [latest, earlier] = (await listChanges(as(principal))).filter((r) => r.change.action === 'settings.changed');
+    const [latest, earlier] = (await listChanges(as(principal))).filter((r) => r.kind === 'settings.changed');
     expect(await prepareUndo(as(principal), auth, { auditId: earlier.auditId })).toMatchObject({ ok: false, error: 'changed_since' });
     const prepared = await prepareUndo(as(principal), auth, { auditId: latest.auditId });
     expect(prepared.ok).toBe(true);
@@ -133,7 +133,7 @@ describe('Instant Undo of a hand-made change', () => {
 
   it('a teacher cannot undo what only the principal may make live', async () => {
     await byHand(principal, [{ endpoint: 'PUT settings/:moduleId', params: { moduleId: 'timetable' }, body: { baseRevision: Number((await owner(`select revision from school_settings where school_id = $1 and module_id = 'timetable'`, [A]))[0].revision), set: { periods_per_day: 9 } } }]);
-    const latest = (await listChanges(as(principal))).find((r) => r.change.action === 'settings.changed')!;
+    const latest = (await listChanges(as(principal))).find((r) => r.kind === 'settings.changed')!;
     expect(await prepareUndo(as(teacher), auth, { auditId: latest.auditId })).toMatchObject({ ok: false });
   });
 });
