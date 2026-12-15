@@ -25,8 +25,10 @@ import { admissionSeasonCapacityAndRevenue } from './admission-season-capacity-a
 import { fairTeacherWorkloadAndSubstitution } from './fair-teacher-workload-and-substitution';
 import { schoolCostPerStudentAndBreakEvenFee } from './school-cost-per-student-and-break-even-fee';
 import { schoolCertificateFormatsGuide } from './school-certificate-formats-guide';
+import { connectAiAssistantToSchoolDataSafely } from './connect-ai-assistant-to-school-data-safely';
 
 export const blogPosts: BlogPost[] = [
+  connectAiAssistantToSchoolDataSafely,
   schoolCertificateFormatsGuide,
   schoolFeeInstalmentPlanAndCollectionForecast,
   attendanceRecoveryPlanForExamEligibility,

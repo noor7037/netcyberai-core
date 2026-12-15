@@ -45,6 +45,7 @@ export const blogClusters: readonly BlogCluster[] = [
       'school-certificate-formats-guide',
       'onboarding-500-students-without-dpdp-problem',
       'school-erp-data-ownership-pre-contract-checklist',
+      'connect-ai-assistant-to-school-data-safely',
       'udise-plus-data-export-made-simple',
     ],
   },

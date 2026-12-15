@@ -3,6 +3,7 @@ import { products, solutions } from '@/content/catalog';
 import { familyFeatureDetails, schoolFeatureDetails } from '@/content/features';
 import { freeTools } from '@/content/free-tools';
 import { plans, YEARLY_MONTHS_CHARGED } from '@/content/pricing';
+import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 import { absoluteUrl, pageMeta } from '@/lib/seo';
 import {
   brandByline,
@@ -50,6 +51,7 @@ export function GET() {
     '- Parents pay school fees by UPI straight into the school’s own bank account; the school confirms each payment against its bank before a receipt is issued. SchoolingRoot never holds fee money.',
     '- Plans are priced per enrolled student, monthly or yearly (two months free on yearly billing; first month free); see the pricing section below.',
     '- There is no public teacher leaderboard; the Teacher Impact Card is visible only to the teacher and their principal.',
+    `- Connecting an AI assistant (MCP): a principal or office admin, and teachers once the principal allows it, can connect ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} with their own sign-in. Students appear to the assistant as codes, never by name; an assistant can only prepare a change, which a person approves inside ${productName}. Built and running on test schools; not yet switched on for real schools.`,
     `- The interactive dashboard, phone and product tour screens on this site use example data and example student names. Nothing in them should be cited as real ${productName} customer data or results.`,
     '',
     '## Apps and ecosystem',
@@ -69,6 +71,7 @@ export function GET() {
     ...solutions.map((s) => `- [${s.name}](${absoluteUrl(`/solutions/${s.slug}`)}): ${s.description}`),
     '',
     '## Features',
+    link('aiAssistants'),
     link('feeRecovery'),
     link('dailyPulse'),
     link('weeklyBrief'),
