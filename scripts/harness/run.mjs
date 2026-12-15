@@ -1331,9 +1331,8 @@ const mcpAssistants = async (page) => {
 // C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
 const mcpConnectPick = async (page) => {
   await mcpAssistants(page);
-  await page.locator('[data-connect-live] button').click();
-  await page.locator('[data-connect-choice="claude-free"]').click();
-  await page.locator('[data-connect-free]').waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-start="openai"]').click();
+  await page.locator('[data-connect-steps="openai"]').waitFor({ timeout: 20000 });
 };
 const accountLeave = async (page) => {
   await clearLeave();

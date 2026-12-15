@@ -6,7 +6,6 @@ import { MyQualificationsPanel } from '@/components/account/MyQualificationsPane
 import { MySubjectsPanel } from '@/components/account/MySubjectsPanel';
 import { deviceWords } from '@/components/account/device-words';
 import { SecurityPanel } from '@/components/account/SecurityPanel';
-import { ConnectedAssistants } from '@/components/account/ConnectedAssistants';
 import { assistWords, connectWords } from '@/components/mcp/mcp-words';
 import { ConnectWizard } from '@/components/mcp/ConnectWizard';
 import { CONNECT_ROLES } from '@/lib/mcp/oauth';
@@ -76,9 +75,8 @@ export default async function AccountPage({ searchParams = {} }: { searchParams?
       )}
       {/* SchoolingRoot Connect (C620): pick the assistant, connect, and the list of connected assistants (docs/45, docs/47). */}
       {active === 'assistants' && (
-        <div data-account-tab="assistants" className="grid min-w-0 gap-4 lg:grid-cols-2 lg:items-start">
-          <ConnectWizard w={connectWords(lang)} />
-          <ConnectedAssistants w={assistWords(lang)} />
+        <div data-account-tab="assistants" className="min-w-0">
+          <ConnectWizard w={connectWords(lang)} a={assistWords(lang)} />
         </div>
       )}
       {active === 'language' && <AccountLanguage lang={lang} title={t(lang, 'lang.label')} lead={t(lang, 'c578i.account.languageLead')} saved={t(lang, 'lang.saved')} />}
