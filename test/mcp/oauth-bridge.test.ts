@@ -365,11 +365,38 @@ describe('rate limits in Postgres, shared by every server instance (test 8)', ()
     expect((await q(`select bucket from mcp_rate_windows where bucket in ('old:x', 'new:x')`)).map((r: { bucket: string }) => r.bucket)).toEqual(['new:x']);
   });
 
-  it('a grant has its own minute and day; an address is kept only as a keyed hash', async () => {
-    const { grantOverLimit, ipBucket, LIMITS } = await import('@/lib/mcp/rate');
+  it('a person has a burst, a minute and a day, the school and the service a minute; an address is kept only as a keyed hash', async () => {
+    const { toolCallOver, enterInFlight, ipBucket, LIMITS } = await import('@/lib/mcp/rate');
     const g = await grant(db);
-    for (let i = 0; i < LIMITS.grantPerMinute; i++) expect(await grantOverLimit(g)).toBe(false);
-    expect(await grantOverLimit(g)).toBe(true);
+    const who = { grantId: g, userId: PRINCIPAL, schoolId: A };
+    await q(`delete from mcp_rate_windows`);
+    for (let i = 0; i < LIMITS.personBurst; i++) expect(await toolCallOver(who)).toBeNull();
+    const over = await toolCallOver(who);
+    expect(over?.layer).toBe('burst');
+    expect(over!.wait).toBeGreaterThan(0);
+    expect(over!.wait).toBeLessThanOrEqual(LIMITS.personBurstSeconds);
+    // The school's minute counts every person: fill it, and another person of the school is held at 'school'.
+    await q(`delete from mcp_rate_windows`);
+    await q(`insert into mcp_rate_windows (bucket, window_start, hits) values ($1, to_timestamp(floor(extract(epoch from now()) / 60) * 60), $2)`, [`school:${A}:m`, LIMITS.schoolPerMinute]);
+    expect((await toolCallOver({ grantId: g, userId: TEACHER, schoolId: A }))?.layer).toBe('school');
+    expect(await toolCallOver({ grantId: g, userId: TEACHER, schoolId: B })).toBeNull();
+    // In flight: five enter, the sixth waits; one leaving lets the next in.
+    await q(`delete from mcp_rate_windows`);
+    const leaves = [];
+    for (let i = 0; i < LIMITS.personInFlight; i++) leaves.push(await enterInFlight(who));
+    expect(leaves.every(Boolean)).toBe(true);
+    expect(await enterInFlight(who)).toBeNull();
+    await leaves[0]!();
+    expect(await enterInFlight(who)).not.toBeNull();
+    // Each limit can be tuned from the environment; a value that is not a sensible whole number is ignored.
+    const { limit } = await import('@/lib/mcp/rate');
+    process.env.MCP_LIMIT_SCHOOL_PER_MINUTE = '450';
+    expect(limit('schoolPerMinute')).toBe(450);
+    for (const bad of ['0', '-5', '1.5', 'lots', '999999']) {
+      process.env.MCP_LIMIT_SCHOOL_PER_MINUTE = bad;
+      expect(limit('schoolPerMinute')).toBe(LIMITS.schoolPerMinute);
+    }
+    delete process.env.MCP_LIMIT_SCHOOL_PER_MINUTE;
     const key = ipBucket(new Headers({ 'x-forwarded-for': '203.0.113.9' }), 'register');
     expect(key).toMatch(/^register:ip:[0-9a-f]{32}$/);
     expect(key).not.toContain('203.0.113.9');

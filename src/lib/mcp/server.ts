@@ -8,7 +8,9 @@ import { signMcpDelegation, verifyMcpAccessToken } from '@/lib/auth/jwt';
 import { accessCookieOf } from '@/lib/auth/surfaces';
 import type { SessionClaims, SessionRole } from '@/lib/auth/types';
 import { liveGrant, PAUSED_MESSAGE, pausedOwner, publicOrigin, recordCall, resourceUrl } from './oauth';
-import { grantOverLimit, ipBucket, LIMITS, overLimit } from './rate';
+import { enterInFlight, grantProtocolOverLimit, ipBucket, LIMITS, limit, overLimit, toolCallOver, type Layer } from './rate';
+import { log } from '@/lib/observability/log';
+import { requestIdFrom } from '@/lib/observability/request-id';
 import { MAX_DRAFT_STEPS } from '@/lib/agent/engine';
 import { contextTool, draftTool, findTool, listTool, MAX_READS, readTool, statusTool, writeRoutes } from './tools';
 import { instructionsFor, promptsFor } from './guide';
@@ -134,6 +136,7 @@ function serverFor(ctx: Ctx): McpServer {
 const noStore = { 'Cache-Control': 'no-store' };
 
 export async function handleMcp(req: NextRequest): Promise<Response> {
+  const started = Date.now();
   const origin = publicOrigin(req.headers, req.nextUrl.origin);
   const unauthorized = (error?: 'invalid_token') =>
     NextResponse.json(
@@ -155,29 +158,71 @@ export async function handleMcp(req: NextRequest): Promise<Response> {
     return unauthorized('invalid_token');
   }
   if (grant.userId !== token.userId || grant.tokenVersion !== token.tokenVersion) return unauthorized('invalid_token');
-  if (await grantOverLimit(token.grantId)) return slowDown();
-
-  const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
-    sub: grant.userId,
-    role: grant.role as SessionRole,
-    schoolId: grant.schoolId,
-    membershipId: grant.membershipId,
-    tokenVersion: grant.tokenVersion,
-    aal: 'aal2',
-    sessionId: token.grantId,
-    impersonation: null,
-    mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read', areas: grant.areas },
+  if (await grantProtocolOverLimit(token.grantId)) return slowDown();
+  // Only tool calls count (C629, C630), in layers: the person, the school, the whole service (rate.ts). Over a limit, a
+  // single call gets an ordinary tool answer saying how long to wait, so the assistant waits instead of reporting the
+  // connection as broken; nothing ran and nothing changed, and the answer says so.
+  const messages = await req.clone().json().then((b: unknown) => (Array.isArray(b) ? b : [b]), () => []);
+  const calls = messages.filter((m) => (m as { method?: unknown })?.method === 'tools/call');
+  const tools = calls.map((c) => String((c as { params?: { name?: unknown } }).params?.name ?? '')).filter(Boolean);
+  const who = { grantId: token.grantId, userId: grant.userId, schoolId: grant.schoolId };
+  const requestId = requestIdFrom(req.headers);
+  const done = (status: number, extra: Record<string, unknown> = {}) =>
+    log(status >= 500 ? 'error' : 'info', 'mcp.request', { requestId, schoolId: grant.schoolId, grantId: token.grantId, methods: messages.map((m) => String((m as { method?: unknown })?.method ?? '')).slice(0, 10), tools, status, ms: Date.now() - started, ...extra });
+  const hold = async (layer: Layer | 'in_flight', wait: number) => {
+    done(messages.length === 1 ? 200 : 429, { limited: layer, wait });
+    await Promise.all(tools.map((tool) => recordCall({ grantId: token.grantId, schoolId: grant.schoolId, tool, routes: [], outcome: 'refused', rows: 0, bytes: 0, ms: 0 }).catch(() => {})));
+    if (messages.length !== 1) return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers: { ...noStore, 'Retry-After': String(wait) } });
+    const id = (calls[0] as { id?: unknown }).id ?? null;
+    const text =
+      layer === 'in_flight'
+        ? `Nothing was run: ${limit('personInFlight')} calls from you are already running. Wait ${wait} seconds for them to finish, then send this again.`
+        : `Nothing was run: too many calls just now (${layer === 'school' ? 'from this school' : layer === 'service' ? 'across SchoolingRoot' : 'from you'}). Wait ${wait} seconds, then send it again, fewer at once.`;
+    return NextResponse.json({ jsonrpc: '2.0', id, result: { isError: true, content: [{ type: 'text', text }] } }, { status: 200, headers: { ...noStore, 'Retry-After': String(wait) } });
   };
-  // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
-  const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };
-  const server = serverFor({ claims, auth, grantId: token.grantId, origin });
-  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
-  await server.connect(transport);
+  let leave: (() => Promise<void>) | null = null;
+  if (calls.length) {
+    // A batch is counted call by call; the first call over a limit holds the whole batch back before any of it runs.
+    for (let i = 0; i < calls.length; i++) {
+      const over = await toolCallOver(who);
+      if (over) return hold(over.layer, over.wait);
+    }
+    leave = await enterInFlight(who, calls.length);
+    if (!leave) return hold('in_flight', 2);
+  }
+
+  // From here on every way out, a thrown error included, gives the in-flight rows back (C630).
+  let status = 500;
+  const runMcp = async (): Promise<Response> => {
+    const claims: SessionClaims & { mcp: NonNullable<SessionClaims['mcp']> } = {
+      sub: grant.userId,
+      role: grant.role as SessionRole,
+      schoolId: grant.schoolId,
+      membershipId: grant.membershipId,
+      tokenVersion: grant.tokenVersion,
+      aal: 'aal2',
+      sessionId: token.grantId,
+      impersonation: null,
+      mcp: { grantId: token.grantId, scope: grant.scope === 'read draft' ? 'read draft' : 'read', areas: grant.areas },
+    };
+    // The person's own token for this call, on the in-process requests only (callStep): never in a response or a log.
+    const auth: Auth = { origin, cookie: `${accessCookieOf('app')}=${await signMcpDelegation(claims)}`, authorization: '' };
+    const server = serverFor({ claims, auth, grantId: token.grantId, origin });
+    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    await server.connect(transport);
+    try {
+      const res = await transport.handleRequest(req);
+      res.headers.set('Cache-Control', 'no-store');
+      status = res.status;
+      return res;
+    } finally {
+      await server.close().catch(() => {});
+    }
+  };
   try {
-    const res = await transport.handleRequest(req);
-    res.headers.set('Cache-Control', 'no-store');
-    return res;
+    return await runMcp();
   } finally {
-    await server.close().catch(() => {});
+    if (leave) await leave();
+    done(status);
   }
 }

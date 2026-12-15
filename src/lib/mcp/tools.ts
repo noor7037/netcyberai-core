@@ -412,19 +412,14 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   }
   if (run.tier === 0 || run.changes.length === 0) return { ok: false as const, error: 'these steps would change nothing; nothing was saved', routes };
 
-  const requestId = await mcpDraft.run('save', () =>
-    withTenantContext(ctx.claims, async (db) =>
-      String(
-        (
-          await db.query(
-            `insert into agent_requests (school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role, channel, mcp_grant_id)
-             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'mcp', $10) returning request_id`,
-            [ctx.claims.schoolId, title, clipLines(ask.summary, 2000), JSON.stringify(parsed.steps), run.tier, JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }), run.hash, ctx.claims.sub, ctx.claims.role, ctx.grantId]
-          )
-        ).rows[0].request_id
-      )
-    )
-  );
+  const requestId = await saveDraft(ctx.claims, ctx.grantId, {
+    title,
+    summary: clipLines(ask.summary, 2000),
+    steps: JSON.stringify(parsed.steps),
+    tier: run.tier,
+    preview: JSON.stringify({ steps: run.steps.map((s) => ({ endpoint: s.endpoint, status: s.status })), changes: run.changes }),
+    hash: run.hash,
+  });
 
   const changes = run.changes.slice(0, MAX_CHANGES_SHOWN).map((c) => ({
     action: c.action,
@@ -473,4 +468,37 @@ export async function contextTool(ctx: { claims: SessionClaims; grantId: string 
     ...(teacher ? { your_classes: classes, scope: 'Only these classes and their students.' } : {}),
     never_open: ['payments', 'sign-ins', 'day attendance', 'certificates', 'statutory records', 'messages to families'],
   };
+}
+
+// Saves a checked draft as a 'ready' change request, once. Idempotent (C630): the same draft from the same connection,
+// still waiting, within 15 minutes, is that request again, so an assistant that retries after a timeout or a "wait"
+// answer never leaves two copies to approve. Two identical drafts arriving at once take turns on a transaction lock on
+// this grant and this change, so the second sees the first's request instead of saving a copy; if the wait passes
+// lock_timeout (1 s), the draft fails with nothing saved, never twice. Exported for the real-Postgres test.
+export async function saveDraft(
+  claims: SessionClaims,
+  grantId: string,
+  d: { title: string; summary: string; steps: string; tier: number; preview: string; hash: string }
+): Promise<string> {
+  return mcpDraft.run('save', () =>
+    withTenantContext(claims, async (db) => {
+      await db.query(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [`mcp-draft:${grantId}:${d.hash}`]);
+      const same = (
+        await db.query(
+          `select request_id from agent_requests where school_id = $1 and mcp_grant_id = $2 and diff_hash = $3 and status = 'ready' and created_at > now() - interval '15 minutes' order by created_at desc limit 1`,
+          [claims.schoolId, grantId, d.hash]
+        )
+      ).rows[0];
+      if (same) return String(same.request_id);
+      return String(
+        (
+          await db.query(
+            `insert into agent_requests (school_id, title, summary, steps, tier, preview, diff_hash, created_by, created_role, channel, mcp_grant_id)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'mcp', $10) returning request_id`,
+            [claims.schoolId, d.title, d.summary, d.steps, d.tier, d.preview, d.hash, claims.sub, claims.role, grantId]
+          )
+        ).rows[0].request_id
+      );
+    })
+  );
 }

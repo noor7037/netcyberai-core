@@ -158,10 +158,87 @@ The principal can see "what Claude looked up" from that log.
 - **Before sign-in** (the DCR, authorize and token endpoints, and MCP requests without a valid bearer): by IP. Where the hosting
   plan allows it, a Vercel Firewall rate-limit rule handles this before our code runs. If it does not, a Postgres fixed window
   keyed by a hashed IP (registration: 10 per IP per day).
-- **After sign-in:** by grant, in Postgres. Each window is one `insert … on conflict do update … returning`:
-  - 30 tool calls a minute;
-  - 600 a day;
-  - 2 in flight at once (an advisory lock per grant).
+- **After sign-in (C629, C630):** only tool calls count. All layers are fixed windows in `mcp_rate_windows`, counted
+  together in one statement per call (`toolCallOver` in `src/lib/mcp/rate.ts`):
+
+  | Layer | Key | Limit | Env override |
+  |---|---|---:|---|
+  | Person burst | school + user, 5 s | 15 | `MCP_LIMIT_PERSON_BURST` |
+  | Person minute | school + user | 120 | `MCP_LIMIT_PERSON_PER_MINUTE` |
+  | Person day | school + user | 5,000 | `MCP_LIMIT_PERSON_PER_DAY` |
+  | Person in flight | school + user, one row per running call, counted for 35 s | 5 | `MCP_LIMIT_PERSON_IN_FLIGHT` |
+  | School minute | school | 300 | `MCP_LIMIT_SCHOOL_PER_MINUTE` |
+  | Service minute | everything | 1,200 | `MCP_LIMIT_SERVICE_PER_MINUTE` |
+  | Drafts | grant, day | 40 | — |
+  | Fault tickets | grant, day | 3 | — |
+  | Protocol steps (initialize, tool list, notifications) | grant, minute | 600 | — |
+
+  - An override must be a whole number from 1 to 100,000, or it is ignored; deleting the variable restores the default.
+  - Over a limit, a single call gets an ordinary tool answer: "Nothing was run … wait N seconds", plus `Retry-After`
+    with the seconds left in that window. A batch gets HTTP 429 with the same header. A refused call is recorded in
+    `mcp_calls` as `refused`, with no routes.
+  - In flight: each running tool call holds its own row (a batch, one per call, all or none). Entry takes turns per
+    person on a transaction lock (`pg_advisory_xact_lock`): count the person's rows younger than 35 s, and write this
+    call's rows only if they fit. Calls arriving together on any number of instances are admitted until the limit,
+    never past it. The rows are deleted in a `finally` that covers every path after entry, a thrown error included. A
+    row left by a process that died stops counting after 35 s (longer than the route's 30 s).
+  - A batch is counted call by call. The first call over a limit holds the whole batch back (HTTP 429) before any of it
+    runs; the calls counted before it stay counted.
+  - Fixed windows let up to twice a window's limit through across a window boundary (for example 15 just before and
+    15 just after a 5-second edge). This is accepted: the in-flight limit of 5 bounds what one person puts on the
+    database at once, and the service-wide minute bounds everyone. A token bucket would need a migration (state plus a
+    timestamp per key) for little gain at today's volume (C630).
+  - Writes: an assistant only drafts. A draft sent again (same grant, same `diff_hash`, still `ready`, within 15 minutes)
+    returns the same request. Two identical drafts at once take turns on a transaction lock keyed on grant and change
+    (`pg_advisory_xact_lock`), so the second finds the first; past `lock_timeout` (1 s) it fails with nothing saved.
+    The server never retries anything itself; the guide tells the assistant to wait the given
+    seconds, then send the same call again.
+
+**Operations (C630).** Every MCP request writes one `mcp.request` log line: request id, school id, grant id, JSON-RPC
+methods, tool names, status, ms, and `limited` and `wait` when held. It never carries arguments, answers, names or
+tokens. Per-call figures are in `mcp_calls`:
+
+```sql
+-- calls per minute, refusals and latency, last hour
+select date_trunc('minute', created_at) m, count(*) calls, count(*) filter (where outcome = 'refused') refused,
+       percentile_cont(0.95) within group (order by ms) p95, percentile_cont(0.99) within group (order by ms) p99
+from mcp_calls where created_at > now() - interval '1 hour' group by 1 order by 1 desc;
+-- error rate per tool and route, last day
+select tool, unnest(coalesce(nullif(routes, '{}'), array['-'])) route, count(*) n, count(*) filter (where outcome = 'failed') failed
+from mcp_calls where created_at > now() - interval '1 day' group by 1, 2 order by failed desc, n desc;
+```
+
+**Alerts (proposed; no alerting service is wired yet; check daily with the queries above until one is):**
+- refused more than 5% of tool calls over 15 minutes;
+- p95 above 2 s, or p99 above 5 s, over 15 minutes;
+- `failed` above 1% over an hour, or any `mcp.request` log line at status 500 or above;
+- the service minute above 900 (75% of 1,200);
+- Postgres connections above 45 of 60 (`select count(*) from pg_stat_activity`).
+
+**Real-Postgres concurrency proofs.** `bash scripts/mcp_pg_concurrency.sh` makes a throwaway PostgreSQL cluster,
+applies every migration, runs `test/mcp/pg-concurrency.test.ts` (four app module copies, each with its own pool of
+10), then deletes the cluster. It proves: 20 simultaneous entries admit exactly 5 (20 rounds); 40 workers for 5 s
+never run more than 5 at once; 10 identical saves at the same instant make one change request and all get its id
+(20 rounds); 10 identical drafts through the route all succeed with one request. With either lock removed the same
+tests fail (6 admitted, 22 running at once, 4 copies saved). Not part of CI, which has no PostgreSQL server.
+
+**Staging load test plan (production is never load-tested without the founder's approval).**
+1. Make a Supabase branch of TEST, which is real Postgres, and a Vercel preview deployment pointed at it, with its
+   own `MCP_JWT_SECRET`. Use only the branch's seeded test school; no real school data.
+2. Make three grants on the branch (two people in one school, one in another) and mint their access tokens with the
+   preview's secret, from a script run by the lead.
+3. From two or more machines at once, so several function instances serve the traffic, send `read GET classes` for 2
+   minutes at each of 10, 30, 60, 120, 180 and 300 calls a minute. Record ok / held / failed, p50, p95 and p99
+   latency, `pg_stat_activity` and the in-flight rows every 10 s.
+4. Separately, send 10 identical drafts at once from two machines and check that one request was saved. Run the
+   in-flight burst (20 calls at once for one person) and check that at most 5 ran together.
+5. Pass: nothing failed outright, held only where a limit says so, p95 under 1 s at 120 a minute, connections under
+   45. Delete the branch afterwards.
+
+**Rollback.**
+- To loosen or tighten one layer, set its `MCP_LIMIT_*` variable in Vercel and redeploy; delete it to go back.
+- To undo C630 entirely, revert its commit; C629's per-grant 120 a minute comes back.
+- No migration is involved: the layers reuse `mcp_rate_windows`.
 
 **Switches, using what exists:**
 - **Global:** `control.settings` key `mcp.enabled`. Anything but `on` reads as off, as testing mode does.

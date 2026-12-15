@@ -19,6 +19,7 @@ const RULES = [
   'Show the person the before → after, then give them the approve link and say how: open it (or tap "changes to check" at the top of any School app screen), press "See it in the app first" to look around the school with the change shown as a preview, then Go live or Discard. Only a person in the School app approves; a change marked for the principal waits for the principal. Call school_change_status and carry on only when it says live.',
   'A change that went live can be undone from the same page in the School app (Undo this): it prepares the reverse as a new change to preview and approve. Tell the person when they ask to roll something back.',
   // Faults (C623)
+  'Pace your calls: at most 5 at once, and read several routes in one read call rather than one route per call. If an answer says nothing was run and to wait some seconds, wait that long and send the same call again; do not tell the person the connection failed. Sending the same draft again within 15 minutes returns the same change request, never a second copy.',
   'If an answer carries support, something in the School app itself broke and a ticket was already raised with the SchoolingRoot team. Tell the person the ticket number and its follow_up_url in one or two plain sentences; do not ask them to raise one. A refusal or a bad request is not a fault: fix your call instead.',
   'Payments, sign-ins, day attendance, certificates, statutory records and messages to families are never open to you. Say so and point to the School app.',
   // Form

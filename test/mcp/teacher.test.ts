@@ -17,6 +17,9 @@ const CLASS_OTHER = u(33);
 const OTHER_STUDENT = u(41);
 const OWN_STUDENT = u(42);
 
+// These tests fire many calls in a few seconds; the person's burst limit (C630) is tested in oauth-bridge and server.
+process.env.MCP_LIMIT_PERSON_BURST = '10000';
+process.env.MCP_LIMIT_PERSON_PER_MINUTE = '10000';
 beforeAll(async () => {
   db = await startHarnessDb({ port: 0 });
   setEnv(db.url);
