@@ -26,6 +26,34 @@ export async function endPool(): Promise<void> {
   await p?.end();
 }
 
+// COMMIT in a transaction a statement already failed in is answered ROLLBACK by Postgres, with no error. So a caller
+// that catches a failed statement (`.catch(() => {})`) and carries on used to "succeed" while every write it made was
+// thrown away. A failed transaction now fails the call: nothing was saved, and the caller is told.
+export class TransactionAbortedError extends Error {
+  constructor() {
+    super('transaction_aborted: a statement failed inside the transaction, so nothing in it was saved');
+    this.name = 'TransactionAbortedError';
+  }
+}
+
+export async function commitOrThrow(client: PoolClient): Promise<void> {
+  const res = await client.query('commit');
+  if (res.command === 'ROLLBACK') throw new TransactionAbortedError();
+}
+
+// Back to the pool only clean: the role reset (each helper's SET LOCAL ROLE has already ended with its transaction;
+// this is the belt over it). If even that fails, the connection is in a state nobody can vouch for, so it is closed,
+// not reused by the next request.
+async function releaseClean(client: PoolClient): Promise<void> {
+  try {
+    await client.query('reset role');
+  } catch (err) {
+    client.release(err instanceof Error ? err : new Error('connection cleanup failed'));
+    return;
+  }
+  client.release();
+}
+
 export class SessionRevokedError extends Error {
   constructor(reason: string) {
     super(`session revoked: ${reason}`);
@@ -193,14 +221,13 @@ export async function withTenantContext<T>(
     }
 
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query(stmts.resetRole).catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -241,6 +268,11 @@ export async function withBackendConnection<T>(fn: (client: PoolClient) => Promi
   const client = await getPool().connect();
   try {
     return await fn(client);
+  } catch (err) {
+    // A caller that opened its own transaction (oauth.ts does) and threw before ending it must not hand the next
+    // request an open or failed transaction. Outside a transaction this is a no-op warning.
+    await client.query('rollback').catch(() => {});
+    throw err;
   } finally {
     client.release();
   }
@@ -264,14 +296,13 @@ export async function withSuperAdminBypass<T>(fn: (client: PoolClient) => Promis
     await client.query('begin');
     await client.query('set local role nca_super'); // see withTenantContext's comment on why LOCAL, not plain SET
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -302,14 +333,13 @@ export async function withRoleProbe<T>(
     await client.query('begin');
     await client.query(`set local role ${role}`); // see withTenantContext's comment on why LOCAL, not plain SET -- role is never request-controlled, checked against ROLE_PROBE_ALLOWED above
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -348,14 +378,13 @@ export async function withSelfContext<T>(userId: string, fn: (client: PoolClient
     await client.query(`select set_config('app.current_role', '', true)`);
     await client.query(`select set_config('app.current_user_id', $1, true)`, [userId]);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -400,14 +429,13 @@ export async function withSchoolJobContext<T>(schoolId: string, job: SchoolJob, 
     await client.query('begin');
     for (const s of stmts) await client.query(s.sql, s.params);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -434,14 +462,13 @@ export async function withPlatformService<T>(fn: (client: PoolClient) => Promise
     await client.query('begin');
     await client.query('set local role nca_super'); // see withTenantContext's comment on why LOCAL, not plain SET
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -611,14 +638,13 @@ async function familyTransaction<T>(claims: FamilyClaims | null, fn: (client: Po
     // parent removed ends the session now.
     if (claims) await checkFamilyLive(client, stmts, claims);
     const result = await fn(client);
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 
@@ -665,14 +691,13 @@ export async function withGuardianContext<T>(
     const guardian = (await client.query(`select 1 from parents where parent_id = $1 and merged_into is null`, [link.parent_id])).rows[0];
     if (!guardian) throw new SchoolLinkGoneError('guardian not on record');
     const result = await fn(client, { schoolId: link.school_id, parentId: link.parent_id });
-    await client.query('commit');
+    await commitOrThrow(client);
     return result;
   } catch (err) {
     await client.query('rollback').catch(() => {});
     throw err;
   } finally {
-    await client.query('reset role').catch(() => {});
-    client.release();
+    await releaseClean(client);
   }
 }
 

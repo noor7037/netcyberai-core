@@ -1,7 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { callAreas, type ActivityRow } from './activity';
 import type { PoolClient } from 'pg';
-import { withBackendConnection } from '@/lib/auth/db';
+import { commitOrThrow, withBackendConnection } from '@/lib/auth/db';
 import { MCP_ACCESS_TTL_SECONDS, signMcpAccessToken } from '@/lib/auth/jwt';
 import type { SessionClaims } from '@/lib/auth/types';
 
@@ -168,7 +168,7 @@ export async function grantAndCode(claims: SessionClaims, request: AuthorizeRequ
         [sha256hex(code), rows[0].grant_id, request.client.clientId, request.redirectUri, request.codeChallenge, CODE_TTL_SECONDS]
       );
       await db.query(`update mcp_clients set first_used_at = coalesce(first_used_at, now()) where client_id = $1`, [request.client.clientId]);
-      await db.query('commit');
+      await commitOrThrow(db);
     } catch (err) {
       await db.query('rollback').catch(() => {});
       throw err;
@@ -417,7 +417,7 @@ export async function changeConnection(grantId: string, by: { userId: string; sc
         await db.query(`update mcp_grants set areas = $2 where grant_id = $1`, [grantId, asked === null || everything ? null : asked]);
       }
       const after = snap((await db.query(`select paused_at, expires_at, areas from mcp_grants where grant_id = $1`, [grantId])).rows[0]);
-      await db.query('commit');
+      await commitOrThrow(db);
       return { ok: true, before, after } as const;
     } catch (err) {
       await db.query('rollback').catch(() => {});
