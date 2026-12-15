@@ -301,9 +301,9 @@ function useTabs() {
 // and the Me tab's chapter requests and syllabus (`learning`; null: none to show, so the row says so in one sentence).
 // `needs`: what needs the parent now, one action each. `weeks`: each child's week (C506), counts of what was answered.
 export type ParentSlots = { overview?: ReactNode; children?: ReactNode; school?: ReactNode; learning?: ReactNode };
-export type ParentNeed = { kind: 'requests_declined' | 'requests_open' | 'renew' | 'consent' | 'meeting'; n?: number; name?: string };
+export type ParentNeed = { kind: 'requests_declined' | 'requests_open' | 'renew' | 'consent' | 'meeting' | 'school_link'; n?: number; name?: string };
 
-export function ParentArea({ w, lang, children, states, boards, studyCore, calm, english = null, tech = false, photo = null, voice = null, offers = null, habit = null, slots = {}, needs = [], schoolNumbers = [], weeks = [] }: { w: Words; lang: Lang; children: Child[]; states: { code: string; name: string }[]; boards?: BoardOption[]; studyCore: boolean; calm: Calm[]; english?: { granted: boolean } | null; tech?: boolean; photo?: { granted: boolean; renew?: boolean } | null; voice?: { granted: boolean } | null; offers?: { granted: boolean } | null; habit?: ParentHabit[] | null; slots?: ParentSlots; needs?: ParentNeed[]; schoolNumbers?: SchoolOverview[]; weeks?: ParentWeek[] }) {
+export function ParentArea({ w, lang, children, states, boards, studyCore, calm, english = null, tech = false, photo = null, voice = null, offers = null, schoolLink = null, habit = null, slots = {}, needs = [], schoolNumbers = [], weeks = [] }: { w: Words; lang: Lang; children: Child[]; states: { code: string; name: string }[]; boards?: BoardOption[]; studyCore: boolean; calm: Calm[]; english?: { granted: boolean } | null; tech?: boolean; photo?: { granted: boolean; renew?: boolean } | null; voice?: { granted: boolean } | null; offers?: { granted: boolean } | null; schoolLink?: { granted: boolean } | null; habit?: ParentHabit[] | null; slots?: ParentSlots; needs?: ParentNeed[]; schoolNumbers?: SchoolOverview[]; weeks?: ParentWeek[] }) {
   const router = useRouter();
   const [adding, setAdding] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -331,6 +331,11 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
         return { key, icon: 'shield', tone: 'trust', text: w['fam.parent.needs.consent'], onOpen: () => go('me', 'privacy') };
       case 'meeting':
         return { key, icon: 'school', tone: 'product', text: fill(w['fam.parent.needs.meeting'], { name: n.name ?? '' }), onOpen: () => go('school') };
+      case 'school_link': {
+        // C617: one tap answers it; the switch under Privacy changes it later.
+        const answer = (granted: boolean) => () => void post('/api/family/consent', { purpose: 'school_link', granted, tap: true }, null);
+        return { key, icon: 'school', tone: 'trust', text: w['fam.parent.needs.schoolLink'], onOpen: () => go('me', 'privacy'), actions: [{ label: w['fam.parent.needs.yes'], onTap: answer(true), primary: true }, { label: w['fam.parent.needs.notNow'], onTap: answer(false) }] };
+      }
     }
   };
   const panel = (id: TabId, body: ReactNode) => (
@@ -544,6 +549,9 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 )}
                 {voice && (
                   <ConsentRow w={w} consent="voice_practice" granted={voice.granted} data={{ 'data-consent-voice': true }} onToggle={() => void post('/api/family/consent', { purpose: 'voice_practice', granted: !voice.granted, tap: true }, null)} />
+                )}
+                {schoolLink && (
+                  <ConsentRow w={w} consent="school_link" granted={schoolLink.granted} data={{ 'data-consent': 'school_link' }} onToggle={() => void post('/api/family/consent', { purpose: 'school_link', granted: !schoolLink.granted, tap: true }, null)} />
                 )}
                 {offers && (
                   <ConsentRow w={w} consent="offers" granted={offers.granted} data={{ 'data-consent': 'offers' }} onToggle={() => void post('/api/family/consent', { purpose: 'offers', granted: !offers.granted, tap: true }, null)} />
