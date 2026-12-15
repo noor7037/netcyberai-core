@@ -4,7 +4,7 @@ import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { countUnmetAsk } from '@/lib/family/resolver';
 import type { FamilyChild } from '@/lib/family/children';
 
-// Unmet demand (migration 20261215120000_unmet_topic_asks.sql, docs/50, C634): a refusal for want of a lesson is
+// Unmet demand (migration 20261215183034_unmet_topic_asks.sql, docs/50, C634): a refusal for want of a lesson is
 // counted per board, class, subject, topic, language and day, with nothing about the child. Made-up data only.
 type Q = (s: string, p?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
