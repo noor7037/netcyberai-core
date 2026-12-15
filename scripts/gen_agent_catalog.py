@@ -21,7 +21,7 @@ METHODS = ('GET', 'POST', 'PUT', 'PATCH', 'DELETE')
 # answer-sheet marking (the teacher's own judgement of a child's work); exports, files and uploads (data leaving the
 # app, and the agent sends no files); and the agent's own, bulk and AI-drafting routes.
 NEVER = [
-    r'^agent(/|$)', r'^bulk(/|$)', r'^dsr(/|$)', r'(^|/)dsr(/|$)', r'(^|/)consent(/|$)', r'^users(/|$)',
+    r'^agent(/|$)', r'^changes(/|$)', r'^bulk(/|$)', r'^dsr(/|$)', r'(^|/)dsr(/|$)', r'(^|/)consent(/|$)', r'^users(/|$)',
     r'^whatsapp-config', r'^entitlements', r'^fees/payments', r'^fees/payment-setup', r'^fees/bank', r'^fees/receipts',
     r'^fees/links', r'^scan$', r'^marking(/|$)', r'(^|/)export(/|$)', r'/bundle$', r'/files$', r'/pdf$', r'/print$',
     r'photo', r'upload', r'attachments', r'record-documents', r'/evidence', r'^compliance/sqaaf', r'^students/import/ocr',

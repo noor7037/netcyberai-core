@@ -6,6 +6,7 @@ import { errorForModel, UnknownReference } from '@/lib/agent/redact';
 import type { CatalogEntry, Step } from '@/lib/agent/types';
 import { withTenantContext } from '@/lib/auth/db';
 import type { SessionClaims } from '@/lib/auth/types';
+import { AREA_IDS, areaOf, type AreaId } from './activity';
 import { indiaToday } from './guide';
 import { switches } from './oauth';
 import { LIMITS, overLimit } from './rate';
@@ -65,15 +66,29 @@ export const assistantRead = (route: string): CatalogEntry | null => {
 
 const describe = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, query: e.query.filter((k) => !FREE_TEXT.has(k)) });
 
-// The reads open to this person's assistant: a teacher's, only their own (teacher.ts).
-export const readsFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
-  claims?.role === 'teacher' ? ASSISTANT_READS.filter((e) => TEACHER_READS.has(e.id)) : ASSISTANT_READS;
+// Parts of the school a connection is limited to (C625): null means everything the role allows. A route whose area is
+// not in the list is neither offered nor allowed, and neither is one that belongs to no area.
+type Who = Pick<SessionClaims, 'role' | 'mcp'>;
+export const AREA_REFUSAL = 'that part of the school is not open to this connection; the person can change it under AI assistants in the School app';
+export const areaOpen = (route: string, claims?: Pick<SessionClaims, 'mcp'>): boolean => {
+  const areas = claims?.mcp?.areas;
+  if (!areas) return true;
+  const a = areaOf(route);
+  return a !== null && areas.includes(a);
+};
+const limited = (entries: readonly CatalogEntry[], claims?: Pick<SessionClaims, 'mcp'>): readonly CatalogEntry[] => (claims?.mcp?.areas ? entries.filter((e) => areaOpen(e.id, claims)) : entries);
 
-export function listTool(module?: string, claims?: Pick<SessionClaims, 'role'>) {
+// The reads open to this person's assistant: a teacher's, only their own (teacher.ts).
+export const readsFor = (claims?: Who): readonly CatalogEntry[] =>
+  limited(claims?.role === 'teacher' ? ASSISTANT_READS.filter((e) => TEACHER_READS.has(e.id)) : ASSISTANT_READS, claims);
+
+export function listTool(module?: string, claims?: Who) {
   const reads = readsFor(claims);
   if (module) {
     const routes = reads.filter((e) => e.module === module).map(describe);
-    return routes.length ? { module, routes } : { module, routes: [], note: 'no such module; call list with no module to see them' };
+    if (routes.length) return { module, routes };
+    const closed = claims?.mcp?.areas && readsFor(claims.role ? { role: claims.role } : undefined).some((e) => e.module === module);
+    return { module, routes: [], note: closed ? AREA_REFUSAL : 'no such module; call list with no module to see them' };
   }
   const counts = new Map<string, number>();
   for (const e of reads) counts.set(e.module, (counts.get(e.module) ?? 0) + 1);
@@ -81,7 +96,7 @@ export function listTool(module?: string, claims?: Pick<SessionClaims, 'role'>) 
 }
 
 const STOP = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'for', 'to', 'and', 'or', 'is', 'are', 'what', 'which', 'who', 'how', 'many', 'my', 'our', 'me', 'show', 'list', 'all', 'with', 'this', 'that', 'by', 'from', 'at']);
-export function findTool(question: string, claims?: Pick<SessionClaims, 'role'>) {
+export function findTool(question: string, claims?: Who) {
   const words = [...new Set(question.toLowerCase().match(/[a-z0-9]+/g) ?? [])].filter((w) => w.length > 1 && !STOP.has(w));
   const scored = readsFor(claims).map((e) => {
     const hay = `${e.path} ${e.module} ${e.doc}`.toLowerCase();
@@ -136,6 +151,11 @@ export async function readTool(ctx: { claims: SessionClaims; auth: Auth; grantId
   for (const ask of asks.slice(0, MAX_READS)) {
     const found = assistantRead(String(ask.route ?? ''));
     const entry = found && (!scope || TEACHER_READS.has(found.id)) ? found : null;
+    if (entry && !areaOpen(entry.id, ctx.claims)) {
+      entries.push(null);
+      results.push({ route: entry.id, ok: false, status: 403, error: AREA_REFUSAL });
+      continue;
+    }
     entries.push(entry);
     if (!entry) {
       results.push({ route: String(ask.route ?? ''), ok: false, status: 404, error: 'not a route an assistant may read; call find or list' });
@@ -253,12 +273,31 @@ export const CLOSED_WRITES: ReadonlySet<string> = new Set([
 // others (setup, attendance C550, staff, fees, exams, documents, compliance, students) stay closed, as does every
 // other role's assistant.
 export const SETTINGS_ROUTE = 'PUT settings/:moduleId';
-export const OPEN_SETTINGS: ReadonlySet<string> = new Set(['timetable', 'recovery', 'early-warning', 'learning-genome', 'admissions']);
-function settingsRefusal(role: string | undefined, step: { params?: Record<string, unknown> }): string | null {
+// Opened one at a time (founder, 2026-12-15; C627): a module with 'all', or only the fields named. Students: the ID card
+// design only (a picture, seen first on an ID card page); the family number format stays closed (it makes identifiers).
+// Staff presence stays closed: its absent marking feeds loss of pay (payroll/rules.ts).
+export const OPEN_SETTING_FIELDS: Readonly<Record<string, 'all' | readonly string[]>> = {
+  timetable: 'all',
+  recovery: 'all',
+  'early-warning': 'all',
+  'learning-genome': 'all',
+  admissions: 'all',
+  students: ['id_card_template'],
+};
+export const OPEN_SETTINGS: ReadonlySet<string> = new Set(Object.keys(OPEN_SETTING_FIELDS));
+export function settingsRefusal(role: string | undefined, step: { params?: Record<string, unknown>; body?: Record<string, unknown> }): string | null {
   if (role !== 'principal') return 'only a principal’s assistant may draft a module’s settings';
   const moduleId = step.params?.moduleId;
   if (typeof moduleId !== 'string' || !OPEN_SETTINGS.has(moduleId)) return `settings open to drafts: ${[...OPEN_SETTINGS].join(', ')}`;
-  return null;
+  const fields = OPEN_SETTING_FIELDS[moduleId];
+  if (fields === 'all') return null;
+  const set = step.body?.set;
+  const reset = step.body?.resetToDefault;
+  const keys = [...(set && typeof set === 'object' && !Array.isArray(set) ? Object.keys(set) : []), ...(Array.isArray(reset) ? reset.map(String) : [])];
+  if (set !== undefined && (typeof set !== 'object' || set === null || Array.isArray(set))) return 'set must be an object of field values';
+  if (reset !== undefined && !Array.isArray(reset)) return 'resetToDefault must be a list of fields';
+  const closed = keys.filter((k) => !fields.includes(k));
+  return closed.length ? `in ${moduleId} settings only these fields are open to drafts: ${fields.join(', ')}` : null;
 }
 export const ASSISTANT_WRITES: readonly CatalogEntry[] = CATALOG.filter((e) => e.method !== 'GET' && (e.tier === 1 || e.tier === 2) && !CLOSED_WRITES.has(e.id) && !CLOSED_NET.test(e.path));
 const WRITE_BY_ID = new Map(ASSISTANT_WRITES.map((e) => [e.id, e]));
@@ -267,14 +306,27 @@ export const assistantWrite = (route: string): CatalogEntry | null => {
   return e ? (WRITE_BY_ID.get(e.id) ?? null) : null;
 };
 
-const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you', ...(e.id === SETTINGS_ROUTE ? { only: { moduleId: [...OPEN_SETTINGS] } } : {}) });
-export const writesFor = (claims?: Pick<SessionClaims, 'role'>): readonly CatalogEntry[] =>
-  claims?.role === 'teacher'
-    ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id))
-    : claims?.role === 'principal'
-      ? ASSISTANT_WRITES
-      : ASSISTANT_WRITES.filter((e) => e.id !== SETTINGS_ROUTE);
-export function writeRoutes(module?: string, claims?: Pick<SessionClaims, 'role'>) {
+const describeWrite = (e: CatalogEntry) => ({ route: e.id, module: e.module, about: e.doc.slice(0, MAX_DOC), params: e.params, fields: e.fields, approver: e.tier === 2 ? 'principal' : 'you', ...(e.id === SETTINGS_ROUTE ? { only: { moduleId: [...OPEN_SETTINGS], fields: OPEN_SETTING_FIELDS } } : {}) });
+export const writesFor = (claims?: Who): readonly CatalogEntry[] =>
+  limited(
+    claims?.role === 'teacher'
+      ? ASSISTANT_WRITES.filter((e) => TEACHER_WRITES.has(e.id))
+      : claims?.role === 'principal'
+        ? ASSISTANT_WRITES
+        : ASSISTANT_WRITES.filter((e) => e.id !== SETTINGS_ROUTE),
+    claims
+  );
+// The areas a role's assistant could ever see or draft in: what the person may choose among for one connection.
+export const areasFor = (role: string): AreaId[] => {
+  const who = { role: role as SessionClaims['role'] };
+  const found = new Set<string>();
+  for (const e of [...readsFor(who), ...writesFor(who)]) {
+    const a = areaOf(e.id);
+    if (a) found.add(a);
+  }
+  return AREA_IDS.filter((a) => found.has(a));
+};
+export function writeRoutes(module?: string, claims?: Who) {
   const routes = writesFor(claims).filter((e) => !module || e.module === module).map(describeWrite);
   return { routes, note: routes.length ? undefined : 'no write route an assistant may draft in that module' };
 }
@@ -297,13 +349,14 @@ const onlyIdRefs = (v: unknown, depth = 0): boolean => {
   if (v && typeof v === 'object') return Object.values(v).every((x) => onlyIdRefs(x, depth + 1));
   return true;
 };
-function stepsFrom(grantId: string, asked: readonly DraftStep[], scope: TeacherScope | null = null, role?: string): { ok: true; steps: Step[] } | Refused {
+function stepsFrom(grantId: string, asked: readonly DraftStep[], scope: TeacherScope | null = null, role?: string, claims?: Pick<SessionClaims, 'mcp'>): { ok: true; steps: Step[] } | Refused {
   if (asked.length < 1 || asked.length > MAX_DRAFT_STEPS) return { ok: false, error: `a draft has 1 to ${MAX_DRAFT_STEPS} steps` };
   const steps: Step[] = [];
   for (const [i, s] of asked.entries()) {
     const found = assistantWrite(String(s.route ?? '')) ?? assistantRead(String(s.route ?? ''));
     const entry = found && (!scope || TEACHER_WRITES.has(found.id) || TEACHER_READS.has(found.id)) ? found : null;
     if (!entry) return { ok: false, step: i + 1, error: 'not a route an assistant may use in a draft; call write_routes or find' };
+    if (!areaOpen(entry.id, claims)) return { ok: false, step: i + 1, error: AREA_REFUSAL };
     const settings = entry.id === SETTINGS_ROUTE ? settingsRefusal(role, s) : null;
     if (settings) return { ok: false, step: i + 1, error: settings };
     const query = asStrings(s.query);
@@ -338,7 +391,7 @@ export async function draftTool(ctx: { claims: SessionClaims; auth: Auth; grantI
   const title = clipText(ask.title, 200);
   if (!title) return { ok: false as const, error: 'a draft needs a short title saying what it changes' };
   const scope = isTeacher(ctx.claims) ? await teacherScope(ctx.claims) : null;
-  const parsed = stepsFrom(ctx.grantId, ask.steps ?? [], scope, ctx.claims.role);
+  const parsed = stepsFrom(ctx.grantId, ask.steps ?? [], scope, ctx.claims.role, ctx.claims);
   if (!parsed.ok) return parsed;
   if (await overLimit(`grant:${ctx.grantId}:drafts`, 86_400, LIMITS.draftsPerGrantDay)) return { ok: false as const, error: 'too many drafts from this connection today; try again tomorrow' };
 
@@ -415,6 +468,7 @@ export async function contextTool(ctx: { claims: SessionClaims; grantId: string 
     you_work_for: { role: ctx.claims.role },
     may_read: listTool(undefined, ctx.claims).modules?.map((m) => m.module) ?? [],
     may_draft: drafts ? writesFor(ctx.claims).length > 0 : false,
+    ...(ctx.claims.mcp?.areas ? { open_areas: ctx.claims.mcp.areas, areas_note: 'The school limited this connection to these parts of the school; anything else is refused.' } : {}),
     drafts_note: drafts ? 'Drafts wait for a person in the School app.' : ctx.claims.mcp?.scope === 'read draft' ? 'Drafting is switched off for now; you may read.' : 'This connection may only read.',
     ...(teacher ? { your_classes: classes, scope: 'Only these classes and their students.' } : {}),
     never_open: ['payments', 'sign-ins', 'day attendance', 'certificates', 'statutory records', 'messages to families'],

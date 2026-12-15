@@ -6,6 +6,7 @@ import { FaqBlock } from '@/components/content/FaqBlock';
 import { AssistantLogo } from '@/components/mcp/AssistantLogo';
 import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
 import capabilities from '@/content/assistant-capabilities.json';
+import { SETTINGS_SCHEMAS } from '@/lib/frameworks/settings-schemas';
 import { en } from '@/lib/i18n/messages/en';
 import { whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
@@ -21,6 +22,12 @@ export const metadata = buildMetadata(pageMeta.aiAssistants);
 // test/mcp/capabilities.test.ts (C622).
 const label = (id: string) => en[`module.${id}` as keyof typeof en] ?? id;
 const names = (areas: Record<string, number>) => Object.keys(areas).map(label).sort((a, b) => a.localeCompare(b));
+// A whole form ('timetable') or one field of it ('students:id_card_template', said as the field's own label).
+const settingLabel = (entry: string) => {
+  const [mod, field] = entry.split(':');
+  if (!field) return label(mod);
+  return SETTINGS_SCHEMAS.find((x) => x.moduleId === mod)?.fields.find((f) => f.key === field)?.label ?? label(mod);
+};
 const reach = [
   { who: 'Principal and office', reads: names(capabilities.office.reads), drafts: names(capabilities.office.drafts) },
   { who: 'Teachers, their own classes only', reads: names(capabilities.teacher.reads), drafts: names(capabilities.teacher.drafts) },
@@ -136,7 +143,7 @@ export default function ConnectAiAssistantPage() {
           ))}
         </div>
         <p className="mt-4 text-sm leading-relaxed text-slate">
-          Module settings a principal’s assistant may prepare: {capabilities.settings.map(label).join(', ')}. Closed to every assistant: payroll and
+          Module settings a principal’s assistant may prepare: {capabilities.settings.map(settingLabel).join(', ')}. Closed to every assistant: payroll and
           salaries, files and downloads, logins and passwords, consent, payments, and anything that sends a message to parents.
         </p>
       </div>
