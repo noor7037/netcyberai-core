@@ -108,8 +108,8 @@ export async function POST(req: NextRequest) {
         eventAction: `mcp.connection_${body.action === 'end' ? 'end_date' : body.action}`,
         targetType: 'mcp_grants',
         targetId: mine.grantId,
-        beforeState: done.before,
-        afterState: done.after,
+        beforeState: { paused_at: done.before.pausedAt, expires_at: done.before.expiresAt, areas: done.before.areas },
+        afterState: { paused_at: done.after.pausedAt, expires_at: done.after.expiresAt, areas: done.after.areas },
       })
     );
     return answer({ ok: true });

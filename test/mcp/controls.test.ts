@@ -225,8 +225,8 @@ describe('who may change a connection, and the record of it', () => {
     const rows = await q(`select event_action, target_id, before_state, after_state, actor_user_id from audit_log where target_id = $1 order by created_at, event_action`, [g]);
     expect(rows.map((r: { event_action: string }) => r.event_action).sort()).toEqual(['mcp.connection_areas', 'mcp.connection_end_date', 'mcp.connection_pause', 'mcp.connection_resume']);
     const paused = rows.find((r: { event_action: string }) => r.event_action === 'mcp.connection_pause');
-    expect(paused.before_state.pausedAt).toBeNull();
-    expect(paused.after_state.pausedAt).not.toBeNull();
+    expect(paused.before_state.paused_at).toBeNull();
+    expect(paused.after_state.paused_at).not.toBeNull();
     expect(rows.every((r: { actor_user_id: string }) => r.actor_user_id === PRINCIPAL)).toBe(true);
     expect(JSON.stringify(rows)).not.toMatch(/token|secret/i);
   });
