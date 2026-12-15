@@ -1321,12 +1321,23 @@ const mcpAssistants = async (page) => {
       [id, who.sub, who.membershipId, SCHOOL, role, MCP_CLIENT]
     );
   }
+  // C622: a few made-up lookups, so the Activity list has rows (one refused).
+  await db.pg.query(
+    `insert into mcp_calls (grant_id, school_id, tool, routes, outcome, rows_sent, bytes_sent, ms, created_at) values
+       ($1, $3, 'context', '{}', 'ok', 0, 300, 20, now() - interval '50 minutes'),
+       ($1, $3, 'read', array['GET attendance/today', 'GET classes'], 'ok', 18, 4200, 180, now() - interval '40 minutes'),
+       ($2, $3, 'read', array['GET fees/overdue'], 'ok', 25, 6100, 220, now() - interval '30 minutes'),
+       ($1, $3, 'school_draft_change', array['POST timetable/periods'], 'ok', 0, 900, 400, now() - interval '20 minutes'),
+       ($2, $3, 'read', array['GET payroll/runs'], 'refused', 0, 120, 15, now() - interval '10 minutes')`,
+    [MCP_GRANTS[0], MCP_GRANTS[1], SCHOOL]
+  );
   // C620: the AI assistants tab (Connect card, then the list).
   await page.goto(new URL('/app/account?tab=assistants', page.url()).toString(), { waitUntil: 'networkidle' });
   await page.locator('[data-connected-assistants] [data-assistant]').first().waitFor({ timeout: 20000 });
   await page.locator('[data-connect-live]').waitFor({ timeout: 20000 });
   // Slice 2B (docs/47): the principal's own switch for teachers' assistants.
   await page.locator('[data-teachers-switch]').waitFor({ timeout: 20000 });
+  await page.locator('[data-connect-activity] [data-activity-row]').first().waitFor({ timeout: 20000 });
 };
 // C620: the picker ("Which AI do you already use?") and one assistant's steps, opened from Add another AI.
 const mcpConnectPick = async (page) => {

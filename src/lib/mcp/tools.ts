@@ -241,6 +241,12 @@ export const CLOSED_WRITES: ReadonlySet<string> = new Set([
   'POST guardians/:parentId/students/:studentId/verification',
   'POST documents/certificates',
   'POST setup/master-sheet',
+  // C622: five that reach parents or record money once approved, found when the public list was built from this file.
+  'POST attendance/chronic/tell', // writes and sends a notice to the child's guardians
+  'POST communication/notices/:noticeId', // approving a notice is what sends it
+  'POST communication/threads/:threadId', // a reply in a parent's conversation
+  'POST fees/reports/:reportId', // decides a parent's reported UPI payment: payment recording
+  'POST fees/rte/claims/:claimId', // records what the state paid on an RTE claim
 ]);
 // Module settings (founder, 2026-12-14; docs/47 §4): a principal's assistant may draft only these five forms. The
 // route checks every field against the form's schema, and the principal approves it in the School app (tier 2). The

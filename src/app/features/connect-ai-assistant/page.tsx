@@ -5,6 +5,8 @@ import { StepDiagram } from '@/components/content/StepDiagram';
 import { FaqBlock } from '@/components/content/FaqBlock';
 import { AssistantLogo } from '@/components/mcp/AssistantLogo';
 import { ASSISTANT_NAMES } from '@/lib/mcp/assistant-names';
+import capabilities from '@/content/assistant-capabilities.json';
+import { en } from '@/lib/i18n/messages/en';
 import { whatsappLink } from '@/lib/site-config';
 import { breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJsonLd } from '@/lib/seo';
 
@@ -14,6 +16,15 @@ export const metadata = buildMetadata(pageMeta.aiAssistants);
 // built code: src/lib/mcp (the OAuth bridge, the tools, the [S…] codes), src/components/mcp/ConnectWizard.tsx (the
 // panel) and docs/45–47. It is built and running on test schools, not yet switched on for real schools, and the page
 // says so. No "first" claim: other school systems already connect assistants (docs/49 §3).
+
+// What an assistant can look up and prepare, by part of the school: built from src/lib/mcp/tools.ts and held in step by
+// test/mcp/capabilities.test.ts (C622).
+const label = (id: string) => en[`module.${id}` as keyof typeof en] ?? id;
+const names = (areas: Record<string, number>) => Object.keys(areas).map(label).sort((a, b) => a.localeCompare(b));
+const reach = [
+  { who: 'Principal and office', reads: names(capabilities.office.reads), drafts: names(capabilities.office.drafts) },
+  { who: 'Teachers, their own classes only', reads: names(capabilities.teacher.reads), drafts: names(capabilities.teacher.drafts) },
+];
 
 const CLAUDE = ASSISTANT_NAMES.claude;
 const GPT = ASSISTANT_NAMES.openai;
@@ -107,6 +118,29 @@ export default function ConnectAiAssistantPage() {
         </div>
       </div>
 
+      <div data-assistant-reach>
+        <h2 className="text-xl font-bold text-slate">What an assistant can look up and prepare</h2>
+        <p className="mt-2 text-base leading-relaxed text-slate">
+          This list is built from the code that answers the assistant, so it changes only when the product does. Every change it prepares waits for a
+          person to approve it in SchoolingRoot.
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {reach.map((r) => (
+            <div key={r.who} className="rounded-lg border border-slate/15 bg-white p-5">
+              <h3 className="text-base font-bold text-slate">{r.who}</h3>
+              <p className="mt-3 text-sm font-semibold text-slate">Looks up</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate">{r.reads.join(', ')}</p>
+              <p className="mt-3 text-sm font-semibold text-slate">Prepares changes in</p>
+              <p className="mt-1 text-sm leading-relaxed text-slate">{r.drafts.join(', ')}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate">
+          Module settings a principal’s assistant may prepare: {capabilities.settings.map(label).join(', ')}. Closed to every assistant: payroll and
+          salaries, files and downloads, logins and passwords, consent, payments, and anything that sends a message to parents.
+        </p>
+      </div>
+
       <div>
         <h2 className="text-xl font-bold text-slate">Built so the school stays in charge</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate">
@@ -115,7 +149,7 @@ export default function ConnectAiAssistantPage() {
           <li>Children appear as short codes, never by name; contact details and ID numbers are left out.</li>
           <li>Answers are kept short: at most 25 rows a list, so a whole register never leaves in one answer.</li>
           <li>Changes are prepared, tried and rolled back, then approved by a person inside SchoolingRoot.</li>
-          <li>SchoolingRoot records which tool was used and when, never the answer itself.</li>
+          <li>The school sees each assistant’s activity: what kind of lookup, which part of the school, how many rows, and when. Never the question or the answer.</li>
         </ul>
       </div>
 

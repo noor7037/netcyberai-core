@@ -70,6 +70,25 @@ Positioning therefore names what we can show, not a rank:
 `src/content/honesty.test.ts` now fails the build on "world-first", "first of its kind", "India's first",
 "market-leading", "the only school ERP" and similar wording anywhere on the public site.
 
+## 3a. Competitor teardown (public pages read 2026-12-15; not tested)
+
+| | Inkwelly (IN) | Eduphron (IN) | EduOpus (IN) | Skoolia | Nexatron | **SchoolingRoot** |
+|---|---|---|---|---|---|---|
+| Sign-in | OAuth, but the Claude flow also pastes an admin-issued key (pages conflict) | user JWT, no published model | not described | static token pasted in a config | OAuth 2.1, PKCE, DCR | **OAuth 2.1, PKCE, DCR; one grant per person; live role check every call** |
+| Tools | 455 named tools (pages say 228 and 455) | "85+ operations", no list | one example | no list | 7 generic analytics tools | **7 tools over the generated catalogue; public list by area, built from code (C622)** |
+| Writes | preview in chat, then "yes" in chat with a 5-minute pass; drafts and small edits save directly | dry-run in chat, then confirm | "dispatch" buttons, no approval described | not described | admin enables, preview, confirm | **assistant only drafts; rolled-back trial; approved inside SchoolingRoot by the right role; rechecked at approval** |
+| Child names to the AI | sent (their examples show names) | not described | not described | sent, with a warning | redaction policies | **never: `[S…]` codes; contact and ID numbers dropped** |
+| Teachers | per-key module choice | classroom ops | assigned divisions | own classes | own sections | **off until the principal allows; own classes; switch off ends grants** |
+| Parents | none | blog mentions own child | none | none | none | **designed (C615), Slice 4** |
+| School-visible log | Call History with a summary of each question | claimed, not shown | none | "sessions logged" | hash-chained audit | **Activity: kind, area, rows, refused, who, when; never the question (C622)** |
+| Limits | "per connection", no figures | none | none | none | not stated | **published: 25 rows, ~24 KB a call, per-grant rate limits** |
+| Pricing | Premium ₹199/student/year | Enterprise only | ₹0 founding offer, MCP not named | Enterprise only | sales | not priced yet (pre-launch) |
+| Claims | "Safe by design. Not by promise." | none | "World's first MCP-powered school OS" (no evidence) | none | SOC 2, ISO 27001 | no first claim (honesty test) |
+
+What they have that we do not yet: per-connection **pause, end date and module choice** at consent (Inkwelly);
+a **Claude directory listing** (Nexatron, SchoolMaker); **group rollups** across schools (Inkwelly); third-party
+certifications (Nexatron). The first three are on the roadmap below; certification needs a budget decision.
+
 ## 4. Decision challenges (the brief §0 asks for each)
 
 | # | The brief says | Evidence | What I recommend | Trade-off | Proof |
@@ -108,6 +127,8 @@ it needs measured traffic.
 | 3 | Slice 4, parent MCP: one child per grant, 30 days, adult sign-in, read first (C615) | Build lead | terms agreed (C615) |
 | 4 | Submit to the Claude and ChatGPT connector directories | Founder (company account, their forms) | after 2 and the cutover |
 | 5 | Production cutover, including the five migrations, `MCP_JWT_SECRET`, every school's switch off by default | Supervisor schedules (C103) | before the first real school |
+| 5a | Per-connection controls at consent: pause, an end date, and which parts of the school (Inkwelly has these) | Build lead | after 1 |
+| 5b | Group rollups for a trust with several schools | Build lead | a real group asks |
 | 6 | Slice 5, Content Factory over MCP: published sources in, typed blocks out, reviewer approves | Build lead | D7 design note |
 | 7 | Private lab drafts | Build lead | GAP 1 decided |
 | 8 | Realtime voice | Later | provider cleared, cost measured (§6.3) |

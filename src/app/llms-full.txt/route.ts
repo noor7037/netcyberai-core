@@ -50,6 +50,7 @@ export function GET() {
     `- **What it is** (${absoluteUrl('/features/connect-ai-assistant')}): ${productName} runs a remote Model Context Protocol (MCP) server with OAuth sign-in. A principal or office admin connects ${ASSISTANT_NAMES.claude} or ${ASSISTANT_NAMES.openai} through the assistant's custom-connector setting and asks about the school in plain words. Teachers can connect only after the principal switches teachers on, and then see only their own classes.`,
     `- **Privacy:** students appear to the assistant as short codes such as [SK7Q2MX], never by name; phone numbers, Aadhaar, APAAR and admission numbers are left out; at most 25 rows a list; ${productName} logs which tool ran and when, never the answer.`,
     `- **Changes:** the assistant can only prepare a change. ${productName} tries it and rolls it back, shows the exact before and after, and a person with the right role approves it inside the school app. Sending messages, payments, day attendance, logins, consent and other schools stay closed to assistants.`,
+    '- **Visible to the school:** an Activity list in the School app shows each assistant lookup (kind of lookup, part of the school, rows sent, time, refused or not) for the last 30 days. The public page lists what an assistant can look up and prepare, generated from the code.',
     '- **Status:** built and running on test schools; not yet switched on for real schools. Gemini and other assistants are listed as coming soon until their apps can add a school connector.',
     '',
     '## Pricing (INR per enrolled student)',

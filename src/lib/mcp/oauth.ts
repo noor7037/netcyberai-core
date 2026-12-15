@@ -1,4 +1,5 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { callAreas, type ActivityRow } from './activity';
 import type { PoolClient } from 'pg';
 import { withBackendConnection } from '@/lib/auth/db';
 import { MCP_ACCESS_TTL_SECONDS, signMcpAccessToken } from '@/lib/auth/jwt';
@@ -312,6 +313,30 @@ export async function standingGrants(schoolId: string, userId: string, everyone:
     createdAt: new Date(r.created_at).toISOString(),
     lastUsedAt: r.last_used_at ? new Date(r.last_used_at).toISOString() : null,
     calls30d: Number(r.calls),
+  }));
+}
+
+// Assistant activity (C622): the last 30 days of calls, newest first, at most 50. A person sees their own connections'
+// calls; the office sees the whole school's, including connections since ended. Only the school's own rows: both the
+// call and its grant must belong to it.
+export async function recentCalls(schoolId: string, userId: string, everyone: boolean): Promise<ActivityRow[]> {
+  const { rows } = await withBackendConnection((db) =>
+    db.query(
+      `select c.created_at, c.tool, c.routes, c.outcome, c.rows_sent, g.user_id, g.client_name
+         from mcp_calls c join mcp_grants g on g.grant_id = c.grant_id
+        where c.school_id = $1 and g.school_id = $1 and (g.user_id = $2 or $3) and c.created_at > now() - interval '30 days'
+        order by c.created_at desc limit 50`,
+      [schoolId, userId, everyone]
+    )
+  );
+  return rows.map((r) => ({
+    at: new Date(r.created_at).toISOString(),
+    userId: String(r.user_id),
+    clientName: String(r.client_name),
+    tool: String(r.tool),
+    areas: callAreas((r.routes as string[] | null) ?? []),
+    rows: Number(r.rows_sent),
+    outcome: r.outcome as ActivityRow['outcome'],
   }));
 }
 
