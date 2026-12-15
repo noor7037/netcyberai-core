@@ -2,9 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 
-// Slice 1 (migration 20261214090000_slice1_staff_mcp.sql) on a fresh database: assistants are off until switched on,
+// Slice 1 (migration 20261214153535_slice1_staff_mcp.sql) on a fresh database: assistants are off until switched on,
 // the tables answer to app_backend only, and the definer functions run for exactly the roles that need them.
-const MIGRATION = '20261214090000_slice1_staff_mcp.sql';
+const MIGRATION = '20261214153535_slice1_staff_mcp.sql';
 const TABLES = ['mcp_auth_codes', 'mcp_calls', 'mcp_clients', 'mcp_grants', 'mcp_rate_windows', 'mcp_refresh_tokens', 'mcp_school_switches'];
 
 type Db = { pg: { query: (s: string, p?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }; applied: string[]; stop: () => Promise<void> };

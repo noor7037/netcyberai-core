@@ -1,7 +1,7 @@
 # 47 · Staff MCP Slice 2B: teachers' assistants, and how the model is told to work
 
 Decision Log C613. Builds on docs/45 (Slice 1, read) and docs/46 (Slice 2, drafts). The migration
-`20261216090000_slice2b_teacher_mcp.sql` is not applied anywhere yet.
+`20261214153630_slice2b_teacher_mcp.sql` is applied to TEST (2026-12-14), not to production.
 
 ## 1. The principal's switch
 

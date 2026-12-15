@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 
-// Slice 0: a family reads a stored response only once a person has checked it (migration 20261211060000), whatever
+// Slice 0: a family reads a stored response only once a person has checked it (migration 20261214153456), whatever
 // code asks, and the platform's own role still sees and queues the AI-made ones. Made-up data only.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let db: any;
