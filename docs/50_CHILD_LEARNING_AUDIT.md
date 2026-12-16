@@ -57,8 +57,9 @@ TopperRoot because it was built only for school staff. The parent version is agr
   child-made drafts, so it does not block slices 1 to 5.
 - **NCERT rights:** E11 is right: CC BY-NC-ND, so no commercial reuse and no adaptation. 12 §2 and §7 already require
   every word of a lesson to be our own, with only chapter and topic titles following the official list. That lowers the
-  risk but is not legal advice. **Each library version must record its sources and its rights basis** (slice 2), and a
-  lawyer should confirm before the library is sold at scale. This is a founder action (§6).
+  risk. **Each library version must record its sources and its rights basis** (slice 3). The founder's lawyer has since
+  advised, verbally, that building the product and mapping the syllabus raises no legal issue (C632); that advice does
+  not cover copying textbook wording, so nothing is copied.
 - **Photos on the school assistant (`src/lib/agent/photos.ts`):** confirmed. Photos are not stored or logged, but a
   photo reaches the model as it is. **Same-name students (`src/lib/mcp/refs.ts:48`):** confirmed. The token is a keyed
   hash of the *name*, so two "Aman Kumar" in one school read as one `[S…]`, and an assistant could merge their records
@@ -220,8 +221,9 @@ Analytics and overlays later, only when a school asks.
 ## 6. Founder decisions (Noor, 2026-12-15)
 
 1. **The four choices in 12 §10: agreed as recommended** (C631). First batch: Class 10 Science chapters 1 and 9.
-2. **A lawyer is asked** about selling lessons in our own words that follow NCERT's order (C632). Until then, every
-   word is our own and each version records its sources and rights basis.
+2. **Legal (C632):** the founder's lawyer advised, verbally, that NetCyberAI may build an educational product and map
+   the syllabus used across schools, with no legal issue. No slice waits on it. Our own wording and recorded sources
+   remain ordinary practice; textbook wording is never copied.
 3. **The MCP shape in §3.6: agreed** (C633).
 4. **GAP 1 (retention)** stays open; nothing here needs it yet.
 
