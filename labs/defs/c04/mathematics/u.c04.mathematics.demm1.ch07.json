@@ -1,557 +1,644 @@
 {
-  "chapter_key": "u.c04.mathematics.demm1.ch07",
-  "class": 4,
-  "subject_id": "mathematics",
-  "title": "The Cleanest Village",
-  "source": "https://ncert.nic.in/textbook/pdf/demm1ps.pdf",
-  "topics": [
-    {
-      "n": "7.1",
-      "title": "A school trip: departure 7 am, arrival 4 pm",
-      "labs": [
-        "c04-mathematics-demm1-ch07-trip-time"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "7.2",
-      "title": "Sapan Dada's cart: cost for 1 kg and the bill",
-      "labs": [
-        "c04-mathematics-demm1-ch07-vegetable-bill"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "7.3",
-      "title": "Money and change in the shop",
-      "labs": [
-        "c04-mathematics-demm1-ch07-give-change"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "7.4",
-      "title": "A clean village: talking about waste at home",
-      "labs": [],
-      "why_no_lab": "Talking about waste and cleanliness at home and school builds good habits through discussion; it needs no lab."
-    }
-  ],
-  "labs": [
-    {
-      "id": "c04-mathematics-demm1-ch07-trip-time",
-      "topic": "7.1",
-      "template": "clock",
-      "title": {
-        "en": "How long was the school trip?",
-        "hi": "स्कूल की यात्रा कितनी देर की थी?"
+ "chapter_key": "u.c04.mathematics.demm1.ch07",
+ "class": 4,
+ "subject_id": "mathematics",
+ "title": "The Cleanest Village",
+ "source": "https://ncert.nic.in/textbook/pdf/demm1ps.pdf",
+ "topics": [
+  {
+   "n": "7.2",
+   "title": "Costs at the vegetable cart",
+   "labs": [
+    "c04-mathematics-demm1-ch07-cart-bill"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.3",
+   "title": "Paying and the balance",
+   "labs": [
+    "c04-mathematics-demm1-ch07-pay-exactly"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.4",
+   "title": "Adding up with regrouping",
+   "labs": [
+    "c04-mathematics-demm1-ch07-add-on-line"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.5",
+   "title": "Subtraction with borrowing",
+   "labs": [],
+   "why_no_lab": "Borrowing happens on paper: you cross out the ten and the hundred and write the smaller numbers above them. A screen would do that crossing out for the child, so this topic stays in the notebook."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c04-mathematics-demm1-ch07-cart-bill",
+   "topic": "7.2",
+   "template": "money",
+   "title": {
+    "en": "Work out the cart bill",
+    "hi": "cart का bill निकालो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "bill",
+    "items": [
+     {
+      "name": {
+       "en": "onion",
+       "hi": "onion"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "elapsed",
-        "time": "07:00",
-        "ask": "16:00"
+      "price": 32
+     },
+     {
+      "name": {
+       "en": "potato",
+       "hi": "potato"
       },
-      "steps": [
+      "price": 37
+     },
+     {
+      "name": {
+       "en": "banana",
+       "hi": "banana"
+      },
+      "price": 55
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Onion is Rs 32 for 1 kg and potato is Rs 37 for 1 kg. You take 2 kg of onion and 1 kg of potato. Which adds more to the bill?",
+      "hi": "onion 1 kg के Rs 32 और potato 1 kg के Rs 37। तुम 2 kg onion और 1 kg potato लेते हो। bill में ज़्यादा कौन जोड़ता है?"
+     },
+     "options": [
+      {
+       "id": "onion",
+       "en": "The 2 kg of onion",
+       "hi": "2 kg onion वाला"
+      },
+      {
+       "id": "potato",
+       "en": "The 1 kg of potato",
+       "hi": "1 kg potato वाला"
+      }
+     ],
+     "answer": "onion"
+    },
+    {
+     "kind": "do",
+     "target": "item:0",
+     "expect": "picked:0",
+     "say": {
+      "en": "Tap the onion twice to put 2 kg on the bill.",
+      "hi": "onion पर दो बार दबाकर 2 kg bill में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:1",
+     "expect": "picked:1",
+     "say": {
+      "en": "Tap the potato once to put 1 kg on the bill.",
+      "hi": "potato पर एक बार दबाकर 1 kg bill में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Type the total bill in rupees.",
+      "hi": "कुल bill रुपयों में लिखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The bill is 32 + 32 + 37, which is Rs 101. The two kilograms of onion add Rs 64, more than the Rs 37 of one kilogram of potato, because each kilogram carries its own price.",
+      "hi": "bill 32 + 32 + 37, यानी Rs 101 है। दो kilogram onion Rs 64 जोड़ते हैं, जो एक kilogram potato के Rs 37 से ज़्यादा है, क्योंकि हर kilogram अपना price लाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does the bill become if you add 1 kg of banana at Rs 55?",
+        "hi": "1 kg banana Rs 55 का जोड़ो तो bill कितना होगा?"
+       },
+       "options": [
         {
-          "kind": "predict",
-          "say": {
-            "en": "The school bus leaves at 7 in the morning and returns at 4 in the afternoon. Was the trip about 9 hours, 5 hours or 12 hours?",
-            "hi": "स्कूल की बस सुबह 7 बजे चलती है और दोपहर बाद 4 बजे लौटती है। यात्रा लगभग 9 घंटे की थी, 5 घंटे की या 12 घंटे की?"
-          },
-          "options": [
-            {
-              "id": "nine",
-              "en": "About 9 hours",
-              "hi": "लगभग 9 घंटे"
-            },
-            {
-              "id": "five",
-              "en": "About 5 hours",
-              "hi": "लगभग 5 घंटे"
-            },
-            {
-              "id": "twelve",
-              "en": "About 12 hours",
-              "hi": "लगभग 12 घंटे"
-            }
-          ],
-          "answer": "nine"
+         "en": "Rs 156",
+         "hi": "Rs 156 रुपये"
         },
         {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Look at the start and end times on the clock. Count the hours from 7 am to 4 pm and tap the answer.",
-            "hi": "घड़ी पर शुरू और अंत का समय देखो। सुबह 7 बजे से दोपहर बाद 4 बजे तक के घंटे गिनो और उत्तर पर टैप करो।"
-          }
+         "en": "Rs 101",
+         "hi": "Rs 101 रुपये"
         },
         {
-          "kind": "explain",
-          "say": {
-            "en": "From 7 am to 12 noon is 5 hours. From 12 noon to 4 pm is 4 more hours. Together that is 9 hours. A good way to find how long something took is to count up from the start time to the end time, in easy jumps.",
-            "hi": "सुबह 7 बजे से दोपहर 12 बजे तक 5 घंटे होते हैं। दोपहर 12 बजे से 4 बजे तक 4 घंटे और। कुल 9 घंटे। किसी काम में कितना समय लगा, यह जानने का अच्छा तरीक़ा है शुरू के समय से अंत के समय तक आसान छलाँगों में गिनना।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "A bus leaves at 8 am and reaches the village at 11 am. How long is the journey?",
-                "hi": "एक बस सुबह 8 बजे चलती है और 11 बजे गाँव पहुँचती है। यात्रा कितनी लंबी है?"
-              },
-              "options": [
-                {
-                  "en": "3 hours",
-                  "hi": "3 घंटे"
-                },
-                {
-                  "en": "2 hours",
-                  "hi": "2 घंटे"
-                },
-                {
-                  "en": "11 hours",
-                  "hi": "11 घंटे"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "From 8 to 11 is 3 hours: 9, 10, 11.",
-                "hi": "8 से 11 तक 3 घंटे: 9, 10, 11।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "2 hours would end at 10. Count the hour to 11 as well.",
-                  "hi": "2 घंटे में 10 बजे पहुँचते। 11 तक का घंटा भी गिनो।"
-                },
-                {
-                  "en": "11 hours is the clock time at the end, not the time that passed.",
-                  "hi": "11 घंटे अंत का समय है, बीता हुआ समय नहीं।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Lunch starts at 1 pm and ends at 2 pm. How long is lunch?",
-                "hi": "भोजन दोपहर 1 बजे शुरू होकर 2 बजे ख़त्म होता है। भोजन कितनी देर चला?"
-              },
-              "options": [
-                {
-                  "en": "1 hour",
-                  "hi": "1 घंटा"
-                },
-                {
-                  "en": "2 hours",
-                  "hi": "2 घंटे"
-                },
-                {
-                  "en": "12 hours",
-                  "hi": "12 घंटे"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "From 1 to 2 is one hour.",
-                "hi": "1 से 2 तक एक घंटा होता है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "2 hours is the end time, not the length of lunch.",
-                  "hi": "2 घंटे अंत का समय है, भोजन की अवधि नहीं।"
-                },
-                {
-                  "en": "12 hours is far too long for lunch. Count from 1 to 2 only.",
-                  "hi": "भोजन के लिए 12 घंटे बहुत ज़्यादा हैं। केवल 1 से 2 तक गिनो।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Tell the time you wake up and the time you go to sleep. How many hours are you awake?",
-            "hi": "बताओ कि तुम कितने बजे उठते हो और कितने बजे सोते हो। तुम कितने घंटे जागते हो?"
-          }
+         "en": "Rs 55",
+         "hi": "Rs 55 रुपये"
         }
-      ]
-    },
-    {
-      "id": "c04-mathematics-demm1-ch07-vegetable-bill",
-      "topic": "7.2",
-      "template": "money",
-      "title": {
-        "en": "Make a vegetable bill",
-        "hi": "सब्ज़ी का बिल बनाओ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "bill",
-        "items": [
-          {
-            "name": {
-              "en": "Potatoes, 1 kg",
-              "hi": "आलू, 1 किलो"
-            },
-            "price": 30,
-            "qty": 2
-          },
-          {
-            "name": {
-              "en": "Tomatoes, 1 kg",
-              "hi": "टमाटर, 1 किलो"
-            },
-            "price": 40,
-            "qty": 1
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The bill was 101 and one more kilogram adds 55, so 101 + 55 = 156.",
+        "hi": "bill 101 था और एक kilogram और 55 जोड़ता है, इसलिए 101 + 55 = 156।"
+       },
+       "wrong": [
+        "",
         {
-          "kind": "predict",
-          "say": {
-            "en": "Potatoes cost 30 rupees for 1 kg. The bill has 2 kg of potatoes and 1 kg of tomatoes at 40 rupees. You add 1 more kg of potatoes. Will the bill be more than 100 rupees?",
-            "hi": "आलू 30 रुपये किलो हैं। बिल में 2 किलो आलू और 40 रुपये किलो वाले 1 किलो टमाटर हैं। तुम 1 किलो आलू और जोड़ते हो। क्या बिल 100 रुपये से ज़्यादा होगा?"
-          },
-          "options": [
-            {
-              "id": "yes",
-              "en": "Yes",
-              "hi": "हाँ"
-            },
-            {
-              "id": "no",
-              "en": "No",
-              "hi": "नहीं"
-            }
-          ],
-          "answer": "yes"
+         "en": "Rs 101 is the bill before the banana.",
+         "hi": "Rs 101 banana से पहले का bill है।"
         },
         {
-          "kind": "do",
-          "target": "item:0",
-          "expect": "picked:0",
-          "say": {
-            "en": "Tap + next to the potatoes to add 1 more kg.",
-            "hi": "आलू के पास + दबाकर 1 किलो और जोड़ो।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Work out the total bill: 3 kg of potatoes and 1 kg of tomatoes. Type the total.",
-            "hi": "कुल बिल निकालो: 3 किलो आलू और 1 किलो टमाटर। कुल लिखो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "3 kg of potatoes cost 3 times 30, which is 90 rupees. 1 kg of tomatoes costs 40 rupees. The total bill is 90 plus 40, which is 130 rupees. When the cost of 1 kg is known, the cost of many kg is the cost of 1 kg added again and again.",
-            "hi": "3 किलो आलू का दाम 3 गुणा 30, यानी 90 रुपये। 1 किलो टमाटर का दाम 40 रुपये। कुल बिल 90 जोड़ 40, यानी 130 रुपये। जब 1 किलो का दाम पता हो तो कई किलो का दाम 1 किलो के दाम को बार-बार जोड़ने से मिलता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Onions cost 20 rupees for 1 kg. What is the cost of 4 kg?",
-                "hi": "प्याज़ 20 रुपये किलो है। 4 किलो का दाम क्या होगा?"
-              },
-              "options": [
-                {
-                  "en": "80 rupees",
-                  "hi": "80 रुपये"
-                },
-                {
-                  "en": "24 rupees",
-                  "hi": "24 रुपये"
-                },
-                {
-                  "en": "40 rupees",
-                  "hi": "40 रुपये"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "4 groups of 20: 20, 40, 60, 80. So 80 rupees.",
-                "hi": "20 के 4 समूह: 20, 40, 60, 80। इसलिए 80 रुपये।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "24 is 20 plus 4. But every kg costs 20 rupees, so 20 is added 4 times.",
-                  "hi": "24 मतलब 20 जोड़ 4। पर हर किलो का दाम 20 रुपये है, इसलिए 20 को 4 बार जोड़ना है।"
-                },
-                {
-                  "en": "40 is the cost of 2 kg. There are 2 more kg to add.",
-                  "hi": "40 रुपये 2 किलो का दाम है। अभी 2 किलो और जोड़ने हैं।"
-                }
-              ]
-            },
-            {
-              "q": {
-                "en": "Which is the bill for 2 kg of tomatoes at 40 rupees and 1 kg of onions at 20 rupees?",
-                "hi": "40 रुपये किलो वाले 2 किलो टमाटर और 20 रुपये किलो वाले 1 किलो प्याज़ का बिल कौन-सा है?"
-              },
-              "options": [
-                {
-                  "en": "100 rupees",
-                  "hi": "100 रुपये"
-                },
-                {
-                  "en": "60 rupees",
-                  "hi": "60 रुपये"
-                },
-                {
-                  "en": "140 rupees",
-                  "hi": "140 रुपये"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "2 kg of tomatoes is 80 rupees. Add 20 for onions to get 100 rupees.",
-                "hi": "2 किलो टमाटर 80 रुपये के हैं। प्याज़ के 20 जोड़ो तो 100 रुपये।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "60 rupees is the price of one kg of tomatoes and one of onions. The bill needs 2 kg of tomatoes.",
-                  "hi": "60 रुपये 1 किलो टमाटर और 1 किलो प्याज़ का दाम है। बिल में 2 किलो टमाटर चाहिए।"
-                },
-                {
-                  "en": "140 rupees counts 3 kg of tomatoes. The bill has 2 kg.",
-                  "hi": "140 रुपये में 3 किलो टमाटर गिन लिए गए हैं। बिल में 2 किलो हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Make your own bill. Add carrots, onions or potatoes using + and −. Work out the total before you tap Check.",
-            "hi": "अपना बिल बनाओ। + और − से गाजर, प्याज़ या आलू जोड़ो। जाँचने से पहले कुल निकालो।"
-          }
+         "en": "Rs 55 is only the price of the banana.",
+         "hi": "Rs 55 सिर्फ़ banana का price है।"
         }
-      ]
-    },
-    {
-      "id": "c04-mathematics-demm1-ch07-give-change",
-      "topic": "7.3",
-      "template": "money",
-      "title": {
-        "en": "Give back the change",
-        "hi": "बाक़ी पैसे लौटाओ"
+       ]
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "change",
-        "items": [
-          {
-            "name": {
-              "en": "Notebook",
-              "hi": "कॉपी"
-            },
-            "price": 35
-          },
-          {
-            "name": {
-              "en": "Pencil",
-              "hi": "पेंसिल"
-            },
-            "price": 6
-          }
-        ],
-        "budget": 50,
-        "pick": [
-          0
-        ]
-      },
-      "steps": [
+      {
+       "q": {
+        "en": "Why does 2 kg of onion cost Rs 64 and not Rs 34?",
+        "hi": "2 kg onion का Rs 64 क्यों है, Rs 34 क्यों नहीं?"
+       },
+       "options": [
         {
-          "kind": "predict",
-          "say": {
-            "en": "A customer buys a notebook for 35 rupees and gives a 50 rupee note. Will you give back more than 10 rupees or less than 10 rupees?",
-            "hi": "एक ग्राहक 35 रुपये की कॉपी ख़रीदता है और 50 रुपये का नोट देता है। तुम 10 रुपये से ज़्यादा लौटाओगे या कम?"
-          },
-          "options": [
-            {
-              "id": "more",
-              "en": "More than 10 rupees",
-              "hi": "10 रुपये से ज़्यादा"
-            },
-            {
-              "id": "less",
-              "en": "Less than 10 rupees",
-              "hi": "10 रुपये से कम"
-            }
-          ],
-          "answer": "more"
+         "en": "Because the price is paid once for each kilogram",
+         "hi": "क्योंकि हर kilogram के लिए price एक बार दिया जाता है"
         },
         {
-          "kind": "do",
-          "target": "coin:10",
-          "expect": "placed:coin:10",
-          "say": {
-            "en": "Tap the 10 rupee coin to put it on the counter.",
-            "hi": "10 रुपये के सिक्के पर टैप करके उसे काउंटर पर रखो।"
-          }
+         "en": "Because the number of kilograms is added to the price",
+         "hi": "क्योंकि kilograms की संख्या price में जोड़ी जाती है"
         },
         {
-          "kind": "do",
-          "target": "coin:5",
-          "expect": "placed:coin:5",
-          "say": {
-            "en": "Tap the 5 rupee coin to add it.",
-            "hi": "5 रुपये के सिक्के पर टैप करके उसे जोड़ो।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Tap Give the change.",
-            "hi": "बाक़ी पैसे दो पर टैप करो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The customer gave 50 rupees and the notebook costs 35 rupees. 50 minus 35 is 15 rupees. You can also count up from 35: add 5 to reach 40, then add 10 to reach 50. The coins you gave, 5 and 10, make 15 rupees.",
-            "hi": "ग्राहक ने 50 रुपये दिए और कॉपी 35 रुपये की है। 50 में से 35 घटाओ तो 15 रुपये। तुम 35 से ऊपर की ओर भी गिन सकते हो: 5 जोड़कर 40 तक पहुँचो, फिर 10 जोड़कर 50 तक। तुमने जो सिक्के दिए, 5 और 10, मिलकर 15 रुपये हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "A pencil costs 6 rupees. You pay with a 10 rupee note. How much change should you get?",
-                "hi": "पेंसिल 6 रुपये की है। तुम 10 रुपये के नोट से देते हो। तुम्हें कितने रुपये वापस मिलने चाहिए?"
-              },
-              "options": [
-                {
-                  "en": "4 rupees",
-                  "hi": "4 रुपये"
-                },
-                {
-                  "en": "6 rupees",
-                  "hi": "6 रुपये"
-                },
-                {
-                  "en": "16 rupees",
-                  "hi": "16 रुपये"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "10 minus 6 is 4. Or count up: 6 and 4 more is 10.",
-                "hi": "10 में से 6 घटाओ तो 4। या ऊपर गिनो: 6 और 4 मिलकर 10।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "6 rupees is the price, not the change.",
-                  "hi": "6 रुपये दाम है, बाक़ी पैसे नहीं।"
-                },
-                {
-                  "en": "16 adds the price to the note. Change is what is left of the note after paying.",
-                  "hi": "16 में दाम को नोट में जोड़ दिया गया। बाक़ी पैसे वे हैं जो भुगतान के बाद नोट में से बचते हैं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Pick the pencil for 6 rupees with a 50 rupee note and give the change. Which coins and notes will you use?",
-            "hi": "50 रुपये के नोट से 6 रुपये की पेंसिल लो और बाक़ी पैसे दो। तुम कौन-से सिक्के और नोट इस्तेमाल करोगे?"
-          }
+         "en": "Because onion became costlier",
+         "hi": "क्योंकि onion महँगा हो गया"
         }
-      ]
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Two kilograms carry two prices of Rs 32, which is Rs 64.",
+        "hi": "दो kilograms दो बार Rs 32 लाते हैं, यानी Rs 64।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Adding 2 to 32 gives 34, which is not how a bill works.",
+         "hi": "32 में 2 जोड़ने से 34 आता है, bill ऐसे नहीं बनता।"
+        },
+        {
+         "en": "The price on the board did not change.",
+         "hi": "board का price नहीं बदला।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take the onion down to 1 kg and watch the bill drop by exactly Rs 32.",
+      "hi": "onion को 1 kg तक घटाओ और देखो bill ठीक Rs 32 कम होता है।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c04-mathematics-demm1-ch07-pay-exactly",
+   "topic": "7.3",
+   "template": "money",
+   "title": {
+    "en": "Pay the exact cost",
+    "hi": "ठीक cost चुकाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "pay",
+    "items": [
+     {
+      "name": {
+       "en": "rice and daal",
+       "hi": "rice और daal"
+      },
+      "price": 113
+     }
+    ],
+    "pick": []
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "7.1",
-      "use": "Chapter hook: a clean village lane",
-      "shows": "A neat village lane in the hills of Meghalaya, swept stone path, bamboo dustbins by the roadside, flower pots at the doorsteps",
-      "view": "Eye level, wide, soft morning light after rain",
-      "right": "Visibly clean, no litter; bamboo bins prominent; real hill-village look",
-      "avoid": "Identifiable people, place name boards"
+     "kind": "predict",
+     "say": {
+      "en": "The goods cost Rs 113. Will you need a Rs 100 note to pay for them?",
+      "hi": "सामान का cost Rs 113 है। क्या इनके लिए Rs 100 का नोट चाहिए होगा?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, Rs 113 is more than Rs 100",
+       "hi": "हाँ, Rs 113, Rs 100 से ज़्यादा है"
+      },
+      {
+       "id": "no",
+       "en": "No, a smaller note will do",
+       "hi": "नहीं, छोटा नोट चलेगा"
+      }
+     ],
+     "answer": "yes"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "7.1",
-      "use": "School bus",
-      "shows": "A yellow school bus, side view, cut-out on transparent background",
-      "view": "Straight side view, even light",
-      "right": "Doors, windows and wheels clear",
-      "avoid": "School names, numbers, phone numbers"
+     "kind": "do",
+     "target": "item:0",
+     "expect": "picked:0",
+     "say": {
+      "en": "Tap the rice and daal to put them in the basket.",
+      "hi": "rice और daal पर दबाकर उन्हें basket में डालो।"
+     }
     },
     {
-      "n": 3,
-      "kind": "DIA",
-      "topic": "7.1",
-      "use": "Clock face frame",
-      "shows": "An empty round clock face with the twelve hour marks and no hands",
-      "view": "Flat, straight on, white background",
-      "right": "Hour marks evenly spaced and bold",
-      "avoid": "Brand marks, extra numbers"
+     "kind": "do",
+     "target": "note:100",
+     "expect": "placed:note:100",
+     "say": {
+      "en": "Put a Rs 100 note on the counter.",
+      "hi": "काउंटर पर Rs 100 का नोट रखो।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "7.2",
-      "use": "Sapan Dada's cart",
-      "shows": "A wooden push-cart with heaps of potatoes, onions, tomatoes and bananas on a village road, a hanging scale beside it",
-      "view": "Eye level, warm daylight",
-      "right": "Produce looks fresh and natural; hanging scale clearly visible",
-      "avoid": "Price signs with readable numbers, faces"
+     "kind": "do",
+     "target": "coin:10",
+     "expect": "placed:coin:10",
+     "say": {
+      "en": "Add a Rs 10 coin.",
+      "hi": "Rs 10 का सिक्का जोड़ो।"
+     }
     },
     {
-      "n": 5,
-      "kind": "OBJ",
-      "topic": "7.2",
-      "use": "Vegetables for the bill lab",
-      "shows": "A potato, a tomato, an onion and a bunch of carrots as separate cut-outs",
-      "view": "Three-quarter view, soft light",
-      "right": "True colours, single objects, a soft ground shadow on a separate layer",
-      "avoid": "Stickers, brand labels"
+     "kind": "do",
+     "target": "coin:2",
+     "expect": "placed:coin:2",
+     "say": {
+      "en": "Add a Rs 2 coin.",
+      "hi": "Rs 2 का सिक्का जोड़ो।"
+     }
     },
     {
-      "n": 6,
-      "kind": "OBJ",
-      "topic": "7.3",
-      "use": "Indian coins and notes for change",
-      "shows": "Indian one, two, five and ten rupee coins and ten, twenty and fifty rupee play notes, each a separate cut-out",
-      "view": "Straight on, centred",
-      "right": "Colours and sizes like the real currency; clearly play money",
-      "avoid": "Real note security details"
+     "kind": "do",
+     "target": "coin:1",
+     "expect": "placed:coin:1",
+     "say": {
+      "en": "Add a Rs 1 coin.",
+      "hi": "Rs 1 का सिक्का जोड़ो।"
+     }
     },
     {
-      "n": 7,
-      "kind": "SCN",
-      "topic": "7.4",
-      "use": "Sorting waste at home",
-      "shows": "Two bins on a kitchen floor, a green one with vegetable peels and a blue one with paper and plastic, a hand dropping a peel",
-      "view": "Slightly above, even indoor light",
-      "right": "Colours of the bins obvious, waste clearly sorted",
-      "avoid": "Brand names on packets, faces"
+     "kind": "do",
+     "target": "pay",
+     "expect": "paid",
+     "say": {
+      "en": "Now tap Pay.",
+      "hi": "अब Pay दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "You paid 100 + 10 + 2 + 1 = Rs 113, exactly the cost, so the balance is Rs 0. If you had paid Rs 150 the balance would have been 150 - 113 = Rs 37.",
+      "hi": "तुमने 100 + 10 + 2 + 1 = Rs 113 दिए, ठीक cost, इसलिए balance Rs 0 है। अगर Rs 150 देते तो balance 150 - 113 = Rs 37 होता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You pay Rs 200 for goods worth Rs 113. What is the balance?",
+        "hi": "Rs 113 के सामान के लिए Rs 200 देते हो। balance कितना?"
+       },
+       "options": [
+        {
+         "en": "Rs 87",
+         "hi": "Rs 87 रुपये"
+        },
+        {
+         "en": "Rs 313",
+         "hi": "Rs 313 रुपये"
+        },
+        {
+         "en": "Rs 97",
+         "hi": "Rs 97 रुपये"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "200 - 113 = 87.",
+        "hi": "200 - 113 = 87।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Rs 313 comes from adding the two amounts.",
+         "hi": "Rs 313 दोनों जोड़ने से आता है।"
+        },
+        {
+         "en": "Rs 97 is ten more than the right balance.",
+         "hi": "Rs 97 सही balance से दस ज़्यादा है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why is the balance Rs 0 when you pay exactly the cost?",
+        "hi": "ठीक cost देने पर balance Rs 0 क्यों होता है?"
+       },
+       "options": [
+        {
+         "en": "Because nothing is left over",
+         "hi": "क्योंकि कुछ बचता नहीं"
+        },
+        {
+         "en": "Because the shopkeeper gave a discount",
+         "hi": "क्योंकि दुकानदार ने छूट दी"
+        },
+        {
+         "en": "Because the coins were small",
+         "hi": "क्योंकि सिक्के छोटे थे"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Balance is paid minus cost, and 113 - 113 = 0.",
+        "hi": "balance यानी paid घटा cost, और 113 - 113 = 0।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No discount was given here.",
+         "hi": "यहाँ कोई छूट नहीं दी गई।"
+        },
+        {
+         "en": "The size of the coins does not change the total.",
+         "hi": "सिक्कों का आकार total नहीं बदलता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take the Rs 1 coin back and tap Pay again: the lab will tell you how much is missing.",
+      "hi": "Rs 1 का सिक्का वापस उठाओ और फिर Pay दबाओ: lab बताएगा कितना कम है।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c04-mathematics-demm1-ch07-add-on-line",
+   "topic": "7.4",
+   "template": "number-line",
+   "title": {
+    "en": "Add 24 and 28 on a line",
+    "hi": "line पर 24 और 28 जोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "add",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "start": 24,
+    "jumps": [
+     20,
+     8
+    ],
+    "ask": "24+28"
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "24 teachers and 28 teachers. Will the total be more than 50?",
+      "hi": "24 teachers और 28 teachers। total 50 से ज़्यादा होगा?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, more than 50",
+       "hi": "हाँ, 50 से ज़्यादा"
+      },
+      {
+       "id": "no",
+       "en": "No, 50 or less",
+       "hi": "नहीं, 50 या उससे कम"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:*",
+     "say": {
+      "en": "Start on 24 and hop forward 2 tens.",
+      "hi": "24 से शुरू करो और 2 tens आगे कूदो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "jump:+",
+     "expect": "landed:*",
+     "say": {
+      "en": "Now hop the 8 ones.",
+      "hi": "अब 8 ones कूदो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Type the total number of teachers.",
+      "hi": "teachers की कुल संख्या लिखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "24 + 20 = 44 and 44 + 8 = 52. The line does the same work as the column sum: 4 ones and 8 ones make 12 ones, which is 1 ten and 2 ones, so the tens become 5.",
+      "hi": "24 + 20 = 44 और 44 + 8 = 52। line वही काम करती है जो column जोड़ करता है: 4 ones और 8 ones मिलकर 12 ones, यानी 1 ten और 2 ones, इसलिए tens 5 हो जाते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does the line land after 24 and one hop of 20?",
+        "hi": "24 से 20 की एक छलाँग के बाद line कहाँ पहुँचती है?"
+       },
+       "options": [
+        {
+         "en": "44",
+         "hi": "44 पर"
+        },
+        {
+         "en": "4",
+         "hi": "4 पर"
+        },
+        {
+         "en": "46",
+         "hi": "46 पर"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "24 + 20 = 44.",
+        "hi": "24 + 20 = 44।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Hopping 20 does not take away the tens.",
+         "hi": "20 की छलाँग tens नहीं हटाती।"
+        },
+        {
+         "en": "46 would be a hop of 22.",
+         "hi": "46 तब होता जब छलाँग 22 की हो।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does the sum go past 50 even though neither number is more than 50?",
+        "hi": "जब कोई संख्या 50 से ज़्यादा नहीं है तो sum 50 से आगे क्यों जाता है?"
+       },
+       "options": [
+        {
+         "en": "Because the two numbers are added together",
+         "hi": "क्योंकि दोनों संख्याएँ जोड़ी जाती हैं"
+        },
+        {
+         "en": "Because the line is too long",
+         "hi": "क्योंकि line बहुत लंबी है"
+        },
+        {
+         "en": "Because 24 is bigger than 28",
+         "hi": "क्योंकि 24, 28 से बड़ा है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "24 and 28 together make 52, and 52 is more than 50.",
+        "hi": "24 और 28 मिलकर 52 बनाते हैं, और 52, 50 से ज़्यादा है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The length of the line does not change the numbers.",
+         "hi": "line की लंबाई संख्याएँ नहीं बदलती।"
+        },
+        {
+         "en": "24 is smaller than 28.",
+         "hi": "24, 28 से छोटा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Reset and start from 138, then hop 4 hundreds and 76 ones to reach 914.",
+      "hi": "Reset करके 138 से शुरू करो, फिर 4 hundreds और 76 ones कूदकर 914 तक पहुँचो।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "7.1",
+   "use": "Chapter hook: the school trip poster",
+   "shows": "A printed school trip poster pinned on a classroom board, a small map of a hill village beside it, and two children reading it",
+   "view": "Straight on, soft classroom light",
+   "right": "Poster edges straight, heading readable",
+   "avoid": "Faces, real school names"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "7.2",
+   "use": "Vegetable cart prices",
+   "shows": "A wooden cart holding baskets of onion, potato, radish and yam with small price cards in front of each basket",
+   "view": "Slightly above, morning light",
+   "right": "Every basket has one price card, cards readable",
+   "avoid": "Brand names, faces"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "7.2",
+   "use": "One kilogram of onion",
+   "shows": "A paper bag of onions on a simple weighing scale with the pointer at 1 kg",
+   "view": "Side view, plain background",
+   "right": "Pointer exactly at 1 kg",
+   "avoid": "Faces, shop names"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "7.3",
+   "use": "Paying at the counter",
+   "shows": "A hand giving a Rs 150 note across a wooden shop counter, with a paper bill and a small pile of coins beside it",
+   "view": "Close, from the customer's side",
+   "right": "Note and bill both visible, coins separate",
+   "avoid": "Faces, shop signage"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "7.3",
+   "use": "Balance coins",
+   "shows": "A Rs 20, a Rs 10, a Rs 5 and a Rs 2 coin laid in a row on a plain cloth",
+   "view": "Flat lay from above",
+   "right": "Each coin's value readable, coins not overlapping",
+   "avoid": "Dirty or torn notes"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "7.4",
+   "use": "Teachers and children boarding",
+   "shows": "Two school buses with children queuing beside them and a teacher counting them at the door",
+   "view": "Wide side view, morning",
+   "right": "Queue orderly, bus doors open, no faces in focus",
+   "avoid": "Faces, bus company names"
+  },
+  {
+   "n": 7,
+   "kind": "SCN",
+   "topic": "7.5",
+   "use": "Snack stop on the way",
+   "shows": "A roadside stall with plates of pusaw and plates of cut fruit on a table, paper plates stacked at the side",
+   "view": "Close, from table height",
+   "right": "Two kinds of food clearly separate",
+   "avoid": "Faces, stall branding"
+  }
+ ]
 }
