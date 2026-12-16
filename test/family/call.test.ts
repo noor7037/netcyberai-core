@@ -350,6 +350,20 @@ describe('the realtime slot', () => {
     expect((await post('voice/call/token', 'voice/call/token', {})).status).toBe(503);
     expect(Number((await q(`select voice_seconds from family.day_counts where child_id = $1 and day = $2`, [CHILD, day]))[0].voice_seconds)).toBe(100);
     await q(`update family.day_counts set voice_seconds = 0 where child_id = $1 and day = $2`, [CHILD, day]);
+    // docs/51 C1: with a parent's study priority, the live voice is told the same day as the typed tutor (the coach's
+    // brain), after the rules, and never the child's name.
+    await q(`insert into family.study_priorities (account_id, child_id, subject, skill) values ($1, $2, 'science', 'revision')`, [ACCOUNT, CHILD]);
+    mint.mockClear();
+    mint.mockResolvedValue({ ok: true, token: 'ek_test_token', expiresAt, url: 'https://realtime.example.invalid/v1', model: 'gpt-realtime-test' });
+    expect((await post('voice/call/token', 'voice/call/token', {})).status).toBe(200);
+    const sent = mint.mock.calls[0][0];
+    expect(sent.context).toContain('The parent asked for extra time on: science: revision.');
+    const { realtimeInstructions } = await import('@/lib/ai/adapters/realtime-safety');
+    expect(realtimeInstructions('en', sent.context)).toMatch(/^Rules that come before everything else/);
+    const names = (await q(`select first_name from family.children where account_id = $1`, [ACCOUNT])).map((r: { first_name: string }) => String(r.first_name));
+    for (const n of names) expect(sent.context).not.toContain(n);
+    await q(`delete from family.study_priorities where child_id = $1`, [CHILD]);
+    await q(`update family.day_counts set voice_seconds = 0 where child_id = $1 and day = $2`, [CHILD, day]);
     mint.mockRestore();
     await q(`update control.ai_profiles set provider_id = null, model = null, fallback = '[]' where profile_id = 'family.voice_call'`);
   });

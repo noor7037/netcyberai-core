@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { callGate } from '@/lib/family/call-gate';
+import { coachBrain } from '@/lib/family/coach/pack';
+import { requestStudyBrain } from '@/lib/family/school';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { familyModuleOn } from '@/lib/family/flags';
 import { liveAiContext } from '@/lib/family/english/live';
@@ -34,6 +36,9 @@ export async function POST(req: NextRequest) {
   // The block goes back to the day when the provider does not mint (nothing was spoken on it).
   const refund = () => withFamilyContext(claims, (db) => giveBackVoiceSeconds(db, session.accountId, childId, indiaDate(), grant)).catch(() => undefined);
   try {
+    // docs/51 C1: the school's day (with the parent's school-link consent), read before the transaction as the
+    // understand route reads it, so the live voice is told the same day as the typed tutor.
+    const school = await requestStudyBrain(claims, chosen).catch(() => null);
     const plan = await withFamilyContext(claims, async (db): Promise<Extract<PreparedRealtime, { ok: true }> | NextResponse> => {
       if (!(await familyModuleOn(db, 'tutor_call', session.accountId))) return fail('off', 403);
       const call = await callGate(db, session.accountId, chosen);
@@ -49,7 +54,8 @@ export async function POST(req: NextRequest) {
       left = Math.max(0, day.limit - used);
       childId = call.child.childId;
       const ctx = await liveAiContext(db, session.accountId, call.children.map((c) => c.firstName));
-      const prepared = await prepareRealtimeToken(db, ctx, 'family.voice_call', { language: call.language, maxSeconds: grant });
+      const { brain } = await coachBrain(db, session.accountId, call.child, school);
+      const prepared = await prepareRealtimeToken(db, ctx, 'family.voice_call', { language: call.language, maxSeconds: grant, context: brain });
       if (prepared.ok) return prepared;
       await giveBackVoiceSeconds(db, session.accountId, call.child.childId, today, grant);
       if (prepared.reason === 'cap_reached') return fail('ai_cap_reached', 429);
