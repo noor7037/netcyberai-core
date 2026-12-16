@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/family/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { Choice } from './settings/Choice';
 import { Select } from '@/components/ui/Select';
 import { CHILD_BOARDS, CHILD_CLASSES, type BoardOption } from '@/lib/family/children';
 import { STREAMS, STREAM_FROM_CLASS } from '@/lib/family/subjects';
@@ -122,17 +123,23 @@ export function ChildForm({
         ]}
         onChange={(language) => setV({ ...v, language })}
       />
-      <SegmentedControl
-        id={`${prefix}-style`}
-        label={w['fam.child.style']}
-        value={v.style}
-        options={[
-          { value: 'en', label: w['fam.style.en'] },
-          { value: 'hi', label: w['fam.style.hi'] },
-          { value: 'hinglish', label: w['fam.style.hinglish'] },
-        ]}
-        onChange={(style) => setV({ ...v, style })}
-      />
+      <div data-child-style className="flex flex-col gap-2">
+        <span id={`${prefix}-style-label`} className="px-1 text-sm font-semibold text-slate">
+          {w['fam.child.style']}
+        </span>
+        <Choice
+          labelledBy={`${prefix}-style-label`}
+          tone="sky"
+          cols="grid-cols-3"
+          value={v.style}
+          onChange={(style) => setV({ ...v, style: style as ChildFormValue['style'] })}
+          options={(['en', 'hi', 'hinglish'] as const).map((x) => ({ value: x, label: w[`fam.style.${x}`], data: { 'data-style': x } }))}
+        />
+        <p data-style-preview aria-live="polite" lang={v.style === 'hi' ? 'hi' : 'en'} className="rounded-xl bg-lesson-sky px-3 py-2 text-sm text-ink">
+          <span className="font-bold">{w['fam.style.previewLead']} </span>
+          {w[`fam.style.preview.${v.style}`]}
+        </p>
+      </div>
       <Select id={`${prefix}-state`} label={w['fam.child.state']} required requiredText={w['fam.child.required']} value={v.stateCode} onChange={(e) => setV({ ...v, stateCode: e.target.value })} error={has('state') ? w['fam.err.state'] : undefined}>
         <option value="" disabled>
           {w['fam.child.statePick']}
