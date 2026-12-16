@@ -5,6 +5,8 @@ import { VaultList, type VaultChild } from '@/components/family/tutor/VaultList'
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { vaultConversations } from '@/lib/family/tutor';
 import { VAULT_KEYS } from '@/lib/family/tutor-words';
+import { VAULT_VIEW_KEYS } from '@/components/family/vault/keys';
+import { dayKey } from '@/components/family/vault/stats';
 import { familyWords } from '@/lib/family/words';
 import { isMessageKey, t } from '@/lib/i18n';
 
@@ -20,7 +22,7 @@ export default async function FamilyVaultPage() {
   if (next) redirect(next);
   if (!page.parentMode) redirect('/family/parent');
   const lang = page.parentLang;
-  const w = familyWords(lang, VAULT_KEYS);
+  const w = familyWords(lang, [...VAULT_KEYS, ...VAULT_VIEW_KEYS]);
   const conversations = await familyPageRead(page, (db) => vaultConversations(db, page.session.accountId));
   const subjectName = (s: string) => {
     const key = `fam.subject.${s}`;
@@ -34,11 +36,13 @@ export default async function FamilyVaultPage() {
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
       <SubPageHeader back="/family/parent" backLabel={w['fam.marks.backParent']} title={w['fam.vault.title']} tone="ink" />
-      <main className="fam-page" data-parent-vault>
-        <LinkRow href="/family/parent/tests" icon="sheet" data-parent-tests-link="" card>
-          {w['fam.tests.link']}
-        </LinkRow>
-        <VaultList w={w} lang={lang} list={list} />
+      <main className="fam-page !m-0 !max-w-none !gap-0 !px-0 !pb-24 bg-white" data-parent-vault>
+        <div className="mx-auto w-full max-w-5xl px-4 py-3">
+          <LinkRow href="/family/parent/tests" icon="sheet" data-parent-tests-link="" card>
+            {w['fam.tests.link']}
+          </LinkRow>
+        </div>
+        <VaultList w={w} lang={lang} list={list} today={dayKey(new Date())} />
       </main>
     </div>
   );
