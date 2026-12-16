@@ -87,6 +87,8 @@ SRC_DIR = REPO_ROOT / "src"
 TABLES_WITHOUT_RLS = {
     "sessions", "trusted_devices",
     "mcp_clients", "mcp_grants", "mcp_auth_codes", "mcp_refresh_tokens", "mcp_rate_windows", "mcp_calls", "mcp_school_switches",
+    # The parent MCP (docs/51, C635): the same pattern, app_backend only.
+    "mcp_family_grants", "mcp_family_auth_codes", "mcp_family_refresh_tokens", "mcp_family_calls",
 }
 
 # Every (table, policy_name) pair this repo's migrations are currently

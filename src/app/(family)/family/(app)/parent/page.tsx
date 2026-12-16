@@ -47,6 +47,10 @@ import { familyPageRead, requireFamilyPage } from '@/lib/family/server';
 import { indiaDate } from '@/lib/time/india';
 import { familyStates } from '@/lib/family/states';
 import { familyWords } from '@/lib/family/words';
+import { FamilyAssistantsSection } from '@/components/family/assistants/FamilyAssistantsSection';
+import { FAMILY_ASSISTANT_KEYS } from '@/components/family/assistants/keys';
+import { familyGrants, familyResourceUrl, parentsOpen, publicOrigin } from '@/lib/mcp/family-oauth';
+import { headers } from 'next/headers';
 import { t, type MessageKey } from '@/lib/i18n';
 
 // The parent area (feature P2; docs/34 §9.1 rule 1; M1-2, C248): behind the parent PIN, always.
@@ -259,6 +263,15 @@ export default async function FamilyParentPage() {
     return out;
   });
   // Slice 3 (docs/48): each child's study priorities and the school's part of the Daily Brain (counts and subject names).
+  const assistants = await (async () => {
+    const address = familyResourceUrl(publicOrigin(headers()));
+    try {
+      const [open, grants] = await Promise.all([parentsOpen(), familyGrants(page.session.accountId)]);
+      return { address, open, grants };
+    } catch {
+      return { address, open: false, grants: [] };
+    }
+  })();
   const priorityKids: PriorityChild[] = [];
   if (page.consents.study_core) {
     const own = await familyPageRead(page, async (db) => {
@@ -315,6 +328,8 @@ export default async function FamilyParentPage() {
             <>
             <TutorToday rows={tutorToday} lang={lang} />
             <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />
+            {/* docs/51 (C635): the parent's own assistant, read only, one child per connection. */}
+            <FamilyAssistantsSection w={familyWords(lang, FAMILY_ASSISTANT_KEYS)} address={assistants.address} open={assistants.open} grants={assistants.grants} names={Object.fromEntries(page.children.map((c) => [c.childId, c.firstName]))} lang={lang} />
             {/* S2 (C375): the Learning Vault, each child's questions to the tutor and their files, with a clear. */}
             {page.children.length > 0 && (
               <Link href="/family/parent/vault" data-vault-link className="fam-card fam-press flex min-h-[56px] items-center gap-3 bg-white p-4">

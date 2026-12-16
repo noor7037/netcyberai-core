@@ -25,6 +25,8 @@ export async function POST(req: NextRequest) {
   const check = await checkAuthorize(new URLSearchParams(typeof body?.query === 'string' ? body.query : ''), origin);
   if (!check.ok) return 'show' in check ? answer({ error: check.show }, 400) : answer({ redirect: check.redirect });
   const { request } = check;
+  // A parent's connection (the family MCP's address) is made only from the Family app (docs/51, C635).
+  if (request.audience === 'family') return answer({ error: 'family_resource' }, 400);
   if (body?.decision !== 'allow') return answer({ redirect: errorRedirect(request.redirectUri, 'access_denied', request.state, origin) });
   const open = await assistantsOpen(claims.schoolId);
   if (!mayConnect(claims.role, open)) return answer({ error: 'role' }, 403);

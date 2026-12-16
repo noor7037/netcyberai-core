@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { CODE_TTL_SECONDS, resourceUrl, SCOPES } from './oauth';
+import { CODE_TTL_SECONDS, familyResourceUrl, resourceUrl, SCOPES } from './oauth';
 
 // The discovery documents an assistant reads before it signs in (RFC 9728, RFC 8414): where the MCP is, which server
 // signs people in, and what that server accepts. Public, no school data.
@@ -12,6 +12,17 @@ export function protectedResource(origin: string) {
     scopes_supported: [...SCOPES],
     bearer_methods_supported: ['header'],
     resource_name: 'School app (read, and drafts a person approves)',
+  });
+}
+
+// The parent MCP (docs/51, C635): the same sign-in server, read only.
+export function familyProtectedResource(origin: string) {
+  return json({
+    resource: familyResourceUrl(origin),
+    authorization_servers: [origin],
+    scopes_supported: ['read'],
+    bearer_methods_supported: ['header'],
+    resource_name: 'TopperRoot for parents (read only)',
   });
 }
 
