@@ -1,0 +1,4814 @@
+{
+ "chapter_key": "u.c07.science.gecu1.ch08",
+ "class": 7,
+ "subject_id": "science",
+ "book": "gecu1",
+ "number": 8,
+ "title": {
+  "en": "Measurement of Time and Motion",
+  "hi": "समय और गति का मापन"
+ },
+ "big_idea": {
+  "en": "Time is measured using steady, repeating events like a pendulum's swing, and speed, distance divided by time, tells us how fast things move.",
+  "hi": "समय pendulum के झूले जैसी एक-सी, दोहराने वाली घटनाओं से नापा जाता है, और speed, यानी दूरी भाग समय, बताती है कि चीज़ें कितनी तेज़ चलती हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Describe old and new ways of measuring time.",
+   "hi": "समय नापने के पुराने और नए तरीक़े बताना।"
+  },
+  {
+   "en": "Find the time period of a pendulum.",
+   "hi": "Pendulum का time period निकालना।"
+  },
+  {
+   "en": "Calculate speed, distance and time.",
+   "hi": "Speed, दूरी और समय निकालना।"
+  },
+  {
+   "en": "Tell uniform from non-uniform motion.",
+   "hi": "Uniform और non-uniform motion में फ़र्क़ करना।"
+  }
+ ],
+ "minutes": 63,
+ "hook": {
+  "scene": {
+   "en": "On sports day, a teacher starts a stopwatch as the 100 m race begins. Kabir wins in 14.2 s, Dev comes second in 15.0 s.",
+   "hi": "Sports day पर 100 m race शुरू होते ही teacher stopwatch चालू करती हैं। Kabir 14.2 s में जीतता है, देव 15.0 s में दूसरे नंबर पर।"
+  },
+  "question": {
+   "en": "How do we measure such short times, and what makes Kabir \"faster\"?",
+   "hi": "इतने छोटे समय कैसे नापते हैं, और Kabir को \"तेज़\" क्या बनाता है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Telling time before clocks",
+    "hi": "घड़ियों से पहले समय जानना"
+   },
+   "short": {
+    "en": "Old ways of measuring time",
+    "hi": "समय नापने के पुराने तरीक़े"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Describe how sundials, water clocks and sand clocks measure time.",
+     "hi": "बताना कि sundial, water clock और रेत घड़ी समय कैसे नापती हैं।"
+    },
+    {
+     "en": "Explain that measuring time needs something that repeats or changes steadily.",
+     "hi": "समझाना कि समय नापने के लिए ऐसी चीज़ चाहिए जो दोहराए या एक जैसी रफ़्तार से बदले।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "sundial",
+     "hi": "sundial",
+     "gloss": {
+      "en": "a device that shows the time of day by the shadow cast by the sun",
+      "hi": "सूरज की परछाईं से दिन का समय बताने वाला यंत्र। हिंदी किताब में: धूपघड़ी"
+     }
+    },
+    {
+     "en": "water clock",
+     "hi": "water clock",
+     "gloss": {
+      "en": "a device that measures time by water dripping steadily from one pot to another",
+      "hi": "एक बर्तन से दूसरे में एक जैसी रफ़्तार से टपकते पानी से समय नापने वाला यंत्र। हिंदी किताब में: जल घड़ी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch08-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Chapter 7: the sun's heat reaches Earth by...",
+       "hi": "चैप्टर 7 से: सूरज की heat पृथ्वी तक पहुँचती है..."
+      },
+      "options": [
+       {
+        "en": "radiation",
+        "hi": "radiation से"
+       },
+       {
+        "en": "conduction",
+        "hi": "conduction से"
+       },
+       {
+        "en": "convection",
+        "hi": "convection से"
+       },
+       {
+        "en": "seepage",
+        "hi": "seepage से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 7",
+      "hi": "चैप्टर 7"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Anything steady can be a clock",
+      "hi": "कोई भी एक-सी चीज़ घड़ी बन सकती है"
+     },
+     "plain": {
+      "en": "Long before wrist watches, people used things that change at a steady rate or repeat again and again: the sun's shadow, dripping water, falling sand. Day and night, the moon's phases and the seasons gave larger units: day, month and year.",
+      "hi": "Wrist watch से बहुत पहले लोग ऐसी चीज़ें इस्तेमाल करते थे जो एक जैसी रफ़्तार से बदलती हैं या बार-बार दोहराती हैं: सूरज की परछाईं, टपकता पानी, गिरती रेत। दिन-रात, चाँद की कलाएँ और मौसमों से बड़ी इकाइयाँ मिलीं: दिन, महीना और साल।"
+     },
+     "body": [
+      {
+       "en": "Sundial: the shadow of a stick moves as the sun crosses the sky. The Jantar Mantar in Jaipur has a giant sundial.",
+       "hi": "Sundial: सूरज आसमान पार करता है तो छड़ी की परछाईं खिसकती है। जयपुर के जंतर-मंतर में एक विशाल sundial है।"
+      },
+      {
+       "en": "Water clock (ghati yantra): a bowl with a small hole sinks in water after a fixed time.",
+       "hi": "Water clock (घटी यंत्र): छोटे छेद वाला कटोरा एक तय समय के बाद पानी में डूब जाता है।"
+      },
+      {
+       "en": "Sand clock: sand flows through a narrow neck; when the top is empty, a fixed time has passed.",
+       "hi": "रेत घड़ी: रेत एक पतली गर्दन से बहती है; ऊपर का हिस्सा ख़ाली होने पर एक तय समय बीत जाता है।"
+      },
+      {
+       "en": "A sundial does not work at night or on cloudy days, which pushed people to make better clocks.",
+       "hi": "Sundial रात को या बादल वाले दिन काम नहीं करती, इसलिए लोगों ने बेहतर घड़ियाँ बनाईं।"
+      }
+     ],
+     "board": {
+      "en": "A clock needs something steady or repeating.",
+      "hi": "घड़ी को कोई एक-सी या दोहराने वाली चीज़ चाहिए।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three old clocks",
+      "hi": "तीन पुरानी घड़ियाँ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7h1-s{transform-origin:70px 130px;animation:s7h1-k 6s linear infinite}@keyframes s7h1-k{0%{transform:rotate(-50deg)}100%{transform:rotate(50deg)}}.s7h1-w{animation:s7h1-j 3s linear infinite}@keyframes s7h1-j{0%{transform:translateY(0)}100%{transform:translateY(18px)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"13\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><ellipse cx=\"70\" cy=\"140\" rx=\"54\" ry=\"16\" fill=\"#E7E1D6\"/><path d=\"M70 140 L70 92 L92 140 Z\" fill=\"#94A3B8\"/><g class=\"s7h1-s\"><line x1=\"70\" y1=\"130\" x2=\"70\" y2=\"70\" stroke=\"#4B5563\" stroke-width=\"4\" opacity=\".5\"/></g><text data-t=\"s\" x=\"70\" y=\"180\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"s2\" x=\"70\" y=\"198\" fill=\"#4B5563\"/><path d=\"M158 60 L202 60 L192 140 L168 140 Z\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect class=\"s7h1-w\" x=\"166\" y=\"74\" width=\"28\" height=\"4\" fill=\"#0369A1\"/><line x1=\"180\" y1=\"140\" x2=\"180\" y2=\"150\" stroke=\"#0369A1\" stroke-width=\"2\"/><text data-t=\"w\" x=\"180\" y=\"180\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"w2\" x=\"180\" y=\"198\" fill=\"#4B5563\"/><path d=\"M270 60 L310 60 L290 100 L310 140 L270 140 L290 100 Z\" fill=\"#FBF1D3\" stroke=\"#C2410C\"/><text data-t=\"g\" x=\"290\" y=\"180\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"g2\" x=\"290\" y=\"198\" fill=\"#4B5563\"/><rect x=\"8\" y=\"216\" width=\"344\" height=\"76\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k\" x=\"180\" y=\"240\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"k2\" x=\"180\" y=\"262\" fill=\"#1C1B1A\"/><text data-t=\"k3\" x=\"180\" y=\"282\" fill=\"#4B5563\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Old ways to measure time",
+       "hi": "समय नापने के पुराने तरीक़े"
+      },
+      "s": {
+       "en": "sundial",
+       "hi": "sundial"
+      },
+      "s2": {
+       "en": "moving shadow",
+       "hi": "खिसकती परछाईं"
+      },
+      "w": {
+       "en": "water clock",
+       "hi": "water clock"
+      },
+      "w2": {
+       "en": "steady drip",
+       "hi": "एक-सा टपकना"
+      },
+      "g": {
+       "en": "sand clock",
+       "hi": "रेत घड़ी"
+      },
+      "g2": {
+       "en": "falling sand",
+       "hi": "गिरती रेत"
+      },
+      "k": {
+       "en": "Each uses a steady change",
+       "hi": "हर एक एक-से बदलाव का इस्तेमाल करती है"
+      },
+      "k2": {
+       "en": "sundial needs sunshine",
+       "hi": "sundial को धूप चाहिए"
+      },
+      "k3": {
+       "en": "day, month, year come from Earth and moon",
+       "hi": "दिन, महीना, साल पृथ्वी और चाँद से आते हैं"
+      }
+     },
+     "caption": {
+      "en": "A sundial uses a moving shadow, a water clock a steady drip, and a sand clock falling sand.",
+      "hi": "Sundial खिसकती परछाईं, water clock एक-सा टपकना, और रेत घड़ी गिरती रेत इस्तेमाल करती है।"
+     },
+     "alt": {
+      "en": "Three old clocks in a row. A sundial: a flat dial with a pointer, and a shadow that sweeps slowly from left to right. A water clock: a pot whose water level slowly drops as it drips. A sand clock: two glass bulbs joined at a narrow neck. Labels: sundial, moving shadow; water clock, steady drip; sand clock, falling sand. A green box: each uses a steady change; sundial needs sunshine; day, month, year come from Earth and moon.",
+      "hi": "एक कतार में तीन पुरानी घड़ियाँ। Sundial: एक चपटी dial और काँटा, और परछाईं जो धीरे बाएँ से दाएँ घूमती है। Water clock: एक बर्तन जिसका पानी टपकते हुए धीरे घटता है। रेत घड़ी: पतली गर्दन से जुड़े दो काँच के गोले। लेबल: sundial, खिसकती परछाईं; water clock, एक-सा टपकना; रेत घड़ी, गिरती रेत। हरा बॉक्स: हर एक एक-से बदलाव का इस्तेमाल करती है; sundial को धूप चाहिए; दिन, महीना, साल पृथ्वी और चाँद से आते हैं।"
+     },
+     "notice": [
+      {
+       "en": "The shadow moves because the sun appears to move.",
+       "hi": "परछाईं इसलिए खिसकती है क्योंकि सूरज चलता दिखता है।"
+      },
+      {
+       "en": "The water level drops at a steady rate.",
+       "hi": "पानी का स्तर एक जैसी रफ़्तार से घटता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch08-old-clocks",
+     "before": {
+      "en": "Try the sundial, water clock and sand clock. Which works at night? Which is most exact?",
+      "hi": "Sundial, water clock और रेत घड़ी आज़माओ। कौन रात को काम करती है? कौन सबसे सटीक है?"
+     },
+     "after": {
+      "en": "The sundial failed at night; the water and sand clocks kept working but were not very exact.",
+      "hi": "Sundial रात को नाकाम रही; पानी और रेत घड़ी चलती रहीं पर बहुत सटीक नहीं थीं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Why does a sundial show the time only on sunny days?",
+      "hi": "Sundial सिर्फ़ धूप वाले दिन ही समय क्यों दिखाती है?"
+     },
+     "steps": [
+      {
+       "en": "A sundial needs a shadow to point at the time.",
+       "hi": "Sundial को समय दिखाने के लिए परछाईं चाहिए।"
+      },
+      {
+       "en": "A shadow forms only when the sun shines.",
+       "hi": "परछाईं तभी बनती है जब सूरज चमके।"
+      },
+      {
+       "en": "At night or under thick clouds, there is no clear shadow.",
+       "hi": "रात को या घने बादलों में साफ़ परछाईं नहीं होती।"
+      }
+     ],
+     "answer": {
+      "en": "Without sunlight there is no shadow, so it cannot show the time.",
+      "hi": "धूप के बिना परछाईं नहीं, इसलिए समय नहीं दिखा सकती।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A sand clock empties in exactly 3 minutes. Mira uses it to boil an egg for 6 minutes.",
+       "hi": "एक रेत घड़ी ठीक 3 मिनट में ख़ाली होती है। मीरा अंडा 6 मिनट उबालने के लिए इसे इस्तेमाल करती है।"
+      },
+      "shown": [
+       {
+        "en": "One full run of the sand clock is 3 minutes.",
+        "hi": "रेत घड़ी का एक पूरा दौर 3 मिनट है।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch08-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How many times should she let it run?",
+        "hi": "उसे इसे कितनी बार चलाना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Once",
+         "hi": "एक बार"
+        },
+        {
+         "en": "Twice",
+         "hi": "दो बार"
+        },
+        {
+         "en": "Three times",
+         "hi": "तीन बार"
+        },
+        {
+         "en": "Six times",
+         "hi": "छह बार"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is only 3 minutes.",
+         "hi": "वो सिर्फ़ 3 मिनट है।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "That is 9 minutes.",
+         "hi": "वो 9 मिनट है।"
+        },
+        {
+         "en": "That is 18 minutes.",
+         "hi": "वो 18 मिनट है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch08-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which natural event gave people the unit \"month\"?",
+       "hi": "किस प्राकृतिक घटना से लोगों को \"महीना\" इकाई मिली?"
+      },
+      "options": [
+       {
+        "en": "Sunrise each day",
+        "hi": "रोज़ सूर्योदय"
+       },
+       {
+        "en": "Rain",
+        "hi": "बारिश"
+       },
+       {
+        "en": "The moon going through its phases",
+        "hi": "चाँद का अपनी कलाओं से गुज़रना"
+       },
+       {
+        "en": "Wind",
+        "hi": "हवा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think of new moon to new moon.",
+      "hi": "अमावस्या से अमावस्या तक सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Time can be measured only with a modern clock.",
+      "hi": "समय सिर्फ़ आधुनिक घड़ी से ही नापा जा सकता है।"
+     },
+     "right": {
+      "en": "Anything that repeats or changes steadily can measure time: a shadow, dripping water, falling sand, even your pulse.",
+      "hi": "जो भी दोहराए या एक जैसी रफ़्तार से बदले, समय नाप सकता है: परछाईं, टपकता पानी, गिरती रेत, यहाँ तक कि तुम्हारी नब्ज़।"
+     },
+     "why": {
+      "en": "Modern clocks are simply more exact.",
+      "hi": "आधुनिक घड़ियाँ बस ज़्यादा सटीक हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Measuring time needs something steady or repeating.",
+       "hi": "समय नापने के लिए कोई एक-सी या दोहराने वाली चीज़ चाहिए।"
+      },
+      {
+       "en": "Sundials, water clocks and sand clocks were early clocks.",
+       "hi": "Sundial, water clock और रेत घड़ी शुरुआती घड़ियाँ थीं।"
+      },
+      {
+       "en": "Day, month and year come from the motion of Earth and the moon.",
+       "hi": "दिन, महीना और साल पृथ्वी और चाँद की चाल से आते हैं।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch08-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A sundial tells time using...",
+       "hi": "Sundial समय बताती है..."
+      },
+      "options": [
+       {
+        "en": "dripping water",
+        "hi": "टपकते पानी से"
+       },
+       {
+        "en": "falling sand",
+        "hi": "गिरती रेत से"
+       },
+       {
+        "en": "a battery",
+        "hi": "battery से"
+       },
+       {
+        "en": "the sun's shadow",
+        "hi": "सूरज की परछाईं से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A ghati yantra is a kind of...",
+       "hi": "घटी यंत्र एक तरह की है..."
+      },
+      "options": [
+       {
+        "en": "water clock",
+        "hi": "water clock"
+       },
+       {
+        "en": "sundial",
+        "hi": "sundial"
+       },
+       {
+        "en": "sand clock",
+        "hi": "रेत घड़ी"
+       },
+       {
+        "en": "pendulum clock",
+        "hi": "pendulum घड़ी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q006",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The unit \"day\" comes from...",
+       "hi": "\"दिन\" इकाई आती है..."
+      },
+      "options": [
+       {
+        "en": "the moon's phases",
+        "hi": "चाँद की कलाओं से"
+       },
+       {
+        "en": "Earth spinning once",
+        "hi": "पृथ्वी के एक बार घूमने से"
+       },
+       {
+        "en": "seasons",
+        "hi": "मौसमों से"
+       },
+       {
+        "en": "rain",
+        "hi": "बारिश से"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do all early clocks have in common?",
+       "hi": "सारी शुरुआती घड़ियों में क्या एक जैसा है?"
+      },
+      "options": [
+       {
+        "en": "They run on batteries",
+        "hi": "वो battery से चलती हैं"
+       },
+       {
+        "en": "They work only at night",
+        "hi": "वो सिर्फ़ रात को चलती हैं"
+       },
+       {
+        "en": "They use something that changes steadily",
+        "hi": "वो किसी एक जैसी रफ़्तार से बदलने वाली चीज़ इस्तेमाल करती हैं"
+       },
+       {
+        "en": "They are made of gold",
+        "hi": "वो सोने की बनी हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A water clock bowl sinks in 24 minutes. How long do 5 sinkings take?",
+       "hi": "Water clock का कटोरा 24 मिनट में डूबता है। 5 बार डूबने में कितना समय लगेगा?"
+      },
+      "options": [
+       {
+        "en": "29 minutes",
+        "hi": "29 मिनट"
+       },
+       {
+        "en": "5 minutes",
+        "hi": "5 मिनट"
+       },
+       {
+        "en": "240 minutes",
+        "hi": "240 मिनट"
+       },
+       {
+        "en": "120 minutes (2 hours)",
+        "hi": "120 मिनट (2 घंटे)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which old clock would work inside a dark room?",
+       "hi": "अंधेरे कमरे में कौन-सी पुरानी घड़ी काम करेगी?"
+      },
+      "options": [
+       {
+        "en": "A sand clock",
+        "hi": "रेत घड़ी"
+       },
+       {
+        "en": "A sundial",
+        "hi": "Sundial"
+       },
+       {
+        "en": "A shadow stick",
+        "hi": "परछाईं वाली छड़ी"
+       },
+       {
+        "en": "None of them",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It needs sunlight.",
+        "hi": "उसे धूप चाहिए।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why might a water clock run faster in summer than in winter?",
+       "hi": "Water clock गर्मी में सर्दी से तेज़ क्यों चल सकती है?"
+      },
+      "options": [
+       {
+        "en": "The sun pushes the water",
+        "hi": "सूरज पानी को धकेलता है"
+       },
+       {
+        "en": "Warm water flows a little more easily",
+        "hi": "गरम पानी थोड़ा आसानी से बहता है"
+       },
+       {
+        "en": "Water is heavier in summer",
+        "hi": "गर्मी में पानी भारी होता है"
+       },
+       {
+        "en": "It does not change",
+        "hi": "इसमें कोई बदलाव नहीं होता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Dev says, \"A sundial is the best clock for a train station.\" Do you agree?",
+       "hi": "देव कहता है, \"Train station के लिए sundial सबसे अच्छी घड़ी है।\" क्या तुम सहमत हो?"
+      },
+      "options": [
+       {
+        "en": "Yes; it never fails",
+        "hi": "हाँ; ये कभी नाकाम नहीं होती"
+       },
+       {
+        "en": "Yes; it shows seconds",
+        "hi": "हाँ; ये seconds दिखाती है"
+       },
+       {
+        "en": "No; it fails at night and on cloudy days and is not exact enough",
+        "hi": "नहीं; ये रात और बादल वाले दिन नाकाम होती है और काफ़ी सटीक नहीं"
+       },
+       {
+        "en": "No; it is too loud",
+        "hi": "नहीं; ये बहुत शोर करती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "The swinging pendulum",
+    "hi": "झूलता pendulum"
+   },
+   "short": {
+    "en": "Pendulum",
+    "hi": "Pendulum"
+   },
+   "minutes": 13,
+   "ncert": [
+    "8.1.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Define one oscillation and the time period of a pendulum.",
+     "hi": "Pendulum का एक oscillation और time period बताना।"
+    },
+    {
+     "en": "Find the time period from a count of oscillations, and say what changes it.",
+     "hi": "Oscillations गिनकर time period निकालना, और बताना कि उसे क्या बदलता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "pendulum",
+     "hi": "pendulum",
+     "gloss": {
+      "en": "a weight (bob) hung from a fixed point by a string so it can swing freely",
+      "hi": "एक धागे से किसी तय जगह से लटका वज़न (bob) जो आज़ादी से झूल सके। हिंदी किताब में: लोलक"
+     }
+    },
+    {
+     "en": "time period",
+     "hi": "time period",
+     "gloss": {
+      "en": "the time taken by a pendulum to complete one full oscillation",
+      "hi": "Pendulum को एक पूरा oscillation करने में लगने वाला समय। हिंदी किताब में: आवर्तकाल"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch08-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: a sand clock measures time using...",
+       "hi": "पिछले टॉपिक से: रेत घड़ी समय नापती है..."
+      },
+      "options": [
+       {
+        "en": "a shadow",
+        "hi": "परछाईं से"
+       },
+       {
+        "en": "a battery",
+        "hi": "battery से"
+       },
+       {
+        "en": "the moon",
+        "hi": "चाँद से"
+       },
+       {
+        "en": "steadily falling sand",
+        "hi": "एक-सी गिरती रेत से"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A swing that keeps steady time",
+      "hi": "एक झूला जो एक-सा समय रखता है"
+     },
+     "plain": {
+      "en": "Hang a small weight, called a bob, from a string and let it swing. This is a pendulum. One oscillation is a full swing: from one end to the other and back again. The time for one oscillation is the time period.",
+      "hi": "एक धागे से छोटा वज़न, जिसे bob कहते हैं, लटकाओ और झूलने दो। ये pendulum है। एक oscillation एक पूरा झूलना है: एक सिरे से दूसरे तक और वापस। एक oscillation का समय time period है।"
+     },
+     "body": [
+      {
+       "en": "To find the time period, time 20 oscillations and divide by 20. Counting many swings reduces error.",
+       "hi": "Time period निकालने के लिए 20 oscillations का समय नापो और 20 से भाग दो। बहुत झूले गिनने से ग़लती कम होती है।"
+      },
+      {
+       "en": "A pendulum of a fixed length always takes the same time for each swing, even as the swings get smaller.",
+       "hi": "तय लंबाई का pendulum हर झूले में एक ही समय लेता है, भले झूले छोटे होते जाएँ।"
+      },
+      {
+       "en": "A longer string gives a longer time period. A heavier bob does not change it.",
+       "hi": "लंबा धागा लंबा time period देता है। भारी bob इसे नहीं बदलता।"
+      },
+      {
+       "en": "Because each swing takes the same time, pendulums were used in clocks for centuries.",
+       "hi": "क्योंकि हर झूला एक ही समय लेता है, pendulums सदियों तक घड़ियों में इस्तेमाल हुए।"
+      },
+      {
+       "en": "The basic unit of time is the second (s). 60 seconds make a minute; 60 minutes make an hour.",
+       "hi": "समय की मूल इकाई second (s) है। 60 seconds का एक मिनट; 60 मिनट का एक घंटा।"
+      }
+     ],
+     "board": {
+      "en": "Time period = total time ÷ number of oscillations.",
+      "hi": "Time period = कुल समय ÷ oscillations की संख्या।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One full swing",
+      "hi": "एक पूरा झूला"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7h2-p{transform-origin:180px 40px;animation:s7h2-k 2s ease-in-out infinite alternate}@keyframes s7h2-k{0%{transform:rotate(28deg)}100%{transform:rotate(-28deg)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"13\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"120\" y1=\"40\" x2=\"240\" y2=\"40\" stroke=\"#1C1B1A\" stroke-width=\"4\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"180\" stroke=\"#E7E1D6\" stroke-dasharray=\"4 4\"/><g class=\"s7h2-p\"><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"170\" stroke=\"#4B5563\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"180\" r=\"14\" fill=\"#0369A1\"/></g><text data-t=\"l\" x=\"236\" y=\"110\" fill=\"#1C1B1A\"/><text data-t=\"b\" x=\"180\" y=\"212\" fill=\"#0369A1\"/><text data-t=\"a\" x=\"90\" y=\"190\" fill=\"#4B5563\"/><text data-t=\"c\" x=\"270\" y=\"190\" fill=\"#4B5563\"/><rect x=\"8\" y=\"226\" width=\"344\" height=\"66\" rx=\"12\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k\" x=\"180\" y=\"250\" font-weight=\"bold\" fill=\"#0369A1\"/><text data-t=\"k2\" x=\"180\" y=\"274\" fill=\"#1C1B1A\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "A pendulum",
+       "hi": "एक pendulum"
+      },
+      "l": {
+       "en": "string length",
+       "hi": "धागे की लंबाई"
+      },
+      "b": {
+       "en": "bob",
+       "hi": "bob"
+      },
+      "a": {
+       "en": "end A",
+       "hi": "सिरा A"
+      },
+      "c": {
+       "en": "end B",
+       "hi": "सिरा B"
+      },
+      "k": {
+       "en": "One oscillation: A to B and back to A",
+       "hi": "एक oscillation: A से B और वापस A"
+      },
+      "k2": {
+       "en": "time period = time for one oscillation",
+       "hi": "time period = एक oscillation का समय"
+      }
+     },
+     "caption": {
+      "en": "A bob on a string swings between end A and end B. Going A to B and back to A is one oscillation; its time is the time period.",
+      "hi": "धागे पर bob सिरा A और सिरा B के बीच झूलता है। A से B और वापस A तक जाना एक oscillation है; उसका समय time period है।"
+     },
+     "alt": {
+      "en": "A bob hangs from a stand on a string and swings smoothly from left to right and back. A dashed line marks the middle. Labels: string length, bob, end A on the left, end B on the right. A blue box: one oscillation, A to B and back to A; time period equals time for one oscillation.",
+      "hi": "एक stand से धागे पर bob लटका है और बाएँ से दाएँ और वापस आराम से झूलता है। एक टूटी लाइन बीच दिखाती है। लेबल: धागे की लंबाई, bob, बाईं तरफ़ सिरा A, दाईं तरफ़ सिरा B। नीला बॉक्स: एक oscillation, A से B और वापस A; time period बराबर एक oscillation का समय।"
+     },
+     "notice": [
+      {
+       "en": "Half a swing, A to B only, is not one oscillation.",
+       "hi": "आधा झूला, सिर्फ़ A से B, एक oscillation नहीं।"
+      },
+      {
+       "en": "The string length is from the top to the bob's centre.",
+       "hi": "धागे की लंबाई ऊपर से bob के बीच तक है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch08-pendulum",
+     "before": {
+      "en": "Change the string length and the bob's weight. Time 20 oscillations each time.",
+      "hi": "धागे की लंबाई और bob का वज़न बदलो। हर बार 20 oscillations का समय नापो।"
+     },
+     "after": {
+      "en": "A longer string made the time period longer; a heavier bob did not change it.",
+      "hi": "लंबे धागे से time period बढ़ा; भारी bob से नहीं बदला।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A pendulum makes 20 oscillations in 36 seconds. What is its time period?",
+      "hi": "एक pendulum 36 seconds में 20 oscillations करता है। उसका time period क्या है?"
+     },
+     "steps": [
+      {
+       "en": "Time period = total time ÷ number of oscillations.",
+       "hi": "Time period = कुल समय ÷ oscillations की संख्या।"
+      },
+      {
+       "en": "= 36 s ÷ 20.",
+       "hi": "= 36 s ÷ 20।"
+      },
+      {
+       "en": "= 1.8 s.",
+       "hi": "= 1.8 s।"
+      }
+     ],
+     "answer": {
+      "en": "The time period is 1.8 seconds.",
+      "hi": "Time period 1.8 seconds है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Another pendulum makes 10 oscillations in 25 seconds.",
+       "hi": "दूसरा pendulum 25 seconds में 10 oscillations करता है।"
+      },
+      "shown": [
+       {
+        "en": "Time period = 25 s ÷ 10.",
+        "hi": "Time period = 25 s ÷ 10।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch08-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is its time period?",
+        "hi": "उसका time period क्या है?"
+       },
+       "options": [
+        {
+         "en": "2.5 s",
+         "hi": "2.5 s"
+        },
+        {
+         "en": "250 s",
+         "hi": "250 s"
+        },
+        {
+         "en": "0.4 s",
+         "hi": "0.4 s"
+        },
+        {
+         "en": "35 s",
+         "hi": "35 s"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "You multiplied.",
+         "hi": "तुमने गुणा किया।"
+        },
+        {
+         "en": "You divided the wrong way.",
+         "hi": "तुमने उल्टा भाग दिया।"
+        },
+        {
+         "en": "You added.",
+         "hi": "तुमने जोड़ा।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch08-q014",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which change makes a pendulum swing more slowly (longer time period)?",
+       "hi": "कौन-सा बदलाव pendulum को धीरे झुलाएगा (लंबा time period)?"
+      },
+      "options": [
+       {
+        "en": "Using a heavier bob",
+        "hi": "भारी bob लगाना"
+       },
+       {
+        "en": "Making the string longer",
+        "hi": "धागा लंबा करना"
+       },
+       {
+        "en": "Painting the bob",
+        "hi": "bob को रंगना"
+       },
+       {
+        "en": "Starting with a smaller swing",
+        "hi": "छोटे झूले से शुरू करना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Weight does not change it.",
+        "hi": "वज़न इसे नहीं बदलता।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think of a tall swing in a park.",
+      "hi": "Park के ऊँचे झूले के बारे में सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A heavier bob swings faster.",
+      "hi": "भारी bob तेज़ झूलता है।"
+     },
+     "right": {
+      "en": "For the same string length, a heavy bob and a light bob have the same time period.",
+      "hi": "एक ही धागे की लंबाई पर भारी और हल्के bob का time period एक ही होता है।"
+     },
+     "why": {
+      "en": "Only the length of the string changes the time period.",
+      "hi": "सिर्फ़ धागे की लंबाई time period बदलती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One oscillation is a full swing to and fro.",
+       "hi": "एक oscillation आगे-पीछे का एक पूरा झूला है।"
+      },
+      {
+       "en": "Time period = total time ÷ number of oscillations.",
+       "hi": "Time period = कुल समय ÷ oscillations की संख्या।"
+      },
+      {
+       "en": "A longer string gives a longer time period; bob weight does not matter.",
+       "hi": "लंबा धागा लंबा time period देता है; bob के वज़न से फ़र्क़ नहीं।"
+      },
+      {
+       "en": "The second (s) is the basic unit of time.",
+       "hi": "Second (s) समय की मूल इकाई है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch08-q015",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "One oscillation of a pendulum is...",
+       "hi": "Pendulum का एक oscillation है..."
+      },
+      "options": [
+       {
+        "en": "half a swing",
+        "hi": "आधा झूला"
+       },
+       {
+        "en": "one second",
+        "hi": "एक second"
+       },
+       {
+        "en": "a full swing from one end to the other and back",
+        "hi": "एक सिरे से दूसरे तक और वापस का पूरा झूला"
+       },
+       {
+        "en": "the string length",
+        "hi": "धागे की लंबाई"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q016",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The basic unit of time is the...",
+       "hi": "समय की मूल इकाई है..."
+      },
+      "options": [
+       {
+        "en": "hour",
+        "hi": "घंटा"
+       },
+       {
+        "en": "metre",
+        "hi": "metre"
+       },
+       {
+        "en": "kilogram",
+        "hi": "kilogram"
+       },
+       {
+        "en": "second",
+        "hi": "second"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pendulum makes 20 oscillations in 40 s. Its time period is...",
+       "hi": "एक pendulum 40 s में 20 oscillations करता है। उसका time period है..."
+      },
+      "options": [
+       {
+        "en": "2 s",
+        "hi": "2 s"
+       },
+       {
+        "en": "20 s",
+        "hi": "20 s"
+       },
+       {
+        "en": "800 s",
+        "hi": "800 s"
+       },
+       {
+        "en": "0.5 s",
+        "hi": "0.5 s"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pendulum has a time period of 1.5 s. How long do 10 oscillations take?",
+       "hi": "एक pendulum का time period 1.5 s है। 10 oscillations में कितना समय लगेगा?"
+      },
+      "options": [
+       {
+        "en": "11.5 s",
+        "hi": "11.5 s"
+       },
+       {
+        "en": "15 s",
+        "hi": "15 s"
+       },
+       {
+        "en": "6.7 s",
+        "hi": "6.7 s"
+       },
+       {
+        "en": "1.5 s",
+        "hi": "1.5 s"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we time 20 oscillations instead of 1?",
+       "hi": "हम 1 की जगह 20 oscillations का समय क्यों नापते हैं?"
+      },
+      "options": [
+       {
+        "en": "One oscillation cannot be seen",
+        "hi": "एक oscillation दिखता नहीं"
+       },
+       {
+        "en": "20 is a lucky number",
+        "hi": "20 अच्छी संख्या है"
+       },
+       {
+        "en": "It reduces the error of starting and stopping the watch",
+        "hi": "इससे घड़ी चालू-बंद करने की ग़लती कम होती है"
+       },
+       {
+        "en": "The bob gets heavier",
+        "hi": "Bob भारी हो जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What happens to the time period if the bob is made heavier but the string stays the same?",
+       "hi": "अगर bob भारी हो पर धागा वही रहे तो time period का क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "It doubles",
+        "hi": "दोगुना होगा"
+       },
+       {
+        "en": "It becomes zero",
+        "hi": "शून्य होगा"
+       },
+       {
+        "en": "It halves",
+        "hi": "आधा होगा"
+       },
+       {
+        "en": "It stays the same",
+        "hi": "वही रहेगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Pendulum P has a 50 cm string; pendulum Q has a 100 cm string. Which has the longer time period?",
+       "hi": "Pendulum P का धागा 50 cm है; Q का 100 cm। किसका time period लंबा है?"
+      },
+      "options": [
+       {
+        "en": "Q, because its string is longer",
+        "hi": "Q, क्योंकि उसका धागा लंबा है"
+       },
+       {
+        "en": "P, because its string is shorter",
+        "hi": "P, क्योंकि उसका धागा छोटा है"
+       },
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Cannot tell without the bob weight",
+        "hi": "bob के वज़न के बिना नहीं कह सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Aman says, \"A grandfather clock that runs slow can be fixed by making its pendulum shorter.\" Is he right?",
+       "hi": "अमन कहता है, \"धीरे चलने वाली बड़ी pendulum घड़ी उसका pendulum छोटा करके ठीक की जा सकती है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "No; it should be made longer",
+        "hi": "नहीं; उसे लंबा करना चाहिए"
+       },
+       {
+        "en": "Yes; a shorter pendulum has a shorter time period, so it ticks faster",
+        "hi": "हाँ; छोटे pendulum का time period छोटा, तो वो तेज़ चलेगी"
+       },
+       {
+        "en": "No; add a heavier bob",
+        "hi": "नहीं; भारी bob लगाओ"
+       },
+       {
+        "en": "No; pendulums cannot be adjusted",
+        "hi": "नहीं; pendulum बदला नहीं जा सकता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That slows it more.",
+        "hi": "उससे और धीमी होगी।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Weight does not matter.",
+        "hi": "वज़न से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Who is faster?",
+    "hi": "कौन तेज़ है?"
+   },
+   "short": {
+    "en": "Comparing motion",
+    "hi": "गति की तुलना"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Compare how fast things move using distance and time.",
+     "hi": "दूरी और समय से तुलना करना कि चीज़ें कितनी तेज़ चलती हैं।"
+    },
+    {
+     "en": "Explain why both distance and time are needed to compare.",
+     "hi": "समझाना कि तुलना के लिए दूरी और समय दोनों क्यों चाहिए।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "distance",
+     "hi": "distance",
+     "gloss": {
+      "en": "how far something has moved, measured in metres or kilometres",
+      "hi": "कोई चीज़ कितनी दूर गई, metres या kilometres में नापा जाता है। हिंदी किताब में: दूरी"
+     }
+    },
+    {
+     "en": "motion",
+     "hi": "motion",
+     "gloss": {
+      "en": "a change in the position of an object with time",
+      "hi": "समय के साथ किसी चीज़ की जगह बदलना। हिंदी किताब में: गति"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch08-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: the basic unit of time is the...",
+       "hi": "पिछले टॉपिक से: समय की मूल इकाई है..."
+      },
+      "options": [
+       {
+        "en": "metre",
+        "hi": "metre"
+       },
+       {
+        "en": "kilogram",
+        "hi": "kilogram"
+       },
+       {
+        "en": "second",
+        "hi": "second"
+       },
+       {
+        "en": "day",
+        "hi": "दिन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two ways to find the faster one",
+      "hi": "तेज़ वाले को पहचानने के दो तरीक़े"
+     },
+     "plain": {
+      "en": "An object is in motion when its position changes with time. To compare how fast two things move, we look at both distance and time.",
+      "hi": "कोई चीज़ motion में है जब समय के साथ उसकी जगह बदलती है। दो चीज़ों की रफ़्तार की तुलना के लिए हम दूरी और समय दोनों देखते हैं।"
+     },
+     "body": [
+      {
+       "en": "Same distance: the one who takes less time is faster. In a 100 m race, the winner takes the least time.",
+       "hi": "एक ही दूरी: जो कम समय ले वो तेज़। 100 m race में जीतने वाला सबसे कम समय लेता है।"
+      },
+      {
+       "en": "Same time: the one who covers more distance is faster. In 10 minutes, a cycle goes farther than a walker.",
+       "hi": "एक ही समय: जो ज़्यादा दूरी तय करे वो तेज़। 10 मिनट में cycle पैदल चलने वाले से ज़्यादा दूर जाती है।"
+      },
+      {
+       "en": "If both distance and time are different, find the distance covered in one unit of time. That is speed, the next topic.",
+       "hi": "अगर दूरी और समय दोनों अलग हों, तो एक इकाई समय में तय दूरी निकालो। ये speed है, अगला टॉपिक।"
+      }
+     ],
+     "board": {
+      "en": "Faster: less time for the same distance, or more distance in the same time.",
+      "hi": "तेज़: एक ही दूरी में कम समय, या एक ही समय में ज़्यादा दूरी।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A race to the finish",
+      "hi": "Finish तक की race"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7h3-a{animation:s7h3-k 4s linear infinite}.s7h3-b{animation:s7h3-j 4s linear infinite}@keyframes s7h3-k{0%{transform:translateX(0)}100%{transform:translateX(250px)}}@keyframes s7h3-j{0%{transform:translateX(0)}100%{transform:translateX(180px)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"13\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"40\" y1=\"50\" x2=\"40\" y2=\"170\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"320\" y1=\"50\" x2=\"320\" y2=\"170\" stroke=\"#B42318\" stroke-width=\"2\"/><line x1=\"40\" y1=\"90\" x2=\"320\" y2=\"90\" stroke=\"#E7E1D6\"/><line x1=\"40\" y1=\"140\" x2=\"320\" y2=\"140\" stroke=\"#E7E1D6\"/><g class=\"s7h3-a\"><circle cx=\"50\" cy=\"78\" r=\"9\" fill=\"#0F766E\"/></g><g class=\"s7h3-b\"><circle cx=\"50\" cy=\"128\" r=\"9\" fill=\"#C2410C\"/></g><text data-t=\"s\" x=\"40\" y=\"186\" fill=\"#1C1B1A\"/><text data-t=\"f\" x=\"320\" y=\"186\" fill=\"#B42318\"/><text data-t=\"r1\" x=\"180\" y=\"72\" fill=\"#0F766E\"/><text data-t=\"r2\" x=\"180\" y=\"122\" fill=\"#C2410C\"/><rect x=\"8\" y=\"200\" width=\"344\" height=\"92\" rx=\"12\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k\" x=\"180\" y=\"222\" font-weight=\"bold\" fill=\"#C2410C\"/><text data-t=\"k1\" x=\"180\" y=\"246\" fill=\"#1C1B1A\"/><text data-t=\"k2\" x=\"180\" y=\"268\" fill=\"#1C1B1A\"/><text data-t=\"k3\" x=\"180\" y=\"286\" fill=\"#4B5563\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Comparing motion in a race",
+       "hi": "Race में गति की तुलना"
+      },
+      "s": {
+       "en": "start",
+       "hi": "start"
+      },
+      "f": {
+       "en": "finish",
+       "hi": "finish"
+      },
+      "r1": {
+       "en": "runner A: reaches first",
+       "hi": "धावक A: पहले पहुँचता है"
+      },
+      "r2": {
+       "en": "runner B: behind",
+       "hi": "धावक B: पीछे"
+      },
+      "k": {
+       "en": "Same distance: less time means faster",
+       "hi": "एक ही दूरी: कम समय मतलब तेज़"
+      },
+      "k1": {
+       "en": "same time: more distance means faster",
+       "hi": "एक ही समय: ज़्यादा दूरी मतलब तेज़"
+      },
+      "k2": {
+       "en": "different both? find distance per second",
+       "hi": "दोनों अलग? प्रति second दूरी निकालो"
+      },
+      "k3": {
+       "en": "motion is change of position with time",
+       "hi": "motion समय के साथ जगह का बदलना है"
+      }
+     },
+     "caption": {
+      "en": "Over the same distance, the runner who takes less time is faster. In the same time, the one who covers more distance is faster.",
+      "hi": "एक ही दूरी में, कम समय लेने वाला धावक तेज़ है। एक ही समय में, ज़्यादा दूरी तय करने वाला तेज़ है।"
+     },
+     "alt": {
+      "en": "Two runners start from a start line on the left. Runner A (green) on the top lane moves faster and reaches the red finish line; runner B (orange) on the lower lane moves less far in the same time. A yellow box: same distance, less time means faster; same time, more distance means faster; different both, find distance per second; motion is change of position with time.",
+      "hi": "दो धावक बाईं तरफ़ की start लाइन से शुरू करते हैं। ऊपरी लेन में धावक A (हरा) तेज़ चलकर लाल finish लाइन तक पहुँचता है; नीचे की लेन में धावक B (नारंगी) उतने ही समय में कम दूर जाता है। पीला बॉक्स: एक ही दूरी, कम समय मतलब तेज़; एक ही समय, ज़्यादा दूरी मतलब तेज़; दोनों अलग, प्रति second दूरी निकालो; motion समय के साथ जगह का बदलना है।"
+     },
+     "notice": [
+      {
+       "en": "Both start together.",
+       "hi": "दोनों साथ शुरू करते हैं।"
+      },
+      {
+       "en": "At any moment, A has covered more distance.",
+       "hi": "किसी भी पल, A ने ज़्यादा दूरी तय की है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch08-race",
+     "before": {
+      "en": "Race two objects over the same track, then for the same time. Who wins each way?",
+      "hi": "दो चीज़ों की एक ही track पर race कराओ, फिर एक ही समय के लिए। हर तरीक़े में कौन जीतता है?"
+     },
+     "after": {
+      "en": "The faster object took less time for the track and went farther in the fixed time.",
+      "hi": "तेज़ चीज़ ने track में कम समय लिया और तय समय में ज़्यादा दूर गई।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Riya runs 100 m in 16 s; Diya runs 100 m in 18 s. Who is faster?",
+      "hi": "रिया 100 m 16 s में दौड़ती है; दीया 100 m 18 s में। कौन तेज़ है?"
+     },
+     "steps": [
+      {
+       "en": "The distance is the same: 100 m.",
+       "hi": "दूरी एक ही है: 100 m।"
+      },
+      {
+       "en": "Riya takes 16 s, Diya takes 18 s.",
+       "hi": "रिया 16 s लेती है, दीया 18 s।"
+      },
+      {
+       "en": "Less time for the same distance means faster.",
+       "hi": "एक ही दूरी में कम समय मतलब तेज़।"
+      }
+     ],
+     "answer": {
+      "en": "Riya is faster.",
+      "hi": "रिया तेज़ है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In 30 minutes, a bus travels 20 km and a car travels 25 km.",
+       "hi": "30 मिनट में बस 20 km और car 25 km जाती है।"
+      },
+      "shown": [
+       {
+        "en": "The time is the same.",
+        "hi": "समय एक ही है।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch08-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which is faster?",
+        "hi": "कौन तेज़ है?"
+       },
+       "options": [
+        {
+         "en": "The bus",
+         "hi": "बस"
+        },
+        {
+         "en": "Both the same",
+         "hi": "दोनों बराबर"
+        },
+        {
+         "en": "Cannot tell",
+         "hi": "नहीं कह सकते"
+        },
+        {
+         "en": "The car: more distance in the same time",
+         "hi": "Car: एक ही समय में ज़्यादा दूरी"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "It covers less.",
+         "hi": "वो कम तय करती है।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch08-q025",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a 100 m race, how is the winner decided?",
+       "hi": "100 m race में विजेता कैसे तय होता है?"
+      },
+      "options": [
+       {
+        "en": "Least time to cover 100 m",
+        "hi": "100 m में सबसे कम समय"
+       },
+       {
+        "en": "Most time",
+        "hi": "सबसे ज़्यादा समय"
+       },
+       {
+        "en": "Tallest runner",
+        "hi": "सबसे लंबा धावक"
+       },
+       {
+        "en": "Heaviest shoes",
+        "hi": "सबसे भारी जूते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The distance is fixed.",
+      "hi": "दूरी तय है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The one who covers more distance is always faster.",
+      "hi": "जो ज़्यादा दूरी तय करे वो हमेशा तेज़ है।"
+     },
+     "right": {
+      "en": "Only if the time is the same. Someone who walks 10 km in a whole day is slower than a cyclist who rides 5 km in 15 minutes.",
+      "hi": "सिर्फ़ तब जब समय एक हो। पूरे दिन में 10 km चलने वाला 15 मिनट में 5 km cycle चलाने वाले से धीमा है।"
+     },
+     "why": {
+      "en": "You need both distance and time.",
+      "hi": "दूरी और समय दोनों चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Motion is a change in position with time.",
+       "hi": "Motion समय के साथ जगह का बदलना है।"
+      },
+      {
+       "en": "Same distance: less time is faster.",
+       "hi": "एक ही दूरी: कम समय तेज़।"
+      },
+      {
+       "en": "Same time: more distance is faster.",
+       "hi": "एक ही समय: ज़्यादा दूरी तेज़।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch08-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An object is in motion when...",
+       "hi": "कोई चीज़ motion में है जब..."
+      },
+      "options": [
+       {
+        "en": "it is heavy",
+        "hi": "वो भारी है"
+       },
+       {
+        "en": "its position changes with time",
+        "hi": "समय के साथ उसकी जगह बदलती है"
+       },
+       {
+        "en": "it is hot",
+        "hi": "वो गरम है"
+       },
+       {
+        "en": "it is still",
+        "hi": "वो रुकी है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Ana takes 20 s and Rina 25 s to run 100 m. Who is faster?",
+       "hi": "आना 100 m में 20 s और रीना 25 s लेती है। कौन तेज़ है?"
+      },
+      "options": [
+       {
+        "en": "Rina",
+        "hi": "रीना"
+       },
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Ana",
+        "hi": "आना"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं कह सकते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In 1 hour, a train goes 80 km and a bus 50 km. Which is faster?",
+       "hi": "1 घंटे में train 80 km और बस 50 km जाती है। कौन तेज़ है?"
+      },
+      "options": [
+       {
+        "en": "The bus",
+        "hi": "बस"
+       },
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं कह सकते"
+       },
+       {
+        "en": "The train",
+        "hi": "Train"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To compare who is faster when both distance and time differ, we should find...",
+       "hi": "जब दूरी और समय दोनों अलग हों तो तेज़ कौन है जानने के लिए हमें निकालना चाहिए..."
+      },
+      "options": [
+       {
+        "en": "distance covered in one unit of time",
+        "hi": "एक इकाई समय में तय दूरी"
+       },
+       {
+        "en": "only the distance",
+        "hi": "सिर्फ़ दूरी"
+       },
+       {
+        "en": "only the time",
+        "hi": "सिर्फ़ समय"
+       },
+       {
+        "en": "the weight",
+        "hi": "वज़न"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is NOT in motion with respect to the ground?",
+       "hi": "ज़मीन के हिसाब से कौन motion में नहीं है?"
+      },
+      "options": [
+       {
+        "en": "A flying bird",
+        "hi": "उड़ता पक्षी"
+       },
+       {
+        "en": "A parked car",
+        "hi": "खड़ी car"
+       },
+       {
+        "en": "A rolling ball",
+        "hi": "लुढ़कती गेंद"
+       },
+       {
+        "en": "A moving train",
+        "hi": "चलती train"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Kabir cycles 3 km in 10 min; Ishaan walks 3 km in 40 min. Who is faster?",
+       "hi": "Kabir 10 मिनट में 3 km cycle चलाता है; ईशान 40 मिनट में 3 km चलता है। कौन तेज़ है?"
+      },
+      "options": [
+       {
+        "en": "Ishaan",
+        "hi": "ईशान"
+       },
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Kabir",
+        "hi": "Kabir"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं कह सकते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Tara walks 2 km in 30 min. Meher walks 3 km in 60 min. Who is faster?",
+       "hi": "तारा 30 मिनट में 2 km चलती है। मेहर 60 मिनट में 3 km। कौन तेज़ है?"
+      },
+      "options": [
+       {
+        "en": "Meher: she covers more distance",
+        "hi": "मेहर: वो ज़्यादा दूरी तय करती है"
+       },
+       {
+        "en": "Both the same",
+        "hi": "दोनों बराबर"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं कह सकते"
+       },
+       {
+        "en": "Tara: 4 km in an hour beats Meher's 3 km",
+        "hi": "तारा: एक घंटे में 4 km, मेहर के 3 km से ज़्यादा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "She also takes longer.",
+        "hi": "वो ज़्यादा समय भी लेती है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Zoya says, \"The bus that travelled 200 km must be faster than the car that travelled 100 km.\" What is missing from her reasoning?",
+       "hi": "ज़ोया कहती है, \"जो बस 200 km गई वो 100 km जाने वाली car से तेज़ ही होगी।\" उसके तर्क में क्या कमी है?"
+      },
+      "options": [
+       {
+        "en": "She has not considered the time each took",
+        "hi": "उसने हर एक के लिए लगे समय पर ध्यान नहीं दिया"
+       },
+       {
+        "en": "Nothing; more distance always means faster",
+        "hi": "कुछ नहीं; ज़्यादा दूरी हमेशा तेज़"
+       },
+       {
+        "en": "The colour of the vehicles",
+        "hi": "गाड़ियों का रंग"
+       },
+       {
+        "en": "The number of seats",
+        "hi": "सीटों की संख्या"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Speed",
+    "hi": "Speed"
+   },
+   "short": {
+    "en": "Speed",
+    "hi": "Speed"
+   },
+   "minutes": 14,
+   "ncert": [
+    "8.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Calculate speed as distance divided by time.",
+     "hi": "Speed को दूरी भाग समय के रूप में निकालना।"
+    },
+    {
+     "en": "Use speed to find distance or time, with correct units.",
+     "hi": "Speed से दूरी या समय निकालना, सही इकाइयों के साथ।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "speed",
+     "hi": "speed",
+     "gloss": {
+      "en": "the distance covered by an object in one unit of time",
+      "hi": "किसी चीज़ की एक इकाई समय में तय दूरी। हिंदी किताब में: चाल"
+     }
+    },
+    {
+     "en": "speedometer",
+     "hi": "speedometer",
+     "gloss": {
+      "en": "the meter in a vehicle that shows its speed",
+      "hi": "गाड़ी में speed दिखाने वाला मीटर। हिंदी किताब में: चालमापी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch08-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: for the same distance, who is faster?",
+       "hi": "पिछले टॉपिक से: एक ही दूरी में कौन तेज़ है?"
+      },
+      "options": [
+       {
+        "en": "The one who takes more time",
+        "hi": "जो ज़्यादा समय ले"
+       },
+       {
+        "en": "The one who takes less time",
+        "hi": "जो कम समय ले"
+       },
+       {
+        "en": "The heavier one",
+        "hi": "भारी वाला"
+       },
+       {
+        "en": "The taller one",
+        "hi": "लंबा वाला"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Arjun's family drives 180 km to his nani's house in 3 hours. His little sister asks, \"How fast were we going?\"",
+      "hi": "अर्जुन का परिवार 3 घंटे में 180 km गाड़ी चलाकर नानी के घर जाता है। उसकी छोटी बहन पूछती है, \"हम कितनी तेज़ जा रहे थे?\""
+     },
+     "question": {
+      "en": "How can Arjun answer with one number?",
+      "hi": "अर्जुन एक संख्या से कैसे जवाब दे सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Distance in one unit of time",
+      "hi": "एक इकाई समय में दूरी"
+     },
+     "plain": {
+      "en": "Speed tells us how much distance is covered in one unit of time. Speed = distance ÷ time. If a cyclist goes 30 km in 2 hours, the speed is 30 ÷ 2 = 15 km per hour.",
+      "hi": "Speed बताती है कि एक इकाई समय में कितनी दूरी तय हुई। Speed = दूरी ÷ समय। अगर cyclist 2 घंटे में 30 km जाता है, तो speed 30 ÷ 2 = 15 km प्रति घंटा।"
+     },
+     "body": [
+      {
+       "en": "Units: metres per second (m/s) or kilometres per hour (km/h). The basic unit is m/s.",
+       "hi": "इकाइयाँ: metre प्रति second (m/s) या kilometre प्रति घंटा (km/h)। मूल इकाई m/s है।"
+      },
+      {
+       "en": "If you know speed and time: distance = speed × time.",
+       "hi": "अगर speed और समय पता हो: दूरी = speed × समय।"
+      },
+      {
+       "en": "If you know distance and speed: time = distance ÷ speed.",
+       "hi": "अगर दूरी और speed पता हो: समय = दूरी ÷ speed।"
+      },
+      {
+       "en": "Most journeys do not keep one steady speed, so distance ÷ time gives the average speed.",
+       "hi": "ज़्यादातर सफ़र एक-सी speed नहीं रखते, तो दूरी ÷ समय average speed देता है।"
+      },
+      {
+       "en": "A speedometer shows the speed at each moment; an odometer shows the total distance travelled.",
+       "hi": "Speedometer हर पल की speed दिखाता है; odometer कुल तय दूरी दिखाता है।"
+      }
+     ],
+     "board": {
+      "en": "Speed = distance ÷ time.",
+      "hi": "Speed = दूरी ÷ समय।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Reading speed",
+      "hi": "Speed पढ़ना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7h4-n{transform-origin:180px 150px;animation:s7h4-k 4s ease-in-out infinite alternate}@keyframes s7h4-k{0%{transform:rotate(-70deg)}100%{transform:rotate(40deg)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"13\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><path d=\"M90 150 A90 90 0 0 1 270 150\" fill=\"none\" stroke=\"#E7E1D6\" stroke-width=\"14\"/><g class=\"s7h4-n\"><line x1=\"180\" y1=\"150\" x2=\"180\" y2=\"76\" stroke=\"#B42318\" stroke-width=\"4\"/></g><circle cx=\"180\" cy=\"150\" r=\"8\" fill=\"#1C1B1A\"/><text data-t=\"m\" x=\"180\" y=\"176\" fill=\"#4B5563\"/><rect x=\"40\" y=\"190\" width=\"280\" height=\"44\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/><text data-t=\"f\" x=\"180\" y=\"218\" font-weight=\"bold\" fill=\"#6D28D9\"/><rect x=\"8\" y=\"244\" width=\"344\" height=\"48\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"u\" x=\"180\" y=\"264\" fill=\"#0369A1\"/><text data-t=\"u2\" x=\"180\" y=\"284\" fill=\"#4B5563\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Speed",
+       "hi": "Speed"
+      },
+      "m": {
+       "en": "speedometer",
+       "hi": "speedometer"
+      },
+      "f": {
+       "en": "speed = distance ÷ time",
+       "hi": "speed = दूरी ÷ समय"
+      },
+      "u": {
+       "en": "units: m/s or km/h",
+       "hi": "इकाइयाँ: m/s या km/h"
+      },
+      "u2": {
+       "en": "distance = speed × time; time = distance ÷ speed",
+       "hi": "दूरी = speed × समय; समय = दूरी ÷ speed"
+      }
+     },
+     "caption": {
+      "en": "Speed is distance divided by time, measured in m/s or km/h. A speedometer shows a vehicle's speed.",
+      "hi": "Speed दूरी भाग समय है, m/s या km/h में नापी जाती है। Speedometer गाड़ी की speed दिखाता है।"
+     },
+     "alt": {
+      "en": "A half-circle dial with a red needle that swings from low to high and back, labelled speedometer. A purple box: speed equals distance divided by time. A blue box: units m/s or km/h; distance equals speed times time; time equals distance divided by speed.",
+      "hi": "एक आधे गोले की dial जिसकी लाल सुई कम से ज़्यादा और वापस घूमती है, लेबल speedometer। बैंगनी बॉक्स: speed बराबर दूरी भाग समय। नीला बॉक्स: इकाइयाँ m/s या km/h; दूरी बराबर speed गुणा समय; समय बराबर दूरी भाग speed।"
+     },
+     "notice": [
+      {
+       "en": "The needle moves as the vehicle speeds up or slows down.",
+       "hi": "गाड़ी तेज़ या धीमी होने पर सुई हिलती है।"
+      },
+      {
+       "en": "One formula can be turned around to find distance or time.",
+       "hi": "एक ही formula को पलटकर दूरी या समय निकाल सकते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch08-speed",
+     "before": {
+      "en": "Set a distance and time for the toy car and read its speed. Then change one and predict the new speed.",
+      "hi": "खिलौना car के लिए दूरी और समय तय करो और उसकी speed पढ़ो। फिर एक बदलो और नई speed का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "Doubling the distance in the same time doubled the speed.",
+      "hi": "एक ही समय में दूरी दोगुनी करने से speed दोगुनी हुई।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A train travels 240 km in 4 hours. What is its average speed?",
+      "hi": "एक train 4 घंटे में 240 km जाती है। उसकी average speed क्या है?"
+     },
+     "steps": [
+      {
+       "en": "Speed = distance ÷ time.",
+       "hi": "Speed = दूरी ÷ समय।"
+      },
+      {
+       "en": "= 240 km ÷ 4 h.",
+       "hi": "= 240 km ÷ 4 h।"
+      },
+      {
+       "en": "= 60 km/h.",
+       "hi": "= 60 km/h।"
+      }
+     ],
+     "answer": {
+      "en": "60 km/h.",
+      "hi": "60 km/h।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A cyclist rides at 12 km/h for 2 hours.",
+       "hi": "एक cyclist 12 km/h से 2 घंटे चलाता है।"
+      },
+      "shown": [
+       {
+        "en": "Distance = speed × time = 12 × 2.",
+        "hi": "दूरी = speed × समय = 12 × 2।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch08-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How far does the cyclist go?",
+        "hi": "Cyclist कितनी दूर जाता है?"
+       },
+       "options": [
+        {
+         "en": "6 km",
+         "hi": "6 km"
+        },
+        {
+         "en": "14 km",
+         "hi": "14 km"
+        },
+        {
+         "en": "24 km",
+         "hi": "24 km"
+        },
+        {
+         "en": "10 km",
+         "hi": "10 km"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "You divided.",
+         "hi": "तुमने भाग दिया।"
+        },
+        {
+         "en": "You added.",
+         "hi": "तुमने जोड़ा।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch08-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A runner covers 100 m in 20 s. What is the speed?",
+       "hi": "एक धावक 20 s में 100 m दौड़ता है। Speed क्या है?"
+      },
+      "options": [
+       {
+        "en": "2000 m/s",
+        "hi": "2000 m/s"
+       },
+       {
+        "en": "0.2 m/s",
+        "hi": "0.2 m/s"
+       },
+       {
+        "en": "120 m/s",
+        "hi": "120 m/s"
+       },
+       {
+        "en": "5 m/s",
+        "hi": "5 m/s"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Divide distance by time.",
+      "hi": "दूरी को समय से भाग दो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Speed = time ÷ distance.",
+      "hi": "Speed = समय ÷ दूरी।"
+     },
+     "right": {
+      "en": "Speed = distance ÷ time. The bigger the distance in the same time, the bigger the speed.",
+      "hi": "Speed = दूरी ÷ समय। एक ही समय में जितनी ज़्यादा दूरी, उतनी ज़्यादा speed।"
+     },
+     "why": {
+      "en": "Check: km/h means kilometres (distance) per hour (time).",
+      "hi": "जाँचो: km/h मतलब kilometres (दूरी) प्रति घंटा (समय)।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Speed = distance ÷ time.",
+       "hi": "Speed = दूरी ÷ समय।"
+      },
+      {
+       "en": "Units of speed: m/s (basic unit) and km/h.",
+       "hi": "Speed की इकाइयाँ: m/s (मूल इकाई) और km/h।"
+      },
+      {
+       "en": "Distance = speed × time; time = distance ÷ speed.",
+       "hi": "दूरी = speed × समय; समय = दूरी ÷ speed।"
+      },
+      {
+       "en": "A speedometer shows speed; an odometer shows distance.",
+       "hi": "Speedometer speed दिखाता है; odometer दूरी।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Average speed = 180 km ÷ 3 h = 60 km/h. That one number tells how far they went each hour on average.",
+      "hi": "Average speed = 180 km ÷ 3 h = 60 km/h। ये एक संख्या बताती है कि औसतन हर घंटे वो कितनी दूर गए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch08-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Speed is...",
+       "hi": "Speed है..."
+      },
+      "options": [
+       {
+        "en": "distance ÷ time",
+        "hi": "दूरी ÷ समय"
+       },
+       {
+        "en": "time ÷ distance",
+        "hi": "समय ÷ दूरी"
+       },
+       {
+        "en": "distance × time",
+        "hi": "दूरी × समय"
+       },
+       {
+        "en": "distance + time",
+        "hi": "दूरी + समय"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q038",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The basic unit of speed is...",
+       "hi": "Speed की मूल इकाई है..."
+      },
+      "options": [
+       {
+        "en": "km",
+        "hi": "km"
+       },
+       {
+        "en": "m/s",
+        "hi": "m/s"
+       },
+       {
+        "en": "s",
+        "hi": "s"
+       },
+       {
+        "en": "kg",
+        "hi": "kg"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A car goes 150 km in 3 h. Its average speed is...",
+       "hi": "एक car 3 h में 150 km जाती है। उसकी average speed है..."
+      },
+      "options": [
+       {
+        "en": "450 km/h",
+        "hi": "450 km/h"
+       },
+       {
+        "en": "153 km/h",
+        "hi": "153 km/h"
+       },
+       {
+        "en": "50 km/h",
+        "hi": "50 km/h"
+       },
+       {
+        "en": "0.02 km/h",
+        "hi": "0.02 km/h"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A bus moves at 40 km/h for 3 h. How far does it go?",
+       "hi": "एक बस 40 km/h से 3 h चलती है। कितनी दूर जाती है?"
+      },
+      "options": [
+       {
+        "en": "13 km",
+        "hi": "13 km"
+       },
+       {
+        "en": "43 km",
+        "hi": "43 km"
+       },
+       {
+        "en": "37 km",
+        "hi": "37 km"
+       },
+       {
+        "en": "120 km",
+        "hi": "120 km"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How long does it take to walk 6 km at 3 km/h?",
+       "hi": "3 km/h से 6 km चलने में कितना समय लगेगा?"
+      },
+      "options": [
+       {
+        "en": "2 h",
+        "hi": "2 h"
+       },
+       {
+        "en": "18 h",
+        "hi": "18 h"
+       },
+       {
+        "en": "9 h",
+        "hi": "9 h"
+       },
+       {
+        "en": "0.5 h",
+        "hi": "0.5 h"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q042",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which meter in a vehicle shows the distance travelled?",
+       "hi": "गाड़ी का कौन-सा मीटर तय दूरी दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "Speedometer",
+        "hi": "Speedometer"
+       },
+       {
+        "en": "Odometer",
+        "hi": "Odometer"
+       },
+       {
+        "en": "Thermometer",
+        "hi": "Thermometer"
+       },
+       {
+        "en": "Barometer",
+        "hi": "Barometer"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That shows speed.",
+        "hi": "वो speed दिखाता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A scooter goes 20 km in 30 min and a cycle goes 10 km in 30 min. How do their speeds compare?",
+       "hi": "एक scooter 30 मिनट में 20 km और cycle 30 मिनट में 10 km जाती है। उनकी speed की तुलना कैसी है?"
+      },
+      "options": [
+       {
+        "en": "The cycle is twice as fast",
+        "hi": "Cycle दोगुनी तेज़ है"
+       },
+       {
+        "en": "They are equal",
+        "hi": "बराबर हैं"
+       },
+       {
+        "en": "The scooter is twice as fast",
+        "hi": "Scooter दोगुना तेज़ है"
+       },
+       {
+        "en": "The scooter is 10 times as fast",
+        "hi": "Scooter 10 गुना तेज़ है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Mira says a car's average speed of 60 km/h means it moved at exactly 60 km/h the whole time. Is she right?",
+       "hi": "मीरा कहती है कि car की average speed 60 km/h का मतलब वो पूरे समय ठीक 60 km/h से चली। क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; average means constant",
+        "hi": "हाँ; average मतलब एक-सा"
+       },
+       {
+        "en": "No; it means 60 km total",
+        "hi": "नहीं; इसका मतलब कुल 60 km"
+       },
+       {
+        "en": "Yes; cars cannot change speed",
+        "hi": "हाँ; cars speed नहीं बदल सकतीं"
+       },
+       {
+        "en": "No; it may have gone faster and slower, averaging 60 km/h",
+        "hi": "नहीं; वो तेज़ और धीमी चली होगी, औसत 60 km/h"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Steady and changing speed",
+    "hi": "एक-सी और बदलती speed"
+   },
+   "short": {
+    "en": "Uniform and non-uniform motion",
+    "hi": "Uniform और non-uniform motion"
+   },
+   "minutes": 12,
+   "ncert": [
+    "8.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Tell uniform motion from non-uniform motion.",
+     "hi": "Uniform और non-uniform motion में फ़र्क़ करना।"
+    },
+    {
+     "en": "Use equal-time marks to decide if motion is uniform.",
+     "hi": "बराबर समय के निशानों से तय करना कि motion uniform है या नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "uniform motion",
+     "hi": "uniform motion",
+     "gloss": {
+      "en": "motion along a straight line at a constant speed: equal distances in equal times",
+      "hi": "सीधी लाइन में एक-सी speed से चलना: बराबर समय में बराबर दूरी। हिंदी किताब में: एकसमान गति"
+     }
+    },
+    {
+     "en": "non-uniform motion",
+     "hi": "non-uniform motion",
+     "gloss": {
+      "en": "motion in which speed keeps changing: unequal distances in equal times",
+      "hi": "ऐसी गति जिसमें speed बदलती रहती है: बराबर समय में अलग दूरी। हिंदी किताब में: असमान गति"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch08-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: speed equals...",
+       "hi": "पिछले टॉपिक से: speed बराबर है..."
+      },
+      "options": [
+       {
+        "en": "distance ÷ time",
+        "hi": "दूरी ÷ समय"
+       },
+       {
+        "en": "time ÷ distance",
+        "hi": "समय ÷ दूरी"
+       },
+       {
+        "en": "distance × time",
+        "hi": "दूरी × समय"
+       },
+       {
+        "en": "time + distance",
+        "hi": "समय + दूरी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Steady or changing?",
+      "hi": "एक-सी या बदलती?"
+     },
+     "plain": {
+      "en": "If an object moves along a straight line and covers equal distances in equal intervals of time, its speed is constant. This is uniform motion. If it covers unequal distances in equal times, its speed is changing. This is non-uniform motion.",
+      "hi": "अगर कोई चीज़ सीधी लाइन में चलते हुए बराबर समय में बराबर दूरी तय करे, तो उसकी speed एक-सी है। ये uniform motion है। अगर बराबर समय में अलग-अलग दूरी तय करे, तो उसकी speed बदल रही है। ये non-uniform motion है।"
+     },
+     "body": [
+      {
+       "en": "Uniform: a train on a straight track at steady speed; the tip of a clock's hand moves steadily, though in a circle.",
+       "hi": "Uniform: सीधी track पर एक-सी speed से चलती train; घड़ी की सुई का सिरा भी एक जैसी रफ़्तार से चलता है, हालाँकि गोले में।"
+      },
+      {
+       "en": "Non-uniform: a bus in city traffic, a ball rolling down a slope, a car starting from a signal.",
+       "hi": "Non-uniform: शहर के traffic में बस, ढलान पर लुढ़कती गेंद, signal से चलती car।"
+      },
+      {
+       "en": "Most everyday motion is non-uniform, which is why we use average speed.",
+       "hi": "रोज़ की ज़्यादातर गति non-uniform होती है, इसीलिए हम average speed इस्तेमाल करते हैं।"
+      }
+     ],
+     "board": {
+      "en": "Equal distances in equal times means uniform motion.",
+      "hi": "बराबर समय में बराबर दूरी मतलब uniform motion।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Marks made every second",
+      "hi": "हर second पर बने निशान"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7h5-u{animation:s7h5-k 4s linear infinite}@keyframes s7h5-k{0%{transform:translateX(0)}100%{transform:translateX(240px)}}.s7h5-n{animation:s7h5-j 4s ease-in infinite}@keyframes s7h5-j{0%{transform:translateX(0)}100%{transform:translateX(240px)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"13\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><line x1=\"40\" y1=\"80\" x2=\"320\" y2=\"80\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><g fill=\"#0F766E\"><circle cx=\"40\" cy=\"80\" r=\"3\"/><circle cx=\"100\" cy=\"80\" r=\"3\"/><circle cx=\"160\" cy=\"80\" r=\"3\"/><circle cx=\"220\" cy=\"80\" r=\"3\"/><circle cx=\"280\" cy=\"80\" r=\"3\"/></g><g class=\"s7h5-u\"><rect x=\"30\" y=\"60\" width=\"26\" height=\"14\" rx=\"4\" fill=\"#0F766E\"/></g><text data-t=\"u\" x=\"180\" y=\"108\" fill=\"#0F766E\"/><text data-t=\"u2\" x=\"180\" y=\"126\" fill=\"#4B5563\"/><line x1=\"40\" y1=\"170\" x2=\"320\" y2=\"170\" stroke=\"#E7E1D6\" stroke-width=\"2\"/><g fill=\"#C2410C\"><circle cx=\"40\" cy=\"170\" r=\"3\"/><circle cx=\"60\" cy=\"170\" r=\"3\"/><circle cx=\"100\" cy=\"170\" r=\"3\"/><circle cx=\"170\" cy=\"170\" r=\"3\"/><circle cx=\"280\" cy=\"170\" r=\"3\"/></g><g class=\"s7h5-n\"><rect x=\"30\" y=\"150\" width=\"26\" height=\"14\" rx=\"4\" fill=\"#C2410C\"/></g><text data-t=\"n\" x=\"180\" y=\"198\" fill=\"#C2410C\"/><text data-t=\"n2\" x=\"180\" y=\"216\" fill=\"#4B5563\"/><rect x=\"8\" y=\"232\" width=\"344\" height=\"60\" rx=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k\" x=\"180\" y=\"256\" font-weight=\"bold\" fill=\"#0F766E\"/><text data-t=\"k2\" x=\"180\" y=\"278\" fill=\"#1C1B1A\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Uniform or non-uniform motion?",
+       "hi": "Uniform या non-uniform motion?"
+      },
+      "u": {
+       "en": "uniform motion: equal gaps",
+       "hi": "uniform motion: बराबर फ़ासले"
+      },
+      "u2": {
+       "en": "same distance each second",
+       "hi": "हर second एक ही दूरी"
+      },
+      "n": {
+       "en": "non-uniform motion: growing gaps",
+       "hi": "non-uniform motion: बढ़ते फ़ासले"
+      },
+      "n2": {
+       "en": "speeding up",
+       "hi": "speed बढ़ रही है"
+      },
+      "k": {
+       "en": "Look at distances in equal times",
+       "hi": "बराबर समय में दूरियाँ देखो"
+      },
+      "k2": {
+       "en": "equal gaps: uniform; unequal gaps: non-uniform",
+       "hi": "बराबर फ़ासले: uniform; अलग फ़ासले: non-uniform"
+      }
+     },
+     "caption": {
+      "en": "Dots mark where each car was every second. Equal gaps show uniform motion; growing gaps show non-uniform motion.",
+      "hi": "बिंदु दिखाते हैं कि हर second हर car कहाँ थी। बराबर फ़ासले uniform motion दिखाते हैं; बढ़ते फ़ासले non-uniform motion।"
+     },
+     "alt": {
+      "en": "Two tracks. On the top track a green car moves at a steady pace past dots that are evenly spaced, labelled uniform motion, equal gaps, same distance each second. On the lower track an orange car starts slow and speeds up past dots whose gaps grow, labelled non-uniform motion, growing gaps, speeding up. A green box: look at distances in equal times; equal gaps uniform, unequal gaps non-uniform.",
+      "hi": "दो tracks। ऊपर की track पर हरी car बराबर दूरी वाले बिंदुओं के पास से एक-सी रफ़्तार से चलती है, लेबल uniform motion, बराबर फ़ासले, हर second एक ही दूरी। नीचे की track पर नारंगी car धीरे शुरू होकर तेज़ होती है, बिंदुओं के फ़ासले बढ़ते हैं, लेबल non-uniform motion, बढ़ते फ़ासले, speed बढ़ रही है। हरा बॉक्स: बराबर समय में दूरियाँ देखो; बराबर फ़ासले uniform, अलग फ़ासले non-uniform।"
+     },
+     "notice": [
+      {
+       "en": "The green dots are evenly spaced.",
+       "hi": "हरे बिंदु बराबर दूरी पर हैं।"
+      },
+      {
+       "en": "The orange gaps get bigger, so the car is speeding up.",
+       "hi": "नारंगी फ़ासले बढ़ते हैं, तो car तेज़ हो रही है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch08-uniform",
+     "before": {
+      "en": "Drop a mark every second as the car moves. Read the gaps and decide: uniform or not?",
+      "hi": "Car चलते समय हर second एक निशान डालो। फ़ासले पढ़ो और तय करो: uniform या नहीं?"
+     },
+     "after": {
+      "en": "Equal gaps meant uniform motion; changing gaps meant the speed was changing.",
+      "hi": "बराबर फ़ासलों का मतलब uniform motion; बदलते फ़ासलों का मतलब speed बदल रही थी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A car covers 10 m, 10 m, 10 m and 10 m in four seconds, one after another, on a straight road. Is its motion uniform?",
+      "hi": "एक car सीधी सड़क पर चार seconds में एक के बाद एक 10 m, 10 m, 10 m और 10 m तय करती है। क्या उसकी गति uniform है?"
+     },
+     "steps": [
+      {
+       "en": "The intervals are equal: 1 second each.",
+       "hi": "अंतराल बराबर हैं: हर एक 1 second।"
+      },
+      {
+       "en": "The distances are equal: 10 m each.",
+       "hi": "दूरियाँ बराबर हैं: हर एक 10 m।"
+      },
+      {
+       "en": "Equal distances in equal times on a straight line means uniform motion.",
+       "hi": "सीधी लाइन में बराबर समय में बराबर दूरी मतलब uniform motion।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, uniform motion at 10 m/s.",
+      "hi": "हाँ, 10 m/s पर uniform motion।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A ball rolls 2 m, 5 m, 9 m and 14 m in four seconds, one after another.",
+       "hi": "एक गेंद चार seconds में एक के बाद एक 2 m, 5 m, 9 m और 14 m लुढ़कती है।"
+      },
+      "shown": [
+       {
+        "en": "The distance in each second keeps growing.",
+        "hi": "हर second की दूरी बढ़ती जाती है।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch08-q046",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "What kind of motion is this?",
+        "hi": "ये किस तरह की गति है?"
+       },
+       "options": [
+        {
+         "en": "Uniform",
+         "hi": "Uniform"
+        },
+        {
+         "en": "Non-uniform: the ball is speeding up",
+         "hi": "Non-uniform: गेंद तेज़ हो रही है"
+        },
+        {
+         "en": "No motion",
+         "hi": "कोई गति नहीं"
+        },
+        {
+         "en": "Slowing down",
+         "hi": "धीमी हो रही है"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The distances are not equal.",
+         "hi": "दूरियाँ बराबर नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Distances grow.",
+         "hi": "दूरियाँ बढ़ती हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch08-q047",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is an example of non-uniform motion?",
+       "hi": "Non-uniform motion का उदाहरण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "A train at steady speed on a straight track",
+        "hi": "सीधी track पर एक-सी speed से train"
+       },
+       {
+        "en": "A car on cruise control on a straight highway",
+        "hi": "सीधे highway पर एक-सी speed पर car"
+       },
+       {
+        "en": "A bus stopping and starting in traffic",
+        "hi": "Traffic में रुकती-चलती बस"
+       },
+       {
+        "en": "A parked bicycle",
+        "hi": "खड़ी cycle"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Which one keeps changing speed?",
+      "hi": "किसकी speed बदलती रहती है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If something is moving fast, its motion is uniform.",
+      "hi": "अगर कुछ तेज़ चल रहा है, तो उसकी गति uniform है।"
+     },
+     "right": {
+      "en": "Uniform means the speed stays the same, whether fast or slow. A slow snail at a steady pace is uniform; a fast car braking is not.",
+      "hi": "Uniform मतलब speed एक-सी रहे, तेज़ हो या धीमी। एक-सी रफ़्तार से धीमा घोंघा uniform है; brake लगाती तेज़ car नहीं।"
+     },
+     "why": {
+      "en": "Check the distances in equal times, not how fast it looks.",
+      "hi": "बराबर समय में दूरियाँ जाँचो, ये नहीं कि कितना तेज़ दिखता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Uniform motion: equal distances in equal times along a straight line.",
+       "hi": "Uniform motion: सीधी लाइन में बराबर समय में बराबर दूरी।"
+      },
+      {
+       "en": "Non-uniform motion: unequal distances in equal times.",
+       "hi": "Non-uniform motion: बराबर समय में अलग दूरी।"
+      },
+      {
+       "en": "Most everyday motion is non-uniform, so we use average speed.",
+       "hi": "रोज़ की ज़्यादातर गति non-uniform है, इसलिए हम average speed इस्तेमाल करते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Timers in a race use steady oscillations, like a pendulum or a quartz crystal, to measure seconds. The winner covers 100 m in the least time, so has the highest average speed. Runners speed up and slow down, so their motion is non-uniform.",
+      "hi": "Race के timer seconds नापने के लिए एक-से oscillations इस्तेमाल करते हैं, जैसे pendulum या quartz crystal। विजेता 100 m सबसे कम समय में तय करता है, इसलिए उसकी average speed सबसे ज़्यादा है। धावक तेज़ और धीमे होते हैं, इसलिए उनकी गति non-uniform है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch08-q048",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Equal distances in equal intervals of time along a straight line is...",
+       "hi": "सीधी लाइन में बराबर समय में बराबर दूरी है..."
+      },
+      "options": [
+       {
+        "en": "non-uniform motion",
+        "hi": "non-uniform motion"
+       },
+       {
+        "en": "no motion",
+        "hi": "कोई गति नहीं"
+       },
+       {
+        "en": "oscillation",
+        "hi": "oscillation"
+       },
+       {
+        "en": "uniform motion",
+        "hi": "uniform motion"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q049",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A car moving in busy traffic shows...",
+       "hi": "भीड़ वाले traffic में चलती car दिखाती है..."
+      },
+      "options": [
+       {
+        "en": "non-uniform motion",
+        "hi": "non-uniform motion"
+       },
+       {
+        "en": "uniform motion",
+        "hi": "uniform motion"
+       },
+       {
+        "en": "no motion",
+        "hi": "कोई गति नहीं"
+       },
+       {
+        "en": "oscillation",
+        "hi": "oscillation"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A cyclist covers 50 m in each of five seconds on a straight road. The motion is...",
+       "hi": "एक cyclist सीधी सड़क पर पाँच seconds में हर second 50 m तय करता है। गति है..."
+      },
+      "options": [
+       {
+        "en": "non-uniform",
+        "hi": "non-uniform"
+       },
+       {
+        "en": "uniform, at 50 m/s",
+        "hi": "uniform, 50 m/s पर"
+       },
+       {
+        "en": "uniform, at 250 m/s",
+        "hi": "uniform, 250 m/s पर"
+       },
+       {
+        "en": "oscillating",
+        "hi": "oscillating"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Marks on a tape made every second get closer together. The object is...",
+       "hi": "हर second पर टेप पर बने निशान पास-पास आते जाते हैं। चीज़..."
+      },
+      "options": [
+       {
+        "en": "speeding up",
+        "hi": "तेज़ हो रही है"
+       },
+       {
+        "en": "moving uniformly",
+        "hi": "एक-सी चल रही है"
+       },
+       {
+        "en": "slowing down",
+        "hi": "धीमी हो रही है"
+       },
+       {
+        "en": "not moving",
+        "hi": "नहीं चल रही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why do we usually talk about average speed for a bus journey?",
+       "hi": "बस के सफ़र के लिए हम आम तौर पर average speed की बात क्यों करते हैं?"
+      },
+      "options": [
+       {
+        "en": "Buses always move uniformly",
+        "hi": "बसें हमेशा एक-सी चलती हैं"
+       },
+       {
+        "en": "Buses have no speedometer",
+        "hi": "बसों में speedometer नहीं होता"
+       },
+       {
+        "en": "Average is always zero",
+        "hi": "Average हमेशा शून्य होता है"
+       },
+       {
+        "en": "Its speed keeps changing (non-uniform motion)",
+        "hi": "उसकी speed बदलती रहती है (non-uniform motion)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q053",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A snail crawls 1 cm every second along a straight ruler. Its motion is...",
+       "hi": "एक घोंघा सीधे पैमाने पर हर second 1 cm रेंगता है। उसकी गति है..."
+      },
+      "options": [
+       {
+        "en": "uniform, though slow",
+        "hi": "uniform, हालाँकि धीमी"
+       },
+       {
+        "en": "non-uniform because it is slow",
+        "hi": "non-uniform क्योंकि धीमी है"
+       },
+       {
+        "en": "not motion",
+        "hi": "गति नहीं"
+       },
+       {
+        "en": "oscillation",
+        "hi": "oscillation"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A ball covers 1 m, 3 m, 5 m and 7 m in four seconds, one after another. What is its average speed over the four seconds?",
+       "hi": "एक गेंद चार seconds में एक के बाद एक 1 m, 3 m, 5 m और 7 m तय करती है। चार seconds में उसकी average speed क्या है?"
+      },
+      "options": [
+       {
+        "en": "7 m/s",
+        "hi": "7 m/s"
+       },
+       {
+        "en": "4 m/s",
+        "hi": "4 m/s"
+       },
+       {
+        "en": "16 m/s",
+        "hi": "16 m/s"
+       },
+       {
+        "en": "1 m/s",
+        "hi": "1 m/s"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch08-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ravi says, \"A car going round a roundabout at a steady 20 km/h shows uniform motion as defined in this chapter.\" Is he right?",
+       "hi": "रवि कहता है, \"Roundabout पर एक-सी 20 km/h से घूमती car इस चैप्टर की परिभाषा वाली uniform motion दिखाती है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; any steady speed counts",
+        "hi": "हाँ; कोई भी एक-सी speed चलेगी"
+       },
+       {
+        "en": "No; the car is not moving",
+        "hi": "नहीं; car चल नहीं रही"
+       },
+       {
+        "en": "Not quite; this chapter's uniform motion is along a straight line",
+        "hi": "पूरी तरह नहीं; इस चैप्टर की uniform motion सीधी लाइन में है"
+       },
+       {
+        "en": "Yes; roundabouts are straight",
+        "hi": "हाँ; roundabouts सीधे होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-sci-ch08-q056",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The basic unit of time is...",
+     "hi": "समय की मूल इकाई है..."
+    },
+    "options": [
+     {
+      "en": "minute",
+      "hi": "मिनट"
+     },
+     {
+      "en": "hour",
+      "hi": "घंटा"
+     },
+     {
+      "en": "day",
+      "hi": "दिन"
+     },
+     {
+      "en": "second",
+      "hi": "second"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q057",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A sundial does not work...",
+     "hi": "Sundial काम नहीं करती..."
+    },
+    "options": [
+     {
+      "en": "at night",
+      "hi": "रात को"
+     },
+     {
+      "en": "at noon",
+      "hi": "दोपहर को"
+     },
+     {
+      "en": "in summer",
+      "hi": "गर्मी में"
+     },
+     {
+      "en": "in the morning sun",
+      "hi": "सुबह की धूप में"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q058",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The time for one complete oscillation of a pendulum is its...",
+     "hi": "Pendulum के एक पूरे oscillation का समय उसका है..."
+    },
+    "options": [
+     {
+      "en": "speed",
+      "hi": "speed"
+     },
+     {
+      "en": "time period",
+      "hi": "time period"
+     },
+     {
+      "en": "distance",
+      "hi": "दूरी"
+     },
+     {
+      "en": "length",
+      "hi": "लंबाई"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q059",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The basic unit of speed is...",
+     "hi": "Speed की मूल इकाई है..."
+    },
+    "options": [
+     {
+      "en": "km",
+      "hi": "km"
+     },
+     {
+      "en": "h",
+      "hi": "h"
+     },
+     {
+      "en": "m/s",
+      "hi": "m/s"
+     },
+     {
+      "en": "m",
+      "hi": "m"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q060",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What changes the time period of a pendulum?",
+     "hi": "Pendulum का time period क्या बदलता है?"
+    },
+    "options": [
+     {
+      "en": "The weight of the bob",
+      "hi": "Bob का वज़न"
+     },
+     {
+      "en": "The colour of the bob",
+      "hi": "Bob का रंग"
+     },
+     {
+      "en": "Who starts it",
+      "hi": "कौन शुरू करता है"
+     },
+     {
+      "en": "The length of the string",
+      "hi": "धागे की लंबाई"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q061",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the same time, the one who covers more distance is...",
+     "hi": "एक ही समय में, जो ज़्यादा दूरी तय करे वो है..."
+    },
+    "options": [
+     {
+      "en": "faster",
+      "hi": "तेज़"
+     },
+     {
+      "en": "slower",
+      "hi": "धीमा"
+     },
+     {
+      "en": "equal",
+      "hi": "बराबर"
+     },
+     {
+      "en": "not moving",
+      "hi": "रुका हुआ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q062",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A pendulum completes 20 oscillations in 30 s. Its time period is...",
+     "hi": "एक pendulum 30 s में 20 oscillations करता है। उसका time period है..."
+    },
+    "options": [
+     {
+      "en": "600 s",
+      "hi": "600 s"
+     },
+     {
+      "en": "1.5 s",
+      "hi": "1.5 s"
+     },
+     {
+      "en": "50 s",
+      "hi": "50 s"
+     },
+     {
+      "en": "0.67 s",
+      "hi": "0.67 s"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A cheetah runs 300 m in 10 s. Its speed is...",
+     "hi": "एक चीता 10 s में 300 m दौड़ता है। उसकी speed है..."
+    },
+    "options": [
+     {
+      "en": "3000 m/s",
+      "hi": "3000 m/s"
+     },
+     {
+      "en": "310 m/s",
+      "hi": "310 m/s"
+     },
+     {
+      "en": "30 m/s",
+      "hi": "30 m/s"
+     },
+     {
+      "en": "3 m/s",
+      "hi": "3 m/s"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A train moves at 90 km/h for 2 h. Distance covered is...",
+     "hi": "एक train 90 km/h से 2 h चलती है। तय दूरी है..."
+    },
+    "options": [
+     {
+      "en": "45 km",
+      "hi": "45 km"
+     },
+     {
+      "en": "92 km",
+      "hi": "92 km"
+     },
+     {
+      "en": "88 km",
+      "hi": "88 km"
+     },
+     {
+      "en": "180 km",
+      "hi": "180 km"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q065",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How long will a car at 50 km/h take to cover 200 km?",
+     "hi": "50 km/h पर car को 200 km तय करने में कितना समय लगेगा?"
+    },
+    "options": [
+     {
+      "en": "4 h",
+      "hi": "4 h"
+     },
+     {
+      "en": "10000 h",
+      "hi": "10000 h"
+     },
+     {
+      "en": "250 h",
+      "hi": "250 h"
+     },
+     {
+      "en": "0.25 h",
+      "hi": "0.25 h"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q066",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which shows uniform motion?",
+     "hi": "कौन uniform motion दिखाता है?"
+    },
+    "options": [
+     {
+      "en": "A ball rolling faster down a hill",
+      "hi": "पहाड़ी से तेज़ होती गेंद"
+     },
+     {
+      "en": "Marks 5 m apart every second on a straight track",
+      "hi": "सीधी track पर हर second 5 m की दूरी पर निशान"
+     },
+     {
+      "en": "A bus in traffic",
+      "hi": "Traffic में बस"
+     },
+     {
+      "en": "A car braking at a signal",
+      "hi": "Signal पर brake लगाती car"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Bus X goes 120 km in 3 h; bus Y goes 100 km in 2 h. Which has the higher average speed?",
+     "hi": "बस X 3 h में 120 km; बस Y 2 h में 100 km जाती है। किसकी average speed ज़्यादा है?"
+    },
+    "options": [
+     {
+      "en": "X: it covers more distance",
+      "hi": "X: वो ज़्यादा दूरी तय करती है"
+     },
+     {
+      "en": "Both equal",
+      "hi": "दोनों बराबर"
+     },
+     {
+      "en": "Y: 50 km/h beats X's 40 km/h",
+      "hi": "Y: 50 km/h, X के 40 km/h से ज़्यादा"
+     },
+     {
+      "en": "Cannot tell",
+      "hi": "नहीं कह सकते"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Two pendulums have the same string length but bobs of 50 g and 200 g. What will you find?",
+     "hi": "दो pendulums का धागा बराबर है पर bob 50 g और 200 g के हैं। तुम क्या पाओगे?"
+    },
+    "options": [
+     {
+      "en": "The 200 g one is 4 times slower",
+      "hi": "200 g वाला 4 गुना धीमा है"
+     },
+     {
+      "en": "The 50 g one does not swing",
+      "hi": "50 g वाला नहीं झूलता"
+     },
+     {
+      "en": "The 200 g one is 4 times faster",
+      "hi": "200 g वाला 4 गुना तेज़ है"
+     },
+     {
+      "en": "Their time periods are about the same",
+      "hi": "उनके time period लगभग बराबर हैं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-q069",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Diya says, \"My watch shows I walked for 1 h and my step app shows 4 km, so I walked uniformly at 4 km/h.\" What is wrong?",
+     "hi": "दीया कहती है, \"मेरी घड़ी कहती है मैं 1 h चली और step app 4 km दिखाता है, तो मैं 4 km/h से एक-सा चली।\" क्या ग़लत है?"
+    },
+    "options": [
+     {
+      "en": "4 km/h is her average speed; her speed may have changed",
+      "hi": "4 km/h उसकी average speed है; उसकी speed बदली हो सकती है"
+     },
+     {
+      "en": "Nothing is wrong",
+      "hi": "कुछ ग़लत नहीं"
+     },
+     {
+      "en": "Speed should be 0.25 km/h",
+      "hi": "Speed 0.25 km/h होनी चाहिए"
+     },
+     {
+      "en": "Walking is not motion",
+      "hi": "चलना गति नहीं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "In a school relay, each of 4 runners runs 100 m. The team's total time is 64 s.",
+     "hi": "स्कूल की relay में 4 धावकों में से हर एक 100 m दौड़ता है। टीम का कुल समय 64 s है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What total distance did the team cover?",
+       "hi": "टीम ने कुल कितनी दूरी तय की?"
+      },
+      "options": [
+       {
+        "en": "100 m",
+        "hi": "100 m"
+       },
+       {
+        "en": "400 m",
+        "hi": "400 m"
+       },
+       {
+        "en": "64 m",
+        "hi": "64 m"
+       },
+       {
+        "en": "164 m",
+        "hi": "164 m"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What was the team's average speed?",
+       "hi": "टीम की average speed क्या थी?"
+      },
+      "options": [
+       {
+        "en": "25 600 m/s",
+        "hi": "25 600 m/s"
+       },
+       {
+        "en": "0.16 m/s",
+        "hi": "0.16 m/s"
+       },
+       {
+        "en": "6.25 m/s",
+        "hi": "6.25 m/s"
+       },
+       {
+        "en": "464 m/s",
+        "hi": "464 m/s"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Ishaan times a pendulum: 10 oscillations take 20 s. He then doubles the bob's weight and times again.",
+     "hi": "ईशान एक pendulum का समय नापता है: 10 oscillations में 20 s लगते हैं। फिर वो bob का वज़न दोगुना करके फिर नापता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the time period before the change?",
+       "hi": "बदलाव से पहले time period क्या है?"
+      },
+      "options": [
+       {
+        "en": "200 s",
+        "hi": "200 s"
+       },
+       {
+        "en": "0.5 s",
+        "hi": "0.5 s"
+       },
+       {
+        "en": "30 s",
+        "hi": "30 s"
+       },
+       {
+        "en": "2 s",
+        "hi": "2 s"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What should he expect after doubling the weight?",
+       "hi": "वज़न दोगुना करने के बाद उसे क्या उम्मीद करनी चाहिए?"
+      },
+      "options": [
+       {
+        "en": "About the same, 2 s",
+        "hi": "लगभग वही, 2 s"
+       },
+       {
+        "en": "4 s",
+        "hi": "4 s"
+       },
+       {
+        "en": "1 s",
+        "hi": "1 s"
+       },
+       {
+        "en": "It will stop swinging",
+        "hi": "झूलना बंद हो जाएगा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-c072",
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "A road sign near a school says \"Speed limit 25 km/h\". A car covers 1 km past the school in 2 minutes.",
+     "hi": "स्कूल के पास सड़क पर लिखा है \"Speed limit 25 km/h\"। एक car स्कूल के पास 1 km 2 मिनट में तय करती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What was the car's average speed?",
+       "hi": "Car की average speed क्या थी?"
+      },
+      "options": [
+       {
+        "en": "2 km/h",
+        "hi": "2 km/h"
+       },
+       {
+        "en": "30 km/h",
+        "hi": "30 km/h"
+       },
+       {
+        "en": "0.5 km/h",
+        "hi": "0.5 km/h"
+       },
+       {
+        "en": "120 km/h",
+        "hi": "120 km/h"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Was the driver within the limit?",
+       "hi": "क्या driver सीमा के अंदर था?"
+      },
+      "options": [
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "Cannot tell from average speed at all",
+        "hi": "Average speed से बिल्कुल नहीं कह सकते"
+       },
+       {
+        "en": "No; 30 km/h is above 25 km/h",
+        "hi": "नहीं; 30 km/h, 25 km/h से ज़्यादा है"
+       },
+       {
+        "en": "Speed limits do not apply near schools",
+        "hi": "स्कूल के पास speed limit लागू नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-s073",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain how to find the time period of a pendulum accurately.",
+     "hi": "समझाओ कि pendulum का time period सही तरीक़े से कैसे निकालें।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Time many oscillations, for example 20, with a stopwatch, then divide the total time by 20. Repeat and take the average.",
+     "hi": "Stopwatch से बहुत-से oscillations, जैसे 20, का समय नापो, फिर कुल समय को 20 से भाग दो। दोहराओ और average लो।"
+    },
+    "rubric": [
+     {
+      "en": "Times several oscillations",
+      "hi": "कई oscillations का समय नापा"
+     },
+     {
+      "en": "Divides total time by the number",
+      "hi": "कुल समय को संख्या से भाग दिया"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-s074",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "A cyclist rides 18 km in 1.5 h. Find the average speed in km/h and show your working.",
+     "hi": "एक cyclist 1.5 h में 18 km चलाता है। Average speed km/h में निकालो और तरीक़ा दिखाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Speed = distance ÷ time = 18 km ÷ 1.5 h = 12 km/h.",
+     "hi": "Speed = दूरी ÷ समय = 18 km ÷ 1.5 h = 12 km/h।"
+    },
+    "rubric": [
+     {
+      "en": "Uses speed = distance ÷ time",
+      "hi": "speed = दूरी ÷ समय इस्तेमाल किया"
+     },
+     {
+      "en": "Correct answer with unit: 12 km/h",
+      "hi": "इकाई के साथ सही जवाब: 12 km/h"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch08-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Is the motion of a ceiling fan blade tip uniform motion as defined in this chapter? Give a reason.",
+     "hi": "क्या पंखे के ब्लेड के सिरे की गति इस चैप्टर की परिभाषा वाली uniform motion है? वजह दो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Not as defined here: the tip moves at a steady speed but in a circle, while uniform motion in this chapter means equal distances in equal times along a straight line.",
+     "hi": "यहाँ की परिभाषा के हिसाब से नहीं: सिरा एक-सी speed से चलता है पर गोले में, जबकि इस चैप्टर में uniform motion का मतलब सीधी लाइन में बराबर समय में बराबर दूरी है।"
+    },
+    "rubric": [
+     {
+      "en": "Says steady speed but circular path",
+      "hi": "बताया कि speed एक-सी है पर रास्ता गोल"
+     },
+     {
+      "en": "Links to the straight-line definition",
+      "hi": "सीधी लाइन वाली परिभाषा से जोड़ा"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gecu1"
+ }
+}
