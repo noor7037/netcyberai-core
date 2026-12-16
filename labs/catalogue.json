@@ -885,6 +885,48 @@
         "notes": "Every move is one tap and the template checks it, so a guided step can name one exact control to show the way (r:amma) or a family (r:*) to let the child finish alone; a wrong tap emits miss and explains itself (where that meaning belongs, which part of the page a piece is, why a card is in another group). Content cards keep the content-language word in both interface languages, with the other language as a smaller helping gloss. Fixed shuffles never show the answer order or the right card first. Only these modes exist; the old card templates' two-tap moves (pick then place) are not used."
       },
       {
+        "id": "langbox",
+        "colour": "#0F766E",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Language workbench",
+          "hi": "भाषा की वर्कबेंच"
+        },
+        "about": {
+          "en": "One-tap English language work: build a story map in order, sort cards into shelves (kinds, senses, meanings, missing words), move a kingfisher with prepositions in a river scene, and build a letter, notice or diary page part by part with a live page preview and format checklist.",
+          "hi": "एक टैप वाला अंग्रेज़ी भाषा का काम: कहानी का नक्शा क्रम से बनाओ, कार्ड शेल्फ़ में छाँटो (प्रकार, इंद्रियाँ, अर्थ, ख़ाली जगह के शब्द), नदी के दृश्य में preposition से किंगफ़िशर को चलाओ, और पत्र, notice या डायरी का पन्ना भाग-भाग करके बनाओ, साथ में पन्ने की झलक और फ़ॉर्मेट की सूची।"
+        },
+        "subjects": "english 6–8 (story order, vocabulary sorting, grammar choices, prepositions, letter / notice / diary formats)",
+        "config": "{ mode: 'order'|'sort'|'place'|'compose', title?, cards: [{id,text,hint?}] (order, 3-8, in story order) | [{id,text,bin,why,tag?}] (sort, 3-12), bins: [{id,label,short?,tip?}] (sort, 2-6), ask? (sort), words: prep ids (place, 3-10 of in,on,under,behind,beside,between,above,into,out-of,over,across,through,towards), kind: 'letter'|'notice'|'diary', task, parts: [{id,slot,label,options:[{text,ok,why}] 2-3}] (compose) }",
+        "targets": [
+          "card:<id>",
+          "card:*",
+          "bin:<id>",
+          "bin:*",
+          "prep:<id>",
+          "prep:*",
+          "opt:<part>:<n>",
+          "opt:*",
+          "reset"
+        ],
+        "events": [
+          "placed:<id>",
+          "wrong:<id>",
+          "ordered",
+          "correct:<card>",
+          "wrong:<card>",
+          "sorted",
+          "prep:<id>",
+          "place",
+          "movement",
+          "good:<part>",
+          "weak:<part>",
+          "complete"
+        ],
+        "notes": "Every guided action is one tap, so each step works in the guided player (two-tap card templates do not). Preposition spots and paths are fixed in the template; place words and movement words are labelled. In compose mode exactly one option per part is the right one, and every option says why."
+      },
+      {
         "id": "rupa",
         "colour": "#C2410C",
         "tier": "mid",

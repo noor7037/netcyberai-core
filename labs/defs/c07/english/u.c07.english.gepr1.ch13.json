@@ -46,7 +46,7 @@
   {
    "id": "c07-english-gepr1-ch13-four-chakras",
    "topic": "13.1",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "The circles of the memorial",
     "hi": "स्मारक के घेरे"
@@ -54,63 +54,96 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "The circles of the memorial",
+     "hi": "स्मारक के घेरे"
+    },
+    "ask": {
+     "en": "Read what the card describes. Tap the part of the memorial it belongs to.",
+     "hi": "कार्ड पर लिखी बात पढ़ो। memorial का वो हिस्सा छुओ जहाँ ये है।"
+    },
+    "bins": [
      {
       "id": "amar",
-      "left": {
+      "label": {
        "en": "Amar Chakra",
        "hi": "अमर चक्र"
-      },
-      "right": {
+      }
+     },
+     {
+      "id": "veerta",
+      "label": {
+       "en": "Veerta Chakra",
+       "hi": "वीरता चक्र"
+      }
+     },
+     {
+      "id": "tyag",
+      "label": {
+       "en": "Tyag Chakra",
+       "hi": "त्याग चक्र"
+      }
+     },
+     {
+      "id": "raksha",
+      "label": {
+       "en": "Raksha Chakra",
+       "hi": "रक्षा चक्र"
+      }
+     },
+     {
+      "id": "jyoti",
+      "label": {
+       "en": "Amar Jawan Jyoti",
+       "hi": "अमर जवान ज्योति"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "amar",
+      "text": {
        "en": "Circle of Immortality: the eternal flame",
        "hi": "अमरता का घेरा: अखंड ज्योति"
       },
+      "bin": "amar",
       "why": {
        "en": "Amar Chakra is the circle of Immortality: the eternal flame.",
        "hi": "अमर चक्र: अमरता का घेरा: अखंड ज्योति।"
       }
      },
      {
-      "id": "veerta",
-      "left": {
-       "en": "Veerta Chakra",
-       "hi": "वीरता चक्र"
-      },
-      "right": {
-       "en": "Circle of Bravery: bronze murals of battles",
-       "hi": "वीरता का घेरा: युद्धों के कांस्य भित्तिचित्र"
-      },
-      "why": {
-       "en": "Veerta Chakra is the circle of Bravery: bronze murals of battles.",
-       "hi": "वीरता चक्र: वीरता का घेरा: युद्धों के कांस्य भित्तिचित्र।"
-      }
-     },
-     {
       "id": "tyag",
-      "left": {
-       "en": "Tyag Chakra",
-       "hi": "त्याग चक्र"
-      },
-      "right": {
+      "text": {
        "en": "Circle of Sacrifice: walls with the names of fallen heroes",
        "hi": "त्याग का घेरा: शहीदों के नामों वाली दीवारें"
       },
+      "bin": "tyag",
       "why": {
        "en": "Tyag Chakra is the circle of Sacrifice: walls with the names of fallen heroes.",
        "hi": "त्याग चक्र: त्याग का घेरा: शहीदों के नामों वाली दीवारें।"
       }
      },
      {
-      "id": "raksha",
-      "left": {
-       "en": "Raksha Chakra",
-       "hi": "रक्षा चक्र"
+      "id": "veerta",
+      "text": {
+       "en": "Circle of Bravery: bronze murals of battles",
+       "hi": "वीरता का घेरा: युद्धों के कांस्य भित्तिचित्र"
       },
-      "right": {
+      "bin": "veerta",
+      "why": {
+       "en": "Veerta Chakra is the circle of Bravery: bronze murals of battles.",
+       "hi": "वीरता चक्र: वीरता का घेरा: युद्धों के कांस्य भित्तिचित्र।"
+      }
+     },
+     {
+      "id": "raksha",
+      "text": {
        "en": "Circle of Protection: rows of trees for the soldiers",
        "hi": "रक्षा का घेरा: सैनिकों के प्रतीक पेड़ों की क़तारें"
       },
+      "bin": "raksha",
       "why": {
        "en": "Raksha Chakra is the circle of Protection: rows of trees for the soldiers.",
        "hi": "रक्षा चक्र: रक्षा का घेरा: सैनिकों के प्रतीक पेड़ों की क़तारें।"
@@ -118,14 +151,11 @@
      },
      {
       "id": "jyoti",
-      "left": {
-       "en": "Amar Jawan Jyoti",
-       "hi": "अमर जवान ज्योति"
-      },
-      "right": {
+      "text": {
        "en": "A flame kept burning day and night in memory",
        "hi": "स्मृति में दिन-रात जलती रखी जाने वाली ज्योति"
       },
+      "bin": "jyoti",
       "why": {
        "en": "Amar Jawan Jyoti is the a flame kept burning day and night in memory.",
        "hi": "अमर जवान ज्योति: स्मृति में दिन-रात जलती रखी जाने वाली ज्योति।"
@@ -136,11 +166,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:amar",
-     "expect": "matched:amar",
+     "target": "bin:amar",
+     "expect": "correct:amar",
      "say": {
-      "en": "Tap 'Amar Chakra', then tap what it stands for.",
-      "hi": "'अमर चक्र' छुओ, फिर वह छुओ जिसका वह प्रतीक है।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -170,20 +200,38 @@
     },
     {
      "kind": "do",
-     "target": "left:tyag",
-     "expect": "matched:tyag",
+     "target": "bin:tyag",
+     "expect": "correct:tyag",
      "say": {
-      "en": "Match the Tyag Chakra.",
-      "hi": "त्याग चक्र को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:veerta",
+     "expect": "correct:veerta",
      "say": {
-      "en": "Match every card, then press Check.",
-      "hi": "सारे कार्ड मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:raksha",
+     "expect": "correct:raksha",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:jyoti",
+     "expect": "correct:jyoti",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
