@@ -31,19 +31,38 @@ export function bookFolders(root = path.join(READER, 'content')) {
 }
 
 // One book's index from its folder, the lab defs (the syllabus: a planned chapter has no reader file yet) and book.json.
+// The book codes of a book: its own (from its id) and those of any later parts (book.json "parts").
+export const bookCodes = (meta) => [String(meta.id).split('.')[1], ...(Array.isArray(meta.parts) ? meta.parts : [])];
+
 export function buildBook(folder, { labsRoot = path.join(ROOT, 'labs/defs') } = {}) {
   const meta = readJson(path.join(folder.dir, 'book.json'));
-  const code = String(meta.id).split('.')[1];
   const defsDir = path.join(labsRoot, folder.cls, folder.subject);
-  const re = new RegExp(`^u\\.${folder.cls}\\.${folder.subject}\\.${code}\\.ch\\d\\d\\.json$`);
   const catalog = (meta.catalog && meta.catalog.chapters) || {};
-  const chapterDefs = (fs.existsSync(defsDir) ? fs.readdirSync(defsDir) : []).filter((f) => re.test(f)).sort();
+  // A book printed in parts (Class 7 Maths: gegp1 and gegp2) is one book here: book.json lists the later parts' codes in
+  // "parts", and their chapters follow the first part's, numbered on (part 2's chapter 1 of an 8-chapter part 1 is 9),
+  // as the catalog's units are. After each part's numbered chapters (chNN) come its reading-only chapters (xNN, the
+  // lessons the book prints for reading without a chapter number), in file order; they take the next numbers.
+  const defsAll = fs.existsSync(defsDir) ? fs.readdirSync(defsDir) : [];
+  const numberOf = new Map();
+  const chapterDefs = [];
+  let offset = 0;
+  for (const code of bookCodes(meta)) {
+    const pick = (kind) => defsAll.filter((f) => new RegExp(`^u\\.${folder.cls}\\.${folder.subject}\\.${code}\\.${kind}\\d\\d\\.json$`).test(f)).sort();
+    const numbered = pick('ch');
+    const nums = numbered.map((f) => +f.match(/\.ch(\d\d)\.json$/)[1]);
+    const shift = nums.length && Math.min(...nums) > offset ? 0 : offset; // a part whose files already number on (Class 9 Maths iemh2.ch09) keeps its numbers
+    let last = offset;
+    numbered.forEach((f, i) => { const n = shift + nums[i]; numberOf.set(f, n); last = Math.max(last, n); });
+    for (const f of pick('x')) numberOf.set(f, ++last);
+    chapterDefs.push(...numbered, ...pick('x'));
+    offset = last;
+  }
   // A book whose book.json says "list": "built" shows only chapters that have a reader file (used for the youngest
   // classes, where a "coming soon" row means nothing to the child); other books list the whole syllabus.
   const visibleDefs = meta.list === 'built' ? chapterDefs.filter((f) => fs.existsSync(path.join(folder.dir, f))) : chapterDefs;
   const chapters = visibleDefs.map((f) => {
     const def = readJson(path.join(defsDir, f));
-    const number = +f.match(/ch(\d\d)/)[1];
+    const number = numberOf.get(f);
     const rel = `${folder.rel}/${f}`;
     const out = { key: def.chapter_key, number, title: { en: def.title, hi: def.title }, file: null, topics: 0, minutes: 0, image: null, topic_titles: [], catalog_key: catalog[number] ?? null };
     const real = path.join(folder.dir, f);

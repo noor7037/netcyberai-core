@@ -25,8 +25,10 @@
   {
    "n": "7.3",
    "title": "Faxian's account of Indian society",
-   "labs": [],
-   "why_no_lab": "Faxian's own words are best read and discussed as a source in class; sources are the heart of this topic, not a game."
+   "labs": [
+    "c07-social_science-gees1-ch07-faxian"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "7.4",
@@ -41,7 +43,8 @@
    "n": "7.5",
    "title": "The quest for beauty: art and architecture, and the decline of the Guptas",
    "labs": [
-    "c07-social_science-gees1-ch07-fields"
+    "c07-social_science-gees1-ch07-fields",
+    "c07-social_science-gees1-ch07-era"
    ],
    "why_no_lab": null
   },
@@ -49,7 +52,8 @@
    "n": "7.6",
    "title": "The South and Northeast: Vākāṭakas, Pallavas and Kāmarūpa",
    "labs": [
-    "c07-social_science-gees1-ch07-map"
+    "c07-social_science-gees1-ch07-map",
+    "c07-social_science-gees1-ch07-neighbours"
    ],
    "why_no_lab": null
   }
@@ -61,9 +65,9 @@
    "template": "map",
    "title": {
     "en": "Places of the Gupta age",
-    "hi": "गुप्त युग के स्थान"
+    "hi": "गुप्त दौर की जगहें"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
@@ -71,31 +75,35 @@
      "historic:gupta",
      "rivers"
     ],
-    "task": "label",
-    "places": [
-     "pataliputra",
-     "ujjayini",
-     "kanchipuram",
-     "ajanta",
-     "nalanda",
-     "mehrauli-pillar"
+    "show": [
+     "historic:gupta",
+     "rivers"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "label:pataliputra",
+     "target": "place:pataliputra",
      "expect": "located:pataliputra",
      "say": {
-      "en": "Tap Pataliputra, the Gupta capital, then its pin on the map.",
-      "hi": "गुप्तों की राजधानी पाटलिपुत्र पर टैप करो, फिर मानचित्र पर उसका पिन चुनो।"
+      "en": "Tap Pataliputra, the Gupta capital. Notice which river it stands on.",
+      "hi": "गुप्तों की राजधानी पाटलिपुत्र पर टैप करो। देखो वो किस नदी पर है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:prayag-pillar",
+     "expect": "located:prayag-pillar",
+     "say": {
+      "en": "Tap the pillar at Prayag, where Harishena's prashasti of Samudragupta is carved.",
+      "hi": "प्रयाग के स्तंभ पर टैप करो, जहाँ समुद्रगुप्त की हरिषेण वाली प्रशस्ति खुदी है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The Iron Pillar that has not rusted for about 1,600 years stands today in which city?",
-      "hi": "लगभग 1,600 साल से बिना जंग लगे खड़ा लौह स्तंभ आज किस नगर में है?"
+      "en": "The Iron Pillar that has hardly rusted in about 1,600 years stands today in which city?",
+      "hi": "लगभग 1,600 साल से मुश्किल से जंग लगा लौह स्तंभ आज किस शहर में है?"
      },
      "options": [
       {
@@ -118,36 +126,36 @@
     },
     {
      "kind": "do",
-     "target": "label:mehrauli-pillar",
+     "target": "place:mehrauli-pillar",
      "expect": "located:mehrauli-pillar",
      "say": {
-      "en": "Label the Iron Pillar at Mehrauli in Delhi.",
-      "hi": "दिल्ली के महरौली में लौह स्तंभ को नाम दो।"
+      "en": "Tap the Iron Pillar at Mehrauli and check your guess.",
+      "hi": "महरौली के लौह स्तंभ पर टैप करो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "label:ujjayini",
+     "target": "place:ujjayini",
      "expect": "located:ujjayini",
      "say": {
-      "en": "Label Ujjayini, a city famous for learning.",
-      "hi": "विद्या के लिए प्रसिद्ध नगर उज्जयिनी को नाम दो।"
+      "en": "Tap Ujjayini, a big city of trade and learning in central India.",
+      "hi": "उज्जयिनी पर टैप करो, जो मध्य भारत का व्यापार और पढ़ाई का बड़ा शहर था।"
      }
     },
     {
      "kind": "do",
-     "target": "label:ajanta",
-     "expect": "labelled",
+     "target": "place:nalanda",
+     "expect": "located:nalanda",
      "say": {
-      "en": "Label the rest: Kanchipuram, Ajanta and Nalanda.",
-      "hi": "बाकी नाम लगाओ: कांचीपुरम, अजंता और नालंदा।"
+      "en": "Tap Nalanda, which grew into a great university.",
+      "hi": "नालंदा पर टैप करो, जो एक बड़ा विश्वविद्यालय बना।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Gupta Empire ruled from Pataliputra from about the 3rd to the 6th century CE. Around it were other powers: the Vakatakas in the Deccan, the Pallavas at Kanchipuram and the Kamarupa kingdom in the north-east. Learning thrived at Ujjayini and at Nalanda, and art at Ajanta. The Iron Pillar of Mehrauli shows the metal skills of that time.",
-      "hi": "गुप्त साम्राज्य लगभग तीसरी से छठी सदी ई. तक पाटलिपुत्र से शासन करता था। उसके आसपास अन्य शक्तियाँ भी थीं: दक्कन में वाकाटक, कांचीपुरम में पल्लव और उत्तर-पूर्व में कामरूप। उज्जयिनी और नालंदा में विद्या फली-फूली और अजंता में कला। महरौली का लौह स्तंभ उस समय की धातु-कुशलता दिखाता है।"
+      "en": "The Gupta heartland was the Ganga plain, with Pataliputra as capital. Prayag holds the prashasti, Ujjayini was a great city of the west, Nalanda grew into a university, and the Iron Pillar shows skill with metal. Rivers linked these places by trade.",
+      "hi": "गुप्तों का मुख्य इलाक़ा गंगा का मैदान था, राजधानी पाटलिपुत्र थी। प्रयाग में प्रशस्ति है, उज्जयिनी पश्चिम का बड़ा शहर था, नालंदा विश्वविद्यालय बना, और लौह स्तंभ धातु का हुनर दिखाता है। नदियाँ इन जगहों को व्यापार से जोड़ती थीं।"
      }
     },
     {
@@ -155,83 +163,83 @@
      "items": [
       {
        "q": {
-        "en": "Which city was the capital of the Guptas?",
-        "hi": "गुप्तों की राजधानी कौन-सा नगर था?"
+        "en": "Pataliputra stands on which river?",
+        "hi": "पाटलिपुत्र किस नदी पर है?"
        },
        "options": [
         {
-         "en": "Pataliputra",
-         "hi": "पाटलिपुत्र"
+         "en": "Ganga",
+         "hi": "गंगा"
         },
         {
-         "en": "Kanchipuram",
-         "hi": "कांचीपुरम"
+         "en": "Narmada",
+         "hi": "नर्मदा"
         },
         {
-         "en": "Ajanta",
-         "hi": "अजंता"
+         "en": "Kaveri",
+         "hi": "कावेरी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Pataliputra, present-day Patna, was the Gupta capital.",
-        "hi": "पाटलिपुत्र, आज का पटना, गुप्तों की राजधानी था।"
-       },
        "wrong": [
         "",
         {
-         "en": "Kanchipuram was the Pallava capital.",
-         "hi": "कांचीपुरम पल्लवों की राजधानी था।"
+         "en": "The Narmada flows in central India, far to the south-west.",
+         "hi": "नर्मदा मध्य भारत में बहती है, दूर दक्षिण-पश्चिम में।"
         },
         {
-         "en": "Ajanta is a site of cave paintings, not a capital.",
-         "hi": "अजंता गुफा-चित्रों का स्थल है, राजधानी नहीं।"
+         "en": "The Kaveri is in the far south.",
+         "hi": "कावेरी सुदूर दक्षिण में है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Pataliputra (today's Patna) is on the Ganga, close to rich farmland and river trade.",
+        "hi": "पाटलिपुत्र (आज का पटना) गंगा पर है, उपजाऊ खेतों और नदी के व्यापार के पास।"
+       }
       },
       {
        "q": {
-        "en": "Who ruled from Kanchipuram?",
-        "hi": "कांचीपुरम से कौन शासन करता था?"
+        "en": "Where is Samudragupta's prashasti carved?",
+        "hi": "समुद्रगुप्त की प्रशस्ति कहाँ खुदी है?"
        },
        "options": [
         {
-         "en": "Pallavas",
-         "hi": "पल्लव"
+         "en": "Delhi",
+         "hi": "दिल्ली"
         },
         {
-         "en": "Vakatakas",
-         "hi": "वाकाटक"
+         "en": "Prayag (Prayagraj)",
+         "hi": "प्रयाग (प्रयागराज)"
         },
         {
-         "en": "Kamarupa kings",
-         "hi": "कामरूप के राजा"
+         "en": "Nalanda",
+         "hi": "नालंदा"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Kanchipuram, the city of a thousand temples, was the Pallava capital.",
-        "hi": "हज़ार मंदिरों का नगर कांचीपुरम पल्लवों की राजधानी था।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Delhi has the Iron Pillar, not the prashasti.",
+         "hi": "दिल्ली में लौह स्तंभ है, प्रशस्ति नहीं।"
+        },
         "",
         {
-         "en": "The Vakatakas ruled in the central region, with a capital near Nagpur.",
-         "hi": "वाकाटक मध्य क्षेत्र में थे, उनकी राजधानी नागपुर के पास थी।"
-        },
-        {
-         "en": "Kamarupa was in the north-east, in Assam.",
-         "hi": "कामरूप उत्तर-पूर्व में असम में था।"
+         "en": "Nalanda was a place of learning.",
+         "hi": "नालंदा पढ़ाई की जगह थी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Harishena's prashasti is carved on a pillar at Prayag.",
+        "hi": "हरिषेण की प्रशस्ति प्रयाग के एक स्तंभ पर खुदी है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the Gupta layer on and off. Which present-day states did the Guptas rule over? Count them.",
-      "hi": "गुप्त परत चालू-बंद करो। गुप्तों के क्षेत्र में आज के कौन-से राज्य आते थे? गिनो।"
+      "en": "Tap the other places of the Gupta age, and switch the rivers on and off to see which places lie on them.",
+      "hi": "गुप्त दौर की दूसरी जगहों पर टैप करो, और नदियाँ चालू-बंद करके देखो कौन-सी जगहें उन पर हैं।"
      }
     }
    ]
@@ -239,74 +247,78 @@
   {
    "id": "c07-social_science-gees1-ch07-people",
    "topic": "7.4",
-   "template": "match",
+   "template": "sort-desk",
    "title": {
-    "en": "Great figures of the Gupta age",
-    "hi": "गुप्त युग की महान हस्तियाँ"
+    "en": "Who did what in the Gupta age",
+    "hi": "गुप्त दौर में किसने क्या किया"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "match",
+    "prompt": {
+     "en": "A name is on the desk. Tap what that person or text is known for.",
+     "hi": "मेज़ पर एक नाम है। छुओ कि वो व्यक्ति या ग्रंथ किस बात के लिए जाना जाता है।"
+    },
     "pairs": [
      {
       "id": "aryabhata",
       "left": {
-       "en": "Āryabhaṭa",
+       "en": "Aryabhata",
        "hi": "आर्यभट"
       },
       "right": {
        "en": "Said the Earth spins; explained eclipses",
-       "hi": "पृथ्वी के घूमने की बात कही; ग्रहणों को समझाया"
+       "hi": "कहा कि धरती घूमती है; ग्रहण समझाए"
       },
       "why": {
-       "en": "He said day and night happen because the Earth spins and gave a correct explanation of eclipses.",
-       "hi": "उसने कहा कि दिन-रात पृथ्वी के घूमने से होते हैं और ग्रहणों की सही व्याख्या दी।"
-      }
-     },
-     {
-      "id": "varaha",
-      "left": {
-       "en": "Varāhamihira",
-       "hi": "वराहमिहिर"
-      },
-      "right": {
-       "en": "Wrote the encyclopedia Bṛihat Saṃhitā",
-       "hi": "विश्वकोश बृहत्संहिता लिखी"
-      },
-      "why": {
-       "en": "It covered astronomy, weather, buildings and farming.",
-       "hi": "इसमें खगोल, मौसम, भवन और खेती सबका वर्णन था।"
+       "en": "In the Aryabhatiya (499 CE) he explained day and night and eclipses.",
+       "hi": "आर्यभटीय (499 ई.) में उसने दिन-रात और ग्रहण समझाए।"
       }
      },
      {
       "id": "kalidasa",
       "left": {
-       "en": "Kālidāsa",
+       "en": "Kalidasa",
        "hi": "कालिदास"
       },
       "right": {
-       "en": "Poet who wrote Meghadūtam, the Cloud Messenger",
-       "hi": "कवि जिन्होंने मेघदूतम् लिखा"
+       "en": "Poet of the Meghadutam, the cloud messenger",
+       "hi": "मेघदूतम्, यानी बादल संदेशवाहक, के कवि"
       },
       "why": {
-       "en": "The poem describes landscapes and weather as a cloud carries a message.",
-       "hi": "काव्य में बादल संदेश ले जाता है और रास्ते के दृश्य व मौसम का वर्णन है।"
+       "en": "His Sanskrit poems and plays are still read and staged.",
+       "hi": "उनकी संस्कृत कविताएँ और नाटक आज भी पढ़े और खेले जाते हैं।"
       }
      },
      {
-      "id": "harisena",
+      "id": "harishena",
       "left": {
-       "en": "Harisena",
+       "en": "Harishena",
        "hi": "हरिषेण"
       },
       "right": {
-       "en": "Court poet who wrote about Samudragupta",
-       "hi": "दरबारी कवि जिसने समुद्रगुप्त के बारे में लिखा"
+       "en": "Court poet who wrote the Prayag prashasti",
+       "hi": "दरबारी कवि जिसने प्रयाग प्रशस्ति लिखी"
       },
       "why": {
-       "en": "His inscription praises the king's wars and his support of art.",
-       "hi": "उसका अभिलेख राजा के युद्धों और कला के संरक्षण की प्रशंसा करता है।"
+       "en": "His prashasti praises Samudragupta's wars and talents.",
+       "hi": "उसकी प्रशस्ति समुद्रगुप्त के युद्धों और गुणों की तारीफ़ करती है।"
+      }
+     },
+     {
+      "id": "varaha",
+      "left": {
+       "en": "Varahamihira",
+       "hi": "वराहमिहिर"
+      },
+      "right": {
+       "en": "Wrote the Brihat Samhita, an encyclopaedia",
+       "hi": "बृहत् संहिता लिखी, एक ज्ञानकोश"
+      },
+      "why": {
+       "en": "It covers the sky, weather, plants, buildings and more.",
+       "hi": "इसमें आसमान, मौसम, पौधे, इमारतें और बहुत कुछ है।"
       }
      },
      {
@@ -316,42 +328,42 @@
        "hi": "फ़ाहियान"
       },
       "right": {
-       "en": "Chinese pilgrim who recorded Indian society",
-       "hi": "चीनी तीर्थयात्री जिसने भारतीय समाज का वर्णन किया"
+       "en": "Chinese monk who wrote about Indian life",
+       "hi": "चीनी भिक्षु जिसने भारत की ज़िंदगी के बारे में लिखा"
       },
       "why": {
-       "en": "He wrote down what he saw in the early 5th century CE.",
-       "hi": "उसने पाँचवीं सदी के आरंभ में जो देखा वह लिखा।"
+       "en": "He travelled in India about 399 to 412 CE.",
+       "hi": "उसने लगभग 399 से 412 ई. में भारत की यात्रा की।"
       }
      },
      {
-      "id": "prabhavati",
+      "id": "amara",
       "left": {
-       "en": "Prabhāvatī Gupta",
-       "hi": "प्रभावती गुप्ता"
+       "en": "Amarasimha",
+       "hi": "अमरसिंह"
       },
       "right": {
-       "en": "Daughter of Chandragupta II who ruled as regent",
-       "hi": "चंद्रगुप्त द्वितीय की पुत्री जिसने संरक्षिका के रूप में शासन किया"
+       "en": "Made the Amarakosha, a book of words",
+       "hi": "अमरकोश बनाया, शब्दों की किताब"
       },
       "why": {
-       "en": "She governed the Vakataka kingdom after her husband died early.",
-       "hi": "पति के जल्दी निधन के बाद उसने वाकाटक राज्य सँभाला।"
+       "en": "It lists Sanskrit words with the same meaning, like a thesaurus.",
+       "hi": "इसमें समान मतलब वाले संस्कृत शब्द हैं, थिसॉरस की तरह।"
       }
      },
      {
       "id": "charaka",
       "left": {
        "en": "Charaka and Sushruta texts",
-       "hi": "चरक और सुश्रुत संहिताएँ"
+       "hi": "चरक और सुश्रुत के ग्रंथ"
       },
       "right": {
-       "en": "Ayurveda: diseases, medicines and surgery",
-       "hi": "आयुर्वेद: रोग, औषधियाँ और शल्य-चिकित्सा"
+       "en": "Ayurveda: illness, medicines and surgery",
+       "hi": "आयुर्वेद: बीमारी, दवाएँ और सर्जरी"
       },
       "why": {
-       "en": "These texts were given their final shape in this period.",
-       "hi": "इन ग्रंथों को इसी काल में अंतिम रूप मिला।"
+       "en": "These older texts were studied and improved in this period.",
+       "hi": "इन पुराने ग्रंथों को इस दौर में पढ़ा और सुधारा गया।"
       }
      }
     ]
@@ -359,61 +371,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:aryabhata",
+     "target": "opt:aryabhata",
      "expect": "matched:aryabhata",
      "say": {
-      "en": "Tap Āryabhaṭa, then tap what he is known for.",
-      "hi": "आर्यभट पर टैप करो, फिर उसपर जिसके लिए वे जाने जाते हैं।"
+      "en": "Aryabhata studied the sky. Tap \"Said the Earth spins; explained eclipses\".",
+      "hi": "आर्यभट ने आसमान को पढ़ा। \"कहा कि धरती घूमती है; ग्रहण समझाए\" को छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who wrote the Cloud Messenger poem?",
-      "hi": "मेघदूत काव्य किसने लिखा?"
+      "en": "Next on the desk is Kalidasa. What is he known for?",
+      "hi": "मेज़ पर अगला नाम कालिदास है। वो किस बात के लिए जाने जाते हैं?"
      },
      "options": [
       {
-       "id": "kali",
-       "en": "Kālidāsa",
-       "hi": "कालिदास"
+       "id": "poet",
+       "en": "Poems and plays",
+       "hi": "कविताएँ और नाटक"
       },
       {
-       "id": "arya",
-       "en": "Āryabhaṭa",
-       "hi": "आर्यभट"
+       "id": "sky",
+       "en": "The movement of planets",
+       "hi": "ग्रहों की चाल"
       },
       {
-       "id": "fax",
-       "en": "Faxian",
-       "hi": "फ़ाहियान"
+       "id": "trav",
+       "en": "Travelling from China",
+       "hi": "चीन से यात्रा"
       }
      ],
-     "answer": "kali"
+     "answer": "poet"
     },
     {
      "kind": "do",
-     "target": "left:kalidasa",
+     "target": "opt:kalidasa",
      "expect": "matched:kalidasa",
      "say": {
-      "en": "Match Kālidāsa.",
-      "hi": "कालिदास को जोड़ो।"
+      "en": "Match Kalidasa with the Meghadutam.",
+      "hi": "कालिदास को मेघदूतम् से मिलाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:charaka",
-     "expect": "all-matched",
+     "target": "opt:harishena",
+     "expect": "matched:harishena",
      "say": {
-      "en": "Match all the rest.",
-      "hi": "बाकी सबको जोड़ो।"
+      "en": "Harishena was a court poet. Find the prashasti.",
+      "hi": "हरिषेण दरबारी कवि था। प्रशस्ति ढूँढो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:varaha",
+     "expect": "matched:varaha",
+     "say": {
+      "en": "Varahamihira wrote a book about almost everything. Match it.",
+      "hi": "वराहमिहिर ने लगभग हर चीज़ पर किताब लिखी। उसे मिलाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Gupta age is called a classical age because so many great minds worked at the same time. Āryabhaṭa and Varāhamihira advanced mathematics and astronomy. Kālidāsa wrote graceful Sanskrit poems. The Charaka and Sushruta texts set out Ayurveda. A Chinese pilgrim, Faxian, and a court poet, Harisena, tell us about the society of the time.",
-      "hi": "गुप्त युग को शास्त्रीय युग कहते हैं क्योंकि एक ही समय में इतने महान विद्वान थे। आर्यभट और वराहमिहिर ने गणित और खगोल को आगे बढ़ाया। कालिदास ने सुंदर संस्कृत काव्य रचे। चरक और सुश्रुत के ग्रंथों ने आयुर्वेद को व्यवस्थित किया। चीनी तीर्थयात्री फ़ाहियान और दरबारी कवि हरिषेण हमें उस समय के समाज के बारे में बताते हैं।"
+      "en": "The Gupta age had great thinkers in many fields: Aryabhata and Varahamihira studied the sky, Kalidasa and Harishena wrote poetry, Amarasimha collected words, and Ayurveda texts dealt with health. A visitor, Faxian, recorded what he saw.",
+      "hi": "गुप्त दौर में कई क्षेत्रों के बड़े विचारक थे: आर्यभट और वराहमिहिर ने आसमान को पढ़ा, कालिदास और हरिषेण ने कविता लिखी, अमरसिंह ने शब्द इकट्ठा किए, और आयुर्वेद के ग्रंथ सेहत पर थे। एक मेहमान, फ़ाहियान, ने जो देखा वो लिखा।"
      }
     },
     {
@@ -421,47 +442,83 @@
      "items": [
       {
        "q": {
-        "en": "Who explained that day and night come from the Earth spinning?",
-        "hi": "दिन-रात पृथ्वी के घूमने से होते हैं, यह किसने समझाया?"
+        "en": "Who wrote about Samudragupta's wars?",
+        "hi": "समुद्रगुप्त के युद्धों के बारे में किसने लिखा?"
        },
        "options": [
         {
-         "en": "Āryabhaṭa",
+         "en": "Aryabhata",
          "hi": "आर्यभट"
         },
         {
-         "en": "Kālidāsa",
-         "hi": "कालिदास"
+         "en": "Harishena",
+         "hi": "हरिषेण"
         },
         {
-         "en": "Faxian",
-         "hi": "फ़ाहियान"
+         "en": "Amarasimha",
+         "hi": "अमरसिंह"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Āryabhaṭa proposed that the Earth spins on its axis.",
-        "hi": "आर्यभट ने कहा कि पृथ्वी अपनी धुरी पर घूमती है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Aryabhata wrote about the sky and numbers.",
+         "hi": "आर्यभट ने आसमान और संख्याओं के बारे में लिखा।"
+        },
         "",
         {
-         "en": "Kālidāsa was a poet.",
-         "hi": "कालिदास कवि थे।"
+         "en": "Amarasimha made a word book.",
+         "hi": "अमरसिंह ने शब्दों की किताब बनाई।"
+        }
+       ],
+       "why": {
+        "en": "Harishena, the court poet, wrote the Prayag prashasti.",
+        "hi": "दरबारी कवि हरिषेण ने प्रयाग प्रशस्ति लिखी।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which one is a book of words with the same meaning?",
+        "hi": "समान मतलब वाले शब्दों की किताब कौन-सी है?"
+       },
+       "options": [
+        {
+         "en": "Meghadutam",
+         "hi": "मेघदूतम्"
         },
         {
-         "en": "Faxian was a traveller who wrote about society.",
-         "hi": "फ़ाहियान यात्री था जिसने समाज के बारे में लिखा।"
+         "en": "Brihat Samhita",
+         "hi": "बृहत् संहिता"
+        },
+        {
+         "en": "Amarakosha",
+         "hi": "अमरकोश"
         }
-       ]
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "That is a poem.",
+         "hi": "वो कविता है।"
+        },
+        {
+         "en": "That is an encyclopaedia.",
+         "hi": "वो ज्ञानकोश है।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Amarasimha's Amarakosha lists Sanskrit words with the same meaning.",
+        "hi": "अमरसिंह का अमरकोश समान मतलब वाले संस्कृत शब्दों की सूची है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make three questions you would ask Āryabhaṭa or Varāhamihira if you met them.",
-      "hi": "आर्यभट या वराहमिहिर से मिल सको तो उनसे पूछने के तीन प्रश्न बनाओ।"
+      "en": "Match the last cards yourself: Faxian, Amarasimha and the Ayurveda texts.",
+      "hi": "आख़िरी कार्ड ख़ुद मिलाओ: फ़ाहियान, अमरसिंह और आयुर्वेद के ग्रंथ।"
      }
     }
    ]
@@ -469,19 +526,24 @@
   {
    "id": "c07-social_science-gees1-ch07-fields",
    "topic": "7.4",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
-    "en": "What did the Gupta age give us?",
-    "hi": "गुप्त युग ने हमें क्या दिया?"
+    "en": "Fields of Gupta-age achievement",
+    "hi": "गुप्त दौर की उपलब्धियों के क्षेत्र"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Each card is an achievement of the Gupta age. Tap its field.",
+     "hi": "हर कार्ड गुप्त दौर की एक उपलब्धि है। उसका क्षेत्र छुओ।"
+    },
     "bins": [
      {
       "id": "science",
       "label": {
-       "en": "Mathematics and astronomy",
+       "en": "Maths and astronomy",
        "hi": "गणित और खगोल"
       }
      },
@@ -510,7 +572,7 @@
       "id": "metal",
       "label": {
        "en": "Metalwork",
-       "hi": "धातु-कर्म"
+       "hi": "धातु का काम"
       }
      }
     ],
@@ -518,109 +580,121 @@
      {
       "id": "spin",
       "text": {
-       "en": "Earth spins on its axis",
-       "hi": "पृथ्वी अपनी धुरी पर घूमती है"
+       "en": "The Earth spins on its axis",
+       "hi": "धरती अपनी धुरी पर घूमती है"
       },
       "bin": "science",
       "why": {
-       "en": "This was said by Āryabhaṭa to explain day and night.",
-       "hi": "आर्यभट ने दिन-रात समझाने के लिए यह कहा।"
-      }
-     },
-     {
-      "id": "year",
-      "text": {
-       "en": "A year is nearly 365 days and 6 hours",
-       "hi": "वर्ष लगभग 365 दिन 6 घंटे का है"
-      },
-      "bin": "science",
-      "why": {
-       "en": "Āryabhaṭa gave the length of the year to within a few minutes of the modern value.",
-       "hi": "आर्यभट ने वर्ष की लंबाई आधुनिक मान से कुछ ही मिनट के अंतर पर बताई।"
+       "en": "Aryabhata said this to explain day and night.",
+       "hi": "आर्यभट ने दिन-रात समझाने के लिए ये कहा।"
       }
      },
      {
       "id": "meghaduta",
       "text": {
-       "en": "Meghadūtam, the Cloud Messenger",
-       "hi": "मेघदूतम्, बादल का संदेश"
+       "en": "Meghadutam, the cloud messenger",
+       "hi": "मेघदूतम्, बादल संदेशवाहक"
       },
       "bin": "lit",
       "why": {
-       "en": "A graceful Sanskrit poem by Kālidāsa.",
-       "hi": "कालिदास का सुंदर संस्कृत काव्य।"
-      }
-     },
-     {
-      "id": "puranas",
-      "text": {
-       "en": "Major Purāṇas were composed",
-       "hi": "प्रमुख पुराणों की रचना हुई"
-      },
-      "bin": "lit",
-      "why": {
-       "en": "Sanskrit literature flourished and many Purāṇas were composed.",
-       "hi": "संस्कृत साहित्य फला-फूला और कई पुराण रचे गए।"
+       "en": "A Sanskrit poem by Kalidasa.",
+       "hi": "कालिदास की संस्कृत कविता।"
       }
      },
      {
       "id": "charaka",
       "text": {
-       "en": "Charaka and Sushruta Saṃhitās",
-       "hi": "चरक और सुश्रुत संहिताएँ"
+       "en": "Texts of Charaka and Sushruta",
+       "hi": "चरक और सुश्रुत के ग्रंथ"
       },
       "bin": "med",
       "why": {
-       "en": "They list diseases, medicines and advanced surgery of the time.",
-       "hi": "वे रोगों, औषधियों और उस समय की उन्नत शल्य-चिकित्सा का वर्णन करती हैं।"
-      }
-     },
-     {
-      "id": "diet",
-      "text": {
-       "en": "Importance of diet and healing mind and body",
-       "hi": "आहार और मन-शरीर के स्वास्थ्य का महत्त्व"
-      },
-      "bin": "med",
-      "why": {
-       "en": "Ayurveda looks at the mind, body and nature together.",
-       "hi": "आयुर्वेद मन, शरीर और प्रकृति को साथ देखता है।"
+       "en": "They describe illnesses, medicines and surgery.",
+       "hi": "इनमें बीमारियों, दवाओं और सर्जरी का वर्णन है।"
       }
      },
      {
       "id": "ajanta",
       "text": {
-       "en": "Cave paintings at Ajanta",
-       "hi": "अजंता की गुफा-चित्रकला"
+       "en": "Wall paintings at Ajanta",
+       "hi": "अजंता के दीवार-चित्र"
       },
       "bin": "art",
       "why": {
-       "en": "Ajanta caves were carved with Gupta and Vakataka support.",
-       "hi": "अजंता की गुफाएँ गुप्त और वाकाटक संरक्षण में बनीं।"
-      }
-     },
-     {
-      "id": "sarnath",
-      "text": {
-       "en": "Buddha sculptures of Sarnath",
-       "hi": "सारनाथ की बुद्ध मूर्तियाँ"
-      },
-      "bin": "art",
-      "why": {
-       "en": "Sarnath was a major centre of Gupta sculpture.",
-       "hi": "सारनाथ गुप्त मूर्तिकला का प्रमुख केंद्र था।"
+       "en": "Many were painted in the 5th century under the Vakatakas.",
+       "hi": "कई 5वीं सदी में वाकाटकों के समय बने।"
       }
      },
      {
       "id": "pillar",
       "text": {
-       "en": "The Iron Pillar that does not rust",
-       "hi": "लौह स्तंभ जिसे जंग नहीं लगता"
+       "en": "The Iron Pillar that hardly rusts",
+       "hi": "लौह स्तंभ जिस पर मुश्किल से जंग लगता है"
       },
       "bin": "metal",
       "why": {
-       "en": "A thin protective layer on its surface keeps rust away; it shows skill with iron.",
-       "hi": "सतह की पतली सुरक्षात्मक परत जंग रोकती है; यह लोहे की कुशलता दिखाता है।"
+       "en": "A thin protective layer on its surface keeps rust away.",
+       "hi": "उसकी सतह पर एक पतली परत जंग को रोकती है।"
+      }
+     },
+     {
+      "id": "eclipse",
+      "text": {
+       "en": "Eclipses are shadows of the Earth and Moon",
+       "hi": "ग्रहण धरती और चाँद की परछाईं हैं"
+      },
+      "bin": "science",
+      "why": {
+       "en": "Aryabhata replaced an old story with a reason that can be checked.",
+       "hi": "आर्यभट ने पुरानी कहानी की जगह जाँची जा सकने वाली वजह दी।"
+      }
+     },
+     {
+      "id": "amara",
+      "text": {
+       "en": "The Amarakosha, a book of words",
+       "hi": "अमरकोश, शब्दों की किताब"
+      },
+      "bin": "lit",
+      "why": {
+       "en": "Amarasimha collected Sanskrit words with the same meaning.",
+       "hi": "अमरसिंह ने समान मतलब वाले संस्कृत शब्द इकट्ठा किए।"
+      }
+     },
+     {
+      "id": "deogarh",
+      "text": {
+       "en": "The stone temple at Deogarh",
+       "hi": "देवगढ़ का पत्थर का मंदिर"
+      },
+      "bin": "art",
+      "why": {
+       "en": "One of the earliest stone temples of India.",
+       "hi": "भारत के सबसे शुरुआती पत्थर के मंदिरों में से एक।"
+      }
+     },
+     {
+      "id": "dinara",
+      "text": {
+       "en": "Gold coins called dinaras",
+       "hi": "दीनार कहे जाने वाले सोने के सिक्के"
+      },
+      "bin": "metal",
+      "why": {
+       "en": "Skilled workers made fine gold coins in large numbers.",
+       "hi": "हुनरमंद कारीगरों ने बड़ी संख्या में बढ़िया सोने के सिक्के बनाए।"
+      }
+     },
+     {
+      "id": "plants",
+      "text": {
+       "en": "Medicines made from plants and minerals",
+       "hi": "पौधों और खनिजों से बनी दवाएँ"
+      },
+      "bin": "med",
+      "why": {
+       "en": "Ayurveda used medicines from nature.",
+       "hi": "आयुर्वेद में प्रकृति से बनी दवाएँ थीं।"
       }
      }
     ]
@@ -628,61 +702,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:spin",
-     "expect": "placed:spin",
+     "target": "bin:science",
+     "expect": "filed:spin",
      "say": {
-      "en": "Tap the Earth-spin card, then choose its field.",
-      "hi": "पृथ्वी के घूमने वाला कार्ड चुनो, फिर उसका क्षेत्र चुनो।"
+      "en": "\"The Earth spins on its axis\" is about the sky. File it under Maths and astronomy.",
+      "hi": "\"धरती अपनी धुरी पर घूमती है\" आसमान के बारे में है। इसे गणित और खगोल में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:lit",
+     "expect": "filed:meghaduta",
+     "say": {
+      "en": "The Meghadutam is a poem. File it under Literature.",
+      "hi": "मेघदूतम् एक कविता है। इसे साहित्य में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why has the Delhi Iron Pillar not rusted for 1,600 years?",
-      "hi": "दिल्ली का लौह स्तंभ 1,600 वर्षों में भी क्यों नहीं जंग खाया?"
+      "en": "Next card: the texts of Charaka and Sushruta. Which field?",
+      "hi": "अगला कार्ड: चरक और सुश्रुत के ग्रंथ। कौन-सा क्षेत्र?"
      },
      "options": [
       {
-       "id": "layer",
-       "en": "A thin protective layer formed on its surface",
-       "hi": "उसकी सतह पर एक पतली सुरक्षात्मक परत बन गई"
+       "id": "med",
+       "en": "Medicine",
+       "hi": "चिकित्सा"
       },
       {
-       "id": "paint",
-       "en": "It is painted every day",
-       "hi": "हर दिन उस पर रंग किया जाता है"
+       "id": "lit",
+       "en": "Literature",
+       "hi": "साहित्य"
       },
       {
-       "id": "gold",
-       "en": "It is made of gold",
-       "hi": "वह सोने का बना है"
+       "id": "metal",
+       "en": "Metalwork",
+       "hi": "धातु का काम"
       }
      ],
-     "answer": "layer"
+     "answer": "med"
     },
     {
      "kind": "do",
-     "target": "card:pillar",
-     "expect": "placed:pillar",
+     "target": "bin:med",
+     "expect": "filed:charaka",
      "say": {
-      "en": "Place the Iron Pillar card.",
-      "hi": "लौह स्तंभ वाला कार्ड रखो।"
+      "en": "File the Charaka and Sushruta texts under Medicine.",
+      "hi": "चरक और सुश्रुत के ग्रंथ चिकित्सा में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:art",
+     "expect": "filed:ajanta",
      "say": {
-      "en": "Place all the remaining cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "Ajanta's wall paintings: file them under Art and building.",
+      "hi": "अजंता के दीवार-चित्र: इन्हें कला और निर्माण में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:metal",
+     "expect": "filed:pillar",
+     "say": {
+      "en": "The Iron Pillar: file it under Metalwork.",
+      "hi": "लौह स्तंभ: इसे धातु के काम में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Peace and wealth under the Guptas let scholars, artists and craftsmen work with support. Mathematics, astronomy, poetry, medicine, sculpture, painting and metalwork all moved forward. Many ideas of that time are still part of life today.",
-      "hi": "गुप्तों के समय शांति और समृद्धि में विद्वानों, कलाकारों और शिल्पकारों को सहारा मिला। गणित, खगोल, काव्य, चिकित्सा, मूर्तिकला, चित्रकला और धातु-कर्म सब आगे बढ़े। उस समय के बहुत-से विचार आज भी जीवन का हिस्सा हैं।"
+      "en": "The Gupta age is called a classical age because people did lasting work in many fields at once: astronomy and maths, Sanskrit literature, medicine, painting and temple building, and fine metalwork.",
+      "hi": "गुप्त दौर को क्लासिकी दौर कहते हैं क्योंकि लोगों ने एक साथ कई क्षेत्रों में टिकाऊ काम किया: खगोल और गणित, संस्कृत साहित्य, चिकित्सा, चित्रकला और मंदिर निर्माण, और धातु का बढ़िया काम।"
      }
     },
     {
@@ -690,47 +782,83 @@
      "items": [
       {
        "q": {
-        "en": "Which texts are the foundation of Ayurveda?",
-        "hi": "आयुर्वेद का आधार कौन-से ग्रंथ हैं?"
+        "en": "The Deogarh temple belongs to which field?",
+        "hi": "देवगढ़ का मंदिर किस क्षेत्र का है?"
        },
        "options": [
         {
-         "en": "Charaka and Sushruta Saṃhitās",
-         "hi": "चरक और सुश्रुत संहिताएँ"
+         "en": "Literature",
+         "hi": "साहित्य"
         },
         {
-         "en": "Meghadūtam",
-         "hi": "मेघदूतम्"
+         "en": "Art and building",
+         "hi": "कला और निर्माण"
         },
         {
-         "en": "Bṛihat Saṃhitā",
-         "hi": "बृहत्संहिता"
+         "en": "Medicine",
+         "hi": "चिकित्सा"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "A temple is a building, not a book.",
+         "hi": "मंदिर इमारत है, किताब नहीं।"
+        },
+        "",
+        {
+         "en": "It is not about health.",
+         "hi": "ये सेहत के बारे में नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Deogarh has one of India's earliest stone temples.",
+        "hi": "देवगढ़ में भारत के सबसे शुरुआती पत्थर के मंदिरों में से एक है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which card shows skill with metal?",
+        "hi": "कौन-सा कार्ड धातु का हुनर दिखाता है?"
+       },
+       "options": [
+        {
+         "en": "Gold dinaras",
+         "hi": "सोने के दीनार"
+        },
+        {
+         "en": "The Amarakosha",
+         "hi": "अमरकोश"
+        },
+        {
+         "en": "Eclipses are shadows",
+         "hi": "ग्रहण परछाईं हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The Charaka Saṃhitā and Sushruta Saṃhitā were finalised in the Gupta period.",
-        "hi": "चरक संहिता और सुश्रुत संहिता को गुप्त काल में अंतिम रूप मिला।"
-       },
        "wrong": [
         "",
         {
-         "en": "Meghadūtam is a poem.",
-         "hi": "मेघदूतम् एक काव्य है।"
+         "en": "That is a book of words.",
+         "hi": "वो शब्दों की किताब है।"
         },
         {
-         "en": "Bṛihat Saṃhitā is Varāhamihira's encyclopedia on astronomy, weather and more.",
-         "hi": "बृहत्संहिता वराहमिहिर का खगोल, मौसम आदि पर विश्वकोश है।"
+         "en": "That is astronomy.",
+         "hi": "वो खगोल है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Fine gold coins needed skilled metalworkers.",
+        "hi": "बढ़िया सोने के सिक्कों के लिए हुनरमंद धातु कारीगर चाहिए थे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which of these gifts of the Gupta age do you still use or see today?",
-      "hi": "गुप्त युग की इन देनों में से कौन-सी आज भी तुम इस्तेमाल करते या देखते हो?"
+      "en": "Sort the remaining cards yourself, then press Start again and try to get every card right first time.",
+      "hi": "बाक़ी कार्ड ख़ुद छाँटो, फिर फिर से शुरू दबाओ और हर कार्ड पहली बार में सही करने की कोशिश करो।"
      }
     }
    ]
@@ -738,14 +866,19 @@
   {
    "id": "c07-social_science-gees1-ch07-rule",
    "topic": "7.2",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "How the Guptas kept their empire strong",
     "hi": "गुप्तों ने साम्राज्य को मज़बूत कैसे रखा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Each card is a fact about Gupta rule. Tap the tray that shows how it kept the empire strong.",
+     "hi": "हर कार्ड गुप्त राज की एक बात है। उस ट्रे को छुओ जो बताए कि इससे साम्राज्य कैसे मज़बूत रहा।"
+    },
     "bins": [
      {
       "id": "war",
@@ -758,14 +891,14 @@
       "id": "marry",
       "label": {
        "en": "Marriage alliances",
-       "hi": "विवाह-संबंध"
+       "hi": "शादी से रिश्ते"
       }
      },
      {
       "id": "admin",
       "label": {
-       "en": "Provinces and land grants",
-       "hi": "प्रांत और भूमि-अनुदान"
+       "en": "Provinces and land",
+       "hi": "प्रांत और ज़मीन"
       }
      }
     ],
@@ -773,85 +906,109 @@
      {
       "id": "samudra",
       "text": {
-       "en": "Samudragupta beat kings, who then paid tribute",
-       "hi": "समुद्रगुप्त ने राजाओं को हराया; वे कर देने लगे"
+       "en": "Samudragupta defeated kings, who then paid tribute",
+       "hi": "समुद्रगुप्त ने राजाओं को हराया, फिर वो कर देने लगे"
       },
       "bin": "war",
       "why": {
-       "en": "Defeated kings were often reinstated as tribute-paying rulers.",
-       "hi": "पराजित राजा अक्सर कर देने वाले शासक के रूप में बहाल होते थे।"
+       "en": "Many defeated kings kept their thrones but paid tribute.",
+       "hi": "कई हारे हुए राजाओं ने गद्दी रखी, पर कर दिया।"
       }
      },
      {
-      "id": "titles",
+      "id": "licchavi",
       "text": {
-       "en": "Rulers took titles like mahārājādhirāja",
-       "hi": "शासकों ने महाराजाधिराज जैसी उपाधियाँ लीं"
-      },
-      "bin": "war",
-      "why": {
-       "en": "Grand titles claimed supreme power over earlier simple titles.",
-       "hi": "भव्य उपाधियाँ पहले की सरल उपाधियों से ऊपर सर्वोच्च सत्ता का दावा करती थीं।"
-      }
-     },
-     {
-      "id": "vakataka",
-      "text": {
-       "en": "Prabhāvatī Gupta married a Vākāṭaka prince",
-       "hi": "प्रभावती गुप्ता का विवाह वाकाटक राजकुमार से हुआ"
+       "en": "Chandragupta I married a Licchavi princess",
+       "hi": "चंद्रगुप्त प्रथम ने लिच्छवि राजकुमारी से शादी की"
       },
       "bin": "marry",
       "why": {
-       "en": "A marriage tied the Guptas and their southern neighbours.",
-       "hi": "विवाह ने गुप्तों और उनके दक्षिणी पड़ोसियों को जोड़ा।"
-      }
-     },
-     {
-      "id": "regent",
-      "text": {
-       "en": "She ruled as regent and kept ties strong",
-       "hi": "उसने संरक्षिका बनकर संबंध मज़बूत रखे"
-      },
-      "bin": "marry",
-      "why": {
-       "en": "As regent she kept the Gupta–Vākāṭaka friendship firm.",
-       "hi": "संरक्षिका के रूप में उसने गुप्त-वाकाटक मित्रता दृढ़ रखी।"
+       "en": "The marriage brought the young dynasty a powerful ally.",
+       "hi": "इस शादी से नए राजवंश को एक ताक़तवर साथी मिला।"
       }
      },
      {
       "id": "provinces",
       "text": {
-       "en": "The empire was divided into provinces",
-       "hi": "साम्राज्य प्रांतों में बाँटा गया"
+       "en": "The empire was divided into bhuktis and vishayas",
+       "hi": "साम्राज्य भुक्तियों और विषयों में बँटा था"
       },
       "bin": "admin",
       "why": {
-       "en": "Dividing the empire made it easier to govern.",
-       "hi": "साम्राज्य को बाँटने से शासन करना आसान हुआ।"
+       "en": "Provinces and districts, each with officers, made a big empire easier to run.",
+       "hi": "अफ़सरों वाले प्रांतों और ज़िलों से बड़ा साम्राज्य चलाना आसान हुआ।"
+      }
+     },
+     {
+      "id": "shaka",
+      "text": {
+       "en": "Chandragupta II defeated the Shaka rulers of the west",
+       "hi": "चंद्रगुप्त द्वितीय ने पश्चिम के शक शासकों को हराया"
+      },
+      "bin": "war",
+      "why": {
+       "en": "This win gave the empire the western ports and their trade.",
+       "hi": "इस जीत से साम्राज्य को पश्चिमी बंदरगाह और उनका व्यापार मिला।"
+      }
+     },
+     {
+      "id": "vakataka",
+      "text": {
+       "en": "Prabhavati Gupta married a Vakataka king",
+       "hi": "प्रभावती गुप्ता की शादी वाकाटक राजा से हुई"
+      },
+      "bin": "marry",
+      "why": {
+       "en": "The marriage made the Vakatakas of the Deccan friendly neighbours.",
+       "hi": "इस शादी से दक्कन के वाकाटक दोस्त पड़ोसी बन गए।"
       }
      },
      {
       "id": "grants",
       "text": {
-       "en": "Land grants were recorded on copper plates",
-       "hi": "भूमि-अनुदान ताम्रपत्रों पर दर्ज होते थे"
+       "en": "Land grants were written on copper plates",
+       "hi": "भूमि दान ताम्रपत्रों पर लिखे जाते थे"
       },
       "bin": "admin",
       "why": {
-       "en": "Copper plates kept accurate records of grants to local leaders and priests.",
-       "hi": "ताम्रपत्र स्थानीय नेताओं और पुरोहितों को दिए अनुदानों का सही रिकॉर्ड रखते थे।"
+       "en": "Grants rewarded supporters, and copper plates kept a lasting record.",
+       "hi": "दान से समर्थकों को इनाम मिला, और ताम्रपत्रों पर पक्का रिकॉर्ड रहा।"
+      }
+     },
+     {
+      "id": "regent",
+      "text": {
+       "en": "Prabhavati Gupta ruled as regent for her young sons",
+       "hi": "प्रभावती गुप्ता ने छोटे बेटों की जगह संरक्षक बनकर राज किया"
+      },
+      "bin": "marry",
+      "why": {
+       "en": "As regent she kept the Gupta and Vakataka families close.",
+       "hi": "संरक्षक बनकर उसने गुप्त और वाकाटक परिवारों को क़रीब रखा।"
       }
      },
      {
       "id": "landtax",
       "text": {
-       "en": "Land tax was the main source of income",
-       "hi": "भूमि कर आय का मुख्य स्रोत था"
+       "en": "Farmers paid a share of the harvest as land revenue",
+       "hi": "किसान फ़सल का एक हिस्सा भूमि कर के रूप में देते थे"
       },
       "bin": "admin",
       "why": {
-       "en": "Taxes paid for the army, temples and scholars.",
-       "hi": "करों से सेना, मंदिरों और विद्वानों का ख़र्च चलता था।"
+       "en": "Land revenue was the main income of the state.",
+       "hi": "भूमि कर राज्य की मुख्य आमदनी थी।"
+      }
+     },
+     {
+      "id": "frontier",
+      "text": {
+       "en": "Frontier kingdoms like Kamarupa paid tribute",
+       "hi": "कामरूप जैसे सीमा के राज्य कर देते थे"
+      },
+      "bin": "war",
+      "why": {
+       "en": "Rulers at the edges accepted Gupta power and paid, instead of fighting.",
+       "hi": "किनारे के शासकों ने लड़ने की जगह गुप्त ताक़त मानी और कर दिया।"
       }
      }
     ]
@@ -859,61 +1016,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:samudra",
-     "expect": "placed:samudra",
+     "target": "bin:war",
+     "expect": "filed:samudra",
      "say": {
-      "en": "Tap the Samudragupta card and choose its group.",
-      "hi": "समुद्रगुप्त वाला कार्ड चुनो और उसका समूह चुनो।"
+      "en": "Samudragupta beat kings, who then paid him. That is War and tribute: tap it.",
+      "hi": "समुद्रगुप्त ने राजाओं को हराया, फिर उन्होंने उसे कर दिया। ये है युद्ध और कर: उसे छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What was the main source of income for the Guptas?",
-      "hi": "गुप्तों की आय का मुख्य स्रोत क्या था?"
+      "en": "Next card: Chandragupta I married a Licchavi princess. Which tray?",
+      "hi": "अगला कार्ड: चंद्रगुप्त प्रथम ने लिच्छवि राजकुमारी से शादी की। कौन-सी ट्रे?"
      },
      "options": [
       {
-       "id": "land",
-       "en": "Land tax",
-       "hi": "भूमि कर"
+       "id": "marry",
+       "en": "Marriage alliances",
+       "hi": "शादी से रिश्ते"
       },
       {
-       "id": "movie",
-       "en": "Cinema tickets",
-       "hi": "सिनेमा के टिकट"
+       "id": "war",
+       "en": "War and tribute",
+       "hi": "युद्ध और कर"
       },
       {
-       "id": "none",
-       "en": "No income",
-       "hi": "कोई आय नहीं"
+       "id": "admin",
+       "en": "Provinces and land",
+       "hi": "प्रांत और ज़मीन"
       }
      ],
-     "answer": "land"
+     "answer": "marry"
     },
     {
      "kind": "do",
-     "target": "card:vakataka",
-     "expect": "placed:vakataka",
+     "target": "bin:marry",
+     "expect": "filed:licchavi",
      "say": {
-      "en": "Place the Vākāṭaka marriage card.",
-      "hi": "वाकाटक विवाह वाला कार्ड रखो।"
+      "en": "Now file the Licchavi marriage under Marriage alliances.",
+      "hi": "अब लिच्छवि शादी को शादी से रिश्ते में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:admin",
+     "expect": "filed:provinces",
      "say": {
-      "en": "Place all other cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "Bhuktis and vishayas are provinces and districts: file it under Provinces and land.",
+      "hi": "भुक्ति और विषय प्रांत और ज़िले हैं: इसे प्रांत और ज़मीन में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:war",
+     "expect": "filed:shaka",
+     "say": {
+      "en": "A win over the Shakas: which tray? File it.",
+      "hi": "शकों पर जीत: कौन-सी ट्रे? इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:marry",
+     "expect": "filed:vakataka",
+     "say": {
+      "en": "Prabhavati Gupta's marriage to a Vakataka king: file it.",
+      "hi": "प्रभावती गुप्ता की वाकाटक राजा से शादी: इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Guptas used three ways to keep their empire together. They won wars but let defeated kings keep their thrones if they paid tribute. They made marriage alliances, such as the one with the Vākāṭakas. And they ran the empire through provinces and recorded land grants, collecting land tax to pay for it all.",
-      "hi": "गुप्तों ने साम्राज्य जोड़े रखने के तीन तरीक़े अपनाए। उन्होंने युद्ध जीते पर हारे हुए राजाओं को कर देने पर गद्दी पर रहने दिया। उन्होंने विवाह-संबंध बनाए, जैसे वाकाटकों के साथ। और उन्होंने प्रांतों और दर्ज भूमि-अनुदानों से साम्राज्य चलाया तथा भूमि कर से सबका ख़र्च चलाया।"
+      "en": "The Guptas did not rely on war alone. Wars brought tribute, marriages brought allies such as the Licchavis and Vakatakas, and provinces, land revenue and land grants kept the money and loyalty flowing.",
+      "hi": "गुप्त सिर्फ़ युद्ध पर नहीं टिके थे। युद्ध से कर आया, शादियों से लिच्छवि और वाकाटक जैसे साथी मिले, और प्रांतों, भूमि कर और भूमि दान से पैसा और वफ़ादारी बनी रही।"
      }
     },
     {
@@ -921,47 +1096,702 @@
      "items": [
       {
        "q": {
-        "en": "Why was Prabhāvatī Gupta's marriage important?",
-        "hi": "प्रभावती गुप्ता का विवाह महत्त्वपूर्ण क्यों था?"
+        "en": "Which of these built an alliance without war?",
+        "hi": "इनमें से किसने बिना युद्ध के दोस्ती बनाई?"
        },
        "options": [
         {
-         "en": "It joined the Guptas and Vākāṭakas as allies",
-         "hi": "इसने गुप्तों और वाकाटकों को मित्र बनाया"
+         "en": "Defeating the Shakas",
+         "hi": "शकों को हराना"
         },
         {
-         "en": "It started a war",
-         "hi": "इससे युद्ध शुरू हुआ"
+         "en": "A marriage with the Vakatakas",
+         "hi": "वाकाटकों से शादी"
         },
         {
-         "en": "It ended the Gupta Empire",
-         "hi": "इससे गुप्त साम्राज्य समाप्त हुआ"
+         "en": "Taking tribute from Kamarupa",
+         "hi": "कामरूप से कर लेना"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "That was a war.",
+         "hi": "वो युद्ध था।"
+        },
+        "",
+        {
+         "en": "Tribute came from the power of the army.",
+         "hi": "कर सेना की ताक़त से आता था।"
+        }
+       ],
+       "why": {
+        "en": "A marriage tied two ruling families together as allies.",
+        "hi": "शादी ने दो शासक परिवारों को साथी बनाकर जोड़ा।"
+       }
+      },
+      {
+       "q": {
+        "en": "What was the main income of the Gupta state?",
+        "hi": "गुप्त राज्य की मुख्य आमदनी क्या थी?"
+       },
+       "options": [
+        {
+         "en": "Land revenue from farmers",
+         "hi": "किसानों से भूमि कर"
+        },
+        {
+         "en": "Selling copper plates",
+         "hi": "ताम्रपत्र बेचना"
+        },
+        {
+         "en": "Tickets for travellers",
+         "hi": "यात्रियों के टिकट"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Matrimonial alliances made neighbours into friends.",
-        "hi": "विवाह-संबंध पड़ोसियों को मित्र बनाते थे।"
-       },
        "wrong": [
         "",
         {
-         "en": "It was a peaceful alliance, not a cause of war.",
-         "hi": "यह शांतिपूर्ण संधि थी, युद्ध का कारण नहीं।"
+         "en": "Copper plates were records, not things to sell.",
+         "hi": "ताम्रपत्र रिकॉर्ड थे, बेचने की चीज़ नहीं।"
         },
         {
-         "en": "The Gupta Empire ended later, after Huna attacks.",
-         "hi": "गुप्त साम्राज्य बाद में हूणों के हमलों से समाप्त हुआ।"
+         "en": "There were no such tickets.",
+         "hi": "ऐसे कोई टिकट नहीं थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Farmers paid a share of the harvest as land revenue.",
+        "hi": "किसान फ़सल का एक हिस्सा भूमि कर के रूप में देते थे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "List three ways a school principal could keep different classes working together peacefully, as a small empire.",
-      "hi": "प्रधानाचार्य अलग-अलग कक्षाओं को एक छोटे साम्राज्य की तरह शांति से साथ चलाने के तीन तरीक़े लिखो।"
+      "en": "Sort the last cards yourself. A wrong tray never moves the card, so read it again and try another.",
+      "hi": "आख़िरी कार्ड ख़ुद छाँटो। ग़लत ट्रे में कार्ड नहीं जाता, तो उसे फिर पढ़ो और दूसरी आज़माओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch07-faxian",
+   "topic": "7.3",
+   "template": "map",
+   "title": {
+    "en": "Faxian's route through India",
+    "hi": "भारत में फ़ाहियान का रास्ता"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "base": "india",
+    "layers": [
+     "historic:gupta",
+     "rivers"
+    ],
+    "show": [
+     "rivers"
+    ],
+    "task": "route",
+    "places": [
+     "taxila",
+     "mathura",
+     "shravasti",
+     "vaishali",
+     "pataliputra",
+     "rajagriha",
+     "sarnath"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Faxian walked from China across Central Asia. From which side did he most likely enter India?",
+      "hi": "फ़ाहियान चीन से मध्य एशिया पार करके पैदल आया। वो सबसे ज़्यादा किस तरफ़ से भारत आया होगा?"
+     },
+     "options": [
+      {
+       "id": "nw",
+       "en": "From the north-west",
+       "hi": "उत्तर-पश्चिम से"
+      },
+      {
+       "id": "s",
+       "en": "From the far south",
+       "hi": "सुदूर दक्षिण से"
+      },
+      {
+       "id": "e",
+       "en": "From the east coast",
+       "hi": "पूर्वी तट से"
+      }
+     ],
+     "answer": "nw"
+    },
+    {
+     "kind": "do",
+     "target": "place:taxila",
+     "expect": "located:taxila",
+     "say": {
+      "en": "Start at Taxila in the north-west, an old centre of learning.",
+      "hi": "उत्तर-पश्चिम में तक्षशिला से शुरू करो, जो पढ़ाई का पुराना केंद्र था।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mathura",
+     "expect": "located:mathura",
+     "say": {
+      "en": "Go on to Mathura, on the Yamuna, with many Buddhist monasteries in his time.",
+      "hi": "आगे यमुना पर मथुरा जाओ, जहाँ उसके समय बहुत से बौद्ध विहार थे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:shravasti",
+     "expect": "located:shravasti",
+     "say": {
+      "en": "Next, Shravasti, where the Buddha often stayed.",
+      "hi": "अगला, श्रावस्ती, जहाँ बुद्ध अक्सर रहे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:vaishali",
+     "expect": "located:vaishali",
+     "say": {
+      "en": "Then Vaishali, an old city of the Licchavis.",
+      "hi": "फिर वैशाली, लिच्छवियों का पुराना नगर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:pataliputra",
+     "expect": "located:pataliputra",
+     "say": {
+      "en": "Reach Pataliputra, the capital, where he stayed about three years and saw the free hospitals.",
+      "hi": "पाटलिपुत्र पहुँचो, राजधानी, जहाँ वो लगभग तीन साल रुका और मुफ़्त अस्पताल देखे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:rajagriha",
+     "expect": "located:rajagriha",
+     "say": {
+      "en": "Visit Rajagriha, an early capital with Buddhist sites.",
+      "hi": "राजगृह जाओ, एक पुरानी राजधानी जहाँ बौद्ध स्थान हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:sarnath",
+     "expect": "answered:right",
+     "say": {
+      "en": "End at Sarnath, where the Buddha gave his first teaching.",
+      "hi": "सारनाथ पर ख़त्म करो, जहाँ बुद्ध ने पहला उपदेश दिया।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Faxian came in from the north-west and travelled east along the Ganga plain, visiting places linked to the Buddha. He went home by sea, through Sri Lanka. His route shows that the Gupta heartland was the Ganga plain.",
+      "hi": "फ़ाहियान उत्तर-पश्चिम से आया और गंगा के मैदान में पूर्व की तरफ़ चला, बुद्ध से जुड़ी जगहों पर गया। वो श्रीलंका होते हुए समुद्र से घर लौटा। उसका रास्ता दिखाता है कि गुप्तों का मुख्य इलाक़ा गंगा का मैदान था।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why did Faxian visit these places?",
+        "hi": "फ़ाहियान इन जगहों पर क्यों गया?"
+       },
+       "options": [
+        {
+         "en": "They were linked to the Buddha and had Buddhist texts",
+         "hi": "वो बुद्ध से जुड़ी थीं और वहाँ बौद्ध ग्रंथ थे"
+        },
+        {
+         "en": "He was selling silk",
+         "hi": "वो रेशम बेच रहा था"
+        },
+        {
+         "en": "He was leading an army",
+         "hi": "वो सेना ले जा रहा था"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "He was a monk, not a trader.",
+         "hi": "वो भिक्षु था, व्यापारी नहीं।"
+        },
+        {
+         "en": "He came in peace, as a pilgrim.",
+         "hi": "वो शांति से, तीर्थयात्री की तरह आया।"
+        }
+       ],
+       "why": {
+        "en": "He came to see Buddhist places and to find and copy Buddhist texts.",
+        "hi": "वो बौद्ध जगहें देखने और बौद्ध ग्रंथ खोजकर उतारने आया था।"
+       }
+      },
+      {
+       "q": {
+        "en": "How did Faxian go home?",
+        "hi": "फ़ाहियान घर कैसे लौटा?"
+       },
+       "options": [
+        {
+         "en": "By sea, through Sri Lanka",
+         "hi": "समुद्र से, श्रीलंका होते हुए"
+        },
+        {
+         "en": "By train",
+         "hi": "ट्रेन से"
+        },
+        {
+         "en": "He never left India",
+         "hi": "वो भारत से कभी नहीं गया"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "There were no trains then.",
+         "hi": "तब ट्रेनें नहीं थीं।"
+        },
+        {
+         "en": "He did return home and wrote his account.",
+         "hi": "वो घर लौटा और अपना लेख लिखा।"
+        }
+       ],
+       "why": {
+        "en": "He sailed home by way of Sri Lanka.",
+        "hi": "वो श्रीलंका के रास्ते जहाज़ से घर गया।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and try the route in a different order. Watch how the total distance changes.",
+      "hi": "फिर से शुरू करो और दूसरे क्रम में रास्ता बनाओ। देखो कुल दूरी कैसे बदलती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch07-era",
+   "topic": "7.5",
+   "template": "timeline",
+   "title": {
+    "en": "The Gupta age in order",
+    "hi": "क्रम में गुप्त दौर"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "range": [
+     300,
+     600
+    ],
+    "task": "order",
+    "events": [
+     {
+      "id": "c1",
+      "year": 320,
+      "label": {
+       "en": "Chandragupta I takes a great title",
+       "hi": "चंद्रगुप्त प्रथम बड़ी उपाधि लेता है"
+      }
+     },
+     {
+      "id": "samudra",
+      "year": 335,
+      "label": {
+       "en": "Samudragupta begins to rule",
+       "hi": "समुद्रगुप्त का राज शुरू"
+      }
+     },
+     {
+      "id": "faxian",
+      "year": 399,
+      "label": {
+       "en": "Faxian sets out for India",
+       "hi": "फ़ाहियान भारत के लिए निकलता है"
+      }
+     },
+     {
+      "id": "huna",
+      "year": 458,
+      "label": {
+       "en": "Skandagupta holds back the Hunas",
+       "hi": "स्कंदगुप्त हूणों को रोकता है"
+      }
+     },
+     {
+      "id": "arya",
+      "year": 499,
+      "label": {
+       "en": "Aryabhata writes the Aryabhatiya",
+       "hi": "आर्यभट आर्यभटीय लिखते हैं"
+      }
+     },
+     {
+      "id": "end",
+      "year": 550,
+      "label": {
+       "en": "The empire has broken up",
+       "hi": "साम्राज्य बिखर चुका है"
+      }
+     }
+    ],
+    "prompt": {
+     "en": "Tap the events from the earliest to the latest, then check your order.",
+     "hi": "घटनाओं को सबसे पहले से सबसे बाद तक छुओ, फिर अपना क्रम जाँचो।"
+    }
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Did Aryabhata write the Aryabhatiya before or after Faxian's visit?",
+      "hi": "आर्यभट ने आर्यभटीय फ़ाहियान की यात्रा से पहले लिखी या बाद में?"
+     },
+     "options": [
+      {
+       "id": "after",
+       "en": "After, about a century later",
+       "hi": "बाद में, लगभग सौ साल बाद"
+      },
+      {
+       "id": "before",
+       "en": "Before",
+       "hi": "पहले"
+      },
+      {
+       "id": "same",
+       "en": "In the same year",
+       "hi": "उसी साल"
+      }
+     ],
+     "answer": "after"
+    },
+    {
+     "kind": "do",
+     "target": "event:c1",
+     "expect": "placed:c1",
+     "say": {
+      "en": "Start with the earliest: Chandragupta I, about 320 CE.",
+      "hi": "सबसे पहले वाले से शुरू करो: चंद्रगुप्त प्रथम, लगभग 320 ई.।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:samudra",
+     "expect": "placed:samudra",
+     "say": {
+      "en": "Next comes his son Samudragupta.",
+      "hi": "अगला उसका बेटा समुद्रगुप्त।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:faxian",
+     "expect": "placed:faxian",
+     "say": {
+      "en": "Then Faxian sets out, around 399 CE, in the time of Chandragupta II.",
+      "hi": "फिर फ़ाहियान लगभग 399 ई. में निकलता है, चंद्रगुप्त द्वितीय के समय।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:huna",
+     "expect": "placed:huna",
+     "say": {
+      "en": "Then the Huna attacks, held back by Skandagupta.",
+      "hi": "फिर हूणों के हमले, जिन्हें स्कंदगुप्त ने रोका।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:arya",
+     "expect": "placed:arya",
+     "say": {
+      "en": "Now Aryabhata's book of 499 CE.",
+      "hi": "अब आर्यभट की 499 ई. की किताब।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:end",
+     "expect": "placed:end",
+     "say": {
+      "en": "Last, the break-up of the empire, by about 550 CE.",
+      "hi": "आख़िर में साम्राज्य का बिखराव, लगभग 550 ई. तक।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "ordered",
+     "say": {
+      "en": "Check your order.",
+      "hi": "अपना क्रम जाँचो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The Gupta age lasted a little over two centuries. Strong kings built the empire in the 4th century; science and art went on growing even while Huna attacks began in the 5th; the empire broke up by about 550 CE. Most dates are approximate.",
+      "hi": "गुप्त दौर दो सदियों से थोड़ा ज़्यादा चला। चौथी सदी में ताक़तवर राजाओं ने साम्राज्य बनाया; 5वीं सदी में हूणों के हमले शुरू होने पर भी विज्ञान और कला बढ़ते रहे; लगभग 550 ई. तक साम्राज्य बिखर गया। ज़्यादातर तारीख़ें अंदाज़न हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "About how long after Chandragupta I did Aryabhata write his book?",
+        "hi": "चंद्रगुप्त प्रथम के लगभग कितने साल बाद आर्यभट ने अपनी किताब लिखी?"
+       },
+       "options": [
+        {
+         "en": "About 180 years",
+         "hi": "लगभग 180 साल"
+        },
+        {
+         "en": "About 18 years",
+         "hi": "लगभग 18 साल"
+        },
+        {
+         "en": "About 1,800 years",
+         "hi": "लगभग 1,800 साल"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Count again: 499 minus 320.",
+         "hi": "फिर गिनो: 499 में से 320 घटाओ।"
+        },
+        {
+         "en": "That is far too long.",
+         "hi": "ये बहुत ज़्यादा है।"
+        }
+       ],
+       "why": {
+        "en": "499 − 320 = 179, so about 180 years.",
+        "hi": "499 − 320 = 179, यानी लगभग 180 साल।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Press Start again and try ordering the events without the help of the steps.",
+      "hi": "फिर से शुरू दबाओ और स्टेप्स की मदद के बिना घटनाओं को क्रम में लगाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch07-neighbours",
+   "topic": "7.6",
+   "template": "map",
+   "title": {
+    "en": "Neighbours of the Guptas",
+    "hi": "गुप्तों के पड़ोसी"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "base": "india",
+    "layers": [
+     "historic:gupta",
+     "rivers"
+    ],
+    "show": [
+     "historic:gupta",
+     "rivers"
+    ],
+    "places": [
+     "kanchipuram",
+     "mamallapuram",
+     "guwahati"
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "place:pataliputra",
+     "expect": "located:pataliputra",
+     "say": {
+      "en": "Start at Pataliputra, the Gupta capital.",
+      "hi": "गुप्तों की राजधानी पाटलिपुत्र से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:ajanta",
+     "expect": "located:ajanta",
+     "say": {
+      "en": "Tap Ajanta in the Deccan, in the lands of the Vakatakas.",
+      "hi": "दक्कन में अजंता पर टैप करो, वाकाटकों की ज़मीन में।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The Pallava capital Kanchipuram is in which direction from Pataliputra?",
+      "hi": "पल्लवों की राजधानी कांचीपुरम पाटलिपुत्र से किस दिशा में है?"
+     },
+     "options": [
+      {
+       "id": "s",
+       "en": "Far to the south",
+       "hi": "दूर दक्षिण में"
+      },
+      {
+       "id": "n",
+       "en": "To the north",
+       "hi": "उत्तर में"
+      },
+      {
+       "id": "w",
+       "en": "Due west",
+       "hi": "सीधे पश्चिम में"
+      }
+     ],
+     "answer": "s"
+    },
+    {
+     "kind": "do",
+     "target": "place:kanchipuram",
+     "expect": "located:kanchipuram",
+     "say": {
+      "en": "Tap Kanchipuram, the Pallava capital and a centre of learning.",
+      "hi": "कांचीपुरम पर टैप करो, पल्लवों की राजधानी और ज्ञान का केंद्र।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mamallapuram",
+     "expect": "located:mamallapuram",
+     "say": {
+      "en": "Tap Mamallapuram on the coast, where later Pallava kings cut temples out of rock.",
+      "hi": "तट पर मामल्लपुरम पर टैप करो, जहाँ बाद के पल्लव राजाओं ने चट्टान काटकर मंदिर बनाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:guwahati",
+     "expect": "located:guwahati",
+     "say": {
+      "en": "Tap Guwahati in the Brahmaputra valley, the land of the Kamarupa kingdom.",
+      "hi": "ब्रह्मपुत्र घाटी में गुवाहाटी पर टैप करो, कामरूप राज्य की ज़मीन।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In the Gupta age India had many kingdoms. The Vakatakas of the Deccan were allies by marriage, the Pallavas ruled from Kanchipuram in the south, and Kamarupa in the Brahmaputra valley paid tribute but kept its own kings.",
+      "hi": "गुप्त दौर में भारत में कई राज्य थे। दक्कन के वाकाटक शादी से साथी थे, पल्लव दक्षिण में कांचीपुरम से राज करते थे, और ब्रह्मपुत्र घाटी का कामरूप कर देता था पर अपने राजा रखता था।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Kamarupa lay in which river valley?",
+        "hi": "कामरूप किस नदी की घाटी में था?"
+       },
+       "options": [
+        {
+         "en": "Brahmaputra",
+         "hi": "ब्रह्मपुत्र"
+        },
+        {
+         "en": "Kaveri",
+         "hi": "कावेरी"
+        },
+        {
+         "en": "Narmada",
+         "hi": "नर्मदा"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The Kaveri is in the far south.",
+         "hi": "कावेरी सुदूर दक्षिण में है।"
+        },
+        {
+         "en": "The Narmada is in central India.",
+         "hi": "नर्मदा मध्य भारत में है।"
+        }
+       ],
+       "why": {
+        "en": "Kamarupa was in the Brahmaputra valley of today's Assam.",
+        "hi": "कामरूप आज के असम की ब्रह्मपुत्र घाटी में था।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which neighbour was tied to the Guptas by marriage?",
+        "hi": "कौन-सा पड़ोसी शादी से गुप्तों से जुड़ा था?"
+       },
+       "options": [
+        {
+         "en": "The Pallavas",
+         "hi": "पल्लव"
+        },
+        {
+         "en": "The Vakatakas",
+         "hi": "वाकाटक"
+        },
+        {
+         "en": "Kamarupa",
+         "hi": "कामरूप"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "The Pallavas were in the far south; no such marriage is known.",
+         "hi": "पल्लव सुदूर दक्षिण में थे; ऐसी कोई शादी पता नहीं।"
+        },
+        "",
+        {
+         "en": "Kamarupa paid tribute.",
+         "hi": "कामरूप कर देता था।"
+        }
+       ],
+       "why": {
+        "en": "Prabhavati Gupta married a Vakataka king.",
+        "hi": "प्रभावती गुप्ता की शादी वाकाटक राजा से हुई।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the other places on the map and compare how far each is from Pataliputra.",
+      "hi": "नक्शे पर दूसरी जगहों पर टैप करो और देखो हर एक पाटलिपुत्र से कितनी दूर है।"
      }
     }
    ]

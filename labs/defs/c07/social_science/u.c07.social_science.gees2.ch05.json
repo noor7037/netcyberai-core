@@ -53,17 +53,16 @@
    "topic": "5.1",
    "template": "map",
    "title": {
-    "en": "Ports that welcomed new communities",
-    "hi": "वे बंदरगाह जिन्होंने नए समुदायों का स्वागत किया"
+    "en": "Where communities from afar made their homes",
+    "hi": "दूर से आए समुदायों ने कहाँ घर बनाए"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
     "layers": [
      "ports"
     ],
-    "task": "label",
     "places": [
      "kochi-port",
      "mumbai-port",
@@ -73,71 +72,66 @@
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "People who came to India by sea often settled near the coast, where ships and trade arrived.",
+      "hi": "जो लोग समुद्र के रास्ते भारत आए, वे अक्सर तट के पास बसे, जहाँ जहाज़ और व्यापार आते थे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:kochi-port",
+     "expect": "located:kochi-port",
+     "say": {
+      "en": "Tap Kochi. The Raja of Kochi gave land to a Jewish community, who built a synagogue there. Syriac Christians also lived on this Malabar coast.",
+      "hi": "कोच्चि को छुओ। कोच्चि के राजा ने एक यहूदी समुदाय को ज़मीन दी, जिसने वहाँ सिनेगॉग बनाया। सीरियाई ईसाई भी इसी मालाबार तट पर रहते थे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:mumbai-port",
+     "expect": "located:mumbai-port",
+     "say": {
+      "en": "Tap Mumbai. The Bene Israel settled on the nearby Konkan coast after a shipwreck.",
+      "hi": "मुंबई को छुओ। बेने इस्राएल पास के कोंकण तट पर एक जहाज़ टूटने के बाद बसे।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Many communities arrived by sea. Where on a map would you first look for them?",
-      "hi": "कई समुदाय समुद्र से आए। नक़्शे पर उन्हें पहले कहाँ ढूँढोगे?"
+      "en": "Armenian merchants came to trade. Would they choose busy port cities or quiet hill villages?",
+      "hi": "आर्मेनियाई व्यापारी व्यापार के लिए आए। वे व्यस्त बंदरगाह-नगर चुनते या शांत पहाड़ी गाँव?"
      },
      "options": [
       {
-       "id": "coast",
-       "en": "Along the coast",
-       "hi": "तट के किनारे"
+       "id": "ports",
+       "en": "Busy port cities",
+       "hi": "व्यस्त बंदरगाह-नगर"
       },
       {
-       "id": "desert",
-       "en": "Deep in the desert",
-       "hi": "रेगिस्तान के भीतर"
-      },
-      {
-       "id": "peak",
-       "en": "On mountain peaks",
-       "hi": "पर्वत की चोटियों पर"
+       "id": "hills",
+       "en": "Quiet hill villages",
+       "hi": "शांत पहाड़ी गाँव"
       }
      ],
-     "answer": "coast"
+     "answer": "ports"
     },
     {
      "kind": "do",
-     "target": "label:kochi-port",
-     "expect": "located:kochi-port",
-     "say": {
-      "en": "Label Kochi, where Jews and Syriac Christians settled.",
-      "hi": "कोच्चि का लेबल लगाओ, जहाँ यहूदी और सीरियाई ईसाई बसे।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:chennai-port",
-     "expect": "located:chennai-port",
-     "say": {
-      "en": "Now label Chennai, where Armenian merchants lived.",
-      "hi": "अब चेन्नई का लेबल लगाओ, जहाँ अर्मेनियाई व्यापारी रहे।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:kolkata-port",
+     "target": "place:kolkata-port",
      "expect": "located:kolkata-port",
      "say": {
-      "en": "Label Kolkata, another Armenian centre.",
-      "hi": "कोलकाता का लेबल लगाओ, जो अर्मेनियाई लोगों का दूसरा केंद्र था।"
+      "en": "Tap Kolkata, one of the cities where Armenians traded and built churches.",
+      "hi": "कोलकाता को छुओ, उन नगरों में से एक जहाँ आर्मेनियाई लोगों ने व्यापार किया और गिरजाघर बनाए।"
      }
     },
     {
      "kind": "do",
-     "target": "label:mumbai-port",
-     "expect": "labelled",
+     "target": "place:chennai-port",
+     "expect": "located:chennai-port",
      "say": {
-      "en": "Finish with Mumbai, near the Konkan coast of the Bene Israel.",
-      "hi": "मुंबई का लेबल लगाकर पूरा करो, जो बेने इस्राएल के कोंकण तट के पास है।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Ports on India's long coast welcomed ships from far lands. Jews and Syriac Christians settled near Kochi, the Bene Israel on the Konkan coast near Mumbai, Armenians in Kolkata and Chennai. Ports are places where cultures meet, trade and mix.",
-      "hi": "भारत के लंबे तट के बंदरगाहों ने दूर देशों से आए जहाज़ों का स्वागत किया। यहूदी और सीरियाई ईसाई कोच्चि के पास बसे, बेने इस्राएल मुंबई के पास कोंकण तट पर, अर्मेनियाई कोलकाता और चेन्नई में। बंदरगाह वे जगहें हैं जहाँ संस्कृतियाँ मिलती हैं, व्यापार करती हैं और घुलती-मिलती हैं।"
+      "en": "Tap Chennai, another home of Armenian merchants.",
+      "hi": "चेन्नई को छुओ, आर्मेनियाई व्यापारियों का एक और घर।"
      }
     },
     {
@@ -145,47 +139,47 @@
      "items": [
       {
        "q": {
-        "en": "Why did so many newcomers first settle near ports?",
-        "hi": "इतने नए लोग पहले बंदरगाहों के पास क्यों बसे?"
+        "en": "Why did many of these communities settle on the coast?",
+        "hi": "इनमें से कई समुदाय तट पर क्यों बसे?"
        },
        "options": [
         {
-         "en": "They arrived by ship and found trade and work there",
-         "hi": "वे जहाज़ से आए और वहाँ व्यापार और काम मिला"
+         "en": "They came by sea, and the coast had ports and trade",
+         "hi": "वे समुद्र से आए, और तट पर बंदरगाह और व्यापार थे"
         },
         {
-         "en": "Ports were deserted",
-         "hi": "बंदरगाह सुनसान थे"
+         "en": "The coast had no people",
+         "hi": "तट पर कोई लोग नहीं थे"
         },
         {
-         "en": "They disliked the sea",
-         "hi": "उन्हें समुद्र पसंद नहीं था"
+         "en": "They were not allowed inland",
+         "hi": "उन्हें अंदर जाने की इजाज़त नहीं थी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Ships landed at ports, which were also busy centres of trade.",
-        "hi": "जहाज़ बंदरगाहों पर उतरते थे, जो व्यापार के व्यस्त केंद्र भी थे।"
-       },
        "wrong": [
         "",
         {
-         "en": "Ports were busy, not deserted.",
-         "hi": "बंदरगाह व्यस्त थे, सुनसान नहीं।"
+         "en": "The coast was full of busy towns.",
+         "hi": "तट पर व्यस्त कस्बे थे।"
         },
         {
-         "en": "They crossed the sea on ships, so they did not dislike it.",
-         "hi": "वे जहाज़ों से समुद्र पार करके आए, इसलिए उन्हें उससे परहेज़ नहीं था।"
+         "en": "Local rulers welcomed them; many later moved inland too.",
+         "hi": "स्थानीय शासकों ने उनका स्वागत किया; बाद में कई अंदर भी गए।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Ships brought them to the coast, and port towns offered trade, work and welcome.",
+        "hi": "जहाज़ उन्हें तट पर लाए, और बंदरगाह-नगरों में व्यापार, काम और स्वागत मिला।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the ports layer on and off. Which other ports could have welcomed newcomers?",
-      "hi": "बंदरगाह वाली परत चालू-बंद करो। और कौन-से बंदरगाह नए लोगों का स्वागत कर सकते थे?"
+      "en": "Tap the other ports on both coasts.",
+      "hi": "दोनों तटों के दूसरे बंदरगाह छुओ।"
      }
     }
    ]
@@ -193,110 +187,136 @@
   {
    "id": "c07-social_science-gees2-ch05-milksugar",
    "topic": "5.2",
-   "template": "sequence",
+   "template": "scenario",
    "title": {
     "en": "The legend of milk and sugar",
     "hi": "दूध और चीनी की कथा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "sail",
-      "text": {
-       "en": "The Parsis sail across the Arabian Sea carrying their sacred fire",
-       "hi": "पारसी अपनी पवित्र अग्नि लेकर अरब सागर पार करते हैं"
-      }
-     },
-     {
-      "id": "ask",
-      "text": {
-       "en": "They reach Sanjān and ask Raja Jādi Rāṇā for a safe place to stay",
-       "hi": "वे संजान पहुँचते हैं और राजा जादी राणा से रहने के लिए सुरक्षित जगह माँगते हैं"
-      }
-     },
+    "setting": "Sanjān, on the coast of Gujarat",
+    "role": {
+     "en": "An elder of the Parsi travellers",
+     "hi": "पारसी यात्रियों के एक बुज़ुर्ग"
+    },
+    "scenes": [
      {
       "id": "jug",
       "text": {
-       "en": "The Raja shows a jug full of milk: the kingdom is full",
-       "hi": "राजा दूध से भरा जग दिखाते हैं: राज्य भरा हुआ है"
-      }
+       "en": "A well-known legend: your people have crossed the sea with their sacred fire and reached Sanjān. Raja Jādi Rāṇā shows you a jug filled to the brim with milk, as if to say, “My kingdom is already full.” How do you reply, without words?",
+       "hi": "एक जानी-मानी कथा: तुम्हारे लोग अपनी पवित्र अग्नि लेकर समुद्र पार करके संजान पहुँचे हैं। राजा जादी राणा तुम्हें दूध से लबालब भरा जग दिखाते हैं, मानो कह रहे हों, “मेरा राज्य पहले से भरा है।” तुम बिना बोले कैसे जवाब दोगे?"
+      },
+      "choices": [
+       {
+        "id": "sugar",
+        "text": {
+         "en": "Stir a spoon of sugar into the milk without spilling a drop",
+         "hi": "बिना एक बूँद गिराए दूध में एक चम्मच चीनी घोल दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The milk does not overflow; it only becomes sweeter. The Raja understands: you will blend in and sweeten his land. He gives your people a home.",
+         "hi": "दूध नहीं छलकता; बस मीठा हो जाता है। राजा समझ जाते हैं: तुम घुल-मिल जाओगे और उनके राज्य में मिठास भरोगे। वे तुम्हारे लोगों को घर देते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "pour",
+        "text": {
+         "en": "Pour more milk into the jug",
+         "hi": "जग में और दूध डाल दो"
+        },
+        "next": "again",
+        "feedback": {
+         "en": "The milk spills over. That shows the opposite of what you mean.",
+         "hi": "दूध छलक जाता है। इससे उलटा संदेश जाता है।"
+        },
+        "good": false
+       }
+      ]
      },
      {
-      "id": "sugar",
+      "id": "again",
       "text": {
-       "en": "A wise Parsi stirs sugar into the milk without spilling a drop",
-       "hi": "एक बुद्धिमान पारसी बिना एक बूँद गिराए दूध में चीनी घोलता है"
-      }
-     },
-     {
-      "id": "home",
-      "text": {
-       "en": "The Raja is pleased and gives them a place to live",
-       "hi": "राजा प्रसन्न होकर उन्हें रहने के लिए जगह देते हैं"
-      }
+       "en": "The Raja smiles and fills the jug again. You have one more try. What will you add that fits in without making it overflow?",
+       "hi": "राजा मुस्कुराकर जग फिर भर देते हैं। तुम्हारे पास एक और मौक़ा है। तुम ऐसा क्या मिलाओगे जो बिना छलके घुल जाए?"
+      },
+      "choices": [
+       {
+        "id": "sugar2",
+        "text": {
+         "en": "A spoon of sugar, stirred in gently",
+         "hi": "धीरे से घुली एक चम्मच चीनी"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Yes. Like sugar in milk, newcomers can add sweetness without crowding anyone out.",
+         "hi": "हाँ। दूध में चीनी की तरह, नए लोग किसी की जगह लिए बिना मिठास जोड़ सकते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "leave",
+        "text": {
+         "en": "Give up and sail away",
+         "hi": "हार मानकर लौट जाओ"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "The legend tells a happier story: the Parsis found a home and kept their faith alive.",
+         "hi": "कथा इससे ख़ुशी की कहानी बताती है: पारसियों को घर मिला और उनकी आस्था बनी रही।"
+        },
+        "good": false
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Parsis left Persia to keep their faith safe and reached the coast of Gujarat. A popular legend explains how they were welcomed.",
+      "hi": "पारसी अपनी आस्था को सुरक्षित रखने के लिए फ़ारस छोड़कर गुजरात के तट पर पहुँचे। एक प्रसिद्ध कथा बताती है कि उनका स्वागत कैसे हुआ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "What did the sugar dissolving in the milk mean in the story?",
-      "hi": "कथा में दूध में घुलती चीनी का क्या अर्थ था?"
+      "en": "How could you show a king, without words, that your people will not be a burden?",
+      "hi": "बिना शब्दों के राजा को कैसे दिखाओगे कि तुम्हारे लोग बोझ नहीं बनेंगे?"
      },
      "options": [
       {
-       "id": "mix",
-       "en": "The Parsis would mix in and sweeten the community without hurting it",
-       "hi": "पारसी समुदाय में घुल-मिलकर उसे मीठा बनाएँगे, बिना कोई नुक़सान किए"
+       "id": "sugar",
+       "en": "Stir sugar into the full jug",
+       "hi": "भरे जग में चीनी घोलो"
       },
       {
-       "id": "spill",
-       "en": "The Parsis would spill the milk",
-       "hi": "पारसी दूध गिरा देंगे"
-      },
-      {
-       "id": "none",
-       "en": "It meant nothing",
-       "hi": "इसका कोई अर्थ नहीं था"
+       "id": "pour",
+       "en": "Pour in more milk",
+       "hi": "और दूध डालो"
       }
      ],
-     "answer": "mix"
+     "answer": "sugar"
     },
     {
      "kind": "do",
-     "target": "item:sail",
-     "expect": "placed:sail",
+     "target": "choice:jug:sugar",
+     "expect": "chose:sugar",
      "say": {
-      "en": "Place the first step of the legend.",
-      "hi": "कथा का पहला चरण रखो।"
+      "en": "Make your choice.",
+      "hi": "अपना चुनाव करो।"
      }
     },
     {
      "kind": "do",
-     "target": "item:sugar",
-     "expect": "placed:sugar",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Place the wise Parsi's answer.",
-      "hi": "बुद्धिमान पारसी के उत्तर को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Fill the other places, then press Check.",
-      "hi": "बाक़ी जगहें भरो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "According to the legend, the Parsis came to Sanjān in Gujarat. The Raja showed a full jug of milk to say the kingdom could not take more people. A wise Parsi stirred sugar into the milk without spilling it, showing that they would blend in and sweeten the community. The Raja welcomed them. The Parsis have enriched India ever since, and their sacred fire still burns at Udvada.",
-      "hi": "कथा के अनुसार पारसी गुजरात के संजान पहुँचे। राजा ने भरा दूध का जग दिखाया, यानी राज्य में और लोग नहीं समा सकते। एक बुद्धिमान पारसी ने बिना गिराए दूध में चीनी घोल दी, जिसका अर्थ था कि वे घुल-मिलकर समुदाय को मीठा करेंगे। राजा ने उनका स्वागत किया। तब से पारसियों ने भारत को समृद्ध किया है, और उनकी पवित्र अग्नि आज भी उदवाड़ा में जलती है।"
+      "en": "Press Next to hear how the legend ends.",
+      "hi": "कथा का अंत सुनने के लिए आगे दबाओ।"
      }
     },
     {
@@ -304,47 +324,47 @@
      "items": [
       {
        "q": {
-        "en": "What does the story tell us about how newcomers can live with others?",
-        "hi": "यह कथा नए आने वालों के दूसरों के साथ रहने के बारे में क्या बताती है?"
+        "en": "What does the sugar stand for in the legend?",
+        "hi": "कथा में चीनी किसका प्रतीक है?"
        },
        "options": [
         {
-         "en": "They can add to the community and not take away from it",
-         "hi": "वे समुदाय में कुछ जोड़ सकते हैं, उसमें से कुछ छीने बिना"
+         "en": "Newcomers who blend in and add sweetness",
+         "hi": "नए लोग जो घुल-मिलकर मिठास जोड़ते हैं"
         },
         {
-         "en": "They must always stay separate",
-         "hi": "उन्हें हमेशा अलग रहना चाहिए"
+         "en": "Gold paid to the king",
+         "hi": "राजा को दिया गया सोना"
         },
         {
-         "en": "They should push others out",
-         "hi": "उन्हें दूसरों को हटाना चाहिए"
+         "en": "A warning of war",
+         "hi": "युद्ध की चेतावनी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Like sugar in milk, newcomers can blend in and make life sweeter for all.",
-        "hi": "दूध में चीनी की तरह, नए लोग घुल-मिलकर सबके जीवन को मीठा बना सकते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The story does not say they must stay separate; sugar mixes into the milk.",
-         "hi": "कथा नहीं कहती कि वे अलग रहें; चीनी तो दूध में घुल जाती है।"
+         "en": "No payment is part of the story.",
+         "hi": "कहानी में कोई भुगतान नहीं है।"
         },
         {
-         "en": "Sugar does not push the milk out. It blends in.",
-         "hi": "चीनी दूध को बाहर नहीं धकेलती। वह घुल जाती है।"
+         "en": "The story is about peace, not war.",
+         "hi": "कहानी शांति की है, युद्ध की नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Sugar dissolves without spilling the milk: the Parsis would live in peace and enrich the land.",
+        "hi": "चीनी दूध छलकाए बिना घुल जाती है: पारसी शांति से रहेंगे और राज्य को समृद्ध करेंगे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Act the legend with a friend, using a glass of milk and a spoon of sugar.",
-      "hi": "किसी मित्र के साथ एक गिलास दूध और एक चम्मच चीनी लेकर यह कथा अभिनीत करो।"
+      "en": "Play again and try pouring more milk.",
+      "hi": "फिर खेलो और और दूध डालकर देखो।"
      }
     }
    ]
@@ -352,196 +372,88 @@
   {
    "id": "c07-social_science-gees2-ch05-communities",
    "topic": "5.3",
-   "template": "match",
+   "template": "map",
    "title": {
-    "en": "Communities who made India home",
-    "hi": "वे समुदाय जिन्होंने भारत को घर बनाया"
+    "en": "Traders, Siddis, Armenians and Baha’is across India",
+    "hi": "पूरे भारत में व्यापारी, सिद्दी, आर्मेनियाई और बहाई"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "bene",
-      "left": {
-       "en": "Bene Israel",
-       "hi": "बेने इस्राएल"
-      },
-      "right": {
-       "en": "Settled on the Konkan coast after their ship was wrecked in a storm",
-       "hi": "तूफ़ान में जहाज़ टूटने के बाद कोंकण तट पर बसे"
-      },
-      "why": {
-       "en": "They became the largest Jewish community in India.",
-       "hi": "वे भारत का सबसे बड़ा यहूदी समुदाय बने।"
-      }
-     },
-     {
-      "id": "kochi",
-      "left": {
-       "en": "Jews of Kochi",
-       "hi": "कोच्चि के यहूदी"
-      },
-      "right": {
-       "en": "Given land by the Raja of Kochi, where they built a synagogue",
-       "hi": "कोच्चि के राजा से भूमि पाई, जहाँ उन्होंने सभा-गृह (सिनेगॉग) बनाया"
-      },
-      "why": {
-       "en": "They could practise their faith freely.",
-       "hi": "वे अपनी आस्था का पालन आज़ादी से कर सके।"
-      }
-     },
-     {
-      "id": "syriac",
-      "left": {
-       "en": "Syriac Christians",
-       "hi": "सीरियाई ईसाई"
-      },
-      "right": {
-       "en": "Came to the Malabar coast of Kerala to escape persecution in West Asia",
-       "hi": "पश्चिम एशिया में उत्पीड़न से बचने के लिए केरल के मालाबार तट पर आए"
-      },
-      "why": {
-       "en": "They are also called Syrian Christians.",
-       "hi": "इन्हें सीरियन ईसाई भी कहा जाता है।"
-      }
-     },
-     {
-      "id": "parsi",
-      "left": {
-       "en": "Parsis",
-       "hi": "पारसी"
-      },
-      "right": {
-       "en": "Reached Sanjān in Gujarat between the 8th and 10th centuries; their sacred fire burns at Udvada",
-       "hi": "आठवीं से दसवीं सदी के बीच गुजरात के संजान पहुँचे; उनकी पवित्र अग्नि उदवाड़ा में जलती है"
-      },
-      "why": {
-       "en": "They fled Persia after the Sassanid empire fell.",
-       "hi": "सासानी साम्राज्य के पतन के बाद वे फ़ारस से भागे।"
-      }
-     },
-     {
-      "id": "arab",
-      "left": {
-       "en": "Arab merchants",
-       "hi": "अरब व्यापारी"
-      },
-      "right": {
-       "en": "Came from the 7th century as peaceful traders; the Cheraman Juma Masjid is in Kerala",
-       "hi": "सातवीं सदी से शांतिपूर्ण व्यापारी बनकर आए; चेरामन जुमा मस्जिद केरल में है"
-      },
-      "why": {
-       "en": "They traded spices and married local women.",
-       "hi": "वे मसालों का व्यापार करते थे और स्थानीय महिलाओं से विवाह किया।"
-      }
-     },
-     {
-      "id": "siddi",
-      "left": {
-       "en": "Siddis",
-       "hi": "सिद्दी"
-      },
-      "right": {
-       "en": "Of African origin, now living in places like Karnataka and Gujarat, famous for their drum dance",
-       "hi": "अफ़्रीकी मूल के, अब कर्नाटक और गुजरात जैसी जगहों पर रहते हैं; ढोल-नृत्य के लिए प्रसिद्ध"
-      },
-      "why": {
-       "en": "They are recognised as a Scheduled Tribe.",
-       "hi": "उन्हें अनुसूचित जनजाति माना गया है।"
-      }
-     },
-     {
-      "id": "armenian",
-      "left": {
-       "en": "Armenians",
-       "hi": "अर्मेनियाई"
-      },
-      "right": {
-       "en": "Merchants who settled in Agra, Surat, Kolkata and Chennai",
-       "hi": "व्यापारी जो आगरा, सूरत, कोलकाता और चेन्नई में बसे"
-      },
-      "why": {
-       "en": "Akbar allowed them to build a church in Agra.",
-       "hi": "अकबर ने उन्हें आगरा में चर्च बनाने की अनुमति दी।"
-      }
-     },
-     {
-      "id": "tibetan",
-      "left": {
-       "en": "Tibetans",
-       "hi": "तिब्बती"
-      },
-      "right": {
-       "en": "Took refuge in India in 1959 with the Dalai Lama; settled in places like Dharamshala",
-       "hi": "1959 में दलाई लामा के साथ भारत में शरण ली; धर्मशाला जैसी जगहों पर बसे"
-      },
-      "why": {
-       "en": "India gave them homes, schools and monasteries.",
-       "hi": "भारत ने उन्हें घर, स्कूल और मठ दिए।"
-      }
-     }
+    "base": "india",
+    "layers": [
+     "states"
+    ],
+    "places": [
+     "kerala",
+     "karnataka",
+     "gujarat",
+     "west-bengal",
+     "delhi"
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:kerala",
+     "expect": "located:kerala",
+     "say": {
+      "en": "Tap Kerala. Arab merchants traded on this coast from early times; the Cheraman Juma Masjid at Kodungallur is among India’s oldest mosques.",
+      "hi": "केरल को छुओ। अरब व्यापारी बहुत पहले से इस तट पर व्यापार करते थे; कोडुंगल्लूर की चेरामन जुमा मस्जिद भारत की सबसे पुरानी मस्जिदों में से है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:karnataka",
+     "expect": "located:karnataka",
+     "say": {
+      "en": "Tap Karnataka. Siddis, whose ancestors came from East Africa, live here and in Gujarat.",
+      "hi": "कर्नाटक को छुओ। सिद्दी, जिनके पूर्वज पूर्वी अफ़्रीका से आए, यहाँ और गुजरात में रहते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:gujarat",
+     "expect": "located:gujarat",
+     "say": {
+      "en": "Tap Gujarat, home to Siddi villages and once to Armenian traders at Surat.",
+      "hi": "गुजरात को छुओ, जहाँ सिद्दी गाँव हैं और कभी सूरत में आर्मेनियाई व्यापारी थे।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which community came to India mainly as traders and not as refugees?",
-      "hi": "कौन-सा समुदाय मुख्यतः व्यापारी के रूप में आया, शरणार्थी के रूप में नहीं?"
+      "en": "Baha’is built a famous lotus-shaped temple open to people of all faiths. Which city is it in?",
+      "hi": "बहाई लोगों ने सभी आस्थाओं के लोगों के लिए खुला कमल के आकार का एक प्रसिद्ध मंदिर बनाया। यह किस शहर में है?"
      },
      "options": [
       {
-       "id": "arab",
-       "en": "Arab merchants",
-       "hi": "अरब व्यापारी"
+       "id": "delhi",
+       "en": "Delhi",
+       "hi": "दिल्ली"
       },
       {
-       "id": "tibetan",
-       "en": "Tibetans",
-       "hi": "तिब्बती"
-      },
-      {
-       "id": "parsi",
-       "en": "Parsis",
-       "hi": "पारसी"
+       "id": "kochi",
+       "en": "Kochi",
+       "hi": "कोच्चि"
       }
      ],
-     "answer": "arab"
+     "answer": "delhi"
     },
     {
      "kind": "do",
-     "target": "left:parsi",
-     "expect": "matched:parsi",
+     "target": "place:delhi",
+     "expect": "located:delhi",
      "say": {
-      "en": "Match the Parsis with their story.",
-      "hi": "पारसियों को उनकी कहानी से मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:tibetan",
-     "expect": "matched:tibetan",
-     "say": {
-      "en": "Now match the Tibetans.",
-      "hi": "अब तिब्बतियों को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Tap Delhi, where the Lotus Temple stands.",
+      "hi": "दिल्ली को छुओ, जहाँ कमल मंदिर है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Many communities have come to India over the centuries. Some, like the Jews, Syriac Christians, Parsis and Tibetans, came seeking safety. Others, like the Arab and Armenian merchants, came to trade. All of them became part of Indian life while keeping their own culture, and added to our diversity.",
-      "hi": "सदियों में कई समुदाय भारत आए। कुछ, जैसे यहूदी, सीरियाई ईसाई, पारसी और तिब्बती, सुरक्षा की खोज में आए। अन्य, जैसे अरब और अर्मेनियाई व्यापारी, व्यापार के लिए आए। सब भारतीय जीवन का हिस्सा बने और अपनी संस्कृति भी बनाए रखी, और हमारी विविधता बढ़ाई।"
+      "en": "These communities kept their own faiths and customs, and also became part of India’s life, food, music and trade.",
+      "hi": "इन समुदायों ने अपनी आस्थाएँ और रीति-रिवाज बनाए रखे, और भारत के जीवन, खान-पान, संगीत और व्यापार का हिस्सा भी बने।"
      }
     },
     {
@@ -549,47 +461,47 @@
      "items": [
       {
        "q": {
-        "en": "Why did Syriac Christians and Parsis come to India?",
-        "hi": "सीरियाई ईसाई और पारसी भारत क्यों आए?"
+        "en": "Where did the ancestors of the Siddis come from?",
+        "hi": "सिद्दियों के पूर्वज कहाँ से आए?"
        },
        "options": [
         {
-         "en": "To escape persecution in their homelands",
-         "hi": "अपने देशों में उत्पीड़न से बचने के लिए"
+         "en": "East Africa",
+         "hi": "पूर्वी अफ़्रीका"
         },
         {
-         "en": "To conquer India",
-         "hi": "भारत को जीतने के लिए"
+         "en": "Persia",
+         "hi": "फ़ारस"
         },
         {
-         "en": "To sell goods only",
-         "hi": "केवल सामान बेचने के लिए"
+         "en": "Tibet",
+         "hi": "तिब्बत"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "They sought a place where they could live and worship freely.",
-        "hi": "वे ऐसी जगह चाहते थे जहाँ आज़ादी से रहें और उपासना कर सकें।"
-       },
        "wrong": [
         "",
         {
-         "en": "They came as settlers seeking shelter, not as conquerors.",
-         "hi": "वे शरण चाहने वाले बसने आए थे, विजेता बनकर नहीं।"
+         "en": "Parsis and Baha’is came from Persia.",
+         "hi": "पारसी और बहाई फ़ारस से आए।"
         },
         {
-         "en": "Trade was the reason for Arab and Armenian merchants, not for these two.",
-         "hi": "व्यापार अरब और अर्मेनियाई व्यापारियों का कारण था, इन दोनों का नहीं।"
+         "en": "Tibetans came from Tibet in 1959.",
+         "hi": "तिब्बती 1959 में तिब्बत से आए।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Siddis trace their roots to East Africa and have lived in India for centuries.",
+        "hi": "सिद्दियों की जड़ें पूर्वी अफ़्रीका में हैं और वे सदियों से भारत में रहते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask your family whether any neighbour or friend belongs to a community that came from afar. What food or festival can you share with them?",
-      "hi": "अपने परिवार से पूछो कि क्या कोई पड़ोसी या मित्र किसी ऐसे समुदाय से है जो दूर से आया। उनके साथ कौन-सा भोजन या त्योहार साझा कर सकते हो?"
+      "en": "Tap West Bengal too, where Armenians built a church in Kolkata.",
+      "hi": "पश्चिम बंगाल भी छुओ, जहाँ आर्मेनियाई लोगों ने कोलकाता में गिरजाघर बनाया।"
      }
     }
    ]
@@ -597,194 +509,136 @@
   {
    "id": "c07-social_science-gees2-ch05-why",
    "topic": "5.4",
-   "template": "sort",
+   "template": "scenario",
    "title": {
-    "en": "Safety or trade? Why people came",
-    "hi": "सुरक्षा या व्यापार? लोग क्यों आए"
+    "en": "Giving shelter: the Polish children and the Tibetans",
+    "hi": "शरण देना: पोलैंड के बच्चे और तिब्बती"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "setting": "Nawanagar, Gujarat, 1942",
+    "role": {
+     "en": "An adviser at the court of Nawanagar",
+     "hi": "नवानगर के दरबार का एक सलाहकार"
+    },
+    "scenes": [
      {
-      "id": "safe",
-      "label": {
-       "en": "They came to find safety",
-       "hi": "वे सुरक्षा की खोज में आए"
-      }
+      "id": "ship",
+      "text": {
+       "en": "It is 1942, during the Second World War. Hundreds of Polish children who have lost their families and homes need a safe place. The Jam Sahib of Nawanagar asks your advice. What do you say?",
+       "hi": "यह 1942 है, दूसरे विश्व युद्ध का समय। पोलैंड के सैकड़ों बच्चे, जिनके परिवार और घर छिन गए हैं, सुरक्षित जगह चाहते हैं। नवानगर के जाम साहब तुमसे सलाह माँगते हैं। तुम क्या कहोगे?"
+      },
+      "choices": [
+       {
+        "id": "welcome",
+        "text": {
+         "en": "Welcome them and build them a camp with schools and care",
+         "hi": "उनका स्वागत करो और स्कूल और देखभाल वाला शिविर बनाओ"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "This is what happened. The Jam Sahib set up a camp at Balachadi near Jamnagar and told the children to think of him as their father.",
+         "hi": "यही हुआ। जाम साहब ने जामनगर के पास बालाचडी में शिविर बनाया और बच्चों से कहा कि वे उन्हें अपना पिता मानें।"
+        },
+        "good": true
+       },
+       {
+        "id": "unsure",
+        "text": {
+         "en": "Say it is not our problem",
+         "hi": "कहो कि यह हमारी समस्या नहीं है"
+        },
+        "next": "later",
+        "feedback": {
+         "en": "Turning away children in danger goes against the value of treating guests and the needy with care.",
+         "hi": "ख़तरे में पड़े बच्चों को लौटाना मेहमानों और ज़रूरतमंदों की देखभाल के मूल्य के ख़िलाफ़ है।"
+        },
+        "good": false
+       }
+      ]
      },
      {
-      "id": "trade",
-      "label": {
-       "en": "They came for trade or work",
-       "hi": "वे व्यापार या काम के लिए आए"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "parsis",
+      "id": "later",
       "text": {
-       "en": "Parsis leaving Persia",
-       "hi": "फ़ारस छोड़कर आए पारसी"
+       "en": "Many years later, in 1959, thousands of Tibetans cross the Himalaya with the Dalai Lama, seeking safety. What should India do?",
+       "hi": "कई साल बाद, 1959 में, हज़ारों तिब्बती दलाई लामा के साथ सुरक्षा की तलाश में हिमालय पार करते हैं। भारत को क्या करना चाहिए?"
       },
-      "bin": "safe",
-      "why": {
-       "en": "They fled forced conversions and the destruction of their fire temples.",
-       "hi": "वे ज़बरन धर्मांतरण और अग्नि-मंदिरों के विनाश से भागे।"
-      }
-     },
-     {
-      "id": "kochijews",
-      "text": {
-       "en": "Jews who settled near Kochi",
-       "hi": "कोच्चि के पास बसे यहूदी"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "Facing persecution in other lands, they found a safe haven.",
-       "hi": "दूसरे देशों में उत्पीड़न से वे सुरक्षित ठिकाने पर पहुँचे।"
-      }
-     },
-     {
-      "id": "syriacs",
-      "text": {
-       "en": "Syriac Christians on the Malabar coast",
-       "hi": "मालाबार तट के सीरियाई ईसाई"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "They travelled east to escape persecution.",
-       "hi": "वे उत्पीड़न से बचने के लिए पूर्व की ओर आए।"
-      }
-     },
-     {
-      "id": "bahai",
-      "text": {
-       "en": "Baha'is from Persia",
-       "hi": "फ़ारस से आए बहाई"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "Some Baha'is looked for safer places and came to India.",
-       "hi": "कुछ बहाई सुरक्षित जगहें खोज रहे थे और भारत आए।"
-      }
-     },
-     {
-      "id": "tibetans",
-      "text": {
-       "en": "Tibetans with the Dalai Lama in 1959",
-       "hi": "1959 में दलाई लामा के साथ तिब्बती"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "India granted them asylum.",
-       "hi": "भारत ने उन्हें शरण दी।"
-      }
-     },
-     {
-      "id": "polish",
-      "text": {
-       "en": "Polish orphans rescued in the Second World War",
-       "hi": "द्वितीय विश्व युद्ध में बचाए गए पोलिश अनाथ बच्चे"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "The Maharaja of Nawanagar gave them food and a safe home.",
-       "hi": "नवानगर के महाराजा ने उन्हें भोजन और सुरक्षित घर दिया।"
-      }
-     },
-     {
-      "id": "arabs",
-      "text": {
-       "en": "Arab traders on the western coast",
-       "hi": "पश्चिमी तट पर अरब व्यापारी"
-      },
-      "bin": "trade",
-      "why": {
-       "en": "They came to trade in spices and other goods.",
-       "hi": "वे मसालों और दूसरे सामान के व्यापार के लिए आए।"
-      }
-     },
-     {
-      "id": "armmerch",
-      "text": {
-       "en": "Armenian merchants in Chennai",
-       "hi": "चेन्नई के अर्मेनियाई व्यापारी"
-      },
-      "bin": "trade",
-      "why": {
-       "en": "They traded silk, spices and precious stones.",
-       "hi": "वे रेशम, मसालों और कीमती पत्थरों का व्यापार करते थे।"
-      }
-     },
-     {
-      "id": "armmughal",
-      "text": {
-       "en": "Armenians serving the Mughal court",
-       "hi": "मुग़ल दरबार में सेवा करने वाले अर्मेनियाई"
-      },
-      "bin": "trade",
-      "why": {
-       "en": "They found work and patronage under the Mughals.",
-       "hi": "उन्हें मुग़लों के अधीन काम और संरक्षण मिला।"
-      }
+      "choices": [
+       {
+        "id": "settle",
+        "text": {
+         "en": "Give them places to live and keep their culture",
+         "hi": "उन्हें रहने की जगह दो और उनकी संस्कृति बचाने दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "India did this. Tibetans settled in places like Dharamshala in Himachal Pradesh and Bylakuppe in Karnataka.",
+         "hi": "भारत ने यही किया। तिब्बती हिमाचल प्रदेश के धर्मशाला और कर्नाटक के बायलाकुप्पे जैसी जगहों पर बसे।"
+        },
+        "good": true
+       },
+       {
+        "id": "refuse",
+        "text": {
+         "en": "Send them back",
+         "hi": "उन्हें वापस भेज दो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "India chose to give shelter instead.",
+         "hi": "भारत ने इसके बजाय शरण देना चुना।"
+        },
+        "good": false
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Some people came to India for trade or work. Others came to escape danger and find safety.",
+      "hi": "कुछ लोग व्यापार या काम के लिए भारत आए। दूसरे ख़तरे से बचने और सुरक्षा पाने आए।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "The Dalai Lama came to India in 1959. Did he come for trade or for safety?",
-      "hi": "दलाई लामा 1959 में भारत आए। वे व्यापार के लिए आए या सुरक्षा के लिए?"
+      "en": "Children have lost their homes in a war far away. What would a good ruler do?",
+      "hi": "दूर किसी युद्ध में बच्चों के घर छिन गए हैं। एक अच्छा शासक क्या करेगा?"
      },
      "options": [
       {
-       "id": "safe",
-       "en": "For safety",
-       "hi": "सुरक्षा के लिए"
+       "id": "help",
+       "en": "Give them shelter and care",
+       "hi": "उन्हें शरण और देखभाल दे"
       },
       {
-       "id": "trade",
-       "en": "For trade",
-       "hi": "व्यापार के लिए"
+       "id": "ignore",
+       "en": "Ignore them",
+       "hi": "उन्हें अनदेखा करे"
       }
      ],
-     "answer": "safe"
+     "answer": "help"
     },
     {
      "kind": "do",
-     "target": "card:tibetans",
-     "expect": "correct:tibetans",
+     "target": "choice:ship:welcome",
+     "expect": "chose:welcome",
      "say": {
-      "en": "Place the Tibetans in the right group.",
-      "hi": "तिब्बतियों को सही समूह में रखो।"
+      "en": "Give the Jam Sahib your advice.",
+      "hi": "जाम साहब को अपनी सलाह दो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:arabs",
-     "expect": "correct:arabs",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Now place the Arab traders.",
-      "hi": "अब अरब व्यापारियों को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Many people who came to India were fleeing danger: Jews, Syriac Christians, Parsis, Baha'is, Tibetans and even orphaned Polish children. India welcomed them and gave them room to live and worship. Traders such as Arab and Armenian merchants came for business and often settled too.",
-      "hi": "भारत आने वाले बहुत-से लोग संकट से भाग रहे थे: यहूदी, सीरियाई ईसाई, पारसी, बहाई, तिब्बती और पोलैंड के अनाथ बच्चे भी। भारत ने उनका स्वागत किया और रहने व उपासना की जगह दी। अरब और अर्मेनियाई जैसे व्यापारी कारोबार के लिए आए और अक्सर यहीं बस गए।"
+      "en": "Press Next to see what happened.",
+      "hi": "देखो क्या हुआ, आगे दबाओ।"
      }
     },
     {
@@ -792,47 +646,47 @@
      "items": [
       {
        "q": {
-        "en": "Which person helped about a thousand Polish children during the Second World War?",
-        "hi": "द्वितीय विश्व युद्ध में लगभग एक हज़ार पोलिश बच्चों की मदद किसने की?"
+        "en": "Why did the Tibetans come to India in 1959?",
+        "hi": "तिब्बती 1959 में भारत क्यों आए?"
        },
        "options": [
         {
-         "en": "Digvijaysinhji Ranjitsinhji, Maharaja of Nawanagar (Jamnagar)",
-         "hi": "दिग्विजयसिंहजी रणजीतसिंहजी, नवानगर (जामनगर) के महाराजा"
+         "en": "To find safety",
+         "hi": "सुरक्षा पाने के लिए"
         },
         {
-         "en": "Akbar, the Mughal emperor",
-         "hi": "अकबर, मुग़ल बादशाह"
+         "en": "To trade spices",
+         "hi": "मसालों के व्यापार के लिए"
         },
         {
-         "en": "The Raja of Kochi",
-         "hi": "कोच्चि के राजा"
+         "en": "To join an army",
+         "hi": "सेना में भर्ती होने के लिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He saved around a thousand orphans between 1942 and 1946.",
-        "hi": "उन्होंने 1942 से 1946 के बीच लगभग एक हज़ार अनाथ बच्चों को बचाया।"
-       },
        "wrong": [
         "",
         {
-         "en": "Akbar is remembered for letting Armenians build a church in Agra.",
-         "hi": "अकबर को आगरा में अर्मेनियाई चर्च की अनुमति के लिए याद किया जाता है।"
+         "en": "Arab traders came for spices; the Tibetans came for safety.",
+         "hi": "मसालों के लिए अरब व्यापारी आए; तिब्बती सुरक्षा के लिए आए।"
         },
         {
-         "en": "The Raja of Kochi gave land to the Jews, a different story.",
-         "hi": "कोच्चि के राजा ने यहूदियों को भूमि दी, यह अलग कहानी है।"
+         "en": "They came as refugees, not soldiers.",
+         "hi": "वे शरणार्थी बनकर आए, सैनिक नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "They left Tibet with the Dalai Lama to find safety, and India gave them a home.",
+        "hi": "वे सुरक्षा के लिए दलाई लामा के साथ तिब्बत छोड़कर आए, और भारत ने उन्हें घर दिया।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find the Good Maharaja Square in Warsaw on a map. Why do the Poles still honour him?",
-      "hi": "वारसा में गुड महाराजा चौक को नक़्शे पर ढूँढो। पोलैंड के लोग आज भी उनका सम्मान क्यों करते हैं?"
+      "en": "Play again and take the other path.",
+      "hi": "फिर खेलो और दूसरा रास्ता लो।"
      }
     }
    ]
@@ -840,131 +694,136 @@
   {
    "id": "c07-social_science-gees2-ch05-values",
    "topic": "5.5",
-   "template": "match",
+   "template": "scenario",
    "title": {
-    "en": "Sayings that welcome the world",
-    "hi": "दुनिया का स्वागत करने वाली उक्तियाँ"
+    "en": "“The whole world is family” in your classroom",
+    "hi": "तुम्हारी कक्षा में “पूरी दुनिया एक परिवार”"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "setting": "school",
+    "role": {
+     "en": "A student in Class 7",
+     "hi": "कक्षा 7 का एक विद्यार्थी"
+    },
+    "scenes": [
      {
-      "id": "vasudha",
-      "left": {
-       "en": "Vasudhaiva kutumbakam",
-       "hi": "वसुधैव कुटुम्बकम्"
+      "id": "arrive",
+      "text": {
+       "en": "A new student, Zoya, has joined your class from another state. She speaks a different language at home and brings food you have never tasted. What do you do?",
+       "hi": "दूसरे राज्य से एक नई विद्यार्थी, ज़ोया, तुम्हारी कक्षा में आई है। वह घर पर दूसरी भाषा बोलती है और ऐसा खाना लाती है जो तुमने कभी नहीं चखा। तुम क्या करोगे?"
       },
-      "right": {
-       "en": "The whole world is one family",
-       "hi": "पूरी दुनिया एक परिवार है"
-      },
-      "why": {
-       "en": "The idea has been practised for millennia.",
-       "hi": "यह विचार सहस्राब्दियों से अपनाया गया है।"
-      }
+      "choices": [
+       {
+        "id": "welcome",
+        "text": {
+         "en": "Welcome her, sit with her and ask about her home",
+         "hi": "उसका स्वागत करो, उसके साथ बैठो और उसके घर के बारे में पूछो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Wonderful. You treated her like family, just as “Vasudhaiva kutumbakam” (the world is one family) teaches.",
+         "hi": "बहुत बढ़िया। तुमने उसे परिवार जैसा माना, जैसा “वसुधैव कुटुम्बकम्” (दुनिया एक परिवार है) सिखाता है।"
+        },
+        "good": true
+       },
+       {
+        "id": "tease",
+        "text": {
+         "en": "Laugh at her accent with your friends",
+         "hi": "दोस्तों के साथ उसके लहजे पर हँसो"
+        },
+        "next": "lunch",
+        "feedback": {
+         "en": "That would hurt her. Think how you would feel in a new place.",
+         "hi": "इससे उसे दुख होगा। सोचो, नई जगह पर तुम्हें कैसा लगता।"
+        },
+        "good": false
+       }
+      ]
      },
      {
-      "id": "atithi",
-      "left": {
-       "en": "Atithi devo bhava",
-       "hi": "अतिथि देवो भव"
+      "id": "lunch",
+      "text": {
+       "en": "At lunch Zoya sits alone. You feel sorry about earlier. What now?",
+       "hi": "खाने के समय ज़ोया अकेली बैठी है। तुम्हें पहले वाली बात पर अफ़सोस है। अब क्या करोगे?"
       },
-      "right": {
-       "en": "A guest is like God",
-       "hi": "अतिथि देवता के समान है"
-      },
-      "why": {
-       "en": "It teaches us to welcome guests with respect.",
-       "hi": "यह अतिथियों का आदर से स्वागत करना सिखाता है।"
-      }
-     },
-     {
-      "id": "sarve",
-      "left": {
-       "en": "Sarve bhavantu sukhinah",
-       "hi": "सर्वे भवन्तु सुखिनः"
-      },
-      "right": {
-       "en": "May all beings be happy",
-       "hi": "सभी प्राणी सुखी हों"
-      },
-      "why": {
-       "en": "It wishes well for every living creature.",
-       "hi": "यह हर जीव का भला चाहता है।"
-      }
-     },
-     {
-      "id": "metta",
-      "left": {
-       "en": "Karaṇīya Mettā Sutta",
-       "hi": "करणीय मेत्त सुत्त"
-      },
-      "right": {
-       "en": "Cherish all beings with a boundless heart, like a mother with her only child",
-       "hi": "सभी प्राणियों को असीम हृदय से चाहो, जैसे माँ अपने इकलौते बच्चे को"
-      },
-      "why": {
-       "en": "It is the Buddha's words on loving-kindness.",
-       "hi": "यह करुणा और मैत्री पर बुद्ध के वचन हैं।"
-      }
+      "choices": [
+       {
+        "id": "sorry",
+        "text": {
+         "en": "Say sorry, share your lunch and learn a word in her language",
+         "hi": "माफ़ी माँगो, अपना खाना बाँटो और उसकी भाषा का एक शब्द सीखो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Kind and brave. Mistakes can be made right with respect.",
+         "hi": "दयालु और हिम्मत वाला काम। ग़लती को सम्मान से सुधारा जा सकता है।"
+        },
+        "good": true
+       },
+       {
+        "id": "away",
+        "text": {
+         "en": "Stay away; it is not your business",
+         "hi": "दूर रहो; यह तुम्हारा काम नहीं"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "A small kind act could have made her feel at home.",
+         "hi": "एक छोटा-सा दयालु काम उसे अपनापन दे सकता था।"
+        },
+        "good": false
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Old Indian sayings such as “Vasudhaiva kutumbakam” (the world is one family) and “Atithi devo bhava” (a guest is like God) teach us to welcome others.",
+      "hi": "“वसुधैव कुटुम्बकम्” (दुनिया एक परिवार है) और “अतिथि देवो भव” (अतिथि देवता के समान है) जैसी पुरानी भारतीय सीखें हमें दूसरों का स्वागत करना सिखाती हैं।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which phrase calls the whole world a family?",
-      "hi": "कौन-सा वाक्यांश पूरी दुनिया को परिवार कहता है?"
+      "en": "A newcomer feels shy in your class. What would make her feel at home?",
+      "hi": "एक नई विद्यार्थी तुम्हारी कक्षा में झिझक रही है। किस बात से उसे अपनापन लगेगा?"
      },
      "options": [
       {
-       "id": "vasudha",
-       "en": "Vasudhaiva kutumbakam",
-       "hi": "वसुधैव कुटुम्बकम्"
+       "id": "welcome",
+       "en": "Being welcomed and asked about her home",
+       "hi": "स्वागत और उसके घर के बारे में बात"
       },
       {
-       "id": "atithi",
-       "en": "Atithi devo bhava",
-       "hi": "अतिथि देवो भव"
+       "id": "quiet",
+       "en": "Being left alone",
+       "hi": "अकेला छोड़ देना"
       }
      ],
-     "answer": "vasudha"
+     "answer": "welcome"
     },
     {
      "kind": "do",
-     "target": "left:vasudha",
-     "expect": "matched:vasudha",
+     "target": "choice:arrive:welcome",
+     "expect": "chose:welcome",
      "say": {
-      "en": "Match the first saying with its meaning.",
-      "hi": "पहली उक्ति को उसके अर्थ से मिलाओ।"
+      "en": "Choose what you do.",
+      "hi": "चुनो कि तुम क्या करोगे।"
      }
     },
     {
      "kind": "do",
-     "target": "left:atithi",
-     "expect": "matched:atithi",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Now match the saying about guests.",
-      "hi": "अब अतिथियों वाली उक्ति को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "India's old teachings value kindness to all. They say the world is one family, a guest is like God, and all beings should be happy. This is why many people in need found a home in India. Indians living abroad have often carried the same values with them.",
-      "hi": "भारत की प्राचीन शिक्षाएँ सबके प्रति दया को महत्त्व देती हैं। वे कहती हैं कि दुनिया एक परिवार है, अतिथि देवता है और सभी प्राणी सुखी हों। इसीलिए संकट में पड़े अनेक लोगों को भारत में घर मिला। विदेशों में बसे भारतीय भी अक्सर यही मूल्य अपने साथ ले गए।"
+      "en": "Press Next.",
+      "hi": "आगे दबाओ।"
      }
     },
     {
@@ -972,47 +831,47 @@
      "items": [
       {
        "q": {
-        "en": "What does \"atithi devo bhava\" ask us to do?",
-        "hi": "\"अतिथि देवो भव\" हमसे क्या करने को कहता है?"
+        "en": "What does “Atithi devo bhava” mean?",
+        "hi": "“अतिथि देवो भव” का क्या अर्थ है?"
        },
        "options": [
         {
-         "en": "Welcome guests with respect",
-         "hi": "अतिथियों का आदर से स्वागत करें"
+         "en": "A guest is like God",
+         "hi": "अतिथि देवता के समान है"
         },
         {
-         "en": "Ignore strangers",
-         "hi": "अजनबियों की उपेक्षा करें"
+         "en": "The world is one family",
+         "hi": "दुनिया एक परिवार है"
         },
         {
-         "en": "Keep the doors shut",
-         "hi": "दरवाज़े बंद रखें"
+         "en": "May all be happy",
+         "hi": "सब सुखी हों"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "It says a guest should be treated like God.",
-        "hi": "यह कहता है कि अतिथि को देवता जैसा मानें।"
-       },
        "wrong": [
         "",
         {
-         "en": "The saying asks us to welcome, not to ignore.",
-         "hi": "यह उक्ति स्वागत करने को कहती है, उपेक्षा को नहीं।"
+         "en": "That is “Vasudhaiva kutumbakam”.",
+         "hi": "यह “वसुधैव कुटुम्बकम्” है।"
         },
         {
-         "en": "Shutting doors is the opposite of the saying.",
-         "hi": "दरवाज़े बंद रखना इस उक्ति के उलट है।"
+         "en": "That is “Sarve bhavantu sukhinah”.",
+         "hi": "यह “सर्वे भवन्तु सुखिनः” है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "“Atithi devo bhava” teaches us to treat a guest with the greatest respect.",
+        "hi": "“अतिथि देवो भव” सिखाता है कि अतिथि का सबसे ज़्यादा आदर करो।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Ask a grandparent for a saying or story about welcoming guests. Share it with the class.",
-      "hi": "दादा-दादी या नाना-नानी से अतिथि-सत्कार की कोई कहावत या कहानी पूछो। उसे कक्षा में साझा करो।"
+      "en": "Play again and see the other path.",
+      "hi": "फिर खेलो और दूसरा रास्ता देखो।"
      }
     }
    ]
@@ -1022,10 +881,10 @@
    "topic": "5.5",
    "template": "scenario",
    "title": {
-    "en": "A stranger at the door",
-    "hi": "दरवाज़े पर एक अजनबी"
+    "en": "A knock on a rainy night",
+    "hi": "बरसात की रात दरवाज़े पर दस्तक"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "setting": "home",
@@ -1121,48 +980,46 @@
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Welcoming guests is an old Indian value. Being careful is also wise. A family can do both together.",
+      "hi": "मेहमानों का स्वागत एक पुराना भारतीय मूल्य है। सावधान रहना भी समझदारी है। परिवार मिलकर दोनों कर सकता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Should a child alone decide to let a stranger in?",
-      "hi": "क्या बच्चे को अकेले तय करना चाहिए कि अजनबी को अंदर आने दे?"
+      "en": "A stranger asks for shelter from the rain. Who should decide what to do?",
+      "hi": "एक अजनबी बारिश से बचने के लिए आसरा माँगता है। क्या करना है, यह कौन तय करे?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, the family and elders should decide",
-       "hi": "नहीं, परिवार और बड़ों को तय करना चाहिए"
+       "id": "family",
+       "en": "The family together, with the elders",
+       "hi": "बड़ों के साथ पूरा परिवार"
       },
       {
-       "id": "yes",
-       "en": "Yes, any child can decide",
-       "hi": "हाँ, कोई भी बच्चा तय कर सकता है"
+       "id": "alone",
+       "en": "You alone, right away",
+       "hi": "तुम अकेले, तुरंत"
       }
      ],
-     "answer": "no"
+     "answer": "family"
     },
     {
      "kind": "do",
      "target": "choice:knock:elders",
      "expect": "chose:elders",
      "say": {
-      "en": "Choose what you do first when the stranger knocks.",
-      "hi": "अजनबी के दस्तक देने पर सबसे पहले क्या करना है, चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "choice:decide:shelter",
-     "expect": "chose:shelter",
-     "say": {
-      "en": "Help the family choose a kind and careful answer.",
-      "hi": "परिवार को दयालु और सावधान उत्तर चुनने में मदद करो।"
+      "en": "Choose what you do first.",
+      "hi": "चुनो कि तुम पहले क्या करोगे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The chapter asks you to imagine a stranger at the door and to weigh both sides: caring for a person in need, and staying safe. India has a long tradition of welcoming people who seek refuge, while using care and good sense. A child should always involve elders in such a decision and never open the door alone.",
-      "hi": "पाठ आपसे अजनबी के दरवाज़े पर होने की कल्पना करने और दोनों पक्ष तौलने को कहता है: ज़रूरतमंद की परवाह और अपनी सुरक्षा। भारत में शरण चाहने वालों का स्वागत करने की लंबी परंपरा है, जिसमें सावधानी और विवेक भी रहता है। बच्चे को ऐसे फ़ैसले में हमेशा बड़ों को शामिल करना चाहिए और कभी अकेले दरवाज़ा नहीं खोलना चाहिए।"
+      "en": "Calling the elders keeps everyone safe and still lets the family help a person in need.",
+      "hi": "बड़ों को बुलाने से सब सुरक्षित रहते हैं और परिवार ज़रूरतमंद की मदद भी कर पाता है।"
      }
     },
     {
@@ -1170,47 +1027,47 @@
      "items": [
       {
        "q": {
-        "en": "What is the safest first step for a child when a stranger knocks?",
-        "hi": "जब कोई अजनबी दस्तक दे तो बच्चे के लिए सबसे सुरक्षित पहला क़दम क्या है?"
+        "en": "Which choice shows both care and good sense?",
+        "hi": "कौन-सा चुनाव देखभाल और समझदारी, दोनों दिखाता है?"
        },
        "options": [
         {
-         "en": "Call an adult in the family",
-         "hi": "परिवार के किसी बड़े को बुलाना"
+         "en": "Elders talk at the door, offer tea and help call for repairs",
+         "hi": "बड़े दरवाज़े पर बात करें, चाय दें और मरम्मत के लिए फ़ोन करने में मदद करें"
         },
         {
-         "en": "Open the door wide",
-         "hi": "दरवाज़ा पूरा खोल देना"
+         "en": "A child opens the door alone",
+         "hi": "बच्चा अकेले दरवाज़ा खोले"
         },
         {
-         "en": "Go out to talk",
-         "hi": "बाहर जाकर बात करना"
+         "en": "Pretend no one is home",
+         "hi": "ऐसा दिखाओ कि घर पर कोई नहीं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "An adult can decide safely and also help the person.",
-        "hi": "कोई बड़ा सुरक्षित रूप से तय कर सकता है और उस व्यक्ति की मदद भी कर सकता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Opening the door alone is unsafe for a child.",
-         "hi": "बच्चे के लिए अकेले दरवाज़ा खोलना असुरक्षित है।"
+         "en": "A child should not decide alone; call an adult.",
+         "hi": "बच्चे को अकेले फ़ैसला नहीं करना चाहिए; किसी बड़े को बुलाओ।"
         },
         {
-         "en": "Going out alone to a stranger is unsafe too.",
-         "hi": "अकेले बाहर अजनबी के पास जाना भी असुरक्षित है।"
+         "en": "Ignoring someone in need is unkind.",
+         "hi": "ज़रूरतमंद को अनदेखा करना दया नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The family helps with care, and the elders stay in charge.",
+        "hi": "परिवार सावधानी से मदद करता है, और फ़ैसला बड़ों के हाथ में रहता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Discuss with your class: how can a person help someone in need and still be careful?",
-      "hi": "कक्षा में चर्चा करो: कोई व्यक्ति ज़रूरतमंद की मदद करते हुए भी सावधान कैसे रह सकता है?"
+      "en": "Press Next and finish the story.",
+      "hi": "आगे दबाओ और कहानी पूरी करो।"
      }
     }
    ]

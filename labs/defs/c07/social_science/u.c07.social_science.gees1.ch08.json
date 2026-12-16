@@ -41,139 +41,156 @@
   {
    "id": "c07-social_science-gees1-ch08-ecology",
    "topic": "8.3",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "What makes nature sacred?",
-    "hi": "प्रकृति पवित्र कैसे है?"
+    "hi": "प्रकृति पवित्र कैसे बनती है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Each card is a sacred place. Tap the tray that says what kind of place it is.",
+     "hi": "हर कार्ड एक पवित्र जगह है। वो ट्रे छुओ जो बताए कि ये किस तरह की जगह है।"
+    },
     "bins": [
      {
       "id": "river",
       "label": {
-       "en": "Rivers and confluences",
-       "hi": "नदियाँ और संगम"
+       "en": "River",
+       "hi": "नदी"
       }
      },
      {
       "id": "hill",
       "label": {
-       "en": "Mountains and hills",
-       "hi": "पर्वत और पहाड़ियाँ"
+       "en": "Mountain, hill",
+       "hi": "पहाड़, पहाड़ी"
       }
      },
      {
       "id": "tree",
       "label": {
-       "en": "Trees and groves",
-       "hi": "वृक्ष और उपवन"
+       "en": "Tree, grove",
+       "hi": "पेड़, उपवन"
       }
      },
      {
       "id": "shrine",
       "label": {
-       "en": "Built shrines",
-       "hi": "बने हुए तीर्थ"
+       "en": "Built shrine",
+       "hi": "बना पूजा-स्थल"
       }
      }
     ],
     "cards": [
      {
-      "id": "rivers",
+      "id": "narmada",
       "text": {
-       "en": "Ganga, Yamuna and Kaveri are worshipped as devis",
-       "hi": "गंगा, यमुना, कावेरी देवी रूप में पूजी जाती हैं"
+       "en": "The Narmada, walked round in a parikrama",
+       "hi": "नर्मदा, जिसकी पैदल परिक्रमा होती है"
       },
       "bin": "river",
       "why": {
-       "en": "Many rivers are revered, and their sources and banks are sacred too.",
-       "hi": "कई नदियाँ पूजनीय हैं और उनके स्रोत व तट भी पवित्र हैं।"
-      }
-     },
-     {
-      "id": "sangam",
-      "text": {
-       "en": "Prayagraj, where three rivers meet",
-       "hi": "प्रयागराज, जहाँ तीन नदियाँ मिलती हैं"
-      },
-      "bin": "river",
-      "why": {
-       "en": "A sangam, a confluence of rivers, is a very holy place.",
-       "hi": "संगम, यानी नदियों का मेल, बहुत पवित्र स्थान है।"
+       "en": "Pilgrims walk all the way round the river, from source to sea and back.",
+       "hi": "तीर्थयात्री उद्गम से समुद्र और वापस, पूरी नदी के चारों ओर चलते हैं।"
       }
      },
      {
       "id": "niyam",
       "text": {
-       "en": "Niyam Dongar hill, sacred to the Dongria Khond",
-       "hi": "नियम डोंगर पहाड़ी, डोंगरिया कोंध के लिए पवित्र"
+       "en": "Niyam Dongar, sacred to the Dongria Kondh",
+       "hi": "नियम डोंगर, डोंगरिया कोंध के लिए पवित्र"
       },
       "bin": "hill",
       "why": {
-       "en": "The hill is held to be the home of their supreme deity; cutting trees there is forbidden.",
-       "hi": "इसे उनके सर्वोच्च देवता का निवास माना जाता है; वहाँ पेड़ काटना मना है।"
-      }
-     },
-     {
-      "id": "sabari",
-      "text": {
-       "en": "Sabarimala, a hilltop shrine reached by a trek",
-       "hi": "सबरीमला, ट्रेक से पहुँचा पहाड़ी मंदिर"
-      },
-      "bin": "hill",
-      "why": {
-       "en": "Mountains are seen as gateways from earth to heaven, so the climb is a spiritual journey.",
-       "hi": "पर्वत पृथ्वी से स्वर्ग का द्वार माने जाते हैं, इसलिए चढ़ाई आध्यात्मिक यात्रा है।"
-      }
-     },
-     {
-      "id": "peepul",
-      "text": {
-       "en": "The peepul tree, sacred in four faiths",
-       "hi": "पीपल का वृक्ष, चार धर्मों में पवित्र"
-      },
-      "bin": "tree",
-      "why": {
-       "en": "The peepul (ashvattha, bodhi tree) is sacred to Hindus, Buddhists, Sikhs and Jains.",
-       "hi": "पीपल (अश्वत्थ, बोधि वृक्ष) हिंदुओं, बौद्धों, सिखों और जैनों के लिए पवित्र है।"
+       "en": "The hills are the home of their chief deity and the source of their streams.",
+       "hi": "ये पहाड़ियाँ उनके मुख्य देवता का घर और उनके नालों का स्रोत हैं।"
       }
      },
      {
       "id": "grove",
       "text": {
-       "en": "A forest kept untouched as a deity's home",
-       "hi": "देवता का घर मानकर अछूता रखा गया वन"
+       "en": "A forest kept uncut as a deity's home",
+       "hi": "देवता का घर मानकर बिना कटा रखा जंगल"
       },
       "bin": "tree",
       "why": {
-       "en": "Such a sacred grove is protected, so it shelters many plants and animals.",
-       "hi": "ऐसा पवित्र उपवन सुरक्षित रहता है, इसलिए वहाँ बहुत पौधे और जीव रहते हैं।"
+       "en": "That is a sacred grove; it shelters many plants and animals.",
+       "hi": "ये पवित्र उपवन है; ये बहुत से पौधों और जीवों को पनाह देता है।"
       }
      },
      {
       "id": "sanchi",
       "text": {
        "en": "The Great Stupa at Sanchi",
-       "hi": "साँची का महान स्तूप"
+       "hi": "साँची का बड़ा स्तूप"
       },
       "bin": "shrine",
       "why": {
-       "en": "A relic stupa built by people for worship and respect.",
-       "hi": "मनुष्यों का बनाया अवशेष-स्तूप, पूजा और आदर के लिए।"
+       "en": "People built it to hold relics and to honour the Buddha.",
+       "hi": "लोगों ने इसे अवशेष रखने और बुद्ध के सम्मान के लिए बनाया।"
       }
      },
      {
-      "id": "bodh",
+      "id": "kailash",
       "text": {
-       "en": "The Mahabodhi Stupa at Bodh Gaya",
-       "hi": "बोधगया का महाबोधि स्तूप"
+       "en": "Mount Kailash, holy to four faiths",
+       "hi": "कैलाश पर्वत, चार धर्मों में पवित्र"
+      },
+      "bin": "hill",
+      "why": {
+       "en": "Hindus, Buddhists, Jains and Bon followers walk around it.",
+       "hi": "हिंदू, बौद्ध, जैन और बोन धर्म के लोग इसकी परिक्रमा करते हैं।"
+      }
+     },
+     {
+      "id": "peepul",
+      "text": {
+       "en": "The peepul, the tree of the Buddha's enlightenment",
+       "hi": "पीपल, बुद्ध के ज्ञान वाला पेड़"
+      },
+      "bin": "tree",
+      "why": {
+       "en": "The peepul is sacred in several faiths.",
+       "hi": "पीपल कई धर्मों में पवित्र है।"
+      }
+     },
+     {
+      "id": "sangam",
+      "text": {
+       "en": "The sangam at Prayagraj",
+       "hi": "प्रयागराज का संगम"
+      },
+      "bin": "river",
+      "why": {
+       "en": "A confluence of rivers is an especially holy place.",
+       "hi": "नदियों का संगम ख़ास तौर पर पवित्र जगह है।"
+      }
+     },
+     {
+      "id": "golden",
+      "text": {
+       "en": "The Golden Temple, Amritsar",
+       "hi": "स्वर्ण मंदिर, अमृतसर"
       },
       "bin": "shrine",
       "why": {
-       "en": "It marks the place where the Buddha is said to have attained enlightenment.",
-       "hi": "यह उस स्थान को दर्शाता है जहाँ बुद्ध को ज्ञान मिलने की मान्यता है।"
+       "en": "It is a gurdwara built around a sacred pool.",
+       "hi": "ये एक पवित्र सरोवर के चारों ओर बना गुरुद्वारा है।"
+      }
+     },
+     {
+      "id": "khejri",
+      "text": {
+       "en": "Khejri trees protected by the Bishnoi",
+       "hi": "बिश्नोइयों के बचाए खेजड़ी के पेड़"
+      },
+      "bin": "tree",
+      "why": {
+       "en": "Protecting trees and animals is part of the Bishnoi faith.",
+       "hi": "पेड़ों और जीवों को बचाना बिश्नोई आस्था का हिस्सा है।"
       }
      }
     ]
@@ -181,61 +198,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:rivers",
-     "expect": "placed:rivers",
+     "target": "bin:river",
+     "expect": "filed:narmada",
      "say": {
-      "en": "Tap the card about rivers worshipped as devis and choose its group.",
-      "hi": "देवी रूप में पूजी नदियों वाला कार्ड चुनो और उसका समूह चुनो।"
+      "en": "The Narmada is a river. File it in the River tray.",
+      "hi": "नर्मदा एक नदी है। इसे नदी वाली ट्रे में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:hill",
+     "expect": "filed:niyam",
+     "say": {
+      "en": "Niyam Dongar is a range of hills. File it.",
+      "hi": "नियम डोंगर पहाड़ियों की श्रृंखला है। इसे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "When a forest is kept sacred, what usually happens to its plants and animals?",
-      "hi": "जब कोई वन पवित्र माना जाता है तो वहाँ के पौधों और जीवों के साथ आमतौर पर क्या होता है?"
+      "en": "Next: a forest kept uncut as a deity's home. What happens to the plants and animals in it?",
+      "hi": "अगला: देवता का घर मानकर बिना कटा रखा जंगल। उसके पौधों और जीवों का क्या होता है?"
      },
      "options": [
       {
-       "id": "safe",
-       "en": "They stay protected",
-       "hi": "वे सुरक्षित रहते हैं"
+       "id": "thrive",
+       "en": "They are protected and thrive",
+       "hi": "वो बचते हैं और पनपते हैं"
       },
       {
-       "id": "cut",
-       "en": "They are cut down",
-       "hi": "वे काट दिए जाते हैं"
+       "id": "vanish",
+       "en": "They disappear",
+       "hi": "वो ख़त्म हो जाते हैं"
       },
       {
        "id": "same",
-       "en": "Nothing is protected",
-       "hi": "किसी की रक्षा नहीं होती"
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलता"
       }
      ],
-     "answer": "safe"
+     "answer": "thrive"
     },
     {
      "kind": "do",
-     "target": "card:grove",
-     "expect": "placed:grove",
+     "target": "bin:tree",
+     "expect": "filed:grove",
      "say": {
-      "en": "Place the sacred grove card.",
-      "hi": "पवित्र उपवन वाला कार्ड रखो।"
+      "en": "File the sacred grove under Tree, grove.",
+      "hi": "पवित्र उपवन को पेड़, उपवन में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:shrine",
+     "expect": "filed:sanchi",
      "say": {
-      "en": "Place all the other cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "People built the stupa. File it under Built shrine.",
+      "hi": "स्तूप लोगों ने बनाया। इसे बना पूजा-स्थल में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In India, rivers, mountains, trees and forests are often seen as sacred. This belief has helped to protect nature. Sacred groves, for example, are left untouched and become homes for many plants and animals, and small water bodies in them help save water. When people respect nature as holy, they look after it.",
-      "hi": "भारत में नदियाँ, पर्वत, वृक्ष और वन अक्सर पवित्र माने जाते हैं। इस विश्वास ने प्रकृति की रक्षा में मदद की है। जैसे पवित्र उपवन अछूते रहते हैं और बहुत पौधों व जीवों का घर बनते हैं, और उनके छोटे जलाशय पानी बचाने में मदद करते हैं। जब लोग प्रकृति को पवित्र मानकर आदर करते हैं तो उसकी देखभाल भी करते हैं।"
+      "en": "Most of these sacred places are nature itself: rivers, mountains, trees and groves. Because people respect them, they often protect them, which is called sacred ecology.",
+      "hi": "इनमें से ज़्यादातर पवित्र जगहें ख़ुद प्रकृति हैं: नदियाँ, पहाड़, पेड़ और उपवन। क्योंकि लोग इनका सम्मान करते हैं, वो अक्सर इन्हें बचाते हैं, इसे पवित्र पारिस्थितिकी कहते हैं।"
      }
     },
     {
@@ -243,47 +269,83 @@
      "items": [
       {
        "q": {
-        "en": "How do sacred groves help nature?",
-        "hi": "पवित्र उपवन प्रकृति की कैसे मदद करते हैं?"
+        "en": "Which of these is a natural sacred place?",
+        "hi": "इनमें से कौन-सी प्राकृतिक पवित्र जगह है?"
        },
        "options": [
         {
-         "en": "They are protected, so plants, animals and water bodies stay safe",
-         "hi": "वे सुरक्षित रहते हैं, इसलिए पौधे, जीव और जलाशय बचे रहते हैं"
+         "en": "The Great Stupa at Sanchi",
+         "hi": "साँची का बड़ा स्तूप"
         },
         {
-         "en": "They are cleared for farming",
-         "hi": "उन्हें खेती के लिए साफ़ किया जाता है"
+         "en": "Mount Kailash",
+         "hi": "कैलाश पर्वत"
         },
         {
-         "en": "They are used only for mining",
-         "hi": "उनका उपयोग केवल खनन के लिए होता है"
+         "en": "The Golden Temple",
+         "hi": "स्वर्ण मंदिर"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "People built the stupa.",
+         "hi": "स्तूप लोगों ने बनाया।"
+        },
+        "",
+        {
+         "en": "The Golden Temple is a built gurdwara.",
+         "hi": "स्वर्ण मंदिर बना हुआ गुरुद्वारा है।"
+        }
+       ],
+       "why": {
+        "en": "Kailash is a mountain, holy to four faiths.",
+        "hi": "कैलाश एक पर्वत है, चार धर्मों में पवित्र।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does a sacred grove protect biodiversity?",
+        "hi": "पवित्र उपवन जैव-विविधता को क्यों बचाता है?"
+       },
+       "options": [
+        {
+         "en": "Cutting and hunting are not allowed there",
+         "hi": "वहाँ कटाई और शिकार मना है"
+        },
+        {
+         "en": "It is planted with one crop",
+         "hi": "उसमें एक ही फ़सल लगती है"
+        },
+        {
+         "en": "It has no water",
+         "hi": "उसमें पानी नहीं होता"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Because people treat them as holy, hunting and tree felling are avoided.",
-        "hi": "लोग उन्हें पवित्र मानते हैं, इसलिए शिकार और पेड़ काटने से बचते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Clearing for farming destroys groves, which is why their number is shrinking.",
-         "hi": "खेती के लिए साफ़ करना उपवनों को नष्ट करता है; इसीलिए उनकी संख्या घट रही है।"
+         "en": "One crop would mean fewer kinds of plants.",
+         "hi": "एक फ़सल का मतलब कम तरह के पौधे।"
         },
         {
-         "en": "Mining would damage them, not protect them.",
-         "hi": "खनन उन्हें नुकसान पहुँचाएगा, बचाएगा नहीं।"
+         "en": "Groves often protect springs.",
+         "hi": "उपवन अक्सर झरने बचाते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Because the grove is left alone, many plants and animals survive in it.",
+        "hi": "क्योंकि उपवन को छेड़ा नहीं जाता, उसमें बहुत से पौधे और जीव बचे रहते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Is there a tree, a pond or a hill that is treated with special respect in your area? Find out why.",
-      "hi": "क्या तुम्हारे इलाक़े में कोई पेड़, तालाब या पहाड़ी है जिसे विशेष आदर दिया जाता है? कारण पता करो।"
+      "en": "Sort the rest of the cards yourself.",
+      "hi": "बाक़ी कार्ड ख़ुद छाँटो।"
      }
     }
    ]
@@ -291,91 +353,67 @@
   {
    "id": "c07-social_science-gees1-ch08-faiths",
    "topic": "8.1",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "Whose sacred place is it?",
-    "hi": "यह किसका पवित्र स्थान है?"
+    "hi": "ये किसकी पवित्र जगह है?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "A sacred place is on the desk. Tap the tray of the faith that holds it most sacred.",
+     "hi": "मेज़ पर एक पवित्र जगह है। उस धर्म की ट्रे छुओ जिसके लिए ये सबसे पवित्र है।"
+    },
     "bins": [
      {
       "id": "buddh",
       "label": {
-       "en": "Buddhism",
-       "hi": "बौद्ध धर्म"
-      }
-     },
-     {
-      "id": "sikh",
-      "label": {
-       "en": "Sikhism",
-       "hi": "सिख धर्म"
+       "en": "Buddhist",
+       "hi": "बौद्ध"
       }
      },
      {
       "id": "jain",
       "label": {
-       "en": "Jainism",
-       "hi": "जैन धर्म"
+       "en": "Jain",
+       "hi": "जैन"
+      }
+     },
+     {
+      "id": "sikh",
+      "label": {
+       "en": "Sikh",
+       "hi": "सिख"
       }
      },
      {
       "id": "hindu",
       "label": {
-       "en": "Hindu tradition",
-       "hi": "हिंदू परंपरा"
+       "en": "Hindu",
+       "hi": "हिंदू"
+      }
+     },
+     {
+      "id": "sufi",
+      "label": {
+       "en": "Sufi (Islam)",
+       "hi": "सूफ़ी (इस्लाम)"
       }
      }
     ],
     "cards": [
      {
-      "id": "sanchi",
-      "text": {
-       "en": "Great Stupa at Sanchi",
-       "hi": "साँची का महान स्तूप"
-      },
-      "bin": "buddh",
-      "why": {
-       "en": "Sanchi is a relic stupa.",
-       "hi": "साँची एक अवशेष-स्तूप है।"
-      }
-     },
-     {
       "id": "bodh",
       "text": {
-       "en": "Bodh Gaya, where the Buddha was enlightened",
+       "en": "Bodh Gaya, where the Buddha gained enlightenment",
        "hi": "बोधगया, जहाँ बुद्ध को ज्ञान मिला"
       },
       "bin": "buddh",
       "why": {
-       "en": "Bodh Gaya receives over four million visitors a year.",
-       "hi": "बोधगया में हर साल चालीस लाख से अधिक यात्री आते हैं।"
-      }
-     },
-     {
-      "id": "patna",
-      "text": {
-       "en": "Takht Sri Patna Sahib",
-       "hi": "तख़्त श्री पटना साहिब"
-      },
-      "bin": "sikh",
-      "why": {
-       "en": "A takht is a seat of spiritual authority.",
-       "hi": "तख़्त आध्यात्मिक सत्ता की गद्दी है।"
-      }
-     },
-     {
-      "id": "akal",
-      "text": {
-       "en": "Akal Takht in Amritsar",
-       "hi": "अमृतसर का अकाल तख़्त"
-      },
-      "bin": "sikh",
-      "why": {
-       "en": "It is part of the Golden Temple complex.",
-       "hi": "यह स्वर्ण मंदिर परिसर का भाग है।"
+       "en": "Buddhists from all over Asia come to the Mahabodhi temple here.",
+       "hi": "पूरे एशिया से बौद्ध यहाँ के महाबोधि मंदिर आते हैं।"
       }
      },
      {
@@ -386,56 +424,104 @@
       },
       "bin": "jain",
       "why": {
-       "en": "Places where Tīrthankaras attained liberation or meditated are sacred.",
-       "hi": "जहाँ तीर्थंकरों को मोक्ष मिला या जहाँ उन्होंने ध्यान किया, वे स्थान पवित्र हैं।"
+       "en": "Jain temples cover the hill; it is linked with the Tirthankara Neminatha.",
+       "hi": "पहाड़ी पर जैन मंदिर हैं; ये तीर्थंकर नेमिनाथ से जुड़ी है।"
       }
      },
      {
-      "id": "shatrunjaya",
+      "id": "akal",
       "text": {
-       "en": "Shatruñjaya hill in Saurashtra",
-       "hi": "सौराष्ट्र की शत्रुंजय पहाड़ी"
+       "en": "The Akal Takht in Amritsar",
+       "hi": "अमृतसर का अकाल तख़्त"
       },
-      "bin": "jain",
+      "bin": "sikh",
       "why": {
-       "en": "Shatruñjaya is a well-known Jain tīrtha.",
-       "hi": "शत्रुंजय प्रसिद्ध जैन तीर्थ है।"
+       "en": "It is one of the five takhts, seats of Sikh authority, beside the Golden Temple.",
+       "hi": "ये पाँच तख़्तों में से एक है, सिखों की अधिकार-गद्दी, स्वर्ण मंदिर के पास।"
       }
      },
      {
       "id": "chardham",
       "text": {
-       "en": "Char Dham: four sites at the corners of India",
-       "hi": "चार धाम: भारत के कोनों के चार स्थल"
+       "en": "The Char Dham at the four corners of India",
+       "hi": "भारत के चार कोनों पर चार धाम"
       },
       "bin": "hindu",
       "why": {
-       "en": "The four sites lie in the south, north, east and west.",
-       "hi": "चारों स्थल दक्षिण, उत्तर, पूर्व और पश्चिम में हैं।"
+       "en": "Badrinath, Dwarka, Puri and Rameswaram are Hindu pilgrim sites.",
+       "hi": "बद्रीनाथ, द्वारका, पुरी और रामेश्वरम हिंदू तीर्थ हैं।"
+      }
+     },
+     {
+      "id": "ajmer",
+      "text": {
+       "en": "The dargah of Khwaja Moinuddin Chishti, Ajmer",
+       "hi": "ख़्वाजा मोइनुद्दीन चिश्ती की दरगाह, अजमेर"
+      },
+      "bin": "sufi",
+      "why": {
+       "en": "It is a Sufi shrine, and people of many faiths visit it.",
+       "hi": "ये सूफ़ी दरगाह है, और कई धर्मों के लोग यहाँ आते हैं।"
+      }
+     },
+     {
+      "id": "sanchi",
+      "text": {
+       "en": "The Great Stupa at Sanchi",
+       "hi": "साँची का बड़ा स्तूप"
+      },
+      "bin": "buddh",
+      "why": {
+       "en": "A stupa holds relics and is a Buddhist place of respect.",
+       "hi": "स्तूप में अवशेष रखे जाते हैं और ये बौद्धों के सम्मान की जगह है।"
+      }
+     },
+     {
+      "id": "shatrunjaya",
+      "text": {
+       "en": "Shatrunjaya hill, Palitana, with hundreds of temples",
+       "hi": "शत्रुंजय पहाड़ी, पालिताना, सैकड़ों मंदिरों वाली"
+      },
+      "bin": "jain",
+      "why": {
+       "en": "It is one of the holiest Jain hills.",
+       "hi": "ये सबसे पवित्र जैन पहाड़ियों में से एक है।"
+      }
+     },
+     {
+      "id": "patna",
+      "text": {
+       "en": "Takht Sri Patna Sahib",
+       "hi": "तख़्त श्री पटना साहिब"
+      },
+      "bin": "sikh",
+      "why": {
+       "en": "It marks the birthplace of Guru Gobind Singh.",
+       "hi": "ये गुरु गोबिंद सिंह के जन्म की जगह है।"
       }
      },
      {
       "id": "jyotir",
       "text": {
-       "en": "The 12 jyotirlingas",
-       "hi": "12 ज्योतिर्लिंग"
+       "en": "The 12 jyotirlingas of Shiva",
+       "hi": "शिव के 12 ज्योतिर्लिंग"
       },
       "bin": "hindu",
       "why": {
-       "en": "They are sacred Shiva shrines spread across India.",
-       "hi": "ये पूरे भारत में फैले शिव के पवित्र तीर्थ हैं।"
+       "en": "They are Shiva shrines spread across the country.",
+       "hi": "ये पूरे देश में फैले शिव के पूजा-स्थल हैं।"
       }
      },
      {
-      "id": "warl",
+      "id": "nizam",
       "text": {
-       "en": "Warī walk to Pandharpur",
-       "hi": "पंढरपुर की वारी यात्रा"
+       "en": "The dargah of Nizamuddin Auliya, Delhi",
+       "hi": "निज़ामुद्दीन औलिया की दरगाह, दिल्ली"
       },
-      "bin": "hindu",
+      "bin": "sufi",
       "why": {
-       "en": "Pilgrims walk for 21 days to the Vithoba temple.",
-       "hi": "यात्री 21 दिन पैदल चलकर विठोबा मंदिर पहुँचते हैं।"
+       "en": "A famous Sufi shrine where qawwali is sung.",
+       "hi": "मशहूर सूफ़ी दरगाह जहाँ क़व्वाली गाई जाती है।"
       }
      }
     ]
@@ -443,61 +529,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:sanchi",
-     "expect": "placed:sanchi",
+     "target": "bin:buddh",
+     "expect": "filed:bodh",
      "say": {
-      "en": "Tap the Sanchi card and choose the faith it belongs to.",
-      "hi": "साँची वाला कार्ड चुनो और वह धर्म चुनो जिससे वह जुड़ा है।"
+      "en": "The Buddha gained enlightenment at Bodh Gaya. File it in the Buddhist tray.",
+      "hi": "बुद्ध को बोधगया में ज्ञान मिला। इसे बौद्ध ट्रे में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does the word tīrtha mean in simple terms?",
-      "hi": "सरल शब्दों में तीर्थ का अर्थ क्या है?"
+      "en": "Next: Girnar hill in Gujarat, covered with temples of the Tirthankaras. Which tray?",
+      "hi": "अगला: गुजरात की गिरनार पहाड़ी, तीर्थंकरों के मंदिरों से भरी। कौन-सी ट्रे?"
      },
      "options": [
       {
-       "id": "cross",
-       "en": "A place to cross from ordinary to higher life",
-       "hi": "साधारण से ऊँचे जीवन की ओर पार जाने का स्थान"
+       "id": "jain",
+       "en": "Jain",
+       "hi": "जैन"
       },
       {
-       "id": "shop",
-       "en": "A shopping centre",
-       "hi": "ख़रीदारी का स्थान"
+       "id": "sikh",
+       "en": "Sikh",
+       "hi": "सिख"
       },
       {
-       "id": "road",
-       "en": "A road tax",
-       "hi": "सड़क का कर"
+       "id": "sufi",
+       "en": "Sufi (Islam)",
+       "hi": "सूफ़ी (इस्लाम)"
       }
      ],
-     "answer": "cross"
+     "answer": "jain"
     },
     {
      "kind": "do",
-     "target": "card:akal",
-     "expect": "placed:akal",
+     "target": "bin:jain",
+     "expect": "filed:girnar",
      "say": {
-      "en": "Place the Akal Takht card.",
-      "hi": "अकाल तख़्त वाला कार्ड रखो।"
+      "en": "Tirthankaras are Jain teachers. File Girnar under Jain.",
+      "hi": "तीर्थंकर जैन गुरु हैं। गिरनार को जैन में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:sikh",
+     "expect": "filed:akal",
      "say": {
-      "en": "Place all the other cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "The Akal Takht is one of the five Sikh takhts. File it.",
+      "hi": "अकाल तख़्त सिखों के पाँच तख़्तों में से एक है। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:hindu",
+     "expect": "filed:chardham",
+     "say": {
+      "en": "The Char Dham are Hindu pilgrim sites. File them.",
+      "hi": "चार धाम हिंदू तीर्थ हैं। इन्हें रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:sufi",
+     "expect": "filed:ajmer",
+     "say": {
+      "en": "A dargah is the shrine of a Sufi saint. File Ajmer under Sufi.",
+      "hi": "दरगाह किसी सूफ़ी संत की मज़ार है। अजमेर को सूफ़ी में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Almost every school of thought in India has its sacred places. Buddhists revere stupas and Bodh Gaya. Sikhs have takhts. Jains honour hills linked with the Tīrthankaras. Hindu pilgrims visit places like the Char Dham and the jyotirlingas. People of other faiths also visit many of these places. For thousands of years pilgrimage has taken people across the whole country.",
-      "hi": "भारत की लगभग हर विचारधारा के अपने पवित्र स्थान हैं। बौद्ध स्तूपों और बोधगया को पूजते हैं। सिखों के तख़्त हैं। जैन तीर्थंकरों से जुड़ी पहाड़ियों का आदर करते हैं। हिंदू तीर्थयात्री चार धाम और ज्योतिर्लिंग जैसे स्थानों पर जाते हैं। अन्य धर्मों के लोग भी इनमें से कई स्थानों पर जाते हैं। हज़ारों वर्षों से तीर्थयात्रा लोगों को पूरे देश में ले जाती रही है।"
+      "en": "Every faith in India has sacred places, and they are spread over the whole country, from Amritsar to Rameswaram. Many, like Ajmer Sharif and the Golden Temple, welcome visitors of every faith.",
+      "hi": "भारत के हर धर्म की पवित्र जगहें हैं, और वो पूरे देश में फैली हैं, अमृतसर से रामेश्वरम तक। अजमेर शरीफ़ और स्वर्ण मंदिर जैसी कई जगहें हर धर्म के लोगों का स्वागत करती हैं।"
      }
     },
     {
@@ -505,47 +609,83 @@
      "items": [
       {
        "q": {
-        "en": "Which place is linked with the Buddha's enlightenment?",
-        "hi": "कौन-सा स्थान बुद्ध के ज्ञान-प्राप्ति से जुड़ा है?"
+        "en": "Which of these is a Sikh sacred place?",
+        "hi": "इनमें से कौन-सी सिख पवित्र जगह है?"
        },
        "options": [
         {
-         "en": "Bodh Gaya",
-         "hi": "बोधगया"
+         "en": "Sanchi",
+         "hi": "साँची"
+        },
+        {
+         "en": "Takht Sri Patna Sahib",
+         "hi": "तख़्त श्री पटना साहिब"
         },
         {
          "en": "Girnar",
          "hi": "गिरनार"
-        },
-        {
-         "en": "Amritsar",
-         "hi": "अमृतसर"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Bodh Gaya in Bihar is where the Buddha attained enlightenment, according to tradition.",
-        "hi": "परंपरा के अनुसार बिहार का बोधगया वह स्थान है जहाँ बुद्ध को ज्ञान मिला।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Sanchi has a Buddhist stupa.",
+         "hi": "साँची में बौद्ध स्तूप है।"
+        },
         "",
         {
          "en": "Girnar is a Jain hill.",
          "hi": "गिरनार जैन पहाड़ी है।"
+        }
+       ],
+       "why": {
+        "en": "Patna Sahib is one of the five Sikh takhts, at the birthplace of Guru Gobind Singh.",
+        "hi": "पटना साहिब सिखों के पाँच तख़्तों में से एक है, गुरु गोबिंद सिंह की जन्म की जगह पर।"
+       }
+      },
+      {
+       "q": {
+        "en": "What is a dargah?",
+        "hi": "दरगाह क्या है?"
+       },
+       "options": [
+        {
+         "en": "The shrine of a Sufi saint",
+         "hi": "किसी सूफ़ी संत की मज़ार"
         },
         {
-         "en": "Amritsar has the Golden Temple and the Akal Takht of the Sikhs.",
-         "hi": "अमृतसर में सिखों का स्वर्ण मंदिर और अकाल तख़्त है।"
+         "en": "A Jain hill",
+         "hi": "जैन पहाड़ी"
+        },
+        {
+         "en": "A river bank",
+         "hi": "नदी का किनारा"
         }
-       ]
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Jain hills are tirthas, not dargahs.",
+         "hi": "जैन पहाड़ियाँ तीर्थ हैं, दरगाह नहीं।"
+        },
+        {
+         "en": "A ghat is a river bank.",
+         "hi": "घाट नदी का किनारा होता है।"
+        }
+       ],
+       "why": {
+        "en": "A dargah is built over the grave of a Sufi saint, like the one at Ajmer.",
+        "hi": "दरगाह किसी सूफ़ी संत की क़ब्र पर बनती है, जैसे अजमेर वाली।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Do people of many faiths visit one place near you? Why do you think they do?",
-      "hi": "क्या तुम्हारे पास कोई ऐसा स्थान है जहाँ कई धर्मों के लोग आते हैं? तुम्हारे विचार में क्यों?"
+      "en": "Sort the rest yourself. A wrong tray never moves the card, so read it again and try another.",
+      "hi": "बाक़ी ख़ुद छाँटो। ग़लत ट्रे में कार्ड नहीं जाता, तो उसे फिर पढ़ो और दूसरी आज़माओ।"
      }
     }
    ]
@@ -553,89 +693,93 @@
   {
    "id": "c07-social_science-gees1-ch08-groves",
    "topic": "8.3",
-   "template": "match",
+   "template": "sort-desk",
    "title": {
     "en": "Sacred groves by many names",
-    "hi": "अनेक नामों वाले पवित्र उपवन"
+    "hi": "कई नामों वाले पवित्र उपवन"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "match",
+    "prompt": {
+     "en": "A local name for a sacred grove is on the desk. Tap the state where it is used.",
+     "hi": "मेज़ पर पवित्र उपवन का एक स्थानीय नाम है। वो राज्य छुओ जहाँ ये बोला जाता है।"
+    },
     "pairs": [
      {
       "id": "kavu",
       "left": {
-       "en": "kāvu",
+       "en": "kavu",
        "hi": "कावु"
       },
       "right": {
-       "en": "Malayalam (Kerala)",
-       "hi": "मलयालम (केरल)"
+       "en": "Kerala",
+       "hi": "केरल"
       },
       "why": {
-       "en": "Kerala's sacred groves are called kāvu.",
-       "hi": "केरल के पवित्र उपवन कावु कहलाते हैं।"
+       "en": "In Malayalam a sacred grove is a kavu, often with a snake shrine.",
+       "hi": "मलयालम में पवित्र उपवन को कावु कहते हैं, अक्सर उसमें नाग का पूजा-स्थल होता है।"
       }
      },
      {
       "id": "kovil",
       "left": {
-       "en": "kovilkādu",
+       "en": "kovilkadu",
        "hi": "कोविलकाडु"
       },
       "right": {
-       "en": "Tamil (Tamil Nadu)",
-       "hi": "तमिल (तमिलनाडु)"
+       "en": "Tamil Nadu",
+       "hi": "तमिलनाडु"
       },
       "why": {
-       "en": "Tamil Nadu has kovilkādu.",
-       "hi": "तमिलनाडु में कोविलकाडु होते हैं।"
+       "en": "In Tamil, kovil means temple and kadu means forest.",
+       "hi": "तमिल में कोविल यानी मंदिर और काडु यानी जंगल।"
       }
      },
      {
-      "id": "devare",
+      "id": "devara",
       "left": {
-       "en": "devare kādu",
-       "hi": "देवरे काडु"
+       "en": "devarakadu",
+       "hi": "देवरकाडु"
       },
       "right": {
-       "en": "Kannada (Karnataka)",
-       "hi": "कन्नड़ (कर्नाटक)"
+       "en": "Karnataka",
+       "hi": "कर्नाटक"
       },
       "why": {
-       "en": "In Karnataka they are devare kādu.",
-       "hi": "कर्नाटक में वे देवरे काडु हैं।"
+       "en": "In Kannada, devara kadu means the god's forest.",
+       "hi": "कन्नड़ में देवर काडु यानी भगवान का जंगल।"
       }
      },
      {
-      "id": "devarai",
+      "id": "devrai",
       "left": {
-       "en": "devarāī",
+       "en": "devrai",
        "hi": "देवराई"
       },
       "right": {
-       "en": "Marathi (Maharashtra)",
-       "hi": "मराठी (महाराष्ट्र)"
+       "en": "Maharashtra",
+       "hi": "महाराष्ट्र"
       },
       "why": {
-       "en": "In Maharashtra they are devarāī.",
-       "hi": "महाराष्ट्र में वे देवराई हैं।"
+       "en": "In Marathi the groves are called devrai.",
+       "hi": "मराठी में इन उपवनों को देवराई कहते हैं।"
       }
      },
      {
-      "id": "khlaw",
+      "id": "law",
       "left": {
-       "en": "khlaw kyntang",
-       "hi": "ख्लॉ किंतांग"
+       "en": "law kyntang",
+       "hi": "लॉ क्यंतांग"
       },
       "right": {
-       "en": "Khasi (Meghalaya)",
-       "hi": "खासी (मेघालय)"
+       "en": "Meghalaya",
+       "hi": "मेघालय"
       },
       "why": {
-       "en": "Khasi hills have khlaw kyntang.",
-       "hi": "खासी पहाड़ियों में ख्लॉ किंतांग हैं।"
+       "en": "The Khasi people keep law kyntang, like the famous Mawphlang grove.",
+       "hi": "खासी लोग लॉ क्यंतांग रखते हैं, जैसे मशहूर मॉफ़्लांग उपवन।"
       }
      },
      {
@@ -645,18 +789,18 @@
        "hi": "देव वन"
       },
       "right": {
-       "en": "Hindi (Himachal Pradesh)",
-       "hi": "हिंदी (हिमाचल प्रदेश)"
+       "en": "Himachal Pradesh",
+       "hi": "हिमाचल प्रदेश"
       },
       "why": {
-       "en": "Himachal has dev van, the forest of a deity.",
-       "hi": "हिमाचल में देव वन होते हैं, यानी देवता का वन।"
+       "en": "Dev van means the forest of a deity.",
+       "hi": "देव वन यानी देवता का जंगल।"
       }
      },
      {
       "id": "sarna",
       "left": {
-       "en": "sarnā",
+       "en": "sarna",
        "hi": "सरना"
       },
       "right": {
@@ -664,14 +808,14 @@
        "hi": "झारखंड"
       },
       "why": {
-       "en": "Sarnā are sacred groves in Jharkhand.",
-       "hi": "झारखंड में सरना पवित्र उपवन हैं।"
+       "en": "Sarna groves are central to the faith of many Adivasi communities.",
+       "hi": "सरना उपवन कई आदिवासी समुदायों की आस्था के केंद्र में हैं।"
       }
      },
      {
       "id": "oran",
       "left": {
-       "en": "oraṇ",
+       "en": "oran",
        "hi": "ओरण"
       },
       "right": {
@@ -679,8 +823,8 @@
        "hi": "राजस्थान"
       },
       "why": {
-       "en": "Rajasthan has its oraṇ.",
-       "hi": "राजस्थान में ओरण होते हैं।"
+       "en": "Orans are sacred patches of desert forest and pasture.",
+       "hi": "ओरण रेगिस्तान के जंगल और चरागाह के पवित्र हिस्से हैं।"
       }
      }
     ]
@@ -688,61 +832,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:kavu",
+     "target": "opt:kavu",
      "expect": "matched:kavu",
      "say": {
-      "en": "Tap kāvu, then tap the language or state.",
-      "hi": "कावु पर टैप करो, फिर उसकी भाषा या राज्य पर।"
+      "en": "Kavu is the Malayalam word. Tap Kerala.",
+      "hi": "कावु मलयालम शब्द है। केरल छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why would so many places have different names for the same idea?",
-      "hi": "एक ही विचार के लिए इतने स्थानों पर अलग नाम क्यों हैं?"
+      "en": "Next: kovilkadu. Kovil means temple in Tamil. Which state?",
+      "hi": "अगला: कोविलकाडु। तमिल में कोविल यानी मंदिर। कौन-सा राज्य?"
      },
      "options": [
       {
-       "id": "lang",
-       "en": "People speak many languages but share the idea",
-       "hi": "लोग अनेक भाषाएँ बोलते हैं पर विचार साझा है"
+       "id": "tn",
+       "en": "Tamil Nadu",
+       "hi": "तमिलनाडु"
       },
       {
-       "id": "mist",
-       "en": "A mistake in the map",
-       "hi": "मानचित्र में कोई भूल"
+       "id": "rj",
+       "en": "Rajasthan",
+       "hi": "राजस्थान"
       },
       {
-       "id": "none",
-       "en": "The names are all invented today",
-       "hi": "सारे नाम आज ही बनाए गए हैं"
+       "id": "ml",
+       "en": "Meghalaya",
+       "hi": "मेघालय"
       }
      ],
-     "answer": "lang"
+     "answer": "tn"
     },
     {
      "kind": "do",
-     "target": "left:sarna",
-     "expect": "matched:sarna",
+     "target": "opt:kovil",
+     "expect": "matched:kovil",
      "say": {
-      "en": "Match sarnā.",
-      "hi": "सरना को जोड़ो।"
+      "en": "Tap Tamil Nadu for kovilkadu.",
+      "hi": "कोविलकाडु के लिए तमिलनाडु छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:oran",
-     "expect": "all-matched",
+     "target": "opt:devara",
+     "expect": "matched:devara",
      "say": {
-      "en": "Match the rest.",
-      "hi": "बाकी को जोड़ो।"
+      "en": "Devarakadu is a Kannada word. Tap its state.",
+      "hi": "देवरकाडु कन्नड़ शब्द है। इसका राज्य छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:devrai",
+     "expect": "matched:devrai",
+     "say": {
+      "en": "Devrai is Marathi. Tap its state.",
+      "hi": "देवराई मराठी है। इसका राज्य छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Sacred groves exist all over India, from Kerala to Meghalaya and from Rajasthan to Tamil Nadu. People call them by names in their own language, kāvu, kovilkādu, devare kādu, dev van, sarnā, oraṇ and more. The idea is the same everywhere: a patch of forest is left untouched because it is the home of a deity, and so it shelters wildlife and water.",
-      "hi": "पवित्र उपवन पूरे भारत में हैं, केरल से मेघालय तक और राजस्थान से तमिलनाडु तक। लोग उन्हें अपनी भाषा के नामों से बुलाते हैं: कावु, कोविलकाडु, देवरे काडु, देव वन, सरना, ओरण आदि। विचार हर जगह वही है: वन का एक टुकड़ा देवता का घर मानकर अछूता छोड़ा जाता है और इस तरह वह वन्य जीवन और पानी को आश्रय देता है।"
+      "en": "Sacred groves are found from Kerala to Meghalaya and from Rajasthan to Jharkhand. Each region has its own name, but the idea is the same: a forest kept uncut for a deity.",
+      "hi": "पवित्र उपवन केरल से मेघालय तक और राजस्थान से झारखंड तक मिलते हैं। हर इलाक़े का अपना नाम है, पर सोच एक ही है: देवता के लिए बिना कटा रखा जंगल।"
      }
     },
     {
@@ -750,13 +903,13 @@
      "items": [
       {
        "q": {
-        "en": "In which state would you find sarnā groves?",
-        "hi": "सरना उपवन किस राज्य में मिलते हैं?"
+        "en": "In which state are sacred groves called law kyntang?",
+        "hi": "किस राज्य में पवित्र उपवनों को लॉ क्यंतांग कहते हैं?"
        },
        "options": [
         {
-         "en": "Jharkhand",
-         "hi": "झारखंड"
+         "en": "Meghalaya",
+         "hi": "मेघालय"
         },
         {
          "en": "Kerala",
@@ -768,29 +921,65 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Sarnā is the name used in Jharkhand.",
-        "hi": "झारखंड में यही नाम चलता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Kerala calls them kāvu.",
-         "hi": "केरल में उन्हें कावु कहते हैं।"
+         "en": "Kerala uses kavu.",
+         "hi": "केरल में कावु कहते हैं।"
         },
         {
-         "en": "Rajasthan calls them oraṇ.",
-         "hi": "राजस्थान में उन्हें ओरण कहते हैं।"
+         "en": "Rajasthan uses oran.",
+         "hi": "राजस्थान में ओरण कहते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Law kyntang are the sacred forests of the Khasi people of Meghalaya.",
+        "hi": "लॉ क्यंतांग मेघालय के खासी लोगों के पवित्र जंगल हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "What do all these names have in common?",
+        "hi": "इन सब नामों में क्या समान है?"
+       },
+       "options": [
+        {
+         "en": "They are all markets",
+         "hi": "ये सब बाज़ार हैं"
+        },
+        {
+         "en": "They are all forests kept uncut for a deity",
+         "hi": "ये सब देवता के लिए बिना कटे रखे जंगल हैं"
+        },
+        {
+         "en": "They are all rivers",
+         "hi": "ये सब नदियाँ हैं"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Nothing is sold in a sacred grove.",
+         "hi": "पवित्र उपवन में कुछ नहीं बिकता।"
+        },
+        "",
+        {
+         "en": "They are forests, not rivers.",
+         "hi": "ये जंगल हैं, नदियाँ नहीं।"
+        }
+       ],
+       "why": {
+        "en": "Different words, one idea: a sacred grove protected by the community.",
+        "hi": "अलग शब्द, एक सोच: समुदाय का बचाया हुआ पवित्र उपवन।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find out what a sacred grove, or a protected patch of nature, is called in your own language or district.",
-      "hi": "पता करो कि तुम्हारी भाषा या ज़िले में पवित्र उपवन, या प्रकृति के किसी संरक्षित टुकड़े, को क्या कहते हैं।"
+      "en": "Match the last names yourself.",
+      "hi": "बाक़ी नाम ख़ुद मिलाओ।"
      }
     }
    ]
@@ -800,92 +989,94 @@
    "topic": "8.2",
    "template": "map",
    "title": {
-    "en": "The four places of the Kumbh Mela",
-    "hi": "कुंभ मेले के चार स्थान"
+    "en": "The four towns of the Kumbh Mela",
+    "hi": "कुंभ मेले के चार नगर"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
     "layers": [
-     "rivers",
-     "states"
+     "rivers"
     ],
-    "task": "label",
+    "show": [
+     "rivers"
+    ],
     "places": [
-     "haridwar",
      "prayagraj",
+     "haridwar",
+     "ujjain",
      "nashik",
-     "ujjain"
+     "varanasi"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "label:prayagraj",
+     "target": "place:prayagraj",
      "expect": "located:prayagraj",
      "say": {
-      "en": "Tap Prayagraj, where the Ganga and Yamuna meet, then its pin.",
-      "hi": "प्रयागराज पर टैप करो, जहाँ गंगा और यमुना मिलती हैं, फिर उसका पिन चुनो।"
+      "en": "Tap Prayagraj, where the Ganga and the Yamuna meet. The Maha Kumbh is held here.",
+      "hi": "प्रयागराज पर टैप करो, जहाँ गंगा और यमुना मिलती हैं। महाकुंभ यहीं होता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:haridwar",
+     "expect": "located:haridwar",
+     "say": {
+      "en": "Tap Haridwar, where the Ganga comes out of the mountains.",
+      "hi": "हरिद्वार पर टैप करो, जहाँ गंगा पहाड़ों से निकलती है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The Kumbh Mela is held at places on the banks of which kind of feature?",
-      "hi": "कुंभ मेला किस तरह की प्राकृतिक जगहों के किनारे लगता है?"
+      "en": "Two more Kumbh towns are away from the Ganga. Which rivers do you think they stand on?",
+      "hi": "कुंभ के दो और नगर गंगा से दूर हैं। तुम्हें क्या लगता है वो किन नदियों पर हैं?"
      },
      "options": [
       {
-       "id": "river",
-       "en": "Rivers",
-       "hi": "नदियों"
+       "id": "sg",
+       "en": "The Shipra and the Godavari",
+       "hi": "शिप्रा और गोदावरी"
       },
       {
-       "id": "desert",
-       "en": "Deserts",
-       "hi": "मरुस्थलों"
+       "id": "bk",
+       "en": "The Brahmaputra and the Kaveri",
+       "hi": "ब्रह्मपुत्र और कावेरी"
       },
       {
-       "id": "plateau",
-       "en": "Dry plateaus",
-       "hi": "सूखे पठारों"
+       "id": "ny",
+       "en": "The Narmada and the Indus",
+       "hi": "नर्मदा और सिंधु"
       }
      ],
-     "answer": "river"
+     "answer": "sg"
     },
     {
      "kind": "do",
-     "target": "label:haridwar",
-     "expect": "located:haridwar",
-     "say": {
-      "en": "Label Haridwar, where the Ganga leaves the mountains.",
-      "hi": "हरिद्वार को नाम दो, जहाँ गंगा पहाड़ों से उतरती है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:ujjain",
+     "target": "place:ujjain",
      "expect": "located:ujjain",
      "say": {
-      "en": "Label Ujjain on the Shipra river.",
-      "hi": "शिप्रा नदी पर स्थित उज्जैन को नाम दो।"
+      "en": "Tap Ujjain and read which river it is on.",
+      "hi": "उज्जैन पर टैप करो और पढ़ो कि ये किस नदी पर है।"
      }
     },
     {
      "kind": "do",
-     "target": "label:nashik",
-     "expect": "labelled",
+     "target": "place:nashik",
+     "expect": "located:nashik",
      "say": {
-      "en": "Label Nashik, near the source of the Godavari.",
-      "hi": "गोदावरी के उद्गम के पास नासिक को नाम दो।"
+      "en": "Tap Nashik, near the source of the Godavari.",
+      "hi": "नासिक पर टैप करो, गोदावरी के उद्गम के पास।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Kumbh Mela is held in four cities: Haridwar, Prayagraj, Nashik and Ujjain, all beside rivers. A legend says that drops of the nectar of immortality fell at these four places. People take a holy dip in the river at the fixed time. In 2025 about 660 million people took part, and UNESCO lists the Kumbh Mela as an intangible heritage of the world.",
-      "hi": "कुंभ मेला चार नगरों में लगता है: हरिद्वार, प्रयागराज, नासिक और उज्जैन, जो सब नदियों के किनारे हैं। एक कथा कहती है कि अमृत की बूँदें इन्हीं चार स्थानों पर गिरी थीं। निश्चित समय पर लोग नदी में पवित्र स्नान करते हैं। 2025 में लगभग 66 करोड़ लोग शामिल हुए और यूनेस्को ने कुंभ मेले को विश्व की अमूर्त विरासत में सूचीबद्ध किया है।"
+      "en": "The Kumbh Mela moves in turn between four river towns: Haridwar and Prayagraj on the Ganga, Ujjain on the Shipra and Nashik on the Godavari. Each town hosts a full Kumbh about every 12 years.",
+      "hi": "कुंभ मेला बारी-बारी से चार नदी-नगरों में होता है: गंगा पर हरिद्वार और प्रयागराज, शिप्रा पर उज्जैन और गोदावरी पर नासिक। हर नगर में पूरा कुंभ लगभग हर 12 साल में होता है।"
      }
     },
     {
@@ -893,8 +1084,8 @@
      "items": [
       {
        "q": {
-        "en": "Which of these is a Kumbh Mela city?",
-        "hi": "इनमें से कौन-सा कुंभ मेले का नगर है?"
+        "en": "Which Kumbh town is at a confluence of rivers?",
+        "hi": "कुंभ का कौन-सा नगर नदियों के संगम पर है?"
        },
        "options": [
         {
@@ -902,38 +1093,74 @@
          "hi": "नासिक"
         },
         {
-         "en": "Jaipur",
-         "hi": "जयपुर"
+         "en": "Prayagraj",
+         "hi": "प्रयागराज"
         },
         {
-         "en": "Chennai",
-         "hi": "चेन्नई"
+         "en": "Ujjain",
+         "hi": "उज्जैन"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Haridwar, Prayagraj, Nashik and Ujjain host the Kumbh Mela.",
-        "hi": "हरिद्वार, प्रयागराज, नासिक और उज्जैन में कुंभ मेला लगता है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Nashik is on the Godavari alone.",
+         "hi": "नासिक सिर्फ़ गोदावरी पर है।"
+        },
         "",
         {
-         "en": "Jaipur is not on the list of the four places.",
-         "hi": "जयपुर चारों स्थानों की सूची में नहीं है।"
+         "en": "Ujjain is on the Shipra.",
+         "hi": "उज्जैन शिप्रा पर है।"
+        }
+       ],
+       "why": {
+        "en": "At Prayagraj the Ganga and the Yamuna meet; tradition adds the unseen Sarasvati.",
+        "hi": "प्रयागराज में गंगा और यमुना मिलती हैं; परंपरा अदृश्य सरस्वती को भी जोड़ती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "About how often does each town host a full Kumbh?",
+        "hi": "हर नगर में पूरा कुंभ लगभग कितने समय में होता है?"
+       },
+       "options": [
+        {
+         "en": "Every year",
+         "hi": "हर साल"
         },
         {
-         "en": "Chennai is not one of the four either.",
-         "hi": "चेन्नई भी चारों में नहीं है।"
+         "en": "About every 12 years",
+         "hi": "लगभग हर 12 साल"
+        },
+        {
+         "en": "Every 100 years",
+         "hi": "हर 100 साल"
         }
-       ]
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Smaller fairs are yearly, but the full Kumbh is not.",
+         "hi": "छोटे मेले हर साल होते हैं, पर पूरा कुंभ नहीं।"
+        },
+        "",
+        {
+         "en": "That is far too long.",
+         "hi": "ये बहुत लंबा है।"
+        }
+       ],
+       "why": {
+        "en": "The full Kumbh returns to each town about every 12 years.",
+        "hi": "पूरा कुंभ हर नगर में लगभग हर 12 साल में लौटता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the rivers layer on. Which river does each of the four cities stand beside?",
-      "hi": "नदियों की परत चालू करो। चारों नगर किस-किस नदी के किनारे हैं?"
+      "en": "Tap Varanasi too, and switch the rivers on and off to see which sacred towns lie along the Ganga.",
+      "hi": "वाराणसी पर भी टैप करो, और नदियाँ चालू-बंद करके देखो कौन-से पवित्र नगर गंगा के किनारे हैं।"
      }
     }
    ]
