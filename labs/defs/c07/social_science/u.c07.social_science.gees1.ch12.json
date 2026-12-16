@@ -60,20 +60,25 @@
   {
    "id": "c07-social_science-gees1-ch12-needs",
    "topic": "12.1",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "Needs and wants",
-    "hi": "आवश्यकताएँ और इच्छाएँ"
+    "hi": "ज़रूरतें और इच्छाएँ"
    },
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Something a family might buy is on the desk. Is it a need or a want?",
+     "hi": "मेज़ पर ऐसी चीज़ है जो परिवार ख़रीद सकता है। ये ज़रूरत है या इच्छा?"
+    },
     "bins": [
      {
       "id": "need",
       "label": {
        "en": "A need",
-       "hi": "आवश्यकता"
+       "hi": "ज़रूरत"
       }
      },
      {
@@ -86,15 +91,27 @@
     ],
     "cards": [
      {
-      "id": "food",
+      "id": "rice",
       "text": {
-       "en": "Rice, dal and vegetables for lunch",
-       "hi": "दोपहर के लिए चावल, दाल और सब्ज़ी"
+       "en": "Rice, dal and vegetables for the week",
+       "hi": "हफ़्ते भर के चावल, दाल और सब्ज़ी"
       },
       "bin": "need",
       "why": {
-       "en": "Food is needed to stay alive, so it is a need.",
-       "hi": "जीवित रहने के लिए भोजन चाहिए, इसलिए यह आवश्यकता है।"
+       "en": "Everyone needs food to live.",
+       "hi": "जीने के लिए सबको खाना चाहिए।"
+      }
+     },
+     {
+      "id": "game",
+      "text": {
+       "en": "A new video game",
+       "hi": "नया वीडियो गेम"
+      },
+      "bin": "want",
+      "why": {
+       "en": "It is fun, but we can live without it.",
+       "hi": "ये मज़ेदार है, पर इसके बिना जी सकते हैं।"
       }
      },
      {
@@ -105,44 +122,8 @@
       },
       "bin": "need",
       "why": {
-       "en": "We cannot survive without water.",
-       "hi": "पानी के बिना हम जीवित नहीं रह सकते।"
-      }
-     },
-     {
-      "id": "shirt",
-      "text": {
-       "en": "A warm shirt for the winter",
-       "hi": "सर्दी के लिए गर्म कमीज़"
-      },
-      "bin": "need",
-      "why": {
-       "en": "Clothing protects the body, so it is a need.",
-       "hi": "कपड़े शरीर की रक्षा करते हैं, इसलिए यह आवश्यकता है।"
-      }
-     },
-     {
-      "id": "roof",
-      "text": {
-       "en": "A home to live in",
-       "hi": "रहने के लिए घर"
-      },
-      "bin": "need",
-      "why": {
-       "en": "Shelter is one of the basic needs.",
-       "hi": "आश्रय बुनियादी आवश्यकताओं में से है।"
-      }
-     },
-     {
-      "id": "game",
-      "text": {
-       "en": "A new video game",
-       "hi": "एक नया वीडियो गेम"
-      },
-      "bin": "want",
-      "why": {
-       "en": "It is nice to have, but we can live without it.",
-       "hi": "यह अच्छा तो है, पर इसके बिना भी जीवन चल सकता है।"
+       "en": "We cannot live without water.",
+       "hi": "पानी के बिना हम नहीं जी सकते।"
       }
      },
      {
@@ -153,42 +134,75 @@
       },
       "bin": "want",
       "why": {
-       "en": "A treat is something we desire, not something we need to survive.",
-       "hi": "यह हमारी चाह है, जीवित रहने के लिए ज़रूरी नहीं।"
+       "en": "A treat is nice to have, not necessary.",
+       "hi": "मीठी चीज़ हो तो अच्छा, पर ज़रूरी नहीं।"
       }
      },
      {
-      "id": "sandals",
+      "id": "sweater",
       "text": {
-       "en": "A fancy third pair of sandals",
-       "hi": "चप्पलों का तीसरा सजीला जोड़ा"
+       "en": "A warm sweater for winter",
+       "hi": "सर्दी के लिए गर्म स्वेटर"
       },
-      "bin": "want",
+      "bin": "need",
       "why": {
-       "en": "You already have footwear, so this is a want.",
-       "hi": "आपके पास चप्पलें पहले से हैं, इसलिए यह इच्छा है।"
+       "en": "Clothes protect the body from cold.",
+       "hi": "कपड़े शरीर को ठंड से बचाते हैं।"
       }
      },
      {
-      "id": "phone",
+      "id": "rent",
       "text": {
-       "en": "The latest model of a mobile phone",
-       "hi": "मोबाइल फ़ोन का सबसे नया मॉडल"
+       "en": "Rent for the family's home",
+       "hi": "परिवार के घर का किराया"
+      },
+      "bin": "need",
+      "why": {
+       "en": "A home is a basic need.",
+       "hi": "घर बुनियादी ज़रूरत है।"
+      }
+     },
+     {
+      "id": "watch",
+      "text": {
+       "en": "A second, fancier watch",
+       "hi": "दूसरी, ज़्यादा शौक़ीन घड़ी"
       },
       "bin": "want",
       "why": {
-       "en": "A newer model is a desire; an older phone works too.",
-       "hi": "नया मॉडल इच्छा है; पुराना फ़ोन भी चल जाता है।"
+       "en": "One watch already does the job.",
+       "hi": "एक घड़ी से काम चल जाता है।"
+      }
+     },
+     {
+      "id": "medicine",
+      "text": {
+       "en": "Medicine prescribed by a doctor",
+       "hi": "डॉक्टर की लिखी दवा"
+      },
+      "bin": "need",
+      "why": {
+       "en": "Medicine is needed to get well.",
+       "hi": "ठीक होने के लिए दवा चाहिए।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "bin:need",
+     "expect": "filed:rice",
+     "say": {
+      "en": "Food for the week. File it as a need.",
+      "hi": "हफ़्ते भर का खाना। इसे ज़रूरत में रखो।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Is a mobile phone upgrade a need or a want?",
-      "hi": "मोबाइल फ़ोन का नया मॉडल आवश्यकता है या इच्छा?"
+      "en": "Next: a new video game. Need or want?",
+      "hi": "अगला: नया वीडियो गेम। ज़रूरत या इच्छा?"
      },
      "options": [
       {
@@ -199,43 +213,39 @@
       {
        "id": "need",
        "en": "A need",
-       "hi": "आवश्यकता"
+       "hi": "ज़रूरत"
+      },
+      {
+       "id": "both",
+       "en": "Always both",
+       "hi": "हमेशा दोनों"
       }
      ],
      "answer": "want"
     },
     {
      "kind": "do",
-     "target": "card:food",
-     "expect": "correct:food",
+     "target": "bin:want",
+     "expect": "filed:game",
      "say": {
-      "en": "Put the lunch in the right group.",
-      "hi": "दोपहर के भोजन को सही समूह में रखो।"
+      "en": "File the video game as a want.",
+      "hi": "वीडियो गेम को इच्छा में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:game",
-     "expect": "correct:game",
+     "target": "bin:need",
+     "expect": "filed:water",
      "say": {
-      "en": "Now place the video game.",
-      "hi": "अब वीडियो गेम को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
+      "en": "Clean drinking water. Which tray?",
+      "hi": "साफ़ पीने का पानी। कौन-सी ट्रे?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A need is something a person requires to survive, such as food, water, clothing and shelter. A want is something a person desires but does not need to survive. Markets help us get both, so a market sells things we need and things we want.",
-      "hi": "आवश्यकता वह है जो जीवित रहने के लिए चाहिए, जैसे भोजन, पानी, कपड़े और आश्रय। इच्छा वह है जो हम चाहते हैं पर जीवित रहने के लिए ज़रूरी नहीं। बाज़ार हमें दोनों दिलाते हैं, इसलिए वहाँ हमारी आवश्यकता की और इच्छा की, दोनों तरह की चीज़ें बिकती हैं।"
+      "en": "A need is something we require to live well: food, water, clothes, a home and medicine. A want is something nice to have that we can live without. Families usually meet needs first, then wants with the money left over.",
+      "hi": "ज़रूरत वो है जो अच्छे से जीने के लिए चाहिए: खाना, पानी, कपड़े, घर और दवा। इच्छा वो है जो हो तो अच्छा, पर जिसके बिना जी सकते हैं। परिवार आमतौर पर पहले ज़रूरतें पूरी करते हैं, फिर बचे पैसे से इच्छाएँ।"
      }
     },
     {
@@ -243,47 +253,47 @@
      "items": [
       {
        "q": {
-        "en": "A person has only one warm jacket and needs another because the first one is torn and it is winter. Which is it?",
-        "hi": "एक व्यक्ति के पास एक ही गर्म जैकेट है, वह फट गया है और सर्दी है, इसलिए उसे दूसरा चाहिए। यह क्या है?"
+        "en": "For someone who works by taking orders on a phone, the phone is most likely...",
+        "hi": "जो व्यक्ति फ़ोन पर ऑर्डर लेकर काम करता है, उसके लिए फ़ोन सबसे ज़्यादा संभावना से..."
        },
        "options": [
         {
-         "en": "A need, because it protects the body in winter",
-         "hi": "आवश्यकता, क्योंकि यह सर्दी में शरीर की रक्षा करता है"
+         "en": "A need",
+         "hi": "ज़रूरत है"
         },
         {
-         "en": "A want, because jackets are never needed",
-         "hi": "इच्छा, क्योंकि जैकेट कभी ज़रूरी नहीं होते"
+         "en": "Only a toy",
+         "hi": "सिर्फ़ खिलौना है"
         },
         {
-         "en": "Neither; only food is a need",
-         "hi": "दोनों में से कुछ नहीं; केवल भोजन आवश्यकता है"
+         "en": "Neither",
+         "hi": "दोनों में से कुछ नहीं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Clothing for cold weather protects health, so in this case it is a need.",
-        "hi": "ठंड में पहनने के कपड़े सेहत की रक्षा करते हैं, इसलिए इस स्थिति में यह आवश्यकता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The same item can be a want when you have plenty already. Here it is torn and the weather is cold.",
-         "hi": "जब आपके पास पहले से बहुत हों तो वही चीज़ इच्छा हो सकती है। यहाँ जैकेट फटा है और मौसम ठंडा है।"
+         "en": "It is how this person earns a living.",
+         "hi": "इसी से ये व्यक्ति रोज़ी कमाता है।"
         },
         {
-         "en": "Food is a need but so are clothing and shelter.",
-         "hi": "भोजन आवश्यकता है, पर कपड़े और आश्रय भी हैं।"
+         "en": "It matters a lot for their work.",
+         "hi": "उनके काम के लिए ये बहुत मायने रखता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The same thing can be a need for one person and a want for another.",
+        "hi": "एक ही चीज़ किसी के लिए ज़रूरत और किसी और के लिए इच्छा हो सकती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write one thing your family bought last week. Was it a need or a want? Could it be both for different people?",
-      "hi": "पिछले हफ़्ते आपके परिवार ने जो एक चीज़ ख़रीदी, उसे लिखो। वह आवश्यकता थी या इच्छा? क्या अलग-अलग लोगों के लिए वह दोनों हो सकती है?"
+      "en": "Sort the rest yourself. Then think of one thing that could be a need for one person and a want for another.",
+      "hi": "बाक़ी ख़ुद छाँटो। फिर ऐसी एक चीज़ सोचो जो किसी के लिए ज़रूरत और किसी और के लिए इच्छा हो।"
      }
     }
    ]
@@ -313,44 +323,35 @@
     {
      "kind": "predict",
      "say": {
-      "en": "A seller asks ₹80 a kg for guavas, but ₹40 would sell all of them. What will happen at ₹80?",
-      "hi": "एक विक्रेता अमरूद ₹80 किलो माँगता है, पर ₹40 पर सब बिक जाएँगे। ₹80 पर क्या होगा?"
+      "en": "A seller asks ₹80 a kilo for guavas, but at ₹40 all of them would sell. What happens at ₹80?",
+      "hi": "एक विक्रेता अमरूद के ₹80 किलो माँगता है, पर ₹40 पर सब बिक जाएँगे। ₹80 पर क्या होगा?"
      },
      "options": [
       {
        "id": "left",
        "en": "Many guavas stay unsold",
-       "hi": "बहुत-से अमरूद बिना बिके रह जाएँगे"
+       "hi": "बहुत-से अमरूद बिना बिके रहेंगे"
       },
       {
        "id": "all",
        "en": "All guavas sell quickly",
-       "hi": "सारे अमरूद जल्दी बिक जाएँगे"
+       "hi": "सारे अमरूद जल्दी बिकेंगे"
       },
       {
        "id": "more",
-       "en": "Buyers will want more than the seller has",
-       "hi": "ख़रीदार विक्रेता के पास जितना है उससे ज़्यादा चाहेंगे"
+       "en": "Buyers want more than there is",
+       "hi": "ख़रीदार जितना है उससे ज़्यादा चाहेंगे"
       }
      ],
      "answer": "left"
     },
     {
      "kind": "do",
-     "target": "slider:price",
-     "expect": "computed",
-     "say": {
-      "en": "Slide the price down to ₹20 and let go. See who wants more than the seller has.",
-      "hi": "कीमत को ₹20 तक नीचे खिसकाओ और छोड़ दो। देखो कौन ज़्यादा माँगता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "slider:price",
+     "target": "play",
      "expect": "equilibrium",
      "say": {
-      "en": "Now slide the price to ₹40 and let go.",
-      "hi": "अब कीमत को ₹40 तक खिसकाओ और छोड़ दो।"
+      "en": "Press Play and watch the market move the price from ₹80.",
+      "hi": "Play दबाओ और देखो बाज़ार दाम को ₹80 से कैसे खिसकाता है।"
      }
     },
     {
@@ -358,8 +359,8 @@
      "target": "shift:demand:right",
      "expect": "shifted",
      "say": {
-      "en": "More buyers come to the market. Press the demand-right button.",
-      "hi": "बाज़ार में और ख़रीदार आए हैं। माँग दाईं ओर वाला बटन दबाओ।"
+      "en": "More buyers come to the market. Press the button that moves demand to the right.",
+      "hi": "बाज़ार में और ख़रीदार आते हैं। माँग को दाईं ओर खिसकाने वाला बटन दबाओ।"
      }
     },
     {
@@ -367,15 +368,15 @@
      "target": "play",
      "expect": "equilibrium",
      "say": {
-      "en": "Press Play and watch the price settle again.",
-      "hi": "चलाओ दबाओ और देखो कीमत फिर कहाँ टिकती है।"
+      "en": "Press Play again and see where the price settles now.",
+      "hi": "फिर Play दबाओ और देखो अब दाम कहाँ टिकता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "At a very high price buyers want little and guavas stay unsold. At a very low price buyers want more than the seller has. Where the quantity wanted equals the quantity offered, the price is just right: here ₹40. When more buyers come, demand rises and the price settles higher. These numbers are only for learning.",
-      "hi": "बहुत ऊँची कीमत पर ख़रीदार कम चाहते हैं और अमरूद बिना बिके रहते हैं। बहुत कम कीमत पर ख़रीदार विक्रेता के पास जितना है उससे ज़्यादा चाहते हैं। जहाँ चाही गई मात्रा और बेची जाने वाली मात्रा बराबर हो, कीमत ठीक होती है: यहाँ ₹40। ख़रीदार बढ़ने से माँग बढ़ती है और कीमत ऊँची टिकती है। ये संख्याएँ केवल सीखने के लिए हैं।"
+      "en": "At ₹80 buyers wanted few guavas and many stayed unsold, so the price fell until the guavas wanted equalled the guavas offered, at ₹40. When more buyers came, demand rose and the price settled higher. These numbers are made up to show the idea.",
+      "hi": "₹80 पर ख़रीदार कम अमरूद चाहते थे और बहुत-से बिना बिके रहे, तो दाम तब तक गिरा जब तक चाहे गए अमरूद दिए गए अमरूदों के बराबर न हुए, ₹40 पर। ज़्यादा ख़रीदार आने पर माँग बढ़ी और दाम ऊँचे पर टिका। ये संख्याएँ बात समझाने के लिए बनाई गई हैं।"
      }
     },
     {
@@ -384,46 +385,46 @@
       {
        "q": {
         "en": "What happens to the price when more buyers want the same guavas?",
-        "hi": "जब उतने ही अमरूदों के लिए और ख़रीदार आ जाएँ तो कीमत का क्या होता है?"
+        "hi": "जब उतने ही अमरूदों के लिए ज़्यादा ख़रीदार आएँ तो दाम का क्या होता है?"
        },
        "options": [
         {
          "en": "It tends to rise",
-         "hi": "वह बढ़ने लगती है"
+         "hi": "वो बढ़ने लगता है"
         },
         {
          "en": "It tends to fall",
-         "hi": "वह घटने लगती है"
+         "hi": "वो घटने लगता है"
         },
         {
          "en": "It does not change",
-         "hi": "वह नहीं बदलती"
+         "hi": "वो नहीं बदलता"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "More demand with the same supply pushes the price up until the market settles.",
-        "hi": "आपूर्ति वही और माँग ज़्यादा हो तो कीमत तब तक चढ़ती है जब तक बाज़ार टिक न जाए।"
-       },
        "wrong": [
         "",
         {
-         "en": "Falling prices come when buyers are few or sellers are many.",
-         "hi": "कीमत तब गिरती है जब ख़रीदार कम हों या विक्रेता बहुत हों।"
+         "en": "A fall comes when buyers are few or there is plenty to sell.",
+         "hi": "दाम तब गिरता है जब ख़रीदार कम हों या बेचने को बहुत हो।"
         },
         {
-         "en": "The price stays fixed only if both buyers and sellers stay the same.",
-         "hi": "कीमत तभी स्थिर रहती है जब ख़रीदार और विक्रेता दोनों वही रहें।"
+         "en": "Demand changed, so the price moves.",
+         "hi": "माँग बदली, तो दाम खिसकता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "More demand with the same supply pushes the price up.",
+        "hi": "वही आपूर्ति और ज़्यादा माँग दाम को ऊपर धकेलती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Slide the price to different values and read the message. Where is the seller happy and where are the buyers happy?",
-      "hi": "कीमत को अलग-अलग जगह खिसकाओ और संदेश पढ़ो। विक्रेता कहाँ ख़ुश है और ख़रीदार कहाँ?"
+      "en": "Try the other buttons and press Play each time. When does the price go up, and when does it go down?",
+      "hi": "दूसरे बटन आज़माओ और हर बार Play दबाओ। दाम कब बढ़ता है, और कब घटता है?"
      }
     }
    ]
@@ -454,23 +455,23 @@
      "kind": "predict",
      "say": {
       "en": "Fewer onions reach the market this season. What will happen to the price?",
-      "hi": "इस मौसम बाज़ार में प्याज़ कम पहुँचे हैं। कीमत का क्या होगा?"
+      "hi": "इस मौसम बाज़ार में कम प्याज़ पहुँचा है। दाम का क्या होगा?"
      },
      "options": [
       {
        "id": "up",
        "en": "It will rise",
-       "hi": "वह बढ़ेगी"
+       "hi": "वो बढ़ेगा"
       },
       {
        "id": "down",
        "en": "It will fall",
-       "hi": "वह घटेगी"
+       "hi": "वो घटेगा"
       },
       {
        "id": "same",
        "en": "It will stay the same",
-       "hi": "वह वैसी ही रहेगी"
+       "hi": "वो वैसा ही रहेगा"
       }
      ],
      "answer": "up"
@@ -480,8 +481,8 @@
      "target": "shift:supply:left",
      "expect": "shifted",
      "say": {
-      "en": "Press the supply-left button: sellers bring fewer onions.",
-      "hi": "आपूर्ति बाईं ओर वाला बटन दबाओ: विक्रेता कम प्याज़ लाए हैं।"
+      "en": "Press the button that moves supply to the left: sellers bring fewer onions.",
+      "hi": "आपूर्ति को बाईं ओर खिसकाने वाला बटन दबाओ: विक्रेता कम प्याज़ लाए हैं।"
      }
     },
     {
@@ -490,14 +491,14 @@
      "expect": "equilibrium",
      "say": {
       "en": "Press Play and watch where the price settles.",
-      "hi": "चलाओ दबाओ और देखो कीमत कहाँ टिकती है।"
+      "hi": "Play दबाओ और देखो दाम कहाँ टिकता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "When fewer onions come to the market, supply falls while demand stays the same. Buyers compete for the smaller stock, so the price rises. In the same way, a good harvest brings more onions and lowers the price. These numbers are made up to show the idea.",
-      "hi": "जब बाज़ार में प्याज़ कम आता है तो आपूर्ति घटती है और माँग वैसी ही रहती है। ख़रीदार कम माल के लिए होड़ करते हैं, इसलिए कीमत बढ़ती है। इसी तरह अच्छी फ़सल से ज़्यादा प्याज़ आता है और कीमत घटती है। ये संख्याएँ विचार समझाने के लिए बनाई गई हैं।"
+      "en": "When fewer onions come to the market, supply falls while demand stays the same. Buyers compete for the smaller stock, so the price rises. A good harvest does the opposite. These numbers are made up to show the idea.",
+      "hi": "जब बाज़ार में कम प्याज़ आता है तो आपूर्ति घटती है और माँग वैसी ही रहती है। ख़रीदार कम माल के लिए होड़ करते हैं, तो दाम बढ़ता है। अच्छी फ़सल इसका उल्टा करती है। ये संख्याएँ बात समझाने के लिए बनाई गई हैं।"
      }
     },
     {
@@ -506,16 +507,16 @@
       {
        "q": {
         "en": "Onion sellers bring many more onions than usual. What is likely?",
-        "hi": "प्याज़ बेचने वाले रोज़ से बहुत ज़्यादा प्याज़ लाते हैं। क्या होने की संभावना है?"
+        "hi": "प्याज़ वाले रोज़ से बहुत ज़्यादा प्याज़ लाते हैं। क्या होने की संभावना है?"
        },
        "options": [
         {
          "en": "The price falls",
-         "hi": "कीमत गिरती है"
+         "hi": "दाम गिरता है"
         },
         {
          "en": "The price rises a lot",
-         "hi": "कीमत बहुत बढ़ जाती है"
+         "hi": "दाम बहुत बढ़ता है"
         },
         {
          "en": "Buyers disappear",
@@ -523,29 +524,29 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "More supply with the same demand lowers the price.",
-        "hi": "माँग वही और आपूर्ति ज़्यादा हो तो कीमत घटती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A rise would come from a shortage, which is the opposite case.",
-         "hi": "कीमत का बढ़ना कमी से होता है, जो उल्टी स्थिति है।"
+         "en": "A rise comes from a shortage, the opposite case.",
+         "hi": "दाम कमी से बढ़ता है, जो उल्टा मामला है।"
         },
         {
-         "en": "Buyers do not vanish; they buy more when prices fall.",
-         "hi": "ख़रीदार ग़ायब नहीं होते; कीमत गिरने पर वे ज़्यादा ख़रीदते हैं।"
+         "en": "Buyers stay, and buy more when prices fall.",
+         "hi": "ख़रीदार रहते हैं, और दाम गिरने पर ज़्यादा ख़रीदते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "More supply with the same demand lowers the price.",
+        "hi": "वही माँग और ज़्यादा आपूर्ति से दाम घटता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press the supply-right button instead and play again. What happens to the price of onions in a bumper year?",
-      "hi": "इसके बदले आपूर्ति दाईं ओर दबाओ और फिर चलाओ। भरपूर फ़सल वाले साल में प्याज़ की कीमत का क्या होता है?"
+      "en": "Now press the button that moves supply to the right and play again. What happens to onion prices in a bumper year?",
+      "hi": "अब आपूर्ति को दाईं ओर खिसकाने वाला बटन दबाओ और फिर चलाओ। बंपर फ़सल वाले साल में प्याज़ के दाम का क्या होता है?"
      }
     }
    ]
@@ -553,7 +554,7 @@
   {
    "id": "c07-social_science-gees1-ch12-trade",
    "topic": "12.3",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "Selling abroad and buying from abroad",
     "hi": "विदेश में बेचना और विदेश से ख़रीदना"
@@ -561,141 +562,122 @@
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "A trade is on the desk. Is India selling abroad or buying from abroad?",
+     "hi": "मेज़ पर एक व्यापार है। भारत बाहर बेच रहा है या बाहर से ख़रीद रहा है?"
+    },
     "bins": [
      {
       "id": "export",
       "label": {
        "en": "Export: India sells abroad",
-       "hi": "निर्यात: भारत विदेश में बेचता है"
+       "hi": "निर्यात: भारत बाहर बेचता है"
       }
      },
      {
       "id": "import",
       "label": {
        "en": "Import: India buys from abroad",
-       "hi": "आयात: भारत विदेश से ख़रीदता है"
+       "hi": "आयात: भारत बाहर से ख़रीदता है"
       }
      }
     ],
     "cards": [
      {
-      "id": "software",
-      "text": {
-       "en": "Software services to North America",
-       "hi": "उत्तरी अमेरिका को सॉफ़्टवेयर सेवाएँ"
-      },
-      "bin": "export",
-      "why": {
-       "en": "India sells these services to buyers abroad.",
-       "hi": "भारत ये सेवाएँ विदेश के ख़रीदारों को बेचता है।"
-      }
-     },
-     {
-      "id": "pharma",
-      "text": {
-       "en": "Pharmaceuticals to Africa",
-       "hi": "अफ़्रीका को दवाएँ"
-      },
-      "bin": "export",
-      "why": {
-       "en": "India sends medicines to Africa, so it is an export.",
-       "hi": "भारत अफ़्रीका को दवाएँ भेजता है, इसलिए यह निर्यात है।"
-      }
-     },
-     {
-      "id": "machines",
-      "text": {
-       "en": "Engineering goods like machinery to Europe",
-       "hi": "यूरोप को मशीनरी जैसा इंजीनियरिंग सामान"
-      },
-      "bin": "export",
-      "why": {
-       "en": "These goods leave India and are sold in Europe.",
-       "hi": "ये चीज़ें भारत से जाकर यूरोप में बिकती हैं।"
-      }
-     },
-     {
-      "id": "refined",
-      "text": {
-       "en": "Refined petroleum products to West Asia",
-       "hi": "पश्चिम एशिया को परिष्कृत पेट्रोलियम उत्पाद"
-      },
-      "bin": "export",
-      "why": {
-       "en": "India sells these products to West Asia.",
-       "hi": "भारत ये उत्पाद पश्चिम एशिया को बेचता है।"
-      }
-     },
-     {
-      "id": "chem",
-      "text": {
-       "en": "Chemical products to South America",
-       "hi": "दक्षिण अमेरिका को रासायनिक उत्पाद"
-      },
-      "bin": "export",
-      "why": {
-       "en": "Goods sent out of India are exports.",
-       "hi": "भारत से बाहर भेजा गया सामान निर्यात है।"
-      }
-     },
-     {
       "id": "crude",
       "text": {
-       "en": "Crude petroleum from West Asia",
-       "hi": "पश्चिम एशिया से कच्चा पेट्रोलियम"
+       "en": "Crude oil shipped to India from West Asia",
+       "hi": "पश्चिम एशिया से भारत आया कच्चा तेल"
       },
       "bin": "import",
       "why": {
-       "en": "India buys crude oil from West Asia and brings it in.",
-       "hi": "भारत पश्चिम एशिया से कच्चा तेल ख़रीदकर लाता है।"
+       "en": "India buys much of its crude oil from abroad.",
+       "hi": "भारत अपना बहुत-सा कच्चा तेल बाहर से ख़रीदता है।"
       }
      },
      {
-      "id": "aircraft",
+      "id": "software",
       "text": {
-       "en": "Aircraft and parts from North America",
-       "hi": "उत्तरी अमेरिका से विमान और पुर्ज़े"
+       "en": "Software services for clients in North America",
+       "hi": "उत्तरी अमेरिका के ग्राहकों के लिए सॉफ़्टवेयर सेवाएँ"
       },
-      "bin": "import",
+      "bin": "export",
       "why": {
-       "en": "India buys them from abroad.",
-       "hi": "भारत इन्हें विदेश से ख़रीदता है।"
+       "en": "India sells these services abroad.",
+       "hi": "भारत ये सेवाएँ बाहर बेचता है।"
       }
      },
      {
-      "id": "diamonds",
+      "id": "medicine",
       "text": {
-       "en": "Diamonds from Africa",
-       "hi": "अफ़्रीका से हीरे"
+       "en": "Medicines made in India sold in Africa",
+       "hi": "भारत में बनी दवाएँ अफ़्रीका में बिकीं"
       },
-      "bin": "import",
+      "bin": "export",
       "why": {
-       "en": "These come into India from Africa.",
-       "hi": "ये अफ़्रीका से भारत में आते हैं।"
+       "en": "Goods leaving India are exports.",
+       "hi": "भारत से जाने वाली चीज़ें निर्यात हैं।"
       }
      },
      {
-      "id": "oils",
+      "id": "gold",
       "text": {
-       "en": "Vegetable oils from South-East Asia",
-       "hi": "दक्षिण-पूर्व एशिया से खाने के तेल"
+       "en": "Gold bought from other countries",
+       "hi": "दूसरे देशों से ख़रीदा सोना"
       },
       "bin": "import",
       "why": {
-       "en": "India buys palm and similar oils from other countries.",
-       "hi": "भारत पाम जैसे तेल दूसरे देशों से ख़रीदता है।"
+       "en": "India buys gold from abroad.",
+       "hi": "भारत बाहर से सोना ख़रीदता है।"
       }
      },
      {
-      "id": "copper",
+      "id": "rice",
       "text": {
-       "en": "Mineral ores like copper from South America",
-       "hi": "दक्षिण अमेरिका से ताँबे जैसे अयस्क"
+       "en": "Basmati rice sent to West Asia",
+       "hi": "पश्चिम एशिया भेजा गया बासमती चावल"
+      },
+      "bin": "export",
+      "why": {
+       "en": "India is a big seller of rice abroad.",
+       "hi": "भारत बाहर चावल का बड़ा विक्रेता है।"
+      }
+     },
+     {
+      "id": "phones",
+      "text": {
+       "en": "Electronic parts bought from East Asia",
+       "hi": "पूर्वी एशिया से ख़रीदे इलेक्ट्रॉनिक पुर्ज़े"
       },
       "bin": "import",
       "why": {
-       "en": "Ores are bought from abroad and brought in.",
-       "hi": "अयस्क विदेश से ख़रीदकर लाए जाते हैं।"
+       "en": "These come into India from abroad.",
+       "hi": "ये बाहर से भारत आते हैं।"
+      }
+     },
+     {
+      "id": "cloth",
+      "text": {
+       "en": "Cotton cloth from India sold in Europe",
+       "hi": "भारत का सूती कपड़ा यूरोप में बिका"
+      },
+      "bin": "export",
+      "why": {
+       "en": "Indian cloth is sold abroad.",
+       "hi": "भारतीय कपड़ा बाहर बिकता है।"
+      }
+     },
+     {
+      "id": "oil",
+      "text": {
+       "en": "Edible oil bought from other countries",
+       "hi": "दूसरे देशों से ख़रीदा खाने का तेल"
+      },
+      "bin": "import",
+      "why": {
+       "en": "India buys a lot of edible oil from abroad.",
+       "hi": "भारत बाहर से बहुत-सा खाने का तेल ख़रीदता है।"
       }
      }
     ]
@@ -704,8 +686,8 @@
     {
      "kind": "predict",
      "say": {
-      "en": "India buys crude petroleum from West Asia. Is that an export or an import?",
-      "hi": "भारत पश्चिम एशिया से कच्चा पेट्रोलियम ख़रीदता है। यह निर्यात है या आयात?"
+      "en": "India buys crude oil from West Asia. Is that an export or an import?",
+      "hi": "भारत पश्चिम एशिया से कच्चा तेल ख़रीदता है। ये निर्यात है या आयात?"
      },
      "options": [
       {
@@ -717,42 +699,47 @@
        "id": "export",
        "en": "An export",
        "hi": "निर्यात"
+      },
+      {
+       "id": "neither",
+       "en": "Neither",
+       "hi": "दोनों में से कुछ नहीं"
       }
      ],
      "answer": "import"
     },
     {
      "kind": "do",
-     "target": "card:crude",
-     "expect": "correct:crude",
+     "target": "bin:import",
+     "expect": "filed:crude",
      "say": {
-      "en": "Place the crude petroleum from West Asia.",
-      "hi": "पश्चिम एशिया के कच्चे पेट्रोलियम को रखो।"
+      "en": "File the crude oil as an import.",
+      "hi": "कच्चे तेल को आयात में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:software",
-     "expect": "correct:software",
+     "target": "bin:export",
+     "expect": "filed:software",
      "say": {
-      "en": "Now place the software services.",
-      "hi": "अब सॉफ़्टवेयर सेवाओं को रखो।"
+      "en": "Software services sold abroad. Which tray?",
+      "hi": "बाहर बेची सॉफ़्टवेयर सेवाएँ। कौन-सी ट्रे?"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:export",
+     "expect": "filed:medicine",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
+      "en": "Medicines made in India and sold in Africa. File them.",
+      "hi": "भारत में बनी और अफ़्रीका में बिकी दवाएँ। इन्हें रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Goods and services sold to another country are exports. Goods and services bought from another country are imports. A market that works within the country is a domestic market; one that crosses borders is an international market. India trades with every region of the world.",
-      "hi": "दूसरे देश को बेची गई वस्तुएँ और सेवाएँ निर्यात हैं। दूसरे देश से ख़रीदी गई वस्तुएँ और सेवाएँ आयात हैं। देश के भीतर चलने वाला बाज़ार घरेलू बाज़ार है; सीमाओं के पार चलने वाला अंतरराष्ट्रीय बाज़ार है। भारत दुनिया के हर क्षेत्र से व्यापार करता है।"
+      "en": "Goods and services sold to other countries are exports, and money comes into India. Goods and services bought from other countries are imports, and money goes out. Trade inside the country is the domestic market.",
+      "hi": "दूसरे देशों को बेची चीज़ें और सेवाएँ निर्यात हैं, और पैसा भारत में आता है। दूसरे देशों से ख़रीदी चीज़ें और सेवाएँ आयात हैं, और पैसा बाहर जाता है। देश के अंदर का व्यापार घरेलू बाज़ार है।"
      }
     },
     {
@@ -760,47 +747,47 @@
      "items": [
       {
        "q": {
-        "en": "A paper mill in Gujarat sells paper to a printer in Assam. Which market is this?",
-        "hi": "गुजरात की एक काग़ज़ मिल असम के एक छापेख़ाने को काग़ज़ बेचती है। यह कौन-सा बाज़ार है?"
+        "en": "A shop in Delhi sells shoes made in Agra. What kind of trade is this?",
+        "hi": "दिल्ली की एक दुकान आगरा में बने जूते बेचती है। ये किस तरह का व्यापार है?"
        },
        "options": [
         {
-         "en": "A domestic market",
-         "hi": "घरेलू बाज़ार"
-        },
-        {
-         "en": "An international market",
-         "hi": "अंतरराष्ट्रीय बाज़ार"
+         "en": "Domestic trade",
+         "hi": "घरेलू व्यापार"
         },
         {
          "en": "An export",
          "hi": "निर्यात"
+        },
+        {
+         "en": "An import",
+         "hi": "आयात"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Both seller and buyer are inside India.",
-        "hi": "विक्रेता और ख़रीदार दोनों भारत के भीतर हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "International trade crosses the borders of a country. This sale does not.",
-         "hi": "अंतरराष्ट्रीय व्यापार किसी देश की सीमा पार करता है। यह बिक्री नहीं करती।"
+         "en": "The shoes never leave India.",
+         "hi": "जूते भारत से बाहर नहीं जाते।"
         },
         {
-         "en": "An export needs the buyer to be in another country.",
-         "hi": "निर्यात में ख़रीदार का दूसरे देश में होना ज़रूरी है।"
+         "en": "Nothing comes from abroad.",
+         "hi": "कुछ बाहर से नहीं आता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Trade between places inside India is domestic.",
+        "hi": "भारत के अंदर की जगहों के बीच व्यापार घरेलू है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a few things at home. Do you see a label saying where it was made? Was it brought from abroad or made in India?",
-      "hi": "घर की कुछ चीज़ें देखो। क्या कोई लेबल बताता है कि वह कहाँ बनी? वह विदेश से आई या भारत में बनी?"
+      "en": "Sort the rest yourself. Then look at labels at home: which things were made abroad?",
+      "hi": "बाक़ी ख़ुद छाँटो। फिर घर पर लेबल देखो: कौन-सी चीज़ें बाहर बनीं?"
      }
     }
    ]
@@ -808,105 +795,165 @@
   {
    "id": "c07-social_science-gees1-ch12-chain",
    "topic": "12.4",
-   "template": "sequence",
+   "template": "sort-desk",
    "title": {
     "en": "From cotton field to your shirt",
-    "hi": "कपास के खेत से आपकी कमीज़ तक"
+    "hi": "कपास के खेत से तुम्हारी क़मीज़ तक"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "order",
+    "kind": "chain",
+    "prompt": {
+     "en": "Tap the steps of a shirt's journey, from the field to you.",
+     "hi": "क़मीज़ के सफ़र के क़दम छुओ, खेत से तुम तक।"
+    },
     "items": [
      {
       "id": "farm",
       "text": {
-       "en": "Farmers sell raw cotton at a cotton mandi",
-       "hi": "किसान कपास मंडी में कच्चा कपास बेचते हैं"
+       "en": "A farmer grows cotton and sells it at a mandi",
+       "hi": "किसान कपास उगाकर मंडी में बेचता है"
+      },
+      "why": {
+       "en": "Raw cotton is where the chain starts.",
+       "hi": "कड़ी कच्ची कपास से शुरू होती है।"
       }
      },
      {
-      "id": "weave",
+      "id": "mill",
       "text": {
-       "en": "Units in Surat weave the cotton into fabric on power looms",
-       "hi": "सूरत की इकाइयाँ करघों पर कपास से कपड़ा बुनती हैं"
+       "en": "Mills spin and weave the cotton into cloth",
+       "hi": "मिलें कपास की कताई-बुनाई करके कपड़ा बनाती हैं"
+      },
+      "why": {
+       "en": "Cloth must be made before shirts.",
+       "hi": "क़मीज़ से पहले कपड़ा बनना चाहिए।"
       }
      },
      {
       "id": "dye",
       "text": {
-       "en": "The fabric is dyed and finished in processing units",
-       "hi": "कपड़े की रँगाई और तैयारी प्रसंस्करण इकाइयों में होती है"
+       "en": "The cloth is dyed and finished",
+       "hi": "कपड़े की रँगाई और तैयारी होती है"
+      },
+      "why": {
+       "en": "Colour and finish come before stitching.",
+       "hi": "सिलाई से पहले रंग और तैयारी।"
+      }
+     },
+     {
+      "id": "factory",
+      "text": {
+       "en": "A factory stitches the shirts",
+       "hi": "कारख़ाना क़मीज़ें सिलता है"
+      },
+      "why": {
+       "en": "The factory is the producer of the shirt.",
+       "hi": "कारख़ाना क़मीज़ का उत्पादक है।"
       }
      },
      {
       "id": "whole",
       "text": {
-       "en": "Wholesalers buy the fabric in bulk and supply shops",
-       "hi": "थोक विक्रेता कपड़ा बड़ी मात्रा में ख़रीदकर दुकानों को देते हैं"
+       "en": "A wholesaler buys shirts in bulk and supplies shops",
+       "hi": "थोक विक्रेता थोक में क़मीज़ें लेकर दुकानों को देता है"
+      },
+      "why": {
+       "en": "Bulk buying comes before shop sales.",
+       "hi": "थोक ख़रीद दुकान की बिक्री से पहले।"
       }
      },
      {
       "id": "retail",
       "text": {
-       "en": "Retailers sell small quantities to consumers like us",
-       "hi": "खुदरा विक्रेता हम जैसे उपभोक्ताओं को थोड़ी-थोड़ी मात्रा में बेचते हैं"
+       "en": "A retailer sells a shirt to you",
+       "hi": "खुदरा विक्रेता तुम्हें एक क़मीज़ बेचता है"
+      },
+      "why": {
+       "en": "The retailer is the last link before the consumer.",
+       "hi": "खुदरा विक्रेता ग्राहक से पहले की आख़िरी कड़ी है।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "item:farm",
+     "expect": "next:farm",
+     "say": {
+      "en": "The chain starts on the farm. Tap that step.",
+      "hi": "कड़ी खेत से शुरू होती है। वो क़दम छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:mill",
+     "expect": "next:mill",
+     "say": {
+      "en": "Next, the cotton becomes cloth. Tap it.",
+      "hi": "अगला, कपास कपड़ा बनती है। इसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:dye",
+     "expect": "next:dye",
+     "say": {
+      "en": "The cloth is dyed and finished.",
+      "hi": "कपड़े की रँगाई और तैयारी।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Who sells to the final buyer: the wholesaler or the retailer?",
-      "hi": "अंतिम ख़रीदार को कौन बेचता है: थोक विक्रेता या खुदरा विक्रेता?"
+      "en": "Who comes just before the shop in the chain?",
+      "hi": "कड़ी में दुकान से ठीक पहले कौन आता है?"
      },
      "options": [
-      {
-       "id": "retail",
-       "en": "The retailer",
-       "hi": "खुदरा विक्रेता"
-      },
       {
        "id": "whole",
        "en": "The wholesaler",
        "hi": "थोक विक्रेता"
+      },
+      {
+       "id": "farm",
+       "en": "The farmer",
+       "hi": "किसान"
+      },
+      {
+       "id": "you",
+       "en": "The consumer",
+       "hi": "ग्राहक"
       }
      ],
-     "answer": "retail"
+     "answer": "whole"
     },
     {
      "kind": "do",
-     "target": "item:farm",
-     "expect": "placed:farm",
+     "target": "item:factory",
+     "expect": "next:factory",
      "say": {
-      "en": "Place the first step: the cotton leaves the farm.",
-      "hi": "पहला चरण रखो: कपास खेत से निकलता है।"
+      "en": "The factory stitches the shirts.",
+      "hi": "कारख़ाना क़मीज़ें सिलता है।"
      }
     },
     {
      "kind": "do",
-     "target": "item:retail",
-     "expect": "placed:retail",
+     "target": "item:whole",
+     "expect": "next:whole",
      "say": {
-      "en": "Place the last step: the shopkeeper sells to you.",
-      "hi": "आख़िरी चरण रखो: दुकानदार आपको बेचता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Fill the middle steps, then press Check.",
-      "hi": "बीच के चरण भरो, फिर जाँचो दबाओ।"
+      "en": "The wholesaler buys in bulk.",
+      "hi": "थोक विक्रेता थोक में ख़रीदता है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Goods reach us through a chain: raw materials go to producers, who make finished goods; wholesalers buy in bulk and store them; retailers near our homes sell small amounts. In Surat, raw cotton from mandis becomes fabric and garments through weaving and dyeing, and the product moves from one stage to another through markets.",
-      "hi": "चीज़ें हम तक एक कड़ी से पहुँचती हैं: कच्चा माल उत्पादकों के पास जाता है जो तैयार माल बनाते हैं; थोक विक्रेता उसे बड़ी मात्रा में ख़रीदकर रखते हैं; घरों के पास के खुदरा विक्रेता थोड़ी मात्रा में बेचते हैं। सूरत में मंडियों का कच्चा कपास बुनाई और रँगाई से कपड़ा और परिधान बनता है, और माल एक चरण से दूसरे चरण तक बाज़ारों से होकर जाता है।"
+      "en": "Goods reach us through a chain. Raw materials go to producers, who make finished goods. Wholesalers buy in bulk and supply shops. Retailers sell small amounts to consumers. Each link adds work and cost.",
+      "hi": "चीज़ें एक कड़ी से हम तक पहुँचती हैं। कच्चा माल उत्पादकों के पास जाता है, जो तैयार चीज़ें बनाते हैं। थोक विक्रेता थोक में ख़रीदकर दुकानों को देते हैं। खुदरा विक्रेता ग्राहकों को छोटी मात्रा बेचते हैं। हर कड़ी काम और लागत जोड़ती है।"
      }
     },
     {
@@ -914,47 +961,56 @@
      "items": [
       {
        "q": {
-        "en": "Why do wholesalers keep goods in warehouses or cold storage?",
-        "hi": "थोक विक्रेता माल को गोदाम या शीत-भंडार में क्यों रखते हैं?"
+        "en": "In this chain, who is the producer of the shirt?",
+        "hi": "इस कड़ी में क़मीज़ का उत्पादक कौन है?"
        },
        "options": [
         {
-         "en": "They buy in bulk and must store it safely, with cold storage for perishables",
-         "hi": "वे बड़ी मात्रा में ख़रीदते हैं और उसे सुरक्षित रखना होता है; जल्दी ख़राब होने वाली चीज़ें शीत-भंडार में रखी जाती हैं"
+         "en": "The factory that stitches it",
+         "hi": "उसे सिलने वाला कारख़ाना"
         },
         {
-         "en": "To stop customers from buying",
-         "hi": "ग्राहकों को ख़रीदने से रोकने के लिए"
+         "en": "The retailer",
+         "hi": "खुदरा विक्रेता"
         },
         {
-         "en": "Only to keep prices high forever",
-         "hi": "केवल कीमतें हमेशा ऊँची रखने के लिए"
+         "en": "The consumer",
+         "hi": "ग्राहक"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Goods bought in large amounts need safe storage until retailers need them.",
-        "hi": "बड़ी मात्रा में ख़रीदे माल को खुदरा विक्रेताओं की माँग तक सुरक्षित रखना पड़ता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Warehouses help supply shops; they are not meant to stop sales.",
-         "hi": "गोदाम दुकानों को आपूर्ति में मदद करते हैं; बिक्री रोकने के लिए नहीं हैं।"
+         "en": "The retailer only sells it.",
+         "hi": "खुदरा विक्रेता सिर्फ़ बेचता है।"
         },
         {
-         "en": "Storage is for keeping goods safe, not for permanent high prices.",
-         "hi": "भंडारण माल सुरक्षित रखने के लिए है, कीमतें हमेशा ऊँची रखने के लिए नहीं।"
+         "en": "The consumer buys and uses it.",
+         "hi": "ग्राहक ख़रीदकर इस्तेमाल करता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The factory turns cloth into the finished shirt.",
+        "hi": "कारख़ाना कपड़े को तैयार क़मीज़ बनाता है।"
+       }
       }
      ]
     },
     {
+     "kind": "do",
+     "target": "item:retail",
+     "expect": "ordered",
+     "say": {
+      "en": "Last, the retailer sells the shirt to you. Tap it to finish.",
+      "hi": "आख़िर में खुदरा विक्रेता तुम्हें क़मीज़ बेचता है। पूरा करने के लिए इसे छुओ।"
+     }
+    },
+    {
      "kind": "explore",
      "say": {
-      "en": "Ask a nearby shopkeeper where one product came from and who supplied it. Draw the chain.",
-      "hi": "किसी पास के दुकानदार से पूछो कि एक चीज़ कहाँ से आई और किसने दी। कड़ी का चित्र बनाओ।"
+      "en": "Press Start again and build the chain without the hints.",
+      "hi": "फिर से शुरू दबाओ और बिना इशारों के कड़ी बनाओ।"
      }
     }
    ]
@@ -962,7 +1018,7 @@
   {
    "id": "c07-social_science-gees1-ch12-roles",
    "topic": "12.4",
-   "template": "match",
+   "template": "sort-desk",
    "title": {
     "en": "Who does what in the market",
     "hi": "बाज़ार में कौन क्या करता है"
@@ -970,8 +1026,27 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "match",
+    "prompt": {
+     "en": "A person in the market is on the desk. Tap the job they do.",
+     "hi": "मेज़ पर बाज़ार का एक व्यक्ति है। उसका काम छुओ।"
+    },
     "pairs": [
+     {
+      "id": "producer",
+      "left": {
+       "en": "Producer",
+       "hi": "उत्पादक"
+      },
+      "right": {
+       "en": "Makes or grows the goods",
+       "hi": "चीज़ें बनाता या उगाता है"
+      },
+      "why": {
+       "en": "Farmers and factories are producers.",
+       "hi": "किसान और कारख़ाने उत्पादक हैं।"
+      }
+     },
      {
       "id": "whole",
       "left": {
@@ -979,27 +1054,12 @@
        "hi": "थोक विक्रेता"
       },
       "right": {
-       "en": "Buys goods in large quantities from producers and stores them",
-       "hi": "उत्पादकों से बड़ी मात्रा में माल ख़रीदकर रखता है"
+       "en": "Buys large amounts from producers and supplies shops",
+       "hi": "उत्पादकों से बड़ी मात्रा लेकर दुकानों को देता है"
       },
       "why": {
-       "en": "Grain, vegetables and fruit are bought from farms and kept in godowns.",
-       "hi": "अनाज, सब्ज़ियाँ और फल खेतों से ख़रीदकर गोदामों में रखे जाते हैं।"
-      }
-     },
-     {
-      "id": "retail",
-      "left": {
-       "en": "Retailer",
-       "hi": "खुदरा विक्रेता"
-      },
-      "right": {
-       "en": "Sells small quantities for use by the final buyer",
-       "hi": "अंतिम ख़रीदार के उपयोग के लिए थोड़ी मात्रा में बेचता है"
-      },
-      "why": {
-       "en": "The shopkeeper near your home is a retailer.",
-       "hi": "आपके घर के पास का दुकानदार खुदरा विक्रेता है।"
+       "en": "Wholesalers store goods in godowns.",
+       "hi": "थोक विक्रेता चीज़ें गोदामों में रखते हैं।"
       }
      },
      {
@@ -1009,42 +1069,42 @@
        "hi": "वितरक"
       },
       "right": {
-       "en": "Supplies goods from makers and wholesalers to far-off retailers",
-       "hi": "निर्माताओं और थोक विक्रेताओं का माल दूर के खुदरा विक्रेताओं तक पहुँचाता है"
+       "en": "Carries goods to sellers in far-off places",
+       "hi": "चीज़ें दूर की जगहों के विक्रेताओं तक ले जाता है"
       },
       "why": {
-       "en": "Distributors bridge long distances and difficult terrain.",
-       "hi": "वितरक लंबी दूरी और कठिन भू-भाग को जोड़ते हैं।"
+       "en": "Distributors link makers to distant towns.",
+       "hi": "वितरक बनाने वालों को दूर के शहरों से जोड़ते हैं।"
       }
      },
      {
-      "id": "aggre",
+      "id": "retail",
       "left": {
-       "en": "Aggregator",
-       "hi": "एग्रीगेटर"
+       "en": "Retailer",
+       "hi": "खुदरा विक्रेता"
       },
       "right": {
-       "en": "An app or website that gathers sellers' offers and delivers to the buyer",
-       "hi": "ऐसा ऐप या वेबसाइट जो कई विक्रेताओं के प्रस्ताव जोड़कर ख़रीदार को पहुँचाती है"
+       "en": "Sells small amounts to the final buyer",
+       "hi": "आख़िरी ख़रीदार को छोटी मात्रा बेचता है"
       },
       "why": {
-       "en": "It packs and delivers online orders from its warehouse.",
-       "hi": "यह अपने गोदाम से ऑनलाइन ऑर्डर पैक करके पहुँचाता है।"
+       "en": "The shop near your home is a retailer.",
+       "hi": "तुम्हारे घर के पास की दुकान खुदरा विक्रेता है।"
       }
      },
      {
-      "id": "cold",
+      "id": "consumer",
       "left": {
-       "en": "Cold storage",
-       "hi": "शीत-भंडार"
+       "en": "Consumer",
+       "hi": "ग्राहक"
       },
       "right": {
-       "en": "A warehouse kept at a low temperature for perishable goods",
-       "hi": "जल्दी ख़राब होने वाली चीज़ों के लिए कम तापमान पर रखा गोदाम"
+       "en": "Buys the goods to use them",
+       "hi": "चीज़ें इस्तेमाल के लिए ख़रीदता है"
       },
       "why": {
-       "en": "Cooling keeps vegetables and fruit fresh for longer.",
-       "hi": "ठंडक सब्ज़ियों और फलों को ज़्यादा समय तक ताज़ा रखती है।"
+       "en": "The consumer is the end of the chain.",
+       "hi": "ग्राहक कड़ी का आख़िरी सिरा है।"
       }
      }
     ]
@@ -1054,7 +1114,7 @@
      "kind": "predict",
      "say": {
       "en": "Who sells a packet of rice to you: a wholesaler or a retailer?",
-      "hi": "आपको चावल का पैकेट कौन बेचता है: थोक विक्रेता या खुदरा विक्रेता?"
+      "hi": "तुम्हें चावल का पैकेट कौन बेचता है: थोक विक्रेता या खुदरा विक्रेता?"
      },
      "options": [
       {
@@ -1066,42 +1126,47 @@
        "id": "whole",
        "en": "A wholesaler",
        "hi": "थोक विक्रेता"
+      },
+      {
+       "id": "producer",
+       "en": "The farmer directly, always",
+       "hi": "हमेशा सीधे किसान"
       }
      ],
      "answer": "retail"
     },
     {
      "kind": "do",
-     "target": "left:whole",
+     "target": "opt:producer",
+     "expect": "matched:producer",
+     "say": {
+      "en": "Start with the producer. Tap what a producer does.",
+      "hi": "उत्पादक से शुरू करो। उत्पादक का काम छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:whole",
      "expect": "matched:whole",
      "say": {
-      "en": "Match the wholesaler with the right job.",
-      "hi": "थोक विक्रेता को सही काम से मिलाओ।"
+      "en": "Now the wholesaler.",
+      "hi": "अब थोक विक्रेता।"
      }
     },
     {
      "kind": "do",
-     "target": "left:retail",
-     "expect": "matched:retail",
+     "target": "opt:distri",
+     "expect": "matched:distri",
      "say": {
-      "en": "Now match the retailer.",
-      "hi": "अब खुदरा विक्रेता को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "What does a distributor do?",
+      "hi": "वितरक क्या करता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Wholesalers buy in bulk and sell to shops. Retailers sell small amounts to people for use. Distributors help goods travel far, and aggregators do the same job for online shopping. Each link keeps goods flowing from makers to us.",
-      "hi": "थोक विक्रेता बड़ी मात्रा में ख़रीदकर दुकानों को बेचते हैं। खुदरा विक्रेता लोगों के उपयोग के लिए थोड़ी मात्रा में बेचते हैं। वितरक माल को दूर तक पहुँचाते हैं और एग्रीगेटर यही काम ऑनलाइन ख़रीदारी के लिए करते हैं। हर कड़ी माल को निर्माताओं से हम तक पहुँचाती रहती है।"
+      "en": "Producers make goods, wholesalers buy in bulk and supply shops, distributors carry goods to faraway sellers, retailers sell small amounts, and consumers buy to use.",
+      "hi": "उत्पादक चीज़ें बनाते हैं, थोक विक्रेता थोक में ख़रीदकर दुकानों को देते हैं, वितरक चीज़ें दूर के विक्रेताओं तक ले जाते हैं, खुदरा विक्रेता छोटी मात्रा बेचते हैं, और ग्राहक इस्तेमाल के लिए ख़रीदते हैं।"
      }
     },
     {
@@ -1109,47 +1174,47 @@
      "items": [
       {
        "q": {
-        "en": "What is different in an online market?",
-        "hi": "ऑनलाइन बाज़ार में क्या अलग है?"
+        "en": "A truck carries soap from a factory in Gujarat to shops in hill towns of Uttarakhand. Who is doing this job?",
+        "hi": "एक ट्रक गुजरात के कारख़ाने से उत्तराखंड के पहाड़ी शहरों की दुकानों तक साबुन ले जाता है। ये काम कौन कर रहा है?"
        },
        "options": [
         {
-         "en": "An aggregator collects goods and delivers them to the buyer",
-         "hi": "एग्रीगेटर माल जमा करके ख़रीदार तक पहुँचाता है"
+         "en": "A distributor",
+         "hi": "वितरक"
         },
         {
-         "en": "Buyers and sellers must meet face to face",
-         "hi": "ख़रीदार और विक्रेता को आमने-सामने मिलना पड़ता है"
+         "en": "A consumer",
+         "hi": "ग्राहक"
         },
         {
-         "en": "No goods are ever delivered",
-         "hi": "कोई माल कभी नहीं पहुँचाया जाता"
+         "en": "A producer",
+         "hi": "उत्पादक"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Online, makers send goods to the aggregator, who packs and delivers.",
-        "hi": "ऑनलाइन में निर्माता एग्रीगेटर को माल भेजते हैं, जो पैक करके पहुँचाता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "That describes a physical market, not an online one.",
-         "hi": "यह भौतिक बाज़ार की बात है, ऑनलाइन की नहीं।"
+         "en": "Consumers buy to use.",
+         "hi": "ग्राहक इस्तेमाल के लिए ख़रीदते हैं।"
         },
         {
-         "en": "Online shopping delivers goods to your doorstep.",
-         "hi": "ऑनलाइन ख़रीदारी में माल आपके दरवाज़े तक पहुँचता है।"
+         "en": "The producer made the soap.",
+         "hi": "उत्पादक ने साबुन बनाया।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Distributors carry goods to far-off sellers.",
+        "hi": "वितरक चीज़ें दूर के विक्रेताओं तक ले जाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which of these have you met in real life: a haat, a mandi, a wholesaler, an online app? Tell a friend about one.",
-      "hi": "इनमें से तुम असल ज़िंदगी में किससे मिले हो: हाट, मंडी, थोक विक्रेता, ऑनलाइन ऐप? एक के बारे में किसी मित्र को बताओ।"
+      "en": "Match the last two yourself: the retailer and the consumer.",
+      "hi": "आख़िरी दो ख़ुद मिलाओ: खुदरा विक्रेता और ग्राहक।"
      }
     }
    ]
@@ -1157,132 +1222,149 @@
   {
    "id": "c07-social_science-gees1-ch12-gov",
    "topic": "12.5",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "How the government steps into markets",
-    "hi": "सरकार बाज़ार में कैसे दख़ल देती है"
+    "hi": "सरकार बाज़ारों में कैसे आती है"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "A government action is on the desk. Tap what it protects.",
+     "hi": "मेज़ पर सरकार का एक क़दम है। छुओ कि ये किसकी रक्षा करता है।"
+    },
     "bins": [
      {
       "id": "price",
       "label": {
-       "en": "Fair prices",
-       "hi": "उचित कीमतें"
+       "en": "Fair prices and pay",
+       "hi": "ठीक दाम और मज़दूरी"
       }
      },
      {
       "id": "safety",
       "label": {
-       "en": "Quality and safety",
-       "hi": "गुणवत्ता और सुरक्षा"
+       "en": "Safety and honest weights",
+       "hi": "सुरक्षा और सही तौल"
       }
      },
      {
-      "id": "harm",
+      "id": "public",
       "label": {
-       "en": "Harm and public goods",
-       "hi": "नुक़सान और सार्वजनिक वस्तुएँ"
+       "en": "Public goods",
+       "hi": "सार्वजनिक चीज़ें"
       }
      }
     ],
     "cards": [
      {
-      "id": "maxprice",
+      "id": "msp",
       "text": {
-       "en": "Limits the highest price of life-saving drugs",
-       "hi": "जीवन-रक्षक दवाओं की सबसे ऊँची कीमत तय करती है"
+       "en": "Announces a minimum support price for wheat",
+       "hi": "गेहूँ का न्यूनतम समर्थन मूल्य घोषित करती है"
       },
       "bin": "price",
       "why": {
-       "en": "A maximum price protects buyers who must buy medicine.",
-       "hi": "अधिकतम कीमत उन ख़रीदारों को बचाती है जिन्हें दवा लेनी ही है।"
+       "en": "It protects farmers from selling at a loss.",
+       "hi": "ये किसानों को घाटे में बेचने से बचाता है।"
       }
      },
      {
-      "id": "minprice",
+      "id": "test",
       "text": {
-       "en": "Sets a lowest price for wheat and paddy",
-       "hi": "गेहूँ और धान की न्यूनतम कीमत तय करती है"
+       "en": "Tests samples of packaged milk",
+       "hi": "पैक दूध के नमूने जाँचती है"
+      },
+      "bin": "safety",
+      "why": {
+       "en": "Testing keeps unsafe food away from buyers.",
+       "hi": "जाँच से असुरक्षित खाना ख़रीदारों से दूर रहता है।"
+      }
+     },
+     {
+      "id": "road",
+      "text": {
+       "en": "Builds a road to the village market",
+       "hi": "गाँव के बाज़ार तक सड़क बनाती है"
+      },
+      "bin": "public",
+      "why": {
+       "en": "Everyone uses roads, so the government provides them.",
+       "hi": "सड़कें सब इस्तेमाल करते हैं, तो सरकार उन्हें देती है।"
+      }
+     },
+     {
+      "id": "cap",
+      "text": {
+       "en": "Caps the price of essential medicines",
+       "hi": "ज़रूरी दवाओं के दाम की सीमा तय करती है"
       },
       "bin": "price",
       "why": {
-       "en": "A minimum price stops farmers from facing losses.",
-       "hi": "न्यूनतम कीमत किसानों को घाटे से बचाती है।"
+       "en": "Patients should not be overcharged for medicines they must buy.",
+       "hi": "मरीज़ों से ज़रूरी दवाओं के ज़्यादा दाम नहीं लिए जाने चाहिए।"
+      }
+     },
+     {
+      "id": "scale",
+      "text": {
+       "en": "Checks that shop scales weigh correctly",
+       "hi": "जाँचती है कि दुकानों के तराज़ू सही तौलें"
+      },
+      "bin": "safety",
+      "why": {
+       "en": "Buyers must get the weight they pay for.",
+       "hi": "ख़रीदारों को उतना वज़न मिलना चाहिए जितने के पैसे दिए।"
+      }
+     },
+     {
+      "id": "light",
+      "text": {
+       "en": "Puts up street lights in the market",
+       "hi": "बाज़ार में स्ट्रीट लाइट लगाती है"
+      },
+      "bin": "public",
+      "why": {
+       "en": "No single buyer would pay for street lights.",
+       "hi": "स्ट्रीट लाइट के पैसे कोई एक ख़रीदार नहीं देगा।"
       }
      },
      {
       "id": "wage",
       "text": {
        "en": "Sets minimum wages for workers",
-       "hi": "श्रमिकों की न्यूनतम मज़दूरी तय करती है"
+       "hi": "मज़दूरों की न्यूनतम मज़दूरी तय करती है"
       },
       "bin": "price",
       "why": {
-       "en": "It makes sure employers pay fairly.",
-       "hi": "इससे नियोक्ता उचित भुगतान करते हैं।"
+       "en": "It makes sure workers are paid fairly.",
+       "hi": "इससे मज़दूरों को ठीक भुगतान मिलता है।"
       }
      },
      {
-      "id": "drugtest",
+      "id": "ban",
       "text": {
-       "en": "Tests samples of medicines before and after sale",
-       "hi": "दवाओं के नमूनों की बिक्री के पहले और बाद जाँच करती है"
+       "en": "Bans a harmful chemical in toys",
+       "hi": "खिलौनों में एक नुक़सानदेह रसायन पर रोक लगाती है"
       },
       "bin": "safety",
       "why": {
-       "en": "Testing keeps unsafe medicines away from consumers.",
-       "hi": "जाँच से असुरक्षित दवाएँ उपभोक्ताओं से दूर रहती हैं।"
+       "en": "It keeps unsafe goods out of the market.",
+       "hi": "इससे असुरक्षित चीज़ें बाज़ार से बाहर रहती हैं।"
       }
      },
      {
-      "id": "weights",
+      "id": "park",
       "text": {
-       "en": "Checks the net weight of packed goods",
-       "hi": "पैक सामान के शुद्ध वज़न की जाँच करती है"
+       "en": "Keeps a public park clean and open",
+       "hi": "सार्वजनिक पार्क साफ़ और खुला रखती है"
       },
-      "bin": "safety",
+      "bin": "public",
       "why": {
-       "en": "Weights and measures checks stop cheating on quantity.",
-       "hi": "वज़न-माप की जाँच मात्रा में धोखा रोकती है।"
-      }
-     },
-     {
-      "id": "plastic",
-      "text": {
-       "en": "Makes strict rules on single-use plastics",
-       "hi": "एक बार उपयोग वाले प्लास्टिक पर सख़्त नियम बनाती है"
-      },
-      "bin": "harm",
-      "why": {
-       "en": "Plastic pollutes the environment, which harms people outside the sale.",
-       "hi": "प्लास्टिक पर्यावरण को प्रदूषित करता है, जिससे बिक्री से बाहर के लोगों को नुक़सान होता है।"
-      }
-     },
-     {
-      "id": "parks",
-      "text": {
-       "en": "Builds public parks and roads",
-       "hi": "सार्वजनिक पार्क और सड़कें बनाती है"
-      },
-      "bin": "harm",
-      "why": {
-       "en": "Parks and roads are public goods that producers do not expect to profit from.",
-       "hi": "पार्क और सड़कें सार्वजनिक वस्तुएँ हैं जिनसे उत्पादक लाभ की उम्मीद नहीं करते।"
-      }
-     },
-     {
-      "id": "police",
-      "text": {
-       "en": "Provides policing for everyone",
-       "hi": "सबके लिए पुलिस सेवा देती है"
-      },
-      "bin": "harm",
-      "why": {
-       "en": "Policing is a public service that benefits all.",
-       "hi": "पुलिस सेवा सार्वजनिक सेवा है जिससे सबको लाभ होता है।"
+       "en": "A park is shared by everyone.",
+       "hi": "पार्क सबका साझा है।"
       }
      }
     ]
@@ -1291,60 +1373,60 @@
     {
      "kind": "predict",
      "say": {
-      "en": "The government sets a lowest price for wheat. Who does that help?",
-      "hi": "सरकार गेहूँ की न्यूनतम कीमत तय करती है। इससे किसे फ़ायदा होता है?"
+      "en": "The government sets a minimum support price for wheat. Who does that help most?",
+      "hi": "सरकार गेहूँ का न्यूनतम समर्थन मूल्य तय करती है। इससे सबसे ज़्यादा किसकी मदद होती है?"
      },
      "options": [
       {
-       "id": "farm",
-       "en": "Farmers, who will not face losses",
-       "hi": "किसान, जिन्हें घाटा नहीं होगा"
-      },
-      {
-       "id": "none",
-       "en": "Nobody",
-       "hi": "किसी को नहीं"
+       "id": "farmers",
+       "en": "Farmers",
+       "hi": "किसान"
       },
       {
        "id": "rich",
-       "en": "Only rich buyers",
-       "hi": "केवल अमीर ख़रीदार"
+       "en": "Rich buyers",
+       "hi": "अमीर ख़रीदार"
+      },
+      {
+       "id": "malls",
+       "en": "Mall owners",
+       "hi": "मॉल मालिक"
       }
      ],
-     "answer": "farm"
+     "answer": "farmers"
     },
     {
      "kind": "do",
-     "target": "card:minprice",
-     "expect": "correct:minprice",
+     "target": "bin:price",
+     "expect": "filed:msp",
      "say": {
-      "en": "Place the lowest price for wheat and paddy.",
-      "hi": "गेहूँ और धान की न्यूनतम कीमत को रखो।"
+      "en": "File the support price under fair prices and pay.",
+      "hi": "समर्थन मूल्य को ठीक दाम और मज़दूरी में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:drugtest",
-     "expect": "correct:drugtest",
+     "target": "bin:safety",
+     "expect": "filed:test",
      "say": {
-      "en": "Now place the medicine testing.",
-      "hi": "अब दवाओं की जाँच को रखो।"
+      "en": "Testing milk samples. Which tray?",
+      "hi": "दूध के नमूनों की जाँच। कौन-सी ट्रे?"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:public",
+     "expect": "filed:road",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
+      "en": "A road everyone uses. File it.",
+      "hi": "सड़क जिसे सब इस्तेमाल करते हैं। इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Markets work best when buyers and sellers are fair, but sometimes they need help. The government sets maximum prices for some essentials and minimum prices for some crops, checks quality and safety, limits harm to the environment and provides public goods like roads and parks. Too many rules can also make markets hard to run, so it must be careful.",
-      "hi": "जब ख़रीदार और विक्रेता उचित व्यवहार करते हैं तब बाज़ार सबसे अच्छा चलता है, पर कभी-कभी उन्हें मदद चाहिए। सरकार कुछ ज़रूरी चीज़ों की अधिकतम और कुछ फ़सलों की न्यूनतम कीमत तय करती है, गुणवत्ता और सुरक्षा जाँचती है, पर्यावरण को होने वाले नुक़सान को सीमित करती है और सड़कों व पार्कों जैसी सार्वजनिक वस्तुएँ देती है। बहुत ज़्यादा नियम भी बाज़ार चलाना कठिन कर सकते हैं, इसलिए सावधानी चाहिए।"
+      "en": "Markets work best when they are fair. The government keeps some prices and wages fair, checks safety and weights, bans harmful goods, and provides public goods like roads, street lights and parks that no single buyer would pay for.",
+      "hi": "बाज़ार निष्पक्ष हों तो सबसे अच्छे चलते हैं। सरकार कुछ दाम और मज़दूरी ठीक रखती है, सुरक्षा और तौल जाँचती है, नुक़सानदेह चीज़ों पर रोक लगाती है, और सड़कें, स्ट्रीट लाइट और पार्क जैसी सार्वजनिक चीज़ें देती है जिनके पैसे कोई एक ख़रीदार नहीं देगा।"
      }
     },
     {
@@ -1352,47 +1434,47 @@
      "items": [
       {
        "q": {
-        "en": "Why would a government fix a highest price for life-saving drugs?",
-        "hi": "सरकार जीवन-रक्षक दवाओं की सबसे ऊँची कीमत क्यों तय करेगी?"
+        "en": "Why does the government check shop scales?",
+        "hi": "सरकार दुकानों के तराज़ू क्यों जाँचती है?"
        },
        "options": [
         {
-         "en": "So that people who must buy them are not overcharged",
-         "hi": "ताकि जिन्हें ये दवाएँ लेनी ही हैं उनसे ज़्यादा पैसे न लिए जाएँ"
+         "en": "So buyers get the weight they pay for",
+         "hi": "ताकि ख़रीदारों को उतना वज़न मिले जितने के पैसे दिए"
         },
         {
-         "en": "So that nobody can sell them",
-         "hi": "ताकि कोई उन्हें बेच न सके"
+         "en": "To raise prices",
+         "hi": "दाम बढ़ाने के लिए"
         },
         {
-         "en": "So that farmers earn more",
-         "hi": "ताकि किसान ज़्यादा कमाएँ"
+         "en": "To close shops",
+         "hi": "दुकानें बंद करने के लिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A price limit protects buyers when the need is urgent.",
-        "hi": "जब ज़रूरत तुरंत की हो तो कीमत की सीमा ख़रीदारों की रक्षा करती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The aim is to sell them at a fair price, not to stop sales.",
-         "hi": "लक्ष्य उचित कीमत पर बेचना है, बिक्री रोकना नहीं।"
+         "en": "Checks are about honesty, not prices.",
+         "hi": "जाँच ईमानदारी के लिए है, दाम के लिए नहीं।"
         },
         {
-         "en": "Farmers are helped by minimum prices for crops, which is a different rule.",
-         "hi": "किसानों को फ़सलों की न्यूनतम कीमत से मदद मिलती है, जो अलग नियम है।"
+         "en": "Honest shops stay open.",
+         "hi": "ईमानदार दुकानें खुली रहती हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Honest weights protect buyers from being cheated.",
+        "hi": "सही तौल ख़रीदारों को धोखे से बचाती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find out one rule that protects you as a buyer: a price limit, a safety mark or a weights check. Tell the class.",
-      "hi": "ख़रीदार के रूप में आपकी रक्षा करने वाला एक नियम पता करो: कीमत की सीमा, सुरक्षा चिह्न या वज़न की जाँच। कक्षा को बताओ।"
+      "en": "Sort the remaining actions yourself.",
+      "hi": "बाक़ी क़दम ख़ुद छाँटो।"
      }
     }
    ]
@@ -1400,44 +1482,63 @@
   {
    "id": "c07-social_science-gees1-ch12-labels",
    "topic": "12.6",
-   "template": "match",
+   "template": "sort-desk",
    "title": {
     "en": "Quality marks and labels",
-    "hi": "गुणवत्ता चिह्न और लेबल"
+    "hi": "क़िस्म के निशान और लेबल"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "match",
+    "prompt": {
+     "en": "A mark or label word is on the desk. Tap what it tells the buyer.",
+     "hi": "मेज़ पर एक निशान या लेबल का शब्द है। छुओ कि ये ख़रीदार को क्या बताता है।"
+    },
     "pairs": [
      {
       "id": "fssai",
       "left": {
-       "en": "FSSAI mark",
-       "hi": "FSSAI चिह्न"
+       "en": "FSSAI logo and licence number",
+       "hi": "FSSAI लोगो और लाइसेंस नंबर"
       },
       "right": {
-       "en": "Food tested by the government and safe to eat",
-       "hi": "सरकार द्वारा जाँचा गया, खाने के लिए सुरक्षित भोजन"
+       "en": "The food maker is licensed under food-safety rules",
+       "hi": "खाना बनाने वाले के पास खाद्य-सुरक्षा नियमों का लाइसेंस है"
       },
       "why": {
-       "en": "FSSAI stands for Food Safety and Standards Authority of India.",
-       "hi": "FSSAI का अर्थ है भारतीय खाद्य सुरक्षा और मानक प्राधिकरण।"
+       "en": "FSSAI is the Food Safety and Standards Authority of India.",
+       "hi": "FSSAI भारतीय खाद्य सुरक्षा और मानक प्राधिकरण है।"
+      }
+     },
+     {
+      "id": "bee",
+      "left": {
+       "en": "BEE star label",
+       "hi": "BEE सितारों वाला लेबल"
+      },
+      "right": {
+       "en": "More stars mean the appliance uses less electricity",
+       "hi": "ज़्यादा सितारे यानी उपकरण कम बिजली लेता है"
+      },
+      "why": {
+       "en": "BEE is the Bureau of Energy Efficiency.",
+       "hi": "BEE ऊर्जा दक्षता ब्यूरो है।"
       }
      },
      {
       "id": "isi",
       "left": {
        "en": "ISI mark",
-       "hi": "ISI चिह्न"
+       "hi": "ISI निशान"
       },
       "right": {
-       "en": "Electrical appliances, building materials, tyres: safe quality",
-       "hi": "बिजली के उपकरण, निर्माण सामग्री, टायर: सुरक्षित गुणवत्ता"
+       "en": "Items like appliances, helmets and cement meet Indian standards",
+       "hi": "उपकरण, हेलमेट और सीमेंट जैसी चीज़ें भारतीय मानकों पर खरी हैं"
       },
       "why": {
-       "en": "It is issued by the Bureau of Indian Standards (BIS).",
-       "hi": "इसे भारतीय मानक ब्यूरो (BIS) जारी करता है।"
+       "en": "It comes from the Bureau of Indian Standards (BIS).",
+       "hi": "ये भारतीय मानक ब्यूरो (BIS) से आता है।"
       }
      },
      {
@@ -1447,99 +1548,104 @@
        "hi": "एगमार्क"
       },
       "right": {
-       "en": "Quality of farm produce like pulses, spices and honey",
-       "hi": "दालों, मसालों और शहद जैसी कृषि उपज की गुणवत्ता"
+       "en": "Farm products like spices and honey are graded for quality",
+       "hi": "मसाले और शहद जैसी खेती की चीज़ों की क़िस्म की ग्रेडिंग हुई है"
       },
       "why": {
-       "en": "Ag stands for agriculture.",
-       "hi": "Ag का अर्थ कृषि है।"
+       "en": "\"Ag\" stands for agriculture.",
+       "hi": "\"Ag\" का मतलब खेती है।"
       }
      },
      {
-      "id": "bee",
+      "id": "hall",
       "left": {
-       "en": "BEE star rating",
-       "hi": "BEE स्टार रेटिंग"
+       "en": "Hallmark",
+       "hi": "हॉलमार्क"
       },
       "right": {
-       "en": "More stars mean the appliance uses less electricity",
-       "hi": "ज़्यादा सितारे यानी उपकरण कम बिजली खर्च करता है"
+       "en": "The purity of gold or silver jewellery",
+       "hi": "सोने या चाँदी के गहनों की शुद्धता"
       },
       "why": {
-       "en": "It is on TVs, air conditioners and similar items; BEE is the Bureau of Energy Efficiency.",
-       "hi": "यह टीवी, एयर कंडीशनर जैसी चीज़ों पर होता है; BEE ऊर्जा दक्षता ब्यूरो है।"
+       "en": "The BIS hallmark is stamped on jewellery.",
+       "hi": "BIS हॉलमार्क गहनों पर लगाया जाता है।"
       }
      },
      {
-      "id": "bestbefore",
+      "id": "mrp",
       "left": {
-       "en": "Best before date",
-       "hi": "इससे पहले उपयोग करें की तारीख़"
+       "en": "MRP",
+       "hi": "MRP, यानी अधिकतम खुदरा मूल्य"
       },
       "right": {
-       "en": "The date until which the food should be used",
-       "hi": "वह तारीख़ जिसके पहले तक खाद्य पदार्थ का उपयोग करना चाहिए"
+       "en": "The highest price a shop may charge",
+       "hi": "सबसे ऊँचा दाम जो दुकान ले सकती है"
       },
       "why": {
-       "en": "Check it so you do not buy stale food.",
-       "hi": "इसे देखें ताकि बासी सामान न ख़रीदें।"
+       "en": "A shop may sell for less than the MRP, never more.",
+       "hi": "दुकान MRP से कम में बेच सकती है, ज़्यादा में कभी नहीं।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "opt:fssai",
+     "expect": "matched:fssai",
+     "say": {
+      "en": "Match the FSSAI logo with what it shows.",
+      "hi": "FSSAI लोगो को उससे मिलाओ जो वो दिखाता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "You buy a 5-star and a 2-star fan. Which one uses less electricity?",
-      "hi": "आप 5 सितारा और 2 सितारा पंखा ख़रीदते हैं। कौन कम बिजली खर्च करेगा?"
+      "en": "You compare a 5-star fan and a 2-star fan. Which one uses less electricity?",
+      "hi": "तुम 5 सितारों और 2 सितारों वाले पंखे मिलाते हो। कौन-सा कम बिजली लेता है?"
      },
      "options": [
       {
        "id": "five",
        "en": "The 5-star fan",
-       "hi": "5 सितारा पंखा"
+       "hi": "5 सितारों वाला"
       },
       {
        "id": "two",
        "en": "The 2-star fan",
-       "hi": "2 सितारा पंखा"
+       "hi": "2 सितारों वाला"
+      },
+      {
+       "id": "same",
+       "en": "Both the same",
+       "hi": "दोनों बराबर"
       }
      ],
      "answer": "five"
     },
     {
      "kind": "do",
-     "target": "left:fssai",
-     "expect": "matched:fssai",
-     "say": {
-      "en": "Match the FSSAI mark with what it shows.",
-      "hi": "FSSAI चिह्न को उसके अर्थ से मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:bee",
+     "target": "opt:bee",
      "expect": "matched:bee",
      "say": {
-      "en": "Now match the BEE star rating.",
-      "hi": "अब BEE स्टार रेटिंग को मिलाओ।"
+      "en": "Now match the BEE star label.",
+      "hi": "अब BEE सितारों वाला लेबल मिलाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "opt:isi",
+     "expect": "matched:isi",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "What does the ISI mark tell you?",
+      "hi": "ISI निशान तुम्हें क्या बताता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Marks and labels help us judge quality. FSSAI shows that food is tested and safe, the ISI mark is for items like appliances and tyres, AGMARK is for farm produce and the BEE star rating tells how little electricity an appliance uses. Packets also show the net quantity, the date of manufacture and the best before date. Reading them makes us wise buyers.",
-      "hi": "चिह्न और लेबल गुणवत्ता परखने में मदद करते हैं। FSSAI बताता है कि भोजन जाँचा हुआ और सुरक्षित है, ISI चिह्न उपकरणों और टायरों जैसी चीज़ों के लिए है, एगमार्क कृषि उपज के लिए है और BEE स्टार रेटिंग बताती है कि उपकरण कितनी कम बिजली लेता है। पैकेट पर शुद्ध मात्रा, निर्माण की तारीख़ और उपयोग की अंतिम तारीख़ भी होती है। इन्हें पढ़कर हम समझदार ख़रीदार बनते हैं।"
+      "en": "Marks and labels help us judge quality without testing things ourselves. FSSAI is for food makers, ISI for items like appliances and helmets, AGMARK for farm products, BEE stars for saving electricity, the hallmark for gold and silver, and MRP for the highest price.",
+      "hi": "निशान और लेबल चीज़ें ख़ुद जाँचे बिना क़िस्म परखने में मदद करते हैं। FSSAI खाना बनाने वालों के लिए, ISI उपकरण और हेलमेट जैसी चीज़ों के लिए, एगमार्क खेती की चीज़ों के लिए, BEE सितारे बिजली बचत के लिए, हॉलमार्क सोने-चाँदी के लिए, और MRP सबसे ऊँचे दाम के लिए है।"
      }
     },
     {
@@ -1547,47 +1653,47 @@
      "items": [
       {
        "q": {
-        "en": "You want to buy honey and be sure about its quality. Which mark should you look for?",
-        "hi": "आप शहद ख़रीदना चाहते हैं और उसकी गुणवत्ता के बारे में निश्चिंत होना चाहते हैं। कौन-सा चिह्न देखेंगे?"
+        "en": "A shopkeeper asks ₹60 for a pack with MRP ₹50. What is right?",
+        "hi": "दुकानदार ₹50 MRP वाले पैकेट के ₹60 माँगता है। सही क्या है?"
        },
        "options": [
         {
-         "en": "AGMARK",
-         "hi": "एगमार्क"
+         "en": "That is not allowed; pay no more than ₹50",
+         "hi": "ये मना है; ₹50 से ज़्यादा मत दो"
         },
         {
-         "en": "BEE star rating",
-         "hi": "BEE स्टार रेटिंग"
+         "en": "Pay ₹60, it is fine",
+         "hi": "₹60 दे दो, ठीक है"
         },
         {
-         "en": "ISI mark on tyres",
-         "hi": "टायरों वाला ISI चिह्न"
+         "en": "MRP is the lowest price",
+         "hi": "MRP सबसे कम दाम है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "AGMARK is used for farm produce such as honey, spices and pulses.",
-        "hi": "एगमार्क शहद, मसालों और दालों जैसी कृषि उपज के लिए होता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "BEE ratings are for appliances that use electricity, not food.",
-         "hi": "BEE रेटिंग बिजली से चलने वाले उपकरणों के लिए है, भोजन के लिए नहीं।"
+         "en": "The MRP is the highest price allowed.",
+         "hi": "MRP सबसे ऊँचा मंज़ूर दाम है।"
         },
         {
-         "en": "The ISI mark on tyres is for tyres, not for food.",
-         "hi": "टायरों पर ISI चिह्न टायरों के लिए है, खाने की चीज़ों के लिए नहीं।"
+         "en": "It is the maximum, not the minimum.",
+         "hi": "ये सबसे ज़्यादा है, सबसे कम नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "MRP means maximum retail price.",
+        "hi": "MRP का मतलब अधिकतम खुदरा मूल्य है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a packet at home. Find the net quantity, the best before date and one quality mark.",
-      "hi": "घर का कोई पैकेट देखो। शुद्ध मात्रा, उपयोग की अंतिम तारीख़ और एक गुणवत्ता चिह्न ढूँढो।"
+      "en": "Match the rest yourself. Then look at a pack at home and find its net quantity, best before date and any quality mark.",
+      "hi": "बाक़ी ख़ुद मिलाओ। फिर घर पर एक पैकेट देखो और उसकी शुद्ध मात्रा, बेस्ट बिफ़ोर तारीख़ और कोई क़िस्म का निशान ढूँढो।"
      }
     }
    ]

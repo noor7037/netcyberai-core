@@ -885,6 +885,157 @@
         "notes": "Every move is one tap and the template checks it, so a guided step can name one exact control to show the way (r:amma) or a family (r:*) to let the child finish alone; a wrong tap emits miss and explains itself (where that meaning belongs, which part of the page a piece is, why a card is in another group). Content cards keep the content-language word in both interface languages, with the other language as a smaller helping gloss. Fixed shuffles never show the answer order or the right card first. Only these modes exist; the old card templates' two-tap moves (pick then place) are not used."
       },
       {
+        "id": "sort-desk",
+        "colour": "#A16207",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Sorting desk",
+          "hi": "छँटाई की मेज़"
+        },
+        "about": {
+          "en": "Facts, sources and examples come to the desk one card at a time. File each card into the right tray, find its matching partner, or pick which card comes next to build a chain or a time line. A wrong press never moves the card; a right one files it and shows the reason.",
+          "hi": "तथ्य, स्रोत और उदाहरण एक-एक कार्ड करके मेज़ पर आते हैं। हर कार्ड को सही ट्रे में रखो, उसका जोड़ीदार ढूँढो, या चुनो कि आगे कौन-सा कार्ड आएगा ताकि कड़ी या टाइमलाइन बने। ग़लत बटन से कार्ड नहीं हिलता; सही बटन उसे रख देता है और वजह दिखाता है।"
+        },
+        "subjects": "social science 6–8 (needs and wants, functions of money, problems of barter, rights and duties, Preamble words, sources and scholars, kinds of markets, exports and imports, supply chains, quality marks, story of money); any subject that sorts, matches or orders short cards",
+        "config": "{ mode: 'sort'|'match'|'order', title?: {en,hi}, prompt?: {en,hi}, bins?: [{ id, label }] (sort, 2-5), cards?: [{ id, text, bin, why }] (sort, 3-12), pairs?: [{ id, left, right, why }] (match, 3-8), items?: [{ id, text, why? }] (order, 3-8, in the right order), kind?: 'chain'|'time' (order) }",
+        "targets": [
+          "bin:<id> (sort)",
+          "opt:<pair id> (match)",
+          "item:<id> (order)",
+          "skip (sort, match)",
+          "reset"
+        ],
+        "events": [
+          "filed:<card id>",
+          "missed:<card id>",
+          "sorted",
+          "matched:<pair id>",
+          "missed:<pair id>",
+          "matched",
+          "next:<item id>",
+          "missed:<item id>",
+          "ordered",
+          "skipped",
+          "reset"
+        ],
+        "notes": "The current card is always the first one in config order that is not yet done, so guided do steps must follow the config order (sort: do('bin:<bin>', 'filed:<card>'); match: do('opt:<pair>', 'matched:<pair>'); order: do('item:<id>', 'next:<id>'), and the last order step may expect 'ordered'). Every control is a single press, so each guided step is one tap. CSS prefix sb. Text is bilingual and switches with the page language."
+      },
+      {
+        "id": "bankdesk",
+        "colour": "#0369A1",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Bank desk",
+          "hi": "बैंक काउंटर"
+        },
+        "about": {
+          "en": "Run a pretend bank: send each customer to the right counter (deposit or loan, savings, current or fixed deposit, RBI or your bank), fill in a passbook line by line as credit or debit, fill in and present a pretend cheque, pay step by step by UPI and watch the money pass through the banks, buy and sell pieces of a pretend company as news moves its share price, and sort messages and calls into safe or scam.",
+          "hi": "एक नक़ली बैंक चलाओ: हर ग्राहक को सही काउंटर पर भेजो (जमा या क़र्ज़, बचत, चालू या सावधि जमा, आरबीआई या तुम्हारा बैंक), पासबुक की हर पंक्ति क्रेडिट या डेबिट में भरो, नक़ली चेक भरकर जमा करो, यूपीआई से कदम दर कदम भुगतान करो और पैसे को बैंकों से होकर जाते देखो, नक़ली कंपनी के टुकड़े ख़रीदो-बेचो जब ख़बरें शेयर का दाम बदलें, और संदेशों और फ़ोन कॉल को सुरक्षित या धोखे में छाँटो।"
+        },
+        "subjects": "social science 6–10 (economics: banking, money, finance, digital payments, fraud safety), commerce basics",
+        "config": "{ mode: 'desk', title?, desks: [{id, label}] 2–4, cases: [{id, text (≤110 chars en), desk, why}] 3–10 } | { mode: 'fraud', title?, desks: exactly 2 (an id containing 'fraud' or 'scam' gets the warning style), cases: as desk } | { mode: 'passbook', title?, opening?: rupees, rows: [{id, text, amount, type: 'credit'|'debit', why}] 3–8, balance never below 0 } | { mode: 'cheque', title?, payee: {en,hi}, amount: 1–100000, words: {en,hi} (the template adds 'only'), date?: 'DD-MM-YYYY' } | { mode: 'upi', title?, payer?: {en,hi}, payee: {en,hi}, amount } | { mode: 'shares', title?, company: {en,hi}, pieces?: 4–12, price?: 5–5000, cash?: rupees }",
+        "targets": [
+          "put:<desk>",
+          "case:<id>",
+          "again",
+          "cr",
+          "dr",
+          "field:date",
+          "field:payee",
+          "field:words",
+          "field:figures",
+          "field:sign",
+          "field:cross",
+          "present",
+          "step:scan",
+          "step:amount",
+          "step:check",
+          "step:pin",
+          "pay",
+          "buy",
+          "sell",
+          "news:good",
+          "news:bad"
+        ],
+        "events": [
+          "placed:<case>",
+          "wrong:<case>",
+          "all-placed",
+          "entered:<row>",
+          "wrong:<row>",
+          "balanced",
+          "filled:<field>",
+          "missing",
+          "paid",
+          "did:<step>",
+          "credited",
+          "bought",
+          "sold",
+          "rose",
+          "fell",
+          "short"
+        ],
+        "notes": "Cases come one at a time in config order, so a guided step is one press on a counter. The bank, account number, cheque and company are clearly pretend; the fraud mode names the 1930 helpline. No real bank names, numbers or links."
+      },
+      {
+        "id": "civicworks",
+        "colour": "#6D28D9",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Civic works",
+          "hi": "नागरिक कामकाज"
+        },
+        "about": {
+          "en": "See how a country and its systems work: switch the four parts of a state on and off, send cases one by one to the right board, hold an election and see what changes and what stays, open the levels of a kingdom or a government from top to bottom, choose air, ship, rail or road for a trip and compare time and cost, and follow a message hop by hop through towers, cables and servers, including what a power cut does.",
+          "hi": "देखो देश और उसकी व्यवस्थाएँ कैसे चलती हैं: राज्य के चार हिस्से चालू-बंद करो, केस एक-एक करके सही बोर्ड पर भेजो, चुनाव कराओ और देखो क्या बदलता है और क्या बना रहता है, किसी राज्य या सरकार के स्तर ऊपर से नीचे खोलो, किसी यात्रा के लिए हवाई, जहाज़, रेल या सड़क चुनकर समय और ख़र्च मिलाओ, और संदेश को टावरों, केबलों और सर्वरों से होकर जाते देखो, बिजली जाने पर क्या होता है वह भी।"
+        },
+        "subjects": "social science 6–10 (civics: state, government, democracy, executive, ways to be heard; history: how kingdoms were run; geography and economics: infrastructure, transport, communication), sorting tasks in any subject",
+        "config": "{ mode: 'state' } | { mode: 'assign', title?, desks: [{id, label (≤32 chars), icon?}] 2–4, cases: [{id, text (≤120 chars), desk, why}] 3–10 } | { mode: 'change', as assign with exactly 2 desks, stays: desk id that an election does not change } | { mode: 'ladder', title?, levels: [{id, label, detail, many?}] 3–5, top first } | { mode: 'transport', trips: [{id, text, km, can: ['air'|'ship'|'rail'|'road'], best, why}] 2–5 } | { mode: 'signal', hops: [{id, label, detail, power?: true}] 4–7, at most one power hop, not the first }. Icons: road, highway, rail, plane, ship, tower, bolt, water, school, hospital, crown, ballot, building, people, land, shield, scroll, phone, megaphone, group, mail, court, map.",
+        "targets": [
+          "part:territory",
+          "part:population",
+          "part:government",
+          "part:sovereignty",
+          "put:<desk>",
+          "case:<id>",
+          "again",
+          "election",
+          "level:<id>",
+          "mode:air",
+          "mode:ship",
+          "mode:rail",
+          "mode:road",
+          "next",
+          "send",
+          "toggle:power",
+          "hop:<id>"
+        ],
+        "events": [
+          "off:<part>",
+          "on:<part>",
+          "state",
+          "placed:<case>",
+          "wrong:<case>",
+          "all-placed",
+          "elected",
+          "opened:<id>",
+          "all-opened",
+          "tried:<mode>",
+          "nope:<mode>",
+          "best:<trip>",
+          "trip:<id>",
+          "sent",
+          "delivered",
+          "stuck",
+          "power-on",
+          "power-off"
+        ],
+        "notes": "Every guided step is one press. Transport times use typical speeds (air 700, ship 30, rail 60, road 50 km/h) and cost is shown only as relative rupee symbols, labelled rough. The state mode's example of a missing part is India before independence in 1947. No maps or borders are drawn."
+      },
+      {
         "id": "langbox",
         "colour": "#0F766E",
         "tier": "mid",

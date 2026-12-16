@@ -51,9 +51,9 @@
    "template": "map",
    "title": {
     "en": "Capitals of the early states",
-    "hi": "आरंभिक राज्यों की राजधानियाँ"
+    "hi": "शुरुआती राज्यों की राजधानियाँ"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
     "base": "india",
@@ -61,83 +61,102 @@
      "historic:mahajanapadas",
      "rivers"
     ],
-    "task": "label",
-    "places": [
-     "rajagriha",
-     "shravasti",
-     "kaushambi",
-     "ujjayini",
-     "vaishali",
-     "taxila"
+    "show": [
+     "historic:mahajanapadas"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "About 2,500 years ago north India had many states called janapadas. The biggest were known as the sixteen mahajanapadas. Each dot on the map is the capital city of one of them.",
+      "hi": "लगभग 2,500 साल पहले उत्तर भारत में जनपद नाम के कई राज्य थे। सबसे बड़े सोलह महाजनपद कहलाते थे। नक्शे पर हर बिंदु उनमें से किसी एक की राजधानी है।"
+     }
+    },
+    {
      "kind": "do",
-     "target": "label:rajagriha",
+     "target": "place:rajagriha",
      "expect": "located:rajagriha",
      "say": {
-      "en": "Tap Rajagriha, a capital of Magadha, then tap its pin on the map.",
-      "hi": "मगध की राजधानी राजगृह पर टैप करो, फिर मानचित्र पर उसके पिन पर टैप करो।"
+      "en": "Tap Rajagriha, the capital of Magadha. Read its card.",
+      "hi": "मगध की राजधानी राजगृह पर टैप करो। उसका कार्ड पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:vaishali",
+     "expect": "located:vaishali",
+     "say": {
+      "en": "Now tap Vaishali, just to the north. Who ruled the Vajji: a king or an assembly?",
+      "hi": "अब ठीक उत्तर में वैशाली पर टैप करो। वज्जि पर किसका शासन था: राजा का या सभा का?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Where were most of the mahajanapadas: on the Ganga plains or in the Thar desert?",
-      "hi": "अधिकतर महाजनपद कहाँ थे: गंगा के मैदानों में या थार मरुस्थल में?"
+      "en": "Look at where most of the capitals are. Along which great river do you think most of them lay?",
+      "hi": "देखो ज़्यादातर राजधानियाँ कहाँ हैं। तुम्हें क्या लगता है, उनमें से ज़्यादातर किस बड़ी नदी के आसपास थीं?"
      },
      "options": [
       {
        "id": "ganga",
-       "en": "On the Ganga plains",
-       "hi": "गंगा के मैदानों में"
+       "en": "The Ganga and its branches",
+       "hi": "गंगा और उसकी सहायक नदियाँ"
       },
       {
-       "id": "thar",
-       "en": "In the Thar desert",
-       "hi": "थार मरुस्थल में"
+       "id": "narmada",
+       "en": "The Narmada",
+       "hi": "नर्मदा"
       },
       {
-       "id": "sea",
-       "en": "Out in the sea",
-       "hi": "समुद्र में"
+       "id": "kaveri",
+       "en": "The Kaveri",
+       "hi": "कावेरी"
       }
      ],
      "answer": "ganga"
     },
     {
      "kind": "do",
-     "target": "label:shravasti",
-     "expect": "located:shravasti",
+     "target": "layer:rivers",
+     "expect": "layer:rivers",
      "say": {
-      "en": "Now label Shravasti, a city of Kosala.",
-      "hi": "अब कोसल के नगर श्रावस्ती को नाम दो।"
+      "en": "Switch on the rivers layer and check your guess.",
+      "hi": "नदियों की परत चालू करो और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "label:ujjayini",
+     "target": "place:kaushambi",
+     "expect": "located:kaushambi",
+     "say": {
+      "en": "Tap Kaushambi, the capital of Vatsa. Which river is it on?",
+      "hi": "वत्स की राजधानी कौशांबी पर टैप करो। ये किस नदी के किनारे है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:ujjayini",
      "expect": "located:ujjayini",
      "say": {
-      "en": "Label Ujjayini, the capital of Avanti, further south-west.",
-      "hi": "अवंति की राजधानी उज्जयिनी को नाम दो, जो दक्षिण-पश्चिम में है।"
+      "en": "Tap Ujjayini, the capital of Avanti, further south-west in central India.",
+      "hi": "अवंति की राजधानी उज्जयिनी पर टैप करो, जो दक्षिण-पश्चिम में मध्य भारत में है।"
      }
     },
     {
      "kind": "do",
-     "target": "label:taxila",
-     "expect": "labelled",
+     "target": "place:taxila",
+     "expect": "located:taxila",
      "say": {
-      "en": "Label the rest: Kaushambi, Vaishali and Taxila.",
-      "hi": "बाकी नाम लगाओ: कौशांबी, वैशाली और तक्षशिला।"
+      "en": "Now tap Taxila, far away in the north-west, the capital of Gandhara.",
+      "hi": "अब बहुत दूर उत्तर-पश्चिम में गांधार की राजधानी तक्षशिला पर टैप करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "From about the 8th or 7th century BCE some small states joined into bigger ones called mahajanapadas. The books usually list sixteen. Many lie in the Ganga plains, where farming was rich, iron was nearby and trade routes met. Most of these ancient capitals are still living cities today.",
-      "hi": "लगभग 8वीं या 7वीं सदी ई.पू. से कुछ छोटे राज्य मिलकर बड़े राज्य बने, जिन्हें महाजनपद कहते हैं। ग्रंथों में आमतौर पर सोलह गिनाए जाते हैं। इनमें से बहुत-से गंगा के मैदानों में थे, जहाँ खेती समृद्ध थी, लोहा पास था और व्यापार के रास्ते मिलते थे। इन प्राचीन राजधानियों में से अधिकतर आज भी जीवित नगर हैं।"
+      "en": "Most capitals stood in the fertile Ganga plains, where rivers gave water, good soil and easy travel by boat. Others, like Ujjayini in Avanti and Taxila in Gandhara, stood on important trade routes. Taxila was also a famous centre of learning.",
+      "hi": "ज़्यादातर राजधानियाँ उपजाऊ गंगा के मैदानों में थीं, जहाँ नदियाँ पानी, अच्छी मिट्टी और नाव से आसान सफ़र देती थीं। दूसरी, जैसे अवंति में उज्जयिनी और गांधार में तक्षशिला, ज़रूरी व्यापार मार्गों पर थीं। तक्षशिला शिक्षा का प्रसिद्ध केंद्र भी था।"
      }
     },
     {
@@ -145,83 +164,83 @@
      "items": [
       {
        "q": {
-        "en": "Why were many mahajanapadas in the Ganga plains?",
-        "hi": "कई महाजनपद गंगा के मैदानों में क्यों थे?"
+        "en": "Which mahajanapada had Rajagriha as its capital?",
+        "hi": "किस महाजनपद की राजधानी राजगृह थी?"
        },
        "options": [
         {
-         "en": "Fertile land, nearby iron ore and trade routes",
-         "hi": "उपजाऊ ज़मीन, पास का लौह अयस्क और व्यापार मार्ग"
+         "en": "Magadha",
+         "hi": "मगध"
         },
         {
-         "en": "Because it was a desert",
-         "hi": "क्योंकि वहाँ मरुस्थल था"
+         "en": "Avanti",
+         "hi": "अवंति"
         },
         {
-         "en": "Because there were no rivers",
-         "hi": "क्योंकि वहाँ नदियाँ नहीं थीं"
+         "en": "Gandhara",
+         "hi": "गांधार"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Good farmland, iron from the hills and river trade made the plains the best place to grow states.",
-        "hi": "अच्छी खेती, पहाड़ियों का लोहा और नदी-व्यापार ने मैदानों को राज्य बढ़ने की सबसे अच्छी जगह बनाया।"
-       },
        "wrong": [
         "",
         {
-         "en": "The Ganga plains are fertile, not a desert.",
-         "hi": "गंगा के मैदान उपजाऊ हैं, मरुस्थल नहीं।"
+         "en": "Avanti's capital was Ujjayini.",
+         "hi": "अवंति की राजधानी उज्जयिनी थी।"
         },
         {
-         "en": "The Ganga and its tributaries flow there; rivers helped.",
-         "hi": "गंगा और उसकी सहायक नदियाँ वहाँ बहती हैं; नदियों ने मदद की।"
+         "en": "Gandhara's capital was Taxila.",
+         "hi": "गांधार की राजधानी तक्षशिला थी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rajagriha (today's Rajgir in Bihar) was the first capital of Magadha.",
+        "hi": "राजगृह (आज बिहार का राजगीर) मगध की पहली राजधानी थी।"
+       }
       },
       {
        "q": {
-        "en": "Which city was a capital of Avanti?",
-        "hi": "अवंति की राजधानी कौन-सा नगर था?"
+        "en": "Why did so many capitals grow up in the Ganga plains?",
+        "hi": "इतनी राजधानियाँ गंगा के मैदानों में क्यों बसीं?"
        },
        "options": [
         {
-         "en": "Ujjayini",
-         "hi": "उज्जयिनी"
+         "en": "It was a desert, easy to defend",
+         "hi": "वो रेगिस्तान था, बचाव में आसान"
         },
         {
-         "en": "Vaishali",
-         "hi": "वैशाली"
+         "en": "Rivers gave water, fertile soil and boat routes",
+         "hi": "नदियों से पानी, उपजाऊ मिट्टी और नाव के रास्ते मिलते थे"
         },
         {
-         "en": "Taxila",
-         "hi": "तक्षशिला"
+         "en": "There were no people there",
+         "hi": "वहाँ कोई लोग नहीं थे"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "Ujjayini (modern Ujjain) was the capital of Avanti in today's Madhya Pradesh.",
-        "hi": "उज्जयिनी (आज का उज्जैन) आज के मध्य प्रदेश में अवंति की राजधानी थी।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "The Ganga plains are not a desert.",
+         "hi": "गंगा के मैदान रेगिस्तान नहीं हैं।"
+        },
         "",
         {
-         "en": "Vaishali was the city of the Vajji gana in the east.",
-         "hi": "वैशाली पूर्व में वज्जि गण का नगर था।"
-        },
-        {
-         "en": "Taxila lies in the north-west, in Gandhara.",
-         "hi": "तक्षशिला उत्तर-पश्चिम में, गांधार में है।"
+         "en": "The plains were full of villages and towns.",
+         "hi": "मैदान गाँवों और क़स्बों से भरे थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Good farmland fed many people, and rivers carried goods, so towns and states grew there.",
+        "hi": "अच्छी खेती की ज़मीन बहुत लोगों का पेट भरती थी, और नदियाँ सामान ले जाती थीं, इसलिए वहाँ नगर और राज्य बढ़े।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Turn the layers on and off. Which rivers are close to the Magadha capitals?",
-      "hi": "परतें चालू-बंद करके देखो। मगध की राजधानियों के पास कौन-सी नदियाँ हैं?"
+      "en": "Tap Kashi, Champa, Shravasti, Mathura and Indraprastha too. Which of them are on the Ganga, and which on the Yamuna?",
+      "hi": "काशी, चंपा, श्रावस्ती, मथुरा और इंद्रप्रस्थ पर भी टैप करो। इनमें से कौन गंगा पर हैं, और कौन यमुना पर?"
      }
     }
    ]
@@ -429,41 +448,72 @@
   {
    "id": "c07-social_science-gees1-ch04-rule",
    "topic": "4.2",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
     "en": "Who ruled: a king or an assembly?",
     "hi": "शासन किसका: राजा का या सभा का?"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "assign",
+    "title": {
+     "en": "A rājā or an assembly?",
+     "hi": "राजा या सभा?"
+    },
+    "desks": [
      {
       "id": "mon",
       "label": {
        "en": "Monarchy: a rājā rules",
        "hi": "राजतंत्र: राजा शासन करता है"
-      }
+      },
+      "icon": "crown"
      },
      {
       "id": "gana",
       "label": {
-       "en": "Gaṇa-saṅgha: assembly rules",
+       "en": "Gaṇa-saṅgha: an assembly rules",
        "hi": "गण-संघ: सभा शासन करती है"
-      }
+      },
+      "icon": "group"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "magadha",
       "text": {
        "en": "Magadha",
        "hi": "मगध"
       },
-      "bin": "mon",
+      "desk": "mon",
       "why": {
        "en": "Magadha was one of the most powerful monarchies.",
-       "hi": "मगध सबसे शक्तिशाली राजतंत्रों में से एक था।"
+       "hi": "मगध सबसे ताक़तवर राजतंत्रों में से एक था।"
+      }
+     },
+     {
+      "id": "vajji",
+      "text": {
+       "en": "Vajji, with its capital at Vaishali",
+       "hi": "वज्जि, जिसकी राजधानी वैशाली थी"
+      },
+      "desk": "gana",
+      "why": {
+       "en": "In Vajji an assembly of many members held the most power.",
+       "hi": "वज्जि में कई सदस्यों की सभा के पास सबसे ज़्यादा ताक़त थी।"
+      }
+     },
+     {
+      "id": "chose",
+      "text": {
+       "en": "The assembly chose the leader",
+       "hi": "सभा नेता चुनती थी"
+      },
+      "desk": "gana",
+      "why": {
+       "en": "In a gaṇa-saṅgha the leader was chosen, not born to the job.",
+       "hi": "गण-संघ में नेता चुना जाता था, जन्म से नहीं बनता था।"
       }
      },
      {
@@ -472,156 +522,178 @@
        "en": "Kosala",
        "hi": "कोसल"
       },
-      "bin": "mon",
+      "desk": "mon",
       "why": {
-       "en": "Kosala was ruled by a rājā supported by ministers and elders.",
-       "hi": "कोसल पर राजा शासन करता था, जिसकी मदद मंत्री और बुज़ुर्ग करते थे।"
-      }
-     },
-     {
-      "id": "avanti",
-      "text": {
-       "en": "Avanti",
-       "hi": "अवंति"
-      },
-      "bin": "mon",
-      "why": {
-       "en": "Avanti was a powerful monarchy in central India.",
-       "hi": "अवंति मध्य भारत का शक्तिशाली राजतंत्र था।"
-      }
-     },
-     {
-      "id": "vajji",
-      "text": {
-       "en": "Vajji",
-       "hi": "वज्जि"
-      },
-      "bin": "gana",
-      "why": {
-       "en": "In Vajji the assembly had the most power.",
-       "hi": "वज्जि में सभा के पास सबसे अधिक शक्ति थी।"
-      }
-     },
-     {
-      "id": "malla",
-      "text": {
-       "en": "Malla",
-       "hi": "मल्ल"
-      },
-      "bin": "gana",
-      "why": {
-       "en": "Malla was a neighbouring gaṇa governed in a similar way.",
-       "hi": "मल्ल पड़ोस का गण था जो इसी तरह चलता था।"
-      }
-     },
-     {
-      "id": "son",
-      "text": {
-       "en": "The ruler was usually the previous ruler's son",
-       "hi": "शासक आमतौर पर पिछले शासक का पुत्र होता था"
-      },
-      "bin": "mon",
-      "why": {
-       "en": "A hereditary position passes within the family.",
-       "hi": "वंशानुगत पद परिवार में आगे बढ़ता है।"
-      }
-     },
-     {
-      "id": "chose",
-      "text": {
-       "en": "The assembly even chose the ruler",
-       "hi": "सभा शासक का चुनाव भी करती थी"
-      },
-      "bin": "gana",
-      "why": {
-       "en": "Choosing the ruler by the assembly is a democratic feature.",
-       "hi": "सभा द्वारा शासक चुनना लोकतांत्रिक विशेषता है।"
+       "en": "Kosala was ruled by a rājā helped by ministers.",
+       "hi": "कोसल पर राजा शासन करता था, जिसकी मदद मंत्री करते थे।"
       }
      },
      {
       "id": "vote",
       "text": {
-       "en": "Big decisions by discussion and, if needed, a vote",
-       "hi": "बड़े फ़ैसले चर्चा और ज़रूरत हो तो मतदान से"
+       "en": "Big decisions taken after discussion and, if needed, a vote",
+       "hi": "बड़े फ़ैसले चर्चा के बाद और ज़रूरत हो तो वोट से"
       },
-      "bin": "gana",
+      "desk": "gana",
       "why": {
-       "en": "Debate and voting in the sabhā or samiti is how a gaṇa decided.",
-       "hi": "सभा या समिति में बहस और मतदान से गण फ़ैसले लेता था।"
+       "en": "Members debated in the assembly hall and could vote.",
+       "hi": "सदस्य सभा-भवन में बहस करते थे और वोट दे सकते थे।"
       }
      },
      {
       "id": "tax",
       "text": {
-       "en": "The king collected taxes, kept an army and built forts",
-       "hi": "राजा कर लेता, सेना रखता और किले बनवाता था"
+       "en": "The ruler collected taxes, kept an army and built forts",
+       "hi": "शासक कर लेता, सेना रखता और किले बनवाता था"
       },
-      "bin": "mon",
+      "desk": "mon",
       "why": {
-       "en": "These were the duties of the rājā of a monarchy.",
-       "hi": "ये राजतंत्र के राजा के कर्तव्य थे।"
+       "en": "These were the main jobs of the rājā in a monarchy.",
+       "hi": "ये राजतंत्र में राजा के मुख्य काम थे।"
+      }
+     },
+     {
+      "id": "son",
+      "text": {
+       "en": "The ruler was usually the son of the last ruler",
+       "hi": "शासक आमतौर पर पिछले शासक का बेटा होता था"
+      },
+      "desk": "mon",
+      "why": {
+       "en": "In a monarchy the throne usually passed within one family.",
+       "hi": "राजतंत्र में गद्दी आमतौर पर एक ही परिवार में चलती थी।"
+      }
+     },
+     {
+      "id": "shakya",
+      "text": {
+       "en": "The Shakyas, the Buddha's own clan",
+       "hi": "शाक्य, बुद्ध का अपना कुल"
+      },
+      "desk": "gana",
+      "why": {
+       "en": "The Shakyas were ruled by a gaṇa of leading families.",
+       "hi": "शाक्यों पर प्रमुख परिवारों का गण शासन करता था।"
+      }
+     },
+     {
+      "id": "avanti",
+      "text": {
+       "en": "Avanti, with its capital at Ujjayini",
+       "hi": "अवंति, जिसकी राजधानी उज्जयिनी थी"
+      },
+      "desk": "mon",
+      "why": {
+       "en": "Avanti was a strong monarchy in central India.",
+       "hi": "अवंति मध्य भारत का मज़बूत राजतंत्र था।"
+      }
+     },
+     {
+      "id": "malla",
+      "text": {
+       "en": "The Mallas of Kushinagar",
+       "hi": "कुशीनगर के मल्ल"
+      },
+      "desk": "gana",
+      "why": {
+       "en": "The Mallas were a gaṇa-saṅgha, like their Vajji neighbours.",
+       "hi": "मल्ल अपने पड़ोसी वज्जि की तरह गण-संघ थे।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Some early states were monarchies, ruled by a rājā. Others were gaṇa-saṅghas, where an assembly of many members made the decisions. Send each card to the right board.",
+      "hi": "कुछ शुरुआती राज्य राजतंत्र थे, जिन पर राजा शासन करता था। दूसरे गण-संघ थे, जहाँ कई सदस्यों की सभा फ़ैसले लेती थी। हर कार्ड को सही बोर्ड पर भेजो।"
+     }
+    },
+    {
      "kind": "do",
-     "target": "card:vajji",
+     "target": "put:mon",
+     "expect": "placed:magadha",
+     "say": {
+      "en": "Card 1: Magadha. Was it a monarchy or a gaṇa-saṅgha?",
+      "hi": "कार्ड 1: मगध। ये राजतंत्र था या गण-संघ?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:gana",
      "expect": "placed:vajji",
      "say": {
-      "en": "Tap the Vajji card, then tap the group where decisions are taken by an assembly.",
-      "hi": "वज्जि कार्ड चुनो, फिर उस समूह में रखो जहाँ सभा फ़ैसले लेती है।"
+      "en": "Card 2: Vajji. Send it to its board.",
+      "hi": "कार्ड 2: वज्जि। इसे इसके बोर्ड पर भेजो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In a gaṇa, who picked the ruler?",
-      "hi": "गण में शासक को कौन चुनता था?"
+      "en": "In a gaṇa-saṅgha, who do you think chose the leader?",
+      "hi": "तुम्हें क्या लगता है, गण-संघ में नेता कौन चुनता था?"
      },
      "options": [
       {
        "id": "assembly",
-       "en": "The assembly of members",
-       "hi": "सदस्यों की सभा"
+       "en": "The assembly",
+       "hi": "सभा"
       },
       {
-       "id": "son",
-       "en": "The previous ruler's son automatically",
-       "hi": "अपने-आप पिछले शासक का पुत्र"
+       "id": "father",
+       "en": "The last leader, for his son",
+       "hi": "पिछला नेता, अपने बेटे के लिए"
       },
       {
-       "id": "foreign",
-       "en": "A foreign emperor",
-       "hi": "कोई विदेशी सम्राट"
+       "id": "nobody",
+       "en": "Nobody led",
+       "hi": "कोई नेता नहीं था"
       }
      ],
      "answer": "assembly"
     },
     {
      "kind": "do",
-     "target": "card:chose",
+     "target": "put:gana",
      "expect": "placed:chose",
      "say": {
-      "en": "Place the card about choosing the ruler.",
-      "hi": "शासक को चुनने वाला कार्ड रखो।"
+      "en": "Card 3: the assembly chose the leader.",
+      "hi": "कार्ड 3: सभा नेता चुनती थी।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "put:mon",
+     "expect": "placed:kosala",
      "say": {
-      "en": "Place the others and press Check.",
-      "hi": "बाकी रखो और जाँचो दबाओ।"
+      "en": "Card 4: Kosala.",
+      "hi": "कार्ड 4: कोसल।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:gana",
+     "expect": "placed:vote",
+     "say": {
+      "en": "Card 5: discussion and voting.",
+      "hi": "कार्ड 5: चर्चा और वोट।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:mon",
+     "expect": "placed:tax",
+     "say": {
+      "en": "Card 6: taxes, an army and forts.",
+      "hi": "कार्ड 6: कर, सेना और किले।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Most mahajanapadas were monarchies. The rājā was the final authority, usually followed by his son, helped by ministers and an assembly of elders. But Vajji and Malla were gaṇas or saṅghas. Their assemblies took the main decisions, by discussion and vote, and even chose the ruler. They show early democratic traditions in India. Our evidence from those times is incomplete, so we should be careful about the details.",
-      "hi": "अधिकतर महाजनपद राजतंत्र थे। राजा अंतिम अधिकारी था, उसके बाद आमतौर पर उसका पुत्र आता था, और मंत्री व बुज़ुर्गों की सभा उसकी मदद करती थी। पर वज्जि और मल्ल गण या संघ थे। वहाँ सभाएँ चर्चा और मतदान से मुख्य फ़ैसले लेती थीं और शासक का चुनाव भी करती थीं। ये भारत की आरंभिक लोकतांत्रिक परंपराएँ दिखाते हैं। उस समय के हमारे प्रमाण अधूरे हैं, इसलिए ब्योरों में सावधानी रखनी चाहिए।"
+      "en": "In a monarchy power usually passed from father to son, though the rājā took advice from ministers and elders. In a gaṇa-saṅgha such as Vajji, members of the assembly discussed matters and could vote. Not everyone had a say, though: usually only men of leading families sat in the assembly.",
+      "hi": "राजतंत्र में ताक़त आमतौर पर पिता से बेटे को जाती थी, हालाँकि राजा मंत्रियों और बुज़ुर्गों से सलाह लेता था। वज्जि जैसे गण-संघ में सभा के सदस्य मामलों पर चर्चा करते थे और वोट दे सकते थे। पर सबको बोलने का हक़ नहीं था: आमतौर पर सिर्फ़ प्रमुख परिवारों के पुरुष सभा में बैठते थे।"
      }
     },
     {
@@ -629,47 +701,83 @@
      "items": [
       {
        "q": {
-        "en": "Which of these was a gaṇa?",
-        "hi": "इनमें से कौन गण था?"
+        "en": "Which of these is a feature of a gaṇa-saṅgha?",
+        "hi": "इनमें से कौन-सी बात गण-संघ की है?"
        },
        "options": [
         {
-         "en": "Vajji",
-         "hi": "वज्जि"
+         "en": "The throne always went to the eldest son",
+         "hi": "गद्दी हमेशा सबसे बड़े बेटे को जाती थी"
         },
         {
-         "en": "Magadha",
-         "hi": "मगध"
+         "en": "An assembly discussed and decided matters",
+         "hi": "सभा मामलों पर चर्चा करके फ़ैसले लेती थी"
         },
         {
-         "en": "Avanti",
-         "hi": "अवंति"
+         "en": "There were no rules at all",
+         "hi": "कोई नियम ही नहीं थे"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "That is a monarchy.",
+         "hi": "वो राजतंत्र है।"
+        },
+        "",
+        {
+         "en": "Assemblies had their own rules for meeting and voting.",
+         "hi": "सभाओं के मिलने और वोट देने के अपने नियम थे।"
+        }
+       ],
+       "why": {
+        "en": "Gaṇa-saṅghas were governed by assemblies; that is why they are called early democratic traditions.",
+        "hi": "गण-संघों का शासन सभाएँ चलाती थीं; इसीलिए इन्हें शुरुआती लोकतांत्रिक परंपराएँ कहा जाता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "How was a gaṇa-saṅgha different from democracy in India today?",
+        "hi": "गण-संघ आज के भारत के लोकतंत्र से कैसे अलग था?"
+       },
+       "options": [
+        {
+         "en": "Only some men of leading families could take part",
+         "hi": "सिर्फ़ प्रमुख परिवारों के कुछ पुरुष हिस्सा ले सकते थे"
+        },
+        {
+         "en": "It had no assembly",
+         "hi": "उसमें कोई सभा नहीं थी"
+        },
+        {
+         "en": "A king ruled it",
+         "hi": "उस पर राजा राज करता था"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "In Vajji the assembly took important decisions and even chose the ruler.",
-        "hi": "वज्जि में सभा महत्त्वपूर्ण फ़ैसले लेती और शासक भी चुनती थी।"
-       },
        "wrong": [
         "",
         {
-         "en": "Magadha was a monarchy ruled by a rājā.",
-         "hi": "मगध राजतंत्र था जिस पर राजा शासन करता था।"
+         "en": "It did have an assembly.",
+         "hi": "उसमें सभा थी।"
         },
         {
-         "en": "Avanti was also a monarchy.",
-         "hi": "अवंति भी राजतंत्र था।"
+         "en": "A gaṇa-saṅgha was not ruled by a king.",
+         "hi": "गण-संघ पर राजा राज नहीं करता था।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Today every adult citizen can vote; in a gaṇa-saṅgha women, workers and many others had no vote.",
+        "hi": "आज हर वयस्क नागरिक वोट दे सकता है; गण-संघ में औरतों, मज़दूरों और कई दूसरों को वोट नहीं था।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "How does a class monitor get chosen in your school? Is it like a monarchy or like a gaṇa?",
-      "hi": "तुम्हारे स्कूल में कक्षा का मॉनिटर कैसे चुना जाता है? क्या यह राजतंत्र जैसा है या गण जैसा?"
+      "en": "Sort the last four cards yourself: the son of the last ruler, the Shakyas, Avanti and the Mallas.",
+      "hi": "आख़िरी चार कार्ड ख़ुद छाँटो: पिछले शासक का बेटा, शाक्य, अवंति और मल्ल।"
      }
     }
    ]
@@ -677,156 +785,188 @@
   {
    "id": "c07-social_science-gees1-ch04-urban",
    "topic": "4.3",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
     "en": "First or second urbanisation?",
     "hi": "पहला या दूसरा नगरीकरण?"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
+    "mode": "assign",
+    "title": {
+     "en": "Harappan cities or the new cities?",
+     "hi": "हड़प्पा के नगर या नए नगर?"
+    },
+    "desks": [
      {
       "id": "first",
       "label": {
        "en": "First: Harappan cities",
        "hi": "पहला: हड़प्पा के नगर"
-      }
+      },
+      "icon": "building"
      },
      {
       "id": "second",
       "label": {
        "en": "Second: Ganga plains cities",
        "hi": "दूसरा: गंगा के मैदान के नगर"
-      }
+      },
+      "icon": "land"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "indus",
       "text": {
-       "en": "Cities in the Indus region",
-       "hi": "सिंधु क्षेत्र के नगर"
+       "en": "Cities in the Indus and Sarasvati region",
+       "hi": "सिंधु और सरस्वती क्षेत्र के नगर"
       },
-      "bin": "first",
+      "desk": "first",
       "why": {
-       "en": "The first urbanisation was centred in the Indus-Sarasvati region.",
-       "hi": "पहला नगरीकरण सिंधु-सरस्वती क्षेत्र में केंद्रित था।"
-      }
-     },
-     {
-      "id": "copper",
-      "text": {
-       "en": "Tools and objects of copper and bronze",
-       "hi": "ताँबे और काँसे के औज़ार व वस्तुएँ"
-      },
-      "bin": "first",
-      "why": {
-       "en": "Harappan metalworkers mastered copper and bronze.",
-       "hi": "हड़प्पा के कारीगरों ने ताँबे और काँसे में महारत पाई।"
-      }
-     },
-     {
-      "id": "drains",
-      "text": {
-       "en": "Planned drains and a sanitation system",
-       "hi": "योजनाबद्ध नालियाँ और स्वच्छता प्रणाली"
-      },
-      "bin": "first",
-      "why": {
-       "en": "A sanitation system was one of the features of Harappan cities.",
-       "hi": "स्वच्छता प्रणाली हड़प्पा के नगरों की विशेषता थी।"
-      }
-     },
-     {
-      "id": "seals",
-      "text": {
-       "en": "A writing system on seals",
-       "hi": "मुहरों पर लेखन प्रणाली"
-      },
-      "bin": "first",
-      "why": {
-       "en": "Harappan cities had a writing system.",
-       "hi": "हड़प्पा के नगरों में लेखन प्रणाली थी।"
+       "en": "The first cities grew in the north-west, about 4,500 years ago.",
+       "hi": "पहले नगर उत्तर-पश्चिम में लगभग 4,500 साल पहले बसे।"
       }
      },
      {
       "id": "gangacity",
       "text": {
-       "en": "Cities in the Ganga plains",
-       "hi": "गंगा के मैदानों के नगर"
+       "en": "Cities in the Ganga plains, such as Rajagriha and Kaushambi",
+       "hi": "गंगा के मैदानों के नगर, जैसे राजगृह और कौशांबी"
       },
-      "bin": "second",
+      "desk": "second",
       "why": {
-       "en": "The second urbanisation began in the Ganga plains in the 1st millennium BCE.",
-       "hi": "दूसरा नगरीकरण पहली सहस्राब्दी ई.पू. में गंगा के मैदानों में शुरू हुआ।"
+       "en": "The second urbanisation began in the Ganga plains about 2,500 to 3,000 years ago.",
+       "hi": "दूसरा नगरीकरण गंगा के मैदानों में लगभग 2,500 से 3,000 साल पहले शुरू हुआ।"
+      }
+     },
+     {
+      "id": "drains",
+      "text": {
+       "en": "Planned streets with covered drains",
+       "hi": "ढकी नालियों वाली योजनाबद्ध गलियाँ"
+      },
+      "desk": "first",
+      "why": {
+       "en": "Harappan cities are famous for their drains and planned streets.",
+       "hi": "हड़प्पा के नगर अपनी नालियों और योजनाबद्ध गलियों के लिए मशहूर हैं।"
       }
      },
      {
       "id": "iron",
       "text": {
-       "en": "Iron tools, ploughs and weapons",
-       "hi": "लोहे के औज़ार, हल और हथियार"
+       "en": "Iron ploughs, axes and weapons",
+       "hi": "लोहे के हल, कुल्हाड़ियाँ और हथियार"
       },
-      "bin": "second",
+      "desk": "second",
       "why": {
-       "en": "Iron became part of daily life and helped farming on a bigger scale.",
-       "hi": "लोहा दैनिक जीवन का हिस्सा बना और बड़े स्तर की खेती में मदद की।"
+       "en": "Iron tools helped clear forests and farm more land in the Ganga plains.",
+       "hi": "लोहे के औज़ारों से गंगा के मैदानों में जंगल साफ़ करने और ज़्यादा खेती में मदद मिली।"
       }
      },
      {
       "id": "coins",
       "text": {
        "en": "Punch-marked silver coins",
-       "hi": "ठप्पेदार चाँदी के सिक्के"
+       "hi": "ठप्पे वाले चाँदी के सिक्के"
       },
-      "bin": "second",
+      "desk": "second",
       "why": {
-       "en": "The first Indian coins were silver, with symbols punched in.",
-       "hi": "पहले भारतीय सिक्के चाँदी के थे जिन पर चिह्न ठोंके जाते थे।"
+       "en": "The first Indian coins were pieces of silver with symbols punched on them.",
+       "hi": "भारत के पहले सिक्के चाँदी के टुकड़े थे जिन पर निशान ठोके जाते थे।"
       }
      },
      {
-      "id": "monast",
+      "id": "seals",
       "text": {
-       "en": "Buddhist and Jain monasteries and writings",
-       "hi": "बौद्ध और जैन मठ तथा ग्रंथ"
+       "en": "A script on seals that no one can read yet",
+       "hi": "मुहरों पर लिपि जिसे अब तक कोई नहीं पढ़ पाया"
       },
-      "bin": "second",
+      "desk": "first",
       "why": {
-       "en": "New schools of thought and their literature grew in this time.",
-       "hi": "इस काल में नई विचारधाराएँ और उनका साहित्य बढ़ा।"
+       "en": "The Harappan script has still not been read.",
+       "hi": "हड़प्पा की लिपि अब तक पढ़ी नहीं जा सकी है।"
+      }
+     },
+     {
+      "id": "copper",
+      "text": {
+       "en": "Tools and objects of copper and bronze, but no iron",
+       "hi": "ताँबे और काँसे के औज़ार और चीज़ें, पर लोहा नहीं"
+      },
+      "desk": "first",
+      "why": {
+       "en": "Harappan metalworkers used copper and bronze.",
+       "hi": "हड़प्पा के कारीगर ताँबा और काँसा इस्तेमाल करते थे।"
       }
      },
      {
       "id": "moat",
       "text": {
-       "en": "Fortified capitals with moats",
-       "hi": "खाई वाली किलाबंद राजधानियाँ"
+       "en": "Capitals with high walls and a moat around them",
+       "hi": "ऊँची दीवारों और चारों ओर खाई वाली राजधानियाँ"
       },
-      "bin": "second",
+      "desk": "second",
       "why": {
-       "en": "Mahajanapada capitals had walls and moats for defence.",
-       "hi": "महाजनपदों की राजधानियों में रक्षा के लिए दीवारें और खाइयाँ थीं।"
+       "en": "Mahajanapada capitals were fortified to protect them from rivals.",
+       "hi": "महाजनपदों की राजधानियाँ दुश्मनों से बचाने के लिए किलेबंद थीं।"
+      }
+     },
+     {
+      "id": "monast",
+      "text": {
+       "en": "New teachings of the Buddha and Mahavira",
+       "hi": "बुद्ध और महावीर की नई शिक्षाएँ"
+      },
+      "desk": "second",
+      "why": {
+       "en": "Buddhism and Jainism began in this time in the Ganga plains.",
+       "hi": "बौद्ध और जैन धर्म इसी समय गंगा के मैदानों में शुरू हुए।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "India saw cities twice. The first cities were Harappan, in the north-west. Much later a second wave of cities grew in the Ganga plains. Send each card to the right time.",
+      "hi": "भारत में नगर दो बार बसे। पहले नगर हड़प्पा के थे, उत्तर-पश्चिम में। बहुत बाद में गंगा के मैदानों में नगरों की दूसरी लहर आई। हर कार्ड को सही समय पर भेजो।"
+     }
+    },
+    {
      "kind": "do",
-     "target": "card:indus",
+     "target": "put:first",
      "expect": "placed:indus",
      "say": {
-      "en": "Tap the card about cities in the Indus region and choose its group.",
-      "hi": "सिंधु क्षेत्र के नगरों वाला कार्ड चुनो और उसका समूह चुनो।"
+      "en": "Card 1: cities in the Indus region.",
+      "hi": "कार्ड 1: सिंधु क्षेत्र के नगर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:second",
+     "expect": "placed:gangacity",
+     "say": {
+      "en": "Card 2: Rajagriha and Kaushambi.",
+      "hi": "कार्ड 2: राजगृह और कौशांबी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:first",
+     "expect": "placed:drains",
+     "say": {
+      "en": "Card 3: planned streets with covered drains.",
+      "hi": "कार्ड 3: ढकी नालियों वाली योजनाबद्ध गलियाँ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which metal became common in daily life in the second urbanisation?",
-      "hi": "दूसरे नगरीकरण में कौन-सी धातु दैनिक जीवन में आम हुई?"
+      "en": "Which new metal do you think helped farmers clear the thick forests of the Ganga plains?",
+      "hi": "तुम्हें क्या लगता है, किस नई धातु ने किसानों को गंगा के मैदानों के घने जंगल साफ़ करने में मदद की?"
      },
      "options": [
       {
@@ -836,40 +976,49 @@
       },
       {
        "id": "gold",
-       "en": "Gold only",
-       "hi": "केवल सोना"
+       "en": "Gold",
+       "hi": "सोना"
       },
       {
-       "id": "plastic",
-       "en": "Plastic",
-       "hi": "प्लास्टिक"
+       "id": "tin",
+       "en": "Tin",
+       "hi": "टिन"
       }
      ],
      "answer": "iron"
     },
     {
      "kind": "do",
-     "target": "card:iron",
+     "target": "put:second",
      "expect": "placed:iron",
      "say": {
-      "en": "Place the iron card.",
-      "hi": "लोहे वाला कार्ड रखो।"
+      "en": "Card 4: iron ploughs and axes.",
+      "hi": "कार्ड 4: लोहे के हल और कुल्हाड़ियाँ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "put:second",
+     "expect": "placed:coins",
      "say": {
-      "en": "Place all the other cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "Card 5: punch-marked silver coins.",
+      "hi": "कार्ड 5: ठप्पे वाले चाँदी के सिक्के।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:first",
+     "expect": "placed:seals",
+     "say": {
+      "en": "Card 6: a script on seals.",
+      "hi": "कार्ड 6: मुहरों पर लिपि।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "India's cities came in two waves. The first urbanisation, the Harappan, faded after about 2000 BCE. After a long gap, the second began in the Ganga plains in the 1st millennium BCE. It had iron tools, coins, trade, new schools of thought and fortified capitals. We learn about it from digs and from old books.",
-      "hi": "भारत के नगर दो लहरों में बने। पहला नगरीकरण, हड़प्पा का, लगभग 2000 ई.पू. के बाद धीमा पड़ गया। लंबे अंतराल के बाद दूसरा नगरीकरण पहली सहस्राब्दी ई.पू. में गंगा के मैदानों में शुरू हुआ। इसमें लोहे के औज़ार, सिक्के, व्यापार, नई विचारधाराएँ और किलाबंद राजधानियाँ थीं। इसके बारे में हम खुदाई और पुराने ग्रंथों से जानते हैं।"
+      "en": "The Harappan cities had planned streets, drains, seals and copper and bronze tools. The second urbanisation came with iron tools, the first coins, walled capitals and new ideas such as those of the Buddha and Mahavira.",
+      "hi": "हड़प्पा के नगरों में योजनाबद्ध गलियाँ, नालियाँ, मुहरें और ताँबे-काँसे के औज़ार थे। दूसरा नगरीकरण लोहे के औज़ारों, पहले सिक्कों, दीवारों से घिरी राजधानियों और बुद्ध और महावीर जैसे नए विचारों के साथ आया।"
      }
     },
     {
@@ -877,47 +1026,83 @@
      "items": [
       {
        "q": {
-        "en": "Which was new in the second urbanisation?",
-        "hi": "दूसरे नगरीकरण में क्या नया था?"
+        "en": "How did coins help trade grow?",
+        "hi": "सिक्कों से व्यापार कैसे बढ़ा?"
        },
        "options": [
         {
-         "en": "Punch-marked silver coins",
-         "hi": "ठप्पेदार चाँदी के सिक्के"
+         "en": "People no longer had to swap goods directly",
+         "hi": "लोगों को अब सीधे सामान की अदला-बदली नहीं करनी पड़ती थी"
         },
         {
-         "en": "Copper and bronze work",
-         "hi": "ताँबे और काँसे का काम"
+         "en": "Coins could be eaten",
+         "hi": "सिक्के खाए जा सकते थे"
         },
         {
-         "en": "Harappan seals",
-         "hi": "हड़प्पा की मुहरें"
+         "en": "Coins stopped all trade",
+         "hi": "सिक्कों ने सारा व्यापार रोक दिया"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Coins were first used in India in this period because trade grew.",
-        "hi": "इस काल में व्यापार बढ़ने से भारत में पहली बार सिक्कों का उपयोग हुआ।"
-       },
        "wrong": [
         "",
         {
-         "en": "Copper and bronze were already used in the first urbanisation.",
-         "hi": "ताँबा और काँसा पहले नगरीकरण में ही उपयोग में थे।"
+         "en": "Coins are metal money.",
+         "hi": "सिक्के धातु का पैसा हैं।"
         },
         {
-         "en": "Seals belong to the Harappan cities.",
-         "hi": "मुहरें हड़प्पा के नगरों की हैं।"
+         "en": "Coins made trade easier, not harder.",
+         "hi": "सिक्कों ने व्यापार आसान बनाया, मुश्किल नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "With coins a buyer could pay a seller without needing goods the seller wanted.",
+        "hi": "सिक्कों से ख़रीदार विक्रेता को ऐसा सामान दिए बिना पैसे दे सकता था जो विक्रेता को चाहिए हो।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which was found in the second urbanisation but not in Harappan cities?",
+        "hi": "कौन-सी चीज़ दूसरे नगरीकरण में मिली पर हड़प्पा के नगरों में नहीं?"
+       },
+       "options": [
+        {
+         "en": "Copper tools",
+         "hi": "ताँबे के औज़ार"
+        },
+        {
+         "en": "Planned drains",
+         "hi": "योजनाबद्ध नालियाँ"
+        },
+        {
+         "en": "Iron tools and punch-marked coins",
+         "hi": "लोहे के औज़ार और ठप्पे वाले सिक्के"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "Harappans used copper.",
+         "hi": "हड़प्पा के लोग ताँबा इस्तेमाल करते थे।"
+        },
+        {
+         "en": "Drains are a famous Harappan feature.",
+         "hi": "नालियाँ हड़प्पा की मशहूर पहचान हैं।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Iron and coins mark the second wave of cities.",
+        "hi": "लोहा और सिक्के नगरों की दूसरी लहर की पहचान हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at a coin in your pocket. What symbols does it have, and why would a ruler put symbols on a coin?",
-      "hi": "अपनी जेब का कोई सिक्का देखो। उस पर कौन-से चिह्न हैं, और शासक सिक्के पर चिह्न क्यों रखता था?"
+      "en": "Sort the last three cards: copper and bronze, walls and moats, and the teachings of the Buddha and Mahavira.",
+      "hi": "आख़िरी तीन कार्ड छाँटो: ताँबा और काँसा, दीवारें और खाई, और बुद्ध और महावीर की शिक्षाएँ।"
      }
     }
    ]

@@ -58,10 +58,10 @@
    "topic": "4.1",
    "template": "timeline",
    "title": {
-    "en": "Turning tides: 985 to 1206",
-    "hi": "बदलते दौर: 985 से 1206"
+    "en": "Two centuries of turning tides",
+    "hi": "बदलते दौर की दो सदियाँ"
    },
-   "minutes": 5,
+   "minutes": 8,
    "level": "core",
    "config": {
     "range": [
@@ -119,18 +119,6 @@
       }
      },
      {
-      "id": "bhaskara",
-      "year": 1114,
-      "label": {
-       "en": "Bhāskarāchārya is born",
-       "hi": "भास्कराचार्य का जन्म"
-      },
-      "detail": {
-       "en": "He became one of India's greatest mathematicians and astronomers.",
-       "hi": "वे भारत के सबसे महान गणितज्ञों और खगोलविदों में से एक बने।"
-      }
-     },
-     {
       "id": "lilavati",
       "year": 1150,
       "label": {
@@ -182,32 +170,86 @@
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "Which happened first: Rājendra Chola's naval expedition or the Second Battle of Tarain?",
-      "hi": "पहले क्या हुआ: राजेंद्र चोल का नौसैनिक अभियान या तराइन का दूसरा युद्ध?"
-     },
-     "options": [
-      {
-       "id": "navy",
-       "en": "Rājendra's naval expedition",
-       "hi": "राजेंद्र का नौसैनिक अभियान"
-      },
-      {
-       "id": "tarain",
-       "en": "The Second Battle of Tarain",
-       "hi": "तराइन का दूसरा युद्ध"
-      }
-     ],
-     "answer": "navy"
-    },
-    {
      "kind": "do",
      "target": "event:rajaraja",
      "expect": "placed:rajaraja",
      "say": {
-      "en": "Place the start of Rājarāja Chola's rule first.",
-      "hi": "पहले राजराज चोल के शासन की शुरुआत रखो।"
+      "en": "Start with Rājarāja Chola I, who began to rule in 985.",
+      "hi": "राजराज चोल प्रथम से शुरू करो, जिनका शासन 985 में शुरू हुआ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:bhoja",
+     "expect": "placed:bhoja",
+     "say": {
+      "en": "Then Bhoja of the Paramāras.",
+      "hi": "फिर परमार वंश के भोज।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:navy",
+     "expect": "placed:navy",
+     "say": {
+      "en": "Then Rājendra Chola’s navy sails to South-East Asia.",
+      "hi": "फिर राजेंद्र चोल की नौसेना दक्षिण-पूर्व एशिया जाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:somnath",
+     "expect": "placed:somnath",
+     "say": {
+      "en": "Then Mahmūd’s raid on Somnath.",
+      "hi": "फिर महमूद का सोमनाथ पर हमला।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Was Muhammad Ghūrī defeated near Mount Abu before or after the Second Battle of Tarain?",
+      "hi": "मुहम्मद ग़ोरी आबू पर्वत के पास दूसरी तराइन की लड़ाई से पहले हारा या बाद में?"
+     },
+     "options": [
+      {
+       "id": "before",
+       "en": "Before, in 1178",
+       "hi": "पहले, 1178 में"
+      },
+      {
+       "id": "after",
+       "en": "After",
+       "hi": "बाद में"
+      }
+     ],
+     "answer": "before"
+    },
+    {
+     "kind": "do",
+     "target": "event:lilavati",
+     "expect": "placed:lilavati",
+     "say": {
+      "en": "Bhāskarāchārya writes the Līlāvatī.",
+      "hi": "भास्कराचार्य लीलावती लिखते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:abu",
+     "expect": "placed:abu",
+     "say": {
+      "en": "Ghūrī is defeated near Mount Abu.",
+      "hi": "आबू पर्वत के पास ग़ोरी की हार।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:tarain",
+     "expect": "placed:tarain",
+     "say": {
+      "en": "The Second Battle of Tarain.",
+      "hi": "तराइन की दूसरी लड़ाई।"
      }
     },
     {
@@ -215,24 +257,15 @@
      "target": "event:death",
      "expect": "placed:death",
      "say": {
-      "en": "Now place the deaths of 1206.",
-      "hi": "अब 1206 की मृत्युओं को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "event:somnath",
-     "expect": "ordered",
-     "say": {
-      "en": "Place the rest so all the events are in order.",
-      "hi": "बाक़ी घटनाओं को ऐसे रखो कि सब क्रम में हों।"
+      "en": "Last, the deaths of Ghūrī and Bakhtiyār Khiljī.",
+      "hi": "आख़िर में, ग़ोरी और बख़्तियार ख़िलजी की मृत्यु।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The 11th and 12th centuries were a time of change. In the south the Cholas grew powerful at sea; in the north, Mahmūd of Ghazni raided from 1000 and later Muhammad Ghūrī came to stay. Scholars like Bhāskarāchārya kept making discoveries. Each event belongs to a place in time, and a timeline shows how they fit.",
-      "hi": "11वीं और 12वीं सदी बदलाव का समय था। दक्षिण में चोल समुद्र में शक्तिशाली हुए; उत्तर में महमूद ग़ज़नवी ने 1000 से हमले किए और बाद में मुहम्मद ग़ोरी टिकने आया। भास्कराचार्य जैसे विद्वान खोज करते रहे। हर घटना समय में अपनी जगह रखती है, और समयरेखा दिखाती है कि वे कैसे जुड़ती हैं।"
+      "en": "These two centuries saw strong kingdoms, great scholars and also raids from the north-west that changed the north.",
+      "hi": "इन दो सदियों में शक्तिशाली राज्य और महान विद्वान भी थे, और उत्तर-पश्चिम से हमले भी हुए जिन्होंने उत्तर भारत को बदल दिया।"
      }
     },
     {
@@ -240,47 +273,39 @@
      "items": [
       {
        "q": {
-        "en": "Which came first?",
+        "en": "Which happened first?",
         "hi": "पहले क्या हुआ?"
        },
        "options": [
         {
-         "en": "Bhoja begins to rule (1010)",
-         "hi": "भोज का शासन शुरू (1010)"
+         "en": "Rājendra’s naval expedition",
+         "hi": "राजेंद्र का नौसैनिक अभियान"
         },
         {
-         "en": "Muhammad Ghūrī defeated at Mount Abu (1178)",
-         "hi": "माउंट आबू पर मुहम्मद ग़ोरी की हार (1178)"
-        },
-        {
-         "en": "Līlāvatī composed (1150)",
-         "hi": "लीलावती की रचना (1150)"
+         "en": "The Second Battle of Tarain",
+         "hi": "तराइन की दूसरी लड़ाई"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "1010 is the earliest of the three years.",
-        "hi": "तीनों वर्षों में 1010 सबसे पहले का है।"
-       },
        "wrong": [
         "",
         {
-         "en": "1178 is later than 1010.",
-         "hi": "1178, 1010 से बाद का है।"
-        },
-        {
-         "en": "1150 is later than 1010.",
-         "hi": "1150, 1010 से बाद का है।"
+         "en": "Tarain was in 1192, much later.",
+         "hi": "तराइन 1192 में हुई, बहुत बाद में।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Chola navy sailed in 1025; Tarain was in 1192.",
+        "hi": "चोल नौसेना 1025 में गई; तराइन 1192 में।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make your own timeline strip for a century in your family or town. Which is the earliest event you can place?",
-      "hi": "अपने परिवार या कस्बे की एक सदी की अपनी समयरेखा बनाओ। सबसे पहली कौन-सी घटना रख सकते हो?"
+      "en": "Press Check, then tap events to read the details.",
+      "hi": "जाँचो दबाओ, फिर घटनाएँ छूकर विवरण पढ़ो।"
      }
     }
    ]
@@ -290,11 +315,11 @@
    "topic": "4.1",
    "template": "scenario",
    "title": {
-    "en": "A scholar meets India",
-    "hi": "एक विद्वान भारत से मिलता है"
+    "en": "Learning about India like al-Bīrūnī",
+    "hi": "अल-बीरूनी की तरह भारत को जानना"
    },
-   "minutes": 5,
-   "level": "stretch",
+   "minutes": 6,
+   "level": "core",
    "config": {
     "setting": "north-west India",
     "role": {
@@ -326,7 +351,7 @@
         "id": "rumour",
         "text": {
          "en": "Write down only what soldiers tell you",
-         "hi": "केवल वही लिखो जो सैनिक बताएँ"
+         "hi": "सिर्फ़ वही लिखो जो सैनिक बताएँ"
         },
         "next": "end",
         "feedback": {
@@ -379,7 +404,7 @@
         "next": "end",
         "feedback": {
          "en": "Leaving out hard facts makes history one-sided. A good historian tells the truth.",
-         "hi": "कठिन तथ्यों को छोड़ने से इतिहास एकतरफ़ा हो जाता है। अच्छा इतिहासकार सच बताता है।"
+         "hi": "मुश्किल तथ्यों को छोड़ने से इतिहास एकतरफ़ा हो जाता है। अच्छा इतिहासकार सच बताता है।"
         },
         "good": false
        }
@@ -389,48 +414,46 @@
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Al-Bīrūnī came to India with Mahmūd’s army, but he wanted to understand the land, not just conquer it.",
+      "hi": "अल-बीरूनी महमूद की सेना के साथ भारत आया, पर वह इस देश को जीतना नहीं, समझना चाहता था।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "What does a good scholar do before writing about another land?",
-      "hi": "किसी दूसरी भूमि के बारे में लिखने से पहले अच्छा विद्वान क्या करता है?"
+      "en": "What is the best way to learn about a new land?",
+      "hi": "किसी नए देश के बारे में जानने का सबसे अच्छा तरीक़ा क्या है?"
      },
      "options": [
       {
-       "id": "study",
-       "en": "Studies its language, books and people",
-       "hi": "उसकी भाषा, पुस्तकों और लोगों का अध्ययन करता है"
+       "id": "learn",
+       "en": "Learn its language and talk to its scholars",
+       "hi": "उसकी भाषा सीखो और उसके विद्वानों से बात करो"
       },
       {
-       "id": "guess",
-       "en": "Guesses from rumours",
-       "hi": "अफ़वाहों से अनुमान लगाता है"
+       "id": "rumour",
+       "en": "Listen to rumours",
+       "hi": "अफ़वाहें सुनो"
       }
      ],
-     "answer": "study"
+     "answer": "learn"
     },
     {
      "kind": "do",
      "target": "choice:arrive:learn",
      "expect": "chose:learn",
      "say": {
-      "en": "Choose how to learn about India.",
-      "hi": "भारत के बारे में सीखने का तरीक़ा चुनो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "choice:note:honest",
-     "expect": "chose:honest",
-     "say": {
-      "en": "Choose how to record what you saw.",
-      "hi": "जो देखा उसे दर्ज करने का तरीक़ा चुनो।"
+      "en": "Choose how you will learn about India.",
+      "hi": "चुनो कि तुम भारत के बारे में कैसे जानोगे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Al-Bīrūnī, a Persian scholar from Khwārizm, came to India with Mahmūd of Ghazni around 1017. He learned Sanskrit, read Indian texts and talked to Indian scholars, and he wrote a vast survey of Indian religion, sciences and geography. He also recorded that the raids harmed Indian learning, and that Indian sciences moved to places like Kashmir and Varanasi.",
-      "hi": "अलबरूनी ख़्वारिज़्म का एक फ़ारसी विद्वान था जो लगभग 1017 में महमूद ग़ज़नवी के साथ भारत आया। उसने संस्कृत सीखी, भारतीय ग्रंथ पढ़े और भारतीय विद्वानों से बात की, और भारत के धर्म, विज्ञान और भूगोल का विशाल सर्वेक्षण लिखा। उसने यह भी दर्ज किया कि हमलों से भारतीय विद्या को नुक़सान हुआ और भारतीय विज्ञान कश्मीर और वाराणसी जैसी जगहों पर चला गया।"
+      "en": "Al-Bīrūnī learnt Sanskrit, read Indian books and wrote a long, careful survey of Indian knowledge. He also wrote honestly that the raids made Indian scholars move away.",
+      "hi": "अल-बीरूनी ने संस्कृत सीखी, भारतीय ग्रंथ पढ़े और भारतीय ज्ञान का लंबा, सावधान सर्वे लिखा। उसने ईमानदारी से यह भी लिखा कि हमलों के कारण भारतीय विद्वान दूर चले गए।"
      }
     },
     {
@@ -438,47 +461,47 @@
      "items": [
       {
        "q": {
-        "en": "Why is al-Bīrūnī's writing useful to historians?",
-        "hi": "अलबरूनी का लेखन इतिहासकारों के लिए उपयोगी क्यों है?"
+        "en": "Which language did al-Bīrūnī learn to read Indian texts?",
+        "hi": "भारतीय ग्रंथ पढ़ने के लिए अल-बीरूनी ने कौन-सी भाषा सीखी?"
        },
        "options": [
         {
-         "en": "He studied Indian texts and scholars first-hand and wrote what he found",
-         "hi": "उसने भारतीय ग्रंथों और विद्वानों का स्वयं अध्ययन किया और जो पाया वह लिखा"
+         "en": "Sanskrit",
+         "hi": "संस्कृत"
         },
         {
-         "en": "He invented all his facts",
-         "hi": "उसने सारे तथ्य गढ़े"
+         "en": "English",
+         "hi": "अंग्रेज़ी"
         },
         {
-         "en": "He never visited India",
-         "hi": "वह कभी भारत नहीं आया"
+         "en": "Chinese",
+         "hi": "चीनी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A first-hand, careful account is a valuable source.",
-        "hi": "प्रत्यक्ष और सावधान विवरण मूल्यवान स्रोत होता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "He did not invent facts; he studied sources.",
-         "hi": "उसने तथ्य नहीं गढ़े; उसने स्रोतों का अध्ययन किया।"
+         "en": "English did not reach India until much later.",
+         "hi": "अंग्रेज़ी भारत में बहुत बाद में आई।"
         },
         {
-         "en": "He did visit and live in India for a time.",
-         "hi": "वह भारत आया और कुछ समय यहाँ रहा।"
+         "en": "Chinese was the language of Xuanzang, not al-Bīrūnī.",
+         "hi": "चीनी ह्वेनसांग की भाषा थी, अल-बीरूनी की नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "He learnt Sanskrit so he could read Indian works on science and philosophy himself.",
+        "hi": "उसने संस्कृत सीखी ताकि विज्ञान और दर्शन के भारतीय ग्रंथ ख़ुद पढ़ सके।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Try the other choices. What would be lost to history if a scholar had chosen to ignore Indian knowledge?",
-      "hi": "दूसरे विकल्प आज़माओ। अगर विद्वान ने भारतीय ज्ञान को अनदेखा किया होता तो इतिहास का क्या खो जाता?"
+      "en": "Press Next and play the rest of the story.",
+      "hi": "आगे दबाओ और बाक़ी कहानी खेलो।"
      }
     }
    ]
@@ -486,194 +509,100 @@
   {
    "id": "c07-social_science-gees2-ch04-regions",
    "topic": "4.2",
-   "template": "sort",
+   "template": "map",
    "title": {
-    "en": "Dynasties of the 11th and 12th centuries",
-    "hi": "11वीं और 12वीं सदी के राजवंश"
+    "en": "Kingdoms of the 11th and 12th centuries",
+    "hi": "11वीं और 12वीं सदी के राज्य"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "east",
-      "label": {
-       "en": "Eastern India",
-       "hi": "पूर्वी भारत"
-      }
-     },
-     {
-      "id": "south",
-      "label": {
-       "en": "South and the Deccan",
-       "hi": "दक्षिण और दक्कन"
-      }
-     },
-     {
-      "id": "northwest",
-      "label": {
-       "en": "North and West",
-       "hi": "उत्तर और पश्चिम"
-      }
-     }
+    "base": "india",
+    "layers": [
+     "states",
+     "rivers"
     ],
-    "cards": [
-     {
-      "id": "sena",
-      "text": {
-       "en": "Senas, capital at Nādīya (Nadia)",
-       "hi": "सेन, राजधानी नादीया (नदिया)"
-      },
-      "bin": "east",
-      "why": {
-       "en": "The Senas became the leading power in Bengal after the Pālas.",
-       "hi": "पालों के बाद सेन बंगाल की प्रमुख शक्ति बने।"
-      }
-     },
-     {
-      "id": "gangas",
-      "text": {
-       "en": "Eastern Gangas, who began the Jagannātha temple at Puri",
-       "hi": "पूर्वी गंग, जिन्होंने पुरी का जगन्नाथ मंदिर शुरू कराया"
-      },
-      "bin": "east",
-      "why": {
-       "en": "The Eastern Gangas ruled Kalinga on the east coast.",
-       "hi": "पूर्वी गंग पूर्वी तट पर कलिंग पर शासन करते थे।"
-      }
-     },
-     {
-      "id": "cholas",
-      "text": {
-       "en": "Cholas, capital at Tanjāvūr",
-       "hi": "चोल, राजधानी तंजावुर"
-      },
-      "bin": "south",
-      "why": {
-       "en": "The Cholas ruled much of present-day Tamil Nadu and more.",
-       "hi": "चोलों ने आज के तमिलनाडु के बड़े भाग और उससे आगे शासन किया।"
-      }
-     },
-     {
-      "id": "hoysalas",
-      "text": {
-       "en": "Hoysalas, with temples at Belur and Halebidu",
-       "hi": "होयसल, बेलूर और हलेबीडु के मंदिर"
-      },
-      "bin": "south",
-      "why": {
-       "en": "The Hoysalas ruled over most of present-day Karnataka.",
-       "hi": "होयसलों ने आज के कर्नाटक के अधिकतर भाग पर शासन किया।"
-      }
-     },
-     {
-      "id": "kakatiyas",
-      "text": {
-       "en": "Kākatīyas, capital at Orugallu (Warangal)",
-       "hi": "काकतीय, राजधानी ओरुगल्लु (वारंगल)"
-      },
-      "bin": "south",
-      "why": {
-       "en": "The Kākatīyas ruled Telangana and Andhra Pradesh.",
-       "hi": "काकतीयों ने तेलंगाना और आंध्र प्रदेश पर शासन किया।"
-      }
-     },
-     {
-      "id": "paramaras",
-      "text": {
-       "en": "Paramāras, capital at Dhārā in Malwa",
-       "hi": "परमार, मालवा में धारा राजधानी"
-      },
-      "bin": "northwest",
-      "why": {
-       "en": "Bhoja's kingdom stretched from the Konkan to parts of Rajasthan.",
-       "hi": "भोज का राज्य कोंकण से राजस्थान के कुछ भागों तक फैला था।"
-      }
-     },
-     {
-      "id": "chahamanas",
-      "text": {
-       "en": "Chāhamānas (Chauhāns), capital at Ajayameru (Ajmer)",
-       "hi": "चाहमान (चौहान), राजधानी अजयमेरु (अजमेर)"
-      },
-      "bin": "northwest",
-      "why": {
-       "en": "Their empire included Delhi, Haryana and most of Rajasthan.",
-       "hi": "उनके साम्राज्य में दिल्ली, हरियाणा और अधिकतर राजस्थान था।"
-      }
-     },
-     {
-      "id": "chaulukyas",
-      "text": {
-       "en": "Chaulukyas of Gujarat, capital at Aṇahilavāḍa",
-       "hi": "गुजरात के चौलुक्य, राजधानी अणहिलवाड़"
-      },
-      "bin": "northwest",
-      "why": {
-       "en": "They ruled parts of Gujarat and Rajasthan; their capital is today's Patan.",
-       "hi": "उन्होंने गुजरात और राजस्थान के कुछ भागों पर शासन किया; राजधानी आज का पाटन है।"
-      }
-     }
+    "places": [
+     "west-bengal",
+     "odisha",
+     "telangana",
+     "karnataka",
+     "madhya-pradesh",
+     "rajasthan",
+     "gujarat"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Many kingdoms ruled different regions at this time. Today’s states help us find them; their old borders were different.",
+      "hi": "इस समय कई राज्य अलग-अलग क्षेत्रों पर राज करते थे। आज के राज्य उन्हें खोजने में मदद करते हैं; उनकी पुरानी सीमाएँ अलग थीं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:west-bengal",
+     "expect": "located:west-bengal",
+     "say": {
+      "en": "The Senas ruled Bengal from Nādīya (Nadia). Tap West Bengal.",
+      "hi": "सेन वंश नादिया से बंगाल पर राज करता था। पश्चिम बंगाल को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:odisha",
+     "expect": "located:odisha",
+     "say": {
+      "en": "The Eastern Gangas began the Jagannātha temple at Puri. Tap Odisha.",
+      "hi": "पूर्वी गंगों ने पुरी में जगन्नाथ मंदिर शुरू किया। ओडिशा को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:telangana",
+     "expect": "located:telangana",
+     "say": {
+      "en": "The Kākatīyas ruled from Orugallu (Warangal). Tap Telangana.",
+      "hi": "काकतीय ओरुगल्लु (वारंगल) से राज करते थे। तेलंगाना को छुओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "The Hoysalas built the temples at Belur and Halebidu. Which region is that?",
-      "hi": "होयसलों ने बेलूर और हलेबीडु के मंदिर बनवाए। यह कौन-सा क्षेत्र है?"
+      "en": "The Hoysalas built temples at Belur and Halebidu. Which state are these in today?",
+      "hi": "होयसलों ने बेलूर और हलेबीडु में मंदिर बनवाए। ये आज किस राज्य में हैं?"
      },
      "options": [
       {
-       "id": "south",
-       "en": "South India (Karnataka)",
-       "hi": "दक्षिण भारत (कर्नाटक)"
+       "id": "ka",
+       "en": "Karnataka",
+       "hi": "कर्नाटक"
       },
       {
-       "id": "east",
-       "en": "Eastern India",
-       "hi": "पूर्वी भारत"
-      },
-      {
-       "id": "northwest",
-       "en": "North-west India",
-       "hi": "उत्तर-पश्चिम भारत"
+       "id": "gj",
+       "en": "Gujarat",
+       "hi": "गुजरात"
       }
      ],
-     "answer": "south"
+     "answer": "ka"
     },
     {
      "kind": "do",
-     "target": "card:hoysalas",
-     "expect": "correct:hoysalas",
+     "target": "place:karnataka",
+     "expect": "located:karnataka",
      "say": {
-      "en": "Place the Hoysalas.",
-      "hi": "होयसलों को रखो।"
+      "en": "Tap Karnataka, home of the Hoysalas.",
+      "hi": "कर्नाटक को छुओ, होयसलों का घर।"
      }
     },
     {
      "kind": "do",
-     "target": "card:sena",
-     "expect": "correct:sena",
+     "target": "place:madhya-pradesh",
+     "expect": "located:madhya-pradesh",
      "say": {
-      "en": "Now place the Senas.",
-      "hi": "अब सेनों को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "In the 11th and 12th centuries many regional powers rose in India. The Senas and Eastern Gangas held the east; the Cholas, Hoysalas and Kākatīyas the south; and the Paramāras, Chāhamānas and Chaulukyas the north and west. Each built temples, forts and lakes and supported poets and scholars.",
-      "hi": "11वीं और 12वीं सदी में भारत में कई क्षेत्रीय शक्तियाँ उभरीं। पूर्व में सेन और पूर्वी गंग, दक्षिण में चोल, होयसल और काकतीय, और उत्तर-पश्चिम में परमार, चाहमान और चौलुक्य थे। सबने मंदिर, क़िले और झीलें बनवाईं और कवियों व विद्वानों को सहारा दिया।"
+      "en": "The Paramāras ruled Malwa from Dhārā. Tap Madhya Pradesh.",
+      "hi": "परमार धारा से मालवा पर राज करते थे। मध्य प्रदेश को छुओ।"
      }
     },
     {
@@ -681,47 +610,47 @@
      "items": [
       {
        "q": {
-        "en": "The Chāhamānas (Chauhāns) had their capital at Ajmer. In which region were they?",
-        "hi": "चाहमानों (चौहानों) की राजधानी अजमेर थी। वे किस क्षेत्र में थे?"
+        "en": "Which kingdom ruled from Ajayameru (Ajmer)?",
+        "hi": "अजयमेरु (अजमेर) से कौन-सा राज्य चलता था?"
        },
        "options": [
         {
-         "en": "North and west (Rajasthan)",
-         "hi": "उत्तर और पश्चिम (राजस्थान)"
+         "en": "The Chāhamānas (Chauhāns)",
+         "hi": "चाहमान (चौहान)"
         },
         {
-         "en": "Eastern India",
-         "hi": "पूर्वी भारत"
+         "en": "The Senas",
+         "hi": "सेन"
         },
         {
-         "en": "Far south",
-         "hi": "सुदूर दक्षिण"
+         "en": "The Hoysalas",
+         "hi": "होयसल"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Ajmer is in Rajasthan, in the north-west.",
-        "hi": "अजमेर राजस्थान में है, जो उत्तर-पश्चिम में है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The east means Bengal and Kalinga, not Rajasthan.",
-         "hi": "पूर्व का अर्थ बंगाल और कलिंग है, राजस्थान नहीं।"
+         "en": "The Senas were in Bengal.",
+         "hi": "सेन बंगाल में थे।"
         },
         {
-         "en": "The far south is Tamil Nadu and Karnataka.",
-         "hi": "सुदूर दक्षिण तमिलनाडु और कर्नाटक है।"
+         "en": "The Hoysalas were in Karnataka.",
+         "hi": "होयसल कर्नाटक में थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Chāhamānas had their capital at Ajayameru, today’s Ajmer in Rajasthan.",
+        "hi": "चाहमानों की राजधानी अजयमेरु थी, आज राजस्थान का अजमेर।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which of these dynasties ruled where your state is today?",
-      "hi": "इनमें से किस राजवंश ने वहाँ शासन किया जहाँ आज तुम्हारा राज्य है?"
+      "en": "Tap Rajasthan and Gujarat too: the Chāhamānas and the Chaulukyas.",
+      "hi": "राजस्थान और गुजरात भी छुओ: चाहमान और चालुक्य (सोलंकी)।"
      }
     }
    ]
@@ -731,10 +660,10 @@
    "topic": "4.3",
    "template": "map",
    "title": {
-    "en": "Chola places on the map",
-    "hi": "नक़्शे पर चोल स्थान"
+    "en": "The Chola heartland",
+    "hi": "चोलों का केंद्र"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
@@ -745,7 +674,6 @@
     "show": [
      "historic:cholas"
     ],
-    "task": "label",
     "places": [
      "thanjavur",
      "gangaikonda-cholapuram",
@@ -754,57 +682,57 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:thanjavur",
+     "expect": "located:thanjavur",
+     "say": {
+      "en": "Tap Thanjavur, where Rājarāja built the great Bṛihadīśhvara temple.",
+      "hi": "तंजावुर को छुओ, जहाँ राजराज ने बड़ा बृहदीश्वर मंदिर बनवाया।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:gangaikonda-cholapuram",
+     "expect": "located:gangaikonda-cholapuram",
+     "say": {
+      "en": "Tap Gangaikoṇḍacholapuram, the new capital built by Rājendra I.",
+      "hi": "गंगैकोंडचोलपुरम को छुओ, राजेंद्र प्रथम की बनाई नई राजधानी।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Nāgapaṭṭinam was a busy Chola port. Was it on the east coast or the west coast?",
-      "hi": "नागपट्टिनम चोलों का व्यस्त बंदरगाह था। वह पूर्वी तट पर था या पश्चिमी तट पर?"
+      "en": "The Chola navy needed a port. Where would it be?",
+      "hi": "चोल नौसेना को एक बंदरगाह चाहिए था। वह कहाँ होगा?"
      },
      "options": [
       {
-       "id": "east",
-       "en": "East coast",
-       "hi": "पूर्वी तट"
+       "id": "coast",
+       "en": "On the coast of the Bay of Bengal",
+       "hi": "बंगाल की खाड़ी के तट पर"
       },
       {
-       "id": "west",
-       "en": "West coast",
-       "hi": "पश्चिमी तट"
+       "id": "hills",
+       "en": "In the hills",
+       "hi": "पहाड़ियों में"
       }
      ],
-     "answer": "east"
+     "answer": "coast"
     },
     {
      "kind": "do",
-     "target": "label:thanjavur",
-     "expect": "located:thanjavur",
-     "say": {
-      "en": "Put the label for Thanjavur, home of the Bṛihadīśhvara temple.",
-      "hi": "बृहदीश्वर मंदिर वाले तंजावुर का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:nagapattinam",
+     "target": "place:nagapattinam",
      "expect": "located:nagapattinam",
      "say": {
-      "en": "Now label the port of Nagapattinam on the coast.",
-      "hi": "अब तट पर बंदरगाह नागपट्टिनम का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:gangaikonda-cholapuram",
-     "expect": "labelled",
-     "say": {
-      "en": "Label Gangaikoṇḍacholapuram, the new capital.",
-      "hi": "नई राजधानी गंगैकोंडचोलपुरम का लेबल लगाओ।"
+      "en": "Tap Nagapattinam, a Chola port on the coast.",
+      "hi": "नागपट्टिनम को छुओ, तट पर चोलों का बंदरगाह।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Cholas ruled from Thanjavur and later from Gangaikoṇḍacholapuram, the new capital of Rājendra I. Nāgapaṭṭinam on the Coromandel coast was a busy port for trade with South-East Asia and China. Rājarāja built the great Bṛihadīśhvara temple at Thanjavur.",
-      "hi": "चोल तंजावुर से और बाद में राजेंद्र प्रथम की नई राजधानी गंगैकोंडचोलपुरम से शासन करते थे। कोरोमंडल तट पर नागपट्टिनम दक्षिण-पूर्व एशिया और चीन से व्यापार का व्यस्त बंदरगाह था। राजराज ने तंजावुर में महान बृहदीश्वर मंदिर बनवाया।"
+      "en": "From ports like Nagapattinam, Chola ships traded with South-East Asia and China.",
+      "hi": "नागपट्टिनम जैसे बंदरगाहों से चोल जहाज़ दक्षिण-पूर्व एशिया और चीन से व्यापार करते थे।"
      }
     },
     {
@@ -812,47 +740,47 @@
      "items": [
       {
        "q": {
-        "en": "Why was a port like Nāgapaṭṭinam important to the Cholas?",
-        "hi": "चोलों के लिए नागपट्टिनम जैसा बंदरगाह महत्त्वपूर्ण क्यों था?"
+        "en": "Who built Gangaikoṇḍacholapuram?",
+        "hi": "गंगैकोंडचोलपुरम किसने बनवाया?"
        },
        "options": [
         {
-         "en": "It linked them by sea to trade with South-East Asia and China",
-         "hi": "यह उन्हें समुद्र से दक्षिण-पूर्व एशिया और चीन के व्यापार से जोड़ता था"
+         "en": "Rājendra I",
+         "hi": "राजेंद्र प्रथम"
         },
         {
-         "en": "It was their mountain fort",
-         "hi": "यह उनका पहाड़ी क़िला था"
+         "en": "Bhoja",
+         "hi": "भोज"
         },
         {
-         "en": "It was far from the sea",
-         "hi": "यह समुद्र से दूर था"
+         "en": "Mahmūd",
+         "hi": "महमूद"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Ports carried goods and ideas across the sea.",
-        "hi": "बंदरगाह समुद्र के पार माल और विचार पहुँचाते थे।"
-       },
        "wrong": [
         "",
         {
-         "en": "Nāgapaṭṭinam is a port, not a mountain fort.",
-         "hi": "नागपट्टिनम बंदरगाह है, पहाड़ी क़िला नहीं।"
+         "en": "Bhoja ruled Malwa in central India.",
+         "hi": "भोज मध्य भारत में मालवा पर राज करते थे।"
         },
         {
-         "en": "A port stands on the coast, not far from the sea.",
-         "hi": "बंदरगाह तट पर होता है, समुद्र से दूर नहीं।"
+         "en": "Mahmūd raided from Ghazni in the north-west.",
+         "hi": "महमूद उत्तर-पश्चिम में ग़ज़नी से हमले करता था।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rājendra I took the title Gangaikoṇḍachola and built this new capital.",
+        "hi": "राजेंद्र प्रथम ने गंगैकोंडचोल की उपाधि ली और यह नई राजधानी बनवाई।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the ports layer on and off. Which modern ports are near the old Chola ports?",
-      "hi": "बंदरगाह वाली परत चालू-बंद करो। पुराने चोल बंदरगाहों के पास कौन-से आधुनिक बंदरगाह हैं?"
+      "en": "Tap the other ports and Chola places.",
+      "hi": "दूसरे बंदरगाह और चोल स्थान छुओ।"
      }
     }
    ]
@@ -860,110 +788,87 @@
   {
    "id": "c07-social_science-gees2-ch04-navy",
    "topic": "4.3",
-   "template": "sequence",
+   "template": "map",
    "title": {
-    "en": "The Chola voyage across the sea",
-    "hi": "समुद्र पार चोलों की यात्रा"
+    "en": "The Chola navy and the sea route to China",
+    "hi": "चोल नौसेना और चीन का समुद्री रास्ता"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "trade",
-      "text": {
-       "en": "Under the Cholas, trade with China thrives",
-       "hi": "चोलों के अधीन चीन से व्यापार फलता-फूलता है"
-      }
-     },
-     {
-      "id": "route",
-      "text": {
-       "en": "A sea route to China passes the Strait of Malacca, held by the Śhrīvijaya king",
-       "hi": "चीन का एक समुद्री मार्ग मलक्का जलडमरूमध्य से गुज़रता है, जो श्रीविजय के राजा के पास है"
-      }
-     },
-     {
-      "id": "clash",
-      "text": {
-       "en": "Competition for the route leads to conflict",
-       "hi": "मार्ग को लेकर होड़ से टकराव होता है"
-      }
-     },
-     {
-      "id": "attack",
-      "text": {
-       "en": "Rājendra's navy defeats Śhrīvijaya and captures its capital",
-       "hi": "राजेंद्र की नौसेना श्रीविजय को हराकर उसकी राजधानी ले लेती है"
-      }
-     },
-     {
-      "id": "leave",
-      "text": {
-       "en": "The Cholas do not occupy it; it was a punitive expedition",
-       "hi": "चोल उस पर क़ब्ज़ा नहीं करते; यह एक दंडात्मक अभियान था"
-      }
-     }
+    "base": "asia",
+    "layers": [
+     "latitude"
+    ],
+    "places": [
+     "bay-of-bengal",
+     "colombo",
+     "singapore",
+     "beijing"
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Chola merchants traded with China by sea. The route passed through the narrow Strait of Malacca, which the Śhrīvijaya kingdom controlled.",
+      "hi": "चोल व्यापारी समुद्र से चीन के साथ व्यापार करते थे। रास्ता मलक्का के तंग जलडमरूमध्य से गुज़रता था, जिस पर श्रीविजय राज्य का नियंत्रण था।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:bay-of-bengal",
+     "expect": "located:bay-of-bengal",
+     "say": {
+      "en": "Tap the Bay of Bengal, which the Chola ships crossed.",
+      "hi": "बंगाल की खाड़ी को छुओ, जिसे चोल जहाज़ पार करते थे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:colombo",
+     "expect": "located:colombo",
+     "say": {
+      "en": "The Cholas also ruled much of Sri Lanka. Tap Colombo on the island.",
+      "hi": "चोलों ने श्रीलंका के बड़े हिस्से पर भी राज किया। द्वीप पर कोलंबो छुओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Why did the Cholas attack the Śhrīvijaya Empire?",
-      "hi": "चोलों ने श्रीविजय साम्राज्य पर हमला क्यों किया?"
+      "en": "The Strait of Malacca is near today’s Singapore. Why did control of it matter?",
+      "hi": "मलक्का जलडमरूमध्य आज के सिंगापुर के पास है। उस पर नियंत्रण क्यों मायने रखता था?"
      },
      "options": [
       {
        "id": "route",
-       "en": "To protect a sea trade route",
-       "hi": "एक समुद्री व्यापार मार्ग की रक्षा के लिए"
+       "en": "Ships to China had to pass through it",
+       "hi": "चीन जाने वाले जहाज़ों को वहीं से गुज़रना पड़ता था"
       },
       {
-       "id": "food",
-       "en": "To find new food crops",
-       "hi": "नई खाद्य फ़सलें खोजने के लिए"
-      },
-      {
-       "id": "game",
-       "en": "For a sports contest",
-       "hi": "किसी खेल प्रतियोगिता के लिए"
+       "id": "gold",
+       "en": "It had gold mines",
+       "hi": "वहाँ सोने की खदानें थीं"
       }
      ],
      "answer": "route"
     },
     {
      "kind": "do",
-     "target": "item:trade",
-     "expect": "placed:trade",
+     "target": "place:singapore",
+     "expect": "located:singapore",
      "say": {
-      "en": "Place the first step: trade with China.",
-      "hi": "पहला चरण रखो: चीन से व्यापार।"
+      "en": "Tap Singapore, at the southern end of the Strait of Malacca.",
+      "hi": "सिंगापुर को छुओ, मलक्का जलडमरूमध्य के दक्षिणी सिरे पर।"
      }
     },
     {
      "kind": "do",
-     "target": "item:leave",
-     "expect": "placed:leave",
+     "target": "place:beijing",
+     "expect": "located:beijing",
      "say": {
-      "en": "Place the final step: what the Cholas did after winning.",
-      "hi": "अंतिम चरण रखो: जीत के बाद चोलों ने क्या किया।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "ordered",
-     "say": {
-      "en": "Fill the middle places, then press Check.",
-      "hi": "बीच की जगहें भरो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Chola trade with China was very important, but one sea route passed through the Strait of Malacca, controlled by Śhrīvijaya. This created competition and conflict. Rājendra's navy, helped by Indian merchant guilds, defeated Śhrīvijaya and captured its capital but did not rule the land. The two regions otherwise had deep, mostly peaceful cultural ties.",
-      "hi": "चोलों का चीन से व्यापार बहुत महत्त्वपूर्ण था, पर एक समुद्री मार्ग मलक्का जलडमरूमध्य से गुज़रता था, जो श्रीविजय के नियंत्रण में था। इससे होड़ और टकराव हुआ। भारतीय व्यापारी श्रेणियों की सहायता से राजेंद्र की नौसेना ने श्रीविजय को हराया और उसकी राजधानी ले ली, पर वहाँ शासन नहीं किया। दोनों क्षेत्रों में वैसे गहरे, अधिकतर शांतिपूर्ण सांस्कृतिक संबंध थे।"
+      "en": "Tap Beijing in China, at the far end of this trade.",
+      "hi": "चीन में बीजिंग को छुओ, इस व्यापार के दूसरे छोर पर।"
      }
     },
     {
@@ -971,47 +876,47 @@
      "items": [
       {
        "q": {
-        "en": "Was the relationship between India and Śhrīvijaya always hostile?",
-        "hi": "क्या भारत और श्रीविजय के बीच संबंध हमेशा शत्रुतापूर्ण थे?"
+        "en": "What kind of expedition did Rājendra send against Śhrīvijaya?",
+        "hi": "राजेंद्र ने श्रीविजय के विरुद्ध कैसा अभियान भेजा?"
        },
        "options": [
         {
-         "en": "No. They also had deep cultural ties, for example gifts to Nālandā",
-         "hi": "नहीं। उनमें गहरे सांस्कृतिक संबंध भी थे, जैसे नालंदा को दान"
+         "en": "A punitive one: it struck, then left",
+         "hi": "दंड देने वाला: हमला किया, फिर लौट आए"
         },
         {
-         "en": "Yes, they were always at war",
-         "hi": "हाँ, वे हमेशा युद्ध में रहे"
+         "en": "One to settle there for good",
+         "hi": "हमेशा के लिए वहाँ बसने वाला"
         },
         {
-         "en": "They never met",
-         "hi": "वे कभी मिले ही नहीं"
+         "en": "A trip to buy spices",
+         "hi": "मसाले ख़रीदने की यात्रा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A Śhrīvijaya ruler donated to Nālandā and asked for land for a monastery there, which the Pāla king granted.",
-        "hi": "श्रीविजय के एक शासक ने नालंदा को दान दिया और वहाँ मठ के लिए भूमि माँगी, जो पाल राजा ने दी।"
-       },
        "wrong": [
         "",
         {
-         "en": "The war was a single expedition, not constant war.",
-         "hi": "युद्ध एक ही अभियान था, लगातार युद्ध नहीं।"
+         "en": "The Cholas did not occupy Śhrīvijaya.",
+         "hi": "चोलों ने श्रीविजय पर क़ब्ज़ा नहीं किया।"
         },
         {
-         "en": "They met through trade, travel and gifts.",
-         "hi": "वे व्यापार, यात्रा और उपहारों से मिलते थे।"
+         "en": "It was a naval attack, not a shopping trip.",
+         "hi": "यह नौसैनिक हमला था, ख़रीदारी नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The navy defeated Śhrīvijaya and captured its capital, then returned: a punitive expedition to keep the sea route open.",
+        "hi": "नौसेना ने श्रीविजय को हराकर उसकी राजधानी ली, फिर लौट आई: समुद्री रास्ता खुला रखने के लिए दंड देने वाला अभियान।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Trace the route from Nagapattinam across the Bay of Bengal to the Strait of Malacca on an atlas.",
-      "hi": "एटलस में नागपट्टिनम से बंगाल की खाड़ी के पार मलक्का जलडमरूमध्य तक का मार्ग खोजो।"
+      "en": "Switch on the latitudes and look at how close to the Equator these places are.",
+      "hi": "अक्षांश चालू करो और देखो ये जगहें भूमध्य रेखा के कितने पास हैं।"
      }
     }
    ]
@@ -1019,166 +924,162 @@
   {
    "id": "c07-social_science-gees2-ch04-figures",
    "topic": "4.4",
-   "template": "match",
+   "template": "timeline",
    "title": {
-    "en": "People of a turning age",
-    "hi": "एक बदलते युग के लोग"
+    "en": "People who shaped the age",
+    "hi": "वे लोग जिन्होंने उस युग को गढ़ा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "range": [
+     1000,
+     1220
+    ],
+    "task": "order",
+    "events": [
      {
       "id": "rajendra",
-      "left": {
-       "en": "Rājendra Chola I",
-       "hi": "राजेंद्र चोल प्रथम"
+      "year": 1014,
+      "label": {
+       "en": "Rājendra Chola I begins to rule",
+       "hi": "राजेंद्र चोल प्रथम का शासन शुरू"
       },
-      "right": {
-       "en": "Sent a navy across the Bay of Bengal and built a new capital, Gangaikoṇḍacholapuram",
-       "hi": "बंगाल की खाड़ी के पार नौसेना भेजी और नई राजधानी गंगैकोंडचोलपुरम बनाई"
-      },
-      "why": {
-       "en": "He took the title Gangaikoṇḍachola.",
-       "hi": "उन्होंने गंगैकोंडचोल की उपाधि ली।"
-      }
-     },
-     {
-      "id": "bhoja",
-      "left": {
-       "en": "Bhoja Paramāra",
-       "hi": "भोज परमार"
-      },
-      "right": {
-       "en": "A scholar-king who made a vast lake near Bhopal and wrote on many subjects",
-       "hi": "विद्वान राजा जिन्होंने भोपाल के पास विशाल झील बनवाई और अनेक विषयों पर लिखा"
-      },
-      "why": {
-       "en": "The lake is remembered in a proverb about Bhopal.",
-       "hi": "झील की याद भोपाल की एक कहावत में है।"
-      }
-     },
-     {
-      "id": "bhaskara",
-      "left": {
-       "en": "Bhāskarāchārya",
-       "hi": "भास्कराचार्य"
-      },
-      "right": {
-       "en": "Wrote the Līlāvatī, which teaches maths through riddles",
-       "hi": "लीलावती लिखी, जो पहेलियों से गणित सिखाती है"
-      },
-      "why": {
-       "en": "He also wrote on algebra and astronomy.",
-       "hi": "उन्होंने बीजगणित और खगोल पर भी लिखा।"
+      "detail": {
+       "en": "He later sent a navy across the Bay of Bengal and built Gangaikoṇḍacholapuram.",
+       "hi": "बाद में उन्होंने बंगाल की खाड़ी के पार नौसेना भेजी और गंगैकोंडचोलपुरम बनवाया।"
       }
      },
      {
       "id": "biruni",
-      "left": {
-       "en": "Al-Bīrūnī",
-       "hi": "अलबरूनी"
+      "year": 1017,
+      "label": {
+       "en": "Al-Bīrūnī comes to India (about)",
+       "hi": "अल-बीरूनी भारत आता है (लगभग)"
       },
-      "right": {
-       "en": "A scholar who learned Sanskrit and wrote a big survey of Indian knowledge",
-       "hi": "विद्वान जिसने संस्कृत सीखी और भारतीय ज्ञान का बड़ा सर्वेक्षण लिखा"
+      "detail": {
+       "en": "He learnt Sanskrit and wrote a big survey of Indian knowledge.",
+       "hi": "उसने संस्कृत सीखी और भारतीय ज्ञान का बड़ा सर्वे लिखा।"
+      }
+     },
+     {
+      "id": "lilavati",
+      "year": 1150,
+      "label": {
+       "en": "Bhāskarāchārya writes the Līlāvatī",
+       "hi": "भास्कराचार्य लीलावती लिखते हैं"
       },
-      "why": {
-       "en": "He came to India with Mahmūd of Ghazni around 1017.",
-       "hi": "वह लगभग 1017 में महमूद ग़ज़नवी के साथ भारत आया।"
+      "detail": {
+       "en": "It teaches mathematics through puzzles and riddles.",
+       "hi": "यह पहेलियों के ज़रिए गणित सिखाती है।"
       }
      },
      {
       "id": "mularaja",
-      "left": {
-       "en": "Mūlarāja II of Gujarat",
-       "hi": "गुजरात के मूलराज द्वितीय"
+      "year": 1178,
+      "label": {
+       "en": "Mūlarāja II of Gujarat defeats Muhammad Ghūrī near Mount Abu",
+       "hi": "गुजरात के मूलराज द्वितीय आबू पर्वत के पास मुहम्मद ग़ोरी को हराते हैं"
       },
-      "right": {
-       "en": "Defeated Muhammad Ghūrī at the foot of Mount Abu in 1178",
-       "hi": "1178 में माउंट आबू की तलहटी में मुहम्मद ग़ोरी को हराया"
-      },
-      "why": {
-       "en": "Some accounts credit his mother, Queen Nāīkīdevī.",
-       "hi": "कुछ विवरण इसका श्रेय उनकी माता रानी नाइकीदेवी को देते हैं।"
+      "detail": {
+       "en": "A young king and his army stopped Ghūrī’s advance into Gujarat.",
+       "hi": "एक युवा राजा और उसकी सेना ने गुजरात में ग़ोरी को आगे बढ़ने से रोका।"
       }
      },
      {
       "id": "aibak",
-      "left": {
-       "en": "Qutb-ud-din Aibak",
-       "hi": "क़ुतुबुद्दीन ऐबक"
+      "year": 1206,
+      "label": {
+       "en": "Qutb-ud-din Aibak begins to rule as sultan",
+       "hi": "क़ुतुबुद्दीन ऐबक सुल्तान के रूप में शासन शुरू करता है"
       },
-      "right": {
-       "en": "Muhammad Ghūrī's general who held the conquered lands and later founded the Delhi Sultanate",
-       "hi": "मुहम्मद ग़ोरी का सेनापति जिसने जीते क्षेत्र सँभाले और बाद में दिल्ली सल्तनत की स्थापना की"
-      },
-      "why": {
-       "en": "You will meet the Delhi Sultanate in Grade 8.",
-       "hi": "आप दिल्ली सल्तनत से कक्षा 8 में मिलेंगे।"
+      "detail": {
+       "en": "Ghūrī’s general, he founded what became the Delhi Sultanate.",
+       "hi": "ग़ोरी का सेनापति, जिसने आगे चलकर दिल्ली सल्तनत की नींव रखी।"
       }
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Kings, scholars and generals all shaped these two centuries. Put their key moments in order.",
+      "hi": "राजा, विद्वान और सेनापति, सबने इन दो सदियों को गढ़ा। उनके मुख्य पल क्रम में लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:rajendra",
+     "expect": "placed:rajendra",
+     "say": {
+      "en": "Start with Rājendra Chola I, who began to rule in 1014.",
+      "hi": "1014 में शासन शुरू करने वाले राजेंद्र चोल प्रथम से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "event:biruni",
+     "expect": "placed:biruni",
+     "say": {
+      "en": "Next, al-Bīrūnī comes to India.",
+      "hi": "फिर, अल-बीरूनी भारत आता है।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Who made mathematics fun with riddles in verse?",
-      "hi": "पद्य की पहेलियों से गणित को मज़ेदार किसने बनाया?"
+      "en": "Which came first: the Līlāvatī or the battle near Mount Abu?",
+      "hi": "पहले क्या आया: लीलावती या आबू पर्वत के पास की लड़ाई?"
      },
      "options": [
       {
-       "id": "bhaskara",
-       "en": "Bhāskarāchārya",
-       "hi": "भास्कराचार्य"
+       "id": "lila",
+       "en": "The Līlāvatī (1150)",
+       "hi": "लीलावती (1150)"
       },
       {
-       "id": "aibak",
-       "en": "Qutb-ud-din Aibak",
-       "hi": "क़ुतुबुद्दीन ऐबक"
-      },
-      {
-       "id": "rajendra",
-       "en": "Rājendra Chola",
-       "hi": "राजेंद्र चोल"
+       "id": "abu",
+       "en": "The battle (1178)",
+       "hi": "लड़ाई (1178)"
       }
      ],
-     "answer": "bhaskara"
+     "answer": "lila"
     },
     {
      "kind": "do",
-     "target": "left:bhaskara",
-     "expect": "matched:bhaskara",
+     "target": "event:lilavati",
+     "expect": "placed:lilavati",
      "say": {
-      "en": "Match Bhāskarāchārya with his book.",
-      "hi": "भास्कराचार्य को उनकी पुस्तक से मिलाओ।"
+      "en": "Tap Bhāskarāchārya’s Līlāvatī.",
+      "hi": "भास्कराचार्य की लीलावती छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "left:rajendra",
-     "expect": "matched:rajendra",
+     "target": "event:mularaja",
+     "expect": "placed:mularaja",
      "say": {
-      "en": "Now match Rājendra Chola.",
-      "hi": "अब राजेंद्र चोल को मिलाओ।"
+      "en": "Tap Mūlarāja II’s victory.",
+      "hi": "मूलराज द्वितीय की जीत छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "event:aibak",
+     "expect": "placed:aibak",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Last, Qutb-ud-din Aibak.",
+      "hi": "आख़िर में, क़ुतुबुद्दीन ऐबक।"
      }
     },
     {
-     "kind": "explain",
+     "kind": "do",
+     "target": "answer",
+     "expect": "ordered",
      "say": {
-      "en": "These centuries had rulers, scholars and generals who changed history. Rājendra built a navy, Bhoja built lakes and wrote books, Bhāskarāchārya made maths lively, and al-Bīrūnī studied Indian knowledge. Some, like Mūlarāja II, resisted invaders; others, like Aibak, helped build new powers.",
-      "hi": "इन सदियों में शासक, विद्वान और सेनापति हुए जिन्होंने इतिहास बदला। राजेंद्र ने नौसेना बनाई, भोज ने झीलें बनवाईं और पुस्तकें लिखीं, भास्कराचार्य ने गणित को जीवंत किया और अलबरूनी ने भारतीय ज्ञान का अध्ययन किया। मूलराज द्वितीय जैसे कुछ ने आक्रमणकारियों का सामना किया; ऐबक जैसे अन्य ने नई शक्तियाँ बनाने में मदद की।"
+      "en": "Press Check.",
+      "hi": "जाँचो दबाओ।"
      }
     },
     {
@@ -1186,47 +1087,47 @@
      "items": [
       {
        "q": {
-        "en": "Which of these was a scholar who wrote about India but came from outside?",
-        "hi": "इनमें से कौन विद्वान बाहर से आया पर भारत के बारे में लिखा?"
+        "en": "Who defeated Muhammad Ghūrī near Mount Abu in 1178?",
+        "hi": "1178 में आबू पर्वत के पास मुहम्मद ग़ोरी को किसने हराया?"
        },
        "options": [
         {
-         "en": "Al-Bīrūnī",
-         "hi": "अलबरूनी"
+         "en": "Mūlarāja II of Gujarat",
+         "hi": "गुजरात के मूलराज द्वितीय"
+        },
+        {
+         "en": "Rājendra Chola I",
+         "hi": "राजेंद्र चोल प्रथम"
         },
         {
          "en": "Bhoja",
          "hi": "भोज"
-        },
-        {
-         "en": "Bhāskarāchārya",
-         "hi": "भास्कराचार्य"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Al-Bīrūnī came from Khwārizm, learned Sanskrit and wrote a survey of India.",
-        "hi": "अलबरूनी ख़्वारिज़्म से आया, संस्कृत सीखी और भारत का सर्वेक्षण लिखा।"
-       },
        "wrong": [
         "",
         {
-         "en": "Bhoja was an Indian ruler from Malwa.",
-         "hi": "भोज मालवा के भारतीय शासक थे।"
+         "en": "Rājendra ruled much earlier, in the south.",
+         "hi": "राजेंद्र बहुत पहले, दक्षिण में राज करते थे।"
         },
         {
-         "en": "Bhāskarāchārya was an Indian mathematician.",
-         "hi": "भास्कराचार्य भारतीय गणितज्ञ थे।"
+         "en": "Bhoja ruled in the 11th century.",
+         "hi": "भोज 11वीं सदी में राज करते थे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Mūlarāja II and his army defeated Ghūrī at the foot of Mount Abu.",
+        "hi": "मूलराज द्वितीय और उनकी सेना ने आबू पर्वत की तलहटी में ग़ोरी को हराया।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which person here would you like to meet? Write two questions to ask.",
-      "hi": "यहाँ किस व्यक्ति से मिलना चाहोगे? पूछने के लिए दो प्रश्न लिखो।"
+      "en": "Tap the people to read more.",
+      "hi": "लोगों को छूकर और पढ़ो।"
      }
     }
    ]
