@@ -848,158 +848,126 @@
   {
    "id": "c07-science-gecu1-ch10-xylem-phloem",
    "topic": "10.3.2",
-   "template": "sort",
+   "template": "life",
    "title": {
     "en": "Xylem or phloem?",
     "hi": "जाइलम या फ्लोएम?"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "xylem",
-      "label": {
-       "en": "Xylem carries it",
-       "hi": "जाइलम ले जाता है"
-      }
-     },
-     {
-      "id": "phloem",
-      "label": {
-       "en": "Phloem carries it",
-       "hi": "फ्लोएम ले जाता है"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "water",
-      "text": {
-       "en": "Water from the roots to the leaves",
-       "hi": "जड़ों से पत्तियों तक पानी"
-      },
-      "bin": "xylem",
-      "why": {
-       "en": "Xylem carries water up from the roots.",
-       "hi": "जाइलम जड़ों से पानी ऊपर ले जाता है।"
-      }
-     },
-     {
-      "id": "minerals",
-      "text": {
-       "en": "Minerals dissolved in water",
-       "hi": "पानी में घुले खनिज"
-      },
-      "bin": "xylem",
-      "why": {
-       "en": "Minerals travel up with the water in the xylem.",
-       "hi": "खनिज पानी के साथ जाइलम में ऊपर जाते हैं।"
-      }
-     },
-     {
-      "id": "ink",
-      "text": {
-       "en": "Red ink rising in a white flower's stem",
-       "hi": "सफ़ेद फूल के तने में चढ़ती लाल स्याही"
-      },
-      "bin": "xylem",
-      "why": {
-       "en": "Ink moves with the water, so it rises in the xylem.",
-       "hi": "स्याही पानी के साथ चलती है, इसलिए जाइलम में चढ़ती है।"
-      }
-     },
-     {
-      "id": "sugar",
-      "text": {
-       "en": "Food made in the leaves",
-       "hi": "पत्तियों में बना खाना"
-      },
-      "bin": "phloem",
-      "why": {
-       "en": "Phloem carries food from the leaves.",
-       "hi": "फ्लोएम पत्तियों से खाना ले जाता है।"
-      }
-     },
-     {
-      "id": "roots",
-      "text": {
-       "en": "Food sent down to the roots to be stored",
-       "hi": "जड़ों में जमा करने के लिए भेजा गया खाना"
-      },
-      "bin": "phloem",
-      "why": {
-       "en": "Roots like carrot and radish store food that came through the phloem.",
-       "hi": "गाजर और मूली जैसी जड़ें फ्लोएम से आया खाना जमा करती हैं।"
-      }
-     },
-     {
-      "id": "seeds",
-      "text": {
-       "en": "Food going to growing seeds and fruits",
-       "hi": "बढ़ते बीजों और फलों तक जाता खाना"
-      },
-      "bin": "phloem",
-      "why": {
-       "en": "Seeds and fruits get food from the leaves through the phloem.",
-       "hi": "बीज और फल फ्लोएम से पत्तियों का खाना पाते हैं।"
-      }
-     }
-    ]
+    "mode": "stem"
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:water",
-     "expect": "correct:water",
+     "kind": "predict",
      "say": {
-      "en": "Tap the water card, then the tubes that carry it.",
-      "hi": "पानी वाले कार्ड पर टैप करो, फिर उन नलियों पर जो उसे ले जाती हैं।"
+      "en": "A cut stem with a white flower stands in red-coloured water. After a few hours, where will you see red?",
+      "hi": "सफ़ेद फूल वाला कटा तना लाल रंग के पानी में खड़ा है। कुछ घंटों बाद लाल रंग कहाँ दिखेगा?"
+     },
+     "options": [
+      {
+       "id": "tubes",
+       "en": "In thin tubes up the stem, then in the leaves and petals",
+       "hi": "तने में ऊपर पतली नलियों में, फिर पत्तियों और पंखुड़ियों में"
+      },
+      {
+       "id": "all",
+       "en": "The whole stem turns red evenly",
+       "hi": "पूरा तना बराबर लाल हो जाएगा"
+      },
+      {
+       "id": "none",
+       "en": "Nowhere, a cut stem cannot take up water",
+       "hi": "कहीं नहीं, कटा तना पानी नहीं ले सकता"
+      }
+     ],
+     "answer": "tubes"
+    },
+    {
+     "kind": "do",
+     "target": "slider:time",
+     "expect": "rose",
+     "say": {
+      "en": "Move the time forward. Watch the red colour climb the stem.",
+      "hi": "समय आगे बढ़ाओ। लाल रंग को तने में ऊपर चढ़ते देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slice",
+     "expect": "sliced",
+     "say": {
+      "en": "Cut a thin slice across the stem and look at it.",
+      "hi": "तने की एक पतली आड़ी परत काटो और उसे देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "view:ring",
+     "expect": "view:ring",
+     "say": {
+      "en": "Now look at a whole plant in a pot.",
+      "hi": "अब गमले में एक पूरा पौधा देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "phloem",
+     "expect": "sugar",
+     "say": {
+      "en": "Tap \"Follow the food\". Food is made in the leaves. Which way does it go?",
+      "hi": "\"खाने के पीछे चलो\" दबाओ। खाना पत्तियों में बनता है। यह किस ओर जाता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which tubes carry food made in the leaves to the roots?",
-      "hi": "कौन-सी नलियाँ पत्तियों में बना खाना जड़ों तक ले जाती हैं?"
+      "en": "A ring of bark is removed from the stem. The phloem lies just under the bark. What will happen over the next weeks?",
+      "hi": "तने से छाल का एक छल्ला हटाया जाता है। फ्लोएम छाल के ठीक नीचे होता है। अगले हफ़्तों में क्या होगा?"
      },
      "options": [
       {
-       "id": "phloem",
-       "en": "Phloem",
-       "hi": "फ्लोएम"
+       "id": "swell",
+       "en": "The stem swells just above the ring",
+       "hi": "छल्ले के ठीक ऊपर तना फूल जाएगा"
       },
       {
-       "id": "xylem",
-       "en": "Xylem",
-       "hi": "जाइलम"
+       "id": "wilt",
+       "en": "The leaves wilt at once, with no water",
+       "hi": "पानी न मिलने से पत्तियाँ तुरंत मुरझा जाएँगी"
+      },
+      {
+       "id": "nothing",
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलेगा"
       }
      ],
-     "answer": "phloem"
+     "answer": "swell"
     },
     {
      "kind": "do",
-     "target": "card:roots",
-     "expect": "correct:roots",
+     "target": "ring",
+     "expect": "ringed",
      "say": {
-      "en": "Place the card about food going to the roots.",
-      "hi": "जड़ों तक जाने वाले खाने का कार्ड रखो।"
+      "en": "Tap \"Remove a ring of bark\".",
+      "hi": "\"छाल का छल्ला हटाओ\" दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider:days",
+     "expect": "swelling",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Move the days forward. Watch the stem just above the ring, and the leaves.",
+      "hi": "दिन आगे बढ़ाओ। छल्ले के ठीक ऊपर तने को और पत्तियों को देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A plant has two sets of thin tubes. Xylem carries water and minerals up from the roots. Phloem carries food from the leaves to every part, including roots, seeds and fruits where it may be stored.",
-      "hi": "पौधे में पतली नलियों के दो समूह होते हैं। जाइलम जड़ों से पानी और खनिज ऊपर ले जाता है। फ्लोएम पत्तियों से खाने को हर भाग तक ले जाता है, जड़ों, बीजों और फलों तक भी, जहाँ वह जमा हो सकता है।"
+      "en": "A plant has two kinds of thin tubes. Xylem carries water and minerals up from the roots; the red water rose only in the xylem, which showed as red spots in the slice. Phloem, just under the bark, carries food from the leaves to all parts. When a ring of bark and phloem is removed, food coming down piles up above the ring, so the stem swells there. Water still rises through the xylem, so the leaves stay fresh.",
+      "hi": "पौधे में दो तरह की पतली नलियाँ होती हैं। जाइलम जड़ों से पानी और खनिज ऊपर ले जाता है; लाल पानी सिर्फ़ जाइलम में चढ़ा, जो परत में लाल धब्बों के रूप में दिखा। फ्लोएम, छाल के ठीक नीचे, पत्तियों का खाना सब हिस्सों तक ले जाता है। छाल और फ्लोएम का छल्ला हटाने पर नीचे आता खाना छल्ले के ऊपर जमा हो जाता है, इसलिए तना वहाँ फूल जाता है। पानी अब भी जाइलम से ऊपर जाता है, इसलिए पत्तियाँ ताज़ा रहती हैं।"
      }
     },
     {
@@ -1008,38 +976,82 @@
       {
        "q": {
         "en": "A potato stores starch. How did the food reach it?",
-        "hi": "आलू में मंड जमा है। खाना वहाँ तक कैसे पहुँचा?"
+        "hi": "आलू में मंड (स्टार्च) जमा होता है। खाना उस तक कैसे पहुँचा?"
        },
        "options": [
         {
          "en": "Through the phloem from the leaves",
-         "hi": "पत्तियों से फ्लोएम द्वारा"
+         "hi": "पत्तियों से फ्लोएम के ज़रिए"
         },
         {
          "en": "Through the xylem from the soil",
-         "hi": "मिट्टी से जाइलम द्वारा"
+         "hi": "मिट्टी से जाइलम के ज़रिए"
+        },
+        {
+         "en": "It was made inside the potato in the dark",
+         "hi": "अँधेरे में आलू के अंदर ही बना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Food is made in leaves and carried down by the phloem.",
-        "hi": "खाना पत्तियों में बनता है और फ्लोएम से नीचे आता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Xylem brings water and minerals, not food; soil has no ready food for the plant.",
-         "hi": "जाइलम पानी और खनिज लाता है, खाना नहीं; मिट्टी में पौधे के लिए बना-बनाया खाना नहीं होता।"
+         "en": "Xylem carries water and minerals, not food.",
+         "hi": "जाइलम पानी और खनिज ले जाता है, खाना नहीं।"
+        },
+        {
+         "en": "Food is made only in green parts, in light.",
+         "hi": "खाना सिर्फ़ हरे हिस्सों में, रोशनी में बनता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Phloem carries food from the leaves to storage parts like the potato.",
+        "hi": "फ्लोएम पत्तियों का खाना आलू जैसे भंडार वाले हिस्सों तक ले जाता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "After the bark ring was removed, why did the leaves stay fresh?",
+        "hi": "छाल का छल्ला हटाने के बाद पत्तियाँ ताज़ा क्यों रहीं?"
+       },
+       "options": [
+        {
+         "en": "The xylem inside was not cut, so water still went up",
+         "hi": "अंदर का जाइलम नहीं कटा, इसलिए पानी ऊपर जाता रहा"
+        },
+        {
+         "en": "Leaves do not need water",
+         "hi": "पत्तियों को पानी की ज़रूरत नहीं होती"
+        },
+        {
+         "en": "The phloem carried water up",
+         "hi": "फ्लोएम पानी ऊपर ले गया"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Leaves need water all the time.",
+         "hi": "पत्तियों को हर समय पानी चाहिए।"
+        },
+        {
+         "en": "The phloem was removed with the bark, and it carries food.",
+         "hi": "फ्लोएम छाल के साथ हट गया था, और वह खाना ले जाता है।"
+        }
+       ],
+       "why": {
+        "en": "Only the bark and phloem were removed; the xylem kept carrying water.",
+        "hi": "सिर्फ़ छाल और फ्लोएम हटे थे; जाइलम पानी ले जाता रहा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Which vegetables that we eat are roots that store food?",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। हम जो सब्ज़ियाँ खाते हैं, उनमें से कौन-सी खाना जमा करने वाली जड़ें हैं?"
+      "en": "Go back to the cut stem and cut a slice early, before the red has climbed that far. With an adult, try a white flower or celery in water with a few drops of food colour.",
+      "hi": "कटे तने पर वापस जाओ और लाल रंग के उतना ऊपर चढ़ने से पहले ही परत काटकर देखो। किसी बड़े के साथ सफ़ेद फूल या अजवाइन के डंठल को खाने के रंग की कुछ बूँदों वाले पानी में रखकर देखो।"
      }
     }
    ]
@@ -1047,182 +1059,112 @@
   {
    "id": "c07-science-gecu1-ch10-respire",
    "topic": "10.4",
-   "template": "sort",
+   "template": "life",
    "title": {
     "en": "Photosynthesis or respiration?",
     "hi": "प्रकाश संश्लेषण या श्वसन?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "photo",
-      "label": {
-       "en": "Photosynthesis",
-       "hi": "प्रकाश संश्लेषण"
-      }
-     },
-     {
-      "id": "resp",
-      "label": {
-       "en": "Respiration",
-       "hi": "श्वसन"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "usesco2",
-      "text": {
-       "en": "Takes in carbon dioxide",
-       "hi": "कार्बन डाइऑक्साइड लेता है"
-      },
-      "bin": "photo",
-      "why": {
-       "en": "Carbon dioxide is a raw material for making food.",
-       "hi": "कार्बन डाइऑक्साइड खाना बनाने का कच्चा माल है।"
-      }
-     },
-     {
-      "id": "givesO2",
-      "text": {
-       "en": "Gives out oxygen",
-       "hi": "ऑक्सीजन छोड़ता है"
-      },
-      "bin": "photo",
-      "why": {
-       "en": "Oxygen is given out while food is made.",
-       "hi": "खाना बनते समय ऑक्सीजन निकलती है।"
-      }
-     },
-     {
-      "id": "light",
-      "text": {
-       "en": "Needs sunlight",
-       "hi": "धूप चाहिए"
-      },
-      "bin": "photo",
-      "why": {
-       "en": "Light gives the energy to make glucose.",
-       "hi": "प्रकाश ग्लूकोज़ बनाने की ऊर्जा देता है।"
-      }
-     },
-     {
-      "id": "green",
-      "text": {
-       "en": "Happens only in green parts",
-       "hi": "सिर्फ़ हरे भागों में होता है"
-      },
-      "bin": "photo",
-      "why": {
-       "en": "Only parts with chlorophyll make food.",
-       "hi": "सिर्फ़ पर्णहरित वाले भाग खाना बनाते हैं।"
-      }
-     },
-     {
-      "id": "useso2",
-      "text": {
-       "en": "Uses oxygen",
-       "hi": "ऑक्सीजन का उपयोग करता है"
-      },
-      "bin": "resp",
-      "why": {
-       "en": "Glucose is broken down using oxygen.",
-       "hi": "ग्लूकोज़ ऑक्सीजन की मदद से टूटता है।"
-      }
-     },
-     {
-      "id": "energy",
-      "text": {
-       "en": "Releases energy from glucose",
-       "hi": "ग्लूकोज़ से ऊर्जा मुक्त करता है"
-      },
-      "bin": "resp",
-      "why": {
-       "en": "Respiration gives the energy for life.",
-       "hi": "श्वसन जीवन के लिए ऊर्जा देता है।"
-      }
-     },
-     {
-      "id": "night",
-      "text": {
-       "en": "Goes on day and night",
-       "hi": "दिन-रात चलता रहता है"
-      },
-      "bin": "resp",
-      "why": {
-       "en": "Cells respire all the time, even in the dark.",
-       "hi": "कोशिकाएँ हर समय श्वसन करती हैं, अँधेरे में भी।"
-      }
-     },
-     {
-      "id": "seeds",
-      "text": {
-       "en": "Germinating seeds turn lime water milky",
-       "hi": "अंकुरित बीज चूने के पानी को दूधिया करते हैं"
-      },
-      "bin": "resp",
-      "why": {
-       "en": "Respiring seeds give out carbon dioxide.",
-       "hi": "श्वसन करते बीज कार्बन डाइऑक्साइड छोड़ते हैं।"
-      }
-     }
-    ]
+    "mode": "gas"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:usesco2",
-     "expect": "correct:usesco2",
+     "target": "slider:light",
+     "expect": "co2:down",
      "say": {
-      "en": "Tap the first card, then its process.",
-      "hi": "पहले कार्ड पर टैप करो, फिर उसकी प्रक्रिया पर।"
+      "en": "Move the light slider up. Watch the carbon dioxide meter.",
+      "hi": "रोशनी वाला स्लाइडर ऊपर करो। कार्बन डाइऑक्साइड का मीटर देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Germinating seeds in a closed flask turn lime water milky. Which process is that?",
-      "hi": "बंद फ़्लास्क में अंकुरित बीज चूने के पानी को दूधिया करते हैं। यह कौन-सी प्रक्रिया है?"
+      "en": "Now it becomes night. What will happen to the carbon dioxide in the jar?",
+      "hi": "अब रात हो जाती है। जार में कार्बन डाइऑक्साइड का क्या होगा?"
      },
      "options": [
       {
-       "id": "resp",
-       "en": "Respiration",
-       "hi": "श्वसन"
+       "id": "up",
+       "en": "It goes up, because the plant still respires",
+       "hi": "बढ़ेगी, क्योंकि पौधा फिर भी श्वसन करता है"
       },
       {
-       "id": "photo",
-       "en": "Photosynthesis",
-       "hi": "प्रकाश संश्लेषण"
+       "id": "same",
+       "en": "It stays the same, the plant rests",
+       "hi": "उतनी ही रहेगी, पौधा आराम करता है"
+      },
+      {
+       "id": "down",
+       "en": "It goes down",
+       "hi": "घटेगी"
       }
      ],
-     "answer": "resp"
+     "answer": "up"
     },
     {
      "kind": "do",
-     "target": "card:seeds",
-     "expect": "correct:seeds",
+     "target": "night",
+     "expect": "co2:up",
      "say": {
-      "en": "Place the seeds card.",
-      "hi": "बीजों वाला कार्ड रखो।"
+      "en": "Tap \"Make it night\".",
+      "hi": "\"रात कर दो\" दबाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "lime",
+     "expect": "milky",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Keep it dark. Tap the lime water and watch it.",
+      "hi": "अँधेरा रहने दो। चूने के पानी पर टैप करो और उसे देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In bright light, does the plant still respire?",
+      "hi": "तेज़ रोशनी में क्या पौधा फिर भी श्वसन करता है?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, respiration never stops",
+       "hi": "हाँ, श्वसन कभी नहीं रुकता"
+      },
+      {
+       "id": "no",
+       "en": "No, it only respires in the dark",
+       "hi": "नहीं, यह सिर्फ़ अँधेरे में श्वसन करता है"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "slider:light",
+     "expect": "steady",
+     "say": {
+      "en": "Move the light up slowly. Find the light at which the carbon dioxide meter stops changing.",
+      "hi": "रोशनी धीरे-धीरे बढ़ाओ। वह रोशनी ढूँढो जिस पर कार्बन डाइऑक्साइड का मीटर बदलना बंद कर दे।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "cycle",
+     "say": {
+      "en": "Tap \"Run a day and a night\" and watch the meters.",
+      "hi": "\"एक दिन और रात चलाओ\" दबाओ और मीटर देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Plants respire like animals: glucose is broken down with oxygen, giving carbon dioxide, water and energy. Respiration goes on in every living cell, day and night. Photosynthesis happens only in green parts and only in light. The two together keep the balance of oxygen and carbon dioxide in the air.",
-      "hi": "पौधे जंतुओं की तरह श्वसन करते हैं: ग्लूकोज़ ऑक्सीजन के साथ टूटकर कार्बन डाइऑक्साइड, पानी और ऊर्जा देता है। श्वसन हर जीवित कोशिका में दिन-रात चलता है। प्रकाश संश्लेषण सिर्फ़ हरे भागों में और सिर्फ़ प्रकाश में होता है। दोनों मिलकर हवा में ऑक्सीजन और कार्बन डाइऑक्साइड का संतुलन बनाए रखते हैं।"
+      "en": "Photosynthesis happens only in green parts and only in light: the plant takes in carbon dioxide and gives out oxygen. Respiration goes on in every living cell, day and night: glucose is broken down with oxygen, giving carbon dioxide, water and energy. In dim light the two balance, so the carbon dioxide stays the same. In the dark only respiration goes on, so carbon dioxide builds up and turns lime water milky.",
+      "hi": "प्रकाश संश्लेषण सिर्फ़ हरे हिस्सों में और सिर्फ़ रोशनी में होता है: पौधा कार्बन डाइऑक्साइड लेता है और ऑक्सीजन छोड़ता है। श्वसन हर जीवित कोशिका में दिन-रात चलता है: ग्लूकोज़ ऑक्सीजन की मदद से टूटता है और कार्बन डाइऑक्साइड, पानी और ऊर्जा बनती है। हल्की रोशनी में दोनों बराबर हो जाते हैं, इसलिए कार्बन डाइऑक्साइड उतनी ही रहती है। अँधेरे में सिर्फ़ श्वसन चलता है, इसलिए कार्बन डाइऑक्साइड बढ़ती है और चूने के पानी को दूधिया कर देती है।"
      }
     },
     {
@@ -1244,25 +1186,61 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Cells need energy all the time, so they respire day and night.",
-        "hi": "कोशिकाओं को हर समय ऊर्जा चाहिए, इसलिए वे दिन-रात श्वसन करती हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "It is photosynthesis that needs sunlight; respiration does not.",
-         "hi": "धूप की ज़रूरत प्रकाश संश्लेषण को है; श्वसन को नहीं।"
+         "en": "In the jar, carbon dioxide rose all night. That came from respiration.",
+         "hi": "जार में पूरी रात कार्बन डाइऑक्साइड बढ़ी। वह श्वसन से आई।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Every living cell respires all the time, in light and in the dark.",
+        "hi": "हर जीवित कोशिका हर समय श्वसन करती है, रोशनी में भी और अँधेरे में भी।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why did the lime water turn milky only after the jar was kept dark?",
+        "hi": "जार को अँधेरे में रखने के बाद ही चूने का पानी दूधिया क्यों हुआ?"
+       },
+       "options": [
+        {
+         "en": "Carbon dioxide from respiration built up with no photosynthesis to use it",
+         "hi": "श्वसन से बनी कार्बन डाइऑक्साइड जमा हुई, उसे इस्तेमाल करने वाला प्रकाश संश्लेषण नहीं था"
+        },
+        {
+         "en": "Oxygen turns lime water milky",
+         "hi": "ऑक्सीजन चूने के पानी को दूधिया करती है"
+        },
+        {
+         "en": "Darkness itself turns it milky",
+         "hi": "अँधेरा ख़ुद उसे दूधिया कर देता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Oxygen does not change lime water. Carbon dioxide does.",
+         "hi": "ऑक्सीजन चूने के पानी को नहीं बदलती। कार्बन डाइऑक्साइड बदलती है।"
+        },
+        {
+         "en": "Lime water does not react to light or dark, only to carbon dioxide.",
+         "hi": "चूने का पानी रोशनी या अँधेरे से नहीं, सिर्फ़ कार्बन डाइऑक्साइड से बदलता है।"
+        }
+       ],
+       "why": {
+        "en": "Lime water turns milky when carbon dioxide passes into it.",
+        "hi": "कार्बन डाइऑक्साइड मिलने पर चूने का पानी दूधिया हो जाता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Write the two word equations side by side. What do you notice?",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। दोनों शब्द-समीकरण साथ-साथ लिखो। तुम्हें क्या दिखता है?"
+      "en": "Press \"Fresh air and lime water\" and try different lights. At which light does the lime water stay clear for longest?",
+      "hi": "\"ताज़ी हवा और चूने का पानी\" दबाओ और अलग-अलग रोशनी आज़माओ। किस रोशनी में चूने का पानी सबसे देर तक साफ़ रहता है?"
      }
     }
    ]

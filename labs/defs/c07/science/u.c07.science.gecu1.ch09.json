@@ -57,117 +57,135 @@
   {
    "id": "c07-science-gecu1-ch09-food-steps",
    "topic": "9.1",
-   "template": "sequence",
+   "template": "life",
    "title": {
     "en": "From food to energy: the steps",
     "hi": "खाने से ऊर्जा तक: चरण"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "ingest",
-      "text": {
-       "en": "Food is taken in through the mouth (ingestion)",
-       "hi": "खाना मुँह से अंदर लिया जाता है (अंतर्ग्रहण)"
-      }
-     },
-     {
-      "id": "mouth",
-      "text": {
-       "en": "Teeth chew it and saliva starts digesting starch",
-       "hi": "दाँत उसे चबाते हैं और लार मंड को पचाना शुरू करती है"
-      }
-     },
-     {
-      "id": "stomach",
-      "text": {
-       "en": "The stomach churns it with acid and juices",
-       "hi": "आमाशय उसे अम्ल और रसों के साथ मथता है"
-      }
-     },
-     {
-      "id": "small",
-      "text": {
-       "en": "The small intestine finishes digestion and absorbs nutrients",
-       "hi": "छोटी आँत पाचन पूरा करती है और पोषक तत्व सोखती है"
-      }
-     },
-     {
-      "id": "large",
-      "text": {
-       "en": "The large intestine takes back water",
-       "hi": "बड़ी आँत पानी वापस सोखती है"
-      }
-     },
-     {
-      "id": "egest",
-      "text": {
-       "en": "Undigested waste leaves through the anus (egestion)",
-       "hi": "न पचा अपशिष्ट गुदा से बाहर निकलता है (मल-त्याग)"
-      }
-     }
-    ]
+    "mode": "absorb"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:ingest",
-     "expect": "placed:ingest",
+     "target": "eat",
+     "expect": "ingested",
      "say": {
-      "en": "Tap the first step, then tap place 1.",
-      "hi": "पहले चरण पर टैप करो, फिर स्थान 1 पर।"
+      "en": "Tap \"Take a bite\" to give Riya some roti and dal. Watch the food go down the food pipe.",
+      "hi": "\"एक कौर खाओ\" दबाकर रिया को रोटी-दाल दो। खाने को भोजन नली से नीचे जाते देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "After the stomach, where does food go next?",
-      "hi": "आमाशय के बाद खाना आगे कहाँ जाता है?"
+      "en": "Where does the digested food pass into the blood?",
+      "hi": "पचा हुआ खाना ख़ून में कहाँ जाता है?"
      },
      "options": [
       {
        "id": "small",
-       "en": "Small intestine",
-       "hi": "छोटी आँत"
+       "en": "In the small intestine",
+       "hi": "छोटी आँत में"
+      },
+      {
+       "id": "stomach",
+       "en": "In the stomach",
+       "hi": "आमाशय में"
       },
       {
        "id": "large",
-       "en": "Large intestine",
-       "hi": "बड़ी आँत"
-      },
-      {
-       "id": "mouth",
-       "en": "Back to the mouth",
-       "hi": "वापस मुँह में"
+       "en": "In the large intestine",
+       "hi": "बड़ी आँत में"
       }
      ],
      "answer": "small"
     },
     {
      "kind": "do",
-     "target": "item:small",
-     "expect": "placed:small",
+     "target": "eat",
+     "expect": "absorbed",
      "say": {
-      "en": "Place the small intestine step.",
-      "hi": "छोटी आँत वाला चरण रखो।"
+      "en": "Take another bite and follow it. Watch the zoomed wall of the small intestine on the right.",
+      "hi": "एक और कौर खाओ और उसके पीछे चलो। दाईं ओर छोटी आँत की दीवार का बड़ा दृश्य देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "organ:cells",
+     "expect": "assimilated",
      "say": {
-      "en": "Put all the steps in order, then press Check.",
-      "hi": "सारे चरण क्रम में रखो, फिर 'जाँचो' दबाओ।"
+      "en": "The blood carries the food away. Tap the body cells to see what they do with it.",
+      "hi": "ख़ून खाने को ले जाता है। शरीर की कोशिकाओं पर टैप करो और देखो वे इसका क्या करती हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "organ:large",
+     "expect": "egested",
+     "say": {
+      "en": "Tap the large intestine. What happens to the part that was not digested?",
+      "hi": "बड़ी आँत पर टैप करो। जो हिस्सा नहीं पचा, उसका क्या होता है?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What if the small intestine wall were flat, with no villi?",
+      "hi": "अगर छोटी आँत की दीवार सपाट होती, बिना दीर्घरोम के, तो क्या होता?"
+     },
+     "options": [
+      {
+       "id": "less",
+       "en": "Less food would be absorbed; more would be wasted",
+       "hi": "कम खाना सोखा जाता; ज़्यादा बेकार जाता"
+      },
+      {
+       "id": "more",
+       "en": "More food would be absorbed",
+       "hi": "ज़्यादा खाना सोखा जाता"
+      },
+      {
+       "id": "same",
+       "en": "Nothing would change",
+       "hi": "कुछ नहीं बदलता"
+      }
+     ],
+     "answer": "less"
+    },
+    {
+     "kind": "do",
+     "target": "slider:villi",
+     "expect": "surface:flat",
+     "say": {
+      "en": "Slide the villi down until the wall is flat. Watch the absorbing surface meter.",
+      "hi": "दीर्घरोम वाला स्लाइडर नीचे करो जब तक दीवार सपाट न हो जाए। सोखने वाली सतह का मीटर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "eat",
+     "expect": "absorbed:low",
+     "say": {
+      "en": "Now take a bite. How much of it is absorbed before it leaves the small intestine?",
+      "hi": "अब एक कौर खाओ। छोटी आँत से निकलने से पहले उसका कितना हिस्सा सोखा जाता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:villi",
+     "expect": "surface:folded",
+     "say": {
+      "en": "Bring the villi back. See how the folds make the surface many times bigger.",
+      "hi": "दीर्घरोम वापस लाओ। देखो सिलवटें सतह को कितने गुना बड़ा कर देती हैं।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Nutrition in animals has steps: taking food in, breaking it down into simple forms (digestion), absorbing the nutrients into the blood, using them in the body, and removing the waste. In humans digestion starts in the mouth and is completed in the small intestine.",
-      "hi": "जंतुओं में पोषण के चरण होते हैं: खाना अंदर लेना, उसे सरल रूपों में तोड़ना (पाचन), पोषक तत्वों को रक्त में सोखना, शरीर में उनका उपयोग करना, और अपशिष्ट बाहर निकालना। मनुष्य में पाचन मुँह से शुरू होकर छोटी आँत में पूरा होता है।"
+      "en": "Nutrition in animals has five steps. Food is taken in (ingestion) and broken down into simple forms (digestion), starting in the mouth and finishing in the small intestine. The digested food is absorbed into the blood through the villi (absorption). Cells use it for energy and growth (assimilation). The undigested part leaves the body (egestion). Villi fold the wall so a large surface touches the food, so almost nothing useful is wasted.",
+      "hi": "जंतुओं में पोषण के पाँच चरण हैं। खाना अंदर लिया जाता है (अंतर्ग्रहण) और सरल रूपों में तोड़ा जाता है (पाचन), जो मुँह में शुरू होकर छोटी आँत में पूरा होता है। पचा हुआ खाना दीर्घरोम से ख़ून में सोखा जाता है (अवशोषण)। कोशिकाएँ इससे ऊर्जा लेती हैं और बढ़ती हैं (स्वांगीकरण)। बिना पचा हिस्सा शरीर से बाहर निकलता है (बहिःक्षेपण)। दीर्घरोम दीवार को सिलवटों वाला बनाते हैं, जिससे बड़ी सतह खाने को छूती है और लगभग कुछ भी काम का बेकार नहीं जाता।"
      }
     },
     {
@@ -176,7 +194,7 @@
       {
        "q": {
         "en": "Where are digested nutrients absorbed into the blood?",
-        "hi": "पचे हुए पोषक तत्व रक्त में कहाँ सोखे जाते हैं?"
+        "hi": "पचे हुए पोषक तत्व ख़ून में कहाँ सोखे जाते हैं?"
        },
        "options": [
         {
@@ -193,29 +211,65 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The small intestine has many finger-like villi that pass nutrients into the blood.",
-        "hi": "छोटी आँत में उँगली जैसे बहुत-से रसांकुर होते हैं जो पोषक तत्व रक्त में पहुँचाते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The large intestine mainly takes back water, not nutrients.",
-         "hi": "बड़ी आँत मुख्यतः पानी सोखती है, पोषक तत्व नहीं।"
+         "en": "The large intestine mostly takes back water, not food.",
+         "hi": "बड़ी आँत ज़्यादातर पानी वापस सोखती है, खाना नहीं।"
         },
         {
          "en": "The food pipe only pushes food down to the stomach.",
-         "hi": "भोजन नली सिर्फ़ खाने को आमाशय तक धकेलती है।"
+         "hi": "भोजन नली सिर्फ़ खाने को नीचे आमाशय तक धकेलती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The villi of the small intestine absorb digested food into the blood.",
+        "hi": "छोटी आँत के दीर्घरोम पचे हुए खाने को ख़ून में सोखते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does the small intestine wall have many villi?",
+        "hi": "छोटी आँत की दीवार पर बहुत सारे दीर्घरोम क्यों होते हैं?"
+       },
+       "options": [
+        {
+         "en": "They give a bigger surface, so more food is absorbed",
+         "hi": "इनसे सतह बड़ी होती है, इसलिए ज़्यादा खाना सोखा जाता है"
+        },
+        {
+         "en": "They chew the food",
+         "hi": "ये खाना चबाते हैं"
+        },
+        {
+         "en": "They push waste out of the body",
+         "hi": "ये बेकार हिस्से को शरीर से बाहर धकेलते हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Chewing is done by the teeth in the mouth.",
+         "hi": "चबाने का काम मुँह में दाँत करते हैं।"
+        },
+        {
+         "en": "Waste leaves from the large intestine through the anus.",
+         "hi": "बेकार हिस्सा बड़ी आँत से गुदा के रास्ते निकलता है।"
+        }
+       ],
+       "why": {
+        "en": "With the flat wall in the lab, much less of each bite was absorbed.",
+        "hi": "लैब में सपाट दीवार के साथ हर कौर का बहुत कम हिस्सा सोखा गया।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and order the steps without help. Which step happens in the mouth?",
-      "hi": "'फिर से शुरू' दबाओ और बिना मदद के चरण क्रम में रखो। कौन-सा चरण मुँह में होता है?"
+      "en": "Try each villi setting with a new bite and compare how much is absorbed. Tap every part of the body and read what happens there.",
+      "hi": "हर दीर्घरोम सेटिंग पर नया कौर खाकर देखो और तुलना करो कि कितना सोखा जाता है। शरीर के हर हिस्से पर टैप करो और पढ़ो वहाँ क्या होता है।"
      }
     }
    ]
@@ -504,136 +558,135 @@
   {
    "id": "c07-science-gecu1-ch09-other-animals",
    "topic": "9.1.2",
-   "template": "match",
+   "template": "life",
    "title": {
     "en": "Do all animals digest food the same way?",
     "hi": "क्या सभी जंतु खाना एक ही तरह पचाते हैं?"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "cow",
-      "left": {
-       "en": "Cow and buffalo",
-       "hi": "गाय और भैंस"
-      },
-      "right": {
-       "en": "Bring swallowed grass back to the mouth to chew again",
-       "hi": "निगली घास को फिर से चबाने के लिए मुँह में वापस लाती हैं"
-      },
-      "why": {
-       "en": "This is rumination; such animals are ruminants. A cow chews for about 8 hours a day.",
-       "hi": "इसे जुगाली कहते हैं; ऐसे जंतु रोमंथी हैं। गाय दिन में लगभग 8 घंटे जुगाली करती है।"
-      }
-     },
-     {
-      "id": "rumen",
-      "left": {
-       "en": "Rumen",
-       "hi": "रूमेन (प्रथम आमाशय)"
-      },
-      "right": {
-       "en": "Stomach chamber where grass is partly digested",
-       "hi": "आमाशय का वह भाग जहाँ घास आंशिक रूप से पचती है"
-      },
-      "why": {
-       "en": "The partly digested food from the rumen returns to the mouth.",
-       "hi": "रूमेन से आंशिक पचा खाना मुँह में लौटता है।"
-      }
-     },
-     {
-      "id": "bird",
-      "left": {
-       "en": "Birds (no teeth)",
-       "hi": "पक्षी (दाँत नहीं)"
-      },
-      "right": {
-       "en": "A muscular gizzard grinds food, often with grit",
-       "hi": "एक पेशीय पेषणी (गिज़र्ड) खाना पीसती है, अक्सर कंकड़ों के साथ"
-      },
-      "why": {
-       "en": "Birds swallow small stones that help the gizzard crush food.",
-       "hi": "पक्षी छोटे कंकड़ निगलते हैं जो पेषणी को खाना कुचलने में मदद करते हैं।"
-      }
-     },
-     {
-      "id": "human",
-      "left": {
-       "en": "Humans",
-       "hi": "मनुष्य"
-      },
-      "right": {
-       "en": "Teeth chew and saliva starts digestion",
-       "hi": "दाँत चबाते हैं और लार पाचन शुरू करती है"
-      },
-      "why": {
-       "en": "Our digestion begins in the mouth.",
-       "hi": "हमारा पाचन मुँह से शुरू होता है।"
-      }
-     }
-    ]
+    "mode": "animals"
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:cow",
-     "expect": "matched:cow",
+     "kind": "predict",
      "say": {
-      "en": "Tap Cow and buffalo, then what they do.",
-      "hi": "'गाय और भैंस' पर टैप करो, फिर उस पर जो वे करती हैं।"
+      "en": "An amoeba is a single cell with no mouth. How does it take in food?",
+      "hi": "अमीबा एक कोशिका वाला जीव है, इसका मुँह नहीं होता। यह खाना कैसे लेता है?"
+     },
+     "options": [
+      {
+       "id": "wrap",
+       "en": "It wraps finger-like parts round the food",
+       "hi": "यह उँगली जैसे हिस्सों से खाने को घेर लेता है"
+      },
+      {
+       "id": "suck",
+       "en": "It sucks food in through a tube",
+       "hi": "यह एक नली से खाना चूसता है"
+      },
+      {
+       "id": "none",
+       "en": "It does not need food",
+       "hi": "इसे खाने की ज़रूरत नहीं"
+      }
+     ],
+     "answer": "wrap"
+    },
+    {
+     "kind": "do",
+     "target": "amoeba:reach",
+     "expect": "pseudopodia",
+     "say": {
+      "en": "Tap \"Push out pseudopodia\". Watch the amoeba reach for the food.",
+      "hi": "\"पादाभ बाहर निकालो\" दबाओ। अमीबा को खाने की ओर बढ़ते देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amoeba:engulf",
+     "expect": "vacuole",
+     "say": {
+      "en": "Tap \"Close round the food\".",
+      "hi": "\"खाने को घेर लो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "amoeba:digest",
+     "expect": "digested:amoeba",
+     "say": {
+      "en": "Tap \"Digest the food\". Watch the food vacuole.",
+      "hi": "\"खाना पचाओ\" दबाओ। खाद्य धानी को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "animal:cow",
+     "expect": "picked:cow",
+     "say": {
+      "en": "Now pick the cow. Grass is hard to digest.",
+      "hi": "अब गाय चुनो। घास पचने में कठिन होती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cow:graze",
+     "expect": "swallowed",
+     "say": {
+      "en": "Tap \"Eat grass\". Where does the swallowed grass go?",
+      "hi": "\"घास खाओ\" दबाओ। निगली हुई घास कहाँ जाती है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Birds have no teeth. How is their food broken down?",
-      "hi": "पक्षियों के दाँत नहीं होते। उनका खाना कैसे टूटता है?"
+      "en": "Later the cow is resting, but its jaws keep moving. What is it chewing?",
+      "hi": "बाद में गाय आराम कर रही है, पर उसका जबड़ा चलता रहता है। वह क्या चबा रही है?"
      },
      "options": [
       {
-       "id": "gizzard",
-       "en": "A muscular gizzard grinds it",
-       "hi": "पेशीय पेषणी उसे पीसती है"
+       "id": "cud",
+       "en": "Partly digested food brought back from the rumen",
+       "hi": "रूमेन से वापस लाया गया आंशिक रूप से पचा खाना"
       },
       {
-       "id": "swallow",
-       "en": "It is never broken down",
-       "hi": "वह कभी नहीं टूटता"
+       "id": "nothing",
+       "en": "Nothing, it is just a habit",
+       "hi": "कुछ नहीं, बस आदत है"
       },
       {
-       "id": "beak",
-       "en": "The beak chews it",
-       "hi": "चोंच उसे चबाती है"
+       "id": "fresh",
+       "en": "Fresh grass it just picked",
+       "hi": "अभी तोड़ी ताज़ी घास"
       }
      ],
-     "answer": "gizzard"
+     "answer": "cud"
     },
     {
      "kind": "do",
-     "target": "left:bird",
-     "expect": "matched:bird",
+     "target": "cow:rest",
+     "expect": "rechewed",
      "say": {
-      "en": "Match the birds.",
-      "hi": "पक्षियों को मिलाओ।"
+      "en": "Tap \"Rest: bring up the cud\". Watch the lump come up and get chewed again.",
+      "hi": "\"आराम: जुगाल ऊपर लाओ\" दबाओ। गोले को ऊपर आते और फिर से चबाते देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "cow:send",
+     "expect": "digested:cow",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर 'जाँचो' दबाओ।"
+      "en": "Tap \"Swallow it again\". This time, where does it go?",
+      "hi": "\"फिर से निगलो\" दबाओ। इस बार यह कहाँ जाता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Different animals have different digestive systems, suited to their food. Grass-eaters like cows chew the cud. Birds grind food in a gizzard. Humans chew with teeth. The structure fits the job.",
-      "hi": "अलग-अलग जंतुओं के पाचन तंत्र उनके खाने के अनुसार अलग होते हैं। गाय जैसे घास खाने वाले जुगाली करते हैं। पक्षी पेषणी में खाना पीसते हैं। मनुष्य दाँतों से चबाते हैं। बनावट काम के अनुसार होती है।"
+      "en": "Animals take in and digest food in ways that suit their food. An amoeba pushes out pseudopodia, traps food in a food vacuole and digests it there with digestive juices. A cow swallows grass after chewing it a little. It is stored in the rumen and partly digested. Later the cud comes back to the mouth and is chewed again. This is rumination, and such animals are ruminants.",
+      "hi": "जंतु अपने खाने के अनुसार अलग-अलग तरह से खाना लेते और पचाते हैं। अमीबा पादाभ बाहर निकालता है, खाने को खाद्य धानी में बंद करता है और वहीं पाचक रसों से पचाता है। गाय घास को थोड़ा चबाकर निगल लेती है। यह रूमेन में जमा होती है और आंशिक रूप से पचती है। बाद में जुगाल वापस मुँह में आता है और फिर से चबाया जाता है। इसे जुगाली कहते हैं, और ऐसे जंतु रोमंथी कहलाते हैं।"
      }
     },
     {
@@ -646,34 +699,78 @@
        },
        "options": [
         {
-         "en": "It is chewing partly digested food brought back from the rumen",
-         "hi": "वह रूमेन से लौटा आंशिक पचा खाना चबा रही है"
+         "en": "It is chewing the cud brought back from the rumen",
+         "hi": "वह रूमेन से वापस आया जुगाल चबा रही है"
         },
         {
          "en": "It is chewing stones",
          "hi": "वह पत्थर चबा रही है"
+        },
+        {
+         "en": "Its teeth are growing",
+         "hi": "उसके दाँत बढ़ रहे हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "This rumination lets the cow digest tough grass well.",
-        "hi": "जुगाली से गाय कठोर घास को अच्छी तरह पचा पाती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Swallowing grit is what birds do for their gizzard, not cows.",
-         "hi": "कंकड़ निगलना पक्षी अपनी पेषणी के लिए करते हैं, गाय नहीं।"
+         "en": "Cows do not eat stones. They chew grass.",
+         "hi": "गाय पत्थर नहीं खाती। वह घास चबाती है।"
+        },
+        {
+         "en": "Growing teeth do not make the jaw move.",
+         "hi": "बढ़ते दाँतों से जबड़ा नहीं चलता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Ruminants bring partly digested food back from the rumen and chew it again.",
+        "hi": "रोमंथी रूमेन से आंशिक रूप से पचा खाना वापस लाकर फिर चबाते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Where does an amoeba digest its food?",
+        "hi": "अमीबा अपना खाना कहाँ पचाता है?"
+       },
+       "options": [
+        {
+         "en": "In a food vacuole",
+         "hi": "खाद्य धानी में"
+        },
+        {
+         "en": "In its stomach",
+         "hi": "अपने आमाशय में"
+        },
+        {
+         "en": "In its pseudopodia",
+         "hi": "अपने पादाभ में"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "An amoeba is one cell. It has no stomach.",
+         "hi": "अमीबा एक कोशिका है। इसका आमाशय नहीं होता।"
+        },
+        {
+         "en": "Pseudopodia only catch the food.",
+         "hi": "पादाभ सिर्फ़ खाना पकड़ते हैं।"
+        }
+       ],
+       "why": {
+        "en": "Digestive juices act on the food inside the food vacuole.",
+        "hi": "पाचक रस खाद्य धानी के अंदर खाने पर काम करते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and match once more. Watch a cow or a goat resting: can you see it chewing the cud?",
-      "hi": "'फिर से शुरू' दबाओ और फिर मिलाओ। आराम करती गाय या बकरी को देखो: क्या वह जुगाली करती दिखती है?"
+      "en": "Feed the amoeba again and let the cow graze twice before it rests. Next time you see a cow or a goat resting, watch it chew the cud.",
+      "hi": "अमीबा को फिर खिलाओ और गाय को आराम से पहले दो बार घास खिलाओ। अगली बार आराम करती गाय या बकरी को जुगाली करते देखो।"
      }
     }
    ]
@@ -834,151 +931,40 @@
   {
    "id": "c07-science-gecu1-ch09-how-animals-breathe",
    "topic": "9.2.2",
-   "template": "sort",
+   "template": "life",
    "title": {
     "en": "How do other animals breathe?",
     "hi": "दूसरे जंतु साँस कैसे लेते हैं?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "lungs",
-      "label": {
-       "en": "Lungs",
-       "hi": "फेफड़े"
-      }
-     },
-     {
-      "id": "gills",
-      "label": {
-       "en": "Gills",
-       "hi": "गलफड़े (क्लोम)"
-      }
-     },
-     {
-      "id": "skin",
-      "label": {
-       "en": "Moist skin",
-       "hi": "नम त्वचा"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "cow",
-      "text": {
-       "en": "Cow",
-       "hi": "गाय"
-      },
-      "bin": "lungs",
-      "why": {
-       "en": "Cows, like us, breathe air with lungs.",
-       "hi": "गाय हमारी तरह फेफड़ों से हवा में साँस लेती है।"
-      }
-     },
-     {
-      "id": "elephant",
-      "text": {
-       "en": "Elephant",
-       "hi": "हाथी"
-      },
-      "bin": "lungs",
-      "why": {
-       "en": "Elephants breathe through lungs.",
-       "hi": "हाथी फेफड़ों से साँस लेता है।"
-      }
-     },
-     {
-      "id": "lizard",
-      "text": {
-       "en": "Lizard",
-       "hi": "छिपकली"
-      },
-      "bin": "lungs",
-      "why": {
-       "en": "Lizards and snakes have lungs.",
-       "hi": "छिपकली और साँप के फेफड़े होते हैं।"
-      }
-     },
-     {
-      "id": "sparrow",
-      "text": {
-       "en": "Sparrow",
-       "hi": "गौरैया"
-      },
-      "bin": "lungs",
-      "why": {
-       "en": "Birds have lungs of a special structure.",
-       "hi": "पक्षियों के फेफड़े ख़ास बनावट के होते हैं।"
-      }
-     },
-     {
-      "id": "rohu",
-      "text": {
-       "en": "Rohu fish",
-       "hi": "रोहू मछली"
-      },
-      "bin": "gills",
-      "why": {
-       "en": "Fish take oxygen dissolved in water through gills.",
-       "hi": "मछलियाँ गलफड़ों से पानी में घुली ऑक्सीजन लेती हैं।"
-      }
-     },
-     {
-      "id": "tadpole",
-      "text": {
-       "en": "Tadpole",
-       "hi": "टैडपोल (मेंढक का बच्चा)"
-      },
-      "bin": "gills",
-      "why": {
-       "en": "Tadpoles live in water and breathe with gills.",
-       "hi": "टैडपोल पानी में रहते हैं और गलफड़ों से साँस लेते हैं।"
-      }
-     },
-     {
-      "id": "earthworm",
-      "text": {
-       "en": "Earthworm",
-       "hi": "केंचुआ"
-      },
-      "bin": "skin",
-      "why": {
-       "en": "Earthworms exchange gases through their moist skin.",
-       "hi": "केंचुआ अपनी नम त्वचा से गैसों का आदान-प्रदान करता है।"
-      }
-     },
-     {
-      "id": "frogwater",
-      "text": {
-       "en": "Adult frog under water",
-       "hi": "पानी के अंदर वयस्क मेंढक"
-      },
-      "bin": "skin",
-      "why": {
-       "en": "In water an adult frog uses its skin; on land it uses its lungs.",
-       "hi": "पानी में वयस्क मेंढक त्वचा का उपयोग करता है; ज़मीन पर फेफड़ों का।"
-      }
-     }
-    ]
+    "mode": "breathe"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:rohu",
-     "expect": "correct:rohu",
+     "target": "animal:fish",
+     "expect": "cannot",
      "say": {
-      "en": "Tap the rohu fish card, then its group.",
-      "hi": "रोहू मछली वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "Pick the rohu fish. It is on land now. Can it breathe?",
+      "hi": "रोहू मछली चुनो। अभी यह ज़मीन पर है। क्या यह साँस ले सकती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "env:water",
+     "expect": "breathing",
+     "say": {
+      "en": "Put it in water. Watch the water flow over its gills.",
+      "hi": "इसे पानी में रखो। पानी को गलफड़ों पर से बहते देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "An earthworm has no lungs or gills. How does it breathe?",
-      "hi": "केंचुए के न फेफड़े हैं, न गलफड़े। वह साँस कैसे लेता है?"
+      "en": "An earthworm has no lungs and no gills. How does it breathe?",
+      "hi": "केंचुए के न फेफड़े हैं, न गलफड़े। यह साँस कैसे लेता है?"
      },
      "options": [
       {
@@ -993,35 +979,87 @@
       },
       {
        "id": "none",
-       "en": "It does not need oxygen",
-       "hi": "उसे ऑक्सीजन नहीं चाहिए"
+       "en": "It does not breathe",
+       "hi": "यह साँस नहीं लेता"
       }
      ],
      "answer": "skin"
     },
     {
      "kind": "do",
-     "target": "card:earthworm",
-     "expect": "correct:earthworm",
+     "target": "animal:earthworm",
+     "expect": "cannot",
      "say": {
-      "en": "Place the earthworm card.",
-      "hi": "केंचुए वाला कार्ड रखो।"
+      "en": "Pick the earthworm. The soil is flooded. Can it breathe?",
+      "hi": "केंचुआ चुनो। मिट्टी में पानी भरा है। क्या यह साँस ले सकता है?"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "env:land",
+     "expect": "breathing",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Move it to moist soil with air in it.",
+      "hi": "इसे हवा वाली नम मिट्टी में ले जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "animal:insect",
+     "expect": "picked:insect",
+     "say": {
+      "en": "Pick the grasshopper. Look for the small holes along its sides.",
+      "hi": "टिड्डा चुनो। इसके शरीर के किनारों पर छोटे छेद ढूँढो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A frog lives on land and in ponds. When it stays under water, what does it breathe with?",
+      "hi": "मेंढक ज़मीन और तालाब दोनों में रहता है। जब वह पानी के अंदर रहता है, तो किससे साँस लेता है?"
+     },
+     "options": [
+      {
+       "id": "skin",
+       "en": "Its moist skin",
+       "hi": "अपनी नम त्वचा से"
+      },
+      {
+       "id": "gills",
+       "en": "Gills, like a fish",
+       "hi": "मछली की तरह गलफड़ों से"
+      },
+      {
+       "id": "lungs",
+       "en": "Only its lungs",
+       "hi": "सिर्फ़ फेफड़ों से"
+      }
+     ],
+     "answer": "skin"
+    },
+    {
+     "kind": "do",
+     "target": "animal:frog",
+     "expect": "picked:frog",
+     "say": {
+      "en": "Pick the frog. On land it uses its lungs.",
+      "hi": "मेंढक चुनो। ज़मीन पर यह फेफड़ों का इस्तेमाल करता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "env:water",
+     "expect": "breathing",
+     "say": {
+      "en": "Now put the frog in water.",
+      "hi": "अब मेंढक को पानी में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "All animals need oxygen and give out carbon dioxide, but they do it in different ways that suit where they live. Land animals use lungs, fish use gills, and earthworms use moist skin. A frog changes: gills as a tadpole, lungs and skin as an adult.",
-      "hi": "सभी जंतुओं को ऑक्सीजन चाहिए और वे कार्बन डाइऑक्साइड छोड़ते हैं, पर अपने रहने की जगह के अनुसार अलग-अलग तरीक़ों से। ज़मीन के जंतु फेफड़ों से, मछलियाँ गलफड़ों से और केंचुए नम त्वचा से साँस लेते हैं। मेंढक बदलता है: टैडपोल में गलफड़े, वयस्क में फेफड़े और त्वचा।"
+      "en": "All animals take in oxygen and give out carbon dioxide, but their breathing parts suit where they live. We use lungs. Fish use gills to take the oxygen dissolved in water. Earthworms breathe through their moist skin. Insects take in air through spiracles and air tubes. A frog uses its lungs on land and its moist skin in water.",
+      "hi": "सभी जंतु ऑक्सीजन लेते हैं और कार्बन डाइऑक्साइड छोड़ते हैं, पर उनके साँस लेने वाले अंग उनके रहने की जगह के हिसाब से होते हैं। हम फेफड़ों का इस्तेमाल करते हैं। मछलियाँ पानी में घुली ऑक्सीजन लेने के लिए गलफड़ों का इस्तेमाल करती हैं। केंचुए अपनी नम त्वचा से साँस लेते हैं। कीट श्वास रंध्रों और श्वास नलियों से हवा लेते हैं। मेंढक ज़मीन पर फेफड़ों से और पानी में नम त्वचा से साँस लेता है।"
      }
     },
     {
@@ -1034,34 +1072,78 @@
        },
        "options": [
         {
-         "en": "Water fills the soil spaces and they cannot get air",
-         "hi": "मिट्टी की जगहें पानी से भर जाती हैं और उन्हें हवा नहीं मिलती"
+         "en": "Water fills the air spaces in the soil, so they cannot get air",
+         "hi": "पानी मिट्टी की हवा वाली जगहें भर देता है, इसलिए उन्हें हवा नहीं मिलती"
         },
         {
          "en": "They want to drink the rain",
          "hi": "वे बारिश का पानी पीना चाहते हैं"
+        },
+        {
+         "en": "They like the cold",
+         "hi": "उन्हें ठंड पसंद है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "They breathe through their skin from air in the soil; waterlogged soil has little air.",
-        "hi": "वे मिट्टी की हवा से त्वचा द्वारा साँस लेते हैं; पानी भरी मिट्टी में हवा कम होती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Their skin is already moist; they come up for air, not water.",
-         "hi": "उनकी त्वचा पहले से नम होती है; वे पानी नहीं, हवा के लिए ऊपर आते हैं।"
+         "en": "Earthworms get water from the moist soil. They come up for air.",
+         "hi": "केंचुओं को नम मिट्टी से पानी मिल जाता है। वे हवा के लिए ऊपर आते हैं।"
+        },
+        {
+         "en": "Cold is not the reason. Flooded soil has no air.",
+         "hi": "ठंड वजह नहीं है। पानी भरी मिट्टी में हवा नहीं होती।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Earthworms breathe through moist skin and need air in the soil.",
+        "hi": "केंचुए नम त्वचा से साँस लेते हैं और उन्हें मिट्टी में हवा चाहिए।"
+       }
+      },
+      {
+       "q": {
+        "en": "A fish taken out of water dies quickly. Why?",
+        "hi": "पानी से बाहर निकाली मछली जल्दी मर जाती है। क्यों?"
+       },
+       "options": [
+        {
+         "en": "Its gills cannot take oxygen from air",
+         "hi": "इसके गलफड़े हवा से ऑक्सीजन नहीं ले पाते"
+        },
+        {
+         "en": "Air has no oxygen",
+         "hi": "हवा में ऑक्सीजन नहीं होती"
+        },
+        {
+         "en": "It gets too hot",
+         "hi": "इसे बहुत गर्मी लगती है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Air has plenty of oxygen. The fish just cannot use it.",
+         "hi": "हवा में भरपूर ऑक्सीजन होती है। मछली बस उसका इस्तेमाल नहीं कर पाती।"
+        },
+        {
+         "en": "Heat is not the main reason. Its gills dry out.",
+         "hi": "गर्मी मुख्य वजह नहीं है। इसके गलफड़े सूख जाते हैं।"
+        }
+       ],
+       "why": {
+        "en": "Gills work only in water; out of water they dry and stick together.",
+        "hi": "गलफड़े सिर्फ़ पानी में काम करते हैं; पानी से बाहर वे सूखकर चिपक जाते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Can you add one more animal to each group?",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। क्या तुम हर समूह में एक और जंतु जोड़ सकते हो?"
+      "en": "Try every animal on land and in water and fill the table. Which animal can breathe in both places?",
+      "hi": "हर जंतु को ज़मीन पर और पानी में आज़माओ और तालिका भरो। कौन-सा जंतु दोनों जगह साँस ले सकता है?"
      }
     }
    ]

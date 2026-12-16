@@ -62,151 +62,126 @@
   {
    "id": "c07-science-gecu1-ch08-old-clocks",
    "topic": "8.1",
-   "template": "match",
+   "template": "timekeeper",
    "title": {
-    "en": "Clocks through the ages",
-    "hi": "युगों-युगों की घड़ियाँ"
+    "en": "Clocks through the ages: which one keeps steady time?",
+    "hi": "युगों-युगों की घड़ियाँ: कौन-सी एक-सा समय रखती है?"
    },
-   "minutes": 5,
+   "minutes": 8,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "sundial",
-      "left": {
-       "en": "Sundial",
-       "hi": "धूप घड़ी"
-      },
-      "right": {
-       "en": "The shadow of a stick moves as the Sun moves",
-       "hi": "सूर्य के चलने के साथ एक छड़ की छाया खिसकती है"
-      },
-      "why": {
-       "en": "The giant Samrat Yantra in Jaipur is a sundial.",
-       "hi": "जयपुर का विशाल सम्राट यंत्र एक धूप घड़ी है।"
-      }
-     },
-     {
-      "id": "ghatika",
-      "left": {
-       "en": "Ghatika-yantra (water clock)",
-       "hi": "घटिका यंत्र (जल घड़ी)"
-      },
-      "right": {
-       "en": "A bowl with a tiny hole sinks in a fixed time",
-       "hi": "छोटे छेद वाला कटोरा तय समय में डूबता है"
-      },
-      "why": {
-       "en": "Each sinking of the bowl measured one ghatika; a day had 60 ghatis.",
-       "hi": "कटोरे का हर बार डूबना एक घटिका मापता था; एक दिन में 60 घटी होती थीं।"
-      }
-     },
-     {
-      "id": "hourglass",
-      "left": {
-       "en": "Hourglass",
-       "hi": "रेत घड़ी"
-      },
-      "right": {
-       "en": "Sand runs from the top half to the bottom half",
-       "hi": "रेत ऊपर वाले भाग से नीचे वाले भाग में गिरती है"
-      },
-      "why": {
-       "en": "When all the sand has fallen, a fixed time has passed.",
-       "hi": "सारी रेत गिरने पर एक तय समय बीत जाता है।"
-      }
-     },
-     {
-      "id": "pendulum",
-      "left": {
-       "en": "Pendulum clock",
-       "hi": "लोलक घड़ी"
-      },
-      "right": {
-       "en": "A swinging bob takes the same time for every swing",
-       "hi": "झूलता गोलक हर झूले में बराबर समय लेता है"
-      },
-      "why": {
-       "en": "Equal swings let the clock keep steady time.",
-       "hi": "बराबर झूलों से घड़ी समय ठीक रखती है।"
-      }
-     },
-     {
-      "id": "quartz",
-      "left": {
-       "en": "Quartz and atomic clocks",
-       "hi": "क्वार्ट्ज़ और परमाणु घड़ियाँ"
-      },
-      "right": {
-       "en": "Very fast, very regular vibrations keep time",
-       "hi": "बहुत तेज़, बहुत नियमित कंपन समय रखते हैं"
-      },
-      "why": {
-       "en": "Atomic clocks are so exact they lose hardly a second in millions of years.",
-       "hi": "परमाणु घड़ियाँ इतनी सटीक हैं कि लाखों वर्षों में मुश्किल से एक सेकंड का अंतर आता है।"
-      }
-     }
+    "mode": "ancient",
+    "clocks": [
+     "sundial",
+     "water",
+     "sand",
+     "candle",
+     "pendulum"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:sundial",
-     "expect": "matched:sundial",
+     "target": "run",
+     "expect": "steady",
      "say": {
-      "en": "Tap Sundial, then how it works.",
-      "hi": "'धूप घड़ी' पर टैप करो, फिर उस पर कि वह कैसे काम करती है।"
+      "en": "Press Run. The Sun moves across the sky. Watch the shadow on the sundial beside the stopwatch.",
+      "hi": "\"चलाओ\" दबाओ। सूरज आकाश में चलता है। स्टॉपवॉच के साथ धूप घड़ी पर छाया देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "clock:water",
+     "expect": "picked:water",
+     "say": {
+      "en": "Now pick the Water clock.",
+      "hi": "अब \"जल घड़ी\" चुनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does every clock need?",
-      "hi": "हर घड़ी को किस चीज़ की ज़रूरत होती है?"
+      "en": "The jar has equal marks, 5 minutes apart. Nobody refills the top pot. Compared with the stopwatch, what will the jar reading do?",
+      "hi": "जार पर 5-5 मिनट के बराबर निशान हैं। ऊपर का बर्तन कोई नहीं भरता। स्टॉपवॉच की तुलना में जार की पढ़ाई क्या करेगी?"
      },
      "options": [
       {
-       "id": "repeat",
-       "en": "Something that repeats in equal times",
-       "hi": "ऐसी चीज़ जो बराबर समय में दोहराई जाए"
+       "id": "behind",
+       "en": "Fall behind more and more",
+       "hi": "धीरे-धीरे और पीछे रह जाएगी"
       },
       {
-       "id": "battery",
-       "en": "A battery",
-       "hi": "एक बैटरी"
+       "id": "same",
+       "en": "Keep pace all the time",
+       "hi": "पूरे समय साथ-साथ चलेगी"
       },
       {
-       "id": "sun",
-       "en": "Sunlight",
-       "hi": "धूप"
+       "id": "ahead",
+       "en": "Run ahead more and more",
+       "hi": "धीरे-धीरे और आगे निकल जाएगी"
       }
      ],
-     "answer": "repeat"
+     "answer": "behind"
     },
     {
      "kind": "do",
-     "target": "left:ghatika",
-     "expect": "matched:ghatika",
+     "target": "run",
+     "expect": "slowed",
      "say": {
-      "en": "Match the water clock.",
-      "hi": "जल घड़ी को मिलाओ।"
+      "en": "Press Run. Watch the jet of water and the graph.",
+      "hi": "\"चलाओ\" दबाओ। पानी की धार और ग्राफ़ देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "clock:sand",
+     "expect": "picked:sand",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर 'जाँचो' दबाओ।"
+      "en": "Pick the Sand clock.",
+      "hi": "\"रेत घड़ी\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "steady",
+     "say": {
+      "en": "Press Run and compare its graph with the water clock.",
+      "hi": "\"चलाओ\" दबाओ और इसके ग्राफ़ की तुलना जल घड़ी से करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "clock:pendulum",
+     "expect": "picked:pendulum",
+     "say": {
+      "en": "Pick the Pendulum.",
+      "hi": "\"लोलक\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:length",
+     "expect": "moved:length",
+     "say": {
+      "en": "Move the Length of the string slider to make the string shorter or longer.",
+      "hi": "\"धागे की लंबाई\" वाला स्लाइडर खिसकाकर धागा छोटा या लंबा करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "run",
+     "expect": "steady",
+     "say": {
+      "en": "Press Run. Watch the bars: the time of each oscillation.",
+      "hi": "\"चलाओ\" दबाओ। पट्टियाँ देखो: हर दोलन का समय।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "People have always measured time with something that happens again and again in equal times: the Sun's shadow, water filling a bowl, falling sand, a swinging pendulum, a vibrating crystal. The more regular the repeat, the more exact the clock.",
-      "hi": "लोग हमेशा से किसी ऐसी चीज़ से समय मापते आए हैं जो बराबर समय में बार-बार होती है: सूर्य की छाया, कटोरे में भरता पानी, गिरती रेत, झूलता लोलक, कंपन करता क्रिस्टल। जितनी नियमित दोहराई, उतनी सटीक घड़ी।"
+      "en": "A clock needs something that changes at a steady rate or repeats in equal times. Sand falls through the neck at the same rate, so the sand clock stayed on the dashed line. In the water clock, less water on top pushes less, so the water flows slower and the reading falls behind, unless the top pot is kept full. A sundial keeps pace with the Sun but is useless at night or under clouds. A pendulum takes the same time for every oscillation, and a longer string takes longer: T = 2π√(L / g).",
+      "hi": "घड़ी को ऐसी चीज़ चाहिए जो एक-सी रफ़्तार से बदले या बराबर समय में दोहराई जाए। रेत गर्दन से एक-सी रफ़्तार से गिरती है, इसलिए रेत घड़ी टूटी रेखा पर रही। जल घड़ी में ऊपर कम पानी होने पर दबाव कम होता है, इसलिए पानी धीमा बहता है और पढ़ाई पीछे रह जाती है, जब तक ऊपर का बर्तन भरा न रखा जाए। धूप घड़ी सूरज के साथ चलती है, पर रात में या बादलों में बेकार है। लोलक हर दोलन में बराबर समय लेता है, और लंबा धागा ज़्यादा समय लेता है: T = 2π√(L / g)।"
      }
     },
     {
@@ -214,39 +189,119 @@
      "items": [
       {
        "q": {
-        "en": "Why can a sundial not be used at night?",
-        "hi": "धूप घड़ी रात में क्यों काम नहीं आती?"
+        "en": "Why did the water clock fall behind the stopwatch?",
+        "hi": "जल घड़ी स्टॉपवॉच से पीछे क्यों रह गई?"
        },
        "options": [
         {
-         "en": "It needs the Sun to cast a shadow",
-         "hi": "छाया बनने के लिए इसे सूर्य चाहिए"
+         "en": "As the level drops, the water pushes less and flows slower",
+         "hi": "स्तर गिरने पर पानी का दबाव कम होता है और वह धीमा बहता है"
         },
         {
-         "en": "Its stick falls down at night",
-         "hi": "रात को इसकी छड़ गिर जाती है"
+         "en": "The hole became bigger",
+         "hi": "छेद बड़ा हो गया"
+        },
+        {
+         "en": "The jar marks were not equal",
+         "hi": "जार के निशान बराबर नहीं थे"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "No sunlight, no shadow, so there is nothing to read.",
-        "hi": "धूप नहीं, तो छाया नहीं, और पढ़ने को कुछ नहीं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The stick stays in place; it is the shadow that is missing.",
-         "hi": "छड़ अपनी जगह रहती है; छाया ही नहीं बनती।"
+         "en": "The hole stays the same size. A bigger hole would make it run faster, not slower.",
+         "hi": "छेद का आकार वही रहता है। बड़ा छेद इसे तेज़ चलाता, धीमा नहीं।"
+        },
+        {
+         "en": "The marks were equal, 5 minutes apart. The water came in more slowly, not the marks.",
+         "hi": "निशान बराबर थे, 5-5 मिनट पर। पानी धीमे आया, निशानों में गड़बड़ी नहीं थी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The flow depends on how much water is above the hole. Less water, slower flow.",
+        "hi": "बहाव इस पर निर्भर है कि छेद के ऊपर कितना पानी है। कम पानी, धीमा बहाव।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which change makes one oscillation of a pendulum take longer?",
+        "hi": "किस बदलाव से लोलक के एक दोलन में ज़्यादा समय लगता है?"
+       },
+       "options": [
+        {
+         "en": "A longer string",
+         "hi": "लंबा धागा"
+        },
+        {
+         "en": "A bigger swing",
+         "hi": "बड़ा झूला"
+        },
+        {
+         "en": "Starting it with a harder push",
+         "hi": "ज़ोर से धक्का देकर शुरू करना"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "For small swings the time stays the same. Try the swing slider: the bars do not change.",
+         "hi": "छोटे झूलों में समय वही रहता है। झूले वाला स्लाइडर आज़माओ: पट्टियाँ नहीं बदलतीं।"
+        },
+        {
+         "en": "A harder push only makes the swing bigger, and that does not change the time.",
+         "hi": "ज़ोर का धक्का सिर्फ़ झूला बड़ा करता है, और उससे समय नहीं बदलता।"
+        }
+       ],
+       "why": {
+        "en": "The time period depends on the length of the string: T = 2π√(L / g).",
+        "hi": "आवर्तकाल धागे की लंबाई पर निर्भर है: T = 2π√(L / g)।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why could people not use a sundial to tell the time at night?",
+        "hi": "लोग रात में धूप घड़ी से समय क्यों नहीं जान सकते थे?"
+       },
+       "options": [
+        {
+         "en": "There is no sunlight, so there is no shadow",
+         "hi": "धूप नहीं होती, इसलिए छाया नहीं बनती"
+        },
+        {
+         "en": "The dial becomes too cold",
+         "hi": "डायल बहुत ठंडा हो जाता है"
+        },
+        {
+         "en": "The hour lines move at night",
+         "hi": "रात में घंटे की रेखाएँ खिसक जाती हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Cold does not matter. A sundial needs the shadow made by sunlight.",
+         "hi": "ठंड से फ़र्क़ नहीं पड़ता। धूप घड़ी को धूप से बनी छाया चाहिए।"
+        },
+        {
+         "en": "The lines are carved into the stone and never move. Only the shadow moves.",
+         "hi": "रेखाएँ पत्थर पर खुदी हैं और कभी नहीं खिसकतीं। सिर्फ़ छाया चलती है।"
+        }
+       ],
+       "why": {
+        "en": "A sundial reads the shadow of its gnomon, and there is no shadow without the Sun.",
+        "hi": "धूप घड़ी अपने शंकु की छाया पढ़ती है, और सूरज के बिना छाया नहीं होती।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and match once more. At home, make a simple water clock from a plastic bottle with a small hole, with an adult's help.",
-      "hi": "'फिर से शुरू' दबाओ और फिर मिलाओ। घर पर किसी बड़े की मदद से छोटे छेद वाली प्लास्टिक की बोतल से एक सरल जल घड़ी बनाओ।"
+      "en": "Try the Candle clock, then press \"A breeze blows\". Put clouds over the sundial. Make the pendulum swing bigger and check the bars. Keep the water clock's top pot full: is it steady now?",
+      "hi": "\"मोमबत्ती घड़ी\" आज़माओ, फिर \"हवा चलती है\" दबाओ। धूप घड़ी पर बादल लाओ। लोलक का झूला बड़ा करो और पट्टियाँ देखो। जल घड़ी का ऊपर का बर्तन भरा रखो: क्या अब ये एक-सी चलती है?"
      }
     }
    ]

@@ -64,242 +64,133 @@
   {
    "id": "c07-science-gecu1-ch02-sort-nature",
    "topic": "2.1",
-   "template": "sort",
+   "template": "beaker",
    "title": {
     "en": "Acidic, basic or neutral?",
     "hi": "अम्लीय, क्षारीय या उदासीन?"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "acid",
-      "label": {
-       "en": "Acidic",
-       "hi": "अम्लीय"
-      }
-     },
-     {
-      "id": "base",
-      "label": {
-       "en": "Basic",
-       "hi": "क्षारीय"
-      }
-     },
-     {
-      "id": "neutral",
-      "label": {
-       "en": "Neutral",
-       "hi": "उदासीन"
-      }
-     }
+    "items": [
+     "lemon",
+     "saltsol",
+     "soapsol",
+     "vinegar",
+     "sugarsol",
+     "limewater"
     ],
-    "cards": [
-     {
-      "id": "lemon",
-      "text": {
-       "en": "Lemon juice",
-       "hi": "नींबू का रस"
-      },
-      "bin": "acid",
-      "why": {
-       "en": "Lemon juice turns blue litmus red. It is acidic.",
-       "hi": "नींबू का रस नीले लिटमस को लाल करता है। यह अम्लीय है।"
-      }
-     },
-     {
-      "id": "vinegar",
-      "text": {
-       "en": "Vinegar (sirka)",
-       "hi": "सिरका"
-      },
-      "bin": "acid",
-      "why": {
-       "en": "Vinegar turns blue litmus red. It is acidic.",
-       "hi": "सिरका नीले लिटमस को लाल करता है। यह अम्लीय है।"
-      }
-     },
-     {
-      "id": "amla",
-      "text": {
-       "en": "Amla juice",
-       "hi": "आँवले का रस"
-      },
-      "bin": "acid",
-      "why": {
-       "en": "Amla juice turns blue litmus red, so it is acidic.",
-       "hi": "आँवले का रस नीले लिटमस को लाल करता है, इसलिए यह अम्लीय है।"
-      }
-     },
-     {
-      "id": "curd",
-      "text": {
-       "en": "Curd (dahi)",
-       "hi": "दही"
-      },
-      "bin": "acid",
-      "why": {
-       "en": "Curd turns blue litmus red. It is acidic.",
-       "hi": "दही नीले लिटमस को लाल करता है। यह अम्लीय है।"
-      }
-     },
-     {
-      "id": "imli",
-      "text": {
-       "en": "Tamarind (imli) water",
-       "hi": "इमली का पानी"
-      },
-      "bin": "acid",
-      "why": {
-       "en": "Tamarind water turns blue litmus red. It is acidic.",
-       "hi": "इमली का पानी नीले लिटमस को लाल करता है। यह अम्लीय है।"
-      }
-     },
-     {
-      "id": "soap",
-      "text": {
-       "en": "Soap solution",
-       "hi": "साबुन का घोल"
-      },
-      "bin": "base",
-      "why": {
-       "en": "Soap solution turns red litmus blue. It is basic.",
-       "hi": "साबुन का घोल लाल लिटमस को नीला करता है। यह क्षारीय है।"
-      }
-     },
-     {
-      "id": "soda",
-      "text": {
-       "en": "Baking soda solution",
-       "hi": "खाने के सोडे का घोल"
-      },
-      "bin": "base",
-      "why": {
-       "en": "Baking soda solution turns red litmus blue. It is basic.",
-       "hi": "खाने के सोडे का घोल लाल लिटमस को नीला करता है। यह क्षारीय है।"
-      }
-     },
-     {
-      "id": "lime",
-      "text": {
-       "en": "Lime water (chuna pani)",
-       "hi": "चूने का पानी"
-      },
-      "bin": "base",
-      "why": {
-       "en": "Lime water turns red litmus blue. It is basic.",
-       "hi": "चूने का पानी लाल लिटमस को नीला करता है। यह क्षारीय है।"
-      }
-     },
-     {
-      "id": "wsoda",
-      "text": {
-       "en": "Washing soda solution",
-       "hi": "कपड़े धोने के सोडे का घोल"
-      },
-      "bin": "base",
-      "why": {
-       "en": "Washing soda solution turns red litmus blue. It is basic.",
-       "hi": "कपड़े धोने के सोडे का घोल लाल लिटमस को नीला करता है। यह क्षारीय है।"
-      }
-     },
-     {
-      "id": "salt",
-      "text": {
-       "en": "Salt solution",
-       "hi": "नमक का घोल"
-      },
-      "bin": "neutral",
-      "why": {
-       "en": "Salt solution changes neither red nor blue litmus. It is neutral.",
-       "hi": "नमक का घोल न लाल लिटमस बदलता है, न नीला। यह उदासीन है।"
-      }
-     },
-     {
-      "id": "sugar",
-      "text": {
-       "en": "Sugar solution",
-       "hi": "चीनी का घोल"
-      },
-      "bin": "neutral",
-      "why": {
-       "en": "Sugar solution changes neither litmus. It is neutral.",
-       "hi": "चीनी का घोल किसी भी लिटमस को नहीं बदलता। यह उदासीन है।"
-      }
-     },
-     {
-      "id": "water",
-      "text": {
-       "en": "Pure (distilled) water",
-       "hi": "शुद्ध (आसुत) जल"
-      },
-      "bin": "neutral",
-      "why": {
-       "en": "Pure water changes neither litmus. It is neutral.",
-       "hi": "शुद्ध जल किसी भी लिटमस को नहीं बदलता। यह उदासीन है।"
-      }
-     }
-    ]
+    "start": [
+     "lemon"
+    ],
+    "tools": [
+     "ph"
+    ],
+    "hideEq": true
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:lemon",
-     "expect": "correct:lemon",
+     "target": "tool:ph",
+     "expect": "ph:2",
      "say": {
-      "en": "Tap the lemon juice card, then tap its group.",
-      "hi": "नींबू के रस वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "The beaker has lemon juice. Press the pH meter. Below 7 means acidic, 7 means neutral, above 7 means basic.",
+      "hi": "बीकर में नींबू का रस है। pH मीटर दबाओ। 7 से कम का मतलब अम्लीय, 7 का मतलब उदासीन, 7 से ज़्यादा का मतलब क्षारीय।"
      }
     },
     {
      "kind": "do",
-     "target": "card:soap",
-     "expect": "correct:soap",
+     "target": "clean",
+     "expect": "clean",
      "say": {
-      "en": "Now place the soap solution card.",
-      "hi": "अब साबुन के घोल वाला कार्ड सही समूह में रखो।"
+      "en": "Press Clean to empty the beaker.",
+      "hi": "बीकर ख़ाली करने के लिए \"साफ़ करो\" दबाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:saltsol",
+     "expect": "pick:saltsol",
+     "say": {
+      "en": "Pick up the salt solution.",
+      "hi": "नमक का घोल उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "beaker",
+     "expect": "add:saltsol",
+     "say": {
+      "en": "Pour it into the beaker.",
+      "hi": "इसे बीकर में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:ph",
+     "expect": "ph:7",
+     "say": {
+      "en": "Measure it with the pH meter.",
+      "hi": "pH मीटर से इसे मापो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Salt solution does not change red or blue litmus. Where does it go?",
-      "hi": "नमक का घोल न लाल लिटमस बदलता है, न नीला। यह कहाँ जाएगा?"
+      "en": "Now you will add soap solution to the salt solution. What will the pH meter show?",
+      "hi": "अब तुम नमक के घोल में साबुन का घोल डालोगे। pH मीटर क्या दिखाएगा?"
      },
      "options": [
       {
-       "id": "neutral",
-       "en": "Neutral",
-       "hi": "उदासीन"
+       "id": "base",
+       "en": "More than 7: basic",
+       "hi": "7 से ज़्यादा: क्षारीय"
       },
       {
        "id": "acid",
-       "en": "Acidic",
-       "hi": "अम्लीय"
+       "en": "Less than 7: acidic",
+       "hi": "7 से कम: अम्लीय"
       },
       {
-       "id": "base",
-       "en": "Basic",
-       "hi": "क्षारीय"
+       "id": "same",
+       "en": "Still 7: neutral",
+       "hi": "अब भी 7: उदासीन"
       }
      ],
-     "answer": "neutral"
+     "answer": "base"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "pick:soapsol",
+     "expect": "pick:soapsol",
      "say": {
-      "en": "Sort all the other cards, then press Check.",
-      "hi": "बाक़ी सारे कार्ड छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Pick up the soap solution.",
+      "hi": "साबुन का घोल उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "beaker",
+     "expect": "add:soapsol",
+     "say": {
+      "en": "Pour it in.",
+      "hi": "इसे डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:ph",
+     "expect": "ph:10",
+     "say": {
+      "en": "Measure the pH again.",
+      "hi": "pH फिर से मापो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Many sour things around us, like lemon, amla, curd and tamarind, are acidic. Soap, baking soda and lime water are basic; they often feel soapy. Salt water, sugar water and pure water are neutral. We never taste a substance to test it; we use an indicator such as litmus.",
-      "hi": "हमारे आसपास की कई खट्टी चीज़ें, जैसे नींबू, आँवला, दही और इमली, अम्लीय हैं। साबुन, खाने का सोडा और चूने का पानी क्षारीय हैं; छूने में ये अक्सर साबुन जैसे चिकने लगते हैं। नमक का पानी, चीनी का पानी और शुद्ध जल उदासीन हैं। किसी पदार्थ को परखने के लिए हम उसे कभी चखते नहीं; हम लिटमस जैसे सूचक का उपयोग करते हैं।"
+      "en": "Sour things like lemon juice and vinegar are acidic. Salt solution and sugar solution are neutral. Soap solution and lime water are basic; they feel soapy. Adding soap made the neutral salt solution basic. We never taste a substance to test it: we use an indicator, or a pH meter.",
+      "hi": "नींबू का रस और सिरका जैसी खट्टी चीज़ें अम्लीय होती हैं। नमक का घोल और चीनी का घोल उदासीन हैं। साबुन का घोल और चूने का पानी क्षारीय हैं; छूने में ये साबुन जैसे चिकने लगते हैं। साबुन डालने से उदासीन नमक का घोल क्षारीय हो गया। किसी पदार्थ को परखने के लिए हम उसे कभी चखते नहीं: हम सूचक या pH मीटर का उपयोग करते हैं।"
      }
     },
     {
@@ -307,10 +198,14 @@
      "items": [
       {
        "q": {
-        "en": "A liquid turns red litmus blue. What is it?",
-        "hi": "एक द्रव लाल लिटमस को नीला कर देता है। वह क्या है?"
+        "en": "A liquid shows pH 7 on the meter. What is it?",
+        "hi": "एक द्रव मीटर पर pH 7 दिखाता है। वह क्या है?"
        },
        "options": [
+        {
+         "en": "Neutral",
+         "hi": "उदासीन"
+        },
         {
          "en": "Acidic",
          "hi": "अम्लीय"
@@ -318,33 +213,29 @@
         {
          "en": "Basic",
          "hi": "क्षारीय"
-        },
-        {
-         "en": "Neutral",
-         "hi": "उदासीन"
         }
        ],
-       "answer": 1,
-       "why": {
-        "en": "Bases turn red litmus blue.",
-        "hi": "क्षारक लाल लिटमस को नीला करते हैं।"
-       },
+       "answer": 0,
        "wrong": [
-        {
-         "en": "Acids do the opposite: they turn blue litmus red.",
-         "hi": "अम्ल इसका उल्टा करते हैं: वे नीले लिटमस को लाल करते हैं।"
-        },
         "",
         {
-         "en": "A neutral liquid changes neither litmus colour.",
-         "hi": "उदासीन द्रव लिटमस का कोई रंग नहीं बदलता।"
+         "en": "Acidic liquids show less than 7, like lemon juice.",
+         "hi": "अम्लीय द्रव 7 से कम दिखाते हैं, जैसे नींबू का रस।"
+        },
+        {
+         "en": "Basic liquids show more than 7, like soap solution.",
+         "hi": "क्षारीय द्रव 7 से ज़्यादा दिखाते हैं, जैसे साबुन का घोल।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Exactly 7 means neither acidic nor basic: neutral, like salt solution.",
+        "hi": "ठीक 7 का मतलब न अम्लीय, न क्षारीय: उदासीन, जैसे नमक का घोल।"
+       }
       },
       {
        "q": {
-        "en": "Why should we not taste substances to find out if they are acidic?",
-        "hi": "यह जानने के लिए कि कोई पदार्थ अम्लीय है या नहीं, हमें उसे क्यों नहीं चखना चाहिए?"
+        "en": "Why should we never taste a substance to find out if it is acidic?",
+        "hi": "कोई पदार्थ अम्लीय है या नहीं, यह जानने के लिए हमें उसे कभी क्यों नहीं चखना चाहिए?"
        },
        "options": [
         {
@@ -353,29 +244,29 @@
         },
         {
          "en": "Taste always gives the right answer",
-         "hi": "स्वाद हमेशा सही उत्तर देता है"
+         "hi": "स्वाद हमेशा सही जवाब देता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Many lab substances are harmful. Indicators let us test safely.",
-        "hi": "लैब के कई पदार्थ हानिकारक होते हैं। सूचकों से हम सुरक्षित जाँच कर सकते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Taste is not safe and not reliable; many acids and bases are harmful to taste.",
-         "hi": "स्वाद न सुरक्षित है, न भरोसेमंद; कई अम्ल और क्षारक चखने पर हानि करते हैं।"
+         "en": "Taste is neither safe nor reliable. Many acids and bases are harmful.",
+         "hi": "स्वाद न सुरक्षित है, न भरोसेमंद। कई अम्ल और क्षारक हानिकारक होते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Indicators and pH meters let us test safely.",
+        "hi": "सूचक और pH मीटर से हम सुरक्षित जाँच कर सकते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort without mistakes. Which other things from your kitchen would you like to test with litmus?",
-      "hi": "'फिर से शुरू' दबाओ और बिना ग़लती छाँटो। अपनी रसोई की और कौन-सी चीज़ें तुम लिटमस से जाँचना चाहोगे?"
+      "en": "Clean the beaker and test vinegar, sugar solution and lime water one at a time. Sort them: acidic, neutral or basic?",
+      "hi": "बीकर साफ़ करो और सिरका, चीनी का घोल और चूने का पानी एक-एक करके परखो। इन्हें छाँटो: अम्लीय, उदासीन या क्षारीय?"
      }
     }
    ]

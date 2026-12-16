@@ -361,7 +361,7 @@
   {
    "id": "c07-science-gecu1-ch01-haldi-detective",
    "topic": "1.1",
-   "template": "scenario",
+   "template": "beaker",
    "title": {
     "en": "Think like a scientist: the haldi stain",
     "hi": "वैज्ञानिक की तरह सोचो: हल्दी का दाग़"
@@ -369,254 +369,99 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "home",
-    "role": {
-     "en": "A curious Class 7 student",
-     "hi": "कक्षा 7 की एक जिज्ञासु छात्रा"
-    },
-    "scenes": [
-     {
-      "id": "start",
-      "text": {
-       "en": "Riya spills dal on her white uniform. The haldi leaves a yellow stain. When her mother scrubs it with soap, the stain turns red! What should Riya do first?",
-       "hi": "रिया की सफ़ेद वर्दी पर दाल गिर जाती है। हल्दी से पीला दाग़ पड़ जाता है। माँ साबुन से रगड़ती हैं तो दाग़ लाल हो जाता है! रिया को सबसे पहले क्या करना चाहिए?"
-      },
-      "choices": [
-       {
-        "id": "ask",
-        "text": {
-         "en": "Ask: why did yellow turn red? Note what touched the stain.",
-         "hi": "पूछो: पीला लाल क्यों हुआ? लिखो कि दाग़ पर क्या-क्या लगा।"
-        },
-        "next": "guess",
-        "good": true,
-        "feedback": {
-         "en": "Good start. Scientists begin by observing carefully and asking why.",
-         "hi": "अच्छी शुरुआत। वैज्ञानिक ध्यान से देखकर 'क्यों' पूछने से शुरू करते हैं।"
-        }
-       },
-       {
-        "id": "magic",
-        "text": {
-         "en": "Say it is magic and forget it",
-         "hi": "कहो कि यह जादू है और भूल जाओ"
-        },
-        "next": "magicnext",
-        "feedback": {
-         "en": "Calling it magic stops the thinking. Every change has a cause we can find.",
-         "hi": "इसे जादू कहने से सोचना रुक जाता है। हर परिवर्तन का कोई कारण होता है जिसे हम खोज सकते हैं।"
-        }
-       },
-       {
-        "id": "read",
-        "text": {
-         "en": "Read one line about it and stop there",
-         "hi": "इस पर एक पंक्ति पढ़ो और वहीं रुक जाओ"
-        },
-        "next": "readnext",
-        "feedback": {
-         "en": "Reading helps, but a scientist also checks the idea for herself.",
-         "hi": "पढ़ना मदद करता है, पर वैज्ञानिक विचार को ख़ुद भी परखता है।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "magicnext",
-      "text": {
-       "en": "Her brother laughs and says, \"Soap is magic!\" Riya is not sure. What now?",
-       "hi": "उसका भाई हँसकर कहता है, \"साबुन जादू है!\" रिया को यक़ीन नहीं। अब क्या?"
-      },
-      "choices": [
-       {
-        "id": "test",
-        "text": {
-         "en": "Make a guess she can test",
-         "hi": "ऐसा अनुमान लगाओ जिसे परखा जा सके"
-        },
-        "next": "guess",
-        "good": true,
-        "feedback": {
-         "en": "Yes. A guess that can be tested is the next step.",
-         "hi": "हाँ। ऐसा अनुमान जिसे परखा जा सके, अगला क़दम है।"
-        }
-       },
-       {
-        "id": "giveup",
-        "text": {
-         "en": "Give up; it is too hard",
-         "hi": "छोड़ दो; यह बहुत मुश्किल है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "The question was a good one. Next time, try one small test.",
-         "hi": "सवाल अच्छा था। अगली बार एक छोटी-सी जाँच करके देखो।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "readnext",
-      "text": {
-       "en": "She reads that soap is a base. Is reading enough to be sure?",
-       "hi": "वह पढ़ती है कि साबुन एक क्षारक है। क्या पढ़ लेना पक्का जानने के लिए काफ़ी है?"
-      },
-      "choices": [
-       {
-        "id": "check",
-        "text": {
-         "en": "No. Test it with a small experiment",
-         "hi": "नहीं। एक छोटे प्रयोग से परखो"
-        },
-        "next": "guess",
-        "good": true,
-        "feedback": {
-         "en": "Right. Testing turns what you read into what you know.",
-         "hi": "सही। परखने से पढ़ी हुई बात जानी हुई बात बनती है।"
-        }
-       },
-       {
-        "id": "enough",
-        "text": {
-         "en": "Yes. Reading is always enough",
-         "hi": "हाँ। पढ़ना हमेशा काफ़ी है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Books can be checked. Scientists test ideas, even the ones they read.",
-         "hi": "किताबों की बात परखी जा सकती है। वैज्ञानिक पढ़े हुए विचार भी परखते हैं।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "guess",
-      "text": {
-       "en": "Riya guesses: \"Something in soap water changes the colour of haldi.\" How can she test it fairly?",
-       "hi": "रिया अनुमान लगाती है: \"साबुन के पानी में कुछ है जो हल्दी का रंग बदलता है।\" वह इसे ठीक से कैसे परखे?"
-      },
-      "choices": [
-       {
-        "id": "fair",
-        "text": {
-         "en": "Put soap water on one haldi spot and plain water on another",
-         "hi": "एक हल्दी के धब्बे पर साबुन का पानी और दूसरे पर सादा पानी डालो"
-        },
-        "next": "result",
-        "good": true,
-        "feedback": {
-         "en": "A fair test: only one thing is different, so she can tell what caused the change.",
-         "hi": "यह उचित जाँच है: सिर्फ़ एक चीज़ अलग है, इसलिए पता चलेगा कि बदलाव किससे हुआ।"
-        }
-       },
-       {
-        "id": "onlysoap",
-        "text": {
-         "en": "Put soap water on one haldi spot only",
-         "hi": "सिर्फ़ एक हल्दी के धब्बे पर साबुन का पानी डालो"
-        },
-        "next": "result",
-        "feedback": {
-         "en": "Without a spot with plain water to compare, she cannot be sure it was the soap and not just the water.",
-         "hi": "सादे पानी वाले धब्बे से तुलना के बिना वह पक्का नहीं कह सकती कि रंग साबुन से बदला, सिर्फ़ पानी से नहीं।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "result",
-      "text": {
-       "en": "The spot with soap water turns red. The spot with plain water stays yellow. What should Riya do next?",
-       "hi": "साबुन के पानी वाला धब्बा लाल हो जाता है। सादे पानी वाला धब्बा पीला रहता है। रिया आगे क्या करे?"
-      },
-      "choices": [
-       {
-        "id": "newq",
-        "text": {
-         "en": "Ask a new question: what do lemon juice and baking soda do to haldi?",
-         "hi": "नया सवाल पूछो: नींबू का रस और खाने का सोडा हल्दी पर क्या असर करते हैं?"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Wonderful. One answer led to a new question. That is how science grows.",
-         "hi": "बहुत बढ़िया। एक उत्तर से नया सवाल निकला। विज्ञान ऐसे ही आगे बढ़ता है।"
-        }
-       },
-       {
-        "id": "done",
-        "text": {
-         "en": "Decide she now knows everything about haldi",
-         "hi": "मान लो कि अब उसे हल्दी के बारे में सब पता है"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "She found out one thing. There is always more to explore.",
-         "hi": "उसने एक बात जानी। खोजने को हमेशा और भी बहुत कुछ होता है।"
-        }
-       }
-      ]
-     }
-    ]
+    "items": [
+     "turmeric",
+     "water",
+     "soapsol",
+     "lemon"
+    ],
+    "hideEq": true
    },
    "steps": [
     {
      "kind": "do",
-     "target": "choice:start:ask",
-     "expect": "chose:ask",
+     "target": "pick:turmeric",
+     "expect": "pick:turmeric",
      "say": {
-      "en": "Choose what Riya should do first: ask why.",
-      "hi": "चुनो कि रिया पहले क्या करे: 'क्यों' पूछे।"
+      "en": "Some dal spilt on Riya's white uniform and left a yellow haldi stain. When it was scrubbed with soap, the stain turned red! Let us find out why. Pick up the turmeric (haldi) solution.",
+      "hi": "रिया की सफ़ेद वर्दी पर दाल गिरी और हल्दी का पीला दाग़ लग गया। साबुन से रगड़ा तो दाग़ लाल हो गया! चलो पता करें क्यों। हल्दी का घोल उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "beaker",
+     "expect": "add:turmeric",
+     "say": {
+      "en": "Pour it into the beaker. This is our haldi stain.",
+      "hi": "इसे बीकर में डालो। यही हमारा हल्दी का दाग़ है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pick:water",
+     "expect": "pick:water",
+     "say": {
+      "en": "A fair test changes one thing at a time. First try plain water: pick up the water.",
+      "hi": "उचित जाँच में एक बार में एक ही चीज़ बदलते हैं। पहले सादा पानी आज़माओ: पानी उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "beaker",
+     "expect": "add:water",
+     "say": {
+      "en": "Pour the water in. Does the colour change?",
+      "hi": "पानी डालो। क्या रंग बदलता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Riya wants to test her guess. Which test will tell her the most?",
-      "hi": "रिया अपना अनुमान परखना चाहती है। कौन-सी जाँच उसे सबसे ज़्यादा बताएगी?"
+      "en": "Plain water did not change the colour. What will happen when you add soap solution?",
+      "hi": "सादे पानी से रंग नहीं बदला। साबुन का घोल डालने पर क्या होगा?"
      },
      "options": [
       {
-       "id": "two",
-       "en": "Two spots: one with soap water, one with plain water",
-       "hi": "दो धब्बे: एक पर साबुन का पानी, एक पर सादा पानी"
+       "id": "red",
+       "en": "It turns reddish-brown",
+       "hi": "ये लाल-भूरा हो जाएगा"
       },
       {
-       "id": "one",
-       "en": "One spot with soap water only",
-       "hi": "सिर्फ़ एक धब्बा, साबुन के पानी के साथ"
+       "id": "yellow",
+       "en": "It stays yellow",
+       "hi": "ये पीला ही रहेगा"
       },
       {
-       "id": "none",
-       "en": "No test; just think hard",
-       "hi": "कोई जाँच नहीं; बस ख़ूब सोचो"
+       "id": "clear",
+       "en": "The colour washes away",
+       "hi": "रंग धुलकर चला जाएगा"
       }
      ],
-     "answer": "two"
+     "answer": "red"
     },
     {
      "kind": "do",
-     "target": "choice:guess:fair",
-     "expect": "chose:fair",
+     "target": "pick:soapsol",
+     "expect": "pick:soapsol",
      "say": {
-      "en": "Pick the fair test with two spots.",
-      "hi": "दो धब्बों वाली उचित जाँच चुनो।"
+      "en": "Pick up the soap solution.",
+      "hi": "साबुन का घोल उठाओ।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:result:newq",
-     "expect": "chose:newq",
+     "target": "beaker",
+     "expect": "add:soapsol",
      "say": {
-      "en": "Choose what a scientist would do after the result.",
-      "hi": "चुनो कि परिणाम के बाद वैज्ञानिक क्या करेगा।"
+      "en": "Pour it in and watch the colour.",
+      "hi": "इसे डालो और रंग देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Riya observed, asked why, made a guess and tested it fairly. Only one thing was different between the two spots, so the soap water must have changed the colour. Then she asked a new question. Science is not a list of facts; it is this way of finding out.",
-      "hi": "रिया ने देखा, 'क्यों' पूछा, अनुमान लगाया और उसे उचित ढंग से परखा। दोनों धब्बों में सिर्फ़ एक चीज़ अलग थी, इसलिए रंग साबुन के पानी से ही बदला। फिर उसने नया सवाल पूछा। विज्ञान तथ्यों की सूची नहीं; यह खोजने का यही तरीक़ा है।"
+      "en": "Water alone did not change the haldi, but soap solution turned it reddish-brown. Only one thing was different, so the soap caused the change. Soap is a base, and turmeric turns reddish-brown in a base. Turmeric is an indicator: its colour tells us about the substance. A scientist observes, asks why, makes a guess and tests it fairly.",
+      "hi": "सिर्फ़ पानी से हल्दी का रंग नहीं बदला, पर साबुन के घोल ने उसे लाल-भूरा कर दिया। सिर्फ़ एक ही चीज़ अलग थी, इसलिए बदलाव साबुन से हुआ। साबुन क्षारक है, और हल्दी क्षारक में लाल-भूरी हो जाती है। हल्दी एक सूचक है: उसका रंग हमें पदार्थ के बारे में बताता है। वैज्ञानिक ध्यान से देखता है, \"क्यों\" पूछता है, अनुमान लगाता है और उसे उचित तरीक़े से परखता है।"
      }
     },
     {
@@ -624,75 +469,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did Riya also use a spot with plain water?",
-        "hi": "रिया ने सादे पानी वाला धब्बा भी क्यों रखा?"
+        "en": "Why did we add plain water before soap?",
+        "hi": "हमने साबुन से पहले सादा पानी क्यों डाला?"
        },
        "options": [
         {
-         "en": "To compare, so she knows what caused the change",
-         "hi": "तुलना के लिए, ताकि पता चले कि बदलाव किससे हुआ"
+         "en": "To check that water alone does not change the colour",
+         "hi": "यह जाँचने के लिए कि सिर्फ़ पानी से रंग नहीं बदलता"
         },
         {
-         "en": "To make the stain go away",
-         "hi": "दाग़ मिटाने के लिए"
+         "en": "To make the beaker fuller",
+         "hi": "बीकर ज़्यादा भरने के लिए"
         },
         {
-         "en": "Because plain water turns haldi red",
-         "hi": "क्योंकि सादा पानी हल्दी को लाल करता है"
+         "en": "Because soap needs water to turn red",
+         "hi": "क्योंकि साबुन को लाल होने के लिए पानी चाहिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The plain-water spot is the comparison. If only the soap spot changes, the soap caused it.",
-        "hi": "सादे पानी वाला धब्बा तुलना के लिए है। अगर सिर्फ़ साबुन वाला धब्बा बदले, तो कारण साबुन है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The test was to find a cause, not to clean the cloth.",
-         "hi": "जाँच कारण खोजने के लिए थी, कपड़ा साफ़ करने के लिए नहीं।"
+         "en": "How full the beaker is does not matter. The water was there to compare.",
+         "hi": "बीकर कितना भरा है, इससे फ़र्क़ नहीं पड़ता। पानी तुलना के लिए था।"
         },
         {
-         "en": "The plain-water spot stayed yellow, so water alone does not turn it red.",
-         "hi": "सादे पानी वाला धब्बा पीला ही रहा, इसलिए अकेला पानी उसे लाल नहीं करता।"
+         "en": "Soap itself does not turn red; the haldi changes colour. The water showed that water alone does nothing.",
+         "hi": "साबुन ख़ुद लाल नहीं होता; हल्दी का रंग बदलता है। पानी ने दिखाया कि सिर्फ़ पानी कुछ नहीं करता।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A fair test changes one thing at a time, so we can say what caused the change.",
+        "hi": "उचित जाँच में एक बार में एक चीज़ बदलती है, ताकि बता सकें कि बदलाव किससे हुआ।"
+       }
       },
       {
        "q": {
-        "en": "After an answer, what does a scientist often find?",
-        "hi": "उत्तर मिलने के बाद वैज्ञानिक को अक्सर क्या मिलता है?"
+        "en": "A drop of lemon juice falls on a haldi stain. What will you see?",
+        "hi": "हल्दी के दाग़ पर नींबू के रस की एक बूँद गिरती है। तुम्हें क्या दिखेगा?"
        },
        "options": [
         {
-         "en": "Nothing more to ask",
-         "hi": "पूछने को और कुछ नहीं"
+         "en": "It stays yellow",
+         "hi": "दाग़ पीला ही रहेगा"
         },
         {
-         "en": "A new question",
-         "hi": "एक नया सवाल"
+         "en": "It turns reddish-brown",
+         "hi": "दाग़ लाल-भूरा हो जाएगा"
+        },
+        {
+         "en": "It turns blue",
+         "hi": "दाग़ नीला हो जाएगा"
         }
        ],
-       "answer": 1,
-       "why": {
-        "en": "Each answer opens new questions, like whether lemon juice changes haldi too.",
-        "hi": "हर उत्तर नए सवाल खोलता है, जैसे क्या नींबू का रस भी हल्दी का रंग बदलता है।"
-       },
+       "answer": 0,
        "wrong": [
+        "",
         {
-         "en": "Science never really ends; even old answers get tested again.",
-         "hi": "विज्ञान कभी सच में ख़त्म नहीं होता; पुराने उत्तर भी फिर से परखे जाते हैं।"
+         "en": "Turmeric turns reddish-brown only in a base. Lemon juice is acidic.",
+         "hi": "हल्दी सिर्फ़ क्षारक में लाल-भूरी होती है। नींबू का रस अम्लीय है।"
         },
-        ""
-       ]
+        {
+         "en": "Turmeric is never blue. It is yellow, or reddish-brown in a base.",
+         "hi": "हल्दी कभी नीली नहीं होती। ये पीली रहती है, या क्षारक में लाल-भूरी।"
+        }
+       ],
+       "why": {
+        "en": "Lemon juice is not a base, so the haldi stays yellow.",
+        "hi": "नींबू का रस क्षारक नहीं है, इसलिए हल्दी पीली रहती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Play again and try the other choices. See what happens when Riya says it is magic, or stops after reading.",
-      "hi": "फिर से खेलो और दूसरे विकल्प चुनकर देखो। देखो जब रिया इसे जादू कहे या पढ़कर रुक जाए, तो क्या होता है।"
+      "en": "Press Clean. Put turmeric solution in again and test lemon juice. Does Riya's new question have an answer now?",
+      "hi": "\"साफ़ करो\" दबाओ। फिर से हल्दी का घोल डालो और नींबू का रस परखो। क्या अब रिया के नए सवाल का जवाब मिला?"
      }
     }
    ]
