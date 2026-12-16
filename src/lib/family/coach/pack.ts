@@ -18,11 +18,11 @@ type Db = { query: (sql: string, params?: unknown[]) => Promise<{ rows: Record<s
 
 export type CoachPack = { brain: string | null; candidates: Candidate[]; approved: Set<string> };
 
-// Practised enough to judge (3 answers), not mastered, and under 70% right: what the child finds hard. Never a label.
+// Practised enough to judge (WEAK_MIN_ANSWERS answers), not mastered, and under WEAK_BELOW_SHARE right: what the child finds hard. Never a label.
 export const WEAK_MIN_ANSWERS = 3;
 export const WEAK_BELOW_SHARE = 0.7;
 const LIST_MAX = 10;
-// The child's published book, one row a topic with its chapter and topic place ($3 board, $4 class).
+// The child's published book, one row a topic with its chapter and topic place (third parameter the board, fourth the class).
 const BOOK = `select distinct on (v.subject, t.topic_key) v.subject, t.topic_key, c.position as chapter_at, t.position as topic_at
     from content.topics t join content.chapters c on c.chapter_id = t.chapter_id
     join content.syllabus_versions v on v.version_id = t.version_id
