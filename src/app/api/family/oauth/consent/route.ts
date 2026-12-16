@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { emailSenderFromEnv, noReplyFromAddress } from '@/lib/email/sender';
 import { listChildren } from '@/lib/family/children';
@@ -71,6 +72,7 @@ async function tellConnected(to: string, lang: Lang, client: string, origin: str
     subject,
     text: `${lead}\n\n${notYou}\n${url}`,
     html: `<p>${esc(lead)}</p><p>${esc(notYou)}</p><p><a href="${esc(url)}">${esc(url)}</a></p>`,
-    idempotencyKey: `family_assistant_connected:${to}:${client}:${new Date().toISOString().slice(0, 16)}`,
+    // The key names no address: a hash of the recipient, the assistant and the minute.
+    idempotencyKey: `family_assistant_connected:${createHash('sha256').update(`${to}|${client}|${new Date().toISOString().slice(0, 16)}`).digest('hex').slice(0, 32)}`,
   });
 }
