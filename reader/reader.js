@@ -494,6 +494,15 @@
       <label class="sr" for="ta-${esc(id)}">${esc(t(U.writeHere))}</label><textarea id="ta-${esc(id)}" data-ta="${esc(id)}" placeholder="${esc(t(U.writeHere))}">${esc(st.text || '')}</textarea>
       ${st.shown ? `<div class="answer"><b>${esc(t(U.model))}:</b> <span ${L()}>${rt(it.model)}</span></div><div class="rubric"><p class="mini">${esc(t(U.tick))}</p>${it.rubric.map((r, i) => `<label><input type="checkbox" data-rub="${esc(id)}" data-i="${i}" ${st.ticks && st.ticks[i] ? 'checked' : ''}><span ${L()}>${rt(r)}</span></label>`).join('')}</div>` : `<div class="row"><button type="button" class="btn" data-model="${esc(id)}">${esc(t(U.showModel))}</button></div>`}</div>`;
   }
+  // The chosen option of each choice item (and each case part) of a check: numbers only, never a written answer.
+  function checkAnswers(c) {
+    const out = [];
+    c.items.forEach((it) => {
+      if (it.type === 'mcq' || it.type === 'ar') out.push({ id: it.id, choice: S.answers[`${c.ns}:${it.id}`] });
+      else if (it.type === 'case') it.parts.forEach((p, i) => out.push({ id: `${it.id}#${i}`, choice: S.answers[`${c.ns}:${it.id}#${i}`] }));
+    });
+    return out.filter((a) => Number.isInteger(a.choice));
+  }
   function itemScore(it, ns) {
     const id = `${ns}:${it.id}`;
     if (it.type === 'mcq' || it.type === 'ar') return { got: S.answers[id] === it.answer ? 1 : 0, of: 1, done: S.answers[id] != null };
@@ -811,6 +820,9 @@
     const got = scores.reduce((a, s) => a + s.got, 0);
     let res = '';
     if (finished) {
+      // The library link (docs/50 §1a): framed in the Family app, the finished check's chosen options go to the app once,
+      // which has the server score them from this chapter's file and keep them as the child's checked answers.
+      if (S.host && !c.sent) { c.sent = true; post({ type: 'checked', chapter: S.ch.chapter_key, topic: tp.id, answers: checkAnswers(c) }); }
       const ok = got >= tp.check.pass;
       if ((foundation || ok) && !passed(tp.id)) { P().passed[tp.id] = Date.now(); save(); }
       const message = foundation ? U.formativeDone : (ok ? U.passed : U.again);
