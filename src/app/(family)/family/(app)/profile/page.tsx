@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { LinkRow } from '@/components/family/ui/LinkRow';
+import { isPrePrimary } from '@/lib/family/children';
 import { classText } from '@/lib/family/fill';
 import { firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { t, type MessageKey } from '@/lib/i18n';
@@ -31,6 +32,11 @@ export default async function FamilyProfilePage() {
           <LinkRow href="/family/settings" icon="pencil" data-settings-link="">
             {t(lang, 'fam.w19.settings.title')}
           </LinkRow>
+          {!isPrePrimary(child.classLevel) && (
+            <LinkRow href="/family/assistant" icon="sparkle" data-student-assistant-link="">
+              {t(lang, 'fam.mcp.student.open')}
+            </LinkRow>
+          )}
           <LinkRow href="/family/notifications" icon="bell">
             {t(lang, 'fam.notify.center.title')}
           </LinkRow>

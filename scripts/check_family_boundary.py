@@ -67,6 +67,7 @@ FAMILY_DOORS = {
         "src/app/api/family/mcp/route.ts",
         "src/app/(family)/family/(app)/connect-assistant/page.tsx",
         "src/app/(family)/family/(app)/parent/assistants/page.tsx",
+        "src/app/(family)/family/(app)/assistant/page.tsx",
     },
     "@/lib/mcp/family-server": {"src/app/api/family/mcp/route.ts"},
     "@/lib/mcp/assistant-names": {"src/components/family/assistants/FamilyAssistantsSection.tsx", "src/app/(family)/family/(app)/parent/page.tsx"},

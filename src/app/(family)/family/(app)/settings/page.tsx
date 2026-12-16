@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { LanguageSwitch } from '@/components/family/LanguageSwitch';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { Mascot } from '@/components/family/mascot/Mascot';
+import { Layer } from '@/components/family/settings/Layer';
 import { SettingsForm } from '@/components/family/settings/SettingsForm';
 import { loadChildSettings } from '@/lib/family/child-settings';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
@@ -19,7 +20,7 @@ const KEYS: MessageKey[] = [
   'fam.w19.settings.speed', 'fam.w19.settings.slow', 'fam.w19.settings.normal', 'fam.w19.settings.saved',
   'fam.w23.settings.readingTitle', 'fam.w23.settings.wordHelp', 'fam.w23.settings.wordHelpNote', 'fam.w23.settings.tapToRead', 'fam.w23.settings.tapToReadNote',
   'fam.w23.settings.autoScroll', 'fam.w23.settings.autoScrollNote', 'fam.w23.settings.meaningLang', 'fam.w23.settings.meaningLangNote', 'fam.w23.settings.meaningLangApp',
-  'fam.err.network', 'fam.err.not_signed_in', 'fam.lang.label', 'fam.lang.en', 'fam.lang.hi',
+  'fam.notify.on', 'fam.notify.off', 'fam.err.network', 'fam.err.not_signed_in', 'fam.lang.label', 'fam.lang.en', 'fam.lang.hi',
 ];
 
 export default async function FamilySettingsPage() {
@@ -39,13 +40,17 @@ export default async function FamilySettingsPage() {
           <Mascot id="settings" className="h-20 w-24 shrink-0" />
           <p className="text-base font-semibold text-ink">{t(lang, 'fam.w19.settings.lead')}</p>
         </section>
-        <SettingsForm initial={settings} w={w} />
-        <section aria-labelledby="fam-set-lang" className="fam-card fam-section fam-rise bg-white" style={{ ['--d' as string]: '120ms' } as React.CSSProperties}>
-          <h2 id="fam-set-lang" className="fam-h2 text-ink">
-            {t(lang, 'fam.lang.label')}
-          </h2>
-          <LanguageSwitch lang={lang} w={w} />
-        </section>
+        <SettingsForm
+          initial={settings}
+          w={w}
+          after={
+            <Layer id="fam-set-lang" title={t(lang, 'fam.lang.label')} icon="me" tone="butter" index={3}>
+              <div className="py-3">
+                <LanguageSwitch lang={lang} w={w} />
+              </div>
+            </Layer>
+          }
+        />
       </main>
     </div>
   );

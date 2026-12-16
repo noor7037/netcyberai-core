@@ -262,11 +262,14 @@ export const FAMILY_SCREENS = [
   // W6-F (docs/38 §6), C506: the parent area is four tabs (Home, Children, School, Me); the hash opens one (privacy has its own screens below).
   // docs/51 (C635): the parent's assistant card with one connection, and the connect page an assistant opens. The
   // parents' switch and a made-up assistant are put in for these screens only, then taken out.
+  ['full', 'family-student-assistant', '/family/assistant', { langs: ['en', 'hi'], settle: '[data-student-assistant] [data-mcp-address]', prep: FAMILY_MCP_ON, reset: FAMILY_MCP_OFF }],
   ['full', 'family-parent-assistants', '/family/parent/assistants', { parent: true, langs: ['en', 'hi'], settle: '[data-family-assistants] [data-mcp-grant]', prep: `${FAMILY_MCP_ON} insert into mcp_family_grants (grant_id, account_id, child_id, client_id, client_name, scope, expires_at, last_used_at) values ('f0000000-0000-4000-8000-00000000c635', 'f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', '${FAMILY_MCP_CLIENT}', 'Claude', 'read', now() + interval '30 days', now() - interval '2 hours');`, reset: FAMILY_MCP_OFF }],
   ['full', 'family-connect-assistant', `/family/connect-assistant?${FAMILY_MCP_QUERY}`, { parent: true, langs: ['en', 'hi'], settle: '[data-family-connect]', prep: FAMILY_MCP_ON, reset: FAMILY_MCP_OFF }],
   ['full', 'family-parent-area-children', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden])' }],
   ['full', 'family-parent-area-school', '/family/parent#school', { parent: true, settle: '[data-parent-panel="school"]:not([hidden])' }],
   ['full', 'family-parent-area-learning', '/family/parent#learning', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])' }],
+  ['full', 'family-me-redesign', '/family/parent#me', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])', steps: [{ tap: '#fam-parent-row-autoplay' }, { tap: '#fam-parent-row-privacy' }, { tap: '#fam-parent-row-syllabus' }] }],
+  ['full', 'family-children-style', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden]) [data-parent-views]', steps: [{ tap: '[data-parent-panel="children"] [data-parent-view="settings"]' }, { tap: '#fam-parent-row-manage' }, { tap: '[data-child-edit]', wait: '[data-child-style]' }, { scroll: '[data-child-style]' }] }],
   ['full', 'family-parent-area-account', '/family/parent#account', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])' }],
   // S3 (C376): asking for a chapter and the source choice, in the parent area; Study lists the requests with their badges.
   ['full', 'family-parent-chapter-request', '/family/parent#learning', { parent: true, settle: '[data-chapter-request] [data-request-list]' }],
@@ -379,7 +382,7 @@ export const FAMILY_SCREENS = [
   ['full', 'family-draw-list-lkg', '/family/draw', { prep: `update family.children set class_level = -1 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`, reset: CLASS_PUT_BACK, settle: '[data-draw-templates]' }],
   ['full', 'family-draw-list-class4', '/family/draw', { prep: `update family.children set class_level = 4 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`, reset: CLASS_PUT_BACK, settle: '[data-draw-templates]' }],
   ['full', 'family-draw-list-class5', '/family/draw', { prep: `update family.children set class_level = 5 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`, reset: CLASS_PUT_BACK, settle: '[data-draw-templates]' }],
-  ['full', 'family-tutor-vault', '/family/parent/vault', { parent: true, settle: '[data-vault-conversation]' }],
+  ['full', 'family-tutor-vault', '/family/parent/vault', { parent: true, settle: '[data-vault-bars]', steps: [{ tap: '[data-vault-subject] summary', wait: '[data-vault-subject][open] [data-vault-conversation]' }] }],
   // W10 (C411), W10-4 (C413): a follow-up typed with the Mathematics tab selected, about photosynthesis: the server keeps
   // it in Science, the feed says "Moved to Science" above the answer and the subject tab follows to Science.
   // Then the parent area right after a child's class is saved: the "Saved" line (Asha is put back in Class 7 after).

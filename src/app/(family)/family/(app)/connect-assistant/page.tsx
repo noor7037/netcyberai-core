@@ -11,7 +11,7 @@ import { checkAuthorize, parentsOpen, publicOrigin } from '@/lib/mcp/family-oaut
 
 // A parent connecting an assistant to TopperRoot (docs/51 §8; C615, C633, C635). The assistant's request is checked
 // here from its own words (registered assistant, exact return address, PKCE, this site's family MCP address); a bad
-// request is shown, never sent back. The parent's phone only; a child's phone never connects an assistant.
+// request is shown, never sent back. On a child's own phone only that child can be connected, with the parent's PIN (C641).
 export const dynamic = 'force-dynamic';
 
 export default async function ConnectAssistantPage({ searchParams }: { searchParams: Record<string, string | string[] | undefined> }) {
@@ -27,13 +27,14 @@ export default async function ConnectAssistantPage({ searchParams }: { searchPar
     </div>
   );
   const note = (text: string) => frame(<p className="text-base text-slate">{text}</p>);
-  if (page.session.device) return note(w['fam.mcp.connect.childPhone']);
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(searchParams)) if (typeof v === 'string') q.set(k, v);
   const check = await checkAuthorize(q, publicOrigin(headers()));
   if (!check.ok || check.request.audience !== 'family') return note(w['fam.mcp.connect.bad']);
   if (!(await parentsOpen())) return note(w['fam.mcp.off']);
-  const children = page.children.filter((c) => !isPrePrimary(c.classLevel)).map((c) => ({ childId: c.childId, firstName: c.firstName }));
+  // A child's own phone (C641) connects only that child, and still needs the parent's PIN typed on this screen.
+  const device = page.session.device;
+  const children = page.children.filter((c) => !isPrePrimary(c.classLevel) && (!device || c.childId === device.childId)).map((c) => ({ childId: c.childId, firstName: c.firstName }));
   if (children.length === 0) return note(w['fam.mcp.connect.noChildren']);
-  return frame(<ConnectAssistantCard w={w} client={check.request.client.clientName} children={children} query={q.toString()} />);
+  return frame(<ConnectAssistantCard w={w} client={check.request.client.clientName} children={children} query={q.toString()} parentHere={Boolean(device)} />);
 }

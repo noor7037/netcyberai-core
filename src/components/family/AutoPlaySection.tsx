@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Words } from '@/lib/family/fill';
 import { errorWords, familyApi } from './client';
+import { Switch } from './settings/Switch';
 
 // v21: the parent's switch, one per child: the tutor reads a fresh answer aloud by itself (on by default, every class).
 // Saved at once (PATCH /api/family/children/[childId]/settings); a failed save puts the switch back and says so. A real
@@ -27,30 +28,18 @@ export function AutoPlaySection({ w, children }: { w: Words; children: AutoPlayC
   };
   if (children.length === 0) return null;
   return (
-    <section data-autoplay-section aria-labelledby="fam-autoplay" className="fam-card flex flex-col gap-3 bg-white p-4">
-      <h2 id="fam-autoplay" className="text-base font-extrabold text-ink">
+    <section data-autoplay-section aria-labelledby="fam-autoplay" className="flex flex-col gap-3">
+      <h2 id="fam-autoplay" className="sr-only">
         {w['fam.parent.autoPlay.title']}
       </h2>
       <p className="text-sm text-slate">{w['fam.parent.autoPlay.lead']}</p>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col divide-y divide-slate/10">
         {children.map((c) => (
-          <li key={c.childId} className="flex items-center justify-between gap-4 rounded-xl bg-off-white px-4 py-3">
+          <li key={c.childId} className="flex items-center justify-between gap-4 py-1">
             <span id={`fam-autoplay-${c.childId}`} className="min-w-0 break-words text-base font-bold text-ink">
               {c.firstName}
             </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={on[c.childId]}
-              aria-labelledby={`fam-autoplay-${c.childId}`}
-              data-autoplay-child={c.childId}
-              onClick={() => void flip(c.childId)}
-              className="fam-press flex min-h-[44px] min-w-[64px] shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <span aria-hidden="true" className={`relative block h-8 w-14 rounded-full transition-colors motion-reduce:transition-none ${on[c.childId] ? 'bg-lesson-lilac-deep' : 'bg-slate/30'}`}>
-                <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-md transition-[left] motion-reduce:transition-none ${on[c.childId] ? 'left-7' : 'left-1'}`} />
-              </span>
-            </button>
+            <Switch checked={on[c.childId]} labelledBy={`fam-autoplay-${c.childId}`} data={{ 'data-autoplay-child': c.childId }} onWord={w['fam.notify.on']} offWord={w['fam.notify.off']} tone="sky" onToggle={() => void flip(c.childId)} />
           </li>
         ))}
       </ul>
