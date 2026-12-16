@@ -6,12 +6,24 @@ disagree, the storage design and the slice plan. **How to work:** the agreed rul
 This is a document, not a PR. No code changes until slice 2 is agreed. It was read against `main` at 8eaf0450
 (PRs up to #520) and the TEST database (`unodnyyfqhxrbusbkite`) on 2026-12-15. Production was not read.
 
+> **Correction, 2026-12-16 (build lead).** This audit missed the chapter reader. Since 9 November, `main` has served a
+> library of its own: **13 books, 189 chapters** (Classes 1, 2, 3 and 10) in English and Hindi, as files in
+> `reader/content/` with labs from `labs/defs/`, approved by the PR that merges them (C491) and read by signed-in
+> families only. Class 10 Science chapter 9 is there in full: 9 topics, 8 check items each, a 20-item chapter test.
+> So the library is **not** empty, and its format is the reader's (`reader/CONTRACT.md`). The founder agreed on
+> 2026-12-16: **no new library table** (no `content.lessons`), one format, and a **library link** instead (§1a). The
+> uncommitted lesson-format-v2 files and "topic packs" on the founder's machine predate the reader and are not brought
+> in (kept in a backup). Sections 0, 1.2, 3.1, 4 and 5 below are corrected in place; the storage zones are in
+> `docs/53_CONTENT_STORAGE_PLAN.md`.
+
 ---
 
 ## 0. In one paragraph (for Noor)
 
-The app can already teach from a checked library, and it already keeps every AI-made answer for review. But **the
-library is empty**. On TEST, 0 lessons are checked and 0 chapters are published. Since Slice 0 (C610), a child who asks
+The app can already teach from a checked library, and it already keeps every AI-made answer for review. **The library
+is the chapter reader's books** (189 chapters, Classes 1, 2, 3 and 10; see the correction above). What was missing is the
+link from that library to the rest of the app: the server did not know a child's answers in the reader, and the coach
+could not count reader topics as approved (§1a). For topics outside those books, on TEST 0 cards are checked. Since Slice 0 (C610), a child who asks
 about a topic that has no checked lesson and no book text gets "no lesson yet". **We also do not record that the child
 asked**, so we cannot tell which topics to make first. The first job is therefore to count what children ask for
 (names and words are never kept), then fill the library topic by topic, with a person approving each one. MCP is not in
@@ -33,7 +45,7 @@ TopperRoot because it was built only for school staff. The parent version is agr
 | Tutor, memory, voice, Slice 0, staff MCP and its connect screens | **Right.** | `src/lib/family/resolver.ts`, `voice-out.ts`, `src/components/mcp/*` |
 | **Missed: the library-first path already exists.** | `content.responses` is a topic-level card store keyed by board, class, subject, topic key, language and style. It already records provenance (`provider`, `model`, `prompt_version`, `schema_version`, `prepared_by`), a status of `ai_made` or `checked` (with `checked_by` and `checked_at`), and an `asks` counter. The resolver serves a checked card before any model is called. Every complete AI answer is saved as `ai_made` for Control's queue, most-asked first. | `resolver.ts:178-200` (`libraryEvents`), `resolver.ts:928-940`, `content.count_waiting_ask` (Slice 0) |
 | **Missed: 2,438 approved simulations with licences** | PhET 1,646, OLabs 675, VLabs 67, NASA Eyes 50, each mapped to class, subject, chapter and topic. | `content.curated_topic_sims`, `20261116150000_curated_topic_sims.sql` |
-| **Missed: an uncommitted content-factory plan** | `docs/family-app/12_CONTENT_FACTORY.md` ("proposed", 5 Nov) sets out universal topic keys (`u.c10.science.ch09.t02`), lesson format v2, a quality rubric, a factory loop, a planned `content.lessons` and `content.lesson_items`, and four founder decisions. Its code is uncommitted on the founder's machine: `src/lib/content/lesson.ts` (909 lines), `scripts/content/lessons.mjs`, `labs/`, and `data/content/universal/` (Class 10 Science chapter 9 drafted, 15 manifests). | main checkout, untracked |
+| **Missed: the chapter reader is the library** (corrected 2026-12-16) | `reader/content/` holds 13 books, 189 chapters, approved by PR (C491); `labs/` is committed. The founder's machine still holds older, uncommitted work (lesson format v2: `lesson.ts`, `lessons.mjs`, 3 topics of chapter 9; and "topic packs"), on a branch from before 9 November. It is superseded by the reader and not brought in. | `reader/CONTRACT.md`, `reader/content/books.json`, C491 |
 
 ### 1.2 "Not found": confirmed, with corrections
 
@@ -49,7 +61,7 @@ TopperRoot because it was built only for school staff. The parent version is agr
 | No parent MCP; no `family.lab_drafts` | **Right.** The parent MCP is Slice 4 (C615). Lab drafts wait on GAP 1. |
 | No misconception tags | **Right.** |
 | **Missed: no record of unmet demand** | Since Slice 0, a topic with no checked card and no book text is refused before any model call. No `ai_made` row is made, so the ask is counted nowhere. **All 28 waiting cards on TEST have `asks = 0`.** "Rank by how often children ask" cannot be done today. |
-| **Missed: three stores overlap** | `content.responses` (topic cards, live), `content.chapter_contents` (chapter versions, 0 rows), and the planned `content.lessons` (12 §8). There must be one library (§3). |
+| **Missed: stores overlap** | `reader/content` (the library, live), `content.responses` (topic cards, live), `content.chapter_contents` (owner and studio chapters, 0 rows). No `content.lessons` is added (§3.1). |
 
 ### 1.3 Open decisions, checked
 
@@ -87,7 +99,24 @@ To re-run: `scripts/content/coverage.sql` (read only).
 
 **What a child sees today, on TEST:** the syllabus, simulations, videos, the tutor grounded in their own book or an
 attached file, and "no lesson yet" for every other topic question. Ranking by demand must wait for slice 2's counter.
-Until then, the work order is the one the founder already chose: Class 10 Science (12 §10.2), with chapter 9 drafted.
+Until then, the work order is the one the founder already chose: Class 10 Science (12 §10.2). (Corrected: the reader
+already serves Class 10 Science chapters 1–13, and these counts are of the database only.)
+
+### 1a. The library link (2026-12-16)
+
+What joins the reader's books to the rest of the Family app, with no new table:
+- A reader topic is keyed `<chapter key>.<topic id>` (`u.c10.science.jesc1.ch09.t01`), a key `family.attempts`,
+  `family.topic_progress` and `family.revisits` already accept.
+- A finished topic check in the reader is posted to the app (`checked`, numbers only), and `POST /api/family/book/check`
+  scores it **from the chapter file** and keeps each answer as a checked answer: progress, mastery and returns move as
+  for every other checked answer (`src/lib/family/reader-library.ts`).
+- The coach (docs/51 C1) counts every topic of the child's books as approved content, sees a weak reader topic as
+  weak, and takes "the book's next topic" from the reader's order.
+- A reader topic's check items are approved items: the wrap-up (docs/51 C3) draws from them.
+
+Known gaps: progress pages list topics by catalog title, so reader topics do not appear there yet; the CBSE catalog has
+no chapters for Class 10 Science "Natural Phenomena" and "Electricity", so chapters 9–11 have no catalog link
+(`book.json`); written answers stay on the phone.
 
 ---
 
@@ -97,8 +126,8 @@ Until then, the work order is the one the founder already chose: Class 10 Scienc
 
 | Store | Role from now |
 |---|---|
-| **`content.lessons`** (new; 12 §8 phase 2, hardened per the review) | **The library.** One row per universal topic key, language and version. Status draft → in_review → published → retired. Steps (format v2), provenance, sources, rights basis. The guard trigger is copied from `chapter_contents` (published never changes). |
-| `content.lesson_items` | The keys of check and practice items, sealed and read by the server only (as `items.ts` does now). Each wrong option carries an optional misconception key. |
+| **`reader/content`** (corrected 2026-12-16) | **The library.** One JSON file per chapter in the reader's format (`reader/CONTRACT.md`), English and Hindi, approved by the PR that merges it (C491). Moves out of the repository only on the trigger in docs/53. |
+| ~~`content.lessons`, `content.lesson_items`~~ | **Not built** (founder, 2026-12-16): they would be a second store beside the reader. |
 | `content.responses` | **The factory's inbox.** AI-made cards, as today. A reviewer promotes one into a lesson draft and it is never served directly again. Cards already checked are served until their topic has a published lesson. |
 | `content.chapter_contents` | **Owner content only:** a parent's upload and school studio chapters. A database check makes a row with `owner_account_id` or `source = 'parent_upload'` impossible to copy into `content.lessons` (the reviewer's point). |
 | `content.syllabus_versions`, `chapters`, `topics` | Board and school syllabi. A mapping table links their topic keys to universal keys (12 §8 phase 5). One lesson serves CBSE, CISCE and state boards. |
@@ -183,8 +212,8 @@ So this is not a bug: the parent MCP is Slice 4 and has not been built.
    real gap is that the library is **empty**, not that the path is missing.
 2. **Unmet demand must come first.** Since Slice 0 a refused ask is counted nowhere (all 28 rows have `asks = 0`), so a
    coverage report "ranked by how often children ask" cannot be produced until a counter exists.
-3. **One new table, not a hardening of `chapter_contents`.** The reviewer's hardening belongs on the table that will be
-   the library. That is `content.lessons`, already planned in 12 §8 (§3.1).
+3. **No new table** (corrected 2026-12-16). The library is the reader's files; the reviewer's hardening (provenance,
+   sources, reviewer ≠ author) is applied to how a chapter PR is reviewed, until the docs/53 trigger moves the library.
 4. **No banks before lessons.** A misconception key on each wrong option, from a small reviewed list, gives the tags
    the tutor needs (§5 of the brief). Term and activity banks come later, only if lessons show they repeat.
 5. **Validation results as rows: agreed. Reviewer ≠ author: agreed, with a logged founder override** until a second
@@ -207,8 +236,8 @@ One PR per slice. Database slices get `/code-review` (medium) and `/security-rev
 |---|---|---|---|---|
 | 1 | **This audit and coverage report** | `docs/50_…`, `scripts/content/coverage.sql` | the SQL runs on TEST | the reviewer agrees the design |
 | 2 | **Unmet-demand counter** | migration: `content.topic_asks` (board, class, subject, topic key, language, day, count), with no child id, no words and no account; a security-definer increment granted to `family_app`; the resolver calls it on `noLesson`; `coverage.sql` reads it | a refusal adds 1; the row has no child columns (a column-list test); RLS: a family cannot read it; Control can | TEST shows asks per topic after a test child asks |
-| 3 | **Library migration** | `content.lessons`, `lesson_items`, `lesson_checks` (validation results as rows), `lesson_reviews` (every decision), `content.assets`; provenance (provider, model, prompt version, input sha-256, sources, rights basis); guard trigger; reviewer ≠ author unless an override row is logged; parent-upload never promotable | published never changes; draft and in_review unreadable by `family_app`; override is logged; promotion from `chapter_contents` with an owner fails | the migration applies on TEST with all guard tests passing |
-| 4 | **One chapter end to end, no external AI** | commit `lesson.ts` and `lessons.mjs` from the founder's machine, after review; import Class 10 Science chapter 9; Control → Content preview showing content, sources and check results together; the resolver reads published lessons first | import refuses a failing file; the preview lists checks; a child at 360 px gets the lesson and its check offline | the founder approves chapter 9 in Control and a test child sees it |
+| 3 | ~~**Library migration**~~ (dropped 2026-12-16: the reader is the library) | `content.lessons`, `lesson_items`, `lesson_checks` (validation results as rows), `lesson_reviews` (every decision), `content.assets`; provenance (provider, model, prompt version, input sha-256, sources, rights basis); guard trigger; reviewer ≠ author unless an override row is logged; parent-upload never promotable | published never changes; draft and in_review unreadable by `family_app`; override is logged; promotion from `chapter_contents` with an owner fails | the migration applies on TEST with all guard tests passing |
+| 4 | **One chapter end to end** (done as the library link, §1a, for chapter 9 already in the reader) | commit `lesson.ts` and `lessons.mjs` from the founder's machine, after review; import Class 10 Science chapter 9; Control → Content preview showing content, sources and check results together; the resolver reads published lessons first | import refuses a failing file; the preview lists checks; a child at 360 px gets the lesson and its check offline | the founder approves chapter 9 in Control and a test child sees it |
 | 5 | **Interactive registry** | `src/components/family/interactive/` (uncommitted pieces), key + params schema, 2D fallback | an unknown key fails validation; reduced motion is respected | 3 pieces used in chapter 9 |
 | 6 | **Parent MCP card (Slice 4, C615)** | family OAuth grant kind, `/family/parent` card, `snapshot` and `library_*` tools | one child per grant, 30-day expiry, `[CHILD]` only, no child words, drafts need the parent's approval | a parent connects Claude on TEST and reads the child's plan |
 | 7 | **Two school-assistant fixes** | `refs.ts`: token keyed on the student id; `photos.ts`: blur faces before the model, or refuse photos with faces | two same-name students give two tokens; a photo with a face is not sent as it is | tests pass |

@@ -75,6 +75,10 @@ const nextConfig = {
       // W23-C: the tutor's answer reads the chapter reader's content and the lab definitions on the server (where the
       // window was opened, and the labs it may show: src/lib/family/tutor-context.ts), by a computed path.
       '/api/family/understand': ['./reader/content/**', './labs/index.json', './labs/defs/**'],
+      // The library link (docs/50 §1a): a finished topic check is scored from the chapter file, read by a computed path.
+      // A route that later runs the coach's pack (src/lib/family/coach/pack.ts reads every chapter of the child's books)
+      // needs the same line.
+      '/api/family/book/check': ['./reader/content/**/*.json'],
       // Tech Lab lessons and the lab pages are read from disk (content/tech), not imported.
       '/family/tech': ['./content/tech/**'],
       '/family/tech/**/*': ['./content/tech/**'],

@@ -122,7 +122,8 @@ describe('the context pack', () => {
   it('reads the weak topic, the parent flag, the next topic and the revision; nothing is approved until the library has it', async () => {
     const p = await pack();
     expect(p.candidates.map((x) => [x.kind, x.topicKey])).toEqual([['weak', T(2)], ['flag', T(4)], ['next', T(2)], ['revise', T(4)]]);
-    expect(p.approved.size).toBe(0);
+    // None of these catalog topics is approved yet (the child's reader books are: library-link.test.ts).
+    expect(p.candidates.filter((c) => p.approved.has(c.topicKey))).toEqual([]);
     expect(pickNextStep({ candidates: p.candidates, approved: p.approved, offers: NO_OFFERS, coachOn: true, credit: { parent: true, teacher: false } }).pick).toBeNull();
   });
 
