@@ -27,13 +27,21 @@
    "title": "The class talk about the Sanskrit competition",
    "labs": [],
    "why_no_lab": "The competition talk is read aloud with partners; it has no task a screen can do better."
+  },
+  {
+   "n": "10.4",
+   "title": "Numbers one to four change with gender",
+   "labs": [
+    "c07-sanskrit-gsde1-ch10-numbers"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-sanskrit-gsde1-ch10-story",
    "topic": "10.2",
-   "template": "sequence",
+   "template": "pada",
    "title": {
     "en": "The ten boys and the river",
     "hi": "दस बालक और नदी"
@@ -41,6 +49,7 @@
    "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "order",
     "items": [
      {
       "id": "go",
@@ -103,7 +112,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:go",
+     "target": "c:go",
      "expect": "placed:go",
      "say": {
       "en": "Put the first part of the story in place.",
@@ -137,11 +146,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "c:*",
      "expect": "ordered",
      "say": {
-      "en": "Arrange the whole story, then press Check.",
-      "hi": "पूरी कहानी क्रम से लगाओ, फिर जाँचो दबाओ।"
+      "en": "Arrange the whole story.",
+      "hi": "पूरी कहानी क्रम से लगाओ।"
      }
     },
     {
@@ -204,7 +213,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch10-ordinals",
    "topic": "10.1",
-   "template": "match",
+   "template": "pada",
    "title": {
     "en": "Numbers and their places: one, first",
     "hi": "संख्या और उनके स्थान: एक, पहला"
@@ -212,14 +221,11 @@
    "minutes": 7,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
     "pairs": [
      {
       "id": "one",
-      "left": {
-       "en": "एकम्",
-       "hi": "एकम्"
-      },
+      "left": "एकम्",
       "right": {
        "en": "first (प्रथमः)",
        "hi": "पहला (प्रथमः)"
@@ -231,10 +237,7 @@
      },
      {
       "id": "two",
-      "left": {
-       "en": "द्वे",
-       "hi": "द्वे"
-      },
+      "left": "द्वे",
       "right": {
        "en": "second (द्वितीयः)",
        "hi": "दूसरा (द्वितीयः)"
@@ -246,10 +249,7 @@
      },
      {
       "id": "three",
-      "left": {
-       "en": "त्रीणि",
-       "hi": "त्रीणि"
-      },
+      "left": "त्रीणि",
       "right": {
        "en": "third (तृतीयः)",
        "hi": "तीसरा (तृतीयः)"
@@ -261,10 +261,7 @@
      },
      {
       "id": "four",
-      "left": {
-       "en": "चत्वारि",
-       "hi": "चत्वारि"
-      },
+      "left": "चत्वारि",
       "right": {
        "en": "fourth (चतुर्थः)",
        "hi": "चौथा (चतुर्थः)"
@@ -276,10 +273,7 @@
      },
      {
       "id": "five",
-      "left": {
-       "en": "पञ्च",
-       "hi": "पञ्च"
-      },
+      "left": "पञ्च",
       "right": {
        "en": "fifth (पञ्चमः)",
        "hi": "पाँचवाँ (पञ्चमः)"
@@ -291,10 +285,7 @@
      },
      {
       "id": "six",
-      "left": {
-       "en": "षट्",
-       "hi": "षट्"
-      },
+      "left": "षट्",
       "right": {
        "en": "sixth (षष्ठः)",
        "hi": "छठा (षष्ठः)"
@@ -306,10 +297,7 @@
      },
      {
       "id": "seven",
-      "left": {
-       "en": "सप्त",
-       "hi": "सप्त"
-      },
+      "left": "सप्त",
       "right": {
        "en": "seventh (सप्तमः)",
        "hi": "सातवाँ (सप्तमः)"
@@ -321,10 +309,7 @@
      },
      {
       "id": "eight",
-      "left": {
-       "en": "अष्ट",
-       "hi": "अष्ट"
-      },
+      "left": "अष्ट",
       "right": {
        "en": "eighth (अष्टमः)",
        "hi": "आठवाँ (अष्टमः)"
@@ -336,10 +321,7 @@
      },
      {
       "id": "nine",
-      "left": {
-       "en": "नव",
-       "hi": "नव"
-      },
+      "left": "नव",
       "right": {
        "en": "ninth (नवमः)",
        "hi": "नौवाँ (नवमः)"
@@ -351,10 +333,7 @@
      },
      {
       "id": "ten",
-      "left": {
-       "en": "दश",
-       "hi": "दश"
-      },
+      "left": "दश",
       "right": {
        "en": "tenth (दशमः)",
        "hi": "दसवाँ (दशमः)"
@@ -369,7 +348,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:one",
+     "target": "r:one",
      "expect": "matched:one",
      "say": {
       "en": "Match एकम् with its place word.",
@@ -403,7 +382,7 @@
     },
     {
      "kind": "do",
-     "target": "left:ten",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
       "en": "Match all ten numbers.",
@@ -550,18 +529,18 @@
    "steps": [
     {
      "kind": "do",
-     "target": "choice:s1:c1",
-     "expect": "chose:c1",
+     "target": "choice:s1:c2",
+     "expect": "chose:c2",
      "say": {
-      "en": "Try the first choice, even if you think it is wrong, and read the feedback.",
-      "hi": "पहला विकल्प चुनकर देखो, चाहे तुम्हें गलत लगे, और जवाब पढ़ो।"
+      "en": "You count only nine. Choose what a careful leader would do.",
+      "hi": "तुम्हें सिर्फ़ नौ मिलते हैं। चुनो कि एक सावधान नायक क्या करेगा।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What do you think the traveller will say when he counts the boys?",
-      "hi": "तुम्हें क्या लगता है यात्री बालकों को गिनकर क्या कहेगा?"
+      "en": "If the leader counts himself too, how many boys will he count?",
+      "hi": "अगर नायक ख़ुद को भी गिने, तो उसे कितने बालक मिलेंगे?"
      },
      "options": [
       {
@@ -584,11 +563,11 @@
     },
     {
      "kind": "do",
-     "target": "choice:s2:c3",
-     "expect": "chose:c3",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Now choose how to answer the traveller.",
-      "hi": "अब यात्री को क्या जवाब दोगे, चुनो।"
+      "en": "Press the button to see how the story ends.",
+      "hi": "बटन दबाकर देखो कि कहानी कैसे ख़त्म होती है।"
      }
     },
     {
@@ -635,6 +614,215 @@
      "say": {
       "en": "Play the game again and choose the other options to see how the story changes.",
       "hi": "खेल दोबारा खेलो और दूसरे विकल्प चुनकर देखो कि कहानी कैसे बदलती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch10-numbers",
+   "topic": "10.4",
+   "template": "pada",
+   "title": {
+    "en": "Three boys, three girls, three fruits",
+    "hi": "तीन बालक, तीन बालिकाएँ, तीन फल"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "build",
+    "items": [
+     {
+      "id": "n1",
+      "answer": "त्रयः बालकाः क्रीडन्ति",
+      "extra": [
+       {
+        "w": "तिस्रः",
+        "why": {
+         "en": "तिस्रः is three for feminine words like बालिका.",
+         "hi": "तिस्रः स्त्रीलिंग शब्दों (जैसे बालिका) के साथ तीन है।"
+        }
+       }
+      ],
+      "gloss": {
+       "en": "Three boys play.",
+       "hi": "तीन बालक खेलते हैं।"
+      },
+      "rule": {
+       "en": "बालकः is masculine, so three is त्रयः.",
+       "hi": "बालकः पुल्लिंग है, इसलिए तीन = त्रयः।"
+      }
+     },
+     {
+      "id": "n2",
+      "answer": "तिस्रः बालिकाः पठन्ति",
+      "extra": [
+       {
+        "w": "त्रयः",
+        "why": {
+         "en": "त्रयः is three for masculine words like बालकः.",
+         "hi": "त्रयः पुल्लिंग शब्दों (जैसे बालकः) के साथ तीन है।"
+        }
+       }
+      ],
+      "gloss": {
+       "en": "Three girls read.",
+       "hi": "तीन बालिकाएँ पढ़ती हैं।"
+      },
+      "rule": {
+       "en": "बालिका is feminine, so three is तिस्रः.",
+       "hi": "बालिका स्त्रीलिंग है, इसलिए तीन = तिस्रः।"
+      }
+     },
+     {
+      "id": "n3",
+      "answer": "त्रीणि फलानि सन्ति",
+      "extra": [
+       {
+        "w": "त्रयः",
+        "why": {
+         "en": "त्रयः is three for masculine words like बालकः.",
+         "hi": "त्रयः पुल्लिंग शब्दों (जैसे बालकः) के साथ तीन है।"
+        }
+       }
+      ],
+      "gloss": {
+       "en": "There are three fruits.",
+       "hi": "तीन फल हैं।"
+      },
+      "rule": {
+       "en": "फलम् is neuter, so three is त्रीणि.",
+       "hi": "फलम् नपुंसकलिंग है, इसलिए तीन = त्रीणि।"
+      }
+     },
+     {
+      "id": "n4",
+      "answer": "द्वौ बालकौ गच्छतः",
+      "extra": [
+       {
+        "w": "गच्छन्ति",
+        "why": {
+         "en": "गच्छन्ति is for many; two doers take गच्छतः.",
+         "hi": "गच्छन्ति कई के लिए है; दो कर्ता हों तो गच्छतः।"
+        }
+       }
+      ],
+      "gloss": {
+       "en": "Two boys go.",
+       "hi": "दो बालक जाते हैं।"
+      },
+      "rule": {
+       "en": "Two boys: द्वौ बालकौ, and the verb for two ends in -तः.",
+       "hi": "दो बालक: द्वौ बालकौ, और दो के लिए क्रिया का अंत -तः।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "t:*",
+     "expect": "built:n1",
+     "say": {
+      "en": "Build: three boys play. One word for three does not fit.",
+      "hi": "वाक्य बनाओ: तीन बालक खेलते हैं। तीन का एक शब्द यहाँ नहीं जमता।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Now the girls. Which word for three goes with बालिकाः?",
+      "hi": "अब बालिकाएँ। बालिकाः के साथ तीन के लिए कौन-सा शब्द आएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "तिस्रः",
+       "hi": "तिस्रः"
+      },
+      {
+       "id": "b",
+       "en": "त्रयः",
+       "hi": "त्रयः"
+      },
+      {
+       "id": "c",
+       "en": "त्रीणि",
+       "hi": "त्रीणि"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "t:*",
+     "expect": "built:n2",
+     "say": {
+      "en": "Build: three girls read.",
+      "hi": "वाक्य बनाओ: तीन बालिकाएँ पढ़ती हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "t:*",
+     "expect": "done",
+     "say": {
+      "en": "Build the last two sentences.",
+      "hi": "आख़िरी दो वाक्य बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "In Sanskrit the numbers one to four change with the gender of the noun: त्रयः (masculine), तिस्रः (feminine), त्रीणि (neuter). With two, the noun and the verb both take the dual: द्वौ बालकौ गच्छतः. From five (पञ्च) on, the number stays the same for every gender.",
+      "hi": "संस्कृत में एक से चार तक की संख्याएँ संज्ञा के लिंग के साथ बदलती हैं: त्रयः (पुल्लिंग), तिस्रः (स्त्रीलिंग), त्रीणि (नपुंसकलिंग)। दो के साथ संज्ञा और क्रिया दोनों द्विवचन में आती हैं: द्वौ बालकौ गच्छतः। पाँच (पञ्च) से आगे संख्या हर लिंग में एक-सी रहती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "___ पुस्तकानि सन्ति (three books)",
+        "hi": "___ पुस्तकानि सन्ति (तीन किताबें)"
+       },
+       "options": [
+        {
+         "en": "त्रीणि",
+         "hi": "त्रीणि"
+        },
+        {
+         "en": "त्रयः",
+         "hi": "त्रयः"
+        },
+        {
+         "en": "तिस्रः",
+         "hi": "तिस्रः"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "त्रयः goes with masculine words.",
+         "hi": "त्रयः पुल्लिंग शब्दों के साथ आता है।"
+        },
+        {
+         "en": "तिस्रः goes with feminine words.",
+         "hi": "तिस्रः स्त्रीलिंग शब्दों के साथ आता है।"
+        }
+       ],
+       "why": {
+        "en": "पुस्तकम् is neuter, so three is त्रीणि.",
+        "hi": "पुस्तकम् नपुंसकलिंग है, इसलिए तीन = त्रीणि।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Count things around you in Sanskrit: द्वे पुस्तिके, त्रीणि पुस्तकानि, चत्वारः बालकाः.",
+      "hi": "अपने आसपास की चीज़ें संस्कृत में गिनो: द्वे पुस्तिके, त्रीणि पुस्तकानि, चत्वारः बालकाः।"
      }
     }
    ]

@@ -2,7 +2,7 @@
  "chapter_key": "u.c07.sanskrit.gsde1.ch05",
  "class": 7,
  "subject_id": "sanskrit",
- "title": "सेवा हि परमो धर्म:",
+ "title": "सेवा हि परमो धर्मः",
  "source": "https://ncert.nic.in/textbook.php?gsde1=0-15",
  "topics": [
   {
@@ -41,7 +41,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch05-story",
    "topic": "5.1",
-   "template": "sequence",
+   "template": "reader",
    "title": {
     "en": "Nagarjuna chooses a helper",
     "hi": "नागार्जुन सहायक चुनते हैं"
@@ -49,107 +49,95 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
-     {
-      "id": "ask",
-      "text": {
-       "en": "नागार्जुनः सहायकम् इच्छति — Nagarjuna asks the king for a helper",
-       "hi": "नागार्जुनः सहायकम् इच्छति — नागार्जुन राजा से एक सहायक माँगते हैं"
-      }
+    "mode": "panels",
+    "lang": "sa",
+    "passage": {
+     "title": {
+      "en": "Nagarjuna chooses a helper",
+      "hi": "नागार्जुन सहायक चुनते हैं"
      },
-     {
-      "id": "two",
-      "text": {
-       "en": "द्वौ युवकौ आगतवन्तौ — two young men come",
-       "hi": "द्वौ युवकौ आगतवन्तौ — दो युवक आते हैं"
-      }
-     },
-     {
-      "id": "task",
-      "text": {
-       "en": "औषधं निर्मातव्यम् — both must make a medicine and walk by the highway",
-       "hi": "औषधं निर्मातव्यम् — दोनों को दवा बनानी है और राजमार्ग से आना है"
-      }
-     },
-     {
-      "id": "first",
-      "text": {
-       "en": "प्रथमः औषधं दत्तवान् — the first brings the medicine and talks of his troubles",
-       "hi": "प्रथमः औषधं दत्तवान् — पहला दवा लाता है और अपनी परेशानियाँ बताता है"
-      }
-     },
-     {
-      "id": "second",
-      "text": {
-       "en": "द्वितीयः रोगिणं सेवितवान् — the second nursed a sick man on the road and has no medicine",
-       "hi": "द्वितीयः रोगिणं सेवितवान् — दूसरे ने सड़क पर एक रोगी की सेवा की, उसके पास दवा नहीं है"
-      }
-     },
-     {
-      "id": "choose",
-      "text": {
-       "en": "द्वितीयः स्वीकृतः — Nagarjuna chooses the second",
-       "hi": "द्वितीयः स्वीकृतः — नागार्जुन दूसरे को चुनते हैं"
-      }
-     },
-     {
-      "id": "why",
-      "text": {
-       "en": "सेवा परमो धर्मः — he explains why service matters most",
-       "hi": "सेवा परमो धर्मः — वे बताते हैं कि सेवा सबसे बड़ा धर्म क्यों है"
-      }
-     }
-    ]
+     "lines": [
+      "नागार्जुनः एकं सहायकम् इच्छति ।",
+      "द्वौ युवकौ तस्य समीपम् आगच्छतः ।",
+      "सः तौ औषधं निर्मातुं वदति ।",
+      "उभौ राजमार्गेण गच्छतः ।",
+      "राजमार्गे एकः रोगी अस्ति ।",
+      "प्रथमः युवकः रोगिणं दृष्ट्वा अपि अग्रे गच्छति ।",
+      "द्वितीयः युवकः रोगिणं स्वगृहं नयति, तस्य सेवां च करोति ।",
+      "प्रथमः युवकः औषधं ददाति ।",
+      "द्वितीयः युवकः औषधं न आनयति ।",
+      "नागार्जुनः द्वितीयं युवकं सहायकत्वेन स्वीकरोति ।",
+      "सः वदति, \"सेवा हि परमो धर्मः\" ।"
+     ]
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:ask",
-     "expect": "placed:ask",
+     "target": "line:0",
+     "expect": "line:0",
      "say": {
-      "en": "Put the first event in its place.",
-      "hi": "पहली घटना को उसकी जगह रखो।"
+      "en": "Tap the first panel: what does Nagarjuna want?",
+      "hi": "पहली पट्टी छुओ: नागार्जुन क्या चाहते हैं?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:5",
+     "expect": "line:5",
+     "say": {
+      "en": "Tap the sixth panel: what does the first young man do?",
+      "hi": "छठी पट्टी छुओ: पहला युवक क्या करता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:6",
+     "expect": "line:6",
+     "say": {
+      "en": "Tap the seventh panel: what does the second one do?",
+      "hi": "सातवीं पट्टी छुओ: दूसरा युवक क्या करता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Both young men had the same studies. Whom do you think Nagarjuna chose?",
-      "hi": "दोनों युवकों की पढ़ाई एक जैसी थी। तुम्हें क्या लगता है नागार्जुन ने किसे चुना?"
+      "en": "Only the first young man brings the medicine. Whom will Nagarjuna choose?",
+      "hi": "दवा सिर्फ़ पहला युवक लाता है। नागार्जुन किसे चुनेंगे?"
      },
      "options": [
       {
        "id": "a",
-       "en": "The one who stopped to help a sick man",
-       "hi": "जो रोगी की मदद के लिए रुका"
+       "en": "The second, who served the sick man",
+       "hi": "दूसरे को, जिसने रोगी की सेवा की"
       },
       {
        "id": "b",
-       "en": "The one who made the medicine",
-       "hi": "जिसने दवा बनाई"
+       "en": "The first, who made the medicine",
+       "hi": "पहले को, जिसने दवा बनाई"
       },
       {
        "id": "c",
        "en": "Neither of them",
-       "hi": "दोनों में से किसी को नहीं"
+       "hi": "किसी को नहीं"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "line:9",
+     "expect": "line:9",
      "say": {
-      "en": "Arrange all seven events in order, then press Check.",
-      "hi": "सातों घटनाएँ क्रम से लगाओ, फिर जाँचो दबाओ।"
+      "en": "Tap the tenth panel and check your guess.",
+      "hi": "दसवीं पट्टी छुओ और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Nagarjuna chose the second young man even though he came without the medicine. The first had seen the sick man on the highway and walked ahead like a machine. A doctor must have a feeling of service, and that is why the title says service is the highest duty.",
-      "hi": "नागार्जुन ने दूसरे युवक को चुना, जबकि वह दवा के बिना आया था। पहले ने राजमार्ग पर रोगी को देखकर भी आगे चलना ठीक समझा, मशीन की तरह। चिकित्सक में सेवा की भावना होनी चाहिए, इसीलिए शीर्षक कहता है कि सेवा सबसे बड़ा धर्म है।"
+      "en": "Nagarjuna, a famous doctor, wanted a helper. The young man who stopped to care for a sick stranger was chosen, though he brought no medicine. A doctor's first duty is to serve: सेवा हि परमो धर्मः, \"service is the highest duty\".",
+      "hi": "प्रसिद्ध चिकित्सक नागार्जुन को एक सहायक चाहिए था। जो युवक रास्ते के अनजान रोगी की देखभाल के लिए रुका, वही चुना गया, भले वह दवा नहीं लाया। चिकित्सक का पहला धर्म सेवा है: सेवा हि परमो धर्मः, \"सेवा ही सबसे बड़ा धर्म है\"।"
      }
     },
     {
@@ -157,47 +145,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did Nagarjuna choose the second young man?",
-        "hi": "नागार्जुन ने दूसरे युवक को क्यों चुना?"
+        "en": "Why was the second young man chosen?",
+        "hi": "दूसरा युवक क्यों चुना गया?"
        },
        "options": [
         {
-         "en": "He showed a spirit of service",
-         "hi": "उसमें सेवा की भावना थी"
+         "en": "He cared for a sick man on the way",
+         "hi": "उसने रास्ते में रोगी की देखभाल की"
         },
         {
-         "en": "He was richer",
-         "hi": "वह अधिक धनी था"
+         "en": "He made the best medicine",
+         "hi": "उसने सबसे अच्छी दवा बनाई"
         },
         {
-         "en": "He studied more",
-         "hi": "उसने अधिक पढ़ा था"
+         "en": "He came first",
+         "hi": "वह पहले आया"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "He stopped to nurse a sick man, which is what a doctor needs most.",
-        "hi": "उसने रोगी की सेवा के लिए रुककर वही दिखाया जो चिकित्सक को सबसे अधिक चाहिए।"
-       },
        "wrong": [
         "",
         {
-         "en": "The story says nothing about money.",
-         "hi": "कहानी में धन की कोई बात नहीं है।"
+         "en": "He brought no medicine at all.",
+         "hi": "वह तो दवा लाया ही नहीं।"
         },
         {
-         "en": "Both had the same studies, and the second was also skilled.",
-         "hi": "दोनों की पढ़ाई समान थी, और दूसरा भी कुशल था।"
+         "en": "The story is about kindness, not about speed.",
+         "hi": "कहानी दया के बारे में है, जल्दी के बारे में नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "He put serving the sick man before his own task.",
+        "hi": "उसने अपने काम से पहले रोगी की सेवा की।"
+       }
+      },
+      {
+       "q": {
+        "en": "सेवा हि परमो धर्मः means",
+        "hi": "सेवा हि परमो धर्मः का अर्थ है"
+       },
+       "options": [
+        {
+         "en": "Service is the highest duty",
+         "hi": "सेवा ही सबसे बड़ा धर्म है"
+        },
+        {
+         "en": "Medicine is the highest duty",
+         "hi": "दवा ही सबसे बड़ा धर्म है"
+        },
+        {
+         "en": "Duty needs no service",
+         "hi": "धर्म में सेवा नहीं चाहिए"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The line names सेवा, service, not medicine.",
+         "hi": "पंक्ति में सेवा है, दवा नहीं।"
+        },
+        {
+         "en": "It says the opposite: service is the highest duty.",
+         "hi": "यह उल्टा कहती है: सेवा ही सबसे बड़ा धर्म है।"
+        }
+       ],
+       "why": {
+        "en": "परमः = highest, धर्मः = duty; हि stresses it: \"indeed\".",
+        "hi": "परमः = सबसे ऊँचा, धर्मः = कर्तव्य; हि ज़ोर देता है: \"ही\"।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a time you helped someone even when it cost you something, and tell it to a friend.",
-      "hi": "कोई ऐसा समय सोचो जब तुमने किसी की मदद की चाहे इसमें तुम्हें कुछ छोड़ना पड़ा हो, और मित्र को सुनाओ।"
+      "en": "Press Play the story to watch it all, then read each line aloud. Which line shows सेवा?",
+      "hi": "कहानी चलाओ दबाकर पूरी कहानी देखो, फिर हर पंक्ति ज़ोर से पढ़ो। किस पंक्ति में सेवा दिखती है?"
      }
     }
    ]
@@ -205,7 +229,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch05-past",
    "topic": "5.2",
-   "template": "grammar",
+   "template": "rupa",
    "title": {
     "en": "He did, she did, they did: the -वान् family",
     "hi": "उसने किया, उसने किया, उन्होंने किया: -वान् परिवार"
@@ -213,139 +237,108 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "build",
+    "mode": "agree",
     "lang": "sa",
-    "items": [
-     {
-      "id": "p1",
-      "words": [
-       "सः",
-       "पठितवान्",
-       "सा",
-       "पठितवती"
-      ],
-      "answer": "सः पठितवान्",
-      "rule": {
-       "en": "For one boy or man (सः) the past action ends in -वान्: पठितवान्, he read.",
-       "hi": "एक लड़के या पुरुष (सः) के लिए बीते काम का रूप -वान् पर समाप्त होता है: पठितवान्, उसने पढ़ा।"
-      }
-     },
-     {
-      "id": "p2",
-      "words": [
-       "सा",
-       "पठितवती",
-       "सः",
-       "पठितवान्"
-      ],
-      "answer": "सा पठितवती",
-      "rule": {
-       "en": "For one girl or woman (सा) the ending is -वती: पठितवती, she read.",
-       "hi": "एक लड़की या स्त्री (सा) के लिए अंत -वती होता है: पठितवती, उसने पढ़ा।"
-      }
-     },
-     {
-      "id": "p3",
-      "words": [
-       "ते",
-       "पठितवन्तः",
-       "ताः",
-       "पठितवत्यः"
-      ],
-      "answer": "ते पठितवन्तः",
-      "rule": {
-       "en": "For many boys (ते) the ending is -वन्तः: पठितवन्तः, they read.",
-       "hi": "कई लड़कों (ते) के लिए अंत -वन्तः होता है: पठितवन्तः, उन्होंने पढ़ा।"
-      }
-     },
-     {
-      "id": "p4",
-      "words": [
-       "ताः",
-       "पठितवत्यः",
-       "ते",
-       "पठितवन्तः"
-      ],
-      "answer": "ताः पठितवत्यः",
-      "rule": {
-       "en": "For many girls (ताः) the ending is -वत्यः: पठितवत्यः, they read.",
-       "hi": "कई लड़कियों (ताः) के लिए अंत -वत्यः होता है: पठितवत्यः, उन्होंने पढ़ा।"
-      }
-     },
-     {
-      "id": "p5",
-      "words": [
-       "सा",
-       "दृष्टवती",
-       "सः",
-       "दृष्टवान्"
-      ],
-      "answer": "सा दृष्टवती",
-      "rule": {
-       "en": "The same rule works for other actions: दृष्टवती means she saw.",
-       "hi": "यही नियम दूसरे कामों पर भी चलता है: दृष्टवती का अर्थ उसने देखा।"
-      }
-     }
+    "tense": "ktavatu",
+    "roots": [
+     "agam",
+     "sev",
+     "da"
+    ],
+    "doers": [
+     "yuvakah",
+     "yuvakau",
+     "balakaah",
+     "balika",
+     "balike",
+     "balikaah"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "built:p1",
+     "target": "doer:yuvakah",
+     "expect": "agreed:yuvakah-agam",
      "say": {
-      "en": "Build the sentence for: he read.",
-      "hi": "वाक्य बनाओ: उसने पढ़ा (लड़का)।"
+      "en": "Pick the doer युवकः and see the verb.",
+      "hi": "कर्ता युवकः चुनो और क्रिया देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "doer:yuvakau",
+     "expect": "agreed:yuvakau-agam",
+     "say": {
+      "en": "Now pick युवकौ, two young men.",
+      "hi": "अब युवकौ चुनो, दो युवक।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "If a girl read, which ending will the action word take?",
-      "hi": "यदि लड़की ने पढ़ा, तो क्रिया किस अंत की होगी?"
+      "en": "युवकः आगतवान्. A girl came: बालिका ... ?",
+      "hi": "युवकः आगतवान्। एक लड़की आई: बालिका ... ?"
      },
      "options": [
       {
        "id": "a",
-       "en": "-वती",
-       "hi": "-वती"
+       "en": "आगतवती",
+       "hi": "आगतवती"
       },
       {
        "id": "b",
-       "en": "-वान्",
-       "hi": "-वान्"
+       "en": "आगतवान्",
+       "hi": "आगतवान्"
       },
       {
        "id": "c",
-       "en": "-वन्तः",
-       "hi": "-वन्तः"
+       "en": "आगतवन्तः",
+       "hi": "आगतवन्तः"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "built:p2",
+     "target": "doer:balika",
+     "expect": "agreed:balika-agam",
      "say": {
-      "en": "Now build the sentence for: she read.",
-      "hi": "अब वाक्य बनाओ: उसने पढ़ा (लड़की)।"
+      "en": "Pick बालिका and check.",
+      "hi": "बालिका चुनो और जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "word:0",
-     "expect": "done",
+     "target": "doer:balikaah",
+     "expect": "agreed:balikaah-agam",
      "say": {
-      "en": "Build the rest of the sentences.",
-      "hi": "बाकी वाक्य भी बनाओ।"
+      "en": "Pick बालिकाः, many girls.",
+      "hi": "बालिकाः चुनो, कई लड़कियाँ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "root:sev",
+     "expect": "root:sev",
+     "say": {
+      "en": "Change the action to सेव् (to serve).",
+      "hi": "क्रिया को सेव् (सेवा करना) पर बदलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "doer:yuvakah",
+     "expect": "agreed:yuvakah-sev",
+     "say": {
+      "en": "Pick युवकः again: \"the young man served\".",
+      "hi": "फिर से युवकः चुनो: \"युवक ने सेवा की\"।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Nagarjuna's story is told in the past: आगतवान् (came), पृष्टवान् (asked), उक्तवान् (said). The ending changes with the doer. One male: -वान्. One female: -वती. Many males: -वन्तः. Many females: -वत्यः. The action word agrees with the doer in gender and number.",
-      "hi": "नागार्जुन की कथा बीते समय में है: आगतवान् (आया), पृष्टवान् (पूछा), उक्तवान् (कहा)। अंत करने वाले के अनुसार बदलता है। एक पुरुष: -वान्। एक स्त्री: -वती। कई पुरुष: -वन्तः। कई स्त्रियाँ: -वत्यः। क्रिया लिंग और वचन में कर्ता से मेल खाती है।"
+      "en": "-तवत् makes a past action, and its ending follows the doer: masculine -वान्, -वन्तौ, -वन्तः; feminine -वती, -वत्यौ, -वत्यः. So युवकः सेवितवान् but बालिका सेवितवती. In the story, द्वितीयः युवकः रोगिणः सेवां कृतवान्.",
+      "hi": "-तवत् से भूतकाल की क्रिया बनती है, और उसका अंत कर्ता के अनुसार बदलता है: पुंलिङ्ग में -वान्, -वन्तौ, -वन्तः; स्त्रीलिङ्ग में -वती, -वत्यौ, -वत्यः। इसलिए युवकः सेवितवान्, पर बालिका सेवितवती। कहानी में: द्वितीयः युवकः रोगिणः सेवां कृतवान्।"
      }
     },
     {
@@ -353,38 +346,83 @@
      "items": [
       {
        "q": {
-        "en": "Which sentence is right for many girls?",
-        "hi": "कई लड़कियों के लिए कौन-सा वाक्य सही है?"
+        "en": "बालिकाः पुस्तकं ... (The girls read the book.)",
+        "hi": "बालिकाः पुस्तकं ... (लड़कियों ने पुस्तक पढ़ी।)"
        },
        "options": [
-        "ताः पठितवत्यः",
-        "ताः पठितवान्",
-        "ताः पठितवन्तः"
+        {
+         "en": "पठितवत्यः",
+         "hi": "पठितवत्यः"
+        },
+        {
+         "en": "पठितवन्तः",
+         "hi": "पठितवन्तः"
+        },
+        {
+         "en": "पठितवती",
+         "hi": "पठितवती"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "ताः means many females and takes -वत्यः.",
-        "hi": "ताः का अर्थ कई स्त्रियाँ है और यह -वत्यः लेता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "-वान् is for one male.",
-         "hi": "-वान् एक पुरुष के लिए है।"
+         "en": "-वन्तः is for many boys or men (masculine).",
+         "hi": "-वन्तः कई पुरुषों (पुंलिङ्ग) के लिए है।"
         },
         {
-         "en": "-वन्तः is for many males, not for girls.",
-         "hi": "-वन्तः कई पुरुषों के लिए है, लड़कियों के लिए नहीं।"
+         "en": "-वती is for one girl.",
+         "hi": "-वती एक लड़की के लिए है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Feminine, many: -वत्यः.",
+        "hi": "स्त्रीलिङ्ग, बहुवचन: -वत्यः।"
+       }
+      },
+      {
+       "q": {
+        "en": "In प्रथमः युवकः औषधं दत्तवान्, what does दत्तवान् tell us?",
+        "hi": "प्रथमः युवकः औषधं दत्तवान् में दत्तवान् क्या बताता है?"
+       },
+       "options": [
+        {
+         "en": "One male doer gave, in the past",
+         "hi": "एक पुरुष कर्ता ने भूतकाल में दिया"
+        },
+        {
+         "en": "Many people will give",
+         "hi": "बहुत लोग देंगे"
+        },
+        {
+         "en": "A girl is giving now",
+         "hi": "एक लड़की अभी दे रही है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "-वान् is one, and -तवत् is the past, not the future.",
+         "hi": "-वान् एकवचन है, और -तवत् भूतकाल है, भविष्यत् नहीं।"
+        },
+        {
+         "en": "A girl would take दत्तवती.",
+         "hi": "लड़की के लिए दत्तवती होता।"
+        }
+       ],
+       "why": {
+        "en": "-वान् = masculine, one; -तवत् = a past action.",
+        "hi": "-वान् = पुंलिङ्ग, एकवचन; -तवत् = भूतकाल।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Say what you did yesterday using three different -वान् or -वती words with a friend.",
-      "hi": "मित्र के साथ कल तुमने क्या किया, तीन अलग -वान् या -वती रूपों में बोलो।"
+      "en": "Try every doer with all three actions. Say each sentence aloud: बालिके आगतवत्यौ ...",
+      "hi": "हर कर्ता को तीनों क्रियाओं के साथ आज़माओ। हर वाक्य ज़ोर से बोलो: बालिके आगतवत्यौ ..."
      }
     }
    ]
@@ -512,15 +550,6 @@
      "say": {
       "en": "Choose the character who took the sick man home.",
       "hi": "उस पात्र को चुनो जो रोगी को घर ले गया।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Match each clue to the right character.",
-      "hi": "हर संकेत को सही पात्र से मिलाओ।"
      }
     },
     {
