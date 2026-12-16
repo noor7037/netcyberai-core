@@ -2,7 +2,7 @@
 
 import { forgetThisBrowser } from './push-client';
 import type { Subject } from '@/lib/family/subjects';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/family/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -19,6 +19,9 @@ import { SubPageHeader } from './SubPageHeader';
 import { ParentTile } from './ParentTile';
 import { SchoolText } from './SchoolText';
 import { Disclosure } from './parent/Disclosure';
+import { LayerStack } from './settings/Layer';
+import { Switch } from './settings/Switch';
+import { layerShade, type SettingsTone } from './settings/tones';
 import { ChildSwitcherBar, ChildWeek } from './parent/ChildPanel';
 import { ParentHome, type HomeChild, type HomeNeed } from './parent/ParentHome';
 import { BottomTabs, Icon, Segmented, type IconName as PartIcon } from './parent/parts';
@@ -54,6 +57,9 @@ function Section({ title, icon, children }: { title: string; icon?: IconName; ch
   );
 }
 
+// The colour of each Learning row on Me (2026-12-16): one calm hue each, told apart by icon and title as well.
+const LEARNING_TONE: Record<string, SettingsTone> = { autoplay: 'sky', requests: 'butter', syllabus: 'lilac' };
+
 const linkButton = 'fam-press min-h-[44px] rounded-xl px-2 text-sm font-semibold text-ink underline-offset-4 hover:underline';
 
 // One purpose the parent agreed to (or not), C230-Y: a short name and an on/off switch, with the full words of what it
@@ -62,14 +68,10 @@ const linkButton = 'fam-press min-h-[44px] rounded-xl px-2 text-sm font-semibold
 function ConsentRow({ w, consent, granted, onToggle, data, note, changed }: { w: Words; consent: string; granted: boolean; onToggle: () => void; data?: Record<string, string | boolean>; note?: string; changed?: string }) {
   const name = w[`fam.consent.short.${consent}`];
   return (
-    <div {...data} className="flex flex-col rounded-xl bg-off-white px-3 py-1">
+    <div {...data} className="flex flex-col py-1">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-base font-semibold text-slate">{name}</p>
-        <button type="button" role="switch" aria-checked={granted} aria-label={name} onClick={onToggle} className="fam-press flex min-h-[44px] min-w-[56px] items-center justify-end">
-          <span aria-hidden="true" className={`flex h-7 w-12 items-center rounded-full p-0.5 transition-colors ${granted ? 'justify-end bg-emerald-text' : 'justify-start bg-slate/30'}`}>
-            <span className="h-6 w-6 rounded-full bg-white shadow" />
-          </span>
-        </button>
+        <p id={`fam-consent-${consent}`} className="text-base font-bold text-ink">{name}</p>
+        <Switch checked={granted} labelledBy={`fam-consent-${consent}`} onWord={w['fam.notify.on']} offWord={w['fam.notify.off']} tone="mint" onToggle={onToggle} />
       </div>
       {changed && (
         <p data-consent-changed={consent} className="pb-1 text-sm font-semibold text-slate">
@@ -355,8 +357,8 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
       <div className="flex flex-col gap-4">{body}</div>
     </div>
   );
-  const row = (id: RowId, title: string, icon: PartIcon, body: ReactNode) => (
-    <Disclosure id={id} title={title} icon={icon} open={rows.has(id)} onToggle={() => toggle(id)}>
+  const row = (id: RowId, title: string, icon: PartIcon, body: ReactNode, layer?: { tone: SettingsTone; index: number }) => (
+    <Disclosure id={id} title={title} icon={icon} open={rows.has(id)} onToggle={() => toggle(id)} tone={layer?.tone} shade={layer ? layerShade(layer.tone, layer.index) : undefined}>
       {body}
     </Disclosure>
   );
@@ -580,7 +582,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
           <>
             <p className="px-1 text-sm font-bold text-slate/80">{w['fam.parent.tab.learning']}</p>
             {slots.learning && slots.learning.length > 0 ? (
-              slots.learning.map((r) => <div key={r.id}>{row(r.id, r.title, r.icon, r.body)}</div>)
+              <LayerStack>{slots.learning.map((r, i) => <Fragment key={r.id}>{row(r.id, r.title, r.icon, r.body, { tone: LEARNING_TONE[r.id] ?? 'sky', index: i })}</Fragment>)}</LayerStack>
             ) : (
               <div data-parent-empty className="fam-card flex flex-col items-start gap-3 p-4">
                 <p className="text-base font-semibold text-slate">{w['fam.parent.learningEmpty']}</p>
@@ -590,12 +592,14 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
               </div>
             )}
             <p className="px-1 pt-2 text-sm font-bold text-slate/80">{w['fam.parent.privacy']}</p>
+            <LayerStack>
             {row(
               'privacy',
               w['fam.parent.privacy'],
               'shield',
               <>
                 <p className="text-sm text-slate">{w['fam.parent.privacyIntro']}</p>
+                <div className="flex flex-col divide-y divide-slate/10">
                 {/* The withdraw note belongs to study_core alone: switching off an optional purpose stops only that. */}
                 <ConsentRow w={w} consent="study_core" granted={studyCore} note={w['fam.parent.withdrawNote']} onToggle={() => void post('/api/family/consent', { purpose: 'study_core', granted: !studyCore, tap: true }, null)} />
                 {english && <ConsentRow w={w} consent="english_programme" granted={english.granted} onToggle={() => void post('/api/family/consent', { purpose: 'english_programme', granted: !english.granted, tap: true }, null)} />}
@@ -611,10 +615,14 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 {offers && (
                   <ConsentRow w={w} consent="offers" granted={offers.granted} data={{ 'data-consent': 'offers' }} onToggle={() => void post('/api/family/consent', { purpose: 'offers', granted: !offers.granted, tap: true }, null)} />
                 )}
-              </>
+                </div>
+              </>,
+              { tone: 'mint', index: 0 },
             )}
+            </LayerStack>
             <p className="px-1 pt-2 text-sm font-bold text-slate/80">{w['fam.parent.tab.account']}</p>
-            {row('language', w['fam.parent.language'], 'me', <LanguageSwitch lang={lang} w={w} />)}
+            <LayerStack>
+            {row('language', w['fam.parent.language'], 'me', <LanguageSwitch lang={lang} w={w} />, { tone: 'plain', index: 0 })}
             {row(
               'signout',
               w['fam.parent.signOutTitle'],
@@ -627,7 +635,8 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 <Button variant="outline" onClick={() => void forgetThisBrowser().then(clearOffline).then(() => post('/api/family/auth/sign-out', { everywhere: true }, '/family/sign-in'))}>
                   {w['fam.parent.signOutAll']}
                 </Button>
-              </div>
+              </div>,
+              { tone: 'plain', index: 1 },
             )}
             {row(
               'delete',
@@ -648,8 +657,10 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 >
                   {w['fam.parent.deleteAccountYes']}
                 </Button>
-              </>
+              </>,
+              { tone: 'plain', index: 2 },
             )}
+            </LayerStack>
           </>
         )}
 
