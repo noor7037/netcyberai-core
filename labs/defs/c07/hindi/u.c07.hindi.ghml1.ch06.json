@@ -24,31 +24,61 @@
   {
    "n": "6.3",
    "title": "The shape of a kundaliya: how the poem circles back",
-   "labs": [],
-   "why_no_lab": "The way the last word returns to the first is felt best by reciting it aloud in class."
+   "labs": [
+    "c07-hindi-ghml1-ch06-tuk"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.4",
+   "title": "Words: old forms and today's Hindi",
+   "labs": [
+    "c07-hindi-ghml1-ch06-roop"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "6.5",
+   "title": "Writing: a time I acted without thinking",
+   "labs": [
+    "c07-hindi-ghml1-ch06-anubhav"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch06-meaning",
    "topic": "6.1",
-   "template": "match",
+   "template": "rachna",
    "title": {
     "en": "Lines and their meaning",
-    "hi": "पंक्तियाँ और उनके अर्थ"
+    "hi": "पंक्तियाँ और उनका अर्थ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
+    "left": {
+     "en": "Line",
+     "hi": "पंक्ति"
+    },
+    "right": {
+     "en": "Meaning",
+     "hi": "अर्थ"
+    },
+    "ask": {
+     "en": "What does the lit line mean?",
+     "hi": "चमकती पंक्ति का अर्थ क्या है?"
+    },
     "pairs": [
      {
       "id": "a",
-      "left": {
+      "a": {
        "en": "बिना बिचारे जो करै, सो पाछे पछिताय",
        "hi": "बिना बिचारे जो करै, सो पाछे पछिताय"
       },
-      "right": {
+      "b": {
        "en": "Acting without thinking brings regret later",
        "hi": "बिना सोचे काम करने पर बाद में पछताना पड़ता है"
       },
@@ -59,11 +89,11 @@
      },
      {
       "id": "b",
-      "left": {
+      "a": {
        "en": "काम बिगारे आपनो, जग में होत हँसाय",
        "hi": "काम बिगारे आपनो, जग में होत हँसाय"
       },
-      "right": {
+      "b": {
        "en": "You spoil your own work and people laugh",
        "hi": "अपना ही काम बिगड़ता है और लोग हँसते हैं"
       },
@@ -74,11 +104,11 @@
      },
      {
       "id": "c",
-      "left": {
+      "a": {
        "en": "बीती ताहि बिसार दे, आगे की सुधि लेइ",
        "hi": "बीती ताहि बिसार दे, आगे की सुधि लेइ"
       },
-      "right": {
+      "b": {
        "en": "Forget what is over and look after what comes next",
        "hi": "जो बीत गया उसे भूलो और आगे की सोचो"
       },
@@ -89,11 +119,11 @@
      },
      {
       "id": "d",
-      "left": {
+      "a": {
        "en": "जो बनि आवै सहज में, ताही में चित देइ",
        "hi": "जो बनि आवै सहज में, ताही में चित देइ"
       },
-      "right": {
+      "b": {
        "en": "Put your mind to what comes easily and naturally",
        "hi": "जो आसानी से बन सके उसी में मन लगाओ"
       },
@@ -104,11 +134,11 @@
      },
      {
       "id": "e",
-      "left": {
+      "a": {
        "en": "समुझि बीती सो बीती",
        "hi": "समुझि बीती सो बीती"
       },
-      "right": {
+      "b": {
        "en": "Understand that the past is past",
        "hi": "समझ लो कि जो बीत गया वह बीत गया"
       },
@@ -122,47 +152,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:a",
+     "target": "right:*",
      "expect": "matched:a",
      "say": {
-      "en": "Tap a line on the left, then tap its meaning on the right.",
-      "hi": "बाईं ओर कोई पंक्ति छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "Read the lit line aloud. Tap what it means in today's Hindi.",
+      "hi": "चमकती पंक्ति ज़ोर से पढ़ो। आज की हिंदी में उसका अर्थ टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which line says: think before you act?",
-      "hi": "कौन-सी पंक्ति कहती है: काम से पहले सोचो?"
+      "en": "\"काम बिगारे आपनो\" — whose work gets spoiled?",
+      "hi": "\"काम बिगारे आपनो\" — किसका काम बिगड़ता है?"
      },
      "options": [
       {
-       "id": "one",
-       "en": "बिना बिचारे जो करै, सो पाछे पछिताय",
-       "hi": "बिना बिचारे जो करै, सो पाछे पछिताय"
+       "id": "own",
+       "en": "One's own",
+       "hi": "अपना ही"
       },
       {
-       "id": "two",
-       "en": "बीती ताहि बिसार दे",
-       "hi": "बीती ताहि बिसार दे"
+       "id": "other",
+       "en": "Someone else's",
+       "hi": "किसी और का"
       }
      ],
-     "answer": "one"
+     "answer": "own"
     },
     {
      "kind": "do",
-     "target": "left:e",
-     "expect": "all-matched",
+     "target": "right:*",
+     "expect": "matched:b",
      "say": {
-      "en": "Match all the other lines too.",
-      "hi": "बाक़ी सभी पंक्तियाँ भी मिलाओ।"
+      "en": "Match the second line.",
+      "hi": "दूसरी पंक्ति का जोड़ा बनाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Giridhar Kavirai's kundaliyas give simple life advice that people still use as sayings. The first says: think before you act, or you will regret it and people will laugh. The second says: let the past go, look to the future and do what you can do well.",
-      "hi": "गिरधर कविराय की कुंडलियाँ जीवन की सीधी सलाह देती हैं जिन्हें लोग आज भी कहावतों की तरह बोलते हैं। पहली कहती है: काम से पहले सोचो, नहीं तो पछताओगे और लोग हँसेंगे। दूसरी कहती है: बीते को जाने दो, आगे की सोचो और वही करो जो अच्छी तरह कर सको।"
+      "en": "Giridhar Kavirai's kundaliyas give simple life advice that people still use as sayings. The first says: think before you act, or you will regret it and people will laugh. The second says: let the past go, look ahead and do what you can do well.",
+      "hi": "गिरधर कविराय की कुंडलियाँ जीवन की आसान सीख देती हैं जिन्हें लोग आज भी कहावत की तरह बोलते हैं। पहली कहती है: काम से पहले सोचो, नहीं तो पछताओगे और लोग हँसेंगे। दूसरी कहती है: बीते को भूलो, आगे देखो और वही करो जो अच्छे से कर सको।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other lines.",
+      "hi": "बाक़ी पंक्तियों के जोड़े बनाओ।"
      }
     },
     {
@@ -170,83 +209,83 @@
      "items": [
       {
        "q": {
-        "en": "What happens to a person who acts without thinking, in the first kundaliya?",
-        "hi": "पहली कुंडलिया के अनुसार बिना सोचे काम करने वाले का क्या होता है?"
+        "en": "\"बिना बिचारे जो करै, सो पाछे पछिताय\" means...",
+        "hi": "\"बिना बिचारे जो करै, सो पाछे पछिताय\" का अर्थ है..."
        },
        "options": [
         {
-         "en": "He regrets later and people laugh at him",
-         "hi": "वह बाद में पछताता है और लोग उस पर हँसते हैं"
+         "en": "Act without thinking, regret later",
+         "hi": "बिना सोचे करो तो बाद में पछताओ"
         },
         {
-         "en": "He becomes famous",
-         "hi": "वह प्रसिद्ध हो जाता है"
+         "en": "Never work at all",
+         "hi": "कभी काम मत करो"
         },
         {
-         "en": "He sleeps peacefully",
-         "hi": "वह चैन से सोता है"
+         "en": "Always work fast",
+         "hi": "हमेशा जल्दी काम करो"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Hasty work goes wrong, and then the mind keeps troubling us.",
-        "hi": "जल्दबाज़ी का काम बिगड़ता है और फिर मन को कचोटता रहता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The poem says the opposite: such work is spoilt and the world laughs.",
-         "hi": "कविता उलटा कहती है: ऐसा काम बिगड़ता है और दुनिया हँसती है।"
+         "en": "The line is about thinking first, not about stopping work.",
+         "hi": "पंक्ति पहले सोचने की बात करती है, काम छोड़ने की नहीं।"
         },
         {
-         "en": "The poem says his mind finds no peace, food or fun does not feel good.",
-         "hi": "कविता कहती है कि उसके मन को चैन नहीं मिलता, खाना-पीना अच्छा नहीं लगता।"
+         "en": "Hurry without thought is what it warns against.",
+         "hi": "यह बिना सोचे जल्दबाज़ी से ही सावधान करती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "बिचारे = सोचकर, पाछे = बाद में, पछिताय = पछताता है.",
+        "hi": "\"बिचारे\" यानी सोचकर, \"पाछे\" यानी बाद में, \"पछिताय\" यानी पछताता है।"
+       }
       },
       {
        "q": {
-        "en": "What does the second kundaliya ask us to do with the past?",
-        "hi": "दूसरी कुंडलिया बीती बातों के साथ क्या करने को कहती है?"
+        "en": "Which line asks us to let go of the past?",
+        "hi": "कौन-सी पंक्ति बीते को भूलने को कहती है?"
        },
        "options": [
         {
-         "en": "Forget it and think of the future",
-         "hi": "उसे भुलाकर आगे की सोचना"
+         "en": "बीती ताहि बिसार दे",
+         "hi": "बीती ताहि बिसार दे"
         },
         {
-         "en": "Remember every mistake all day",
-         "hi": "हर ग़लती दिन भर याद रखना"
+         "en": "काम बिगारे आपनो",
+         "hi": "काम बिगारे आपनो"
         },
         {
-         "en": "Tell everyone about it",
-         "hi": "सबको उसके बारे में बताते फिरना"
+         "en": "बिना बिचारे जो करै",
+         "hi": "बिना बिचारे जो करै"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A person who looks ahead can still make good use of the time left.",
-        "hi": "जो आगे देखता है वह बचे हुए समय का अच्छा उपयोग कर सकता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "That only brings sadness. The poet asks us to let it go.",
-         "hi": "इससे केवल दुख होता है। कवि उसे छोड़ देने को कहते हैं।"
+         "en": "This is about spoiling one's work.",
+         "hi": "यह अपना काम बिगाड़ने की बात है।"
         },
         {
-         "en": "The poem does not ask for this. It asks us to look ahead.",
-         "hi": "कविता यह नहीं कहती। वह आगे देखने को कहती है।"
+         "en": "This is about acting without thought.",
+         "hi": "यह बिना सोचे काम करने की बात है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "बिसार दे means forget: forget what is over.",
+        "hi": "\"बिसार दे\" यानी भूल जा: जो बीत गया उसे भूल जा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Say the first line aloud with a friend and clap the beat. Then write a real-life example for it in one sentence.",
-      "hi": "पहली पंक्ति दोस्त के साथ ज़ोर से बोलो और ताल पर ताली बजाओ। फिर उसका जीवन का एक उदाहरण एक वाक्य में लिखो।"
+      "en": "Say the first line aloud with a friend and clap the beat. Then give a real-life example for it in one sentence.",
+      "hi": "दोस्त के साथ पहली पंक्ति ज़ोर से बोलो और ताली से लय बजाओ। फिर उसका एक सच्चा उदाहरण एक वाक्य में बताओ।"
      }
     }
    ]
@@ -254,136 +293,178 @@
   {
    "id": "c07-hindi-ghml1-ch06-choices",
    "topic": "6.2",
-   "template": "scenario",
+   "template": "rachna",
    "title": {
-    "en": "What would you do?",
-    "hi": "तुम क्या करोगे?"
+    "en": "Wise way or regret?",
+    "hi": "समझदारी या पछतावा?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "setting": "school road",
-    "role": {
-     "en": "A Class 7 student",
-     "hi": "कक्षा 7 का एक विद्यार्थी"
+    "mode": "sort",
+    "ask": {
+     "en": "Which way does this choice lead?",
+     "hi": "यह चुनाव किस राह ले जाता है?"
     },
-    "scenes": [
+    "bins": [
      {
-      "id": "ball",
-      "text": {
-       "en": "Your ball rolls onto a busy road near school. Your friends shout, 'Quick, run and get it!'",
-       "hi": "स्कूल के पास की व्यस्त सड़क पर तुम्हारी गेंद लुढ़क गई। दोस्त चिल्लाते हैं, 'जल्दी दौड़कर ले आओ!'"
-      },
-      "choices": [
-       {
-        "id": "run",
-        "text": {
-         "en": "Run onto the road at once",
-         "hi": "तुरंत सड़क पर दौड़ पड़ो"
-        },
-        "next": "marks",
-        "good": false,
-        "feedback": {
-         "en": "You did not think first. A vehicle may come, and then you will be sorry. Think before you act.",
-         "hi": "तुमने पहले नहीं सोचा। कोई गाड़ी आ सकती है और फिर पछताना पड़ेगा। काम से पहले सोचो।"
-        }
-       },
-       {
-        "id": "look",
-        "text": {
-         "en": "Stop, look both ways, and then fetch the ball",
-         "hi": "रुको, दोनों ओर देखो और फिर गेंद लाओ"
-        },
-        "next": "marks",
-        "good": true,
-        "feedback": {
-         "en": "Well thought. Thinking first kept you safe.",
-         "hi": "अच्छा सोचा। पहले सोचने से तुम सुरक्षित रहे।"
-        }
-       }
-      ]
+      "id": "wise",
+      "label": {
+       "en": "The wise way",
+       "hi": "समझदारी की राह"
+      }
      },
      {
-      "id": "marks",
+      "id": "regret",
+      "label": {
+       "en": "The way to regret",
+       "hi": "पछतावे की राह"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "run",
       "text": {
-       "en": "A week later the test result comes. Your marks are lower than you hoped. You keep thinking about one mistake and feel low all day.",
-       "hi": "एक हफ़्ते बाद परीक्षा का परिणाम आता है। तुम्हारे अंक आशा से कम हैं। तुम एक ग़लती के बारे में सोचते रहते हो और दिन भर उदास रहते हो।"
+       "en": "Ball on a busy road: run onto it at once",
+       "hi": "व्यस्त सड़क पर गेंद: तुरंत सड़क पर दौड़ पड़ो"
       },
-      "choices": [
-       {
-        "id": "brood",
-        "text": {
-         "en": "Keep thinking about the mistake all day",
-         "hi": "पूरे दिन उसी ग़लती के बारे में सोचते रहो"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "The past cannot be changed. Brooding only spoils today.",
-         "hi": "बीता हुआ बदला नहीं जा सकता। उदास रहने से आज भी बिगड़ता है।"
-        }
-       },
-       {
-        "id": "plan",
-        "text": {
-         "en": "Let go of the past and plan how to study better next time",
-         "hi": "बीते को भूलो और सोचो कि अगली बार कैसे बेहतर पढ़ोगे"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "'Forget what is over and think ahead.' You turned a mistake into a plan.",
-         "hi": "'बीती ताहि बिसार दे, आगे की सुधि ले।' तुमने ग़लती को योजना में बदल दिया।"
-        }
-       }
-      ]
+      "bin": "regret",
+      "why": {
+       "en": "No thinking first: a vehicle may come. That is the road to regret.",
+       "hi": "पहले सोचा नहीं: कोई गाड़ी आ सकती है। यह पछतावे की राह है।"
+      }
+     },
+     {
+      "id": "look",
+      "text": {
+       "en": "Stop, look both ways, then fetch the ball",
+       "hi": "रुको, दोनों ओर देखो, फिर गेंद लाओ"
+      },
+      "bin": "wise",
+      "why": {
+       "en": "Thinking first kept you safe: the first kundaliya's advice.",
+       "hi": "पहले सोचने से तुम सुरक्षित रहे: पहली कुंडलिया की सीख।"
+      }
+     },
+     {
+      "id": "brood",
+      "text": {
+       "en": "Low marks: keep thinking about the mistake all day",
+       "hi": "कम अंक: पूरे दिन उसी ग़लती के बारे में सोचते रहो"
+      },
+      "bin": "regret",
+      "why": {
+       "en": "The past cannot be changed; brooding only spoils today.",
+       "hi": "बीता हुआ बदल नहीं सकता; उसी में अटके रहने से आज भी बिगड़ता है।"
+      }
+     },
+     {
+      "id": "plan",
+      "text": {
+       "en": "Low marks: let it go and plan to study better",
+       "hi": "कम अंक: बीते को छोड़ो, बेहतर पढ़ने की योजना बनाओ"
+      },
+      "bin": "wise",
+      "why": {
+       "en": "Forget what is over and think ahead: the second kundaliya.",
+       "hi": "बीते को भूलो और आगे की सोचो: दूसरी कुंडलिया।"
+      }
+     },
+     {
+      "id": "angry",
+      "text": {
+       "en": "In anger, say anything to a friend",
+       "hi": "ग़ुस्से में दोस्त को कुछ भी कह दो"
+      },
+      "bin": "regret",
+      "why": {
+       "en": "Words said without thinking can hurt and cannot be taken back.",
+       "hi": "बिना सोचे कहे शब्द चोट देते हैं और वापस नहीं आते।"
+      }
+     },
+     {
+      "id": "read",
+      "text": {
+       "en": "In a test, read the whole question first, then write",
+       "hi": "परीक्षा में पहले पूरा सवाल पढ़ो, फिर लिखो"
+      },
+      "bin": "wise",
+      "why": {
+       "en": "Thinking before writing saves you from silly mistakes.",
+       "hi": "लिखने से पहले सोचने से छोटी-छोटी ग़लतियाँ नहीं होतीं।"
+      }
+     },
+     {
+      "id": "quit",
+      "text": {
+       "en": "Lost a match, so give up playing for good",
+       "hi": "एक मैच हारे, तो खेलना ही छोड़ दो"
+      },
+      "bin": "regret",
+      "why": {
+       "en": "Holding on to one loss stops you from trying again.",
+       "hi": "एक हार को पकड़े रहने से दोबारा कोशिश ही नहीं होती।"
+      }
+     },
+     {
+      "id": "learn",
+      "text": {
+       "en": "Lost a match: think what to do better next time",
+       "hi": "मैच हारे: सोचो अगली बार क्या बेहतर करोगे"
+      },
+      "bin": "wise",
+      "why": {
+       "en": "Looking ahead turns a loss into a plan.",
+       "hi": "आगे देखने से हार भी योजना बन जाती है।"
+      }
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "choice:ball:look",
-     "expect": "chose:look",
+     "target": "bin:*",
+     "expect": "sorted:*",
      "say": {
-      "en": "Choose what to do about the ball. Read each choice carefully.",
-      "hi": "गेंद के बारे में चुनो कि क्या करना है। हर विकल्प ध्यान से पढ़ो।"
+      "en": "Read the choice at the top. Is it the wise way or the way to regret?",
+      "hi": "ऊपर का चुनाव पढ़ो। यह समझदारी की राह है या पछतावे की?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Your test marks are low. Which is wiser?",
-      "hi": "परीक्षा में कम अंक आए हैं। कौन-सा तरीक़ा समझदारी का है?"
+      "en": "You get low marks. Which choice follows \"बीती ताहि बिसार दे\"?",
+      "hi": "तुम्हारे अंक कम आए। \"बीती ताहि बिसार दे\" के हिसाब से कौन-सा चुनाव सही है?"
      },
      "options": [
       {
        "id": "plan",
-       "en": "Plan to do better next time",
-       "hi": "अगली बार बेहतर करने की योजना बनाना"
+       "en": "Let it go and plan ahead",
+       "hi": "बीते को छोड़ो, आगे की योजना बनाओ"
       },
       {
        "id": "brood",
-       "en": "Feel sad about it all day",
-       "hi": "पूरे दिन उसी का दुख मनाना"
+       "en": "Keep thinking about it all day",
+       "hi": "पूरे दिन उसी के बारे में सोचो"
       }
      ],
      "answer": "plan"
     },
     {
      "kind": "do",
-     "target": "choice:marks:plan",
-     "expect": "chose:plan",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Now choose what to do about the low marks.",
-      "hi": "अब कम अंकों के बारे में चुनो कि क्या करना है।"
+      "en": "Sort all the choices.",
+      "hi": "सारे चुनाव छाँटो।"
      }
     },
     {
      "kind": "explain",
      "say": {
       "en": "The two kundaliyas fit real life. The first teaches us to stop and think before we act, as at the busy road. The second teaches us not to carry past mistakes around, but to plan the next step. Together they make a wise person.",
-      "hi": "दोनों कुंडलियाँ असली जीवन में काम आती हैं। पहली सिखाती है कि व्यस्त सड़क की तरह कोई भी काम करने से पहले रुककर सोचो। दूसरी सिखाती है कि पुरानी ग़लतियाँ ढोते मत रहो, अगला क़दम सोचो। दोनों साथ चलें तो इंसान समझदार बनता है।"
+      "hi": "दोनों कुंडलियाँ असली ज़िंदगी पर लागू होती हैं। पहली सिखाती है कि काम से पहले रुककर सोचो, जैसे व्यस्त सड़क पर। दूसरी सिखाती है कि पुरानी ग़लतियाँ ढोते मत रहो, अगले क़दम की योजना बनाओ। दोनों मिलकर इंसान को समझदार बनाती हैं।"
      }
     },
     {
@@ -391,39 +472,75 @@
      "items": [
       {
        "q": {
-        "en": "Which kundaliya's advice helped at the busy road?",
-        "hi": "व्यस्त सड़क पर किस कुंडलिया की सीख काम आई?"
+        "en": "Which choice follows the first kundaliya?",
+        "hi": "कौन-सा चुनाव पहली कुंडलिया की सीख है?"
        },
        "options": [
         {
-         "en": "The first: think before you act",
-         "hi": "पहली: काम से पहले सोचो"
+         "en": "Stop and look both ways before fetching the ball",
+         "hi": "गेंद लाने से पहले रुककर दोनों ओर देखना"
         },
         {
-         "en": "The second: forget the past",
-         "hi": "दूसरी: बीते को भूल जाओ"
+         "en": "Run onto the road at once",
+         "hi": "तुरंत सड़क पर दौड़ना"
         },
         {
-         "en": "Neither of them",
-         "hi": "दोनों में से कोई नहीं"
+         "en": "Cry about the lost ball",
+         "hi": "खोई गेंद पर रोना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "At the road you needed to think before acting.",
-        "hi": "सड़क पर तुम्हें काम करने से पहले सोचने की ज़रूरत थी।"
-       },
        "wrong": [
         "",
         {
-         "en": "That advice fits the low marks, which were already over.",
-         "hi": "वह सीख कम अंकों पर लागू होती है, जो पहले ही बीत चुके थे।"
+         "en": "That is acting without thinking.",
+         "hi": "यह बिना सोचे काम करना है।"
         },
         {
-         "en": "Both fit real life; here the first one saved you from a risky run.",
-         "hi": "दोनों जीवन में काम आती हैं; यहाँ पहली ने जोखिम भरी दौड़ से बचाया।"
+         "en": "That neither thinks ahead nor acts wisely.",
+         "hi": "इसमें न सोच है न समझदारी।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Think first, then act: बिना बिचारे जो करै, सो पाछे पछिताय.",
+        "hi": "पहले सोचो, फिर करो: बिना बिचारे जो करै, सो पाछे पछिताय।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why is brooding over a mistake the way to regret?",
+        "hi": "ग़लती पर अटके रहना पछतावे की राह क्यों है?"
+       },
+       "options": [
+        {
+         "en": "It spoils today and changes nothing",
+         "hi": "इससे आज भी बिगड़ता है और कुछ नहीं बदलता"
+        },
+        {
+         "en": "It makes marks higher",
+         "hi": "इससे अंक बढ़ जाते हैं"
+        },
+        {
+         "en": "It is the second kundaliya's advice",
+         "hi": "यह दूसरी कुंडलिया की सीख है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Brooding does not change marks.",
+         "hi": "अटके रहने से अंक नहीं बदलते।"
+        },
+        {
+         "en": "The second kundaliya says the opposite: forget the past.",
+         "hi": "दूसरी कुंडलिया उलटा कहती है: बीते को भूलो।"
+        }
+       ],
+       "why": {
+        "en": "The past is past; only the next step can be changed.",
+        "hi": "बीता हुआ बीत गया; बदला सिर्फ़ अगला क़दम जा सकता है।"
+       }
       }
      ]
     },
@@ -431,7 +548,695 @@
      "kind": "explore",
      "say": {
       "en": "Make up your own small situation for either kundaliya and tell it to a friend.",
-      "hi": "किसी भी एक कुंडलिया के लिए अपनी कोई छोटी स्थिति सोचो और दोस्त को सुनाओ।"
+      "hi": "किसी भी कुंडलिया के लिए अपनी छोटी-सी स्थिति बनाओ और दोस्त को सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch06-tuk",
+   "topic": "6.3",
+   "template": "rachna",
+   "title": {
+    "en": "The rhyme of a kundaliya-style couplet",
+    "hi": "कुंडलिया जैसी पंक्तियों की तुक"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "role": "tuk",
+    "ask": {
+     "en": "Tap the rhyming line ends",
+     "hi": "पंक्तियों के अंत के तुक वाले शब्द टैप करो"
+    },
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "सोचकर",
+       "जो",
+       "चले,",
+       "राह",
+       "उसकी",
+       "आसान।",
+       "जल्दी",
+       "में",
+       "जो",
+       "भागे,",
+       "होता",
+       "है",
+       "नुक़सान।"
+      ],
+      "hits": [
+       5,
+       12
+      ],
+      "en": "Who goes after thinking has an easy road; who rushes meets with loss.",
+      "why": {
+       "en": "आसान and नुक़सान both end in \"-आन\".",
+       "hi": "\"आसान\" और \"नुक़सान\" दोनों \"-आन\" पर ख़त्म होते हैं।"
+      },
+      "notes": {
+       "2": {
+        "en": "\"Chale\" ends the first half-line, but the rhyme is at the end of each line.",
+        "hi": "\"चले\" आधी पंक्ति का अंत है; तुक पूरी पंक्ति के अंत में है।"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "बीती",
+       "बात",
+       "बिसार",
+       "दो,",
+       "देखो",
+       "आगे",
+       "राह।",
+       "जो",
+       "आसानी",
+       "से",
+       "बने,",
+       "उसकी",
+       "रखो",
+       "चाह।"
+      ],
+      "hits": [
+       6,
+       13
+      ],
+      "en": "Forget what is past, look at the road ahead; wish for what comes easily.",
+      "why": {
+       "en": "राह and चाह rhyme on \"-आह\".",
+       "hi": "\"राह\" और \"चाह\" \"-आह\" पर तुक मिलाते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s1",
+     "say": {
+      "en": "These are practice lines in the style of a kundaliya. Tap the two rhyming line ends.",
+      "hi": "ये कुंडलिया जैसी अभ्यास पंक्तियाँ हैं। दोनों पंक्तियों के अंत के तुक वाले शब्द टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word rhymes with \"राह\"?",
+      "hi": "\"राह\" से कौन-सा शब्द तुक मिलाता है?"
+     },
+     "options": [
+      {
+       "id": "chaah",
+       "en": "चाह",
+       "hi": "चाह"
+      },
+      {
+       "id": "aage",
+       "en": "आगे",
+       "hi": "आगे"
+      },
+      {
+       "id": "baat",
+       "en": "बात",
+       "hi": "बात"
+      }
+     ],
+     "answer": "chaah"
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s2",
+     "say": {
+      "en": "Find the rhyme in the second couplet.",
+      "hi": "दूसरे जोड़े में तुक ढूँढो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A kundaliya is a six-line poem. It begins like a doha (two lines with a rhyme and a pause in each line) and then goes on; its last words come back to its first words, like a coiled rope. The rhyme at the line ends and the steady beat make it easy to remember as a saying.",
+      "hi": "कुंडलिया छह पंक्तियों की कविता है। यह दोहे की तरह शुरू होती है (दो पंक्तियाँ, हर पंक्ति में एक ठहराव और अंत में तुक) और फिर आगे बढ़ती है; इसके आख़िरी शब्द पहले शब्दों पर लौट आते हैं, जैसे कुंडली मारी रस्सी। पंक्तियों के अंत की तुक और बराबर लय इसे कहावत की तरह याद रखना आसान बनाती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Check that both rhymes are found.",
+      "hi": "देखो कि दोनों तुक मिल गईं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why is a kundaliya called \"kundaliya\"?",
+        "hi": "कुंडलिया को \"कुंडलिया\" क्यों कहते हैं?"
+       },
+       "options": [
+        {
+         "en": "Its end comes back to its start, like a coil",
+         "hi": "इसका अंत शुरुआत पर लौट आता है, कुंडली जैसा"
+        },
+        {
+         "en": "It is about snakes",
+         "hi": "यह साँपों के बारे में है"
+        },
+        {
+         "en": "It has one line",
+         "hi": "इसमें एक पंक्ति होती है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The name is about its shape, not its subject.",
+         "hi": "नाम इसके ढाँचे से है, विषय से नहीं।"
+        },
+        {
+         "en": "It has six lines.",
+         "hi": "इसमें छह पंक्तियाँ होती हैं।"
+        }
+       ],
+       "why": {
+        "en": "Like a coiled rope, the poem ends where it began.",
+        "hi": "कुंडली मारी रस्सी की तरह कविता वहीं ख़त्म होती है जहाँ से शुरू हुई।"
+       }
+      },
+      {
+       "q": {
+        "en": "How many lines does a kundaliya have?",
+        "hi": "कुंडलिया में कितनी पंक्तियाँ होती हैं?"
+       },
+       "options": [
+        {
+         "en": "Six",
+         "hi": "छह"
+        },
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "Four",
+         "hi": "चार"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Two lines make a doha, which is only its start.",
+         "hi": "दो पंक्तियाँ दोहा हैं, जो इसकी बस शुरुआत है।"
+        },
+        {
+         "en": "Four is too few.",
+         "hi": "चार कम हैं।"
+        }
+       ],
+       "why": {
+        "en": "A kundaliya has six lines: a doha and four more.",
+        "hi": "कुंडलिया में छह पंक्तियाँ होती हैं: एक दोहा और चार और।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try to make two lines of your own that rhyme, with a pause in the middle of each. Clap the beat.",
+      "hi": "अपनी दो तुक वाली पंक्तियाँ बनाने की कोशिश करो, हर पंक्ति के बीच में ठहराव हो। ताली से लय बजाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch06-roop",
+   "topic": "6.4",
+   "template": "rachna",
+   "title": {
+    "en": "Old forms and today's Hindi",
+    "hi": "पुराने रूप, आज की हिंदी"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "left": {
+     "en": "Word in the poem",
+     "hi": "कविता का शब्द"
+    },
+    "right": {
+     "en": "Today's Hindi",
+     "hi": "आज की हिंदी"
+    },
+    "ask": {
+     "en": "What is the lit word in today's Hindi?",
+     "hi": "चमकता शब्द आज की हिंदी में क्या है?"
+    },
+    "pairs": [
+     {
+      "id": "bichare",
+      "a": {
+       "en": "bichare",
+       "hi": "बिचारे"
+      },
+      "b": {
+       "en": "thinking it over",
+       "hi": "विचार करके, सोचकर"
+      },
+      "why": {
+       "en": "बिचार is the old form of विचार.",
+       "hi": "\"बिचार\" \"विचार\" का पुराना रूप है।"
+      }
+     },
+     {
+      "id": "karai",
+      "a": {
+       "en": "karai",
+       "hi": "करै"
+      },
+      "b": {
+       "en": "does",
+       "hi": "करे, करता है"
+      },
+      "why": {
+       "en": "The old ending -ै is -े or -ता है today.",
+       "hi": "पुराना अंत \"-ै\" आज \"-े\" या \"-ता है\" है।"
+      }
+     },
+     {
+      "id": "pachhitay",
+      "a": {
+       "en": "pachhitay",
+       "hi": "पछिताय"
+      },
+      "b": {
+       "en": "regrets",
+       "hi": "पछताता है"
+      },
+      "why": {
+       "en": "पछिताय is the old form of पछताना.",
+       "hi": "\"पछिताय\" \"पछताना\" का पुराना रूप है।"
+      }
+     },
+     {
+      "id": "aapno",
+      "a": {
+       "en": "aapno",
+       "hi": "आपनो"
+      },
+      "b": {
+       "en": "one's own",
+       "hi": "अपना"
+      },
+      "why": {
+       "en": "The -ो ending is -ा today: आपनो, अपना.",
+       "hi": "अंत का \"-ो\" आज \"-ा\" है: आपनो, अपना।"
+      }
+     },
+     {
+      "id": "hansay",
+      "a": {
+       "en": "hansay",
+       "hi": "हँसाय"
+      },
+      "b": {
+       "en": "laughter, being laughed at",
+       "hi": "हँसी, हँसाई"
+      },
+      "why": {
+       "en": "होत हँसाय means people laugh at you.",
+       "hi": "\"होत हँसाय\" यानी लोग हँसते हैं।"
+      }
+     },
+     {
+      "id": "bisar",
+      "a": {
+       "en": "bisar",
+       "hi": "बिसार"
+      },
+      "b": {
+       "en": "forget",
+       "hi": "भुला दो"
+      },
+      "why": {
+       "en": "बिसारना is an old word for forgetting.",
+       "hi": "\"बिसारना\" भूलने का पुराना शब्द है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:bichare",
+     "say": {
+      "en": "The poem's Hindi is old. Tap today's word for the lit one.",
+      "hi": "कविता की हिंदी पुरानी है। चमकते शब्द का आज वाला रूप टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"आपनो\" ends in -ो. What is it in today's Hindi?",
+      "hi": "\"आपनो\" \"-ो\" पर ख़त्म होता है। आज की हिंदी में यह क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "apna",
+       "en": "अपना",
+       "hi": "अपना"
+      },
+      {
+       "id": "aap",
+       "en": "आप",
+       "hi": "आप"
+      },
+      {
+       "id": "apne",
+       "en": "अपने",
+       "hi": "अपने"
+      }
+     ],
+     "answer": "apna"
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:karai",
+     "say": {
+      "en": "Next: करै.",
+      "hi": "अगला: करै।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Giridhar Kavirai wrote in an older Hindi spoken long ago (close to Braj and Awadhi). Many words change a little: बिचार becomes विचार, -ै becomes -े, -ो becomes -ा. Once you see the pattern, the old lines become easy to read.",
+      "hi": "गिरधर कविराय ने बहुत पहले बोली जाने वाली पुरानी हिंदी (ब्रज और अवधी के क़रीब) में लिखा। कई शब्द थोड़े बदलते हैं: \"बिचार\" से \"विचार\", \"-ै\" से \"-े\", \"-ो\" से \"-ा\"। यह ढंग समझ आ जाए तो पुरानी पंक्तियाँ पढ़ना आसान हो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest of the words.",
+      "hi": "बाक़ी शब्दों के जोड़े बनाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"बिसार दे\" in today's Hindi is...",
+        "hi": "\"बिसार दे\" आज की हिंदी में है..."
+       },
+       "options": [
+        {
+         "en": "भुला दे",
+         "hi": "भुला दे"
+        },
+        {
+         "en": "बैठ जा",
+         "hi": "बैठ जा"
+        },
+        {
+         "en": "बता दे",
+         "hi": "बता दे"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is a different word.",
+         "hi": "यह अलग शब्द है।"
+        },
+        {
+         "en": "That is a different word.",
+         "hi": "यह अलग शब्द है।"
+        }
+       ],
+       "why": {
+        "en": "बिसारना means to forget.",
+        "hi": "\"बिसारना\" यानी भूलना।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which change turns \"आपनो\" into today's word?",
+        "hi": "किस बदलाव से \"आपनो\" आज का शब्द बनता है?"
+       },
+       "options": [
+        {
+         "en": "-ो becomes -ा (अपना)",
+         "hi": "\"-ो\" से \"-ा\" (अपना)"
+        },
+        {
+         "en": "Add -गा at the end",
+         "hi": "आख़िर में \"-गा\" जोड़ो"
+        },
+        {
+         "en": "No change",
+         "hi": "कोई बदलाव नहीं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "-गा makes a future verb, not this word.",
+         "hi": "\"-गा\" भविष्यत् काल की क्रिया बनाता है।"
+        },
+        {
+         "en": "आपनो is not used today.",
+         "hi": "आज \"आपनो\" नहीं बोलते।"
+        }
+       ],
+       "why": {
+        "en": "Old -ो endings often become -ा today.",
+        "hi": "पुराने \"-ो\" वाले अंत अक्सर आज \"-ा\" बन जाते हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Read the first line of the kundaliya aloud in today's Hindi. Start again to play once more.",
+      "hi": "कुंडलिया की पहली पंक्ति आज की हिंदी में ज़ोर से बोलो। \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch06-anubhav",
+   "topic": "6.5",
+   "template": "rachna",
+   "title": {
+    "en": "A time I acted without thinking",
+    "hi": "जब मैंने बिना सोचे काम किया"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "story",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "title",
+      "text": {
+       "en": "A lesson in haste",
+       "hi": "जल्दबाज़ी का सबक़"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "start",
+      "text": {
+       "en": "Last week I had to make a painting for a drawing contest.",
+       "hi": "पिछले हफ़्ते मुझे चित्र-प्रतियोगिता के लिए एक चित्र बनाना था।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "problem",
+      "text": {
+       "en": "In a hurry I folded the paper before the colours dried, and the painting was spoilt.",
+       "hi": "जल्दी के चक्कर में मैंने रंग सूखने से पहले ही काग़ज़ मोड़ दिया और चित्र बिगड़ गया।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "end",
+      "text": {
+       "en": "I felt sad, but then I calmly made a new one and handed it in on time.",
+       "hi": "मैं उदास हुई, पर फिर आराम से नया चित्र बनाया और समय पर जमा किया।"
+      }
+     },
+     {
+      "id": "p5",
+      "slot": "lesson",
+      "text": {
+       "en": "Lesson: think before you act, and look ahead instead of crying over a mistake.",
+       "hi": "सीख: काम से पहले सोचो, और बीती ग़लती पर रोने की जगह आगे की सुध लो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:title",
+     "say": {
+      "en": "This is a story from life. Start with its title.",
+      "hi": "यह ज़िंदगी से ली गई कहानी है। शीर्षक से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:start",
+     "say": {
+      "en": "Who, where, when? Tap the beginning.",
+      "hi": "कौन, कहाँ, कब? शुरुआत टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which part shows \"बिना सोचे काम\"?",
+      "hi": "किस हिस्से में \"बिना सोचे काम\" दिखता है?"
+     },
+     "options": [
+      {
+       "id": "problem",
+       "en": "Folding the wet painting in a hurry",
+       "hi": "जल्दी में गीला चित्र मोड़ना"
+      },
+      {
+       "id": "end",
+       "en": "Making a new painting calmly",
+       "hi": "आराम से नया चित्र बनाना"
+      }
+     ],
+     "answer": "problem"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:problem",
+     "say": {
+      "en": "Tap the problem.",
+      "hi": "मुश्किल टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A story from your own life (अनुभव) follows the same frame: title, beginning, problem, ending and lesson. Write in the first person (मैं), in the past tense, and link the lesson to the kundaliyas: think first, and let a mistake go.",
+      "hi": "अपने जीवन की कहानी (अनुभव) भी उसी ढाँचे पर चलती है: शीर्षक, शुरुआत, मुश्किल, अंत और सीख। \"मैं\" बनकर, भूतकाल में लिखो, और सीख को कुंडलियों से जोड़ो: पहले सोचो, और ग़लती को पीछे छोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the story page.",
+      "hi": "कहानी का पन्ना पूरा करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which kundaliya fits the problem part?",
+        "hi": "मुश्किल वाले हिस्से से कौन-सी कुंडलिया जुड़ती है?"
+       },
+       "options": [
+        {
+         "en": "Act without thinking, regret later",
+         "hi": "बिना सोचे करो तो बाद में पछताओ"
+        },
+        {
+         "en": "Forget what is past",
+         "hi": "बीते को भूल जाओ"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That fits the ending, where she lets the mistake go.",
+         "hi": "वह अंत से जुड़ती है, जहाँ ग़लती को पीछे छोड़ा गया।"
+        }
+       ],
+       "why": {
+        "en": "Folding the wet paper in a hurry was acting without thinking.",
+        "hi": "जल्दी में गीला काग़ज़ मोड़ना बिना सोचे किया काम था।"
+       }
+      },
+      {
+       "q": {
+        "en": "A story from your own life is best written as...",
+        "hi": "अपने जीवन की कहानी सबसे अच्छी कैसे लिखी जाती है?"
+       },
+       "options": [
+        {
+         "en": "\"I\" (मैं), in the past tense",
+         "hi": "\"मैं\" बनकर, भूतकाल में"
+        },
+        {
+         "en": "\"He\", in the future",
+         "hi": "\"वह\" बनकर, भविष्यत् काल में"
+        },
+        {
+         "en": "A list of words",
+         "hi": "शब्दों की सूची"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "It is your story and it has already happened.",
+         "hi": "यह तुम्हारी कहानी है और हो चुकी है।"
+        },
+        {
+         "en": "A story needs sentences in order.",
+         "hi": "कहानी को क्रम से वाक्य चाहिए।"
+        }
+       ],
+       "why": {
+        "en": "It happened to me, and it is over: मैं and the past tense.",
+        "hi": "यह मेरे साथ हुआ और बीत गया: \"मैं\" और भूतकाल।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write your own five-line story of a time you acted in a hurry. Use the same frame.",
+      "hi": "जब तुमने जल्दी में कुछ किया, उस पर अपनी पाँच पंक्तियों की कहानी इसी ढाँचे में लिखो।"
      }
     }
    ]

@@ -780,6 +780,111 @@
           "finished"
         ],
         "notes": "Sundial shadow angle atan(sin(lat) x tan(hour angle)) at 23 degrees N; water-clock flow proportional to the square root of the height; pendulum T = 2 pi sqrt(L/g), independent of a small swing."
+      },
+
+    {
+        "id": "rachna",
+        "colour": "#6D28D9",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Story and sentence desk",
+          "hi": "रचना की मेज़"
+        },
+        "about": {
+          "en": "Hindi reading, word, grammar and writing practice in single taps, checked as you go: walk a story map event by event, join the right words to a word web, tap the words in a sentence that do a job (noun, pronoun, adjective, verb, rhyme and more), sort one card at a time into its group, match a line with its partner, and build a diary, letter, essay, story, speech or paragraph part by part in its real order.",
+          "hi": "हिंदी पढ़ने, शब्द, व्याकरण और लिखने का अभ्यास, एक-एक टैप में और साथ-साथ जाँच के साथ: कहानी-नक्शे पर घटनाएँ क्रम से रखो, शब्द-जाल में सही शब्द जोड़ो, वाक्य में काम करने वाले शब्द (संज्ञा, सर्वनाम, विशेषण, क्रिया, तुक और भी) टैप करो, एक-एक कार्ड उसके समूह में छाँटो, पंक्ति का जोड़ा ढूँढो, और डायरी, पत्र, निबंध, कहानी, भाषण या अनुच्छेद को सही क्रम में हिस्सा-हिस्सा बनाओ।"
+        },
+        "subjects": "Hindi and other languages 3–10 (story order, vocabulary, synonyms and opposites, parts of speech, rhyme, idioms, writing formats)",
+        "config": "{ mode: 'map', events: [{id, text{en,hi} (hi ≤50), why?}] 4–8, ask? } | { mode: 'web', centre{en,hi}, words: [{id, w{en,hi}, ok, why}] 4–10, ask?, tip? } | { mode: 'parts', role?: sangya|sarvanam|visheshan|kriya|kriyavisheshan|yojak|muhavara|tuk|dhwani|viram|uddeshya|vidheya, items: [{id, words[2–14], hits[indices], role?, en?, notes?{index:{en,hi}}, why?}] 1–6, ask? } | { mode: 'sort', bins[2–3]{id,label}, cards[4–10]{id,text,bin,why}, ask? } | { mode: 'pairs', left?, right?, pairs[3–6]{id,a,b,why?}, ask? } | { mode: 'frame', kind: diary|letter|essay|story|speech|para, pieces: one per slot {id, slot, text} }",
+        "targets": [
+          "card:*",
+          "card:<id>",
+          "word:*",
+          "word:<id>",
+          "w:*",
+          "w:<index>",
+          "bin:*",
+          "bin:<id>",
+          "right:*",
+          "right:<id>",
+          "piece:*",
+          "piece:<id>",
+          "reset"
+        ],
+        "events": [
+          "placed:<id>",
+          "placed:*",
+          "ordered",
+          "linked:<id>",
+          "linked:*",
+          "web-done",
+          "found:<id>",
+          "all-found",
+          "sorted:<id>",
+          "sorted:*",
+          "all-sorted",
+          "matched:<id>",
+          "matched:*",
+          "all-matched",
+          "placed:<slot>",
+          "complete",
+          "miss"
+        ],
+        "notes": "Every move is one tap, so guided steps always advance (the older card templates need two taps, card then slot, which guided mode blocks). Wildcard events (sorted:*, linked:*, ...) are declared so a step can wait for any correct move when the order is shuffled. Map, sort, pairs and frame shuffle their cards; parts takes sentences in order and moves on 2.2 s after a sentence is solved. Hindi is shown first; English glosses appear when the page language is English."
+      },
+
+    {
+        "id": "bhasha",
+        "colour": "#B45309",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Language workbench",
+          "hi": "भाषा की कार्यशाला"
+        },
+        "about": {
+          "en": "Word and sentence work for a language lesson, one tap at a time and checked as you go: join a word with its meaning or opposite, put each card in its group, lay a story's events on a story map, build a page (article, notice, paragraph) part by part in its real order, build a sentence from word tiles and see its parts, and find the words in a sentence that do a job.",
+          "hi": "भाषा के पाठ के लिए शब्द और वाक्य का काम, एक-एक टैप में और साथ-साथ जाँच के साथ: शब्द को उसके अर्थ या विलोम से जोड़ो, हर कार्ड को उसके समूह में रखो, कहानी की घटनाओं को कहानी-नक्शे पर लगाओ, लेख, सूचना या अनुच्छेद का पन्ना असली क्रम में हिस्सा-हिस्सा बनाओ, शब्द-टुकड़ों से वाक्य बनाकर उसके भाग देखो, और वाक्य में किसी काम वाले शब्द खोजो।"
+        },
+        "subjects": "hindi 6–8 (शब्द-भंडार, अर्थ, पर्यायवाची, विलोम, कहानी-नक्शा, लेखन-ढाँचा, क्रिया, विशेषण, प्रश्नवाचक शब्द, काल, भाववाचक संज्ञा); any language lesson",
+        "config": "{ mode: 'pairs'|'groups'|'order'|'frame'|'build'|'spot', task?: {en,hi}, pairs?: [{ id, a: card, b: card, why? }] (pairs, 2-7), bins?: [{ id, name: {en,hi}, word? }] (groups, 2-4), cards?: [card + { id, bin, why }] (groups, 3-10, shown in this order), items?: [card + { id, hint? }] in story order (order, 3-8), kind?: {en,hi}, slots?: [{ id, name: {en,hi} }] in page order, parts?: [card + { id, slot, why? }] (frame), sentences?: [{ words: [..2-8], roles?: [{en,hi}|''], gloss?, hint?, note? }] (build, 1-5) | [{ words: [..2-10], find: [index...], why? }] (spot, 1-5), role?: {en,hi}, short?: {en,hi}, hint?: {en,hi} (spot) }; card = { word?: 'fixed text in the content language', text?: {en,hi} }",
+        "targets": [
+          "r:<pair id>",
+          "r:*",
+          "bin:<id>",
+          "bin:*",
+          "card:<id>",
+          "card:*",
+          "piece:<id>",
+          "piece:*",
+          "tile:<i>",
+          "tile:*",
+          "w:<i>",
+          "w:*",
+          "reset"
+        ],
+        "events": [
+          "matched:<id>",
+          "all-matched",
+          "sorted:<card>",
+          "into:<bin>",
+          "all-sorted",
+          "placed:<id>",
+          "ordered",
+          "put:<part>",
+          "filled:<slot>",
+          "complete",
+          "tile-ok",
+          "built:<n>",
+          "built",
+          "found",
+          "spotted:<n>",
+          "all-found",
+          "miss",
+          "reset"
+        ],
+        "notes": "Every move is one tap and the template checks it, so a guided step can name one exact control to show the way (r:amma) or a family (r:*) to let the child finish alone; a wrong tap emits miss and explains itself (where that meaning belongs, which part of the page a piece is, why a card is in another group). Content cards keep the content-language word in both interface languages, with the other language as a smaller helping gloss. Fixed shuffles never show the answer order or the right card first. Only these modes exist; the old card templates' two-tap moves (pick then place) are not used."
       }
   ]
 }

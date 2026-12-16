@@ -23,15 +23,33 @@
   {
    "n": "4.3",
    "title": "Reading an essay: its parts",
-   "labs": [],
-   "why_no_lab": "How an essay moves from question to example to advice is learnt by reading it aloud in class."
+   "labs": [
+    "c07-hindi-ghml1-ch04-essay"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.4",
+   "title": "Words: idioms (मुहावरे) with water",
+   "labs": [
+    "c07-hindi-ghml1-ch04-muhavare"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4.5",
+   "title": "Speaking and writing: a short speech on saving water",
+   "labs": [
+    "c07-hindi-ghml1-ch04-speech"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch04-groundwater",
    "topic": "4.2",
-   "template": "sequence",
+   "template": "rachna",
    "title": {
     "en": "Rain to the earth's piggy bank",
     "hi": "बारिश से धरती की गुल्लक तक"
@@ -39,7 +57,12 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "map",
+    "ask": {
+     "en": "Where does the rain go next?",
+     "hi": "बारिश का पानी आगे कहाँ जाता है?"
+    },
+    "events": [
      {
       "id": "rain",
       "text": {
@@ -50,29 +73,41 @@
      {
       "id": "pond",
       "text": {
-       "en": "Ponds and lakes fill up with the rainwater",
-       "hi": "तालाब और झीलें बारिश के पानी से भर जाते हैं"
+       "en": "Ponds and lakes fill with rainwater",
+       "hi": "तालाब और झीलें पानी से भर जाते हैं"
       }
      },
      {
       "id": "seep",
       "text": {
-       "en": "The water slowly seeps down through the soil",
+       "en": "The water seeps slowly down into the soil",
        "hi": "पानी धीरे-धीरे मिट्टी से रिसकर नीचे जाता है"
+      },
+      "why": {
+       "en": "A pond holds the water long enough for it to soak in.",
+       "hi": "तालाब पानी को इतनी देर रोकता है कि वह ज़मीन में समा सके।"
       }
      },
      {
       "id": "store",
       "text": {
-       "en": "The hidden store of water under the ground grows richer",
-       "hi": "ज़मीन के नीचे छिपा जल-भंडार समृद्ध होता है"
+       "en": "The hidden store under the ground grows",
+       "hi": "ज़मीन के नीचे छिपा जल-भंडार भरता है"
+      },
+      "why": {
+       "en": "This hidden store is the earth's piggy bank.",
+       "hi": "यही छिपा भंडार धरती की गुल्लक है।"
       }
      },
      {
       "id": "year",
       "text": {
-       "en": "Wells and pumps give water through the whole year",
+       "en": "Wells and pumps give water all year",
        "hi": "कुएँ और पंप पूरे साल पानी देते हैं"
+      },
+      "why": {
+       "en": "We use the savings in the dry months.",
+       "hi": "सूखे महीनों में हम यही बचत काम में लाते हैं।"
       }
      }
     ]
@@ -80,61 +115,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:rain",
+     "target": "card:*",
      "expect": "placed:rain",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "Where does the story of water begin? Tap it.",
+      "hi": "पानी की कहानी कहाँ से शुरू होती है? उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "placed:pond",
+     "say": {
+      "en": "Where does the rainwater collect first?",
+      "hi": "बारिश का पानी पहले कहाँ जमा होता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What happens to the underground water store if ponds are filled with soil?",
-      "hi": "अगर तालाबों को मिट्टी से पाट दिया जाए तो ज़मीन के नीचे के जल-भंडार का क्या होगा?"
+      "en": "The pond is full. What happens to its water slowly, over weeks?",
+      "hi": "तालाब भर गया है। हफ़्तों में धीरे-धीरे उसके पानी का क्या होता है?"
      },
      "options": [
       {
-       "id": "less",
-       "en": "It gets less water",
-       "hi": "उसमें कम पानी पहुँचेगा"
+       "id": "seep",
+       "en": "It seeps down into the ground",
+       "hi": "ज़मीन में रिस जाता है"
       },
       {
-       "id": "more",
-       "en": "It gets more water",
-       "hi": "उसमें ज़्यादा पानी पहुँचेगा"
+       "id": "vanish",
+       "en": "It is simply lost",
+       "hi": "बस खो जाता है"
       },
       {
-       "id": "same",
-       "en": "Nothing changes",
-       "hi": "कुछ नहीं बदलेगा"
+       "id": "stay",
+       "en": "It stays in the pond for ever",
+       "hi": "हमेशा तालाब में ही रहता है"
       }
      ],
-     "answer": "less"
+     "answer": "seep"
     },
     {
      "kind": "do",
-     "target": "item:year",
-     "expect": "placed:year",
-     "say": {
-      "en": "Now put the LAST card in the last place.",
-      "hi": "अब सबसे आख़िरी कार्ड को आख़िरी स्थान पर रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "ordered",
      "say": {
-      "en": "Fill all the places in order, then press Check.",
-      "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
+      "en": "Finish the journey of the water.",
+      "hi": "पानी का सफ़र पूरा करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The essay compares the earth to a big piggy bank. In the rainy season we should save rain in it, like coins. Ponds and lakes help, because their water seeps slowly into the ground and fills the hidden store. We use this store the whole year.",
-      "hi": "निबंध धरती की तुलना एक बड़ी गुल्लक से करता है। बरसात में हमें इस गुल्लक में बारिश का पानी सिक्कों की तरह जमा करना चाहिए। तालाब और झीलें इसमें मदद करते हैं, क्योंकि उनका पानी धीरे-धीरे ज़मीन में रिसकर छिपे भंडार को भरता है। इसी भंडार का उपयोग हम पूरे साल करते हैं।"
+      "en": "The essay compares the earth to a big piggy bank (गुल्लक). In the rainy season we should save rain in it, like coins. Ponds and lakes help, because their water seeps slowly into the ground and fills the hidden store we use all year.",
+      "hi": "निबंध धरती की तुलना एक बड़ी गुल्लक से करता है। बरसात में हमें इसमें बारिश सिक्कों की तरह जमा करनी चाहिए। तालाब और झीलें मदद करते हैं, क्योंकि उनका पानी धीरे-धीरे ज़मीन में रिसकर वह छिपा भंडार भरता है जिसे हम पूरे साल इस्तेमाल करते हैं।"
      }
     },
     {
@@ -142,83 +177,83 @@
      "items": [
       {
        "q": {
-        "en": "What does the essay compare the earth to?",
-        "hi": "निबंध धरती की तुलना किससे करता है?"
+        "en": "Why are ponds important for the earth's piggy bank?",
+        "hi": "धरती की गुल्लक के लिए तालाब क्यों ज़रूरी हैं?"
        },
        "options": [
         {
-         "en": "A big piggy bank (गुल्लक)",
-         "hi": "एक बड़ी गुल्लक"
+         "en": "They let rain seep into the ground",
+         "hi": "वे बारिश को ज़मीन में रिसने देते हैं"
         },
         {
-         "en": "A big water tank on a roof",
-         "hi": "छत की बड़ी टंकी"
+         "en": "They make the rain stop",
+         "hi": "वे बारिश रोक देते हैं"
         },
         {
-         "en": "A flowing river",
-         "hi": "बहती नदी"
+         "en": "They are only for swimming",
+         "hi": "वे सिर्फ़ तैरने के लिए हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Like coins in a piggy bank, rainwater saved in the earth can be used later.",
-        "hi": "जैसे गुल्लक में सिक्के जमा रहते हैं, वैसे धरती में जमा बारिश का पानी बाद में काम आता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The essay's picture is the child's piggy bank, where saving is slow and steady.",
-         "hi": "निबंध की तस्वीर बच्चे की गुल्लक की है, जिसमें बचत धीरे-धीरे होती है।"
+         "en": "Ponds cannot stop rain.",
+         "hi": "तालाब बारिश नहीं रोक सकते।"
         },
         {
-         "en": "A river flows away. A piggy bank keeps what is put in it.",
-         "hi": "नदी तो बह जाती है। गुल्लक में डाली हुई चीज़ बची रहती है।"
+         "en": "Their main gift is saving water.",
+         "hi": "उनका सबसे बड़ा काम पानी बचाना है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A pond holds rain long enough for it to soak in and fill the hidden store.",
+        "hi": "तालाब पानी को रोके रखता है, ताकि वह ज़मीन में समाकर भंडार भरे।"
+       }
       },
       {
        "q": {
-        "en": "How do ponds help the underground water?",
-        "hi": "तालाब भूजल की कैसे मदद करते हैं?"
+        "en": "In the essay, \"the earth's piggy bank\" means...",
+        "hi": "निबंध में \"धरती की गुल्लक\" का मतलब है..."
        },
        "options": [
         {
-         "en": "Their water seeps slowly into the ground",
-         "hi": "उनका पानी धीरे-धीरे ज़मीन में रिसता है"
+         "en": "The water stored under the ground",
+         "hi": "ज़मीन के नीचे जमा पानी"
         },
         {
-         "en": "They pump water into homes",
-         "hi": "वे घरों में पानी पहुँचाते हैं"
+         "en": "A bank in the village",
+         "hi": "गाँव का बैंक"
         },
         {
-         "en": "They stop the rain",
-         "hi": "वे बारिश रोक देते हैं"
+         "en": "A clay toy",
+         "hi": "मिट्टी का खिलौना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Ponds and lakes fill the earth's piggy bank by letting water slowly sink and gather.",
-        "hi": "तालाब और झीलें पानी को धीरे-धीरे नीचे जाने देकर धरती की गुल्लक भरते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Pumps do that. Ponds only store water and let it sink down.",
-         "hi": "यह काम पंप करते हैं। तालाब तो पानी रोकते हैं और उसे नीचे रिसने देते हैं।"
+         "en": "It is a comparison, not a real bank.",
+         "hi": "यह तुलना है, असली बैंक नहीं।"
         },
         {
-         "en": "Ponds do not affect rain. They hold the rain that has already fallen.",
-         "hi": "तालाब बारिश को नहीं रोकते। वे गिर चुकी बारिश को सँभालते हैं।"
+         "en": "It is a comparison, not a toy.",
+         "hi": "यह तुलना है, खिलौना नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Like coins in a piggy bank, rain is saved under the ground for later.",
+        "hi": "जैसे गुल्लक में सिक्के, वैसे ही बारिश ज़मीन के नीचे बाद के लिए बचती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find out where the nearest pond, well or hand-pump is. Is the pond clean? Is there water in the well in summer? Tell the class.",
-      "hi": "पता लगाओ कि सबसे पास तालाब, कुआँ या हैंडपंप कहाँ है। तालाब साफ़ है? गर्मी में कुएँ में पानी रहता है? कक्षा को बताओ।"
+      "en": "Start again and tell the journey of water aloud, using पहले, फिर, उसके बाद, आख़िर में.",
+      "hi": "\"फिर से करो\" दबाकर पानी का सफ़र ज़ोर से सुनाओ: पहले, फिर, उसके बाद, आख़िर में।"
      }
     }
    ]
@@ -226,27 +261,32 @@
   {
    "id": "c07-hindi-ghml1-ch04-gullak",
    "topic": "4.2",
-   "template": "sort",
+   "template": "rachna",
    "title": {
     "en": "Fill or empty the piggy bank?",
-    "hi": "गुल्लक भरो या खाली करो?"
+    "hi": "गुल्लक भरें या ख़ाली करें?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Does this fill the earth's piggy bank or empty it?",
+     "hi": "इससे धरती की गुल्लक भरती है या ख़ाली होती है?"
+    },
     "bins": [
      {
       "id": "fill",
       "label": {
-       "en": "Fills the earth's piggy bank",
-       "hi": "धरती की गुल्लक भरते हैं"
+       "en": "Fills it",
+       "hi": "गुल्लक भरती है"
       }
      },
      {
       "id": "empty",
       "label": {
-       "en": "Empties it or blocks it",
-       "hi": "खाली करते या रोकते हैं"
+       "en": "Empties it",
+       "hi": "ख़ाली होती है"
       }
      }
     ],
@@ -352,47 +392,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:clean",
-     "expect": "placed:clean",
+     "target": "bin:*",
+     "expect": "sorted:*",
      "say": {
-      "en": "Tap a card, then tap the bin where it belongs.",
-      "hi": "कोई कार्ड छुओ, फिर उस डिब्बे को छुओ जहाँ वह सही है।"
+      "en": "Read the card. Does it fill the earth's piggy bank, or empty it?",
+      "hi": "कार्ड पढ़ो। इससे धरती की गुल्लक भरती है या ख़ाली होती है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Is putting rainwater into the ground like adding coins to a piggy bank, or like taking them out?",
-      "hi": "बारिश का पानी ज़मीन में उतारना गुल्लक में सिक्के डालने जैसा है या निकालने जैसा?"
+      "en": "Cement is laid over every open space. What happens to the rain?",
+      "hi": "हर खुली जगह पर सीमेंट बिछा दिया गया। बारिश के पानी का क्या होगा?"
      },
      "options": [
       {
-       "id": "add",
-       "en": "Adding coins",
-       "hi": "सिक्के डालने जैसा"
+       "id": "runs",
+       "en": "It runs off and cannot sink in",
+       "hi": "बह जाएगा, ज़मीन में नहीं जाएगा"
       },
       {
-       "id": "take",
-       "en": "Taking them out",
-       "hi": "सिक्के निकालने जैसा"
+       "id": "sinks",
+       "en": "It sinks in faster",
+       "hi": "ज़्यादा तेज़ी से ज़मीन में जाएगा"
       }
      ],
-     "answer": "add"
+     "answer": "runs"
     },
     {
      "kind": "do",
-     "target": "card:waste",
-     "expect": "sorted",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Sort all the cards.",
+      "hi": "सारे कार्ड छाँटो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A piggy bank gets empty if we only take out. The earth's water store is the same. Keeping ponds, letting rain sink and saving water fill it. Filling ponds, covering the soil and wasting water empty it. These are the small choices of every home.",
-      "hi": "अगर हम केवल निकालते रहें तो गुल्लक खाली हो जाती है। धरती का जल-भंडार भी ऐसा ही है। तालाब बचाने, बारिश को रिसने देने और पानी बचाने से वह भरता है। तालाब पाटने, मिट्टी ढँकने और पानी बहाने से वह खाली होता है। ये हर घर के छोटे-छोटे निर्णय हैं।"
+      "en": "A piggy bank gets empty if we only take out. The earth's water store is the same. Keeping ponds, letting rain sink and saving water fill it. Filling up ponds, covering the soil and wasting water empty it.",
+      "hi": "गुल्लक से सिर्फ़ निकालते रहें तो वह ख़ाली हो जाती है। धरती का जल-भंडार भी ऐसा ही है। तालाब बचाना, बारिश को ज़मीन में जाने देना और पानी बचाना उसे भरते हैं। तालाब पाटना, मिट्टी ढक देना और पानी बहाना उसे ख़ाली करते हैं।"
      }
     },
     {
@@ -400,47 +440,739 @@
      "items": [
       {
        "q": {
-        "en": "Why is a cement-covered yard bad for groundwater?",
-        "hi": "सीमेंट से ढँका आँगन भूजल के लिए बुरा क्यों है?"
+        "en": "Which action fills the earth's piggy bank?",
+        "hi": "कौन-सा काम धरती की गुल्लक भरता है?"
        },
        "options": [
         {
-         "en": "Rain cannot sink in; it runs away",
-         "hi": "बारिश अंदर नहीं जा पाती; बह जाती है"
+         "en": "A pit for rooftop rainwater",
+         "hi": "छत के बारिश के पानी के लिए गड्ढा"
         },
         {
-         "en": "Cement drinks the water",
-         "hi": "सीमेंट पानी पी जाता है"
+         "en": "Filling up a pond for shops",
+         "hi": "दुकानों के लिए तालाब पाटना"
         },
         {
-         "en": "It makes the rain heavier",
-         "hi": "इससे बारिश भारी हो जाती है"
+         "en": "Leaving the tap running",
+         "hi": "नल खुला छोड़ना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Soil lets rain seep down to the hidden store. Cement blocks it.",
-        "hi": "मिट्टी बारिश को छिपे भंडार तक रिसने देती है। सीमेंट उसे रोक देता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Cement does not store water for us. It simply blocks the way down.",
-         "hi": "सीमेंट हमारे लिए पानी जमा नहीं करता। वह तो नीचे जाने का रास्ता रोक देता है।"
+         "en": "That removes a place where rain is saved.",
+         "hi": "इससे बारिश बचाने की जगह ही ख़त्म होती है।"
         },
         {
-         "en": "Cement does not change the rain. It changes where the rain goes.",
-         "hi": "सीमेंट बारिश को नहीं बदलता, पानी के जाने का रास्ता बदल देता है।"
+         "en": "That wastes water from the store.",
+         "hi": "इससे भंडार का पानी बेकार जाता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The pit lets rain soak into the ground instead of running away.",
+        "hi": "गड्ढा बारिश को बहने नहीं देता, ज़मीन में समा जाने देता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does pulling water with motors without limit empty the store?",
+        "hi": "मोटर से बिना हिसाब पानी खींचने से भंडार ख़ाली क्यों होता है?"
+       },
+       "options": [
+        {
+         "en": "We take out more than the rain puts back",
+         "hi": "हम बारिश से भरने से ज़्यादा निकालते हैं"
+        },
+        {
+         "en": "Motors make rain fall",
+         "hi": "मोटर से बारिश होती है"
+        },
+        {
+         "en": "Motors clean the water",
+         "hi": "मोटर पानी साफ़ करती है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Motors do not make rain.",
+         "hi": "मोटर बारिश नहीं करवाती।"
+        },
+        {
+         "en": "Cleaning is not the point here.",
+         "hi": "यहाँ बात सफ़ाई की नहीं है।"
+        }
+       ],
+       "why": {
+        "en": "Taking out more than we put in empties any piggy bank.",
+        "hi": "जितना डालें उससे ज़्यादा निकालें तो हर गुल्लक ख़ाली हो जाती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make a small piggy-bank rule for your home: three things your family can do to save water. Put it near the tap.",
-      "hi": "अपने घर के लिए गुल्लक-नियम बनाओ: परिवार पानी बचाने के लिए तीन काम कर सकता है। इसे नल के पास लगाओ।"
+      "en": "Make a three-point piggy-bank rule for your home to save water, and put it near the tap.",
+      "hi": "पानी बचाने के लिए अपने घर का तीन बातों वाला गुल्लक-नियम बनाओ और नल के पास लगाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch04-essay",
+   "topic": "4.3",
+   "template": "rachna",
+   "title": {
+    "en": "The parts of an essay",
+    "hi": "निबंध के हिस्से"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "essay",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "title",
+      "text": {
+       "en": "Water: the earth's piggy bank",
+       "hi": "पानी: धरती की गुल्लक"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "intro",
+      "text": {
+       "en": "We cannot live without water, yet some places have too little and others have floods.",
+       "hi": "पानी के बिना जीवन नहीं चलता, फिर भी कहीं इसकी कमी है और कहीं बाढ़ आ जाती है।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "body",
+      "text": {
+       "en": "Rain collects in ponds and slowly seeps into the ground, filling a hidden store.",
+       "hi": "बारिश का पानी तालाबों में रुकता है और धीरे-धीरे ज़मीन में रिसकर छिपा भंडार भरता है।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "example",
+      "text": {
+       "en": "For example, a rooftop pit lets the rain of one roof soak into the earth.",
+       "hi": "जैसे, छत का गड्ढा एक छत की बारिश को धरती में उतार देता है।"
+      }
+     },
+     {
+      "id": "p5",
+      "slot": "end",
+      "text": {
+       "en": "If we fill the earth's piggy bank in the rains, we will have water all year.",
+       "hi": "अगर हम बरसात में धरती की गुल्लक भरें, तो पूरे साल पानी मिलेगा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:title",
+     "say": {
+      "en": "An essay begins with a short title. Tap it.",
+      "hi": "निबंध छोटे-से शीर्षक से शुरू होता है। उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:intro",
+     "say": {
+      "en": "Now the introduction: what is the essay about?",
+      "hi": "अब भूमिका: निबंध किस बारे में है?"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which part gives the facts and reasons?",
+      "hi": "कौन-सा हिस्सा तथ्य और कारण बताता है?"
+     },
+     "options": [
+      {
+       "id": "body",
+       "en": "The main part",
+       "hi": "मुख्य भाग"
+      },
+      {
+       "id": "title",
+       "en": "The title",
+       "hi": "शीर्षक"
+      },
+      {
+       "id": "end",
+       "en": "The conclusion",
+       "hi": "उपसंहार"
+      }
+     ],
+     "answer": "body"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:body",
+     "say": {
+      "en": "Tap the main part.",
+      "hi": "मुख्य भाग टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An essay (निबंध) has a title, an introduction that says the topic, a main part with facts and reasons, examples that make them clear, and a conclusion that sums up. \"Paani Re Paani\" moves the same way: from the problem to the cause and then to what we can do.",
+      "hi": "निबंध में शीर्षक, विषय बताने वाली भूमिका, तथ्यों और कारणों वाला मुख्य भाग, बात साफ़ करने वाले उदाहरण और सब समेटने वाला उपसंहार होता है। \"पानी रे पानी\" भी ऐसे ही चलता है: समस्या से कारण तक और फिर इस बात तक कि हम क्या कर सकते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the essay page.",
+      "hi": "निबंध का पन्ना पूरा करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does the conclusion (उपसंहार) of an essay do?",
+        "hi": "निबंध का उपसंहार क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Sums up and leaves a thought",
+         "hi": "बात समेटता है और एक विचार छोड़ता है"
+        },
+        {
+         "en": "Gives the title",
+         "hi": "शीर्षक देता है"
+        },
+        {
+         "en": "Starts the topic",
+         "hi": "विषय शुरू करता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The title is at the top.",
+         "hi": "शीर्षक सबसे ऊपर होता है।"
+        },
+        {
+         "en": "The introduction starts the topic.",
+         "hi": "भूमिका विषय शुरू करती है।"
+        }
+       ],
+       "why": {
+        "en": "The conclusion closes the essay with the main message.",
+        "hi": "उपसंहार मुख्य संदेश के साथ निबंध ख़त्म करता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Where does an example fit best?",
+        "hi": "उदाहरण सबसे अच्छा कहाँ जमता है?"
+       },
+       "options": [
+        {
+         "en": "After the main point it explains",
+         "hi": "जिस मुख्य बात को समझाता है, उसके बाद"
+        },
+        {
+         "en": "Before the title",
+         "hi": "शीर्षक से पहले"
+        },
+        {
+         "en": "After the conclusion",
+         "hi": "उपसंहार के बाद"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Nothing comes before the title.",
+         "hi": "शीर्षक से पहले कुछ नहीं आता।"
+        },
+        {
+         "en": "The conclusion is the last part.",
+         "hi": "उपसंहार आख़िरी हिस्सा है।"
+        }
+       ],
+       "why": {
+        "en": "An example makes the point just before it clear.",
+        "hi": "उदाहरण अपने से पहले की बात को साफ़ करता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and read the essay aloud. Then think of a new example for the main part.",
+      "hi": "\"फिर से करो\" दबाकर निबंध ज़ोर से पढ़ो। फिर मुख्य भाग के लिए अपना नया उदाहरण सोचो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch04-muhavare",
+   "topic": "4.4",
+   "template": "rachna",
+   "title": {
+    "en": "Idioms with water",
+    "hi": "पानी के मुहावरे"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "left": {
+     "en": "Idiom",
+     "hi": "मुहावरा"
+    },
+    "right": {
+     "en": "Meaning",
+     "hi": "अर्थ"
+    },
+    "ask": {
+     "en": "What does the lit idiom mean?",
+     "hi": "चमकते मुहावरे का अर्थ क्या है?"
+    },
+    "pairs": [
+     {
+      "id": "paanipaani",
+      "a": {
+       "en": "paani-paani hona",
+       "hi": "पानी-पानी होना"
+      },
+      "b": {
+       "en": "to feel very ashamed",
+       "hi": "बहुत शर्मिंदा होना"
+      },
+      "why": {
+       "en": "Example: When his lie was caught, Aman went paani-paani.",
+       "hi": "जैसे: झूठ पकड़ा गया तो अमन पानी-पानी हो गया।"
+      }
+     },
+     {
+      "id": "munh",
+      "a": {
+       "en": "munh mein paani aana",
+       "hi": "मुँह में पानी आना"
+      },
+      "b": {
+       "en": "to long to eat something",
+       "hi": "कुछ खाने का मन होना"
+      },
+      "why": {
+       "en": "Example: Seeing the golgappe made Diya's mouth water.",
+       "hi": "जैसे: गोलगप्पे देखकर दीया के मुँह में पानी आ गया।"
+      }
+     },
+     {
+      "id": "pher",
+      "a": {
+       "en": "paani pher dena",
+       "hi": "पानी फेर देना"
+      },
+      "b": {
+       "en": "to waste all the effort",
+       "hi": "सारी मेहनत बेकार कर देना"
+      },
+      "why": {
+       "en": "Example: The rain washed away the drawing; it undid all her work.",
+       "hi": "जैसे: बारिश ने चित्र धो दिया, सारी मेहनत पर पानी फिर गया।"
+      }
+     },
+     {
+      "id": "sikka",
+      "a": {
+       "en": "ek sikke ke do pahlu",
+       "hi": "एक सिक्के के दो पहलू"
+      },
+      "b": {
+       "en": "two sides of the same thing",
+       "hi": "एक ही बात के दो रूप"
+      },
+      "why": {
+       "en": "The essay calls shortage and floods two sides of one coin.",
+       "hi": "निबंध पानी की कमी और बाढ़ को एक सिक्के के दो पहलू कहता है।"
+      }
+     },
+     {
+      "id": "sir",
+      "a": {
+       "en": "paani sir se oopar",
+       "hi": "पानी सिर से ऊपर निकलना"
+      },
+      "b": {
+       "en": "things getting out of hand",
+       "hi": "हालत हद से ज़्यादा बिगड़ना"
+      },
+      "why": {
+       "en": "Example: When the noise went on all night, it was too much.",
+       "hi": "जैसे: रात भर शोर चला तो पानी सिर से ऊपर निकल गया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:paanipaani",
+     "say": {
+      "en": "Tap the meaning of the lit idiom.",
+      "hi": "चमकते मुहावरे का अर्थ टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "\"मुँह में पानी आना\" — does it mean the mouth is full of real water?",
+      "hi": "\"मुँह में पानी आना\" — क्या इसका मतलब मुँह में सच में पानी भरना है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, it means longing to eat",
+       "hi": "नहीं, कुछ खाने का मन होना"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, it means drinking water",
+       "hi": "हाँ, पानी पीना"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "matched:munh",
+     "say": {
+      "en": "Now match it.",
+      "hi": "अब इसका जोड़ा बनाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An idiom (मुहावरा) is a group of words with a special meaning, not the meaning of each word. \"पानी-पानी होना\" does not mean turning into water; it means feeling ashamed. Idioms make speech lively, so use them in the right place.",
+      "hi": "मुहावरा ऐसा शब्द-समूह है जिसका एक ख़ास अर्थ होता है, हर शब्द का अलग अर्थ नहीं। \"पानी-पानी होना\" का मतलब पानी बन जाना नहीं, बल्कि शर्मिंदा होना है। मुहावरे बोली को जानदार बनाते हैं, इसलिए उन्हें सही जगह पर लो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the other idioms.",
+      "hi": "बाक़ी मुहावरों के जोड़े बनाओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"Raju's carelessness ___ all our work.\" Which idiom fits?",
+        "hi": "\"राजू की लापरवाही ने हमारी सारी मेहनत पर ___।\" कौन-सा मुहावरा जमेगा?"
+       },
+       "options": [
+        {
+         "en": "पानी फेर दिया",
+         "hi": "पानी फेर दिया"
+        },
+        {
+         "en": "मुँह में पानी आया",
+         "hi": "मुँह में पानी आया"
+        },
+        {
+         "en": "पानी-पानी हुआ",
+         "hi": "पानी-पानी हुआ"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is about wanting food.",
+         "hi": "यह खाने के मन की बात है।"
+        },
+        {
+         "en": "That is about feeling ashamed.",
+         "hi": "यह शर्मिंदगी की बात है।"
+        }
+       ],
+       "why": {
+        "en": "पानी फेरना means wasting all the effort.",
+        "hi": "\"पानी फेरना\" यानी मेहनत बेकार करना।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does the essay call shortage and floods \"two sides of one coin\"?",
+        "hi": "निबंध कमी और बाढ़ को \"एक सिक्के के दो पहलू\" क्यों कहता है?"
+       },
+       "options": [
+        {
+         "en": "Both come from not saving rainwater",
+         "hi": "दोनों बारिश का पानी न बचाने से आती हैं"
+        },
+        {
+         "en": "Both are about money",
+         "hi": "दोनों पैसे से जुड़ी हैं"
+        },
+        {
+         "en": "Both happen only in cities",
+         "hi": "दोनों सिर्फ़ शहरों में होती हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The coin is a comparison, not money.",
+         "hi": "सिक्का तुलना है, पैसा नहीं।"
+        },
+        {
+         "en": "The essay speaks of villages and cities.",
+         "hi": "निबंध गाँव और शहर दोनों की बात करता है।"
+        }
+       ],
+       "why": {
+        "en": "When rain is not saved, it floods in the rains and runs short in summer: one problem, two faces.",
+        "hi": "बारिश न बचे तो बरसात में बाढ़ और गर्मी में कमी: एक समस्या, दो रूप।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a sentence of your own with any one idiom and say it to a friend.",
+      "hi": "किसी एक मुहावरे से अपना वाक्य बनाओ और दोस्त को सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch04-speech",
+   "topic": "4.5",
+   "template": "rachna",
+   "title": {
+    "en": "A short speech: save water",
+    "hi": "छोटा भाषण: पानी बचाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "speech",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "greet",
+      "text": {
+       "en": "Respected teacher and my dear friends,",
+       "hi": "आदरणीय अध्यापिका जी और मेरे प्यारे साथियो,"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "topic",
+      "text": {
+       "en": "Today I want to say a few things about saving water.",
+       "hi": "आज मैं पानी बचाने के बारे में कुछ बातें कहना चाहती हूँ।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "point1",
+      "text": {
+       "en": "First: let us not let rainwater run away; let us stop it in ponds and pits.",
+       "hi": "पहली बात: बारिश का पानी बहने न दें, उसे तालाबों और गड्ढों में रोकें।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "point2",
+      "text": {
+       "en": "Second: let us not leave taps running; close the tap while brushing.",
+       "hi": "दूसरी बात: नल खुला न छोड़ें; दाँत माँजते समय नल बंद रखें।"
+      }
+     },
+     {
+      "id": "p5",
+      "slot": "thanks",
+      "text": {
+       "en": "Come, let us fill the earth's piggy bank together. Thank you.",
+       "hi": "आइए, मिलकर धरती की गुल्लक भरें। धन्यवाद।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:greet",
+     "say": {
+      "en": "A speech begins by greeting the listeners. Tap it.",
+      "hi": "भाषण सुनने वालों को संबोधित करके शुरू होता है। उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "After the greeting, what should a speaker say?",
+      "hi": "संबोधन के बाद बोलने वाले को क्या कहना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "topic",
+       "en": "What the speech is about",
+       "hi": "भाषण किस बारे में है"
+      },
+      {
+       "id": "thanks",
+       "en": "Thank you",
+       "hi": "धन्यवाद"
+      },
+      {
+       "id": "point2",
+       "en": "The second point",
+       "hi": "दूसरी बात"
+      }
+     ],
+     "answer": "topic"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:topic",
+     "say": {
+      "en": "Tap the topic line.",
+      "hi": "विषय वाली पंक्ति टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A short speech has a greeting, the topic, two or three clear points with reasons or examples, and thanks at the end. Speak slowly, look at the listeners and pause after each point.",
+      "hi": "छोटे भाषण में संबोधन, विषय, कारण या उदाहरण के साथ दो-तीन साफ़ बातें और आख़िर में धन्यवाद होता है। धीरे बोलो, सुनने वालों की ओर देखो और हर बात के बाद थोड़ा रुको।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the speech.",
+      "hi": "भाषण पूरा करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "How should a speech end?",
+        "hi": "भाषण कैसे ख़त्म होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "By thanking the listeners",
+         "hi": "सुनने वालों को धन्यवाद देकर"
+        },
+        {
+         "en": "With a new topic",
+         "hi": "नए विषय से"
+        },
+        {
+         "en": "Without any word",
+         "hi": "बिना कुछ कहे"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A new topic at the end confuses listeners.",
+         "hi": "आख़िर में नया विषय सुनने वालों को उलझा देता है।"
+        },
+        {
+         "en": "A speech needs a clear end.",
+         "hi": "भाषण का साफ़ अंत होना चाहिए।"
+        }
+       ],
+       "why": {
+        "en": "Thanking the listeners closes the speech politely.",
+        "hi": "धन्यवाद देकर भाषण अच्छे ढंग से ख़त्म होता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which point fits the topic \"saving water\"?",
+        "hi": "\"पानी बचाओ\" विषय पर कौन-सी बात जमेगी?"
+       },
+       "options": [
+        {
+         "en": "Keep the village pond clean",
+         "hi": "गाँव का तालाब साफ़ रखो"
+        },
+        {
+         "en": "Buy a new bicycle",
+         "hi": "नई साइकिल ख़रीदो"
+        },
+        {
+         "en": "Read more comics",
+         "hi": "ज़्यादा कॉमिक्स पढ़ो"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is off the topic.",
+         "hi": "यह विषय से हटकर है।"
+        },
+        {
+         "en": "That is off the topic.",
+         "hi": "यह विषय से हटकर है।"
+        }
+       ],
+       "why": {
+        "en": "A clean pond saves rain, so it fits the topic.",
+        "hi": "साफ़ तालाब बारिश बचाता है, इसलिए यह विषय से जुड़ा है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again, then read the speech aloud as if to your class. Add one point of your own.",
+      "hi": "\"फिर से करो\" दबाओ और भाषण ऐसे पढ़ो जैसे कक्षा के सामने बोल रहे हो। अपनी एक बात जोड़ो।"
      }
     }
    ]
