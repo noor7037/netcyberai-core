@@ -202,6 +202,18 @@
 @media (min-width: 768px) {
   .fam-page.fam-roadmap { max-width: 72rem; }
 }
+/* The parent area (2026-12-16): on a wide screen its tabs are a menu on the left and the page takes the room beside
+   it, instead of a phone-wide column above a bottom bar. */
+@media (min-width: 1024px) {
+  .fam-page.fam-parent-page {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+    max-width: 72rem;
+    padding-bottom: 3rem;
+  }
+}
 /* Future tabs (exams, schemes, scholarships) use the lesson card, not the global white card. */
 .fam-future .fam-card {
   background-color: #fffdf9;
@@ -1404,3 +1416,12 @@ html[data-fam-chrome='hidden'] [data-study-main] {
     transform: scaleX(0.92);
   }
 }
+
+/* The parent area's view switch (a child's week or settings; the school or its notifications) and its link rows. */
+.fam-seg { display: flex; border-radius: 9999px; background: rgb(30 41 59 / 0.06); padding: 0.25rem; }
+.fam-seg > button { min-height: 44px; flex: 1; border-radius: 9999px; padding: 0 1rem; font-size: 0.875rem; font-weight: 700; color: rgb(30 41 59 / 0.8); }
+.fam-seg > button[aria-pressed='true'] { background: #fff; color: #1E293B; box-shadow: 0 1px 2px rgb(30 41 59 / 0.08), 0 0 0 1px rgb(30 41 59 / 0.1); }
+.fam-view { display: flex; flex-direction: column; gap: 1rem; }
+.fam-view[hidden] { display: none; }
+.fam-link-row { display: flex; min-height: 56px; align-items: center; gap: 0.75rem; background: #fff; padding: 0 0.75rem; font-size: 1rem; font-weight: 700; color: #1E293B; }
+.fam-link-icon { display: flex; height: 2.25rem; width: 2.25rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 0.75rem; background: #E3EEF9; color: #0369A1; }

@@ -3,7 +3,7 @@ import { sameInkOnBothSides } from '@/lib/family/day-text';
 import { classText, fill, type Words } from '@/lib/family/fill';
 import type { ParentWeek } from '@/lib/family/learning';
 import type { Lang } from '@/lib/i18n';
-import { DayRow, Icon, ProgressRing, StatChip, type IconName } from './parts';
+import { DayRow, Icon, ProgressRing, StatChip, childTint, type IconName } from './parts';
 
 // The parent's Home (C506, design A "Today"): what needs the parent, then one card per child. Every figure is read
 // from what the app records: days with checked answers, answers right, topics practised and mastered. The app does
@@ -25,9 +25,9 @@ export function ParentHome({ w, lang, needs, kids, onSeeChild, onAddChild, noNee
   return (
     <>
       <section aria-label={w['fam.parent.needs.title']}>
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate">
+        <h2 className="mb-2 flex items-center gap-2 text-base font-bold text-slate">
           {w['fam.parent.needs.title']}
-          {needs.length > 0 && ` · ${needs.length}`}
+          {needs.length > 0 && <span className="fam-num inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-tangerine px-2 text-sm text-slate">{needs.length}</span>}
         </h2>
         {needs.length === 0 ? (
           <p data-parent-needs-none className="rounded-2xl bg-white p-3 text-base text-slate ring-1 ring-slate/10">
@@ -60,7 +60,7 @@ export function ParentHome({ w, lang, needs, kids, onSeeChild, onAddChild, noNee
         )}
       </section>
 
-      <section aria-label={w['fam.parent.app.kids']} className="flex flex-col gap-4">
+      <section aria-label={w['fam.parent.app.kids']} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {kids.length === 0 ? (
           <div data-parent-empty className="flex flex-col items-start gap-3 fam-card p-4">
             <p className="text-base font-semibold text-slate">{w['fam.parent.app.noKids']}</p>
@@ -70,7 +70,7 @@ export function ParentHome({ w, lang, needs, kids, onSeeChild, onAddChild, noNee
             </button>
           </div>
         ) : (
-          kids.map((k) => <ChildCard key={k.childId} w={w} lang={lang} kid={k} onSee={() => onSeeChild(k.childId)} />)
+          kids.map((k, i) => <ChildCard key={k.childId} w={w} lang={lang} kid={k} tint={i} onSee={() => onSeeChild(k.childId)} />)
         )}
       </section>
       {extra}
@@ -78,7 +78,8 @@ export function ParentHome({ w, lang, needs, kids, onSeeChild, onAddChild, noNee
   );
 }
 
-function ChildCard({ w, lang, kid, onSee }: { w: Words; lang: Lang; kid: HomeChild; onSee: () => void }) {
+function ChildCard({ w, lang, kid, tint, onSee }: { w: Words; lang: Lang; kid: HomeChild; tint: number; onSee: () => void }) {
+  const c = childTint(tint);
   const days = kid.week?.days ?? [];
   const total = days.reduce((a, d) => a + d.answers, 0);
   const active = days.filter((d) => d.answers > 0).length;
@@ -86,16 +87,21 @@ function ChildCard({ w, lang, kid, onSee }: { w: Words; lang: Lang; kid: HomeChi
   const goal = Math.min(7, Math.max(1, kid.goalDays ?? 7));
   const names = dayNames(days, lang);
   return (
-    <article data-child-card={kid.childId} className="fam-card p-4">
+    <article data-child-card={kid.childId} className={`fam-card flex flex-col overflow-hidden border-t-4 p-4 ${c.edge}`}>
       <div className="flex items-center gap-4">
-        <ProgressRing value={active} goal={goal} centre={String(active)} sub={fill(w['fam.parent.app.ringOf'], { goal })} label={fill(w['fam.parent.app.ringLabel'], { n: active, goal })} />
         <div className="min-w-0 flex-1">
-          <h3 className="break-words text-lg font-bold text-slate">{kid.firstName}</h3>
-          <p className="text-sm text-slate">{classText((k) => w[k], kid.classLevel)}</p>
+          <h3 className="flex items-center gap-2 break-words text-lg font-bold text-slate">
+            <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${c.bg} ${c.ink}`}>
+              {kid.firstName.slice(0, 1).toUpperCase()}
+            </span>
+            {kid.firstName}
+          </h3>
+          <p className="mt-0.5 text-sm text-slate">{classText((k) => w[k], kid.classLevel)}</p>
         </div>
+        <ProgressRing value={active} goal={goal} centre={String(active)} sub={fill(w['fam.parent.app.ringOf'], { goal })} label={fill(w['fam.parent.app.ringLabel'], { n: active, goal })} />
       </div>
       {total === 0 ? (
-        <p data-child-empty className="mt-4 text-sm text-slate">
+        <p data-child-empty className="mb-4 mt-4 text-sm text-slate">
           {fill(w['fam.parent.app.nothingYet'], { name: kid.firstName })}
         </p>
       ) : (
@@ -103,14 +109,14 @@ function ChildCard({ w, lang, kid, onSee }: { w: Words; lang: Lang; kid: HomeChi
           <div className="mt-4">
             <DayRow label={w['fam.parent.app.last7']} onText={w['fam.parent.app.dayOn']} offText={w['fam.parent.app.dayOff']} days={days.map((d, i) => ({ on: d.answers > 0, label: names[i] }))} />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="mb-4 mt-4 grid grid-cols-3 gap-2">
             <StatChip value={kid.calm?.right ?? 0} label={w['fam.parent.app.chipRight']} tone="mint" />
             <StatChip value={kid.calm?.topics ?? 0} label={w['fam.parent.app.chipTopics']} tone="lilac" />
             <StatChip value={kid.calm?.mastered ?? 0} label={w['fam.parent.app.chipMastered']} tone="sky" />
           </div>
         </>
       )}
-      <button type="button" onClick={onSee} className="fam-press mt-4 flex min-h-[48px] w-full items-center justify-center gap-1 rounded-full bg-emerald px-3 text-base font-bold text-white">
+      <button type="button" onClick={onSee} className={`fam-press mt-auto flex min-h-[48px] w-full items-center justify-center gap-1 rounded-full px-3 text-base font-bold ${c.bg} ${c.ink}`}>
         {fill(w['fam.parent.app.seeWeek'], { name: kid.firstName })}
         <Icon name="chevron" size={18} />
       </button>

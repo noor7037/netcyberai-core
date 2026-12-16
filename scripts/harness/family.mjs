@@ -258,7 +258,7 @@ export const FAMILY_SCREENS = [
   ['full', 'family-parent-gate', '/family/parent', {}],
   ['full', 'family-parent-area', '/family/parent', { parent: true }],
   // Slice 3 (docs/48): the Study priorities card, with two priorities chosen for a child (removed after the picture).
-  ['full', 'family-parent-priorities', '/family/parent#children', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-panel="children"]:not([hidden]) [data-study-priorities] [data-prio-item]', steps: [{ scroll: '[data-study-priorities]' }], prep: "insert into family.study_priorities (account_id, child_id, subject, skill) values ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'mathematics', 'exam_prep'), ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'science', 'understanding')", reset: 'delete from family.study_priorities' }],
+  ['full', 'family-parent-priorities', '/family/parent#children', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-panel="children"]:not([hidden]) [data-parent-views]', steps: [{ tap: '[data-parent-switch="f0000000-0000-4000-8000-0000000fc002"]' }, { tap: '[data-parent-panel="children"] [data-parent-view="settings"]', wait: '[data-study-priorities] [data-prio-item]' }, { scroll: '[data-study-priorities]' }], prep: "insert into family.study_priorities (account_id, child_id, subject, skill) values ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'mathematics', 'exam_prep'), ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'science', 'understanding')", reset: 'delete from family.study_priorities' }],
   // W6-F (docs/38 §6), C506: the parent area is four tabs (Home, Children, School, Me); the hash opens one (privacy has its own screens below).
   // docs/51 (C635): the parent's assistant card with one connection, and the connect page an assistant opens. The
   // parents' switch and a made-up assistant are put in for these screens only, then taken out.
@@ -470,7 +470,7 @@ export const FAMILY_SCREENS = [
   ['full', 'family-parent-home-plan', '/family/parent#school', { parent: true, settle: '[data-home-plan-nights]' }],
   ['full', 'family-home-meeting', '/family', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-home-plan-tonight]' }],
   // m3-8a: what the app tells the parent about (C338).
-  ['full', 'family-parent-notify', '/family/parent#school', { parent: true, settle: '[data-notify-section]' }],
+  ['full', 'family-parent-notify', '/family/parent#school', { parent: true, settle: '[data-parent-panel="school"]:not([hidden]) [data-parent-views]', steps: [{ tap: '[data-parent-panel="school"] [data-parent-view="notify"]', wait: '[data-notify-section]' }] }],
   // The English course (C274): the course map, and a lesson's first card.
   ['english', 'family-english', '/family/english', { settle: 'ol[aria-label] li' }],
   ['english', 'family-english-lesson', '/family/english/lesson/b.u01.l1', { settle: '[role=progressbar]' }],

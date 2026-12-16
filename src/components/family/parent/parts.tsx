@@ -143,13 +143,13 @@ export type BarTab = { id: string; label: string; icon: IconName };
 /** The bottom bar: four tabs, 56 px tall, above the phone's home bar (the safe-area padding is `--fam-bottom`). */
 export function BottomTabs({ tabs, active, onSelect, label, position = 'fixed' }: { tabs: BarTab[]; active: string; onSelect?: (id: string) => void; label: string; position?: 'fixed' | 'absolute' }) {
   return (
-    <nav aria-label={label} data-parent-bar className={`${position} inset-x-0 bottom-0 z-30 border-t border-slate/10 bg-white pb-[var(--fam-bottom,0px)]`}>
-      <ul className="mx-auto grid max-w-xl grid-cols-4">
+    <nav aria-label={label} data-parent-bar className={`${position} inset-x-0 bottom-0 z-30 border-t border-slate/10 bg-white pb-[var(--fam-bottom,0px)] lg:sticky lg:top-6 lg:border-0 lg:bg-transparent lg:pb-0`}>
+      <ul className="mx-auto grid max-w-xl grid-cols-4 lg:flex lg:flex-col lg:gap-1">
         {tabs.map((t) => {
           const on = t.id === active;
           return (
             <li key={t.id} className="min-w-0">
-              <button type="button" data-parent-tab={t.id} aria-current={on ? 'page' : undefined} onClick={onSelect ? () => onSelect(t.id) : undefined} className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold ${on ? 'text-emerald' : 'text-slate'}`}>
+              <button type="button" data-parent-tab={t.id} aria-current={on ? 'page' : undefined} onClick={onSelect ? () => onSelect(t.id) : undefined} className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold lg:min-h-[48px] lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-2 lg:text-base ${on ? 'text-emerald lg:bg-white lg:ring-1 lg:ring-slate/10' : 'text-slate'}`}>
                 <span className={`flex h-7 w-12 items-center justify-center rounded-full ${on ? 'bg-emerald/10' : ''}`}>
                   <Icon name={t.icon} size={22} />
                 </span>
@@ -160,5 +160,30 @@ export function BottomTabs({ tabs, active, onSelect, label, position = 'fixed' }
         })}
       </ul>
     </nav>
+  );
+}
+
+// Each child keeps one colour across the parent area (the Home card, the switcher, the child's own view), in the order
+// the children were added, so a parent finds a child by colour before reading the name.
+export const CHILD_TINTS = [
+  { bg: 'bg-lesson-mint', ink: 'text-lesson-mint-deep', edge: 'border-lesson-mint-deep', ring: 'ring-lesson-mint-deep' },
+  { bg: 'bg-lesson-lilac', ink: 'text-lesson-lilac-deep', edge: 'border-lesson-lilac-deep', ring: 'ring-lesson-lilac-deep' },
+  { bg: 'bg-lesson-sky', ink: 'text-lesson-sky-deep', edge: 'border-lesson-sky-deep', ring: 'ring-lesson-sky-deep' },
+  { bg: 'bg-lesson-butter', ink: 'text-lesson-butter-deep', edge: 'border-lesson-butter-deep', ring: 'ring-lesson-butter-deep' },
+] as const;
+export const childTint = (i: number) => CHILD_TINTS[((i % CHILD_TINTS.length) + CHILD_TINTS.length) % CHILD_TINTS.length];
+
+/** Two or three views of one place (a child's week or settings; the school or its notifications), one at a time. */
+export function Segmented({ label, options, value, onChange }: { label: string; options: { id: string; label: string }[]; value: string; onChange: (id: string) => void }) {
+  return (
+    <div role="group" aria-label={label} data-parent-views className="fam-seg">
+      {options.map((o) => {
+        return (
+          <button key={o.id} type="button" aria-pressed={o.id === value} data-parent-view={o.id} onClick={() => onChange(o.id)}>
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }

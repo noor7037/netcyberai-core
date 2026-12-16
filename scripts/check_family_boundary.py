@@ -69,7 +69,9 @@ FAMILY_DOORS = {
         "src/app/(family)/family/(app)/parent/assistants/page.tsx",
     },
     "@/lib/mcp/family-server": {"src/app/api/family/mcp/route.ts"},
-    "@/lib/mcp/assistant-names": {"src/components/family/assistants/FamilyAssistantsSection.tsx"},
+    "@/lib/mcp/assistant-names": {"src/components/family/assistants/FamilyAssistantsSection.tsx", "src/app/(family)/family/(app)/parent/page.tsx"},
+    # The assistants' own marks (C620), beside their names on the parent's assistant card (2026-12-16).
+    "@/components/mcp/AssistantLogo": {"src/app/(family)/family/(app)/parent/page.tsx", "src/components/family/assistants/FamilyAssistantsSection.tsx"},
     # The homework helper screens a photo with the upload screen every stored file uses (M2-6, C280).
     "@/lib/privacy/upload-check": {"src/lib/family/homework.ts", "src/lib/family/tutor.ts"},
     # The shared tutor window's files (S2, C375): the private family-tutor bucket, through this one family file, which
