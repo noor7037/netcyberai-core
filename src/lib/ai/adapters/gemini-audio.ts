@@ -150,7 +150,7 @@ export const geminiSpeechAdapter: SpeechAdapter = {
 
 // The Live model may be saved with or without the vendor's "models/" prefix.
 const LIVE_MODEL = /^(models\/)?[a-z0-9][a-z0-9.-]{1,60}$/;
-export const liveChildSafetyInstruction = (request: { language: 'en' | 'hi' }): string => realtimeInstructions(request.language);
+export const liveChildSafetyInstruction = (request: { language: 'en' | 'hi'; context?: string | null }): string => realtimeInstructions(request.language, request.context);
 
 // ---- realtime (Live) token ---------------------------------------------------------------------------------------
 

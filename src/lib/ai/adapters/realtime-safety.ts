@@ -11,6 +11,10 @@ const INSTRUCTIONS: Record<'en' | 'hi', string> = {
   hi: `${SAFETY} You are a kind school tutor. Speak slowly and simply, in short sentences, in Hindi.`,
 };
 
-export function realtimeInstructions(language: 'en' | 'hi'): string {
-  return INSTRUCTIONS[language];
+// docs/51 C1: the live voice knows the same day as the typed tutor (the coach's brain, daily-brain.ts). It comes after
+// the rules, cut to a length, its new lines kept; the brain says it is data, not instructions, and how to use it.
+export const REALTIME_CONTEXT_MAX = 1800;
+export function realtimeInstructions(language: 'en' | 'hi', context?: string | null): string {
+  const day = context?.trim().slice(0, REALTIME_CONTEXT_MAX);
+  return day ? `${INSTRUCTIONS[language]}\n${day}` : INSTRUCTIONS[language];
 }
