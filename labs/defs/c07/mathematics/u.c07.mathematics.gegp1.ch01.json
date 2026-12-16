@@ -57,206 +57,159 @@
   {
    "id": "c07-mathematics-gegp1-ch01-lakh-or-not",
    "topic": "1.1",
-   "template": "sort",
+   "template": "expr-scale",
    "title": {
-    "en": "Less than, equal to or more than a lakh?",
-    "hi": "एक लाख से कम, बराबर या ज़्यादा?"
+    "en": "More or less than one lakh?",
+    "hi": "एक लाख से ज़्यादा या कम?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "less",
-      "label": {
-       "en": "Less than 1 lakh",
-       "hi": "1 लाख से कम"
-      }
-     },
-     {
-      "id": "equal",
-      "label": {
-       "en": "Exactly 1 lakh",
-       "hi": "ठीक 1 लाख"
-      }
-     },
-     {
-      "id": "more",
-      "label": {
-       "en": "More than 1 lakh",
-       "hi": "1 लाख से ज़्यादा"
-      }
-     }
-    ],
-    "cards": [
+    "mode": "weigh",
+    "pairs": [
      {
       "id": "day",
-      "text": {
+      "left": "24 * 60 * 60",
+      "right": "100000",
+      "label": {
        "en": "Seconds in one day",
        "hi": "एक दिन के सेकंड"
       },
-      "bin": "less",
-      "why": {
-       "en": "24 × 60 × 60 = 86,400. That is less than 1,00,000.",
-       "hi": "24 × 60 × 60 = 86,400। यह 1,00,000 से कम है।"
-      }
-     },
-     {
-      "id": "year",
-      "text": {
-       "en": "Minutes in one year of 365 days",
-       "hi": "365 दिन के एक साल के मिनट"
-      },
-      "bin": "more",
-      "why": {
-       "en": "365 × 24 × 60 = 5,25,600, more than five lakh.",
-       "hi": "365 × 24 × 60 = 5,25,600, पाँच लाख से भी ज़्यादा।"
+      "note": {
+       "en": "86,400 has 5 digits; 1,00,000 has 6. A number with fewer digits is smaller.",
+       "hi": "86,400 में 5 अंक हैं; 1,00,000 में 6। कम अंकों वाली संख्या छोटी होती है।"
       }
      },
      {
       "id": "notes",
-      "text": {
+      "left": "1000 * 100",
+      "right": "100000",
+      "label": {
        "en": "Rupees in 1,000 notes of ₹100",
        "hi": "₹100 के 1,000 नोटों में रुपये"
       },
-      "bin": "equal",
-      "why": {
-       "en": "1,000 × 100 = 1,00,000 rupees, exactly one lakh.",
-       "hi": "1,000 × 100 = 1,00,000 रुपये, ठीक एक लाख।"
+      "note": {
+       "en": "1,000 hundreds make exactly one lakh.",
+       "hi": "1,000 सैकड़े मिलकर ठीक एक लाख।"
       }
      },
      {
-      "id": "books",
-      "text": {
-       "en": "Pages in 250 books of 400 pages",
-       "hi": "400 पन्नों वाली 250 किताबों के पन्ने"
+      "id": "year",
+      "left": "365 * 24 * 60",
+      "right": "100000",
+      "label": {
+       "en": "Minutes in a year of 365 days",
+       "hi": "365 दिन के साल के मिनट"
       },
-      "bin": "equal",
-      "why": {
-       "en": "250 × 400 = 1,00,000 pages.",
-       "hi": "250 × 400 = 1,00,000 पन्ने।"
+      "note": {
+       "en": "5,25,600 is more than five lakh.",
+       "hi": "5,25,600 पाँच लाख से भी ज़्यादा है।"
       }
      },
      {
       "id": "walk",
-      "text": {
+      "left": "5000 * 30",
+      "right": "100000",
+      "label": {
        "en": "5,000 steps a day for 30 days",
        "hi": "30 दिन तक रोज़ 5,000 क़दम"
       },
-      "bin": "more",
-      "why": {
-       "en": "5,000 × 30 = 1,50,000 steps, one and a half lakh.",
-       "hi": "5,000 × 30 = 1,50,000 क़दम, डेढ़ लाख।"
+      "note": {
+       "en": "1,50,000 is one and a half lakh.",
+       "hi": "1,50,000 डेढ़ लाख है।"
       }
      },
      {
-      "id": "hours",
-      "text": {
-       "en": "Hours in 10 years",
-       "hi": "10 साल के घंटे"
+      "id": "century",
+      "left": "100 * 365",
+      "right": "100000",
+      "label": {
+       "en": "Days in 100 years (about)",
+       "hi": "100 साल के दिन (लगभग)"
       },
-      "bin": "less",
-      "why": {
-       "en": "About 365 × 24 × 10 = 87,600 hours. Still less than a lakh.",
-       "hi": "लगभग 365 × 24 × 10 = 87,600 घंटे। फिर भी एक लाख से कम।"
-      }
-     },
-     {
-      "id": "rice",
-      "text": {
-       "en": "Grams in 100 kg of rice",
-       "hi": "100 किलो चावल के ग्राम"
-      },
-      "bin": "equal",
-      "why": {
-       "en": "1 kg = 1,000 g, so 100 kg = 1,00,000 g.",
-       "hi": "1 किलो = 1,000 ग्राम, इसलिए 100 किलो = 1,00,000 ग्राम।"
-      }
-     },
-     {
-      "id": "big",
-      "text": {
-       "en": "Rupees in 2,000 notes of ₹500",
-       "hi": "₹500 के 2,000 नोटों में रुपये"
-      },
-      "bin": "more",
-      "why": {
-       "en": "2,000 × 500 = 10,00,000, which is ten lakh.",
-       "hi": "2,000 × 500 = 10,00,000, यानी दस लाख।"
-      }
-     },
-     {
-      "id": "days",
-      "text": {
-       "en": "Days in 100 years",
-       "hi": "100 साल के दिन"
-      },
-      "bin": "less",
-      "why": {
-       "en": "About 100 × 365 = 36,500 days, far less than a lakh.",
-       "hi": "लगभग 100 × 365 = 36,500 दिन, एक लाख से बहुत कम।"
+      "note": {
+       "en": "36,500 is far less than a lakh.",
+       "hi": "36,500 एक लाख से बहुत कम है।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:day",
-     "expect": "correct:day",
-     "say": {
-      "en": "Tap the card \"Seconds in one day\", then tap the group it belongs to.",
-      "hi": "\"एक दिन के सेकंड\" कार्ड छुओ, फिर उसका समूह छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:year",
-     "expect": "correct:year",
-     "say": {
-      "en": "Now sort \"Minutes in one year\". Multiply before you choose.",
-      "hi": "अब \"एक साल के मिनट\" छाँटो। चुनने से पहले गुणा करो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Think about \"Pages in 250 books of 400 pages\". Where will it go?",
-      "hi": "\"400 पन्नों वाली 250 किताबों के पन्ने\" के बारे में सोचो। यह कहाँ जाएगा?"
+      "en": "A day has 24 × 60 × 60 seconds. Is that more or less than 1,00,000?",
+      "hi": "एक दिन में 24 × 60 × 60 सेकंड होते हैं। ये 1,00,000 से ज़्यादा है या कम?"
      },
      "options": [
       {
        "id": "less",
-       "en": "Less than a lakh",
+       "en": "Less than one lakh",
        "hi": "एक लाख से कम"
       },
       {
-       "id": "equal",
-       "en": "Exactly a lakh",
-       "hi": "ठीक एक लाख"
+       "id": "more",
+       "en": "More than one lakh",
+       "hi": "एक लाख से ज़्यादा"
       },
       {
-       "id": "more",
-       "en": "More than a lakh",
-       "hi": "एक लाख से ज़्यादा"
+       "id": "eq",
+       "en": "Exactly one lakh",
+       "hi": "ठीक एक लाख"
       }
      ],
-     "answer": "equal"
+     "answer": "less"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "weigh",
+     "expect": "weighed:day",
      "say": {
-      "en": "Sort all the other cards, then tap Check.",
-      "hi": "बाक़ी सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Weigh the seconds in a day against one lakh.",
+      "hi": "एक दिन के सेकंड को एक लाख से तौलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "pair:notes",
+     "say": {
+      "en": "Next: rupees in 1,000 notes of ₹100.",
+      "hi": "अगला: ₹100 के 1,000 नोटों में रुपये।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "weigh",
+     "expect": "weighed:notes",
+     "say": {
+      "en": "Weigh it.",
+      "hi": "इसे तौलो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "One lakh is 1,00,000: a hundred thousands. To compare a quantity with a lakh, first work out its value by multiplying. A day has fewer than a lakh seconds, but a year has more than five lakh minutes.",
-      "hi": "एक लाख यानी 1,00,000: सौ हज़ार। किसी मात्रा की तुलना लाख से करने के लिए पहले गुणा करके उसका मान निकालो। एक दिन में लाख से कम सेकंड होते हैं, पर एक साल में पाँच लाख से ज़्यादा मिनट।"
+      "en": "To compare big numbers, first count the digits: 86,400 has 5 digits and 1,00,000 has 6, so 86,400 is smaller. If the digits are the same in number, compare place by place from the left. 1,000 × 100 is exactly 1,00,000, so the balance stays level.",
+      "hi": "बड़ी संख्याओं की तुलना में पहले अंक गिनो: 86,400 में 5 अंक हैं और 1,00,000 में 6, इसलिए 86,400 छोटी है। अंक बराबर हों तो बाईं ओर से एक-एक स्थान मिलाओ। 1,000 × 100 ठीक 1,00,000 है, इसलिए तराज़ू सीधा रहता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "pair:year",
+     "say": {
+      "en": "Next: minutes in a year.",
+      "hi": "अगला: एक साल के मिनट।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "weigh",
+     "expect": "weighed:year",
+     "say": {
+      "en": "Guess first, then weigh.",
+      "hi": "पहले अंदाज़ा, फिर तौलो।"
      }
     },
     {
@@ -264,74 +217,47 @@
      "items": [
       {
        "q": {
-        "en": "A school has 400 children. Each brings 250 grams of old paper. How much paper is that?",
-        "hi": "एक स्कूल में 400 बच्चे हैं। हर बच्चा 250 ग्राम पुराना काग़ज़ लाता है। कुल कितना काग़ज़ हुआ?"
+        "en": "Which of these is more than one lakh?",
+        "hi": "इनमें से कौन एक लाख से ज़्यादा है?"
        },
        "options": [
         {
-         "en": "1,00,000 grams, which is 100 kg",
-         "hi": "1,00,000 ग्राम, यानी 100 किलो"
+         "en": "5,000 × 30",
+         "hi": "व्यंजक 5,000 × 30"
         },
         {
-         "en": "10,000 grams",
-         "hi": "10,000 ग्राम"
+         "en": "100 × 365",
+         "hi": "व्यंजक 100 × 365"
         },
         {
-         "en": "10,00,000 grams",
-         "hi": "10,00,000 ग्राम"
+         "en": "24 × 60 × 60",
+         "hi": "व्यंजक 24 × 60 × 60"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "400 × 250 = 1,00,000 grams. Since 1,000 g = 1 kg, that is 100 kg.",
-        "hi": "400 × 250 = 1,00,000 ग्राम। 1,000 ग्राम = 1 किलो, इसलिए यह 100 किलो है।"
-       },
        "wrong": [
         "",
         {
-         "en": "One zero is missing: 4 × 25 = 100, and 400 × 250 has three more zeros, so 1,00,000.",
-         "hi": "एक शून्य छूट गया: 4 × 25 = 100, और 400 × 250 में तीन शून्य और हैं, यानी 1,00,000।"
+         "en": "100 × 365 = 36,500, which has only 5 digits.",
+         "hi": "100 × 365 = 36,500, इसमें सिर्फ़ 5 अंक हैं।"
         },
         {
-         "en": "This has one zero too many; that would need 4,000 children.",
-         "hi": "इसमें एक शून्य ज़्यादा है; इसके लिए 4,000 बच्चे चाहिए।"
+         "en": "24 × 60 × 60 = 86,400, less than 1,00,000.",
+         "hi": "24 × 60 × 60 = 86,400, 1,00,000 से कम।"
         }
-       ]
-      },
-      {
-       "q": {
-        "en": "How many thousands make one lakh?",
-        "hi": "कितने हज़ार मिलकर एक लाख बनते हैं?"
-       },
-       "options": [
-        "10",
-        "100",
-        "1,000"
        ],
-       "answer": 1,
        "why": {
-        "en": "1,00,000 ÷ 1,000 = 100. So one lakh is a hundred thousands.",
-        "hi": "1,00,000 ÷ 1,000 = 100। इसलिए एक लाख सौ हज़ार है।"
-       },
-       "wrong": [
-        {
-         "en": "10 thousands make 10,000, which is ten thousand, not a lakh.",
-         "hi": "10 हज़ार से 10,000 बनता है, यानी दस हज़ार, लाख नहीं।"
-        },
-        "",
-        {
-         "en": "1,000 thousands make 10,00,000, which is ten lakh.",
-         "hi": "1,000 हज़ार से 10,00,000 बनता है, यानी दस लाख।"
-        }
-       ]
+        "en": "5,000 × 30 = 1,50,000, one and a half lakh.",
+        "hi": "5,000 × 30 = 1,50,000, डेढ़ लाख।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: press Reset and sort again. For each card, say its value aloud in lakhs and thousands.",
-      "hi": "आज़माओ: रीसेट दबाओ और फिर से छाँटो। हर कार्ड का मान लाख और हज़ार में बोलकर बताओ।"
+      "en": "Weigh the last two pairs. Then think of something in your life that adds up to about one lakh.",
+      "hi": "आख़िरी दो जोड़ियाँ तौलो। फिर अपनी ज़िंदगी की कोई चीज़ सोचो जो लगभग एक लाख बनती हो।"
      }
     }
    ]
@@ -347,25 +273,17 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "build",
-    "target": 100000,
+    "mode": "add",
+    "a": 90000,
+    "b": 10000,
     "places": 6
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "add:tenthousands",
-     "expect": "built:90000",
-     "say": {
-      "en": "Tap + on the Ten thousands column nine times to make 90,000.",
-      "hi": "दस हज़ार वाले खाने में + को नौ बार छूकर 90,000 बनाओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Now add one more ten thousand. What will happen?",
-      "hi": "अब एक दस हज़ार और जोड़ो। क्या होगा?"
+      "en": "The blocks show 90,000 + 10,000. The ten thousands place now holds 10 blocks. What will regrouping do?",
+      "hi": "ब्लॉक 90,000 + 10,000 दिखाते हैं। दस हज़ार वाले स्थान पर अब 10 ब्लॉक हैं। समूह बदलने से क्या होगा?"
      },
      "options": [
       {
@@ -388,11 +306,11 @@
     },
     {
      "kind": "do",
-     "target": "add:tenthousands",
+     "target": "regroup",
      "expect": "regrouped",
      "say": {
-      "en": "Tap + on Ten thousands once more and watch.",
-      "hi": "दस हज़ार पर + एक बार और छुओ और देखो।"
+      "en": "Tap Regroup and watch the ten thousands place.",
+      "hi": "\"पुनः समूह बनाओ\" दबाओ और दस हज़ार वाला स्थान देखो।"
      }
     },
     {
@@ -464,8 +382,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: make 2,05,030 with the fewest taps. Which columns do you need?",
-      "hi": "आज़माओ: सबसे कम बार छूकर 2,05,030 बनाओ। तुम्हें कौन-से खाने चाहिए?"
+      "en": "Explore: what is 90,000 + 10,000 in words? How many ten thousands make one lakh?",
+      "hi": "खोजो: 90,000 + 10,000 शब्दों में क्या है? कितने दस हज़ार मिलकर एक लाख बनते हैं?"
      }
     }
    ]
@@ -473,7 +391,7 @@
   {
    "id": "c07-mathematics-gegp1-ch01-crore-names",
    "topic": "1.3",
-   "template": "match",
+   "template": "expr-scale",
    "title": {
     "en": "Lakh, crore, million, billion",
     "hi": "लाख, करोड़, मिलियन, बिलियन"
@@ -481,62 +399,89 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "pairs": [
+    "mode": "deck",
+    "kind": "match",
+    "bins": [
+     {
+      "id": "crore",
+      "label": {
+       "en": "One crore = ten million",
+       "hi": "एक करोड़ = दस मिलियन"
+      }
+     },
+     {
+      "id": "tencrore",
+      "label": {
+       "en": "Ten crore = one hundred million",
+       "hi": "दस करोड़ = एक सौ मिलियन"
+      }
+     },
+     {
+      "id": "billion",
+      "label": {
+       "en": "One hundred crore = one billion",
+       "hi": "सौ करोड़ = एक बिलियन"
+      }
+     },
      {
       "id": "lakh",
-      "left": {
+      "label": {
+       "en": "One lakh = one hundred thousand",
+       "hi": "एक लाख = एक सौ हज़ार"
+      }
+     },
+     {
+      "id": "tenlakh",
+      "label": {
+       "en": "Ten lakh = one million",
+       "hi": "दस लाख = एक मिलियन"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "lakh",
+      "text": {
        "en": "1,00,000",
        "hi": "1,00,000"
       },
-      "right": {
-       "en": "One lakh = one hundred thousand",
-       "hi": "एक लाख = एक सौ हज़ार"
-      },
+      "bin": "lakh",
       "why": {
        "en": "Five zeros. Indian commas: after 3 digits from the right, then every 2.",
        "hi": "पाँच शून्य। भारतीय पद्धति में अल्पविराम: दाएँ से 3 अंकों के बाद, फिर हर 2 के बाद।"
       }
      },
      {
-      "id": "tenlakh",
-      "left": {
-       "en": "10,00,000",
-       "hi": "10,00,000"
-      },
-      "right": {
-       "en": "Ten lakh = one million",
-       "hi": "दस लाख = एक मिलियन"
-      },
-      "why": {
-       "en": "Six zeros: 10 lakh is called one million in the international system.",
-       "hi": "छह शून्य: 10 लाख को अंतरराष्ट्रीय पद्धति में एक मिलियन कहते हैं।"
-      }
-     },
-     {
       "id": "crore",
-      "left": {
+      "text": {
        "en": "1,00,00,000",
        "hi": "1,00,00,000"
       },
-      "right": {
-       "en": "One crore = ten million",
-       "hi": "एक करोड़ = दस मिलियन"
-      },
+      "bin": "crore",
       "why": {
        "en": "Seven zeros: 1 crore = 100 lakh = 10 million.",
        "hi": "सात शून्य: 1 करोड़ = 100 लाख = 10 मिलियन।"
       }
      },
      {
+      "id": "tenlakh",
+      "text": {
+       "en": "10,00,000",
+       "hi": "10,00,000"
+      },
+      "bin": "tenlakh",
+      "why": {
+       "en": "Six zeros: 10 lakh is called one million in the international system.",
+       "hi": "छह शून्य: 10 लाख को अंतरराष्ट्रीय पद्धति में एक मिलियन कहते हैं।"
+      }
+     },
+     {
       "id": "tencrore",
-      "left": {
+      "text": {
        "en": "10,00,00,000",
        "hi": "10,00,00,000"
       },
-      "right": {
-       "en": "Ten crore = one hundred million",
-       "hi": "दस करोड़ = एक सौ मिलियन"
-      },
+      "bin": "tencrore",
       "why": {
        "en": "Eight zeros: ten crore is 100 million.",
        "hi": "आठ शून्य: दस करोड़ 100 मिलियन है।"
@@ -544,14 +489,11 @@
      },
      {
       "id": "billion",
-      "left": {
+      "text": {
        "en": "1,00,00,00,000",
        "hi": "1,00,00,00,000"
       },
-      "right": {
-       "en": "One hundred crore = one billion",
-       "hi": "सौ करोड़ = एक बिलियन"
-      },
+      "bin": "billion",
       "why": {
        "en": "Nine zeros: 100 crore is one billion, which is 1,000 million.",
        "hi": "नौ शून्य: 100 करोड़ एक बिलियन है, यानी 1,000 मिलियन।"
@@ -562,20 +504,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:lakh",
-     "expect": "matched:lakh",
+     "target": "put:*",
+     "expect": "correct:lakh",
      "say": {
-      "en": "Tap 1,00,000, then tap its name.",
-      "hi": "1,00,000 छुओ, फिर उसका नाम छुओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:crore",
-     "expect": "matched:crore",
-     "say": {
-      "en": "Count the zeros in 1,00,00,000 and match it.",
-      "hi": "1,00,00,000 में शून्य गिनो और उसकी जोड़ी मिलाओ।"
+      "en": "Card 1 is 1,00,000. Count its zeros and tap its name.",
+      "hi": "कार्ड 1 है 1,00,000। इसके शून्य गिनो और इसका नाम छुओ।"
      }
     },
     {
@@ -605,11 +538,20 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "put:*",
+     "expect": "correct:crore",
      "say": {
-      "en": "Match the rest, then tap Check.",
-      "hi": "बाक़ी जोड़ियाँ मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Count the zeros in 1,00,00,000 and tap its name.",
+      "hi": "1,00,00,000 में शून्य गिनो और इसका नाम छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Match the rest of the cards, one at a time.",
+      "hi": "बाक़ी कार्डों की जोड़ी एक-एक करके मिलाओ।"
      }
     },
     {
@@ -690,8 +632,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: match again and say each number aloud in both systems, like \"ten lakh, one million\".",
-      "hi": "आज़माओ: फिर से मिलाओ और हर संख्या दोनों पद्धतियों में बोलो, जैसे \"दस लाख, एक मिलियन\"।"
+      "en": "Explore: Match all the cards again without a wrong tap. match again and say each number aloud in both systems, like \"ten lakh, one million\".",
+      "hi": "आज़माओ: सारे कार्ड फिर से बिना ग़लत टैप के मिलाओ। फिर से मिलाओ और हर संख्या दोनों पद्धतियों में बोलो, जैसे \"दस लाख, एक मिलियन\"।"
      }
     }
    ]
@@ -716,20 +658,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "marker",
+     "target": "slider:value",
      "expect": "placed",
      "say": {
-      "en": "A village has 4,670 people. Drag the marker to 4,670 on the line.",
-      "hi": "एक गाँव में 4,670 लोग हैं। निशान को रेखा पर 4,670 तक खिसकाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Tap Check to see if the marker is on 4,670.",
-      "hi": "जाँचो दबाकर देखो कि निशान 4,670 पर है या नहीं।"
+      "en": "A village has 4,670 people. Move the marker with the slider to 4,670.",
+      "hi": "एक गाँव में 4,670 लोग हैं। स्लाइडर से निशान 4,670 पर ले जाओ।"
      }
     },
     {
@@ -844,7 +777,7 @@
   {
    "id": "c07-mathematics-gegp1-ch01-exact-approx",
    "topic": "1.4",
-   "template": "sort",
+   "template": "expr-scale",
    "title": {
     "en": "Exact or approximate?",
     "hi": "ठीक या अनुमानित?"
@@ -852,6 +785,8 @@
    "minutes": 4,
    "level": "core",
    "config": {
+    "mode": "deck",
+    "kind": "sort",
     "bins": [
      {
       "id": "exact",
@@ -879,6 +814,18 @@
       "why": {
        "en": "A roll number names one child; \"about 20\" would not work.",
        "hi": "रोल नंबर एक बच्चे की पहचान है; \"लगभग 20\" नहीं चलेगा।"
+      }
+     },
+     {
+      "id": "dist",
+      "text": {
+       "en": "Distance from Delhi to Mumbai",
+       "hi": "दिल्ली से मुंबई की दूरी"
+      },
+      "bin": "approx",
+      "why": {
+       "en": "We say \"about 1,400 km\"; the exact value depends on the road taken.",
+       "hi": "हम कहते हैं \"लगभग 1,400 किमी\"; ठीक दूरी रास्ते पर निर्भर है।"
       }
      },
      {
@@ -928,29 +875,17 @@
        "en": "One wrong digit sends the letter to another place.",
        "hi": "एक अंक ग़लत होने से चिट्ठी दूसरी जगह पहुँच जाएगी।"
       }
-     },
-     {
-      "id": "dist",
-      "text": {
-       "en": "Distance from Delhi to Mumbai",
-       "hi": "दिल्ली से मुंबई की दूरी"
-      },
-      "bin": "approx",
-      "why": {
-       "en": "We say \"about 1,400 km\"; the exact value depends on the road taken.",
-       "hi": "हम कहते हैं \"लगभग 1,400 किमी\"; ठीक दूरी रास्ते पर निर्भर है।"
-      }
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:roll",
+     "target": "put:*",
      "expect": "correct:roll",
      "say": {
-      "en": "Tap \"Your roll number\" and put it in its group.",
-      "hi": "\"तुम्हारा रोल नंबर\" छुओ और उसे उसके समूह में रखो।"
+      "en": "Card 1 is your roll number. Must it be exact, or is a rough value fine? Tap its group.",
+      "hi": "कार्ड 1 है तुम्हारा रोल नंबर। क्या इसका सटीक होना ज़रूरी है, या लगभग मान ठीक है? इसका समूह छुओ।"
      }
     },
     {
@@ -975,20 +910,20 @@
     },
     {
      "kind": "do",
-     "target": "card:dist",
+     "target": "put:*",
      "expect": "correct:dist",
      "say": {
-      "en": "Now sort the distance card.",
-      "hi": "अब दूरी वाला कार्ड छाँटो।"
+      "en": "Now the distance card. Tap its group.",
+      "hi": "अब दूरी वाला कार्ड। इसका समूह छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "put:*",
      "expect": "sorted",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Place the rest of the cards, one at a time.",
+      "hi": "बाक़ी कार्ड एक-एक करके रखो।"
      }
     },
     {
@@ -1042,8 +977,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: think of two numbers from your home, one that must be exact and one that can be approximate.",
-      "hi": "आज़माओ: अपने घर की दो संख्याएँ सोचो, एक जो ठीक होनी चाहिए और एक जो अनुमानित हो सकती है।"
+      "en": "Explore: Sort all the cards again without a wrong tap. think of two numbers from your home, one that must be exact and one that can be approximate.",
+      "hi": "आज़माओ: सारे कार्ड फिर से बिना ग़लत टैप के छाँटो। अपने घर की दो संख्याएँ सोचो, एक जो ठीक होनी चाहिए और एक जो अनुमानित हो सकती है।"
      }
     }
    ]
@@ -1051,150 +986,131 @@
   {
    "id": "c07-mathematics-gegp1-ch01-quick-products",
    "topic": "1.5",
-   "template": "match",
+   "template": "product-area",
    "title": {
     "en": "Quick products with 5, 25 and 125",
-    "hi": "5, 25 और 125 से झटपट गुणा"
+    "hi": "5, 25 और 125 से जल्दी गुणा"
    },
    "minutes": 6,
-   "level": "stretch",
+   "level": "core",
    "config": {
-    "pairs": [
+    "mode": "tenfold",
+    "items": [
      {
-      "id": "five",
-      "left": {
-       "en": "38 × 5",
-       "hi": "38 × 5"
-      },
-      "right": {
-       "en": "380 ÷ 2 = 190",
-       "hi": "380 ÷ 2 = 190"
-      },
-      "why": {
-       "en": "5 is 10 ÷ 2, so multiply by 10 and halve.",
-       "hi": "5 = 10 ÷ 2, इसलिए 10 से गुणा करो और आधा करो।"
-      }
+      "a": 38,
+      "b": 5
      },
      {
-      "id": "tf",
-      "left": {
-       "en": "64 × 25",
-       "hi": "64 × 25"
-      },
-      "right": {
-       "en": "6400 ÷ 4 = 1600",
-       "hi": "6400 ÷ 4 = 1600"
-      },
-      "why": {
-       "en": "25 is 100 ÷ 4, so multiply by 100 and divide by 4.",
-       "hi": "25 = 100 ÷ 4, इसलिए 100 से गुणा करो और 4 से भाग दो।"
-      }
+      "a": 64,
+      "b": 25
      },
      {
-      "id": "ot",
-      "left": {
-       "en": "24 × 125",
-       "hi": "24 × 125"
-      },
-      "right": {
-       "en": "24000 ÷ 8 = 3000",
-       "hi": "24000 ÷ 8 = 3000"
-      },
-      "why": {
-       "en": "125 is 1000 ÷ 8.",
-       "hi": "125 = 1000 ÷ 8।"
-      }
-     },
-     {
-      "id": "pair",
-      "left": {
-       "en": "4 × 37 × 25",
-       "hi": "4 × 37 × 25"
-      },
-      "right": {
-       "en": "100 × 37 = 3700",
-       "hi": "100 × 37 = 3700"
-      },
-      "why": {
-       "en": "Change the order: 4 × 25 = 100 first.",
-       "hi": "क्रम बदलो: पहले 4 × 25 = 100।"
-      }
-     },
-     {
-      "id": "thou",
-      "left": {
-       "en": "8 × 7 × 125",
-       "hi": "8 × 7 × 125"
-      },
-      "right": {
-       "en": "1000 × 7 = 7000",
-       "hi": "1000 × 7 = 7000"
-      },
-      "why": {
-       "en": "8 × 125 = 1000, then times 7.",
-       "hi": "8 × 125 = 1000, फिर 7 से गुणा।"
-      }
+      "a": 24,
+      "b": 125
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:five",
-     "expect": "matched:five",
+     "kind": "predict",
      "say": {
-      "en": "Tap 38 × 5 and find its quick way.",
-      "hi": "38 × 5 छुओ और उसका झटपट तरीक़ा ढूँढो।"
+      "en": "5 is half of 10. So what is 38 × 5?",
+      "hi": "5, 10 का आधा है। तो 38 × 5 कितना है?"
+     },
+     "options": [
+      {
+       "id": "190",
+       "en": "190",
+       "hi": "मान 190"
+      },
+      {
+       "id": "380",
+       "en": "380",
+       "hi": "मान 380"
+      },
+      {
+       "id": "76",
+       "en": "76",
+       "hi": "मान 76"
+      }
+     ],
+     "answer": "190"
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "grown",
+     "say": {
+      "en": "Make the bar 38 × 10 first.",
+      "hi": "पहले पट्टी 38 × 10 बनाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:parts",
+     "expect": "match",
+     "say": {
+      "en": "Cut the bar into equal parts until one part is 38 × 5.",
+      "hi": "पट्टी को बराबर हिस्सों में काटो, जब तक एक हिस्सा 38 × 5 न हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:2",
+     "expect": "item:2",
+     "say": {
+      "en": "Pick 64 × 25.",
+      "hi": "64 × 25 चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "grow",
+     "expect": "grown",
+     "say": {
+      "en": "Make the bar 64 × 100.",
+      "hi": "पट्टी 64 × 100 बनाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why is multiplying by 5 the same as multiplying by 10 and halving?",
-      "hi": "5 से गुणा करना, 10 से गुणा करके आधा करने जैसा क्यों है?"
+      "en": "25 is 100 ÷ 4. Into how many equal parts should you cut 64 × 100?",
+      "hi": "25 = 100 ÷ 4। 64 × 100 को कितने बराबर हिस्सों में काटोगे?"
      },
      "options": [
       {
-       "id": "half",
-       "en": "Because 5 is half of 10",
-       "hi": "क्योंकि 5, 10 का आधा है"
+       "id": "4",
+       "en": "4",
+       "hi": "4 हिस्से"
       },
       {
-       "id": "add",
-       "en": "Because 5 + 5 = 10",
-       "hi": "क्योंकि 5 + 5 = 10"
+       "id": "2",
+       "en": "2",
+       "hi": "2 हिस्से"
       },
       {
-       "id": "even",
-       "en": "It works only for even numbers",
-       "hi": "यह केवल सम संख्याओं पर चलता है"
+       "id": "25",
+       "en": "25",
+       "hi": "25 हिस्से"
       }
      ],
-     "answer": "half"
+     "answer": "4"
     },
     {
      "kind": "do",
-     "target": "left:tf",
-     "expect": "matched:tf",
+     "target": "slider:parts",
+     "expect": "match",
      "say": {
-      "en": "Now match 64 × 25.",
-      "hi": "अब 64 × 25 की जोड़ी मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the others and tap Check.",
-      "hi": "बाक़ी जोड़ियाँ मिलाओ और जाँचो दबाओ।"
+      "en": "Cut it and read one part.",
+      "hi": "इसे काटो और एक हिस्सा पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "5, 25 and 125 are 10, 100 and 1000 divided by 2, 4 and 8. Multiplying by 10, 100 or 1000 is easy: just put zeros. Then one small division finishes the job. We may also change the order of a product to make 100 or 1000 first.",
-      "hi": "5, 25 और 125 क्रमशः 10, 100 और 1000 को 2, 4 और 8 से भाग देने पर मिलते हैं। 10, 100 या 1000 से गुणा आसान है: बस शून्य लगाओ। फिर एक छोटा भाग काम पूरा कर देता है। गुणनफल का क्रम बदलकर पहले 100 या 1000 भी बना सकते हैं।"
+      "en": "Multiplying by 10, 100 or 1000 is easy: put zeros at the end. Since 5 = 10 ÷ 2, 25 = 100 ÷ 4 and 125 = 1000 ÷ 8, you can multiply by the round number and then halve, divide by 4 or divide by 8. So 38 × 5 = 380 ÷ 2 = 190 and 64 × 25 = 6400 ÷ 4 = 1600.",
+      "hi": "10, 100 या 1000 से गुणा आसान है: आख़िर में शून्य लगाओ। क्योंकि 5 = 10 ÷ 2, 25 = 100 ÷ 4 और 125 = 1000 ÷ 8, इसलिए पूरी संख्या से गुणा करके आधा करो, 4 से भाग दो या 8 से भाग दो। इसलिए 38 × 5 = 380 ÷ 2 = 190 और 64 × 25 = 6400 ÷ 4 = 1600।"
      }
     },
     {
@@ -1202,38 +1118,47 @@
      "items": [
       {
        "q": {
-        "en": "What is a quick way to find 46 × 50?",
-        "hi": "46 × 50 निकालने का झटपट तरीक़ा क्या है?"
+        "en": "What is 24 × 125?",
+        "hi": "24 × 125 कितना है?"
        },
        "options": [
-        "46 × 100 ÷ 2 = 2300",
-        "46 × 10 ÷ 5",
-        "46 + 50 × 10"
+        {
+         "en": "3000",
+         "hi": "मान 3000"
+        },
+        {
+         "en": "2400",
+         "hi": "मान 2400"
+        },
+        {
+         "en": "12000",
+         "hi": "मान 12000"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "50 = 100 ÷ 2, so 4600 ÷ 2 = 2300.",
-        "hi": "50 = 100 ÷ 2, इसलिए 4600 ÷ 2 = 2300।"
-       },
        "wrong": [
         "",
         {
-         "en": "10 ÷ 5 is 2, not 50, so this gives only 92.",
-         "hi": "10 ÷ 5 = 2 है, 50 नहीं, इसलिए इससे केवल 92 आएगा।"
+         "en": "That is 24 × 100. 125 is more than 100.",
+         "hi": "ये 24 × 100 है। 125, 100 से ज़्यादा है।"
         },
         {
-         "en": "This adds instead of multiplying and gives 546.",
-         "hi": "यह गुणा की जगह जोड़ता है और 546 देता है।"
+         "en": "That is 24000 ÷ 2. 125 is 1000 ÷ 8, so divide by 8.",
+         "hi": "ये 24000 ÷ 2 है। 125 = 1000 ÷ 8, इसलिए 8 से भाग दो।"
         }
-       ]
+       ],
+       "why": {
+        "en": "24 × 1000 = 24000, and 24000 ÷ 8 = 3000.",
+        "hi": "24 × 1000 = 24000, और 24000 ÷ 8 = 3000।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: make up your own product with 25 or 125 and try the shortcut. Check it the long way.",
-      "hi": "आज़माओ: 25 या 125 वाला अपना गुणनफल बनाओ और झटपट तरीक़ा आज़माओ। लंबे तरीक़े से जाँचो।"
+      "en": "Try 24 × 125 with the bar. Then make up your own product with 25 and check it.",
+      "hi": "पट्टी से 24 × 125 आज़माओ। फिर 25 वाला अपना गुणा बनाओ और जाँचो।"
      }
     }
    ]

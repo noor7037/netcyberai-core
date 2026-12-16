@@ -1,0 +1,5010 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp2.ch05",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp2",
+ "number": 5,
+ "title": {
+  "en": "Connecting the Dots...",
+  "hi": "बिंदुओं को जोड़ना..."
+ },
+ "big_idea": {
+  "en": "Data answers statistical questions; the mean, the median and the range sum it up in different ways, and a careful look shows what the data can and cannot tell.",
+  "hi": "Data सांख्यिकीय प्रश्नों का उत्तर देता है; mean, median और range उसे अलग-अलग तरह से समेटते हैं, और ध्यान से देखने पर पता चलता है कि data क्या बता सकता है और क्या नहीं।"
+ },
+ "outcomes": [
+  {
+   "en": "Recognise statistical questions and collect data to answer them.",
+   "hi": "सांख्यिकीय प्रश्न पहचानना और उनका उत्तर देने के लिए data इकट्ठा करना।"
+  },
+  {
+   "en": "Find the mean, median and range, and choose the fairer summary when there is an outlier.",
+   "hi": "Mean, median और range निकालना, और outlier होने पर बेहतर सार चुनना।"
+  },
+  {
+   "en": "Read double bar graphs and judge which claims the data supports.",
+   "hi": "दोहरे bar graph पढ़ना और तय करना कि data किन दावों का साथ देता है।"
+  }
+ ],
+ "minutes": 65,
+ "hook": {
+  "scene": {
+   "en": "Seven friends take 10, 12, 9, 11, 13, 10 and 45 minutes to walk to school. Riya wants to tell the teacher \"we take 15.7 minutes on average\"; Ishaan says \"we usually take 11 minutes\".",
+   "hi": "सात दोस्तों को स्कूल पैदल पहुँचने में 10, 12, 9, 11, 13, 10 और 45 मिनट लगते हैं। Riya के हिसाब से टीचर को बताना चाहिए \"हमें औसतन 15.7 मिनट लगते हैं\"; Ishaan के हिसाब से \"हमें आमतौर पर 11 मिनट लगते हैं\"।"
+  },
+  "question": {
+   "en": "Whose number gives the fairer picture, and what can this data not tell us?",
+   "hi": "किसकी संख्या बेहतर तस्वीर देती है, और यह data क्या नहीं बता सकता?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Statistical questions and data",
+    "hi": "सांख्यिकीय प्रश्न और data"
+   },
+   "short": {
+    "en": "Statistical questions",
+    "hi": "सांख्यिकीय प्रश्न"
+   },
+   "minutes": 12,
+   "ncert": [
+    "5.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Tell a statistical question from one with a single answer.",
+     "hi": "सांख्यिकीय प्रश्न को एक-उत्तर वाले प्रश्न से अलग पहचानना।"
+    },
+    {
+     "en": "Collect and organise data to answer a statistical question.",
+     "hi": "सांख्यिकीय प्रश्न का उत्तर देने के लिए data इकट्ठा करना और जमाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "statistical question",
+     "hi": "सांख्यिकीय प्रश्न",
+     "gloss": {
+      "en": "a question whose answers vary, so data is needed to answer it",
+      "hi": "ऐसा प्रश्न जिसके उत्तर अलग-अलग हों, इसलिए उसके लिए data चाहिए"
+     }
+    },
+    {
+     "en": "data",
+     "hi": "data (आँकड़े)",
+     "gloss": {
+      "en": "facts or numbers collected to answer a question",
+      "hi": "किसी प्रश्न का उत्तर देने के लिए इकट्ठे किए गए तथ्य या संख्याएँ"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch05-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: in a bar graph, what does the height of a bar show?",
+       "hi": "Class 6 से: bar graph में बार की ऊँचाई क्या दिखाती है?"
+      },
+      "options": [
+       {
+        "en": "How many or how much for that group",
+        "hi": "उस समूह के लिए कितने या कितना"
+       },
+       {
+        "en": "The order the data was collected in",
+        "hi": "Data किस क्रम में इकट्ठा हुआ"
+       },
+       {
+        "en": "The colour of the group",
+        "hi": "समूह का रंग"
+       },
+       {
+        "en": "Nothing; only the width matters",
+        "hi": "कुछ नहीं; सिर्फ़ चौड़ाई मायने रखती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Order is not shown by height.",
+        "hi": "ऊँचाई से क्रम नहीं दिखता।"
+       },
+       {
+        "en": "Colour only tells groups apart.",
+        "hi": "रंग सिर्फ़ समूहों को अलग दिखाता है।"
+       },
+       {
+        "en": "Bars all have the same width.",
+        "hi": "सब बार एक जितने चौड़े होते हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: data handling",
+      "hi": "Class 6: data handling"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Questions that need data",
+      "hi": "वे प्रश्न जिनके लिए data चाहिए"
+     },
+     "plain": {
+      "en": "A statistical question expects answers that vary, so we collect data and look at all of it.",
+      "hi": "सांख्यिकीय प्रश्न में उत्तर अलग-अलग आने की उम्मीद होती है, इसलिए हम data इकट्ठा करते हैं और पूरा देखते हैं।"
+     },
+     "body": [
+      {
+       "en": "\"How tall am I?\" has one answer. \"How tall are the students in my class?\" has many different answers, one for each student. The second is a statistical question.",
+       "hi": "\"मैं कितना लंबा हूँ?\" का एक उत्तर है। \"मेरी class के बच्चे कितने लंबे हैं?\" के कई अलग उत्तर हैं, हर बच्चे का एक। दूसरा सांख्यिकीय प्रश्न है।"
+      },
+      {
+       "en": "To answer it, we collect data (ask each student), organise it in a table with tally marks, and show it in a graph. Class 7 asked 29 students how they come to school: Walk 12, Bus 8, Cycle 6, Car 3.",
+       "hi": "इसका उत्तर देने के लिए हम data इकट्ठा करते हैं (हर बच्चे से पूछते हैं), tally marks वाली तालिका में जमाते हैं, और graph में दिखाते हैं। Class 7 ने 29 बच्चों से पूछा कि वे स्कूल कैसे आते हैं: पैदल 12, बस 8, साइकिल 6, कार 3।"
+      },
+      {
+       "en": "From the graph we can answer: walking is the most common way, and fewer than half (12 of 29) walk.",
+       "hi": "Graph से उत्तर मिलता है: सबसे ज़्यादा बच्चे पैदल आते हैं, और आधे से कम (29 में से 12) पैदल आते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Question first, then data",
+      "hi": "पहले प्रश्न, फिर data"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g5ab0{transform-origin:70px 236px;animation:g5ab0k 8s ease-out infinite}@keyframes g5ab0k{0%,5%{transform:scaleY(0.05)}13%,100%{transform:scaleY(1)}}.g5ab1{transform-origin:142px 236px;animation:g5ab1k 8s ease-out infinite}@keyframes g5ab1k{0%,19%{transform:scaleY(0.05)}27%,100%{transform:scaleY(1)}}.g5ab2{transform-origin:214px 236px;animation:g5ab2k 8s ease-out infinite}@keyframes g5ab2k{0%,33%{transform:scaleY(0.05)}41%,100%{transform:scaleY(1)}}.g5ab3{transform-origin:286px 236px;animation:g5ab3k 8s ease-out infinite}@keyframes g5ab3k{0%,47%{transform:scaleY(0.05)}55%,100%{transform:scaleY(1)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"34\" width=\"336\" height=\"44\" rx=\"9\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k2\" x=\"180\" y=\"52\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"180\" y=\"70\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"84\" width=\"336\" height=\"44\" rx=\"9\" fill=\"#FBE6E3\" stroke=\"#B42318\"/><text data-t=\"k4\" x=\"180\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k5\" x=\"180\" y=\"120\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"40.0\" y1=\"236.0\" x2=\"330.0\" y2=\"236.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><rect class=\"g5ab0\" x=\"50\" y=\"152\" width=\"40\" height=\"84\" rx=\"3\" fill=\"#0F766E\" opacity=\"0.85\"/><text x=\"70\" y=\"146\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">12</text><text data-t=\"k7\" x=\"70\" y=\"254\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5ab1\" x=\"122\" y=\"180\" width=\"40\" height=\"56\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"142\" y=\"174\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">8</text><text data-t=\"k9\" x=\"142\" y=\"254\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5ab2\" x=\"194\" y=\"194\" width=\"40\" height=\"42\" rx=\"3\" fill=\"#E8702A\" opacity=\"0.85\"/><text x=\"214\" y=\"188\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text data-t=\"k11\" x=\"214\" y=\"254\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5ab3\" x=\"266\" y=\"215\" width=\"40\" height=\"21\" rx=\"3\" fill=\"#6D28D9\" opacity=\"0.85\"/><text x=\"286\" y=\"209\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text data-t=\"k13\" x=\"286\" y=\"254\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k14\" x=\"180\" y=\"290\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A statistical question needs data",
+       "hi": "सांख्यिकीय प्रश्न के लिए data चाहिए"
+      },
+      "k2": {
+       "en": "How do Class 7 students come to school?",
+       "hi": "Class 7 के बच्चे स्कूल कैसे आते हैं?"
+      },
+      "k3": {
+       "en": "answers vary: a statistical question",
+       "hi": "उत्तर अलग-अलग: सांख्यिकीय प्रश्न"
+      },
+      "k4": {
+       "en": "How did I come to school today?",
+       "hi": "मैं आज स्कूल कैसे आया/आई?"
+      },
+      "k5": {
+       "en": "one answer: not a statistical question",
+       "hi": "एक ही उत्तर: सांख्यिकीय प्रश्न नहीं"
+      },
+      "k7": {
+       "en": "Walk",
+       "hi": "पैदल"
+      },
+      "k9": {
+       "en": "Bus",
+       "hi": "बस"
+      },
+      "k11": {
+       "en": "Cycle",
+       "hi": "साइकिल"
+      },
+      "k13": {
+       "en": "Car",
+       "hi": "कार"
+      },
+      "k14": {
+       "en": "data from 29 students: most walk",
+       "hi": "29 बच्चों का data: सबसे ज़्यादा पैदल आते हैं"
+      }
+     },
+     "caption": {
+      "en": "\"How do Class 7 students come to school?\" has answers that vary, so it is a statistical question and needs data. \"How did I come today?\" has one answer. The class collects data and the bars grow: Walk 12, Bus 8, Cycle 6, Car 3.",
+      "hi": "\"Class 7 के बच्चे स्कूल कैसे आते हैं?\" के उत्तर अलग-अलग हैं, इसलिए यह सांख्यिकीय प्रश्न है और इसके लिए data चाहिए। \"मैं आज स्कूल कैसे आया/आई?\" का एक ही उत्तर है। Class data इकट्ठा करती है और बार बढ़ते हैं: पैदल 12, बस 8, साइकिल 6, कार 3।"
+     },
+     "alt": {
+      "en": "Two cards. A green card: How do Class 7 students come to school? Answers vary: a statistical question. A red card: How did I come to school today? One answer: not a statistical question. Below, a bar graph whose four bars grow one after another: Walk 12, Bus 8, Cycle 6, Car 3. A note: data from 29 students; most walk.",
+      "hi": "दो कार्ड। हरा कार्ड: Class 7 के बच्चे स्कूल कैसे आते हैं? उत्तर अलग-अलग: सांख्यिकीय प्रश्न। लाल कार्ड: मैं आज स्कूल कैसे आया/आई? एक ही उत्तर: सांख्यिकीय प्रश्न नहीं। नीचे bar graph, जिसके चार बार एक के बाद एक बढ़ते हैं: पैदल 12, बस 8, साइकिल 6, कार 3। नोट: 29 बच्चों का data; सबसे ज़्यादा पैदल आते हैं।"
+     },
+     "notice": [
+      {
+       "en": "The bars add up to 12 + 8 + 6 + 3 = 29 students.",
+       "hi": "बार जोड़कर 12 + 8 + 6 + 3 = 29 बच्चे।"
+      },
+      {
+       "en": "The graph answers the question: walking is the most common way.",
+       "hi": "Graph प्रश्न का उत्तर देता है: सबसे ज़्यादा बच्चे पैदल आते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": {
+      "en": "How 29 students come to school (sample data)",
+      "hi": "29 बच्चे स्कूल कैसे आते हैं (नमूना data)"
+     },
+     "head": [
+      {
+       "en": "Way",
+       "hi": "तरीक़ा"
+      },
+      {
+       "en": "Tally",
+       "hi": "Tally"
+      },
+      {
+       "en": "Students",
+       "hi": "बच्चे"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "Walk",
+        "hi": "पैदल"
+       },
+       {
+        "en": "|||| |||| ||",
+        "hi": "|||| |||| ||"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      [
+       {
+        "en": "Bus",
+        "hi": "बस"
+       },
+       {
+        "en": "|||| |||",
+        "hi": "|||| |||"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      [
+       {
+        "en": "Cycle",
+        "hi": "साइकिल"
+       },
+       {
+        "en": "|||| |",
+        "hi": "|||| |"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      [
+       {
+        "en": "Car",
+        "hi": "कार"
+       },
+       {
+        "en": "|||",
+        "hi": "|||"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is \"How many hours do students of Class 7 sleep on a school night?\" a statistical question? What data would you collect?",
+      "hi": "क्या \"Class 7 के बच्चे स्कूल वाली रात कितने घंटे सोते हैं?\" सांख्यिकीय प्रश्न है? कौन-सा data इकट्ठा करोगे?"
+     },
+     "steps": [
+      {
+       "en": "Different students sleep for different times, so the answers vary.",
+       "hi": "अलग बच्चे अलग समय तक सोते हैं, इसलिए उत्तर अलग-अलग हैं।"
+      },
+      {
+       "en": "So it is a statistical question.",
+       "hi": "इसलिए यह सांख्यिकीय प्रश्न है।"
+      },
+      {
+       "en": "Collect: each student's hours of sleep on one school night, then make a table or graph.",
+       "hi": "इकट्ठा करो: हर बच्चे के एक स्कूल वाली रात के सोने के घंटे, फिर तालिका या graph बनाओ।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, it is statistical; collect each student's hours of sleep.",
+      "hi": "हाँ, यह सांख्यिकीय है; हर बच्चे के सोने के घंटे इकट्ठा करो।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: is \"How many pencils are in my bag?\" a statistical question?",
+       "hi": "अब तुम: क्या \"मेरे बस्ते में कितनी पेंसिलें हैं?\" सांख्यिकीय प्रश्न है?"
+      },
+      "shown": [
+       {
+        "en": "Ask: does this question have one answer or many?",
+        "hi": "पूछो: इस प्रश्न का एक उत्तर है या कई?"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch05-q002",
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "So, is \"How many pencils are in my bag?\" statistical?",
+        "hi": "तो, क्या \"मेरे बस्ते में कितनी पेंसिलें हैं?\" सांख्यिकीय है?"
+       },
+       "options": [
+        {
+         "en": "Yes: it is about numbers",
+         "hi": "हाँ: यह संख्याओं के बारे में है"
+        },
+        {
+         "en": "No: it has one answer, found by counting",
+         "hi": "नहीं: इसका एक उत्तर है, जो गिनकर मिलता है"
+        },
+        {
+         "en": "Yes: pencils vary in colour",
+         "hi": "हाँ: पेंसिलों के रंग अलग होते हैं"
+        },
+        {
+         "en": "It depends on the day",
+         "hi": "यह दिन पर निर्भर करता है"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Numbers alone do not make it statistical.",
+         "hi": "सिर्फ़ संख्याएँ होने से यह सांख्यिकीय नहीं बनता।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "The question asks for one count.",
+         "hi": "प्रश्न एक गिनती पूछता है।"
+        },
+        {
+         "en": "Today it has one answer.",
+         "hi": "आज इसका एक ही उत्तर है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-stat-questions",
+     "before": {
+      "en": "Pick the statistical question, then plot how 29 students come to school.",
+      "hi": "सांख्यिकीय प्रश्न चुनो, फिर 29 बच्चे स्कूल कैसे आते हैं, उसका graph बनाओ।"
+     },
+     "after": {
+      "en": "The graph showed walking as the most common way: 12 of the 29 students.",
+      "hi": "Graph में सबसे ज़्यादा पैदल आने वाले दिखे: 29 में से 12 बच्चे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch05-q003",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is a statistical question?",
+       "hi": "कौन-सा सांख्यिकीय प्रश्न है?"
+      },
+      "options": [
+       {
+        "en": "What is my favourite fruit?",
+        "hi": "मेरा पसंदीदा फल कौन-सा है?"
+       },
+       {
+        "en": "How many days are there in a week?",
+        "hi": "हफ़्ते में कितने दिन होते हैं?"
+       },
+       {
+        "en": "Which fruit do the students of my school like most?",
+        "hi": "मेरे स्कूल के बच्चों को कौन-सा फल सबसे ज़्यादा पसंद है?"
+       },
+       {
+        "en": "What is 12 + 8?",
+        "hi": "12 + 8 कितना है?"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One person, one answer.",
+        "hi": "एक व्यक्ति, एक उत्तर।"
+       },
+       {
+        "en": "One answer: 7.",
+        "hi": "एक उत्तर: 7।"
+       },
+       {
+        "en": "Right. Answers vary from student to student.",
+        "hi": "सही। उत्तर हर बच्चे के लिए अलग हो सकता है।"
+       },
+       {
+        "en": "One answer: 20.",
+        "hi": "एक उत्तर: 20।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Look for a question where many people would give different answers.",
+      "hi": "ऐसा प्रश्न ढूँढ़ो जिसके कई लोग अलग-अलग उत्तर देंगे।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any question with a number in its answer is a statistical question.",
+      "hi": "जिस प्रश्न के उत्तर में संख्या हो, वह सांख्यिकीय प्रश्न है।"
+     },
+     "right": {
+      "en": "A question is statistical only when we expect the answers to vary.",
+      "hi": "प्रश्न तभी सांख्यिकीय है जब उत्तर अलग-अलग आने की उम्मीद हो।"
+     },
+     "why": {
+      "en": "\"How many students are in my class?\" has a number answer, but only one. \"How many siblings do the students in my class have?\" varies.",
+      "hi": "\"मेरी class में कितने बच्चे हैं?\" का उत्तर संख्या है, पर एक ही। \"मेरी class के बच्चों के कितने भाई-बहन हैं?\" के उत्तर अलग-अलग हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A statistical question expects answers that vary.",
+       "hi": "सांख्यिकीय प्रश्न में उत्तर अलग-अलग आने की उम्मीद होती है।"
+      },
+      {
+       "en": "We collect data, organise it in a table, and show it in a graph.",
+       "hi": "हम data इकट्ठा करते हैं, तालिका में जमाते हैं, और graph में दिखाते हैं।"
+      },
+      {
+       "en": "Tally marks are grouped in fives to count quickly.",
+       "hi": "Tally marks पाँच-पाँच के समूह में होते हैं ताकि जल्दी गिनें।"
+      },
+      {
+       "en": "The graph answers the question we started with.",
+       "hi": "Graph उसी प्रश्न का उत्तर देता है जिससे हमने शुरू किया।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch05-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A statistical question is one whose answers …",
+       "hi": "सांख्यिकीय प्रश्न वह है जिसके उत्तर …"
+      },
+      "options": [
+       {
+        "en": "are always numbers",
+        "hi": "हमेशा संख्याएँ होते हैं"
+       },
+       {
+        "en": "are yes or no",
+        "hi": "हाँ या ना होते हैं"
+       },
+       {
+        "en": "are known in advance",
+        "hi": "पहले से पता होते हैं"
+       },
+       {
+        "en": "vary, so data is needed",
+        "hi": "अलग-अलग होते हैं, इसलिए data चाहिए"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not needed: favourite fruit is statistical.",
+        "hi": "ज़रूरी नहीं: पसंदीदा फल भी सांख्यिकीय है।"
+       },
+       {
+        "en": "Not the point.",
+        "hi": "यह बात नहीं।"
+       },
+       {
+        "en": "Then no data would be needed.",
+        "hi": "तब data की ज़रूरत ही नहीं होती।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q005",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is NOT a statistical question?",
+       "hi": "कौन-सा सांख्यिकीय प्रश्न नहीं है?"
+      },
+      "options": [
+       {
+        "en": "How old is my grandmother?",
+        "hi": "मेरी दादी की उम्र कितनी है?"
+       },
+       {
+        "en": "How old are the teachers in my school?",
+        "hi": "मेरे स्कूल के शिक्षकों की उम्र कितनी है?"
+       },
+       {
+        "en": "How long do my classmates take to reach school?",
+        "hi": "मेरे सहपाठियों को स्कूल पहुँचने में कितना समय लगता है?"
+       },
+       {
+        "en": "Which sport do students in Class 7 play most?",
+        "hi": "Class 7 के बच्चे कौन-सा खेल सबसे ज़्यादा खेलते हैं?"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. One answer.",
+        "hi": "सही। एक उत्तर।"
+       },
+       {
+        "en": "Ages vary.",
+        "hi": "उम्रें अलग-अलग हैं।"
+       },
+       {
+        "en": "Times vary.",
+        "hi": "समय अलग-अलग है।"
+       },
+       {
+        "en": "Answers vary.",
+        "hi": "उत्तर अलग-अलग हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the school data, how many students come by bus or car?",
+       "hi": "स्कूल वाले data में कितने बच्चे बस या कार से आते हैं?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is bus alone.",
+        "hi": "यह सिर्फ़ बस है।"
+       },
+       {
+        "en": "Right. 8 + 3.",
+        "hi": "सही। 8 + 3।"
+       },
+       {
+        "en": "That is car alone.",
+        "hi": "यह सिर्फ़ कार है।"
+       },
+       {
+        "en": "That counts the walkers too.",
+        "hi": "इसमें पैदल वाले भी गिन लिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many more students walk than cycle?",
+       "hi": "साइकिल वालों से कितने ज़्यादा बच्चे पैदल आते हैं?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 12 + 6.",
+        "hi": "यह 12 + 6 है।"
+       },
+       {
+        "en": "That is 12 ÷ 6.",
+        "hi": "यह 12 ÷ 6 है।"
+       },
+       {
+        "en": "Right. 12 − 6.",
+        "hi": "सही। 12 − 6।"
+       },
+       {
+        "en": "That is 12 − 8.",
+        "hi": "यह 12 − 8 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q008",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How is 7 shown in tally marks?",
+       "hi": "Tally marks में 7 कैसे दिखाते हैं?"
+      },
+      "options": [
+       {
+        "en": "Seven separate marks in a row with no bundle",
+        "hi": "बिना गट्ठे के एक लाइन में सात निशान"
+       },
+       {
+        "en": "Two bundles of five",
+        "hi": "पाँच के दो गट्ठे"
+       },
+       {
+        "en": "One bundle of five",
+        "hi": "पाँच का एक गट्ठा"
+       },
+       {
+        "en": "One bundle of five and two more",
+        "hi": "पाँच का एक गट्ठा और दो और"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Fives are bundled.",
+        "hi": "पाँच-पाँच के गट्ठे बनते हैं।"
+       },
+       {
+        "en": "That is 10.",
+        "hi": "यह 10 है।"
+       },
+       {
+        "en": "That is 5.",
+        "hi": "यह 5 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Kabir wants to know the most popular snack in the class. What should Kabir do first?",
+       "hi": "Kabir को जानना है कि class में सबसे पसंदीदा नाश्ता कौन-सा है। पहले क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Ask each classmate and record the answers",
+        "hi": "हर सहपाठी से पूछकर उत्तर लिखना"
+       },
+       {
+        "en": "Draw a graph straight away",
+        "hi": "तुरंत graph बनाना"
+       },
+       {
+        "en": "Pick Kabir's own favourite",
+        "hi": "अपना पसंदीदा चुनना"
+       },
+       {
+        "en": "Ask only one best friend",
+        "hi": "सिर्फ़ अपने सबसे अच्छे दोस्त से पूछना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Collect data first.",
+        "hi": "सही। पहले data इकट्ठा करो।"
+       },
+       {
+        "en": "No data yet to draw.",
+        "hi": "अभी data ही नहीं है।"
+       },
+       {
+        "en": "That is one answer, not the class.",
+        "hi": "यह एक उत्तर है, पूरी class का नहीं।"
+       },
+       {
+        "en": "One answer is not enough.",
+        "hi": "एक उत्तर काफ़ी नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "What fraction of the 29 students come by cycle?",
+       "hi": "29 बच्चों में से कितना भाग साइकिल से आता है?"
+      },
+      "options": [
+       {
+        "en": "6/12",
+        "hi": "6/12"
+       },
+       {
+        "en": "6/29",
+        "hi": "6/29"
+       },
+       {
+        "en": "1/6",
+        "hi": "1/6"
+       },
+       {
+        "en": "6/23",
+        "hi": "6/23"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Compare with all 29, not with walkers.",
+        "hi": "सभी 29 से तुलना करो, पैदल वालों से नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "6 is the count, not the bottom.",
+        "hi": "6 गिनती है, नीचे की संख्या नहीं।"
+       },
+       {
+        "en": "The whole is 29.",
+        "hi": "पूरा 29 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Dev says: \"More than half the class walks.\" Does the data support this?",
+       "hi": "Dev ने कहा: \"आधी से ज़्यादा class पैदल आती है।\" क्या data इसका साथ देता है?"
+      },
+      "options": [
+       {
+        "en": "Yes: walking has the tallest bar",
+        "hi": "हाँ: पैदल वाला बार सबसे ऊँचा है"
+       },
+       {
+        "en": "Yes: 12 is more than 8",
+        "hi": "हाँ: 12, 8 से ज़्यादा है"
+       },
+       {
+        "en": "No: 12 of 29 walk, and half of 29 is 14.5",
+        "hi": "नहीं: 29 में से 12 पैदल आते हैं, और 29 का आधा 14.5 है"
+       },
+       {
+        "en": "The data cannot tell",
+        "hi": "Data यह नहीं बता सकता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Tallest does not mean more than half.",
+        "hi": "सबसे ऊँचा होने का मतलब आधे से ज़्यादा नहीं।"
+       },
+       {
+        "en": "That compares with bus only.",
+        "hi": "यह सिर्फ़ बस से तुलना है।"
+       },
+       {
+        "en": "Right. Walking is the most common way but less than half.",
+        "hi": "सही। पैदल सबसे ज़्यादा है, पर आधे से कम।"
+       },
+       {
+        "en": "It can: 12 < 14.5.",
+        "hi": "बता सकता है: 12 < 14.5।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "The mean",
+    "hi": "Mean (माध्य)"
+   },
+   "short": {
+    "en": "Mean",
+    "hi": "Mean"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the mean of a set of data.",
+     "hi": "Data का mean निकालना।"
+    },
+    {
+     "en": "Explain the mean as levelling out or sharing equally.",
+     "hi": "Mean को बराबर करने या बराबर बाँटने के रूप में समझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "mean",
+     "hi": "mean (माध्य, औसत)",
+     "gloss": {
+      "en": "the total of the values divided by the number of values",
+      "hi": "सारे मानों का जोड़, मानों की गिनती से भाग"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch05-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: what is 120 ÷ 5?",
+       "hi": "Class 6 से: 120 ÷ 5 कितना है?"
+      },
+      "options": [
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "600",
+        "hi": "600"
+       },
+       {
+        "en": "115",
+        "hi": "115"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "25 × 5 = 125.",
+        "hi": "25 × 5 = 125।"
+       },
+       {
+        "en": "That is 120 × 5.",
+        "hi": "यह 120 × 5 है।"
+       },
+       {
+        "en": "That is 120 − 5.",
+        "hi": "यह 120 − 5 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: division",
+      "hi": "Class 6: भाग"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One number that stands for many",
+      "hi": "एक संख्या जो कई की जगह खड़ी हो"
+     },
+     "plain": {
+      "en": "The mean is the total shared out equally: add the values, then divide by how many there are.",
+      "hi": "Mean यानी कुल को बराबर बाँटना: मान जोड़ो, फिर उनकी गिनती से भाग दो।"
+     },
+     "body": [
+      {
+       "en": "Mira scored 12, 30, 45, 8 and 25 runs in five matches. Total = 120 runs. If the same had been scored in every match, each score would be 120 ÷ 5 = 24. So the mean is 24 runs per match.",
+       "hi": "Mira ने पाँच मैचों में 12, 30, 45, 8 और 25 रन बनाए। कुल = 120 रन। अगर हर मैच में एक जितने रन होते, तो हर स्कोर 120 ÷ 5 = 24 होता। इसलिए mean 24 रन प्रति मैच है।"
+      },
+      {
+       "en": "Think of it as levelling: take 21 runs off the 45, 6 off the 30 and 1 off the 25, and give them to the 12 and the 8. Every bar becomes 24.",
+       "hi": "इसे बराबर करना समझो: 45 में से 21, 30 में से 6 और 25 में से 1 रन लेकर 12 और 8 को दे दो। हर बार 24 हो जाता है।"
+      },
+      {
+       "en": "The mean need not be one of the values, and it can be a decimal. If one score rises by 5, the total rises by 5 and the mean rises by 5 ÷ 5 = 1.",
+       "hi": "Mean का किसी मान के बराबर होना ज़रूरी नहीं, और यह दशमलव भी हो सकता है। अगर एक स्कोर 5 बढ़े, तो कुल 5 बढ़ता है और mean 5 ÷ 5 = 1 बढ़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Sharing out the total",
+      "hi": "कुल को बराबर बाँटना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g5bv0{transform-origin:54px 214px;animation:g5bv0k 7s ease-in-out infinite}@keyframes g5bv0k{0%,22%{transform:scaleY(1)}45%,75%{transform:scaleY(2.000)}96%,100%{transform:scaleY(1)}}.g5bv1{transform-origin:96px 214px;animation:g5bv1k 7s ease-in-out infinite}@keyframes g5bv1k{0%,22%{transform:scaleY(1)}45%,75%{transform:scaleY(0.800)}96%,100%{transform:scaleY(1)}}.g5bv2{transform-origin:138px 214px;animation:g5bv2k 7s ease-in-out infinite}@keyframes g5bv2k{0%,22%{transform:scaleY(1)}45%,75%{transform:scaleY(0.533)}96%,100%{transform:scaleY(1)}}.g5bv3{transform-origin:180px 214px;animation:g5bv3k 7s ease-in-out infinite}@keyframes g5bv3k{0%,22%{transform:scaleY(1)}45%,75%{transform:scaleY(3.000)}96%,100%{transform:scaleY(1)}}.g5bv4{transform-origin:222px 214px;animation:g5bv4k 7s ease-in-out infinite}@keyframes g5bv4k{0%,22%{transform:scaleY(1)}45%,75%{transform:scaleY(0.960)}96%,100%{transform:scaleY(1)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"30.0\" y1=\"214.0\" x2=\"238.0\" y2=\"214.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><rect class=\"g5bv0\" x=\"39\" y=\"178\" width=\"30\" height=\"36\" rx=\"3\" fill=\"#E8702A\" opacity=\"0.85\"/><text x=\"54\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">12</text><rect class=\"g5bv1\" x=\"81\" y=\"124\" width=\"30\" height=\"90\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"96\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">30</text><rect class=\"g5bv2\" x=\"123\" y=\"79\" width=\"30\" height=\"135\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"138\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">45</text><rect class=\"g5bv3\" x=\"165\" y=\"190\" width=\"30\" height=\"24\" rx=\"3\" fill=\"#E8702A\" opacity=\"0.85\"/><text x=\"180\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">8</text><rect class=\"g5bv4\" x=\"207\" y=\"139\" width=\"30\" height=\"75\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"222\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">25</text><line x1=\"30\" y1=\"142\" x2=\"238\" y2=\"142\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text data-t=\"k7\" x=\"134\" y=\"252\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/><text data-t=\"k8\" x=\"296\" y=\"74\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"296\" y=\"106\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">12 + 30 + 45</text><text x=\"296\" y=\"126\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">+ 8 + 25 = 120</text><text x=\"296\" y=\"158\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">120 ÷ 5 = 24</text><rect x=\"12\" y=\"262\" width=\"336\" height=\"32\" rx=\"9\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k12\" x=\"180\" y=\"283\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "The mean levels the bars",
+       "hi": "Mean बारों को बराबर कर देता है"
+      },
+      "k7": {
+       "en": "runs in 5 matches",
+       "hi": "5 मैचों के रन"
+      },
+      "k8": {
+       "en": "mean line",
+       "hi": "mean रेखा"
+      },
+      "k12": {
+       "en": "mean = total ÷ number of values",
+       "hi": "mean = कुल जोड़ ÷ मानों की गिनती"
+      }
+     },
+     "caption": {
+      "en": "Mira's five scores, 12, 30, 45, 8 and 25, stand as bars. The tall bars shrink and the short ones grow until every bar reaches the dashed line at 24: the extra above the line exactly fills the gaps below. That level is the mean, 120 ÷ 5 = 24.",
+      "hi": "Mira के पाँच स्कोर, 12, 30, 45, 8 और 25, बार बनकर खड़े हैं। ऊँचे बार छोटे होते हैं और छोटे बार बढ़ते हैं, जब तक हर बार 24 वाली डैश रेखा तक न आ जाए: रेखा के ऊपर का ज़्यादा हिस्सा ठीक नीचे की कमी भर देता है। वही स्तर mean है, 120 ÷ 5 = 24।"
+     },
+     "alt": {
+      "en": "Five bars for runs in 5 matches: 12, 30, 45, 8 and 25. The bars above 24 are blue, those below are orange. A purple dashed line marks 24. The bars stretch or shrink until all of them are exactly 24 tall, then return. On the right: mean line; 12 + 30 + 45 + 8 + 25 = 120; 120 ÷ 5 = 24. A note: mean = total ÷ number of values.",
+      "hi": "5 मैचों के रनों के पाँच बार: 12, 30, 45, 8 और 25। 24 से ऊपर वाले बार नीले हैं, नीचे वाले नारंगी। बैंगनी डैश रेखा 24 पर है। बार खिंचते या सिकुड़ते हैं जब तक सब ठीक 24 ऊँचे न हो जाएँ, फिर वापस आते हैं। दाएँ: mean रेखा; 12 + 30 + 45 + 8 + 25 = 120; 120 ÷ 5 = 24। नोट: mean = कुल जोड़ ÷ मानों की गिनती।"
+     },
+     "notice": [
+      {
+       "en": "Above the line: 6 + 21 + 1 = 28. Below: 12 + 16 = 28. They match.",
+       "hi": "रेखा के ऊपर: 6 + 21 + 1 = 28। नीचे: 12 + 16 = 28। दोनों बराबर।"
+      },
+      {
+       "en": "The mean need not be one of the scores.",
+       "hi": "Mean का किसी स्कोर के बराबर होना ज़रूरी नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Dev's marks in five tests out of 10 are 7, 9, 6, 8 and 10. Find the mean.",
+      "hi": "Dev के 10 में से पाँच टेस्टों के अंक 7, 9, 6, 8 और 10 हैं। Mean निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total = 7 + 9 + 6 + 8 + 10 = 40.",
+       "hi": "कुल = 7 + 9 + 6 + 8 + 10 = 40।"
+      },
+      {
+       "en": "Number of values = 5.",
+       "hi": "मानों की गिनती = 5।"
+      },
+      {
+       "en": "Mean = 40 ÷ 5 = 8.",
+       "hi": "Mean = 40 ÷ 5 = 8।"
+      }
+     ],
+     "answer": {
+      "en": "The mean is 8 marks.",
+      "hi": "Mean 8 अंक है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: Tara saved ₹ 15, ₹ 20, ₹ 10 and ₹ 35 in four weeks. Find the mean.",
+       "hi": "अब तुम: Tara ने चार हफ़्तों में ₹ 15, ₹ 20, ₹ 10 और ₹ 35 बचाए। Mean निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Total = 15 + 20 + 10 + 35 = 80.",
+        "hi": "कुल = 15 + 20 + 10 + 35 = 80।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch05-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the mean saving per week is …",
+        "hi": "तो हर हफ़्ते की mean बचत …"
+       },
+       "options": [
+        {
+         "en": "₹ 20",
+         "hi": "₹ 20"
+        },
+        {
+         "en": "₹ 16",
+         "hi": "₹ 16"
+        },
+        {
+         "en": "₹ 80",
+         "hi": "₹ 80"
+        },
+        {
+         "en": "₹ 17.50",
+         "hi": "₹ 17.50"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 80 ÷ 4.",
+         "hi": "सही। 80 ÷ 4।"
+        },
+        {
+         "en": "Divide by 4 values, not 5.",
+         "hi": "4 मानों से भाग दो, 5 से नहीं।"
+        },
+        {
+         "en": "That is the total.",
+         "hi": "यह कुल है।"
+        },
+        {
+         "en": "That is the middle of 15 and 20.",
+         "hi": "यह 15 और 20 का बीच है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-mean",
+     "before": {
+      "en": "Plot Mira's runs, find the mean, then change one score and watch the mean.",
+      "hi": "Mira के रन दिखाओ, mean निकालो, फिर एक स्कोर बदलकर mean को देखो।"
+     },
+     "after": {
+      "en": "The mean was 120 ÷ 5 = 24, and raising one score by 5 raised the mean by 1.",
+      "hi": "Mean 120 ÷ 5 = 24 था, और एक स्कोर 5 बढ़ाने से mean 1 बढ़ा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch05-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The heights of four plants are 12 cm, 15 cm, 9 cm and 16 cm. What is the mean height?",
+       "hi": "चार पौधों की ऊँचाई 12 cm, 15 cm, 9 cm और 16 cm है। Mean ऊँचाई कितनी है?"
+      },
+      "options": [
+       {
+        "en": "52 cm",
+        "hi": "52 cm"
+       },
+       {
+        "en": "13 cm",
+        "hi": "13 cm"
+       },
+       {
+        "en": "12.5 cm",
+        "hi": "12.5 cm"
+       },
+       {
+        "en": "10.4 cm",
+        "hi": "10.4 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "Right. 52 ÷ 4.",
+        "hi": "सही। 52 ÷ 4।"
+       },
+       {
+        "en": "That is between 9 and 16.",
+        "hi": "यह 9 और 16 का बीच है।"
+       },
+       {
+        "en": "Divide by 4, not 5.",
+        "hi": "4 से भाग दो, 5 से नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Add the four heights first, then divide by 4.",
+      "hi": "पहले चारों ऊँचाइयाँ जोड़ो, फिर 4 से भाग दो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The mean is the number that appears most often.",
+      "hi": "Mean वह संख्या है जो सबसे ज़्यादा बार आती है।"
+     },
+     "right": {
+      "en": "The mean is the total divided by the number of values; it need not appear in the data at all.",
+      "hi": "Mean यानी कुल जोड़ ÷ मानों की गिनती; यह data में हो, ज़रूरी नहीं।"
+     },
+     "why": {
+      "en": "For 12, 30, 45, 8, 25 no value repeats, yet the mean is 24.",
+      "hi": "12, 30, 45, 8, 25 में कोई मान दोबारा नहीं आता, फिर भी mean 24 है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Mean = total ÷ number of values.",
+       "hi": "Mean = कुल जोड़ ÷ मानों की गिनती।"
+      },
+      {
+       "en": "The mean levels out the values: what is above it fills what is below.",
+       "hi": "Mean मानों को बराबर करता है: ऊपर का ज़्यादा, नीचे की कमी भरता है।"
+      },
+      {
+       "en": "The mean need not be one of the values and can be a decimal.",
+       "hi": "Mean का किसी मान के बराबर होना ज़रूरी नहीं, और यह दशमलव भी हो सकता है।"
+      },
+      {
+       "en": "Changing one value changes the total, and so the mean.",
+       "hi": "एक मान बदलने से कुल बदलता है, इसलिए mean भी।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch05-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the mean of 4, 6, 8 and 10.",
+       "hi": "4, 6, 8 और 10 का mean निकालो।"
+      },
+      "options": [
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5.6",
+        "hi": "5.6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "Not the middle value alone.",
+        "hi": "सिर्फ़ बीच वाला मान नहीं।"
+       },
+       {
+        "en": "Right. 28 ÷ 4.",
+        "hi": "सही। 28 ÷ 4।"
+       },
+       {
+        "en": "Divide by 4, not 5.",
+        "hi": "4 से भाग दो, 5 से नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In 3 days Ravi read 20, 35 and 26 pages. What is the mean?",
+       "hi": "3 दिनों में Ravi ने 20, 35 और 26 पन्ने पढ़े। Mean कितना है?"
+      },
+      "options": [
+       {
+        "en": "81 pages",
+        "hi": "81 पन्ने"
+       },
+       {
+        "en": "26 pages",
+        "hi": "26 पन्ने"
+       },
+       {
+        "en": "35 pages",
+        "hi": "35 पन्ने"
+       },
+       {
+        "en": "27 pages",
+        "hi": "27 पन्ने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "That is the middle value.",
+        "hi": "यह बीच वाला मान है।"
+       },
+       {
+        "en": "That is the largest.",
+        "hi": "यह सबसे बड़ा है।"
+       },
+       {
+        "en": "Right. 81 ÷ 3.",
+        "hi": "सही। 81 ÷ 3।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q017",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To find the mean you …",
+       "hi": "Mean निकालने के लिए …"
+      },
+      "options": [
+       {
+        "en": "add the values and divide by how many there are",
+        "hi": "मान जोड़कर उनकी गिनती से भाग देते हैं"
+       },
+       {
+        "en": "take the largest value",
+        "hi": "सबसे बड़ा मान लेते हैं"
+       },
+       {
+        "en": "take the middle value after sorting",
+        "hi": "क्रम में लगाकर बीच वाला लेते हैं"
+       },
+       {
+        "en": "subtract the smallest from the largest",
+        "hi": "सबसे बड़े में से सबसे छोटा घटाते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is the maximum.",
+        "hi": "यह सबसे बड़ा मान है।"
+       },
+       {
+        "en": "That is the median.",
+        "hi": "यह median है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The mean of five numbers is 10. What is their total?",
+       "hi": "पाँच संख्याओं का mean 10 है। उनका कुल जोड़ कितना है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the mean.",
+        "hi": "यह mean है।"
+       },
+       {
+        "en": "Right. 5 × 10.",
+        "hi": "सही। 5 × 10।"
+       },
+       {
+        "en": "That is 10 ÷ 5.",
+        "hi": "यह 10 ÷ 5 है।"
+       },
+       {
+        "en": "That is 10 + 5.",
+        "hi": "यह 10 + 5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mira's fourth score changes from 8 to 18. What is the new mean of 12, 30, 45, 18, 25?",
+       "hi": "Mira का चौथा स्कोर 8 से 18 हो जाता है। 12, 30, 45, 18, 25 का नया mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The mean rises by 10 ÷ 5, not 10.",
+        "hi": "Mean 10 ÷ 5 बढ़ता है, 10 नहीं।"
+       },
+       {
+        "en": "The total changed.",
+        "hi": "कुल बदल गया।"
+       },
+       {
+        "en": "Right. The total rises by 10, so the mean rises by 2.",
+        "hi": "सही। कुल 10 बढ़ता है, इसलिए mean 2 बढ़ता है।"
+       },
+       {
+        "en": "130 ÷ 5 = 26.",
+        "hi": "130 ÷ 5 = 26।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The mean of 6, 6, 6 and 6 is …",
+       "hi": "6, 6, 6 और 6 का mean …"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1.5",
+        "hi": "1.5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "That is 6 ÷ 4.",
+        "hi": "यह 6 ÷ 4 है।"
+       },
+       {
+        "en": "Right. Already level.",
+        "hi": "सही। पहले से बराबर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two groups of 4 students have mean heights 140 cm and 150 cm. What is the mean of all 8?",
+       "hi": "4-4 बच्चों के दो समूहों की mean ऊँचाई 140 cm और 150 cm है। सभी 8 की mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "145 cm",
+        "hi": "145 cm"
+       },
+       {
+        "en": "290 cm",
+        "hi": "290 cm"
+       },
+       {
+        "en": "150 cm",
+        "hi": "150 cm"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. (560 + 600) ÷ 8 = 1160 ÷ 8.",
+        "hi": "सही। (560 + 600) ÷ 8 = 1160 ÷ 8।"
+       },
+       {
+        "en": "That adds the two means.",
+        "hi": "इसमें दोनों mean जोड़ दिए।"
+       },
+       {
+        "en": "That is one group only.",
+        "hi": "यह सिर्फ़ एक समूह है।"
+       },
+       {
+        "en": "That is the difference.",
+        "hi": "यह अंतर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ana says: \"The mean of my scores 12, 30, 45, 8, 25 is 24, so I scored 24 in some match.\" Is that right?",
+       "hi": "Ana ने कहा: \"मेरे स्कोर 12, 30, 45, 8, 25 का mean 24 है, इसलिए किसी मैच में मैंने 24 बनाए।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: the mean is always one of the values",
+        "hi": "हाँ: mean हमेशा कोई मान होता है"
+       },
+       {
+        "en": "No: the mean is a level share, not one of the scores",
+        "hi": "नहीं: mean बराबर बाँटा हिस्सा है, कोई स्कोर नहीं"
+       },
+       {
+        "en": "Yes: 24 is between 8 and 45",
+        "hi": "हाँ: 24, 8 और 45 के बीच है"
+       },
+       {
+        "en": "No: the mean is 25",
+        "hi": "नहीं: mean 25 है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It need not be.",
+        "hi": "ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Being between them does not make it a score.",
+        "hi": "बीच में होने से वह स्कोर नहीं बन जाता।"
+       },
+       {
+        "en": "120 ÷ 5 = 24.",
+        "hi": "120 ÷ 5 = 24।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Median, outliers and range",
+    "hi": "Median, outlier और range"
+   },
+   "short": {
+    "en": "Median & range",
+    "hi": "Median और range"
+   },
+   "minutes": 14,
+   "ncert": [
+    "5.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find the median of data with an odd or even number of values.",
+     "hi": "विषम या सम गिनती वाले data का median निकालना।"
+    },
+    {
+     "en": "Spot an outlier, see how it affects the mean, and find the range.",
+     "hi": "Outlier पहचानना, mean पर उसका असर देखना, और range निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "median",
+     "hi": "median (माध्यिका)",
+     "gloss": {
+      "en": "the middle value when the data is put in order",
+      "hi": "data को क्रम में लगाने पर बीच वाला मान"
+     }
+    },
+    {
+     "en": "outlier",
+     "hi": "outlier (बाहरी मान)",
+     "gloss": {
+      "en": "a value far away from the rest of the data",
+      "hi": "ऐसा मान जो बाक़ी data से बहुत दूर हो"
+     }
+    },
+    {
+     "en": "range",
+     "hi": "range (परिसर)",
+     "gloss": {
+      "en": "highest value minus lowest value; it shows the spread",
+      "hi": "सबसे बड़ा मान घटा सबसे छोटा मान; यह फैलाव दिखाता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch05-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: what is the mean of 9, 10 and 11?",
+       "hi": "Topic 2 से: 9, 10 और 11 का mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "That is the largest.",
+        "hi": "यह सबसे बड़ा है।"
+       },
+       {
+        "en": "Right. 30 ÷ 3.",
+        "hi": "सही। 30 ÷ 3।"
+       },
+       {
+        "en": "That is the smallest.",
+        "hi": "यह सबसे छोटा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इसी अध्याय का topic 2"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The middle value and the spread",
+      "hi": "बीच वाला मान और फैलाव"
+     },
+     "plain": {
+      "en": "The median is the middle value of the ordered data; unlike the mean, one extreme value hardly moves it.",
+      "hi": "Median, क्रम में लगे data का बीच वाला मान है; mean के उलट, एक अनोखा मान इसे लगभग नहीं हिलाता।"
+     },
+     "body": [
+      {
+       "en": "Seven friends take 10, 12, 9, 11, 13, 10 and 45 minutes to walk to school. In order: 9, 10, 10, 11, 12, 13, 45. The middle (4th) value is 11, so the median is 11 minutes.",
+       "hi": "सात दोस्तों को स्कूल पैदल पहुँचने में 10, 12, 9, 11, 13, 10 और 45 मिनट लगते हैं। क्रम में: 9, 10, 10, 11, 12, 13, 45। बीच वाला (चौथा) मान 11 है, इसलिए median 11 मिनट है।"
+      },
+      {
+       "en": "The mean is 110 ÷ 7 ≈ 15.7 minutes, more than six of the seven times. Zoya's 45 is an outlier: it pulls the mean up. Here the median gives a fairer idea of a typical time.",
+       "hi": "Mean 110 ÷ 7 ≈ 15.7 मिनट है, जो सात में से छह समयों से ज़्यादा है। Zoya का 45 एक outlier है: यह mean को ऊपर खींचता है। यहाँ median एक आम समय का बेहतर अंदाज़ा देता है।"
+      },
+      {
+       "en": "With an even number of values there are two middle values; the median is halfway between them: for 3, 5, 8, 10 it is (5 + 8) ÷ 2 = 6.5. The range, highest − lowest, shows how spread out the data is: 45 − 9 = 36 minutes here, and for onion prices from ₹ 25 to ₹ 45 it is ₹ 20.",
+       "hi": "सम गिनती के मानों में दो बीच वाले मान होते हैं; median उनके ठीक बीच होता है: 3, 5, 8, 10 के लिए (5 + 8) ÷ 2 = 6.5। Range, यानी सबसे बड़ा − सबसे छोटा, बताता है कि data कितना फैला है: यहाँ 45 − 9 = 36 मिनट, और ₹ 25 से ₹ 45 तक के प्याज़ के भावों में ₹ 20।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Median, mean and an outlier",
+      "hi": "Median, mean और एक outlier"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g5cs0{animation:g5cq0 8s ease-in-out infinite}@keyframes g5cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g5cs1{animation:g5cq1 8s ease-in-out infinite}@keyframes g5cq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g5cs2{animation:g5cq2 8s ease-in-out infinite}@keyframes g5cq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g5cs3{animation:g5cq3 8s ease-in-out infinite}@keyframes g5cq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"24.0\" y1=\"214.0\" x2=\"316.0\" y2=\"214.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><rect class=\"g5cs0\" x=\"30\" y=\"187\" width=\"28\" height=\"27\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"44\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">9</text><rect class=\"g5cs0\" x=\"72\" y=\"184\" width=\"28\" height=\"30\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"86\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">10</text><rect class=\"g5cs0\" x=\"114\" y=\"184\" width=\"28\" height=\"30\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"128\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">10</text><rect class=\"g5cs1\" x=\"156\" y=\"181\" width=\"28\" height=\"33\" rx=\"3\" fill=\"#6D28D9\" opacity=\"0.85\"/><text x=\"170\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">11</text><rect class=\"g5cs0\" x=\"198\" y=\"178\" width=\"28\" height=\"36\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"212\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">12</text><rect class=\"g5cs0\" x=\"240\" y=\"175\" width=\"28\" height=\"39\" rx=\"3\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"254\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">13</text><rect class=\"g5cs0\" x=\"282\" y=\"79\" width=\"28\" height=\"135\" rx=\"3\" fill=\"#B42318\" opacity=\"0.85\"/><text x=\"296\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">45</text><g class=\"g5cs2\"><line x1=\"24\" y1=\"167\" x2=\"316\" y2=\"167\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/></g><text data-t=\"k9\" x=\"96\" y=\"159\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5cs2\"/><text data-t=\"k10\" x=\"170\" y=\"140\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5cs1\"/><g class=\"g5cs1\"><line x1=\"170.0\" y1=\"145.0\" x2=\"170.0\" y2=\"172.0\" stroke=\"#6D28D9\" stroke-width=\"1.6\" stroke-linecap=\"round\" /></g><text data-t=\"k11\" x=\"240\" y=\"82\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"262.0\" y1=\"86.0\" x2=\"274.0\" y2=\"94.0\" stroke=\"#B42318\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><g class=\"g5cs3\"><rect x=\"12\" y=\"242\" width=\"336\" height=\"52\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text data-t=\"k12\" x=\"180\" y=\"262\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5cs3\"/><text data-t=\"k13\" x=\"180\" y=\"284\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5cs3\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Minutes to walk to school, in order",
+       "hi": "स्कूल पैदल पहुँचने के मिनट, क्रम में"
+      },
+      "k9": {
+       "en": "mean ≈ 15.7",
+       "hi": "mean ≈ 15.7"
+      },
+      "k10": {
+       "en": "median = 11",
+       "hi": "median = 11"
+      },
+      "k11": {
+       "en": "outlier",
+       "hi": "outlier (बाहरी मान)"
+      },
+      "k12": {
+       "en": "one outlier pulls the mean up; the median stays",
+       "hi": "एक outlier mean को ऊपर खींचता है; median वहीं रहता है"
+      },
+      "k13": {
+       "en": "range = 45 − 9 = 36 minutes",
+       "hi": "range = 45 − 9 = 36 मिनट"
+      }
+     },
+     "caption": {
+      "en": "Seven friends' walking times are sorted: 9, 10, 10, 11, 12, 13, 45. The middle bar, the 4th, is 11: the median. The mean, 110 ÷ 7 ≈ 15.7, sits above six of the seven bars because one very long time, 45, pulls it up. The range is 45 − 9 = 36.",
+      "hi": "सात दोस्तों के पैदल समय क्रम में हैं: 9, 10, 10, 11, 12, 13, 45। बीच वाला, चौथा बार, 11 है: यही median है। Mean, 110 ÷ 7 ≈ 15.7, सात में से छह बारों से ऊपर है क्योंकि एक बहुत लंबा समय, 45, उसे ऊपर खींचता है। Range 45 − 9 = 36 है।"
+     },
+     "alt": {
+      "en": "Seven bars in order, labelled 9, 10, 10, 11, 12, 13 and 45. The 4th bar, 11, is purple with the label median = 11. The last bar, 45, is red and labelled outlier. An orange dashed line marks mean ≈ 15.7, above all the bars except 45. A note: one outlier pulls the mean up; the median stays; range = 45 − 9 = 36 minutes.",
+      "hi": "क्रम में सात बार, जिन पर 9, 10, 10, 11, 12, 13 और 45 लिखा है। चौथा बार, 11, बैंगनी है और उस पर median = 11 लिखा है। आख़िरी बार, 45, लाल है और उस पर outlier लिखा है। नारंगी डैश रेखा mean ≈ 15.7 दिखाती है, जो 45 को छोड़ सब बारों से ऊपर है। नोट: एक outlier mean को ऊपर खींचता है; median वहीं रहता है; range = 45 − 9 = 36 मिनट।"
+     },
+     "notice": [
+      {
+       "en": "With 7 values, the median is the 4th in order: three below, three above.",
+       "hi": "7 मानों में median क्रम में चौथा होता है: तीन नीचे, तीन ऊपर।"
+      },
+      {
+       "en": "If Zoya's 45 became 20, the mean would fall to about 12.1, but the median would still be 11.",
+       "hi": "अगर Zoya का 45, 20 हो जाए, तो mean घटकर लगभग 12.1 होगा, पर median 11 ही रहेगा।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The ages of 6 cousins are 14, 9, 12, 7, 15, 11. Find the median and the range.",
+      "hi": "6 चचेरे-ममेरे भाई-बहनों की उम्र 14, 9, 12, 7, 15, 11 है। Median और range निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Put in order: 7, 9, 11, 12, 14, 15.",
+       "hi": "क्रम में लगाओ: 7, 9, 11, 12, 14, 15।"
+      },
+      {
+       "en": "Six values: the middle two are 11 and 12, so the median = (11 + 12) ÷ 2 = 11.5.",
+       "hi": "छह मान: बीच के दो 11 और 12 हैं, इसलिए median = (11 + 12) ÷ 2 = 11.5।"
+      },
+      {
+       "en": "Range = 15 − 7 = 8.",
+       "hi": "Range = 15 − 7 = 8।"
+      }
+     ],
+     "answer": {
+      "en": "Median 11.5 years; range 8 years.",
+      "hi": "Median 11.5 साल; range 8 साल।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find the median of 5, 2, 9, 4, 7.",
+       "hi": "अब तुम: 5, 2, 9, 4, 7 का median निकालो।"
+      },
+      "shown": [
+       {
+        "en": "In order: 2, 4, 5, 7, 9.",
+        "hi": "क्रम में: 2, 4, 5, 7, 9।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch05-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the median is …",
+        "hi": "तो median …"
+       },
+       "options": [
+        {
+         "en": "9",
+         "hi": "9"
+        },
+        {
+         "en": "5.4",
+         "hi": "5.4"
+        },
+        {
+         "en": "7",
+         "hi": "7"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "The middle of the list as given is not the median; sort first.",
+         "hi": "दी गई सूची का बीच median नहीं; पहले क्रम में लगाओ।"
+        },
+        {
+         "en": "That is the mean.",
+         "hi": "यह mean है।"
+        },
+        {
+         "en": "That is the 4th value.",
+         "hi": "यह चौथा मान है।"
+        },
+        {
+         "en": "Right. The 3rd of 5 values.",
+         "hi": "सही। 5 मानों में तीसरा।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-median-outlier",
+     "before": {
+      "en": "Sort seven walking times, pick the median, then move the outlier.",
+      "hi": "सात पैदल समयों को क्रम में लगाओ, median चुनो, फिर outlier को हिलाओ।"
+     },
+     "after": {
+      "en": "The median stayed 11 while the outlier moved; only the mean changed.",
+      "hi": "Outlier हिलने पर median 11 ही रहा; सिर्फ़ mean बदला।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-range",
+     "before": {
+      "en": "Plot onion prices for eight months and find the highest, the lowest and the range.",
+      "hi": "आठ महीनों के प्याज़ के भाव दिखाओ और सबसे ज़्यादा, सबसे कम और range निकालो।"
+     },
+     "after": {
+      "en": "The price went from ₹ 25 to ₹ 45: a range of ₹ 20.",
+      "hi": "भाव ₹ 25 से ₹ 45 तक गया: range ₹ 20।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch05-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the median of 8, 3, 6, 10.",
+       "hi": "8, 3, 6, 10 का median निकालो।"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "6.75",
+        "hi": "6.75"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. In order 3, 6, 8, 10; (6 + 8) ÷ 2 = 7.",
+        "hi": "सही। क्रम में 3, 6, 8, 10; (6 + 8) ÷ 2 = 7।"
+       },
+       {
+        "en": "With 4 values, take halfway between the two middle ones.",
+        "hi": "4 मानों में दोनों बीच वालों के ठीक बीच लो।"
+       },
+       {
+        "en": "That is halfway between 8 and 10.",
+        "hi": "यह 8 और 10 का बीच है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यह mean है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Sort first. With four values, the median is halfway between the 2nd and the 3rd.",
+      "hi": "पहले क्रम में लगाओ। चार मानों में median दूसरे और तीसरे के ठीक बीच होता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The median is the middle number in the list as it is written.",
+      "hi": "Median, लिखी हुई सूची का बीच वाला नंबर है।"
+     },
+     "right": {
+      "en": "The median is the middle value after the data is put in order.",
+      "hi": "Median, data को क्रम में लगाने के बाद का बीच वाला मान है।"
+     },
+     "why": {
+      "en": "In 10, 12, 9, 11, 13, 10, 45 the middle number written is 11 by chance; for 5, 2, 9, 4, 7 the written middle is 9 but the median is 5.",
+      "hi": "10, 12, 9, 11, 13, 10, 45 में लिखा हुआ बीच वाला संयोग से 11 है; 5, 2, 9, 4, 7 में लिखा हुआ बीच वाला 9 है पर median 5 है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Median: put the data in order and take the middle value.",
+       "hi": "Median: data को क्रम में लगाओ और बीच वाला मान लो।"
+      },
+      {
+       "en": "With an even count, the median is halfway between the two middle values.",
+       "hi": "सम गिनती में median दोनों बीच वाले मानों के ठीक बीच होता है।"
+      },
+      {
+       "en": "An outlier pulls the mean but barely moves the median.",
+       "hi": "Outlier mean को खींचता है पर median को लगभग नहीं हिलाता।"
+      },
+      {
+       "en": "Range = highest − lowest; it measures spread.",
+       "hi": "Range = सबसे बड़ा − सबसे छोटा; यह फैलाव नापता है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch05-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the median of 4, 9, 1, 7, 3.",
+       "hi": "4, 9, 1, 7, 3 का median निकालो।"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "4.8",
+        "hi": "4.8"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Sort first.",
+        "hi": "पहले क्रम में लगाओ।"
+       },
+       {
+        "en": "Right. 1, 3, 4, 7, 9.",
+        "hi": "सही। 1, 3, 4, 7, 9।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यह mean है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the range of 15, 22, 9, 30, 18.",
+       "hi": "15, 22, 9, 30, 18 की range निकालो।"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "39",
+        "hi": "39"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the median.",
+        "hi": "यह median है।"
+       },
+       {
+        "en": "That is 30 + 9.",
+        "hi": "यह 30 + 9 है।"
+       },
+       {
+        "en": "Right. 30 − 9.",
+        "hi": "सही। 30 − 9।"
+       },
+       {
+        "en": "That is the highest.",
+        "hi": "यह सबसे बड़ा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the median of 12, 20, 14, 16.",
+       "hi": "12, 20, 14, 16 का median निकालो।"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Halfway between 14 and 16.",
+        "hi": "14 और 16 के बीच।"
+       },
+       {
+        "en": "Halfway between 14 and 16.",
+        "hi": "14 और 16 के बीच।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       },
+       {
+        "en": "Right. (14 + 16) ÷ 2.",
+        "hi": "सही। (14 + 16) ÷ 2।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q029",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A value far from all the others is called …",
+       "hi": "जो मान बाक़ी सबसे बहुत दूर हो, उसे कहते हैं …"
+      },
+      "options": [
+       {
+        "en": "an outlier",
+        "hi": "outlier"
+       },
+       {
+        "en": "the median",
+        "hi": "median"
+       },
+       {
+        "en": "the range",
+        "hi": "range"
+       },
+       {
+        "en": "the mean",
+        "hi": "mean"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The median is the middle.",
+        "hi": "Median बीच वाला है।"
+       },
+       {
+        "en": "The range is a spread.",
+        "hi": "Range फैलाव है।"
+       },
+       {
+        "en": "The mean is the level share.",
+        "hi": "Mean बराबर बाँटा हिस्सा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 9, 10, 10, 11, 12, 13, 45, Zoya's 45 becomes 14. What happens?",
+       "hi": "9, 10, 10, 11, 12, 13, 45 में Zoya का 45, 14 हो जाता है। क्या होगा?"
+      },
+      "options": [
+       {
+        "en": "The median falls to 10",
+        "hi": "Median घटकर 10 होगा"
+       },
+       {
+        "en": "The mean falls; the median stays 11",
+        "hi": "Mean घटेगा; median 11 ही रहेगा"
+       },
+       {
+        "en": "Both stay the same",
+        "hi": "दोनों वैसे ही रहेंगे"
+       },
+       {
+        "en": "The mean rises",
+        "hi": "Mean बढ़ेगा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 4th value is still 11.",
+        "hi": "चौथा मान अब भी 11 है।"
+       },
+       {
+        "en": "Right. The middle value does not change.",
+        "hi": "सही। बीच वाला मान नहीं बदलता।"
+       },
+       {
+        "en": "The total changes, so the mean changes.",
+        "hi": "कुल बदलता है, इसलिए mean बदलता है।"
+       },
+       {
+        "en": "The total drops.",
+        "hi": "कुल घटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q031",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a big range tell you?",
+       "hi": "बड़ी range क्या बताती है?"
+      },
+      "options": [
+       {
+        "en": "The mean is big",
+        "hi": "Mean बड़ा है"
+       },
+       {
+        "en": "There are many values",
+        "hi": "बहुत सारे मान हैं"
+       },
+       {
+        "en": "The values are widely spread out",
+        "hi": "मान बहुत फैले हुए हैं"
+       },
+       {
+        "en": "The median is in the middle",
+        "hi": "Median बीच में है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Not necessarily.",
+        "hi": "ज़रूरी नहीं।"
+       },
+       {
+        "en": "Range is not a count.",
+        "hi": "Range गिनती नहीं है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is always true.",
+        "hi": "यह तो हमेशा सच है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "House prices in a lane: five houses near ₹ 40 lakh and one at ₹ 4 crore. Which measure best shows a typical price?",
+       "hi": "एक गली में मकानों के दाम: पाँच मकान लगभग ₹ 40 लाख के और एक ₹ 4 करोड़ का। आम दाम कौन-सा माप सबसे अच्छे से दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "The mean",
+        "hi": "Mean"
+       },
+       {
+        "en": "The range",
+        "hi": "Range"
+       },
+       {
+        "en": "The highest price",
+        "hi": "सबसे ऊँचा दाम"
+       },
+       {
+        "en": "The median",
+        "hi": "Median"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The outlier pulls it up.",
+        "hi": "Outlier इसे ऊपर खींचता है।"
+       },
+       {
+        "en": "Range shows spread, not a typical value.",
+        "hi": "Range फैलाव दिखाती है, आम मान नहीं।"
+       },
+       {
+        "en": "That is the outlier itself.",
+        "hi": "वह ख़ुद outlier है।"
+       },
+       {
+        "en": "Right. The one costly house would pull the mean far up.",
+        "hi": "सही। एक महँगा मकान mean को बहुत ऊपर खींच लेगा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Meher says: \"The median of 2, 8, 3, 9, 5 is 3, because 3 is in the middle.\" Is this right?",
+       "hi": "Meher ने कहा: \"2, 8, 3, 9, 5 का median 3 है, क्योंकि 3 बीच में है।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: in order 2, 3, 5, 8, 9 the middle is 5",
+        "hi": "नहीं: क्रम में 2, 3, 5, 8, 9 का बीच वाला 5 है"
+       },
+       {
+        "en": "Yes: 3 is the middle number written",
+        "hi": "हाँ: लिखे हुए में 3 बीच में है"
+       },
+       {
+        "en": "No: the median is 5.4",
+        "hi": "नहीं: median 5.4 है"
+       },
+       {
+        "en": "No: the median is 7",
+        "hi": "नहीं: median 7 है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Sort first.",
+        "hi": "सही। पहले क्रम में लगाओ।"
+       },
+       {
+        "en": "The data must be sorted.",
+        "hi": "Data को क्रम में लगाना ज़रूरी है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यह mean है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Double bar graphs",
+    "hi": "दोहरे bar graph"
+   },
+   "short": {
+    "en": "Double bar graphs",
+    "hi": "दोहरे bar graph"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Read and draw a double bar graph.",
+     "hi": "दोहरा bar graph पढ़ना और बनाना।"
+    },
+    {
+     "en": "Compare two groups month by month using pairs of bars.",
+     "hi": "बारों की जोड़ियों से दो समूहों की महीने-दर-महीने तुलना करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "double bar graph",
+     "hi": "दोहरा bar graph",
+     "gloss": {
+      "en": "a bar graph with two bars for each category, one for each group",
+      "hi": "ऐसा bar graph जिसमें हर वर्ग के लिए दो बार हों, हर समूह का एक"
+     }
+    },
+    {
+     "en": "key",
+     "hi": "कुंजी",
+     "gloss": {
+      "en": "a box showing which colour stands for which group",
+      "hi": "बॉक्स जो बताए कि कौन-सा रंग किस समूह का है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch05-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: onion prices went from ₹ 25 to ₹ 45. What is the range?",
+       "hi": "Topic 3 से: प्याज़ के भाव ₹ 25 से ₹ 45 तक गए। Range क्या है?"
+      },
+      "options": [
+       {
+        "en": "₹ 70",
+        "hi": "₹ 70"
+       },
+       {
+        "en": "₹ 20",
+        "hi": "₹ 20"
+       },
+       {
+        "en": "₹ 35",
+        "hi": "₹ 35"
+       },
+       {
+        "en": "₹ 45",
+        "hi": "₹ 45"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 45 + 25.",
+        "hi": "यह 45 + 25 है।"
+       },
+       {
+        "en": "Right. 45 − 25.",
+        "hi": "सही। 45 − 25।"
+       },
+       {
+        "en": "That is halfway.",
+        "hi": "यह बीच का है।"
+       },
+       {
+        "en": "That is the highest.",
+        "hi": "यह सबसे ज़्यादा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two groups on one graph",
+      "hi": "एक graph पर दो समूह"
+     },
+     "plain": {
+      "en": "A double bar graph places two bars side by side for each category, so two groups can be compared at a glance.",
+      "hi": "दोहरे bar graph में हर वर्ग के लिए दो बार साथ-साथ होते हैं, ताकि दो समूहों की तुलना एक नज़र में हो।"
+     },
+     "body": [
+      {
+       "en": "Onion prices (₹ per kg) in two towns: Rampur 30, 28, 32, 35, 33 and Sitapur 20, 25, 40, 55, 50 for Jan, Mar, May, Jul, Sep. Drawing two separate graphs makes comparing hard; a double bar graph puts each month's pair together.",
+       "hi": "दो कस्बों में प्याज़ के भाव (₹ प्रति kg): जन, मार्च, मई, जुला, सितं के लिए रामपुर 30, 28, 32, 35, 33 और सीतापुर 20, 25, 40, 55, 50। दो अलग graph बनाने से तुलना मुश्किल होती है; दोहरा bar graph हर महीने की जोड़ी को साथ रखता है।"
+      },
+      {
+       "en": "The key tells which colour is which town. Both bars use the same scale, so taller means dearer.",
+       "hi": "कुंजी बताती है कि कौन-सा रंग किस कस्बे का है। दोनों बार एक ही पैमाने पर हैं, इसलिए ऊँचा यानी महँगा।"
+      },
+      {
+       "en": "Reading it: the gap is biggest in July (55 − 35 = ₹ 20). Rampur's price is steady (range 35 − 28 = ₹ 7); Sitapur's swings (range 55 − 20 = ₹ 35).",
+       "hi": "पढ़ना: सबसे बड़ा अंतर जुलाई में है (55 − 35 = ₹ 20)। रामपुर का भाव स्थिर है (range 35 − 28 = ₹ 7); सीतापुर का ऊपर-नीचे होता है (range 55 − 20 = ₹ 35)।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two towns, side by side",
+      "hi": "दो कस्बे, साथ-साथ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g5dd00{transform-origin:58px 222px;animation:g5dd00k 8s ease-out infinite}@keyframes g5dd00k{0%,5%{transform:scaleY(0.05)}13%,100%{transform:scaleY(1)}}.g5dd01{transform-origin:82px 222px;animation:g5dd01k 8s ease-out infinite}@keyframes g5dd01k{0%,9%{transform:scaleY(0.05)}17%,100%{transform:scaleY(1)}}.g5dd10{transform-origin:118px 222px;animation:g5dd10k 8s ease-out infinite}@keyframes g5dd10k{0%,17%{transform:scaleY(0.05)}25%,100%{transform:scaleY(1)}}.g5dd11{transform-origin:142px 222px;animation:g5dd11k 8s ease-out infinite}@keyframes g5dd11k{0%,21%{transform:scaleY(0.05)}29%,100%{transform:scaleY(1)}}.g5dd20{transform-origin:178px 222px;animation:g5dd20k 8s ease-out infinite}@keyframes g5dd20k{0%,29%{transform:scaleY(0.05)}37%,100%{transform:scaleY(1)}}.g5dd21{transform-origin:202px 222px;animation:g5dd21k 8s ease-out infinite}@keyframes g5dd21k{0%,33%{transform:scaleY(0.05)}41%,100%{transform:scaleY(1)}}.g5dd30{transform-origin:238px 222px;animation:g5dd30k 8s ease-out infinite}@keyframes g5dd30k{0%,41%{transform:scaleY(0.05)}49%,100%{transform:scaleY(1)}}.g5dd31{transform-origin:262px 222px;animation:g5dd31k 8s ease-out infinite}@keyframes g5dd31k{0%,45%{transform:scaleY(0.05)}53%,100%{transform:scaleY(1)}}.g5dd40{transform-origin:298px 222px;animation:g5dd40k 8s ease-out infinite}@keyframes g5dd40k{0%,53%{transform:scaleY(0.05)}61%,100%{transform:scaleY(1)}}.g5dd41{transform-origin:322px 222px;animation:g5dd41k 8s ease-out infinite}@keyframes g5dd41k{0%,57%{transform:scaleY(0.05)}65%,100%{transform:scaleY(1)}}.g5dpu{animation:g5dpuk 2.0s ease-in-out infinite}@keyframes g5dpuk{0%,100%{opacity:1}50%{opacity:.45}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"80\" y=\"32\" width=\"14\" height=\"12\" fill=\"#0F766E\"/><rect x=\"190\" y=\"32\" width=\"14\" height=\"12\" fill=\"#E8702A\"/><text data-t=\"k2\" x=\"44\" y=\"43\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"130\" y=\"43\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k4\" x=\"242\" y=\"43\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"36.0\" y1=\"222.0\" x2=\"340.0\" y2=\"222.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"36\" y1=\"170.0\" x2=\"340\" y2=\"170.0\" stroke=\"#E7E1D6\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"26\" y=\"174\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\">20</text><line x1=\"36\" y1=\"118.0\" x2=\"340\" y2=\"118.0\" stroke=\"#E7E1D6\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"26\" y=\"122\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\">40</text><rect class=\"g5dd00\" x=\"47\" y=\"144.0\" width=\"22\" height=\"78.0\" rx=\"2\" fill=\"#0F766E\" opacity=\"0.88\"/><rect class=\"g5dd01\" x=\"71\" y=\"170.0\" width=\"22\" height=\"52.0\" rx=\"2\" fill=\"#E8702A\" opacity=\"0.88\"/><text data-t=\"k7\" x=\"70\" y=\"240\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5dd10\" x=\"107\" y=\"149.2\" width=\"22\" height=\"72.8\" rx=\"2\" fill=\"#0F766E\" opacity=\"0.88\"/><rect class=\"g5dd11\" x=\"131\" y=\"157.0\" width=\"22\" height=\"65.0\" rx=\"2\" fill=\"#E8702A\" opacity=\"0.88\"/><text data-t=\"k8\" x=\"130\" y=\"240\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5dd20\" x=\"167\" y=\"138.8\" width=\"22\" height=\"83.2\" rx=\"2\" fill=\"#0F766E\" opacity=\"0.88\"/><rect class=\"g5dd21\" x=\"191\" y=\"118.0\" width=\"22\" height=\"104.0\" rx=\"2\" fill=\"#E8702A\" opacity=\"0.88\"/><text data-t=\"k9\" x=\"190\" y=\"240\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5dd30\" x=\"227\" y=\"131.0\" width=\"22\" height=\"91.0\" rx=\"2\" fill=\"#0F766E\" opacity=\"0.88\"/><rect class=\"g5dd31\" x=\"251\" y=\"79.0\" width=\"22\" height=\"143.0\" rx=\"2\" fill=\"#E8702A\" opacity=\"0.88\"/><text data-t=\"k10\" x=\"250\" y=\"240\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5dd40\" x=\"287\" y=\"136.2\" width=\"22\" height=\"85.8\" rx=\"2\" fill=\"#0F766E\" opacity=\"0.88\"/><rect class=\"g5dd41\" x=\"311\" y=\"92.0\" width=\"22\" height=\"130.0\" rx=\"2\" fill=\"#E8702A\" opacity=\"0.88\"/><text data-t=\"k11\" x=\"310\" y=\"240\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><g class=\"g5dpu\"><line x1=\"278\" y1=\"131.0\" x2=\"278\" y2=\"79.0\" stroke=\"#B42318\" stroke-width=\"2\"/><line x1=\"249\" y1=\"131.0\" x2=\"282\" y2=\"131.0\" stroke=\"#B42318\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/></g><text data-t=\"k12\" x=\"220\" y=\"81\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5dpu\"/><rect x=\"12\" y=\"250\" width=\"336\" height=\"44\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k13\" x=\"180\" y=\"268\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k14\" x=\"180\" y=\"286\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A double bar graph: onion prices",
+       "hi": "दोहरा bar graph: प्याज़ के भाव"
+      },
+      "k2": {
+       "en": "key:",
+       "hi": "कुंजी:"
+      },
+      "k3": {
+       "en": "Rampur",
+       "hi": "रामपुर"
+      },
+      "k4": {
+       "en": "Sitapur",
+       "hi": "सीतापुर"
+      },
+      "k7": {
+       "en": "Jan",
+       "hi": "जन"
+      },
+      "k8": {
+       "en": "Mar",
+       "hi": "मार्च"
+      },
+      "k9": {
+       "en": "May",
+       "hi": "मई"
+      },
+      "k10": {
+       "en": "Jul",
+       "hi": "जुला"
+      },
+      "k11": {
+       "en": "Sep",
+       "hi": "सितं"
+      },
+      "k12": {
+       "en": "gap ₹ 20",
+       "hi": "अंतर ₹ 20"
+      },
+      "k13": {
+       "en": "Rampur steady: range ₹ 7",
+       "hi": "रामपुर स्थिर: range ₹ 7"
+      },
+      "k14": {
+       "en": "Sitapur swings: range ₹ 35",
+       "hi": "सीतापुर में उतार-चढ़ाव: range ₹ 35"
+      }
+     },
+     "caption": {
+      "en": "Each month has a pair of bars, teal for Rampur and orange for Sitapur, growing in turn. The pairs are easy to compare: the gap is biggest in July (₹ 35 against ₹ 55). Rampur's bars stay nearly level, while Sitapur's rise and fall.",
+      "hi": "हर महीने के दो बार हैं, रामपुर के लिए हरा और सीतापुर के लिए नारंगी, जो बारी-बारी से बढ़ते हैं। जोड़ियों की तुलना आसान है: सबसे बड़ा अंतर जुलाई में है (₹ 35 और ₹ 55)। रामपुर के बार लगभग बराबर रहते हैं, जबकि सीतापुर के ऊपर-नीचे होते हैं।"
+     },
+     "alt": {
+      "en": "A double bar graph titled onion prices, with a key: teal for Rampur, orange for Sitapur. Months Jan, Mar, May, Jul and Sep each have a teal and an orange bar, which grow month by month. Rampur: 30, 28, 32, 35, 33. Sitapur: 20, 25, 40, 55, 50. In July a red bracket marks the gap ₹ 20. A note: Rampur steady, range ₹ 7; Sitapur swings, range ₹ 35.",
+      "hi": "प्याज़ के भावों वाला दोहरा bar graph, साथ में कुंजी: रामपुर हरा, सीतापुर नारंगी। जन, मार्च, मई, जुला और सितं, हर महीने का एक हरा और एक नारंगी बार है, जो महीने-दर-महीने बढ़ते हैं। रामपुर: 30, 28, 32, 35, 33। सीतापुर: 20, 25, 40, 55, 50। जुलाई में लाल निशान अंतर ₹ 20 दिखाता है। नोट: रामपुर स्थिर, range ₹ 7; सीतापुर में उतार-चढ़ाव, range ₹ 35।"
+     },
+     "notice": [
+      {
+       "en": "The key tells which colour is which town.",
+       "hi": "कुंजी बताती है कि कौन-सा रंग किस कस्बे का है।"
+      },
+      {
+       "en": "In Jan and Mar Rampur is dearer; from May Sitapur is dearer.",
+       "hi": "जन और मार्च में रामपुर महँगा है; मई से सीतापुर महँगा है।"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": {
+      "en": "Onion prices, ₹ per kg (sample data)",
+      "hi": "प्याज़ के भाव, ₹ प्रति kg (नमूना data)"
+     },
+     "head": [
+      {
+       "en": "Month",
+       "hi": "महीना"
+      },
+      {
+       "en": "Rampur",
+       "hi": "रामपुर"
+      },
+      {
+       "en": "Sitapur",
+       "hi": "सीतापुर"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "Jan",
+        "hi": "जन"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      [
+       {
+        "en": "Mar",
+        "hi": "मार्च"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       }
+      ],
+      [
+       {
+        "en": "May",
+        "hi": "मई"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       }
+      ],
+      [
+       {
+        "en": "Jul",
+        "hi": "जुला"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       }
+      ],
+      [
+       {
+        "en": "Sep",
+        "hi": "सितं"
+       },
+       {
+        "en": "33",
+        "hi": "33"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "From the table, in which months is Sitapur dearer than Rampur, and by how much in September?",
+      "hi": "तालिका से बताओ, किन महीनों में सीतापुर, रामपुर से महँगा है, और सितंबर में कितना?"
+     },
+     "steps": [
+      {
+       "en": "Compare each pair: Jan 20 < 30, Mar 25 < 28, May 40 > 32, Jul 55 > 35, Sep 50 > 33.",
+       "hi": "हर जोड़ी मिलाओ: जन 20 < 30, मार्च 25 < 28, मई 40 > 32, जुला 55 > 35, सितं 50 > 33।"
+      },
+      {
+       "en": "Sitapur is dearer in May, July and September.",
+       "hi": "सीतापुर मई, जुलाई और सितंबर में महँगा है।"
+      },
+      {
+       "en": "September: 50 − 33 = 17.",
+       "hi": "सितंबर: 50 − 33 = 17।"
+      }
+     ],
+     "answer": {
+      "en": "May, July and September; by ₹ 17 in September.",
+      "hi": "मई, जुलाई और सितंबर; सितंबर में ₹ 17 ज़्यादा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: by how much is Rampur dearer in January?",
+       "hi": "अब तुम: जनवरी में रामपुर कितना महँगा है?"
+      },
+      "shown": [
+       {
+        "en": "Rampur 30, Sitapur 20.",
+        "hi": "रामपुर 30, सीतापुर 20।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch05-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So in January Rampur is dearer by …",
+        "hi": "तो जनवरी में रामपुर कितना महँगा है …"
+       },
+       "options": [
+        {
+         "en": "₹ 50",
+         "hi": "₹ 50"
+        },
+        {
+         "en": "₹ 3",
+         "hi": "₹ 3"
+        },
+        {
+         "en": "₹ 10",
+         "hi": "₹ 10"
+        },
+        {
+         "en": "₹ 20",
+         "hi": "₹ 20"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is 30 + 20.",
+         "hi": "यह 30 + 20 है।"
+        },
+        {
+         "en": "That is March.",
+         "hi": "यह मार्च है।"
+        },
+        {
+         "en": "Right. 30 − 20.",
+         "hi": "सही। 30 − 20।"
+        },
+        {
+         "en": "That is the July gap.",
+         "hi": "यह जुलाई का अंतर है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-double-bar",
+     "before": {
+      "en": "Plot both towns' prices and find the month with the biggest gap.",
+      "hi": "दोनों कस्बों के भाव दिखाओ और सबसे बड़े अंतर वाला महीना ढूँढ़ो।"
+     },
+     "after": {
+      "en": "July had the biggest gap, ₹ 35 against ₹ 55; Rampur stayed steady while Sitapur swung.",
+      "hi": "जुलाई में सबसे बड़ा अंतर था, ₹ 35 और ₹ 55; रामपुर स्थिर रहा जबकि सीतापुर ऊपर-नीचे हुआ।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch05-q036",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In which month are the two towns' prices closest?",
+       "hi": "किस महीने में दोनों कस्बों के भाव सबसे पास हैं?"
+      },
+      "options": [
+       {
+        "en": "July",
+        "hi": "जुलाई"
+       },
+       {
+        "en": "January",
+        "hi": "जनवरी"
+       },
+       {
+        "en": "May",
+        "hi": "मई"
+       },
+       {
+        "en": "March",
+        "hi": "मार्च"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The biggest gap.",
+        "hi": "सबसे बड़ा अंतर।"
+       },
+       {
+        "en": "Gap ₹ 10.",
+        "hi": "अंतर ₹ 10।"
+       },
+       {
+        "en": "Gap ₹ 8.",
+        "hi": "अंतर ₹ 8।"
+       },
+       {
+        "en": "Right. 28 and 25, a gap of ₹ 3.",
+        "hi": "सही। 28 और 25, अंतर ₹ 3।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find the gap between the two bars in each month.",
+      "hi": "हर महीने दोनों बारों का अंतर निकालो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In a double bar graph you compare the two bars of different months only.",
+      "hi": "दोहरे bar graph में सिर्फ़ अलग महीनों के बारों की तुलना करते हैं।"
+     },
+     "right": {
+      "en": "Its main use is comparing the two bars of the same month, and then seeing how the gap changes.",
+      "hi": "इसका ख़ास काम एक ही महीने के दो बारों की तुलना करना है, फिर देखना कि अंतर कैसे बदलता है।"
+     },
+     "why": {
+      "en": "The pairs stand together exactly so that each month's two groups can be compared directly.",
+      "hi": "जोड़ियाँ साथ इसीलिए खड़ी हैं ताकि हर महीने के दोनों समूहों की सीधी तुलना हो सके।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A double bar graph shows two groups with two bars per category.",
+       "hi": "दोहरा bar graph हर वर्ग के दो बारों से दो समूह दिखाता है।"
+      },
+      {
+       "en": "The key tells which colour is which group.",
+       "hi": "कुंजी बताती है कि कौन-सा रंग किस समूह का है।"
+      },
+      {
+       "en": "Both groups use the same scale, so heights can be compared.",
+       "hi": "दोनों समूह एक ही पैमाने पर होते हैं, इसलिए ऊँचाइयों की तुलना होती है।"
+      },
+      {
+       "en": "Look at each pair, then at how the gap changes.",
+       "hi": "हर जोड़ी देखो, फिर देखो कि अंतर कैसे बदलता है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch05-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does the key of a double bar graph show?",
+       "hi": "दोहरे bar graph की कुंजी क्या दिखाती है?"
+      },
+      "options": [
+       {
+        "en": "Which colour stands for which group",
+        "hi": "कौन-सा रंग किस समूह का है"
+       },
+       {
+        "en": "The highest value",
+        "hi": "सबसे बड़ा मान"
+       },
+       {
+        "en": "The mean of the data",
+        "hi": "Data का mean"
+       },
+       {
+        "en": "The months in order",
+        "hi": "महीने क्रम में"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not the key's job.",
+        "hi": "यह कुंजी का काम नहीं।"
+       },
+       {
+        "en": "Not shown by the key.",
+        "hi": "कुंजी से नहीं दिखता।"
+       },
+       {
+        "en": "That is the horizontal axis.",
+        "hi": "यह आड़ी axis है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What was Sitapur's price in May?",
+       "hi": "मई में सीतापुर का भाव क्या था?"
+      },
+      "options": [
+       {
+        "en": "₹ 32",
+        "hi": "₹ 32"
+       },
+       {
+        "en": "₹ 40",
+        "hi": "₹ 40"
+       },
+       {
+        "en": "₹ 55",
+        "hi": "₹ 55"
+       },
+       {
+        "en": "₹ 8",
+        "hi": "₹ 8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is Rampur.",
+        "hi": "यह रामपुर है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is July.",
+        "hi": "यह जुलाई है।"
+       },
+       {
+        "en": "That is the gap.",
+        "hi": "यह अंतर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the mean of Rampur's five prices: 30, 28, 32, 35, 33?",
+       "hi": "रामपुर के पाँच भावों 30, 28, 32, 35, 33 का mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "₹ 32",
+        "hi": "₹ 32"
+       },
+       {
+        "en": "₹ 158",
+        "hi": "₹ 158"
+       },
+       {
+        "en": "₹ 31.60",
+        "hi": "₹ 31.60"
+       },
+       {
+        "en": "₹ 7",
+        "hi": "₹ 7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the median.",
+        "hi": "यह median है।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "Right. 158 ÷ 5.",
+        "hi": "सही। 158 ÷ 5।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why use a double bar graph rather than two separate graphs?",
+       "hi": "दो अलग graph की जगह दोहरा bar graph क्यों?"
+      },
+      "options": [
+       {
+        "en": "It needs less data",
+        "hi": "इसमें कम data लगता है"
+       },
+       {
+        "en": "It shows the mean",
+        "hi": "यह mean दिखाता है"
+       },
+       {
+        "en": "It makes the numbers bigger",
+        "hi": "इससे संख्याएँ बड़ी होती हैं"
+       },
+       {
+        "en": "Each pair sits together, so comparing the groups is quick",
+        "hi": "हर जोड़ी साथ होती है, इसलिए समूहों की तुलना जल्दी होती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Same data.",
+        "hi": "Data उतना ही है।"
+       },
+       {
+        "en": "Not by itself.",
+        "hi": "अपने आप नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the table, in which month did Sitapur's price fall compared with the month before?",
+       "hi": "तालिका में किस महीने सीतापुर का भाव पिछले महीने से घटा?"
+      },
+      "options": [
+       {
+        "en": "September",
+        "hi": "सितंबर"
+       },
+       {
+        "en": "May",
+        "hi": "मई"
+       },
+       {
+        "en": "July",
+        "hi": "जुलाई"
+       },
+       {
+        "en": "March",
+        "hi": "मार्च"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 55 to 50.",
+        "hi": "सही। 55 से 50।"
+       },
+       {
+        "en": "It rose from 25 to 40.",
+        "hi": "यह 25 से 40 बढ़ा।"
+       },
+       {
+        "en": "It rose from 40 to 55.",
+        "hi": "यह 40 से 55 बढ़ा।"
+       },
+       {
+        "en": "It rose from 20 to 25.",
+        "hi": "यह 20 से 25 बढ़ा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q042",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which statement does the double bar graph support?",
+       "hi": "दोहरा bar graph किस कथन का साथ देता है?"
+      },
+      "options": [
+       {
+        "en": "Rampur was always dearer",
+        "hi": "रामपुर हमेशा महँगा था"
+       },
+       {
+        "en": "Sitapur's price changed much more than Rampur's",
+        "hi": "सीतापुर का भाव रामपुर से बहुत ज़्यादा बदला"
+       },
+       {
+        "en": "Sitapur was always dearer",
+        "hi": "सीतापुर हमेशा महँगा था"
+       },
+       {
+        "en": "Both towns had the same price in March",
+        "hi": "मार्च में दोनों का भाव बराबर था"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not from May.",
+        "hi": "मई से नहीं।"
+       },
+       {
+        "en": "Right. Ranges ₹ 35 and ₹ 7.",
+        "hi": "सही। Range ₹ 35 और ₹ 7।"
+       },
+       {
+        "en": "Not in Jan and Mar.",
+        "hi": "जन और मार्च में नहीं।"
+       },
+       {
+        "en": "28 and 25.",
+        "hi": "28 और 25।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q043",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If the scale started at ₹ 20 instead of 0, what could go wrong?",
+       "hi": "अगर पैमाना 0 की जगह ₹ 20 से शुरू हो, तो क्या गड़बड़ हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "Nothing changes",
+        "hi": "कुछ नहीं बदलता"
+       },
+       {
+        "en": "The data values change",
+        "hi": "Data के मान बदल जाते हैं"
+       },
+       {
+        "en": "Small differences would look much bigger than they are",
+        "hi": "छोटे अंतर असल से बहुत बड़े दिखेंगे"
+       },
+       {
+        "en": "The key stops working",
+        "hi": "कुंजी काम करना बंद कर देती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The look of the gaps changes.",
+        "hi": "अंतरों का रूप बदल जाता है।"
+       },
+       {
+        "en": "The values stay; the picture changes.",
+        "hi": "मान वही रहते हैं; चित्र बदलता है।"
+       },
+       {
+        "en": "Right. Bar heights would mislead.",
+        "hi": "सही। बारों की ऊँचाई भ्रम पैदा करेगी।"
+       },
+       {
+        "en": "The key is not affected.",
+        "hi": "कुंजी पर असर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ravi says: \"Sitapur onions are cheaper, because its January bar is shorter.\" Is this a fair conclusion?",
+       "hi": "Ravi ने कहा: \"सीतापुर के प्याज़ सस्ते हैं, क्योंकि उसका जनवरी वाला बार छोटा है।\" क्या यह सही निष्कर्ष है?"
+      },
+      "options": [
+       {
+        "en": "Yes: January shows it clearly",
+        "hi": "हाँ: जनवरी में साफ़ दिखता है"
+       },
+       {
+        "en": "Yes: shorter bars always mean cheaper",
+        "hi": "हाँ: छोटे बार का मतलब हमेशा सस्ता"
+       },
+       {
+        "en": "No: Sitapur is always dearer",
+        "hi": "नहीं: सीतापुर हमेशा महँगा है"
+       },
+       {
+        "en": "No: one month is not enough; Sitapur is dearer from May on",
+        "hi": "नहीं: एक महीना काफ़ी नहीं; मई से सीतापुर महँगा है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Other months disagree.",
+        "hi": "बाक़ी महीने कुछ और कहते हैं।"
+       },
+       {
+        "en": "Only for that month.",
+        "hi": "सिर्फ़ उस महीने के लिए।"
+       },
+       {
+        "en": "Not in Jan and Mar.",
+        "hi": "जन और मार्च में नहीं।"
+       },
+       {
+        "en": "Right. Look at all the pairs.",
+        "hi": "सही। सारी जोड़ियाँ देखो।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Be a data detective",
+    "hi": "Data के जासूस बनो"
+   },
+   "short": {
+    "en": "Data detective",
+    "hi": "Data जासूस"
+   },
+   "minutes": 13,
+   "ncert": [
+    "5.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Decide whether a claim is supported by the data.",
+     "hi": "तय करना कि किसी दावे को data का साथ है या नहीं।"
+    },
+    {
+     "en": "Choose a fair summary (mean, median, range) and say what extra data is needed.",
+     "hi": "सही सार (mean, median, range) चुनना और बताना कि और कौन-सा data चाहिए।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "claim",
+     "hi": "दावा",
+     "gloss": {
+      "en": "a statement someone makes from data, which we can check",
+      "hi": "data से किया गया कथन, जिसे हम जाँच सकते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch05-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: the times 9, 10, 10, 11, 12, 13, 45 have median 11. Why is 45 called an outlier?",
+       "hi": "Topic 3 से: समय 9, 10, 10, 11, 12, 13, 45 का median 11 है। 45 को outlier क्यों कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "It is far from all the other values",
+        "hi": "यह बाक़ी सब मानों से बहुत दूर है"
+       },
+       {
+        "en": "It is the median",
+        "hi": "यह median है"
+       },
+       {
+        "en": "It is an odd number",
+        "hi": "यह विषम संख्या है"
+       },
+       {
+        "en": "It is the last value written",
+        "hi": "यह आख़िर में लिखा है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The median is 11.",
+        "hi": "Median 11 है।"
+       },
+       {
+        "en": "Odd or even does not matter.",
+        "hi": "सम-विषम से फ़र्क नहीं पड़ता।"
+       },
+       {
+        "en": "Position in the list does not matter.",
+        "hi": "सूची में जगह से फ़र्क नहीं पड़ता।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Checking claims against data",
+      "hi": "दावों को data से जाँचना"
+     },
+     "plain": {
+      "en": "A good data detective asks: does the data really show this claim, or would we need more data?",
+      "hi": "अच्छा data जासूस पूछता है: क्या data सच में यह दावा दिखाता है, या और data चाहिए?"
+     },
+     "body": [
+      {
+       "en": "A shop sold 4, 6, 9, 38, 20 and 5 umbrellas in Jan, Mar, May, Jul, Sep and Nov. The data supports \"July sold the most\" and \"sales rose from May to July\".",
+       "hi": "एक दुकान पर जन, मार्च, मई, जुला, सितं और नवं में 4, 6, 9, 38, 20 और 5 छाते बिके। Data \"जुलाई में सबसे ज़्यादा बिके\" और \"मई से जुलाई तक बिक्री बढ़ी\" का साथ देता है।"
+      },
+      {
+       "en": "It cannot tell us the price of an umbrella, or whether next year will be the same. \"Rain caused the July sales\" is a sensible guess, but to check it we need rainfall data for the same months.",
+       "hi": "यह छाते का दाम नहीं बता सकता, न यह कि अगले साल भी ऐसा होगा। \"जुलाई की बिक्री बारिश से हुई\" समझदारी भरा अंदाज़ा है, पर जाँचने के लिए उन्हीं महीनों की बारिश का data चाहिए।"
+      },
+      {
+       "en": "Choose the summary that fits: the mean uses every value but an outlier pulls it; the median shows a typical value; the range shows how spread out the data is. Always say which one you used.",
+       "hi": "सही सार चुनो: mean हर मान लेता है पर outlier उसे खींचता है; median आम मान दिखाता है; range बताती है कि data कितना फैला है। हमेशा बताओ कि कौन-सा इस्तेमाल किया।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What the data can and cannot say",
+      "hi": "Data क्या कह सकता है और क्या नहीं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g5eu0{transform-origin:55px 150px;animation:g5eu0k 8s ease-out infinite}@keyframes g5eu0k{0%,5%{transform:scaleY(0.05)}13%,100%{transform:scaleY(1)}}.g5eu1{transform-origin:105px 150px;animation:g5eu1k 8s ease-out infinite}@keyframes g5eu1k{0%,14%{transform:scaleY(0.05)}22%,100%{transform:scaleY(1)}}.g5eu2{transform-origin:155px 150px;animation:g5eu2k 8s ease-out infinite}@keyframes g5eu2k{0%,23%{transform:scaleY(0.05)}31%,100%{transform:scaleY(1)}}.g5eu3{transform-origin:205px 150px;animation:g5eu3k 8s ease-out infinite}@keyframes g5eu3k{0%,32%{transform:scaleY(0.05)}40%,100%{transform:scaleY(1)}}.g5eu4{transform-origin:255px 150px;animation:g5eu4k 8s ease-out infinite}@keyframes g5eu4k{0%,41%{transform:scaleY(0.05)}49%,100%{transform:scaleY(1)}}.g5eu5{transform-origin:305px 150px;animation:g5eu5k 8s ease-out infinite}@keyframes g5eu5k{0%,50%{transform:scaleY(0.05)}58%,100%{transform:scaleY(1)}}.g5es0{animation:g5eq0 9s ease-in-out infinite}@keyframes g5eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g5es1{animation:g5eq1 9s ease-in-out infinite}@keyframes g5eq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g5es2{animation:g5eq2 9s ease-in-out infinite}@keyframes g5eq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g5es3{animation:g5eq3 9s ease-in-out infinite}@keyframes g5eq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"30.0\" y1=\"150.0\" x2=\"330.0\" y2=\"150.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><rect class=\"g5eu0\" x=\"39\" y=\"138.8\" width=\"32\" height=\"11.2\" rx=\"2\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"55\" y=\"133.8\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text data-t=\"k3\" x=\"55\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5eu1\" x=\"89\" y=\"133.2\" width=\"32\" height=\"16.8\" rx=\"2\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"105\" y=\"128.2\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text data-t=\"k5\" x=\"105\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5eu2\" x=\"139\" y=\"124.8\" width=\"32\" height=\"25.2\" rx=\"2\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"155\" y=\"119.8\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">9</text><text data-t=\"k7\" x=\"155\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5eu3\" x=\"189\" y=\"43.6\" width=\"32\" height=\"106.4\" rx=\"2\" fill=\"#6D28D9\" opacity=\"0.85\"/><text x=\"205\" y=\"38.6\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">38</text><text data-t=\"k9\" x=\"205\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5eu4\" x=\"239\" y=\"94.0\" width=\"32\" height=\"56.0\" rx=\"2\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"255\" y=\"89\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">20</text><text data-t=\"k11\" x=\"255\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><rect class=\"g5eu5\" x=\"289\" y=\"136.0\" width=\"32\" height=\"14.0\" rx=\"2\" fill=\"#0369A1\" opacity=\"0.85\"/><text x=\"305\" y=\"131\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text data-t=\"k13\" x=\"305\" y=\"166\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><g class=\"g5es0\"><circle cx=\"34\" cy=\"181\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/></g><text x=\"34\" y=\"186\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5es0\">✓</text><text data-t=\"k15\" x=\"52\" y=\"186\" font-size=\"13\" fill=\"#1C1B1A\" class=\"g5es0\"/><g class=\"g5es1\"><circle cx=\"34\" cy=\"207\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/></g><text x=\"34\" y=\"212\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5es1\">✓</text><text data-t=\"k17\" x=\"52\" y=\"212\" font-size=\"13\" fill=\"#1C1B1A\" class=\"g5es1\"/><g class=\"g5es2\"><circle cx=\"34\" cy=\"233\" r=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"1.5\"/></g><text x=\"34\" y=\"238\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5es2\">✗</text><text data-t=\"k19\" x=\"52\" y=\"238\" font-size=\"13\" fill=\"#1C1B1A\" class=\"g5es2\"/><g class=\"g5es3\"><circle cx=\"34\" cy=\"259\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/></g><text x=\"34\" y=\"264\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g5es3\">?</text><text data-t=\"k21\" x=\"52\" y=\"264\" font-size=\"13\" fill=\"#1C1B1A\" class=\"g5es3\"/><text data-t=\"k22\" x=\"330\" y=\"290\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"end\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Umbrellas sold by a shop",
+       "hi": "एक दुकान पर बिके छाते"
+      },
+      "k3": {
+       "en": "Jan",
+       "hi": "जन"
+      },
+      "k5": {
+       "en": "Mar",
+       "hi": "मार्च"
+      },
+      "k7": {
+       "en": "May",
+       "hi": "मई"
+      },
+      "k9": {
+       "en": "Jul",
+       "hi": "जुला"
+      },
+      "k11": {
+       "en": "Sep",
+       "hi": "सितं"
+      },
+      "k13": {
+       "en": "Nov",
+       "hi": "नवं"
+      },
+      "k15": {
+       "en": "claim: July sold the most umbrellas",
+       "hi": "दावा: जुलाई में सबसे ज़्यादा छाते बिके"
+      },
+      "k17": {
+       "en": "sales rose from May to July",
+       "hi": "मई से जुलाई तक बिक्री बढ़ी"
+      },
+      "k19": {
+       "en": "umbrellas cost more in July",
+       "hi": "जुलाई में छाते महँगे थे"
+      },
+      "k21": {
+       "en": "rain caused the July sales",
+       "hi": "जुलाई की बिक्री बारिश से हुई"
+      },
+      "k22": {
+       "en": "? needs more data",
+       "hi": "? और data चाहिए"
+      }
+     },
+     "caption": {
+      "en": "The bars show umbrella sales: 4, 6, 9, 38, 20, 5. Then four claims are tested one by one. \"July sold the most\" and \"sales rose from May to July\" are supported. \"Umbrellas cost more in July\" cannot be told, since there is no price data. \"Rain caused the sales\" is likely but needs rain data to check.",
+      "hi": "बार छातों की बिक्री दिखाते हैं: 4, 6, 9, 38, 20, 5। फिर चार दावे एक-एक करके जाँचे जाते हैं। \"जुलाई में सबसे ज़्यादा बिके\" और \"मई से जुलाई तक बिक्री बढ़ी\" को data का साथ है। \"जुलाई में छाते महँगे थे\" नहीं बताया जा सकता, क्योंकि दाम का data नहीं है। \"बिक्री बारिश से हुई\" शायद सही है, पर जाँचने के लिए बारिश का data चाहिए।"
+     },
+     "alt": {
+      "en": "A bar graph of umbrellas sold: Jan 4, Mar 6, May 9, Jul 38 (purple, the tallest), Sep 20, Nov 5. Below, four claims appear one by one with marks: a green tick for \"July sold the most umbrellas\" and for \"sales rose from May to July\"; a red cross for \"umbrellas cost more in July\"; an orange question mark for \"rain caused the July sales\". A note: ? needs more data.",
+      "hi": "बिके छातों का bar graph: जन 4, मार्च 6, मई 9, जुला 38 (बैंगनी, सबसे ऊँचा), सितं 20, नवं 5। नीचे चार दावे एक-एक करके निशानों के साथ आते हैं: \"जुलाई में सबसे ज़्यादा छाते बिके\" और \"मई से जुलाई तक बिक्री बढ़ी\" पर हरा सही का निशान; \"जुलाई में छाते महँगे थे\" पर लाल क्रॉस; \"जुलाई की बिक्री बारिश से हुई\" पर नारंगी प्रश्न-चिह्न। नोट: ? और data चाहिए।"
+     },
+     "notice": [
+      {
+       "en": "A claim is supported only if the data shows it.",
+       "hi": "दावे को data का साथ तभी है जब data वह दिखाए।"
+      },
+      {
+       "en": "A likely reason still needs its own data to check.",
+       "hi": "संभावित कारण की जाँच के लिए भी अलग data चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "From the umbrella data, decide whether this claim is supported: \"The shop sold more than half its umbrellas in July and September.\"",
+      "hi": "छातों के data से तय करो कि यह दावा सही है या नहीं: \"दुकान ने अपने आधे से ज़्यादा छाते जुलाई और सितंबर में बेचे।\""
+     },
+     "steps": [
+      {
+       "en": "Total = 4 + 6 + 9 + 38 + 20 + 5 = 82.",
+       "hi": "कुल = 4 + 6 + 9 + 38 + 20 + 5 = 82।"
+      },
+      {
+       "en": "July and September = 38 + 20 = 58.",
+       "hi": "जुलाई और सितंबर = 38 + 20 = 58।"
+      },
+      {
+       "en": "Half of 82 is 41, and 58 > 41.",
+       "hi": "82 का आधा 41 है, और 58 > 41।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, the data supports the claim.",
+      "hi": "हाँ, data इस दावे का साथ देता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: is \"The shop sold fewer than 10 umbrellas in four of the six months\" supported?",
+       "hi": "अब तुम: क्या \"दुकान ने छह में से चार महीनों में 10 से कम छाते बेचे\" को data का साथ है?"
+      },
+      "shown": [
+       {
+        "en": "Months under 10: Jan 4, Mar 6, May 9, Nov 5.",
+        "hi": "10 से कम वाले महीने: जन 4, मार्च 6, मई 9, नवं 5।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch05-q046",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "So the claim is …",
+        "hi": "तो दावा …"
+       },
+       "options": [
+        {
+         "en": "not supported: only three months",
+         "hi": "सही नहीं: सिर्फ़ तीन महीने"
+        },
+        {
+         "en": "supported: four months are under 10",
+         "hi": "सही है: चार महीने 10 से कम हैं"
+        },
+        {
+         "en": "not supported: July is 38",
+         "hi": "सही नहीं: जुलाई 38 है"
+        },
+        {
+         "en": "impossible to tell",
+         "hi": "बताया नहीं जा सकता"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Count again: 4, 6, 9, 5.",
+         "hi": "फिर गिनो: 4, 6, 9, 5।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "July is not one of the four.",
+         "hi": "जुलाई उन चार में नहीं है।"
+        },
+        {
+         "en": "The data shows it.",
+         "hi": "Data यह दिखाता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch05-data-detective",
+     "before": {
+      "en": "Plot the umbrella sales, sort them, and test which claim the data supports.",
+      "hi": "छातों की बिक्री दिखाओ, क्रम में लगाओ, और जाँचो कि data किस दावे का साथ देता है।"
+     },
+     "after": {
+      "en": "The data showed July as the top month, but it said nothing about prices or the reason.",
+      "hi": "Data ने जुलाई को सबसे ऊपर दिखाया, पर दाम या कारण के बारे में कुछ नहीं कहा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch05-q047",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Which extra data would best check \"rain caused the July sales\"?",
+       "hi": "\"जुलाई की बिक्री बारिश से हुई\" जाँचने के लिए कौन-सा और data सबसे अच्छा होगा?"
+      },
+      "options": [
+       {
+        "en": "The price of umbrellas in July",
+        "hi": "जुलाई में छातों का दाम"
+       },
+       {
+        "en": "The shopkeeper's favourite colour",
+        "hi": "दुकानदार का पसंदीदा रंग"
+       },
+       {
+        "en": "Rainfall in the same months",
+        "hi": "उन्हीं महीनों की बारिश"
+       },
+       {
+        "en": "Umbrella sales in January again",
+        "hi": "जनवरी की बिक्री दोबारा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Price does not show rain.",
+        "hi": "दाम से बारिश नहीं दिखती।"
+       },
+       {
+        "en": "Not related.",
+        "hi": "इससे कोई संबंध नहीं।"
+       },
+       {
+        "en": "Right. Then we can see if sales follow the rain.",
+        "hi": "सही। तब देख सकते हैं कि बिक्री बारिश के साथ चलती है या नहीं।"
+       },
+       {
+        "en": "Same data again tells nothing new.",
+        "hi": "वही data फिर से कुछ नया नहीं बताता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The claim links sales with rain, so you need data about rain.",
+      "hi": "दावा बिक्री को बारिश से जोड़ता है, इसलिए बारिश का data चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If two things rise together, one must cause the other.",
+      "hi": "अगर दो चीज़ें साथ बढ़ें, तो एक दूसरी का कारण होगी।"
+     },
+     "right": {
+      "en": "Rising together is a clue, not proof; other data must be checked.",
+      "hi": "साथ बढ़ना एक सुराग़ है, सबूत नहीं; और data जाँचना होगा।"
+     },
+     "why": {
+      "en": "Umbrella sales and mosquito bites may both rise in July; one does not cause the other, the rainy season affects both.",
+      "hi": "जुलाई में छातों की बिक्री और मच्छरों के काटने, दोनों बढ़ सकते हैं; एक दूसरे का कारण नहीं, बारिश का मौसम दोनों पर असर डालता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Check whether a claim is actually shown by the data.",
+       "hi": "जाँचो कि दावा सच में data में दिखता है या नहीं।"
+      },
+      {
+       "en": "Data about one thing cannot answer questions about another.",
+       "hi": "एक चीज़ का data दूसरी चीज़ के प्रश्नों का उत्तर नहीं दे सकता।"
+      },
+      {
+       "en": "A likely cause needs its own data to check.",
+       "hi": "संभावित कारण की जाँच के लिए अलग data चाहिए।"
+      },
+      {
+       "en": "Pick the summary that fits: the median when there is an outlier.",
+       "hi": "सही सार चुनो: outlier हो तो median।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Riya wanted to report the mean walking time, 15.7 minutes; Ishaan wanted the median, 11 minutes. Six of the seven friends take 13 minutes or less, and only Zoya, an outlier at 45, takes longer. So the median, 11 minutes, gives the fairer picture of a typical walk, and the range, 36 minutes, warns that one time is very different. The best report gives the median and mentions the outlier. The data cannot tell why Zoya takes 45 minutes; to find out, the class would need more data, such as how far each friend lives.",
+      "hi": "Riya का इरादा mean पैदल समय, 15.7 मिनट, बताने का था; Ishaan median, 11 मिनट। सात में से छह दोस्तों को 13 मिनट या कम लगते हैं, और सिर्फ़ Zoya, 45 पर एक outlier, को ज़्यादा। इसलिए median, 11 मिनट, आम पैदल समय की बेहतर तस्वीर देता है, और range, 36 मिनट, चेताती है कि एक समय बहुत अलग है। सबसे अच्छी रिपोर्ट median बताती है और outlier का ज़िक्र करती है। Data यह नहीं बता सकता कि Zoya को 45 मिनट क्यों लगते हैं; यह जानने के लिए class को और data चाहिए, जैसे हर दोस्त का घर कितनी दूर है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch05-q048",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The umbrella data cannot tell us …",
+       "hi": "छातों का data यह नहीं बता सकता …"
+      },
+      "options": [
+       {
+        "en": "the month with the most sales",
+        "hi": "सबसे ज़्यादा बिक्री वाला महीना"
+       },
+       {
+        "en": "the total sold",
+        "hi": "कुल कितने बिके"
+       },
+       {
+        "en": "which month sold 20",
+        "hi": "किस महीने 20 बिके"
+       },
+       {
+        "en": "the price of an umbrella",
+        "hi": "छाते का दाम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It shows July.",
+        "hi": "यह जुलाई दिखाता है।"
+       },
+       {
+        "en": "It is 82.",
+        "hi": "यह 82 है।"
+       },
+       {
+        "en": "September.",
+        "hi": "सितंबर।"
+       },
+       {
+        "en": "Right. No price data.",
+        "hi": "सही। दाम का data नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the range of the umbrella sales?",
+       "hi": "छातों की बिक्री की range क्या है?"
+      },
+      "options": [
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       },
+       {
+        "en": "82",
+        "hi": "82"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 38 − 4.",
+        "hi": "सही। 38 − 4।"
+       },
+       {
+        "en": "That is 38 + 4.",
+        "hi": "यह 38 + 4 है।"
+       },
+       {
+        "en": "That is the highest.",
+        "hi": "यह सबसे ज़्यादा है।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the median of the umbrella sales 4, 6, 9, 38, 20, 5?",
+       "hi": "छातों की बिक्री 4, 6, 9, 38, 20, 5 का median क्या है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "7.5",
+        "hi": "7.5"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       },
+       {
+        "en": "29",
+        "hi": "29"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "With 6 values take halfway between 6 and 9.",
+        "hi": "6 मानों में 6 और 9 के बीच लो।"
+       },
+       {
+        "en": "Right. In order 4, 5, 6, 9, 20, 38; (6 + 9) ÷ 2.",
+        "hi": "सही। क्रम में 4, 5, 6, 9, 20, 38; (6 + 9) ÷ 2।"
+       },
+       {
+        "en": "That is the highest.",
+        "hi": "यह सबसे ज़्यादा है।"
+       },
+       {
+        "en": "That is 9 + 20.",
+        "hi": "यह 9 + 20 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q051",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which claim does the umbrella data support?",
+       "hi": "छातों का data किस दावे का साथ देता है?"
+      },
+      "options": [
+       {
+        "en": "The shop will sell 38 next July",
+        "hi": "दुकान अगले जुलाई 38 बेचेगी"
+       },
+       {
+        "en": "Umbrellas were cheapest in January",
+        "hi": "जनवरी में छाते सबसे सस्ते थे"
+       },
+       {
+        "en": "Sales in September were more than double those in May",
+        "hi": "सितंबर की बिक्री मई की दोगुनी से ज़्यादा थी"
+       },
+       {
+        "en": "Every month sold more than 5",
+        "hi": "हर महीने 5 से ज़्यादा बिके"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The data is about this year only.",
+        "hi": "Data सिर्फ़ इस साल का है।"
+       },
+       {
+        "en": "No price data.",
+        "hi": "दाम का data नहीं।"
+       },
+       {
+        "en": "Right. 20 > 2 × 9 = 18.",
+        "hi": "सही। 20 > 2 × 9 = 18।"
+       },
+       {
+        "en": "January sold 4.",
+        "hi": "जनवरी में 4 बिके।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Mean or median? Monthly pocket money of 5 friends: ₹ 100, ₹ 120, ₹ 110, ₹ 90 and ₹ 900. Which describes a typical friend better?",
+       "hi": "Mean या median? 5 दोस्तों का हर महीने का जेब ख़र्च: ₹ 100, ₹ 120, ₹ 110, ₹ 90 और ₹ 900। आम दोस्त को कौन बेहतर बताता है?"
+      },
+      "options": [
+       {
+        "en": "The mean, ₹ 264",
+        "hi": "Mean, ₹ 264"
+       },
+       {
+        "en": "The range, ₹ 810",
+        "hi": "Range, ₹ 810"
+       },
+       {
+        "en": "The highest, ₹ 900",
+        "hi": "सबसे ज़्यादा, ₹ 900"
+       },
+       {
+        "en": "The median, ₹ 110",
+        "hi": "Median, ₹ 110"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Four of five get much less.",
+        "hi": "पाँच में से चार को बहुत कम मिलता है।"
+       },
+       {
+        "en": "Range is spread, not typical.",
+        "hi": "Range फैलाव है, आम मान नहीं।"
+       },
+       {
+        "en": "That is the outlier.",
+        "hi": "वह outlier है।"
+       },
+       {
+        "en": "Right. The ₹ 900 outlier pulls the mean to ₹ 264.",
+        "hi": "सही। ₹ 900 वाला outlier mean को ₹ 264 तक खींचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q053",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Diya says: \"More umbrellas were sold in July, so July was the hottest month.\" What is wrong with this?",
+       "hi": "Diya ने कहा: \"जुलाई में ज़्यादा छाते बिके, इसलिए जुलाई सबसे गरम महीना था।\" इसमें क्या ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "The data has no temperatures, so it cannot show this",
+        "hi": "Data में तापमान नहीं है, इसलिए यह नहीं दिख सकता"
+       },
+       {
+        "en": "Nothing; it follows from the graph",
+        "hi": "कुछ नहीं; graph से यही निकलता है"
+       },
+       {
+        "en": "July sold the fewest",
+        "hi": "जुलाई में सबसे कम बिके"
+       },
+       {
+        "en": "Use the mean instead",
+        "hi": "इसकी जगह mean लेना चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The graph shows sales only.",
+        "hi": "Graph सिर्फ़ बिक्री दिखाता है।"
+       },
+       {
+        "en": "July sold the most.",
+        "hi": "जुलाई में सबसे ज़्यादा बिके।"
+       },
+       {
+        "en": "No summary can show temperature.",
+        "hi": "कोई भी सार तापमान नहीं दिखा सकता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q054",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What fraction of the year's 82 umbrellas were sold in July?",
+       "hi": "साल के 82 छातों में से कितना भाग जुलाई में बिका?"
+      },
+      "options": [
+       {
+        "en": "38/6",
+        "hi": "38/6"
+       },
+       {
+        "en": "38/82",
+        "hi": "38/82"
+       },
+       {
+        "en": "1/6",
+        "hi": "1/6"
+       },
+       {
+        "en": "38/100",
+        "hi": "38/100"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The bottom is the total sold, not the months.",
+        "hi": "नीचे कुल बिक्री आती है, महीने नहीं।"
+       },
+       {
+        "en": "Right. Just under half.",
+        "hi": "सही। आधे से थोड़ा कम।"
+       },
+       {
+        "en": "That treats months as equal.",
+        "hi": "इसमें महीनों को बराबर मान लिया।"
+       },
+       {
+        "en": "The total is 82.",
+        "hi": "कुल 82 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch05-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "To claim \"most students in our school walk\", which data is best?",
+       "hi": "\"हमारे स्कूल के ज़्यादातर बच्चे पैदल आते हैं\", यह दावा करने के लिए कौन-सा data सबसे अच्छा है?"
+      },
+      "options": [
+       {
+        "en": "Data from Class 7 only",
+        "hi": "सिर्फ़ Class 7 का data"
+       },
+       {
+        "en": "Data from five friends",
+        "hi": "पाँच दोस्तों का data"
+       },
+       {
+        "en": "Data from students of all classes, not just Class 7",
+        "hi": "सब classes के बच्चों का data, सिर्फ़ Class 7 का नहीं"
+       },
+       {
+        "en": "No data is needed",
+        "hi": "Data की ज़रूरत नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One class may not be like the school.",
+        "hi": "एक class पूरे स्कूल जैसी नहीं भी हो सकती।"
+       },
+       {
+        "en": "Too few.",
+        "hi": "बहुत कम।"
+       },
+       {
+        "en": "Right. The claim is about the whole school.",
+        "hi": "सही। दावा पूरे स्कूल के बारे में है।"
+       },
+       {
+        "en": "A statistical question needs data.",
+        "hi": "सांख्यिकीय प्रश्न के लिए data चाहिए।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m2-ch05-q056",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which is a statistical question?",
+     "hi": "कौन-सा सांख्यिकीय प्रश्न है?"
+    },
+    "options": [
+     {
+      "en": "How many hours did I study today?",
+      "hi": "मैंने आज कितने घंटे पढ़ा?"
+     },
+     {
+      "en": "How many hours are in a day?",
+      "hi": "एक दिन में कितने घंटे होते हैं?"
+     },
+     {
+      "en": "What time does school start?",
+      "hi": "स्कूल कितने बजे शुरू होता है?"
+     },
+     {
+      "en": "How many hours do Class 7 students study each day?",
+      "hi": "Class 7 के बच्चे हर दिन कितने घंटे पढ़ते हैं?"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "One answer.",
+      "hi": "एक उत्तर।"
+     },
+     {
+      "en": "One answer: 24.",
+      "hi": "एक उत्तर: 24।"
+     },
+     {
+      "en": "One answer.",
+      "hi": "एक उत्तर।"
+     },
+     {
+      "en": "Right. Answers vary.",
+      "hi": "सही। उत्तर अलग-अलग।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the mean of 5, 7, 9, 11, 13.",
+     "hi": "5, 7, 9, 11, 13 का mean निकालो।"
+    },
+    "options": [
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "45",
+      "hi": "45"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "11.25",
+      "hi": "11.25"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 45 ÷ 5.",
+      "hi": "सही। 45 ÷ 5।"
+     },
+     {
+      "en": "That is the total.",
+      "hi": "यह कुल है।"
+     },
+     {
+      "en": "That is the range.",
+      "hi": "यह range है।"
+     },
+     {
+      "en": "Divide by 5, not 4.",
+      "hi": "5 से भाग दो, 4 से नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the median of 13, 7, 21, 9, 15.",
+     "hi": "13, 7, 21, 9, 15 का median निकालो।"
+    },
+    "options": [
+     {
+      "en": "21",
+      "hi": "21"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "13.4",
+      "hi": "13.4"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Sort first.",
+      "hi": "पहले क्रम में लगाओ।"
+     },
+     {
+      "en": "Right. 7, 9, 13, 15, 21.",
+      "hi": "सही। 7, 9, 13, 15, 21।"
+     },
+     {
+      "en": "That is the range.",
+      "hi": "यह range है।"
+     },
+     {
+      "en": "That is the mean.",
+      "hi": "यह mean है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the median of 6, 2, 10, 4.",
+     "hi": "6, 2, 10, 4 का median निकालो।"
+    },
+    "options": [
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Halfway between 4 and 6.",
+      "hi": "4 और 6 के बीच।"
+     },
+     {
+      "en": "That is the range.",
+      "hi": "यह range है।"
+     },
+     {
+      "en": "Right. (4 + 6) ÷ 2.",
+      "hi": "सही। (4 + 6) ÷ 2।"
+     },
+     {
+      "en": "That is the highest.",
+      "hi": "यह सबसे बड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The temperatures in a week were 31, 33, 30, 35, 34, 29, 32 °C. What is the range?",
+     "hi": "एक हफ़्ते का तापमान 31, 33, 30, 35, 34, 29, 32 °C था। Range क्या है?"
+    },
+    "options": [
+     {
+      "en": "32 °C",
+      "hi": "32 °C"
+     },
+     {
+      "en": "64 °C",
+      "hi": "64 °C"
+     },
+     {
+      "en": "35 °C",
+      "hi": "35 °C"
+     },
+     {
+      "en": "6 °C",
+      "hi": "6 °C"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the median and mean.",
+      "hi": "यह median और mean है।"
+     },
+     {
+      "en": "That is 35 + 29.",
+      "hi": "यह 35 + 29 है।"
+     },
+     {
+      "en": "That is the highest.",
+      "hi": "यह सबसे ज़्यादा है।"
+     },
+     {
+      "en": "Right. 35 − 29.",
+      "hi": "सही। 35 − 29।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q061",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Adding a very large value to a data set usually …",
+     "hi": "Data में एक बहुत बड़ा मान जोड़ने पर आमतौर पर …"
+    },
+    "options": [
+     {
+      "en": "raises the mean a lot but the median only a little",
+      "hi": "mean बहुत बढ़ता है पर median थोड़ा ही"
+     },
+     {
+      "en": "raises the median a lot but not the mean",
+      "hi": "median बहुत बढ़ता है पर mean नहीं"
+     },
+     {
+      "en": "changes nothing",
+      "hi": "कुछ नहीं बदलता"
+     },
+     {
+      "en": "lowers the range",
+      "hi": "range घटती है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "The other way round.",
+      "hi": "उल्टा होता है।"
+     },
+     {
+      "en": "The total changes.",
+      "hi": "कुल बदलता है।"
+     },
+     {
+      "en": "The range grows.",
+      "hi": "Range बढ़ती है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q062",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "The mean of 4 numbers is 15. Three of them are 10, 20 and 12. What is the fourth?",
+     "hi": "4 संख्याओं का mean 15 है। तीन संख्याएँ 10, 20 और 12 हैं। चौथी कौन-सी है?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The total must be 4 × 15 = 60.",
+      "hi": "कुल 4 × 15 = 60 होना चाहिए।"
+     },
+     {
+      "en": "Right. Total 60; 60 − 42 = 18.",
+      "hi": "सही। कुल 60; 60 − 42 = 18।"
+     },
+     {
+      "en": "That is the three added.",
+      "hi": "यह तीनों का जोड़ है।"
+     },
+     {
+      "en": "Total 45 is too small.",
+      "hi": "कुल 45 बहुत कम है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q063",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In a double bar graph, the two bars for one category show …",
+     "hi": "दोहरे bar graph में एक वर्ग के दो बार दिखाते हैं …"
+    },
+    "options": [
+     {
+      "en": "the mean and the median",
+      "hi": "mean और median"
+     },
+     {
+      "en": "the same data twice",
+      "hi": "वही data दो बार"
+     },
+     {
+      "en": "the two groups being compared",
+      "hi": "वे दो समूह जिनकी तुलना हो रही है"
+     },
+     {
+      "en": "this year and the range",
+      "hi": "यह साल और range"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q064",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Scores 40, 42, 45, 41, 44 and 5. Which summary best shows a typical score?",
+     "hi": "स्कोर 40, 42, 45, 41, 44 और 5। आम स्कोर कौन-सा सार सबसे अच्छे से दिखाता है?"
+    },
+    "options": [
+     {
+      "en": "The mean, 36.2",
+      "hi": "Mean, 36.2"
+     },
+     {
+      "en": "The range, 40",
+      "hi": "Range, 40"
+     },
+     {
+      "en": "The lowest, 5",
+      "hi": "सबसे कम, 5"
+     },
+     {
+      "en": "The median, 41.5",
+      "hi": "Median, 41.5"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Five of six scores are above 40.",
+      "hi": "छह में से पाँच स्कोर 40 से ऊपर हैं।"
+     },
+     {
+      "en": "Range is spread.",
+      "hi": "Range फैलाव है।"
+     },
+     {
+      "en": "That is the outlier.",
+      "hi": "वह outlier है।"
+     },
+     {
+      "en": "Right. The 5 is an outlier that drags the mean down to 36.2.",
+      "hi": "सही। 5 एक outlier है जो mean को 36.2 तक नीचे खींचता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q065",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "A survey of 10 students in a cricket club finds that 9 like cricket best. Arjun claims: \"90% of all students in the town like cricket best.\" Is the claim fair?",
+     "hi": "एक क्रिकेट क्लब के 10 बच्चों के सर्वे में 9 को क्रिकेट सबसे पसंद है। Arjun का दावा: \"शहर के 90% बच्चों को क्रिकेट सबसे पसंद है।\" क्या दावा ठीक है?"
+    },
+    "options": [
+     {
+      "en": "No: club members are not like all students in the town",
+      "hi": "नहीं: क्लब के सदस्य शहर के सभी बच्चों जैसे नहीं हैं"
+     },
+     {
+      "en": "Yes: 9 out of 10 is 90%",
+      "hi": "हाँ: 10 में से 9 यानी 90%"
+     },
+     {
+      "en": "Yes: cricket is popular",
+      "hi": "हाँ: क्रिकेट लोकप्रिय है"
+     },
+     {
+      "en": "No: it should be 9%",
+      "hi": "नहीं: यह 9% होना चाहिए"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. The data was collected from the wrong group.",
+      "hi": "सही। Data ग़लत समूह से लिया गया।"
+     },
+     {
+      "en": "The arithmetic is right but the group is not.",
+      "hi": "हिसाब सही है पर समूह नहीं।"
+     },
+     {
+      "en": "Popularity is what needs checking.",
+      "hi": "लोकप्रियता ही तो जाँचनी है।"
+     },
+     {
+      "en": "9 of 10 is 90%.",
+      "hi": "10 में से 9 यानी 90%।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Rampur onion prices were 30, 28, 32, 35, 33. What is the median price?",
+     "hi": "रामपुर के प्याज़ के भाव 30, 28, 32, 35, 33 थे। Median भाव क्या है?"
+    },
+    "options": [
+     {
+      "en": "₹ 31.60",
+      "hi": "₹ 31.60"
+     },
+     {
+      "en": "₹ 32",
+      "hi": "₹ 32"
+     },
+     {
+      "en": "₹ 7",
+      "hi": "₹ 7"
+     },
+     {
+      "en": "₹ 30",
+      "hi": "₹ 30"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the mean.",
+      "hi": "यह mean है।"
+     },
+     {
+      "en": "Right. 28, 30, 32, 33, 35.",
+      "hi": "सही। 28, 30, 32, 33, 35।"
+     },
+     {
+      "en": "That is the range.",
+      "hi": "यह range है।"
+     },
+     {
+      "en": "Sort first.",
+      "hi": "पहले क्रम में लगाओ।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q067",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Two classes have the same mean mark, 60. Class A's range is 10 and Class B's range is 50. What does this tell you?",
+     "hi": "दो classes का mean अंक बराबर, 60, है। Class A की range 10 है और Class B की 50। इससे क्या पता चलता है?"
+    },
+    "options": [
+     {
+      "en": "Class B did better",
+      "hi": "Class B ने बेहतर किया"
+     },
+     {
+      "en": "Class A has more students",
+      "hi": "Class A में ज़्यादा बच्चे हैं"
+     },
+     {
+      "en": "Class B's marks are much more spread out",
+      "hi": "Class B के अंक बहुत ज़्यादा फैले हुए हैं"
+     },
+     {
+      "en": "Both classes are the same",
+      "hi": "दोनों classes एक जैसी हैं"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Same mean.",
+      "hi": "Mean बराबर है।"
+     },
+     {
+      "en": "Range does not count students.",
+      "hi": "Range बच्चे नहीं गिनती।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "The spread differs.",
+      "hi": "फैलाव अलग है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q068",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Mira's runs are 12, 30, 45, 8, 25. In a sixth match Mira scores 36. What is the new mean?",
+     "hi": "Mira के रन 12, 30, 45, 8, 25 हैं। छठे मैच में Mira ने 36 रन बनाए। नया mean क्या है?"
+    },
+    "options": [
+     {
+      "en": "31.2",
+      "hi": "31.2"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "26",
+      "hi": "26"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Divide by 6, not 5.",
+      "hi": "6 से भाग दो, 5 से नहीं।"
+     },
+     {
+      "en": "That is the mean of 24 and 36.",
+      "hi": "यह 24 और 36 का mean है।"
+     },
+     {
+      "en": "The total changed.",
+      "hi": "कुल बदल गया।"
+     },
+     {
+      "en": "Right. 156 ÷ 6.",
+      "hi": "सही। 156 ÷ 6।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-q069",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Range = …",
+     "hi": "Range = …"
+    },
+    "options": [
+     {
+      "en": "highest − lowest",
+      "hi": "सबसे बड़ा − सबसे छोटा"
+     },
+     {
+      "en": "highest + lowest",
+      "hi": "सबसे बड़ा + सबसे छोटा"
+     },
+     {
+      "en": "total ÷ number of values",
+      "hi": "कुल ÷ मानों की गिनती"
+     },
+     {
+      "en": "the middle value",
+      "hi": "बीच वाला मान"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Subtract.",
+      "hi": "घटाओ।"
+     },
+     {
+      "en": "That is the mean.",
+      "hi": "यह mean है।"
+     },
+     {
+      "en": "That is the median.",
+      "hi": "यह median है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Kabir records how many glasses of water 7 friends drink in a day: 6, 8, 5, 7, 8, 9, 6.",
+     "hi": "Kabir ने लिखा कि 7 दोस्त दिन में कितने गिलास पानी पीते हैं: 6, 8, 5, 7, 8, 9, 6।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the mean?",
+       "hi": "Mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "49",
+        "hi": "49"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "Right. 49 ÷ 7.",
+        "hi": "सही। 49 ÷ 7।"
+       },
+       {
+        "en": "That appears twice, but the mean is 49 ÷ 7.",
+        "hi": "यह दो बार आता है, पर mean 49 ÷ 7 है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the median?",
+       "hi": "Median क्या है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 4th value in order is 7.",
+        "hi": "क्रम में चौथा मान 7 है।"
+       },
+       {
+        "en": "Sort first.",
+        "hi": "पहले क्रम में लगाओ।"
+       },
+       {
+        "en": "Right. 5, 6, 6, 7, 8, 8, 9.",
+        "hi": "सही। 5, 6, 6, 7, 8, 8, 9।"
+       },
+       {
+        "en": "That is the lowest.",
+        "hi": "यह सबसे कम है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the range?",
+       "hi": "Range क्या है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 9 + 5.",
+        "hi": "यह 9 + 5 है।"
+       },
+       {
+        "en": "That is the highest.",
+        "hi": "यह सबसे ज़्यादा है।"
+       },
+       {
+        "en": "That is the mean.",
+        "hi": "यह mean है।"
+       },
+       {
+        "en": "Right. 9 − 5.",
+        "hi": "सही। 9 − 5।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A double bar graph shows books read by boys and girls of Class 7 in four months. Boys: 12, 15, 10, 18. Girls: 14, 11, 16, 18.",
+     "hi": "एक दोहरा bar graph Class 7 के लड़कों और लड़कियों की चार महीनों में पढ़ी किताबें दिखाता है। लड़के: 12, 15, 10, 18। लड़कियाँ: 14, 11, 16, 18।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "In which month were the two bars equal?",
+       "hi": "किस महीने दोनों बार बराबर थे?"
+      },
+      "options": [
+       {
+        "en": "The fourth month",
+        "hi": "चौथा महीना"
+       },
+       {
+        "en": "The first month",
+        "hi": "पहला महीना"
+       },
+       {
+        "en": "The second month",
+        "hi": "दूसरा महीना"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 18 and 18.",
+        "hi": "सही। 18 और 18।"
+       },
+       {
+        "en": "12 and 14.",
+        "hi": "12 और 14।"
+       },
+       {
+        "en": "15 and 11.",
+        "hi": "15 और 11।"
+       },
+       {
+        "en": "Check the fourth.",
+        "hi": "चौथा देखो।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which group read more books in all?",
+       "hi": "कुल मिलाकर किस समूह ने ज़्यादा किताबें पढ़ीं?"
+      },
+      "options": [
+       {
+        "en": "Boys: 55 against 59",
+        "hi": "लड़के: 55 और 59"
+       },
+       {
+        "en": "Girls: 59 against 55",
+        "hi": "लड़कियाँ: 59 और 55"
+       },
+       {
+        "en": "Equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "नहीं बता सकते"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "55 < 59.",
+        "hi": "55 < 59।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "55 and 59.",
+        "hi": "55 और 59।"
+       },
+       {
+        "en": "Add each row.",
+        "hi": "हर पंक्ति जोड़ो।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-c072",
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "Meher's school sold 50, 52, 48, 55 and 150 tickets for five shows. The last was on a holiday.",
+     "hi": "Meher के स्कूल ने पाँच शो के लिए 50, 52, 48, 55 और 150 टिकट बेचे। आख़िरी शो छुट्टी के दिन था।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the mean?",
+       "hi": "Mean क्या है?"
+      },
+      "options": [
+       {
+        "en": "52",
+        "hi": "52"
+       },
+       {
+        "en": "102",
+        "hi": "102"
+       },
+       {
+        "en": "71",
+        "hi": "71"
+       },
+       {
+        "en": "355",
+        "hi": "355"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the median.",
+        "hi": "यह median है।"
+       },
+       {
+        "en": "That is the range.",
+        "hi": "यह range है।"
+       },
+       {
+        "en": "Right. 355 ÷ 5.",
+        "hi": "सही। 355 ÷ 5।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "To plan seats for a normal (not holiday) show, which is the better guide?",
+       "hi": "सामान्य (छुट्टी नहीं) शो के लिए सीटें तय करने में कौन बेहतर है?"
+      },
+      "options": [
+       {
+        "en": "The mean, 71",
+        "hi": "Mean, 71"
+       },
+       {
+        "en": "The highest, 150",
+        "hi": "सबसे ज़्यादा, 150"
+       },
+       {
+        "en": "The range, 102",
+        "hi": "Range, 102"
+       },
+       {
+        "en": "The median, 52, since 150 is an outlier",
+        "hi": "Median, 52, क्योंकि 150 एक outlier है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Pulled up by the holiday show.",
+        "hi": "छुट्टी वाले शो ने इसे ऊपर खींचा।"
+       },
+       {
+        "en": "That was a holiday.",
+        "hi": "वह छुट्टी का दिन था।"
+       },
+       {
+        "en": "Range is spread.",
+        "hi": "Range फैलाव है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the mean and the median of 18, 25, 12, 30, 15.",
+     "hi": "18, 25, 12, 30, 15 का mean और median निकालो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Total = 100, so the mean = 100 ÷ 5 = 20. In order: 12, 15, 18, 25, 30, so the median = 18.",
+     "hi": "कुल = 100, इसलिए mean = 100 ÷ 5 = 20। क्रम में: 12, 15, 18, 25, 30, इसलिए median = 18।"
+    },
+    "rubric": [
+     {
+      "en": "Mean 20 with working.",
+      "hi": "हल के साथ mean 20।"
+     },
+     {
+      "en": "Sorts the data.",
+      "hi": "Data को क्रम में लगाया।"
+     },
+     {
+      "en": "Median 18.",
+      "hi": "Median 18।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-s074",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Zoya's walking time of 45 minutes is left out. Find the new mean and median of 9, 10, 10, 11, 12, 13, and say which changed more.",
+     "hi": "Zoya का 45 मिनट वाला समय हटा दिया जाता है। 9, 10, 10, 11, 12, 13 का नया mean और median निकालो, और बताओ कौन ज़्यादा बदला।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Total = 65, mean = 65 ÷ 6 ≈ 10.8 (it was about 15.7). Median = (10 + 11) ÷ 2 = 10.5 (it was 11). The mean changed much more, because 45 was an outlier.",
+     "hi": "कुल = 65, mean = 65 ÷ 6 ≈ 10.8 (पहले लगभग 15.7 था)। Median = (10 + 11) ÷ 2 = 10.5 (पहले 11 था)। Mean बहुत ज़्यादा बदला, क्योंकि 45 एक outlier था।"
+    },
+    "rubric": [
+     {
+      "en": "New mean about 10.8 and new median 10.5.",
+      "hi": "नया mean लगभग 10.8 और नया median 10.5।"
+     },
+     {
+      "en": "Says the mean changed more because of the outlier.",
+      "hi": "बताया कि outlier की वजह से mean ज़्यादा बदला।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch05-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "A shop says: \"We sold 38 umbrellas in July, so next July we will sell 38 again.\" Give two reasons why the data does not prove this.",
+     "hi": "एक दुकान कहती है: \"हमने जुलाई में 38 छाते बेचे, इसलिए अगले जुलाई फिर 38 बेचेंगे।\" दो कारण बताओ कि data इसे साबित क्यों नहीं करता।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The data is for one year only, so it cannot show what happens next year. Sales may depend on things not in the data, such as how much it rains, prices or other shops.",
+     "hi": "Data सिर्फ़ एक साल का है, इसलिए यह अगले साल के बारे में नहीं बता सकता। बिक्री उन चीज़ों पर निर्भर हो सकती है जो data में नहीं हैं, जैसे कितनी बारिश हुई, दाम या दूसरी दुकानें।"
+    },
+    "rubric": [
+     {
+      "en": "One year of data cannot predict the next.",
+      "hi": "एक साल का data अगला साल नहीं बता सकता।"
+     },
+     {
+      "en": "Other causes (rain, price, other shops) are not in the data.",
+      "hi": "दूसरे कारण (बारिश, दाम, दूसरी दुकानें) data में नहीं हैं।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp2"
+ }
+}

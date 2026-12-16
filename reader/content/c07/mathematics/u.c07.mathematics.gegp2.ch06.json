@@ -1,0 +1,5476 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp2.ch06",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp2",
+ "number": 6,
+ "title": {
+  "en": "Constructions and Tilings",
+  "hi": "रचनाएँ और टाइलिंग"
+ },
+ "big_idea": {
+  "en": "A compass and a straightedge can halve segments and angles and build exact shapes, because equal arcs create equal distances; and clever counting tells which tilings are possible.",
+  "hi": "Compass और सीधी पट्टी से रेखाखंड और कोण आधे किए जा सकते हैं और सटीक आकृतियाँ बनती हैं, क्योंकि बराबर चाप बराबर दूरियाँ बनाते हैं; और चतुर गिनती बताती है कि कौन-सी टाइलिंग संभव है।"
+ },
+ "outcomes": [
+  {
+   "en": "Construct perpendicular bisectors, perpendiculars and angle bisectors, and angles of 90°, 60°, 45° and 30°.",
+   "hi": "लंब समद्विभाजक, लंब और कोण समद्विभाजक, और 90°, 60°, 45° और 30° के कोण बनाना।"
+  },
+  {
+   "en": "Explain why constructions work using equal distances and congruent triangles.",
+   "hi": "बराबर दूरियों और सर्वांगसम त्रिभुजों से समझाना कि रचनाएँ क्यों चलती हैं।"
+  },
+  {
+   "en": "Construct a regular hexagon and decide which tilings are possible using angles, areas and colouring.",
+   "hi": "सम षट्भुज बनाना और कोणों, क्षेत्रफलों और रंगों से तय करना कि कौन-सी टाइलिंग संभव है।"
+  }
+ ],
+ "minutes": 78,
+ "hook": {
+  "scene": {
+   "en": "Arjun has a compass and a straightedge with no markings, but no protractor. Ana has a 6 by 6 board with two opposite corners cut off and a box of 2 by 1 dominoes.",
+   "hi": "Arjun के पास compass और बिना निशान वाली सीधी पट्टी है, पर चाँदा नहीं। Ana के पास 6 × 6 का बोर्ड है जिसके आमने-सामने के दो कोने कटे हैं, और 2 × 1 डोमिनो का डिब्बा।"
+  },
+  "question": {
+   "en": "Can Arjun make an exact right angle and a 30° angle, and can Ana's board be covered with dominoes?",
+   "hi": "क्या Arjun से सटीक समकोण और 30° का कोण बन सकता है, और क्या Ana का बोर्ड डोमिनो से ढक सकता है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "The perpendicular bisector and perpendiculars",
+    "hi": "लंब समद्विभाजक और लंब"
+   },
+   "short": {
+    "en": "Perpendicular bisector",
+    "hi": "लंब समद्विभाजक"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.1.1",
+    "6.1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Construct the perpendicular bisector of a segment and mark its midpoint with a compass and a ruler.",
+     "hi": "Compass और ruler से रेखाखंड का लंब समद्विभाजक बनाना और उसका मध्य-बिंदु लगाना।"
+    },
+    {
+     "en": "Construct a perpendicular at a point on a line, and know the rope method used by the Śulba-Sūtras.",
+     "hi": "रेखा के किसी बिंदु पर लंब बनाना, और शुल्ब-सूत्रों की रस्सी वाली विधि जानना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "perpendicular bisector",
+     "hi": "लंब समद्विभाजक",
+     "gloss": {
+      "en": "a line that cuts a segment into two equal parts at a right angle",
+      "hi": "वह रेखा जो रेखाखंड को समकोण पर दो बराबर हिस्सों में काटे"
+     }
+    },
+    {
+     "en": "midpoint",
+     "hi": "मध्य-बिंदु",
+     "gloss": {
+      "en": "the point that divides a segment into two equal parts",
+      "hi": "वह बिंदु जो रेखाखंड को दो बराबर हिस्सों में बाँटे"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: two lines that meet at a right angle are called …",
+       "hi": "Class 6 से: समकोण पर मिलने वाली दो रेखाएँ कहलाती हैं …"
+      },
+      "options": [
+       {
+        "en": "perpendicular",
+        "hi": "लंब (perpendicular)"
+       },
+       {
+        "en": "parallel",
+        "hi": "समांतर (parallel)"
+       },
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "diagonal",
+        "hi": "विकर्ण"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Parallel lines never meet.",
+        "hi": "समांतर रेखाएँ कभी नहीं मिलतीं।"
+       },
+       {
+        "en": "Not a word for lines meeting.",
+        "hi": "यह रेखाओं के मिलने का शब्द नहीं।"
+       },
+       {
+        "en": "A diagonal joins corners of a shape.",
+        "hi": "विकर्ण आकृति के कोनों को जोड़ता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: lines and angles",
+      "hi": "Class 6: रेखाएँ और कोण"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cutting a segment in half without measuring",
+      "hi": "बिना नापे रेखाखंड को आधा करना"
+     },
+     "plain": {
+      "en": "Arcs of the same radius from both ends cross at two points; the line through them is the perpendicular bisector.",
+      "hi": "दोनों सिरों से एक ही त्रिज्या के चाप दो बिंदुओं पर कटते हैं; उनसे होकर जाने वाली रेखा लंब समद्विभाजक है।"
+     },
+     "body": [
+      {
+       "en": "Draw AB = 6 cm. Open the compass to more than half of AB, say 4 cm. With the point on A draw an arc above and below AB; with the same opening do the same from B. The arcs cross at P and Q. Join PQ: it meets AB at M.",
+       "hi": "AB = 6 cm खींचो। Compass को AB के आधे से ज़्यादा, मान लो 4 cm, खोलो। Compass की नोक A पर रखकर AB के ऊपर और नीचे चाप खींचो; उसी खुलाव से B से भी ऐसा करो। चाप P और Q पर कटते हैं। PQ को जोड़ो: यह AB से M पर मिलती है।"
+      },
+      {
+       "en": "PQ is perpendicular to AB, and AM = MB = 3 cm. So PQ is the perpendicular bisector of AB and M is its midpoint. If the opening is 3 cm or less, the arcs touch or do not meet at all.",
+       "hi": "PQ, AB पर लंब है, और AM = MB = 3 cm। इसलिए PQ, AB का लंब समद्विभाजक है और M उसका मध्य-बिंदु। अगर खुलाव 3 cm या कम हो, तो चाप बस छूते हैं या मिलते ही नहीं।"
+      },
+      {
+       "en": "A perpendicular at a point X on a line: with X as centre, cut the line at C and D with one arc, so XC = XD. Now draw the perpendicular bisector of CD; it passes through X. The Śulba-Sūtras, old Indian texts on building fire altars, did this with cords tied to pegs, and also made right angles with cords whose lengths were in the ratio 3 : 4 : 5.",
+       "hi": "रेखा के किसी बिंदु X पर लंब: X को केंद्र मानकर एक चाप से रेखा को C और D पर काटो, ताकि XC = XD। अब CD का लंब समद्विभाजक खींचो; यह X से होकर जाता है। शुल्ब-सूत्र, यज्ञ-वेदियाँ बनाने वाले पुराने भारतीय ग्रंथ, यह काम खूँटों से बँधी रस्सियों से करते थे, और 3 : 4 : 5 के अनुपात वाली रस्सियों से समकोण भी बनाते थे।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two arcs, one line",
+      "hi": "दो चाप, एक रेखा"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6aaa{stroke-dasharray:244;animation:g6aaak 8s ease-in-out infinite}@keyframes g6aaak{0%,5%{stroke-dashoffset:244}25%,100%{stroke-dashoffset:0}}.g6aab{stroke-dasharray:244;animation:g6aabk 8s ease-in-out infinite}@keyframes g6aabk{0%,28%{stroke-dashoffset:244}48%,100%{stroke-dashoffset:0}}.g6as0{animation:g6aq0 8s ease-in-out infinite}@keyframes g6aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6as1{animation:g6aq1 8s ease-in-out infinite}@keyframes g6aq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.g6as2{animation:g6aq2 8s ease-in-out infinite}@keyframes g6aq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"78.0\" y1=\"140.0\" x2=\"282.0\" y2=\"140.0\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><circle cx=\"78.0\" cy=\"140.0\" r=\"3.5\" fill=\"#1C1B1A\"/><circle cx=\"282.0\" cy=\"140.0\" r=\"3.5\" fill=\"#1C1B1A\"/><path d=\"M162.8,33.7 A136.0,136.0 0 0 1 162.8,246.3\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" class=\"g6aaa\"/><path d=\"M197.2,33.7 A136.0,136.0 0 0 0 197.2,246.3\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"g6aab\"/><g class=\"g6as2\"><line x1=\"180.0\" y1=\"40.0\" x2=\"180.0\" y2=\"240.0\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><path d=\"M190.0,140.0 L190.0,130.0 L180.0,130.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.5\"/><circle cx=\"180.0\" cy=\"140.0\" r=\"3.5\" fill=\"#6D28D9\"/></g><circle cx=\"180.0\" cy=\"50.0\" r=\"3.5\" fill=\"#6D28D9\"/><circle cx=\"180.0\" cy=\"230.0\" r=\"3.5\" fill=\"#6D28D9\"/><text x=\"66\" y=\"145\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"294\" y=\"145\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"194\" y=\"48.0445\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"194\" y=\"241.956\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">Q</text><text x=\"168\" y=\"157\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">M</text><text x=\"129\" y=\"157\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\">3 cm</text><text x=\"237\" y=\"157\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\">3 cm</text><text data-t=\"k9\" x=\"260\" y=\"64\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6as2\"/><text data-t=\"k10\" x=\"260\" y=\"80\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6as2\"/><text data-t=\"k11\" x=\"56\" y=\"64\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"250\" width=\"336\" height=\"44\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k12\" x=\"180\" y=\"268\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k13\" x=\"180\" y=\"286\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "The perpendicular bisector of AB",
+       "hi": "AB का लंब समद्विभाजक"
+      },
+      "k9": {
+       "en": "perpendicular",
+       "hi": "लंब"
+      },
+      "k10": {
+       "en": "bisector",
+       "hi": "समद्विभाजक"
+      },
+      "k11": {
+       "en": "arcs of 4 cm",
+       "hi": "4 cm के चाप"
+      },
+      "k12": {
+       "en": "midpoint M: AM = MB, and PQ ⊥ AB",
+       "hi": "मध्य-बिंदु M: AM = MB, और PQ ⊥ AB"
+      },
+      "k13": {
+       "en": "opening must be more than half of AB",
+       "hi": "compass का खुलाव AB के आधे से ज़्यादा हो"
+      }
+     },
+     "caption": {
+      "en": "AB is 6 cm. With the compass opened to 4 cm, an arc is drawn from A, then one from B. The arcs cross at P and Q. The line PQ cuts AB at M, at a right angle, with AM = MB = 3 cm: PQ is the perpendicular bisector and M is the midpoint.",
+      "hi": "AB 6 cm है। Compass को 4 cm खोलकर पहले A से चाप खींचा जाता है, फिर B से। चाप P और Q पर कटते हैं। रेखा PQ, AB को M पर समकोण पर काटती है, और AM = MB = 3 cm: PQ लंब समद्विभाजक है और M मध्य-बिंदु।"
+     },
+     "alt": {
+      "en": "A segment AB 6 cm long. A blue arc of radius 4 cm centred at A is drawn, then an orange arc of the same radius centred at B. They cross above AB at P and below at Q. A purple line joins P and Q and meets AB at M with a right-angle mark; AM and MB are each 3 cm. Labels: arcs of 4 cm; perpendicular bisector. A note: midpoint M: AM = MB, and PQ is perpendicular to AB; the opening must be more than half of AB.",
+      "hi": "6 cm लंबा रेखाखंड AB। A को केंद्र मानकर 4 cm त्रिज्या का नीला चाप खिंचता है, फिर B को केंद्र मानकर उतनी ही त्रिज्या का नारंगी चाप। ये AB के ऊपर P पर और नीचे Q पर कटते हैं। बैंगनी रेखा P और Q को जोड़ती है और AB से M पर समकोण बनाकर मिलती है; AM और MB दोनों 3 cm हैं। लेबल: 4 cm के चाप; लंब समद्विभाजक। नोट: मध्य-बिंदु M: AM = MB, और PQ, AB पर लंब है; compass का खुलाव AB के आधे से ज़्यादा हो।"
+     },
+     "notice": [
+      {
+       "en": "With an opening of 2 cm the arcs would not meet; 3 cm makes them just touch at M.",
+       "hi": "2 cm खुलाव पर चाप नहीं मिलेंगे; 3 cm पर वे बस M पर छूएँगे।"
+      },
+      {
+       "en": "Any opening above 3 cm gives the same line PQ.",
+       "hi": "3 cm से ज़्यादा कोई भी खुलाव वही रेखा PQ देता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Construct the midpoint of a segment PQ that is 7 cm long, and say how long PM is.",
+      "hi": "7 cm लंबे रेखाखंड PQ का मध्य-बिंदु बनाओ, और बताओ PM कितना लंबा है।"
+     },
+     "steps": [
+      {
+       "en": "Open the compass to more than 3.5 cm, say 5 cm.",
+       "hi": "Compass को 3.5 cm से ज़्यादा, मान लो 5 cm, खोलो।"
+      },
+      {
+       "en": "Draw arcs above and below PQ from P, then from Q with the same opening.",
+       "hi": "P से PQ के ऊपर और नीचे चाप खींचो, फिर उसी खुलाव से Q से।"
+      },
+      {
+       "en": "Join the two crossing points; the line meets PQ at the midpoint M.",
+       "hi": "दोनों कटान-बिंदुओं को जोड़ो; रेखा PQ से मध्य-बिंदु M पर मिलती है।"
+      }
+     ],
+     "answer": {
+      "en": "M is the midpoint, and PM = 7 ÷ 2 = 3.5 cm.",
+      "hi": "M मध्य-बिंदु है, और PM = 7 ÷ 2 = 3.5 cm।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: AB = 10 cm. Which compass opening will work for its perpendicular bisector?",
+       "hi": "अब तुम: AB = 10 cm। इसके लंब समद्विभाजक के लिए कौन-सा compass खुलाव चलेगा?"
+      },
+      "shown": [
+       {
+        "en": "The opening must be more than half of AB.",
+        "hi": "खुलाव AB के आधे से ज़्यादा होना चाहिए।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So which opening works for AB = 10 cm?",
+        "hi": "तो AB = 10 cm के लिए कौन-सा खुलाव चलेगा?"
+       },
+       "options": [
+        {
+         "en": "5 cm",
+         "hi": "5 cm"
+        },
+        {
+         "en": "6 cm",
+         "hi": "6 cm"
+        },
+        {
+         "en": "4 cm",
+         "hi": "4 cm"
+        },
+        {
+         "en": "2.5 cm",
+         "hi": "2.5 cm"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "The arcs would only touch at the midpoint.",
+         "hi": "चाप बस मध्य-बिंदु पर छूएँगे।"
+        },
+        {
+         "en": "Right. More than 5 cm.",
+         "hi": "सही। 5 cm से ज़्यादा।"
+        },
+        {
+         "en": "The arcs would not meet.",
+         "hi": "चाप मिलेंगे ही नहीं।"
+        },
+        {
+         "en": "Far too small.",
+         "hi": "बहुत छोटा।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-perp-bisector",
+     "before": {
+      "en": "Try compass openings on AB = 6 cm and join the crossing points.",
+      "hi": "AB = 6 cm पर अलग-अलग compass खुलाव आज़माओ और कटान-बिंदुओं को जोड़ो।"
+     },
+     "after": {
+      "en": "The arcs crossed only for openings above 3 cm, and PQ cut AB at M at 90° with AM = MB.",
+      "hi": "चाप सिर्फ़ 3 cm से ज़्यादा खुलाव पर कटे, और PQ ने AB को M पर 90° पर काटा, AM = MB।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why must both arcs use the same compass opening?",
+       "hi": "दोनों चापों के लिए compass का खुलाव एक जैसा क्यों होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So the arcs look neat",
+        "hi": "ताकि चाप सुंदर दिखें"
+       },
+       {
+        "en": "So the line is parallel to AB",
+        "hi": "ताकि रेखा AB के समांतर हो"
+       },
+       {
+        "en": "So P and Q are the same distance from A and from B",
+        "hi": "ताकि P और Q, A और B से बराबर दूरी पर हों"
+       },
+       {
+        "en": "It does not matter",
+        "hi": "इससे फ़र्क नहीं पड़ता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Looks do not matter here.",
+        "hi": "यहाँ दिखावट मायने नहीं रखती।"
+       },
+       {
+        "en": "It is perpendicular, not parallel.",
+        "hi": "यह लंब है, समांतर नहीं।"
+       },
+       {
+        "en": "Right. That is what puts them on the bisector.",
+        "hi": "सही। यही उन्हें समद्विभाजक पर रखता है।"
+       },
+       {
+        "en": "Different openings give a line that misses M.",
+        "hi": "अलग खुलाव से रेखा M से नहीं गुज़रती।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think about PA and PB.",
+      "hi": "PA और PB के बारे में सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any opening of the compass will do for the perpendicular bisector.",
+      "hi": "लंब समद्विभाजक के लिए compass का कोई भी खुलाव चलेगा।"
+     },
+     "right": {
+      "en": "The opening must be more than half of the segment, and the same from both ends.",
+      "hi": "खुलाव रेखाखंड के आधे से ज़्यादा हो, और दोनों सिरों से एक जैसा।"
+     },
+     "why": {
+      "en": "With half or less, the arcs touch or miss; with different openings, the crossing points are not equally far from A and B.",
+      "hi": "आधे या कम पर चाप छूते हैं या चूक जाते हैं; अलग खुलाव पर कटान-बिंदु A और B से बराबर दूर नहीं होते।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Arcs of equal radius (more than half of AB) from A and B cross at P and Q.",
+       "hi": "A और B से बराबर त्रिज्या (AB के आधे से ज़्यादा) के चाप P और Q पर कटते हैं।"
+      },
+      {
+       "en": "PQ is the perpendicular bisector; it meets AB at its midpoint M.",
+       "hi": "PQ लंब समद्विभाजक है; यह AB से उसके मध्य-बिंदु M पर मिलती है।"
+      },
+      {
+       "en": "A perpendicular at a point X: mark XC = XD on the line, then bisect CD.",
+       "hi": "बिंदु X पर लंब: रेखा पर XC = XD लगाओ, फिर CD को समद्विभाजित करो।"
+      },
+      {
+       "en": "The Śulba-Sūtras used cords and pegs for the same constructions.",
+       "hi": "शुल्ब-सूत्रों में यही रचनाएँ रस्सी और खूँटों से होती थीं।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The perpendicular bisector of AB …",
+       "hi": "AB का लंब समद्विभाजक …"
+      },
+      "options": [
+       {
+        "en": "is parallel to AB",
+        "hi": "AB के समांतर होता है"
+       },
+       {
+        "en": "passes through A",
+        "hi": "A से होकर जाता है"
+       },
+       {
+        "en": "is twice as long as AB",
+        "hi": "AB से दोगुना लंबा होता है"
+       },
+       {
+        "en": "meets AB at its midpoint at a right angle",
+        "hi": "AB से उसके मध्य-बिंदु पर समकोण बनाकर मिलता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It crosses AB.",
+        "hi": "यह AB को काटता है।"
+       },
+       {
+        "en": "It passes through the midpoint.",
+        "hi": "यह मध्य-बिंदु से होकर जाता है।"
+       },
+       {
+        "en": "A line has no fixed length.",
+        "hi": "रेखा की कोई तय लंबाई नहीं होती।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "M is the midpoint of AB and AM = 4.5 cm. What is AB?",
+       "hi": "M, AB का मध्य-बिंदु है और AM = 4.5 cm। AB कितना है?"
+      },
+      "options": [
+       {
+        "en": "9 cm",
+        "hi": "9 cm"
+       },
+       {
+        "en": "4.5 cm",
+        "hi": "4.5 cm"
+       },
+       {
+        "en": "2.25 cm",
+        "hi": "2.25 cm"
+       },
+       {
+        "en": "13.5 cm",
+        "hi": "13.5 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 2 × 4.5.",
+        "hi": "सही। 2 × 4.5।"
+       },
+       {
+        "en": "That is half.",
+        "hi": "यह आधा है।"
+       },
+       {
+        "en": "That halves again.",
+        "hi": "इसमें फिर आधा कर दिया।"
+       },
+       {
+        "en": "That is three halves.",
+        "hi": "यह तीन आधे हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "AB = 8 cm. Which opening does NOT work for the perpendicular bisector?",
+       "hi": "AB = 8 cm। लंब समद्विभाजक के लिए कौन-सा खुलाव नहीं चलेगा?"
+      },
+      "options": [
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 cm"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 > 4 works.",
+        "hi": "5 > 4 चलता है।"
+       },
+       {
+        "en": "Right. Less than half of 8 cm: the arcs miss.",
+        "hi": "सही। 8 cm के आधे से कम: चाप चूक जाते हैं।"
+       },
+       {
+        "en": "6 > 4 works.",
+        "hi": "6 > 4 चलता है।"
+       },
+       {
+        "en": "7 > 4 works.",
+        "hi": "7 > 4 चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To draw a perpendicular at a point X on a line, the first step is to …",
+       "hi": "रेखा के बिंदु X पर लंब खींचने का पहला क़दम है …"
+      },
+      "options": [
+       {
+        "en": "measure 90° with a protractor",
+        "hi": "चाँदे से 90° नापना"
+       },
+       {
+        "en": "draw a parallel line",
+        "hi": "एक समांतर रेखा खींचना"
+       },
+       {
+        "en": "mark two points C and D on the line with XC = XD",
+        "hi": "रेखा पर दो बिंदु C और D लगाना, ताकि XC = XD"
+       },
+       {
+        "en": "fold the paper anywhere",
+        "hi": "काग़ज़ को कहीं भी मोड़ना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The construction uses only compass and ruler.",
+        "hi": "रचना में सिर्फ़ compass और ruler लगते हैं।"
+       },
+       {
+        "en": "Not needed.",
+        "hi": "ज़रूरत नहीं।"
+       },
+       {
+        "en": "Right. Then bisect CD.",
+        "hi": "सही। फिर CD को समद्विभाजित करो।"
+       },
+       {
+        "en": "A fold must pass through X and match the line onto itself.",
+        "hi": "मोड़ X से होकर जाना चाहिए और रेखा को उसी पर मिलाना चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A cord is knotted into 12 equal parts and stretched into a triangle with sides of 3, 4 and 5 parts. What kind of angle is between the 3 and 4 sides?",
+       "hi": "एक रस्सी पर 12 बराबर हिस्सों में गाँठें हैं, और इसे 3, 4 और 5 हिस्सों की भुजाओं वाले त्रिभुज में ताना जाता है। 3 और 4 वाली भुजाओं के बीच कैसा कोण बनेगा?"
+      },
+      "options": [
+       {
+        "en": "An angle of 60°",
+        "hi": "60° का कोण"
+       },
+       {
+        "en": "A straight angle",
+        "hi": "ऋजु कोण"
+       },
+       {
+        "en": "It cannot be told",
+        "hi": "बताया नहीं जा सकता"
+       },
+       {
+        "en": "A right angle",
+        "hi": "समकोण"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would need equal sides.",
+        "hi": "उसके लिए बराबर भुजाएँ चाहिए।"
+       },
+       {
+        "en": "A triangle cannot have one.",
+        "hi": "त्रिभुज में ऐसा नहीं होता।"
+       },
+       {
+        "en": "The Śulba-Sūtras used exactly this.",
+        "hi": "शुल्ब-सूत्रों में ठीक यही इस्तेमाल होता था।"
+       },
+       {
+        "en": "Right. 3, 4, 5 give a right angle.",
+        "hi": "सही। 3, 4, 5 से समकोण बनता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q009",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "P is a crossing point of the two arcs. Which is true?",
+       "hi": "P दोनों चापों का एक कटान-बिंदु है। क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "PA = PB",
+        "hi": "PA = PB"
+       },
+       {
+        "en": "PA = 2 × PB",
+        "hi": "PA = 2 × PB"
+       },
+       {
+        "en": "PA = AB",
+        "hi": "PA = AB"
+       },
+       {
+        "en": "P is on AB",
+        "hi": "P, AB पर है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Both are the compass opening.",
+        "hi": "सही। दोनों compass का खुलाव हैं।"
+       },
+       {
+        "en": "Same opening from both ends.",
+        "hi": "दोनों सिरों से एक जैसा खुलाव।"
+       },
+       {
+        "en": "Only if the opening equals AB.",
+        "hi": "सिर्फ़ तब, जब खुलाव AB के बराबर हो।"
+       },
+       {
+        "en": "P is above AB.",
+        "hi": "P, AB के ऊपर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q010",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Folding a paper strip so that end A falls exactly on end B makes a crease. The crease is …",
+       "hi": "काग़ज़ की पट्टी को ऐसे मोड़ो कि सिरा A ठीक सिरे B पर आए, तो एक सिलवट बनती है। यह सिलवट …"
+      },
+      "options": [
+       {
+        "en": "parallel to AB",
+        "hi": "AB के समांतर है"
+       },
+       {
+        "en": "the perpendicular bisector of AB",
+        "hi": "AB का लंब समद्विभाजक है"
+       },
+       {
+        "en": "through point A",
+        "hi": "बिंदु A से होकर जाती है"
+       },
+       {
+        "en": "at 45° to AB",
+        "hi": "AB से 45° पर है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It crosses AB.",
+        "hi": "यह AB को काटती है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It passes through the middle.",
+        "hi": "यह बीच से होकर जाती है।"
+       },
+       {
+        "en": "It is at 90°.",
+        "hi": "यह 90° पर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Kabir draws arcs of 4 cm from A and 5 cm from B on AB = 6 cm and joins the crossing points. Will this give the perpendicular bisector?",
+       "hi": "Kabir ने AB = 6 cm पर A से 4 cm और B से 5 cm के चाप खींचे और कटान-बिंदु जोड़े। क्या इससे लंब समद्विभाजक बनेगा?"
+      },
+      "options": [
+       {
+        "en": "Yes: both openings are more than 3 cm",
+        "hi": "हाँ: दोनों खुलाव 3 cm से ज़्यादा हैं"
+       },
+       {
+        "en": "No: the arcs will not cross",
+        "hi": "नहीं: चाप नहीं कटेंगे"
+       },
+       {
+        "en": "No: the line is perpendicular to AB but does not pass through the midpoint",
+        "hi": "नहीं: रेखा AB पर लंब होगी पर मध्य-बिंदु से नहीं गुज़रेगी"
+       },
+       {
+        "en": "Yes: any two arcs work",
+        "hi": "हाँ: कोई भी दो चाप चलते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "They must also be equal.",
+        "hi": "उन्हें बराबर भी होना चाहिए।"
+       },
+       {
+        "en": "4 + 5 > 6, so they do cross.",
+        "hi": "4 + 5 > 6, इसलिए वे कटते हैं।"
+       },
+       {
+        "en": "Right. Equal openings are needed.",
+        "hi": "सही। बराबर खुलाव चाहिए।"
+       },
+       {
+        "en": "Not with unequal openings.",
+        "hi": "असमान खुलाव से नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Bisecting an angle: 30° and 45°",
+    "hi": "कोण का समद्विभाजन: 30° और 45°"
+   },
+   "short": {
+    "en": "Angle bisector",
+    "hi": "कोण समद्विभाजक"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.1.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Construct the bisector of an angle with a compass.",
+     "hi": "Compass से कोण का समद्विभाजक बनाना।"
+    },
+    {
+     "en": "Make 60°, 30°, 90° and 45° without a protractor.",
+     "hi": "बिना चाँदे के 60°, 30°, 90° और 45° बनाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "angle bisector",
+     "hi": "कोण समद्विभाजक",
+     "gloss": {
+      "en": "a ray that divides an angle into two equal angles",
+      "hi": "वह किरण जो कोण को दो बराबर कोणों में बाँटे"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 1: the crossing points of two equal arcs from A and B are …",
+       "hi": "Topic 1 से: A और B से दो बराबर चापों के कटान-बिंदु …"
+      },
+      "options": [
+       {
+        "en": "always on AB",
+        "hi": "हमेशा AB पर होते हैं"
+       },
+       {
+        "en": "closer to A",
+        "hi": "A के ज़्यादा पास होते हैं"
+       },
+       {
+        "en": "closer to B",
+        "hi": "B के ज़्यादा पास होते हैं"
+       },
+       {
+        "en": "equally far from A and B",
+        "hi": "A और B से बराबर दूरी पर होते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They are above and below AB.",
+        "hi": "ये AB के ऊपर और नीचे होते हैं।"
+       },
+       {
+        "en": "The openings are equal.",
+        "hi": "खुलाव बराबर हैं।"
+       },
+       {
+        "en": "The openings are equal.",
+        "hi": "खुलाव बराबर हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इसी अध्याय का topic 1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Halving an angle with a compass",
+      "hi": "Compass से कोण को आधा करना"
+     },
+     "plain": {
+      "en": "Mark equal lengths on both arms, then find a point equally far from those two marks; the ray to it bisects the angle.",
+      "hi": "दोनों भुजाओं पर बराबर लंबाई के निशान लगाओ, फिर ऐसा बिंदु ढूँढ़ो जो दोनों निशानों से बराबर दूर हो; उस तक की किरण कोण को समद्विभाजित करती है।"
+     },
+     "body": [
+      {
+       "en": "Take an angle at O. With O as centre, draw an arc cutting the arms at P and Q, so OP = OQ. With P and Q as centres and the same opening, draw two arcs that cross at R. Join OR.",
+       "hi": "O पर एक कोण लो। O को केंद्र मानकर एक चाप खींचो जो भुजाओं को P और Q पर काटे, ताकि OP = OQ। P और Q को केंद्र मानकर, एक ही खुलाव से, दो चाप खींचो जो R पर कटें। OR को जोड़ो।"
+      },
+      {
+       "en": "OR is the angle bisector: the two angles at O are equal. For a 60° angle each part is 30°.",
+       "hi": "OR कोण समद्विभाजक है: O पर बने दोनों कोण बराबर हैं। 60° के कोण में हर हिस्सा 30° है।"
+      },
+      {
+       "en": "To make 60° without a protractor: draw an arc from O cutting the arm at P, then with the same opening an arc from P cutting the first arc at Q. Triangle OPQ has three equal sides, so ∠POQ = 60°. Bisect it for 30°. To make 45°, first construct a perpendicular (90°, topic 1), then bisect it.",
+       "hi": "बिना चाँदे के 60° बनाने के लिए: O से एक चाप खींचो जो भुजा को P पर काटे, फिर उसी खुलाव से P से चाप खींचो जो पहले चाप को Q पर काटे। त्रिभुज OPQ की तीनों भुजाएँ बराबर हैं, इसलिए ∠POQ = 60°। 30° के लिए इसे समद्विभाजित करो। 45° के लिए पहले लंब बनाओ (90°, topic 1), फिर उसे समद्विभाजित करो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Arcs that halve an angle",
+      "hi": "कोण को आधा करने वाले चाप"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6cc0{stroke-dasharray:165;animation:g6cc0k 8s ease-in-out infinite}@keyframes g6cc0k{0%,5%{stroke-dashoffset:165}20%,100%{stroke-dashoffset:0}}.g6cc1{stroke-dasharray:80;animation:g6cc1k 8s ease-in-out infinite}@keyframes g6cc1k{0%,24%{stroke-dashoffset:80}36%,100%{stroke-dashoffset:0}}.g6cc2{stroke-dasharray:80;animation:g6cc2k 8s ease-in-out infinite}@keyframes g6cc2k{0%,38%{stroke-dashoffset:80}50%,100%{stroke-dashoffset:0}}.g6cs0{animation:g6cq0 8s ease-in-out infinite}@keyframes g6cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6cs1{animation:g6cq1 8s ease-in-out infinite}@keyframes g6cq1{0%,40%{opacity:0.18}46%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"46.0\" y1=\"236.0\" x2=\"336.0\" y2=\"236.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\" /><line x1=\"46.0\" y1=\"236.0\" x2=\"151.0\" y2=\"54.1\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\" /><path d=\"M162.2,256.5 A118.0,118.0 0 0 0 86.4,125.1\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"2\" class=\"g6cc0\"/><path d=\"M156.2,144.3 A92.0,92.0 0 0 1 229.2,171.1\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"g6cc1\"/><path d=\"M193.8,109.8 A92.0,92.0 0 0 1 180.5,186.4\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"g6cc2\"/><g class=\"g6cs1\"><line x1=\"46.0\" y1=\"236.0\" x2=\"292.8\" y2=\"93.5\" stroke=\"#6D28D9\" stroke-width=\"2.6\" stroke-linecap=\"round\" /></g><circle cx=\"46.0\" cy=\"236.0\" r=\"3.5\" fill=\"#1C1B1A\"/><circle cx=\"164.0\" cy=\"236.0\" r=\"3.5\" fill=\"#0369A1\"/><circle cx=\"105.0\" cy=\"133.8\" r=\"3.5\" fill=\"#0369A1\"/><circle cx=\"195.6\" cy=\"149.6\" r=\"3.5\" fill=\"#6D28D9\"/><path d=\"M90.0,236.0 A44,44 0 0 0 84.1,214.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" /><path d=\"M91.0,210.0 A52,52 0 0 0 72.0,191.0\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2\" /><text x=\"36\" y=\"252\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">O</text><text x=\"178\" y=\"228\" font-size=\"14\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"87\" y=\"135.809\" font-size=\"14\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">Q</text><text x=\"199.633\" y=\"137.609\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">R</text><text x=\"105.887\" y=\"224.953\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">30°</text><text x=\"96.9117\" y=\"190.088\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">30°</text><text data-t=\"k8\" x=\"288.817\" y=\"79.5\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"end\" font-weight=\"bold\" class=\"g6cs1\"/><rect x=\"12\" y=\"254\" width=\"336\" height=\"40\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k9\" x=\"180\" y=\"271\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"180\" y=\"288\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Bisecting a 60° angle",
+       "hi": "60° के कोण को समद्विभाजित करना"
+      },
+      "k8": {
+       "en": "angle bisector",
+       "hi": "कोण समद्विभाजक"
+      },
+      "k9": {
+       "en": "OP = OQ and PR = QR",
+       "hi": "OP = OQ और PR = QR"
+      },
+      "k10": {
+       "en": "so OR splits 60° into 30° and 30°",
+       "hi": "इसलिए OR, 60° को 30° और 30° में बाँटती है"
+      }
+     },
+     "caption": {
+      "en": "An arc from O cuts the two arms of the 60° angle at P and Q. Arcs of the same opening from P and from Q cross at R. The ray OR splits the angle into two angles of 30°: OR is the angle bisector.",
+      "hi": "O से एक चाप 60° के कोण की दोनों भुजाओं को P और Q पर काटता है। P और Q से एक ही खुलाव के चाप R पर कटते हैं। किरण OR कोण को 30° के दो कोणों में बाँटती है: OR कोण समद्विभाजक है।"
+     },
+     "alt": {
+      "en": "An angle of 60° at O, one arm along the bottom. A blue arc centred at O cuts the arms at P and Q. Then an orange arc from P and another from Q, both with the same opening, cross at R. A purple ray from O through R appears, labelled angle bisector, and two small arcs at O are marked 30° and 30°. A note: OP = OQ and PR = QR, so OR splits 60° into 30° and 30°.",
+      "hi": "O पर 60° का कोण, एक भुजा नीचे आड़ी। O को केंद्र मानकर नीला चाप भुजाओं को P और Q पर काटता है। फिर P से एक नारंगी चाप और Q से दूसरा, दोनों एक ही खुलाव के, R पर कटते हैं। O से R होकर बैंगनी किरण आती है, जिस पर कोण समद्विभाजक लिखा है, और O पर दो छोटे चापों पर 30° और 30° लिखा है। नोट: OP = OQ और PR = QR, इसलिए OR, 60° को 30° और 30° में बाँटती है।"
+     },
+     "notice": [
+      {
+       "en": "Triangles OPR and OQR have all three sides equal, so they are congruent (SSS).",
+       "hi": "त्रिभुज OPR और OQR की तीनों भुजाएँ बराबर हैं, इसलिए वे सर्वांगसम हैं (SSS)।"
+      },
+      {
+       "en": "Bisecting 90° in the same way gives 45°.",
+       "hi": "इसी तरह 90° को समद्विभाजित करने पर 45° मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Construct an angle of 15° using only a compass and a ruler. Plan the steps.",
+      "hi": "सिर्फ़ compass और ruler से 15° का कोण बनाओ। क़दम तय करो।"
+     },
+     "steps": [
+      {
+       "en": "Construct 60° with an equilateral triangle.",
+       "hi": "समबाहु त्रिभुज से 60° बनाओ।"
+      },
+      {
+       "en": "Bisect 60° to get 30°.",
+       "hi": "60° को समद्विभाजित करके 30° पाओ।"
+      },
+      {
+       "en": "Bisect 30° to get 15°.",
+       "hi": "30° को समद्विभाजित करके 15° पाओ।"
+      }
+     ],
+     "answer": {
+      "en": "Bisect 60° twice: 60° → 30° → 15°.",
+      "hi": "60° को दो बार समद्विभाजित करो: 60° → 30° → 15°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: which angle do you get by bisecting a right angle twice?",
+       "hi": "अब तुम: समकोण को दो बार समद्विभाजित करने पर कौन-सा कोण मिलेगा?"
+      },
+      "shown": [
+       {
+        "en": "Bisecting 90° once gives 45°.",
+        "hi": "90° को एक बार समद्विभाजित करने पर 45° मिलता है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So bisecting 90° twice gives …",
+        "hi": "तो 90° को दो बार समद्विभाजित करने पर …"
+       },
+       "options": [
+        {
+         "en": "22.5°",
+         "hi": "22.5°"
+        },
+        {
+         "en": "45°",
+         "hi": "45°"
+        },
+        {
+         "en": "30°",
+         "hi": "30°"
+        },
+        {
+         "en": "180°",
+         "hi": "180°"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 90 → 45 → 22.5.",
+         "hi": "सही। 90 → 45 → 22.5।"
+        },
+        {
+         "en": "That is once.",
+         "hi": "यह एक बार है।"
+        },
+        {
+         "en": "That comes from 60°.",
+         "hi": "यह 60° से मिलता है।"
+        },
+        {
+         "en": "Bisecting halves the angle.",
+         "hi": "समद्विभाजन कोण को आधा करता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-angle-bisector",
+     "before": {
+      "en": "Bisect a 60° angle with the compass and read the two halves.",
+      "hi": "Compass से 60° के कोण को समद्विभाजित करो और दोनों आधे पढ़ो।"
+     },
+     "after": {
+      "en": "The arcs from P and Q crossed at R, and OR split 60° into 30° and 30°.",
+      "hi": "P और Q से चाप R पर कटे, और OR ने 60° को 30° और 30° में बाँटा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q014",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the construction, why are triangles OPR and OQR congruent?",
+       "hi": "इस रचना में त्रिभुज OPR और OQR सर्वांगसम क्यों हैं?"
+      },
+      "options": [
+       {
+        "en": "They look the same size",
+        "hi": "वे एक जैसे दिखते हैं"
+       },
+       {
+        "en": "OP = OQ, PR = QR and OR is shared: SSS",
+        "hi": "OP = OQ, PR = QR और OR साझा है: SSS"
+       },
+       {
+        "en": "All their angles are 30°",
+        "hi": "उनके सारे कोण 30° हैं"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Looks are not a reason.",
+        "hi": "दिखना कारण नहीं है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Only the angles at O are 30°.",
+        "hi": "सिर्फ़ O वाले कोण 30° हैं।"
+       },
+       {
+        "en": "AAA is not a congruence rule.",
+        "hi": "AAA सर्वांगसमता का नियम नहीं है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "List the three pairs of equal sides.",
+      "hi": "बराबर भुजाओं की तीन जोड़ियाँ लिखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The arcs from P and Q can have any two different openings.",
+      "hi": "P और Q से चाप कोई भी दो अलग खुलाव के हो सकते हैं।"
+     },
+     "right": {
+      "en": "The arcs from P and Q must have the same opening, or R will not lie on the bisector.",
+      "hi": "P और Q से चापों का खुलाव एक जैसा होना चाहिए, वरना R समद्विभाजक पर नहीं होगा।"
+     },
+     "why": {
+      "en": "R must be equally far from P and Q; that is what makes the triangles congruent.",
+      "hi": "R को P और Q से बराबर दूर होना चाहिए; यही त्रिभुजों को सर्वांगसम बनाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Arc from O gives OP = OQ; equal arcs from P and Q meet at R.",
+       "hi": "O से चाप OP = OQ देता है; P और Q से बराबर चाप R पर मिलते हैं।"
+      },
+      {
+       "en": "OR bisects the angle because triangles OPR and OQR are congruent (SSS).",
+       "hi": "OR कोण को समद्विभाजित करती है क्योंकि त्रिभुज OPR और OQR सर्वांगसम हैं (SSS)।"
+      },
+      {
+       "en": "60° comes from an equilateral triangle; bisect it for 30°.",
+       "hi": "60° समबाहु त्रिभुज से मिलता है; 30° के लिए इसे समद्विभाजित करो।"
+      },
+      {
+       "en": "Bisect a right angle for 45°.",
+       "hi": "45° के लिए समकोण को समद्विभाजित करो।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Bisecting an angle of 80° gives two angles of …",
+       "hi": "80° के कोण को समद्विभाजित करने पर दो कोण बनते हैं …"
+      },
+      "options": [
+       {
+        "en": "160° each",
+        "hi": "हर एक 160°"
+       },
+       {
+        "en": "20° each",
+        "hi": "हर एक 20°"
+       },
+       {
+        "en": "40° each",
+        "hi": "हर एक 40°"
+       },
+       {
+        "en": "80° each",
+        "hi": "हर एक 80°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Bisecting halves.",
+        "hi": "समद्विभाजन आधा करता है।"
+       },
+       {
+        "en": "That is a quarter.",
+        "hi": "यह चौथाई है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is the whole angle.",
+        "hi": "यह पूरा कोण है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q016",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which shape gives a 60° angle in the compass construction?",
+       "hi": "Compass रचना में 60° का कोण किस आकृति से मिलता है?"
+      },
+      "options": [
+       {
+        "en": "A square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "A rectangle",
+        "hi": "आयत"
+       },
+       {
+        "en": "A right triangle",
+        "hi": "समकोण त्रिभुज"
+       },
+       {
+        "en": "An equilateral triangle",
+        "hi": "समबाहु त्रिभुज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Its angles are 90°.",
+        "hi": "इसके कोण 90° हैं।"
+       },
+       {
+        "en": "Its angles are 90°.",
+        "hi": "इसके कोण 90° हैं।"
+       },
+       {
+        "en": "It has a 90° angle.",
+        "hi": "इसमें 90° का कोण है।"
+       },
+       {
+        "en": "Right. All its angles are 60°.",
+        "hi": "सही। इसके सारे कोण 60° हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How do you make 45° with only a compass and a ruler?",
+       "hi": "सिर्फ़ compass और ruler से 45° कैसे बनाओगे?"
+      },
+      "options": [
+       {
+        "en": "Construct a right angle and bisect it",
+        "hi": "समकोण बनाकर उसे समद्विभाजित करो"
+       },
+       {
+        "en": "Bisect 60°",
+        "hi": "60° को समद्विभाजित करो"
+       },
+       {
+        "en": "Bisect 30°",
+        "hi": "30° को समद्विभाजित करो"
+       },
+       {
+        "en": "Join two arcs of different sizes",
+        "hi": "अलग साइज़ के दो चाप जोड़ो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That gives 30°.",
+        "hi": "इससे 30° मिलता है।"
+       },
+       {
+        "en": "That gives 15°.",
+        "hi": "इससे 15° मिलता है।"
+       },
+       {
+        "en": "That gives no fixed angle.",
+        "hi": "इससे कोई तय कोण नहीं मिलता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which angle can you make by bisecting 60° and then adding the result to 60°?",
+       "hi": "60° को समद्विभाजित करके नतीजे को 60° में जोड़ने पर कौन-सा कोण बनता है?"
+      },
+      "options": [
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 60 + 60.",
+        "hi": "यह 60 + 60 है।"
+       },
+       {
+        "en": "Right. 60 + 30.",
+        "hi": "सही। 60 + 30।"
+       },
+       {
+        "en": "That is 60 + 15.",
+        "hi": "यह 60 + 15 है।"
+       },
+       {
+        "en": "That is the half alone.",
+        "hi": "यह सिर्फ़ आधा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the bisector construction, the first arc is drawn with centre …",
+       "hi": "समद्विभाजक की रचना में पहला चाप किस केंद्र से खींचा जाता है …"
+      },
+      "options": [
+       {
+        "en": "P",
+        "hi": "P"
+       },
+       {
+        "en": "R",
+        "hi": "R"
+       },
+       {
+        "en": "O, the vertex",
+        "hi": "O, यानी शीर्ष"
+       },
+       {
+        "en": "any point",
+        "hi": "कोई भी बिंदु"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "P comes from the first arc.",
+        "hi": "P पहले चाप से मिलता है।"
+       },
+       {
+        "en": "R is found last.",
+        "hi": "R आख़िर में मिलता है।"
+       },
+       {
+        "en": "Right. It gives OP = OQ.",
+        "hi": "सही। इससे OP = OQ मिलता है।"
+       },
+       {
+        "en": "It must be the vertex.",
+        "hi": "यह शीर्ष ही होना चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q020",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "R is on the bisector of ∠POQ. Which must be true?",
+       "hi": "R, ∠POQ के समद्विभाजक पर है। क्या ज़रूर सही है?"
+      },
+      "options": [
+       {
+        "en": "OR = OP",
+        "hi": "OR = OP"
+       },
+       {
+        "en": "∠POR = 2 × ∠ROQ",
+        "hi": "∠POR = 2 × ∠ROQ"
+       },
+       {
+        "en": "R is on OP",
+        "hi": "R, OP पर है"
+       },
+       {
+        "en": "∠POR = ∠ROQ",
+        "hi": "∠POR = ∠ROQ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not necessarily.",
+        "hi": "ज़रूरी नहीं।"
+       },
+       {
+        "en": "The two parts are equal.",
+        "hi": "दोनों हिस्से बराबर हैं।"
+       },
+       {
+        "en": "R is between the arms.",
+        "hi": "R भुजाओं के बीच है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q021",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Bisecting 120° gives …",
+       "hi": "120° को समद्विभाजित करने पर …"
+      },
+      "options": [
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "240°",
+        "hi": "240°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Bisecting halves.",
+        "hi": "समद्विभाजन आधा करता है।"
+       },
+       {
+        "en": "That is a quarter.",
+        "hi": "यह चौथाई है।"
+       },
+       {
+        "en": "Not half of 120°.",
+        "hi": "120° का आधा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Tara says: \"I can make 75° with a compass.\" Which plan works?",
+       "hi": "Tara ने कहा: \"compass से 75° बन सकता है।\" कौन-सा तरीक़ा चलेगा?"
+      },
+      "options": [
+       {
+        "en": "Bisect 150°, which cannot be drawn this way",
+        "hi": "150° को समद्विभाजित करो, जो इस तरह बन ही नहीं सकता"
+       },
+       {
+        "en": "Make 90° and 60° on the same arm, then bisect the 30° between them",
+        "hi": "एक ही भुजा पर 90° और 60° बनाओ, फिर उनके बीच के 30° को समद्विभाजित करो"
+       },
+       {
+        "en": "It is impossible",
+        "hi": "यह असंभव है"
+       },
+       {
+        "en": "Bisect 60° and add 30°",
+        "hi": "60° को समद्विभाजित करके 30° जोड़ो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A plan needs angles that can be constructed.",
+        "hi": "तरीक़े में बनने वाले कोण चाहिए।"
+       },
+       {
+        "en": "Right. 60 + 15 = 75.",
+        "hi": "सही। 60 + 15 = 75।"
+       },
+       {
+        "en": "It is possible.",
+        "hi": "यह संभव है।"
+       },
+       {
+        "en": "That gives 60°.",
+        "hi": "इससे 60° मिलता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Why constructions work",
+    "hi": "रचनाएँ क्यों काम करती हैं"
+   },
+   "short": {
+    "en": "Why it works",
+    "hi": "यह क्यों चलता है"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.1.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain the perpendicular bisector and angle bisector constructions using equal distances and congruent triangles.",
+     "hi": "बराबर दूरियों और सर्वांगसम त्रिभुजों से लंब समद्विभाजक और कोण समद्विभाजक की रचना समझाना।"
+    },
+    {
+     "en": "Copy an angle with a compass and use it to draw a parallel line.",
+     "hi": "Compass से कोण की नक़ल करना और उससे समांतर रेखा खींचना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "equidistant",
+     "hi": "बराबर दूरी पर (equidistant)",
+     "gloss": {
+      "en": "the same distance from two points",
+      "hi": "दो बिंदुओं से एक जितनी दूरी पर"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From chapter 1: which rule shows two triangles congruent when all three pairs of sides are equal?",
+       "hi": "अध्याय 1 से: तीनों जोड़ी भुजाएँ बराबर हों तो कौन-सा नियम त्रिभुजों को सर्वांगसम दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "SSA",
+        "hi": "SSA"
+       },
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "AAA is not a congruence rule.",
+        "hi": "AAA सर्वांगसमता का नियम नहीं।"
+       },
+       {
+        "en": "SSA does not work.",
+        "hi": "SSA नहीं चलता।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "RHS needs a right angle and the hypotenuse.",
+        "hi": "RHS में समकोण और कर्ण चाहिए।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 1: congruent triangles",
+      "hi": "अध्याय 1: सर्वांगसम त्रिभुज"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The reason behind the arcs",
+      "hi": "चापों के पीछे का कारण"
+     },
+     "plain": {
+      "en": "A compass arc marks points at one fixed distance; constructions work because they create equal distances, and so congruent triangles.",
+      "hi": "Compass का चाप एक तय दूरी वाले बिंदु लगाता है; रचनाएँ इसलिए चलती हैं क्योंकि वे बराबर दूरियाँ, और इसलिए सर्वांगसम त्रिभुज, बनाती हैं।"
+     },
+     "body": [
+      {
+       "en": "Every point on the perpendicular bisector of AB is equidistant from A and B. For P on it: AM = MB, the angles at M are both 90°, and PM is shared, so triangles PAM and PBM are congruent (SAS) and PA = PB. A point off the line is closer to one end.",
+       "hi": "AB के लंब समद्विभाजक का हर बिंदु A और B से बराबर दूरी पर है। उस पर बिंदु P के लिए: AM = MB, M पर दोनों कोण 90°, और PM साझा, इसलिए त्रिभुज PAM और PBM सर्वांगसम हैं (SAS) और PA = PB। रेखा से बाहर का बिंदु किसी एक सिरे के ज़्यादा पास होता है।"
+      },
+      {
+       "en": "So when equal arcs from A and B cross at P and Q, both points are equidistant from A and B, and they must lie on the perpendicular bisector. The angle bisector works the same way: triangles OPR and OQR are congruent by SSS.",
+       "hi": "इसलिए जब A और B से बराबर चाप P और Q पर कटते हैं, तो दोनों बिंदु A और B से बराबर दूर हैं, और उन्हें लंब समद्विभाजक पर ही होना है। कोण समद्विभाजक भी इसी तरह चलता है: त्रिभुज OPR और OQR, SSS से सर्वांगसम हैं।"
+      },
+      {
+       "en": "Copying an angle uses the same idea: an arc of the same radius on both angles, then the same opening for the chord, gives congruent triangles (SSS) and so equal angles. Copying an angle at a point on a transversal makes equal corresponding angles, which gives a parallel line.",
+       "hi": "कोण की नक़ल भी इसी विचार से होती है: दोनों कोणों पर एक ही त्रिज्या का चाप, फिर जीवा के लिए वही खुलाव, सर्वांगसम त्रिभुज (SSS) और इसलिए बराबर कोण देता है। किसी तिर्यक रेखा के बिंदु पर कोण की नक़ल करने से बराबर संगत कोण बनते हैं, जिससे समांतर रेखा मिलती है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Equal distances explain the construction",
+      "hi": "बराबर दूरियाँ रचना को समझाती हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6ds0{animation:g6dq0 8s ease-in-out infinite}@keyframes g6dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6ds1{animation:g6dq1 8s ease-in-out infinite}@keyframes g6dq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.g6ds2{animation:g6dq2 8s ease-in-out infinite}@keyframes g6dq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"78.0\" y1=\"200.0\" x2=\"282.0\" y2=\"200.0\" stroke=\"#1C1B1A\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><circle cx=\"78.0\" cy=\"200.0\" r=\"3.5\" fill=\"#1C1B1A\"/><circle cx=\"282.0\" cy=\"200.0\" r=\"3.5\" fill=\"#1C1B1A\"/><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"226\" stroke=\"#6D28D9\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><text x=\"66\" y=\"205\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"294\" y=\"205\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><g class=\"g6ds0\"><line x1=\"78.0\" y1=\"200.0\" x2=\"180.0\" y2=\"64.0\" stroke=\"#0F766E\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><line x1=\"282.0\" y1=\"200.0\" x2=\"180.0\" y2=\"64.0\" stroke=\"#0F766E\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><circle cx=\"180.0\" cy=\"64.0\" r=\"4\" fill=\"#0F766E\"/></g><text x=\"160\" y=\"60\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6ds0\">P1</text><g class=\"g6ds1\"><line x1=\"78.0\" y1=\"200.0\" x2=\"180.0\" y2=\"132.0\" stroke=\"#0F766E\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><line x1=\"282.0\" y1=\"200.0\" x2=\"180.0\" y2=\"132.0\" stroke=\"#0F766E\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><circle cx=\"180.0\" cy=\"132.0\" r=\"4\" fill=\"#0F766E\"/></g><text x=\"160\" y=\"136\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6ds1\">P2</text><g class=\"g6ds2\"><line x1=\"78.0\" y1=\"200.0\" x2=\"231.0\" y2=\"98.0\" stroke=\"#B42318\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><line x1=\"282.0\" y1=\"200.0\" x2=\"231.0\" y2=\"98.0\" stroke=\"#B42318\" stroke-width=\"1.8\" stroke-linecap=\"round\" /><circle cx=\"231.0\" cy=\"98.0\" r=\"4\" fill=\"#B42318\"/></g><text x=\"245\" y=\"94\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6ds2\">X</text><text x=\"20\" y=\"52\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\">P1A = P1B = 5</text><text x=\"20\" y=\"70\" font-size=\"12\" fill=\"#0F766E\" font-weight=\"bold\">P2A = P2B = 3.6</text><text x=\"232\" y=\"52\" font-size=\"12\" fill=\"#B42318\" font-weight=\"bold\" class=\"g6ds2\">XA = 5.4</text><text x=\"232\" y=\"70\" font-size=\"12\" fill=\"#B42318\" font-weight=\"bold\" class=\"g6ds2\">XB = 3.4</text><rect x=\"12\" y=\"236\" width=\"336\" height=\"58\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k11\" x=\"180\" y=\"256\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k12\" x=\"180\" y=\"280\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Points on the bisector are equidistant",
+       "hi": "समद्विभाजक के बिंदु बराबर दूरी पर"
+      },
+      "k11": {
+       "en": "on the bisector: equidistant from A and B",
+       "hi": "समद्विभाजक पर: A और B से बराबर दूरी (equidistant)"
+      },
+      "k12": {
+       "en": "off the line: the distances differ (cm)",
+       "hi": "रेखा से बाहर: दूरियाँ अलग (cm)"
+      }
+     },
+     "caption": {
+      "en": "Points P1 and P2 on the dashed perpendicular bisector of AB (6 cm) are each the same distance from A and from B: 5 cm and 3.6 cm. The point X off the line is 5.4 cm from A but only 3.4 cm from B. The compass arcs find exactly the points that are equally far from A and B.",
+      "hi": "AB (6 cm) के डैश वाले लंब समद्विभाजक पर बिंदु P1 और P2, दोनों A और B से बराबर दूरी पर हैं: 5 cm और 3.6 cm। रेखा से बाहर का बिंदु X, A से 5.4 cm पर है पर B से सिर्फ़ 3.4 cm पर। Compass के चाप ठीक वही बिंदु ढूँढ़ते हैं जो A और B से बराबर दूर हों।"
+     },
+     "alt": {
+      "en": "Segment AB 6 cm long with its perpendicular bisector drawn dashed. Point P1, 4 cm above the midpoint, is joined to A and B in teal; then P2, 2 cm above, is joined the same way. Then a point X off the line is joined to A and B in red. Labels: P1A = P1B = 5; P2A = P2B = 3.6; XA = 5.4; XB = 3.4. A note: on the bisector, equidistant from A and B; off the line, the distances differ (cm).",
+      "hi": "6 cm लंबा रेखाखंड AB, उसका लंब समद्विभाजक डैश से। मध्य-बिंदु से 4 cm ऊपर बिंदु P1 हरे रंग से A और B से जुड़ता है; फिर 2 cm ऊपर P2 उसी तरह। फिर रेखा से बाहर का बिंदु X लाल रंग से A और B से जुड़ता है। लेबल: P1A = P1B = 5; P2A = P2B = 3.6; XA = 5.4; XB = 3.4। नोट: समद्विभाजक पर, A और B से बराबर दूरी; रेखा से बाहर, दूरियाँ अलग (cm)।"
+     },
+     "notice": [
+      {
+       "en": "Triangles P1AM and P1BM are congruent by SAS: AM = MB, the right angles, and P1M shared.",
+       "hi": "त्रिभुज P1AM और P1BM, SAS से सर्वांगसम हैं: AM = MB, समकोण, और P1M साझा।"
+      },
+      {
+       "en": "So the arcs of equal radius from A and B must cross on the bisector.",
+       "hi": "इसलिए A और B से बराबर त्रिज्या के चाप समद्विभाजक पर ही कटेंगे।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "AB = 6 cm and P is on its perpendicular bisector, 4 cm from the midpoint M. Find PA and PB.",
+      "hi": "AB = 6 cm है और P उसके लंब समद्विभाजक पर, मध्य-बिंदु M से 4 cm पर है। PA और PB निकालो।"
+     },
+     "steps": [
+      {
+       "en": "AM = MB = 3 cm and PM = 4 cm, with a right angle at M.",
+       "hi": "AM = MB = 3 cm और PM = 4 cm, M पर समकोण।"
+      },
+      {
+       "en": "Triangle PAM is a 3, 4, 5 right triangle, so PA = 5 cm.",
+       "hi": "त्रिभुज PAM एक 3, 4, 5 वाला समकोण त्रिभुज है, इसलिए PA = 5 cm।"
+      },
+      {
+       "en": "P is on the bisector, so PB = PA.",
+       "hi": "P समद्विभाजक पर है, इसलिए PB = PA।"
+      }
+     ],
+     "answer": {
+      "en": "PA = PB = 5 cm.",
+      "hi": "PA = PB = 5 cm।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: a point Y has YA = 4 cm and YB = 4 cm. Where is Y?",
+       "hi": "अब तुम: बिंदु Y के लिए YA = 4 cm और YB = 4 cm। Y कहाँ है?"
+      },
+      "shown": [
+       {
+        "en": "Y is equidistant from A and B.",
+        "hi": "Y, A और B से बराबर दूरी पर है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q024",
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "So Y lies …",
+        "hi": "तो Y …"
+       },
+       "options": [
+        {
+         "en": "on AB, near A",
+         "hi": "AB पर, A के पास है"
+        },
+        {
+         "en": "anywhere at all",
+         "hi": "कहीं भी हो सकता है"
+        },
+        {
+         "en": "at A",
+         "hi": "A पर है"
+        },
+        {
+         "en": "on the perpendicular bisector of AB",
+         "hi": "AB के लंब समद्विभाजक पर है"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Then YA < YB.",
+         "hi": "तब YA < YB होता।"
+        },
+        {
+         "en": "Only points on the bisector are equidistant.",
+         "hi": "सिर्फ़ समद्विभाजक के बिंदु बराबर दूरी पर होते हैं।"
+        },
+        {
+         "en": "Then YA = 0.",
+         "hi": "तब YA = 0 होता।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-why-it-works",
+     "before": {
+      "en": "Move P along the perpendicular bisector and then off it, reading PA and PB.",
+      "hi": "P को लंब समद्विभाजक पर और फिर उससे बाहर खिसकाओ, PA और PB पढ़ते हुए।"
+     },
+     "after": {
+      "en": "On the line PA always equalled PB; off the line they were 5.4 cm and 3.4 cm.",
+      "hi": "रेखा पर PA हमेशा PB के बराबर रहा; रेखा से बाहर वे 5.4 cm और 3.4 cm थे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q025",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which rule proves that a point P on the perpendicular bisector has PA = PB?",
+       "hi": "कौन-सा नियम साबित करता है कि लंब समद्विभाजक पर बिंदु P के लिए PA = PB?"
+      },
+      "options": [
+       {
+        "en": "SAS: AM = MB, right angles at M, PM shared",
+        "hi": "SAS: AM = MB, M पर समकोण, PM साझा"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "SSS, using PA = PB",
+        "hi": "SSS, PA = PB लेकर"
+       },
+       {
+        "en": "SSA",
+        "hi": "SSA"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not a congruence rule.",
+        "hi": "सर्वांगसमता का नियम नहीं।"
+       },
+       {
+        "en": "That uses what we want to prove.",
+        "hi": "इसमें वही मान लिया जो साबित करना है।"
+       },
+       {
+        "en": "SSA does not work.",
+        "hi": "SSA नहीं चलता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Use only what the construction gives you: AM = MB and the right angles.",
+      "hi": "सिर्फ़ वही लो जो रचना देती है: AM = MB और समकोण।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A construction works because the drawing looks right.",
+      "hi": "रचना इसलिए सही है क्योंकि चित्र सही दिखता है।"
+     },
+     "right": {
+      "en": "A construction works because of a reason that holds every time: equal distances give congruent triangles.",
+      "hi": "रचना एक ऐसे कारण से सही है जो हर बार लागू होता है: बराबर दूरियाँ सर्वांगसम त्रिभुज देती हैं।"
+     },
+     "why": {
+      "en": "Drawings can be a little off; the reasoning shows the result is exact.",
+      "hi": "चित्र थोड़ा इधर-उधर हो सकता है; तर्क दिखाता है कि नतीजा बिल्कुल सही है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Points on the perpendicular bisector of AB are equidistant from A and B.",
+       "hi": "AB के लंब समद्विभाजक के बिंदु A और B से बराबर दूरी पर होते हैं।"
+      },
+      {
+       "en": "Equal compass arcs create equal sides, and so congruent triangles.",
+       "hi": "बराबर compass चाप बराबर भुजाएँ, और इसलिए सर्वांगसम त्रिभुज, बनाते हैं।"
+      },
+      {
+       "en": "The angle bisector works by SSS; the perpendicular bisector by SAS.",
+       "hi": "कोण समद्विभाजक SSS से चलता है; लंब समद्विभाजक SAS से।"
+      },
+      {
+       "en": "Copying an angle at a transversal gives a parallel line.",
+       "hi": "तिर्यक रेखा पर कोण की नक़ल से समांतर रेखा मिलती है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A point equidistant from A and B lies on …",
+       "hi": "A और B से बराबर दूरी वाला बिंदु होता है …"
+      },
+      "options": [
+       {
+        "en": "AB extended",
+        "hi": "बढ़ाई गई AB पर"
+       },
+       {
+        "en": "the perpendicular bisector of AB",
+        "hi": "AB के लंब समद्विभाजक पर"
+       },
+       {
+        "en": "a circle through A",
+        "hi": "A से गुज़रते वृत्त पर"
+       },
+       {
+        "en": "a line parallel to AB",
+        "hi": "AB के समांतर रेखा पर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only the midpoint of AB is equidistant on AB.",
+        "hi": "AB पर सिर्फ़ मध्य-बिंदु बराबर दूरी पर है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not necessarily.",
+        "hi": "ज़रूरी नहीं।"
+       },
+       {
+        "en": "Not necessarily.",
+        "hi": "ज़रूरी नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "P is on the perpendicular bisector of AB and PA = 7 cm. What is PB?",
+       "hi": "P, AB के लंब समद्विभाजक पर है और PA = 7 cm। PB कितना है?"
+      },
+      "options": [
+       {
+        "en": "3.5 cm",
+        "hi": "3.5 cm"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       },
+       {
+        "en": "It cannot be told",
+        "hi": "बताया नहीं जा सकता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Equal, not half.",
+        "hi": "बराबर, आधा नहीं।"
+       },
+       {
+        "en": "Equal, not double.",
+        "hi": "बराबर, दोगुना नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It equals PA.",
+        "hi": "यह PA के बराबर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "AB = 8 cm and P is on its perpendicular bisector, 3 cm from AB. How far is P from A?",
+       "hi": "AB = 8 cm है और P उसके लंब समद्विभाजक पर, AB से 3 cm पर है। P, A से कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 cm"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is AM.",
+        "hi": "यह AM है।"
+       },
+       {
+        "en": "3 + 4 is not a side here.",
+        "hi": "3 + 4 यहाँ कोई भुजा नहीं।"
+       },
+       {
+        "en": "That is AB.",
+        "hi": "यह AB है।"
+       },
+       {
+        "en": "Right. A 3, 4, 5 right triangle.",
+        "hi": "सही। 3, 4, 5 वाला समकोण त्रिभुज।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Copying an angle with a compass works because the two triangles formed are congruent by …",
+       "hi": "Compass से कोण की नक़ल इसलिए चलती है क्योंकि बने हुए दो त्रिभुज किस नियम से सर्वांगसम हैं …"
+      },
+      "options": [
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "ASA",
+        "hi": "ASA"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Two radii and the chord are equal.",
+        "hi": "सही। दो त्रिज्याएँ और जीवा बराबर हैं।"
+       },
+       {
+        "en": "Not a congruence rule.",
+        "hi": "सर्वांगसमता का नियम नहीं।"
+       },
+       {
+        "en": "No angle is copied directly.",
+        "hi": "कोई कोण सीधे नक़ल नहीं होता।"
+       },
+       {
+        "en": "There is no right angle.",
+        "hi": "कोई समकोण नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "To draw a line through C parallel to line l, we copy an angle so that …",
+       "hi": "C से रेखा l के समांतर रेखा खींचने के लिए हम कोण की ऐसी नक़ल करते हैं कि …"
+      },
+      "options": [
+       {
+        "en": "the angles add to 90°",
+        "hi": "कोणों का जोड़ 90° हो"
+       },
+       {
+        "en": "the corresponding angles on a transversal are equal",
+        "hi": "तिर्यक रेखा पर संगत कोण बराबर हों"
+       },
+       {
+        "en": "one angle is double the other",
+        "hi": "एक कोण दूसरे का दोगुना हो"
+       },
+       {
+        "en": "the line passes through l",
+        "hi": "रेखा l से होकर जाए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not the condition for parallel lines.",
+        "hi": "समांतर रेखाओं की शर्त नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Parallel lines never meet.",
+        "hi": "समांतर रेखाएँ कभी नहीं मिलतीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q031",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "X has XA = 5.4 cm and XB = 3.4 cm. What can you say about X?",
+       "hi": "X के लिए XA = 5.4 cm और XB = 3.4 cm। X के बारे में क्या कह सकते हो?"
+      },
+      "options": [
+       {
+        "en": "X is on the perpendicular bisector",
+        "hi": "X लंब समद्विभाजक पर है"
+       },
+       {
+        "en": "X is the midpoint of AB",
+        "hi": "X, AB का मध्य-बिंदु है"
+       },
+       {
+        "en": "X is not on the perpendicular bisector of AB; it is nearer B",
+        "hi": "X, AB के लंब समद्विभाजक पर नहीं; यह B के ज़्यादा पास है"
+       },
+       {
+        "en": "X is nearer A",
+        "hi": "X, A के ज़्यादा पास है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Then XA = XB.",
+        "hi": "तब XA = XB होता।"
+       },
+       {
+        "en": "The midpoint is equidistant.",
+        "hi": "मध्य-बिंदु बराबर दूरी पर होता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "5.4 > 3.4, so it is nearer B.",
+        "hi": "5.4 > 3.4, इसलिए यह B के पास है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q032",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Three villages A, B, C want a well equally far from A and B. Where should they look?",
+       "hi": "तीन गाँव A, B, C, A और B से बराबर दूरी पर कुआँ चाहते हैं। उन्हें कहाँ ढूँढ़ना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Only at the midpoint of AB",
+        "hi": "सिर्फ़ AB के मध्य-बिंदु पर"
+       },
+       {
+        "en": "On the line AB beyond B",
+        "hi": "B के आगे AB रेखा पर"
+       },
+       {
+        "en": "At C",
+        "hi": "C पर"
+       },
+       {
+        "en": "Anywhere on the perpendicular bisector of AB",
+        "hi": "AB के लंब समद्विभाजक पर कहीं भी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The whole bisector works.",
+        "hi": "पूरा समद्विभाजक चलता है।"
+       },
+       {
+        "en": "Closer to B.",
+        "hi": "B के ज़्यादा पास।"
+       },
+       {
+        "en": "Only if C is on the bisector.",
+        "hi": "सिर्फ़ अगर C समद्विभाजक पर हो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ishaan says: \"My bisector looks right on paper, so the construction is proved.\" What is missing?",
+       "hi": "Ishaan ने कहा: \"मेरा समद्विभाजक काग़ज़ पर सही दिखता है, इसलिए रचना साबित हो गई।\" क्या छूटा है?"
+      },
+      "options": [
+       {
+        "en": "A reason that works every time, such as congruent triangles",
+        "hi": "ऐसा कारण जो हर बार चले, जैसे सर्वांगसम त्रिभुज"
+       },
+       {
+        "en": "A sharper pencil",
+        "hi": "नुकीली पेंसिल"
+       },
+       {
+        "en": "A protractor reading",
+        "hi": "चाँदे की रीडिंग"
+       },
+       {
+        "en": "Nothing is missing",
+        "hi": "कुछ नहीं छूटा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Neat drawing is not a proof.",
+        "hi": "साफ़ चित्र सबूत नहीं है।"
+       },
+       {
+        "en": "Measuring checks one drawing only.",
+        "hi": "नापने से सिर्फ़ एक चित्र जँचता है।"
+       },
+       {
+        "en": "Looks are not a reason.",
+        "hi": "दिखना कारण नहीं है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "The regular hexagon and angles round a point",
+    "hi": "सम षट्भुज और एक बिंदु के चारों ओर के कोण"
+   },
+   "short": {
+    "en": "Hexagon",
+    "hi": "षट्भुज"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.1.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Construct a regular hexagon with a compass and explain its 60° and 120° angles.",
+     "hi": "Compass से सम षट्भुज बनाना और उसके 60° और 120° कोण समझाना।"
+    },
+    {
+     "en": "Decide which regular shapes fit round a point using the 360° rule.",
+     "hi": "360° के नियम से तय करना कि कौन-सी सम आकृतियाँ एक बिंदु के चारों ओर बैठती हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "regular hexagon",
+     "hi": "सम षट्भुज",
+     "gloss": {
+      "en": "a six-sided shape with all sides equal and all angles equal (120°)",
+      "hi": "छह भुजाओं वाली आकृति जिसकी सारी भुजाएँ और सारे कोण (120°) बराबर हों"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: all angles of an equilateral triangle are …",
+       "hi": "Topic 2 से: समबाहु त्रिभुज के सारे कोण होते हैं …"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a right angle.",
+        "hi": "यह समकोण है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Too big: three would make 360°.",
+        "hi": "बहुत बड़ा: तीन मिलकर 360° होंगे।"
+       },
+       {
+        "en": "That is half a right angle.",
+        "hi": "यह आधा समकोण है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इसी अध्याय का topic 2"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Six steps round a circle",
+      "hi": "वृत्त के चारों ओर छह क़दम"
+     },
+     "plain": {
+      "en": "If you step the radius round a circle with a compass, it fits exactly six times and gives a regular hexagon.",
+      "hi": "Compass से वृत्त के चारों ओर त्रिज्या के क़दम रखो, तो यह ठीक छह बार बैठती है और सम षट्भुज बनता है।"
+     },
+     "body": [
+      {
+       "en": "Draw a circle. Keep the same opening, put the compass point on the circle and mark the next point; move to it and mark again. After six steps you are back at the start. Join the six points.",
+       "hi": "एक वृत्त खींचो। खुलाव वही रखो, compass की नोक वृत्त पर रखकर अगला बिंदु लगाओ; उस पर जाकर फिर निशान लगाओ। छह क़दमों के बाद तुम शुरू वाली जगह पर वापस आ जाते हो। छहों बिंदुओं को जोड़ो।"
+      },
+      {
+       "en": "Why six? Each side equals the radius, so each centre triangle has three equal sides: it is equilateral and its centre angle is 60°. 6 × 60° = 360°, a full turn. Each corner of the hexagon is made of two 60° angles, so it is 120°.",
+       "hi": "छह ही क्यों? हर भुजा त्रिज्या के बराबर है, इसलिए केंद्र वाले हर त्रिभुज की तीनों भुजाएँ बराबर हैं: वह समबाहु है और उसका केंद्र वाला कोण 60° है। 6 × 60° = 360°, यानी एक पूरा चक्कर। षट्भुज का हर कोना दो 60° कोणों से बनता है, इसलिए वह 120° है।"
+      },
+      {
+       "en": "Shapes fit round a point only if their angles add to exactly 360°. Three hexagons: 3 × 120° = 360°, so honeycombs and floor tiles use them. Squares: 4 × 90° = 360°. Equilateral triangles: 6 × 60° = 360°. Regular pentagons: 3 × 108° = 324°, leaving a 36° gap.",
+       "hi": "आकृतियाँ एक बिंदु के चारों ओर तभी बैठती हैं जब उनके कोणों का जोड़ ठीक 360° हो। तीन षट्भुज: 3 × 120° = 360°, इसलिए मधुमक्खी के छत्ते और फ़र्श की टाइलें इनका इस्तेमाल करते हैं। वर्ग: 4 × 90° = 360°। समबाहु त्रिभुज: 6 × 60° = 360°। सम पंचभुज: 3 × 108° = 324°, जिससे 36° की जगह बचती है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Stepping the radius round a circle",
+      "hi": "वृत्त के चारों ओर त्रिज्या से क़दम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6es0{animation:g6eq0 9s ease-in-out infinite}@keyframes g6eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6es1{animation:g6eq1 9s ease-in-out infinite}@keyframes g6eq1{0%,15%{opacity:0.18}21%,100%{opacity:1}}.g6es2{animation:g6eq2 9s ease-in-out infinite}@keyframes g6eq2{0%,25%{opacity:0.18}31%,100%{opacity:1}}.g6es3{animation:g6eq3 9s ease-in-out infinite}@keyframes g6eq3{0%,35%{opacity:0.18}41%,100%{opacity:1}}.g6es4{animation:g6eq4 9s ease-in-out infinite}@keyframes g6eq4{0%,45%{opacity:0.18}51%,100%{opacity:1}}.g6es5{animation:g6eq5 9s ease-in-out infinite}@keyframes g6eq5{0%,55%{opacity:0.18}61%,100%{opacity:1}}.g6es6{animation:g6eq6 9s ease-in-out infinite}@keyframes g6eq6{0%,65%{opacity:0.18}71%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><circle cx=\"118\" cy=\"146\" r=\"82\" fill=\"none\" stroke=\"#4B5563\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><g class=\"g6es0\"><line x1=\"118.0\" y1=\"64.0\" x2=\"189.0\" y2=\"105.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"189.0\" y2=\"105.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"189.0\" cy=\"105.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es1\"><line x1=\"189.0\" y1=\"105.0\" x2=\"189.0\" y2=\"187.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"189.0\" y2=\"187.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"189.0\" cy=\"187.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es2\"><line x1=\"189.0\" y1=\"187.0\" x2=\"118.0\" y2=\"228.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"118.0\" y2=\"228.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"118.0\" cy=\"228.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es3\"><line x1=\"118.0\" y1=\"228.0\" x2=\"47.0\" y2=\"187.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"47.0\" y2=\"187.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"47.0\" cy=\"187.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es4\"><line x1=\"47.0\" y1=\"187.0\" x2=\"47.0\" y2=\"105.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"47.0\" y2=\"105.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"47.0\" cy=\"105.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es5\"><line x1=\"47.0\" y1=\"105.0\" x2=\"118.0\" y2=\"64.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\" /><line x1=\"118.0\" y1=\"146.0\" x2=\"118.0\" y2=\"64.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><circle cx=\"118.0\" cy=\"64.0\" r=\"4\" fill=\"#E8702A\"/></g><g class=\"g6es0\"><line x1=\"118.0\" y1=\"146.0\" x2=\"118.0\" y2=\"64.0\" stroke=\"#E7E1D6\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><circle cx=\"118.0\" cy=\"64.0\" r=\"4\" fill=\"#E8702A\"/><circle cx=\"118.0\" cy=\"146.0\" r=\"3\" fill=\"#1C1B1A\"/><path d=\"M100.7,136.0 A20,20 0 0 1 118.0,126.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2\" /><text x=\"99\" y=\"116\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">60°</text><path d=\"M175.2,97.0 A16,16 0 0 0 189.0,121.0\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" /><text x=\"217.014\" y=\"111\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">120°</text><text data-t=\"k4\" x=\"118\" y=\"250\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g6es6\"><polygon points=\"312.0,94.0 299.0,116.5 273.0,116.5 260.0,94.0 273.0,71.5 299.0,71.5\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.6\" stroke-linejoin=\"round\" /></g><g class=\"g6es6\"><polygon points=\"289.5,133.0 276.5,155.5 250.5,155.5 237.5,133.0 250.5,110.5 276.5,110.5\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.6\" stroke-linejoin=\"round\" /></g><g class=\"g6es6\"><polygon points=\"334.5,133.0 321.5,155.5 295.5,155.5 282.5,133.0 295.5,110.5 321.5,110.5\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"1.6\" stroke-linejoin=\"round\" /></g><circle cx=\"286.0\" cy=\"120.0\" r=\"3.5\" fill=\"#B42318\"/><text x=\"286\" y=\"198\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">3 × 120° = 360°</text><text data-t=\"k6\" x=\"286\" y=\"60\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"256\" width=\"336\" height=\"38\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k7\" x=\"180\" y=\"280\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A regular hexagon from the radius",
+       "hi": "त्रिज्या से सम षट्भुज"
+      },
+      "k4": {
+       "en": "side = radius",
+       "hi": "भुजा = त्रिज्या"
+      },
+      "k6": {
+       "en": "around a point",
+       "hi": "एक बिंदु के चारों ओर"
+      },
+      "k7": {
+       "en": "6 equilateral triangles: 6 × 60° = 360°",
+       "hi": "6 समबाहु त्रिभुज: 6 × 60° = 360°"
+      }
+     },
+     "caption": {
+      "en": "With the compass kept at the radius, six steps go exactly round the circle, and the sides appear one by one: a regular hexagon whose side equals the radius. Joined to the centre it makes 6 equilateral triangles, so each centre angle is 60° and each hexagon angle is 120°. Three hexagons fit round a point because 3 × 120° = 360°.",
+      "hi": "Compass को त्रिज्या पर रखकर छह क़दम वृत्त के ठीक चारों ओर पहुँचते हैं, और भुजाएँ एक-एक करके आती हैं: एक सम षट्भुज जिसकी भुजा त्रिज्या के बराबर है। केंद्र से जोड़ने पर 6 समबाहु त्रिभुज बनते हैं, इसलिए केंद्र का हर कोण 60° और षट्भुज का हर कोण 120° है। तीन षट्भुज एक बिंदु के चारों ओर बैठते हैं क्योंकि 3 × 120° = 360°।"
+     },
+     "alt": {
+      "en": "A dashed circle with its centre marked. Six orange points on the circle, each one radius apart, appear one after another, and teal sides join them into a hexagon; light lines join each point to the centre. A 60° angle is marked at the centre and a 120° angle at a corner. Label: side = radius. On the right, three hexagons meet at one point: 3 × 120° = 360°, around a point. A note: 6 equilateral triangles, 6 × 60° = 360°.",
+      "hi": "एक डैश वाला वृत्त, केंद्र पर निशान। वृत्त पर छह नारंगी बिंदु, एक-दूसरे से एक त्रिज्या की दूरी पर, एक के बाद एक आते हैं, और हरी भुजाएँ उन्हें षट्भुज में जोड़ती हैं; हल्की रेखाएँ हर बिंदु को केंद्र से जोड़ती हैं। केंद्र पर 60° का और एक कोने पर 120° का कोण दिखाया है। लेबल: भुजा = त्रिज्या। दाएँ, तीन षट्भुज एक बिंदु पर मिलते हैं: 3 × 120° = 360°, एक बिंदु के चारों ओर। नोट: 6 समबाहु त्रिभुज, 6 × 60° = 360°।"
+     },
+     "notice": [
+      {
+       "en": "Each corner angle 120° is made of two 60° angles of neighbouring triangles.",
+       "hi": "हर कोने का 120° पास-पास के दो त्रिभुजों के 60° से बनता है।"
+      },
+      {
+       "en": "Regular pentagons (108°) cannot fit round a point: 3 × 108° = 324° leaves a gap of 36°.",
+       "hi": "सम पंचभुज (108°) एक बिंदु के चारों ओर नहीं बैठते: 3 × 108° = 324° से 36° की जगह बचती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Can regular octagons (each angle 135°) fit round a point by themselves? What about two octagons and one square?",
+      "hi": "क्या सम अष्टभुज (हर कोण 135°) अकेले एक बिंदु के चारों ओर बैठ सकते हैं? दो अष्टभुज और एक वर्ग के बारे में क्या?"
+     },
+     "steps": [
+      {
+       "en": "Two octagons: 2 × 135° = 270°; three: 405°, more than 360°. So octagons alone do not fit.",
+       "hi": "दो अष्टभुज: 2 × 135° = 270°; तीन: 405°, 360° से ज़्यादा। इसलिए अकेले अष्टभुज नहीं बैठते।"
+      },
+      {
+       "en": "The gap after two octagons is 360° − 270° = 90°.",
+       "hi": "दो अष्टभुजों के बाद बची जगह 360° − 270° = 90°।"
+      },
+      {
+       "en": "A square has a 90° angle, so it fills the gap.",
+       "hi": "वर्ग का कोण 90° है, इसलिए वह जगह भर देता है।"
+      }
+     ],
+     "answer": {
+      "en": "Octagons alone: no. Two octagons and a square: yes, 135° + 135° + 90° = 360°.",
+      "hi": "अकेले अष्टभुज: नहीं। दो अष्टभुज और एक वर्ग: हाँ, 135° + 135° + 90° = 360°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: how many equilateral triangles fit round a point?",
+       "hi": "अब तुम: एक बिंदु के चारों ओर कितने समबाहु त्रिभुज बैठते हैं?"
+      },
+      "shown": [
+       {
+        "en": "Each angle is 60°; the angles must add to 360°.",
+        "hi": "हर कोण 60° है; कोणों का जोड़ 360° होना चाहिए।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So how many equilateral triangles fit?",
+        "hi": "तो कितने समबाहु त्रिभुज बैठते हैं?"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "3 × 60° = 180°.",
+         "hi": "3 × 60° = 180°।"
+        },
+        {
+         "en": "4 × 60° = 240°.",
+         "hi": "4 × 60° = 240°।"
+        },
+        {
+         "en": "Right. 6 × 60° = 360°.",
+         "hi": "सही। 6 × 60° = 360°।"
+        },
+        {
+         "en": "8 × 60° = 480°.",
+         "hi": "8 × 60° = 480°।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-around-a-point",
+     "before": {
+      "en": "Place regular hexagons and then pentagons round a point and watch the angles add up.",
+      "hi": "एक बिंदु के चारों ओर सम षट्भुज और फिर पंचभुज रखो और कोणों का जोड़ देखो।"
+     },
+     "after": {
+      "en": "Three hexagons filled 360° exactly; pentagons left a 36° gap.",
+      "hi": "तीन षट्भुजों ने ठीक 360° भरा; पंचभुजों से 36° की जगह बची।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A regular hexagon is made with compass opening 5 cm. What is its perimeter?",
+       "hi": "Compass खुलाव 5 cm से सम षट्भुज बनाया गया। उसका परिमाप कितना है?"
+      },
+      "options": [
+       {
+        "en": "25 cm",
+        "hi": "25 cm"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 cm"
+       },
+       {
+        "en": "60 cm",
+        "hi": "60 cm"
+       },
+       {
+        "en": "30 cm",
+        "hi": "30 cm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A hexagon has 6 sides.",
+        "hi": "षट्भुज की 6 भुजाएँ होती हैं।"
+       },
+       {
+        "en": "That is the diameter.",
+        "hi": "यह व्यास है।"
+       },
+       {
+        "en": "Each side is 5 cm, not 10.",
+        "hi": "हर भुजा 5 cm है, 10 नहीं।"
+       },
+       {
+        "en": "Right. 6 sides of 5 cm.",
+        "hi": "सही। 5 cm की 6 भुजाएँ।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Each side equals the radius.",
+      "hi": "हर भुजा त्रिज्या के बराबर है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any regular shape can fill the space round a point if you use enough copies.",
+      "hi": "कोई भी सम आकृति काफ़ी प्रतियाँ लेने पर एक बिंदु के चारों ओर की जगह भर सकती है।"
+     },
+     "right": {
+      "en": "The angles must add to exactly 360°; regular pentagons (108°) and octagons (135°) do not.",
+      "hi": "कोणों का जोड़ ठीक 360° होना चाहिए; सम पंचभुज (108°) और अष्टभुज (135°) से यह नहीं होता।"
+     },
+     "why": {
+      "en": "360 ÷ 108 and 360 ÷ 135 are not whole numbers, so a gap or an overlap is left.",
+      "hi": "360 ÷ 108 और 360 ÷ 135 पूरी संख्याएँ नहीं हैं, इसलिए जगह बचती है या आकृतियाँ चढ़ जाती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The radius steps exactly 6 times round its circle.",
+       "hi": "त्रिज्या अपने वृत्त के चारों ओर ठीक 6 बार बैठती है।"
+      },
+      {
+       "en": "A regular hexagon is 6 equilateral triangles: 60° at the centre, 120° at each corner.",
+       "hi": "सम षट्भुज 6 समबाहु त्रिभुज है: केंद्र पर 60°, हर कोने पर 120°।"
+      },
+      {
+       "en": "Shapes fit round a point when their angles add to 360°.",
+       "hi": "आकृतियाँ एक बिंदु के चारों ओर तब बैठती हैं जब उनके कोणों का जोड़ 360° हो।"
+      },
+      {
+       "en": "Triangles (6), squares (4) and hexagons (3) fit; pentagons do not.",
+       "hi": "त्रिभुज (6), वर्ग (4) और षट्भुज (3) बैठते हैं; पंचभुज नहीं।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Each angle of a regular hexagon is …",
+       "hi": "सम षट्भुज का हर कोण होता है …"
+      },
+      "options": [
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "108°",
+        "hi": "108°"
+       },
+       {
+        "en": "135°",
+        "hi": "135°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is the centre angle.",
+        "hi": "यह केंद्र वाला कोण है।"
+       },
+       {
+        "en": "That is a pentagon.",
+        "hi": "यह पंचभुज है।"
+       },
+       {
+        "en": "That is an octagon.",
+        "hi": "यह अष्टभुज है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many squares fit round a point?",
+       "hi": "एक बिंदु के चारों ओर कितने वर्ग बैठते हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "270° only.",
+        "hi": "सिर्फ़ 270°।"
+       },
+       {
+        "en": "Right. 4 × 90°.",
+        "hi": "सही। 4 × 90°।"
+       },
+       {
+        "en": "540°: too many.",
+        "hi": "540°: बहुत ज़्यादा।"
+       },
+       {
+        "en": "180° only.",
+        "hi": "सिर्फ़ 180°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three regular pentagons round a point leave a gap of …",
+       "hi": "एक बिंदु के चारों ओर तीन सम पंचभुज कितनी जगह छोड़ते हैं …"
+      },
+      "options": [
+       {
+        "en": "108°",
+        "hi": "108°"
+       },
+       {
+        "en": "0°",
+        "hi": "0°"
+       },
+       {
+        "en": "36°",
+        "hi": "36°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is one pentagon angle.",
+        "hi": "यह पंचभुज का एक कोण है।"
+       },
+       {
+        "en": "324° is not 360°.",
+        "hi": "324°, 360° नहीं है।"
+       },
+       {
+        "en": "Right. 360 − 324.",
+        "hi": "सही। 360 − 324।"
+       },
+       {
+        "en": "360 − 324 = 36.",
+        "hi": "360 − 324 = 36।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the radius step exactly 6 times round a circle?",
+       "hi": "त्रिज्या वृत्त के चारों ओर ठीक 6 बार क्यों बैठती है?"
+      },
+      "options": [
+       {
+        "en": "Circles always have 6 parts",
+        "hi": "वृत्त के हमेशा 6 हिस्से होते हैं"
+       },
+       {
+        "en": "The compass is 6 cm",
+        "hi": "Compass 6 cm का है"
+       },
+       {
+        "en": "It is only roughly 6",
+        "hi": "यह बस लगभग 6 है"
+       },
+       {
+        "en": "Each step makes an equilateral triangle with a 60° centre angle, and 6 × 60° = 360°",
+        "hi": "हर क़दम 60° केंद्र कोण वाला समबाहु त्रिभुज बनाता है, और 6 × 60° = 360°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Not a reason.",
+        "hi": "यह कारण नहीं।"
+       },
+       {
+        "en": "Any radius works.",
+        "hi": "कोई भी त्रिज्या चलती है।"
+       },
+       {
+        "en": "It is exactly 6.",
+        "hi": "यह ठीक 6 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a regular hexagon of side 4 cm, the distance from the centre to a corner is …",
+       "hi": "4 cm भुजा वाले सम षट्भुज में केंद्र से कोने की दूरी है …"
+      },
+      "options": [
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "2 cm",
+        "hi": "2 cm"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 cm"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Side = radius.",
+        "hi": "सही। भुजा = त्रिज्या।"
+       },
+       {
+        "en": "Not half.",
+        "hi": "आधा नहीं।"
+       },
+       {
+        "en": "That is corner to opposite corner.",
+        "hi": "यह कोने से सामने वाले कोने तक है।"
+       },
+       {
+        "en": "That is the perimeter.",
+        "hi": "यह परिमाप है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q042",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which set of regular shapes fits exactly round a point?",
+       "hi": "सम आकृतियों का कौन-सा समूह एक बिंदु के चारों ओर ठीक बैठता है?"
+      },
+      "options": [
+       {
+        "en": "2 hexagons and 1 square",
+        "hi": "2 षट्भुज और 1 वर्ग"
+       },
+       {
+        "en": "2 hexagons and 2 triangles",
+        "hi": "2 षट्भुज और 2 त्रिभुज"
+       },
+       {
+        "en": "3 pentagons",
+        "hi": "3 पंचभुज"
+       },
+       {
+        "en": "3 octagons",
+        "hi": "3 अष्टभुज"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "240 + 90 = 330.",
+        "hi": "240 + 90 = 330।"
+       },
+       {
+        "en": "Right. 240° + 120° = 360°.",
+        "hi": "सही। 240° + 120° = 360°।"
+       },
+       {
+        "en": "324°.",
+        "hi": "324°।"
+       },
+       {
+        "en": "405°.",
+        "hi": "405°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q043",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Joining every other corner of a regular hexagon gives …",
+       "hi": "सम षट्भुज के एक-एक छोड़कर कोनों को जोड़ने पर बनता है …"
+      },
+      "options": [
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "a right triangle",
+        "hi": "समकोण त्रिभुज"
+       },
+       {
+        "en": "an equilateral triangle",
+        "hi": "समबाहु त्रिभुज"
+       },
+       {
+        "en": "a pentagon",
+        "hi": "पंचभुज"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Three corners, not four.",
+        "hi": "तीन कोने, चार नहीं।"
+       },
+       {
+        "en": "All its angles are 60°.",
+        "hi": "इसके सारे कोण 60° हैं।"
+       },
+       {
+        "en": "Right. Three equal sides by symmetry.",
+        "hi": "सही। सममिति से तीन बराबर भुजाएँ।"
+       },
+       {
+        "en": "Three corners only.",
+        "hi": "सिर्फ़ तीन कोने।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Zoya wants tiles that fit round a point with no gap. Zoya picks regular pentagons \"because they look round\". Is this a good choice?",
+       "hi": "Zoya को ऐसी टाइलें चाहिए जो बिना जगह छोड़े एक बिंदु के चारों ओर बैठें। Zoya ने सम पंचभुज चुने \"क्योंकि वे गोल दिखते हैं\"। क्या यह सही चुनाव है?"
+      },
+      "options": [
+       {
+        "en": "Yes: round shapes always fit",
+        "hi": "हाँ: गोल आकृतियाँ हमेशा बैठती हैं"
+       },
+       {
+        "en": "Yes: 4 pentagons fit",
+        "hi": "हाँ: 4 पंचभुज बैठते हैं"
+       },
+       {
+        "en": "No: only squares ever fit",
+        "hi": "नहीं: सिर्फ़ वर्ग ही बैठते हैं"
+       },
+       {
+        "en": "No: 3 × 108° = 324° leaves a gap; hexagons would work",
+        "hi": "नहीं: 3 × 108° = 324° से जगह बचती है; षट्भुज चलेंगे"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Circles leave gaps too.",
+        "hi": "वृत्तों से भी जगह बचती है।"
+       },
+       {
+        "en": "4 × 108° = 432°.",
+        "hi": "4 × 108° = 432°।"
+       },
+       {
+        "en": "Triangles and hexagons fit too.",
+        "hi": "त्रिभुज और षट्भुज भी बैठते हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Tiling with tangram pieces",
+    "hi": "टैनग्राम के टुकड़ों से टाइलिंग"
+   },
+   "short": {
+    "en": "Tangram",
+    "hi": "टैनग्राम"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the seven tangram pieces and find their areas as parts of the square.",
+     "hi": "टैनग्राम के सात टुकड़ों के नाम बताना और वर्ग के हिस्सों के रूप में उनका क्षेत्रफल निकालना।"
+    },
+    {
+     "en": "Fit pieces together by turning and flipping, using areas and angles to reason.",
+     "hi": "घुमाकर और पलटकर टुकड़े जोड़ना, क्षेत्रफल और कोणों से तर्क करते हुए।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "tangram",
+     "hi": "टैनग्राम (tangram)",
+     "gloss": {
+      "en": "a square cut into seven pieces that can be rearranged into many shapes",
+      "hi": "सात टुकड़ों में कटा एक वर्ग, जिसके टुकड़ों से कई आकृतियाँ बनती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From chapter 1: two figures are congruent when …",
+       "hi": "अध्याय 1 से: दो आकृतियाँ सर्वांगसम होती हैं जब …"
+      },
+      "options": [
+       {
+        "en": "one can be moved, turned or flipped to cover the other exactly",
+        "hi": "एक को खिसकाकर, घुमाकर या पलटकर दूसरी पर ठीक बैठाया जा सके"
+       },
+       {
+        "en": "they have the same colour",
+        "hi": "उनका रंग एक हो"
+       },
+       {
+        "en": "they have the same area only",
+        "hi": "सिर्फ़ उनका क्षेत्रफल बराबर हो"
+       },
+       {
+        "en": "one is bigger",
+        "hi": "एक बड़ी हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Colour does not matter.",
+        "hi": "रंग से फ़र्क नहीं पड़ता।"
+       },
+       {
+        "en": "Same area is not enough.",
+        "hi": "बराबर क्षेत्रफल काफ़ी नहीं।"
+       },
+       {
+        "en": "Then they cannot be congruent.",
+        "hi": "तब वे सर्वांगसम नहीं हो सकतीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 1: congruence",
+      "hi": "अध्याय 1: सर्वांगसमता"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Seven pieces, one square",
+      "hi": "सात टुकड़े, एक वर्ग"
+     },
+     "plain": {
+      "en": "A tangram cuts a square into seven pieces whose areas are simple parts of the whole: 4, 4, 2, 2, 2, 1, 1 out of 16.",
+      "hi": "टैनग्राम एक वर्ग को सात टुकड़ों में काटता है, जिनके क्षेत्रफल पूरे के आसान हिस्से हैं: 16 में से 4, 4, 2, 2, 2, 1, 1।"
+     },
+     "body": [
+      {
+       "en": "Take a 4 by 4 square, area 16 small squares. The two large triangles are each a quarter of it: 4. The medium triangle, the square and the parallelogram each have area 2. The two small triangles have area 1 each. 4 + 4 + 2 + 2 + 2 + 1 + 1 = 16.",
+       "hi": "4 × 4 का वर्ग लो, क्षेत्रफल 16 छोटे खाने। दोनों बड़े त्रिभुज उसके एक-एक चौथाई हैं: 4। मध्यम त्रिभुज, वर्ग और समांतर चतुर्भुज, हर एक का क्षेत्रफल 2। दोनों छोटे त्रिभुज 1-1 के हैं। 4 + 4 + 2 + 2 + 2 + 1 + 1 = 16।"
+      },
+      {
+       "en": "The pieces fit together in many ways. Two small triangles make the medium triangle, the square or the parallelogram, so these three have equal areas even though their shapes differ.",
+       "hi": "टुकड़े कई तरह से जुड़ते हैं। दो छोटे त्रिभुज मिलकर मध्यम त्रिभुज, वर्ग या समांतर चतुर्भुज बनाते हैं, इसलिए इन तीनों का क्षेत्रफल बराबर है, भले आकार अलग हो।"
+      },
+      {
+       "en": "Covering a shape with pieces without gaps or overlaps is called tiling. Turning a piece keeps it the same; only the parallelogram looks different when flipped, so sometimes it must be flipped over to fit.",
+       "hi": "किसी आकृति को बिना जगह छोड़े और बिना टुकड़े चढ़ाए ढकना टाइलिंग कहलाता है। टुकड़े को घुमाने से वह वैसा ही रहता है; सिर्फ़ समांतर चतुर्भुज पलटने पर अलग दिखता है, इसलिए कभी-कभी उसे पलटना पड़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Pieces of a tangram",
+      "hi": "टैनग्राम के टुकड़े"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6fs0{animation:g6fq0 8s ease-in-out infinite}@keyframes g6fq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6fs1{animation:g6fq1 8s ease-in-out infinite}@keyframes g6fq1{0%,15%{opacity:0.18}21%,100%{opacity:1}}.g6fs2{animation:g6fq2 8s ease-in-out infinite}@keyframes g6fq2{0%,25%{opacity:0.18}31%,100%{opacity:1}}.g6fs3{animation:g6fq3 8s ease-in-out infinite}@keyframes g6fq3{0%,35%{opacity:0.18}41%,100%{opacity:1}}.g6fs4{animation:g6fq4 8s ease-in-out infinite}@keyframes g6fq4{0%,45%{opacity:0.18}51%,100%{opacity:1}}.g6fs5{animation:g6fq5 8s ease-in-out infinite}@keyframes g6fq5{0%,55%{opacity:0.18}61%,100%{opacity:1}}.g6fs6{animation:g6fq6 8s ease-in-out infinite}@keyframes g6fq6{0%,65%{opacity:0.18}71%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g6fs0\"><polygon points=\"24.0,50.0 200.0,50.0 112.0,138.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"112\" y=\"84.3333\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><g class=\"g6fs1\"><polygon points=\"24.0,50.0 112.0,138.0 24.0,226.0\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"53.3333\" y=\"143\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><g class=\"g6fs2\"><polygon points=\"200.0,226.0 200.0,138.0 112.0,226.0\" fill=\"#EFE9FB\" stroke=\"#6D28D9\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"170.667\" y=\"201.667\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><g class=\"g6fs3\"><polygon points=\"200.0,50.0 200.0,138.0 156.0,94.0\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"185.333\" y=\"99\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><g class=\"g6fs4\"><polygon points=\"112.0,138.0 156.0,94.0 200.0,138.0 156.0,182.0\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"156\" y=\"143\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><g class=\"g6fs5\"><polygon points=\"112.0,138.0 156.0,182.0 68.0,182.0\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"112\" y=\"172.333\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><g class=\"g6fs6\"><polygon points=\"24.0,226.0 68.0,182.0 156.0,182.0 112.0,226.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"2\" stroke-linejoin=\"round\" /></g><text x=\"90\" y=\"209\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text data-t=\"k9\" x=\"214\" y=\"66\" font-size=\"12\" fill=\"#1C1B1A\"/><text x=\"346\" y=\"66\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">4 + 4</text><text data-t=\"k11\" x=\"214\" y=\"96\" font-size=\"12\" fill=\"#1C1B1A\"/><text x=\"346\" y=\"96\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">2</text><text data-t=\"k13\" x=\"214\" y=\"126\" font-size=\"12\" fill=\"#1C1B1A\"/><text x=\"346\" y=\"126\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">2</text><text data-t=\"k15\" x=\"214\" y=\"156\" font-size=\"12\" fill=\"#1C1B1A\"/><text x=\"346\" y=\"156\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">2</text><text data-t=\"k17\" x=\"214\" y=\"186\" font-size=\"12\" fill=\"#1C1B1A\"/><text x=\"346\" y=\"186\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">1 + 1</text><line x1=\"214.0\" y1=\"212.0\" x2=\"346.0\" y2=\"212.0\" stroke=\"#1C1B1A\" stroke-width=\"1.2\" stroke-linecap=\"round\" /><text data-t=\"k19\" x=\"214\" y=\"230\" font-size=\"13\" fill=\"#1C1B1A\" font-weight=\"bold\"/><text x=\"346\" y=\"230\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"end\" font-weight=\"bold\">16</text><rect x=\"12\" y=\"250\" width=\"336\" height=\"44\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k21\" x=\"180\" y=\"268\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k22\" x=\"180\" y=\"286\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Seven tangram pieces make one square",
+       "hi": "टैनग्राम के सात टुकड़े, एक वर्ग"
+      },
+      "k9": {
+       "en": "large triangles",
+       "hi": "बड़े त्रिभुज"
+      },
+      "k11": {
+       "en": "medium triangle",
+       "hi": "मध्यम त्रिभुज"
+      },
+      "k13": {
+       "en": "square",
+       "hi": "वर्ग"
+      },
+      "k15": {
+       "en": "parallelogram",
+       "hi": "समांतर चतुर्भुज"
+      },
+      "k17": {
+       "en": "small triangles",
+       "hi": "छोटे त्रिभुज"
+      },
+      "k19": {
+       "en": "total area",
+       "hi": "कुल क्षेत्रफल"
+      },
+      "k21": {
+       "en": "areas in small squares of the 4 × 4 square",
+       "hi": "4 × 4 वर्ग के छोटे खानों में क्षेत्रफल"
+      },
+      "k22": {
+       "en": "only the parallelogram must be flipped to fit",
+       "hi": "सिर्फ़ समांतर चतुर्भुज को पलटना पड़ता है"
+      }
+     },
+     "caption": {
+      "en": "A 4 by 4 square is cut into seven tangram pieces, which appear one by one: two large triangles (area 4 each), a medium triangle (2), a square (2), a parallelogram (2) and two small triangles (1 each). Together they cover the square exactly: 16.",
+      "hi": "4 × 4 का वर्ग टैनग्राम के सात टुकड़ों में कटा है, जो एक-एक करके आते हैं: दो बड़े त्रिभुज (क्षेत्रफल 4-4), एक मध्यम त्रिभुज (2), एक वर्ग (2), एक समांतर चतुर्भुज (2) और दो छोटे त्रिभुज (1-1)। मिलकर ये वर्ग को ठीक ढकते हैं: 16।"
+     },
+     "alt": {
+      "en": "A square divided into seven coloured tangram pieces, each marked with its area in small squares: two large triangles 4 and 4, a medium triangle 2, a square 2, a parallelogram 2 and two small triangles 1 and 1. The pieces appear one after another. On the right a list adds them: total area 16. A note: areas in small squares of the 4 by 4 square; only the parallelogram must be flipped to fit.",
+      "hi": "एक वर्ग, टैनग्राम के सात रंगीन टुकड़ों में बँटा, हर टुकड़े पर छोटे खानों में उसका क्षेत्रफल: दो बड़े त्रिभुज 4 और 4, मध्यम त्रिभुज 2, वर्ग 2, समांतर चतुर्भुज 2 और दो छोटे त्रिभुज 1 और 1। टुकड़े एक के बाद एक आते हैं। दाएँ एक सूची इन्हें जोड़ती है: कुल क्षेत्रफल 16। नोट: 4 × 4 वर्ग के छोटे खानों में क्षेत्रफल; सिर्फ़ समांतर चतुर्भुज को पलटना पड़ता है।"
+     },
+     "notice": [
+      {
+       "en": "Two small triangles together make the medium triangle, the square or the parallelogram.",
+       "hi": "दो छोटे त्रिभुज मिलकर मध्यम त्रिभुज, वर्ग या समांतर चतुर्भुज बनाते हैं।"
+      },
+      {
+       "en": "All angles in the pieces are 45°, 90° or 135°.",
+       "hi": "टुकड़ों के सारे कोण 45°, 90° या 135° हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Using tangram pieces, make a triangle with the same area as a large triangle, without using a large triangle.",
+      "hi": "टैनग्राम के टुकड़ों से बड़े त्रिभुज जितने क्षेत्रफल का त्रिभुज बनाओ, बड़े त्रिभुज का इस्तेमाल किए बिना।"
+     },
+     "steps": [
+      {
+       "en": "The large triangle has area 4.",
+       "hi": "बड़े त्रिभुज का क्षेत्रफल 4 है।"
+      },
+      {
+       "en": "The medium triangle (2) plus the two small triangles (1 + 1) give 2 + 1 + 1 = 4.",
+       "hi": "मध्यम त्रिभुज (2) और दो छोटे त्रिभुज (1 + 1) से 2 + 1 + 1 = 4।"
+      },
+      {
+       "en": "Place the small triangles on the two short sides of the medium triangle to make one big triangle.",
+       "hi": "छोटे त्रिभुजों को मध्यम त्रिभुज की दो छोटी भुजाओं पर रखकर एक बड़ा त्रिभुज बनाओ।"
+      }
+     ],
+     "answer": {
+      "en": "Medium triangle + two small triangles = a triangle of area 4.",
+      "hi": "मध्यम त्रिभुज + दो छोटे त्रिभुज = क्षेत्रफल 4 का त्रिभुज।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: what fraction of the whole tangram square is the square piece?",
+       "hi": "अब तुम: वर्ग वाला टुकड़ा पूरे टैनग्राम वर्ग का कितना भाग है?"
+      },
+      "shown": [
+       {
+        "en": "The square piece has area 2; the whole has area 16.",
+        "hi": "वर्ग टुकड़े का क्षेत्रफल 2 है; पूरे का 16।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the square piece is what fraction of the whole?",
+        "hi": "तो वर्ग टुकड़ा पूरे का कितना भाग है?"
+       },
+       "options": [
+        {
+         "en": "1/4",
+         "hi": "1/4"
+        },
+        {
+         "en": "1/8",
+         "hi": "1/8"
+        },
+        {
+         "en": "1/16",
+         "hi": "1/16"
+        },
+        {
+         "en": "1/2",
+         "hi": "1/2"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is a large triangle.",
+         "hi": "यह बड़ा त्रिभुज है।"
+        },
+        {
+         "en": "Right. 2/16.",
+         "hi": "सही। 2/16।"
+        },
+        {
+         "en": "That is one small square.",
+         "hi": "यह एक छोटा खाना है।"
+        },
+        {
+         "en": "Far too big.",
+         "hi": "बहुत बड़ा।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-tangram",
+     "before": {
+      "en": "Turn and flip the tangram pieces and work out the area of each.",
+      "hi": "टैनग्राम के टुकड़ों को घुमाओ और पलटो, और हर एक का क्षेत्रफल निकालो।"
+     },
+     "after": {
+      "en": "The pieces had areas 4, 4, 2, 2, 2, 1, 1, and only the parallelogram needed flipping.",
+      "hi": "टुकड़ों के क्षेत्रफल 4, 4, 2, 2, 2, 1, 1 थे, और सिर्फ़ समांतर चतुर्भुज को पलटना पड़ा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many small triangles have the same total area as one large triangle?",
+       "hi": "कितने छोटे त्रिभुजों का कुल क्षेत्रफल एक बड़े त्रिभुज जितना है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "2 × 1 = 2.",
+        "hi": "2 × 1 = 2।"
+       },
+       {
+        "en": "8 × 1 = 8.",
+        "hi": "8 × 1 = 8।"
+       },
+       {
+        "en": "Right. 4 × 1 = 4.",
+        "hi": "सही। 4 × 1 = 4।"
+       },
+       {
+        "en": "That is the whole square.",
+        "hi": "यह पूरा वर्ग है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Compare the areas: 1 and 4.",
+      "hi": "क्षेत्रफल मिलाओ: 1 और 4।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The tangram square piece is bigger than the parallelogram because it looks bigger.",
+      "hi": "टैनग्राम का वर्ग टुकड़ा समांतर चतुर्भुज से बड़ा है क्योंकि वह बड़ा दिखता है।"
+     },
+     "right": {
+      "en": "Both have area 2: each is made of two small triangles.",
+      "hi": "दोनों का क्षेत्रफल 2 है: दोनों दो छोटे त्रिभुजों से बनते हैं।"
+     },
+     "why": {
+      "en": "Different shapes can have the same area; compare by fitting small triangles, not by looks.",
+      "hi": "अलग आकारों का क्षेत्रफल बराबर हो सकता है; दिखावट से नहीं, छोटे त्रिभुज बिठाकर तुलना करो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A tangram has 7 pieces: 5 triangles, 1 square, 1 parallelogram.",
+       "hi": "टैनग्राम में 7 टुकड़े हैं: 5 त्रिभुज, 1 वर्ग, 1 समांतर चतुर्भुज।"
+      },
+      {
+       "en": "In a 4 × 4 square the areas are 4, 4, 2, 2, 2, 1, 1.",
+       "hi": "4 × 4 वर्ग में क्षेत्रफल 4, 4, 2, 2, 2, 1, 1 हैं।"
+      },
+      {
+       "en": "Tiling means covering with no gaps and no overlaps.",
+       "hi": "टाइलिंग यानी बिना जगह छोड़े और बिना चढ़ाए ढकना।"
+      },
+      {
+       "en": "Turning keeps a piece the same; the parallelogram may need flipping.",
+       "hi": "घुमाने से टुकड़ा वैसा ही रहता है; समांतर चतुर्भुज को पलटना पड़ सकता है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q048",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many pieces are in a tangram?",
+       "hi": "टैनग्राम में कितने टुकड़े होते हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There are 5 triangles, plus 2 more pieces.",
+        "hi": "5 त्रिभुज हैं, और 2 टुकड़े और।"
+       },
+       {
+        "en": "More than that.",
+        "hi": "इससे ज़्यादा।"
+       },
+       {
+        "en": "That is the area.",
+        "hi": "यह क्षेत्रफल है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A large triangle is what fraction of the tangram square?",
+       "hi": "बड़ा त्रिभुज टैनग्राम वर्ग का कितना भाग है?"
+      },
+      "options": [
+       {
+        "en": "1/4",
+        "hi": "1/4"
+       },
+       {
+        "en": "1/2",
+        "hi": "1/2"
+       },
+       {
+        "en": "1/8",
+        "hi": "1/8"
+       },
+       {
+        "en": "1/16",
+        "hi": "1/16"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 4/16.",
+        "hi": "सही। 4/16।"
+       },
+       {
+        "en": "Two large triangles make half.",
+        "hi": "दो बड़े त्रिभुज मिलकर आधा।"
+       },
+       {
+        "en": "That is a medium piece.",
+        "hi": "यह मध्यम टुकड़ा है।"
+       },
+       {
+        "en": "Too small.",
+        "hi": "बहुत छोटा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which pieces together cover exactly half the square?",
+       "hi": "कौन-से टुकड़े मिलकर वर्ग का ठीक आधा ढकते हैं?"
+      },
+      "options": [
+       {
+        "en": "The square and the parallelogram",
+        "hi": "वर्ग और समांतर चतुर्भुज"
+       },
+       {
+        "en": "The two large triangles",
+        "hi": "दोनों बड़े त्रिभुज"
+       },
+       {
+        "en": "All the triangles",
+        "hi": "सारे त्रिभुज"
+       },
+       {
+        "en": "The two small triangles",
+        "hi": "दोनों छोटे त्रिभुज"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 + 2 = 4.",
+        "hi": "2 + 2 = 4।"
+       },
+       {
+        "en": "Right. 4 + 4 = 8.",
+        "hi": "सही। 4 + 4 = 8।"
+       },
+       {
+        "en": "4 + 4 + 2 + 1 + 1 = 12.",
+        "hi": "4 + 4 + 2 + 1 + 1 = 12।"
+       },
+       {
+        "en": "1 + 1 = 2.",
+        "hi": "1 + 1 = 2।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which piece looks different after flipping over?",
+       "hi": "कौन-सा टुकड़ा पलटने पर अलग दिखता है?"
+      },
+      "options": [
+       {
+        "en": "The square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "A large triangle",
+        "hi": "बड़ा त्रिभुज"
+       },
+       {
+        "en": "The parallelogram",
+        "hi": "समांतर चतुर्भुज"
+       },
+       {
+        "en": "A small triangle",
+        "hi": "छोटा त्रिभुज"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It looks the same.",
+        "hi": "यह वैसा ही दिखता है।"
+       },
+       {
+        "en": "A turn matches it.",
+        "hi": "घुमाने से यह मिल जाता है।"
+       },
+       {
+        "en": "Right. Its mirror image slants the other way.",
+        "hi": "सही। इसका दर्पण-प्रतिबिंब दूसरी ओर झुकता है।"
+       },
+       {
+        "en": "A turn matches it.",
+        "hi": "घुमाने से यह मिल जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If the tangram square has area 64 cm², what is the area of a small triangle?",
+       "hi": "अगर टैनग्राम वर्ग का क्षेत्रफल 64 cm² है, तो छोटे त्रिभुज का क्षेत्रफल कितना है?"
+      },
+      "options": [
+       {
+        "en": "8 cm²",
+        "hi": "8 cm²"
+       },
+       {
+        "en": "16 cm²",
+        "hi": "16 cm²"
+       },
+       {
+        "en": "1 cm²",
+        "hi": "1 cm²"
+       },
+       {
+        "en": "4 cm²",
+        "hi": "4 cm²"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 1/8.",
+        "hi": "यह 1/8 है।"
+       },
+       {
+        "en": "That is a large triangle.",
+        "hi": "यह बड़ा त्रिभुज है।"
+       },
+       {
+        "en": "Scale up from 16 to 64.",
+        "hi": "16 से 64 तक बढ़ाओ।"
+       },
+       {
+        "en": "Right. 1/16 of 64.",
+        "hi": "सही। 64 का 1/16।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q053",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does \"tiling\" mean?",
+       "hi": "\"टाइलिंग\" का मतलब क्या है?"
+      },
+      "options": [
+       {
+        "en": "Covering a shape with no gaps and no overlaps",
+        "hi": "किसी आकृति को बिना जगह छोड़े और बिना चढ़ाए ढकना"
+       },
+       {
+        "en": "Painting tiles",
+        "hi": "टाइलें रंगना"
+       },
+       {
+        "en": "Using only square tiles",
+        "hi": "सिर्फ़ वर्गाकार टाइलें लगाना"
+       },
+       {
+        "en": "Leaving equal gaps",
+        "hi": "बराबर जगह छोड़ना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Any shapes can tile.",
+        "hi": "कोई भी आकार टाइल कर सकते हैं।"
+       },
+       {
+        "en": "No gaps are allowed.",
+        "hi": "कोई जगह नहीं छूटनी चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Can the medium triangle, the square and the parallelogram be made from small triangles?",
+       "hi": "क्या मध्यम त्रिभुज, वर्ग और समांतर चतुर्भुज छोटे त्रिभुजों से बन सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Only the square",
+        "hi": "सिर्फ़ वर्ग"
+       },
+       {
+        "en": "Yes: each is two small triangles",
+        "hi": "हाँ: हर एक दो छोटे त्रिभुज है"
+       },
+       {
+        "en": "None of them",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Only the medium triangle",
+        "hi": "सिर्फ़ मध्यम त्रिभुज"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "All three are.",
+        "hi": "तीनों बनते हैं।"
+       },
+       {
+        "en": "Right. That is why each has area 2.",
+        "hi": "सही। इसीलिए हर एक का क्षेत्रफल 2 है।"
+       },
+       {
+        "en": "All three are.",
+        "hi": "तीनों बनते हैं।"
+       },
+       {
+        "en": "All three are.",
+        "hi": "तीनों बनते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ravi says: \"A shape made from all 7 pieces always has area 16, whatever it looks like.\" Is Ravi right?",
+       "hi": "Ravi ने कहा: \"सातों टुकड़ों से बनी हर आकृति का क्षेत्रफल 16 होता है, चाहे वह कैसी भी दिखे।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: a tall shape has more area",
+        "hi": "नहीं: लंबी आकृति का क्षेत्रफल ज़्यादा होता है"
+       },
+       {
+        "en": "No: flipping changes the area",
+        "hi": "नहीं: पलटने से क्षेत्रफल बदलता है"
+       },
+       {
+        "en": "Yes: moving pieces without overlap keeps the total area",
+        "hi": "हाँ: बिना चढ़ाए टुकड़े खिसकाने से कुल क्षेत्रफल वही रहता है"
+       },
+       {
+        "en": "Only for the square shape",
+        "hi": "सिर्फ़ वर्ग वाली आकृति के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Area does not change by rearranging.",
+        "hi": "जमावट बदलने से क्षेत्रफल नहीं बदलता।"
+       },
+       {
+        "en": "It does not.",
+        "hi": "नहीं बदलता।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "For every shape.",
+        "hi": "हर आकृति के लिए।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Tiling grids with 2 × 1 dominoes",
+    "hi": "2 × 1 डोमिनो से ग्रिड की टाइलिंग"
+   },
+   "short": {
+    "en": "Domino tiling",
+    "hi": "डोमिनो टाइलिंग"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Decide whether a grid can be tiled with 2 × 1 dominoes.",
+     "hi": "तय करना कि किसी ग्रिड की टाइलिंग 2 × 1 डोमिनो से हो सकती है या नहीं।"
+    },
+    {
+     "en": "Use counting and chessboard colouring to prove that a tiling is impossible.",
+     "hi": "गिनती और शतरंज जैसे रंग से साबित करना कि टाइलिंग असंभव है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "domino",
+     "hi": "डोमिनो",
+     "gloss": {
+      "en": "a 2 × 1 tile that covers two squares side by side",
+      "hi": "एक 2 × 1 टाइल जो पास-पास के दो वर्ग ढकती है"
+     }
+    },
+    {
+     "en": "tiling",
+     "hi": "टाइलिंग",
+     "gloss": {
+      "en": "covering a region with tiles, with no gaps and no overlaps",
+      "hi": "किसी जगह को टाइलों से ढकना, बिना जगह छोड़े और बिना चढ़ाए"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch06-q056",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 5: which word means covering with no gaps and no overlaps?",
+       "hi": "Topic 5 से: बिना जगह छोड़े और बिना चढ़ाए ढकने को क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "bisecting",
+        "hi": "समद्विभाजन"
+       },
+       {
+        "en": "measuring",
+        "hi": "नापना"
+       },
+       {
+        "en": "flipping",
+        "hi": "पलटना"
+       },
+       {
+        "en": "tiling",
+        "hi": "टाइलिंग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is halving.",
+        "hi": "यह आधा करना है।"
+       },
+       {
+        "en": "Not the word.",
+        "hi": "यह शब्द नहीं।"
+       },
+       {
+        "en": "That is one move.",
+        "hi": "यह एक चाल है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 5 of this chapter",
+      "hi": "इसी अध्याय का topic 5"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "When dominoes fit, and when they cannot",
+      "hi": "डोमिनो कब बैठते हैं, और कब नहीं"
+     },
+     "plain": {
+      "en": "A domino always covers two squares, one of each colour on a chessboard; counting both gives a quick test.",
+      "hi": "डोमिनो हमेशा दो वर्ग ढकता है, शतरंज के बोर्ड पर हर रंग का एक; दोनों की गिनती एक जल्दी वाली जाँच देती है।"
+     },
+     "body": [
+      {
+       "en": "A 3 × 4 board has 12 squares; lay dominoes along the rows of 4 and it is covered by 6 dominoes. A 3 × 3 board has 9 squares, an odd number; each domino covers 2, so one square is always left over.",
+       "hi": "3 × 4 बोर्ड में 12 वर्ग हैं; 4 वाली पंक्तियों में डोमिनो बिछाओ, तो 6 डोमिनो से यह ढक जाता है। 3 × 3 बोर्ड में 9 वर्ग हैं, जो विषम है; हर डोमिनो 2 ढकता है, इसलिए एक वर्ग हमेशा बचता है।"
+      },
+      {
+       "en": "Now cut two opposite corners off a 6 × 6 board: 34 squares, an even number. Yet every attempt gets stuck. Colour it like a chessboard. Opposite corners have the same colour, here dark, so 16 dark and 18 light are left.",
+       "hi": "अब 6 × 6 बोर्ड के आमने-सामने के दो कोने काटो: 34 वर्ग, सम संख्या। फिर भी हर कोशिश अटक जाती है। इसे शतरंज की तरह रंगो। आमने-सामने के कोने एक ही रंग के होते हैं, यहाँ गहरे, इसलिए 16 गहरे और 18 हल्के बचते हैं।"
+      },
+      {
+       "en": "Each domino covers one dark and one light square, so 17 dominoes would cover 17 dark and 17 light. With 16 dark and 18 light, it can never work. The colouring proves it for every possible way of placing the dominoes, without trying them all.",
+       "hi": "हर डोमिनो एक गहरा और एक हल्का वर्ग ढकता है, इसलिए 17 डोमिनो 17 गहरे और 17 हल्के ढकेंगे। 16 गहरे और 18 हल्के के साथ यह कभी नहीं हो सकता। रंग यह बात डोमिनो रखने के हर तरीक़े के लिए साबित करता है, सब आज़माए बिना।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Colour the board to see why",
+      "hi": "क्यों, यह देखने के लिए बोर्ड को रंगो"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g6gs0{animation:g6gq0 8s ease-in-out infinite}@keyframes g6gq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g6gs1{animation:g6gq1 8s ease-in-out infinite}@keyframes g6gq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g6gs2{animation:g6gq2 8s ease-in-out infinite}@keyframes g6gq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g6gs3{animation:g6gq3 8s ease-in-out infinite}@keyframes g6gq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"22\" y=\"46\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"#E7E1D6\" stroke-dasharray=\"3 2\"/><rect x=\"46\" y=\"46\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"46\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"46\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"46\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"46\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"22\" y=\"70\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"46\" y=\"70\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"70\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"70\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"70\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"70\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"22\" y=\"94\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"46\" y=\"94\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"94\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"94\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"94\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"94\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"22\" y=\"118\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"46\" y=\"118\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"118\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"118\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"118\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"118\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"22\" y=\"142\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"46\" y=\"142\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"142\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"142\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"142\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"142\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"22\" y=\"166\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"46\" y=\"166\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"166\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"94\" y=\"166\" width=\"24\" height=\"24\" fill=\"#334155\" stroke=\"#E7E1D6\"/><rect x=\"118\" y=\"166\" width=\"24\" height=\"24\" fill=\"#F8FAFC\" stroke=\"#E7E1D6\"/><rect x=\"142\" y=\"166\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"#E7E1D6\" stroke-dasharray=\"3 2\"/><g class=\"g6gs0\"><rect x=\"48\" y=\"48\" width=\"44\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\"/></g><g class=\"g6gs1\"><rect x=\"24\" y=\"96\" width=\"20\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\"/></g><g class=\"g6gs2\"><rect x=\"96\" y=\"120\" width=\"44\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\"/></g><text data-t=\"k2\" x=\"94\" y=\"208\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"266\" y=\"64\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">36 − 2 = 34</text><text data-t=\"k4\" x=\"266\" y=\"84\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k5\" x=\"266\" y=\"112\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k6\" x=\"266\" y=\"128\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k7\" x=\"266\" y=\"158\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6gs3\"/><text data-t=\"k8\" x=\"266\" y=\"176\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6gs3\"/><g class=\"g6gs3\"><rect x=\"12\" y=\"250\" width=\"336\" height=\"44\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\"/></g><text data-t=\"k9\" x=\"180\" y=\"268\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6gs3\"/><text data-t=\"k10\" x=\"180\" y=\"286\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g6gs3\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Tiling a board with dominoes",
+       "hi": "डोमिनो से बोर्ड की टाइलिंग"
+      },
+      "k2": {
+       "en": "two opposite corners cut",
+       "hi": "आमने-सामने के दो कोने कटे"
+      },
+      "k4": {
+       "en": "squares left",
+       "hi": "वर्ग बचे"
+      },
+      "k5": {
+       "en": "1 domino covers",
+       "hi": "1 डोमिनो ढकता है"
+      },
+      "k6": {
+       "en": "1 dark + 1 light",
+       "hi": "1 गहरा + 1 हल्का"
+      },
+      "k7": {
+       "en": "dark 16",
+       "hi": "गहरे 16"
+      },
+      "k8": {
+       "en": "light 18",
+       "hi": "हल्के 18"
+      },
+      "k9": {
+       "en": "17 dominoes would need 17 dark and 17 light",
+       "hi": "17 डोमिनो को 17 गहरे और 17 हल्के चाहिए"
+      },
+      "k10": {
+       "en": "so this tiling is impossible",
+       "hi": "इसलिए यह टाइलिंग असंभव है"
+      }
+     },
+     "caption": {
+      "en": "A 6 by 6 board with two opposite corners cut leaves 34 squares, an even number. Coloured like a chessboard, every domino placed covers one dark and one light square. But both cut corners are dark, leaving 16 dark and 18 light: 17 dominoes would need 17 of each, so the board can never be covered.",
+      "hi": "6 × 6 के बोर्ड के आमने-सामने के दो कोने काटने पर 34 वर्ग बचते हैं, जो सम संख्या है। शतरंज की तरह रंगने पर, रखा गया हर डोमिनो एक गहरा और एक हल्का वर्ग ढकता है। पर दोनों कटे कोने गहरे हैं, इसलिए 16 गहरे और 18 हल्के बचते हैं: 17 डोमिनो को हर रंग के 17 चाहिए, इसलिए बोर्ड कभी पूरा नहीं ढकता।"
+     },
+     "alt": {
+      "en": "A 6 by 6 board coloured dark and light like a chessboard, with the top-left and bottom-right corners cut away and shown dashed. Three dominoes, outlined in orange, appear one by one; each covers one dark and one light square. On the right: 36 − 2 = 34 squares left; 1 domino covers 1 dark + 1 light; dark 16, light 18. A red note: 17 dominoes would need 17 dark and 17 light, so this tiling is impossible.",
+      "hi": "शतरंज की तरह गहरे और हल्के रंग वाला 6 × 6 बोर्ड, जिसके ऊपर-बाएँ और नीचे-दाएँ कोने कटे हैं और डैश से दिखे हैं। नारंगी किनारे वाले तीन डोमिनो एक-एक करके आते हैं; हर एक एक गहरा और एक हल्का वर्ग ढकता है। दाएँ: 36 − 2 = 34 वर्ग बचे; 1 डोमिनो 1 गहरा + 1 हल्का ढकता है; गहरे 16, हल्के 18। लाल नोट: 17 डोमिनो को 17 गहरे और 17 हल्के चाहिए, इसलिए यह टाइलिंग असंभव है।"
+     },
+     "notice": [
+      {
+       "en": "An even number of squares is needed, but it is not enough.",
+       "hi": "वर्गों की सम संख्या ज़रूरी है, पर काफ़ी नहीं।"
+      },
+      {
+       "en": "Opposite corners of a chessboard always have the same colour.",
+       "hi": "शतरंज के बोर्ड के आमने-सामने के कोने हमेशा एक ही रंग के होते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Can a 6 × 6 board with two corners of the same side cut (say top-left and top-right) be tiled by dominoes? Use colouring.",
+      "hi": "क्या 6 × 6 बोर्ड, जिसके एक ही तरफ़ के दो कोने (मान लो ऊपर-बाएँ और ऊपर-दाएँ) कटे हों, डोमिनो से ढक सकता है? रंग से जाँचो।"
+     },
+     "steps": [
+      {
+       "en": "Top-left and top-right corners of a row of 6 have different colours: one dark, one light.",
+       "hi": "6 वाली पंक्ति के ऊपर-बाएँ और ऊपर-दाएँ कोने अलग रंग के हैं: एक गहरा, एक हल्का।"
+      },
+      {
+       "en": "So 17 dark and 17 light squares are left: the colour test does not forbid it.",
+       "hi": "इसलिए 17 गहरे और 17 हल्के वर्ग बचते हैं: रंग वाली जाँच इसे नहीं रोकती।"
+      },
+      {
+       "en": "Try it: the rest of the top row has 4 squares (2 dominoes), and the 5 rows below are 6 wide (3 dominoes each).",
+       "hi": "आज़माओ: ऊपर की पंक्ति में बाक़ी 4 वर्ग (2 डोमिनो), और नीचे की 5 पंक्तियाँ 6 चौड़ी हैं (हर एक में 3 डोमिनो)।"
+      }
+     ],
+     "answer": {
+      "en": "Yes: 2 + 5 × 3 = 17 dominoes cover it.",
+      "hi": "हाँ: 2 + 5 × 3 = 17 डोमिनो से ढक जाता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: can a 5 × 5 board be tiled by dominoes?",
+       "hi": "अब तुम: क्या 5 × 5 बोर्ड डोमिनो से ढक सकता है?"
+      },
+      "shown": [
+       {
+        "en": "Count the squares: 5 × 5 = 25.",
+        "hi": "वर्ग गिनो: 5 × 5 = 25।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch06-q057",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So can a 5 × 5 board be tiled?",
+        "hi": "तो क्या 5 × 5 बोर्ड ढक सकता है?"
+       },
+       "options": [
+        {
+         "en": "No: 25 is odd",
+         "hi": "नहीं: 25 विषम है"
+        },
+        {
+         "en": "Yes: with 12 dominoes",
+         "hi": "हाँ: 12 डोमिनो से"
+        },
+        {
+         "en": "Yes: with 13 dominoes",
+         "hi": "हाँ: 13 डोमिनो से"
+        },
+        {
+         "en": "Only if it is coloured",
+         "hi": "सिर्फ़ अगर रंगा हो"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. One square is always left over.",
+         "hi": "सही। एक वर्ग हमेशा बचेगा।"
+        },
+        {
+         "en": "12 × 2 = 24, one short.",
+         "hi": "12 × 2 = 24, एक कम।"
+        },
+        {
+         "en": "13 × 2 = 26, one too many.",
+         "hi": "13 × 2 = 26, एक ज़्यादा।"
+        },
+        {
+         "en": "Colour does not add squares.",
+         "hi": "रंग से वर्ग नहीं बढ़ते।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch06-domino-tiling",
+     "before": {
+      "en": "Tile boards with dominoes, then colour the cut board and count.",
+      "hi": "बोर्डों को डोमिनो से ढको, फिर कटे बोर्ड को रंगकर गिनो।"
+     },
+     "after": {
+      "en": "The 3 × 4 board tiled; the 3 × 3 and the cut board did not, and colouring showed 16 dark and 18 light.",
+      "hi": "3 × 4 बोर्ड ढक गया; 3 × 3 और कटा बोर्ड नहीं, और रंग से 16 गहरे और 18 हल्के दिखे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch06-q058",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "An 8 × 8 chessboard has two opposite corners cut. How many dark and light squares are left?",
+       "hi": "8 × 8 शतरंज के बोर्ड के आमने-सामने के दो कोने कटे हैं। कितने गहरे और हल्के वर्ग बचे?"
+      },
+      "options": [
+       {
+        "en": "31 and 31",
+        "hi": "31 और 31"
+       },
+       {
+        "en": "30 of one colour and 32 of the other",
+        "hi": "एक रंग के 30 और दूसरे के 32"
+       },
+       {
+        "en": "32 and 32",
+        "hi": "32 और 32"
+       },
+       {
+        "en": "30 and 30",
+        "hi": "30 और 30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The corners are the same colour.",
+        "hi": "कोने एक ही रंग के हैं।"
+       },
+       {
+        "en": "Right. Both cut corners are the same colour.",
+        "hi": "सही। दोनों कटे कोने एक ही रंग के हैं।"
+       },
+       {
+        "en": "Two squares were removed.",
+        "hi": "दो वर्ग हटाए गए।"
+       },
+       {
+        "en": "Only two squares were removed.",
+        "hi": "सिर्फ़ दो वर्ग हटाए गए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "An 8 × 8 board has 32 of each colour. Opposite corners match.",
+      "hi": "8 × 8 बोर्ड में हर रंग के 32 हैं। आमने-सामने के कोने एक जैसे होते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If a board has an even number of squares, dominoes can always cover it.",
+      "hi": "अगर बोर्ड में वर्गों की संख्या सम है, तो डोमिनो उसे हमेशा ढक सकते हैं।"
+     },
+     "right": {
+      "en": "An even count is needed but not enough: the cut 6 × 6 board has 34 squares and still cannot be covered.",
+      "hi": "सम गिनती ज़रूरी है पर काफ़ी नहीं: कटे 6 × 6 बोर्ड में 34 वर्ग हैं, फिर भी यह नहीं ढकता।"
+     },
+     "why": {
+      "en": "The colours must balance too, since every domino covers one of each.",
+      "hi": "रंग भी बराबर होने चाहिए, क्योंकि हर डोमिनो हर रंग का एक ढकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A domino covers 2 squares, so the number of squares must be even.",
+       "hi": "डोमिनो 2 वर्ग ढकता है, इसलिए वर्गों की संख्या सम होनी चाहिए।"
+      },
+      {
+       "en": "On a chessboard colouring, each domino covers one dark and one light square.",
+       "hi": "शतरंज जैसे रंग में, हर डोमिनो एक गहरा और एक हल्का वर्ग ढकता है।"
+      },
+      {
+       "en": "If the dark and light counts differ, no tiling is possible.",
+       "hi": "अगर गहरे और हल्के की गिनती अलग है, तो टाइलिंग संभव नहीं।"
+      },
+      {
+       "en": "A clever count can prove something impossible without trying every way.",
+       "hi": "एक चतुर गिनती हर तरीक़ा आज़माए बिना कुछ असंभव साबित कर सकती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Arjun can make a right angle and a 30° angle with only a compass and a straightedge: the perpendicular bisector gives 90° (topic 1), an equilateral triangle gives 60°, and bisecting it gives 30° (topic 2). These work every time because equal arcs make equal distances and congruent triangles (topic 3). Ana's board, a 6 × 6 square with two opposite corners cut, can never be covered by dominoes: both cut corners are dark, leaving 16 dark and 18 light squares, while 17 dominoes would need 17 of each.",
+      "hi": "Arjun को सिर्फ़ compass और सीधी पट्टी से समकोण और 30° का कोण मिल सकता है: लंब समद्विभाजक 90° देता है (topic 1), समबाहु त्रिभुज 60° देता है, और उसे समद्विभाजित करने से 30° मिलता है (topic 2)। ये हर बार चलते हैं क्योंकि बराबर चाप बराबर दूरियाँ और सर्वांगसम त्रिभुज बनाते हैं (topic 3)। Ana का बोर्ड, 6 × 6 का वर्ग जिसके आमने-सामने के दो कोने कटे हैं, डोमिनो से कभी नहीं ढक सकता: दोनों कटे कोने गहरे हैं, इसलिए 16 गहरे और 18 हल्के वर्ग बचते हैं, जबकि 17 डोमिनो को हर रंग के 17 चाहिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch06-q059",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A 2 × 1 domino covers how many squares?",
+       "hi": "2 × 1 डोमिनो कितने वर्ग ढकता है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is 2 × 1.",
+        "hi": "यह 2 × 1 है।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is 2 × 2.",
+        "hi": "यह 2 × 2 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q060",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which board can be tiled by dominoes?",
+       "hi": "कौन-सा बोर्ड डोमिनो से ढक सकता है?"
+      },
+      "options": [
+       {
+        "en": "5 × 5",
+        "hi": "5 × 5"
+       },
+       {
+        "en": "3 × 7",
+        "hi": "3 × 7"
+       },
+       {
+        "en": "1 × 9",
+        "hi": "1 × 9"
+       },
+       {
+        "en": "4 × 5",
+        "hi": "4 × 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "25 is odd.",
+        "hi": "25 विषम है।"
+       },
+       {
+        "en": "21 is odd.",
+        "hi": "21 विषम है।"
+       },
+       {
+        "en": "9 is odd.",
+        "hi": "9 विषम है।"
+       },
+       {
+        "en": "Right. 20 squares; lay dominoes along the rows of 4.",
+        "hi": "सही। 20 वर्ग; 4 वाली पंक्तियों में डोमिनो बिछाओ।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q061",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many dominoes tile a 4 × 6 board?",
+       "hi": "4 × 6 बोर्ड को कितने डोमिनो ढकते हैं?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 24 ÷ 2.",
+        "hi": "सही। 24 ÷ 2।"
+       },
+       {
+        "en": "That is the number of squares.",
+        "hi": "यह वर्गों की संख्या है।"
+       },
+       {
+        "en": "10 × 2 = 20.",
+        "hi": "10 × 2 = 20।"
+       },
+       {
+        "en": "6 × 2 = 12.",
+        "hi": "6 × 2 = 12।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q062",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "On a chessboard-coloured board, a domino placed anywhere covers …",
+       "hi": "शतरंज जैसे रंगे बोर्ड पर, कहीं भी रखा डोमिनो ढकता है …"
+      },
+      "options": [
+       {
+        "en": "two dark squares",
+        "hi": "दो गहरे वर्ग"
+       },
+       {
+        "en": "one dark and one light square",
+        "hi": "एक गहरा और एक हल्का वर्ग"
+       },
+       {
+        "en": "two light squares",
+        "hi": "दो हल्के वर्ग"
+       },
+       {
+        "en": "it depends where",
+        "hi": "यह जगह पर निर्भर है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Neighbours differ in colour.",
+        "hi": "पड़ोसी वर्गों के रंग अलग होते हैं।"
+       },
+       {
+        "en": "Right. Neighbouring squares have different colours.",
+        "hi": "सही। पास-पास के वर्ग अलग रंग के होते हैं।"
+       },
+       {
+        "en": "Neighbours differ in colour.",
+        "hi": "पड़ोसी वर्गों के रंग अलग होते हैं।"
+       },
+       {
+        "en": "It is always one of each.",
+        "hi": "हमेशा हर रंग का एक।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q063",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 6 × 6 board with opposite corners cut has 16 dark and 18 light squares. At most how many dominoes can be placed on it?",
+       "hi": "आमने-सामने के कोने कटे 6 × 6 बोर्ड में 16 गहरे और 18 हल्के वर्ग हैं। उस पर ज़्यादा से ज़्यादा कितने डोमिनो रखे जा सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That needs 17 dark squares.",
+        "hi": "इसके लिए 17 गहरे वर्ग चाहिए।"
+       },
+       {
+        "en": "Not enough dark squares.",
+        "hi": "गहरे वर्ग काफ़ी नहीं।"
+       },
+       {
+        "en": "Right. Each needs a dark square, and there are only 16.",
+        "hi": "सही। हर एक को एक गहरा वर्ग चाहिए, और सिर्फ़ 16 हैं।"
+       },
+       {
+        "en": "That is the number of squares.",
+        "hi": "यह वर्गों की संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q064",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does a 3 × 3 board fail?",
+       "hi": "3 × 3 बोर्ड क्यों नहीं ढकता?"
+      },
+      "options": [
+       {
+        "en": "It is a square",
+        "hi": "यह वर्ग है"
+       },
+       {
+        "en": "Its corners are cut",
+        "hi": "इसके कोने कटे हैं"
+       },
+       {
+        "en": "Dominoes are too big",
+        "hi": "डोमिनो बहुत बड़े हैं"
+       },
+       {
+        "en": "It has 9 squares, an odd number",
+        "hi": "इसमें 9 वर्ग हैं, विषम संख्या"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A 2 × 2 square works.",
+        "hi": "2 × 2 वर्ग ढक जाता है।"
+       },
+       {
+        "en": "Nothing is cut.",
+        "hi": "कुछ नहीं कटा।"
+       },
+       {
+        "en": "They fit in pieces, but one square is left.",
+        "hi": "वे टुकड़ों में बैठते हैं, पर एक वर्ग बचता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q065",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A 6 × 6 board has one dark and one light square removed. What does the colour test say?",
+       "hi": "6 × 6 बोर्ड से एक गहरा और एक हल्का वर्ग हटाया गया। रंग वाली जाँच क्या कहती है?"
+      },
+      "options": [
+       {
+        "en": "It does not rule out a tiling: 17 dark and 17 light remain",
+        "hi": "यह टाइलिंग को नहीं रोकती: 17 गहरे और 17 हल्के बचते हैं"
+       },
+       {
+        "en": "It proves a tiling is impossible",
+        "hi": "यह साबित करती है कि टाइलिंग असंभव है"
+       },
+       {
+        "en": "It says 18 dark remain",
+        "hi": "यह कहती है 18 गहरे बचे"
+       },
+       {
+        "en": "The test cannot be used",
+        "hi": "जाँच नहीं हो सकती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. It might work; you still need to find one.",
+        "hi": "सही। हो सकता है; फिर भी तरीक़ा ढूँढ़ना होगा।"
+       },
+       {
+        "en": "The counts balance.",
+        "hi": "गिनती बराबर है।"
+       },
+       {
+        "en": "One dark was removed.",
+        "hi": "एक गहरा हटाया गया।"
+       },
+       {
+        "en": "It can.",
+        "hi": "हो सकती है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch06-q066",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Dev tries for an hour to tile the cut 6 × 6 board, fails, and says \"I am just not clever enough.\" What would you tell Dev?",
+       "hi": "Dev ने एक घंटे तक कटे 6 × 6 बोर्ड को ढकने की कोशिश की, पर बात नहीं बनी। फिर Dev ने कहा \"मैं ही समझदार नहीं हूँ।\" Dev से क्या कहोगे?"
+      },
+      "options": [
+       {
+        "en": "Try for another hour",
+        "hi": "एक घंटा और कोशिश करो"
+       },
+       {
+        "en": "Nobody can do it: the colour count proves it is impossible",
+        "hi": "यह कोई नहीं कर सकता: रंग की गिनती साबित करती है कि यह असंभव है"
+       },
+       {
+        "en": "Use smaller dominoes",
+        "hi": "छोटे डोमिनो लो"
+       },
+       {
+        "en": "Cut one more corner",
+        "hi": "एक कोना और काटो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It can never work.",
+        "hi": "यह कभी नहीं होगा।"
+       },
+       {
+        "en": "Right. Spotting why something cannot be done is clever too.",
+        "hi": "सही। यह समझना कि कोई काम क्यों नहीं हो सकता, यह भी समझदारी है।"
+       },
+       {
+        "en": "That changes the problem.",
+        "hi": "इससे सवाल ही बदल जाता है।"
+       },
+       {
+        "en": "That changes the problem.",
+        "hi": "इससे सवाल ही बदल जाता है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m2-ch06-q067",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In the perpendicular bisector construction, the compass opening must be …",
+     "hi": "लंब समद्विभाजक की रचना में compass का खुलाव होना चाहिए …"
+    },
+    "options": [
+     {
+      "en": "exactly half of AB",
+      "hi": "ठीक AB का आधा"
+     },
+     {
+      "en": "less than half of AB",
+      "hi": "AB के आधे से कम"
+     },
+     {
+      "en": "more than half of AB, the same from both ends",
+      "hi": "AB के आधे से ज़्यादा, दोनों सिरों से एक जैसा"
+     },
+     {
+      "en": "different from each end",
+      "hi": "हर सिरे से अलग"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "The arcs would only touch.",
+      "hi": "चाप बस छूएँगे।"
+     },
+     {
+      "en": "The arcs would miss.",
+      "hi": "चाप चूक जाएँगे।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "It must be the same.",
+      "hi": "यह एक जैसा होना चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q068",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "AB = 11 cm. How far is its midpoint from A?",
+     "hi": "AB = 11 cm। इसका मध्य-बिंदु A से कितनी दूर है?"
+    },
+    "options": [
+     {
+      "en": "11 cm",
+      "hi": "11 cm"
+     },
+     {
+      "en": "22 cm",
+      "hi": "22 cm"
+     },
+     {
+      "en": "5 cm",
+      "hi": "5 cm"
+     },
+     {
+      "en": "5.5 cm",
+      "hi": "5.5 cm"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is B.",
+      "hi": "यह B है।"
+     },
+     {
+      "en": "Double, not half.",
+      "hi": "दोगुना, आधा नहीं।"
+     },
+     {
+      "en": "Half of 11 is 5.5.",
+      "hi": "11 का आधा 5.5 है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q069",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Bisecting a 50° angle gives …",
+     "hi": "50° के कोण को समद्विभाजित करने पर …"
+    },
+    "options": [
+     {
+      "en": "25° and 25°",
+      "hi": "25° और 25°"
+     },
+     {
+      "en": "50° and 50°",
+      "hi": "50° और 50°"
+     },
+     {
+      "en": "20° and 30°",
+      "hi": "20° और 30°"
+     },
+     {
+      "en": "100°",
+      "hi": "100°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Halves, not copies.",
+      "hi": "आधे, नक़ल नहीं।"
+     },
+     {
+      "en": "The parts are equal.",
+      "hi": "हिस्से बराबर होते हैं।"
+     },
+     {
+      "en": "Bisecting halves.",
+      "hi": "समद्विभाजन आधा करता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q070",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which angle can NOT be made by bisecting angles you can construct (60°, 90° and their halves)?",
+     "hi": "कौन-सा कोण बनने वाले कोणों (60°, 90° और उनके आधे) को समद्विभाजित करके नहीं बनता?"
+    },
+    "options": [
+     {
+      "en": "30°",
+      "hi": "30°"
+     },
+     {
+      "en": "40°",
+      "hi": "40°"
+     },
+     {
+      "en": "45°",
+      "hi": "45°"
+     },
+     {
+      "en": "15°",
+      "hi": "15°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Half of 60°.",
+      "hi": "60° का आधा।"
+     },
+     {
+      "en": "Right. 40° is not a half of 60°, 90°, 30°, 45° or 15°.",
+      "hi": "सही। 40°, 60°, 90°, 30°, 45° या 15° का आधा नहीं।"
+     },
+     {
+      "en": "Half of 90°.",
+      "hi": "90° का आधा।"
+     },
+     {
+      "en": "Half of 30°.",
+      "hi": "30° का आधा।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q071",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why is the angle bisector construction correct?",
+     "hi": "कोण समद्विभाजक की रचना सही क्यों है?"
+    },
+    "options": [
+     {
+      "en": "The arcs look neat",
+      "hi": "चाप साफ़ दिखते हैं"
+     },
+     {
+      "en": "A protractor confirms it",
+      "hi": "चाँदा इसकी पुष्टि करता है"
+     },
+     {
+      "en": "Triangles OPR and OQR are congruent by SSS",
+      "hi": "त्रिभुज OPR और OQR, SSS से सर्वांगसम हैं"
+     },
+     {
+      "en": "By AAA",
+      "hi": "AAA से"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Not a reason.",
+      "hi": "यह कारण नहीं।"
+     },
+     {
+      "en": "That checks, but does not prove.",
+      "hi": "इससे जाँच होती है, सबूत नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Not a congruence rule.",
+      "hi": "सर्वांगसमता का नियम नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q072",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "P is on the perpendicular bisector of AB, PA = 6.2 cm. What is PB?",
+     "hi": "P, AB के लंब समद्विभाजक पर है, PA = 6.2 cm। PB कितना है?"
+    },
+    "options": [
+     {
+      "en": "3.1 cm",
+      "hi": "3.1 cm"
+     },
+     {
+      "en": "12.4 cm",
+      "hi": "12.4 cm"
+     },
+     {
+      "en": "It depends on AB",
+      "hi": "यह AB पर निर्भर है"
+     },
+     {
+      "en": "6.2 cm",
+      "hi": "6.2 cm"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Equal, not half.",
+      "hi": "बराबर, आधा नहीं।"
+     },
+     {
+      "en": "Equal, not double.",
+      "hi": "बराबर, दोगुना नहीं।"
+     },
+     {
+      "en": "PB = PA always.",
+      "hi": "PB = PA हमेशा।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q073",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Each angle of a regular hexagon is …",
+     "hi": "सम षट्भुज का हर कोण …"
+    },
+    "options": [
+     {
+      "en": "120°",
+      "hi": "120°"
+     },
+     {
+      "en": "60°",
+      "hi": "60°"
+     },
+     {
+      "en": "90°",
+      "hi": "90°"
+     },
+     {
+      "en": "108°",
+      "hi": "108°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That is at the centre.",
+      "hi": "यह केंद्र पर है।"
+     },
+     {
+      "en": "That is a square.",
+      "hi": "यह वर्ग है।"
+     },
+     {
+      "en": "That is a pentagon.",
+      "hi": "यह पंचभुज है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q074",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A regular hexagon is drawn in a circle of radius 6 cm by stepping the radius. Its perimeter is …",
+     "hi": "6 cm त्रिज्या वाले वृत्त में त्रिज्या के क़दमों से सम षट्भुज बनाया गया। उसका परिमाप …"
+    },
+    "options": [
+     {
+      "en": "12 cm",
+      "hi": "12 cm"
+     },
+     {
+      "en": "36 cm",
+      "hi": "36 cm"
+     },
+     {
+      "en": "24 cm",
+      "hi": "24 cm"
+     },
+     {
+      "en": "72 cm",
+      "hi": "72 cm"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the diameter.",
+      "hi": "यह व्यास है।"
+     },
+     {
+      "en": "Right. 6 × 6.",
+      "hi": "सही। 6 × 6।"
+     },
+     {
+      "en": "A hexagon has 6 sides.",
+      "hi": "षट्भुज की 6 भुजाएँ होती हैं।"
+     },
+     {
+      "en": "Each side is 6, not 12.",
+      "hi": "हर भुजा 6 है, 12 नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q075",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which regular shape tiles round a point on its own?",
+     "hi": "कौन-सी सम आकृति अकेले एक बिंदु के चारों ओर टाइल करती है?"
+    },
+    "options": [
+     {
+      "en": "Regular pentagon",
+      "hi": "सम पंचभुज"
+     },
+     {
+      "en": "Regular octagon",
+      "hi": "सम अष्टभुज"
+     },
+     {
+      "en": "Equilateral triangle",
+      "hi": "समबाहु त्रिभुज"
+     },
+     {
+      "en": "Regular heptagon",
+      "hi": "सम सप्तभुज"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "3 × 108° = 324°.",
+      "hi": "3 × 108° = 324°।"
+     },
+     {
+      "en": "3 × 135° = 405°.",
+      "hi": "3 × 135° = 405°।"
+     },
+     {
+      "en": "Right. 6 × 60° = 360°.",
+      "hi": "सही। 6 × 60° = 360°।"
+     },
+     {
+      "en": "Its angle (about 128.6°) does not divide 360°.",
+      "hi": "इसका कोण (लगभग 128.6°) 360° को पूरा नहीं बाँटता।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q076",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a tangram made from a square of area 32 cm², what is the area of the parallelogram?",
+     "hi": "32 cm² क्षेत्रफल वाले वर्ग से बने टैनग्राम में समांतर चतुर्भुज का क्षेत्रफल कितना है?"
+    },
+    "options": [
+     {
+      "en": "2 cm²",
+      "hi": "2 cm²"
+     },
+     {
+      "en": "8 cm²",
+      "hi": "8 cm²"
+     },
+     {
+      "en": "16 cm²",
+      "hi": "16 cm²"
+     },
+     {
+      "en": "4 cm²",
+      "hi": "4 cm²"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is 1/16.",
+      "hi": "यह 1/16 है।"
+     },
+     {
+      "en": "That is a large triangle.",
+      "hi": "यह बड़ा त्रिभुज है।"
+     },
+     {
+      "en": "That is half.",
+      "hi": "यह आधा है।"
+     },
+     {
+      "en": "Right. 2/16 of 32.",
+      "hi": "सही। 32 का 2/16।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q077",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which tangram pieces have the same area?",
+     "hi": "टैनग्राम के किन टुकड़ों का क्षेत्रफल बराबर है?"
+    },
+    "options": [
+     {
+      "en": "The square, the parallelogram and the medium triangle",
+      "hi": "वर्ग, समांतर चतुर्भुज और मध्यम त्रिभुज"
+     },
+     {
+      "en": "The square and a large triangle",
+      "hi": "वर्ग और बड़ा त्रिभुज"
+     },
+     {
+      "en": "A small and a medium triangle",
+      "hi": "छोटा और मध्यम त्रिभुज"
+     },
+     {
+      "en": "No two pieces",
+      "hi": "कोई दो टुकड़े नहीं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 2 each.",
+      "hi": "सही। हर एक 2।"
+     },
+     {
+      "en": "2 and 4.",
+      "hi": "2 और 4।"
+     },
+     {
+      "en": "1 and 2.",
+      "hi": "1 और 2।"
+     },
+     {
+      "en": "Several do.",
+      "hi": "कई के बराबर हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q078",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which board can be tiled with 2 × 1 dominoes?",
+     "hi": "कौन-सा बोर्ड 2 × 1 डोमिनो से ढक सकता है?"
+    },
+    "options": [
+     {
+      "en": "3 × 5",
+      "hi": "3 × 5"
+     },
+     {
+      "en": "3 × 6",
+      "hi": "3 × 6"
+     },
+     {
+      "en": "7 × 7",
+      "hi": "7 × 7"
+     },
+     {
+      "en": "5 × 9",
+      "hi": "5 × 9"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "15 is odd.",
+      "hi": "15 विषम है।"
+     },
+     {
+      "en": "Right. 18 squares, rows of 6.",
+      "hi": "सही। 18 वर्ग, 6 वाली पंक्तियाँ।"
+     },
+     {
+      "en": "49 is odd.",
+      "hi": "49 विषम है।"
+     },
+     {
+      "en": "45 is odd.",
+      "hi": "45 विषम है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q079",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Meher says: \"A board with an even number of squares can always be tiled by dominoes.\" Which example shows the claim is wrong?",
+     "hi": "Meher ने कहा: \"सम संख्या वाले वर्गों का बोर्ड हमेशा डोमिनो से ढकता है।\" कौन-सा उदाहरण दिखाता है कि यह ग़लत है?"
+    },
+    "options": [
+     {
+      "en": "3 × 4",
+      "hi": "3 × 4"
+     },
+     {
+      "en": "3 × 3",
+      "hi": "3 × 3"
+     },
+     {
+      "en": "6 × 6 with two opposite corners cut",
+      "hi": "आमने-सामने के दो कोने कटा 6 × 6"
+     },
+     {
+      "en": "2 × 2",
+      "hi": "2 × 2"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That one can be tiled.",
+      "hi": "यह ढक जाता है।"
+     },
+     {
+      "en": "9 is odd, so it does not test the claim.",
+      "hi": "9 विषम है, इसलिए इससे दावा नहीं जँचता।"
+     },
+     {
+      "en": "Right. 34 squares, but 16 dark and 18 light.",
+      "hi": "सही। 34 वर्ग, पर 16 गहरे और 18 हल्के।"
+     },
+     {
+      "en": "That one can be tiled.",
+      "hi": "यह ढक जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-q080",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the Śulba-Sūtras, a cord in the ratio 3 : 4 : 5 was used to make …",
+     "hi": "शुल्ब-सूत्रों में 3 : 4 : 5 के अनुपात वाली रस्सी से बनाया जाता था …"
+    },
+    "options": [
+     {
+      "en": "a 60° angle",
+      "hi": "60° का कोण"
+     },
+     {
+      "en": "a circle",
+      "hi": "वृत्त"
+     },
+     {
+      "en": "a parallel line",
+      "hi": "समांतर रेखा"
+     },
+     {
+      "en": "a right angle",
+      "hi": "समकोण"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That needs equal sides.",
+      "hi": "इसके लिए बराबर भुजाएँ चाहिए।"
+     },
+     {
+      "en": "A circle needs one fixed length.",
+      "hi": "वृत्त के लिए एक तय लंबाई चाहिए।"
+     },
+     {
+      "en": "Not this.",
+      "hi": "यह नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-c081",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Riya draws AB = 8 cm and constructs its perpendicular bisector with arcs of 5 cm. The arcs cross at P above AB, and the bisector meets AB at M.",
+     "hi": "Riya ने AB = 8 cm खींचा और 5 cm के चापों से उसका लंब समद्विभाजक बनाया। चाप AB के ऊपर P पर कटते हैं, और समद्विभाजक AB से M पर मिलता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is AM?",
+       "hi": "AM कितना है?"
+      },
+      "options": [
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 cm"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Half of 8.",
+        "hi": "सही। 8 का आधा।"
+       },
+       {
+        "en": "That is PA.",
+        "hi": "यह PA है।"
+       },
+       {
+        "en": "That is AB.",
+        "hi": "यह AB है।"
+       },
+       {
+        "en": "That is PM.",
+        "hi": "यह PM है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What are PA and PB?",
+       "hi": "PA और PB कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "4 cm each",
+        "hi": "हर एक 4 cm"
+       },
+       {
+        "en": "5 cm each",
+        "hi": "हर एक 5 cm"
+       },
+       {
+        "en": "5 cm and 3 cm",
+        "hi": "5 cm और 3 cm"
+       },
+       {
+        "en": "8 cm each",
+        "hi": "हर एक 8 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is AM.",
+        "hi": "यह AM है।"
+       },
+       {
+        "en": "Right. The compass opening.",
+        "hi": "सही। Compass का खुलाव।"
+       },
+       {
+        "en": "They are equal.",
+        "hi": "ये बराबर हैं।"
+       },
+       {
+        "en": "That is AB.",
+        "hi": "यह AB है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How far is P from M?",
+       "hi": "P, M से कितनी दूर है?"
+      },
+      "options": [
+       {
+        "en": "1 cm",
+        "hi": "1 cm"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 cm"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 cm"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 5 − 4.",
+        "hi": "यह 5 − 4 है।"
+       },
+       {
+        "en": "That is 5 + 4.",
+        "hi": "यह 5 + 4 है।"
+       },
+       {
+        "en": "Right. A 3, 4, 5 right triangle.",
+        "hi": "सही। 3, 4, 5 वाला समकोण त्रिभुज।"
+       },
+       {
+        "en": "That is PA.",
+        "hi": "यह PA है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-c082",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Ishaan wants floor tiles that meet at each corner with no gaps. Ishaan has regular triangles, squares, pentagons and hexagons.",
+     "hi": "Ishaan को ऐसी फ़र्श की टाइलें चाहिए जो हर कोने पर बिना जगह छोड़े मिलें। उसके पास सम त्रिभुज, वर्ग, पंचभुज और षट्भुज हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which shape can NOT be used on its own?",
+       "hi": "कौन-सी आकृति अकेले इस्तेमाल नहीं हो सकती?"
+      },
+      "options": [
+       {
+        "en": "Hexagons",
+        "hi": "षट्भुज"
+       },
+       {
+        "en": "Squares",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "Triangles",
+        "hi": "त्रिभुज"
+       },
+       {
+        "en": "Pentagons",
+        "hi": "पंचभुज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 × 120° = 360°.",
+        "hi": "3 × 120° = 360°।"
+       },
+       {
+        "en": "4 × 90° = 360°.",
+        "hi": "4 × 90° = 360°।"
+       },
+       {
+        "en": "6 × 60° = 360°.",
+        "hi": "6 × 60° = 360°।"
+       },
+       {
+        "en": "Right. 3 × 108° = 324°.",
+        "hi": "सही। 3 × 108° = 324°।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Ishaan puts 1 hexagon and 2 squares at a corner. Which tile fills the rest?",
+       "hi": "एक कोने पर 1 षट्भुज और 2 वर्ग रखे गए। बाक़ी जगह कौन-सी टाइल भरेगी?"
+      },
+      "options": [
+       {
+        "en": "One triangle (60°)",
+        "hi": "एक त्रिभुज (60°)"
+       },
+       {
+        "en": "One square",
+        "hi": "एक वर्ग"
+       },
+       {
+        "en": "One hexagon",
+        "hi": "एक षट्भुज"
+       },
+       {
+        "en": "Nothing: it is full",
+        "hi": "कुछ नहीं: भर चुका"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 120 + 180 = 300; 360 − 300 = 60.",
+        "hi": "सही। 120 + 180 = 300; 360 − 300 = 60।"
+       },
+       {
+        "en": "90° is too much.",
+        "hi": "90° बहुत ज़्यादा है।"
+       },
+       {
+        "en": "120° is too much.",
+        "hi": "120° बहुत ज़्यादा है।"
+       },
+       {
+        "en": "Only 300° is used.",
+        "hi": "सिर्फ़ 300° भरा है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-c083",
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "Kabir colours a 4 × 4 board like a chessboard and cuts out two squares that are next to each other.",
+     "hi": "Kabir ने 4 × 4 बोर्ड को शतरंज की तरह रंगा और दो पास-पास वाले वर्ग काट दिए।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many dark and light squares are left?",
+       "hi": "कितने गहरे और हल्के वर्ग बचे?"
+      },
+      "options": [
+       {
+        "en": "6 and 8",
+        "hi": "6 और 8"
+       },
+       {
+        "en": "7 and 7",
+        "hi": "7 और 7"
+       },
+       {
+        "en": "8 and 8",
+        "hi": "8 और 8"
+       },
+       {
+        "en": "7 and 9",
+        "hi": "7 और 9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That would need two of the same colour cut.",
+        "hi": "उसके लिए एक ही रंग के दो कटने चाहिए।"
+       },
+       {
+        "en": "Right. Neighbours have different colours.",
+        "hi": "सही। पड़ोसियों के रंग अलग होते हैं।"
+       },
+       {
+        "en": "Two were cut.",
+        "hi": "दो काटे गए।"
+       },
+       {
+        "en": "There are only 14 left.",
+        "hi": "सिर्फ़ 14 बचे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What does this tell you?",
+       "hi": "इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "A tiling is impossible",
+        "hi": "टाइलिंग असंभव है"
+       },
+       {
+        "en": "A tiling needs 14 dominoes",
+        "hi": "टाइलिंग में 14 डोमिनो लगेंगे"
+       },
+       {
+        "en": "The colour test does not rule out a tiling",
+        "hi": "रंग वाली जाँच टाइलिंग को नहीं रोकती"
+       },
+       {
+        "en": "Nothing at all",
+        "hi": "कुछ भी नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The counts balance.",
+        "hi": "गिनती बराबर है।"
+       },
+       {
+        "en": "14 squares need 7 dominoes.",
+        "hi": "14 वर्गों के लिए 7 डोमिनो।"
+       },
+       {
+        "en": "Right. It may be possible; try it.",
+        "hi": "सही। हो सकता है; आज़माओ।"
+       },
+       {
+        "en": "It tells that the colours balance.",
+        "hi": "यह बताता है कि रंग बराबर हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-s084",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write the steps to construct an angle of 45° using only a compass and a ruler.",
+     "hi": "सिर्फ़ compass और ruler से 45° का कोण बनाने के क़दम लिखो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Draw a line and mark a point X on it. Mark C and D on the line with XC = XD, then draw the perpendicular bisector of CD through X: this gives 90°. Then bisect the 90° angle (arc from X cutting both arms, equal arcs from those points, join X to the crossing point) to get 45°.",
+     "hi": "एक रेखा खींचकर उस पर बिंदु X लगाओ। रेखा पर C और D ऐसे लगाओ कि XC = XD, फिर X से होकर CD का लंब समद्विभाजक खींचो: इससे 90° मिलता है। फिर 90° के कोण को समद्विभाजित करो (X से चाप जो दोनों भुजाएँ काटे, उन बिंदुओं से बराबर चाप, X को कटान-बिंदु से जोड़ो) ताकि 45° मिले।"
+    },
+    "rubric": [
+     {
+      "en": "Constructs a right angle (90°).",
+      "hi": "समकोण (90°) बनाया।"
+     },
+     {
+      "en": "Bisects it with equal arcs.",
+      "hi": "बराबर चापों से उसे समद्विभाजित किया।"
+     },
+     {
+      "en": "States the result is 45°.",
+      "hi": "बताया कि नतीजा 45° है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-s085",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Explain why every point on the perpendicular bisector of AB is the same distance from A and from B.",
+     "hi": "समझाओ कि AB के लंब समद्विभाजक का हर बिंदु A और B से बराबर दूरी पर क्यों है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Take P on the bisector, meeting AB at M. AM = MB, both angles at M are 90°, and PM is common, so triangles PAM and PBM are congruent (SAS). So PA = PB.",
+     "hi": "समद्विभाजक पर P लो, जो AB से M पर मिलता है। AM = MB, M पर दोनों कोण 90°, और PM साझा, इसलिए त्रिभुज PAM और PBM सर्वांगसम हैं (SAS)। इसलिए PA = PB।"
+    },
+    "rubric": [
+     {
+      "en": "Names the equal parts: AM = MB, right angles, PM common.",
+      "hi": "बराबर हिस्से बताए: AM = MB, समकोण, PM साझा।"
+     },
+     {
+      "en": "Concludes SAS congruence, so PA = PB.",
+      "hi": "SAS सर्वांगसमता से PA = PB निकाला।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch06-s086",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Can a 5 × 6 board with one corner cut be tiled by dominoes? Give a reason.",
+     "hi": "क्या एक कोना कटा 5 × 6 बोर्ड डोमिनो से ढक सकता है? कारण बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "No. 5 × 6 = 30 squares; with one corner cut, 29 are left, an odd number. Each domino covers 2 squares, so one square would always be left over.",
+     "hi": "नहीं। 5 × 6 = 30 वर्ग; एक कोना कटने पर 29 बचते हैं, जो विषम संख्या है। हर डोमिनो 2 वर्ग ढकता है, इसलिए एक वर्ग हमेशा बचेगा।"
+    },
+    "rubric": [
+     {
+      "en": "Counts 29 squares.",
+      "hi": "29 वर्ग गिने।"
+     },
+     {
+      "en": "Says an odd number cannot be covered by pairs.",
+      "hi": "बताया कि विषम संख्या जोड़ियों से नहीं ढकती।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp2"
+ }
+}
