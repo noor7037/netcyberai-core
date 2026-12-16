@@ -41,62 +41,64 @@
   {
    "id": "c07-sanskrit-gsde1-ch06-chain",
    "topic": "6.1",
-   "template": "sequence",
+   "template": "rupa",
    "title": {
-    "en": "Antyakshari chain: last letter, first letter",
+    "en": "Antyakshari chain: last akshar, first akshar",
     "hi": "अन्त्याक्षरी की कड़ी: अंतिम अक्षर, पहला अक्षर"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "chain",
+    "lang": "sa",
+    "words": [
      {
-      "id": "gaja",
-      "text": {
-       "en": "गज (elephant) — ends in ज",
-       "hi": "गज (हाथी) — अंत में ज"
+      "w": "गज",
+      "meaning": {
+       "en": "An elephant",
+       "hi": "हाथी"
       }
      },
      {
-      "id": "jala",
-      "text": {
-       "en": "जल (water) — starts with ज, ends in ल",
-       "hi": "जल (पानी) — ज से शुरू, ल पर अंत"
+      "w": "जल",
+      "meaning": {
+       "en": "Water",
+       "hi": "पानी"
       }
      },
      {
-      "id": "lata",
-      "text": {
-       "en": "लता (creeper) — starts with ल, ends in ता",
-       "hi": "लता (बेल) — ल से शुरू, ता पर अंत"
+      "w": "लता",
+      "meaning": {
+       "en": "A creeper",
+       "hi": "बेल"
       }
      },
      {
-      "id": "tara",
-      "text": {
-       "en": "तारा (star) — starts with ता, ends in रा",
-       "hi": "तारा (तारा) — ता से शुरू, रा पर अंत"
+      "w": "तारा",
+      "meaning": {
+       "en": "A star",
+       "hi": "तारा"
       }
      },
      {
-      "id": "rama",
-      "text": {
-       "en": "राम — starts with रा, ends in म",
-       "hi": "राम — रा से शुरू, म पर अंत"
+      "w": "राम",
+      "meaning": {
+       "en": "Rama",
+       "hi": "राम"
       }
      },
      {
-      "id": "makara",
-      "text": {
-       "en": "मकर (crocodile) — starts with म, ends in र",
-       "hi": "मकर (मगरमच्छ) — म से शुरू, र पर अंत"
+      "w": "मकर",
+      "meaning": {
+       "en": "A crocodile",
+       "hi": "मगरमच्छ"
       }
      },
      {
-      "id": "ratha",
-      "text": {
-       "en": "रथ (chariot) — starts with र",
-       "hi": "रथ (रथ) — र से शुरू"
+      "w": "रथ",
+      "meaning": {
+       "en": "A chariot",
+       "hi": "रथ"
       }
      }
     ]
@@ -104,29 +106,38 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:gaja",
-     "expect": "placed:gaja",
+     "target": "word:गज",
+     "expect": "linked:गज",
      "say": {
-      "en": "Put गज first. It ends with the letter ज.",
-      "hi": "गज को पहले रखो। इसके अंत में अक्षर ज है।"
+      "en": "Start the chain with गज.",
+      "hi": "कड़ी गज से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:जल",
+     "expect": "linked:जल",
+     "say": {
+      "en": "गज ends with ज. Tap the word that starts with ज.",
+      "hi": "गज ज पर ख़त्म होता है। ज से शुरू होने वाला शब्द छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The next word must begin with the last letter of गज. Which word begins with ज?",
-      "hi": "अगला शब्द गज के अंतिम अक्षर से शुरू होना चाहिए। कौन-सा शब्द ज से शुरू होता है?"
+      "en": "जल ends with ल. Which word comes next?",
+      "hi": "जल ल पर ख़त्म होता है। अगला शब्द कौन-सा होगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "जल",
-       "hi": "जल"
+       "en": "लता",
+       "hi": "लता"
       },
       {
        "id": "b",
-       "en": "लता",
-       "hi": "लता"
+       "en": "तारा",
+       "hi": "तारा"
       },
       {
        "id": "c",
@@ -138,18 +149,54 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "word:लता",
+     "expect": "linked:लता",
      "say": {
-      "en": "Arrange the whole chain, then press Check.",
-      "hi": "पूरी कड़ी लगाओ, फिर जाँचो दबाओ।"
+      "en": "Tap लता.",
+      "hi": "लता छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:तारा",
+     "expect": "linked:तारा",
+     "say": {
+      "en": "लता ends with ता. Find the next word.",
+      "hi": "लता ता पर ख़त्म होती है। अगला शब्द ढूँढो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:राम",
+     "expect": "linked:राम",
+     "say": {
+      "en": "तारा ends with रा. Keep going.",
+      "hi": "तारा रा पर ख़त्म होता है। आगे बढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:मकर",
+     "expect": "linked:मकर",
+     "say": {
+      "en": "राम ends with म.",
+      "hi": "राम म पर ख़त्म होता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:रथ",
+     "expect": "chain-done",
+     "say": {
+      "en": "मकर ends with र. Finish the chain.",
+      "hi": "मकर र पर ख़त्म होता है। कड़ी पूरी करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In अन्त्याक्षरी the last letter of one word is the first letter of the next. गज ends in ज, so the next word is जल; जल ends in ल, so लता follows; and so on. The same game is played with verses: the last letter of one shloka starts the next.",
-      "hi": "अन्त्याक्षरी में एक शब्द का अंतिम अक्षर अगले शब्द का पहला अक्षर बनता है। गज का अंत ज है, इसलिए अगला शब्द जल; जल का अंत ल है, इसलिए लता आता है; और इसी तरह आगे। यही खेल श्लोकों से भी खेला जाता है: एक श्लोक का अंतिम अक्षर अगले श्लोक का पहला अक्षर होता है।"
+      "en": "In अन्त्याक्षरी the last akshar of one word or shloka is the first akshar of the next. An akshar is a consonant with its vowel: ता in लता, रा in तारा. In the shloka game the class does the same with whole verses.",
+      "hi": "अन्त्याक्षरी में एक शब्द या श्लोक का अंतिम अक्षर अगले का पहला अक्षर होता है। अक्षर यानी व्यंजन अपने स्वर के साथ: लता में ता, तारा में रा। श्लोकान्त्याक्षरी में कक्षा यही पूरे श्लोकों से करती है।"
      }
     },
     {
@@ -157,38 +204,83 @@
      "items": [
       {
        "q": {
-        "en": "After तारा, which word comes next in the game?",
-        "hi": "तारा के बाद खेल में कौन-सा शब्द आएगा?"
+        "en": "After मकर, the next word must start with",
+        "hi": "मकर के बाद अगला शब्द किससे शुरू होगा?"
        },
        "options": [
-        "राम",
-        "गज",
-        "जल"
+        {
+         "en": "र",
+         "hi": "र"
+        },
+        {
+         "en": "म",
+         "hi": "म"
+        },
+        {
+         "en": "क",
+         "hi": "क"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "तारा ends in रा, and राम begins with रा.",
-        "hi": "तारा का अंत रा पर है, और राम रा से शुरू होता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "गज begins with ग, which is not रा.",
-         "hi": "गज ग से शुरू होता है, रा से नहीं।"
+         "en": "म is the first akshar of मकर, not the last.",
+         "hi": "म मकर का पहला अक्षर है, अंतिम नहीं।"
         },
         {
-         "en": "जल begins with ज, which is not रा.",
-         "hi": "जल ज से शुरू होता है, रा से नहीं।"
+         "en": "क is in the middle of मकर.",
+         "hi": "क मकर के बीच में है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "म-क-र: the last akshar is र, so the next word starts with र.",
+        "hi": "म-क-र: अंतिम अक्षर र है, इसलिए अगला शब्द र से शुरू होगा।"
+       }
+      },
+      {
+       "q": {
+        "en": "How many aksharas does तारा have?",
+        "hi": "तारा में कितने अक्षर हैं?"
+       },
+       "options": [
+        {
+         "en": "Two",
+         "hi": "दो"
+        },
+        {
+         "en": "Three",
+         "hi": "तीन"
+        },
+        {
+         "en": "Four",
+         "hi": "चार"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "A vowel sign like ा joins its consonant; it is not a new akshar.",
+         "hi": "ा जैसी मात्रा अपने व्यंजन से जुड़ती है; वह नया अक्षर नहीं है।"
+        },
+        {
+         "en": "Count ता and रा: only two.",
+         "hi": "ता और रा गिनो: बस दो।"
+        }
+       ],
+       "why": {
+        "en": "तारा = ता + रा.",
+        "hi": "तारा = ता + रा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Play the chain with a friend: you say a Sanskrit word, they start with your last letter.",
-      "hi": "मित्र के साथ यह कड़ी खेलो: तुम एक संस्कृत शब्द बोलो, वह तुम्हारे अंतिम अक्षर से शुरू करे।"
+      "en": "Press Start again and try a wrong word on purpose. See why it does not link.",
+      "hi": "फिर से दबाओ और जान-बूझकर ग़लत शब्द आज़माओ। देखो वह क्यों नहीं जुड़ता।"
      }
     }
    ]
@@ -447,15 +539,6 @@
      }
     },
     {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Pick the meaning that fits.",
-      "hi": "सही अर्थ चुनो।"
-     }
-    },
-    {
      "kind": "explain",
      "say": {
       "en": "The saying compares a good-looking person without learning to किंशुक flowers: lovely to look at but with no fragrance. It teaches that real beauty of a person comes from learning and good character, not only from looks or family.",
@@ -515,89 +598,63 @@
   {
    "id": "c07-sanskrit-gsde1-ch06-words",
    "topic": "6.4",
-   "template": "match",
+   "template": "reader",
    "title": {
-    "en": "Words from the shlokas",
-    "hi": "श्लोकों के शब्द"
+    "en": "Words about people",
+    "hi": "लोगों के बारे में शब्द"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "vocab",
+    "lang": "sa",
+    "passage": {
+     "title": {
+      "en": "Good and bad ways",
+      "hi": "अच्छे और बुरे स्वभाव"
+     },
+     "lines": [
+      "खलः जनः अन्यान् पीडयति ।",
+      "सज्जनस्य शीलं सर्वत्र शोभते ।",
+      "भुवि बहवः जनाः वसन्ति ।",
+      "अलसाः जनाः भुवि भारभूताः भवन्ति ।",
+      "धीमतां वचनानि सर्वे शृण्वन्ति ।"
+     ]
+    },
+    "words": [
      {
-      "id": "khala",
-      "left": {
-       "en": "खलः",
-       "hi": "खलः"
-      },
-      "right": {
+      "w": "खलः",
+      "meaning": {
        "en": "A wicked person",
        "hi": "दुष्ट व्यक्ति"
-      },
-      "why": {
-       "en": "खलः is a bad, mean person.",
-       "hi": "खलः बुरा, दुष्ट व्यक्ति है।"
       }
      },
      {
-      "id": "sheela",
-      "left": {
-       "en": "शीलम्",
-       "hi": "शीलम्"
-      },
-      "right": {
-       "en": "Character, good conduct",
-       "hi": "चरित्र, अच्छा आचरण"
-      },
-      "why": {
-       "en": "शीलम् is the quality of a person's behaviour.",
-       "hi": "शीलम् व्यक्ति के व्यवहार की अच्छाई है।"
+      "w": "शीलं",
+      "meaning": {
+       "en": "Good character, good conduct",
+       "hi": "अच्छा स्वभाव, सदाचार"
       }
      },
      {
-      "id": "bhuvi",
-      "left": {
-       "en": "भुवि",
-       "hi": "भुवि"
-      },
-      "right": {
+      "w": "भुवि",
+      "meaning": {
        "en": "On the earth",
        "hi": "धरती पर"
-      },
-      "why": {
-       "en": "भुवि is on the earth.",
-       "hi": "भुवि का अर्थ पृथ्वी पर है।"
       }
      },
      {
-      "id": "bhara",
-      "left": {
-       "en": "भारभूताः",
-       "hi": "भारभूताः"
-      },
-      "right": {
-       "en": "A burden",
-       "hi": "बोझ बने हुए"
-      },
-      "why": {
-       "en": "भारभूताः are those who are like a heavy load on others.",
-       "hi": "भारभूताः वे हैं जो दूसरों पर बोझ जैसे हों।"
+      "w": "भारभूताः",
+      "meaning": {
+       "en": "Like a burden",
+       "hi": "बोझ जैसे"
       }
      },
      {
-      "id": "dhimat",
-      "left": {
-       "en": "धीमताम्",
-       "hi": "धीमताम्"
-      },
-      "right": {
+      "w": "धीमतां",
+      "meaning": {
        "en": "Of the wise",
        "hi": "बुद्धिमानों का"
-      },
-      "why": {
-       "en": "धीमताम् is of the intelligent ones.",
-       "hi": "धीमताम् का अर्थ बुद्धिमानों का है।"
       }
      }
     ]
@@ -605,52 +662,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:khala",
-     "expect": "matched:khala",
+     "target": "word:खलः",
+     "expect": "found:खलः",
      "say": {
-      "en": "Match खलः with its meaning.",
-      "hi": "खलः को उसके अर्थ से मिलाओ।"
+      "en": "Find खलः and tap it.",
+      "hi": "खलः ढूँढो और छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:शीलं",
+     "expect": "found:शीलं",
+     "say": {
+      "en": "Tap शीलं. Whose शीलं shines?",
+      "hi": "शीलं छुओ। किसका शील शोभा पाता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which word means on the earth?",
-      "hi": "पृथ्वी पर के लिए कौन-सा शब्द है?"
+      "en": "भू means the earth. भुवि is its सप्तमी. What does भुवि mean?",
+      "hi": "भू का अर्थ धरती है। भुवि उसकी सप्तमी है। भुवि का क्या अर्थ है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "भुवि",
-       "hi": "भुवि"
+       "en": "On the earth",
+       "hi": "धरती पर"
       },
       {
        "id": "b",
-       "en": "शीलम्",
-       "hi": "शीलम्"
+       "en": "Of the earth",
+       "hi": "धरती का"
       },
       {
        "id": "c",
-       "en": "खलः",
-       "hi": "खलः"
+       "en": "The earth itself",
+       "hi": "ख़ुद धरती"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:dhimat",
-     "expect": "all-matched",
+     "target": "word:भुवि",
+     "expect": "found:भुवि",
      "say": {
-      "en": "Match all the words.",
-      "hi": "सारे शब्द मिलाओ।"
+      "en": "Tap भुवि and check.",
+      "hi": "भुवि छुओ और जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:भारभूताः",
+     "expect": "found:भारभूताः",
+     "say": {
+      "en": "Tap भारभूताः.",
+      "hi": "भारभूताः छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:धीमतां",
+     "expect": "found:धीमतां",
+     "say": {
+      "en": "Last, tap धीमतां.",
+      "hi": "आख़िर में धीमतां छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Many Sanskrit words tell us about people and their qualities. शीलम् is good character, खलः is a mean person, and धीमताम् means of the wise. Learning these helps you understand the verses without a translation.",
-      "hi": "संस्कृत के कई शब्द लोगों और उनके गुणों के बारे में बताते हैं। शीलम् अच्छा चरित्र है, खलः दुष्ट व्यक्ति है और धीमताम् का अर्थ बुद्धिमानों का है। इन्हें सीखने से तुम श्लोकों को अनुवाद के बिना भी समझने लगोगे।"
+      "en": "These words come up in the shlokas of this lesson. भुवि is the सप्तमी of भू (on the earth); धीमताम् is the षष्ठी बहुवचन of धीमत् (of the wise). A खलः troubles others, a person with शीलम् wins respect.",
+      "hi": "ये शब्द इस पाठ के श्लोकों में आते हैं। भुवि, भू की सप्तमी है (धरती पर); धीमताम्, धीमत् की षष्ठी बहुवचन है (बुद्धिमानों का)। खलः दूसरों को सताता है, शीलम् वाला व्यक्ति सम्मान पाता है।"
      }
     },
     {
@@ -658,38 +742,83 @@
      "items": [
       {
        "q": {
-        "en": "What does शीलम् mean?",
-        "hi": "शीलम् का क्या अर्थ है?"
+        "en": "Which word is the opposite of सज्जनः (a good person)?",
+        "hi": "सज्जनः (भला व्यक्ति) का उल्टा कौन-सा शब्द है?"
        },
        "options": [
-        "Good character",
-        "A heavy load",
-        "A kind of flower"
+        {
+         "en": "खलः",
+         "hi": "खलः"
+        },
+        {
+         "en": "धीमान्",
+         "hi": "धीमान्"
+        },
+        {
+         "en": "शीलम्",
+         "hi": "शीलम्"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "शीलम् is good conduct and character.",
-        "hi": "शीलम् अच्छा आचरण और चरित्र है।"
-       },
        "wrong": [
         "",
         {
-         "en": "A heavy load is भारः.",
-         "hi": "बोझ को भारः कहते हैं।"
+         "en": "धीमान् means a wise person, which is good.",
+         "hi": "धीमान् का अर्थ बुद्धिमान है, जो अच्छा है।"
         },
         {
-         "en": "A flower in the lesson is किंशुकः.",
-         "hi": "पाठ में फूल का नाम किंशुकः है।"
+         "en": "शीलम् is good character, a quality.",
+         "hi": "शीलम् अच्छा स्वभाव है, एक गुण।"
         }
-       ]
+       ],
+       "why": {
+        "en": "खलः is a wicked person, the opposite of सज्जनः.",
+        "hi": "खलः दुष्ट व्यक्ति है, सज्जनः का उल्टा।"
+       }
+      },
+      {
+       "q": {
+        "en": "In धीमतां वचनानि, धीमताम् is in which vibhakti?",
+        "hi": "धीमतां वचनानि में धीमताम् किस विभक्ति में है?"
+       },
+       "options": [
+        {
+         "en": "षष्ठी (of)",
+         "hi": "षष्ठी (का)"
+        },
+        {
+         "en": "सप्तमी (in)",
+         "hi": "सप्तमी (में)"
+        },
+        {
+         "en": "प्रथमा (doer)",
+         "hi": "प्रथमा (कर्ता)"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सप्तमी of a word like this would end in -ति or -सु, not -ताम्.",
+         "hi": "ऐसे शब्द की सप्तमी -ति या -सु पर ख़त्म होती, -ताम् पर नहीं।"
+        },
+        {
+         "en": "The doer here is सर्वे, those who listen.",
+         "hi": "यहाँ कर्ता सर्वे है, जो सुनते हैं।"
+        }
+       ],
+       "why": {
+        "en": "-आम् is the षष्ठी बहुवचन ending: the words of the wise.",
+        "hi": "-आम् षष्ठी बहुवचन का अंत है: बुद्धिमानों के वचन।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Say a sentence in your own language using one of these words as a hint.",
-      "hi": "इनमें से किसी एक शब्द का प्रयोग करते हुए अपनी भाषा में एक वाक्य बोलो।"
+      "en": "Press Listen and tap each word as you hear it. Make your own sentence with शीलम्.",
+      "hi": "सुनो दबाओ और सुनते-सुनते हर शब्द छुओ। शीलम् से अपना एक वाक्य बनाओ।"
      }
     }
    ]

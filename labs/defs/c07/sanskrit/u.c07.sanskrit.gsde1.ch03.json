@@ -39,7 +39,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch03-names",
    "topic": "3.2",
-   "template": "sequence",
+   "template": "reader",
    "title": {
     "en": "The names of the Sun, in order",
     "hi": "सूर्य के नाम, क्रम से"
@@ -47,61 +47,79 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "vocab",
+    "lang": "sa",
+    "passage": {
+     "title": {
+      "en": "Names of the Sun",
+      "hi": "सूर्य के नाम"
+     },
+     "lines": [
+      "ॐ मित्राय नमः ।",
+      "ॐ रवये नमः ।",
+      "ॐ सूर्याय नमः ।",
+      "ॐ भानवे नमः ।",
+      "ॐ खगाय नमः ।",
+      "ॐ पूष्णे नमः ।",
+      "ॐ हिरण्यगर्भाय नमः ।",
+      "ॐ मरीचये नमः ।"
+     ]
+    },
+    "words": [
      {
-      "id": "mitra",
-      "text": {
-       "en": "ॐ मित्राय नमः",
-       "hi": "ॐ मित्राय नमः"
+      "w": "मित्राय",
+      "meaning": {
+       "en": "To Mitra, the friend of all",
+       "hi": "मित्र को, जो सबका मित्र है"
       }
      },
      {
-      "id": "ravi",
-      "text": {
-       "en": "ॐ रवये नमः",
-       "hi": "ॐ रवये नमः"
+      "w": "रवये",
+      "meaning": {
+       "en": "To Ravi, the shining one",
+       "hi": "रवि को, जो चमकता है"
       }
      },
      {
-      "id": "surya",
-      "text": {
-       "en": "ॐ सूर्याय नमः",
-       "hi": "ॐ सूर्याय नमः"
+      "w": "सूर्याय",
+      "meaning": {
+       "en": "To Surya, who sets all moving",
+       "hi": "सूर्य को, जो सबको चलने की प्रेरणा देता है"
       }
      },
      {
-      "id": "bhanu",
-      "text": {
-       "en": "ॐ भानवे नमः",
-       "hi": "ॐ भानवे नमः"
+      "w": "भानवे",
+      "meaning": {
+       "en": "To Bhanu, the bright one",
+       "hi": "भानु को, जो प्रकाशमान है"
       }
      },
      {
-      "id": "khaga",
-      "text": {
-       "en": "ॐ खगाय नमः",
-       "hi": "ॐ खगाय नमः"
+      "w": "खगाय",
+      "meaning": {
+       "en": "To Khaga, who moves in the sky",
+       "hi": "खग को, जो आकाश में चलता है"
       }
      },
      {
-      "id": "pushan",
-      "text": {
-       "en": "ॐ पूष्णे नमः",
-       "hi": "ॐ पूष्णे नमः"
+      "w": "पूष्णे",
+      "meaning": {
+       "en": "To Pushan, who nourishes all",
+       "hi": "पूषा को, जो सबका पोषण करता है"
       }
      },
      {
-      "id": "hiranya",
-      "text": {
-       "en": "ॐ हिरण्यगर्भाय नमः",
-       "hi": "ॐ हिरण्यगर्भाय नमः"
+      "w": "हिरण्यगर्भाय",
+      "meaning": {
+       "en": "To Hiranyagarbha, the golden one",
+       "hi": "हिरण्यगर्भ को, जो सोने जैसा चमकता है"
       }
      },
      {
-      "id": "marichi",
-      "text": {
-       "en": "ॐ मरीचये नमः",
-       "hi": "ॐ मरीचये नमः"
+      "w": "मरीचये",
+      "meaning": {
+       "en": "To Marichi, the one with rays",
+       "hi": "मरीचि को, जो किरणों वाला है"
       }
      }
     ]
@@ -109,52 +127,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:mitra",
-     "expect": "placed:mitra",
+     "target": "word:मित्राय",
+     "expect": "found:मित्राय",
      "say": {
-      "en": "Put the first mantra ॐ मित्राय नमः in its place.",
-      "hi": "पहला मंत्र ॐ मित्राय नमः अपनी जगह रखो।"
+      "en": "Tap the first name, मित्राय.",
+      "hi": "पहला नाम, मित्राय, छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Each Surya Namaskar begins with one mantra. How many mantras are there in all?",
-      "hi": "हर सूर्यनमस्कार से पहले एक मंत्र बोला जाता है। कुल कितने मंत्र हैं?"
+      "en": "Every line ends with नमः (salutation). The name before it changes its ending. What does the ending -आय in सूर्याय mean?",
+      "hi": "हर पंक्ति के अंत में नमः (नमस्कार) है। उससे पहले वाला नाम अपना अंत बदलता है। सूर्याय में -आय का क्या अर्थ है?"
      },
      "options": [
       {
        "id": "a",
-       "en": "Twelve",
-       "hi": "बारह"
+       "en": "to, for",
+       "hi": "को, के लिए"
       },
       {
        "id": "b",
-       "en": "Eight",
-       "hi": "आठ"
+       "en": "from",
+       "hi": "से"
       },
       {
        "id": "c",
-       "en": "Five",
-       "hi": "पाँच"
+       "en": "in",
+       "hi": "में"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "word:सूर्याय",
+     "expect": "found:सूर्याय",
      "say": {
-      "en": "Arrange these first eight in order, then press Check.",
-      "hi": "पहले आठ मंत्र क्रम से लगाओ, फिर जाँचो दबाओ।"
+      "en": "Tap सूर्याय.",
+      "hi": "सूर्याय छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:भानवे",
+     "expect": "found:भानवे",
+     "say": {
+      "en": "Tap भानवे. It ends differently: why?",
+      "hi": "भानवे छुओ। इसका अंत अलग है: क्यों?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:पूष्णे",
+     "expect": "found:पूष्णे",
+     "say": {
+      "en": "Tap पूष्णे, the name of the one who nourishes.",
+      "hi": "पूष्णे छुओ, जो पोषण करने वाले का नाम है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "There are twelve mantras, one for each asana, and they praise the Sun by twelve names. Here you arranged the first eight: मित्र, रवि, सूर्य, भानु, खग, पूषा, हिरण्यगर्भ and मरीचि. Chant them in this order while you do the asanas.",
-      "hi": "कुल बारह मंत्र हैं, हर आसन के लिए एक, और ये सूर्य के बारह नामों की स्तुति करते हैं। यहाँ तुमने पहले आठ क्रम से लगाए: मित्र, रवि, सूर्य, भानु, खग, पूषा, हिरण्यगर्भ और मरीचि। आसन करते समय इन्हें इसी क्रम में बोलो।"
+      "en": "नमः takes the चतुर्थी: \"salutation to\". A name in -अ takes -आय (मित्राय, सूर्याय, खगाय), a name in -इ takes -अये (रवये, मरीचये), a name in -उ takes -अवे (भानवे), and पूषन् gives पूष्णे.",
+      "hi": "नमः के साथ चतुर्थी आती है: \"को नमस्कार\"। अकारान्त नाम में -आय लगता है (मित्राय, सूर्याय, खगाय), इकारान्त में -अये (रवये, मरीचये), उकारान्त में -अवे (भानवे), और पूषन् से पूष्णे बनता है।"
      }
     },
     {
@@ -162,38 +198,83 @@
      "items": [
       {
        "q": {
-        "en": "Which mantra comes first?",
-        "hi": "सबसे पहला मंत्र कौन-सा है?"
+        "en": "Which vibhakti comes with नमः?",
+        "hi": "नमः के साथ कौन-सी विभक्ति आती है?"
        },
        "options": [
-        "ॐ मित्राय नमः",
-        "ॐ सूर्याय नमः",
-        "ॐ मरीचये नमः"
+        {
+         "en": "चतुर्थी",
+         "hi": "चतुर्थी"
+        },
+        {
+         "en": "द्वितीया",
+         "hi": "द्वितीया"
+        },
+        {
+         "en": "सप्तमी",
+         "hi": "सप्तमी"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "The lesson begins with ॐ मित्राय नमः.",
-        "hi": "पाठ में पहला मंत्र ॐ मित्राय नमः है।"
-       },
        "wrong": [
         "",
         {
-         "en": "ॐ सूर्याय नमः is the third one.",
-         "hi": "ॐ सूर्याय नमः तीसरा मंत्र है।"
+         "en": "द्वितीया would make the name an object; नमः needs \"to\".",
+         "hi": "द्वितीया से नाम कर्म बन जाता; नमः को \"को, के लिए\" चाहिए।"
         },
         {
-         "en": "ॐ मरीचये नमः is the eighth one.",
-         "hi": "ॐ मरीचये नमः आठवाँ मंत्र है।"
+         "en": "सप्तमी means \"in, on\"; we bow to someone, not in someone.",
+         "hi": "सप्तमी का अर्थ \"में, पर\" है; हम किसी को नमस्कार करते हैं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "नमः always takes the चतुर्थी: मित्राय नमः, रवये नमः.",
+        "hi": "नमः के साथ सदा चतुर्थी आती है: मित्राय नमः, रवये नमः।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why is it भानवे and not भानाय?",
+        "hi": "भानाय नहीं, भानवे क्यों है?"
+       },
+       "options": [
+        {
+         "en": "भानु ends in उ, and उ-words take -अवे",
+         "hi": "भानु उकारान्त है, और उकारान्त शब्द -अवे लेते हैं"
+        },
+        {
+         "en": "भानु is feminine",
+         "hi": "भानु स्त्रीलिङ्ग है"
+        },
+        {
+         "en": "It is plural",
+         "hi": "यह बहुवचन है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "भानु is masculine, like गुरु.",
+         "hi": "भानु पुंलिङ्ग है, गुरु की तरह।"
+        },
+        {
+         "en": "भानवे is one (एकवचन); the plural is भानुभ्यः.",
+         "hi": "भानवे एकवचन है; बहुवचन भानुभ्यः है।"
+        }
+       ],
+       "why": {
+        "en": "-आय is only for words in -अ. उ-words like भानु, गुरु take -अवे: भानवे, गुरवे.",
+        "hi": "-आय अकारान्त शब्दों का अंत है। भानु, गुरु जैसे उकारान्त शब्द -अवे लेते हैं: भानवे, गुरवे।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Chant the eight mantras slowly with a friend, one each, taking turns.",
-      "hi": "किसी मित्र के साथ आठों मंत्र धीरे-धीरे बारी-बारी से बोलो।"
+      "en": "Tap all the names and say each line aloud: ॐ मित्राय नमः, ॐ रवये नमः ...",
+      "hi": "सारे नाम छुओ और हर पंक्ति ज़ोर से बोलो: ॐ मित्राय नमः, ॐ रवये नमः ..."
      }
     }
    ]
@@ -201,104 +282,69 @@
   {
    "id": "c07-sanskrit-gsde1-ch03-namah",
    "topic": "3.2",
-   "template": "match",
+   "template": "rupa",
    "title": {
-    "en": "Name + नमः: the changed ending",
-    "hi": "नाम + नमः: बदला हुआ अंत"
+    "en": "Name + नमः: the चतुर्थी",
+    "hi": "नाम + नमः: चतुर्थी विभक्ति"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "mode": "shabda",
+    "lang": "sa",
+    "stems": [
      {
       "id": "mitra",
-      "left": {
-       "en": "मित्रः",
-       "hi": "मित्रः"
-      },
-      "right": {
-       "en": "ॐ मित्राय नमः",
-       "hi": "ॐ मित्राय नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: मित्रः becomes मित्राय.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: मित्रः से मित्राय बनता है।"
+      "stem": "मित्र",
+      "type": "a-m",
+      "en": "Mitra",
+      "hi": "मित्र",
+      "enPl": "Mitras",
+      "hiPl": "मित्रों",
+      "hiPlDir": "मित्र",
+      "proper": true,
+      "examples": {
+       "4-1": {
+        "sa": "ॐ मित्राय नमः ।",
+        "en": "Om, salutation to Mitra.",
+        "hi": "ॐ, मित्र को नमस्कार।"
+       }
       }
      },
      {
       "id": "ravi",
-      "left": {
-       "en": "रविः",
-       "hi": "रविः"
-      },
-      "right": {
-       "en": "ॐ रवये नमः",
-       "hi": "ॐ रवये नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: रविः becomes रवये.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: रविः से रवये बनता है।"
-      }
-     },
-     {
-      "id": "surya",
-      "left": {
-       "en": "सूर्यः",
-       "hi": "सूर्यः"
-      },
-      "right": {
-       "en": "ॐ सूर्याय नमः",
-       "hi": "ॐ सूर्याय नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: सूर्यः becomes सूर्याय.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: सूर्यः से सूर्याय बनता है।"
+      "stem": "रवि",
+      "type": "i-m",
+      "en": "Ravi",
+      "hi": "रवि",
+      "enPl": "Ravis",
+      "hiPl": "रवियों",
+      "hiPlDir": "रवि",
+      "proper": true,
+      "examples": {
+       "4-1": {
+        "sa": "ॐ रवये नमः ।",
+        "en": "Om, salutation to Ravi.",
+        "hi": "ॐ, रवि को नमस्कार।"
+       }
       }
      },
      {
       "id": "bhanu",
-      "left": {
-       "en": "भानुः",
-       "hi": "भानुः"
-      },
-      "right": {
-       "en": "ॐ भानवे नमः",
-       "hi": "ॐ भानवे नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: भानुः becomes भानवे.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: भानुः से भानवे बनता है।"
-      }
-     },
-     {
-      "id": "khaga",
-      "left": {
-       "en": "खगः",
-       "hi": "खगः"
-      },
-      "right": {
-       "en": "ॐ खगाय नमः",
-       "hi": "ॐ खगाय नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: खगः becomes खगाय.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: खगः से खगाय बनता है।"
-      }
-     },
-     {
-      "id": "pushan",
-      "left": {
-       "en": "पूषा",
-       "hi": "पूषा"
-      },
-      "right": {
-       "en": "ॐ पूष्णे नमः",
-       "hi": "ॐ पूष्णे नमः"
-      },
-      "why": {
-       "en": "The word नमः asks for the fourth-case form: पूषा becomes पूष्णे.",
-       "hi": "नमः के साथ चतुर्थी रूप आता है: पूषा से पूष्णे बनता है।"
+      "stem": "भानु",
+      "type": "u-m",
+      "en": "Bhanu",
+      "hi": "भानु",
+      "enPl": "Bhanus",
+      "hiPl": "भानुओं",
+      "hiPlDir": "भानु",
+      "proper": true,
+      "examples": {
+       "4-1": {
+        "sa": "ॐ भानवे नमः ।",
+        "en": "Om, salutation to Bhanu.",
+        "hi": "ॐ, भानु को नमस्कार।"
+       }
       }
      }
     ]
@@ -306,52 +352,88 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:mitra",
-     "expect": "matched:mitra",
+     "target": "case:4",
+     "expect": "case:4",
      "say": {
-      "en": "Match मित्रः with the form used in the mantra.",
-      "hi": "मित्रः को मंत्र में आने वाले रूप से मिलाओ।"
+      "en": "Tap the row चतुर्थी: \"for, to\".",
+      "hi": "चतुर्थी वाली पंक्ति छुओ: \"के लिए, को\"।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:4-1",
+     "expect": "formed:mitra-4-1",
+     "say": {
+      "en": "Tap चतुर्थी, one. This is the form used with नमः.",
+      "hi": "चतुर्थी, एकवचन छुओ। नमः के साथ यही रूप आता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "With the word नमः (salutation) the name changes its ending. मित्रः becomes:",
-      "hi": "नमः के साथ नाम का अंत बदल जाता है। मित्रः का रूप बनता है:"
+      "en": "मित्र gives मित्राय. रवि ends in इ. What will \"to Ravi\" be?",
+      "hi": "मित्र से मित्राय बना। रवि इकारान्त है। \"रवि को\" क्या होगा?"
      },
      "options": [
       {
        "id": "a",
-       "en": "मित्राय",
-       "hi": "मित्राय"
+       "en": "रवये",
+       "hi": "रवये"
       },
       {
        "id": "b",
-       "en": "मित्रम्",
-       "hi": "मित्रम्"
+       "en": "रविाय",
+       "hi": "रविाय"
       },
       {
        "id": "c",
-       "en": "मित्रेण",
-       "hi": "मित्रेण"
+       "en": "रविम्",
+       "hi": "रविम्"
       }
      ],
      "answer": "a"
     },
     {
      "kind": "do",
-     "target": "left:pushan",
-     "expect": "all-matched",
+     "target": "stem:ravi",
+     "expect": "stem:ravi",
      "say": {
-      "en": "Match the rest of the names.",
-      "hi": "बाकी नाम भी मिलाओ।"
+      "en": "Switch the table to रवि.",
+      "hi": "तालिका को रवि पर बदलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:4-1",
+     "expect": "formed:ravi-4-1",
+     "say": {
+      "en": "Tap चतुर्थी, one, and check your guess.",
+      "hi": "चतुर्थी, एकवचन छुओ और अपना अनुमान जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stem:bhanu",
+     "expect": "stem:bhanu",
+     "say": {
+      "en": "Now pick भानु.",
+      "hi": "अब भानु चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cell:4-1",
+     "expect": "formed:bhanu-4-1",
+     "say": {
+      "en": "Tap चतुर्थी, one: \"to Bhanu\".",
+      "hi": "चतुर्थी, एकवचन छुओ: \"भानु को\"।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "When we bow to someone, we say नमः and put the name in the fourth case (चतुर्थी), the case of for or to. So मित्रः becomes मित्राय, रविः becomes रवये and सूर्यः becomes सूर्याय. Watch the endings -आय and -ए.",
-      "hi": "जब हम किसी को प्रणाम करते हैं तो नमः के साथ नाम चतुर्थी विभक्ति में आता है, यानी के लिए या को वाली विभक्ति। इसलिए मित्रः से मित्राय, रविः से रवये और सूर्यः से सूर्याय बनता है। अंत में -आय और -ए पर ध्यान दो।"
+      "en": "The ending of the चतुर्थी depends on the last vowel of the word: -अ takes -आय (मित्राय), -इ takes -अये (रवये), -उ takes -अवे (भानवे). That is why one mantra says मित्राय नमः and another रवये नमः.",
+      "hi": "चतुर्थी का अंत शब्द के आख़िरी स्वर पर निर्भर है: अकारान्त में -आय (मित्राय), इकारान्त में -अये (रवये), उकारान्त में -अवे (भानवे)। इसीलिए एक मंत्र में मित्राय नमः और दूसरे में रवये नमः है।"
      }
     },
     {
@@ -359,38 +441,83 @@
      "items": [
       {
        "q": {
-        "en": "How do we say salutation to the Sun (सूर्यः)?",
-        "hi": "सूर्य को प्रणाम कैसे कहते हैं?"
+        "en": "\"To the teacher\" (गुरु, like भानु) is",
+        "hi": "\"गुरु को\" (गुरु, भानु जैसा) है"
        },
        "options": [
-        "सूर्याय नमः",
-        "सूर्यः नमः",
-        "सूर्यम् नमः"
+        {
+         "en": "गुरवे",
+         "hi": "गुरवे"
+        },
+        {
+         "en": "गुराय",
+         "hi": "गुराय"
+        },
+        {
+         "en": "गुरुम्",
+         "hi": "गुरुम्"
+        }
        ],
        "answer": 0,
-       "why": {
-        "en": "नमः takes the fourth case, so सूर्यः becomes सूर्याय.",
-        "hi": "नमः चतुर्थी माँगता है, इसलिए सूर्यः से सूर्याय बनता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "सूर्यः नमः keeps the name unchanged, which is not the rule.",
-         "hi": "सूर्यः नमः में नाम बदला नहीं है, यह नियम नहीं है।"
+         "en": "-आय is for words in -अ; गुरु ends in उ.",
+         "hi": "-आय अकारान्त शब्दों के लिए है; गुरु उकारान्त है।"
         },
         {
-         "en": "सूर्यम् is the object form, not the one used with नमः.",
-         "hi": "सूर्यम् कर्म वाला रूप है, नमः के साथ यह नहीं आता।"
+         "en": "गुरुम् is the object form, द्वितीया.",
+         "hi": "गुरुम् द्वितीया का रूप है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "गुरु ends in उ like भानु, so it takes -अवे: गुरवे.",
+        "hi": "गुरु भानु की तरह उकारान्त है, इसलिए -अवे: गुरवे।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which name has the चतुर्थी of an इ-word?",
+        "hi": "किस नाम में इकारान्त शब्द की चतुर्थी है?"
+       },
+       "options": [
+        {
+         "en": "मरीचये",
+         "hi": "मरीचये"
+        },
+        {
+         "en": "खगाय",
+         "hi": "खगाय"
+        },
+        {
+         "en": "भानवे",
+         "hi": "भानवे"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "खगाय comes from खग, a word in -अ.",
+         "hi": "खगाय अकारान्त खग से बना है।"
+        },
+        {
+         "en": "भानवे comes from भानु, a word in -उ.",
+         "hi": "भानवे उकारान्त भानु से बना है।"
+        }
+       ],
+       "why": {
+        "en": "मरीचि ends in इ like रवि, so it gives मरीचये.",
+        "hi": "मरीचि रवि की तरह इकारान्त है, इसलिए मरीचये।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Say नमः with your own name changed in the same way, for example ॐ रामाय नमः.",
-      "hi": "अपने किसी प्रिय नाम के साथ इसी तरह नमः बोलो, जैसे ॐ रामाय नमः।"
+      "en": "Tap the other rows for मित्र, रवि and भानु and see how each family changes.",
+      "hi": "मित्र, रवि और भानु की दूसरी पंक्तियाँ भी छुओ और देखो हर परिवार कैसे बदलता है।"
      }
     }
    ]
@@ -417,7 +544,7 @@
       "प्रातः उद्याने जनाः योगासनानि कुर्वन्ति ।",
       "सूर्यनमस्कारे द्वादश आसनानि भवन्ति ।",
       "नित्यं सूर्यनमस्कारं कुर्वन्तः जनाः स्वस्थाः भवन्ति ।",
-      "तेषां बलं तेजः प्रज्ञा च वर्धते ।",
+      "तेषां बलं तेजः प्रज्ञा च वर्धन्ते ।",
       "शरीरं स्वस्थं मनः च स्वस्थं भवति ।"
      ]
     },
@@ -517,15 +644,6 @@
      "say": {
       "en": "Now find the word for wisdom, प्रज्ञा.",
       "hi": "अब बुद्धि वाला शब्द प्रज्ञा ढूँढो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Pick the meaning that fits the word.",
-      "hi": "शब्द का सही अर्थ चुनो।"
      }
     },
     {
