@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ASSISTANTS } from '@/lib/mcp/assistant-names';
+import { sameInkOnBothSides } from '@/lib/family/day-text';
 import { fill, type Words } from '@/lib/family/fill';
 import { errorWords, familyApi } from '../client';
 import { Named } from './Named';
@@ -16,7 +17,7 @@ export function FamilyAssistantsSection({ w, address, open, grants: first, names
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
-  const day = (iso: string) => new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  const day = (iso: string) => sameInkOnBothSides(new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }));
   const disconnect = async (grantId: string) => {
     setBusy(grantId);
     const r = await familyApi<{ grants: FamilyGrantView[] }>('/api/family/assistants', 'POST', { action: 'disconnect', grantId });
