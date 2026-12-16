@@ -6,8 +6,7 @@ import { REFUSAL_MESSAGE, dailyRequestsLeft, prepareModeration } from '@/lib/ai/
 import { tutorTurn } from '@/lib/ai/agents/orchestrator';
 import { activeChild, boardNameOf, listChildren, type FamilyChild } from '@/lib/family/children';
 import { requestSchoolBooks, requestStudyBrain } from '@/lib/family/school';
-import { dailyBrain } from '@/lib/family/daily-brain';
-import { listPriorities } from '@/lib/family/study-priorities';
+import { coachBrain } from '@/lib/family/coach/pack';
 import { consentState } from '@/lib/family/consent';
 import { FamilySessionRevokedError, withFamilyContext, withFamilyGate, familyClaims } from '@/lib/family/db';
 import { familyModuleOn } from '@/lib/family/flags';
@@ -355,17 +354,8 @@ export async function POST(req: NextRequest) {
           }
           const account = await accountSummary(db, session.accountId);
           // Slice 3 (docs/48): the Student Daily Brain: the school's day (read above) and the parent's study priorities.
-          let brain: string | null = null;
-          if (target!.kind === 'question') {
-            const priorities = await listPriorities(db, session.accountId, child.childId);
-            const titles = new Map<string, string>();
-            for (const p of priorities) {
-              if (!p.topicKey || titles.has(p.topicKey)) continue;
-              const line = await syllabusLine(db, child, { kind: 'topic', key: p.topicKey }).catch(() => null);
-              if (line?.topicEn) titles.set(p.topicKey, line.topicEn);
-            }
-            brain = dailyBrain({ school: schoolDay, priorities, topicTitle: (k) => titles.get(k) ?? null });
-          }
+          // docs/51 C1: the coach's brain, the same one the live voice is given (voice/call/token).
+          const brain = target!.kind === 'question' ? (await coachBrain(db, session.accountId, child, schoolDay)).brain : null;
           return prepareResolve(
             db,
             {
