@@ -8,7 +8,7 @@ import { requestSchoolBooks } from '@/lib/family/school';
 import { classSubjects } from '@/lib/family/catalog';
 import { syllabusBoardOf } from '@/lib/family/children';
 import { classText, fill } from '@/lib/family/fill';
-import { quizCards } from '@/lib/family/quiz';
+import { servedQuizCards } from '@/lib/family/quiz-served';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { indiaDate } from '@/lib/time/india';
 import { t, type MessageKey } from '@/lib/i18n';
@@ -27,7 +27,7 @@ export default async function FamilyQuizzesPage({ searchParams }: { searchParams
   const subjects = await familyPageRead(page, (db) => classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }));
   const subject = subjects.find((s) => s === searchParams.subject);
   if (!subject) redirect('/family/study');
-  const cards = await familyPageRead(page, (db) => quizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { subject, all: true }));
+  const cards = await familyPageRead(page, (db) => servedQuizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { subject, all: true }));
   const name = t(lang, `fam.subject.${subject}` as MessageKey);
   const schoolBooks = await requestSchoolBooks(familyClaims(page.session), child.childId);
   const book = bookFor({ board: syllabusBoardOf(child), classLevel: child.classLevel, subject, schoolBooks });

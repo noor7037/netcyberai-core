@@ -33,7 +33,8 @@ import { SchoolSyllabus } from '@/components/family/SchoolSyllabus';
 import { QuizBadge } from '@/components/family/QuizBadge';
 import { StudySearch } from '@/components/family/StudySearch';
 import { SEARCH_KEYS } from '@/lib/family/search-words';
-import { quizCards, waitingBySubject } from '@/lib/family/quiz';
+import { waitingBySubject } from '@/lib/family/quiz';
+import { servedQuizCards } from '@/lib/family/quiz-served';
 import { TonightPractice } from '@/components/family/TonightPractice';
 import { TEST_LIST_KEYS, TestList } from '@/components/family/school-test/TestList';
 import { childOnlineTests } from '@/lib/family/online-tests';
@@ -132,7 +133,7 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
   const worksheets = access.open && switchOn(switches, 'worksheets');
   const tone = subject;
   // W22-S1: the quizzes waiting in each subject (never taken, or a review due), shown as a badge on the subject's chip.
-  const waiting = waitingBySubject(await familyPageRead(page, (db) => quizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { all: true })));
+  const waiting = waitingBySubject(await familyPageRead(page, (db) => servedQuizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { all: true })));
 
   const readerHref = (key: string) => `/family/study/chapter/${encodeURIComponent(key)}`;
   const readerLabel = t(lang, 'fam.study.openChapter');
