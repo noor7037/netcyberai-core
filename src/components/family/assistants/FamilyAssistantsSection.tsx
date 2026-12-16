@@ -14,10 +14,8 @@ export function FamilyAssistantsSection({ w, address, open, grants, names, lang 
   const day = (iso: string) => sameInkOnBothSides(new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }));
   const rows = grants.map((g) => ({ ...g, lastUsedDay: g.lastUsedAt ? day(g.lastUsedAt) : null, untilDay: day(g.expiresAt) }));
   return (
-    <section data-family-assistants aria-labelledby="fam-mcp" className="fam-card flex flex-col gap-4 bg-white p-4">
-      <h2 id="fam-mcp" className="text-base font-extrabold text-ink">
-        {w['fam.mcp.title']}
-      </h2>
+    <section data-family-assistants aria-label={w['fam.mcp.title']} className="fam-card flex flex-col gap-4 bg-white p-4">
+      {/* The page's own header carries the title (parent/assistants). */}
       <p className="text-sm text-slate">{w['fam.mcp.lead']}</p>
       {!open ? (
         <p className="text-sm font-semibold text-ink">{w['fam.mcp.off']}</p>
