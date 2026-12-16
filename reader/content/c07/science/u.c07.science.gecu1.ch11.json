@@ -1,0 +1,4953 @@
+{
+ "chapter_key": "u.c07.science.gecu1.ch11",
+ "class": 7,
+ "subject_id": "science",
+ "book": "gecu1",
+ "number": 11,
+ "title": {
+  "en": "Light: Shadows and Reflections",
+  "hi": "प्रकाश: छाया और परावर्तन"
+ },
+ "big_idea": {
+  "en": "Light travels in straight lines, which makes shadows and pinhole images, and it bounces off mirrors, which gives reflections and tools like the periscope.",
+  "hi": "रोशनी सीधी लाइनों में चलती है, जिससे छाया और pinhole प्रतिबिंब बनते हैं, और आईनों से लौटती है, जिससे प्रतिबिंब और periscope जैसे औज़ार बनते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Sort luminous and non-luminous objects.",
+   "hi": "Luminous और non-luminous चीज़ें बाँटना।"
+  },
+  {
+   "en": "Classify materials by how much light they let through.",
+   "hi": "चीज़ों को इस हिसाब से बाँटना कि कितनी रोशनी पार जाने देती हैं।"
+  },
+  {
+   "en": "Explain shadows and the pinhole camera.",
+   "hi": "छाया और pinhole camera समझाना।"
+  },
+  {
+   "en": "Describe images in a plane mirror and how a periscope works.",
+   "hi": "समतल आईने के प्रतिबिंब और periscope का काम बताना।"
+  }
+ ],
+ "minutes": 64,
+ "hook": {
+  "scene": {
+   "en": "Zoya is at the back of a crowd at a parade. She holds up a cardboard tube with two little mirrors in it and sees the elephants clearly.",
+   "hi": "ज़ोया एक परेड में भीड़ के पीछे है। वो दो छोटे आईनों वाली गत्ते की नली ऊपर उठाती है और हाथी साफ़ देखती है।"
+  },
+  "question": {
+   "en": "How can she see over the crowd if light only travels in straight lines?",
+   "hi": "अगर रोशनी सिर्फ़ सीधी लाइनों में चलती है, तो वो भीड़ के पार कैसे देख पाती है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Where does light come from?",
+    "hi": "रोशनी कहाँ से आती है?"
+   },
+   "short": {
+    "en": "Sources of light",
+    "hi": "रोशनी के स्रोत"
+   },
+   "minutes": 12,
+   "ncert": [
+    "11.1",
+    "11.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Sort objects into luminous and non-luminous.",
+     "hi": "चीज़ों को luminous और non-luminous में बाँटना।"
+    },
+    {
+     "en": "Show that light travels in a straight line.",
+     "hi": "दिखाना कि रोशनी सीधी लाइन में चलती है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "luminous",
+     "hi": "luminous",
+     "gloss": {
+      "en": "giving out its own light, like the Sun or a bulb",
+      "hi": "अपनी रोशनी ख़ुद देने वाला, जैसे सूरज या बल्ब। हिंदी किताब में: दीप्त"
+     }
+    },
+    {
+     "en": "non-luminous",
+     "hi": "non-luminous",
+     "gloss": {
+      "en": "not giving out its own light; seen only when light falls on it",
+      "hi": "अपनी रोशनी न देने वाला; तभी दिखता है जब उस पर रोशनी पड़े। हिंदी किताब में: अदीप्त"
+     }
+    },
+    {
+     "en": "ray",
+     "hi": "ray",
+     "gloss": {
+      "en": "a line with an arrow that shows the path light takes",
+      "hi": "तीर वाली लाइन जो रोशनी का रास्ता दिखाती है। हिंदी किताब में: किरण"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch11-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From earlier classes: we see things because...",
+       "hi": "पिछली कक्षाओं से: हम चीज़ें देख पाते हैं क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "light from them reaches our eyes",
+        "hi": "उनसे रोशनी हमारी आँखों तक आती है"
+       },
+       {
+        "en": "our eyes send out rays",
+        "hi": "हमारी आँखें किरणें भेजती हैं"
+       },
+       {
+        "en": "things make sound",
+        "hi": "चीज़ें आवाज़ करती हैं"
+       },
+       {
+        "en": "air carries pictures",
+        "hi": "हवा तस्वीरें लाती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Earlier classes",
+      "hi": "पिछली कक्षाएँ"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Makers of light and borrowers of light",
+      "hi": "रोशनी बनाने वाले और रोशनी उधार लेने वाले"
+     },
+     "plain": {
+      "en": "Some things make their own light: the Sun, a candle flame, a glowing bulb, a firefly. These are luminous. Most things, like a book, the Moon or your face, make no light. They are non-luminous; we see them only because light bounces off them into our eyes.",
+      "hi": "कुछ चीज़ें अपनी रोशनी ख़ुद बनाती हैं: सूरज, मोमबत्ती की लौ, जलता बल्ब, जुगनू। ये luminous हैं। ज़्यादातर चीज़ें, जैसे किताब, चाँद या तुम्हारा चेहरा, रोशनी नहीं बनातीं। ये non-luminous हैं; हम इन्हें तभी देखते हैं जब इनसे टकराकर रोशनी हमारी आँखों में आती है।"
+     },
+     "body": [
+      {
+       "en": "The Moon looks bright, but it only reflects sunlight. It is non-luminous.",
+       "hi": "चाँद चमकीला दिखता है, पर वो सिर्फ़ सूरज की रोशनी लौटाता है। वो non-luminous है।"
+      },
+      {
+       "en": "Make a hole in the centre of three cards. Line them up in front of a candle. You see the flame only when all holes are in a straight line.",
+       "hi": "तीन कार्ड के बीच में छेद करो। उन्हें मोमबत्ती के सामने कतार में रखो। लौ तभी दिखती है जब सारे छेद एक सीधी लाइन में हों।"
+      },
+      {
+       "en": "Move one card a little, and the flame disappears. Light does not bend around the card.",
+       "hi": "एक कार्ड को थोड़ा हिलाओ, और लौ ग़ायब। रोशनी कार्ड के चारों ओर मुड़ती नहीं।"
+      },
+      {
+       "en": "We draw the path of light as a ray: a straight line with an arrow.",
+       "hi": "रोशनी का रास्ता हम ray से दिखाते हैं: तीर वाली सीधी लाइन।"
+      },
+      {
+       "en": "Safety: never look straight at the Sun, even for a moment.",
+       "hi": "सुरक्षा: सूरज को सीधे कभी मत देखो, एक पल के लिए भी नहीं।"
+      }
+     ],
+     "board": {
+      "en": "Luminous things make light; light travels in straight lines.",
+      "hi": "Luminous चीज़ें रोशनी बनाती हैं; रोशनी सीधी लाइनों में चलती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Light makers and straight paths",
+      "hi": "रोशनी बनाने वाले और सीधे रास्ते"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.s7k1-r{stroke-dasharray:6 6;animation:s7k1-k 1.2s linear infinite}@keyframes s7k1-k{to{stroke-dashoffset:-12}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><g font-size=\"12\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"20\" font-weight=\"bold\" fill=\"#1C1B1A\" font-size=\"13\"/><circle cx=\"50\" cy=\"66\" r=\"18\" fill=\"#FFD23F\"/><text data-t=\"a\" x=\"50\" y=\"104\" fill=\"#C2410C\" font-weight=\"bold\"/><rect x=\"100\" y=\"52\" width=\"20\" height=\"30\" rx=\"4\" fill=\"#FFD23F\" stroke=\"#B45309\"/><text data-t=\"b\" x=\"110\" y=\"104\" fill=\"#C2410C\" font-weight=\"bold\"/><circle cx=\"250\" cy=\"66\" r=\"16\" fill=\"#E7E1D6\" stroke=\"#94A3B8\"/><text data-t=\"c\" x=\"250\" y=\"104\" fill=\"#4B5563\" font-weight=\"bold\"/><rect x=\"296\" y=\"52\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"d\" x=\"316\" y=\"104\" fill=\"#4B5563\" font-weight=\"bold\"/><rect x=\"20\" y=\"120\" width=\"160\" height=\"24\" rx=\"6\" fill=\"#FBF1D3\"/><text data-t=\"lum\" x=\"100\" y=\"137\" fill=\"#C2410C\"/><rect x=\"190\" y=\"120\" width=\"160\" height=\"24\" rx=\"6\" fill=\"#E7E1D6\"/><text data-t=\"non\" x=\"270\" y=\"137\" fill=\"#4B5563\"/><circle cx=\"40\" cy=\"200\" r=\"10\" fill=\"#FFD23F\"/><rect x=\"110\" y=\"180\" width=\"8\" height=\"40\" fill=\"#C8A26B\"/><rect x=\"190\" y=\"180\" width=\"8\" height=\"40\" fill=\"#C8A26B\"/><rect x=\"270\" y=\"180\" width=\"8\" height=\"40\" fill=\"#C8A26B\"/><circle cx=\"114\" cy=\"200\" r=\"3\" fill=\"#FFFDF9\"/><circle cx=\"194\" cy=\"200\" r=\"3\" fill=\"#FFFDF9\"/><circle cx=\"274\" cy=\"200\" r=\"3\" fill=\"#FFFDF9\"/><line x1=\"50\" y1=\"200\" x2=\"330\" y2=\"200\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"s7k1-r\"/><circle cx=\"336\" cy=\"200\" r=\"8\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\"/><circle cx=\"336\" cy=\"200\" r=\"3\" fill=\"#1C1B1A\"/><text data-t=\"e\" x=\"190\" y=\"238\" fill=\"#1C1B1A\"/><rect x=\"8\" y=\"252\" width=\"344\" height=\"40\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k\" x=\"180\" y=\"277\" font-weight=\"bold\" fill=\"#0F766E\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Which objects make light?",
+       "hi": "कौन-सी चीज़ें रोशनी बनाती हैं?"
+      },
+      "a": {
+       "en": "Sun",
+       "hi": "सूरज"
+      },
+      "b": {
+       "en": "torch",
+       "hi": "टॉर्च"
+      },
+      "c": {
+       "en": "Moon",
+       "hi": "चाँद"
+      },
+      "d": {
+       "en": "book",
+       "hi": "किताब"
+      },
+      "lum": {
+       "en": "luminous: own light",
+       "hi": "luminous: अपनी रोशनी"
+      },
+      "non": {
+       "en": "non-luminous: borrowed light",
+       "hi": "non-luminous: उधार की रोशनी"
+      },
+      "e": {
+       "en": "a ray passes only when the holes line up",
+       "hi": "छेद एक लाइन में हों, तभी ray गुज़रती है"
+      },
+      "k": {
+       "en": "Light travels in a straight line",
+       "hi": "रोशनी सीधी लाइन में चलती है"
+      }
+     },
+     "caption": {
+      "en": "The Sun and a torch are luminous; the Moon and a book are non-luminous. Light passes through three holes only when they are in a line.",
+      "hi": "सूरज और टॉर्च luminous हैं; चाँद और किताब non-luminous। रोशनी तीन छेदों से तभी गुज़रती है जब वो एक लाइन में हों।"
+     },
+     "alt": {
+      "en": "Top row: a yellow Sun and a torch labelled luminous, own light; a pale Moon and a blue book labelled non-luminous, borrowed light. Below, a small flame on the left, three brown cards with holes, and an eye on the right. An orange dashed ray runs straight through all three holes to the eye. Caption: a ray passes only when the holes line up. Green box: light travels in a straight line.",
+      "hi": "ऊपर की कतार: पीला सूरज और टॉर्च, लेबल luminous, अपनी रोशनी; हल्का चाँद और नीली किताब, लेबल non-luminous, उधार की रोशनी। नीचे बाईं तरफ़ छोटी लौ, छेद वाले तीन भूरे कार्ड, और दाईं तरफ़ एक आँख। एक नारंगी टूटी लाइन वाली ray तीनों छेदों से सीधी आँख तक जाती है। कैप्शन: छेद एक लाइन में हों, तभी ray गुज़रती है। हरा बॉक्स: रोशनी सीधी लाइन में चलती है।"
+     },
+     "notice": [
+      {
+       "en": "The Moon is in the non-luminous group.",
+       "hi": "चाँद non-luminous समूह में है।"
+      },
+      {
+       "en": "The ray is a straight line, not a curve.",
+       "hi": "Ray सीधी लाइन है, घुमावदार नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-luminous",
+     "before": {
+      "en": "Sort ten objects: does each make its own light?",
+      "hi": "दस चीज़ें बाँटो: क्या हर एक अपनी रोशनी बनाती है?"
+     },
+     "after": {
+      "en": "Sun, flame, bulb and firefly were luminous; the rest, Moon included, were not.",
+      "hi": "सूरज, लौ, बल्ब और जुगनू luminous निकले; बाक़ी, चाँद समेत, नहीं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-straight-line",
+     "before": {
+      "en": "Line up three cards with holes in front of a candle, then nudge one.",
+      "hi": "मोमबत्ती के सामने छेद वाले तीन कार्ड कतार में रखो, फिर एक को खिसकाओ।"
+     },
+     "after": {
+      "en": "The flame showed only when all holes were in one straight line.",
+      "hi": "लौ तभी दिखी जब सारे छेद एक सीधी लाइन में थे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Why can you hear a friend behind a wall but not see them?",
+      "hi": "दीवार के पीछे दोस्त की आवाज़ सुनाई देती है पर वो दिखता क्यों नहीं?"
+     },
+     "steps": [
+      {
+       "en": "To see your friend, light from them must reach your eyes.",
+       "hi": "दोस्त को देखने के लिए उससे रोशनी तुम्हारी आँखों तक आनी चाहिए।"
+      },
+      {
+       "en": "Light travels in straight lines, and the wall is in the way.",
+       "hi": "रोशनी सीधी लाइनों में चलती है, और दीवार बीच में है।"
+      },
+      {
+       "en": "Sound can spread around the wall, but light cannot bend around it.",
+       "hi": "आवाज़ दीवार के आस-पास फैल सकती है, पर रोशनी उसके आस-पास मुड़ नहीं सकती।"
+      }
+     ],
+     "answer": {
+      "en": "Light travels in straight lines and cannot get around the wall.",
+      "hi": "रोशनी सीधी लाइनों में चलती है और दीवार के पार नहीं जा पाती।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Diya looks through a straight pipe at a bulb, then bends the pipe.",
+       "hi": "दीया एक सीधे पाइप से बल्ब देखती है, फिर पाइप मोड़ देती है।"
+      },
+      "shown": [
+       {
+        "en": "Light cannot follow the bend.",
+        "hi": "रोशनी मोड़ के साथ नहीं चल सकती।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch11-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What does she see through the bent pipe?",
+        "hi": "मुड़े पाइप से उसे क्या दिखता है?"
+       },
+       "options": [
+        {
+         "en": "A brighter bulb",
+         "hi": "और चमकीला बल्ब"
+        },
+        {
+         "en": "Nothing of the bulb",
+         "hi": "बल्ब बिल्कुल नहीं"
+        },
+        {
+         "en": "Two bulbs",
+         "hi": "दो बल्ब"
+        },
+        {
+         "en": "A bent bulb",
+         "hi": "मुड़ा बल्ब"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch11-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The Moon is non-luminous because it...",
+       "hi": "चाँद non-luminous है क्योंकि वो..."
+      },
+      "options": [
+       {
+        "en": "is too small",
+        "hi": "बहुत छोटा है"
+       },
+       {
+        "en": "is cold",
+        "hi": "ठंडा है"
+       },
+       {
+        "en": "only reflects sunlight",
+        "hi": "सिर्फ़ सूरज की रोशनी लौटाता है"
+       },
+       {
+        "en": "is far away",
+        "hi": "दूर है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Does the Moon make light or send light back?",
+      "hi": "चाँद रोशनी बनाता है या लौटाता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The Moon is a source of light, like the Sun.",
+      "hi": "चाँद सूरज की तरह रोशनी का स्रोत है।"
+     },
+     "right": {
+      "en": "The Moon makes no light. It shines because sunlight falls on it and bounces back.",
+      "hi": "चाँद रोशनी नहीं बनाता। वो इसलिए चमकता है क्योंकि सूरज की रोशनी उस पर पड़कर लौटती है।"
+     },
+     "why": {
+      "en": "Bright is not the same as luminous.",
+      "hi": "चमकीला होना luminous होने जैसा नहीं है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Luminous objects give out their own light.",
+       "hi": "Luminous चीज़ें अपनी रोशनी देती हैं।"
+      },
+      {
+       "en": "Non-luminous objects are seen by the light they reflect.",
+       "hi": "Non-luminous चीज़ें लौटाई गई रोशनी से दिखती हैं।"
+      },
+      {
+       "en": "Light travels in a straight line, shown by a ray.",
+       "hi": "रोशनी सीधी लाइन में चलती है, जिसे ray दिखाती है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch11-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is luminous?",
+       "hi": "कौन luminous है?"
+      },
+      "options": [
+       {
+        "en": "The Moon",
+        "hi": "चाँद"
+       },
+       {
+        "en": "A mirror",
+        "hi": "आईना"
+       },
+       {
+        "en": "A book",
+        "hi": "किताब"
+       },
+       {
+        "en": "A candle flame",
+        "hi": "मोमबत्ती की लौ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A ray of light is drawn as...",
+       "hi": "रोशनी की ray बनाई जाती है..."
+      },
+      "options": [
+       {
+        "en": "a straight line with an arrow",
+        "hi": "तीर वाली सीधी लाइन"
+       },
+       {
+        "en": "a wavy circle",
+        "hi": "लहरदार गोला"
+       },
+       {
+        "en": "a dotted square",
+        "hi": "बिंदुओं वाला वर्ग"
+       },
+       {
+        "en": "a curved arrow",
+        "hi": "घुमावदार तीर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q006",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is non-luminous?",
+       "hi": "कौन non-luminous है?"
+      },
+      "options": [
+       {
+        "en": "The Sun",
+        "hi": "सूरज"
+       },
+       {
+        "en": "Your shirt",
+        "hi": "तुम्हारी कमीज़"
+       },
+       {
+        "en": "A glowing bulb",
+        "hi": "जलता बल्ब"
+       },
+       {
+        "en": "A firefly",
+        "hi": "जुगनू"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the three-card test, the flame disappears when one card moves. This shows light...",
+       "hi": "तीन कार्ड के test में एक कार्ड हिलाने पर लौ ग़ायब होती है। इससे पता चलता है कि रोशनी..."
+      },
+      "options": [
+       {
+        "en": "bends easily",
+        "hi": "आसानी से मुड़ती है"
+       },
+       {
+        "en": "needs air",
+        "hi": "को हवा चाहिए"
+       },
+       {
+        "en": "travels in a straight line",
+        "hi": "सीधी लाइन में चलती है"
+       },
+       {
+        "en": "is very slow",
+        "hi": "बहुत धीमी है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "We see a book on the table because...",
+       "hi": "हमें मेज़ पर किताब दिखती है क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "it glows",
+        "hi": "वो चमकती है"
+       },
+       {
+        "en": "our eyes light it up",
+        "hi": "हमारी आँखें उसे रोशन करती हैं"
+       },
+       {
+        "en": "it is warm",
+        "hi": "वो गर्म है"
+       },
+       {
+        "en": "light bounces off it into our eyes",
+        "hi": "उससे टकराकर रोशनी हमारी आँखों में आती है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A firefly glows at night. It is...",
+       "hi": "जुगनू रात में चमकता है। वो है..."
+      },
+      "options": [
+       {
+        "en": "luminous",
+        "hi": "luminous"
+       },
+       {
+        "en": "non-luminous",
+        "hi": "non-luminous"
+       },
+       {
+        "en": "a mirror",
+        "hi": "आईना"
+       },
+       {
+        "en": "a shadow",
+        "hi": "छाया"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In a dark room with no light at all, you cannot see a white wall. Why?",
+       "hi": "बिल्कुल अंधेरे कमरे में तुम्हें सफ़ेद दीवार नहीं दिखती। क्यों?"
+      },
+      "options": [
+       {
+        "en": "White walls are luminous",
+        "hi": "सफ़ेद दीवारें luminous होती हैं"
+       },
+       {
+        "en": "No light falls on it to bounce into your eyes",
+        "hi": "उस पर रोशनी नहीं पड़ती जो लौटकर आँखों तक आए"
+       },
+       {
+        "en": "Your eyes are closed by the dark",
+        "hi": "अंधेरा आँखें बंद कर देता है"
+       },
+       {
+        "en": "Walls absorb sound",
+        "hi": "दीवारें आवाज़ सोखती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ishaan says, \"The Moon is luminous because it is the brightest thing at night.\" Is he right?",
+       "hi": "ईशान कहता है, \"चाँद luminous है क्योंकि वो रात में सबसे चमकीला है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; bright means luminous",
+        "hi": "हाँ; चमकीला मतलब luminous"
+       },
+       {
+        "en": "No; the Moon is never bright",
+        "hi": "नहीं; चाँद कभी चमकीला नहीं होता"
+       },
+       {
+        "en": "No; it is bright only because it reflects sunlight",
+        "hi": "नहीं; वो सिर्फ़ सूरज की रोशनी लौटाने से चमकीला है"
+       },
+       {
+        "en": "Yes; it makes moonlight",
+        "hi": "हाँ; वो चाँदनी बनाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Glass, paper and wood",
+    "hi": "काँच, काग़ज़ और लकड़ी"
+   },
+   "short": {
+    "en": "Transparent, translucent, opaque",
+    "hi": "Transparent, translucent, opaque"
+   },
+   "minutes": 12,
+   "ncert": [
+    "11.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Sort materials as transparent, translucent or opaque.",
+     "hi": "चीज़ों को transparent, translucent या opaque में बाँटना।"
+    },
+    {
+     "en": "Give an everyday use for each kind.",
+     "hi": "हर तरह का रोज़ का एक इस्तेमाल बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "transparent",
+     "hi": "transparent",
+     "gloss": {
+      "en": "lets almost all light pass through, so you can see clearly through it",
+      "hi": "लगभग सारी रोशनी आर-पार जाने देता है, तो उसके पार साफ़ दिखता है। हिंदी किताब में: पारदर्शी"
+     }
+    },
+    {
+     "en": "translucent",
+     "hi": "translucent",
+     "gloss": {
+      "en": "lets some light pass through, so things look blurred",
+      "hi": "कुछ रोशनी आर-पार जाने देता है, तो चीज़ें धुँधली दिखती हैं। हिंदी किताब में: पारभासी"
+     }
+    },
+    {
+     "en": "opaque",
+     "hi": "opaque",
+     "gloss": {
+      "en": "lets no light pass through",
+      "hi": "कोई रोशनी आर-पार नहीं जाने देता। हिंदी किताब में: अपारदर्शी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch11-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: light travels in...",
+       "hi": "पिछले टॉपिक से: रोशनी चलती है..."
+      },
+      "options": [
+       {
+        "en": "circles",
+        "hi": "गोलों में"
+       },
+       {
+        "en": "zigzags only",
+        "hi": "सिर्फ़ टेढ़े-मेढ़े"
+       },
+       {
+        "en": "waves of water",
+        "hi": "पानी की लहरों में"
+       },
+       {
+        "en": "straight lines",
+        "hi": "सीधी लाइनों में"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "How much light gets through?",
+      "hi": "कितनी रोशनी पार जाती है?"
+     },
+     "plain": {
+      "en": "Shine a torch at different things. Some let all the light through, some let a little through, and some stop it completely.",
+      "hi": "अलग-अलग चीज़ों पर टॉर्च डालो। कुछ सारी रोशनी जाने देती हैं, कुछ थोड़ी, और कुछ उसे पूरी तरह रोक देती हैं।"
+     },
+     "body": [
+      {
+       "en": "Transparent: clear glass, clean water, clear plastic. You can see clearly through them.",
+       "hi": "Transparent: साफ़ काँच, साफ़ पानी, साफ़ plastic। इनके पार साफ़ दिखता है।"
+      },
+      {
+       "en": "Translucent: butter paper, frosted glass, thin cloth, oily paper. Light gets through, but shapes look blurred.",
+       "hi": "Translucent: butter paper, धुँधला काँच, पतला कपड़ा, तेल लगा काग़ज़। रोशनी जाती है, पर आकार धुँधले दिखते हैं।"
+      },
+      {
+       "en": "Opaque: wood, metal, cardboard, a brick. No light gets through.",
+       "hi": "Opaque: लकड़ी, धातु, गत्ता, ईंट। कोई रोशनी नहीं जाती।"
+      },
+      {
+       "en": "Uses: windows are transparent to let light in; bathroom glass is translucent for privacy with light; doors are opaque.",
+       "hi": "इस्तेमाल: खिड़कियाँ transparent ताकि रोशनी आए; बाथरूम का काँच translucent ताकि रोशनी आए पर पर्दा रहे; दरवाज़े opaque।"
+      },
+      {
+       "en": "A paper becomes translucent when oil soaks into it.",
+       "hi": "तेल सोखने पर काग़ज़ translucent हो जाता है।"
+      }
+     ],
+     "board": {
+      "en": "Transparent lets all light through, translucent some, opaque none.",
+      "hi": "Transparent सारी रोशनी जाने देता है, translucent कुछ, opaque बिल्कुल नहीं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A torch through three sheets",
+      "hi": "तीन चादरों से टॉर्च"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 290\"><style>.s7k2-b{animation:s7k2-k 2s ease-in-out infinite alternate}@keyframes s7k2-k{0%{opacity:.4}100%{opacity:1}}</style><rect width=\"360\" height=\"290\" fill=\"#FFFDF9\"/><g font-size=\"12\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"20\" font-weight=\"bold\" fill=\"#1C1B1A\" font-size=\"13\"/><g class=\"s7k2-b\"><path d=\"M20 70 L80 60 L80 220 L20 210 Z\" fill=\"#FFD23F\" opacity=\".6\"/></g><rect x=\"100\" y=\"60\" width=\"10\" height=\"140\" fill=\"#7DD3FC\" opacity=\".5\" stroke=\"#0369A1\"/><line x1=\"80\" y1=\"100\" x2=\"140\" y2=\"100\" stroke=\"#E8702A\" stroke-width=\"3\"/><rect x=\"190\" y=\"60\" width=\"10\" height=\"140\" fill=\"#E7E1D6\" stroke=\"#94A3B8\"/><line x1=\"80\" y1=\"130\" x2=\"230\" y2=\"130\" stroke=\"#E8702A\" stroke-width=\"3\" opacity=\".9\"/><line x1=\"200\" y1=\"130\" x2=\"230\" y2=\"126\" stroke=\"#E8702A\" stroke-width=\"1\" opacity=\".5\"/><line x1=\"200\" y1=\"130\" x2=\"230\" y2=\"136\" stroke=\"#E8702A\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"280\" y=\"60\" width=\"10\" height=\"140\" fill=\"#B45309\"/><line x1=\"80\" y1=\"160\" x2=\"280\" y2=\"160\" stroke=\"#E8702A\" stroke-width=\"3\"/><text data-t=\"a\" x=\"105\" y=\"220\" font-weight=\"bold\" fill=\"#0369A1\"/><text data-t=\"a2\" x=\"105\" y=\"236\" fill=\"#4B5563\"/><text data-t=\"b\" x=\"195\" y=\"220\" font-weight=\"bold\" fill=\"#4B5563\"/><text data-t=\"b2\" x=\"195\" y=\"236\" fill=\"#4B5563\"/><text data-t=\"c\" x=\"285\" y=\"220\" font-weight=\"bold\" fill=\"#B45309\"/><text data-t=\"c2\" x=\"285\" y=\"236\" fill=\"#4B5563\"/><rect x=\"8\" y=\"248\" width=\"344\" height=\"36\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k\" x=\"180\" y=\"271\" font-weight=\"bold\" fill=\"#C2410C\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "How much light passes through?",
+       "hi": "कितनी रोशनी पार जाती है?"
+      },
+      "a": {
+       "en": "transparent",
+       "hi": "transparent"
+      },
+      "a2": {
+       "en": "clear glass",
+       "hi": "साफ़ काँच"
+      },
+      "b": {
+       "en": "translucent",
+       "hi": "translucent"
+      },
+      "b2": {
+       "en": "butter paper",
+       "hi": "butter paper"
+      },
+      "c": {
+       "en": "opaque",
+       "hi": "opaque"
+      },
+      "c2": {
+       "en": "wood",
+       "hi": "लकड़ी"
+      },
+      "k": {
+       "en": "all light, some light, no light",
+       "hi": "सारी रोशनी, कुछ रोशनी, कोई रोशनी नहीं"
+      }
+     },
+     "caption": {
+      "en": "A beam passes fully through glass, partly and scattered through butter paper, and not at all through wood.",
+      "hi": "Beam काँच से पूरी, butter paper से थोड़ी और बिखरकर, और लकड़ी से बिल्कुल नहीं गुज़रती।"
+     },
+     "alt": {
+      "en": "A yellow torch beam on the left pulses gently. Three orange rays go right. The top ray crosses a pale blue glass sheet and continues. The middle ray crosses a beige paper sheet and spreads into faint thin rays. The bottom ray stops at a brown wooden sheet. Labels: transparent, clear glass; translucent, butter paper; opaque, wood. Yellow box: all light, some light, no light.",
+      "hi": "बाईं तरफ़ पीली टॉर्च की beam धीरे-धीरे चमकती है। तीन नारंगी किरणें दाईं ओर जाती हैं। ऊपर वाली हल्के नीले काँच को पार करके आगे जाती है। बीच वाली हल्के भूरे काग़ज़ को पार करके हल्की पतली किरणों में बिखर जाती है। नीचे वाली भूरी लकड़ी पर रुक जाती है। लेबल: transparent, साफ़ काँच; translucent, butter paper; opaque, लकड़ी। पीला बॉक्स: सारी रोशनी, कुछ रोशनी, कोई रोशनी नहीं।"
+     },
+     "notice": [
+      {
+       "en": "The middle ray gets through but spreads out.",
+       "hi": "बीच की किरण जाती है पर फैल जाती है।"
+      },
+      {
+       "en": "Nothing passes beyond the wood.",
+       "hi": "लकड़ी के पार कुछ नहीं जाता।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-materials",
+     "before": {
+      "en": "Shine a torch through each object and drop it in the right box.",
+      "hi": "हर चीज़ पर टॉर्च डालो और उसे सही डिब्बे में रखो।"
+     },
+     "after": {
+      "en": "Glass and water were transparent, butter paper translucent, wood and steel opaque.",
+      "hi": "काँच और पानी transparent, butter paper translucent, लकड़ी और steel opaque निकले।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Tara wants light in her bathroom without people seeing in. Which glass should she choose?",
+      "hi": "तारा बाथरूम में रोशनी चाहती है पर कोई अंदर न देख पाए। कौन-सा काँच चुने?"
+     },
+     "steps": [
+      {
+       "en": "She needs light to come in, so not opaque.",
+       "hi": "रोशनी अंदर आनी चाहिए, तो opaque नहीं।"
+      },
+      {
+       "en": "She does not want a clear view, so not transparent.",
+       "hi": "साफ़ दिखना नहीं चाहिए, तो transparent नहीं।"
+      },
+      {
+       "en": "Translucent glass lets light in but blurs shapes.",
+       "hi": "Translucent काँच रोशनी आने देता है पर आकार धुँधले करता है।"
+      }
+     ],
+     "answer": {
+      "en": "Translucent (frosted) glass.",
+      "hi": "Translucent (धुँधला) काँच।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Kabir rubs a drop of oil on a sheet of white paper and holds it up to a window.",
+       "hi": "Kabir सफ़ेद काग़ज़ पर तेल की एक बूँद रगड़कर उसे खिड़की की तरफ़ करता है।"
+      },
+      "shown": [
+       {
+        "en": "Compare the oily patch with the dry paper.",
+        "hi": "तेल वाले हिस्से की सूखे काग़ज़ से तुलना करो।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch11-q013",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "How does the oily patch look?",
+        "hi": "तेल वाला हिस्सा कैसा दिखता है?"
+       },
+       "options": [
+        {
+         "en": "Brighter; it is now translucent",
+         "hi": "ज़्यादा चमकीला; अब translucent है"
+        },
+        {
+         "en": "Darker; it is now opaque",
+         "hi": "ज़्यादा गहरा; अब opaque है"
+        },
+        {
+         "en": "Exactly the same",
+         "hi": "बिल्कुल वैसा ही"
+        },
+        {
+         "en": "It glows in the dark",
+         "hi": "अंधेरे में चमकता है"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch11-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A steel plate is...",
+       "hi": "Steel की प्लेट है..."
+      },
+      "options": [
+       {
+        "en": "transparent",
+        "hi": "transparent"
+       },
+       {
+        "en": "opaque",
+        "hi": "opaque"
+       },
+       {
+        "en": "translucent",
+        "hi": "translucent"
+       },
+       {
+        "en": "luminous",
+        "hi": "luminous"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Can you see a torch through a steel plate?",
+      "hi": "क्या steel की प्लेट के पार टॉर्च दिखती है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Translucent means the same as transparent.",
+      "hi": "Translucent और transparent एक ही हैं।"
+     },
+     "right": {
+      "en": "Translucent lets only some light through, so you cannot see clearly. Transparent lets almost all through.",
+      "hi": "Translucent सिर्फ़ कुछ रोशनी जाने देता है, तो साफ़ नहीं दिखता। Transparent लगभग सारी जाने देता है।"
+     },
+     "why": {
+      "en": "Look through it: clear means transparent, blurred means translucent.",
+      "hi": "उसके पार देखो: साफ़ मतलब transparent, धुँधला मतलब translucent।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Transparent: almost all light passes, clear view.",
+       "hi": "Transparent: लगभग सारी रोशनी जाती है, साफ़ दिखता है।"
+      },
+      {
+       "en": "Translucent: some light passes, blurred view.",
+       "hi": "Translucent: कुछ रोशनी जाती है, धुँधला दिखता है।"
+      },
+      {
+       "en": "Opaque: no light passes.",
+       "hi": "Opaque: कोई रोशनी नहीं जाती।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch11-q015",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Clear glass is...",
+       "hi": "साफ़ काँच है..."
+      },
+      "options": [
+       {
+        "en": "opaque",
+        "hi": "opaque"
+       },
+       {
+        "en": "translucent",
+        "hi": "translucent"
+       },
+       {
+        "en": "transparent",
+        "hi": "transparent"
+       },
+       {
+        "en": "luminous",
+        "hi": "luminous"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q016",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Butter paper is...",
+       "hi": "Butter paper है..."
+      },
+      "options": [
+       {
+        "en": "transparent",
+        "hi": "transparent"
+       },
+       {
+        "en": "opaque",
+        "hi": "opaque"
+       },
+       {
+        "en": "luminous",
+        "hi": "luminous"
+       },
+       {
+        "en": "translucent",
+        "hi": "translucent"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q017",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A brick is...",
+       "hi": "ईंट है..."
+      },
+      "options": [
+       {
+        "en": "opaque",
+        "hi": "opaque"
+       },
+       {
+        "en": "transparent",
+        "hi": "transparent"
+       },
+       {
+        "en": "translucent",
+        "hi": "translucent"
+       },
+       {
+        "en": "a source of light",
+        "hi": "रोशनी का स्रोत"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Through a translucent sheet, objects look...",
+       "hi": "Translucent चादर के पार चीज़ें दिखती हैं..."
+      },
+      "options": [
+       {
+        "en": "sharp and clear",
+        "hi": "तेज़ और साफ़"
+       },
+       {
+        "en": "blurred",
+        "hi": "धुँधली"
+       },
+       {
+        "en": "not at all",
+        "hi": "बिल्कुल नहीं"
+       },
+       {
+        "en": "upside down",
+        "hi": "उल्टी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why are windows made of transparent glass?",
+       "hi": "खिड़कियाँ transparent काँच की क्यों बनती हैं?"
+      },
+      "options": [
+       {
+        "en": "To block all light",
+        "hi": "सारी रोशनी रोकने के लिए"
+       },
+       {
+        "en": "To make rooms dark",
+        "hi": "कमरे अंधेरे करने के लिए"
+       },
+       {
+        "en": "To let light in and give a clear view",
+        "hi": "रोशनी आने और साफ़ दिखने के लिए"
+       },
+       {
+        "en": "To glow at night",
+        "hi": "रात में चमकने के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which would you use to make a shadow on a wall?",
+       "hi": "दीवार पर छाया बनाने के लिए क्या इस्तेमाल करोगे?"
+      },
+      "options": [
+       {
+        "en": "A clear plastic sheet",
+        "hi": "साफ़ plastic की चादर"
+       },
+       {
+        "en": "A glass of water",
+        "hi": "पानी का गिलास"
+       },
+       {
+        "en": "A clean window pane",
+        "hi": "साफ़ खिड़की का शीशा"
+       },
+       {
+        "en": "A cardboard cut-out",
+        "hi": "गत्ते का कटा आकार"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Plain paper is opaque-ish, but oily paper lets more light through. What did the oil change?",
+       "hi": "सादा काग़ज़ लगभग opaque है, पर तेल लगा काग़ज़ ज़्यादा रोशनी जाने देता है। तेल ने क्या बदला?"
+      },
+      "options": [
+       {
+        "en": "It made the paper translucent",
+        "hi": "काग़ज़ को translucent बना दिया"
+       },
+       {
+        "en": "It made the paper luminous",
+        "hi": "काग़ज़ को luminous बना दिया"
+       },
+       {
+        "en": "It made the paper heavier only",
+        "hi": "सिर्फ़ काग़ज़ भारी किया"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Zoya says, \"Muddy water is as transparent as clean water.\" Is she right?",
+       "hi": "ज़ोया कहती है, \"मटमैला पानी साफ़ पानी जितना transparent है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; all water is the same",
+        "hi": "हाँ; सारा पानी एक जैसा है"
+       },
+       {
+        "en": "No; muddy water is translucent or opaque",
+        "hi": "नहीं; मटमैला पानी translucent या opaque है"
+       },
+       {
+        "en": "No; clean water is opaque",
+        "hi": "नहीं; साफ़ पानी opaque है"
+       },
+       {
+        "en": "Yes; mud is transparent",
+        "hi": "हाँ; मिट्टी transparent है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Shadows and the pinhole camera",
+    "hi": "छाया और pinhole camera"
+   },
+   "short": {
+    "en": "Shadows and pinhole camera",
+    "hi": "छाया और pinhole camera"
+   },
+   "minutes": 14,
+   "ncert": [
+    "11.4",
+    "11.7"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain how a shadow forms and what changes its size.",
+     "hi": "समझाना कि छाया कैसे बनती है और उसका आकार क्या बदलता है।"
+    },
+    {
+     "en": "Explain why a pinhole camera shows an upside-down image.",
+     "hi": "समझाना कि pinhole camera उल्टा प्रतिबिंब क्यों दिखाता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "shadow",
+     "hi": "shadow",
+     "gloss": {
+      "en": "a dark area formed when an opaque object blocks light",
+      "hi": "गहरा हिस्सा जो तब बनता है जब opaque चीज़ रोशनी रोकती है। हिंदी किताब में: छाया"
+     }
+    },
+    {
+     "en": "screen",
+     "hi": "screen",
+     "gloss": {
+      "en": "a surface, like a wall or white sheet, on which a shadow or image is seen",
+      "hi": "सतह, जैसे दीवार या सफ़ेद चादर, जिस पर छाया या प्रतिबिंब दिखता है। हिंदी किताब में: पर्दा"
+     }
+    },
+    {
+     "en": "pinhole camera",
+     "hi": "pinhole camera",
+     "gloss": {
+      "en": "a closed box with a tiny hole that makes an upside-down image on a screen",
+      "hi": "छोटे छेद वाला बंद डिब्बा जो पर्दे पर उल्टा प्रतिबिंब बनाता है। हिंदी किताब में: सूची छिद्र कैमरा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch11-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: which kind of object stops all light?",
+       "hi": "पिछले टॉपिक से: कौन-सी चीज़ सारी रोशनी रोकती है?"
+      },
+      "options": [
+       {
+        "en": "Transparent",
+        "hi": "Transparent"
+       },
+       {
+        "en": "Translucent",
+        "hi": "Translucent"
+       },
+       {
+        "en": "Opaque",
+        "hi": "Opaque"
+       },
+       {
+        "en": "Luminous",
+        "hi": "Luminous"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At a birthday party, Aman makes a dog, a bird and a deer on the wall using only his hands and a torch.",
+      "hi": "एक birthday party में अमन सिर्फ़ हाथों और टॉर्च से दीवार पर कुत्ता, चिड़िया और हिरन बनाता है।"
+     },
+     "question": {
+      "en": "How do his hands make animals appear on the wall?",
+      "hi": "उसके हाथ दीवार पर जानवर कैसे दिखा देते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Blocked light makes shapes",
+      "hi": "रुकी रोशनी आकार बनाती है"
+     },
+     "plain": {
+      "en": "A shadow needs three things: a source of light, an opaque object, and a screen. Light travels straight, so the object blocks it and leaves a dark area of the same outline on the screen.",
+      "hi": "छाया के लिए तीन चीज़ें चाहिए: रोशनी का स्रोत, opaque चीज़, और screen। रोशनी सीधी चलती है, तो चीज़ उसे रोकती है और screen पर उसी रूपरेखा का गहरा हिस्सा छोड़ती है।"
+     },
+     "body": [
+      {
+       "en": "Move the object closer to the torch: the shadow grows bigger.",
+       "hi": "चीज़ को टॉर्च के पास ले जाओ: छाया बड़ी होती है।"
+      },
+      {
+       "en": "Move it closer to the screen: the shadow becomes smaller and sharper.",
+       "hi": "Screen के पास ले जाओ: छाया छोटी और तेज़ होती है।"
+      },
+      {
+       "en": "A shadow is always dark, whatever the colour of the object. It shows the outline, not the colour.",
+       "hi": "छाया हमेशा गहरी होती है, चीज़ का रंग कुछ भी हो। वो रूपरेखा दिखाती है, रंग नहीं।"
+      },
+      {
+       "en": "Pinhole camera: a box with a tiny hole on one side and a butter paper screen on the other.",
+       "hi": "Pinhole camera: एक डिब्बा जिसके एक तरफ़ छोटा छेद और दूसरी तरफ़ butter paper का screen।"
+      },
+      {
+       "en": "Light from the top of a tree goes straight through the hole and lands low on the screen; light from the bottom lands high. So the image is upside down.",
+       "hi": "पेड़ के ऊपरी हिस्से की रोशनी सीधी छेद से जाकर screen पर नीचे पड़ती है; निचले हिस्से की ऊपर। इसलिए प्रतिबिंब उल्टा बनता है।"
+      },
+      {
+       "en": "It is also flipped left to right, and it shows true colours, unlike a shadow.",
+       "hi": "ये बाएँ-दाएँ भी पलटा होता है, और छाया के उलट असली रंग दिखाता है।"
+      }
+     ],
+     "board": {
+      "en": "Shadows and pinhole images both happen because light travels in straight lines.",
+      "hi": "छाया और pinhole प्रतिबिंब दोनों इसलिए बनते हैं क्योंकि रोशनी सीधी लाइनों में चलती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Shadow and pinhole camera",
+      "hi": "छाया और pinhole camera"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 310\"><style>.s7k3-o{animation:s7k3-k 4s ease-in-out infinite alternate}@keyframes s7k3-k{0%{transform:translateX(0)}100%{transform:translateX(40px)}}</style><rect width=\"360\" height=\"310\" fill=\"#FFFDF9\"/><g font-size=\"12\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"20\" font-weight=\"bold\" fill=\"#1C1B1A\" font-size=\"13\"/><circle cx=\"30\" cy=\"90\" r=\"10\" fill=\"#FFD23F\"/><g class=\"s7k3-o\"><rect x=\"100\" y=\"76\" width=\"16\" height=\"28\" fill=\"#B45309\"/></g><line x1=\"30\" y1=\"90\" x2=\"200\" y2=\"40\" stroke=\"#E8702A\" stroke-dasharray=\"4 3\"/><line x1=\"30\" y1=\"90\" x2=\"200\" y2=\"140\" stroke=\"#E8702A\" stroke-dasharray=\"4 3\"/><rect x=\"200\" y=\"40\" width=\"8\" height=\"100\" fill=\"#E7E1D6\"/><rect x=\"200\" y=\"62\" width=\"8\" height=\"56\" fill=\"#1C1B1A\"/><text data-t=\"s\" x=\"30\" y=\"122\" fill=\"#C2410C\"/><text data-t=\"o\" x=\"108\" y=\"126\" fill=\"#B45309\"/><text data-t=\"sh\" x=\"250\" y=\"94\" fill=\"#1C1B1A\" font-weight=\"bold\"/><text data-t=\"sc\" x=\"250\" y=\"112\" fill=\"#4B5563\"/><line x1=\"8\" y1=\"160\" x2=\"352\" y2=\"160\" stroke=\"#E7E1D6\"/><path d=\"M30 190 L30 250 L46 220 Z\" fill=\"#22C55E\"/><rect x=\"150\" y=\"180\" width=\"80\" height=\"80\" fill=\"#E7E1D6\" stroke=\"#1C1B1A\"/><circle cx=\"150\" cy=\"220\" r=\"3\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\"/><line x1=\"30\" y1=\"190\" x2=\"230\" y2=\"250\" stroke=\"#E8702A\"/><line x1=\"30\" y1=\"250\" x2=\"230\" y2=\"190\" stroke=\"#E8702A\"/><path d=\"M230 250 L230 190 L218 220 Z\" fill=\"#22C55E\" opacity=\".7\"/><text data-t=\"p\" x=\"190\" y=\"276\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"p2\" x=\"190\" y=\"292\" fill=\"#4B5563\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Straight light makes shadows and images",
+       "hi": "सीधी रोशनी छाया और प्रतिबिंब बनाती है"
+      },
+      "s": {
+       "en": "source",
+       "hi": "स्रोत"
+      },
+      "o": {
+       "en": "object",
+       "hi": "चीज़"
+      },
+      "sh": {
+       "en": "shadow",
+       "hi": "shadow"
+      },
+      "sc": {
+       "en": "on the screen",
+       "hi": "screen पर"
+      },
+      "p": {
+       "en": "pinhole camera",
+       "hi": "pinhole camera"
+      },
+      "p2": {
+       "en": "image is upside down",
+       "hi": "प्रतिबिंब उल्टा है"
+      }
+     },
+     "caption": {
+      "en": "Top: a block between a lamp and a screen casts a shadow that grows as the block moves toward the lamp. Bottom: rays cross at the pinhole and form an upside-down tree.",
+      "hi": "ऊपर: लैंप और screen के बीच का ब्लॉक छाया बनाता है जो ब्लॉक के लैंप की ओर जाने पर बड़ी होती है। नीचे: किरणें छेद पर एक-दूसरे को काटती हैं और उल्टा पेड़ बनाती हैं।"
+     },
+     "alt": {
+      "en": "Top half: a yellow lamp on the left, a brown block that slides back and forth, two dashed orange rays, and a pale screen with a black patch labelled shadow, on the screen. Bottom half: a green tree pointing up on the left, a box with a tiny hole, two orange rays crossing at the hole, and the same green tree pointing down on the far side. Labels: pinhole camera, image is upside down.",
+      "hi": "ऊपरी आधा: बाईं तरफ़ पीला लैंप, आगे-पीछे खिसकता भूरा ब्लॉक, दो टूटी नारंगी किरणें, और हल्का screen जिस पर काला हिस्सा, लेबल shadow, screen पर। निचला आधा: बाईं तरफ़ ऊपर की ओर हरा पेड़, छोटे छेद वाला डिब्बा, छेद पर एक-दूसरे को काटती दो नारंगी किरणें, और दूसरी तरफ़ वही हरा पेड़ नीचे की ओर। लेबल: pinhole camera, प्रतिबिंब उल्टा है।"
+     },
+     "notice": [
+      {
+       "en": "The two rays cross exactly at the pinhole.",
+       "hi": "दोनों किरणें ठीक छेद पर एक-दूसरे को काटती हैं।"
+      },
+      {
+       "en": "Watch the shadow size as the block slides.",
+       "hi": "ब्लॉक खिसकने पर छाया का आकार देखो।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-shadow",
+     "before": {
+      "en": "Slide the object between the torch and the screen and watch the shadow size.",
+      "hi": "चीज़ को टॉर्च और screen के बीच खिसकाओ और छाया का आकार देखो।"
+     },
+     "after": {
+      "en": "Near the torch the shadow was large; near the screen it was small and sharp.",
+      "hi": "टॉर्च के पास छाया बड़ी थी; screen के पास छोटी और तेज़।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-pinhole",
+     "before": {
+      "en": "Point a pinhole camera at a candle and look at the screen.",
+      "hi": "Pinhole camera को मोमबत्ती की तरफ़ करो और screen देखो।"
+     },
+     "after": {
+      "en": "The flame appeared upside down on the screen.",
+      "hi": "Screen पर लौ उल्टी दिखी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Your shadow at noon is short, but in the evening it is very long. Why?",
+      "hi": "दोपहर में तुम्हारी छाया छोटी होती है, पर शाम को बहुत लंबी। क्यों?"
+     },
+     "steps": [
+      {
+       "en": "At noon the Sun is high overhead.",
+       "hi": "दोपहर में सूरज सिर के ऊपर ऊँचा होता है।"
+      },
+      {
+       "en": "Rays come down steeply, so your body blocks only a small patch of ground.",
+       "hi": "किरणें सीधी नीचे आती हैं, तो शरीर ज़मीन का छोटा हिस्सा रोकता है।"
+      },
+      {
+       "en": "In the evening the Sun is low, rays come sideways, and the blocked area stretches far.",
+       "hi": "शाम को सूरज नीचा होता है, किरणें तिरछी आती हैं, और रुका हिस्सा दूर तक फैलता है।"
+      }
+     ],
+     "answer": {
+      "en": "Because the Sun is high at noon and low in the evening.",
+      "hi": "क्योंकि दोपहर में सूरज ऊँचा और शाम को नीचा होता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Meher holds a red ball and then a blue ball in front of a torch.",
+       "hi": "मेहर टॉर्च के सामने पहले लाल गेंद और फिर नीली गेंद पकड़ती है।"
+      },
+      "shown": [
+       {
+        "en": "A shadow shows only the outline.",
+        "hi": "छाया सिर्फ़ रूपरेखा दिखाती है।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch11-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What colour are the two shadows?",
+        "hi": "दोनों छायाएँ किस रंग की हैं?"
+       },
+       "options": [
+        {
+         "en": "Red and blue",
+         "hi": "लाल और नीली"
+        },
+        {
+         "en": "Both white",
+         "hi": "दोनों सफ़ेद"
+        },
+        {
+         "en": "Red only",
+         "hi": "सिर्फ़ लाल"
+        },
+        {
+         "en": "Both dark",
+         "hi": "दोनों गहरी"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch11-q025",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The image in a pinhole camera is upside down because...",
+       "hi": "Pinhole camera का प्रतिबिंब उल्टा होता है क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "rays travel straight and cross at the hole",
+        "hi": "किरणें सीधी चलती हैं और छेद पर एक-दूसरे को काटती हैं"
+       },
+       {
+        "en": "the box is upside down",
+        "hi": "डिब्बा उल्टा है"
+       },
+       {
+        "en": "the screen is curved",
+        "hi": "screen घुमावदार है"
+       },
+       {
+        "en": "light bends at the hole",
+        "hi": "रोशनी छेद पर मुड़ती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Follow the ray from the top of the tree.",
+      "hi": "पेड़ के ऊपर से आने वाली किरण को ध्यान से देखो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A shadow has the same colour as the object.",
+      "hi": "छाया का रंग चीज़ जैसा होता है।"
+     },
+     "right": {
+      "en": "A shadow is always dark. It is a place where light is missing, not a coloured picture.",
+      "hi": "छाया हमेशा गहरी होती है। वो रोशनी न होने की जगह है, रंगीन तस्वीर नहीं।"
+     },
+     "why": {
+      "en": "Shadow shows shape only; a pinhole image shows colour.",
+      "hi": "छाया सिर्फ़ आकार दिखाती है; pinhole प्रतिबिंब रंग दिखाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A shadow needs a light source, an opaque object and a screen.",
+       "hi": "छाया के लिए रोशनी का स्रोत, opaque चीज़ और screen चाहिए।"
+      },
+      {
+       "en": "Object near the source: bigger shadow.",
+       "hi": "चीज़ स्रोत के पास: बड़ी छाया।"
+      },
+      {
+       "en": "Shadows are always dark and show only the outline.",
+       "hi": "छाया हमेशा गहरी होती है और सिर्फ़ रूपरेखा दिखाती है।"
+      },
+      {
+       "en": "A pinhole camera gives an upside-down image in true colours.",
+       "hi": "Pinhole camera असली रंगों में उल्टा प्रतिबिंब देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Aman's hands are opaque. They block the torch light, and because light travels in straight lines, the blocked area on the wall has the outline of his hands: a dog, a bird or a deer.",
+      "hi": "अमन के हाथ opaque हैं। वो टॉर्च की रोशनी रोकते हैं, और रोशनी सीधी लाइनों में चलती है, इसलिए दीवार पर रुके हिस्से की रूपरेखा उसके हाथों जैसी बनती है: कुत्ता, चिड़िया या हिरन।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch11-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To form a shadow, you need...",
+       "hi": "छाया बनाने के लिए चाहिए..."
+      },
+      "options": [
+       {
+        "en": "only a mirror",
+        "hi": "सिर्फ़ आईना"
+       },
+       {
+        "en": "a light source, an opaque object and a screen",
+        "hi": "रोशनी का स्रोत, opaque चीज़ और screen"
+       },
+       {
+        "en": "a transparent object",
+        "hi": "transparent चीज़"
+       },
+       {
+        "en": "darkness only",
+        "hi": "सिर्फ़ अंधेरा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q027",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The image in a pinhole camera is...",
+       "hi": "Pinhole camera का प्रतिबिंब है..."
+      },
+      "options": [
+       {
+        "en": "the right way up",
+        "hi": "सीधा"
+       },
+       {
+        "en": "always black",
+        "hi": "हमेशा काला"
+       },
+       {
+        "en": "upside down",
+        "hi": "उल्टा"
+       },
+       {
+        "en": "invisible",
+        "hi": "अदृश्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q028",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The colour of a shadow is...",
+       "hi": "छाया का रंग है..."
+      },
+      "options": [
+       {
+        "en": "the colour of the object",
+        "hi": "चीज़ का रंग"
+       },
+       {
+        "en": "always white",
+        "hi": "हमेशा सफ़ेद"
+       },
+       {
+        "en": "the colour of the screen",
+        "hi": "screen का रंग"
+       },
+       {
+        "en": "dark, whatever the object",
+        "hi": "गहरा, चीज़ कोई भी हो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Moving an object closer to the torch makes its shadow...",
+       "hi": "चीज़ को टॉर्च के पास ले जाने से उसकी छाया..."
+      },
+      "options": [
+       {
+        "en": "bigger",
+        "hi": "बड़ी होती है"
+       },
+       {
+        "en": "smaller",
+        "hi": "छोटी होती है"
+       },
+       {
+        "en": "coloured",
+        "hi": "रंगीन होती है"
+       },
+       {
+        "en": "disappear",
+        "hi": "ग़ायब होती है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A glass sheet makes almost no shadow because...",
+       "hi": "काँच की चादर लगभग छाया नहीं बनाती क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "it is opaque",
+        "hi": "वो opaque है"
+       },
+       {
+        "en": "it is transparent",
+        "hi": "वो transparent है"
+       },
+       {
+        "en": "it is luminous",
+        "hi": "वो luminous है"
+       },
+       {
+        "en": "it is heavy",
+        "hi": "वो भारी है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At noon in summer, your shadow is...",
+       "hi": "गर्मी की दोपहर में तुम्हारी छाया..."
+      },
+      "options": [
+       {
+        "en": "longest",
+        "hi": "सबसे लंबी होती है"
+       },
+       {
+        "en": "coloured",
+        "hi": "रंगीन होती है"
+       },
+       {
+        "en": "shortest",
+        "hi": "सबसे छोटी होती है"
+       },
+       {
+        "en": "in front of the Sun",
+        "hi": "सूरज के सामने होती है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In a pinhole camera, making the hole much bigger will make the image...",
+       "hi": "Pinhole camera में छेद बहुत बड़ा करने से प्रतिबिंब..."
+      },
+      "options": [
+       {
+        "en": "sharper",
+        "hi": "और तेज़ होगा"
+       },
+       {
+        "en": "the right way up",
+        "hi": "सीधा होगा"
+       },
+       {
+        "en": "coloured differently",
+        "hi": "अलग रंग का होगा"
+       },
+       {
+        "en": "blurred",
+        "hi": "धुँधला होगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Arjun says, \"A shadow proves that light bends around objects.\" Is he right?",
+       "hi": "अर्जुन कहता है, \"छाया साबित करती है कि रोशनी चीज़ों के चारों ओर मुड़ती है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "No; a shadow forms because light travels straight and cannot bend around",
+        "hi": "नहीं; छाया इसलिए बनती है क्योंकि रोशनी सीधी चलती है और मुड़ नहीं सकती"
+       },
+       {
+        "en": "Yes; light curves around",
+        "hi": "हाँ; रोशनी घूम जाती है"
+       },
+       {
+        "en": "No; shadows need no light",
+        "hi": "नहीं; छाया को रोशनी नहीं चाहिए"
+       },
+       {
+        "en": "Yes; shadows are bent light",
+        "hi": "हाँ; छाया मुड़ी रोशनी है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Mirrors and reflection",
+    "hi": "आईना और reflection"
+   },
+   "short": {
+    "en": "Reflection and mirror images",
+    "hi": "Reflection और आईने का प्रतिबिंब"
+   },
+   "minutes": 14,
+   "ncert": [
+    "11.5",
+    "11.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Describe reflection of light from a mirror.",
+     "hi": "आईने से रोशनी का reflection बताना।"
+    },
+    {
+     "en": "List the features of an image in a plane mirror, including lateral inversion.",
+     "hi": "समतल आईने के प्रतिबिंब की ख़ूबियाँ बताना, lateral inversion समेत।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "reflection",
+     "hi": "reflection",
+     "gloss": {
+      "en": "the bouncing back of light from a surface",
+      "hi": "किसी सतह से रोशनी का लौटना। हिंदी किताब में: परावर्तन"
+     }
+    },
+    {
+     "en": "plane mirror",
+     "hi": "plane mirror",
+     "gloss": {
+      "en": "a flat mirror",
+      "hi": "समतल आईना। हिंदी किताब में: समतल दर्पण"
+     }
+    },
+    {
+     "en": "lateral inversion",
+     "hi": "lateral inversion",
+     "gloss": {
+      "en": "the left-right swap of an image in a mirror",
+      "hi": "आईने में प्रतिबिंब का बायाँ-दायाँ पलटना। हिंदी किताब में: पार्श्व उत्क्रमण"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch11-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: a shadow forms because light...",
+       "hi": "पिछले टॉपिक से: छाया इसलिए बनती है क्योंकि रोशनी..."
+      },
+      "options": [
+       {
+        "en": "bends around objects",
+        "hi": "चीज़ों के चारों ओर मुड़ती है"
+       },
+       {
+        "en": "travels in straight lines",
+        "hi": "सीधी लाइनों में चलती है"
+       },
+       {
+        "en": "is coloured",
+        "hi": "रंगीन है"
+       },
+       {
+        "en": "is slow",
+        "hi": "धीमी है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Light that bounces",
+      "hi": "उछलती रोशनी"
+     },
+     "plain": {
+      "en": "Shine a torch at a mirror in a dark room and a bright spot appears on the wall. The mirror sends the light back. This bouncing back is called reflection. Shiny, smooth surfaces reflect best.",
+      "hi": "अंधेरे कमरे में आईने पर टॉर्च डालो और दीवार पर चमकीला धब्बा दिखता है। आईना रोशनी वापस भेजता है। इस लौटने को reflection कहते हैं। चमकदार, चिकनी सतहें सबसे अच्छा reflect करती हैं।"
+     },
+     "body": [
+      {
+       "en": "The ray that falls on the mirror is the incident ray; the ray that bounces off is the reflected ray.",
+       "hi": "आईने पर पड़ने वाली किरण incident ray है; लौटने वाली reflected ray।"
+      },
+      {
+       "en": "Tilt the mirror and the spot moves: the reflected ray changes direction with the mirror.",
+       "hi": "आईना झुकाओ और धब्बा हिलता है: reflected ray आईने के साथ दिशा बदलती है।"
+      },
+      {
+       "en": "An image in a plane mirror is the right way up (erect) and the same size as you.",
+       "hi": "समतल आईने का प्रतिबिंब सीधा (erect) और तुम्हारे जितना बड़ा होता है।"
+      },
+      {
+       "en": "It seems as far behind the mirror as you are in front of it.",
+       "hi": "वो आईने के पीछे उतना ही दूर लगता है जितना तुम आगे हो।"
+      },
+      {
+       "en": "It is laterally inverted: raise your right hand and your image raises its left. That is lateral inversion.",
+       "hi": "वो laterally inverted होता है: दायाँ हाथ उठाओ तो प्रतिबिंब बायाँ उठाता है। यही lateral inversion है।"
+      },
+      {
+       "en": "That is why AMBULANCE is written in reverse on the front of an ambulance: drivers ahead read it the right way in their mirrors.",
+       "hi": "इसीलिए ambulance के आगे AMBULANCE उल्टा लिखा होता है: आगे के ड्राइवर उसे अपने आईने में सीधा पढ़ते हैं।"
+      }
+     ],
+     "board": {
+      "en": "A plane mirror gives an erect, same-size, laterally inverted image.",
+      "hi": "समतल आईना सीधा, बराबर आकार का, laterally inverted प्रतिबिंब देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Reflection and the mirror image",
+      "hi": "Reflection और आईने का प्रतिबिंब"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 310\"><style>.s7k4-r{stroke-dasharray:6 5;animation:s7k4-k 1.2s linear infinite}@keyframes s7k4-k{to{stroke-dashoffset:-11}}</style><rect width=\"360\" height=\"310\" fill=\"#FFFDF9\"/><g font-size=\"12\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"20\" font-weight=\"bold\" fill=\"#1C1B1A\" font-size=\"13\"/><rect x=\"40\" y=\"140\" width=\"140\" height=\"8\" fill=\"#7DD3FC\" stroke=\"#0369A1\"/><line x1=\"110\" y1=\"140\" x2=\"110\" y2=\"60\" stroke=\"#94A3B8\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"60\" x2=\"110\" y2=\"140\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"s7k4-r\"/><line x1=\"110\" y1=\"140\" x2=\"170\" y2=\"60\" stroke=\"#E8702A\" stroke-width=\"2\" class=\"s7k4-r\"/><text data-t=\"i\" x=\"50\" y=\"52\" fill=\"#C2410C\"/><text data-t=\"rf\" x=\"170\" y=\"52\" fill=\"#C2410C\"/><text data-t=\"m\" x=\"110\" y=\"166\" fill=\"#0369A1\" font-weight=\"bold\"/><rect x=\"270\" y=\"40\" width=\"6\" height=\"140\" fill=\"#7DD3FC\" stroke=\"#0369A1\"/><text data-t=\"obj\" x=\"235\" y=\"110\" font-size=\"22\" font-weight=\"bold\" fill=\"#1C1B1A\"/><text data-t=\"img\" x=\"311\" y=\"110\" font-size=\"22\" font-weight=\"bold\" fill=\"#94A3B8\" transform=\"translate(622 0) scale(-1 1)\"/><text data-t=\"d1\" x=\"235\" y=\"140\" fill=\"#4B5563\"/><text data-t=\"d2\" x=\"311\" y=\"140\" fill=\"#4B5563\"/><text data-t=\"lat\" x=\"273\" y=\"196\" fill=\"#6D28D9\" font-weight=\"bold\"/><rect x=\"8\" y=\"212\" width=\"344\" height=\"90\" rx=\"12\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/><text data-t=\"k\" x=\"180\" y=\"236\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"k2\" x=\"180\" y=\"258\" fill=\"#1C1B1A\"/><text data-t=\"k3\" x=\"180\" y=\"278\" fill=\"#1C1B1A\"/><text data-t=\"k4\" x=\"180\" y=\"296\" fill=\"#4B5563\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Reflection in a plane mirror",
+       "hi": "समतल आईने में reflection"
+      },
+      "i": {
+       "en": "incident ray",
+       "hi": "incident ray"
+      },
+      "rf": {
+       "en": "reflected ray",
+       "hi": "reflected ray"
+      },
+      "m": {
+       "en": "plane mirror",
+       "hi": "plane mirror"
+      },
+      "obj": {
+       "en": "R",
+       "hi": "R"
+      },
+      "img": {
+       "en": "R",
+       "hi": "R"
+      },
+      "d1": {
+       "en": "object",
+       "hi": "चीज़"
+      },
+      "d2": {
+       "en": "image",
+       "hi": "प्रतिबिंब"
+      },
+      "lat": {
+       "en": "lateral inversion",
+       "hi": "lateral inversion"
+      },
+      "k": {
+       "en": "Image in a plane mirror",
+       "hi": "समतल आईने में प्रतिबिंब"
+      },
+      "k2": {
+       "en": "erect and same size",
+       "hi": "सीधा और बराबर आकार"
+      },
+      "k3": {
+       "en": "as far behind as the object is in front",
+       "hi": "जितनी चीज़ आगे, उतना पीछे"
+      },
+      "k4": {
+       "en": "left and right swapped",
+       "hi": "बायाँ और दायाँ पलटा"
+      }
+     },
+     "caption": {
+      "en": "Left: an incident ray hits a mirror and a reflected ray bounces off. Right: the letter R in front of a mirror appears flipped behind it.",
+      "hi": "बाईं तरफ़: incident ray आईने से टकराती है और reflected ray लौटती है। दाईं तरफ़: आईने के आगे का अक्षर R पीछे पलटा दिखता है।"
+     },
+     "alt": {
+      "en": "Left: a horizontal blue mirror with a dashed grey line standing straight up from it. An orange incident ray comes down to the mirror and an orange reflected ray goes up the other side, both moving. Right: a vertical mirror; a black R stands in front labelled object, and a grey mirror-flipped R stands behind labelled image; caption lateral inversion. Purple box: image in a plane mirror, erect and same size, as far behind as the object is in front, left and right swapped.",
+      "hi": "बाईं तरफ़: एक आड़ा नीला आईना जिससे ग्रे टूटी लाइन सीधी ऊपर जाती है। नारंगी incident ray आईने तक आती है और नारंगी reflected ray दूसरी तरफ़ ऊपर जाती है, दोनों चलती हुई। दाईं तरफ़: खड़ा आईना; आगे काला R, लेबल चीज़, और पीछे ग्रे पलटा R, लेबल प्रतिबिंब; कैप्शन lateral inversion। बैंगनी बॉक्स: समतल आईने में प्रतिबिंब, सीधा और बराबर आकार, जितनी चीज़ आगे उतना पीछे, बायाँ और दायाँ पलटा।"
+     },
+     "notice": [
+      {
+       "en": "The two rays make equal slants with the dashed line.",
+       "hi": "दोनों किरणें टूटी लाइन से बराबर तिरछी हैं।"
+      },
+      {
+       "en": "The grey R faces the other way.",
+       "hi": "ग्रे R दूसरी तरफ़ मुँह किए है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-reflection",
+     "before": {
+      "en": "Aim a torch at a mirror and tilt the mirror. Track the spot.",
+      "hi": "आईने पर टॉर्च डालो और आईना झुकाओ। धब्बे को ध्यान से देखो।"
+     },
+     "after": {
+      "en": "The reflected ray moved whenever the mirror was tilted.",
+      "hi": "आईना झुकाने पर reflected ray हिली।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-mirror-image",
+     "before": {
+      "en": "Move a candle toward and away from a mirror, and compare distances and size.",
+      "hi": "मोमबत्ती को आईने के पास और दूर ले जाओ, और दूरी और आकार की तुलना करो।"
+     },
+     "after": {
+      "en": "The image was always as far behind as the candle was in front, and the same size.",
+      "hi": "प्रतिबिंब हमेशा उतना ही पीछे था जितनी मोमबत्ती आगे, और उतना ही बड़ा।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-lateral",
+     "before": {
+      "en": "Sort words and letters: which look the same in a mirror?",
+      "hi": "शब्द और अक्षर बाँटो: कौन-से आईने में वैसे ही दिखते हैं?"
+     },
+     "after": {
+      "en": "Letters like A, H, O and T looked the same; R, S and words were flipped.",
+      "hi": "A, H, O, T जैसे अक्षर वैसे ही दिखे; R, S और शब्द पलट गए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Ravi stands 2 m in front of a mirror. How far is he from his image?",
+      "hi": "रवि आईने से 2 m आगे खड़ा है। वो अपने प्रतिबिंब से कितना दूर है?"
+     },
+     "steps": [
+      {
+       "en": "The image is as far behind the mirror as Ravi is in front.",
+       "hi": "प्रतिबिंब आईने के पीछे उतना ही है जितना रवि आगे।"
+      },
+      {
+       "en": "So the image is 2 m behind the mirror.",
+       "hi": "तो प्रतिबिंब आईने से 2 m पीछे है।"
+      },
+      {
+       "en": "Ravi to image = 2 m + 2 m = 4 m.",
+       "hi": "रवि से प्रतिबिंब = 2 m + 2 m = 4 m।"
+      }
+     ],
+     "answer": {
+      "en": "4 m",
+      "hi": "4 m"
+     },
+     "faded": {
+      "problem": {
+       "en": "Ravi now steps 1 m closer to the mirror.",
+       "hi": "रवि अब आईने की तरफ़ 1 m आगे बढ़ता है।"
+      },
+      "shown": [
+       {
+        "en": "He is now 1 m from the mirror.",
+        "hi": "वो अब आईने से 1 m दूर है।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch11-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "How far is he from his image now?",
+        "hi": "अब वो अपने प्रतिबिंब से कितना दूर है?"
+       },
+       "options": [
+        {
+         "en": "1 m",
+         "hi": "1 m"
+        },
+        {
+         "en": "3 m",
+         "hi": "3 m"
+        },
+        {
+         "en": "2 m",
+         "hi": "2 m"
+        },
+        {
+         "en": "4 m",
+         "hi": "4 m"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch11-q036",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a mirror, you wave with your left hand. Your image waves with its...",
+       "hi": "आईने में तुम बाएँ हाथ से हाथ हिलाते हो। प्रतिबिंब हिलाता है अपना..."
+      },
+      "options": [
+       {
+        "en": "left hand",
+        "hi": "बायाँ हाथ"
+       },
+       {
+        "en": "both hands",
+        "hi": "दोनों हाथ"
+       },
+       {
+        "en": "no hand",
+        "hi": "कोई हाथ नहीं"
+       },
+       {
+        "en": "right hand",
+        "hi": "दायाँ हाथ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think of lateral inversion.",
+      "hi": "Lateral inversion के बारे में सोचो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A mirror turns your image upside down.",
+      "hi": "आईना प्रतिबिंब को उल्टा (ऊपर-नीचे) कर देता है।"
+     },
+     "right": {
+      "en": "A plane mirror keeps the image the right way up. It swaps only left and right.",
+      "hi": "समतल आईना प्रतिबिंब सीधा रखता है। वो सिर्फ़ बायाँ और दायाँ पलटता है।"
+     },
+     "why": {
+      "en": "Upside down is what a pinhole camera does, not a plane mirror.",
+      "hi": "उल्टा pinhole camera करता है, समतल आईना नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Reflection is light bouncing back from a surface.",
+       "hi": "Reflection सतह से रोशनी का लौटना है।"
+      },
+      {
+       "en": "Plane mirror image: erect, same size, same distance behind.",
+       "hi": "समतल आईने का प्रतिबिंब: सीधा, बराबर आकार, उतनी ही दूरी पीछे।"
+      },
+      {
+       "en": "The image is laterally inverted.",
+       "hi": "प्रतिबिंब laterally inverted होता है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch11-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Bouncing back of light from a surface is...",
+       "hi": "सतह से रोशनी का लौटना है..."
+      },
+      "options": [
+       {
+        "en": "reflection",
+        "hi": "reflection"
+       },
+       {
+        "en": "shadow",
+        "hi": "छाया"
+       },
+       {
+        "en": "absorption",
+        "hi": "सोखना"
+       },
+       {
+        "en": "photosynthesis",
+        "hi": "photosynthesis"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q038",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The image in a plane mirror is...",
+       "hi": "समतल आईने का प्रतिबिंब है..."
+      },
+      "options": [
+       {
+        "en": "upside down and smaller",
+        "hi": "उल्टा और छोटा"
+       },
+       {
+        "en": "erect and the same size",
+        "hi": "सीधा और बराबर आकार का"
+       },
+       {
+        "en": "bigger and coloured differently",
+        "hi": "बड़ा और अलग रंग का"
+       },
+       {
+        "en": "always blurred",
+        "hi": "हमेशा धुँधला"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q039",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The left-right swap in a mirror is called...",
+       "hi": "आईने में बाएँ-दाएँ का पलटना कहलाता है..."
+      },
+      "options": [
+       {
+        "en": "reflection only",
+        "hi": "सिर्फ़ reflection"
+       },
+       {
+        "en": "refraction",
+        "hi": "refraction"
+       },
+       {
+        "en": "lateral inversion",
+        "hi": "lateral inversion"
+       },
+       {
+        "en": "rotation",
+        "hi": "घूर्णन"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is AMBULANCE written in reverse on the front of the vehicle?",
+       "hi": "गाड़ी के आगे AMBULANCE उल्टा क्यों लिखा होता है?"
+      },
+      "options": [
+       {
+        "en": "To look stylish",
+        "hi": "सुंदर दिखने के लिए"
+       },
+       {
+        "en": "Because of a printing mistake",
+        "hi": "छपाई की ग़लती से"
+       },
+       {
+        "en": "So it glows at night",
+        "hi": "ताकि रात में चमके"
+       },
+       {
+        "en": "So drivers ahead read it correctly in their mirrors",
+        "hi": "ताकि आगे के ड्राइवर अपने आईने में सही पढ़ें"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q041",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which surface reflects light best?",
+       "hi": "कौन-सी सतह रोशनी सबसे अच्छा reflect करती है?"
+      },
+      "options": [
+       {
+        "en": "A smooth, shiny steel plate",
+        "hi": "चिकनी, चमकदार steel की प्लेट"
+       },
+       {
+        "en": "A rough brick",
+        "hi": "खुरदरी ईंट"
+       },
+       {
+        "en": "Black cloth",
+        "hi": "काला कपड़ा"
+       },
+       {
+        "en": "Dry soil",
+        "hi": "सूखी मिट्टी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q042",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "You stand 3 m from a mirror. Your image is ___ from you.",
+       "hi": "तुम आईने से 3 m दूर हो। प्रतिबिंब तुमसे ___ दूर है।"
+      },
+      "options": [
+       {
+        "en": "3 m",
+        "hi": "3 m"
+       },
+       {
+        "en": "6 m",
+        "hi": "6 m"
+       },
+       {
+        "en": "1.5 m",
+        "hi": "1.5 m"
+       },
+       {
+        "en": "9 m",
+        "hi": "9 m"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which word looks exactly the same in a plane mirror?",
+       "hi": "कौन-सा शब्द समतल आईने में बिल्कुल वैसा ही दिखता है?"
+      },
+      "options": [
+       {
+        "en": "BOOK",
+        "hi": "BOOK शब्द"
+       },
+       {
+        "en": "RISE",
+        "hi": "RISE शब्द"
+       },
+       {
+        "en": "TOOT",
+        "hi": "TOOT शब्द"
+       },
+       {
+        "en": "CAP",
+        "hi": "CAP शब्द"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Mira says, \"If I walk towards a mirror, my image walks away from me.\" Is she right?",
+       "hi": "मीरा कहती है, \"अगर मैं आईने की तरफ़ चलूँ, तो मेरा प्रतिबिंब मुझसे दूर जाता है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; images run away",
+        "hi": "हाँ; प्रतिबिंब दूर भागते हैं"
+       },
+       {
+        "en": "No; the image stays still",
+        "hi": "नहीं; प्रतिबिंब वहीं रहता है"
+       },
+       {
+        "en": "Yes; mirrors push images back",
+        "hi": "हाँ; आईने प्रतिबिंब पीछे धकेलते हैं"
+       },
+       {
+        "en": "No; the image comes towards her at the same rate",
+        "hi": "नहीं; प्रतिबिंब उसी रफ़्तार से उसकी तरफ़ आता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Seeing over walls, making patterns",
+    "hi": "दीवार के पार देखना, पैटर्न बनाना"
+   },
+   "short": {
+    "en": "Periscope and kaleidoscope",
+    "hi": "Periscope और kaleidoscope"
+   },
+   "minutes": 12,
+   "ncert": [
+    "11.8"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain how two mirrors in a periscope let us see over obstacles.",
+     "hi": "समझाना कि periscope के दो आईने रुकावटों के पार कैसे दिखाते हैं।"
+    },
+    {
+     "en": "Explain how a kaleidoscope makes repeating patterns.",
+     "hi": "समझाना कि kaleidoscope दोहराते पैटर्न कैसे बनाता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "periscope",
+     "hi": "periscope",
+     "gloss": {
+      "en": "a tube with two mirrors at each end, tilted at 45 degrees, used to see over or around things",
+      "hi": "दोनों सिरों पर 45 डिग्री झुके दो आईनों वाली नली, जिससे चीज़ों के ऊपर या पार देखते हैं। हिंदी किताब में: परिदर्शी"
+     }
+    },
+    {
+     "en": "kaleidoscope",
+     "hi": "kaleidoscope",
+     "gloss": {
+      "en": "a tube of mirrors that makes colourful repeating patterns from bits of glass",
+      "hi": "आईनों की नली जो काँच के टुकड़ों से रंगीन दोहराते पैटर्न बनाती है। हिंदी किताब में: बहुमूर्तिदर्शी"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-sci-ch11-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: a mirror changes the direction of light by...",
+       "hi": "पिछले टॉपिक से: आईना रोशनी की दिशा बदलता है..."
+      },
+      "options": [
+       {
+        "en": "reflection",
+        "hi": "reflection से"
+       },
+       {
+        "en": "absorbing it",
+        "hi": "उसे सोखकर"
+       },
+       {
+        "en": "making shadows",
+        "hi": "छाया बनाकर"
+       },
+       {
+        "en": "glowing",
+        "hi": "चमककर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two mirrors, one bent path",
+      "hi": "दो आईने, एक मुड़ा रास्ता"
+     },
+     "plain": {
+      "en": "Light cannot bend around a wall. But a mirror can turn it. Two mirrors can turn it twice, so light from above a wall reaches eyes below it. That is a periscope.",
+      "hi": "रोशनी दीवार के चारों ओर नहीं मुड़ सकती। पर आईना उसे मोड़ सकता है। दो आईने उसे दो बार मोड़ सकते हैं, तो दीवार के ऊपर की रोशनी नीचे की आँखों तक पहुँचती है। यही periscope है।"
+     },
+     "body": [
+      {
+       "en": "A periscope is a long tube with a mirror at each end, both tilted at 45 degrees and facing each other.",
+       "hi": "Periscope एक लंबी नली है जिसके हर सिरे पर एक आईना है, दोनों 45 डिग्री झुके और एक-दूसरे की तरफ़।"
+      },
+      {
+       "en": "Light enters the top opening, reflects down from the top mirror, then reflects sideways from the bottom mirror into your eye.",
+       "hi": "रोशनी ऊपर के खुले हिस्से से आती है, ऊपर वाले आईने से नीचे लौटती है, फिर नीचे वाले आईने से तिरछी तुम्हारी आँख में आती है।"
+      },
+      {
+       "en": "Submarines use periscopes to see above water. You can make one from a juice carton and two small mirrors.",
+       "hi": "पनडुब्बियाँ पानी के ऊपर देखने के लिए periscope इस्तेमाल करती हैं। तुम juice के डिब्बे और दो छोटे आईनों से एक बना सकते हो।"
+      },
+      {
+       "en": "A kaleidoscope has three long mirror strips joined into a triangle, with coloured glass bits at one end.",
+       "hi": "Kaleidoscope में तीन लंबी आईने की पट्टियाँ त्रिकोण में जुड़ी होती हैं, और एक सिरे पर रंगीन काँच के टुकड़े।"
+      },
+      {
+       "en": "The mirrors reflect the bits again and again, making a pattern that repeats all around. Turn it and a new pattern appears.",
+       "hi": "आईने टुकड़ों को बार-बार reflect करते हैं, जिससे चारों ओर दोहराता पैटर्न बनता है। घुमाओ तो नया पैटर्न आता है।"
+      },
+      {
+       "en": "Designers of saris, tiles and wallpapers sometimes use kaleidoscope patterns for ideas.",
+       "hi": "साड़ी, टाइल और wallpaper के डिज़ाइनर कभी-कभी kaleidoscope के पैटर्न से विचार लेते हैं।"
+      }
+     ],
+     "board": {
+      "en": "Mirrors change the path of light; arranging them cleverly gives us new tools.",
+      "hi": "आईने रोशनी का रास्ता बदलते हैं; उन्हें समझदारी से लगाकर नए औज़ार बनते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Periscope and kaleidoscope",
+      "hi": "Periscope और kaleidoscope"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 310\"><style>.s7k5-r{stroke-dasharray:6 5;animation:s7k5-k 1.2s linear infinite}@keyframes s7k5-k{to{stroke-dashoffset:-11}}.s7k5-s{transform-origin:270px 110px;animation:s7k5-j 8s linear infinite}@keyframes s7k5-j{to{transform:rotate(360deg)}}</style><rect width=\"360\" height=\"310\" fill=\"#FFFDF9\"/><g font-size=\"12\" text-anchor=\"middle\"><text data-t=\"h\" x=\"180\" y=\"20\" font-weight=\"bold\" fill=\"#1C1B1A\" font-size=\"13\"/><path d=\"M60 40 L120 40 L120 70 L100 70 L100 200 L120 200 L120 230 L60 230 L60 200 L80 200 L80 70 L60 70 Z\" fill=\"#E7E1D6\" stroke=\"#4B5563\"/><line x1=\"80\" y1=\"44\" x2=\"100\" y2=\"64\" stroke=\"#0369A1\" stroke-width=\"4\"/><line x1=\"80\" y1=\"206\" x2=\"100\" y2=\"226\" stroke=\"#0369A1\" stroke-width=\"4\"/><path d=\"M20 54 L90 54 L90 216 L140 216\" stroke=\"#E8702A\" stroke-width=\"2\" fill=\"none\" class=\"s7k5-r\"/><circle cx=\"148\" cy=\"216\" r=\"7\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\"/><circle cx=\"148\" cy=\"216\" r=\"3\" fill=\"#1C1B1A\"/><text data-t=\"w\" x=\"30\" y=\"44\" fill=\"#C2410C\"/><text data-t=\"m1\" x=\"146\" y=\"58\" fill=\"#0369A1\"/><text data-t=\"m2\" x=\"160\" y=\"244\" fill=\"#0369A1\"/><text data-t=\"p\" x=\"90\" y=\"256\" font-weight=\"bold\" fill=\"#1C1B1A\"/><g class=\"s7k5-s\"><path d=\"M270 110 L270 70 L290 86 Z\" fill=\"#E8702A\"/><path d=\"M270 110 L304 128 L280 134 Z\" fill=\"#0F766E\"/><path d=\"M270 110 L236 128 L240 104 Z\" fill=\"#6D28D9\"/><path d=\"M270 110 L270 150 L250 134 Z\" fill=\"#E8702A\"/><path d=\"M270 110 L236 92 L260 86 Z\" fill=\"#0F766E\"/><path d=\"M270 110 L304 92 L300 116 Z\" fill=\"#6D28D9\"/></g><text data-t=\"kal\" x=\"270\" y=\"176\" font-weight=\"bold\" fill=\"#6D28D9\"/><text data-t=\"kal2\" x=\"270\" y=\"194\" fill=\"#4B5563\"/><rect x=\"8\" y=\"266\" width=\"344\" height=\"38\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k\" x=\"180\" y=\"290\" font-weight=\"bold\" fill=\"#0369A1\"/></g></svg>",
+     "texts": {
+      "h": {
+       "en": "Mirrors at work",
+       "hi": "काम करते आईने"
+      },
+      "w": {
+       "en": "light from above",
+       "hi": "ऊपर से रोशनी"
+      },
+      "m1": {
+       "en": "mirror at 45°",
+       "hi": "45° पर आईना"
+      },
+      "m2": {
+       "en": "mirror at 45°",
+       "hi": "45° पर आईना"
+      },
+      "p": {
+       "en": "periscope",
+       "hi": "periscope"
+      },
+      "kal": {
+       "en": "kaleidoscope",
+       "hi": "kaleidoscope"
+      },
+      "kal2": {
+       "en": "repeated reflections",
+       "hi": "बार-बार reflection"
+      },
+      "k": {
+       "en": "A mirror turns light; two mirrors turn it twice",
+       "hi": "एक आईना रोशनी मोड़ता है; दो आईने दो बार"
+      }
+     },
+     "caption": {
+      "en": "In a periscope, light enters at the top, reflects off two mirrors at 45 degrees and reaches the eye at the bottom. A kaleidoscope repeats a coloured shape all around.",
+      "hi": "Periscope में रोशनी ऊपर से आती है, 45 डिग्री के दो आईनों से लौटती है और नीचे आँख तक पहुँचती है। Kaleidoscope एक रंगीन आकार को चारों ओर दोहराता है।"
+     },
+     "alt": {
+      "en": "Left: a Z-shaped grey tube with a blue mirror strip at the top bend and another at the bottom bend, each labelled mirror at 45 degrees. An orange dashed ray enters at the top left, turns down at the first mirror, turns right at the second, and reaches an eye. Label: periscope. Right: a slowly spinning star of orange, teal and purple triangles, labelled kaleidoscope, repeated reflections. Blue box: a mirror turns light; two mirrors turn it twice.",
+      "hi": "बाईं तरफ़: Z आकार की ग्रे नली जिसके ऊपरी मोड़ पर एक नीली आईने की पट्टी और निचले मोड़ पर दूसरी, हर एक का लेबल 45 डिग्री पर आईना। एक नारंगी टूटी किरण ऊपर बाईं तरफ़ से आती है, पहले आईने पर नीचे मुड़ती है, दूसरे पर दाएँ मुड़ती है, और आँख तक पहुँचती है। लेबल: periscope। दाईं तरफ़: नारंगी, गहरे हरे और बैंगनी त्रिकोणों का धीरे घूमता तारा, लेबल kaleidoscope, बार-बार reflection। नीला बॉक्स: एक आईना रोशनी मोड़ता है; दो आईने दो बार।"
+     },
+     "notice": [
+      {
+       "en": "The ray turns twice, once at each mirror.",
+       "hi": "किरण दो बार मुड़ती है, हर आईने पर एक बार।"
+      },
+      {
+       "en": "Each colour in the star repeats around the centre.",
+       "hi": "तारे का हर रंग केंद्र के चारों ओर दोहराता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c07-science-gecu1-ch11-periscope",
+     "before": {
+      "en": "Put the steps of building a periscope in order, then look over the wall.",
+      "hi": "Periscope बनाने के चरण क्रम में लगाओ, फिर दीवार के पार देखो।"
+     },
+     "after": {
+      "en": "With both mirrors at 45 degrees, light from above the wall reached the eye.",
+      "hi": "दोनों आईने 45 डिग्री पर होने से दीवार के ऊपर की रोशनी आँख तक पहुँची।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "What would happen if the top mirror of a periscope were removed?",
+      "hi": "अगर periscope का ऊपर वाला आईना हटा दिया जाए तो क्या होगा?"
+     },
+     "steps": [
+      {
+       "en": "Light enters at the top, but nothing turns it downward.",
+       "hi": "रोशनी ऊपर से आती है, पर कोई उसे नीचे नहीं मोड़ता।"
+      },
+      {
+       "en": "It goes straight across and hits the tube wall.",
+       "hi": "वो सीधी पार जाकर नली की दीवार से टकराती है।"
+      },
+      {
+       "en": "No light reaches the bottom mirror or your eye.",
+       "hi": "नीचे वाले आईने या आँख तक कोई रोशनी नहीं पहुँचती।"
+      }
+     ],
+     "answer": {
+      "en": "You would see nothing from above the wall.",
+      "hi": "दीवार के ऊपर का कुछ नहीं दिखेगा।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Rina builds a periscope but tilts the bottom mirror the wrong way.",
+       "hi": "रीना periscope बनाती है पर नीचे वाला आईना ग़लत तरफ़ झुका देती है।"
+      },
+      "shown": [
+       {
+        "en": "The bottom mirror must send light sideways into the eye.",
+        "hi": "नीचे वाले आईने को रोशनी तिरछी आँख में भेजनी चाहिए।"
+       }
+      ],
+      "item": {
+       "id": "c07-sci-ch11-q046",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "What will she see?",
+        "hi": "उसे क्या दिखेगा?"
+       },
+       "options": [
+        {
+         "en": "A clearer view",
+         "hi": "और साफ़ नज़ारा"
+        },
+        {
+         "en": "Little or nothing, as light is sent away from her eye",
+         "hi": "कम या कुछ नहीं, क्योंकि रोशनी आँख से दूर भेजी जाती है"
+        },
+        {
+         "en": "A bigger view",
+         "hi": "बड़ा नज़ारा"
+        },
+        {
+         "en": "A shadow of the wall",
+         "hi": "दीवार की छाया"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        },
+        {
+         "en": "No.",
+         "hi": "नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-sci-ch11-q047",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A kaleidoscope makes repeating patterns because...",
+       "hi": "Kaleidoscope दोहराते पैटर्न बनाता है क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "the glass bits glow",
+        "hi": "काँच के टुकड़े चमकते हैं"
+       },
+       {
+        "en": "it has a pinhole",
+        "hi": "उसमें छोटा छेद है"
+       },
+       {
+        "en": "its mirrors reflect the glass bits many times",
+        "hi": "उसके आईने काँच के टुकड़ों को कई बार reflect करते हैं"
+       },
+       {
+        "en": "it makes shadows",
+        "hi": "वो छाया बनाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "How many mirrors are inside?",
+      "hi": "अंदर कितने आईने हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A periscope works because light bends inside the tube.",
+      "hi": "Periscope इसलिए काम करता है क्योंकि नली के अंदर रोशनी मुड़ती है।"
+     },
+     "right": {
+      "en": "Light still travels in straight lines inside. The mirrors change its direction by reflection.",
+      "hi": "अंदर भी रोशनी सीधी लाइनों में चलती है। आईने reflection से उसकी दिशा बदलते हैं।"
+     },
+     "why": {
+      "en": "Straight paths plus two turns at mirrors.",
+      "hi": "सीधे रास्ते और आईनों पर दो मोड़।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A periscope uses two mirrors at 45 degrees to see over obstacles.",
+       "hi": "Periscope रुकावटों के पार देखने के लिए 45 डिग्री के दो आईने इस्तेमाल करता है।"
+      },
+      {
+       "en": "A kaleidoscope uses mirrors to repeat a pattern.",
+       "hi": "Kaleidoscope पैटर्न दोहराने के लिए आईने इस्तेमाल करता है।"
+      },
+      {
+       "en": "Mirrors change the direction of light by reflection.",
+       "hi": "आईने reflection से रोशनी की दिशा बदलते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Light travels in straight lines, which explains shadows and the pinhole camera. Mirrors bounce light back, which gives us reflections and lets periscopes see over walls. Opaque, translucent and transparent things decide how much light gets through.",
+      "hi": "रोशनी सीधी लाइनों में चलती है, जिससे छाया और pinhole camera समझ आते हैं। आईने रोशनी लौटाते हैं, जिससे प्रतिबिंब बनते हैं और periscope दीवार के पार देख पाता है। Opaque, translucent और transparent चीज़ें तय करती हैं कि कितनी रोशनी पार जाए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-sci-ch11-q048",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A periscope has...",
+       "hi": "Periscope में होते हैं..."
+      },
+      "options": [
+       {
+        "en": "one lens",
+        "hi": "एक lens"
+       },
+       {
+        "en": "three bulbs",
+        "hi": "तीन बल्ब"
+       },
+       {
+        "en": "no mirrors",
+        "hi": "कोई आईना नहीं"
+       },
+       {
+        "en": "two mirrors",
+        "hi": "दो आईने"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q049",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The mirrors in a periscope are tilted at...",
+       "hi": "Periscope के आईने झुके होते हैं..."
+      },
+      "options": [
+       {
+        "en": "45 degrees",
+        "hi": "45 डिग्री पर"
+       },
+       {
+        "en": "90 degrees",
+        "hi": "90 डिग्री पर"
+       },
+       {
+        "en": "0 degrees",
+        "hi": "0 डिग्री पर"
+       },
+       {
+        "en": "10 degrees",
+        "hi": "10 डिग्री पर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q050",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A kaleidoscope usually has ___ mirror strips.",
+       "hi": "Kaleidoscope में आम तौर पर ___ आईने की पट्टियाँ होती हैं।"
+      },
+      "options": [
+       {
+        "en": "one",
+        "hi": "एक"
+       },
+       {
+        "en": "three",
+        "hi": "तीन"
+       },
+       {
+        "en": "ten",
+        "hi": "दस"
+       },
+       {
+        "en": "none",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A submarine uses a periscope to...",
+       "hi": "पनडुब्बी periscope इस्तेमाल करती है..."
+      },
+      "options": [
+       {
+        "en": "make light",
+        "hi": "रोशनी बनाने के लिए"
+       },
+       {
+        "en": "measure depth",
+        "hi": "गहराई नापने के लिए"
+       },
+       {
+        "en": "see above the water while staying under it",
+        "hi": "पानी के नीचे रहकर ऊपर देखने के लिए"
+       },
+       {
+        "en": "pump air",
+        "hi": "हवा भरने के लिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Turning a kaleidoscope changes the pattern because...",
+       "hi": "Kaleidoscope घुमाने से पैटर्न बदलता है क्योंकि..."
+      },
+      "options": [
+       {
+        "en": "the mirrors change colour",
+        "hi": "आईनों का रंग बदलता है"
+       },
+       {
+        "en": "light stops",
+        "hi": "रोशनी रुक जाती है"
+       },
+       {
+        "en": "the tube gets longer",
+        "hi": "नली लंबी हो जाती है"
+       },
+       {
+        "en": "the glass bits move to new positions",
+        "hi": "काँच के टुकड़े नई जगह चले जाते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At a cricket match, you are stuck behind a tall crowd. Which device helps you see the pitch?",
+       "hi": "Cricket मैच में तुम लंबी भीड़ के पीछे फँसे हो। कौन-सा उपकरण pitch देखने में मदद करेगा?"
+      },
+      "options": [
+       {
+        "en": "A periscope",
+        "hi": "Periscope"
+       },
+       {
+        "en": "A kaleidoscope",
+        "hi": "Kaleidoscope"
+       },
+       {
+        "en": "A pinhole camera",
+        "hi": "Pinhole camera"
+       },
+       {
+        "en": "A torch",
+        "hi": "टॉर्च"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why must the two periscope mirrors face each other?",
+       "hi": "Periscope के दोनों आईने एक-दूसरे की तरफ़ क्यों होने चाहिए?"
+      },
+      "options": [
+       {
+        "en": "So they look neat",
+        "hi": "ताकि सुंदर लगें"
+       },
+       {
+        "en": "So light reflected by the top mirror reaches the bottom one",
+        "hi": "ताकि ऊपर वाले आईने से लौटी रोशनी नीचे वाले तक पहुँचे"
+       },
+       {
+        "en": "So they make shadows",
+        "hi": "ताकि छाया बनाएँ"
+       },
+       {
+        "en": "So light is absorbed",
+        "hi": "ताकि रोशनी सोखी जाए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-sci-ch11-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Dev says, \"A periscope proves light can travel around corners on its own.\" Is he right?",
+       "hi": "देव कहता है, \"Periscope साबित करता है कि रोशनी अपने आप कोनों के पार जा सकती है।\" क्या वो सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes; light curves in tubes",
+        "hi": "हाँ; रोशनी नलियों में मुड़ती है"
+       },
+       {
+        "en": "No; periscopes use no light",
+        "hi": "नहीं; periscope में रोशनी नहीं"
+       },
+       {
+        "en": "No; mirrors turn the light, which still travels straight between them",
+        "hi": "नहीं; आईने रोशनी मोड़ते हैं, जो उनके बीच सीधी चलती है"
+       },
+       {
+        "en": "Yes; corners attract light",
+        "hi": "हाँ; कोने रोशनी खींचते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-sci-ch11-q056",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which of these is luminous?",
+     "hi": "इनमें से कौन luminous है?"
+    },
+    "options": [
+     {
+      "en": "The Moon",
+      "hi": "चाँद"
+     },
+     {
+      "en": "A mirror",
+      "hi": "आईना"
+     },
+     {
+      "en": "A white wall",
+      "hi": "सफ़ेद दीवार"
+     },
+     {
+      "en": "A glowing tube light",
+      "hi": "जलती tube light"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q057",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Frosted glass is...",
+     "hi": "धुँधला काँच है..."
+    },
+    "options": [
+     {
+      "en": "translucent",
+      "hi": "translucent"
+     },
+     {
+      "en": "transparent",
+      "hi": "transparent"
+     },
+     {
+      "en": "opaque",
+      "hi": "opaque"
+     },
+     {
+      "en": "luminous",
+      "hi": "luminous"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q058",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A shadow is formed by...",
+     "hi": "छाया बनती है..."
+    },
+    "options": [
+     {
+      "en": "a mirror",
+      "hi": "आईने से"
+     },
+     {
+      "en": "an opaque object blocking light",
+      "hi": "opaque चीज़ के रोशनी रोकने से"
+     },
+     {
+      "en": "transparent glass",
+      "hi": "transparent काँच से"
+     },
+     {
+      "en": "sound",
+      "hi": "आवाज़ से"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q059",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "The image in a plane mirror is...",
+     "hi": "समतल आईने का प्रतिबिंब है..."
+    },
+    "options": [
+     {
+      "en": "upside down",
+      "hi": "ऊपर-नीचे उल्टा"
+     },
+     {
+      "en": "smaller",
+      "hi": "छोटा"
+     },
+     {
+      "en": "laterally inverted",
+      "hi": "laterally inverted"
+     },
+     {
+      "en": "coloured differently",
+      "hi": "अलग रंग का"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q060",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A pinhole camera image is upside down because...",
+     "hi": "Pinhole camera का प्रतिबिंब उल्टा होता है क्योंकि..."
+    },
+    "options": [
+     {
+      "en": "the hole bends light",
+      "hi": "छेद रोशनी मोड़ता है"
+     },
+     {
+      "en": "the screen is a mirror",
+      "hi": "screen आईना है"
+     },
+     {
+      "en": "the box is dark",
+      "hi": "डिब्बा अंधेरा है"
+     },
+     {
+      "en": "light travels in straight lines through the hole",
+      "hi": "रोशनी छेद से सीधी लाइनों में जाती है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q061",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why do we see the Moon at night?",
+     "hi": "हमें रात में चाँद क्यों दिखता है?"
+    },
+    "options": [
+     {
+      "en": "It reflects sunlight",
+      "hi": "वो सूरज की रोशनी लौटाता है"
+     },
+     {
+      "en": "It makes its own light",
+      "hi": "वो अपनी रोशनी बनाता है"
+     },
+     {
+      "en": "It is a star",
+      "hi": "वो तारा है"
+     },
+     {
+      "en": "Our eyes light it up",
+      "hi": "हमारी आँखें उसे रोशन करती हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q062",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A periscope works by...",
+     "hi": "Periscope काम करता है..."
+    },
+    "options": [
+     {
+      "en": "making shadows",
+      "hi": "छाया बनाकर"
+     },
+     {
+      "en": "reflection from two mirrors",
+      "hi": "दो आईनों के reflection से"
+     },
+     {
+      "en": "bending light in air",
+      "hi": "हवा में रोशनी मोड़कर"
+     },
+     {
+      "en": "absorbing light",
+      "hi": "रोशनी सोखकर"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "You stand 1.5 m from a mirror. How far is your image from you?",
+     "hi": "तुम आईने से 1.5 m दूर हो। प्रतिबिंब तुमसे कितना दूर है?"
+    },
+    "options": [
+     {
+      "en": "1.5 m",
+      "hi": "1.5 m"
+     },
+     {
+      "en": "0.75 m",
+      "hi": "0.75 m"
+     },
+     {
+      "en": "3 m",
+      "hi": "3 m"
+     },
+     {
+      "en": "4.5 m",
+      "hi": "4.5 m"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "To make the shadow of a toy bigger, you should move the toy...",
+     "hi": "खिलौने की छाया बड़ी करने के लिए खिलौना ले जाना चाहिए..."
+    },
+    "options": [
+     {
+      "en": "closer to the screen",
+      "hi": "screen के पास"
+     },
+     {
+      "en": "out of the light",
+      "hi": "रोशनी से बाहर"
+     },
+     {
+      "en": "behind the screen",
+      "hi": "screen के पीछे"
+     },
+     {
+      "en": "closer to the torch",
+      "hi": "टॉर्च के पास"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q065",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which material would make the best curtain to block all sunlight?",
+     "hi": "सारी धूप रोकने के लिए सबसे अच्छा पर्दा किस चीज़ का होगा?"
+    },
+    "options": [
+     {
+      "en": "Thick opaque cloth",
+      "hi": "मोटा opaque कपड़ा"
+     },
+     {
+      "en": "Thin net cloth",
+      "hi": "पतला जालीदार कपड़ा"
+     },
+     {
+      "en": "Clear plastic",
+      "hi": "साफ़ plastic"
+     },
+     {
+      "en": "Butter paper",
+      "hi": "Butter paper"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q066",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Your shadow is longest in the early morning and evening. Why?",
+     "hi": "तुम्हारी छाया सुबह-सुबह और शाम को सबसे लंबी होती है। क्यों?"
+    },
+    "options": [
+     {
+      "en": "The Sun is closest to Earth then",
+      "hi": "तब सूरज धरती के सबसे पास होता है"
+     },
+     {
+      "en": "The Sun is low, so its rays come in at a slant",
+      "hi": "सूरज नीचा होता है, तो किरणें तिरछी आती हैं"
+     },
+     {
+      "en": "Shadows grow when you are tired",
+      "hi": "थकने पर छाया बढ़ती है"
+     },
+     {
+      "en": "Light is faster then",
+      "hi": "तब रोशनी तेज़ होती है"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which letter looks the same in a plane mirror?",
+     "hi": "कौन-सा अक्षर समतल आईने में वैसा ही दिखता है?"
+    },
+    "options": [
+     {
+      "en": "F",
+      "hi": "F अक्षर"
+     },
+     {
+      "en": "J",
+      "hi": "J अक्षर"
+     },
+     {
+      "en": "A",
+      "hi": "A अक्षर"
+     },
+     {
+      "en": "L",
+      "hi": "L अक्षर"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q068",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Diya says, \"My pinhole camera and my mirror both give upside-down images.\" What is wrong?",
+     "hi": "दीया कहती है, \"मेरा pinhole camera और मेरा आईना दोनों उल्टे प्रतिबिंब देते हैं।\" क्या ग़लत है?"
+    },
+    "options": [
+     {
+      "en": "Nothing; both are upside down",
+      "hi": "कुछ नहीं; दोनों उल्टे हैं"
+     },
+     {
+      "en": "The pinhole image is erect",
+      "hi": "Pinhole का प्रतिबिंब सीधा है"
+     },
+     {
+      "en": "Mirrors give no image",
+      "hi": "आईने प्रतिबिंब नहीं देते"
+     },
+     {
+      "en": "A plane mirror gives an erect image; only the pinhole image is upside down",
+      "hi": "समतल आईना सीधा प्रतिबिंब देता है; सिर्फ़ pinhole का प्रतिबिंब उल्टा है"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-q069",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Which is the best evidence that light travels in a straight line?",
+     "hi": "रोशनी सीधी लाइन में चलती है, इसका सबूत सबसे अच्छा कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "Sharp shadows of opaque objects",
+      "hi": "Opaque चीज़ों की तेज़ छाया"
+     },
+     {
+      "en": "Bulbs get hot",
+      "hi": "बल्ब गर्म होते हैं"
+     },
+     {
+      "en": "The Sun rises in the east",
+      "hi": "सूरज पूरब में उगता है"
+     },
+     {
+      "en": "Mirrors are shiny",
+      "hi": "आईने चमकदार होते हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Ana makes a pinhole camera from a shoebox and points it at a tall tree outside the window.",
+     "hi": "आना जूते के डिब्बे से pinhole camera बनाती है और उसे खिड़की के बाहर एक लंबे पेड़ की तरफ़ करती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How will the tree appear on the screen?",
+       "hi": "Screen पर पेड़ कैसा दिखेगा?"
+      },
+      "options": [
+       {
+        "en": "The right way up",
+        "hi": "सीधा"
+       },
+       {
+        "en": "Upside down",
+        "hi": "उल्टा"
+       },
+       {
+        "en": "As a dark shadow",
+        "hi": "गहरी छाया की तरह"
+       },
+       {
+        "en": "Not at all",
+        "hi": "बिल्कुल नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "She makes the pinhole much larger. What happens?",
+       "hi": "वो छेद बहुत बड़ा कर देती है। क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "The image turns the right way up",
+        "hi": "प्रतिबिंब सीधा हो जाता है"
+       },
+       {
+        "en": "The image disappears forever",
+        "hi": "प्रतिबिंब हमेशा के लिए ग़ायब"
+       },
+       {
+        "en": "The image becomes blurred",
+        "hi": "प्रतिबिंब धुँधला हो जाता है"
+       },
+       {
+        "en": "The image becomes coloured differently",
+        "hi": "प्रतिबिंब का रंग बदल जाता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "At a school play, the teacher wants a shadow-puppet scene with a large, clear giant and a small, sharp mouse, using one lamp and one screen.",
+     "hi": "स्कूल के नाटक में टीचर एक लैंप और एक screen से छाया-कठपुतली का दृश्य चाहती हैं जिसमें बड़ा, साफ़ दानव और छोटा, तेज़ चूहा हो।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Where should the giant puppet be held?",
+       "hi": "दानव की कठपुतली कहाँ पकड़नी चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Touching the screen",
+        "hi": "Screen से सटाकर"
+       },
+       {
+        "en": "Behind the screen",
+        "hi": "Screen के पीछे"
+       },
+       {
+        "en": "Beside the lamp, out of the light",
+        "hi": "लैंप के बगल में, रोशनी से बाहर"
+       },
+       {
+        "en": "Closer to the lamp",
+        "hi": "लैंप के पास"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Why can the puppets be cut from cardboard but not from clear plastic?",
+       "hi": "कठपुतलियाँ गत्ते से बन सकती हैं पर साफ़ plastic से क्यों नहीं?"
+      },
+      "options": [
+       {
+        "en": "Cardboard is opaque; clear plastic lets light through",
+        "hi": "गत्ता opaque है; साफ़ plastic रोशनी जाने देता है"
+       },
+       {
+        "en": "Plastic is too heavy",
+        "hi": "Plastic बहुत भारी है"
+       },
+       {
+        "en": "Cardboard glows",
+        "hi": "गत्ता चमकता है"
+       },
+       {
+        "en": "Plastic makes coloured shadows",
+        "hi": "Plastic रंगीन छाया बनाता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-c072",
+    "type": "case",
+    "bloom": "evaluate",
+    "stem": {
+     "en": "Kabir writes his name on a card and holds it up to a mirror. His friend reads the reflection and says the letters are back to front.",
+     "hi": "Kabir एक कार्ड पर अपना नाम लिखकर आईने के सामने रखता है। उसका दोस्त प्रतिबिंब पढ़कर कहता है कि अक्षर उल्टे हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is this effect called?",
+       "hi": "इस असर को क्या कहते हैं?"
+      },
+      "options": [
+       {
+        "en": "A shadow",
+        "hi": "छाया"
+       },
+       {
+        "en": "Lateral inversion",
+        "hi": "Lateral inversion"
+       },
+       {
+        "en": "Transparency",
+        "hi": "पारदर्शिता"
+       },
+       {
+        "en": "A pinhole image",
+        "hi": "Pinhole प्रतिबिंब"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Kabir wants the reflection to read correctly. What should he do?",
+       "hi": "Kabir चाहता है कि प्रतिबिंब सही पढ़ा जाए। उसे क्या करना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "Use a bigger card",
+        "hi": "बड़ा कार्ड ले"
+       },
+       {
+        "en": "Turn off the light",
+        "hi": "बत्ती बुझा दे"
+       },
+       {
+        "en": "Write the name in mirror writing (reversed) on the card",
+        "hi": "कार्ड पर नाम उल्टा (आईने वाली लिखावट में) लिखे"
+       },
+       {
+        "en": "Hold the card upside down",
+        "hi": "कार्ड उल्टा पकड़े"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "No.",
+        "hi": "नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-s073",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Name the three things needed to form a shadow and say what each does.",
+     "hi": "छाया बनाने के लिए तीन चीज़ों के नाम बताओ और हर एक का काम।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A light source gives light; an opaque object blocks part of it; a screen catches the dark area so we can see the shadow.",
+     "hi": "रोशनी का स्रोत रोशनी देता है; opaque चीज़ उसका कुछ हिस्सा रोकती है; screen गहरे हिस्से को पकड़ता है ताकि छाया दिखे।"
+    },
+    "rubric": [
+     {
+      "en": "All three named",
+      "hi": "तीनों के नाम"
+     },
+     {
+      "en": "A correct role for each",
+      "hi": "हर एक का सही काम"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-s074",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Explain, with the path of light, how a periscope lets you see over a wall.",
+     "hi": "रोशनी के रास्ते से समझाओ कि periscope दीवार के पार कैसे दिखाता है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Light from above the wall enters the top of the tube and hits the top mirror at 45 degrees, which reflects it straight down. At the bottom, the second mirror at 45 degrees reflects it sideways into the eye.",
+     "hi": "दीवार के ऊपर की रोशनी नली के ऊपर से आकर 45 डिग्री के ऊपर वाले आईने से टकराती है, जो उसे सीधा नीचे लौटाता है। नीचे 45 डिग्री का दूसरा आईना उसे तिरछा आँख में लौटाता है।"
+    },
+    "rubric": [
+     {
+      "en": "Top mirror sends light down",
+      "hi": "ऊपर वाला आईना रोशनी नीचे भेजता है"
+     },
+     {
+      "en": "Bottom mirror sends light to the eye",
+      "hi": "नीचे वाला आईना रोशनी आँख तक भेजता है"
+     }
+    ]
+   },
+   {
+    "id": "c07-sci-ch11-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Compare a shadow and a pinhole camera image in two ways.",
+     "hi": "छाया और pinhole camera के प्रतिबिंब की दो तरह से तुलना करो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A shadow is always dark and shows only the outline; a pinhole image shows true colours. A shadow is the right way up as the object; a pinhole image is upside down. Both happen because light travels in straight lines.",
+     "hi": "छाया हमेशा गहरी होती है और सिर्फ़ रूपरेखा दिखाती है; pinhole प्रतिबिंब असली रंग दिखाता है। छाया चीज़ की तरह सीधी होती है; pinhole प्रतिबिंब उल्टा। दोनों इसलिए बनते हैं क्योंकि रोशनी सीधी लाइनों में चलती है।"
+    },
+    "rubric": [
+     {
+      "en": "Colour difference",
+      "hi": "रंग का फ़र्क़"
+     },
+     {
+      "en": "Orientation difference",
+      "hi": "सीधा-उल्टा का फ़र्क़"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gecu1"
+ }
+}

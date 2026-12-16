@@ -140,14 +140,20 @@ for (const file of files) {
     issues.forEach(m=>console.log('  - '+m));
     continue;
   }
-  else if (ch.class === 3) {
+  // Preparatory band. Class 3 keeps the rules its live chapters were built to; Classes 4 and 5 add the rules of the
+  // Class 4–6 handover pack (docs/family-app/handover/c4-6/00_UNIVERSAL.md §4): a misconception in every topic, a
+  // worked example with a faded "your turn" in Mathematics, retrieval from topic 2 on, an 8–10 item Chapter Check,
+  // spread answer positions and a lab in at least 70% of topics.
+  else if (ch.class >= 3 && ch.class <= 5) {
+    const PREP_PLUS = ch.class >= 4;
+    const answersP = [];
     const issues = [...P];
     const bad = (m) => issues.push(m);
     const pair = (v, at) => { if (!v || typeof v !== 'object' || typeof v.en !== 'string' || typeof v.hi !== 'string' || !v.en.trim() || !v.hi.trim()) bad(at + ': expected non-empty {en, hi}'); };
     const itemIds = new Set(), blooms = new Set(['remember','understand','apply','analyse']);
-    const labPath = path.join(ROOT,'labs','defs', 'c' + String(ch.class).padStart(2, '0'), ch.subject_id || '', (ch.chapter_key || '') + '.json');
+    const labPath = LABS_OVERRIDE || path.join(ROOT,'labs','defs', 'c' + String(ch.class).padStart(2, '0'), ch.subject_id || '', (ch.chapter_key || '') + '.json');
     let labMap = new Map();
-    try { for (const l of JSON.parse(fs.readFileSync(labPath,'utf8')).labs || []) labMap.set(l.id,l); } catch { bad('missing or invalid Class 3 lab definition'); }
+    try { for (const l of JSON.parse(fs.readFileSync(labPath,'utf8')).labs || []) labMap.set(l.id,l); } catch { bad('missing or invalid lab definition at ' + rel(labPath)); }
     for (const k of ['chapter_key','subject_id','book','number']) if (ch[k] == null) bad('missing ' + k);
     if (path.basename(file) !== (ch.chapter_key + '.json')) bad('file name must match chapter_key');
     pair(ch.title,'title'); pair(ch.big_idea,'big_idea');
@@ -160,13 +166,14 @@ for (const file of files) {
       if (!blooms.has(it.bloom)) bad(where + ': bloom must be remember, understand, apply or analyse');
       pair(it.q, where + '.q');
       if (!Array.isArray(it.options) || it.options.length < 2 || it.options.length > 4) bad(where + ': needs 2, 3 or 4 options'); else it.options.forEach((v,i)=>pair(v,where+'.options['+i+']'));
-      if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= (it.options || []).length) bad(where + ': answer index invalid');
+      if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= (it.options || []).length) bad(where + ': answer index invalid'); else answersP.push(it.answer);
       if (!Array.isArray(it.why) || it.why.length !== (it.options || []).length) bad(where + ': why must explain each option'); else it.why.forEach((v,i)=>pair(v,where+'.why['+i+']'));
     };
 
-    // Class 3 Chapter Check (≤ 10 items, never called "exam")
-    if (!ch.test || !Array.isArray(ch.test.items) || ch.test.items.length < 3 || ch.test.items.length > 10) {
-      bad('Class 3 chapter check (test.items) needs 3–10 items');
+    // Chapter Check (≤ 10 items, never called "exam"); Classes 4–5 need at least 8
+    const testMin = PREP_PLUS ? 8 : 3;
+    if (!ch.test || !Array.isArray(ch.test.items) || ch.test.items.length < testMin || ch.test.items.length > 10) {
+      bad('Class ' + ch.class + ' chapter check (test.items) needs ' + testMin + '–10 items');
     } else {
       if (typeof ch.test.pass !== 'number' || ch.test.pass < 0.5 || ch.test.pass > 0.8) bad('test.pass must be a number between 0.5 and 0.8 (e.g. 0.6)');
       ch.test.items.forEach((it, i) => checkItem(it, 'test.items[' + i + ']'));
@@ -180,11 +187,19 @@ for (const file of files) {
       const w='topics['+ti+'] '+t.id, steps=Array.isArray(t.steps)?t.steps:[], types=steps.map(s=>s.type);
       if (!/^t\d\d$/.test(t.id || '')) bad(w + ': id must look like t01');
       pair(t.title,w+'.title'); pair(t.short,w+'.short');
-      if (!(t.minutes >= 6 && t.minutes <= 15)) bad(w + ': duration must be 6–15 minutes');
+      const minMinutes = PREP_PLUS ? 8 : 6;
+      if (!(t.minutes >= minMinutes && t.minutes <= 15)) bad(w + ': duration must be ' + minMinutes + '–15 minutes');
       if (!Array.isArray(t.outcomes) || !t.outcomes.length) bad(w + ': needs an outcome'); else t.outcomes.forEach((v,i)=>pair(v,w+'.outcomes['+i+']'));
       if (!Array.isArray(t.terms) || !t.terms.length) bad(w + ': needs key terms'); else t.terms.forEach((v,i)=>{ if(!v.en || !v.hi) bad(w+'.terms['+i+']: needs en and hi'); pair(v.gloss,w+'.terms['+i+'].gloss'); });
       for (const required of ['hook','explain','diagram','guided','keypoints','close']) if (!types.includes(required)) bad(w + ': missing ' + required + ' step');
-      if (types.includes('examtip')) bad(w + ': Class 3 must not include exam tips');
+      if (types.includes('examtip')) bad(w + ': Class ' + ch.class + ' must not include exam tips');
+      if (PREP_PLUS) {
+        for (const s of steps) if (!STEP_TYPES.has(s.type)) bad(w + ': unknown step type ' + s.type);
+        if (!types.includes('misconception')) bad(w + ': missing misconception step (every Class 4–5 topic confronts one mistake)');
+        if (ch.subject_id === 'mathematics' && !types.includes('worked')) bad(w + ': missing worked step (every Class 4–5 Mathematics topic models a method, with a faded "your turn")');
+        if (ti > 0 && types[0] !== 'retrieve') bad(w + ': from topic 2 on, the first step must be retrieve');
+        if (types.includes('lab') && types.indexOf('lab') < types.indexOf('explain')) bad(w + ': a lab must come after the explain step');
+      }
       if (!types.includes('lab')) pair(t.why_no_lab,w+'.why_no_lab');
       const diagramWords=[];
       steps.forEach((s,si)=>{
@@ -208,6 +223,13 @@ for (const file of files) {
           else if (Array.isArray(t.ncert) && t.ncert.length && def.topic !== t.ncert[0]) bad(sw+': lab topic does not match syllabus topic');
         }
         if (s.type==='guided') { checkItem(s.item,sw+'.item'); pair(s.hint,sw+'.hint'); }
+        if (PREP_PLUS && s.type==='retrieve') { checkItem(s.item,sw+'.item'); pair(s.from,sw+'.from'); }
+        if (PREP_PLUS && s.type==='misconception') { pair(s.wrong,sw+'.wrong'); pair(s.right,sw+'.right'); pair(s.why,sw+'.why'); }
+        if (PREP_PLUS && s.type==='worked') {
+          pair(s.problem,sw+'.problem'); pair(s.answer,sw+'.answer');
+          if (!Array.isArray(s.steps)||s.steps.length<2) bad(sw+': needs at least 2 steps'); else s.steps.forEach((v,i)=>pair(v,sw+'.steps['+i+']'));
+          if (!s.faded) bad(sw+': needs a faded "your turn"'); else { pair(s.faded.problem,sw+'.faded.problem'); if (!Array.isArray(s.faded.shown)||!s.faded.shown.length) bad(sw+'.faded.shown: needs at least 1'); else s.faded.shown.forEach((v,i)=>pair(v,sw+'.faded.shown['+i+']')); checkItem(s.faded.item,sw+'.faded.item'); }
+        }
         if (s.type==='keypoints') { if(!Array.isArray(s.points)||s.points.length<2||s.points.length>4) bad(sw+': needs 2–4 key points'); else s.points.forEach((v,i)=>pair(v,sw+'.points['+i+']')); }
         if (s.type==='close') { if(!['hook','chapter'].includes(s.answers)) bad(sw+': close answers must be hook or chapter'); pair(s.text,sw+'.text'); }
       });
@@ -217,6 +239,15 @@ for (const file of files) {
       pool.forEach((v,i)=>checkItem(v,w+'.check.items['+i+']'));
     });
     if (ch.hook && ch.hook.answered_in) { const last=topics.find(t=>t.id===ch.hook.answered_in); if(!last || !last.steps.some(s=>s.type==='close' && s.answers==='chapter')) bad('the final hook must be answered by a chapter close step'); }
+    if (PREP_PLUS) {
+      const noLabP = topics.filter((t) => !(t.steps || []).some((x) => x.type === 'lab'));
+      if (topics.length && noLabP.length > Math.ceil(0.3 * topics.length)) bad(noLabP.length + ' of ' + topics.length + ' topics have no lab (' + noLabP.map((t) => t.id).join(', ') + '); at most ' + Math.ceil(0.3 * topics.length) + ' may go without');
+      if (answersP.length >= 20) {
+        const c = [0, 0, 0, 0]; answersP.forEach((a) => { if (a < 4) c[a]++; });
+        const top = Math.max(...c) / answersP.length;
+        if (top > 0.35) bad('answer spread: one option index holds ' + Math.round(top * 100) + '% of MCQ answers (' + c.join('/') + '); keep each under 35%');
+      }
+    }
 
     // Shared rules: spoken Hindi, no LaTeX, diagram labels, images exist, photo credits
     const assetDirP = path.join(ROOT, 'labs', 'assets', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '');
@@ -256,12 +287,16 @@ for (const file of files) {
   const answers = [];
   const usedImages = new Set();
 
+  // Decision D1 (Noor, Dec 2026): from Class 4 to 8, subject terms stay in English letters inside Hindi text, so a short
+  // Hindi label may be the English term alone ("half (1/2)") and the BARE_EN rule does not apply.
+  const D1 = ch.class >= 4 && ch.class <= 8;
+  const latinLabel = (hi) => D1 && hi.trim().split(/\s+/).length <= 4;
   const T = (x, where, opt) => {
     if (x == null) { if (!opt) bad(`${where}: missing text`); return; }
     if (typeof x !== 'object' || typeof x.en !== 'string' || typeof x.hi !== 'string') return bad(`${where}: must be {en, hi}`);
     if (!x.en.trim()) bad(`${where}: empty English`);
     if (!x.hi.trim()) bad(`${where}: empty Hindi`);
-    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en))) bad(`${where}: Hindi has no Devanagari`);
+    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en)) && !latinLabel(x.hi)) bad(`${where}: Hindi has no Devanagari`);
   };
   const TA = (a, where, min = 1) => { if (!Array.isArray(a) || a.length < min) return bad(`${where}: needs at least ${min}`); a.forEach((x, i) => T(x, `${where}[${i}]`)); };
   const img = (name, where) => {
@@ -283,6 +318,7 @@ for (const file of files) {
     if (!it || typeof it !== 'object') return bad(`${where}: missing item`);
     if (!it.id) bad(`${where}: no id`); else if (ids.has(it.id)) bad(`${where}: duplicate id ${it.id}`); else ids.add(it.id);
     if (!BLOOM.has(it.bloom)) bad(`${where}: bloom must be one of ${[...BLOOM].join('/')}`);
+    if (MIDDLE && (it.type === 'ar' || it.type === 'long')) bad(`${where}: Class ${ch.class} uses no ${it.type === 'ar' ? 'assertion-reason' : 'long-answer'} items (no board exam)`);
     if (autoOnly && !AUTO.has(it.type)) bad(`${where}: must be auto-marked (mcq, ar, case), got ${it.type}`);
     if (it.type === 'mcq') mcqParts(it, where);
     else if (it.type === 'ar') {
@@ -306,6 +342,10 @@ for (const file of files) {
   // A published draft ("status": "draft") must pass every correctness rule; the quality bars that its writer is still
   // meeting (label size at phone width, the lab share, unused images) are reported as warnings until it is upgraded.
   const DRAFT = ch.status === 'draft';
+  // Middle band (Classes 6–8): the topic rules below, no board-exam parts (no exam tips, assertion-reason or long
+  // answers) and a 20-item chapter test (docs/family-app/handover/c4-6/00_UNIVERSAL.md §4; decision D2, Noor, Dec 2026).
+  const MIDDLE = ch.class >= 6 && ch.class <= 8;
+  const MIDDLE_TEST = 20;
   const soft = (m) => (DRAFT ? W.push(m) : bad(m));
   for (const k of ['chapter_key', 'class', 'subject_id', 'number']) if (ch[k] == null) bad(`missing ${k}`);
   if (path.basename(file) !== `${ch.chapter_key}.json`) bad(`file name must be ${ch.chapter_key}.json`);
@@ -324,7 +364,8 @@ for (const file of files) {
     const w = `topics[${ti}] ${t.id}`;
     if (!/^t\d\d$/.test(t.id || '')) bad(`${w}: id must look like t01`);
     T(t.title, `${w}.title`); T(t.short, `${w}.short`); TA(t.outcomes, `${w}.outcomes`);
-    if (!Array.isArray(t.terms) || !t.terms.length) bad(`${w}: needs key terms`); else t.terms.forEach((x, i) => { if (!x.en || !DEV.test(x.hi || '')) bad(`${w}.terms[${i}]: needs en and Devanagari hi`); T(x.gloss, `${w}.terms[${i}].gloss`); });
+    if (MIDDLE && !(t.minutes >= 10 && t.minutes <= 15)) bad(`${w}: duration must be 10–15 minutes`);
+    if (!Array.isArray(t.terms) || !t.terms.length) bad(`${w}: needs key terms`); else t.terms.forEach((x, i) => { if (!x.en || !(DEV.test(x.hi || '') || (D1 && String(x.hi || '').trim()))) bad(`${w}.terms[${i}]: needs en and Devanagari hi`); T(x.gloss, `${w}.terms[${i}].gloss`); });
     const steps = Array.isArray(t.steps) ? t.steps : [];
     const types = steps.map((s) => s.type);
     for (const r of REQUIRED) if (!types.includes(r)) bad(`${w}: missing a ${r} step`);
@@ -368,8 +409,8 @@ for (const file of files) {
         case 'lab': if (!labIds.has(s.lab)) bad(`${sw}: lab ${s.lab} not in ${rel(labFile)}`); if (si < firstExplain) bad(`${sw}: a lab must come after the explain step`); T(s.before, `${sw}.before`); T(s.after, `${sw}.after`); break;
         case 'guided': item(s.item, `${sw}.item`, true); T(s.hint, `${sw}.hint`); break;
         case 'misconception': T(s.wrong, `${sw}.wrong`); T(s.right, `${sw}.right`); T(s.why, `${sw}.why`); break;
-        case 'keypoints': TA(s.points, `${sw}.points`, 3); break;
-        case 'examtip': T(s.tip, `${sw}.tip`); T(s.marks, `${sw}.marks`, true); if (si < firstExplain) bad(`${sw}: exam tip must come after the concept`); break;
+        case 'keypoints': TA(s.points, `${sw}.points`, 3); if (MIDDLE && Array.isArray(s.points) && s.points.length > 6) bad(`${sw}: keep to 3–6 key points`); break;
+        case 'examtip': if (MIDDLE) bad(`${sw}: Class ${ch.class} has no exam tips (no board exam)`); T(s.tip, `${sw}.tip`); T(s.marks, `${sw}.marks`, true); if (si < firstExplain) bad(`${sw}: exam tip must come after the concept`); break;
         case 'close': if (!['hook', 'chapter'].includes(s.answers)) bad(`${sw}: answers must be hook or chapter`); T(s.text, `${sw}.text`); break;
       }
     });
@@ -393,20 +434,26 @@ for (const file of files) {
   const noLab = topics.filter((t) => !(t.steps || []).some((x) => x.type === 'lab'));
   if (topics.length && noLab.length > Math.ceil(0.3 * topics.length)) soft(`${noLab.length} of ${topics.length} topics have no lab (${noLab.map((t) => t.id).join(', ')}); at most ${Math.ceil(0.3 * topics.length)} may go without — build or reuse a lab (labs/CONTRACT.md, skill §6)`);
   const test = (ch.test && ch.test.items) || [];
-  if (test.length !== 20) bad(`test: needs 20 items, has ${test.length}`);
+  const testSize = MIDDLE ? MIDDLE_TEST : 20;
+  if (test.length !== testSize) bad(`test: needs ${testSize} items, has ${test.length}`);
   if (!ch.test || ch.test.pass !== 0.7) bad('test.pass must be 0.7');
   test.forEach((it, i) => item(it, `test.items[${i}]`, false));
   const n = (k) => test.filter((x) => x.type === k).length;
-  if (n('case') < 3) bad(`test: needs at least 3 case items (has ${n('case')})`);
-  if (n('ar') < 3) bad(`test: needs at least 3 assertion-reason items (has ${n('ar')})`);
-  if (n('short') < 4) bad(`test: needs at least 4 short items (has ${n('short')})`);
-  if (n('long') < 1) bad(`test: needs at least 1 long item (has ${n('long')})`);
+  if (MIDDLE) {
+    if (n('case') < 2) bad(`test: needs at least 2 case items (has ${n('case')})`);
+    if (n('short') < 2) bad(`test: needs at least 2 short items (has ${n('short')})`);
+    if (!test.some((x) => (x.type === 'mcq' || x.type === 'case') && (x.bloom === 'analyse' || x.bloom === 'evaluate'))) bad('test: needs at least 1 thinking question (an mcq or case with bloom analyse or evaluate)');
+  }
+  else if (n('case') < 3) bad(`test: needs at least 3 case items (has ${n('case')})`);
+  if (!MIDDLE && n('ar') < 3) bad(`test: needs at least 3 assertion-reason items (has ${n('ar')})`);
+  if (!MIDDLE && n('short') < 4) bad(`test: needs at least 4 short items (has ${n('short')})`);
+  if (!MIDDLE && n('long') < 1) bad(`test: needs at least 1 long item (has ${n('long')})`);
   const marks = test.reduce((a, x) => a + marksOf(x), 0);
   const constructed = test.filter((x) => x.type === 'short' || x.type === 'long').reduce((a, x) => a + marksOf(x), 0);
   const comp = test.filter((x) => x.type === 'case' || x.type === 'ar' || (x.type === 'mcq' && x.comp)).reduce((a, x) => a + marksOf(x), 0);
   const plain = test.filter((x) => x.type === 'mcq' && !x.comp).reduce((a, x) => a + marksOf(x), 0);
   const pc = (v) => Math.round((v / marks) * 100);
-  if (marks && (pc(comp) < 45 || pc(comp) > 55 || pc(plain) < 15 || pc(plain) > 25 || pc(constructed) < 25 || pc(constructed) > 35)) bad(`test mix by marks is ${pc(comp)}/${pc(plain)}/${pc(constructed)} (competency/plain MCQ/constructed); CBSE wants 50/20/30 (45–55, 15–25, 25–35)`);
+  if (!MIDDLE && marks && (pc(comp) < 45 || pc(comp) > 55 || pc(plain) < 15 || pc(plain) > 25 || pc(constructed) < 25 || pc(constructed) > 35)) bad(`test mix by marks is ${pc(comp)}/${pc(plain)}/${pc(constructed)} (competency/plain MCQ/constructed); CBSE wants 50/20/30 (45–55, 15–25, 25–35)`);
   // Spoken-Hindi and language-hygiene sweep over every "hi" string in the chapter.
   (function sweep(x, where) {
     if (Array.isArray(x)) return x.forEach((v, i) => sweep(v, `${where}[${i}]`));
@@ -416,7 +463,7 @@ for (const file of files) {
       for (const w of spokenHits(x.hi)) { if (ch.class <= 8) bad(`${where}: say "${SPOKEN_HI[w]}", not "${w}" (everyday Hindi)`); else W.push(`spoken Hindi: "${w}" → "${SPOKEN_HI[w]}"`); }
       for (const lang of ['en', 'hi']) { const m = String(x[lang]).match(/\\[A-Za-z]+|[\^_]\{/); if (m) bad(`${where}: LaTeX "${m[0]}" in ${lang}; write maths as plain symbols (π, ×, ², √, ∠, θ, °)`); }
       const bare = x.hi.replace(/\{\{eq:[^}]*\}\}/g, '').replace(/\([^)]*[A-Za-z][^)]*\)/g, '');
-      if (BARE_EN.test(bare)) bad(`${where}: English word "${bare.match(BARE_EN)[0]}" left in Hindi prose`);
+      if (!D1 && BARE_EN.test(bare)) bad(`${where}: English word "${bare.match(BARE_EN)[0]}" left in Hindi prose`);
     }
     for (const [k, v] of Object.entries(x)) if (k !== 'svg' && k !== 'en') sweep(v, `${where}.${k}`);
   })(ch, 'chapter');
