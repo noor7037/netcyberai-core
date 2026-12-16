@@ -28,13 +28,21 @@
    "title": "What her sacrifice teaches us",
    "labs": [],
    "why_no_lab": "The lesson of courage and duty is best talked over with a teacher after the story."
+  },
+  {
+   "n": "12.4",
+   "title": "Saying by what or with whom: the instrumental case",
+   "labs": [
+    "c07-sanskrit-gsde1-ch12-by"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-sanskrit-gsde1-ch12-story",
    "topic": "12.2",
-   "template": "sequence",
+   "template": "pada",
    "title": {
     "en": "The sacrifice of Panna Dhai",
     "hi": "पन्नाधाया का त्याग"
@@ -42,6 +50,7 @@
    "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "order",
     "items": [
      {
       "id": "king",
@@ -67,8 +76,8 @@
      {
       "id": "know",
       "text": {
-       "en": "पन्नाधाया तद् ज्ञातवती — Panna Dhai learned of the plot",
-       "hi": "पन्नाधाया तद् ज्ञातवती — पन्नाधाया को षड्यन्त्र का पता चला"
+       "en": "पन्नाधाया तत् ज्ञातवती — Panna Dhai learned of the plot",
+       "hi": "पन्नाधाया तत् ज्ञातवती — पन्नाधाया को षड्यन्त्र का पता चला"
       }
      },
      {
@@ -97,7 +106,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:king",
+     "target": "c:king",
      "expect": "placed:king",
      "say": {
       "en": "Put the first part of the story in place.",
@@ -131,11 +140,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
+     "target": "c:*",
      "expect": "ordered",
      "say": {
-      "en": "Arrange the whole story, then press Check.",
-      "hi": "पूरी कथा क्रम से लगाओ, फिर जाँचो दबाओ।"
+      "en": "Arrange the whole story.",
+      "hi": "पूरी कथा क्रम से लगाओ।"
      }
     },
     {
@@ -532,7 +541,7 @@
   {
    "id": "c07-sanskrit-gsde1-ch12-words",
    "topic": "12.2",
-   "template": "match",
+   "template": "pada",
    "title": {
     "en": "Words of the brave woman's story",
     "hi": "वीर नारी की कथा के शब्द"
@@ -540,14 +549,11 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
     "pairs": [
      {
       "id": "chhal",
-      "left": {
-       "en": "छलेन",
-       "hi": "छलेन"
-      },
+      "left": "छलेन",
       "right": {
        "en": "By deceit",
        "hi": "छल से"
@@ -559,10 +565,7 @@
      },
      {
       "id": "kutantra",
-      "left": {
-       "en": "कुतन्त्रम्",
-       "hi": "कुतन्त्रम्"
-      },
+      "left": "कुतन्त्रम्",
       "right": {
        "en": "An evil plot",
        "hi": "बुरा षड्यन्त्र"
@@ -574,10 +577,7 @@
      },
      {
       "id": "advitiya",
-      "left": {
-       "en": "अद्वितीयम्",
-       "hi": "अद्वितीयम्"
-      },
+      "left": "अद्वितीयम्",
       "right": {
        "en": "Matchless, without a second",
        "hi": "अनुपम, जिसका कोई दूसरा न हो"
@@ -589,10 +589,7 @@
      },
      {
       "id": "sarvasva",
-      "left": {
-       "en": "सर्वस्वम्",
-       "hi": "सर्वस्वम्"
-      },
+      "left": "सर्वस्वम्",
       "right": {
        "en": "Everything one owns",
        "hi": "अपना सब कुछ"
@@ -604,10 +601,7 @@
      },
      {
       "id": "swarn",
-      "left": {
-       "en": "स्वर्णिमाक्षरैः",
-       "hi": "स्वर्णिमाक्षरैः"
-      },
+      "left": "स्वर्णिमाक्षरैः",
       "right": {
        "en": "In golden letters",
        "hi": "सुनहरे अक्षरों से"
@@ -622,7 +616,7 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:chhal",
+     "target": "r:chhal",
      "expect": "matched:chhal",
      "say": {
       "en": "Match छलेन with its meaning.",
@@ -656,7 +650,7 @@
     },
     {
      "kind": "do",
-     "target": "left:swarn",
+     "target": "r:*",
      "expect": "all-matched",
      "say": {
       "en": "Match all the words.",
@@ -707,6 +701,222 @@
      "say": {
       "en": "Say a sentence about a brave person you know using अद्वितीयम्.",
       "hi": "किसी साहसी व्यक्ति के बारे में अद्वितीयम् का प्रयोग करके एक वाक्य बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-sanskrit-gsde1-ch12-by",
+   "topic": "12.4",
+   "template": "pada",
+   "title": {
+    "en": "By what, with whom",
+    "hi": "किससे, किसके साथ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "vibhakti",
+    "tagset": [
+     "प्रथमा",
+     "द्वितीया",
+     "तृतीया",
+     "क्रिया"
+    ],
+    "items": [
+     {
+      "id": "i1",
+      "words": [
+       "बनवीरः",
+       "छलेन",
+       "राज्यम्",
+       "अहरत्"
+      ],
+      "tags": [
+       "प्रथमा",
+       "तृतीया",
+       "द्वितीया",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "Banvir took the kingdom by deceit.",
+       "hi": "बनवीर ने छल से राज्य छीन लिया।"
+      }
+     },
+     {
+      "id": "i2",
+      "words": [
+       "पन्नाधाया",
+       "साहसेन",
+       "उदयसिंहम्",
+       "अरक्षत्"
+      ],
+      "tags": [
+       "प्रथमा",
+       "तृतीया",
+       "द्वितीया",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "Panna Dhai protected Udai Singh with courage.",
+       "hi": "पन्ना धाय ने साहस से उदयसिंह की रक्षा की।"
+      }
+     },
+     {
+      "id": "i3",
+      "words": [
+       "बालकः",
+       "मात्रा",
+       "सह",
+       "गच्छति"
+      ],
+      "tags": [
+       "प्रथमा",
+       "तृतीया",
+       "",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "The boy goes with his mother.",
+       "hi": "बालक माँ के साथ जाता है।"
+      }
+     },
+     {
+      "id": "i4",
+      "words": [
+       "जनाः",
+       "कथां",
+       "स्वर्णिमाक्षरैः",
+       "लिखन्ति"
+      ],
+      "tags": [
+       "प्रथमा",
+       "द्वितीया",
+       "तृतीया",
+       "क्रिया"
+      ],
+      "gloss": {
+       "en": "People write the story in golden letters.",
+       "hi": "लोग कथा स्वर्णिम अक्षरों से लिखते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "k:प्रथमा",
+     "expect": "case:प्रथमा",
+     "say": {
+      "en": "The lit word बनवीरः is the doer. Tap प्रथमा.",
+      "hi": "चमकता शब्द बनवीरः कर्ता है। प्रथमा छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "tagged:i1",
+     "say": {
+      "en": "Next comes छलेन, \"by deceit\". Name its job and the rest.",
+      "hi": "आगे छलेन है, \"छल से\"। इसका और बाक़ी शब्दों का काम बताओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "साहसः means courage. How do we say \"with courage\"?",
+      "hi": "साहसः का अर्थ हिम्मत है। \"हिम्मत से\" कैसे कहेंगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "साहसेन",
+       "hi": "साहसेन"
+      },
+      {
+       "id": "b",
+       "en": "साहसम्",
+       "hi": "साहसम्"
+      },
+      {
+       "id": "c",
+       "en": "साहसस्य",
+       "hi": "साहसस्य"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "tagged:i2",
+     "say": {
+      "en": "Name the jobs in the second sentence.",
+      "hi": "दूसरे वाक्य के शब्दों का काम बताओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "k:*",
+     "expect": "done",
+     "say": {
+      "en": "Finish the last two sentences. सह (with) is not lit: it just asks for तृतीया.",
+      "hi": "आख़िरी दो वाक्य पूरे करो। सह (साथ) नहीं चमकता: वह बस तृतीया माँगता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "तृतीया (the instrumental) tells by what or with what: छलेन (by deceit), साहसेन (with courage). It also comes with सह (together with): मात्रा सह. Masculine -अ words take -एन for one and -ऐः for many: स्वर्णिमाक्षरैः.",
+      "hi": "तृतीया बताती है किससे या किसके साथ: छलेन (छल से), साहसेन (साहस से)। सह (साथ) के साथ भी तृतीया आती है: मात्रा सह। -अ वाले पुल्लिंग शब्द एकवचन में -एन और बहुवचन में -ऐः लेते हैं: स्वर्णिमाक्षरैः।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In which word is the तृतीया? सः लेखन्या लिखति",
+        "hi": "किस शब्द में तृतीया है? सः लेखन्या लिखति"
+       },
+       "options": [
+        {
+         "en": "लेखन्या",
+         "hi": "लेखन्या"
+        },
+        {
+         "en": "सः",
+         "hi": "सः"
+        },
+        {
+         "en": "लिखति",
+         "hi": "लिखति"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "सः is the doer (प्रथमा).",
+         "hi": "सः कर्ता है (प्रथमा)।"
+        },
+        {
+         "en": "लिखति is the verb.",
+         "hi": "लिखति क्रिया है।"
+        }
+       ],
+       "why": {
+        "en": "लेखन्या = with a pen: the tool of writing.",
+        "hi": "लेखन्या = क़लम से: लिखने का साधन।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say what you do things with: अहं हस्तेन लिखामि, अहं नेत्राभ्यां पश्यामि.",
+      "hi": "बोलो कि तुम काम किससे करते हो: अहं हस्तेन लिखामि, अहं नेत्राभ्यां पश्यामि।"
      }
     }
    ]
