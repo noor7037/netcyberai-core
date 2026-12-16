@@ -4,7 +4,7 @@
 
 export type FromReader = {
   source: 'nca-reader';
-  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome';
+  type: 'ready' | 'where' | 'stop' | 'speak' | 'ask' | 'tap' | 'state' | 'chrome' | 'checked';
   hidden?: unknown; // 'chrome': the reader's bars stepped aside while reading down (or came back)
   id?: unknown;
   lang?: unknown;
@@ -25,6 +25,8 @@ export type FromReader = {
   playing?: unknown;
   percent?: unknown;
   can?: unknown;
+  // 'checked' (docs/50 §1a): a finished topic check's chosen options.
+  answers?: unknown;
 };
 
 export const MAX_SENTENCES = 120;
@@ -80,4 +82,19 @@ export function cleanTap(m: Pick<FromReader, 'text' | 'context' | 'lang' | 'rect
 // The reader's reading state for the bar: playing or not, how much of the topic is read (0 to 100), and whether this screen reads.
 export function cleanState(m: Pick<FromReader, 'playing' | 'percent' | 'can'>): { playing: boolean; percent: number; can: boolean } {
   return { playing: m.playing === true, percent: Math.round(num(m.percent, 0, 100) ?? 0), can: m.can === true };
+}
+
+// 'checked' (the library link, docs/50 §1a): a finished topic check from the reader, for the server to score. Only the
+// shape is checked here: the chapter key, a topic id like t03, and up to 40 item ids with a whole-number choice. The
+// server scores it from the chapter file and decides whether the chapter is the child's.
+export type ReaderCheck = { chapterKey: string; topicId: string; answers: { id: string; choice: number }[] };
+export function cleanChecked(m: Pick<FromReader, 'chapter' | 'topic' | 'answers'>): ReaderCheck | null {
+  if (typeof m.chapter !== 'string' || !/^[a-z0-9][a-z0-9._-]{2,119}$/.test(m.chapter)) return null;
+  if (typeof m.topic !== 'string' || !/^t\d{2}$/.test(m.topic)) return null;
+  if (!Array.isArray(m.answers)) return null;
+  const answers = m.answers
+    .slice(0, 40)
+    .filter((a): a is { id: string; choice: number } => !!a && typeof a.id === 'string' && /^[A-Za-z0-9_-]{1,60}(#\d{1,2})?$/.test(a.id) && Number.isInteger(a.choice) && a.choice >= 0 && a.choice < 10)
+    .map((a) => ({ id: a.id, choice: a.choice }));
+  return answers.length > 0 ? { chapterKey: m.chapter, topicId: m.topic, answers } : null;
 }

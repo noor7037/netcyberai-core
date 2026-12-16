@@ -12,7 +12,8 @@ import { NO_VOICE_EVENT } from '../english/speech';
 import { speakLine, stopLine } from '../voice/lineVoice';
 import { WordMenu, type Tap } from '../words/WordMenu';
 import { readWordSettings } from '../words/settings';
-import { aboutLine, cleanSpeak, cleanState, cleanTap, wordAt, type FromReader } from './messages';
+import { familyApi } from '../client';
+import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, wordAt, type FromReader } from './messages';
 
 // The book chapter page (W22-S2): the chapter reader framed under a slim bar that always shows the tutor's face, and the
 // Family voice for the reader. The reader (reader/reader.js) is plain files in a frame; it posts the sentences of what
@@ -99,6 +100,12 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       else if (m.type === 'stop') stop();
       else if (m.type === 'chrome') setChromeHidden(m.hidden === true);
       else if (m.type === 'state') setReader(cleanState(m));
+      else if (m.type === 'checked') {
+        // The library link (docs/50 §1a): the server scores the check and keeps it as the child's checked answers. A
+        // failure changes nothing on screen: the reader already showed the child the result.
+        const c = cleanChecked(m);
+        if (c) void familyApi('/api/family/book/check', 'POST', c);
+      }
       else if (m.type === 'tap') {
         const t = cleanTap(m);
         if (!t) return;
