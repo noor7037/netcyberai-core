@@ -1,0 +1,4025 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp2.ch03",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp2",
+ "number": 3,
+ "title": {
+  "en": "Finding Common Ground",
+  "hi": "साझा ज़मीन की तलाश"
+ },
+ "big_idea": {
+  "en": "Numbers share factors and multiples; the highest common factor and the lowest common multiple answer many everyday questions, and prime factorisation finds them quickly.",
+  "hi": "संख्याओं में factors और multiples साझा होते हैं; सबसे बड़ा common factor और सबसे छोटा common multiple कई रोज़ के सवालों का जवाब हैं, और prime factorisation इन्हें जल्दी निकालता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Find the HCF and LCM by listing factors and multiples.",
+   "hi": "Factors और multiples लिखकर HCF और LCM निकालना।"
+  },
+  {
+   "en": "Use prime factorisation to find the HCF and LCM.",
+   "hi": "Prime factorisation से HCF और LCM निकालना।"
+  },
+  {
+   "en": "Decide whether a problem needs the HCF or the LCM, and check with HCF × LCM = product.",
+   "hi": "तय करना कि सवाल में HCF चाहिए या LCM, और HCF × LCM = गुणनफल से जाँचना।"
+  }
+ ],
+ "minutes": 53,
+ "hook": {
+  "scene": {
+   "en": "Riya must cover an 18 by 12 floor with equal square tiles, as big as possible, without cutting. Kabir must stack 4 by 6 bricks, all the same way up, into the smallest solid square.",
+   "hi": "Riya को 18 × 12 का फ़र्श बराबर वर्गाकार टाइलों से ढकना है, जितनी बड़ी हो सकें, बिना काटे। Kabir को 4 × 6 की ईंटें, सब एक ही तरह, जमाकर सबसे छोटा ठोस वर्ग बनाना है।"
+  },
+  "question": {
+   "en": "What size are Riya's tiles and Kabir's square, and is there a quick way to find such answers?",
+   "hi": "Riya की टाइलें और Kabir का वर्ग किस साइज़ के होंगे, और क्या ऐसे जवाब निकालने का कोई जल्दी वाला तरीक़ा है?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "The highest common factor (HCF)",
+    "hi": "सबसे बड़ा common factor (HCF)"
+   },
+   "short": {
+    "en": "HCF",
+    "hi": "HCF"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.1"
+   ],
+   "outcomes": [
+    {
+     "en": "List the common factors of two numbers and pick the highest.",
+     "hi": "दो संख्याओं के common factors लिखना और सबसे बड़ा चुनना।"
+    },
+    {
+     "en": "Recognise HCF problems: the biggest equal size that divides two amounts exactly.",
+     "hi": "HCF वाले सवाल पहचानना: सबसे बड़ा बराबर हिस्सा जो दो मात्राओं को पूरा बाँटे।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "common factor",
+     "hi": "common factor (सार्व गुणनखंड)",
+     "gloss": {
+      "en": "a number that divides each of the given numbers exactly",
+      "hi": "ऐसी संख्या जो दी गई हर संख्या को पूरा बाँटे"
+     }
+    },
+    {
+     "en": "HCF",
+     "hi": "HCF (महत्तम समापवर्तक)",
+     "gloss": {
+      "en": "highest common factor: the biggest common factor",
+      "hi": "highest common factor: सबसे बड़ा common factor"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch03-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: which list gives all the factors of 12?",
+       "hi": "Class 6 से: किस सूची में 12 के सारे factors हैं?"
+      },
+      "options": [
+       {
+        "en": "1, 2, 3, 4, 6, 12",
+        "hi": "1, 2, 3, 4, 6, 12"
+       },
+       {
+        "en": "12, 24, 36, 48",
+        "hi": "12, 24, 36, 48"
+       },
+       {
+        "en": "2, 3",
+        "hi": "2, 3"
+       },
+       {
+        "en": "1, 2, 3, 4, 5, 6",
+        "hi": "1, 2, 3, 4, 5, 6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Each divides 12 exactly.",
+        "hi": "सही। हर एक 12 को पूरा बाँटता है।"
+       },
+       {
+        "en": "Those are multiples of 12.",
+        "hi": "ये 12 के multiples हैं।"
+       },
+       {
+        "en": "These are only its prime factors.",
+        "hi": "ये सिर्फ़ इसके prime factors हैं।"
+       },
+       {
+        "en": "5 does not divide 12, and 12 itself is missing.",
+        "hi": "5, 12 को नहीं बाँटता, और 12 ख़ुद छूट गया।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: factors and multiples",
+      "hi": "Class 6: factors और multiples"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Factors that two numbers share",
+      "hi": "वे factors जो दोनों संख्याओं में हैं"
+     },
+     "plain": {
+      "en": "The HCF of two numbers is the biggest number that divides both of them exactly.",
+      "hi": "दो संख्याओं का HCF वह सबसे बड़ी संख्या है जो दोनों को पूरा बाँटे।"
+     },
+     "body": [
+      {
+       "en": "Riya wants to tile a floor 18 units long and 12 units wide with equal square tiles, without cutting any. A tile of side 4 fits along 12 (three tiles) but not along 18 (4 does not divide 18). The tile side must be a factor of 18 and a factor of 12: a common factor.",
+       "hi": "Riya को 18 इकाई लंबा और 12 इकाई चौड़ा फ़र्श बराबर वर्गाकार टाइलों से ढकना है, कोई टाइल काटे बिना। 4 भुजा वाली टाइल 12 पर बैठती है (तीन टाइलें) पर 18 पर नहीं (4, 18 को नहीं बाँटता)। टाइल की भुजा 18 का भी factor हो और 12 का भी: यानी common factor।"
+      },
+      {
+       "en": "Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 12: 1, 2, 3, 4, 6, 12. Common factors: 1, 2, 3, 6. The highest common factor is 6. We write HCF(18, 12) = 6. So the biggest tile is 6 × 6, and 3 × 2 = 6 tiles cover the floor.",
+       "hi": "18 के factors: 1, 2, 3, 6, 9, 18। 12 के factors: 1, 2, 3, 4, 6, 12। Common factors: 1, 2, 3, 6। सबसे बड़ा common factor 6 है। हम लिखते हैं HCF(18, 12) = 6। इसलिए सबसे बड़ी टाइल 6 × 6 है, और 3 × 2 = 6 टाइलें फ़र्श ढक देती हैं।"
+      },
+      {
+       "en": "1 is a common factor of every pair of numbers, so the HCF is never less than 1. The HCF is never more than the smaller number.",
+       "hi": "1 हर जोड़ी का common factor है, इसलिए HCF कभी 1 से कम नहीं होता। HCF कभी छोटी संख्या से बड़ा नहीं होता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The biggest tile that fits",
+      "hi": "सबसे बड़ी टाइल जो बैठे"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g3aa{animation:g3aak 7s ease-in-out infinite}@keyframes g3aak{0%,8%{opacity:0}18%,100%{opacity:1}}.g3ar{animation:g3ark 7s ease-in-out infinite}@keyframes g3ark{0%,30%{opacity:0}40%,100%{opacity:1}}.g3at0{animation:g3atk0 7s ease-in-out infinite}@keyframes g3atk0{0%,40%{opacity:0.1}46%,100%{opacity:1}}.g3at1{animation:g3atk1 7s ease-in-out infinite}@keyframes g3atk1{0%,47%{opacity:0.1}53%,100%{opacity:1}}.g3at2{animation:g3atk2 7s ease-in-out infinite}@keyframes g3atk2{0%,54%{opacity:0.1}60%,100%{opacity:1}}.g3at3{animation:g3atk3 7s ease-in-out infinite}@keyframes g3atk3{0%,61%{opacity:0.1}67%,100%{opacity:1}}.g3at4{animation:g3atk4 7s ease-in-out infinite}@keyframes g3atk4{0%,68%{opacity:0.1}74%,100%{opacity:1}}.g3at5{animation:g3atk5 7s ease-in-out infinite}@keyframes g3atk5{0%,75%{opacity:0.1}81%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"20\" y=\"40\" width=\"144\" height=\"96\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><g class=\"g3aa\"><rect x=\"21\" y=\"41\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"21\" y=\"73\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"21\" y=\"105\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"53\" y=\"41\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"53\" y=\"73\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"53\" y=\"105\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"85\" y=\"41\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"85\" y=\"73\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"85\" y=\"105\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"117\" y=\"41\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"117\" y=\"73\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><rect x=\"117\" y=\"105\" width=\"30\" height=\"30\" rx=\"2\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/></g><rect class=\"g3ar\" x=\"148\" y=\"40\" width=\"16\" height=\"96\" fill=\"#B42318\" opacity=\"0.8\"/><rect x=\"196\" y=\"40\" width=\"144\" height=\"96\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><rect class=\"g3at0\" x=\"197\" y=\"41\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect class=\"g3at1\" x=\"245\" y=\"41\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect class=\"g3at2\" x=\"293\" y=\"41\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect class=\"g3at3\" x=\"197\" y=\"89\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect class=\"g3at4\" x=\"245\" y=\"89\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><rect class=\"g3at5\" x=\"293\" y=\"89\" width=\"46\" height=\"46\" rx=\"3\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"92\" y=\"154\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">4 × 4</text><text data-t=\"k3\" x=\"92\" y=\"172\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"268\" y=\"154\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">6 × 6</text><text data-t=\"k5\" x=\"268\" y=\"172\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"16\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" font-weight=\"bold\">18:</text><text x=\"16\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" font-weight=\"bold\">12:</text><circle cx=\"64\" cy=\"191\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"64\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"108\" cy=\"191\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"108\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"152\" cy=\"191\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"152\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"196\" cy=\"191\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"196\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"240\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">9</text><text x=\"284\" y=\"196\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">18</text><circle cx=\"64\" cy=\"215\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"64\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"108\" cy=\"215\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"108\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"152\" cy=\"215\" r=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.5\"/><text x=\"152\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"196\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">4</text><circle cx=\"240\" cy=\"215\" r=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text x=\"240\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"284\" y=\"220\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">12</text><rect x=\"12\" y=\"236\" width=\"336\" height=\"58\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k20\" x=\"180\" y=\"257\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k21\" x=\"180\" y=\"280\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Square tiles for an 18 × 12 floor",
+       "hi": "18 × 12 के फ़र्श के लिए वर्गाकार टाइलें"
+      },
+      "k3": {
+       "en": "a strip is left",
+       "hi": "एक पट्टी बचती है"
+      },
+      "k5": {
+       "en": "fits exactly",
+       "hi": "ठीक-ठीक बैठती हैं"
+      },
+      "k20": {
+       "en": "common factors of 18 and 12: 1, 2, 3, 6",
+       "hi": "18 और 12 के common factors: 1, 2, 3, 6"
+      },
+      "k21": {
+       "en": "HCF = 6: the biggest tile that fits",
+       "hi": "HCF = 6: सबसे बड़ी टाइल जो बैठती है"
+      }
+     },
+     "caption": {
+      "en": "On the left, 4 × 4 tiles cover 16 of the 18 units and a red strip is left. On the right, 6 × 6 tiles appear one by one and fit exactly. The factors of 18 and 12 are listed, and the common ones are circled: the biggest is 6.",
+      "hi": "बाएँ, 4 × 4 की टाइलें 18 में से 16 इकाई ढकती हैं और एक लाल पट्टी बचती है। दाएँ, 6 × 6 की टाइलें एक-एक करके आती हैं और ठीक बैठती हैं। 18 और 12 के factors लिखे हैं, और common वाले घेरे में हैं: सबसे बड़ा 6 है।"
+     },
+     "alt": {
+      "en": "Two rectangles 18 units by 12 units. The left one fills with blue 4 by 4 tiles, four across and three down, and then a red strip 2 units wide appears on the right edge: a strip is left. The right one fills with green 6 by 6 tiles, three across and two down, one after another: fits exactly. Below, factors of 18: 1, 2, 3, 6, 9, 18 and factors of 12: 1, 2, 3, 4, 6, 12, with 1, 2, 3 and 6 circled. A note: common factors of 18 and 12 are 1, 2, 3, 6; HCF = 6, the biggest tile that fits.",
+      "hi": "18 इकाई × 12 इकाई के दो आयत। बायाँ नीली 4 × 4 टाइलों से भरता है, चार आड़ी और तीन खड़ी, फिर दाएँ किनारे पर 2 इकाई चौड़ी लाल पट्टी दिखती है: एक पट्टी बचती है। दायाँ हरी 6 × 6 टाइलों से एक-एक करके भरता है, तीन आड़ी और दो खड़ी: ठीक बैठती हैं। नीचे 18 के factors: 1, 2, 3, 6, 9, 18 और 12 के factors: 1, 2, 3, 4, 6, 12, जिनमें 1, 2, 3 और 6 घेरे में हैं। नोट: 18 और 12 के common factors 1, 2, 3, 6; HCF = 6, सबसे बड़ी टाइल जो बैठती है।"
+     },
+     "notice": [
+      {
+       "en": "A tile side must divide 18 and also divide 12.",
+       "hi": "टाइल की भुजा 18 को भी बाँटे और 12 को भी।"
+      },
+      {
+       "en": "4 divides 12 but not 18, so a strip is left.",
+       "hi": "4, 12 को बाँटता है पर 18 को नहीं, इसलिए पट्टी बचती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Meher has 36 red beads and 48 blue beads. The plan is to make identical strings, using all beads, with the most strings possible. How many strings, and what is on each?",
+      "hi": "Meher के पास 36 लाल और 48 नीले मोती हैं। उसे सारे मोती लगाकर एक जैसी मालाएँ बनानी हैं, जितनी ज़्यादा हो सकें। कितनी मालाएँ बनेंगी, और हर एक में क्या होगा?"
+     },
+     "steps": [
+      {
+       "en": "The number of strings must divide 36 and 48: a common factor. Most strings means the highest one.",
+       "hi": "मालाओं की संख्या 36 और 48 दोनों को बाँटे: common factor। ज़्यादा से ज़्यादा मालाएँ यानी सबसे बड़ा।"
+      },
+      {
+       "en": "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. HCF = 12.",
+       "hi": "36 के factors: 1, 2, 3, 4, 6, 9, 12, 18, 36। 48 के factors: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48। HCF = 12।"
+      },
+      {
+       "en": "Each string gets 36 ÷ 12 = 3 red and 48 ÷ 12 = 4 blue beads.",
+       "hi": "हर माला में 36 ÷ 12 = 3 लाल और 48 ÷ 12 = 4 नीले मोती।"
+      }
+     ],
+     "answer": {
+      "en": "12 strings, each with 3 red and 4 blue beads.",
+      "hi": "12 मालाएँ, हर एक में 3 लाल और 4 नीले मोती।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find the HCF of 24 and 40.",
+       "hi": "अब तुम: 24 और 40 का HCF निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.",
+        "hi": "24 के factors: 1, 2, 3, 4, 6, 8, 12, 24।"
+       },
+       {
+        "en": "Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40.",
+        "hi": "40 के factors: 1, 2, 4, 5, 8, 10, 20, 40।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch03-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is the HCF of 24 and 40?",
+        "hi": "तो 24 और 40 का HCF क्या है?"
+       },
+       "options": [
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "8",
+         "hi": "8"
+        },
+        {
+         "en": "120",
+         "hi": "120"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "4 is common, but 8 is bigger and also common.",
+         "hi": "4 common है, पर 8 बड़ा है और वह भी common है।"
+        },
+        {
+         "en": "Right. 8 is the biggest number that divides both.",
+         "hi": "सही। 8 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+        },
+        {
+         "en": "120 is the LCM, a multiple.",
+         "hi": "120 तो LCM है, एक multiple।"
+        },
+        {
+         "en": "2 is common but not the highest.",
+         "hi": "2 common है पर सबसे बड़ा नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch03-common-factors",
+     "before": {
+      "en": "Try different square tiles on an 18 × 12 floor and find the biggest that fits.",
+      "hi": "18 × 12 के फ़र्श पर अलग-अलग वर्गाकार टाइलें आज़माओ और सबसे बड़ी जो बैठे, ढूँढ़ो।"
+     },
+     "after": {
+      "en": "Only common factors of 18 and 12 fitted: 1, 2, 3, 6. The biggest, 6, is the HCF.",
+      "hi": "सिर्फ़ 18 और 12 के common factors बैठे: 1, 2, 3, 6। सबसे बड़ा, 6, HCF है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch03-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the HCF of 15 and 25?",
+       "hi": "15 और 25 का HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "75 is a multiple of both, not a factor.",
+        "hi": "75 दोनों का multiple है, factor नहीं।"
+       },
+       {
+        "en": "1 is common, but 5 is bigger.",
+        "hi": "1 common है, पर 5 बड़ा है।"
+       },
+       {
+        "en": "Right. 5 is the biggest number that divides both.",
+        "hi": "सही। 5 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+       },
+       {
+        "en": "3 does not divide 25.",
+        "hi": "3, 25 को नहीं बाँटता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Which numbers divide 15? Which of them also divide 25?",
+      "hi": "15 को कौन-सी संख्याएँ बाँटती हैं? उनमें से कौन 25 को भी बाँटती हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The HCF of 18 and 12 is 36, because both go into 36.",
+      "hi": "18 और 12 का HCF 36 है, क्योंकि दोनों 36 में जाते हैं।"
+     },
+     "right": {
+      "en": "The HCF divides both numbers, so it is at most the smaller one: HCF(18, 12) = 6.",
+      "hi": "HCF दोनों संख्याओं को बाँटता है, इसलिए यह छोटी संख्या से बड़ा नहीं होता: HCF(18, 12) = 6।"
+     },
+     "why": {
+      "en": "A number that both go into is a common multiple. Factors go into the numbers; multiples are what the numbers go into.",
+      "hi": "जिसमें दोनों जाएँ, वह common multiple है। Factor संख्याओं में जाते हैं; multiples में संख्याएँ जाती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A common factor divides each number exactly.",
+       "hi": "Common factor हर संख्या को पूरा बाँटता है।"
+      },
+      {
+       "en": "The HCF is the highest common factor: HCF(18, 12) = 6.",
+       "hi": "HCF सबसे बड़ा common factor है: HCF(18, 12) = 6।"
+      },
+      {
+       "en": "1 is always a common factor; the HCF is never more than the smaller number.",
+       "hi": "1 हमेशा common factor है; HCF कभी छोटी संख्या से बड़ा नहीं होता।"
+      },
+      {
+       "en": "\"Biggest equal size that fits both exactly\" problems need the HCF.",
+       "hi": "\"सबसे बड़ा बराबर हिस्सा जो दोनों में पूरा बैठे\" वाले सवालों में HCF चाहिए।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch03-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the HCF of 12 and 30?",
+       "hi": "12 और 30 का HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 is common, but 6 is bigger.",
+        "hi": "3 common है, पर 6 बड़ा है।"
+       },
+       {
+        "en": "60 is the LCM.",
+        "hi": "60 तो LCM है।"
+       },
+       {
+        "en": "2 is common but not the highest.",
+        "hi": "2 common है पर सबसे बड़ा नहीं।"
+       },
+       {
+        "en": "Right. 6 is the biggest number that divides both.",
+        "hi": "सही। 6 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the HCF of 21 and 28?",
+       "hi": "21 और 28 का HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "84",
+        "hi": "84"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 7 is the biggest number that divides both.",
+        "hi": "सही। 7 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+       },
+       {
+        "en": "4 does not divide 21.",
+        "hi": "4, 21 को नहीं बाँटता।"
+       },
+       {
+        "en": "84 is the LCM.",
+        "hi": "84 तो LCM है।"
+       },
+       {
+        "en": "1 is common, but 7 is bigger.",
+        "hi": "1 common है, पर 7 बड़ा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the HCF of 9 and 27?",
+       "hi": "9 और 27 का HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "3 is common, but 9 itself divides 27.",
+        "hi": "3 common है, पर 9 ख़ुद 27 को बाँटता है।"
+       },
+       {
+        "en": "Right. 9 is the biggest number that divides both.",
+        "hi": "सही। 9 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+       },
+       {
+        "en": "27 does not divide 9.",
+        "hi": "27, 9 को नहीं बाँटता।"
+       },
+       {
+        "en": "1 is common but not the highest.",
+        "hi": "1 common है पर सबसे बड़ा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q007",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is a common factor of 20 and 30?",
+       "hi": "20 और 30 का common factor कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "60 is a common multiple.",
+        "hi": "60 common multiple है।"
+       },
+       {
+        "en": "4 does not divide 30.",
+        "hi": "4, 30 को नहीं बाँटता।"
+       },
+       {
+        "en": "Right. 10 divides both.",
+        "hi": "सही। 10 दोनों को बाँटता है।"
+       },
+       {
+        "en": "3 does not divide 20.",
+        "hi": "3, 20 को नहीं बाँटता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The HCF of two numbers is 8. Which could the numbers be?",
+       "hi": "दो संख्याओं का HCF 8 है। संख्याएँ कौन-सी हो सकती हैं?"
+      },
+      "options": [
+       {
+        "en": "8 and 12",
+        "hi": "8 और 12"
+       },
+       {
+        "en": "16 and 32",
+        "hi": "16 और 32"
+       },
+       {
+        "en": "4 and 8",
+        "hi": "4 और 8"
+       },
+       {
+        "en": "16 and 24",
+        "hi": "16 और 24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "HCF(8, 12) = 4.",
+        "hi": "HCF(8, 12) = 4।"
+       },
+       {
+        "en": "HCF(16, 32) = 16.",
+        "hi": "HCF(16, 32) = 16।"
+       },
+       {
+        "en": "8 does not divide 4.",
+        "hi": "8, 4 को नहीं बाँटता।"
+       },
+       {
+        "en": "Right. HCF(16, 24) = 8.",
+        "hi": "सही। HCF(16, 24) = 8।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two ribbons are 45 cm and 60 cm long. They are cut into equal pieces as long as possible, with nothing left. How long is each piece?",
+       "hi": "दो रिबन 45 cm और 60 cm लंबे हैं। इन्हें ज़्यादा से ज़्यादा लंबे बराबर टुकड़ों में काटा जाता है, कुछ नहीं बचता। हर टुकड़ा कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "15 cm",
+        "hi": "15 cm"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       },
+       {
+        "en": "180 cm",
+        "hi": "180 cm"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. HCF(45, 60) = 15.",
+        "hi": "सही। HCF(45, 60) = 15।"
+       },
+       {
+        "en": "5 works but is not the longest.",
+        "hi": "5 चलता है पर सबसे लंबा नहीं।"
+       },
+       {
+        "en": "That is the LCM, longer than both ribbons.",
+        "hi": "यह LCM है, दोनों रिबन से लंबा।"
+       },
+       {
+        "en": "3 works but is not the longest.",
+        "hi": "3 चलता है पर सबसे लंबा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which pair has HCF 1?",
+       "hi": "किस जोड़ी का HCF 1 है?"
+      },
+      "options": [
+       {
+        "en": "14 and 21",
+        "hi": "14 और 21"
+       },
+       {
+        "en": "14 and 25",
+        "hi": "14 और 25"
+       },
+       {
+        "en": "15 and 25",
+        "hi": "15 और 25"
+       },
+       {
+        "en": "12 and 26",
+        "hi": "12 और 26"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Both divisible by 7.",
+        "hi": "दोनों 7 से बँटते हैं।"
+       },
+       {
+        "en": "Right. 14 = 2 × 7 and 25 = 5 × 5 share no factor except 1.",
+        "hi": "सही। 14 = 2 × 7 और 25 = 5 × 5 में 1 के सिवा कोई factor साझा नहीं।"
+       },
+       {
+        "en": "Both divisible by 5.",
+        "hi": "दोनों 5 से बँटते हैं।"
+       },
+       {
+        "en": "Both are even.",
+        "hi": "दोनों सम हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Aman says: \"The HCF of two different numbers can be bigger than both.\" Is that possible?",
+       "hi": "Aman ने कहा: \"दो अलग संख्याओं का HCF दोनों से बड़ा हो सकता है।\" क्या यह संभव है?"
+      },
+      "options": [
+       {
+        "en": "Yes, for large numbers",
+        "hi": "हाँ, बड़ी संख्याओं के लिए"
+       },
+       {
+        "en": "Yes, if the numbers are odd",
+        "hi": "हाँ, अगर संख्याएँ विषम हों"
+       },
+       {
+        "en": "No: the HCF divides each number, so it cannot be bigger than either",
+        "hi": "नहीं: HCF हर संख्या को बाँटता है, इसलिए किसी से बड़ा नहीं हो सकता"
+       },
+       {
+        "en": "Yes, it is their product",
+        "hi": "हाँ, यह उनका गुणनफल है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Size does not change this.",
+        "hi": "आकार से यह नहीं बदलता।"
+       },
+       {
+        "en": "HCF(9, 15) = 3, smaller than both.",
+        "hi": "HCF(9, 15) = 3, दोनों से छोटा।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The product is a common multiple, not a factor.",
+        "hi": "गुणनफल common multiple है, factor नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "The lowest common multiple (LCM)",
+    "hi": "सबसे छोटा common multiple (LCM)"
+   },
+   "short": {
+    "en": "LCM",
+    "hi": "LCM"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.2"
+   ],
+   "outcomes": [
+    {
+     "en": "List multiples of two numbers and find the lowest common one.",
+     "hi": "दो संख्याओं के multiples लिखकर सबसे छोटा common multiple ढूँढ़ना।"
+    },
+    {
+     "en": "Recognise LCM problems: when two repeating things first happen together.",
+     "hi": "LCM वाले सवाल पहचानना: दो दोहराने वाली चीज़ें पहली बार साथ कब होती हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "common multiple",
+     "hi": "common multiple (सार्व गुणज)",
+     "gloss": {
+      "en": "a number that is a multiple of each of the given numbers",
+      "hi": "ऐसी संख्या जो दी गई हर संख्या का multiple हो"
+     }
+    },
+    {
+     "en": "LCM",
+     "hi": "LCM (लघुत्तम समापवर्त्य)",
+     "gloss": {
+      "en": "lowest common multiple: the smallest positive common multiple",
+      "hi": "lowest common multiple: सबसे छोटा positive common multiple"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch03-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 1: what is the HCF of 8 and 12?",
+       "hi": "Topic 1 से: 8 और 12 का HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a common multiple.",
+        "hi": "यह common multiple है।"
+       },
+       {
+        "en": "2 is common but not the highest.",
+        "hi": "2 common है पर सबसे बड़ा नहीं।"
+       },
+       {
+        "en": "8 does not divide 12.",
+        "hi": "8, 12 को नहीं बाँटता।"
+       },
+       {
+        "en": "Right. 4 is the biggest number dividing both.",
+        "hi": "सही। 4 सबसे बड़ी संख्या है जो दोनों को बाँटती है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इसी अध्याय का topic 1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Where two counts first meet",
+      "hi": "दो गिनतियाँ पहली बार कहाँ मिलती हैं"
+     },
+     "plain": {
+      "en": "The LCM of two numbers is the smallest number that both divide into exactly.",
+      "hi": "दो संख्याओं का LCM वह सबसे छोटी संख्या है जिसमें दोनों पूरे बँट जाएँ।"
+     },
+     "body": [
+      {
+       "en": "Kabir stacks bricks 4 units wide and 6 units tall, all the same way up. The width can be 4, 8, 12, 16, … (multiples of 4) and the height 6, 12, 18, … (multiples of 6). The stack is a square when the width equals the height: a common multiple.",
+       "hi": "Kabir ने 4 इकाई चौड़ी और 6 इकाई ऊँची ईंटें एक ही तरह रखकर जमाईं। चौड़ाई 4, 8, 12, 16, … (4 के multiples) और ऊँचाई 6, 12, 18, … (6 के multiples) हो सकती है। ढेर वर्ग तब बनता है जब चौड़ाई और ऊँचाई बराबर हों: common multiple।"
+      },
+      {
+       "en": "Multiples of 4: 4, 8, 12, 16, 20, 24, … Multiples of 6: 6, 12, 18, 24, … Common multiples: 12, 24, 36, … The lowest is 12, so LCM(4, 6) = 12. The smallest square is 12 × 12, made of 3 columns and 2 rows: 6 bricks.",
+       "hi": "4 के multiples: 4, 8, 12, 16, 20, 24, … 6 के multiples: 6, 12, 18, 24, … Common multiples: 12, 24, 36, … सबसे छोटा 12 है, इसलिए LCM(4, 6) = 12। सबसे छोटा वर्ग 12 × 12 है, 3 कॉलम और 2 पंक्ति: 6 ईंटें।"
+      },
+      {
+       "en": "The LCM is never less than the bigger number, and never more than the product of the two numbers.",
+       "hi": "LCM कभी बड़ी संख्या से छोटा नहीं होता, और कभी दोनों के गुणनफल से बड़ा नहीं होता।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Jumps of 4 and jumps of 6",
+      "hi": "4 की छलाँगें और 6 की छलाँगें"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g3bs0{animation:g3bq0 8s ease-in-out infinite}@keyframes g3bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g3bs1{animation:g3bq1 8s ease-in-out infinite}@keyframes g3bq1{0%,15%{opacity:0.18}21%,100%{opacity:1}}.g3bs2{animation:g3bq2 8s ease-in-out infinite}@keyframes g3bq2{0%,25%{opacity:0.18}31%,100%{opacity:1}}.g3bs3{animation:g3bq3 8s ease-in-out infinite}@keyframes g3bq3{0%,35%{opacity:0.18}41%,100%{opacity:1}}.g3bs4{animation:g3bq4 8s ease-in-out infinite}@keyframes g3bq4{0%,45%{opacity:0.18}51%,100%{opacity:1}}.g3bs5{animation:g3bq5 8s ease-in-out infinite}@keyframes g3bq5{0%,55%{opacity:0.18}61%,100%{opacity:1}}.g3bs6{animation:g3bq6 8s ease-in-out infinite}@keyframes g3bq6{0%,65%{opacity:0.18}71%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"20.0\" y1=\"82.0\" x2=\"336.5\" y2=\"82.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"24.0\" y1=\"77\" x2=\"24.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"74.0\" y1=\"77\" x2=\"74.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"124.0\" y1=\"77\" x2=\"124.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"174.0\" y1=\"77\" x2=\"174.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"224.0\" y1=\"77\" x2=\"224.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"274.0\" y1=\"77\" x2=\"274.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"324.0\" y1=\"77\" x2=\"324.0\" y2=\"87\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><g class=\"g3bs0\"><path d=\"M24.0,78 Q49.0,52 74.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><g class=\"g3bs1\"><path d=\"M74.0,78 Q99.0,52 124.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><g class=\"g3bs2\"><path d=\"M124.0,78 Q149.0,52 174.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><g class=\"g3bs3\"><path d=\"M174.0,78 Q199.0,52 224.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><g class=\"g3bs4\"><path d=\"M224.0,78 Q249.0,52 274.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><g class=\"g3bs5\"><path d=\"M274.0,78 Q299.0,52 324.0,78\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\"/></g><text x=\"24\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">0</text><text x=\"74\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">4</text><text x=\"124\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">8</text><text x=\"174\" y=\"102\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">12</text><text x=\"224\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">16</text><text x=\"274\" y=\"102\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">20</text><text x=\"324\" y=\"102\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">24</text><line x1=\"20.0\" y1=\"166.0\" x2=\"336.5\" y2=\"166.0\" stroke=\"#1C1B1A\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"24.0\" y1=\"161\" x2=\"24.0\" y2=\"171\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"99.0\" y1=\"161\" x2=\"99.0\" y2=\"171\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"174.0\" y1=\"161\" x2=\"174.0\" y2=\"171\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"249.0\" y1=\"161\" x2=\"249.0\" y2=\"171\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><line x1=\"324.0\" y1=\"161\" x2=\"324.0\" y2=\"171\" stroke=\"#1C1B1A\" stroke-width=\"1.3\"/><g class=\"g3bs0\"><path d=\"M24.0,162 Q61.5,136 99.0,162\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\"/></g><g class=\"g3bs1\"><path d=\"M99.0,162 Q136.5,136 174.0,162\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\"/></g><g class=\"g3bs3\"><path d=\"M174.0,162 Q211.5,136 249.0,162\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\"/></g><g class=\"g3bs4\"><path d=\"M249.0,162 Q286.5,136 324.0,162\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\"/></g><text x=\"24\" y=\"186\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">0</text><text x=\"99\" y=\"186\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">6</text><text x=\"174\" y=\"186\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">12</text><text x=\"249\" y=\"186\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">18</text><text x=\"324\" y=\"186\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">24</text><text data-t=\"k14\" x=\"24\" y=\"44\" font-size=\"13\" fill=\"#0F766E\" font-weight=\"bold\"/><text data-t=\"k15\" x=\"24\" y=\"124\" font-size=\"13\" fill=\"#E8702A\" font-weight=\"bold\"/><line x1=\"174.0\" y1=\"70\" x2=\"174.0\" y2=\"176\" stroke=\"#B42318\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" class=\"g3bs6\"/><line x1=\"324.0\" y1=\"70\" x2=\"324.0\" y2=\"176\" stroke=\"#B42318\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" class=\"g3bs6\"/><g class=\"g3bs6\"><rect x=\"12\" y=\"194\" width=\"336\" height=\"42\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\"/></g><text data-t=\"k16\" x=\"180\" y=\"212\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3bs6\"/><text data-t=\"k17\" x=\"180\" y=\"229\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" class=\"g3bs6\"/><rect x=\"12\" y=\"242\" width=\"336\" height=\"54\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k18\" x=\"180\" y=\"263\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k19\" x=\"180\" y=\"284\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Where do the jumps meet?",
+       "hi": "छलाँगें कहाँ मिलती हैं?"
+      },
+      "k14": {
+       "en": "multiples of 4",
+       "hi": "4 के multiples"
+      },
+      "k15": {
+       "en": "multiples of 6",
+       "hi": "6 के multiples"
+      },
+      "k16": {
+       "en": "common multiples: 12, 24, 36, …",
+       "hi": "12, 24, 36, … सब common multiples हैं"
+      },
+      "k17": {
+       "en": "they never stop",
+       "hi": "ये कभी ख़त्म नहीं होते"
+      },
+      "k18": {
+       "en": "LCM = 12: the first place they meet",
+       "hi": "LCM = 12: पहली जगह जहाँ दोनों मिलती हैं"
+      },
+      "k19": {
+       "en": "smallest square from 4 × 6 bricks: 12 × 12",
+       "hi": "4 × 6 की ईंटों से सबसे छोटा वर्ग: 12 × 12"
+      }
+     },
+     "caption": {
+      "en": "A teal frog jumps in 4s: 4, 8, 12, 16, 20, 24. An orange frog jumps in 6s: 6, 12, 18, 24. They first land on the same number at 12, then again at 24. The common multiples go on for ever; the lowest is 12.",
+      "hi": "हरा मेंढक 4-4 कूदता है: 4, 8, 12, 16, 20, 24। नारंगी मेंढक 6-6 कूदता है: 6, 12, 18, 24। दोनों पहली बार 12 पर एक ही संख्या पर आते हैं, फिर 24 पर। Common multiples कभी ख़त्म नहीं होते; सबसे छोटा 12 है।"
+     },
+     "alt": {
+      "en": "Two number lines from 0 to 24. On the top one, teal arcs jump in steps of 4: 0, 4, 8, 12, 16, 20, 24. On the bottom one, orange arcs jump in steps of 6: 0, 6, 12, 18, 24. Red dashed lines join the 12s and the 24s. A red box: common multiples 12, 24, 36 and so on; they never stop. A note: LCM = 12, the first place they meet; the smallest square from 4 by 6 bricks is 12 by 12.",
+      "hi": "0 से 24 तक दो number line। ऊपर वाली पर हरे चाप 4-4 कूदते हैं: 0, 4, 8, 12, 16, 20, 24। नीचे वाली पर नारंगी चाप 6-6 कूदते हैं: 0, 6, 12, 18, 24। लाल डैश लाइनें दोनों 12 और दोनों 24 को जोड़ती हैं। लाल बॉक्स: common multiples 12, 24, 36 वग़ैरह; ये कभी ख़त्म नहीं होते। नोट: LCM = 12, पहली जगह जहाँ दोनों मिलती हैं; 4 × 6 की ईंटों से सबसे छोटा वर्ग 12 × 12।"
+     },
+     "notice": [
+      {
+       "en": "Every common multiple is a multiple of 12.",
+       "hi": "हर common multiple, 12 का multiple है।"
+      },
+      {
+       "en": "0 is not counted: we want the lowest positive common multiple.",
+       "hi": "0 नहीं गिनते: हमें सबसे छोटा positive common multiple चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "One bell rings every 12 minutes and another every 18 minutes. They ring together at 9:00. When do they next ring together?",
+      "hi": "एक घंटी हर 12 मिनट पर बजती है और दूसरी हर 18 मिनट पर। दोनों 9:00 बजे साथ बजती हैं। अगली बार साथ कब बजेंगी?"
+     },
+     "steps": [
+      {
+       "en": "The first bell rings after 12, 24, 36, 48, … minutes; the second after 18, 36, 54, … minutes.",
+       "hi": "पहली घंटी 12, 24, 36, 48, … मिनट बाद बजती है; दूसरी 18, 36, 54, … मिनट बाद।"
+      },
+      {
+       "en": "The first common multiple is 36, so LCM(12, 18) = 36.",
+       "hi": "पहला common multiple 36 है, इसलिए LCM(12, 18) = 36।"
+      }
+     ],
+     "answer": {
+      "en": "They ring together again 36 minutes later, at 9:36.",
+      "hi": "ये 36 मिनट बाद, 9:36 पर फिर साथ बजेंगी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find the LCM of 6 and 8.",
+       "hi": "अब तुम: 6 और 8 का LCM निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Multiples of 8: 8, 16, 24, 32, …",
+        "hi": "8 के multiples: 8, 16, 24, 32, …"
+       },
+       {
+        "en": "Which of these is also a multiple of 6?",
+        "hi": "इनमें से कौन 6 का भी multiple है?"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch03-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is the LCM of 6 and 8?",
+        "hi": "तो 6 और 8 का LCM क्या है?"
+       },
+       "options": [
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "48",
+         "hi": "48"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        },
+        {
+         "en": "14",
+         "hi": "14"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 24 is the smallest number both divide into.",
+         "hi": "सही। 24 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+        },
+        {
+         "en": "48 is common, but 24 comes first.",
+         "hi": "48 common है, पर 24 पहले आता है।"
+        },
+        {
+         "en": "2 is the HCF.",
+         "hi": "2 तो HCF है।"
+        },
+        {
+         "en": "14 is 6 + 8, not a multiple of either.",
+         "hi": "14 तो 6 + 8 है, किसी का multiple नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch03-common-multiples",
+     "before": {
+      "en": "Add columns and rows of 4 × 6 bricks until the stack becomes a square.",
+      "hi": "4 × 6 की ईंटों के कॉलम और पंक्तियाँ जोड़ो जब तक ढेर वर्ग न बन जाए।"
+     },
+     "after": {
+      "en": "Width (multiples of 4) and height (multiples of 6) first matched at 12: the LCM.",
+      "hi": "चौड़ाई (4 के multiples) और ऊँचाई (6 के multiples) पहली बार 12 पर बराबर हुईं: यही LCM है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch03-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the LCM of 9 and 12?",
+       "hi": "9 और 12 का LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "108",
+        "hi": "108"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "108 is common, but a smaller one exists.",
+        "hi": "108 common है, पर इससे छोटा भी है।"
+       },
+       {
+        "en": "Right. 36 is the smallest number both divide into.",
+        "hi": "सही। 36 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       },
+       {
+        "en": "3 is the HCF.",
+        "hi": "3 तो HCF है।"
+       },
+       {
+        "en": "72 is common, but 36 comes first.",
+        "hi": "72 common है, पर 36 पहले आता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "List multiples of 12 and stop at the first one 9 divides.",
+      "hi": "12 के multiples लिखो और पहले उस पर रुको जिसे 9 बाँटे।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The LCM of two numbers is always their product.",
+      "hi": "दो संख्याओं का LCM हमेशा उनका गुणनफल होता है।"
+     },
+     "right": {
+      "en": "The product is a common multiple, but often not the lowest: 4 × 6 = 24, yet LCM(4, 6) = 12.",
+      "hi": "गुणनफल common multiple है, पर अक्सर सबसे छोटा नहीं: 4 × 6 = 24, फिर भी LCM(4, 6) = 12।"
+     },
+     "why": {
+      "en": "If the numbers share a factor, they meet earlier than their product. Only when the HCF is 1 is the LCM the product.",
+      "hi": "अगर संख्याओं में कोई factor साझा हो, तो वे गुणनफल से पहले मिल जाती हैं। सिर्फ़ HCF 1 होने पर LCM गुणनफल होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A common multiple is a multiple of each number.",
+       "hi": "Common multiple हर संख्या का multiple होता है।"
+      },
+      {
+       "en": "The LCM is the lowest common multiple: LCM(4, 6) = 12.",
+       "hi": "LCM सबसे छोटा common multiple है: LCM(4, 6) = 12।"
+      },
+      {
+       "en": "Common multiples never end; each is a multiple of the LCM.",
+       "hi": "Common multiples कभी ख़त्म नहीं होते; हर एक LCM का multiple है।"
+      },
+      {
+       "en": "\"When do they first happen together\" problems need the LCM.",
+       "hi": "\"पहली बार साथ कब होंगे\" वाले सवालों में LCM चाहिए।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch03-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the LCM of 4 and 10?",
+       "hi": "4 और 10 का LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "40 is common but 20 comes first.",
+        "hi": "40 common है पर 20 पहले आता है।"
+       },
+       {
+        "en": "2 is the HCF.",
+        "hi": "2 तो HCF है।"
+       },
+       {
+        "en": "Right. 20 is the smallest number both divide into.",
+        "hi": "सही। 20 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       },
+       {
+        "en": "14 is 4 + 10.",
+        "hi": "14 तो 4 + 10 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the LCM of 5 and 7?",
+       "hi": "5 और 7 का LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "12 is 5 + 7.",
+        "hi": "12 तो 5 + 7 है।"
+       },
+       {
+        "en": "1 is the HCF.",
+        "hi": "1 तो HCF है।"
+       },
+       {
+        "en": "70 is common, but 35 comes first.",
+        "hi": "70 common है, पर 35 पहले आता है।"
+       },
+       {
+        "en": "Right. 35 is the smallest number both divide into.",
+        "hi": "सही। 35 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the LCM of 8 and 16?",
+       "hi": "8 और 16 का LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "128",
+        "hi": "128"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 16 is the smallest number both divide into.",
+        "hi": "सही। 16 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       },
+       {
+        "en": "128 is the product; 16 is already a multiple of 8.",
+        "hi": "128 गुणनफल है; 16 ख़ुद 8 का multiple है।"
+       },
+       {
+        "en": "8 is the HCF.",
+        "hi": "8 तो HCF है।"
+       },
+       {
+        "en": "32 is common, but 16 comes first.",
+        "hi": "32 common है, पर 16 पहले आता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q018",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is a common multiple of 3 and 5?",
+       "hi": "3 और 5 का common multiple कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "8 is 3 + 5.",
+        "hi": "8 तो 3 + 5 है।"
+       },
+       {
+        "en": "Right. 30 = 3 × 10 = 5 × 6.",
+        "hi": "सही। 30 = 3 × 10 = 5 × 6।"
+       },
+       {
+        "en": "1 is a common factor.",
+        "hi": "1 common factor है।"
+       },
+       {
+        "en": "3 does not go into 25.",
+        "hi": "3, 25 में पूरा नहीं जाता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is true for any two numbers?",
+       "hi": "किन्हीं भी दो संख्याओं के लिए क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "The LCM is smaller than both numbers",
+        "hi": "LCM दोनों संख्याओं से छोटा होता है"
+       },
+       {
+        "en": "The LCM is always the product",
+        "hi": "LCM हमेशा गुणनफल होता है"
+       },
+       {
+        "en": "The LCM is at least as big as the bigger number",
+        "hi": "LCM कम से कम बड़ी संख्या जितना होता है"
+       },
+       {
+        "en": "The LCM is always even",
+        "hi": "LCM हमेशा सम होता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the HCF idea.",
+        "hi": "यह HCF वाली बात है।"
+       },
+       {
+        "en": "LCM(4, 6) = 12, not 24.",
+        "hi": "LCM(4, 6) = 12, 24 नहीं।"
+       },
+       {
+        "en": "Right. It must be a multiple of the bigger number.",
+        "hi": "सही। यह बड़ी संख्या का multiple होना चाहिए।"
+       },
+       {
+        "en": "LCM(3, 5) = 15.",
+        "hi": "LCM(3, 5) = 15।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Buses on route A leave every 15 minutes and on route B every 20 minutes. Both leave at 7:00. When do they next leave together?",
+       "hi": "Route A की बसें हर 15 मिनट और route B की हर 20 मिनट पर चलती हैं। दोनों 7:00 पर चलती हैं। अगली बार साथ कब चलेंगी?"
+      },
+      "options": [
+       {
+        "en": "7:35",
+        "hi": "7:35"
+       },
+       {
+        "en": "7:05",
+        "hi": "7:05"
+       },
+       {
+        "en": "12:00",
+        "hi": "12:00"
+       },
+       {
+        "en": "8:00",
+        "hi": "8:00"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "35 is 15 + 20.",
+        "hi": "35 तो 15 + 20 है।"
+       },
+       {
+        "en": "5 is the HCF.",
+        "hi": "5 तो HCF है।"
+       },
+       {
+        "en": "300 minutes is the product, 5 hours.",
+        "hi": "300 मिनट गुणनफल है, 5 घंटे।"
+       },
+       {
+        "en": "Right. LCM(15, 20) = 60 minutes.",
+        "hi": "सही। LCM(15, 20) = 60 मिनट।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two numbers have LCM 36. Which pair could they be?",
+       "hi": "दो संख्याओं का LCM 36 है। कौन-सी जोड़ी हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "9 and 12",
+        "hi": "9 और 12"
+       },
+       {
+        "en": "6 and 12",
+        "hi": "6 और 12"
+       },
+       {
+        "en": "8 and 9",
+        "hi": "8 और 9"
+       },
+       {
+        "en": "5 and 36",
+        "hi": "5 और 36"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. LCM(9, 12) = 36.",
+        "hi": "सही। LCM(9, 12) = 36।"
+       },
+       {
+        "en": "LCM(6, 12) = 12.",
+        "hi": "LCM(6, 12) = 12।"
+       },
+       {
+        "en": "LCM(8, 9) = 72.",
+        "hi": "LCM(8, 9) = 72।"
+       },
+       {
+        "en": "LCM(5, 36) = 180.",
+        "hi": "LCM(5, 36) = 180।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ravi needs the fewest 4 × 6 bricks to make a solid square, all bricks the same way up. Dev says 4 bricks. Who is right: Ravi's count of 6, or Dev's 4?",
+       "hi": "Ravi को एक ठोस वर्ग बनाने के लिए सबसे कम 4 × 6 ईंटें चाहिए, सब एक ही तरह रखी। Dev का कहना है 4 ईंटें। कौन सही है: Ravi की गिनती 6, या Dev की 4?"
+      },
+      "options": [
+       {
+        "en": "4: two across and two up",
+        "hi": "4: दो आड़ी और दो ऊपर"
+       },
+       {
+        "en": "6: the square is 12 × 12, which is 3 bricks across and 2 up",
+        "hi": "6: वर्ग 12 × 12 है, यानी 3 ईंटें आड़ी और 2 ऊपर"
+       },
+       {
+        "en": "Both are wrong: it needs 24",
+        "hi": "दोनों ग़लत: 24 चाहिए"
+       },
+       {
+        "en": "It cannot be done",
+        "hi": "यह नहीं हो सकता"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives 8 wide and 12 tall, not a square.",
+        "hi": "इससे 8 चौड़ा और 12 ऊँचा बनता है, वर्ग नहीं।"
+       },
+       {
+        "en": "Right. 3 × 2 = 6 bricks.",
+        "hi": "सही। 3 × 2 = 6 ईंटें।"
+       },
+       {
+        "en": "24 × 24 also works but needs 24 bricks; 12 × 12 is smaller.",
+        "hi": "24 × 24 भी चलता है पर उसमें 24 ईंटें लगती हैं; 12 × 12 छोटा है।"
+       },
+       {
+        "en": "A 12 × 12 square works.",
+        "hi": "12 × 12 का वर्ग बनता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Prime factorisation for HCF and LCM",
+    "hi": "HCF और LCM के लिए prime factorisation"
+   },
+   "short": {
+    "en": "Prime factors",
+    "hi": "Prime factors"
+   },
+   "minutes": 14,
+   "ncert": [
+    "3.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a number as a product of primes using a factor tree.",
+     "hi": "Factor tree से किसी संख्या को primes के गुणनफल में लिखना।"
+    },
+    {
+     "en": "Find the HCF and LCM of two numbers from their prime factorisations.",
+     "hi": "दो संख्याओं के prime factorisation से उनका HCF और LCM निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "prime factorisation",
+     "hi": "prime factorisation (अभाज्य गुणनखंडन)",
+     "gloss": {
+      "en": "writing a number as a product of primes: 24 = 2 × 2 × 2 × 3",
+      "hi": "किसी संख्या को primes के गुणनफल में लिखना: 24 = 2 × 2 × 2 × 3"
+     }
+    },
+    {
+     "en": "factor tree",
+     "hi": "factor tree",
+     "gloss": {
+      "en": "a diagram that splits a number into factors again and again until only primes are left",
+      "hi": "एक चित्र जो संख्या को बार-बार factors में बाँटता है जब तक सिर्फ़ primes बचें"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch03-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: which of these is a prime number?",
+       "hi": "Class 6 से: इनमें से prime संख्या कौन-सी है?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "15 = 3 × 5.",
+        "hi": "15 = 3 × 5।"
+       },
+       {
+        "en": "1 is neither prime nor composite.",
+        "hi": "1 न prime है न composite।"
+       },
+       {
+        "en": "Right. Its only factors are 1 and 13.",
+        "hi": "सही। इसके factors सिर्फ़ 1 और 13 हैं।"
+       },
+       {
+        "en": "21 = 3 × 7.",
+        "hi": "21 = 3 × 7।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: primes",
+      "hi": "Class 6: prime संख्याएँ"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Building numbers from primes",
+      "hi": "Primes से संख्याएँ बनाना"
+     },
+     "plain": {
+      "en": "Split both numbers into primes; the shared primes give the HCF, and all the primes (most times each) give the LCM.",
+      "hi": "दोनों संख्याओं को primes में बाँटो; साझा primes से HCF, और सारे primes (हर एक ज़्यादा से ज़्यादा बार) से LCM।"
+     },
+     "body": [
+      {
+       "en": "A factor tree splits a number until only primes are left: 24 = 2 × 12 = 2 × 2 × 6 = 2 × 2 × 2 × 3. However you start, you end with the same primes: three 2s and one 3.",
+       "hi": "Factor tree किसी संख्या को तब तक बाँटता है जब तक सिर्फ़ primes बचें: 24 = 2 × 12 = 2 × 2 × 6 = 2 × 2 × 2 × 3। कहीं से भी शुरू करो, वही primes मिलेंगे: तीन 2 और एक 3।"
+      },
+      {
+       "en": "Line up 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. The primes both contain are 2, 2 and 3, so HCF = 2 × 2 × 3 = 12. Any common factor must be built from shared primes only.",
+       "hi": "24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3 को मिलाकर लिखो। दोनों में साझा primes 2, 2 और 3 हैं, इसलिए HCF = 2 × 2 × 3 = 12। हर common factor सिर्फ़ साझा primes से बनता है।"
+      },
+      {
+       "en": "For the LCM, take each prime as many times as it appears in either number: three 2s (from 24) and two 3s (from 36). LCM = 2 × 2 × 2 × 3 × 3 = 72. This method is quick even for big numbers like 84 and 120.",
+       "hi": "LCM के लिए हर prime उतनी बार लो जितनी बार वह किसी भी संख्या में सबसे ज़्यादा आया: तीन 2 (24 से) और दो 3 (36 से)। LCM = 2 × 2 × 2 × 3 × 3 = 72। यह तरीक़ा 84 और 120 जैसी बड़ी संख्याओं में भी जल्दी चलता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Prime factorisation of 24 and 36",
+      "hi": "24 और 36 का prime factorisation"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g3cs0{animation:g3cq0 8s ease-in-out infinite}@keyframes g3cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g3cs1{animation:g3cq1 8s ease-in-out infinite}@keyframes g3cq1{0%,16%{opacity:0.18}22%,100%{opacity:1}}.g3cs2{animation:g3cq2 8s ease-in-out infinite}@keyframes g3cq2{0%,28%{opacity:0.18}34%,100%{opacity:1}}.g3cs3{animation:g3cq3 8s ease-in-out infinite}@keyframes g3cq3{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g3cs4{animation:g3cq4 8s ease-in-out infinite}@keyframes g3cq4{0%,51%{opacity:0.18}57%,100%{opacity:1}}.g3cs5{animation:g3cq5 8s ease-in-out infinite}@keyframes g3cq5{0%,63%{opacity:0.18}69%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g3cs0\"><line x1=\"64.0\" y1=\"52.0\" x2=\"36.0\" y2=\"70.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"76.0\" y1=\"52.0\" x2=\"92.0\" y2=\"70.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><g class=\"g3cs1\"><line x1=\"90.0\" y1=\"86.0\" x2=\"62.0\" y2=\"104.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"102.0\" y1=\"86.0\" x2=\"118.0\" y2=\"104.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><g class=\"g3cs2\"><line x1=\"116.0\" y1=\"120.0\" x2=\"88.0\" y2=\"138.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"128.0\" y1=\"120.0\" x2=\"144.0\" y2=\"138.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><g class=\"g3cs0\"><line x1=\"224.0\" y1=\"52.0\" x2=\"196.0\" y2=\"70.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"236.0\" y1=\"52.0\" x2=\"252.0\" y2=\"70.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><g class=\"g3cs1\"><line x1=\"250.0\" y1=\"86.0\" x2=\"222.0\" y2=\"104.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"262.0\" y1=\"86.0\" x2=\"278.0\" y2=\"104.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><g class=\"g3cs2\"><line x1=\"276.0\" y1=\"120.0\" x2=\"248.0\" y2=\"138.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /><line x1=\"288.0\" y1=\"120.0\" x2=\"304.0\" y2=\"138.0\" stroke=\"#4B5563\" stroke-width=\"1.4\" stroke-linecap=\"round\" /></g><text x=\"70\" y=\"48\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">24</text><circle cx=\"32\" cy=\"77\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"32\" y=\"82\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"96\" y=\"82\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">12</text><circle cx=\"58\" cy=\"111\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"58\" y=\"116\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"122\" y=\"116\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><circle cx=\"84\" cy=\"145\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"84\" y=\"150\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"148\" cy=\"145\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"148\" y=\"150\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"230\" y=\"48\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">36</text><circle cx=\"192\" cy=\"77\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"192\" y=\"82\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"256\" y=\"82\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">18</text><circle cx=\"218\" cy=\"111\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"218\" y=\"116\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"282\" y=\"116\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">9</text><circle cx=\"244\" cy=\"145\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"244\" y=\"150\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"308\" cy=\"145\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text x=\"308\" y=\"150\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text data-t=\"k16\" x=\"180\" y=\"172\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"14\" y=\"196\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\">24 =</text><text x=\"14\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\">36 =</text><text x=\"74\" y=\"196\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"108\" y=\"196\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"142\" y=\"196\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"176\" y=\"196\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"74\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"108\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"176\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"210\" y=\"226\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><line class=\"g3cs3\" x1=\"74\" y1=\"202\" x2=\"74\" y2=\"212\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-dasharray=\"3 2\"/><line class=\"g3cs3\" x1=\"108\" y1=\"202\" x2=\"108\" y2=\"212\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-dasharray=\"3 2\"/><line class=\"g3cs3\" x1=\"176\" y1=\"202\" x2=\"176\" y2=\"212\" stroke=\"#E8702A\" stroke-width=\"2.4\" stroke-dasharray=\"3 2\"/><text data-t=\"k27\" x=\"300\" y=\"212\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3cs3\"/><g class=\"g3cs4\"><rect x=\"12\" y=\"236\" width=\"336\" height=\"58\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text x=\"180\" y=\"258\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3cs4\">HCF = 2 × 2 × 3 = 12</text><text x=\"180\" y=\"282\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3cs5\">LCM = 2 × 2 × 2 × 3 × 3 = 72</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Factor trees: split until only primes are left",
+       "hi": "Factor tree: तब तक बाँटो जब तक सिर्फ़ prime बचें"
+      },
+      "k16": {
+       "en": "prime factorisation: the primes are circled",
+       "hi": "prime factorisation: prime घेरे में हैं"
+      },
+      "k27": {
+       "en": "shared: 2, 2, 3",
+       "hi": "साझा: 2, 2, 3"
+      }
+     },
+     "caption": {
+      "en": "Factor trees split 24 into 2 × 2 × 2 × 3 and 36 into 2 × 2 × 3 × 3. The primes they share, 2, 2 and 3, are paired: HCF = 2 × 2 × 3 = 12. Taking every prime as often as it appears most gives LCM = 2 × 2 × 2 × 3 × 3 = 72.",
+      "hi": "Factor tree 24 को 2 × 2 × 2 × 3 और 36 को 2 × 2 × 3 × 3 में बाँटते हैं। साझा prime, 2, 2 और 3, जोड़े जाते हैं: HCF = 2 × 2 × 3 = 12। हर prime को जितनी बार ज़्यादा से ज़्यादा आया, उतनी बार लेने से LCM = 2 × 2 × 2 × 3 × 3 = 72।"
+     },
+     "alt": {
+      "en": "Two factor trees. 24 splits into 2 and 12, 12 into 2 and 6, 6 into 2 and 3. 36 splits into 2 and 18, 18 into 2 and 9, 9 into 3 and 3. The primes at the ends are circled. Below, 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3, written in columns so that equal primes line up; orange dashed links join the 2, the 2 and the 3 that both have: shared 2, 2, 3. A note: HCF = 2 × 2 × 3 = 12; LCM = 2 × 2 × 2 × 3 × 3 = 72.",
+      "hi": "दो factor tree। 24 बँटता है 2 और 12 में, 12 बँटता है 2 और 6 में, 6 बँटता है 2 और 3 में। 36 बँटता है 2 और 18 में, 18 बँटता है 2 और 9 में, 9 बँटता है 3 और 3 में। सिरों वाले prime घेरे में हैं। नीचे 24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3, कॉलम में लिखे हैं ताकि एक जैसे prime एक सीध में आएँ; नारंगी डैश कड़ियाँ उन 2, 2 और 3 को जोड़ती हैं जो दोनों में हैं: साझा 2, 2, 3। नोट: HCF = 2 × 2 × 3 = 12; LCM = 2 × 2 × 2 × 3 × 3 = 72।"
+     },
+     "notice": [
+      {
+       "en": "Every number above 1 splits into primes in only one way (apart from order).",
+       "hi": "1 से बड़ी हर संख्या primes में सिर्फ़ एक तरह से बँटती है (क्रम छोड़कर)।"
+      },
+      {
+       "en": "HCF: only the shared primes. LCM: every prime, as often as it appears most.",
+       "hi": "HCF: सिर्फ़ साझा prime। LCM: हर prime, जितनी बार सबसे ज़्यादा आया।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the HCF and LCM of 84 and 120.",
+      "hi": "84 और 120 का HCF और LCM निकालो।"
+     },
+     "steps": [
+      {
+       "en": "84 = 2 × 2 × 3 × 7 and 120 = 2 × 2 × 2 × 3 × 5.",
+       "hi": "84 = 2 × 2 × 3 × 7 और 120 = 2 × 2 × 2 × 3 × 5।"
+      },
+      {
+       "en": "Shared primes: 2, 2, 3. HCF = 2 × 2 × 3 = 12.",
+       "hi": "साझा primes: 2, 2, 3। HCF = 2 × 2 × 3 = 12।"
+      },
+      {
+       "en": "Most of each prime: three 2s, one 3, one 5, one 7. LCM = 2 × 2 × 2 × 3 × 5 × 7 = 840.",
+       "hi": "हर prime सबसे ज़्यादा: तीन 2, एक 3, एक 5, एक 7। LCM = 2 × 2 × 2 × 3 × 5 × 7 = 840।"
+      }
+     ],
+     "answer": {
+      "en": "HCF = 12 and LCM = 840.",
+      "hi": "HCF = 12 और LCM = 840।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: 18 = 2 × 3 × 3 and 30 = 2 × 3 × 5. Find the HCF.",
+       "hi": "अब तुम: 18 = 2 × 3 × 3 और 30 = 2 × 3 × 5। HCF निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Shared primes: one 2 and one 3.",
+        "hi": "साझा primes: एक 2 और एक 3।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch03-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is HCF(18, 30)?",
+        "hi": "तो HCF(18, 30) क्या है?"
+       },
+       "options": [
+        {
+         "en": "90",
+         "hi": "90"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "18",
+         "hi": "18"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "90 is the LCM.",
+         "hi": "90 तो LCM है।"
+        },
+        {
+         "en": "The 2 is shared too.",
+         "hi": "2 भी साझा है।"
+        },
+        {
+         "en": "18 does not divide 30.",
+         "hi": "18, 30 को नहीं बाँटता।"
+        },
+        {
+         "en": "Right. 6 is the biggest number that divides both.",
+         "hi": "सही। 6 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch03-prime-hcf",
+     "before": {
+      "en": "Grow factor trees for 24 and 36, then pair their common primes.",
+      "hi": "24 और 36 के factor tree बनाओ, फिर साझा primes को जोड़ो।"
+     },
+     "after": {
+      "en": "The shared primes 2 × 2 × 3 made the HCF 12; all the primes made the LCM 72.",
+      "hi": "साझा primes 2 × 2 × 3 से HCF 12 बना; सारे primes से LCM 72।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch03-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the prime factorisation of 60?",
+       "hi": "60 का prime factorisation क्या है?"
+      },
+      "options": [
+       {
+        "en": "2 × 2 × 3 × 5",
+        "hi": "2 × 2 × 3 × 5"
+       },
+       {
+        "en": "2 × 3 × 10",
+        "hi": "2 × 3 × 10"
+       },
+       {
+        "en": "2 × 3 × 5",
+        "hi": "2 × 3 × 5"
+       },
+       {
+        "en": "6 × 10",
+        "hi": "6 × 10"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 4 × 15 = 60.",
+        "hi": "सही। 4 × 15 = 60।"
+       },
+       {
+        "en": "10 is not prime: it is 2 × 5.",
+        "hi": "10 prime नहीं: यह 2 × 5 है।"
+       },
+       {
+        "en": "That is 30; one 2 is missing.",
+        "hi": "यह 30 है; एक 2 छूट गया।"
+       },
+       {
+        "en": "Neither 6 nor 10 is prime.",
+        "hi": "6 और 10 दोनों prime नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Keep splitting until every number at the ends is prime.",
+      "hi": "बाँटते रहो जब तक सिरों की हर संख्या prime न हो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "To get the LCM, multiply all the primes of both numbers together: 24 × 36 written out.",
+      "hi": "LCM के लिए दोनों संख्याओं के सारे primes गुणा करो: 24 × 36 को खोलकर लिखो।"
+     },
+     "right": {
+      "en": "Use each prime only as many times as it appears most in one number: LCM(24, 36) = 72, not 864.",
+      "hi": "हर prime सिर्फ़ उतनी बार लो जितनी बार वह किसी एक संख्या में सबसे ज़्यादा आया: LCM(24, 36) = 72, 864 नहीं।"
+     },
+     "why": {
+      "en": "Multiplying all the primes gives the product 24 × 36 = 864, which counts the shared primes twice.",
+      "hi": "सारे primes गुणा करने से गुणनफल 24 × 36 = 864 मिलता है, जो साझा primes को दो बार गिनता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Every number greater than 1 is a product of primes in exactly one way.",
+       "hi": "1 से बड़ी हर संख्या primes का गुणनफल सिर्फ़ एक तरह से है।"
+      },
+      {
+       "en": "A factor tree finds the prime factors.",
+       "hi": "Factor tree से prime factors मिलते हैं।"
+      },
+      {
+       "en": "HCF: multiply the shared primes.",
+       "hi": "HCF: साझा primes का गुणा।"
+      },
+      {
+       "en": "LCM: multiply each prime the most times it appears in either number.",
+       "hi": "LCM: हर prime को उतनी बार गुणा करो जितनी बार वह किसी संख्या में सबसे ज़्यादा आया।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch03-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which is the prime factorisation of 36?",
+       "hi": "36 का prime factorisation कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "4 × 9",
+        "hi": "4 × 9"
+       },
+       {
+        "en": "2 × 2 × 3 × 3",
+        "hi": "2 × 2 × 3 × 3"
+       },
+       {
+        "en": "2 × 3 × 6",
+        "hi": "2 × 3 × 6"
+       },
+       {
+        "en": "2 × 2 × 9",
+        "hi": "2 × 2 × 9"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 and 9 are not prime.",
+        "hi": "4 और 9 prime नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "6 is not prime.",
+        "hi": "6 prime नहीं।"
+       },
+       {
+        "en": "9 is not prime.",
+        "hi": "9 prime नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the prime factorisation of 90?",
+       "hi": "90 का prime factorisation क्या है?"
+      },
+      "options": [
+       {
+        "en": "2 × 3 × 5",
+        "hi": "2 × 3 × 5"
+       },
+       {
+        "en": "9 × 10",
+        "hi": "9 × 10"
+       },
+       {
+        "en": "2 × 3 × 3 × 5",
+        "hi": "2 × 3 × 3 × 5"
+       },
+       {
+        "en": "2 × 2 × 3 × 5",
+        "hi": "2 × 2 × 3 × 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 30.",
+        "hi": "यह 30 है।"
+       },
+       {
+        "en": "Not primes.",
+        "hi": "ये prime नहीं।"
+       },
+       {
+        "en": "Right. 2 × 45 = 90 and 45 = 3 × 3 × 5.",
+        "hi": "सही। 2 × 45 = 90 और 45 = 3 × 3 × 5।"
+       },
+       {
+        "en": "That is 60.",
+        "hi": "यह 60 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "40 = 2 × 2 × 2 × 5 and 60 = 2 × 2 × 3 × 5. What is their HCF?",
+       "hi": "40 = 2 × 2 × 2 × 5 और 60 = 2 × 2 × 3 × 5। इनका HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 is common, but 2 × 2 × 5 = 20 is shared.",
+        "hi": "10 common है, पर 2 × 2 × 5 = 20 साझा है।"
+       },
+       {
+        "en": "120 is the LCM.",
+        "hi": "120 तो LCM है।"
+       },
+       {
+        "en": "5 is common, but more primes are shared.",
+        "hi": "5 common है, पर और primes भी साझा हैं।"
+       },
+       {
+        "en": "Right. 20 is the biggest number that divides both.",
+        "hi": "सही। 20 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Using the same factorisations, what is LCM(40, 60)?",
+       "hi": "उन्हीं factorisations से LCM(40, 60) क्या है?"
+      },
+      "options": [
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "2400",
+        "hi": "2400"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 120 is the smallest number both divide into.",
+        "hi": "सही। 120 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       },
+       {
+        "en": "2400 is the product.",
+        "hi": "2400 तो गुणनफल है।"
+       },
+       {
+        "en": "20 is the HCF.",
+        "hi": "20 तो HCF है।"
+       },
+       {
+        "en": "That uses four 2s; 40 has only three.",
+        "hi": "इसमें चार 2 लिए; 40 में सिर्फ़ तीन हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A number is 2 × 3 × 3 × 7. Which is NOT a factor of it?",
+       "hi": "एक संख्या 2 × 3 × 3 × 7 है। इनमें से कौन उसका factor नहीं है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "9 = 3 × 3 is inside.",
+        "hi": "9 = 3 × 3 इसमें है।"
+       },
+       {
+        "en": "Right. It has only one 2, and 4 = 2 × 2.",
+        "hi": "सही। इसमें सिर्फ़ एक 2 है, और 4 = 2 × 2।"
+       },
+       {
+        "en": "14 = 2 × 7 is inside.",
+        "hi": "14 = 2 × 7 इसमें है।"
+       },
+       {
+        "en": "21 = 3 × 7 is inside.",
+        "hi": "21 = 3 × 7 इसमें है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q031",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Arjun and Tara make factor trees for 48. Arjun starts with 6 × 8, Tara with 4 × 12. What do they end with?",
+       "hi": "Arjun और Tara 48 का factor tree बनाते हैं। Arjun की शुरुआत 6 × 8 से है, Tara की 4 × 12 से। आख़िर में क्या मिलेगा?"
+      },
+      "options": [
+       {
+        "en": "Different primes",
+        "hi": "अलग primes"
+       },
+       {
+        "en": "Arjun gets more primes",
+        "hi": "Arjun को ज़्यादा primes मिलेंगे"
+       },
+       {
+        "en": "The same primes: 2 × 2 × 2 × 2 × 3",
+        "hi": "वही primes: 2 × 2 × 2 × 2 × 3"
+       },
+       {
+        "en": "Tara's tree cannot finish",
+        "hi": "Tara का tree पूरा नहीं होगा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is always the same.",
+        "hi": "यह हमेशा एक जैसा रहता है।"
+       },
+       {
+        "en": "Both get five primes.",
+        "hi": "दोनों को पाँच primes मिलेंगे।"
+       },
+       {
+        "en": "Right. Prime factorisation is the same whatever the start.",
+        "hi": "सही। शुरुआत कुछ भी हो, prime factorisation एक ही रहता है।"
+       },
+       {
+        "en": "Every tree ends in primes.",
+        "hi": "हर tree primes पर ख़त्म होता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A = 2 × 2 × 5 and B = 2 × 5 × 5. Which statement is right?",
+       "hi": "A = 2 × 2 × 5 और B = 2 × 5 × 5। कौन-सा कथन सही है?"
+      },
+      "options": [
+       {
+        "en": "HCF = 20 and LCM = 50",
+        "hi": "HCF = 20 और LCM = 50"
+       },
+       {
+        "en": "HCF = 5 and LCM = 1000",
+        "hi": "HCF = 5 और LCM = 1000"
+       },
+       {
+        "en": "HCF = 1 and LCM = 100",
+        "hi": "HCF = 1 और LCM = 100"
+       },
+       {
+        "en": "HCF = 10 and LCM = 100",
+        "hi": "HCF = 10 और LCM = 100"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "20 does not divide 50.",
+        "hi": "20, 50 को नहीं बाँटता।"
+       },
+       {
+        "en": "1000 is the product A × B.",
+        "hi": "1000 तो A × B गुणनफल है।"
+       },
+       {
+        "en": "They share 2 and 5.",
+        "hi": "इनमें 2 और 5 साझा हैं।"
+       },
+       {
+        "en": "Right. Shared 2 × 5; most of each: 2 × 2 × 5 × 5.",
+        "hi": "सही। साझा 2 × 5; हर एक सबसे ज़्यादा: 2 × 2 × 5 × 5।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Diya says: \"HCF(84, 120) is 2 × 3 = 6, because 2 and 3 appear in both.\" What was missed?",
+       "hi": "Diya ने कहा: \"HCF(84, 120) = 2 × 3 = 6, क्योंकि 2 और 3 दोनों में हैं।\" इसमें क्या छूटा?"
+      },
+      "options": [
+       {
+        "en": "2 appears twice in both, so the HCF is 2 × 2 × 3 = 12",
+        "hi": "2 दोनों में दो बार है, इसलिए HCF = 2 × 2 × 3 = 12"
+       },
+       {
+        "en": "Nothing; 6 is right",
+        "hi": "कुछ नहीं; 6 सही है"
+       },
+       {
+        "en": "5 and 7 should be added too",
+        "hi": "5 और 7 भी जोड़ने थे"
+       },
+       {
+        "en": "The HCF is 840",
+        "hi": "HCF 840 है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Count how often each prime is shared.",
+        "hi": "सही। गिनो हर prime कितनी बार साझा है।"
+       },
+       {
+        "en": "12 also divides both, and 12 > 6.",
+        "hi": "12 भी दोनों को बाँटता है, और 12 > 6।"
+       },
+       {
+        "en": "5 is only in 120 and 7 only in 84.",
+        "hi": "5 सिर्फ़ 120 में और 7 सिर्फ़ 84 में है।"
+       },
+       {
+        "en": "840 is the LCM.",
+        "hi": "840 तो LCM है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Co-prime numbers and HCF × LCM",
+    "hi": "Co-prime संख्याएँ और HCF × LCM"
+   },
+   "short": {
+    "en": "Co-prime",
+    "hi": "Co-prime"
+   },
+   "minutes": 13,
+   "ncert": [
+    "3.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Recognise co-prime numbers and find their HCF and LCM.",
+     "hi": "Co-prime संख्याएँ पहचानना और उनका HCF और LCM निकालना।"
+    },
+    {
+     "en": "Use HCF × LCM = product of the two numbers to check or find a missing value.",
+     "hi": "HCF × LCM = दोनों संख्याओं का गुणनफल से जाँचना या छूटी संख्या निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "co-prime",
+     "hi": "co-prime (सह-अभाज्य)",
+     "gloss": {
+      "en": "two numbers whose only common factor is 1",
+      "hi": "ऐसी दो संख्याएँ जिनका common factor सिर्फ़ 1 हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch03-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. What is their HCF?",
+       "hi": "Topic 3 से: 24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3। इनका HCF क्या है?"
+      },
+      "options": [
+       {
+        "en": "72",
+        "hi": "72"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the LCM.",
+        "hi": "वह LCM है।"
+       },
+       {
+        "en": "Right. 2 × 2 × 3.",
+        "hi": "सही। 2 × 2 × 3।"
+       },
+       {
+        "en": "One shared 2 is missing.",
+        "hi": "एक साझा 2 छूट गया।"
+       },
+       {
+        "en": "The shared 3 is missing.",
+        "hi": "साझा 3 छूट गया।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "When numbers have nothing in common",
+      "hi": "जब संख्याओं में कुछ साझा न हो"
+     },
+     "plain": {
+      "en": "Co-prime numbers have HCF 1, and their LCM is their product.",
+      "hi": "Co-prime संख्याओं का HCF 1 होता है, और LCM उनका गुणनफल।"
+     },
+     "body": [
+      {
+       "en": "8 = 2 × 2 × 2 and 15 = 3 × 5 share no prime. Their only common factor is 1, so HCF(8, 15) = 1. Such numbers are called co-prime. Their LCM needs every prime: 2 × 2 × 2 × 3 × 5 = 120 = 8 × 15.",
+       "hi": "8 = 2 × 2 × 2 और 15 = 3 × 5 में कोई prime साझा नहीं। इनका common factor सिर्फ़ 1 है, इसलिए HCF(8, 15) = 1। ऐसी संख्याओं को co-prime कहते हैं। इनके LCM में हर prime चाहिए: 2 × 2 × 2 × 3 × 5 = 120 = 8 × 15।"
+      },
+      {
+       "en": "Co-prime numbers need not be prime: 8 and 15 are not. Two different primes are always co-prime, and two numbers next to each other (like 20 and 21) are always co-prime.",
+       "hi": "Co-prime संख्याएँ ख़ुद prime हों, ज़रूरी नहीं: 8 और 15 prime नहीं हैं। दो अलग primes हमेशा co-prime होते हैं, और पास-पास की दो संख्याएँ (जैसे 20 और 21) हमेशा co-prime होती हैं।"
+      },
+      {
+       "en": "A pattern: HCF × LCM = the product of the two numbers. For 24 and 36: 12 × 72 = 864 = 24 × 36. The HCF holds the shared primes once and the LCM holds the rest, so together they hold every prime of both numbers.",
+       "hi": "एक पैटर्न: HCF × LCM = दोनों संख्याओं का गुणनफल। 24 और 36 के लिए: 12 × 72 = 864 = 24 × 36। HCF में साझा primes एक बार हैं और LCM में बाक़ी, इसलिए मिलकर दोनों संख्याओं के सारे primes आ जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Co-prime numbers and a neat check",
+      "hi": "Co-prime संख्याएँ और एक बढ़िया जाँच"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g3ds0{animation:g3dq0 8s ease-in-out infinite}@keyframes g3dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g3ds1{animation:g3dq1 8s ease-in-out infinite}@keyframes g3dq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g3ds2{animation:g3dq2 8s ease-in-out infinite}@keyframes g3dq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g3ds3{animation:g3dq3 8s ease-in-out infinite}@keyframes g3dq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"38\" width=\"336\" height=\"104\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"30\" y=\"66\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\">8 =</text><text x=\"30\" y=\"96\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\">15 =</text><circle cx=\"92\" cy=\"61\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text x=\"92\" y=\"66\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"126\" cy=\"61\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text x=\"126\" y=\"66\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"160\" cy=\"61\" r=\"12\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text x=\"160\" y=\"66\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"92\" cy=\"91\" r=\"12\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/><text x=\"92\" y=\"96\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"126\" cy=\"91\" r=\"12\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/><text x=\"126\" y=\"96\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text data-t=\"k9\" x=\"270\" y=\"72\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3ds0\"/><text x=\"270\" y=\"96\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3ds0\">HCF = 1</text><text x=\"180\" y=\"128\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3ds1\">LCM = 8 × 15 = 120</text><text data-t=\"k12\" x=\"180\" y=\"166\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k13\" x=\"180\" y=\"190\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g3ds2\"><rect x=\"40\" y=\"204\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/></g><text x=\"180\" y=\"225\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3ds2\">12 × 72 = 864 = 24 × 36</text><g class=\"g3ds3\"><rect x=\"40\" y=\"244\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/></g><text x=\"180\" y=\"265\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g3ds3\">1 × 120 = 120 = 8 × 15</text><text data-t=\"k16\" x=\"180\" y=\"292\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Co-prime numbers share no prime",
+       "hi": "Co-prime संख्याओं में कोई prime साझा नहीं"
+      },
+      "k9": {
+       "en": "nothing to pair",
+       "hi": "जोड़ने को कुछ नहीं"
+      },
+      "k12": {
+       "en": "For any two numbers:",
+       "hi": "किन्हीं भी दो संख्याओं के लिए:"
+      },
+      "k13": {
+       "en": "HCF × LCM = first number × second number",
+       "hi": "HCF × LCM = पहली संख्या × दूसरी संख्या"
+      },
+      "k16": {
+       "en": "shared primes are counted once in each",
+       "hi": "साझा primes हर एक में एक बार गिने जाते हैं"
+      }
+     },
+     "caption": {
+      "en": "8 = 2 × 2 × 2 and 15 = 3 × 5 share no prime, so their HCF is 1 and their LCM is 8 × 15 = 120. For any two numbers, HCF × LCM equals the product of the numbers: 12 × 72 = 864 = 24 × 36.",
+      "hi": "8 = 2 × 2 × 2 और 15 = 3 × 5 में कोई prime साझा नहीं, इसलिए HCF 1 और LCM 8 × 15 = 120। किन्हीं भी दो संख्याओं में HCF × LCM, दोनों संख्याओं के गुणनफल के बराबर होता है: 12 × 72 = 864 = 24 × 36।"
+     },
+     "alt": {
+      "en": "A blue box: 8 = 2 × 2 × 2 in green circles and 15 = 3 × 5 in purple circles. Text: nothing to pair; HCF = 1; LCM = 8 × 15 = 120. Below: for any two numbers, HCF × LCM = first × second. Two green and purple strips show 12 × 72 = 864 = 24 × 36 and 1 × 120 = 120 = 8 × 15. A grey note: shared primes are counted once in each.",
+      "hi": "एक नीला बॉक्स: हरे घेरों में 8 = 2 × 2 × 2 और बैंगनी घेरों में 15 = 3 × 5। लिखा है: जोड़ने को कुछ नहीं; HCF = 1; LCM = 8 × 15 = 120। नीचे: किन्हीं भी दो संख्याओं के लिए HCF × LCM = पहली × दूसरी। हरी और बैंगनी पट्टियाँ दिखाती हैं 12 × 72 = 864 = 24 × 36 और 1 × 120 = 120 = 8 × 15। नीचे छोटा नोट: साझा primes हर एक में एक बार गिने जाते हैं।"
+     },
+     "notice": [
+      {
+       "en": "Co-prime numbers need not be prime themselves: 8 and 15 are both composite.",
+       "hi": "Co-prime संख्याएँ ख़ुद prime हों, ज़रूरी नहीं: 8 और 15 दोनों composite हैं।"
+      },
+      {
+       "en": "The check works because the HCF and LCM together use every prime of both numbers.",
+       "hi": "यह जाँच इसलिए चलती है क्योंकि HCF और LCM मिलकर दोनों संख्याओं के सारे primes लेते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "The HCF of two numbers is 6 and their product is 216. One number is 18. Find the other number and the LCM.",
+      "hi": "दो संख्याओं का HCF 6 है और उनका गुणनफल 216। एक संख्या 18 है। दूसरी संख्या और LCM निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The other number = 216 ÷ 18 = 12.",
+       "hi": "दूसरी संख्या = 216 ÷ 18 = 12।"
+      },
+      {
+       "en": "HCF × LCM = product, so LCM = 216 ÷ 6 = 36.",
+       "hi": "HCF × LCM = गुणनफल, इसलिए LCM = 216 ÷ 6 = 36।"
+      },
+      {
+       "en": "Check: HCF(18, 12) = 6 and LCM(18, 12) = 36.",
+       "hi": "जाँच: HCF(18, 12) = 6 और LCM(18, 12) = 36।"
+      }
+     ],
+     "answer": {
+      "en": "The other number is 12 and the LCM is 36.",
+      "hi": "दूसरी संख्या 12 है और LCM 36।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: 9 and 20 are co-prime. Find their LCM.",
+       "hi": "अब तुम: 9 और 20 co-prime हैं। इनका LCM निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Co-prime numbers have HCF 1, so LCM = product ÷ 1.",
+        "hi": "Co-prime संख्याओं का HCF 1 है, इसलिए LCM = गुणनफल ÷ 1।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch03-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is LCM(9, 20)?",
+        "hi": "तो LCM(9, 20) क्या है?"
+       },
+       "options": [
+        {
+         "en": "29",
+         "hi": "29"
+        },
+        {
+         "en": "1",
+         "hi": "1"
+        },
+        {
+         "en": "180",
+         "hi": "180"
+        },
+        {
+         "en": "360",
+         "hi": "360"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "29 is 9 + 20.",
+         "hi": "29 तो 9 + 20 है।"
+        },
+        {
+         "en": "1 is the HCF.",
+         "hi": "1 तो HCF है।"
+        },
+        {
+         "en": "Right. 180 is the smallest number both divide into.",
+         "hi": "सही। 180 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+        },
+        {
+         "en": "360 is a common multiple, but not the lowest.",
+         "hi": "360 common multiple है, पर सबसे छोटा नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch03-factor-pairs",
+     "before": {
+      "en": "Split 8 and 15 into primes and try to pair the common ones.",
+      "hi": "8 और 15 को primes में बाँटो और साझा वालों को जोड़ने की कोशिश करो।"
+     },
+     "after": {
+      "en": "Nothing paired, so the HCF was 1 and the LCM was the product, 120: 8 and 15 are co-prime.",
+      "hi": "कुछ नहीं जुड़ा, इसलिए HCF 1 और LCM गुणनफल 120 था: 8 और 15 co-prime हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch03-q036",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which pair is co-prime?",
+       "hi": "कौन-सी जोड़ी co-prime है?"
+      },
+      "options": [
+       {
+        "en": "15 and 21",
+        "hi": "15 और 21"
+       },
+       {
+        "en": "14 and 35",
+        "hi": "14 और 35"
+       },
+       {
+        "en": "12 and 18",
+        "hi": "12 और 18"
+       },
+       {
+        "en": "16 and 27",
+        "hi": "16 और 27"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both have 3.",
+        "hi": "दोनों में 3 है।"
+       },
+       {
+        "en": "Both have 7.",
+        "hi": "दोनों में 7 है।"
+       },
+       {
+        "en": "They share 2 and 3.",
+        "hi": "इनमें 2 और 3 साझा हैं।"
+       },
+       {
+        "en": "Right. 16 = 2 × 2 × 2 × 2 and 27 = 3 × 3 × 3 share no prime.",
+        "hi": "सही। 16 = 2 × 2 × 2 × 2 और 27 = 3 × 3 × 3 में कोई prime साझा नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Split each number into primes and look for a shared one.",
+      "hi": "हर संख्या को primes में बाँटो और साझा prime ढूँढ़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Co-prime numbers must both be prime numbers.",
+      "hi": "Co-prime संख्याएँ दोनों prime होनी चाहिए।"
+     },
+     "right": {
+      "en": "Co-prime only means the HCF is 1: 8 and 15 are co-prime though neither is prime.",
+      "hi": "Co-prime का मतलब सिर्फ़ इतना कि HCF 1 है: 8 और 15 co-prime हैं, जबकि दोनों prime नहीं।"
+     },
+     "why": {
+      "en": "Being co-prime is about a pair of numbers, not about each number alone.",
+      "hi": "Co-prime होना एक जोड़ी की बात है, अकेली संख्या की नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Co-prime numbers have HCF 1.",
+       "hi": "Co-prime संख्याओं का HCF 1 होता है।"
+      },
+      {
+       "en": "For co-prime numbers, LCM = product: LCM(8, 15) = 120.",
+       "hi": "Co-prime संख्याओं में LCM = गुणनफल: LCM(8, 15) = 120।"
+      },
+      {
+       "en": "For any two numbers, HCF × LCM = product of the numbers.",
+       "hi": "किन्हीं भी दो संख्याओं में HCF × LCM = दोनों का गुणनफल।"
+      },
+      {
+       "en": "Use it to check answers or find a missing number.",
+       "hi": "इससे उत्तर जाँचो या छूटी संख्या निकालो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Riya's biggest tile for the 18 × 12 floor is 6 × 6, because 6 is the HCF of 18 and 12, and 6 tiles cover it. Kabir's smallest square from 4 × 6 bricks is 12 × 12, because 12 is the LCM of 4 and 6, and it takes 6 bricks. The quick way for any numbers is prime factorisation: shared primes give the HCF, all the primes give the LCM, and HCF × LCM = 18 × 12 is a handy check (6 × 36 = 216).",
+      "hi": "Riya की 18 × 12 फ़र्श वाली सबसे बड़ी टाइल 6 × 6 है, क्योंकि 18 और 12 का HCF 6 है, और 6 टाइलें फ़र्श ढकती हैं। Kabir का 4 × 6 ईंटों से सबसे छोटा वर्ग 12 × 12 है, क्योंकि 4 और 6 का LCM 12 है, और उसमें 6 ईंटें लगती हैं। किन्हीं भी संख्याओं के लिए जल्दी वाला तरीक़ा prime factorisation है: साझा primes से HCF, सारे primes से LCM, और HCF × LCM = 18 × 12 एक काम की जाँच है (6 × 36 = 216)।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch03-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Two numbers are co-prime when …",
+       "hi": "दो संख्याएँ co-prime होती हैं जब …"
+      },
+      "options": [
+       {
+        "en": "their HCF is 1",
+        "hi": "उनका HCF 1 हो"
+       },
+       {
+        "en": "both are prime",
+        "hi": "दोनों prime हों"
+       },
+       {
+        "en": "both are even",
+        "hi": "दोनों सम हों"
+       },
+       {
+        "en": "their LCM is 1",
+        "hi": "उनका LCM 1 हो"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not needed: 8 and 15.",
+        "hi": "ज़रूरी नहीं: 8 और 15।"
+       },
+       {
+        "en": "Two even numbers share the factor 2.",
+        "hi": "दो सम संख्याओं में 2 साझा होता है।"
+       },
+       {
+        "en": "Only 1 and 1 have LCM 1.",
+        "hi": "सिर्फ़ 1 और 1 का LCM 1 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the LCM of 7 and 11?",
+       "hi": "7 और 11 का LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "77",
+        "hi": "77"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "154",
+        "hi": "154"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "18 is 7 + 11.",
+        "hi": "18 तो 7 + 11 है।"
+       },
+       {
+        "en": "Right. 77 is the smallest number both divide into.",
+        "hi": "सही। 77 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+       },
+       {
+        "en": "1 is the HCF.",
+        "hi": "1 तो HCF है।"
+       },
+       {
+        "en": "154 is common but not the lowest.",
+        "hi": "154 common है पर सबसे छोटा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q039",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair is NOT co-prime?",
+       "hi": "कौन-सी जोड़ी co-prime नहीं है?"
+      },
+      "options": [
+       {
+        "en": "20 and 21",
+        "hi": "20 और 21"
+       },
+       {
+        "en": "9 and 10",
+        "hi": "9 और 10"
+       },
+       {
+        "en": "22 and 33",
+        "hi": "22 और 33"
+       },
+       {
+        "en": "25 and 36",
+        "hi": "25 और 36"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Neighbours are co-prime.",
+        "hi": "पास-पास की संख्याएँ co-prime होती हैं।"
+       },
+       {
+        "en": "Neighbours are co-prime.",
+        "hi": "पास-पास की संख्याएँ co-prime होती हैं।"
+       },
+       {
+        "en": "Right. Both are divisible by 11.",
+        "hi": "सही। दोनों 11 से बँटते हैं।"
+       },
+       {
+        "en": "25 = 5 × 5, 36 = 2 × 2 × 3 × 3: nothing shared.",
+        "hi": "25 = 5 × 5, 36 = 2 × 2 × 3 × 3: कुछ साझा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "HCF(a, b) = 4 and LCM(a, b) = 60. What is a × b?",
+       "hi": "HCF(a, b) = 4 और LCM(a, b) = 60। a × b कितना है?"
+      },
+      "options": [
+       {
+        "en": "64",
+        "hi": "64"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 4 + 60.",
+        "hi": "यह 4 + 60 है।"
+       },
+       {
+        "en": "That is 60 ÷ 4.",
+        "hi": "यह 60 ÷ 4 है।"
+       },
+       {
+        "en": "That is 60 − 4.",
+        "hi": "यह 60 − 4 है।"
+       },
+       {
+        "en": "Right. 4 × 60.",
+        "hi": "सही। 4 × 60।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two numbers have product 300 and HCF 5. What is their LCM?",
+       "hi": "दो संख्याओं का गुणनफल 300 और HCF 5 है। उनका LCM क्या है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "1500",
+        "hi": "1500"
+       },
+       {
+        "en": "295",
+        "hi": "295"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 300 ÷ 5.",
+        "hi": "सही। 300 ÷ 5।"
+       },
+       {
+        "en": "That multiplies instead of dividing.",
+        "hi": "इसमें भाग की जगह गुणा कर दिया।"
+       },
+       {
+        "en": "That is 300 − 5.",
+        "hi": "यह 300 − 5 है।"
+       },
+       {
+        "en": "Only if the HCF were 1.",
+        "hi": "सिर्फ़ तब, जब HCF 1 होता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why are two numbers next to each other, like 34 and 35, always co-prime?",
+       "hi": "पास-पास की दो संख्याएँ, जैसे 34 और 35, हमेशा co-prime क्यों होती हैं?"
+      },
+      "options": [
+       {
+        "en": "Because one is always prime",
+        "hi": "क्योंकि एक हमेशा prime होता है"
+       },
+       {
+        "en": "A common factor would also divide their difference, 1",
+        "hi": "Common factor उनके अंतर, 1, को भी बाँटेगा"
+       },
+       {
+        "en": "Because one is odd",
+        "hi": "क्योंकि एक विषम है"
+       },
+       {
+        "en": "They are not always co-prime",
+        "hi": "ये हमेशा co-prime नहीं होतीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "34 and 35 are both composite.",
+        "hi": "34 और 35 दोनों composite हैं।"
+       },
+       {
+        "en": "Right. Only 1 divides 1.",
+        "hi": "सही। 1 को सिर्फ़ 1 बाँटता है।"
+       },
+       {
+        "en": "15 and 25 are odd and share 5.",
+        "hi": "15 और 25 विषम हैं और 5 साझा है।"
+       },
+       {
+        "en": "They always are.",
+        "hi": "ये हमेशा होती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "HCF(a, b) = 1. Which must be true?",
+       "hi": "HCF(a, b) = 1। क्या ज़रूर सही है?"
+      },
+      "options": [
+       {
+        "en": "a and b are both prime",
+        "hi": "a और b दोनों prime हैं"
+       },
+       {
+        "en": "a = 1 or b = 1",
+        "hi": "a = 1 या b = 1"
+       },
+       {
+        "en": "LCM(a, b) = a × b",
+        "hi": "LCM(a, b) = a × b"
+       },
+       {
+        "en": "LCM(a, b) = 1",
+        "hi": "LCM(a, b) = 1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "8 and 9 have HCF 1.",
+        "hi": "8 और 9 का HCF 1 है।"
+       },
+       {
+        "en": "8 and 15 have HCF 1.",
+        "hi": "8 और 15 का HCF 1 है।"
+       },
+       {
+        "en": "Right. HCF × LCM = a × b with HCF = 1.",
+        "hi": "सही। HCF × LCM = a × b, HCF = 1।"
+       },
+       {
+        "en": "The LCM is at least the bigger number.",
+        "hi": "LCM कम से कम बड़ी संख्या जितना होता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch03-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Zoya claims: \"HCF(6, 10) = 2 and LCM(6, 10) = 60.\" Use HCF × LCM to judge the claim.",
+       "hi": "Zoya का दावा: \"HCF(6, 10) = 2 और LCM(6, 10) = 60।\" HCF × LCM से यह दावा जाँचो।"
+      },
+      "options": [
+       {
+        "en": "Right: both values look fine",
+        "hi": "सही: दोनों मान ठीक लगते हैं"
+       },
+       {
+        "en": "Wrong: the HCF is 1",
+        "hi": "ग़लत: HCF 1 है"
+       },
+       {
+        "en": "We cannot check without factor trees",
+        "hi": "Factor tree के बिना नहीं जाँच सकते"
+       },
+       {
+        "en": "Wrong: 2 × 60 = 120, but 6 × 10 = 60, so the LCM is 30",
+        "hi": "ग़लत: 2 × 60 = 120, पर 6 × 10 = 60, इसलिए LCM 30 है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The check fails: 120 is not 60.",
+        "hi": "जाँच फ़ेल होती है: 120, 60 नहीं।"
+       },
+       {
+        "en": "6 and 10 are both even, so the HCF is 2.",
+        "hi": "6 और 10 दोनों सम हैं, इसलिए HCF 2 है।"
+       },
+       {
+        "en": "HCF × LCM = product is a quick check.",
+        "hi": "HCF × LCM = गुणनफल एक जल्दी वाली जाँच है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m2-ch03-q045",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the HCF of 16 and 24?",
+     "hi": "16 और 24 का HCF क्या है?"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "48",
+      "hi": "48"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 8 is the biggest number that divides both.",
+      "hi": "सही। 8 सबसे बड़ी संख्या है जो दोनों को पूरा बाँटती है।"
+     },
+     {
+      "en": "4 is common, but 8 is bigger.",
+      "hi": "4 common है, पर 8 बड़ा है।"
+     },
+     {
+      "en": "48 is the LCM.",
+      "hi": "48 तो LCM है।"
+     },
+     {
+      "en": "Not the highest.",
+      "hi": "सबसे बड़ा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q046",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the LCM of 10 and 15?",
+     "hi": "10 और 15 का LCM क्या है?"
+    },
+    "options": [
+     {
+      "en": "150",
+      "hi": "150"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "25",
+      "hi": "25"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "150 is the product.",
+      "hi": "150 तो गुणनफल है।"
+     },
+     {
+      "en": "Right. 30 is the smallest number both divide into.",
+      "hi": "सही। 30 सबसे छोटी संख्या है जिसमें दोनों पूरे बँटते हैं।"
+     },
+     {
+      "en": "5 is the HCF.",
+      "hi": "5 तो HCF है।"
+     },
+     {
+      "en": "25 is 10 + 15.",
+      "hi": "25 तो 10 + 15 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q047",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Which is a common factor of every pair of numbers?",
+     "hi": "हर जोड़ी का common factor कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "3 and 5 do not share 2.",
+      "hi": "3 और 5 में 2 साझा नहीं।"
+     },
+     {
+      "en": "0 is not a factor.",
+      "hi": "0 factor नहीं होता।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Most numbers do not share 10.",
+      "hi": "ज़्यादातर संख्याओं में 10 साझा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q048",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What is the prime factorisation of 72?",
+     "hi": "72 का prime factorisation क्या है?"
+    },
+    "options": [
+     {
+      "en": "8 × 9",
+      "hi": "8 × 9"
+     },
+     {
+      "en": "2 × 2 × 3 × 3",
+      "hi": "2 × 2 × 3 × 3"
+     },
+     {
+      "en": "2 × 3 × 12",
+      "hi": "2 × 3 × 12"
+     },
+     {
+      "en": "2 × 2 × 2 × 3 × 3",
+      "hi": "2 × 2 × 2 × 3 × 3"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Not primes.",
+      "hi": "ये prime नहीं।"
+     },
+     {
+      "en": "That is 36.",
+      "hi": "यह 36 है।"
+     },
+     {
+      "en": "12 is not prime.",
+      "hi": "12 prime नहीं।"
+     },
+     {
+      "en": "Right. 8 × 9 = 72.",
+      "hi": "सही। 8 × 9 = 72।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q049",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which kind of question needs the LCM?",
+     "hi": "किस तरह के सवाल में LCM चाहिए?"
+    },
+    "options": [
+     {
+      "en": "When will two lights that blink every 6 s and 8 s next blink together?",
+      "hi": "6 s और 8 s पर चमकने वाली दो बत्तियाँ अगली बार साथ कब चमकेंगी?"
+     },
+     {
+      "en": "What is the longest stick that measures 6 m and 8 m exactly?",
+      "hi": "सबसे लंबी डंडी कौन-सी है जो 6 m और 8 m को पूरा नाप दे?"
+     },
+     {
+      "en": "How many equal groups can 6 boys and 8 girls make?",
+      "hi": "6 लड़के और 8 लड़कियाँ कितने बराबर समूह बना सकते हैं?"
+     },
+     {
+      "en": "What is 6 + 8?",
+      "hi": "6 + 8 कितना है?"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. A first meeting time.",
+      "hi": "सही। पहली बार मिलने का समय।"
+     },
+     {
+      "en": "That is an HCF question.",
+      "hi": "यह HCF वाला सवाल है।"
+     },
+     {
+      "en": "That is an HCF question.",
+      "hi": "यह HCF वाला सवाल है।"
+     },
+     {
+      "en": "That is just addition.",
+      "hi": "यह सिर्फ़ जोड़ है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q050",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Lights blink every 6 seconds and every 8 seconds. They blink together now. After how many seconds do they next blink together?",
+     "hi": "बत्तियाँ हर 6 सेकंड और हर 8 सेकंड पर चमकती हैं। अभी साथ चमकीं। कितने सेकंड बाद फिर साथ चमकेंगी?"
+    },
+    "options": [
+     {
+      "en": "48",
+      "hi": "48"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Common, but 24 comes first.",
+      "hi": "Common है, पर 24 पहले आता है।"
+     },
+     {
+      "en": "Right. LCM(6, 8) = 24.",
+      "hi": "सही। LCM(6, 8) = 24।"
+     },
+     {
+      "en": "That is the HCF.",
+      "hi": "यह HCF है।"
+     },
+     {
+      "en": "That is 6 + 8.",
+      "hi": "यह 6 + 8 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q051",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A hall is 15 m by 9 m. What is the biggest square tile (side in whole metres) that covers it with no cutting?",
+     "hi": "एक हॉल 15 m × 9 m है। सबसे बड़ी वर्गाकार टाइल (भुजा पूरे मीटर में) कौन-सी है जो बिना काटे इसे ढके?"
+    },
+    "options": [
+     {
+      "en": "9 m × 9 m",
+      "hi": "9 m × 9 m"
+     },
+     {
+      "en": "45 m × 45 m",
+      "hi": "45 m × 45 m"
+     },
+     {
+      "en": "3 m × 3 m",
+      "hi": "3 m × 3 m"
+     },
+     {
+      "en": "5 m × 5 m",
+      "hi": "5 m × 5 m"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "9 does not divide 15.",
+      "hi": "9, 15 को नहीं बाँटता।"
+     },
+     {
+      "en": "Bigger than the hall.",
+      "hi": "हॉल से भी बड़ी।"
+     },
+     {
+      "en": "Right. HCF(15, 9) = 3.",
+      "hi": "सही। HCF(15, 9) = 3।"
+     },
+     {
+      "en": "5 does not divide 9.",
+      "hi": "5, 9 को नहीं बाँटता।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q052",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "If a number divides both 20 and 30, it must also divide …",
+     "hi": "अगर कोई संख्या 20 और 30 दोनों को बाँटे, तो वह ज़रूर बाँटेगी …"
+    },
+    "options": [
+     {
+      "en": "60, but not 10",
+      "hi": "60, पर 10 नहीं"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "Only 1",
+      "hi": "सिर्फ़ 1"
+     },
+     {
+      "en": "10, their HCF",
+      "hi": "10, उनका HCF"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "It divides both.",
+      "hi": "यह दोनों को बाँटती है।"
+     },
+     {
+      "en": "No reason for 7.",
+      "hi": "7 का कोई कारण नहीं।"
+     },
+     {
+      "en": "It divides 10 as well.",
+      "hi": "यह 10 को भी बाँटती है।"
+     },
+     {
+      "en": "Right. Every common factor divides the HCF.",
+      "hi": "सही। हर common factor, HCF को बाँटता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q053",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which statement is always true?",
+     "hi": "कौन-सा कथन हमेशा सही है?"
+    },
+    "options": [
+     {
+      "en": "HCF(a, b) ≤ LCM(a, b)",
+      "hi": "HCF(a, b) ≤ LCM(a, b)"
+     },
+     {
+      "en": "HCF(a, b) > LCM(a, b)",
+      "hi": "HCF(a, b) > LCM(a, b)"
+     },
+     {
+      "en": "LCM(a, b) = a × b",
+      "hi": "LCM(a, b) = a × b"
+     },
+     {
+      "en": "HCF(a, b) = 1",
+      "hi": "HCF(a, b) = 1"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. The HCF is at most the smaller number, the LCM at least the bigger.",
+      "hi": "सही। HCF छोटी संख्या से बड़ा नहीं, LCM बड़ी संख्या से छोटा नहीं।"
+     },
+     {
+      "en": "Never.",
+      "hi": "कभी नहीं।"
+     },
+     {
+      "en": "Only for co-prime numbers.",
+      "hi": "सिर्फ़ co-prime संख्याओं में।"
+     },
+     {
+      "en": "Only for co-prime numbers.",
+      "hi": "सिर्फ़ co-prime संख्याओं में।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q054",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "12 = 2 × 2 × 3 and 18 = 2 × 3 × 3. What is LCM(12, 18)?",
+     "hi": "12 = 2 × 2 × 3 और 18 = 2 × 3 × 3। LCM(12, 18) क्या है?"
+    },
+    "options": [
+     {
+      "en": "216",
+      "hi": "216"
+     },
+     {
+      "en": "36",
+      "hi": "36"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "72",
+      "hi": "72"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is the product.",
+      "hi": "यह गुणनफल है।"
+     },
+     {
+      "en": "Right. 2 × 2 × 3 × 3.",
+      "hi": "सही। 2 × 2 × 3 × 3।"
+     },
+     {
+      "en": "That is the HCF.",
+      "hi": "यह HCF है।"
+     },
+     {
+      "en": "That uses three 2s.",
+      "hi": "इसमें तीन 2 लिए।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q055",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Ishaan says the HCF of 25 and 40 is 10. Which is the best check?",
+     "hi": "Ishaan का कहना है कि 25 और 40 का HCF 10 है। सबसे अच्छी जाँच कौन-सी है?"
+    },
+    "options": [
+     {
+      "en": "10 divides 40, so it is right",
+      "hi": "10, 40 को बाँटता है, इसलिए सही है"
+     },
+     {
+      "en": "The HCF must be 200",
+      "hi": "HCF 200 होना चाहिए"
+     },
+     {
+      "en": "10 does not divide 25, so 10 cannot be a common factor; the HCF is 5",
+      "hi": "10, 25 को नहीं बाँटता, इसलिए 10 common factor नहीं हो सकता; HCF 5 है"
+     },
+     {
+      "en": "25 and 40 are co-prime",
+      "hi": "25 और 40 co-prime हैं"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It must divide 25 too.",
+      "hi": "इसे 25 को भी बाँटना चाहिए।"
+     },
+     {
+      "en": "200 is the LCM.",
+      "hi": "200 तो LCM है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Both are divisible by 5.",
+      "hi": "दोनों 5 से बँटते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q056",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What is LCM(3, 4, 6)?",
+     "hi": "LCM(3, 4, 6) क्या है?"
+    },
+    "options": [
+     {
+      "en": "72",
+      "hi": "72"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the product.",
+      "hi": "यह गुणनफल है।"
+     },
+     {
+      "en": "Common, but 12 comes first.",
+      "hi": "Common है, पर 12 पहले आता है।"
+     },
+     {
+      "en": "4 does not divide 6.",
+      "hi": "4, 6 को पूरा नहीं बाँटता।"
+     },
+     {
+      "en": "Right. 12 is the first number all three divide.",
+      "hi": "सही। 12 पहली संख्या है जिसे तीनों बाँटते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "HCF(36, 54) = ?",
+     "hi": "HCF(36, 54) = ?"
+    },
+    "options": [
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "108",
+      "hi": "108"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 36 = 2 × 2 × 3 × 3, 54 = 2 × 3 × 3 × 3; shared 2 × 3 × 3.",
+      "hi": "सही। 36 = 2 × 2 × 3 × 3, 54 = 2 × 3 × 3 × 3; साझा 2 × 3 × 3।"
+     },
+     {
+      "en": "The shared 2 is missing.",
+      "hi": "साझा 2 छूट गया।"
+     },
+     {
+      "en": "That is the LCM.",
+      "hi": "यह LCM है।"
+     },
+     {
+      "en": "One shared 3 is missing.",
+      "hi": "एक साझा 3 छूट गया।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-q058",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which pair of numbers is co-prime?",
+     "hi": "कौन-सी जोड़ी co-prime है?"
+    },
+    "options": [
+     {
+      "en": "35 and 21",
+      "hi": "35 और 21"
+     },
+     {
+      "en": "35 and 18",
+      "hi": "35 और 18"
+     },
+     {
+      "en": "18 and 27",
+      "hi": "18 और 27"
+     },
+     {
+      "en": "26 and 39",
+      "hi": "26 और 39"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Both have 7.",
+      "hi": "दोनों में 7 है।"
+     },
+     {
+      "en": "Right. 35 = 5 × 7 and 18 = 2 × 3 × 3 share nothing.",
+      "hi": "सही। 35 = 5 × 7 और 18 = 2 × 3 × 3 में कुछ साझा नहीं।"
+     },
+     {
+      "en": "Both have 9.",
+      "hi": "दोनों में 9 है।"
+     },
+     {
+      "en": "Both have 13.",
+      "hi": "दोनों में 13 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-c059",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Meher packs 48 pencils and 60 erasers into identical gift bags, with nothing left over, making as many bags as possible.",
+     "hi": "Meher ने 48 पेंसिलें और 60 रबर एक जैसे गिफ़्ट बैग में भरे, कुछ नहीं बचा, और जितने ज़्यादा बैग हो सकें।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many bags?",
+       "hi": "कितने बैग?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "108",
+        "hi": "108"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Works, but 12 is more.",
+        "hi": "चलता है, पर 12 ज़्यादा है।"
+       },
+       {
+        "en": "That is the LCM.",
+        "hi": "यह LCM है।"
+       },
+       {
+        "en": "Right. HCF(48, 60) = 12.",
+        "hi": "सही। HCF(48, 60) = 12।"
+       },
+       {
+        "en": "That is 48 + 60.",
+        "hi": "यह 48 + 60 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many pencils go in each bag?",
+       "hi": "हर बैग में कितनी पेंसिलें?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the eraser count, 60 ÷ 12.",
+        "hi": "यह रबर की संख्या है, 60 ÷ 12।"
+       },
+       {
+        "en": "That is the number of bags.",
+        "hi": "यह बैगों की संख्या है।"
+       },
+       {
+        "en": "48 ÷ 8 = 6 bags, not 12.",
+        "hi": "48 ÷ 8 = 6 बैग, 12 नहीं।"
+       },
+       {
+        "en": "Right. 48 ÷ 12.",
+        "hi": "सही। 48 ÷ 12।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-c060",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Two runners go round a track. Aman takes 6 minutes per round and Rina 9 minutes. They start together at 7:00.",
+     "hi": "दो धावक ट्रैक के चक्कर लगाते हैं। Aman को एक चक्कर में 6 मिनट और Rina को 9 मिनट लगते हैं। दोनों 7:00 पर साथ शुरू करते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "After how many minutes are they next at the start together?",
+       "hi": "कितने मिनट बाद वे फिर से शुरू वाली जगह पर साथ होंगे?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. LCM(6, 9) = 18.",
+        "hi": "सही। LCM(6, 9) = 18।"
+       },
+       {
+        "en": "Common, but 18 comes first.",
+        "hi": "Common है, पर 18 पहले आता है।"
+       },
+       {
+        "en": "That is the HCF.",
+        "hi": "यह HCF है।"
+       },
+       {
+        "en": "That is 6 + 9.",
+        "hi": "यह 6 + 9 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many rounds has Aman run by then?",
+       "hi": "तब तक Aman ने कितने चक्कर लगाए?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is Rina: 18 ÷ 9.",
+        "hi": "यह Rina के हैं: 18 ÷ 9।"
+       },
+       {
+        "en": "Right. 18 ÷ 6.",
+        "hi": "सही। 18 ÷ 6।"
+       },
+       {
+        "en": "That is the time for one round.",
+        "hi": "यह उसका एक चक्कर का समय है।"
+       },
+       {
+        "en": "That is minutes, not rounds.",
+        "hi": "यह मिनट हैं, चक्कर नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-c061",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Ravi writes 60 = 2 × 2 × 3 × 5 and 75 = 3 × 5 × 5.",
+     "hi": "Ravi ने लिखा 60 = 2 × 2 × 3 × 5 और 75 = 3 × 5 × 5।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is HCF(60, 75)?",
+       "hi": "HCF(60, 75) क्या है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The shared 3 is missing.",
+        "hi": "साझा 3 छूट गया।"
+       },
+       {
+        "en": "That is the LCM.",
+        "hi": "यह LCM है।"
+       },
+       {
+        "en": "Right. Shared 3 × 5.",
+        "hi": "सही। साझा 3 × 5।"
+       },
+       {
+        "en": "75 does not divide 60.",
+        "hi": "75, 60 को नहीं बाँटता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is LCM(60, 75)?",
+       "hi": "LCM(60, 75) क्या है?"
+      },
+      "options": [
+       {
+        "en": "4500",
+        "hi": "4500"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "300",
+        "hi": "300"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the product.",
+        "hi": "यह गुणनफल है।"
+       },
+       {
+        "en": "One 2 is missing.",
+        "hi": "एक 2 छूट गया।"
+       },
+       {
+        "en": "That is the HCF.",
+        "hi": "यह HCF है।"
+       },
+       {
+        "en": "Right. 2 × 2 × 3 × 5 × 5.",
+        "hi": "सही। 2 × 2 × 3 × 5 × 5।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which check works?",
+       "hi": "कौन-सी जाँच चलती है?"
+      },
+      "options": [
+       {
+        "en": "15 × 300 = 4500 = 60 × 75",
+        "hi": "15 × 300 = 4500 = 60 × 75"
+       },
+       {
+        "en": "15 + 300 = 60 + 75",
+        "hi": "15 + 300 = 60 + 75"
+       },
+       {
+        "en": "300 ÷ 15 = 60",
+        "hi": "300 ÷ 15 = 60"
+       },
+       {
+        "en": "15 × 60 = 75",
+        "hi": "15 × 60 = 75"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Sums do not match: 315 and 135.",
+        "hi": "जोड़ नहीं मिलते: 315 और 135।"
+       },
+       {
+        "en": "300 ÷ 15 = 20.",
+        "hi": "300 ÷ 15 = 20।"
+       },
+       {
+        "en": "That is false.",
+        "hi": "यह ग़लत है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-s062",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the HCF and LCM of 30 and 42 using prime factorisation.",
+     "hi": "30 और 42 का HCF और LCM prime factorisation से निकालो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "30 = 2 × 3 × 5 and 42 = 2 × 3 × 7. Shared primes: 2, 3, so HCF = 6. LCM = 2 × 3 × 5 × 7 = 210.",
+     "hi": "30 = 2 × 3 × 5 और 42 = 2 × 3 × 7। साझा primes: 2, 3, इसलिए HCF = 6। LCM = 2 × 3 × 5 × 7 = 210।"
+    },
+    "rubric": [
+     {
+      "en": "Writes both prime factorisations correctly.",
+      "hi": "दोनों prime factorisation सही लिखे।"
+     },
+     {
+      "en": "HCF = 6 from the shared primes.",
+      "hi": "साझा primes से HCF = 6।"
+     },
+     {
+      "en": "LCM = 210.",
+      "hi": "LCM = 210।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-s063",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Kabir says: \"LCM(9, 12) = 108, because 9 × 12 = 108.\" Explain the mistake and give the correct LCM.",
+     "hi": "Kabir ने कहा: \"LCM(9, 12) = 108, क्योंकि 9 × 12 = 108।\" ग़लती समझाओ और सही LCM बताओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "108 is a common multiple but not the lowest, because 9 and 12 share the factor 3. Multiples of 12: 12, 24, 36; 36 is divisible by 9. So LCM(9, 12) = 36 (check: 3 × 36 = 108 = 9 × 12).",
+     "hi": "108 common multiple है पर सबसे छोटा नहीं, क्योंकि 9 और 12 में factor 3 साझा है। 12 के multiples: 12, 24, 36; 36, 9 से बँटता है। इसलिए LCM(9, 12) = 36 (जाँच: 3 × 36 = 108 = 9 × 12)।"
+    },
+    "rubric": [
+     {
+      "en": "Says the product is only the LCM for co-prime numbers / 9 and 12 share 3.",
+      "hi": "बताया कि गुणनफल सिर्फ़ co-prime संख्याओं में LCM होता है / 9 और 12 में 3 साझा है।"
+     },
+     {
+      "en": "Gives LCM(9, 12) = 36 with working.",
+      "hi": "हल के साथ LCM(9, 12) = 36 बताया।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch03-s064",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "The HCF of two numbers is 4 and their LCM is 48. One number is 12. Find the other.",
+     "hi": "दो संख्याओं का HCF 4 और LCM 48 है। एक संख्या 12 है। दूसरी निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "HCF × LCM = product, so 4 × 48 = 192 = 12 × other. Other = 192 ÷ 12 = 16. Check: HCF(12, 16) = 4, LCM(12, 16) = 48.",
+     "hi": "HCF × LCM = गुणनफल, इसलिए 4 × 48 = 192 = 12 × दूसरी। दूसरी = 192 ÷ 12 = 16। जाँच: HCF(12, 16) = 4, LCM(12, 16) = 48।"
+    },
+    "rubric": [
+     {
+      "en": "Uses HCF × LCM = product: 192.",
+      "hi": "HCF × LCM = गुणनफल लगाया: 192।"
+     },
+     {
+      "en": "Finds the other number 16.",
+      "hi": "दूसरी संख्या 16 निकाली।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp2"
+ }
+}

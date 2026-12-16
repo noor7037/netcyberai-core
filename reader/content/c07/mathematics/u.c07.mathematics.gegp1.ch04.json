@@ -1,0 +1,4810 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch04",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 4,
+ "title": {
+  "en": "Expressions using Letter-Numbers",
+  "hi": "Expressions using Letter-Numbers: अक्षर-संख्याओं वाले expression"
+ },
+ "big_idea": {
+  "en": "Letters can stand for numbers, so one expression can describe a rule for every value; simplifying such expressions shows why patterns always work.",
+  "hi": "अक्षर संख्याओं की जगह ले सकते हैं, तो एक expression हर मान का नियम बता सकता है; ऐसे expression को छोटा करने से पता चलता है कि पैटर्न हमेशा क्यों चलते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Use letter-numbers to write rules and expressions for situations.",
+   "hi": "स्थितियों के नियम और expression अक्षर-संख्याओं से लिखना।"
+  },
+  {
+   "en": "Find the value of an expression for given numbers.",
+   "hi": "दी गई संख्याओं के लिए expression का मान निकालना।"
+  },
+  {
+   "en": "Simplify expressions by collecting like terms.",
+   "hi": "समान पद इकट्ठा करके expression को छोटा करना।"
+  },
+  {
+   "en": "Use expressions to explain patterns and number tricks.",
+   "hi": "पैटर्न और संख्या के खेल expression से समझाना।"
+  }
+ ],
+ "minutes": 61,
+ "hook": {
+  "scene": {
+   "en": "Arjun tells the class: \"Think of a number. Double it, add 6, halve it, and take away the number you first thought of.\" Every student gets 3, whatever number they chose.",
+   "hi": "अर्जुन क्लास से कहता है: \"एक संख्या सोचो। दो गुना करो, 6 जोड़ो, आधा करो, और पहले सोची संख्या घटाओ।\" हर छात्र को 3 मिलता है, चाहे जो संख्या चुनी हो।"
+  },
+  "question": {
+   "en": "How can one trick give the same answer for every number?",
+   "hi": "एक खेल हर संख्या पर एक ही उत्तर कैसे दे सकता है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "The notation of algebra: letter-numbers",
+    "hi": "बीजगणित की भाषा: अक्षर-संख्याएँ"
+   },
+   "short": {
+    "en": "Letter-numbers",
+    "hi": "अक्षर-संख्याएँ"
+   },
+   "minutes": 12,
+   "ncert": [
+    "4.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Use a letter to stand for any number and write a rule like 2n.",
+     "hi": "किसी भी संख्या के लिए अक्षर लगाना और 2n जैसा नियम लिखना।"
+    },
+    {
+     "en": "Find the value of a simple letter expression for a given number.",
+     "hi": "दी गई संख्या के लिए अक्षर वाले expression का मान निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "letter-number",
+     "hi": "अक्षर-संख्या",
+     "gloss": {
+      "en": "a letter such as n that stands for a number we can choose",
+      "hi": "n जैसा अक्षर जो किसी चुनी हुई संख्या की जगह है"
+     }
+    },
+    {
+     "en": "expression",
+     "hi": "expression",
+     "gloss": {
+      "en": "a mix of numbers, letters and operations, like 2n or a + 3",
+      "hi": "संख्याओं, अक्षरों और क्रियाओं का मेल, जैसे 2n या a + 3। हिंदी किताब में: व्यंजक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch04-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the chapter on expressions: what is the value of 3 × 5 + 2?",
+       "hi": "Expression वाले चैप्टर से: 3 × 5 + 2 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 15 + 2.",
+        "hi": "सही: 15 + 2।"
+       },
+       {
+        "en": "Multiply before adding.",
+        "hi": "जोड़ने से पहले गुणा।"
+       },
+       {
+        "en": "That adds all three.",
+        "hi": "इसमें तीनों जोड़े।"
+       },
+       {
+        "en": "That multiplies 3 × 10.",
+        "hi": "इसमें 3 × 10 किया।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 2, arithmetic expressions",
+      "hi": "चैप्टर 2, arithmetic expressions"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ishaan makes L shapes with matchsticks for a school display. He wants a quick way to tell how many sticks any number of Ls will need, without counting every time.",
+      "hi": "ईशान स्कूल प्रदर्शनी के लिए तीलियों से L बनाता है। वह हर बार गिने बिना जल्दी बताना चाहता है कि कितने भी L में कितनी तीलियाँ लगेंगी।"
+     },
+     "question": {
+      "en": "How can one short rule work for every number of Ls?",
+      "hi": "एक छोटा नियम हर गिनती के L पर कैसे चल सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Letters that stand for numbers",
+      "hi": "संख्याओं की जगह अक्षर"
+     },
+     "plain": {
+      "en": "When the same rule works for many numbers, we use a letter, called a letter-number, to stand for the number. An expression like 2n then tells the answer for every n. To use it, put a number in place of the letter.",
+      "hi": "जब एक ही नियम कई संख्याओं पर चलता है, तो हम संख्या की जगह एक अक्षर लगाते हैं, जिसे अक्षर-संख्या कहते हैं। तब 2n जैसा expression हर n के लिए उत्तर बताता है। इसे काम में लेने के लिए अक्षर की जगह संख्या रखो।"
+     },
+     "body": [
+      {
+       "en": "n Ls need 2 × n sticks, written 2n. For n = 25, 2n = 50.",
+       "hi": "n L में 2 × n तीलियाँ, यानी 2n। n = 25 पर 2n = 50।"
+      },
+      {
+       "en": "If Diya is 3 years older than Aman and Aman is a years old, Diya is a + 3 years old.",
+       "hi": "अगर दीया, अमन से 3 साल बड़ी है और अमन a साल का है, तो दीया a + 3 साल की है।"
+      },
+      {
+       "en": "The letter can change, but the rule stays the same for every value.",
+       "hi": "अक्षर का मान बदल सकता है, पर नियम हर मान पर वही रहता है।"
+      }
+     ],
+     "board": {
+      "en": "A letter-number stands for a number; an expression with letters gives a rule for every value.",
+      "hi": "अक्षर-संख्या किसी संख्या की जगह है; अक्षर वाला expression हर मान के लिए नियम देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A rule for every size",
+      "hi": "हर साइज़ का एक नियम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m4as0{animation:m4aq0 6s ease-in-out infinite}@keyframes m4aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m4as1{animation:m4aq1 6s ease-in-out infinite}@keyframes m4aq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m4as2{animation:m4aq2 6s ease-in-out infinite}@keyframes m4aq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m4as3{animation:m4aq3 6s ease-in-out infinite}@keyframes m4aq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m4as0\"><path d=\"M30 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"55\" y=\"112\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as0\">n = 1</text><g class=\"m4as1\"><path d=\"M112 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M127 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"137\" y=\"112\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as1\">n = 2</text><g class=\"m4as2\"><path d=\"M194 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M209 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M224 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"219\" y=\"112\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as2\">n = 3</text><g class=\"m4as3\"><path d=\"M276 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M291 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M306 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M321 46v44h12\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><text x=\"301\" y=\"112\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as3\">n = 4</text><rect x=\"12\" y=\"128\" width=\"336\" height=\"76\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k6\" x=\"46\" y=\"154\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k7\" x=\"46\" y=\"186\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"110\" y=\"154\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><text x=\"110\" y=\"186\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as0\">2</text><text x=\"166\" y=\"154\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"166\" y=\"186\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as1\">4</text><text x=\"222\" y=\"154\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"222\" y=\"186\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as2\">6</text><text x=\"278\" y=\"154\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"278\" y=\"186\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4as3\">8</text><text x=\"330\" y=\"154\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">n</text><text x=\"330\" y=\"186\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">2n</text><rect x=\"12\" y=\"216\" width=\"336\" height=\"76\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k18\" x=\"180\" y=\"240\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k19\" x=\"180\" y=\"266\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Each L uses 2 sticks",
+       "hi": "हर L में 2 तीलियाँ"
+      },
+      "k6": {
+       "en": "Ls",
+       "hi": "L"
+      },
+      "k7": {
+       "en": "sticks",
+       "hi": "तीलियाँ"
+      },
+      "k18": {
+       "en": "A letter-number stands for any number",
+       "hi": "अक्षर-संख्या (letter-number) किसी भी संख्या की जगह"
+      },
+      "k19": {
+       "en": "expression for the sticks: 2 × n = 2n",
+       "hi": "तीलियों का expression: 2 × n = 2n"
+      }
+     },
+     "caption": {
+      "en": "1, 2, 3 and 4 Ls need 2, 4, 6 and 8 sticks. For any number n of Ls we need 2 × n sticks. The letter n is a letter-number: it stands for whatever number we choose.",
+      "hi": "1, 2, 3 और 4 L के लिए 2, 4, 6 और 8 तीलियाँ लगती हैं। किसी भी संख्या n वाले L के लिए 2 × n तीलियाँ। अक्षर n एक अक्षर-संख्या है: यह उस संख्या की जगह है जो हम चुनें।"
+     },
+     "alt": {
+      "en": "Rows of orange L shapes appear one after another: 1 L, then 2, 3 and 4 Ls, labelled n = 1 to n = 4. A table below pairs Ls 1, 2, 3, 4 with sticks 2, 4, 6, 8, and its last column says n and 2n. A box: a letter-number stands for any number; the expression for the sticks is 2 × n = 2n.",
+      "hi": "नारंगी L आकार एक-एक करके आते हैं: 1 L, फिर 2, 3 और 4 L, जिन पर n = 1 से n = 4 लिखा है। नीचे टेबल में L 1, 2, 3, 4 के सामने तीलियाँ 2, 4, 6, 8 हैं, और आख़िरी कॉलम में n और 2n। बॉक्स: अक्षर-संख्या किसी भी संख्या की जगह है; तीलियों का expression 2 × n = 2n है।"
+     },
+     "notice": [
+      {
+       "en": "The rule works for every row of the table.",
+       "hi": "नियम टेबल की हर लाइन पर चलता है।"
+      },
+      {
+       "en": "Put n = 10 into 2n to get 20 sticks without drawing.",
+       "hi": "बिना बनाए 2n में n = 10 रखो तो 20 तीलियाँ।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Diya is 3 years older than Aman. If Aman is a years old, write Diya's age, and find it when Aman is 11.",
+      "hi": "दीया, अमन से 3 साल बड़ी है। अमन a साल का हो तो दीया की उम्र लिखो, और अमन 11 का हो तो उसे निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Older by 3 means add 3: Diya's age is a + 3.",
+       "hi": "3 साल बड़ी यानी 3 जोड़ो: दीया की उम्र a + 3।"
+      },
+      {
+       "en": "Put a = 11: 11 + 3 = 14.",
+       "hi": "a = 11 रखो: 11 + 3 = 14।"
+      }
+     ],
+     "answer": {
+      "en": "a + 3; Diya is 14 when Aman is 11.",
+      "hi": "a + 3; अमन 11 का हो तो दीया 14 की।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A pencil costs ₹5. Write the cost of n pencils, and find it for 12 pencils.",
+       "hi": "एक पेंसिल ₹5 की है। n पेंसिलों की क़ीमत लिखो, और 12 पेंसिलों के लिए निकालो।"
+      },
+      "shown": [
+       {
+        "en": "n pencils at ₹5 each cost 5 × n = 5n rupees.",
+        "hi": "₹5 वाली n पेंसिलें 5 × n = 5n रुपये की।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch04-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So for n = 12, 5n = ?",
+        "hi": "तो n = 12 पर 5n = ?"
+       },
+       "options": [
+        {
+         "en": "₹512",
+         "hi": "₹512"
+        },
+        {
+         "en": "₹60",
+         "hi": "₹60"
+        },
+        {
+         "en": "₹17",
+         "hi": "₹17"
+        },
+        {
+         "en": "₹50",
+         "hi": "₹50"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "5n means 5 × n, not 5 written next to 12.",
+         "hi": "5n का मतलब 5 × n, 5 के बग़ल में 12 नहीं।"
+        },
+        {
+         "en": "Right. 5 × 12 = 60.",
+         "hi": "सही। 5 × 12 = 60।"
+        },
+        {
+         "en": "That adds 5 and 12.",
+         "hi": "इसमें 5 और 12 जोड़े।"
+        },
+        {
+         "en": "That is 5 × 10.",
+         "hi": "यह 5 × 10 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-l-pattern",
+     "before": {
+      "en": "Each L uses 2 sticks. Before you show step 4, predict how many sticks it needs. Then jump to step 10.",
+      "hi": "हर L में 2 तीलियाँ हैं। क़दम 4 दिखाने से पहले अंदाज़ा लगाओ कि कितनी तीलियाँ लगेंगी। फिर क़दम 10 पर जाओ।"
+     },
+     "after": {
+      "en": "Step 4 needed 8 sticks and step 10 needed 20: the rule is 2 × n, or 2n.",
+      "hi": "क़दम 4 में 8 तीलियाँ लगीं और क़दम 10 में 20: नियम है 2 × n, यानी 2n।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch04-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Riya is 4 years younger than Tara. If Tara is t years old, how old is Riya?",
+       "hi": "रिया, तारा से 4 साल छोटी है। तारा t साल की हो तो रिया कितनी साल की है?"
+      },
+      "options": [
+       {
+        "en": "t + 4",
+        "hi": "t + 4"
+       },
+       {
+        "en": "4t",
+        "hi": "4t"
+       },
+       {
+        "en": "t − 4",
+        "hi": "t − 4"
+       },
+       {
+        "en": "4 − t",
+        "hi": "4 − t"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That makes Riya older.",
+        "hi": "इससे रिया बड़ी हो जाती है।"
+       },
+       {
+        "en": "That is 4 times Tara's age.",
+        "hi": "यह तारा की उम्र का 4 गुना है।"
+       },
+       {
+        "en": "Right. Younger means take away 4.",
+        "hi": "सही। छोटी यानी 4 घटाओ।"
+       },
+       {
+        "en": "That is 4 minus Tara's age.",
+        "hi": "यह 4 में से तारा की उम्र घटाना है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Try a number: if Tara is 12, Riya is 8.",
+      "hi": "एक संख्या रखकर देखो: तारा 12 की हो तो रिया 8 की।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A letter always stands for one fixed number, like n = 2.",
+      "hi": "अक्षर हमेशा एक तय संख्या की जगह होता है, जैसे n = 2।"
+     },
+     "right": {
+      "en": "A letter-number can take any value; the rule works for each value.",
+      "hi": "अक्षर-संख्या कोई भी मान ले सकती है; नियम हर मान पर चलता है।"
+     },
+     "why": {
+      "en": "2n gives 2 sticks for 1 L, 20 for 10 Ls and 200 for 100 Ls.",
+      "hi": "2n से 1 L पर 2 तीलियाँ, 10 L पर 20 और 100 L पर 200।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A letter-number stands for a number we can choose.",
+       "hi": "अक्षर-संख्या उस संख्या की जगह है जो हम चुनें।"
+      },
+      {
+       "en": "An expression like 2n or a + 3 is a rule for every value.",
+       "hi": "2n या a + 3 जैसा expression हर मान का नियम है।"
+      },
+      {
+       "en": "2n means 2 × n.",
+       "hi": "2n का मतलब 2 × n।"
+      },
+      {
+       "en": "To use a rule, put a number in place of the letter.",
+       "hi": "नियम काम में लेने के लिए अक्षर की जगह संख्या रखो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Ishaan can use the rule 2n: n Ls need 2n sticks. For 15 Ls he needs 2 × 15 = 30 sticks, with no counting.",
+      "hi": "ईशान नियम 2n काम में ले सकता है: n L में 2n तीलियाँ। 15 L के लिए 2 × 15 = 30 तीलियाँ, बिना गिने।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch04-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 2n when n = 9.",
+       "hi": "n = 9 हो तो 2n निकालो।"
+      },
+      "options": [
+       {
+        "en": "29",
+        "hi": "29"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2n is 2 × n.",
+        "hi": "2n यानी 2 × n।"
+       },
+       {
+        "en": "That adds 2.",
+        "hi": "इसमें 2 जोड़ा।"
+       },
+       {
+        "en": "That takes away 2.",
+        "hi": "इसमें 2 घटाया।"
+       },
+       {
+        "en": "Right. 2 × 9.",
+        "hi": "सही। 2 × 9।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A box holds 6 eggs. How many eggs are in b boxes?",
+       "hi": "एक डिब्बे में 6 अंडे हैं। b डिब्बों में कितने अंडे?"
+      },
+      "options": [
+       {
+        "en": "6b",
+        "hi": "6b"
+       },
+       {
+        "en": "b + 6",
+        "hi": "b + 6"
+       },
+       {
+        "en": "b − 6",
+        "hi": "b − 6"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6 in each of b boxes.",
+        "hi": "सही। हर डिब्बे में 6, कुल b डिब्बे।"
+       },
+       {
+        "en": "That is one more box of 6 only.",
+        "hi": "यह सिर्फ़ 6 और जोड़ना है।"
+       },
+       {
+        "en": "Nothing is taken away.",
+        "hi": "कुछ घटाया नहीं गया।"
+       },
+       {
+        "en": "That is one box.",
+        "hi": "यह एक डिब्बा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find m + 7 when m = 15.",
+       "hi": "m = 15 हो तो m + 7 निकालो।"
+      },
+      "options": [
+       {
+        "en": "157",
+        "hi": "157"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "105",
+        "hi": "105"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Add, do not write side by side.",
+        "hi": "जोड़ो, बग़ल में मत लिखो।"
+       },
+       {
+        "en": "Right. 15 + 7.",
+        "hi": "सही। 15 + 7।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "इसमें गुणा किया।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "इसमें घटाया।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the n in 2n stand for?",
+       "hi": "2n में n किसकी जगह है?"
+      },
+      "options": [
+       {
+        "en": "Only the number 2",
+        "hi": "सिर्फ़ संख्या 2"
+       },
+       {
+        "en": "The word \"number\"",
+        "hi": "शब्द \"number\""
+       },
+       {
+        "en": "Any number we choose",
+        "hi": "कोई भी संख्या जो हम चुनें"
+       },
+       {
+        "en": "Always 10",
+        "hi": "हमेशा 10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 2 is the multiplier; n can be anything.",
+        "hi": "2 गुणक है; n कुछ भी हो सकता है।"
+       },
+       {
+        "en": "It stands for a value, not a word.",
+        "hi": "यह मान की जगह है, शब्द की नहीं।"
+       },
+       {
+        "en": "Right. It is a letter-number.",
+        "hi": "सही। यह अक्षर-संख्या है।"
+       },
+       {
+        "en": "n can take any value.",
+        "hi": "n कोई भी मान ले सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mira has p pencils. Ravi has 5 more than Mira. How many does Ravi have?",
+       "hi": "मीरा के पास p पेंसिलें हैं। रवि के पास मीरा से 5 ज़्यादा हैं। रवि के पास कितनी हैं?"
+      },
+      "options": [
+       {
+        "en": "5p",
+        "hi": "5p"
+       },
+       {
+        "en": "p − 5",
+        "hi": "p − 5"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "p + 5",
+        "hi": "p + 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 5 times as many.",
+        "hi": "यह 5 गुना है।"
+       },
+       {
+        "en": "That is 5 fewer.",
+        "hi": "यह 5 कम है।"
+       },
+       {
+        "en": "That is the difference only.",
+        "hi": "यह सिर्फ़ अंतर है।"
+       },
+       {
+        "en": "Right. 5 more means add 5.",
+        "hi": "सही। 5 ज़्यादा यानी 5 जोड़ो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 3n when n = 20.",
+       "hi": "n = 20 हो तो 3n निकालो।"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "320",
+        "hi": "320"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 3 × 20.",
+        "hi": "सही। 3 × 20।"
+       },
+       {
+        "en": "3n is 3 × n.",
+        "hi": "3n यानी 3 × n।"
+       },
+       {
+        "en": "That adds 3.",
+        "hi": "इसमें 3 जोड़ा।"
+       },
+       {
+        "en": "That subtracts 3.",
+        "hi": "इसमें 3 घटाया।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A table: 1 L → 2 sticks, 2 Ls → 4, 3 Ls → 6. Which rule fits every row?",
+       "hi": "टेबल: 1 L → 2 तीलियाँ, 2 L → 4, 3 L → 6। कौन-सा नियम हर लाइन पर बैठता है?"
+      },
+      "options": [
+       {
+        "en": "n + 1",
+        "hi": "n + 1"
+       },
+       {
+        "en": "2n",
+        "hi": "2n"
+       },
+       {
+        "en": "n + 2",
+        "hi": "n + 2"
+       },
+       {
+        "en": "4n",
+        "hi": "4n"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "For n = 3 that gives 4, not 6.",
+        "hi": "n = 3 पर इससे 4 आता है, 6 नहीं।"
+       },
+       {
+        "en": "Right: 2 × 1, 2 × 2, 2 × 3.",
+        "hi": "सही: 2 × 1, 2 × 2, 2 × 3।"
+       },
+       {
+        "en": "For n = 2 that gives 4, but for n = 3 it gives 5.",
+        "hi": "n = 2 पर 4, पर n = 3 पर 5।"
+       },
+       {
+        "en": "For n = 1 that gives 4.",
+        "hi": "n = 1 पर इससे 4 आता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q011",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Kabir says a + 3 and 3 + a give the same value for every a. Is he right?",
+       "hi": "कबीर कहता है a + 3 और 3 + a हर a पर एक ही मान देते हैं। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: they differ when a is big",
+        "hi": "नहीं: a बड़ा हो तो अलग"
+       },
+       {
+        "en": "Only when a = 3",
+        "hi": "सिर्फ़ a = 3 पर"
+       },
+       {
+        "en": "Yes: adding in either order gives the same sum",
+        "hi": "हाँ: किसी भी क्रम में जोड़ो, योग एक"
+       },
+       {
+        "en": "No: 3 + a is 3a",
+        "hi": "नहीं: 3 + a यानी 3a"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Order does not matter in adding.",
+        "hi": "जोड़ में क्रम से फ़र्क़ नहीं पड़ता।"
+       },
+       {
+        "en": "It works for every a.",
+        "hi": "यह हर a पर चलता है।"
+       },
+       {
+        "en": "Right. Try a = 8: both give 11.",
+        "hi": "सही। a = 8 रखो: दोनों 11।"
+       },
+       {
+        "en": "3a means 3 × a.",
+        "hi": "3a का मतलब 3 × a।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Writing expressions for situations",
+    "hi": "स्थितियों के लिए expression लिखना"
+   },
+   "short": {
+    "en": "Expressions for situations",
+    "hi": "स्थितियों के expression"
+   },
+   "minutes": 12,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a letter expression for a word situation.",
+     "hi": "शब्दों वाली स्थिति के लिए अक्षर वाला expression लिखना।"
+    },
+    {
+     "en": "Find the value of the expression for given numbers.",
+     "hi": "दी गई संख्याओं के लिए expression का मान निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "value of an expression",
+     "hi": "expression का मान",
+     "gloss": {
+      "en": "the number we get when we put numbers in place of the letters",
+      "hi": "अक्षरों की जगह संख्याएँ रखने पर मिलने वाली संख्या"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch04-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: find 2n when n = 13.",
+       "hi": "पिछले टॉपिक से: n = 13 हो तो 2n निकालो।"
+      },
+      "options": [
+       {
+        "en": "213",
+        "hi": "213"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "2n is 2 × n.",
+        "hi": "2n यानी 2 × n।"
+       },
+       {
+        "en": "That adds 2.",
+        "hi": "इसमें 2 जोड़ा।"
+       },
+       {
+        "en": "That subtracts 2.",
+        "hi": "इसमें 2 घटाया।"
+       },
+       {
+        "en": "Right. 2 × 13.",
+        "hi": "सही। 2 × 13।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tara buys some pencils at ₹5 each and one notebook for ₹20. The shopkeeper says, \"Tell me how many pencils, and I will tell you the bill in one step.\"",
+      "hi": "तारा ₹5 वाली कुछ पेंसिलें और ₹20 की एक कॉपी लेती है। दुकानदार कहता है, \"बताओ कितनी पेंसिलें, और मैं एक क़दम में बिल बता दूँगा।\""
+     },
+     "question": {
+      "en": "What expression is the shopkeeper using?",
+      "hi": "दुकानदार कौन-सा expression काम में ले रहा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Turning words into an expression",
+      "hi": "शब्दों को expression में बदलना"
+     },
+     "plain": {
+      "en": "Pick a letter for the amount that can change. Then write each part of the story with that letter: \"5 each\" means multiply by 5, \"more\" means add, \"left\" means take away. Join the parts with + or −.",
+      "hi": "जो मात्रा बदल सकती है, उसके लिए एक अक्षर चुनो। फिर कहानी का हर हिस्सा उस अक्षर से लिखो: \"5 वाली\" यानी 5 से गुणा, \"ज़्यादा\" यानी जोड़, \"बचे\" यानी घटाना। हिस्सों को + या − से जोड़ो।"
+     },
+     "body": [
+      {
+       "en": "x pencils at ₹5 and a ₹20 notebook: 5x + 20.",
+       "hi": "₹5 वाली x पेंसिलें और ₹20 की कॉपी: 5x + 20।"
+      },
+      {
+       "en": "A bus has 40 seats and p passengers sit down: 40 − p seats are empty.",
+       "hi": "बस में 40 सीटें हैं और p यात्री बैठते हैं: 40 − p सीटें ख़ाली।"
+      },
+      {
+       "en": "To find the value, put the number in place of the letter and work it out: x = 4 gives 5 × 4 + 20 = 40.",
+       "hi": "मान निकालने के लिए अक्षर की जगह संख्या रखो और हल करो: x = 4 पर 5 × 4 + 20 = 40।"
+      }
+     ],
+     "board": {
+      "en": "Choose a letter for what changes, write each part of the story, and join the parts.",
+      "hi": "जो बदलता है उसके लिए अक्षर चुनो, कहानी का हर हिस्सा लिखो, और हिस्से जोड़ो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "From a story to an expression",
+      "hi": "कहानी से expression"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m4bs0{animation:m4bq0 6s ease-in-out infinite}@keyframes m4bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m4bs1{animation:m4bq1 6s ease-in-out infinite}@keyframes m4bq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m4bs2{animation:m4bq2 6s ease-in-out infinite}@keyframes m4bq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m4bs0\"><rect x=\"24\" y=\"48\" width=\"44\" height=\"34\" rx=\"5\" fill=\"#0F766E\"/><rect x=\"70\" y=\"48\" width=\"44\" height=\"34\" rx=\"5\" fill=\"#0F766E\"/><rect x=\"116\" y=\"48\" width=\"44\" height=\"34\" rx=\"5\" fill=\"#0F766E\"/><rect x=\"162\" y=\"48\" width=\"44\" height=\"34\" rx=\"5\" fill=\"#0F766E\"/></g><g class=\"m4bs0\"><text x=\"46\" y=\"70\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"92\" y=\"70\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"138\" y=\"70\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">5</text><text x=\"184\" y=\"70\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">5</text></g><rect class=\"m4bs1\" x=\"214\" y=\"48\" width=\"120\" height=\"34\" rx=\"5\" fill=\"#E8702A\"/><text x=\"274\" y=\"70\" font-size=\"13\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4bs1\">20</text><text data-t=\"k3\" x=\"116\" y=\"100\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k4\" x=\"276\" y=\"100\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"116\" width=\"336\" height=\"64\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k5\" x=\"180\" y=\"140\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"166\" font-size=\"16\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">5 × x + 20 = 5x + 20</text><rect class=\"m4bs2\" x=\"12\" y=\"192\" width=\"336\" height=\"100\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k7\" x=\"180\" y=\"216\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4bs2\"/><text x=\"180\" y=\"244\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4bs2\">5 × 4 + 20 = 20 + 20 = 40</text><text data-t=\"k9\" x=\"180\" y=\"272\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m4bs2\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Tara's bill: x pencils and 1 notebook",
+       "hi": "तारा का बिल: x पेंसिलें और 1 कॉपी"
+      },
+      "k3": {
+       "en": "x pencils, ₹5 each",
+       "hi": "x पेंसिलें, ₹5 वाली"
+      },
+      "k4": {
+       "en": "notebook ₹20",
+       "hi": "कॉपी ₹20"
+      },
+      "k5": {
+       "en": "expression for the total cost",
+       "hi": "कुल क़ीमत का expression"
+      },
+      "k7": {
+       "en": "value of an expression: put x = 4",
+       "hi": "expression का मान: x = 4 रखो"
+      },
+      "k9": {
+       "en": "Tara pays ₹40 for 4 pencils and a notebook",
+       "hi": "तारा 4 पेंसिल और कॉपी के ₹40 देती है"
+      }
+     },
+     "caption": {
+      "en": "x pencils at ₹5 each cost 5x; the notebook adds ₹20. The total is 5x + 20. For 4 pencils, the value is 5 × 4 + 20 = 40.",
+      "hi": "₹5 वाली x पेंसिलें 5x की; कॉपी से ₹20 जुड़ते हैं। कुल 5x + 20। 4 पेंसिलों पर मान 5 × 4 + 20 = 40।"
+     },
+     "alt": {
+      "en": "A bar of 4 teal boxes, each marked 5, stands for x pencils at ₹5 each, followed by a long orange box marked 20 for the notebook. A box gives the expression for the total cost: 5 × x + 20 = 5x + 20. A last box shows the value when x = 4: 5 × 4 + 20 = 20 + 20 = 40, so Tara pays ₹40 for 4 pencils and a notebook.",
+      "hi": "4 हरे डिब्बों की पट्टी, हर एक पर 5, ₹5 वाली x पेंसिलें दिखाती है, फिर एक लंबा नारंगी डिब्बा जिस पर 20, कॉपी के लिए। बॉक्स में कुल क़ीमत का expression: 5 × x + 20 = 5x + 20। आख़िरी बॉक्स में x = 4 पर मान: 5 × 4 + 20 = 20 + 20 = 40, तो तारा 4 पेंसिल और कॉपी के ₹40 देती है।"
+     },
+     "notice": [
+      {
+       "en": "The number of teal boxes is x; it changes, the ₹20 does not.",
+       "hi": "हरे डिब्बों की गिनती x है; यह बदलती है, ₹20 नहीं।"
+      },
+      {
+       "en": "Multiply first, then add, as in any expression.",
+       "hi": "किसी भी expression की तरह पहले गुणा, फिर जोड़।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A bus has 40 seats. p passengers sit down. Write the number of empty seats, and find it when p = 27.",
+      "hi": "बस में 40 सीटें हैं। p यात्री बैठते हैं। ख़ाली सीटों की गिनती लिखो, और p = 27 पर निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Empty seats are what is left after p are filled: 40 − p.",
+       "hi": "ख़ाली सीटें, p भरने के बाद बची सीटें हैं: 40 − p।"
+      },
+      {
+       "en": "Put p = 27: 40 − 27 = 13.",
+       "hi": "p = 27 रखो: 40 − 27 = 13।"
+      }
+     ],
+     "answer": {
+      "en": "40 − p; 13 empty seats.",
+      "hi": "40 − p; 13 सीटें ख़ाली।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Each chocolate costs ₹3, and the gift wrap costs ₹2. Write the cost of c chocolates with the wrap, and find it for c = 6.",
+       "hi": "हर चॉकलेट ₹3 की है, और गिफ़्ट रैप ₹2 का। रैप के साथ c चॉकलेटों की क़ीमत लिखो, और c = 6 पर निकालो।"
+      },
+      "shown": [
+       {
+        "en": "c chocolates cost 3c; the wrap adds 2: 3c + 2.",
+        "hi": "c चॉकलेटें 3c की; रैप से 2 जुड़ते हैं: 3c + 2।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch04-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So for c = 6, 3c + 2 = ?",
+        "hi": "तो c = 6 पर 3c + 2 = ?"
+       },
+       "options": [
+        {
+         "en": "₹20",
+         "hi": "₹20"
+        },
+        {
+         "en": "₹24",
+         "hi": "₹24"
+        },
+        {
+         "en": "₹11",
+         "hi": "₹11"
+        },
+        {
+         "en": "₹38",
+         "hi": "₹38"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 3 × 6 + 2 = 18 + 2.",
+         "hi": "सही। 3 × 6 + 2 = 18 + 2।"
+        },
+        {
+         "en": "Multiply first: 3 × 6 = 18, then add 2.",
+         "hi": "पहले गुणा: 3 × 6 = 18, फिर 2 जोड़ो।"
+        },
+        {
+         "en": "That adds 3 + 6 + 2.",
+         "hi": "इसमें 3 + 6 + 2 जोड़े।"
+        },
+        {
+         "en": "3c means 3 × c, not 36.",
+         "hi": "3c का मतलब 3 × c, 36 नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-situations",
+     "before": {
+      "en": "Ravi is r years old and Meher is 3 years older. Move the slider for r and watch both bars. Predict Meher's age when Ravi is 12.",
+      "hi": "रवि r साल का है और मेहर 3 साल बड़ी है। r का स्लाइडर चलाओ और दोनों पट्टियाँ देखो। अंदाज़ा लगाओ कि रवि 12 का हो तो मेहर कितनी बड़ी होगी।"
+     },
+     "after": {
+      "en": "Meher's bar was always 3 longer: r + 3, so 15 when r = 12. Ravi's age 5 years ago is r − 5.",
+      "hi": "मेहर की पट्टी हमेशा 3 लंबी रही: r + 3, इसलिए r = 12 पर 15। 5 साल पहले रवि की उम्र r − 5 थी।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch04-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Zoya had ₹100. She bought k pens at ₹8 each. How much money is left?",
+       "hi": "ज़ोया के पास ₹100 थे। उसने ₹8 वाले k पेन लिए। कितने पैसे बचे?"
+      },
+      "options": [
+       {
+        "en": "100 − k",
+        "hi": "100 − k"
+       },
+       {
+        "en": "100 − 8k",
+        "hi": "100 − 8k"
+       },
+       {
+        "en": "8k − 100",
+        "hi": "8k − 100"
+       },
+       {
+        "en": "100 + 8k",
+        "hi": "100 + 8k"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Each pen costs ₹8, not ₹1.",
+        "hi": "हर पेन ₹8 का है, ₹1 का नहीं।"
+       },
+       {
+        "en": "Right. k pens cost 8k, taken from 100.",
+        "hi": "सही। k पेन 8k के, 100 में से घटाए।"
+       },
+       {
+        "en": "The money left is 100 minus the cost.",
+        "hi": "बचे पैसे = 100 में से क़ीमत।"
+       },
+       {
+        "en": "Buying takes money away.",
+        "hi": "ख़रीदने से पैसे घटते हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "First write the cost of the pens, then take it away from 100.",
+      "hi": "पहले पेनों की क़ीमत लिखो, फिर उसे 100 में से घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "\"5 more than x\" is 5x.",
+      "hi": "\"x से 5 ज़्यादा\" यानी 5x।"
+     },
+     "right": {
+      "en": "\"5 more than x\" is x + 5.",
+      "hi": "\"x से 5 ज़्यादा\" यानी x + 5।"
+     },
+     "why": {
+      "en": "5x means 5 times x. \"More than\" means add; \"times\" means multiply.",
+      "hi": "5x का मतलब x का 5 गुना। \"ज़्यादा\" यानी जोड़; \"गुना\" यानी गुणा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Pick a letter for the amount that changes.",
+       "hi": "जो मात्रा बदलती है उसके लिए अक्षर चुनो।"
+      },
+      {
+       "en": "\"Each\" or \"times\" means multiply; \"more\" means add; \"left\" or \"less\" means take away.",
+       "hi": "\"हर एक\" या \"गुना\" यानी गुणा; \"ज़्यादा\" यानी जोड़; \"बचे\" या \"कम\" यानी घटाना।"
+      },
+      {
+       "en": "Find the value by putting numbers in place of letters.",
+       "hi": "अक्षरों की जगह संख्याएँ रखकर मान निकालो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The shopkeeper uses 5x + 20, where x is the number of pencils. For 4 pencils, the bill is 5 × 4 + 20 = ₹40.",
+      "hi": "दुकानदार 5x + 20 काम में लेता है, जहाँ x पेंसिलों की गिनती है। 4 पेंसिलों पर बिल 5 × 4 + 20 = ₹40।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch04-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A packet has 10 biscuits. Write the number of biscuits in m packets and 3 loose biscuits.",
+       "hi": "एक पैकेट में 10 बिस्कुट हैं। m पैकेट और 3 खुले बिस्कुटों की गिनती लिखो।"
+      },
+      "options": [
+       {
+        "en": "13m",
+        "hi": "13m"
+       },
+       {
+        "en": "10 + m + 3",
+        "hi": "10 + m + 3"
+       },
+       {
+        "en": "10m + 3",
+        "hi": "10m + 3"
+       },
+       {
+        "en": "m + 13",
+        "hi": "m + 13"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 3 loose ones are not in packets.",
+        "hi": "3 खुले बिस्कुट पैकेट में नहीं हैं।"
+       },
+       {
+        "en": "Each packet has 10: multiply.",
+        "hi": "हर पैकेट में 10: गुणा करो।"
+       },
+       {
+        "en": "Right. 10 per packet, plus 3.",
+        "hi": "सही। हर पैकेट में 10, और 3।"
+       },
+       {
+        "en": "Each packet has 10, not 1.",
+        "hi": "हर पैकेट में 10 हैं, 1 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 10m + 3 when m = 4.",
+       "hi": "m = 4 हो तो 10m + 3 निकालो।"
+      },
+      "options": [
+       {
+        "en": "52",
+        "hi": "52"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "1043",
+        "hi": "1043"
+       },
+       {
+        "en": "43",
+        "hi": "43"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiply 10 × 4 first, then add 3.",
+        "hi": "पहले 10 × 4, फिर 3 जोड़ो।"
+       },
+       {
+        "en": "That adds 10 + 4 + 3.",
+        "hi": "इसमें 10 + 4 + 3 जोड़े।"
+       },
+       {
+        "en": "10m means 10 × m.",
+        "hi": "10m यानी 10 × m।"
+       },
+       {
+        "en": "Right. 40 + 3.",
+        "hi": "सही। 40 + 3।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rope is 50 m long. Ravi cuts off y metres. How long is the rope left?",
+       "hi": "एक रस्सी 50 m लंबी है। रवि y मीटर काटता है। बची रस्सी कितनी लंबी है?"
+      },
+      "options": [
+       {
+        "en": "50 − y",
+        "hi": "50 − y"
+       },
+       {
+        "en": "y − 50",
+        "hi": "y − 50"
+       },
+       {
+        "en": "50y",
+        "hi": "50y"
+       },
+       {
+        "en": "50 + y",
+        "hi": "50 + y"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Cutting off takes away.",
+        "hi": "सही। काटने से घटता है।"
+       },
+       {
+        "en": "The rope left is 50 minus the cut.",
+        "hi": "बची रस्सी = 50 में से कटा हिस्सा।"
+       },
+       {
+        "en": "Nothing is multiplied.",
+        "hi": "कुछ गुणा नहीं हुआ।"
+       },
+       {
+        "en": "Cutting does not add.",
+        "hi": "काटने से जुड़ता नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 40 − p when p = 32.",
+       "hi": "p = 32 हो तो 40 − p निकालो।"
+      },
+      "options": [
+       {
+        "en": "72",
+        "hi": "72"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "−8",
+        "hi": "−8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds.",
+        "hi": "इसमें जोड़ा।"
+       },
+       {
+        "en": "Right. 40 − 32.",
+        "hi": "सही। 40 − 32।"
+       },
+       {
+        "en": "40 − 32 is 8.",
+        "hi": "40 − 32 = 8।"
+       },
+       {
+        "en": "40 is the bigger number.",
+        "hi": "40 बड़ी संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which story fits 4k + 10?",
+       "hi": "कौन-सी कहानी 4k + 10 पर बैठती है?"
+      },
+      "options": [
+       {
+        "en": "4 tickets at ₹k each, minus ₹10",
+        "hi": "₹k वाले 4 टिकट, ₹10 कम"
+       },
+       {
+        "en": "k tickets at ₹10 each and ₹4",
+        "hi": "₹10 वाले k टिकट और ₹4"
+       },
+       {
+        "en": "k tickets at ₹4 each and a ₹10 snack",
+        "hi": "₹4 वाले k टिकट और ₹10 का नाश्ता"
+       },
+       {
+        "en": "₹4 shared by k friends",
+        "hi": "k दोस्तों में ₹4 बाँटे"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The expression adds 10.",
+        "hi": "expression में 10 जुड़ता है।"
+       },
+       {
+        "en": "That would be 10k + 4.",
+        "hi": "यह 10k + 4 होता।"
+       },
+       {
+        "en": "Right. 4 each for k tickets, plus 10.",
+        "hi": "सही। k टिकट 4-4 के, और 10।"
+       },
+       {
+        "en": "That would be a division.",
+        "hi": "यह भाग होता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Aman has q stickers. Rina has twice as many as Aman. How many does Rina have?",
+       "hi": "अमन के पास q स्टिकर हैं। रीना के पास अमन से दो गुने हैं। रीना के पास कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "q + 2",
+        "hi": "q + 2"
+       },
+       {
+        "en": "q − 2",
+        "hi": "q − 2"
+       },
+       {
+        "en": "q",
+        "hi": "q"
+       },
+       {
+        "en": "2q",
+        "hi": "2q"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 2 more, not twice.",
+        "hi": "यह 2 ज़्यादा है, दो गुना नहीं।"
+       },
+       {
+        "en": "That is 2 fewer.",
+        "hi": "यह 2 कम है।"
+       },
+       {
+        "en": "That is the same number.",
+        "hi": "यह उतनी ही गिनती है।"
+       },
+       {
+        "en": "Right. Twice means multiply by 2.",
+        "hi": "सही। दो गुना यानी 2 से गुणा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Arjun writes \"3 less than n\" as 3 − n. Diya writes n − 3. Who is right? Test with n = 10.",
+       "hi": "अर्जुन \"n से 3 कम\" को 3 − n लिखता है। दीया n − 3 लिखती है। कौन सही है? n = 10 रखकर जाँचो।"
+      },
+      "options": [
+       {
+        "en": "Diya: 10 − 3 = 7 is 3 less than 10",
+        "hi": "दीया: 10 − 3 = 7, 10 से 3 कम है"
+       },
+       {
+        "en": "Arjun: 3 − 10",
+        "hi": "अर्जुन: 3 − 10"
+       },
+       {
+        "en": "Both",
+        "hi": "दोनों"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "3 − 10 is far less than 10 − 3.",
+        "hi": "3 − 10, 10 − 3 से बहुत कम है।"
+       },
+       {
+        "en": "They give different values.",
+        "hi": "इनके मान अलग हैं।"
+       },
+       {
+        "en": "n − 3 is right.",
+        "hi": "n − 3 सही है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q022",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which situation gives the same value as 5x + 20 when x = 6?",
+       "hi": "x = 6 पर कौन-सी स्थिति 5x + 20 जितना मान देती है?"
+      },
+      "options": [
+       {
+        "en": "A bill of ₹26",
+        "hi": "₹26 का बिल"
+       },
+       {
+        "en": "A bill of ₹50",
+        "hi": "₹50 का बिल"
+       },
+       {
+        "en": "A bill of ₹120",
+        "hi": "₹120 का बिल"
+       },
+       {
+        "en": "A bill of ₹31",
+        "hi": "₹31 का बिल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 6 + 20.",
+        "hi": "यह 6 + 20 है।"
+       },
+       {
+        "en": "Right: 30 + 20 = 50.",
+        "hi": "सही: 30 + 20 = 50।"
+       },
+       {
+        "en": "That is 5 × 24: multiply first.",
+        "hi": "यह 5 × 24 है: पहले गुणा।"
+       },
+       {
+        "en": "That adds 5 + 6 + 20.",
+        "hi": "इसमें 5 + 6 + 20 जोड़े।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Dropping the multiplication sign",
+    "hi": "गुणा का निशान हटाना"
+   },
+   "short": {
+    "en": "Writing 4k",
+    "hi": "4k लिखना"
+   },
+   "minutes": 11,
+   "ncert": [
+    "4.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Write products like 4 × k and a × b as 4k and ab.",
+     "hi": "4 × k और a × b जैसे गुणनफल 4k और ab लिखना।"
+    },
+    {
+     "en": "Find the value of expressions like 4k and 3ab without confusing them with two-digit numbers.",
+     "hi": "4k और 3ab जैसे expression का मान, दो अंकों की संख्या से उलझे बिना, निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "गुणनफल",
+     "gloss": {
+      "en": "the result of multiplying: 4k is the product of 4 and k",
+      "hi": "गुणा का नतीजा: 4k, 4 और k का गुणनफल है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch04-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: find 5x + 20 when x = 3.",
+       "hi": "पिछले टॉपिक से: x = 3 हो तो 5x + 20 निकालो।"
+      },
+      "options": [
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "73",
+        "hi": "73"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Multiply first: 5 × 3 = 15.",
+        "hi": "पहले गुणा: 5 × 3 = 15।"
+       },
+       {
+        "en": "That adds 5 + 3 + 20.",
+        "hi": "इसमें 5 + 3 + 20 जोड़े।"
+       },
+       {
+        "en": "Right. 15 + 20.",
+        "hi": "सही। 15 + 20।"
+       },
+       {
+        "en": "5x is 5 × x, not 53.",
+        "hi": "5x यानी 5 × x, 53 नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Meher writes the rule for the cost of k notebooks at ₹4 each as 4k. Her friend asks, \"So for 7 notebooks it is ₹47?\"",
+      "hi": "मेहर ₹4 वाली k कॉपियों की क़ीमत का नियम 4k लिखती है। उसका दोस्त पूछता है, \"तो 7 कॉपियों के ₹47?\""
+     },
+     "question": {
+      "en": "What does 4k really mean when k = 7?",
+      "hi": "k = 7 पर 4k का असल मतलब क्या है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Shorter ways to write products",
+      "hi": "गुणनफल लिखने के छोटे तरीक़े"
+     },
+     "plain": {
+      "en": "In algebra we usually leave out the × sign between a number and a letter, or between two letters. 4 × k is written 4k, and a × b is written ab. The number goes first, and 1 × a is just a. Side by side still means multiply.",
+      "hi": "बीजगणित में हम आमतौर पर संख्या और अक्षर के बीच, या दो अक्षरों के बीच, × का निशान छोड़ देते हैं। 4 × k को 4k लिखते हैं, और a × b को ab। संख्या पहले आती है, और 1 × a सिर्फ़ a है। साथ-साथ लिखने का मतलब अब भी गुणा है।"
+     },
+     "body": [
+      {
+       "en": "k × 4 = 4 × k = 4k: the number is written in front.",
+       "hi": "k × 4 = 4 × k = 4k: संख्या आगे लिखी जाती है।"
+      },
+      {
+       "en": "If k = 7, 4k = 4 × 7 = 28. It is never 47.",
+       "hi": "k = 7 हो तो 4k = 4 × 7 = 28। यह कभी 47 नहीं।"
+      },
+      {
+       "en": "3ab = 3 × a × b. If a = 2 and b = 5, 3ab = 3 × 2 × 5 = 30.",
+       "hi": "3ab = 3 × a × b। a = 2 और b = 5 हो तो 3ab = 3 × 2 × 5 = 30।"
+      }
+     ],
+     "board": {
+      "en": "4k = 4 × k, ab = a × b, 1a = a. The number is written first.",
+      "hi": "4k = 4 × k, ab = a × b, 1a = a। संख्या पहले लिखी जाती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Writing products without ×",
+      "hi": "× के बिना गुणनफल लिखना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m4cs0{animation:m4cq0 6s ease-in-out infinite}@keyframes m4cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m4cs1{animation:m4cq1 6s ease-in-out infinite}@keyframes m4cq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m4cs2{animation:m4cq2 6s ease-in-out infinite}@keyframes m4cq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m4cs3{animation:m4cq3 6s ease-in-out infinite}@keyframes m4cq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m4cs0\"><rect x=\"30\" y=\"46\" width=\"70\" height=\"30\" rx=\"5\" fill=\"#6D28D9\"/><text x=\"65\" y=\"66\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">k</text></g><g class=\"m4cs1\"><rect x=\"106\" y=\"46\" width=\"70\" height=\"30\" rx=\"5\" fill=\"#6D28D9\"/><text x=\"141\" y=\"66\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">k</text></g><g class=\"m4cs2\"><rect x=\"182\" y=\"46\" width=\"70\" height=\"30\" rx=\"5\" fill=\"#6D28D9\"/><text x=\"217\" y=\"66\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">k</text></g><g class=\"m4cs3\"><rect x=\"258\" y=\"46\" width=\"70\" height=\"30\" rx=\"5\" fill=\"#6D28D9\"/><text x=\"293\" y=\"66\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">k</text></g><path d=\"M30 86h298\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><path d=\"M30 82v8M328 82v8\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text x=\"180\" y=\"104\" font-size=\"15\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">4 × k = 4k</text><rect x=\"12\" y=\"118\" width=\"336\" height=\"80\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k3\" x=\"180\" y=\"140\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"168\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">7 + 7 + 7 + 7 = 4 × 7 = 28</text><text data-t=\"k5\" x=\"180\" y=\"190\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"210\" width=\"336\" height=\"82\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k6\" x=\"180\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"100\" y=\"258\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">k × 4 = 4k</text><text x=\"260\" y=\"258\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1 × a = a</text><text x=\"100\" y=\"282\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">a × b = ab</text><text x=\"260\" y=\"282\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3 × a × b = 3ab</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "4k means 4 × k: four groups of k",
+       "hi": "4k का मतलब 4 × k: k के चार समूह"
+      },
+      "k3": {
+       "en": "when k = 7, each box is 7",
+       "hi": "k = 7 पर हर डिब्बा 7"
+      },
+      "k5": {
+       "en": "not 47: 4k is a product",
+       "hi": "47 नहीं: 4k एक गुणनफल (product) है"
+      },
+      "k6": {
+       "en": "Rules for dropping the × sign",
+       "hi": "× का निशान हटाने के नियम"
+      }
+     },
+     "caption": {
+      "en": "4k is four boxes of k joined end to end. When k = 7, that is 7 + 7 + 7 + 7 = 28. The number is written first, and the × sign is left out.",
+      "hi": "4k यानी k के चार डिब्बे एक साथ जुड़े। k = 7 पर यह 7 + 7 + 7 + 7 = 28 है। संख्या पहले लिखी जाती है, और × का निशान छोड़ दिया जाता है।"
+     },
+     "alt": {
+      "en": "Four purple boxes, each marked k, appear one by one in a row, with a brace under them: 4 × k = 4k. A box: when k = 7, each box is 7, so 7 + 7 + 7 + 7 = 4 × 7 = 28, not 47, because 4k is a product. A last box lists rules for dropping the × sign: k × 4 = 4k, 1 × a = a, a × b = ab, 3 × a × b = 3ab.",
+      "hi": "चार बैंगनी डिब्बे, हर एक पर k, एक-एक करके लाइन में आते हैं, नीचे कोष्ठक: 4 × k = 4k। बॉक्स: k = 7 पर हर डिब्बा 7, तो 7 + 7 + 7 + 7 = 4 × 7 = 28, 47 नहीं, क्योंकि 4k एक गुणनफल है। आख़िरी बॉक्स में × हटाने के नियम: k × 4 = 4k, 1 × a = a, a × b = ab, 3 × a × b = 3ab।"
+     },
+     "notice": [
+      {
+       "en": "Two symbols side by side, like 4k or ab, mean multiply.",
+       "hi": "दो चिह्न साथ-साथ, जैसे 4k या ab, का मतलब गुणा।"
+      },
+      {
+       "en": "Digits side by side, like 47, still mean a two-digit number.",
+       "hi": "अंक साथ-साथ, जैसे 47, अब भी दो अंकों की संख्या है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 4k when k = 7, and write k × 4 without the × sign.",
+      "hi": "k = 7 हो तो 4k निकालो, और k × 4 को × के बिना लिखो।"
+     },
+     "steps": [
+      {
+       "en": "4k means 4 × k. Put k = 7: 4 × 7 = 28.",
+       "hi": "4k यानी 4 × k। k = 7 रखो: 4 × 7 = 28।"
+      },
+      {
+       "en": "k × 4 = 4 × k, written with the number first: 4k.",
+       "hi": "k × 4 = 4 × k, संख्या पहले लिखकर: 4k।"
+      }
+     ],
+     "answer": {
+      "en": "4k = 28; k × 4 = 4k.",
+      "hi": "4k = 28; k × 4 = 4k।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 3ab when a = 2 and b = 5.",
+       "hi": "a = 2 और b = 5 हो तो 3ab निकालो।"
+      },
+      "shown": [
+       {
+        "en": "3ab = 3 × a × b = 3 × 2 × 5.",
+        "hi": "3ab = 3 × a × b = 3 × 2 × 5।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch04-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So 3ab = ?",
+        "hi": "तो 3ab = ?"
+       },
+       "options": [
+        {
+         "en": "325",
+         "hi": "325"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "13",
+         "hi": "13"
+        },
+        {
+         "en": "30",
+         "hi": "30"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "ab means a × b, not the digits side by side.",
+         "hi": "ab यानी a × b, अंक बग़ल में नहीं।"
+        },
+        {
+         "en": "That adds 3 + 2 + 5.",
+         "hi": "इसमें 3 + 2 + 5 जोड़े।"
+        },
+        {
+         "en": "That is 3 + 2 × 5.",
+         "hi": "यह 3 + 2 × 5 है।"
+        },
+        {
+         "en": "Right. 3 × 2 = 6, 6 × 5 = 30.",
+         "hi": "सही। 3 × 2 = 6, 6 × 5 = 30।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-drop-times",
+     "before": {
+      "en": "Compare 5 × a and 5a for many values of a. Then test 3a + 2 against 3(a + 2). Predict which pair always matches.",
+      "hi": "a के कई मानों पर 5 × a और 5a मिलाओ। फिर 3a + 2 को 3(a + 2) से जाँचो। अंदाज़ा लगाओ कि कौन-सी जोड़ी हमेशा बराबर रहती है।"
+     },
+     "after": {
+      "en": "5 × a, a × 5 and 5a always matched. 3a + 2 and 3(a + 2) differed, so the bracket matters.",
+      "hi": "5 × a, a × 5 और 5a हमेशा बराबर रहे। 3a + 2 और 3(a + 2) अलग रहे, इसलिए कोष्ठक मायने रखता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch04-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 2xy when x = 3 and y = 4.",
+       "hi": "x = 3 और y = 4 हो तो 2xy निकालो।"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "234",
+        "hi": "234"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 2 × 3 × 4.",
+        "hi": "सही। 2 × 3 × 4।"
+       },
+       {
+        "en": "xy means x × y.",
+        "hi": "xy यानी x × y।"
+       },
+       {
+        "en": "That adds the numbers.",
+        "hi": "इसमें संख्याएँ जोड़ीं।"
+       },
+       {
+        "en": "That is 2 + 3 × 4.",
+        "hi": "यह 2 + 3 × 4 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write it with × signs first: 2 × x × y.",
+      "hi": "पहले × लगाकर लिखो: 2 × x × y।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If k = 7, then 4k = 47.",
+      "hi": "k = 7 हो तो 4k = 47।"
+     },
+     "right": {
+      "en": "If k = 7, then 4k = 4 × 7 = 28.",
+      "hi": "k = 7 हो तो 4k = 4 × 7 = 28।"
+     },
+     "why": {
+      "en": "A number next to a letter means multiply. Putting in a value brings back the × sign.",
+      "hi": "अक्षर के बग़ल की संख्या का मतलब गुणा। मान रखते ही × का निशान वापस आता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "4k means 4 × k; ab means a × b.",
+       "hi": "4k यानी 4 × k; ab यानी a × b।"
+      },
+      {
+       "en": "Write the number first: k × 4 = 4k.",
+       "hi": "संख्या पहले लिखो: k × 4 = 4k।"
+      },
+      {
+       "en": "1 × a is written a.",
+       "hi": "1 × a को a लिखते हैं।"
+      },
+      {
+       "en": "When you put in values, multiply: k = 7 gives 4k = 28.",
+       "hi": "मान रखने पर गुणा करो: k = 7 पर 4k = 28।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "4k means 4 × k, a product. For 7 notebooks Meher pays 4 × 7 = ₹28, not ₹47.",
+      "hi": "4k का मतलब 4 × k, एक गुणनफल। 7 कॉपियों के लिए मेहर 4 × 7 = ₹28 देती है, ₹47 नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch04-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write 6 × m without the × sign.",
+       "hi": "6 × m को × के बिना लिखो।"
+      },
+      "options": [
+       {
+        "en": "m6",
+        "hi": "m6"
+       },
+       {
+        "en": "6m",
+        "hi": "6m"
+       },
+       {
+        "en": "6 + m",
+        "hi": "6 + m"
+       },
+       {
+        "en": "66",
+        "hi": "66"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The number is written first.",
+        "hi": "संख्या पहले लिखी जाती है।"
+       },
+       {
+        "en": "Right. Number first, no ×.",
+        "hi": "सही। संख्या पहले, × नहीं।"
+       },
+       {
+        "en": "That is a sum.",
+        "hi": "यह योग है।"
+       },
+       {
+        "en": "m is not 6.",
+        "hi": "m, 6 नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Write p × 9 without the × sign.",
+       "hi": "p × 9 को × के बिना लिखो।"
+      },
+      "options": [
+       {
+        "en": "p9",
+        "hi": "p9"
+       },
+       {
+        "en": "9 + p",
+        "hi": "9 + p"
+       },
+       {
+        "en": "9p",
+        "hi": "9p"
+       },
+       {
+        "en": "p + 9",
+        "hi": "p + 9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The number goes in front.",
+        "hi": "संख्या आगे जाती है।"
+       },
+       {
+        "en": "That is a sum.",
+        "hi": "यह योग है।"
+       },
+       {
+        "en": "Right. Number first.",
+        "hi": "सही। संख्या पहले।"
+       },
+       {
+        "en": "That is a sum.",
+        "hi": "यह योग है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 5y when y = 8.",
+       "hi": "y = 8 हो तो 5y निकालो।"
+      },
+      "options": [
+       {
+        "en": "58",
+        "hi": "58"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "85",
+        "hi": "85"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "5y means 5 × y.",
+        "hi": "5y यानी 5 × y।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "इसमें जोड़ा।"
+       },
+       {
+        "en": "Multiply, do not write digits.",
+        "hi": "गुणा करो, अंक मत लिखो।"
+       },
+       {
+        "en": "Right. 5 × 8.",
+        "hi": "सही। 5 × 8।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find ab when a = 6 and b = 9.",
+       "hi": "a = 6 और b = 9 हो तो ab निकालो।"
+      },
+      "options": [
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "69",
+        "hi": "69"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6 × 9.",
+        "hi": "सही। 6 × 9।"
+       },
+       {
+        "en": "ab means a × b.",
+        "hi": "ab यानी a × b।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "इसमें जोड़ा।"
+       },
+       {
+        "en": "Multiply.",
+        "hi": "गुणा करो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is 1 × t written in short?",
+       "hi": "1 × t को छोटे रूप में क्या लिखते हैं?"
+      },
+      "options": [
+       {
+        "en": "1t",
+        "hi": "1t"
+       },
+       {
+        "en": "t",
+        "hi": "t"
+       },
+       {
+        "en": "t1",
+        "hi": "t1"
+       },
+       {
+        "en": "1 + t",
+        "hi": "1 + t"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "We leave out the 1.",
+        "hi": "1 को छोड़ देते हैं।"
+       },
+       {
+        "en": "Right. One times a number is the number.",
+        "hi": "सही। किसी संख्या का 1 गुना वही संख्या।"
+       },
+       {
+        "en": "The 1 is not needed.",
+        "hi": "1 की ज़रूरत नहीं।"
+       },
+       {
+        "en": "That is a sum.",
+        "hi": "यह योग है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 10n when n = 0.",
+       "hi": "n = 0 हो तो 10n निकालो।"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "10n is 10 × n.",
+        "hi": "10n यानी 10 × n।"
+       },
+       {
+        "en": "Times 0 is 0.",
+        "hi": "0 से गुणा = 0।"
+       },
+       {
+        "en": "Right. 10 × 0.",
+        "hi": "सही। 10 × 0।"
+       },
+       {
+        "en": "Times 0 is 0.",
+        "hi": "0 से गुणा = 0।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which expression has the largest value when a = 3?",
+       "hi": "a = 3 पर किस expression का मान सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "a + 4",
+        "hi": "a + 4"
+       },
+       {
+        "en": "a − 1",
+        "hi": "a − 1"
+       },
+       {
+        "en": "a",
+        "hi": "a"
+       },
+       {
+        "en": "4a",
+        "hi": "4a"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 7.",
+        "hi": "यह 7 है।"
+       },
+       {
+        "en": "That is 2.",
+        "hi": "यह 2 है।"
+       },
+       {
+        "en": "That is 3.",
+        "hi": "यह 3 है।"
+       },
+       {
+        "en": "Right: 12.",
+        "hi": "सही: 12।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q033",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Dev says 2ab and 2ba always have the same value. Is he right?",
+       "hi": "देव कहता है 2ab और 2ba का मान हमेशा एक है। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: a × b = b × a",
+        "hi": "हाँ: a × b = b × a"
+       },
+       {
+        "en": "No: ab is bigger",
+        "hi": "नहीं: ab बड़ा है"
+       },
+       {
+        "en": "Only if a = b",
+        "hi": "सिर्फ़ a = b पर"
+       },
+       {
+        "en": "No: ba is not allowed",
+        "hi": "नहीं: ba नहीं लिख सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: order does not matter in multiplying.",
+        "hi": "सही: गुणा में क्रम से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Try a = 2, b = 5: both give 20.",
+        "hi": "a = 2, b = 5 रखो: दोनों 20।"
+       },
+       {
+        "en": "It is true for all values.",
+        "hi": "यह हर मान पर सच है।"
+       },
+       {
+        "en": "It is allowed; we usually write ab.",
+        "hi": "लिख सकते हैं; आमतौर पर ab लिखते हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Simplifying expressions: like terms",
+    "hi": "Expression को छोटा करना: समान पद"
+   },
+   "short": {
+    "en": "Like terms",
+    "hi": "समान पद"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Recognise like terms and add or subtract them.",
+     "hi": "समान पद पहचानना और उन्हें जोड़ना-घटाना।"
+    },
+    {
+     "en": "Simplify an expression and check the result by putting in values.",
+     "hi": "Expression को छोटा करना और मान रखकर नतीजा जाँचना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "like terms",
+     "hi": "समान पद",
+     "gloss": {
+      "en": "terms with the same letter part, like 5m and 2m",
+      "hi": "एक ही अक्षर वाले पद, जैसे 5m और 2m"
+     }
+    },
+    {
+     "en": "term",
+     "hi": "पद",
+     "gloss": {
+      "en": "one part of an expression joined by + or −, like 3n in 5m + 3n",
+      "hi": "expression का + या − से जुड़ा एक हिस्सा, जैसे 5m + 3n में 3n"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch04-q034",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: find 3k when k = 9.",
+       "hi": "पिछले टॉपिक से: k = 9 हो तो 3k निकालो।"
+      },
+      "options": [
+       {
+        "en": "39",
+        "hi": "39"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "3k is 3 × k.",
+        "hi": "3k यानी 3 × k।"
+       },
+       {
+        "en": "Right. 3 × 9.",
+        "hi": "सही। 3 × 9।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "इसमें जोड़ा।"
+       },
+       {
+        "en": "That subtracts.",
+        "hi": "इसमें घटाया।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Kabir buys 5 mangoes and 3 lemons on Monday, and 2 mangoes on Tuesday. He returns 1 lemon. His bill reads 5m + 3n + 2m − n, where m and n are the prices.",
+      "hi": "कबीर सोमवार को 5 आम और 3 नींबू लेता है, और मंगलवार को 2 आम। वह 1 नींबू लौटा देता है। उसका बिल 5m + 3n + 2m − n लिखा है, जहाँ m और n क़ीमतें हैं।"
+     },
+     "question": {
+      "en": "Can Kabir write his bill in a shorter way?",
+      "hi": "क्या कबीर अपना बिल छोटे तरीक़े से लिख सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Counting the same kind together",
+      "hi": "एक जैसी चीज़ें साथ गिनना"
+     },
+     "plain": {
+      "en": "Each part of an expression joined by + or − is a term. Terms with the same letter part, like 5m and 2m, are like terms: they can be added or subtracted, just as 5 mangoes and 2 mangoes make 7 mangoes. Unlike terms, like 7m and 2n, stay apart.",
+      "hi": "Expression का + या − से जुड़ा हर हिस्सा एक पद है। एक ही अक्षर वाले पद, जैसे 5m और 2m, समान पद हैं: इन्हें जोड़-घटा सकते हैं, जैसे 5 आम और 2 आम मिलकर 7 आम। असमान पद, जैसे 7m और 2n, अलग रहते हैं।"
+     },
+     "body": [
+      {
+       "en": "3x + 5x = 8x, because 3 groups of x and 5 groups of x make 8 groups of x.",
+       "hi": "3x + 5x = 8x, क्योंकि x के 3 समूह और 5 समूह मिलकर 8 समूह।"
+      },
+      {
+       "en": "5m + 3n + 2m − n = 7m + 2n.",
+       "hi": "5m + 3n + 2m − n = 7m + 2n।"
+      },
+      {
+       "en": "Check by putting in numbers: m = 2, n = 1 gives 10 + 3 + 4 − 1 = 16 and 14 + 2 = 16.",
+       "hi": "संख्याएँ रखकर जाँचो: m = 2, n = 1 पर 10 + 3 + 4 − 1 = 16 और 14 + 2 = 16।"
+      }
+     ],
+     "board": {
+      "en": "Add or subtract like terms; leave unlike terms as they are; check with numbers.",
+      "hi": "समान पद जोड़ो-घटाओ; असमान पद जैसे हैं वैसे छोड़ो; संख्याओं से जाँचो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Collecting like terms",
+      "hi": "समान पद इकट्ठा करना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m4ds0{animation:m4dq0 6s ease-in-out infinite}@keyframes m4dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m4ds1{animation:m4dq1 6s ease-in-out infinite}@keyframes m4dq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m4ds2{animation:m4dq2 6s ease-in-out infinite}@keyframes m4dq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m4ds0\"><rect x=\"16\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"45\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"74\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"103\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"132\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><text x=\"29.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"58.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"87.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"116.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"145.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><rect x=\"168\" y=\"44\" width=\"18\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"189\" y=\"44\" width=\"18\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"210\" y=\"44\" width=\"18\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><text x=\"177.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">n</text><text x=\"198.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">n</text><text x=\"219.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">n</text><rect x=\"240\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"269\" y=\"44\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><text x=\"253.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"282.0\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text></g><g class=\"m4ds0\"><rect x=\"300\" y=\"44\" width=\"30\" height=\"22\" rx=\"4\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/><text x=\"315\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#E8702A\" text-anchor=\"middle\">−n</text></g><text x=\"180\" y=\"90\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">5m + 3n + 2m − n</text><rect class=\"m4ds1\" x=\"12\" y=\"104\" width=\"336\" height=\"80\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k3\" x=\"180\" y=\"126\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4ds1\"/><g class=\"m4ds1\"><rect x=\"20\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"49\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"78\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"107\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"136\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"165\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"194\" y=\"140\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><text x=\"33.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"62.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"91.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"120.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"149.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"178.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><text x=\"207.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">m</text><rect x=\"240\" y=\"140\" width=\"18\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"261\" y=\"140\" width=\"18\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><text x=\"249.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">n</text><text x=\"270.0\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">n</text></g><rect class=\"m4ds2\" x=\"12\" y=\"196\" width=\"336\" height=\"96\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text x=\"100\" y=\"222\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4ds2\">5m + 2m = 7m</text><text x=\"260\" y=\"222\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4ds2\">3n − n = 2n</text><text x=\"180\" y=\"250\" font-size=\"17\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4ds2\">= 7m + 2n</text><text data-t=\"k7\" x=\"180\" y=\"276\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m4ds2\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Simplify 5m + 3n + 2m − n",
+       "hi": "5m + 3n + 2m − n को छोटा करो"
+      },
+      "k3": {
+       "en": "like terms go together",
+       "hi": "like terms (समान पद) साथ जाते हैं"
+      },
+      "k7": {
+       "en": "check m = 2, n = 1: 16 = 16",
+       "hi": "जाँच m = 2, n = 1: 16 = 16"
+      }
+     },
+     "caption": {
+      "en": "The m rods join the m rods and the n rods join the n rods. 5m and 2m make 7m; 3n take away n leaves 2n. So 5m + 3n + 2m − n = 7m + 2n.",
+      "hi": "m की छड़ें m की छड़ों से और n की छड़ें n की छड़ों से मिलती हैं। 5m और 2m से 7m; 3n में से n घटाने पर 2n। तो 5m + 3n + 2m − n = 7m + 2n।"
+     },
+     "alt": {
+      "en": "A row shows 5 long teal rods marked m, 3 short orange rods marked n, 2 more teal m rods, and a dashed n marked −n: the expression 5m + 3n + 2m − n. Then a box regroups them: 7 teal m rods and 2 orange n rods, under the note \"like terms go together\". A last box: 5m + 2m = 7m, 3n − n = 2n, so the answer is 7m + 2n; a check with m = 2 and n = 1 gives 16 on both sides.",
+      "hi": "एक लाइन में 5 लंबी हरी छड़ें (m), 3 छोटी नारंगी छड़ें (n), 2 और हरी m छड़ें, और एक डैश वाली n जिस पर −n: expression 5m + 3n + 2m − n। फिर एक बॉक्स इन्हें फिर से जमाता है: 7 हरी m छड़ें और 2 नारंगी n छड़ें, नोट \"like terms साथ जाते हैं\"। आख़िरी बॉक्स: 5m + 2m = 7m, 3n − n = 2n, तो उत्तर 7m + 2n; m = 2 और n = 1 रखकर जाँच में दोनों तरफ़ 16।"
+     },
+     "notice": [
+      {
+       "en": "Only rods of the same kind can be counted together.",
+       "hi": "सिर्फ़ एक जैसी छड़ें साथ गिनी जा सकती हैं।"
+      },
+      {
+       "en": "7m and 2n stay separate: they are unlike terms.",
+       "hi": "7m और 2n अलग रहते हैं: ये असमान पद हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Simplify 5m + 3n + 2m − n.",
+      "hi": "5m + 3n + 2m − n को छोटा करो।"
+     },
+     "steps": [
+      {
+       "en": "Group the like terms: (5m + 2m) + (3n − n).",
+       "hi": "समान पद साथ रखो: (5m + 2m) + (3n − n)।"
+      },
+      {
+       "en": "5m + 2m = 7m and 3n − n = 2n.",
+       "hi": "5m + 2m = 7m और 3n − n = 2n।"
+      },
+      {
+       "en": "Check with m = 2, n = 1: both give 16.",
+       "hi": "m = 2, n = 1 रखकर जाँच: दोनों 16।"
+      }
+     ],
+     "answer": {
+      "en": "7m + 2n.",
+      "hi": "7m + 2n।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Simplify 6a + 4 − 2a + 3.",
+       "hi": "6a + 4 − 2a + 3 को छोटा करो।"
+      },
+      "shown": [
+       {
+        "en": "a-terms: 6a − 2a. Number terms: 4 + 3.",
+        "hi": "a वाले पद: 6a − 2a। संख्या वाले पद: 4 + 3।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch04-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So 6a + 4 − 2a + 3 = ?",
+        "hi": "तो 6a + 4 − 2a + 3 = ?"
+       },
+       "options": [
+        {
+         "en": "11a",
+         "hi": "11a"
+        },
+        {
+         "en": "8a + 7",
+         "hi": "8a + 7"
+        },
+        {
+         "en": "4a + 7",
+         "hi": "4a + 7"
+        },
+        {
+         "en": "4a + 1",
+         "hi": "4a + 1"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Numbers and a-terms are unlike: they cannot be added.",
+         "hi": "संख्याएँ और a वाले पद असमान हैं: ये जुड़ नहीं सकते।"
+        },
+        {
+         "en": "6a minus 2a is 4a.",
+         "hi": "6a में से 2a घटाने पर 4a।"
+        },
+        {
+         "en": "Right. 6a − 2a = 4a, 4 + 3 = 7.",
+         "hi": "सही। 6a − 2a = 4a, 4 + 3 = 7।"
+        },
+        {
+         "en": "+3 is added, not taken away.",
+         "hi": "+3 जुड़ता है, घटता नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-like-terms",
+     "before": {
+      "en": "Tap Collect like terms in 3x + 7y − 5 + x + 2y. Predict how many x bars end up together.",
+      "hi": "3x + 7y − 5 + x + 2y में \"समान पद इकट्ठा करो\" दबाओ। अंदाज़ा लगाओ कि कितनी x पट्टियाँ साथ आएँगी।"
+     },
+     "after": {
+      "en": "The x bars, y bars and number blocks came together as 4x + 9y − 5, and the total did not change. 2x + 3y is not 5xy.",
+      "hi": "x की पट्टियाँ, y की पट्टियाँ और संख्या वाले ब्लॉक मिलकर 4x + 9y − 5 बने, और कुल नहीं बदला। 2x + 3y, 5xy नहीं है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-simplify",
+     "before": {
+      "en": "Simplify 4a + 3 − a by collecting like terms, then check it with several values of a. Predict the short form first.",
+      "hi": "समान पद इकट्ठा करके 4a + 3 − a को छोटा करो, फिर a के कई मानों से जाँचो। पहले छोटे रूप का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "4a + 3 − a matched 3a + 3 for every a. 2(a + 3) and 2a + 3 differed, so 2(a + 3) = 2a + 6.",
+      "hi": "4a + 3 − a हर a पर 3a + 3 के बराबर रहा। 2(a + 3) और 2a + 3 अलग रहे, इसलिए 2(a + 3) = 2a + 6।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch04-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Simplify 2(3a + 4) + a.",
+       "hi": "2(3a + 4) + a को छोटा करो।"
+      },
+      "options": [
+       {
+        "en": "6a + 5",
+        "hi": "6a + 5"
+       },
+       {
+        "en": "7a + 4",
+        "hi": "7a + 4"
+       },
+       {
+        "en": "15a",
+        "hi": "15a"
+       },
+       {
+        "en": "7a + 8",
+        "hi": "7a + 8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Multiply both terms in the bracket by 2.",
+        "hi": "कोष्ठक के दोनों पदों को 2 से गुणा करो।"
+       },
+       {
+        "en": "The 4 is also doubled.",
+        "hi": "4 भी दो गुना होता है।"
+       },
+       {
+        "en": "Numbers and a-terms do not combine.",
+        "hi": "संख्याएँ और a वाले पद नहीं मिलते।"
+       },
+       {
+        "en": "Right. 2 × 3a = 6a, 2 × 4 = 8, then 6a + a = 7a.",
+        "hi": "सही। 2 × 3a = 6a, 2 × 4 = 8, फिर 6a + a = 7a।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Open the bracket first, as in the distributive property.",
+      "hi": "पहले कोष्ठक खोलो, जैसे बंटन गुण में।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "3x + 4 = 7x.",
+      "hi": "3x + 4 = 7x।"
+     },
+     "right": {
+      "en": "3x + 4 cannot be shortened: 3x and 4 are unlike terms.",
+      "hi": "3x + 4 छोटा नहीं हो सकता: 3x और 4 असमान पद हैं।"
+     },
+     "why": {
+      "en": "Try x = 10: 3x + 4 = 34 but 7x = 70. They are not equal.",
+      "hi": "x = 10 रखो: 3x + 4 = 34 पर 7x = 70। ये बराबर नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A term is a part joined by + or −.",
+       "hi": "पद, + या − से जुड़ा एक हिस्सा है।"
+      },
+      {
+       "en": "Like terms have the same letter part.",
+       "hi": "समान पदों का अक्षर वाला हिस्सा एक होता है।"
+      },
+      {
+       "en": "Add or subtract like terms; unlike terms stay apart.",
+       "hi": "समान पद जोड़ो-घटाओ; असमान पद अलग रहते हैं।"
+      },
+      {
+       "en": "Check a simplification by putting in numbers.",
+       "hi": "छोटा रूप को संख्याएँ रखकर जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes: collecting like terms, 5m + 2m = 7m and 3n − n = 2n, so Kabir's bill is 7m + 2n: 7 mangoes and 2 lemons.",
+      "hi": "हाँ: समान पद इकट्ठा करने पर 5m + 2m = 7m और 3n − n = 2n, तो कबीर का बिल 7m + 2n है: 7 आम और 2 नींबू।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch04-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "3x + 5x = ?",
+       "hi": "3x + 5x = ?"
+      },
+      "options": [
+       {
+        "en": "8x",
+        "hi": "8x"
+       },
+       {
+        "en": "15x",
+        "hi": "15x"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "8x²",
+        "hi": "8x²"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 3 + 5 groups of x.",
+        "hi": "सही। x के 3 + 5 समूह।"
+       },
+       {
+        "en": "Add the numbers in front, do not multiply.",
+        "hi": "आगे की संख्याएँ जोड़ो, गुणा मत करो।"
+       },
+       {
+        "en": "The x stays.",
+        "hi": "x रहता है।"
+       },
+       {
+        "en": "Adding like terms keeps the same letter part.",
+        "hi": "समान पद जोड़ने पर अक्षर वैसा ही रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "9p − 4p = ?",
+       "hi": "9p − 4p = ?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "5p",
+        "hi": "5p"
+       },
+       {
+        "en": "13p",
+        "hi": "13p"
+       },
+       {
+        "en": "36p",
+        "hi": "36p"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The p stays.",
+        "hi": "p रहता है।"
+       },
+       {
+        "en": "Right. 9 − 4 = 5.",
+        "hi": "सही। 9 − 4 = 5।"
+       },
+       {
+        "en": "That adds.",
+        "hi": "इसमें जोड़ा।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "इसमें गुणा किया।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q039",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair are like terms?",
+       "hi": "कौन-सा जोड़ा समान पदों का है?"
+      },
+      "options": [
+       {
+        "en": "4y and 4x",
+        "hi": "4y और 4x"
+       },
+       {
+        "en": "3a and 3",
+        "hi": "3a और 3"
+       },
+       {
+        "en": "4y and 7y",
+        "hi": "4y और 7y"
+       },
+       {
+        "en": "ab and a",
+        "hi": "ab और a"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Different letters.",
+        "hi": "अक्षर अलग।"
+       },
+       {
+        "en": "One has no letter.",
+        "hi": "एक में अक्षर नहीं।"
+       },
+       {
+        "en": "Right: same letter part y.",
+        "hi": "सही: अक्षर y एक।"
+       },
+       {
+        "en": "Different letter parts.",
+        "hi": "अक्षर वाले हिस्से अलग।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Simplify a + a + a + 2.",
+       "hi": "a + a + a + 2 को छोटा करो।"
+      },
+      "options": [
+       {
+        "en": "5a",
+        "hi": "5a"
+       },
+       {
+        "en": "a + 5",
+        "hi": "a + 5"
+       },
+       {
+        "en": "3a²",
+        "hi": "3a²"
+       },
+       {
+        "en": "3a + 2",
+        "hi": "3a + 2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 2 is not an a-term.",
+        "hi": "2, a वाला पद नहीं है।"
+       },
+       {
+        "en": "Count the a's: 3.",
+        "hi": "a गिनो: 3।"
+       },
+       {
+        "en": "Adding a's gives 3a.",
+        "hi": "a जोड़ने पर 3a।"
+       },
+       {
+        "en": "Right. Three a-terms and a number.",
+        "hi": "सही। तीन a वाले पद और एक संख्या।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Simplify 4m + 2n − m + 3n.",
+       "hi": "4m + 2n − m + 3n को छोटा करो।"
+      },
+      "options": [
+       {
+        "en": "3m + 5n",
+        "hi": "3m + 5n"
+       },
+       {
+        "en": "8mn",
+        "hi": "8mn"
+       },
+       {
+        "en": "5m + 5n",
+        "hi": "5m + 5n"
+       },
+       {
+        "en": "3m + n",
+        "hi": "3m + n"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 4m − m = 3m, 2n + 3n = 5n.",
+        "hi": "सही। 4m − m = 3m, 2n + 3n = 5n।"
+       },
+       {
+        "en": "Unlike terms do not combine.",
+        "hi": "असमान पद नहीं मिलते।"
+       },
+       {
+        "en": "4m − m is 3m.",
+        "hi": "4m − m = 3m।"
+       },
+       {
+        "en": "2n + 3n is 5n.",
+        "hi": "2n + 3n = 5n।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q042",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Simplify 3(x + 2) + 2x.",
+       "hi": "3(x + 2) + 2x को छोटा करो।"
+      },
+      "options": [
+       {
+        "en": "5x + 2",
+        "hi": "5x + 2"
+       },
+       {
+        "en": "5x + 6",
+        "hi": "5x + 6"
+       },
+       {
+        "en": "3x + 8",
+        "hi": "3x + 8"
+       },
+       {
+        "en": "11x",
+        "hi": "11x"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Multiply the 2 by 3 too.",
+        "hi": "2 को भी 3 से गुणा करो।"
+       },
+       {
+        "en": "Right. 3x + 6 + 2x.",
+        "hi": "सही। 3x + 6 + 2x।"
+       },
+       {
+        "en": "Open the bracket first.",
+        "hi": "पहले कोष्ठक खोलो।"
+       },
+       {
+        "en": "Numbers and x-terms do not combine.",
+        "hi": "संख्याएँ और x वाले पद नहीं मिलते।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ana simplifies 2x + 3 to 5x. Which check shows the mistake?",
+       "hi": "आना 2x + 3 को 5x कर देती है। कौन-सी जाँच ग़लती दिखाती है?"
+      },
+      "options": [
+       {
+        "en": "x = 2: 2x + 3 = 7 but 5x = 10",
+        "hi": "x = 2: 2x + 3 = 7 पर 5x = 10"
+       },
+       {
+        "en": "No check can show it",
+        "hi": "कोई जाँच नहीं दिखा सकती"
+       },
+       {
+        "en": "x = 1: 2x + 3 = 5 and 5x = 5",
+        "hi": "x = 1: 2x + 3 = 5 और 5x = 5"
+       },
+       {
+        "en": "x = 0: both are 0",
+        "hi": "x = 0: दोनों 0"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Right: the values differ, so they are not equal.",
+        "hi": "सही: मान अलग हैं, तो बराबर नहीं।"
+       },
+       {
+        "en": "Putting in a number can show it.",
+        "hi": "संख्या रखकर दिख सकता है।"
+       },
+       {
+        "en": "This one agrees by chance, so it is not enough.",
+        "hi": "यह संयोग से मिल जाता है, तो काफ़ी नहीं।"
+       },
+       {
+        "en": "2 × 0 + 3 = 3, not 0.",
+        "hi": "2 × 0 + 3 = 3, 0 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q044",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which expression is equal to 7m + 2n for all values?",
+       "hi": "कौन-सा expression हर मान पर 7m + 2n के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "9mn",
+        "hi": "9mn"
+       },
+       {
+        "en": "7n + 2m",
+        "hi": "7n + 2m"
+       },
+       {
+        "en": "9m",
+        "hi": "9m"
+       },
+       {
+        "en": "2n + 7m",
+        "hi": "2n + 7m"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Unlike terms cannot be joined.",
+        "hi": "असमान पद नहीं जुड़ते।"
+       },
+       {
+        "en": "The numbers have swapped letters.",
+        "hi": "संख्याओं के अक्षर बदल गए।"
+       },
+       {
+        "en": "2n is not an m-term.",
+        "hi": "2n, m वाला पद नहीं है।"
+       },
+       {
+        "en": "Right: same terms, different order.",
+        "hi": "सही: वही पद, अलग क्रम।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Patterns and relationships with letters",
+    "hi": "अक्षरों से पैटर्न और संबंध"
+   },
+   "short": {
+    "en": "Patterns with letters",
+    "hi": "अक्षरों से पैटर्न"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Describe a number pattern with a letter expression.",
+     "hi": "किसी संख्या पैटर्न को अक्षर वाले expression से बताना।"
+    },
+    {
+     "en": "Use simplifying to explain why a pattern or a number trick always works.",
+     "hi": "छोटा करके समझाना कि कोई पैटर्न या संख्या का खेल हमेशा क्यों चलता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "pattern",
+     "hi": "पैटर्न",
+     "gloss": {
+      "en": "something that repeats or grows by a rule",
+      "hi": "कुछ ऐसा जो किसी नियम से दोहराता या बढ़ता है"
+     }
+    },
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a line joining opposite corners of a square",
+      "hi": "वर्ग के आमने-सामने के कोनों को जोड़ने वाली रेखा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch04-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: simplify a + 8 + a.",
+       "hi": "पिछले टॉपिक से: a + 8 + a को छोटा करो।"
+      },
+      "options": [
+       {
+        "en": "2a + 8",
+        "hi": "2a + 8"
+       },
+       {
+        "en": "10a",
+        "hi": "10a"
+       },
+       {
+        "en": "a + 8",
+        "hi": "a + 8"
+       },
+       {
+        "en": "2a + 16",
+        "hi": "2a + 16"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. a + a = 2a.",
+        "hi": "सही। a + a = 2a।"
+       },
+       {
+        "en": "8 is not an a-term.",
+        "hi": "8, a वाला पद नहीं है।"
+       },
+       {
+        "en": "There are two a's.",
+        "hi": "दो a हैं।"
+       },
+       {
+        "en": "Only one 8.",
+        "hi": "सिर्फ़ एक 8।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Diya draws a 2 by 2 square around four dates on the class calendar and adds the numbers on each diagonal. Both sums come out the same. She tries another square, and it happens again.",
+      "hi": "दीया क्लास के कैलेंडर पर चार तारीख़ों के चारों ओर 2 गुणा 2 का वर्ग बनाती है और हर विकर्ण की संख्याएँ जोड़ती है। दोनों योग बराबर आते हैं। वह दूसरा वर्ग आज़माती है, और फिर ऐसा ही होता है।"
+     },
+     "question": {
+      "en": "Will it work for every square? How can we be sure without trying them all?",
+      "hi": "क्या यह हर वर्ग पर चलेगा? सब आज़माए बिना हम पक्का कैसे जानें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Letters reveal why patterns work",
+      "hi": "अक्षर बताते हैं कि पैटर्न क्यों चलते हैं"
+     },
+     "plain": {
+      "en": "Trying a few cases shows a pattern, but it does not prove it. If we name one number with a letter and write the others from it, simplifying shows what is true for every case at once.",
+      "hi": "कुछ उदाहरण आज़माने से पैटर्न दिखता है, पर साबित नहीं होता। अगर एक संख्या को अक्षर दें और बाक़ी उसी से लिखें, तो छोटा करने से पता चलता है कि हर उदाहरण में एक साथ क्या सच है।"
+     },
+     "body": [
+      {
+       "en": "On a calendar, the number to the right is 1 more and the number below is 7 more. A 2 by 2 square is a, a + 1, a + 7, a + 8.",
+       "hi": "कैलेंडर पर दाईं ओर की संख्या 1 ज़्यादा और नीचे की 7 ज़्यादा। 2 गुणा 2 वर्ग: a, a + 1, a + 7, a + 8।"
+      },
+      {
+       "en": "Diagonals: a + (a + 8) = 2a + 8 and (a + 1) + (a + 7) = 2a + 8. Equal for every a.",
+       "hi": "विकर्ण: a + (a + 8) = 2a + 8 और (a + 1) + (a + 7) = 2a + 8। हर a पर बराबर।"
+      },
+      {
+       "en": "A growing dot pattern with 5, 7, 9, 11 dots adds 2 each step; step n has 2n + 3 dots.",
+       "hi": "5, 7, 9, 11 बिंदुओं वाला बढ़ता पैटर्न हर क़दम पर 2 जोड़ता है; क़दम n पर 2n + 3 बिंदु।"
+      }
+     ],
+     "board": {
+      "en": "Name one number with a letter, write the rest from it, and simplify to see the pattern for every case.",
+      "hi": "एक संख्या को अक्षर दो, बाक़ी उसी से लिखो, और छोटा करके हर उदाहरण का पैटर्न देखो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A calendar pattern explained with letters",
+      "hi": "अक्षरों से समझाया कैलेंडर का पैटर्न"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m4epu{animation:m4epuk 2.0s ease-in-out infinite}@keyframes m4epuk{0%,100%{opacity:1}50%{opacity:.45}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"26\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"114\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"158\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"202\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"246\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"290\" y=\"36\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"26\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"114\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"158\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"202\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\"/><rect x=\"246\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\"/><rect x=\"290\" y=\"66\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"26\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"114\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"158\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"202\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\"/><rect x=\"246\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\"/><rect x=\"290\" y=\"96\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"26\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"70\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"114\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"158\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"202\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"246\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><rect x=\"290\" y=\"126\" width=\"44\" height=\"30\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\"/><text x=\"48.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">1</text><text x=\"92.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">2</text><text x=\"136.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">3</text><text x=\"180.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">4</text><text x=\"224.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">5</text><text x=\"268.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">6</text><text x=\"312.0\" y=\"56\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">7</text><text x=\"48.0\" y=\"86\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">8</text><text x=\"92.0\" y=\"86\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">9</text><text x=\"136.0\" y=\"86\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">10</text><text x=\"180.0\" y=\"86\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">11</text><text x=\"224.0\" y=\"86\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\" text-anchor=\"middle\">12</text><text x=\"268.0\" y=\"86\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\" text-anchor=\"middle\">13</text><text x=\"312.0\" y=\"86\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">14</text><text x=\"48.0\" y=\"116\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">15</text><text x=\"92.0\" y=\"116\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">16</text><text x=\"136.0\" y=\"116\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">17</text><text x=\"180.0\" y=\"116\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">18</text><text x=\"224.0\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\" text-anchor=\"middle\">19</text><text x=\"268.0\" y=\"116\" font-size=\"13\" font-weight=\"bold\" fill=\"#1C1B1A\" text-anchor=\"middle\">20</text><text x=\"312.0\" y=\"116\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">21</text><text x=\"48.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">22</text><text x=\"92.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">23</text><text x=\"136.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">24</text><text x=\"180.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">25</text><text x=\"224.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">26</text><text x=\"268.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">27</text><text x=\"312.0\" y=\"146\" font-size=\"13\" font-weight=\"normal\" fill=\"#4B5563\" text-anchor=\"middle\">28</text><rect x=\"202\" y=\"66\" width=\"88\" height=\"60\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.5\"/><path class=\"m4epu\" d=\"M210 72L282 120\" stroke=\"#0F766E\" stroke-width=\"2\" opacity=\".75\"/><path class=\"m4epu\" d=\"M282 72L210 120\" stroke=\"#6D28D9\" stroke-width=\"2\" opacity=\".75\"/><text x=\"100\" y=\"176\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">12 + 20 = 32</text><text x=\"260\" y=\"176\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">13 + 19 = 32</text><rect x=\"12\" y=\"190\" width=\"336\" height=\"102\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k4\" x=\"180\" y=\"212\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"110\" y=\"238\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">a</text><text x=\"180\" y=\"238\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">a + 1</text><text x=\"110\" y=\"260\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">a + 7</text><text x=\"180\" y=\"260\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">a + 8</text><text x=\"290\" y=\"238\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">2a + 8</text><text x=\"290\" y=\"260\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">2a + 8</text><text data-t=\"k11\" x=\"180\" y=\"284\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A 2 by 2 square on a calendar",
+       "hi": "कैलेंडर पर 2 गुणा 2 का वर्ग"
+      },
+      "k4": {
+       "en": "any square: call the top-left number a",
+       "hi": "कोई भी वर्ग: ऊपर-बाएँ वाली संख्या a"
+      },
+      "k11": {
+       "en": "same diagonal sums: a pattern for every square",
+       "hi": "विकर्णों के योग बराबर: हर वर्ग का pattern"
+      }
+     },
+     "caption": {
+      "en": "In the square 12, 13, 19, 20 the two diagonals both add to 32. Calling the top-left number a, the square is a, a + 1, a + 7, a + 8, and both diagonals add to 2a + 8, so the sums match for every square.",
+      "hi": "12, 13, 19, 20 वाले वर्ग में दोनों विकर्णों का योग 32 है। ऊपर-बाएँ वाली संख्या को a कहें, तो वर्ग a, a + 1, a + 7, a + 8 है, और दोनों विकर्णों का योग 2a + 8, तो हर वर्ग में योग बराबर।"
+     },
+     "alt": {
+      "en": "A calendar month with dates 1 to 28 in rows of 7. The 2 by 2 square 12, 13, 19, 20 is outlined in orange, with a teal line from 12 to 20 and a purple line from 13 to 19, both pulsing. Below: 12 + 20 = 32 and 13 + 19 = 32. A box: for any square, call the top-left number a; the square is a, a + 1, a + 7, a + 8; each diagonal adds to 2a + 8; the diagonal sums always match, a pattern for every square.",
+      "hi": "1 से 28 तारीख़ों वाला कैलेंडर, 7-7 की लाइनों में। 12, 13, 19, 20 वाले 2 गुणा 2 वर्ग पर नारंगी घेरा, 12 से 20 तक हरी लाइन और 13 से 19 तक बैंगनी लाइन, दोनों चमकती हुईं। नीचे: 12 + 20 = 32 और 13 + 19 = 32। बॉक्स: किसी भी वर्ग में ऊपर-बाएँ वाली संख्या a; वर्ग a, a + 1, a + 7, a + 8; हर विकर्ण का योग 2a + 8; विकर्णों के योग हमेशा बराबर, हर वर्ग का पैटर्न।"
+     },
+     "notice": [
+      {
+       "en": "The number below is always 7 more, because a week has 7 days.",
+       "hi": "नीचे वाली संख्या हमेशा 7 ज़्यादा, क्योंकि हफ़्ते में 7 दिन।"
+      },
+      {
+       "en": "Letters let us prove the pattern for all squares at once.",
+       "hi": "अक्षरों से हम पैटर्न को सब वर्गों के लिए एक साथ साबित कर सकते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Show that in any 2 by 2 calendar square, the two diagonal sums are equal.",
+      "hi": "दिखाओ कि कैलेंडर के किसी भी 2 गुणा 2 वर्ग में दोनों विकर्णों के योग बराबर हैं।"
+     },
+     "steps": [
+      {
+       "en": "Call the top-left date a. Then the square is a, a + 1 (right), a + 7 (below), a + 8.",
+       "hi": "ऊपर-बाएँ वाली तारीख़ a। तब वर्ग a, a + 1 (दाईं ओर), a + 7 (नीचे), a + 8।"
+      },
+      {
+       "en": "One diagonal: a + a + 8 = 2a + 8. Other diagonal: a + 1 + a + 7 = 2a + 8.",
+       "hi": "एक विकर्ण: a + a + 8 = 2a + 8। दूसरा विकर्ण: a + 1 + a + 7 = 2a + 8।"
+      }
+     ],
+     "answer": {
+      "en": "Both are 2a + 8, so they are equal for every square. For a = 12, both are 32.",
+      "hi": "दोनों 2a + 8, तो हर वर्ग पर बराबर। a = 12 पर दोनों 32।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In a 3 by 3 calendar square with middle number c, the nine numbers add to 9c. Find the sum when the middle is 15.",
+       "hi": "3 गुणा 3 कैलेंडर वर्ग में बीच की संख्या c हो तो नौ संख्याओं का योग 9c है। बीच 15 हो तो योग निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The numbers pair up around the middle: c − 8 with c + 8, c − 1 with c + 1, and so on, so the sum is 9c.",
+        "hi": "संख्याएँ बीच के चारों ओर जोड़े बनाती हैं: c − 8 के साथ c + 8, c − 1 के साथ c + 1, और ऐसे ही, तो योग 9c।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch04-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So for c = 15, 9c = ?",
+        "hi": "तो c = 15 पर 9c = ?"
+       },
+       "options": [
+        {
+         "en": "915",
+         "hi": "915"
+        },
+        {
+         "en": "135",
+         "hi": "135"
+        },
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "45",
+         "hi": "45"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "9c means 9 × c.",
+         "hi": "9c यानी 9 × c।"
+        },
+        {
+         "en": "Right. 9 × 15.",
+         "hi": "सही। 9 × 15।"
+        },
+        {
+         "en": "That adds 9 + 15.",
+         "hi": "इसमें 9 + 15 जोड़े।"
+        },
+        {
+         "en": "That is 3 × 15.",
+         "hi": "यह 3 × 15 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-calendar",
+     "before": {
+      "en": "Move a 2 × 2 square over the month and add its four dates. Predict the sum when the top-left date a is 10.",
+      "hi": "महीने पर 2 × 2 वर्ग खिसकाओ और उसकी चार तारीख़ें जोड़ो। अंदाज़ा लगाओ कि ऊपर-बाईं तारीख़ a = 10 हो तो योग क्या होगा।"
+     },
+     "after": {
+      "en": "The dates are a, a + 1, a + 7 and a + 8, so the sum is 4a + 16: 56 when a = 10.",
+      "hi": "तारीख़ें a, a + 1, a + 7 और a + 8 हैं, इसलिए योग 4a + 16 है: a = 10 पर 56।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch04-dot-rule",
+     "before": {
+      "en": "Each step adds 2 dots, and step 3 has 9. Predict step 4, then jump to step 10 and check.",
+      "hi": "हर क़दम में 2 बिंदु जुड़ते हैं, और क़दम 3 में 9 हैं। क़दम 4 का अंदाज़ा लगाओ, फिर क़दम 10 पर जाकर जाँचो।"
+     },
+     "after": {
+      "en": "Two rows of n dots and 3 extra: step 10 has 2 × 10 + 3 = 23, so the rule is 2n + 3.",
+      "hi": "n बिंदुओं की दो पंक्तियाँ और 3 और: क़दम 10 में 2 × 10 + 3 = 23, इसलिए नियम 2n + 3 है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch04-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Think of a number n. Double it, add 6, halve the result, then subtract n. Which expression shows the steps, and what is the answer?",
+       "hi": "एक संख्या n सोचो। दो गुना करो, 6 जोड़ो, नतीजे का आधा करो, फिर n घटाओ। कौन-सा expression ये क़दम दिखाता है, और उत्तर क्या है?"
+      },
+      "options": [
+       {
+        "en": "2n + 6 ÷ 2 − n = n + 3",
+        "hi": "2n + 6 ÷ 2 − n = n + 3"
+       },
+       {
+        "en": "(2n + 6) ÷ 2 − n = 6",
+        "hi": "(2n + 6) ÷ 2 − n = 6"
+       },
+       {
+        "en": "(2n + 6) ÷ 2 − n = 3",
+        "hi": "(2n + 6) ÷ 2 − n = 3"
+       },
+       {
+        "en": "(2n + 6) ÷ 2 − n = n",
+        "hi": "(2n + 6) ÷ 2 − n = n"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The whole of 2n + 6 is halved, so it needs a bracket.",
+        "hi": "पूरा 2n + 6 आधा होता है, तो कोष्ठक चाहिए।"
+       },
+       {
+        "en": "Half of 6 is 3.",
+        "hi": "6 का आधा 3 है।"
+       },
+       {
+        "en": "Right: halving gives n + 3, minus n leaves 3.",
+        "hi": "सही: आधा करने पर n + 3, n घटाने पर 3।"
+       },
+       {
+        "en": "The n is taken away at the end.",
+        "hi": "आख़िर में n घटता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Halve each term: half of 2n is n, half of 6 is 3.",
+      "hi": "हर पद का आधा: 2n का आधा n, 6 का आधा 3।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A pattern that works for three squares works for all squares.",
+      "hi": "जो पैटर्न तीन वर्गों पर चले, वह सब वर्गों पर चलता है।"
+     },
+     "right": {
+      "en": "A few cases suggest a pattern; letters prove it for every case.",
+      "hi": "कुछ उदाहरण पैटर्न का इशारा देते हैं; अक्षर इसे हर उदाहरण के लिए साबित करते हैं।"
+     },
+     "why": {
+      "en": "Some patterns hold for a few numbers and then break. Writing 2a + 8 for both diagonals shows this one never breaks.",
+      "hi": "कुछ पैटर्न कुछ संख्याओं पर चलकर टूट जाते हैं। दोनों विकर्णों के लिए 2a + 8 लिखने से दिखता है कि यह कभी नहीं टूटता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Name one number with a letter and write the others from it.",
+       "hi": "एक संख्या को अक्षर दो और बाक़ी उसी से लिखो।"
+      },
+      {
+       "en": "On a calendar: right is +1, down is +7.",
+       "hi": "कैलेंडर पर: दाईं ओर +1, नीचे +7।"
+      },
+      {
+       "en": "Simplifying shows a pattern holds for every case.",
+       "hi": "छोटा करने से पता चलता है कि पैटर्न हर उदाहरण पर चलता है।"
+      },
+      {
+       "en": "A growing pattern that adds 2 each step has a rule like 2n + 3.",
+       "hi": "हर क़दम पर 2 जोड़ने वाले पैटर्न का नियम 2n + 3 जैसा होता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. With the top-left date a, both diagonals add to 2a + 8, so the sums are equal for every 2 by 2 square on any calendar.",
+      "hi": "हाँ। ऊपर-बाएँ वाली तारीख़ a हो तो दोनों विकर्णों का योग 2a + 8, तो किसी भी कैलेंडर के हर 2 गुणा 2 वर्ग में योग बराबर।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "The trick always gives 3: (2n + 6) ÷ 2 = n + 3, and taking away n leaves 3, whatever n is. Letter-numbers let us write rules, simplify them, and prove that a pattern holds for every number.",
+      "hi": "खेल हमेशा 3 देता है: (2n + 6) ÷ 2 = n + 3, और n घटाने पर 3 बचता है, n चाहे जो हो। अक्षर-संख्याएँ हमें नियम लिखने, उन्हें छोटा करने, और यह साबित करने देती हैं कि कोई पैटर्न हर संख्या पर चलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch04-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a 2 by 2 calendar square, the top-left date is 5. What is the bottom-right date?",
+       "hi": "2 गुणा 2 कैलेंडर वर्ग में ऊपर-बाएँ तारीख़ 5 है। नीचे-दाएँ तारीख़ क्या है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the bottom-left: a + 7.",
+        "hi": "यह नीचे-बाएँ है: a + 7।"
+       },
+       {
+        "en": "That is the top-right: a + 1.",
+        "hi": "यह ऊपर-दाएँ है: a + 1।"
+       },
+       {
+        "en": "Down adds 7, right adds 1.",
+        "hi": "नीचे 7, दाईं ओर 1 जुड़ता है।"
+       },
+       {
+        "en": "Right. a + 8 = 13.",
+        "hi": "सही। a + 8 = 13।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find 2a + 8 when a = 10.",
+       "hi": "a = 10 हो तो 2a + 8 निकालो।"
+      },
+      "options": [
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "210",
+        "hi": "210"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 20 + 8.",
+        "hi": "सही। 20 + 8।"
+       },
+       {
+        "en": "2a is 2 × a.",
+        "hi": "2a यानी 2 × a।"
+       },
+       {
+        "en": "Multiply 2 × 10 first, then add 8.",
+        "hi": "पहले 2 × 10, फिर 8 जोड़ो।"
+       },
+       {
+        "en": "Add the 8.",
+        "hi": "8 जोड़ो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A dot pattern has 5, 7, 9, 11 dots. Which rule gives step n?",
+       "hi": "बिंदुओं के पैटर्न में 5, 7, 9, 11 बिंदु हैं। कौन-सा नियम क़दम n देता है?"
+      },
+      "options": [
+       {
+        "en": "n + 4",
+        "hi": "n + 4"
+       },
+       {
+        "en": "2n + 3",
+        "hi": "2n + 3"
+       },
+       {
+        "en": "5n",
+        "hi": "5n"
+       },
+       {
+        "en": "2n + 5",
+        "hi": "2n + 5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That grows by 1 each step.",
+        "hi": "यह हर क़दम 1 बढ़ता है।"
+       },
+       {
+        "en": "Right. n = 1 gives 5, n = 2 gives 7.",
+        "hi": "सही। n = 1 पर 5, n = 2 पर 7।"
+       },
+       {
+        "en": "n = 2 would give 10.",
+        "hi": "n = 2 पर 10 आता।"
+       },
+       {
+        "en": "n = 1 would give 7.",
+        "hi": "n = 1 पर 7 आता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Using the rule 2n + 3, how many dots are in step 20?",
+       "hi": "नियम 2n + 3 से क़दम 20 में कितने बिंदु हैं?"
+      },
+      "options": [
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "203",
+        "hi": "203"
+       },
+       {
+        "en": "43",
+        "hi": "43"
+       },
+       {
+        "en": "46",
+        "hi": "46"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is step 10.",
+        "hi": "यह क़दम 10 है।"
+       },
+       {
+        "en": "2n is 2 × n.",
+        "hi": "2n यानी 2 × n।"
+       },
+       {
+        "en": "Right. 40 + 3.",
+        "hi": "सही। 40 + 3।"
+       },
+       {
+        "en": "Multiply 2 × 20 first, then add 3.",
+        "hi": "पहले 2 × 20, फिर 3 जोड़ो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is the date below a always a + 7?",
+       "hi": "a के नीचे वाली तारीख़ हमेशा a + 7 क्यों होती है?"
+      },
+      "options": [
+       {
+        "en": "A month has 30 days",
+        "hi": "महीने में 30 दिन होते हैं"
+       },
+       {
+        "en": "It is a coincidence",
+        "hi": "यह संयोग है"
+       },
+       {
+        "en": "Because 7 is odd",
+        "hi": "क्योंकि 7 विषम है"
+       },
+       {
+        "en": "A week has 7 days",
+        "hi": "हफ़्ते में 7 दिन होते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The row length matters, not the month.",
+        "hi": "महीना नहीं, लाइन की लंबाई मायने रखती है।"
+       },
+       {
+        "en": "It is true in every week.",
+        "hi": "यह हर हफ़्ते सच है।"
+       },
+       {
+        "en": "Being odd does not matter.",
+        "hi": "विषम होने से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Right. Each row is one week.",
+        "hi": "सही। हर लाइन एक हफ़्ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Think of n, add 5, double it, subtract 10. What do you always get?",
+       "hi": "n सोचो, 5 जोड़ो, दो गुना करो, 10 घटाओ। हमेशा क्या मिलता है?"
+      },
+      "options": [
+       {
+        "en": "2n",
+        "hi": "2n"
+       },
+       {
+        "en": "n",
+        "hi": "n"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "2n + 10",
+        "hi": "2n + 10"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 2(n + 5) − 10 = 2n + 10 − 10.",
+        "hi": "सही। 2(n + 5) − 10 = 2n + 10 − 10।"
+       },
+       {
+        "en": "Doubling gives 2n.",
+        "hi": "दो गुना करने पर 2n।"
+       },
+       {
+        "en": "The 10s cancel; 2n is left.",
+        "hi": "10 कट जाते हैं; 2n बचता है।"
+       },
+       {
+        "en": "The 10 is taken away.",
+        "hi": "10 घटाया जाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Riya checked the diagonal rule on 3 squares and says it is proven. What is missing?",
+       "hi": "रिया ने विकर्ण वाला नियम 3 वर्गों पर जाँचा और कहती है कि साबित हो गया। क्या कमी है?"
+      },
+      "options": [
+       {
+        "en": "Nothing: 3 squares is enough",
+        "hi": "कुछ नहीं: 3 वर्ग काफ़ी हैं"
+       },
+       {
+        "en": "A letter argument that covers every square",
+        "hi": "ऐसा अक्षर वाला तर्क जो हर वर्ग पर चले"
+       },
+       {
+        "en": "Trying 3 more squares",
+        "hi": "3 और वर्ग आज़माना"
+       },
+       {
+        "en": "Using a different month",
+        "hi": "दूसरा महीना लेना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A few cases do not prove it.",
+        "hi": "कुछ उदाहरणों से साबित नहीं होता।"
+       },
+       {
+        "en": "Right: 2a + 8 for both diagonals covers all squares.",
+        "hi": "सही: दोनों विकर्णों के लिए 2a + 8 सब वर्गों पर चलता है।"
+       },
+       {
+        "en": "More cases still do not prove it.",
+        "hi": "ज़्यादा उदाहरणों से भी साबित नहीं होता।"
+       },
+       {
+        "en": "That is still just more cases.",
+        "hi": "यह भी सिर्फ़ और उदाहरण हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch04-q055",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In a 2 by 2 calendar square, what is the sum of all four dates if the top-left is a?",
+       "hi": "2 गुणा 2 कैलेंडर वर्ग में ऊपर-बाएँ a हो तो चारों तारीख़ों का योग क्या है?"
+      },
+      "options": [
+       {
+        "en": "4a + 8",
+        "hi": "4a + 8"
+       },
+       {
+        "en": "2a + 8",
+        "hi": "2a + 8"
+       },
+       {
+        "en": "4a + 16",
+        "hi": "4a + 16"
+       },
+       {
+        "en": "4a",
+        "hi": "4a"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "1 + 7 + 8 = 16.",
+        "hi": "1 + 7 + 8 = 16।"
+       },
+       {
+        "en": "That is one diagonal.",
+        "hi": "यह एक विकर्ण है।"
+       },
+       {
+        "en": "Right: a + a + 1 + a + 7 + a + 8.",
+        "hi": "सही: a + a + 1 + a + 7 + a + 8।"
+       },
+       {
+        "en": "Add the numbers too.",
+        "hi": "संख्याएँ भी जोड़ो।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch04-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find 6n when n = 7.",
+     "hi": "n = 7 हो तो 6n निकालो।"
+    },
+    "options": [
+     {
+      "en": "67",
+      "hi": "67"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "76",
+      "hi": "76"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "6n is 6 × n.",
+      "hi": "6n यानी 6 × n।"
+     },
+     {
+      "en": "That adds.",
+      "hi": "इसमें जोड़ा।"
+     },
+     {
+      "en": "Multiply.",
+      "hi": "गुणा करो।"
+     },
+     {
+      "en": "Right. 6 × 7.",
+      "hi": "सही। 6 × 7।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find 3x + 4 when x = 5.",
+     "hi": "x = 5 हो तो 3x + 4 निकालो।"
+    },
+    "options": [
+     {
+      "en": "19",
+      "hi": "19"
+     },
+     {
+      "en": "27",
+      "hi": "27"
+     },
+     {
+      "en": "39",
+      "hi": "39"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 15 + 4.",
+      "hi": "सही। 15 + 4।"
+     },
+     {
+      "en": "Multiply 3 × 5 first.",
+      "hi": "पहले 3 × 5।"
+     },
+     {
+      "en": "3x is 3 × x.",
+      "hi": "3x यानी 3 × x।"
+     },
+     {
+      "en": "That adds 3 + 5 + 4.",
+      "hi": "इसमें 3 + 5 + 4 जोड़े।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A pen costs ₹12. Write the cost of p pens.",
+     "hi": "एक पेन ₹12 का है। p पेनों की क़ीमत लिखो।"
+    },
+    "options": [
+     {
+      "en": "p + 12",
+      "hi": "p + 12"
+     },
+     {
+      "en": "12p",
+      "hi": "12p"
+     },
+     {
+      "en": "12 − p",
+      "hi": "12 − p"
+     },
+     {
+      "en": "p12",
+      "hi": "p12"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is one more pen only.",
+      "hi": "यह सिर्फ़ 12 जोड़ना है।"
+     },
+     {
+      "en": "Right. 12 for each pen.",
+      "hi": "सही। हर पेन के 12।"
+     },
+     {
+      "en": "Nothing is taken away.",
+      "hi": "कुछ घटाया नहीं गया।"
+     },
+     {
+      "en": "The number goes first.",
+      "hi": "संख्या पहले आती है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Dev is d years old. His cousin is 6 years older. Write the cousin's age.",
+     "hi": "देव d साल का है। उसका cousin 6 साल बड़ा है। cousin की उम्र लिखो।"
+    },
+    "options": [
+     {
+      "en": "6d",
+      "hi": "6d"
+     },
+     {
+      "en": "d − 6",
+      "hi": "d − 6"
+     },
+     {
+      "en": "d + 6",
+      "hi": "d + 6"
+     },
+     {
+      "en": "6 − d",
+      "hi": "6 − d"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is 6 times as old.",
+      "hi": "यह 6 गुना है।"
+     },
+     {
+      "en": "That is younger.",
+      "hi": "यह छोटा है।"
+     },
+     {
+      "en": "Right. Older means add.",
+      "hi": "सही। बड़ा यानी जोड़।"
+     },
+     {
+      "en": "That is 6 minus d.",
+      "hi": "यह 6 में से d घटाना है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Write a × 7 × b without × signs.",
+     "hi": "a × 7 × b को × के बिना लिखो।"
+    },
+    "options": [
+     {
+      "en": "a7b",
+      "hi": "a7b"
+     },
+     {
+      "en": "7 + ab",
+      "hi": "7 + ab"
+     },
+     {
+      "en": "ab7",
+      "hi": "ab7"
+     },
+     {
+      "en": "7ab",
+      "hi": "7ab"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The number is written first.",
+      "hi": "संख्या पहले लिखी जाती है।"
+     },
+     {
+      "en": "That is a sum.",
+      "hi": "यह योग है।"
+     },
+     {
+      "en": "The number goes in front.",
+      "hi": "संख्या आगे जाती है।"
+     },
+     {
+      "en": "Right. Number first, then letters.",
+      "hi": "सही। पहले संख्या, फिर अक्षर।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find 4ab when a = 3 and b = 2.",
+     "hi": "a = 3 और b = 2 हो तो 4ab निकालो।"
+    },
+    "options": [
+     {
+      "en": "24",
+      "hi": "24"
+     },
+     {
+      "en": "432",
+      "hi": "432"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 4 × 3 × 2.",
+      "hi": "सही। 4 × 3 × 2।"
+     },
+     {
+      "en": "ab means a × b.",
+      "hi": "ab यानी a × b।"
+     },
+     {
+      "en": "That adds.",
+      "hi": "इसमें जोड़ा।"
+     },
+     {
+      "en": "That is 4 × 3 + 2; multiply all three.",
+      "hi": "यह 4 × 3 + 2 है; तीनों का गुणा करो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q062",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Simplify 7y − 3y + 2.",
+     "hi": "7y − 3y + 2 को छोटा करो।"
+    },
+    "options": [
+     {
+      "en": "6y",
+      "hi": "6y"
+     },
+     {
+      "en": "4y + 2",
+      "hi": "4y + 2"
+     },
+     {
+      "en": "10y + 2",
+      "hi": "10y + 2"
+     },
+     {
+      "en": "4y",
+      "hi": "4y"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "2 is not a y-term.",
+      "hi": "2, y वाला पद नहीं है।"
+     },
+     {
+      "en": "Right. 7y − 3y = 4y.",
+      "hi": "सही। 7y − 3y = 4y।"
+     },
+     {
+      "en": "7y minus 3y.",
+      "hi": "7y में से 3y घटाओ।"
+     },
+     {
+      "en": "Keep the + 2.",
+      "hi": "+ 2 रखो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Simplify 2p + 5q + 3p − 2q.",
+     "hi": "2p + 5q + 3p − 2q को छोटा करो।"
+    },
+    "options": [
+     {
+      "en": "8pq",
+      "hi": "8pq"
+     },
+     {
+      "en": "5p + 7q",
+      "hi": "5p + 7q"
+     },
+     {
+      "en": "5p + 3q",
+      "hi": "5p + 3q"
+     },
+     {
+      "en": "p + 3q",
+      "hi": "p + 3q"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Unlike terms do not combine.",
+      "hi": "असमान पद नहीं मिलते।"
+     },
+     {
+      "en": "5q − 2q is 3q.",
+      "hi": "5q − 2q = 3q।"
+     },
+     {
+      "en": "Right. 2p + 3p, 5q − 2q.",
+      "hi": "सही। 2p + 3p, 5q − 2q।"
+     },
+     {
+      "en": "2p + 3p is 5p.",
+      "hi": "2p + 3p = 5p।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Simplify 4(m + 3) − m.",
+     "hi": "4(m + 3) − m को छोटा करो।"
+    },
+    "options": [
+     {
+      "en": "3m + 3",
+      "hi": "3m + 3"
+     },
+     {
+      "en": "4m + 11",
+      "hi": "4m + 11"
+     },
+     {
+      "en": "15m",
+      "hi": "15m"
+     },
+     {
+      "en": "3m + 12",
+      "hi": "3m + 12"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Multiply the 3 by 4 too.",
+      "hi": "3 को भी 4 से गुणा करो।"
+     },
+     {
+      "en": "Take away m, not 1.",
+      "hi": "m घटाओ, 1 नहीं।"
+     },
+     {
+      "en": "Numbers and m-terms do not combine.",
+      "hi": "संख्याएँ और m वाले पद नहीं मिलते।"
+     },
+     {
+      "en": "Right. 4m + 12 − m.",
+      "hi": "सही। 4m + 12 − m।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q065",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which pair are like terms?",
+     "hi": "कौन-सा जोड़ा समान पदों का है?"
+    },
+    "options": [
+     {
+      "en": "5xy and 2xy",
+      "hi": "5xy और 2xy"
+     },
+     {
+      "en": "5x and 5y",
+      "hi": "5x और 5y"
+     },
+     {
+      "en": "xy and x",
+      "hi": "xy और x"
+     },
+     {
+      "en": "7 and 7x",
+      "hi": "7 और 7x"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Different letters.",
+      "hi": "अक्षर अलग।"
+     },
+     {
+      "en": "Different letter parts.",
+      "hi": "अक्षर वाले हिस्से अलग।"
+     },
+     {
+      "en": "One has no letter.",
+      "hi": "एक में अक्षर नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a 2 by 2 calendar square the top-left date is 17. What do the diagonals add to?",
+     "hi": "2 गुणा 2 कैलेंडर वर्ग में ऊपर-बाएँ 17 है। विकर्णों का योग क्या है?"
+    },
+    "options": [
+     {
+      "en": "34",
+      "hi": "34"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     },
+     {
+      "en": "25",
+      "hi": "25"
+     },
+     {
+      "en": "50",
+      "hi": "50"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Add the 8.",
+      "hi": "8 जोड़ो।"
+     },
+     {
+      "en": "Right. 2 × 17 + 8.",
+      "hi": "सही। 2 × 17 + 8।"
+     },
+     {
+      "en": "That is 17 + 8 only.",
+      "hi": "यह सिर्फ़ 17 + 8 है।"
+     },
+     {
+      "en": "2a + 8 = 34 + 8.",
+      "hi": "2a + 8 = 34 + 8।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which expression is NOT equal to 3n + 3n?",
+     "hi": "कौन-सा expression 3n + 3n के बराबर नहीं है?"
+    },
+    "options": [
+     {
+      "en": "6n",
+      "hi": "6n"
+     },
+     {
+      "en": "2 × 3n",
+      "hi": "2 × 3n"
+     },
+     {
+      "en": "9n",
+      "hi": "9n"
+     },
+     {
+      "en": "n + 5n",
+      "hi": "n + 5n"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "This is equal.",
+      "hi": "यह बराबर है।"
+     },
+     {
+      "en": "This is 6n.",
+      "hi": "यह 6n है।"
+     },
+     {
+      "en": "Right: 3n + 3n = 6n.",
+      "hi": "सही: 3n + 3n = 6n।"
+     },
+     {
+      "en": "This is 6n.",
+      "hi": "यह 6n है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Mira writes \"5 less than 3 times x\" as 5 − 3x. Which is right?",
+     "hi": "मीरा \"x के 3 गुने से 5 कम\" को 5 − 3x लिखती है। सही क्या है?"
+    },
+    "options": [
+     {
+      "en": "5 − 3x",
+      "hi": "5 − 3x"
+     },
+     {
+      "en": "3(x − 5)",
+      "hi": "3(x − 5)"
+     },
+     {
+      "en": "3x + 5",
+      "hi": "3x + 5"
+     },
+     {
+      "en": "3x − 5",
+      "hi": "3x − 5"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That takes 3x from 5.",
+      "hi": "इसमें 5 में से 3x घटाया।"
+     },
+     {
+      "en": "That takes 5 from x first.",
+      "hi": "इसमें पहले x में से 5 घटाया।"
+     },
+     {
+      "en": "Less means take away.",
+      "hi": "कम यानी घटाना।"
+     },
+     {
+      "en": "Right: start with 3x, take away 5.",
+      "hi": "सही: 3x से शुरू करो, 5 घटाओ।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-q069",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Using the rule 2n, how many sticks make 35 Ls?",
+     "hi": "नियम 2n से 35 L में कितनी तीलियाँ?"
+    },
+    "options": [
+     {
+      "en": "70",
+      "hi": "70"
+     },
+     {
+      "en": "235",
+      "hi": "235"
+     },
+     {
+      "en": "37",
+      "hi": "37"
+     },
+     {
+      "en": "35",
+      "hi": "35"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 2 × 35.",
+      "hi": "सही। 2 × 35।"
+     },
+     {
+      "en": "2n is 2 × n.",
+      "hi": "2n यानी 2 × n।"
+     },
+     {
+      "en": "That adds 2.",
+      "hi": "इसमें 2 जोड़ा।"
+     },
+     {
+      "en": "Each L has 2 sticks.",
+      "hi": "हर L में 2 तीलियाँ।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school auditorium has rows of 20 chairs. For a function, r rows are set out, plus 15 extra chairs at the front.",
+     "hi": "स्कूल के सभागार में 20 कुर्सियों की लाइनें हैं। एक कार्यक्रम के लिए r लाइनें लगाई जाती हैं, और आगे 15 extra कुर्सियाँ।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which expression gives the number of chairs?",
+       "hi": "कौन-सा expression कुर्सियों की गिनती देता है?"
+      },
+      "options": [
+       {
+        "en": "15r + 20",
+        "hi": "15r + 20"
+       },
+       {
+        "en": "20r + 15",
+        "hi": "20r + 15"
+       },
+       {
+        "en": "35r",
+        "hi": "35r"
+       },
+       {
+        "en": "r + 35",
+        "hi": "r + 35"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Each row has 20.",
+        "hi": "हर लाइन में 20।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The 15 extra are not per row.",
+        "hi": "15 extra हर लाइन में नहीं।"
+       },
+       {
+        "en": "Each row has 20, not 1.",
+        "hi": "हर लाइन में 20, 1 नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many chairs are there when r = 12?",
+       "hi": "r = 12 पर कितनी कुर्सियाँ हैं?"
+      },
+      "options": [
+       {
+        "en": "240",
+        "hi": "240"
+       },
+       {
+        "en": "420",
+        "hi": "420"
+       },
+       {
+        "en": "255",
+        "hi": "255"
+       },
+       {
+        "en": "47",
+        "hi": "47"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Add the 15 extra.",
+        "hi": "15 extra जोड़ो।"
+       },
+       {
+        "en": "That multiplies 12 by 35.",
+        "hi": "इसमें 12 × 35 किया।"
+       },
+       {
+        "en": "Right: 240 + 15.",
+        "hi": "सही: 240 + 15।"
+       },
+       {
+        "en": "That adds 20 + 12 + 15.",
+        "hi": "इसमें 20 + 12 + 15 जोड़े।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Aman says: \"Think of any number. Add 4. Multiply by 3. Subtract 12. Divide by 3. You get your number back.\"",
+     "hi": "अमन कहता है: \"कोई संख्या सोचो। 4 जोड़ो। 3 से गुणा करो। 12 घटाओ। 3 से भाग दो। तुम्हें अपनी संख्या वापस मिलेगी।\""
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "With n as the number, what do you have after \"multiply by 3\"?",
+       "hi": "n संख्या हो, तो \"3 से गुणा\" के बाद क्या मिलता है?"
+      },
+      "options": [
+       {
+        "en": "3n + 4",
+        "hi": "3n + 4"
+       },
+       {
+        "en": "n + 12",
+        "hi": "n + 12"
+       },
+       {
+        "en": "12n",
+        "hi": "12n"
+       },
+       {
+        "en": "3n + 12",
+        "hi": "3n + 12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The 4 is also multiplied.",
+        "hi": "4 का भी गुणा होता है।"
+       },
+       {
+        "en": "n is also multiplied.",
+        "hi": "n का भी गुणा होता है।"
+       },
+       {
+        "en": "That multiplies 3 by 4n.",
+        "hi": "यह 3 × 4n है।"
+       },
+       {
+        "en": "Right: 3(n + 4).",
+        "hi": "सही: 3(n + 4)।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Is Aman's claim true for every number?",
+       "hi": "क्या अमन की बात हर संख्या पर सच है?"
+      },
+      "options": [
+       {
+        "en": "Yes: 3n + 12 − 12 = 3n, and 3n ÷ 3 = n",
+        "hi": "हाँ: 3n + 12 − 12 = 3n, और 3n ÷ 3 = n"
+       },
+       {
+        "en": "Only for small numbers",
+        "hi": "सिर्फ़ छोटी संख्याओं पर"
+       },
+       {
+        "en": "No: you get n + 4",
+        "hi": "नहीं: n + 4 मिलता है"
+       },
+       {
+        "en": "No: you get 3n",
+        "hi": "नहीं: 3n मिलता है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The letter shows it works for all.",
+        "hi": "अक्षर दिखाता है कि यह सब पर चलता है।"
+       },
+       {
+        "en": "The 12 removes the extra.",
+        "hi": "12 घटाने से extra हट जाता है।"
+       },
+       {
+        "en": "Dividing by 3 gives n.",
+        "hi": "3 से भाग पर n।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-c072",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A pattern of squares made with sticks: 1 square uses 4 sticks, 2 squares in a row use 7, 3 squares use 10.",
+     "hi": "तीलियों से वर्गों का पैटर्न: 1 वर्ग में 4 तीलियाँ, लाइन में 2 वर्गों में 7, 3 वर्गों में 10।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which rule gives the sticks for s squares?",
+       "hi": "s वर्गों की तीलियों का नियम कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "4s",
+        "hi": "4s"
+       },
+       {
+        "en": "3s + 1",
+        "hi": "3s + 1"
+       },
+       {
+        "en": "s + 3",
+        "hi": "s + 3"
+       },
+       {
+        "en": "3s",
+        "hi": "3s"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That gives 8 for 2 squares.",
+        "hi": "इससे 2 वर्गों पर 8 आता है।"
+       },
+       {
+        "en": "Right: 4, 7, 10.",
+        "hi": "सही: 4, 7, 10।"
+       },
+       {
+        "en": "That gives 5 for 2 squares.",
+        "hi": "इससे 2 वर्गों पर 5 आता है।"
+       },
+       {
+        "en": "That gives 3 for 1 square.",
+        "hi": "इससे 1 वर्ग पर 3 आता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many sticks for 10 squares?",
+       "hi": "10 वर्गों में कितनी तीलियाँ?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "301",
+        "hi": "301"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Shared sides are counted once.",
+        "hi": "साझा भुजाएँ एक बार गिनी जाती हैं।"
+       },
+       {
+        "en": "That is s + 3.",
+        "hi": "यह s + 3 है।"
+       },
+       {
+        "en": "Right: 30 + 1.",
+        "hi": "सही: 30 + 1।"
+       },
+       {
+        "en": "3s is 3 × s.",
+        "hi": "3s यानी 3 × s।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Ravi earns ₹50 a day and spends ₹15 a day on travel. Write an expression for what he saves in d days, simplify it, and find the savings for 6 days.",
+     "hi": "रवि रोज़ ₹50 कमाता है और ₹15 रोज़ आने-जाने पर ख़र्च करता है। d दिनों की बचत का expression लिखो, छोटा रूप दो, और 6 दिनों की बचत निकालो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Savings = 50d − 15d = 35d. For d = 6: 35 × 6 = ₹210.",
+     "hi": "बचत = 50d − 15d = 35d। d = 6 पर: 35 × 6 = ₹210।"
+    },
+    "rubric": [
+     {
+      "en": "Writes 50d − 15d",
+      "hi": "50d − 15d लिखा"
+     },
+     {
+      "en": "Simplifies to 35d",
+      "hi": "35d तक छोटा किया"
+     },
+     {
+      "en": "Gets ₹210",
+      "hi": "₹210 पाया"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-s074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why 4k is not 47 when k = 7.",
+     "hi": "समझाओ कि k = 7 पर 4k, 47 क्यों नहीं है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "4k means 4 × k, a product. With k = 7 it is 4 × 7 = 28. Writing digits side by side, 47, means forty-seven, which is not what 4k means.",
+     "hi": "4k का मतलब 4 × k, एक गुणनफल। k = 7 पर यह 4 × 7 = 28 है। अंक बग़ल में लिखने पर 47 यानी सैंतालीस, जो 4k का मतलब नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Says 4k means 4 × k",
+      "hi": "बताया कि 4k = 4 × k"
+     },
+     {
+      "en": "Gets 28",
+      "hi": "28 पाया"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch04-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Zoya simplifies 5a + 2b − a to 6a + 2b. Is she right? Check with a = 1, b = 1, and give the correct answer.",
+     "hi": "ज़ोया 5a + 2b − a को 6a + 2b कर देती है। क्या वह सही है? a = 1, b = 1 रखकर जाँचो, और सही उत्तर दो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "No. With a = 1, b = 1: 5 + 2 − 1 = 6, but 6a + 2b = 8. She added a instead of taking it away. The correct answer is 4a + 2b, which gives 6.",
+     "hi": "नहीं। a = 1, b = 1 पर: 5 + 2 − 1 = 6, पर 6a + 2b = 8। उसने a घटाने की जगह जोड़ा। सही उत्तर 4a + 2b है, जिससे 6 आता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says she is wrong",
+      "hi": "बताया कि वह ग़लत है"
+     },
+     {
+      "en": "Shows the check: 6 vs 8",
+      "hi": "जाँच दिखाई: 6 बनाम 8"
+     },
+     {
+      "en": "Gives 4a + 2b",
+      "hi": "4a + 2b दिया"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp104"
+ }
+}

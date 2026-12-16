@@ -43,156 +43,73 @@
   {
    "id": "c07-mathematics-gegp2-ch04-dec-frac",
    "topic": "4.1",
-   "template": "match",
+   "template": "number-line",
    "title": {
-    "en": "Decimals and fractions",
-    "hi": "दशमलव और भिन्न"
+    "en": "Quarters on a line: 1/4 = 0.25",
+    "hi": "रेखा पर चौथाई: 1/4 = 0.25"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "pairs": [
-     {
-      "id": "half",
-      "left": {
-       "en": "0.5",
-       "hi": "0.5"
-      },
-      "right": {
-       "en": "1/2",
-       "hi": "1/2"
-      },
-      "why": {
-       "en": "5 tenths = 1/2.",
-       "hi": "5 दसवें भाग = 1/2।"
-      }
-     },
-     {
-      "id": "quarter",
-      "left": {
-       "en": "0.25",
-       "hi": "0.25"
-      },
-      "right": {
-       "en": "1/4",
-       "hi": "1/4"
-      },
-      "why": {
-       "en": "25 hundredths = 1/4.",
-       "hi": "25 सौवें भाग = 1/4।"
-      }
-     },
-     {
-      "id": "three",
-      "left": {
-       "en": "0.75",
-       "hi": "0.75"
-      },
-      "right": {
-       "en": "3/4",
-       "hi": "3/4"
-      },
-      "why": {
-       "en": "75 hundredths = 3/4.",
-       "hi": "75 सौवें भाग = 3/4।"
-      }
-     },
-     {
-      "id": "fifth",
-      "left": {
-       "en": "0.2",
-       "hi": "0.2"
-      },
-      "right": {
-       "en": "1/5",
-       "hi": "1/5"
-      },
-      "why": {
-       "en": "2 tenths = 1/5.",
-       "hi": "2 दसवें भाग = 1/5।"
-      }
-     },
-     {
-      "id": "eighth",
-      "left": {
-       "en": "0.125",
-       "hi": "0.125"
-      },
-      "right": {
-       "en": "1/8",
-       "hi": "1/8"
-      },
-      "why": {
-       "en": "Half of 1/4 = 0.125.",
-       "hi": "1/4 का आधा = 0.125।"
-      }
-     },
-     {
-      "id": "twentieth",
-      "left": {
-       "en": "0.05",
-       "hi": "0.05"
-      },
-      "right": {
-       "en": "1/20",
-       "hi": "1/20"
-      },
-      "why": {
-       "en": "5 hundredths = 1/20.",
-       "hi": "5 सौवें भाग = 1/20।"
-      }
-     }
-    ]
+    "mode": "count",
+    "min": 0,
+    "max": 1,
+    "step": 0.25,
+    "start": 0,
+    "jumps": [
+     0.25
+    ],
+    "format": "decimal"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:half",
-     "expect": "matched:half",
+     "target": "jump:+",
+     "expect": "landed:0.25",
      "say": {
-      "en": "Tap 0.5 and find the matching fraction.",
-      "hi": "0.5 छुओ और उसका भिन्न ढूँढो।"
+      "en": "The line from 0 to 1 is cut into 4 equal parts. Hop one part.",
+      "hi": "0 से 1 तक की रेखा 4 बराबर हिस्सों में बँटी है। एक हिस्से की छलाँग लगाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "0.125 is half of 0.25. Which fraction is it?",
-      "hi": "0.125, 0.25 का आधा है। यह कौन-सा भिन्न है?"
+      "en": "One quarter is 0.25. Where are three quarters?",
+      "hi": "एक चौथाई 0.25 है। तीन चौथाई कहाँ है?"
      },
      "options": [
       {
-       "id": "e",
-       "en": "1/8",
-       "hi": "1/8 है"
+       "id": "75",
+       "en": "0.75",
+       "hi": "उत्तर: 0.75"
       },
       {
-       "id": "s",
-       "en": "1/6",
-       "hi": "1/6 है"
+       "id": "34",
+       "en": "0.34",
+       "hi": "उत्तर: 0.34"
       },
       {
-       "id": "t",
-       "en": "1/12",
-       "hi": "1/12 है"
+       "id": "3",
+       "en": "0.3",
+       "hi": "उत्तर: 0.3"
       }
      ],
-     "answer": "e"
+     "answer": "75"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "jump:+",
+     "expect": "landed:0.75",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Hop two more parts.",
+      "hi": "दो हिस्से और कूदो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A decimal is a fraction with 10, 100 or 1000 as its denominator: 0.25 = 25/100 = 1/4. Halving a quarter gives an eighth: 0.125 = 125/1000 = 1/8. Knowing these pairs makes many calculations quick.",
-      "hi": "दशमलव ऐसा भिन्न है जिसका हर 10, 100 या 1000 हो: 0.25 = 25/100 = 1/4। चौथाई का आधा करने पर आठवाँ भाग मिलता है: 0.125 = 125/1000 = 1/8। इन जोड़ियों को जानने से बहुत-सी गणनाएँ झटपट होती हैं।"
+      "en": "1/4 = 25/100 = 0.25, so 3/4 = 75/100 = 0.75. A fraction becomes a decimal when you write it with 10, 100 or 1000 at the bottom.",
+      "hi": "1/4 = 25/100 = 0.25, इसलिए 3/4 = 75/100 = 0.75। जब भिन्न को नीचे 10, 100 या 1000 के साथ लिखते हैं, तो वह दशमलव बन जाती है।"
      }
     },
     {
@@ -200,38 +117,38 @@
      "items": [
       {
        "q": {
-        "en": "Which decimal is the same as 3/5?",
-        "hi": "कौन-सा दशमलव 3/5 के बराबर है?"
+        "en": "Which decimal is 1/2?",
+        "hi": "1/2 कौन-सा दशमलव है?"
        },
        "options": [
-        "0.6",
-        "0.35",
-        "3.5"
+        "0.5",
+        "0.12",
+        "1.2"
        ],
        "answer": 0,
-       "why": {
-        "en": "3/5 = 6/10 = 0.6.",
-        "hi": "3/5 = 6/10 = 0.6।"
-       },
        "wrong": [
         "",
         {
-         "en": "0.35 just writes the digits 3 and 5; it is 35/100 = 7/20.",
-         "hi": "0.35 बस अंक 3 और 5 लिखता है; यह 35/100 = 7/20 है।"
+         "en": "0.12 is twelve hundredths, not a half.",
+         "hi": "0.12 बारह शतांश है, आधा नहीं।"
         },
         {
-         "en": "3.5 is more than 1, but 3/5 is less than 1.",
-         "hi": "3.5, 1 से ज़्यादा है, पर 3/5, 1 से कम है।"
+         "en": "1.2 is more than 1.",
+         "hi": "1.2 तो 1 से ज़्यादा है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "1/2 = 5/10 = 0.5.",
+        "hi": "1/2 = 5/10 = 0.5।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: what decimal is 3/8? Use 1/8 = 0.125.",
-      "hi": "आज़माओ: 3/8 कौन-सा दशमलव है? 1/8 = 0.125 का उपयोग करो।"
+      "en": "Explore: hop to the end. What decimal is 4/4?",
+      "hi": "आज़माओ: आख़िर तक कूदो। 4/4 कौन-सा दशमलव है?"
      }
     }
    ]
@@ -333,7 +250,7 @@
         },
         {
          "en": "15 forgets the decimal places: 0.25 is only a quarter.",
-         "hi": "15 में दशमलव भूल गए: 0.25 केवल एक चौथाई है।"
+         "hi": "15 में दशमलव भूल गए: 0.25 सिर्फ़ एक चौथाई है।"
         }
        ]
       }
@@ -351,165 +268,67 @@
   {
    "id": "c07-mathematics-gegp2-ch04-decimal-products",
    "topic": "4.2",
-   "template": "match",
+   "template": "area-grid",
    "title": {
-    "en": "Decimal times decimal",
-    "hi": "दशमलव गुणा दशमलव"
+    "en": "0.7 × 0.4 as an area",
+    "hi": "0.7 × 0.4 क्षेत्रफल के रूप में"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "pairs": [
-     {
-      "id": "a",
-      "left": {
-       "en": "0.1 × 0.1",
-       "hi": "0.1 × 0.1"
-      },
-      "right": {
-       "en": "0.01",
-       "hi": "0.01"
-      },
-      "why": {
-       "en": "A tenth of a tenth is a hundredth.",
-       "hi": "दसवें भाग का दसवाँ भाग सौवाँ भाग है।"
-      }
-     },
-     {
-      "id": "b",
-      "left": {
-       "en": "0.2 × 0.3",
-       "hi": "0.2 × 0.3"
-      },
-      "right": {
-       "en": "0.06",
-       "hi": "0.06"
-      },
-      "why": {
-       "en": "2 × 3 = 6; 1 + 1 = 2 decimal places.",
-       "hi": "2 × 3 = 6; 1 + 1 = 2 दशमलव स्थान।"
-      }
-     },
-     {
-      "id": "c",
-      "left": {
-       "en": "0.5 × 0.5",
-       "hi": "0.5 × 0.5"
-      },
-      "right": {
-       "en": "0.25",
-       "hi": "0.25"
-      },
-      "why": {
-       "en": "Half of a half is a quarter.",
-       "hi": "आधे का आधा एक चौथाई।"
-      }
-     },
-     {
-      "id": "d",
-      "left": {
-       "en": "1.5 × 4",
-       "hi": "1.5 × 4"
-      },
-      "right": {
-       "en": "6",
-       "hi": "6"
-      },
-      "why": {
-       "en": "15 × 4 = 60, one decimal place: 6.0.",
-       "hi": "15 × 4 = 60, एक दशमलव स्थान: 6.0।"
-      }
-     },
-     {
-      "id": "e",
-      "left": {
-       "en": "2.5 × 0.2",
-       "hi": "2.5 × 0.2"
-      },
-      "right": {
-       "en": "0.5",
-       "hi": "0.5"
-      },
-      "why": {
-       "en": "25 × 2 = 50, two decimal places: 0.50.",
-       "hi": "25 × 2 = 50, दो दशमलव स्थान: 0.50।"
-      }
-     },
-     {
-      "id": "f",
-      "left": {
-       "en": "12 × 0.1",
-       "hi": "12 × 0.1"
-      },
-      "right": {
-       "en": "1.2",
-       "hi": "1.2"
-      },
-      "why": {
-       "en": "Multiplying by 0.1 is dividing by 10.",
-       "hi": "0.1 से गुणा करना 10 से भाग देना है।"
-      }
-     }
-    ]
+    "mode": "times",
+    "a": 0.3,
+    "b": 0.4
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "left:a",
-     "expect": "matched:a",
-     "say": {
-      "en": "Tap 0.1 × 0.1. Think of a square cut into 10 × 10 small squares.",
-      "hi": "0.1 × 0.1 छुओ। एक वर्ग को 10 × 10 छोटे वर्गों में कटा सोचो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Is 0.2 × 0.3 bigger or smaller than both 0.2 and 0.3?",
-      "hi": "क्या 0.2 × 0.3, 0.2 और 0.3 दोनों से बड़ा है या छोटा?"
+      "en": "The big square is 1 by 1. A rectangle 0.7 wide and 0.4 tall covers how much of it?",
+      "hi": "बड़ा वर्ग 1 × 1 है। 0.7 चौड़ा और 0.4 ऊँचा आयत उसका कितना हिस्सा ढकेगा?"
      },
      "options": [
       {
-       "id": "smaller",
-       "en": "Smaller than both",
-       "hi": "दोनों से छोटा"
+       "id": "28",
+       "en": "0.28",
+       "hi": "उत्तर: 0.28"
       },
       {
-       "id": "bigger",
-       "en": "Bigger than both",
-       "hi": "दोनों से बड़ा"
+       "id": "2.8",
+       "en": "2.8",
+       "hi": "उत्तर: 2.8"
       },
       {
-       "id": "between",
-       "en": "In between",
-       "hi": "दोनों के बीच"
+       "id": "11",
+       "en": "1.1",
+       "hi": "उत्तर: 1.1"
       }
      ],
-     "answer": "smaller"
+     "answer": "28"
     },
     {
      "kind": "do",
-     "target": "left:b",
-     "expect": "matched:b",
+     "target": "slider:a",
+     "expect": "area:0.28",
      "say": {
-      "en": "Now match 0.2 × 0.3.",
-      "hi": "अब 0.2 × 0.3 मिलाओ।"
+      "en": "Make the width 0.7.",
+      "hi": "चौड़ाई 0.7 करो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "slider:b",
+     "expect": "area:0.14",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाक़ी मिलाओ और जाँचो दबाओ।"
+      "en": "Keep the width at 0.7 and make the height 0.2.",
+      "hi": "चौड़ाई 0.7 रहने दो और ऊँचाई 0.2 करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "To multiply decimals, multiply as whole numbers and then count the decimal places in both numbers: the product has that many. 0.2 × 0.3: 2 × 3 = 6 with 2 places, so 0.06. Multiplying by a number less than 1 makes the answer smaller.",
-      "hi": "दशमलव गुणा करने के लिए पूर्ण संख्याओं की तरह गुणा करो, फिर दोनों संख्याओं के दशमलव स्थान गिनो: गुणनफल में उतने ही होंगे। 0.2 × 0.3: 2 × 3 = 6, 2 स्थान, इसलिए 0.06। 1 से छोटी संख्या से गुणा करने पर उत्तर छोटा होता है।"
+      "en": "Each small square is 0.1 × 0.1 = 0.01. A 0.7 by 0.4 rectangle holds 7 × 4 = 28 of them: 0.28. Tenths times tenths give hundredths, so the answer has two decimal places.",
+      "hi": "हर छोटा वर्ग 0.1 × 0.1 = 0.01 है। 0.7 × 0.4 के आयत में ऐसे 7 × 4 = 28 वर्ग हैं: 0.28। दशांश × दशांश = शतांश, इसलिए उत्तर में दो दशमलव स्थान होते हैं।"
      }
     },
     {
@@ -517,47 +336,38 @@
      "items": [
       {
        "q": {
-        "en": "A rectangle is 0.4 m by 0.3 m. What is its area?",
-        "hi": "एक आयत 0.4 मी × 0.3 मी का है। उसका क्षेत्रफल क्या है?"
+        "en": "What is 0.6 × 0.3?",
+        "hi": "0.6 × 0.3 कितना है?"
        },
        "options": [
-        {
-         "en": "0.12 sq m",
-         "hi": "0.12 वर्ग मी"
-        },
-        {
-         "en": "1.2 sq m",
-         "hi": "1.2 वर्ग मी"
-        },
-        {
-         "en": "0.7 sq m",
-         "hi": "0.7 वर्ग मी"
-        }
+        "0.18",
+        "1.8",
+        "0.9"
        ],
        "answer": 0,
-       "why": {
-        "en": "4 × 3 = 12 with 2 decimal places: 0.12.",
-        "hi": "4 × 3 = 12, 2 दशमलव स्थान: 0.12।"
-       },
        "wrong": [
         "",
         {
-         "en": "1.2 counts only one decimal place, but both numbers have one each.",
-         "hi": "1.2 में केवल एक दशमलव स्थान गिना, पर दोनों संख्याओं में एक-एक है।"
+         "en": "Two numbers with one decimal place each give two decimal places.",
+         "hi": "एक-एक दशमलव स्थान वाली दो संख्याओं से दो दशमलव स्थान मिलते हैं।"
         },
         {
-         "en": "0.7 adds the sides; area needs multiplication.",
-         "hi": "0.7 में भुजाएँ जोड़ी गईं; क्षेत्रफल के लिए गुणा चाहिए।"
+         "en": "0.9 is 0.6 + 0.3.",
+         "hi": "0.9 तो 0.6 + 0.3 है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "6 × 3 = 18 hundredths = 0.18.",
+        "hi": "6 × 3 = 18 शतांश = 0.18।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: what is 0.01 × 0.1? Check by counting decimal places.",
-      "hi": "आज़माओ: 0.01 × 0.1 कितना है? दशमलव स्थान गिनकर जाँचो।"
+      "en": "Explore: make 0.5 × 0.5. Is the product bigger or smaller than each number?",
+      "hi": "आज़माओ: 0.5 × 0.5 बनाओ। गुणनफल हर संख्या से बड़ा है या छोटा?"
      }
     }
    ]
@@ -567,8 +377,8 @@
    "topic": "4.3",
    "template": "number-line",
    "title": {
-    "en": "How many 0.25s make 2?",
-    "hi": "2 में कितने 0.25?"
+    "en": "How many 0.5s in 1.5?",
+    "hi": "1.5 में कितने 0.5?"
    },
    "minutes": 5,
    "level": "core",
@@ -576,61 +386,62 @@
     "mode": "count",
     "min": 0,
     "max": 2,
-    "step": 0.25,
+    "step": 0.5,
     "start": 0,
     "jumps": [
-     0.25
-    ]
+     0.5
+    ],
+    "format": "decimal"
    },
    "steps": [
     {
-     "kind": "predict",
-     "say": {
-      "en": "A 2 L jug fills cups of 0.25 L. How many cups?",
-      "hi": "2 लीटर का जग 0.25 लीटर के कप भरता है। कितने कप?"
-     },
-     "options": [
-      {
-       "id": "8",
-       "en": "8",
-       "hi": "8 कप"
-      },
-      {
-       "id": "0.5",
-       "en": "0.5",
-       "hi": "0.5 कप"
-      },
-      {
-       "id": "4",
-       "en": "4",
-       "hi": "4 कप"
-      }
-     ],
-     "answer": "8"
-    },
-    {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:1",
+     "expect": "landed:0.5",
      "say": {
-      "en": "Hop +0.25 from 0 until you reach 1. Count the hops.",
-      "hi": "0 से +0.25 की छलाँग 1 तक लगाओ। छलाँगें गिनो।"
+      "en": "A ribbon is 1.5 m long. Each bow needs 0.5 m. Hop 0.5 once.",
+      "hi": "एक रिबन 1.5 m लंबा है। हर फूल में 0.5 m लगता है। 0.5 की एक छलाँग लगाओ।"
      }
     },
     {
+     "kind": "predict",
+     "say": {
+      "en": "How many hops of 0.5 reach 1.5?",
+      "hi": "0.5 की कितनी छलाँगें 1.5 तक पहुँचेंगी?"
+     },
+     "options": [
+      {
+       "id": "3",
+       "en": "3",
+       "hi": "उत्तर: 3"
+      },
+      {
+       "id": "0.3",
+       "en": "0.3",
+       "hi": "उत्तर: 0.3"
+      },
+      {
+       "id": "2",
+       "en": "2",
+       "hi": "उत्तर: 2"
+      }
+     ],
+     "answer": "3"
+    },
+    {
      "kind": "do",
      "target": "jump:+",
-     "expect": "landed:2",
+     "expect": "landed:1.5",
      "say": {
-      "en": "Keep hopping until you reach 2.",
-      "hi": "2 तक छलाँग लगाते रहो।"
+      "en": "Keep hopping until you reach 1.5.",
+      "hi": "1.5 तक पहुँचने तक कूदते रहो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Four hops of 0.25 make 1, so eight hops make 2: 2 ÷ 0.25 = 8. Dividing by a decimal less than 1 gives an answer bigger than the number. A quick way: multiply both by 100, so 2 ÷ 0.25 = 200 ÷ 25 = 8.",
-      "hi": "0.25 की चार छलाँगों से 1 बनता है, इसलिए आठ छलाँगों से 2: 2 ÷ 0.25 = 8। 1 से छोटे दशमलव से भाग देने पर उत्तर संख्या से बड़ा आता है। झटपट तरीक़ा: दोनों को 100 से गुणा करो, तो 2 ÷ 0.25 = 200 ÷ 25 = 8।"
+      "en": "1.5 ÷ 0.5 = 3, because 3 × 0.5 = 1.5. Dividing by a number less than 1 gives an answer bigger than the number you started with. You can also multiply both by 10: 15 ÷ 5 = 3.",
+      "hi": "1.5 ÷ 0.5 = 3, क्योंकि 3 × 0.5 = 1.5। 1 से छोटी संख्या से भाग देने पर उत्तर शुरू वाली संख्या से बड़ा आता है। दोनों को 10 से गुणा भी कर सकते हो: 15 ÷ 5 = 3।"
      }
     },
     {
@@ -638,38 +449,38 @@
      "items": [
       {
        "q": {
-        "en": "What is 4.8 ÷ 0.6?",
-        "hi": "4.8 ÷ 0.6 कितना है?"
+        "en": "What is 2 ÷ 0.5?",
+        "hi": "2 ÷ 0.5 कितना है?"
        },
        "options": [
-        "8",
-        "0.8",
-        "80"
+        "4",
+        "1",
+        "0.25"
        ],
        "answer": 0,
-       "why": {
-        "en": "Multiply both by 10: 48 ÷ 6 = 8.",
-        "hi": "दोनों को 10 से गुणा करो: 48 ÷ 6 = 8।"
-       },
        "wrong": [
         "",
         {
-         "en": "0.8 × 0.6 = 0.48, not 4.8.",
-         "hi": "0.8 × 0.6 = 0.48, 4.8 नहीं।"
+         "en": "1 is 2 × 0.5, not 2 ÷ 0.5.",
+         "hi": "1 तो 2 × 0.5 है, 2 ÷ 0.5 नहीं।"
         },
         {
-         "en": "80 × 0.6 = 48, ten times too much.",
-         "hi": "80 × 0.6 = 48, दस गुना ज़्यादा।"
+         "en": "Dividing by a number less than 1 makes the answer bigger, not smaller.",
+         "hi": "1 से छोटी संख्या से भाग देने पर उत्तर बड़ा होता है, छोटा नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "4 × 0.5 = 2, so 2 ÷ 0.5 = 4.",
+        "hi": "4 × 0.5 = 2, इसलिए 2 ÷ 0.5 = 4।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: press Reset and find 1.5 ÷ 0.25 by hopping.",
-      "hi": "आज़माओ: रीसेट दबाओ और छलाँग लगाकर 1.5 ÷ 0.25 निकालो।"
+      "en": "Explore: hop to 2. How many bows can a 2 m ribbon make?",
+      "hi": "आज़माओ: 2 तक कूदो। 2 m रिबन से कितने फूल बनेंगे?"
      }
     }
    ]
@@ -677,182 +488,69 @@
   {
    "id": "c07-mathematics-gegp2-ch04-estimate",
    "topic": "4.4",
-   "template": "sort",
+   "template": "area-grid",
    "title": {
-    "en": "Estimate before you calculate",
-    "hi": "गणना से पहले अनुमान लगाओ"
+    "en": "Round the sides, then multiply",
+    "hi": "भुजाएँ राउंड करो, फिर गुणा करो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "ten",
-      "label": {
-       "en": "About 10",
-       "hi": "लगभग 10"
-      }
-     },
-     {
-      "id": "hundred",
-      "label": {
-       "en": "About 100",
-       "hi": "लगभग 100"
-      }
-     },
-     {
-      "id": "thousand",
-      "label": {
-       "en": "About 1000",
-       "hi": "लगभग 1000"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "a",
-      "text": {
-       "en": "9.8 × 10.2",
-       "hi": "9.8 × 10.2"
-      },
-      "bin": "hundred",
-      "why": {
-       "en": "About 10 × 10 = 100.",
-       "hi": "लगभग 10 × 10 = 100।"
-      }
-     },
-     {
-      "id": "b",
-      "text": {
-       "en": "0.98 × 11",
-       "hi": "0.98 × 11"
-      },
-      "bin": "ten",
-      "why": {
-       "en": "About 1 × 11 = 11.",
-       "hi": "लगभग 1 × 11 = 11।"
-      }
-     },
-     {
-      "id": "c",
-      "text": {
-       "en": "49.5 × 2.1",
-       "hi": "49.5 × 2.1"
-      },
-      "bin": "hundred",
-      "why": {
-       "en": "About 50 × 2 = 100.",
-       "hi": "लगभग 50 × 2 = 100।"
-      }
-     },
-     {
-      "id": "d",
-      "text": {
-       "en": "199 × 4.9",
-       "hi": "199 × 4.9"
-      },
-      "bin": "thousand",
-      "why": {
-       "en": "About 200 × 5 = 1000.",
-       "hi": "लगभग 200 × 5 = 1000।"
-      }
-     },
-     {
-      "id": "e",
-      "text": {
-       "en": "5.1 × 1.9",
-       "hi": "5.1 × 1.9"
-      },
-      "bin": "ten",
-      "why": {
-       "en": "About 5 × 2 = 10.",
-       "hi": "लगभग 5 × 2 = 10।"
-      }
-     },
-     {
-      "id": "f",
-      "text": {
-       "en": "98.7 × 10.3",
-       "hi": "98.7 × 10.3"
-      },
-      "bin": "thousand",
-      "why": {
-       "en": "About 100 × 10 = 1000.",
-       "hi": "लगभग 100 × 10 = 1000।"
-      }
-     },
-     {
-      "id": "g",
-      "text": {
-       "en": "19.6 ÷ 0.2",
-       "hi": "19.6 ÷ 0.2"
-      },
-      "bin": "hundred",
-      "why": {
-       "en": "About 20 ÷ 0.2 = 100.",
-       "hi": "लगभग 20 ÷ 0.2 = 100।"
-      }
-     }
-    ]
+    "mode": "times",
+    "a": 2.9,
+    "b": 6.1,
+    "max": 8,
+    "estimate": true
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:a",
-     "expect": "correct:a",
-     "say": {
-      "en": "Round each number first. Sort 9.8 × 10.2.",
-      "hi": "पहले हर संख्या का पूर्णांकन करो। 9.8 × 10.2 छाँटो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:b",
-     "expect": "correct:b",
-     "say": {
-      "en": "Now 0.98 × 11.",
-      "hi": "अब 0.98 × 11।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "What about 19.6 ÷ 0.2?",
-      "hi": "19.6 ÷ 0.2 के बारे में क्या सोचते हो?"
+      "en": "2.9 × 6.1 is about how much?",
+      "hi": "2.9 × 6.1 लगभग कितना है?"
      },
      "options": [
       {
-       "id": "ten",
-       "en": "About 10",
-       "hi": "लगभग 10"
+       "id": "18",
+       "en": "About 18",
+       "hi": "लगभग 18"
       },
       {
-       "id": "hundred",
-       "en": "About 100",
-       "hi": "लगभग 100"
+       "id": "180",
+       "en": "About 180",
+       "hi": "लगभग 180"
       },
       {
-       "id": "thousand",
-       "en": "About 1000",
-       "hi": "लगभग 1000"
+       "id": "9",
+       "en": "About 9",
+       "hi": "लगभग 9"
       }
      ],
-     "answer": "hundred"
+     "answer": "18"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider:a",
+     "expect": "set:a:4.8",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "The dashed box rounds each side. Make the width 4.8.",
+      "hi": "टूटी लाइन वाला बॉक्स हर भुजा को राउंड करता है। चौड़ाई 4.8 करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:b",
+     "expect": "set:b:2.2",
+     "say": {
+      "en": "Keep the width and make the height 2.2.",
+      "hi": "चौड़ाई वही रखो और ऊँचाई 2.2 करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Rounding to easy numbers tells us roughly how big an answer should be. If a calculator shows 9.996 for 9.8 × 10.2, the estimate of 100 tells us a decimal point is misplaced. Dividing by 0.2 is like multiplying by 5, so 19.6 ÷ 0.2 is about 100.",
-      "hi": "आसान संख्याओं में पूर्णांकन करने से पता चलता है कि उत्तर लगभग कितना बड़ा होना चाहिए। अगर कैलकुलेटर 9.8 × 10.2 के लिए 9.996 दिखाए, तो अनुमान 100 बताता है कि दशमलव बिंदु ग़लत जगह है। 0.2 से भाग देना 5 से गुणा करने जैसा है, इसलिए 19.6 ÷ 0.2 लगभग 100 है।"
+      "en": "4.8 is about 5 and 2.2 is about 2, so 4.8 × 2.2 is about 10. The exact answer is 10.56. An estimate tells you where the decimal point goes: 1.056 or 105.6 would be far from 10.",
+      "hi": "4.8 लगभग 5 है और 2.2 लगभग 2, इसलिए 4.8 × 2.2 लगभग 10 है। असली उत्तर 10.56 है। अनुमान बताता है कि दशमलव बिंदु कहाँ लगेगा: 1.056 या 105.6, 10 से बहुत दूर होते।"
      }
     },
     {
@@ -860,47 +558,47 @@
      "items": [
       {
        "q": {
-        "en": "Riya gets 3.24 for 18 × 1.8. Is it reasonable?",
-        "hi": "रिया को 18 × 1.8 के लिए 3.24 मिला। क्या यह ठीक लगता है?"
+        "en": "Diya works out 3.9 × 5.2 and gets 202.8. Use an estimate: is this right?",
+        "hi": "दिया ने 3.9 × 5.2 निकाला और 202.8 पाया। अनुमान लगाओ: क्या यह सही है?"
        },
        "options": [
         {
-         "en": "No, it should be about 36",
-         "hi": "नहीं, यह लगभग 36 होना चाहिए"
+         "en": "No: about 4 × 5 = 20, so it should be 20.28",
+         "hi": "नहीं: लगभग 4 × 5 = 20, इसलिए 20.28 होना चाहिए"
         },
         {
-         "en": "Yes",
-         "hi": "हाँ"
+         "en": "Yes: the digits are right",
+         "hi": "हाँ: अंक सही हैं"
         },
         {
-         "en": "No, it should be about 3600",
-         "hi": "नहीं, यह लगभग 3600 होना चाहिए"
+         "en": "No: it should be 2.028",
+         "hi": "नहीं: 2.028 होना चाहिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "About 18 × 2 = 36. The real answer is 32.4; she placed the point wrongly.",
-        "hi": "लगभग 18 × 2 = 36। सही उत्तर 32.4 है; उसने बिंदु ग़लत जगह लगाया।"
-       },
        "wrong": [
         "",
         {
-         "en": "18 times a number near 2 must be near 36, not near 3.",
-         "hi": "18 गुणा 2 के पास की संख्या 36 के पास होनी चाहिए, 3 के पास नहीं।"
+         "en": "The digits are right but the point is in the wrong place.",
+         "hi": "अंक सही हैं, पर दशमलव बिंदु ग़लत जगह है।"
         },
         {
-         "en": "3600 would need 1.8 to be about 200.",
-         "hi": "3600 के लिए 1.8 को लगभग 200 होना चाहिए।"
+         "en": "2.028 is far smaller than the estimate 20.",
+         "hi": "2.028 अनुमान 20 से बहुत छोटा है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "3.9 × 5.2 = 20.28, close to 4 × 5 = 20.",
+        "hi": "3.9 × 5.2 = 20.28, जो 4 × 5 = 20 के पास है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: make your own product of two decimals that is about 50. Check with a calculation.",
-      "hi": "आज़माओ: दो दशमलवों का ऐसा गुणनफल बनाओ जो लगभग 50 हो। गणना से जाँचो।"
+      "en": "Explore: find a rectangle where the estimate is far from the exact area. What makes the gap big?",
+      "hi": "आज़माओ: ऐसा आयत खोजो जहाँ अनुमान असली क्षेत्रफल से दूर हो। फ़र्क किससे बड़ा होता है?"
      }
     }
    ]
