@@ -3832,7 +3832,9 @@ const examsResult = async (page) => {
   const order = await page.locator('[data-result-cards] [data-result-child]').evaluateAll((els) => els.map((e) => e.getAttribute('data-result-child')));
   const wide = (await page.viewportSize()).width >= 768;
   const first = wide ? page.locator('[data-result-table] tbody tr').first() : page.locator('[data-result-cards] > li').first();
-  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), ranked: /\brank|position|topper/i.test((await page.locator('[data-module-page]').innerText()).replace(/No child is ranked/g, '')), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  resultSeen = { order, first: (await first.innerText()).replace(/\s+/g, ' '), places: await page.locator(wide ? '[data-result-table] [data-result-place]' : '[data-result-cards] [data-result-place]').count(), topper: /position|topper|merit/i.test(await page.locator('[data-module-page]').innerText()), last: (wide ? await page.locator('[data-result-table] tbody tr').last().innerText() : await page.locator('[data-result-cards] > li').last().innerText()).replace(/\s+/g, ' ') };
+  // The picture shows the rank order (C640), after the roll order above is checked.
+  await page.locator('[data-result-order-by="rank"]').click();
 };
 const examsResultDone = async () => {
   const seen = resultSeen ?? {};
@@ -3840,7 +3842,8 @@ const examsResultDone = async () => {
   if (JSON.stringify(seen.order) !== JSON.stringify(want)) throw new Error(`the result is not in roll order: ${JSON.stringify(seen.order)}`);
   if (!/54%/.test(seen.first ?? '') || !/60%/.test(seen.first ?? '') || !/57%/.test(seen.first ?? '') || !/Grade B/.test(seen.first ?? '')) throw new Error(`roll 1 on the screen: ${seen.first}`);
   if (!/not entered yet/.test(seen.last ?? '')) throw new Error(`roll 9 on the screen: ${seen.last}`);
-  if (seen.ranked !== false) throw new Error('the result screen says rank, position or topper');
+  // C640: each child shows their place in the class, in roll order until the rank order is chosen; never a topper or merit list.
+  if (!seen.places || seen.topper !== false) throw new Error(`the class places on the screen: ${JSON.stringify(seen)}`);
 };
 // A teacher's exams: the paper waiting for her marks (5-A Mathematics), not the one that is entered.
 let teacherExamsSeen = null;

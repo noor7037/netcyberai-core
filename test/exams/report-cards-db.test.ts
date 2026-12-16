@@ -452,7 +452,10 @@ describe('“No rank, position or comparison with another child appears anywhere
     });
   // Code and its words, without comments (a comment may say that children are never ranked).
   const code = (p: string) => readFileSync(p, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
-  const SOURCE = [...files(path.join(ROOT, 'src/lib/exams')), ...files(path.join(ROOT, 'src/components/exams'))];
+  // C640 (founder, 2026-12-16): the staff class result may show each child's place in the class and order by it. It is
+  // the one screen that may; report cards, PDFs, files and every other exam screen still name no rank.
+  const STAFF_RANK = new Set([path.join(ROOT, 'src/components/exams/ClassResultView.tsx')]);
+  const SOURCE = [...files(path.join(ROOT, 'src/lib/exams')), ...files(path.join(ROOT, 'src/components/exams'))].filter((p) => !STAFF_RANK.has(p));
 
   it('the source of src/lib/exams and src/components/exams names none of those words', () => {
     expect(SOURCE.length).toBeGreaterThan(10);
