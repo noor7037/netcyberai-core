@@ -37,170 +37,117 @@
   {
    "id": "c07-mathematics-gegp2-ch01-twins",
    "topic": "1.1",
-   "template": "sort",
+   "template": "geo-fit",
    "title": {
-    "en": "Are they geometric twins?",
-    "hi": "क्या ये ज्यामितीय जुड़वाँ हैं?"
+    "en": "Trace, slide, turn, flip: do they match?",
+    "hi": "ट्रेस करो, खिसकाओ, घुमाओ, पलटो: क्या मेल खाते हैं?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "yes",
-      "label": {
-       "en": "Congruent",
-       "hi": "सर्वांगसम"
-      }
-     },
-     {
-      "id": "no",
-      "label": {
-       "en": "Not congruent",
-       "hi": "सर्वांगसम नहीं"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "coins",
-      "text": {
-       "en": "Two ₹10 coins of the same design",
-       "hi": "एक ही डिज़ाइन के दो ₹10 के सिक्के"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "One fits exactly on the other.",
-       "hi": "एक, दूसरे पर ठीक बैठ जाता है।"
-      }
-     },
-     {
-      "id": "photo",
-      "text": {
-       "en": "A photo and its enlargement",
-       "hi": "एक फ़ोटो और उसकी बड़ी प्रति"
-      },
-      "bin": "no",
-      "why": {
-       "en": "Same shape but a different size, so it does not fit exactly.",
-       "hi": "आकार एक जैसा पर माप अलग, इसलिए ठीक नहीं बैठती।"
-      }
-     },
-     {
-      "id": "pages",
-      "text": {
-       "en": "Two pages from the same notebook",
-       "hi": "एक ही कॉपी के दो पन्ने"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Same shape and same size.",
-       "hi": "एक जैसा आकार और एक जैसा माप।"
-      }
-     },
-     {
-      "id": "squares",
-      "text": {
-       "en": "Squares of side 4 cm and 5 cm",
-       "hi": "4 सेमी और 5 सेमी भुजा के वर्ग"
-      },
-      "bin": "no",
-      "why": {
-       "en": "The sides are different, so one cannot cover the other.",
-       "hi": "भुजाएँ अलग हैं, इसलिए एक दूसरे को ढक नहीं सकता।"
-      }
-     },
-     {
-      "id": "circles",
-      "text": {
-       "en": "Two circles of radius 3 cm",
-       "hi": "3 सेमी त्रिज्या के दो वृत्त"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Circles with the same radius always fit exactly.",
-       "hi": "बराबर त्रिज्या वाले वृत्त हमेशा ठीक बैठते हैं।"
-      }
-     },
-     {
-      "id": "rect",
-      "text": {
-       "en": "Two rectangles with the same area",
-       "hi": "बराबर क्षेत्रफल वाले दो आयत"
-      },
-      "bin": "no",
-      "why": {
-       "en": "A 2 × 8 and a 4 × 4 rectangle have the same area but different shapes.",
-       "hi": "2 × 8 और 4 × 4 के आयत का क्षेत्रफल बराबर है पर आकार अलग।"
-      }
-     },
-     {
-      "id": "tri",
-      "text": {
-       "en": "Two triangles with sides 3, 4 and 5 cm",
-       "hi": "3, 4 और 5 सेमी भुजाओं वाले दो त्रिभुज"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Three equal sides fix the triangle completely.",
-       "hi": "तीन बराबर भुजाएँ त्रिभुज को पूरी तरह तय कर देती हैं।"
-      }
-     }
+    "mode": "twins",
+    "pairs": [
+     "flag",
+     "ell",
+     "arrow",
+     "big",
+     "area"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:coins",
-     "expect": "correct:coins",
+     "target": "slide",
+     "expect": "slid",
      "say": {
-      "en": "Tap the two coins. Would one fit exactly on the other?",
-      "hi": "दोनों सिक्के छुओ। क्या एक, दूसरे पर ठीक बैठेगा?"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:photo",
-     "expect": "correct:photo",
-     "say": {
-      "en": "Now the photo and its enlargement.",
-      "hi": "अब फ़ोटो और उसकी बड़ी प्रति।"
+      "en": "The purple shape is a tracing of shape 2. Tap \"Slide the copy across\" to put it on shape 1.",
+      "hi": "बैंगनी आकार, आकार 2 की ट्रेसिंग है। \"ट्रेसिंग खिसकाओ\" दबाकर इसे आकार 1 पर रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Two rectangles have the same area. Must they be congruent?",
-      "hi": "दो आयतों का क्षेत्रफल बराबर है। क्या उनका सर्वांगसम होना ज़रूरी है?"
+      "en": "It does not match yet. What should you do to the copy?",
+      "hi": "अभी मेल नहीं खाता। ट्रेसिंग के साथ क्या करना चाहिए?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, the sides can differ",
-       "hi": "नहीं, भुजाएँ अलग हो सकती हैं"
+       "id": "turn",
+       "en": "Turn it",
+       "hi": "इसे घुमाओ"
       },
       {
-       "id": "yes",
-       "en": "Yes, same area means same shape",
-       "hi": "हाँ, बराबर क्षेत्रफल यानी एक जैसा आकार"
+       "id": "stretch",
+       "en": "Stretch it a little",
+       "hi": "इसे थोड़ा खींचो"
+      },
+      {
+       "id": "none",
+       "en": "Nothing: they can never match",
+       "hi": "कुछ नहीं: ये कभी नहीं मिलेंगे"
       }
      ],
-     "answer": "no"
+     "answer": "turn"
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "turn",
+     "expect": "fits:flag",
      "say": {
-      "en": "Sort the rest and tap Check.",
-      "hi": "बाक़ी छाँटो और जाँचो दबाओ।"
+      "en": "Tap \"Turn 90°\" until the copy covers shape 1 exactly.",
+      "hi": "\"90° घुमाओ\" तब तक दबाओ जब तक ट्रेसिंग आकार 1 को ठीक-ठीक न ढक ले।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pair:ell",
+     "expect": "picked:ell",
+     "say": {
+      "en": "Now pick the L-shapes.",
+      "hi": "अब L आकार चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slide",
+     "expect": "slid",
+     "say": {
+      "en": "Slide the copy onto shape 1.",
+      "hi": "ट्रेसिंग को आकार 1 पर खिसकाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "flip",
+     "expect": "fits:ell",
+     "say": {
+      "en": "Turning will not help here. Try \"Flip over\".",
+      "hi": "यहाँ घुमाने से काम नहीं बनेगा। \"पलटो\" दबाकर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "pair:big",
+     "expect": "picked:big",
+     "say": {
+      "en": "Now pick the triangles. The second one is bigger.",
+      "hi": "अब त्रिभुज चुनो। दूसरा वाला बड़ा है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Slide, turn and flip as much as you like. Then answer: are the two triangles congruent?",
+      "hi": "जितना चाहो खिसकाओ, घुमाओ और पलटो। फिर बताओ: क्या दोनों त्रिभुज सर्वांगसम हैं?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Two figures are congruent when one fits exactly on top of the other, after sliding, turning or even flipping it. They have the same shape and the same size. Same shape but different size, or same area but different shape, is not enough.",
-      "hi": "दो आकृतियाँ सर्वांगसम होती हैं जब एक को खिसकाकर, घुमाकर या पलटकर भी, वह दूसरी पर ठीक बैठ जाए। उनका आकार और माप दोनों एक जैसे होते हैं। आकार एक जैसा पर माप अलग, या क्षेत्रफल बराबर पर आकार अलग, काफ़ी नहीं है।"
+      "en": "Two figures are congruent when a tracing of one can be slid, turned or flipped to cover the other exactly. Same shape at a different size is not enough, and same area is not enough either: a 2 × 8 and a 4 × 4 rectangle both have area 16 but never fit.",
+      "hi": "दो आकृतियाँ सर्वांगसम तब होती हैं जब एक की ट्रेसिंग को खिसकाकर, घुमाकर या पलटकर दूसरी को ठीक-ठीक ढका जा सके। आकार एक जैसा पर माप अलग हो, तो काफ़ी नहीं; क्षेत्रफल बराबर हो, तब भी काफ़ी नहीं: 2 × 8 और 4 × 4 के आयत दोनों का क्षेत्रफल 16 है, पर ये कभी मेल नहीं खाते।"
      }
     },
     {
@@ -208,47 +155,47 @@
      "items": [
       {
        "q": {
-        "en": "How can you test at home whether two leaf-shaped cut-outs are congruent?",
-        "hi": "घर पर कैसे जाँचोगे कि दो पत्ती के आकार की कटिंग सर्वांगसम हैं?"
+        "en": "A shape and its mirror image are traced. Are they congruent?",
+        "hi": "एक आकार और उसका दर्पण-प्रतिबिंब ट्रेस किए गए। क्या वे सर्वांगसम हैं?"
        },
        "options": [
         {
-         "en": "Put one on the other and see if it covers it exactly",
-         "hi": "एक को दूसरे पर रखो और देखो कि वह ठीक ढकती है या नहीं"
+         "en": "Yes: a flip makes them fit",
+         "hi": "हाँ: पलटने से मेल हो जाता है"
         },
         {
-         "en": "Check if both are green",
-         "hi": "देखो कि दोनों हरी हैं या नहीं"
+         "en": "No: mirror images never match",
+         "hi": "नहीं: दर्पण-प्रतिबिंब कभी मेल नहीं खाते"
         },
         {
-         "en": "Weigh them",
-         "hi": "उन्हें तौलो"
+         "en": "Only if they have the same colour",
+         "hi": "सिर्फ़ तब, जब रंग एक हो"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Placing one on the other, turning or flipping if needed, is the direct test.",
-        "hi": "एक को दूसरे पर रखना, ज़रूरत हो तो घुमाकर या पलटकर, सीधी जाँच है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Colour has nothing to do with shape and size.",
-         "hi": "रंग का आकार और माप से कोई संबंध नहीं।"
+         "en": "Flipping the tracing is allowed, so a mirror image does fit.",
+         "hi": "ट्रेसिंग को पलटने की छूट है, इसलिए दर्पण-प्रतिबिंब मेल खा जाता है।"
         },
         {
-         "en": "Equal weight could come from different shapes of the same area.",
-         "hi": "बराबर वज़न बराबर क्षेत्रफल वाली अलग आकृतियों का भी हो सकता है।"
+         "en": "Colour does not matter for congruence; only size and shape.",
+         "hi": "सर्वांगसमता में रंग से फ़र्क नहीं पड़ता; सिर्फ़ माप और आकार।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Slide, turn and flip are all allowed, so a shape and its mirror image are congruent.",
+        "hi": "खिसकाना, घुमाना और पलटना सब की छूट है, इसलिए आकार और उसका दर्पण-प्रतिबिंब सर्वांगसम हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: find two things at home that are congruent, and two that are only the same shape.",
-      "hi": "आज़माओ: घर में दो सर्वांगसम चीज़ें ढूँढो, और दो जो केवल एक जैसे आकार की हों।"
+      "en": "Explore: pick the arrows and the rectangles. How many turns does each arrow need? Why do the rectangles never fit?",
+      "hi": "आज़माओ: तीर और आयत चुनो। हर तीर को कितनी बार घुमाना पड़ता है? आयत कभी क्यों नहीं मिलते?"
      }
     }
    ]
@@ -295,7 +242,7 @@
       {
        "id": "turn",
        "en": "Only if it is not turned",
-       "hi": "केवल अगर उसे घुमाया न जाए"
+       "hi": "सिर्फ़ अगर उसे घुमाया न जाए"
       }
      ],
      "answer": "yes"
@@ -322,7 +269,7 @@
      "kind": "explain",
      "say": {
       "en": "If the three sides of one triangle equal the three sides of another, the triangles are congruent. Three lengths can make only one triangle, as the compass construction showed. This is the SSS condition.",
-      "hi": "अगर एक त्रिभुज की तीनों भुजाएँ दूसरे की तीनों भुजाओं के बराबर हों, तो त्रिभुज सर्वांगसम हैं। तीन लंबाइयों से केवल एक ही त्रिभुज बनता है, जैसा परकार की रचना में देखा। यह SSS प्रतिबंध है।"
+      "hi": "अगर एक त्रिभुज की तीनों भुजाएँ दूसरे की तीनों भुजाओं के बराबर हों, तो त्रिभुज सर्वांगसम हैं। तीन लंबाइयों से सिर्फ़ एक ही त्रिभुज बनता है, जैसा परकार की रचना में देखा। यह SSS प्रतिबंध है।"
      }
     },
     {
@@ -350,7 +297,7 @@
        "answer": 0,
        "why": {
         "en": "The same three lengths appear in both; only the naming order differs.",
-        "hi": "दोनों में वही तीन लंबाइयाँ हैं; केवल नाम का क्रम अलग है।"
+        "hi": "दोनों में वही तीन लंबाइयाँ हैं; सिर्फ़ नाम का क्रम अलग है।"
        },
        "wrong": [
         "",
@@ -410,7 +357,7 @@
       {
        "id": "turn",
        "en": "Only if it is not turned",
-       "hi": "केवल अगर उसे घुमाया न जाए"
+       "hi": "सिर्फ़ अगर उसे घुमाया न जाए"
       }
      ],
      "answer": "yes"
@@ -525,7 +472,7 @@
       {
        "id": "turn",
        "en": "Only if it is not turned",
-       "hi": "केवल अगर उसे घुमाया न जाए"
+       "hi": "सिर्फ़ अगर उसे घुमाया न जाए"
       }
      ],
      "answer": "yes"
@@ -552,7 +499,7 @@
      "kind": "explain",
      "say": {
       "en": "If two angles and the side between them are equal, the triangles are congruent. The side is fixed, and the two angles fix the directions of the other two sides, which can meet at only one point. This is ASA. Since the angles add to 180°, two angles and any matching side (AAS) also work.",
-      "hi": "अगर दो कोण और उनके बीच की भुजा बराबर हों, तो त्रिभुज सर्वांगसम हैं। भुजा तय है, और दोनों कोण बाक़ी दो भुजाओं की दिशा तय करते हैं, जो केवल एक बिंदु पर मिल सकती हैं। यह ASA है। कोणों का योग 180° होने से दो कोण और कोई भी संगत भुजा (AAS) भी चलती है।"
+      "hi": "अगर दो कोण और उनके बीच की भुजा बराबर हों, तो त्रिभुज सर्वांगसम हैं। भुजा तय है, और दोनों कोण बाक़ी दो भुजाओं की दिशा तय करते हैं, जो सिर्फ़ एक बिंदु पर मिल सकती हैं। यह ASA है। कोणों का योग 180° होने से दो कोण और कोई भी संगत भुजा (AAS) भी चलती है।"
      }
     },
     {
@@ -666,7 +613,7 @@
         },
         {
          "en": "Two sides only",
-         "hi": "केवल दो भुजाएँ"
+         "hi": "सिर्फ़ दो भुजाएँ"
         }
        ],
        "answer": 0,
@@ -678,7 +625,7 @@
         "",
         {
          "en": "Three angles fix only the shape; the size can still differ.",
-         "hi": "तीन कोण केवल आकार तय करते हैं; माप फिर भी अलग हो सकता है।"
+         "hi": "तीन कोण सिर्फ़ आकार तय करते हैं; माप फिर भी अलग हो सकता है।"
         },
         {
          "en": "Two sides can open to any angle, giving many triangles.",
@@ -702,64 +649,71 @@
    "topic": "1.3",
    "template": "shapes",
    "title": {
-    "en": "Base angles of an isosceles triangle",
-    "hi": "समद्विबाहु त्रिभुज के आधार कोण"
+    "en": "Two equal sides, two equal angles",
+    "hi": "दो बराबर भुजाएँ, दो बराबर कोण"
    },
    "minutes": 5,
    "level": "core",
    "config": {
     "mode": "triangle",
-    "task": "classify"
+    "task": "classify",
+    "given": {
+     "lengths": [
+      6,
+      5,
+      5
+     ]
+    }
    },
    "steps": [
     {
      "kind": "do",
-     "target": "drag:A",
-     "expect": "answered:right",
+     "target": "tool:ruler",
+     "expect": "measured:*",
      "say": {
-      "en": "Drag corner A to make an isosceles triangle with two equal sides.",
-      "hi": "कोना A खिसकाकर दो बराबर भुजाओं वाला समद्विबाहु त्रिभुज बनाओ।"
+      "en": "Put the ruler on the triangle and read the three sides.",
+      "hi": "त्रिभुज पर रूलर रखो और तीनों भुजाएँ पढ़ो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What will you find about the two angles at the ends of the third side?",
-      "hi": "तीसरी भुजा के सिरों पर बने दोनों कोणों के बारे में क्या पाओगे?"
+      "en": "Two sides are 5 cm. Which angles do you think are equal?",
+      "hi": "दो भुजाएँ 5 cm की हैं। तुम्हारे हिसाब से कौन-से कोण बराबर होंगे?"
      },
      "options": [
       {
-       "id": "equal",
-       "en": "They are equal",
-       "hi": "वे बराबर हैं"
+       "id": "base",
+       "en": "The two angles at the ends of the 6 cm side",
+       "hi": "6 cm वाली भुजा के दोनों सिरों के कोण"
       },
       {
-       "id": "right",
-       "en": "One is a right angle",
-       "hi": "एक समकोण है"
+       "id": "top",
+       "en": "The top angle and one base angle",
+       "hi": "ऊपर वाला कोण और नीचे का एक कोण"
       },
       {
-       "id": "diff",
-       "en": "They are always different",
-       "hi": "वे हमेशा अलग हैं"
+       "id": "none",
+       "en": "No two angles are equal",
+       "hi": "कोई दो कोण बराबर नहीं"
       }
      ],
-     "answer": "equal"
+     "answer": "base"
     },
     {
      "kind": "do",
      "target": "tool:protractor",
      "expect": "measured:*",
      "say": {
-      "en": "Tap the protractor and read the angles.",
-      "hi": "चाँदा छुओ और कोण पढ़ो।"
+      "en": "Now put the protractor on and read the three angles.",
+      "hi": "अब चाँदा रखो और तीनों कोण पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "In an isosceles triangle, the angles opposite the equal sides are equal. Fold the triangle along the line from A to the middle of BC: the two halves are congruent by SSS, so the base angles match. In an equilateral triangle all sides are equal, so all angles are equal: 180° ÷ 3 = 60° each.",
-      "hi": "समद्विबाहु त्रिभुज में बराबर भुजाओं के सामने के कोण बराबर होते हैं। त्रिभुज को A से BC के बीच तक की रेखा पर मोड़ो: दोनों आधे SSS से सर्वांगसम हैं, इसलिए आधार कोण बराबर हैं। समबाहु त्रिभुज में सब भुजाएँ बराबर हैं, इसलिए सब कोण बराबर: हर एक 180° ÷ 3 = 60°।"
+      "en": "The angles opposite the two equal sides are equal: 53.1° and 53.1°. The third angle is 180° − 2 × 53.1° = 73.8°. In an isosceles triangle the base angles are always equal, and if all three sides are equal, all three angles are 60°.",
+      "hi": "बराबर भुजाओं के सामने के कोण बराबर हैं: 53.1° और 53.1°। तीसरा कोण 180° − 2 × 53.1° = 73.8° है। समद्विबाहु त्रिभुज में आधार के कोण हमेशा बराबर होते हैं, और अगर तीनों भुजाएँ बराबर हों तो तीनों कोण 60° के होते हैं।"
      }
     },
     {
@@ -767,38 +721,38 @@
      "items": [
       {
        "q": {
-        "en": "An isosceles triangle has a top angle of 40°. What is each base angle?",
-        "hi": "एक समद्विबाहु त्रिभुज का शीर्ष कोण 40° है। हर आधार कोण कितना है?"
+        "en": "In an isosceles triangle one base angle is 40°. What is the top angle?",
+        "hi": "एक समद्विबाहु त्रिभुज में आधार का एक कोण 40° है। ऊपर का कोण कितना है?"
        },
        "options": [
-        "70°",
+        "100°",
         "140°",
         "40°"
        ],
        "answer": 0,
-       "why": {
-        "en": "The base angles share 180° − 40° = 140° equally: 70° each.",
-        "hi": "आधार कोण 180° − 40° = 140° को बराबर बाँटते हैं: हर एक 70°।"
-       },
        "wrong": [
         "",
         {
-         "en": "140° is the total of both base angles, not each one.",
-         "hi": "140° दोनों आधार कोणों का योग है, हर एक का नहीं।"
+         "en": "Both base angles are 40°, so take away 80°, not 40°.",
+         "hi": "आधार के दोनों कोण 40° हैं, इसलिए 40° नहीं, 80° घटाओ।"
         },
         {
-         "en": "Three angles of 40° would add to only 120°.",
-         "hi": "तीन 40° के कोणों का योग केवल 120° होता।"
+         "en": "40° is the other base angle, not the top one.",
+         "hi": "40° आधार का दूसरा कोण है, ऊपर वाला नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "180° − 40° − 40° = 100°.",
+        "hi": "180° − 40° − 40° = 100°।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Explore: keep going to make a right triangle and an obtuse triangle. Can a triangle be isosceles and right?",
-      "hi": "आज़माओ: आगे बढ़कर समकोण और अधिक कोण त्रिभुज बनाओ। क्या कोई त्रिभुज समद्विबाहु और समकोण दोनों हो सकता है?"
+      "en": "Explore: drag the corners to make all three sides equal. What do the three angles become?",
+      "hi": "आज़माओ: कोनों को खिसकाकर तीनों भुजाएँ बराबर करो। तीनों कोण कितने हो जाते हैं?"
      }
     }
    ]

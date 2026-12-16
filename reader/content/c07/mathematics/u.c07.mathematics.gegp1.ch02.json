@@ -1,0 +1,4893 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch02",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 2,
+ "title": {
+  "en": "Arithmetic Expressions",
+  "hi": "Arithmetic Expressions: संख्याओं वाले expression"
+ },
+ "big_idea": {
+  "en": "An expression is a way of writing a number; we compare, evaluate and rearrange expressions using terms, brackets and the distributive property.",
+  "hi": "Expression किसी संख्या को लिखने का एक तरीक़ा है; हम पद, bracket और वितरण गुण से expression की तुलना करते हैं, उन्हें हल करते हैं और दोबारा जमाते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Write expressions for situations and find their values.",
+   "hi": "स्थितियों के लिए expression लिखना और उनके मान निकालना।"
+  },
+  {
+   "en": "Compare expressions by reasoning about their terms.",
+   "hi": "पदों पर सोचकर expression की तुलना करना।"
+  },
+  {
+   "en": "Evaluate expressions with brackets and terms in the right order.",
+   "hi": "Bracket और पदों वाले expression को सही क्रम में हल करना।"
+  },
+  {
+   "en": "Swap and group terms, and use the distributive property to calculate quickly.",
+   "hi": "पदों की अदला-बदली और ग्रुप करना, और जल्दी हिसाब के लिए वितरण गुण लगाना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "At the school canteen, Kabir pays 3 × 5 rupees and Diya pays 13 + 2 rupees. Later, Arjun gets a wrong answer for his change because of a missing bracket.",
+   "hi": "स्कूल कैंटीन में कबीर 3 × 5 रुपये देता है और दीया 13 + 2 रुपये। बाद में अर्जुन का छुट्टा एक छूटे bracket की वजह से ग़लत निकलता है।"
+  },
+  "question": {
+   "en": "How can different-looking calculations be equal, and how do we work out longer ones correctly?",
+   "hi": "अलग दिखने वाले हिसाब बराबर कैसे हो सकते हैं, और लंबे हिसाब सही कैसे हल करें?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Expressions and their values",
+    "hi": "Expression और उनके मान"
+   },
+   "short": {
+    "en": "Expressions",
+    "hi": "Expression"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a numerical expression for a situation and find its value.",
+     "hi": "किसी स्थिति के लिए संख्या वाला expression लिखना और उसका मान निकालना।"
+    },
+    {
+     "en": "Use = between expressions that have the same value.",
+     "hi": "एक मान वाले expression के बीच = लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "expression",
+     "hi": "expression",
+     "gloss": {
+      "en": "numbers joined by +, −, × or ÷, like 13 + 2",
+      "hi": "+, −, × या ÷ से जुड़ी संख्याएँ, जैसे 13 + 2। हिंदी किताब में: व्यंजक"
+     }
+    },
+    {
+     "en": "value",
+     "hi": "मान",
+     "gloss": {
+      "en": "the number an expression works out to: the value of 13 + 2 is 15",
+      "hi": "expression हल करने पर मिली संख्या: 13 + 2 का मान 15 है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch02-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: what does the sign = tell us?",
+       "hi": "Class 6 से: = का निशान क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "Both sides have the same value",
+        "hi": "दोनों तरफ़ का मान एक है"
+       },
+       {
+        "en": "The answer comes next",
+        "hi": "आगे उत्तर आता है"
+       },
+       {
+        "en": "Add the two numbers",
+        "hi": "दोनों संख्याएँ जोड़ो"
+       },
+       {
+        "en": "The left side is bigger",
+        "hi": "बायाँ भाग बड़ा है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 7 + 3 = 10 says both sides are worth 10.",
+        "hi": "सही। 7 + 3 = 10 बताता है कि दोनों तरफ़ 10 है।"
+       },
+       {
+        "en": "= is not just \"the answer is\"; it means \"has the same value as\".",
+        "hi": "= का मतलब सिर्फ़ \"उत्तर है\" नहीं; इसका मतलब \"बराबर मान\" है।"
+       },
+       {
+        "en": "That is what + does.",
+        "hi": "यह काम + करता है।"
+       },
+       {
+        "en": "That is what > shows.",
+        "hi": "यह > दिखाता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, number sense",
+      "hi": "Class 6, संख्याओं की समझ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "At the school canteen, Kabir pays for 3 samosas at ₹5 each. Diya pays ₹13 for a sandwich and ₹2 for a toffee. Both hand over the same note and get the same change.",
+      "hi": "स्कूल कैंटीन में कबीर ₹5 वाले 3 समोसे लेता है। दीया ₹13 का सैंडविच और ₹2 की टॉफ़ी लेती है। दोनों एक जैसा नोट देते हैं और एक जैसा छुट्टा पाते हैं।"
+     },
+     "question": {
+      "en": "How can two quite different bills come to the same amount?",
+      "hi": "दो इतने अलग बिल एक ही रक़म के कैसे हो सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What an expression is",
+      "hi": "Expression क्या है"
+     },
+     "plain": {
+      "en": "An expression is a number written with operations, like 3 × 5 or 13 + 2. When we work it out we get its value. Different expressions can have the same value, and then we may write = between them.",
+      "hi": "Expression, क्रियाओं (+, −, ×, ÷) के साथ लिखी गई संख्या है, जैसे 3 × 5 या 13 + 2। इसे हल करने पर इसका मान मिलता है। अलग expression का मान एक हो सकता है, तब उनके बीच = लिख सकते हैं।"
+     },
+     "body": [
+      {
+       "en": "Kabir's bill is the expression 3 × 5; Diya's is 13 + 2. Both have the value 15.",
+       "hi": "कबीर का बिल expression 3 × 5 है; दीया का 13 + 2। दोनों का मान 15 है।"
+      },
+      {
+       "en": "So we can write 3 × 5 = 13 + 2. The = sign means \"has the same value as\".",
+       "hi": "तो हम लिख सकते हैं 3 × 5 = 13 + 2। = का मतलब है \"बराबर मान वाला\"।"
+      },
+      {
+       "en": "To write an expression for a situation, ask what is being joined, taken away, repeated or shared. \"Tara buys 4 packs of 6 eggs\" is 4 × 6.",
+       "hi": "किसी स्थिति का expression लिखने के लिए पूछो कि क्या जोड़ा, घटाया, बार-बार लिया या बाँटा जा रहा है। \"तारा 6 अंडों वाले 4 पैकेट लेती है\" यानी 4 × 6।"
+      },
+      {
+       "en": "An expression and its value are not the same thing: 4 × 6 shows how the eggs come, 24 tells how many.",
+       "hi": "Expression और उसका मान एक चीज़ नहीं: 4 × 6 बताता है अंडे कैसे आए, 24 बताता है कितने हैं।"
+      }
+     ],
+     "board": {
+      "en": "A numerical expression combines numbers with +, −, ×, ÷. Its value is the number obtained when the operations are carried out.",
+      "hi": "संख्या वाला expression, संख्याओं को +, −, ×, ÷ से जोड़ता है। क्रियाएँ करने पर जो संख्या मिले, वही उसका मान है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Same length, same value",
+      "hi": "एक लंबाई, एक मान"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m2agr{transform-origin:0 0;animation:m2agk 5s ease-out infinite}@keyframes m2agk{0%{transform:scaleX(0)}35%,100%{transform:scaleX(1)}}.m2as0{animation:m2aq0 5s ease-in-out infinite}@keyframes m2aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m2as1{animation:m2aq1 5s ease-in-out infinite}@keyframes m2aq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m2as2{animation:m2aq2 5s ease-in-out infinite}@keyframes m2aq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"46\" y=\"69\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">13 + 2</text><g class=\"m2as0\"><rect x=\"92\" y=\"52\" width=\"182\" height=\"24\" rx=\"3\" fill=\"#0F766E\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"274\" y=\"52\" width=\"28\" height=\"24\" rx=\"3\" fill=\"#E8702A\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/></g><text x=\"320\" y=\"69\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">15</text><text x=\"46\" y=\"125\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">10 + 5</text><g class=\"m2as1\"><rect x=\"92\" y=\"108\" width=\"140\" height=\"24\" rx=\"3\" fill=\"#0F766E\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"108\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#E8702A\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/></g><text x=\"320\" y=\"125\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">15</text><text x=\"46\" y=\"181\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3 × 5</text><g class=\"m2as2\"><rect x=\"92\" y=\"164\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#6D28D9\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"162\" y=\"164\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#6D28D9\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"164\" width=\"70\" height=\"24\" rx=\"3\" fill=\"#6D28D9\" stroke=\"#FFFDF9\" stroke-width=\"1.5\"/></g><text x=\"320\" y=\"181\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">15</text><line x1=\"302\" y1=\"44\" x2=\"302\" y2=\"216\" stroke=\"#B42318\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><rect x=\"12\" y=\"228\" width=\"336\" height=\"62\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k8\" x=\"180\" y=\"251\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k9\" x=\"180\" y=\"274\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Different expressions, same value",
+       "hi": "अलग expression, एक ही मान"
+      },
+      "k8": {
+       "en": "An expression is a way of writing a number",
+       "hi": "Expression किसी संख्या को लिखने का एक तरीक़ा है"
+      },
+      "k9": {
+       "en": "Its value: the number it works out to",
+       "hi": "उसका मान: हल करने पर जो संख्या आए"
+      }
+     },
+     "caption": {
+      "en": "Three bars built from 13 + 2, 10 + 5 and 3 × 5 all reach the same dashed line at 15: the three expressions have the same value.",
+      "hi": "13 + 2, 10 + 5 और 3 × 5 से बनी तीनों पट्टियाँ 15 वाली डैश लाइन तक पहुँचती हैं: तीनों expression का मान एक ही है।"
+     },
+     "alt": {
+      "en": "Three bars appear one after another. The first is 13 teal units and 2 orange units. The second is 10 teal and 5 orange. The third is three purple pieces of 5. All three end at the same dashed line, marked 15. A note: an expression is a way of writing a number; its value is the number it works out to.",
+      "hi": "तीन पट्टियाँ एक-एक करके आती हैं। पहली में 13 हरी और 2 नारंगी इकाइयाँ हैं। दूसरी में 10 हरी और 5 नारंगी। तीसरी में 5-5 के तीन बैंगनी टुकड़े। तीनों एक ही डैश लाइन पर ख़त्म होती हैं, जिस पर 15 लिखा है। नोट: expression किसी संख्या को लिखने का एक तरीक़ा है; उसका मान वह संख्या है जो हल करने पर आए।"
+     },
+     "notice": [
+      {
+       "en": "Expressions with the same value can be joined by =.",
+       "hi": "एक मान वाले expression को = से जोड़ सकते हैं।"
+      },
+      {
+       "en": "The bars are different inside but the same length.",
+       "hi": "पट्टियाँ अंदर से अलग हैं पर लंबाई एक है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is 46 + 25 = 80 − 9 true?",
+      "hi": "क्या 46 + 25 = 80 − 9 सही है?"
+     },
+     "steps": [
+      {
+       "en": "Value of the left side: 46 + 25 = 71.",
+       "hi": "बाएँ भाग का मान: 46 + 25 = 71।"
+      },
+      {
+       "en": "Value of the right side: 80 − 9 = 71.",
+       "hi": "दाएँ भाग का मान: 80 − 9 = 71।"
+      },
+      {
+       "en": "Both values are 71, so the = is correct.",
+       "hi": "दोनों मान 71 हैं, इसलिए = सही है।"
+      }
+     ],
+     "answer": {
+      "en": "True: both sides have the value 71.",
+      "hi": "सही: दोनों तरफ़ का मान 71 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Is 7 × 8 = 60 − 6 true?",
+       "hi": "क्या 7 × 8 = 60 − 6 सही है?"
+      },
+      "shown": [
+       {
+        "en": "Left side: 7 × 8 = 56.",
+        "hi": "बायाँ भाग: 7 × 8 = 56।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch02-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "The right side is 60 − 6. So the statement is…",
+        "hi": "दायाँ भाग 60 − 6 है। तो यह बात…"
+       },
+       "options": [
+        {
+         "en": "True: both are 56",
+         "hi": "सही: दोनों 56 हैं"
+        },
+        {
+         "en": "False: 56 is not 54",
+         "hi": "ग़लत: 56, 54 नहीं है"
+        },
+        {
+         "en": "True: both are 54",
+         "hi": "सही: दोनों 54 हैं"
+        },
+        {
+         "en": "We cannot tell",
+         "hi": "पता नहीं चल सकता"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "60 − 6 is 54, not 56.",
+         "hi": "60 − 6 = 54 है, 56 नहीं।"
+        },
+        {
+         "en": "Right. 60 − 6 = 54, and 7 × 8 = 56.",
+         "hi": "सही। 60 − 6 = 54, और 7 × 8 = 56।"
+        },
+        {
+         "en": "7 × 8 is 56.",
+         "hi": "7 × 8 = 56 है।"
+        },
+        {
+         "en": "We can: find both values.",
+         "hi": "चल सकता है: दोनों मान निकालो।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch02-same-value",
+     "before": {
+      "en": "Put two expressions on the balance and weigh them. Work out each side in your head and predict first: level or tipped?",
+      "hi": "तराज़ू पर दो व्यंजक रखो और तौलो। हर ओर का मान मन में निकालो और पहले अंदाज़ा लगाओ: बराबर या झुका हुआ?"
+     },
+     "after": {
+      "en": "3 × 4 and 15 − 3 balanced because both are 12. 4 × 5 = 20 and 48 ÷ 4 = 12 did not.",
+      "hi": "3 × 4 और 15 − 3 बराबर रहे क्योंकि दोनों 12 हैं। 4 × 5 = 20 और 48 ÷ 4 = 12 बराबर नहीं रहे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch02-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which expression shows \"Aman shares 36 sweets equally among 4 friends\"?",
+       "hi": "कौन-सा expression बताता है \"अमन 36 मिठाइयाँ 4 दोस्तों में बराबर बाँटता है\"?"
+      },
+      "options": [
+       {
+        "en": "36 × 4",
+        "hi": "36 × 4"
+       },
+       {
+        "en": "36 − 4",
+        "hi": "36 − 4"
+       },
+       {
+        "en": "36 ÷ 4",
+        "hi": "36 ÷ 4"
+       },
+       {
+        "en": "36 + 4",
+        "hi": "36 + 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 4 lots of 36, not sharing.",
+        "hi": "यह 36 के 4 गुना है, बाँटना नहीं।"
+       },
+       {
+        "en": "That is taking 4 away.",
+        "hi": "यह 4 घटाना है।"
+       },
+       {
+        "en": "Right. Sharing equally is dividing; each friend gets 9.",
+        "hi": "सही। बराबर बाँटना यानी भाग; हर दोस्त को 9 मिलेंगी।"
+       },
+       {
+        "en": "That is adding 4 more.",
+        "hi": "यह 4 और जोड़ना है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Ask: is something being joined, taken away, repeated or shared?",
+      "hi": "पूछो: कुछ जोड़ा, घटाया, बार-बार लिया या बाँटा जा रहा है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The = sign means \"now write the answer\", so 3 × 5 = 13 + 2 is wrong.",
+      "hi": "= का मतलब है \"अब उत्तर लिखो\", इसलिए 3 × 5 = 13 + 2 ग़लत है।"
+     },
+     "right": {
+      "en": "The = sign means both sides have the same value, so 3 × 5 = 13 + 2 is correct.",
+      "hi": "= का मतलब है दोनों तरफ़ का मान एक है, इसलिए 3 × 5 = 13 + 2 सही है।"
+     },
+     "why": {
+      "en": "Both sides are worth 15. An expression can sit on either side of =.",
+      "hi": "दोनों तरफ़ 15 है। Expression, = के किसी भी तरफ़ आ सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An expression is numbers joined by +, −, × or ÷.",
+       "hi": "Expression, +, −, × या ÷ से जुड़ी संख्याएँ हैं।"
+      },
+      {
+       "en": "Its value is what it works out to.",
+       "hi": "उसका मान वह है जो हल करने पर आए।"
+      },
+      {
+       "en": "= means \"has the same value as\".",
+       "hi": "= का मतलब है \"बराबर मान वाला\"।"
+      },
+      {
+       "en": "Different expressions can have the same value.",
+       "hi": "अलग expression का मान एक हो सकता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Kabir's bill is 3 × 5 and Diya's is 13 + 2. They are different expressions with the same value, 15, so the change is the same.",
+      "hi": "कबीर का बिल 3 × 5 है और दीया का 13 + 2। ये अलग expression हैं जिनका मान एक है, 15, इसलिए छुट्टा भी एक जैसा मिला।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch02-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 48 + 27?",
+       "hi": "48 + 27 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "65",
+        "hi": "65"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "85",
+        "hi": "85"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Carry the 1 from 8 + 7 = 15.",
+        "hi": "8 + 7 = 15 से 1 हासिल आगे ले जाओ।"
+       },
+       {
+        "en": "That is 48 − 27.",
+        "hi": "यह 48 − 27 है।"
+       },
+       {
+        "en": "Add again: 40 + 20 + 15 = 75.",
+        "hi": "फिर जोड़ो: 40 + 20 + 15 = 75।"
+       },
+       {
+        "en": "Right. 48 + 27 = 75.",
+        "hi": "सही। 48 + 27 = 75।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 9 × 7?",
+       "hi": "9 × 7 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "63",
+        "hi": "63"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 9 × 7 = 63.",
+        "hi": "सही। 9 × 7 = 63।"
+       },
+       {
+        "en": "That is 8 × 7.",
+        "hi": "यह 8 × 7 है।"
+       },
+       {
+        "en": "That is 9 + 7.",
+        "hi": "यह 9 + 7 है।"
+       },
+       {
+        "en": "That is 9 × 8.",
+        "hi": "यह 9 × 8 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which expression has the value 20?",
+       "hi": "किस expression का मान 20 है?"
+      },
+      "options": [
+       {
+        "en": "4 + 5",
+        "hi": "4 + 5"
+       },
+       {
+        "en": "4 × 5",
+        "hi": "4 × 5"
+       },
+       {
+        "en": "25 − 4",
+        "hi": "25 − 4"
+       },
+       {
+        "en": "40 ÷ 4",
+        "hi": "40 ÷ 4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "This is 9.",
+        "hi": "यह 9 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "This is 21.",
+        "hi": "यह 21 है।"
+       },
+       {
+        "en": "This is 10.",
+        "hi": "यह 10 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Mira has 5 bags with 8 marbles each. Which expression gives the number of marbles?",
+       "hi": "मीरा के पास 5 थैलियाँ हैं, हर एक में 8 कंचे। कौन-सा expression कंचों की गिनती बताता है?"
+      },
+      "options": [
+       {
+        "en": "5 + 8",
+        "hi": "5 + 8"
+       },
+       {
+        "en": "8 − 5",
+        "hi": "8 − 5"
+       },
+       {
+        "en": "5 × 8",
+        "hi": "5 × 8"
+       },
+       {
+        "en": "8 ÷ 5",
+        "hi": "8 ÷ 5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That counts bags and marbles together.",
+        "hi": "यह थैलियाँ और कंचे साथ गिनता है।"
+       },
+       {
+        "en": "Nothing is taken away.",
+        "hi": "कुछ घटाया नहीं जा रहा।"
+       },
+       {
+        "en": "Right: 5 equal groups of 8, which is 40.",
+        "hi": "सही: 8 के 5 बराबर ग्रुप, यानी 40।"
+       },
+       {
+        "en": "Nothing is being shared.",
+        "hi": "कुछ बाँटा नहीं जा रहा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which statement is TRUE?",
+       "hi": "कौन-सी बात सही है?"
+      },
+      "options": [
+       {
+        "en": "6 + 4 = 6 × 4",
+        "hi": "6 + 4 = 6 × 4"
+       },
+       {
+        "en": "20 − 5 = 5 − 20",
+        "hi": "20 − 5 = 5 − 20"
+       },
+       {
+        "en": "12 ÷ 3 = 3 ÷ 12",
+        "hi": "12 ÷ 3 = 3 ÷ 12"
+       },
+       {
+        "en": "6 × 4 = 30 − 6",
+        "hi": "6 × 4 = 30 − 6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "10 is not 24.",
+        "hi": "10, 24 नहीं है।"
+       },
+       {
+        "en": "Swapping in subtraction changes the value.",
+        "hi": "घटाने में अदला-बदली से मान बदल जाता है।"
+       },
+       {
+        "en": "4 is not the same as 3 ÷ 12.",
+        "hi": "4, 3 ÷ 12 के बराबर नहीं है।"
+       },
+       {
+        "en": "Right. Both sides are 24.",
+        "hi": "सही। दोनों तरफ़ 24 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill the blank: 50 − 14 = 30 + ___",
+       "hi": "ख़ाली जगह भरो: 50 − 14 = 30 + ___"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 50 − 14 = 36, and 30 + 6 = 36.",
+        "hi": "सही। 50 − 14 = 36, और 30 + 6 = 36।"
+       },
+       {
+        "en": "30 + 36 = 66, too much.",
+        "hi": "30 + 36 = 66, बहुत ज़्यादा।"
+       },
+       {
+        "en": "30 + 14 = 44.",
+        "hi": "30 + 14 = 44।"
+       },
+       {
+        "en": "30 + 4 = 34.",
+        "hi": "30 + 4 = 34।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ishaan writes \"5 + 3 = 8 + 2 = 10\" to show his working for 5 + 3 + 2. What is wrong?",
+       "hi": "ईशान 5 + 3 + 2 का काम दिखाने के लिए लिखता है \"5 + 3 = 8 + 2 = 10\"। क्या ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "Nothing; the answer 10 is right",
+        "hi": "कुछ नहीं; उत्तर 10 सही है"
+       },
+       {
+        "en": "5 + 3 is not equal to 8 + 2",
+        "hi": "5 + 3, 8 + 2 के बराबर नहीं है"
+       },
+       {
+        "en": "He should have multiplied",
+        "hi": "उसे गुणा करना था"
+       },
+       {
+        "en": "The answer should be 8",
+        "hi": "उत्तर 8 होना चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The answer is right, but the first = joins 8 and 10.",
+        "hi": "उत्तर सही है, पर पहला = 8 और 10 को जोड़ता है।"
+       },
+       {
+        "en": "Right. Each = must join equal values; 8 is not 10.",
+        "hi": "सही। हर = बराबर मानों को जोड़ता है; 8, 10 नहीं है।"
+       },
+       {
+        "en": "The question asks for addition.",
+        "hi": "सवाल जोड़ का है।"
+       },
+       {
+        "en": "5 + 3 + 2 is 10.",
+        "hi": "5 + 3 + 2 = 10 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q011",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which expression does NOT have the same value as the others?",
+       "hi": "किस expression का मान बाक़ियों जैसा नहीं है?"
+      },
+      "options": [
+       {
+        "en": "3 × 8",
+        "hi": "3 × 8"
+       },
+       {
+        "en": "30 − 6",
+        "hi": "30 − 6"
+       },
+       {
+        "en": "7 + 5",
+        "hi": "7 + 5"
+       },
+       {
+        "en": "48 ÷ 2",
+        "hi": "48 ÷ 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "This is 24.",
+        "hi": "यह 24 है।"
+       },
+       {
+        "en": "This is 24.",
+        "hi": "यह 24 है।"
+       },
+       {
+        "en": "Right. 7 + 5 = 12; the others are 24.",
+        "hi": "सही। 7 + 5 = 12; बाक़ी 24 हैं।"
+       },
+       {
+        "en": "This is 24.",
+        "hi": "यह 24 है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Comparing expressions without computing",
+    "hi": "बिना हल किए expression की तुलना"
+   },
+   "short": {
+    "en": "Comparing expressions",
+    "hi": "Expression की तुलना"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Decide which of two expressions is greater by looking at how the terms change.",
+     "hi": "पदों के बदलाव को देखकर तय करना कि दो expression में कौन बड़ा है।"
+    },
+    {
+     "en": "Use <, > and = between expressions.",
+     "hi": "Expression के बीच <, > और = लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "greater than",
+     "hi": "से बड़ा",
+     "gloss": {
+      "en": "shown by >: 9 > 4",
+      "hi": "> से दिखाते हैं: 9 > 4"
+     }
+    },
+    {
+     "en": "less than",
+     "hi": "से छोटा",
+     "gloss": {
+      "en": "shown by <: 4 < 9",
+      "hi": "< से दिखाते हैं: 4 < 9"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch02-q012",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: what is the value of 6 × 7?",
+       "hi": "पिछले टॉपिक से: 6 × 7 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "42",
+        "hi": "42"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 6 + 7.",
+        "hi": "यह 6 + 7 है।"
+       },
+       {
+        "en": "That is 6 × 8.",
+        "hi": "यह 6 × 8 है।"
+       },
+       {
+        "en": "That is 6 × 6.",
+        "hi": "यह 6 × 6 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Riya has ₹1,023 in her bank and gets ₹125 as a gift. Zoya has ₹1,022 and gets ₹128. Riya says, \"I don't need to add to know who has more.\"",
+      "hi": "रिया के बैंक में ₹1,023 हैं और उसे ₹125 तोहफ़े में मिलते हैं। ज़ोया के पास ₹1,022 हैं और उसे ₹128 मिलते हैं। रिया कहती है, \"किसके पास ज़्यादा है, यह जानने के लिए मुझे जोड़ना नहीं पड़ेगा।\""
+     },
+     "question": {
+      "en": "How can she tell without adding?",
+      "hi": "वह बिना जोड़े कैसे बता सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Watch the terms change",
+      "hi": "पदों का बदलना देखो"
+     },
+     "plain": {
+      "en": "To compare two sums, match their terms. If one term goes down a little and the other goes up more, the sum goes up. For differences, if both numbers go up by the same amount, the difference stays the same.",
+      "hi": "दो जोड़ों की तुलना के लिए उनके पद मिलाओ। अगर एक पद थोड़ा घटे और दूसरा ज़्यादा बढ़े, तो जोड़ बढ़ता है। अंतर में, अगर दोनों संख्याएँ एक जितनी बढ़ें, तो अंतर वही रहता है।"
+     },
+     "body": [
+      {
+       "en": "1023 + 125 and 1022 + 128: the first term is 1 less, the second is 3 more. Overall, 2 more. So 1023 + 125 < 1022 + 128.",
+       "hi": "1023 + 125 और 1022 + 128: पहला पद 1 कम, दूसरा 3 ज़्यादा। कुल मिलाकर 2 ज़्यादा। तो 1023 + 125 < 1022 + 128।"
+      },
+      {
+       "en": "87 − 23 and 88 − 24: both numbers are 1 more, so the gap between them is the same: 87 − 23 = 88 − 24.",
+       "hi": "87 − 23 और 88 − 24: दोनों संख्याएँ 1 ज़्यादा, तो उनके बीच का फ़ासला वही: 87 − 23 = 88 − 24।"
+      },
+      {
+       "en": "In a difference, taking away more makes the value smaller: 50 − 18 < 50 − 15.",
+       "hi": "अंतर में ज़्यादा घटाने से मान छोटा होता है: 50 − 18 < 50 − 15।"
+      },
+      {
+       "en": "For products, a bigger factor gives a bigger product when the other factor stays the same: 23 × 15 < 23 × 16.",
+       "hi": "गुणा में, दूसरा गुणनखंड वही रहे तो बड़े गुणनखंड से बड़ा गुणनफल मिलता है: 23 × 15 < 23 × 16।"
+      }
+     ],
+     "board": {
+      "en": "Expressions can be compared by reasoning about how their terms differ, without finding their values.",
+      "hi": "पदों के फ़र्क़ पर सोचकर, बिना मान निकाले, expression की तुलना हो सकती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Compare expressions without working them out",
+      "hi": "बिना हल किए expression मिलाओ"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m2bgr{animation:m2bgk 4s ease-in-out infinite}@keyframes m2bgk{0%,30%{opacity:.15}55%,100%{opacity:1}}.m2bpu{animation:m2bpuk 2.0s ease-in-out infinite}@keyframes m2bpuk{0%,100%{opacity:1}50%{opacity:.45}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"56\" y=\"65\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1023 + 125</text><rect x=\"110\" y=\"50\" width=\"107.4\" height=\"22\" fill=\"#0F766E\"/><rect x=\"217.4\" y=\"50\" width=\"13.1\" height=\"22\" fill=\"#E8702A\"/><text x=\"56\" y=\"101\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1022 + 128</text><rect x=\"110\" y=\"86\" width=\"107.3\" height=\"22\" fill=\"#0F766E\"/><rect x=\"217.3\" y=\"86\" width=\"13.4\" height=\"22\" fill=\"#E8702A\"/><text data-t=\"k4\" x=\"150\" y=\"132\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k5\" x=\"250\" y=\"132\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m2bgr\"><rect x=\"227.8\" y=\"84\" width=\"6\" height=\"26\" fill=\"#B42318\" class=\"m2bpu\"/></g><text data-t=\"k6\" x=\"180\" y=\"160\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"132\" y=\"186\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">1023 + 125 &lt; 1022 + 128</text><text data-t=\"k8\" x=\"300\" y=\"186\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"204\" width=\"336\" height=\"88\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k9\" x=\"180\" y=\"226\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"180\" y=\"250\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text x=\"180\" y=\"278\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">87 − 23 = 88 − 24</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Compare term by term, no full sums",
+       "hi": "पद-पद मिलाओ, पूरा जोड़ नहीं"
+      },
+      "k4": {
+       "en": "1 less",
+       "hi": "1 कम"
+      },
+      "k5": {
+       "en": "3 more",
+       "hi": "3 ज़्यादा"
+      },
+      "k6": {
+       "en": "The second sum is greater than the first by 2",
+       "hi": "दूसरा जोड़ पहले से 2 बड़ा है"
+      },
+      "k8": {
+       "en": "(less than)",
+       "hi": "(से छोटा)"
+      },
+      "k9": {
+       "en": "Subtraction: 87 − 23 and 88 − 24",
+       "hi": "घटाना: 87 − 23 और 88 − 24"
+      },
+      "k10": {
+       "en": "both numbers 1 more: the gap stays the same",
+       "hi": "दोनों संख्याएँ 1 ज़्यादा: फ़ासला वही"
+      }
+     },
+     "caption": {
+      "en": "In 1022 + 128 the first term is 1 less but the second is 3 more, so the second sum is greater by 2. For a difference, adding the same to both numbers keeps the gap.",
+      "hi": "1022 + 128 में पहला पद 1 कम है पर दूसरा 3 ज़्यादा, इसलिए दूसरा जोड़ 2 ज़्यादा है। घटाने में दोनों संख्याओं में एक जैसा जोड़ने से फ़ासला वही रहता है।"
+     },
+     "alt": {
+      "en": "Two long bars, one for 1023 + 125 and one for 1022 + 128. Labels show the teal first part is 1 less in the second bar and the orange second part is 3 more. A red mark at the end of the second bar pulses: it sticks out by 2. Statement: 1023 + 125 < 1022 + 128. Below, a box: 87 − 23 and 88 − 24; both numbers are 1 more, so the gap stays the same: 87 − 23 = 88 − 24.",
+      "hi": "दो लंबी पट्टियाँ, एक 1023 + 125 की और एक 1022 + 128 की। लेबल बताते हैं कि दूसरी पट्टी में हरा पहला हिस्सा 1 कम और नारंगी दूसरा हिस्सा 3 ज़्यादा है। दूसरी पट्टी के सिरे पर लाल निशान चमकता है: यह 2 आगे निकलती है। बात: 1023 + 125 < 1022 + 128। नीचे बॉक्स: 87 − 23 और 88 − 24; दोनों संख्याएँ 1 ज़्यादा, तो फ़ासला वही: 87 − 23 = 88 − 24।"
+     },
+     "notice": [
+      {
+       "en": "Look at how each term changes, not at the full totals.",
+       "hi": "पूरे जोड़ नहीं, हर पद का बदलाव देखो।"
+      },
+      {
+       "en": "In subtraction, if both numbers grow by the same amount, the difference does not change.",
+       "hi": "घटाने में दोनों संख्याएँ एक जितनी बढ़ें तो अंतर नहीं बदलता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Fill in <, > or =: 245 + 68 ___ 248 + 63, without adding.",
+      "hi": "<, > या = भरो: 245 + 68 ___ 248 + 63, बिना जोड़े।"
+     },
+     "steps": [
+      {
+       "en": "First terms: 248 is 3 more than 245.",
+       "hi": "पहले पद: 248, 245 से 3 ज़्यादा है।"
+      },
+      {
+       "en": "Second terms: 63 is 5 less than 68.",
+       "hi": "दूसरे पद: 63, 68 से 5 कम है।"
+      },
+      {
+       "en": "The right side is 3 more and 5 less, so 2 less overall. The left side is greater.",
+       "hi": "दायाँ भाग 3 ज़्यादा और 5 कम, यानी कुल 2 कम। बायाँ भाग बड़ा है।"
+      }
+     ],
+     "answer": {
+      "en": "245 + 68 > 248 + 63 (check: 313 > 311).",
+      "hi": "245 + 68 > 248 + 63 (जाँच: 313 > 311)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Fill in <, > or =: 96 − 37 ___ 100 − 41, without subtracting.",
+       "hi": "<, > या = भरो: 96 − 37 ___ 100 − 41, बिना घटाए।"
+      },
+      "shown": [
+       {
+        "en": "From 96 to 100 is 4 more; from 37 to 41 is also 4 more.",
+        "hi": "96 से 100 तक 4 ज़्यादा; 37 से 41 तक भी 4 ज़्यादा।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch02-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Both numbers grew by 4. So the sign is…",
+        "hi": "दोनों संख्याएँ 4 बढ़ीं। तो निशान है…"
+       },
+       "options": [
+        {
+         "en": "=",
+         "hi": "="
+        },
+        {
+         "en": "<",
+         "hi": "<"
+        },
+        {
+         "en": ">",
+         "hi": ">"
+        },
+        {
+         "en": "We must subtract to know",
+         "hi": "जानने के लिए घटाना ही पड़ेगा"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. The gap stays the same: both are 59.",
+         "hi": "सही। फ़ासला वही रहता है: दोनों 59 हैं।"
+        },
+        {
+         "en": "Adding the same to both numbers does not change a difference.",
+         "hi": "दोनों संख्याओं में बराबर जोड़ने से अंतर नहीं बदलता।"
+        },
+        {
+         "en": "Adding the same to both numbers does not change a difference.",
+         "hi": "दोनों संख्याओं में बराबर जोड़ने से अंतर नहीं बदलता।"
+        },
+        {
+         "en": "Not here: the changes tell us.",
+         "hi": "यहाँ नहीं: बदलाव ही बता देते हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch02-compare",
+     "before": {
+      "en": "Guess which side is more before you weigh: 67 + 19 or 67 + 25. Reason from what changed, not by adding.",
+      "hi": "तौलने से पहले अंदाज़ा लगाओ कि कौन-सी ओर ज़्यादा है: 67 + 19 या 67 + 25। जोड़कर नहीं, बदलाव देखकर सोचो।"
+     },
+     "after": {
+      "en": "Both start with 67 and 25 is more than 19, so 67 + 19 < 67 + 25. In 83 − 27 and 83 − 31, taking away less leaves more.",
+      "hi": "दोनों 67 से शुरू होते हैं और 25, 19 से ज़्यादा है, इसलिए 67 + 19 < 67 + 25। 83 − 27 और 83 − 31 में कम घटाने पर ज़्यादा बचता है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch02-q014",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which is true, without working out the values?",
+       "hi": "बिना मान निकाले, कौन-सा सही है?"
+      },
+      "options": [
+       {
+        "en": "58 − 19 < 58 − 21",
+        "hi": "58 − 19 < 58 − 21"
+       },
+       {
+        "en": "58 − 19 > 58 − 21",
+        "hi": "58 − 19 > 58 − 21"
+       },
+       {
+        "en": "58 − 19 = 58 − 21",
+        "hi": "58 − 19 = 58 − 21"
+       },
+       {
+        "en": "58 + 19 < 58 + 21",
+        "hi": "58 + 19 < 58 + 21"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Taking away 21 leaves less than taking away 19.",
+        "hi": "21 घटाने से 19 घटाने से कम बचता है।"
+       },
+       {
+        "en": "Right. Taking away less leaves more.",
+        "hi": "सही। कम घटाने से ज़्यादा बचता है।"
+       },
+       {
+        "en": "Different amounts are taken away.",
+        "hi": "अलग-अलग रक़म घटाई गई है।"
+       },
+       {
+        "en": "This is true too, but it is about sums, not the pair asked.",
+        "hi": "यह भी सही है, पर यह जोड़ की बात है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Same starting number: which one takes away more?",
+      "hi": "शुरुआत की संख्या एक: कौन ज़्यादा घटाता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "87 − 23 and 88 − 24 cannot be equal, because both numbers changed.",
+      "hi": "87 − 23 और 88 − 24 बराबर नहीं हो सकते, क्योंकि दोनों संख्याएँ बदल गईं।"
+     },
+     "right": {
+      "en": "They are equal: both numbers went up by 1, so the gap did not change.",
+      "hi": "ये बराबर हैं: दोनों संख्याएँ 1 बढ़ीं, तो फ़ासला नहीं बदला।"
+     },
+     "why": {
+      "en": "Think of two children's ages: a year later both are 1 older, but the age gap is the same.",
+      "hi": "दो बच्चों की उम्र सोचो: एक साल बाद दोनों 1 साल बड़े, पर उम्र का फ़र्क़ वही।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Compare term by term before working anything out.",
+       "hi": "कुछ हल करने से पहले पद-पद मिलाओ।"
+      },
+      {
+       "en": "In a sum, add up the changes of the terms.",
+       "hi": "जोड़ में पदों के बदलाव जोड़ो।"
+      },
+      {
+       "en": "In a difference, the same change to both numbers keeps the value.",
+       "hi": "अंतर में दोनों संख्याओं का बराबर बदलाव मान को वही रखता है।"
+      },
+      {
+       "en": "Use <, > or = to show the result.",
+       "hi": "नतीजा दिखाने के लिए <, > या = लगाओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Zoya's first amount is ₹1 less but her gift is ₹3 more, so she has ₹2 more. Riya was right: comparing term by term was enough.",
+      "hi": "ज़ोया की पहली रक़म ₹1 कम है पर तोहफ़ा ₹3 ज़्यादा, इसलिए उसके पास ₹2 ज़्यादा हैं। रिया सही थी: पद-पद मिलाना काफ़ी था।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch02-q015",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does the sign < mean?",
+       "hi": "< का निशान क्या बताता है?"
+      },
+      "options": [
+       {
+        "en": "Greater than",
+        "hi": "से बड़ा"
+       },
+       {
+        "en": "Equal to",
+        "hi": "बराबर"
+       },
+       {
+        "en": "Less than",
+        "hi": "से छोटा"
+       },
+       {
+        "en": "Add",
+        "hi": "जोड़ो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is >.",
+        "hi": "वह > है।"
+       },
+       {
+        "en": "That is =.",
+        "hi": "वह = है।"
+       },
+       {
+        "en": "Right: 3 < 8.",
+        "hi": "सही: 3 < 8।"
+       },
+       {
+        "en": "That is +.",
+        "hi": "वह + है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill in: 345 + 72 ___ 344 + 72",
+       "hi": "भरो: 345 + 72 ___ 344 + 72"
+      },
+      "options": [
+       {
+        "en": "<",
+        "hi": "<"
+       },
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": ">",
+        "hi": ">"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "345 is more than 344.",
+        "hi": "345, 344 से ज़्यादा है।"
+       },
+       {
+        "en": "The first terms differ.",
+        "hi": "पहले पद अलग हैं।"
+       },
+       {
+        "en": "We can tell from the terms.",
+        "hi": "पदों से पता चलता है।"
+       },
+       {
+        "en": "Right. The first term is 1 more, the second is the same.",
+        "hi": "सही। पहला पद 1 ज़्यादा, दूसरा वही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill in: 63 − 28 ___ 65 − 30",
+       "hi": "भरो: 63 − 28 ___ 65 − 30"
+      },
+      "options": [
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": ">",
+        "hi": ">"
+       },
+       {
+        "en": "<",
+        "hi": "<"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Both numbers grew by 2.",
+        "hi": "सही। दोनों संख्याएँ 2 बढ़ीं।"
+       },
+       {
+        "en": "Same change to both keeps the difference.",
+        "hi": "दोनों में बराबर बदलाव, अंतर वही।"
+       },
+       {
+        "en": "Same change to both keeps the difference.",
+        "hi": "दोनों में बराबर बदलाव, अंतर वही।"
+       },
+       {
+        "en": "We can tell from the changes.",
+        "hi": "बदलाव से पता चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill in: 23 × 15 ___ 23 × 16",
+       "hi": "भरो: 23 × 15 ___ 23 × 16"
+      },
+      "options": [
+       {
+        "en": ">",
+        "hi": ">"
+       },
+       {
+        "en": "<",
+        "hi": "<"
+       },
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "15 lots is fewer than 16 lots.",
+        "hi": "15 गुना, 16 गुना से कम है।"
+       },
+       {
+        "en": "Right. 16 lots of 23 is one more 23.",
+        "hi": "सही। 23 के 16 गुना में एक 23 और है।"
+       },
+       {
+        "en": "The factors differ.",
+        "hi": "गुणनखंड अलग हैं।"
+       },
+       {
+        "en": "The other factor is the same, so we can tell.",
+        "hi": "दूसरा गुणनखंड वही है, तो पता चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill in: 500 − 199 ___ 500 − 201",
+       "hi": "भरो: 500 − 199 ___ 500 − 201"
+      },
+      "options": [
+       {
+        "en": "<",
+        "hi": "<"
+       },
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": ">",
+        "hi": ">"
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "199 is less than 201, so less is taken away.",
+        "hi": "199, 201 से कम है, तो कम घटा।"
+       },
+       {
+        "en": "Different amounts are taken away.",
+        "hi": "अलग रक़म घटी।"
+       },
+       {
+        "en": "Right. Taking away less leaves more.",
+        "hi": "सही। कम घटाने से ज़्यादा बचता है।"
+       },
+       {
+        "en": "Same starting number: we can tell.",
+        "hi": "शुरुआत की संख्या एक: पता चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which change keeps the value of 74 − 30 the same?",
+       "hi": "कौन-सा बदलाव 74 − 30 का मान वही रखता है?"
+      },
+      "options": [
+       {
+        "en": "Add 5 to 74 only",
+        "hi": "सिर्फ़ 74 में 5 जोड़ो"
+       },
+       {
+        "en": "Add 5 to 30 only",
+        "hi": "सिर्फ़ 30 में 5 जोड़ो"
+       },
+       {
+        "en": "Add 5 to 74, take 5 from 30",
+        "hi": "74 में 5 जोड़ो, 30 से 5 घटाओ"
+       },
+       {
+        "en": "Add 5 to both numbers",
+        "hi": "दोनों संख्याओं में 5 जोड़ो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That makes the value 5 more.",
+        "hi": "इससे मान 5 बढ़ जाएगा।"
+       },
+       {
+        "en": "That makes the value 5 less.",
+        "hi": "इससे मान 5 घट जाएगा।"
+       },
+       {
+        "en": "That makes the value 10 more.",
+        "hi": "इससे मान 10 बढ़ जाएगा।"
+       },
+       {
+        "en": "Right: 79 − 35 is still 44.",
+        "hi": "सही: 79 − 35 अब भी 44 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ana says 1,000 − 375 = 999 − 374. Kabir says it is easier to work out the right side. Who is right?",
+       "hi": "आना कहती है 1,000 − 375 = 999 − 374। कबीर कहता है दाईं तरफ़ हल करना आसान है। कौन सही है?"
+      },
+      "options": [
+       {
+        "en": "Both: they are equal, and 999 − 374 needs no borrowing",
+        "hi": "दोनों: ये बराबर हैं, और 999 − 374 में उधार नहीं लेना पड़ता"
+       },
+       {
+        "en": "Only Ana",
+        "hi": "सिर्फ़ आना"
+       },
+       {
+        "en": "Only Kabir",
+        "hi": "सिर्फ़ कबीर"
+       },
+       {
+        "en": "Neither",
+        "hi": "कोई नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Both are 625.",
+        "hi": "सही। दोनों 625 हैं।"
+       },
+       {
+        "en": "Kabir is right too: no borrowing from 999.",
+        "hi": "कबीर भी सही है: 999 से उधार नहीं लेना पड़ता।"
+       },
+       {
+        "en": "Ana is right too: both numbers went down by 1.",
+        "hi": "आना भी सही है: दोनों संख्याएँ 1 घटीं।"
+       },
+       {
+        "en": "Both are correct.",
+        "hi": "दोनों सही हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q022",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which pair is NOT equal?",
+       "hi": "कौन-सी जोड़ी बराबर नहीं है?"
+      },
+      "options": [
+       {
+        "en": "40 + 25 and 41 + 24",
+        "hi": "40 + 25 और 41 + 24"
+       },
+       {
+        "en": "40 + 25 and 41 + 26",
+        "hi": "40 + 25 और 41 + 26"
+       },
+       {
+        "en": "40 − 25 and 41 − 26",
+        "hi": "40 − 25 और 41 − 26"
+       },
+       {
+        "en": "40 + 25 and 25 + 40",
+        "hi": "40 + 25 और 25 + 40"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Equal: 1 more and 1 less.",
+        "hi": "बराबर: 1 ज़्यादा और 1 कम।"
+       },
+       {
+        "en": "Right. Both terms grew, so the sum grew by 2.",
+        "hi": "सही। दोनों पद बढ़े, तो जोड़ 2 बढ़ा।"
+       },
+       {
+        "en": "Equal: both numbers grew by 1.",
+        "hi": "बराबर: दोनों संख्याएँ 1 बढ़ीं।"
+       },
+       {
+        "en": "Equal: the order of adding does not matter.",
+        "hi": "बराबर: जोड़ने का क्रम मायने नहीं रखता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Terms, brackets and the order of operations",
+    "hi": "पद, bracket और क्रियाओं का क्रम"
+   },
+   "short": {
+    "en": "Terms and brackets",
+    "hi": "पद और bracket"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Split an expression into terms and evaluate it: brackets first, then × and ÷ inside terms, then + and −.",
+     "hi": "Expression को पदों में बाँटकर हल करना: पहले bracket, फिर पदों के अंदर × और ÷, फिर + और −।"
+    },
+    {
+     "en": "Write an expression with brackets for a situation.",
+     "hi": "किसी स्थिति के लिए bracket वाला expression लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "term",
+     "hi": "पद",
+     "gloss": {
+      "en": "a part of an expression joined to the rest by + or −; in 30 + 5 × 4 − 6 the terms are 30, 5 × 4 and −6",
+      "hi": "expression का वह हिस्सा जो + या − से बाक़ी से जुड़ा हो; 30 + 5 × 4 − 6 में पद हैं 30, 5 × 4 और −6"
+     }
+    },
+    {
+     "en": "bracket",
+     "hi": "bracket",
+     "gloss": {
+      "en": "( ) around a part that is worked out first",
+      "hi": "किसी हिस्से के चारों ओर ( ), जिसे पहले हल करते हैं। हिंदी किताब में: कोष्ठक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch02-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: fill in 72 + 18 ___ 70 + 20",
+       "hi": "पिछले टॉपिक से: भरो 72 + 18 ___ 70 + 20"
+      },
+      "options": [
+       {
+        "en": ">",
+        "hi": ">"
+       },
+       {
+        "en": "<",
+        "hi": "<"
+       },
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": "Cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The changes cancel.",
+        "hi": "बदलाव एक-दूसरे को काट देते हैं।"
+       },
+       {
+        "en": "The changes cancel.",
+        "hi": "बदलाव एक-दूसरे को काट देते हैं।"
+       },
+       {
+        "en": "Right: 2 less and 2 more.",
+        "hi": "सही: 2 कम और 2 ज़्यादा।"
+       },
+       {
+        "en": "The changes tell us.",
+        "hi": "बदलाव बताते हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Arjun had ₹50. He bought 3 pens, each costing ₹4 for the pen and ₹6 for a refill pack. He wrote 50 − 3 × 4 + 6 for what is left, and got ₹44. The shopkeeper says he has only ₹20 left.",
+      "hi": "अर्जुन के पास ₹50 थे। उसने 3 पेन लिए, हर एक में पेन ₹4 का और रिफ़िल का पैकेट ₹6 का। बचे पैसों के लिए उसने लिखा 50 − 3 × 4 + 6 और ₹44 पाया। दुकानदार कहता है कि उसके पास सिर्फ़ ₹20 बचे हैं।"
+     },
+     "question": {
+      "en": "Who is right, and what went wrong in Arjun's expression?",
+      "hi": "कौन सही है, और अर्जुन के expression में क्या ग़लत हुआ?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Terms first, brackets before everything",
+      "hi": "पहले पद, bracket सबसे पहले"
+     },
+     "plain": {
+      "en": "An expression is made of terms joined by + and −. A term may contain × or ÷, and those are done inside the term first. A bracket ( ) groups a part that must be worked out before anything else.",
+      "hi": "Expression, + और − से जुड़े पदों से बनता है। किसी पद में × या ÷ हो सकता है, और वह पद के अंदर पहले होता है। Bracket ( ) एक हिस्से को जोड़कर रखता है जिसे सबसे पहले हल करना है।"
+     },
+     "body": [
+      {
+       "en": "In 30 + 5 × 4 − 6 the terms are 30, 5 × 4 and −6. Work out each term: 30 + 20 − 6 = 44.",
+       "hi": "30 + 5 × 4 − 6 में पद हैं 30, 5 × 4 और −6। हर पद हल करो: 30 + 20 − 6 = 44।"
+      },
+      {
+       "en": "A minus sign belongs to the term after it: the third term is −6, not 6.",
+       "hi": "घटाने का निशान अपने बाद वाले पद का होता है: तीसरा पद −6 है, 6 नहीं।"
+      },
+      {
+       "en": "Brackets change the terms: 3 × (4 + 6) is one term worth 30, while 3 × 4 + 6 is two terms, 12 and 6.",
+       "hi": "Bracket पद बदल देते हैं: 3 × (4 + 6) एक पद है जिसका मान 30 है, जबकि 3 × 4 + 6 दो पद हैं, 12 और 6।"
+      },
+      {
+       "en": "Arjun's cost for one pen and refill is 4 + 6, and 3 of them is 3 × (4 + 6). What is left is 50 − 3 × (4 + 6).",
+       "hi": "अर्जुन के एक पेन और रिफ़िल की क़ीमत 4 + 6 है, और 3 की 3 × (4 + 6)। बचे पैसे हैं 50 − 3 × (4 + 6)।"
+      }
+     ],
+     "board": {
+      "en": "Order of evaluation: brackets first; then × and ÷ within each term; then add and subtract the terms.",
+      "hi": "हल करने का क्रम: पहले bracket; फिर हर पद में × और ÷; फिर पदों को जोड़ो-घटाओ।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Brackets, terms and the order of steps",
+      "hi": "Bracket, पद और स्टेप का क्रम"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m2cs0{animation:m2cq0 7s ease-in-out infinite}@keyframes m2cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m2cs1{animation:m2cq1 7s ease-in-out infinite}@keyframes m2cq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m2cs2{animation:m2cq2 7s ease-in-out infinite}@keyframes m2cq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m2cs3{animation:m2cq3 7s ease-in-out infinite}@keyframes m2cq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect class=\"m2cs0\" x=\"20\" y=\"38\" width=\"150\" height=\"32\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"95\" y=\"60\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs0\">50 − 3 × (4 + 6)</text><text data-t=\"k3\" x=\"264\" y=\"58\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs0\"/><rect class=\"m2cs1\" x=\"20\" y=\"82\" width=\"150\" height=\"32\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text x=\"95\" y=\"104\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs1\">50 − 3 × 10</text><text data-t=\"k5\" x=\"264\" y=\"102\" font-size=\"12\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs1\"/><text x=\"95\" y=\"78\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\">↓</text><rect class=\"m2cs2\" x=\"20\" y=\"126\" width=\"150\" height=\"32\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text x=\"95\" y=\"148\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs2\">50 − 30</text><text data-t=\"k8\" x=\"264\" y=\"146\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs2\"/><text x=\"95\" y=\"122\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\">↓</text><rect class=\"m2cs3\" x=\"20\" y=\"170\" width=\"150\" height=\"32\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/><text x=\"95\" y=\"192\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs3\">20</text><text data-t=\"k11\" x=\"264\" y=\"190\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2cs3\"/><text x=\"95\" y=\"166\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\">↓</text><rect x=\"12\" y=\"222\" width=\"336\" height=\"70\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k13\" x=\"180\" y=\"244\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"100\" y=\"272\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">30</text><text x=\"180\" y=\"272\" font-size=\"15\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">5 × 4</text><text x=\"260\" y=\"272\" font-size=\"15\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">− 6</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Work out the brackets, then ×, then −",
+       "hi": "पहले bracket, फिर ×, फिर −"
+      },
+      "k3": {
+       "en": "bracket first: 4 + 6 = 10",
+       "hi": "पहले bracket: 4 + 6 = 10"
+      },
+      "k5": {
+       "en": "then the term 3 × 10 = 30",
+       "hi": "फिर पद 3 × 10 = 30"
+      },
+      "k8": {
+       "en": "then take away",
+       "hi": "फिर घटाओ"
+      },
+      "k11": {
+       "en": "value",
+       "hi": "मान"
+      },
+      "k13": {
+       "en": "Terms of 30 + 5 × 4 − 6:",
+       "hi": "30 + 5 × 4 − 6 के पद:"
+      }
+     },
+     "caption": {
+      "en": "50 − 3 × (4 + 6) is worked out in steps: the bracket first, then the multiplication inside its term, then the subtraction. Its value is 20.",
+      "hi": "50 − 3 × (4 + 6) स्टेप में हल होता है: पहले bracket, फिर पद के अंदर का गुणा, फिर घटाना। इसका मान 20 है।"
+     },
+     "alt": {
+      "en": "Four boxes light up one below another: 50 − 3 × (4 + 6), then 50 − 3 × 10 (bracket first: 4 + 6 = 10), then 50 − 30 (the term 3 × 10 = 30), then 20 (the value). Below, the terms of 30 + 5 × 4 − 6 are shown apart in three colours: 30, 5 × 4 and − 6.",
+      "hi": "चार बॉक्स एक के नीचे एक जलते हैं: 50 − 3 × (4 + 6), फिर 50 − 3 × 10 (पहले bracket: 4 + 6 = 10), फिर 50 − 30 (पद 3 × 10 = 30), फिर 20 (मान)। नीचे, 30 + 5 × 4 − 6 के पद तीन रंगों में अलग दिखते हैं: 30, 5 × 4 और − 6।"
+     },
+     "notice": [
+      {
+       "en": "Terms are the parts joined by + and −; a term can hold a × inside it.",
+       "hi": "पद वे हिस्से हैं जो + और − से जुड़े हैं; एक पद के अंदर × हो सकता है।"
+      },
+      {
+       "en": "Each line has the same value as the line before it.",
+       "hi": "हर लाइन का मान पिछली लाइन जितना ही है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the value of 50 − 3 × (4 + 6).",
+      "hi": "50 − 3 × (4 + 6) का मान निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Bracket first: 4 + 6 = 10, so the expression is 50 − 3 × 10.",
+       "hi": "पहले bracket: 4 + 6 = 10, तो expression है 50 − 3 × 10।"
+      },
+      {
+       "en": "The terms are 50 and −3 × 10. Work out the second term: 3 × 10 = 30.",
+       "hi": "पद हैं 50 और −3 × 10। दूसरा पद हल करो: 3 × 10 = 30।"
+      },
+      {
+       "en": "Now subtract: 50 − 30 = 20.",
+       "hi": "अब घटाओ: 50 − 30 = 20।"
+      }
+     ],
+     "answer": {
+      "en": "20. The shopkeeper is right.",
+      "hi": "20। दुकानदार सही है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the value of 100 − 4 × (12 + 8).",
+       "hi": "100 − 4 × (12 + 8) का मान निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Bracket first: 12 + 8 = 20, so 100 − 4 × 20.",
+        "hi": "पहले bracket: 12 + 8 = 20, तो 100 − 4 × 20।"
+       },
+       {
+        "en": "The term 4 × 20 = 80.",
+        "hi": "पद 4 × 20 = 80।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch02-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the value is…",
+        "hi": "तो मान है…"
+       },
+       "options": [
+        {
+         "en": "1,920",
+         "hi": "1,920"
+        },
+        {
+         "en": "80",
+         "hi": "80"
+        },
+        {
+         "en": "400",
+         "hi": "400"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is (100 − 4) × 20; the − joins terms, it is not done first.",
+         "hi": "यह (100 − 4) × 20 है; − पदों को जोड़ता है, पहले नहीं होता।"
+        },
+        {
+         "en": "That is only the second term.",
+         "hi": "यह सिर्फ़ दूसरा पद है।"
+        },
+        {
+         "en": "That is 100 × 4.",
+         "hi": "यह 100 × 4 है।"
+        },
+        {
+         "en": "Right. 100 − 80 = 20.",
+         "hi": "सही। 100 − 80 = 20।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch02-steps-order",
+     "before": {
+      "en": "Work out 50 − 3 × (4 + 6) one operation at a time. Try the subtraction first and see what happens.",
+      "hi": "50 − 3 × (4 + 6) को एक-एक संक्रिया करके हल करो। पहले घटाना आज़माओ और देखो क्या होता है।"
+     },
+     "after": {
+      "en": "The lab stopped 50 − 3 because the bracket comes first: 4 + 6 = 10, then 3 × 10 = 30, then 50 − 30 = 20.",
+      "hi": "लैब ने 50 − 3 रोका क्योंकि पहले कोष्ठक आता है: 4 + 6 = 10, फिर 3 × 10 = 30, फिर 50 − 30 = 20।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch02-q025",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What are the terms of 18 − 2 × 5 + 7?",
+       "hi": "18 − 2 × 5 + 7 के पद कौन-से हैं?"
+      },
+      "options": [
+       {
+        "en": "18, −2 × 5 and 7",
+        "hi": "18, −2 × 5 और 7"
+       },
+       {
+        "en": "18, 2, 5 and 7",
+        "hi": "18, 2, 5 और 7"
+       },
+       {
+        "en": "18 − 2 and 5 + 7",
+        "hi": "18 − 2 और 5 + 7"
+       },
+       {
+        "en": "16 × 12",
+        "hi": "16 × 12"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. + and − split the terms; × stays inside a term.",
+        "hi": "सही। + और − पदों को अलग करते हैं; × पद के अंदर रहता है।"
+       },
+       {
+        "en": "× does not split a term.",
+        "hi": "× पद को अलग नहीं करता।"
+       },
+       {
+        "en": "The × joins 2 and 5 into one term.",
+        "hi": "× 2 और 5 को एक पद में जोड़ता है।"
+       },
+       {
+        "en": "That changes the expression.",
+        "hi": "इससे expression बदल जाता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Cut the expression at every + and −.",
+      "hi": "हर + और − पर expression को काटो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Work from left to right: 30 + 5 × 4 = 35 × 4 = 140.",
+      "hi": "बाएँ से दाएँ हल करो: 30 + 5 × 4 = 35 × 4 = 140।"
+     },
+     "right": {
+      "en": "5 × 4 is one term. 30 + 5 × 4 = 30 + 20 = 50.",
+      "hi": "5 × 4 एक पद है। 30 + 5 × 4 = 30 + 20 = 50।"
+     },
+     "why": {
+      "en": "+ separates terms, so 30 and 5 × 4 are separate. Work out each term before adding.",
+      "hi": "+ पदों को अलग करता है, तो 30 और 5 × 4 अलग हैं। जोड़ने से पहले हर पद हल करो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Terms are joined by + and −.",
+       "hi": "पद + और − से जुड़े होते हैं।"
+      },
+      {
+       "en": "A − sign belongs to the term after it.",
+       "hi": "− का निशान अपने बाद वाले पद का होता है।"
+      },
+      {
+       "en": "Brackets first, then × and ÷ inside terms, then + and −.",
+       "hi": "पहले bracket, फिर पदों में × और ÷, फिर + और −।"
+      },
+      {
+       "en": "Use brackets when a group must be worked out first.",
+       "hi": "जब किसी ग्रुप को पहले हल करना हो, तो bracket लगाओ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The shopkeeper is right. One pen with a refill costs 4 + 6, so Arjun needed brackets: 50 − 3 × (4 + 6) = 50 − 30 = 20. Without brackets he added the refill money back.",
+      "hi": "दुकानदार सही है। रिफ़िल के साथ एक पेन 4 + 6 का है, तो अर्जुन को bracket चाहिए था: 50 − 3 × (4 + 6) = 50 − 30 = 20। Bracket के बिना उसने रिफ़िल के पैसे वापस जोड़ दिए।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch02-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 30 + 5 × 4 − 6?",
+       "hi": "30 + 5 × 4 − 6 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "134",
+        "hi": "134"
+       },
+       {
+        "en": "44",
+        "hi": "44"
+       },
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That works left to right: (30 + 5) × 4 − 6.",
+        "hi": "यह बाएँ से दाएँ हल किया: (30 + 5) × 4 − 6।"
+       },
+       {
+        "en": "Right. 30 + 20 − 6 = 44.",
+        "hi": "सही। 30 + 20 − 6 = 44।"
+       },
+       {
+        "en": "The −6 is a term; 30 + 20 − 6 = 44.",
+        "hi": "−6 एक पद है; 30 + 20 − 6 = 44।"
+       },
+       {
+        "en": "You forgot the −6.",
+        "hi": "तुम −6 भूल गए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 7 × (8 − 3)?",
+       "hi": "7 × (8 − 3) का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "53",
+        "hi": "53"
+       },
+       {
+        "en": "52",
+        "hi": "52"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 7 × 8 − 3; do the bracket first.",
+        "hi": "यह 7 × 8 − 3 है; पहले bracket।"
+       },
+       {
+        "en": "7 × 5 = 35.",
+        "hi": "7 × 5 = 35।"
+       },
+       {
+        "en": "Right. 7 × 5 = 35.",
+        "hi": "सही। 7 × 5 = 35।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 40 − 12 ÷ 4?",
+       "hi": "40 − 12 ÷ 4 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "37",
+        "hi": "37"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is (40 − 12) ÷ 4; ÷ is inside the second term.",
+        "hi": "यह (40 − 12) ÷ 4 है; ÷ दूसरे पद के अंदर है।"
+       },
+       {
+        "en": "Divide 12 by 4 first: 40 − 3.",
+        "hi": "पहले 12 को 4 से भाग दो: 40 − 3।"
+       },
+       {
+        "en": "40 ÷ 4 is not a term here.",
+        "hi": "40 ÷ 4 यहाँ पद नहीं है।"
+       },
+       {
+        "en": "Right. 40 − 3 = 37.",
+        "hi": "सही। 40 − 3 = 37।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q029",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many terms does 6 × 3 + 15 ÷ 5 − 2 have?",
+       "hi": "6 × 3 + 15 ÷ 5 − 2 में कितने पद हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 6 × 3, 15 ÷ 5 and −2.",
+        "hi": "सही: 6 × 3, 15 ÷ 5 और −2।"
+       },
+       {
+        "en": "That counts the numbers, not the terms.",
+        "hi": "यह संख्याएँ गिनता है, पद नहीं।"
+       },
+       {
+        "en": "There are two + / − signs, so three terms.",
+        "hi": "दो + / − निशान हैं, तो तीन पद।"
+       },
+       {
+        "en": "× and ÷ do not split terms.",
+        "hi": "× और ÷ पदों को अलग नहीं करते।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Meher buys 2 notebooks at ₹35 and 1 pencil box at ₹50. Which expression gives the cost?",
+       "hi": "मेहर ₹35 वाली 2 कॉपियाँ और ₹50 का 1 पेंसिल बॉक्स लेती है। कौन-सा expression क़ीमत बताता है?"
+      },
+      "options": [
+       {
+        "en": "2 × (35 + 50)",
+        "hi": "2 × (35 + 50)"
+       },
+       {
+        "en": "2 × 35 + 50",
+        "hi": "2 × 35 + 50"
+       },
+       {
+        "en": "2 + 35 + 50",
+        "hi": "2 + 35 + 50"
+       },
+       {
+        "en": "(2 + 35) × 50",
+        "hi": "(2 + 35) × 50"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That buys 2 pencil boxes.",
+        "hi": "इसमें 2 पेंसिल बॉक्स आ जाते हैं।"
+       },
+       {
+        "en": "Right: 120.",
+        "hi": "सही: 120।"
+       },
+       {
+        "en": "The 2 notebooks must multiply ₹35.",
+        "hi": "2 कॉपियाँ ₹35 से गुणा होंगी।"
+       },
+       {
+        "en": "This does not match the shopping.",
+        "hi": "यह ख़रीदारी से मेल नहीं खाता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q031",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 25 − 4 × 3, what is the second term?",
+       "hi": "25 − 4 × 3 में दूसरा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−4 × 3",
+        "hi": "−4 × 3"
+       },
+       {
+        "en": "25 − 4",
+        "hi": "25 − 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4 × 3 is one term.",
+        "hi": "4 × 3 एक पद है।"
+       },
+       {
+        "en": "3 is part of the term 4 × 3.",
+        "hi": "3, पद 4 × 3 का हिस्सा है।"
+       },
+       {
+        "en": "Right. The − belongs to the term 4 × 3.",
+        "hi": "सही। − पद 4 × 3 का है।"
+       },
+       {
+        "en": "The − is a joining sign, not part of a term with 25.",
+        "hi": "− जोड़ने वाला निशान है, 25 के साथ का पद नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Where should brackets go so that 8 + 2 × 5 has the value 50?",
+       "hi": "8 + 2 × 5 का मान 50 हो, इसके लिए bracket कहाँ लगेंगे?"
+      },
+      "options": [
+       {
+        "en": "8 + (2 × 5)",
+        "hi": "8 + (2 × 5)"
+       },
+       {
+        "en": "No brackets needed",
+        "hi": "Bracket नहीं चाहिए"
+       },
+       {
+        "en": "(8) + 2 × (5)",
+        "hi": "(8) + 2 × (5)"
+       },
+       {
+        "en": "(8 + 2) × 5",
+        "hi": "(8 + 2) × 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "This is 18, the same as with no brackets.",
+        "hi": "यह 18 है, बिना bracket जैसा।"
+       },
+       {
+        "en": "Without brackets it is 18.",
+        "hi": "बिना bracket के 18 है।"
+       },
+       {
+        "en": "These brackets change nothing.",
+        "hi": "ये bracket कुछ नहीं बदलते।"
+       },
+       {
+        "en": "Right. 10 × 5 = 50.",
+        "hi": "सही। 10 × 5 = 50।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q033",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which expression has a different value from the others?",
+       "hi": "किस expression का मान बाक़ियों से अलग है?"
+      },
+      "options": [
+       {
+        "en": "(6 + 4) × 3",
+        "hi": "(6 + 4) × 3"
+       },
+       {
+        "en": "6 + 4 × 3",
+        "hi": "6 + 4 × 3"
+       },
+       {
+        "en": "6 + (4 × 3)",
+        "hi": "6 + (4 × 3)"
+       },
+       {
+        "en": "4 × 3 + 6",
+        "hi": "4 × 3 + 6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. This is 30; the others are 18.",
+        "hi": "सही। यह 30 है; बाक़ी 18 हैं।"
+       },
+       {
+        "en": "This is 6 + 12 = 18.",
+        "hi": "यह 6 + 12 = 18 है।"
+       },
+       {
+        "en": "This is 18.",
+        "hi": "यह 18 है।"
+       },
+       {
+        "en": "This is 18.",
+        "hi": "यह 18 है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Swapping and grouping terms",
+    "hi": "पदों की अदला-बदली और ग्रुप बनाना"
+   },
+   "short": {
+    "en": "Swapping terms",
+    "hi": "पदों की अदला-बदली"
+   },
+   "minutes": 12,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Swap and group terms of an expression, keeping each sign with its term, without changing the value.",
+     "hi": "हर निशान को उसके पद के साथ रखकर, बिना मान बदले, पदों की अदला-बदली और ग्रुप बनाना।"
+    },
+    {
+     "en": "Use swapping and grouping to work out sums quickly.",
+     "hi": "अदला-बदली और ग्रुप से जोड़ जल्दी हल करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "swapping",
+     "hi": "अदला-बदली",
+     "gloss": {
+      "en": "changing the order of the terms; with + and − terms the value does not change",
+      "hi": "पदों का क्रम बदलना; + और − वाले पदों में मान नहीं बदलता"
+     }
+    },
+    {
+     "en": "grouping",
+     "hi": "ग्रुप बनाना",
+     "gloss": {
+      "en": "putting terms together in brackets to add them first",
+      "hi": "पदों को bracket में साथ रखकर पहले जोड़ना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch02-q034",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "From the last topic: what are the terms of 40 − 9 + 6?",
+       "hi": "पिछले टॉपिक से: 40 − 9 + 6 के पद कौन-से हैं?"
+      },
+      "options": [
+       {
+        "en": "40, 9 and 6",
+        "hi": "40, 9 और 6"
+       },
+       {
+        "en": "40, −9 and 6",
+        "hi": "40, −9 और 6"
+       },
+       {
+        "en": "40 − 9 and 6",
+        "hi": "40 − 9 और 6"
+       },
+       {
+        "en": "31 and 6",
+        "hi": "31 और 6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The second term is −9: the sign belongs to it.",
+        "hi": "दूसरा पद −9 है: निशान उसका है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "− splits terms.",
+        "hi": "− पदों को अलग करता है।"
+       },
+       {
+        "en": "That works part of it out.",
+        "hi": "इसमें कुछ हिस्सा हल हो गया।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tara counts the people on a bus: 27 people were on it, 8 got off at one stop and 3 got on. She writes 27 − 8 + 3. Her friend Dev groups the last two as 8 + 3 = 11 and says 27 − 11 = 16 people are left.",
+      "hi": "तारा बस के लोगों को गिनती है: 27 लोग थे, एक स्टॉप पर 8 उतरे और 3 चढ़े। वह लिखती है 27 − 8 + 3। उसका दोस्त देव आख़िरी दो को 8 + 3 = 11 जोड़कर कहता है कि 27 − 11 = 16 लोग बचे।"
+     },
+     "question": {
+      "en": "Is Dev right? When can we change the order of terms or group them?",
+      "hi": "क्या देव सही है? पदों का क्रम कब बदल सकते हैं या ग्रुप कब बना सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Terms carry their signs",
+      "hi": "पद अपना निशान साथ रखते हैं"
+     },
+     "plain": {
+      "en": "Think of an expression with + and − as adding up its terms: 27 − 8 + 3 is 27 and −8 and +3 put together. We may put terms in any order and group any of them, as long as each sign stays with its own term.",
+      "hi": "+ और − वाले expression को उसके पदों का जोड़ समझो: 27 − 8 + 3 यानी 27, −8 और +3 एक साथ। पदों को किसी भी क्रम में रख सकते हैं और कोई भी ग्रुप बना सकते हैं, बस हर निशान अपने पद के साथ रहे।"
+     },
+     "body": [
+      {
+       "en": "Swap: 27 − 8 + 3 = 27 + 3 − 8 = 30 − 8 = 22.",
+       "hi": "अदला-बदली: 27 − 8 + 3 = 27 + 3 − 8 = 30 − 8 = 22।"
+      },
+      {
+       "en": "Dev grouped −8 and +3 as if both were taken away. The terms −8 and +3 together are −5, so 27 − 5 = 22.",
+       "hi": "देव ने −8 और +3 को ऐसे जोड़ा जैसे दोनों घटते हों। पद −8 और +3 मिलकर −5 हैं, तो 27 − 5 = 22।"
+      },
+      {
+       "en": "Group to make round numbers: 43 + 89 − 13 + 11 = (43 − 13) + (89 + 11) = 30 + 100 = 130.",
+       "hi": "Round संख्या बनाने के लिए ग्रुप: 43 + 89 − 13 + 11 = (43 − 13) + (89 + 11) = 30 + 100 = 130।"
+      },
+      {
+       "en": "If two terms are taken away, group them as one bigger take-away: 76 − 25 − 15 = 76 − (25 + 15) = 36.",
+       "hi": "अगर दो पद घटते हैं, तो उन्हें एक बड़े घटाने में जोड़ो: 76 − 25 − 15 = 76 − (25 + 15) = 36।"
+      }
+     ],
+     "board": {
+      "en": "In a sum of terms, the terms may be swapped and grouped in any way without changing the value, provided each term keeps its sign.",
+      "hi": "पदों के जोड़ में पदों की अदला-बदली और ग्रुप किसी भी तरह हो सकता है, मान नहीं बदलता, बशर्ते हर पद अपना निशान रखे।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Swap and group terms",
+      "hi": "पदों की अदला-बदली और ग्रुप"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m2dsw1{animation:m2da1 5s ease-in-out infinite}@keyframes m2da1{0%,25%{transform:translate(0,0)}55%,100%{transform:translate(90px,0)}}.m2dsw2{animation:m2da2 5s ease-in-out infinite}@keyframes m2da2{0%,25%{transform:translate(0,0)}55%,100%{transform:translate(-90px,0)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g><rect x=\"34\" y=\"48\" width=\"72\" height=\"34\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><text x=\"70\" y=\"70\" font-size=\"16\" font-weight=\"bold\" fill=\"#0F766E\" text-anchor=\"middle\">27</text></g><g class=\"m2dsw1\"><rect x=\"124\" y=\"48\" width=\"72\" height=\"34\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#B42318\" stroke-width=\"2\"/><text x=\"160\" y=\"70\" font-size=\"16\" font-weight=\"bold\" fill=\"#B42318\" text-anchor=\"middle\">− 8</text></g><g class=\"m2dsw2\"><rect x=\"214\" y=\"48\" width=\"72\" height=\"34\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"250\" y=\"70\" font-size=\"16\" font-weight=\"bold\" fill=\"#E8702A\" text-anchor=\"middle\">+ 3</text></g><text x=\"320\" y=\"70\" font-size=\"16\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">= 22</text><text data-t=\"k3\" x=\"180\" y=\"110\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"128\" width=\"336\" height=\"76\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\"/><text data-t=\"k4\" x=\"180\" y=\"150\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k5\" x=\"180\" y=\"174\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k6\" x=\"180\" y=\"194\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"214\" width=\"336\" height=\"78\" rx=\"10\" fill=\"#E4F3EA\" stroke=\"#0F766E\"/><text data-t=\"k7\" x=\"180\" y=\"236\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"262\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">43 + 89 − 13 + 11</text><text x=\"180\" y=\"284\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">= (43 − 13) + (89 + 11) = 30 + 100</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Swapping terms: the sign travels with it",
+       "hi": "पदों की अदला-बदली: निशान साथ चलता है"
+      },
+      "k3": {
+       "en": "terms: 27, −8, +3 in any order",
+       "hi": "पद: 27, −8, +3 किसी भी क्रम में"
+      },
+      "k4": {
+       "en": "Wrong: 27 − 8 + 3 = 27 − 11",
+       "hi": "ग़लत: 27 − 8 + 3 = 27 − 11"
+      },
+      "k5": {
+       "en": "the + 3 is added, not taken away",
+       "hi": "+ 3 जुड़ता है, घटता नहीं"
+      },
+      "k6": {
+       "en": "27 − 8 + 3 = 22, not 16",
+       "hi": "27 − 8 + 3 = 22 है, 16 नहीं"
+      },
+      "k7": {
+       "en": "Grouping to make round numbers:",
+       "hi": "Round संख्या बनाने के लिए ग्रुप:"
+      }
+     },
+     "caption": {
+      "en": "The terms of 27 − 8 + 3 are 27, −8 and +3. They can be swapped as long as each sign moves with its term; the value stays 22.",
+      "hi": "27 − 8 + 3 के पद हैं 27, −8 और +3। हर निशान अपने पद के साथ चले तो इनकी जगह बदल सकते हैं; मान 22 ही रहता है।"
+     },
+     "alt": {
+      "en": "Three cards: 27, − 8 and + 3, with the result 22. The − 8 and + 3 cards slide past each other and swap places, carrying their signs. A red box shows a common mistake: 27 − 8 + 3 is not 27 − 11; the + 3 is added, so the value is 22, not 16. A green box shows grouping: 43 + 89 − 13 + 11 = (43 − 13) + (89 + 11) = 30 + 100.",
+      "hi": "तीन कार्ड: 27, − 8 और + 3, नतीजा 22। − 8 और + 3 वाले कार्ड एक-दूसरे के पार खिसककर जगह बदलते हैं, अपने निशान साथ लेकर। लाल बॉक्स आम ग़लती दिखाता है: 27 − 8 + 3, 27 − 11 नहीं; + 3 जुड़ता है, तो मान 22 है, 16 नहीं। हरा बॉक्स ग्रुप बनाना दिखाता है: 43 + 89 − 13 + 11 = (43 − 13) + (89 + 11) = 30 + 100।"
+     },
+     "notice": [
+      {
+       "en": "A term is its number together with its sign.",
+       "hi": "पद यानी संख्या और उसका निशान साथ में।"
+      },
+      {
+       "en": "Group terms that make round numbers.",
+       "hi": "उन पदों का ग्रुप बनाओ जो round संख्या बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 43 + 89 − 13 + 11 quickly.",
+      "hi": "43 + 89 − 13 + 11 जल्दी निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Terms: 43, 89, −13, 11.",
+       "hi": "पद: 43, 89, −13, 11।"
+      },
+      {
+       "en": "Swap and group: (43 − 13) + (89 + 11).",
+       "hi": "अदला-बदली और ग्रुप: (43 − 13) + (89 + 11)।"
+      },
+      {
+       "en": "= 30 + 100 = 130.",
+       "hi": "= 30 + 100 = 130।"
+      }
+     ],
+     "answer": {
+      "en": "130.",
+      "hi": "130।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 76 − 25 + 24 − 15 quickly.",
+       "hi": "76 − 25 + 24 − 15 जल्दी निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Group the + terms and the − terms: (76 + 24) − (25 + 15).",
+        "hi": "+ वाले और − वाले पदों का ग्रुप: (76 + 24) − (25 + 15)।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch02-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "= 100 − 40 = ?",
+        "hi": "= 100 − 40 = ?"
+       },
+       "options": [
+        {
+         "en": "140",
+         "hi": "140"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "60",
+         "hi": "60"
+        },
+        {
+         "en": "110",
+         "hi": "110"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "The − terms are taken away, not added.",
+         "hi": "− वाले पद घटते हैं, जुड़ते नहीं।"
+        },
+        {
+         "en": "Add the − terms together first: 25 + 15 = 40.",
+         "hi": "पहले − वाले पद जोड़ो: 25 + 15 = 40।"
+        },
+        {
+         "en": "Right. Check: 76 − 25 = 51, 51 + 24 = 75, 75 − 15 = 60.",
+         "hi": "सही। जाँच: 76 − 25 = 51, 51 + 24 = 75, 75 − 15 = 60।"
+        },
+        {
+         "en": "100 − 40 is 60.",
+         "hi": "100 − 40 = 60 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch02-terms-swap",
+     "before": {
+      "en": "Weigh 27 − 8 + 3 against other ways of writing it. Watch where each sign goes. Predict first: same value?",
+      "hi": "27 − 8 + 3 को उसके दूसरे रूपों से तौलो। देखो हर चिह्न कहाँ जाता है। पहले अंदाज़ा लगाओ: मान वही?"
+     },
+     "after": {
+      "en": "27 + 3 − 8 balanced, because each term moved with its own sign. 27 − 3 + 8 did not, because the signs stayed behind.",
+      "hi": "27 + 3 − 8 बराबर रहा, क्योंकि हर पद अपने चिह्न के साथ खिसका। 27 − 3 + 8 बराबर नहीं रहा, क्योंकि चिह्न अपनी जगह रह गए।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch02-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is equal to 58 − 17 + 2?",
+       "hi": "कौन-सा 58 − 17 + 2 के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "58 − 19",
+        "hi": "58 − 19"
+       },
+       {
+        "en": "58 − 2 + 17",
+        "hi": "58 − 2 + 17"
+       },
+       {
+        "en": "17 − 58 + 2",
+        "hi": "17 − 58 + 2"
+       },
+       {
+        "en": "58 + 2 − 17",
+        "hi": "58 + 2 − 17"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "This takes away the 2 instead of adding it.",
+        "hi": "इसमें 2 जुड़ने की जगह घटता है।"
+       },
+       {
+        "en": "The signs swapped with the wrong numbers.",
+        "hi": "निशान ग़लत संख्याओं के साथ बदल गए।"
+       },
+       {
+        "en": "58 lost its place as a + term and 17 lost its − sign.",
+        "hi": "58 का + और 17 का − निशान बदल गया।"
+       },
+       {
+        "en": "Right. Each sign moved with its term: 60 − 17 = 43.",
+        "hi": "सही। हर निशान अपने पद के साथ गया: 60 − 17 = 43।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Keep −17 as −17 and +2 as +2 wherever they go.",
+      "hi": "−17 को −17 और +2 को +2 रखो, जहाँ भी जाएँ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "27 − 8 + 3 = 27 − 11, because we can group the last two numbers.",
+      "hi": "27 − 8 + 3 = 27 − 11, क्योंकि आख़िरी दो संख्याओं का ग्रुप बना सकते हैं।"
+     },
+     "right": {
+      "en": "27 − 8 + 3 = 27 + (−8 + 3) = 27 − 5 = 22.",
+      "hi": "27 − 8 + 3 = 27 + (−8 + 3) = 27 − 5 = 22।"
+     },
+     "why": {
+      "en": "Grouping is allowed, but the terms are −8 and +3. Taking away 8 and adding 3 is the same as taking away 5, not 11.",
+      "hi": "ग्रुप बनाना ठीक है, पर पद −8 और +3 हैं। 8 घटाकर 3 जोड़ना, 5 घटाने जैसा है, 11 नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A term is its number with its sign.",
+       "hi": "पद यानी संख्या और उसका निशान।"
+      },
+      {
+       "en": "Terms joined by + and − can be swapped and grouped; the value stays the same.",
+       "hi": "+ और − से जुड़े पदों की अदला-बदली और ग्रुप हो सकता है; मान वही रहता है।"
+      },
+      {
+       "en": "Group terms that make round numbers.",
+       "hi": "Round संख्या बनाने वाले पदों का ग्रुप बनाओ।"
+      },
+      {
+       "en": "Taking away two numbers is taking away their sum.",
+       "hi": "दो संख्याएँ घटाना यानी उनका जोड़ घटाना।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Dev is not right. The terms are 27, −8 and +3. Together −8 and +3 make −5, so 27 − 5 = 22 people are on the bus.",
+      "hi": "देव सही नहीं है। पद हैं 27, −8 और +3। −8 और +3 मिलकर −5 बनते हैं, तो बस में 27 − 5 = 22 लोग हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch02-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 64 − 19 + 36?",
+       "hi": "64 − 19 + 36 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "81",
+        "hi": "81"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "119",
+        "hi": "119"
+       },
+       {
+        "en": "91",
+        "hi": "91"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 64 + 36 − 19 = 100 − 19 = 81.",
+        "hi": "सही। 64 + 36 − 19 = 100 − 19 = 81।"
+       },
+       {
+        "en": "That takes away 19 + 36.",
+        "hi": "इसमें 19 + 36 घटाया गया।"
+       },
+       {
+        "en": "The 19 is taken away, not added.",
+        "hi": "19 घटता है, जुड़ता नहीं।"
+       },
+       {
+        "en": "64 + 36 = 100; 100 − 19 = 81.",
+        "hi": "64 + 36 = 100; 100 − 19 = 81।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 25 + 38 + 75?",
+       "hi": "25 + 38 + 75 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "128",
+        "hi": "128"
+       },
+       {
+        "en": "138",
+        "hi": "138"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       },
+       {
+        "en": "148",
+        "hi": "148"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Add again: 25 + 75 = 100, then 138.",
+        "hi": "फिर जोड़ो: 25 + 75 = 100, फिर 138।"
+       },
+       {
+        "en": "Right. (25 + 75) + 38 = 138.",
+        "hi": "सही। (25 + 75) + 38 = 138।"
+       },
+       {
+        "en": "You left out the 75.",
+        "hi": "तुमने 75 छोड़ दिया।"
+       },
+       {
+        "en": "100 + 38 = 138.",
+        "hi": "100 + 38 = 138।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q039",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which keeps the value of 50 − 12 + 8?",
+       "hi": "कौन-सा 50 − 12 + 8 का मान वही रखता है?"
+      },
+      "options": [
+       {
+        "en": "50 − 20",
+        "hi": "50 − 20"
+       },
+       {
+        "en": "50 − 8 + 12",
+        "hi": "50 − 8 + 12"
+       },
+       {
+        "en": "50 + 8 − 12",
+        "hi": "50 + 8 − 12"
+       },
+       {
+        "en": "12 − 50 + 8",
+        "hi": "12 − 50 + 8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "This takes 8 away instead of adding it.",
+        "hi": "इसमें 8 जुड़ने की जगह घटता है।"
+       },
+       {
+        "en": "The signs went with the wrong numbers.",
+        "hi": "निशान ग़लत संख्याओं के साथ गए।"
+       },
+       {
+        "en": "Right: 46.",
+        "hi": "सही: 46।"
+       },
+       {
+        "en": "50 and 12 swapped their signs.",
+        "hi": "50 और 12 के निशान बदल गए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 100 − 35 − 15?",
+       "hi": "100 − 35 − 15 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both 35 and 15 are taken away: 100 − 50.",
+        "hi": "35 और 15 दोनों घटते हैं: 100 − 50।"
+       },
+       {
+        "en": "These terms are taken away.",
+        "hi": "ये पद घटते हैं।"
+       },
+       {
+        "en": "35 + 15 = 50, so 100 − 50 = 50.",
+        "hi": "35 + 15 = 50, तो 100 − 50 = 50।"
+       },
+       {
+        "en": "Right. 100 − (35 + 15) = 50.",
+        "hi": "सही। 100 − (35 + 15) = 50।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which grouping makes 47 + 66 + 53 easiest?",
+       "hi": "कौन-सा ग्रुप 47 + 66 + 53 को सबसे आसान बनाता है?"
+      },
+      "options": [
+       {
+        "en": "(47 + 53) + 66",
+        "hi": "(47 + 53) + 66"
+       },
+       {
+        "en": "(47 + 66) + 53",
+        "hi": "(47 + 66) + 53"
+       },
+       {
+        "en": "(66 + 53) + 47",
+        "hi": "(66 + 53) + 47"
+       },
+       {
+        "en": "47 + (66 − 53)",
+        "hi": "47 + (66 − 53)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 100 + 66 = 166.",
+        "hi": "सही: 100 + 66 = 166।"
+       },
+       {
+        "en": "This works but gives no round number.",
+        "hi": "यह चलता है पर round संख्या नहीं बनती।"
+       },
+       {
+        "en": "66 + 53 = 119 is not round.",
+        "hi": "66 + 53 = 119 round नहीं है।"
+       },
+       {
+        "en": "This changes 53 into a take-away.",
+        "hi": "इसमें 53 घटने लगता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 30 − 7 + 5 − 3, which terms are taken away?",
+       "hi": "30 − 7 + 5 − 3 में कौन-से पद घटते हैं?"
+      },
+      "options": [
+       {
+        "en": "7 only",
+        "hi": "सिर्फ़ 7"
+       },
+       {
+        "en": "7 and 3",
+        "hi": "7 और 3"
+       },
+       {
+        "en": "5 and 3",
+        "hi": "5 और 3"
+       },
+       {
+        "en": "7, 5 and 3",
+        "hi": "7, 5 और 3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "−3 is taken away too.",
+        "hi": "−3 भी घटता है।"
+       },
+       {
+        "en": "Right: the terms −7 and −3.",
+        "hi": "सही: पद −7 और −3।"
+       },
+       {
+        "en": "5 has a + sign.",
+        "hi": "5 का निशान + है।"
+       },
+       {
+        "en": "5 is added.",
+        "hi": "5 जुड़ता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Rina says, \"Swapping terms is fine in 12 − 5, so 12 − 5 = 5 − 12.\" What is wrong?",
+       "hi": "रीना कहती है, \"12 − 5 में पद बदल सकते हैं, तो 12 − 5 = 5 − 12।\" क्या ग़लत है?"
+      },
+      "options": [
+       {
+        "en": "Nothing; she is right",
+        "hi": "कुछ नहीं; वह सही है"
+       },
+       {
+        "en": "Terms can never be swapped",
+        "hi": "पद कभी नहीं बदल सकते"
+       },
+       {
+        "en": "The − sign must move with the 5",
+        "hi": "− का निशान 5 के साथ चलना चाहिए"
+       },
+       {
+        "en": "She should multiply",
+        "hi": "उसे गुणा करना चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 − 5 = 7, but 5 − 12 is not 7.",
+        "hi": "12 − 5 = 7, पर 5 − 12, 7 नहीं है।"
+       },
+       {
+        "en": "They can, with their signs.",
+        "hi": "बदल सकते हैं, निशान के साथ।"
+       },
+       {
+        "en": "Right. 12 − 5 = −5 + 12, not 5 − 12.",
+        "hi": "सही। 12 − 5 = −5 + 12, 5 − 12 नहीं।"
+       },
+       {
+        "en": "Multiplication has nothing to do with it.",
+        "hi": "गुणा से इसका कोई लेना-देना नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q044",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which equals 90 − 26 − 14 + 10?",
+       "hi": "कौन-सा 90 − 26 − 14 + 10 के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "100 − 12",
+        "hi": "100 − 12"
+       },
+       {
+        "en": "90 − 30",
+        "hi": "90 − 30"
+       },
+       {
+        "en": "80 − 40",
+        "hi": "80 − 40"
+       },
+       {
+        "en": "100 − 40",
+        "hi": "100 − 40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "−26 and −14 together are −40.",
+        "hi": "−26 और −14 मिलकर −40 हैं।"
+       },
+       {
+        "en": "+10 is added, not taken away.",
+        "hi": "+10 जुड़ता है, घटता नहीं।"
+       },
+       {
+        "en": "+10 is added to 90.",
+        "hi": "+10, 90 में जुड़ता है।"
+       },
+       {
+        "en": "Right: (90 + 10) − (26 + 14) = 60.",
+        "hi": "सही: (90 + 10) − (26 + 14) = 60।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Brackets and multiplication: the distributive property",
+    "hi": "Bracket और गुणा: वितरण गुण"
+   },
+   "short": {
+    "en": "Distributive property",
+    "hi": "वितरण गुण"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Use a × (b + c) = a × b + a × c and a × (b − c) = a × b − a × c to multiply quickly.",
+     "hi": "जल्दी गुणा के लिए a × (b + c) = a × b + a × c और a × (b − c) = a × b − a × c का इस्तेमाल करना।"
+    },
+    {
+     "en": "Remove brackets that follow a minus sign correctly: 200 − (40 + 15) = 200 − 40 − 15.",
+     "hi": "− के बाद वाले bracket को सही से हटाना: 200 − (40 + 15) = 200 − 40 − 15।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "distributive property",
+     "hi": "वितरण गुण",
+     "gloss": {
+      "en": "multiplying a sum or difference term by term: 4 × (10 + 3) = 4 × 10 + 4 × 3",
+      "hi": "जोड़ या अंतर का पद-पद गुणा: 4 × (10 + 3) = 4 × 10 + 4 × 3"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch02-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From the last topic: 37 + 48 + 63 = ?",
+       "hi": "पिछले टॉपिक से: 37 + 48 + 63 = ?"
+      },
+      "options": [
+       {
+        "en": "148",
+        "hi": "148"
+       },
+       {
+        "en": "138",
+        "hi": "138"
+       },
+       {
+        "en": "85",
+        "hi": "85"
+       },
+       {
+        "en": "158",
+        "hi": "158"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: (37 + 63) + 48 = 100 + 48.",
+        "hi": "सही: (37 + 63) + 48 = 100 + 48।"
+       },
+       {
+        "en": "100 + 48 = 148.",
+        "hi": "100 + 48 = 148।"
+       },
+       {
+        "en": "You left out 63.",
+        "hi": "तुमने 63 छोड़ दिया।"
+       },
+       {
+        "en": "Add again: 100 + 48.",
+        "hi": "फिर जोड़ो: 100 + 48।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 4 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 4"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shop sells a school bag for ₹98. Aman needs 6 bags for his cricket team. He has no paper, but says the cost in a few seconds.",
+      "hi": "एक दुकान पर स्कूल बैग ₹98 का है। अमन को अपनी क्रिकेट टीम के लिए 6 बैग चाहिए। उसके पास काग़ज़ नहीं है, पर वह कुछ सेकंड में क़ीमत बता देता है।"
+     },
+     "question": {
+      "en": "How can 6 × 98 be found in your head?",
+      "hi": "6 × 98 मन में कैसे निकालें?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Multiply each part of the bracket",
+      "hi": "Bracket के हर हिस्से का गुणा करो"
+     },
+     "plain": {
+      "en": "To multiply a bracket, multiply every term inside it: a × (b + c) = a × b + a × c. This is the distributive property. It also works with a minus: a × (b − c) = a × b − a × c.",
+      "hi": "Bracket का गुणा करने के लिए उसके अंदर के हर पद का गुणा करो: a × (b + c) = a × b + a × c। यह वितरण गुण है। यह घटाने के साथ भी चलता है: a × (b − c) = a × b − a × c।"
+     },
+     "body": [
+      {
+       "en": "4 × 13 = 4 × (10 + 3) = 40 + 12 = 52. A rectangle of 4 rows of 13 is 4 rows of 10 and 4 rows of 3.",
+       "hi": "4 × 13 = 4 × (10 + 3) = 40 + 12 = 52। 13 की 4 लाइनों वाला आयत, 10 की 4 लाइनें और 3 की 4 लाइनें है।"
+      },
+      {
+       "en": "6 × 98 = 6 × (100 − 2) = 600 − 12 = 588. Close to a round number? Split it that way.",
+       "hi": "6 × 98 = 6 × (100 − 2) = 600 − 12 = 588। Round संख्या के पास है? ऐसे ही बाँटो।"
+      },
+      {
+       "en": "It works backwards too: 7 × 45 + 7 × 55 = 7 × (45 + 55) = 7 × 100 = 700.",
+       "hi": "यह उल्टा भी चलता है: 7 × 45 + 7 × 55 = 7 × (45 + 55) = 7 × 100 = 700।"
+      },
+      {
+       "en": "A minus before a bracket takes away every term inside: 200 − (40 + 15) = 200 − 40 − 15 = 145.",
+       "hi": "Bracket से पहले का − अंदर के हर पद को घटाता है: 200 − (40 + 15) = 200 − 40 − 15 = 145।"
+      }
+     ],
+     "board": {
+      "en": "Distributive property: a × (b + c) = a × b + a × c and a × (b − c) = a × b − a × c.",
+      "hi": "वितरण गुण: a × (b + c) = a × b + a × c और a × (b − c) = a × b − a × c।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Multiplying a sum, piece by piece",
+      "hi": "जोड़ का गुणा, हिस्सा-हिस्सा करके"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m2esp{animation:m2esk 5s ease-in-out infinite}@keyframes m2esk{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(14px)}}.m2es0{animation:m2eq0 5s ease-in-out infinite}@keyframes m2eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m2es1{animation:m2eq1 5s ease-in-out infinite}@keyframes m2eq1{0%,40%{opacity:0.18}46%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"40\" y=\"56\" width=\"180\" height=\"72\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\"/><g class=\"m2esp\"><rect x=\"220\" y=\"56\" width=\"54\" height=\"72\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\"/><text x=\"247.0\" y=\"97\" font-size=\"14\" font-weight=\"bold\" fill=\"#C2410C\" text-anchor=\"middle\">12</text><text x=\"247.0\" y=\"50\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\">3</text></g><text x=\"130\" y=\"97\" font-size=\"16\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">40</text><text x=\"130\" y=\"50\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\">10</text><text x=\"28\" y=\"97\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"318\" y=\"97\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">= 52</text><text x=\"180\" y=\"158\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2es0\">4 × (10 + 3) = 4 × 10 + 4 × 3</text><text x=\"180\" y=\"182\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m2es1\">= 40 + 12 = 52</text><rect x=\"12\" y=\"198\" width=\"336\" height=\"94\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k8\" x=\"180\" y=\"220\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"246\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6 × 98 = 6 × (100 − 2)</text><text x=\"180\" y=\"272\" font-size=\"14\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">= 600 − 12 = 588</text></svg>",
+     "texts": {
+      "k1": {
+       "en": "Split the rectangle: 4 × (10 + 3)",
+       "hi": "आयत को बाँटो: 4 × (10 + 3)"
+      },
+      "k8": {
+       "en": "Distributive property, with minus too:",
+       "hi": "वितरण गुण, घटाने के साथ भी:"
+      }
+     },
+     "caption": {
+      "en": "A 4 by 13 rectangle splits into a 4 by 10 part and a 4 by 3 part, so 4 × (10 + 3) = 40 + 12 = 52. The same idea works with a difference: 6 × 98 = 600 − 12.",
+      "hi": "4 गुणा 13 का आयत, 4 गुणा 10 और 4 गुणा 3 के हिस्सों में बँटता है, तो 4 × (10 + 3) = 40 + 12 = 52। यही बात अंतर के साथ भी: 6 × 98 = 600 − 12।"
+     },
+     "alt": {
+      "en": "A rectangle 4 tall and 13 wide. The right part, 3 wide, slides away from the left part, 10 wide. The left part shows 40 and the right part 12; the total is 52. The equation 4 × (10 + 3) = 4 × 10 + 4 × 3 = 40 + 12 = 52 appears line by line. A box below: distributive property, with minus too: 6 × 98 = 6 × (100 − 2) = 600 − 12 = 588.",
+      "hi": "4 ऊँचा और 13 चौड़ा आयत। दायाँ हिस्सा, 3 चौड़ा, बाएँ 10 चौड़े हिस्से से खिसककर अलग होता है। बाएँ हिस्से में 40 और दाएँ में 12 लिखा है; कुल 52। समीकरण 4 × (10 + 3) = 4 × 10 + 4 × 3 = 40 + 12 = 52 लाइन-लाइन आता है। नीचे बॉक्स: वितरण गुण, घटाने के साथ भी: 6 × 98 = 6 × (100 − 2) = 600 − 12 = 588।"
+     },
+     "notice": [
+      {
+       "en": "Every part of the bracket is multiplied by 4.",
+       "hi": "Bracket का हर हिस्सा 4 से गुणा होता है।"
+      },
+      {
+       "en": "Splitting a hard number into a round number and a small one makes mental multiplication easy.",
+       "hi": "मुश्किल संख्या को round और छोटी संख्या में बाँटने से मन में गुणा आसान हो जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find 6 × 98 in your head.",
+      "hi": "6 × 98 मन में निकालो।"
+     },
+     "steps": [
+      {
+       "en": "98 is 100 − 2, so 6 × 98 = 6 × (100 − 2).",
+       "hi": "98 यानी 100 − 2, तो 6 × 98 = 6 × (100 − 2)।"
+      },
+      {
+       "en": "Multiply each part: 6 × 100 − 6 × 2 = 600 − 12.",
+       "hi": "हर हिस्से का गुणा: 6 × 100 − 6 × 2 = 600 − 12।"
+      },
+      {
+       "en": "600 − 12 = 588.",
+       "hi": "600 − 12 = 588।"
+      }
+     ],
+     "answer": {
+      "en": "₹588 for 6 bags.",
+      "hi": "6 बैग के ₹588।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find 7 × 102 in your head.",
+       "hi": "7 × 102 मन में निकालो।"
+      },
+      "shown": [
+       {
+        "en": "102 = 100 + 2, so 7 × 102 = 7 × 100 + 7 × 2 = 700 + 14.",
+        "hi": "102 = 100 + 2, तो 7 × 102 = 7 × 100 + 7 × 2 = 700 + 14।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch02-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So 7 × 102 = ?",
+        "hi": "तो 7 × 102 = ?"
+       },
+       "options": [
+        {
+         "en": "702",
+         "hi": "702"
+        },
+        {
+         "en": "714",
+         "hi": "714"
+        },
+        {
+         "en": "709",
+         "hi": "709"
+        },
+        {
+         "en": "686",
+         "hi": "686"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Both parts are multiplied by 7: 7 × 2 = 14.",
+         "hi": "दोनों हिस्से 7 से गुणा होते हैं: 7 × 2 = 14।"
+        },
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "700 + 14 = 714.",
+         "hi": "700 + 14 = 714।"
+        },
+        {
+         "en": "That is 7 × 98.",
+         "hi": "यह 7 × 98 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch02-distribute",
+     "before": {
+      "en": "Draw 6 × 102 as a rectangle and move the cut along the long side. Predict where a cut makes the product easy.",
+      "hi": "6 × 102 को आयत की तरह बनाओ और लंबी भुजा पर कट खिसकाओ। अंदाज़ा लगाओ कि कहाँ कट लगाने से गुणा आसान होगा।"
+     },
+     "after": {
+      "en": "Cutting at 100 + 2 gave 600 + 12 = 612. For 7 × 98, round up to 100 and take away a strip: 700 − 14 = 686.",
+      "hi": "100 + 2 पर कट से 600 + 12 = 612 मिला। 7 × 98 के लिए 100 तक बढ़ाओ और एक पट्टी हटाओ: 700 − 14 = 686।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch02-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which equals 9 × 41?",
+       "hi": "कौन-सा 9 × 41 के बराबर है?"
+      },
+      "options": [
+       {
+        "en": "9 × 40 + 1",
+        "hi": "9 × 40 + 1"
+       },
+       {
+        "en": "9 × 4 + 9 × 1",
+        "hi": "9 × 4 + 9 × 1"
+       },
+       {
+        "en": "9 × 40 + 9 × 1",
+        "hi": "9 × 40 + 9 × 1"
+       },
+       {
+        "en": "9 + 40 × 1",
+        "hi": "9 + 40 × 1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 1 must also be multiplied by 9.",
+        "hi": "1 को भी 9 से गुणा करना है।"
+       },
+       {
+        "en": "41 is 40 + 1, not 4 + 1.",
+        "hi": "41 यानी 40 + 1, 4 + 1 नहीं।"
+       },
+       {
+        "en": "Right: 360 + 9 = 369.",
+        "hi": "सही: 360 + 9 = 369।"
+       },
+       {
+        "en": "This has lost the multiplication by 9.",
+        "hi": "इसमें 9 का गुणा खो गया।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Every part of 40 + 1 gets multiplied by 9.",
+      "hi": "40 + 1 का हर हिस्सा 9 से गुणा होगा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "4 × (10 + 3) = 4 × 10 + 3, because the 4 goes with the first number.",
+      "hi": "4 × (10 + 3) = 4 × 10 + 3, क्योंकि 4 पहली संख्या के साथ जाता है।"
+     },
+     "right": {
+      "en": "4 × (10 + 3) = 4 × 10 + 4 × 3 = 52.",
+      "hi": "4 × (10 + 3) = 4 × 10 + 4 × 3 = 52।"
+     },
+     "why": {
+      "en": "4 × 13 means 4 rows of 13, and each row has both the 10 and the 3. So the 3 is counted 4 times too.",
+      "hi": "4 × 13 यानी 13 की 4 लाइनें, और हर लाइन में 10 और 3 दोनों हैं। तो 3 भी 4 बार गिना जाता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "a × (b + c) = a × b + a × c.",
+       "hi": "a × (b + c) = a × b + a × c।"
+      },
+      {
+       "en": "a × (b − c) = a × b − a × c.",
+       "hi": "a × (b − c) = a × b − a × c।"
+      },
+      {
+       "en": "Split a number near a round number to multiply in your head.",
+       "hi": "मन में गुणा के लिए round संख्या के पास वाली संख्या को बाँटो।"
+      },
+      {
+       "en": "A minus before a bracket takes away every term inside it.",
+       "hi": "Bracket से पहले का − अंदर के हर पद को घटाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Aman thought of 98 as 100 − 2: 6 × 98 = 600 − 12 = ₹588. The distributive property lets us multiply piece by piece. Expressions, terms and brackets let us write and work out such calculations clearly.",
+      "hi": "अमन ने 98 को 100 − 2 सोचा: 6 × 98 = 600 − 12 = ₹588। वितरण गुण से हम हिस्सा-हिस्सा गुणा कर सकते हैं। Expression, पद और bracket से ऐसे हिसाब साफ़-साफ़ लिखे और हल किए जाते हैं।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Two very different bills can have the same value because an expression is just one way of writing a number. We compare expressions term by term, work them out in order (brackets first, then the terms), swap and group terms with their signs, and multiply brackets piece by piece.",
+      "hi": "दो बहुत अलग बिल का मान एक हो सकता है, क्योंकि expression किसी संख्या को लिखने का बस एक तरीक़ा है। हम expression को पद-पद मिलाते हैं, क्रम से हल करते हैं (पहले bracket, फिर पद), पदों की निशान समेत अदला-बदली और ग्रुप करते हैं, और bracket का हिस्सा-हिस्सा गुणा करते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch02-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 5 × 99?",
+       "hi": "5 × 99 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "499",
+        "hi": "499"
+       },
+       {
+        "en": "104",
+        "hi": "104"
+       },
+       {
+        "en": "495",
+        "hi": "495"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 5 × 100; take away 5 × 1.",
+        "hi": "यह 5 × 100 है; 5 × 1 घटाओ।"
+       },
+       {
+        "en": "Take away 5, not 1: 500 − 5.",
+        "hi": "1 नहीं, 5 घटाओ: 500 − 5।"
+       },
+       {
+        "en": "That is 5 + 99.",
+        "hi": "यह 5 + 99 है।"
+       },
+       {
+        "en": "Right. 5 × (100 − 1) = 500 − 5 = 495.",
+        "hi": "सही। 5 × (100 − 1) = 500 − 5 = 495।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 8 × 25 + 8 × 75?",
+       "hi": "8 × 25 + 8 × 75 का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "800",
+        "hi": "800"
+       },
+       {
+        "en": "825",
+        "hi": "825"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       },
+       {
+        "en": "108",
+        "hi": "108"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 8 × (25 + 75) = 8 × 100 = 800.",
+        "hi": "सही। 8 × (25 + 75) = 8 × 100 = 800।"
+       },
+       {
+        "en": "Group: 8 × (25 + 75).",
+        "hi": "ग्रुप बनाओ: 8 × (25 + 75)।"
+       },
+       {
+        "en": "That is only 8 × 25.",
+        "hi": "यह सिर्फ़ 8 × 25 है।"
+       },
+       {
+        "en": "Multiply, do not add.",
+        "hi": "गुणा करो, जोड़ो नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the value of 200 − (40 + 15)?",
+       "hi": "200 − (40 + 15) का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "175",
+        "hi": "175"
+       },
+       {
+        "en": "145",
+        "hi": "145"
+       },
+       {
+        "en": "255",
+        "hi": "255"
+       },
+       {
+        "en": "135",
+        "hi": "135"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The minus takes away both 40 and 15.",
+        "hi": "− 40 और 15 दोनों को घटाता है।"
+       },
+       {
+        "en": "Right. 200 − 40 − 15 = 145.",
+        "hi": "सही। 200 − 40 − 15 = 145।"
+       },
+       {
+        "en": "The bracket is taken away, not added.",
+        "hi": "Bracket घटता है, जुड़ता नहीं।"
+       },
+       {
+        "en": "200 − 55 = 145.",
+        "hi": "200 − 55 = 145।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q051",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the distributive property?",
+       "hi": "वितरण गुण कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "3 + 5 = 5 + 3",
+        "hi": "3 + 5 = 5 + 3"
+       },
+       {
+        "en": "3 × 5 = 5 × 3",
+        "hi": "3 × 5 = 5 × 3"
+       },
+       {
+        "en": "3 × (5 + 2) = 3 × 5 + 3 × 2",
+        "hi": "3 × (5 + 2) = 3 × 5 + 3 × 2"
+       },
+       {
+        "en": "(3 + 5) + 2 = 3 + (5 + 2)",
+        "hi": "(3 + 5) + 2 = 3 + (5 + 2)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is swapping terms.",
+        "hi": "यह पदों की अदला-बदली है।"
+       },
+       {
+        "en": "That is swapping factors.",
+        "hi": "यह गुणनखंडों की अदला-बदली है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is grouping.",
+        "hi": "यह ग्रुप बनाना है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which split helps most to find 12 × 49?",
+       "hi": "12 × 49 निकालने में कौन-सा बँटवारा सबसे मदद करता है?"
+      },
+      "options": [
+       {
+        "en": "12 × (40 + 9)",
+        "hi": "12 × (40 + 9)"
+       },
+       {
+        "en": "12 + 49",
+        "hi": "12 + 49"
+       },
+       {
+        "en": "(12 + 50) × 1",
+        "hi": "(12 + 50) × 1"
+       },
+       {
+        "en": "12 × (50 − 1)",
+        "hi": "12 × (50 − 1)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "This works, but 12 × 9 is harder.",
+        "hi": "यह चलता है, पर 12 × 9 मुश्किल है।"
+       },
+       {
+        "en": "That is addition.",
+        "hi": "यह जोड़ है।"
+       },
+       {
+        "en": "This is not equal to 12 × 49.",
+        "hi": "यह 12 × 49 के बराबर नहीं है।"
+       },
+       {
+        "en": "Right: 600 − 12 = 588.",
+        "hi": "सही: 600 − 12 = 588।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q053",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Removing the bracket, 90 − (30 − 5) equals…",
+       "hi": "Bracket हटाकर, 90 − (30 − 5) बराबर है…"
+      },
+      "options": [
+       {
+        "en": "90 − 30 + 5",
+        "hi": "90 − 30 + 5"
+       },
+       {
+        "en": "90 − 30 − 5",
+        "hi": "90 − 30 − 5"
+       },
+       {
+        "en": "90 + 30 − 5",
+        "hi": "90 + 30 − 5"
+       },
+       {
+        "en": "90 − 25 − 5",
+        "hi": "90 − 25 − 5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: taking away 5 less means adding 5 back. Value 65.",
+        "hi": "सही: 5 कम घटाना यानी 5 वापस जोड़ना। मान 65।"
+       },
+       {
+        "en": "This takes away 5 extra.",
+        "hi": "इसमें 5 ज़्यादा घट जाता है।"
+       },
+       {
+        "en": "The 30 is still taken away.",
+        "hi": "30 अब भी घटता है।"
+       },
+       {
+        "en": "30 − 5 is already 25.",
+        "hi": "30 − 5 तो 25 ही है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ravi works out 15 × 11 as 15 × 10 + 1 = 151. What went wrong?",
+       "hi": "रवि 15 × 11 को 15 × 10 + 1 = 151 निकालता है। क्या ग़लत हुआ?"
+      },
+      "options": [
+       {
+        "en": "He should take away 1",
+        "hi": "उसे 1 घटाना था"
+       },
+       {
+        "en": "He should add 15 × 1, not 1",
+        "hi": "उसे 1 नहीं, 15 × 1 जोड़ना था"
+       },
+       {
+        "en": "Nothing is wrong",
+        "hi": "कुछ ग़लत नहीं"
+       },
+       {
+        "en": "He should split 15 instead",
+        "hi": "उसे 15 को बाँटना था"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "11 is 10 + 1.",
+        "hi": "11 यानी 10 + 1।"
+       },
+       {
+        "en": "Right: 150 + 15 = 165.",
+        "hi": "सही: 150 + 15 = 165।"
+       },
+       {
+        "en": "15 × 11 is 165.",
+        "hi": "15 × 11 = 165 है।"
+       },
+       {
+        "en": "Splitting 11 works fine when done right.",
+        "hi": "सही से करें तो 11 को बाँटना ठीक है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch02-q055",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A rectangle is 7 cm by 23 cm. Diya splits it into 7 by 20 and 7 by 3. What do the two parts add to?",
+       "hi": "एक आयत 7 cm गुणा 23 cm है। दीया इसे 7 गुणा 20 और 7 गुणा 3 में बाँटती है। दोनों हिस्से मिलकर कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "143 sq cm",
+        "hi": "143 वर्ग cm"
+       },
+       {
+        "en": "30 sq cm",
+        "hi": "30 वर्ग cm"
+       },
+       {
+        "en": "161 sq cm",
+        "hi": "161 वर्ग cm"
+       },
+       {
+        "en": "140 sq cm",
+        "hi": "140 वर्ग cm"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "7 × 3 is 21, not 3.",
+        "hi": "7 × 3 = 21 है, 3 नहीं।"
+       },
+       {
+        "en": "That adds the sides.",
+        "hi": "इसमें भुजाएँ जोड़ी गईं।"
+       },
+       {
+        "en": "Right: 140 + 21 = 161 = 7 × 23.",
+        "hi": "सही: 140 + 21 = 161 = 7 × 23।"
+       },
+       {
+        "en": "That is only the bigger part.",
+        "hi": "यह सिर्फ़ बड़ा हिस्सा है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch02-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the value of 45 + 37?",
+     "hi": "45 + 37 का मान क्या है?"
+    },
+    "options": [
+     {
+      "en": "72",
+      "hi": "72"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "92",
+      "hi": "92"
+     },
+     {
+      "en": "82",
+      "hi": "82"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Carry the 1.",
+      "hi": "हासिल आगे ले जाओ।"
+     },
+     {
+      "en": "That is 45 − 37.",
+      "hi": "यह 45 − 37 है।"
+     },
+     {
+      "en": "40 + 30 + 12 = 82.",
+      "hi": "40 + 30 + 12 = 82।"
+     },
+     {
+      "en": "Right. 45 + 37 = 82.",
+      "hi": "सही। 45 + 37 = 82।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q057",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which statement is true?",
+     "hi": "कौन-सी बात सही है?"
+    },
+    "options": [
+     {
+      "en": "8 × 3 = 30 − 6",
+      "hi": "8 × 3 = 30 − 6"
+     },
+     {
+      "en": "8 + 3 = 8 × 3",
+      "hi": "8 + 3 = 8 × 3"
+     },
+     {
+      "en": "30 − 6 = 6 − 30",
+      "hi": "30 − 6 = 6 − 30"
+     },
+     {
+      "en": "24 ÷ 3 = 3 ÷ 24",
+      "hi": "24 ÷ 3 = 3 ÷ 24"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: both 24.",
+      "hi": "सही: दोनों 24।"
+     },
+     {
+      "en": "11 is not 24.",
+      "hi": "11, 24 नहीं है।"
+     },
+     {
+      "en": "Swapping in subtraction changes the value.",
+      "hi": "घटाने में अदला-बदली से मान बदलता है।"
+     },
+     {
+      "en": "8 is not 3 ÷ 24.",
+      "hi": "8, 3 ÷ 24 नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Fill in, without working out: 532 + 47 ___ 530 + 49",
+     "hi": "बिना हल किए भरो: 532 + 47 ___ 530 + 49"
+    },
+    "options": [
+     {
+      "en": ">",
+      "hi": ">"
+     },
+     {
+      "en": "=",
+      "hi": "="
+     },
+     {
+      "en": "<",
+      "hi": "<"
+     },
+     {
+      "en": "Cannot tell",
+      "hi": "पता नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The changes cancel.",
+      "hi": "बदलाव कट जाते हैं।"
+     },
+     {
+      "en": "Right: 2 less and 2 more.",
+      "hi": "सही: 2 कम और 2 ज़्यादा।"
+     },
+     {
+      "en": "The changes cancel.",
+      "hi": "बदलाव कट जाते हैं।"
+     },
+     {
+      "en": "We can tell from the terms.",
+      "hi": "पदों से पता चलता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Fill in, without working out: 81 − 29 ___ 81 − 31",
+     "hi": "बिना हल किए भरो: 81 − 29 ___ 81 − 31"
+    },
+    "options": [
+     {
+      "en": "<",
+      "hi": "<"
+     },
+     {
+      "en": "=",
+      "hi": "="
+     },
+     {
+      "en": ">",
+      "hi": ">"
+     },
+     {
+      "en": "Cannot tell",
+      "hi": "पता नहीं"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "29 is less than 31.",
+      "hi": "29, 31 से कम है।"
+     },
+     {
+      "en": "Different amounts are taken away.",
+      "hi": "अलग रक़म घटी।"
+     },
+     {
+      "en": "Right: taking away less leaves more.",
+      "hi": "सही: कम घटाने से ज़्यादा बचता है।"
+     },
+     {
+      "en": "Same start: we can tell.",
+      "hi": "शुरुआत एक: पता चलता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the value of 60 − 4 × 5?",
+     "hi": "60 − 4 × 5 का मान क्या है?"
+    },
+    "options": [
+     {
+      "en": "280",
+      "hi": "280"
+     },
+     {
+      "en": "51",
+      "hi": "51"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "40",
+      "hi": "40"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is (60 − 4) × 5.",
+      "hi": "यह (60 − 4) × 5 है।"
+     },
+     {
+      "en": "4 × 5 = 20, so 60 − 20.",
+      "hi": "4 × 5 = 20, तो 60 − 20।"
+     },
+     {
+      "en": "That is only the second term.",
+      "hi": "यह सिर्फ़ दूसरा पद है।"
+     },
+     {
+      "en": "Right. 60 − 20 = 40.",
+      "hi": "सही। 60 − 20 = 40।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the value of (15 + 9) ÷ 3?",
+     "hi": "(15 + 9) ÷ 3 का मान क्या है?"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "27",
+      "hi": "27"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 24 ÷ 3 = 8.",
+      "hi": "सही। 24 ÷ 3 = 8।"
+     },
+     {
+      "en": "That is 15 + 9 ÷ 3; the bracket comes first.",
+      "hi": "यह 15 + 9 ÷ 3 है; bracket पहले।"
+     },
+     {
+      "en": "24 ÷ 3 = 8.",
+      "hi": "24 ÷ 3 = 8।"
+     },
+     {
+      "en": "Add inside the bracket first: 24.",
+      "hi": "पहले bracket में जोड़ो: 24।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q062",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What are the terms of 9 + 6 × 2 − 4?",
+     "hi": "9 + 6 × 2 − 4 के पद कौन-से हैं?"
+    },
+    "options": [
+     {
+      "en": "9, 6, 2 and 4",
+      "hi": "9, 6, 2 और 4"
+     },
+     {
+      "en": "9, 6 × 2 and −4",
+      "hi": "9, 6 × 2 और −4"
+     },
+     {
+      "en": "9 + 6 and 2 − 4",
+      "hi": "9 + 6 और 2 − 4"
+     },
+     {
+      "en": "15 × 2 − 4",
+      "hi": "15 × 2 − 4"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "× stays inside a term.",
+      "hi": "× पद के अंदर रहता है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "The × joins 6 and 2.",
+      "hi": "× 6 और 2 को जोड़ता है।"
+     },
+     {
+      "en": "That changes the expression.",
+      "hi": "इससे expression बदल जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which expression gives the money left: Zoya had ₹100 and bought 4 pens at ₹12 each?",
+     "hi": "कौन-सा expression बचे पैसे बताता है: ज़ोया के पास ₹100 थे और उसने ₹12 वाले 4 पेन लिए?"
+    },
+    "options": [
+     {
+      "en": "(100 − 4) × 12",
+      "hi": "(100 − 4) × 12"
+     },
+     {
+      "en": "100 − 4 + 12",
+      "hi": "100 − 4 + 12"
+     },
+     {
+      "en": "100 − 4 × 12",
+      "hi": "100 − 4 × 12"
+     },
+     {
+      "en": "100 + 4 × 12",
+      "hi": "100 + 4 × 12"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "This multiplies the money left by 12.",
+      "hi": "इसमें बचे पैसे 12 से गुणा हो गए।"
+     },
+     {
+      "en": "The 4 pens cost 4 × 12.",
+      "hi": "4 पेन की क़ीमत 4 × 12 है।"
+     },
+     {
+      "en": "Right: ₹52 left.",
+      "hi": "सही: ₹52 बचे।"
+     },
+     {
+      "en": "Spending takes money away.",
+      "hi": "ख़र्च करने से पैसे घटते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the value of 38 − 9 + 2?",
+     "hi": "38 − 9 + 2 का मान क्या है?"
+    },
+    "options": [
+     {
+      "en": "27",
+      "hi": "27"
+     },
+     {
+      "en": "49",
+      "hi": "49"
+     },
+     {
+      "en": "33",
+      "hi": "33"
+     },
+     {
+      "en": "31",
+      "hi": "31"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "This takes away 9 + 2; the +2 is added.",
+      "hi": "इसमें 9 + 2 घटा; +2 जुड़ता है।"
+     },
+     {
+      "en": "The 9 is taken away.",
+      "hi": "9 घटता है।"
+     },
+     {
+      "en": "38 + 2 − 9 = 31.",
+      "hi": "38 + 2 − 9 = 31।"
+     },
+     {
+      "en": "Right. 38 + 2 − 9 = 31.",
+      "hi": "सही। 38 + 2 − 9 = 31।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q065",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which grouping makes 26 + 58 + 74 easiest?",
+     "hi": "कौन-सा ग्रुप 26 + 58 + 74 को सबसे आसान बनाता है?"
+    },
+    "options": [
+     {
+      "en": "(26 + 74) + 58",
+      "hi": "(26 + 74) + 58"
+     },
+     {
+      "en": "(26 + 58) + 74",
+      "hi": "(26 + 58) + 74"
+     },
+     {
+      "en": "(58 + 74) + 26",
+      "hi": "(58 + 74) + 26"
+     },
+     {
+      "en": "26 + (58 − 74)",
+      "hi": "26 + (58 − 74)"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 158.",
+      "hi": "सही: 158।"
+     },
+     {
+      "en": "No round number appears.",
+      "hi": "Round संख्या नहीं बनती।"
+     },
+     {
+      "en": "58 + 74 = 132 is not round.",
+      "hi": "58 + 74 = 132 round नहीं है।"
+     },
+     {
+      "en": "This changes the 74 into a take-away.",
+      "hi": "इसमें 74 घटने लगता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is the value of 4 × 199?",
+     "hi": "4 × 199 का मान क्या है?"
+    },
+    "options": [
+     {
+      "en": "800",
+      "hi": "800"
+     },
+     {
+      "en": "796",
+      "hi": "796"
+     },
+     {
+      "en": "799",
+      "hi": "799"
+     },
+     {
+      "en": "203",
+      "hi": "203"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is 4 × 200; take away 4.",
+      "hi": "यह 4 × 200 है; 4 घटाओ।"
+     },
+     {
+      "en": "Right. 4 × (200 − 1) = 800 − 4 = 796.",
+      "hi": "सही। 4 × (200 − 1) = 800 − 4 = 796।"
+     },
+     {
+      "en": "Take away 4 × 1 = 4.",
+      "hi": "4 × 1 = 4 घटाओ।"
+     },
+     {
+      "en": "That is 4 + 199.",
+      "hi": "यह 4 + 199 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which equals 13 × 7 + 13 × 3?",
+     "hi": "कौन-सा 13 × 7 + 13 × 3 के बराबर है?"
+    },
+    "options": [
+     {
+      "en": "13 × 21",
+      "hi": "13 × 21"
+     },
+     {
+      "en": "26 × 10",
+      "hi": "26 × 10"
+     },
+     {
+      "en": "13 × 10",
+      "hi": "13 × 10"
+     },
+     {
+      "en": "13 + 10",
+      "hi": "13 + 10"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "7 and 3 are added, not multiplied.",
+      "hi": "7 और 3 जुड़ते हैं, गुणा नहीं होते।"
+     },
+     {
+      "en": "13 is the shared factor; it is not doubled.",
+      "hi": "13 साझा गुणनखंड है; यह दोगुना नहीं होता।"
+     },
+     {
+      "en": "Right: 130.",
+      "hi": "सही: 130।"
+     },
+     {
+      "en": "This loses the multiplication.",
+      "hi": "इसमें गुणा खो गया।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Ishaan writes 80 − (20 + 5) = 80 − 20 + 5. Is he right?",
+     "hi": "ईशान लिखता है 80 − (20 + 5) = 80 − 20 + 5। क्या वह सही है?"
+    },
+    "options": [
+     {
+      "en": "Yes, both are 65",
+      "hi": "हाँ, दोनों 65 हैं"
+     },
+     {
+      "en": "No: it should be 80 + 20 + 5",
+      "hi": "नहीं: 80 + 20 + 5 होना चाहिए"
+     },
+     {
+      "en": "No: brackets cannot be removed",
+      "hi": "नहीं: bracket हटा नहीं सकते"
+     },
+     {
+      "en": "No: it should be 80 − 20 − 5",
+      "hi": "नहीं: 80 − 20 − 5 होना चाहिए"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "80 − 25 = 55, not 65.",
+      "hi": "80 − 25 = 55 है, 65 नहीं।"
+     },
+     {
+      "en": "The bracket is taken away.",
+      "hi": "Bracket घटता है।"
+     },
+     {
+      "en": "They can, carefully.",
+      "hi": "हटा सकते हैं, ध्यान से।"
+     },
+     {
+      "en": "Right. The minus takes away both terms: 55.",
+      "hi": "सही। − दोनों पदों को घटाता है: 55।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-q069",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which expression is greatest?",
+     "hi": "सबसे बड़ा expression कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "(5 + 3) × 4",
+      "hi": "(5 + 3) × 4"
+     },
+     {
+      "en": "5 + 3 × 4",
+      "hi": "5 + 3 × 4"
+     },
+     {
+      "en": "5 × 3 + 4",
+      "hi": "5 × 3 + 4"
+     },
+     {
+      "en": "5 + 3 + 4",
+      "hi": "5 + 3 + 4"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 32.",
+      "hi": "सही: 32।"
+     },
+     {
+      "en": "This is 17.",
+      "hi": "यह 17 है।"
+     },
+     {
+      "en": "This is 19.",
+      "hi": "यह 19 है।"
+     },
+     {
+      "en": "This is 12.",
+      "hi": "यह 12 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school buys 3 boxes of chalk at ₹45 each and 3 dusters at ₹15 each. It pays with a ₹500 note.",
+     "hi": "एक स्कूल ₹45 वाले चॉक के 3 डिब्बे और ₹15 वाले 3 डस्टर ख़रीदता है। वह ₹500 का नोट देता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which expression gives the total cost?",
+       "hi": "कौन-सा expression कुल क़ीमत बताता है?"
+      },
+      "options": [
+       {
+        "en": "3 × 45 + 15",
+        "hi": "3 × 45 + 15"
+       },
+       {
+        "en": "3 × (45 + 15)",
+        "hi": "3 × (45 + 15)"
+       },
+       {
+        "en": "3 + 45 + 15",
+        "hi": "3 + 45 + 15"
+       },
+       {
+        "en": "45 + 15",
+        "hi": "45 + 15"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "This buys only 1 duster.",
+        "hi": "इसमें सिर्फ़ 1 डस्टर आता है।"
+       },
+       {
+        "en": "Right: 3 sets of a box and a duster.",
+        "hi": "सही: एक डिब्बे और एक डस्टर के 3 सेट।"
+       },
+       {
+        "en": "The 3 must multiply.",
+        "hi": "3 से गुणा होना है।"
+       },
+       {
+        "en": "This is one set only.",
+        "hi": "यह सिर्फ़ एक सेट है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the total cost?",
+       "hi": "कुल क़ीमत क्या है?"
+      },
+      "options": [
+       {
+        "en": "₹150",
+        "hi": "₹150"
+       },
+       {
+        "en": "₹60",
+        "hi": "₹60"
+       },
+       {
+        "en": "₹180",
+        "hi": "₹180"
+       },
+       {
+        "en": "₹135",
+        "hi": "₹135"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 × 45 + 15 is 150; dusters are 3 too.",
+        "hi": "3 × 45 + 15 = 150; डस्टर भी 3 हैं।"
+       },
+       {
+        "en": "That is one set.",
+        "hi": "यह एक सेट है।"
+       },
+       {
+        "en": "Right: 3 × 60.",
+        "hi": "सही: 3 × 60।"
+       },
+       {
+        "en": "That is the chalk only.",
+        "hi": "यह सिर्फ़ चॉक है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How much change does the school get?",
+       "hi": "स्कूल को कितना छुट्टा मिलता है?"
+      },
+      "options": [
+       {
+        "en": "₹350",
+        "hi": "₹350"
+       },
+       {
+        "en": "₹440",
+        "hi": "₹440"
+       },
+       {
+        "en": "₹180",
+        "hi": "₹180"
+       },
+       {
+        "en": "₹320",
+        "hi": "₹320"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That uses ₹150 as the cost.",
+        "hi": "इसमें क़ीमत ₹150 ली गई।"
+       },
+       {
+        "en": "That uses one set as the cost.",
+        "hi": "इसमें एक सेट की क़ीमत ली गई।"
+       },
+       {
+        "en": "That is the cost, not the change.",
+        "hi": "यह क़ीमत है, छुट्टा नहीं।"
+       },
+       {
+        "en": "Right: 500 − 3 × (45 + 15) = 320.",
+        "hi": "सही: 500 − 3 × (45 + 15) = 320।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Kabir and Meher both work out 25 × 12.",
+     "hi": "कबीर और मेहर दोनों 25 × 12 निकालते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Kabir writes 25 × (10 + 2) = 250 + 50. Is that right?",
+       "hi": "कबीर लिखता है 25 × (10 + 2) = 250 + 50। क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, 300",
+        "hi": "हाँ, 300"
+       },
+       {
+        "en": "No, it should be 250 + 2",
+        "hi": "नहीं, 250 + 2 होना चाहिए"
+       },
+       {
+        "en": "No, it should be 25 + 120",
+        "hi": "नहीं, 25 + 120 होना चाहिए"
+       },
+       {
+        "en": "No, 12 cannot be split",
+        "hi": "नहीं, 12 बाँट नहीं सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 25 × 10 + 25 × 2.",
+        "hi": "सही: 25 × 10 + 25 × 2।"
+       },
+       {
+        "en": "The 2 must be multiplied by 25 too.",
+        "hi": "2 को भी 25 से गुणा करना है।"
+       },
+       {
+        "en": "That is not equal to 25 × 12.",
+        "hi": "यह 25 × 12 के बराबर नहीं है।"
+       },
+       {
+        "en": "It can.",
+        "hi": "बाँट सकते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Meher writes 25 × 4 × 3. Is that right?",
+       "hi": "मेहर लिखती है 25 × 4 × 3। क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "No, it gives 112",
+        "hi": "नहीं, इससे 112 आता है"
+       },
+       {
+        "en": "Yes, 100 × 3 = 300",
+        "hi": "हाँ, 100 × 3 = 300"
+       },
+       {
+        "en": "No, she must add",
+        "hi": "नहीं, उसे जोड़ना चाहिए"
+       },
+       {
+        "en": "No, it gives 75",
+        "hi": "नहीं, इससे 75 आता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "25 × 4 × 3 = 300.",
+        "hi": "25 × 4 × 3 = 300।"
+       },
+       {
+        "en": "Right: 12 = 4 × 3.",
+        "hi": "सही: 12 = 4 × 3।"
+       },
+       {
+        "en": "Multiplying factors is fine.",
+        "hi": "गुणनखंडों का गुणा ठीक है।"
+       },
+       {
+        "en": "That is 25 × 3 only.",
+        "hi": "यह सिर्फ़ 25 × 3 है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-c072",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "At a bus stop, 34 people are on a bus. 9 get off, 6 get on, then 11 get off.",
+     "hi": "एक बस में 34 लोग हैं। एक स्टॉप पर 9 उतरते हैं, 6 चढ़ते हैं, फिर 11 उतरते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which expression shows the people left?",
+       "hi": "कौन-सा expression बचे लोग दिखाता है?"
+      },
+      "options": [
+       {
+        "en": "34 − 9 − 6 − 11",
+        "hi": "34 − 9 − 6 − 11"
+       },
+       {
+        "en": "34 + 9 + 6 + 11",
+        "hi": "34 + 9 + 6 + 11"
+       },
+       {
+        "en": "34 − 9 + 6 − 11",
+        "hi": "34 − 9 + 6 − 11"
+       },
+       {
+        "en": "34 − (9 + 6 + 11)",
+        "hi": "34 − (9 + 6 + 11)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The 6 got on, so it is added.",
+        "hi": "6 चढ़े, तो जुड़ते हैं।"
+       },
+       {
+        "en": "People got off too.",
+        "hi": "लोग उतरे भी।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "This takes the 6 away.",
+        "hi": "इसमें 6 घट गए।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many people are left?",
+       "hi": "कितने लोग बचे?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That takes away the 6 as well.",
+        "hi": "इसमें 6 भी घट गए।"
+       },
+       {
+        "en": "40 − 20 = 20.",
+        "hi": "40 − 20 = 20।"
+       },
+       {
+        "en": "That adds everyone.",
+        "hi": "इसमें सब जुड़ गए।"
+       },
+       {
+        "en": "Right: (34 + 6) − (9 + 11) = 40 − 20.",
+        "hi": "सही: (34 + 6) − (9 + 11) = 40 − 20।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the value of 72 − 4 × (5 + 3). Show each step and name what you did first.",
+     "hi": "72 − 4 × (5 + 3) का मान निकालो। हर स्टेप दिखाओ और बताओ कि पहले क्या किया।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Bracket first: 5 + 3 = 8, so 72 − 4 × 8. The term 4 × 8 = 32. Then 72 − 32 = 40.",
+     "hi": "पहले bracket: 5 + 3 = 8, तो 72 − 4 × 8। पद 4 × 8 = 32। फिर 72 − 32 = 40।"
+    },
+    "rubric": [
+     {
+      "en": "Works out the bracket first: 8",
+      "hi": "पहले bracket हल किया: 8"
+     },
+     {
+      "en": "Multiplies 4 × 8 = 32 before subtracting",
+      "hi": "घटाने से पहले 4 × 8 = 32 किया"
+     },
+     {
+      "en": "Gets 40",
+      "hi": "40 पाया"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-s074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Without adding, explain why 1,999 + 487 = 2,000 + 486.",
+     "hi": "बिना जोड़े समझाओ कि 1,999 + 487 = 2,000 + 486 क्यों है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The first term on the right is 1 more (2,000 instead of 1,999) and the second is 1 less (486 instead of 487). One more and one less cancel, so the sums are equal.",
+     "hi": "दाईं ओर पहला पद 1 ज़्यादा है (1,999 की जगह 2,000) और दूसरा 1 कम (487 की जगह 486)। एक ज़्यादा और एक कम कट जाते हैं, तो जोड़ बराबर हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Says the first term grew by 1",
+      "hi": "बताया कि पहला पद 1 बढ़ा"
+     },
+     {
+      "en": "Says the second term fell by 1 so the changes cancel",
+      "hi": "बताया कि दूसरा पद 1 घटा, तो बदलाव कट गए"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch02-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Arjun says, \"8 × 97 = 8 × 100 − 3 = 797.\" Check his work and correct it, explaining the mistake.",
+     "hi": "अर्जुन कहता है, \"8 × 97 = 8 × 100 − 3 = 797।\" उसका काम जाँचो, सुधारो, और ग़लती समझाओ।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "97 = 100 − 3, so 8 × 97 = 8 × 100 − 8 × 3 = 800 − 24 = 776. Arjun forgot to multiply the 3 by 8; every part of the bracket must be multiplied.",
+     "hi": "97 = 100 − 3, तो 8 × 97 = 8 × 100 − 8 × 3 = 800 − 24 = 776। अर्जुन 3 को 8 से गुणा करना भूल गया; bracket का हर हिस्सा गुणा होता है।"
+    },
+    "rubric": [
+     {
+      "en": "Says the answer 797 is wrong",
+      "hi": "बताया कि 797 ग़लत है"
+     },
+     {
+      "en": "Shows 8 × 100 − 8 × 3 = 800 − 24",
+      "hi": "8 × 100 − 8 × 3 = 800 − 24 दिखाया"
+     },
+     {
+      "en": "Gets 776 and explains the missed multiplication",
+      "hi": "776 पाया और छूटा गुणा समझाया"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp102"
+ }
+}
