@@ -245,7 +245,7 @@
   {
    "id": "c07-english-gepr1-ch14-thank-you-note",
    "topic": "14.2",
-   "template": "writing",
+   "template": "langbox",
    "title": {
     "en": "A thank-you note to soldiers",
     "hi": "सैनिकों के लिए धन्यवाद-पत्र"
@@ -253,79 +253,212 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "kind": "informal-letter",
-    "lang": "en",
+    "mode": "compose",
+    "kind": "letter",
     "task": {
-     "en": "Rohan wants to thank soldiers. Put the parts of his note in the right places.",
-     "hi": "रोहन सैनिकों को धन्यवाद देना चाहता है। उसके पत्र के भाग सही जगह पर रखो।"
+     "en": "Meher wants to thank the soldiers who guard our borders. Build her note one part at a time.",
+     "hi": "मेहर सीमाओं की रक्षा करने वाले सैनिकों को शुक्रिया कहना चाहती है। उसका नोट एक-एक भाग करके बनाओ।"
     },
     "parts": [
      {
       "id": "addr",
-      "slot": "sender",
-      "text": {
-       "en": "21, Park Street\nPune",
-       "hi": "21, पार्क स्ट्रीट\nपुणे"
-      }
+      "slot": "address",
+      "label": {
+       "en": "Your address",
+       "hi": "तुम्हारा पता"
+      },
+      "options": [
+       {
+        "text": "14 Lake Road\nBhopal",
+        "ok": true,
+        "why": {
+         "en": "Yes. Your address goes at the top right.",
+         "hi": "हाँ। तुम्हारा पता ऊपर दाईं ओर आता है।"
+        }
+       },
+       {
+        "text": "Dear Bravehearts,",
+        "ok": false,
+        "why": {
+         "en": "That is the greeting. The address comes first.",
+         "hi": "वो संबोधन है। पहले पता आता है।"
+        }
+       }
+      ]
      },
      {
       "id": "date",
       "slot": "date",
-      "text": {
-       "en": "26 January 2026",
-       "hi": "26 जनवरी 2026"
-      }
+      "label": {
+       "en": "Date",
+       "hi": "तारीख़"
+      },
+      "options": [
+       {
+        "text": "Some day soon",
+        "ok": false,
+        "why": {
+         "en": "Write the exact date.",
+         "hi": "पक्की तारीख़ लिखो।"
+        }
+       },
+       {
+        "text": "15 August 2026",
+        "ok": true,
+        "why": {
+         "en": "Yes. The date goes under the address.",
+         "hi": "हाँ। तारीख़ पते के नीचे आती है।"
+        }
+       }
+      ]
      },
      {
       "id": "hello",
-      "slot": "salutation",
-      "text": {
-       "en": "Dear Bravehearts,",
-       "hi": "प्रिय वीर सैनिको,"
-      }
+      "slot": "greeting",
+      "label": {
+       "en": "Greeting",
+       "hi": "संबोधन"
+      },
+      "options": [
+       {
+        "text": "Hey you,",
+        "ok": false,
+        "why": {
+         "en": "Too casual for soldiers.",
+         "hi": "सैनिकों के लिए बहुत अनौपचारिक।"
+        }
+       },
+       {
+        "text": "To whom it may concern,",
+        "ok": false,
+        "why": {
+         "en": "Too cold for a thank-you note.",
+         "hi": "Thank-you note के लिए बहुत रूखा।"
+        }
+       },
+       {
+        "text": "Dear Bravehearts,",
+        "ok": true,
+        "why": {
+         "en": "Yes. Warm and respectful.",
+         "hi": "हाँ। प्यार भरा और आदर वाला।"
+        }
+       }
+      ]
      },
      {
-      "id": "b1",
+      "id": "body",
       "slot": "body",
-      "text": {
-       "en": "I would like to say thank you for guarding our borders day and night.",
-       "hi": "मैं दिन-रात हमारी सीमाओं की रक्षा करने के लिए आपको धन्यवाद कहना चाहता हूँ।"
-      }
-     },
-     {
-      "id": "b2",
-      "slot": "body",
-      "text": {
-       "en": "Because of you, we can study and play in peace. I pray that you stay safe and well.",
-       "hi": "आपकी वजह से हम शांति से पढ़ और खेल पाते हैं। मैं प्रार्थना करता हूँ कि आप सुरक्षित और स्वस्थ रहें।"
-      }
+      "label": {
+       "en": "Body: what you are thankful for",
+       "hi": "मुख्य बात: किस बात का शुक्रिया"
+      },
+      "options": [
+       {
+        "text": "I would like to say thank you for guarding our borders day and night. Because of you, we can study and play in peace. I pray that you stay safe and well.",
+        "ok": true,
+        "why": {
+         "en": "Yes. It says what you thank them for, what difference it makes, and ends with a kind wish.",
+         "hi": "हाँ। ये बताता है किस बात का शुक्रिया, उससे क्या फ़र्क़ पड़ा, और एक अच्छी दुआ पर ख़त्म होता है।"
+        }
+       },
+       {
+        "text": "Thanks.",
+        "ok": false,
+        "why": {
+         "en": "Too short. Say what you are thankful for.",
+         "hi": "बहुत छोटा। बताओ किस बात का शुक्रिया।"
+        }
+       },
+       {
+        "text": "My holidays were fun and I got a new bicycle.",
+        "ok": false,
+        "why": {
+         "en": "That is off the topic.",
+         "hi": "ये विषय से बाहर है।"
+        }
+       }
+      ]
      },
      {
       "id": "close",
-      "slot": "close",
-      "text": {
-       "en": "With respect and thanks,",
-       "hi": "सम्मान और धन्यवाद के साथ,"
-      }
+      "slot": "closing",
+      "label": {
+       "en": "Closing words",
+       "hi": "अंत के शब्द"
+      },
+      "options": [
+       {
+        "text": "With respect and thanks,",
+        "ok": true,
+        "why": {
+         "en": "Yes. Respectful and warm.",
+         "hi": "हाँ। आदर और प्यार भरा।"
+        }
+       },
+       {
+        "text": "Goodbye forever,",
+        "ok": false,
+        "why": {
+         "en": "Sad and unfriendly.",
+         "hi": "दुखी और रूखा।"
+        }
+       },
+       {
+        "text": "See you soon, buddy,",
+        "ok": false,
+        "why": {
+         "en": "Too casual for soldiers.",
+         "hi": "सैनिकों के लिए बहुत अनौपचारिक।"
+        }
+       }
+      ]
      },
      {
       "id": "name",
-      "slot": "signature",
-      "text": {
-       "en": "Rohan",
-       "hi": "रोहन"
-      }
+      "slot": "name",
+      "label": {
+       "en": "Your name",
+       "hi": "तुम्हारा नाम"
+      },
+      "options": [
+       {
+        "text": "Your friend",
+        "ok": false,
+        "why": {
+         "en": "Write your own name so they know who wrote.",
+         "hi": "अपना नाम लिखो ताकि पता चले किसने लिखा।"
+        }
+       },
+       {
+        "text": "Meher",
+        "ok": true,
+        "why": {
+         "en": "Yes. Your name comes last.",
+         "hi": "हाँ। नाम आख़िर में आता है।"
+        }
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "part:hello",
-     "expect": "placed:hello",
+     "target": "opt:addr:0",
+     "expect": "good:addr",
      "say": {
-      "en": "Pick the greeting and put it in its slot.",
-      "hi": "अभिवादन चुनो और उसे उसके स्थान पर रखो।"
+      "en": "Part 1: choose the line that fits the your address.",
+      "hi": "भाग 1: तुम्हारा पता के लिए सही पंक्ति चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:date:1",
+     "expect": "good:date",
+     "say": {
+      "en": "Part 2: choose the line that fits the date.",
+      "hi": "भाग 2: तारीख़ के लिए सही पंक्ति चुनो।"
      }
     },
     {
@@ -355,27 +488,45 @@
     },
     {
      "kind": "do",
-     "target": "part:close",
-     "expect": "placed:close",
+     "target": "opt:hello:2",
+     "expect": "good:hello",
      "say": {
-      "en": "Put the closing words in their slot.",
-      "hi": "समापन के शब्द उनके स्थान पर रखो।"
+      "en": "Part 3: choose the line that fits the greeting.",
+      "hi": "भाग 3: संबोधन के लिए सही पंक्ति चुनो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "opt:body:0",
+     "expect": "good:body",
      "say": {
-      "en": "Place every part, then press Check.",
-      "hi": "सारे भाग रखो, फिर जाँचो दबाओ।"
+      "en": "Part 4: choose the line that fits the body.",
+      "hi": "भाग 4: मुख्य बात के लिए सही पंक्ति चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:close:0",
+     "expect": "good:close",
+     "say": {
+      "en": "Part 5: choose the line that fits the closing words.",
+      "hi": "भाग 5: अंत के शब्द के लिए सही पंक्ति चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:name:1",
+     "expect": "good:name",
+     "say": {
+      "en": "Part 6: choose the line that fits the your name.",
+      "hi": "भाग 6: तुम्हारा नाम के लिए सही पंक्ति चुनो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A thank-you note is short and sincere. It names who you thank, says what you are thankful for, and ends warmly. Rohan thanks soldiers for guarding the borders and for the peace that follows. Keep it to about fifty words.",
-      "hi": "धन्यवाद-पत्र छोटा और सच्चा होता है। उसमें बताया जाता है कि किसे धन्यवाद दे रहे हैं, किस बात के लिए, और अंत स्नेह से होता है। रोहन सीमाओं की रक्षा और उससे मिलने वाली शांति के लिए धन्यवाद देता है। इसे लगभग पचास शब्दों में रखो।"
+      "en": "A thank-you note is short and sincere. It names who you thank, says what you are thankful for, and ends warmly. Meher thanks soldiers for guarding the borders and for the peace that follows. Keep it to about fifty words.",
+      "hi": "धन्यवाद-पत्र छोटा और सच्चा होता है। उसमें बताया जाता है कि किसे धन्यवाद दे रहे हैं, किस बात के लिए, और अंत स्नेह से होता है। मेहर सीमाओं की रक्षा और उससे मिलने वाली शांति के लिए धन्यवाद देती है। इसे लगभग पचास शब्दों में रखो।"
      }
     },
     {
@@ -467,7 +618,7 @@
   {
    "id": "c07-english-gepr1-ch14-guarding",
    "topic": "14.3",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "Where do soldiers guard?",
     "hi": "सैनिक कहाँ पहरा देते हैं?"
@@ -475,6 +626,15 @@
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Where do soldiers guard?",
+     "hi": "सैनिक कहाँ पहरा देते हैं?"
+    },
+    "ask": {
+     "en": "Read the job on the card. Tap where the soldier does it.",
+     "hi": "कार्ड पर लिखा काम पढ़ो। वो जगह छुओ जहाँ सैनिक ये करता है।"
+    },
     "bins": [
      {
       "id": "land",
@@ -500,18 +660,6 @@
     ],
     "cards": [
      {
-      "id": "hill",
-      "text": {
-       "en": "Climbing icy heights",
-       "hi": "बर्फ़ीली ऊँचाइयाँ चढ़ना"
-      },
-      "bin": "land",
-      "why": {
-       "en": "'Climbing icy heights' happens on land.",
-       "hi": "'बर्फ़ीली ऊँचाइयाँ चढ़ना' ज़मीन पर होता है।"
-      }
-     },
-     {
       "id": "desert",
       "text": {
        "en": "Crossing hot deserts",
@@ -521,6 +669,30 @@
       "why": {
        "en": "'Crossing hot deserts' happens on land.",
        "hi": "'तपते रेगिस्तान पार करना' ज़मीन पर होता है।"
+      }
+     },
+     {
+      "id": "coast",
+      "text": {
+       "en": "Patrolling the coast by ship",
+       "hi": "जहाज़ से तट की गश्त"
+      },
+      "bin": "sea",
+      "why": {
+       "en": "'Patrolling the coast by ship' happens at sea.",
+       "hi": "'जहाज़ से तट की गश्त' समुद्र में होता है।"
+      }
+     },
+     {
+      "id": "hill",
+      "text": {
+       "en": "Climbing icy heights",
+       "hi": "बर्फ़ीली ऊँचाइयाँ चढ़ना"
+      },
+      "bin": "land",
+      "why": {
+       "en": "'Climbing icy heights' happens on land.",
+       "hi": "'बर्फ़ीली ऊँचाइयाँ चढ़ना' ज़मीन पर होता है।"
       }
      },
      {
@@ -545,18 +717,6 @@
       "why": {
        "en": "'Watching the vast ocean' happens at sea.",
        "hi": "'विशाल समुद्र पर नज़र रखना' समुद्र में होता है।"
-      }
-     },
-     {
-      "id": "coast",
-      "text": {
-       "en": "Patrolling the coast by ship",
-       "hi": "जहाज़ से तट की गश्त"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "'Patrolling the coast by ship' happens at sea.",
-       "hi": "'जहाज़ से तट की गश्त' समुद्र में होता है।"
       }
      },
      {
@@ -588,11 +748,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:desert",
+     "target": "bin:land",
      "expect": "correct:desert",
      "say": {
-      "en": "Tap a card, then tap where the soldier works.",
-      "hi": "कार्ड छुओ, फिर वह जगह छुओ जहाँ सैनिक काम करता है।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -622,20 +782,56 @@
     },
     {
      "kind": "do",
-     "target": "card:coast",
+     "target": "bin:sea",
      "expect": "correct:coast",
      "say": {
-      "en": "Place the 'coast' card.",
-      "hi": "'coast' वाला कार्ड रखो।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:land",
+     "expect": "correct:hill",
      "say": {
-      "en": "Sort every card, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:land",
+     "expect": "correct:marsh",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:sea",
+     "expect": "correct:ocean",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:air",
+     "expect": "correct:jet",
+     "say": {
+      "en": "Card 6: read it and tap the box where it belongs.",
+      "hi": "कार्ड 6: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:air",
+     "expect": "correct:sky",
+     "say": {
+      "en": "Card 7: read it and tap the box where it belongs.",
+      "hi": "कार्ड 7: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {

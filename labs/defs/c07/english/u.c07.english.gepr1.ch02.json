@@ -46,182 +46,205 @@
   {
    "id": "c07-english-gepr1-ch02-simile-metaphor",
    "topic": "2.2",
-   "template": "sort",
+   "template": "langbox",
    "title": {
     "en": "Simile or metaphor?",
     "hi": "उपमा या रूपक?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Simile or metaphor?",
+     "hi": "Simile या metaphor?"
+    },
     "bins": [
      {
       "id": "s",
       "label": {
        "en": "Simile (like, as)",
-       "hi": "उपमा (like, as)"
+       "hi": "उपमा: simile (like, as)"
+      },
+      "short": {
+       "en": "Simile",
+       "hi": "Simile"
+      },
+      "tip": {
+       "en": "A simile uses \"like\" or \"as\" to compare.",
+       "hi": "Simile तुलना के लिए \"like\" या \"as\" लगाता है।"
       }
      },
      {
       "id": "m",
       "label": {
-       "en": "Metaphor (is)",
-       "hi": "रूपक (है)"
+       "en": "Metaphor (is, was)",
+       "hi": "रूपक: metaphor (is, was)"
+      },
+      "short": {
+       "en": "Metaphor",
+       "hi": "Metaphor"
+      },
+      "tip": {
+       "en": "A metaphor says one thing IS another, with no \"like\" or \"as\".",
+       "hi": "Metaphor कहता है कि एक चीज़ दूसरी चीज़ ही है, बिना \"like\" या \"as\" के।"
       }
      }
     ],
     "cards": [
      {
       "id": "moon",
-      "text": {
-       "en": "The moon is a silver coin in the sky.",
-       "hi": "चाँद आसमान में चाँदी का सिक्का है।"
-      },
+      "text": "The moon is a silver coin in the sky.",
       "bin": "m",
       "why": {
-       "en": "It says the moon IS a coin, without 'like' or 'as'. That is a metaphor.",
-       "hi": "यह कहता है कि चाँद सिक्का है, बिना 'like' या 'as' के। यह रूपक है।"
-      }
+       "en": "It says the moon IS a coin, with no \"like\" or \"as\". That is a metaphor.",
+       "hi": "यह कहता है चाँद सिक्का ही है, बिना \"like\" या \"as\" के। यह metaphor है।"
+      },
+      "tag": "silver coin"
      },
      {
       "id": "mango",
-      "text": {
-       "en": "The mango was as sweet as honey.",
-       "hi": "आम शहद जितना मीठा था।"
-      },
+      "text": "The mango was as sweet as honey.",
       "bin": "s",
       "why": {
-       "en": "The words 'as ... as' compare the mango with honey. That is a simile.",
-       "hi": "'as ... as' आम की तुलना शहद से करता है। यह उपमा है।"
-      }
+       "en": "\"as ... as\" compares the mango with honey. That is a simile.",
+       "hi": "\"as ... as\" आम की तुलना शहद से करता है। यह simile है।"
+      },
+      "tag": "sweet as honey"
      },
      {
       "id": "class",
-      "text": {
-       "en": "The classroom was a beehive at lunch.",
-       "hi": "खाने की छुट्टी में कक्षा मधुमक्खियों का छत्ता थी।"
-      },
+      "text": "The classroom was a beehive at lunch.",
       "bin": "m",
       "why": {
-       "en": "The classroom IS a beehive, with no 'like' or 'as'. That is a metaphor.",
-       "hi": "कक्षा मधुमक्खियों का छत्ता ही है, 'like' या 'as' नहीं है। यह रूपक है।"
-      }
+       "en": "The classroom WAS a beehive: no \"like\" or \"as\". That is a metaphor.",
+       "hi": "क्लास मधुमक्खी का छत्ता ही थी: \"like\" या \"as\" नहीं। यह metaphor है।"
+      },
+      "tag": "a beehive"
      },
      {
       "id": "lion",
-      "text": {
-       "en": "He roared like a lion on the cricket field.",
-       "hi": "वह क्रिकेट के मैदान पर शेर की तरह दहाड़ा।"
-      },
+      "text": "He roared like a lion on the cricket field.",
       "bin": "s",
       "why": {
-       "en": "'like' compares him with a lion. That is a simile.",
-       "hi": "'like' उसकी तुलना शेर से करता है। यह उपमा है।"
-      }
+       "en": "\"like\" compares him with a lion. That is a simile.",
+       "hi": "\"like\" उसकी तुलना शेर से करता है। यह simile है।"
+      },
+      "tag": "like a lion"
      },
      {
       "id": "pond",
-      "text": {
-       "en": "The village pond is a mirror at dawn.",
-       "hi": "गाँव का तालाब सुबह दर्पण है।"
-      },
+      "text": "The village pond is a mirror at dawn.",
       "bin": "m",
       "why": {
        "en": "The pond IS a mirror: a direct comparison. That is a metaphor.",
-       "hi": "तालाब दर्पण ही है: सीधी तुलना। यह रूपक है।"
-      }
+       "hi": "तालाब शीशा ही है: सीधी तुलना। यह metaphor है।"
+      },
+      "tag": "a mirror"
      },
      {
       "id": "blanket",
-      "text": {
-       "en": "Dadi's lap is as warm as a blanket.",
-       "hi": "दादी की गोद कंबल जितनी गर्म है।"
-      },
+      "text": "Dadi's lap is as warm as a blanket.",
       "bin": "s",
       "why": {
-       "en": "'as ... as' compares her lap with a blanket. That is a simile.",
-       "hi": "'as ... as' गोद की तुलना कंबल से करता है। यह उपमा है।"
-      }
+       "en": "\"as ... as\" compares her lap with a blanket. That is a simile.",
+       "hi": "\"as ... as\" गोद की तुलना कंबल से करता है। यह simile है।"
+      },
+      "tag": "warm as a blanket"
      },
      {
       "id": "truck",
-      "text": {
-       "en": "The truck was a slow elephant on the hill road.",
-       "hi": "पहाड़ी सड़क पर ट्रक धीमा हाथी था।"
-      },
+      "text": "The old truck was a slow elephant on the hill road.",
       "bin": "m",
       "why": {
-       "en": "The truck IS an elephant: no 'like' or 'as'. That is a metaphor.",
-       "hi": "ट्रक हाथी ही है: 'like' या 'as' नहीं है। यह रूपक है।"
-      }
+       "en": "The truck WAS an elephant: no \"like\" or \"as\". That is a metaphor.",
+       "hi": "ट्रक हाथी ही था: \"like\" या \"as\" नहीं। यह metaphor है।"
+      },
+      "tag": "slow elephant"
      },
      {
       "id": "kitten",
-      "text": {
-       "en": "The kitten curled up like a tiny ball.",
-       "hi": "बिल्ली का बच्चा नन्ही गेंद की तरह सिकुड़ गया।"
-      },
+      "text": "The kitten curled up like a ball of wool.",
       "bin": "s",
       "why": {
-       "en": "'like' compares the kitten with a ball. That is a simile.",
-       "hi": "'like' बिल्ली के बच्चे की तुलना गेंद से करता है। यह उपमा है।"
-      }
+       "en": "\"like\" compares the kitten with a ball. That is a simile.",
+       "hi": "\"like\" बिल्ली के बच्चे की तुलना गेंद से करता है। यह simile है।"
+      },
+      "tag": "like a ball"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:mango",
+     "target": "bin:m",
+     "expect": "correct:moon",
+     "say": {
+      "en": "Card 1: \"The moon is a silver coin in the sky.\" Look for \"like\" or \"as\". There is none, so which box?",
+      "hi": "कार्ड 1: \"The moon is a silver coin in the sky.\" \"like\" या \"as\" ढूँढो। कोई नहीं है, तो कौन-सा डिब्बा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:s",
      "expect": "correct:mango",
      "say": {
-      "en": "Tap the card, then tap the group it belongs to.",
-      "hi": "कार्ड छुओ, फिर वह समूह छुओ जिसमें वह आता है।"
+      "en": "Card 2 has \"as sweet as\". Put it in the box for comparisons with like or as.",
+      "hi": "कार्ड 2 में \"as sweet as\" है। इसे like या as वाली तुलना के डिब्बे में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "'The night was as dark as coal.' Which group does it go to?",
-      "hi": "'The night was as dark as coal.' किस समूह में जाएगा?"
+      "en": "Card 3: \"The classroom was a beehive at lunch.\" Simile or metaphor?",
+      "hi": "कार्ड 3: \"The classroom was a beehive at lunch.\" Simile या metaphor?"
      },
      "options": [
       {
-       "id": "s",
-       "en": "Simile",
-       "hi": "उपमा"
+       "id": "m",
+       "en": "Metaphor: it says the class WAS a beehive",
+       "hi": "Metaphor: क्लास छत्ता ही थी"
       },
       {
-       "id": "m",
-       "en": "Metaphor",
-       "hi": "रूपक"
+       "id": "s",
+       "en": "Simile: it compares two things",
+       "hi": "Simile: यह दो चीज़ों की तुलना करता है"
       }
      ],
-     "answer": "s"
+     "answer": "m"
     },
     {
      "kind": "do",
-     "target": "card:moon",
-     "expect": "correct:moon",
+     "target": "bin:m",
+     "expect": "correct:class",
      "say": {
-      "en": "Place the moon card.",
-      "hi": "चाँद वाला कार्ड रखो।"
+      "en": "Both compare, but this card has no \"like\" or \"as\". Sort it.",
+      "hi": "दोनों तुलना करते हैं, लेकिन इस कार्ड में \"like\" या \"as\" नहीं है। इसे रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:s",
+     "expect": "correct:lion",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Card 4: \"He roared like a lion.\" Find the clue word and sort it.",
+      "hi": "कार्ड 4: \"He roared like a lion.\" संकेत वाला शब्द ढूँढो और रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:m",
+     "expect": "correct:pond",
+     "say": {
+      "en": "Card 5: \"The village pond is a mirror at dawn.\" Sort it.",
+      "hi": "कार्ड 5: \"The village pond is a mirror at dawn.\" इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Both a simile and a metaphor compare two different things. A simile uses 'like' or 'as' to compare. A metaphor says one thing IS another. In the poem, the king's hard struggle is shown through the spider's climbing.",
-      "hi": "उपमा और रूपक दोनों दो अलग चीज़ों की तुलना करते हैं। उपमा में 'like' या 'as' से तुलना होती है। रूपक कहता है कि एक चीज़ दूसरी ही है। कविता में राजा के कठिन संघर्ष को मकड़ी के चढ़ने से दिखाया गया है।"
+      "en": "A simile and a metaphor both compare two different things. A simile shows the comparison with \"like\" or \"as\": as sweet as honey, like a lion. A metaphor says one thing IS the other: the pond is a mirror. Comparisons help a reader picture a thing quickly.",
+      "hi": "Simile और metaphor दोनों दो अलग चीज़ों की तुलना करते हैं। Simile तुलना \"like\" या \"as\" से दिखाता है: as sweet as honey, like a lion। Metaphor कहता है कि एक चीज़ दूसरी ही है: the pond is a mirror। तुलना से पाठक किसी चीज़ को जल्दी मन में देख लेता है।"
      }
     },
     {
@@ -230,82 +253,82 @@
       {
        "q": {
         "en": "Which sentence is a metaphor?",
-        "hi": "कौन-सा वाक्य रूपक है?"
+        "hi": "कौन-सा वाक्य metaphor है?"
        },
        "options": [
         {
-         "en": "Her smile is the morning sun.",
-         "hi": "Her smile is the morning sun. (उसकी मुस्कान सुबह का सूरज है।)"
+         "en": "Her smile was sunshine.",
+         "hi": "वाक्य: Her smile was sunshine."
         },
         {
-         "en": "Her smile is as bright as the sun.",
-         "hi": "Her smile is as bright as the sun. (उसकी मुस्कान सूरज जितनी चमकीली है।)"
+         "en": "Her smile was like sunshine.",
+         "hi": "वाक्य: Her smile was like sunshine."
         },
         {
-         "en": "Her smile shines like the sun.",
-         "hi": "Her smile shines like the sun. (उसकी मुस्कान सूरज की तरह चमकती है।)"
+         "en": "Her smile was as bright as sunshine.",
+         "hi": "वाक्य: Her smile was as bright as sunshine."
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "It says her smile IS the sun, with no 'like' or 'as'.",
-        "hi": "यह कहता है कि उसकी मुस्कान सूरज ही है, 'like' या 'as' नहीं है।"
-       },
        "wrong": [
         "",
         {
-         "en": "'as bright as' is the sign of a simile.",
-         "hi": "'as bright as' उपमा की पहचान है।"
+         "en": "\"like\" makes this a simile.",
+         "hi": "\"like\" इसे simile बनाता है।"
         },
         {
-         "en": "'like the sun' is the sign of a simile.",
-         "hi": "'like the sun' उपमा की पहचान है।"
+         "en": "\"as ... as\" makes this a simile.",
+         "hi": "\"as ... as\" इसे simile बनाता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "It says the smile WAS sunshine, with no \"like\" or \"as\".",
+        "hi": "यह कहता है मुस्कान धूप ही थी, बिना \"like\" या \"as\" के।"
+       }
       },
       {
        "q": {
-        "en": "What do 'like' and 'as' tell you?",
-        "hi": "'like' और 'as' से क्या पता चलता है?"
+        "en": "What do a simile and a metaphor have in common?",
+        "hi": "Simile और metaphor में क्या एक-सा है?"
        },
        "options": [
         {
-         "en": "It is a simile",
-         "hi": "यह उपमा है"
+         "en": "Both rhyme",
+         "hi": "दोनों में तुक होती है"
         },
         {
-         "en": "It is a metaphor",
-         "hi": "यह रूपक है"
+         "en": "Both compare two different things",
+         "hi": "दोनों दो अलग चीज़ों की तुलना करते हैं"
         },
         {
-         "en": "It is a question",
-         "hi": "यह प्रश्न है"
+         "en": "Both use the word \"like\"",
+         "hi": "दोनों में \"like\" आता है"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "These words compare two things openly, so the sentence is a simile.",
-        "hi": "ये शब्द दो चीज़ों की सीधी तुलना करते हैं, इसलिए वाक्य उपमा है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Rhyme is about sounds at the end of lines, not comparison.",
+         "hi": "तुक पंक्तियों के अंत की आवाज़ है, तुलना नहीं।"
+        },
         "",
         {
-         "en": "A metaphor does not use 'like' or 'as'. It says one thing is another.",
-         "hi": "रूपक में 'like' या 'as' नहीं होता। वह कहता है कि एक चीज़ दूसरी है।"
-        },
-        {
-         "en": "A question needs a question mark and a question word. 'like' and 'as' do not make a question.",
-         "hi": "प्रश्न में प्रश्नचिह्न और प्रश्नवाचक शब्द चाहिए। 'like' और 'as' से प्रश्न नहीं बनता।"
+         "en": "Only a simile uses \"like\" or \"as\".",
+         "hi": "सिर्फ़ simile में \"like\" या \"as\" आता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Both are comparisons; only the way they compare is different.",
+        "hi": "दोनों तुलना हैं; बस तुलना का तरीक़ा अलग है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Make one simile and one metaphor about a school bell. Share them with a friend.",
-      "hi": "स्कूल की घंटी के बारे में एक उपमा और एक रूपक बनाओ। किसी दोस्त को सुनाओ।"
+      "en": "Sort the last three cards. Then turn one simile into a metaphor: \"as warm as a blanket\" becomes \"Dadi's lap is a blanket\".",
+      "hi": "बाक़ी तीन कार्ड रखो। फिर एक simile को metaphor बनाओ: \"as warm as a blanket\" से \"Dadi's lap is a blanket\"।"
      }
     }
    ]
@@ -313,104 +336,71 @@
   {
    "id": "c07-english-gepr1-ch02-word-meanings",
    "topic": "2.3",
-   "template": "match",
+   "template": "reader",
    "title": {
     "en": "Brave words and their meanings",
     "hi": "साहस के शब्द और उनके अर्थ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "vocab",
+    "lang": "en",
+    "passage": {
+     "title": {
+      "en": "The king and the spider",
+      "hi": "राजा और मकड़ी"
+     },
+     "lines": [
+      "The king sat alone, full of despair.",
+      "He watched a little spider toil up its thin thread.",
+      "It would strive to reach the top, again and again.",
+      "The king pondered what the spider was showing him.",
+      "Then he braced himself for one more try.",
+      "Every endeavour, big or small, asks us to try again."
+     ]
+    },
+    "words": [
      {
-      "id": "toil",
-      "left": {
-       "en": "toil",
-       "hi": "toil"
-      },
-      "right": {
-       "en": "to work very hard for a long time",
+      "w": "toil",
+      "meaning": {
+       "en": "To work very hard for a long time",
        "hi": "बहुत देर तक कड़ी मेहनत करना"
-      },
-      "why": {
-       "en": "toil means to work very hard for a long time.",
-       "hi": "toil का अर्थ है: बहुत देर तक कड़ी मेहनत करना।"
       }
      },
      {
-      "id": "strive",
-      "left": {
-       "en": "strive",
-       "hi": "strive"
-      },
-      "right": {
-       "en": "to try very hard to achieve something",
+      "w": "strive",
+      "meaning": {
+       "en": "To try very hard to get something",
        "hi": "कुछ पाने के लिए पूरी कोशिश करना"
-      },
-      "why": {
-       "en": "strive means to try very hard to achieve something.",
-       "hi": "strive का अर्थ है: कुछ पाने के लिए पूरी कोशिश करना।"
       }
      },
      {
-      "id": "braced",
-      "left": {
-       "en": "braced",
-       "hi": "braced"
-      },
-      "right": {
-       "en": "got ready for something difficult",
-       "hi": "किसी मुश्किल के लिए तैयार हुआ"
-      },
-      "why": {
-       "en": "braced means got ready for something difficult.",
-       "hi": "braced का अर्थ है: किसी मुश्किल के लिए तैयार हुआ।"
+      "w": "despair",
+      "meaning": {
+       "en": "The feeling of having lost all hope",
+       "hi": "सारी उम्मीद खो देने का भाव"
       }
      },
      {
-      "id": "endeavour",
-      "left": {
-       "en": "endeavour",
-       "hi": "endeavour"
-      },
-      "right": {
-       "en": "a serious attempt to do something",
-       "hi": "कुछ करने की गंभीर कोशिश"
-      },
-      "why": {
-       "en": "endeavour means a serious attempt to do something.",
-       "hi": "endeavour का अर्थ है: कुछ करने की गंभीर कोशिश।"
-      }
-     },
-     {
-      "id": "pondered",
-      "left": {
-       "en": "pondered",
-       "hi": "pondered"
-      },
-      "right": {
-       "en": "thought about something carefully",
+      "w": "pondered",
+      "meaning": {
+       "en": "Thought about something carefully",
        "hi": "किसी बात पर ध्यान से सोचा"
-      },
-      "why": {
-       "en": "pondered means thought about something carefully.",
-       "hi": "pondered का अर्थ है: किसी बात पर ध्यान से सोचा।"
       }
      },
      {
-      "id": "despair",
-      "left": {
-       "en": "despair",
-       "hi": "despair"
-      },
-      "right": {
-       "en": "the feeling of having lost all hope",
-       "hi": "सारी आशा खो देने का भाव"
-      },
-      "why": {
-       "en": "despair means the feeling of having lost all hope.",
-       "hi": "despair का अर्थ है: सारी आशा खो देने का भाव।"
+      "w": "braced",
+      "meaning": {
+       "en": "Got ready for something difficult",
+       "hi": "किसी मुश्किल के लिए ख़ुद को तैयार किया"
+      }
+     },
+     {
+      "w": "endeavour",
+      "meaning": {
+       "en": "A serious attempt to do something",
+       "hi": "कुछ करने की पक्की कोशिश"
       }
      }
     ]
@@ -418,70 +408,79 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:toil",
-     "expect": "matched:toil",
+     "target": "word:despair",
+     "expect": "found:despair",
      "say": {
-      "en": "Tap a word on the left, then tap its meaning on the right.",
-      "hi": "बाईं ओर का शब्द छुओ, फिर दाईं ओर उसका अर्थ छुओ।"
+      "en": "This short retelling uses six effort words. Tap \"despair\" in line 1.",
+      "hi": "इस छोटी कहानी में मेहनत वाले छह शब्द हैं। पंक्ति 1 में \"despair\" छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:toil",
+     "expect": "found:toil",
+     "say": {
+      "en": "The spider works hard. Tap \"toil\".",
+      "hi": "मकड़ी कड़ी मेहनत करती है। \"toil\" छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which word means to think carefully about something?",
-      "hi": "कौन-सा शब्द किसी बात पर ध्यान से सोचने का अर्थ देता है?"
+      "en": "\"It would strive to reach the top.\" What does strive mean?",
+      "hi": "\"It would strive to reach the top.\" Strive का क्या अर्थ है?"
      },
      "options": [
       {
-       "id": "pondered",
-       "en": "pondered",
-       "hi": "pondered (सोच-विचार किया)"
+       "id": "try",
+       "en": "To try very hard",
+       "hi": "बहुत कोशिश करना"
       },
       {
-       "id": "braced",
-       "en": "braced",
-       "hi": "braced (तैयार हुआ)"
+       "id": "rest",
+       "en": "To rest for a while",
+       "hi": "थोड़ी देर आराम करना"
       },
       {
-       "id": "toil",
-       "en": "toil",
-       "hi": "toil (कड़ी मेहनत)"
+       "id": "fall",
+       "en": "To fall down",
+       "hi": "नीचे गिरना"
       }
      ],
-     "answer": "pondered"
+     "answer": "try"
     },
     {
      "kind": "do",
-     "target": "left:pondered",
-     "expect": "matched:pondered",
+     "target": "word:strive",
+     "expect": "found:strive",
      "say": {
-      "en": "Match 'pondered' with its meaning.",
-      "hi": "'pondered' को उसके अर्थ से मिलाओ।"
+      "en": "Tap \"strive\" and check your guess.",
+      "hi": "\"strive\" छुओ और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "left:despair",
-     "expect": "matched:despair",
+     "target": "word:pondered",
+     "expect": "found:pondered",
      "say": {
-      "en": "Match the other words too.",
-      "hi": "बाक़ी शब्द भी मिलाओ।"
+      "en": "The king thinks carefully. Tap \"pondered\".",
+      "hi": "राजा ध्यान से सोचता है। \"pondered\" छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "word:braced",
+     "expect": "found:braced",
      "say": {
-      "en": "When every pair is joined, press Check.",
-      "hi": "जब हर जोड़ी मिल जाए, जाँचो दबाओ।"
+      "en": "Tap \"braced\": what does the king get ready for?",
+      "hi": "\"braced\" छुओ: राजा किस बात के लिए तैयार होता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "These words tell how hard it is to keep trying. The spider has to toil and strive, and the king first feels despair. When he pondered, he found courage and braced himself for another try.",
-      "hi": "ये शब्द बताते हैं कि हार न मानना कितना कठिन है। मकड़ी को toil और strive करना पड़ता है, और राजा पहले despair महसूस करता है। जब उसने pondered किया, उसे हिम्मत मिली और उसने फिर से कोशिश के लिए अपने को braced किया।"
+      "en": "These words show the steps of not giving up. Despair is the low feeling at the start. Toil and strive are the hard work and the trying. Pondered is careful thinking, and braced is getting ready for something difficult. An endeavour is a serious attempt, and every endeavour needs these steps.",
+      "hi": "ये शब्द हार न मानने के क़दम दिखाते हैं। Despair शुरुआत का उदास भाव है। Toil और strive कड़ी मेहनत और कोशिश हैं। Pondered ध्यान से सोचना है, और braced किसी मुश्किल के लिए तैयार होना। Endeavour पक्की कोशिश है, और हर endeavour में ये क़दम लगते हैं।"
      }
     },
     {
@@ -489,83 +488,83 @@
      "items": [
       {
        "q": {
-        "en": "'Ants toil to store food.' What does toil mean here?",
-        "hi": "'Ants toil to store food.' यहाँ toil का क्या अर्थ है?"
-       },
-       "options": [
-        {
-         "en": "work hard",
-         "hi": "कड़ी मेहनत करना"
-        },
-        {
-         "en": "sleep late",
-         "hi": "देर तक सोना"
-        },
-        {
-         "en": "play games",
-         "hi": "खेल खेलना"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Ants work hard for a long time to gather food.",
-        "hi": "चींटियाँ भोजन जमा करने के लिए देर तक कड़ी मेहनत करती हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Ants do not sleep late while they gather food. The sentence is about work.",
-         "hi": "भोजन जमा करते समय चींटियाँ देर तक सोती नहीं। वाक्य मेहनत के बारे में है।"
-        },
-        {
-         "en": "Gathering food is not play. It is hard work.",
-         "hi": "भोजन जमा करना खेल नहीं है। यह कड़ी मेहनत है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which word shows that a person has lost hope?",
-        "hi": "कौन-सा शब्द बताता है कि व्यक्ति ने आशा खो दी है?"
+        "en": "Which word is the opposite of hope?",
+        "hi": "कौन-सा शब्द उम्मीद का उल्टा है?"
        },
        "options": [
         {
          "en": "despair",
-         "hi": "despair (निराशा)"
-        },
-        {
-         "en": "strive",
-         "hi": "strive (पूरी कोशिश करना)"
+         "hi": "शब्द: despair"
         },
         {
          "en": "endeavour",
-         "hi": "endeavour (प्रयास)"
+         "hi": "शब्द: endeavour"
+        },
+        {
+         "en": "strive",
+         "hi": "शब्द: strive"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Despair is the feeling of having no hope left.",
-        "hi": "Despair वह भाव है जब आशा बिल्कुल नहीं बचती।"
-       },
        "wrong": [
         "",
         {
-         "en": "Strive means to try hard, which shows hope.",
-         "hi": "Strive का अर्थ पूरी कोशिश करना है, जिसमें आशा दिखती है।"
+         "en": "An endeavour is an attempt, full of hope.",
+         "hi": "Endeavour कोशिश है, उम्मीद से भरी।"
         },
         {
-         "en": "Endeavour is a serious attempt. A person who tries still has hope.",
-         "hi": "Endeavour गंभीर कोशिश है। कोशिश करने वाले में आशा बची रहती है।"
+         "en": "To strive is to keep trying.",
+         "hi": "Strive का अर्थ है कोशिश करते रहना।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Despair means having lost all hope.",
+        "hi": "Despair का अर्थ है सारी उम्मीद खो देना।"
+       }
+      },
+      {
+       "q": {
+        "en": "\"Mira braced herself before the high jump.\" What did Mira do?",
+        "hi": "\"Mira braced herself before the high jump.\" मीरा ने क्या किया?"
+       },
+       "options": [
+        {
+         "en": "She gave up",
+         "hi": "उसने हार मान ली"
+        },
+        {
+         "en": "She got ready for something difficult",
+         "hi": "वह किसी मुश्किल के लिए तैयार हुई"
+        },
+        {
+         "en": "She fell asleep",
+         "hi": "वह सो गई"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Bracing is the opposite of giving up.",
+         "hi": "Brace करना हार मानने का उल्टा है।"
+        },
+        "",
+        {
+         "en": "Braced has nothing to do with sleep.",
+         "hi": "Braced का नींद से कोई लेना-देना नहीं।"
+        }
+       ],
+       "why": {
+        "en": "To brace yourself is to get ready for something hard.",
+        "hi": "Brace yourself का अर्थ है किसी मुश्किल के लिए तैयार होना।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Use 'strive' or 'toil' in a sentence about your own practice for a sport or a song.",
-      "hi": "अपने किसी खेल या गाने के अभ्यास के बारे में 'strive' या 'toil' से एक वाक्य बनाओ।"
+      "en": "Tap \"endeavour\" too. Then use two of these words in sentences about something you learnt slowly, like riding a cycle.",
+      "hi": "\"endeavour\" भी छुओ। फिर इनमें से दो शब्दों से किसी ऐसी चीज़ पर वाक्य बनाओ जो तुमने धीरे-धीरे सीखी, जैसे साइकिल चलाना।"
      }
     }
    ]
@@ -573,137 +572,355 @@
   {
    "id": "c07-english-gepr1-ch02-letter-cousin",
    "topic": "2.5",
-   "template": "writing",
+   "template": "langbox",
    "title": {
     "en": "A letter to a cousin",
     "hi": "चचेरे भाई-बहन को पत्र"
    },
-   "minutes": 5,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "kind": "informal-letter",
-    "lang": "en",
+    "mode": "compose",
+    "kind": "letter",
     "task": {
-     "en": "Meera felt like giving up swimming practice. Put the parts of her letter to her cousin in the right places.",
-     "hi": "मीरा को तैराकी का अभ्यास छोड़ देने का मन हो रहा था। चचेरी बहन को लिखे उसके पत्र के भाग सही जगह रखो।"
+     "en": "Mira felt like giving up swimming practice. Build Mira's letter to cousin Riya, one part at a time.",
+     "hi": "मीरा का तैराकी की प्रैक्टिस छोड़ने का मन था। cousin रिया को लिखा मीरा का पत्र, एक-एक भाग करके बनाओ।"
     },
     "parts": [
      {
-      "id": "addr",
-      "slot": "sender",
-      "text": {
-       "en": "14, Lake Road\nUdaipur",
-       "hi": "14, लेक रोड\nउदयपुर"
-      }
+      "id": "address",
+      "slot": "address",
+      "label": {
+       "en": "Your address",
+       "hi": "अपना पता"
+      },
+      "options": [
+       {
+        "text": "14, Lake Road\nUdaipur",
+        "ok": true,
+        "why": {
+         "en": "Yes. House number, road and town go at the top right.",
+         "hi": "हाँ। मकान नंबर, सड़क और शहर ऊपर दाईं ओर आते हैं।"
+        }
+       },
+       {
+        "text": "Udaipur",
+        "ok": false,
+        "why": {
+         "en": "The town alone is not enough. Add the house number and road.",
+         "hi": "सिर्फ़ शहर काफ़ी नहीं। मकान नंबर और सड़क भी लिखो।"
+        }
+       },
+       {
+        "text": "Dear Riya",
+        "ok": false,
+        "why": {
+         "en": "That is the greeting. The address comes first.",
+         "hi": "यह अभिवादन है। पता पहले आता है।"
+        }
+       }
+      ]
      },
      {
       "id": "date",
       "slot": "date",
-      "text": {
-       "en": "5 March 2026",
-       "hi": "5 मार्च 2026"
-      }
+      "label": {
+       "en": "Date",
+       "hi": "तारीख़"
+      },
+      "options": [
+       {
+        "text": "Thursday",
+        "ok": false,
+        "why": {
+         "en": "A day name is not a full date. Write the day, month and year.",
+         "hi": "सिर्फ़ दिन का नाम पूरी तारीख़ नहीं। दिन, महीना और साल लिखो।"
+        }
+       },
+       {
+        "text": "5 March 2026",
+        "ok": true,
+        "why": {
+         "en": "Yes. The full date goes just below the address.",
+         "hi": "हाँ। पूरी तारीख़ पते के ठीक नीचे आती है।"
+        }
+       },
+       {
+        "text": "2026",
+        "ok": false,
+        "why": {
+         "en": "A year alone does not tell when you wrote. Add the day and month.",
+         "hi": "सिर्फ़ साल से पता नहीं चलता कब लिखा। दिन और महीना भी लिखो।"
+        }
+       }
+      ]
      },
      {
-      "id": "hello",
-      "slot": "salutation",
-      "text": {
-       "en": "Dear Riya,",
-       "hi": "प्रिय रिया,"
-      }
+      "id": "greeting",
+      "slot": "greeting",
+      "label": {
+       "en": "Greeting",
+       "hi": "अभिवादन"
+      },
+      "options": [
+       {
+        "text": "Respected Sir,",
+        "ok": false,
+        "why": {
+         "en": "This is for formal letters to officials. Riya is family.",
+         "hi": "यह अफ़सरों को लिखे औपचारिक पत्र के लिए है। रिया परिवार है।"
+        }
+       },
+       {
+        "text": "To the Principal,",
+        "ok": false,
+        "why": {
+         "en": "That is for a letter to a school head, not to a cousin.",
+         "hi": "यह स्कूल के प्रिंसिपल के पत्र के लिए है, cousin के लिए नहीं।"
+        }
+       },
+       {
+        "text": "Dear Riya,",
+        "ok": true,
+        "why": {
+         "en": "Yes. A friendly letter starts with \"Dear\" and the name, then a comma.",
+         "hi": "हाँ। दोस्ताना पत्र \"Dear\" और नाम से शुरू होता है, फिर comma।"
+        }
+       }
+      ]
      },
      {
-      "id": "b1",
+      "id": "problem",
       "slot": "body",
-      "text": {
-       "en": "I was ready to give up swimming because I kept losing every race.",
-       "hi": "मैं तैराकी छोड़ने वाली थी क्योंकि मैं हर दौड़ हार रही थी।"
-      }
+      "label": {
+       "en": "Paragraph 1: the problem",
+       "hi": "पैराग्राफ़ 1: परेशानी"
+      },
+      "options": [
+       {
+        "text": "I was ready to give up swimming because I kept losing every race.",
+        "ok": true,
+        "why": {
+         "en": "Yes. The first paragraph says what was wrong and why.",
+         "hi": "हाँ। पहला पैराग्राफ़ बताता है क्या गड़बड़ थी और क्यों।"
+        }
+       },
+       {
+        "text": "The weather in Udaipur is nice these days.",
+        "ok": false,
+        "why": {
+         "en": "This does not tell the reason for the letter.",
+         "hi": "इससे पत्र लिखने की वजह पता नहीं चलती।"
+        }
+       },
+       {
+        "text": "PLEASE REPLY FAST!!!",
+        "ok": false,
+        "why": {
+         "en": "Capital letters and !!! sound like shouting. Tell your news calmly.",
+         "hi": "बड़े अक्षर और !!! चिल्लाने जैसे लगते हैं। अपनी बात शांति से बताओ।"
+        }
+       }
+      ]
      },
      {
-      "id": "b2",
+      "id": "plan",
       "slot": "body",
-      "text": {
-       "en": "Then I remembered the spider that tried again and again. So I made a plan: practise daily and ask my coach for help.",
-       "hi": "तब मुझे वह मकड़ी याद आई जिसने बार-बार कोशिश की। इसलिए मैंने योजना बनाई: रोज़ अभ्यास और कोच से मदद।"
-      }
+      "label": {
+       "en": "Paragraph 2: the plan",
+       "hi": "पैराग्राफ़ 2: योजना"
+      },
+      "options": [
+       {
+        "text": "So now I have stopped going to practice.",
+        "ok": false,
+        "why": {
+         "en": "Mira wants to keep trying. The letter should end with hope.",
+         "hi": "मीरा कोशिश जारी रखना चाहती है। पत्र उम्मीद पर ख़त्म होना चाहिए।"
+        }
+       },
+       {
+        "text": "Then I remembered the spider that tried again and again. So I made a plan: practise daily and ask my coach for help.",
+        "ok": true,
+        "why": {
+         "en": "Yes. The second paragraph tells what changed the writer's mind and the plan.",
+         "hi": "हाँ। दूसरा पैराग्राफ़ बताता है मन कैसे बदला और योजना क्या है।"
+        }
+       },
+       {
+        "text": "Bye.",
+        "ok": false,
+        "why": {
+         "en": "This ends the letter too soon. Tell your plan first.",
+         "hi": "इससे पत्र बहुत जल्दी ख़त्म हो जाता है। पहले अपनी योजना बताओ।"
+        }
+       }
+      ]
      },
      {
-      "id": "close",
-      "slot": "close",
-      "text": {
-       "en": "Yours lovingly,",
-       "hi": "तुम्हारी प्यारी बहन,"
-      }
+      "id": "closing",
+      "slot": "closing",
+      "label": {
+       "en": "Closing",
+       "hi": "पत्र का अंत"
+      },
+      "options": [
+       {
+        "text": "Yours faithfully,",
+        "ok": false,
+        "why": {
+         "en": "\"Yours faithfully\" is for formal letters.",
+         "hi": "\"Yours faithfully\" औपचारिक पत्र के लिए है।"
+        }
+       },
+       {
+        "text": "From,",
+        "ok": false,
+        "why": {
+         "en": "A friendly letter ends with a warm closing such as \"Yours lovingly\".",
+         "hi": "दोस्ताना पत्र \"Yours lovingly\" जैसे स्नेह-भरे शब्दों पर ख़त्म होता है।"
+        }
+       },
+       {
+        "text": "Yours lovingly,",
+        "ok": true,
+        "why": {
+         "en": "Yes. A warm closing suits a letter to family.",
+         "hi": "हाँ। परिवार के पत्र में स्नेह-भरा अंत ठीक है।"
+        }
+       }
+      ]
      },
      {
       "id": "name",
-      "slot": "signature",
-      "text": {
-       "en": "Meera",
-       "hi": "मीरा"
-      }
+      "slot": "name",
+      "label": {
+       "en": "Your name",
+       "hi": "अपना नाम"
+      },
+      "options": [
+       {
+        "text": "Mira",
+        "ok": true,
+        "why": {
+         "en": "Yes. The writer signs their own name at the end.",
+         "hi": "हाँ। पत्र के आख़िर में लिखने वाले का अपना नाम आता है।"
+        }
+       },
+       {
+        "text": "Riya",
+        "ok": false,
+        "why": {
+         "en": "Riya is the reader. The letter ends with the writer's own name.",
+         "hi": "पत्र रिया के लिए है। आख़िर में लिखने वाले का अपना नाम आता है।"
+        }
+       },
+       {
+        "text": "Mira, Class 7, Roll No. 12",
+        "ok": false,
+        "why": {
+         "en": "Class and roll number are for school forms, not family letters.",
+         "hi": "क्लास और रोल नंबर स्कूल के फ़ॉर्म के लिए हैं, परिवार के पत्र के लिए नहीं।"
+        }
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "part:hello",
-     "expect": "placed:hello",
+     "target": "opt:address:0",
+     "expect": "good:address",
      "say": {
-      "en": "Pick the greeting part and put it in the slot where a letter begins to speak to the reader.",
-      "hi": "अभिवादन वाला भाग उस स्थान पर रखो जहाँ पत्र पाठक से बात शुरू करता है।"
+      "en": "A letter starts with the writer's address. Choose the full address: house number, road and town.",
+      "hi": "पत्र लिखने वाले के पते से शुरू होता है। पूरा पता चुनो: मकान नंबर, सड़क और शहर।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:date:1",
+     "expect": "good:date",
+     "say": {
+      "en": "Next comes the date. Choose the full date with day, month and year.",
+      "hi": "फिर तारीख़ आती है। दिन, महीने और साल वाली पूरी तारीख़ चुनो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which part of a friendly letter comes last?",
-      "hi": "दोस्ताना पत्र में सबसे आख़िर में कौन-सा भाग आता है?"
+      "en": "Mira is writing to cousin Riya. Which greeting fits?",
+      "hi": "यह पत्र cousin रिया के लिए है। कौन-सा अभिवादन ठीक है?"
      },
      "options": [
       {
-       "id": "sign",
-       "en": "The sender's name",
-       "hi": "भेजने वाले का नाम"
+       "id": "dear",
+       "en": "Dear Riya,",
+       "hi": "शब्द: Dear Riya,"
       },
       {
-       "id": "date",
-       "en": "The date",
-       "hi": "तारीख़"
+       "id": "sir",
+       "en": "Respected Sir,",
+       "hi": "शब्द: Respected Sir,"
       },
       {
-       "id": "hello",
-       "en": "The greeting",
-       "hi": "अभिवादन"
+       "id": "head",
+       "en": "To the Principal,",
+       "hi": "शब्द: To the Principal,"
       }
      ],
-     "answer": "sign"
+     "answer": "dear"
     },
     {
      "kind": "do",
-     "target": "part:name",
-     "expect": "placed:name",
+     "target": "opt:greeting:2",
+     "expect": "good:greeting",
      "say": {
-      "en": "Put the name part in its slot.",
-      "hi": "नाम वाला भाग उसके स्थान पर रखो।"
+      "en": "Choose the friendly greeting.",
+      "hi": "दोस्ताना अभिवादन चुनो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "complete",
+     "target": "opt:problem:0",
+     "expect": "good:problem",
      "say": {
-      "en": "Place all the parts, then press Check.",
-      "hi": "सारे भाग रखो, फिर जाँचो दबाओ।"
+      "en": "Paragraph 1 tells the problem. Choose the line that says what was wrong.",
+      "hi": "पैराग्राफ़ 1 परेशानी बताता है। वह पंक्ति चुनो जो बताए क्या गड़बड़ थी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:plan:1",
+     "expect": "good:plan",
+     "say": {
+      "en": "Paragraph 2 tells the plan. Choose the line that shows Mira will try again.",
+      "hi": "पैराग्राफ़ 2 योजना बताता है। वह पंक्ति चुनो जिसमें फिर कोशिश करने की बात हो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:closing:2",
+     "expect": "good:closing",
+     "say": {
+      "en": "Choose a warm closing for a family letter.",
+      "hi": "परिवार के पत्र के लिए स्नेह-भरा अंत चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "opt:name:0",
+     "expect": "good:name",
+     "say": {
+      "en": "Last, the writer signs. Whose name goes here?",
+      "hi": "आख़िर में लिखने वाला नाम लिखता है। यहाँ किसका नाम आएगा?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A friendly letter has the sender's address, the date, a greeting, the message, a warm ending and your name. The message goes in short paragraphs, one idea in each. Meera's letter tells her problem and then her plan.",
-      "hi": "दोस्ताना पत्र में भेजने वाले का पता, तारीख़, अभिवादन, संदेश, स्नेह-भरा अंत और आपका नाम होता है। संदेश छोटे अनुच्छेदों में लिखते हैं, हर अनुच्छेद में एक बात। मीरा का पत्र पहले समस्या और फिर उसकी योजना बताता है।"
+      "en": "An informal letter has six parts: your address and the date at the top right, a greeting such as \"Dear Riya,\", the message in short paragraphs (one idea in each), a warm closing such as \"Yours lovingly,\" and your name. Mira's letter tells the problem first and then the plan.",
+      "hi": "अनौपचारिक पत्र के छह भाग होते हैं: ऊपर दाईं ओर अपना पता और तारीख़, \"Dear Riya,\" जैसा अभिवादन, छोटे पैराग्राफ़ में संदेश (हर पैराग्राफ़ में एक बात), \"Yours lovingly,\" जैसा स्नेह-भरा अंत और अपना नाम। मीरा का पत्र पहले परेशानी और फिर योजना बताता है।"
      }
     },
     {
@@ -711,83 +928,83 @@
      "items": [
       {
        "q": {
-        "en": "Where does 'Dear Riya,' go?",
-        "hi": "'Dear Riya,' कहाँ आता है?"
+        "en": "Where does the date go in an informal letter?",
+        "hi": "अनौपचारिक पत्र में तारीख़ कहाँ आती है?"
        },
        "options": [
         {
-         "en": "After the date, before the message",
-         "hi": "तारीख़ के बाद, संदेश से पहले"
+         "en": "Just below the writer's address",
+         "hi": "लिखने वाले के पते के ठीक नीचे"
         },
         {
-         "en": "At the very end",
-         "hi": "बिल्कुल अंत में"
+         "en": "After the closing",
+         "hi": "अंत के शब्दों के बाद"
         },
         {
-         "en": "Before the address",
-         "hi": "पते से पहले"
+         "en": "Inside the first paragraph",
+         "hi": "पहले पैराग्राफ़ के अंदर"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The greeting opens the message and comes just after the address and date.",
-        "hi": "अभिवादन संदेश की शुरुआत करता है और पते व तारीख़ के बाद आता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The end of a letter has the warm ending and the name, not the greeting.",
-         "hi": "पत्र के अंत में स्नेह-भरा समापन और नाम होता है, अभिवादन नहीं।"
+         "en": "The closing and name end the letter. The date is at the top.",
+         "hi": "अंत के शब्द और नाम पत्र ख़त्म करते हैं। तारीख़ ऊपर आती है।"
         },
         {
-         "en": "The sender's address is written first, before the greeting.",
-         "hi": "भेजने वाले का पता सबसे पहले लिखा जाता है, अभिवादन से पहले।"
+         "en": "The date is not part of the message.",
+         "hi": "तारीख़ संदेश का हिस्सा नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Address first, then the date below it, at the top right.",
+        "hi": "पहले पता, फिर उसके नीचे तारीख़, ऊपर दाईं ओर।"
+       }
       },
       {
        "q": {
-        "en": "Which ending suits a letter to a cousin?",
-        "hi": "चचेरी बहन को पत्र के लिए कौन-सा समापन ठीक है?"
+        "en": "Which closing suits a letter to a friend?",
+        "hi": "दोस्त के पत्र के लिए कौन-सा अंत ठीक है?"
        },
        "options": [
         {
-         "en": "Yours lovingly",
-         "hi": "Yours lovingly (तुम्हारी स्नेही)"
+         "en": "Yours faithfully,",
+         "hi": "शब्द: Yours faithfully,"
         },
         {
-         "en": "Yours faithfully",
-         "hi": "Yours faithfully (भवदीय)"
+         "en": "Your loving friend,",
+         "hi": "शब्द: Your loving friend,"
         },
         {
-         "en": "Respectfully submitted",
-         "hi": "Respectfully submitted (सादर प्रस्तुत)"
+         "en": "Respected Sir,",
+         "hi": "शब्द: Respected Sir,"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "A close relative gets a warm, loving ending.",
-        "hi": "क़रीबी रिश्तेदार को स्नेह-भरा समापन लिखते हैं।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "This is for formal letters.",
+         "hi": "यह औपचारिक पत्र के लिए है।"
+        },
         "",
         {
-         "en": "'Yours faithfully' is for formal letters to people we do not know.",
-         "hi": "'Yours faithfully' उन लोगों को औपचारिक पत्र के लिए है जिन्हें हम नहीं जानते।"
-        },
-        {
-         "en": "'Respectfully submitted' is too stiff for a friendly letter.",
-         "hi": "'Respectfully submitted' दोस्ताना पत्र के लिए बहुत औपचारिक है।"
+         "en": "This is a formal greeting, not a closing.",
+         "hi": "यह औपचारिक अभिवादन है, अंत नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A warm closing suits a friendly letter.",
+        "hi": "दोस्ताना पत्र में स्नेह-भरा अंत ठीक है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a hard thing you want to do. Plan three small steps, like Meera did.",
-      "hi": "कोई कठिन काम सोचो जो तुम करना चाहते हो। मीरा की तरह उसके तीन छोटे क़दम बनाओ।"
+      "en": "Press Start again and try the weak choices to read why they do not fit. Then write your own letter to a friend about something you almost gave up.",
+      "hi": "Start again दबाओ और कमज़ोर विकल्प चुनकर पढ़ो कि वे ठीक क्यों नहीं। फिर किसी दोस्त को अपना पत्र लिखो, किसी ऐसी चीज़ के बारे में जो तुम छोड़ने वाले थे।"
      }
     }
    ]
