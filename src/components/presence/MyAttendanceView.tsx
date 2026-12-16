@@ -5,6 +5,8 @@ import { useT } from '@/components/app-shell/LangContext';
 import { MyLeavePanel } from '@/components/account/MyLeavePanel';
 import { BOX, TAP } from '@/components/staff/leave-parts';
 import { Badge } from '@/components/ui/Badge';
+import { AttendanceCalendar, type CalendarWords } from '@/components/app-ui/AttendanceCalendar';
+import type { DayMark } from '@/lib/design-tokens';
 import type { MessageKey } from '@/lib/i18n';
 import type { MyMonth } from '@/lib/staff/presence';
 
@@ -15,6 +17,10 @@ import type { MyMonth } from '@/lib/staff/presence';
 // is not kept and not shown: only the distance.
 
 const STATE_BADGE: Record<string, 'success' | 'warning' | 'danger' | 'neutral'> = { present: 'success', late: 'warning', absent: 'danger', on_leave: 'neutral', not_marked: 'neutral', not_working: 'neutral', not_tracked: 'neutral' };
+
+// The shared calendar's mark for a staff day (C640). A day the person does not work is grey like a holiday; a day not
+// yet marked, or where presence is not tracked, is left plain.
+const DAY_MARK: Record<string, DayMark | null> = { present: 'present', late: 'late', absent: 'absent', on_leave: 'leave', not_working: 'holiday', not_marked: null, not_tracked: null };
 
 const shiftMonth = (month: string, by: number) => {
   const d = new Date(Date.parse(`${month}-01T00:00:00Z`));
@@ -51,6 +57,20 @@ export function MyAttendanceView({ showLeave }: { showLeave: boolean }) {
   if (!data || !month) return null;
   const today = data.days.find((d) => d.date === data.today) ?? null;
   const shown = data.days.filter((d) => d.date <= data.today || d.leave !== null);
+  const marks: Record<string, DayMark> = {};
+  for (const d of data.days) {
+    const m = d.date <= data.today ? DAY_MARK[d.state] : d.leave === 'approved' ? 'leave' : null;
+    if (m) marks[d.date] = m;
+  }
+  const marksOf = (k: 'mark' | 'code') => Object.fromEntries((['present', 'absent', 'late', 'leave', 'holiday', 'unmarked'] as const).map((m) => [m, t(`att.${k}.${m}` as MessageKey)])) as Record<DayMark, string>;
+  const sunday = Date.UTC(2026, 0, 4);
+  const calWords: CalendarWords = {
+    weekdays: Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' }).format(new Date(sunday + i * 86400000))),
+    mark: marksOf('mark'),
+    code: marksOf('code'),
+    legend: t('att.legend'),
+    counts: t('att.counts'),
+  };
 
   return (
     <div data-my-attendance className="flex w-full max-w-2xl flex-col gap-4 text-sm text-slate">
@@ -74,6 +94,7 @@ export function MyAttendanceView({ showLeave }: { showLeave: boolean }) {
             <button type="button" className={TAP} disabled={month >= data.today.slice(0, 7)} onClick={() => load(shiftMonth(month, 1))}>{t('pres.my.next')}</button>
           </div>
         </div>
+        {data.active && <AttendanceCalendar month={month} marks={marks} today={data.today} words={calWords} lang={lang === 'hi' ? 'hi' : 'en'} label={monthWords.format(new Date(`${month}-01T00:00:00Z`))} />}
         {shown.length === 0 && <p>{t('pres.my.none')}</p>}
         <ul className="flex flex-col divide-y divide-slate/10">
           {[...shown].reverse().map((d) => (
