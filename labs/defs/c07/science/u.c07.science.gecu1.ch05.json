@@ -166,7 +166,7 @@
        "answer": 0,
        "why": {
         "en": "The boat is still paper; only its shape changed.",
-        "hi": "नाव अब भी कागज़ ही है; केवल आकार बदला।"
+        "hi": "नाव अब भी कागज़ ही है; सिर्फ़ आकार बदला।"
        },
        "wrong": [
         "",
@@ -398,7 +398,7 @@
   {
    "id": "c07-science-gecu1-ch05-fire-triangle",
    "topic": "5.3.2",
-   "template": "scenario",
+   "template": "flame",
    "title": {
     "en": "What does a fire need?",
     "hi": "आग को क्या-क्या चाहिए?"
@@ -406,241 +406,134 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "home",
-    "role": {
-     "en": "A young science explorer",
-     "hi": "एक नन्हा विज्ञान खोजी"
-    },
-    "scenes": [
-     {
-      "id": "start",
-      "text": {
-       "en": "Two identical candles are burning on a steel plate. With an adult beside her, Meena covers one candle with a glass tumbler. What will happen to the covered candle?",
-       "hi": "एक स्टील की थाली में दो एक जैसी मोमबत्तियाँ जल रही हैं। एक बड़े के साथ रहते हुए मीना एक मोमबत्ती को काँच के गिलास से ढक देती है। ढकी हुई मोमबत्ती का क्या होगा?"
-      },
-      "choices": [
-       {
-        "id": "goesout",
-        "text": {
-         "en": "It will go out after a short time",
-         "hi": "थोड़ी देर में बुझ जाएगी"
-        },
-        "next": "why",
-        "good": true,
-        "feedback": {
-         "en": "Yes. The open candle keeps burning, the covered one goes out.",
-         "hi": "हाँ। खुली मोमबत्ती जलती रहती है, ढकी हुई बुझ जाती है।"
-        }
-       },
-       {
-        "id": "brighter",
-        "text": {
-         "en": "It will burn brighter",
-         "hi": "और तेज़ जलेगी"
-        },
-        "next": "why",
-        "feedback": {
-         "en": "Watch again: it gets dimmer and goes out. Something it needs runs short.",
-         "hi": "फिर से देखो: वह धीमी होकर बुझ जाती है। उसे जो चाहिए, वह कम पड़ जाता है।"
-        }
-       },
-       {
-        "id": "same",
-        "text": {
-         "en": "Nothing will change",
-         "hi": "कुछ नहीं बदलेगा"
-        },
-        "next": "why",
-        "feedback": {
-         "en": "The covered candle does change: it goes out after some time.",
-         "hi": "ढकी हुई मोमबत्ती बदलती है: कुछ देर बाद बुझ जाती है।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "why",
-      "text": {
-       "en": "The covered candle has gone out. Why?",
-       "hi": "ढकी हुई मोमबत्ती बुझ गई है। क्यों?"
-      },
-      "choices": [
-       {
-        "id": "oxygen",
-        "text": {
-         "en": "Its supply of fresh air (oxygen) was cut off",
-         "hi": "उसे ताज़ी हवा (ऑक्सीजन) मिलनी बंद हो गई"
-        },
-        "next": "paper",
-        "good": true,
-        "feedback": {
-         "en": "Right. Burning needs oxygen. Lime water put under the tumbler turns milky: carbon dioxide formed from the wax.",
-         "hi": "सही। जलने के लिए ऑक्सीजन चाहिए। गिलास के नीचे रखा चूने का पानी दूधिया हो जाता है: मोम से कार्बन डाइऑक्साइड बनी।"
-        }
-       },
-       {
-        "id": "glasscold",
-        "text": {
-         "en": "The glass made it too cold",
-         "hi": "गिलास ने उसे बहुत ठंडा कर दिया"
-        },
-        "next": "paper",
-        "feedback": {
-         "en": "The air under the glass actually gets warm. It is the oxygen that runs out.",
-         "hi": "गिलास के नीचे की हवा तो गर्म हो जाती है। कम ऑक्सीजन पड़ती है।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "paper",
-      "text": {
-       "en": "Paper burns well, yet your notebook never catches fire by itself. What else is needed to start burning?",
-       "hi": "कागज़ अच्छी तरह जलता है, फिर भी तुम्हारी कॉपी अपने-आप आग नहीं पकड़ती। जलना शुरू होने के लिए और क्या चाहिए?"
-      },
-      "choices": [
-       {
-        "id": "ignition",
-        "text": {
-         "en": "Enough heat to reach its ignition temperature",
-         "hi": "इतनी ऊष्मा कि वह अपने ज्वलन ताप तक पहुँचे"
-        },
-        "next": "clothes",
-        "good": true,
-        "feedback": {
-         "en": "Yes. A match, or sunlight focused by a lens, heats paper to its ignition temperature. Fuel, oxygen and heat: the fire triangle.",
-         "hi": "हाँ। माचिस, या लेंस से इकट्ठी की गई धूप, कागज़ को उसके ज्वलन ताप तक गर्म करती है। ईंधन, ऑक्सीजन और ऊष्मा: अग्नि त्रिकोण।"
-        }
-       },
-       {
-        "id": "wind",
-        "text": {
-         "en": "Only a strong wind",
-         "hi": "केवल तेज़ हवा"
-        },
-        "next": "clothes",
-        "feedback": {
-         "en": "Wind brings air, but paper also needs to be heated to its ignition temperature.",
-         "hi": "हवा तो हवा लाती है, पर कागज़ को उसके ज्वलन ताप तक गर्म भी होना चाहिए।"
-        }
-       }
-      ]
-     },
-     {
-      "id": "clothes",
-      "text": {
-       "en": "While cooking, a cousin's cotton dupatta catches fire. What is the best thing to do?",
-       "hi": "खाना बनाते समय एक चचेरी बहन का सूती दुपट्टा आग पकड़ लेता है। सबसे अच्छा क्या करना चाहिए?"
-      },
-      "choices": [
-       {
-        "id": "blanket",
-        "text": {
-         "en": "Wrap her in a cotton blanket and call an adult",
-         "hi": "उसे सूती कंबल में लपेटो और किसी बड़े को बुलाओ"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Correct. The blanket cuts off the air, so the fire goes out.",
-         "hi": "सही। कंबल हवा का रास्ता रोक देता है, इसलिए आग बुझ जाती है।"
-        }
-       },
-       {
-        "id": "run",
-        "text": {
-         "en": "Tell her to run outside",
-         "hi": "उसे बाहर भागने को कहो"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Running brings more air to the flames and makes the fire worse.",
-         "hi": "भागने से लपटों को और हवा मिलती है और आग बढ़ जाती है।"
-        }
-       },
-       {
-        "id": "synthetic",
-        "text": {
-         "en": "Wrap her in a nylon (synthetic) sheet",
-         "hi": "उसे नायलॉन (कृत्रिम) चादर में लपेटो"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Never: synthetic cloth can melt and stick to the skin. Use a cotton or woollen blanket.",
-         "hi": "कभी नहीं: कृत्रिम कपड़ा पिघलकर त्वचा से चिपक सकता है। सूती या ऊनी कंबल लो।"
-        }
-       }
-      ]
-     }
-    ]
+    "mode": "triangle",
+    "fuels": [
+     "paper",
+     "cloth",
+     "wood",
+     "coal"
+    ],
+    "fuel": "paper"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "choice:start:goesout",
-     "expect": "chose:goesout",
+     "target": "slider:heat",
+     "expect": "lit:paper",
      "say": {
-      "en": "Choose what happens to the covered candle.",
-      "hi": "चुनो कि ढकी हुई मोमबत्ती का क्या होता है।"
+      "en": "Bring the match flame closer to the paper. Watch the thermometer reach the yellow line.",
+      "hi": "माचिस की लौ काग़ज़ के पास लाओ। थर्मामीटर को पीली रेखा तक पहुँचते देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Why do you think the covered candle went out?",
-      "hi": "तुम्हें क्या लगता है, ढकी हुई मोमबत्ती क्यों बुझी?"
+      "en": "The paper is burning. What will happen if you cover it with a glass jar?",
+      "hi": "काग़ज़ जल रहा है। अगर इसे काँच के जार से ढक दो तो क्या होगा?"
      },
      "options": [
       {
-       "id": "air",
-       "en": "It ran out of fresh air",
-       "hi": "ताज़ी हवा ख़त्म हो गई"
+       "id": "out",
+       "en": "The fire will go out after a short time",
+       "hi": "थोड़ी देर में आग बुझ जाएगी"
       },
       {
-       "id": "wax",
-       "en": "It ran out of wax",
-       "hi": "मोम ख़त्म हो गया"
+       "id": "bright",
+       "en": "It will burn brighter",
+       "hi": "और तेज़ जलेगी"
       },
       {
-       "id": "light",
-       "en": "The glass blocked the light",
-       "hi": "गिलास ने प्रकाश रोक दिया"
+       "id": "same",
+       "en": "Nothing will change",
+       "hi": "कुछ नहीं बदलेगा"
       }
      ],
-     "answer": "air"
+     "answer": "out"
     },
     {
      "kind": "do",
-     "target": "choice:why:oxygen",
-     "expect": "chose:oxygen",
+     "target": "jar",
+     "expect": "out:oxygen",
      "say": {
-      "en": "Pick the reason.",
-      "hi": "कारण चुनो।"
+      "en": "Cover the fire with the glass jar. Watch the oxygen meter and the fire triangle.",
+      "hi": "आग को काँच के जार से ढको। ऑक्सीजन मीटर और अग्नि त्रिकोण देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Paper catches fire at about 230 degrees Celsius, coal at about 400 degrees Celsius. Which needs a stronger flame to start burning?",
+      "hi": "काग़ज़ लगभग 230 डिग्री सेल्सियस पर आग पकड़ता है, कोयला लगभग 400 डिग्री सेल्सियस पर। जलना शुरू करने के लिए किसे ज़्यादा तेज़ लौ चाहिए?"
+     },
+     "options": [
+      {
+       "id": "coal",
+       "en": "Coal",
+       "hi": "कोयला"
+      },
+      {
+       "id": "paper",
+       "en": "Paper",
+       "hi": "काग़ज़"
+      },
+      {
+       "id": "same",
+       "en": "Both need the same",
+       "hi": "दोनों को बराबर"
+      }
+     ],
+     "answer": "coal"
+    },
+    {
+     "kind": "do",
+     "target": "fuel:coal",
+     "expect": "fuel:coal",
+     "say": {
+      "en": "Put coal on the tray. See where its yellow line is.",
+      "hi": "ट्रे पर कोयला रखो। देखो इसकी पीली रेखा कहाँ है।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:paper:ignition",
-     "expect": "chose:ignition",
+     "target": "slider:heat",
+     "expect": "lit:coal",
      "say": {
-      "en": "Choose what else burning needs.",
-      "hi": "चुनो कि जलने के लिए और क्या चाहिए।"
+      "en": "Bring the match closer until the coal catches fire.",
+      "hi": "माचिस को तब तक पास लाओ जब तक कोयला आग न पकड़ ले।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:clothes:blanket",
-     "expect": "chose:blanket",
+     "target": "water",
+     "expect": "out:cool",
      "say": {
-      "en": "Choose the safe way to put out the fire.",
-      "hi": "आग बुझाने का सुरक्षित तरीक़ा चुनो।"
+      "en": "Pour water on the burning coal. Watch the thermometer.",
+      "hi": "जलते कोयले पर पानी डालो। थर्मामीटर देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:heat",
+     "expect": "lit:coal",
+     "say": {
+      "en": "Try to light the wet coal again. Why does it take longer?",
+      "hi": "गीले कोयले को फिर से जलाने की कोशिश करो। इसमें ज़्यादा समय क्यों लगता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "remove",
+     "expect": "out:fuel",
+     "say": {
+      "en": "Now take the fuel away with the tongs.",
+      "hi": "अब चिमटे से ईंधन हटा दो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Combustion is a chemical change in which a substance reacts with oxygen and gives out heat and light. It needs three things: a fuel, oxygen, and heat to reach the ignition temperature. Take away any one, and the fire stops. That is why a blanket puts out burning clothes.",
-      "hi": "दहन एक रासायनिक परिवर्तन है जिसमें कोई पदार्थ ऑक्सीजन से अभिक्रिया करके ऊष्मा और प्रकाश देता है। इसके लिए तीन चीज़ें चाहिए: ईंधन, ऑक्सीजन, और ज्वलन ताप तक पहुँचाने वाली ऊष्मा। किसी एक को हटा दो, आग रुक जाती है। इसीलिए कंबल से जलते कपड़ों की आग बुझती है।"
+      "en": "Burning (combustion) is a chemical change: the fuel reacts with oxygen and gives out heat and light. A fire needs three things: a fuel, oxygen, and enough heat to reach the ignition temperature. Each fuel has its own ignition temperature; paper needs less heat than coal. Take away any one side of the fire triangle and the fire stops: the jar cut off oxygen, water cooled the fuel below its ignition temperature, and the tongs took away the fuel. That is why a cotton blanket puts out burning clothes: it cuts off the air.",
+      "hi": "जलना (दहन) एक रासायनिक परिवर्तन है: ईंधन ऑक्सीजन से अभिक्रिया करके ऊष्मा और प्रकाश देता है। आग को तीन चीज़ें चाहिए: ईंधन, ऑक्सीजन, और ज्वलन ताप तक पहुँचने लायक़ ऊष्मा। हर ईंधन का अपना ज्वलन ताप होता है; काग़ज़ को कोयले से कम ऊष्मा चाहिए। अग्नि त्रिकोण की कोई भी एक भुजा हटा दो, आग रुक जाती है: जार ने ऑक्सीजन रोकी, पानी ने ईंधन को ज्वलन ताप से नीचे ठंडा किया, और चिमटे ने ईंधन हटाया। इसीलिए सूती कंबल जलते कपड़ों की आग बुझा देता है: वह हवा रोक देता है।"
      }
     },
     {
@@ -666,10 +559,6 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "A fire needs a fuel, oxygen and enough heat to reach the ignition temperature.",
-        "hi": "आग को ईंधन, ऑक्सीजन और ज्वलन ताप तक पहुँचने लायक़ ऊष्मा चाहिए।"
-       },
        "wrong": [
         "",
         {
@@ -680,43 +569,55 @@
          "en": "Light, smoke and ash are what a fire gives out, not what it needs.",
          "hi": "प्रकाश, धुआँ और राख आग से निकलते हैं, आग को इनकी ज़रूरत नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A fire needs a fuel, oxygen and enough heat to reach the ignition temperature.",
+        "hi": "आग को ईंधन, ऑक्सीजन और ज्वलन ताप तक पहुँचने लायक़ ऊष्मा चाहिए।"
+       }
       },
       {
        "q": {
-        "en": "Why is burning a chemical change?",
-        "hi": "जलना रासायनिक परिवर्तन क्यों है?"
+        "en": "A pan of cooking oil or an electric switchboard catches fire. Why must you not pour water on it?",
+        "hi": "खाना पकाने के तेल की कड़ाही या बिजली के स्विचबोर्ड में आग लग जाए। उस पर पानी क्यों नहीं डालना चाहिए?"
        },
        "options": [
         {
-         "en": "New substances such as ash and carbon dioxide form",
-         "hi": "राख और कार्बन डाइऑक्साइड जैसे नए पदार्थ बनते हैं"
+         "en": "Water carries electricity, and burning oil floats on water and spreads",
+         "hi": "पानी से बिजली बहती है, और जलता तेल पानी पर तैरकर फैल जाता है"
         },
         {
-         "en": "Only the shape changes",
-         "hi": "केवल आकार बदलता है"
+         "en": "Water makes the fire hotter",
+         "hi": "पानी आग को और गर्म कर देता है"
+        },
+        {
+         "en": "Water does not cool anything",
+         "hi": "पानी कुछ भी ठंडा नहीं करता"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Burning makes new substances that cannot easily turn back.",
-        "hi": "जलने से नए पदार्थ बनते हैं जो आसानी से वापस नहीं बदलते।"
-       },
        "wrong": [
         "",
         {
-         "en": "A shape change alone is physical; burning forms new substances.",
-         "hi": "केवल आकार बदलना भौतिक परिवर्तन है; जलने से नए पदार्थ बनते हैं।"
+         "en": "Water does cool a fire. The danger is a shock, or burning oil spreading.",
+         "hi": "पानी आग को ठंडा तो करता है। ख़तरा है करंट लगना, या जलते तेल का फैलना।"
+        },
+        {
+         "en": "Water cools very well; that is how it puts out a wood or paper fire.",
+         "hi": "पानी बहुत अच्छे से ठंडा करता है; इसी से लकड़ी या काग़ज़ की आग बुझती है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "For oil or electrical fires, switch off the power if it is safe, use sand or a fire extinguisher, and call an adult.",
+        "hi": "तेल या बिजली की आग में, अगर सुरक्षित हो तो बिजली बंद करो, रेत या अग्निशामक इस्तेमाल करो, और किसी बड़े को बुलाओ।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Play again and try the other choices to see why they are not safe or not right.",
-      "hi": "फिर से खेलो और दूसरे विकल्प चुनकर देखो कि वे सुरक्षित या सही क्यों नहीं हैं।"
+      "en": "Try cloth and wood too. Light each one, then put it out in a different way each time. Which side of the fire triangle did you remove?",
+      "hi": "कपड़ा और लकड़ी भी आज़माओ। हर एक को जलाओ, फिर हर बार अलग तरीक़े से बुझाओ। तुमने अग्नि त्रिकोण की कौन-सी भुजा हटाई?"
      }
     }
    ]
@@ -724,182 +625,117 @@
   {
    "id": "c07-science-gecu1-ch05-candle",
    "topic": "5.4",
-   "template": "sort",
+   "template": "flame",
    "title": {
     "en": "A burning candle: physical and chemical changes",
     "hi": "जलती मोमबत्ती: भौतिक और रासायनिक परिवर्तन"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "phys",
-      "label": {
-       "en": "Physical change",
-       "hi": "भौतिक परिवर्तन"
-      }
-     },
-     {
-      "id": "chem",
-      "label": {
-       "en": "Chemical change",
-       "hi": "रासायनिक परिवर्तन"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "melt",
-      "text": {
-       "en": "Wax near the flame melts",
-       "hi": "लौ के पास मोम पिघलता है"
-      },
-      "bin": "phys",
-      "why": {
-       "en": "Melting changes only the state of wax.",
-       "hi": "पिघलने से मोम की केवल अवस्था बदलती है।"
-      }
-     },
-     {
-      "id": "wick",
-      "text": {
-       "en": "Molten wax rises up the wick",
-       "hi": "पिघला मोम बत्ती में ऊपर चढ़ता है"
-      },
-      "bin": "phys",
-      "why": {
-       "en": "The wax just moves; it is still wax.",
-       "hi": "मोम बस आगे बढ़ता है; वह अब भी मोम है।"
-      }
-     },
-     {
-      "id": "vapour",
-      "text": {
-       "en": "Wax turns into vapour near the flame",
-       "hi": "लौ के पास मोम वाष्प बनता है"
-      },
-      "bin": "phys",
-      "why": {
-       "en": "Evaporation is a change of state only.",
-       "hi": "वाष्पन केवल अवस्था का बदलाव है।"
-      }
-     },
-     {
-      "id": "drip",
-      "text": {
-       "en": "Dripping wax hardens again",
-       "hi": "टपकता मोम फिर जम जाता है"
-      },
-      "bin": "phys",
-      "why": {
-       "en": "Solidifying gives back wax: a physical change.",
-       "hi": "जमने से मोम वापस मिल जाता है: भौतिक परिवर्तन।"
-      }
-     },
-     {
-      "id": "burn",
-      "text": {
-       "en": "Wax vapour burns in the flame",
-       "hi": "मोम की वाष्प लौ में जलती है"
-      },
-      "bin": "chem",
-      "why": {
-       "en": "Burning makes new substances.",
-       "hi": "जलने से नए पदार्थ बनते हैं।"
-      }
-     },
-     {
-      "id": "co2",
-      "text": {
-       "en": "Carbon dioxide and water vapour form",
-       "hi": "कार्बन डाइऑक्साइड और जलवाष्प बनती है"
-      },
-      "bin": "chem",
-      "why": {
-       "en": "These gases are new substances made by burning.",
-       "hi": "ये गैसें जलने से बने नए पदार्थ हैं।"
-      }
-     },
-     {
-      "id": "heatlight",
-      "text": {
-       "en": "Heat and light are given out",
-       "hi": "ऊष्मा और प्रकाश निकलते हैं"
-      },
-      "bin": "chem",
-      "why": {
-       "en": "Combustion gives out heat and light as new substances form.",
-       "hi": "दहन में नए पदार्थ बनते समय ऊष्मा और प्रकाश निकलते हैं।"
-      }
-     },
-     {
-      "id": "soot",
-      "text": {
-       "en": "Black soot collects on a plate held above",
-       "hi": "ऊपर रखी थाली पर काली कालिख जमती है"
-      },
-      "bin": "chem",
-      "why": {
-       "en": "Soot is carbon from wax that did not burn fully: a new substance.",
-       "hi": "कालिख मोम का वह कार्बन है जो पूरा नहीं जला: नया पदार्थ।"
-      }
-     }
-    ]
+    "mode": "candle"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:melt",
-     "expect": "correct:melt",
+     "target": "light",
+     "expect": "melted",
      "say": {
-      "en": "Tap the card about melting wax, then its group.",
-      "hi": "मोम पिघलने वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "Light the candle. Watch the wax just below the flame.",
+      "hi": "मोमबत्ती जलाओ। लौ के ठीक नीचे के मोम को देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Wax vapour burns in the flame. Which kind of change is that?",
-      "hi": "मोम की वाष्प लौ में जलती है। यह किस प्रकार का परिवर्तन है?"
+      "en": "A drop of melted wax runs down onto the stand. What will happen to it?",
+      "hi": "पिघले मोम की एक बूँद नीचे स्टैंड पर बहती है। उसका क्या होगा?"
      },
      "options": [
       {
-       "id": "chem",
-       "en": "Chemical",
-       "hi": "रासायनिक"
+       "id": "hard",
+       "en": "It hardens into solid wax again",
+       "hi": "वह फिर से जमकर ठोस मोम बन जाएगी"
       },
       {
-       "id": "phys",
-       "en": "Physical",
-       "hi": "भौतिक"
+       "id": "new",
+       "en": "It turns into a new substance",
+       "hi": "वह किसी नए पदार्थ में बदल जाएगी"
+      },
+      {
+       "id": "liquid",
+       "en": "It stays liquid",
+       "hi": "वह तरल ही रहेगी"
       }
      ],
-     "answer": "chem"
+     "answer": "hard"
     },
     {
      "kind": "do",
-     "target": "card:burn",
-     "expect": "correct:burn",
+     "target": "tilt",
+     "expect": "solidified",
      "say": {
-      "en": "Place the burning card.",
-      "hi": "जलने वाला कार्ड रखो।"
+      "en": "Tilt the candle a little so melted wax drips. Watch the drop cool.",
+      "hi": "मोमबत्ती थोड़ी तिरछी करो ताकि पिघला मोम टपके। बूँद को ठंडा होते देखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "plate",
+     "expect": "water",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Hold a cold steel plate above the flame. Look at its underside.",
+      "hi": "लौ के ऊपर ठंडी स्टील की प्लेट रखो। उसके नीचे की तरफ़ देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Keep holding the plate. A black powder starts to collect. What do you think it is?",
+      "hi": "प्लेट को पकड़े रहो। एक काला पाउडर जमने लगता है। तुम्हें क्या लगता है, यह क्या है?"
+     },
+     "options": [
+      {
+       "id": "soot",
+       "en": "Soot: carbon from wax that did not burn fully",
+       "hi": "कालिख: मोम का कार्बन जो पूरा नहीं जला"
+      },
+      {
+       "id": "steel",
+       "en": "Steel from the plate that burnt",
+       "hi": "प्लेट का जला हुआ स्टील"
+      },
+      {
+       "id": "dust",
+       "en": "Dust from the room",
+       "hi": "कमरे की धूल"
+      }
+     ],
+     "answer": "soot"
+    },
+    {
+     "kind": "do",
+     "target": "plate",
+     "expect": "soot",
+     "say": {
+      "en": "Hold the plate over the flame again and watch it closely.",
+      "hi": "प्लेट को फिर से लौ के ऊपर रखो और ध्यान से देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "lime",
+     "expect": "co2",
+     "say": {
+      "en": "Collect the gas from the flame and pass it through lime water.",
+      "hi": "लौ से निकली गैस इकट्ठी करो और उसे चूने के पानी में से गुज़ारो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A burning candle shows both kinds of change at once. Melting, rising up the wick, evaporating and hardening again are physical changes: the wax stays wax. Burning of the vapour is a chemical change: carbon dioxide, water vapour and soot are new substances.",
-      "hi": "जलती मोमबत्ती में दोनों तरह के परिवर्तन एक साथ होते हैं। पिघलना, बत्ती में ऊपर चढ़ना, वाष्प बनना और फिर जमना भौतिक परिवर्तन हैं: मोम, मोम ही रहता है। वाष्प का जलना रासायनिक परिवर्तन है: कार्बन डाइऑक्साइड, जलवाष्प और कालिख नए पदार्थ हैं।"
+      "en": "A burning candle shows both kinds of change at once. Wax melting near the wick and hardening again after dripping are physical changes: it is still wax. The wax vapour burning in the flame is a chemical change: it makes new substances. The water drops and black soot on the plate, and the carbon dioxide that turns lime water milky, were not there before.",
+      "hi": "जलती मोमबत्ती में दोनों तरह के परिवर्तन एक साथ होते हैं। बत्ती के पास मोम का पिघलना और टपकने के बाद फिर जमना भौतिक परिवर्तन हैं: वह अब भी मोम है। लौ में मोम की वाष्प का जलना रासायनिक परिवर्तन है: इससे नए पदार्थ बनते हैं। प्लेट पर पानी की बूँदें और काली कालिख, और चूने के पानी को दूधिया करने वाली कार्बन डाइऑक्साइड, पहले वहाँ नहीं थीं।"
      }
     },
     {
@@ -907,17 +743,17 @@
      "items": [
       {
        "q": {
-        "en": "A candle gets shorter as it burns. Where does the wax go?",
-        "hi": "जलते-जलते मोमबत्ती छोटी हो जाती है। मोम कहाँ जाता है?"
+        "en": "A candle gets shorter as it burns. Where does most of the wax go?",
+        "hi": "जलते-जलते मोमबत्ती छोटी हो जाती है। ज़्यादातर मोम कहाँ जाता है?"
        },
        "options": [
         {
-         "en": "Most of it burns into gases",
-         "hi": "इसका अधिकांश भाग जलकर गैसें बन जाता है"
+         "en": "It burns into gases such as carbon dioxide and water vapour",
+         "hi": "वह जलकर कार्बन डाइऑक्साइड और जलवाष्प जैसी गैसें बन जाता है"
         },
         {
-         "en": "It all drips onto the plate",
-         "hi": "सारा थाली पर टपक जाता है"
+         "en": "It all drips onto the stand",
+         "hi": "सारा स्टैंड पर टपक जाता है"
         },
         {
          "en": "It just disappears",
@@ -925,29 +761,65 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The wax vapour burns and becomes carbon dioxide and water vapour, which go into the air.",
-        "hi": "मोम की वाष्प जलकर कार्बन डाइऑक्साइड और जलवाष्प बनती है, जो हवा में चली जाती हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Only a little drips; the drips could be weighed and would not make up the lost wax.",
-         "hi": "केवल थोड़ा टपकता है; टपका मोम तौलें तो वह घटे हुए मोम के बराबर नहीं होगा।"
+         "en": "Only a little drips. The drips are much less than the wax that is lost.",
+         "hi": "सिर्फ़ थोड़ा टपकता है। टपका मोम घटे हुए मोम से बहुत कम होता है।"
         },
         {
          "en": "Matter does not vanish; it turns into new substances.",
          "hi": "पदार्थ ग़ायब नहीं होता; वह नए पदार्थों में बदल जाता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The wax vapour burns and becomes carbon dioxide and water vapour, which go into the air.",
+        "hi": "मोम की वाष्प जलकर कार्बन डाइऑक्साइड और जलवाष्प बनती है, जो हवा में चली जाती हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which of these is a physical change in a burning candle?",
+        "hi": "जलती मोमबत्ती में इनमें से कौन-सा भौतिक परिवर्तन है?"
+       },
+       "options": [
+        {
+         "en": "Melted wax hardening again",
+         "hi": "पिघले मोम का फिर से जमना"
+        },
+        {
+         "en": "Soot forming on a plate",
+         "hi": "प्लेट पर कालिख बनना"
+        },
+        {
+         "en": "Lime water turning milky",
+         "hi": "चूने के पानी का दूधिया होना"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Soot is a new substance, so it comes from a chemical change.",
+         "hi": "कालिख एक नया पदार्थ है, इसलिए यह रासायनिक परिवर्तन से बनती है।"
+        },
+        {
+         "en": "It turns milky because of carbon dioxide, a new gas made by burning.",
+         "hi": "यह कार्बन डाइऑक्साइड से दूधिया होता है, जो जलने से बनी नई गैस है।"
+        }
+       ],
+       "why": {
+        "en": "Hardening only changes liquid wax back to solid wax. No new substance forms.",
+        "hi": "जमने से सिर्फ़ तरल मोम फिर ठोस मोम बनता है। कोई नया पदार्थ नहीं बनता।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. With an adult, watch a real candle and find each change on the cards.",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। किसी बड़े के साथ असली मोमबत्ती देखो और कार्डों का हर परिवर्तन ढूँढो।"
+      "en": "Put the candle out and watch the wax pool harden. Light it again and repeat each test. With an adult, look for the same changes in a real candle.",
+      "hi": "मोमबत्ती बुझाओ और मोम को जमते देखो। फिर जलाओ और हर जाँच दोहराओ। किसी बड़े के साथ असली मोमबत्ती में यही परिवर्तन ढूँढो।"
      }
     }
    ]
@@ -955,168 +827,50 @@
   {
    "id": "c07-science-gecu1-ch05-undo",
    "topic": "5.5",
-   "template": "sort",
+   "template": "flame",
    "title": {
     "en": "Can the change be undone?",
     "hi": "क्या परिवर्तन को उलटा जा सकता है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "yes",
-      "label": {
-       "en": "Can be reversed",
-       "hi": "उलटा जा सकता है"
-      }
-     },
-     {
-      "id": "no",
-      "label": {
-       "en": "Cannot be reversed",
-       "hi": "उलटा नहीं जा सकता"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "ice",
-      "text": {
-       "en": "Melting ice cubes",
-       "hi": "बर्फ़ के टुकड़ों का पिघलना"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "The water can be frozen into ice again.",
-       "hi": "पानी को फिर जमाकर बर्फ़ बनाया जा सकता है।"
-      }
-     },
-     {
-      "id": "boil",
-      "text": {
-       "en": "Boiling water into steam",
-       "hi": "पानी उबलकर भाप बनना"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Steam condenses back into water.",
-       "hi": "भाप फिर संघनित होकर पानी बन जाती है।"
-      }
-     },
-     {
-      "id": "sugar",
-      "text": {
-       "en": "Dissolving sugar in water",
-       "hi": "पानी में चीनी घोलना"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Evaporating the water gives the sugar back.",
-       "hi": "पानी वाष्पित करने पर चीनी वापस मिल जाती है।"
-      }
-     },
-     {
-      "id": "rubber",
-      "text": {
-       "en": "Stretching a rubber band",
-       "hi": "रबड़ बैंड खींचना"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "Let go, and it returns to its shape.",
-       "hi": "छोड़ते ही यह अपने आकार में लौट आता है।"
-      }
-     },
-     {
-      "id": "fold",
-      "text": {
-       "en": "Folding a paper",
-       "hi": "कागज़ मोड़ना"
-      },
-      "bin": "yes",
-      "why": {
-       "en": "The paper can be unfolded again.",
-       "hi": "कागज़ को फिर से खोला जा सकता है।"
-      }
-     },
-     {
-      "id": "chop",
-      "text": {
-       "en": "Chopping vegetables",
-       "hi": "सब्ज़ियाँ काटना"
-      },
-      "bin": "no",
-      "why": {
-       "en": "Cut pieces cannot join back into whole vegetables.",
-       "hi": "कटे टुकड़े फिर से पूरी सब्ज़ी नहीं बन सकते।"
-      }
-     },
-     {
-      "id": "popcorn",
-      "text": {
-       "en": "Making popcorn from corn",
-       "hi": "मक्के से पॉपकॉर्न बनाना"
-      },
-      "bin": "no",
-      "why": {
-       "en": "Popped corn cannot turn back into hard kernels.",
-       "hi": "फूटा मक्का फिर कठोर दाना नहीं बन सकता।"
-      }
-     },
-     {
-      "id": "burn",
-      "text": {
-       "en": "Burning paper",
-       "hi": "कागज़ जलाना"
-      },
-      "bin": "no",
-      "why": {
-       "en": "Ash and smoke cannot be made into paper again.",
-       "hi": "राख और धुएँ से फिर कागज़ नहीं बन सकता।"
-      }
-     },
-     {
-      "id": "roti",
-      "text": {
-       "en": "Cooking a roti",
-       "hi": "रोटी सेंकना"
-      },
-      "bin": "no",
-      "why": {
-       "en": "A cooked roti cannot go back to raw dough.",
-       "hi": "सिंकी रोटी फिर कच्चा आटा नहीं बन सकती।"
-      }
-     },
-     {
-      "id": "curd",
-      "text": {
-       "en": "Milk turning into curd",
-       "hi": "दूध से दही बनना"
-      },
-      "bin": "no",
-      "why": {
-       "en": "Curd cannot be turned back into milk.",
-       "hi": "दही को फिर दूध नहीं बनाया जा सकता।"
-      }
-     }
+    "mode": "changes",
+    "changes": [
+     "ice",
+     "salt",
+     "wax",
+     "paper",
+     "milk",
+     "egg",
+     "rust",
+     "chop"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:ice",
-     "expect": "correct:ice",
+     "target": "act:do",
+     "expect": "done:ice",
      "say": {
-      "en": "Tap the melting ice card, then its group.",
-      "hi": "बर्फ़ पिघलने वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "Leave the ice cube in a warm room. Watch it melt.",
+      "hi": "बर्फ़ के टुकड़े को गर्म कमरे में रखो। उसे पिघलते देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "act:undo",
+     "expect": "undone:ice",
+     "say": {
+      "en": "Now put the water in the freezer. Do you get ice back?",
+      "hi": "अब पानी को फ़्रीज़र में रखो। क्या बर्फ़ वापस मिलती है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Can popcorn be turned back into corn kernels?",
-      "hi": "क्या पॉपकॉर्न को फिर से मक्के के दाने बनाया जा सकता है?"
+      "en": "Paper is burnt to ash. Can you get the paper back?",
+      "hi": "काग़ज़ जलकर राख हो गया। क्या काग़ज़ वापस मिल सकता है?"
      },
      "options": [
       {
@@ -1126,35 +880,62 @@
       },
       {
        "id": "yes",
-       "en": "Yes",
-       "hi": "हाँ"
+       "en": "Yes, by joining the ash",
+       "hi": "हाँ, राख जोड़कर"
       }
      ],
      "answer": "no"
     },
     {
      "kind": "do",
-     "target": "card:popcorn",
-     "expect": "correct:popcorn",
+     "target": "change:paper",
+     "expect": "picked:paper",
      "say": {
-      "en": "Place the popcorn card.",
-      "hi": "पॉपकॉर्न वाला कार्ड रखो।"
+      "en": "Pick \"Burning paper\".",
+      "hi": "\"काग़ज़ का जलना\" चुनो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "act:do",
+     "expect": "done:paper",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Burn the paper (in real life, only with an adult). What is left?",
+      "hi": "काग़ज़ जलाओ (असल में सिर्फ़ किसी बड़े के साथ)। क्या बचा?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "act:undo",
+     "expect": "cannot:paper",
+     "say": {
+      "en": "Try to make paper again from the ash.",
+      "hi": "राख से फिर काग़ज़ बनाने की कोशिश करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "change:milk",
+     "expect": "picked:milk",
+     "say": {
+      "en": "Pick \"Milk curdling\".",
+      "hi": "\"दूध का फटना\" चुनो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "act:do",
+     "expect": "chemical",
+     "say": {
+      "en": "Add lemon juice to warm milk. Does a new substance form?",
+      "hi": "गर्म दूध में नींबू का रस डालो। क्या कोई नया पदार्थ बनता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Some changes can be reversed: we get back what we started with, like ice from water. Others cannot: chopped vegetables, popcorn, ash and curd never turn back. Many changes that cannot be reversed are chemical, but some physical ones too, like chopping, cannot be undone.",
-      "hi": "कुछ परिवर्तन उलटे जा सकते हैं: हमें शुरू वाली चीज़ वापस मिल जाती है, जैसे पानी से बर्फ़। कुछ नहीं: कटी सब्ज़ियाँ, पॉपकॉर्न, राख और दही कभी वापस नहीं बदलते। उलटे न जा सकने वाले कई परिवर्तन रासायनिक होते हैं, पर कुछ भौतिक भी, जैसे काटना, उलटे नहीं जा सकते।"
+      "en": "Some changes can be reversed: melting ice, dissolving salt and melting wax give back what we started with. Others cannot: ash, paneer, a boiled egg and rust never turn back. Many changes that cannot be undone are chemical, because new substances form. But not all: chopping a carrot cannot be undone, yet the pieces are still carrot, so it is a physical change.",
+      "hi": "कुछ परिवर्तन उलटे जा सकते हैं: बर्फ़ का पिघलना, नमक का घुलना और मोम का पिघलना, हमें शुरू वाली चीज़ वापस देते हैं। कुछ नहीं: राख, पनीर, उबला अंडा और ज़ंग कभी वापस नहीं बदलते। उलटे न हो सकने वाले कई परिवर्तन रासायनिक होते हैं, क्योंकि नए पदार्थ बनते हैं। पर सभी नहीं: गाजर काटना उलटा नहीं हो सकता, फिर भी टुकड़े गाजर ही हैं, इसलिए यह भौतिक परिवर्तन है।"
      }
     },
     {
@@ -1176,25 +957,61 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Chopped pieces are still the same vegetable; only size and shape changed.",
-        "hi": "कटे टुकड़े अब भी वही सब्ज़ी हैं; केवल माप और आकार बदला।"
-       },
        "wrong": [
         "",
         {
          "en": "Being impossible to undo does not make a change chemical; a new substance must form.",
          "hi": "उलटा न हो पाना किसी परिवर्तन को रासायनिक नहीं बनाता; इसके लिए नया पदार्थ बनना चाहिए।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Chopped pieces are still the same vegetable; only size and shape changed.",
+        "hi": "कटे टुकड़े अब भी वही सब्ज़ी हैं; सिर्फ़ माप और आकार बदला।"
+       }
+      },
+      {
+       "q": {
+        "en": "How can you get salt back from salt water?",
+        "hi": "नमक के पानी से नमक वापस कैसे पा सकते हो?"
+       },
+       "options": [
+        {
+         "en": "Heat it until the water evaporates",
+         "hi": "इसे तब तक गर्म करो जब तक पानी भाप बनकर उड़ न जाए"
+        },
+        {
+         "en": "Put it in the freezer",
+         "hi": "इसे फ़्रीज़र में रखो"
+        },
+        {
+         "en": "You cannot get it back",
+         "hi": "नमक वापस नहीं मिल सकता"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Freezing turns the water to ice; the salt is still mixed in.",
+         "hi": "जमाने से पानी बर्फ़ बनता है; नमक अब भी मिला रहता है।"
+        },
+        {
+         "en": "Dissolving can be reversed: the salt is still there in the water.",
+         "hi": "घुलना उलटा जा सकता है: नमक पानी में ही मौजूद है।"
+        }
+       ],
+       "why": {
+        "en": "When the water evaporates, the salt is left behind. Dissolving is a reversible change.",
+        "hi": "पानी के भाप बनकर उड़ने पर नमक पीछे रह जाता है। घुलना एक उत्क्रमणीय परिवर्तन है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Think of one more change of each kind from your kitchen.",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। अपनी रसोई से हर प्रकार का एक और परिवर्तन सोचो।"
+      "en": "Try every change: salt, wax, egg, rust and the carrot too. Fill the table. Which changes are physical but still cannot be undone?",
+      "hi": "हर परिवर्तन आज़माओ: नमक, मोम, अंडा, ज़ंग और गाजर भी। तालिका भरो। कौन-से परिवर्तन भौतिक हैं पर फिर भी उलटे नहीं जा सकते?"
      }
     }
    ]
@@ -1202,182 +1019,135 @@
   {
    "id": "c07-science-gecu1-ch05-wanted",
    "topic": "5.6",
-   "template": "sort",
+   "template": "flame",
    "title": {
     "en": "Wanted or unwanted change?",
     "hi": "वांछित या अवांछित परिवर्तन?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "good",
-      "label": {
-       "en": "Desirable",
-       "hi": "वांछित"
-      }
-     },
-     {
-      "id": "bad",
-      "label": {
-       "en": "Undesirable",
-       "hi": "अवांछित"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "curd",
-      "text": {
-       "en": "Milk setting into curd",
-       "hi": "दूध का दही बनना"
-      },
-      "bin": "good",
-      "why": {
-       "en": "We want curd, so this change is useful.",
-       "hi": "हमें दही चाहिए, इसलिए यह परिवर्तन उपयोगी है।"
-      }
-     },
-     {
-      "id": "ripen",
-      "text": {
-       "en": "Mangoes ripening",
-       "hi": "आमों का पकना"
-      },
-      "bin": "good",
-      "why": {
-       "en": "Ripe fruit is sweet and ready to eat.",
-       "hi": "पका फल मीठा होता है और खाने लायक़।"
-      }
-     },
-     {
-      "id": "cook",
-      "text": {
-       "en": "Cooking rice",
-       "hi": "चावल पकाना"
-      },
-      "bin": "good",
-      "why": {
-       "en": "Cooking makes food soft and easy to digest.",
-       "hi": "पकाने से भोजन नरम और आसानी से पचने लायक़ बनता है।"
-      }
-     },
-     {
-      "id": "compost",
-      "text": {
-       "en": "Food waste turning into compost",
-       "hi": "खाने के कचरे का खाद बनना"
-      },
-      "bin": "good",
-      "why": {
-       "en": "Here decay is useful: compost feeds the soil.",
-       "hi": "यहाँ सड़ना उपयोगी है: खाद मिट्टी को पोषण देती है।"
-      }
-     },
-     {
-      "id": "rust",
-      "text": {
-       "en": "A bridge rusting",
-       "hi": "पुल में जंग लगना"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Rust weakens iron structures and costs money to repair.",
-       "hi": "जंग लोहे के ढाँचों को कमज़ोर करती है और मरम्मत में पैसा लगता है।"
-      }
-     },
-     {
-      "id": "spoil",
-      "text": {
-       "en": "Stored food going bad",
-       "hi": "रखे भोजन का ख़राब होना"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Spoiled food is wasted and can make us ill.",
-       "hi": "ख़राब भोजन बर्बाद होता है और हमें बीमार कर सकता है।"
-      }
-     },
-     {
-      "id": "fuel",
-      "text": {
-       "en": "Burning more and more fuel in vehicles",
-       "hi": "गाड़ियों में ज़्यादा से ज़्यादा ईंधन जलाना"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "It adds carbon dioxide to the air over the years.",
-       "hi": "इससे बरसों में हवा में कार्बन डाइऑक्साइड बढ़ती है।"
-      }
-     },
-     {
-      "id": "paint",
-      "text": {
-       "en": "Fumes from drying paint",
-       "hi": "सूखते पेंट से निकलने वाली गंध"
-      },
-      "bin": "bad",
-      "why": {
-       "en": "Substances from drying paint pollute the air.",
-       "hi": "सूखते पेंट से निकलने वाले पदार्थ हवा को प्रदूषित करते हैं।"
-      }
-     }
-    ]
+    "mode": "timeline"
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:curd",
-     "expect": "correct:curd",
+     "kind": "predict",
      "say": {
-      "en": "Tap the curd card, then its group.",
-      "hi": "दही वाले कार्ड पर टैप करो, फिर उसके समूह पर।"
+      "en": "A raw green banana is kept in a fruit basket. What will it be like after 2 or 3 days?",
+      "hi": "एक कच्चा हरा केला फलों की टोकरी में रखा है। 2 या 3 दिन बाद वह कैसा होगा?"
+     },
+     "options": [
+      {
+       "id": "ripe",
+       "en": "Yellow, soft and sweet: ripe",
+       "hi": "पीला, नरम और मीठा: पका हुआ"
+      },
+      {
+       "id": "green",
+       "en": "Still green and hard",
+       "hi": "अब भी हरा और सख़्त"
+      },
+      {
+       "id": "rotten",
+       "en": "Black and rotten",
+       "hi": "काला और सड़ा हुआ"
+      }
+     ],
+     "answer": "ripe"
+    },
+    {
+     "kind": "do",
+     "target": "slider:time",
+     "expect": "ripe",
+     "say": {
+      "en": "Move time forward until the banana is ripe.",
+      "hi": "समय आगे बढ़ाओ जब तक केला पक न जाए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:time",
+     "expect": "curd",
+     "say": {
+      "en": "Find when the milk with a spoon of curd has set into curd.",
+      "hi": "पता करो कि चम्मच भर दही वाला दूध कब जमकर दही बन जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:time",
+     "expect": "spoiled:fruit",
+     "say": {
+      "en": "Keep going. What happens to the banana after two weeks?",
+      "hi": "आगे बढ़ते रहो। दो हफ़्ते बाद केले का क्या होता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Food decaying is usually unwanted. Is it unwanted when food waste turns into compost?",
-      "hi": "भोजन का सड़ना आमतौर पर अवांछित है। क्या खाने का कचरा खाद बनना भी अवांछित है?"
+      "en": "Which of these will a fridge slow down?",
+      "hi": "फ़्रिज इनमें से किसे धीमा करेगा?"
      },
      "options": [
       {
-       "id": "good",
-       "en": "No, then it is useful",
-       "hi": "नहीं, तब यह उपयोगी है"
+       "id": "milk",
+       "en": "Milk going sour",
+       "hi": "दूध का खट्टा होना"
       },
       {
-       "id": "bad",
-       "en": "Yes, always unwanted",
-       "hi": "हाँ, हमेशा अवांछित"
+       "id": "rust",
+       "en": "An iron gate rusting in the rain",
+       "hi": "बारिश में लोहे के गेट पर ज़ंग लगना"
+      },
+      {
+       "id": "none",
+       "en": "Neither of them",
+       "hi": "दोनों में से किसी को नहीं"
       }
      ],
-     "answer": "good"
+     "answer": "milk"
     },
     {
      "kind": "do",
-     "target": "card:compost",
-     "expect": "correct:compost",
+     "target": "fridge",
+     "expect": "cold:on",
      "say": {
-      "en": "Place the compost card.",
-      "hi": "खाद वाला कार्ड रखो।"
+      "en": "Keep the banana, the plain milk and the rice in the fridge.",
+      "hi": "केला, सादा दूध और चावल फ़्रिज में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "slider:time",
+     "expect": "kept:milk",
      "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर 'जाँचो' दबाओ।"
+      "en": "Move time to a day or more. Is the milk in the fridge still fresh?",
+      "hi": "समय एक दिन या उससे आगे ले जाओ। क्या फ़्रिज वाला दूध अब भी ताज़ा है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:time",
+     "expect": "rusted",
+     "say": {
+      "en": "Move time to a month or more and watch the iron gate.",
+      "hi": "समय एक महीने या उससे आगे ले जाओ और लोहे का गेट देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "stove",
+     "expect": "burnt",
+     "say": {
+      "en": "Now leave the pan of rice on the stove after it is cooked.",
+      "hi": "अब चावल पकने के बाद भी कड़ाही को चूल्हे पर छोड़ दो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Many changes help us: curd, ripe fruit, cooked food. Some harm us: rust, spoiled food, polluted air. The same change can be wanted in one place and unwanted in another. Decay spoils food in the kitchen, but makes useful compost in a pit.",
-      "hi": "कई परिवर्तन हमारी मदद करते हैं: दही, पके फल, पका भोजन। कुछ हानि करते हैं: जंग, ख़राब भोजन, प्रदूषित हवा। एक ही परिवर्तन कहीं वांछित और कहीं अवांछित हो सकता है। सड़ना रसोई में भोजन ख़राब करता है, पर गड्ढे में उपयोगी खाद बनाता है।"
+      "en": "Some changes help us: ripening fruit, milk setting into curd, cooking food. These are wanted. Others harm us: fruit spoiling, milk going sour, food burning, iron rusting. These are unwanted. The same kind of change can be wanted at one time and unwanted later: ripening is good, but over-ripe fruit rots, and cooking is good, but too much heat burns food. A fridge slows the tiny living things that spoil food, but it does not stop rust; paint does that.",
+      "hi": "कुछ परिवर्तन हमारी मदद करते हैं: फलों का पकना, दूध का जमकर दही बनना, खाना पकना। ये वांछित हैं। कुछ हमें नुक़सान पहुँचाते हैं: फल का सड़ना, दूध का खट्टा होना, खाना जलना, लोहे पर ज़ंग लगना। ये अवांछित हैं। एक ही तरह का परिवर्तन कभी वांछित और बाद में अवांछित हो सकता है: पकना अच्छा है, पर ज़्यादा पका फल सड़ जाता है; पकाना अच्छा है, पर ज़्यादा गर्मी से खाना जल जाता है। फ़्रिज खाना ख़राब करने वाले छोटे जीवों को धीमा करता है, पर ज़ंग नहीं रोकता; वह काम पेंट करता है।"
      }
     },
     {
@@ -1386,7 +1156,7 @@
       {
        "q": {
         "en": "Why is rusting called an undesirable change?",
-        "hi": "जंग लगने को अवांछित परिवर्तन क्यों कहते हैं?"
+        "hi": "ज़ंग लगने को अवांछित परिवर्तन क्यों कहते हैं?"
        },
        "options": [
         {
@@ -1399,25 +1169,61 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Rust eats into iron, so bridges, gates and tools must be repaired.",
-        "hi": "जंग लोहे को खा जाती है, इसलिए पुलों, गेटों और औज़ारों की मरम्मत करनी पड़ती है।"
-       },
        "wrong": [
         "",
         {
          "en": "Rusting forms a new substance, so it is chemical; and that is not why it is unwanted.",
-         "hi": "जंग लगने से नया पदार्थ बनता है, इसलिए यह रासायनिक है; और अवांछित होने का कारण यह नहीं।"
+         "hi": "ज़ंग लगने से नया पदार्थ बनता है, इसलिए यह रासायनिक है; और अवांछित होने का कारण यह नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rust eats into iron, so bridges, gates and tools must be repaired.",
+        "hi": "ज़ंग लोहे को खा जाती है, इसलिए पुलों, गेटों और औज़ारों की मरम्मत करनी पड़ती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why do we keep milk in a fridge but set curd in a warm place?",
+        "hi": "हम दूध फ़्रिज में रखते हैं, पर दही गर्म जगह पर क्यों जमाते हैं?"
+       },
+       "options": [
+        {
+         "en": "Warmth helps the wanted change (curd); cold slows the unwanted one (souring)",
+         "hi": "गर्मी वांछित परिवर्तन (दही) में मदद करती है; ठंड अवांछित परिवर्तन (खट्टा होना) को धीमा करती है"
+        },
+        {
+         "en": "Curd cannot be kept cold at all",
+         "hi": "दही को कभी भी ठंडा नहीं रख सकते"
+        },
+        {
+         "en": "Milk sours faster in a fridge",
+         "hi": "फ़्रिज में दूध जल्दी खट्टा होता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Set curd is often kept in a fridge. Only the setting needs warmth.",
+         "hi": "जमा हुआ दही अक्सर फ़्रिज में रखा जाता है। सिर्फ़ जमने के लिए गर्मी चाहिए।"
+        },
+        {
+         "en": "Cold slows souring, so milk keeps longer in a fridge.",
+         "hi": "ठंड खट्टा होना धीमा करती है, इसलिए फ़्रिज में दूध ज़्यादा दिन चलता है।"
+        }
+       ],
+       "why": {
+        "en": "The same kind of change, caused by tiny living things, is helped by warmth and slowed by cold.",
+        "hi": "छोटे जीवों से होने वाला एक ही तरह का परिवर्तन गर्मी से तेज़ और ठंड से धीमा होता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Press Start again and sort once more. Can you think of a change that is wanted in one place and unwanted in another?",
-      "hi": "'फिर से शुरू' दबाओ और फिर छाँटो। क्या तुम ऐसा परिवर्तन सोच सकते हो जो कहीं वांछित हो और कहीं अवांछित?"
+      "en": "Switch the fridge off and on at different times and compare. Can you find a change that is wanted at first and unwanted later?",
+      "hi": "अलग-अलग समय पर फ़्रिज बंद-चालू करके तुलना करो। क्या तुम ऐसा परिवर्तन ढूँढ सकते हो जो पहले वांछित हो और बाद में अवांछित?"
      }
     }
    ]
