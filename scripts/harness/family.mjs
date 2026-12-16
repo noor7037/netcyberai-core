@@ -221,6 +221,13 @@ async function serverVoiceOn(db, aiKey) {
 // [account (null: no session), picture name, address, { parent: parent mode open }]
 // `flags`: Control's family switches set for this picture only (saved with the reason "harness screen", removed after);
 // `reset`: SQL run after the picture (so a limit the picture spends does not carry over to the next).
+// docs/51 (C635): a made-up assistant for the parent MCP screens; its return address is Claude's own callback, which the
+// page only names and never follows.
+const FAMILY_MCP_CLIENT = 'mcp_' + 'F'.repeat(32);
+const FAMILY_MCP_ON = `update control.settings set value = '"on"'::jsonb where key = 'mcp.parents'; insert into mcp_clients (client_id, client_name, redirect_uris, first_used_at) values ('${FAMILY_MCP_CLIENT}', 'Claude', array['https://claude.ai/api/mcp/auth_callback'], now()) on conflict do nothing;`;
+const FAMILY_MCP_OFF = `delete from mcp_family_grants where client_id = '${FAMILY_MCP_CLIENT}'; delete from mcp_clients where client_id = '${FAMILY_MCP_CLIENT}'; update control.settings set value = '"off"'::jsonb where key = 'mcp.parents';`;
+const FAMILY_MCP_QUERY = new URLSearchParams({ response_type: 'code', client_id: FAMILY_MCP_CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256', state: 'harness', scope: 'read', resource: '__BASE__/api/family/mcp' }).toString(); // __BASE__: the harness's own address, put in when the page opens
+
 export const FAMILY_SCREENS = [
   [null, 'family-sign-in', '/family/sign-in', {}],
   // W15-C: the sign-out page asks first; the visit itself ends nothing.
@@ -253,6 +260,10 @@ export const FAMILY_SCREENS = [
   // Slice 3 (docs/48): the Study priorities card, with two priorities chosen for a child (removed after the picture).
   ['full', 'family-parent-priorities', '/family/parent#children', { parent: true, langs: ['en', 'hi'], settle: '[data-parent-panel="children"]:not([hidden]) [data-study-priorities] [data-prio-item]', steps: [{ scroll: '[data-study-priorities]' }], prep: "insert into family.study_priorities (account_id, child_id, subject, skill) values ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'mathematics', 'exam_prep'), ('f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', 'science', 'understanding')", reset: 'delete from family.study_priorities' }],
   // W6-F (docs/38 §6), C506: the parent area is four tabs (Home, Children, School, Me); the hash opens one (privacy has its own screens below).
+  // docs/51 (C635): the parent's assistant card with one connection, and the connect page an assistant opens. The
+  // parents' switch and a made-up assistant are put in for these screens only, then taken out.
+  ['full', 'family-parent-assistants', '/family/parent/assistants', { parent: true, langs: ['en', 'hi'], settle: '[data-family-assistants] [data-mcp-grant]', prep: `${FAMILY_MCP_ON} insert into mcp_family_grants (grant_id, account_id, child_id, client_id, client_name, scope, expires_at, last_used_at) values ('f0000000-0000-4000-8000-00000000c635', 'f0000000-0000-4000-8000-0000000f0004', 'f0000000-0000-4000-8000-0000000fc002', '${FAMILY_MCP_CLIENT}', 'Claude', 'read', now() + interval '30 days', now() - interval '2 hours');`, reset: FAMILY_MCP_OFF }],
+  ['full', 'family-connect-assistant', `/family/connect-assistant?${FAMILY_MCP_QUERY}`, { parent: true, langs: ['en', 'hi'], settle: '[data-family-connect]', prep: FAMILY_MCP_ON, reset: FAMILY_MCP_OFF }],
   ['full', 'family-parent-area-children', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden])' }],
   ['full', 'family-parent-area-school', '/family/parent#school', { parent: true, settle: '[data-parent-panel="school"]:not([hidden])' }],
   ['full', 'family-parent-area-learning', '/family/parent#learning', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])' }],
@@ -870,7 +881,7 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
             if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && r.url().endsWith('/api/family/voice/speak'))) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
           });
           // The report link's language is in its address (the WhatsApp message carries the guardian's).
-          const address = opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route;
+          const address = (opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route).replace('__BASE__', encodeURIComponent(base));
           const response = await page.goto(base + address, { waitUntil: 'networkidle', timeout: 90000 }).catch((e) => ({ status: () => 0, error: e.message }));
           if (opts.settle) await page.locator(opts.settle).first().waitFor({ timeout: 20000 }).catch(() => errors.push(`${opts.settle} never appeared`));
           // `mic`: start a recording on Chromium's fake microphone (the browser is launched with it), so the recording

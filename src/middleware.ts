@@ -53,12 +53,39 @@ async function familyGate(req: NextRequest, requestId: string): Promise<NextResp
   if (FAMILY_OPEN.has(pathname)) {
     return session && (pathname === '/family/sign-in' || pathname === '/family/link') ? NextResponse.redirect(new URL('/family', req.url)) : next(req, requestId);
   }
-  return session ? next(req, requestId) : NextResponse.redirect(new URL('/family/sign-in', req.url));
+  if (session) return next(req, requestId);
+  const out = NextResponse.redirect(new URL('/family/sign-in', req.url));
+  // A parent connecting an assistant (docs/51) comes back to the same request after signing in: only this page, for ten
+  // minutes. The page checks the assistant's request again from its own words.
+  if (pathname === FAMILY_CONNECT_PATH && req.nextUrl.search.length > 1 && req.nextUrl.search.length < 4000) {
+    out.cookies.set(FAMILY_CONNECT_COOKIE, req.nextUrl.search.slice(1), { httpOnly: true, secure: req.nextUrl.protocol === 'https:', sameSite: 'lax', path: '/family', maxAge: 600 });
+  }
+  return out;
+}
+
+// The family MCP's address (oauth.ts FAMILY_MCP_PATH; this file stays edge-safe, so the path is repeated here).
+const FAMILY_MCP_PATH = '/api/family/mcp';
+const FAMILY_CONNECT_PATH = '/family/connect-assistant';
+const FAMILY_CONNECT_COOKIE = 'ncf_connect';
+// An assistant asking to connect to the family MCP is a parent's request: it is answered in the Family app, never on the
+// School app's consent page (whose sign-in would otherwise be asked for).
+function familyConsent(req: NextRequest): NextResponse | null {
+  if (req.nextUrl.pathname !== '/oauth/authorize') return null;
+  const resource = req.nextUrl.searchParams.get('resource');
+  if (!resource) return null;
+  try {
+    if (new URL(resource).pathname !== FAMILY_MCP_PATH) return null;
+  } catch {
+    return null;
+  }
+  return NextResponse.redirect(new URL(`${FAMILY_CONNECT_PATH}${req.nextUrl.search}`, req.url));
 }
 
 async function gate(req: NextRequest, requestId: string): Promise<NextResponse> {
   const { pathname } = req.nextUrl;
   if (pathname === '/family' || pathname.startsWith('/family/')) return familyGate(req, requestId);
+  const toFamily = familyConsent(req);
+  if (toFamily) return toFamily;
   const isControl = pathname.startsWith('/control');
   // The staff MCP's consent page (docs/45 §2) is a School app page: the same sign-in, renewed here like any other.
   const isConsent = pathname === '/oauth/authorize';

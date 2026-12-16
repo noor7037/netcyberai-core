@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { FamilySignIn } from '@/components/family/FamilySignIn';
 import { familyLangBeforeSignIn } from '@/lib/family/server';
 import { familyWords } from '@/lib/family/words';
@@ -13,6 +14,9 @@ const KEYS: MessageKey[] = [
 
 export default function FamilySignInPage() {
   const lang = familyLangBeforeSignIn();
+  // A parent who started connecting an assistant returns to that request after signing in (middleware, docs/51).
+  const connect = cookies().get('ncf_connect')?.value;
+  const next = connect && connect.length < 4000 ? `/family/connect-assistant?${connect}` : undefined;
   return (
     <div lang={lang} className="mx-auto flex min-h-screen w-full max-w-md flex-col">
       <header className="bg-paper px-4 pb-10 pt-8 text-ink">
@@ -20,7 +24,7 @@ export default function FamilySignInPage() {
         <p className="mt-2 text-2xl font-extrabold">{t(lang, 'fam.signIn.tagline')}</p>
       </header>
       <main className="-mt-6 flex-1 rounded-t-3xl bg-off-white px-4 pb-10 pt-6">
-        <FamilySignIn w={familyWords(lang, KEYS)} lang={lang} />
+        <FamilySignIn w={familyWords(lang, KEYS)} lang={lang} next={next} />
         <p className="mt-8 text-center text-sm">
           <a href="/family/link" data-link-child-phone className="inline-flex min-h-[44px] items-center font-semibold text-ink underline">
             {t(lang, 'fam.link.signInLink')}

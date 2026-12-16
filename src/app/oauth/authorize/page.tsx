@@ -44,6 +44,8 @@ export default async function AuthorizePage({ searchParams = {} }: { searchParam
     </Page>
   );
   if (!check.ok) return note(check.show === 'unknown_client' ? 'mcp.consent.unknownClient' : 'mcp.consent.badRedirect');
+  // A parent's connection is answered in the Family app (the middleware normally sends it there first).
+  if (check.request.audience === 'family') redirect(`/family/connect-assistant?${q.toString()}`);
   const open = await assistantsOpen(session.schoolId);
   if (!mayConnect(session.role, open) || session.impersonation) return note(session.role === 'teacher' ? 'mcp.consent.teachersOff' : 'mcp.consent.role');
   if (!open.platform) return note('mcp.assist.platformOff');

@@ -74,6 +74,10 @@ SIGNER_USERS = {
     # token and the same live check, and only on the in-process requests.
     "src/lib/mcp/oauth.ts",
     "src/lib/mcp/server.ts",
+    # The parent MCP (docs/51, C635): a parent's assistant token only after a one-use code with its PKCE verifier (the
+    # code made only after the family session and a fresh parent PIN), or a rotated refresh token, each with the grant
+    # checked live.
+    "src/lib/mcp/family-oauth.ts",
 }
 JOSE_RE = re.compile(r"""(?:from|require\(|import\()\s*['"]jose(?:/[^'"]*)?['"]""")
 SECRET_RE = re.compile(r"\bappSessionSecret\b|\bAPP_SESSION_SECRET\b")

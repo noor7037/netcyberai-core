@@ -149,6 +149,11 @@ const APP_USER: Record<string, string> = {
   mcp_rate_windows: '',
   mcp_refresh_tokens: '',
   mcp_school_switches: '',
+  // The parent MCP (docs/51, C635): the same.
+  mcp_family_auth_codes: '',
+  mcp_family_calls: '',
+  mcp_family_grants: '',
+  mcp_family_refresh_tokens: '',
   usage_events: 'INSERT,SELECT',
   users: 'DELETE,INSERT,SELECT,UPDATE',
   webhook_events: 'INSERT,SELECT',
@@ -593,6 +598,10 @@ const OTHER_ROLES: Record<string, Record<string, string>> = {
     mcp_rate_windows: 'DELETE,INSERT,SELECT,UPDATE',
     mcp_refresh_tokens: 'INSERT,SELECT,UPDATE',
     mcp_school_switches: 'INSERT,SELECT,UPDATE',
+    mcp_family_auth_codes: 'DELETE,INSERT,SELECT,UPDATE',
+    mcp_family_calls: 'INSERT,SELECT',
+    mcp_family_grants: 'INSERT,SELECT,UPDATE',
+    mcp_family_refresh_tokens: 'INSERT,SELECT,UPDATE',
   },
   audit_writer: { audit_log: 'INSERT,SELECT' },
 };

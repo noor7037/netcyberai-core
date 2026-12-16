@@ -48,6 +48,11 @@ export async function switches(db?: PoolClient): Promise<Switches> {
 const allowed = (uri: string, loopback: boolean) => REDIRECT_ALLOWLIST.includes(uri) || (loopback && isLoopback(uri));
 
 export const resourceUrl = (origin: string) => `${origin}${MCP_PATH}`;
+// The parent MCP (docs/51, C635): its own address, so a parent's token (audience: this address) is refused by the staff
+// MCP and a staff token here. An assistant names the one it connects to in `resource` (RFC 8707).
+export const FAMILY_MCP_PATH = '/api/family/mcp';
+export const familyResourceUrl = (origin: string) => `${origin}${FAMILY_MCP_PATH}`;
+export type Audience = 'school' | 'family';
 // The site's public address, worked out the same way on every OAuth and MCP route and on the consent page, so the
 // issuer, the resource and the token's audience always agree: the forwarded host (as the platform sets it), else the
 // Host header, else the request's own URL.
@@ -117,7 +122,7 @@ export async function sweep(db: PoolClient): Promise<void> {
 }
 export const sweepNow = () => Math.random() < 0.01;
 
-export type AuthorizeRequest = { client: McpClient; redirectUri: string; codeChallenge: string; state: string | null; scope: GrantScope; local: boolean };
+export type AuthorizeRequest = { client: McpClient; redirectUri: string; codeChallenge: string; state: string | null; scope: GrantScope; local: boolean; audience: Audience };
 // Checks an authorize request. Until the client and its exact return address are known, nothing is sent anywhere: the
 // page shows the error ('show'). After that, errors go back to the assistant ('redirect'), as RFC 6749 §4.1.2.1 says.
 export type AuthorizeCheck =
@@ -147,8 +152,11 @@ export async function checkAuthorize(q: URLSearchParams, origin: string): Promis
   const scope = q.get('scope');
   if (scope && scope.split(' ').some((s) => s && !SCOPES.includes(s))) return back('invalid_scope');
   const resource = q.get('resource');
-  if (resource && resource !== resourceUrl(origin)) return back('invalid_target');
-  return { ok: true, request: { client, redirectUri, codeChallenge: challenge, state, scope: grantScope(scope), local: isLoopback(redirectUri) } };
+  const audience: Audience = resource === familyResourceUrl(origin) ? 'family' : 'school';
+  if (resource && audience === 'school' && resource !== resourceUrl(origin)) return back('invalid_target');
+  // A parent's connection is read only (C615) and never through an address on the person's computer.
+  if (audience === 'family' && (isLoopback(redirectUri) || (scope && scope.split(' ').some((s) => s && s !== 'read')))) return back(isLoopback(redirectUri) ? 'invalid_request' : 'invalid_scope');
+  return { ok: true, request: { client, redirectUri, codeChallenge: challenge, state, scope: audience === 'family' ? 'read' : grantScope(scope), local: isLoopback(redirectUri), audience } };
 }
 
 // After consent: the grant and a one-use code (60 seconds), in one transaction. Returns where the browser goes next.

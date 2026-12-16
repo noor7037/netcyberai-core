@@ -57,7 +57,19 @@ FAMILY_DOORS = {
     "@/lib/auth/db": {"src/lib/family/db.ts"},
     "@/lib/auth/jwt": {"src/lib/family/session.ts"},
     "@/lib/auth/env": {"src/lib/family/secret.ts"},
-    "@/lib/email/sender": {"src/lib/family/sign-in.ts"},
+    "@/lib/email/sender": {"src/lib/family/sign-in.ts", "src/app/api/family/oauth/consent/route.ts"},
+    # The parent MCP (docs/51, C635): its grants, its server and the shared request check live with the staff MCP (their
+    # tables are platform tables); the family pages and routes that connect, list and disconnect reach them here, and the
+    # parent card names the assistants from the shared list (constants).
+    "@/lib/mcp/family-oauth": {
+        "src/app/api/family/oauth/consent/route.ts",
+        "src/app/api/family/assistants/route.ts",
+        "src/app/api/family/mcp/route.ts",
+        "src/app/(family)/family/(app)/connect-assistant/page.tsx",
+        "src/app/(family)/family/(app)/parent/assistants/page.tsx",
+    },
+    "@/lib/mcp/family-server": {"src/app/api/family/mcp/route.ts"},
+    "@/lib/mcp/assistant-names": {"src/components/family/assistants/FamilyAssistantsSection.tsx"},
     # The homework helper screens a photo with the upload screen every stored file uses (M2-6, C280).
     "@/lib/privacy/upload-check": {"src/lib/family/homework.ts", "src/lib/family/tutor.ts"},
     # The shared tutor window's files (S2, C375): the private family-tutor bucket, through this one family file, which
@@ -110,6 +122,8 @@ EXTERNAL_OK = re.compile(r"^(react|react-dom|next|jose|crypto|util|pg$|node:|pdf
 # Outside the family area, these files may import exactly these family modules.
 OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/middleware.ts": {"@/lib/family/session"},
+    # The parent MCP (docs/51, C635) reads the grant's child only through the family's own reader.
+    "src/lib/mcp/family-server.ts": {"@/lib/family/assistant-read"},
     # The preparing job (C316) runs the prepare tool's step with no browser open; staff only, see the file.
     "src/lib/jobs/ai-jobs.ts": {"@/lib/family/prepare"},
     # Future tab (15 Nov 2026): the review queue, the seed importer and the daily expiry work on the same listing rows the family

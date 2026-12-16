@@ -315,6 +315,14 @@ export default async function FamilyParentPage() {
             <>
             <TutorToday rows={tutorToday} lang={lang} />
             <StudyPrioritiesSection w={familyWords(lang, STUDY_PRIORITY_KEYS)} children={priorityKids} />
+            {/* docs/51 (C635): the parent's own assistant, read only, one child per connection, on its own page. */}
+            <Link href="/family/parent/assistants" data-assistants-link className="fam-card fam-press flex min-h-[56px] items-center gap-3 bg-white p-4">
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-base font-bold text-slate">{t(lang, 'fam.mcp.title')}</span>
+                <span className="text-sm text-slate/80">{t(lang, 'fam.mcp.lead')}</span>
+              </span>
+              <FamIcon name="next" className="h-5 w-5 shrink-0 text-ink" />
+            </Link>
             {/* S2 (C375): the Learning Vault, each child's questions to the tutor and their files, with a clear. */}
             {page.children.length > 0 && (
               <Link href="/family/parent/vault" data-vault-link className="fam-card fam-press flex min-h-[56px] items-center gap-3 bg-white p-4">

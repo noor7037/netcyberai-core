@@ -28,7 +28,8 @@ function saveEmail(email: string | null) {
     // Storage unavailable: nothing to remember or clear.
   }
 }
-export function FamilySignIn({ w, lang }: { w: Words; lang: Lang }) {
+// `next`: the one page a sign-in may return to (connecting an assistant, docs/51); anything else goes home.
+export function FamilySignIn({ w, lang, next }: { w: Words; lang: Lang; next?: string }) {
   const router = useRouter();
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [email, setEmail] = useState('');
@@ -65,7 +66,7 @@ export function FamilySignIn({ w, lang }: { w: Words; lang: Lang }) {
       if (r.error === 'start_again') setStep('email');
       return setError(errorWords(w, r.error));
     }
-    router.replace('/family');
+    router.replace(next && next.startsWith('/family/connect-assistant?') ? next : '/family');
     router.refresh();
   };
 
