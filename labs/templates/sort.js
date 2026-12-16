@@ -190,7 +190,8 @@
     function place(cardId, binId) {
       const d = byCard[cardId];
       if (!d || !byBin[binId] || st.placed[cardId]) return;
-      if (!api.allowed('bin:' + binId)) { api.nudge('bin:' + binId); return; }
+      // A guided step may name the card or the bin: either one lets the drop through, so the second tap is never blocked.
+      if (!api.allowed('bin:' + binId) && !api.allowed('card:' + cardId)) { api.nudge('bin:' + binId); return; }
       api.emit('placed:' + cardId);
       const name = tx(d.text, L());
       if (d.bin === binId) {

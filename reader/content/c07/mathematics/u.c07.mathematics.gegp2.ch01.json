@@ -1,0 +1,4898 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp2.ch01",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp2",
+ "number": 1,
+ "title": {
+  "en": "Geometric Twins",
+  "hi": "ज्यामिति के जुड़वाँ"
+ },
+ "big_idea": {
+  "en": "Two figures are twins (congruent) when one fits exactly on the other, and for triangles three well-chosen measurements are enough to be sure.",
+  "hi": "दो आकृतियाँ जुड़वाँ (congruent) हैं जब एक दूसरी पर ठीक बैठे, और त्रिभुजों के लिए सही चुने तीन माप यह पक्का करने को काफ़ी हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Decide when two figures are congruent.",
+   "hi": "तय करना कि दो आकृतियाँ कब congruent हैं।"
+  },
+  {
+   "en": "Use SSS, SAS, ASA, AAS and RHS, and know why SSA and AAA are not enough.",
+   "hi": "SSS, SAS, ASA, AAS और RHS लगाना, और जानना कि SSA और AAA काफ़ी क्यों नहीं।"
+  },
+  {
+   "en": "Find angles in isosceles and equilateral triangles and explain why the base angles are equal.",
+   "hi": "समद्विबाहु और समबाहु त्रिभुजों में कोण निकालना और समझाना कि base angles बराबर क्यों होते हैं।"
+  }
+ ],
+ "minutes": 66,
+ "hook": {
+  "scene": {
+   "en": "Tara made a triangular flag for the school fair. Kabir wants an exact twin of it. Kabir measures only the three sides and cuts a flag from them. Dev says it is quicker to copy just the three angles.",
+   "hi": "Tara ने स्कूल मेले के लिए त्रिभुज वाला झंडा बनाया। Kabir को इसका पक्का जुड़वाँ चाहिए। Kabir ने सिर्फ़ तीनों भुजाएँ नापकर अपना झंडा काटा। Dev का कहना है कि सिर्फ़ तीनों कोण नक़ल करना जल्दी होगा।"
+  },
+  "question": {
+   "en": "How few measurements do you need to be sure two triangles are exact twins, and whose method works?",
+   "hi": "दो त्रिभुजों को पक्का जुड़वाँ जानने के लिए कम से कम कितने माप चाहिए, और किसका तरीक़ा सही है?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Congruent figures: geometric twins",
+    "hi": "Congruent आकृतियाँ: ज्यामिति के जुड़वाँ"
+   },
+   "short": {
+    "en": "Congruent figures",
+    "hi": "Congruent आकृतियाँ"
+   },
+   "minutes": 12,
+   "ncert": [
+    "1.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Decide whether two figures are congruent by imagining a tracing slid, turned or flipped onto the other.",
+     "hi": "ट्रेसिंग को खिसकाकर, घुमाकर या पलटकर सोचना कि दो आकृतियाँ congruent हैं या नहीं।"
+    },
+    {
+     "en": "Know when two segments, two angles or two circles are congruent.",
+     "hi": "जानना कि दो रेखाखंड, दो कोण या दो वृत्त कब congruent होते हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "congruent",
+     "hi": "congruent (सर्वांगसम)",
+     "gloss": {
+      "en": "same shape and same size: a tracing of one covers the other exactly",
+      "hi": "एक जैसा आकार और एक जैसा साइज़: एक की ट्रेसिंग दूसरे को ठीक-ठीक ढक ले"
+     }
+    },
+    {
+     "en": "mirror image",
+     "hi": "दर्पण छवि",
+     "gloss": {
+      "en": "the figure you get by flipping a shape over; it is congruent to the shape",
+      "hi": "आकार को पलटने से मिली आकृति; यह आकार के congruent होती है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch01-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: line segments AB and PQ are both 5 cm long. What is true?",
+       "hi": "Class 6 से: रेखाखंड AB और PQ दोनों 5 cm लंबे हैं। क्या सही है?"
+      },
+      "options": [
+       {
+        "en": "A tracing of AB fits exactly on PQ",
+        "hi": "AB की ट्रेसिंग PQ पर ठीक बैठती है"
+       },
+       {
+        "en": "AB is longer because A comes before P",
+        "hi": "AB लंबा है क्योंकि A, P से पहले आता है"
+       },
+       {
+        "en": "They are equal only if both are drawn flat",
+        "hi": "ये तभी बराबर हैं जब दोनों सीधे-लेटे बने हों"
+       },
+       {
+        "en": "They must be the same line",
+        "hi": "ये एक ही रेखा होनी चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Equal lengths: one segment can be placed exactly on the other.",
+        "hi": "सही। लंबाई बराबर है: एक रेखाखंड दूसरे पर ठीक रखा जा सकता है।"
+       },
+       {
+        "en": "Letters are only names; they say nothing about length.",
+        "hi": "अक्षर सिर्फ़ नाम हैं; लंबाई के बारे में कुछ नहीं बताते।"
+       },
+       {
+        "en": "A segment can be tilted any way; its length stays 5 cm.",
+        "hi": "रेखाखंड किसी भी तरफ़ झुका हो, लंबाई 5 cm ही रहती है।"
+       },
+       {
+        "en": "Two different segments can still have equal length.",
+        "hi": "दो अलग रेखाखंड भी बराबर लंबाई के हो सकते हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: lines and lengths",
+      "hi": "Class 6: रेखाएँ और लंबाई"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Same shape, same size",
+      "hi": "एक जैसा आकार, एक जैसा साइज़"
+     },
+     "plain": {
+      "en": "Two figures are congruent when one fits exactly on top of the other.",
+      "hi": "दो आकृतियाँ congruent होती हैं जब एक दूसरी के ऊपर ठीक-ठीक बैठ जाए।"
+     },
+     "body": [
+      {
+       "en": "Trace one figure on thin paper. If you can slide, turn or even flip the tracing so that it covers the other figure exactly, the two figures are congruent. We write the sign ≅ for \"is congruent to\".",
+       "hi": "एक आकृति को पतले काग़ज़ पर ट्रेस करो। अगर ट्रेसिंग को खिसकाकर, घुमाकर या पलटकर भी दूसरी आकृति पूरी ढक जाए, तो दोनों आकृतियाँ congruent हैं। \"congruent है\" के लिए ≅ का निशान लिखते हैं।"
+      },
+      {
+       "en": "Position does not matter, and which way a figure faces does not matter. Only shape and size matter. A shape and its mirror image are congruent, because a flip is allowed.",
+       "hi": "आकृति कहाँ है, किधर मुड़ी है, इससे कुछ नहीं बदलता। सिर्फ़ आकार और साइज़ मायने रखते हैं। आकार और उसकी दर्पण छवि congruent हैं, क्योंकि पलटना मना नहीं है।"
+      },
+      {
+       "en": "Simple cases: two segments are congruent when they have equal lengths; two angles are congruent when they have equal measures (the length of the arms does not matter); two circles are congruent when they have equal radii.",
+       "hi": "आसान उदाहरण: दो रेखाखंड congruent हैं जब उनकी लंबाई बराबर हो; दो कोण congruent हैं जब उनका माप बराबर हो (भुजाओं की लंबाई से फ़र्क नहीं पड़ता); दो वृत्त congruent हैं जब उनकी त्रिज्या बराबर हो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Tracing, sliding, turning, flipping",
+      "hi": "ट्रेस करना, खिसकाना, घुमाना, पलटना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1amv{transform-origin:272.0px 88.7px;animation:g1amk 7s ease-in-out infinite}@keyframes g1amk{0%,12%{transform:none}35%{transform:translate(-190.0px,0.0px)}55%,80%{transform:translate(-190.0px,0.0px) rotate(-90deg)}100%{transform:none}}.g1afl{transform-origin:110px 210px;animation:g1afk 7s ease-in-out infinite}@keyframes g1afk{0%,20%{transform:none}50%,80%{transform:scaleX(-1)}100%{transform:none}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"60.0,52.0 82.0,52.0 82.0,96.0 104.0,96.0 104.0,118.0 60.0,118.0\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linejoin=\"round\" /><polygon points=\"308.7,66.7 308.7,88.7 264.7,88.7 264.7,110.7 242.7,110.7 242.7,66.7\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"2\" stroke-linejoin=\"round\" /><g class=\"g1amv\"><polygon points=\"308.7,66.7 308.7,88.7 264.7,88.7 264.7,110.7 242.7,110.7 242.7,66.7\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/></g><text data-t=\"k2\" x=\"82\" y=\"146\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"272\" y=\"146\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k4\" x=\"180\" y=\"104\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\"/><line x1=\"132\" y1=\"112\" x2=\"228\" y2=\"112\" stroke=\"#6D28D9\" stroke-width=\"1.6\" marker-end=\"url(#g1aar)\"/><defs><marker id=\"g1aar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0L10,5L0,10z\" fill=\"#6D28D9\"/></marker></defs><line x1=\"110\" y1=\"168\" x2=\"110\" y2=\"238\" stroke=\"#4B5563\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><polygon points=\"50.0,196.0 90.0,208.0 50.0,226.0\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linejoin=\"round\" /><polygon points=\"170.0,196.0 130.0,208.0 170.0,226.0\" fill=\"#FBF1D3\" stroke=\"#E8702A\" stroke-width=\"2\" stroke-linejoin=\"round\" /><g class=\"g1afl\"><polygon points=\"50.0,196.0 90.0,208.0 50.0,226.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-dasharray=\"6 4\"/></g><text data-t=\"k5\" x=\"262\" y=\"200\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/><text data-t=\"k6\" x=\"262\" y=\"220\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/><rect x=\"12\" y=\"246\" width=\"336\" height=\"48\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k7\" x=\"180\" y=\"266\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k8\" x=\"180\" y=\"285\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Does a tracing cover it exactly?",
+       "hi": "क्या ट्रेसिंग इसे ठीक-ठीक ढकती है?"
+      },
+      "k2": {
+       "en": "shape 1",
+       "hi": "आकार 1"
+      },
+      "k3": {
+       "en": "shape 2",
+       "hi": "आकार 2"
+      },
+      "k4": {
+       "en": "slide, then turn",
+       "hi": "खिसकाओ, फिर घुमाओ"
+      },
+      "k5": {
+       "en": "a flip counts too",
+       "hi": "पलटना भी चलता है"
+      },
+      "k6": {
+       "en": "(mirror image)",
+       "hi": "(दर्पण वाली छवि)"
+      },
+      "k7": {
+       "en": "Congruent: same shape and same size",
+       "hi": "Congruent: एक जैसा आकार, एक जैसा साइज़"
+      },
+      "k8": {
+       "en": "one covers the other exactly",
+       "hi": "एक, दूसरे को ठीक-ठीक ढक लेता है"
+      }
+     },
+     "caption": {
+      "en": "A dashed tracing of shape 2 slides left and turns a quarter turn, then covers shape 1 exactly. Below, a tracing of a flag flips over and covers its mirror image. Both pairs are congruent.",
+      "hi": "आकार 2 की डैश वाली ट्रेसिंग बाईं ओर खिसकती है और चौथाई चक्कर घूमकर आकार 1 को ठीक-ठीक ढक लेती है। नीचे झंडे की ट्रेसिंग पलटकर उसकी दर्पण छवि को ढक लेती है। दोनों जोड़े congruent हैं।"
+     },
+     "alt": {
+      "en": "Two green L-shapes: shape 1 stands upright, shape 2 lies on its side. A dashed purple tracing of shape 2 slides across and turns a quarter turn until it sits exactly on shape 1. Below, two orange flag triangles face each other across a dotted line; a dashed tracing of the left flag flips over the line and fits the right one. A note: congruent means same shape and same size, one covers the other exactly.",
+      "hi": "दो हरे L-आकार: आकार 1 खड़ा है, आकार 2 लेटा है। आकार 2 की बैंगनी डैश वाली ट्रेसिंग खिसककर चौथाई चक्कर घूमती है और आकार 1 पर ठीक बैठ जाती है। नीचे दो नारंगी झंडे एक बिंदु वाली लाइन के दोनों तरफ़ आमने-सामने हैं; बाएँ झंडे की ट्रेसिंग लाइन पर पलटकर दाएँ झंडे पर फ़िट हो जाती है। नोट: congruent का मतलब एक जैसा आकार और एक जैसा साइज़, एक दूसरे को ठीक ढक ले।"
+     },
+     "notice": [
+      {
+       "en": "Turning or flipping the tracing does not change its size or shape.",
+       "hi": "ट्रेसिंग घुमाने या पलटने से उसका आकार या साइज़ नहीं बदलता।"
+      },
+      {
+       "en": "Where a figure sits, or which way it faces, does not matter.",
+       "hi": "आकृति कहाँ रखी है या किधर मुँह है, इससे फ़र्क नहीं पड़ता।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Riya cut a rectangle 6 cm long and 4 cm wide. Ishaan cut one 4 cm long and 6 cm wide, standing it upright. Are they congruent?",
+      "hi": "Riya ने 6 cm लंबा और 4 cm चौड़ा आयत काटा। Ishaan ने 4 cm लंबा और 6 cm चौड़ा आयत काटकर खड़ा रखा। क्या ये congruent हैं?"
+     },
+     "steps": [
+      {
+       "en": "Turn Ishaan's rectangle a quarter turn. Now it is 6 cm long and 4 cm wide.",
+       "hi": "Ishaan के आयत को चौथाई चक्कर घुमाओ। अब यह 6 cm लंबा और 4 cm चौड़ा है।"
+      },
+      {
+       "en": "Both have sides 6, 4, 6, 4 cm and four right angles, so a tracing of one covers the other.",
+       "hi": "दोनों की भुजाएँ 6, 4, 6, 4 cm हैं और चारों कोण समकोण, इसलिए एक की ट्रेसिंग दूसरे को ढक लेती है।"
+      }
+     ],
+     "answer": {
+      "en": "Yes. Turning does not change size or shape, so the rectangles are congruent.",
+      "hi": "हाँ। घुमाने से साइज़ या आकार नहीं बदलता, इसलिए दोनों आयत congruent हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: Kabir drew a circle of radius 3 cm. Zoya drew a circle of diameter 6 cm. Are they congruent?",
+       "hi": "अब तुम: Kabir ने 3 cm त्रिज्या का वृत्त बनाया। Zoya ने 6 cm व्यास का वृत्त बनाया। क्या ये congruent हैं?"
+      },
+      "shown": [
+       {
+        "en": "Radius of Zoya's circle = 6 ÷ 2 = 3 cm.",
+        "hi": "Zoya के वृत्त की त्रिज्या = 6 ÷ 2 = 3 cm।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch01-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So, are the two circles congruent?",
+        "hi": "तो क्या दोनों वृत्त congruent हैं?"
+       },
+       "options": [
+        {
+         "en": "No: 3 and 6 are different numbers",
+         "hi": "नहीं: 3 और 6 अलग संख्याएँ हैं"
+        },
+        {
+         "en": "Yes: both have radius 3 cm",
+         "hi": "हाँ: दोनों की त्रिज्या 3 cm है"
+        },
+        {
+         "en": "No: Zoya's circle is twice as big",
+         "hi": "नहीं: Zoya का वृत्त दोगुना बड़ा है"
+        },
+        {
+         "en": "We cannot tell without the centres",
+         "hi": "केंद्र जाने बिना नहीं कह सकते"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "6 cm is the diameter; the radius is half of it, 3 cm.",
+         "hi": "6 cm व्यास है; त्रिज्या इसका आधा, यानी 3 cm है।"
+        },
+        {
+         "en": "Right. Circles with equal radii are congruent.",
+         "hi": "सही। बराबर त्रिज्या वाले वृत्त congruent होते हैं।"
+        },
+        {
+         "en": "A diameter of 6 cm is the same circle size as a radius of 3 cm.",
+         "hi": "6 cm व्यास और 3 cm त्रिज्या एक ही साइज़ का वृत्त है।"
+        },
+        {
+         "en": "Where the centre is does not matter; only the radius does.",
+         "hi": "केंद्र कहाँ है इससे फ़र्क नहीं पड़ता; सिर्फ़ त्रिज्या से पड़ता है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-twins",
+     "before": {
+      "en": "Slide, turn and flip a tracing to test five pairs of shapes. One pair has a surprise.",
+      "hi": "ट्रेसिंग को खिसकाकर, घुमाकर, पलटकर पाँच जोड़ों को जाँचो। एक जोड़े में कुछ अलग है।"
+     },
+     "after": {
+      "en": "A figure and its turned or flipped copy are twins. Same shape but a different size is not.",
+      "hi": "कोई आकृति और उसकी घूमी या पलटी कॉपी जुड़वाँ हैं। आकार एक पर साइज़ अलग हो तो नहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch01-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which pair is NOT congruent?",
+       "hi": "कौन-सा जोड़ा congruent नहीं है?"
+      },
+      "options": [
+       {
+        "en": "A 40° angle with short arms and a 40° angle with long arms",
+        "hi": "छोटी भुजाओं वाला 40° कोण और लंबी भुजाओं वाला 40° कोण"
+       },
+       {
+        "en": "A flag shape and its mirror image",
+        "hi": "झंडे का आकार और उसकी दर्पण छवि"
+       },
+       {
+        "en": "A square of side 4 cm and a square of side 5 cm",
+        "hi": "4 cm भुजा वाला वर्ग और 5 cm भुजा वाला वर्ग"
+       },
+       {
+        "en": "Two 7 cm segments, one tilted",
+        "hi": "दो 7 cm के रेखाखंड, एक तिरछा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Angles are congruent when the measures are equal; arm length does not matter.",
+        "hi": "कोण congruent हैं जब माप बराबर हो; भुजा की लंबाई मायने नहीं रखती।"
+       },
+       {
+        "en": "Flipping is allowed, so these are congruent.",
+        "hi": "पलटना चलता है, इसलिए ये congruent हैं।"
+       },
+       {
+        "en": "Right. Same shape, but the sizes differ, so no tracing can cover both.",
+        "hi": "सही। आकार एक है पर साइज़ अलग है, इसलिए ट्रेसिंग दोनों को नहीं ढक सकती।"
+       },
+       {
+        "en": "Equal lengths make segments congruent, whichever way they point.",
+        "hi": "बराबर लंबाई वाले रेखाखंड congruent हैं, चाहे किसी भी तरफ़ हों।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Ask only two things: is the shape the same, and is the size the same?",
+      "hi": "सिर्फ़ दो बातें पूछो: आकार एक है? साइज़ एक है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A shape and its mirror image are not congruent, because one is the wrong way round.",
+      "hi": "आकार और उसकी दर्पण छवि congruent नहीं हैं, क्योंकि एक उल्टी है।"
+     },
+     "right": {
+      "en": "They are congruent: turn the tracing over and it covers the mirror image exactly.",
+      "hi": "ये congruent हैं: ट्रेसिंग पलटो, वह दर्पण छवि को ठीक ढक लेती है।"
+     },
+     "why": {
+      "en": "Congruence asks only about shape and size. Sliding, turning and flipping keep both the same.",
+      "hi": "Congruence सिर्फ़ आकार और साइज़ देखता है। खिसकाने, घुमाने, पलटने से दोनों वही रहते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Congruent figures have the same shape and the same size.",
+       "hi": "Congruent आकृतियों का आकार और साइज़ एक जैसा होता है।"
+      },
+      {
+       "en": "Test: a tracing of one, slid, turned or flipped, covers the other exactly.",
+       "hi": "जाँच: एक की ट्रेसिंग खिसकाकर, घुमाकर या पलटकर दूसरी को ठीक ढक ले।"
+      },
+      {
+       "en": "Segments: equal lengths. Angles: equal measures. Circles: equal radii.",
+       "hi": "रेखाखंड: बराबर लंबाई। कोण: बराबर माप। वृत्त: बराबर त्रिज्या।"
+      },
+      {
+       "en": "The sign ≅ means \"is congruent to\".",
+       "hi": "≅ का मतलब है \"congruent है\"।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch01-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does \"congruent\" mean?",
+       "hi": "\"Congruent\" का क्या मतलब है?"
+      },
+      "options": [
+       {
+        "en": "Same shape, any size",
+        "hi": "एक जैसा आकार, कोई भी साइज़"
+       },
+       {
+        "en": "Same colour",
+        "hi": "एक जैसा रंग"
+       },
+       {
+        "en": "Same position on the page",
+        "hi": "पन्ने पर एक ही जगह"
+       },
+       {
+        "en": "Same shape and same size",
+        "hi": "एक जैसा आकार और एक जैसा साइज़"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size must match too.",
+        "hi": "साइज़ भी मिलना चाहिए।"
+       },
+       {
+        "en": "Colour has nothing to do with it.",
+        "hi": "रंग का इससे कोई लेना-देना नहीं।"
+       },
+       {
+        "en": "Position does not matter; we may slide the figure.",
+        "hi": "जगह से फ़र्क नहीं पड़ता; आकृति खिसका सकते हैं।"
+       },
+       {
+        "en": "Right. One covers the other exactly.",
+        "hi": "सही। एक दूसरे को ठीक ढक ले।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q005",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which sign means \"is congruent to\"?",
+       "hi": "कौन-सा निशान \"congruent है\" का मतलब देता है?"
+      },
+      "options": [
+       {
+        "en": "≅",
+        "hi": "≅"
+       },
+       {
+        "en": "=",
+        "hi": "="
+       },
+       {
+        "en": "≈",
+        "hi": "≈"
+       },
+       {
+        "en": "∥",
+        "hi": "∥"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "= is for numbers that are equal.",
+        "hi": "= बराबर संख्याओं के लिए है।"
+       },
+       {
+        "en": "≈ means \"about equal to\".",
+        "hi": "≈ का मतलब \"लगभग बराबर\" है।"
+       },
+       {
+        "en": "∥ means \"is parallel to\".",
+        "hi": "∥ का मतलब \"समांतर है\" है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q006",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Two angles measure 65° each. One has arms 2 cm long, the other 6 cm long. Are they congruent?",
+       "hi": "दो कोण 65° के हैं। एक की भुजाएँ 2 cm, दूसरे की 6 cm लंबी हैं। क्या ये congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "No, because the arms differ",
+        "hi": "नहीं, क्योंकि भुजाएँ अलग हैं"
+       },
+       {
+        "en": "Yes, because the measures are equal",
+        "hi": "हाँ, क्योंकि माप बराबर है"
+       },
+       {
+        "en": "Only if both point the same way",
+        "hi": "तभी, जब दोनों एक ही तरफ़ हों"
+       },
+       {
+        "en": "We need a third angle to compare",
+        "hi": "तुलना के लिए तीसरा कोण चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Arms can be extended as far as we like; the opening is what counts.",
+        "hi": "भुजाएँ कितनी भी बढ़ा सकते हैं; खुलाव मायने रखता है।"
+       },
+       {
+        "en": "Right. Arm length does not change an angle.",
+        "hi": "सही। भुजा की लंबाई से कोण नहीं बदलता।"
+       },
+       {
+        "en": "Turning is allowed.",
+        "hi": "घुमाना चलता है।"
+       },
+       {
+        "en": "Two angles are compared directly by their measures.",
+        "hi": "दो कोणों की तुलना सीधे उनके माप से होती है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which two circles are congruent?",
+       "hi": "कौन-से दो वृत्त congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "Radius 5 cm and diameter 5 cm",
+        "hi": "त्रिज्या 5 cm और व्यास 5 cm"
+       },
+       {
+        "en": "Radius 4 cm and radius 8 cm",
+        "hi": "त्रिज्या 4 cm और त्रिज्या 8 cm"
+       },
+       {
+        "en": "Radius 5 cm and diameter 10 cm",
+        "hi": "त्रिज्या 5 cm और व्यास 10 cm"
+       },
+       {
+        "en": "Diameter 6 cm and radius 6 cm",
+        "hi": "व्यास 6 cm और त्रिज्या 6 cm"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Diameter 5 cm gives radius 2.5 cm.",
+        "hi": "5 cm व्यास से त्रिज्या 2.5 cm मिलती है।"
+       },
+       {
+        "en": "The second is twice as wide.",
+        "hi": "दूसरा दोगुना चौड़ा है।"
+       },
+       {
+        "en": "Right. A diameter of 10 cm means a radius of 5 cm.",
+        "hi": "सही। 10 cm व्यास का मतलब 5 cm त्रिज्या।"
+       },
+       {
+        "en": "Radius 6 cm means diameter 12 cm.",
+        "hi": "6 cm त्रिज्या का मतलब 12 cm व्यास।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A photo and a bigger print of the same photo: are they congruent?",
+       "hi": "एक फ़ोटो और उसी फ़ोटो का बड़ा प्रिंट: क्या ये congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "Yes: the picture is the same",
+        "hi": "हाँ: तस्वीर वही है"
+       },
+       {
+        "en": "Yes, if we turn the big print",
+        "hi": "हाँ, अगर बड़ा प्रिंट घुमाएँ"
+       },
+       {
+        "en": "Yes, if we flip it",
+        "hi": "हाँ, अगर पलटें"
+       },
+       {
+        "en": "No: same shape, but different size",
+        "hi": "नहीं: आकार एक, साइज़ अलग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The picture matches but the size does not.",
+        "hi": "तस्वीर मिलती है पर साइज़ नहीं।"
+       },
+       {
+        "en": "Turning cannot shrink it.",
+        "hi": "घुमाने से वह छोटा नहीं होगा।"
+       },
+       {
+        "en": "Flipping does not change size.",
+        "hi": "पलटने से साइज़ नहीं बदलता।"
+       },
+       {
+        "en": "Right. An enlargement is not congruent.",
+        "hi": "सही। बड़ा की हुई कॉपी congruent नहीं होती।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Rectangle A is 8 cm × 3 cm. Which rectangle is congruent to A?",
+       "hi": "आयत A, 8 cm × 3 cm है। कौन-सा आयत A के congruent है?"
+      },
+      "options": [
+       {
+        "en": "3 cm × 8 cm",
+        "hi": "3 cm × 8 cm"
+       },
+       {
+        "en": "6 cm × 4 cm",
+        "hi": "6 cm × 4 cm"
+       },
+       {
+        "en": "8 cm × 6 cm",
+        "hi": "8 cm × 6 cm"
+       },
+       {
+        "en": "16 cm × 6 cm",
+        "hi": "16 cm × 6 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. It is A turned a quarter turn.",
+        "hi": "सही। यह A को चौथाई चक्कर घुमाने से बनता है।"
+       },
+       {
+        "en": "Same area, 24 cm², but the sides differ, so it will not fit.",
+        "hi": "क्षेत्रफल 24 cm² ही है, पर भुजाएँ अलग हैं, इसलिए नहीं बैठेगा।"
+       },
+       {
+        "en": "It is twice as wide.",
+        "hi": "यह दोगुना चौड़ा है।"
+       },
+       {
+        "en": "That is A enlarged to twice the size.",
+        "hi": "यह A का दोगुना बड़ा रूप है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Meher says: \"Two squares are always congruent, because all squares have the same shape.\" What is wrong?",
+       "hi": "Meher ने कहा: \"दो वर्ग हमेशा congruent होते हैं, क्योंकि सब वर्गों का आकार एक है।\" ग़लती क्या है?"
+      },
+      "options": [
+       {
+        "en": "Nothing; Meher is right",
+        "hi": "कुछ नहीं; Meher सही है"
+       },
+       {
+        "en": "The sides of the two squares must also be equal",
+        "hi": "दोनों वर्गों की भुजाएँ भी बराबर होनी चाहिए"
+       },
+       {
+        "en": "Squares can never be congruent",
+        "hi": "वर्ग कभी congruent नहीं होते"
+       },
+       {
+        "en": "The squares must also be the same colour",
+        "hi": "वर्गों का रंग भी एक होना चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A 2 cm square cannot cover a 9 cm square.",
+        "hi": "2 cm का वर्ग 9 cm के वर्ग को नहीं ढक सकता।"
+       },
+       {
+        "en": "Right. Same shape is not enough; the size must match.",
+        "hi": "सही। सिर्फ़ आकार काफ़ी नहीं; साइज़ भी मिलना चाहिए।"
+       },
+       {
+        "en": "Two squares with equal sides are congruent.",
+        "hi": "बराबर भुजा वाले दो वर्ग congruent होते हैं।"
+       },
+       {
+        "en": "Colour does not matter.",
+        "hi": "रंग मायने नहीं रखता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q011",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which move is NOT allowed when testing congruence with a tracing?",
+       "hi": "ट्रेसिंग से congruence जाँचते समय कौन-सी चाल नहीं चलती?"
+      },
+      "options": [
+       {
+        "en": "Sliding the tracing",
+        "hi": "ट्रेसिंग खिसकाना"
+       },
+       {
+        "en": "Turning the tracing",
+        "hi": "ट्रेसिंग घुमाना"
+       },
+       {
+        "en": "Stretching the tracing",
+        "hi": "ट्रेसिंग को खींचना"
+       },
+       {
+        "en": "Turning the tracing over",
+        "hi": "ट्रेसिंग पलटना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Sliding is allowed.",
+        "hi": "खिसकाना चलता है।"
+       },
+       {
+        "en": "Turning is allowed.",
+        "hi": "घुमाना चलता है।"
+       },
+       {
+        "en": "Right. Stretching changes the size or shape.",
+        "hi": "सही। खींचने से साइज़ या आकार बदल जाता है।"
+       },
+       {
+        "en": "Flipping is allowed.",
+        "hi": "पलटना चलता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Three sides: the SSS rule",
+    "hi": "तीन भुजाएँ: SSS नियम"
+   },
+   "short": {
+    "en": "SSS",
+    "hi": "SSS"
+   },
+   "minutes": 13,
+   "ncert": [
+    "1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the corresponding vertices, sides and angles of two congruent triangles.",
+     "hi": "दो congruent त्रिभुजों के corresponding शीर्ष, भुजाएँ और कोण बताना।"
+    },
+    {
+     "en": "Use SSS to decide that two triangles are congruent, and write the match in the right order.",
+     "hi": "SSS से तय करना कि दो त्रिभुज congruent हैं, और मेल सही क्रम में लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "SSS",
+     "hi": "SSS",
+     "gloss": {
+      "en": "side-side-side: three sides of one triangle equal three sides of the other",
+      "hi": "भुजा-भुजा-भुजा: एक त्रिभुज की तीनों भुजाएँ दूसरे की तीनों भुजाओं के बराबर"
+     }
+    },
+    {
+     "en": "corresponding parts",
+     "hi": "corresponding parts (संगत भाग)",
+     "gloss": {
+      "en": "the vertices, sides and angles that land on each other when one triangle covers the other",
+      "hi": "वे शीर्ष, भुजाएँ और कोण जो एक त्रिभुज के दूसरे पर रखने से एक-दूसरे पर आते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch01-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: the three angles of any triangle add up to …",
+       "hi": "Class 6 से: किसी भी त्रिभुज के तीनों कोणों का जोड़ होता है …"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "It depends on the triangle",
+        "hi": "त्रिभुज पर निर्भर है"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is one right angle, not the sum.",
+        "hi": "यह एक समकोण है, जोड़ नहीं।"
+       },
+       {
+        "en": "360° is a full turn, the sum for a quadrilateral.",
+        "hi": "360° पूरा चक्कर है, चतुर्भुज का जोड़।"
+       },
+       {
+        "en": "It is 180° for every triangle.",
+        "hi": "हर त्रिभुज के लिए 180° है।"
+       },
+       {
+        "en": "Right. This fact comes back again and again in this chapter.",
+        "hi": "सही। यह बात इस अध्याय में बार-बार काम आएगी।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: triangles",
+      "hi": "Class 6: त्रिभुज"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Matching six parts, or just three?",
+      "hi": "छह भाग मिलाएँ या सिर्फ़ तीन?"
+     },
+     "plain": {
+      "en": "If three sides match in pairs, the two triangles are congruent.",
+      "hi": "अगर तीनों भुजाएँ जोड़ियों में मिलें, तो दोनों त्रिभुज congruent हैं।"
+     },
+     "body": [
+      {
+       "en": "When △ABC covers △PQR exactly, A lands on P, B on Q and C on R. These are corresponding parts: AB = PQ, BC = QR, CA = RP, and ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R. We write △ABC ≅ △PQR, and the order of the letters shows the match.",
+       "hi": "जब △ABC, △PQR को ठीक ढकता है, A, P पर आता है, B, Q पर और C, R पर। ये corresponding parts हैं: AB = PQ, BC = QR, CA = RP, और ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R। हम △ABC ≅ △PQR लिखते हैं, और अक्षरों का क्रम मेल बताता है।"
+      },
+      {
+       "en": "That is six equal parts, but we do not need to check all six. Take three sticks of 4, 5 and 6 cm. However you join them, you get the same triangle (perhaps turned or flipped). Three lengths leave no freedom.",
+       "hi": "ये छह बराबर भाग हैं, पर छहों जाँचने की ज़रूरत नहीं। 4, 5 और 6 cm की तीन डंडियाँ लो। उन्हें कैसे भी जोड़ो, एक ही त्रिभुज बनेगा (शायद घूमा या पलटा)। तीन लंबाइयाँ कोई छूट नहीं छोड़तीं।"
+      },
+      {
+       "en": "SSS rule: if the three sides of one triangle are equal to the three sides of another, the triangles are congruent. Then the angles match too.",
+       "hi": "SSS नियम: अगर एक त्रिभुज की तीनों भुजाएँ दूसरे त्रिभुज की तीनों भुजाओं के बराबर हों, तो त्रिभुज congruent हैं। फिर कोण भी मिल जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three sides fix a triangle",
+      "hi": "तीन भुजाएँ त्रिभुज तय कर देती हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1bs0{animation:g1bq0 7s ease-in-out infinite}@keyframes g1bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g1bs1{animation:g1bq1 7s ease-in-out infinite}@keyframes g1bq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g1bs2{animation:g1bq2 7s ease-in-out infinite}@keyframes g1bq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g1bs3{animation:g1bq3 7s ease-in-out infinite}@keyframes g1bq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"73.5,97.2 24.0,170.0 156.0,170.0\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><polygon points=\"286.5,97.2 336.0,170.0 204.0,170.0\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><g class=\"g1bs0\"><line x1=\"73.5\" y1=\"97.2\" x2=\"24.0\" y2=\"170.0\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"286.5\" y1=\"97.2\" x2=\"336.0\" y2=\"170.0\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"54.5\" y1=\"137.6\" x2=\"43.0\" y2=\"129.7\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"317.0\" y1=\"129.7\" x2=\"305.5\" y2=\"137.6\" stroke=\"#1C1B1A\" stroke-width=\"2\"/></g><g class=\"g1bs1\"><line x1=\"24.0\" y1=\"170.0\" x2=\"156.0\" y2=\"170.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"336.0\" y1=\"170.0\" x2=\"204.0\" y2=\"170.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"88.0\" y1=\"163.0\" x2=\"88.0\" y2=\"177.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"92.0\" y1=\"163.0\" x2=\"92.0\" y2=\"177.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"272.0\" y1=\"177.0\" x2=\"272.0\" y2=\"163.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"268.0\" y1=\"177.0\" x2=\"268.0\" y2=\"163.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/></g><g class=\"g1bs2\"><line x1=\"156.0\" y1=\"170.0\" x2=\"73.5\" y2=\"97.2\" stroke=\"#6D28D9\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"204.0\" y1=\"170.0\" x2=\"286.5\" y2=\"97.2\" stroke=\"#6D28D9\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"113.1\" y1=\"141.5\" x2=\"122.4\" y2=\"131.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"110.1\" y1=\"138.9\" x2=\"119.4\" y2=\"128.4\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"107.1\" y1=\"136.2\" x2=\"116.4\" y2=\"125.7\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"237.6\" y1=\"131.0\" x2=\"246.9\" y2=\"141.5\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"240.6\" y1=\"128.4\" x2=\"249.9\" y2=\"138.9\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"243.6\" y1=\"125.7\" x2=\"252.9\" y2=\"136.2\" stroke=\"#1C1B1A\" stroke-width=\"2\"/></g><text x=\"70.846\" y=\"89.539\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"12.8616\" y=\"178.465\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"167.364\" y=\"177.855\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"289.154\" y=\"89.539\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"347.138\" y=\"178.465\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">Q</text><text x=\"192.636\" y=\"177.855\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">R</text><text x=\"33.5979\" y=\"132.481\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"326.402\" y=\"132.481\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"93.5386\" y=\"189.604\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"266.461\" y=\"189.604\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"129.601\" y=\"131.668\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text x=\"230.399\" y=\"131.668\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text data-t=\"k14\" x=\"180\" y=\"206\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/><g class=\"g1bs3\"><rect x=\"12\" y=\"222\" width=\"336\" height=\"70\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text x=\"180\" y=\"246\" font-size=\"16\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g1bs3\">△ABC ≅ △PQR</text><text data-t=\"k16\" x=\"180\" y=\"266\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g1bs3\"/><text data-t=\"k17\" x=\"180\" y=\"284\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\" class=\"g1bs3\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Match the three sides in pairs",
+       "hi": "तीनों भुजाओं को जोड़ियों में मिलाओ"
+      },
+      "k14": {
+       "en": "all lengths in cm",
+       "hi": "सारी लंबाई cm में"
+      },
+      "k16": {
+       "en": "SSS: three sides equal in pairs",
+       "hi": "SSS: तीनों भुजाएँ जोड़ियों में बराबर"
+      },
+      "k17": {
+       "en": "A↔P, B↔Q, C↔R: corresponding parts",
+       "hi": "A↔P, B↔Q, C↔R: संगत भाग"
+      }
+     },
+     "caption": {
+      "en": "The sides of △ABC and △PQR light up in matching pairs: 4 with 4, 6 with 6, 5 with 5. Then the result shows: △ABC ≅ △PQR by SSS.",
+      "hi": "△ABC और △PQR की भुजाएँ जोड़ियों में चमकती हैं: 4 के साथ 4, 6 के साथ 6, 5 के साथ 5। फिर नतीजा आता है: SSS से △ABC ≅ △PQR।"
+     },
+     "alt": {
+      "en": "Two triangles face each other, the right one a mirror image of the left. Side AB and side PQ (4 cm, one tick) light up orange, then BC and QR (6 cm, two ticks) teal, then CA and RP (5 cm, three ticks) purple. A box then says: triangle ABC is congruent to triangle PQR, SSS, three sides equal in pairs, with A matching P, B matching Q, C matching R.",
+      "hi": "दो त्रिभुज आमने-सामने हैं, दायाँ बाएँ की दर्पण छवि है। AB और PQ (4 cm, एक निशान) नारंगी चमकती हैं, फिर BC और QR (6 cm, दो निशान) हरी, फिर CA और RP (5 cm, तीन निशान) बैंगनी। फिर एक बॉक्स बताता है: त्रिभुज ABC, त्रिभुज PQR के congruent है, SSS, तीनों भुजाएँ जोड़ियों में बराबर, A का मेल P से, B का Q से, C का R से।"
+     },
+     "notice": [
+      {
+       "en": "Equal tick marks show which sides are equal.",
+       "hi": "एक जैसे निशान बताते हैं कि कौन-सी भुजाएँ बराबर हैं।"
+      },
+      {
+       "en": "The right triangle is flipped, and it is still congruent.",
+       "hi": "दायाँ त्रिभुज पलटा हुआ है, फिर भी congruent है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In △ABC, AB = 4 cm, BC = 6 cm, CA = 5 cm. In △XYZ, XY = 5 cm, YZ = 4 cm, ZX = 6 cm. Are they congruent? Write the match.",
+      "hi": "△ABC में AB = 4 cm, BC = 6 cm, CA = 5 cm। △XYZ में XY = 5 cm, YZ = 4 cm, ZX = 6 cm। क्या ये congruent हैं? मेल लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Pair the sides by length: AB = YZ = 4, BC = ZX = 6, CA = XY = 5. So SSS holds.",
+       "hi": "भुजाओं को लंबाई से मिलाओ: AB = YZ = 4, BC = ZX = 6, CA = XY = 5। इसलिए SSS लागू है।"
+      },
+      {
+       "en": "B sits between sides AB and BC, so it matches the corner between YZ and ZX, which is Z.",
+       "hi": "B, भुजा AB और BC के बीच है, इसलिए इसका मेल YZ और ZX के बीच वाले कोने, Z से है।"
+      },
+      {
+       "en": "In the same way A ↔ Y (between 4 and 5) and C ↔ X (between 6 and 5).",
+       "hi": "इसी तरह A ↔ Y (4 और 5 के बीच) और C ↔ X (6 और 5 के बीच)।"
+      }
+     ],
+     "answer": {
+      "en": "Yes: △ABC ≅ △YZX by SSS.",
+      "hi": "हाँ: SSS से △ABC ≅ △YZX।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: in △PQR, PQ = 7 cm, QR = 3 cm, RP = 5 cm. In △LMN, LM = 3 cm, MN = 5 cm, NL = 7 cm.",
+       "hi": "अब तुम: △PQR में PQ = 7 cm, QR = 3 cm, RP = 5 cm। △LMN में LM = 3 cm, MN = 5 cm, NL = 7 cm।"
+      },
+      "shown": [
+       {
+        "en": "PQ = NL = 7, QR = LM = 3, RP = MN = 5.",
+        "hi": "PQ = NL = 7, QR = LM = 3, RP = MN = 5।"
+       },
+       {
+        "en": "Q is between 7 and 3, so Q ↔ L.",
+        "hi": "Q, 7 और 3 के बीच है, इसलिए Q ↔ L।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch01-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which statement is correct?",
+        "hi": "कौन-सा कथन सही है?"
+       },
+       "options": [
+        {
+         "en": "△PQR ≅ △NLM",
+         "hi": "△PQR ≅ △NLM"
+        },
+        {
+         "en": "△PQR ≅ △LMN",
+         "hi": "△PQR ≅ △LMN"
+        },
+        {
+         "en": "△PQR ≅ △MNL",
+         "hi": "△PQR ≅ △MNL"
+        },
+        {
+         "en": "They are not congruent",
+         "hi": "ये congruent नहीं हैं"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. P is between 7 and 5 (N), Q between 7 and 3 (L), R between 3 and 5 (M).",
+         "hi": "सही। P, 7 और 5 के बीच (N), Q, 7 और 3 के बीच (L), R, 3 और 5 के बीच (M)।"
+        },
+        {
+         "en": "That would need PQ = LM, but PQ = 7 and LM = 3.",
+         "hi": "इसके लिए PQ = LM चाहिए, पर PQ = 7 और LM = 3 है।"
+        },
+        {
+         "en": "That pairs PQ with MN: 7 with 5.",
+         "hi": "यह PQ को MN से मिलाता है: 7 को 5 से।"
+        },
+        {
+         "en": "All three sides match in pairs, so SSS holds.",
+         "hi": "तीनों भुजाएँ जोड़ियों में मिलती हैं, इसलिए SSS लागू है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-sss",
+     "before": {
+      "en": "Drag one triangle onto the other and watch which corner lands where.",
+      "hi": "एक त्रिभुज को दूसरे पर खींचो और देखो कौन-सा कोना कहाँ आता है।"
+     },
+     "after": {
+      "en": "Equal sides in pairs made the triangles fit; the corners between matching sides matched too.",
+      "hi": "जोड़ियों में बराबर भुजाओं से त्रिभुज फ़िट हुए; मिलती भुजाओं के बीच के कोने भी मिल गए।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch01-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Ishaan and Diya each make a triangle from straws of 3 cm, 4 cm and 5 cm. Must the two triangles be congruent?",
+       "hi": "Ishaan और Diya दोनों 3 cm, 4 cm और 5 cm की स्ट्रॉ से त्रिभुज बनाते हैं। क्या दोनों त्रिभुज ज़रूर congruent होंगे?"
+      },
+      "options": [
+       {
+        "en": "No, they could join them at different angles",
+        "hi": "नहीं, वे अलग कोणों पर जोड़ सकते हैं"
+       },
+       {
+        "en": "Yes, by SSS",
+        "hi": "हाँ, SSS से"
+       },
+       {
+        "en": "Only if they use the same colours",
+        "hi": "तभी, जब रंग भी एक हों"
+       },
+       {
+        "en": "Only if both lay the 5 cm straw at the bottom",
+        "hi": "तभी, जब दोनों 5 cm वाली स्ट्रॉ नीचे रखें"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "With three fixed lengths the angles have no freedom.",
+        "hi": "तीन तय लंबाइयों में कोणों को कोई छूट नहीं मिलती।"
+       },
+       {
+        "en": "Right. The same three lengths always give the same triangle.",
+        "hi": "सही। वही तीन लंबाइयाँ हमेशा वही त्रिभुज बनाती हैं।"
+       },
+       {
+        "en": "Colour does not matter.",
+        "hi": "रंग मायने नहीं रखता।"
+       },
+       {
+        "en": "Turning one triangle is allowed.",
+        "hi": "त्रिभुज घुमाना चलता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Can three fixed lengths be joined in more than one shape?",
+      "hi": "क्या तीन तय लंबाइयाँ एक से ज़्यादा आकार में जुड़ सकती हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "△ABC ≅ △PQR and △ABC ≅ △QRP say the same thing.",
+      "hi": "△ABC ≅ △PQR और △ABC ≅ △QRP एक ही बात कहते हैं।"
+     },
+     "right": {
+      "en": "The order matters: △ABC ≅ △PQR says A ↔ P, B ↔ Q, C ↔ R.",
+      "hi": "क्रम मायने रखता है: △ABC ≅ △PQR कहता है A ↔ P, B ↔ Q, C ↔ R।"
+     },
+     "why": {
+      "en": "From the order we read off the equal parts, such as AB = PQ. A wrong order claims wrong equal parts.",
+      "hi": "क्रम से हम बराबर भाग पढ़ते हैं, जैसे AB = PQ। ग़लत क्रम ग़लत बराबर भाग बता देगा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Congruent triangles have six pairs of equal parts: three sides and three angles.",
+       "hi": "Congruent त्रिभुजों के छह बराबर भाग-जोड़े होते हैं: तीन भुजाएँ और तीन कोण।"
+      },
+      {
+       "en": "SSS: three sides equal in pairs is enough.",
+       "hi": "SSS: तीनों भुजाएँ जोड़ियों में बराबर हों, इतना काफ़ी है।"
+      },
+      {
+       "en": "A corner matches the corner between the matching pair of sides.",
+       "hi": "कोना उस कोने से मिलता है जो मिलती भुजाओं के बीच है।"
+      },
+      {
+       "en": "Write the letters in matching order: △ABC ≅ △PQR means A ↔ P, B ↔ Q, C ↔ R.",
+       "hi": "अक्षर मेल के क्रम में लिखो: △ABC ≅ △PQR का मतलब A ↔ P, B ↔ Q, C ↔ R।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch01-q015",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does SSS stand for?",
+       "hi": "SSS का पूरा रूप क्या है?"
+      },
+      "options": [
+       {
+        "en": "Same shape, same size",
+        "hi": "एक आकार, एक साइज़"
+       },
+       {
+        "en": "Side-sum-side",
+        "hi": "भुजा-जोड़-भुजा"
+       },
+       {
+        "en": "Side-side-side",
+        "hi": "भुजा-भुजा-भुजा"
+       },
+       {
+        "en": "Square-square-square",
+        "hi": "वर्ग-वर्ग-वर्ग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That describes congruence, not the rule's name.",
+        "hi": "यह congruence बताता है, नियम का नाम नहीं।"
+       },
+       {
+        "en": "There is no such rule.",
+        "hi": "ऐसा कोई नियम नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It is about triangles' sides.",
+        "hi": "यह त्रिभुज की भुजाओं के बारे में है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q016",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If △DEF ≅ △KLM, which side equals EF?",
+       "hi": "अगर △DEF ≅ △KLM, तो EF किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "KL",
+        "hi": "KL"
+       },
+       {
+        "en": "KM",
+        "hi": "KM"
+       },
+       {
+        "en": "DE",
+        "hi": "DE"
+       },
+       {
+        "en": "LM",
+        "hi": "LM"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "KL matches DE.",
+        "hi": "KL का मेल DE से है।"
+       },
+       {
+        "en": "KM matches DF.",
+        "hi": "KM का मेल DF से है।"
+       },
+       {
+        "en": "DE is in the same triangle.",
+        "hi": "DE उसी त्रिभुज में है।"
+       },
+       {
+        "en": "Right. E ↔ L and F ↔ M.",
+        "hi": "सही। E ↔ L और F ↔ M।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q017",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "If △DEF ≅ △KLM, which angle equals ∠F?",
+       "hi": "अगर △DEF ≅ △KLM, तो ∠F किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "∠M",
+        "hi": "∠M"
+       },
+       {
+        "en": "∠K",
+        "hi": "∠K"
+       },
+       {
+        "en": "∠L",
+        "hi": "∠L"
+       },
+       {
+        "en": "∠E",
+        "hi": "∠E"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Third letter matches third letter.",
+        "hi": "सही। तीसरा अक्षर तीसरे से मिलता है।"
+       },
+       {
+        "en": "∠K matches ∠D.",
+        "hi": "∠K का मेल ∠D से है।"
+       },
+       {
+        "en": "∠L matches ∠E.",
+        "hi": "∠L का मेल ∠E से है।"
+       },
+       {
+        "en": "∠E is in the same triangle.",
+        "hi": "∠E उसी त्रिभुज में है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "△ABC has sides 5, 7, 9 cm. Which triangle is congruent to it?",
+       "hi": "△ABC की भुजाएँ 5, 7, 9 cm हैं। कौन-सा त्रिभुज इसके congruent है?"
+      },
+      "options": [
+       {
+        "en": "Sides 5, 7, 8 cm",
+        "hi": "भुजाएँ 5, 7, 8 cm"
+       },
+       {
+        "en": "Sides 9, 5, 7 cm",
+        "hi": "भुजाएँ 9, 5, 7 cm"
+       },
+       {
+        "en": "Sides 10, 14, 18 cm",
+        "hi": "भुजाएँ 10, 14, 18 cm"
+       },
+       {
+        "en": "Sides 7, 7, 7 cm",
+        "hi": "भुजाएँ 7, 7, 7 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One side differs: 8 instead of 9.",
+        "hi": "एक भुजा अलग है: 9 की जगह 8।"
+       },
+       {
+        "en": "Right. The same three lengths in another order.",
+        "hi": "सही। वही तीन लंबाइयाँ, बस दूसरे क्रम में।"
+       },
+       {
+        "en": "Same shape but twice the size.",
+        "hi": "आकार वही, साइज़ दोगुना।"
+       },
+       {
+        "en": "Its total is 21 cm too, but the sides are not the same.",
+        "hi": "इसका जोड़ भी 21 cm है, पर भुजाएँ वही नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In △PQR and △XYZ: PQ = XY, QR = YZ, RP = ZX. Which is correct?",
+       "hi": "△PQR और △XYZ में: PQ = XY, QR = YZ, RP = ZX। कौन-सा सही है?"
+      },
+      "options": [
+       {
+        "en": "△PQR ≅ △YXZ",
+        "hi": "△PQR ≅ △YXZ"
+       },
+       {
+        "en": "△PQR ≅ △ZYX",
+        "hi": "△PQR ≅ △ZYX"
+       },
+       {
+        "en": "△PQR ≅ △XYZ",
+        "hi": "△PQR ≅ △XYZ"
+       },
+       {
+        "en": "We need the angles first",
+        "hi": "पहले कोण चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That claims PQ = YX (fine) but QR = XZ, which is not given.",
+        "hi": "यह PQ = YX (ठीक) पर QR = XZ भी कहता है, जो दिया नहीं।"
+       },
+       {
+        "en": "That would need PQ = ZY.",
+        "hi": "इसके लिए PQ = ZY चाहिए।"
+       },
+       {
+        "en": "Right. The pairs already line up P↔X, Q↔Y, R↔Z.",
+        "hi": "सही। जोड़े पहले से P↔X, Q↔Y, R↔Z मिलते हैं।"
+       },
+       {
+        "en": "SSS needs no angles.",
+        "hi": "SSS को कोण नहीं चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does a triangle made of three sticks not wobble, while four sticks joined in a square can be pushed out of shape?",
+       "hi": "तीन डंडियों का त्रिभुज क्यों नहीं हिलता, जबकि चार डंडियों का वर्ग धक्का देने पर टेढ़ा हो जाता है?"
+      },
+      "options": [
+       {
+        "en": "Triangle sticks are always thicker",
+        "hi": "त्रिभुज की डंडियाँ हमेशा मोटी होती हैं"
+       },
+       {
+        "en": "A square has more corners, so it is stronger",
+        "hi": "वर्ग के कोने ज़्यादा हैं, इसलिए वह मज़बूत है"
+       },
+       {
+        "en": "Triangles have a right angle",
+        "hi": "त्रिभुज में समकोण होता है"
+       },
+       {
+        "en": "Three side lengths fix a triangle's angles; four lengths do not fix a quadrilateral",
+        "hi": "तीन भुजाएँ त्रिभुज के कोण तय कर देती हैं; चार भुजाएँ चतुर्भुज तय नहीं करतीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Thickness is not the reason.",
+        "hi": "मोटाई कारण नहीं है।"
+       },
+       {
+        "en": "It is the square that wobbles.",
+        "hi": "हिलता तो वर्ग ही है।"
+       },
+       {
+        "en": "Most triangles have none.",
+        "hi": "ज़्यादातर त्रिभुजों में नहीं होता।"
+       },
+       {
+        "en": "Right. That is SSS at work; a square can lean into a rhombus with the same sides.",
+        "hi": "सही। यही SSS है; वर्ग उन्हीं भुजाओं के साथ झुककर समचतुर्भुज बन सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "△ABC ≅ △DEF with AB = 6 cm, BC = 8 cm, CA = 5 cm. What is the perimeter of △DEF?",
+       "hi": "△ABC ≅ △DEF, AB = 6 cm, BC = 8 cm, CA = 5 cm। △DEF की परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "19 cm",
+        "hi": "19 cm"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 cm"
+       },
+       {
+        "en": "38 cm",
+        "hi": "38 cm"
+       },
+       {
+        "en": "It cannot be found",
+        "hi": "नहीं निकाल सकते"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Its sides are also 6, 8 and 5 cm: 6 + 8 + 5 = 19.",
+        "hi": "सही। इसकी भुजाएँ भी 6, 8 और 5 cm हैं: 6 + 8 + 5 = 19।"
+       },
+       {
+        "en": "That is only two sides, 6 + 8.",
+        "hi": "यह सिर्फ़ दो भुजाएँ हैं, 6 + 8।"
+       },
+       {
+        "en": "That doubles it; congruent triangles have equal sides, not double.",
+        "hi": "यह दोगुना है; congruent त्रिभुजों की भुजाएँ बराबर होती हैं।"
+       },
+       {
+        "en": "Corresponding sides are equal, so we know all three.",
+        "hi": "Corresponding भुजाएँ बराबर हैं, इसलिए तीनों पता हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q022",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two triangles both have perimeter 15 cm. Must they be congruent?",
+       "hi": "दो त्रिभुजों की परिमाप 15 cm है। क्या ये ज़रूर congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "Yes, by SSS",
+        "hi": "हाँ, SSS से"
+       },
+       {
+        "en": "No: 4, 5, 6 and 5, 5, 5 both add to 15",
+        "hi": "नहीं: 4, 5, 6 और 5, 5, 5 दोनों का जोड़ 15 है"
+       },
+       {
+        "en": "Yes, if both are drawn the same way up",
+        "hi": "हाँ, अगर दोनों एक ही तरह बने हों"
+       },
+       {
+        "en": "Only if the perimeter is more than 20 cm",
+        "hi": "तभी, जब परिमाप 20 cm से ज़्यादा हो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "SSS needs each side to match, not the total.",
+        "hi": "SSS को हर भुजा का मेल चाहिए, जोड़ का नहीं।"
+       },
+       {
+        "en": "Right. Equal totals do not mean equal sides.",
+        "hi": "सही। जोड़ बराबर होने से भुजाएँ बराबर नहीं होतीं।"
+       },
+       {
+        "en": "Position is not the issue.",
+        "hi": "बात जगह की नहीं है।"
+       },
+       {
+        "en": "The size of the total makes no difference.",
+        "hi": "जोड़ कितना है, इससे फ़र्क नहीं पड़ता।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "The SAS and ASA rules",
+    "hi": "SAS और ASA नियम"
+   },
+   "short": {
+    "en": "SAS and ASA",
+    "hi": "SAS और ASA"
+   },
+   "minutes": 14,
+   "ncert": [
+    "1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Use SAS when two sides and the angle between them are equal.",
+     "hi": "SAS लगाना जब दो भुजाएँ और उनके बीच का कोण बराबर हों।"
+    },
+    {
+     "en": "Use ASA when two angles and the side between them are equal.",
+     "hi": "ASA लगाना जब दो कोण और उनके बीच की भुजा बराबर हों।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "SAS",
+     "hi": "SAS",
+     "gloss": {
+      "en": "side-angle-side: two sides and the angle between them",
+      "hi": "भुजा-कोण-भुजा: दो भुजाएँ और उनके बीच का कोण"
+     }
+    },
+    {
+     "en": "ASA",
+     "hi": "ASA",
+     "gloss": {
+      "en": "angle-side-angle: two angles and the side between them",
+      "hi": "कोण-भुजा-कोण: दो कोण और उनके बीच की भुजा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch01-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: when does SSS tell us two triangles are congruent?",
+       "hi": "पिछले topic से: SSS कब बताता है कि दो त्रिभुज congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "When all three angles are equal in pairs",
+        "hi": "जब तीनों कोण जोड़ियों में बराबर हों"
+       },
+       {
+        "en": "When the perimeters are equal",
+        "hi": "जब परिमाप बराबर हो"
+       },
+       {
+        "en": "When all three sides are equal in pairs",
+        "hi": "जब तीनों भुजाएँ जोड़ियों में बराबर हों"
+       },
+       {
+        "en": "When one side is equal",
+        "hi": "जब एक भुजा बराबर हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is AAA, which we will see is not enough.",
+        "hi": "यह AAA है, जो काफ़ी नहीं, आगे देखेंगे।"
+       },
+       {
+        "en": "Equal totals can hide different sides.",
+        "hi": "बराबर जोड़ में अलग भुजाएँ छिपी हो सकती हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "One side leaves the triangle free.",
+        "hi": "एक भुजा से त्रिभुज तय नहीं होता।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इसी अध्याय का topic 2"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Fewer sides, an angle instead",
+      "hi": "कम भुजाएँ, बदले में एक कोण"
+     },
+     "plain": {
+      "en": "Two sides with the angle between them, or two angles with the side between them, also fix a triangle.",
+      "hi": "दो भुजाएँ और उनके बीच का कोण, या दो कोण और उनके बीच की भुजा, भी त्रिभुज तय कर देते हैं।"
+     },
+     "body": [
+      {
+       "en": "SAS rule: draw BC = 7 cm. Make a 50° angle at B and mark A on that arm, 5 cm from B. Now joining A to C can be done in only one way. So if two sides and the included angle of one triangle equal those of another, the triangles are congruent.",
+       "hi": "SAS नियम: BC = 7 cm बनाओ। B पर 50° का कोण बनाओ और उस भुजा पर B से 5 cm पर A लगाओ। अब A को C से सिर्फ़ एक तरह जोड़ सकते हैं। इसलिए अगर एक त्रिभुज की दो भुजाएँ और उनके बीच का कोण दूसरे के बराबर हों, तो त्रिभुज congruent हैं।"
+      },
+      {
+       "en": "ASA rule: draw BC = 6 cm, a 60° angle at B and a 45° angle at C. The two arms cross at exactly one point A. So if two angles and the side between them match, the triangles are congruent.",
+       "hi": "ASA नियम: BC = 6 cm, B पर 60° और C पर 45° का कोण बनाओ। दोनों भुजाएँ ठीक एक बिंदु A पर कटती हैं। इसलिए अगर दो कोण और उनके बीच की भुजा मिलें, तो त्रिभुज congruent हैं।"
+      },
+      {
+       "en": "The word \"included\" matters: the angle must sit between the two sides (SAS), and the side must sit between the two angles (ASA).",
+       "hi": "\"बीच का\" शब्द ज़रूरी है: SAS में कोण दोनों भुजाओं के बीच हो, और ASA में भुजा दोनों कोणों के बीच।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "SAS and ASA",
+      "hi": "SAS और ASA"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1cs0{animation:g1cq0 7s ease-in-out infinite}@keyframes g1cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g1cs1{animation:g1cq1 7s ease-in-out infinite}@keyframes g1cq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g1cs2{animation:g1cq2 7s ease-in-out infinite}@keyframes g1cq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g1cs3{animation:g1cq3 7s ease-in-out infinite}@keyframes g1cq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"180\" y1=\"36\" x2=\"180\" y2=\"212\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><g class=\"g1cs3\"><line x1=\"76.1\" y1=\"112.2\" x2=\"144.0\" y2=\"172.0\" stroke=\"#4B5563\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/></g><g class=\"g1cs0\"><line x1=\"26.0\" y1=\"172.0\" x2=\"144.0\" y2=\"172.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /></g><g class=\"g1cs1\"><path d=\"M48.0,172.0 A22,22 0 0 0 40.1,155.1\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" /></g><g class=\"g1cs2\"><line x1=\"26.0\" y1=\"172.0\" x2=\"76.1\" y2=\"112.2\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /></g><text data-t=\"k2\" x=\"90\" y=\"52\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"85\" y=\"192\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">7</text><text x=\"36\" y=\"120\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text x=\"60\" y=\"160\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">50°</text><text x=\"22\" y=\"190\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"150\" y=\"188\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"74.1374\" y=\"104.249\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><g class=\"g1cs0\"><line x1=\"206.0\" y1=\"172.0\" x2=\"330.0\" y2=\"172.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /></g><g class=\"g1cs1\"><path d=\"M226.0,172.0 A20,20 0 0 0 216.0,154.7\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" /><line x1=\"206.0\" y1=\"172.0\" x2=\"251.4\" y2=\"93.4\" stroke=\"#4B5563\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/></g><g class=\"g1cs2\"><path d=\"M310.0,172.0 A20,20 0 0 1 315.9,157.9\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"3\" /><line x1=\"330.0\" y1=\"172.0\" x2=\"251.4\" y2=\"93.4\" stroke=\"#4B5563\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/></g><text data-t=\"k9\" x=\"270\" y=\"52\" font-size=\"15\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"268\" y=\"192\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"236\" y=\"162\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">60°</text><text x=\"301\" y=\"162\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">45°</text><text x=\"200\" y=\"188\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"336\" y=\"188\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"251.387\" y=\"85.3872\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text data-t=\"k16\" x=\"90\" y=\"212\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\"/><text data-t=\"k17\" x=\"270\" y=\"212\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\"/><rect x=\"12\" y=\"226\" width=\"336\" height=\"66\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k18\" x=\"180\" y=\"248\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g1cs3\"/><text data-t=\"k19\" x=\"180\" y=\"270\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" class=\"g1cs3\"/><text data-t=\"k20\" x=\"180\" y=\"286\" font-size=\"13\" fill=\"#4B5563\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Two parts and the one between",
+       "hi": "दो भाग और उनके बीच वाला"
+      },
+      "k2": {
+       "en": "SAS",
+       "hi": "SAS"
+      },
+      "k9": {
+       "en": "ASA",
+       "hi": "ASA"
+      },
+      "k16": {
+       "en": "angle between the sides",
+       "hi": "भुजाओं के बीच का कोण"
+      },
+      "k17": {
+       "en": "side between the angles",
+       "hi": "कोणों के बीच की भुजा"
+      },
+      "k18": {
+       "en": "The dashed part has only one place to go",
+       "hi": "डैश वाले हिस्से के लिए सिर्फ़ एक जगह बचती है"
+      },
+      "k19": {
+       "en": "so the whole triangle is fixed",
+       "hi": "इसलिए पूरा त्रिभुज तय हो जाता है"
+      },
+      "k20": {
+       "en": "all lengths in cm",
+       "hi": "सारी लंबाई cm में"
+      }
+     },
+     "caption": {
+      "en": "Left: a side, the angle at its end, then a second side appear; the third side (dashed) is then fixed. Right: a side and the angles at both its ends appear; the two dashed arms can meet at only one point.",
+      "hi": "बाएँ: एक भुजा, उसके सिरे का कोण, फिर दूसरी भुजा आती है; तब तीसरी भुजा (डैश वाली) तय हो जाती है। दाएँ: एक भुजा और उसके दोनों सिरों के कोण आते हैं; डैश वाली दोनों भुजाएँ सिर्फ़ एक बिंदु पर मिल सकती हैं।"
+     },
+     "alt": {
+      "en": "Two panels. Left, marked SAS: side BC of 7 cm appears, then a 50 degree angle at B, then side BA of 5 cm; the dashed side AC joins the ends. Label: angle between the sides. Right, marked ASA: side BC of 6 cm, a 60 degree angle at B and a 45 degree angle at C; dashed arms rise from B and C and meet at A. Label: side between the angles. A note: the dashed part has only one place to go, so the whole triangle is fixed.",
+      "hi": "दो हिस्से। बाएँ, SAS: 7 cm की भुजा BC आती है, फिर B पर 50 डिग्री का कोण, फिर 5 cm की भुजा BA; डैश वाली भुजा AC सिरों को जोड़ती है। लिखा है: भुजाओं के बीच का कोण। दाएँ, ASA: 6 cm की भुजा BC, B पर 60 डिग्री और C पर 45 डिग्री का कोण; B और C से डैश वाली भुजाएँ उठकर A पर मिलती हैं। लिखा है: कोणों के बीच की भुजा। नोट: डैश वाले हिस्से के लिए सिर्फ़ एक जगह बचती है, इसलिए पूरा त्रिभुज तय हो जाता है।"
+     },
+     "notice": [
+      {
+       "en": "In SAS the angle is squeezed between the two sides.",
+       "hi": "SAS में कोण दोनों भुजाओं के बीच में दबा होता है।"
+      },
+      {
+       "en": "In ASA the side is squeezed between the two angles.",
+       "hi": "ASA में भुजा दोनों कोणों के बीच में होती है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In △DEF, ∠D = 40°, DE = 6 cm, ∠E = 75°. In △LMN, ∠L = 40°, LM = 6 cm, ∠M = 75°. Are they congruent? Find ∠F and ∠N.",
+      "hi": "△DEF में ∠D = 40°, DE = 6 cm, ∠E = 75°। △LMN में ∠L = 40°, LM = 6 cm, ∠M = 75°। क्या ये congruent हैं? ∠F और ∠N निकालो।"
+     },
+     "steps": [
+      {
+       "en": "DE lies between ∠D and ∠E; LM lies between ∠L and ∠M. Angle, side, angle match: ASA.",
+       "hi": "DE, ∠D और ∠E के बीच है; LM, ∠L और ∠M के बीच है। कोण, भुजा, कोण मिलते हैं: ASA।"
+      },
+      {
+       "en": "So △DEF ≅ △LMN, with D ↔ L, E ↔ M, F ↔ N.",
+       "hi": "इसलिए △DEF ≅ △LMN, D ↔ L, E ↔ M, F ↔ N।"
+      },
+      {
+       "en": "∠F = 180° − (40° + 75°) = 65°, and ∠N = ∠F = 65°.",
+       "hi": "∠F = 180° − (40° + 75°) = 65°, और ∠N = ∠F = 65°।"
+      }
+     ],
+     "answer": {
+      "en": "Yes, by ASA. ∠F = ∠N = 65°.",
+      "hi": "हाँ, ASA से। ∠F = ∠N = 65°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: in △ABC, AB = 8 cm, ∠A = 35°, AC = 6 cm. In △XYZ, XY = 8 cm, ∠X = 35°, XZ = 6 cm.",
+       "hi": "अब तुम: △ABC में AB = 8 cm, ∠A = 35°, AC = 6 cm। △XYZ में XY = 8 cm, ∠X = 35°, XZ = 6 cm।"
+      },
+      "shown": [
+       {
+        "en": "∠A sits between AB and AC; ∠X sits between XY and XZ.",
+        "hi": "∠A, AB और AC के बीच है; ∠X, XY और XZ के बीच है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch01-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which rule, and which statement?",
+        "hi": "कौन-सा नियम, और कौन-सा कथन?"
+       },
+       "options": [
+        {
+         "en": "ASA: △ABC ≅ △XYZ",
+         "hi": "ASA: △ABC ≅ △XYZ"
+        },
+        {
+         "en": "SAS: △ABC ≅ △XZY",
+         "hi": "SAS: △ABC ≅ △XZY"
+        },
+        {
+         "en": "SSS: △ABC ≅ △XYZ",
+         "hi": "SSS: △ABC ≅ △XYZ"
+        },
+        {
+         "en": "SAS: △ABC ≅ △XYZ",
+         "hi": "SAS: △ABC ≅ △XYZ"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Only one angle is given, so it cannot be ASA.",
+         "hi": "सिर्फ़ एक कोण दिया है, इसलिए ASA नहीं हो सकता।"
+        },
+        {
+         "en": "That pairs AB with XZ: 8 with 6.",
+         "hi": "यह AB को XZ से मिलाता है: 8 को 6 से।"
+        },
+        {
+         "en": "The third sides are not given.",
+         "hi": "तीसरी भुजाएँ दी नहीं हैं।"
+        },
+        {
+         "en": "Right. Side, included angle, side; A ↔ X, B ↔ Y, C ↔ Z.",
+         "hi": "सही। भुजा, बीच का कोण, भुजा; A ↔ X, B ↔ Y, C ↔ Z।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-sas",
+     "before": {
+      "en": "Fit two triangles that share two sides and the angle between them.",
+      "hi": "ऐसे दो त्रिभुज मिलाओ जिनकी दो भुजाएँ और उनके बीच का कोण एक है।"
+     },
+     "after": {
+      "en": "The angle between the two sides decided how wide the triangle opens, so they fitted.",
+      "hi": "दोनों भुजाओं के बीच के कोण ने तय किया कि त्रिभुज कितना खुलेगा, इसलिए वे फ़िट हुए।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-asa",
+     "before": {
+      "en": "Now fit two triangles that share two angles and the side between them.",
+      "hi": "अब ऐसे दो त्रिभुज मिलाओ जिनके दो कोण और बीच की भुजा एक है।"
+     },
+     "after": {
+      "en": "The side and its two end angles left only one meeting point for the arms.",
+      "hi": "भुजा और उसके दोनों सिरों के कोणों ने भुजाओं के मिलने की सिर्फ़ एक जगह छोड़ी।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch01-q025",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In △ABC and △PQR: AB = PQ, AC = PR and ∠B = ∠Q. Can we use SAS?",
+       "hi": "△ABC और △PQR में: AB = PQ, AC = PR और ∠B = ∠Q। क्या SAS लगा सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "No: the angle between AB and AC is ∠A, not ∠B",
+        "hi": "नहीं: AB और AC के बीच का कोण ∠A है, ∠B नहीं"
+       },
+       {
+        "en": "Yes: two sides and an angle are equal",
+        "hi": "हाँ: दो भुजाएँ और एक कोण बराबर हैं"
+       },
+       {
+        "en": "Yes, it is ASA",
+        "hi": "हाँ, यह ASA है"
+       },
+       {
+        "en": "Yes, it is SSS",
+        "hi": "हाँ, यह SSS है"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. SAS needs the included angle.",
+        "hi": "सही। SAS को बीच वाला कोण चाहिए।"
+       },
+       {
+        "en": "The angle must sit between the two sides.",
+        "hi": "कोण दोनों भुजाओं के बीच होना चाहिए।"
+       },
+       {
+        "en": "ASA needs two angles.",
+        "hi": "ASA को दो कोण चाहिए।"
+       },
+       {
+        "en": "Only two sides are given.",
+        "hi": "सिर्फ़ दो भुजाएँ दी हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find the corner where AB and AC meet.",
+      "hi": "वह कोना ढूँढ़ो जहाँ AB और AC मिलती हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any two sides and any one angle give SAS.",
+      "hi": "कोई भी दो भुजाएँ और कोई भी एक कोण, SAS है।"
+     },
+     "right": {
+      "en": "For SAS the equal angle must be the one between the two equal sides.",
+      "hi": "SAS के लिए बराबर कोण वही हो जो दोनों बराबर भुजाओं के बीच है।"
+     },
+     "why": {
+      "en": "An angle at the far end leaves the third side free to swing, as the next topic shows.",
+      "hi": "दूर वाले सिरे का कोण तीसरी भुजा को घूमने की छूट देता है, जैसा अगले topic में दिखेगा।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "SAS: two sides and the angle between them.",
+       "hi": "SAS: दो भुजाएँ और उनके बीच का कोण।"
+      },
+      {
+       "en": "ASA: two angles and the side between them.",
+       "hi": "ASA: दो कोण और उनके बीच की भुजा।"
+      },
+      {
+       "en": "Check \"between\": the angle sits where the two sides meet; the side joins the two angles.",
+       "hi": "\"बीच\" जाँचो: कोण वहाँ है जहाँ दोनों भुजाएँ मिलती हैं; भुजा दोनों कोणों को जोड़ती है।"
+      },
+      {
+       "en": "Once congruent, every remaining pair of parts is equal too.",
+       "hi": "Congruent होते ही बाक़ी सब भाग-जोड़े भी बराबर हो जाते हैं।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch01-q026",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In SAS, where is the angle?",
+       "hi": "SAS में कोण कहाँ होता है?"
+      },
+      "options": [
+       {
+        "en": "Opposite the longest side",
+        "hi": "सबसे लंबी भुजा के सामने"
+       },
+       {
+        "en": "Between the two given sides",
+        "hi": "दोनों दी गई भुजाओं के बीच"
+       },
+       {
+        "en": "Anywhere in the triangle",
+        "hi": "त्रिभुज में कहीं भी"
+       },
+       {
+        "en": "It must be 90°",
+        "hi": "यह 90° होना चाहिए"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Not required.",
+        "hi": "ऐसा ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It must be the included angle.",
+        "hi": "यह बीच वाला कोण होना चाहिए।"
+       },
+       {
+        "en": "Any size works.",
+        "hi": "कोई भी माप चलेगा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q027",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In ASA, where is the side?",
+       "hi": "ASA में भुजा कहाँ होती है?"
+      },
+      "options": [
+       {
+        "en": "Opposite one of the angles",
+        "hi": "किसी कोण के सामने"
+       },
+       {
+        "en": "It must be the longest side",
+        "hi": "यह सबसे लंबी भुजा हो"
+       },
+       {
+        "en": "Between the two given angles",
+        "hi": "दोनों दिए गए कोणों के बीच"
+       },
+       {
+        "en": "Anywhere",
+        "hi": "कहीं भी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is AAS.",
+        "hi": "वह AAS है।"
+       },
+       {
+        "en": "Any length works.",
+        "hi": "कोई भी लंबाई चलेगी।"
+       },
+       {
+        "en": "Right. It joins the two vertices.",
+        "hi": "सही। यह दोनों शीर्षों को जोड़ती है।"
+       },
+       {
+        "en": "For ASA it must be the included side.",
+        "hi": "ASA में यह बीच वाली भुजा होनी चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q028",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In △PQR, which angle is between sides PQ and QR?",
+       "hi": "△PQR में, PQ और QR भुजाओं के बीच कौन-सा कोण है?"
+      },
+      "options": [
+       {
+        "en": "∠P",
+        "hi": "∠P"
+       },
+       {
+        "en": "∠R",
+        "hi": "∠R"
+       },
+       {
+        "en": "None of them",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "∠Q",
+        "hi": "∠Q"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "P is on PQ only.",
+        "hi": "P सिर्फ़ PQ पर है।"
+       },
+       {
+        "en": "R is on QR only.",
+        "hi": "R सिर्फ़ QR पर है।"
+       },
+       {
+        "en": "Two sides always meet at a vertex.",
+        "hi": "दो भुजाएँ हमेशा एक शीर्ष पर मिलती हैं।"
+       },
+       {
+        "en": "Right. Q is the common letter.",
+        "hi": "सही। Q दोनों में साझा अक्षर है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "△ABC: ∠B = 50°, BC = 7 cm, ∠C = 60°. △PQR: ∠Q = 50°, QR = 7 cm, ∠R = 60°. Which rule?",
+       "hi": "△ABC: ∠B = 50°, BC = 7 cm, ∠C = 60°। △PQR: ∠Q = 50°, QR = 7 cm, ∠R = 60°। कौन-सा नियम?"
+      },
+      "options": [
+       {
+        "en": "ASA",
+        "hi": "ASA"
+       },
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       },
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "No rule works",
+        "hi": "कोई नियम नहीं चलता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. BC sits between ∠B and ∠C.",
+        "hi": "सही। BC, ∠B और ∠C के बीच है।"
+       },
+       {
+        "en": "Only one side is given.",
+        "hi": "सिर्फ़ एक भुजा दी है।"
+       },
+       {
+        "en": "Only one side is given.",
+        "hi": "सिर्फ़ एक भुजा दी है।"
+       },
+       {
+        "en": "ASA works here.",
+        "hi": "यहाँ ASA चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In that same pair, what is ∠A?",
+       "hi": "उसी जोड़े में ∠A क्या है?"
+      },
+      "options": [
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "80°",
+        "hi": "80°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 50° + 60°, not what is left.",
+        "hi": "यह 50° + 60° है, बचा हुआ नहीं।"
+       },
+       {
+        "en": "Right. 180° − (50° + 60°) = 70°.",
+        "hi": "सही। 180° − (50° + 60°) = 70°।"
+       },
+       {
+        "en": "That is ∠C.",
+        "hi": "यह ∠C है।"
+       },
+       {
+        "en": "Check: 50 + 60 + 80 = 190, too much.",
+        "hi": "जाँचो: 50 + 60 + 80 = 190, ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "△KLM ≅ △STU by SAS with KL = ST, ∠L = ∠T, LM = TU. Which part is then also equal to KM?",
+       "hi": "SAS से △KLM ≅ △STU, KL = ST, ∠L = ∠T, LM = TU। तब KM किसके बराबर होगा?"
+      },
+      "options": [
+       {
+        "en": "ST",
+        "hi": "ST"
+       },
+       {
+        "en": "TU",
+        "hi": "TU"
+       },
+       {
+        "en": "SU",
+        "hi": "SU"
+       },
+       {
+        "en": "Nothing more is known",
+        "hi": "और कुछ पता नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "ST equals KL.",
+        "hi": "ST, KL के बराबर है।"
+       },
+       {
+        "en": "TU equals LM.",
+        "hi": "TU, LM के बराबर है।"
+       },
+       {
+        "en": "Right. K ↔ S and M ↔ U.",
+        "hi": "सही। K ↔ S और M ↔ U।"
+       },
+       {
+        "en": "Congruent triangles have all parts equal.",
+        "hi": "Congruent त्रिभुजों के सब भाग बराबर होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q032",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Arjun knows BC = 6 cm and both end angles, 60° and 45°. How many different triangles can be drawn?",
+       "hi": "Arjun को BC = 6 cm और दोनों सिरों के कोण, 60° और 45°, पता हैं। इनसे कितने अलग त्रिभुज बन सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "As many as you like",
+        "hi": "जितने चाहे"
+       },
+       {
+        "en": "None",
+        "hi": "एक भी नहीं"
+       },
+       {
+        "en": "Just one (up to turning and flipping)",
+        "hi": "सिर्फ़ एक (घुमाने-पलटने को छोड़कर)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The arms cross once, not twice.",
+        "hi": "भुजाएँ एक बार कटती हैं, दो बार नहीं।"
+       },
+       {
+        "en": "The angles fix the arms' directions.",
+        "hi": "कोण भुजाओं की दिशा तय कर देते हैं।"
+       },
+       {
+        "en": "60° + 45° is less than 180°, so a triangle exists.",
+        "hi": "60° + 45°, 180° से कम है, इसलिए त्रिभुज बनता है।"
+       },
+       {
+        "en": "Right. The two arms meet at one point only.",
+        "hi": "सही। दोनों भुजाएँ सिर्फ़ एक बिंदु पर मिलती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ravi claims: \"∠A = ∠P, ∠B = ∠Q and BC = QR, but BC is not between ∠A and ∠B, so the triangles may differ.\" Is Ravi right?",
+       "hi": "Ravi का दावा: \"∠A = ∠P, ∠B = ∠Q और BC = QR, पर BC, ∠A और ∠B के बीच नहीं है, इसलिए त्रिभुज अलग हो सकते हैं।\" क्या Ravi सही है?"
+      },
+      "options": [
+       {
+        "en": "No: then ∠C = ∠R too, and BC is between ∠B and ∠C, so ASA works",
+        "hi": "नहीं: तब ∠C = ∠R भी है, और BC, ∠B और ∠C के बीच है, इसलिए ASA चलता है"
+       },
+       {
+        "en": "Yes: the side must be between the given angles",
+        "hi": "हाँ: भुजा दिए गए कोणों के बीच होनी चाहिए"
+       },
+       {
+        "en": "Yes: angles never help",
+        "hi": "हाँ: कोण कभी मदद नहीं करते"
+       },
+       {
+        "en": "We need all six parts",
+        "hi": "छहों भाग चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Two equal angles force the third to be equal.",
+        "hi": "सही। दो बराबर कोण तीसरे को भी बराबर कर देते हैं।"
+       },
+       {
+        "en": "We can find the third angle and use a different pair.",
+        "hi": "तीसरा कोण निकालकर दूसरा जोड़ा ले सकते हैं।"
+       },
+       {
+        "en": "Angles help in ASA.",
+        "hi": "ASA में कोण मदद करते हैं।"
+       },
+       {
+        "en": "Three well-chosen parts are enough.",
+        "hi": "सही चुने तीन भाग काफ़ी हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "AAS and RHS, and why SSA and AAA fail",
+    "hi": "AAS और RHS, और SSA व AAA क्यों नहीं चलते"
+   },
+   "short": {
+    "en": "AAS, RHS, SSA, AAA",
+    "hi": "AAS, RHS, SSA, AAA"
+   },
+   "minutes": 14,
+   "ncert": [
+    "1.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Use AAS and RHS to show triangles are congruent.",
+     "hi": "AAS और RHS से त्रिभुजों को congruent दिखाना।"
+    },
+    {
+     "en": "Explain with an example why SSA and AAA do not guarantee congruence.",
+     "hi": "उदाहरण से समझाना कि SSA और AAA से congruence पक्का क्यों नहीं होता।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "AAS",
+     "hi": "AAS",
+     "gloss": {
+      "en": "two angles and a side that is not between them",
+      "hi": "दो कोण और एक भुजा जो उनके बीच नहीं"
+     }
+    },
+    {
+     "en": "RHS",
+     "hi": "RHS",
+     "gloss": {
+      "en": "right angle, hypotenuse and one other side",
+      "hi": "समकोण, कर्ण और एक और भुजा"
+     }
+    },
+    {
+     "en": "hypotenuse",
+     "hi": "hypotenuse (कर्ण)",
+     "gloss": {
+      "en": "the side opposite the right angle in a right triangle; the longest side",
+      "hi": "समकोण त्रिभुज में समकोण के सामने वाली भुजा; सबसे लंबी भुजा"
+     }
+    },
+    {
+     "en": "SSA",
+     "hi": "SSA",
+     "gloss": {
+      "en": "two sides and an angle not between them: not enough for congruence",
+      "hi": "दो भुजाएँ और ऐसा कोण जो उनके बीच नहीं: congruence के लिए काफ़ी नहीं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch01-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From the last topic: ASA needs …",
+       "hi": "पिछले topic से: ASA को चाहिए …"
+      },
+      "options": [
+       {
+        "en": "two sides and the angle between them",
+        "hi": "दो भुजाएँ और उनके बीच का कोण"
+       },
+       {
+        "en": "two angles and the side between them",
+        "hi": "दो कोण और उनके बीच की भुजा"
+       },
+       {
+        "en": "three angles",
+        "hi": "तीन कोण"
+       },
+       {
+        "en": "three sides",
+        "hi": "तीन भुजाएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is SAS.",
+        "hi": "वह SAS है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is AAA.",
+        "hi": "वह AAA है।"
+       },
+       {
+        "en": "That is SSS.",
+        "hi": "वह SSS है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two more rules, and two traps",
+      "hi": "दो और नियम, और दो जाल"
+     },
+     "plain": {
+      "en": "AAS and RHS fix a triangle. SSA and AAA do not.",
+      "hi": "AAS और RHS त्रिभुज तय करते हैं। SSA और AAA नहीं।"
+     },
+     "body": [
+      {
+       "en": "AAS: if two angles and a side that is not between them match, the triangles are congruent. Reason: the third angle is 180° minus the other two, so it matches too, and then the side is between two matching angles: ASA.",
+       "hi": "AAS: अगर दो कोण और एक ऐसी भुजा जो उनके बीच नहीं, मिलें, तो त्रिभुज congruent हैं। कारण: तीसरा कोण 180° में से बाक़ी दो घटाकर मिलता है, इसलिए वह भी मिल जाता है, और तब भुजा दो मिलते कोणों के बीच आ जाती है: ASA।"
+      },
+      {
+       "en": "RHS: in two right triangles, if the hypotenuses are equal and one other pair of sides is equal, the triangles are congruent. The hypotenuse is the side opposite the right angle.",
+       "hi": "RHS: दो समकोण त्रिभुजों में अगर कर्ण बराबर हों और एक और भुजा-जोड़ा बराबर हो, तो त्रिभुज congruent हैं। कर्ण समकोण के सामने वाली भुजा है।"
+      },
+      {
+       "en": "SSA trap: take AB = 8 cm, ∠B = 30°, AC = 5 cm. Side AC can swing to meet the base at two places, so BC can be about 3.9 cm or about 9.9 cm. Two different triangles fit the same data. (RHS is a special SSA that does work, because a right angle leaves only one place.)",
+       "hi": "SSA जाल: AB = 8 cm, ∠B = 30°, AC = 5 cm लो। भुजा AC घूमकर आधार से दो जगह मिल सकती है, इसलिए BC लगभग 3.9 cm या लगभग 9.9 cm हो सकती है। एक ही जानकारी पर दो अलग त्रिभुज। (RHS ख़ास SSA है जो चलता है, क्योंकि समकोण सिर्फ़ एक जगह छोड़ता है।)"
+      },
+      {
+       "en": "AAA trap: a triangle and its enlargement have the same three angles but different sides. Equal angles fix the shape, not the size.",
+       "hi": "AAA जाल: त्रिभुज और उसका बड़ा रूप, दोनों के तीनों कोण वही होते हैं, पर भुजाएँ अलग। बराबर कोण आकार तय करते हैं, साइज़ नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Why SSA fails",
+      "hi": "SSA क्यों नहीं चलता"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1dsw{transform-origin:229.8px 56.0px;animation:g1dswk 6s ease-in-out infinite}@keyframes g1dswk{0%,20%{transform:rotate(0deg)}50%,70%{transform:rotate(73.7deg)}100%{transform:rotate(0deg)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"22.0\" y1=\"176.0\" x2=\"346.0\" y2=\"176.0\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linecap=\"round\" /><polygon points=\"229.8,56.0 22.0,176.0 139.8,176.0\" fill=\"#FBE6E3\" stroke=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><polygon points=\"229.8,56.0 22.0,176.0 319.8,176.0\" fill=\"none\" stroke=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M139.8,176.0 A150,150 0 0 0 319.8,176.0\" fill=\"none\" stroke=\"#4B5563\" stroke-width=\"1.3\" stroke-dasharray=\"4 4\"/><line x1=\"22.0\" y1=\"176.0\" x2=\"229.8\" y2=\"56.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /><path d=\"M50.0,176.0 A28,28 0 0 0 46.2,162.0\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" /><g class=\"g1dsw\"><line x1=\"229.8\" y1=\"56.0\" x2=\"319.8\" y2=\"176.0\" stroke=\"#6D28D9\" stroke-width=\"4\" stroke-linecap=\"round\" /></g><circle cx=\"139.8\" cy=\"176.0\" r=\"4\" fill=\"#B42318\"/><circle cx=\"319.8\" cy=\"176.0\" r=\"4\" fill=\"#B42318\"/><text x=\"18\" y=\"194\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"225.846\" y=\"46\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"139.846\" y=\"194\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">C₁</text><text x=\"319.846\" y=\"194\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">C₂</text><text x=\"70\" y=\"106\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">8</text><text x=\"62\" y=\"170\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">30°</text><text x=\"250\" y=\"120\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text data-t=\"k9\" x=\"300\" y=\"70\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"212\" width=\"336\" height=\"82\" rx=\"10\" fill=\"#FBE6E3\" stroke=\"#B42318\"/><text data-t=\"k10\" x=\"180\" y=\"232\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"252\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\">BC ≈ 3.9  or  BC ≈ 9.9</text><text data-t=\"k12\" x=\"180\" y=\"272\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k13\" x=\"180\" y=\"288\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Same SSA, two different triangles",
+       "hi": "वही SSA, दो अलग त्रिभुज"
+      },
+      "k9": {
+       "en": "AC swings",
+       "hi": "AC घूमती है"
+      },
+      "k10": {
+       "en": "AB = 8, ∠B = 30°, AC = 5 (cm)",
+       "hi": "AB = 8, ∠B = 30°, AC = 5 (cm)"
+      },
+      "k12": {
+       "en": "SSA is not a congruence rule",
+       "hi": "SSA, congruence का नियम नहीं है"
+      },
+      "k13": {
+       "en": "the angle is not between the two sides",
+       "hi": "कोण दोनों भुजाओं के बीच नहीं है"
+      }
+     },
+     "caption": {
+      "en": "With AB = 8 cm, ∠B = 30° and AC = 5 cm, the side AC can swing to land at C₁ or C₂. Two different triangles: BC is about 3.9 cm or about 9.9 cm.",
+      "hi": "AB = 8 cm, ∠B = 30° और AC = 5 cm हो, तो भुजा AC घूमकर C₁ या C₂ पर आ सकती है। दो अलग त्रिभुज: BC लगभग 3.9 cm या लगभग 9.9 cm।"
+     },
+     "alt": {
+      "en": "A base line starts at B. Side BA, 8 cm, rises at 30 degrees. From A a purple side of 5 cm swings like a pendulum and touches the base line at two red points, C1 and C2, on a dotted circle. A note: AB = 8, angle B = 30 degrees, AC = 5; BC is about 3.9 or about 9.9; SSA is not a congruence rule, the angle is not between the two sides.",
+      "hi": "B से एक आधार रेखा शुरू होती है। भुजा BA, 8 cm, 30 डिग्री पर उठती है। A से 5 cm की बैंगनी भुजा झूले की तरह घूमती है और बिंदु वाले वृत्त पर आधार रेखा को दो लाल बिंदुओं C1 और C2 पर छूती है। नोट: AB = 8, कोण B = 30 डिग्री, AC = 5; BC लगभग 3.9 या लगभग 9.9; SSA, congruence का नियम नहीं है, कोण दोनों भुजाओं के बीच नहीं है।"
+     },
+     "notice": [
+      {
+       "en": "Both triangles ABC₁ and ABC₂ have the same two sides and the same 30° angle.",
+       "hi": "दोनों त्रिभुज ABC₁ और ABC₂ की वही दो भुजाएँ और वही 30° कोण है।"
+      },
+      {
+       "en": "Yet BC is different, so the triangles are not congruent.",
+       "hi": "फिर भी BC अलग है, इसलिए त्रिभुज congruent नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "RHS, AAS and AAA",
+      "hi": "RHS, AAS और AAA"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1egr{transform-origin:214px 150px;animation:g1egrk 6s ease-in-out infinite}@keyframes g1egrk{0%,20%{transform:scale(1)}55%,85%{transform:scale(2.4)}100%{transform:scale(1)}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"40.0,60.0 40.0,150.0 150.0,150.0\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><rect x=\"40\" y=\"138\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#1C1B1A\" stroke-width=\"1.5\"/><line x1=\"40.0\" y1=\"60.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#E8702A\" stroke-width=\"4\" stroke-linecap=\"round\" /><line x1=\"40.0\" y1=\"150.0\" x2=\"150.0\" y2=\"150.0\" stroke=\"#0F766E\" stroke-width=\"4\" stroke-linecap=\"round\" /><text data-t=\"k2\" x=\"118\" y=\"84\" font-size=\"13\" fill=\"#E8702A\" font-weight=\"bold\"/><text data-t=\"k3\" x=\"95\" y=\"170\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k4\" x=\"95\" y=\"194\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k5\" x=\"95\" y=\"212\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"188\" y1=\"40\" x2=\"188\" y2=\"222\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/><polygon points=\"214.0,150.0 334.0,150.0 252.4,58.8\" fill=\"none\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><g class=\"g1egr\"><polygon points=\"214.0,150.0 264.0,150.0 230.0,112.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /></g><text data-t=\"k6\" x=\"272\" y=\"172\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k7\" x=\"272\" y=\"192\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k8\" x=\"272\" y=\"212\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"232\" width=\"336\" height=\"60\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k9\" x=\"180\" y=\"254\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"180\" y=\"276\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "RHS works; AAA does not",
+       "hi": "RHS चलता है; AAA नहीं"
+      },
+      "k2": {
+       "en": "hypotenuse",
+       "hi": "hypotenuse (कर्ण)"
+      },
+      "k3": {
+       "en": "one side",
+       "hi": "एक भुजा"
+      },
+      "k4": {
+       "en": "RHS: right angle,",
+       "hi": "RHS: समकोण,"
+      },
+      "k5": {
+       "en": "hypotenuse, side",
+       "hi": "कर्ण, एक भुजा"
+      },
+      "k6": {
+       "en": "same angles,",
+       "hi": "कोण वही,"
+      },
+      "k7": {
+       "en": "different size",
+       "hi": "साइज़ अलग"
+      },
+      "k8": {
+       "en": "AAA is not enough",
+       "hi": "AAA काफ़ी नहीं"
+      },
+      "k9": {
+       "en": "AAS works: two angles give the third",
+       "hi": "AAS चलता है: दो कोण तीसरा बता देते हैं"
+      },
+      "k10": {
+       "en": "then it becomes ASA",
+       "hi": "फिर यह ASA बन जाता है"
+      }
+     },
+     "caption": {
+      "en": "Left: a right triangle with its hypotenuse and one side marked: RHS fixes it. Right: a small triangle grows into a bigger one with the very same angles, so equal angles do not fix the size.",
+      "hi": "बाएँ: एक समकोण त्रिभुज, जिसका कर्ण और एक भुजा निशान लगी है: RHS इसे तय करता है। दाएँ: एक छोटा त्रिभुज उन्हीं कोणों के साथ बड़ा हो जाता है, इसलिए बराबर कोण साइज़ तय नहीं करते।"
+     },
+     "alt": {
+      "en": "Left panel: a right triangle with a small square at the right angle; the long side opposite the right angle is orange and labelled hypotenuse; one other side is teal, labelled one side. Text: RHS, right angle, hypotenuse, side. Right panel: a small blue triangle grows to fill a dashed red triangle with the same angles. Text: same angles, different size, AAA is not enough. A note: AAS works, two angles give the third, then it becomes ASA.",
+      "hi": "बायाँ हिस्सा: एक समकोण त्रिभुज, समकोण पर छोटा वर्ग; समकोण के सामने वाली लंबी भुजा नारंगी है, उस पर कर्ण लिखा है; एक और भुजा हरी है, उस पर एक भुजा लिखा है। लिखा है: RHS, समकोण, कर्ण, एक भुजा। दायाँ हिस्सा: एक छोटा नीला त्रिभुज बढ़कर उन्हीं कोणों वाले डैश लाल त्रिभुज जितना हो जाता है। लिखा है: कोण वही, साइज़ अलग, AAA काफ़ी नहीं। नोट: AAS चलता है, दो कोण तीसरा बता देते हैं, फिर यह ASA बन जाता है।"
+     },
+     "notice": [
+      {
+       "en": "The hypotenuse is the side opposite the right angle; it is the longest side.",
+       "hi": "कर्ण समकोण के सामने वाली भुजा है; यह सबसे लंबी भुजा होती है।"
+      },
+      {
+       "en": "Growing a triangle keeps every angle the same.",
+       "hi": "त्रिभुज बड़ा करने पर हर कोण वही रहता है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "△ABC: ∠A = 60°, ∠B = 50°, BC = 7 cm. △PQR: ∠P = 60°, ∠Q = 50°, QR = 7 cm. Are they congruent?",
+      "hi": "△ABC: ∠A = 60°, ∠B = 50°, BC = 7 cm। △PQR: ∠P = 60°, ∠Q = 50°, QR = 7 cm। क्या ये congruent हैं?"
+     },
+     "steps": [
+      {
+       "en": "BC is not between ∠A and ∠B, so this is AAS.",
+       "hi": "BC, ∠A और ∠B के बीच नहीं है, इसलिए यह AAS है।"
+      },
+      {
+       "en": "∠C = 180° − (60° + 50°) = 70°, and ∠R = 180° − (60° + 50°) = 70°.",
+       "hi": "∠C = 180° − (60° + 50°) = 70°, और ∠R = 180° − (60° + 50°) = 70°।"
+      },
+      {
+       "en": "Now ∠B = ∠Q, BC = QR, ∠C = ∠R: ASA.",
+       "hi": "अब ∠B = ∠Q, BC = QR, ∠C = ∠R: ASA।"
+      }
+     ],
+     "answer": {
+      "en": "Yes: △ABC ≅ △PQR (AAS, which turns into ASA).",
+      "hi": "हाँ: △ABC ≅ △PQR (AAS, जो ASA बन जाता है)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: △ABC has a right angle at B, AC = 10 cm, AB = 6 cm. △PQR has a right angle at Q, PR = 10 cm, PQ = 6 cm.",
+       "hi": "अब तुम: △ABC में B पर समकोण, AC = 10 cm, AB = 6 cm। △PQR में Q पर समकोण, PR = 10 cm, PQ = 6 cm।"
+      },
+      "shown": [
+       {
+        "en": "AC and PR are opposite the right angles: they are the hypotenuses, both 10 cm.",
+        "hi": "AC और PR समकोण के सामने हैं: ये कर्ण हैं, दोनों 10 cm।"
+       },
+       {
+        "en": "By RHS, △ABC ≅ △PQR.",
+        "hi": "RHS से △ABC ≅ △PQR।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch01-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Which side of △PQR equals BC?",
+        "hi": "△PQR की कौन-सी भुजा BC के बराबर है?"
+       },
+       "options": [
+        {
+         "en": "PQ",
+         "hi": "PQ"
+        },
+        {
+         "en": "PR",
+         "hi": "PR"
+        },
+        {
+         "en": "QR",
+         "hi": "QR"
+        },
+        {
+         "en": "None; we do not know BC",
+         "hi": "कोई नहीं; BC पता नहीं"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "PQ equals AB.",
+         "hi": "PQ, AB के बराबर है।"
+        },
+        {
+         "en": "PR equals AC, the hypotenuse.",
+         "hi": "PR, कर्ण AC के बराबर है।"
+        },
+        {
+         "en": "Right. B ↔ Q and C ↔ R.",
+         "hi": "सही। B ↔ Q और C ↔ R।"
+        },
+        {
+         "en": "Congruence tells us BC = QR even without measuring.",
+         "hi": "Congruence बिना नापे बता देता है कि BC = QR।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-aaa",
+     "before": {
+      "en": "Two triangles with the same three angles: are they twins?",
+      "hi": "वही तीन कोण वाले दो त्रिभुज: क्या ये जुड़वाँ हैं?"
+     },
+     "after": {
+      "en": "Same angles gave the same shape, but one triangle was bigger, so AAA is not a congruence rule.",
+      "hi": "वही कोणों से आकार एक बना, पर एक त्रिभुज बड़ा था, इसलिए AAA, congruence का नियम नहीं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch01-q036",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which set of facts is NOT enough to be sure two triangles are congruent?",
+       "hi": "कौन-सी जानकारी यह पक्का करने के लिए काफ़ी नहीं कि दो त्रिभुज congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "Two angles and any one side",
+        "hi": "दो कोण और कोई भी एक भुजा"
+       },
+       {
+        "en": "Right angle, hypotenuse and one side",
+        "hi": "समकोण, कर्ण और एक भुजा"
+       },
+       {
+        "en": "All three sides",
+        "hi": "तीनों भुजाएँ"
+       },
+       {
+        "en": "Two sides and an angle that is not between them",
+        "hi": "दो भुजाएँ और ऐसा कोण जो उनके बीच नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is ASA or AAS, both work.",
+        "hi": "यह ASA या AAS है, दोनों चलते हैं।"
+       },
+       {
+        "en": "That is RHS, which works.",
+        "hi": "यह RHS है, जो चलता है।"
+       },
+       {
+        "en": "That is SSS, which works.",
+        "hi": "यह SSS है, जो चलता है।"
+       },
+       {
+        "en": "Right. That is SSA: the third side can swing to two places.",
+        "hi": "सही। यह SSA है: तीसरी भुजा दो जगह घूम सकती है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Picture the free side swinging: can it land in two places?",
+      "hi": "खुली भुजा को घूमते सोचो: क्या वह दो जगह आ सकती है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If all three angles match, the triangles must be congruent.",
+      "hi": "अगर तीनों कोण मिलें, तो त्रिभुज ज़रूर congruent हैं।"
+     },
+     "right": {
+      "en": "Equal angles only give the same shape; the size can still differ.",
+      "hi": "बराबर कोण सिर्फ़ आकार एक करते हैं; साइज़ फिर भी अलग हो सकता है।"
+     },
+     "why": {
+      "en": "An enlargement keeps every angle. Without at least one equal side, we cannot fix the size.",
+      "hi": "बड़ा करने पर हर कोण वही रहता है। कम से कम एक बराबर भुजा के बिना साइज़ तय नहीं होता।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "AAS works: the third angle follows from 180°, so it becomes ASA.",
+       "hi": "AAS चलता है: तीसरा कोण 180° से निकलता है, इसलिए यह ASA बन जाता है।"
+      },
+      {
+       "en": "RHS works for right triangles: right angle, hypotenuse, one side.",
+       "hi": "RHS समकोण त्रिभुजों के लिए चलता है: समकोण, कर्ण, एक भुजा।"
+      },
+      {
+       "en": "SSA is not a rule: the free side can land in two places.",
+       "hi": "SSA नियम नहीं है: खुली भुजा दो जगह आ सकती है।"
+      },
+      {
+       "en": "AAA is not a rule: equal angles fix the shape but not the size.",
+       "hi": "AAA नियम नहीं है: बराबर कोण आकार तय करते हैं, साइज़ नहीं।"
+      },
+      {
+       "en": "The five rules: SSS, SAS, ASA, AAS, RHS.",
+       "hi": "पाँच नियम: SSS, SAS, ASA, AAS, RHS।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch01-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a right triangle, the hypotenuse is …",
+       "hi": "समकोण त्रिभुज में कर्ण होता है …"
+      },
+      "options": [
+       {
+        "en": "the side opposite the right angle",
+        "hi": "समकोण के सामने वाली भुजा"
+       },
+       {
+        "en": "the side at the bottom",
+        "hi": "नीचे वाली भुजा"
+       },
+       {
+        "en": "the shortest side",
+        "hi": "सबसे छोटी भुजा"
+       },
+       {
+        "en": "either arm of the right angle",
+        "hi": "समकोण की कोई भी भुजा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. It is also the longest side.",
+        "hi": "सही। यह सबसे लंबी भुजा भी है।"
+       },
+       {
+        "en": "Turning the triangle changes which side is at the bottom.",
+        "hi": "त्रिभुज घुमाने से नीचे वाली भुजा बदल जाती है।"
+       },
+       {
+        "en": "It is the longest.",
+        "hi": "यह सबसे लंबी है।"
+       },
+       {
+        "en": "Those are the other two sides.",
+        "hi": "वे बाक़ी दो भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q038",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these is NOT a congruence rule?",
+       "hi": "इनमें से कौन congruence का नियम नहीं है?"
+      },
+      "options": [
+       {
+        "en": "AAS",
+        "hi": "AAS"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       },
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "AAS works.",
+        "hi": "AAS चलता है।"
+       },
+       {
+        "en": "Right. Same angles, possibly different size.",
+        "hi": "सही। वही कोण, साइज़ अलग हो सकता है।"
+       },
+       {
+        "en": "RHS works.",
+        "hi": "RHS चलता है।"
+       },
+       {
+        "en": "SAS works.",
+        "hi": "SAS चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q039",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does AAS work?",
+       "hi": "AAS क्यों चलता है?"
+      },
+      "options": [
+       {
+        "en": "Angles always fix the size",
+        "hi": "कोण हमेशा साइज़ तय करते हैं"
+       },
+       {
+        "en": "Because the side is the longest",
+        "hi": "क्योंकि भुजा सबसे लंबी है"
+       },
+       {
+        "en": "The third angle is 180° minus the other two, so it matches too",
+        "hi": "तीसरा कोण 180° में से बाक़ी दो घटाकर आता है, इसलिए वह भी मिलता है"
+       },
+       {
+        "en": "It does not work",
+        "hi": "यह नहीं चलता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Angles alone never fix the size; the side does.",
+        "hi": "अकेले कोण साइज़ तय नहीं करते; भुजा करती है।"
+       },
+       {
+        "en": "Any side works, if it matches.",
+        "hi": "कोई भी भुजा चलती है, अगर मिलती हो।"
+       },
+       {
+        "en": "Right. Then ASA can be used.",
+        "hi": "सही। फिर ASA लगा सकते हैं।"
+       },
+       {
+        "en": "It does work.",
+        "hi": "यह चलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "△XYZ: ∠X = 45°, ∠Y = 85°, YZ = 5 cm. What is ∠Z?",
+       "hi": "△XYZ: ∠X = 45°, ∠Y = 85°, YZ = 5 cm। ∠Z क्या है?"
+      },
+      "options": [
+       {
+        "en": "130°",
+        "hi": "130°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "5°",
+        "hi": "5°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 45° + 85°.",
+        "hi": "यह 45° + 85° है।"
+       },
+       {
+        "en": "Check: 45 + 85 + 40 = 170.",
+        "hi": "जाँचो: 45 + 85 + 40 = 170।"
+       },
+       {
+        "en": "5 is a length here, not an angle.",
+        "hi": "यहाँ 5 लंबाई है, कोण नहीं।"
+       },
+       {
+        "en": "Right. 180° − (45° + 85°) = 50°.",
+        "hi": "सही। 180° − (45° + 85°) = 50°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two right triangles have hypotenuse 13 cm and one side 5 cm each. Are they congruent?",
+       "hi": "दो समकोण त्रिभुजों का कर्ण 13 cm और एक भुजा 5 cm है। क्या ये congruent हैं?"
+      },
+      "options": [
+       {
+        "en": "Yes, by RHS",
+        "hi": "हाँ, RHS से"
+       },
+       {
+        "en": "No, this is SSA",
+        "hi": "नहीं, यह SSA है"
+       },
+       {
+        "en": "Only if the third sides are given",
+        "hi": "तभी, जब तीसरी भुजाएँ दी हों"
+       },
+       {
+        "en": "No, right triangles need AAA",
+        "hi": "नहीं, समकोण त्रिभुजों को AAA चाहिए"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "With a right angle it is RHS, which works.",
+        "hi": "समकोण के साथ यह RHS है, जो चलता है।"
+       },
+       {
+        "en": "RHS does not need the third side.",
+        "hi": "RHS को तीसरी भुजा नहीं चाहिए।"
+       },
+       {
+        "en": "AAA never fixes size.",
+        "hi": "AAA कभी साइज़ तय नहीं करता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the SSA example (AB = 8 cm, ∠B = 30°, AC = 5 cm), how many triangles fit?",
+       "hi": "SSA उदाहरण (AB = 8 cm, ∠B = 30°, AC = 5 cm) में कितने त्रिभुज बनते हैं?"
+      },
+      "options": [
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "None",
+        "hi": "एक भी नहीं"
+       },
+       {
+        "en": "Infinitely many",
+        "hi": "अनगिनत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The swinging side lands in two places.",
+        "hi": "घूमती भुजा दो जगह आती है।"
+       },
+       {
+        "en": "Right. AC meets the base at two points.",
+        "hi": "सही। AC आधार से दो बिंदुओं पर मिलती है।"
+       },
+       {
+        "en": "Two triangles exist.",
+        "hi": "दो त्रिभुज बनते हैं।"
+       },
+       {
+        "en": "The circle meets the line at two points only.",
+        "hi": "वृत्त रेखा से सिर्फ़ दो बिंदुओं पर मिलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Tara draws two triangles with angles 30°, 60°, 90°. One has longest side 4 cm, the other 8 cm. What does this show?",
+       "hi": "Tara ने 30°, 60°, 90° कोण वाले दो त्रिभुज बनाए। एक की सबसे लंबी भुजा 4 cm, दूसरे की 8 cm है। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "The angles must be measured wrongly",
+        "hi": "कोण ग़लत नापे होंगे"
+       },
+       {
+        "en": "RHS is not a rule",
+        "hi": "RHS नियम नहीं है"
+       },
+       {
+        "en": "AAA is not enough for congruence",
+        "hi": "AAA, congruence के लिए काफ़ी नहीं"
+       },
+       {
+        "en": "The triangles are congruent",
+        "hi": "त्रिभुज congruent हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Both are possible with these angles.",
+        "hi": "इन कोणों से दोनों बन सकते हैं।"
+       },
+       {
+        "en": "RHS needs equal hypotenuses; these differ.",
+        "hi": "RHS को बराबर कर्ण चाहिए; ये अलग हैं।"
+       },
+       {
+        "en": "Right. Same angles, different sizes.",
+        "hi": "सही। वही कोण, अलग साइज़।"
+       },
+       {
+        "en": "Their sides differ, so they cannot be.",
+        "hi": "भुजाएँ अलग हैं, इसलिए नहीं हो सकते।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Zoya says: \"RHS is just SSA, and SSA fails, so RHS fails too.\" What is the best reply?",
+       "hi": "Zoya ने कहा: \"RHS बस SSA है, और SSA नहीं चलता, इसलिए RHS भी नहीं चलता।\" सबसे अच्छा जवाब क्या है?"
+      },
+      "options": [
+       {
+        "en": "Zoya is right",
+        "hi": "Zoya सही है"
+       },
+       {
+        "en": "RHS works only for isosceles triangles",
+        "hi": "RHS सिर्फ़ समद्विबाहु त्रिभुजों के लिए चलता है"
+       },
+       {
+        "en": "RHS is really AAA",
+        "hi": "RHS असल में AAA है"
+       },
+       {
+        "en": "With a right angle the free side can land in only one place, so RHS works",
+        "hi": "समकोण के साथ खुली भुजा सिर्फ़ एक जगह आती है, इसलिए RHS चलता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "RHS is a valid rule.",
+        "hi": "RHS सही नियम है।"
+       },
+       {
+        "en": "It works for every right triangle.",
+        "hi": "यह हर समकोण त्रिभुज के लिए चलता है।"
+       },
+       {
+        "en": "RHS uses two sides.",
+        "hi": "RHS दो भुजाएँ लेता है।"
+       },
+       {
+        "en": "Right. RHS is the special case of SSA that works.",
+        "hi": "सही। RHS, SSA का वह ख़ास रूप है जो चलता है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Isosceles and equilateral triangles",
+    "hi": "समद्विबाहु और समबाहु त्रिभुज"
+   },
+   "short": {
+    "en": "Isosceles angles",
+    "hi": "समद्विबाहु के कोण"
+   },
+   "minutes": 13,
+   "ncert": [
+    "1.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain, using congruence, why the base angles of an isosceles triangle are equal.",
+     "hi": "Congruence से समझाना कि समद्विबाहु त्रिभुज के base angles बराबर क्यों होते हैं।"
+    },
+    {
+     "en": "Find missing angles in isosceles and equilateral triangles.",
+     "hi": "समद्विबाहु और समबाहु त्रिभुजों में छूटे कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "isosceles",
+     "hi": "isosceles (समद्विबाहु)",
+     "gloss": {
+      "en": "a triangle with two equal sides",
+      "hi": "ऐसा त्रिभुज जिसकी दो भुजाएँ बराबर हों"
+     }
+    },
+    {
+     "en": "base angles",
+     "hi": "base angles",
+     "gloss": {
+      "en": "the two angles opposite the equal sides; they touch the third side",
+      "hi": "बराबर भुजाओं के सामने वाले दो कोण; ये तीसरी भुजा को छूते हैं"
+     }
+    },
+    {
+     "en": "equilateral",
+     "hi": "equilateral (समबाहु)",
+     "gloss": {
+      "en": "a triangle with all three sides equal; each angle is 60°",
+      "hi": "ऐसा त्रिभुज जिसकी तीनों भुजाएँ बराबर; हर कोण 60°"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch01-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: which rule uses two sides and the angle between them?",
+       "hi": "Topic 3 से: कौन-सा नियम दो भुजाएँ और उनके बीच का कोण लेता है?"
+      },
+      "options": [
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       },
+       {
+        "en": "ASA",
+        "hi": "ASA"
+       },
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. We will use it to prove a fact today.",
+        "hi": "सही। आज इसी से एक बात साबित करेंगे।"
+       },
+       {
+        "en": "ASA uses two angles.",
+        "hi": "ASA दो कोण लेता है।"
+       },
+       {
+        "en": "SSS uses three sides.",
+        "hi": "SSS तीन भुजाएँ लेता है।"
+       },
+       {
+        "en": "AAA is not a rule.",
+        "hi": "AAA नियम नहीं है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two equal sides bring two equal angles",
+      "hi": "दो बराबर भुजाएँ, दो बराबर कोण"
+     },
+     "plain": {
+      "en": "In an isosceles triangle, the angles opposite the equal sides are equal.",
+      "hi": "समद्विबाहु त्रिभुज में बराबर भुजाओं के सामने वाले कोण बराबर होते हैं।"
+     },
+     "body": [
+      {
+       "en": "Let AB = AC. Fold the triangle so that AB lies on AC; the fold line AD halves ∠A. In △ABD and △ACD: AB = AC, ∠BAD = ∠CAD, and AD is common. By SAS, △ABD ≅ △ACD, so ∠B = ∠C.",
+       "hi": "मान लो AB = AC। त्रिभुज को ऐसे मोड़ो कि AB, AC पर आ जाए; मोड़ की लाइन AD, ∠A को आधा करती है। △ABD और △ACD में: AB = AC, ∠BAD = ∠CAD, और AD साझा है। SAS से △ABD ≅ △ACD, इसलिए ∠B = ∠C।"
+      },
+      {
+       "en": "The other way round is true too: if two angles of a triangle are equal, the sides opposite them are equal.",
+       "hi": "उल्टा भी सही है: अगर त्रिभुज के दो कोण बराबर हों, तो उनके सामने की भुजाएँ बराबर होती हैं।"
+      },
+      {
+       "en": "In an equilateral triangle all three sides are equal, so all three angles are equal: 180° ÷ 3 = 60° each.",
+       "hi": "समबाहु त्रिभुज में तीनों भुजाएँ बराबर हैं, इसलिए तीनों कोण बराबर: हर एक 180° ÷ 3 = 60°।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Equal sides, equal angles",
+      "hi": "बराबर भुजाएँ, बराबर कोण"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g1ffo{transform-origin:180px 120px;animation:g1ffok 6s ease-in-out infinite}@keyframes g1ffok{0%,15%{transform:scaleX(1)}50%,80%{transform:scaleX(-1)}100%{transform:scaleX(1)}}.g1fpu{animation:g1fpuk 2.2s ease-in-out infinite}@keyframes g1fpuk{0%,100%{opacity:1}50%{opacity:.45}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"180.0,46.0 180.0,196.0 250.0,196.0\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linejoin=\"round\" /><g class=\"g1ffo\"><polygon points=\"180.0,46.0 110.0,196.0 180.0,196.0\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-linejoin=\"round\" fill-opacity=\"0.85\"/><path d=\"M134.0,196.0 A24,24 0 0 0 120.1,174.3\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" /></g><path d=\"M226.0,196.0 A24,24 0 0 1 239.9,174.3\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"3\" class=\"g1fpu\"/><line x1=\"180.0\" y1=\"46.0\" x2=\"180.0\" y2=\"196.0\" stroke=\"#B42318\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"151.3\" y1=\"124.0\" x2=\"138.7\" y2=\"118.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><line x1=\"221.3\" y1=\"118.0\" x2=\"208.7\" y2=\"124.0\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"180\" y=\"38\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"100\" y=\"202\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"260\" y=\"202\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"180\" y=\"212\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">D</text><text x=\"180\" y=\"86\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">40°</text><text x=\"142\" y=\"190\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">70°</text><text x=\"219\" y=\"190\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\">70°</text><text data-t=\"k9\" x=\"80\" y=\"110\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"286\" y=\"110\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"222\" width=\"336\" height=\"70\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k11\" x=\"180\" y=\"244\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"265\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\">(180° − 40°) ÷ 2 = 70°</text><text data-t=\"k13\" x=\"180\" y=\"285\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Fold an isosceles triangle in half",
+       "hi": "समद्विबाहु त्रिभुज को आधा मोड़ो"
+      },
+      "k9": {
+       "en": "equal sides",
+       "hi": "बराबर भुजाएँ"
+      },
+      "k10": {
+       "en": "fold line",
+       "hi": "मोड़ की लाइन"
+      },
+      "k11": {
+       "en": "B lands on C: base angles are equal",
+       "hi": "B, C पर आता है: base angles बराबर"
+      },
+      "k13": {
+       "en": "equilateral: three equal angles, 60° each",
+       "hi": "equilateral: तीनों कोण बराबर, हर एक 60°"
+      }
+     },
+     "caption": {
+      "en": "The left half of an isosceles triangle folds over the line AD and lands exactly on the right half: ∠B covers ∠C. With a 40° top angle, each base angle is (180° − 40°) ÷ 2 = 70°.",
+      "hi": "समद्विबाहु त्रिभुज का बायाँ आधा, लाइन AD पर मुड़कर दाएँ आधे पर ठीक बैठ जाता है: ∠B, ∠C को ढक लेता है। ऊपर का कोण 40° हो, तो हर base angle (180° − 40°) ÷ 2 = 70° है।"
+     },
+     "alt": {
+      "en": "Triangle ABC with AB and AC marked equal. A dashed red fold line runs from A straight down to D, the middle of BC. The blue left half flips over the fold line and covers the green right half, so the orange arc at B lands on the arc at C. The top angle is 40 degrees, each base angle 70 degrees. A note: B lands on C, base angles are equal; (180 − 40) ÷ 2 = 70; equilateral: three equal angles, 60 each.",
+      "hi": "त्रिभुज ABC, जिसमें AB और AC बराबर निशान वाली हैं। A से BC के बीच D तक एक लाल डैश वाली मोड़ की लाइन है। नीला बायाँ आधा मोड़ की लाइन पर पलटकर हरे दाएँ आधे को ढक लेता है, इसलिए B का नारंगी चाप C के चाप पर आ जाता है। ऊपर का कोण 40 डिग्री, हर base angle 70 डिग्री। नोट: B, C पर आता है, base angles बराबर; (180 − 40) ÷ 2 = 70; equilateral: तीनों कोण बराबर, हर एक 60।"
+     },
+     "notice": [
+      {
+       "en": "The fold line bisects the top angle and meets BC at its middle.",
+       "hi": "मोड़ की लाइन ऊपर के कोण को आधा करती है और BC के बीच में मिलती है।"
+      },
+      {
+       "en": "The two halves are congruent by SAS: AB = AC, ∠BAD = ∠CAD, AD is shared.",
+       "hi": "दोनों आधे SAS से congruent हैं: AB = AC, ∠BAD = ∠CAD, AD साझा है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "An isosceles triangle has a top angle of 40° between its equal sides. Find the base angles.",
+      "hi": "एक समद्विबाहु त्रिभुज में बराबर भुजाओं के बीच ऊपर का कोण 40° है। base angles निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The two base angles are equal; together they are 180° − 40° = 140°.",
+       "hi": "दोनों base angles बराबर हैं; मिलकर 180° − 40° = 140°।"
+      },
+      {
+       "en": "Each one is 140° ÷ 2 = 70°.",
+       "hi": "हर एक 140° ÷ 2 = 70°।"
+      }
+     ],
+     "answer": {
+      "en": "Each base angle is 70°. Check: 40 + 70 + 70 = 180.",
+      "hi": "हर base angle 70° है। जाँच: 40 + 70 + 70 = 180।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: each base angle of an isosceles triangle is 65°. Find the top angle.",
+       "hi": "अब तुम: एक समद्विबाहु त्रिभुज का हर base angle 65° है। ऊपर का कोण निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The two base angles together: 65° + 65° = 130°.",
+        "hi": "दोनों base angles मिलकर: 65° + 65° = 130°।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch01-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is the top angle?",
+        "hi": "ऊपर का कोण क्या है?"
+       },
+       "options": [
+        {
+         "en": "65°",
+         "hi": "65°"
+        },
+        {
+         "en": "50°",
+         "hi": "50°"
+        },
+        {
+         "en": "115°",
+         "hi": "115°"
+        },
+        {
+         "en": "130°",
+         "hi": "130°"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "Then all three would be 65°, adding to 195°.",
+         "hi": "तब तीनों 65° होते, जोड़ 195° होता।"
+        },
+        {
+         "en": "Right. 180° − 130° = 50°.",
+         "hi": "सही। 180° − 130° = 50°।"
+        },
+        {
+         "en": "That is 180° − 65°, using only one base angle.",
+         "hi": "यह 180° − 65° है, सिर्फ़ एक base angle लिया।"
+        },
+        {
+         "en": "130° is the two base angles together.",
+         "hi": "130° दोनों base angles का जोड़ है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch01-isosceles",
+     "before": {
+      "en": "Measure the sides and angles of a 6, 5, 5 triangle.",
+      "hi": "6, 5, 5 वाले त्रिभुज की भुजाएँ और कोण नापो।"
+     },
+     "after": {
+      "en": "The two angles opposite the 5 cm sides were equal (53.1° each), as the fold showed.",
+      "hi": "5 cm भुजाओं के सामने वाले दोनों कोण बराबर थे (हर एक 53.1°), जैसा मोड़ने से दिखा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch01-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In △PQR, PQ = PR and ∠Q = 48°. What is ∠P?",
+       "hi": "△PQR में PQ = PR और ∠Q = 48°। ∠P क्या है?"
+      },
+      "options": [
+       {
+        "en": "48°",
+        "hi": "48°"
+       },
+       {
+        "en": "132°",
+        "hi": "132°"
+       },
+       {
+        "en": "84°",
+        "hi": "84°"
+       },
+       {
+        "en": "66°",
+        "hi": "66°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "∠P is the top angle, between the equal sides; ∠R is the one equal to ∠Q.",
+        "hi": "∠P ऊपर का कोण है, बराबर भुजाओं के बीच; ∠Q के बराबर ∠R है।"
+       },
+       {
+        "en": "That is 180° − 48°, forgetting ∠R.",
+        "hi": "यह 180° − 48° है, ∠R भूल गए।"
+       },
+       {
+        "en": "Right. ∠R = ∠Q = 48°, so ∠P = 180° − 96° = 84°.",
+        "hi": "सही। ∠R = ∠Q = 48°, इसलिए ∠P = 180° − 96° = 84°।"
+       },
+       {
+        "en": "That splits 132° in two, but ∠P is not a base angle.",
+        "hi": "यह 132° का आधा है, पर ∠P, base angle नहीं है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Which two angles are opposite the equal sides PQ and PR?",
+      "hi": "बराबर भुजाओं PQ और PR के सामने कौन-से दो कोण हैं?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The equal angles of an isosceles triangle are always the ones at the bottom of the picture.",
+      "hi": "समद्विबाहु त्रिभुज के बराबर कोण हमेशा तस्वीर में नीचे वाले होते हैं।"
+     },
+     "right": {
+      "en": "The equal angles are the ones opposite the equal sides, wherever the triangle is turned.",
+      "hi": "बराबर कोण वे हैं जो बराबर भुजाओं के सामने हैं, त्रिभुज कैसे भी घुमा हो।"
+     },
+     "why": {
+      "en": "Find the two equal sides first, then look across from each of them.",
+      "hi": "पहले दो बराबर भुजाएँ ढूँढ़ो, फिर हर एक के सामने देखो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Isosceles: two equal sides, and the angles opposite them are equal.",
+       "hi": "समद्विबाहु: दो बराबर भुजाएँ, और उनके सामने के कोण बराबर।"
+      },
+      {
+       "en": "Proof: the fold line splits it into two triangles congruent by SAS.",
+       "hi": "साबित: मोड़ की लाइन इसे SAS से congruent दो त्रिभुजों में बाँटती है।"
+      },
+      {
+       "en": "Two equal angles also mean two equal sides.",
+       "hi": "दो बराबर कोण का मतलब भी दो बराबर भुजाएँ।"
+      },
+      {
+       "en": "Equilateral: every angle is 60°.",
+       "hi": "समबाहु: हर कोण 60°।"
+      },
+      {
+       "en": "Base angle = (180° − top angle) ÷ 2.",
+       "hi": "Base angle = (180° − ऊपर का कोण) ÷ 2।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "So how few measurements make two triangles exact twins? Three, if you choose them well: three sides (SSS), two sides and the angle between (SAS), two angles and a side (ASA or AAS), or, for right triangles, the hypotenuse and a side (RHS). Kabir copied all three sides of Tara's flag, so Kabir's flag is a perfect twin. Dev's idea of copying just the three angles gives the right shape, but the flag could come out bigger or smaller. And the fold that matched the equal angles of an isosceles triangle was SAS at work.",
+      "hi": "तो दो त्रिभुजों को पक्का जुड़वाँ बनाने के लिए कम से कम कितने माप चाहिए? तीन, अगर सही चुने जाएँ: तीनों भुजाएँ (SSS), दो भुजाएँ और बीच का कोण (SAS), दो कोण और एक भुजा (ASA या AAS), या समकोण त्रिभुजों में कर्ण और एक भुजा (RHS)। Kabir ने Tara के झंडे की तीनों भुजाएँ नक़ल कीं, इसलिए उसका झंडा पक्का जुड़वाँ है। Dev का सिर्फ़ तीनों कोण नक़ल करने वाला तरीक़ा आकार तो सही देगा, पर झंडा बड़ा या छोटा बन सकता है। और समद्विबाहु त्रिभुज के बराबर कोणों का मेल भी SAS का ही कमाल था।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch01-q048",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An isosceles triangle has …",
+       "hi": "समद्विबाहु त्रिभुज में होती हैं …"
+      },
+      "options": [
+       {
+        "en": "three different sides",
+        "hi": "तीन अलग भुजाएँ"
+       },
+       {
+        "en": "a right angle always",
+        "hi": "हमेशा एक समकोण"
+       },
+       {
+        "en": "no equal angles",
+        "hi": "कोई बराबर कोण नहीं"
+       },
+       {
+        "en": "at least two equal sides",
+        "hi": "कम से कम दो बराबर भुजाएँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is a scalene triangle.",
+        "hi": "वह विषमबाहु त्रिभुज है।"
+       },
+       {
+        "en": "It may or may not have one.",
+        "hi": "हो भी सकता है, नहीं भी।"
+       },
+       {
+        "en": "It has two equal angles.",
+        "hi": "इसके दो कोण बराबर होते हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q049",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Each angle of an equilateral triangle is …",
+       "hi": "समबाहु त्रिभुज का हर कोण होता है …"
+      },
+      "options": [
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "It depends on the side length",
+        "hi": "भुजा की लंबाई पर निर्भर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 180° ÷ 3.",
+        "hi": "सही। 180° ÷ 3।"
+       },
+       {
+        "en": "Three right angles would make 270°.",
+        "hi": "तीन समकोण 270° होते।"
+       },
+       {
+        "en": "3 × 45 = 135, not 180.",
+        "hi": "3 × 45 = 135, 180 नहीं।"
+       },
+       {
+        "en": "It is always 60°.",
+        "hi": "हमेशा 60° होता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "An isosceles triangle has top angle 100°. Each base angle is …",
+       "hi": "एक समद्विबाहु त्रिभुज का ऊपर का कोण 100° है। हर base angle है …"
+      },
+      "options": [
+       {
+        "en": "80°",
+        "hi": "80°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "80° is both base angles together.",
+        "hi": "80° दोनों base angles का जोड़ है।"
+       },
+       {
+        "en": "Right. (180° − 100°) ÷ 2 = 40°.",
+        "hi": "सही। (180° − 100°) ÷ 2 = 40°।"
+       },
+       {
+        "en": "That is 100 ÷ 2.",
+        "hi": "यह 100 ÷ 2 है।"
+       },
+       {
+        "en": "Three angles of 100° would be 300°.",
+        "hi": "तीन 100° के कोण 300° होते।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In △ABC, ∠B = ∠C = 55°. Which sides are equal?",
+       "hi": "△ABC में ∠B = ∠C = 55°। कौन-सी भुजाएँ बराबर हैं?"
+      },
+      "options": [
+       {
+        "en": "AB and BC",
+        "hi": "AB और BC"
+       },
+       {
+        "en": "BC and AC",
+        "hi": "BC और AC"
+       },
+       {
+        "en": "AB and AC",
+        "hi": "AB और AC"
+       },
+       {
+        "en": "All three sides",
+        "hi": "तीनों भुजाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "BC is opposite ∠A.",
+        "hi": "BC, ∠A के सामने है।"
+       },
+       {
+        "en": "BC is opposite ∠A.",
+        "hi": "BC, ∠A के सामने है।"
+       },
+       {
+        "en": "Right. AC is opposite ∠B and AB is opposite ∠C.",
+        "hi": "सही। AC, ∠B के सामने है और AB, ∠C के सामने।"
+       },
+       {
+        "en": "∠A = 70°, not 55°, so not all equal.",
+        "hi": "∠A = 70° है, 55° नहीं, इसलिए तीनों बराबर नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the fold proof, which rule shows △ABD ≅ △ACD?",
+       "hi": "मोड़ वाले सबूत में कौन-सा नियम दिखाता है कि △ABD ≅ △ACD?"
+      },
+      "options": [
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       },
+       {
+        "en": "SSA",
+        "hi": "SSA"
+       },
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "AAA is not a rule.",
+        "hi": "AAA नियम नहीं है।"
+       },
+       {
+        "en": "We did not use a right angle.",
+        "hi": "हमने समकोण नहीं लिया।"
+       },
+       {
+        "en": "SSA is not a rule.",
+        "hi": "SSA नियम नहीं है।"
+       },
+       {
+        "en": "Right. AB = AC, ∠BAD = ∠CAD, AD common.",
+        "hi": "सही। AB = AC, ∠BAD = ∠CAD, AD साझा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has angles 70°, 40°, 70°. What kind is it?",
+       "hi": "एक त्रिभुज के कोण 70°, 40°, 70° हैं। यह कैसा है?"
+      },
+      "options": [
+       {
+        "en": "Isosceles",
+        "hi": "समद्विबाहु"
+       },
+       {
+        "en": "Equilateral",
+        "hi": "समबाहु"
+       },
+       {
+        "en": "Right-angled",
+        "hi": "समकोण"
+       },
+       {
+        "en": "Scalene",
+        "hi": "विषमबाहु"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Two equal angles mean two equal sides.",
+        "hi": "सही। दो बराबर कोण, दो बराबर भुजाएँ।"
+       },
+       {
+        "en": "All angles would be 60°.",
+        "hi": "तब सारे कोण 60° होते।"
+       },
+       {
+        "en": "No angle is 90°.",
+        "hi": "कोई कोण 90° नहीं।"
+       },
+       {
+        "en": "Two sides are equal.",
+        "hi": "दो भुजाएँ बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Can an isosceles triangle have a base angle of 95°?",
+       "hi": "क्या किसी समद्विबाहु त्रिभुज का base angle 95° हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes, then the top angle is 85°",
+        "hi": "हाँ, तब ऊपर का कोण 85° होगा"
+       },
+       {
+        "en": "No: two angles of 95° already make 190°",
+        "hi": "नहीं: 95° के दो कोण ही 190° हो जाते हैं"
+       },
+       {
+        "en": "Yes, if the sides are long",
+        "hi": "हाँ, अगर भुजाएँ लंबी हों"
+       },
+       {
+        "en": "Only if it is equilateral",
+        "hi": "तभी, जब समबाहु हो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "95 + 95 + 85 = 275, far too much.",
+        "hi": "95 + 95 + 85 = 275, बहुत ज़्यादा।"
+       },
+       {
+        "en": "Right. That is more than 180°.",
+        "hi": "सही। यह 180° से ज़्यादा है।"
+       },
+       {
+        "en": "Length does not change the angle sum.",
+        "hi": "लंबाई से कोणों का जोड़ नहीं बदलता।"
+       },
+       {
+        "en": "Equilateral angles are all 60°.",
+        "hi": "समबाहु के सारे कोण 60° होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch01-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Aman says: \"Every equilateral triangle is also isosceles.\" Is that true?",
+       "hi": "Aman ने कहा: \"हर समबाहु त्रिभुज समद्विबाहु भी है।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: isosceles means exactly two equal sides",
+        "hi": "नहीं: समद्विबाहु का मतलब ठीक दो बराबर भुजाएँ"
+       },
+       {
+        "en": "No: their angles are different",
+        "hi": "नहीं: उनके कोण अलग हैं"
+       },
+       {
+        "en": "Yes: it has (at least) two equal sides",
+        "hi": "हाँ: इसकी (कम से कम) दो भुजाएँ बराबर हैं"
+       },
+       {
+        "en": "Only if it is large",
+        "hi": "तभी, जब बड़ा हो"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "We count \"at least two\", so equilateral triangles qualify.",
+        "hi": "हम \"कम से कम दो\" गिनते हैं, इसलिए समबाहु भी आता है।"
+       },
+       {
+        "en": "Every base-angle fact still holds at 60°.",
+        "hi": "base angle वाली हर बात 60° पर भी लागू है।"
+       },
+       {
+        "en": "Right. Isosceles needs two equal sides; equilateral has three.",
+        "hi": "सही। समद्विबाहु को दो बराबर भुजाएँ चाहिए; समबाहु में तीन हैं।"
+       },
+       {
+        "en": "Size has nothing to do with it.",
+        "hi": "साइज़ से इसका कोई लेना-देना नहीं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m2-ch01-q056",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "Two figures are congruent when …",
+     "hi": "दो आकृतियाँ congruent हैं जब …"
+    },
+    "options": [
+     {
+      "en": "they have the same area",
+      "hi": "उनका क्षेत्रफल बराबर हो"
+     },
+     {
+      "en": "they have the same shape",
+      "hi": "उनका आकार एक हो"
+     },
+     {
+      "en": "they are drawn next to each other",
+      "hi": "वे पास-पास बने हों"
+     },
+     {
+      "en": "one covers the other exactly after sliding, turning or flipping",
+      "hi": "खिसकाने, घुमाने या पलटने के बाद एक दूसरी को ठीक ढक ले"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "A 2 × 8 and a 4 × 4 rectangle both have area 16 but do not fit.",
+      "hi": "2 × 8 और 4 × 4 आयत दोनों का क्षेत्रफल 16 है, पर फ़िट नहीं होते।"
+     },
+     {
+      "en": "The size must match too.",
+      "hi": "साइज़ भी मिलना चाहिए।"
+     },
+     {
+      "en": "Position does not matter.",
+      "hi": "जगह मायने नहीं रखती।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q057",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "If △LMN ≅ △RST, which is true?",
+     "hi": "अगर △LMN ≅ △RST, तो क्या सही है?"
+    },
+    "options": [
+     {
+      "en": "MN = ST",
+      "hi": "MN = ST"
+     },
+     {
+      "en": "LM = ST",
+      "hi": "LM = ST"
+     },
+     {
+      "en": "∠L = ∠T",
+      "hi": "∠L = ∠T"
+     },
+     {
+      "en": "∠N = ∠S",
+      "hi": "∠N = ∠S"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. M ↔ S and N ↔ T.",
+      "hi": "सही। M ↔ S और N ↔ T।"
+     },
+     {
+      "en": "LM matches RS.",
+      "hi": "LM का मेल RS से है।"
+     },
+     {
+      "en": "∠L matches ∠R.",
+      "hi": "∠L का मेल ∠R से है।"
+     },
+     {
+      "en": "∠N matches ∠T.",
+      "hi": "∠N का मेल ∠T से है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "△ABC has AB = 3 cm, BC = 7 cm, CA = 6 cm; △DEF has DE = 6 cm, EF = 3 cm, FD = 7 cm. Which is correct?",
+     "hi": "△ABC में AB = 3 cm, BC = 7 cm, CA = 6 cm; △DEF में DE = 6 cm, EF = 3 cm, FD = 7 cm। कौन-सा सही है?"
+    },
+    "options": [
+     {
+      "en": "△ABC ≅ △DEF",
+      "hi": "△ABC ≅ △DEF"
+     },
+     {
+      "en": "△ABC ≅ △EFD",
+      "hi": "△ABC ≅ △EFD"
+     },
+     {
+      "en": "△ABC ≅ △FDE",
+      "hi": "△ABC ≅ △FDE"
+     },
+     {
+      "en": "They are not congruent",
+      "hi": "ये congruent नहीं हैं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "AB = 3 but DE = 6.",
+      "hi": "AB = 3, पर DE = 6।"
+     },
+     {
+      "en": "Right. AB = EF = 3, BC = FD = 7, CA = DE = 6.",
+      "hi": "सही। AB = EF = 3, BC = FD = 7, CA = DE = 6।"
+     },
+     {
+      "en": "AB would pair with FD = 7.",
+      "hi": "AB का जोड़ा FD = 7 से बनता।"
+     },
+     {
+      "en": "The three lengths are the same.",
+      "hi": "तीनों लंबाइयाँ वही हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q059",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which information is SAS?",
+     "hi": "कौन-सी जानकारी SAS है?"
+    },
+    "options": [
+     {
+      "en": "PQ, ∠R, QR",
+      "hi": "PQ, ∠R, QR"
+     },
+     {
+      "en": "∠P, PQ, ∠Q",
+      "hi": "∠P, PQ, ∠Q"
+     },
+     {
+      "en": "PQ, ∠Q, QR",
+      "hi": "PQ, ∠Q, QR"
+     },
+     {
+      "en": "PQ, QR, RP",
+      "hi": "PQ, QR, RP"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "∠R is not between PQ and QR.",
+      "hi": "∠R, PQ और QR के बीच नहीं है।"
+     },
+     {
+      "en": "That is ASA.",
+      "hi": "यह ASA है।"
+     },
+     {
+      "en": "Right. ∠Q lies between PQ and QR.",
+      "hi": "सही। ∠Q, PQ और QR के बीच है।"
+     },
+     {
+      "en": "That is SSS.",
+      "hi": "यह SSS है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "△ABC ≅ △PQR, ∠A = 35°, ∠B = 95°. What is ∠R?",
+     "hi": "△ABC ≅ △PQR, ∠A = 35°, ∠B = 95°। ∠R क्या है?"
+    },
+    "options": [
+     {
+      "en": "35°",
+      "hi": "35°"
+     },
+     {
+      "en": "95°",
+      "hi": "95°"
+     },
+     {
+      "en": "130°",
+      "hi": "130°"
+     },
+     {
+      "en": "50°",
+      "hi": "50°"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is ∠P.",
+      "hi": "यह ∠P है।"
+     },
+     {
+      "en": "That is ∠Q.",
+      "hi": "यह ∠Q है।"
+     },
+     {
+      "en": "That is ∠A + ∠B.",
+      "hi": "यह ∠A + ∠B है।"
+     },
+     {
+      "en": "Right. ∠C = 180° − 130° = 50°, and ∠R = ∠C.",
+      "hi": "सही। ∠C = 180° − 130° = 50°, और ∠R = ∠C।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q061",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "In RHS, \"H\" stands for …",
+     "hi": "RHS में \"H\" का मतलब है …"
+    },
+    "options": [
+     {
+      "en": "hypotenuse",
+      "hi": "कर्ण (hypotenuse)"
+     },
+     {
+      "en": "height",
+      "hi": "ऊँचाई"
+     },
+     {
+      "en": "half",
+      "hi": "आधा"
+     },
+     {
+      "en": "horizontal side",
+      "hi": "लेटी हुई भुजा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Not in this rule.",
+      "hi": "इस नियम में नहीं।"
+     },
+     {
+      "en": "No.",
+      "hi": "नहीं।"
+     },
+     {
+      "en": "Which side lies flat can change.",
+      "hi": "कौन-सी भुजा लेटी है, यह बदल सकता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q062",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which pair of figures is congruent?",
+     "hi": "कौन-सा जोड़ा congruent है?"
+    },
+    "options": [
+     {
+      "en": "A 3 cm square and a 3 cm × 4 cm rectangle",
+      "hi": "3 cm वर्ग और 3 cm × 4 cm आयत"
+     },
+     {
+      "en": "Two 50° angles",
+      "hi": "दो 50° कोण"
+     },
+     {
+      "en": "Circles of radius 2 cm and diameter 2 cm",
+      "hi": "2 cm त्रिज्या और 2 cm व्यास वाले वृत्त"
+     },
+     {
+      "en": "A triangle and its double-size copy",
+      "hi": "त्रिभुज और उसकी दोगुनी कॉपी"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The shapes differ.",
+      "hi": "आकार अलग हैं।"
+     },
+     {
+      "en": "Right. Equal measures.",
+      "hi": "सही। माप बराबर।"
+     },
+     {
+      "en": "Radii 2 cm and 1 cm.",
+      "hi": "त्रिज्याएँ 2 cm और 1 cm।"
+     },
+     {
+      "en": "Different sizes.",
+      "hi": "साइज़ अलग।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In an isosceles △XYZ with XY = XZ, ∠X = 70°. What is ∠Y?",
+     "hi": "समद्विबाहु △XYZ में XY = XZ, ∠X = 70°। ∠Y क्या है?"
+    },
+    "options": [
+     {
+      "en": "70°",
+      "hi": "70°"
+     },
+     {
+      "en": "110°",
+      "hi": "110°"
+     },
+     {
+      "en": "55°",
+      "hi": "55°"
+     },
+     {
+      "en": "35°",
+      "hi": "35°"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "∠Y equals ∠Z, not ∠X.",
+      "hi": "∠Y, ∠Z के बराबर है, ∠X के नहीं।"
+     },
+     {
+      "en": "110° is ∠Y + ∠Z.",
+      "hi": "110°, ∠Y + ∠Z है।"
+     },
+     {
+      "en": "Right. (180° − 70°) ÷ 2 = 55°.",
+      "hi": "सही। (180° − 70°) ÷ 2 = 55°।"
+     },
+     {
+      "en": "That is 70 ÷ 2.",
+      "hi": "यह 70 ÷ 2 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q064",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Kabir has AB = PQ, BC = QR and ∠C = ∠R. Diya says the triangles must be congruent. Who is right?",
+     "hi": "Kabir के पास AB = PQ, BC = QR और ∠C = ∠R है। Diya का कहना है कि त्रिभुज ज़रूर congruent हैं। कौन सही है?"
+    },
+    "options": [
+     {
+      "en": "Diya: it is SAS",
+      "hi": "Diya: यह SAS है"
+     },
+     {
+      "en": "Diya: it is SSS",
+      "hi": "Diya: यह SSS है"
+     },
+     {
+      "en": "Diya: any three equal parts are enough",
+      "hi": "Diya: कोई भी तीन बराबर भाग काफ़ी हैं"
+     },
+     {
+      "en": "Not certain: this is SSA, which can give two triangles",
+      "hi": "पक्का नहीं: यह SSA है, जिससे दो त्रिभुज बन सकते हैं"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "The angle between AB and BC is ∠B.",
+      "hi": "AB और BC के बीच का कोण ∠B है।"
+     },
+     {
+      "en": "Only two sides are given.",
+      "hi": "सिर्फ़ दो भुजाएँ दी हैं।"
+     },
+     {
+      "en": "AAA and SSA are three parts that do not work.",
+      "hi": "AAA और SSA तीन भाग हैं जो नहीं चलते।"
+     },
+     {
+      "en": "Right. ∠C is not between AB and BC.",
+      "hi": "सही। ∠C, AB और BC के बीच नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q065",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why are the three angles of an equilateral triangle equal?",
+     "hi": "समबाहु त्रिभुज के तीनों कोण बराबर क्यों होते हैं?"
+    },
+    "options": [
+     {
+      "en": "Each pair of equal sides makes the opposite angles equal",
+      "hi": "बराबर भुजाओं का हर जोड़ा सामने के कोण बराबर कर देता है"
+     },
+     {
+      "en": "Because it is drawn with a ruler",
+      "hi": "क्योंकि यह रूलर से बना है"
+     },
+     {
+      "en": "Because all triangles have equal angles",
+      "hi": "क्योंकि सब त्रिभुजों के कोण बराबर होते हैं"
+     },
+     {
+      "en": "Because 180 is even",
+      "hi": "क्योंकि 180 सम है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. ∠A = ∠B and ∠B = ∠C.",
+      "hi": "सही। ∠A = ∠B और ∠B = ∠C।"
+     },
+     {
+      "en": "Drawing tools are not the reason.",
+      "hi": "बनाने का औज़ार कारण नहीं है।"
+     },
+     {
+      "en": "Most triangles do not.",
+      "hi": "ज़्यादातर के नहीं होते।"
+     },
+     {
+      "en": "That has nothing to do with it.",
+      "hi": "इसका इससे कोई लेना-देना नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "△ABC and △DEF: ∠A = ∠D = 50°, ∠B = ∠E = 60°, AC = DF = 5 cm. Which rule shows congruence?",
+     "hi": "△ABC और △DEF: ∠A = ∠D = 50°, ∠B = ∠E = 60°, AC = DF = 5 cm। कौन-सा नियम congruence दिखाता है?"
+    },
+    "options": [
+     {
+      "en": "ASA with these exact parts",
+      "hi": "इन्हीं भागों से ASA"
+     },
+     {
+      "en": "AAS",
+      "hi": "AAS"
+     },
+     {
+      "en": "SAS",
+      "hi": "SAS"
+     },
+     {
+      "en": "None",
+      "hi": "कोई नहीं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "For ASA the side must be AB.",
+      "hi": "ASA के लिए भुजा AB होनी चाहिए।"
+     },
+     {
+      "en": "Right. AC is not between ∠A and ∠B.",
+      "hi": "सही। AC, ∠A और ∠B के बीच नहीं है।"
+     },
+     {
+      "en": "Only one side is given.",
+      "hi": "सिर्फ़ एक भुजा दी है।"
+     },
+     {
+      "en": "AAS works.",
+      "hi": "AAS चलता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q067",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Mira wants to check that two triangular tiles are identical without measuring every part. Which is the smallest set of checks that is always enough?",
+     "hi": "Mira को बिना हर भाग नापे जाँचना है कि त्रिभुज वाली दो टाइलें एक जैसी हैं। कौन-सी सबसे छोटी जाँच हमेशा काफ़ी है?"
+    },
+    "options": [
+     {
+      "en": "The three angles",
+      "hi": "तीनों कोण"
+     },
+     {
+      "en": "Two sides",
+      "hi": "दो भुजाएँ"
+     },
+     {
+      "en": "The three sides",
+      "hi": "तीनों भुजाएँ"
+     },
+     {
+      "en": "One side and one angle",
+      "hi": "एक भुजा और एक कोण"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "AAA does not fix size.",
+      "hi": "AAA साइज़ तय नहीं करता।"
+     },
+     {
+      "en": "Two sides leave the angle between them free.",
+      "hi": "दो भुजाएँ उनके बीच का कोण खुला छोड़ती हैं।"
+     },
+     {
+      "en": "Right. SSS needs only three measurements.",
+      "hi": "सही। SSS को सिर्फ़ तीन माप चाहिए।"
+     },
+     {
+      "en": "Far too little.",
+      "hi": "बहुत कम है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q068",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The perimeter of an equilateral triangle is 27 cm. Each side is …",
+     "hi": "एक समबाहु त्रिभुज की परिमाप 27 cm है। हर भुजा है …"
+    },
+    "options": [
+     {
+      "en": "13.5 cm",
+      "hi": "13.5 cm"
+     },
+     {
+      "en": "60 cm",
+      "hi": "60 cm"
+     },
+     {
+      "en": "27 cm",
+      "hi": "27 cm"
+     },
+     {
+      "en": "9 cm",
+      "hi": "9 cm"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is 27 ÷ 2.",
+      "hi": "यह 27 ÷ 2 है।"
+     },
+     {
+      "en": "60 is the angle in degrees.",
+      "hi": "60 कोण का माप है।"
+     },
+     {
+      "en": "That is all three sides together.",
+      "hi": "यह तीनों भुजाओं का जोड़ है।"
+     },
+     {
+      "en": "Right. 27 ÷ 3 = 9.",
+      "hi": "सही। 27 ÷ 3 = 9।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-q069",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which statement about AAA is right?",
+     "hi": "AAA के बारे में कौन-सी बात सही है?"
+    },
+    "options": [
+     {
+      "en": "It gives the same shape but not always the same size",
+      "hi": "इससे आकार वही आता है, पर साइज़ हमेशा नहीं"
+     },
+     {
+      "en": "It is the strongest congruence rule",
+      "hi": "यह सबसे मज़बूत नियम है"
+     },
+     {
+      "en": "It works only for right triangles",
+      "hi": "यह सिर्फ़ समकोण त्रिभुजों के लिए चलता है"
+     },
+     {
+      "en": "It needs one side as well, so it is AAS",
+      "hi": "इसे एक भुजा भी चाहिए, इसलिए यह AAS है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "It is not a congruence rule at all.",
+      "hi": "यह congruence का नियम है ही नहीं।"
+     },
+     {
+      "en": "It fails there too.",
+      "hi": "वहाँ भी नहीं चलता।"
+     },
+     {
+      "en": "AAA has no side; adding one makes a different rule.",
+      "hi": "AAA में कोई भुजा नहीं; भुजा जोड़ने से नियम बदल जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Riya makes a kite with sticks. AB = AD = 30 cm and CB = CD = 50 cm, with the stick AC across the middle.",
+     "hi": "Riya ने डंडियों से पतंग बनाई। AB = AD = 30 cm और CB = CD = 50 cm, और बीच में डंडी AC।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which rule shows △ABC ≅ △ADC?",
+       "hi": "कौन-सा नियम दिखाता है कि △ABC ≅ △ADC?"
+      },
+      "options": [
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       },
+       {
+        "en": "SSS",
+        "hi": "SSS"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       },
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No angle is given.",
+        "hi": "कोई कोण नहीं दिया।"
+       },
+       {
+        "en": "Right. AB = AD, CB = CD, AC is shared.",
+        "hi": "सही। AB = AD, CB = CD, AC साझा है।"
+       },
+       {
+        "en": "No right angle is given.",
+        "hi": "कोई समकोण नहीं दिया।"
+       },
+       {
+        "en": "AAA is not a rule.",
+        "hi": "AAA नियम नहीं है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "So which angle equals ∠ABC?",
+       "hi": "तो ∠ABC किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "∠BAD",
+        "hi": "∠BAD"
+       },
+       {
+        "en": "∠ACB",
+        "hi": "∠ACB"
+       },
+       {
+        "en": "∠ADC",
+        "hi": "∠ADC"
+       },
+       {
+        "en": "∠BCD",
+        "hi": "∠BCD"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the whole top angle.",
+        "hi": "यह ऊपर का पूरा कोण है।"
+       },
+       {
+        "en": "That matches ∠ACD.",
+        "hi": "इसका मेल ∠ACD से है।"
+       },
+       {
+        "en": "Right. B ↔ D.",
+        "hi": "सही। B ↔ D।"
+       },
+       {
+        "en": "That is the whole bottom angle.",
+        "hi": "यह नीचे का पूरा कोण है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the perimeter of the kite?",
+       "hi": "पतंग की परिमाप क्या है?"
+      },
+      "options": [
+       {
+        "en": "80 cm",
+        "hi": "80 cm"
+       },
+       {
+        "en": "130 cm",
+        "hi": "130 cm"
+       },
+       {
+        "en": "110 cm",
+        "hi": "110 cm"
+       },
+       {
+        "en": "160 cm",
+        "hi": "160 cm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is only two sticks.",
+        "hi": "यह सिर्फ़ दो डंडियाँ हैं।"
+       },
+       {
+        "en": "One 30 cm stick is missing.",
+        "hi": "एक 30 cm डंडी छूट गई।"
+       },
+       {
+        "en": "One 50 cm stick is missing.",
+        "hi": "एक 50 cm डंडी छूट गई।"
+       },
+       {
+        "en": "Right. 30 + 30 + 50 + 50 = 160.",
+        "hi": "सही। 30 + 30 + 50 + 50 = 160।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Ishaan is given AB = 8 cm, ∠B = 30° and AC = 5 cm and asked to draw △ABC.",
+     "hi": "Ishaan को AB = 8 cm, ∠B = 30° और AC = 5 cm देकर △ABC बनाने को कहा गया।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What kind of information is this?",
+       "hi": "यह किस तरह की जानकारी है?"
+      },
+      "options": [
+       {
+        "en": "SSA",
+        "hi": "SSA"
+       },
+       {
+        "en": "SAS",
+        "hi": "SAS"
+       },
+       {
+        "en": "ASA",
+        "hi": "ASA"
+       },
+       {
+        "en": "RHS",
+        "hi": "RHS"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. ∠B is not between AB and AC.",
+        "hi": "सही। ∠B, AB और AC के बीच नहीं है।"
+       },
+       {
+        "en": "The angle between AB and AC would be ∠A.",
+        "hi": "AB और AC के बीच का कोण ∠A होता।"
+       },
+       {
+        "en": "Only one angle.",
+        "hi": "सिर्फ़ एक कोण।"
+       },
+       {
+        "en": "No right angle.",
+        "hi": "कोई समकोण नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many different triangles can be drawn?",
+       "hi": "कितने अलग त्रिभुज बन सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "One",
+        "hi": "एक"
+       },
+       {
+        "en": "Two",
+        "hi": "दो"
+       },
+       {
+        "en": "None",
+        "hi": "एक भी नहीं"
+       },
+       {
+        "en": "Three",
+        "hi": "तीन"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "C can be at two places on the base.",
+        "hi": "C आधार पर दो जगह हो सकता है।"
+       },
+       {
+        "en": "Right. BC ≈ 3.9 cm or ≈ 9.9 cm.",
+        "hi": "सही। BC ≈ 3.9 cm या ≈ 9.9 cm।"
+       },
+       {
+        "en": "Two exist.",
+        "hi": "दो बनते हैं।"
+       },
+       {
+        "en": "A circle cuts a line at most twice.",
+        "hi": "वृत्त रेखा को ज़्यादा से ज़्यादा दो बार काटता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-c072",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A roof frame is an isosceles triangle PQR with PQ = PR = 4 m. The angle at the top, ∠P, is 120°.",
+     "hi": "छत का ढाँचा समद्विबाहु त्रिभुज PQR है, PQ = PR = 4 m। ऊपर का कोण ∠P, 120° है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is ∠Q?",
+       "hi": "∠Q क्या है?"
+      },
+      "options": [
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "60° is both base angles together.",
+        "hi": "60° दोनों base angles का जोड़ है।"
+       },
+       {
+        "en": "That is ∠P.",
+        "hi": "यह ∠P है।"
+       },
+       {
+        "en": "Right. (180° − 120°) ÷ 2 = 30°.",
+        "hi": "सही। (180° − 120°) ÷ 2 = 30°।"
+       },
+       {
+        "en": "45 + 45 + 120 = 210.",
+        "hi": "45 + 45 + 120 = 210।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "A beam from P to the middle M of QR splits the frame. Which rule shows △PQM ≅ △PRM?",
+       "hi": "P से QR के बीच M तक एक बीम ढाँचे को बाँटती है। कौन-सा नियम दिखाता है कि △PQM ≅ △PRM?"
+      },
+      "options": [
+       {
+        "en": "AAA",
+        "hi": "AAA"
+       },
+       {
+        "en": "SSA",
+        "hi": "SSA"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "SSS: PQ = PR, QM = RM, PM shared",
+        "hi": "SSS: PQ = PR, QM = RM, PM साझा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "AAA is not a rule.",
+        "hi": "AAA नियम नहीं है।"
+       },
+       {
+        "en": "SSA is not a rule.",
+        "hi": "SSA नियम नहीं है।"
+       },
+       {
+        "en": "SSS works.",
+        "hi": "SSS चलता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "In △ABC, AB = AC and ∠A = 50°. Find ∠B and ∠C, and give the reason.",
+     "hi": "△ABC में AB = AC और ∠A = 50°। ∠B और ∠C निकालो, और कारण बताओ।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "AB = AC, so the angles opposite them are equal: ∠B = ∠C. Then ∠B + ∠C = 180° − 50° = 130°, so ∠B = ∠C = 65°.",
+     "hi": "AB = AC, इसलिए इनके सामने के कोण बराबर हैं: ∠B = ∠C। फिर ∠B + ∠C = 180° − 50° = 130°, इसलिए ∠B = ∠C = 65°।"
+    },
+    "rubric": [
+     {
+      "en": "States ∠B = ∠C because they are opposite the equal sides.",
+      "hi": "लिखा कि ∠B = ∠C क्योंकि ये बराबर भुजाओं के सामने हैं।"
+     },
+     {
+      "en": "Uses the angle sum: 180° − 50° = 130°.",
+      "hi": "कोणों का जोड़ लगाया: 180° − 50° = 130°।"
+     },
+     {
+      "en": "Gets ∠B = ∠C = 65°.",
+      "hi": "∠B = ∠C = 65° निकाला।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-s074",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Dev says: \"Two triangles with angles 50°, 60° and 70° are always congruent.\" Give an example that shows Dev is wrong.",
+     "hi": "Dev ने कहा: \"50°, 60° और 70° कोण वाले दो त्रिभुज हमेशा congruent होते हैं।\" एक उदाहरण दो जिससे Dev ग़लत साबित हो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Draw a triangle with these angles, then draw another with the same angles but every side twice as long. Same angles, different sizes, so they are not congruent: AAA is not enough.",
+     "hi": "इन कोणों वाला एक त्रिभुज बनाओ, फिर उन्हीं कोणों वाला दूसरा जिसकी हर भुजा दोगुनी हो। कोण वही, साइज़ अलग, इसलिए congruent नहीं: AAA काफ़ी नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Gives two triangles with the same angles but different side lengths (for example, one an enlargement of the other).",
+      "hi": "वही कोण पर अलग भुजा वाले दो त्रिभुज बताए (जैसे एक, दूसरे का बड़ा रूप)।"
+     },
+     {
+      "en": "Concludes that equal angles do not make triangles congruent.",
+      "hi": "नतीजा लिखा कि बराबर कोणों से त्रिभुज congruent नहीं होते।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch01-s075",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "In △PQR and △XYZ, PQ = XY = 5 cm, ∠Q = ∠Y = 70° and QR = YZ = 8 cm. Name the rule, write the congruence, and say which angle equals ∠R.",
+     "hi": "△PQR और △XYZ में PQ = XY = 5 cm, ∠Q = ∠Y = 70° और QR = YZ = 8 cm। नियम का नाम बताओ, congruence लिखो, और बताओ ∠R किसके बराबर है।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "∠Q lies between PQ and QR, and ∠Y between XY and YZ, so SAS gives △PQR ≅ △XYZ. Then R ↔ Z, so ∠R = ∠Z.",
+     "hi": "∠Q, PQ और QR के बीच है, और ∠Y, XY और YZ के बीच, इसलिए SAS से △PQR ≅ △XYZ। फिर R ↔ Z, इसलिए ∠R = ∠Z।"
+    },
+    "rubric": [
+     {
+      "en": "Names SAS, noting the angle is between the two sides.",
+      "hi": "SAS बताया, यह ध्यान रखकर कि कोण दोनों भुजाओं के बीच है।"
+     },
+     {
+      "en": "Writes △PQR ≅ △XYZ in the right order.",
+      "hi": "△PQR ≅ △XYZ सही क्रम में लिखा।"
+     },
+     {
+      "en": "States ∠R = ∠Z.",
+      "hi": "लिखा ∠R = ∠Z।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp2"
+ }
+}

@@ -254,7 +254,9 @@
       const b = e.target.closest('[data-key]');
       if (!b || !root.contains(b) || b.disabled) return;
       const key = b.dataset.key;
-      if (!api.allowed(key)) { api.nudge(key); return; }
+      // A guided step names one side; once that card is chosen, the tap on its partner must go through too.
+      const partnerOk = (key.startsWith('right:') && S.selL != null && api.allowed('left:' + S.selL)) || (key.startsWith('left:') && S.selR != null && api.allowed('right:' + S.selR));
+      if (!api.allowed(key) && !partnerOk) { api.nudge(key); return; }
       if (key === 'check') {
         const left = n - total();
         if (!left) {
