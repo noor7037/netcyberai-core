@@ -32,8 +32,10 @@
   {
    "n": "12.4",
    "title": "Listening to opinions about adventure sports",
-   "labs": [],
-   "why_no_lab": "This is a listening task that needs the teacher's recording."
+   "labs": [
+    "c07-english-gepr1-ch12-opinions"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "12.5",
@@ -116,15 +118,15 @@
      "target": "event:accident",
      "expect": "placed:accident",
      "say": {
-      "en": "Tap the first event and place it on the timeline.",
-      "hi": "पहली घटना छुओ और उसे समयरेखा पर रखो।"
+      "en": "Tap the event that happened first. It goes into the first place on the timeline.",
+      "hi": "जो घटना सबसे पहले हुई, उसे छुओ। वह समयरेखा पर पहली जगह जाएगी।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which comes first: the Everest climb or the Padma Shri?",
-      "hi": "पहले क्या हुआ: एवरेस्ट की चढ़ाई या पद्मश्री?"
+      "en": "Which comes next: the Everest climb or the Padma Shri?",
+      "hi": "आगे क्या आता है: एवरेस्ट की चढ़ाई या पद्मश्री?"
      },
      "options": [
       {
@@ -151,18 +153,36 @@
     },
     {
      "kind": "do",
+     "target": "event:padma",
+     "expect": "placed:padma",
+     "say": {
+      "en": "The honour came after the climb. Place the Padma Shri.",
+      "hi": "सम्मान चढ़ाई के बाद मिला। पद्मश्री रखो।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "event:vinson",
+     "expect": "placed:vinson",
+     "say": {
+      "en": "Place the last event: Mount Vinson.",
+      "hi": "आख़िरी घटना रखो: माउंट विंसन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
      "expect": "ordered",
      "say": {
-      "en": "Place the rest so all events are in order.",
-      "hi": "बाक़ी भी रखो ताकि सारी घटनाएँ क्रम में हों।"
+      "en": "Press Check to see if the order is right.",
+      "hi": "क्रम सही है या नहीं, देखने के लिए Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A timeline shows how one event leads to the next. Arunima's accident in 2011 did not stop her. She trained, climbed Everest in 2013, was honoured in 2015 and kept climbing, reaching Mount Vinson in 2019. Her story shows will power and hard work.",
-      "hi": "समयरेखा दिखाती है कि एक घटना कैसे अगली तक ले जाती है। 2011 की दुर्घटना ने अरुणिमा को नहीं रोका। उसने प्रशिक्षण लिया, 2013 में एवरेस्ट चढ़ी, 2015 में सम्मानित हुई और चढ़ती रही, फिर 2019 में माउंट विंसन पहुँची। उसकी कहानी इच्छाशक्ति और मेहनत दिखाती है।"
+      "en": "A timeline shows how one event leads to the next. Arunima's accident in 2011 did not stop her. She trained, climbed Everest in 2013, was honoured in 2015 and kept climbing, reaching Mount Vinson in 2019. Time words such as \"after\", \"two years later\" and \"in 2019\" help a reader follow her journey.",
+      "hi": "समयरेखा दिखाती है कि एक घटना कैसे अगली तक ले जाती है। 2011 की दुर्घटना ने अरुणिमा को नहीं रोका। उसने ट्रेनिंग ली, 2013 में एवरेस्ट चढ़ी, 2015 में सम्मानित हुई और चढ़ती रही, फिर 2019 में माउंट विंसन पहुँची। \"after\", \"two years later\" और \"in 2019\" जैसे समय वाले शब्द पढ़ने वाले को उसका सफ़र समझने में मदद करते हैं।"
      }
     },
     {
@@ -188,10 +208,6 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "She made a vow in hospital to climb Everest with a prosthetic leg.",
-        "hi": "उसने अस्पताल में कृत्रिम पैर के साथ एवरेस्ट चढ़ने का संकल्प किया।"
-       },
        "wrong": [
         "",
         {
@@ -202,12 +218,16 @@
          "en": "Nothing is said about moving abroad.",
          "hi": "विदेश जाने की कोई बात नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "She made a vow in hospital to climb Everest with a prosthetic leg.",
+        "hi": "उसने अस्पताल में कृत्रिम पैर के साथ एवरेस्ट चढ़ने का संकल्प किया।"
+       }
       },
       {
        "q": {
         "en": "Who guided Arunima and gave her confidence?",
-        "hi": "अरुणिमा को किसने मार्गदर्शन और आत्मविश्वास दिया?"
+        "hi": "अरुणिमा को किसने रास्ता दिखाया और हिम्मत दी?"
        },
        "options": [
         {
@@ -216,7 +236,7 @@
         },
         {
          "en": "Her teacher at school",
-         "hi": "स्कूल के शिक्षक"
+         "hi": "स्कूल के टीचर"
         },
         {
          "en": "A film actor",
@@ -224,21 +244,21 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Bachendri Pal, the first Indian woman on Everest, said she had conquered the Everest within her.",
-        "hi": "बछेंद्री पाल, एवरेस्ट पर चढ़ने वाली पहली भारतीय महिला, ने कहा कि वह अपने भीतर का एवरेस्ट जीत चुकी है।"
-       },
        "wrong": [
         "",
         {
          "en": "A school teacher is not mentioned.",
-         "hi": "स्कूल के शिक्षक का ज़िक्र नहीं है।"
+         "hi": "स्कूल के टीचर का ज़िक्र नहीं है।"
         },
         {
          "en": "No film actor is mentioned.",
          "hi": "किसी फ़िल्म अभिनेता का ज़िक्र नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Bachendri Pal, the first Indian woman on Everest, said she had conquered the Everest within her.",
+        "hi": "बछेंद्री पाल, एवरेस्ट पर चढ़ने वाली पहली भारतीय महिला, ने कहा कि वह अपने भीतर का एवरेस्ट जीत चुकी है।"
+       }
       }
      ]
     },
@@ -246,7 +266,7 @@
      "kind": "explore",
      "say": {
       "en": "Think of a goal that looks very hard. What is the first small step you can take today?",
-      "hi": "कोई बहुत कठिन लक्ष्य सोचो। आज तुम पहला छोटा क़दम क्या ले सकते हो?"
+      "hi": "कोई बहुत मुश्किल लक्ष्य सोचो। आज तुम पहला छोटा क़दम क्या ले सकते हो?"
      }
     }
    ]
@@ -259,125 +279,85 @@
     "en": "Articles: a, an, the",
     "hi": "आर्टिकल: a, an, the"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "tag",
+    "mode": "fix",
     "lang": "en",
-    "tagset": [
-     "article",
-     "noun"
-    ],
     "items": [
      {
-      "id": "guide",
-      "sentence": "The guide led us through a thick forest",
-      "tags": [
-       "article",
-       "noun",
-       "",
-       "",
-       "",
-       "article",
-       "",
-       "noun"
-      ],
-      "rule": {
-       "en": "'The' points to one particular guide. 'A' is used for any one thick forest.",
-       "hi": "'The' किसी ख़ास गाइड की ओर इशारा करता है। 'A' किसी एक घने जंगल के लिए आता है।"
-      }
-     },
-     {
       "id": "hour",
-      "sentence": "An hour later a storm hit the camp",
-      "tags": [
-       "article",
-       "noun",
-       "",
-       "article",
-       "noun",
-       "",
-       "article",
-       "noun"
-      ],
+      "sentence": "We rested for a hour at the base camp.",
+      "answer": "We rested for an hour at the base camp.",
       "rule": {
-       "en": "'An' comes before a vowel sound: hour starts with the sound 'ow'. 'The' is used for the camp we know.",
-       "hi": "'An' स्वर-ध्वनि से पहले आता है: hour की शुरुआत 'ow' ध्वनि से है। 'The' हमारे जाने हुए कैंप के लिए आता है।"
+       "en": "'Hour' begins with a vowel sound (the h is silent), so it takes 'an'.",
+       "hi": "'Hour' स्वर की आवाज़ से शुरू होता है (h बोला नहीं जाता), इसलिए इसके साथ 'an' आता है।"
       }
      },
      {
-      "id": "peak",
-      "sentence": "She reached the top of a high peak",
-      "tags": [
-       "",
-       "",
-       "article",
-       "noun",
-       "",
-       "article",
-       "",
-       "noun"
-      ],
+      "id": "uni",
+      "sentence": "My sister studies at an university in Lucknow.",
+      "answer": "My sister studies at a university in Lucknow.",
       "rule": {
-       "en": "'The top' is one particular top. 'A high peak' is any one peak.",
-       "hi": "'The top' एक ख़ास शिखर-भाग है। 'A high peak' कोई भी एक ऊँची चोटी है।"
+       "en": "'University' begins with the sound 'yoo', a consonant sound, so it takes 'a'.",
+       "hi": "'University' 'यू' की आवाज़ से शुरू होता है, जो व्यंजन की आवाज़ है, इसलिए 'a' आता है।"
+      }
+     },
+     {
+      "id": "honest",
+      "sentence": "Our guide was a honest man.",
+      "answer": "Our guide was an honest man.",
+      "rule": {
+       "en": "In 'honest' the h is silent, so the word starts with a vowel sound and takes 'an'.",
+       "hi": "'Honest' में h बोला नहीं जाता, इसलिए शब्द स्वर की आवाज़ से शुरू होता है और 'an' आता है।"
+      }
+     },
+     {
+      "id": "sun",
+      "sentence": "We watched sun rise over the peaks.",
+      "answer": "We watched the sun rise over the peaks.",
+      "rule": {
+       "en": "There is only one sun, so we say 'the sun'.",
+       "hi": "सूरज एक ही है, इसलिए 'the sun' कहते हैं।"
       }
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:guide",
-     "expect": "tagged:guide",
-     "say": {
-      "en": "Tap the 'article' tag, then tap every article in the sentence.",
-      "hi": "'article' टैग छुओ, फिर वाक्य के हर आर्टिकल को छुओ।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which fits: '___ umbrella'?",
-      "hi": "कौन-सा ठीक है: '___ umbrella'?"
+      "en": "Which fits: '___ hour'?",
+      "hi": "कौन-सा ठीक है: '___ hour'?"
      },
      "options": [
       {
        "id": "an",
        "en": "an",
-       "hi": "an (एक (स्वर से पहले))"
+       "hi": "शब्द: an"
       },
       {
        "id": "a",
        "en": "a",
-       "hi": "a (एक)"
+       "hi": "शब्द: a"
       }
      ],
      "answer": "an"
     },
     {
      "kind": "do",
-     "target": "item:hour",
-     "expect": "tagged:hour",
+     "target": "answer",
+     "expect": "answered:right",
      "say": {
-      "en": "Tag the nouns and articles in the next sentence.",
-      "hi": "अगले वाक्य में संज्ञाएँ और आर्टिकल टैग करो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "item:peak",
-     "expect": "tagged:peak",
-     "say": {
-      "en": "Do the last sentence to finish.",
-      "hi": "पूरा करने के लिए आख़िरी वाक्य करो।"
+      "en": "The first sentence has one wrong article. Correct it and press Check.",
+      "hi": "पहले वाक्य में एक article ग़लत है। उसे ठीक करो और Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A, an and the are articles. 'A' and 'an' are for any one thing, and 'the' is for one particular thing. We use 'an' before a vowel sound, not just a vowel letter: an hour, a university. The choice follows how the word sounds.",
-      "hi": "a, an और the आर्टिकल हैं। 'A' और 'an' किसी भी एक चीज़ के लिए आते हैं, और 'the' किसी ख़ास चीज़ के लिए। 'An' स्वर-ध्वनि से पहले आता है, सिर्फ़ स्वर-अक्षर से नहीं: an hour, a university। चुनाव शब्द की ध्वनि से होता है।"
+      "en": "A, an and the are articles. 'A' and 'an' are for any one thing, and 'the' is for one particular thing or a thing there is only one of. We use 'an' before a vowel sound, not just a vowel letter: an hour, an honest man, but a university, a uniform. Say the word aloud and listen to its first sound.",
+      "hi": "a, an और the articles हैं। 'A' और 'an' किसी भी एक चीज़ के लिए आते हैं, और 'the' किसी ख़ास चीज़ के लिए या ऐसी चीज़ के लिए जो एक ही है। 'An' स्वर की आवाज़ से पहले आता है, सिर्फ़ स्वर वाले अक्षर से पहले नहीं: an hour, an honest man, पर a university, a uniform। शब्द ज़ोर से बोलो और उसकी पहली आवाज़ सुनो।"
      }
     },
     {
@@ -391,58 +371,54 @@
        "options": [
         {
          "en": "an hour",
-         "hi": "an hour (एक घंटा)"
+         "hi": "शब्द: an hour"
         },
         {
          "en": "a hour",
-         "hi": "a hour (ग़लत प्रयोग)"
+         "hi": "शब्द: a hour"
         },
         {
          "en": "an university",
-         "hi": "an university (ग़लत प्रयोग)"
+         "hi": "शब्द: an university"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Hour starts with a vowel sound, so we say an hour.",
-        "hi": "Hour की शुरुआत स्वर-ध्वनि से है, इसलिए an hour कहते हैं।"
-       },
        "wrong": [
         "",
         {
          "en": "'a hour' is wrong because hour begins with the sound 'ow', not 'h'.",
-         "hi": "'a hour' ग़लत है क्योंकि hour 'ow' ध्वनि से शुरू होता है, 'h' से नहीं।"
+         "hi": "'a hour' ग़लत है क्योंकि hour 'ऑ' की आवाज़ से शुरू होता है, 'ह' से नहीं।"
         },
         {
          "en": "University starts with the sound 'yoo', so it takes 'a'.",
-         "hi": "University 'यू' ध्वनि से शुरू होता है, इसलिए उसके साथ 'a' आता है।"
+         "hi": "University 'यू' की आवाज़ से शुरू होता है, इसलिए उसके साथ 'a' आता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Hour starts with a vowel sound, so we say an hour.",
+        "hi": "Hour स्वर की आवाज़ से शुरू होता है, इसलिए an hour कहते हैं।"
+       }
       },
       {
        "q": {
         "en": "Pick the right article: '___ Ganga is a sacred river.'",
-        "hi": "सही आर्टिकल चुनो: '___ Ganga is a sacred river.'"
+        "hi": "सही article चुनो: '___ Ganga is a sacred river.'"
        },
        "options": [
         {
          "en": "The",
-         "hi": "The (वह / यह)"
+         "hi": "शब्द: The"
         },
         {
          "en": "A",
-         "hi": "A (एक)"
+         "hi": "शब्द: A"
         },
         {
          "en": "An",
-         "hi": "An (एक (स्वर से पहले))"
+         "hi": "शब्द: An"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "There is only one Ganga, so we use 'the'.",
-        "hi": "गंगा एक ही है, इसलिए 'the' आता है।"
-       },
        "wrong": [
         "",
         {
@@ -451,17 +427,21 @@
         },
         {
          "en": "'An' is for a vowel sound, and Ganga starts with a consonant.",
-         "hi": "'An' स्वर-ध्वनि के लिए है, और Ganga व्यंजन से शुरू होता है।"
+         "hi": "'An' स्वर की आवाज़ के लिए है, और Ganga व्यंजन से शुरू होता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "There is only one Ganga, so we use 'the'.",
+        "hi": "गंगा एक ही है, इसलिए 'the' आता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at your bag. Say five sentences with a, an or the.",
-      "hi": "अपने बैग को देखो। a, an या the के साथ पाँच वाक्य बोलो।"
+      "en": "Fix the other three sentences. Then look at your bag and say five sentences with a, an or the.",
+      "hi": "बाक़ी तीन वाक्य ठीक करो। फिर अपने बैग को देखो और a, an या the के साथ पाँच वाक्य बोलो।"
      }
     }
    ]
@@ -469,7 +449,7 @@
   {
    "id": "c07-english-gepr1-ch12-word-forms",
    "topic": "12.3",
-   "template": "match",
+   "template": "langbox",
    "title": {
     "en": "Nouns and their adjectives",
     "hi": "संज्ञा और उसके विशेषण"
@@ -477,48 +457,96 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "lines",
-    "pairs": [
+    "mode": "sort",
+    "title": {
+     "en": "Nouns and their adjectives",
+     "hi": "संज्ञा और उसके विशेषण"
+    },
+    "ask": {
+     "en": "Read the adjective on the card. Tap the noun it comes from.",
+     "hi": "कार्ड का adjective पढ़ो। वो noun छुओ जिससे ये बना है।"
+    },
+    "bins": [
      {
       "id": "determination",
-      "left": {
+      "label": {
        "en": "determination",
        "hi": "संकल्प"
-      },
-      "right": {
-       "en": "determined",
-       "hi": "दृढ़"
-      },
-      "why": {
-       "en": "The adjective of 'determination' is 'determined'.",
-       "hi": "'संकल्प' का विशेषण 'दृढ़' है।"
       }
      },
      {
       "id": "success",
-      "left": {
+      "label": {
        "en": "success",
        "hi": "सफलता"
+      }
+     },
+     {
+      "id": "inspiration",
+      "label": {
+       "en": "inspiration",
+       "hi": "प्रेरणा"
+      }
+     },
+     {
+      "id": "relief",
+      "label": {
+       "en": "relief",
+       "hi": "राहत"
+      }
+     },
+     {
+      "id": "courage",
+      "label": {
+       "en": "courage",
+       "hi": "साहस"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "courage",
+      "text": {
+       "en": "courageous",
+       "hi": "साहसी"
       },
-      "right": {
+      "bin": "courage",
+      "why": {
+       "en": "The adjective of 'courage' is 'courageous'.",
+       "hi": "'साहस' का विशेषण 'साहसी' है।"
+      }
+     },
+     {
+      "id": "success",
+      "text": {
        "en": "successful",
        "hi": "सफल"
       },
+      "bin": "success",
       "why": {
        "en": "The adjective of 'success' is 'successful'.",
        "hi": "'सफलता' का विशेषण 'सफल' है।"
       }
      },
      {
-      "id": "inspiration",
-      "left": {
-       "en": "inspiration",
-       "hi": "प्रेरणा"
+      "id": "determination",
+      "text": {
+       "en": "determined",
+       "hi": "दृढ़"
       },
-      "right": {
+      "bin": "determination",
+      "why": {
+       "en": "The adjective of 'determination' is 'determined'.",
+       "hi": "'संकल्प' का विशेषण 'दृढ़' है।"
+      }
+     },
+     {
+      "id": "inspiration",
+      "text": {
        "en": "inspiring",
        "hi": "प्रेरक"
       },
+      "bin": "inspiration",
       "why": {
        "en": "The adjective of 'inspiration' is 'inspiring'.",
        "hi": "'प्रेरणा' का विशेषण 'प्रेरक' है।"
@@ -526,32 +554,14 @@
      },
      {
       "id": "relief",
-      "left": {
-       "en": "relief",
-       "hi": "राहत"
-      },
-      "right": {
+      "text": {
        "en": "relieved",
        "hi": "राहत पाया हुआ"
       },
+      "bin": "relief",
       "why": {
        "en": "The adjective of 'relief' is 'relieved'.",
        "hi": "'राहत' का विशेषण 'राहत पाया हुआ' है।"
-      }
-     },
-     {
-      "id": "courage",
-      "left": {
-       "en": "courage",
-       "hi": "साहस"
-      },
-      "right": {
-       "en": "courageous",
-       "hi": "साहसी"
-      },
-      "why": {
-       "en": "The adjective of 'courage' is 'courageous'.",
-       "hi": "'साहस' का विशेषण 'साहसी' है।"
       }
      }
     ]
@@ -559,11 +569,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:courage",
-     "expect": "matched:courage",
+     "target": "bin:courage",
+     "expect": "correct:courage",
      "say": {
-      "en": "Tap a noun on the left, then tap its adjective on the right.",
-      "hi": "बाईं ओर की संज्ञा छुओ, फिर दाईं ओर उसका विशेषण छुओ।"
+      "en": "Card 1 is on top. Read it and tap the box where it belongs.",
+      "hi": "कार्ड 1 सबसे ऊपर है। उसे पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -593,20 +603,38 @@
     },
     {
      "kind": "do",
-     "target": "left:success",
-     "expect": "matched:success",
+     "target": "bin:success",
+     "expect": "correct:success",
      "say": {
-      "en": "Match 'success'.",
-      "hi": "'success' को मिलाओ।"
+      "en": "Sort card 2 and check your guess.",
+      "hi": "कार्ड 2 रखो और अपना अंदाज़ा जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "bin:determination",
+     "expect": "correct:determination",
      "say": {
-      "en": "Match all the pairs, then press Check.",
-      "hi": "सारी जोड़ियाँ मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Card 3: read it and tap the box where it belongs.",
+      "hi": "कार्ड 3: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:inspiration",
+     "expect": "correct:inspiration",
+     "say": {
+      "en": "Card 4: read it and tap the box where it belongs.",
+      "hi": "कार्ड 4: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:relief",
+     "expect": "correct:relief",
+     "say": {
+      "en": "Card 5: read it and tap the box where it belongs.",
+      "hi": "कार्ड 5: पढ़ो और वो डिब्बा छुओ जहाँ वो जाता है।"
      }
     },
     {
@@ -698,6 +726,227 @@
      "say": {
       "en": "Use 'determined' and 'inspiring' in two sentences about a person you admire.",
       "hi": "जिस व्यक्ति की तुम प्रशंसा करते हो उसके बारे में 'determined' और 'inspiring' से दो वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-english-gepr1-ch12-opinions",
+   "topic": "12.4",
+   "template": "reader",
+   "title": {
+    "en": "Listen: opinions about adventure sports",
+    "hi": "सुनो: adventure sports पर राय"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "read-along",
+    "lang": "en",
+    "passage": {
+     "title": {
+      "en": "Is adventure sport for everyone?",
+      "hi": "क्या adventure sport सबके लिए है?"
+     },
+     "lines": [
+      "Riya: I think rock climbing is wonderful, because it makes me feel brave.",
+      "Kabir: In my opinion, river rafting is fun, but only with a trained guide.",
+      "Meher: I feel adventure sports can be risky, so safety gear must come first.",
+      "Arjun: I believe trekking is the best, because you see nature up close.",
+      "Zoya: I agree with Meher. With training and care, adventure can be for everyone."
+     ]
+    },
+    "words": [
+     {
+      "w": "opinion",
+      "meaning": {
+       "en": "What a person thinks or feels about something",
+       "hi": "किसी चीज़ के बारे में किसी की सोच या राय"
+      }
+     },
+     {
+      "w": "risky",
+      "meaning": {
+       "en": "Possibly dangerous",
+       "hi": "जिसमें ख़तरा हो सकता है"
+      }
+     },
+     {
+      "w": "gear",
+      "meaning": {
+       "en": "The special equipment for an activity, like a helmet and ropes",
+       "hi": "किसी काम का ख़ास सामान, जैसे हेलमेट और रस्सियाँ"
+      }
+     }
+    ],
+    "question": {
+     "q": {
+      "en": "Who says that safety must come first?",
+      "hi": "कौन कहता है कि सुरक्षा सबसे पहले है?"
+     },
+     "options": [
+      {
+       "en": "Meher",
+       "hi": "मेहर"
+      },
+      {
+       "en": "Riya",
+       "hi": "रिया"
+      },
+      {
+       "en": "Arjun",
+       "hi": "अर्जुन"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Meher says safety gear must come first, and Zoya agrees with her.",
+      "hi": "मेहर कहती है कि safety gear सबसे पहले है, और ज़ोया उससे सहमत है।"
+     }
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "play",
+     "expect": "played",
+     "say": {
+      "en": "Press Play and listen to five friends giving their opinions. Follow the highlighted words.",
+      "hi": "Play दबाओ और पाँच दोस्तों की राय सुनो। चमकते शब्दों के साथ पढ़ते जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:opinion",
+     "expect": "found:opinion",
+     "say": {
+      "en": "Tap the word \"opinion\" to see what it means.",
+      "hi": "\"opinion\" शब्द छुओ और उसका मतलब देखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which phrase shows that a speaker is giving an opinion, not a fact?",
+      "hi": "कौन-सा phrase दिखाता है कि बोलने वाला तथ्य नहीं, राय दे रहा है?"
+     },
+     "options": [
+      {
+       "id": "think",
+       "en": "\"I think...\"",
+       "hi": "वाक्य: \"I think...\""
+      },
+      {
+       "id": "is",
+       "en": "\"The river is long.\"",
+       "hi": "वाक्य: \"The river is long.\""
+      },
+      {
+       "id": "has",
+       "en": "\"A raft has oars.\"",
+       "hi": "वाक्य: \"A raft has oars.\""
+      }
+     ],
+     "answer": "think"
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about what you heard.",
+      "hi": "जो सुना, उसके बारे में सवाल का जवाब दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "When we listen to opinions, we listen for signal phrases: I think, I feel, I believe, in my opinion. A good opinion also gives a reason, often with \"because\". Listen for who agrees and who disagrees: Zoya agrees with Meher. Facts can be checked; opinions are what a person thinks.",
+      "hi": "राय सुनते समय हम ख़ास phrases पर ध्यान देते हैं: I think, I feel, I believe, in my opinion। अच्छी राय के साथ वजह भी होती है, अक्सर \"because\" के साथ। ध्यान से सुनो कि कौन सहमत है और कौन नहीं: ज़ोया, मेहर से सहमत है। तथ्य जाँचे जा सकते हैं; राय वह है जो कोई सोचता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What reason does Arjun give for liking trekking?",
+        "hi": "अर्जुन trekking पसंद करने की क्या वजह बताता है?"
+       },
+       "options": [
+        {
+         "en": "You see nature up close",
+         "hi": "प्रकृति को पास से देखते हो"
+        },
+        {
+         "en": "It is very fast",
+         "hi": "यह बहुत तेज़ है"
+        },
+        {
+         "en": "It needs no training",
+         "hi": "इसमें ट्रेनिंग नहीं चाहिए"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Arjun does not talk about speed.",
+         "hi": "अर्जुन रफ़्तार की बात नहीं करता।"
+        },
+        {
+         "en": "Nobody says that. Zoya even says training matters.",
+         "hi": "कोई ऐसा नहीं कहता। ज़ोया तो कहती है कि ट्रेनिंग ज़रूरी है।"
+        }
+       ],
+       "why": {
+        "en": "He says \"because you see nature up close\".",
+        "hi": "वह कहता है \"because you see nature up close\"।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which is a fact, not an opinion?",
+        "hi": "कौन-सा तथ्य है, राय नहीं?"
+       },
+       "options": [
+        {
+         "en": "A helmet protects the head.",
+         "hi": "वाक्य: A helmet protects the head."
+        },
+        {
+         "en": "Rafting is the most fun sport.",
+         "hi": "वाक्य: Rafting is the most fun sport."
+        },
+        {
+         "en": "Trekking is the best.",
+         "hi": "वाक्य: Trekking is the best."
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "\"Most fun\" is what someone feels. That is an opinion.",
+         "hi": "\"Most fun\" किसी की भावना है। यह राय है।"
+        },
+        {
+         "en": "\"The best\" is a personal view. That is an opinion.",
+         "hi": "\"The best\" निजी सोच है। यह राय है।"
+        }
+       ],
+       "why": {
+        "en": "A fact can be checked: a helmet does protect the head.",
+        "hi": "तथ्य जाँचा जा सकता है: हेलमेट सच में सिर बचाता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Listen again at slow speed. Then give your own opinion about one adventure sport, with \"I think\" and \"because\".",
+      "hi": "धीमी रफ़्तार पर फिर सुनो। फिर किसी एक adventure sport पर \"I think\" और \"because\" के साथ अपनी राय बोलो।"
      }
     }
    ]
