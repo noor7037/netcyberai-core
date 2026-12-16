@@ -1,0 +1,4810 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch06",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 6,
+ "title": {
+  "en": "Number Play",
+  "hi": "Number Play: संख्याओं का खेल"
+ },
+ "big_idea": {
+  "en": "Numbers carry hidden information: with simple reasoning about order, parity, totals, patterns and place value we can answer puzzles without long calculations.",
+  "hi": "संख्याएँ छिपी जानकारी रखती हैं: क्रम, सम-विषम, कुल, पैटर्न और स्थानीय मान के आसान तर्क से हम बिना लंबे हिसाब के पहेलियाँ हल कर सकते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Reason about what a sequence of numbers can and cannot be.",
+   "hi": "तर्क करना कि संख्याओं का कोई क्रम क्या हो सकता है और क्या नहीं।"
+  },
+  {
+   "en": "Use parity to decide whether sums and products are odd or even.",
+   "hi": "सम-विषम से तय करना कि योग और गुणनफल सम हैं या विषम।"
+  },
+  {
+   "en": "Find magic sums and continue the Virahanka sequence.",
+   "hi": "जादुई योग निकालना और विरहांक क्रम बढ़ाना।"
+  },
+  {
+   "en": "Solve letter puzzles using place value.",
+   "hi": "स्थानीय मान से अक्षर पहेलियाँ हल करना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "A puzzle book says: \"A + A + A = BA. Find A and B.\" There are no other clues, and each letter could be any digit from 0 to 9.",
+   "hi": "एक पहेली की किताब कहती है: \"A + A + A = BA। A और B निकालो।\" और कोई सुराग नहीं, और हर अक्षर 0 से 9 तक कोई भी अंक हो सकता है।"
+  },
+  "question": {
+   "en": "How can reasoning alone pin down hidden numbers?",
+   "hi": "सिर्फ़ तर्क से छिपी संख्याएँ पक्की कैसे हों?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Numbers tell us things",
+    "hi": "संख्याएँ हमें बातें बताती हैं"
+   },
+   "short": {
+    "en": "Taller in front",
+    "hi": "आगे के लंबे"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Work out the numbers children call when each counts the taller children in front.",
+     "hi": "जब हर बच्चा आगे के लंबे बच्चे गिने, तो बोली गई संख्याएँ निकालना।"
+    },
+    {
+     "en": "Reason about which sequences of calls are possible and what they tell us.",
+     "hi": "तर्क करना कि बोली संख्याओं के कौन-से क्रम मुमकिन हैं और वो क्या बताते हैं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "sequence",
+     "hi": "क्रम",
+     "gloss": {
+      "en": "numbers written in order, one after another",
+      "hi": "एक के बाद एक, क्रम से लिखी संख्याएँ"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch06-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: in the list 3, 8, 5, how many numbers before 5 are bigger than 5?",
+       "hi": "Class 6 से: सूची 3, 8, 5 में 5 से पहले कितनी संख्याएँ 5 से बड़ी हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: only 8.",
+        "hi": "सही: सिर्फ़ 8।"
+       },
+       {
+        "en": "3 is smaller than 5.",
+        "hi": "3, 5 से छोटा है।"
+       },
+       {
+        "en": "8 is bigger than 5.",
+        "hi": "8, 5 से बड़ा है।"
+       },
+       {
+        "en": "Only two numbers come before 5.",
+        "hi": "5 से पहले सिर्फ़ दो संख्याएँ हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, comparing numbers",
+      "hi": "Class 6, संख्याओं की तुलना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Five children stand in a line for the morning assembly. The teacher asks each one to call out how many children in front of them are taller. The calls are 0, 0, 2, 0, 2.",
+      "hi": "सुबह की सभा में पाँच बच्चे लाइन में खड़े हैं। टीचर हर एक से बोलने को कहती हैं कि उसके आगे कितने बच्चे उससे लंबे हैं। बोली गई संख्याएँ हैं 0, 0, 2, 0, 2।"
+     },
+     "question": {
+      "en": "Without seeing the children, what can we tell from these numbers?",
+      "hi": "बच्चों को देखे बिना, इन संख्याओं से क्या पता चल सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "What the calls can and cannot be",
+      "hi": "संख्याएँ क्या हो सकती हैं और क्या नहीं"
+     },
+     "plain": {
+      "en": "Each child counts only the taller children ahead. The first child has nobody ahead, so always says 0. The second child can say 0 or 1, the third 0, 1 or 2, and so on. A child who says 0 is taller than everyone in front.",
+      "hi": "हर बच्चा सिर्फ़ आगे के लंबे बच्चे गिनता है। पहले बच्चे के आगे कोई नहीं, तो वह हमेशा 0 बोलता है। दूसरा 0 या 1 बोल सकता है, तीसरा 0, 1 या 2, और ऐसे ही। जो बच्चा 0 बोले, वह आगे के सब बच्चों से लंबा है।"
+     },
+     "body": [
+      {
+       "en": "The tallest child always says 0, wherever they stand.",
+       "hi": "सबसे लंबा बच्चा हमेशा 0 बोलता है, चाहे जहाँ खड़ा हो।"
+      },
+      {
+       "en": "A sequence like 0, 1, 3 is impossible: the third child has only 2 children in front.",
+       "hi": "0, 1, 3 जैसा क्रम मुमकिन नहीं: तीसरे बच्चे के आगे सिर्फ़ 2 बच्चे हैं।"
+      },
+      {
+       "en": "If the calls are 0, 1, 2, 3, 4, each child is shorter than everyone ahead: the line goes from tallest to shortest.",
+       "hi": "अगर संख्याएँ 0, 1, 2, 3, 4 हों, तो हर बच्चा आगे वालों से छोटा है: लाइन सबसे लंबे से सबसे छोटे तक है।"
+      }
+     ],
+     "board": {
+      "en": "The k-th child in line can call any number from 0 to k − 1; the first child and the tallest child call 0.",
+      "hi": "लाइन का k-वाँ बच्चा 0 से k − 1 तक कोई भी संख्या बोल सकता है; पहला और सबसे लंबा बच्चा 0 बोलते हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting the taller children in front",
+      "hi": "आगे के लंबे बच्चे गिनना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m6as0{animation:m6aq0 6s ease-in-out infinite}@keyframes m6aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m6as1{animation:m6aq1 6s ease-in-out infinite}@keyframes m6aq1{0%,19%{opacity:0.18}25%,100%{opacity:1}}.m6as2{animation:m6aq2 6s ease-in-out infinite}@keyframes m6aq2{0%,33%{opacity:0.18}39%,100%{opacity:1}}.m6as3{animation:m6aq3 6s ease-in-out infinite}@keyframes m6aq3{0%,47%{opacity:0.18}53%,100%{opacity:1}}.m6as4{animation:m6aq4 6s ease-in-out infinite}@keyframes m6aq4{0%,61%{opacity:0.18}67%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><path d=\"M14 196h332\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text data-t=\"k2\" x=\"24\" y=\"186\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"46\" y=\"112.0\" width=\"40\" height=\"84.0\" rx=\"5\" fill=\"#0369A1\" fill-opacity=\".85\"/><text data-t=\"k3\" x=\"66\" y=\"214\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"66\" y=\"130\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">140</text><g class=\"m6as0\"><circle cx=\"66\" cy=\"78.0\" r=\"13\" fill=\"#E8702A\"/></g><text x=\"66\" y=\"83\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6as0\">0</text><rect x=\"108\" y=\"91.0\" width=\"40\" height=\"105.0\" rx=\"5\" fill=\"#0369A1\" fill-opacity=\".85\"/><text data-t=\"k6\" x=\"128\" y=\"214\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"128\" y=\"109\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">150</text><g class=\"m6as1\"><circle cx=\"128\" cy=\"57.0\" r=\"13\" fill=\"#E8702A\"/></g><text x=\"128\" y=\"62\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6as1\">0</text><rect x=\"170\" y=\"122.5\" width=\"40\" height=\"73.5\" rx=\"5\" fill=\"#0F766E\" fill-opacity=\".85\"/><text data-t=\"k9\" x=\"190\" y=\"214\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"190\" y=\"140.5\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">135</text><g class=\"m6as2\"><circle cx=\"190\" cy=\"88.5\" r=\"13\" fill=\"#E8702A\"/></g><text x=\"190\" y=\"93.5\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6as2\">2</text><rect x=\"232\" y=\"80.5\" width=\"40\" height=\"115.5\" rx=\"5\" fill=\"#0369A1\" fill-opacity=\".85\"/><text data-t=\"k12\" x=\"252\" y=\"214\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"252\" y=\"98.5\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">155</text><g class=\"m6as3\"><circle cx=\"252\" cy=\"46.5\" r=\"13\" fill=\"#E8702A\"/></g><text x=\"252\" y=\"51.5\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6as3\">0</text><rect x=\"294\" y=\"101.5\" width=\"40\" height=\"94.5\" rx=\"5\" fill=\"#0F766E\" fill-opacity=\".85\"/><text data-t=\"k15\" x=\"314\" y=\"214\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"314\" y=\"119.5\" font-size=\"11\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">145</text><g class=\"m6as4\"><circle cx=\"314\" cy=\"67.5\" r=\"13\" fill=\"#E8702A\"/></g><text x=\"314\" y=\"72.5\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6as4\">2</text><rect x=\"12\" y=\"228\" width=\"336\" height=\"64\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k18\" x=\"180\" y=\"250\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k19\" x=\"180\" y=\"274\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Each child calls out: how many taller in front?",
+       "hi": "हर बच्चा बोलता है: आगे कितने लंबे हैं?"
+      },
+      "k2": {
+       "en": "front",
+       "hi": "आगे"
+      },
+      "k3": {
+       "en": "Riya",
+       "hi": "Riya"
+      },
+      "k6": {
+       "en": "Kabir",
+       "hi": "Kabir"
+      },
+      "k9": {
+       "en": "Tara",
+       "hi": "Tara"
+      },
+      "k12": {
+       "en": "Dev",
+       "hi": "Dev"
+      },
+      "k15": {
+       "en": "Meher",
+       "hi": "Meher"
+      },
+      "k18": {
+       "en": "the sequence of calls: 0, 0, 2, 0, 2",
+       "hi": "बोली गई संख्याओं का क्रम (sequence): 0, 0, 2, 0, 2"
+      },
+      "k19": {
+       "en": "first child: always 0; the tallest: also 0",
+       "hi": "पहला बच्चा: हमेशा 0; सबसे लंबा: भी 0"
+      }
+     },
+     "caption": {
+      "en": "Each child counts the taller children ahead of them. Riya and Kabir say 0, Tara has two taller ahead (Riya and Kabir), Dev is the tallest so far and says 0, and Meher has Kabir and Dev ahead: 2.",
+      "hi": "हर बच्चा अपने आगे के लंबे बच्चे गिनता है। रिया और कबीर 0 बोलते हैं, तारा के आगे दो लंबे हैं (रिया और कबीर), देव अब तक का सबसे लंबा है और 0 बोलता है, और मेहर के आगे कबीर और देव हैं: 2।"
+     },
+     "alt": {
+      "en": "Five bars stand in a line from the front: Riya 140 cm, Kabir 150, Tara 135, Dev 155 and Meher 145. Above each bar an orange circle appears one after another with the number that child calls: 0, 0, 2, 0, 2. Blue bars are children who call 0. A box: the sequence of calls is 0, 0, 2, 0, 2; the first child always says 0, and so does the tallest.",
+      "hi": "आगे से एक लाइन में पाँच पट्टियाँ: रिया 140 cm, कबीर 150, तारा 135, देव 155 और मेहर 145। हर पट्टी के ऊपर एक-एक करके नारंगी गोला आता है, जिसमें उस बच्चे की बोली संख्या है: 0, 0, 2, 0, 2। नीली पट्टियाँ वो बच्चे हैं जो 0 बोलते हैं। बॉक्स: बोली संख्याओं का क्रम 0, 0, 2, 0, 2; पहला बच्चा हमेशा 0 बोलता है, और सबसे लंबा भी।"
+     },
+     "notice": [
+      {
+       "en": "A child can count only those in front, so the 3rd child says at most 2.",
+       "hi": "बच्चा सिर्फ़ आगे वालों को गिन सकता है, तो तीसरा बच्चा ज़्यादा-से-ज़्यादा 2 बोलता है।"
+      },
+      {
+       "en": "The calls let us work backwards to facts about the heights.",
+       "hi": "बोली गई संख्याओं से उलटा चलकर लंबाई के बारे में पता लगा सकते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Heights from the front: Riya 140 cm, Kabir 150 cm, Tara 135 cm, Dev 155 cm, Meher 145 cm. Find the calls.",
+      "hi": "आगे से लंबाई: रिया 140 cm, कबीर 150 cm, तारा 135 cm, देव 155 cm, मेहर 145 cm। बोली संख्याएँ निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Riya: nobody ahead, 0. Kabir: Riya is shorter, 0.",
+       "hi": "रिया: आगे कोई नहीं, 0। कबीर: रिया छोटी है, 0।"
+      },
+      {
+       "en": "Tara (135): Riya and Kabir are taller, 2. Dev (155): nobody ahead is taller, 0.",
+       "hi": "तारा (135): रिया और कबीर लंबे हैं, 2। देव (155): आगे कोई लंबा नहीं, 0।"
+      },
+      {
+       "en": "Meher (145): Kabir and Dev are taller, 2.",
+       "hi": "मेहर (145): कबीर और देव लंबे हैं, 2।"
+      }
+     ],
+     "answer": {
+      "en": "0, 0, 2, 0, 2.",
+      "hi": "0, 0, 2, 0, 2।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Four children call 0, 1, 1, ?. The fourth child is the shortest of all. What does the fourth child call?",
+       "hi": "चार बच्चे 0, 1, 1, ? बोलते हैं। चौथा बच्चा सबसे छोटा है। चौथा क्या बोलता है?"
+      },
+      "shown": [
+       {
+        "en": "The shortest child is shorter than everyone ahead.",
+        "hi": "सबसे छोटा बच्चा आगे के सब बच्चों से छोटा है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch06-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the fourth call is…",
+        "hi": "तो चौथी संख्या है…"
+       },
+       "options": [
+        {
+         "en": "0",
+         "hi": "0"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "1",
+         "hi": "1"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That would mean the tallest so far.",
+         "hi": "इसका मतलब अब तक का सबसे लंबा होता।"
+        },
+        {
+         "en": "Right. All 3 children ahead are taller.",
+         "hi": "सही। आगे के तीनों बच्चे लंबे हैं।"
+        },
+        {
+         "en": "Everyone ahead is taller.",
+         "hi": "आगे वाले सब लंबे हैं।"
+        },
+        {
+         "en": "Only 3 children are ahead.",
+         "hi": "आगे सिर्फ़ 3 बच्चे हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch06-taller",
+     "before": {
+      "en": "Children stand in a line and each calls out how many taller children are in front. One card at a time, tap the call. For each child, ask: who is in front?",
+      "hi": "बच्चे एक पंक्ति में खड़े हैं और हर बच्चा बताता है कि अपने आगे कितने लंबे बच्चे हैं। एक-एक कार्ड लेकर बोली संख्या छुओ। हर बच्चे के लिए पूछो: आगे कौन है?"
+     },
+     "after": {
+      "en": "The first child always called 0, and so did a child taller than everyone in front. The calls tell us about the order of heights.",
+      "hi": "पहला बच्चा हमेशा 0 बोला, और वह बच्चा भी जिसकी लंबाई आगे के सबसे ज़्यादा थी। ये संख्याएँ लंबाइयों के क्रम के बारे में बताती हैं।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch06-q003",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which sequence of calls is impossible for 4 children?",
+       "hi": "4 बच्चों के लिए बोली संख्याओं का कौन-सा क्रम नामुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "0, 1, 2, 3",
+        "hi": "0, 1, 2, 3"
+       },
+       {
+        "en": "0, 0, 0, 0",
+        "hi": "0, 0, 0, 0"
+       },
+       {
+        "en": "0, 2, 1, 0",
+        "hi": "0, 2, 1, 0"
+       },
+       {
+        "en": "0, 1, 0, 2",
+        "hi": "0, 1, 0, 2"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Possible: tallest to shortest.",
+        "hi": "मुमकिन: सबसे लंबे से सबसे छोटे।"
+       },
+       {
+        "en": "Possible: shortest to tallest.",
+        "hi": "मुमकिन: सबसे छोटे से सबसे लंबे।"
+       },
+       {
+        "en": "Right: the second child has only 1 child ahead.",
+        "hi": "सही: दूसरे बच्चे के आगे सिर्फ़ 1 बच्चा है।"
+       },
+       {
+        "en": "Possible.",
+        "hi": "मुमकिन।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The k-th child can call at most k − 1.",
+      "hi": "k-वाँ बच्चा ज़्यादा-से-ज़्यादा k − 1 बोल सकता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A child who calls 0 must be the tallest in the line.",
+      "hi": "जो बच्चा 0 बोले, वह लाइन में सबसे लंबा होगा।"
+     },
+     "right": {
+      "en": "A child who calls 0 is taller than everyone in front, not necessarily everyone behind.",
+      "hi": "0 बोलने वाला आगे के सब बच्चों से लंबा है, पीछे वालों से ज़रूरी नहीं।"
+     },
+     "why": {
+      "en": "Riya calls 0 but Kabir, behind her, is taller.",
+      "hi": "रिया 0 बोलती है पर उसके पीछे वाला कबीर लंबा है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The first child always calls 0.",
+       "hi": "पहला बच्चा हमेशा 0 बोलता है।"
+      },
+      {
+       "en": "The k-th child calls a number from 0 to k − 1.",
+       "hi": "k-वाँ बच्चा 0 से k − 1 तक संख्या बोलता है।"
+      },
+      {
+       "en": "A call of 0 means taller than everyone ahead.",
+       "hi": "0 का मतलब आगे के सब से लंबा।"
+      },
+      {
+       "en": "The tallest child always calls 0.",
+       "hi": "सबसे लंबा बच्चा हमेशा 0 बोलता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "From 0, 0, 2, 0, 2 we know: children 1, 2 and 4 are each taller than everyone ahead of them, so child 4 is the tallest of the first four; child 3 is shorter than both before; child 5 has exactly two taller children ahead.",
+      "hi": "0, 0, 2, 0, 2 से पता चलता है: बच्चे 1, 2 और 4 अपने आगे के सब से लंबे हैं, तो पहले चार में बच्चा 4 सबसे लंबा है; बच्चा 3 अपने पहले के दोनों से छोटा है; बच्चे 5 के आगे ठीक दो लंबे बच्चे हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch06-q004",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What does the first child in line always call?",
+       "hi": "लाइन का पहला बच्चा हमेशा क्या बोलता है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "Their height",
+        "hi": "Their height"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "No one is ahead to be taller.",
+        "hi": "आगे लंबा होने के लिए कोई नहीं।"
+       },
+       {
+        "en": "They count children, not centimetres.",
+        "hi": "वो बच्चे गिनते हैं, सेंटीमीटर नहीं।"
+       },
+       {
+        "en": "Nobody is ahead.",
+        "hi": "आगे कोई नहीं।"
+       },
+       {
+        "en": "Right. Nobody is ahead.",
+        "hi": "सही। आगे कोई नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the biggest number the 6th child can call?",
+       "hi": "6वाँ बच्चा सबसे बड़ी कौन-सी संख्या बोल सकता है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 5 children are ahead.",
+        "hi": "सही। आगे 5 बच्चे हैं।"
+       },
+       {
+        "en": "Only 5 are ahead.",
+        "hi": "आगे सिर्फ़ 5 हैं।"
+       },
+       {
+        "en": "That is the smallest.",
+        "hi": "यह सबसे छोटी है।"
+       },
+       {
+        "en": "They could all be taller.",
+        "hi": "वो सब लंबे हो सकते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Heights from the front: 130, 145, 140 cm. What are the calls?",
+       "hi": "आगे से लंबाई: 130, 145, 140 cm। बोली संख्याएँ क्या हैं?"
+      },
+      "options": [
+       {
+        "en": "0, 1, 2",
+        "hi": "0, 1, 2"
+       },
+       {
+        "en": "0, 0, 1",
+        "hi": "0, 0, 1"
+       },
+       {
+        "en": "0, 0, 2",
+        "hi": "0, 0, 2"
+       },
+       {
+        "en": "1, 0, 1",
+        "hi": "1, 0, 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "145 is taller than 130.",
+        "hi": "145, 130 से लंबा है।"
+       },
+       {
+        "en": "Right. 140 has only 145 taller ahead.",
+        "hi": "सही। 140 के आगे सिर्फ़ 145 लंबा है।"
+       },
+       {
+        "en": "130 is shorter than 140.",
+        "hi": "130, 140 से छोटा है।"
+       },
+       {
+        "en": "The first always calls 0.",
+        "hi": "पहला हमेशा 0 बोलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q007",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Calls 0, 0, 0, 0, 0. How are the children lined up?",
+       "hi": "बोली संख्याएँ 0, 0, 0, 0, 0। बच्चे कैसे खड़े हैं?"
+      },
+      "options": [
+       {
+        "en": "Tallest at the front",
+        "hi": "आगे सबसे लंबा"
+       },
+       {
+        "en": "Tallest in the middle",
+        "hi": "सबसे लंबा बीच में"
+       },
+       {
+        "en": "Shortest at the front, tallest at the back",
+        "hi": "आगे सबसे छोटा, पीछे सबसे लंबा"
+       },
+       {
+        "en": "In any order",
+        "hi": "किसी भी क्रम में"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Then the others would call more than 0.",
+        "hi": "तब बाक़ी 0 से ज़्यादा बोलते।"
+       },
+       {
+        "en": "Then the children behind would call more than 0.",
+        "hi": "तब पीछे वाले 0 से ज़्यादा बोलते।"
+       },
+       {
+        "en": "Right: each is taller than all ahead.",
+        "hi": "सही: हर एक आगे वालों से लंबा।"
+       },
+       {
+        "en": "The calls fix the order.",
+        "hi": "संख्याएँ क्रम तय करती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Five children are lined up from tallest to shortest. What does the last child call?",
+       "hi": "पाँच बच्चे सबसे लंबे से सबसे छोटे तक खड़े हैं। आख़िरी बच्चा क्या बोलता है?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "They are the shortest.",
+        "hi": "वो सबसे छोटे हैं।"
+       },
+       {
+        "en": "Only 4 are ahead.",
+        "hi": "आगे सिर्फ़ 4 हैं।"
+       },
+       {
+        "en": "All ahead are taller.",
+        "hi": "आगे वाले सब लंबे हैं।"
+       },
+       {
+        "en": "Right. All 4 ahead are taller.",
+        "hi": "सही। आगे के चारों लंबे हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which sequence is impossible for 3 children?",
+       "hi": "3 बच्चों के लिए कौन-सा क्रम नामुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "1, 0, 0",
+        "hi": "1, 0, 0"
+       },
+       {
+        "en": "0, 1, 1",
+        "hi": "0, 1, 1"
+       },
+       {
+        "en": "0, 0, 2",
+        "hi": "0, 0, 2"
+       },
+       {
+        "en": "0, 1, 0",
+        "hi": "0, 1, 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the first must call 0.",
+        "hi": "सही: पहले को 0 बोलना होगा।"
+       },
+       {
+        "en": "Possible.",
+        "hi": "मुमकिन।"
+       },
+       {
+        "en": "Possible.",
+        "hi": "मुमकिन।"
+       },
+       {
+        "en": "Possible.",
+        "hi": "मुमकिन।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Calls 0, 1, 0, 3. What do we know about child 4?",
+       "hi": "बोली संख्याएँ 0, 1, 0, 3। बच्चे 4 के बारे में क्या पता है?"
+      },
+      "options": [
+       {
+        "en": "Child 4 is the tallest",
+        "hi": "बच्चा 4 सबसे लंबा है"
+       },
+       {
+        "en": "Child 4 is the shortest of all four",
+        "hi": "बच्चा 4 चारों में सबसे छोटा है"
+       },
+       {
+        "en": "Child 4 is taller than child 1",
+        "hi": "बच्चा 4, बच्चे 1 से लंबा है"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Then they would call 0.",
+        "hi": "तब वो 0 बोलते।"
+       },
+       {
+        "en": "Right: all 3 ahead are taller.",
+        "hi": "सही: आगे के तीनों लंबे हैं।"
+       },
+       {
+        "en": "Child 1 is taller than child 4.",
+        "hi": "बच्चा 1, बच्चे 4 से लंबा है।"
+       },
+       {
+        "en": "A call of 3 tells a lot.",
+        "hi": "3 बहुत कुछ बताता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q011",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Calls 0, 1, 0, 3. Who is the tallest of the four?",
+       "hi": "बोली संख्याएँ 0, 1, 0, 3। चारों में सबसे लंबा कौन है?"
+      },
+      "options": [
+       {
+        "en": "Child 1",
+        "hi": "बच्चा 1"
+       },
+       {
+        "en": "Child 2",
+        "hi": "बच्चा 2"
+       },
+       {
+        "en": "Child 3",
+        "hi": "बच्चा 3"
+       },
+       {
+        "en": "Child 4",
+        "hi": "बच्चा 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Child 3 calls 0, so is taller than child 1.",
+        "hi": "बच्चा 3 ने 0 बोला, तो वह बच्चे 1 से लंबा है।"
+       },
+       {
+        "en": "Child 2 has a taller child ahead.",
+        "hi": "बच्चे 2 के आगे लंबा बच्चा है।"
+       },
+       {
+        "en": "Right: child 3 is taller than 1 and 2, and child 4 is shorter than all.",
+        "hi": "सही: बच्चा 3, 1 और 2 से लंबा है, और बच्चा 4 सबसे छोटा।"
+       },
+       {
+        "en": "Child 4 is the shortest.",
+        "hi": "बच्चा 4 सबसे छोटा है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Picking parity: odd and even",
+    "hi": "सम और विषम"
+   },
+   "short": {
+    "en": "Parity",
+    "hi": "सम-विषम"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find whether a sum or product is odd or even without working it out.",
+     "hi": "बिना हल किए पता लगाना कि कोई योग या गुणनफल सम है या विषम।"
+    },
+    {
+     "en": "Explain the parity rules using pairs, and write even and odd numbers as 2n and 2n + 1.",
+     "hi": "जोड़ों से सम-विषम के नियम समझाना, और सम व विषम संख्याओं को 2n और 2n + 1 लिखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "parity",
+     "hi": "सम-विषम",
+     "gloss": {
+      "en": "whether a number is odd or even",
+      "hi": "कोई संख्या सम है या विषम"
+     }
+    },
+    {
+     "en": "even",
+     "hi": "सम",
+     "gloss": {
+      "en": "a number that splits into pairs exactly: 2, 4, 6…",
+      "hi": "संख्या जो पूरी तरह जोड़ों में बँटे: 2, 4, 6…"
+     }
+    },
+    {
+     "en": "odd",
+     "hi": "विषम",
+     "gloss": {
+      "en": "a number with one left over after making pairs: 1, 3, 5…",
+      "hi": "जोड़े बनाने पर एक बचे वाली संख्या: 1, 3, 5…"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch06-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: which of these is even?",
+       "hi": "Class 6 से: इनमें से सम कौन-सी है?"
+      },
+      "options": [
+       {
+        "en": "37",
+        "hi": "37"
+       },
+       {
+        "en": "51",
+        "hi": "51"
+       },
+       {
+        "en": "99",
+        "hi": "99"
+       },
+       {
+        "en": "48",
+        "hi": "48"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "It ends in 7: odd.",
+        "hi": "आख़िरी अंक 7: विषम।"
+       },
+       {
+        "en": "It ends in 1: odd.",
+        "hi": "आख़िरी अंक 1: विषम।"
+       },
+       {
+        "en": "It ends in 9: odd.",
+        "hi": "आख़िरी अंक 9: विषम।"
+       },
+       {
+        "en": "Right: it ends in 8.",
+        "hi": "सही: इसका आख़िरी अंक 8 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, number play",
+      "hi": "Class 6, संख्याओं का खेल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Aman says, \"I added five odd numbers and got exactly 100.\" Mira replies at once, \"That cannot be right,\" without asking which numbers he used.",
+      "hi": "अमन कहता है, \"मैंने पाँच विषम संख्याएँ जोड़ीं और ठीक 100 आया।\" मीरा तुरंत कहती है, \"यह सही नहीं हो सकता,\" बिना पूछे कि उसने कौन-सी संख्याएँ लीं।"
+     },
+     "question": {
+      "en": "How can Mira be so sure?",
+      "hi": "मीरा इतनी पक्की कैसे है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Pairs and leftovers",
+      "hi": "जोड़े और बचे हुए"
+     },
+     "plain": {
+      "en": "An even number can be arranged in pairs with nothing left; an odd number has one left over. When we add, the leftovers pair up two at a time. So the parity of a sum depends only on how many odd numbers we add: an even count of odds gives an even sum, an odd count gives an odd sum.",
+      "hi": "सम संख्या जोड़ों में बँट जाती है, कुछ नहीं बचता; विषम में एक बचता है। जोड़ने पर बचे हुए दो-दो करके जोड़ा बनाते हैं। तो योग सम है या विषम, यह सिर्फ़ इस पर निर्भर है कि कितनी विषम संख्याएँ जोड़ीं: विषम संख्याओं की गिनती सम हो तो योग सम, गिनती विषम हो तो योग विषम।"
+     },
+     "body": [
+      {
+       "en": "13 + 27 + 45: three odd numbers, three leftovers, one stays unpaired: odd. (It is 85.)",
+       "hi": "13 + 27 + 45: तीन विषम, तीन बचे, एक बिना जोड़े का: विषम। (योग 85।)"
+      },
+      {
+       "en": "Products: odd × odd = odd; if any factor is even, the product is even.",
+       "hi": "गुणनफल: विषम × विषम = विषम; अगर कोई भी गुणक सम हो, तो गुणनफल सम।"
+      },
+      {
+       "en": "Every even number is 2n and every odd number is 2n + 1 for some whole number n.",
+       "hi": "हर सम संख्या 2n है और हर विषम संख्या 2n + 1, किसी पूर्ण संख्या n के लिए।"
+      }
+     ],
+     "board": {
+      "en": "The sum is odd exactly when an odd number of odd numbers is added.",
+      "hi": "योग तभी विषम होता है जब विषम संख्याओं की विषम गिनती जोड़ी जाए।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Why odd plus odd is even",
+      "hi": "विषम + विषम सम क्यों"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m6bs0{animation:m6bq0 6s ease-in-out infinite}@keyframes m6bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m6bs1{animation:m6bq1 6s ease-in-out infinite}@keyframes m6bq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m6bs2{animation:m6bq2 6s ease-in-out infinite}@keyframes m6bq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m6bs0\"><circle cx=\"30\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"30\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"50\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"70\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"70\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"90\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/></g><text x=\"60\" y=\"106\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\">7</text><text x=\"118\" y=\"70\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">+</text><g class=\"m6bs0\"><circle cx=\"146\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"146\" cy=\"70\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"166\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"166\" cy=\"70\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"186\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/></g><text x=\"166\" y=\"106\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text x=\"210\" y=\"70\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">=</text><g class=\"m6bs1\"><circle cx=\"234\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"234\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"254\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"254\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"274\" cy=\"50\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"274\" cy=\"70\" r=\"7\" fill=\"#0F766E\"/><circle cx=\"294\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"294\" cy=\"70\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"314\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"314\" cy=\"70\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"334\" cy=\"50\" r=\"7\" fill=\"#6D28D9\"/><circle cx=\"334\" cy=\"70\" r=\"7\" fill=\"#6D28D9\"/></g><rect class=\"m6bs2\" x=\"282\" y=\"40\" width=\"22\" height=\"44\" rx=\"6\" fill=\"none\" stroke=\"#E8702A\" stroke-width=\"2.4\"/><text x=\"286\" y=\"106\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">12</text><text data-t=\"k7\" x=\"180\" y=\"132\" font-size=\"12\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"146\" width=\"336\" height=\"146\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k8\" x=\"180\" y=\"168\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k9\" x=\"180\" y=\"194\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k10\" x=\"180\" y=\"219\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k11\" x=\"180\" y=\"244\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k12\" x=\"180\" y=\"269\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Odd + odd = even: the leftovers pair up",
+       "hi": "विषम + विषम = सम: बचे हुए जोड़ा बनाते हैं"
+      },
+      "k7": {
+       "en": "odd: one dot left over; even: all in pairs",
+       "hi": "विषम (odd): एक बिंदु बचता है; सम (even): सब जोड़ों में"
+      },
+      "k8": {
+       "en": "parity rules",
+       "hi": "सम-विषम (parity) के नियम"
+      },
+      "k9": {
+       "en": "even + even = even",
+       "hi": "सम + सम = सम"
+      },
+      "k10": {
+       "en": "odd + odd = even",
+       "hi": "विषम + विषम = सम"
+      },
+      "k11": {
+       "en": "even + odd = odd",
+       "hi": "सम + विषम = विषम"
+      },
+      "k12": {
+       "en": "odd × odd = odd; any × even = even",
+       "hi": "विषम × विषम = विषम; कुछ भी × सम = सम"
+      }
+     },
+     "caption": {
+      "en": "7 dots in pairs leave one over, and so do 5 dots. Put them together and the two leftover dots make a pair, so 12 is even.",
+      "hi": "7 बिंदुओं के जोड़े बनाने पर एक बचता है, और 5 में भी। दोनों को साथ रखो तो बचे दोनों बिंदु एक जोड़ा बनाते हैं, तो 12 सम है।"
+     },
+     "alt": {
+      "en": "Seven teal dots arranged in pairs with one left over, plus five purple dots in pairs with one left over. Then they are joined into 12 dots, and an orange outline circles the two leftovers, now a pair. A note: odd means one dot left over; even means all in pairs. A box of parity rules: even + even = even; odd + odd = even; even + odd = odd; odd × odd = odd, and anything × even = even.",
+      "hi": "सात हरे बिंदु जोड़ों में, एक बचा हुआ, और पाँच बैंगनी बिंदु जोड़ों में, एक बचा हुआ। फिर दोनों मिलकर 12 बिंदु बनते हैं, और नारंगी घेरा बचे दोनों बिंदुओं को घेरता है, जो अब एक जोड़ा हैं। नोट: विषम यानी एक बिंदु बचता है; सम यानी सब जोड़ों में। सम-विषम के नियमों का बॉक्स: सम + सम = सम; विषम + विषम = सम; सम + विषम = विषम; विषम × विषम = विषम, और कुछ भी × सम = सम।"
+     },
+     "notice": [
+      {
+       "en": "Every odd number has exactly one leftover dot.",
+       "hi": "हर विषम संख्या में ठीक एक बिंदु बचता है।"
+      },
+      {
+       "en": "Leftovers pair up two at a time.",
+       "hi": "बचे बिंदु दो-दो करके जोड़ा बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Is 13 + 27 + 45 odd or even? Decide without adding.",
+      "hi": "13 + 27 + 45 सम है या विषम? बिना जोड़े तय करो।"
+     },
+     "steps": [
+      {
+       "en": "All three numbers are odd, so there are three leftover dots.",
+       "hi": "तीनों संख्याएँ विषम हैं, तो तीन बचे बिंदु।"
+      },
+      {
+       "en": "Two leftovers make a pair; one is still left.",
+       "hi": "दो बचे बिंदु एक जोड़ा बनाते हैं; एक फिर भी बचता है।"
+      }
+     ],
+     "answer": {
+      "en": "Odd (check: 13 + 27 + 45 = 85).",
+      "hi": "विषम (जाँच: 13 + 27 + 45 = 85)।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Five odd numbers and two even numbers are added. Is the sum odd or even?",
+       "hi": "पाँच विषम और दो सम संख्याएँ जोड़ी जाती हैं। योग सम है या विषम?"
+      },
+      "shown": [
+       {
+        "en": "Even numbers add no leftovers. Count the odd numbers.",
+        "hi": "सम संख्याओं से कोई बचा बिंदु नहीं आता। विषम संख्याएँ गिनो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch06-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the sum is…",
+        "hi": "तो योग है…"
+       },
+       "options": [
+        {
+         "en": "odd",
+         "hi": "विषम"
+        },
+        {
+         "en": "even",
+         "hi": "सम"
+        },
+        {
+         "en": "it depends on the numbers",
+         "hi": "संख्याओं पर निर्भर"
+        },
+        {
+         "en": "zero",
+         "hi": "शून्य"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: five leftovers, one unpaired.",
+         "hi": "सही: पाँच बचे, एक बिना जोड़े का।"
+        },
+        {
+         "en": "Five is an odd count of odd numbers.",
+         "hi": "पाँच, विषम संख्याओं की विषम गिनती है।"
+        },
+        {
+         "en": "Only the count of odd numbers matters.",
+         "hi": "सिर्फ़ विषम संख्याओं की गिनती मायने रखती है।"
+        },
+        {
+         "en": "The sum is some number, odd here.",
+         "hi": "योग कोई संख्या है, यहाँ विषम।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch06-parity",
+     "before": {
+      "en": "Join a group of 3 dots and a group of 5 dots. Watch the leftover dots pair up. Predict: is odd + odd always even?",
+      "hi": "3 बिंदुओं और 5 बिंदुओं के समूह मिलाओ। बचे बिंदुओं को जोड़ा बनाते देखो। अंदाज़ा लगाओ: क्या विषम + विषम हमेशा सम होता है?"
+     },
+     "after": {
+      "en": "The two leftover dots always made a pair, so odd + odd is always even. Even + odd kept one dot alone, so it is always odd.",
+      "hi": "दोनों बचे बिंदु हमेशा जोड़ा बनाते हैं, इसलिए विषम + विषम हमेशा सम है। सम + विषम में एक बिंदु अकेला रहा, इसलिए वह हमेशा विषम है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch06-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 2n + 1 odd or even for every whole number n?",
+       "hi": "हर पूर्ण संख्या n के लिए 2n + 1 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "Always even",
+        "hi": "हमेशा सम"
+       },
+       {
+        "en": "Always odd",
+        "hi": "हमेशा विषम"
+       },
+       {
+        "en": "Odd only when n is odd",
+        "hi": "सिर्फ़ n विषम हो तब विषम"
+       },
+       {
+        "en": "It depends",
+        "hi": "निर्भर करता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The + 1 is a leftover.",
+        "hi": "+ 1 बचा हुआ है।"
+       },
+       {
+        "en": "Right: 2n is pairs, plus one left over.",
+        "hi": "सही: 2n जोड़े हैं, और एक बचा।"
+       },
+       {
+        "en": "Try n = 2: 5 is odd.",
+        "hi": "n = 2 रखो: 5 विषम है।"
+       },
+       {
+        "en": "It is always odd.",
+        "hi": "यह हमेशा विषम है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "2n means n pairs.",
+      "hi": "2n यानी n जोड़े।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The sum of odd numbers is always odd.",
+      "hi": "विषम संख्याओं का योग हमेशा विषम होता है।"
+     },
+     "right": {
+      "en": "The sum of an even count of odd numbers is even: 3 + 5 = 8.",
+      "hi": "विषम संख्याओं की सम गिनती का योग सम होता है: 3 + 5 = 8।"
+     },
+     "why": {
+      "en": "Two leftovers pair up, so odd + odd is even.",
+      "hi": "दो बचे बिंदु जोड़ा बनाते हैं, तो विषम + विषम सम।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Even + even = even; odd + odd = even; even + odd = odd.",
+       "hi": "सम + सम = सम; विषम + विषम = सम; सम + विषम = विषम।"
+      },
+      {
+       "en": "A sum is odd when an odd number of odd numbers is added.",
+       "hi": "योग विषम तब जब विषम संख्याओं की विषम गिनती जुड़े।"
+      },
+      {
+       "en": "A product is even if any factor is even.",
+       "hi": "गुणनफल सम है अगर कोई भी गुणक सम हो।"
+      },
+      {
+       "en": "Even numbers are 2n; odd numbers are 2n + 1.",
+       "hi": "सम संख्याएँ 2n; विषम संख्याएँ 2n + 1।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Five odd numbers leave five leftover dots: two pairs and one unpaired, so the sum is always odd. 100 is even, so Aman must have made a mistake.",
+      "hi": "पाँच विषम संख्याओं से पाँच बचे बिंदु: दो जोड़े और एक बिना जोड़े का, तो योग हमेशा विषम। 100 सम है, तो अमन से ग़लती हुई होगी।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch06-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 37 + 58 odd or even?",
+       "hi": "37 + 58 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "even",
+        "hi": "सम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only one number is odd.",
+        "hi": "सिर्फ़ एक संख्या विषम है।"
+       },
+       {
+        "en": "Parity rules tell.",
+        "hi": "नियम बताते हैं।"
+       },
+       {
+        "en": "Right: odd + even. (95)",
+        "hi": "सही: विषम + सम। (95)"
+       },
+       {
+        "en": "It is 95.",
+        "hi": "यह 95 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 21 + 33 + 15 + 9 odd or even?",
+       "hi": "21 + 33 + 15 + 9 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "it is 79",
+        "hi": "यह 79 है"
+       },
+       {
+        "en": "even",
+        "hi": "सम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Four leftovers make two pairs.",
+        "hi": "चार बचे बिंदु दो जोड़े।"
+       },
+       {
+        "en": "Count the odd numbers.",
+        "hi": "विषम संख्याएँ गिनो।"
+       },
+       {
+        "en": "21 + 33 + 15 + 9 = 78.",
+        "hi": "21 + 33 + 15 + 9 = 78।"
+       },
+       {
+        "en": "Right: four odd numbers. (78)",
+        "hi": "सही: चार विषम संख्याएँ। (78)"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 17 × 23 odd or even?",
+       "hi": "17 × 23 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "even",
+        "hi": "सम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "depends on the digits",
+        "hi": "अंकों पर निर्भर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: odd × odd. (391)",
+        "hi": "सही: विषम × विषम। (391)"
+       },
+       {
+        "en": "No factor is even.",
+        "hi": "कोई गुणक सम नहीं।"
+       },
+       {
+        "en": "The rule tells.",
+        "hi": "नियम बताता है।"
+       },
+       {
+        "en": "Only parity matters.",
+        "hi": "सिर्फ़ सम-विषम मायने रखता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 15 × 8 × 7 odd or even?",
+       "hi": "15 × 8 × 7 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "even",
+        "hi": "सम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "it is 105",
+        "hi": "यह 105 है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One factor is even.",
+        "hi": "एक गुणक सम है।"
+       },
+       {
+        "en": "Right: 8 is even.",
+        "hi": "सही: 8 सम है।"
+       },
+       {
+        "en": "Any even factor decides.",
+        "hi": "कोई भी सम गुणक फ़ैसला करता है।"
+       },
+       {
+        "en": "That forgets the 8.",
+        "hi": "इसमें 8 भूल गए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which expression is always even for a whole number n?",
+       "hi": "पूर्ण संख्या n के लिए कौन-सा expression हमेशा सम है?"
+      },
+      "options": [
+       {
+        "en": "2n + 1",
+        "hi": "2n + 1"
+       },
+       {
+        "en": "n + 1",
+        "hi": "n + 1"
+       },
+       {
+        "en": "2n",
+        "hi": "2n"
+       },
+       {
+        "en": "n",
+        "hi": "n"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Always odd.",
+        "hi": "हमेशा विषम।"
+       },
+       {
+        "en": "Odd when n is even.",
+        "hi": "n सम हो तो विषम।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "n can be odd.",
+        "hi": "n विषम हो सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Can 7 odd numbers add up to 50?",
+       "hi": "क्या 7 विषम संख्याओं का योग 50 हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "Yes",
+        "hi": "हाँ"
+       },
+       {
+        "en": "Only if they are small",
+        "hi": "सिर्फ़ अगर छोटी हों"
+       },
+       {
+        "en": "Only if one is 1",
+        "hi": "सिर्फ़ अगर एक 1 हो"
+       },
+       {
+        "en": "No: the sum must be odd",
+        "hi": "नहीं: योग विषम होगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "7 odds give an odd sum.",
+        "hi": "7 विषम से योग विषम।"
+       },
+       {
+        "en": "Size does not matter.",
+        "hi": "साइज़ से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "Still odd.",
+        "hi": "फिर भी विषम।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Ravi adds some odd numbers and gets 40. What can you say about how many he added?",
+       "hi": "रवि कुछ विषम संख्याएँ जोड़कर 40 पाता है। उसने कितनी जोड़ीं, इसके बारे में क्या कह सकते हो?"
+      },
+      "options": [
+       {
+        "en": "An even number of them",
+        "hi": "सम गिनती में"
+       },
+       {
+        "en": "An odd number of them",
+        "hi": "विषम गिनती में"
+       },
+       {
+        "en": "He added exactly 40 numbers",
+        "hi": "उसने ठीक 40 संख्याएँ जोड़ीं"
+       },
+       {
+        "en": "Nothing",
+        "hi": "कुछ नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: an odd count would give an odd sum.",
+        "hi": "सही: विषम गिनती से योग विषम होता।"
+       },
+       {
+        "en": "Then the sum would be odd.",
+        "hi": "तब योग विषम होता।"
+       },
+       {
+        "en": "The count need not equal the sum.",
+        "hi": "गिनती का योग के बराबर होना ज़रूरी नहीं।"
+       },
+       {
+        "en": "Parity tells us the count is even.",
+        "hi": "सम-विषम बताता है कि गिनती सम है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q022",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "n is a whole number. What is the parity of n × (n + 1)?",
+       "hi": "n एक पूर्ण संख्या है। n × (n + 1) सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "Always odd",
+        "hi": "हमेशा विषम"
+       },
+       {
+        "en": "Always even",
+        "hi": "हमेशा सम"
+       },
+       {
+        "en": "Odd when n is odd",
+        "hi": "n विषम हो तो विषम"
+       },
+       {
+        "en": "It depends",
+        "hi": "निर्भर करता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Try n = 2: 6.",
+        "hi": "n = 2 रखो: 6।"
+       },
+       {
+        "en": "Right: one of n and n + 1 is even.",
+        "hi": "सही: n और n + 1 में से एक सम है।"
+       },
+       {
+        "en": "Try n = 3: 12.",
+        "hi": "n = 3 रखो: 12।"
+       },
+       {
+        "en": "It is always even.",
+        "hi": "यह हमेशा सम है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Explorations in grids: magic squares",
+    "hi": "ग्रिड की खोज: जादुई वर्ग"
+   },
+   "short": {
+    "en": "Magic squares",
+    "hi": "जादुई वर्ग"
+   },
+   "minutes": 12,
+   "ncert": [
+    "6.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Check whether a 3 by 3 grid is a magic square.",
+     "hi": "जाँचना कि 3 गुणा 3 ग्रिड जादुई वर्ग है या नहीं।"
+    },
+    {
+     "en": "Find the magic sum from the total of the numbers, and fill missing numbers by reasoning.",
+     "hi": "संख्याओं के कुल योग से जादुई योग निकालना, और तर्क से छूटी संख्याएँ भरना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "magic square",
+     "hi": "जादुई वर्ग",
+     "gloss": {
+      "en": "a grid where every row, column and diagonal has the same sum",
+      "hi": "ग्रिड जिसमें हर लाइन, कॉलम और विकर्ण का योग बराबर हो"
+     }
+    },
+    {
+     "en": "magic sum",
+     "hi": "जादुई योग",
+     "gloss": {
+      "en": "the sum that every line of a magic square adds to",
+      "hi": "वह योग जो जादुई वर्ग की हर लाइन का होता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch06-q023",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From Class 6: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ?",
+       "hi": "Class 6 से: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Add the 5 in the middle.",
+        "hi": "बीच का 5 जोड़ो।"
+       },
+       {
+        "en": "1 + 9 four times is 40, then 5 more.",
+        "hi": "1 + 9 चार बार 40, फिर 5।"
+       },
+       {
+        "en": "Right. Pair them: (1 + 9) four times is 40, plus 5.",
+        "hi": "सही। जोड़े बनाओ: (1 + 9) चार बार 40, और 5।"
+       },
+       {
+        "en": "That is 1 to 8.",
+        "hi": "यह 1 से 8 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, number play",
+      "hi": "Class 6, संख्याओं का खेल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ishaan's grandmother shows him a 3 by 3 square drawn on an old box, with the numbers 1 to 9. Every row, every column and both diagonals add to the same number.",
+      "hi": "ईशान की दादी उसे एक पुराने डिब्बे पर बना 3 गुणा 3 का वर्ग दिखाती हैं, जिसमें 1 से 9 तक संख्याएँ हैं। हर लाइन, हर कॉलम और दोनों विकर्णों का योग एक ही है।"
+     },
+     "question": {
+      "en": "What must that number be, and could you find it without seeing the square?",
+      "hi": "वह संख्या क्या होगी, और क्या वर्ग देखे बिना पता चल सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Every line the same",
+      "hi": "हर लाइन बराबर"
+     },
+     "plain": {
+      "en": "A magic square is a grid where every row, every column and both diagonals have the same sum, the magic sum. For 1 to 9 in a 3 by 3 square, the three rows together hold all nine numbers, 45 in total. Equal rows means each row is 45 ÷ 3 = 15.",
+      "hi": "जादुई वर्ग ऐसी ग्रिड है जिसमें हर लाइन, हर कॉलम और दोनों विकर्णों का योग बराबर हो, यानी जादुई योग। 3 गुणा 3 वर्ग में 1 से 9 के लिए, तीनों लाइनों में मिलकर सब नौ संख्याएँ हैं, कुल 45। लाइनें बराबर हों तो हर लाइन 45 ÷ 3 = 15।"
+     },
+     "body": [
+      {
+       "en": "Check a square: add each row, column and diagonal. All 8 sums must match.",
+       "hi": "वर्ग जाँचो: हर लाइन, कॉलम और विकर्ण जोड़ो। आठों योग बराबर होने चाहिए।"
+      },
+      {
+       "en": "In the 1 to 9 square, 5 must be in the centre.",
+       "hi": "1 से 9 वाले वर्ग में बीच में 5 होना चाहिए।"
+      },
+      {
+       "en": "For the numbers 2 to 10, the total is 54, so the magic sum is 54 ÷ 3 = 18.",
+       "hi": "2 से 10 तक की संख्याओं का कुल 54, तो जादुई योग 54 ÷ 3 = 18।"
+      }
+     ],
+     "board": {
+      "en": "Magic sum = total of all the numbers ÷ number of rows.",
+      "hi": "जादुई योग = सब संख्याओं का कुल ÷ लाइनों की गिनती।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A 3 by 3 magic square",
+      "hi": "3 गुणा 3 का जादुई वर्ग"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m6cs0{animation:m6cq0 6s ease-in-out infinite}@keyframes m6cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m6cs1{animation:m6cq1 6s ease-in-out infinite}@keyframes m6cq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m6cs2{animation:m6cq2 6s ease-in-out infinite}@keyframes m6cq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"40\" y=\"42\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"66\" y=\"76\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4</text><rect x=\"92\" y=\"42\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"118\" y=\"76\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">9</text><rect x=\"144\" y=\"42\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"170\" y=\"76\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2</text><rect x=\"40\" y=\"94\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"66\" y=\"128\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3</text><rect x=\"92\" y=\"94\" width=\"52\" height=\"52\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"118\" y=\"128\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">5</text><rect x=\"144\" y=\"94\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"170\" y=\"128\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"40\" y=\"146\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"66\" y=\"180\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">8</text><rect x=\"92\" y=\"146\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"118\" y=\"180\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1</text><rect x=\"144\" y=\"146\" width=\"52\" height=\"52\" fill=\"#FFFDF9\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"170\" y=\"180\" font-size=\"22\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><rect class=\"m6cs0\" x=\"43\" y=\"45\" width=\"150\" height=\"46\" rx=\"6\" fill=\"#0F766E\" fill-opacity=\".18\" stroke=\"#0F766E\" stroke-width=\"2\"/><rect class=\"m6cs1\" x=\"147\" y=\"45\" width=\"46\" height=\"150\" rx=\"6\" fill=\"#6D28D9\" fill-opacity=\".15\" stroke=\"#6D28D9\" stroke-width=\"2\"/><line class=\"m6cs2\" x1=\"48\" y1=\"50\" x2=\"188\" y2=\"190\" stroke=\"#E8702A\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".7\"/><text x=\"280\" y=\"76\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6cs0\">4 + 9 + 2 = 15</text><text x=\"280\" y=\"118\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6cs1\">2 + 7 + 6 = 15</text><text x=\"280\" y=\"160\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6cs2\">4 + 5 + 6 = 15</text><rect x=\"12\" y=\"214\" width=\"336\" height=\"78\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"180\" y=\"238\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1 + 2 + … + 9 = 45,   45 ÷ 3 = 15</text><text data-t=\"k15\" x=\"180\" y=\"264\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k16\" x=\"180\" y=\"284\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "A magic square: every line adds to 15",
+       "hi": "जादुई वर्ग (magic square): हर लाइन का योग 15"
+      },
+      "k15": {
+       "en": "magic sum 15: three rows share 45",
+       "hi": "जादुई योग (magic sum) 15: तीन लाइनें 45 बाँटती हैं"
+      },
+      "k16": {
+       "en": "5 sits in the centre",
+       "hi": "बीच में 5"
+      }
+     },
+     "caption": {
+      "en": "In this square, each row, each column and both diagonals add to 15. Since 1 to 9 add to 45 and the three rows share it equally, each row must be 45 ÷ 3 = 15.",
+      "hi": "इस वर्ग में हर लाइन, हर कॉलम और दोनों विकर्णों का योग 15 है। क्योंकि 1 से 9 का योग 45 है और तीनों लाइनें इसे बराबर बाँटती हैं, हर लाइन 45 ÷ 3 = 15 होनी चाहिए।"
+     },
+     "alt": {
+      "en": "A 3 by 3 grid holds 4, 9, 2 / 3, 5, 7 / 8, 1, 6, with 5 shaded in the centre. In turn, the top row is outlined in teal (4 + 9 + 2 = 15), the right column in purple (2 + 7 + 6 = 15), and a diagonal in orange (4 + 5 + 6 = 15). A box: 1 + 2 + … + 9 = 45, and 45 ÷ 3 = 15; three rows share 45, so each row is 15; 5 sits in the centre.",
+      "hi": "3 गुणा 3 ग्रिड में 4, 9, 2 / 3, 5, 7 / 8, 1, 6, बीच में 5 रंगा हुआ। बारी-बारी से ऊपर की लाइन हरे घेरे में (4 + 9 + 2 = 15), दायाँ कॉलम बैंगनी में (2 + 7 + 6 = 15), और एक विकर्ण नारंगी में (4 + 5 + 6 = 15)। बॉक्स: 1 + 2 + … + 9 = 45, और 45 ÷ 3 = 15; तीन लाइनें 45 बाँटती हैं, तो हर लाइन 15; बीच में 5।"
+     },
+     "notice": [
+      {
+       "en": "The magic sum comes from the total, before any number is placed.",
+       "hi": "जादुई योग कोई संख्या रखने से पहले ही कुल योग से निकल आता है।"
+      },
+      {
+       "en": "Opposite numbers through the centre add to 10: 4 and 6, 9 and 1.",
+       "hi": "बीच से होकर आमने-सामने की संख्याओं का योग 10: 4 और 6, 9 और 1।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the magic sum of a 3 by 3 magic square using 1 to 9, and the missing number in the row 8, 1, ?.",
+      "hi": "1 से 9 वाले 3 गुणा 3 जादुई वर्ग का जादुई योग, और लाइन 8, 1, ? की छूटी संख्या निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Total 1 + 2 + … + 9 = 45. Three equal rows: 45 ÷ 3 = 15.",
+       "hi": "कुल 1 + 2 + … + 9 = 45। तीन बराबर लाइनें: 45 ÷ 3 = 15।"
+      },
+      {
+       "en": "Missing number: 15 − 8 − 1 = 6.",
+       "hi": "छूटी संख्या: 15 − 8 − 1 = 6।"
+      }
+     ],
+     "answer": {
+      "en": "Magic sum 15; the missing number is 6.",
+      "hi": "जादुई योग 15; छूटी संख्या 6।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A 3 by 3 magic square uses the numbers 2 to 10. What is its magic sum?",
+       "hi": "एक 3 गुणा 3 जादुई वर्ग में 2 से 10 तक की संख्याएँ हैं। उसका जादुई योग क्या है?"
+      },
+      "shown": [
+       {
+        "en": "2 + 3 + … + 10 = 54.",
+        "hi": "2 + 3 + … + 10 = 54।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch06-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the magic sum is…",
+        "hi": "तो जादुई योग है…"
+       },
+       "options": [
+        {
+         "en": "15",
+         "hi": "15"
+        },
+        {
+         "en": "54",
+         "hi": "54"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "18",
+         "hi": "18"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That is for 1 to 9.",
+         "hi": "यह 1 से 9 के लिए है।"
+        },
+        {
+         "en": "That is all three rows.",
+         "hi": "यह तीनों लाइनों का कुल है।"
+        },
+        {
+         "en": "That is 54 ÷ 9, one number.",
+         "hi": "यह 54 ÷ 9 है, एक संख्या।"
+        },
+        {
+         "en": "Right. 54 ÷ 3.",
+         "hi": "सही। 54 ÷ 3।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch06-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a 1 to 9 magic square, a column reads 2, ?, 6. What is the missing number?",
+       "hi": "1 से 9 वाले जादुई वर्ग में एक कॉलम 2, ?, 6 है। छूटी संख्या?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 15 − 2 − 6.",
+        "hi": "सही। 15 − 2 − 6।"
+       },
+       {
+        "en": "15 − 8 = 7.",
+        "hi": "15 − 8 = 7।"
+       },
+       {
+        "en": "2 + 5 + 6 = 13.",
+        "hi": "2 + 5 + 6 = 13।"
+       },
+       {
+        "en": "2 + 4 + 6 = 12.",
+        "hi": "2 + 4 + 6 = 12।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Every column adds to 15.",
+      "hi": "हर कॉलम का योग 15।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "If every row adds to the same number, the grid is a magic square.",
+      "hi": "अगर हर लाइन का योग बराबर है, तो ग्रिड जादुई वर्ग है।"
+     },
+     "right": {
+      "en": "Every row, every column and both diagonals must match.",
+      "hi": "हर लाइन, हर कॉलम और दोनों विकर्ण बराबर होने चाहिए।"
+     },
+     "why": {
+      "en": "A grid can have equal rows but unequal columns, like 1 5 9 / 2 6 7 / 3 4 8: rows 15, columns 6, 15, 24.",
+      "hi": "किसी ग्रिड में लाइनें बराबर हो सकती हैं पर कॉलम नहीं, जैसे 1 5 9 / 2 6 7 / 3 4 8: लाइनें 15, कॉलम 6, 15, 24।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A magic square: rows, columns and diagonals all have the same sum.",
+       "hi": "जादुई वर्ग: लाइनें, कॉलम और विकर्ण, सबका योग बराबर।"
+      },
+      {
+       "en": "Magic sum = total ÷ 3 for a 3 by 3 square.",
+       "hi": "3 गुणा 3 वर्ग में जादुई योग = कुल ÷ 3।"
+      },
+      {
+       "en": "For 1 to 9 the magic sum is 15 and 5 is in the centre.",
+       "hi": "1 से 9 में जादुई योग 15 और बीच में 5।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The number must be 15. The nine numbers add to 45 and the three rows share them equally, so each row, column and diagonal is 45 ÷ 3 = 15, even before we see the square.",
+      "hi": "वह संख्या 15 होगी। नौ संख्याओं का योग 45 है और तीनों लाइनें इसे बराबर बाँटती हैं, तो हर लाइन, कॉलम और विकर्ण 45 ÷ 3 = 15, वर्ग देखे बिना भी।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch06-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a 1 to 9 magic square, a row reads 4, 9, ?. Missing number?",
+       "hi": "1 से 9 वाले जादुई वर्ग में लाइन 4, 9, ?। छूटी संख्या?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 + 9 + 3 = 16.",
+        "hi": "4 + 9 + 3 = 16।"
+       },
+       {
+        "en": "Right. 15 − 13.",
+        "hi": "सही। 15 − 13।"
+       },
+       {
+        "en": "4 + 9 + 1 = 14.",
+        "hi": "4 + 9 + 1 = 14।"
+       },
+       {
+        "en": "5 is in the centre.",
+        "hi": "5 बीच में है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q027",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the magic sum of a 3 by 3 square using 1 to 9?",
+       "hi": "1 से 9 वाले 3 गुणा 3 वर्ग का जादुई योग?"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is all nine numbers.",
+        "hi": "यह नौ संख्याओं का कुल है।"
+       },
+       {
+        "en": "That is the biggest number.",
+        "hi": "यह सबसे बड़ी संख्या है।"
+       },
+       {
+        "en": "Right. 45 ÷ 3.",
+        "hi": "सही। 45 ÷ 3।"
+       },
+       {
+        "en": "That is for 2 to 10.",
+        "hi": "यह 2 से 10 के लिए है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q028",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many sums must match in a 3 by 3 magic square?",
+       "hi": "3 गुणा 3 जादुई वर्ग में कितने योग बराबर होने चाहिए?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Columns and diagonals too.",
+        "hi": "कॉलम और विकर्ण भी।"
+       },
+       {
+        "en": "Add the 2 diagonals.",
+        "hi": "2 विकर्ण भी जोड़ो।"
+       },
+       {
+        "en": "There are 9 numbers, not 9 lines.",
+        "hi": "9 संख्याएँ हैं, 9 लाइनें नहीं।"
+       },
+       {
+        "en": "Right. 3 rows, 3 columns, 2 diagonals.",
+        "hi": "सही। 3 लाइनें, 3 कॉलम, 2 विकर्ण।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 3 by 3 magic square uses 3 to 11. What is the magic sum?",
+       "hi": "3 गुणा 3 जादुई वर्ग में 3 से 11 तक संख्याएँ हैं। जादुई योग?"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "63",
+        "hi": "63"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Total 63, ÷ 3.",
+        "hi": "सही। कुल 63, ÷ 3।"
+       },
+       {
+        "en": "That is for 1 to 9.",
+        "hi": "यह 1 से 9 के लिए है।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "That is for 2 to 10.",
+        "hi": "यह 2 से 10 के लिए है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is the magic sum for 1 to 9 equal to 15?",
+       "hi": "1 से 9 के लिए जादुई योग 15 क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because 15 is a lucky number",
+        "hi": "क्योंकि 15 ख़ास संख्या है"
+       },
+       {
+        "en": "The total 45 is shared equally by 3 rows",
+        "hi": "कुल 45, तीन लाइनों में बराबर बँटता है"
+       },
+       {
+        "en": "Because 9 + 6 = 15",
+        "hi": "क्योंकि 9 + 6 = 15"
+       },
+       {
+        "en": "Because there are 5 in the middle",
+        "hi": "क्योंकि बीच में 5 है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It comes from the total.",
+        "hi": "यह कुल से आता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is just one pair.",
+        "hi": "यह सिर्फ़ एक जोड़ा है।"
+       },
+       {
+        "en": "That is a result, not the reason.",
+        "hi": "यह नतीजा है, वजह नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Is 2 7 6 / 9 5 1 / 4 3 8 a magic square?",
+       "hi": "क्या 2 7 6 / 9 5 1 / 4 3 8 जादुई वर्ग है?"
+      },
+      "options": [
+       {
+        "en": "No: the rows differ",
+        "hi": "नहीं: लाइनें अलग"
+       },
+       {
+        "en": "No: the diagonals differ",
+        "hi": "नहीं: विकर्ण अलग"
+       },
+       {
+        "en": "Yes: all 8 lines add to 15",
+        "hi": "हाँ: आठों लाइनें 15"
+       },
+       {
+        "en": "Only the rows match",
+        "hi": "सिर्फ़ लाइनें मिलती हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Each row is 15.",
+        "hi": "हर लाइन 15 है।"
+       },
+       {
+        "en": "2 + 5 + 8 = 15 and 6 + 5 + 4 = 15.",
+        "hi": "2 + 5 + 8 = 15 और 6 + 5 + 4 = 15।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Columns match too.",
+        "hi": "कॉलम भी मिलते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Every number in the 1 to 9 magic square is doubled. What happens?",
+       "hi": "1 से 9 वाले जादुई वर्ग की हर संख्या दो गुनी कर दी जाती है। क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "Not magic any more",
+        "hi": "अब जादुई नहीं"
+       },
+       {
+        "en": "Still magic, with sum 15",
+        "hi": "फिर भी जादुई, योग 15"
+       },
+       {
+        "en": "Magic, with sum 17",
+        "hi": "जादुई, योग 17"
+       },
+       {
+        "en": "Still magic, with sum 30",
+        "hi": "फिर भी जादुई, योग 30"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All lines double equally.",
+        "hi": "सब लाइनें बराबर दो गुनी।"
+       },
+       {
+        "en": "The sums double.",
+        "hi": "योग दो गुने होते हैं।"
+       },
+       {
+        "en": "Doubling, not adding 2.",
+        "hi": "दो गुना, 2 जोड़ना नहीं।"
+       },
+       {
+        "en": "Right: every line doubles.",
+        "hi": "सही: हर लाइन दो गुनी।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q033",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Add 10 to every number in the 1 to 9 magic square. What is the new magic sum?",
+       "hi": "1 से 9 वाले जादुई वर्ग की हर संख्या में 10 जोड़ो। नया जादुई योग?"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: each line gains 3 × 10 = 30.",
+        "hi": "सही: हर लाइन में 3 × 10 = 30 जुड़ता है।"
+       },
+       {
+        "en": "Each line has three numbers.",
+        "hi": "हर लाइन में तीन संख्याएँ हैं।"
+       },
+       {
+        "en": "That multiplies by 10.",
+        "hi": "इसमें 10 से गुणा किया।"
+       },
+       {
+        "en": "Each number grew.",
+        "hi": "हर संख्या बढ़ी।"
+       }
+      ]
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Checking a magic square is adding by hand on paper; filling a real grid with a pencil teaches it better than a lab.",
+    "hi": "जादुई वर्ग जाँचना काग़ज़ पर जोड़ना है; पेंसिल से असली ग्रिड भरना लैब से बेहतर सिखाता है।"
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Nature's favourite sequence: the Virahanka numbers",
+    "hi": "प्रकृति का प्यारा क्रम: विरहांक संख्याएँ"
+   },
+   "short": {
+    "en": "Virahanka numbers",
+    "hi": "विरहांक संख्याएँ"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Count rhythms of short and long syllables and see the Virahanka pattern.",
+     "hi": "छोटे और लंबे अक्षरों की लय गिनना और विरहांक पैटर्न देखना।"
+    },
+    {
+     "en": "Continue the sequence by adding the two previous numbers, and explain why it works.",
+     "hi": "पिछली दो संख्याएँ जोड़कर क्रम बढ़ाना, और समझाना कि यह क्यों चलता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "Virahanka number",
+     "hi": "विरहांक संख्या",
+     "gloss": {
+      "en": "a number in 1, 2, 3, 5, 8, 13…, where each is the sum of the two before",
+      "hi": "1, 2, 3, 5, 8, 13… की कोई संख्या, जहाँ हर एक पिछली दो का योग है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch06-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: is 13 + 8 odd or even?",
+       "hi": "टॉपिक 2 से: 13 + 8 सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "even",
+        "hi": "सम"
+       },
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only one is odd.",
+        "hi": "सिर्फ़ एक विषम है।"
+       },
+       {
+        "en": "Right: odd + even. (21)",
+        "hi": "सही: विषम + सम। (21)"
+       },
+       {
+        "en": "The rule tells.",
+        "hi": "नियम बताता है।"
+       },
+       {
+        "en": "It is 21.",
+        "hi": "यह 21 है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Diya plays the tabla. Her teacher asks her to make rhythms of 4 beats using only short beats (1 count) and long beats (2 counts). Diya wonders how many different rhythms there are, and what happens for 10 beats.",
+      "hi": "दीया तबला बजाती है। उसके गुरु कहते हैं कि सिर्फ़ छोटी (1 गिनती) और लंबी (2 गिनती) थाप से 4 मात्रा की लय बनाओ। दीया सोचती है कि कितनी अलग लय बनेंगी, और 10 मात्रा पर क्या होगा।"
+     },
+     "question": {
+      "en": "Is there a quick way to count them?",
+      "hi": "क्या इन्हें गिनने का कोई जल्दी तरीक़ा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Each count from the two before",
+      "hi": "हर गिनती पिछली दो से"
+     },
+     "plain": {
+      "en": "Ancient Indian poets such as Virahanka counted rhythms like this. Any rhythm of n beats ends either in a short beat, leaving a rhythm of n − 1 beats before it, or in a long beat, leaving n − 2 beats. So the number of rhythms for n beats is the sum of the numbers for n − 1 and n − 2.",
+      "hi": "विरहांक जैसे पुराने भारतीय कवियों ने ऐसे लय गिनी थीं। n मात्रा की हर लय या तो छोटी थाप पर ख़त्म होती है, जिसके पहले n − 1 मात्रा की लय है, या लंबी पर, जिसके पहले n − 2। तो n मात्रा की लय की गिनती = n − 1 और n − 2 वाली गिनतियों का योग।"
+     },
+     "body": [
+      {
+       "en": "1 beat: 1 way. 2 beats: 2 ways (SS, L). 3 beats: 3 ways (SSS, SL, LS).",
+       "hi": "1 मात्रा: 1 तरीक़ा। 2 मात्रा: 2 (SS, L)। 3 मात्रा: 3 (SSS, SL, LS)।"
+      },
+      {
+       "en": "4 beats: 3 + 2 = 5 ways: SSSS, SSL, SLS, LSS, LL.",
+       "hi": "4 मात्रा: 3 + 2 = 5 तरीक़े: SSSS, SSL, SLS, LSS, LL।"
+      },
+      {
+       "en": "The sequence 1, 2, 3, 5, 8, 13, 21, 34… is the Virahanka sequence, also called Fibonacci numbers. It shows up in flowers and pine cones.",
+       "hi": "क्रम 1, 2, 3, 5, 8, 13, 21, 34… विरहांक क्रम है, जिसे फ़िबोनाची संख्याएँ भी कहते हैं। यह फूलों और चीड़ के शंकुओं में दिखता है।"
+      }
+     ],
+     "board": {
+      "en": "Each Virahanka number is the sum of the two before it: 1, 2, 3, 5, 8, 13…",
+      "hi": "हर विरहांक संख्या पिछली दो का योग है: 1, 2, 3, 5, 8, 13…"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting rhythms",
+      "hi": "लय गिनना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m6ds0{animation:m6dq0 7s ease-in-out infinite}@keyframes m6dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m6ds1{animation:m6dq1 7s ease-in-out infinite}@keyframes m6dq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m6ds2{animation:m6dq2 7s ease-in-out infinite}@keyframes m6dq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m6ds3{animation:m6dq3 7s ease-in-out infinite}@keyframes m6dq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m6ds0\"><rect x=\"64\" y=\"44\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/></g><text x=\"30\" y=\"60\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1:</text><text x=\"336\" y=\"60\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6ds0\">1</text><g class=\"m6ds1\"><rect x=\"64\" y=\"80\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"75\" y=\"80\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"93\" y=\"80\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/></g><text x=\"30\" y=\"96\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">2:</text><text x=\"336\" y=\"96\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6ds1\">2</text><g class=\"m6ds2\"><rect x=\"64\" y=\"116\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"75\" y=\"116\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"86\" y=\"116\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"104\" y=\"116\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"115\" y=\"116\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"144\" y=\"116\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"166\" y=\"116\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/></g><text x=\"30\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">3:</text><text x=\"336\" y=\"132\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6ds2\">3</text><g class=\"m6ds3\"><rect x=\"64\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"75\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"86\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"97\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"115\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"126\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"137\" y=\"152\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"166\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"177\" y=\"152\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"199\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"217\" y=\"152\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"239\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"250\" y=\"152\" width=\"9\" height=\"22\" rx=\"4\" fill=\"#E8702A\"/><rect x=\"268\" y=\"152\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/><rect x=\"290\" y=\"152\" width=\"20\" height=\"22\" rx=\"4\" fill=\"#0F766E\"/></g><text x=\"30\" y=\"168\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">4:</text><text x=\"336\" y=\"168\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6ds3\">5</text><text data-t=\"k10\" x=\"30\" y=\"36\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k11\" x=\"336\" y=\"36\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"12\" y=\"192\" width=\"336\" height=\"100\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k12\" x=\"180\" y=\"214\" font-size=\"12\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><text x=\"180\" y=\"244\" font-size=\"16\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">1, 2, 3, 5, 8, 13, 21, …</text><text data-t=\"k14\" x=\"180\" y=\"272\" font-size=\"11\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Rhythms made of short (1 beat) and long (2 beats)",
+       "hi": "छोटे (1 मात्रा) और लंबे (2 मात्रा) से बनी लय"
+      },
+      "k10": {
+       "en": "beats",
+       "hi": "मात्रा"
+      },
+      "k11": {
+       "en": "ways",
+       "hi": "तरीक़े"
+      },
+      "k12": {
+       "en": "Virahanka numbers: add the two before",
+       "hi": "विरहांक संख्याएँ (Virahanka numbers): पिछली दो जोड़ो"
+      },
+      "k14": {
+       "en": "ends in S: n − 1 beats left; ends in L: n − 2",
+       "hi": "आख़िर में S: n − 1 मात्रा बचीं; L: n − 2"
+      }
+     },
+     "caption": {
+      "en": "With short syllables of 1 beat and long ones of 2 beats, there are 1, 2, 3 and 5 rhythms of 1, 2, 3 and 4 beats. Each count is the sum of the two before it.",
+      "hi": "1 मात्रा के छोटे और 2 मात्रा के लंबे अक्षरों से 1, 2, 3 और 4 मात्रा की 1, 2, 3 और 5 लय बनती हैं। हर गिनती पिछली दो गिनतियों का योग है।"
+     },
+     "alt": {
+      "en": "Four rows appear one after another. Row 1 beat: one short orange tile; 1 way. Row 2 beats: two shorts, or one long teal tile; 2 ways. Row 3 beats: 3 ways. Row 4 beats: 5 ways. A box: Virahanka numbers, add the two before: 1, 2, 3, 5, 8, 13, 21 and so on; a rhythm ending in short leaves n − 1 beats, ending in long leaves n − 2.",
+      "hi": "चार लाइनें एक-एक करके आती हैं। 1 मात्रा: एक छोटी नारंगी टाइल; 1 तरीक़ा। 2 मात्रा: दो छोटी, या एक लंबी हरी टाइल; 2 तरीक़े। 3 मात्रा: 3 तरीक़े। 4 मात्रा: 5 तरीक़े। बॉक्स: विरहांक संख्याएँ, पिछली दो जोड़ो: 1, 2, 3, 5, 8, 13, 21 वग़ैरह; छोटे पर ख़त्म होने वाली लय के पहले n − 1 मात्रा बचती हैं, लंबे पर ख़त्म होने वाली के पहले n − 2।"
+     },
+     "notice": [
+      {
+       "en": "Orange tiles are short (1 beat); teal tiles are long (2 beats).",
+       "hi": "नारंगी टाइलें छोटी (1 मात्रा); हरी टाइलें लंबी (2 मात्रा)।"
+      },
+      {
+       "en": "The 4-beat row is the 3-beat row plus the 2-beat row.",
+       "hi": "4 मात्रा वाली लाइन = 3 मात्रा वाली + 2 मात्रा वाली।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "List all rhythms of 4 beats using S (1 beat) and L (2 beats).",
+      "hi": "S (1 मात्रा) और L (2 मात्रा) से 4 मात्रा की सब लय लिखो।"
+     },
+     "steps": [
+      {
+       "en": "Ending in S: the first 3 beats are SSS, SL or LS, giving SSSS, SLS, LSS.",
+       "hi": "S पर ख़त्म: पहली 3 मात्रा SSS, SL या LS, तो SSSS, SLS, LSS।"
+      },
+      {
+       "en": "Ending in L: the first 2 beats are SS or L, giving SSL, LL.",
+       "hi": "L पर ख़त्म: पहली 2 मात्रा SS या L, तो SSL, LL।"
+      }
+     ],
+     "answer": {
+      "en": "5 rhythms: 3 + 2.",
+      "hi": "5 लय: 3 + 2।"
+     },
+     "faded": {
+      "problem": {
+       "en": "There are 5 rhythms of 4 beats and 8 of 5 beats. How many rhythms of 6 beats are there?",
+       "hi": "4 मात्रा की 5 लय हैं और 5 मात्रा की 8। 6 मात्रा की कितनी लय हैं?"
+      },
+      "shown": [
+       {
+        "en": "Add the counts for 5 beats and 4 beats.",
+        "hi": "5 मात्रा और 4 मात्रा की गिनतियाँ जोड़ो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch06-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So for 6 beats there are…",
+        "hi": "तो 6 मात्रा की हैं…"
+       },
+       "options": [
+        {
+         "en": "11",
+         "hi": "11"
+        },
+        {
+         "en": "40",
+         "hi": "40"
+        },
+        {
+         "en": "13",
+         "hi": "13"
+        },
+        {
+         "en": "9",
+         "hi": "9"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Add the two before: 8 + 5.",
+         "hi": "पिछली दो जोड़ो: 8 + 5।"
+        },
+        {
+         "en": "Add, do not multiply.",
+         "hi": "जोड़ो, गुणा मत करो।"
+        },
+        {
+         "en": "Right. 8 + 5.",
+         "hi": "सही। 8 + 5।"
+        },
+        {
+         "en": "Add 5, not 1.",
+         "hi": "1 नहीं, 5 जोड़ो।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch06-virahanka",
+     "before": {
+      "en": "Rhythms of short (1 beat) and long (2 beats) sounds: 1, 2 and 3 beats give 1, 2 and 3 rhythms. Predict 4 beats from the two before.",
+      "hi": "छोटी (1 मात्रा) और लंबी (2 मात्रा) ध्वनियों की लय: 1, 2 और 3 मात्राओं से 1, 2 और 3 लय बनती हैं। पिछली दो से 4 मात्राओं का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "4 beats gave 2 + 3 = 5 rhythms and 5 beats gave 3 + 5 = 8. Each term is the sum of the two before it.",
+      "hi": "4 मात्राओं से 2 + 3 = 5 लय और 5 मात्राओं से 3 + 5 = 8 बनीं। हर पद पिछले दो पदों का योग है।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch06-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What comes after 21 and 34 in the Virahanka sequence?",
+       "hi": "विरहांक क्रम में 21 और 34 के बाद क्या आता है?"
+      },
+      "options": [
+       {
+        "en": "47",
+        "hi": "47"
+       },
+       {
+        "en": "68",
+        "hi": "68"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Add the two: 21 + 34.",
+        "hi": "दोनों जोड़ो: 21 + 34।"
+       },
+       {
+        "en": "That doubles 34.",
+        "hi": "इसमें 34 दो गुना किया।"
+       },
+       {
+        "en": "That comes before 21.",
+        "hi": "यह 21 से पहले आता है।"
+       },
+       {
+        "en": "Right. 21 + 34.",
+        "hi": "सही। 21 + 34।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Add the last two numbers.",
+      "hi": "आख़िरी दो संख्याएँ जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The Virahanka sequence doubles each time: 1, 2, 4, 8…",
+      "hi": "विरहांक क्रम हर बार दो गुना होता है: 1, 2, 4, 8…"
+     },
+     "right": {
+      "en": "Each term is the sum of the two before: 1, 2, 3, 5, 8…",
+      "hi": "हर पद पिछले दो का योग है: 1, 2, 3, 5, 8…"
+     },
+     "why": {
+      "en": "After 2 comes 1 + 2 = 3, not 4. It grows more slowly than doubling.",
+      "hi": "2 के बाद 1 + 2 = 3 आता है, 4 नहीं। यह दो गुने से धीमा बढ़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Short = 1 beat, long = 2 beats.",
+       "hi": "छोटा = 1 मात्रा, लंबा = 2 मात्रा।"
+      },
+      {
+       "en": "Rhythms of n beats = rhythms of n − 1 + rhythms of n − 2.",
+       "hi": "n मात्रा की लय = n − 1 की लय + n − 2 की लय।"
+      },
+      {
+       "en": "Virahanka numbers: 1, 2, 3, 5, 8, 13, 21, 34, 55…",
+       "hi": "विरहांक संख्याएँ: 1, 2, 3, 5, 8, 13, 21, 34, 55…"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes: each count is the sum of the two before. Diya has 5 rhythms of 4 beats, and continuing 8, 13, 21, 34, 55, 89, there are 89 rhythms of 10 beats.",
+      "hi": "हाँ: हर गिनती पिछली दो का योग है। दीया के पास 4 मात्रा की 5 लय हैं, और 8, 13, 21, 34, 55, 89 बढ़ाते हुए, 10 मात्रा की 89 लय।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch06-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Next term: 5, 8, 13, ___",
+       "hi": "अगला पद: 5, 8, 13, ___"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 8 + 13.",
+        "hi": "सही। 8 + 13।"
+       },
+       {
+        "en": "Add 8 + 13.",
+        "hi": "8 + 13 जोड़ो।"
+       },
+       {
+        "en": "That doubles 13.",
+        "hi": "इसमें 13 दो गुना।"
+       },
+       {
+        "en": "Add the two before.",
+        "hi": "पिछले दो जोड़ो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many rhythms of 3 beats are there?",
+       "hi": "3 मात्रा की कितनी लय हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "You missed one: SSS, SL, LS.",
+        "hi": "एक छूट गई: SSS, SL, LS।"
+       },
+       {
+        "en": "Right. SSS, SL, LS.",
+        "hi": "सही। SSS, SL, LS।"
+       },
+       {
+        "en": "LL is 4 beats.",
+        "hi": "LL तो 4 मात्रा है।"
+       },
+       {
+        "en": "Only 3 fit.",
+        "hi": "सिर्फ़ 3 बैठती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many rhythms of 7 beats are there?",
+       "hi": "7 मात्रा की कितनी लय हैं?"
+      },
+      "options": [
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 6 beats.",
+        "hi": "यह 6 मात्रा है।"
+       },
+       {
+        "en": "Add 13 + 8.",
+        "hi": "13 + 8 जोड़ो।"
+       },
+       {
+        "en": "Right. 13 + 8.",
+        "hi": "सही। 13 + 8।"
+       },
+       {
+        "en": "That is 7 × 2.",
+        "hi": "यह 7 × 2 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is the count for 5 beats equal to the counts for 4 and 3 beats added?",
+       "hi": "5 मात्रा की गिनती, 4 और 3 मात्रा की गिनतियों के योग के बराबर क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because 4 + 3 = 7",
+        "hi": "क्योंकि 4 + 3 = 7"
+       },
+       {
+        "en": "It is a coincidence",
+        "hi": "यह संयोग है"
+       },
+       {
+        "en": "Because rhythms double",
+        "hi": "क्योंकि लय दो गुनी होती हैं"
+       },
+       {
+        "en": "A rhythm ends in S (4 beats before) or L (3 beats before)",
+        "hi": "लय S पर ख़त्म (पहले 4 मात्रा) या L पर (पहले 3)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "We add counts, not beats.",
+        "hi": "हम गिनतियाँ जोड़ते हैं, मात्रा नहीं।"
+       },
+       {
+        "en": "It always works.",
+        "hi": "यह हमेशा चलता है।"
+       },
+       {
+        "en": "They do not double.",
+        "hi": "ये दो गुनी नहीं होतीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which is a rhythm of 5 beats?",
+       "hi": "कौन-सी 5 मात्रा की लय है?"
+      },
+      "options": [
+       {
+        "en": "S L L",
+        "hi": "S L L"
+       },
+       {
+        "en": "L L L",
+        "hi": "L L L"
+       },
+       {
+        "en": "S S L",
+        "hi": "S S L"
+       },
+       {
+        "en": "L S",
+        "hi": "L S"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 1 + 2 + 2.",
+        "hi": "सही: 1 + 2 + 2।"
+       },
+       {
+        "en": "That is 6 beats.",
+        "hi": "यह 6 मात्रा है।"
+       },
+       {
+        "en": "That is 4 beats.",
+        "hi": "यह 4 मात्रा है।"
+       },
+       {
+        "en": "That is 3 beats.",
+        "hi": "यह 3 मात्रा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which list follows the Virahanka rule?",
+       "hi": "कौन-सी सूची विरहांक नियम मानती है?"
+      },
+      "options": [
+       {
+        "en": "2, 4, 8, 16",
+        "hi": "2, 4, 8, 16"
+       },
+       {
+        "en": "3, 5, 8, 13",
+        "hi": "3, 5, 8, 13"
+       },
+       {
+        "en": "1, 3, 5, 7",
+        "hi": "1, 3, 5, 7"
+       },
+       {
+        "en": "5, 8, 12, 20",
+        "hi": "5, 8, 12, 20"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That doubles.",
+        "hi": "यह दो गुना होता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That adds 2.",
+        "hi": "इसमें 2 जुड़ता है।"
+       },
+       {
+        "en": "5 + 8 = 13.",
+        "hi": "5 + 8 = 13।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In 1, 2, 3, 5, 8, 13, 21, 34, which terms are even?",
+       "hi": "1, 2, 3, 5, 8, 13, 21, 34 में कौन-से पद सम हैं?"
+      },
+      "options": [
+       {
+        "en": "Every other term",
+        "hi": "हर दूसरा पद"
+       },
+       {
+        "en": "None",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "Every third term: 2, 8, 34",
+        "hi": "हर तीसरा पद: 2, 8, 34"
+       },
+       {
+        "en": "All after 2",
+        "hi": "2 के बाद सब"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "3 and 5 are both odd.",
+        "hi": "3 और 5 दोनों विषम हैं।"
+       },
+       {
+        "en": "2 and 8 are even.",
+        "hi": "2 और 8 सम हैं।"
+       },
+       {
+        "en": "Right: odd + odd = even, then the pattern repeats.",
+        "hi": "सही: विषम + विषम = सम, फिर पैटर्न दोहराता है।"
+       },
+       {
+        "en": "3 is odd.",
+        "hi": "3 विषम है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q044",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A sequence follows the same rule but starts 2, 5. What is its 5th term?",
+       "hi": "एक क्रम वही नियम मानता है पर 2, 5 से शुरू होता है। उसका 5वाँ पद?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "19",
+        "hi": "19"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the 4th term.",
+        "hi": "यह 4था पद है।"
+       },
+       {
+        "en": "This sequence starts with 2, 5.",
+        "hi": "यह क्रम 2, 5 से शुरू होता है।"
+       },
+       {
+        "en": "7 + 12 = 19.",
+        "hi": "7 + 12 = 19।"
+       },
+       {
+        "en": "Right: 2, 5, 7, 12, 19.",
+        "hi": "सही: 2, 5, 7, 12, 19।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Digits in disguise: letter puzzles",
+    "hi": "छिपे हुए अंक: अक्षर वाली पहेलियाँ"
+   },
+   "short": {
+    "en": "Letter puzzles",
+    "hi": "अक्षर पहेलियाँ"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Solve sums where letters stand for digits, using place value and reasoning.",
+     "hi": "ऐसे जोड़ हल करना जिनमें अक्षर अंकों की जगह हों, स्थानीय मान और तर्क से।"
+    },
+    {
+     "en": "Check whether a letter puzzle has one solution, several, or none.",
+     "hi": "जाँचना कि अक्षर पहेली का एक हल है, कई हैं, या कोई नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "place value",
+     "hi": "स्थानीय मान",
+     "gloss": {
+      "en": "the value a digit gets from its column: in BA, B counts tens",
+      "hi": "कॉलम से अंक को मिला मान: BA में B दहाई गिनता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch06-q045",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: is A + A always odd or always even, for any digit A?",
+       "hi": "टॉपिक 2 से: किसी भी अंक A के लिए A + A हमेशा सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "always even",
+        "hi": "हमेशा सम"
+       },
+       {
+        "en": "always odd",
+        "hi": "हमेशा विषम"
+       },
+       {
+        "en": "it depends on A",
+        "hi": "A पर निर्भर"
+       },
+       {
+        "en": "always 0",
+        "hi": "हमेशा 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: A + A = 2A.",
+        "hi": "सही: A + A = 2A।"
+       },
+       {
+        "en": "Try A = 3: 6.",
+        "hi": "A = 3 रखो: 6।"
+       },
+       {
+        "en": "Doubling is always even.",
+        "hi": "दो गुना हमेशा सम।"
+       },
+       {
+        "en": "Only when A = 0.",
+        "hi": "सिर्फ़ A = 0 पर।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 2"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Kabir writes a puzzle on the board: AB + B = BA. Each letter is a different digit, and neither number starts with 0. Dev says there are too many choices to ever find the answer.",
+      "hi": "कबीर बोर्ड पर पहेली लिखता है: AB + B = BA। हर अक्षर अलग अंक है, और कोई संख्या 0 से शुरू नहीं होती। देव कहता है कि इतने विकल्प हैं कि उत्तर कभी नहीं मिलेगा।"
+     },
+     "question": {
+      "en": "Can reasoning find the digits without trying everything?",
+      "hi": "क्या तर्क से, सब आज़माए बिना, अंक मिल सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Using columns and limits",
+      "hi": "कॉलम और सीमाओं का फ़ायदा"
+     },
+     "plain": {
+      "en": "In a letter puzzle, each letter stands for one digit, different letters stand for different digits, and a number cannot start with 0. Write what each column says using place value, and use facts like \"a digit is 0 to 9\" and parity to cut down the choices.",
+      "hi": "अक्षर पहेली में हर अक्षर एक अंक की जगह है, अलग अक्षर अलग अंक, और कोई संख्या 0 से शुरू नहीं होती। स्थानीय मान से लिखो कि हर कॉलम क्या कहता है, और \"अंक 0 से 9 तक\" और सम-विषम जैसी बातों से विकल्प घटाओ।"
+     },
+     "body": [
+      {
+       "en": "A + A + A = BA: ones column, 3A ends in A, so 2A ends in 0, so A = 5 (not 0). Then 15: B = 1.",
+       "hi": "A + A + A = BA: इकाई, 3A का आख़िरी अंक A, तो 2A का आख़िरी अंक 0, तो A = 5 (0 नहीं)। फिर 15: B = 1।"
+      },
+      {
+       "en": "AB + B = BA means 10A + B + B = 10B + A, so 9A = 8B. With digits, A = 8 and B = 9: 89 + 9 = 98.",
+       "hi": "AB + B = BA का मतलब 10A + B + B = 10B + A, तो 9A = 8B। अंकों में A = 8 और B = 9: 89 + 9 = 98।"
+      },
+      {
+       "en": "Some puzzles have more than one answer: A × A = BA works for 5 × 5 = 25 and 6 × 6 = 36.",
+       "hi": "कुछ पहेलियों के एक से ज़्यादा उत्तर: A × A = BA, 5 × 5 = 25 और 6 × 6 = 36 पर चलता है।"
+      }
+     ],
+     "board": {
+      "en": "Write each column with place value, then narrow the choices step by step and check.",
+      "hi": "हर कॉलम स्थानीय मान से लिखो, फिर क़दम-दर-क़दम विकल्प घटाओ और जाँचो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Solving a letter puzzle",
+      "hi": "अक्षर वाली पहेली हल करना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m6es0{animation:m6eq0 6s ease-in-out infinite}@keyframes m6eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m6es1{animation:m6eq1 6s ease-in-out infinite}@keyframes m6eq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m6es2{animation:m6eq2 6s ease-in-out infinite}@keyframes m6eq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><rect x=\"20\" y=\"36\" width=\"150\" height=\"132\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text x=\"140\" y=\"62\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">A</text><text x=\"140\" y=\"88\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">A</text><text x=\"140\" y=\"114\" font-size=\"18\" fill=\"#1C1B1A\" text-anchor=\"end\" font-weight=\"bold\">+ A</text><line x1=\"60\" y1=\"122\" x2=\"150\" y2=\"122\" stroke=\"#1C1B1A\" stroke-width=\"1.6\"/><text x=\"140\" y=\"150\" font-size=\"18\" fill=\"#6D28D9\" text-anchor=\"end\" font-weight=\"bold\">B A</text><text data-t=\"k6\" x=\"260\" y=\"54\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6es0\"/><text data-t=\"k7\" x=\"260\" y=\"76\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m6es0\"/><text data-t=\"k8\" x=\"260\" y=\"106\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m6es1\"/><text x=\"260\" y=\"136\" font-size=\"16\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6es2\">5 + 5 + 5 = 15</text><text x=\"260\" y=\"160\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m6es2\">A = 5,  B = 1</text><rect x=\"12\" y=\"184\" width=\"336\" height=\"108\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k11\" x=\"180\" y=\"206\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k12\" x=\"180\" y=\"230\" font-size=\"11\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k13\" x=\"180\" y=\"254\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/><text data-t=\"k14\" x=\"180\" y=\"278\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Letters hide digits: A + A + A = BA",
+       "hi": "अक्षरों में छिपे अंक: A + A + A = BA"
+      },
+      "k6": {
+       "en": "ones: 3 × A ends in A",
+       "hi": "इकाई: 3 × A का आख़िरी अंक A"
+      },
+      "k7": {
+       "en": "so 2 × A ends in 0",
+       "hi": "तो 2 × A का आख़िरी अंक 0"
+      },
+      "k8": {
+       "en": "A is 0 or 5; A cannot be 0",
+       "hi": "A, 0 या 5; A, 0 नहीं हो सकता"
+      },
+      "k11": {
+       "en": "Rules of the puzzle",
+       "hi": "पहेली के नियम"
+      },
+      "k12": {
+       "en": "same letter = same digit; different letters = different digits",
+       "hi": "एक अक्षर = एक अंक; अलग अक्षर = अलग अंक"
+      },
+      "k13": {
+       "en": "a number does not start with 0",
+       "hi": "कोई संख्या 0 से शुरू नहीं होती"
+      },
+      "k14": {
+       "en": "use place value, one column at a time",
+       "hi": "स्थानीय मान लगाओ, एक-एक कॉलम"
+      }
+     },
+     "caption": {
+      "en": "In A + A + A = BA, the ones column says 3 × A ends in A, so 2 × A ends in 0. A is 0 or 5, and A cannot be 0, so A = 5 and 5 + 5 + 5 = 15 gives B = 1.",
+      "hi": "A + A + A = BA में इकाई का कॉलम कहता है कि 3 × A का आख़िरी अंक A है, तो 2 × A का आख़िरी अंक 0। A, 0 या 5 है, और A, 0 नहीं हो सकता, तो A = 5 और 5 + 5 + 5 = 15 से B = 1।"
+     },
+     "alt": {
+      "en": "Left: a column sum A + A + A with the answer B A. Right, step by step: in the ones place, 3 × A ends in A, so 2 × A ends in 0; A is 0 or 5, and A cannot be 0; then 5 + 5 + 5 = 15, so A = 5 and B = 1. A box lists the rules: the same letter is the same digit and different letters are different digits; a number does not start with 0; use place value, one column at a time.",
+      "hi": "बाएँ: कॉलम में जोड़ A + A + A, उत्तर B A। दाएँ, क़दम-दर-क़दम: इकाई में 3 × A का आख़िरी अंक A, तो 2 × A का आख़िरी अंक 0; A, 0 या 5, और A, 0 नहीं हो सकता; फिर 5 + 5 + 5 = 15, तो A = 5 और B = 1। बॉक्स में नियम: एक अक्षर एक ही अंक है और अलग अक्षर अलग अंक; कोई संख्या 0 से शुरू नहीं होती; स्थानीय मान लगाओ, एक-एक कॉलम।"
+     },
+     "notice": [
+      {
+       "en": "Start with the ones column; it gives the strongest clue.",
+       "hi": "इकाई के कॉलम से शुरू करो; सबसे बड़ा सुराग वहीं मिलता है।"
+      },
+      {
+       "en": "Always check the answer in the whole sum.",
+       "hi": "उत्तर को हमेशा पूरे जोड़ में जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Solve AB + B = BA, where A and B are different non-zero digits.",
+      "hi": "AB + B = BA हल करो, जहाँ A और B अलग, शून्य-रहित अंक हैं।"
+     },
+     "steps": [
+      {
+       "en": "Place value: AB = 10A + B and BA = 10B + A. So 10A + 2B = 10B + A.",
+       "hi": "स्थानीय मान: AB = 10A + B और BA = 10B + A। तो 10A + 2B = 10B + A।"
+      },
+      {
+       "en": "Move terms: 9A = 8B. Since 9A must be a multiple of 8, A = 8, and then B = 9.",
+       "hi": "पद खिसकाओ: 9A = 8B। 9A, 8 का गुणज होना चाहिए, तो A = 8, फिर B = 9।"
+      },
+      {
+       "en": "Check: 89 + 9 = 98.",
+       "hi": "जाँच: 89 + 9 = 98।"
+      }
+     ],
+     "answer": {
+      "en": "A = 8, B = 9.",
+      "hi": "A = 8, B = 9।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Solve A + A + A = BA, where A and B are different digits.",
+       "hi": "A + A + A = BA हल करो, जहाँ A और B अलग अंक हैं।"
+      },
+      "shown": [
+       {
+        "en": "Ones column: 3A ends in A, so 2A ends in 0: A is 0 or 5, and A = 0 would make B = 0 too.",
+        "hi": "इकाई: 3A का आख़िरी अंक A, तो 2A का 0: A, 0 या 5, और A = 0 से B भी 0 होता।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch06-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So A and B are…",
+        "hi": "तो A और B हैं…"
+       },
+       "options": [
+        {
+         "en": "A = 3, B = 9",
+         "hi": "A = 3, B = 9"
+        },
+        {
+         "en": "A = 5, B = 1",
+         "hi": "A = 5, B = 1"
+        },
+        {
+         "en": "A = 5, B = 5",
+         "hi": "A = 5, B = 5"
+        },
+        {
+         "en": "A = 6, B = 1",
+         "hi": "A = 6, B = 1"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "3 + 3 + 3 = 9, a one-digit answer.",
+         "hi": "3 + 3 + 3 = 9, एक अंक का उत्तर।"
+        },
+        {
+         "en": "Right. 5 + 5 + 5 = 15.",
+         "hi": "सही। 5 + 5 + 5 = 15।"
+        },
+        {
+         "en": "Different letters need different digits.",
+         "hi": "अलग अक्षरों के अलग अंक चाहिए।"
+        },
+        {
+         "en": "6 + 6 + 6 = 18, not 16.",
+         "hi": "6 + 6 + 6 = 18, 16 नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch06-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many solutions does A × A = BA have, with A and B different non-zero digits?",
+       "hi": "A × A = BA के कितने हल हैं, जहाँ A और B अलग, शून्य-रहित अंक हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Try A = 6 as well.",
+        "hi": "A = 6 भी आज़माओ।"
+       },
+       {
+        "en": "5 × 5 = 25 works.",
+        "hi": "5 × 5 = 25 चलता है।"
+       },
+       {
+        "en": "Right. 5 × 5 = 25 and 6 × 6 = 36.",
+        "hi": "सही। 5 × 5 = 25 और 6 × 6 = 36।"
+       },
+       {
+        "en": "1 × 1 = 1 is one digit; check the rest.",
+        "hi": "1 × 1 = 1 एक अंक है; बाक़ी जाँचो।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A × A must end in A. Which digits squared end in themselves?",
+      "hi": "A × A का आख़िरी अंक A होना चाहिए। किन अंकों का वर्ग उसी अंक पर ख़त्म होता है?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In BA, the letters are multiplied: B × A.",
+      "hi": "BA में अक्षरों का गुणा है: B × A।"
+     },
+     "right": {
+      "en": "In these puzzles, BA is a two-digit number: 10 × B + A.",
+      "hi": "इन पहेलियों में BA दो अंकों की संख्या है: 10 × B + A।"
+     },
+     "why": {
+      "en": "Here letters are digits in place-value columns, not letter-numbers being multiplied as in algebra.",
+      "hi": "यहाँ अक्षर स्थानीय मान के कॉलम के अंक हैं, बीजगणित की तरह गुणा होती अक्षर-संख्याएँ नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Same letter, same digit; different letters, different digits.",
+       "hi": "एक अक्षर, एक अंक; अलग अक्षर, अलग अंक।"
+      },
+      {
+       "en": "A number does not start with 0.",
+       "hi": "कोई संख्या 0 से शुरू नहीं होती।"
+      },
+      {
+       "en": "Use place value: BA = 10B + A.",
+       "hi": "स्थानीय मान लगाओ: BA = 10B + A।"
+      },
+      {
+       "en": "A puzzle may have one, many or no solutions; always check.",
+       "hi": "पहेली के एक, कई या कोई हल नहीं हो सकते; हमेशा जाँचो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. Place value turns AB + B = BA into 9A = 8B, and only A = 8, B = 9 fits: 89 + 9 = 98. Reasoning beat trying all the choices.",
+      "hi": "हाँ। स्थानीय मान से AB + B = BA बनता है 9A = 8B, और सिर्फ़ A = 8, B = 9 बैठता है: 89 + 9 = 98। तर्क, सब विकल्प आज़माने से आगे निकला।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Numbers carry information. Counting taller children, the parity of sums, the totals in a magic square, the growth of rhythms and the place value of hidden digits all let us find answers by reasoning, often without any long calculation.",
+      "hi": "संख्याएँ जानकारी रखती हैं। लंबे बच्चे गिनना, योग का सम-विषम होना, जादुई वर्ग का कुल, लय का बढ़ना और छिपे अंकों का स्थानीय मान, सब से हम तर्क करके उत्तर पा सकते हैं, अक्सर बिना लंबे हिसाब के।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch06-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In A + A = B (one digit each), A = 4. What is B?",
+       "hi": "A + A = B (हर एक एक अंक) में A = 4। B क्या है?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "44",
+        "hi": "44"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Different letters, different digits.",
+        "hi": "अलग अक्षर, अलग अंक।"
+       },
+       {
+        "en": "B is one digit.",
+        "hi": "B एक अंक है।"
+       },
+       {
+        "en": "That is 4 × 4.",
+        "hi": "यह 4 × 4 है।"
+       },
+       {
+        "en": "Right. 4 + 4.",
+        "hi": "सही। 4 + 4।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q049",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the number BA, what is B worth?",
+       "hi": "संख्या BA में B का मान क्या है?"
+      },
+      "options": [
+       {
+        "en": "10 × B",
+        "hi": "10 × B"
+       },
+       {
+        "en": "B",
+        "hi": "B"
+       },
+       {
+        "en": "B × A",
+        "hi": "B × A"
+       },
+       {
+        "en": "100 × B",
+        "hi": "100 × B"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. B is in the tens place.",
+        "hi": "सही। B दहाई में है।"
+       },
+       {
+        "en": "B is in the tens place.",
+        "hi": "B दहाई में है।"
+       },
+       {
+        "en": "BA is a two-digit number, not a product.",
+        "hi": "BA दो अंकों की संख्या है, गुणनफल नहीं।"
+       },
+       {
+        "en": "That is the hundreds place.",
+        "hi": "यह सैकड़े का स्थान है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Solve A + A = BA, where A, B are different digits and B is not 0.",
+       "hi": "A + A = BA हल करो, जहाँ A, B अलग अंक हैं और B, 0 नहीं।"
+      },
+      "options": [
+       {
+        "en": "A = 5, B = 1",
+        "hi": "A = 5, B = 1"
+       },
+       {
+        "en": "No solution",
+        "hi": "कोई हल नहीं"
+       },
+       {
+        "en": "A = 9, B = 1",
+        "hi": "A = 9, B = 1"
+       },
+       {
+        "en": "A = 1, B = 2",
+        "hi": "A = 1, B = 2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "5 + 5 = 10, not 15.",
+        "hi": "5 + 5 = 10, 15 नहीं।"
+       },
+       {
+        "en": "Right. 2A ends in A only for A = 0.",
+        "hi": "सही। 2A का आख़िरी अंक A सिर्फ़ A = 0 पर।"
+       },
+       {
+        "en": "9 + 9 = 18, not 19.",
+        "hi": "9 + 9 = 18, 19 नहीं।"
+       },
+       {
+        "en": "1 + 1 = 2, not 21.",
+        "hi": "1 + 1 = 2, 21 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In AB + BA = 99, with different non-zero digits, how many pairs (A, B) work?",
+       "hi": "AB + BA = 99 में, अलग शून्य-रहित अंकों के साथ, कितने जोड़े (A, B) चलते हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Order matters: (1, 8) and (8, 1) are different.",
+        "hi": "क्रम मायने रखता है: (1, 8) और (8, 1) अलग।"
+       },
+       {
+        "en": "A = B would need 4.5.",
+        "hi": "A = B के लिए 4.5 चाहिए।"
+       },
+       {
+        "en": "Right. 11(A + B) = 99, so A + B = 9: 1+8, 2+7, … 8+1.",
+        "hi": "सही। 11(A + B) = 99, तो A + B = 9: 1+8, 2+7, … 8+1।"
+       },
+       {
+        "en": "Many pairs add to 9.",
+        "hi": "कई जोड़ों का योग 9।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why can a letter puzzle's number not start with 0?",
+       "hi": "अक्षर पहेली की संख्या 0 से शुरू क्यों नहीं हो सकती?"
+      },
+      "options": [
+       {
+        "en": "0 is not a digit",
+        "hi": "0 अंक नहीं है"
+       },
+       {
+        "en": "0 is odd",
+        "hi": "0 विषम है"
+       },
+       {
+        "en": "There is no reason",
+        "hi": "कोई वजह नहीं"
+       },
+       {
+        "en": "Then it would really have fewer digits",
+        "hi": "तब उसमें असल में कम अंक होते"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "0 is a digit.",
+        "hi": "0 एक अंक है।"
+       },
+       {
+        "en": "0 is even.",
+        "hi": "0 सम है।"
+       },
+       {
+        "en": "There is a reason.",
+        "hi": "वजह है।"
+       },
+       {
+        "en": "Right: 07 is just 7.",
+        "hi": "सही: 07 सिर्फ़ 7 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Solve 2 × AB = 98, where AB is a two-digit number.",
+       "hi": "हल करो: 2 × AB = 98, जहाँ AB दो अंकों की संख्या है।"
+      },
+      "options": [
+       {
+        "en": "A = 4, B = 9",
+        "hi": "A = 4, B = 9"
+       },
+       {
+        "en": "A = 9, B = 4",
+        "hi": "A = 9, B = 4"
+       },
+       {
+        "en": "A = 4, B = 8",
+        "hi": "A = 4, B = 8"
+       },
+       {
+        "en": "A = 5, B = 0",
+        "hi": "A = 5, B = 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. AB = 49.",
+        "hi": "सही। AB = 49।"
+       },
+       {
+        "en": "2 × 94 = 188.",
+        "hi": "2 × 94 = 188।"
+       },
+       {
+        "en": "2 × 48 = 96.",
+        "hi": "2 × 48 = 96।"
+       },
+       {
+        "en": "2 × 50 = 100.",
+        "hi": "2 × 50 = 100।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In AB + BA, the sum is always a multiple of which number?",
+       "hi": "AB + BA में योग हमेशा किस संख्या का गुणज है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Try 12 + 21 = 33.",
+        "hi": "12 + 21 = 33 लेकर देखो।"
+       },
+       {
+        "en": "Right: 10A + B + 10B + A = 11(A + B).",
+        "hi": "सही: 10A + B + 10B + A = 11(A + B)।"
+       },
+       {
+        "en": "Try 12 + 21 = 33.",
+        "hi": "12 + 21 = 33 लेकर देखो।"
+       },
+       {
+        "en": "33 is odd.",
+        "hi": "33 विषम है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch06-q055",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Rina claims AB − BA is always a multiple of 9. Is she right?",
+       "hi": "रीना कहती है AB − BA हमेशा 9 का गुणज है। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "No: 52 − 25 = 27 is not",
+        "hi": "नहीं: 52 − 25 = 27 नहीं है"
+       },
+       {
+        "en": "Only when A is even",
+        "hi": "सिर्फ़ जब A सम हो"
+       },
+       {
+        "en": "Yes: it is 9(A − B)",
+        "hi": "हाँ: यह 9(A − B) है"
+       },
+       {
+        "en": "No: it is a multiple of 11",
+        "hi": "नहीं: यह 11 का गुणज है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "27 = 9 × 3.",
+        "hi": "27 = 9 × 3।"
+       },
+       {
+        "en": "It is always true.",
+        "hi": "यह हमेशा सच है।"
+       },
+       {
+        "en": "Right: 10A + B − 10B − A.",
+        "hi": "सही: 10A + B − 10B − A।"
+       },
+       {
+        "en": "That is AB + BA.",
+        "hi": "वह AB + BA है।"
+       }
+      ]
+     }
+    ]
+   },
+   "why_no_lab": {
+    "en": "Letter puzzles are solved by reasoning step by step in writing; a lab would only let students guess digits.",
+    "hi": "अक्षर पहेलियाँ लिखकर क़दम-दर-क़दम तर्क से हल होती हैं; लैब में बच्चे बस अंक अंदाज़े से भरते।"
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch06-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Heights from the front: 150, 140, 160, 145 cm. What does the 4th child call?",
+     "hi": "आगे से लंबाई: 150, 140, 160, 145 cm। चौथा बच्चा क्या बोलता है?"
+    },
+    "options": [
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "140 is shorter than 145.",
+      "hi": "140, 145 से छोटा है।"
+     },
+     {
+      "en": "Two ahead are taller.",
+      "hi": "आगे दो लंबे हैं।"
+     },
+     {
+      "en": "Some ahead are taller.",
+      "hi": "आगे कुछ लंबे हैं।"
+     },
+     {
+      "en": "Right. 150 and 160 are taller.",
+      "hi": "सही। 150 और 160 लंबे हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which line of calls is impossible?",
+     "hi": "बोली संख्याओं की कौन-सी लाइन नामुमकिन है?"
+    },
+    "options": [
+     {
+      "en": "0, 0, 3",
+      "hi": "0, 0, 3"
+     },
+     {
+      "en": "0, 1, 2",
+      "hi": "0, 1, 2"
+     },
+     {
+      "en": "0, 0, 0",
+      "hi": "0, 0, 0"
+     },
+     {
+      "en": "0, 1, 1",
+      "hi": "0, 1, 1"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: only 2 children are ahead of the 3rd.",
+      "hi": "सही: तीसरे के आगे सिर्फ़ 2 हैं।"
+     },
+     {
+      "en": "Possible.",
+      "hi": "मुमकिन।"
+     },
+     {
+      "en": "Possible.",
+      "hi": "मुमकिन।"
+     },
+     {
+      "en": "Possible.",
+      "hi": "मुमकिन।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Is 45 + 67 + 89 odd or even?",
+     "hi": "45 + 67 + 89 सम है या विषम?"
+    },
+    "options": [
+     {
+      "en": "even",
+      "hi": "सम"
+     },
+     {
+      "en": "odd",
+      "hi": "विषम"
+     },
+     {
+      "en": "cannot tell",
+      "hi": "पता नहीं"
+     },
+     {
+      "en": "zero",
+      "hi": "शून्य"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Three leftovers.",
+      "hi": "तीन बचे।"
+     },
+     {
+      "en": "Right: three odd numbers. (201)",
+      "hi": "सही: तीन विषम। (201)"
+     },
+     {
+      "en": "Count odds.",
+      "hi": "विषम गिनो।"
+     },
+     {
+      "en": "It is 201.",
+      "hi": "यह 201 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Is 13 × 24 odd or even?",
+     "hi": "13 × 24 सम है या विषम?"
+    },
+    "options": [
+     {
+      "en": "odd",
+      "hi": "विषम"
+     },
+     {
+      "en": "cannot tell",
+      "hi": "पता नहीं"
+     },
+     {
+      "en": "even",
+      "hi": "सम"
+     },
+     {
+      "en": "it is 312, odd",
+      "hi": "यह 312, विषम"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "One factor is even.",
+      "hi": "एक गुणक सम है।"
+     },
+     {
+      "en": "The rule tells.",
+      "hi": "नियम बताता है।"
+     },
+     {
+      "en": "Right: 24 is even.",
+      "hi": "सही: 24 सम है।"
+     },
+     {
+      "en": "312 is even.",
+      "hi": "312 सम है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q060",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is always odd for a whole number n?",
+     "hi": "पूर्ण संख्या n के लिए हमेशा विषम कौन-सा है?"
+    },
+    "options": [
+     {
+      "en": "2n",
+      "hi": "2n"
+     },
+     {
+      "en": "n + 2",
+      "hi": "n + 2"
+     },
+     {
+      "en": "2n + 2",
+      "hi": "2n + 2"
+     },
+     {
+      "en": "2n + 1",
+      "hi": "2n + 1"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "Always even.",
+      "hi": "हमेशा सम।"
+     },
+     {
+      "en": "Same parity as n.",
+      "hi": "n जैसा।"
+     },
+     {
+      "en": "Always even.",
+      "hi": "हमेशा सम।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a 1 to 9 magic square, a diagonal reads 8, 5, ?. Missing number?",
+     "hi": "1 से 9 वाले जादुई वर्ग में विकर्ण 8, 5, ?। छूटी संख्या?"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 15 − 13.",
+      "hi": "सही। 15 − 13।"
+     },
+     {
+      "en": "8 + 5 + 3 = 16.",
+      "hi": "8 + 5 + 3 = 16।"
+     },
+     {
+      "en": "8 + 5 + 7 = 20.",
+      "hi": "8 + 5 + 7 = 20।"
+     },
+     {
+      "en": "8 + 5 + 1 = 14.",
+      "hi": "8 + 5 + 1 = 14।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q062",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A 3 by 3 magic square uses 5 to 13. What is its magic sum?",
+     "hi": "3 गुणा 3 जादुई वर्ग में 5 से 13 तक। जादुई योग?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "27",
+      "hi": "27"
+     },
+     {
+      "en": "81",
+      "hi": "81"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is for 1 to 9.",
+      "hi": "यह 1 से 9 के लिए है।"
+     },
+     {
+      "en": "Right. Total 81, ÷ 3.",
+      "hi": "सही। कुल 81, ÷ 3।"
+     },
+     {
+      "en": "That is the total.",
+      "hi": "यह कुल है।"
+     },
+     {
+      "en": "That is the middle number.",
+      "hi": "यह बीच की संख्या है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Next Virahanka number: 13, 21, 34, ___",
+     "hi": "अगली विरहांक संख्या: 13, 21, 34, ___"
+    },
+    "options": [
+     {
+      "en": "47",
+      "hi": "47"
+     },
+     {
+      "en": "68",
+      "hi": "68"
+     },
+     {
+      "en": "55",
+      "hi": "55"
+     },
+     {
+      "en": "42",
+      "hi": "42"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Add 21 + 34.",
+      "hi": "21 + 34 जोड़ो।"
+     },
+     {
+      "en": "That doubles 34.",
+      "hi": "इसमें 34 दो गुना।"
+     },
+     {
+      "en": "Right. 21 + 34.",
+      "hi": "सही। 21 + 34।"
+     },
+     {
+      "en": "Add the last two.",
+      "hi": "आख़िरी दो जोड़ो।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many rhythms of 5 beats (short 1, long 2) are there?",
+     "hi": "5 मात्रा (छोटा 1, लंबा 2) की कितनी लय हैं?"
+    },
+    "options": [
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is 4 beats.",
+      "hi": "यह 4 मात्रा है।"
+     },
+     {
+      "en": "Add 5 + 3.",
+      "hi": "5 + 3 जोड़ो।"
+     },
+     {
+      "en": "That is 6 beats.",
+      "hi": "यह 6 मात्रा है।"
+     },
+     {
+      "en": "Right. 5 + 3.",
+      "hi": "सही। 5 + 3।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q065",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Solve A + A + A = BA with different digits.",
+     "hi": "अलग अंकों के साथ A + A + A = BA हल करो।"
+    },
+    "options": [
+     {
+      "en": "A = 5, B = 1",
+      "hi": "A = 5, B = 1"
+     },
+     {
+      "en": "A = 4, B = 1",
+      "hi": "A = 4, B = 1"
+     },
+     {
+      "en": "A = 6, B = 1",
+      "hi": "A = 6, B = 1"
+     },
+     {
+      "en": "A = 5, B = 5",
+      "hi": "A = 5, B = 5"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 15.",
+      "hi": "सही। 15।"
+     },
+     {
+      "en": "4 × 3 = 12, not 14.",
+      "hi": "4 × 3 = 12, 14 नहीं।"
+     },
+     {
+      "en": "6 × 3 = 18, not 16.",
+      "hi": "6 × 3 = 18, 16 नहीं।"
+     },
+     {
+      "en": "Letters must differ.",
+      "hi": "अक्षर अलग होने चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q066",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Can 9 odd numbers add up to 100?",
+     "hi": "क्या 9 विषम संख्याओं का योग 100 हो सकता है?"
+    },
+    "options": [
+     {
+      "en": "Yes",
+      "hi": "हाँ"
+     },
+     {
+      "en": "No: the sum is odd",
+      "hi": "नहीं: योग विषम होगा"
+     },
+     {
+      "en": "Only with repeats",
+      "hi": "सिर्फ़ दोहराने पर"
+     },
+     {
+      "en": "Only with 1s",
+      "hi": "सिर्फ़ 1 से"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "9 odds give an odd sum.",
+      "hi": "9 विषम से योग विषम।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Repeats do not change parity.",
+      "hi": "दोहराने से सम-विषम नहीं बदलता।"
+     },
+     {
+      "en": "Still odd.",
+      "hi": "फिर भी विषम।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Calls for 5 children: 0, 1, 2, 3, 0. Who is tallest?",
+     "hi": "5 बच्चों की संख्याएँ: 0, 1, 2, 3, 0। सबसे लंबा कौन?"
+    },
+    "options": [
+     {
+      "en": "Child 1",
+      "hi": "बच्चा 1"
+     },
+     {
+      "en": "Child 4",
+      "hi": "बच्चा 4"
+     },
+     {
+      "en": "Child 5",
+      "hi": "बच्चा 5"
+     },
+     {
+      "en": "Cannot tell",
+      "hi": "पता नहीं"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Child 5 is taller than child 1.",
+      "hi": "बच्चा 5, बच्चे 1 से लंबा।"
+     },
+     {
+      "en": "Child 4 is the shortest of the first four.",
+      "hi": "बच्चा 4 पहले चार में सबसे छोटा।"
+     },
+     {
+      "en": "Right: taller than all four ahead.",
+      "hi": "सही: आगे के चारों से लंबा।"
+     },
+     {
+      "en": "The calls tell.",
+      "hi": "संख्याएँ बताती हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "What is AB + BA when A + B = 7?",
+     "hi": "जब A + B = 7 हो तो AB + BA क्या है?"
+    },
+    "options": [
+     {
+      "en": "70",
+      "hi": "70"
+     },
+     {
+      "en": "14",
+      "hi": "14"
+     },
+     {
+      "en": "49",
+      "hi": "49"
+     },
+     {
+      "en": "77",
+      "hi": "77"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "It is 11(A + B).",
+      "hi": "यह 11(A + B) है।"
+     },
+     {
+      "en": "Place value: 11 × 7.",
+      "hi": "स्थानीय मान: 11 × 7।"
+     },
+     {
+      "en": "That is 7 × 7.",
+      "hi": "यह 7 × 7 है।"
+     },
+     {
+      "en": "Right: 11 × 7.",
+      "hi": "सही: 11 × 7।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-q069",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Why does each Virahanka number equal the sum of the two before?",
+     "hi": "हर विरहांक संख्या पिछली दो के योग के बराबर क्यों है?"
+    },
+    "options": [
+     {
+      "en": "A rhythm ends in a short or a long beat",
+      "hi": "लय छोटी या लंबी थाप पर ख़त्म होती है"
+     },
+     {
+      "en": "Because numbers grow",
+      "hi": "क्योंकि संख्याएँ बढ़ती हैं"
+     },
+     {
+      "en": "Because 1 + 1 = 2",
+      "hi": "क्योंकि 1 + 1 = 2"
+     },
+     {
+      "en": "It is a rule we choose",
+      "hi": "यह हमारा चुना नियम है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That is not a reason.",
+      "hi": "यह वजह नहीं।"
+     },
+     {
+      "en": "That is one case.",
+      "hi": "यह एक उदाहरण है।"
+     },
+     {
+      "en": "It follows from counting.",
+      "hi": "यह गिनने से निकलता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Six children, from the front, have heights 132, 147, 128, 151, 140, 155 cm. Each calls out the number of taller children in front.",
+     "hi": "आगे से छह बच्चों की लंबाई 132, 147, 128, 151, 140, 155 cm है। हर बच्चा आगे के लंबे बच्चों की गिनती बोलता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What does the 5th child (140 cm) call?",
+       "hi": "5वाँ बच्चा (140 cm) क्या बोलता है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "132 and 128 are shorter.",
+        "hi": "132 और 128 छोटे हैं।"
+       },
+       {
+        "en": "Right: 147 and 151.",
+        "hi": "सही: 147 और 151।"
+       },
+       {
+        "en": "Only two ahead are taller.",
+        "hi": "आगे सिर्फ़ दो लंबे।"
+       },
+       {
+        "en": "147 and 151 are both taller.",
+        "hi": "147 और 151 दोनों लंबे।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many children call 0?",
+       "hi": "कितने बच्चे 0 बोलते हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Several are taller than all ahead.",
+        "hi": "कई आगे वालों से लंबे हैं।"
+       },
+       {
+        "en": "Count 155 too.",
+        "hi": "155 भी गिनो।"
+       },
+       {
+        "en": "Right: 132, 147, 151, 155.",
+        "hi": "सही: 132, 147, 151, 155।"
+       },
+       {
+        "en": "128 and 140 have taller ahead.",
+        "hi": "128 और 140 के आगे लंबे हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Meher adds 6 numbers: four of them are odd and two are even. Arjun adds 7 numbers, all odd.",
+     "hi": "मेहर 6 संख्याएँ जोड़ती है: चार विषम और दो सम। अर्जुन 7 संख्याएँ जोड़ता है, सब विषम।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Is Meher's sum odd or even?",
+       "hi": "मेहर का योग सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "zero",
+        "hi": "शून्य"
+       },
+       {
+        "en": "even",
+        "hi": "सम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Four leftovers pair up.",
+        "hi": "चार बचे जोड़े बनाते हैं।"
+       },
+       {
+        "en": "Count the odds.",
+        "hi": "विषम गिनो।"
+       },
+       {
+        "en": "It is some even number.",
+        "hi": "यह कोई सम संख्या है।"
+       },
+       {
+        "en": "Right: four odds.",
+        "hi": "सही: चार विषम।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If both sums are added together, is the total odd or even?",
+       "hi": "दोनों योग जोड़ें तो कुल सम है या विषम?"
+      },
+      "options": [
+       {
+        "en": "odd",
+        "hi": "विषम"
+       },
+       {
+        "en": "even",
+        "hi": "सम"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: even + odd.",
+        "hi": "सही: सम + विषम।"
+       },
+       {
+        "en": "Arjun's sum is odd.",
+        "hi": "अर्जुन का योग विषम है।"
+       },
+       {
+        "en": "Parity decides.",
+        "hi": "सम-विषम तय करता है।"
+       },
+       {
+        "en": "That counts numbers, not their sum.",
+        "hi": "यह संख्याएँ गिनता है, योग नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-c072",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A staircase has 6 steps. Zoya climbs either 1 step or 2 steps at a time.",
+     "hi": "एक सीढ़ी में 6 पायदान हैं। ज़ोया एक बार में 1 या 2 पायदान चढ़ती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many ways are there to climb 3 steps?",
+       "hi": "3 पायदान चढ़ने के कितने तरीक़े हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "You missed one.",
+        "hi": "एक छूट गया।"
+       },
+       {
+        "en": "Right: 1+1+1, 1+2, 2+1.",
+        "hi": "सही: 1+1+1, 1+2, 2+1।"
+       },
+       {
+        "en": "2+2 is 4 steps.",
+        "hi": "2+2 तो 4 पायदान।"
+       },
+       {
+        "en": "Only 3 work.",
+        "hi": "सिर्फ़ 3 चलते हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many ways to climb all 6 steps?",
+       "hi": "सारे 6 पायदान चढ़ने के कितने तरीक़े?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "64",
+        "hi": "64"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is 5 steps.",
+        "hi": "यह 5 पायदान है।"
+       },
+       {
+        "en": "Add 8 + 5.",
+        "hi": "8 + 5 जोड़ो।"
+       },
+       {
+        "en": "Right: 1, 2, 3, 5, 8, 13.",
+        "hi": "सही: 1, 2, 3, 5, 8, 13।"
+       },
+       {
+        "en": "That doubles each time.",
+        "hi": "यह हर बार दो गुना है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Explain how to find the magic sum of a 3 by 3 magic square made from 1 to 9, and use it to fill the row 6, ?, 8.",
+     "hi": "समझाओ कि 1 से 9 वाले 3 गुणा 3 जादुई वर्ग का जादुई योग कैसे निकालें, और उससे लाइन 6, ?, 8 भरो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The total of 1 to 9 is 45, and three equal rows share it, so each row is 15. The missing number is 15 − 6 − 8 = 1.",
+     "hi": "1 से 9 का कुल 45, और तीन बराबर लाइनें इसे बाँटती हैं, तो हर लाइन 15। छूटी संख्या 15 − 6 − 8 = 1।"
+    },
+    "rubric": [
+     {
+      "en": "Uses total 45 ÷ 3",
+      "hi": "कुल 45 ÷ 3 लिया"
+     },
+     {
+      "en": "Gets 1",
+      "hi": "1 पाया"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-s074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Show that the sum of two odd numbers is always even, using 2m + 1 and 2n + 1.",
+     "hi": "2m + 1 और 2n + 1 से दिखाओ कि दो विषम संख्याओं का योग हमेशा सम है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "(2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1), which is 2 times a whole number, so it is even.",
+     "hi": "(2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1), जो किसी पूर्ण संख्या का 2 गुना है, तो सम है।"
+    },
+    "rubric": [
+     {
+      "en": "Adds to 2m + 2n + 2",
+      "hi": "2m + 2n + 2 तक जोड़ा"
+     },
+     {
+      "en": "Writes it as 2 × something",
+      "hi": "2 × कुछ के रूप में लिखा"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch06-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Ravi solves AB + B = BA and says A = 9, B = 8. Check his answer and find the correct one.",
+     "hi": "रवि AB + B = BA हल करता है और कहता है A = 9, B = 8। उसका उत्तर जाँचो और सही उत्तर निकालो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Check: 98 + 8 = 106, not 89, so he is wrong. 10A + 2B = 10B + A gives 9A = 8B, so A = 8 and B = 9: 89 + 9 = 98.",
+     "hi": "जाँच: 98 + 8 = 106, 89 नहीं, तो वह ग़लत है। 10A + 2B = 10B + A से 9A = 8B, तो A = 8 और B = 9: 89 + 9 = 98।"
+    },
+    "rubric": [
+     {
+      "en": "Shows 98 + 8 ≠ 89",
+      "hi": "दिखाया कि 98 + 8 ≠ 89"
+     },
+     {
+      "en": "Uses place value to get 9A = 8B",
+      "hi": "स्थानीय मान से 9A = 8B पाया"
+     },
+     {
+      "en": "Gives A = 8, B = 9",
+      "hi": "A = 8, B = 9 दिया"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp106"
+ }
+}
