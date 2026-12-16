@@ -46,15 +46,20 @@
   {
    "id": "c07-english-gepr1-ch01-story",
    "topic": "1.1",
-   "template": "sequence",
+   "template": "langbox",
    "title": {
     "en": "The story in order",
     "hi": "कहानी का सही क्रम"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "order",
+    "title": {
+     "en": "Jahnavi and the River",
+     "hi": "जाह्नवी और नदी"
+    },
+    "cards": [
      {
       "id": "cry",
       "text": {
@@ -65,14 +70,14 @@
      {
       "id": "voice",
       "text": {
-       "en": "A sleepy voice asks what is wrong: the River speaks",
-       "hi": "एक नींद-भरी आवाज़ पूछती है क्या हुआ: नदी बोल रही है"
+       "en": "A sleepy voice asks what is wrong: the River is speaking",
+       "hi": "एक उनींदी आवाज़ पूछती है क्या हुआ: नदी बोल रही है"
       }
      },
      {
       "id": "wish",
       "text": {
-       "en": "She tells the River she wants to go to school",
+       "en": "She tells the River that she wants to go to school",
        "hi": "वह नदी को बताती है कि वह स्कूल जाना चाहती है"
       }
      },
@@ -87,14 +92,14 @@
       "id": "school",
       "text": {
        "en": "Jahnavi sits at the back of the class and listens",
-       "hi": "जाह्नवी कक्षा में पीछे बैठकर सुनती है"
+       "hi": "जाह्नवी क्लास में पीछे बैठकर सुनती है"
       }
      },
      {
       "id": "teacher",
       "text": {
        "en": "The teacher visits her father and talks to him",
-       "hi": "शिक्षक उसके पिता से मिलकर बात करते हैं"
+       "hi": "टीचर की उसके पिता से मुलाक़ात और बात होती है"
       }
      },
      {
@@ -109,61 +114,97 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:cry",
+     "target": "card:cry",
      "expect": "placed:cry",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "A story starts with a problem. Find the card where Jahnavi is unhappy and tap it.",
+      "hi": "कहानी किसी परेशानी से शुरू होती है। वह कार्ड ढूँढो जिसमें जाह्नवी दुखी है, और उसे छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What does Jahnavi do right after the River gives her advice?",
-      "hi": "नदी की सलाह के बाद जाह्नवी क्या करती है?"
+      "en": "Jahnavi is crying by the river. What happens next?",
+      "hi": "जाह्नवी नदी किनारे रो रही है। आगे क्या होता है?"
      },
      "options": [
       {
-       "id": "school",
-       "en": "She goes to school and listens",
-       "hi": "वह स्कूल जाकर सुनती है"
+       "id": "voice",
+       "en": "A voice speaks to her: the River",
+       "hi": "उससे एक आवाज़ बात करती है: नदी"
       },
       {
-       "id": "sea",
-       "en": "She sails to the sea",
-       "hi": "वह समुद्र की ओर नाव चलाती है"
+       "id": "class",
+       "en": "She walks straight into a class",
+       "hi": "वह सीधे क्लास में चली जाती है"
       },
       {
-       "id": "sleep",
-       "en": "She goes to sleep",
-       "hi": "वह सो जाती है"
+       "id": "teacher",
+       "en": "The teacher comes to see her father",
+       "hi": "टीचर उसके पिता से मिलने आते हैं"
       }
      ],
-     "answer": "school"
+     "answer": "voice"
     },
     {
      "kind": "do",
-     "target": "item:happy",
-     "expect": "placed:happy",
+     "target": "card:voice",
+     "expect": "placed:voice",
      "say": {
-      "en": "Now put the LAST card in the last place.",
-      "hi": "अब सबसे आख़िरी कार्ड को आख़िरी स्थान पर रखो।"
+      "en": "Yes, someone notices her sadness. Tap the card where the River speaks.",
+      "hi": "हाँ, कोई उसका दुख देखता है। वह कार्ड छुओ जिसमें नदी बोलती है।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "card:wish",
+     "expect": "placed:wish",
      "say": {
-      "en": "Fill every place in order, then press Check.",
-      "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
+      "en": "Now Jahnavi shares her wish. Tap the card where she says what she wants.",
+      "hi": "अब जाह्नवी अपनी इच्छा बताती है। वह कार्ड छुओ जिसमें वह बताती है कि उसे क्या चाहिए।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:advice",
+     "expect": "placed:advice",
+     "say": {
+      "en": "A helper gives advice. Tap the card with the River's advice.",
+      "hi": "एक मददगार सलाह देता है। नदी की सलाह वाला कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:school",
+     "expect": "placed:school",
+     "say": {
+      "en": "Jahnavi acts on the advice. Tap the card that shows her brave step.",
+      "hi": "जाह्नवी सलाह पर चलती है। वह कार्ड छुओ जो उसका हिम्मत भरा क़दम दिखाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:teacher",
+     "expect": "placed:teacher",
+     "say": {
+      "en": "Someone notices her at school and helps. Tap that card.",
+      "hi": "स्कूल में कोई उसे देखता है और मदद करता है। वह कार्ड छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:happy",
+     "expect": "placed:happy",
+     "say": {
+      "en": "Tap the last card: how does the story end?",
+      "hi": "आख़िरी कार्ड छुओ: कहानी कैसे ख़त्म होती है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A story moves step by step: a problem, a helper, a brave action and a happy end. Jahnavi cries, the River gives hope, she acts, and her wish comes true. The order shows how her courage grew.",
-      "hi": "कहानी क़दम-दर-क़दम आगे बढ़ती है: एक समस्या, एक मददगार, एक साहसी काम और सुखद अंत। जाह्नवी रोती है, नदी आशा देती है, वह क़दम उठाती है और उसकी इच्छा पूरी होती है। इस क्रम से उसका साहस बढ़ता दिखता है।"
+      "en": "Look at the map from top to bottom. Beginning: Jahnavi has a problem and the River speaks. Middle: she tells her wish, gets advice and takes a brave step. End: the teacher helps and her wish comes true. Each event happens because of the one before it.",
+      "hi": "नक्शे को ऊपर से नीचे पढ़ो। शुरुआत: जाह्नवी की परेशानी है और नदी बोलती है। बीच: वह इच्छा बताती है, सलाह पाती है और हिम्मत का क़दम उठाती है। अंत: टीचर की मदद मिलती है और इच्छा पूरी होती है। हर घटना पिछली घटना की वजह से होती है।"
      }
     },
     {
@@ -171,83 +212,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did Jahnavi cry at the start?",
-        "hi": "जाह्नवी शुरू में क्यों रोई?"
+        "en": "Why does Jahnavi sit at the back of the class?",
+        "hi": "जाह्नवी क्लास में पीछे क्यों बैठती है?"
        },
        "options": [
         {
-         "en": "She could not go to school",
-         "hi": "वह स्कूल नहीं जा पा रही थी"
+         "en": "The River told her to slip in and listen",
+         "hi": "नदी ने कहा था कि चुपके से जाकर सुनो"
         },
         {
-         "en": "She lost her way home",
-         "hi": "वह घर का रास्ता भूल गई थी"
+         "en": "The teacher sent her there as a punishment",
+         "hi": "टीचर ने सज़ा देकर उसे वहाँ बिठाया"
         },
         {
-         "en": "She was afraid of the lizard",
-         "hi": "वह छिपकली से डर गई थी"
+         "en": "She wanted to sleep",
+         "hi": "वह सोना चाहती थी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Her family had not sent her to school, and she badly wanted to learn.",
-        "hi": "उसके घर वालों ने उसे स्कूल नहीं भेजा था, और वह सीखना चाहती थी।"
-       },
        "wrong": [
         "",
         {
-         "en": "She was not lost. She was sitting at her usual spot by the river.",
-         "hi": "वह खोई नहीं थी। वह नदी के पास अपनी रोज़ की जगह पर बैठी थी।"
+         "en": "Nothing in the story says she was punished. Think of the River's advice.",
+         "hi": "कहानी में सज़ा की कोई बात नहीं है। नदी की सलाह याद करो।"
         },
         {
-         "en": "She was not scared of the lizard. She was not afraid of it at all.",
-         "hi": "वह छिपकली से नहीं डरी थी। उसे उससे बिल्कुल डर नहीं लगता था।"
+         "en": "She came to listen and learn, not to sleep.",
+         "hi": "वह सुनने और सीखने आई थी, सोने नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The River's advice, slip in and listen, leads to her brave step.",
+        "hi": "नदी की सलाह, चुपके से जाकर सुनो, उसके हिम्मत वाले क़दम तक ले जाती है।"
+       }
       },
       {
        "q": {
-        "en": "What did the River want Jahnavi to believe?",
-        "hi": "नदी जाह्नवी को क्या विश्वास दिलाना चाहती थी?"
+        "en": "Which event is in the middle of the story?",
+        "hi": "कौन-सी घटना कहानी के बीच में है?"
        },
        "options": [
         {
-         "en": "Girls can do as much as boys",
-         "hi": "लड़कियाँ भी लड़कों जितना कर सकती हैं"
+         "en": "She cries by the river",
+         "hi": "वह नदी किनारे रोती है"
         },
         {
-         "en": "Rivers are faster than trains",
-         "hi": "नदियाँ रेलगाड़ी से तेज़ होती हैं"
+         "en": "She listens at the back of the class",
+         "hi": "वह क्लास में पीछे बैठकर सुनती है"
         },
         {
-         "en": "School is not important",
-         "hi": "स्कूल ज़रूरी नहीं है"
+         "en": "She says: I did it!",
+         "hi": "वह कहती है: मैंने कर दिखाया!"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "The River told her that little girls can do as much as little boys, so she should try.",
-        "hi": "नदी ने कहा कि छोटी लड़कियाँ भी लड़कों जितना कर सकती हैं, इसलिए उसे कोशिश करनी चाहिए।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "Crying by the river is the problem at the beginning.",
+         "hi": "नदी किनारे रोना शुरुआत की परेशानी है।"
+        },
         "",
         {
-         "en": "The River only talked about its own speed to reach the sea. It said nothing about trains being slower.",
-         "hi": "नदी ने सिर्फ़ समुद्र तक पहुँचने की जल्दी बताई थी। रेलगाड़ी के धीमे होने की बात नहीं कही थी।"
-        },
-        {
-         "en": "The River told her to go to school, so it thought school was important.",
-         "hi": "नदी ने उसे स्कूल जाने को कहा, यानी वह स्कूल को ज़रूरी मानती थी।"
+         "en": "This is the happy end of the story.",
+         "hi": "यह कहानी का सुखद अंत है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Listening in class is her brave step in the middle.",
+        "hi": "क्लास में सुनना बीच का हिम्मत वाला क़दम है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Retell the story to a friend in your own words. Which part showed Jahnavi's courage the most?",
-      "hi": "यह कहानी अपने शब्दों में किसी दोस्त को सुनाओ। कौन-सा हिस्सा जाह्नवी का साहस सबसे ज़्यादा दिखाता है?"
+      "en": "Press Start again and build the map without help. Then tell the story to a friend using first, then, after that and at last.",
+      "hi": "Start again दबाओ और बिना मदद के नक्शा बनाओ। फिर first, then, after that और at last लगाकर दोस्त को कहानी सुनाओ।"
      }
     }
    ]
@@ -326,11 +367,11 @@
    "steps": [
     {
      "kind": "do",
-     "target": "play",
-     "expect": "played",
+     "target": "word:splashed",
+     "expect": "found:splashed",
      "say": {
-      "en": "Press Play and listen to the little passage.",
-      "hi": "चलाओ दबाओ और यह छोटा अंश सुनो।"
+      "en": "Read the lines. Tap the word \"splashed\" to see what it means.",
+      "hi": "पंक्तियाँ पढ़ो। \"splashed\" शब्द छुओ और उसका अर्थ देखो।"
      }
     },
     {
@@ -338,58 +379,58 @@
      "target": "word:murmuring",
      "expect": "found:murmuring",
      "say": {
-      "en": "Find the word that means speaking in a low, soft voice. Tap it in the text.",
-      "hi": "वह शब्द ढूँढो जिसका अर्थ धीमी, हल्की आवाज़ में बोलना है। उसे पाठ में छुओ।"
+      "en": "The River speaks softly. Tap \"murmuring\" to hear what kind of sound that is.",
+      "hi": "नदी धीरे बोलती है। \"murmuring\" छुओ और देखो यह कैसी आवाज़ है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which word sounds like dry leaves moving in the wind?",
-      "hi": "कौन-सा शब्द सूखे पत्तों के हवा में हिलने जैसा सुनाई देता है?"
+      "en": "Parrots make a sudden, high, sharp sound in the bamboo. Which word fits that sound?",
+      "hi": "तोते बाँस में अचानक ऊँची, तीखी आवाज़ करते हैं। कौन-सा शब्द उस आवाज़ पर ठीक बैठता है?"
      },
      "options": [
       {
-       "id": "rustle",
-       "en": "rustle",
-       "hi": "rustle (सरसराहट)"
-      },
-      {
        "id": "shrieked",
        "en": "shrieked",
-       "hi": "shrieked (चीख़ा)"
+       "hi": "शब्द: shrieked"
       },
       {
-       "id": "splashed",
-       "en": "splashed",
-       "hi": "splashed (छपाक की आवाज़)"
+       "id": "rustle",
+       "en": "rustle",
+       "hi": "शब्द: rustle"
+      },
+      {
+       "id": "murmuring",
+       "en": "murmuring",
+       "hi": "शब्द: murmuring"
       }
      ],
-     "answer": "rustle"
-    },
-    {
-     "kind": "do",
-     "target": "word:rustle",
-     "expect": "found:rustle",
-     "say": {
-      "en": "Tap the word 'rustle' in the text.",
-      "hi": "पाठ में 'rustle' शब्द को छुओ।"
-     }
+     "answer": "shrieked"
     },
     {
      "kind": "do",
      "target": "word:shrieked",
      "expect": "found:shrieked",
      "say": {
-      "en": "Now find the word for the parrots' high, sharp cry.",
-      "hi": "अब तोतों की ऊँची, तीखी चीख का शब्द ढूँढो।"
+      "en": "Tap \"shrieked\" and check your guess.",
+      "hi": "\"shrieked\" छुओ और अपना अनुमान जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:rustle",
+     "expect": "found:rustle",
+     "say": {
+      "en": "Dry leaves make a different sound. Tap \"rustle\".",
+      "hi": "सूखे पत्ते अलग आवाज़ करते हैं। \"rustle\" छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Some words are sound words: they make us hear the scene. Splashed, rustle and shrieked are different sounds. Murmuring is quiet, and shrieked is loud. Choose the sound word that fits the picture in your mind.",
-      "hi": "कुछ शब्द ध्वनि-शब्द होते हैं: वे हमें दृश्य सुनवा देते हैं। Splashed, rustle और shrieked अलग-अलग आवाज़ें हैं। Murmuring धीमा है और shrieked तेज़। जो शब्द आपके मन के चित्र से मेल खाए वही चुनो।"
+      "en": "Sound words help us hear a scene. Murmuring and rustle are soft sounds. Shrieked and rattling are sharp, loud sounds. Gasped is the quick breath we take when we are surprised. A good writer picks the sound word that matches how loud and how sudden a sound is.",
+      "hi": "आवाज़ वाले शब्द हमें दृश्य सुनने में मदद करते हैं। Murmuring और rustle हल्की आवाज़ें हैं। Shrieked और rattling तीखी, तेज़ आवाज़ें हैं। Gasped वह झटपट साँस है जो हम हैरानी में लेते हैं। अच्छा लेखक वह शब्द चुनता है जो आवाज़ के तेज़ या अचानक होने से मेल खाए।"
      }
     },
     {
@@ -397,83 +438,83 @@
      "items": [
       {
        "q": {
-        "en": "Which word describes a quiet sound?",
-        "hi": "कौन-सा शब्द धीमी आवाज़ बताता है?"
+        "en": "A train goes over a bridge with short, sharp, shaking sounds. Which word fits?",
+        "hi": "ट्रेन पुल पर छोटी, तेज़, खड़खड़ आवाज़ के साथ जाती है। कौन-सा शब्द ठीक है?"
        },
        "options": [
+        {
+         "en": "rattling",
+         "hi": "शब्द: rattling"
+        },
         {
          "en": "murmuring",
-         "hi": "murmuring (बुदबुदाना)"
-        },
-        {
-         "en": "shrieked",
-         "hi": "shrieked (चीख़ा)"
-        },
-        {
-         "en": "rattling",
-         "hi": "rattling (खड़खड़ाना)"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Murmuring is a low, soft way of speaking, like the river's sleepy voice.",
-        "hi": "Murmuring धीमे, हल्के बोलने का ढंग है, जैसे नदी की नींद-भरी आवाज़।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Shrieked is loud and sharp, so it cannot describe a soft voice.",
-         "hi": "Shrieked तेज़ और चुभने वाली आवाज़ है, वह धीमी आवाज़ नहीं बता सकता।"
-        },
-        {
-         "en": "Rattling is a noisy shaking sound, not a quiet one.",
-         "hi": "Rattling खड़खड़ाने की शोर-भरी आवाज़ है, धीमी नहीं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "A train goes over a bridge with a noisy shaking sound. Which word fits?",
-        "hi": "रेलगाड़ी पुल पर शोर-भरी खड़खड़ाहट के साथ जाती है। कौन-सा शब्द सही है?"
-       },
-       "options": [
-        {
-         "en": "rattling",
-         "hi": "rattling (खड़खड़ाना)"
-        },
-        {
-         "en": "rustle",
-         "hi": "rustle (सरसराहट)"
+         "hi": "शब्द: murmuring"
         },
         {
          "en": "gasped",
-         "hi": "gasped (हाँफ़ा)"
+         "hi": "शब्द: gasped"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Rattling means shaking with short, sharp sounds, like a train on a bridge.",
-        "hi": "Rattling का मतलब छोटी, तेज़ आवाज़ के साथ हिलना है, जैसे पुल पर रेलगाड़ी।"
-       },
        "wrong": [
         "",
         {
-         "en": "Rustle is a soft, dry sound of leaves or paper, not a heavy train.",
-         "hi": "Rustle पत्तों या काग़ज़ की हल्की सूखी आवाज़ है, भारी रेलगाड़ी की नहीं।"
+         "en": "Murmuring is a low, soft voice, not a shaking train.",
+         "hi": "Murmuring धीमी, हल्की आवाज़ है, खड़खड़ाती ट्रेन नहीं।"
         },
         {
-         "en": "Gasped is a quick breath of surprise. It is not the sound of a train.",
-         "hi": "Gasped हैरानी में ली गई तेज़ साँस है। यह रेलगाड़ी की आवाज़ नहीं है।"
+         "en": "Gasped is a quick breath of surprise.",
+         "hi": "Gasped हैरानी में ली गई झटपट साँस है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rattling means shaking with short, sharp sounds.",
+        "hi": "Rattling का अर्थ है छोटी, तेज़ खड़खड़ के साथ हिलना।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which of these is the softest sound?",
+        "hi": "इनमें सबसे हल्की आवाज़ कौन-सी है?"
+       },
+       "options": [
+        {
+         "en": "shrieked",
+         "hi": "शब्द: shrieked"
+        },
+        {
+         "en": "rustle",
+         "hi": "शब्द: rustle"
+        },
+        {
+         "en": "splashed",
+         "hi": "शब्द: splashed"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Shrieked is high and sharp.",
+         "hi": "Shrieked ऊँची और तीखी आवाज़ है।"
+        },
+        "",
+        {
+         "en": "A splash is a sound of drops hitting something, louder than a rustle.",
+         "hi": "Splash बूँदों के टकराने की आवाज़ है, rustle से तेज़।"
+        }
+       ],
+       "why": {
+        "en": "A rustle is a soft, dry sound like leaves moving.",
+        "hi": "Rustle पत्तों के हिलने जैसी हल्की, सूखी आवाज़ है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Close your eyes for one minute. How many sounds can you hear? Match each with a word like rustle or rattling.",
-      "hi": "एक मिनट आँखें बंद करो। तुम्हें कितनी आवाज़ें सुनाई देती हैं? हर आवाज़ के लिए rustle या rattling जैसा शब्द सोचो।"
+      "en": "Tap the last two words, rattling and gasped. Then write one sentence of your own with a sound word about your street.",
+      "hi": "बाक़ी दो शब्द, rattling और gasped, छुओ। फिर अपनी गली के बारे में आवाज़ वाले शब्द से एक वाक्य लिखो।"
      }
     }
    ]
@@ -481,129 +522,93 @@
   {
    "id": "c07-english-gepr1-ch01-prepositions",
    "topic": "1.3",
-   "template": "grammar",
+   "template": "langbox",
    "title": {
     "en": "Where is it? Prepositions",
     "hi": "कहाँ है? संबंधबोधक"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "tag",
-    "lang": "en",
-    "tagset": [
-     "noun",
-     "verb",
-     "preposition"
-    ],
-    "items": [
-     {
-      "id": "kingfisher",
-      "sentence": "The kingfisher dived into the river",
-      "tags": [
-       "",
-       "noun",
-       "verb",
-       "preposition",
-       "",
-       "noun"
-      ],
-      "rule": {
-       "en": "'into' is a preposition. It shows where the bird went: from outside to inside the water.",
-       "hi": "'into' संबंधबोधक है। यह बताता है कि पक्षी कहाँ गया: बाहर से पानी के अंदर।"
-      }
-     },
-     {
-      "id": "lizard",
-      "sentence": "A lizard sat on the rock",
-      "tags": [
-       "",
-       "noun",
-       "verb",
-       "preposition",
-       "",
-       "noun"
-      ],
-      "rule": {
-       "en": "'on' is a preposition. It shows where the lizard sat: at the top of the rock.",
-       "hi": "'on' संबंधबोधक है। यह बताता है कि छिपकली कहाँ बैठी: चट्टान के ऊपर।"
-      }
-     },
-     {
-      "id": "girl",
-      "sentence": "Jahnavi walked through the village",
-      "tags": [
-       "noun",
-       "verb",
-       "preposition",
-       "",
-       "noun"
-      ],
-      "rule": {
-       "en": "'through' is a preposition. It shows the path she took: from one side of the village to the other.",
-       "hi": "'through' संबंधबोधक है। यह उसका रास्ता बताता है: गाँव के एक छोर से दूसरे तक।"
-      }
-     }
+    "mode": "place",
+    "words": [
+     "on",
+     "into",
+     "under",
+     "through",
+     "in",
+     "behind",
+     "over",
+     "across"
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:kingfisher",
-     "expect": "tagged:kingfisher",
+     "target": "prep:on",
+     "expect": "prep:on",
      "say": {
-      "en": "Tap the 'preposition' tag, then tap the word that shows where the bird went.",
-      "hi": "'preposition' का टैग छुओ, फिर वह शब्द छुओ जो बताए कि पक्षी कहाँ गया।"
+      "en": "A lizard can sit on a rock. Tap \"on\" and watch where the kingfisher goes.",
+      "hi": "छिपकली चट्टान पर बैठ सकती है। \"on\" छुओ और देखो किंगफ़िशर कहाँ जाता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "prep:into",
+     "expect": "prep:into",
+     "say": {
+      "en": "A kingfisher dives to catch fish. Tap \"into\".",
+      "hi": "किंगफ़िशर मछली पकड़ने के लिए गोता लगाता है। \"into\" छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In 'The cat sat under the table', which word is the preposition?",
-      "hi": "'The cat sat under the table' में संबंधबोधक कौन-सा शब्द है?"
+      "en": "Next you will tap \"under\". Where will the bird be?",
+      "hi": "अब तुम \"under\" छुओगे। पक्षी कहाँ होगा?"
      },
      "options": [
       {
-       "id": "under",
-       "en": "under",
-       "hi": "under (के नीचे)"
+       "id": "below",
+       "en": "Below the bridge, with the bridge above it",
+       "hi": "पुल के नीचे, पुल उसके ऊपर"
       },
       {
-       "id": "cat",
-       "en": "cat",
-       "hi": "cat (बिल्ली)"
+       "id": "top",
+       "en": "On top of the bridge",
+       "hi": "पुल के ऊपर"
       },
       {
-       "id": "sat",
-       "en": "sat",
-       "hi": "sat (बैठा)"
+       "id": "far",
+       "en": "Far away from the bridge",
+       "hi": "पुल से बहुत दूर"
       }
      ],
-     "answer": "under"
+     "answer": "below"
     },
     {
      "kind": "do",
-     "target": "item:lizard",
-     "expect": "tagged:lizard",
+     "target": "prep:under",
+     "expect": "prep:under",
      "say": {
-      "en": "Tag the noun, the verb and the preposition in the next sentence.",
-      "hi": "अगले वाक्य में संज्ञा, क्रिया और संबंधबोधक को टैग करो।"
+      "en": "Tap \"under\" and check your guess.",
+      "hi": "\"under\" छुओ और अपना अनुमान जाँचो।"
      }
     },
     {
      "kind": "do",
-     "target": "item:girl",
-     "expect": "tagged:girl",
+     "target": "prep:through",
+     "expect": "prep:through",
      "say": {
-      "en": "Do the last sentence, then press the answer button.",
-      "hi": "आख़िरी वाक्य करो, फिर उत्तर का बटन दबाओ।"
+      "en": "Jahnavi walks through the village. Tap \"through\": in at one side and out at the other.",
+      "hi": "जाह्नवी गाँव से होकर गुज़रती है। \"through\" छुओ: एक ओर से अंदर और दूसरी ओर से बाहर।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A preposition links a noun to the rest of the sentence and shows place, direction or time. In, on, into and through are prepositions. A preposition always comes before a noun or pronoun.",
-      "hi": "संबंधबोधक संज्ञा को वाक्य के बाक़ी भाग से जोड़ता है और स्थान, दिशा या समय बताता है। in, on, into और through संबंधबोधक हैं। संबंधबोधक हमेशा संज्ञा या सर्वनाम से पहले आता है।"
+      "en": "A preposition comes before a noun and shows where something is (on the rock, under the bridge, in the nest) or where it goes (into the river, through the reeds, over the bridge). \"In\" tells where a thing is; \"into\" tells that it moves from outside to inside.",
+      "hi": "Preposition संज्ञा से पहले आता है और बताता है कि कोई चीज़ कहाँ है (on the rock, under the bridge, in the nest) या कहाँ जाती है (into the river, through the reeds, over the bridge)। \"In\" बताता है चीज़ कहाँ है; \"into\" बताता है कि वह बाहर से अंदर जाती है।"
      }
     },
     {
@@ -611,83 +616,83 @@
      "items": [
       {
        "q": {
-        "en": "Which sentence has a preposition showing direction?",
-        "hi": "किस वाक्य में दिशा बताने वाला संबंधबोधक है?"
+        "en": "\"The kingfisher dived ___ the river.\" Which word shows the bird going from the air to inside the water?",
+        "hi": "\"The kingfisher dived ___ the river.\" कौन-सा शब्द दिखाता है कि पक्षी हवा से पानी के अंदर गया?"
        },
        "options": [
         {
-         "en": "The boat floated down the river.",
-         "hi": "The boat floated down the river. (नाव नदी में बहती गई।)"
+         "en": "into",
+         "hi": "शब्द: into"
         },
         {
-         "en": "The river is very wide.",
-         "hi": "The river is very wide. (नदी बहुत चौड़ी है।)"
+         "en": "on",
+         "hi": "शब्द: on"
         },
         {
-         "en": "Jahnavi laughed loudly.",
-         "hi": "Jahnavi laughed loudly. (जाह्नवी ज़ोर से हँसी।)"
+         "en": "behind",
+         "hi": "शब्द: behind"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'down' shows which way the boat moved, and it comes before the noun 'river'.",
-        "hi": "'down' बताता है कि नाव किस ओर गई, और यह संज्ञा 'river' से पहले आता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "This sentence only describes the river with 'very wide'. No word links it to a place.",
-         "hi": "यह वाक्य सिर्फ़ 'very wide' से नदी का वर्णन करता है। कोई शब्द स्थान से नहीं जोड़ता।"
+         "en": "\"On\" means resting on top, like a bird on a rock.",
+         "hi": "\"On\" का अर्थ है ऊपर टिका हुआ, जैसे चट्टान पर पक्षी।"
         },
         {
-         "en": "'loudly' tells how she laughed. It is an adverb, not a preposition.",
-         "hi": "'loudly' बताता है कि वह कैसे हँसी। यह क्रियाविशेषण है, संबंधबोधक नहीं।"
+         "en": "\"Behind\" means at the back of something.",
+         "hi": "\"Behind\" का अर्थ है किसी चीज़ के पीछे।"
         }
-       ]
+       ],
+       "why": {
+        "en": "\"Into\" shows movement from outside to inside.",
+        "hi": "\"Into\" बाहर से अंदर जाने की गति दिखाता है।"
+       }
       },
       {
        "q": {
-        "en": "Pick the right word: Jahnavi sat ___ the tree.",
-        "hi": "सही शब्द चुनो: Jahnavi sat ___ the tree."
+        "en": "Which sentence has a movement word?",
+        "hi": "किस वाक्य में गति वाला शब्द है?"
        },
        "options": [
         {
-         "en": "under",
-         "hi": "under (के नीचे)"
+         "en": "The cat is under the table.",
+         "hi": "वाक्य: The cat is under the table."
         },
         {
-         "en": "quickly",
-         "hi": "quickly (जल्दी से)"
+         "en": "The boy ran across the road.",
+         "hi": "वाक्य: The boy ran across the road."
         },
         {
-         "en": "happy",
-         "hi": "happy (ख़ुश)"
+         "en": "The book is on the desk.",
+         "hi": "वाक्य: The book is on the desk."
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "'under' is a preposition. It comes before 'the tree' and shows where she sat.",
-        "hi": "'under' संबंधबोधक है। यह 'the tree' से पहले आता है और बैठने की जगह बताता है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "\"Under\" tells where the cat is, not where it goes.",
+         "hi": "\"Under\" बताता है बिल्ली कहाँ है, कहाँ जाती है नहीं।"
+        },
         "",
         {
-         "en": "'quickly' is an adverb. It says how, not where, and it does not fit before 'the tree'.",
-         "hi": "'quickly' क्रियाविशेषण है। यह 'कैसे' बताता है, 'कहाँ' नहीं, और 'the tree' से पहले ठीक नहीं बैठता।"
-        },
-        {
-         "en": "'happy' is an adjective. It describes a noun, but it does not show a place.",
-         "hi": "'happy' विशेषण है। वह संज्ञा की विशेषता बताता है, स्थान नहीं।"
+         "en": "\"On\" tells where the book is.",
+         "hi": "\"On\" बताता है किताब कहाँ है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "\"Across\" shows the boy moving from one side to the other.",
+        "hi": "\"Across\" दिखाता है कि लड़का एक ओर से दूसरी ओर गया।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at your room. Say five sentences with in, on, under, near and behind.",
-      "hi": "अपने कमरे को देखो। in, on, under, near और behind के साथ पाँच वाक्य बोलो।"
+      "en": "Tap in, behind, over and across too. Then look around your room and say three sentences with prepositions.",
+      "hi": "in, behind, over और across भी छुओ। फिर अपने कमरे में देखो और preposition वाले तीन वाक्य बोलो।"
      }
     }
    ]
