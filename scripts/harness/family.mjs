@@ -268,6 +268,8 @@ export const FAMILY_SCREENS = [
   ['full', 'family-parent-area-children', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden])' }],
   ['full', 'family-parent-area-school', '/family/parent#school', { parent: true, settle: '[data-parent-panel="school"]:not([hidden])' }],
   ['full', 'family-parent-area-learning', '/family/parent#learning', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])' }],
+  ['full', 'family-me-redesign', '/family/parent#me', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])', steps: [{ tap: '#fam-parent-row-autoplay' }, { tap: '#fam-parent-row-privacy' }, { tap: '#fam-parent-row-syllabus' }] }],
+  ['full', 'family-children-style', '/family/parent#children', { parent: true, settle: '[data-parent-panel="children"]:not([hidden]) [data-parent-views]', steps: [{ tap: '[data-parent-panel="children"] [data-parent-view="settings"]' }, { tap: '#fam-parent-row-manage' }, { tap: '[data-child-edit]', wait: '[data-child-style]' }, { scroll: '[data-child-style]' }] }],
   ['full', 'family-parent-area-account', '/family/parent#account', { parent: true, settle: '[data-parent-panel="me"]:not([hidden])' }],
   // S3 (C376): asking for a chapter and the source choice, in the parent area; Study lists the requests with their badges.
   ['full', 'family-parent-chapter-request', '/family/parent#learning', { parent: true, settle: '[data-chapter-request] [data-request-list]' }],

@@ -105,8 +105,8 @@ export function ChapterRequestPanel({
   };
 
   return (
-    <section data-chapter-request aria-labelledby="fam-chapter-request" className="fam-card fam-section fam-rise bg-white">
-      <h2 id="fam-chapter-request" className="fam-h2 text-slate">
+    <section data-chapter-request aria-labelledby="fam-chapter-request" className="flex flex-col gap-3">
+      <h2 id="fam-chapter-request" className="sr-only">
         {w['fam.request.title']}
       </h2>
       <p className="text-sm text-slate">{w['fam.request.lead']}</p>
