@@ -781,6 +781,101 @@
         ],
         "notes": "Sundial shadow angle atan(sin(lat) x tan(hour angle)) at 23 degrees N; water-clock flow proportional to the square root of the height; pendulum T = 2 pi sqrt(L/g), independent of a small swing."
       },
+      {
+        "id": "rupa",
+        "colour": "#C2410C",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Sanskrit form builder",
+          "hi": "संस्कृत रूप-निर्माता"
+        },
+        "about": {
+          "en": "Light up a vibhakti table or a verb grid and see each Sanskrit form made with its changed ending, pick a doer and watch the verb agree, shuffle a sentence and see its role map keep the meaning, build an antyakshari chain akshar by akshar, and turn a fox with direction words.",
+          "hi": "विभक्ति-तालिका या धातु-रूप की जाली जलाओ और हर संस्कृत रूप को उसके बदले अंत के साथ बनते देखो, कर्ता चुनो और क्रिया को उसके अनुसार बदलते देखो, वाक्य के शब्द फेंटो और देखो कि भूमिका का नक्शा अर्थ नहीं बदलने देता, अक्षर-अक्षर जोड़कर अन्त्याक्षरी की कड़ी बनाओ, और दिशा वाले शब्दों से लोमड़ी को घुमाओ।"
+        },
+        "subjects": "sanskrit 6–8 (शब्दरूप, धातुरूप, लकार, कर्ता-क्रिया मेल, क्तवतु, कारक, अन्त्याक्षरी, अव्यय)",
+        "config": "{ mode: 'shabda'|'dhatu'|'agree'|'roles'|'chain'|'dir', lang?: 'sa', stems?: [{ id, stem, type: a-m|a-n|aa-f|i-m|u-m|ii-f, en, hi, enPl?, hiPl?, hiPlDir?, proper?, examples?: { '<case>-<number>': { sa, en, hi } } }] (shabda), roots?: ids (dhatu: path, gam, drsh, khad, likh, vad, pat, utpat, krid, shudh, labh, vand, sev, palay, shubh; agree with tense ktavatu: path, drsh, kri, da, prachh, vac, likh, khad, nirma, sev, gam, agam, ni), lakaras?: lat|lrt|lot (dhatu), doers?: ids (agree), tense?: 'lat'|'ktavatu' (agree), items?: [{ id, words: [{ w, role, note? }], en, hi }] (roles), words?: [{ w, meaning }] in chain order (chain), things?: { vamatah|dakshinatah|agratah|prshthatah|upari: { w, en, hi, n? } } (dir) }",
+        "targets": [
+          "stem:<id>",
+          "case:<1-8>",
+          "cell:<row>-<col>",
+          "root:<id>",
+          "lakara:<id>",
+          "doer:<id>",
+          "shuffle",
+          "item:<id>",
+          "w:<i>",
+          "word:<w>",
+          "reset",
+          "dir:<id>"
+        ],
+        "events": [
+          "stem:<id>",
+          "case:<n>",
+          "cell:<row>-<col>",
+          "formed:<stem>-<case>-<number>",
+          "formed:<root>-<lakara>-<person>-<number>",
+          "root:<id>",
+          "lakara:<id>",
+          "doer:<id>",
+          "agreed:<doer>-<root>",
+          "shuffled",
+          "shuffled:<id>",
+          "item:<id>",
+          "role:<role>",
+          "word:<item>-<i>",
+          "linked:<w>",
+          "broken",
+          "chain-done",
+          "dir:<id>"
+        ],
+        "notes": "Forms come from real paradigms (endings on the base) with natva applied by rule (मित्रेण, रविणा, छात्राणाम्; सत्येन stays). The verb grid uses present and future stems with parasmaipada or atmanepada endings. Hindi meanings are generated with the right person and number. Every control is a single press, so each guided step can be done in one tap."
+      },
+      {
+        "id": "pada",
+        "colour": "#B45309",
+        "tier": "mid",
+        "status": "built",
+        "name": {
+          "en": "Sanskrit word-and-sentence bench",
+          "hi": "संस्कृत शब्द-वाक्य मंच"
+        },
+        "about": {
+          "en": "Tap a Sanskrit word's partner to match it with its meaning, tap the events of a story in the order they happen, build a sentence from word tiles (any correct word order counts, wrong forms explain why), fill a gap with the form that fits, or name the case of each lit word in a sentence.",
+          "hi": "संस्कृत शब्द के जोड़ीदार पर टैप करके उसका अर्थ मिलाओ, कहानी की घटनाएँ जिस क्रम में हुईं उसी क्रम में टैप करो, शब्द-टाइलों से वाक्य बनाओ (कोई भी सही क्रम चलेगा, ग़लत रूप बताते हैं क्यों ग़लत हैं), ख़ाली जगह में सही रूप भरो, या वाक्य के चमकते शब्द की विभक्ति पहचानो।"
+        },
+        "subjects": "sanskrit 6–8 (शब्दार्थ, कथा-क्रम, वाक्य-रचना, लिंग-वचन मेल, संख्या, विभक्ति, कारक); also Hindi word and sentence work",
+        "config": "{ mode: 'pairs'|'order'|'build'|'choose'|'vibhakti', task?: {en,hi}, pairs?: [{ id, left: 'देवनागरी' | {en,hi}, right: 'देवनागरी' | {en,hi}, why?: {en,hi} }] 2–10 (pairs), items?: order: [{ id, text: 'देवनागरी' | {en,hi}, hint? }] 3–8 in the right order | build: [{ id, answer: 'sentence', free?: true (any word order), extra?: [{ w, why: {en,hi} }] ≤3, gloss?: {en,hi}, rule?: {en,hi} }] 1–6 | choose: [{ id, sentence: '... ___ ...', task: {en,hi}, options: [2–4 words], answer: index, why: {en,hi}, wrong?: [{en,hi} | '' at the answer], gloss? }] 1–6 | vibhakti: [{ id, words: [2–8], tags: [case or 'क्रिया'/'अव्यय', or '' for a word that is not asked], gloss? }] 1–6, tagset?: [2–8 of प्रथमा द्वितीया तृतीया चतुर्थी पञ्चमी षष्ठी सप्तमी संबोधन क्रिया अव्यय] (vibhakti) }",
+        "targets": [
+          "r:*",
+          "r:<pair id>",
+          "c:*",
+          "c:<item id>",
+          "t:*",
+          "t:<tile position>",
+          "o:*",
+          "o:<option position>",
+          "k:*",
+          "k:<tag>",
+          "reset"
+        ],
+        "events": [
+          "matched:<id>",
+          "all-matched",
+          "placed:<id>",
+          "ordered",
+          "tile",
+          "built:<id>",
+          "answered:<id>",
+          "case:<tag>",
+          "tagged:<id>",
+          "done",
+          "miss",
+          "reset"
+        ],
+        "notes": "Every control is a single tap, so guided steps work with the guided player's one-key gate: in pairs the next left word is lit and waits for a tap on its partner; in order the learner taps what comes next; in build the tiles go into the sentence one by one; in choose one tap answers; in vibhakti the lit word waits for its case chip. Each family declares a wildcard target (r:*, c:*, t:*, o:*, k:*) so one step can cover a whole round; a step whose target is a wildcard needs a harness solver that taps through (see /home/user/work/tools/harness_kb.mjs). Tiles and options are placed by a fixed shuffle (the same on every visit, never the answer order), and keyed by position, so the key does not give the answer away. Wrong taps never lock anything: they explain, emit miss and let the learner try again. Built by the Class 7 Sanskrit ch07–12 helper (CSS prefix kb)."
+      },
 
     {
         "id": "expr-scale",
