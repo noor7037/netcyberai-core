@@ -1,0 +1,4040 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp2.ch02",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp2",
+ "number": 2,
+ "title": {
+  "en": "Operations with Integers",
+  "hi": "Integers पर संक्रियाएँ"
+ },
+ "big_idea": {
+  "en": "Integers can be added, subtracted, multiplied and divided, and simple patterns explain every sign rule, including why two negatives multiply to a positive.",
+  "hi": "Integers को जोड़ा, घटाया, गुणा और भाग किया जा सकता है, और आसान पैटर्न हर निशान का नियम समझाते हैं, यह भी कि दो negative का गुणा positive क्यों है।"
+ },
+ "outcomes": [
+  {
+   "en": "Add and subtract integers on a number line.",
+   "hi": "Number line पर integers जोड़ना और घटाना।"
+  },
+  {
+   "en": "Multiply integers and explain the sign rules with patterns.",
+   "hi": "Integers का गुणा करना और पैटर्न से निशान के नियम समझाना।"
+  },
+  {
+   "en": "Divide integers and check by multiplying.",
+   "hi": "Integers का भाग करना और गुणा से जाँचना।"
+  }
+ ],
+ "minutes": 53,
+ "hook": {
+  "scene": {
+   "en": "Meher types (−3) × (−4) into a calculator and it shows 12. Meher is sure the calculator is broken: how can two negative numbers multiply to give a positive one?",
+   "hi": "Meher ने calculator में (−3) × (−4) लिखा और उसने 12 दिखाया। Meher को पक्का लगा कि calculator ख़राब है: दो negative संख्याओं का गुणा positive कैसे हो सकता है?"
+  },
+  "question": {
+   "en": "Is the calculator right? Why should a negative times a negative be positive?",
+   "hi": "क्या calculator सही है? Negative गुणा negative, positive क्यों होना चाहिए?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Adding and subtracting integers",
+    "hi": "Integers जोड़ना और घटाना"
+   },
+   "short": {
+    "en": "Add and subtract",
+    "hi": "जोड़-घटाव"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Add and subtract integers using a number line.",
+     "hi": "Number line से integers जोड़ना और घटाना।"
+    },
+    {
+     "en": "Turn any subtraction into addition of the opposite.",
+     "hi": "हर घटाव को opposite जोड़ने में बदलना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "integer",
+     "hi": "integer (पूर्णांक)",
+     "gloss": {
+      "en": "a whole number, its negative, or 0: …, −2, −1, 0, 1, 2, …",
+      "hi": "पूर्ण संख्या, उसका negative, या 0: …, −2, −1, 0, 1, 2, …"
+     }
+    },
+    {
+     "en": "opposite",
+     "hi": "opposite (योज्य प्रतिलोम)",
+     "gloss": {
+      "en": "the number the same distance from 0 on the other side: the opposite of 3 is −3; together they make 0",
+      "hi": "0 से उतनी ही दूर दूसरी तरफ़ की संख्या: 3 का opposite −3 है; दोनों मिलकर 0"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch02-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: which is greater, −3 or −7?",
+       "hi": "Class 6 से: −3 और −7 में बड़ा कौन है?"
+      },
+      "options": [
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "−7",
+        "hi": "−7"
+       },
+       {
+        "en": "They are equal",
+        "hi": "दोनों बराबर हैं"
+       },
+       {
+        "en": "We cannot compare negatives",
+        "hi": "Negative की तुलना नहीं हो सकती"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. On the number line −3 is to the right of −7.",
+        "hi": "सही। Number line पर −3, −7 के दाईं ओर है।"
+       },
+       {
+        "en": "7 is bigger than 3, but −7 is further below zero.",
+        "hi": "7, 3 से बड़ा है, पर −7 शून्य से ज़्यादा नीचे है।"
+       },
+       {
+        "en": "They are at different places on the number line.",
+        "hi": "ये number line पर अलग जगह हैं।"
+       },
+       {
+        "en": "We can: further right is greater.",
+        "hi": "हो सकती है: जो ज़्यादा दाईं ओर, वह बड़ा।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6: integers",
+      "hi": "Class 6: integers"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Moving along the number line",
+      "hi": "Number line पर चलना"
+     },
+     "plain": {
+      "en": "Adding moves you along the number line; subtracting is adding the opposite.",
+      "hi": "जोड़ने से number line पर चलते हैं; घटाना यानी opposite जोड़ना।"
+     },
+     "body": [
+      {
+       "en": "Think of a lift in a building with floors below ground: 0 is the ground floor, −2 is two floors down. Going up 5 floors from −2 takes you to 3: −2 + 5 = 3. Going down 4 floors from 1 takes you to −3: 1 + (−4) = −3.",
+       "hi": "ऐसी इमारत की लिफ़्ट सोचो जिसमें ज़मीन के नीचे भी मंज़िलें हैं: 0 ग्राउंड फ़्लोर, −2 यानी दो मंज़िल नीचे। −2 से 5 मंज़िल ऊपर जाओ तो 3 पर: −2 + 5 = 3। 1 से 4 मंज़िल नीचे जाओ तो −3 पर: 1 + (−4) = −3।"
+      },
+      {
+       "en": "Every integer has an opposite: the opposite of 8 is −8, and 8 + (−8) = 0. Taking away 8 is the same as adding −8, so 3 − 8 = 3 + (−8) = −5.",
+       "hi": "हर integer का एक opposite होता है: 8 का opposite −8 है, और 8 + (−8) = 0। 8 घटाना, −8 जोड़ने जैसा है, इसलिए 3 − 8 = 3 + (−8) = −5।"
+      },
+      {
+       "en": "So taking away a negative is adding a positive: 5 − (−3) = 5 + 3 = 8. If a debt of ₹3 is taken away from you, you are ₹3 better off.",
+       "hi": "इसलिए negative घटाना, positive जोड़ना है: 5 − (−3) = 5 + 3 = 8। अगर तुम्हारे ऊपर से ₹3 का उधार हटा दिया जाए, तो तुम ₹3 फ़ायदे में हो।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Hops on a number line",
+      "hi": "Number line पर छलाँग"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g2as0{animation:g2aq0 8s ease-in-out infinite}@keyframes g2aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g2as1{animation:g2aq1 8s ease-in-out infinite}@keyframes g2aq1{0%,19%{opacity:0.18}25%,100%{opacity:1}}.g2as2{animation:g2aq2 8s ease-in-out infinite}@keyframes g2aq2{0%,33%{opacity:0.18}39%,100%{opacity:1}}.g2as3{animation:g2aq3 8s ease-in-out infinite}@keyframes g2aq3{0%,47%{opacity:0.18}53%,100%{opacity:1}}.g2as4{animation:g2aq4 8s ease-in-out infinite}@keyframes g2aq4{0%,61%{opacity:0.18}67%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><defs><marker id=\"g2aar6D28D9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#6D28D9\"/></marker><marker id=\"g2aar0F766E\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#0F766E\"/></marker><marker id=\"g2aarE8702A\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#E8702A\"/></marker></defs><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"16.0\" y1=\"112.0\" x2=\"344.0\" y2=\"112.0\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><line x1=\"24\" y1=\"107\" x2=\"24\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"24\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−7</text><line x1=\"50\" y1=\"107\" x2=\"50\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"50\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−6</text><line x1=\"76\" y1=\"107\" x2=\"76\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"76\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−5</text><line x1=\"102\" y1=\"107\" x2=\"102\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"102\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−4</text><line x1=\"128\" y1=\"107\" x2=\"128\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"128\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−3</text><line x1=\"154\" y1=\"107\" x2=\"154\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"154\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−2</text><line x1=\"180\" y1=\"107\" x2=\"180\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"180\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−1</text><line x1=\"206\" y1=\"107\" x2=\"206\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"206\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><line x1=\"232\" y1=\"107\" x2=\"232\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"232\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">1</text><line x1=\"258\" y1=\"107\" x2=\"258\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"258\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">2</text><line x1=\"284\" y1=\"107\" x2=\"284\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"284\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">3</text><line x1=\"310\" y1=\"107\" x2=\"310\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"310\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">4</text><line x1=\"336\" y1=\"107\" x2=\"336\" y2=\"117\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"336\" y=\"132\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">5</text><circle cx=\"284\" cy=\"112\" r=\"5\" fill=\"#E8702A\"/><text data-t=\"k15\" x=\"288\" y=\"64\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g2as0\"><path d=\"M284,108 Q232.0,72 180,108\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" marker-end=\"url(#g2aar6D28D9)\"/></g><g class=\"g2as1\"><path d=\"M180,108 Q128.0,72 76,108\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" marker-end=\"url(#g2aar6D28D9)\"/></g><g class=\"g2as1\"><circle cx=\"76\" cy=\"112\" r=\"5\" fill=\"#6D28D9\"/></g><text x=\"128\" y=\"64\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2as0\">−4, −4</text><text x=\"180\" y=\"154\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2as1\">3 − 8 = 3 + (−8) = −5</text><line x1=\"16.0\" y1=\"206.0\" x2=\"344.0\" y2=\"206.0\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><line x1=\"24\" y1=\"201\" x2=\"24\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"24\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−3</text><line x1=\"50\" y1=\"201\" x2=\"50\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"50\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−2</text><line x1=\"76\" y1=\"201\" x2=\"76\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"76\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−1</text><line x1=\"102\" y1=\"201\" x2=\"102\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"102\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><line x1=\"128\" y1=\"201\" x2=\"128\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"128\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">1</text><line x1=\"154\" y1=\"201\" x2=\"154\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"154\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">2</text><line x1=\"180\" y1=\"201\" x2=\"180\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"180\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">3</text><line x1=\"206\" y1=\"201\" x2=\"206\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"206\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">4</text><line x1=\"232\" y1=\"201\" x2=\"232\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"232\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">5</text><line x1=\"258\" y1=\"201\" x2=\"258\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"258\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">6</text><line x1=\"284\" y1=\"201\" x2=\"284\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"284\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">7</text><line x1=\"310\" y1=\"201\" x2=\"310\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"310\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">8</text><line x1=\"336\" y1=\"201\" x2=\"336\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"336\" y=\"226\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">9</text><circle cx=\"232\" cy=\"206\" r=\"5\" fill=\"#E8702A\"/><g class=\"g2as2\"><path d=\"M232,202 Q271.0,172 310,202\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"2.4\" marker-end=\"url(#g2aar0F766E)\"/></g><g class=\"g2as2\"><circle cx=\"310\" cy=\"206\" r=\"5\" fill=\"#0F766E\"/></g><text data-t=\"k31\" x=\"128\" y=\"182\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2as2\"/><g class=\"g2as3\"><rect x=\"12\" y=\"238\" width=\"336\" height=\"56\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text x=\"180\" y=\"258\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2as3\">5 − (−3) = 5 + 3 = 8</text><text data-t=\"k33\" x=\"180\" y=\"282\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2as4\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Integers on a number line",
+       "hi": "Number line पर integers"
+      },
+      "k15": {
+       "en": "start at 3",
+       "hi": "3 से शुरू"
+      },
+      "k31": {
+       "en": "take away −3: move 3 right",
+       "hi": "−3 घटाओ: 3 दाएँ चलो"
+      },
+      "k33": {
+       "en": "Subtracting a number = adding its opposite",
+       "hi": "कोई संख्या घटाना = उसका opposite जोड़ना"
+      }
+     },
+     "caption": {
+      "en": "Top: start at 3 and take away 8 as two hops of 4 to the left, landing on −5. Bottom: start at 5 and take away −3, which moves 3 to the right, landing on 8.",
+      "hi": "ऊपर: 3 से शुरू करो और 8 घटाने के लिए 4-4 की दो छलाँग बाएँ लगाओ, −5 पर पहुँचोगे। नीचे: 5 से शुरू करो और −3 घटाओ, यानी 3 दाएँ चलो, 8 पर पहुँचोगे।"
+     },
+     "alt": {
+      "en": "Two number lines, from −7 to 5 and from −3 to 9. On the top line an orange dot at 3 is marked start; two purple hops of −4 go left to −1 and then to −5, with the line 3 − 8 = 3 + (−8) = −5. On the bottom line an orange dot at 5; one teal hop goes 3 to the right, to 8, labelled take away −3, move 3 right. A note: 5 − (−3) = 5 + 3 = 8; subtracting a number is the same as adding its opposite.",
+      "hi": "दो number line, −7 से 5 तक और −3 से 9 तक। ऊपर वाली पर 3 पर नारंगी बिंदु, लिखा है 3 से शुरू; −4 की दो बैंगनी छलाँगें बाएँ −1 और फिर −5 पर जाती हैं, साथ में 3 − 8 = 3 + (−8) = −5। नीचे वाली पर 5 पर नारंगी बिंदु; एक हरी छलाँग 3 दाएँ, 8 पर जाती है, लिखा है −3 घटाओ, 3 दाएँ चलो। नोट: 5 − (−3) = 5 + 3 = 8; कोई संख्या घटाना उसका opposite जोड़ने जैसा है।"
+     },
+     "notice": [
+      {
+       "en": "Adding a negative number moves left; adding a positive number moves right.",
+       "hi": "Negative संख्या जोड़ने पर बाएँ चलते हैं; positive जोड़ने पर दाएँ।"
+      },
+      {
+       "en": "Taking away a negative number moves right.",
+       "hi": "Negative संख्या घटाने पर दाएँ चलते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find (−6) − (−9).",
+      "hi": "(−6) − (−9) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Taking away −9 is adding its opposite, 9: (−6) − (−9) = (−6) + 9.",
+       "hi": "−9 घटाना, उसका opposite 9 जोड़ना है: (−6) − (−9) = (−6) + 9।"
+      },
+      {
+       "en": "Start at −6 and move 9 to the right: −5, −4, …, 0, …, 3.",
+       "hi": "−6 से शुरू करके 9 दाएँ चलो: −5, −4, …, 0, …, 3।"
+      }
+     ],
+     "answer": {
+      "en": "(−6) − (−9) = 3.",
+      "hi": "(−6) − (−9) = 3।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find 4 − 11.",
+       "hi": "अब तुम: 4 − 11 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "4 − 11 = 4 + (−11). Start at 4 and move 11 to the left.",
+        "hi": "4 − 11 = 4 + (−11)। 4 से शुरू करके 11 बाएँ चलो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch02-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is 4 − 11?",
+        "hi": "4 − 11 कितना है?"
+       },
+       "options": [
+        {
+         "en": "7",
+         "hi": "7"
+        },
+        {
+         "en": "−7",
+         "hi": "−7"
+        },
+        {
+         "en": "15",
+         "hi": "15"
+        },
+        {
+         "en": "−15",
+         "hi": "−15"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is 11 − 4; the order matters.",
+         "hi": "यह 11 − 4 है; क्रम मायने रखता है।"
+        },
+        {
+         "en": "Right. 4 steps take you to 0, 7 more take you to −7.",
+         "hi": "सही। 4 कदम 0 तक, 7 और −7 तक।"
+        },
+        {
+         "en": "That adds 11 instead of taking it away.",
+         "hi": "इसमें 11 जोड़ दिया, घटाया नहीं।"
+        },
+        {
+         "en": "That moves 4 + 11 to the left of 0.",
+         "hi": "इसमें 0 से 4 + 11 बाएँ चले गए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch02-add-sub",
+     "before": {
+      "en": "Work out 3 − 8 as hops on a number line.",
+      "hi": "3 − 8 को number line पर छलाँगों से निकालो।"
+     },
+     "after": {
+      "en": "Taking away 8 was the same as adding −8: you crossed 0 and landed on −5.",
+      "hi": "8 घटाना, −8 जोड़ने जैसा था: तुम 0 पार करके −5 पर पहुँचे।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch02-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A diver is 7 m below the sea surface (−7 m) and rises 10 m. Where is the diver now?",
+       "hi": "एक गोताखोर समुद्र की सतह से 7 m नीचे (−7 m) है और 10 m ऊपर आता है। अब वह कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "−17",
+        "hi": "−17"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds 7 and 10 and keeps the minus.",
+        "hi": "इसमें 7 और 10 जोड़कर minus रख दिया।"
+       },
+       {
+        "en": "Adding 10 to −7 cannot go past 10.",
+        "hi": "−7 में 10 जोड़कर 10 से आगे नहीं जा सकते।"
+       },
+       {
+        "en": "Right. 7 steps right reach 0, then 3 more.",
+        "hi": "सही। 7 कदम दाएँ 0 तक, फिर 3 और।"
+       },
+       {
+        "en": "The sign is wrong: we moved right past 0.",
+        "hi": "निशान ग़लत है: हम 0 से आगे दाएँ गए।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "First rise to the surface (0), then see how much is left.",
+      "hi": "पहले सतह (0) तक ऊपर आओ, फिर देखो कितना बचा।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Subtracting always makes a number smaller, so 5 − (−3) must be less than 5.",
+      "hi": "घटाने से संख्या हमेशा छोटी होती है, इसलिए 5 − (−3), 5 से छोटा होगा।"
+     },
+     "right": {
+      "en": "Subtracting a negative number makes the result bigger: 5 − (−3) = 8.",
+      "hi": "Negative संख्या घटाने से नतीजा बड़ा होता है: 5 − (−3) = 8।"
+     },
+     "why": {
+      "en": "Taking away −3 is adding its opposite, +3. Removing a debt leaves you richer.",
+      "hi": "−3 घटाना, उसका opposite +3 जोड़ना है। उधार हटने से तुम अमीर होते हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Adding a positive integer moves right; adding a negative integer moves left.",
+       "hi": "Positive integer जोड़ने पर दाएँ; negative जोड़ने पर बाएँ।"
+      },
+      {
+       "en": "Each integer and its opposite add to 0: 8 + (−8) = 0.",
+       "hi": "हर integer और उसका opposite मिलकर 0: 8 + (−8) = 0।"
+      },
+      {
+       "en": "a − b = a + (opposite of b). So 3 − 8 = 3 + (−8) = −5.",
+       "hi": "a − b = a + (b का opposite)। इसलिए 3 − 8 = 3 + (−8) = −5।"
+      },
+      {
+       "en": "Taking away a negative adds: 5 − (−3) = 8.",
+       "hi": "Negative घटाने से जुड़ता है: 5 − (−3) = 8।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch02-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is −5 + 8?",
+       "hi": "−5 + 8 कितना है?"
+      },
+      "options": [
+       {
+        "en": "−13",
+        "hi": "−13"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds 5 and 8 and keeps the minus.",
+        "hi": "इसमें 5 और 8 जोड़कर minus रख दिया।"
+       },
+       {
+        "en": "Too far: −5 + 8 is less than 8.",
+        "hi": "बहुत दूर: −5 + 8, 8 से कम है।"
+       },
+       {
+        "en": "The sign is wrong.",
+        "hi": "निशान ग़लत है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 2 − 9?",
+       "hi": "2 − 9 कितना है?"
+      },
+      "options": [
+       {
+        "en": "−7",
+        "hi": "−7"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "−11",
+        "hi": "−11"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is 9 − 2.",
+        "hi": "यह 9 − 2 है।"
+       },
+       {
+        "en": "That adds 9.",
+        "hi": "इसमें 9 जोड़ दिया।"
+       },
+       {
+        "en": "That is −2 − 9.",
+        "hi": "यह −2 − 9 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−4) − 6?",
+       "hi": "(−4) − 6 कितना है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       },
+       {
+        "en": "−2",
+        "hi": "−2"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 6 − 4.",
+        "hi": "यह 6 − 4 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is −6 + 4.",
+        "hi": "यह −6 + 4 है।"
+       },
+       {
+        "en": "The sign is wrong: we move further left.",
+        "hi": "निशान ग़लत है: हम और बाएँ जाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−2) − (−7)?",
+       "hi": "(−2) − (−7) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−9",
+        "hi": "−9"
+       },
+       {
+        "en": "−5",
+        "hi": "−5"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That subtracts 7 instead of adding it.",
+        "hi": "इसमें 7 घटा दिया, जोड़ना था।"
+       },
+       {
+        "en": "That is −7 − (−2).",
+        "hi": "यह −7 − (−2) है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That adds 2 and 7.",
+        "hi": "इसमें 2 और 7 जोड़ दिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q008",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the opposite of −12?",
+       "hi": "−12 का opposite क्या है?"
+      },
+      "options": [
+       {
+        "en": "−12",
+        "hi": "−12"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1/12",
+        "hi": "1/12"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the same number.",
+        "hi": "यह वही संख्या है।"
+       },
+       {
+        "en": "0 is what they add up to.",
+        "hi": "0 तो दोनों का जोड़ है।"
+       },
+       {
+        "en": "That is not an opposite for adding.",
+        "hi": "जोड़ वाला opposite यह नहीं है।"
+       },
+       {
+        "en": "Right. −12 + 12 = 0.",
+        "hi": "सही। −12 + 12 = 0।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q009",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the same as 6 − (−2)?",
+       "hi": "6 − (−2) किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "6 + 2",
+        "hi": "6 + 2"
+       },
+       {
+        "en": "6 − 2",
+        "hi": "6 − 2"
+       },
+       {
+        "en": "−6 + 2",
+        "hi": "−6 + 2"
+       },
+       {
+        "en": "−6 − 2",
+        "hi": "−6 − 2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Taking away −2 adds 2.",
+        "hi": "सही। −2 घटाने से 2 जुड़ता है।"
+       },
+       {
+        "en": "That takes away +2.",
+        "hi": "यह +2 घटाता है।"
+       },
+       {
+        "en": "The 6 has not changed sign.",
+        "hi": "6 का निशान नहीं बदला।"
+       },
+       {
+        "en": "Nothing here makes 6 negative.",
+        "hi": "यहाँ 6 negative नहीं होता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q010",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "At 6 am in Dras the temperature was −8 °C. By noon it rose by 13 °C. What was it at noon?",
+       "hi": "Dras में सुबह 6 बजे तापमान −8 °C था। दोपहर तक यह 13 °C बढ़ा। दोपहर में तापमान क्या था?"
+      },
+      "options": [
+       {
+        "en": "−21 °C",
+        "hi": "−21 °C"
+       },
+       {
+        "en": "5 °C",
+        "hi": "5 °C"
+       },
+       {
+        "en": "21 °C",
+        "hi": "21 °C"
+       },
+       {
+        "en": "−5 °C",
+        "hi": "−5 °C"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "A rise moves up, not down.",
+        "hi": "बढ़ने पर ऊपर जाते हैं, नीचे नहीं।"
+       },
+       {
+        "en": "Right. −8 + 13 = 5.",
+        "hi": "सही। −8 + 13 = 5।"
+       },
+       {
+        "en": "That adds 8 and 13.",
+        "hi": "इसमें 8 और 13 जोड़ दिए।"
+       },
+       {
+        "en": "The sign is wrong: 13 is more than 8.",
+        "hi": "निशान ग़लत है: 13, 8 से ज़्यादा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q011",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which subtraction has the largest answer?",
+       "hi": "किस घटाव का उत्तर सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "2 − 6",
+        "hi": "2 − 6"
+       },
+       {
+        "en": "(−2) − 6",
+        "hi": "(−2) − 6"
+       },
+       {
+        "en": "2 − (−6)",
+        "hi": "2 − (−6)"
+       },
+       {
+        "en": "(−2) − (−6)",
+        "hi": "(−2) − (−6)"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It is −4.",
+        "hi": "यह −4 है।"
+       },
+       {
+        "en": "It is −8.",
+        "hi": "यह −8 है।"
+       },
+       {
+        "en": "Right. It is 8.",
+        "hi": "सही। यह 8 है।"
+       },
+       {
+        "en": "It is 4.",
+        "hi": "यह 4 है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Multiplying a positive and a negative integer",
+    "hi": "Positive और negative integer का गुणा"
+   },
+   "short": {
+    "en": "Positive × negative",
+    "hi": "Positive × negative"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Find products like 4 × (−3) as repeated addition and from a pattern.",
+     "hi": "4 × (−3) जैसे गुणनफल बार-बार जोड़कर और पैटर्न से निकालना।"
+    },
+    {
+     "en": "Know that a positive integer times a negative integer is negative, in either order.",
+     "hi": "जानना कि positive integer गुणा negative integer, negative होता है, किसी भी क्रम में।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "product (गुणनफल)",
+     "gloss": {
+      "en": "the answer to a multiplication: in 4 × (−3) = −12, the product is −12",
+      "hi": "गुणा का उत्तर: 4 × (−3) = −12 में product −12 है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch02-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 1: what is −3 + (−3) + (−3) + (−3)?",
+       "hi": "Topic 1 से: −3 + (−3) + (−3) + (−3) कितना है?"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "−7",
+        "hi": "−7"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−12",
+        "hi": "−12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Adding negatives moves left, below 0.",
+        "hi": "Negative जोड़ने पर बाएँ, 0 से नीचे जाते हैं।"
+       },
+       {
+        "en": "That is −3 + (−4).",
+        "hi": "यह −3 + (−4) है।"
+       },
+       {
+        "en": "Nothing here cancels.",
+        "hi": "यहाँ कुछ कटता नहीं।"
+       },
+       {
+        "en": "Right. Four hops of 3 to the left from 0.",
+        "hi": "सही। 0 से बाएँ 3-3 की चार छलाँग।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इसी अध्याय का topic 1"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Repeated addition and a pattern",
+      "hi": "बार-बार जोड़ना और एक पैटर्न"
+     },
+     "plain": {
+      "en": "4 × (−3) means four lots of −3, which is −12.",
+      "hi": "4 × (−3) का मतलब −3 के चार समूह, यानी −12।"
+     },
+     "body": [
+      {
+       "en": "Multiplication by a positive whole number is repeated addition: 4 × (−3) = (−3) + (−3) + (−3) + (−3) = −12. On a number line it is four jumps of 3 to the left.",
+       "hi": "Positive पूर्ण संख्या से गुणा, बार-बार जोड़ना है: 4 × (−3) = (−3) + (−3) + (−3) + (−3) = −12। Number line पर यह 3-3 की चार छलाँग बाएँ है।"
+      },
+      {
+       "en": "A pattern says the same: 4 × 3 = 12, 4 × 2 = 8, 4 × 1 = 4, 4 × 0 = 0. Each time the second number drops by 1, the product drops by 4. So the next ones are 4 × (−1) = −4 and 4 × (−2) = −8.",
+       "hi": "पैटर्न भी यही बताता है: 4 × 3 = 12, 4 × 2 = 8, 4 × 1 = 4, 4 × 0 = 0। दूसरी संख्या 1 घटे तो product 4 घटता है। इसलिए आगे 4 × (−1) = −4 और 4 × (−2) = −8।"
+      },
+      {
+       "en": "Order does not change a product, so (−3) × 4 = 4 × (−3) = −12. Rule: positive × negative = negative, and the size is the product of the sizes.",
+       "hi": "क्रम बदलने से product नहीं बदलता, इसलिए (−3) × 4 = 4 × (−3) = −12। नियम: positive × negative = negative, और आकार दोनों आकारों का गुणा।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "4 × 3 down to 4 × (−2)",
+      "hi": "4 × 3 से 4 × (−2) तक"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g2bs0{animation:g2bq0 8s ease-in-out infinite}@keyframes g2bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g2bs1{animation:g2bq1 8s ease-in-out infinite}@keyframes g2bq1{0%,15%{opacity:0.18}21%,100%{opacity:1}}.g2bs2{animation:g2bq2 8s ease-in-out infinite}@keyframes g2bq2{0%,25%{opacity:0.18}31%,100%{opacity:1}}.g2bs3{animation:g2bq3 8s ease-in-out infinite}@keyframes g2bq3{0%,35%{opacity:0.18}41%,100%{opacity:1}}.g2bs4{animation:g2bq4 8s ease-in-out infinite}@keyframes g2bq4{0%,45%{opacity:0.18}51%,100%{opacity:1}}.g2bs5{animation:g2bq5 8s ease-in-out infinite}@keyframes g2bq5{0%,55%{opacity:0.18}61%,100%{opacity:1}}.g2bs6{animation:g2bq6 8s ease-in-out infinite}@keyframes g2bq6{0%,65%{opacity:0.18}71%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"236.0\" y1=\"38.0\" x2=\"236.0\" y2=\"222.0\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" /><text x=\"236\" y=\"236\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><g class=\"g2bs0\"><rect x=\"236\" y=\"38\" width=\"84\" height=\"16\" rx=\"3\" fill=\"#0F766E\"/></g><text x=\"12\" y=\"51\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2bs0\">4 × 3 = 12</text><g class=\"g2bs1\"><rect x=\"236\" y=\"68\" width=\"56\" height=\"16\" rx=\"3\" fill=\"#0F766E\"/></g><text x=\"12\" y=\"81\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2bs1\">4 × 2 = 8</text><g class=\"g2bs2\"><rect x=\"236\" y=\"98\" width=\"28\" height=\"16\" rx=\"3\" fill=\"#0F766E\"/></g><text x=\"12\" y=\"111\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2bs2\">4 × 1 = 4</text><g class=\"g2bs3\"><rect x=\"236\" y=\"128\" width=\"2\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"141\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2bs3\">4 × 0 = 0</text><g class=\"g2bs4\"><rect x=\"208\" y=\"158\" width=\"28\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"171\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\" class=\"g2bs4\">4 × (−1) = −4</text><g class=\"g2bs5\"><rect x=\"180\" y=\"188\" width=\"56\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"201\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\" class=\"g2bs5\">4 × (−2) = −8</text><text data-t=\"k9\" x=\"180\" y=\"254\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g2bs6\"><rect x=\"12\" y=\"264\" width=\"336\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text data-t=\"k10\" x=\"180\" y=\"284\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2bs6\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Keep the pattern going",
+       "hi": "पैटर्न आगे बढ़ाओ"
+      },
+      "k9": {
+       "en": "each step: one less group of 4, so 4 less",
+       "hi": "हर कदम: 4 का एक समूह कम, यानी 4 कम"
+      },
+      "k10": {
+       "en": "positive × negative gives a negative product",
+       "hi": "positive × negative से negative product मिलता है"
+      }
+     },
+     "caption": {
+      "en": "Rows 4 × 3 = 12, 4 × 2 = 8, 4 × 1 = 4, 4 × 0 = 0 appear with bars that shrink by 4 each time. Keeping the pattern gives 4 × (−1) = −4 and 4 × (−2) = −8, bars on the negative side.",
+      "hi": "4 × 3 = 12, 4 × 2 = 8, 4 × 1 = 4, 4 × 0 = 0 वाली पंक्तियाँ आती हैं, पट्टियाँ हर बार 4 छोटी होती हैं। पैटर्न जारी रखने से 4 × (−1) = −4 और 4 × (−2) = −8, पट्टियाँ negative तरफ़।"
+     },
+     "alt": {
+      "en": "Six rows appear one by one: 4 times 3 equals 12, 4 times 2 equals 8, 4 times 1 equals 4, 4 times 0 equals 0, then in purple 4 times −1 equals −4 and 4 times −2 equals −8. Each has a bar from a zero line: green bars to the right get shorter by 4 each row, then red bars grow to the left. Text: each step, one less group of 4, so 4 less. A note: positive times negative equals a negative product.",
+      "hi": "छह पंक्तियाँ एक-एक करके आती हैं: 4 गुणा 3 बराबर 12, 4 गुणा 2 बराबर 8, 4 गुणा 1 बराबर 4, 4 गुणा 0 बराबर 0, फिर बैंगनी में 4 गुणा −1 बराबर −4 और 4 गुणा −2 बराबर −8। हर पंक्ति की एक पट्टी शून्य वाली लाइन से निकलती है: दाएँ वाली हरी पट्टियाँ हर बार 4 छोटी होती हैं, फिर लाल पट्टियाँ बाएँ बढ़ती हैं। लिखा है: हर कदम, 4 का एक समूह कम, यानी 4 कम। नोट: positive गुणा negative बराबर negative product।"
+     },
+     "notice": [
+      {
+       "en": "The bars shrink by the same amount each row, then cross zero.",
+       "hi": "पट्टियाँ हर पंक्ति में बराबर घटती हैं, फिर शून्य पार करती हैं।"
+      },
+      {
+       "en": "The purple rows are what the pattern forces.",
+       "hi": "बैंगनी पंक्तियाँ वह हैं जो पैटर्न से तय होती हैं।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A freezer cools by 3 °C every hour. Starting at 0 °C, what is the temperature after 5 hours?",
+      "hi": "एक फ़्रीज़र हर घंटे 3 °C ठंडा होता है। 0 °C से शुरू होकर 5 घंटे बाद तापमान क्या होगा?"
+     },
+     "steps": [
+      {
+       "en": "Each hour the change is −3 °C. Five hours: 5 × (−3).",
+       "hi": "हर घंटे बदलाव −3 °C है। पाँच घंटे: 5 × (−3)।"
+      },
+      {
+       "en": "5 × 3 = 15, and positive × negative is negative, so 5 × (−3) = −15.",
+       "hi": "5 × 3 = 15, और positive × negative, negative होता है, इसलिए 5 × (−3) = −15।"
+      }
+     ],
+     "answer": {
+      "en": "The temperature is −15 °C.",
+      "hi": "तापमान −15 °C है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: Kabir loses 4 points in each of 6 rounds of a quiz. What is the total change in Kabir's points?",
+       "hi": "अब तुम: Kabir के एक quiz के 6 राउंड में हर बार 4 अंक कटते हैं। अंकों में कुल बदलाव क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Each round the change is −4. Six rounds: 6 × (−4).",
+        "hi": "हर राउंड बदलाव −4 है। छह राउंड: 6 × (−4)।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch02-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is 6 × (−4)?",
+        "hi": "तो 6 × (−4) कितना है?"
+       },
+       "options": [
+        {
+         "en": "−24",
+         "hi": "−24"
+        },
+        {
+         "en": "24",
+         "hi": "24"
+        },
+        {
+         "en": "−10",
+         "hi": "−10"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right. 6 × 4 = 24, and the sign is negative.",
+         "hi": "सही। 6 × 4 = 24, और निशान negative।"
+        },
+        {
+         "en": "Losing points cannot give a positive change.",
+         "hi": "अंक खोने से बदलाव positive नहीं होगा।"
+        },
+        {
+         "en": "That is 6 + 4 with a minus.",
+         "hi": "यह 6 + 4 है, minus के साथ।"
+        },
+        {
+         "en": "That subtracts 4 from 6.",
+         "hi": "इसमें 6 में से 4 घटाए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch02-times-neg",
+     "before": {
+      "en": "Make a frog jump 3 to the left, four times.",
+      "hi": "एक मेंढक को चार बार 3 बाएँ कुदाओ।"
+     },
+     "after": {
+      "en": "Four jumps of −3 landed on −12: 4 × (−3) = −12.",
+      "hi": "−3 की चार छलाँगें −12 पर पहुँचीं: 4 × (−3) = −12।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch02-sign-pattern",
+     "before": {
+      "en": "Continue the pattern 4 × 3, 4 × 2, 4 × 1, 4 × 0 below zero.",
+      "hi": "4 × 3, 4 × 2, 4 × 1, 4 × 0 वाले पैटर्न को शून्य से नीचे बढ़ाओ।"
+     },
+     "after": {
+      "en": "The pattern kept dropping by 4, so 4 × (−1) = −4 and 4 × (−2) = −8.",
+      "hi": "पैटर्न 4-4 घटता रहा, इसलिए 4 × (−1) = −4 और 4 × (−2) = −8।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch02-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−7) × 3?",
+       "hi": "(−7) × 3 कितना है?"
+      },
+      "options": [
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "−21",
+        "hi": "−21"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       },
+       {
+        "en": "−4",
+        "hi": "−4"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One number is negative, so the product is negative.",
+        "hi": "एक संख्या negative है, इसलिए product negative है।"
+       },
+       {
+        "en": "Right. Order does not matter: (−7) × 3 = 3 × (−7) = −21.",
+        "hi": "सही। क्रम मायने नहीं रखता: (−7) × 3 = 3 × (−7) = −21।"
+       },
+       {
+        "en": "That is −7 − 3, an addition idea.",
+        "hi": "यह −7 − 3 है, जोड़ वाली सोच।"
+       },
+       {
+        "en": "That is −7 + 3.",
+        "hi": "यह −7 + 3 है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Swap the order: 3 lots of −7.",
+      "hi": "क्रम बदलो: −7 के 3 समूह।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "4 × (−3) = −7, because you put the numbers together and keep the minus.",
+      "hi": "4 × (−3) = −7, क्योंकि संख्याएँ मिलाकर minus रख दो।"
+     },
+     "right": {
+      "en": "4 × (−3) = −12: four lots of −3.",
+      "hi": "4 × (−3) = −12: −3 के चार समूह।"
+     },
+     "why": {
+      "en": "Multiplying is repeated adding, not adding the two numbers. Work out 4 × 3 = 12, then fix the sign.",
+      "hi": "गुणा बार-बार जोड़ना है, दो संख्याओं को जोड़ना नहीं। पहले 4 × 3 = 12, फिर निशान तय करो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A positive times a negative is negative: 4 × (−3) = −12.",
+       "hi": "Positive गुणा negative, negative होता है: 4 × (−3) = −12।"
+      },
+      {
+       "en": "Order does not matter: (−3) × 4 = −12 too.",
+       "hi": "क्रम मायने नहीं रखता: (−3) × 4 भी −12।"
+      },
+      {
+       "en": "Size first (4 × 3 = 12), then the sign.",
+       "hi": "पहले आकार (4 × 3 = 12), फिर निशान।"
+      },
+      {
+       "en": "Any integer times 0 is 0.",
+       "hi": "किसी भी integer गुणा 0, 0 होता है।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch02-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 7 × (−2)?",
+       "hi": "7 × (−2) कितना है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "−14",
+        "hi": "−14"
+       },
+       {
+        "en": "−9",
+        "hi": "−9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One factor is negative.",
+        "hi": "एक गुणनखंड negative है।"
+       },
+       {
+        "en": "That is 7 + (−2).",
+        "hi": "यह 7 + (−2) है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is −7 − 2.",
+        "hi": "यह −7 − 2 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−5) × 8?",
+       "hi": "(−5) × 8 कितना है?"
+      },
+      "options": [
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "−13",
+        "hi": "−13"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−40",
+        "hi": "−40"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One factor is negative.",
+        "hi": "एक गुणनखंड negative है।"
+       },
+       {
+        "en": "That adds the sizes.",
+        "hi": "इसमें आकार जोड़ दिए।"
+       },
+       {
+        "en": "That is −5 + 8.",
+        "hi": "यह −5 + 8 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−9) × 0?",
+       "hi": "(−9) × 0 कितना है?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "−9",
+        "hi": "−9"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "−90",
+        "hi": "−90"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Anything times 0 is 0.",
+        "hi": "किसी भी संख्या गुणा 0, 0 होता है।"
+       },
+       {
+        "en": "Anything times 0 is 0.",
+        "hi": "किसी भी संख्या गुणा 0, 0 होता है।"
+       },
+       {
+        "en": "Multiplying by 0 is not adding a zero.",
+        "hi": "0 से गुणा, शून्य लगाना नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q018",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which is the same as 3 × (−6)?",
+       "hi": "3 × (−6) किसके बराबर है?"
+      },
+      "options": [
+       {
+        "en": "3 + (−6)",
+        "hi": "3 + (−6)"
+       },
+       {
+        "en": "(−6) + (−6) + (−6)",
+        "hi": "(−6) + (−6) + (−6)"
+       },
+       {
+        "en": "(−3) − 6",
+        "hi": "(−3) − 6"
+       },
+       {
+        "en": "6 + 6 + 6",
+        "hi": "6 + 6 + 6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is one addition, −3.",
+        "hi": "यह एक जोड़ है, −3।"
+       },
+       {
+        "en": "Right. Three lots of −6.",
+        "hi": "सही। −6 के तीन समूह।"
+       },
+       {
+        "en": "That is −9.",
+        "hi": "यह −9 है।"
+       },
+       {
+        "en": "That is 3 × 6, positive.",
+        "hi": "यह 3 × 6 है, positive।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q019",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the pattern 5 × 2 = 10, 5 × 1 = 5, 5 × 0 = 0, what comes next?",
+       "hi": "पैटर्न 5 × 2 = 10, 5 × 1 = 5, 5 × 0 = 0 में आगे क्या आएगा?"
+      },
+      "options": [
+       {
+        "en": "5 × (−1) = 5",
+        "hi": "5 × (−1) = 5"
+       },
+       {
+        "en": "5 × (−1) = 0",
+        "hi": "5 × (−1) = 0"
+       },
+       {
+        "en": "5 × (−1) = −5",
+        "hi": "5 × (−1) = −5"
+       },
+       {
+        "en": "5 × (−1) = −1",
+        "hi": "5 × (−1) = −1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That breaks the pattern, which goes down.",
+        "hi": "यह पैटर्न तोड़ता है, जो नीचे जाता है।"
+       },
+       {
+        "en": "The pattern does not stop at 0.",
+        "hi": "पैटर्न 0 पर नहीं रुकता।"
+       },
+       {
+        "en": "Right. The product drops by 5 each time.",
+        "hi": "सही। Product हर बार 5 घटता है।"
+       },
+       {
+        "en": "The drop is 5, not 1.",
+        "hi": "घटाव 5 का है, 1 का नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A water tank loses 8 litres every minute. What is the change in water after 7 minutes?",
+       "hi": "एक टंकी से हर मिनट 8 लीटर पानी निकलता है। 7 मिनट में पानी में कितना बदलाव होगा?"
+      },
+      "options": [
+       {
+        "en": "56 litres",
+        "hi": "56 लीटर"
+       },
+       {
+        "en": "−15 litres",
+        "hi": "−15 लीटर"
+       },
+       {
+        "en": "−1 litre",
+        "hi": "−1 लीटर"
+       },
+       {
+        "en": "−56 litres",
+        "hi": "−56 लीटर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Losing water is a negative change.",
+        "hi": "पानी घटना negative बदलाव है।"
+       },
+       {
+        "en": "That adds 7 and 8.",
+        "hi": "इसमें 7 और 8 जोड़ दिए।"
+       },
+       {
+        "en": "That is 7 − 8.",
+        "hi": "यह 7 − 8 है।"
+       },
+       {
+        "en": "Right. 7 × (−8) = −56.",
+        "hi": "सही। 7 × (−8) = −56।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which product is the smallest (most negative)?",
+       "hi": "कौन-सा product सबसे छोटा (सबसे ज़्यादा negative) है?"
+      },
+      "options": [
+       {
+        "en": "9 × (−4)",
+        "hi": "9 × (−4)"
+       },
+       {
+        "en": "(−5) × 6",
+        "hi": "(−5) × 6"
+       },
+       {
+        "en": "8 × (−3)",
+        "hi": "8 × (−3)"
+       },
+       {
+        "en": "(−7) × 0",
+        "hi": "(−7) × 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. −36.",
+        "hi": "सही। −36।"
+       },
+       {
+        "en": "−30, which is greater than −36.",
+        "hi": "−30, जो −36 से बड़ा है।"
+       },
+       {
+        "en": "−24.",
+        "hi": "−24।"
+       },
+       {
+        "en": "0.",
+        "hi": "0।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ana says: \"A positive times a negative could be positive if the positive number is bigger.\" Is this right?",
+       "hi": "Ana ने कहा: \"Positive गुणा negative, positive भी हो सकता है अगर positive संख्या बड़ी हो।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: 10 beats 1",
+        "hi": "हाँ: 10, 1 से बड़ा है"
+       },
+       {
+        "en": "No: 10 × (−1) = −10 is still negative",
+        "hi": "नहीं: 10 × (−1) = −10 फिर भी negative है"
+       },
+       {
+        "en": "Yes, but only for even numbers",
+        "hi": "हाँ, पर सिर्फ़ सम संख्याओं के लिए"
+       },
+       {
+        "en": "It is always 0",
+        "hi": "यह हमेशा 0 होता है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That idea belongs to adding, not multiplying.",
+        "hi": "यह सोच जोड़ की है, गुणा की नहीं।"
+       },
+       {
+        "en": "Right. The sign does not depend on which is bigger.",
+        "hi": "सही। निशान इस पर निर्भर नहीं कि कौन बड़ा है।"
+       },
+       {
+        "en": "2 × (−4) = −8 is negative.",
+        "hi": "2 × (−4) = −8, negative है।"
+       },
+       {
+        "en": "Only when a factor is 0.",
+        "hi": "सिर्फ़ तब, जब कोई गुणनखंड 0 हो।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Multiplying two negative integers",
+    "hi": "दो negative integers का गुणा"
+   },
+   "short": {
+    "en": "Negative × negative",
+    "hi": "Negative × negative"
+   },
+   "minutes": 14,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Explain from a pattern why a negative times a negative is positive.",
+     "hi": "पैटर्न से समझाना कि negative गुणा negative, positive क्यों होता है।"
+    },
+    {
+     "en": "Use the sign rules for products of two or more integers.",
+     "hi": "दो या ज़्यादा integers के गुणा में निशान के नियम लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "sign rule",
+     "hi": "sign rule (चिह्न का नियम)",
+     "gloss": {
+      "en": "same signs give a positive product, different signs a negative one",
+      "hi": "एक जैसे निशान से positive product, अलग निशान से negative"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch02-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 2: what is 5 × (−2)?",
+       "hi": "Topic 2 से: 5 × (−2) कितना है?"
+      },
+      "options": [
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−10",
+        "hi": "−10"
+       },
+       {
+        "en": "−7",
+        "hi": "−7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "One factor is negative.",
+        "hi": "एक गुणनखंड negative है।"
+       },
+       {
+        "en": "That is 5 + (−2).",
+        "hi": "यह 5 + (−2) है।"
+       },
+       {
+        "en": "Right. Positive × negative is negative.",
+        "hi": "सही। Positive × negative, negative होता है।"
+       },
+       {
+        "en": "That adds the sizes.",
+        "hi": "इसमें आकार जोड़ दिए।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 2 of this chapter",
+      "hi": "इसी अध्याय का topic 2"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Why two negatives make a positive",
+      "hi": "दो negative मिलकर positive क्यों"
+     },
+     "plain": {
+      "en": "The pattern (−3) × 3, (−3) × 2, … goes up by 3 each step, so (−3) × (−1) = 3.",
+      "hi": "पैटर्न (−3) × 3, (−3) × 2, … हर कदम 3 बढ़ता है, इसलिए (−3) × (−1) = 3।"
+     },
+     "body": [
+      {
+       "en": "Start with (−3) × 3 = −9, (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0. Each time the second number drops by 1, the product goes up by 3. To keep the pattern, (−3) × (−1) = 3 and (−3) × (−2) = 6.",
+       "hi": "(−3) × 3 = −9, (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0 से शुरू करो। हर बार दूसरी संख्या 1 घटती है और product 3 बढ़ता है। पैटर्न बनाए रखने के लिए (−3) × (−1) = 3 और (−3) × (−2) = 6।"
+      },
+      {
+       "en": "Sign rules: positive × positive = positive; negative × negative = positive; positive × negative = negative; negative × positive = negative. Same signs give positive, different signs give negative.",
+       "hi": "निशान के नियम: positive × positive = positive; negative × negative = positive; positive × negative = negative; negative × positive = negative। एक जैसे निशान: positive, अलग निशान: negative।"
+      },
+      {
+       "en": "About 1400 years ago, Brahmagupta wrote these rules using \"fortunes\" (positive) and \"debts\" (negative): the product of two debts is a fortune.",
+       "hi": "लगभग 1400 साल पहले Brahmagupta ने ये नियम \"धन\" (positive) और \"ऋण\" (negative) से लिखे: दो ऋणों का गुणनफल धन है।"
+      },
+      {
+       "en": "With more factors, count the negatives: an even number of negative factors gives a positive product, an odd number gives a negative one. (−1) × (−1) × (−1) = −1.",
+       "hi": "ज़्यादा गुणनखंड हों तो negative गिनो: negative गुणनखंड सम संख्या में हों तो product positive, विषम हों तो negative। (−1) × (−1) × (−1) = −1।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "(−3) × 3 up to (−3) × (−2)",
+      "hi": "(−3) × 3 से (−3) × (−2) तक"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g2cs0{animation:g2cq0 8s ease-in-out infinite}@keyframes g2cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g2cs1{animation:g2cq1 8s ease-in-out infinite}@keyframes g2cq1{0%,15%{opacity:0.18}21%,100%{opacity:1}}.g2cs2{animation:g2cq2 8s ease-in-out infinite}@keyframes g2cq2{0%,25%{opacity:0.18}31%,100%{opacity:1}}.g2cs3{animation:g2cq3 8s ease-in-out infinite}@keyframes g2cq3{0%,35%{opacity:0.18}41%,100%{opacity:1}}.g2cs4{animation:g2cq4 8s ease-in-out infinite}@keyframes g2cq4{0%,45%{opacity:0.18}51%,100%{opacity:1}}.g2cs5{animation:g2cq5 8s ease-in-out infinite}@keyframes g2cq5{0%,55%{opacity:0.18}61%,100%{opacity:1}}.g2cs6{animation:g2cq6 8s ease-in-out infinite}@keyframes g2cq6{0%,65%{opacity:0.18}71%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"236.0\" y1=\"38.0\" x2=\"236.0\" y2=\"222.0\" stroke=\"#1C1B1A\" stroke-width=\"1.5\" stroke-linecap=\"round\" /><text x=\"236\" y=\"236\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><g class=\"g2cs0\"><rect x=\"173\" y=\"38\" width=\"63\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"51\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2cs0\">(−3) × 3 = −9</text><g class=\"g2cs1\"><rect x=\"194\" y=\"68\" width=\"42\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"81\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2cs1\">(−3) × 2 = −6</text><g class=\"g2cs2\"><rect x=\"215\" y=\"98\" width=\"21\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"111\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2cs2\">(−3) × 1 = −3</text><g class=\"g2cs3\"><rect x=\"236\" y=\"128\" width=\"2\" height=\"16\" rx=\"3\" fill=\"#B42318\"/></g><text x=\"12\" y=\"141\" font-size=\"14\" fill=\"#1C1B1A\" font-weight=\"bold\" class=\"g2cs3\">(−3) × 0 = 0</text><g class=\"g2cs4\"><rect x=\"236\" y=\"158\" width=\"21\" height=\"16\" rx=\"3\" fill=\"#0F766E\"/></g><text x=\"12\" y=\"171\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\" class=\"g2cs4\">(−3) × (−1) = 3</text><g class=\"g2cs5\"><rect x=\"236\" y=\"188\" width=\"42\" height=\"16\" rx=\"3\" fill=\"#0F766E\"/></g><text x=\"12\" y=\"201\" font-size=\"14\" fill=\"#6D28D9\" font-weight=\"bold\" class=\"g2cs5\">(−3) × (−2) = 6</text><text data-t=\"k9\" x=\"180\" y=\"254\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g2cs6\"><rect x=\"12\" y=\"264\" width=\"336\" height=\"30\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/></g><text data-t=\"k10\" x=\"180\" y=\"284\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2cs6\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Negative × negative",
+       "hi": "Negative × negative"
+      },
+      "k9": {
+       "en": "each step: the product goes UP by 3",
+       "hi": "हर कदम: product 3 बढ़ता है"
+      },
+      "k10": {
+       "en": "sign rule: negative × negative is positive",
+       "hi": "sign rule: negative × negative से positive"
+      }
+     },
+     "caption": {
+      "en": "Rows (−3) × 3 = −9, (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0 appear; the red bars shrink by 3. Keeping the pattern, (−3) × (−1) = 3 and (−3) × (−2) = 6 appear as green bars on the positive side.",
+      "hi": "(−3) × 3 = −9, (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0 वाली पंक्तियाँ आती हैं; लाल पट्टियाँ 3-3 छोटी होती हैं। पैटर्न जारी रखने से (−3) × (−1) = 3 और (−3) × (−2) = 6, positive तरफ़ हरी पट्टियों के रूप में आते हैं।"
+     },
+     "alt": {
+      "en": "Six rows appear one by one: −3 times 3 equals −9, −3 times 2 equals −6, −3 times 1 equals −3, −3 times 0 equals 0, then in purple −3 times −1 equals 3 and −3 times −2 equals 6. Red bars to the left of a zero line get shorter by 3, then green bars grow to the right. Text: each step, the product goes up by 3. A note: negative times negative equals a positive product.",
+      "hi": "छह पंक्तियाँ एक-एक करके आती हैं: −3 गुणा 3 बराबर −9, −3 गुणा 2 बराबर −6, −3 गुणा 1 बराबर −3, −3 गुणा 0 बराबर 0, फिर बैंगनी में −3 गुणा −1 बराबर 3 और −3 गुणा −2 बराबर 6। शून्य वाली लाइन के बाएँ लाल पट्टियाँ 3-3 छोटी होती हैं, फिर हरी पट्टियाँ दाएँ बढ़ती हैं। लिखा है: हर कदम, product 3 बढ़ता है। नोट: negative गुणा negative बराबर positive product।"
+     },
+     "notice": [
+      {
+       "en": "The bars move steadily to the right, by 3 each row.",
+       "hi": "पट्टियाँ हर पंक्ति में 3 दाएँ खिसकती हैं।"
+      },
+      {
+       "en": "After 0 the only way to keep going up by 3 is into positive numbers.",
+       "hi": "0 के बाद 3-3 बढ़ते रहने का एक ही रास्ता है: positive संख्याएँ।"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": {
+      "en": "Sign of a product",
+      "hi": "Product का निशान"
+     },
+     "head": [
+      {
+       "en": "×",
+       "hi": "×"
+      },
+      {
+       "en": "positive",
+       "hi": "positive"
+      },
+      {
+       "en": "negative",
+       "hi": "negative"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "positive",
+        "hi": "positive"
+       },
+       {
+        "en": "positive",
+        "hi": "positive"
+       },
+       {
+        "en": "negative",
+        "hi": "negative"
+       }
+      ],
+      [
+       {
+        "en": "negative",
+        "hi": "negative"
+       },
+       {
+        "en": "negative",
+        "hi": "negative"
+       },
+       {
+        "en": "positive",
+        "hi": "positive"
+       }
+      ]
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find (−4) × (−6) × (−1).",
+      "hi": "(−4) × (−6) × (−1) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "(−4) × (−6) = 24: same signs, positive.",
+       "hi": "(−4) × (−6) = 24: एक जैसे निशान, positive।"
+      },
+      {
+       "en": "24 × (−1) = −24: different signs, negative.",
+       "hi": "24 × (−1) = −24: अलग निशान, negative।"
+      },
+      {
+       "en": "Check by counting: three negative factors, an odd number, so the product is negative.",
+       "hi": "गिनकर जाँचो: तीन negative गुणनखंड, विषम संख्या, इसलिए product negative।"
+      }
+     ],
+     "answer": {
+      "en": "(−4) × (−6) × (−1) = −24.",
+      "hi": "(−4) × (−6) × (−1) = −24।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find (−2) × (−5) × 3.",
+       "hi": "अब तुम: (−2) × (−5) × 3 निकालो।"
+      },
+      "shown": [
+       {
+        "en": "(−2) × (−5) = 10.",
+        "hi": "(−2) × (−5) = 10।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch02-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is (−2) × (−5) × 3?",
+        "hi": "तो (−2) × (−5) × 3 कितना है?"
+       },
+       "options": [
+        {
+         "en": "−30",
+         "hi": "−30"
+        },
+        {
+         "en": "13",
+         "hi": "13"
+        },
+        {
+         "en": "−4",
+         "hi": "−4"
+        },
+        {
+         "en": "30",
+         "hi": "30"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Two negatives make a positive before the 3 comes in.",
+         "hi": "3 से पहले ही दो negative मिलकर positive हो गए।"
+        },
+        {
+         "en": "That adds 10 and 3.",
+         "hi": "इसमें 10 और 3 जोड़ दिए।"
+        },
+        {
+         "en": "That adds −2, −5 and 3.",
+         "hi": "इसमें −2, −5 और 3 जोड़ दिए।"
+        },
+        {
+         "en": "Right. 10 × 3 = 30; two negative factors, an even number.",
+         "hi": "सही। 10 × 3 = 30; दो negative गुणनखंड, सम संख्या।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch02-neg-neg",
+     "before": {
+      "en": "Continue the pattern −9, −6, −3, 0 and see what (−3) × (−1) must be.",
+      "hi": "−9, −6, −3, 0 वाला पैटर्न आगे बढ़ाओ और देखो (−3) × (−1) क्या होना चाहिए।"
+     },
+     "after": {
+      "en": "The terms kept rising by 3 and crossed 0, so (−3) × (−1) = 3 and (−3) × (−2) = 6.",
+      "hi": "पद 3-3 बढ़ते रहे और 0 पार किया, इसलिए (−3) × (−1) = 3 और (−3) × (−2) = 6।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch02-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−8) × (−7)?",
+       "hi": "(−8) × (−7) कितना है?"
+      },
+      "options": [
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "−56",
+        "hi": "−56"
+       },
+       {
+        "en": "−15",
+        "hi": "−15"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 8 × 7 = 56 and two negatives give a positive.",
+        "hi": "सही। 8 × 7 = 56 और दो negative से positive।"
+       },
+       {
+        "en": "Same signs give a positive product.",
+        "hi": "एक जैसे निशान से product positive होता है।"
+       },
+       {
+        "en": "That adds −8 and −7.",
+        "hi": "इसमें −8 और −7 जोड़ दिए।"
+       },
+       {
+        "en": "That is −7 − (−8).",
+        "hi": "यह −7 − (−8) है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Find 8 × 7 first, then decide the sign.",
+      "hi": "पहले 8 × 7, फिर निशान तय करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Two negatives always make a positive, so (−3) + (−4) = 7.",
+      "hi": "दो negative हमेशा positive बनाते हैं, इसलिए (−3) + (−4) = 7।"
+     },
+     "right": {
+      "en": "The rule is for multiplying. When adding, (−3) + (−4) = −7.",
+      "hi": "यह नियम गुणा का है। जोड़ने में (−3) + (−4) = −7।"
+     },
+     "why": {
+      "en": "Adding two debts gives a bigger debt. Only the product of two negatives is positive.",
+      "hi": "दो उधार जोड़ने से बड़ा उधार बनता है। सिर्फ़ दो negative का गुणा positive होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Negative × negative is positive: (−3) × (−4) = 12.",
+       "hi": "Negative × negative, positive होता है: (−3) × (−4) = 12।"
+      },
+      {
+       "en": "Same signs: positive product. Different signs: negative product.",
+       "hi": "एक जैसे निशान: positive product। अलग निशान: negative product।"
+      },
+      {
+       "en": "Many factors: an even number of negatives gives positive, an odd number gives negative.",
+       "hi": "कई गुणनखंड: negative सम संख्या में तो positive, विषम में negative।"
+      },
+      {
+       "en": "The sign rule is for multiplication (and division), not for addition.",
+       "hi": "निशान का यह नियम गुणा (और भाग) के लिए है, जोड़ के लिए नहीं।"
+      }
+     ]
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch02-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−6) × (−5)?",
+       "hi": "(−6) × (−5) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−30",
+        "hi": "−30"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "−11",
+        "hi": "−11"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Same signs: positive.",
+        "hi": "एक जैसे निशान: positive।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "That is −5 − (−6).",
+        "hi": "यह −5 − (−6) है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−1) × (−1) × (−1)?",
+       "hi": "(−1) × (−1) × (−1) कितना है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Three negatives: an odd number, so negative.",
+        "hi": "तीन negative: विषम संख्या, इसलिए negative।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That adds them and drops the sign.",
+        "hi": "इसमें जोड़कर निशान हटा दिया।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−2) × 3 × (−4)?",
+       "hi": "(−2) × 3 × (−4) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−24",
+        "hi": "−24"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two negatives: an even number, so positive.",
+        "hi": "दो negative: सम संख्या, इसलिए positive।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "That is 2 × 3 + 4.",
+        "hi": "यह 2 × 3 + 4 है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q029",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A negative integer times a negative integer is …",
+       "hi": "Negative integer गुणा negative integer होता है …"
+      },
+      "options": [
+       {
+        "en": "always positive",
+        "hi": "हमेशा positive"
+       },
+       {
+        "en": "always negative",
+        "hi": "हमेशा negative"
+       },
+       {
+        "en": "sometimes positive, sometimes negative",
+        "hi": "कभी positive, कभी negative"
+       },
+       {
+        "en": "always 0",
+        "hi": "हमेशा 0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Same signs give positive.",
+        "hi": "एक जैसे निशान से positive।"
+       },
+       {
+        "en": "It is always positive.",
+        "hi": "हमेशा positive होता है।"
+       },
+       {
+        "en": "Only if a factor is 0.",
+        "hi": "सिर्फ़ तब, जब गुणनखंड 0 हो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which product is negative?",
+       "hi": "कौन-सा product negative है?"
+      },
+      "options": [
+       {
+        "en": "(−1) × (−2)",
+        "hi": "(−1) × (−2)"
+       },
+       {
+        "en": "(−1) × (−2) × (−3)",
+        "hi": "(−1) × (−2) × (−3)"
+       },
+       {
+        "en": "(−1) × (−2) × (−3) × (−4)",
+        "hi": "(−1) × (−2) × (−3) × (−4)"
+       },
+       {
+        "en": "1 × 2 × 3",
+        "hi": "1 × 2 × 3"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 2.",
+        "hi": "यह 2 है।"
+       },
+       {
+        "en": "Right. Three negative factors: −6.",
+        "hi": "सही। तीन negative गुणनखंड: −6।"
+       },
+       {
+        "en": "Four negatives: 24.",
+        "hi": "चार negative: 24।"
+       },
+       {
+        "en": "All positive: 6.",
+        "hi": "सब positive: 6।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fill the gap: (−9) × ☐ = 36",
+       "hi": "ख़ाली जगह भरो: (−9) × ☐ = 36"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "−4",
+        "hi": "−4"
+       },
+       {
+        "en": "−45",
+        "hi": "−45"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "(−9) × 4 = −36.",
+        "hi": "(−9) × 4 = −36।"
+       },
+       {
+        "en": "That is 36 − 9.",
+        "hi": "यह 36 − 9 है।"
+       },
+       {
+        "en": "Right. (−9) × (−4) = 36.",
+        "hi": "सही। (−9) × (−4) = 36।"
+       },
+       {
+        "en": "That is −9 − 36.",
+        "hi": "यह −9 − 36 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "(−1) multiplied by itself 15 times gives …",
+       "hi": "(−1) को ख़ुद से 15 बार गुणा करें तो मिलेगा …"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "−15",
+        "hi": "−15"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would need an even number of factors.",
+        "hi": "इसके लिए सम संख्या में गुणनखंड चाहिए।"
+       },
+       {
+        "en": "That is adding −1 fifteen times.",
+        "hi": "यह −1 को पंद्रह बार जोड़ना है।"
+       },
+       {
+        "en": "Multiplying 1s keeps the size 1.",
+        "hi": "1 को गुणा करते रहो तो आकार 1 ही रहता है।"
+       },
+       {
+        "en": "Right. 15 negative factors is an odd number.",
+        "hi": "सही। 15 negative गुणनखंड, विषम संख्या।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Rina says: \"(−3) × (−1) should be −3, because two negatives make it more negative.\" Which reply is best?",
+       "hi": "Rina ने कहा: \"(−3) × (−1), −3 होना चाहिए, क्योंकि दो negative इसे और negative बनाते हैं।\" सबसे अच्छा जवाब कौन-सा है?"
+      },
+      "options": [
+       {
+        "en": "The pattern −9, −6, −3, 0 rises by 3, so the next term is 3",
+        "hi": "पैटर्न −9, −6, −3, 0, 3-3 बढ़ता है, इसलिए अगला पद 3 है"
+       },
+       {
+        "en": "Rina is right",
+        "hi": "Rina की बात सही है"
+       },
+       {
+        "en": "It is 0, because they cancel",
+        "hi": "यह 0 है, क्योंकि दोनों कट जाते हैं"
+       },
+       {
+        "en": "Multiplying negatives is not allowed",
+        "hi": "Negative का गुणा नहीं होता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Only 3 keeps the pattern.",
+        "hi": "सही। सिर्फ़ 3 से पैटर्न बना रहता है।"
+       },
+       {
+        "en": "That would break the pattern of steps of 3.",
+        "hi": "इससे 3-3 वाले कदम का पैटर्न टूटता है।"
+       },
+       {
+        "en": "Cancelling happens when adding opposites.",
+        "hi": "कटना तब होता है जब opposite जोड़ते हैं।"
+       },
+       {
+        "en": "It is allowed and well defined.",
+        "hi": "होता है और साफ़ तय है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Dividing integers",
+    "hi": "Integers का भाग"
+   },
+   "short": {
+    "en": "Division",
+    "hi": "भाग"
+   },
+   "minutes": 13,
+   "ncert": [
+    "2.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Divide integers by turning division into a multiplication fact.",
+     "hi": "भाग को गुणा वाली बात में बदलकर integers का भाग करना।"
+    },
+    {
+     "en": "Use the same sign rules for quotients, and know that division by 0 is not defined.",
+     "hi": "Quotient में भी वही निशान के नियम लगाना, और जानना कि 0 से भाग तय नहीं है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "quotient",
+     "hi": "quotient (भागफल)",
+     "gloss": {
+      "en": "the answer to a division: in (−12) ÷ 3 = −4, the quotient is −4",
+      "hi": "भाग का उत्तर: (−12) ÷ 3 = −4 में quotient −4 है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m2-ch02-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 3: what is (−4) × (−5)?",
+       "hi": "Topic 3 से: (−4) × (−5) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−20",
+        "hi": "−20"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "−9",
+        "hi": "−9"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Two negatives give a positive product.",
+        "hi": "दो negative से positive product।"
+       },
+       {
+        "en": "Right. Same signs, positive.",
+        "hi": "सही। एक जैसे निशान, positive।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "That is −4 − (−5).",
+        "hi": "यह −4 − (−5) है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इसी अध्याय का topic 3"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Division is multiplication backwards",
+      "hi": "भाग, उल्टा गुणा है"
+     },
+     "plain": {
+      "en": "(−12) ÷ 3 asks: what times 3 gives −12? The answer is −4.",
+      "hi": "(−12) ÷ 3 पूछता है: किसे 3 से गुणा करें तो −12 मिले? उत्तर −4।"
+     },
+     "body": [
+      {
+       "en": "Every multiplication fact gives division facts. From 3 × (−4) = −12 we get (−12) ÷ 3 = −4 and (−12) ÷ (−4) = 3.",
+       "hi": "हर गुणा वाली बात से भाग की बातें मिलती हैं। 3 × (−4) = −12 से (−12) ÷ 3 = −4 और (−12) ÷ (−4) = 3 मिलते हैं।"
+      },
+      {
+       "en": "So the sign rules are the same as for multiplication: same signs give a positive quotient, different signs a negative one. 20 ÷ (−5) = −4 and (−20) ÷ (−5) = 4.",
+       "hi": "इसलिए निशान के नियम गुणा वाले ही हैं: एक जैसे निशान से positive quotient, अलग निशान से negative। 20 ÷ (−5) = −4 और (−20) ÷ (−5) = 4।"
+      },
+      {
+       "en": "Division by 0 has no answer: no number times 0 gives −12. Also, order matters in division: 12 ÷ (−3) = −4 but (−3) ÷ 12 is not an integer.",
+       "hi": "0 से भाग का कोई उत्तर नहीं: किसी भी संख्या गुणा 0 से −12 नहीं मिलता। भाग में क्रम भी मायने रखता है: 12 ÷ (−3) = −4, पर (−3) ÷ 12 integer नहीं है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "(−12) ÷ 3 as equal hops",
+      "hi": "(−12) ÷ 3 बराबर छलाँगों से"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.g2ds0{animation:g2dq0 8s ease-in-out infinite}@keyframes g2dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.g2ds1{animation:g2dq1 8s ease-in-out infinite}@keyframes g2dq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.g2ds2{animation:g2dq2 8s ease-in-out infinite}@keyframes g2dq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.g2ds3{animation:g2dq3 8s ease-in-out infinite}@keyframes g2dq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><defs><marker id=\"g2dar6D28D9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#6D28D9\"/></marker><marker id=\"g2dar0F766E\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#0F766E\"/></marker></defs><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"16.0\" y1=\"110.0\" x2=\"344.0\" y2=\"110.0\" stroke=\"#1C1B1A\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><line x1=\"24\" y1=\"105\" x2=\"24\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"24\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−12</text><line x1=\"48\" y1=\"105\" x2=\"48\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"72\" y1=\"105\" x2=\"72\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"72\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−10</text><line x1=\"96\" y1=\"105\" x2=\"96\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"120\" y1=\"105\" x2=\"120\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"120\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−8</text><line x1=\"144\" y1=\"105\" x2=\"144\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"168\" y1=\"105\" x2=\"168\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"168\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−6</text><line x1=\"192\" y1=\"105\" x2=\"192\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"216\" y1=\"105\" x2=\"216\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"216\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−4</text><line x1=\"240\" y1=\"105\" x2=\"240\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"264\" y1=\"105\" x2=\"264\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><text x=\"264\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\">−2</text><line x1=\"288\" y1=\"105\" x2=\"288\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><line x1=\"312\" y1=\"105\" x2=\"312\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"2\"/><text x=\"312\" y=\"130\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">0</text><line x1=\"336\" y1=\"105\" x2=\"336\" y2=\"115\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><circle cx=\"312\" cy=\"110\" r=\"5\" fill=\"#E8702A\"/><g class=\"g2ds0\"><path d=\"M312,106 Q264.0,68 216,106\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" marker-end=\"url(#g2dar6D28D9)\"/></g><g class=\"g2ds1\"><path d=\"M216,106 Q168.0,68 120,106\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" marker-end=\"url(#g2dar6D28D9)\"/></g><g class=\"g2ds2\"><path d=\"M120,106 Q72.0,68 24,106\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"2.4\" marker-end=\"url(#g2dar6D28D9)\"/></g><g class=\"g2ds2\"><circle cx=\"24\" cy=\"110\" r=\"5\" fill=\"#6D28D9\"/></g><text data-t=\"k9\" x=\"180\" y=\"54\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"g2ds3\"><rect x=\"12\" y=\"150\" width=\"336\" height=\"66\" rx=\"10\" fill=\"#EFE9FB\" stroke=\"#6D28D9\"/></g><text x=\"180\" y=\"174\" font-size=\"15\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2ds3\">3 × (−4) = −12</text><text x=\"98\" y=\"200\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2ds3\">(−12) ÷ 3 = −4</text><text x=\"262\" y=\"200\" font-size=\"14\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"g2ds3\">(−12) ÷ (−4) = 3</text><rect x=\"12\" y=\"226\" width=\"336\" height=\"68\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k13\" x=\"180\" y=\"248\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k14\" x=\"180\" y=\"268\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k15\" x=\"180\" y=\"287\" font-size=\"13\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Division undoes multiplication",
+       "hi": "भाग, गुणा को उलटता है"
+      },
+      "k9": {
+       "en": "three equal hops from 0 to −12",
+       "hi": "0 से −12 तक तीन बराबर छलाँगें"
+      },
+      "k13": {
+       "en": "quotient: same signs, positive",
+       "hi": "quotient: एक जैसे निशान, positive"
+      },
+      "k14": {
+       "en": "different signs, negative",
+       "hi": "अलग निशान, negative"
+      },
+      "k15": {
+       "en": "and never divide by 0",
+       "hi": "और 0 से कभी भाग नहीं"
+      }
+     },
+     "caption": {
+      "en": "Three equal purple hops go from 0 to −12, each of −4. So 3 × (−4) = −12, which gives (−12) ÷ 3 = −4 and (−12) ÷ (−4) = 3.",
+      "hi": "0 से −12 तक तीन बराबर बैंगनी छलाँगें, हर एक −4 की। तो 3 × (−4) = −12, जिससे (−12) ÷ 3 = −4 और (−12) ÷ (−4) = 3।"
+     },
+     "alt": {
+      "en": "A number line from −12 to 1. Starting at 0, three purple hops of 4 go left to −4, −8 and −12, labelled three equal hops from 0 to −12. A box shows 3 × (−4) = −12, then (−12) ÷ 3 = −4 and (−12) ÷ (−4) = 3. A note: quotient, same signs positive, different signs negative, and never divide by 0.",
+      "hi": "−12 से 1 तक number line। 0 से शुरू होकर 4-4 की तीन बैंगनी छलाँगें बाएँ −4, −8 और −12 पर जाती हैं, लिखा है 0 से −12 तक तीन बराबर छलाँगें। एक बॉक्स में 3 × (−4) = −12, फिर (−12) ÷ 3 = −4 और (−12) ÷ (−4) = 3। नोट: quotient, एक जैसे निशान positive, अलग निशान negative, और 0 से कभी भाग नहीं।"
+     },
+     "notice": [
+      {
+       "en": "One multiplication fact gives two division facts.",
+       "hi": "एक गुणा वाली बात से भाग की दो बातें मिलती हैं।"
+      },
+      {
+       "en": "The hop size is the answer to (−12) ÷ 3.",
+       "hi": "छलाँग का आकार ही (−12) ÷ 3 का उत्तर है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Over 4 days the level of a pond fell by 28 cm in all, by the same amount each day. What was the change each day?",
+      "hi": "4 दिनों में एक तालाब का पानी कुल 28 cm घटा, हर दिन बराबर। हर दिन कितना बदलाव हुआ?"
+     },
+     "steps": [
+      {
+       "en": "The total change is −28 cm over 4 days: (−28) ÷ 4.",
+       "hi": "कुल बदलाव 4 दिनों में −28 cm: (−28) ÷ 4।"
+      },
+      {
+       "en": "28 ÷ 4 = 7, and the signs are different, so (−28) ÷ 4 = −7. Check: 4 × (−7) = −28.",
+       "hi": "28 ÷ 4 = 7, और निशान अलग हैं, इसलिए (−28) ÷ 4 = −7। जाँच: 4 × (−7) = −28।"
+      }
+     ],
+     "answer": {
+      "en": "The level changed by −7 cm each day.",
+      "hi": "हर दिन पानी −7 cm बदला।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Your turn: find (−45) ÷ (−9).",
+       "hi": "अब तुम: (−45) ÷ (−9) निकालो।"
+      },
+      "shown": [
+       {
+        "en": "45 ÷ 9 = 5. Now decide the sign.",
+        "hi": "45 ÷ 9 = 5। अब निशान तय करो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m2-ch02-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So what is (−45) ÷ (−9)?",
+        "hi": "तो (−45) ÷ (−9) कितना है?"
+       },
+       "options": [
+        {
+         "en": "−5",
+         "hi": "−5"
+        },
+        {
+         "en": "36",
+         "hi": "36"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        },
+        {
+         "en": "−54",
+         "hi": "−54"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "Same signs give a positive quotient.",
+         "hi": "एक जैसे निशान से quotient positive।"
+        },
+        {
+         "en": "That is −9 − (−45).",
+         "hi": "यह −9 − (−45) है।"
+        },
+        {
+         "en": "Right. Check: (−9) × 5 = −45.",
+         "hi": "सही। जाँच: (−9) × 5 = −45।"
+        },
+        {
+         "en": "That adds them.",
+         "hi": "इसमें जोड़ दिया।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp2-ch02-divide-signs",
+     "before": {
+      "en": "Find the hop that, taken 3 times, goes from 0 to −12.",
+      "hi": "वह छलाँग ढूँढ़ो जो 3 बार लगाकर 0 से −12 पहुँचाए।"
+     },
+     "after": {
+      "en": "Three hops of −4 reached −12, so (−12) ÷ 3 = −4 and (−12) ÷ (−4) = 3.",
+      "hi": "−4 की तीन छलाँगें −12 पहुँचीं, इसलिए (−12) ÷ 3 = −4 और (−12) ÷ (−4) = 3।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m2-ch02-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 36 ÷ (−4)?",
+       "hi": "36 ÷ (−4) कितना है?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "−144",
+        "hi": "−144"
+       },
+       {
+        "en": "−9",
+        "hi": "−9"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Different signs give a negative quotient.",
+        "hi": "अलग निशान से quotient negative।"
+       },
+       {
+        "en": "That adds 36 and −4 instead of dividing.",
+        "hi": "इसमें भाग की जगह 36 और −4 जोड़ दिए।"
+       },
+       {
+        "en": "That multiplies instead of dividing.",
+        "hi": "इसमें भाग की जगह गुणा कर दिया।"
+       },
+       {
+        "en": "Right. Check: (−4) × (−9) = 36.",
+        "hi": "सही। जाँच: (−4) × (−9) = 36।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Which number times (−4) gives 36?",
+      "hi": "किस संख्या को (−4) से गुणा करें तो 36 मिले?"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "(−12) ÷ 0 = 0, because anything with 0 gives 0.",
+      "hi": "(−12) ÷ 0 = 0, क्योंकि 0 के साथ कुछ भी 0 देता है।"
+     },
+     "right": {
+      "en": "Division by 0 has no answer at all.",
+      "hi": "0 से भाग का कोई उत्तर है ही नहीं।"
+     },
+     "why": {
+      "en": "If (−12) ÷ 0 were some number n, then n × 0 would be −12, but n × 0 is always 0. (0 ÷ 5 = 0 is fine.)",
+      "hi": "अगर (−12) ÷ 0 कोई संख्या n होती, तो n × 0 = −12 होता, पर n × 0 हमेशा 0 है। (0 ÷ 5 = 0 ठीक है।)"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Division undoes multiplication: 3 × (−4) = −12 gives (−12) ÷ 3 = −4.",
+       "hi": "भाग, गुणा को उलटता है: 3 × (−4) = −12 से (−12) ÷ 3 = −4।"
+      },
+      {
+       "en": "Same signs: positive quotient. Different signs: negative quotient.",
+       "hi": "एक जैसे निशान: positive quotient। अलग निशान: negative।"
+      },
+      {
+       "en": "Check a division by multiplying back.",
+       "hi": "भाग को वापस गुणा करके जाँचो।"
+      },
+      {
+       "en": "Never divide by 0.",
+       "hi": "0 से कभी भाग नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Meher's calculator was right: (−3) × (−4) = 12. The pattern (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0 climbs by 3 each step, so (−3) × (−1) = 3 and, carrying on, (−3) × (−4) = 12. Taking away a negative moves right on the number line, multiplying two negatives gives a positive, and division follows the same sign rules because it undoes multiplication. Brahmagupta put it as: the product of two debts is a fortune.",
+      "hi": "Meher का calculator सही था: (−3) × (−4) = 12। पैटर्न (−3) × 2 = −6, (−3) × 1 = −3, (−3) × 0 = 0 हर कदम 3 बढ़ता है, इसलिए (−3) × (−1) = 3 और आगे चलकर (−3) × (−4) = 12। Negative घटाने से number line पर दाएँ जाते हैं, दो negative का गुणा positive होता है, और भाग भी उन्हीं नियमों पर चलता है क्योंकि वह गुणा को उलटता है। Brahmagupta के शब्दों में: दो ऋणों का गुणनफल धन है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m2-ch02-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−24) ÷ 6?",
+       "hi": "(−24) ÷ 6 कितना है?"
+      },
+      "options": [
+       {
+        "en": "−4",
+        "hi": "−4"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "−18",
+        "hi": "−18"
+       },
+       {
+        "en": "−144",
+        "hi": "−144"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Different signs: negative.",
+        "hi": "अलग निशान: negative।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "इसमें गुणा कर दिया।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is (−35) ÷ (−7)?",
+       "hi": "(−35) ÷ (−7) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−5",
+        "hi": "−5"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "−42",
+        "hi": "−42"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Same signs: positive.",
+        "hi": "एक जैसे निशान: positive।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That adds them.",
+        "hi": "इसमें जोड़ दिया।"
+       },
+       {
+        "en": "That is −7 − (−35).",
+        "hi": "यह −7 − (−35) है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is 0 ÷ (−8)?",
+       "hi": "0 ÷ (−8) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−8",
+        "hi": "−8"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "0 split into any number of parts is 0.",
+        "hi": "0 को कितने भी हिस्सों में बाँटो, 0 ही रहता है।"
+       },
+       {
+        "en": "0 split into any number of parts is 0.",
+        "hi": "0 को कितने भी हिस्सों में बाँटो, 0 ही रहता है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Check: (−8) × 1 = −8, not 0.",
+        "hi": "जाँच: (−8) × 1 = −8, 0 नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q040",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which multiplication fact checks that (−56) ÷ 8 = −7?",
+       "hi": "कौन-सी गुणा वाली बात जाँचती है कि (−56) ÷ 8 = −7?"
+      },
+      "options": [
+       {
+        "en": "8 × 7 = 56",
+        "hi": "8 × 7 = 56"
+       },
+       {
+        "en": "(−7) × (−8) = 56",
+        "hi": "(−7) × (−8) = 56"
+       },
+       {
+        "en": "(−56) × 8 = −7",
+        "hi": "(−56) × 8 = −7"
+       },
+       {
+        "en": "8 × (−7) = −56",
+        "hi": "8 × (−7) = −56"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The signs are not checked.",
+        "hi": "निशान नहीं जाँचे।"
+       },
+       {
+        "en": "That gives 56, not −56.",
+        "hi": "यह 56 देता है, −56 नहीं।"
+       },
+       {
+        "en": "That is false.",
+        "hi": "यह ग़लत है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q041",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 15 ÷ 0?",
+       "hi": "15 ÷ 0 कितना है?"
+      },
+      "options": [
+       {
+        "en": "It has no answer",
+        "hi": "इसका कोई उत्तर नहीं"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "−15",
+        "hi": "−15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Division by 0 is not defined.",
+        "hi": "सही। 0 से भाग तय नहीं है।"
+       },
+       {
+        "en": "Then 0 × 0 would be 15.",
+        "hi": "तब 0 × 0 = 15 होता।"
+       },
+       {
+        "en": "Then 15 × 0 would be 15, but it is 0.",
+        "hi": "तब 15 × 0 = 15 होता, पर यह 0 है।"
+       },
+       {
+        "en": "No number times 0 gives 15.",
+        "hi": "किसी संख्या गुणा 0 से 15 नहीं मिलता।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q042",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A diver went down 60 m in 5 equal stages. What was the change in each stage?",
+       "hi": "एक गोताखोर 5 बराबर चरणों में 60 m नीचे गया। हर चरण में कितना बदलाव हुआ?"
+      },
+      "options": [
+       {
+        "en": "12 m",
+        "hi": "12 m"
+       },
+       {
+        "en": "−12 m",
+        "hi": "−12 m"
+       },
+       {
+        "en": "−300 m",
+        "hi": "−300 m"
+       },
+       {
+        "en": "−55 m",
+        "hi": "−55 m"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Going down is a negative change.",
+        "hi": "नीचे जाना negative बदलाव है।"
+       },
+       {
+        "en": "Right. (−60) ÷ 5 = −12.",
+        "hi": "सही। (−60) ÷ 5 = −12।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "इसमें गुणा कर दिया।"
+       },
+       {
+        "en": "That is −60 + 5.",
+        "hi": "यह −60 + 5 है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q043",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "If a ÷ b is negative, which must be true?",
+       "hi": "अगर a ÷ b negative है, तो क्या ज़रूर सही है?"
+      },
+      "options": [
+       {
+        "en": "Both are negative",
+        "hi": "दोनों negative हैं"
+       },
+       {
+        "en": "a is smaller than b",
+        "hi": "a, b से छोटा है"
+       },
+       {
+        "en": "a and b have different signs",
+        "hi": "a और b के निशान अलग हैं"
+       },
+       {
+        "en": "b is negative",
+        "hi": "b negative है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Then the quotient is positive.",
+        "hi": "तब quotient positive होता।"
+       },
+       {
+        "en": "−2 ÷ 1 is negative, but 6 ÷ (−2) is negative too with a > b.",
+        "hi": "−2 ÷ 1 negative है, पर 6 ÷ (−2) भी negative है जबकि a > b।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "(−6) ÷ 2 = −3 has b positive.",
+        "hi": "(−6) ÷ 2 = −3 में b positive है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m2-ch02-q044",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ishaan says: \"Like multiplication, division can be done in any order: 12 ÷ (−3) = (−3) ÷ 12.\" Is this right?",
+       "hi": "Ishaan ने कहा: \"गुणा की तरह भाग भी किसी भी क्रम में हो सकता है: 12 ÷ (−3) = (−3) ÷ 12।\" क्या यह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes, the sign rules are the same",
+        "hi": "हाँ, निशान के नियम वही हैं"
+       },
+       {
+        "en": "Yes, for negative numbers only",
+        "hi": "हाँ, सिर्फ़ negative संख्याओं में"
+       },
+       {
+        "en": "Only if one number is 0",
+        "hi": "तभी, जब एक संख्या 0 हो"
+       },
+       {
+        "en": "No: 12 ÷ (−3) = −4, but (−3) ÷ 12 is not even an integer",
+        "hi": "नहीं: 12 ÷ (−3) = −4, पर (−3) ÷ 12 तो integer भी नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Same signs rules, but the sizes change with the order.",
+        "hi": "नियम वही, पर क्रम बदलने से आकार बदल जाता है।"
+       },
+       {
+        "en": "Order matters for all numbers.",
+        "hi": "सब संख्याओं में क्रम मायने रखता है।"
+       },
+       {
+        "en": "Dividing by 0 is not allowed at all.",
+        "hi": "0 से भाग होता ही नहीं।"
+       },
+       {
+        "en": "Right. Division is not commutative.",
+        "hi": "सही। भाग में क्रम बदल नहीं सकते।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m2-ch02-q045",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (−9) + 4?",
+     "hi": "(−9) + 4 कितना है?"
+    },
+    "options": [
+     {
+      "en": "−5",
+      "hi": "−5"
+     },
+     {
+      "en": "−13",
+      "hi": "−13"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That adds 9 and 4.",
+      "hi": "इसमें 9 और 4 जोड़ दिए।"
+     },
+     {
+      "en": "The sign is wrong.",
+      "hi": "निशान ग़लत है।"
+     },
+     {
+      "en": "Adding 4 to −9 cannot give 13.",
+      "hi": "−9 में 4 जोड़कर 13 नहीं आ सकता।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q046",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 6 − (−5)?",
+     "hi": "6 − (−5) कितना है?"
+    },
+    "options": [
+     {
+      "en": "1",
+      "hi": "1"
+     },
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "−11",
+      "hi": "−11"
+     },
+     {
+      "en": "−1",
+      "hi": "−1"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Taking away −5 adds 5.",
+      "hi": "−5 घटाने से 5 जुड़ता है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "The sign is wrong.",
+      "hi": "निशान ग़लत है।"
+     },
+     {
+      "en": "That is −6 + 5.",
+      "hi": "यह −6 + 5 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q047",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (−3) − 7?",
+     "hi": "(−3) − 7 कितना है?"
+    },
+    "options": [
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "−10",
+      "hi": "−10"
+     },
+     {
+      "en": "−4",
+      "hi": "−4"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That is 7 − 3.",
+      "hi": "यह 7 − 3 है।"
+     },
+     {
+      "en": "The sign is wrong.",
+      "hi": "निशान ग़लत है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That is 3 − 7, but the 3 is negative.",
+      "hi": "यह 3 − 7 है, पर 3 negative है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q048",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is 8 × (−6)?",
+     "hi": "8 × (−6) कितना है?"
+    },
+    "options": [
+     {
+      "en": "48",
+      "hi": "48"
+     },
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "−14",
+      "hi": "−14"
+     },
+     {
+      "en": "−48",
+      "hi": "−48"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "One factor is negative.",
+      "hi": "एक गुणनखंड negative है।"
+     },
+     {
+      "en": "That is 8 + (−6).",
+      "hi": "यह 8 + (−6) है।"
+     },
+     {
+      "en": "That adds the sizes.",
+      "hi": "इसमें आकार जोड़ दिए।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q049",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (−7) × (−7)?",
+     "hi": "(−7) × (−7) कितना है?"
+    },
+    "options": [
+     {
+      "en": "49",
+      "hi": "49"
+     },
+     {
+      "en": "−49",
+      "hi": "−49"
+     },
+     {
+      "en": "−14",
+      "hi": "−14"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Same signs: positive.",
+      "hi": "एक जैसे निशान: positive।"
+     },
+     {
+      "en": "That adds them.",
+      "hi": "इसमें जोड़ दिया।"
+     },
+     {
+      "en": "That is −7 − (−7).",
+      "hi": "यह −7 − (−7) है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q050",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (−63) ÷ 9?",
+     "hi": "(−63) ÷ 9 कितना है?"
+    },
+    "options": [
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "−7",
+      "hi": "−7"
+     },
+     {
+      "en": "−54",
+      "hi": "−54"
+     },
+     {
+      "en": "−72",
+      "hi": "−72"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Different signs: negative.",
+      "hi": "अलग निशान: negative।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That adds them.",
+      "hi": "इसमें जोड़ दिया।"
+     },
+     {
+      "en": "That is −63 − 9.",
+      "hi": "यह −63 − 9 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q051",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is (−5) × (−2) × (−3)?",
+     "hi": "(−5) × (−2) × (−3) कितना है?"
+    },
+    "options": [
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "−10",
+      "hi": "−10"
+     },
+     {
+      "en": "−30",
+      "hi": "−30"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Three negatives: odd, so negative.",
+      "hi": "तीन negative: विषम, इसलिए negative।"
+     },
+     {
+      "en": "That adds them.",
+      "hi": "इसमें जोड़ दिया।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "That adds them and drops the sign.",
+      "hi": "इसमें जोड़कर निशान हटा दिया।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q052",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What is the opposite of 25?",
+     "hi": "25 का opposite क्या है?"
+    },
+    "options": [
+     {
+      "en": "25",
+      "hi": "25"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "52",
+      "hi": "52"
+     },
+     {
+      "en": "−25",
+      "hi": "−25"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the number itself.",
+      "hi": "यह वही संख्या है।"
+     },
+     {
+      "en": "0 is their sum.",
+      "hi": "0 तो दोनों का जोड़ है।"
+     },
+     {
+      "en": "Swapping digits is not the opposite.",
+      "hi": "अंक बदलना opposite नहीं है।"
+     },
+     {
+      "en": "Right. 25 + (−25) = 0.",
+      "hi": "सही। 25 + (−25) = 0।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q053",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which is the same as 10 − 14?",
+     "hi": "10 − 14 किसके बराबर है?"
+    },
+    "options": [
+     {
+      "en": "10 + (−14)",
+      "hi": "10 + (−14)"
+     },
+     {
+      "en": "14 − 10",
+      "hi": "14 − 10"
+     },
+     {
+      "en": "10 + 14",
+      "hi": "10 + 14"
+     },
+     {
+      "en": "(−10) + 14",
+      "hi": "(−10) + 14"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Order matters: this is 4.",
+      "hi": "क्रम मायने रखता है: यह 4 है।"
+     },
+     {
+      "en": "That is 24.",
+      "hi": "यह 24 है।"
+     },
+     {
+      "en": "That is 4.",
+      "hi": "यह 4 है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q054",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the pattern 2 × 2 = 4, 2 × 1 = 2, 2 × 0 = 0, the next line 2 × (−1) is …",
+     "hi": "पैटर्न 2 × 2 = 4, 2 × 1 = 2, 2 × 0 = 0 में अगली पंक्ति 2 × (−1) है …"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "−2",
+      "hi": "−2"
+     },
+     {
+      "en": "0",
+      "hi": "0"
+     },
+     {
+      "en": "−1",
+      "hi": "−1"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "The pattern goes down.",
+      "hi": "पैटर्न नीचे जाता है।"
+     },
+     {
+      "en": "Right. The products drop by 2.",
+      "hi": "सही। Product 2-2 घटते हैं।"
+     },
+     {
+      "en": "The pattern does not stop.",
+      "hi": "पैटर्न रुकता नहीं।"
+     },
+     {
+      "en": "Drop is 2 each time.",
+      "hi": "हर बार 2 घटता है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q055",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a quiz a right answer earns +5 and a wrong answer −2. Zoya gets 6 right and 4 wrong. Zoya's score is …",
+     "hi": "एक quiz में सही उत्तर पर +5 और ग़लत पर −2 मिलते हैं। Zoya के 6 सही और 4 ग़लत हैं। Zoya का स्कोर है …"
+    },
+    "options": [
+     {
+      "en": "38",
+      "hi": "38"
+     },
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "22",
+      "hi": "22"
+     },
+     {
+      "en": "−8",
+      "hi": "−8"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "Wrong answers lose points.",
+      "hi": "ग़लत उत्तर पर अंक कटते हैं।"
+     },
+     {
+      "en": "The wrong answers were left out.",
+      "hi": "ग़लत उत्तर छोड़ दिए।"
+     },
+     {
+      "en": "Right. 6 × 5 + 4 × (−2) = 30 − 8 = 22.",
+      "hi": "सही। 6 × 5 + 4 × (−2) = 30 − 8 = 22।"
+     },
+     {
+      "en": "That is only the wrong answers.",
+      "hi": "यह सिर्फ़ ग़लत उत्तर हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q056",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which has a different value from the others?",
+     "hi": "किसका मान बाक़ियों से अलग है?"
+    },
+    "options": [
+     {
+      "en": "4 × (−3)",
+      "hi": "4 × (−3)"
+     },
+     {
+      "en": "(−4) × 3",
+      "hi": "(−4) × 3"
+     },
+     {
+      "en": "(−24) ÷ 2",
+      "hi": "(−24) ÷ 2"
+     },
+     {
+      "en": "(−4) × (−3)",
+      "hi": "(−4) × (−3)"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is −12.",
+      "hi": "यह −12 है।"
+     },
+     {
+      "en": "That is −12.",
+      "hi": "यह −12 है।"
+     },
+     {
+      "en": "That is −12.",
+      "hi": "यह −12 है।"
+     },
+     {
+      "en": "Right. It is 12; the others are −12.",
+      "hi": "सही। यह 12 है; बाक़ी −12 हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Fill the gap: ☐ ÷ (−6) = −5",
+     "hi": "ख़ाली जगह भरो: ☐ ÷ (−6) = −5"
+    },
+    "options": [
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "−30",
+      "hi": "−30"
+     },
+     {
+      "en": "−11",
+      "hi": "−11"
+     },
+     {
+      "en": "1",
+      "hi": "1"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. (−5) × (−6) = 30.",
+      "hi": "सही। (−5) × (−6) = 30।"
+     },
+     {
+      "en": "(−30) ÷ (−6) = 5.",
+      "hi": "(−30) ÷ (−6) = 5।"
+     },
+     {
+      "en": "That is −5 + (−6).",
+      "hi": "यह −5 + (−6) है।"
+     },
+     {
+      "en": "That is −5 − (−6).",
+      "hi": "यह −5 − (−6) है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-q058",
+    "type": "mcq",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Dev multiplies 4 integers and gets a positive answer. None of them is 0. What can you say for sure?",
+     "hi": "Dev ने 4 integers का गुणा किया और positive उत्तर मिला। कोई भी 0 नहीं है। पक्का क्या कह सकते हो?"
+    },
+    "options": [
+     {
+      "en": "All four are positive",
+      "hi": "चारों positive हैं"
+     },
+     {
+      "en": "An even number of them (0, 2 or 4) are negative",
+      "hi": "इनमें सम संख्या (0, 2 या 4) negative हैं"
+     },
+     {
+      "en": "Exactly one is negative",
+      "hi": "ठीक एक negative है"
+     },
+     {
+      "en": "Three are negative",
+      "hi": "तीन negative हैं"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Two or four negatives also give a positive.",
+      "hi": "दो या चार negative से भी positive मिलता है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "Then the product would be negative.",
+      "hi": "तब product negative होता।"
+     },
+     {
+      "en": "Three negatives give a negative product.",
+      "hi": "तीन negative से negative product।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-c059",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A lift in a mall starts at floor 2. Floors below the ground are −1, −2, −3.",
+     "hi": "एक मॉल की लिफ़्ट फ़्लोर 2 से चलती है। ज़मीन के नीचे की मंज़िलें −1, −2, −3 हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "It goes down 5 floors. Where is it?",
+       "hi": "यह 5 मंज़िल नीचे जाती है। अब कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "−7",
+        "hi": "−7"
+       },
+       {
+        "en": "−3",
+        "hi": "−3"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Going down moves left.",
+        "hi": "नीचे जाना बाएँ जाना है।"
+       },
+       {
+        "en": "That starts from −2.",
+        "hi": "यह −2 से शुरू करता है।"
+       },
+       {
+        "en": "Right. 2 + (−5) = −3.",
+        "hi": "सही। 2 + (−5) = −3।"
+       },
+       {
+        "en": "That adds 5.",
+        "hi": "इसमें 5 जोड़ दिया।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "From there it goes up 4 floors. Where is it now?",
+       "hi": "वहाँ से यह 4 मंज़िल ऊपर जाती है। अब कहाँ है?"
+      },
+      "options": [
+       {
+        "en": "−7",
+        "hi": "−7"
+       },
+       {
+        "en": "−1",
+        "hi": "−1"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Going up moves right.",
+        "hi": "ऊपर जाना दाएँ जाना है।"
+       },
+       {
+        "en": "Check: −3 + 4.",
+        "hi": "जाँचो: −3 + 4।"
+       },
+       {
+        "en": "That is 3 + 4.",
+        "hi": "यह 3 + 4 है।"
+       },
+       {
+        "en": "Right. −3 + 4 = 1.",
+        "hi": "सही। −3 + 4 = 1।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many floors apart are floor 2 and floor −3?",
+       "hi": "फ़्लोर 2 और फ़्लोर −3 के बीच कितनी मंज़िलें हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "−5",
+        "hi": "−5"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 2 − (−3) = 5.",
+        "hi": "सही। 2 − (−3) = 5।"
+       },
+       {
+        "en": "That is 2 + (−3) with the sign dropped.",
+        "hi": "यह 2 + (−3) है, निशान हटाकर।"
+       },
+       {
+        "en": "A distance is not negative.",
+        "hi": "दूरी negative नहीं होती।"
+       },
+       {
+        "en": "Count again: 2, 1, 0, −1, −2, −3 is 5 steps.",
+        "hi": "फिर गिनो: 2, 1, 0, −1, −2, −3, यानी 5 कदम।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-c060",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "The temperature at a hill station fell by 2 °C every hour for 6 hours, from 9 °C.",
+     "hi": "एक पहाड़ी जगह पर तापमान 9 °C से 6 घंटे तक हर घंटे 2 °C घटा।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What was the total change?",
+       "hi": "कुल बदलाव कितना था?"
+      },
+      "options": [
+       {
+        "en": "12 °C",
+        "hi": "12 °C"
+       },
+       {
+        "en": "−12 °C",
+        "hi": "−12 °C"
+       },
+       {
+        "en": "−8 °C",
+        "hi": "−8 °C"
+       },
+       {
+        "en": "−4 °C",
+        "hi": "−4 °C"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Falling is negative.",
+        "hi": "घटना negative है।"
+       },
+       {
+        "en": "Right. 6 × (−2) = −12.",
+        "hi": "सही। 6 × (−2) = −12।"
+       },
+       {
+        "en": "That is 6 + 2 with a minus.",
+        "hi": "यह 6 + 2 है, minus के साथ।"
+       },
+       {
+        "en": "That is −6 + 2.",
+        "hi": "यह −6 + 2 है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What was the final temperature?",
+       "hi": "आख़िरी तापमान कितना था?"
+      },
+      "options": [
+       {
+        "en": "3 °C",
+        "hi": "3 °C"
+       },
+       {
+        "en": "−21 °C",
+        "hi": "−21 °C"
+       },
+       {
+        "en": "−3 °C",
+        "hi": "−3 °C"
+       },
+       {
+        "en": "21 °C",
+        "hi": "21 °C"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The sign is wrong: 12 is more than 9.",
+        "hi": "निशान ग़लत है: 12, 9 से ज़्यादा है।"
+       },
+       {
+        "en": "That subtracts 9 as well.",
+        "hi": "इसमें 9 भी घटा दिया।"
+       },
+       {
+        "en": "Right. 9 + (−12) = −3.",
+        "hi": "सही। 9 + (−12) = −3।"
+       },
+       {
+        "en": "That adds 12.",
+        "hi": "इसमें 12 जोड़ दिया।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-c061",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Mira writes: (−36) ÷ 4 = −9 and 4 × (−9) = −36.",
+     "hi": "Mira ने लिखा: (−36) ÷ 4 = −9 और 4 × (−9) = −36।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Which other division follows from 4 × (−9) = −36?",
+       "hi": "4 × (−9) = −36 से भाग की और कौन-सी बात निकलती है?"
+      },
+      "options": [
+       {
+        "en": "(−36) ÷ (−9) = −4",
+        "hi": "(−36) ÷ (−9) = −4"
+       },
+       {
+        "en": "36 ÷ 9 = −4",
+        "hi": "36 ÷ 9 = −4"
+       },
+       {
+        "en": "(−9) ÷ 4 = −36",
+        "hi": "(−9) ÷ 4 = −36"
+       },
+       {
+        "en": "(−36) ÷ (−9) = 4",
+        "hi": "(−36) ÷ (−9) = 4"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Same signs give positive.",
+        "hi": "एक जैसे निशान से positive।"
+       },
+       {
+        "en": "36 ÷ 9 = 4.",
+        "hi": "36 ÷ 9 = 4।"
+       },
+       {
+        "en": "That is false.",
+        "hi": "यह ग़लत है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is 36 ÷ (−4)?",
+       "hi": "36 ÷ (−4) कितना है?"
+      },
+      "options": [
+       {
+        "en": "−9",
+        "hi": "−9"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "−40",
+        "hi": "−40"
+       },
+       {
+        "en": "−144",
+        "hi": "−144"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Different signs.",
+        "hi": "सही। अलग निशान।"
+       },
+       {
+        "en": "Different signs give negative.",
+        "hi": "अलग निशान से negative।"
+       },
+       {
+        "en": "That is −4 − 36.",
+        "hi": "यह −4 − 36 है।"
+       },
+       {
+        "en": "That multiplies.",
+        "hi": "इसमें गुणा कर दिया।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-s062",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Use the pattern (−2) × 2 = −4, (−2) × 1 = −2, (−2) × 0 = 0 to explain why (−2) × (−1) = 2.",
+     "hi": "पैटर्न (−2) × 2 = −4, (−2) × 1 = −2, (−2) × 0 = 0 से समझाओ कि (−2) × (−1) = 2 क्यों है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Each time the second number goes down by 1, the product goes up by 2: −4, −2, 0. Keeping the pattern, the next product is 0 + 2 = 2, so (−2) × (−1) = 2.",
+     "hi": "हर बार दूसरी संख्या 1 घटती है और product 2 बढ़ता है: −4, −2, 0। पैटर्न बनाए रखने से अगला product 0 + 2 = 2, इसलिए (−2) × (−1) = 2।"
+    },
+    "rubric": [
+     {
+      "en": "Notices that the products go up by 2 each step.",
+      "hi": "देखा कि product हर कदम 2 बढ़ता है।"
+     },
+     {
+      "en": "Continues the pattern past 0 to get 2.",
+      "hi": "पैटर्न को 0 के आगे बढ़ाकर 2 पाया।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-s063",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Find (−48) ÷ (−6) and (−48) ÷ 6. Show a multiplication check for each.",
+     "hi": "(−48) ÷ (−6) और (−48) ÷ 6 निकालो। हर एक के लिए गुणा से जाँच दिखाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "(−48) ÷ (−6) = 8, because (−6) × 8 = −48. (−48) ÷ 6 = −8, because 6 × (−8) = −48.",
+     "hi": "(−48) ÷ (−6) = 8, क्योंकि (−6) × 8 = −48। (−48) ÷ 6 = −8, क्योंकि 6 × (−8) = −48।"
+    },
+    "rubric": [
+     {
+      "en": "(−48) ÷ (−6) = 8 with the check (−6) × 8 = −48.",
+      "hi": "(−48) ÷ (−6) = 8, जाँच (−6) × 8 = −48।"
+     },
+     {
+      "en": "(−48) ÷ 6 = −8 with the check 6 × (−8) = −48.",
+      "hi": "(−48) ÷ 6 = −8, जाँच 6 × (−8) = −48।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m2-ch02-s064",
+    "type": "short",
+    "bloom": "analyse",
+    "q": {
+     "en": "Tara says (−5) + (−5) = 10 \"because two negatives make a positive\". Explain the mistake and give the right answer.",
+     "hi": "Tara ने कहा (−5) + (−5) = 10 \"क्योंकि दो negative मिलकर positive बनते हैं\"। ग़लती समझाओ और सही उत्तर दो।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "The \"two negatives make a positive\" rule is for multiplying, not adding. Adding −5 to −5 moves 5 further left from −5, so (−5) + (−5) = −10.",
+     "hi": "\"दो negative मिलकर positive\" वाला नियम गुणा का है, जोड़ का नहीं। −5 में −5 जोड़ने से −5 से और 5 बाएँ जाते हैं, इसलिए (−5) + (−5) = −10।"
+    },
+    "rubric": [
+     {
+      "en": "Says the sign rule is for multiplication, not addition.",
+      "hi": "बताया कि निशान का नियम गुणा का है, जोड़ का नहीं।"
+     },
+     {
+      "en": "Gives (−5) + (−5) = −10.",
+      "hi": "(−5) + (−5) = −10 लिखा।"
+     },
+     {
+      "en": "Explains with the number line or debts (two debts make a bigger debt).",
+      "hi": "Number line या उधार से समझाया (दो उधार मिलकर बड़ा उधार)।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp2"
+ }
+}

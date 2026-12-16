@@ -1,0 +1,4810 @@
+{
+ "chapter_key": "u.c07.mathematics.gegp1.ch07",
+ "class": 7,
+ "subject_id": "mathematics",
+ "book": "gegp1",
+ "number": 7,
+ "title": {
+  "en": "A Tale of Three Intersecting Lines",
+  "hi": "A Tale of Three Intersecting Lines: तीन काटती रेखाओं की कहानी"
+ },
+ "big_idea": {
+  "en": "A triangle is made by three lines meeting in pairs; its sides must obey the triangle inequality, its angles always add to 180°, and its sides and angles give it a name.",
+  "hi": "त्रिभुज जोड़ों में मिलती तीन रेखाओं से बनता है; उसकी भुजाएँ त्रिभुज असमिका मानती हैं, उसके कोणों का योग हमेशा 180° है, और उसकी भुजाएँ व कोण उसे नाम देते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Construct equilateral triangles and triangles with three given sides.",
+   "hi": "समबाहु त्रिभुज और तीन दी गई भुजाओं वाले त्रिभुज बनाना।"
+  },
+  {
+   "en": "Decide whether three lengths can make a triangle.",
+   "hi": "तय करना कि तीन लंबाइयों से त्रिभुज बन सकता है या नहीं।"
+  },
+  {
+   "en": "Prove and use the angle sum property.",
+   "hi": "कोण योग गुण साबित करना और काम में लेना।"
+  },
+  {
+   "en": "Draw altitudes and medians, and name triangles by sides and angles.",
+   "hi": "शीर्षलंब और माध्यिका खींचना, और भुजाओं व कोणों से त्रिभुजों के नाम देना।"
+  }
+ ],
+ "minutes": 62,
+ "hook": {
+  "scene": {
+   "en": "Ravi claims he can draw a triangle with two right angles, as long as he makes it big enough.",
+   "hi": "रवि दावा करता है कि वह दो समकोण वाला त्रिभुज बना सकता है, बस उसे काफ़ी बड़ा बनाना होगा।"
+  },
+  "question": {
+   "en": "Can a triangle ever have two right angles?",
+   "hi": "क्या किसी त्रिभुज में कभी दो समकोण हो सकते हैं?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Equilateral triangles",
+    "hi": "समबाहु त्रिभुज"
+   },
+   "short": {
+    "en": "Equilateral",
+    "hi": "समबाहु"
+   },
+   "minutes": 12,
+   "ncert": [
+    "7.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Construct an equilateral triangle of a given side using a ruler and compass.",
+     "hi": "रूलर और परकार से दी गई भुजा का समबाहु त्रिभुज बनाना।"
+    },
+    {
+     "en": "Explain why the two arcs give three equal sides, and use equal sides to find perimeters.",
+     "hi": "समझाना कि दो चाप तीन बराबर भुजाएँ क्यों देती हैं, और बराबर भुजाओं से परिमाप निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "equilateral triangle",
+     "hi": "समबाहु त्रिभुज",
+     "gloss": {
+      "en": "a triangle with all three sides equal",
+      "hi": "त्रिभुज जिसकी तीनों भुजाएँ बराबर हों"
+     }
+    },
+    {
+     "en": "arc",
+     "hi": "चाप",
+     "gloss": {
+      "en": "a part of a circle drawn with a compass",
+      "hi": "परकार से खींचा गया वृत्त का एक हिस्सा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch07-q001",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Class 6: every point on a circle is the same distance from…",
+       "hi": "Class 6 से: वृत्त का हर बिंदु किससे बराबर दूरी पर होता है?"
+      },
+      "options": [
+       {
+        "en": "its centre",
+        "hi": "उसके केंद्र से"
+       },
+       {
+        "en": "any other point on it",
+        "hi": "उस पर के किसी दूसरे बिंदु से"
+       },
+       {
+        "en": "the edge of the page",
+        "hi": "पन्ने के किनारे से"
+       },
+       {
+        "en": "its diameter",
+        "hi": "उसके व्यास से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: that distance is the radius.",
+        "hi": "सही: वह दूरी त्रिज्या है।"
+       },
+       {
+        "en": "Only the centre works.",
+        "hi": "सिर्फ़ केंद्र।"
+       },
+       {
+        "en": "The centre, not the page.",
+        "hi": "केंद्र से, पन्ने से नहीं।"
+       },
+       {
+        "en": "A diameter is a line, not a point.",
+        "hi": "व्यास रेखा है, बिंदु नहीं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 6, circles",
+      "hi": "Class 6, वृत्त"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Tara wants to cut a triangle from card with all three sides exactly 5 cm. With a ruler alone, she keeps getting the third corner slightly wrong.",
+      "hi": "तारा कार्ड से ऐसा त्रिभुज काटना चाहती है जिसकी तीनों भुजाएँ ठीक 5 cm हों। सिर्फ़ रूलर से तीसरा कोना हर बार थोड़ा ग़लत आ जाता है।"
+     },
+     "question": {
+      "en": "How can a compass find the third corner exactly?",
+      "hi": "परकार तीसरा कोना ठीक-ठीक कैसे ढूँढ सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Distance from two points at once",
+      "hi": "दो बिंदुओं से एक साथ दूरी"
+     },
+     "plain": {
+      "en": "An equilateral triangle has all three sides equal. The third corner must be the same distance from both ends of the base. An arc drawn from a point marks every place at one fixed distance from it, so where two arcs of radius AB cross, the point is AB away from both ends.",
+      "hi": "समबाहु त्रिभुज की तीनों भुजाएँ बराबर होती हैं। तीसरा कोना आधार के दोनों सिरों से बराबर दूर होना चाहिए। किसी बिंदु से खींची चाप उससे एक तय दूरी वाली हर जगह दिखाती है, तो जहाँ AB त्रिज्या की दो चाप काटें, वह बिंदु दोनों सिरों से AB दूर है।"
+     },
+     "body": [
+      {
+       "en": "Steps: draw AB; open the compass to AB; arc from A; arc from B; join the crossing point to A and B.",
+       "hi": "क़दम: AB खींचो; परकार AB जितना खोलो; A से चाप; B से चाप; काटने वाले बिंदु को A और B से जोड़ो।"
+      },
+      {
+       "en": "An equilateral triangle also has all three angles equal: each is 60°.",
+       "hi": "समबाहु त्रिभुज के तीनों कोण भी बराबर होते हैं: हर एक 60°।"
+      },
+      {
+       "en": "Perimeter of an equilateral triangle = 3 × side.",
+       "hi": "समबाहु त्रिभुज का परिमाप = 3 × भुजा।"
+      }
+     ],
+     "board": {
+      "en": "Arcs of radius AB from A and from B cross at the third corner of the equilateral triangle.",
+      "hi": "A और B से AB त्रिज्या की चाप समबाहु त्रिभुज के तीसरे कोने पर काटती हैं।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two arcs find the third corner",
+      "hi": "दो चाप तीसरा कोना ढूँढते हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m7as0{animation:m7aq0 7s ease-in-out infinite}@keyframes m7aq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m7as1{animation:m7aq1 7s ease-in-out infinite}@keyframes m7aq1{0%,22%{opacity:0.18}28%,100%{opacity:1}}.m7as2{animation:m7aq2 7s ease-in-out infinite}@keyframes m7aq2{0%,40%{opacity:0.18}46%,100%{opacity:1}}.m7as3{animation:m7aq3 7s ease-in-out infinite}@keyframes m7aq3{0%,57%{opacity:0.18}63%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line class=\"m7as0\" x1=\"120.0\" y1=\"186.0\" x2=\"240.0\" y2=\"186.0\" stroke=\"#1C1B1A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path class=\"m7as1\" d=\"M211.9 108.9A120 120 0 0 0 140.8 67.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path class=\"m7as2\" d=\"M219.2 67.8A120 120 0 0 0 148.1 108.9\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><g class=\"m7as3\"><polygon points=\"120.0,186.0 240.0,186.0 180.0,82.1\" fill=\"#0F766E\" fill-opacity=\".12\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M120.0 186.0L140.0 186.0A20 20 0 0 0 130.0 168.7Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><path d=\"M240.0 186.0L230.0 168.7A20 20 0 0 0 220.0 186.0Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><path d=\"M180.0 82.1L170.0 99.4A20 20 0 0 0 190.0 99.4Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.4\"/></g><text x=\"106\" y=\"192\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"254\" y=\"192\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"180\" y=\"72.077\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"180\" y=\"206\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7as0\">5 cm</text><text data-t=\"k6\" x=\"92\" y=\"112\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7as1\"/><text data-t=\"k7\" x=\"270\" y=\"112\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7as2\"/><text x=\"106\" y=\"160\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7as3\">5 cm</text><text x=\"254\" y=\"160\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7as3\">5 cm</text><rect x=\"12\" y=\"222\" width=\"336\" height=\"70\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text data-t=\"k10\" x=\"180\" y=\"244\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k11\" x=\"180\" y=\"270\" font-size=\"13\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Building an equilateral triangle with a compass",
+       "hi": "परकार से समबाहु त्रिभुज (equilateral triangle) बनाना"
+      },
+      "k6": {
+       "en": "arc from A",
+       "hi": "A से चाप"
+      },
+      "k7": {
+       "en": "arc from B",
+       "hi": "B से चाप"
+      },
+      "k10": {
+       "en": "radius = AB, so AC = BC = AB",
+       "hi": "त्रिज्या = AB, तो AC = BC = AB"
+      },
+      "k11": {
+       "en": "all sides 5 cm; all angles 60°",
+       "hi": "सब भुजाएँ 5 cm; सब कोण 60°"
+      }
+     },
+     "caption": {
+      "en": "Draw AB = 5 cm. With the compass opened to 5 cm, draw an arc from A and another from B. They cross at C, which is 5 cm from both A and B.",
+      "hi": "AB = 5 cm खींचो। परकार 5 cm खोलकर A से एक चाप और B से दूसरा चाप खींचो। वो C पर काटते हैं, जो A और B दोनों से 5 cm दूर है।"
+     },
+     "alt": {
+      "en": "First the segment AB, 5 cm, appears. Then a dashed blue arc from A, then a dashed purple arc from B; they cross at C above AB. Then the triangle ABC is drawn with all three sides marked 5 cm and an orange angle at each corner. A box: radius = AB, so AC = BC = AB; all sides 5 cm, all angles 60°.",
+      "hi": "पहले 5 cm का रेखाखंड AB आता है। फिर A से नीली टूटी चाप, फिर B से बैंगनी टूटी चाप; वो AB के ऊपर C पर काटती हैं। फिर त्रिभुज ABC बनता है, तीनों भुजाएँ 5 cm लिखी, हर कोने पर नारंगी कोण। बॉक्स: त्रिज्या = AB, तो AC = BC = AB; सब भुजाएँ 5 cm, सब कोण 60°।"
+     },
+     "notice": [
+      {
+       "en": "Every point on the arc from A is exactly 5 cm from A.",
+       "hi": "A वाली चाप का हर बिंदु A से ठीक 5 cm दूर है।"
+      },
+      {
+       "en": "C lies on both arcs, so it is 5 cm from A and from B.",
+       "hi": "C दोनों चापों पर है, तो A और B दोनों से 5 cm दूर।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "An equilateral triangle has side 6 cm. Find its perimeter, and the compass opening needed to draw it.",
+      "hi": "एक समबाहु त्रिभुज की भुजा 6 cm है। उसका परिमाप और उसे बनाने के लिए परकार का खुलाव निकालो।"
+     },
+     "steps": [
+      {
+       "en": "All three sides are 6 cm, so the perimeter is 3 × 6 = 18 cm.",
+       "hi": "तीनों भुजाएँ 6 cm, तो परिमाप 3 × 6 = 18 cm।"
+      },
+      {
+       "en": "The arcs must be 6 cm from A and B, so open the compass to 6 cm.",
+       "hi": "चाप A और B से 6 cm दूर होनी चाहिए, तो परकार 6 cm खोलो।"
+      }
+     ],
+     "answer": {
+      "en": "Perimeter 18 cm; compass opening 6 cm.",
+      "hi": "परिमाप 18 cm; परकार का खुलाव 6 cm।"
+     },
+     "faded": {
+      "problem": {
+       "en": "An equilateral triangle has perimeter 27 cm. What is the length of each side?",
+       "hi": "एक समबाहु त्रिभुज का परिमाप 27 cm है। हर भुजा कितनी लंबी है?"
+      },
+      "shown": [
+       {
+        "en": "The three sides are equal and add to 27 cm.",
+        "hi": "तीनों भुजाएँ बराबर हैं और उनका योग 27 cm है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch07-q002",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So each side is…",
+        "hi": "तो हर भुजा है…"
+       },
+       "options": [
+        {
+         "en": "27 cm",
+         "hi": "27 cm"
+        },
+        {
+         "en": "9 cm",
+         "hi": "9 cm"
+        },
+        {
+         "en": "81 cm",
+         "hi": "81 cm"
+        },
+        {
+         "en": "13.5 cm",
+         "hi": "13.5 cm"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is all three sides.",
+         "hi": "यह तीनों भुजाएँ हैं।"
+        },
+        {
+         "en": "Right. 27 ÷ 3.",
+         "hi": "सही। 27 ÷ 3।"
+        },
+        {
+         "en": "Divide by 3, do not multiply.",
+         "hi": "3 से भाग दो, गुणा नहीं।"
+        },
+        {
+         "en": "There are 3 sides, not 2.",
+         "hi": "3 भुजाएँ हैं, 2 नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch07-equilateral",
+     "before": {
+      "en": "Put the construction steps in order, from drawing AB to joining C.",
+      "hi": "बनाने के क़दम क्रम से लगाओ, AB खींचने से C जोड़ने तक।"
+     },
+     "after": {
+      "en": "The compass opening had to stay equal to AB for both arcs.",
+      "hi": "दोनों चापों के लिए परकार का खुलाव AB के बराबर रहना था।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch07-q003",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why is AC equal to AB in the construction?",
+       "hi": "बनाने में AC, AB के बराबर क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Because AC looks the same",
+        "hi": "क्योंकि AC वैसा दिखता है"
+       },
+       {
+        "en": "Because C is above AB",
+        "hi": "क्योंकि C, AB के ऊपर है"
+       },
+       {
+        "en": "C is on the arc from A with radius AB",
+        "hi": "C, A से AB त्रिज्या वाली चाप पर है"
+       },
+       {
+        "en": "Because the angles are 60°",
+        "hi": "क्योंकि कोण 60° हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Looks are not a reason.",
+        "hi": "दिखना वजह नहीं।"
+       },
+       {
+        "en": "Being above is not enough.",
+        "hi": "ऊपर होना काफ़ी नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "The arcs come first.",
+        "hi": "चाप पहले आती हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Think about what the arc from A marks.",
+      "hi": "सोचो कि A वाली चाप क्या दिखाती है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "You can change the compass opening between the two arcs.",
+      "hi": "दोनों चापों के बीच परकार का खुलाव बदल सकते हैं।"
+     },
+     "right": {
+      "en": "Both arcs must have radius AB, or the sides will not all be equal.",
+      "hi": "दोनों चापों की त्रिज्या AB होनी चाहिए, वरना सब भुजाएँ बराबर नहीं होंगी।"
+     },
+     "why": {
+      "en": "Arcs of 5 cm and 4 cm on AB = 5 cm give sides 5, 5, 4: not equilateral.",
+      "hi": "AB = 5 cm पर 5 cm और 4 cm की चाप से भुजाएँ 5, 5, 4: समबाहु नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An equilateral triangle has three equal sides and three 60° angles.",
+       "hi": "समबाहु त्रिभुज की तीन बराबर भुजाएँ और तीन 60° के कोण।"
+      },
+      {
+       "en": "Construct it with two arcs of radius AB from A and from B.",
+       "hi": "इसे A और B से AB त्रिज्या की दो चापों से बनाओ।"
+      },
+      {
+       "en": "Perimeter = 3 × side.",
+       "hi": "परिमाप = 3 × भुजा।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Draw AB = 5 cm, then arcs of radius 5 cm from A and from B. Where they cross is exactly 5 cm from both ends, so Tara gets all three sides equal every time.",
+      "hi": "AB = 5 cm खींचो, फिर A और B से 5 cm त्रिज्या की चाप। जहाँ वो काटें, वह दोनों सिरों से ठीक 5 cm दूर है, तो तारा को हर बार तीनों भुजाएँ बराबर मिलेंगी।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch07-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Perimeter of an equilateral triangle of side 7 cm?",
+       "hi": "7 cm भुजा वाले समबाहु त्रिभुज का परिमाप?"
+      },
+      "options": [
+       {
+        "en": "14 cm",
+        "hi": "14 cm"
+       },
+       {
+        "en": "49 cm",
+        "hi": "49 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       },
+       {
+        "en": "21 cm",
+        "hi": "21 cm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "There are 3 sides.",
+        "hi": "3 भुजाएँ हैं।"
+       },
+       {
+        "en": "Add the sides, do not square.",
+        "hi": "भुजाएँ जोड़ो, वर्ग मत करो।"
+       },
+       {
+        "en": "That is one side.",
+        "hi": "यह एक भुजा है।"
+       },
+       {
+        "en": "Right. 3 × 7.",
+        "hi": "सही। 3 × 7।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Perimeter 36 cm. Side of the equilateral triangle?",
+       "hi": "परिमाप 36 cm। समबाहु त्रिभुज की भुजा?"
+      },
+      "options": [
+       {
+        "en": "12 cm",
+        "hi": "12 cm"
+       },
+       {
+        "en": "18 cm",
+        "hi": "18 cm"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 cm"
+       },
+       {
+        "en": "108 cm",
+        "hi": "108 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 36 ÷ 3.",
+        "hi": "सही। 36 ÷ 3।"
+       },
+       {
+        "en": "Divide by 3.",
+        "hi": "3 से भाग दो।"
+       },
+       {
+        "en": "That divides by 4.",
+        "hi": "यह 4 से भाग है।"
+       },
+       {
+        "en": "Divide, do not multiply.",
+        "hi": "भाग दो, गुणा नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q006",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Each angle of an equilateral triangle is…",
+       "hi": "समबाहु त्रिभुज का हर कोण है…"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a right angle.",
+        "hi": "यह समकोण है।"
+       },
+       {
+        "en": "Right. 180° shared by 3.",
+        "hi": "सही। 180° का तीन हिस्सों में बँटवारा।"
+       },
+       {
+        "en": "3 × 45 = 135, not 180.",
+        "hi": "3 × 45 = 135, 180 नहीं।"
+       },
+       {
+        "en": "Three of these would be 360°.",
+        "hi": "ऐसे तीन 360° होंगे।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q007",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To construct an equilateral triangle on AB = 4 cm, open the compass to…",
+       "hi": "AB = 4 cm पर समबाहु त्रिभुज बनाने के लिए परकार खोलो…"
+      },
+      "options": [
+       {
+        "en": "2 cm",
+        "hi": "2 cm"
+       },
+       {
+        "en": "8 cm",
+        "hi": "8 cm"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "any width",
+        "hi": "कितना भी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is half of AB.",
+        "hi": "यह AB का आधा है।"
+       },
+       {
+        "en": "That is double AB.",
+        "hi": "यह AB का दो गुना है।"
+       },
+       {
+        "en": "Right: the radius equals AB.",
+        "hi": "सही: त्रिज्या AB के बराबर।"
+       },
+       {
+        "en": "It must equal AB.",
+        "hi": "यह AB के बराबर होना चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q008",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Arcs from A and B cross at two points, one above and one below AB. What can you say?",
+       "hi": "A और B से चाप दो बिंदुओं पर काटती हैं, एक AB के ऊपर और एक नीचे। क्या कह सकते हो?"
+      },
+      "options": [
+       {
+        "en": "Only the upper one works",
+        "hi": "सिर्फ़ ऊपर वाला चलता है"
+       },
+       {
+        "en": "Neither works",
+        "hi": "कोई नहीं चलता"
+       },
+       {
+        "en": "They make a square",
+        "hi": "वो वर्ग बनाते हैं"
+       },
+       {
+        "en": "Both give an equilateral triangle",
+        "hi": "दोनों से समबाहु त्रिभुज बनता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The lower one is also AB from both.",
+        "hi": "नीचे वाला भी दोनों से AB दूर।"
+       },
+       {
+        "en": "Both work.",
+        "hi": "दोनों चलते हैं।"
+       },
+       {
+        "en": "Together they make two triangles.",
+        "hi": "मिलकर वो दो त्रिभुज बनाते हैं।"
+       },
+       {
+        "en": "Right: both are AB from A and B.",
+        "hi": "सही: दोनों A और B से AB दूर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which set of sides is an equilateral triangle?",
+       "hi": "भुजाओं का कौन-सा सेट समबाहु त्रिभुज है?"
+      },
+      "options": [
+       {
+        "en": "8 cm, 8 cm, 8 cm",
+        "hi": "8 cm, 8 cm, 8 cm"
+       },
+       {
+        "en": "8 cm, 8 cm, 5 cm",
+        "hi": "8 cm, 8 cm, 5 cm"
+       },
+       {
+        "en": "3 cm, 4 cm, 5 cm",
+        "hi": "3 cm, 4 cm, 5 cm"
+       },
+       {
+        "en": "8 cm, 4 cm, 8 cm",
+        "hi": "8 cm, 4 cm, 8 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Only two are equal.",
+        "hi": "सिर्फ़ दो बराबर।"
+       },
+       {
+        "en": "No sides are equal.",
+        "hi": "कोई भुजा बराबर नहीं।"
+       },
+       {
+        "en": "Only two are equal.",
+        "hi": "सिर्फ़ दो बराबर।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q010",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Three equilateral triangles of side 4 cm are placed in a row to form a trapezium. What is its perimeter?",
+       "hi": "4 cm भुजा के तीन समबाहु त्रिभुज एक लाइन में रखकर समलंब बनाया। उसका परिमाप?"
+      },
+      "options": [
+       {
+        "en": "36 cm",
+        "hi": "36 cm"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 cm"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 cm"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Shared sides are inside, not on the edge.",
+        "hi": "साझा भुजाएँ अंदर हैं, किनारे पर नहीं।"
+       },
+       {
+        "en": "Right: 5 outer sides of 4 cm.",
+        "hi": "सही: बाहर की 5 भुजाएँ, हर एक 4 cm।"
+       },
+       {
+        "en": "Count all the outer sides.",
+        "hi": "बाहर की सब भुजाएँ गिनो।"
+       },
+       {
+        "en": "Only 5 sides are on the outside.",
+        "hi": "बाहर सिर्फ़ 5 भुजाएँ हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q011",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Ishaan draws AB = 6 cm and arcs of 6 cm from A and 5 cm from B. He calls the triangle equilateral. Is he right?",
+       "hi": "ईशान AB = 6 cm खींचता है, A से 6 cm और B से 5 cm की चाप। वह त्रिभुज को समबाहु कहता है। क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: it has three sides",
+        "hi": "हाँ: तीन भुजाएँ हैं"
+       },
+       {
+        "en": "Yes: the arcs crossed",
+        "hi": "हाँ: चाप काटीं"
+       },
+       {
+        "en": "No: the sides are 6, 6 and 5 cm",
+        "hi": "नहीं: भुजाएँ 6, 6 और 5 cm"
+       },
+       {
+        "en": "No: arcs never cross",
+        "hi": "नहीं: चाप कभी नहीं काटतीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "All triangles have three sides.",
+        "hi": "हर त्रिभुज की तीन भुजाएँ होती हैं।"
+       },
+       {
+        "en": "The radii must be equal.",
+        "hi": "त्रिज्याएँ बराबर होनी चाहिए।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They do cross here.",
+        "hi": "यहाँ वो काटती हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Constructing a triangle from three sides",
+    "hi": "तीन भुजाओं से त्रिभुज बनाना"
+   },
+   "short": {
+    "en": "Three sides",
+    "hi": "तीन भुजाएँ"
+   },
+   "minutes": 13,
+   "ncert": [
+    "7.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Construct a triangle when its three sides are given.",
+     "hi": "तीन भुजाएँ दी हों तो त्रिभुज बनाना।"
+    },
+    {
+     "en": "Use the triangle inequality to decide whether three lengths can make a triangle.",
+     "hi": "त्रिभुज असमिका से तय करना कि तीन लंबाइयों से त्रिभुज बन सकता है या नहीं।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "triangle inequality",
+     "hi": "त्रिभुज असमिका",
+     "gloss": {
+      "en": "any two sides of a triangle together are longer than the third side",
+      "hi": "त्रिभुज की कोई भी दो भुजाएँ मिलकर तीसरी भुजा से लंबी होती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch07-q012",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From topic 1: arcs of radius AB from A and B meet at C. What kind of triangle is ABC?",
+       "hi": "टॉपिक 1 से: A और B से AB त्रिज्या की चाप C पर मिलती हैं। ABC कैसा त्रिभुज है?"
+      },
+      "options": [
+       {
+        "en": "right-angled",
+        "hi": "समकोण"
+       },
+       {
+        "en": "it has no equal sides",
+        "hi": "कोई भुजा बराबर नहीं"
+       },
+       {
+        "en": "it is not a triangle",
+        "hi": "यह त्रिभुज नहीं"
+       },
+       {
+        "en": "equilateral",
+        "hi": "समबाहु"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "All its angles are 60°.",
+        "hi": "इसके सब कोण 60° हैं।"
+       },
+       {
+        "en": "All three are equal.",
+        "hi": "तीनों बराबर हैं।"
+       },
+       {
+        "en": "It is a triangle.",
+        "hi": "यह त्रिभुज है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 1"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Kabir has three sticks of 3 cm, 4 cm and 8 cm. However he arranges them, the ends of the two short sticks never meet.",
+      "hi": "कबीर के पास 3 cm, 4 cm और 8 cm की तीन डंडियाँ हैं। चाहे जैसे रखे, दोनों छोटी डंडियों के सिरे कभी नहीं मिलते।"
+     },
+     "question": {
+      "en": "Which three lengths can make a triangle, and which cannot?",
+      "hi": "कौन-सी तीन लंबाइयाँ त्रिभुज बना सकती हैं, और कौन-सी नहीं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Arcs from both ends",
+      "hi": "दोनों सिरों से चाप"
+     },
+     "plain": {
+      "en": "To construct a triangle with sides 6 cm, 5 cm and 4 cm, draw the 6 cm side as the base. Draw an arc of 5 cm from one end and an arc of 4 cm from the other. Where they cross is the third corner. The arcs meet only if the two shorter sides together are longer than the longest one.",
+      "hi": "6 cm, 5 cm और 4 cm भुजाओं वाला त्रिभुज बनाने के लिए 6 cm की भुजा को आधार बनाओ। एक सिरे से 5 cm की चाप और दूसरे से 4 cm की चाप खींचो। जहाँ वो काटें, वह तीसरा कोना है। चाप तभी मिलती हैं जब दो छोटी भुजाएँ मिलकर सबसे लंबी से लंबी हों।"
+     },
+     "body": [
+      {
+       "en": "6, 5, 4: 5 + 4 = 9 > 6, so a triangle forms.",
+       "hi": "6, 5, 4: 5 + 4 = 9 > 6, तो त्रिभुज बनता है।"
+      },
+      {
+       "en": "3, 4, 8: 3 + 4 = 7 < 8, so the arcs leave a gap.",
+       "hi": "3, 4, 8: 3 + 4 = 7 < 8, तो चापों के बीच जगह बचती है।"
+      },
+      {
+       "en": "3, 5, 8: 3 + 5 = 8 exactly, so the \"triangle\" lies flat on a line.",
+       "hi": "3, 5, 8: 3 + 5 = ठीक 8, तो \"त्रिभुज\" एक रेखा पर सपाट पड़ जाता है।"
+      }
+     ],
+     "board": {
+      "en": "Three lengths make a triangle exactly when the two shorter ones add to more than the longest.",
+      "hi": "तीन लंबाइयाँ तभी त्रिभुज बनाती हैं जब दो छोटी का योग सबसे लंबी से ज़्यादा हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "When three lengths make a triangle",
+      "hi": "तीन लंबाइयाँ कब त्रिभुज बनाती हैं"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m7bs0{animation:m7bq0 6s ease-in-out infinite}@keyframes m7bq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m7bs1{animation:m7bq1 6s ease-in-out infinite}@keyframes m7bq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m7bs2{animation:m7bq2 6s ease-in-out infinite}@keyframes m7bq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><line x1=\"22.0\" y1=\"160.0\" x2=\"130.0\" y2=\"160.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path class=\"m7bs0\" d=\"M104.6 124.2A90 90 0 0 0 67.8 82.5\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path class=\"m7bs0\" d=\"M114.7 89.6A72 72 0 0 0 70.1 120.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><g class=\"m7bs1\"><polygon points=\"22.0,160.0 130.0,160.0 89.5,100.5\" fill=\"#0F766E\" fill-opacity=\".12\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"76\" y=\"178\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"45.75\" y=\"130.235\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text x=\"119.75\" y=\"130.235\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"76\" y=\"202\" font-size=\"14\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7bs1\">4 + 5 &gt; 6</text><text data-t=\"k6\" x=\"76\" y=\"222\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7bs1\"/><line x1=\"196.0\" y1=\"160.0\" x2=\"340.0\" y2=\"160.0\" stroke=\"#1C1B1A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path class=\"m7bs0\" d=\"M250.0 160.0A54 54 0 0 0 186.6 106.8\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path class=\"m7bs0\" d=\"M352.5 89.1A72 72 0 0 0 268.0 160.0\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><rect class=\"m7bs2\" x=\"250\" y=\"154\" width=\"18\" height=\"12\" rx=\"3\" fill=\"#B42318\" fill-opacity=\".35\"/><text x=\"268\" y=\"178\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">8</text><text x=\"233.856\" y=\"109.936\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"291.82\" y=\"95.1912\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"268\" y=\"202\" font-size=\"14\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7bs2\">3 + 4 &lt; 8</text><text data-t=\"k11\" x=\"268\" y=\"222\" font-size=\"12\" fill=\"#B42318\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7bs2\"/><rect x=\"12\" y=\"236\" width=\"336\" height=\"56\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k12\" x=\"180\" y=\"258\" font-size=\"13\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k13\" x=\"180\" y=\"280\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Will the arcs meet?",
+       "hi": "क्या चाप मिलेंगी?"
+      },
+      "k6": {
+       "en": "they meet: a triangle",
+       "hi": "मिलती हैं: त्रिभुज बना"
+      },
+      "k11": {
+       "en": "a gap: no triangle",
+       "hi": "बीच में जगह: त्रिभुज नहीं"
+      },
+      "k12": {
+       "en": "triangle inequality",
+       "hi": "त्रिभुज असमिका (triangle inequality)"
+      },
+      "k13": {
+       "en": "any two sides together are longer than the third",
+       "hi": "कोई भी दो भुजाएँ मिलकर तीसरी से लंबी"
+      }
+     },
+     "caption": {
+      "en": "On a base of 6 cm, arcs of 5 cm and 4 cm meet, so a triangle forms. On a base of 8 cm, arcs of 3 cm and 4 cm leave a gap, because 3 + 4 is less than 8.",
+      "hi": "6 cm के आधार पर 5 cm और 4 cm की चाप मिलती हैं, तो त्रिभुज बनता है। 8 cm के आधार पर 3 cm और 4 cm की चाप के बीच जगह बचती है, क्योंकि 3 + 4, 8 से कम है।"
+     },
+     "alt": {
+      "en": "Left: a base of 6 with dashed arcs of 5 from the left end and 4 from the right end. They meet and a teal triangle appears, with the note 4 + 5 > 6, they meet: a triangle. Right: a base of 8 with half-circle arcs of 3 from the left end and 4 from the right end. A red gap of 1 lies between them on the base, with the note 3 + 4 < 8, a gap: no triangle. A box: triangle inequality, any two sides together are longer than the third.",
+      "hi": "बाएँ: 6 का आधार, बाएँ सिरे से 5 की और दाएँ से 4 की टूटी चाप। वो मिलती हैं और हरा त्रिभुज बनता है, नोट: 4 + 5 > 6, मिलती हैं: त्रिभुज बना। दाएँ: 8 का आधार, बाएँ सिरे से 3 की और दाएँ से 4 की अर्धवृत्त चाप। आधार पर उनके बीच 1 की लाल जगह, नोट: 3 + 4 < 8, बीच में जगह: त्रिभुज नहीं। बॉक्स: त्रिभुज असमिका, कोई भी दो भुजाएँ मिलकर तीसरी से लंबी।"
+     },
+     "notice": [
+      {
+       "en": "The two short sides must reach across the long side and still meet.",
+       "hi": "दो छोटी भुजाओं को लंबी भुजा पार करके भी मिलना होता है।"
+      },
+      {
+       "en": "Checking the two shortest sides against the longest is enough.",
+       "hi": "दो सबसे छोटी भुजाओं की सबसे लंबी से तुलना काफ़ी है।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Can sticks of 5 cm, 6 cm and 12 cm make a triangle?",
+      "hi": "क्या 5 cm, 6 cm और 12 cm की डंडियों से त्रिभुज बन सकता है?"
+     },
+     "steps": [
+      {
+       "en": "The longest is 12 cm. Add the other two: 5 + 6 = 11 cm.",
+       "hi": "सबसे लंबी 12 cm। बाक़ी दो जोड़ो: 5 + 6 = 11 cm।"
+      },
+      {
+       "en": "11 is less than 12, so the arcs cannot meet.",
+       "hi": "11, 12 से कम है, तो चाप नहीं मिल सकतीं।"
+      }
+     ],
+     "answer": {
+      "en": "No triangle.",
+      "hi": "त्रिभुज नहीं बनता।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Can sticks of 7 cm, 8 cm and 14 cm make a triangle?",
+       "hi": "क्या 7 cm, 8 cm और 14 cm की डंडियों से त्रिभुज बन सकता है?"
+      },
+      "shown": [
+       {
+        "en": "Compare 7 + 8 with the longest stick.",
+        "hi": "7 + 8 की तुलना सबसे लंबी डंडी से करो।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch07-q013",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So…",
+        "hi": "तो…"
+       },
+       "options": [
+        {
+         "en": "Yes: 15 > 14",
+         "hi": "हाँ: 15 > 14"
+        },
+        {
+         "en": "No: 15 < 14",
+         "hi": "नहीं: 15 < 14"
+        },
+        {
+         "en": "No: 14 is too long",
+         "hi": "नहीं: 14 बहुत लंबी"
+        },
+        {
+         "en": "Only if two are equal",
+         "hi": "सिर्फ़ अगर दो बराबर हों"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right.",
+         "hi": "सही।"
+        },
+        {
+         "en": "15 is more than 14.",
+         "hi": "15, 14 से ज़्यादा है।"
+        },
+        {
+         "en": "7 + 8 = 15 reaches past it.",
+         "hi": "7 + 8 = 15 उससे आगे पहुँचता है।"
+        },
+        {
+         "en": "Equal sides are not needed.",
+         "hi": "बराबर भुजाएँ ज़रूरी नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch07-inequality",
+     "before": {
+      "en": "Change the three side lengths and watch whether the arcs meet. Find the point where the triangle goes flat.",
+      "hi": "तीनों भुजाओं की लंबाई बदलो और देखो कि चाप मिलती हैं या नहीं। वह जगह ढूँढो जहाँ त्रिभुज सपाट हो जाता है।"
+     },
+     "after": {
+      "en": "The arcs met only when the two shorter sides added to more than the longest.",
+      "hi": "चाप तभी मिलीं जब दो छोटी भुजाओं का योग सबसे लंबी से ज़्यादा था।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch07-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two sides of a triangle are 5 cm and 9 cm. Which can be the third side?",
+       "hi": "त्रिभुज की दो भुजाएँ 5 cm और 9 cm हैं। तीसरी भुजा कौन-सी हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 cm"
+       },
+       {
+        "en": "15 cm",
+        "hi": "15 cm"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 + 5 = 9, flat.",
+        "hi": "4 + 5 = 9, सपाट।"
+       },
+       {
+        "en": "Right: it is between 4 and 14.",
+        "hi": "सही: यह 4 और 14 के बीच है।"
+       },
+       {
+        "en": "5 + 9 = 14, flat.",
+        "hi": "5 + 9 = 14, सपाट।"
+       },
+       {
+        "en": "5 + 9 is less than 15.",
+        "hi": "5 + 9, 15 से कम है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The third side must be more than 9 − 5 and less than 9 + 5.",
+      "hi": "तीसरी भुजा 9 − 5 से ज़्यादा और 9 + 5 से कम होनी चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any three lengths can make a triangle if you arrange them cleverly.",
+      "hi": "कोई भी तीन लंबाइयाँ चतुराई से रखो तो त्रिभुज बन जाता है।"
+     },
+     "right": {
+      "en": "If the two shorter sides add to the longest or less, no arrangement works.",
+      "hi": "अगर दो छोटी भुजाओं का योग सबसे लंबी के बराबर या कम हो, तो कोई तरीक़ा नहीं चलता।"
+     },
+     "why": {
+      "en": "3, 4 and 8: wherever the short sticks swing, they stay at least 1 cm apart.",
+      "hi": "3, 4 और 8: छोटी डंडियाँ जहाँ भी घूमें, कम-से-कम 1 cm दूर रहती हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Draw the longest side, then arcs of the other two lengths from its ends.",
+       "hi": "सबसे लंबी भुजा खींचो, फिर उसके सिरों से बाक़ी दो लंबाइयों की चाप।"
+      },
+      {
+       "en": "Triangle inequality: any two sides add to more than the third.",
+       "hi": "त्रिभुज असमिका: कोई भी दो भुजाएँ मिलकर तीसरी से ज़्यादा।"
+      },
+      {
+       "en": "Check: shorter + shorter > longest.",
+       "hi": "जाँच: छोटी + छोटी > सबसे लंबी।"
+      },
+      {
+       "en": "If the sum equals the longest side, the shape lies flat.",
+       "hi": "अगर योग सबसे लंबी के बराबर हो, तो आकार सपाट पड़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "3 + 4 = 7, which is less than 8, so Kabir's short sticks can never reach each other. Three lengths make a triangle only when the two shorter ones add to more than the longest.",
+      "hi": "3 + 4 = 7, जो 8 से कम है, तो कबीर की छोटी डंडियाँ कभी एक-दूसरे तक नहीं पहुँचेंगी। तीन लंबाइयाँ तभी त्रिभुज बनाती हैं जब दो छोटी का योग सबसे लंबी से ज़्यादा हो।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch07-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which lengths make a triangle?",
+       "hi": "कौन-सी लंबाइयाँ त्रिभुज बनाती हैं?"
+      },
+      "options": [
+       {
+        "en": "2, 3, 6",
+        "hi": "2, 3, 6"
+       },
+       {
+        "en": "1, 2, 3",
+        "hi": "1, 2, 3"
+       },
+       {
+        "en": "4, 6, 9",
+        "hi": "4, 6, 9"
+       },
+       {
+        "en": "5, 5, 11",
+        "hi": "5, 5, 11"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "5 < 6.",
+        "hi": "5 < 6।"
+       },
+       {
+        "en": "3 = 3, flat.",
+        "hi": "3 = 3, सपाट।"
+       },
+       {
+        "en": "Right: 10 > 9.",
+        "hi": "सही: 10 > 9।"
+       },
+       {
+        "en": "10 < 11.",
+        "hi": "10 < 11।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which lengths cannot make a triangle?",
+       "hi": "कौन-सी लंबाइयाँ त्रिभुज नहीं बना सकतीं?"
+      },
+      "options": [
+       {
+        "en": "3, 5, 7",
+        "hi": "3, 5, 7"
+       },
+       {
+        "en": "5, 5, 5",
+        "hi": "5, 5, 5"
+       },
+       {
+        "en": "6, 8, 10",
+        "hi": "6, 8, 10"
+       },
+       {
+        "en": "3, 5, 9",
+        "hi": "3, 5, 9"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 > 7, it works.",
+        "hi": "8 > 7, बनता है।"
+       },
+       {
+        "en": "Equilateral.",
+        "hi": "समबाहु।"
+       },
+       {
+        "en": "14 > 10, it works.",
+        "hi": "14 > 10, बनता है।"
+       },
+       {
+        "en": "Right: 8 < 9.",
+        "hi": "सही: 8 < 9।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two sides are 4 cm and 10 cm. What is the smallest whole number of cm the third side can be?",
+       "hi": "दो भुजाएँ 4 cm और 10 cm हैं। तीसरी भुजा कम-से-कम कितने पूरे cm हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. It must be more than 10 − 4 = 6.",
+        "hi": "सही। यह 10 − 4 = 6 से ज़्यादा होनी चाहिए।"
+       },
+       {
+        "en": "4 + 6 = 10, flat.",
+        "hi": "4 + 6 = 10, सपाट।"
+       },
+       {
+        "en": "That is the upper limit.",
+        "hi": "यह ऊपरी सीमा है।"
+       },
+       {
+        "en": "4 + 1 < 10.",
+        "hi": "4 + 1 < 10।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two sides are 4 cm and 10 cm. What is the largest whole number of cm the third side can be?",
+       "hi": "दो भुजाएँ 4 cm और 10 cm हैं। तीसरी भुजा ज़्यादा-से-ज़्यादा कितने पूरे cm हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 + 10 = 14, flat.",
+        "hi": "4 + 10 = 14, सपाट।"
+       },
+       {
+        "en": "Right. It must be less than 14.",
+        "hi": "सही। यह 14 से कम होनी चाहिए।"
+       },
+       {
+        "en": "It can be longer than 10.",
+        "hi": "यह 10 से लंबी हो सकती है।"
+       },
+       {
+        "en": "That is near the lower limit.",
+        "hi": "यह निचली सीमा के पास है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q019",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "To construct a triangle with sides 7, 5 and 4 cm, which side is easiest to draw first as the base?",
+       "hi": "7, 5 और 4 cm भुजाओं का त्रिभुज बनाने के लिए आधार के तौर पर पहले कौन-सी भुजा खींचना आसान है?"
+      },
+      "options": [
+       {
+        "en": "Any side, then the same arc twice",
+        "hi": "कोई भी, फिर एक ही चाप दो बार"
+       },
+       {
+        "en": "5 cm, then arcs of 5 and 5",
+        "hi": "5 cm, फिर 5 और 5 की चाप"
+       },
+       {
+        "en": "7 cm, then arcs of 5 and 4",
+        "hi": "7 cm, फिर 5 और 4 की चाप"
+       },
+       {
+        "en": "No base is needed",
+        "hi": "आधार नहीं चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The arcs have different radii.",
+        "hi": "चापों की त्रिज्याएँ अलग हैं।"
+       },
+       {
+        "en": "Use the other two lengths.",
+        "hi": "बाक़ी दो लंबाइयाँ लो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Start with a base.",
+        "hi": "आधार से शुरू करो।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q020",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Sides 3, 5 and 8 cm give a flat shape. Why?",
+       "hi": "3, 5 और 8 cm भुजाओं से सपाट आकार बनता है। क्यों?"
+      },
+      "options": [
+       {
+        "en": "8 is even",
+        "hi": "8 सम है"
+       },
+       {
+        "en": "3 is too short to draw",
+        "hi": "3 खींचने के लिए बहुत छोटा"
+       },
+       {
+        "en": "The compass slipped",
+        "hi": "परकार फिसल गया"
+       },
+       {
+        "en": "3 + 5 equals 8 exactly",
+        "hi": "3 + 5 ठीक 8 के बराबर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Parity does not matter.",
+        "hi": "सम-विषम से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "It can be drawn.",
+        "hi": "इसे खींच सकते हैं।"
+       },
+       {
+        "en": "It is the lengths.",
+        "hi": "यह लंबाइयों की वजह से है।"
+       },
+       {
+        "en": "Right: the short sides lie along the long one.",
+        "hi": "सही: छोटी भुजाएँ लंबी के साथ पड़ती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q021",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A triangle has sides 6 cm and 6 cm. Which third side is impossible?",
+       "hi": "एक त्रिभुज की भुजाएँ 6 cm और 6 cm हैं। कौन-सी तीसरी भुजा नामुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "12 cm",
+        "hi": "12 cm"
+       },
+       {
+        "en": "11 cm",
+        "hi": "11 cm"
+       },
+       {
+        "en": "1 cm",
+        "hi": "1 cm"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 6 + 6 = 12, flat.",
+        "hi": "सही: 6 + 6 = 12, सपाट।"
+       },
+       {
+        "en": "12 > 11, it works.",
+        "hi": "12 > 11, बनता है।"
+       },
+       {
+        "en": "6 + 1 > 6, it works.",
+        "hi": "6 + 1 > 6, बनता है।"
+       },
+       {
+        "en": "Equilateral.",
+        "hi": "समबाहु।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q022",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Diya says: \"Lengths 2, 9, 10 make a triangle because 9 + 10 > 2.\" Is that check enough?",
+       "hi": "दीया कहती है: \"2, 9, 10 से त्रिभुज बनता है क्योंकि 9 + 10 > 2।\" क्या यह जाँच काफ़ी है?"
+      },
+      "options": [
+       {
+        "en": "Yes: any one pair is enough",
+        "hi": "हाँ: कोई एक जोड़ा काफ़ी है"
+       },
+       {
+        "en": "No: check the two shortest, 2 + 9 = 11 > 10; it works",
+        "hi": "नहीं: दो सबसे छोटी जाँचो, 2 + 9 = 11 > 10; बनता है"
+       },
+       {
+        "en": "No: it is not a triangle",
+        "hi": "नहीं: त्रिभुज नहीं"
+       },
+       {
+        "en": "Yes: 10 is the longest",
+        "hi": "हाँ: 10 सबसे लंबी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The short pair matters most.",
+        "hi": "छोटा जोड़ा सबसे ज़रूरी है।"
+       },
+       {
+        "en": "Right: her answer is true, her check is not enough.",
+        "hi": "सही: उत्तर सही है, जाँच काफ़ी नहीं।"
+       },
+       {
+        "en": "2 + 9 > 10, so it is.",
+        "hi": "2 + 9 > 10, तो है।"
+       },
+       {
+        "en": "She did not compare with 10.",
+        "hi": "उसने 10 से तुलना नहीं की।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "The angle sum of a triangle",
+    "hi": "त्रिभुज के कोणों का योग"
+   },
+   "short": {
+    "en": "Angle sum",
+    "hi": "कोण योग"
+   },
+   "minutes": 13,
+   "ncert": [
+    "7.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Show that the three angles of any triangle add to 180°.",
+     "hi": "दिखाना कि किसी भी त्रिभुज के तीनों कोणों का योग 180° है।"
+    },
+    {
+     "en": "Use the angle sum to find a missing angle.",
+     "hi": "कोण योग से छूटा कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "angle sum property",
+     "hi": "कोण योग गुण",
+     "gloss": {
+      "en": "the three angles of a triangle always add to 180°",
+      "hi": "त्रिभुज के तीनों कोणों का योग हमेशा 180°"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch07-q023",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Chapter 5: a transversal cuts two parallel lines. Alternate angles are…",
+       "hi": "चैप्टर 5 से: एक तिर्यक रेखा दो समांतर रेखाओं को काटती है। एकांतर कोण होते हैं…"
+      },
+      "options": [
+       {
+        "en": "always 90°",
+        "hi": "हमेशा 90°"
+       },
+       {
+        "en": "adding to 180°",
+        "hi": "180° योग वाले"
+       },
+       {
+        "en": "equal",
+        "hi": "बराबर"
+       },
+       {
+        "en": "different",
+        "hi": "अलग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only when the transversal is perpendicular.",
+        "hi": "सिर्फ़ जब तिर्यक रेखा लंब हो।"
+       },
+       {
+        "en": "Those are interior angles on the same side.",
+        "hi": "वो एक तरफ़ के अंतः कोण हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "They are equal.",
+        "hi": "वो बराबर हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 5, parallel and intersecting lines",
+      "hi": "चैप्टर 5, समांतर और प्रतिच्छेदी रेखाएँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Mira draws three very different triangles, measures all their angles and adds them. Each time she gets close to 180°: 179°, 181°, 180°.",
+      "hi": "मीरा तीन बहुत अलग त्रिभुज बनाती है, सब कोण नापती है और जोड़ती है। हर बार 180° के पास आता है: 179°, 181°, 180°।"
+     },
+     "question": {
+      "en": "Is it always exactly 180°? Can we be sure without measuring?",
+      "hi": "क्या यह हमेशा ठीक 180° है? क्या बिना नापे पक्का कह सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Parallel lines prove it",
+      "hi": "समांतर रेखाएँ साबित करती हैं"
+     },
+     "plain": {
+      "en": "Draw a line through C parallel to AB. The angle between this line and CA is an alternate angle to angle A, so it equals A. On the other side, the angle between the line and CB equals angle B. These two and angle C sit side by side on a straight line, so A + B + C = 180°. This works for every triangle.",
+      "hi": "C से AB के समांतर रेखा खींचो। इस रेखा और CA के बीच का कोण, कोण A का एकांतर कोण है, तो A के बराबर है। दूसरी तरफ़ रेखा और CB के बीच का कोण, कोण B के बराबर है। ये दोनों और कोण C एक सीधी रेखा पर साथ-साथ हैं, तो A + B + C = 180°। यह हर त्रिभुज पर चलता है।"
+     },
+     "body": [
+      {
+       "en": "Measuring gave 179° or 181° only because of small errors.",
+       "hi": "नापने पर 179° या 181° सिर्फ़ छोटी ग़लतियों की वजह से आया।"
+      },
+      {
+       "en": "Missing angle = 180° − (sum of the other two).",
+       "hi": "छूटा कोण = 180° − (बाक़ी दो का योग)।"
+      },
+      {
+       "en": "You can also tear off the three corners of a paper triangle and place them together: they form a straight line.",
+       "hi": "काग़ज़ के त्रिभुज के तीनों कोने फाड़कर साथ रखो: वो सीधी रेखा बनाते हैं।"
+      }
+     ],
+     "board": {
+      "en": "In every triangle, the three angles add to exactly 180°.",
+      "hi": "हर त्रिभुज में तीनों कोणों का योग ठीक 180° है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Moving the corners to one straight line",
+      "hi": "कोनों को एक सीधी रेखा पर लाना"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m7cs0{animation:m7cq0 6s ease-in-out infinite}@keyframes m7cq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m7cs1{animation:m7cq1 6s ease-in-out infinite}@keyframes m7cq1{0%,28%{opacity:0.18}34%,100%{opacity:1}}.m7cs2{animation:m7cq2 6s ease-in-out infinite}@keyframes m7cq2{0%,51%{opacity:0.18}57%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"90.0,196.0 270.0,196.0 196.6,68.9\" fill=\"#0369A1\" fill-opacity=\".10\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g class=\"m7cs0\"><path d=\"M90.0 196.0L118.0 196.0A28 28 0 0 0 108.0 174.6Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><path d=\"M270.0 196.0L256.0 171.8A28 28 0 0 0 242.0 196.0Z\" fill=\"#0F766E\" fill-opacity=\".25\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><path d=\"M196.6 68.9L179.9 88.8A26 26 0 0 0 209.6 91.4Z\" fill=\"#6D28D9\" fill-opacity=\".25\" stroke=\"#6D28D9\" stroke-width=\"1.4\"/></g><text x=\"134\" y=\"188\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs0\">50°</text><text x=\"228\" y=\"188\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs0\">60°</text><text x=\"198.631\" y=\"108.922\" font-size=\"13\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs0\">70°</text><g class=\"m7cs1\"><line x1=\"76.6\" y1=\"68.9\" x2=\"316.6\" y2=\"68.9\" stroke=\"#4B5563\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M196.6 68.9L166.6 68.9A30 30 0 0 0 177.3 91.9Z\" fill=\"#E8702A\" fill-opacity=\".25\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><path d=\"M196.6 68.9L211.6 94.9A30 30 0 0 0 226.6 68.9Z\" fill=\"#0F766E\" fill-opacity=\".25\" stroke=\"#0F766E\" stroke-width=\"1.4\"/></g><text x=\"138.631\" y=\"88.9217\" font-size=\"13\" fill=\"#E8702A\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs1\">50°</text><text x=\"254.631\" y=\"88.9217\" font-size=\"13\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs1\">60°</text><text data-t=\"k7\" x=\"278.631\" y=\"60.9217\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs1\"/><text x=\"78\" y=\"202\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"282\" y=\"202\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"196.631\" y=\"58.9217\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><rect class=\"m7cs2\" x=\"12\" y=\"214\" width=\"336\" height=\"78\" rx=\"10\" fill=\"#FBF1D3\" stroke=\"#E8702A\"/><text x=\"180\" y=\"240\" font-size=\"15\" fill=\"#C2410C\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs2\">50° + 70° + 60° = 180°</text><text data-t=\"k12\" x=\"180\" y=\"264\" font-size=\"12\" fill=\"#1C1B1A\" text-anchor=\"middle\" class=\"m7cs2\"/><text data-t=\"k13\" x=\"180\" y=\"284\" font-size=\"12\" fill=\"#0369A1\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7cs2\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Why the angles of a triangle add to 180°",
+       "hi": "त्रिभुज के कोणों का योग 180° क्यों"
+      },
+      "k7": {
+       "en": "parallel to AB",
+       "hi": "AB के समांतर"
+      },
+      "k12": {
+       "en": "alternate angles fill a straight line at C",
+       "hi": "एकांतर कोण C पर सीधी रेखा भरते हैं"
+      },
+      "k13": {
+       "en": "angle sum property",
+       "hi": "कोण योग गुण (angle sum property)"
+      }
+     },
+     "caption": {
+      "en": "A line through C parallel to AB makes alternate angles of 50° and 60° beside the 70° at C. The three angles fill a straight line, so they add to 180°.",
+      "hi": "C से AB के समांतर रेखा, C के 70° के बग़ल में 50° और 60° के एकांतर कोण बनाती है। तीनों कोण एक सीधी रेखा भरते हैं, तो उनका योग 180° है।"
+     },
+     "alt": {
+      "en": "Triangle ABC with angle A 50° in orange, angle B 60° in teal and angle C 70° in purple. Next, a dashed grey line through C, parallel to AB, appears; beside the purple 70° at C sit an orange 50° and a teal 60°, copies of the angles at A and B. A box: 50° + 70° + 60° = 180°; alternate angles fill a straight line at C; angle sum property.",
+      "hi": "त्रिभुज ABC, कोण A 50° नारंगी, कोण B 60° हरा और कोण C 70° बैंगनी। फिर C से AB के समांतर एक टूटी स्लेटी रेखा आती है; C के बैंगनी 70° के बग़ल में नारंगी 50° और हरा 60° बैठते हैं, A और B के कोणों की नक़ल। बॉक्स: 50° + 70° + 60° = 180°; एकांतर कोण C पर सीधी रेखा भरते हैं; कोण योग गुण।"
+     },
+     "notice": [
+      {
+       "en": "The orange angles are alternate angles, so they are equal (Chapter 5).",
+       "hi": "नारंगी कोण एकांतर कोण हैं, तो बराबर हैं (चैप्टर 5)।"
+      },
+      {
+       "en": "Angles on a straight line add to 180°.",
+       "hi": "सीधी रेखा पर कोणों का योग 180°।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two angles of a triangle are 45° and 75°. Find the third.",
+      "hi": "त्रिभुज के दो कोण 45° और 75° हैं। तीसरा निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Add the two known angles: 45° + 75° = 120°.",
+       "hi": "दोनों पता कोण जोड़ो: 45° + 75° = 120°।"
+      },
+      {
+       "en": "Subtract from 180°: 180° − 120° = 60°.",
+       "hi": "180° में से घटाओ: 180° − 120° = 60°।"
+      }
+     ],
+     "answer": {
+      "en": "60°.",
+      "hi": "60°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A triangle has a right angle and an angle of 35°. Find the third angle.",
+       "hi": "एक त्रिभुज में एक समकोण और 35° का कोण है। तीसरा कोण निकालो।"
+      },
+      "shown": [
+       {
+        "en": "A right angle is 90°. 90° + 35° = 125°.",
+        "hi": "समकोण 90° है। 90° + 35° = 125°।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch07-q024",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the third angle is…",
+        "hi": "तो तीसरा कोण है…"
+       },
+       "options": [
+        {
+         "en": "65°",
+         "hi": "65°"
+        },
+        {
+         "en": "125°",
+         "hi": "125°"
+        },
+        {
+         "en": "145°",
+         "hi": "145°"
+        },
+        {
+         "en": "55°",
+         "hi": "55°"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "180 − 125 = 55.",
+         "hi": "180 − 125 = 55।"
+        },
+        {
+         "en": "That is the two known angles.",
+         "hi": "यह दोनों पता कोण हैं।"
+        },
+        {
+         "en": "Add the 90° too.",
+         "hi": "90° भी जोड़ो।"
+        },
+        {
+         "en": "Right. 180 − 125.",
+         "hi": "सही। 180 − 125।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch07-angle-sum",
+     "before": {
+      "en": "Drag the corners of the triangle into any shape and watch the three angles. Predict their sum before you look.",
+      "hi": "त्रिभुज के कोने खींचकर कोई भी आकार बनाओ और तीनों कोण देखो। देखने से पहले उनके योग का अंदाज़ा लगाओ।"
+     },
+     "after": {
+      "en": "However the triangle changed, its three angles always added to 180°.",
+      "hi": "त्रिभुज कितना भी बदला, उसके तीनों कोणों का योग हमेशा 180° रहा।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch07-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Angles of a triangle are x, 2x and 3x. What is x?",
+       "hi": "त्रिभुज के कोण x, 2x और 3x हैं। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "36°",
+        "hi": "36°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 6x = 180°.",
+        "hi": "सही। 6x = 180°।"
+       },
+       {
+        "en": "That is 2x.",
+        "hi": "यह 2x है।"
+       },
+       {
+        "en": "5x is not the total; it is 6x.",
+        "hi": "कुल 5x नहीं, 6x है।"
+       },
+       {
+        "en": "That is 3x.",
+        "hi": "यह 3x है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "x + 2x + 3x = 6x, and the angles add to 180°.",
+      "hi": "x + 2x + 3x = 6x, और कोणों का योग 180°।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A bigger triangle has a bigger angle sum.",
+      "hi": "बड़े त्रिभुज के कोणों का योग बड़ा होता है।"
+     },
+     "right": {
+      "en": "Every triangle, however large or small, has angle sum 180°.",
+      "hi": "हर त्रिभुज, बड़ा हो या छोटा, कोणों का योग 180°।"
+     },
+     "why": {
+      "en": "Enlarging a triangle makes its sides longer but keeps its angles the same.",
+      "hi": "त्रिभुज बड़ा करने से भुजाएँ लंबी होती हैं पर कोण वही रहते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A + B + C = 180° in every triangle.",
+       "hi": "हर त्रिभुज में A + B + C = 180°।"
+      },
+      {
+       "en": "The proof uses a parallel line and alternate angles.",
+       "hi": "सबूत में समांतर रेखा और एकांतर कोण लगते हैं।"
+      },
+      {
+       "en": "Missing angle = 180° − the other two.",
+       "hi": "छूटा कोण = 180° − बाक़ी दो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. A line through one corner parallel to the opposite side shows the three angles fit exactly into a straight line, so they add to exactly 180° in every triangle. Mira's 179° and 181° were small measuring errors.",
+      "hi": "हाँ। एक कोने से सामने की भुजा के समांतर रेखा दिखाती है कि तीनों कोण ठीक एक सीधी रेखा में बैठते हैं, तो हर त्रिभुज में उनका योग ठीक 180° है। मीरा के 179° और 181° नापने की छोटी ग़लतियाँ थीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch07-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two angles are 60° and 70°. The third?",
+       "hi": "दो कोण 60° और 70° हैं। तीसरा?"
+      },
+      "options": [
+       {
+        "en": "130°",
+        "hi": "130°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "70°",
+        "hi": "70°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the two added.",
+        "hi": "यह दोनों का योग है।"
+       },
+       {
+        "en": "Right. 180 − 130.",
+        "hi": "सही। 180 − 130।"
+       },
+       {
+        "en": "180 − 130 = 50.",
+        "hi": "180 − 130 = 50।"
+       },
+       {
+        "en": "60 + 70 + 70 = 200.",
+        "hi": "60 + 70 + 70 = 200।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two angles are 100° and 30°. The third?",
+       "hi": "दो कोण 100° और 30° हैं। तीसरा?"
+      },
+      "options": [
+       {
+        "en": "80°",
+        "hi": "80°"
+       },
+       {
+        "en": "150°",
+        "hi": "150°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "180 − 100 forgets the 30.",
+        "hi": "180 − 100 में 30 भूल गए।"
+       },
+       {
+        "en": "That forgets the 100.",
+        "hi": "इसमें 100 भूल गए।"
+       },
+       {
+        "en": "Right. 180 − 130.",
+        "hi": "सही। 180 − 130।"
+       },
+       {
+        "en": "100 + 30 + 60 = 190.",
+        "hi": "100 + 30 + 60 = 190।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A right triangle has one angle of 40°. The third angle?",
+       "hi": "एक समकोण त्रिभुज में एक कोण 40° है। तीसरा कोण?"
+      },
+      "options": [
+       {
+        "en": "140°",
+        "hi": "140°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "180 − 40 forgets the right angle.",
+        "hi": "180 − 40 में समकोण भूल गए।"
+       },
+       {
+        "en": "90 + 40 + 40 = 170.",
+        "hi": "90 + 40 + 40 = 170।"
+       },
+       {
+        "en": "90 + 40 + 60 = 190.",
+        "hi": "90 + 40 + 60 = 190।"
+       },
+       {
+        "en": "Right. 180 − 90 − 40.",
+        "hi": "सही। 180 − 90 − 40।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "All three angles are equal. Each is…",
+       "hi": "तीनों कोण बराबर हैं। हर एक है…"
+      },
+      "options": [
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 180 ÷ 3.",
+        "hi": "सही। 180 ÷ 3।"
+       },
+       {
+        "en": "Three would be 270°.",
+        "hi": "तीन से 270° होगा।"
+       },
+       {
+        "en": "That is the total.",
+        "hi": "यह कुल है।"
+       },
+       {
+        "en": "Three would be 135°.",
+        "hi": "तीन से 135° होगा।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q030",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which three angles can belong to one triangle?",
+       "hi": "कौन-से तीन कोण एक त्रिभुज के हो सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "90°, 60°, 40°",
+        "hi": "90°, 60°, 40°"
+       },
+       {
+        "en": "80°, 60°, 40°",
+        "hi": "80°, 60°, 40°"
+       },
+       {
+        "en": "50°, 50°, 50°",
+        "hi": "50°, 50°, 50°"
+       },
+       {
+        "en": "100°, 90°, 10°",
+        "hi": "100°, 90°, 10°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is 190°.",
+        "hi": "यह 190° है।"
+       },
+       {
+        "en": "Right: 180°.",
+        "hi": "सही: 180°।"
+       },
+       {
+        "en": "That is 150°.",
+        "hi": "यह 150° है।"
+       },
+       {
+        "en": "That is 200°.",
+        "hi": "यह 200° है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q031",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the proof, why is the angle at C next to CA equal to angle A?",
+       "hi": "सबूत में C पर CA के बग़ल वाला कोण, कोण A के बराबर क्यों है?"
+      },
+      "options": [
+       {
+        "en": "They look the same",
+        "hi": "वो एक जैसे दिखते हैं"
+       },
+       {
+        "en": "They are vertically opposite",
+        "hi": "वो शीर्षाभिमुख हैं"
+       },
+       {
+        "en": "They are alternate angles between parallel lines",
+        "hi": "वो समांतर रेखाओं के बीच एकांतर कोण हैं"
+       },
+       {
+        "en": "Because AB = AC",
+        "hi": "क्योंकि AB = AC"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Looking is not proof.",
+        "hi": "दिखना सबूत नहीं।"
+       },
+       {
+        "en": "They are alternate angles.",
+        "hi": "वो एकांतर कोण हैं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Sides are not used here.",
+        "hi": "यहाँ भुजाएँ नहीं लगतीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q032",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Angles of a triangle are x, x and 40°. What is x?",
+       "hi": "त्रिभुज के कोण x, x और 40° हैं। x क्या है?"
+      },
+      "options": [
+       {
+        "en": "140°",
+        "hi": "140°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "70°",
+        "hi": "70°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 2x.",
+        "hi": "यह 2x है।"
+       },
+       {
+        "en": "40 + 40 + 40 = 120.",
+        "hi": "40 + 40 + 40 = 120।"
+       },
+       {
+        "en": "50 + 50 + 40 = 140.",
+        "hi": "50 + 50 + 40 = 140।"
+       },
+       {
+        "en": "Right. 2x = 140°.",
+        "hi": "सही। 2x = 140°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q033",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Aman measured the angles of a triangle as 62°, 58° and 63°. What should he conclude?",
+       "hi": "अमन ने एक त्रिभुज के कोण 62°, 58° और 63° नापे। उसे क्या समझना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "At least one measurement is off: the sum is 183°",
+        "hi": "कम-से-कम एक नाप ग़लत है: योग 183°"
+       },
+       {
+        "en": "This triangle is special",
+        "hi": "यह त्रिभुज ख़ास है"
+       },
+       {
+        "en": "All three are correct",
+        "hi": "तीनों सही हैं"
+       },
+       {
+        "en": "The sum depends on the size",
+        "hi": "योग साइज़ पर निर्भर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the true sum is 180°.",
+        "hi": "सही: सही योग 180° है।"
+       },
+       {
+        "en": "Every triangle sums to 180°.",
+        "hi": "हर त्रिभुज का योग 180°।"
+       },
+       {
+        "en": "They add to 183°.",
+        "hi": "इनका योग 183° है।"
+       },
+       {
+        "en": "It does not.",
+        "hi": "ऐसा नहीं है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Altitudes and medians",
+    "hi": "शीर्षलंब और माध्यिका"
+   },
+   "short": {
+    "en": "Altitudes",
+    "hi": "शीर्षलंब"
+   },
+   "minutes": 12,
+   "ncert": [
+    "7.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Draw the altitude and the median from a vertex of a triangle.",
+     "hi": "त्रिभुज के किसी शीर्ष से शीर्षलंब और माध्यिका खींचना।"
+    },
+    {
+     "en": "Use the right angle of an altitude with the angle sum to find angles.",
+     "hi": "शीर्षलंब के समकोण और कोण योग से कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "altitude",
+     "hi": "शीर्षलंब",
+     "gloss": {
+      "en": "a line from a vertex perpendicular to the opposite side",
+      "hi": "शीर्ष से सामने की भुजा पर लंब रेखा"
+     }
+    },
+    {
+     "en": "median",
+     "hi": "माध्यिका",
+     "gloss": {
+      "en": "a line from a vertex to the midpoint of the opposite side",
+      "hi": "शीर्ष से सामने की भुजा के मध्य-बिंदु तक की रेखा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch07-q034",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "From Chapter 5: perpendicular lines meet at…",
+       "hi": "चैप्टर 5 से: लंब रेखाएँ किस कोण पर मिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "any angle",
+        "hi": "कोई भी कोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a straight line.",
+        "hi": "यह सीधी रेखा है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Perpendicular means a right angle.",
+        "hi": "लंब यानी समकोण।"
+       },
+       {
+        "en": "Always 90°.",
+        "hi": "हमेशा 90°।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Chapter 5, perpendicular lines",
+      "hi": "चैप्टर 5, लंब रेखाएँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Arjun is asked for the height of a triangular sail. Zoya says it is the slanting edge AB; Arjun says it is the straight drop from the top to the bottom edge.",
+      "hi": "अर्जुन से त्रिभुजाकार पाल की ऊँचाई पूछी गई। ज़ोया कहती है यह तिरछा किनारा AB है; अर्जुन कहता है यह ऊपर से नीचे के किनारे तक की सीधी गिरावट है।"
+     },
+     "question": {
+      "en": "Which line is the height of a triangle?",
+      "hi": "त्रिभुज की ऊँचाई कौन-सी रेखा है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Perpendicular drop and halfway point",
+      "hi": "सीधी गिरावट और आधा रास्ता"
+     },
+     "plain": {
+      "en": "The altitude from a vertex is the line that meets the opposite side at a right angle. Its length is the height of the triangle on that side. The median from a vertex joins it to the midpoint of the opposite side. A set square helps draw an altitude; a ruler that measures halfway helps draw a median.",
+      "hi": "किसी शीर्ष से शीर्षलंब वह रेखा है जो सामने की भुजा से समकोण पर मिले। उसकी लंबाई उस भुजा पर त्रिभुज की ऊँचाई है। किसी शीर्ष से माध्यिका उसे सामने की भुजा के मध्य-बिंदु से जोड़ती है। सेट-स्क्वेयर से शीर्षलंब खींचना आसान होता है; रूलर से आधा नापकर माध्यिका।"
+     },
+     "body": [
+      {
+       "en": "If BC = 10 cm, the median from A meets BC at 5 cm from B.",
+       "hi": "अगर BC = 10 cm, तो A से माध्यिका BC पर B से 5 cm पर मिलती है।"
+      },
+      {
+       "en": "In triangle ABD with altitude AD, angle ADB = 90°, so angle B + angle BAD = 90°.",
+       "hi": "शीर्षलंब AD वाले त्रिभुज ABD में कोण ADB = 90°, तो कोण B + कोण BAD = 90°।"
+      },
+      {
+       "en": "In a triangle with an obtuse angle at B, the altitude from A falls outside, on BC extended.",
+       "hi": "B पर अधिककोण वाले त्रिभुज में A से शीर्षलंब बाहर, बढ़ाई गई BC पर गिरता है।"
+      }
+     ],
+     "board": {
+      "en": "Altitude: vertex to opposite side at 90°. Median: vertex to midpoint of opposite side.",
+      "hi": "शीर्षलंब: शीर्ष से सामने की भुजा पर 90°। माध्यिका: शीर्ष से सामने की भुजा के मध्य-बिंदु तक।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Altitude and median from A",
+      "hi": "A से शीर्षलंब और माध्यिका"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m7ds0{animation:m7dq0 6s ease-in-out infinite}@keyframes m7dq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m7ds1{animation:m7dq1 6s ease-in-out infinite}@keyframes m7dq1{0%,40%{opacity:0.18}46%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"22\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><polygon points=\"140.0,52.0 40.0,196.0 320.0,196.0\" fill=\"#0369A1\" fill-opacity=\".10\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g class=\"m7ds0\"><line x1=\"140.0\" y1=\"52.0\" x2=\"140.0\" y2=\"196.0\" stroke=\"#6D28D9\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><path d=\"M140 184h12v12\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.8\"/></g><g class=\"m7ds1\"><line x1=\"140.0\" y1=\"52.0\" x2=\"180.0\" y2=\"196.0\" stroke=\"#0F766E\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M107.0 190v12M113.0 190v12M247.0 190v12M253.0 190v12\" stroke=\"#0F766E\" stroke-width=\"2\"/></g><text x=\"140\" y=\"42\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"28\" y=\"202\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">B</text><text x=\"332\" y=\"202\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">C</text><text x=\"138\" y=\"216\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">D</text><text x=\"184\" y=\"216\" font-size=\"14\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\">M</text><text data-t=\"k7\" x=\"100\" y=\"178\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7ds0\"/><text data-t=\"k8\" x=\"232\" y=\"168\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7ds1\"/><rect x=\"12\" y=\"222\" width=\"336\" height=\"70\" rx=\"10\" fill=\"#E3EEF9\" stroke=\"#0369A1\"/><text data-t=\"k9\" x=\"180\" y=\"244\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\"/><text data-t=\"k10\" x=\"180\" y=\"272\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Two special lines from a vertex",
+       "hi": "शीर्ष से दो ख़ास रेखाएँ"
+      },
+      "k7": {
+       "en": "altitude",
+       "hi": "शीर्षलंब (altitude)"
+      },
+      "k8": {
+       "en": "median",
+       "hi": "माध्यिका (median)"
+      },
+      "k9": {
+       "en": "altitude AD: perpendicular to BC",
+       "hi": "शीर्षलंब AD: BC पर लंब"
+      },
+      "k10": {
+       "en": "median AM: to the midpoint of BC",
+       "hi": "माध्यिका AM: BC के मध्य-बिंदु तक"
+      }
+     },
+     "caption": {
+      "en": "The altitude from A drops straight down to BC and meets it at a right angle at D. The median from A goes to M, the midpoint of BC, cutting BC into two equal parts.",
+      "hi": "A से शीर्षलंब सीधा BC पर गिरता है और D पर समकोण बनाता है। A से माध्यिका BC के मध्य-बिंदु M तक जाती है, BC को दो बराबर हिस्सों में बाँटती है।"
+     },
+     "alt": {
+      "en": "Triangle ABC with base BC. First a dashed purple line, the altitude, falls from A to D on BC with a right-angle mark at D. Then a teal line, the median, goes from A to M, the midpoint of BC; tick marks show BM and MC are equal. A box: altitude AD is perpendicular to BC; median AM goes to the midpoint of BC.",
+      "hi": "आधार BC वाला त्रिभुज ABC। पहले एक टूटी बैंगनी रेखा, शीर्षलंब, A से BC के D तक गिरती है, D पर समकोण का निशान। फिर एक हरी रेखा, माध्यिका, A से BC के मध्य-बिंदु M तक जाती है; निशान दिखाते हैं कि BM और MC बराबर हैं। बॉक्स: शीर्षलंब AD, BC पर लंब; माध्यिका AM, BC के मध्य-बिंदु तक।"
+     },
+     "notice": [
+      {
+       "en": "D and M are different points unless the triangle has AB = AC.",
+       "hi": "D और M अलग बिंदु हैं, जब तक AB = AC न हो।"
+      },
+      {
+       "en": "Every triangle has three altitudes and three medians, one from each vertex.",
+       "hi": "हर त्रिभुज के तीन शीर्षलंब और तीन माध्यिकाएँ होती हैं, हर शीर्ष से एक।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In triangle ABC, AD is the altitude to BC and angle B = 60°. Find angle BAD.",
+      "hi": "त्रिभुज ABC में AD, BC पर शीर्षलंब है और कोण B = 60°। कोण BAD निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Angle ADB = 90° because AD is an altitude.",
+       "hi": "कोण ADB = 90°, क्योंकि AD शीर्षलंब है।"
+      },
+      {
+       "en": "In triangle ABD: 90° + 60° + angle BAD = 180°, so angle BAD = 30°.",
+       "hi": "त्रिभुज ABD में: 90° + 60° + कोण BAD = 180°, तो कोण BAD = 30°।"
+      }
+     ],
+     "answer": {
+      "en": "Angle BAD = 30°.",
+      "hi": "कोण BAD = 30°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In the same triangle, angle C = 50°. Find angle CAD.",
+       "hi": "उसी त्रिभुज में कोण C = 50°। कोण CAD निकालो।"
+      },
+      "shown": [
+       {
+        "en": "In triangle ADC, angle ADC is also 90°.",
+        "hi": "त्रिभुज ADC में कोण ADC भी 90° है।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch07-q035",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So angle CAD is…",
+        "hi": "तो कोण CAD है…"
+       },
+       "options": [
+        {
+         "en": "50°",
+         "hi": "50°"
+        },
+        {
+         "en": "130°",
+         "hi": "130°"
+        },
+        {
+         "en": "40°",
+         "hi": "40°"
+        },
+        {
+         "en": "30°",
+         "hi": "30°"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "90 + 50 + 50 = 190.",
+         "hi": "90 + 50 + 50 = 190।"
+        },
+        {
+         "en": "Include the 90° at D.",
+         "hi": "D का 90° भी लो।"
+        },
+        {
+         "en": "Right. 180 − 90 − 50.",
+         "hi": "सही। 180 − 90 − 50।"
+        },
+        {
+         "en": "That is angle BAD.",
+         "hi": "यह कोण BAD है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch07-altitudes",
+     "before": {
+      "en": "Move vertex A and watch the altitude and the median from A. Find when they become the same line.",
+      "hi": "शीर्ष A खिसकाओ और A से शीर्षलंब और माध्यिका देखो। पता करो कि वो कब एक ही रेखा बनते हैं।"
+     },
+     "after": {
+      "en": "The altitude always met BC at 90°, the median always at the midpoint; they matched only when AB = AC.",
+      "hi": "शीर्षलंब हमेशा BC से 90° पर मिला, माध्यिका हमेशा मध्य-बिंदु पर; दोनों तभी मिले जब AB = AC।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch07-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "BC = 14 cm and AM is the median. How long is BM?",
+       "hi": "BC = 14 cm और AM माध्यिका है। BM कितना है?"
+      },
+      "options": [
+       {
+        "en": "14 cm",
+        "hi": "14 cm"
+       },
+       {
+        "en": "28 cm",
+        "hi": "28 cm"
+       },
+       {
+        "en": "3.5 cm",
+        "hi": "3.5 cm"
+       },
+       {
+        "en": "7 cm",
+        "hi": "7 cm"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "M is the midpoint.",
+        "hi": "M मध्य-बिंदु है।"
+       },
+       {
+        "en": "Half, not double.",
+        "hi": "आधा, दो गुना नहीं।"
+       },
+       {
+        "en": "Half of 14 is 7.",
+        "hi": "14 का आधा 7।"
+       },
+       {
+        "en": "Right. Half of 14.",
+        "hi": "सही। 14 का आधा।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A median goes to the midpoint.",
+      "hi": "माध्यिका मध्य-बिंदु तक जाती है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The altitude of a triangle always goes to the midpoint of the opposite side.",
+      "hi": "त्रिभुज का शीर्षलंब हमेशा सामने की भुजा के मध्य-बिंदु तक जाता है।"
+     },
+     "right": {
+      "en": "The altitude meets the side at 90°; the median meets it at the midpoint. These are usually different points.",
+      "hi": "शीर्षलंब भुजा से 90° पर मिलता है; माध्यिका मध्य-बिंदु पर। ये आमतौर पर अलग बिंदु हैं।"
+     },
+     "why": {
+      "en": "In the diagram, D (foot of the altitude) and M (midpoint) are different points.",
+      "hi": "चित्र में D (शीर्षलंब का पैर) और M (मध्य-बिंदु) अलग जगह हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An altitude meets the opposite side at a right angle.",
+       "hi": "शीर्षलंब सामने की भुजा से समकोण पर मिलता है।"
+      },
+      {
+       "en": "A median joins a vertex to the midpoint of the opposite side.",
+       "hi": "माध्यिका शीर्ष को सामने की भुजा के मध्य-बिंदु से जोड़ती है।"
+      },
+      {
+       "en": "Every triangle has three altitudes and three medians.",
+       "hi": "हर त्रिभुज के तीन शीर्षलंब और तीन माध्यिकाएँ।"
+      },
+      {
+       "en": "The altitude's right angle plus the angle sum finds hidden angles.",
+       "hi": "शीर्षलंब का समकोण और कोण योग छिपे कोण ढूँढते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Arjun is right. The height is the altitude: the straight drop from the top that meets the bottom edge at a right angle. The slanting edge AB is a side, and it is longer than the altitude.",
+      "hi": "अर्जुन सही है। ऊँचाई शीर्षलंब है: ऊपर से सीधी गिरावट जो नीचे के किनारे से समकोण पर मिले। तिरछा किनारा AB एक भुजा है, और वह शीर्षलंब से लंबा है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch07-q037",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "An altitude of a triangle meets the opposite side at…",
+       "hi": "त्रिभुज का शीर्षलंब सामने की भुजा से किस कोण पर मिलता है?"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "its midpoint always",
+        "hi": "हमेशा मध्य-बिंदु पर"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is the median.",
+        "hi": "वह माध्यिका है।"
+       },
+       {
+        "en": "It is perpendicular.",
+        "hi": "यह लंब है।"
+       },
+       {
+        "en": "That is a straight line.",
+        "hi": "यह सीधी रेखा है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q038",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A median of a triangle goes from a vertex to…",
+       "hi": "त्रिभुज की माध्यिका शीर्ष से कहाँ तक जाती है?"
+      },
+      "options": [
+       {
+        "en": "the opposite side at 90°",
+        "hi": "सामने की भुजा पर 90°"
+       },
+       {
+        "en": "the midpoint of the opposite side",
+        "hi": "सामने की भुजा के मध्य-बिंदु तक"
+       },
+       {
+        "en": "another vertex",
+        "hi": "दूसरे शीर्ष तक"
+       },
+       {
+        "en": "outside the triangle",
+        "hi": "त्रिभुज के बाहर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the altitude.",
+        "hi": "वह शीर्षलंब है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "That is a side.",
+        "hi": "वह भुजा है।"
+       },
+       {
+        "en": "It stays inside.",
+        "hi": "यह अंदर रहती है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q039",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many medians does a triangle have?",
+       "hi": "त्रिभुज की कितनी माध्यिकाएँ होती हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Each vertex has one.",
+        "hi": "हर शीर्ष की एक।"
+       },
+       {
+        "en": "There are 3 vertices.",
+        "hi": "3 शीर्ष हैं।"
+       },
+       {
+        "en": "Right. One from each vertex.",
+        "hi": "सही। हर शीर्ष से एक।"
+       },
+       {
+        "en": "One per vertex.",
+        "hi": "हर शीर्ष की एक।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "AD is an altitude and angle B = 35°. Angle BAD?",
+       "hi": "AD शीर्षलंब है और कोण B = 35°। कोण BAD?"
+      },
+      "options": [
+       {
+        "en": "35°",
+        "hi": "35°"
+       },
+       {
+        "en": "145°",
+        "hi": "145°"
+       },
+       {
+        "en": "65°",
+        "hi": "65°"
+       },
+       {
+        "en": "55°",
+        "hi": "55°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "90 + 35 + 35 = 160.",
+        "hi": "90 + 35 + 35 = 160।"
+       },
+       {
+        "en": "Include the 90° at D.",
+        "hi": "D का 90° भी लो।"
+       },
+       {
+        "en": "90 + 35 + 65 = 190.",
+        "hi": "90 + 35 + 65 = 190।"
+       },
+       {
+        "en": "Right. 180 − 90 − 35.",
+        "hi": "सही। 180 − 90 − 35।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "BC = 9 cm. The median from A meets BC at M. BM = ?",
+       "hi": "BC = 9 cm। A से माध्यिका BC पर M पर मिलती है। BM = ?"
+      },
+      "options": [
+       {
+        "en": "4.5 cm",
+        "hi": "4.5 cm"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 cm"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 cm"
+       },
+       {
+        "en": "3 cm",
+        "hi": "3 cm"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. Half of 9.",
+        "hi": "सही। 9 का आधा।"
+       },
+       {
+        "en": "M is the midpoint.",
+        "hi": "M मध्य-बिंदु है।"
+       },
+       {
+        "en": "Half of 9 is 4.5.",
+        "hi": "9 का आधा 4.5।"
+       },
+       {
+        "en": "That is a third.",
+        "hi": "यह तिहाई है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q042",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a right triangle with the right angle at B, what is the altitude from A to BC?",
+       "hi": "B पर समकोण वाले समकोण त्रिभुज में A से BC पर शीर्षलंब क्या है?"
+      },
+      "options": [
+       {
+        "en": "The side AC",
+        "hi": "भुजा AC"
+       },
+       {
+        "en": "The side AB itself",
+        "hi": "भुजा AB ख़ुद"
+       },
+       {
+        "en": "There is none",
+        "hi": "कोई नहीं"
+       },
+       {
+        "en": "The median from A",
+        "hi": "A से माध्यिका"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "AC is slanted.",
+        "hi": "AC तिरछी है।"
+       },
+       {
+        "en": "Right: AB is already perpendicular to BC.",
+        "hi": "सही: AB पहले से BC पर लंब है।"
+       },
+       {
+        "en": "Every vertex has one.",
+        "hi": "हर शीर्ष का होता है।"
+       },
+       {
+        "en": "The median is not perpendicular here.",
+        "hi": "यहाँ माध्यिका लंब नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q043",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a triangle with an obtuse angle at B, where does the altitude from A meet line BC?",
+       "hi": "B पर अधिककोण वाले त्रिभुज में A से शीर्षलंब रेखा BC से कहाँ मिलता है?"
+      },
+      "options": [
+       {
+        "en": "At the midpoint of BC",
+        "hi": "BC के मध्य-बिंदु पर"
+       },
+       {
+        "en": "At B",
+        "hi": "B पर"
+       },
+       {
+        "en": "Outside the triangle, on BC extended",
+        "hi": "त्रिभुज के बाहर, बढ़ाई गई BC पर"
+       },
+       {
+        "en": "It never meets it",
+        "hi": "कभी नहीं मिलता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the median.",
+        "hi": "वह माध्यिका है।"
+       },
+       {
+        "en": "Only if angle B were 90°.",
+        "hi": "सिर्फ़ अगर कोण B 90° हो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "It meets the extended line.",
+        "hi": "यह बढ़ाई गई रेखा से मिलता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q044",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "When are the altitude and the median from A the same line?",
+       "hi": "A से शीर्षलंब और माध्यिका कब एक ही रेखा होते हैं?"
+      },
+      "options": [
+       {
+        "en": "Always",
+        "hi": "हमेशा"
+       },
+       {
+        "en": "Never",
+        "hi": "कभी नहीं"
+       },
+       {
+        "en": "When angle A is 90°",
+        "hi": "जब कोण A 90° हो"
+       },
+       {
+        "en": "When AB = AC",
+        "hi": "जब AB = AC"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Usually they differ.",
+        "hi": "आमतौर पर अलग होते हैं।"
+       },
+       {
+        "en": "They match when AB = AC.",
+        "hi": "AB = AC पर मिलते हैं।"
+       },
+       {
+        "en": "That alone is not enough.",
+        "hi": "सिर्फ़ इतना काफ़ी नहीं।"
+       },
+       {
+        "en": "Right: then the foot is the midpoint.",
+        "hi": "सही: तब पैर ही मध्य-बिंदु है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Types of triangles",
+    "hi": "त्रिभुजों के प्रकार"
+   },
+   "short": {
+    "en": "Types",
+    "hi": "प्रकार"
+   },
+   "minutes": 12,
+   "ncert": [
+    "7.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Name triangles by their sides and by their angles.",
+     "hi": "त्रिभुजों को भुजाओं और कोणों से नाम देना।"
+    },
+    {
+     "en": "Use the equal angles of an isosceles triangle and the angle sum to find angles.",
+     "hi": "समद्विबाहु त्रिभुज के बराबर कोणों और कोण योग से कोण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "isosceles",
+     "hi": "समद्विबाहु",
+     "gloss": {
+      "en": "a triangle with two equal sides",
+      "hi": "दो बराबर भुजाओं वाला त्रिभुज"
+     }
+    },
+    {
+     "en": "scalene",
+     "hi": "विषमबाहु",
+     "gloss": {
+      "en": "a triangle with no equal sides",
+      "hi": "बिना बराबर भुजाओं वाला त्रिभुज"
+     }
+    },
+    {
+     "en": "obtuse",
+     "hi": "अधिककोण",
+     "gloss": {
+      "en": "a triangle with one angle greater than 90°",
+      "hi": "एक कोण 90° से बड़ा वाला त्रिभुज"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c07-m1-ch07-q045",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "From topic 3: two angles of a triangle are 90° and 45°. The third?",
+       "hi": "टॉपिक 3 से: त्रिभुज के दो कोण 90° और 45° हैं। तीसरा?"
+      },
+      "options": [
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "135°",
+        "hi": "135°"
+       },
+       {
+        "en": "55°",
+        "hi": "55°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right. 180 − 135.",
+        "hi": "सही। 180 − 135।"
+       },
+       {
+        "en": "90 + 45 + 90 = 225.",
+        "hi": "90 + 45 + 90 = 225।"
+       },
+       {
+        "en": "That is the two added.",
+        "hi": "यह दोनों का योग है।"
+       },
+       {
+        "en": "90 + 45 + 55 = 190.",
+        "hi": "90 + 45 + 55 = 190।"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 3 of this chapter",
+      "hi": "इस चैप्टर का टॉपिक 3"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Ravi says he can draw a triangle with two right angles. Rina says she can draw one with two obtuse angles.",
+      "hi": "रवि कहता है कि वह दो समकोण वाला त्रिभुज बना सकता है। रीना कहती है कि वह दो अधिककोण वाला बना सकती है।"
+     },
+     "question": {
+      "en": "Can either of them do it?",
+      "hi": "क्या दोनों में से कोई ऐसा कर सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Sides and angles give names",
+      "hi": "भुजाएँ और कोण नाम देते हैं"
+     },
+     "plain": {
+      "en": "By sides: equilateral (all three equal), isosceles (two equal), scalene (none equal). By angles: acute (all three under 90°), right (one angle 90°), obtuse (one angle over 90°). In an isosceles triangle, the two angles opposite the equal sides are equal.",
+      "hi": "भुजाओं से: समबाहु (तीनों बराबर), समद्विबाहु (दो बराबर), विषमबाहु (कोई बराबर नहीं)। कोणों से: न्यूनकोण (तीनों 90° से कम), समकोण (एक कोण 90°), अधिककोण (एक कोण 90° से ज़्यादा)। समद्विबाहु त्रिभुज में बराबर भुजाओं के सामने के दोनों कोण बराबर होते हैं।"
+     },
+     "body": [
+      {
+       "en": "Because the angles add to 180°, a triangle can have at most one right or obtuse angle.",
+       "hi": "क्योंकि कोणों का योग 180° है, त्रिभुज में ज़्यादा-से-ज़्यादा एक समकोण या अधिककोण हो सकता है।"
+      },
+      {
+       "en": "Isosceles with top angle 40°: the two base angles share 140°, so each is 70°.",
+       "hi": "समद्विबाहु, ऊपर का कोण 40°: दोनों आधार कोण 140° बाँटते हैं, तो हर एक 70°।"
+      },
+      {
+       "en": "A triangle can be both right and isosceles: angles 90°, 45°, 45°.",
+       "hi": "त्रिभुज समकोण और समद्विबाहु दोनों हो सकता है: कोण 90°, 45°, 45°।"
+      }
+     ],
+     "board": {
+      "en": "Name a triangle by sides (3, 2 or 0 equal) and by angles (acute, right or obtuse).",
+      "hi": "त्रिभुज को भुजाओं (3, 2 या 0 बराबर) और कोणों (न्यूनकोण, समकोण या अधिककोण) से नाम दो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two ways to name a triangle",
+      "hi": "त्रिभुज का नाम रखने के दो तरीक़े"
+     },
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\"><style>.m7es0{animation:m7eq0 6s ease-in-out infinite}@keyframes m7eq0{0%,5%{opacity:0.18}11%,100%{opacity:1}}.m7es1{animation:m7eq1 6s ease-in-out infinite}@keyframes m7eq1{0%,40%{opacity:0.18}46%,100%{opacity:1}}</style><rect width=\"360\" height=\"300\" fill=\"#FFFDF9\"/><text data-t=\"k1\" x=\"180\" y=\"20\" font-size=\"13\" fill=\"#1C1B1A\" text-anchor=\"middle\" font-weight=\"bold\"/><g class=\"m7es0\"><polygon points=\"20.0,112.0 100.0,112.0 60.0,42.7\" fill=\"#0F766E\" fill-opacity=\".14\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"60.0\" y1=\"118.0\" x2=\"60.0\" y2=\"106.0\" stroke=\"#E8702A\" stroke-width=\"2\"/><line x1=\"85.2\" y1=\"74.4\" x2=\"74.8\" y2=\"80.4\" stroke=\"#E8702A\" stroke-width=\"2\"/><line x1=\"34.8\" y1=\"74.4\" x2=\"45.2\" y2=\"80.4\" stroke=\"#E8702A\" stroke-width=\"2\"/><polygon points=\"140.0,112.0 220.0,112.0 180.0,40.0\" fill=\"#0F766E\" fill-opacity=\".14\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"205.2\" y1=\"73.1\" x2=\"194.8\" y2=\"78.9\" stroke=\"#E8702A\" stroke-width=\"2\"/><line x1=\"154.8\" y1=\"73.1\" x2=\"165.2\" y2=\"78.9\" stroke=\"#E8702A\" stroke-width=\"2\"/><polygon points=\"254.0,112.0 344.0,112.0 284.0,52.0\" fill=\"#0F766E\" fill-opacity=\".14\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text data-t=\"k2\" x=\"60\" y=\"132\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es0\"/><text data-t=\"k3\" x=\"180\" y=\"132\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es0\"/><text data-t=\"k4\" x=\"299\" y=\"132\" font-size=\"12\" fill=\"#0F766E\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es0\"/><text data-t=\"k5\" x=\"180\" y=\"150\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es0\"/><g class=\"m7es1\"><polygon points=\"20.0,248.0 100.0,248.0 52.0,186.0\" fill=\"#6D28D9\" fill-opacity=\".12\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"140.0,248.0 220.0,248.0 140.0,180.0\" fill=\"#6D28D9\" fill-opacity=\".12\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"242.0,248.0 346.0,248.0 226.0,206.0\" fill=\"#6D28D9\" fill-opacity=\".12\" stroke=\"#1C1B1A\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M140 236h12v12\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"1.8\"/><path d=\"M242.0 248.0L258.0 248.0A16 16 0 0 0 236.3 233.0Z\" fill=\"#E8702A\" fill-opacity=\".35\" stroke=\"#E8702A\" stroke-width=\"1.4\"/></g><text data-t=\"k6\" x=\"60\" y=\"268\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es1\"/><text data-t=\"k7\" x=\"180\" y=\"268\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es1\"/><text data-t=\"k8\" x=\"290\" y=\"268\" font-size=\"12\" fill=\"#6D28D9\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es1\"/><text data-t=\"k9\" x=\"180\" y=\"290\" font-size=\"11\" fill=\"#4B5563\" text-anchor=\"middle\" font-weight=\"bold\" class=\"m7es1\"/><line x1=\"12\" y1=\"164\" x2=\"348\" y2=\"164\" stroke=\"#E7E1D6\" stroke-width=\"1.5\"/></svg>",
+     "texts": {
+      "k1": {
+       "en": "Naming triangles by sides and by angles",
+       "hi": "भुजाओं और कोणों से त्रिभुजों के नाम"
+      },
+      "k2": {
+       "en": "equilateral",
+       "hi": "समबाहु"
+      },
+      "k3": {
+       "en": "isosceles",
+       "hi": "समद्विबाहु"
+      },
+      "k4": {
+       "en": "scalene",
+       "hi": "विषमबाहु"
+      },
+      "k5": {
+       "en": "by sides: 3, 2 or 0 equal sides",
+       "hi": "भुजाओं से: 3, 2 या 0 बराबर भुजाएँ"
+      },
+      "k6": {
+       "en": "acute",
+       "hi": "न्यूनकोण"
+      },
+      "k7": {
+       "en": "right",
+       "hi": "समकोण"
+      },
+      "k8": {
+       "en": "obtuse",
+       "hi": "अधिककोण"
+      },
+      "k9": {
+       "en": "by angles: all under 90°, one 90°, one over 90°",
+       "hi": "कोणों से: सब 90° से कम, एक 90°, एक 90° से ज़्यादा"
+      }
+     },
+     "caption": {
+      "en": "By sides, a triangle is equilateral (3 equal), isosceles (2 equal) or scalene (none equal). By angles, it is acute (all under 90°), right (one 90°) or obtuse (one over 90°).",
+      "hi": "भुजाओं से त्रिभुज समबाहु (3 बराबर), समद्विबाहु (2 बराबर) या विषमबाहु (कोई बराबर नहीं) होता है। कोणों से न्यूनकोण (सब 90° से कम), समकोण (एक 90°) या अधिककोण (एक 90° से ज़्यादा)।"
+     },
+     "alt": {
+      "en": "Top row, by sides: an equilateral triangle with a tick on all three sides, an isosceles triangle with ticks on two sides, and a scalene triangle with no ticks. Bottom row, by angles: an acute triangle, a right triangle with a square corner mark, and an obtuse triangle with its wide angle shaded orange. Notes: by sides, 3, 2 or 0 equal sides; by angles, all under 90°, one 90°, one over 90°.",
+      "hi": "ऊपर की लाइन, भुजाओं से: तीनों भुजाओं पर निशान वाला समबाहु, दो भुजाओं पर निशान वाला समद्विबाहु, और बिना निशान का विषमबाहु। नीचे की लाइन, कोणों से: न्यूनकोण त्रिभुज, कोने पर चौकोर निशान वाला समकोण त्रिभुज, और नारंगी रंगे चौड़े कोण वाला अधिककोण त्रिभुज। नोट: भुजाओं से 3, 2 या 0 बराबर भुजाएँ; कोणों से सब 90° से कम, एक 90°, एक 90° से ज़्यादा।"
+     },
+     "notice": [
+      {
+       "en": "Tick marks show equal sides.",
+       "hi": "निशान बराबर भुजाएँ दिखाते हैं।"
+      },
+      {
+       "en": "Each triangle gets one name by sides and one by angles, like \"right isosceles\".",
+       "hi": "हर त्रिभुज को भुजाओं से एक नाम और कोणों से एक नाम मिलता है, जैसे \"समकोण समद्विबाहु\"।"
+      }
+     ]
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "An isosceles triangle has its top angle 40°. Find the two base angles.",
+      "hi": "एक समद्विबाहु त्रिभुज का ऊपर का कोण 40° है। दोनों आधार कोण निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The base angles are equal, and all three add to 180°.",
+       "hi": "आधार कोण बराबर हैं, और तीनों का योग 180°।"
+      },
+      {
+       "en": "180° − 40° = 140°, shared equally: 140° ÷ 2 = 70°.",
+       "hi": "180° − 40° = 140°, बराबर बाँटा: 140° ÷ 2 = 70°।"
+      }
+     ],
+     "answer": {
+      "en": "Each base angle is 70°.",
+      "hi": "हर आधार कोण 70°।"
+     },
+     "faded": {
+      "problem": {
+       "en": "An isosceles triangle has each base angle 65°. Find the top angle.",
+       "hi": "एक समद्विबाहु त्रिभुज का हर आधार कोण 65° है। ऊपर का कोण निकालो।"
+      },
+      "shown": [
+       {
+        "en": "The two base angles add to 130°.",
+        "hi": "दोनों आधार कोणों का योग 130°।"
+       }
+      ],
+      "item": {
+       "id": "c07-m1-ch07-q046",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "So the top angle is…",
+        "hi": "तो ऊपर का कोण है…"
+       },
+       "options": [
+        {
+         "en": "65°",
+         "hi": "65°"
+        },
+        {
+         "en": "50°",
+         "hi": "50°"
+        },
+        {
+         "en": "115°",
+         "hi": "115°"
+        },
+        {
+         "en": "130°",
+         "hi": "130°"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is a base angle.",
+         "hi": "यह आधार कोण है।"
+        },
+        {
+         "en": "Right. 180 − 130.",
+         "hi": "सही। 180 − 130।"
+        },
+        {
+         "en": "Subtract both base angles.",
+         "hi": "दोनों आधार कोण घटाओ।"
+        },
+        {
+         "en": "That is the two base angles.",
+         "hi": "यह दोनों आधार कोण हैं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c07-mathematics-gegp1-ch07-types",
+     "before": {
+      "en": "Change the triangle and watch its names by sides and by angles update. Try to make a right isosceles triangle.",
+      "hi": "त्रिभुज बदलो और भुजाओं व कोणों वाले नाम बदलते देखो। समकोण समद्विबाहु त्रिभुज बनाने की कोशिश करो।"
+     },
+     "after": {
+      "en": "Two equal sides always came with two equal angles, and there was never more than one angle of 90° or more.",
+      "hi": "दो बराबर भुजाओं के साथ हमेशा दो बराबर कोण आए, और 90° या ज़्यादा का कोण कभी एक से ज़्यादा नहीं हुआ।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c07-m1-ch07-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A triangle has angles 30°, 30° and 120°. Name it by angles and by sides.",
+       "hi": "एक त्रिभुज के कोण 30°, 30° और 120° हैं। कोणों और भुजाओं से नाम दो।"
+      },
+      "options": [
+       {
+        "en": "acute and isosceles",
+        "hi": "न्यूनकोण और समद्विबाहु"
+       },
+       {
+        "en": "obtuse and scalene",
+        "hi": "अधिककोण और विषमबाहु"
+       },
+       {
+        "en": "obtuse and isosceles",
+        "hi": "अधिककोण और समद्विबाहु"
+       },
+       {
+        "en": "right and equilateral",
+        "hi": "समकोण और समबाहु"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "120° is over 90°.",
+        "hi": "120°, 90° से ज़्यादा है।"
+       },
+       {
+        "en": "Equal angles mean equal sides.",
+        "hi": "बराबर कोण यानी बराबर भुजाएँ।"
+       },
+       {
+        "en": "Right: one angle over 90° and two equal angles.",
+        "hi": "सही: एक कोण 90° से ज़्यादा और दो बराबर कोण।"
+       },
+       {
+        "en": "No 90° angle here.",
+        "hi": "यहाँ 90° का कोण नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Equal angles sit opposite equal sides.",
+      "hi": "बराबर कोण बराबर भुजाओं के सामने होते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "An equilateral triangle is not isosceles.",
+      "hi": "समबाहु त्रिभुज समद्विबाहु नहीं होता।"
+     },
+     "right": {
+      "en": "An equilateral triangle has at least two equal sides, so it is also a special isosceles triangle.",
+      "hi": "समबाहु त्रिभुज में कम-से-कम दो बराबर भुजाएँ हैं, तो वह एक ख़ास समद्विबाहु भी है।"
+     },
+     "why": {
+      "en": "Isosceles means at least two equal sides; equilateral has three.",
+      "hi": "समद्विबाहु यानी कम-से-कम दो बराबर भुजाएँ; समबाहु में तीन हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "By sides: equilateral, isosceles, scalene.",
+       "hi": "भुजाओं से: समबाहु, समद्विबाहु, विषमबाहु।"
+      },
+      {
+       "en": "By angles: acute, right, obtuse.",
+       "hi": "कोणों से: न्यूनकोण, समकोण, अधिककोण।"
+      },
+      {
+       "en": "In an isosceles triangle, the base angles are equal.",
+       "hi": "समद्विबाहु त्रिभुज में आधार कोण बराबर।"
+      },
+      {
+       "en": "A triangle has at most one right or obtuse angle.",
+       "hi": "त्रिभुज में ज़्यादा-से-ज़्यादा एक समकोण या अधिककोण।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Neither can. Two right angles already make 180°, leaving 0° for the third angle, and two obtuse angles make more than 180°. Since the angles add to exactly 180°, a triangle has at most one angle of 90° or more.",
+      "hi": "कोई नहीं कर सकता। दो समकोण ही 180° बना देते हैं, तीसरे के लिए 0° बचता है, और दो अधिककोण 180° से ज़्यादा बनाते हैं। क्योंकि कोणों का योग ठीक 180° है, त्रिभुज में 90° या ज़्यादा का कोण ज़्यादा-से-ज़्यादा एक होता है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Three lines that meet in pairs make a triangle. Compass arcs build it from its sides, the triangle inequality says which sides work, parallel lines prove the angle sum of 180°, altitudes and medians are its special lines, and sides and angles give it names.",
+      "hi": "जोड़ों में मिलने वाली तीन रेखाएँ त्रिभुज बनाती हैं। परकार की चाप उसे भुजाओं से बनाती हैं, त्रिभुज असमिका बताती है कि कौन-सी भुजाएँ चलेंगी, समांतर रेखाएँ 180° का कोण योग साबित करती हैं, शीर्षलंब और माध्यिका उसकी ख़ास रेखाएँ हैं, और भुजाएँ व कोण उसे नाम देते हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c07-m1-ch07-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Sides 5, 5, 8 cm. Name it by sides.",
+       "hi": "भुजाएँ 5, 5, 8 cm। भुजाओं से नाम?"
+      },
+      "options": [
+       {
+        "en": "equilateral",
+        "hi": "समबाहु"
+       },
+       {
+        "en": "scalene",
+        "hi": "विषमबाहु"
+       },
+       {
+        "en": "right",
+        "hi": "समकोण"
+       },
+       {
+        "en": "isosceles",
+        "hi": "समद्विबाहु"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only two are equal.",
+        "hi": "सिर्फ़ दो बराबर।"
+       },
+       {
+        "en": "Two are equal.",
+        "hi": "दो बराबर हैं।"
+       },
+       {
+        "en": "That is a name by angles.",
+        "hi": "यह कोणों से नाम है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Angles 50°, 60°, 70°. Name it by angles.",
+       "hi": "कोण 50°, 60°, 70°। कोणों से नाम?"
+      },
+      "options": [
+       {
+        "en": "acute",
+        "hi": "न्यूनकोण"
+       },
+       {
+        "en": "obtuse",
+        "hi": "अधिककोण"
+       },
+       {
+        "en": "right",
+        "hi": "समकोण"
+       },
+       {
+        "en": "isosceles",
+        "hi": "समद्विबाहु"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: all under 90°.",
+        "hi": "सही: सब 90° से कम।"
+       },
+       {
+        "en": "No angle is over 90°.",
+        "hi": "कोई कोण 90° से ज़्यादा नहीं।"
+       },
+       {
+        "en": "No 90° angle.",
+        "hi": "90° का कोण नहीं।"
+       },
+       {
+        "en": "That is a name by sides.",
+        "hi": "यह भुजाओं से नाम है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Isosceles, top angle 100°. Each base angle?",
+       "hi": "समद्विबाहु, ऊपर का कोण 100°। हर आधार कोण?"
+      },
+      "options": [
+       {
+        "en": "80°",
+        "hi": "80°"
+       },
+       {
+        "en": "40°",
+        "hi": "40°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is both base angles.",
+        "hi": "यह दोनों आधार कोण हैं।"
+       },
+       {
+        "en": "Right. 80 ÷ 2.",
+        "hi": "सही। 80 ÷ 2।"
+       },
+       {
+        "en": "100 + 50 + 50 = 200.",
+        "hi": "100 + 50 + 50 = 200।"
+       },
+       {
+        "en": "Only one angle can be obtuse.",
+        "hi": "सिर्फ़ एक कोण अधिककोण हो सकता है।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Right isosceles triangle. Each of the other two angles?",
+       "hi": "समकोण समद्विबाहु त्रिभुज। बाक़ी दोनों कोण?"
+      },
+      "options": [
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "45°",
+        "hi": "45°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only one right angle.",
+        "hi": "सिर्फ़ एक समकोण।"
+       },
+       {
+        "en": "That is equilateral.",
+        "hi": "यह समबाहु है।"
+       },
+       {
+        "en": "Right. 90 ÷ 2.",
+        "hi": "सही। 90 ÷ 2।"
+       },
+       {
+        "en": "90 + 30 + 30 = 150.",
+        "hi": "90 + 30 + 30 = 150।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q052",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Can a triangle have two obtuse angles?",
+       "hi": "क्या त्रिभुज में दो अधिककोण हो सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Yes, if it is large",
+        "hi": "हाँ, अगर बड़ा हो"
+       },
+       {
+        "en": "Yes, if it is isosceles",
+        "hi": "हाँ, अगर समद्विबाहु हो"
+       },
+       {
+        "en": "Only in a right triangle",
+        "hi": "सिर्फ़ समकोण त्रिभुज में"
+       },
+       {
+        "en": "No: they would add to more than 180°",
+        "hi": "नहीं: उनका योग 180° से ज़्यादा होगा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size does not change the angle sum.",
+        "hi": "साइज़ से कोण योग नहीं बदलता।"
+       },
+       {
+        "en": "Still more than 180°.",
+        "hi": "फिर भी 180° से ज़्यादा।"
+       },
+       {
+        "en": "Never.",
+        "hi": "कभी नहीं।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q053",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which name pair is impossible?",
+       "hi": "कौन-सा नाम-जोड़ा नामुमकिन है?"
+      },
+      "options": [
+       {
+        "en": "right and equilateral",
+        "hi": "समकोण और समबाहु"
+       },
+       {
+        "en": "right and isosceles",
+        "hi": "समकोण और समद्विबाहु"
+       },
+       {
+        "en": "obtuse and scalene",
+        "hi": "अधिककोण और विषमबाहु"
+       },
+       {
+        "en": "acute and isosceles",
+        "hi": "न्यूनकोण और समद्विबाहु"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: equilateral angles are all 60°.",
+        "hi": "सही: समबाहु के सब कोण 60°।"
+       },
+       {
+        "en": "Possible: 90°, 45°, 45°.",
+        "hi": "मुमकिन: 90°, 45°, 45°।"
+       },
+       {
+        "en": "Possible: 110°, 40°, 30°.",
+        "hi": "मुमकिन: 110°, 40°, 30°।"
+       },
+       {
+        "en": "Possible: 70°, 70°, 40°.",
+        "hi": "मुमकिन: 70°, 70°, 40°।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q054",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A triangle has angles 90°, 60° and 30°. Name it by sides.",
+       "hi": "एक त्रिभुज के कोण 90°, 60° और 30° हैं। भुजाओं से नाम?"
+      },
+      "options": [
+       {
+        "en": "isosceles",
+        "hi": "समद्विबाहु"
+       },
+       {
+        "en": "scalene",
+        "hi": "विषमबाहु"
+       },
+       {
+        "en": "equilateral",
+        "hi": "समबाहु"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "No two angles are equal.",
+        "hi": "कोई दो कोण बराबर नहीं।"
+       },
+       {
+        "en": "Right: all angles differ, so all sides differ.",
+        "hi": "सही: सब कोण अलग, तो सब भुजाएँ अलग।"
+       },
+       {
+        "en": "Angles are not all 60°.",
+        "hi": "सब कोण 60° नहीं।"
+       },
+       {
+        "en": "The angles tell us.",
+        "hi": "कोण बताते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c07-m1-ch07-q055",
+      "type": "mcq",
+      "bloom": "evaluate",
+      "q": {
+       "en": "Dev says: \"Every isosceles triangle is acute.\" Is he right?",
+       "hi": "देव कहता है: \"हर समद्विबाहु त्रिभुज न्यूनकोण होता है।\" क्या वह सही है?"
+      },
+      "options": [
+       {
+        "en": "Yes: equal angles are small",
+        "hi": "हाँ: बराबर कोण छोटे होते हैं"
+       },
+       {
+        "en": "Yes, always",
+        "hi": "हाँ, हमेशा"
+       },
+       {
+        "en": "No: 30°, 30°, 120° is isosceles and obtuse",
+        "hi": "नहीं: 30°, 30°, 120° समद्विबाहु और अधिककोण है"
+       },
+       {
+        "en": "No: isosceles triangles have no angles",
+        "hi": "नहीं: समद्विबाहु के कोण नहीं होते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The top angle can be large.",
+        "hi": "ऊपर का कोण बड़ा हो सकता है।"
+       },
+       {
+        "en": "A counter-example exists.",
+        "hi": "उलटा उदाहरण मौजूद है।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Every triangle has angles.",
+        "hi": "हर त्रिभुज के कोण होते हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c07-m1-ch07-q056",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Perimeter of an equilateral triangle of side 8 cm?",
+     "hi": "8 cm भुजा वाले समबाहु त्रिभुज का परिमाप?"
+    },
+    "options": [
+     {
+      "en": "16 cm",
+      "hi": "16 cm"
+     },
+     {
+      "en": "64 cm",
+      "hi": "64 cm"
+     },
+     {
+      "en": "32 cm",
+      "hi": "32 cm"
+     },
+     {
+      "en": "24 cm",
+      "hi": "24 cm"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "There are 3 sides.",
+      "hi": "3 भुजाएँ हैं।"
+     },
+     {
+      "en": "Add, do not square.",
+      "hi": "जोड़ो, वर्ग मत करो।"
+     },
+     {
+      "en": "That is 4 sides.",
+      "hi": "यह 4 भुजाएँ हैं।"
+     },
+     {
+      "en": "Right. 3 × 8.",
+      "hi": "सही। 3 × 8।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q057",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "To construct an equilateral triangle on AB, the compass is opened to…",
+     "hi": "AB पर समबाहु त्रिभुज बनाने के लिए परकार कितना खोलते हैं?"
+    },
+    "options": [
+     {
+      "en": "the length AB",
+      "hi": "AB की लंबाई"
+     },
+     {
+      "en": "half of AB",
+      "hi": "AB का आधा"
+     },
+     {
+      "en": "any width",
+      "hi": "कितना भी"
+     },
+     {
+      "en": "double AB",
+      "hi": "AB का दो गुना"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "The radius equals AB.",
+      "hi": "त्रिज्या AB के बराबर।"
+     },
+     {
+      "en": "It must be AB.",
+      "hi": "यह AB होना चाहिए।"
+     },
+     {
+      "en": "The radius equals AB.",
+      "hi": "त्रिज्या AB के बराबर।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q058",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Which lengths make a triangle?",
+     "hi": "कौन-सी लंबाइयाँ त्रिभुज बनाती हैं?"
+    },
+    "options": [
+     {
+      "en": "2, 4, 7",
+      "hi": "2, 4, 7"
+     },
+     {
+      "en": "6, 7, 12",
+      "hi": "6, 7, 12"
+     },
+     {
+      "en": "3, 3, 6",
+      "hi": "3, 3, 6"
+     },
+     {
+      "en": "1, 5, 9",
+      "hi": "1, 5, 9"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "6 < 7.",
+      "hi": "6 < 7।"
+     },
+     {
+      "en": "Right: 13 > 12.",
+      "hi": "सही: 13 > 12।"
+     },
+     {
+      "en": "6 = 6, flat.",
+      "hi": "6 = 6, सपाट।"
+     },
+     {
+      "en": "6 < 9.",
+      "hi": "6 < 9।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q059",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Two sides are 6 cm and 11 cm. The third side must be more than…",
+     "hi": "दो भुजाएँ 6 cm और 11 cm हैं। तीसरी भुजा किससे ज़्यादा होनी चाहिए?"
+    },
+    "options": [
+     {
+      "en": "6 cm",
+      "hi": "6 cm"
+     },
+     {
+      "en": "17 cm",
+      "hi": "17 cm"
+     },
+     {
+      "en": "5 cm",
+      "hi": "5 cm"
+     },
+     {
+      "en": "11 cm",
+      "hi": "11 cm"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It must beat 11 − 6 = 5.",
+      "hi": "यह 11 − 6 = 5 से ज़्यादा।"
+     },
+     {
+      "en": "That is the upper limit.",
+      "hi": "यह ऊपरी सीमा है।"
+     },
+     {
+      "en": "Right. 11 − 6.",
+      "hi": "सही। 11 − 6।"
+     },
+     {
+      "en": "It can be shorter than 11.",
+      "hi": "यह 11 से छोटी हो सकती है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Two angles are 55° and 65°. The third?",
+     "hi": "दो कोण 55° और 65° हैं। तीसरा?"
+    },
+    "options": [
+     {
+      "en": "120°",
+      "hi": "120°"
+     },
+     {
+      "en": "70°",
+      "hi": "70°"
+     },
+     {
+      "en": "50°",
+      "hi": "50°"
+     },
+     {
+      "en": "60°",
+      "hi": "60°"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That is the two added.",
+      "hi": "यह दोनों का योग है।"
+     },
+     {
+      "en": "55 + 65 + 70 = 190.",
+      "hi": "55 + 65 + 70 = 190।"
+     },
+     {
+      "en": "55 + 65 + 50 = 170.",
+      "hi": "55 + 65 + 50 = 170।"
+     },
+     {
+      "en": "Right. 180 − 120.",
+      "hi": "सही। 180 − 120।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q061",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Angles of a triangle are x, 3x and 5x. What is x?",
+     "hi": "त्रिभुज के कोण x, 3x और 5x हैं। x क्या है?"
+    },
+    "options": [
+     {
+      "en": "20°",
+      "hi": "20°"
+     },
+     {
+      "en": "36°",
+      "hi": "36°"
+     },
+     {
+      "en": "60°",
+      "hi": "60°"
+     },
+     {
+      "en": "100°",
+      "hi": "100°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 9x = 180°.",
+      "hi": "सही। 9x = 180°।"
+     },
+     {
+      "en": "5x is not the total.",
+      "hi": "कुल 5x नहीं।"
+     },
+     {
+      "en": "That is 3x.",
+      "hi": "यह 3x है।"
+     },
+     {
+      "en": "That is 5x.",
+      "hi": "यह 5x है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q062",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Which three angles can belong to one triangle?",
+     "hi": "कौन-से तीन कोण एक त्रिभुज के हो सकते हैं?"
+    },
+    "options": [
+     {
+      "en": "60°, 60°, 70°",
+      "hi": "60°, 60°, 70°"
+     },
+     {
+      "en": "20°, 70°, 90°",
+      "hi": "20°, 70°, 90°"
+     },
+     {
+      "en": "90°, 90°, 0°",
+      "hi": "90°, 90°, 0°"
+     },
+     {
+      "en": "100°, 50°, 40°",
+      "hi": "100°, 50°, 40°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is 190°.",
+      "hi": "यह 190° है।"
+     },
+     {
+      "en": "Right: 180°.",
+      "hi": "सही: 180°।"
+     },
+     {
+      "en": "An angle of 0° is not a corner.",
+      "hi": "0° का कोण कोना नहीं।"
+     },
+     {
+      "en": "That is 190°.",
+      "hi": "यह 190° है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q063",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "A line from a vertex that meets the opposite side at 90° is…",
+     "hi": "शीर्ष से सामने की भुजा पर 90° पर मिलने वाली रेखा है…"
+    },
+    "options": [
+     {
+      "en": "a median",
+      "hi": "माध्यिका"
+     },
+     {
+      "en": "a side",
+      "hi": "भुजा"
+     },
+     {
+      "en": "an altitude",
+      "hi": "शीर्षलंब"
+     },
+     {
+      "en": "an arc",
+      "hi": "चाप"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "A median goes to the midpoint.",
+      "hi": "माध्यिका मध्य-बिंदु तक जाती है।"
+     },
+     {
+      "en": "Sides join two vertices.",
+      "hi": "भुजा दो शीर्ष जोड़ती है।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "An arc is part of a circle.",
+      "hi": "चाप वृत्त का हिस्सा है।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "BC = 12 cm and AM is a median. MC = ?",
+     "hi": "BC = 12 cm और AM माध्यिका है। MC = ?"
+    },
+    "options": [
+     {
+      "en": "12 cm",
+      "hi": "12 cm"
+     },
+     {
+      "en": "4 cm",
+      "hi": "4 cm"
+     },
+     {
+      "en": "24 cm",
+      "hi": "24 cm"
+     },
+     {
+      "en": "6 cm",
+      "hi": "6 cm"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "M is the midpoint.",
+      "hi": "M मध्य-बिंदु है।"
+     },
+     {
+      "en": "That is a third.",
+      "hi": "यह तिहाई है।"
+     },
+     {
+      "en": "Half, not double.",
+      "hi": "आधा, दो गुना नहीं।"
+     },
+     {
+      "en": "Right. Half of 12.",
+      "hi": "सही। 12 का आधा।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q065",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "AD is the altitude to BC and angle C = 70°. Angle CAD?",
+     "hi": "AD, BC पर शीर्षलंब है और कोण C = 70°। कोण CAD?"
+    },
+    "options": [
+     {
+      "en": "20°",
+      "hi": "20°"
+     },
+     {
+      "en": "70°",
+      "hi": "70°"
+     },
+     {
+      "en": "110°",
+      "hi": "110°"
+     },
+     {
+      "en": "30°",
+      "hi": "30°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right. 180 − 90 − 70.",
+      "hi": "सही। 180 − 90 − 70।"
+     },
+     {
+      "en": "90 + 70 + 70 = 230.",
+      "hi": "90 + 70 + 70 = 230।"
+     },
+     {
+      "en": "Include the 90°.",
+      "hi": "90° भी लो।"
+     },
+     {
+      "en": "90 + 70 + 30 = 190.",
+      "hi": "90 + 70 + 30 = 190।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q066",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Isosceles, base angles 72° each. Top angle?",
+     "hi": "समद्विबाहु, हर आधार कोण 72°। ऊपर का कोण?"
+    },
+    "options": [
+     {
+      "en": "72°",
+      "hi": "72°"
+     },
+     {
+      "en": "36°",
+      "hi": "36°"
+     },
+     {
+      "en": "108°",
+      "hi": "108°"
+     },
+     {
+      "en": "144°",
+      "hi": "144°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That is a base angle.",
+      "hi": "यह आधार कोण है।"
+     },
+     {
+      "en": "Right. 180 − 144.",
+      "hi": "सही। 180 − 144।"
+     },
+     {
+      "en": "Subtract both base angles.",
+      "hi": "दोनों आधार कोण घटाओ।"
+     },
+     {
+      "en": "That is both base angles.",
+      "hi": "यह दोनों आधार कोण हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q067",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Angles 45°, 45°, 90°. Which names fit?",
+     "hi": "कोण 45°, 45°, 90°। कौन-से नाम ठीक हैं?"
+    },
+    "options": [
+     {
+      "en": "acute and scalene",
+      "hi": "न्यूनकोण और विषमबाहु"
+     },
+     {
+      "en": "right and equilateral",
+      "hi": "समकोण और समबाहु"
+     },
+     {
+      "en": "right and isosceles",
+      "hi": "समकोण और समद्विबाहु"
+     },
+     {
+      "en": "obtuse and isosceles",
+      "hi": "अधिककोण और समद्विबाहु"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "It has a 90° angle and two equal angles.",
+      "hi": "इसमें 90° और दो बराबर कोण हैं।"
+     },
+     {
+      "en": "Equilateral angles are 60°.",
+      "hi": "समबाहु के कोण 60°।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "No angle is over 90°.",
+      "hi": "कोई कोण 90° से ज़्यादा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q068",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Why can no triangle have two right angles?",
+     "hi": "किसी त्रिभुज में दो समकोण क्यों नहीं हो सकते?"
+    },
+    "options": [
+     {
+      "en": "Right angles are too big to draw",
+      "hi": "समकोण खींचने के लिए बहुत बड़े"
+     },
+     {
+      "en": "Because of the triangle inequality",
+      "hi": "त्रिभुज असमिका की वजह से"
+     },
+     {
+      "en": "They can, in a big triangle",
+      "hi": "बड़े त्रिभुज में हो सकते हैं"
+     },
+     {
+      "en": "They already add to 180°, leaving nothing for the third angle",
+      "hi": "वो ही 180° बना देते हैं, तीसरे के लिए कुछ नहीं बचता"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "They can be drawn.",
+      "hi": "खींचे जा सकते हैं।"
+     },
+     {
+      "en": "It is the angle sum.",
+      "hi": "यह कोण योग की वजह से है।"
+     },
+     {
+      "en": "Size does not matter.",
+      "hi": "साइज़ से फ़र्क़ नहीं।"
+     },
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-q069",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In the angle-sum proof, which fact about parallel lines is used?",
+     "hi": "कोण योग के सबूत में समांतर रेखाओं की कौन-सी बात लगती है?"
+    },
+    "options": [
+     {
+      "en": "Alternate angles are equal",
+      "hi": "एकांतर कोण बराबर होते हैं"
+     },
+     {
+      "en": "Parallel lines meet far away",
+      "hi": "समांतर रेखाएँ दूर जाकर मिलती हैं"
+     },
+     {
+      "en": "Parallel lines are perpendicular",
+      "hi": "समांतर रेखाएँ लंब होती हैं"
+     },
+     {
+      "en": "Vertically opposite angles add to 180°",
+      "hi": "शीर्षाभिमुख कोणों का योग 180°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right.",
+      "hi": "सही।"
+     },
+     {
+      "en": "They never meet.",
+      "hi": "वो कभी नहीं मिलतीं।"
+     },
+     {
+      "en": "That is false.",
+      "hi": "यह ग़लत है।"
+     },
+     {
+      "en": "They are equal, not supplementary.",
+      "hi": "वो बराबर होते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-c070",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Meher has sticks of 4 cm, 7 cm, 9 cm and 13 cm. She picks three at a time to try to make a triangle.",
+     "hi": "मेहर के पास 4 cm, 7 cm, 9 cm और 13 cm की डंडियाँ हैं। वह एक बार में तीन चुनकर त्रिभुज बनाने की कोशिश करती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Do 4, 7 and 13 make a triangle?",
+       "hi": "क्या 4, 7 और 13 से त्रिभुज बनता है?"
+      },
+      "options": [
+       {
+        "en": "Yes: 7 + 13 > 4",
+        "hi": "हाँ: 7 + 13 > 4"
+       },
+       {
+        "en": "No: 4 + 7 = 11 < 13",
+        "hi": "नहीं: 4 + 7 = 11 < 13"
+       },
+       {
+        "en": "Yes, always",
+        "hi": "हाँ, हमेशा"
+       },
+       {
+        "en": "Only flat",
+        "hi": "सिर्फ़ सपाट"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Check the two shortest.",
+        "hi": "दो सबसे छोटी जाँचो।"
+       },
+       {
+        "en": "Right.",
+        "hi": "सही।"
+       },
+       {
+        "en": "Not with these lengths.",
+        "hi": "इन लंबाइयों से नहीं।"
+       },
+       {
+        "en": "11 is less than 13: a gap.",
+        "hi": "11, 13 से कम: जगह बचती है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many of the four possible sets of three make a triangle?",
+       "hi": "तीन-तीन के चार मुमकिन सेटों में से कितने त्रिभुज बनाते हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "4 + 9 = 13 exactly, so 4, 9, 13 lies flat.",
+        "hi": "4 + 9 = ठीक 13, तो 4, 9, 13 सपाट पड़ता है।"
+       },
+       {
+        "en": "4, 7, 13 leaves a gap.",
+        "hi": "4, 7, 13 में जगह बचती है।"
+       },
+       {
+        "en": "Right: 4, 7, 9 and 7, 9, 13; 4, 9, 13 lies flat.",
+        "hi": "सही: 4, 7, 9 और 7, 9, 13; 4, 9, 13 सपाट पड़ता है।"
+       },
+       {
+        "en": "4, 7, 9 and 7, 9, 13 both work.",
+        "hi": "4, 7, 9 और 7, 9, 13 दोनों बनते हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-c071",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "In triangle PQR, angle P = 2 × angle Q, and angle R = 30°.",
+     "hi": "त्रिभुज PQR में कोण P = 2 × कोण Q, और कोण R = 30°।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is angle Q?",
+       "hi": "कोण Q क्या है?"
+      },
+      "options": [
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "60°",
+        "hi": "60°"
+       },
+       {
+        "en": "30°",
+        "hi": "30°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That would make P = 150° and the sum 255°.",
+        "hi": "तब P = 150° और योग 255°।"
+       },
+       {
+        "en": "60 + 120 + 30 = 210.",
+        "hi": "60 + 120 + 30 = 210।"
+       },
+       {
+        "en": "30 + 60 + 30 = 120.",
+        "hi": "30 + 60 + 30 = 120।"
+       },
+       {
+        "en": "Right: 3Q = 150°.",
+        "hi": "सही: 3Q = 150°।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Name PQR by its angles.",
+       "hi": "PQR को कोणों से नाम दो।"
+      },
+      "options": [
+       {
+        "en": "obtuse",
+        "hi": "अधिककोण"
+       },
+       {
+        "en": "acute",
+        "hi": "न्यूनकोण"
+       },
+       {
+        "en": "right",
+        "hi": "समकोण"
+       },
+       {
+        "en": "equilateral",
+        "hi": "समबाहु"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: P = 100°.",
+        "hi": "सही: P = 100°।"
+       },
+       {
+        "en": "P = 100° is over 90°.",
+        "hi": "P = 100°, 90° से ज़्यादा।"
+       },
+       {
+        "en": "No angle is 90°.",
+        "hi": "कोई कोण 90° नहीं।"
+       },
+       {
+        "en": "That is a name by sides.",
+        "hi": "यह भुजाओं से नाम है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-c072",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "In triangle ABC, AB = AC. AD is the altitude from A to BC, and BC = 10 cm. Angle B = 65°.",
+     "hi": "त्रिभुज ABC में AB = AC। AD, A से BC पर शीर्षलंब है, और BC = 10 cm। कोण B = 65°।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is angle BAC?",
+       "hi": "कोण BAC क्या है?"
+      },
+      "options": [
+       {
+        "en": "65°",
+        "hi": "65°"
+       },
+       {
+        "en": "50°",
+        "hi": "50°"
+       },
+       {
+        "en": "25°",
+        "hi": "25°"
+       },
+       {
+        "en": "115°",
+        "hi": "115°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a base angle.",
+        "hi": "यह आधार कोण है।"
+       },
+       {
+        "en": "Right: C = 65° too, 180 − 130.",
+        "hi": "सही: C भी 65°, 180 − 130।"
+       },
+       {
+        "en": "That is angle BAD.",
+        "hi": "यह कोण BAD है।"
+       },
+       {
+        "en": "Subtract both base angles.",
+        "hi": "दोनों आधार कोण घटाओ।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How long is BD?",
+       "hi": "BD कितना लंबा है?"
+      },
+      "options": [
+       {
+        "en": "10 cm",
+        "hi": "10 cm"
+       },
+       {
+        "en": "6.5 cm",
+        "hi": "6.5 cm"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 cm"
+       },
+       {
+        "en": "cannot tell",
+        "hi": "पता नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "D is the midpoint here.",
+        "hi": "यहाँ D मध्य-बिंदु है।"
+       },
+       {
+        "en": "D splits BC equally.",
+        "hi": "D, BC को बराबर बाँटता है।"
+       },
+       {
+        "en": "Right: when AB = AC, the altitude is also the median.",
+        "hi": "सही: AB = AC हो तो शीर्षलंब ही माध्यिका है।"
+       },
+       {
+        "en": "AB = AC tells us.",
+        "hi": "AB = AC बताता है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-s073",
+    "type": "short",
+    "bloom": "apply",
+    "q": {
+     "en": "Write the steps to construct a triangle with sides 7 cm, 6 cm and 5 cm, and say why it is possible.",
+     "hi": "7 cm, 6 cm और 5 cm भुजाओं वाला त्रिभुज बनाने के क़दम लिखो, और बताओ कि यह मुमकिन क्यों है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Draw AB = 7 cm. Open the compass to 6 cm and draw an arc from A; open it to 5 cm and draw an arc from B. Join the crossing point C to A and B. It is possible because 6 + 5 = 11 > 7.",
+     "hi": "AB = 7 cm खींचो। परकार 6 cm खोलकर A से चाप; 5 cm खोलकर B से चाप। काटने वाले बिंदु C को A और B से जोड़ो। यह मुमकिन है क्योंकि 6 + 5 = 11 > 7।"
+    },
+    "rubric": [
+     {
+      "en": "Base and two arcs with correct radii",
+      "hi": "आधार और सही त्रिज्या की दो चाप"
+     },
+     {
+      "en": "Checks 6 + 5 > 7",
+      "hi": "6 + 5 > 7 जाँचा"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-s074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain, using a line parallel to one side, why the angles of a triangle add to 180°.",
+     "hi": "एक भुजा के समांतर रेखा से समझाओ कि त्रिभुज के कोणों का योग 180° क्यों है।"
+    },
+    "marks": 3,
+    "model": {
+     "en": "Draw a line through C parallel to AB. The angles it makes with CA and CB are alternate angles equal to A and B. Together with angle C they fill a straight line, so A + B + C = 180°.",
+     "hi": "C से AB के समांतर रेखा खींचो। CA और CB के साथ इसके कोण, A और B के बराबर एकांतर कोण हैं। कोण C के साथ वो सीधी रेखा भरते हैं, तो A + B + C = 180°।"
+    },
+    "rubric": [
+     {
+      "en": "Parallel line through a vertex",
+      "hi": "शीर्ष से समांतर रेखा"
+     },
+     {
+      "en": "Alternate angles equal",
+      "hi": "एकांतर कोण बराबर"
+     },
+     {
+      "en": "Straight line = 180°",
+      "hi": "सीधी रेखा = 180°"
+     }
+    ]
+   },
+   {
+    "id": "c07-m1-ch07-s075",
+    "type": "short",
+    "bloom": "evaluate",
+    "q": {
+     "en": "Ana says a triangle can have sides 3 cm, 4 cm and 7 cm and angles 90°, 60° and 40°. Check both claims.",
+     "hi": "आना कहती है कि त्रिभुज की भुजाएँ 3 cm, 4 cm और 7 cm और कोण 90°, 60° और 40° हो सकते हैं। दोनों दावे जाँचो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Both are wrong. 3 + 4 = 7, so the sides lie flat and make no triangle. 90 + 60 + 40 = 190°, but the angles of a triangle add to exactly 180°.",
+     "hi": "दोनों ग़लत हैं। 3 + 4 = 7, तो भुजाएँ सपाट पड़ती हैं और त्रिभुज नहीं बनता। 90 + 60 + 40 = 190°, पर त्रिभुज के कोणों का योग ठीक 180° होता है।"
+    },
+    "rubric": [
+     {
+      "en": "Rejects 3, 4, 7 using the inequality",
+      "hi": "असमिका से 3, 4, 7 नकारा"
+     },
+     {
+      "en": "Rejects the angles: sum 190°",
+      "hi": "कोण नकारे: योग 190°"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "gegp107"
+ }
+}
