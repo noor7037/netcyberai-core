@@ -21,7 +21,7 @@ import { SchoolText } from './SchoolText';
 import { Disclosure } from './parent/Disclosure';
 import { ChildSwitcherBar, ChildWeek } from './parent/ChildPanel';
 import { ParentHome, type HomeChild, type HomeNeed } from './parent/ParentHome';
-import { BottomTabs, type IconName as PartIcon } from './parent/parts';
+import { BottomTabs, Icon, Segmented, type IconName as PartIcon } from './parent/parts';
 import type { SchoolOverview } from '@/lib/family/school';
 import type { ParentHabit } from '@/lib/family/habit';
 import type { ParentWeek } from '@/lib/family/learning';
@@ -239,14 +239,15 @@ function ChildRow({ w, child, states, boards }: { w: Words; child: Child; states
 // open Me with that row open; #manage, #habit and #phones open those rows on Children).
 export const TABS = ['home', 'children', 'school', 'me'] as const;
 export type TabId = (typeof TABS)[number];
-type RowId = 'manage' | 'habit' | 'phones' | 'learning' | 'privacy' | 'language' | 'signout' | 'delete';
+// A row's id: the fixed ones here, or a Learning row the page names (autoplay, requests, syllabus).
+type RowId = string;
 const HASHES: Record<string, { tab: TabId; row?: RowId }> = {
   home: { tab: 'home' },
   overview: { tab: 'home' },
   children: { tab: 'children' },
   school: { tab: 'school' },
   me: { tab: 'me' },
-  learning: { tab: 'me', row: 'learning' },
+  learning: { tab: 'me', row: 'requests' },
   privacy: { tab: 'me', row: 'privacy' },
   account: { tab: 'me', row: 'signout' },
   manage: { tab: 'children', row: 'manage' },
@@ -300,7 +301,11 @@ function useTabs() {
 // Children's Learning Vault link and tutor use (`overview`), phones and Focus Lock (`children`), the School's parts,
 // and the Me tab's chapter requests and syllabus (`learning`; null: none to show, so the row says so in one sentence).
 // `needs`: what needs the parent now, one action each. `weeks`: each child's week (C506), counts of what was answered.
-export type ParentSlots = { overview?: ReactNode; children?: ReactNode; school?: ReactNode; learning?: ReactNode };
+// 2026-12-16 redesign: `tools` (the assistant and the Learning Vault) sit on Home; `week` (tutor use today) and
+// `childSettings` (study priorities) are per child, each child's part marked with its id, so only the chosen child's
+// shows; `notify` is the School tab's second view; `learning` is one row per part of Learning on Me.
+export type LearningRow = { id: string; title: string; icon: PartIcon; body: ReactNode };
+export type ParentSlots = { tools?: ReactNode; week?: ReactNode; childSettings?: ReactNode; children?: ReactNode; school?: ReactNode; notify?: ReactNode; learning?: LearningRow[] | null };
 export type ParentNeed = { kind: 'requests_declined' | 'requests_open' | 'renew' | 'consent' | 'meeting' | 'school_link'; n?: number; name?: string };
 
 export function ParentArea({ w, lang, children, states, boards, studyCore, calm, english = null, tech = false, photo = null, voice = null, offers = null, schoolLink = null, habit = null, slots = {}, needs = [], schoolNumbers = [], weeks = [] }: { w: Words; lang: Lang; children: Child[]; states: { code: string; name: string }[]; boards?: BoardOption[]; studyCore: boolean; calm: Calm[]; english?: { granted: boolean } | null; tech?: boolean; photo?: { granted: boolean; renew?: boolean } | null; voice?: { granted: boolean } | null; offers?: { granted: boolean } | null; schoolLink?: { granted: boolean } | null; habit?: ParentHabit[] | null; slots?: ParentSlots; needs?: ParentNeed[]; schoolNumbers?: SchoolOverview[]; weeks?: ParentWeek[] }) {
@@ -308,6 +313,10 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
   const [adding, setAdding] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [deleteWord, setDeleteWord] = useState('');
+  // A child is seen one view at a time (their week, or their settings); the School tab likewise (the school, or what
+  // the app tells you about).
+  const [childView, setChildView] = useState<'week' | 'settings'>('week');
+  const [schoolView, setSchoolView] = useState<'school' | 'notify'>('school');
   const [error, setError] = useState('');
   const post = async (path: string, body: unknown, then: string | null) => {
     setError('');
@@ -318,13 +327,16 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
   };
 
   const { tab, go, rows, toggle } = useTabs();
+  useEffect(() => {
+    if (rows.has('manage') || rows.has('habit') || rows.has('phones')) setChildView('settings');
+  }, [rows]);
   const need = (n: ParentNeed, i: number): HomeNeed => {
     const key = `${n.kind}-${i}`;
     switch (n.kind) {
       case 'requests_declined':
-        return { key, icon: 'book', tone: 'action', text: fill(w['fam.parent.needs.requestsDeclined'], { n: n.n ?? 0 }), onOpen: () => go('me', 'learning') };
+        return { key, icon: 'book', tone: 'action', text: fill(w['fam.parent.needs.requestsDeclined'], { n: n.n ?? 0 }), onOpen: () => go('me', 'requests') };
       case 'requests_open':
-        return { key, icon: 'clock', tone: 'product', text: fill(w['fam.parent.needs.requestsOpen'], { n: n.n ?? 0 }), onOpen: () => go('me', 'learning') };
+        return { key, icon: 'clock', tone: 'product', text: fill(w['fam.parent.needs.requestsOpen'], { n: n.n ?? 0 }), onOpen: () => go('me', 'requests') };
       case 'renew':
         return { key, icon: 'shield', tone: 'trust', text: w['fam.parent.needs.renew'], onOpen: () => go('me', 'privacy') };
       case 'consent':
@@ -349,6 +361,20 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
     </Disclosure>
   );
 
+  const linkRow = (href: string, mark: string, icon: PartIcon, label: string) => (
+    <a href={href} {...{ [mark]: '' }} className="fam-card fam-press fam-link-row">
+      <span aria-hidden="true" className="fam-link-icon">
+        <Icon name={icon} size={20} />
+      </span>
+      <span className="min-w-0 flex-1">{label}</span>
+      <FamIcon name="next" className="h-5 w-5 shrink-0" />
+    </a>
+  );
+  // The rule that hides the other children's parts of the per-child sections (TutorToday, StudyPrioritiesSection).
+  const only = (id: string) => {
+    const safe = id.replace(/[^0-9a-f-]/gi, '');
+    return `[data-parent-panel="children"] :is([data-tutor-today-child],[data-prio-child]):not([data-tutor-today-child="${safe}"],[data-prio-child="${safe}"]){display:none}`;
+  };
   const goalOf = (childId: string) => habit?.find((h) => h.childId === childId)?.goal ?? null;
   const kids: HomeChild[] = children.map((c) => {
     const card = calm.find((x) => x.childId === c.childId);
@@ -382,6 +408,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
         backLabel={w['fam.profile.title']}
         title={w['fam.parent.title']}
         tone="ink"
+        wide
         aside={
           <button
             type="button"
@@ -393,7 +420,10 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
           </button>
         }
       />
-      <main className="fam-page">
+      <main className="fam-page fam-parent-page">
+        {/* One bar: at the bottom on a phone, a menu beside the page on a wide screen. */}
+        <BottomTabs tabs={tabs} active={tab} onSelect={(id) => go(id as TabId)} label={w['fam.parent.app.nav']} />
+        <div className="flex min-w-0 flex-col gap-4">
         {/* The area as four tabs in the bottom bar (the child's own dock is not shown on this page, so exactly one bar
             shows). One panel shows, the rest stay mounted (hidden) so a draft typed in one is not lost. */}
         {panel(
@@ -411,6 +441,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
               }}
               onAddChild={addChild}
             />
+            {slots.tools}
             {schoolNumbers.length > 0 && (
               <Section title={w['fam.parent.ov.title']} icon="calendar">
                 {schoolNumbers.map((s) => (
@@ -489,52 +520,76 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
               )
             ) : (
               <>
-                <ChildWeek w={w} lang={lang} kid={sel} week={sel.week} />
-                {/* What the parent could do for this child before, as compact rows that open the same things. */}
-                {selChild && row('manage', fill(w['fam.parent.app.manage'], { name: selChild.firstName }), 'kids', <ul className="flex flex-col gap-2"><ChildRow key={selChild.childId} w={w} child={selChild} states={states} boards={boards} /></ul>)}
-                {english?.granted && selChild && (
-                  <a href={`/family/parent/english/${selChild.childId}`} data-parent-english className="fam-row fam-lift justify-between bg-white text-base font-semibold text-slate">
-                    <span>
-                      {w['fam.english.parent.section']} · {w['fam.english.parent.open']}
-                    </span>
-                    <FamIcon name="next" className="h-5 w-5 shrink-0" />
-                  </a>
-                )}
-                {/* C557: the parent's choices for this child's Tech & AI Lab (class, topic areas), like the English course's. */}
-                {tech && selChild && (
-                  <a href={`/family/parent/tech/${selChild.childId}`} data-parent-tech className="fam-row fam-lift justify-between bg-white text-base font-semibold text-slate">
-                    <span>
-                      {w['fam.tech.parent.section']} · {fill(w['fam.tech.parent.open'], { name: selChild.firstName })}
-                    </span>
-                    <FamIcon name="next" className="h-5 w-5 shrink-0" />
-                  </a>
-                )}
+                {/* Only the chosen child's part of the per-child sections shows (each part carries the child's id). */}
+                <style dangerouslySetInnerHTML={{ __html: only(sel.childId) }} />
+                <Segmented
+                  label={fill(w['fam.parent.app.manage'], { name: sel.firstName })}
+                  value={childView}
+                  onChange={(v) => setChildView(v as 'week' | 'settings')}
+                  options={[
+                    { id: 'week', label: w['fam.parent.app.thisWeek'] },
+                    { id: 'settings', label: w['fam.parent.view.settings'] },
+                  ]}
+                />
+                <div hidden={childView !== 'week'} className="fam-view">
+                  <ChildWeek w={w} lang={lang} kid={sel} week={sel.week} />
+                  {slots.week}
+                </div>
+                <div hidden={childView !== 'settings'} className="fam-view">
+                  {/* What the parent could do for this child before, as compact rows that open the same things. */}
+                  {selChild && row('manage', fill(w['fam.parent.app.manage'], { name: selChild.firstName }), 'kids', <ul className="flex flex-col gap-2"><ChildRow key={selChild.childId} w={w} child={selChild} states={states} boards={boards} /></ul>)}
+                  {slots.childSettings}
+                  {english?.granted && selChild && linkRow(`/family/parent/english/${selChild.childId}`, 'data-parent-english', 'chat', w['fam.english.parent.section'])}
+                  {/* C557: the parent's choices for this child's Tech & AI Lab (class, topic areas), like the English course's. */}
+                  {tech && selChild && linkRow(`/family/parent/tech/${selChild.childId}`, 'data-parent-tech', 'flask', w['fam.tech.parent.section'])}
+                  {habit && habit.length > 0 && row('habit', w['fam.habit.parent.title'], 'star', <HabitParent w={w} habit={habit} names={Object.fromEntries(children.map((c) => [c.childId, c.firstName]))} />)}
+                  {slots.children && row('phones', w['fam.parent.app.phones'], 'link', slots.children)}
+                </div>
               </>
             )}
-            {habit && habit.length > 0 && row('habit', w['fam.habit.parent.title'], 'star', <HabitParent w={w} habit={habit} names={Object.fromEntries(children.map((c) => [c.childId, c.firstName]))} />)}
-            {slots.children && row('phones', w['fam.parent.app.phones'], 'link', slots.children)}
-            {slots.overview}
           </>
         )}
 
-        {panel('school', slots.school ?? <p data-parent-empty className="fam-card p-4 text-base font-semibold text-slate">{w['fam.parent.app.schoolNone']}</p>)}
+        {panel(
+          'school',
+          <>
+            {slots.notify && (
+              <Segmented
+                label={w['fam.parent.app.tab.school']}
+                value={schoolView}
+                onChange={(v) => setSchoolView(v as 'school' | 'notify')}
+                options={[
+                  { id: 'school', label: w['fam.parent.app.tab.school'] },
+                  { id: 'notify', label: w['fam.notify.center.title'] },
+                ]}
+              />
+            )}
+            <div hidden={!!slots.notify && schoolView !== 'school'} className="fam-view">
+              {slots.school ?? <p data-parent-empty className="fam-card p-4 text-base font-semibold text-slate">{w['fam.parent.app.schoolNone']}</p>}
+            </div>
+            {slots.notify && (
+              <div hidden={schoolView !== 'notify'} className="fam-view">
+                {slots.notify}
+              </div>
+            )}
+          </>
+        )}
 
         {panel(
           'me',
           <>
-            {row(
-              'learning',
-              w['fam.parent.tab.learning'],
-              'book',
-              slots.learning ?? (
-                <div data-parent-empty className="flex flex-col items-start gap-3">
-                  <p className="text-base font-semibold text-slate">{w['fam.parent.learningEmpty']}</p>
-                  <Button variant="outline" onClick={() => go('children')}>
-                    {w['fam.parent.goChildren']}
-                  </Button>
-                </div>
-              )
+            <p className="px-1 text-sm font-bold text-slate/80">{w['fam.parent.tab.learning']}</p>
+            {slots.learning && slots.learning.length > 0 ? (
+              slots.learning.map((r) => <div key={r.id}>{row(r.id, r.title, r.icon, r.body)}</div>)
+            ) : (
+              <div data-parent-empty className="fam-card flex flex-col items-start gap-3 p-4">
+                <p className="text-base font-semibold text-slate">{w['fam.parent.learningEmpty']}</p>
+                <Button variant="outline" onClick={() => go('children')}>
+                  {w['fam.parent.goChildren']}
+                </Button>
+              </div>
             )}
+            <p className="px-1 pt-2 text-sm font-bold text-slate/80">{w['fam.parent.privacy']}</p>
             {row(
               'privacy',
               w['fam.parent.privacy'],
@@ -558,6 +613,7 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
                 )}
               </>
             )}
+            <p className="px-1 pt-2 text-sm font-bold text-slate/80">{w['fam.parent.tab.account']}</p>
             {row('language', w['fam.parent.language'], 'me', <LanguageSwitch lang={lang} w={w} />)}
             {row(
               'signout',
@@ -602,8 +658,8 @@ export function ParentArea({ w, lang, children, states, boards, studyCore, calm,
             {error}
           </p>
         )}
+        </div>
       </main>
-      <BottomTabs tabs={tabs} active={tab} onSelect={(id) => go(id as TabId)} label={w['fam.parent.app.nav']} />
     </>
   );
 }

@@ -34,18 +34,28 @@ function OpenPlan({ w, lang, child }: { w: Words; lang: 'en' | 'hi'; child: Home
     router.refresh();
   };
   const plan = child.plan;
+  const from = Math.max(0, plan.nights.findIndex((n) => (plan.tonight ? n.night === plan.tonight.night : !n.done)));
+  const soon = plan.nights.slice(from, from + 3);
+  const nightRow = (n: (typeof plan.nights)[number]) => (
+    <li key={n.night} data-night={n.night} className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-slate ${plan.tonight?.night === n.night ? 'bg-saffron/10 font-semibold' : 'bg-slate/5'}`}>
+      <span className="min-w-0">
+        {fill(w['fam.homePlan.night'], { n: n.night })} · {day(n.date, lang)} · {n.title || '—'}
+      </span>
+      <span className="shrink-0 text-xs font-bold">{n.done ? w['fam.homePlan.done'] : plan.tonight?.night === n.night ? w['fam.homePlan.tonight'] : ''}</span>
+    </li>
+  );
   return (
     <div className="flex flex-col gap-3">
+      {/* Tonight and the next two nights in the open; every night one tap away (2026-12-16). */}
       <ol className="flex flex-col gap-1" data-home-plan-nights>
-        {plan.nights.map((n) => (
-          <li key={n.night} data-night={n.night} className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-slate ${plan.tonight?.night === n.night ? 'bg-saffron/10 font-semibold' : 'bg-slate/5'}`}>
-            <span className="min-w-0">
-              {fill(w['fam.homePlan.night'], { n: n.night })} · {day(n.date, lang)} · {n.title || '—'}
-            </span>
-            <span className="shrink-0 text-xs font-bold">{n.done ? w['fam.homePlan.done'] : plan.tonight?.night === n.night ? w['fam.homePlan.tonight'] : ''}</span>
-          </li>
-        ))}
+        {soon.map(nightRow)}
       </ol>
+      {plan.nights.length > soon.length && (
+        <details data-home-plan-all>
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-ink">{fill(w['fam.homePlan.allNights'], { n: plan.nights.length })}</summary>
+          <ol className="flex flex-col gap-1">{plan.nights.map(nightRow)}</ol>
+        </details>
+      )}
       {plan.note && (
         <div className="rounded-lg bg-off-white px-3 py-2 text-sm text-slate">
           <p className="font-semibold">{w['fam.homePlan.yourNotes']}</p>

@@ -3,7 +3,7 @@ import { classText, fill, type Words } from '@/lib/family/fill';
 import type { ParentWeek } from '@/lib/family/learning';
 import type { Lang } from '@/lib/i18n';
 import { dayNames, type HomeChild } from './ParentHome';
-import { Icon, Meter, Timeline, WeekBars, type MeterColor, type TimelineItem } from './parts';
+import { Icon, Meter, Timeline, WeekBars, childTint, type MeterColor, type TimelineItem } from './parts';
 import { ParentDrawPanel } from '../draw/templates/ParentDrawPanel';
 
 // What opens for one child (C506, design B): the child switcher, the week as bars of answers checked each day, the
@@ -15,12 +15,13 @@ export function ChildSwitcherBar({ w, kids, activeId, onSelect, onAdd }: { w: Wo
   // The bar bleeds to the screen edges inside the page's 16 px gutter; scroll-px keeps the first chip off the edge.
   return (
     <ul aria-label={w['fam.parent.app.chooseChild']} data-parent-switcher className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none]">
-      {kids.map((k) => {
+      {kids.map((k, i) => {
         const on = k.childId === activeId;
+        const c = childTint(i);
         return (
           <li key={k.childId} className="shrink-0 snap-start">
-            <button type="button" aria-pressed={on} data-parent-switch={k.childId} onClick={() => onSelect(k.childId)} className={`fam-press flex min-h-[56px] items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 ${on ? 'bg-emerald text-white' : 'bg-white text-slate ring-1 ring-slate/15'}`}>
-              <span aria-hidden="true" className={`flex h-11 w-11 items-center justify-center rounded-full text-base font-bold ${on ? 'bg-white text-emerald' : 'bg-lesson-lilac text-grape-deep'}`}>
+            <button type="button" aria-pressed={on} data-parent-switch={k.childId} onClick={() => onSelect(k.childId)} className={`fam-press flex min-h-[56px] items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-4 ${on ? `bg-white text-slate ring-2 ${c.ring}` : 'bg-white text-slate ring-1 ring-slate/15'}`}>
+              <span aria-hidden="true" className={`flex h-11 w-11 items-center justify-center rounded-full text-base font-bold ${c.bg} ${c.ink}`}>
                 {k.firstName.slice(0, 1).toUpperCase()}
               </span>
               <span className="text-left">

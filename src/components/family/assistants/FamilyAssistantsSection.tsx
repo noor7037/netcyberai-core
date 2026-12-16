@@ -1,6 +1,7 @@
+import { AssistantLogo } from '@/components/mcp/AssistantLogo';
 import { ASSISTANTS } from '@/lib/mcp/assistant-names';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
-import { fill, type Words } from '@/lib/family/fill';
+import type { Words } from '@/lib/family/fill';
 import { ConnectedGrants, CopyAddress, type FamilyGrantView } from './FamilyAssistantsParts';
 import { Named } from './Named';
 
@@ -37,17 +38,27 @@ export function FamilyAssistantsSection({ w, address, open, grants, names, lang 
               <li>{w['fam.mcp.step2']}</li>
               <li>{w['fam.mcp.step3']}</li>
             </ol>
-            <ul className="flex flex-wrap gap-2">
-              {ASSISTANTS.filter((a) => a.id !== 'mistral').map((a) =>
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {ASSISTANTS.map((a) =>
                 a.status === 'open' && a.href ? (
                   <li key={a.id}>
-                    <a href={a.href} target="_blank" rel="noopener noreferrer" data-mcp-assistant={a.id} data-host className="fam-press inline-flex min-h-[44px] items-center rounded-full border border-slate/40 px-4 text-sm font-bold text-ink">
-                      {a.name}
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" data-mcp-assistant={a.id} className="fam-press flex min-h-[56px] items-center gap-3 rounded-xl bg-white px-3 ring-1 ring-slate/15">
+                      <AssistantLogo id={a.id} className="h-6 w-6 shrink-0" />
+                      <span className="flex min-w-0 flex-1 flex-col" data-host>
+                        <span className="text-base font-bold text-slate">{a.name}</span>
+                        <span className="text-xs text-slate">{a.maker}</span>
+                      </span>
                     </a>
                   </li>
                 ) : (
-                  <li key={a.id} data-mcp-assistant-soon={a.id} data-host className="inline-flex min-h-[44px] items-center rounded-full bg-off-white px-4 text-sm text-slate">
-                    {fill(w['fam.mcp.soon'], { name: a.name })}
+                  <li key={a.id} data-mcp-assistant-soon={a.id} className="flex min-h-[56px] items-center gap-3 rounded-xl bg-off-white px-3">
+                    <AssistantLogo id={a.id} className="h-6 w-6 shrink-0 opacity-60" />
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-base font-bold text-slate" data-host>{a.name}</span>
+                      <span className="text-xs text-slate">
+                        <Named text={w['fam.mcp.soon']} slot="{name}" name={a.maker} />
+                      </span>
+                    </span>
                   </li>
                 )
               )}
