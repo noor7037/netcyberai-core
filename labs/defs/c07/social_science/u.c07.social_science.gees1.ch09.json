@@ -9,7 +9,7 @@
    "n": "9.1",
    "title": "What is government and what are its functions? Legislative, executive and judicial",
    "labs": [
-    "c07-social_science-gees1-ch09-committee"
+    "c07-social_science-gees1-ch09-functions"
    ],
    "why_no_lab": null
   },
@@ -25,7 +25,7 @@
    "n": "9.3",
    "title": "What makes governments different: four questions",
    "labs": [
-    "c07-social_science-gees1-ch09-types"
+    "c07-social_science-gees1-ch09-questions"
    ],
    "why_no_lab": null
   },
@@ -63,198 +63,174 @@
   {
    "id": "c07-social_science-gees1-ch09-committee",
    "topic": "9.2",
-   "template": "scenario",
+   "template": "sort-desk",
    "title": {
-    "en": "Forming the student committee",
-    "hi": "छात्र समिति बनाना"
+    "en": "Build a student committee",
+    "hi": "छात्र समिति बनाओ"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "setting": "school",
-    "role": {
-     "en": "A student of Class 7",
-     "hi": "कक्षा 7 का छात्र"
+    "mode": "order",
+    "kind": "chain",
+    "prompt": {
+     "en": "Tap the steps of forming a student committee, from the first to the last.",
+     "hi": "छात्र समिति बनाने के क़दम पहले से आख़िरी तक छुओ।"
     },
-    "scenes": [
+    "items": [
      {
-      "id": "start",
+      "id": "meet",
       "text": {
-       "en": "Your Head Teacher wants a student committee to help run the school: timetables, sports, lunch and morning assembly. Three ideas are on the table. Which do you support?",
-       "hi": "प्रधानाध्यापिका स्कूल चलाने में मदद के लिए छात्र समिति चाहती हैं: समय-सारणी, खेल, भोजन और प्रातःकालीन सभा। तीन सुझाव हैं। तुम किसका समर्थन करोगे?"
+       "en": "Each class meets to discuss",
+       "hi": "हर क्लास चर्चा के लिए मिलती है"
       },
-      "choices": [
-       {
-        "id": "all",
-        "text": {
-         "en": "Every student joins the committee",
-         "hi": "हर छात्र समिति में शामिल हो"
-        },
-        "next": "work",
-        "good": false,
-        "feedback": {
-         "en": "Fair in spirit, but with hundreds of students it would be impossible to decide or act.",
-         "hi": "भावना ठीक है, पर सैकड़ों छात्रों के साथ फ़ैसले लेना या काम करना असंभव होगा।"
-        }
-       },
-       {
-        "id": "teacher",
-        "text": {
-         "en": "The Head Teacher picks the members",
-         "hi": "प्रधानाध्यापिका सदस्य चुनें"
-        },
-        "next": "work",
-        "good": false,
-        "feedback": {
-         "en": "Many students would have no say. Their needs might not be heard.",
-         "hi": "बहुत-से छात्रों की कोई राय नहीं होगी। उनकी ज़रूरतें सुनी नहीं जाएँगी।"
-        }
-       },
-       {
-        "id": "vote",
-        "text": {
-         "en": "Each class votes for one representative",
-         "hi": "हर कक्षा एक प्रतिनिधि को वोट से चुने"
-        },
-        "next": "work",
-        "good": true,
-        "feedback": {
-         "en": "Yes. Every class has a voice and the committee stays small enough to work. This is the democratic way.",
-         "hi": "हाँ। हर कक्षा की आवाज़ है और समिति इतनी छोटी है कि काम कर सके। यही लोकतांत्रिक तरीका है।"
-        }
-       }
-      ]
+      "why": {
+       "en": "Everyone starts with a voice.",
+       "hi": "शुरुआत में सबकी आवाज़ है।"
+      }
      },
      {
-      "id": "work",
+      "id": "stand",
       "text": {
-       "en": "The committee is formed. Students complain that the lunch queue is chaotic. What should the committee do?",
-       "hi": "समिति बन गई है। छात्र शिकायत करते हैं कि भोजन की कतार अव्यवस्थित है। समिति को क्या करना चाहिए?"
+       "en": "Candidates stand and say what they will do",
+       "hi": "उम्मीदवार खड़े होकर बताते हैं कि क्या करेंगे"
       },
-      "choices": [
-       {
-        "id": "listen",
-        "text": {
-         "en": "Collect views from every class, then make a clear rule",
-         "hi": "हर कक्षा की राय लेकर साफ़ नियम बनाए"
-        },
-        "next": "follow",
-        "good": true,
-        "feedback": {
-         "en": "Right. Representatives carry their class's needs, and the rule can be fair.",
-         "hi": "सही। प्रतिनिधि अपनी कक्षा की ज़रूरतें लाते हैं और नियम न्यायपूर्ण बन सकता है।"
-        }
-       },
-       {
-        "id": "senior",
-        "text": {
-         "en": "Let the oldest student decide alone",
-         "hi": "सबसे बड़ा छात्र अकेले तय करे"
-        },
-        "next": "follow",
-        "good": false,
-        "feedback": {
-         "en": "One person deciding may ignore the younger classes.",
-         "hi": "एक व्यक्ति का फ़ैसला छोटी कक्षाओं की अनदेखी कर सकता है।"
-        }
-       }
-      ]
+      "why": {
+       "en": "There must be real choices before a vote.",
+       "hi": "वोट से पहले असली विकल्प होने चाहिए।"
+      }
      },
      {
-      "id": "follow",
+      "id": "vote",
       "text": {
-       "en": "The rule is made. Now someone must see it works and handle disputes. Who?",
-       "hi": "नियम बन गया। अब किसी को देखना है कि वह चले और झगड़े सुलझाए। कौन?"
+       "en": "Students vote in secret, one vote each",
+       "hi": "छात्र गुप्त रूप से वोट देते हैं, हर एक का एक"
       },
-      "choices": [
-       {
-        "id": "teams",
-        "text": {
-         "en": "Class monitors put the rule into practice, and the Head Teacher settles disputes fairly",
-         "hi": "मॉनिटर नियम लागू करें और प्रधानाध्यापिका झगड़े निष्पक्षता से सुलझाएँ"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Like a government: rules are made, carried out, and disputes are judged. Three functions work together.",
-         "hi": "सरकार की तरह: नियम बनते हैं, लागू होते हैं और विवाद सुलझते हैं। तीन कार्य साथ चलते हैं।"
-        }
-       },
-       {
-        "id": "nobody",
-        "text": {
-         "en": "Nobody; rules will follow themselves",
-         "hi": "कोई नहीं; नियम अपने-आप चलेंगे"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Without anyone carrying them out, rules stay on paper.",
-         "hi": "बिना किसी के लागू किए नियम काग़ज़ पर ही रहते हैं।"
-        }
-       }
-      ]
+      "why": {
+       "en": "A fair vote comes after the candidates are known.",
+       "hi": "उम्मीदवार तय होने के बाद निष्पक्ष वोट होता है।"
+      }
+     },
+     {
+      "id": "chosen",
+      "text": {
+       "en": "Each class gets one representative",
+       "hi": "हर क्लास को एक प्रतिनिधि मिलता है"
+      },
+      "why": {
+       "en": "The vote decides who represents the class.",
+       "hi": "वोट तय करता है कि क्लास का प्रतिनिधि कौन है।"
+      }
+     },
+     {
+      "id": "decide",
+      "text": {
+       "en": "The committee meets and decides a rule",
+       "hi": "समिति मिलकर एक नियम तय करती है"
+      },
+      "why": {
+       "en": "Only chosen representatives can sit on the committee.",
+       "hi": "सिर्फ़ चुने हुए प्रतिनिधि समिति में बैठ सकते हैं।"
+      }
+     },
+     {
+      "id": "report",
+      "text": {
+       "en": "Representatives report back to their classes",
+       "hi": "प्रतिनिधि अपनी क्लास को वापस बताते हैं"
+      },
+      "why": {
+       "en": "Reporting back keeps representatives accountable.",
+       "hi": "वापस बताने से प्रतिनिधि जवाबदेह रहते हैं।"
+      }
      }
     ]
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "item:meet",
+     "expect": "next:meet",
+     "say": {
+      "en": "Every class first meets to talk. Tap that step.",
+      "hi": "हर क्लास पहले बात करने के लिए मिलती है। वो क़दम छुओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which way of forming a committee gives every class a voice and keeps it small?",
-      "hi": "समिति बनाने का कौन-सा तरीक़ा हर कक्षा को आवाज़ देता है और उसे छोटा भी रखता है?"
+      "en": "Before anyone votes, what must happen?",
+      "hi": "किसी के वोट देने से पहले क्या होना चाहिए?"
      },
      "options": [
       {
-       "id": "elect",
-       "en": "Classes elect representatives",
-       "hi": "कक्षाएँ प्रतिनिधि चुनें"
+       "id": "stand",
+       "en": "Candidates stand",
+       "hi": "उम्मीदवार खड़े हों"
       },
       {
-       "id": "all",
-       "en": "Everyone joins",
-       "hi": "सब शामिल हों"
+       "id": "decide",
+       "en": "The committee decides",
+       "hi": "समिति फ़ैसला करे"
       },
       {
-       "id": "pick",
-       "en": "One person picks",
-       "hi": "एक व्यक्ति चुने"
+       "id": "report",
+       "en": "Results are reported",
+       "hi": "नतीजे बताए जाएँ"
       }
      ],
-     "answer": "elect"
+     "answer": "stand"
     },
     {
      "kind": "do",
-     "target": "choice:start:vote",
-     "expect": "chose:vote",
+     "target": "item:stand",
+     "expect": "next:stand",
      "say": {
-      "en": "Choose the idea that lets every class elect a representative.",
-      "hi": "वह सुझाव चुनो जिसमें हर कक्षा प्रतिनिधि चुनती है।"
+      "en": "Candidates stand and explain their ideas. Tap it.",
+      "hi": "उम्मीदवार खड़े होकर अपने विचार बताते हैं। इसे छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:work:listen",
-     "expect": "chose:listen",
+     "target": "item:vote",
+     "expect": "next:vote",
      "say": {
-      "en": "Decide how the committee will solve the lunch queue.",
-      "hi": "तय करो कि समिति भोजन की कतार की समस्या कैसे सुलझाएगी।"
+      "en": "Now the class votes in secret. Tap it.",
+      "hi": "अब क्लास गुप्त रूप से वोट देती है। इसे छुओ।"
      }
     },
     {
      "kind": "do",
-     "target": "choice:follow:teams",
-     "expect": "ended:good",
+     "target": "item:chosen",
+     "expect": "next:chosen",
      "say": {
-      "en": "Finish by choosing who carries out the rule and settles disputes.",
-      "hi": "अंत में चुनो कि नियम कौन लागू करेगा और विवाद कौन सुलझाएगा।"
+      "en": "The vote gives each class a representative. Tap it.",
+      "hi": "वोट से हर क्लास को प्रतिनिधि मिलता है। इसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:decide",
+     "expect": "next:decide",
+     "say": {
+      "en": "The representatives meet as a committee and decide. Tap it.",
+      "hi": "प्रतिनिधि समिति के रूप में मिलकर फ़ैसला करते हैं। इसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:report",
+     "expect": "ordered",
+     "say": {
+      "en": "Last, representatives report back to their classes. Tap it to finish the chain.",
+      "hi": "आख़िर में प्रतिनिधि अपनी क्लास को बताते हैं। कड़ी पूरी करने के लिए इसे छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A school committee is like a small government. People choose representatives, who make rules. The rules must be carried out and disputes must be settled fairly. In a country, making rules is the legislative function, carrying them out is the executive function and settling disputes is the judicial function.",
-      "hi": "स्कूल की समिति एक छोटी सरकार जैसी है। लोग प्रतिनिधि चुनते हैं जो नियम बनाते हैं। नियमों को लागू करना और झगड़ों को न्यायपूर्वक सुलझाना होता है। देश में नियम बनाना विधायी कार्य है, उन्हें लागू करना कार्यपालिका का कार्य और विवाद सुलझाना न्यायिक कार्य है।"
+      "en": "This is representative democracy: everyone votes, a few are chosen, the chosen decide, and then they answer to the people again. A country works the same way.",
+      "hi": "यही प्रतिनिधि लोकतंत्र है: सब वोट देते हैं, कुछ चुने जाते हैं, चुने हुए फ़ैसला करते हैं, और फिर वो लोगों को जवाब देते हैं। देश भी ऐसे ही चलता है।"
      }
     },
     {
@@ -262,47 +238,83 @@
      "items": [
       {
        "q": {
-        "en": "What is the legislative function of a government?",
-        "hi": "सरकार का विधायी कार्य क्या है?"
+        "en": "Why do representatives report back to their classes?",
+        "hi": "प्रतिनिधि अपनी क्लास को वापस क्यों बताते हैं?"
        },
        "options": [
         {
-         "en": "Making the rules and laws",
-         "hi": "नियम और क़ानून बनाना"
+         "en": "To stay accountable to the students",
+         "hi": "छात्रों के प्रति जवाबदेह रहने के लिए"
         },
         {
-         "en": "Carrying out the laws",
-         "hi": "क़ानूनों को लागू करना"
+         "en": "To choose a new head teacher",
+         "hi": "नई हेड टीचर चुनने के लिए"
         },
         {
-         "en": "Settling disputes",
-         "hi": "विवाद सुलझाना"
+         "en": "To cancel the vote",
+         "hi": "वोट रद्द करने के लिए"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The legislature creates the rules and laws of the country.",
-        "hi": "विधायिका देश के नियम और क़ानून बनाती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Carrying out laws is the executive function.",
-         "hi": "क़ानून लागू करना कार्यपालिका का कार्य है।"
+         "en": "Not their job.",
+         "hi": "ये उनका काम नहीं।"
         },
         {
-         "en": "Settling disputes is the judicial function.",
-         "hi": "विवाद सुलझाना न्यायिक कार्य है।"
+         "en": "The vote stands.",
+         "hi": "वोट बना रहता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Reporting back lets students judge their representative, and choose again next time.",
+        "hi": "वापस बताने से छात्र अपने प्रतिनिधि को परख सकते हैं, और अगली बार फिर चुन सकते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why does the school not put all 900 students on the committee?",
+        "hi": "स्कूल सभी 900 छात्रों को समिति में क्यों नहीं रखता?"
+       },
+       "options": [
+        {
+         "en": "A group that large cannot meet and decide",
+         "hi": "इतना बड़ा समूह मिलकर फ़ैसला नहीं कर सकता"
+        },
+        {
+         "en": "Students do not want a say",
+         "hi": "छात्रों को अपनी बात नहीं चाहिए"
+        },
+        {
+         "en": "Voting is not allowed",
+         "hi": "वोटिंग की इजाज़त नहीं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "They do; representatives carry it.",
+         "hi": "चाहिए; प्रतिनिधि उसे रखते हैं।"
+        },
+        {
+         "en": "Voting is how they choose.",
+         "hi": "वोट से ही वो चुनते हैं।"
+        }
+       ],
+       "why": {
+        "en": "Representatives keep the committee small enough to work while every student still has a say.",
+        "hi": "प्रतिनिधियों से समिति काम करने लायक़ छोटी रहती है और हर छात्र की बात फिर भी पहुँचती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "How are class monitors chosen in your school? Is it democratic? How could it be made fairer?",
-      "hi": "तुम्हारे स्कूल में मॉनिटर कैसे चुने जाते हैं? क्या यह लोकतांत्रिक है? इसे और न्यायपूर्ण कैसे बना सकते हैं?"
+      "en": "Start again and try putting the steps in a wrong order. Notice which step can never come before the vote.",
+      "hi": "फिर से शुरू करो और क़दमों को ग़लत क्रम में लगाने की कोशिश करो। देखो कौन-सा क़दम वोट से पहले कभी नहीं आ सकता।"
      }
     }
    ]
@@ -310,14 +322,19 @@
   {
    "id": "c07-social_science-gees1-ch09-types",
    "topic": "9.6",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
-    "en": "Which type of government?",
-    "hi": "कौन-सी शासन प्रणाली?"
+    "en": "Who holds power here?",
+    "hi": "यहाँ ताक़त किसके पास है?"
    },
    "minutes": 7,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Read how a land is ruled. Tap the type of government it describes.",
+     "hi": "पढ़ो कि कोई देश कैसे चलता है। सरकार का वो प्रकार छुओ जिसके बारे में ये है।"
+    },
     "bins": [
      {
       "id": "democracy",
@@ -351,7 +368,7 @@
       "id": "oligarchy",
       "label": {
        "en": "Oligarchy",
-       "hi": "अल्पतंत्र"
+       "hi": "कुलीनतंत्र"
       }
      }
     ],
@@ -359,121 +376,121 @@
      {
       "id": "vote",
       "text": {
-       "en": "People elect their representatives",
-       "hi": "लोग अपने प्रतिनिधि चुनते हैं"
+       "en": "Every adult votes to elect representatives",
+       "hi": "हर वयस्क वोट देकर प्रतिनिधि चुनता है"
       },
       "bin": "democracy",
       "why": {
-       "en": "Rule of the people through elections is democracy.",
-       "hi": "चुनाव द्वारा जनता का शासन लोकतंत्र है।"
+       "en": "Rule by the people through elections is democracy.",
+       "hi": "चुनावों के ज़रिए जनता का राज लोकतंत्र है।"
       }
      },
      {
-      "id": "suffrage",
+      "id": "crown",
       "text": {
-       "en": "Every adult citizen can vote",
-       "hi": "हर वयस्क नागरिक वोट दे सकता है"
+       "en": "A queen rules because her father was king",
+       "hi": "एक रानी इसलिए राज करती है क्योंकि उसके पिता राजा थे"
+      },
+      "bin": "monarchy",
+      "why": {
+       "en": "Power passed down a royal family is monarchy.",
+       "hi": "शाही परिवार में आगे जाने वाली ताक़त राजतंत्र है।"
+      }
+     },
+     {
+      "id": "coup",
+      "text": {
+       "en": "One man seized power and bans all criticism",
+       "hi": "एक आदमी ने ताक़त छीन ली और हर आलोचना पर रोक लगा दी"
+      },
+      "bin": "dictator",
+      "why": {
+       "en": "One ruler without limits, by force, is a dictatorship.",
+       "hi": "ज़ोर से आया, बिना सीमा का एक शासक तानाशाही है।"
+      }
+     },
+     {
+      "id": "pope",
+      "text": {
+       "en": "The Pope is head of state in Vatican City",
+       "hi": "वेटिकन सिटी में पोप देश के प्रमुख हैं"
+      },
+      "bin": "theocracy",
+      "why": {
+       "en": "A religious leader heads the state, so it is a theocracy.",
+       "hi": "एक धार्मिक नेता राज्य के प्रमुख हैं, तो ये धर्मतंत्र है।"
+      }
+     },
+     {
+      "id": "rich",
+      "text": {
+       "en": "Five rich families decide everything in secret",
+       "hi": "पाँच अमीर परिवार चुपके से सब तय करते हैं"
+      },
+      "bin": "oligarchy",
+      "why": {
+       "en": "Rule by a powerful few is oligarchy.",
+       "hi": "कुछ ताक़तवर लोगों का राज कुलीनतंत्र है।"
+      }
+     },
+     {
+      "id": "equal",
+      "text": {
+       "en": "Each citizen's vote counts the same, and leaders can be voted out",
+       "hi": "हर नागरिक का वोट बराबर गिना जाता है, और नेताओं को वोट से हटाया जा सकता है"
       },
       "bin": "democracy",
       "why": {
-       "en": "Universal adult franchise is a basic principle of democracy.",
-       "hi": "सार्वभौमिक वयस्क मताधिकार लोकतंत्र का मूल सिद्धांत है।"
+       "en": "Equal votes and peaceful change are marks of democracy.",
+       "hi": "बराबर वोट और शांति से बदलाव लोकतंत्र की पहचान हैं।"
       }
      },
      {
-      "id": "inherit",
+      "id": "heir",
       "text": {
-       "en": "The ruler inherits the position from the family",
-       "hi": "शासक परिवार से पद पाता है"
+       "en": "The eldest child of the ruler will rule next",
+       "hi": "शासक का सबसे बड़ा बच्चा आगे राज करेगा"
       },
       "bin": "monarchy",
       "why": {
-       "en": "A monarch is usually followed by a family member.",
-       "hi": "राजा के बाद आमतौर पर परिवार का सदस्य आता है।"
+       "en": "Inheriting the throne is monarchy.",
+       "hi": "गद्दी विरासत में पाना राजतंत्र है।"
       }
      },
      {
-      "id": "uk",
+      "id": "noelect",
       "text": {
-       "en": "A king with little power; parliament makes laws",
-       "hi": "राजा के पास कम शक्ति; संसद क़ानून बनाती है"
-      },
-      "bin": "monarchy",
-      "why": {
-       "en": "This is a constitutional monarchy, as in the United Kingdom.",
-       "hi": "यह संवैधानिक राजतंत्र है, जैसा ब्रिटेन में है।"
-      }
-     },
-     {
-      "id": "absolute",
-      "text": {
-       "en": "One person holds all power, with no limits",
-       "hi": "एक व्यक्ति के पास असीमित सारी शक्ति"
+       "en": "No elections are held, and the ruler cannot be removed by the people",
+       "hi": "कोई चुनाव नहीं होता, और लोग शासक को नहीं हटा सकते"
       },
       "bin": "dictator",
       "why": {
-       "en": "A dictator is not limited by any constitution or law.",
-       "hi": "तानाशाह पर कोई संविधान या क़ानून रोक नहीं लगाता।"
+       "en": "A ruler the people cannot remove, with no free elections, is a dictator.",
+       "hi": "जिस शासक को लोग न हटा सकें, बिना आज़ाद चुनाव के, वो तानाशाह है।"
       }
      },
      {
-      "id": "control",
+      "id": "law",
       "text": {
-       "en": "Government controls hair, clothes and the internet",
-       "hi": "सरकार बाल, कपड़े और इंटरनेट पर नियंत्रण रखती है"
-      },
-      "bin": "dictator",
-      "why": {
-       "en": "Control of daily life is a sign of a dictatorship.",
-       "hi": "दैनिक जीवन पर नियंत्रण तानाशाही का लक्षण है।"
-      }
-     },
-     {
-      "id": "clergy",
-      "text": {
-       "en": "Religious leaders and religious rules govern",
-       "hi": "धार्मिक नेता और धार्मिक नियम शासन करते हैं"
+       "en": "Religious leaders govern by religious law",
+       "hi": "धार्मिक नेता धार्मिक क़ानून से राज करते हैं"
       },
       "bin": "theocracy",
       "why": {
-       "en": "A theocracy is ruled by the rules of religion and its leaders.",
-       "hi": "धर्मतंत्र धर्म के नियमों और उसके नेताओं से चलता है।"
+       "en": "That is the meaning of theocracy.",
+       "hi": "धर्मतंत्र का यही मतलब है।"
       }
      },
      {
-      "id": "supreme",
+      "id": "nobles",
       "text": {
-       "en": "A supreme leader chosen by clerics for life",
-       "hi": "धर्मगुरुओं द्वारा चुना आजीवन सर्वोच्च नेता"
-      },
-      "bin": "theocracy",
-      "why": {
-       "en": "One example is Iran, which mixes theocratic and democratic elements.",
-       "hi": "एक उदाहरण ईरान है, जिसमें धर्मतंत्र और लोकतंत्र दोनों के तत्त्व हैं।"
-      }
-     },
-     {
-      "id": "few",
-      "text": {
-       "en": "A few wealthy families make all key decisions",
-       "hi": "कुछ धनी परिवार सारे मुख्य फ़ैसले लेते हैं"
+       "en": "Only a small council of nobles may make decisions",
+       "hi": "सिर्फ़ सरदारों की एक छोटी परिषद फ़ैसले ले सकती है"
       },
       "bin": "oligarchy",
       "why": {
-       "en": "Oligarchy means rule by a few powerful people.",
-       "hi": "अल्पतंत्र का अर्थ है कुछ शक्तिशाली लोगों का शासन।"
-      }
-     },
-     {
-      "id": "aristo",
-      "text": {
-       "en": "Some ancient Greek cities ruled by noble families",
-       "hi": "प्राचीन यूनान के कुछ नगर कुलीन परिवारों से चलते थे"
-      },
-      "bin": "oligarchy",
-      "why": {
-       "en": "Aristocratic families ruled as oligarchies in some Greek places.",
-       "hi": "यूनान की कुछ जगहों में कुलीन परिवारों का अल्पतंत्र चलता था।"
+       "en": "A small powerful group ruling is oligarchy.",
+       "hi": "एक छोटे ताक़तवर समूह का राज कुलीनतंत्र है।"
       }
      }
     ]
@@ -481,18 +498,27 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:vote",
-     "expect": "placed:vote",
+     "target": "bin:democracy",
+     "expect": "filed:vote",
      "say": {
-      "en": "Tap the card about electing representatives and choose its group.",
-      "hi": "प्रतिनिधि चुनने वाला कार्ड चुनो और उसका समूह चुनो।"
+      "en": "Every adult votes for representatives. File it under democracy.",
+      "hi": "हर वयस्क प्रतिनिधियों को वोट देता है। इसे लोकतंत्र में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:monarchy",
+     "expect": "filed:crown",
+     "say": {
+      "en": "Power passed from father to daughter is monarchy. File it.",
+      "hi": "पिता से बेटी को आई ताक़त राजतंत्र है। इसे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In which type does a single person have unlimited power?",
-      "hi": "किस प्रणाली में एक व्यक्ति के पास असीमित शक्ति होती है?"
+      "en": "Next: one man seized power and bans criticism. Which type?",
+      "hi": "अगला: एक आदमी ने ताक़त छीन ली और आलोचना पर रोक लगा दी। कौन-सा प्रकार?"
      },
      "options": [
       {
@@ -506,36 +532,45 @@
        "hi": "लोकतंत्र"
       },
       {
-       "id": "monarchy",
-       "en": "Constitutional monarchy",
-       "hi": "संवैधानिक राजतंत्र"
+       "id": "theocracy",
+       "en": "Theocracy",
+       "hi": "धर्मतंत्र"
       }
      ],
      "answer": "dictator"
     },
     {
      "kind": "do",
-     "target": "card:absolute",
-     "expect": "placed:absolute",
+     "target": "bin:dictator",
+     "expect": "filed:coup",
      "say": {
-      "en": "Place the unlimited power card.",
-      "hi": "असीमित शक्ति वाला कार्ड रखो।"
+      "en": "One ruler, power by force, no criticism: file it under dictatorship.",
+      "hi": "एक शासक, ज़ोर से ताक़त, कोई आलोचना नहीं: इसे तानाशाही में रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:theocracy",
+     "expect": "filed:pope",
      "say": {
-      "en": "Place all the other cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "A religious leader heads Vatican City. File it under theocracy.",
+      "hi": "एक धार्मिक नेता वेटिकन सिटी के प्रमुख हैं। इसे धर्मतंत्र में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:oligarchy",
+     "expect": "filed:rich",
+     "say": {
+      "en": "A few rich families rule. File it under oligarchy.",
+      "hi": "कुछ अमीर परिवार राज करते हैं। इसे कुलीनतंत्र में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Governments can be told apart by four questions: who gives them authority, how they are formed, what their parts do and what goals they work for. In a democracy the people are the source of power. In a monarchy a family rules. In a dictatorship one person or a small group has unlimited power. In a theocracy religion rules, and in an oligarchy a few powerful people decide.",
-      "hi": "चार प्रश्नों से सरकारों का अंतर पहचाना जा सकता है: उन्हें अधिकार कौन देता है, वे कैसे बनती हैं, उनके अंग क्या करते हैं और वे किन लक्ष्यों के लिए काम करती हैं। लोकतंत्र में जनता शक्ति का स्रोत है। राजतंत्र में परिवार शासन करता है। तानाशाही में एक व्यक्ति या छोटे समूह के पास असीमित शक्ति है। धर्मतंत्र में धर्म का शासन है और अल्पतंत्र में कुछ शक्तिशाली लोग फ़ैसले करते हैं।"
+      "en": "The five types differ in who holds power: the people, a royal family, one ruler, religious leaders or a powerful few. Asking who rules and how they got power sorts any government.",
+      "hi": "पाँचों प्रकार इस बात में अलग हैं कि ताक़त किसके पास है: जनता, शाही परिवार, एक शासक, धार्मिक नेता या कुछ ताक़तवर लोग। कौन राज करता है और ताक़त कैसे मिली, ये पूछकर कोई भी सरकार छाँटी जा सकती है।"
      }
     },
     {
@@ -543,83 +578,83 @@
      "items": [
       {
        "q": {
-        "en": "In which type of government are the people the source of authority?",
-        "hi": "किस शासन प्रणाली में जनता अधिकार का स्रोत है?"
+        "en": "A small council of nobles makes all decisions. Which type?",
+        "hi": "सरदारों की एक छोटी परिषद सारे फ़ैसले करती है। कौन-सा प्रकार?"
        },
        "options": [
+        {
+         "en": "Oligarchy",
+         "hi": "कुलीनतंत्र"
+        },
         {
          "en": "Democracy",
          "hi": "लोकतंत्र"
         },
         {
-         "en": "Oligarchy",
-         "hi": "अल्पतंत्र"
-        },
-        {
-         "en": "Dictatorship",
-         "hi": "तानाशाही"
+         "en": "Theocracy",
+         "hi": "धर्मतंत्र"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Democracy means rule of the people.",
-        "hi": "लोकतंत्र का अर्थ है जनता का शासन।"
-       },
        "wrong": [
         "",
         {
-         "en": "In an oligarchy a small group decides.",
-         "hi": "अल्पतंत्र में छोटा समूह फ़ैसला करता है।"
+         "en": "Most people have no say.",
+         "hi": "ज़्यादातर लोगों की कोई राय नहीं।"
         },
         {
-         "en": "In a dictatorship one person or group holds the power.",
-         "hi": "तानाशाही में एक व्यक्ति या समूह के पास शक्ति होती है।"
+         "en": "They are nobles, not religious leaders.",
+         "hi": "वो सरदार हैं, धार्मिक नेता नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rule by a powerful few is oligarchy.",
+        "hi": "कुछ ताक़तवर लोगों का राज कुलीनतंत्र है।"
+       }
       },
       {
        "q": {
-        "en": "What is a constitutional monarchy?",
-        "hi": "संवैधानिक राजतंत्र क्या है?"
+        "en": "In a constitutional monarchy like Japan, who makes the laws?",
+        "hi": "जापान जैसे संवैधानिक राजतंत्र में क़ानून कौन बनाता है?"
        },
        "options": [
         {
-         "en": "A king or queen with limited power while parliament governs",
-         "hi": "राजा या रानी की सीमित शक्ति, जबकि संसद शासन करती है"
+         "en": "The emperor alone",
+         "hi": "सिर्फ़ सम्राट"
         },
         {
-         "en": "A ruler with unlimited power",
-         "hi": "असीमित शक्ति वाला शासक"
+         "en": "An elected parliament",
+         "hi": "चुनी हुई संसद"
         },
         {
-         "en": "A government run by priests",
-         "hi": "पुरोहितों द्वारा चलाई जाने वाली सरकार"
+         "en": "Religious leaders",
+         "hi": "धार्मिक नेता"
         }
        ],
-       "answer": 0,
-       "why": {
-        "en": "In the UK the king has nominal power; elected parliament makes laws and the prime minister runs the executive.",
-        "hi": "ब्रिटेन में राजा के पास नाममात्र की शक्ति है; निर्वाचित संसद क़ानून बनाती है और प्रधानमंत्री कार्यपालिका चलाता है।"
-       },
+       "answer": 1,
        "wrong": [
+        {
+         "en": "The emperor's role is ceremonial.",
+         "hi": "सम्राट की भूमिका रस्मी है।"
+        },
         "",
         {
-         "en": "Unlimited power describes an absolute monarchy.",
-         "hi": "असीमित शक्ति निरंकुश राजतंत्र में होती है।"
-        },
-        {
-         "en": "A government run by religious leaders is a theocracy.",
-         "hi": "धार्मिक नेताओं की सरकार धर्मतंत्र है।"
+         "en": "Japan is not a theocracy.",
+         "hi": "जापान धर्मतंत्र नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "A constitutional monarchy keeps a monarch, but an elected parliament governs.",
+        "hi": "संवैधानिक राजतंत्र में राजा रहता है, पर सरकार चुनी हुई संसद चलाती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Why do you think more than half of the world's countries chose democracy? Discuss in pairs.",
-      "hi": "तुम्हारे विचार में दुनिया के आधे से अधिक देशों ने लोकतंत्र क्यों चुना? जोड़ियों में चर्चा करो।"
+      "en": "Sort the rest yourself. Then think: which card would change if a constitution limited the ruler and people could vote?",
+      "hi": "बाक़ी ख़ुद छाँटो। फिर सोचो: अगर संविधान शासक को सीमित करे और लोग वोट दे सकें, तो कौन-सा कार्ड बदलेगा?"
      }
     }
    ]
@@ -627,7 +662,7 @@
   {
    "id": "c07-social_science-gees1-ch09-forms",
    "topic": "9.4",
-   "template": "sort",
+   "template": "sort-desk",
    "title": {
     "en": "Parliamentary or presidential?",
     "hi": "संसदीय या अध्यक्षीय?"
@@ -635,6 +670,11 @@
    "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Tap the system each feature belongs to.",
+     "hi": "हर बात किस व्यवस्था की है, वो छुओ।"
+    },
     "bins": [
      {
       "id": "parl",
@@ -647,7 +687,7 @@
       "id": "pres",
       "label": {
        "en": "Presidential (like the USA)",
-       "hi": "अध्यक्षीय (जैसे अमेरिका)"
+       "hi": "अध्यक्षीय (जैसे USA)"
       }
      }
     ],
@@ -655,97 +695,97 @@
      {
       "id": "pm",
       "text": {
-       "en": "Prime minister and ministers are also MPs",
-       "hi": "प्रधानमंत्री और मंत्री भी सांसद होते हैं"
+       "en": "The Prime Minister and ministers are also members of Parliament",
+       "hi": "प्रधानमंत्री और मंत्री संसद के सदस्य भी होते हैं"
       },
       "bin": "parl",
       "why": {
-       "en": "The executive is part of the legislature in a parliamentary system.",
-       "hi": "संसदीय प्रणाली में कार्यपालिका विधायिका का भाग होती है।"
-      }
-     },
-     {
-      "id": "confidence",
-      "text": {
-       "en": "Ministers stay while the Lok Sabha trusts them",
-       "hi": "जब तक लोकसभा का विश्वास हो मंत्री पद पर रहते हैं"
-      },
-      "bin": "parl",
-      "why": {
-       "en": "The council of ministers needs the confidence of the Lok Sabha.",
-       "hi": "मंत्रिपरिषद को लोकसभा का विश्वास चाहिए।"
-      }
-     },
-     {
-      "id": "electleg",
-      "text": {
-       "en": "People elect the legislature, not the executive",
-       "hi": "जनता विधायिका चुनती है, कार्यपालिका नहीं"
-      },
-      "bin": "parl",
-      "why": {
-       "en": "Ministers are chosen from among the elected members.",
-       "hi": "मंत्री निर्वाचित सदस्यों में से चुने जाते हैं।"
-      }
-     },
-     {
-      "id": "india",
-      "text": {
-       "en": "India has this system",
-       "hi": "भारत में यह प्रणाली है"
-      },
-      "bin": "parl",
-      "why": {
-       "en": "India is a parliamentary democracy.",
-       "hi": "भारत संसदीय लोकतंत्र है।"
+       "en": "In a parliamentary system the executive comes from the legislature.",
+       "hi": "संसदीय व्यवस्था में कार्यपालिका विधायिका से आती है।"
       }
      },
      {
       "id": "presvote",
       "text": {
-       "en": "People elect the president",
-       "hi": "जनता राष्ट्रपति को चुनती है"
+       "en": "People vote for the head of the executive separately",
+       "hi": "लोग कार्यपालिका के प्रमुख को अलग से वोट देते हैं"
       },
       "bin": "pres",
       "why": {
-       "en": "In a presidential system the people choose the head of the executive.",
-       "hi": "अध्यक्षीय प्रणाली में जनता कार्यपालिका के प्रमुख को चुनती है।"
+       "en": "In a presidential system the people elect the President directly.",
+       "hi": "अध्यक्षीय व्यवस्था में लोग राष्ट्रपति को सीधे चुनते हैं।"
       }
      },
      {
-      "id": "noconf",
+      "id": "trust",
       "text": {
-       "en": "The president does not need the legislature's confidence",
-       "hi": "राष्ट्रपति को विधायिका के विश्वास की ज़रूरत नहीं"
+       "en": "Ministers stay in office only while the Lok Sabha trusts them",
+       "hi": "मंत्री तभी तक पद पर रहते हैं जब तक लोकसभा उन पर भरोसा करे"
       },
-      "bin": "pres",
+      "bin": "parl",
       "why": {
-       "en": "The president serves a term regardless of day-to-day votes in the legislature.",
-       "hi": "राष्ट्रपति विधायिका के दैनिक मतों से परे अपना कार्यकाल पूरा करता है।"
+       "en": "The council of ministers needs the trust of the lower house.",
+       "hi": "मंत्रिपरिषद को निचले सदन का भरोसा चाहिए।"
       }
      },
      {
-      "id": "separate",
+      "id": "fixed",
       "text": {
-       "en": "The executive works independently of the legislature",
-       "hi": "कार्यपालिका विधायिका से स्वतंत्र काम करती है"
+       "en": "The leader serves a fixed term of four years",
+       "hi": "नेता चार साल का तय कार्यकाल पूरा करता है"
       },
       "bin": "pres",
       "why": {
-       "en": "The executive and legislature are separate.",
-       "hi": "कार्यपालिका और विधायिका अलग हैं।"
+       "en": "A US President serves a fixed four-year term.",
+       "hi": "US राष्ट्रपति का चार साल का तय कार्यकाल होता है।"
+      }
+     },
+     {
+      "id": "majority",
+      "text": {
+       "en": "The leader of the majority party becomes the head of government",
+       "hi": "बहुमत वाली पार्टी का नेता सरकार का प्रमुख बनता है"
+      },
+      "bin": "parl",
+      "why": {
+       "en": "That is how a Prime Minister is chosen.",
+       "hi": "प्रधानमंत्री ऐसे ही चुना जाता है।"
+      }
+     },
+     {
+      "id": "notmember",
+      "text": {
+       "en": "The head of the executive does not sit in the legislature",
+       "hi": "कार्यपालिका का प्रमुख विधायिका में नहीं बैठता"
+      },
+      "bin": "pres",
+      "why": {
+       "en": "The US President is not a member of Congress.",
+       "hi": "US राष्ट्रपति कांग्रेस के सदस्य नहीं होते।"
+      }
+     },
+     {
+      "id": "uk",
+      "text": {
+       "en": "India, the UK and Japan use this system",
+       "hi": "भारत, UK और जापान यही व्यवस्था अपनाते हैं"
+      },
+      "bin": "parl",
+      "why": {
+       "en": "All three are parliamentary democracies.",
+       "hi": "तीनों संसदीय लोकतंत्र हैं।"
       }
      },
      {
       "id": "usa",
       "text": {
-       "en": "The United States has this system",
-       "hi": "संयुक्त राज्य अमेरिका में यह प्रणाली है"
+       "en": "The USA and Brazil use this system",
+       "hi": "USA और ब्राज़ील यही व्यवस्था अपनाते हैं"
       },
       "bin": "pres",
       "why": {
-       "en": "The USA has a presidential democracy.",
-       "hi": "अमेरिका में अध्यक्षीय लोकतंत्र है।"
+       "en": "Both are presidential democracies.",
+       "hi": "दोनों अध्यक्षीय लोकतंत्र हैं।"
       }
      }
     ]
@@ -753,61 +793,56 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:pm",
-     "expect": "placed:pm",
+     "target": "bin:parl",
+     "expect": "filed:pm",
      "say": {
-      "en": "Tap the card about the prime minister being an MP and choose its group.",
-      "hi": "प्रधानमंत्री के सांसद होने वाला कार्ड चुनो और उसका समूह चुनो।"
+      "en": "In India, the PM and ministers sit in Parliament. File this under parliamentary.",
+      "hi": "भारत में PM और मंत्री संसद में बैठते हैं। इसे संसदीय में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Who elects the president in a presidential democracy?",
-      "hi": "अध्यक्षीय लोकतंत्र में राष्ट्रपति को कौन चुनता है?"
+      "en": "Next: people vote for the head of the executive separately. Which system?",
+      "hi": "अगला: लोग कार्यपालिका के प्रमुख को अलग से वोट देते हैं। कौन-सी व्यवस्था?"
      },
      "options": [
       {
-       "id": "people",
-       "en": "The people",
-       "hi": "जनता"
+       "id": "pres",
+       "en": "Presidential",
+       "hi": "अध्यक्षीय"
       },
       {
-       "id": "court",
-       "en": "The courts",
-       "hi": "न्यायालय"
-      },
-      {
-       "id": "king",
-       "en": "A king",
-       "hi": "राजा"
+       "id": "parl",
+       "en": "Parliamentary",
+       "hi": "संसदीय"
       }
      ],
-     "answer": "people"
+     "answer": "pres"
     },
     {
      "kind": "do",
-     "target": "card:presvote",
-     "expect": "placed:presvote",
+     "target": "bin:pres",
+     "expect": "filed:presvote",
      "say": {
-      "en": "Place the card about the people electing the president.",
-      "hi": "जनता द्वारा राष्ट्रपति चुनने वाला कार्ड रखो।"
+      "en": "A separately elected President is the mark of a presidential system. File it.",
+      "hi": "अलग से चुने गए राष्ट्रपति अध्यक्षीय व्यवस्था की पहचान हैं। इसे रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "bin:parl",
+     "expect": "filed:trust",
      "say": {
-      "en": "Place all the remaining cards and press Check.",
-      "hi": "बाकी सब कार्ड रखो और जाँचो दबाओ।"
+      "en": "Needing the Lok Sabha's trust is parliamentary. File it.",
+      "hi": "लोकसभा का भरोसा चाहिए होना संसदीय है। इसे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "There are two main forms of representative democracy. In a parliamentary democracy like India's, people elect the legislature and the ministers come from it; they stay in office while they have its confidence. In a presidential democracy, the president is elected by the people and the executive works separately from the legislature. In every case the three organs should work independently.",
-      "hi": "प्रतिनिधिक लोकतंत्र के दो मुख्य रूप हैं। भारत जैसे संसदीय लोकतंत्र में जनता विधायिका चुनती है और मंत्री उसी में से आते हैं; वे विधायिका का विश्वास रहने तक पद पर रहते हैं। अध्यक्षीय लोकतंत्र में राष्ट्रपति जनता द्वारा चुना जाता है और कार्यपालिका विधायिका से अलग काम करती है। हर रूप में तीनों अंगों को स्वतंत्र रूप से काम करना चाहिए।"
+      "en": "Both systems are democracies. The difference is how the head of government is chosen: from the majority in parliament, or by a separate vote of the people.",
+      "hi": "दोनों व्यवस्थाएँ लोकतंत्र हैं। फ़र्क़ ये है कि सरकार का प्रमुख कैसे चुना जाता है: संसद के बहुमत से, या लोगों के अलग वोट से।"
      }
     },
     {
@@ -815,47 +850,83 @@
      "items": [
       {
        "q": {
-        "en": "In which system do the prime minister and ministers sit in the legislature?",
-        "hi": "किस प्रणाली में प्रधानमंत्री और मंत्री विधायिका में बैठते हैं?"
+        "en": "In India, the head of the government is...",
+        "hi": "भारत में सरकार के प्रमुख हैं..."
        },
        "options": [
         {
-         "en": "Parliamentary",
-         "hi": "संसदीय"
+         "en": "the Prime Minister",
+         "hi": "प्रधानमंत्री"
         },
         {
-         "en": "Presidential",
-         "hi": "अध्यक्षीय"
+         "en": "the Chief Justice",
+         "hi": "मुख्य न्यायाधीश"
         },
         {
-         "en": "Neither",
-         "hi": "किसी में नहीं"
+         "en": "an elected king",
+         "hi": "चुना हुआ राजा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "In a parliamentary democracy the executive is drawn from the legislature.",
-        "hi": "संसदीय लोकतंत्र में कार्यपालिका विधायिका में से ही बनती है।"
-       },
        "wrong": [
         "",
         {
-         "en": "In a presidential system the executive is separate.",
-         "hi": "अध्यक्षीय प्रणाली में कार्यपालिका अलग होती है।"
+         "en": "Judges lead the courts.",
+         "hi": "जज अदालतों का नेतृत्व करते हैं।"
         },
         {
-         "en": "One of the two systems does work that way.",
-         "hi": "दोनों में से एक प्रणाली ऐसे ही काम करती है।"
+         "en": "India has no king.",
+         "hi": "भारत में कोई राजा नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "India is parliamentary; the PM leads the government with the council of ministers.",
+        "hi": "भारत संसदीय है; PM मंत्रिपरिषद के साथ सरकार चलाते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which country has a presidential system?",
+        "hi": "किस देश में अध्यक्षीय व्यवस्था है?"
+       },
+       "options": [
+        {
+         "en": "Japan",
+         "hi": "जापान"
+        },
+        {
+         "en": "Brazil",
+         "hi": "ब्राज़ील"
+        },
+        {
+         "en": "The UK",
+         "hi": "ब्रिटेन"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "Japan is parliamentary.",
+         "hi": "जापान संसदीय है।"
+        },
+        "",
+        {
+         "en": "The UK is parliamentary.",
+         "hi": "ब्रिटेन संसदीय है।"
+        }
+       ],
+       "why": {
+        "en": "Brazil, like the USA, elects its President separately.",
+        "hi": "ब्राज़ील, USA की तरह, अपने राष्ट्रपति को अलग से चुनता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which system do you think is easier for the voters to understand? Give a reason.",
-      "hi": "तुम्हारे विचार में मतदाताओं के लिए कौन-सी प्रणाली समझना आसान है? कारण बताओ।"
+      "en": "Sort the rest yourself. Then find which two cards could tell a visitor which system India uses.",
+      "hi": "बाक़ी ख़ुद छाँटो। फिर ढूँढो कि कौन-से दो कार्ड किसी मेहमान को बता सकते हैं कि भारत में कौन-सी व्यवस्था है।"
      }
     }
    ]
@@ -892,13 +963,13 @@
      "kind": "predict",
      "say": {
       "en": "In a representative democracy, who decides who will govern?",
-      "hi": "प्रतिनिधिक लोकतंत्र में कौन तय करता है कि शासन कौन करेगा?"
+      "hi": "प्रतिनिधि लोकतंत्र में कौन तय करता है कि सरकार कौन चलाएगा?"
      },
      "options": [
       {
        "id": "voters",
        "en": "The voters, by voting",
-       "hi": "मतदाता, मतदान द्वारा"
+       "hi": "वोटर, वोट देकर"
       },
       {
        "id": "few",
@@ -908,7 +979,7 @@
       {
        "id": "chance",
        "en": "Chance alone",
-       "hi": "केवल संयोग"
+       "hi": "सिर्फ़ क़िस्मत"
       }
      ],
      "answer": "voters"
@@ -918,8 +989,8 @@
      "target": "vote:asha",
      "expect": "voted:asha",
      "say": {
-      "en": "Tap a candidate on the voting machine to cast your vote. All candidates here are imaginary.",
-      "hi": "मतदान मशीन पर किसी उम्मीदवार को चुनकर वोट दो। यहाँ सभी उम्मीदवार काल्पनिक हैं।"
+      "en": "Tap a candidate on the voting machine to cast your vote. All the candidates here are imaginary.",
+      "hi": "वोटिंग मशीन पर किसी उम्मीदवार को छूकर वोट दो। यहाँ सारे उम्मीदवार काल्पनिक हैं।"
      }
     },
     {
@@ -934,8 +1005,8 @@
     {
      "kind": "explain",
      "say": {
-      "en": "In a representative democracy every adult citizen has one vote and the people choose those who will govern. After the votes are counted, the candidate with the most votes wins. Elections are held at regular intervals, so that if people are unhappy, they can choose different representatives next time. This keeps the government accountable.",
-      "hi": "प्रतिनिधिक लोकतंत्र में हर वयस्क नागरिक को एक वोट मिलता है और जनता उन्हें चुनती है जो शासन करेंगे। वोट गिनने के बाद सबसे अधिक वोट पाने वाला उम्मीदवार जीतता है। चुनाव नियमित अंतराल पर होते हैं, ताकि असंतुष्ट लोग अगली बार दूसरे प्रतिनिधि चुन सकें। इससे सरकार जवाबदेह रहती है।"
+      "en": "Every adult citizen has one vote, and the candidate with the most votes wins. Elections come round again after a fixed time, so if people are unhappy they can choose someone else. That keeps the government accountable.",
+      "hi": "हर वयस्क नागरिक का एक वोट होता है, और सबसे ज़्यादा वोट पाने वाला उम्मीदवार जीतता है। तय समय के बाद चुनाव फिर होते हैं, तो अगर लोग नाख़ुश हों तो वो किसी और को चुन सकते हैं। इससे सरकार जवाबदेह रहती है।"
      }
     },
     {
@@ -943,8 +1014,8 @@
      "items": [
       {
        "q": {
-        "en": "Why are elections held again and again at fixed intervals?",
-        "hi": "चुनाव निश्चित अंतराल पर बार-बार क्यों होते हैं?"
+        "en": "Why are elections held again and again at fixed times?",
+        "hi": "चुनाव तय समय पर बार-बार क्यों होते हैं?"
        },
        "options": [
         {
@@ -952,8 +1023,8 @@
          "hi": "ताकि लोग अपने प्रतिनिधि बदल सकें"
         },
         {
-         "en": "Because voting is a festival only",
-         "hi": "क्योंकि मतदान केवल उत्सव है"
+         "en": "Because voting is only a festival",
+         "hi": "क्योंकि वोट देना बस एक त्योहार है"
         },
         {
          "en": "To avoid counting",
@@ -961,65 +1032,685 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Regular elections keep the government accountable to the people.",
-        "hi": "नियमित चुनाव सरकार को जनता के प्रति जवाबदेह रखते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Voting is a serious right, not only a festival.",
-         "hi": "मतदान गंभीर अधिकार है, केवल उत्सव नहीं।"
+         "en": "Voting is a serious right, not just a festival.",
+         "hi": "वोट देना एक गंभीर हक़ है, सिर्फ़ त्योहार नहीं।"
         },
         {
-         "en": "Counting is an important step, never avoided.",
-         "hi": "गिनती महत्त्वपूर्ण चरण है, उससे बचा नहीं जाता।"
+         "en": "Counting is a key step and is never skipped.",
+         "hi": "गिनती अहम क़दम है और कभी छोड़ी नहीं जाती।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Regular elections keep the government answerable to the people.",
+        "hi": "बार-बार होने वाले चुनाव सरकार को जनता के प्रति जवाबदेह रखते हैं।"
+       }
       },
       {
        "q": {
         "en": "What does accountability mean in a democracy?",
-        "hi": "लोकतंत्र में जवाबदेही का क्या अर्थ है?"
+        "hi": "लोकतंत्र में जवाबदेही का मतलब क्या है?"
        },
        "options": [
         {
          "en": "The government must answer to the people who elected it",
-         "hi": "सरकार को उन लोगों के प्रति उत्तरदायी होना है जिन्होंने उसे चुना"
+         "hi": "सरकार को उन लोगों को जवाब देना है जिन्होंने उसे चुना"
         },
         {
-         "en": "The government keeps accounts of its own money only",
-         "hi": "सरकार केवल अपने धन का हिसाब रखती है"
+         "en": "The government only keeps accounts of its money",
+         "hi": "सरकार बस अपने पैसे का हिसाब रखती है"
         },
         {
          "en": "The people must answer to the government",
-         "hi": "जनता को सरकार को जवाब देना होता है"
+         "hi": "जनता को सरकार को जवाब देना है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Accountability means the government is answerable to the voters.",
-        "hi": "जवाबदेही का अर्थ है कि सरकार मतदाताओं के प्रति उत्तरदायी है।"
-       },
        "wrong": [
         "",
         {
-         "en": "It is about answering to the people, not only about money.",
-         "hi": "यह जनता को जवाब देने की बात है, केवल धन की नहीं।"
+         "en": "It is about answering to the people, not just money.",
+         "hi": "ये जनता को जवाब देने की बात है, सिर्फ़ पैसे की नहीं।"
         },
         {
-         "en": "It is the other way round in a democracy.",
-         "hi": "लोकतंत्र में यह उल्टा है।"
+         "en": "In a democracy it is the other way round.",
+         "hi": "लोकतंत्र में ये उल्टा है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Accountability means the government answers to the voters.",
+        "hi": "जवाबदेही का मतलब है कि सरकार वोटरों को जवाब देती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Try voting for a different candidate or a different number of voters. Does the winner always get more than half the votes?",
-      "hi": "किसी और उम्मीदवार को वोट दो या मतदाताओं की संख्या बदलो। क्या विजेता को हमेशा आधे से अधिक वोट मिलते हैं?"
+      "en": "Vote for a different candidate or change the number of voters. Does the winner always get more than half the votes?",
+      "hi": "किसी और उम्मीदवार को वोट दो या वोटरों की गिनती बदलो। क्या जीतने वाले को हमेशा आधे से ज़्यादा वोट मिलते हैं?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch09-functions",
+   "topic": "9.1",
+   "template": "sort-desk",
+   "title": {
+    "en": "Which organ does this job?",
+    "hi": "ये काम कौन-सा अंग करता है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "A job is on the desk. Tap the organ of government that does it.",
+     "hi": "मेज़ पर एक काम है। सरकार का वो अंग छुओ जो ये काम करता है।"
+    },
+    "bins": [
+     {
+      "id": "leg",
+      "label": {
+       "en": "Legislature: makes laws",
+       "hi": "विधायिका: क़ानून बनाती"
+      }
+     },
+     {
+      "id": "exe",
+      "label": {
+       "en": "Executive: carries out laws",
+       "hi": "कार्यपालिका: क़ानून लागू करती"
+      }
+     },
+     {
+      "id": "jud",
+      "label": {
+       "en": "Judiciary: settles disputes",
+       "hi": "न्यायपालिका: झगड़े सुलझाती"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "law",
+      "text": {
+       "en": "Parliament passes a law that riders must wear helmets",
+       "hi": "संसद क़ानून पास करती है कि सवार हेलमेट पहनें"
+      },
+      "bin": "leg",
+      "why": {
+       "en": "Passing a law is the legislature's job.",
+       "hi": "क़ानून पास करना विधायिका का काम है।"
+      }
+     },
+     {
+      "id": "police",
+      "text": {
+       "en": "Traffic police fine a rider without a helmet",
+       "hi": "ट्रैफ़िक पुलिस बिना हेलमेट वाले सवार पर जुर्माना लगाती है"
+      },
+      "bin": "exe",
+      "why": {
+       "en": "The police carry out the law, so they are part of the executive.",
+       "hi": "पुलिस क़ानून लागू करती है, इसलिए वो कार्यपालिका का हिस्सा है।"
+      }
+     },
+     {
+      "id": "court",
+      "text": {
+       "en": "A court decides a quarrel between two neighbours over land",
+       "hi": "अदालत दो पड़ोसियों के ज़मीन के झगड़े का फ़ैसला करती है"
+      },
+      "bin": "jud",
+      "why": {
+       "en": "Settling disputes is the judiciary's job.",
+       "hi": "झगड़े सुलझाना न्यायपालिका का काम है।"
+      }
+     },
+     {
+      "id": "assembly",
+      "text": {
+       "en": "A state assembly debates a new bill on water",
+       "hi": "राज्य विधानसभा पानी पर नए बिल पर बहस करती है"
+      },
+      "bin": "leg",
+      "why": {
+       "en": "An assembly is a state legislature.",
+       "hi": "विधानसभा राज्य की विधायिका है।"
+      }
+     },
+     {
+      "id": "relief",
+      "text": {
+       "en": "A district officer runs flood relief camps",
+       "hi": "एक ज़िला अफ़सर बाढ़ राहत कैंप चलाता है"
+      },
+      "bin": "exe",
+      "why": {
+       "en": "Officers who run services are part of the executive.",
+       "hi": "सेवाएँ चलाने वाले अफ़सर कार्यपालिका का हिस्सा हैं।"
+      }
+     },
+     {
+      "id": "supreme",
+      "text": {
+       "en": "The Supreme Court checks whether a law follows the Constitution",
+       "hi": "सुप्रीम कोर्ट जाँचता है कि कोई क़ानून संविधान के हिसाब से है या नहीं"
+      },
+      "bin": "jud",
+      "why": {
+       "en": "The highest court can strike down a law that breaks the Constitution.",
+       "hi": "सबसे बड़ी अदालत संविधान तोड़ने वाले क़ानून को रद्द कर सकती है।"
+      }
+     },
+     {
+      "id": "council",
+      "text": {
+       "en": "The student council writes a new rule for the library",
+       "hi": "छात्र परिषद लाइब्रेरी के लिए नया नियम लिखती है"
+      },
+      "bin": "leg",
+      "why": {
+       "en": "Writing the rule is like law-making.",
+       "hi": "नियम लिखना क़ानून बनाने जैसा है।"
+      }
+     },
+     {
+      "id": "monitor",
+      "text": {
+       "en": "Class monitors make sure the library rule is followed",
+       "hi": "क्लास मॉनिटर देखते हैं कि लाइब्रेरी का नियम माना जाए"
+      },
+      "bin": "exe",
+      "why": {
+       "en": "Making sure a rule is followed is the executive's kind of work.",
+       "hi": "नियम मनवाना कार्यपालिका जैसा काम है।"
+      }
+     },
+     {
+      "id": "head",
+      "text": {
+       "en": "The head teacher hears both sides of a quarrel about the rule",
+       "hi": "हेड टीचर नियम पर हुए झगड़े में दोनों की बात सुनती हैं"
+      },
+      "bin": "jud",
+      "why": {
+       "en": "Hearing both sides and deciding is the judging role.",
+       "hi": "दोनों की बात सुनकर फ़ैसला करना न्याय वाली भूमिका है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bin:leg",
+     "expect": "filed:law",
+     "say": {
+      "en": "Parliament is passing a law. File it under the legislature.",
+      "hi": "संसद क़ानून पास कर रही है। इसे विधायिका में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Next: the police fine a rider without a helmet. Which organ is that?",
+      "hi": "अगला: पुलिस बिना हेलमेट वाले सवार पर जुर्माना लगाती है। वो कौन-सा अंग है?"
+     },
+     "options": [
+      {
+       "id": "exe",
+       "en": "Executive",
+       "hi": "कार्यपालिका"
+      },
+      {
+       "id": "leg",
+       "en": "Legislature",
+       "hi": "विधायिका"
+      },
+      {
+       "id": "jud",
+       "en": "Judiciary",
+       "hi": "न्यायपालिका"
+      }
+     ],
+     "answer": "exe"
+    },
+    {
+     "kind": "do",
+     "target": "bin:exe",
+     "expect": "filed:police",
+     "say": {
+      "en": "The police carry out the law. File it under the executive.",
+      "hi": "पुलिस क़ानून लागू करती है। इसे कार्यपालिका में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:jud",
+     "expect": "filed:court",
+     "say": {
+      "en": "A court is settling a dispute. File it under the judiciary.",
+      "hi": "अदालत झगड़ा सुलझा रही है। इसे न्यायपालिका में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "One law, three jobs: the legislature makes it, the executive carries it out, and the judiciary settles disputes about it. A school can split its rules the same way.",
+      "hi": "एक क़ानून, तीन काम: विधायिका उसे बनाती है, कार्यपालिका लागू करती है, और न्यायपालिका उससे जुड़े झगड़े सुलझाती है। स्कूल भी अपने नियमों को ऐसे ही बाँट सकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A district officer runs flood relief camps. Which organ?",
+        "hi": "एक ज़िला अफ़सर बाढ़ राहत कैंप चलाता है। कौन-सा अंग?"
+       },
+       "options": [
+        {
+         "en": "Legislature",
+         "hi": "विधायिका"
+        },
+        {
+         "en": "Executive",
+         "hi": "कार्यपालिका"
+        },
+        {
+         "en": "Judiciary",
+         "hi": "न्यायपालिका"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "No law is being made.",
+         "hi": "कोई क़ानून नहीं बन रहा।"
+        },
+        "",
+        {
+         "en": "No dispute is being judged.",
+         "hi": "कोई झगड़ा तय नहीं हो रहा।"
+        }
+       ],
+       "why": {
+        "en": "Running services is the work of the executive.",
+        "hi": "सेवाएँ चलाना कार्यपालिका का काम है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which organ can check whether a law follows the Constitution?",
+        "hi": "कौन-सा अंग जाँच सकता है कि क़ानून संविधान के हिसाब से है या नहीं?"
+       },
+       "options": [
+        {
+         "en": "The judiciary",
+         "hi": "न्यायपालिका"
+        },
+        {
+         "en": "The police",
+         "hi": "पुलिस"
+        },
+        {
+         "en": "A state assembly",
+         "hi": "राज्य विधानसभा"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The police carry out laws.",
+         "hi": "पुलिस क़ानून लागू करती है।"
+        },
+        {
+         "en": "An assembly makes laws.",
+         "hi": "विधानसभा क़ानून बनाती है।"
+        }
+       ],
+       "why": {
+        "en": "Courts, up to the Supreme Court, decide whether laws follow the Constitution.",
+        "hi": "अदालतें, सुप्रीम कोर्ट तक, तय करती हैं कि क़ानून संविधान के हिसाब से हैं या नहीं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest yourself, including the school jobs. A wrong tray never moves the card, so read it again.",
+      "hi": "बाक़ी ख़ुद छाँटो, स्कूल वाले काम भी। ग़लत ट्रे में कार्ड नहीं जाता, तो उसे फिर पढ़ो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-social_science-gees1-ch09-questions",
+   "topic": "9.3",
+   "template": "sort-desk",
+   "title": {
+    "en": "Four questions, many clues",
+    "hi": "चार सवाल, कई सुराग़"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "prompt": {
+     "en": "Each card is a clue about a country. Tap the question it answers.",
+     "hi": "हर कार्ड किसी देश के बारे में सुराग़ है। वो सवाल छुओ जिसका ये जवाब देता है।"
+    },
+    "bins": [
+     {
+      "id": "who",
+      "label": {
+       "en": "Who holds power?",
+       "hi": "ताक़त किसके पास?"
+      }
+     },
+     {
+      "id": "how",
+      "label": {
+       "en": "How did they get it?",
+       "hi": "ताक़त कैसे मिली?"
+      }
+     },
+     {
+      "id": "limits",
+      "label": {
+       "en": "Limits on power?",
+       "hi": "ताक़त की सीमा?"
+      }
+     },
+     {
+      "id": "say",
+      "label": {
+       "en": "Do people have a say?",
+       "hi": "लोगों की राय?"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "reps",
+      "text": {
+       "en": "Elected representatives sit in parliament",
+       "hi": "चुने हुए प्रतिनिधि संसद में बैठते हैं"
+      },
+      "bin": "who",
+      "why": {
+       "en": "This tells you who holds power.",
+       "hi": "ये बताता है कि ताक़त किसके पास है।"
+      }
+     },
+     {
+      "id": "army",
+      "text": {
+       "en": "A general took power with the help of the army",
+       "hi": "एक जनरल ने सेना की मदद से ताक़त ली"
+      },
+      "bin": "how",
+      "why": {
+       "en": "This tells you how power was gained: by force.",
+       "hi": "ये बताता है कि ताक़त कैसे मिली: ज़ोर से।"
+      }
+     },
+     {
+      "id": "courts",
+      "text": {
+       "en": "Courts can cancel a law that breaks the constitution",
+       "hi": "अदालतें संविधान तोड़ने वाला क़ानून रद्द कर सकती हैं"
+      },
+      "bin": "limits",
+      "why": {
+       "en": "Courts put a limit on power.",
+       "hi": "अदालतें ताक़त पर सीमा लगाती हैं।"
+      }
+     },
+     {
+      "id": "press",
+      "text": {
+       "en": "Newspapers criticise the leaders without fear",
+       "hi": "अख़बार बिना डर के नेताओं की आलोचना करते हैं"
+      },
+      "bin": "say",
+      "why": {
+       "en": "A free press is part of people having a say.",
+       "hi": "आज़ाद प्रेस लोगों की राय का हिस्सा है।"
+      }
+     },
+     {
+      "id": "family",
+      "text": {
+       "en": "A king and his family hold all power",
+       "hi": "एक राजा और उसके परिवार के पास सारी ताक़त है"
+      },
+      "bin": "who",
+      "why": {
+       "en": "This tells you who holds power.",
+       "hi": "ये बताता है कि ताक़त किसके पास है।"
+      }
+     },
+     {
+      "id": "won",
+      "text": {
+       "en": "The leader won a free and fair election",
+       "hi": "नेता ने आज़ाद और निष्पक्ष चुनाव जीता"
+      },
+      "bin": "how",
+      "why": {
+       "en": "Winning an election is how power was gained.",
+       "hi": "चुनाव जीतना ताक़त पाने का तरीक़ा है।"
+      }
+     },
+     {
+      "id": "const",
+      "text": {
+       "en": "A constitution sets rules that even rulers must obey",
+       "hi": "संविधान ऐसे नियम बनाता है जो शासकों को भी मानने पड़ते हैं"
+      },
+      "bin": "limits",
+      "why": {
+       "en": "A constitution limits power.",
+       "hi": "संविधान ताक़त को सीमित करता है।"
+      }
+     },
+     {
+      "id": "protest",
+      "text": {
+       "en": "Citizens may form groups and protest peacefully",
+       "hi": "नागरिक समूह बना सकते हैं और शांति से विरोध कर सकते हैं"
+      },
+      "bin": "say",
+      "why": {
+       "en": "This is about people having a say.",
+       "hi": "ये लोगों की राय के बारे में है।"
+      }
+     },
+     {
+      "id": "birth",
+      "text": {
+       "en": "Power passes from parent to child",
+       "hi": "ताक़त माता-पिता से बच्चे को जाती है"
+      },
+      "bin": "how",
+      "why": {
+       "en": "Birth into a family is a way of getting power.",
+       "hi": "परिवार में जन्म ताक़त पाने का एक तरीक़ा है।"
+      }
+     },
+     {
+      "id": "few",
+      "text": {
+       "en": "A council of five rich families decides",
+       "hi": "पाँच अमीर परिवारों की परिषद फ़ैसला करती है"
+      },
+      "bin": "who",
+      "why": {
+       "en": "This tells you who holds power: a few.",
+       "hi": "ये बताता है कि ताक़त किसके पास है: कुछ लोगों के पास।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "bin:who",
+     "expect": "filed:reps",
+     "say": {
+      "en": "This clue names who holds power. File it under Who holds power?",
+      "hi": "ये सुराग़ बताता है कि ताक़त किसके पास है। इसे ताक़त किसके पास? में रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Next: a general took power with the army. Which question does it answer?",
+      "hi": "अगला: एक जनरल ने सेना के साथ ताक़त ली। ये किस सवाल का जवाब है?"
+     },
+     "options": [
+      {
+       "id": "how",
+       "en": "How did they get it?",
+       "hi": "ताक़त कैसे मिली?"
+      },
+      {
+       "id": "say",
+       "en": "Do people have a say?",
+       "hi": "लोगों की राय?"
+      },
+      {
+       "id": "limits",
+       "en": "Limits on power?",
+       "hi": "ताक़त की सीमा?"
+      }
+     ],
+     "answer": "how"
+    },
+    {
+     "kind": "do",
+     "target": "bin:how",
+     "expect": "filed:army",
+     "say": {
+      "en": "It tells how power was gained. File it.",
+      "hi": "ये बताता है कि ताक़त कैसे मिली। इसे रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:limits",
+     "expect": "filed:courts",
+     "say": {
+      "en": "Courts can stop rulers. File it under Limits on power?",
+      "hi": "अदालतें शासकों को रोक सकती हैं। इसे ताक़त की सीमा? में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:say",
+     "expect": "filed:press",
+     "say": {
+      "en": "A free press lets people speak. File it under Do people have a say?",
+      "hi": "आज़ाद प्रेस लोगों को बोलने देता है। इसे लोगों की राय? में रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every clue answers one of four questions. Put the answers together and you can tell what type of government a country has.",
+      "hi": "हर सुराग़ चार में से एक सवाल का जवाब देता है। जवाबों को साथ रखो और तुम बता सकते हो कि देश में किस तरह की सरकार है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "\"A constitution sets rules that even rulers must obey.\" Which question does this answer?",
+        "hi": "\"संविधान ऐसे नियम बनाता है जो शासकों को भी मानने पड़ते हैं।\" ये किस सवाल का जवाब है?"
+       },
+       "options": [
+        {
+         "en": "Who holds power?",
+         "hi": "ताक़त किसके पास?"
+        },
+        {
+         "en": "Limits on power?",
+         "hi": "ताक़त की सीमा?"
+        },
+        {
+         "en": "How did they get it?",
+         "hi": "ताक़त कैसे मिली?"
+        }
+       ],
+       "answer": 1,
+       "wrong": [
+        {
+         "en": "It is about limits, not who.",
+         "hi": "ये सीमा के बारे में है, कौन के नहीं।"
+        },
+        "",
+        {
+         "en": "It is not about how power was gained.",
+         "hi": "ये ताक़त पाने के तरीक़े के बारे में नहीं।"
+        }
+       ],
+       "why": {
+        "en": "A constitution limits what rulers may do.",
+        "hi": "संविधान तय करता है कि शासक क्या कर सकते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "A country's ruler won a free election, courts limit him, and the press is free. What type is it?",
+        "hi": "एक देश का शासक आज़ाद चुनाव जीता, अदालतें उसे सीमित करती हैं, और प्रेस आज़ाद है। ये किस तरह की सरकार है?"
+       },
+       "options": [
+        {
+         "en": "Dictatorship",
+         "hi": "तानाशाही"
+        },
+        {
+         "en": "Oligarchy",
+         "hi": "कुलीनतंत्र"
+        },
+        {
+         "en": "Democracy",
+         "hi": "लोकतंत्र"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "A dictator does not win free elections.",
+         "hi": "तानाशाह आज़ाद चुनाव नहीं जीतता।"
+        },
+        {
+         "en": "Power is not held by a few families.",
+         "hi": "ताक़त कुछ परिवारों के पास नहीं।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Free elections, limits and a free press are signs of democracy.",
+        "hi": "आज़ाद चुनाव, सीमा और आज़ाद प्रेस लोकतंत्र के संकेत हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the remaining clues. Then imagine a country of your own and decide one clue for each question.",
+      "hi": "बाक़ी सुराग़ छाँटो। फिर अपना एक देश सोचो और हर सवाल के लिए एक सुराग़ तय करो।"
      }
     }
    ]

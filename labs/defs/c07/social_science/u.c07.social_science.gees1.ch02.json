@@ -434,232 +434,90 @@
   {
    "id": "c07-social_science-gees1-ch02-elements",
    "topic": "2.1",
-   "template": "sort",
+   "template": "earth",
    "title": {
-    "en": "Which element of weather is it?",
-    "hi": "यह मौसम का कौन-सा तत्त्व है?"
+    "en": "Where does weather happen?",
+    "hi": "मौसम कहाँ बनता है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "temp",
-      "label": {
-       "en": "Temperature",
-       "hi": "तापमान"
-      }
-     },
-     {
-      "id": "rain",
-      "label": {
-       "en": "Precipitation",
-       "hi": "वर्षण"
-      }
-     },
-     {
-      "id": "wind",
-      "label": {
-       "en": "Wind",
-       "hi": "पवन"
-      }
-     },
-     {
-      "id": "humid",
-      "label": {
-       "en": "Humidity",
-       "hi": "आर्द्रता"
-      }
-     },
-     {
-      "id": "press",
-      "label": {
-       "en": "Pressure",
-       "hi": "वायुदाब"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "sweater",
-      "text": {
-       "en": "Wearing a sweater in December",
-       "hi": "दिसंबर में स्वेटर पहनना"
-      },
-      "bin": "temp",
-      "why": {
-       "en": "How cold or hot the air is is its temperature.",
-       "hi": "हवा कितनी ठंडी या गर्म है, यह तापमान है।"
-      }
-     },
-     {
-      "id": "loo",
-      "text": {
-       "en": "A hot day at 44 degrees",
-       "hi": "44 डिग्री की गर्म दोपहर"
-      },
-      "bin": "temp",
-      "why": {
-       "en": "This is about how hot the air is.",
-       "hi": "यह हवा की गर्मी की बात है।"
-      }
-     },
-     {
-      "id": "puddle",
-      "text": {
-       "en": "Puddles on the road after a storm",
-       "hi": "तूफ़ान के बाद सड़क पर पोखर"
-      },
-      "bin": "rain",
-      "why": {
-       "en": "Rain, snow, hail and sleet are all precipitation.",
-       "hi": "वर्षा, बर्फ़, ओले और हिमवृष्टि सब वर्षण हैं।"
-      }
-     },
-     {
-      "id": "hail",
-      "text": {
-       "en": "Small hard ice balls falling",
-       "hi": "बर्फ़ के छोटे सख़्त गोले गिरना"
-      },
-      "bin": "rain",
-      "why": {
-       "en": "Hail is a form of precipitation.",
-       "hi": "ओले वर्षण का एक रूप हैं।"
-      }
-     },
-     {
-      "id": "kite",
-      "text": {
-       "en": "A kite flying high in a strong breeze",
-       "hi": "तेज़ हवा में ऊँची उड़ती पतंग"
-      },
-      "bin": "wind",
-      "why": {
-       "en": "Moving air is wind; its speed and direction matter.",
-       "hi": "चलती हुई हवा पवन है; उसकी गति और दिशा मायने रखती है।"
-      }
-     },
-     {
-      "id": "windsock",
-      "text": {
-       "en": "A wind sock at the airport swinging",
-       "hi": "हवाई अड्डे पर हवा-सूचक का हिलना"
-      },
-      "bin": "wind",
-      "why": {
-       "en": "The wind sock shows which way the wind blows.",
-       "hi": "यह सूचक बताता है कि हवा किस ओर चल रही है।"
-      }
-     },
-     {
-      "id": "clothes",
-      "text": {
-       "en": "Wet clothes dry very slowly",
-       "hi": "गीले कपड़े बहुत धीरे सूखना"
-      },
-      "bin": "humid",
-      "why": {
-       "en": "When the air already holds a lot of water vapour, water evaporates slowly.",
-       "hi": "हवा में पहले से बहुत जलवाष्प हो तो पानी धीरे वाष्पित होता है।"
-      }
-     },
-     {
-      "id": "sweat",
-      "text": {
-       "en": "Sticky, sweaty feeling in Kochi",
-       "hi": "कोच्चि में चिपचिपा पसीना"
-      },
-      "bin": "humid",
-      "why": {
-       "en": "Humid air makes sweat stay on the skin.",
-       "hi": "नम हवा में पसीना त्वचा पर टिका रहता है।"
-      }
-     },
-     {
-      "id": "breath",
-      "text": {
-       "en": "Feeling breathless on a high mountain",
-       "hi": "ऊँचे पहाड़ पर साँस फूलना"
-      },
-      "bin": "press",
-      "why": {
-       "en": "Higher up the air is thinner and its pressure is lower.",
-       "hi": "ऊपर हवा हल्की होती है और उसका दाब कम होता है।"
-      }
-     },
-     {
-      "id": "heavy",
-      "text": {
-       "en": "Weather feels heavy before a storm",
-       "hi": "तूफ़ान से पहले मौसम का भारी लगना"
-      },
-      "bin": "press",
-      "why": {
-       "en": "A sudden fall in atmospheric pressure can come before a storm.",
-       "hi": "वायुदाब का अचानक घटना तूफ़ान से पहले हो सकता है।"
-      }
-     }
-    ]
+    "mode": "atmosphere-layers"
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:sweater",
-     "expect": "placed:sweater",
+     "kind": "explain",
      "say": {
-      "en": "Tap the sweater card, then the element it is about.",
-      "hi": "स्वेटर वाले कार्ड पर टैप करो, फिर उस तत्त्व पर जिसकी बात है।"
+      "en": "The Earth is wrapped in a blanket of air, the atmosphere. It has layers, one above the other. Let us find the layer where our weather happens.",
+      "hi": "पृथ्वी हवा के एक कंबल में लिपटी है, जिसे वायुमंडल कहते हैं। इसकी परतें एक के ऊपर एक हैं। चलो वो परत ढूँढें जहाँ हमारा मौसम बनता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A mountaineer feels dizzy high up. Which element has changed?",
-      "hi": "ऊँचाई पर एक पर्वतारोही को चक्कर आता है। कौन-सा तत्त्व बदल गया है?"
+      "en": "Clouds, rain, wind and storms: in which layer do you think they happen?",
+      "hi": "बादल, बारिश, हवा और तूफ़ान: तुम्हें क्या लगता है, ये किस परत में होते हैं?"
      },
      "options": [
       {
-       "id": "press",
-       "en": "Air pressure",
-       "hi": "हवा का दाब"
+       "id": "tropo",
+       "en": "The lowest layer, near the ground",
+       "hi": "सबसे निचली परत, ज़मीन के पास"
       },
       {
-       "id": "rain",
-       "en": "Rainfall",
-       "hi": "वर्षा"
+       "id": "strato",
+       "en": "The layer with the ozone",
+       "hi": "ओज़ोन वाली परत"
       },
       {
-       "id": "wind",
-       "en": "Wind direction",
-       "hi": "पवन की दिशा"
+       "id": "exo",
+       "en": "The top layer, near space",
+       "hi": "सबसे ऊपरी परत, अंतरिक्ष के पास"
       }
      ],
-     "answer": "press"
+     "answer": "tropo"
     },
     {
      "kind": "do",
-     "target": "card:breath",
-     "expect": "placed:breath",
+     "target": "layer:troposphere",
+     "expect": "revealed:troposphere",
      "say": {
-      "en": "Place the breathless card.",
-      "hi": "साँस फूलने वाला कार्ड रखो।"
+      "en": "Tap the troposphere, the lowest layer. Read its card: how much of the air is in it?",
+      "hi": "क्षोभमंडल पर टैप करो, सबसे निचली परत। उसका कार्ड पढ़ो: इसमें कितनी हवा है?"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "sorted",
+     "target": "layer:stratosphere",
+     "expect": "revealed:stratosphere",
      "say": {
-      "en": "Place the other cards and press Check.",
-      "hi": "बाकी कार्ड रखो और जाँचो दबाओ।"
+      "en": "Now tap the stratosphere, just above it. Is there rain here?",
+      "hi": "अब उसके ठीक ऊपर समतापमंडल पर टैप करो। क्या यहाँ बारिश होती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "layer:ozone",
+     "expect": "revealed:ozone",
+     "say": {
+      "en": "Tap the ozone layer. What does it protect us from?",
+      "hi": "ओज़ोन परत पर टैप करो। ये हमें किससे बचाती है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "layer:mesosphere",
+     "expect": "revealed:mesosphere",
+     "say": {
+      "en": "Tap the mesosphere. What burns up here?",
+      "hi": "मध्यमंडल पर टैप करो। यहाँ क्या जल जाता है?"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Five elements together describe the weather: temperature, precipitation, wind, humidity and atmospheric pressure. At different times one element can matter most: rain in July, heat in May, pressure when a cyclone comes, wind when the loo blows.",
-      "hi": "पाँच तत्त्व मिलकर मौसम बताते हैं: तापमान, वर्षण, पवन, आर्द्रता और वायुदाब। अलग-अलग समय पर कोई एक तत्त्व सबसे अहम हो सकता है: जुलाई में वर्षा, मई में गर्मी, चक्रवात आने पर दाब, लू चलने पर हवा।"
+      "en": "Almost all the water vapour and clouds are in the troposphere, so all our weather happens there. Higher up the air is thin and dry: the stratosphere holds the ozone layer, and meteors burn up in the mesosphere.",
+      "hi": "लगभग सारी भाप और बादल क्षोभमंडल में हैं, इसलिए हमारा सारा मौसम वहीं बनता है। ऊपर हवा पतली और सूखी है: समतापमंडल में ओज़ोन परत है, और उल्काएँ मध्यमंडल में जल जाती हैं।"
      }
     },
     {
@@ -667,47 +525,83 @@
      "items": [
       {
        "q": {
-        "en": "Wet clothes dry slowly on a rainy day because the air has high...",
-        "hi": "बरसात के दिन गीले कपड़े धीरे सूखते हैं क्योंकि हवा में अधिक है..."
+        "en": "In which layer does all our weather happen?",
+        "hi": "हमारा सारा मौसम किस परत में बनता है?"
        },
        "options": [
         {
-         "en": "Temperature",
-         "hi": "तापमान"
+         "en": "Stratosphere",
+         "hi": "समतापमंडल"
         },
         {
-         "en": "Humidity",
-         "hi": "आर्द्रता"
+         "en": "Troposphere",
+         "hi": "क्षोभमंडल"
         },
         {
-         "en": "Wind speed",
-         "hi": "पवन की गति"
+         "en": "Exosphere",
+         "hi": "बहिर्मंडल"
         }
        ],
        "answer": 1,
-       "why": {
-        "en": "High humidity means the air is already full of water vapour, so water evaporates slowly.",
-        "hi": "अधिक आर्द्रता का मतलब है कि हवा में पहले से बहुत जलवाष्प है, इसलिए पानी धीरे उड़ता है।"
-       },
        "wrong": [
         {
-         "en": "High temperature actually helps clothes dry faster.",
-         "hi": "अधिक तापमान तो कपड़े जल्दी सुखाने में मदद करता है।"
+         "en": "The stratosphere is calm and dry.",
+         "hi": "समतापमंडल शांत और सूखा है।"
         },
         "",
         {
-         "en": "Strong wind helps clothes dry faster too.",
-         "hi": "तेज़ हवा भी कपड़े जल्दी सुखाती है।"
+         "en": "The exosphere fades into space.",
+         "hi": "बहिर्मंडल अंतरिक्ष में मिल जाता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The troposphere holds most of the air and almost all the water vapour, so clouds and rain form there.",
+        "hi": "क्षोभमंडल में ज़्यादातर हवा और लगभग सारी भाप है, इसलिए बादल और बारिश वहीं बनते हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which is an element of weather?",
+        "hi": "इनमें से कौन मौसम का तत्व है?"
+       },
+       "options": [
+        {
+         "en": "Humidity",
+         "hi": "नमी"
+        },
+        {
+         "en": "The ozone layer",
+         "hi": "ओज़ोन परत"
+        },
+        {
+         "en": "The height of a hill",
+         "hi": "पहाड़ी की ऊँचाई"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Ozone is a part of the stratosphere, not an element of weather.",
+         "hi": "ओज़ोन समतापमंडल का हिस्सा है, मौसम का तत्व नहीं।"
+        },
+        {
+         "en": "Height is a feature of the land.",
+         "hi": "ऊँचाई ज़मीन की ख़ासियत है।"
+        }
+       ],
+       "why": {
+        "en": "Temperature, humidity, precipitation, air pressure, wind and clouds are the elements of weather.",
+        "hi": "तापमान, नमी, वर्षण, वायुदाब, हवा और बादल मौसम के तत्व हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "List the weather words you use in your own language. Which element does each describe?",
-      "hi": "अपनी भाषा के मौसम वाले शब्द लिखो। हर शब्द किस तत्त्व को बताता है?"
+      "en": "Drag the height slider from the ground upwards. Watch the temperature: does it keep falling all the way up?",
+      "hi": "ऊँचाई वाले slider को ज़मीन से ऊपर खींचो। तापमान देखो: क्या ये पूरे रास्ते गिरता ही रहता है?"
      }
     }
    ]
@@ -717,13 +611,14 @@
    "topic": "2.2",
    "template": "data",
    "title": {
-    "en": "Read a week of temperatures",
-    "hi": "एक हफ़्ते का तापमान पढ़ो"
+    "en": "A week of temperatures",
+    "hi": "एक हफ़्ते का तापमान"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
     "chart": "bar",
+    "show": 3,
     "data": [
      {
       "label": {
@@ -775,11 +670,9 @@
       "value": 29
      }
     ],
-    "ask": "range",
-    "show": 3,
     "title": {
      "en": "Highest temperature each day (sample numbers)",
-     "hi": "हर दिन का अधिकतम तापमान (नमूना संख्याएँ)"
+     "hi": "हर दिन का सबसे ज़्यादा तापमान (नमूना संख्याएँ)"
     },
     "ylabel": {
      "en": "Temperature (°C)",
@@ -788,57 +681,87 @@
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "A thermometer at a weather station gave the highest temperature of each day for a week. Three days are already on the graph.",
+      "hi": "मौसम केंद्र के थर्मामीटर ने एक हफ़्ते तक हर दिन का सबसे ज़्यादा तापमान दिया। तीन दिन graph पर पहले से हैं।"
+     }
+    },
+    {
      "kind": "do",
      "target": "add-row",
      "expect": "plotted",
      "say": {
-      "en": "Press Add to plot the next day.",
-      "hi": "अगला दिन जोड़ने के लिए जोड़ो दबाओ।"
+      "en": "Tap Add to put Thursday on the graph.",
+      "hi": "गुरुवार को graph पर लाने के लिए Add पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The range is the highest minus the lowest. For all seven days, will it be more than 5 degrees?",
-      "hi": "परास = सबसे अधिक - सबसे कम। सातों दिनों के लिए क्या यह 5 डिग्री से ज़्यादा होगा?"
+      "en": "Temperatures went up from Monday to Wednesday. What do you think happens by the weekend?",
+      "hi": "सोमवार से बुधवार तक तापमान बढ़ा। तुम्हें क्या लगता है, हफ़्ते के आख़िर तक क्या होता है?"
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, more than 5",
-       "hi": "हाँ, 5 से ज़्यादा"
+       "id": "down",
+       "en": "It cools down",
+       "hi": "ठंडक बढ़ती है"
       },
       {
-       "id": "no",
-       "en": "No, 5 or less",
-       "hi": "नहीं, 5 या उससे कम"
+       "id": "up",
+       "en": "It keeps getting hotter",
+       "hi": "और गर्मी बढ़ती है"
+      },
+      {
+       "id": "same",
+       "en": "It stays the same",
+       "hi": "वैसा ही रहता है"
       }
      ],
-     "answer": "yes"
+     "answer": "down"
     },
     {
      "kind": "do",
      "target": "add-row",
      "expect": "plotted",
      "say": {
-      "en": "Keep adding days until all seven are on the graph.",
-      "hi": "सातों दिन ग्राफ़ पर आने तक दिन जोड़ते जाओ।"
+      "en": "Add Friday.",
+      "hi": "शुक्रवार जोड़ो।"
      }
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
+     "target": "add-row",
+     "expect": "plotted",
      "say": {
-      "en": "Find the highest and the lowest bar, subtract, and enter the range.",
-      "hi": "सबसे ऊँचा और सबसे छोटा दंड ढूँढो, घटाओ और परास भरो।"
+      "en": "Add Saturday.",
+      "hi": "शनिवार जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Add Sunday. Now the whole week is on the graph.",
+      "hi": "रविवार जोड़ो। अब पूरा हफ़्ता graph पर है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sort",
+     "expect": "sorted",
+     "say": {
+      "en": "Tap Sort to line the days up from coolest to hottest. The last bar is the hottest day and the first is the coolest: read both.",
+      "hi": "दिनों को सबसे ठंडे से सबसे गर्म तक लगाने के लिए Sort पर टैप करो। आख़िरी bar सबसे गर्म दिन है और पहला सबसे ठंडा: दोनों पढ़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The range of temperature is the highest value minus the lowest value in a period. Here the highest was 34 and the lowest 28, so the range is 6 degrees. A big range means the temperature swings a lot. These numbers are a sample made for this lab, not a real record.",
-      "hi": "तापमान का परास किसी अवधि के सबसे अधिक मान में से सबसे कम मान घटाने पर मिलता है। यहाँ सबसे अधिक 34 और सबसे कम 28 था, इसलिए परास 6 डिग्री है। बड़ा परास यानी तापमान में बहुत उतार-चढ़ाव। ये संख्याएँ इस प्रयोग के लिए बनाए गए नमूने हैं, असली रिकॉर्ड नहीं।"
+      "en": "The hottest day was Wednesday at 34 °C and the coolest was Saturday at 28 °C. The range of temperature for the week is 34 − 28 = 6 °C.",
+      "hi": "सबसे गर्म दिन बुधवार था, 34 °C, और सबसे ठंडा शनिवार, 28 °C। हफ़्ते का तापमान का अंतर 34 − 28 = 6 °C है।"
      }
     },
     {
@@ -846,47 +769,83 @@
      "items": [
       {
        "q": {
-        "en": "One day the highest temperature was 36 and the lowest 24. What is the range?",
-        "hi": "एक दिन अधिकतम तापमान 36 और न्यूनतम 24 था। परास क्या है?"
+        "en": "What was the range of the highest temperatures this week?",
+        "hi": "इस हफ़्ते के सबसे ज़्यादा तापमानों का अंतर कितना था?"
        },
        "options": [
         {
-         "en": "12 degrees",
-         "hi": "12 डिग्री"
+         "en": "6 °C",
+         "hi": "6 डिग्री"
         },
         {
-         "en": "30 degrees",
-         "hi": "30 डिग्री"
+         "en": "62 °C",
+         "hi": "62 डिग्री"
         },
         {
-         "en": "60 degrees",
-         "hi": "60 डिग्री"
+         "en": "34 °C",
+         "hi": "34 डिग्री"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Range = 36 − 24 = 12 degrees.",
-        "hi": "परास = 36 − 24 = 12 डिग्री।"
-       },
        "wrong": [
         "",
         {
-         "en": "30 is the average of the two numbers, not the difference.",
-         "hi": "30 दोनों संख्याओं का औसत है, अंतर नहीं।"
+         "en": "That adds the two numbers; a range takes the smaller from the bigger.",
+         "hi": "ये दोनों संख्याओं को जोड़ना है; अंतर में बड़ी में से छोटी घटाते हैं।"
         },
         {
-         "en": "60 is their sum; the range is a difference.",
-         "hi": "60 उनका योग है; परास अंतर होता है।"
+         "en": "That is only the hottest day.",
+         "hi": "ये सिर्फ़ सबसे गर्म दिन है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Range = highest − lowest = 34 − 28 = 6 °C.",
+        "hi": "अंतर = सबसे ज़्यादा − सबसे कम = 34 − 28 = 6 °C।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which instrument gave these readings?",
+        "hi": "ये रीडिंग किस उपकरण से मिलीं?"
+       },
+       "options": [
+        {
+         "en": "Rain gauge",
+         "hi": "वर्षामापी"
+        },
+        {
+         "en": "Barometer",
+         "hi": "वायुदाबमापी"
+        },
+        {
+         "en": "Thermometer",
+         "hi": "थर्मामीटर"
+        }
+       ],
+       "answer": 2,
+       "wrong": [
+        {
+         "en": "A rain gauge measures rainfall.",
+         "hi": "वर्षामापी बारिश मापता है।"
+        },
+        {
+         "en": "A barometer measures air pressure.",
+         "hi": "वायुदाबमापी वायुदाब मापता है।"
+        },
+        ""
+       ],
+       "why": {
+        "en": "Temperature is measured with a thermometer kept in a shady white box.",
+        "hi": "तापमान छाँव वाले सफ़ेद बक्से में रखे थर्मामीटर से मापा जाता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Keep your own record for a week. Note the highest and lowest temperature each day and find the range.",
-      "hi": "एक हफ़्ते अपना रिकॉर्ड रखो। हर दिन का अधिकतम और न्यूनतम तापमान लिखो और परास निकालो।"
+      "en": "Drag one bar up or down to make a hotter or cooler day. How does the range for the week change?",
+      "hi": "किसी एक bar को ऊपर या नीचे खींचकर कोई दिन ज़्यादा गर्म या ठंडा बनाओ। हफ़्ते का अंतर कैसे बदलता है?"
      }
     }
    ]

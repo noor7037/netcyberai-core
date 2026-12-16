@@ -43,41 +43,55 @@
   {
    "id": "c07-social_science-gees2-ch02-landsea",
    "topic": "2.1",
-   "template": "sort",
+   "template": "civicworks",
    "title": {
-    "en": "Land and sea neighbours",
-    "hi": "ज़मीनी और समुद्री पड़ोसी"
+    "en": "India’s neighbours by land and by sea",
+    "hi": "ज़मीन और समुद्र से भारत के पड़ोसी"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "desks": [
      {
       "id": "land",
       "label": {
        "en": "Shares a land border",
        "hi": "ज़मीनी सीमा साझा करता है"
-      }
+      },
+      "icon": "land"
      },
      {
       "id": "sea",
       "label": {
        "en": "A neighbour across the sea",
        "hi": "समुद्र पार का पड़ोसी"
-      }
+      },
+      "icon": "ship"
      }
     ],
-    "cards": [
+    "cases": [
      {
       "id": "nepal",
       "text": {
        "en": "Nepal",
        "hi": "नेपाल"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "Nepal has a long open land border with India.",
        "hi": "नेपाल की भारत से लंबी खुली ज़मीनी सीमा है।"
+      }
+     },
+     {
+      "id": "srilanka",
+      "text": {
+       "en": "Sri Lanka",
+       "hi": "श्रीलंका"
+      },
+      "desk": "sea",
+      "why": {
+       "en": "Sri Lanka is an island nation across the Palk Strait.",
+       "hi": "श्रीलंका पाल्क जलडमरूमध्य के पार एक द्वीप देश है।"
       }
      },
      {
@@ -86,10 +100,22 @@
        "en": "Bhutan",
        "hi": "भूटान"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "Bhutan touches Sikkim, West Bengal, Assam and Arunachal Pradesh.",
        "hi": "भूटान की सीमा सिक्किम, पश्चिम बंगाल, असम और अरुणाचल प्रदेश से लगती है।"
+      }
+     },
+     {
+      "id": "maldives",
+      "text": {
+       "en": "The Maldives",
+       "hi": "मालदीव"
+      },
+      "desk": "sea",
+      "why": {
+       "en": "It is a nation of islands in the Indian Ocean.",
+       "hi": "यह हिंद महासागर में द्वीपों का देश है।"
       }
      },
      {
@@ -98,10 +124,22 @@
        "en": "Bangladesh",
        "hi": "बांग्लादेश"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "Its land border with India is longer than the China border.",
        "hi": "भारत से इसकी ज़मीनी सीमा चीन की सीमा से भी लंबी है।"
+      }
+     },
+     {
+      "id": "indonesia",
+      "text": {
+       "en": "Indonesia",
+       "hi": "इंडोनेशिया"
+      },
+      "desk": "sea",
+      "why": {
+       "en": "Indonesia is part of India's wider maritime neighbourhood.",
+       "hi": "इंडोनेशिया भारत के व्यापक समुद्री पड़ोस का हिस्सा है।"
       }
      },
      {
@@ -110,10 +148,22 @@
        "en": "Myanmar",
        "hi": "म्यांमार"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "Four north-eastern states share a border with Myanmar.",
        "hi": "चार पूर्वोत्तर राज्यों की सीमा म्यांमार से लगती है।"
+      }
+     },
+     {
+      "id": "singapore",
+      "text": {
+       "en": "Singapore",
+       "hi": "सिंगापुर"
+      },
+      "desk": "sea",
+      "why": {
+       "en": "Singapore is linked to India by sea routes.",
+       "hi": "सिंगापुर समुद्री मार्गों से भारत से जुड़ा है।"
       }
      },
      {
@@ -122,7 +172,7 @@
        "en": "Pakistan",
        "hi": "पाकिस्तान"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "Pakistan is on India's north-western land border.",
        "hi": "पाकिस्तान भारत की उत्तर-पश्चिमी ज़मीनी सीमा पर है।"
@@ -134,139 +184,81 @@
        "en": "China (its region of Tibet)",
        "hi": "चीन (उसका तिब्बत क्षेत्र)"
       },
-      "bin": "land",
+      "desk": "land",
       "why": {
        "en": "The Himalayas separate India from China, whose border runs along several states.",
        "hi": "हिमालय भारत को चीन से अलग करता है और सीमा कई राज्यों से लगती है।"
       }
-     },
-     {
-      "id": "srilanka",
-      "text": {
-       "en": "Sri Lanka",
-       "hi": "श्रीलंका"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "Sri Lanka is an island nation across the Palk Strait.",
-       "hi": "श्रीलंका पाल्क जलडमरूमध्य के पार एक द्वीप देश है।"
-      }
-     },
-     {
-      "id": "maldives",
-      "text": {
-       "en": "The Maldives",
-       "hi": "मालदीव"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "It is a nation of islands in the Indian Ocean.",
-       "hi": "यह हिंद महासागर में द्वीपों का देश है।"
-      }
-     },
-     {
-      "id": "indonesia",
-      "text": {
-       "en": "Indonesia",
-       "hi": "इंडोनेशिया"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "Indonesia is part of India's wider maritime neighbourhood.",
-       "hi": "इंडोनेशिया भारत के व्यापक समुद्री पड़ोस का हिस्सा है।"
-      }
-     },
-     {
-      "id": "oman",
-      "text": {
-       "en": "Oman",
-       "hi": "ओमान"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "Oman lies across the Arabian Sea.",
-       "hi": "ओमान अरब सागर के पार है।"
-      }
-     },
-     {
-      "id": "singapore",
-      "text": {
-       "en": "Singapore",
-       "hi": "सिंगापुर"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "Singapore is linked to India by sea routes.",
-       "hi": "सिंगापुर समुद्री मार्गों से भारत से जुड़ा है।"
-      }
-     },
-     {
-      "id": "thailand",
-      "text": {
-       "en": "Thailand",
-       "hi": "थाईलैंड"
-      },
-      "bin": "sea",
-      "why": {
-       "en": "Thailand is part of the maritime neighbourhood.",
-       "hi": "थाईलैंड समुद्री पड़ोस का हिस्सा है।"
-      }
      }
-    ]
+    ],
+    "title": {
+     "en": "Land neighbour or sea neighbour?",
+     "hi": "ज़मीनी पड़ोसी या समुद्री पड़ोसी?"
+    },
+    "mode": "assign"
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Some neighbours share a land border with India. Others are across the sea, but still close by.",
+      "hi": "कुछ पड़ोसी भारत के साथ ज़मीनी सीमा बाँटते हैं। कुछ समुद्र के पार हैं, फिर भी पास हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:land",
+     "expect": "placed:nepal",
+     "say": {
+      "en": "Nepal: send it to the right board.",
+      "hi": "नेपाल: इसे सही बोर्ड पर भेजो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "put:sea",
+     "expect": "placed:srilanka",
+     "say": {
+      "en": "Sri Lanka is an island to the south. Where does it go?",
+      "hi": "श्रीलंका दक्षिण में एक द्वीप है। यह कहाँ जाएगा?"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Is Sri Lanka a land neighbour or a neighbour across the sea?",
-      "hi": "श्रीलंका ज़मीनी पड़ोसी है या समुद्र पार का पड़ोसी?"
+      "en": "Bhutan lies in the eastern Himalaya, next to Sikkim and Assam. Which board?",
+      "hi": "भूटान पूर्वी हिमालय में, सिक्किम और असम के पास है। कौन-सा बोर्ड?"
      },
      "options": [
       {
-       "id": "sea",
-       "en": "Across the sea",
-       "hi": "समुद्र पार का"
+       "id": "land",
+       "en": "Shares a land border",
+       "hi": "ज़मीनी सीमा बाँटता है"
       },
       {
-       "id": "land",
-       "en": "A land neighbour",
-       "hi": "ज़मीनी पड़ोसी"
+       "id": "sea",
+       "en": "Across the sea",
+       "hi": "समुद्र के पार"
       }
      ],
-     "answer": "sea"
+     "answer": "land"
     },
     {
      "kind": "do",
-     "target": "card:nepal",
-     "expect": "correct:nepal",
+     "target": "put:land",
+     "expect": "placed:bhutan",
      "say": {
-      "en": "Place Nepal in the right group.",
-      "hi": "नेपाल को सही समूह में रखो।"
+      "en": "Send Bhutan to its board.",
+      "hi": "भूटान को उसके बोर्ड पर भेजो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:srilanka",
-     "expect": "correct:srilanka",
+     "target": "put:sea",
+     "expect": "placed:maldives",
      "say": {
-      "en": "Now place Sri Lanka.",
-      "hi": "अब श्रीलंका को रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest, then press Check.",
-      "hi": "बाक़ी छाँटो, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A neighbour is not only a country that shares a land border. India has land neighbours such as Nepal, Bhutan, Bangladesh, Myanmar, Pakistan and China, and maritime neighbours across the sea such as Sri Lanka and the Maldives. A wider neighbourhood includes Oman, Thailand, Singapore and Indonesia, joined to us by the ocean.",
-      "hi": "पड़ोसी केवल वही देश नहीं जिसकी ज़मीनी सीमा लगती हो। भारत के ज़मीनी पड़ोसी हैं नेपाल, भूटान, बांग्लादेश, म्यांमार, पाकिस्तान और चीन, और समुद्र पार के पड़ोसी हैं श्रीलंका और मालदीव। बड़े पड़ोस में ओमान, थाईलैंड, सिंगापुर और इंडोनेशिया भी हैं, जो हमसे समुद्र से जुड़े हैं।"
+      "en": "The Maldives, a chain of islands in the Indian Ocean.",
+      "hi": "मालदीव, हिंद महासागर में द्वीपों की एक माला।"
      }
     },
     {
@@ -274,47 +266,47 @@
      "items": [
       {
        "q": {
-        "en": "What is a maritime neighbour?",
-        "hi": "समुद्री पड़ोसी क्या है?"
+        "en": "Which of these is a sea neighbour of India?",
+        "hi": "इनमें से कौन भारत का समुद्री पड़ोसी है?"
        },
        "options": [
         {
-         "en": "A country joined to us by a shared sea or ocean, even without a land border",
-         "hi": "ऐसा देश जो साझा समुद्र या महासागर से जुड़ा हो, चाहे ज़मीनी सीमा न हो"
+         "en": "Sri Lanka",
+         "hi": "श्रीलंका"
         },
         {
-         "en": "A country whose capital has the word sea in its name",
-         "hi": "ऐसा देश जिसकी राजधानी के नाम में समुद्र शब्द हो"
+         "en": "Nepal",
+         "hi": "नेपाल"
         },
         {
-         "en": "Only a country with a port",
-         "hi": "केवल बंदरगाह वाला देश"
+         "en": "Bangladesh",
+         "hi": "बांग्लादेश"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The sea links countries, so they can be neighbours without a land border.",
-        "hi": "समुद्र देशों को जोड़ता है, इसलिए वे बिना ज़मीनी सीमा के भी पड़ोसी हो सकते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The name of a capital has nothing to do with it.",
-         "hi": "राजधानी के नाम का इससे कोई संबंध नहीं।"
+         "en": "Nepal touches India by land.",
+         "hi": "नेपाल भारत से ज़मीन से जुड़ा है।"
         },
         {
-         "en": "Many countries with ports are far away; what matters is the shared sea.",
-         "hi": "बंदरगाह वाले कई देश दूर हैं; मायने साझा समुद्र के हैं।"
+         "en": "Bangladesh shares a long land border with India.",
+         "hi": "बांग्लादेश भारत के साथ लंबी ज़मीनी सीमा बाँटता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Sri Lanka is across the narrow Palk Strait, so it is a neighbour by sea.",
+        "hi": "श्रीलंका पतले पाक जलडमरूमध्य के पार है, इसलिए समुद्री पड़ोसी है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Pick one sea neighbour and one land neighbour. Name one thing India shares with each.",
-      "hi": "एक समुद्री और एक ज़मीनी पड़ोसी चुनो। हर एक के साथ भारत की एक साझा चीज़ का नाम बताओ।"
+      "en": "Sort the rest of the countries.",
+      "hi": "बाक़ी देशों को छाँटो।"
      }
     }
    ]
@@ -322,181 +314,136 @@
   {
    "id": "c07-social_science-gees2-ch02-ties",
    "topic": "2.2",
-   "template": "match",
+   "template": "scenario",
    "title": {
-    "en": "Links with our neighbours",
-    "hi": "पड़ोसियों के साथ हमारे रिश्ते"
+    "en": "Crossing to our neighbours",
+    "hi": "पड़ोसियों के पास जाना"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "setting": "school",
+    "role": {
+     "en": "A student planning a school trip",
+     "hi": "स्कूल यात्रा की योजना बनाता विद्यार्थी"
+    },
+    "scenes": [
      {
       "id": "nepal",
-      "left": {
-       "en": "Nepal",
-       "hi": "नेपाल"
+      "text": {
+       "en": "Your class is going on a trip to Nepal by bus. Your friend Kabir worries: “Do we need a visa to cross the border?” What do you tell him?",
+       "hi": "तुम्हारी कक्षा बस से नेपाल की यात्रा पर जा रही है। तुम्हारा दोस्त कबीर चिंतित है: “क्या सीमा पार करने के लिए वीज़ा चाहिए?” तुम उसे क्या बताओगे?"
       },
-      "right": {
-       "en": "An open border where people cross without a visa or passport",
-       "hi": "खुली सीमा जहाँ बिना वीज़ा या पासपोर्ट के लोग आते-जाते हैं"
-      },
-      "why": {
-       "en": "The 1950 treaty allows free movement of people and goods.",
-       "hi": "1950 की संधि लोगों और सामान को आने-जाने की आज़ादी देती है।"
-      }
+      "choices": [
+       {
+        "id": "open",
+        "text": {
+         "en": "No visa is needed; carry a valid identity card",
+         "hi": "वीज़ा नहीं चाहिए; सही पहचान-पत्र साथ रखो"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Right. India and Nepal have an open border. Indians can cross with a valid ID such as a passport or voter card.",
+         "hi": "सही। भारत और नेपाल की सीमा खुली है। भारतीय पासपोर्ट या मतदाता पहचान-पत्र जैसे सही पहचान-पत्र से जा सकते हैं।"
+        },
+        "good": true
+       },
+       {
+        "id": "visa",
+        "text": {
+         "en": "Yes, everyone needs a visa",
+         "hi": "हाँ, सबको वीज़ा चाहिए"
+        },
+        "next": "pilgrim",
+        "feedback": {
+         "en": "Not so. People cross between India and Nepal without a visa; this is one of the closest ties between neighbours.",
+         "hi": "ऐसा नहीं है। लोग भारत और नेपाल के बीच बिना वीज़ा आते-जाते हैं; यह पड़ोसियों के सबसे गहरे रिश्तों में से एक है।"
+        },
+        "good": false
+       }
+      ]
      },
      {
-      "id": "bhutan",
-      "left": {
-       "en": "Bhutan",
-       "hi": "भूटान"
+      "id": "pilgrim",
+      "text": {
+       "en": "Next year, Tara’s grandfather wants to visit the gurdwara at Kartarpur in Pakistan, where Guru Nanak spent his last years. How can he go?",
+       "hi": "अगले साल तारा के दादाजी पाकिस्तान में करतारपुर गुरुद्वारे जाना चाहते हैं, जहाँ गुरु नानक ने अपने आख़िरी साल बिताए। वे कैसे जा सकते हैं?"
       },
-      "right": {
-       "en": "Rivers and hydroelectric power plants, and shared Buddhist pilgrim sites",
-       "hi": "नदियाँ और जलविद्युत संयंत्र, और साझा बौद्ध तीर्थ-स्थल"
-      },
-      "why": {
-       "en": "Power from Bhutan's rivers is shared with India.",
-       "hi": "भूटान की नदियों की बिजली भारत से साझा की जाती है।"
-      }
-     },
-     {
-      "id": "bangladesh",
-      "left": {
-       "en": "Bangladesh",
-       "hi": "बांग्लादेश"
-      },
-      "right": {
-       "en": "The Bangla language, shared rivers and the Sundarbans mangrove forest",
-       "hi": "बांग्ला भाषा, साझा नदियाँ और सुंदरबन का मैंग्रोव वन"
-      },
-      "why": {
-       "en": "Both countries look after the Sundarbans together.",
-       "hi": "दोनों देश सुंदरबन की देखभाल साथ करते हैं।"
-      }
-     },
-     {
-      "id": "myanmar",
-      "left": {
-       "en": "Myanmar",
-       "hi": "म्यांमार"
-      },
-      "right": {
-       "en": "The gateway to South-East Asia; India helped restore the Ananda temple at Bagan",
-       "hi": "दक्षिण-पूर्व एशिया का द्वार; भारत ने बागान के आनंद मंदिर के पुनरुद्धार में मदद की"
-      },
-      "why": {
-       "en": "A land border and a sea boundary link the two.",
-       "hi": "ज़मीनी सीमा और समुद्री सीमा दोनों उन्हें जोड़ती हैं।"
-      }
-     },
-     {
-      "id": "china",
-      "left": {
-       "en": "China",
-       "hi": "चीन"
-      },
-      "right": {
-       "en": "Buddhism travelled there from India, and monks like Xuanzang came to Indian centres of learning",
-       "hi": "बौद्ध धर्म भारत से वहाँ पहुँचा, और ह्वेनसांग जैसे भिक्षु भारत के शिक्षा-केंद्रों में आए"
-      },
-      "why": {
-       "en": "Buddhism reached China about the 1st century CE along trade and pilgrim routes.",
-       "hi": "बौद्ध धर्म लगभग पहली सदी ई. में व्यापार और तीर्थ-मार्गों से चीन पहुँचा।"
-      }
-     },
-     {
-      "id": "pakistan",
-      "left": {
-       "en": "Pakistan",
-       "hi": "पाकिस्तान"
-      },
-      "right": {
-       "en": "The Kartarpur Corridor lets Indian pilgrims visit a gurdwara with a permit, no visa",
-       "hi": "करतारपुर गलियारा भारतीय तीर्थयात्रियों को बिना वीज़ा, परमिट से गुरुद्वारे के दर्शन करने देता है"
-      },
-      "why": {
-       "en": "It opened in 2019 for Guru Nanak's 550th birth anniversary.",
-       "hi": "यह 2019 में गुरु नानक की 550वीं जयंती पर खुला।"
-      }
-     },
-     {
-      "id": "srilanka",
-      "left": {
-       "en": "Sri Lanka",
-       "hi": "श्रीलंका"
-      },
-      "right": {
-       "en": "Only about 32 km of sea (Palk Strait) apart at the nearest point",
-       "hi": "निकटतम बिंदु पर बस लगभग 32 किमी समुद्र (पाल्क जलडमरूमध्य) की दूरी"
-      },
-      "why": {
-       "en": "Buddhism reached the island with Mahendra and Sanghamitra in the 3rd century BCE.",
-       "hi": "बौद्ध धर्म तीसरी सदी ई.पू. में महेंद्र और संघमित्रा के साथ वहाँ पहुँचा।"
-      }
+      "choices": [
+       {
+        "id": "corridor",
+        "text": {
+         "en": "Through the Kartarpur Corridor, with a permit and no visa",
+         "hi": "करतारपुर कॉरिडोर से, परमिट के साथ, बिना वीज़ा"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Yes. The corridor lets Indian pilgrims visit with a permit.",
+         "hi": "हाँ। कॉरिडोर भारतीय तीर्थयात्रियों को परमिट के साथ जाने देता है।"
+        },
+        "good": true
+       },
+       {
+        "id": "cannot",
+        "text": {
+         "en": "He cannot go at all",
+         "hi": "वे बिल्कुल नहीं जा सकते"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "There is a special corridor for pilgrims.",
+         "hi": "तीर्थयात्रियों के लिए एक ख़ास कॉरिडोर है।"
+        },
+        "good": false
+       }
+      ]
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "India has deep ties with each neighbour: shared rivers, languages, faiths, trade and travel.",
+      "hi": "भारत के हर पड़ोसी से गहरे रिश्ते हैं: साझी नदियाँ, भाषाएँ, आस्थाएँ, व्यापार और यात्राएँ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which neighbour lets Indians cross the border without a passport or visa?",
-      "hi": "कौन-सा पड़ोसी भारतीयों को बिना पासपोर्ट या वीज़ा के सीमा पार करने देता है?"
+      "en": "Do Indians need a visa to travel to Nepal?",
+      "hi": "क्या भारतीयों को नेपाल जाने के लिए वीज़ा चाहिए?"
      },
      "options": [
       {
-       "id": "nepal",
-       "en": "Nepal",
-       "hi": "नेपाल"
+       "id": "no",
+       "en": "No, the border is open",
+       "hi": "नहीं, सीमा खुली है"
       },
       {
-       "id": "china",
-       "en": "China",
-       "hi": "चीन"
-      },
-      {
-       "id": "srilanka",
-       "en": "Sri Lanka",
-       "hi": "श्रीलंका"
+       "id": "yes",
+       "en": "Yes, always",
+       "hi": "हाँ, हमेशा"
       }
      ],
-     "answer": "nepal"
+     "answer": "no"
     },
     {
      "kind": "do",
-     "target": "left:nepal",
-     "expect": "matched:nepal",
+     "target": "choice:nepal:open",
+     "expect": "chose:open",
      "say": {
-      "en": "Match Nepal with its special link.",
-      "hi": "नेपाल को उसके ख़ास रिश्ते से मिलाओ।"
+      "en": "Tell Kabir what is needed to cross into Nepal.",
+      "hi": "कबीर को बताओ कि नेपाल जाने के लिए क्या चाहिए।"
      }
     },
     {
      "kind": "do",
-     "target": "left:bhutan",
-     "expect": "matched:bhutan",
+     "target": "next",
+     "expect": "ended",
      "say": {
-      "en": "Now match Bhutan.",
-      "hi": "अब भूटान को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "India shares culture, trade, rivers and faith with her neighbours. Buddhism links her with China, Bhutan, Myanmar and Sri Lanka, rivers and forests with Bangladesh and Bhutan, an open border with Nepal, and a pilgrim corridor with Pakistan. Living with neighbours means sharing, as well as sometimes disagreeing.",
-      "hi": "भारत की संस्कृति, व्यापार, नदियाँ और आस्थाएँ पड़ोसियों के साथ साझा हैं। बौद्ध धर्म उसे चीन, भूटान, म्यांमार और श्रीलंका से जोड़ता है, नदियाँ और वन बांग्लादेश और भूटान से, खुली सीमा नेपाल से और तीर्थ-गलियारा पाकिस्तान से। पड़ोसियों के साथ रहने का अर्थ साझा करना है, और कभी-कभी असहमत होना भी।"
+      "en": "Press Next to finish the story.",
+      "hi": "कहानी पूरी करने के लिए आगे दबाओ।"
      }
     },
     {
@@ -504,47 +451,47 @@
      "items": [
       {
        "q": {
-        "en": "The Kartarpur Corridor is an example of what?",
-        "hi": "करतारपुर गलियारा किसका उदाहरण है?"
+        "en": "Which neighbour gets much of its income by selling hydroelectric power to India?",
+        "hi": "कौन-सा पड़ोसी भारत को पनबिजली बेचकर अच्छी कमाई करता है?"
        },
        "options": [
         {
-         "en": "A shared heritage that can bring neighbours together, helping pilgrims cross a border",
-         "hi": "साझा विरासत का, जो पड़ोसियों को जोड़ सकती है और तीर्थयात्रियों को सीमा पार कराती है"
+         "en": "Bhutan",
+         "hi": "भूटान"
         },
         {
-         "en": "A new railway line",
-         "hi": "एक नई रेल लाइन"
+         "en": "Sri Lanka",
+         "hi": "श्रीलंका"
         },
         {
-         "en": "A sea route for ships",
-         "hi": "जहाज़ों का समुद्री मार्ग"
+         "en": "The Maldives",
+         "hi": "मालदीव"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "It lets pilgrims visit Gurdwara Darbar Sahib, the resting place of Guru Nanak, with a permit.",
-        "hi": "यह तीर्थयात्रियों को परमिट से गुरुद्वारा दरबार साहिब जाने देता है, जहाँ गुरु नानक का अंतिम विश्राम स्थल है।"
-       },
        "wrong": [
         "",
         {
-         "en": "It is a walking route for pilgrims, not a railway.",
-         "hi": "यह तीर्थयात्रियों के लिए पैदल मार्ग है, रेल लाइन नहीं।"
+         "en": "Sri Lanka is an island; its ties with India are mostly by sea.",
+         "hi": "श्रीलंका एक द्वीप है; भारत से उसके रिश्ते ज़्यादातर समुद्र से हैं।"
         },
         {
-         "en": "It is a land crossing, not a sea route.",
-         "hi": "यह ज़मीनी रास्ता है, समुद्री मार्ग नहीं।"
+         "en": "The Maldives are flat coral islands with no big rivers.",
+         "hi": "मालदीव समतल मूँगा द्वीप हैं जहाँ बड़ी नदियाँ नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Bhutan’s fast mountain rivers drive power plants, and India buys the electricity.",
+        "hi": "भूटान की तेज़ पहाड़ी नदियाँ बिजलीघर चलाती हैं, और भारत वह बिजली ख़रीदता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Which neighbour's language, food or festival do you know? Share one thing you like about it.",
-      "hi": "किस पड़ोसी की भाषा, भोजन या त्योहार से आप परिचित हैं? उसकी एक पसंद की बात साझा करो।"
+      "en": "Play again and try the other answers.",
+      "hi": "फिर खेलो और दूसरे जवाब आज़माओ।"
      }
     }
    ]
@@ -554,17 +501,16 @@
    "topic": "2.2",
    "template": "map",
    "title": {
-    "en": "Capitals of the neighbourhood",
-    "hi": "पड़ोस की राजधानियाँ"
+    "en": "Capitals of our neighbours",
+    "hi": "हमारे पड़ोसियों की राजधानियाँ"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "asia",
     "layers": [
      "mountains"
     ],
-    "task": "label",
     "places": [
      "kathmandu",
      "dhaka",
@@ -574,62 +520,66 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:kathmandu",
+     "expect": "located:kathmandu",
+     "say": {
+      "en": "Find Kathmandu, the capital of Nepal, in a valley of the Himalaya.",
+      "hi": "काठमांडू खोजो, नेपाल की राजधानी, हिमालय की एक घाटी में।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:dhaka",
+     "expect": "located:dhaka",
+     "say": {
+      "en": "Find Dhaka, the capital of Bangladesh, near the mouths of the Ganga and the Brahmaputra.",
+      "hi": "ढाका खोजो, बांग्लादेश की राजधानी, गंगा और ब्रह्मपुत्र के मुहानों के पास।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Which of these capitals is the closest to the Himalayas?",
-      "hi": "इनमें से कौन-सी राजधानी हिमालय के सबसे निकट है?"
+      "en": "Colombo is the capital of Sri Lanka. Will it be north or south of India’s tip?",
+      "hi": "कोलंबो श्रीलंका की राजधानी है। यह भारत के सिरे से उत्तर में होगा या दक्षिण में?"
      },
      "options": [
       {
-       "id": "kathmandu",
-       "en": "Kathmandu",
-       "hi": "काठमांडू"
+       "id": "south",
+       "en": "South",
+       "hi": "दक्षिण"
       },
       {
-       "id": "colombo",
-       "en": "Colombo",
-       "hi": "कोलंबो"
-      },
-      {
-       "id": "dhaka",
-       "en": "Dhaka",
-       "hi": "ढाका"
+       "id": "north",
+       "en": "North",
+       "hi": "उत्तर"
       }
      ],
-     "answer": "kathmandu"
+     "answer": "south"
     },
     {
      "kind": "do",
-     "target": "layer:mountains",
-     "expect": "layer:mountains",
+     "target": "place:colombo",
+     "expect": "located:colombo",
      "say": {
-      "en": "Switch on the mountains layer.",
-      "hi": "पर्वतों की परत चालू करो।"
+      "en": "Find Colombo on the island of Sri Lanka.",
+      "hi": "श्रीलंका द्वीप पर कोलंबो खोजो।"
      }
     },
     {
      "kind": "do",
-     "target": "label:kathmandu",
-     "expect": "located:kathmandu",
+     "target": "place:beijing",
+     "expect": "located:beijing",
      "say": {
-      "en": "Put the label for Kathmandu, capital of Nepal.",
-      "hi": "नेपाल की राजधानी काठमांडू का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:beijing",
-     "expect": "labelled",
-     "say": {
-      "en": "Label Beijing, the capital of China, and finish.",
-      "hi": "चीन की राजधानी बीजिंग का लेबल लगाओ और पूरा करो।"
+      "en": "Find Beijing, the capital of China, far beyond the Himalaya.",
+      "hi": "बीजिंग खोजो, चीन की राजधानी, हिमालय से बहुत आगे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Kathmandu lies in the lap of the Himalayas, Dhaka on the Ganga-Brahmaputra delta, Colombo on the coast of an island, and Beijing far to the north-east across the mountains. Capitals tell us where the countries around India are, and the land around them shapes their lives.",
-      "hi": "काठमांडू हिमालय की गोद में है, ढाका गंगा-ब्रह्मपुत्र डेल्टा पर, कोलंबो एक द्वीप के तट पर, और बीजिंग पहाड़ों के पार उत्तर-पूर्व में दूर है। राजधानियाँ बताती हैं कि भारत के आसपास के देश कहाँ हैं, और उनके आसपास की भूमि उनके जीवन को आकार देती है।"
+      "en": "The Himalaya lies between India and China. Monks, traders and ideas still crossed these mountains for centuries.",
+      "hi": "भारत और चीन के बीच हिमालय है। फिर भी सदियों तक भिक्षु, व्यापारी और विचार इन पहाड़ों को पार करते रहे।"
      }
     },
     {
@@ -637,7 +587,7 @@
      "items": [
       {
        "q": {
-        "en": "Which capital lies on an island?",
+        "en": "Which capital is on an island?",
         "hi": "कौन-सी राजधानी एक द्वीप पर है?"
        },
        "options": [
@@ -650,34 +600,34 @@
          "hi": "काठमांडू"
         },
         {
-         "en": "Beijing",
-         "hi": "बीजिंग"
+         "en": "Dhaka",
+         "hi": "ढाका"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Sri Lanka is an island nation, and Colombo is its largest city on the coast.",
-        "hi": "श्रीलंका द्वीप देश है, और कोलंबो तट पर उसका सबसे बड़ा नगर है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Nepal has no coast. It is landlocked in the Himalayas.",
-         "hi": "नेपाल का कोई तट नहीं। वह हिमालय में स्थलरुद्ध है।"
+         "en": "Kathmandu is in the mountains of Nepal.",
+         "hi": "काठमांडू नेपाल के पहाड़ों में है।"
         },
         {
-         "en": "China is a big mainland country, not an island.",
-         "hi": "चीन एक बड़ा मुख्य-भूमि वाला देश है, द्वीप नहीं।"
+         "en": "Dhaka is on the mainland, on a river delta.",
+         "hi": "ढाका मुख्य भूमि पर, नदी के डेल्टा पर है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Colombo is on the west coast of the island of Sri Lanka.",
+        "hi": "कोलंबो श्रीलंका द्वीप के पश्चिमी तट पर है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Find the capital of the neighbour you like most. Which direction from Delhi is it?",
-      "hi": "अपने पसंदीदा पड़ोसी की राजधानी ढूँढो। वह दिल्ली से किस दिशा में है?"
+      "en": "Tap the mountains and other places on the map.",
+      "hi": "मानचित्र पर पहाड़ और दूसरी जगहें छुओ।"
      }
     }
    ]
@@ -687,17 +637,16 @@
    "topic": "2.3",
    "template": "map",
    "title": {
-    "en": "The three waters around India",
-    "hi": "भारत के चारों ओर के तीन जलाशय"
+    "en": "The seas around India",
+    "hi": "भारत के चारों ओर के समुद्र"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "base": "india",
     "layers": [
      "ports"
     ],
-    "task": "label",
     "places": [
      "arabian-sea",
      "bay-of-bengal",
@@ -706,10 +655,28 @@
    },
    "steps": [
     {
+     "kind": "do",
+     "target": "place:arabian-sea",
+     "expect": "located:arabian-sea",
+     "say": {
+      "en": "Tap the Arabian Sea, to the west of the peninsula.",
+      "hi": "प्रायद्वीप के पश्चिम में अरब सागर को छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:bay-of-bengal",
+     "expect": "located:bay-of-bengal",
+     "say": {
+      "en": "Tap the Bay of Bengal, to the east.",
+      "hi": "पूर्व में बंगाल की खाड़ी को छुओ।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "India has water on three sides. Which ocean lies to the south?",
-      "hi": "भारत की तीन ओर पानी है। दक्षिण में कौन-सा महासागर है?"
+      "en": "Which is the only ocean named after a country?",
+      "hi": "कौन-सा महासागर अकेला है जो किसी देश के नाम पर है?"
      },
      "options": [
       {
@@ -721,47 +688,24 @@
        "id": "pacific",
        "en": "The Pacific Ocean",
        "hi": "प्रशांत महासागर"
-      },
-      {
-       "id": "arctic",
-       "en": "The Arctic Ocean",
-       "hi": "आर्कटिक महासागर"
       }
      ],
      "answer": "indian"
     },
     {
      "kind": "do",
-     "target": "label:arabian-sea",
-     "expect": "located:arabian-sea",
+     "target": "place:indian-ocean",
+     "expect": "located:indian-ocean",
      "say": {
-      "en": "Put the label for the Arabian Sea on the west.",
-      "hi": "पश्चिम में अरब सागर का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:bay-of-bengal",
-     "expect": "located:bay-of-bengal",
-     "say": {
-      "en": "Now label the Bay of Bengal on the east.",
-      "hi": "अब पूर्व में बंगाल की खाड़ी का लेबल लगाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "label:indian-ocean",
-     "expect": "labelled",
-     "say": {
-      "en": "Label the Indian Ocean in the south.",
-      "hi": "दक्षिण में हिंद महासागर का लेबल लगाओ।"
+      "en": "Tap the Indian Ocean to the south.",
+      "hi": "दक्षिण में हिंद महासागर को छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "India is a peninsula: the Arabian Sea is on her west, the Bay of Bengal on her east and the Indian Ocean in the south. About 11,100 km of coastline gives India ports and sea routes to West Asia, Africa and South-East Asia. This is why the sea is so important for India and her maritime neighbours.",
-      "hi": "भारत प्रायद्वीप है: पश्चिम में अरब सागर, पूर्व में बंगाल की खाड़ी और दक्षिण में हिंद महासागर है। लगभग 11,100 किमी लंबा तट भारत को बंदरगाह और पश्चिम एशिया, अफ़्रीका व दक्षिण-पूर्व एशिया के समुद्री मार्ग देता है। इसीलिए भारत और उसके समुद्री पड़ोसियों के लिए समुद्र इतना महत्त्वपूर्ण है।"
+      "en": "India has a long coastline with busy ports on both sides. Ships through the Indian Ocean carry a large share of the world’s trade.",
+      "hi": "भारत का तट लंबा है और दोनों ओर व्यस्त बंदरगाह हैं। हिंद महासागर से जहाज़ दुनिया के व्यापार का बड़ा हिस्सा ले जाते हैं।"
      }
     },
     {
@@ -769,47 +713,39 @@
      "items": [
       {
        "q": {
-        "en": "Which water body is on the east of India?",
-        "hi": "भारत के पूर्व में कौन-सा जलाशय है?"
+        "en": "Which sea lies to the west of India?",
+        "hi": "भारत के पश्चिम में कौन-सा समुद्र है?"
        },
        "options": [
-        {
-         "en": "The Bay of Bengal",
-         "hi": "बंगाल की खाड़ी"
-        },
         {
          "en": "The Arabian Sea",
          "hi": "अरब सागर"
         },
         {
-         "en": "The Atlantic Ocean",
-         "hi": "अटलांटिक महासागर"
+         "en": "The Bay of Bengal",
+         "hi": "बंगाल की खाड़ी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The Bay of Bengal lies on the east coast.",
-        "hi": "बंगाल की खाड़ी पूर्वी तट पर है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The Arabian Sea is to the west.",
-         "hi": "अरब सागर पश्चिम में है।"
-        },
-        {
-         "en": "The Atlantic Ocean is far from India.",
-         "hi": "अटलांटिक महासागर भारत से बहुत दूर है।"
+         "en": "The Bay of Bengal is to the east.",
+         "hi": "बंगाल की खाड़ी पूर्व में है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The Arabian Sea washes the west coast, from Gujarat to Kerala.",
+        "hi": "अरब सागर गुजरात से केरल तक पश्चिमी तट को छूता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Switch the ports layer on and off. Which ports are on the Arabian Sea side and which on the Bay of Bengal side?",
-      "hi": "बंदरगाह वाली परत चालू-बंद करो। कौन-से बंदरगाह अरब सागर की ओर हैं और कौन-से बंगाल की खाड़ी की ओर?"
+      "en": "Tap the ports on both coasts.",
+      "hi": "दोनों तटों के बंदरगाह छुओ।"
      }
     }
    ]
@@ -941,146 +877,112 @@
   {
    "id": "c07-social_science-gees2-ch02-ocean",
    "topic": "2.3",
-   "template": "match",
+   "template": "data",
    "title": {
-    "en": "Numbers of the Indian Ocean and the coast",
-    "hi": "हिंद महासागर और तट के आँकड़े"
+    "en": "How busy is the Indian Ocean?",
+    "hi": "हिंद महासागर कितना व्यस्त है?"
    },
-   "minutes": 5,
-   "level": "stretch",
+   "minutes": 6,
+   "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "chart": "bar",
+    "views": [
+     "bar"
+    ],
+    "show": 0,
+    "data": [
      {
-      "id": "ships",
-      "left": {
-       "en": "Container ships of the world using the Indian Ocean",
-       "hi": "हिंद महासागर से गुज़रने वाले दुनिया के कंटेनर जहाज़"
+      "label": {
+       "en": "Container ships",
+       "hi": "कंटेनर जहाज़"
       },
-      "right": {
-       "en": "About half",
-       "hi": "लगभग आधे"
-      },
-      "why": {
-       "en": "It is a very busy sea route.",
-       "hi": "यह बहुत व्यस्त समुद्री मार्ग है।"
-      }
+      "value": 50
      },
      {
-      "id": "bulk",
-      "left": {
-       "en": "Bulk cargo of the world carried on the Indian Ocean",
-       "hi": "हिंद महासागर से ढोया जाने वाला दुनिया का थोक माल"
+      "label": {
+       "en": "Bulk cargo",
+       "hi": "थोक माल"
       },
-      "right": {
-       "en": "About one third",
-       "hi": "लगभग एक तिहाई"
-      },
-      "why": {
-       "en": "Bulk cargo includes coal, grain and ore.",
-       "hi": "थोक माल में कोयला, अनाज और अयस्क आते हैं।"
-      }
+      "value": 33
      },
      {
-      "id": "oil",
-      "left": {
-       "en": "Oil of the world carried on the Indian Ocean",
-       "hi": "हिंद महासागर से ढोया जाने वाला दुनिया का तेल"
+      "label": {
+       "en": "Oil",
+       "hi": "तेल"
       },
-      "right": {
-       "en": "About two-thirds",
-       "hi": "लगभग दो-तिहाई"
-      },
-      "why": {
-       "en": "Many countries depend on this oil route.",
-       "hi": "कई देश इस तेल-मार्ग पर निर्भर हैं।"
-      }
-     },
-     {
-      "id": "coast",
-      "left": {
-       "en": "India's coastline",
-       "hi": "भारत का समुद्र तट"
-      },
-      "right": {
-       "en": "About 11,100 km",
-       "hi": "लगभग 11,100 किमी"
-      },
-      "why": {
-       "en": "It gives India ports and sea trade.",
-       "hi": "यह भारत को बंदरगाह और समुद्री व्यापार देता है।"
-      }
-     },
-     {
-      "id": "land",
-      "left": {
-       "en": "India's total land boundary",
-       "hi": "भारत की कुल ज़मीनी सीमा"
-      },
-      "right": {
-       "en": "Over 15,100 km",
-       "hi": "15,100 किमी से अधिक"
-      },
-      "why": {
-       "en": "It passes through deserts, plains, forests and mountains.",
-       "hi": "यह रेगिस्तानों, मैदानों, जंगलों और पहाड़ों से गुज़रती है।"
-      }
+      "value": 67
      }
     ]
    },
    "steps": [
     {
+     "kind": "explain",
+     "say": {
+      "en": "Each bar will show about what share (per cent) of the world’s container ships, bulk cargo or oil moves across the Indian Ocean. The figures are rounded.",
+      "hi": "हर स्तंभ दिखाएगा कि दुनिया के कंटेनर जहाज़ों, थोक माल या तेल का लगभग कितना हिस्सा (प्रतिशत) हिंद महासागर से जाता है। आँकड़े गोल किए हुए हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Plot the first bar: about half (50 per cent) of the world’s container ships use this ocean.",
+      "hi": "पहला स्तंभ बनाओ: दुनिया के लगभग आधे (50 प्रतिशत) कंटेनर जहाज़ यह महासागर इस्तेमाल करते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "add-row",
+     "expect": "plotted",
+     "say": {
+      "en": "Plot the next bar: bulk cargo such as coal and grain.",
+      "hi": "अगला स्तंभ बनाओ: कोयला और अनाज जैसा थोक माल।"
+     }
+    },
+    {
      "kind": "predict",
      "say": {
-      "en": "Is the sea coast of India longer or shorter than its land boundary?",
-      "hi": "भारत का समुद्र तट उसकी ज़मीनी सीमा से लंबा है या छोटा?"
+      "en": "Will the oil bar be taller or shorter than the container ships bar?",
+      "hi": "तेल का स्तंभ कंटेनर जहाज़ों के स्तंभ से ऊँचा होगा या नीचा?"
      },
      "options": [
       {
-       "id": "shorter",
-       "en": "Shorter",
-       "hi": "छोटा"
+       "id": "taller",
+       "en": "Taller",
+       "hi": "ऊँचा"
       },
       {
-       "id": "longer",
-       "en": "Longer",
-       "hi": "लंबा"
+       "id": "shorter",
+       "en": "Shorter",
+       "hi": "नीचा"
       }
      ],
-     "answer": "shorter"
+     "answer": "taller"
     },
     {
      "kind": "do",
-     "target": "left:oil",
-     "expect": "matched:oil",
+     "target": "add-row",
+     "expect": "plotted",
      "say": {
-      "en": "Match oil with its share of Indian Ocean traffic.",
-      "hi": "तेल को हिंद महासागर के यातायात में उसके हिस्से से मिलाओ।"
+      "en": "Plot the oil bar: about two-thirds of the world’s oil travels on the Indian Ocean.",
+      "hi": "तेल का स्तंभ बनाओ: दुनिया का लगभग दो-तिहाई तेल हिंद महासागर से जाता है।"
      }
     },
     {
      "kind": "do",
-     "target": "left:coast",
-     "expect": "matched:coast",
+     "target": "sort",
+     "expect": "sorted",
      "say": {
-      "en": "Now match the coastline.",
-      "hi": "अब समुद्र तट को मिलाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Press Sort to line the bars up by size.",
+      "hi": "स्तंभों को आकार के क्रम में लगाने के लिए क्रम दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Indian Ocean is the third-largest ocean and a very busy trade route: about half the world's container ships and about two-thirds of its oil pass through it. India's coastline is about 11,100 km, shorter than her land boundary of over 15,100 km. The sea links India with West Asia, Africa and South-East Asia.",
-      "hi": "हिंद महासागर तीसरा सबसे बड़ा महासागर और बहुत व्यस्त व्यापार-मार्ग है: दुनिया के लगभग आधे कंटेनर जहाज़ और लगभग दो-तिहाई तेल इससे गुज़रता है। भारत का तट लगभग 11,100 किमी है, जो उसकी 15,100 किमी से अधिक ज़मीनी सीमा से छोटा है। समुद्र भारत को पश्चिम एशिया, अफ़्रीका और दक्षिण-पूर्व एशिया से जोड़ता है।"
+      "en": "This is why the sea routes near India matter so much to the world, and why India keeps its coasts and sea lanes safe.",
+      "hi": "इसीलिए भारत के पास के समुद्री रास्ते दुनिया के लिए इतने अहम हैं, और भारत अपने तटों और समुद्री रास्तों को सुरक्षित रखता है।"
      }
     },
     {
@@ -1088,17 +990,17 @@
      "items": [
       {
        "q": {
-        "en": "About how much of the world's oil moves through the Indian Ocean?",
-        "hi": "दुनिया का लगभग कितना तेल हिंद महासागर से गुज़रता है?"
+        "en": "About what share of the world’s bulk cargo crosses the Indian Ocean?",
+        "hi": "दुनिया के थोक माल का लगभग कितना हिस्सा हिंद महासागर से जाता है?"
        },
        "options": [
         {
-         "en": "About two-thirds",
-         "hi": "लगभग दो-तिहाई"
+         "en": "About one third",
+         "hi": "लगभग एक-तिहाई"
         },
         {
-         "en": "About one-tenth",
-         "hi": "लगभग दसवाँ हिस्सा"
+         "en": "Almost all",
+         "hi": "लगभग सारा"
         },
         {
          "en": "Almost none",
@@ -1106,29 +1008,29 @@
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The Indian Ocean carries about two-thirds of the world's oil.",
-        "hi": "हिंद महासागर दुनिया का लगभग दो-तिहाई तेल ढोता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "One-tenth is much too low for such a busy route.",
-         "hi": "इतने व्यस्त मार्ग के लिए दसवाँ हिस्सा बहुत कम है।"
+         "en": "The bar is far below 100.",
+         "hi": "स्तंभ 100 से बहुत नीचे है।"
         },
         {
-         "en": "Oil tankers use this ocean every day.",
-         "hi": "तेल के टैंकर रोज़ इस महासागर का उपयोग करते हैं।"
+         "en": "The bar is well above zero.",
+         "hi": "स्तंभ शून्य से काफ़ी ऊपर है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The bulk cargo bar stands at about 33, which is one third.",
+        "hi": "थोक माल का स्तंभ लगभग 33 पर है, यानी एक-तिहाई।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Tell a friend why India's position in the Indian Ocean matters for trade.",
-      "hi": "किसी मित्र को बताओ कि हिंद महासागर में भारत की स्थिति व्यापार के लिए क्यों मायने रखती है।"
+      "en": "Tap a bar to read its value. Each bar is a separate share, so the bars do not add up to 100.",
+      "hi": "किसी स्तंभ को छूकर उसका मान पढ़ो। हर स्तंभ अलग हिस्सा है, इसलिए इनका जोड़ 100 नहीं होता।"
      }
     }
    ]
