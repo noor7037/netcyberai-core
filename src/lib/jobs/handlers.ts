@@ -24,6 +24,7 @@ import { log } from '@/lib/observability/log';
 import { DEMO_SETUP_JOB, demoSetupHandler } from './demo-setup';
 import { PUSH_SCAN_JOB, pushScanHandler } from '@/lib/family/push';
 import { quizJobHandler } from '@/lib/family/quiz';
+import { AI_SESSION_QUIZ_SERVED } from '@/lib/family/quiz-served';
 import { CERTIFICATE_READY_JOB_TYPE, certificateReadyHandler } from '@/lib/family/certificate-ready';
 import { markingGroupHandler, markingMarkHandler, markingReadHandler } from '@/lib/marking/pipeline';
 import { MARKING_GROUP_JOB, MARKING_MARK_JOB, MARKING_READ_JOB } from '@/lib/marking/queue';
@@ -121,7 +122,8 @@ export function productionHandlers(): Record<string, JobHandler> {
     [FUTURE_EXPIRE_JOB]: futureExpireHandler({ platform }),
     // W16-B1: a quiz from a session at its end, in the conversation's own family session (src/lib/family/quiz.ts). The log
     // line holds the outcome and the attempt, nothing of the child's.
-    [TUTOR_QUIZ_JOB]: quizJobHandler({ platform, note: (facts) => log('info', 'tutor.quiz', facts) }),
+    // C636: while the Quick quiz is stopped its job ends at once and asks no model (no child's words leave for it).
+    [TUTOR_QUIZ_JOB]: AI_SESSION_QUIZ_SERVED ? quizJobHandler({ platform, note: (facts) => log('info', 'tutor.quiz', facts) }) : async () => log('info', 'tutor.quiz', { outcome: 'stopped' }),
     // W2 item 1 (C324): the internal demo pilot's school on the test database, built through the app's own functions.
     [DEMO_SETUP_JOB]: demoSetupHandler({ platform, queue: jobQueue }),
     // Every ten minutes: a linked family's browsers hear of new homework, notices and results, and tonight's practice

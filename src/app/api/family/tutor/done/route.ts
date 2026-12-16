@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { profileReady } from '@/lib/ai/platform';
 import { indiaDate } from '@/lib/time/india';
 import { endSession } from '@/lib/family/quiz';
+import { AI_SESSION_QUIZ_SERVED } from '@/lib/family/quiz-served';
 import { familyRun, jsonBody, requireFamily } from '@/lib/family/request';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { tutorChild } from '@/lib/family/tutor';
@@ -22,7 +23,8 @@ export async function POST(req: NextRequest) {
     const who = await tutorChild(db, g.session.accountId, chosen);
     if (!who.ok) return NextResponse.json({ error: who.error }, { status: who.status });
     const ended = await endSession(db, { accountId: g.session.accountId, childId: who.child.childId }, body.chatId);
-    const quiz = ended && (await profileReady(db as never, { accountId: g.session.accountId, childFirstNames: [], day: indiaDate(), childId: who.child.childId }, 'family.quiz')) === 'ready';
+    // C636: no quiz is promised while the Quick quiz is stopped.
+    const quiz = AI_SESSION_QUIZ_SERVED && ended && (await profileReady(db as never, { accountId: g.session.accountId, childFirstNames: [], day: indiaDate(), childId: who.child.childId }, 'family.quiz')) === 'ready';
     return NextResponse.json({ ok: true, quiz }, { headers: { 'Cache-Control': 'no-store' } });
   });
 }

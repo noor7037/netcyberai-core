@@ -4,7 +4,7 @@ import { isPrePrimary, listChildren } from './children';
 import { readFamilySwitches, switchOn } from './flags';
 import { dayPlan, type PlanKind } from './plan';
 import { consentState } from './consent';
-import { quizCards } from './quiz';
+import { servedQuizCards } from './quiz-served';
 import { courseLessons, lessonStates } from './english/progress';
 import { courseUnits, doneSet, lessonsDone, newLessonsOn, publishedVersion, readEnrolment } from './english/store';
 import { activeLinks, linkedSchool, type FamilySchoolLink } from './school';
@@ -167,7 +167,7 @@ async function englishPending(db: Db, child: { childId: string; language: 'en' |
 // quiz whose review day is today and not yet retaken. A take is recorded as an attempt and moves the quiz out of both
 // states, so the item goes when the child does it. An older untaken quiz is not "today's".
 async function quizPending(db: Db, accountId: string, child: { childId: string; language: 'en' | 'hi' }, day: string): Promise<FocusPending[]> {
-  const cards = await quizCards(db, { accountId, childId: child.childId }, day, { all: true });
+  const cards = await servedQuizCards(db, { accountId, childId: child.childId }, day, { all: true });
   return cards
     .filter((c) => (c.state === 'ready' && c.day === day) || (c.state === 'review' && c.due === day))
     .map((c) => ({ key: `quiz.${c.quizId}`, title: labelled('quiz', child.language, c.title), subject: c.subject, kind: 'quiz' as const }));

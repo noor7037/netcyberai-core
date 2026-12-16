@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { familyRun, jsonBody, requireFamily } from '@/lib/family/request';
 import { submitQuiz } from '@/lib/family/quiz-play';
+import { AI_SESSION_QUIZ_SERVED } from '@/lib/family/quiz-served';
 import { FAMILY_CHILD_COOKIE } from '@/lib/family/session';
 import { tutorChild } from '@/lib/family/tutor';
 
@@ -16,6 +17,8 @@ const STATUS = { bad_request: 400, not_found: 404, incomplete: 422, item_expired
 export async function POST(req: NextRequest) {
   const g = await requireFamily(req);
   if (g.error) return g.error;
+  // C636: the Quick quiz is stopped until its questions are approved items; a take is refused like a missing quiz.
+  if (!AI_SESSION_QUIZ_SERVED) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   const body = await jsonBody(req);
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
   return familyRun(g.session, async (db) => {

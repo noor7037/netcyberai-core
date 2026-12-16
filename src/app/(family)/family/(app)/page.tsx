@@ -23,7 +23,7 @@ import { homePlan, plusOpen } from '@/lib/family/home-plan';
 import { childProgress, openSubjects } from '@/lib/family/learning';
 import { subjectAccess } from '@/lib/family/modules';
 import { dayPlan } from '@/lib/family/plan';
-import { quizCards } from '@/lib/family/quiz';
+import { servedQuizCards } from '@/lib/family/quiz-served';
 import { fill } from '@/lib/family/fill';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
 import { activeLinks, notifyOff, readSeen, schoolNewsFor, schoolSubjectIs, schoolTodayFor } from '@/lib/family/school';
@@ -64,7 +64,7 @@ export default async function FamilyHomePage() {
     schoolOn: await familyModuleOn(db, 'school_today', page.session.accountId),
     // M3-7 (C337): tonight's night of the home plan after a parent-teacher meeting, with the module on and Plus open.
     // W16-B1: the Quick quiz from a finished tutor session, or a review due.
-    quizzes: isPrePrimary(child.classLevel) ? [] : await quizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { limit: 2 }),
+    quizzes: isPrePrimary(child.classLevel) ? [] : await servedQuizCards(db, { accountId: page.session.accountId, childId: child.childId }, indiaDate(), { limit: 2 }),
     seen: await readSeen(db, page.session.accountId),
     settings: await loadChildSettings(db, page.session.accountId, child.childId),
     off: await notifyOff(db, page.session.accountId),
