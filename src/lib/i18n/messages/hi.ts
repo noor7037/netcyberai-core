@@ -15122,6 +15122,11 @@ export const hi: Record<keyof typeof en, string> = {
   'c624.class.changes': 'बदलाव',
   // c624 end
   // docs/51 (C635): the parent MCP
+  'fam.mcp.student.title': 'अपने AI असिस्टेंट में TopperRoot इस्तेमाल करें',
+  'fam.mcp.student.lead': 'Claude या किसी और AI असिस्टेंट से अपने अध्याय, होमवर्क और अभ्यास के बारे में पूछें। यह आपकी TopperRoot पढ़ाई पढ़ता है, कुछ बदल नहीं सकता।',
+  'fam.mcp.student.parent': 'इसे जोड़ने के लिए माता-पिता एक बार अपना PIN डालते हैं। माता-पिता हर जुड़ाव देख और बंद कर सकते हैं।',
+  'fam.mcp.student.open': 'अपने AI असिस्टेंट में TopperRoot इस्तेमाल करें',
+  'fam.mcp.connect.parentHere': 'माता-पिता से यहाँ अपना PIN डालने को कहें। यह सिर्फ़ इसी बच्चे को जोड़ता है।',
   'fam.mcp.title': "आपका AI सहायक",
   'fam.mcp.lead': "अपना AI सहायक जोड़ें और एक बच्चे की पढ़ाई के बारे में पूछें: क्या अभ्यास किया, किसमें और अभ्यास चाहिए, और कौन-सा दोहराव बाकी है। यह सिर्फ़ पढ़ सकता है।",
   'fam.mcp.address': "सहायक में चिपकाने का पता",
