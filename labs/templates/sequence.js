@@ -230,7 +230,8 @@
 
     function put(id, slot) {
       if (st.done || !by[id] || slot < 0 || slot >= n) return;
-      if (!api.allowed('slot:' + (slot + 1))) { api.nudge('slot:' + (slot + 1)); return; }
+      // A guided step may name the card or the place: either one lets the move through.
+      if (!api.allowed('slot:' + (slot + 1)) && !api.allowed('item:' + id)) { api.nudge('slot:' + (slot + 1)); return; }
       const from = where(id), other = st.slots[slot];
       if (from === slot) { st.sel = null; render(); return; }
       if (from >= 0) st.slots[from] = other || null; // swap with the card that was there (or leave a gap)
