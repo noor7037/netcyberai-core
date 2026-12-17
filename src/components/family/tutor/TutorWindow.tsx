@@ -263,7 +263,10 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
 
   const busy = attached.some((a) => a.state !== 'ready');
   // Check my work needs only the photo: the words are optional.
-  const canSend = !busy && (checking ? attached.length === 1 : text.trim().length >= TUTOR_TEXT_MIN);
+  // A turn in flight (its answer is being made) keeps Send off; `sendLock` closes the gap before that state renders.
+  const [inFlight, setInFlight] = useState(false);
+  const sendLock = useRef(false);
+  const canSend = !busy && !inFlight && (checking ? attached.length === 1 : text.trim().length >= TUTOR_TEXT_MIN);
 
   const attach = async (file: File, check = false) => {
     setFileError(null);
@@ -299,7 +302,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   // A question continues the subject's newest open chat (the server finds it; the first answer opens one).
   const submit = (asked: string, tutor: TutorAsk) => {
     const n = (asks.at(-1)?.n ?? 0) + 1;
-    setAsks((list) => [...list, { n, subject, text: asked, input: { kind: 'question', text: asked, tutor }, moved: null, chatId: null, at: new Date().toISOString() }]);
+    setAsks((list) => [...list, { n, subject, text: asked, input: { kind: 'question', text: asked, tutor: { ...tutor, turnId: crypto.randomUUID() } }, moved: null, chatId: null, at: new Date().toISOString() }]);
     setText('');
     setAttached([]);
     setChecking(false);
@@ -317,7 +320,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ask?.n]);
   const send = () => {
-    if (!canSend) return;
+    if (!canSend || sendLock.current) return;
+    sendLock.current = true;
     // C508: inside the tap, so a young child's answer may be read aloud by itself when it comes.
     unlockVoice();
     const asked = checking && text.trim().length < TUTOR_TEXT_MIN ? w['fam.check.sent'] : text.trim();
@@ -520,7 +524,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
                 </p>
               )}
               <ReplyHead w={w} n={n} uiLang={lang} />
-              <UnderstandView w={w} input={a.input} tone={tone} onDone={(chat) => onAnswered(a.n, chat)} speak={{ serverVoice }} tutorKey={chosen?.key ?? null} onTap={unlockVoice} onAsk={(q) => submit(q, { ...base, files: [] })} />
+              <UnderstandView w={w} input={a.input} tone={tone} onDone={(chat) => onAnswered(a.n, chat)} speak={{ serverVoice }} tutorKey={chosen?.key ?? null} onTap={unlockVoice} onAsk={(q) => submit(q, { ...base, files: [] })} onBusy={(b) => { if (a.n !== (asks.at(-1)?.n ?? 0)) return; setInFlight(b); if (!b) sendLock.current = false; }} />
             </div>
           );
         })}

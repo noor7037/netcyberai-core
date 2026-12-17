@@ -7,7 +7,7 @@ import { familyTutorFileStorage } from '@/lib/storage/supabase-file-storage';
 import type { Block } from './blocks';
 import { parseStoredBlockLine } from './blocks';
 import { chapterView, showcaseChapter } from './chapters';
-import { activeChild, isPrePrimary, listChildren, type FamilyChild } from './children';
+import { chosenChild, isPrePrimary, listChildren, type FamilyChild } from './children';
 import { consentState } from './consent';
 import { photoGate } from './photo-gate';
 import { isSubject } from './subjects';
@@ -851,7 +851,9 @@ export async function removeTutorFilesOf(db: Db, storage: DirectUploadStorage, a
 // that child only); never one a request names. Refused for no child, Nursery to UKG (no Study), or no study consent.
 // `files`: attaching a file also needs the parent's photo consent.
 export async function tutorChild(db: Db, accountId: string, chosen: string | undefined, files = false): Promise<{ ok: true; child: FamilyChild } | { ok: false; status: number; error: string }> {
-  const child = activeChild(await listChildren(db as never, accountId), chosen);
+  const who = chosenChild(await listChildren(db as never, accountId), chosen);
+  if (!who.child && who.choose) return { ok: false, status: 409, error: 'choose_child' };
+  const child = who.child;
   if (!child || isPrePrimary(child.classLevel)) return { ok: false, status: 404, error: 'not_found' };
   const consents = await consentState(db as never, accountId);
   if (!consents.study_core) return { ok: false, status: 403, error: 'consent_required' };

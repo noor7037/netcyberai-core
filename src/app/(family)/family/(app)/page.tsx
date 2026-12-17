@@ -52,6 +52,14 @@ export default async function FamilyHomePage() {
   if (next) redirect(next);
   const child = page.child!;
   const lang = page.childLang;
+  // Two or more children and none chosen on this phone: ask who is learning first, never show the first child's day.
+  if (!page.childChosen) {
+    return (
+      <div lang={page.parentLang} className="flex min-h-screen flex-col">
+        <FamilyHeader w={familyWords(page.parentLang, KEYS)} child={null} children={page.children} choose />
+      </div>
+    );
+  }
   const { progress, subjects, plan, habit, openToAll, links, schoolOn, meeting, seen, off, tutors, quizzes, settings, offlineOn } = await familyPageRead(page, async (db) => ({
     progress: await childProgress(db, page.session.accountId, child.childId, lang),
     subjects: isPrePrimary(child.classLevel) ? [] : await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),

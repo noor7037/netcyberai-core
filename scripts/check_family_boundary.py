@@ -111,7 +111,7 @@ FAMILY_DOORS = {
     # fetches through the family's own route.
     "@/lib/marking/checked-pdf": {"src/components/family/CheckedPaperPdf.tsx"},
     # The call's latency marks (W16-A4): one structured log line of numbers, from this one route; no account, child or words.
-    "@/lib/observability/log": {"src/app/api/family/voice/call/marks/route.ts"},
+    "@/lib/observability/log": {"src/app/api/family/voice/call/marks/route.ts", "src/app/api/family/understand/route.ts"},
     # Tutor videos (C522; C530 records it): the hide rule for a reviewed video, the same rule as content.video_hidden.
     # Constants and one pure function, no server code, so the phone's bundle can use it.
     "@/lib/ai/video-review-rule": {"src/lib/family/videos.ts"},

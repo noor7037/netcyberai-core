@@ -4,7 +4,7 @@ import { callGate } from '@/lib/family/call-gate';
 import { sayEvent, type SayBudget } from '@/lib/family/call-say';
 import { REFUSAL_MESSAGE, dailyRequestsLeft, prepareModeration } from '@/lib/ai/platform';
 import { tutorTurn } from '@/lib/ai/agents/orchestrator';
-import { activeChild, boardNameOf, listChildren, type FamilyChild } from '@/lib/family/children';
+import { chosenChild, boardNameOf, listChildren, type FamilyChild } from '@/lib/family/children';
 import { requestSchoolBooks, requestStudyBrain } from '@/lib/family/school';
 import { coachBrain } from '@/lib/family/coach/pack';
 import { consentState } from '@/lib/family/consent';
@@ -35,6 +35,7 @@ import type { Elaboration } from '@/lib/family/elaboration';
 import { indiaDate } from '@/lib/time/india';
 import { isMessageKey, t, type MessageKey } from '@/lib/i18n';
 import { readDrawMarker } from '@/lib/family/draw-templates';
+import { log } from '@/lib/observability/log';
 
 // Understand (M1-5, C251): POST { kind: 'topic' | 'chapter', key } or { kind: 'question', text }, with an optional
 // followUp ('simpler', 'another_example', 'differently', 'practise_more') or retry { token, choice } (a wrong answer:
@@ -75,9 +76,25 @@ import { readDrawMarker } from '@/lib/family/draw-templates';
 // place (one question row). A safety refusal, an off-subject or not-study refusal keeps nothing, as before.
 // The done line says `autoRead` for a child in Class 3 or below, so the window starts reading a fresh answer aloud.
 export const dynamic = 'force-dynamic';
+// A written answer with its visuals can take minutes, as the homework and prepare routes do. The window gives up on a
+// silent stream well inside this (src/lib/family/understand-limits.ts); keep the two numbers in step.
+export const maxDuration = 300;
+
+// W-tutor-failures: a send carries `tutor.turnId` (the window's own random id). A second request with the same id for the
+// same child inside the window below is not answered again (a double tap, a request the network sent twice). Kept in this
+// instance's memory: no schema change; another instance cannot see it, so it stops the common case, not every one.
+const HEARTBEAT_MS = 15_000;
+const TURN_SEEN_MS = 120_000;
+const seenTurns = new Map<string, number>();
+function seenBefore(key: string, now = Date.now()): boolean {
+  for (const [k, at] of seenTurns) if (now - at > TURN_SEEN_MS) seenTurns.delete(k);
+  if (seenTurns.has(key)) return true;
+  seenTurns.set(key, now);
+  return false;
+}
 
 // The tutor window's own additions to the resolver's lines (C508).
-type TutorLine = ResolverEvent | (Extract<ResolverEvent, { t: 'refused' }> & { unanswered?: string }) | (Extract<ResolverEvent, { t: 'done' }> & { autoRead?: true });
+type TutorLine = ResolverEvent | (Extract<ResolverEvent, { t: 'refused' }> & { unanswered?: string }) | (Extract<ResolverEvent, { t: 'done' }> & { autoRead?: true; notSaved?: true });
 const AUTO_READ_UPTO = 3;
 // C514: the question of a template drawing sent with no words of its own.
 const DRAWING_QUESTION = 'Please look at my drawing.';
@@ -137,6 +154,8 @@ export async function POST(req: NextRequest) {
   // question that may be kept with no answer yet (C508); `young`: Class 3 or below (the answer is read aloud by itself).
   let keepTurn: { childId: string; text: string; chapterKey: string | null; blockId: string | null; files: string[]; windowSubject: string; lang: string; scope: string | null; plain: boolean; young: boolean } | null = null;
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
+  // A send that was already received: not answered twice (the first one's stream is the answer).
+  if (tutorBody && isUuid(tutorBody.turnId) && seenBefore(`${session.accountId}:${chosen ?? ''}:${tutorBody.turnId}`)) return NextResponse.json({ error: 'duplicate_turn' }, { status: 409 });
   // W23-C: what the tutor is told about where the window was opened (null: not a place this child may open).
   // C561: the books the child's school adopted (empty for a child with no school link), read once for this request.
   const schoolBooks = await requestSchoolBooks(claims, chosen).catch(() => [] as string[]);
@@ -167,7 +186,7 @@ export async function POST(req: NextRequest) {
     // child's) is not asked again.
     if (retryOf) {
       const again = await withFamilyContext(claims, async (db) => {
-        const child = activeChild(await listChildren(db, session.accountId), chosen);
+        const child = chosenChild(await listChildren(db, session.accountId), chosen).child;
         return child ? unansweredQuestion(db, session.accountId, child.childId, retryOf) : null;
       }).catch(() => null);
       if (!again) return NextResponse.json({ error: 'not_found' }, { status: 404 });
@@ -175,7 +194,7 @@ export async function POST(req: NextRequest) {
       tutorBody.chatId = again.chatId;
     }
     const chat = await withFamilyContext(claims, async (db) => {
-      const child = activeChild(await listChildren(db, session.accountId), chosen);
+      const child = chosenChild(await listChildren(db, session.accountId), chosen).child;
       return child ? resolveChat(db, session.accountId, child.childId, String(tutorBody.subject), tutorBody.chatId, isTutorKey(tutorBody.tutorKey) ? tutorBody.tutorKey : null, where ? scopeKeyOf(where) : null) : null;
     }).catch(() => null);
     const asked = chat ? chat.tutorKey : isTutorKey(tutorBody.tutorKey) ? tutorBody.tutorKey : null;
@@ -228,6 +247,15 @@ export async function POST(req: NextRequest) {
         ).catch(() => null);
         return kept?.messageId ?? null;
       };
+      // A quiet line every so often while the answer is made, so the window can tell a slow answer from a dead one; the
+      // window ignores it (src/lib/family/understand-limits.ts).
+      const beat = setInterval(() => {
+        try {
+          controller.enqueue(encoder.encode('{"t":"ping"}\n'));
+        } catch {
+          clearInterval(beat);
+        }
+      }, HEARTBEAT_MS);
       try {
         // 0. The files sent with a tutor question, read before it is asked (W4-1). Not for a follow-up or a retry. A typed
         // check's working is its own text (W18-Q3): there is nothing to read.
@@ -236,9 +264,10 @@ export async function POST(req: NextRequest) {
         if (fileIds) {
           const asked = await withFamilyContext(claims, async (db) => {
             const children = await listChildren(db, session.accountId);
-            const child = activeChild(children, chosen);
+            const who = chosenChild(children, chosen);
+            const child = who.child;
             const lang = child?.language ?? 'en';
-            if (!child) return { refused: t(lang, 'fam.understand.noChild') };
+            if (!child) return { refused: t(lang, !who.child && who.choose ? 'fam.understand.chooseChild' : 'fam.understand.noChild') };
             const consents = await consentState(db, session.accountId);
             if (!consents.study_core) return { refused: t(lang, 'fam.err.consent_required') };
             // A file goes to a provider only under the homework helper's photo rules (C389), read again now: Class 1
@@ -289,17 +318,18 @@ export async function POST(req: NextRequest) {
         // 1. The checks and reads, and the AI platform's own checks (the daily cap taken), in one short transaction.
         const prepareInTx = () => withFamilyContext(claims, async (db): Promise<Pending | NoLesson | null> => {
           const children = await listChildren(db, session.accountId);
-          const found = activeChild(children, chosen);
+          const who = chosenChild(children, chosen);
+          const found = who.child;
           const child = found ? { ...found, schoolBooks } : null;
           const words = (key: string, params?: Record<string, string>) => (isMessageKey(key) ? t(child?.language ?? 'en', key, params) : key);
-          if (!child) return stop({ t: 'refused', reason: 'not_found', message: words('fam.understand.noChild') });
+          if (!child) return stop({ t: 'refused', reason: 'not_found', message: words(!who.child && who.choose ? 'fam.understand.chooseChild' : 'fam.understand.noChild') });
           if (!(await consentState(db, session.accountId)).study_core) return stop({ t: 'refused', reason: 'not_found', message: words('fam.err.consent_required') });
           if (!(await familyModuleOn(db, 'understand', session.accountId))) return stop({ t: 'refused', reason: 'not_switched_on', message: words('fam.understand.off') });
           if (callMode) {
             // W16-B5: the call's own switch in Control → Apps; the microphone in Study is voice_input's, not this.
             if (!(await familyModuleOn(db, 'tutor_call', session.accountId))) return stop({ t: 'refused', reason: 'not_switched_on', message: words('fam.call.off') });
             const call = await callGate(db, session.accountId, chosen);
-            if (!call.ok) return stop({ t: 'refused', reason: 'not_found', message: words(call.error === 'not_found' ? 'fam.understand.noChild' : `fam.voice.err.${call.error}`) });
+            if (!call.ok) return stop({ t: 'refused', reason: 'not_found', message: words(call.error === 'not_found' ? 'fam.understand.noChild' : call.error === 'choose_child' ? 'fam.understand.chooseChild' : `fam.voice.err.${call.error}`) });
             callChild = call.child.childId;
           }
           let target = input;
@@ -456,10 +486,16 @@ export async function POST(req: NextRequest) {
         const turn = keepTurn as typeof keepTurn;
         let kept: Awaited<ReturnType<typeof saveTurn>> = null;
         let failed: TutorLine | null = null;
+        let notSaved = false;
         if (turn && last?.t === 'done' && generated.subject && generated.kept.length > 0) {
           const subject = generated.subject;
           const same = subject === turn.windowSubject;
-          kept = await withFamilyContext(claims, (db) => saveTurn(db, { accountId: session.accountId, childId: turn.childId, chatId: same || pinned ? chatId : null, subject, text: turn.text, chapterKey: turn.chapterKey, blockId: turn.blockId, lang: turn.lang, files: same ? turn.files : [], blocks: generated.kept, storage: tutorStorage, tutorKey, scope: turn.scope, retryOf })).catch(() => null);
+          kept = await withFamilyContext(claims, (db) => saveTurn(db, { accountId: session.accountId, childId: turn.childId, chatId: same || pinned ? chatId : null, subject, text: turn.text, chapterKey: turn.chapterKey, blockId: turn.blockId, lang: turn.lang, files: same ? turn.files : [], blocks: generated.kept, storage: tutorStorage, tutorKey, scope: turn.scope, retryOf })).catch((err: unknown) => {
+            // The answer was shown and metered; say so in the last line, and log only what failed, never the words.
+            log('error', 'family.tutor.save_failed', { error: err instanceof Error ? err.name : 'unknown', chat: chatId ? 'known' : 'new' });
+            return null;
+          });
+          if (!kept) notSaved = true;
         } else if (turn && ((last?.t === 'done' && turn.plain) || (last?.t === 'refused' && last.reason === 'failed'))) {
           // C508: the answer failed on our side (or a plain question's ended with nothing shown): the question is kept
           // with no answer yet.
@@ -470,7 +506,7 @@ export async function POST(req: NextRequest) {
         // W18-P1: the answer's own message id, just written for this child, so the window can read it aloud without a reload.
         // Nothing else of the turn leaves the server. C508: `autoRead`, a child in Class 3 or below hears a fresh answer.
         if (last?.t === 'done' && kept) last = { ...last, messageId: kept.messageId, ...(turn?.young ? { autoRead: true as const } : {}) };
-        const final: TutorLine | null = failed ?? last;
+        const final: TutorLine | null = failed ?? (notSaved && last?.t === 'done' ? ({ ...last, notSaved: true } as TutorLine) : last);
         if (final) send(final);
         if (kept) await refreshChatSummary((fn) => withFamilyContext(claims, fn), pending.ctx, kept.chatId, kept.turnCount).catch(() => false);
       } catch (err) {
@@ -478,6 +514,7 @@ export async function POST(req: NextRequest) {
         const unanswered = revoked ? null : await keepUnanswered().catch(() => null);
         send({ t: 'refused', reason: revoked ? 'not_found' : 'failed', message: t('en', 'fam.err.network'), ...(unanswered ? { unanswered } : {}) });
       } finally {
+        clearInterval(beat);
         controller.close();
       }
     },
