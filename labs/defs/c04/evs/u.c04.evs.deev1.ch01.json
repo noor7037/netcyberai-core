@@ -63,7 +63,7 @@
     },
     "intro": {
      "en": "Our village is in the middle. Tap two places or people that help each other, then press Link them.",
-     "hi": "बीच में हमारा गाँव है। एक-दूसरे की मदद करने वाले दो स्थान या लोग छुओ, फिर इन्हें जोड़ो दबाओ।"
+     "hi": "बीच में हमारा गाँव है। एक-दूसरे की मदद करने वाले दो लोग या जगहें छुओ, फिर जोड़ो दबाओ।"
     },
     "nodes": [
      {
@@ -78,14 +78,14 @@
       "id": "school",
       "label": {
        "en": "School",
-       "hi": "विद्यालय"
+       "hi": "स्कूल"
       },
       "icon": "school"
      },
      {
       "id": "health",
       "label": {
-       "en": "Health centre",
+       "en": "स्वास्थ्य केंद्र",
        "hi": "स्वास्थ्य केंद्र"
       },
       "icon": "hospital"
@@ -126,7 +126,7 @@
       "id": "park",
       "label": {
        "en": "Playground",
-       "hi": "खेल का मैदान"
+       "hi": "मैदान"
       },
       "icon": "people"
      }
@@ -152,8 +152,8 @@
       "shop",
       "village",
       {
-       "en": "sells food and things we need daily",
-       "hi": "खाने की और रोज़ की ज़रूरत की चीज़ें बेचता है"
+       "en": "sells food and daily things",
+       "hi": "खाना और रोज़ की चीज़ें बेचता है"
       }
      ],
      [
@@ -168,8 +168,8 @@
       "road",
       "school",
       {
-       "en": "helps children and teachers reach school",
-       "hi": "बच्चों और शिक्षकों को स्कूल पहुँचाती है"
+       "en": "helps children reach school",
+       "hi": "बच्चों को स्कूल पहुँचाती है"
       }
      ],
      [
@@ -177,7 +177,7 @@
       "shop",
       {
        "en": "sells grain and vegetables to the shop",
-       "hi": "अनाज और सब्ज़ियाँ दुकान को बेचता है"
+       "hi": "दुकान को अनाज और सब्ज़ियाँ बेचता है"
       }
      ],
      [
@@ -192,8 +192,8 @@
       "park",
       "village",
       {
-       "en": "a place where children play and elders talk",
-       "hi": "जहाँ बच्चे खेलते और बड़े बातें करते हैं"
+       "en": "a place where children play",
+       "hi": "जहाँ बच्चे खेलते हैं"
       }
      ]
     ]
@@ -204,14 +204,14 @@
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Tap 'School' and 'Our village', then press Link them.",
-      "hi": "'विद्यालय' और 'हमारा गाँव' को छुओ, फिर इन्हें जोड़ो दबाओ।"
+      "en": "Tap the school and our village, then press Link them.",
+      "hi": "स्कूल और हमारा गाँव छुओ, फिर जोड़ो दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Next you will link the Road to the Shopkeeper. What does the road do for the shop?",
+      "en": "Next you will link the road to the shopkeeper. What does the road do for the shop?",
       "hi": "अब तुम सड़क को दुकानदार से जोड़ोगे। सड़क दुकान के लिए क्या करती है?"
      },
      "options": [
@@ -223,12 +223,12 @@
       {
        "id": "nothing",
        "en": "Nothing, it is only for walking",
-       "hi": "कुछ नहीं, यह सिर्फ़ चलने के लिए है"
+       "hi": "कुछ नहीं, वो सिर्फ़ चलने के लिए है"
       },
       {
        "id": "sleep",
        "en": "People sleep on it",
-       "hi": "लोग इस पर सोते हैं"
+       "hi": "लोग उस पर सोते हैं"
       }
      ],
      "answer": "goods"
@@ -238,8 +238,8 @@
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Link 'Road and bus' with 'Shopkeeper'.",
-      "hi": "'सड़क और बस' को 'दुकानदार' से जोड़ो।"
+      "en": "Link the road and bus with the shopkeeper.",
+      "hi": "सड़क और बस को दुकानदार से जोड़ो।"
      }
     },
     {
@@ -247,15 +247,15 @@
      "target": "link",
      "expect": "complete",
      "say": {
-      "en": "Keep linking helpers who work together until the whole web is complete.",
-      "hi": "साथ काम करने वालों को तब तक जोड़ते रहो जब तक पूरा जाल बन न जाए।"
+      "en": "Keep linking the helpers who work together until the whole web is complete.",
+      "hi": "जो मिलकर काम करते हैं उन्हें तब तक जोड़ते रहो जब तक पूरा जाल बन न जाए।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every place and person in a village is connected. The road carries goods and people. The farmer sells to the shop, and the shop sells to families. School, health centre and police each give the village something it needs. This is what a community is: people and places that depend on each other.",
-      "hi": "गाँव का हर स्थान और हर व्यक्ति आपस में जुड़ा है। सड़क सामान और लोगों को ले जाती है। किसान दुकान को बेचता है और दुकान परिवारों को। स्कूल, स्वास्थ्य केंद्र और पुलिस हर एक गाँव को कुछ ज़रूरी देते हैं। समुदाय यही है: लोग और स्थान जो एक-दूसरे पर निर्भर हैं।"
+      "en": "Every place and person in the village is joined to the others. The road carries goods and people. The farmer sells to the shop and the shop sells to families. The school, the health centre and the police each give the village something it needs. This is a community: people and places that depend on each other.",
+      "hi": "गाँव की हर जगह और हर व्यक्ति दूसरों से जुड़ा है। सड़क सामान और लोगों को ले जाती है। किसान दुकान को बेचता है और दुकान परिवारों को। स्कूल, स्वास्थ्य केंद्र और पुलिस हर एक गाँव को कुछ ज़रूरी देते हैं। यही community है: वो लोग और जगहें जिन्हें एक-दूसरे की ज़रूरत है।"
      }
     },
     {
@@ -268,16 +268,16 @@
        },
        "options": [
         {
-         "en": "It connects people and places and carries goods",
-         "hi": "यह लोगों और स्थानों को जोड़ती है और सामान ले जाती है"
+         "en": "It joins people and places and carries goods",
+         "hi": "वो लोगों और जगहों को जोड़ती है और सामान ले जाती है"
         },
         {
-         "en": "It is only a place for vehicles to race",
-         "hi": "यह सिर्फ़ गाड़ियों की दौड़ के लिए है"
+         "en": "It is only a place for racing",
+         "hi": "वो सिर्फ़ दौड़ लगाने की जगह है"
         },
         {
          "en": "It is only for children to play on",
-         "hi": "यह सिर्फ़ बच्चों के खेलने के लिए है"
+         "hi": "वो सिर्फ़ बच्चों के खेलने के लिए है"
         }
        ],
        "answer": 0,
@@ -288,12 +288,12 @@
        "wrong": [
         "",
         {
-         "en": "Roads are used by all, not only for racing. Racing is not their job.",
-         "hi": "सड़क सब लोग इस्तेमाल करते हैं; दौड़ लगाना उसका काम नहीं है।"
+         "en": "Roads are used by everyone for travel and goods, not for racing.",
+         "hi": "सड़क सब सफ़र और सामान के लिए इस्तेमाल करते हैं, दौड़ के लिए नहीं।"
         },
         {
-         "en": "Children may play in a playground, but a road is a busy path and is not safe for play.",
-         "hi": "बच्चे खेल के मैदान में खेलते हैं; सड़क व्यस्त रास्ता है और खेलने के लिए सुरक्षित नहीं।"
+         "en": "Children play in a playground; a road is busy and not safe for play.",
+         "hi": "बच्चे मैदान में खेलते हैं; सड़क व्यस्त है और खेलने के लिए सुरक्षित नहीं।"
         }
        ]
       },
@@ -318,18 +318,18 @@
        ],
        "answer": 1,
        "why": {
-        "en": "The police look after safety in the community.",
-        "hi": "समुदाय में सुरक्षा का ध्यान पुलिस रखती है।"
+        "en": "Keeping people safe is the work of the police.",
+        "hi": "लोगों को सुरक्षित रखना पुलिस का काम है।"
        },
        "wrong": [
         {
-         "en": "The farmer grows food for us, which is a different but important job.",
-         "hi": "किसान हमारे लिए अनाज उगाता है; यह अलग पर ज़रूरी काम है।"
+         "en": "The farmer grows food for us, which is a different job.",
+         "hi": "किसान हमारे लिए खाना उगाता है, जो अलग काम है।"
         },
         "",
         {
-         "en": "The shopkeeper sells us what we need; keeping people safe is not the shop's job.",
-         "hi": "दुकानदार हमें ज़रूरत की चीज़ें बेचता है; सुरक्षा दुकान का काम नहीं है।"
+         "en": "The shopkeeper sells us what we need; safety is not the shop's work.",
+         "hi": "दुकानदार हमें ज़रूरत की चीज़ें बेचता है; सुरक्षा दुकान का काम नहीं।"
         }
        ]
       }
@@ -338,8 +338,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Look at your own street. Name one place and one person that help you. Link them in your mind: how are they connected?",
-      "hi": "अपनी गली को देखो। एक स्थान और एक व्यक्ति का नाम सोचो जो तुम्हारी मदद करते हैं। मन में उन्हें जोड़ो: वे कैसे जुड़े हैं?"
+      "en": "Look at your own street. Name one place and one person who help you, and say how they are joined.",
+      "hi": "अपनी गली को देखो। एक जगह और एक व्यक्ति का नाम लो जो तुम्हारी मदद करते हैं, और बताओ कि वो कैसे जुड़े हैं।"
      }
     }
    ]
@@ -350,7 +350,7 @@
    "template": "sequence",
    "title": {
     "en": "Van Mahotsav: plant together",
-    "hi": "वन महोत्सव: मिलकर पौधे लगाओ"
+    "hi": "Van Mahotsav: मिलकर पौधे लगाओ"
    },
    "minutes": 6,
    "level": "core",
@@ -359,43 +359,43 @@
      {
       "id": "gather",
       "text": {
-       "en": "Villagers meet under the banyan tree and plan who will do what.",
+       "en": "Villagers meet under the banyan tree and decide who will do what.",
        "hi": "गाँववाले बरगद के नीचे मिलकर तय करते हैं कि कौन क्या करेगा।"
       }
      },
      {
       "id": "repair",
       "text": {
-       "en": "Teams clean the park and mend benches and street lights.",
-       "hi": "टीमें पार्क साफ़ करती हैं और बेंच व सड़क की बत्ती ठीक करती हैं।"
+       "en": "Teams clean the park and mend the benches and the street light.",
+       "hi": "टीमें पार्क साफ़ करती हैं और बेंच और स्ट्रीट लाइट ठीक करती हैं।"
       }
      },
      {
       "id": "pit",
       "text": {
        "en": "Dig a small pit for each sapling along the boundary.",
-       "hi": "सीमा के साथ हर पौधे के लिए एक छोटा गड्ढा खोदो।"
+       "hi": "सीमा के किनारे हर sapling के लिए छोटा गड्ढा खोदो।"
       }
      },
      {
       "id": "plant",
       "text": {
        "en": "Put the sapling in the pit and cover its roots with soil.",
-       "hi": "पौधे को गड्ढे में रखो और जड़ों को मिट्टी से ढको।"
+       "hi": "sapling को गड्ढे में रखो और जड़ों को मिट्टी से ढको।"
       }
      },
      {
       "id": "water",
       "text": {
        "en": "Water the saplings and promise to look after them.",
-       "hi": "पौधों को पानी दो और उनकी देखभाल का वादा करो।"
+       "hi": "sapling को पानी दो और उनकी देखभाल का वादा करो।"
       }
      },
      {
       "id": "feast",
       "text": {
        "en": "Share a meal on banana leaves, then bury the leaves in a pit.",
-       "hi": "केले के पत्तों पर साथ भोजन करो, फिर पत्तों को गड्ढे में दबा दो।"
+       "hi": "केले के पत्तों पर मिलकर खाना खाओ, फिर पत्तों को गड्ढे में दबा दो।"
       }
      }
     ]
@@ -406,31 +406,31 @@
      "target": "item:gather",
      "expect": "placed:gather",
      "say": {
-      "en": "Tap the card that says how the villagers begin, and put it first.",
-      "hi": "वह कार्ड छुओ जो बताता है कि गाँववाले शुरुआत कैसे करते हैं, और उसे पहले रखो।"
+      "en": "The first step is planning. Put the card about meeting under the banyan tree in the first slot.",
+      "hi": "पहला स्टेप योजना है। बरगद के नीचे मिलने वाला कार्ड पहली जगह पर रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Before a sapling can be planted, what must be ready in the ground?",
-      "hi": "पौधा लगाने से पहले ज़मीन में क्या तैयार होना चाहिए?"
+      "en": "Before the sapling goes in, what must be ready in the ground?",
+      "hi": "sapling लगाने से पहले ज़मीन में क्या तैयार होना चाहिए?"
      },
      "options": [
       {
        "id": "pit",
-       "en": "A small pit",
-       "hi": "एक छोटा गड्ढा"
-      },
-      {
-       "id": "feast",
-       "en": "A feast",
-       "hi": "भोज"
+       "en": "A pit with loose soil",
+       "hi": "ढीली मिट्टी वाला गड्ढा"
       },
       {
        "id": "paint",
-       "en": "A painted wall",
-       "hi": "रंगी हुई दीवार"
+       "en": "Fresh paint on the wall",
+       "hi": "दीवार पर नया पेंट"
+      },
+      {
+       "id": "bench",
+       "en": "A new bench",
+       "hi": "नई बेंच"
       }
      ],
      "answer": "pit"
@@ -440,8 +440,8 @@
      "target": "item:pit",
      "expect": "placed:pit",
      "say": {
-      "en": "Place the card about the pit.",
-      "hi": "गड्ढे वाला कार्ड रखो।"
+      "en": "Now put the pit card after the cleaning card.",
+      "hi": "अब गड्ढे वाला कार्ड सफ़ाई वाले कार्ड के बाद रखो।"
      }
     },
     {
@@ -449,15 +449,15 @@
      "target": "check",
      "expect": "ordered",
      "say": {
-      "en": "Put the other cards in order, then press Check.",
-      "hi": "बाक़ी कार्ड क्रम में रखो, फिर जाँचो दबाओ।"
+      "en": "Place all six cards in order, then press Check.",
+      "hi": "सारे छह कार्ड क्रम में रखो, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A big task becomes easy when many people share it. First they plan together, then clean and repair, then plant, water and care for the saplings. The meal after the work is shared too. Banana leaves buried in a pit slowly rot and become manure that makes the soil better.",
-      "hi": "जब बहुत लोग काम बाँट लेते हैं तो बड़ा काम आसान हो जाता है। पहले साथ योजना बनती है, फिर सफ़ाई और मरम्मत, फिर पौधे लगाना, पानी देना और देखभाल। काम के बाद भोजन भी साथ होता है। गड्ढे में दबे केले के पत्ते धीरे-धीरे सड़कर खाद बन जाते हैं जो मिट्टी को बेहतर करती है।"
+      "en": "The order is: plan together, clean and mend, dig the pits, plant the saplings, water them, then share the meal. Planning comes before digging, and watering comes after planting, because a sapling needs water once it is in the soil.",
+      "hi": "क्रम है: मिलकर योजना बनाओ, साफ़ करो और मरम्मत करो, गड्ढे खोदो, sapling लगाओ, पानी दो, फिर मिलकर खाना खाओ। योजना खुदाई से पहले आती है, और पानी लगाने के बाद, क्योंकि sapling को मिट्टी में आने के बाद पानी चाहिए।"
      }
     },
     {
@@ -465,73 +465,73 @@
      "items": [
       {
        "q": {
-        "en": "Why are groups made for cleaning, planting, watering and cooking?",
-        "hi": "सफ़ाई, पौधे लगाने, पानी देने और खाना पकाने के लिए अलग-अलग समूह क्यों बनाए जाते हैं?"
+        "en": "Which step comes right after planting a sapling?",
+        "hi": "sapling लगाने के ठीक बाद कौन-सा स्टेप आता है?"
        },
        "options": [
         {
-         "en": "Everyone does a part, so the work finishes sooner",
-         "hi": "सब एक हिस्सा करते हैं, इसलिए काम जल्दी पूरा होता है"
+         "en": "Watering it",
+         "hi": "उसे पानी देना"
         },
         {
-         "en": "So that only one group works",
-         "hi": "ताकि सिर्फ़ एक समूह काम करे"
+         "en": "Digging the pit",
+         "hi": "गड्ढा खोदना"
         },
         {
-         "en": "So that the groups do not talk to each other",
-         "hi": "ताकि समूह आपस में बात न करें"
+         "en": "Planning the day",
+         "hi": "दिन की योजना बनाना"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "When each group takes one job, the whole park is ready in less time.",
-        "hi": "जब हर समूह एक काम लेता है तो पूरा पार्क कम समय में तैयार हो जाता है।"
+        "en": "Once the sapling is in the soil it needs water at once.",
+        "hi": "sapling मिट्टी में आते ही उसे पानी चाहिए।"
        },
        "wrong": [
         "",
         {
-         "en": "If only one group worked, the work would take very long and be tiring.",
-         "hi": "अगर एक ही समूह काम करे तो काम बहुत लंबा और थकाने वाला होगा।"
+         "en": "The pit is dug before the sapling is planted.",
+         "hi": "गड्ढा sapling लगाने से पहले खोदा जाता है।"
         },
         {
-         "en": "Groups must talk and help each other; that is how a team works.",
-         "hi": "समूहों को बात करनी और एक-दूसरे की मदद करनी होती है; टीम ऐसे ही काम करती है।"
+         "en": "The plan is made before any work starts.",
+         "hi": "योजना सारा काम शुरू होने से पहले बनती है।"
         }
        ]
       },
       {
        "q": {
-        "en": "What do buried banana leaves become?",
-        "hi": "दबाए हुए केले के पत्ते क्या बन जाते हैं?"
+        "en": "Why do the villagers plan together first?",
+        "hi": "गाँववाले पहले मिलकर योजना क्यों बनाते हैं?"
        },
        "options": [
         {
-         "en": "Plastic",
-         "hi": "प्लास्टिक"
+         "en": "So each person knows their work",
+         "hi": "ताकि हर किसी को अपना काम पता हो"
         },
         {
-         "en": "Manure that improves the soil",
-         "hi": "खाद जो मिट्टी को बेहतर करती है"
+         "en": "So nobody has to work",
+         "hi": "ताकि किसी को काम न करना पड़े"
         },
         {
-         "en": "They never change",
-         "hi": "वे कभी नहीं बदलते"
+         "en": "So the park stays dirty",
+         "hi": "ताकि पार्क गंदा रहे"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "Leaves rot slowly in the soil and become manure.",
-        "hi": "पत्ते मिट्टी में धीरे-धीरे सड़कर खाद बन जाते हैं।"
+        "en": "A plan shares the work, so all the jobs get done in one day.",
+        "hi": "योजना से काम बँटता है, इसलिए सारे काम एक ही दिन में हो जाते हैं।"
        },
        "wrong": [
-        {
-         "en": "Leaves come from plants, so they cannot become plastic.",
-         "hi": "पत्ते पौधों से आते हैं, इसलिए वे प्लास्टिक नहीं बन सकते।"
-        },
         "",
         {
-         "en": "Plant matter does rot with time; that is why it makes good manure.",
-         "hi": "पौधों की चीज़ें समय के साथ सड़ती हैं; इसीलिए वे अच्छी खाद बनती हैं।"
+         "en": "Planning does not remove the work; it shares it out.",
+         "hi": "योजना काम हटाती नहीं; उसे बाँटती है।"
+        },
+        {
+         "en": "The plan is to clean the park, not to leave it dirty.",
+         "hi": "योजना पार्क साफ़ करने की है, गंदा छोड़ने की नहीं।"
         }
        ]
       }
@@ -540,8 +540,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Make your own plan for a clean-up in your school ground. Who will do which job?",
-      "hi": "अपने स्कूल के मैदान की सफ़ाई की योजना बनाओ। कौन-सा काम कौन करेगा?"
+      "en": "Try another order. Does the feast come before the planting, or after? Think why.",
+      "hi": "कोई दूसरा क्रम आज़माओ। खाना लगाने से पहले आता है या बाद में? सोचो क्यों।"
      }
     }
    ]
@@ -560,14 +560,14 @@
     "setting": "village",
     "role": {
      "en": "A villager",
-     "hi": "गाँव का एक निवासी"
+     "hi": "गाँव का एक रहवासी"
     },
     "scenes": [
      {
       "id": "broken",
       "text": {
-       "en": "The river has risen after heavy rain and the old crossing is gone. Children cannot reach school and the doctor cannot come to the village. What will you do first?",
-       "hi": "भारी बारिश से नदी चढ़ गई है और पुराना रास्ता बह गया है। बच्चे स्कूल नहीं पहुँच पा रहे और डॉक्टर गाँव नहीं आ सकते। तुम सबसे पहले क्या करोगे?"
+       "en": "Heavy rain has raised the Chinar river and the old crossing is gone. Children cannot reach school and the doctor cannot come. What will you do first?",
+       "hi": "तेज़ बारिश से Chinar नदी चढ़ गई है और पुराना रास्ता बह गया है। बच्चे स्कूल नहीं पहुँच पा रहे और डॉक्टर नहीं आ सकते। तुम सबसे पहले क्या करोगे?"
       },
       "choices": [
        {
@@ -578,8 +578,8 @@
         },
         "next": "plan",
         "feedback": {
-         "en": "Good! A problem that belongs to everyone is solved best when everyone talks about it.",
-         "hi": "बहुत अच्छा! जो समस्या सबकी है उसे सब मिलकर बात करके सबसे अच्छे से सुलझाते हैं।"
+         "en": "Good. A problem that belongs to everyone is solved best when everyone talks about it.",
+         "hi": "बढ़िया! जो मुश्किल सबकी है, उसे सब मिलकर बात करके सबसे अच्छे से सुलझाते हैं।"
         },
         "good": true
        },
@@ -591,8 +591,8 @@
         },
         "next": "end",
         "feedback": {
-         "en": "If everyone waits, nothing happens and the children miss school. A community acts together.",
-         "hi": "अगर सब इंतज़ार करें तो कुछ नहीं होता और बच्चों की पढ़ाई छूटती है। समुदाय मिलकर काम करता है।"
+         "en": "If everyone waits, nothing happens and the children miss school.",
+         "hi": "अगर सब इंतज़ार करें तो कुछ नहीं होता और बच्चों की पढ़ाई छूटती है।"
         },
         "good": false
        },
@@ -604,8 +604,8 @@
         },
         "next": "end",
         "feedback": {
-         "en": "One person cannot lift stones and bamboo for a whole bridge. It needs many hands.",
-         "hi": "एक व्यक्ति पूरे पुल के लिए पत्थर और बाँस नहीं उठा सकता। इसमें कई हाथ चाहिए।"
+         "en": "One person cannot carry stones and bamboo for a whole bridge. It needs many hands.",
+         "hi": "एक व्यक्ति पूरे पुल के लिए पत्थर और bamboo नहीं ढो सकता। इसमें कई हाथ चाहिए।"
         },
         "good": false
        }
@@ -614,33 +614,33 @@
      {
       "id": "plan",
       "text": {
-       "en": "Everyone agrees to build a bridge from bamboo and stones. Now the work must be shared. How will you do it?",
-       "hi": "सब बाँस और पत्थरों से पुल बनाने को तैयार हैं। अब काम बाँटना है। तुम कैसे बाँटोगे?"
+       "en": "Everyone has gathered. Some know bamboo work, some have tools, some can cook for the workers. What is the best way to share the work?",
+       "hi": "सब जुट गए हैं। कुछ को bamboo का काम आता है, कुछ के पास औज़ार हैं, कुछ काम करने वालों के लिए खाना बना सकते हैं। काम बाँटने का सबसे अच्छा तरीक़ा क्या है?"
       },
       "choices": [
        {
         "id": "share",
         "text": {
-         "en": "Everyone takes a job: carrying, building, cooking and helping",
-         "hi": "सब एक काम लें: ढोना, बनाना, खाना पकाना और मदद करना"
+         "en": "Give each person the work they know best",
+         "hi": "हर किसी को वो काम दो जो उसे सबसे अच्छा आता है"
         },
         "next": "ready",
         "feedback": {
-         "en": "Yes! When each person does a part, the bridge rises fast. Even a small job counts.",
-         "hi": "हाँ! जब हर व्यक्ति एक हिस्सा करता है तो पुल जल्दी बनता है। छोटा काम भी गिना जाता है।"
+         "en": "Yes. Each skill is used where it helps most, so the bridge is strong and quick.",
+         "hi": "हाँ। हर हुनर वहीं काम आता है जहाँ सबसे ज़्यादा मदद करे, इसलिए पुल मज़बूत और जल्दी बनता है।"
         },
         "good": true
        },
        {
         "id": "few",
         "text": {
-         "en": "Let a few strong people do all the work",
-         "hi": "कुछ ताक़तवर लोग ही सारा काम करें"
+         "en": "Let two people do everything",
+         "hi": "दो लोगों से सब काम करवाओ"
         },
         "next": "end",
         "feedback": {
-         "en": "A few people would get very tired and the bridge would take much longer. Sharing is fairer and faster.",
-         "hi": "कुछ लोग बहुत थक जाएँगे और पुल बनने में बहुत देर लगेगी। बाँटकर काम करना बराबर और तेज़ है।"
+         "en": "Two people cannot finish a bridge in two days.",
+         "hi": "दो लोग दो दिन में पुल नहीं बना सकते।"
         },
         "good": false
        }
@@ -649,20 +649,20 @@
      {
       "id": "ready",
       "text": {
-       "en": "In just two days the bridge is ready! Children walk across to school and the doctor can come. What will the village promise now?",
-       "hi": "सिर्फ़ दो दिन में पुल तैयार हो गया! बच्चे पार करके स्कूल जा रहे हैं और डॉक्टर आ सकते हैं। अब गाँव क्या वादा करेगा?"
+       "en": "The bridge is ready and people are crossing. What should the village do now?",
+       "hi": "पुल तैयार है और लोग पार जा रहे हैं। अब गाँव को क्या करना चाहिए?"
       },
       "choices": [
        {
         "id": "care",
         "text": {
-         "en": "Look after the bridge together and repair it when needed",
-         "hi": "पुल की मिलकर देखभाल करें और ज़रूरत पर मरम्मत करें"
+         "en": "Check it after every rainy season and mend it together",
+         "hi": "हर rainy season के बाद उसे देखो और मिलकर मरम्मत करो"
         },
         "next": "end",
         "feedback": {
-         "en": "Wonderful! Something we build together has to be cared for together.",
-         "hi": "बहुत बढ़िया! जो चीज़ हमने मिलकर बनाई उसकी देखभाल भी मिलकर करनी है।"
+         "en": "Good. A community bridge stays strong when the community keeps looking after it.",
+         "hi": "बढ़िया। community bridge तभी मज़बूत रहता है जब community उसकी देखभाल करती रहे।"
         },
         "good": true
        },
@@ -670,12 +670,12 @@
         "id": "forget",
         "text": {
          "en": "Forget about it until it breaks again",
-         "hi": "इसे भूल जाएँ जब तक यह फिर न टूटे"
+         "hi": "जब तक फिर टूटे तब तक भूल जाओ"
         },
         "next": "end",
         "feedback": {
-         "en": "A bridge that is never checked can break again just when it is needed.",
-         "hi": "जिस पुल को कभी देखा न जाए वह ठीक ज़रूरत के समय फिर टूट सकता है।"
+         "en": "An uncared bridge breaks again in the next flood, and the work starts over.",
+         "hi": "बिना देखभाल पुल अगली बाढ़ में फिर टूट जाता है, और काम फिर से शुरू करना पड़ता है।"
         },
         "good": false
        }
@@ -687,35 +687,35 @@
     {
      "kind": "predict",
      "say": {
-      "en": "A river has washed away a village crossing. Who should fix it?",
-      "hi": "नदी ने गाँव का रास्ता बहा दिया। इसे कौन ठीक करे?"
+      "en": "The crossing is gone and children cannot reach school. What will help most at once?",
+      "hi": "रास्ता बह गया है और बच्चे स्कूल नहीं पहुँच पा रहे। सबसे जल्दी क्या मदद करेगा?"
      },
      "options": [
       {
-       "id": "all",
-       "en": "Everyone together",
-       "hi": "सब मिलकर"
+       "id": "meet",
+       "en": "The whole village meets and plans together",
+       "hi": "पूरा गाँव मिलकर योजना बनाए"
+      },
+      {
+       "id": "wait",
+       "en": "Everyone waits for the water to go down",
+       "hi": "सब पानी उतरने का इंतज़ार करें"
       },
       {
        "id": "one",
-       "en": "Just one person",
-       "hi": "सिर्फ़ एक व्यक्ति"
-      },
-      {
-       "id": "none",
-       "en": "Nobody, it will fix itself",
-       "hi": "कोई नहीं, यह अपने आप ठीक हो जाएगा"
+       "en": "One person starts alone",
+       "hi": "एक व्यक्ति अकेले शुरू करे"
       }
      ],
-     "answer": "all"
+     "answer": "meet"
     },
     {
      "kind": "do",
      "target": "choice:broken:call-all",
      "expect": "chose:call-all",
      "say": {
-      "en": "Choose what to do first: call everyone to talk.",
-      "hi": "सबसे पहले क्या करना है चुनो: सबको बुलाकर बात करो।"
+      "en": "Choose what you will do first. Tap the villagers' meeting.",
+      "hi": "चुनो कि तुम सबसे पहले क्या करोगे। गाँववालों की मीटिंग पर टैप करो।"
      }
     },
     {
@@ -723,8 +723,8 @@
      "target": "choice:plan:share",
      "expect": "chose:share",
      "say": {
-      "en": "Choose how to share the work.",
-      "hi": "चुनो कि काम कैसे बाँटना है।"
+      "en": "Now share the work. Tap the choice that uses each person's skill.",
+      "hi": "अब काम बाँटो। वो चुनाव छुओ जिसमें हर किसी का हुनर काम आए।"
      }
     },
     {
@@ -732,15 +732,15 @@
      "target": "choice:ready:care",
      "expect": "chose:care",
      "say": {
-      "en": "Choose the promise the village makes.",
-      "hi": "चुनो कि गाँव क्या वादा करता है।"
+      "en": "The bridge is ready. Tap what the village should do to keep it strong.",
+      "hi": "पुल तैयार है। छुओ कि गाँव उसे मज़बूत रखने के लिए क्या करे।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A community is people helping each other. In one real village the people built a strong bridge from bamboo and stones in two days because everyone gave a hand. When a problem belongs to all, the answer is to talk, share the work, and then look after what you made.",
-      "hi": "समुदाय का मतलब है लोग एक-दूसरे की मदद करें। एक असली गाँव में लोगों ने दो दिन में बाँस और पत्थरों से मज़बूत पुल बना लिया क्योंकि सबने हाथ बँटाया। जब समस्या सबकी हो तो हल है: बात करो, काम बाँटो और जो बनाया उसकी देखभाल करो।"
+      "en": "Calling everyone together came first, because a problem that belongs to all is solved by all. Then each person got the work they know best, so the bamboo frame, the stones and the food were all ready on the same day. Looking after the bridge after every rainy season keeps it strong. This is cooperation, and the bridge is a community bridge.",
+      "hi": "सबको बुलाना पहले आया, क्योंकि जो मुश्किल सबकी है उसे सब मिलकर सुलझाते हैं। फिर हर किसी को वो काम मिला जो उसे सबसे अच्छा आता था, इसलिए bamboo का ढाँचा, पत्थर और खाना सब उसी दिन तैयार थे। हर rainy season के बाद पुल की देखभाल उसे मज़बूत रखती है। यही cooperation है, और यह पुल community bridge है।"
      }
     },
     {
@@ -748,37 +748,73 @@
      "items": [
       {
        "q": {
-        "en": "Why could the bridge be built so fast?",
-        "hi": "पुल इतनी जल्दी क्यों बन गया?"
+        "en": "What did the village do before building the bridge?",
+        "hi": "पुल बनाने से पहले गाँव ने क्या किया?"
        },
        "options": [
         {
-         "en": "One strong person built it",
-         "hi": "एक ताक़तवर व्यक्ति ने बनाया"
+         "en": "Met and planned the work together",
+         "hi": "मिलकर योजना बनाई"
         },
         {
-         "en": "Many people shared the work",
-         "hi": "कई लोगों ने काम बाँटा"
+         "en": "Waited for money",
+         "hi": "पैसे का इंतज़ार किया"
         },
         {
-         "en": "It was bought from a shop",
-         "hi": "इसे दुकान से खरीदा गया"
+         "en": "Sent everyone home",
+         "hi": "सबको घर भेज दिया"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The meeting decided who would do what, so the work started the same day.",
+        "hi": "मीटिंग में तय हुआ कि कौन क्या करेगा, इसलिए काम उसी दिन शुरू हुआ।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "They did not wait; they used bamboo, stones and what they had.",
+         "hi": "उन्होंने इंतज़ार नहीं किया; उन्होंने bamboo, पत्थर और जो पास था इस्तेमाल किया।"
+        },
+        {
+         "en": "Everyone stayed and worked; nobody was sent home.",
+         "hi": "सब रुके और काम किया; किसी को घर नहीं भेजा गया।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why does the bridge need many people?",
+        "hi": "पुल के लिए बहुत लोग क्यों चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Because it is a game",
+         "hi": "क्योंकि वो एक खेल है"
+        },
+        {
+         "en": "Because it needs many stones, long bamboo and many hands",
+         "hi": "क्योंकि उसमें बहुत पत्थर, लंबा bamboo और कई हाथ चाहिए"
+        },
+        {
+         "en": "Because one person is lazy",
+         "hi": "क्योंकि एक व्यक्ति आलसी है"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Many hands made the work light.",
-        "hi": "कई हाथों ने काम हल्का कर दिया।"
+        "en": "The stones and bamboo are heavy and long, so many hands are needed at once.",
+        "hi": "पत्थर और bamboo भारी और लंबे हैं, इसलिए एक साथ कई हाथ चाहिए।"
        },
        "wrong": [
         {
-         "en": "A whole bridge is too heavy for one person to build in two days.",
-         "hi": "पूरा पुल दो दिन में अकेला व्यक्ति नहीं बना सकता।"
+         "en": "A bridge is real work for the whole village, not a game.",
+         "hi": "पुल पूरे गाँव का असली काम है, खेल नहीं।"
         },
         "",
         {
-         "en": "The village used bamboo, stones and its own effort; a bridge is not sold in a shop.",
-         "hi": "गाँव ने बाँस, पत्थर और अपनी मेहनत लगाई; पुल दुकान में नहीं बिकता।"
+         "en": "It is about the size of the work, not about anyone being lazy.",
+         "hi": "बात काम के आकार की है, किसी के आलस की नहीं।"
         }
        ]
       }
@@ -787,8 +823,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of a time your family, class or street worked together. What was the job and what did you do?",
-      "hi": "कोई समय याद करो जब तुम्हारे परिवार, कक्षा या गली ने मिलकर काम किया। काम क्या था और तुमने क्या किया?"
+      "en": "Play again and choose the waiting path. Read what happens to the children, then choose again.",
+      "hi": "फिर खेलो और इंतज़ार वाला रास्ता चुनो। देखो बच्चों के साथ क्या होता है, फिर दोबारा चुनो।"
      }
     }
    ]
@@ -799,7 +835,7 @@
    "template": "match",
    "title": {
     "en": "Our school, our team",
-    "hi": "हमारा स्कूल, हमारी टीम"
+    "hi": "हमारा स्कूल, हमारी team"
    },
    "minutes": 4,
    "level": "core",
@@ -810,7 +846,7 @@
       "id": "teacher",
       "left": {
        "en": "Teacher",
-       "hi": "शिक्षक"
+       "hi": "टीचर"
       },
       "right": {
        "en": "Helps us learn new things",
@@ -818,14 +854,14 @@
       },
       "why": {
        "en": "A teacher guides children so they can learn.",
-       "hi": "शिक्षक बच्चों को राह दिखाते हैं ताकि वे सीख सकें।"
+       "hi": "टीचर बच्चों को राह दिखाते हैं ताकि वो सीख सकें।"
       }
      },
      {
       "id": "driver",
       "left": {
        "en": "School bus driver",
-       "hi": "स्कूल बस चालक"
+       "hi": "स्कूल बस ड्राइवर"
       },
       "right": {
        "en": "Brings children to school safely",
@@ -833,37 +869,37 @@
       },
       "why": {
        "en": "The driver takes children to school and back home carefully.",
-       "hi": "चालक बच्चों को ध्यान से स्कूल लाता और घर पहुँचाता है।"
+       "hi": "ड्राइवर बच्चों को ध्यान से स्कूल लाता और घर पहुँचाता है।"
       }
      },
      {
       "id": "caretaker",
       "left": {
        "en": "Caretaker",
-       "hi": "देखभाल करने वाले कर्मचारी"
+       "hi": "केयरटेकर"
       },
       "right": {
        "en": "Keeps the school clean and in order",
-       "hi": "स्कूल को साफ़ और व्यवस्थित रखते हैं"
+       "hi": "स्कूल को साफ़ और ठीक रखता है"
       },
       "why": {
-       "en": "Caretakers look after the building, ground and rooms.",
-       "hi": "वे इमारत, मैदान और कमरों की देखभाल करते हैं।"
+       "en": "The caretaker looks after the building, the ground and the rooms.",
+       "hi": "केयरटेकर इमारत, मैदान और कमरों की देखभाल करता है।"
       }
      },
      {
       "id": "student",
       "left": {
        "en": "Student",
-       "hi": "विद्यार्थी"
+       "hi": "बच्चे"
       },
       "right": {
        "en": "Follows the rules and helps classmates",
-       "hi": "नियम मानता है और सहपाठियों की मदद करता है"
+       "hi": "नियम मानते हैं और साथियों की मदद करते हैं"
       },
       "why": {
        "en": "Students are part of the team too: they keep the class tidy and help one another.",
-       "hi": "विद्यार्थी भी टीम का हिस्सा हैं: वे कक्षा साफ़ रखते हैं और एक-दूसरे की मदद करते हैं।"
+       "hi": "बच्चे भी team का हिस्सा हैं: वो क्लास साफ़ रखते हैं और एक-दूसरे की मदद करते हैं।"
       }
      }
     ]
@@ -874,31 +910,31 @@
      "target": "left:teacher",
      "expect": "matched:teacher",
      "say": {
-      "en": "Match the teacher with how the teacher helps.",
-      "hi": "शिक्षक को उसके काम से मिलाओ।"
+      "en": "Tap the teacher, then tap what the teacher does.",
+      "hi": "टीचर को छुओ, फिर छुओ कि टीचर क्या करते हैं।"
      }
     },
     {
      "kind": "predict",
      "say": {
       "en": "Who brings children to school safely every day?",
-      "hi": "बच्चों को हर दिन सुरक्षित स्कूल कौन लाता है?"
+      "hi": "बच्चों को रोज़ सुरक्षित स्कूल कौन लाता है?"
      },
      "options": [
       {
        "id": "driver",
        "en": "The school bus driver",
-       "hi": "स्कूल बस चालक"
+       "hi": "स्कूल बस ड्राइवर"
       },
       {
        "id": "teacher",
        "en": "The teacher",
-       "hi": "शिक्षक"
+       "hi": "टीचर"
       },
       {
        "id": "student",
-       "en": "The student himself",
-       "hi": "विद्यार्थी खुद"
+       "en": "The children themselves",
+       "hi": "बच्चे ख़ुद"
       }
      ],
      "answer": "driver"
@@ -908,8 +944,8 @@
      "target": "left:driver",
      "expect": "matched:driver",
      "say": {
-      "en": "Match the school bus driver.",
-      "hi": "स्कूल बस चालक को मिलाओ।"
+      "en": "Now match the bus driver with the work the driver does.",
+      "hi": "अब बस ड्राइवर को उसके काम से मिलाओ।"
      }
     },
     {
@@ -917,15 +953,15 @@
      "target": "check",
      "expect": "all-matched",
      "say": {
-      "en": "Match the rest, then press Check.",
-      "hi": "बाक़ी मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Match the caretaker and the students too, then press Check.",
+      "hi": "केयरटेकर और बच्चों को भी मिलाओ, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A school works like a team. Teachers teach, drivers bring us safely, caretakers keep the place clean and students follow the rules and help each other. If one person stops doing the job, the whole school feels it.",
-      "hi": "स्कूल एक टीम की तरह चलता है। शिक्षक पढ़ाते हैं, चालक सुरक्षित लाते हैं, देखभाल करने वाले स्थान साफ़ रखते हैं और विद्यार्थी नियम मानते व एक-दूसरे की मदद करते हैं। अगर कोई एक अपना काम छोड़ दे तो पूरे स्कूल पर असर पड़ता है।"
+      "en": "Every person in a school has a role. The teacher helps children learn, the driver brings them safely, the caretaker keeps the school clean, and the students keep the class tidy and help each other. Together they are the school team.",
+      "hi": "स्कूल में हर किसी का एक role है। टीचर बच्चों को सीखने में मदद करते हैं, ड्राइवर उन्हें सुरक्षित लाता है, केयरटेकर स्कूल साफ़ रखता है, और बच्चे क्लास साफ़ रखते हैं और एक-दूसरे की मदद करते हैं। सब मिलकर स्कूल team हैं।"
      }
     },
     {
@@ -933,37 +969,73 @@
      "items": [
       {
        "q": {
-        "en": "What is YOUR role as a student in the school team?",
-        "hi": "स्कूल की टीम में एक विद्यार्थी के रूप में तुम्हारी भूमिका क्या है?"
+        "en": "What does the caretaker do in a school?",
+        "hi": "स्कूल में केयरटेकर क्या करता है?"
        },
        "options": [
         {
-         "en": "To follow rules, keep the class tidy and help others",
-         "hi": "नियम मानना, कक्षा साफ़ रखना और दूसरों की मदद करना"
+         "en": "Teaches the class",
+         "hi": "क्लास को पढ़ाता है"
         },
         {
-         "en": "To leave all the work to the caretaker",
-         "hi": "सारा काम देखभाल करने वाले पर छोड़ देना"
+         "en": "Keeps the rooms and ground clean",
+         "hi": "कमरे और मैदान साफ़ रखता है"
         },
         {
-         "en": "Nothing, only the teacher has a role",
-         "hi": "कुछ नहीं, सिर्फ़ शिक्षक की भूमिका है"
+         "en": "Drives the bus",
+         "hi": "बस चलाता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Cleaning and looking after the building is the caretaker's role.",
+        "hi": "सफ़ाई और इमारत की देखभाल केयरटेकर का role है।"
+       },
+       "wrong": [
+        {
+         "en": "Teaching is the teacher's role.",
+         "hi": "पढ़ाना टीचर का role है।"
+        },
+        "",
+        {
+         "en": "Driving the bus is the driver's role.",
+         "hi": "बस चलाना ड्राइवर का role है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What is a student's role in the school team?",
+        "hi": "स्कूल team में बच्चे का role क्या है?"
+       },
+       "options": [
+        {
+         "en": "Follow the rules and help classmates",
+         "hi": "नियम मानना और साथियों की मदद करना"
+        },
+        {
+         "en": "Repair the benches",
+         "hi": "बेंच ठीक करना"
+        },
+        {
+         "en": "Pay the teachers",
+         "hi": "टीचरों को पैसे देना"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Every member of the school team has a part, and students have theirs.",
-        "hi": "स्कूल की टीम के हर सदस्य का एक हिस्सा है, और विद्यार्थियों का भी।"
+        "en": "Students keep the class tidy, follow rules and help one another.",
+        "hi": "बच्चे क्लास साफ़ रखते हैं, नियम मानते हैं और एक-दूसरे की मदद करते हैं।"
        },
        "wrong": [
         "",
         {
-         "en": "Caretakers cannot do it alone; if students litter, the work is never finished.",
-         "hi": "देखभाल करने वाले अकेले नहीं कर सकते; विद्यार्थी कचरा फैलाएँ तो काम कभी पूरा नहीं होता।"
+         "en": "Repairs need a carpenter, not a student.",
+         "hi": "मरम्मत के लिए बढ़ई चाहिए, बच्चा नहीं।"
         },
         {
-         "en": "A team needs everyone. Students are part of it too.",
-         "hi": "टीम में सबकी ज़रूरत होती है। विद्यार्थी भी उसका हिस्सा हैं।"
+         "en": "Teachers are paid by the school, not by students.",
+         "hi": "टीचरों को स्कूल पैसे देता है, बच्चे नहीं।"
         }
        ]
       }
@@ -972,8 +1044,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Add one more person who helps in your school, such as a cook, a gardener or a guard. What do they do for you?",
-      "hi": "अपने स्कूल में मदद करने वाले एक और व्यक्ति को जोड़ो, जैसे रसोइया, माली या गार्ड। वे तुम्हारे लिए क्या करते हैं?"
+      "en": "Match the pairs again in a new order. Then say which role you would like to try for a day, and why.",
+      "hi": "जोड़ियाँ नए क्रम में फिर मिलाओ। फिर बताओ कि एक दिन के लिए तुम कौन-सा role आज़माना चाहोगे, और क्यों।"
      }
     }
    ]

@@ -25,8 +25,10 @@
   {
    "n": "8.3",
    "title": "Traditional games and the playground",
-   "labs": [],
-   "why_no_lab": "A class discussion about local games works best face to face."
+   "labs": [
+    "c04-english-desa1-ch08-lagori-rules"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -571,6 +573,216 @@
      "say": {
       "en": "Match the rest. Then use 'boundary' in a sentence about your playground.",
       "hi": "बाकी भी मिलाओ। फिर अपने खेल के मैदान के बारे में 'boundary' का वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch08-lagori-rules",
+   "topic": "8.3",
+   "template": "sort",
+   "title": {
+    "en": "Which are Lagori rules?",
+    "hi": "कौन-से Lagori के नियम हैं?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "rule",
+      "label": {
+       "en": "a Lagori rule",
+       "hi": "Lagori का नियम"
+      }
+     },
+     {
+      "id": "other",
+      "label": {
+       "en": "not a Lagori rule",
+       "hi": "Lagori का नियम नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "seven",
+      "text": {
+       "en": "seven flat stones stacked in the centre",
+       "hi": "बीच में सात चपटे पत्थर एक के ऊपर एक"
+      },
+      "bin": "rule",
+      "why": {
+       "en": "The stack of seven stones is the heart of the game.",
+       "hi": "सात पत्थरों का ढेर इस खेल का दिल है।"
+      }
+     },
+     {
+      "id": "knock",
+      "text": {
+       "en": "one team knocks the stones down with a ball",
+       "hi": "एक team गेंद से पत्थर गिराती है"
+      },
+      "bin": "rule",
+      "why": {
+       "en": "Knocking the stack down starts the game.",
+       "hi": "ढेर गिराने से खेल शुरू होता है।"
+      }
+     },
+     {
+      "id": "rebuild",
+      "text": {
+       "en": "the other team rebuilds the stack",
+       "hi": "दूसरी team ढेर फिर बनाती है"
+      },
+      "bin": "rule",
+      "why": {
+       "en": "Rebuilding the stack is how the other team scores.",
+       "hi": "ढेर बनाना दूसरी team के जीतने का तरीक़ा है।"
+      }
+     },
+     {
+      "id": "boundary",
+      "text": {
+       "en": "players stay inside the boundary",
+       "hi": "खिलाड़ी boundary के अंदर रहते हैं"
+      },
+      "bin": "rule",
+      "why": {
+       "en": "The field is marked and nobody goes beyond it.",
+       "hi": "मैदान पर boundary है और कोई उसके बाहर नहीं जाता।"
+      }
+     },
+     {
+      "id": "sevenplayers",
+      "text": {
+       "en": "each team has exactly seven players",
+       "hi": "हर team में ठीक सात खिलाड़ी"
+      },
+      "bin": "other",
+      "why": {
+       "en": "The chapter never says this; seven is the number of stones.",
+       "hi": "चैप्टर यह नहीं कहता; सात पत्थरों की संख्या है।"
+      }
+     },
+     {
+      "id": "net",
+      "text": {
+       "en": "a net across the middle of the field",
+       "hi": "मैदान के बीच जाली"
+      },
+      "bin": "other",
+      "why": {
+       "en": "Lagori has no net.",
+       "hi": "Lagori में जाली नहीं होती।"
+      }
+     },
+     {
+      "id": "bat",
+      "text": {
+       "en": "a bat for every player",
+       "hi": "हर खिलाड़ी के लिए बल्ला"
+      },
+      "bin": "other",
+      "why": {
+       "en": "The game is played with a ball, not bats.",
+       "hi": "खेल गेंद से होता है, बल्ले से नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:seven",
+     "expect": "placed:seven",
+     "say": {
+      "en": "Pick 'seven flat stones' and put it under Lagori rule.",
+      "hi": "'seven flat stones' उठाओ और Lagori rule के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is 'each team has seven players' a Lagori rule?",
+      "hi": "क्या 'each team has seven players' Lagori का नियम है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, seven is the stones",
+       "hi": "नहीं, सात पत्थर हैं"
+      },
+      {
+       "id": "yes",
+       "en": "yes, seven players",
+       "hi": "हाँ, सात खिलाड़ी"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:sevenplayers",
+     "expect": "placed:sevenplayers",
+     "say": {
+      "en": "Now put 'seven players' where it belongs.",
+      "hi": "अब 'seven players' उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Seven is the number of stones, not players. The rules are the stack, the knock, the rebuild and the boundary.",
+      "hi": "सात पत्थरों की संख्या है, खिलाड़ियों की नहीं। नियम हैं ढेर, गिराना, फिर बनाना और boundary।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a Lagori rule?",
+        "hi": "कौन-सा Lagori का नियम है?"
+       },
+       "options": [
+        {
+         "en": "players stay inside the boundary",
+         "hi": "खिलाड़ी boundary के अंदर रहते हैं"
+        },
+        {
+         "en": "every player has a bat",
+         "hi": "हर खिलाड़ी के पास बल्ला"
+        },
+        {
+         "en": "there is a net in the middle",
+         "hi": "बीच में जाली होती है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The field has a marked boundary.",
+        "hi": "मैदान की boundary तय होती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "No bats are used.",
+         "hi": "बल्ले नहीं होते।"
+        },
+        {
+         "en": "No net is used.",
+         "hi": "जाली नहीं होती।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then name one game from your own area and one rule of it.",
+      "hi": "बाकी छाँटो, फिर अपने इलाक़े का एक खेल और उसका एक नियम बताओ।"
      }
     }
    ]

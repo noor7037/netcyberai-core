@@ -17,8 +17,10 @@
   {
    "n": "3.2",
    "title": "New words and road signs",
-   "labs": [],
-   "why_no_lab": "Road signs are best learned from clear photos of real signs."
+   "labs": [
+    "c04-english-desa1-ch03-sign-meanings"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "3.3",
@@ -31,8 +33,10 @@
   {
    "n": "3.4",
    "title": "Letter to the traffic police",
-   "labs": [],
-   "why_no_lab": "A letter is written in the notebook and checked with the teacher."
+   "labs": [
+    "c04-english-desa1-ch03-thank-you-letter"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -42,7 +46,7 @@
    "template": "sort",
    "title": {
     "en": "Safe or unsafe on the road?",
-    "hi": "सड़क पर सुरक्षित या असुरक्षित?"
+    "hi": "सड़क पर safe या unsafe?"
    },
    "minutes": 5,
    "level": "core",
@@ -51,113 +55,89 @@
      {
       "id": "safe",
       "label": {
-       "en": "Safe",
-       "hi": "सुरक्षित"
+       "en": "safe",
+       "hi": "safe, यानी सुरक्षित"
       }
      },
      {
       "id": "unsafe",
       "label": {
-       "en": "Unsafe",
-       "hi": "असुरक्षित"
+       "en": "unsafe",
+       "hi": "unsafe, यानी ख़तरनाक"
       }
      }
     ],
     "cards": [
      {
+      "id": "zebra",
+      "text": {
+       "en": "crossing at the zebra crossing",
+       "hi": "zebra crossing से सड़क पार करना"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "Drivers expect people at the zebra crossing.",
+       "hi": "zebra crossing पर drivers को लोगों की उम्मीद रहती है।"
+      }
+     },
+     {
+      "id": "footpath",
+      "text": {
+       "en": "walking on the footpath",
+       "hi": "footpath पर चलना"
+      },
+      "bin": "safe",
+      "why": {
+       "en": "The footpath keeps you away from moving vehicles.",
+       "hi": "footpath तुम्हें चलती गाड़ियों से अलग रखता है।"
+      }
+     },
+     {
       "id": "look",
       "text": {
-       "en": "Look right, left, right",
+       "en": "looking right, left, right again",
        "hi": "दाएँ, बाएँ, फिर दाएँ देखना"
       },
       "bin": "safe",
       "why": {
-       "en": "Looking both ways shows if a vehicle is coming.",
-       "hi": "दोनों ओर देखने से पता चलता है कि कोई गाड़ी आ रही है या नहीं।"
-      }
-     },
-     {
-      "id": "zebra",
-      "text": {
-       "en": "Cross on the zebra crossing",
-       "hi": "ज़ेबरा क्रॉसिंग से सड़क पार करना"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "Drivers expect people at a zebra crossing.",
-       "hi": "ज़ेबरा क्रॉसिंग पर चालक पैदल यात्रियों की उम्मीद रखते हैं।"
-      }
-     },
-     {
-      "id": "foot",
-      "text": {
-       "en": "Walk on the footpath",
-       "hi": "फुटपाथ पर चलना"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "The footpath is made for people on foot.",
-       "hi": "फुटपाथ पैदल चलने वालों के लिए बना है।"
-      }
-     },
-     {
-      "id": "hand",
-      "text": {
-       "en": "Hold an adult's hand",
-       "hi": "बड़े का हाथ पकड़ना"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "An adult can see traffic better and guide you.",
-       "hi": "बड़ा व्यक्ति ट्रैफ़िक बेहतर देख सकता है और तुम्हें रास्ता दिखाता है।"
-      }
-     },
-     {
-      "id": "stick",
-      "text": {
-       "en": "Wear reflective stickers at night",
-       "hi": "रात में चमकीले स्टिकर लगाना"
-      },
-      "bin": "safe",
-      "why": {
-       "en": "They shine in headlights so drivers see you.",
-       "hi": "वे गाड़ी की रोशनी में चमकते हैं, इसलिए चालक तुम्हें देख लेते हैं।"
-      }
-     },
-     {
-      "id": "run",
-      "text": {
-       "en": "Run across the road",
-       "hi": "सड़क पर भागकर पार करना"
-      },
-      "bin": "unsafe",
-      "why": {
-       "en": "A running child can trip or meet a vehicle too late.",
-       "hi": "भागता बच्चा गिर सकता है या गाड़ी से टकरा सकता है।"
+       "en": "Looking both ways shows you the traffic before you step.",
+       "hi": "दोनों तरफ़ देखने से कदम रखने से पहले गाड़ियाँ दिख जाती हैं।"
       }
      },
      {
       "id": "play",
       "text": {
-       "en": "Play on the road",
+       "en": "playing on the road",
        "hi": "सड़क पर खेलना"
       },
       "bin": "unsafe",
       "why": {
-       "en": "Vehicles may come at any time.",
-       "hi": "गाड़ियाँ कभी भी आ सकती हैं।"
+       "en": "A road is for vehicles, so playing there is dangerous.",
+       "hi": "सड़क गाड़ियों के लिए है, इसलिए वहाँ खेलना ख़तरनाक है।"
       }
      },
      {
-      "id": "phone",
+      "id": "run",
       "text": {
-       "en": "Look at a phone while crossing",
-       "hi": "सड़क पार करते समय फ़ोन देखना"
+       "en": "running across the road",
+       "hi": "सड़क के पार दौड़ना"
       },
       "bin": "unsafe",
       "why": {
-       "en": "You cannot watch or hear traffic.",
-       "hi": "तुम ट्रैफ़िक देख और सुन नहीं पाते।"
+       "en": "A driver cannot stop in time if you run out suddenly.",
+       "hi": "अचानक दौड़कर आने पर driver समय पर रोक नहीं पाता।"
+      }
+     },
+     {
+      "id": "music",
+      "text": {
+       "en": "listening to loud music near traffic",
+       "hi": "गाड़ियों के पास तेज़ संगीत सुनना"
+      },
+      "bin": "unsafe",
+      "why": {
+       "en": "Loud music hides the sound of horns and engines.",
+       "hi": "तेज़ संगीत में horn और इंजन की आवाज़ नहीं सुनाई देती।"
       }
      }
     ]
@@ -165,29 +145,29 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:look",
-     "expect": "correct:look",
+     "target": "card:zebra",
+     "expect": "placed:zebra",
      "say": {
-      "en": "Drag 'Look right, left, right' to the right group.",
-      "hi": "'दाएँ, बाएँ, फिर दाएँ देखना' को सही समूह में रखो।"
+      "en": "Pick the zebra crossing card and put it in the safe bin.",
+      "hi": "zebra crossing वाला card उठाओ और safe वाले खाने में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Where does 'Play on the road' belong?",
-      "hi": "'सड़क पर खेलना' किस समूह में जाएगा?"
+      "en": "Where does playing on the road belong?",
+      "hi": "सड़क पर खेलना किस खाने में आएगा?"
      },
      "options": [
       {
        "id": "safe",
-       "en": "Safe",
-       "hi": "Safe (सुरक्षित)"
+       "en": "safe",
+       "hi": "safe, यानी सुरक्षित"
       },
       {
        "id": "unsafe",
-       "en": "Unsafe",
-       "hi": "Unsafe (असुरक्षित)"
+       "en": "unsafe",
+       "hi": "unsafe, यानी ख़तरनाक"
       }
      ],
      "answer": "unsafe"
@@ -195,17 +175,17 @@
     {
      "kind": "do",
      "target": "card:play",
-     "expect": "correct:play",
+     "expect": "placed:play",
      "say": {
-      "en": "Now place 'Play on the road'.",
-      "hi": "अब 'सड़क पर खेलना' को रखो।"
+      "en": "Now put the road-playing card in the unsafe bin.",
+      "hi": "अब सड़क पर खेलने वाला card unsafe वाले खाने में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Safe habits keep us away from vehicles and help drivers see us. Unsafe habits take our eyes and ears off the traffic. When in doubt, stop and hold an adult's hand.",
-      "hi": "सुरक्षित आदतें हमें गाड़ियों से दूर रखती हैं और चालकों को हम दिखते हैं। असुरक्षित आदतें हमारा ध्यान ट्रैफ़िक से हटा देती हैं। शक हो तो रुको और बड़े का हाथ पकड़ो।"
+      "en": "The safe cards keep you away from moving vehicles and make you easy to see. The unsafe cards put you where drivers do not expect you.",
+      "hi": "safe cards तुम्हें चलती गाड़ियों से अलग रखते हैं और आसानी से दिखने लायक बनाते हैं। unsafe cards तुम्हें वहाँ ले जाते हैं जहाँ drivers को तुम्हारी उम्मीद नहीं होती।"
      }
     },
     {
@@ -213,37 +193,37 @@
      "items": [
       {
        "q": {
-        "en": "Why do we use reflective stickers?",
-        "hi": "हम चमकीले स्टिकर क्यों लगाते हैं?"
+        "en": "Why is the footpath a safe place to walk?",
+        "hi": "footpath पर चलना safe क्यों है?"
        },
        "options": [
         {
-         "en": "So drivers see us in the dark",
-         "hi": "ताकि अँधेरे में चालक हमें देख लें"
+         "en": "It keeps you away from moving vehicles.",
+         "hi": "वो तुम्हें चलती गाड़ियों से अलग रखता है।"
         },
         {
-         "en": "To look beautiful",
-         "hi": "सुंदर दिखने के लिए"
+         "en": "It is always in the shade.",
+         "hi": "वो हमेशा छाया में रहता है।"
         },
         {
-         "en": "To run faster",
-         "hi": "तेज़ भागने के लिए"
+         "en": "It is shorter than the road.",
+         "hi": "वो सड़क से छोटा है।"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Reflective stickers shine in light and make us easy to spot.",
-        "hi": "चमकीले स्टिकर रोशनी में चमकते हैं और हमें दिखाते हैं।"
+        "en": "The footpath is built for people, so vehicles do not run there.",
+        "hi": "footpath लोगों के लिए बना है, इसलिए वहाँ गाड़ियाँ नहीं चलतीं।"
        },
        "wrong": [
         "",
         {
-         "en": "They are for safety, not looks.",
-         "hi": "वे सुरक्षा के लिए हैं, सुंदरता के लिए नहीं।"
+         "en": "Shade has nothing to do with safety.",
+         "hi": "छाया से सुरक्षा का कोई लेना-देना नहीं।"
         },
         {
-         "en": "Running near a road is unsafe anyway.",
-         "hi": "सड़क के पास भागना वैसे भी असुरक्षित है।"
+         "en": "Length does not make a place safe.",
+         "hi": "छोटा या लंबा होना जगह को safe नहीं बनाता।"
         }
        ]
       }
@@ -252,8 +232,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Sort the other cards. Then name one more safe habit that you follow.",
-      "hi": "बाकी कार्ड भी छाँटो। फिर अपनी एक और सुरक्षित आदत बताओ।"
+      "en": "Sort the rest. Then name one safe habit you will follow this week.",
+      "hi": "बाकी cards भी छाँटो। फिर बताओ कि इस हफ़्ते तुम एक safe आदत कौन-सी अपनाओगे।"
      }
     }
    ]
@@ -264,52 +244,45 @@
    "template": "sequence",
    "title": {
     "en": "Cross the road step by step",
-    "hi": "सड़क पार करने के चरण"
+    "hi": "सड़क पार करने के स्टेप"
    },
    "minutes": 5,
    "level": "core",
    "config": {
     "items": [
      {
-      "id": "c1",
+      "id": "k1",
       "text": {
        "en": "Stop at the edge of the footpath.",
-       "hi": "फुटपाथ के किनारे रुको।"
+       "hi": "footpath के किनारे रुको।"
       }
      },
      {
-      "id": "c2",
-      "text": {
-       "en": "Hold an adult's hand.",
-       "hi": "बड़े का हाथ पकड़ो।"
-      }
-     },
-     {
-      "id": "c3",
+      "id": "k2",
       "text": {
        "en": "Look right, then left, then right again.",
-       "hi": "दाएँ, फिर बाएँ, फिर दाएँ देखो।"
+       "hi": "दाएँ देखो, फिर बाएँ, फिर दाएँ।"
       }
      },
      {
-      "id": "c4",
+      "id": "k3",
       "text": {
-       "en": "Wait until no vehicle is coming.",
-       "hi": "तब तक रुको जब तक कोई गाड़ी न आ रही हो।"
+       "en": "Check that the pedestrian light is green.",
+       "hi": "देखो कि pedestrian light हरी है।"
       }
      },
      {
-      "id": "c5",
+      "id": "k4",
       "text": {
-       "en": "Walk calmly on the zebra crossing. Do not run.",
-       "hi": "ज़ेबरा क्रॉसिंग पर शांति से चलो। भागो मत।"
+       "en": "Walk across on the zebra crossing. Do not run.",
+       "hi": "zebra crossing पर चलकर पार करो। दौड़ो नहीं।"
       }
      },
      {
-      "id": "c6",
+      "id": "k5",
       "text": {
-       "en": "Step onto the footpath on the other side.",
-       "hi": "दूसरी ओर फुटपाथ पर चढ़ जाओ।"
+       "en": "Keep looking both ways as you walk.",
+       "hi": "चलते हुए दोनों तरफ़ देखते रहो।"
       }
      }
     ]
@@ -317,56 +290,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:c1",
-     "expect": "placed:c1",
+     "target": "item:k1",
+     "expect": "placed:k1",
      "say": {
-      "en": "Tap the first step. Then tap place 1.",
-      "hi": "पहला चरण दबाओ। फिर जगह 1 दबाओ।"
+      "en": "Put the first step in place 1: stop at the edge.",
+      "hi": "पहला स्टेप जगह 1 पर रखो: किनारे रुको।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "What comes right after stopping?",
-      "hi": "रुकने के ठीक बाद क्या आता है?"
+      "en": "What do you do just before you step on the road?",
+      "hi": "सड़क पर कदम रखने से ठीक पहले क्या करते हैं?"
      },
      "options": [
       {
-       "id": "hold",
-       "en": "Hold an adult's hand",
-       "hi": "बड़े का हाथ पकड़ना"
+       "id": "look",
+       "en": "look right, left, right",
+       "hi": "दाएँ, बाएँ, दाएँ देखो"
       },
       {
        "id": "run",
-       "en": "Run across",
-       "hi": "भागकर पार करना"
+       "en": "run fast",
+       "hi": "तेज़ दौड़ो"
+      },
+      {
+       "id": "phone",
+       "en": "check the phone",
+       "hi": "फ़ोन देखो"
       }
      ],
-     "answer": "hold"
+     "answer": "look"
     },
     {
      "kind": "do",
-     "target": "item:c2",
-     "expect": "placed:c2",
+     "target": "item:k2",
+     "expect": "placed:k2",
      "say": {
-      "en": "Put 'Hold an adult's hand' in place 2.",
-      "hi": "'बड़े का हाथ पकड़ो' जगह 2 में रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "item:c3",
-     "expect": "placed:c3",
-     "say": {
-      "en": "Now the looking step goes to place 3.",
-      "hi": "अब देखने वाला चरण जगह 3 में रखो।"
+      "en": "Put the looking step in place 2.",
+      "hi": "देखने वाला स्टेप जगह 2 पर रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Order matters for safety. First stop, then hold hands, then look, then wait, and only then walk. Looking right first helps because Indian vehicles come from the right side of the road.",
-      "hi": "सुरक्षा में क्रम ज़रूरी है। पहले रुको, फिर हाथ पकड़ो, फिर देखो, फिर रुको, और तब चलो। पहले दाएँ देखना इसलिए ठीक है कि भारत में सड़क के बाईं ओर चलते हैं, और पास की गाड़ी दाएँ से आती है।"
+      "en": "Crossing has an order. Stop, look both ways, wait for the green pedestrian light, then walk across without running. Doing it in this order gives drivers time to see you.",
+      "hi": "पार करने का एक क्रम है। रुको, दोनों तरफ़ देखो, हरी pedestrian light का इंतज़ार करो, फिर बिना दौड़े चलकर पार करो। इसी क्रम से drivers को तुम्हें देखने का समय मिलता है।"
      }
     },
     {
@@ -374,37 +343,37 @@
      "items": [
       {
        "q": {
-        "en": "What do we do before walking?",
-        "hi": "चलने से पहले हम क्या करते हैं?"
+        "en": "Why should you not run across the road?",
+        "hi": "सड़क के पार दौड़ना क्यों नहीं चाहिए?"
        },
        "options": [
         {
-         "en": "Look right, left, right and wait",
-         "hi": "दाएँ, बाएँ, दाएँ देखकर रुकते हैं"
+         "en": "A driver needs time to see you and stop.",
+         "hi": "driver को तुम्हें देखने और रोकने का समय चाहिए।"
         },
         {
-         "en": "Close our eyes",
-         "hi": "आँखें बंद करते हैं"
+         "en": "Running makes your shoes dirty.",
+         "hi": "दौड़ने से जूते गंदे हो जाते हैं।"
         },
         {
-         "en": "Run to be quick",
-         "hi": "जल्दी के लिए भागते हैं"
+         "en": "The zebra stripes are slippery.",
+         "hi": "zebra की पट्टियाँ फिसलती हैं।"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "We check that the road is clear.",
-        "hi": "हम देखते हैं कि सड़क ख़ाली है।"
+        "en": "Running gives the driver no time to react.",
+        "hi": "दौड़ने से driver को सँभलने का समय नहीं मिलता।"
        },
        "wrong": [
         "",
         {
-         "en": "Closed eyes cannot see a vehicle.",
-         "hi": "बंद आँखें गाड़ी नहीं देख सकतीं।"
+         "en": "Dirty shoes are not the danger here.",
+         "hi": "यहाँ ख़तरा गंदे जूतों का नहीं है।"
         },
         {
-         "en": "Running is unsafe.",
-         "hi": "भागना असुरक्षित है।"
+         "en": "The stripes are painted to be seen, not to slip.",
+         "hi": "पट्टियाँ दिखने के लिए रंगी जाती हैं, फिसलने के लिए नहीं।"
         }
        ]
       }
@@ -413,8 +382,214 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Place the last cards and press Check. Then show the steps to a friend with actions.",
-      "hi": "आख़िरी कार्ड लगाकर Check दबाओ। फिर अभिनय करके दोस्त को ये चरण दिखाओ।"
+      "en": "Place the rest in order and press Check. Then act out the steps with a friend.",
+      "hi": "बाकी स्टेप क्रम में रखो और Check दबाओ। फिर दोस्त के साथ स्टेप करके दिखाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch03-sign-meanings",
+   "topic": "3.2",
+   "template": "match",
+   "title": {
+    "en": "What does each road sign say?",
+    "hi": "हर road sign क्या कहता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "zebra",
+      "left": {
+       "en": "zebra crossing sign",
+       "hi": "zebra crossing का sign"
+      },
+      "right": {
+       "en": "people may cross here",
+       "hi": "लोग यहाँ से पार कर सकते हैं"
+      },
+      "why": {
+       "en": "The sign shows stripes, so people cross here.",
+       "hi": "sign पर पट्टियाँ हैं, इसलिए लोग यहाँ से पार करते हैं।"
+      }
+     },
+     {
+      "id": "school",
+      "left": {
+       "en": "school ahead sign",
+       "hi": "school ahead का sign"
+      },
+      "right": {
+       "en": "drive slowly, children are near",
+       "hi": "धीरे चलाओ, बच्चे पास हैं"
+      },
+      "why": {
+       "en": "Children may step out near a school, so drivers slow down.",
+       "hi": "school के पास बच्चे निकल सकते हैं, इसलिए drivers धीरे चलते हैं।"
+      }
+     },
+     {
+      "id": "horn",
+      "left": {
+       "en": "no honking sign",
+       "hi": "no honking का sign"
+      },
+      "right": {
+       "en": "do not blow the horn",
+       "hi": "horn मत बजाओ"
+      },
+      "why": {
+       "en": "Some places, like hospitals, need quiet.",
+       "hi": "कुछ जगहें, जैसे hospital, शांत चाहिए।"
+      }
+     },
+     {
+      "id": "slow",
+      "left": {
+       "en": "drive slow sign",
+       "hi": "drive slow का sign"
+      },
+      "right": {
+       "en": "go slowly",
+       "hi": "धीरे चलो"
+      },
+      "why": {
+       "en": "The word slow on a sign tells drivers to reduce speed.",
+       "hi": "sign पर slow लिखा हो तो driver को गति कम करनी होती है।"
+      }
+     },
+     {
+      "id": "litter",
+      "left": {
+       "en": "no littering sign",
+       "hi": "no littering का sign"
+      },
+      "right": {
+       "en": "do not throw waste here",
+       "hi": "यहाँ कचरा मत फेंको"
+      },
+      "why": {
+       "en": "Litter on the road can make the path dirty and unsafe.",
+       "hi": "सड़क पर कचरा रास्ता गंदा और असुरक्षित करता है।"
+      }
+     },
+     {
+      "id": "pedestrian",
+      "left": {
+       "en": "pedestrian",
+       "hi": "pedestrian"
+      },
+      "right": {
+       "en": "a person walking",
+       "hi": "पैदल चलने वाला इंसान"
+      },
+      "why": {
+       "en": "A pedestrian walks on the footpath, not in a vehicle.",
+       "hi": "pedestrian footpath पर चलता है, गाड़ी में नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:zebra",
+     "expect": "matched:zebra",
+     "say": {
+      "en": "Tap the zebra crossing sign, then what it tells you.",
+      "hi": "zebra crossing का sign दबाओ, फिर वो क्या बताता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word means a person walking on the road?",
+      "hi": "कौन-सा शब्द सड़क पर पैदल चलने वाले के लिए है?"
+     },
+     "options": [
+      {
+       "id": "pedestrian",
+       "en": "pedestrian",
+       "hi": "pedestrian, यानी पैदल चलने वाला"
+      },
+      {
+       "id": "driver",
+       "en": "driver",
+       "hi": "driver, यानी गाड़ी चलाने वाला"
+      },
+      {
+       "id": "sign",
+       "en": "sign",
+       "hi": "sign, यानी निशान"
+      }
+     ],
+     "answer": "pedestrian"
+    },
+    {
+     "kind": "do",
+     "target": "left:pedestrian",
+     "expect": "matched:pedestrian",
+     "say": {
+      "en": "Now match 'pedestrian' with its meaning.",
+      "hi": "अब 'pedestrian' को उसके मतलब से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A road sign says one short thing in a picture or a word. Zebra crossing, school ahead, no honking. Reading the sign helps you act before a problem comes.",
+      "hi": "road sign किसी चित्र या शब्द में एक छोटी बात कहता है। zebra crossing, school ahead, no honking। sign पढ़ने से दिक्कत आने से पहले ही तुम सँभल जाते हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A sign says 'School ahead'. What should a driver do?",
+        "hi": "sign कहता है 'School ahead'। driver को क्या करना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Slow down and watch for children.",
+         "hi": "धीरे चलना और बच्चों को देखना।"
+        },
+        {
+         "en": "Blow the horn loudly.",
+         "hi": "ज़ोर से horn बजाना।"
+        },
+        {
+         "en": "Drive faster to pass the school.",
+         "hi": "तेज़ चलाकर school निकल जाना।"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Children may come on the road near a school.",
+        "hi": "school के पास बच्चे सड़क पर आ सकते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A horn does not make the road safe.",
+         "hi": "horn सड़क को safe नहीं बनाता।"
+        },
+        {
+         "en": "Faster driving near a school is dangerous.",
+         "hi": "school के पास तेज़ चलाना ख़तरनाक है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest. Then draw one sign you see on your way to school and say what it means.",
+      "hi": "बाकी जोड़ियाँ मिलाओ। फिर स्कूल के रास्ते में दिखने वाला एक sign बनाओ और बताओ उसका मतलब।"
      }
     }
    ]
@@ -432,139 +607,91 @@
    "config": {
     "bins": [
      {
-      "id": "c",
+      "id": "countable",
       "label": {
-       "en": "Countable",
-       "hi": "गिनने योग्य"
+       "en": "countable",
+       "hi": "countable, यानी गिनी जा सकने वाली"
       }
      },
      {
-      "id": "u",
+      "id": "uncountable",
       "label": {
-       "en": "Uncountable",
-       "hi": "अगिनने योग्य"
+       "en": "uncountable",
+       "hi": "uncountable, यानी न गिनी जा सकने वाली"
       }
      }
     ],
     "cards": [
      {
-      "id": "banana",
+      "id": "apples",
       "text": {
-       "en": "bananas",
-       "hi": "केले"
+       "en": "apples",
+       "hi": "apples, यानी सेब"
       },
-      "bin": "c",
+      "bin": "countable",
       "why": {
-       "en": "We can count: one banana, two bananas.",
-       "hi": "हम गिन सकते हैं: एक केला, दो केले।"
+       "en": "You can count apples one by one.",
+       "hi": "सेब एक-एक करके गिने जा सकते हैं।"
       }
      },
      {
-      "id": "bus",
+      "id": "buses",
       "text": {
        "en": "buses",
-       "hi": "बसें"
+       "hi": "buses, यानी बसें"
       },
-      "bin": "c",
+      "bin": "countable",
       "why": {
-       "en": "We can count buses one by one.",
-       "hi": "बसें एक-एक करके गिनी जा सकती हैं।"
-      }
-     },
-     {
-      "id": "helmet",
-      "text": {
-       "en": "helmets",
-       "hi": "हेलमेट"
-      },
-      "bin": "c",
-      "why": {
-       "en": "We can count helmets.",
-       "hi": "हेलमेट गिने जा सकते हैं।"
-      }
-     },
-     {
-      "id": "chair",
-      "text": {
-       "en": "chairs",
-       "hi": "कुर्सियाँ"
-      },
-      "bin": "c",
-      "why": {
-       "en": "One chair, two chairs.",
-       "hi": "एक कुर्सी, दो कुर्सियाँ।"
-      }
-     },
-     {
-      "id": "rice",
-      "text": {
-       "en": "rice",
-       "hi": "चावल"
-      },
-      "bin": "u",
-      "why": {
-       "en": "We do not count rice in ones. We say a bowl of rice.",
-       "hi": "हम चावल को एक-एक करके नहीं गिनते। हम कहते हैं एक कटोरी चावल।"
+       "en": "Buses can be counted: one bus, two buses.",
+       "hi": "बसें गिनी जा सकती हैं: एक bus, दो buses।"
       }
      },
      {
       "id": "water",
       "text": {
        "en": "water",
-       "hi": "पानी"
+       "hi": "water, यानी पानी"
       },
-      "bin": "u",
+      "bin": "uncountable",
       "why": {
-       "en": "We say a glass of water, not 'two waters'.",
-       "hi": "हम कहते हैं एक गिलास पानी।"
+       "en": "We say a glass of water, not two waters.",
+       "hi": "हम एक गिलास पानी कहते हैं, दो पानी नहीं।"
       }
      },
      {
-      "id": "milk",
+      "id": "rice",
       "text": {
-       "en": "milk",
-       "hi": "दूध"
+       "en": "rice",
+       "hi": "rice, यानी चावल"
       },
-      "bin": "u",
+      "bin": "uncountable",
       "why": {
-       "en": "We measure milk in glasses or litres.",
-       "hi": "दूध गिलास या लीटर में नापते हैं।"
+       "en": "Rice is counted in bowls or kilos, not as rices.",
+       "hi": "चावल कटोरियों या किलो में गिने जाते हैं, चावल-चावल नहीं।"
       }
      },
      {
-      "id": "sugar",
+      "id": "chairs",
       "text": {
-       "en": "sugar",
-       "hi": "चीनी"
+       "en": "chairs",
+       "hi": "chairs, यानी कुर्सियाँ"
       },
-      "bin": "u",
+      "bin": "countable",
       "why": {
-       "en": "We say a spoon of sugar.",
-       "hi": "हम कहते हैं एक चम्मच चीनी।"
+       "en": "Each chair is one thing you can count.",
+       "hi": "हर कुर्सी एक चीज़ है जिसे गिना जा सकता है।"
       }
      },
      {
       "id": "traffic",
       "text": {
        "en": "traffic",
-       "hi": "ट्रैफ़िक"
+       "hi": "traffic, यानी रास्ते की भीड़"
       },
-      "bin": "u",
+      "bin": "uncountable",
       "why": {
-       "en": "Traffic is a whole, we do not count it.",
-       "hi": "ट्रैफ़िक एक पूरी चीज़ है, उसे गिना नहीं जाता।"
-      }
-     },
-     {
-      "id": "air",
-      "text": {
-       "en": "air",
-       "hi": "हवा"
-      },
-      "bin": "u",
-      "why": {
-       "en": "We cannot count air.",
-       "hi": "हवा गिनी नहीं जाती।"
+       "en": "We say heavy traffic, not two traffics.",
+       "hi": "हम भारी traffic कहते हैं, दो traffic नहीं।"
       }
      }
     ]
@@ -572,47 +699,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:banana",
-     "expect": "correct:banana",
+     "target": "card:apples",
+     "expect": "placed:apples",
      "say": {
-      "en": "Place 'bananas' in the right group.",
-      "hi": "'केले' को सही समूह में रखो।"
+      "en": "Pick 'apples' and put it in the countable bin.",
+      "hi": "'apples' उठाओ और countable वाले खाने में रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Can we count rice grains in a bowl as 'one rice, two rice'?",
-      "hi": "क्या कटोरी के चावल को 'एक चावल, दो चावल' कहकर गिनते हैं?"
+      "en": "Where does 'water' belong?",
+      "hi": "'water' किस खाने में आएगा?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, we say a bowl of rice",
-       "hi": "नहीं, हम कहते हैं एक कटोरी चावल"
+       "id": "countable",
+       "en": "countable",
+       "hi": "countable, यानी गिनी जा सकने वाली"
       },
       {
-       "id": "yes",
-       "en": "Yes",
-       "hi": "हाँ"
+       "id": "uncountable",
+       "en": "uncountable",
+       "hi": "uncountable, यानी न गिनी जा सकने वाली"
       }
      ],
-     "answer": "no"
+     "answer": "uncountable"
     },
     {
      "kind": "do",
-     "target": "card:rice",
-     "expect": "correct:rice",
+     "target": "card:water",
+     "expect": "placed:water",
      "say": {
-      "en": "Now place 'rice'.",
-      "hi": "अब 'चावल' को रखो।"
+      "en": "Now put 'water' in the uncountable bin.",
+      "hi": "अब 'water' को uncountable वाले खाने में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A countable noun can be counted: one bus, two buses. An uncountable noun cannot be counted in ones: water, rice, air. We count them with a measure, like a glass of water.",
-      "hi": "गिनने योग्य संज्ञा गिनी जा सकती है: one bus, two buses। अगिनने योग्य संज्ञा एक-एक नहीं गिनी जाती: water, rice, air। उन्हें हम माप से गिनते हैं, जैसे a glass of water।"
+      "en": "Countable nouns can be counted one by one and take a plural: one apple, two apples. Uncountable nouns cannot be counted that way and have no plural: water, rice, traffic. We count them in glasses, bowls or kilos.",
+      "hi": "countable nouns एक-एक करके गिने जा सकते हैं और plural लेते हैं: one apple, two apples। uncountable nouns ऐसे नहीं गिने जाते और उनका plural नहीं होता: water, rice, traffic। इन्हें गिलास, कटोरी या किलो में गिनते हैं।"
      }
     },
     {
@@ -621,36 +748,36 @@
       {
        "q": {
         "en": "Which word is uncountable?",
-        "hi": "कौन-सा शब्द अगिनने योग्य है?"
+        "hi": "कौन-सा शब्द uncountable है?"
        },
        "options": [
         {
          "en": "milk",
-         "hi": "milk (दूध)"
+         "hi": "milk, यानी दूध"
         },
         {
-         "en": "helmets",
-         "hi": "helmets (हेलमेट)"
+         "en": "bottles",
+         "hi": "bottles, यानी बोतलें"
         },
         {
-         "en": "chairs",
-         "hi": "chairs (कुर्सियाँ)"
+         "en": "biscuits",
+         "hi": "biscuits, यानी बिस्किट"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "We do not count milk; we say a glass of milk.",
-        "hi": "हम दूध को नहीं गिनते; हम कहते हैं a glass of milk।"
+        "en": "We say a glass of milk, not two milks.",
+        "hi": "हम एक गिलास दूध कहते हैं, दो दूध नहीं।"
        },
        "wrong": [
         "",
         {
-         "en": "You can count helmets.",
-         "hi": "हेलमेट गिन सकते हैं।"
+         "en": "Bottles can be counted one by one.",
+         "hi": "बोतलें एक-एक करके गिनी जा सकती हैं।"
         },
         {
-         "en": "You can count chairs.",
-         "hi": "कुर्सियाँ गिन सकते हैं।"
+         "en": "Biscuits can be counted one by one.",
+         "hi": "बिस्किट एक-एक करके गिने जा सकते हैं।"
         }
        ]
       }
@@ -659,8 +786,210 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Sort the rest. Then look in your kitchen and name two countable and two uncountable things.",
-      "hi": "बाकी भी छाँटो। फिर रसोई देखकर दो गिनने योग्य और दो अगिनने योग्य चीज़ें बताओ।"
+      "en": "Sort the rest. Then look in your tiffin box and name one countable and one uncountable thing.",
+      "hi": "बाकी cards छाँटो। फिर अपने tiffin में देखकर एक countable और एक uncountable चीज़ का नाम बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch03-thank-you-letter",
+   "topic": "3.4",
+   "template": "writing",
+   "title": {
+    "en": "A letter of thanks to the traffic police",
+    "hi": "traffic police को धन्यवाद का letter"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "kind": "formal-letter",
+    "lang": "en",
+    "task": {
+     "en": "Put the parts of a letter to the traffic police in the right places.",
+     "hi": "traffic police को letter के हिस्से सही जगह रखो।"
+    },
+    "parts": [
+     {
+      "id": "addr",
+      "slot": "sender",
+      "text": {
+       "en": "Class 4, Green Park School,\nSector 12",
+       "hi": "Class 4, Green Park School,\nSector 12"
+      }
+     },
+     {
+      "id": "date",
+      "slot": "date",
+      "text": {
+       "en": "17 December 2026",
+       "hi": "17 दिसंबर 2026"
+      }
+     },
+     {
+      "id": "to",
+      "slot": "receiver",
+      "text": {
+       "en": "The Traffic Police,\nCity Traffic Office",
+       "hi": "The Traffic Police,\nCity Traffic Office"
+      }
+     },
+     {
+      "id": "sub",
+      "slot": "subject",
+      "text": {
+       "en": "Thank you for the road safety rules",
+       "hi": "road safety rules के लिए धन्यवाद"
+      }
+     },
+     {
+      "id": "hello",
+      "slot": "salutation",
+      "text": {
+       "en": "Dear Sir or Madam,",
+       "hi": "Dear Sir or Madam,"
+      }
+     },
+     {
+      "id": "b1",
+      "slot": "body",
+      "text": {
+       "en": "Thank you for keeping our roads safe every day.",
+       "hi": "हर दिन हमारी सड़कें safe रखने के लिए धन्यवाद।"
+      }
+     },
+     {
+      "id": "b2",
+      "slot": "body",
+      "text": {
+       "en": "We have read your safety rules and we will follow them.",
+       "hi": "हमने आपके safety rules पढ़े हैं और उन्हें मानेंगे।"
+      }
+     },
+     {
+      "id": "close",
+      "slot": "close",
+      "text": {
+       "en": "Yours faithfully,",
+       "hi": "Yours faithfully,"
+      }
+     },
+     {
+      "id": "sign",
+      "slot": "signature",
+      "text": {
+       "en": "Class 4 students",
+       "hi": "Class 4 के बच्चे"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:hello",
+     "expect": "placed:hello",
+     "say": {
+      "en": "Place 'Dear Sir or Madam,' in the greeting place.",
+      "hi": "'Dear Sir or Madam,' को संबोधन की जगह रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which part comes at the very top of a formal letter?",
+      "hi": "formal letter में सबसे ऊपर कौन-सा हिस्सा आता है?"
+     },
+     "options": [
+      {
+       "id": "addr",
+       "en": "the sender's address",
+       "hi": "भेजने वाले का पता"
+      },
+      {
+       "id": "sign",
+       "en": "the name at the end",
+       "hi": "अंत में नाम"
+      },
+      {
+       "id": "b1",
+       "en": "the message",
+       "hi": "संदेश"
+      }
+     ],
+     "answer": "addr"
+    },
+    {
+     "kind": "do",
+     "target": "part:addr",
+     "expect": "placed:addr",
+     "say": {
+      "en": "Put the sender's address at the top.",
+      "hi": "भेजने वाले का पता सबसे ऊपर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "complete",
+     "say": {
+      "en": "Place every part, then press Check.",
+      "hi": "सारे हिस्से रखो, फिर Check दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A formal letter has the sender's address, the date, the receiver's address, a greeting, the message and a closing with your name. 'Dear Sir or Madam' and 'Yours faithfully' are used when we do not know the person's name.",
+      "hi": "formal letter में भेजने वाले का पता, तारीख़, पाने वाले का पता, संबोधन, संदेश और अंत में नाम आता है। जब इंसान का नाम न पता हो तो 'Dear Sir or Madam' और 'Yours faithfully' लिखते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which closing fits a letter to an officer whose name you do not know?",
+        "hi": "जिस officer का नाम न पता हो, उसे letter में कौन-सा अंत सही है?"
+       },
+       "options": [
+        {
+         "en": "Yours faithfully,",
+         "hi": "Yours faithfully,, यानी भेजने वाले का औपचारिक अंत"
+        },
+        {
+         "en": "Your loving friend,",
+         "hi": "Your loving friend,, यानी दोस्त को"
+        },
+        {
+         "en": "See you soon,",
+         "hi": "See you soon,, यानी बोलचाल का अलविदा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Yours faithfully is the formal closing for an unknown name.",
+        "hi": "Yours faithfully उस formal अंत के लिए है जब नाम न पता हो।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That closing is for a friend, not an officer.",
+         "hi": "वो अंत दोस्त के लिए है, officer के लिए नहीं।"
+        },
+        {
+         "en": "See you soon is casual talk, not a letter ending.",
+         "hi": "See you soon बोलचाल की बात है, letter का अंत नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Place all the parts. Then write one more line you would add to the letter.",
+      "hi": "सारे हिस्से रखो। फिर बताओ कि letter में तुम एक और line कौन-सी जोड़ोगे।"
      }
     }
    ]

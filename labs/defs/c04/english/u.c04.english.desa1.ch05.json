@@ -16,8 +16,10 @@
   {
    "n": "5.2",
    "title": "New words and describing phrases",
-   "labs": [],
-   "why_no_lab": "Descriptive phrases are best drawn as pictures in the notebook."
+   "labs": [
+    "c04-english-desa1-ch05-word-meanings"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "5.3",
@@ -42,90 +44,102 @@
    "topic": "5.1",
    "template": "reader",
    "title": {
-    "en": "How does the old stag feel?",
-    "hi": "बूढ़ा हिरण कैसा महसूस करता है?"
+    "en": "How the stag felt, step by step",
+    "hi": "stag को कैसा लगा, स्टेप दर स्टेप"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "emotion-map",
+    "mode": "character",
     "lang": "en",
     "passage": {
      "title": {
-      "en": "The old stag",
-      "hi": "बूढ़ा हिरण"
+      "en": "The old stag and his hillock",
+      "hi": "बूढ़ा stag और उसकी पहाड़ी"
      },
      "lines": [
-      "The old stag greets every animal warmly each day.",
-      "One day he falls ill and cannot walk down the hillock.",
-      "His friends eat the grass, and little is left for him.",
-      "The animals feel sorry and leave the hillock alone.",
-      "They bring fresh leaves for their friend.",
-      "The rain comes, the grass grows and the stag gets well."
+      "An old stag lived in a lush forest with many animals.",
+      "An old stag lived on a small hillock with soft green grass.",
+      "He came down every day and greeted all the animals warmly.",
+      "One day he fell ill and could not come down.",
+      "His friends visited him, then ate the grass on the hillock.",
+      "Soon little grass was left, and the stag grew weaker.",
+      "The animals felt ashamed and brought him fresh leaves.",
+      "Rain came, the grass grew back, and the stag got well."
      ]
     },
-    "emotions": [
-     "joy",
-     "sadness",
-     "worry",
-     "sadness",
-     "love",
-     "joy"
+    "characters": [
+     {
+      "id": "stag",
+      "name": "stag",
+      "traits": [
+       {
+        "en": "kind, and weak when the grass ran out",
+        "hi": "दयालु, और घास ख़त्म होने पर कमज़ोर"
+       }
+      ]
+     },
+     {
+      "id": "friends",
+      "name": "animals",
+      "traits": [
+       {
+        "en": "caring at first, then greedy, then sorry",
+        "hi": "पहले ख़याल रखने वाले, फिर लालची, फिर पछताने वाले"
+       }
+      ]
+     }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "line:0",
-     "expect": "answered:right",
+     "target": "character:stag",
+     "expect": "picked:stag",
      "say": {
-      "en": "Tap line 1. Pick how the old stag feels when he greets his friends.",
-      "hi": "पंक्ति 1 दबाओ। चुनो कि दोस्तों का स्वागत करते समय हिरण कैसा महसूस करता है।"
+      "en": "Tap the stag to read how he felt in the story.",
+      "hi": "stag को दबाकर पढ़ो कि कहानी में उसे कैसा लगा।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The stag falls ill and cannot meet his friends. How does he feel?",
-      "hi": "हिरण बीमार है और दोस्तों से नहीं मिल पाता। वह कैसा महसूस करता है?"
+      "en": "How did the animals feel when they saw the stag grow weaker?",
+      "hi": "stag को कमज़ोर होते देख जानवरों को कैसा लगा?"
      },
      "options": [
       {
-       "id": "sad",
-       "en": "Sadness",
-       "hi": "उदासी"
+       "id": "ashamed",
+       "en": "ashamed of their greed",
+       "hi": "अपने लालच पर शर्मिंदा"
       },
       {
-       "id": "joy",
-       "en": "Joy",
-       "hi": "ख़ुशी"
+       "id": "proud",
+       "en": "proud of themselves",
+       "hi": "अपने ऊपर गर्व"
+      },
+      {
+       "id": "angry",
+       "en": "angry with the stag",
+       "hi": "stag पर गुस्सा"
       }
      ],
-     "answer": "sad"
-    },
-    {
-     "kind": "do",
-     "target": "line:1",
-     "expect": "answered:right",
-     "say": {
-      "en": "Tap line 2 and choose his feeling.",
-      "hi": "पंक्ति 2 दबाओ और उसकी भावना चुनो।"
-     }
+     "answer": "ashamed"
     },
     {
      "kind": "do",
      "target": "answer",
-     "expect": "map-done",
+     "expect": "answered:right",
      "say": {
-      "en": "Do all the other lines until the map is complete.",
-      "hi": "बाकी पंक्तियाँ भी करो जब तक नक्शा पूरा न हो।"
+      "en": "Read the clue and tap the person it belongs to.",
+      "hi": "संकेत पढ़ो और वो पात्र दबाओ जिसके बारे में वो है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Feelings change as a story moves. The stag is happy, then sad and worried, and at last happy again. The animals learn to share nature wisely: there is enough for everybody if we use it with care.",
-      "hi": "कहानी के साथ भावनाएँ बदलती हैं। हिरण ख़ुश है, फिर उदास और चिंतित, और अंत में फिर ख़ुश। जानवर प्रकृति को समझदारी से बाँटना सीखते हैं: ध्यान से इस्तेमाल करें तो सबके लिए काफ़ी है।"
+      "en": "A story shows feelings changing. The stag was happy and kind, then weak and lonely. His friends were caring, then greedy, then ashamed. Naming the feeling at each step helps you tell the story well.",
+      "hi": "कहानी में भावनाएँ बदलती दिखती हैं। stag पहले ख़ुश और दयालु था, फिर कमज़ोर और अकेला। उसके दोस्त पहले ख़याल रखने वाले, फिर लालची, फिर शर्मिंदा। हर स्टेप पर भावना का नाम बताने से कहानी अच्छी सुनाई जाती है।"
      }
     },
     {
@@ -133,37 +147,37 @@
      "items": [
       {
        "q": {
-        "en": "Why did the animals feel sorry?",
-        "hi": "जानवरों को अफ़सोस क्यों हुआ?"
+        "en": "Why did the stag grow weaker?",
+        "hi": "stag कमज़ोर क्यों होता गया?"
        },
        "options": [
         {
-         "en": "They ate the grass the stag needed",
-         "hi": "उन्होंने वह घास खा ली जो हिरण को चाहिए थी"
+         "en": "The visitors ate the grass he needed.",
+         "hi": "आने वाले वो घास खा गए जो उसके लिए थी।"
         },
         {
-         "en": "They lost a race",
-         "hi": "वे दौड़ हार गए"
+         "en": "He did not like the grass.",
+         "hi": "उसे घास पसंद नहीं थी।"
         },
         {
-         "en": "The stag shouted at them",
-         "hi": "हिरण उन पर चिल्लाया"
+         "en": "The hillock was too high.",
+         "hi": "पहाड़ी बहुत ऊँची थी।"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Their greed left no food for their sick friend.",
-        "hi": "उनके लालच से बीमार दोस्त के लिए खाना नहीं बचा।"
+        "en": "With little grass left, he had nothing to eat and recover on.",
+        "hi": "घास कम बची तो उसके पास खाने और ठीक होने को कुछ नहीं रहा।"
        },
        "wrong": [
         "",
         {
-         "en": "The story has no race.",
-         "hi": "कहानी में कोई दौड़ नहीं है।"
+         "en": "He loved the tender grass on his hillock.",
+         "hi": "उसे अपनी पहाड़ी की नरम घास बहुत पसंद थी।"
         },
         {
-         "en": "The stag was kind and weak.",
-         "hi": "हिरण दयालु और कमज़ोर था।"
+         "en": "Height was never the problem; food was.",
+         "hi": "ऊँचाई कभी दिक्कत नहीं थी; खाना थी।"
         }
        ]
       }
@@ -172,8 +186,214 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Change one feeling and say why you chose it. Then say what you would do for a sick friend.",
-      "hi": "कोई एक भावना बदलकर बताओ कि तुमने उसे क्यों चुना। फिर बताओ कि बीमार दोस्त के लिए तुम क्या करते।"
+      "en": "Open both cards and say one feeling for each animal at the end of the story.",
+      "hi": "दोनों cards खोलो और कहानी के अंत में हर जानवर के लिए एक भावना बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch05-word-meanings",
+   "topic": "5.2",
+   "template": "match",
+   "title": {
+    "en": "Match the words and phrases",
+    "hi": "शब्द और phrases मिलाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "lush",
+      "left": {
+       "en": "lush forest",
+       "hi": "lush forest"
+      },
+      "right": {
+       "en": "green and thick with trees",
+       "hi": "हरे-भरे और घने पेड़ों वाला"
+      },
+      "why": {
+       "en": "Lush means growing thick and green.",
+       "hi": "lush का मतलब है घना और हरा-भरा।"
+      }
+     },
+     {
+      "id": "tender",
+      "left": {
+       "en": "tender grass",
+       "hi": "tender grass"
+      },
+      "right": {
+       "en": "soft young grass",
+       "hi": "नरम, नई घास"
+      },
+      "why": {
+       "en": "Tender means soft and young, easy to eat.",
+       "hi": "tender का मतलब है नरम और नई, जिसे खाना आसान हो।"
+      }
+     },
+     {
+      "id": "hillock",
+      "left": {
+       "en": "hillock",
+       "hi": "hillock"
+      },
+      "right": {
+       "en": "a small hill",
+       "hi": "छोटी पहाड़ी"
+      },
+      "why": {
+       "en": "A hillock is a little hill, not a mountain.",
+       "hi": "hillock छोटी पहाड़ी होती है, बड़ा पहाड़ नहीं।"
+      }
+     },
+     {
+      "id": "recovery",
+      "left": {
+       "en": "speedy recovery",
+       "hi": "speedy recovery"
+      },
+      "right": {
+       "en": "getting well quickly",
+       "hi": "जल्दी ठीक होना"
+      },
+      "why": {
+       "en": "Recovery means coming back to health.",
+       "hi": "recovery का मतलब सेहत में लौटना।"
+      }
+     },
+     {
+      "id": "shaded",
+      "left": {
+       "en": "shaded spot",
+       "hi": "shaded spot"
+      },
+      "right": {
+       "en": "a cool place under a tree",
+       "hi": "पेड़ के नीचे ठंडी जगह"
+      },
+      "why": {
+       "en": "Shade keeps the sun off, so the spot stays cool.",
+       "hi": "छाया धूप रोकती है, इसलिए जगह ठंडी रहती है।"
+      }
+     },
+     {
+      "id": "healthy",
+      "left": {
+       "en": "healthy food",
+       "hi": "healthy food"
+      },
+      "right": {
+       "en": "food that helps you grow strong",
+       "hi": "ऐसा खाना जो मज़बूत बनाता है"
+      },
+      "why": {
+       "en": "Healthy food gives the body what it needs.",
+       "hi": "healthy खाना शरीर को वो देता है जो उसे चाहिए।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:lush",
+     "expect": "matched:lush",
+     "say": {
+      "en": "Tap 'lush forest', then tap what it means.",
+      "hi": "'lush forest' दबाओ, फिर उसका मतलब दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What does 'tender grass' mean?",
+      "hi": "'tender grass' का मतलब क्या है?"
+     },
+     "options": [
+      {
+       "id": "soft",
+       "en": "soft young grass",
+       "hi": "नरम, नई घास"
+      },
+      {
+       "id": "dry",
+       "en": "dry brown grass",
+       "hi": "सूखी भूरी घास"
+      },
+      {
+       "id": "tall",
+       "en": "very tall grass",
+       "hi": "बहुत लंबी घास"
+      }
+     ],
+     "answer": "soft"
+    },
+    {
+     "kind": "do",
+     "target": "left:tender",
+     "expect": "matched:tender",
+     "say": {
+      "en": "Now match 'tender grass' with its meaning.",
+      "hi": "अब 'tender grass' को उसके मतलब से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A describing word adds a detail to a naming word: a lush forest, tender grass, a shaded spot. The detail makes the picture clear in the reader's mind.",
+      "hi": "बताने वाला शब्द नाम वाले शब्द में एक ब्यौरा जोड़ता है: a lush forest, tender grass, a shaded spot। उस ब्यौरे से पढ़ने वाले के मन में चित्र साफ़ बन जाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which phrase means a small hill?",
+        "hi": "कौन-सा phrase छोटी पहाड़ी के लिए है?"
+       },
+       "options": [
+        {
+         "en": "a hillock",
+         "hi": "a hillock, यानी छोटी पहाड़ी"
+        },
+        {
+         "en": "a lush forest",
+         "hi": "a lush forest, यानी घना हरा जंगल"
+        },
+        {
+         "en": "a shaded spot",
+         "hi": "a shaded spot, यानी छाँव वाली जगह"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A hillock is a little hill.",
+        "hi": "hillock छोटी पहाड़ी है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "A lush forest is a thick green forest.",
+         "hi": "lush forest घना हरा जंगल है।"
+        },
+        {
+         "en": "A shaded spot is a cool place, not a hill.",
+         "hi": "shaded spot ठंडी जगह है, पहाड़ी नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest. Then use two of the phrases in one sentence about your own street.",
+      "hi": "बाकी जोड़ियाँ मिलाओ। फिर दो phrases अपनी गली के बारे में एक वाक्य में इस्तेमाल करो।"
      }
     }
    ]
@@ -183,135 +403,99 @@
    "topic": "5.3",
    "template": "sort",
    "title": {
-    "en": "Words that tell how",
-    "hi": "'कैसे' बताने वाले शब्द"
+    "en": "How was it done?",
+    "hi": "काम कैसे हुआ?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "bins": [
      {
-      "id": "how",
+      "id": "manner",
       "label": {
-       "en": "Tells how",
-       "hi": "कैसे बताता है"
+       "en": "tells how",
+       "hi": "बताता है कैसे"
       }
      },
      {
       "id": "when",
       "label": {
-       "en": "Tells when or where",
-       "hi": "कब/कहाँ बताता है"
+       "en": "tells when",
+       "hi": "बताता है कब"
       }
      }
     ],
     "cards": [
      {
-      "id": "cheer",
+      "id": "warmly",
       "text": {
-       "en": "cheerfully",
-       "hi": "ख़ुशी से"
+       "en": "warmly",
+       "hi": "warmly, यानी गर्मजोशी से"
       },
-      "bin": "how",
+      "bin": "manner",
       "why": {
-       "en": "Cheerfully tells the way someone does something.",
-       "hi": "Cheerfully बताता है कि कोई काम किस तरह किया गया।"
+       "en": "It tells how the stag greeted his friends.",
+       "hi": "यह बताता है stag ने दोस्तों का अभिवादन कैसे किया।"
       }
      },
      {
-      "id": "quiet",
+      "id": "quickly",
       "text": {
-       "en": "quietly",
-       "hi": "चुपचाप"
+       "en": "quickly",
+       "hi": "quickly, यानी तेज़ी से"
       },
-      "bin": "how",
+      "bin": "manner",
       "why": {
-       "en": "Quietly tells how someone walks or speaks.",
-       "hi": "Quietly बताता है कि कोई कैसे चलता या बोलता है।"
+       "en": "It tells how the rabbit ate the carrots.",
+       "hi": "यह बताता है खरगोश ने गाजर कैसे खाई।"
       }
      },
      {
-      "id": "care",
-      "text": {
-       "en": "carefully",
-       "hi": "ध्यान से"
-      },
-      "bin": "how",
-      "why": {
-       "en": "Carefully tells how a thing is done.",
-       "hi": "Carefully बताता है कि काम कैसे किया गया।"
-      }
-     },
-     {
-      "id": "loud",
-      "text": {
-       "en": "loudly",
-       "hi": "ज़ोर से"
-      },
-      "bin": "how",
-      "why": {
-       "en": "Loudly tells how someone shouts.",
-       "hi": "Loudly बताता है कि कोई कैसे चिल्लाता है।"
-      }
-     },
-     {
-      "id": "slow",
+      "id": "slowly",
       "text": {
        "en": "slowly",
-       "hi": "धीरे-धीरे"
+       "hi": "slowly, यानी धीरे-धीरे"
       },
-      "bin": "how",
+      "bin": "manner",
       "why": {
-       "en": "Slowly tells how the stag got better.",
-       "hi": "Slowly बताता है कि हिरण कैसे ठीक हुआ।"
+       "en": "It tells how the stag recovered.",
+       "hi": "यह बताता है stag कैसे ठीक हुआ।"
+      }
+     },
+     {
+      "id": "carefully",
+      "text": {
+       "en": "carefully",
+       "hi": "carefully, यानी ध्यान से"
+      },
+      "bin": "manner",
+      "why": {
+       "en": "It tells how someone did a thing, with care.",
+       "hi": "यह बताता है किसी ने काम ध्यान से कैसे किया।"
       }
      },
      {
       "id": "soon",
       "text": {
        "en": "soon",
-       "hi": "जल्द ही"
+       "hi": "soon, यानी जल्द"
       },
       "bin": "when",
       "why": {
-       "en": "Soon tells when, not how.",
-       "hi": "Soon बताता है कब, कैसे नहीं।"
+       "en": "Soon tells the time, not the way.",
+       "hi": "soon समय बताता है, तरीक़ा नहीं।"
       }
      },
      {
       "id": "early",
       "text": {
        "en": "early",
-       "hi": "जल्दी"
+       "hi": "early, यानी सुबह जल्दी"
       },
       "bin": "when",
       "why": {
-       "en": "Early tells the time.",
-       "hi": "Early समय बताता है।"
-      }
-     },
-     {
-      "id": "near",
-      "text": {
-       "en": "nearby",
-       "hi": "आसपास"
-      },
-      "bin": "when",
-      "why": {
-       "en": "Nearby tells the place.",
-       "hi": "Nearby जगह बताता है।"
-      }
-     },
-     {
-      "id": "late",
-      "text": {
-       "en": "yesterday",
-       "hi": "कल (बीता हुआ)"
-      },
-      "bin": "when",
-      "why": {
-       "en": "Yesterday tells when.",
-       "hi": "Yesterday बताता है कब।"
+       "en": "Early tells the time of day.",
+       "hi": "early दिन का समय बताता है।"
       }
      }
     ]
@@ -319,47 +503,47 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:cheer",
-     "expect": "correct:cheer",
+     "target": "card:warmly",
+     "expect": "placed:warmly",
      "say": {
-      "en": "Place 'cheerfully' in the right group.",
-      "hi": "'ख़ुशी से' को सही समूह में रखो।"
+      "en": "Pick 'warmly' and put it under 'tells how'.",
+      "hi": "'warmly' उठाओ और 'tells how' के नीचे रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "The stag slowly recovered. Does 'slowly' tell how, or when?",
-      "hi": "हिरण धीरे-धीरे ठीक हुआ। 'slowly' कैसे बताता है या कब?"
+      "en": "Does 'soon' tell how or when?",
+      "hi": "'soon' कैसे बताता है या कब?"
      },
      "options": [
       {
-       "id": "how",
-       "en": "How",
-       "hi": "कैसे"
+       "id": "when",
+       "en": "it tells when",
+       "hi": "यह कब बताता है"
       },
       {
-       "id": "when",
-       "en": "When",
-       "hi": "कब"
+       "id": "manner",
+       "en": "it tells how",
+       "hi": "यह कैसे बताता है"
       }
      ],
-     "answer": "how"
+     "answer": "when"
     },
     {
      "kind": "do",
-     "target": "card:slow",
-     "expect": "correct:slow",
+     "target": "card:soon",
+     "expect": "placed:soon",
      "say": {
-      "en": "Now place 'slowly'.",
-      "hi": "अब 'धीरे-धीरे' को रखो।"
+      "en": "Now put 'soon' under 'tells when'.",
+      "hi": "अब 'soon' को 'tells when' के नीचे रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A word that tells how something is done is an adverb of manner, like warmly, slowly or quietly. It usually ends in -ly. Words like soon and early tell when, so they are different.",
-      "hi": "जो शब्द बताए कि काम कैसे किया गया, उसे manner का adverb कहते हैं, जैसे warmly, slowly या quietly। ये अक्सर -ly पर समाप्त होते हैं। soon और early बताते हैं कब, इसलिए वे अलग हैं।"
+      "en": "An adverb tells more about an action word. An adverb of manner tells how the action was done: warmly, quickly, slowly. Words like soon and early tell when, not how.",
+      "hi": "adverb काम वाले शब्द के बारे में ज़्यादा बताता है। manner वाला adverb बताता है काम कैसे हुआ: warmly, quickly, slowly। soon और early जैसे शब्द कब बताते हैं, कैसे नहीं।"
      }
     },
     {
@@ -367,37 +551,37 @@
      "items": [
       {
        "q": {
-        "en": "In 'The rabbit quickly ate the carrots', what does 'quickly' tell?",
-        "hi": "'The rabbit quickly ate the carrots' में 'quickly' क्या बताता है?"
+        "en": "Which word tells how someone did something?",
+        "hi": "कौन-सा शब्द बताता है कि किसी ने काम कैसे किया?"
        },
        "options": [
         {
-         "en": "How the rabbit ate",
-         "hi": "ख़रगोश ने कैसे खाया"
+         "en": "cheerfully",
+         "hi": "cheerfully, यानी ख़ुशी से"
         },
         {
-         "en": "Where it ate",
-         "hi": "कहाँ खाया"
+         "en": "lately",
+         "hi": "lately, यानी हाल में"
         },
         {
-         "en": "When it ate",
-         "hi": "कब खाया"
+         "en": "nearby",
+         "hi": "nearby, यानी पास में"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Quickly tells the manner of eating.",
-        "hi": "Quickly खाने का तरीका बताता है।"
+        "en": "Cheerfully tells the way a person did it.",
+        "hi": "cheerfully बताता है इंसान ने काम किस तरह किया।"
        },
        "wrong": [
         "",
         {
-         "en": "Quickly says nothing about the place.",
-         "hi": "Quickly जगह के बारे में कुछ नहीं बताता।"
+         "en": "Lately tells when.",
+         "hi": "lately कब बताता है।"
         },
         {
-         "en": "Quickly says how fast, not the time.",
-         "hi": "Quickly बताता है कितनी तेज़ी से, समय नहीं।"
+         "en": "Nearby tells where.",
+         "hi": "nearby कहाँ बताता है।"
         }
        ]
       }
@@ -406,8 +590,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Sort the other cards. Then write one sentence using 'carefully'.",
-      "hi": "बाकी कार्ड छाँटो। फिर 'carefully' का उपयोग करके एक वाक्य लिखो।"
+      "en": "Sort the rest. Then say one sentence about your morning with an adverb of manner.",
+      "hi": "बाकी cards छाँटो। फिर अपनी सुबह के बारे में manner वाले adverb के साथ एक वाक्य बोलो।"
      }
     }
    ]
@@ -418,7 +602,7 @@
    "template": "writing",
    "title": {
     "en": "A thank-you letter from the stag",
-    "hi": "हिरण का धन्यवाद-पत्र"
+    "hi": "stag का धन्यवाद letter"
    },
    "minutes": 7,
    "level": "core",
@@ -427,15 +611,15 @@
     "lang": "en",
     "task": {
      "en": "The old stag wants to thank his friends. Put the parts of his letter in the right places.",
-     "hi": "बूढ़ा हिरण अपने दोस्तों को धन्यवाद देना चाहता है। उसके पत्र के भाग सही जगह रखो।"
+     "hi": "बूढ़ा stag अपने दोस्तों को धन्यवाद देना चाहता है। उसके letter के हिस्से सही जगह रखो।"
     },
     "parts": [
      {
       "id": "addr",
       "slot": "sender",
       "text": {
-       "en": "The Green Hillock,\nSundar Forest",
-       "hi": "हरी पहाड़ी,\nसुंदर वन"
+       "en": "The green hillock,\nSundar Forest",
+       "hi": "हरी पहाड़ी,\nSundar Forest"
       }
      },
      {
@@ -451,7 +635,7 @@
       "slot": "salutation",
       "text": {
        "en": "Dear friends,",
-       "hi": "प्रिय दोस्तो,"
+       "hi": "Dear friends,"
       }
      },
      {
@@ -459,31 +643,31 @@
       "slot": "body",
       "text": {
        "en": "Thank you for the fresh leaves you brought me when I was ill.",
-       "hi": "जब मैं बीमार था, तब मेरे लिए ताज़े पत्ते लाने का धन्यवाद।"
+       "hi": "जब मैं बीमार था तब तुमने जो ताज़े पत्ते लाए, उसके लिए धन्यवाद।"
       }
      },
      {
       "id": "b2",
       "slot": "body",
       "text": {
-       "en": "Now I am well and the grass has grown back. Come and visit me soon.",
-       "hi": "अब मैं ठीक हूँ और घास फिर उग आई है। जल्दी मिलने आओ।"
+       "en": "The rain has brought the grass back, and I am well again. Come and sit with me soon.",
+       "hi": "बारिश से घास फिर उग आई है, और मैं फिर ठीक हूँ। जल्दी आकर मेरे पास बैठो।"
       }
      },
      {
       "id": "close",
       "slot": "close",
       "text": {
-       "en": "Your loving friend,",
-       "hi": "तुम्हारा स्नेही मित्र,"
+       "en": "Your friend,",
+       "hi": "Your friend,"
       }
      },
      {
       "id": "sign",
       "slot": "signature",
       "text": {
-       "en": "The Old Stag",
-       "hi": "बूढ़ा हिरण"
+       "en": "the old stag",
+       "hi": "बूढ़ा stag"
       }
      }
     ]
@@ -502,18 +686,23 @@
      "kind": "predict",
      "say": {
       "en": "Which part comes last in a friendly letter?",
-      "hi": "दोस्ती वाले पत्र में सबसे अंत में कौन-सा भाग आता है?"
+      "hi": "दोस्ती वाले letter में सबसे आख़िर में कौन-सा हिस्सा आता है?"
      },
      "options": [
       {
        "id": "sign",
-       "en": "The writer's name",
+       "en": "the writer's name",
        "hi": "लिखने वाले का नाम"
       },
       {
        "id": "date",
-       "en": "The date",
+       "en": "the date",
        "hi": "तारीख़"
+      },
+      {
+       "id": "b1",
+       "en": "the message",
+       "hi": "संदेश"
       }
      ],
      "answer": "sign"
@@ -524,7 +713,7 @@
      "expect": "placed:sign",
      "say": {
       "en": "Put the name at the end.",
-      "hi": "नाम को सबसे अंत में रखो।"
+      "hi": "नाम सबसे अंत में रखो।"
      }
     },
     {
@@ -533,14 +722,14 @@
      "expect": "complete",
      "say": {
       "en": "Place all the parts, then press Check.",
-      "hi": "सब भाग रखकर Check दबाओ।"
+      "hi": "सारे हिस्से रखो, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A letter to a friend has your address, the date, a greeting, the message, warm closing words and your name. Saying thank you is polite and makes friends happy.",
-      "hi": "दोस्त को पत्र में तुम्हारा पता, तारीख़, संबोधन, संदेश, स्नेह भरे समापन शब्द और नाम होता है। धन्यवाद कहना शिष्टता है और दोस्तों को ख़ुश करता है।"
+      "en": "A letter to a friend has your address, the date, a greeting, the message, warm closing words and your name. Saying thank you shows that you noticed the help.",
+      "hi": "दोस्त को letter में तुम्हारा पता, तारीख़, संबोधन, संदेश, प्यार भरे अंत के शब्द और तुम्हारा नाम होता है। धन्यवाद कहने से पता चलता है कि तुमने मदद देखी।"
      }
     },
     {
@@ -549,36 +738,36 @@
       {
        "q": {
         "en": "What does 'Dear friends,' do in a letter?",
-        "hi": "पत्र में 'Dear friends,' क्या करता है?"
+        "hi": "letter में 'Dear friends,' क्या करता है?"
        },
        "options": [
         {
-         "en": "It greets the readers",
-         "hi": "पढ़ने वालों का अभिवादन करता है"
+         "en": "it greets the readers",
+         "hi": "यह पढ़ने वालों का अभिवादन करता है"
         },
         {
-         "en": "It gives the date",
-         "hi": "तारीख़ बताता है"
+         "en": "it gives the date",
+         "hi": "यह तारीख़ बताता है"
         },
         {
-         "en": "It ends the letter",
-         "hi": "पत्र समाप्त करता है"
+         "en": "it ends the letter",
+         "hi": "यह letter ख़त्म करता है"
         }
        ],
        "answer": 0,
        "why": {
         "en": "The greeting starts the letter politely.",
-        "hi": "संबोधन पत्र को शिष्टता से शुरू करता है।"
+        "hi": "संबोधन letter को शिष्टता से शुरू करता है।"
        },
        "wrong": [
         "",
         {
          "en": "The date is a separate part.",
-         "hi": "तारीख़ अलग भाग है।"
+         "hi": "तारीख़ अलग हिस्सा है।"
         },
         {
-         "en": "Closing words like 'Your friend' end it.",
-         "hi": "पत्र को 'Your friend' जैसे शब्द समाप्त करते हैं।"
+         "en": "'Your friend' closes the letter.",
+         "hi": "'Your friend' letter को बंद करता है।"
         }
        ]
       }
@@ -587,8 +776,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Write a thank-you card to someone who helped you.",
-      "hi": "जिसने तुम्हारी मदद की हो, उसके लिए एक धन्यवाद-कार्ड लिखो।"
+      "en": "Write a thank-you card to someone who helped you this week.",
+      "hi": "जिसने इस हफ़्ते तुम्हारी मदद की, उसके लिए धन्यवाद card लिखो।"
      }
     }
    ]
