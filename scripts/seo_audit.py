@@ -654,6 +654,7 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
     verified_same_as = {
         "NetCyberAI": {
             "https://www.youtube.com/@netcyberai",
+            "https://x.com/NetCyberAI",
             "https://www.linkedin.com/company/netcyberai/",
             "https://www.facebook.com/profile.php?id=61597917831254",
             "https://www.reddit.com/r/NetCyberAI/",

@@ -31,7 +31,7 @@ export const ogImageSize = { width: 1200, height: 630 } as const;
 export const ogCards = {
   site: {
     route: '/opengraph-image',
-    eyebrow: 'Not another school ERP',
+    eyebrow: 'AI-first school operating system',
     title: siteTagline,
     alt: `${productName}: ${siteTagline}`,
   },
@@ -165,17 +165,17 @@ export const pageMeta = {
     path: '/resources',
     title: 'Resources',
     description:
-      'Guides, FAQs, case studies, and compliance resources for school leaders evaluating SchoolingRoot and WhatsApp-native parent engagement for their school.',
+      'Guides, FAQs, architecture notes, and compliance resources for school leaders evaluating SchoolingRoot across school operations, teaching, and families.',
   },
   about: {
     path: '/about',
     title: 'About',
-    description: `Why ${productName} exists and what it is not: a focused WhatsApp-native parent-engagement and fee-communication layer for schools, not an ERP replacement.`,
+    description: `Why ${productName} exists: an AI-first operating system for schools uniting leadership, TeacherRoot, TopperRoot, and Focus Lock with private OAuth MCP.`,
   },
   contact: {
     path: '/contact',
     title: 'Contact',
-    description: `Reach the ${productName} team directly for a demo, a pilot enquiry, or a question about how the WhatsApp parent-engagement platform actually works day to day.`,
+    description: `Reach the ${productName} team directly for an interactive product tour, live walkthrough, or questions on how our AI-first operating system runs daily.`,
   },
   features: {
     path: '/features',

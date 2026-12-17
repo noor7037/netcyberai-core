@@ -33,6 +33,7 @@ export const companyUrl = 'https://www.netcyberai.com/company';
 export const companyYoutubeUrl = 'https://www.youtube.com/@netcyberai';
 export const companySocialChannels = [
   { label: 'YouTube', handle: '@netcyberai', url: companyYoutubeUrl },
+  { label: 'X', handle: '@NetCyberAI', url: 'https://x.com/NetCyberAI' },
   { label: 'LinkedIn', handle: 'NetCyberAI', url: 'https://www.linkedin.com/company/netcyberai/' },
   { label: 'Facebook', handle: 'NetCyber AI', url: 'https://www.facebook.com/profile.php?id=61597917831254' },
   { label: 'Reddit', handle: 'r/NetCyberAI', url: 'https://www.reddit.com/r/NetCyberAI/' },

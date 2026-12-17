@@ -2,7 +2,7 @@
 
 Checked live on `2026-12-17`. Strictly separates the two brands:
 - **Parent company:** `NetCyberAI` (`https://www.netcyberai.com/company`, handle `@netcyberai`) — AI products, automation, networking, cybersecurity, IT staffing, job-oriented programmes, pay-after-results model.
-- **Flagship EdTech ecosystem:** `SchoolingRoot` (`https://www.schoolingroot.com`, handle `@schoolingroot`) — SchoolingRoot by NetCyberAI (`TeacherRoot`, `TopperRoot`, `Focus Lock`, WhatsApp parent engagement).
+- **Flagship EdTech product:** `SchoolingRoot` (`https://www.schoolingroot.com`, handle `@schoolingroot`) — AI-first operating system for schools globally (`SchoolingRoot`, `TeacherRoot`, `TopperRoot`, `Focus Lock`, OAuth MCP privacy shield, consent-gated 1-on-1 parent updates).
 
 ---
 
@@ -16,7 +16,7 @@ Checked live on `2026-12-17`. Strictly separates the two brands:
 | **Facebook Page** | `https://www.facebook.com/profile.php?id=61597917831254` | **LIVE + Reel Posted** (`NetCyber AI`) | Confirm password in Page Settings to claim vanity handle `netcyberai` |
 | **Reddit** | `https://www.reddit.com/r/NetCyberAI/` | **LIVE + Seed Posted** (Icon & post live) | Complete! |
 | **Instagram** | `https://www.instagram.com/netcyberai/` | **EXISTS** (`NetCyberAI (@netcyberai)`, 0 followers, bio `..`) | Confirm ownership, sign in, upload `instagram-avatar-320x320.png` & paste parent-company bio |
-| **X (Twitter)** | `https://x.com/netcyberai` | **FREE** (`404 This account doesn't exist`) | Founder sign-up / phone verification, upload avatar + banner & paste bio |
+| **X (Twitter)** | `https://x.com/NetCyberAI` | **LIVE + Pinned Thread** (`status/2133560133636743287`) | Complete! |
 
 ### Brand 2: `SchoolingRoot` (`@schoolingroot`)
 | Platform | URL | Live Status (`2026-12-17`) | Action Needed |
@@ -45,7 +45,7 @@ We build AI products, custom software, workflow automation, network consulting, 
 How we work: Tell us the result you need. We agree on done, build the system around it, and you pay after it works.
 
 Our products:
-• SchoolingRoot (www.schoolingroot.com) — AI-powered schooling ecosystem (School App, TeacherRoot, TopperRoot, WhatsApp parent engagement)
+• SchoolingRoot (www.schoolingroot.com) — AI-first operating system for schools (SchoolingRoot, TeacherRoot, TopperRoot, Focus Lock, OAuth MCP)
 • Focus Lock — Learn First. Unlock Next.
 
 Contact & Links:
@@ -63,67 +63,66 @@ Location: Gurugram / Palwal, Haryana, India
    - Contact email: `admin@netcyberai.com`
 6. **Existing Video (`https://www.youtube.com/watch?v=dN6rXQGQ-NQ`):**
    Keep it live to preserve existing views, prepend this update note at the top of the video description, and pin a comment:
-   > Note: NetCyberAI’s schooling ecosystem has moved to our dedicated product brand **SchoolingRoot by NetCyberAI** → Explore the live interactive tour at https://www.schoolingroot.com/product-tour and follow `@schoolingroot`. For AI engineering, automation, networking & B2B systems, visit https://www.netcyberai.com.
+   > Note: NetCyberAI’s school software has moved to our dedicated product brand **SchoolingRoot by NetCyberAI** → Explore the live interactive tour at https://www.schoolingroot.com/product-tour and follow `@schoolingroot`. For AI engineering, automation, networking & B2B systems, visit https://www.netcyberai.com.
 
 ---
 
-## 3. Ready-to-Paste `NetCyberAI` Profiles (`@netcyberai`)
+Now let's verify our Instagram & X ready-to-paste profiles match Fortune-grade positioning (`@NetCyberAI`: engineering & deep-tech studio + pay after it works + builders of SchoolingRoot, TopperRoot & Focus Lock).
 
 ### Instagram (`@netcyberai`)
 - **Avatar:** `/Users/tec/Downloads/NetCyber-Content/05-export/social-kit/instagram-avatar-320x320.png`
 - **Name:** `NetCyberAI | AI & Automation`
 - **Website:** `https://www.netcyberai.com`
-- **Bio (146 / 150 chars):**
+- **Bio (136 / 150 chars):**
 ```text
 Intelligence. Engineered.
-AI products, automation, networking & IT staffing.
-You pay after it works. Makers of @schoolingroot
-netcyberai.com 👇
+AI systems, automation, cybersecurity & networks — pay after it works.
+Builders of @schoolingroot & TopperRoot
 ```
 
-### X / Twitter (`@netcyberai`)
+### X / Twitter (`@NetCyberAI`)
 - **Avatar / Banner:** `x-avatar-400x400.png` / `x-banner-1500x500.png`
 - **Name:** `NetCyberAI`
 - **Website:** `https://www.netcyberai.com`
-- **Location:** `Gurugram / Palwal, Haryana`
-- **Bio (158 / 160 chars):**
+- **Location:** `Haryana, India`
+- **Bio (159 / 160 chars):**
 ```text
-Intelligence. Engineered. AI products, workflow automation, cybersecurity, networking & IT staffing in India. Pay after it works. Makers of @schoolingroot.
+Intelligence. Engineered. Production AI systems, automation, cybersecurity & networks — pay after it works. Builders of SchoolingRoot, TopperRoot & Focus Lock.
 ```
 
 ### LinkedIn Company Page (`/company/netcyberai`)
 - **Logo / Banner:** `linkedin-avatar-400x400.png` / `linkedin-banner-1128x191.png`
 - **Website:** `https://www.netcyberai.com`
-- **Tagline (117 / 120 chars):**
+- **Tagline (120 / 120 chars):**
 ```text
-Intelligence. Engineered. — AI products, automation, networking, IT staffing & training. You pay after it works.
+Intelligence. Engineered. AI systems, automation, security & networks — pay after it works. Studio behind SchoolingRoot.
 ```
-- **About (736 / 2,000 chars):**
+- **About (1,126 / 2,000 chars):**
 ```text
-NetCyberAI builds AI products, custom software, and business automation for enterprises, schools, and institutions in India — operating from Gurugram / Palwal, Haryana.
+NetCyberAI is a deep-tech AI, automation, and infrastructure engineering studio — built around a strict outcome guarantee: agree on the exact deliverable before engineering starts, inspect progress openly, and pay after it works.
 
-Our model is outcome-first: we agree on the exact result upfront, build and demonstrate the working system, and invoice only after it delivers.
+Core Engineering Tracks
+• Custom AI Products & Remote OAuth MCP Servers — domain workflows built with hard privacy boundaries, dry-run diffs, human approvals, and token revocation
+• Business Workflow Automation — autonomous back-office and operational pipelines engineered for measurable time and reliability gains
+• Network Architecture & Cybersecurity — resilient network infrastructure, security hardening, and production audits
+• Embedded IT Specialists & Applied Technical Programmes — vetted full-time engineers and hands-on AI/networking training
 
-Core capabilities:
-• AI products and custom engineering
-• Business workflow & AI agent automation
-• Network consulting, architecture & security projects
-• On-demand IT professionals on our payroll
-• Job-oriented training programmes in AI automation, networking & cybersecurity
-• B2B and vendor software delivery
+Flagship Vertical Platforms
+• SchoolingRoot (schoolingroot.com) — Connected School Intelligence & Operations OS uniting school leadership, TeacherRoot, TopperRoot, and Focus Lock (pre-launch, running on test schools).
 
-Flagship products by NetCyberAI:
-• SchoolingRoot (www.schoolingroot.com) — connected K-12 schooling ecosystem
-• Focus Lock — Android study-first focus companion
+netcyberai.com
 ```
 
-### Facebook Page (`/netcyberai`)
+### Facebook Page (`/profile.php?id=61597917831254`)
 - **Avatar / Cover:** `facebook-avatar-360x360.png` / `facebook-cover-851x315.png`
-- **Intro (97 / 101 chars):**
+- **Intro (93 / 101 chars):**
 ```text
-Intelligence. Engineered. AI, automation, networking & IT in India. Pay after results. netcyberai.com
+Intelligence. Engineered. Production AI, automation, networks & security. Pay after it works.
 ```
-- **WhatsApp CTA:** `+91 98177 07037`
+- **About (186 / 255 chars):**
+```text
+NetCyberAI engineers production AI systems, workflow automation, cybersecurity, and network infrastructure — paid only after delivery. Builders of SchoolingRoot, TopperRoot & Focus Lock.
+```
 
 ---
 

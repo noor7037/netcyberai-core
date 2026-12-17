@@ -62,6 +62,7 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     expect(org.url).toBe('https://www.netcyberai.com/company');
     expect(org.sameAs).toEqual([
       'https://www.youtube.com/@netcyberai',
+      'https://x.com/NetCyberAI',
       'https://www.linkedin.com/company/netcyberai/',
       'https://www.facebook.com/profile.php?id=61597917831254',
       'https://www.reddit.com/r/NetCyberAI/',
