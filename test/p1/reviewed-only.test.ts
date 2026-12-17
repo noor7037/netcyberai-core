@@ -44,6 +44,8 @@ const STAFF = 'fc000000-0000-4000-8000-0000000000f1';
 const VERSION = 'fc000000-0000-4000-8000-0000000000b1';
 const CHAPTER = 'p1t.c5.evs.ch01';
 const TOPIC = 'p1t.c5.evs.ch01.t01';
+const CHAPTER_NO_BOOK = 'p1t.c5.evs.ch02';
+const CHAPTER_BOOK = 'p1t.c5.evs.ch03';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let db: any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -69,6 +71,8 @@ beforeAll(async () => {
     -- Made-up published lesson text: Slice 0 answers live only where the library has something to teach from.
     insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
       values ('${CHAPTER}', 1, 'evs', 'CBSE', 5, 'Water', 'पानी', '{"en": [{"type": "explanation", "title": "Water", "idea": "Water comes from rain, rivers and wells. Rain comes from clouds.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": [{"type": "explanation", "title": "पानी", "idea": "पानी बारिश, नदी और कुएँ से आता है।", "paragraphs": [], "example": "", "steps": [], "terms": []}]}'::jsonb, 'published', 'studio', '${STAFF}', '${STAFF}', now(), '${STAFF}', now());
+    -- C644: these C300 tests run with explaining from the book switched off; the last block switches it on.
+    insert into control.settings (key, value) values ('family.book_explain', '"off"'::jsonb);
   `);
   const { signFamilySession } = await import('@/lib/family/session');
   jar = { ncf_session: await signFamilySession({ accountId: ACCOUNT, tokenVersion: 0, sessionId: 's1' }), ncf_child: CHILD };
@@ -179,5 +183,42 @@ describe('checked explanations only (C300)', () => {
     const calls = ai.calls.length;
     expect((await ask({ kind: 'chapter', key: CHAPTER }))[0]).toMatchObject({ t: 'meta', label: 'checked', cached: true });
     expect(ai.calls.length).toBe(calls);
+  });
+});
+
+describe('explain from the child\'s own book in a reviewed-only subject (C644)', () => {
+  it('a chapter with published book text is answered live and kept for review, never as checked', async () => {
+    // Two more chapters, added here so the C300 tests above count only their own: one with published book text, one without.
+    await db.pg.exec(`
+    insert into content.chapters (chapter_id, version_id, chapter_key, position, title_en, title_hi, source_url, source_page, checked_on) values
+      ('fc000000-0000-4000-8000-0000000000d2', '${VERSION}', '${CHAPTER_NO_BOOK}', 2, 'Plants', 'पौधे', 'https://ncert.nic.in/', '2', '2026-10-22'),
+      ('fc000000-0000-4000-8000-0000000000d3', '${VERSION}', '${CHAPTER_BOOK}', 3, 'Air', 'हवा', 'https://ncert.nic.in/', '3', '2026-10-22');
+    insert into content.chapter_contents (chapter_key, version_no, subject, board_id, class_level, title_en, title_hi, blocks, status, source, created_by, reviewed_by, reviewed_at, published_by, published_at)
+      values ('${CHAPTER_BOOK}', 1, 'evs', 'CBSE', 5, 'Air', 'हवा', '{"en": [{"type": "explanation", "title": "Air", "idea": "Air is all around us. We cannot see it, but we feel it as wind.", "paragraphs": [], "example": "", "steps": [], "terms": []}], "hi": [{"type": "explanation", "title": "हवा", "idea": "हवा हमारे चारों ओर है। हम उसे देख नहीं सकते, पर हवा के झोंके में महसूस करते हैं।", "paragraphs": [], "example": "", "steps": [], "terms": []}]}'::jsonb, 'published', 'studio', '${STAFF}', '${STAFF}', now(), '${STAFF}', now());
+    `);
+    await db.pg.query(`update control.settings set value = '["evs"]'::jsonb where key = 'family.reviewed_only_subjects'`);
+    await db.pg.query(`update control.settings set value = '"on"'::jsonb where key = 'family.book_explain'`);
+    ai.lines = GOOD;
+    const before = ai.calls.length;
+    const ev = await ask({ kind: 'chapter', key: CHAPTER_BOOK });
+    expect(ev[0]).toMatchObject({ t: 'meta', label: 'ai_made', cached: false });
+    expect(ev.at(-1)).toMatchObject({ t: 'done', complete: true });
+    expect(ai.calls.length).toBe(before + 1);
+    // Kept as AI-made for the reviewer, never as checked.
+    expect((await db.pg.query(`select status from content.responses where topic_key = $1`, [CHAPTER_BOOK])).rows).toEqual([{ status: 'ai_made' }]);
+  });
+
+  it('a chapter with no book text is still "not ready yet", and nothing is asked of the model', async () => {
+    const before = ai.calls.length;
+    expect(await ask({ kind: 'chapter', key: CHAPTER_NO_BOOK })).toEqual([{ t: 'refused', reason: 'not_ready', message: 'यह व्याख्या अभी जाँची जा रही है। तब तक इसके बारे में अपना सवाल पूछें।' }]);
+    expect(ai.calls.length).toBe(before);
+  });
+
+  it('Control switching it off brings back the C300 refusal', async () => {
+    await db.pg.query(`update control.settings set value = '"off"'::jsonb where key = 'family.book_explain'`);
+    await db.pg.query(`delete from content.responses where topic_key = $1`, [CHAPTER_BOOK]);
+    const before = ai.calls.length;
+    expect((await ask({ kind: 'chapter', key: CHAPTER_BOOK }))[0]).toMatchObject({ t: 'refused', reason: 'not_ready' });
+    expect(ai.calls.length).toBe(before);
   });
 });
