@@ -145,3 +145,13 @@ export async function removeChild(db: Db, accountId: string, childId: string): P
 export function activeChild(children: FamilyChild[], chosen: string | undefined): FamilyChild | null {
   return children.find((c) => c.childId === chosen) ?? children[0] ?? null;
 }
+
+// The child a tutor or voice request is for, never a guess: the chosen one if it is still this account's; the only child
+// of an account with just one; with two or more and no valid choice, `choose` (the caller says "choose who is learning").
+// Pages keep activeChild's fallback; an answer given to the wrong child is worse than a question asked first.
+export function chosenChild(children: FamilyChild[], chosen: string | undefined): { child: FamilyChild } | { child: null; choose: boolean } {
+  const picked = children.find((c) => c.childId === chosen);
+  if (picked) return { child: picked };
+  if (children.length === 1) return { child: children[0] };
+  return { child: null, choose: children.length > 1 };
+}

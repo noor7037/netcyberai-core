@@ -1,5 +1,6 @@
 'use client';
 
+import { pumpLines, UNDERSTAND_SILENCE_MS } from '@/lib/family/understand-limits';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PublicBlock, ResolverEvent } from '@/lib/family/resolver';
@@ -68,10 +69,10 @@ const SimView = dynamic(() => import('./blocks/SimView').then((m) => m.SimView))
 // window's subject, the reader's chapter and block, and the files sent with it; the server checks each and keeps the
 // answered turn in the child's conversation.
 // C508: `retryOf`, Try again on a question kept with no answer yet (its message id): the server asks its own words again.
-export type TutorAsk = { subject: string; where?: { kind: string; key: string; topicId?: string; labId?: string }; chatId?: string; chapterKey?: string; blockId?: string; files?: string[]; mode?: 'check'; sketch?: true; retryOf?: string };
+export type TutorAsk = { subject: string; turnId?: string; where?: { kind: string; key: string; topicId?: string; labId?: string }; chatId?: string; chapterKey?: string; blockId?: string; files?: string[]; mode?: 'check'; sketch?: true; retryOf?: string };
 // The tutor route's own additions to the resolver's lines (C508): the question kept with no answer yet, and a fresh
 // answer to read aloud by itself (a child in Class 3 or below).
-type RouteLine = ResolverEvent & { unanswered?: unknown; autoRead?: unknown };
+type RouteLine = ResolverEvent & { unanswered?: unknown; autoRead?: unknown; notSaved?: unknown };
 
 // C508: the same question asked again, naming the kept question it answers.
 export function retried(input: UnderstandInput, messageId: string): UnderstandInput {
@@ -187,10 +188,14 @@ export function AnswerBlock({ b, w, tone, lead = false, onRetry, onOffline, sent
 // C508: `onTap`, run inside the child's Try again tap (the tutor window unlocks the voice there).
 // `onAsk` (§8 maths): how a quick reply under a sum's solution is asked (the tutor window may pass its own); by default it
 // is asked here, as a new question in the same chat, the way a suggested question is.
-export function UnderstandView({ w, input, tone, initial = null, offline = false, onDone, sentence, speak, tutorKey = null, onTap, onAsk }: { w: Words; input: UnderstandInput; tone: string; initial?: ResolverEvent[] | null; offline?: boolean; onDone?: (chat?: { chatId: string; subject: string }) => void; sentence?: number; speak?: { serverVoice: boolean }; tutorKey?: string | null; onTap?: () => void; onAsk?: (text: string) => void }) {
+export function UnderstandView({ w, input, tone, initial = null, offline = false, onDone, sentence, speak, tutorKey = null, onTap, onAsk, onBusy }: { w: Words; input: UnderstandInput; tone: string; initial?: ResolverEvent[] | null; offline?: boolean; onDone?: (chat?: { chatId: string; subject: string }) => void; sentence?: number; speak?: { serverVoice: boolean }; tutorKey?: string | null; onTap?: () => void; onAsk?: (text: string) => void; onBusy?: (busy: boolean) => void }) {
   const [messageId, setMessageId] = useState<string | null>(null);
   // C508: the question kept with no answer yet (its message id), and whether this fresh answer is read aloud by itself.
   const [unanswered, setUnanswered] = useState<string | null>(null);
+  // The answer was shown but the server could not keep it (the done line says `notSaved`); the child may keep reading or ask again.
+  const [notSaved, setNotSaved] = useState(false);
+  // The stream ended or went quiet without its last line: the failed state, with Try again.
+  const [stalled, setStalled] = useState(false);
   const [autoRead, setAutoRead] = useState(false);
   const [spokenAt, setSpokenAt] = useState<number | undefined>(undefined);
   // W22-S3: whether the answer is being read aloud, so the tutor's face stays on screen while it is.
@@ -231,7 +236,12 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
   const answered = useRef(onDone);
   answered.current = onDone;
 
+  const ran = useRef(false);
   const run = useCallback(async (ask: Ask) => {
+    const again = ran.current;
+    ran.current = true;
+    // Each send carries its own id so the server can tell a repeat of the same send from a new ask; a retry is a new send.
+    const sent: UnderstandInput = ask.input.kind === 'question' && ask.input.tutor ? { ...ask.input, tutor: { ...ask.input.tutor, turnId: !again && ask.input.tutor.turnId ? ask.input.tutor.turnId : crypto.randomUUID() } } : ask.input;
     current.current?.abort();
     const mine = new AbortController();
     current.current = mine;
@@ -247,6 +257,8 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
     setSpokenAt(undefined);
     setAutoRead(false);
     setUnanswered(null);
+    setNotSaved(false);
+    setStalled(false);
     if (offline && navigator.onLine === false) {
       setNoInternet(true);
       return setState('refused');
@@ -255,11 +267,12 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
       const res = await fetch('/api/family/understand', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...ask.input, followUp: ask.followUp, retry: ask.retry }),
+        body: JSON.stringify({ ...sent, followUp: ask.followUp, retry: ask.retry }),
         signal: mine.signal,
       });
       // W9-A (C406): the chat filled up before this question; the tutor window reads its chats again.
-      if (res.status === 409 && ask.input.kind === 'question' && ask.input.tutor) {
+      const conflict = res.status === 409 ? ((await res.json().catch(() => null)) as { error?: string } | null)?.error : undefined;
+      if (conflict === 'chat_full' && ask.input.kind === 'question' && ask.input.tutor) {
         const subject = ask.input.tutor.subject;
         setRefusal(w['fam.chat.full'] ? fill(w['fam.chat.full'], { subject: w[`fam.subject.${subject}`] ?? subject }) : w['fam.err.network']);
         answered.current?.();
@@ -269,45 +282,44 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
         setRefusal(w['fam.err.network']);
         return setState('refused');
       }
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buf = '';
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done || current.current !== mine) break;
-        buf += decoder.decode(value, { stream: true });
-        let nl = buf.indexOf('\n');
-        while (nl >= 0) {
-          const line = buf.slice(0, nl);
-          buf = buf.slice(nl + 1);
-          nl = buf.indexOf('\n');
-          if (!line.trim() || current.current !== mine) continue;
-          const e = JSON.parse(line) as RouteLine;
-          if (e.t === 'meta') {
-            setMeta(e);
-            setState('streaming');
-          } else if (e.t === 'block') setBlocks((b) => placeBlock(b, e.block));
-          else if (e.t === 'files') setFilesNote(e.message);
-          else if (e.t === 'done') {
-            // W10 (C411): the notice only when a block the plan asked for never came or the answer was cut, naming it.
-            const missing = Array.isArray(e.missing) ? e.missing.filter((b) => GAP_PARTS.includes(b)) : [];
-            setGap({ missing, cut: e.cut === true });
-            setState(missing.length > 0 || e.cut === true ? 'incomplete' : 'done');
-            if (typeof e.messageId === 'string') setMessageId(e.messageId);
-            // v21: every fresh answer is read aloud once by itself (C508's Class 3 and below, `autoRead`, now every class);
-            // the child's read-aloud switch and the parent's auto-play switch decide on the phone (AnswerSpeaker).
-            setAutoRead(typeof e.messageId === 'string');
-            setUnanswered(null);
-            answered.current?.(e.chat);
-          }
-          else if (e.t === 'refused') {
-            if (typeof e.unanswered === 'string') setUnanswered(e.unanswered);
-            setRefusal(e.message);
-            setGoTo(e.goTo && (SUBJECTS as readonly string[]).includes(e.goTo.subject) ? e.goTo : null);
-            setRedirect(e.redirect && e.redirect.examples?.length ? e.redirect : null);
-            setState('refused');
-          }
+      // A stream that ends, or goes quiet for too long, without its last line (done or refused) is a failed answer.
+      let finished = false;
+      const end = await pumpLines(res.body.getReader(), UNDERSTAND_SILENCE_MS, () => current.current === mine, (line) => {
+        const e = JSON.parse(line) as RouteLine;
+        if (e.t === 'meta') {
+          setMeta(e);
+          setState('streaming');
+        } else if (e.t === 'block') setBlocks((b) => placeBlock(b, e.block));
+        else if (e.t === 'files') setFilesNote(e.message);
+        else if (e.t === 'done') {
+          // W10 (C411): the notice only when a block the plan asked for never came or the answer was cut, naming it.
+          const missing = Array.isArray(e.missing) ? e.missing.filter((b) => GAP_PARTS.includes(b)) : [];
+          setGap({ missing, cut: e.cut === true });
+          setState(missing.length > 0 || e.cut === true ? 'incomplete' : 'done');
+          if (typeof e.messageId === 'string') setMessageId(e.messageId);
+          // v21: every fresh answer is read aloud once by itself (C508's Class 3 and below, `autoRead`, now every class);
+          // the child's read-aloud switch and the parent's auto-play switch decide on the phone (AnswerSpeaker).
+          setAutoRead(typeof e.messageId === 'string');
+          setUnanswered(null);
+          answered.current?.(e.chat);
+          finished = true;
+          setNotSaved(e.notSaved === true);
         }
+        else if (e.t === 'refused') {
+          if (typeof e.unanswered === 'string') setUnanswered(e.unanswered);
+          setRefusal(e.message);
+          setGoTo(e.goTo && (SUBJECTS as readonly string[]).includes(e.goTo.subject) ? e.goTo : null);
+          setRedirect(e.redirect && e.redirect.examples?.length ? e.redirect : null);
+          setState('refused');
+          finished = true;
+        }
+        return finished;
+      });
+      if (end === 'silent') mine.abort();
+      if (!finished && current.current === mine) {
+        setRefusal(w['fam.tutor.noLastLine'] ?? w['fam.err.network']);
+        setStalled(true);
+        setState('refused');
       }
     } catch {
       if (current.current !== mine) return;
@@ -321,6 +333,14 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
     if (!initial) void run({ input });
     return () => current.current?.abort();
   }, [input, run, initial]);
+
+  // Told whether an answer is being made, so the window can keep its send button off until the turn is over.
+  const busyCb = useRef(onBusy);
+  busyCb.current = onBusy;
+  useEffect(() => {
+    busyCb.current?.(state === 'loading' || state === 'streaming');
+  }, [state]);
+  useEffect(() => () => busyCb.current?.(false), []);
 
   // W19-A: the tutor thinks while the answer is made and reads along once it is in; leaving a thinking answer, it rests.
   const was = useRef(state);
@@ -387,6 +407,20 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
       {state === 'refused' && !noInternet && (
         <section role="status" className="fam-card flex flex-col gap-3 bg-white p-5 text-base text-slate">
           <p>{refusal}</p>
+          {stalled && !unanswered && (
+            <button
+              type="button"
+              data-try-again
+              data-stalled
+              onClick={() => {
+                onTap?.();
+                again({ input });
+              }}
+              className="fam-press min-h-[44px] min-w-[44px] self-start rounded-2xl bg-saffron px-4 text-sm font-bold text-ink"
+            >
+              {w['fam.tutor.tryAgain']}
+            </button>
+          )}
           {unanswered && (
             <div data-no-answer={unanswered} className="flex flex-wrap items-center gap-3">
               <p className="text-sm font-bold text-ink">{w['fam.tutor.noAnswerYet']}</p>
@@ -451,6 +485,19 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
         </div>
       )}
       {(state === 'loading' || state === 'streaming') && <p className="sr-only">{w['fam.understand.loading']}</p>}
+      {notSaved && (state === 'done' || state === 'incomplete') && (
+        <section role="status" data-not-saved className="flex flex-col gap-2 rounded-2xl bg-white p-4 text-sm text-slate ring-1 ring-slate/10">
+          <p>{w['fam.tutor.notSaved']}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" data-save-again onClick={() => again({ input })} className="fam-press min-h-[44px] min-w-[44px] rounded-2xl bg-saffron px-4 text-sm font-bold text-ink">
+              {w['fam.tutor.notSavedAsk']}
+            </button>
+            <button type="button" data-keep-reading onClick={() => setNotSaved(false)} className="fam-press min-h-[44px] min-w-[44px] rounded-2xl bg-white px-4 text-sm font-bold text-ink ring-1 ring-slate/20">
+              {w['fam.tutor.notSavedKeep']}
+            </button>
+          </div>
+        </section>
+      )}
       {state === 'incomplete' && gapNotice(w, gap).length > 0 && <p data-answer-gap className="rounded-2xl bg-white p-4 text-sm text-slate ring-1 ring-slate/10">{gapNotice(w, gap).join(' ')}</p>}
       {(state === 'done' || state === 'incomplete') && (
         <nav aria-label={w['fam.understand.followUps']} data-follow-ups className="grid grid-cols-2 gap-2">
