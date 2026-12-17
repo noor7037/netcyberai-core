@@ -8,8 +8,10 @@
   {
    "n": "12.1",
    "title": "Dialogue: the Maheshwar Fort and Queen Ahilya Bai",
-   "labs": [],
-   "why_no_lab": "The fort and the queen are best taught by the photographs and the reader."
+   "labs": [
+    "c04-english-desa1-ch12-fort-facts"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "12.2",
@@ -31,8 +33,10 @@
   {
    "n": "12.4",
    "title": "Presenting a historical place",
-   "labs": [],
-   "why_no_lab": "A speaking project done by visiting a place with elders."
+   "labs": [
+    "c04-english-desa1-ch12-present-a-place"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -654,6 +658,349 @@
      "say": {
       "en": "Sort the rest. Then find two more words with silent letters, like 'knee' or 'calm'.",
       "hi": "बाकी भी छाँटो। फिर चुप अक्षर वाले दो और शब्द ढूँढो, जैसे 'knee' या 'calm'।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch12-fort-facts",
+   "topic": "12.1",
+   "template": "sequence",
+   "title": {
+    "en": "Put the fort's story in order",
+    "hi": "किले की कहानी क्रम में लगाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "queen",
+      "text": {
+       "en": "Queen Ahilya Bai rules over Maheshwar.",
+       "hi": "रानी अहिल्या बाई माहेश्वर पर राज करती हैं।"
+      }
+     },
+     {
+      "id": "order",
+      "text": {
+       "en": "She orders a strong fort to be built on a hill by the Narmada.",
+       "hi": "वो नर्मदा के किनारे पहाड़ी पर मज़बूत किला बनवाती हैं।"
+      }
+     },
+     {
+      "id": "stones",
+      "text": {
+       "en": "The fort is made of special red stones from Gujarat and Rajasthan.",
+       "hi": "किला गुजरात और राजस्थान के ख़ास लाल पत्थरों का बना है।"
+      }
+     },
+     {
+      "id": "balconies",
+      "text": {
+       "en": "Its overhanging balconies seem to float in the air.",
+       "hi": "इसकी झूलती बालकनी हवा में तैरती लगती हैं।"
+      }
+     },
+     {
+      "id": "statue",
+      "text": {
+       "en": "A tall statue of the queen stands in front of the palace today.",
+       "hi": "आज महल के सामने रानी की ऊँची मूर्ति खड़ी है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "item:queen",
+     "expect": "placed:queen",
+     "say": {
+      "en": "Start with the queen ruling over Maheshwar.",
+      "hi": "शुरू करो रानी के माहेश्वर पर राज करने से।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Did the fort come before the queen ruled?",
+      "hi": "क्या किला रानी के राज से पहले बना?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, she ordered it",
+       "hi": "नहीं, उन्होंने बनवाया"
+      },
+      {
+       "id": "yes",
+       "en": "yes, before",
+       "hi": "हाँ, पहले"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "item:order",
+     "expect": "placed:order",
+     "say": {
+      "en": "Now place the order to build the fort.",
+      "hi": "अब किला बनाने का आदेश रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The queen rules first, then orders the fort, then the red stones, then the balconies, and the statue stands there today.",
+      "hi": "पहले रानी का राज, फिर किले का आदेश, फिर लाल पत्थर, फिर बालकनी, और आज वहाँ मूर्ति खड़ी है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which came first?",
+        "hi": "कौन पहले आया?"
+       },
+       "options": [
+        {
+         "en": "the queen ruling over Maheshwar",
+         "hi": "रानी का माहेश्वर पर राज"
+        },
+        {
+         "en": "the statue in front of the palace",
+         "hi": "महल के सामने मूर्ति"
+        },
+        {
+         "en": "the red stones being brought",
+         "hi": "लाल पत्थर लाना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Her rule comes before the fort she ordered.",
+        "hi": "उनका राज उस किले से पहले है जो उन्होंने बनवाया।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The statue stands there today, much later.",
+         "hi": "मूर्ति आज खड़ी है, बहुत बाद में।"
+        },
+        {
+         "en": "The stones came for the fort she ordered.",
+         "hi": "पत्थर उनके बनवाए किले के लिए आए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Finish the order, then tell the story to a friend in your own words.",
+      "hi": "क्रम पूरा करो, फिर दोस्त को अपने शब्दों में कहानी सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch12-present-a-place",
+   "topic": "12.4",
+   "template": "sort",
+   "title": {
+    "en": "What belongs in a talk about a place?",
+    "hi": "किसी जगह पर बात में क्या आता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "useful",
+      "label": {
+       "en": "useful in a talk about a place",
+       "hi": "जगह पर बात के लिए काम का"
+      }
+     },
+     {
+      "id": "not",
+      "label": {
+       "en": "not about the place",
+       "hi": "जगह के बारे में नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "where",
+      "text": {
+       "en": "where the place is and how to reach it",
+       "hi": "जगह कहाँ है और कैसे पहुँचें"
+      },
+      "bin": "useful",
+      "why": {
+       "en": "A listener needs to find it.",
+       "hi": "सुनने वाले को वहाँ पहुँचना है।"
+      }
+     },
+     {
+      "id": "who",
+      "text": {
+       "en": "who built it or lived there",
+       "hi": "इसे किसने बनाया या वहाँ कौन रहा"
+      },
+      "bin": "useful",
+      "why": {
+       "en": "People make a place interesting.",
+       "hi": "लोग ही जगह को दिलचस्प बनाते हैं।"
+      }
+     },
+     {
+      "id": "what",
+      "text": {
+       "en": "what you can see there today",
+       "hi": "आज वहाँ क्या देख सकते हैं"
+      },
+      "bin": "useful",
+      "why": {
+       "en": "That is what a visitor wants to know.",
+       "hi": "यही देखने वाला जानना चाहता है।"
+      }
+     },
+     {
+      "id": "special",
+      "text": {
+       "en": "one thing that is special about it",
+       "hi": "एक ख़ास बात उस जगह की"
+      },
+      "bin": "useful",
+      "why": {
+       "en": "It gives the talk a reason to be remembered.",
+       "hi": "इससे बात याद रह जाती है।"
+      }
+     },
+     {
+      "id": "lunch",
+      "text": {
+       "en": "what you ate for lunch yesterday",
+       "hi": "कल दोपहर में क्या खाया"
+      },
+      "bin": "not",
+      "why": {
+       "en": "That is about you, not the place.",
+       "hi": "वो तुम्हारे बारे में है, जगह के बारे में नहीं।"
+      }
+     },
+     {
+      "id": "shoes",
+      "text": {
+       "en": "the colour of your shoes",
+       "hi": "तुम्हारे जूतों का रंग"
+      },
+      "bin": "not",
+      "why": {
+       "en": "Shoes do not describe a place.",
+       "hi": "जूते जगह नहीं बताते।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:where",
+     "expect": "placed:where",
+     "say": {
+      "en": "Pick 'where the place is' and put it under useful.",
+      "hi": "'where the place is' उठाओ और useful के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is 'what you ate for lunch' useful in a talk about a fort?",
+      "hi": "क्या 'what you ate for lunch' किले पर बात में काम का है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, it is about you",
+       "hi": "नहीं, यह तुम्हारे बारे में है"
+      },
+      {
+       "id": "yes",
+       "en": "yes, it is",
+       "hi": "हाँ, है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:lunch",
+     "expect": "placed:lunch",
+     "say": {
+      "en": "Put the lunch card in its place.",
+      "hi": "lunch वाला card उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A talk about a place needs where, who, what you can see and one special thing. Details about you do not help the listener picture the place.",
+      "hi": "जगह पर बात में चाहिए कहाँ, कौन, क्या देख सकते हैं और एक ख़ास बात। अपने बारे में बातें सुनने वाले को जगह दिखाने में मदद नहीं करतीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which belongs in a talk about Maheshwar?",
+        "hi": "माहेश्वर पर बात में कौन-सी बात आएगी?"
+       },
+       "options": [
+        {
+         "en": "the fort was built on a hill by the Narmada",
+         "hi": "किला नर्मदा के किनारे पहाड़ी पर बना"
+        },
+        {
+         "en": "my shoes are brown",
+         "hi": "मेरे जूते भूरे हैं"
+        },
+        {
+         "en": "I ate rice yesterday",
+         "hi": "मैंने कल चावल खाया"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It tells the listener about the place.",
+        "hi": "यह सुनने वाले को जगह बताती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Shoes are not the place.",
+         "hi": "जूते जगह नहीं।"
+        },
+        {
+         "en": "Lunch is about you.",
+         "hi": "खाना तुम्हारे बारे में है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then plan four points for your own talk about a place you know.",
+      "hi": "बाकी छाँटो, फिर अपनी जानी हुई जगह पर बात के चार बिंदु सोचो।"
      }
     }
    ]

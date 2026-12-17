@@ -32,14 +32,18 @@
   {
    "n": "10.4",
    "title": "Tongue twisters, w and v sounds",
-   "labs": [],
-   "why_no_lab": "Pronunciation is practised by speaking aloud with the teacher."
+   "labs": [
+    "c04-english-desa1-ch10-w-or-v"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "10.5",
    "title": "Free time, prepositions and swings of imagination",
-   "labs": [],
-   "why_no_lab": "A writing and drawing task for the notebook."
+   "labs": [
+    "c04-english-desa1-ch10-where-or-when"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -594,6 +598,438 @@
      "say": {
       "en": "Make your own growing sentence about what you did after school.",
       "hi": "स्कूल के बाद तुमने जो किया, उस पर अपना बढ़ता हुआ वाक्य बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch10-w-or-v",
+   "topic": "10.4",
+   "template": "sort",
+   "title": {
+    "en": "W sound or V sound?",
+    "hi": "W की आवाज़ या V की आवाज़?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "w",
+      "label": {
+       "en": "starts with the W sound",
+       "hi": "W की आवाज़ से शुरू"
+      }
+     },
+     {
+      "id": "v",
+      "label": {
+       "en": "starts with the V sound",
+       "hi": "V की आवाज़ से शुरू"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "white",
+      "text": {
+       "en": "white",
+       "hi": "white, यानी सफ़ेद"
+      },
+      "bin": "w",
+      "why": {
+       "en": "The lips make a round O shape for the w.",
+       "hi": "w के लिए होंठ गोल O बनाते हैं।"
+      }
+     },
+     {
+      "id": "win",
+      "text": {
+       "en": "win",
+       "hi": "win, यानी जीतना"
+      },
+      "bin": "w",
+      "why": {
+       "en": "Say it with round lips: w-in.",
+       "hi": "गोल होंठों से बोलो: w-in।"
+      }
+     },
+     {
+      "id": "wait",
+      "text": {
+       "en": "wait",
+       "hi": "wait, यानी रुकना"
+      },
+      "bin": "w",
+      "why": {
+       "en": "The w sound starts it, not v.",
+       "hi": "शुरू में w की आवाज़ है, v की नहीं।"
+      }
+     },
+     {
+      "id": "wise",
+      "text": {
+       "en": "wise",
+       "hi": "wise, यानी समझदार"
+      },
+      "bin": "w",
+      "why": {
+       "en": "Round the lips for the first sound.",
+       "hi": "पहली आवाज़ के लिए होंठ गोल करो।"
+      }
+     },
+     {
+      "id": "valley",
+      "text": {
+       "en": "valley",
+       "hi": "valley, यानी घाटी"
+      },
+      "bin": "v",
+      "why": {
+       "en": "The top teeth touch the bottom lip for v.",
+       "hi": "v के लिए ऊपर के दाँत नीचे के होंठ को छूते हैं।"
+      }
+     },
+     {
+      "id": "vet",
+      "text": {
+       "en": "vet",
+       "hi": "vet, यानी पशु-चिकित्सक"
+      },
+      "bin": "v",
+      "why": {
+       "en": "Teeth on lip: v-et.",
+       "hi": "दाँत होंठ पर: v-et।"
+      }
+     },
+     {
+      "id": "fewer",
+      "text": {
+       "en": "fewer",
+       "hi": "fewer, यानी कम"
+      },
+      "bin": "v",
+      "why": {
+       "en": "The f sound becomes v here: fe-wer.",
+       "hi": "यहाँ f की आवाज़ v बनती है: fe-wer।"
+      }
+     },
+     {
+      "id": "fever",
+      "text": {
+       "en": "fever",
+       "hi": "fever, यानी बुखार"
+      },
+      "bin": "v",
+      "why": {
+       "en": "Say it: fee-ver, with teeth on lip.",
+       "hi": "बोलो: fee-ver, दाँत होंठ पर।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:white",
+     "expect": "placed:white",
+     "say": {
+      "en": "Say 'white' with round lips and put it under W.",
+      "hi": "'white' गोल होंठों से बोलो और W के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'valley' start with a W sound?",
+      "hi": "क्या 'valley' W की आवाज़ से शुरू होता है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, it is V",
+       "hi": "नहीं, यह V है"
+      },
+      {
+       "id": "yes",
+       "en": "yes, W",
+       "hi": "हाँ, W"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "card:valley",
+     "expect": "placed:valley",
+     "say": {
+      "en": "Now put 'valley' in its place.",
+      "hi": "अब 'valley' उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "W is made with round lips and no teeth. V is made with the top teeth on the bottom lip.",
+      "hi": "W गोल होंठों से बनता है, दाँत नहीं लगते। V में ऊपर के दाँत नीचे के होंठ पर आते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word starts with the V sound?",
+        "hi": "कौन-सा शब्द V की आवाज़ से शुरू होता है?"
+       },
+       "options": [
+        {
+         "en": "vine",
+         "hi": "vine, यानी बेल"
+        },
+        {
+         "en": "white",
+         "hi": "white, यानी सफ़ेद"
+        },
+        {
+         "en": "wait",
+         "hi": "wait, यानी रुकना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Vine begins with teeth on lip.",
+        "hi": "vine में दाँत होंठ पर आते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "White begins with w.",
+         "hi": "white w से शुरू होता है।"
+        },
+        {
+         "en": "Wait begins with w.",
+         "hi": "wait w से शुरू होता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then say the tongue twister about the woodchuck three times.",
+      "hi": "बाकी छाँटो, फिर woodchuck वाली tongue twister तीन बार बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch10-where-or-when",
+   "topic": "10.5",
+   "template": "sort",
+   "title": {
+    "en": "Does it tell where or when?",
+    "hi": "यह कहाँ बताता है या कब?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "where",
+      "label": {
+       "en": "tells where",
+       "hi": "कहाँ बताता है"
+      }
+     },
+     {
+      "id": "when",
+      "label": {
+       "en": "tells when",
+       "hi": "कब बताता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "over",
+      "text": {
+       "en": "over the wall",
+       "hi": "दीवार के ऊपर से"
+      },
+      "bin": "where",
+      "why": {
+       "en": "It tells the place the swing goes.",
+       "hi": "यह बताता है झूला कहाँ जाता है।"
+      }
+     },
+     {
+      "id": "under",
+      "text": {
+       "en": "under the tree",
+       "hi": "पेड़ के नीचे"
+      },
+      "bin": "where",
+      "why": {
+       "en": "Under tells a place.",
+       "hi": "under जगह बताता है।"
+      }
+     },
+     {
+      "id": "behind",
+      "text": {
+       "en": "behind the house",
+       "hi": "घर के पीछे"
+      },
+      "bin": "where",
+      "why": {
+       "en": "Behind tells a place.",
+       "hi": "behind जगह बताता है।"
+      }
+     },
+     {
+      "id": "down",
+      "text": {
+       "en": "down on the roof",
+       "hi": "छत पर नीचे"
+      },
+      "bin": "where",
+      "why": {
+       "en": "Down here tells the place the poet looks at.",
+       "hi": "यहाँ down उस जगह को बताता है जहाँ कवि देखता है।"
+      }
+     },
+     {
+      "id": "before",
+      "text": {
+       "en": "before the bell",
+       "hi": "घंटी से पहले"
+      },
+      "bin": "when",
+      "why": {
+       "en": "Before tells a time.",
+       "hi": "before समय बताता है।"
+      }
+     },
+     {
+      "id": "after",
+      "text": {
+       "en": "after the game",
+       "hi": "खेल के बाद"
+      },
+      "bin": "when",
+      "why": {
+       "en": "After tells a time.",
+       "hi": "after समय बताता है।"
+      }
+     },
+     {
+      "id": "during",
+      "text": {
+       "en": "during the holiday",
+       "hi": "छुट्टी के दौरान"
+      },
+      "bin": "when",
+      "why": {
+       "en": "During tells a time.",
+       "hi": "during समय बताता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:over",
+     "expect": "placed:over",
+     "say": {
+      "en": "Pick 'over the wall' and put it under tells where.",
+      "hi": "'over the wall' उठाओ और 'tells where' के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'before the bell' tell where or when?",
+      "hi": "'before the bell' कहाँ बताता है या कब?"
+     },
+     "options": [
+      {
+       "id": "when",
+       "en": "when",
+       "hi": "कब"
+      },
+      {
+       "id": "where",
+       "en": "where",
+       "hi": "कहाँ"
+      }
+     ],
+     "answer": "when"
+    },
+    {
+     "kind": "do",
+     "target": "card:before",
+     "expect": "placed:before",
+     "say": {
+      "en": "Now put 'before the bell' in its place.",
+      "hi": "अब 'before the bell' उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Words like over, under and behind tell where. Words like before, after and during tell when.",
+      "hi": "over, under और behind जैसे शब्द कहाँ बताते हैं। before, after और during जैसे शब्द कब बताते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which one tells where?",
+        "hi": "कौन-सा कहाँ बताता है?"
+       },
+       "options": [
+        {
+         "en": "behind the swing",
+         "hi": "झूले के पीछे"
+        },
+        {
+         "en": "after the swing",
+         "hi": "झूले के बाद"
+        },
+        {
+         "en": "during the swing",
+         "hi": "झूले के दौरान"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Behind tells the place.",
+        "hi": "behind जगह बताता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "After tells a time.",
+         "hi": "after समय बताता है।"
+        },
+        {
+         "en": "During tells a time.",
+         "hi": "during समय बताता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then write one sentence with a where word and one with a when word.",
+      "hi": "बाकी छाँटो, फिर एक वाक्य where वाले शब्द से और एक when वाले शब्द से लिखो।"
      }
     }
    ]

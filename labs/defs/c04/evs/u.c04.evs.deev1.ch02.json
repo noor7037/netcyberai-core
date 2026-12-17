@@ -70,7 +70,7 @@
     },
     "intro": {
      "en": "Tap something from long ago and the thing that does its job today, then press Link them.",
-     "hi": "पहले की कोई चीज़ और आज उसका काम करने वाली चीज़ छुओ, फिर इन्हें जोड़ो दबाओ।"
+     "hi": "पहले की कोई चीज़ और आज उसका काम करने वाली चीज़ छुओ, फिर जोड़ो दबाओ।"
     },
     "columns": [
      {
@@ -87,7 +87,7 @@
       "id": "drum",
       "label": {
        "en": "Drumbeats to send news",
-       "hi": "खबर भेजने के लिए ढोल की थाप"
+       "hi": "ख़बर भेजने के लिए ढोल की थाप"
       },
       "icon": "speech"
      },
@@ -103,7 +103,7 @@
       "id": "mo",
       "label": {
        "en": "Money order from the post office",
-       "hi": "डाकघर से मनीऑर्डर"
+       "hi": "post office से मनी ऑर्डर"
       },
       "icon": "coin"
      },
@@ -111,7 +111,7 @@
       "id": "queue",
       "label": {
        "en": "Standing in a bank queue",
-       "hi": "बैंक में कतार में खड़े होना"
+       "hi": "bank की कतार में खड़े होना"
       },
       "icon": "people"
      },
@@ -119,31 +119,31 @@
       "id": "radio",
       "label": {
        "en": "Radio and TV news",
-       "hi": "रेडियो और टीवी की खबरें"
+       "hi": "रेडियो और टीवी की ख़बरें"
       },
       "icon": "bulb"
      },
      {
       "id": "mobile",
       "label": {
-       "en": "Message or video call on a mobile",
-       "hi": "मोबाइल पर संदेश या वीडियो कॉल"
+       "en": "Mobile phone",
+       "hi": "मोबाइल फ़ोन"
       },
       "icon": "phone"
      },
      {
       "id": "upi",
       "label": {
-       "en": "Sending money by phone",
-       "hi": "फ़ोन से पैसे भेजना"
+       "en": "Money on a phone",
+       "hi": "फ़ोन से पैसा"
       },
       "icon": "coin"
      },
      {
       "id": "atm",
       "label": {
-       "en": "Taking out cash from an ATM",
-       "hi": "एटीएम से नकद निकालना"
+       "en": "ATM",
+       "hi": "एटीएम"
       },
       "icon": "building"
      }
@@ -154,7 +154,7 @@
       "radio",
       {
        "en": "news reaches many people at once",
-       "hi": "खबर एक साथ कई लोगों तक पहुँचती है"
+       "hi": "ख़बर एक साथ कई लोगों तक पहुँचती है"
       }
      ],
      [
@@ -170,7 +170,7 @@
       "upi",
       {
        "en": "money moves in seconds, not days",
-       "hi": "पैसे दिनों में नहीं, सेकंडों में पहुँचते हैं"
+       "hi": "पैसा दिनों में नहीं, सेकंडों में पहुँचता है"
       }
      ],
      [
@@ -189,42 +189,42 @@
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Tap 'Letter by post' and 'Message or video call on a mobile', then press Link them.",
-      "hi": "'डाक से चिट्ठी' और 'मोबाइल पर संदेश या वीडियो कॉल' छुओ, फिर इन्हें जोड़ो दबाओ।"
+      "en": "Tap the drum from long ago and the radio of today, then press Link them.",
+      "hi": "पहले का ढोल और आज का रेडियो छुओ, फिर जोड़ो दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "A letter once took weeks to get a reply. How long does a mobile message take today?",
-      "hi": "एक समय चिट्ठी का जवाब आने में हफ़्ते लगते थे। आज मोबाइल संदेश में कितना समय लगता है?"
+      "en": "Which thing of today does the work of a letter sent by post?",
+      "hi": "डाक से भेजी चिट्ठी का काम आज कौन-सी चीज़ करती है?"
      },
      "options": [
       {
-       "id": "sec",
-       "en": "A few seconds",
-       "hi": "कुछ सेकंड"
+       "id": "mobile",
+       "en": "A mobile phone",
+       "hi": "मोबाइल फ़ोन"
       },
       {
-       "id": "wk",
-       "en": "Some weeks",
-       "hi": "कुछ हफ़्ते"
+       "id": "atm",
+       "en": "An ATM",
+       "hi": "एटीएम"
       },
       {
-       "id": "yr",
-       "en": "A year",
-       "hi": "एक साल"
+       "id": "queue",
+       "en": "A bank queue",
+       "hi": "bank की कतार"
       }
      ],
-     "answer": "sec"
+     "answer": "mobile"
     },
     {
      "kind": "do",
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Now link 'Standing in a bank queue' with the ATM.",
-      "hi": "अब 'बैंक में कतार में खड़े होना' को एटीएम से जोड़ो।"
+      "en": "Link the letter with the mobile phone.",
+      "hi": "चिट्ठी को मोबाइल फ़ोन से जोड़ो।"
      }
     },
     {
@@ -232,15 +232,15 @@
      "target": "link",
      "expect": "complete",
      "say": {
-      "en": "Link the last two pairs to finish.",
-      "hi": "आख़िरी दो जोड़े जोड़कर पूरा करो।"
+      "en": "Link the rest: money order with phone money, and the bank queue with the ATM.",
+      "hi": "बाकी भी जोड़ो: मनी ऑर्डर को फ़ोन के पैसे से, और bank की कतार को ATM से।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Things change as people invent better ways. Messages that took weeks now take seconds. Money that went by money order can be sent by phone. An ATM gives cash without a long queue. These changes save time, but we must also check that the news we share is true.",
-      "hi": "जैसे-जैसे लोग बेहतर तरीके बनाते हैं, चीज़ें बदलती हैं। जिन संदेशों में हफ़्ते लगते थे वे अब सेकंडों में पहुँचते हैं। मनीऑर्डर से जाने वाले पैसे अब फ़ोन से जा सकते हैं। एटीएम बिना लंबी कतार के नकद देता है। इनसे समय बचता है, पर यह भी देखना है कि हम जो खबर बाँटें वह सच हो।"
+      "en": "Each old way has a new way that does the same job faster. Drumbeats became radio and TV news. A posted letter became a mobile message. A money order became money on a phone. A bank queue became the ATM. The work is the same; only the speed and the comfort changed.",
+      "hi": "हर पुराने तरीक़े का एक नया तरीक़ा है जो वही काम तेज़ी से करता है। ढोल की थाप से रेडियो और टीवी की ख़बरें बनीं। डाक की चिट्ठी से मोबाइल का संदेश बना। मनी ऑर्डर से फ़ोन का पैसा बना। bank की कतार से ATM बना। काम वही है; सिर्फ़ रफ़्तार और आराम बदला।"
      }
     },
     {
@@ -248,73 +248,73 @@
      "items": [
       {
        "q": {
-        "en": "What is the biggest change in how a message travels today?",
-        "hi": "आज संदेश के पहुँचने में सबसे बड़ा बदलाव क्या है?"
+        "en": "Which of these sends news to many people at once?",
+        "hi": "इनमें से कौन एक साथ बहुत लोगों तक ख़बर भेजता है?"
        },
        "options": [
         {
-         "en": "It is much faster",
-         "hi": "यह बहुत तेज़ है"
+         "en": "A radio broadcast",
+         "hi": "रेडियो का प्रसारण"
         },
         {
-         "en": "It is slower",
-         "hi": "यह धीमा है"
+         "en": "A single letter",
+         "hi": "एक चिट्ठी"
         },
         {
-         "en": "It still needs a messenger on foot",
-         "hi": "इसके लिए अब भी पैदल दूत चाहिए"
+         "en": "A money order",
+         "hi": "एक मनी ऑर्डर"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "With phones and the internet, a message reaches in seconds.",
-        "hi": "फ़ोन और इंटरनेट से संदेश सेकंडों में पहुँचता है।"
+        "en": "One radio broadcast reaches thousands of listeners together.",
+        "hi": "रेडियो का एक प्रसारण हज़ारों सुनने वालों तक एक साथ पहुँचता है।"
        },
        "wrong": [
         "",
         {
-         "en": "Slower is wrong: letters were the slow way.",
-         "hi": "धीमा कहना ग़लत है: धीमा तरीका तो चिट्ठी थी।"
+         "en": "A letter goes to one person at a time.",
+         "hi": "चिट्ठी एक समय में एक व्यक्ति तक जाती है।"
         },
         {
-         "en": "Messengers on foot belong to the past. Phones do not need them.",
-         "hi": "पैदल दूत पुराने ज़माने की बात है। फ़ोन को उनकी ज़रूरत नहीं।"
+         "en": "A money order carries money, not news.",
+         "hi": "मनी ऑर्डर पैसा ले जाता है, ख़बर नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "A message with news reaches you on your phone. What should you do before you share it?",
-        "hi": "तुम्हारे फ़ोन पर एक खबर आई है। आगे भेजने से पहले क्या करना चाहिए?"
+        "en": "What does an ATM do that a bank queue does not?",
+        "hi": "ATM वो क्या करता है जो bank की कतार नहीं करती?"
        },
        "options": [
         {
-         "en": "Share it at once with everyone",
-         "hi": "तुरंत सबको भेज दो"
+         "en": "It gives cash at any time",
+         "hi": "वो किसी भी समय नकद देता है"
         },
         {
-         "en": "Check with a trusted adult whether it is true",
-         "hi": "किसी भरोसेमंद बड़े से पूछो कि यह सच है या नहीं"
+         "en": "It counts your coins",
+         "hi": "वो तुम्हारे सिक्के गिनता है"
         },
         {
-         "en": "Delete the phone",
-         "hi": "फ़ोन मिटा दो"
+         "en": "It prints passbooks",
+         "hi": "वो passbook छापता है"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "Wrong news also travels very fast now, so we must check before we share.",
-        "hi": "ग़लत खबर भी अब बहुत तेज़ी से फैलती है, इसलिए भेजने से पहले जाँच लेनी चाहिए।"
+        "en": "The ATM works day and night without a queue.",
+        "hi": "ATM दिन-रात बिना कतार के काम करता है।"
        },
        "wrong": [
-        {
-         "en": "Sharing at once can spread something untrue and may hurt people.",
-         "hi": "तुरंत भेजने से झूठी बात फैल सकती है और लोगों को नुक़सान हो सकता है।"
-        },
         "",
         {
-         "en": "Deleting the phone does not solve anything; checking the news does.",
-         "hi": "फ़ोन मिटाने से कुछ हल नहीं होता; खबर की जाँच करने से होता है।"
+         "en": "Counting coins is not its work.",
+         "hi": "सिक्के गिनना उसका काम नहीं।"
+        },
+        {
+         "en": "Passbooks are printed at the bank counter.",
+         "hi": "passbook bank के काउंटर पर छपती है।"
         }
        ]
       }
@@ -323,8 +323,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask a grandparent how they sent news when they were small. Find one more 'then and now' pair of your own.",
-      "hi": "किसी दादा-दादी या नाना-नानी से पूछो कि बचपन में वे खबर कैसे भेजते थे। अपना एक और 'पहले और अब' का जोड़ा खोजो।"
+      "en": "Ask an elder in your family about one thing they used as a child that you do not use now. Then find what does that job today.",
+      "hi": "अपने परिवार के किसी बड़े से पूछो कि बचपन में वो कौन-सी चीज़ इस्तेमाल करते थे जो तुम अब नहीं करते। फिर ढूँढो कि वो काम आज कौन करता है।"
      }
     }
    ]
@@ -334,8 +334,8 @@
    "topic": "2.1",
    "template": "sequence",
    "title": {
-    "en": "How sending news has grown",
-    "hi": "खबर भेजने के तरीके कैसे बढ़े"
+    "en": "How a message travelled",
+    "hi": "संदेश कैसे चला"
    },
    "minutes": 5,
    "level": "core",
@@ -344,15 +344,15 @@
      {
       "id": "drum",
       "text": {
-       "en": "People sent news with drumbeats and rock carvings.",
-       "hi": "लोग ढोल की थाप और चट्टानों पर खुदाई से खबर भेजते थे।"
+       "en": "People sent news with drumbeats and carvings on rock.",
+       "hi": "लोग ढोल की थाप और पत्थर पर खुदाई से ख़बर भेजते थे।"
       }
      },
      {
       "id": "messenger",
       "text": {
-       "en": "Letters were carried by messengers and even pigeons.",
-       "hi": "चिट्ठियाँ दूतों और कबूतरों से भेजी जाती थीं।"
+       "en": "Letters were carried by messengers and by pigeons.",
+       "hi": "चिट्ठियाँ संदेशवाहक और कबूतर ले जाते थे।"
       }
      },
      {
@@ -366,14 +366,14 @@
       "id": "tele",
       "text": {
        "en": "Telephone, radio and television shared news faster.",
-       "hi": "टेलीफ़ोन, रेडियो और टीवी ने खबर तेज़ी से पहुँचाई।"
+       "hi": "टेलीफ़ोन, रेडियो और टीवी ने ख़बर तेज़ी से पहुँचाई।"
       }
      },
      {
       "id": "mobile",
       "text": {
        "en": "Mobile phones and the internet connect us in seconds.",
-       "hi": "मोबाइल फ़ोन और इंटरनेट हमें सेकंडों में जोड़ते हैं।"
+       "hi": "मोबाइल फ़ोन और internet हमें सेकंडों में जोड़ते हैं।"
       }
      }
     ]
@@ -384,42 +384,42 @@
      "target": "item:drum",
      "expect": "placed:drum",
      "say": {
-      "en": "Tap the oldest way of sending news and put it first.",
-      "hi": "खबर भेजने का सबसे पुराना तरीका छुओ और उसे पहले रखो।"
+      "en": "The oldest way comes first. Put the drumbeats card in the first slot.",
+      "hi": "सबसे पुराना तरीक़ा पहले आता है। ढोल की थाप वाला कार्ड पहली जगह रखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which came later: the postal service or the mobile phone?",
-      "hi": "बाद में कौन आया: डाक सेवा या मोबाइल फ़ोन?"
+      "en": "Which came next, after letters carried by hand?",
+      "hi": "हाथ से चिट्ठियाँ पहुँचाने के बाद क्या आया?"
      },
      "options": [
-      {
-       "id": "mobile",
-       "en": "The mobile phone",
-       "hi": "मोबाइल फ़ोन"
-      },
       {
        "id": "post",
        "en": "The postal service",
        "hi": "डाक सेवा"
       },
       {
-       "id": "same",
-       "en": "Both together",
-       "hi": "दोनों साथ"
+       "id": "mobile",
+       "en": "Mobile phones",
+       "hi": "मोबाइल फ़ोन"
+      },
+      {
+       "id": "drum",
+       "en": "Drumbeats",
+       "hi": "ढोल की थाप"
       }
      ],
-     "answer": "mobile"
+     "answer": "post"
     },
     {
      "kind": "do",
      "target": "item:post",
      "expect": "placed:post",
      "say": {
-      "en": "Place the postal service card.",
-      "hi": "डाक सेवा वाला कार्ड रखो।"
+      "en": "Now put the postal service card after the messenger card.",
+      "hi": "अब डाक सेवा वाला कार्ड संदेशवाहक वाले कार्ड के बाद रखो।"
      }
     },
     {
@@ -427,15 +427,15 @@
      "target": "check",
      "expect": "ordered",
      "say": {
-      "en": "Order the rest, then press Check.",
-      "hi": "बाक़ी को क्रम में रखो, फिर जाँचो दबाओ।"
+      "en": "Place all five cards in order, then press Check.",
+      "hi": "पाँचों कार्ड क्रम में रखो, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Over a very long time, people found faster ways to send news: drums, then messengers, then the post, then the telephone, radio and TV, and now mobile phones and the internet. Each step brought people closer and made news quicker.",
-      "hi": "बहुत लंबे समय में लोगों ने खबर भेजने के तेज़ तरीके खोजे: पहले ढोल, फिर दूत, फिर डाक, फिर टेलीफ़ोन, रेडियो और टीवी, और अब मोबाइल व इंटरनेट। हर क़दम ने लोगों को पास लाया और खबर को तेज़ किया।"
+      "en": "The order is drumbeats, then letters by messenger, then the postal service, then telephone, radio and television, and last mobile phones and the internet. Each step carried a message faster and further than the one before.",
+      "hi": "क्रम है ढोल की थाप, फिर संदेशवाहक से चिट्ठियाँ, फिर डाक सेवा, फिर टेलीफ़ोन, रेडियो और टीवी, और अंत में मोबाइल फ़ोन और internet। हर स्टेप ने संदेश पिछले से तेज़ और दूर तक पहुँचाया।"
      }
     },
     {
@@ -444,37 +444,73 @@
       {
        "q": {
         "en": "Which way of sending news came first?",
-        "hi": "खबर भेजने का कौन-सा तरीका सबसे पहले आया?"
+        "hi": "ख़बर भेजने का कौन-सा तरीक़ा सबसे पहले आया?"
        },
        "options": [
         {
-         "en": "Internet",
-         "hi": "इंटरनेट"
+         "en": "Drumbeats",
+         "hi": "ढोल की थाप"
         },
         {
-         "en": "Telephone",
-         "hi": "टेलीफ़ोन"
+         "en": "The postal service",
+         "hi": "डाक सेवा"
         },
         {
-         "en": "Drumbeats and carvings",
-         "hi": "ढोल की थाप और खुदाई"
+         "en": "Mobile phones",
+         "hi": "मोबाइल फ़ोन"
         }
        ],
-       "answer": 2,
+       "answer": 0,
        "why": {
-        "en": "Drumbeats and rock carvings are among the oldest ways.",
-        "hi": "ढोल की थाप और चट्टानों की खुदाई सबसे पुराने तरीकों में हैं।"
+        "en": "Drumbeats and rock carvings are the oldest ways.",
+        "hi": "ढोल की थाप और पत्थर पर खुदाई सबसे पुराने तरीक़े हैं।"
        },
        "wrong": [
+        "",
         {
-         "en": "The internet is the newest way, not the first.",
-         "hi": "इंटरनेट सबसे नया तरीका है, पहला नहीं।"
+         "en": "The postal service came much later than drumbeats.",
+         "hi": "डाक सेवा ढोल की थाप से बहुत बाद आई।"
         },
         {
-         "en": "The telephone came much later than drums and letters.",
-         "hi": "टेलीफ़ोन ढोल और चिट्ठियों से बहुत बाद में आया।"
+         "en": "Mobile phones are the newest of the three.",
+         "hi": "मोबाइल फ़ोन तीनों में सबसे नया है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What did the postal service carry besides letters?",
+        "hi": "डाक सेवा चिट्ठियों के अलावा क्या ले जाती थी?"
+       },
+       "options": [
+        {
+         "en": "Parcels and papers",
+         "hi": "पार्सल और काग़ज़"
         },
-        ""
+        {
+         "en": "Only coins",
+         "hi": "सिर्फ़ सिक्के"
+        },
+        {
+         "en": "Only people",
+         "hi": "सिर्फ़ लोग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It carried letters, parcels and important papers.",
+        "hi": "वो चिट्ठियाँ, पार्सल और ज़रूरी काग़ज़ ले जाती थी।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Money went by money order, not loose in the post.",
+         "hi": "पैसा मनी ऑर्डर से जाता था, खुला डाक में नहीं।"
+        },
+        {
+         "en": "Carrying people is the work of buses and trains.",
+         "hi": "लोगों को ले जाना बस और रेल का काम है।"
+        }
        ]
       }
      ]
@@ -482,8 +518,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Which of these do you use most? Which one would you miss most if it was gone?",
-      "hi": "इनमें से कौन-सा तुम सबसे ज़्यादा इस्तेमाल करते हो? कौन-सा न होता तो सबसे ज़्यादा याद आता?"
+      "en": "Try the order in reverse and see what the app says. Then say why the newest way cannot come first.",
+      "hi": "क्रम उलटा करके देखो कि ऐप क्या कहता है। फिर बताओ कि सबसे नया तरीक़ा पहले क्यों नहीं आ सकता।"
      }
     }
    ]
@@ -493,8 +529,8 @@
    "topic": "2.4",
    "template": "society",
    "title": {
-    "en": "Public places that help us",
-    "hi": "हमारी मदद करने वाले सार्वजनिक स्थान"
+    "en": "What does each public place give us?",
+    "hi": "हर public place हमें क्या देती है?"
    },
    "minutes": 5,
    "level": "core",
@@ -502,20 +538,20 @@
     "mode": "institutions",
     "title": {
      "en": "What does each public place give us?",
-     "hi": "हर सार्वजनिक स्थान हमें क्या देता है?"
+     "hi": "हर public place हमें क्या देती है?"
     },
     "intro": {
      "en": "Tap a public place on the left and the service it gives on the right, then press Link them.",
-     "hi": "बाईं ओर का सार्वजनिक स्थान और दाईं ओर उसकी सेवा छुओ, फिर इन्हें जोड़ो दबाओ।"
+     "hi": "बाईं तरफ़ का public place और दाईं तरफ़ उसकी सेवा छुओ, फिर जोड़ो दबाओ।"
     },
     "columns": [
      {
       "en": "Public place",
-      "hi": "सार्वजनिक स्थान"
+      "hi": "सार्वजनिक जगह"
      },
      {
       "en": "What it gives us",
-      "hi": "वह हमें क्या देता है"
+      "hi": "वो हमें क्या देती है"
      }
     ],
     "nodes": [
@@ -562,56 +598,56 @@
      {
       "id": "busstop",
       "label": {
-       "en": "Bus station",
-       "hi": "बस अड्डा"
+       "en": "Bus stop",
+       "hi": "बस स्टॉप"
       },
       "icon": "bus"
      },
      {
       "id": "s-heal",
       "label": {
-       "en": "Treats people who are ill",
-       "hi": "बीमार लोगों का इलाज"
+       "en": "Treatment for the ill",
+       "hi": "बीमार का इलाज"
       },
       "icon": "plus"
      },
      {
       "id": "s-save",
       "label": {
-       "en": "Keeps money safe, helps us save",
-       "hi": "पैसे सुरक्षित रखता है, बचत में मदद"
+       "en": "A safe place for money",
+       "hi": "पैसे की सुरक्षित जगह"
       },
       "icon": "coin"
      },
      {
       "id": "s-post",
       "label": {
-       "en": "Sends letters and parcels",
-       "hi": "चिट्ठी और पार्सल भेजता है"
+       "en": "Letters and parcels",
+       "hi": "चिट्ठियाँ और पार्सल"
       },
       "icon": "letter"
      },
      {
       "id": "s-safe",
       "label": {
-       "en": "Keeps the area safe",
-       "hi": "इलाके को सुरक्षित रखता है"
+       "en": "Help and safety",
+       "hi": "मदद और सुरक्षा"
       },
       "icon": "person"
      },
      {
       "id": "s-read",
       "label": {
-       "en": "Lends books to read",
-       "hi": "पढ़ने के लिए किताबें देता है"
+       "en": "Books to read",
+       "hi": "पढ़ने की किताबें"
       },
       "icon": "book"
      },
      {
       "id": "s-go",
       "label": {
-       "en": "Buses start and stop here",
-       "hi": "यहाँ से बसें चलती और रुकती हैं"
+       "en": "Buses to travel",
+       "hi": "सफ़र की बसें"
       },
       "icon": "bus"
      }
@@ -621,16 +657,16 @@
       "hospital",
       "s-heal",
       {
-       "en": "doctors and nurses work here",
-       "hi": "यहाँ डॉक्टर और नर्स काम करते हैं"
+       "en": "doctors and nurses treat people here",
+       "hi": "यहाँ डॉक्टर और नर्स लोगों का इलाज करते हैं"
       }
      ],
      [
       "bank",
       "s-save",
       {
-       "en": "we can also take out money with an ATM",
-       "hi": "एटीएम से पैसे निकाल भी सकते हैं"
+       "en": "money is kept safe, and an ATM gives it out",
+       "hi": "पैसा सुरक्षित रहता है, और ATM उसे देता है"
       }
      ],
      [
@@ -646,23 +682,23 @@
       "s-safe",
       {
        "en": "you can ask for help here",
-       "hi": "यहाँ मदद माँग सकते हैं"
+       "hi": "यहाँ मदद माँग सकते हो"
       }
      ],
      [
       "library",
       "s-read",
       {
-       "en": "you can read for free or for a small fee",
-       "hi": "यहाँ पढ़ सकते हैं"
+       "en": "books are lent free to everyone",
+       "hi": "किताबें सबको मुफ़्त दी जाती हैं"
       }
      ],
      [
       "busstop",
       "s-go",
       {
-       "en": "people wait here to travel",
-       "hi": "लोग यात्रा के लिए यहाँ इंतज़ार करते हैं"
+       "en": "buses take people to other places",
+       "hi": "बसें लोगों को दूसरी जगह ले जाती हैं"
       }
      ]
     ]
@@ -673,42 +709,42 @@
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Tap 'Hospital' and 'Treats people who are ill', then press Link them.",
-      "hi": "'अस्पताल' और 'बीमार लोगों का इलाज' छुओ, फिर इन्हें जोड़ो दबाओ।"
+      "en": "Tap the hospital and treatment for the ill, then press Link them.",
+      "hi": "hospital और बीमार का इलाज छुओ, फिर जोड़ो दबाओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Where would you go to send a parcel to your cousin in another city?",
-      "hi": "दूसरे शहर में रहने वाले चचेरे भाई को पार्सल भेजने तुम कहाँ जाओगे?"
+      "en": "Which public place keeps our money safe?",
+      "hi": "कौन-सा public place हमारा पैसा सुरक्षित रखता है?"
      },
      "options": [
       {
-       "id": "post",
-       "en": "The post office",
-       "hi": "डाकघर"
+       "id": "bank",
+       "en": "The bank",
+       "hi": "बैंक"
       },
       {
-       "id": "hosp",
-       "en": "The hospital",
-       "hi": "अस्पताल"
-      },
-      {
-       "id": "lib",
+       "id": "library",
        "en": "The library",
        "hi": "पुस्तकालय"
+      },
+      {
+       "id": "busstop",
+       "en": "The bus stop",
+       "hi": "बस स्टॉप"
       }
      ],
-     "answer": "post"
+     "answer": "bank"
     },
     {
      "kind": "do",
      "target": "link",
      "expect": "linked",
      "say": {
-      "en": "Link the Post office with the service it gives.",
-      "hi": "डाकघर को उसकी सेवा से जोड़ो।"
+      "en": "Link the bank with the safe place for money.",
+      "hi": "bank को पैसे की सुरक्षित जगह से जोड़ो।"
      }
     },
     {
@@ -716,15 +752,15 @@
      "target": "link",
      "expect": "complete",
      "say": {
-      "en": "Link the other places until all six are done.",
-      "hi": "बाक़ी स्थानों को जोड़ो जब तक छहों पूरे न हो जाएँ।"
+      "en": "Link the rest: post office, police station, library and bus stop.",
+      "hi": "बाकी भी जोड़ो: post office, पुलिस थाना, library और बस स्टॉप।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Public places are for everybody. Hospitals treat illness, banks keep money safe, post offices send letters and parcels, police stations help keep us safe, libraries lend books, and bus stations start our journeys. We must keep them clean and use them with care.",
-      "hi": "सार्वजनिक स्थान सबके लिए होते हैं। अस्पताल इलाज करते हैं, बैंक पैसे सुरक्षित रखते हैं, डाकघर चिट्ठी-पार्सल भेजते हैं, पुलिस थाना सुरक्षा में मदद करता है, पुस्तकालय किताबें देता है और बस अड्डे से यात्राएँ शुरू होती हैं। हमें इन्हें साफ़ रखना और ध्यान से इस्तेमाल करना चाहिए।"
+      "en": "Each public place gives one service: the hospital treats the ill, the bank keeps money safe, the post office sends letters, the police give help and safety, the library lends books and the bus stop gives travel. Everyone's money pays for them, so they serve everyone.",
+      "hi": "हर public place एक सेवा देती है: hospital बीमार का इलाज करता है, bank पैसा सुरक्षित रखता है, post office चिट्ठियाँ भेजता है, पुलिस मदद और सुरक्षा देती है, library किताबें देती है और बस स्टॉप सफ़र देता है। इनका ख़र्च सबके पैसे से चलता है, इसलिए ये सबकी सेवा करती हैं।"
      }
     },
     {
@@ -732,73 +768,73 @@
      "items": [
       {
        "q": {
-        "en": "Where do people go when they are unwell?",
-        "hi": "बीमार होने पर लोग कहाँ जाते हैं?"
+        "en": "Which place lends books free to everyone?",
+        "hi": "कौन-सी जगह सबको मुफ़्त किताबें देती है?"
        },
        "options": [
         {
-         "en": "Bank",
+         "en": "The public library",
+         "hi": "सार्वजनिक पुस्तकालय"
+        },
+        {
+         "en": "The bank",
          "hi": "बैंक"
         },
         {
-         "en": "Bus station",
-         "hi": "बस अड्डा"
-        },
-        {
-         "en": "Hospital or health centre",
-         "hi": "अस्पताल या स्वास्थ्य केंद्र"
-        }
-       ],
-       "answer": 2,
-       "why": {
-        "en": "Doctors and nurses treat patients at a hospital or health centre.",
-        "hi": "अस्पताल या स्वास्थ्य केंद्र में डॉक्टर और नर्स मरीज़ों का इलाज करते हैं।"
-       },
-       "wrong": [
-        {
-         "en": "A bank keeps money; it does not treat illness.",
-         "hi": "बैंक पैसे रखता है; वह इलाज नहीं करता।"
-        },
-        {
-         "en": "A bus station helps us travel, but it is not for treatment.",
-         "hi": "बस अड्डा यात्रा में मदद करता है, इलाज नहीं करता।"
-        },
-        ""
-       ]
-      },
-      {
-       "q": {
-        "en": "What can you do to take care of a public place?",
-        "hi": "किसी सार्वजनिक स्थान की देखभाल के लिए तुम क्या कर सकते हो?"
-       },
-       "options": [
-        {
-         "en": "Keep it clean and not damage it",
-         "hi": "उसे साफ़ रखो और नुक़सान न पहुँचाओ"
-        },
-        {
-         "en": "Write on its walls",
-         "hi": "उसकी दीवारों पर लिख दो"
-        },
-        {
-         "en": "Leave litter after use",
-         "hi": "इस्तेमाल के बाद कचरा छोड़ दो"
+         "en": "The police station",
+         "hi": "पुलिस थाना"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Public places belong to all of us, so we all keep them clean and safe.",
-        "hi": "सार्वजनिक स्थान हम सबके हैं, इसलिए हम सब उन्हें साफ़ और सुरक्षित रखते हैं।"
+        "en": "A public library lends books to any reader.",
+        "hi": "public library हर पढ़ने वाले को किताबें देती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Writing on walls spoils a place that everyone uses.",
-         "hi": "दीवारों पर लिखने से सबके इस्तेमाल की जगह बिगड़ती है।"
+         "en": "A bank looks after money.",
+         "hi": "bank पैसे का काम करता है।"
         },
         {
-         "en": "Litter makes a place dirty and unhealthy for others.",
-         "hi": "कचरा जगह को गंदा और दूसरों के लिए अस्वास्थ्यकर बनाता है।"
+         "en": "A police station gives help and safety.",
+         "hi": "पुलिस थाना मदद और सुरक्षा देता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Who works at a hospital?",
+        "hi": "hospital में कौन काम करता है?"
+       },
+       "options": [
+        {
+         "en": "Doctors and nurses",
+         "hi": "डॉक्टर और नर्स"
+        },
+        {
+         "en": "Bank clerks",
+         "hi": "bank के कर्मचारी"
+        },
+        {
+         "en": "Postmen",
+         "hi": "डाकिए"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Doctors and nurses treat the people who come in.",
+        "hi": "डॉक्टर और नर्स आने वालों का इलाज करते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Bank clerks work at the bank.",
+         "hi": "bank के कर्मचारी bank में काम करते हैं।"
+        },
+        {
+         "en": "Postmen deliver letters.",
+         "hi": "डाकिए चिट्ठियाँ पहुँचाते हैं।"
         }
        ]
       }
@@ -807,8 +843,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Which public place is nearest to your home? Think how you would get there and what you would find.",
-      "hi": "तुम्हारे घर के सबसे पास कौन-सा सार्वजनिक स्थान है? सोचो कि वहाँ कैसे जाओगे और क्या मिलेगा।"
+      "en": "Name three public places near your home and say which service you used last.",
+      "hi": "अपने घर के पास तीन public place के नाम बताओ और ये कहो कि पिछली बार कौन-सी सेवा इस्तेमाल की।"
      }
     }
    ]
@@ -832,22 +868,22 @@
      "kind": "predict",
      "say": {
       "en": "Where is pocket money safest for the future?",
-      "hi": "भविष्य के लिए जेब-खर्च सबसे सुरक्षित कहाँ है?"
+      "hi": "भविष्य के लिए जेब-ख़र्च सबसे सुरक्षित कहाँ है?"
      },
      "options": [
       {
        "id": "bank",
-       "en": "In a piggy bank or a bank account",
-       "hi": "गुल्लक या बैंक खाते में"
+       "en": "In a bank account",
+       "hi": "bank खाते में"
       },
       {
        "id": "floor",
        "en": "Lying around the house",
-       "hi": "घर में इधर-उधर पड़ा हुआ"
+       "hi": "घर में इधर-उधर पड़ा"
       },
       {
        "id": "lose",
-       "en": "In a pocket that has a hole",
+       "en": "In a pocket with a hole",
        "hi": "फटी जेब में"
       }
      ],
@@ -859,14 +895,14 @@
      "expect": "answered:right",
      "say": {
       "en": "Tap each note and coin to count it, then type the total and press Answer.",
-      "hi": "हर नोट और सिक्के को छूकर गिनो, फिर कुल लिखो और उत्तर दबाओ।"
+      "hi": "हर नोट और सिक्के को छूकर गिनो, फिर कुल लिखो और Answer दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "To count money, start with the biggest notes and add the smaller notes and then the coins. Keep a running total. Saving a little each week in a piggy bank or a bank adds up, and a bank keeps your money safe for your future needs.",
-      "hi": "पैसे गिनने के लिए पहले बड़े नोट लो, फिर छोटे नोट और फिर सिक्के जोड़ो। साथ-साथ जोड़ते जाओ। गुल्लक या बैंक में हर हफ़्ते थोड़ा-थोड़ा बचाने से रकम बढ़ती है, और बैंक भविष्य की ज़रूरतों के लिए पैसे सुरक्षित रखता है।"
+      "en": "The coins and notes added up to the amount asked. Savings work the same way: a small amount put aside every week adds up to a big amount, and in a bank it is safe and earns a little interest.",
+      "hi": "सिक्के और नोट मिलकर माँगी गई रकम के बराबर हुए। savings भी ऐसे ही होती हैं: हर हफ़्ते थोड़ी रकम अलग रखो तो बड़ी रकम बन जाती है, और bank में वो सुरक्षित रहती है और थोड़ा interest भी कमाती है।"
      }
     },
     {
@@ -874,73 +910,73 @@
      "items": [
       {
        "q": {
-        "en": "What is ₹20 + ₹20 + ₹10 + ₹5?",
-        "hi": "₹20 + ₹20 + ₹10 + ₹5 कितना होता है?"
+        "en": "Ravi saves ₹10 a week. How much in 5 weeks?",
+        "hi": "रवि हफ़्ते में ₹10 बचाता है। 5 हफ़्तों में कितना?"
        },
        "options": [
         {
-         "en": "₹45",
-         "hi": "पैंतालीस रुपये (₹45)"
-        },
-        {
-         "en": "₹55",
-         "hi": "पचपन रुपये (₹55)"
+         "en": "₹40",
+         "hi": "₹40 रुपये"
         },
         {
          "en": "₹50",
-         "hi": "पचास रुपये (₹50)"
+         "hi": "₹50 रुपये"
+        },
+        {
+         "en": "₹60",
+         "hi": "₹60 रुपये"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "20 + 20 = 40, 40 + 10 = 50 and 50 + 5 = 55.",
-        "hi": "20 + 20 = 40, 40 + 10 = 50 और 50 + 5 = 55।"
+        "en": "5 × ₹10 = ₹50.",
+        "hi": "5 × ₹10 = ₹50।"
        },
        "wrong": [
         {
-         "en": "₹45 leaves out the ₹10 note.",
-         "hi": "₹45 में ₹10 का नोट छूट गया है।"
+         "en": "₹40 is four weeks of ₹10.",
+         "hi": "₹40 चार हफ़्तों के ₹10 हैं।"
         },
         "",
         {
-         "en": "₹50 leaves out the last ₹5 coin or note.",
-         "hi": "₹50 में आख़िरी ₹5 छूट गया है।"
+         "en": "₹60 is six weeks of ₹10.",
+         "hi": "₹60 छह हफ़्तों के ₹10 हैं।"
         }
        ]
       },
       {
        "q": {
-        "en": "Why do people keep money in a bank?",
-        "hi": "लोग बैंक में पैसे क्यों रखते हैं?"
+        "en": "Why is a bank better than a pocket for savings?",
+        "hi": "savings के लिए जेब से bank बेहतर क्यों है?"
        },
        "options": [
         {
-         "en": "The bank gives free gifts every day",
-         "hi": "बैंक रोज़ मुफ़्त उपहार देता है"
+         "en": "It is safe and the amount is recorded",
+         "hi": "वो सुरक्षित है और रकम दर्ज रहती है"
         },
         {
-         "en": "The money is safe and can be used for future needs",
-         "hi": "पैसे सुरक्षित रहते हैं और भविष्य की ज़रूरतों में काम आते हैं"
+         "en": "Notes become bigger",
+         "hi": "नोट बड़े हो जाते हैं"
         },
         {
-         "en": "The money can never be taken out",
-         "hi": "पैसे कभी निकाले नहीं जा सकते"
+         "en": "You cannot take it out",
+         "hi": "उसे निकाला नहीं जा सकता"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "A bank keeps money safe and helps us save for the future.",
-        "hi": "बैंक पैसे सुरक्षित रखता है और भविष्य के लिए बचत में मदद करता है।"
+        "en": "A bank keeps the money safe and records every rupee.",
+        "hi": "bank पैसा सुरक्षित रखता है और हर रुपया दर्ज करता है।"
        },
        "wrong": [
-        {
-         "en": "Banks do not give gifts every day. They keep our money safe.",
-         "hi": "बैंक रोज़ उपहार नहीं देते। वे हमारे पैसे सुरक्षित रखते हैं।"
-        },
         "",
         {
-         "en": "We can take our money out when we need it, with a form or an ATM.",
-         "hi": "ज़रूरत पड़ने पर हम पैसे निकाल सकते हैं, फ़ॉर्म या एटीएम से।"
+         "en": "Notes keep the same size.",
+         "hi": "नोट का आकार वही रहता है।"
+        },
+        {
+         "en": "You can take it out at the counter or the ATM.",
+         "hi": "तुम उसे काउंटर या ATM से निकाल सकते हो।"
         }
        ]
       }
@@ -949,8 +985,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Decide how much you could save each week. How much would you have after one month?",
-      "hi": "तय करो कि हर हफ़्ते तुम कितना बचा सकते हो। एक महीने बाद तुम्हारे पास कितना होगा?"
+      "en": "Make the same amount in a different way: use fewer notes and more coins. Then count again.",
+      "hi": "वही रकम दूसरे तरीक़े से बनाओ: कम नोट और ज़्यादा सिक्के। फिर दोबारा गिनो।"
      }
     }
    ]
@@ -961,7 +997,7 @@
    "template": "match",
    "title": {
     "en": "Directions on a map",
-    "hi": "नक्शे पर दिशाएँ"
+    "hi": "map पर दिशाएँ"
    },
    "minutes": 5,
    "level": "core",
@@ -976,26 +1012,26 @@
       },
       "right": {
        "en": "Top of the map",
-       "hi": "नक्शे का ऊपर"
+       "hi": "नक्शे के ऊपर"
       },
       "why": {
        "en": "On a map, north is drawn at the top.",
-       "hi": "नक्शे में उत्तर ऊपर की ओर बनाया जाता है।"
+       "hi": "map पर north ऊपर बनाया जाता है।"
       }
      },
      {
       "id": "east",
       "left": {
-       "en": "East (the Sun rises here)",
-       "hi": "पूर्व (यहाँ सूर्य उगता है)"
+       "en": "East, where the Sun rises",
+       "hi": "पूर्व, जहाँ सूरज उगता है"
       },
       "right": {
        "en": "Right side of the map",
-       "hi": "नक्शे की दाईं ओर"
+       "hi": "नक्शे की दाईं तरफ़"
       },
       "why": {
-       "en": "East is on the right side when north is at the top.",
-       "hi": "जब उत्तर ऊपर हो तो पूर्व दाईं ओर होता है।"
+       "en": "With north at the top, east is on the right.",
+       "hi": "north ऊपर हो तो east दाईं तरफ़ होता है।"
       }
      },
      {
@@ -1006,26 +1042,26 @@
       },
       "right": {
        "en": "Bottom of the map",
-       "hi": "नक्शे का नीचे"
+       "hi": "नक्शे के नीचे"
       },
       "why": {
-       "en": "South is the opposite of north, so it is at the bottom.",
-       "hi": "दक्षिण उत्तर के सामने है, इसलिए नीचे होता है।"
+       "en": "South is opposite north, so it is at the bottom.",
+       "hi": "south north के सामने है, इसलिए नीचे होता है।"
       }
      },
      {
       "id": "west",
       "left": {
-       "en": "West (the Sun sets here)",
-       "hi": "पश्चिम (यहाँ सूर्य डूबता है)"
+       "en": "West, where the Sun sets",
+       "hi": "पश्चिम, जहाँ सूरज डूबता है"
       },
       "right": {
        "en": "Left side of the map",
-       "hi": "नक्शे की बाईं ओर"
+       "hi": "नक्शे की बाईं तरफ़"
       },
       "why": {
-       "en": "West is opposite of east, so it is on the left side.",
-       "hi": "पश्चिम पूर्व के सामने है, इसलिए बाईं ओर होता है।"
+       "en": "With north at the top, west is on the left.",
+       "hi": "north ऊपर हो तो west बाईं तरफ़ होता है।"
       }
      }
     ]
@@ -1036,42 +1072,42 @@
      "target": "left:east",
      "expect": "matched:east",
      "say": {
-      "en": "Match East with its place on the map.",
-      "hi": "पूर्व को नक्शे पर उसकी जगह से मिलाओ।"
+      "en": "Tap east, then tap the side of the map where it lies.",
+      "hi": "east छुओ, फिर map की वो तरफ़ छुओ जहाँ वो होता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In the morning you face the rising Sun. Which direction are you facing?",
-      "hi": "सुबह तुम उगते सूर्य की ओर मुँह करके खड़े हो। तुम किस दिशा में देख रहे हो?"
+      "en": "The sun rises in the east. Which side of a map is that?",
+      "hi": "सूरज east में उगता है। map पर वो कौन-सी तरफ़ है?"
      },
      "options": [
       {
-       "id": "east",
-       "en": "East",
-       "hi": "पूर्व"
+       "id": "right",
+       "en": "The right side",
+       "hi": "दाईं तरफ़"
       },
       {
-       "id": "west",
-       "en": "West",
-       "hi": "पश्चिम"
+       "id": "top",
+       "en": "The top",
+       "hi": "ऊपर"
       },
       {
-       "id": "north",
-       "en": "North",
-       "hi": "उत्तर"
+       "id": "left",
+       "en": "The left side",
+       "hi": "बाईं तरफ़"
       }
      ],
-     "answer": "east"
+     "answer": "right"
     },
     {
      "kind": "do",
      "target": "left:north",
      "expect": "matched:north",
      "say": {
-      "en": "Match North.",
-      "hi": "उत्तर को मिलाओ।"
+      "en": "Now match north with its side of the map.",
+      "hi": "अब north को map की उसकी तरफ़ से मिलाओ।"
      }
     },
     {
@@ -1079,15 +1115,15 @@
      "target": "check",
      "expect": "all-matched",
      "say": {
-      "en": "Match South and West, then press Check.",
-      "hi": "दक्षिण और पश्चिम मिलाओ, फिर जाँचो दबाओ।"
+      "en": "Match south and west too, then press Check.",
+      "hi": "south और west भी मिलाओ, फिर Check दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Mapmakers keep the same rule: north is at the top, south at the bottom, east on the right and west on the left. You can find east by looking at the rising Sun, and then the other directions follow.",
-      "hi": "नक्शा बनाने वाले एक ही नियम रखते हैं: उत्तर ऊपर, दक्षिण नीचे, पूर्व दाईं ओर और पश्चिम बाईं ओर। उगते सूर्य को देखकर पूर्व मिल जाता है और फिर बाक़ी दिशाएँ अपने आप समझ आ जाती हैं।"
+      "en": "उत्तर ऊपर, दक्षिण नीचे, east on the right and west on the left. The rising sun shows the east, so once you face it you can find every other direction.",
+      "hi": "north ऊपर, south नीचे, east दाएँ और west बाएँ। उगता सूरज east बता देता है, इसलिए उसकी तरफ़ मुँह करके बाकी सारी दिशाएँ ढूँढ सकते हो।"
      }
     },
     {
@@ -1095,44 +1131,44 @@
      "items": [
       {
        "q": {
-        "en": "If your school is to the east of your house, where do you draw it on the map?",
-        "hi": "अगर तुम्हारा स्कूल घर के पूर्व में है, तो नक्शे में उसे कहाँ बनाओगे?"
+        "en": "Which direction is at the top of a map?",
+        "hi": "map पर ऊपर कौन-सी direction है?"
        },
        "options": [
         {
-         "en": "On the left",
-         "hi": "बाईं ओर"
+         "en": "North",
+         "hi": "उत्तर"
         },
         {
-         "en": "At the bottom",
-         "hi": "नीचे"
+         "en": "South",
+         "hi": "दक्षिण"
         },
         {
-         "en": "On the right",
-         "hi": "दाईं ओर"
+         "en": "East",
+         "hi": "पूर्व"
         }
        ],
-       "answer": 2,
+       "answer": 0,
        "why": {
-        "en": "East is on the right of the map.",
-        "hi": "पूर्व नक्शे की दाईं ओर होता है।"
+        "en": "Maps are drawn with north at the top.",
+        "hi": "map north ऊपर रखकर बनाए जाते हैं।"
        },
        "wrong": [
+        "",
         {
-         "en": "The left side is west, not east.",
-         "hi": "बाईं ओर पश्चिम होता है, पूर्व नहीं।"
+         "en": "South is at the bottom.",
+         "hi": "south नीचे होता है।"
         },
         {
-         "en": "The bottom is south.",
-         "hi": "नीचे दक्षिण होता है।"
-        },
-        ""
+         "en": "East is on the right.",
+         "hi": "east दाईं तरफ़ होता है।"
+        }
        ]
       },
       {
        "q": {
-        "en": "You stand facing the rising Sun. In which direction is your back?",
-        "hi": "तुम उगते सूर्य की ओर मुँह करके खड़े हो। तुम्हारी पीठ किस दिशा में है?"
+        "en": "You face the rising sun. What is behind you?",
+        "hi": "तुम उगते सूरज की तरफ़ मुँह करके खड़े हो। पीछे क्या है?"
        },
        "options": [
         {
@@ -1150,18 +1186,18 @@
        ],
        "answer": 0,
        "why": {
-        "en": "Your back is opposite to east, which is west.",
-        "hi": "तुम्हारी पीठ पूर्व के सामने की ओर यानी पश्चिम में है।"
+        "en": "West is opposite the rising sun, so it is behind you.",
+        "hi": "west उगते सूरज के उलट है, इसलिए पीछे है।"
        },
        "wrong": [
         "",
         {
-         "en": "East is in front of you, not behind.",
-         "hi": "पूर्व तुम्हारे सामने है, पीछे नहीं।"
+         "en": "East is in front of you.",
+         "hi": "east सामने है।"
         },
         {
-         "en": "North is on your left side, not behind you.",
-         "hi": "उत्तर तुम्हारी बाईं ओर है, पीछे नहीं।"
+         "en": "North is on your left.",
+         "hi": "north बाईं तरफ़ है।"
         }
        ]
       }
@@ -1170,8 +1206,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Draw a small map of your route from home to school. Mark north at the top and write one place in each direction.",
-      "hi": "घर से स्कूल तक के रास्ते का छोटा नक्शा बनाओ। उत्तर ऊपर रखो और हर दिशा में एक स्थान लिखो।"
+      "en": "Draw a small map of your street with north at the top. Mark your home and one landmark.",
+      "hi": "अपनी गली का छोटा map बनाओ जिसमें north ऊपर हो। अपना घर और एक landmark बनाओ।"
      }
     }
    ]

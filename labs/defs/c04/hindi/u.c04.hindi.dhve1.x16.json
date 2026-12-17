@@ -1,287 +1,440 @@
 {
-  "chapter_key": "u.c04.hindi.dhve1.x16",
-  "class": 4,
-  "subject_id": "hindi",
-  "title": "Jalebi (जलेबी)",
-  "source": "https://ncert.nic.in/textbook.php?dhve1=0-13",
-  "topics": [
+ "chapter_key": "u.c04.hindi.dhve1.x16",
+ "class": 4,
+ "subject_id": "hindi",
+ "title": "Jalebi (जलेबी)",
+ "source": "https://ncert.nic.in/textbook.php?dhve1=0-13",
+ "topics": [
+  {
+   "n": "1",
+   "title": "Poem: hot jalebis for sale",
+   "labs": [
+    "c04-hindi-dhve1-x16-maze"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": "Words of the sweet shop",
+   "labs": [
+    "c04-hindi-dhve1-x16-words"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": "Tannu's question and the seller's talk",
+   "labs": [],
+   "why_no_lab": "Talking about sweets made at home and asking family questions is a class conversation, not a screen task."
+  }
+ ],
+ "labs": [
+  {
+   "id": "c04-hindi-dhve1-x16-maze",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "The jalebi's journey in order",
+    "hi": "जलेबी का सफ़र क्रम में"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "pan",
+      "text": {
+       "en": "The batter goes into the hot kadhahi",
+       "hi": "घोल गरम कड़ाही में जाता है"
+      }
+     },
+     {
+      "id": "twist",
+      "text": {
+       "en": "It comes out twisted inside and round outside",
+       "hi": "वह अंदर से टेढ़ी-मेढ़ी और बाहर से गोल-गोल निकलती है"
+      }
+     },
+     {
+      "id": "crisp",
+      "text": {
+       "en": "It turns crisp in the hot oil",
+       "hi": "वह गरम तेल में कुरकुरी हो जाती है"
+      }
+     },
+     {
+      "id": "syrup",
+      "text": {
+       "en": "It dips in the sweet chashni and turns lovely",
+       "hi": "वह मीठी चाशनी में डूबकर मनभावन हो जाती है"
+      }
+     },
+     {
+      "id": "sell",
+      "text": {
+       "en": "Chandu chacha sells it, calling out the price",
+       "hi": "चंदू चाचा दाम पुकारते हुए उसे बेचते हैं"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "1",
-      "title": "Maze: following number names in order",
-      "labs": [
-        "c04-hindi-dhve1-x16-maze"
-      ],
-      "why_no_lab": null
-    }
-  ],
-  "labs": [
+     "kind": "do",
+     "target": "item:pan",
+     "expect": "placed:pan",
+     "say": {
+      "en": "Tap the card that happens FIRST, then tap place 1.",
+      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर जगह 1 छुओ।"
+     }
+    },
     {
-      "id": "c04-hindi-dhve1-x16-maze",
-      "topic": "1",
-      "template": "sequence",
-      "title": {
-        "en": "Jalebi maze: number names in order",
-        "hi": "जलेबी भूल-भुलैया: संख्या-नाम क्रम में"
+     "kind": "predict",
+     "say": {
+      "en": "Guess: which card comes LAST?",
+      "hi": "अनुमान लगाओ: सबसे अंत में कौन-सा कार्ड आएगा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "Chandu chacha sells it, calling out the price",
+       "hi": "चंदू चाचा दाम पुकारते हुए उसे बेचते हैं"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "n5",
-            "text": {
-              "en": "Five (paanch)",
-              "hi": "पाँच"
-            }
-          },
-          {
-            "id": "n6",
-            "text": {
-              "en": "Six (chhah)",
-              "hi": "छह"
-            }
-          },
-          {
-            "id": "n7",
-            "text": {
-              "en": "Seven (saat)",
-              "hi": "सात"
-            }
-          },
-          {
-            "id": "n8",
-            "text": {
-              "en": "Eight (aath)",
-              "hi": "आठ"
-            }
-          },
-          {
-            "id": "n9",
-            "text": {
-              "en": "Nine (nau)",
-              "hi": "नौ"
-            }
-          },
-          {
-            "id": "n10",
-            "text": {
-              "en": "Ten (das)",
-              "hi": "दस"
-            }
-          },
-          {
-            "id": "n11",
-            "text": {
-              "en": "Eleven (gyaarah)",
-              "hi": "ग्यारह"
-            }
-          },
-          {
-            "id": "n12",
-            "text": {
-              "en": "Twelve (baarah)",
-              "hi": "बारह"
-            }
-          }
-        ]
+      {
+       "id": "b",
+       "en": "The batter goes into the hot kadhahi",
+       "hi": "घोल गरम कड़ाही में जाता है"
       },
-      "steps": [
+      {
+       "id": "c",
+       "en": "It turns crisp in the hot oil",
+       "hi": "वह गरम तेल में कुरकुरी हो जाती है"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "item:sell",
+     "expect": "placed:sell",
+     "say": {
+      "en": "Now put the LAST card in the last place.",
+      "hi": "अब सबसे अंतिम कार्ड को आखिरी जगह पर रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "ordered",
+     "say": {
+      "en": "Fill all the places in order, then press Check.",
+      "hi": "सारी जगहें क्रम से भरो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem follows one sweet: the batter goes into the hot kadhahi, comes out twisted inside and round outside, turns crisp, dips in sweet chashni and is sold hot.",
+      "hi": "कविता एक मिठाई का सफ़र दिखाती है: घोल गरम कड़ाही में जाता है, अंदर से टेढ़ी और बाहर से गोल निकलता है, कुरकुरा होता है, मीठी चाशनी में डूबता है और गरम बिकता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which card comes right after the batter goes into the hot kadhahi?",
+        "hi": "घोल गरम कड़ाही में जाने के ठीक बाद कौन-सा कार्ड आता है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "item:n5",
-          "expect": "placed:n5",
-          "say": {
-            "en": "Tap the card that happens FIRST, then tap place 1.",
-            "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर जगह 1 छुओ।"
-          }
+         "en": "It turns crisp in the hot oil",
+         "hi": "वह गरम तेल में कुरकुरी हो जाती है"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "Guess: which card comes LAST?",
-            "hi": "अनुमान लगाओ: सबसे अंत में कौन-सा कार्ड आएगा?"
-          },
-          "options": [
-            {
-              "id": "a",
-              "en": "Twelve (baarah)",
-              "hi": "बारह"
-            },
-            {
-              "id": "b",
-              "en": "Six (chhah)",
-              "hi": "छह"
-            },
-            {
-              "id": "c",
-              "en": "Nine (nau)",
-              "hi": "नौ"
-            }
-          ],
-          "answer": "a"
+         "en": "It comes out twisted inside and round outside",
+         "hi": "वह अंदर से टेढ़ी-मेढ़ी और बाहर से गोल-गोल निकलती है"
         },
         {
-          "kind": "do",
-          "target": "item:n12",
-          "expect": "placed:n12",
-          "say": {
-            "en": "Now put the LAST card in the last place.",
-            "hi": "अब सबसे अंतिम कार्ड को आखिरी जगह पर रखो।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Fill all the places in order, then press Check.",
-            "hi": "सारी जगहें क्रम से भरो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The jalebi maze is solved by following the number names in order, one step after another. When you know the order of the number words, you can find your way out of the jalebi.",
-            "hi": "जलेबी की भूल-भुलैया संख्या-नामों को क्रम से, एक के बाद एक, चलने से हल होती है। संख्या-शब्दों का क्रम जानो तो जलेबी से बाहर निकलने का रास्ता मिल जाता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which card comes right after: 'Five (paanch)'?",
-                "hi": "'पाँच' के ठीक बाद कौन-सा कार्ड आता है?"
-              },
-              "options": [
-                {
-                  "en": "Seven (saat)",
-                  "hi": "सात"
-                },
-                {
-                  "en": "Eight (aath)",
-                  "hi": "आठ"
-                },
-                {
-                  "en": "Six (chhah)",
-                  "hi": "छह"
-                }
-              ],
-              "answer": 2,
-              "why": {
-                "en": "After step 1 comes step 2: Six (chhah)",
-                "hi": "क्रम 1 के बाद क्रम 2 आता है: छह"
-              },
-              "wrong": [
-                {
-                  "en": "That is step 3, not the step right after step 1.",
-                  "hi": "यह तो क्रम में 3 नंबर पर आता है, 1 के ठीक बाद नहीं।"
-                },
-                {
-                  "en": "That is step 4, not the step right after step 1.",
-                  "hi": "यह तो क्रम में 4 नंबर पर आता है, 1 के ठीक बाद नहीं।"
-                },
-                ""
-              ]
-            },
-            {
-              "q": {
-                "en": "Which card comes right after: 'Eight (aath)'?",
-                "hi": "'आठ' के ठीक बाद कौन-सा कार्ड आता है?"
-              },
-              "options": [
-                {
-                  "en": "Five (paanch)",
-                  "hi": "पाँच"
-                },
-                {
-                  "en": "Nine (nau)",
-                  "hi": "नौ"
-                },
-                {
-                  "en": "Six (chhah)",
-                  "hi": "छह"
-                }
-              ],
-              "answer": 1,
-              "why": {
-                "en": "After step 4 comes step 5: Nine (nau)",
-                "hi": "क्रम 4 के बाद क्रम 5 आता है: नौ"
-              },
-              "wrong": [
-                {
-                  "en": "That is step 1, not the step right after step 4.",
-                  "hi": "यह तो क्रम में 1 नंबर पर आता है, 4 के ठीक बाद नहीं।"
-                },
-                "",
-                {
-                  "en": "That is step 2, not the step right after step 4.",
-                  "hi": "यह तो क्रम में 2 नंबर पर आता है, 4 के ठीक बाद नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Count aloud in Hindi from एक to पंद्रह and then backwards.",
-            "hi": "हिंदी में एक से पंद्रह तक ज़ोर से गिनो और फिर उलटा गिनो।"
-          }
+         "en": "It dips in the sweet chashni and turns lovely",
+         "hi": "वह मीठी चाशनी में डूबकर मनभावन हो जाती है"
         }
-      ]
+       ],
+       "answer": 1,
+       "why": {
+        "en": "After the pan comes the shape: twisted inside, round outside.",
+        "hi": "कड़ाही के बाद आकार आता है: अंदर टेढ़ी, बाहर गोल।"
+       },
+       "wrong": [
+        {
+         "en": "Becoming crisp comes after the shape.",
+         "hi": "कुरकुरी होना आकार के बाद आता है।"
+        },
+        "",
+        {
+         "en": "The syrup is the last step but one.",
+         "hi": "चाशनी अंत से पहले का क्रम है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What happens to the jalebi at the very end?",
+        "hi": "सबसे अंत में जलेबी के साथ क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "Chandu chacha sells it, calling out the price",
+         "hi": "चंदू चाचा दाम पुकारते हुए उसे बेचते हैं"
+        },
+        {
+         "en": "The batter goes into the hot kadhahi",
+         "hi": "घोल गरम कड़ाही में जाता है"
+        },
+        {
+         "en": "It dips in the sweet chashni",
+         "hi": "वह मीठी चाशनी में डूबती है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The poem ends with the sweets selling and selling.",
+        "hi": "कविता मिठाइयों के बिकते जाने पर ख़त्म होती है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That is the first step.",
+         "hi": "वह पहला क्रम है।"
+        },
+        {
+         "en": "The syrup comes before selling.",
+         "hi": "चाशनी बिकने से पहले आती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say the five steps aloud in order, using the words kadhahi and chashni.",
+      "hi": "पाँचों क्रम कड़ाही और चाशनी शब्दों के साथ ऊँची आवाज़ में बोलो।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c04-hindi-dhve1-x16-words",
+   "topic": "2",
+   "template": "reader",
+   "title": {
+    "en": "Words of the sweet shop",
+    "hi": "मिठाई की दुकान के शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "vocab",
+    "lang": "hi",
+    "passage": {
+     "title": {
+      "en": "Hot jalebi",
+      "hi": "गरम जलेबी"
+     },
+     "lines": [
+      "चंदू चाचा गरमागरम जलेबी बेच रहे हैं।",
+      "कड़ाही में जलेबी कड़क हो जाती है।",
+      "फिर वह चाशनी में डूब जाती है।",
+      "चाशनी से जलेबी मीठी और मनभावन हो जाती है।",
+      "एक पाव बीस में ले लो।"
+     ]
+    },
+    "words": [
+     {
+      "w": "गरमागरम",
+      "meaning": {
+       "en": "Very hot",
+       "hi": "बहुत गरम"
+      }
+     },
+     {
+      "w": "कड़ाही",
+      "meaning": {
+       "en": "A deep pan for frying",
+       "hi": "तलने का गहरा बर्तन"
+      }
+     },
+     {
+      "w": "चाशनी",
+      "meaning": {
+       "en": "Thick sweet syrup",
+       "hi": "गाढ़ी मीठी चाशनी"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "DIA",
-      "topic": "1",
-      "use": "Opens the item",
-      "shows": "A big round jalebi spiral shape drawn as a clean maze with a start and an end, plain background and no numbers",
-      "view": "Flat front, square",
-      "right": "Clear path of one lane width, golden-orange colours",
-      "avoid": "Any text or numbers"
+     "kind": "do",
+     "target": "word:गरमागरम",
+     "expect": "found:गरमागरम",
+     "say": {
+      "en": "Tap the word गरमागरम in the passage.",
+      "hi": "पाठ में गरमागरम शब्द छुओ।"
+     }
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Reader",
-      "shows": "A plate of fresh jalebi, on transparent background",
-      "view": "Three-quarter view",
-      "right": "Golden crispy spirals with syrup shine",
-      "avoid": "Brand mark"
+     "kind": "predict",
+     "say": {
+      "en": "Before you go on: what is a कड़ाही?",
+      "hi": "आगे बढ़ने से पहले: कड़ाही क्या है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "A deep pan for frying",
+       "hi": "तलने का गहरा बर्तन"
+      },
+      {
+       "id": "b",
+       "en": "A sweet syrup",
+       "hi": "मीठी चाशनी"
+      },
+      {
+       "id": "c",
+       "en": "A paper bag",
+       "hi": "काग़ज़ का थैला"
+      }
+     ],
+     "answer": "a"
     },
     {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Reader",
-      "shows": "A halwai frying jalebi in a wide iron pan, only hands and pan in frame",
-      "view": "Close, from the side",
-      "right": "Real spiral batter, hot oil, safe distance",
-      "avoid": "Face of halwai"
+     "kind": "do",
+     "target": "word:कड़ाही",
+     "expect": "found:कड़ाही",
+     "say": {
+      "en": "Now find कड़ाही in the passage.",
+      "hi": "अब पाठ में कड़ाही ढूँढो।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Reader",
-      "shows": "A child's hands tracing a path with a finger on a printed maze on paper, face out of frame",
-      "view": "Top-down, close",
-      "right": "Clear maze lines and a pencil",
-      "avoid": "Face visible"
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the words.",
+      "hi": "शब्दों का सवाल का जवाब दो।"
+     }
     },
     {
-      "n": 5,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sequence card: number tiles",
-      "shows": "Eight plain wooden number tiles with a blank face, in a row",
-      "view": "Top view",
-      "right": "Natural wood, clean surface for the app to print numbers",
-      "avoid": "Printed numbers"
+     "kind": "explain",
+     "say": {
+      "en": "Garamagaram is very hot, kadhahi is the deep pan, and chashni is the thick sweet syrup.",
+      "hi": "गरमागरम बहुत गरम है, कड़ाही गहरा बर्तन है, और चाशनी गाढ़ी मीठी चाशनी है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word means a deep pan for frying?",
+        "hi": "कौन-सा शब्द तलने के गहरे बर्तन के लिए है?"
+       },
+       "options": [
+        {
+         "en": "कड़ाही",
+         "hi": "कड़ाही"
+        },
+        {
+         "en": "चाशनी",
+         "hi": "चाशनी"
+        },
+        {
+         "en": "गरमागरम",
+         "hi": "गरमागरम"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A कड़ाही is the pan.",
+        "hi": "कड़ाही बर्तन है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "चाशनी is the syrup.",
+         "hi": "चाशनी चाशनी है।"
+        },
+        {
+         "en": "गरमागरम means very hot.",
+         "hi": "गरमागरम का अर्थ बहुत गरम है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Say one sentence with the word चाशनी.",
+      "hi": "चाशनी शब्द से एक वाक्य बोलो।"
+     }
     }
-  ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "DIA",
+   "topic": "1",
+   "use": "Opens the item",
+   "shows": "A big round jalebi spiral shape drawn as a clean maze with a start and an end, plain background and no numbers",
+   "view": "Flat front, square",
+   "right": "Clear path of one lane width, golden-orange colours",
+   "avoid": "Any text or numbers"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Reader",
+   "shows": "A plate of fresh jalebi, on transparent background",
+   "view": "Three-quarter view",
+   "right": "Golden crispy spirals with syrup shine",
+   "avoid": "Brand mark"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Reader",
+   "shows": "A halwai frying jalebi in a wide iron pan, only hands and pan in frame",
+   "view": "Close, from the side",
+   "right": "Real spiral batter, hot oil, safe distance",
+   "avoid": "Face of halwai"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Reader",
+   "shows": "A child's hands tracing a path with a finger on a printed maze on paper, face out of frame",
+   "view": "Top-down, close",
+   "right": "Clear maze lines and a pencil",
+   "avoid": "Face visible"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sequence card: number tiles",
+   "shows": "Eight plain wooden number tiles with a blank face, in a row",
+   "view": "Top view",
+   "right": "Natural wood, clean surface for the app to print numbers",
+   "avoid": "Printed numbers"
+  }
+ ]
 }

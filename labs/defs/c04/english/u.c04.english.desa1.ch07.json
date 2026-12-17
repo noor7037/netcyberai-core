@@ -16,8 +16,10 @@
   {
    "n": "7.2",
    "title": "Rhyming words and double letters",
-   "labs": [],
-   "why_no_lab": "Rhymes and spelling are practised aloud and in the notebook."
+   "labs": [
+    "c04-english-desa1-ch07-double-letters"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "7.3",
@@ -31,8 +33,10 @@
   {
    "n": "7.4",
    "title": "Paralympic Games",
-   "labs": [],
-   "why_no_lab": "Research task: finding out and sharing in class."
+   "labs": [
+    "c04-english-desa1-ch07-word-meanings"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -560,6 +564,414 @@
      "say": {
       "en": "Say five nouns you can see in your room right now.",
       "hi": "अपने कमरे में अभी दिख रही पाँच संज्ञाएँ बोलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch07-double-letters",
+   "topic": "7.2",
+   "template": "sort",
+   "title": {
+    "en": "Words with double letters",
+    "hi": "दो बार आने वाले अक्षरों वाले शब्द"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "dbl",
+      "label": {
+       "en": "has a double letter",
+       "hi": "जिसमें अक्षर दो बार आया है"
+      }
+     },
+     {
+      "id": "single",
+      "label": {
+       "en": "no double letter",
+       "hi": "जिसमें दो बार नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "village",
+      "text": {
+       "en": "village",
+       "hi": "village, यानी गाँव"
+      },
+      "bin": "dbl",
+      "why": {
+       "en": "Village has ll in it.",
+       "hi": "village में ll है।"
+      }
+     },
+     {
+      "id": "rabbit",
+      "text": {
+       "en": "rabbit",
+       "hi": "rabbit, यानी खरगोश"
+      },
+      "bin": "dbl",
+      "why": {
+       "en": "Rabbit has bb in it.",
+       "hi": "rabbit में bb है।"
+      }
+     },
+     {
+      "id": "carrot",
+      "text": {
+       "en": "carrot",
+       "hi": "carrot, यानी गाजर"
+      },
+      "bin": "dbl",
+      "why": {
+       "en": "Carrot has rr in it.",
+       "hi": "carrot में rr है।"
+      }
+     },
+     {
+      "id": "tennis",
+      "text": {
+       "en": "tennis",
+       "hi": "tennis, यानी टेनिस"
+      },
+      "bin": "dbl",
+      "why": {
+       "en": "Tennis has nn in it.",
+       "hi": "tennis में nn है।"
+      }
+     },
+     {
+      "id": "hockey",
+      "text": {
+       "en": "hockey",
+       "hi": "hockey, यानी हॉकी"
+      },
+      "bin": "single",
+      "why": {
+       "en": "Every letter comes once.",
+       "hi": "हर अक्षर एक बार आया है।"
+      }
+     },
+     {
+      "id": "skates",
+      "text": {
+       "en": "skates",
+       "hi": "skates, यानी स्केट्स"
+      },
+      "bin": "single",
+      "why": {
+       "en": "No letter is repeated.",
+       "hi": "कोई अक्षर दोहराया नहीं गया।"
+      }
+     },
+     {
+      "id": "guitar",
+      "text": {
+       "en": "guitar",
+       "hi": "guitar, यानी गिटार"
+      },
+      "bin": "single",
+      "why": {
+       "en": "No letter is doubled.",
+       "hi": "कोई अक्षर दो बार नहीं है।"
+      }
+     },
+     {
+      "id": "rhythm",
+      "text": {
+       "en": "rhythm",
+       "hi": "rhythm, यानी लय"
+      },
+      "bin": "single",
+      "why": {
+       "en": "Each letter appears once.",
+       "hi": "हर अक्षर एक बार आया है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:village",
+     "expect": "placed:village",
+     "say": {
+      "en": "Pick 'village' and put it under double letter.",
+      "hi": "'village' उठाओ और double letter के नीचे रखो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'rabbit' have a double letter?",
+      "hi": "क्या 'rabbit' में कोई अक्षर दो बार है?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "yes, bb",
+       "hi": "हाँ, bb"
+      },
+      {
+       "id": "no",
+       "en": "no",
+       "hi": "नहीं"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "card:rabbit",
+     "expect": "placed:rabbit",
+     "say": {
+      "en": "Now put 'rabbit' in its place.",
+      "hi": "अब 'rabbit' उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A double letter is one letter written twice in a row: ll in village, bb in rabbit, rr in carrot, nn in tennis.",
+      "hi": "double letter वो अक्षर है जो लगातार दो बार लिखा जाए: village में ll, rabbit में bb, carrot में rr, tennis में nn।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word has a double letter?",
+        "hi": "किस शब्द में अक्षर दो बार आया है?"
+       },
+       "options": [
+        {
+         "en": "carrot",
+         "hi": "carrot, यानी गाजर"
+        },
+        {
+         "en": "guitar",
+         "hi": "guitar, यानी गिटार"
+        },
+        {
+         "en": "hockey",
+         "hi": "hockey, यानी हॉकी"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Carrot has rr.",
+        "hi": "carrot में rr है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Guitar has no double letter.",
+         "hi": "guitar में दोहरा अक्षर नहीं।"
+        },
+        {
+         "en": "Hockey has no double letter.",
+         "hi": "hockey में दोहरा अक्षर नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest, then find three things in your kitchen with double letters.",
+      "hi": "बाकी छाँटो, फिर रसोई में तीन चीज़ें ढूँढ़ो जिनके नाम में दोहरा अक्षर हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c04-english-desa1-ch07-word-meanings",
+   "topic": "7.4",
+   "template": "match",
+   "title": {
+    "en": "What the words mean",
+    "hi": "शब्दों का मतलब"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "brave",
+      "left": {
+       "en": "brave",
+       "hi": "brave, यानी बहादुर"
+      },
+      "right": {
+       "en": "courageous and bold",
+       "hi": "हिम्मत वाला और निडर"
+      },
+      "why": {
+       "en": "A brave person is not stopped by fear.",
+       "hi": "बहादुर इंसान डर से रुकता नहीं।"
+      }
+     },
+     {
+      "id": "rocky",
+      "left": {
+       "en": "rocky",
+       "hi": "rocky, यानी पथरीला"
+      },
+      "right": {
+       "en": "uneven or full of difficulties",
+       "hi": "ऊबड़-खाबड़ या मुश्किलों भरा"
+      },
+      "why": {
+       "en": "A rocky ground is rough to play on.",
+       "hi": "पथरीली ज़मीन पर खेलना कठिन है।"
+      }
+     },
+     {
+      "id": "mistakes",
+      "left": {
+       "en": "mistakes",
+       "hi": "mistakes, यानी ग़लतियाँ"
+      },
+      "right": {
+       "en": "errors or things done incorrectly",
+       "hi": "ग़लतियाँ या ग़लत किए काम"
+      },
+      "why": {
+       "en": "A mistake is something done wrong.",
+       "hi": "mistake वो है जो ग़लत किया गया।"
+      }
+     },
+     {
+      "id": "proudly",
+      "left": {
+       "en": "proudly",
+       "hi": "proudly, यानी गर्व से"
+      },
+      "right": {
+       "en": "feeling happy about something you did well",
+       "hi": "अच्छा काम करके ख़ुश होना"
+      },
+      "why": {
+       "en": "Proudly tells how someone feels about good work.",
+       "hi": "proudly बताता है अच्छे काम पर कैसा लगता है।"
+      }
+     },
+     {
+      "id": "delightful",
+      "left": {
+       "en": "delightful",
+       "hi": "delightful, यानी बहुत सुहावना"
+      },
+      "right": {
+       "en": "very pleasing or enjoyable",
+       "hi": "बहुत अच्छा लगने वाला"
+      },
+      "why": {
+       "en": "Delightful means full of delight.",
+       "hi": "delightful का मतलब ख़ुशी से भरा।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:brave",
+     "expect": "matched:brave",
+     "say": {
+      "en": "Tap 'brave', then tap what it means.",
+      "hi": "'brave' दबाओ, फिर उसका मतलब दबाओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does 'rocky' mean smooth?",
+      "hi": "क्या 'rocky' का मतलब चिकना है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "no, it means uneven",
+       "hi": "नहीं, ऊबड़-खाबड़"
+      },
+      {
+       "id": "yes",
+       "en": "yes, smooth",
+       "hi": "हाँ, चिकना"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "left:rocky",
+     "expect": "matched:rocky",
+     "say": {
+      "en": "Now match 'rocky'.",
+      "hi": "अब 'rocky' मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "These five words come from the poem and its exercises. Each one names a feeling or a kind of ground or a wrong action.",
+      "hi": "ये पाँच शब्द कविता और उसके अभ्यास से हैं। हर एक भावना, ज़मीन का तरीक़ा या ग़लत काम बताता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does 'proudly' mean?",
+        "hi": "'proudly' का मतलब क्या है?"
+       },
+       "options": [
+        {
+         "en": "feeling happy about something you did well",
+         "hi": "अच्छा काम करके ख़ुश होना"
+        },
+        {
+         "en": "feeling sleepy",
+         "hi": "नींद आना"
+        },
+        {
+         "en": "feeling angry",
+         "hi": "गुस्सा आना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Pride here is the good feeling after good work.",
+        "hi": "यहाँ गर्व अच्छे काम के बाद की अच्छी भावना है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Sleepiness is a different word.",
+         "hi": "नींद अलग शब्द है।"
+        },
+        {
+         "en": "Anger is not pride.",
+         "hi": "गुस्सा गर्व नहीं है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Match the rest, then say one sentence about a Paralympic athlete using two of these words.",
+      "hi": "बाकी मिलाओ, फिर इनमें से दो शब्द लेकर Paralympic खिलाड़ी के बारे में एक वाक्य बोलो।"
      }
     }
    ]
