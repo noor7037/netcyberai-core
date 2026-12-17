@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { newAuthClient } from './supabase';
-import { bumpTokenVersion, emailForPhone, withBackendConnection, withSelfContext } from './db';
+import { bumpTokenVersion, emailForPhone, endAssistantConnections, withBackendConnection, withSelfContext } from './db';
 import { fetchLiveUser, resolveAfterCredentials, type AuthenticatorContext } from './resolve';
 import { signPendingToken, verifyPendingToken } from './jwt';
 import { deviceProof, forgetAllDevices } from './devices';
@@ -408,9 +408,11 @@ export async function changePassword(
     await passTotp(client, mfaCode);
   }
   await setPassword(client, newPassword);
-  // Other devices are signed out; this one stays signed in. No browser stays trusted: each asks again (F1-1).
+  // Other devices are signed out; this one stays signed in. No browser stays trusted: each asks again (F1-1). Every
+  // connected AI assistant is disconnected and must be connected again (C642).
   await revokeAllSessions(userId, sessionId);
   await forgetAllDevices(userId);
+  await endAssistantConnections(userId);
 }
 
 // ---- sign-in and reset links from the email (C91) -----------------------------

@@ -474,6 +474,16 @@ export async function withPlatformService<T>(fn: (client: PoolClient) => Promise
 
 // Every access token, refresh token and remembered device of the user stops
 // working on its next use (all carry the old token_version).
+// Every AI-assistant connection of this person ends (C642). A signed-in password change keeps its own session, so it
+// does not bump token_version; a bump (sign out everywhere, a password reset) ends them in the database itself (the
+// users trigger of the C642 migration). Returns how many ended.
+export async function endAssistantConnections(userId: string): Promise<number> {
+  return withBackendConnection(async (db) => {
+    const res = await db.query(`update mcp_grants set revoked_at = now(), revoke_reason = 'password' where user_id = $1 and revoked_at is null`, [userId]);
+    return res.rowCount ?? 0;
+  });
+}
+
 export async function bumpTokenVersion(userId: string): Promise<number> {
   return asAccountService(async (client) => {
     const { rows } = await client.query(
