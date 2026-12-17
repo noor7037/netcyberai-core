@@ -6,7 +6,7 @@ import { appJsonLd, breadcrumbListJsonLd, buildMetadata, pageMeta, serializeJson
 export const metadata = { ...buildMetadata(pageMeta.teacherInstall), manifest: '/teacher.webmanifest' };
 
 const DEFINITION =
-  'TeacherRoot is the mobile-first daily web app for classroom teachers in Indian schools. After signing in with your school login, it shows your timetable, classes, attendance, taught-today logs, homework, copy checking and your private Teacher Impact Card in one place.';
+  'TeacherRoot is the mobile-first daily web app for classroom teachers across modern schools. After signing in with your school login, it shows your live timetable, classes, attendance, taught-today logs, homework, copy checking, and your private Teacher Impact Card inside one workspace.';
 
 export default function TeacherInstallPage() {
   return (

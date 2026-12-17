@@ -23,7 +23,7 @@ describe('SchoolingRoot email addresses and routing', () => {
     expect(contactEmail).toBe('contact@schoolingroot.com');
     expect(adminEmail).toBe('admin@schoolingroot.com');
     expect(noReplyEmail).toBe('noreply@schoolingroot.com');
-    expect(companyContactEmail).toBe('admin@netcyberai.com');
+    expect(companyContactEmail).toBe('contact@netcyberai.com');
   });
 
   it('keeps sender headers inert unless NOREPLY_FROM_EMAIL or EMAIL_FROM is set (R1)', () => {

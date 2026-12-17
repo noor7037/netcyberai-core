@@ -411,7 +411,10 @@ def check_llms_txt(base_url: str) -> list[Problem]:
 
     checked = 0
     for url in urls:
-        path = urlparse(url).path or "/"
+        parsed = urlparse(url)
+        if parsed.netloc not in {SITE_HOST, COMPANY_HOST}:
+            continue
+        path = parsed.path or "/"
         target = urljoin(base_url, path)
         r = fetch(target)
         checked += 1
@@ -647,11 +650,29 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
     for banned in find_banned_schema_strings(html):
         problems.append(Problem(route, "banned schema string absent", "not present anywhere", banned, compliance=True))
 
-    # 7. Organization.sameAs empty, not populated ------------------------
+    # 7. Organization.sameAs allows only verified owned profiles ------------
+    verified_same_as = {
+        "NetCyberAI": {
+            "https://www.youtube.com/@netcyberai",
+            "https://x.com/NetCyberAI",
+            "https://www.linkedin.com/company/netcyberai/",
+            "https://www.facebook.com/profile.php?id=61597917831254",
+            "https://www.reddit.com/r/NetCyberAI/",
+        },
+        "SchoolingRoot": {
+            "https://www.youtube.com/@schoolingroot",
+            "https://www.linkedin.com/company/schoolingroot/",
+            "https://www.facebook.com/profile.php?id=61597426782662",
+            "https://www.reddit.com/r/SchoolingRoot/",
+        },
+    }
     org_blocks = [b for b in parsed_blocks if b.get("@type") == "Organization"]
     for org in org_blocks:
-        if "sameAs" in org and org["sameAs"]:
-            problems.append(Problem(route, "Organization.sameAs empty", "[] or absent", str(org["sameAs"])))
+        org_same_as = org.get("sameAs") or []
+        allowed = verified_same_as.get(str(org.get("name", "")), set())
+        unverified = [u for u in org_same_as if u not in allowed]
+        if unverified:
+            problems.append(Problem(route, "Organization.sameAs verified", "only verified owned URLs", str(unverified)))
     if route == "/company":
         has_company_org = any(
             org.get("name") == "NetCyberAI" and org.get("url") == f"https://{COMPANY_HOST}/company"

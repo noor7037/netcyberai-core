@@ -42,20 +42,33 @@ const KEEP_LIST = new Set([
 ]);
 
 describe('SchoolingRoot SEO and AI SEO', () => {
-  it('Organization JSON-LD identifies SchoolingRoot with NetCyberAI as parentOrganization and empty sameAs', () => {
+  it('Organization JSON-LD identifies SchoolingRoot with NetCyberAI as parentOrganization and verified sameAs profiles', () => {
     const org = organizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('SchoolingRoot');
     expect(org.url).toBe('https://www.schoolingroot.com');
-    expect(org.sameAs).toEqual([]);
+    expect(org.email).toBe('contact@schoolingroot.com');
+    expect(org.sameAs).toEqual([
+      'https://www.youtube.com/@schoolingroot',
+      'https://www.linkedin.com/company/schoolingroot/',
+      'https://www.facebook.com/profile.php?id=61597426782662',
+      'https://www.reddit.com/r/SchoolingRoot/',
+    ]);
     expect((org.parentOrganization as Record<string, unknown>)?.name).toBe('NetCyberAI');
     expect((org.parentOrganization as Record<string, unknown>)?.url).toBe('https://www.netcyberai.com/company');
   });
 
-  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with SchoolingRoot as brand/subOrganization and empty sameAs', () => {
+  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with verified sameAs profiles and SchoolingRoot child', () => {
     const org = netcyberaiOrganizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('NetCyberAI');
     expect(org.url).toBe('https://www.netcyberai.com/company');
-    expect(org.sameAs).toEqual([]);
+    expect(org.email).toBe('contact@netcyberai.com');
+    expect(org.sameAs).toEqual([
+      'https://www.youtube.com/@netcyberai',
+      'https://x.com/NetCyberAI',
+      'https://www.linkedin.com/company/netcyberai/',
+      'https://www.facebook.com/profile.php?id=61597917831254',
+      'https://www.reddit.com/r/NetCyberAI/',
+    ]);
     expect((org.brand as Record<string, unknown>)?.name).toBe('SchoolingRoot');
     expect((org.subOrganization as Record<string, unknown>)?.name).toBe('SchoolingRoot');
   });
@@ -81,7 +94,7 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     const res = getLlmsTxt();
     expect(res.status).toBe(200);
     const body = await res.text();
-    for (const term of ['SchoolingRoot', 'TeacherRoot', 'TopperRoot', 'Focus Lock', 'NetCyberAI', 'llms-full.txt', '₹15', '₹30', '₹50']) {
+    for (const term of ['SchoolingRoot', 'TeacherRoot', 'TopperRoot', 'Focus Lock', 'NetCyberAI', 'https://www.youtube.com/@netcyberai', 'llms-full.txt', '₹15', '₹30', '₹50']) {
       expect(body).toContain(term);
     }
   });

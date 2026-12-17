@@ -18,7 +18,7 @@ export const companyTagline = 'Intelligence. Engineered.';
 export const contactEmail = 'contact@schoolingroot.com';
 export const adminEmail = 'admin@schoolingroot.com';
 export const noReplyEmail = 'noreply@schoolingroot.com';
-export const companyContactEmail = 'admin@netcyberai.com';
+export const companyContactEmail = 'contact@netcyberai.com';
 export const companyAddress = 'Gurugram / Palwal, Haryana, India';
 
 // Public pages (canonical tags, sitemap, OG, robots, llms.txt, JSON-LD) name the public home (C600). Both hosts serve
@@ -29,6 +29,24 @@ export const siteUrl = 'https://www.schoolingroot.com';
 export const appUrl = 'https://www.netcyberai.com';
 // The company's own site (C602): netcyberai.com's front page is NetCyberAI's page; SchoolingRoot links back to it.
 export const companyUrl = 'https://www.netcyberai.com/company';
+// Verified owned social channels (never add uncreated or unverified URLs here).
+export const companyYoutubeUrl = 'https://www.youtube.com/@netcyberai';
+export const companySocialChannels = [
+  { label: 'YouTube', handle: '@netcyberai', url: companyYoutubeUrl },
+  { label: 'X', handle: '@NetCyberAI', url: 'https://x.com/NetCyberAI' },
+  { label: 'LinkedIn', handle: 'NetCyberAI', url: 'https://www.linkedin.com/company/netcyberai/' },
+  { label: 'Facebook', handle: 'NetCyber AI', url: 'https://www.facebook.com/profile.php?id=61597917831254' },
+  { label: 'Reddit', handle: 'r/NetCyberAI', url: 'https://www.reddit.com/r/NetCyberAI/' },
+] as const;
+export const companySocialUrls = companySocialChannels.map((c) => c.url);
+
+export const productSocialChannels = [
+  { label: 'YouTube', handle: '@schoolingroot', url: 'https://www.youtube.com/@schoolingroot' },
+  { label: 'LinkedIn', handle: 'SchoolingRoot', url: 'https://www.linkedin.com/company/schoolingroot/' },
+  { label: 'Facebook', handle: 'SchoolingRoot', url: 'https://www.facebook.com/profile.php?id=61597426782662' },
+  { label: 'Reddit', handle: 'r/SchoolingRoot', url: 'https://www.reddit.com/r/SchoolingRoot/' },
+] as const;
+export const productSocialUrls = productSocialChannels.map((c) => c.url);
 export const siteLanguage = 'en-IN';
 export const ogLocale = 'en_IN';
 export const siteTagline = 'One connected system for schools, teachers, students and parents';
