@@ -46,6 +46,7 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     const org = organizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('SchoolingRoot');
     expect(org.url).toBe('https://www.schoolingroot.com');
+    expect(org.email).toBe('contact@schoolingroot.com');
     expect(org.sameAs).toEqual([
       'https://www.youtube.com/@schoolingroot',
       'https://www.linkedin.com/company/schoolingroot/',
@@ -60,6 +61,7 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     const org = netcyberaiOrganizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('NetCyberAI');
     expect(org.url).toBe('https://www.netcyberai.com/company');
+    expect(org.email).toBe('contact@netcyberai.com');
     expect(org.sameAs).toEqual([
       'https://www.youtube.com/@netcyberai',
       'https://x.com/NetCyberAI',

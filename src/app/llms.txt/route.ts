@@ -9,6 +9,7 @@ import {
   brandByline,
   brandSlogan,
   brandTagline,
+  companyContactEmail,
   companyName,
   companySocialChannels,
   companyUrl,
@@ -112,7 +113,8 @@ export function GET() {
     '## Parent company & contact',
     `- [${companyName}](${companyUrl}): engineering and AI studio behind ${productName} and ${focusAppName}.`,
     ...companySocialChannels.map((c) => `- ${companyName} ${c.label}: ${c.url}`),
-    `- Email: ${contactEmail}`,
+    `- ${companyName} Contact: ${companyContactEmail}`,
+    `- ${productName} Contact: ${contactEmail}`,
     '',
   ].join('\n');
 

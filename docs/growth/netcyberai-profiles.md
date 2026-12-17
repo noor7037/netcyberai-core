@@ -51,7 +51,7 @@ Our products:
 Contact & Links:
 Website: https://www.netcyberai.com
 SchoolingRoot: https://www.schoolingroot.com
-Email: admin@netcyberai.com
+Email: contact@netcyberai.com
 WhatsApp / Call: +91 98177 07037
 Location: Gurugram / Palwal, Haryana, India
 ```
@@ -60,7 +60,7 @@ Location: Gurugram / Palwal, Haryana, India
 5. **Channel Links:**
    - Primary link: `Official Website` → `https://www.netcyberai.com`
    - Second link: `SchoolingRoot (EdTech)` → `https://www.schoolingroot.com`
-   - Contact email: `admin@netcyberai.com`
+   - Contact email: `contact@netcyberai.com`
 6. **Existing Video (`https://www.youtube.com/watch?v=dN6rXQGQ-NQ`):**
    Keep it live to preserve existing views, prepend this update note at the top of the video description, and pin a comment:
    > Note: NetCyberAI’s school software has moved to our dedicated product brand **SchoolingRoot by NetCyberAI** → Explore the live interactive tour at https://www.schoolingroot.com/product-tour and follow `@schoolingroot`. For AI engineering, automation, networking & B2B systems, visit https://www.netcyberai.com.
