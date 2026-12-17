@@ -11,7 +11,7 @@ Checked live on `2026-12-17`. Strictly separates the two brands:
 ### Brand 1: `NetCyberAI` (`@netcyberai`)
 | Platform | URL | Live Status (`2026-12-17`) | Action Needed |
 | :--- | :--- | :--- | :--- |
-| **YouTube** | `https://www.youtube.com/@netcyberai` | **LIVE** (Joined Nov 10, 2026; 3 subs; 1 video; 31 views) | Sign in to owning Google/Brand Account; update avatar, banner, description, links & pin comment on existing video `dN6rXQGQ-NQ` |
+| **YouTube** | `https://www.youtube.com/@netcyberai` | **LIVE & Rebranded** (`UC8pHZwuafxo4Dl_UXua19HQ` via `noor@netcyberai.com`; description, 5 links, 10 keywords & video `dN6rXQGQ-NQ` updated) | Drop `youtube-avatar-800x800.png` & `youtube-banner-2560x1440.png` + complete one-off Studio verification for clickable video links |
 | **LinkedIn Company** | `https://www.linkedin.com/company/netcyberai/` | **LIVE + Seed Posted** (`Admin 144267596`) | Complete! Invite Workspace backup admin (`noor@netcyberai.com`) if desired |
 | **Facebook Page** | `https://www.facebook.com/profile.php?id=61597917831254` | **LIVE + Reel Posted** (`NetCyber AI`) | Confirm password in Page Settings to claim vanity handle `netcyberai` |
 | **Reddit** | `https://www.reddit.com/r/NetCyberAI/` | **LIVE + Seed Posted** (Icon & post live) | Complete! |
