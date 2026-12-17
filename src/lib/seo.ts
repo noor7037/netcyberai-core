@@ -4,7 +4,9 @@ import {
   brandByline,
   companyContactEmail,
   companyName,
+  companyTagline,
   companyUrl,
+  companyYoutubeUrl,
   contactEmail,
   focusAppName,
   ogLocale,
@@ -308,13 +310,24 @@ export function netcyberaiOrganizationJsonLd(): JsonLd {
     '@type': 'Organization',
     name: companyName,
     url: companyUrl,
+    slogan: companyTagline,
+    description: `${companyName} builds AI products, custom solutions and automation for businesses, schools and institutions. You pay after it works.`,
     logo: new URL('/brand/netcyberai-mark.svg', companyUrl).toString(),
     email: companyContactEmail,
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
+    knowsAbout: [
+      'AI products',
+      'Business automation',
+      'Network consulting',
+      'Cybersecurity',
+      'IT staffing',
+      'Educational technology',
+    ],
     brand: { '@type': 'Brand', name: productName, url: siteUrl },
     subOrganization: organizationRef,
-    sameAs: [] as string[],
+    // Verified, founder-confirmed channel URLs only; add others only after creation & verification.
+    sameAs: [companyYoutubeUrl],
   };
 }
 

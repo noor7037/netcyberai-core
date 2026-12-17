@@ -6,6 +6,7 @@ import {
   companyName,
   companyTagline,
   companyUrl,
+  companyYoutubeUrl,
   companyContactEmail,
   focusAppName,
   focusTagline,
@@ -302,6 +303,17 @@ export default function CompanyPage() {
                 {companyContactEmail}
               </a>
             </li>
+            <li>
+              YouTube:{' '}
+              <a
+                href={companyYoutubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center font-bold underline underline-offset-4"
+              >
+                @netcyberai
+              </a>
+            </li>
             <li className="text-off-white/85">{companyAddress}</li>
           </ul>
         </Container>
@@ -314,6 +326,14 @@ export default function CompanyPage() {
             {companyName}.
           </p>
           <p className="flex gap-4">
+            <a
+              href={companyYoutubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center hover:underline"
+            >
+              YouTube
+            </a>
             <a href={`${siteUrl}/privacy`} className="inline-flex min-h-[44px] items-center hover:underline">
               Privacy
             </a>

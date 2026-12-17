@@ -11,6 +11,7 @@ import {
   brandTagline,
   companyName,
   companyUrl,
+  companyYoutubeUrl,
   contactEmail,
   focusAppName,
   focusTagline,
@@ -106,6 +107,7 @@ export function GET() {
     '',
     '## Parent company & contact',
     `- [${companyName}](${companyUrl}): engineering and AI studio behind ${productName} and ${focusAppName}.`,
+    `- ${companyName} YouTube: ${companyYoutubeUrl}`,
     `- Email: ${contactEmail}`,
     '',
   ].join('\n');

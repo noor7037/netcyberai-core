@@ -29,6 +29,8 @@ export const siteUrl = 'https://www.schoolingroot.com';
 export const appUrl = 'https://www.netcyberai.com';
 // The company's own site (C602): netcyberai.com's front page is NetCyberAI's page; SchoolingRoot links back to it.
 export const companyUrl = 'https://www.netcyberai.com/company';
+// Verified owned social channels (never add uncreated or unverified URLs here).
+export const companyYoutubeUrl = 'https://www.youtube.com/@netcyberai';
 export const siteLanguage = 'en-IN';
 export const ogLocale = 'en_IN';
 export const siteTagline = 'One connected system for schools, teachers, students and parents';

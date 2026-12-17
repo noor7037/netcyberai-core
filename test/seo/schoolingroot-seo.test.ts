@@ -51,11 +51,11 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     expect((org.parentOrganization as Record<string, unknown>)?.url).toBe('https://www.netcyberai.com/company');
   });
 
-  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with SchoolingRoot as brand/subOrganization and empty sameAs', () => {
+  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with verified YouTube sameAs and SchoolingRoot child', () => {
     const org = netcyberaiOrganizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('NetCyberAI');
     expect(org.url).toBe('https://www.netcyberai.com/company');
-    expect(org.sameAs).toEqual([]);
+    expect(org.sameAs).toEqual(['https://www.youtube.com/@netcyberai']);
     expect((org.brand as Record<string, unknown>)?.name).toBe('SchoolingRoot');
     expect((org.subOrganization as Record<string, unknown>)?.name).toBe('SchoolingRoot');
   });
@@ -81,7 +81,7 @@ describe('SchoolingRoot SEO and AI SEO', () => {
     const res = getLlmsTxt();
     expect(res.status).toBe(200);
     const body = await res.text();
-    for (const term of ['SchoolingRoot', 'TeacherRoot', 'TopperRoot', 'Focus Lock', 'NetCyberAI', 'llms-full.txt', '₹15', '₹30', '₹50']) {
+    for (const term of ['SchoolingRoot', 'TeacherRoot', 'TopperRoot', 'Focus Lock', 'NetCyberAI', 'https://www.youtube.com/@netcyberai', 'llms-full.txt', '₹15', '₹30', '₹50']) {
       expect(body).toContain(term);
     }
   });
