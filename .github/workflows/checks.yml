@@ -1,8 +1,22 @@
 name: checks
 
+# CI minutes (C-ci-minutes): a pull request is checked once (pull_request), not twice; a push is checked only on main.
+# A new push to the same ref cancels the run still going. Changes that touch only docs/** or *.md skip the run;
+# scripts/** and .github/** are not ignored, so a change to the checks themselves always runs them.
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
