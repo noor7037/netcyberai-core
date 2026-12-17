@@ -18,6 +18,9 @@ export type FamilyPage = {
   consents: Record<FamilyPurpose, boolean>;
   children: FamilyChild[];
   child: FamilyChild | null;
+  // False when the account has two or more children and this phone has not chosen one: `child` is then only the
+  // first, so the home page asks who is learning before it shows anything (the tutor and voice refuse to guess too).
+  childChosen: boolean;
   parentMode: boolean;
   // The words of child mode follow the child's language; the parent area follows the parent's.
   childLang: Lang;
@@ -41,7 +44,7 @@ async function readFamilyPage(): Promise<FamilyPage | null> {
   const jar = cookies();
   const session = await verifyFamilySession(jar.get(FAMILY_SESSION_COOKIE)?.value);
   if (!session) return null;
-  let read: Omit<FamilyPage, 'session' | 'parentMode' | 'child' | 'childLang' | 'parentLang'> | null;
+  let read: Omit<FamilyPage, 'session' | 'parentMode' | 'child' | 'childChosen' | 'childLang' | 'parentLang'> | null;
   try {
     read = await withFamilyContext(familyClaims(session), async (db) => {
       const account = await accountSummary(db, session.accountId);
@@ -53,9 +56,11 @@ async function readFamilyPage(): Promise<FamilyPage | null> {
     throw err;
   }
   if (!read) redirect('/api/family/auth/clear');
-  const child = activeChild(read.children, jar.get(FAMILY_CHILD_COOKIE)?.value);
+  const chosen = jar.get(FAMILY_CHILD_COOKIE)?.value;
+  const child = activeChild(read.children, chosen);
+  const childChosen = read.children.length < 2 || read.children.some((c) => c.childId === chosen);
   const parentMode = await verifyParentMode(jar.get(FAMILY_PARENT_COOKIE)?.value, session);
-  return { session, ...read, child, parentMode, childLang: child?.language ?? read.account.uiLanguage, parentLang: read.account.uiLanguage };
+  return { session, ...read, child, childChosen, parentMode, childLang: child?.language ?? read.account.uiLanguage, parentLang: read.account.uiLanguage };
 }
 
 // Where a family that has not finished the parent's first steps must go next: the consent tap, then the PIN, then the

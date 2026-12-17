@@ -44,7 +44,7 @@ vi.mock('@/lib/family/tutors', async (orig) => ({
 }));
 
 const child = { childId: 'f0000000-0000-4000-8000-0000000000c1', firstName: 'Asha', classLevel: 8, board: 'CBSE', language: 'en', style: 'en', stateCode: 'IN-UP', freeSubject: null, stream: null };
-const pageFor = (lang: 'en' | 'hi') => ({ session: { accountId: 'f0000000-0000-4000-8000-0000000000a1', tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true, voice_practice: true }, children: [child], child, parentMode: false, childLang: lang, parentLang: 'en' });
+const pageFor = (lang: 'en' | 'hi') => ({ session: { accountId: 'f0000000-0000-4000-8000-0000000000a1', tokenVersion: 0 }, account: { hasPin: true }, consents: { study_core: true, voice_practice: true }, children: [child], child, childChosen: true, parentMode: false, childLang: lang, parentLang: 'en' });
 
 beforeEach(() => {
   state.switches = switches([flag('*')]);
