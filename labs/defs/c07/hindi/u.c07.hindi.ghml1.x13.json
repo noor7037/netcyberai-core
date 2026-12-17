@@ -18,130 +18,149 @@
    "title": "Comic-strip reading: reading pictures and speech bubbles",
    "labs": [],
    "why_no_lab": "The story is told as a picture strip, so reading it together with its pictures works best."
+  },
+  {
+   "n": "x3",
+   "title": "The characters and what they are like (पात्र)",
+   "labs": [
+    "c07-hindi-ghml1-x13-patra"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "x4",
+   "title": "Joined words (सामासिक शब्द)",
+   "labs": [
+    "c07-hindi-ghml1-x13-samas"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-x13-sumukh",
    "topic": "x1",
-   "template": "sequence",
+   "template": "bhasha",
    "title": {
-    "en": "The loyal Sumukh",
-    "hi": "स्वामिभक्त सुमुख"
+    "en": "The story of Sumukh in order",
+    "hi": "सुमुख की कहानी क्रम से"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "order",
+    "task": {
+     "en": "Put the story of the loyal minister on the story map",
+     "hi": "स्वामिभक्त मंत्री की कहानी को कहानी-नक्शे पर लगाओ"
+    },
     "items": [
      {
       "id": "flock",
       "text": {
        "en": "Swan king Maraldev and his flock live on Chitrakoot mountain",
        "hi": "हंसराज मरालदेव और उसका झुंड चित्रकूट पर्वत पर रहता है"
-      }
+      },
+      "word": "हंसराज मरालदेव और उसका झुंड चित्रकूट पर्वत पर रहता है"
      },
      {
       "id": "lake",
       "text": {
        "en": "The swans fly to a lovely lotus lake near a town",
-       "hi": "हंस नगर के पास एक सुंदर कमल-सरोवर की ओर उड़ते हैं"
-      }
+       "hi": "हंस नगर के पास एक सुंदर कमल-सरोवर पर उड़कर जाते हैं"
+      },
+      "word": "हंस नगर के पास एक सुंदर कमल-सरोवर पर उड़कर जाते हैं"
      },
      {
       "id": "net",
       "text": {
-       "en": "The king's foot gets caught in a hunter's net",
+       "en": "The king's foot is caught in a hunter's net",
        "hi": "राजा के पाँव शिकारी के जाल में फँस जाते हैं"
-      }
+      },
+      "word": "राजा के पाँव शिकारी के जाल में फँस जाते हैं"
      },
      {
       "id": "signal",
       "text": {
        "en": "He gives a danger signal and the flock flies away",
        "hi": "वह संकट का संकेत देता है और झुंड उड़ जाता है"
-      }
+      },
+      "word": "वह संकट का संकेत देता है और झुंड उड़ जाता है"
      },
      {
       "id": "stay",
       "text": {
        "en": "Sumukh stays and offers his own life for the king",
        "hi": "सुमुख रुक जाता है और राजा के बदले अपनी जान देने को कहता है"
-      }
+      },
+      "word": "सुमुख रुक जाता है और राजा के बदले अपनी जान देने को कहता है"
      },
      {
       "id": "free",
       "text": {
        "en": "Moved, the hunter frees the king and takes both to King Sakul",
        "hi": "शिकारी का मन बदल जाता है; वह राजा को छोड़ देता है और दोनों को राजा सकुल के पास ले जाता है"
-      }
+      },
+      "word": "शिकारी का मन बदल जाता है; वह राजा को छोड़ देता है और दोनों को राजा सकुल के पास ले जाता है"
      },
      {
       "id": "reward",
       "text": {
-       "en": "King Sakul rewards the hunter and the swans return",
-       "hi": "राजा सकुल शिकारी को पुरस्कार देता है और हंस लौट जाते हैं"
-      }
+       "en": "King Sakul rewards the hunter and the swans go back",
+       "hi": "राजा सकुल शिकारी को इनाम देता है और हंस लौट जाते हैं"
+      },
+      "word": "राजा सकुल शिकारी को इनाम देता है और हंस लौट जाते हैं"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "item:flock",
+     "target": "card:flock",
      "expect": "placed:flock",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "Every story map starts with who and where. Tap the card that sets the scene.",
+      "hi": "हर कहानी-नक्शा \"कौन\" और \"कहाँ\" से शुरू होता है। वह कार्ड छुओ जो कहानी की जगह बताता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "When the net catches the king, what does Sumukh do?",
-      "hi": "जब राजा जाल में फँसता है, सुमुख क्या करता है?"
+      "en": "When the flock flies away, what will Sumukh do?",
+      "hi": "जब झुंड उड़ जाता है, तब सुमुख क्या करेगा?"
      },
      "options": [
       {
        "id": "stay",
-       "en": "Stays beside him and offers his life",
-       "hi": "उसके पास रुक जाता है और अपनी जान देने को कहता है"
+       "en": "Stay with his king",
+       "hi": "अपने राजा के पास रुकेगा"
       },
       {
-       "id": "flee",
-       "en": "Flies away with the others",
-       "hi": "बाक़ियों के साथ उड़ जाता है"
+       "id": "fly",
+       "en": "Fly away too",
+       "hi": "वह भी उड़ जाएगा"
       },
       {
        "id": "hide",
-       "en": "Hides in the lake",
-       "hi": "सरोवर में छिप जाता है"
+       "en": "Hide in the lotus leaves",
+       "hi": "कमल के पत्तों में छिप जाएगा"
       }
      ],
      "answer": "stay"
     },
     {
      "kind": "do",
-     "target": "item:reward",
-     "expect": "placed:reward",
-     "say": {
-      "en": "Now put the LAST card in the last place.",
-      "hi": "अब सबसे आख़िरी कार्ड को आख़िरी स्थान पर रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "ordered",
      "say": {
-      "en": "Fill all the places in order, then press Check.",
-      "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
+      "en": "Put the rest of the story in order.",
+      "hi": "बाक़ी कहानी क्रम से लगाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Sumukh could have flown away to safety with the other swans, but he stayed to help his king. By speaking gently and offering his own life he changed the hunter's heart. Loyalty, courage and kind words can save a friend.",
-      "hi": "सुमुख बाक़ी हंसों के साथ सुरक्षित उड़ सकता था, पर वह अपने राजा की मदद के लिए रुक गया। कोमलता से बात करके और अपनी जान देने को कहकर उसने शिकारी का हृदय बदल दिया। वफ़ादारी, साहस और मीठे बोल मित्र को बचा सकते हैं।"
+      "en": "The story moves from a peaceful start, to danger in the net, to the high point when Sumukh stays and offers his life. His loyalty changes the hunter's heart, and the story ends happily.",
+      "hi": "कहानी शांत शुरुआत से जाल के संकट तक जाती है, और फिर सबसे ऊँचे क्षण तक, जब सुमुख रुककर अपनी जान देने को कहता है। उसकी वफ़ादारी शिकारी का मन बदल देती है और कहानी ख़ुशी पर ख़त्म होती है।"
      }
     },
     {
@@ -149,83 +168,498 @@
      "items": [
       {
        "q": {
-        "en": "What made the hunter free the swan king?",
-        "hi": "शिकारी ने हंसराज को क्यों छोड़ा?"
+        "en": "What changed the hunter's heart?",
+        "hi": "शिकारी का मन किस बात से बदला?"
        },
        "options": [
         {
-         "en": "Sumukh's loyalty and gentle words",
-         "hi": "सुमुख की स्वामिभक्ति और कोमल बातें"
+         "en": "Sumukh's loyalty to his king",
+         "hi": "सुमुख की अपने राजा के प्रति वफ़ादारी"
         },
         {
-         "en": "A fine paid by the swans",
-         "hi": "हंसों से लिया गया जुर्माना"
+         "en": "A big reward first",
+         "hi": "पहले मिला बड़ा इनाम"
         },
         {
-         "en": "The king's army arrived",
-         "hi": "राजा की सेना आ गई"
+         "en": "The rain",
+         "hi": "बारिश"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Seeing Sumukh's loyalty, the hunter was moved and let the king go.",
-        "hi": "सुमुख की स्वामिभक्ति देखकर शिकारी का मन पिघल गया और उसने राजा को छोड़ दिया।"
-       },
        "wrong": [
         "",
         {
-         "en": "No money was paid. His heart changed.",
-         "hi": "कोई धन नहीं दिया गया। उसका हृदय बदल गया।"
+         "en": "The reward came later, from King Sakul.",
+         "hi": "इनाम तो बाद में राजा सकुल ने दिया।"
         },
         {
-         "en": "The army did not come. Sumukh's words did the work.",
-         "hi": "सेना नहीं आई। सुमुख की बातों ने काम किया।"
+         "en": "There is no rain in this story.",
+         "hi": "इस कहानी में बारिश नहीं है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Seeing Sumukh ready to give his life moved the hunter.",
+        "hi": "सुमुख को जान देने के लिए तैयार देखकर शिकारी का मन पिघल गया।"
+       }
       },
       {
        "q": {
-        "en": "What does 'स्वामिभक्त' mean?",
-        "hi": "'स्वामिभक्त' का क्या अर्थ है?"
+        "en": "Which event comes just before the flock flies away?",
+        "hi": "झुंड के उड़ने से ठीक पहले क्या होता है?"
        },
        "options": [
         {
-         "en": "Loyal to one's master or leader",
-         "hi": "अपने स्वामी या नेता के प्रति वफ़ादार"
+         "en": "The king is caught in the net",
+         "hi": "राजा जाल में फँसता है"
         },
         {
-         "en": "Fond of food",
-         "hi": "खाने का शौकीन"
+         "en": "King Sakul gives a reward",
+         "hi": "राजा सकुल इनाम देता है"
         },
         {
-         "en": "Afraid of one's master",
-         "hi": "अपने स्वामी से डरने वाला"
+         "en": "They return home",
+         "hi": "वे घर लौटते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "स्वामी means master, and भक्त means devoted.",
-        "hi": "स्वामी का अर्थ मालिक और भक्त का अर्थ समर्पित है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Nothing in the word points to food.",
-         "hi": "शब्द में खाने जैसा कुछ नहीं।"
+         "en": "That is near the end.",
+         "hi": "यह अंत के पास है।"
         },
         {
-         "en": "Sumukh stayed out of love and loyalty, not fear.",
-         "hi": "सुमुख प्रेम और वफ़ादारी से रुका, डर से नहीं।"
+         "en": "That is the very end.",
+         "hi": "यह बिल्कुल अंत है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The king is caught, gives the signal, and the flock flies off.",
+        "hi": "राजा फँसता है, संकेत देता है, और झुंड उड़ जाता है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Tell this story to a friend in your own words. What would you have done if you were Sumukh?",
-      "hi": "यह कहानी अपने शब्दों में किसी दोस्त को सुनाओ। सुमुख की जगह तुम होते तो क्या करते?"
+      "en": "Start again and tell the story to a friend, one card at a time, as if you were Sumukh.",
+      "hi": "फिर से शुरू करो और सुमुख बनकर, एक-एक कार्ड के साथ, दोस्त को कहानी सुनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-x13-patra",
+   "topic": "x3",
+   "template": "reader",
+   "title": {
+    "en": "Who is like what?",
+    "hi": "कौन कैसा है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "character",
+    "lang": "hi",
+    "passage": {
+     "title": {
+      "en": "The loyal minister",
+      "hi": "स्वामिभक्त मंत्री"
+     },
+     "lines": [
+      "चित्रकूट पर्वत पर हंसराज मरालदेव अपने झुंड के साथ रहता था।",
+      "एक दिन हंस नगर के पास एक कमल-सरोवर पर पहुँचे।",
+      "वहाँ मरालदेव के पाँव शिकारी के जाल में फँस गए।",
+      "मरालदेव ने संकट का संकेत दिया और झुंड उड़ गया।",
+      "पर सुमुख नहीं उड़ा; उसने राजा के बदले अपनी जान देने को कहा।",
+      "यह देखकर शिकारी का मन बदल गया और उसने राजा को छोड़ दिया।",
+      "शिकारी दोनों हंसों को राजा सकुल के पास ले गया।",
+      "राजा सकुल ने शिकारी को इनाम दिया और हंस लौट गए।"
+     ]
+    },
+    "characters": [
+     {
+      "id": "maral",
+      "name": "मरालदेव",
+      "traits": [
+       {
+        "en": "A king who saves his flock first",
+        "hi": "पहले अपने झुंड को बचाने वाला राजा"
+       }
+      ]
+     },
+     {
+      "id": "sumukh",
+      "name": "सुमुख",
+      "traits": [
+       {
+        "en": "Loyal and brave, ready to give his life",
+        "hi": "वफ़ादार और बहादुर, जान देने को तैयार"
+       }
+      ]
+     },
+     {
+      "id": "shikari",
+      "name": "शिकारी",
+      "traits": [
+       {
+        "en": "A man whose heart is moved by goodness",
+        "hi": "जिसका मन अच्छाई देखकर बदल जाता है"
+       }
+      ]
+     },
+     {
+      "id": "sakul",
+      "name": "सकुल",
+      "traits": [
+       {
+        "en": "A king who rewards a good deed",
+        "hi": "अच्छे काम पर इनाम देने वाला राजा"
+       }
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "character:sumukh",
+     "expect": "picked:sumukh",
+     "say": {
+      "en": "Tap Sumukh and read what the story shows about him.",
+      "hi": "सुमुख को छुओ और पढ़ो कि कहानी उसके बारे में क्या दिखाती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Maraldev gives a danger signal so that the flock can fly away. What does this show about him?",
+      "hi": "मरालदेव संकेत देता है ताकि झुंड उड़ सके। इससे उसके बारे में क्या पता चलता है?"
+     },
+     "options": [
+      {
+       "id": "cares",
+       "en": "He cares about his flock",
+       "hi": "उसे अपने झुंड की फ़िक्र है"
+      },
+      {
+       "id": "afraid",
+       "en": "He is afraid of the hunter",
+       "hi": "वह शिकारी से डरता है"
+      },
+      {
+       "id": "angry",
+       "en": "He is angry with the swans",
+       "hi": "वह हंसों से नाराज़ है"
+      }
+     ],
+     "answer": "cares"
+    },
+    {
+     "kind": "do",
+     "target": "character:maral",
+     "expect": "picked:maral",
+     "say": {
+      "en": "Tap Maraldev and check.",
+      "hi": "मरालदेव को छुओ और जाँचो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Match a clue to the right character.",
+      "hi": "संकेत को सही पात्र से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "We learn what a character is like from what they do and say: Sumukh stays, so he is loyal and brave; the hunter lets the king go, so his heart is moved; King Sakul rewards a good deed.",
+      "hi": "पात्र कैसा है, यह उसके काम और बातों से पता चलता है: सुमुख रुकता है, इसलिए वह वफ़ादार और बहादुर है; शिकारी राजा को छोड़ देता है, इसलिए उसका मन बदल गया है; राजा सकुल अच्छे काम पर इनाम देता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word best fits Sumukh?",
+        "hi": "सुमुख के लिए कौन-सा शब्द सबसे ठीक है?"
+       },
+       "options": [
+        {
+         "en": "स्वामिभक्त (loyal to his master)",
+         "hi": "स्वामिभक्त"
+        },
+        {
+         "en": "डरपोक (timid)",
+         "hi": "डरपोक"
+        },
+        {
+         "en": "लालची (greedy)",
+         "hi": "लालची"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "He stays when others fly, so he is not timid.",
+         "hi": "जब सब उड़ गए, वह रुका, इसलिए डरपोक नहीं।"
+        },
+        {
+         "en": "He asks for nothing for himself.",
+         "hi": "वह अपने लिए कुछ नहीं माँगता।"
+        }
+       ],
+       "why": {
+        "en": "The title itself calls him loyal: swamibhakt.",
+        "hi": "कहानी का नाम ही उसे स्वामिभक्त कहता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "How do we know the hunter changed?",
+        "hi": "कैसे पता चलता है कि शिकारी बदल गया?"
+       },
+       "options": [
+        {
+         "en": "He lets the king go",
+         "hi": "वह राजा को छोड़ देता है"
+        },
+        {
+         "en": "He sells the swans",
+         "hi": "वह हंसों को बेच देता है"
+        },
+        {
+         "en": "He sets a bigger net",
+         "hi": "वह बड़ा जाल बिछाता है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "He does not sell them.",
+         "hi": "वह उन्हें बेचता नहीं।"
+        },
+        {
+         "en": "He does the opposite.",
+         "hi": "वह उल्टा करता है।"
+        }
+       ],
+       "why": {
+        "en": "His action shows his heart was moved.",
+        "hi": "उसका काम दिखाता है कि उसका मन पिघल गया।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the other characters. Which of them would you like to be, and why?",
+      "hi": "बाक़ी पात्रों को छुओ। तुम इनमें से कौन बनना चाहोगे, और क्यों?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-x13-samas",
+   "topic": "x4",
+   "template": "words",
+   "title": {
+    "en": "Joined words",
+    "hi": "सामासिक शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "compound",
+    "lang": "hi",
+    "words": [
+     {
+      "w": "हंसराज",
+      "parts": [
+       "हंस",
+       "राज"
+      ],
+      "meaning": {
+       "en": "the king of the swans",
+       "hi": "हंसों का राजा"
+      }
+     },
+     {
+      "w": "स्वामिभक्त",
+      "parts": [
+       "स्वामि",
+       "भक्त"
+      ],
+      "meaning": {
+       "en": "loyal to one's master",
+       "hi": "स्वामी का भक्त, वफ़ादार"
+      }
+     },
+     {
+      "w": "देशभक्त",
+      "parts": [
+       "देश",
+       "भक्त"
+      ],
+      "meaning": {
+       "en": "one who loves the country",
+       "hi": "देश से प्रेम करने वाला"
+      }
+     },
+     {
+      "w": "राजमहल",
+      "parts": [
+       "राज",
+       "महल"
+      ],
+      "meaning": {
+       "en": "a king's palace",
+       "hi": "राजा का महल"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "part:हंस",
+     "expect": "part:हंस",
+     "say": {
+      "en": "Tap \"हंस\" to start the first joined word.",
+      "hi": "पहला सामासिक शब्द शुरू करने के लिए \"हंस\" छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "हंस + राज makes हंसराज. What does it mean?",
+      "hi": "हंस + राज से हंसराज बनता है। इसका अर्थ क्या है?"
+     },
+     "options": [
+      {
+       "id": "king",
+       "en": "The king of the swans",
+       "hi": "हंसों का राजा"
+      },
+      {
+       "id": "lake",
+       "en": "A lake for swans",
+       "hi": "हंसों का सरोवर"
+      },
+      {
+       "id": "net",
+       "en": "A net for swans",
+       "hi": "हंसों का जाल"
+      }
+     ],
+     "answer": "king"
+    },
+    {
+     "kind": "do",
+     "target": "part:राज",
+     "expect": "joined:हंसराज",
+     "say": {
+      "en": "Now tap \"राज\" to join the word.",
+      "hi": "अब शब्द जोड़ने के लिए \"राज\" छुओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Two words can join into one shorter word (सामासिक शब्द): हंस + राज = हंसराज, the king of the swans; स्वामि + भक्त = स्वामिभक्त, loyal to the master. The joined word keeps the meaning of both.",
+      "hi": "दो शब्द जुड़कर एक छोटा शब्द बना सकते हैं (सामासिक शब्द): हंस + राज = हंसराज, यानी हंसों का राजा; स्वामि + भक्त = स्वामिभक्त, यानी स्वामी का भक्त। जुड़ा शब्द दोनों का अर्थ साथ रखता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "देश + भक्त = ?",
+        "hi": "देश + भक्त = ?"
+       },
+       "options": [
+        {
+         "en": "देशभक्त",
+         "hi": "देशभक्त"
+        },
+        {
+         "en": "भक्तदेश",
+         "hi": "भक्तदेश"
+        },
+        {
+         "en": "देशराज",
+         "hi": "देशराज"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The order is देश first.",
+         "hi": "पहले \"देश\" आता है।"
+        },
+        {
+         "en": "\"Raj\" is not one of the parts.",
+         "hi": "\"राज\" इसका हिस्सा नहीं है।"
+        }
+       ],
+       "why": {
+        "en": "Desh + bhakt = deshbhakt, one who loves the country.",
+        "hi": "देश + भक्त = देशभक्त, देश से प्रेम करने वाला।"
+       }
+      },
+      {
+       "q": {
+        "en": "What does \"राजमहल\" mean?",
+        "hi": "\"राजमहल\" का अर्थ क्या है?"
+       },
+       "options": [
+        {
+         "en": "A king's palace",
+         "hi": "राजा का महल"
+        },
+        {
+         "en": "A swan's nest",
+         "hi": "हंस का घोंसला"
+        },
+        {
+         "en": "A hunter's hut",
+         "hi": "शिकारी की झोंपड़ी"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "There is no swan in this word.",
+         "hi": "इस शब्द में हंस नहीं है।"
+        },
+        {
+         "en": "There is no hunter in this word.",
+         "hi": "इस शब्द में शिकारी नहीं है।"
+        }
+       ],
+       "why": {
+        "en": "Raj + mahal: the palace of the king.",
+        "hi": "राज + महल: राजा का महल।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build the other joined words. Then think of one more: what do \"विद्या + आलय\" make?",
+      "hi": "बाक़ी सामासिक शब्द बनाओ। फिर एक और सोचो: \"विद्या + आलय\" से क्या बनता है?"
      }
     }
    ]

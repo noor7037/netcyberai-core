@@ -26,31 +26,44 @@
    "title": "Feelings in pictures (भावों की बात)",
    "labs": [],
    "why_no_lab": "Matching your feelings to scenes is a personal talk; there is no right answer for a screen to check."
+  },
+  {
+   "n": "9.4",
+   "title": "Word store: opposites (विलोम शब्द)",
+   "labs": [
+    "c07-hindi-ghml1-ch09-vilom"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch09-ways",
    "topic": "9.1",
-   "template": "sort",
+   "template": "bhasha",
    "title": {
-    "en": "What the bird teaches",
-    "hi": "चिड़िया क्या सिखाती है"
+    "en": "The bird's way and the other way",
+    "hi": "चिड़िया की राह और दूसरी राह"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
+    "mode": "groups",
+    "task": {
+     "en": "Sort each way of living: is it the bird's way?",
+     "hi": "जीने का हर ढंग छाँटो: क्या यह चिड़िया की राह है?"
+    },
     "bins": [
      {
       "id": "bird",
-      "label": {
+      "name": {
        "en": "The bird's way",
        "hi": "चिड़िया की राह"
       }
      },
      {
       "id": "human",
-      "label": {
+      "name": {
        "en": "Not the bird's way",
        "hi": "चिड़िया की राह नहीं"
       }
@@ -60,145 +73,158 @@
      {
       "id": "together",
       "text": {
-       "en": "Live together in harmony",
-       "hi": "मिल-जुलकर साथ रहना"
+       "en": "Live and eat together",
+       "hi": "मिल-जुलकर रहना और खाना"
       },
       "bin": "bird",
       "why": {
-       "en": "The poem says all the birds live and eat together.",
-       "hi": "कविता कहती है कि सब पक्षी मिल-जुलकर रहते और खाते हैं।"
-      }
-     },
-     {
-      "id": "earn",
-      "text": {
-       "en": "Take only what their own effort gives",
-       "hi": "अपने श्रम से जितना मिले उतना ही लेना"
+       "en": "The poem says the birds live and eat together.",
+       "hi": "कविता कहती है कि पक्षी मिल-जुलकर रहते और खाते हैं।"
       },
-      "bin": "bird",
-      "why": {
-       "en": "They take only what they get by their own work.",
-       "hi": "वे अपने श्रम से जितना पाते हैं उतना ही लेते हैं।"
-      }
-     },
-     {
-      "id": "share",
-      "text": {
-       "en": "Leave what is left for others",
-       "hi": "जो बच जाए उसे दूसरों के लिए छोड़ देना"
-      },
-      "bin": "bird",
-      "why": {
-       "en": "What is left over is left for others' good.",
-       "hi": "जो बच जाता है उसे वे दूसरों के हित में छोड़ देते हैं।"
-      }
-     },
-     {
-      "id": "sky",
-      "text": {
-       "en": "Fly fearless in the open sky",
-       "hi": "खुले आकाश में निर्भय उड़ना"
-      },
-      "bin": "bird",
-      "why": {
-       "en": "The sky is their home and they roam where they like, without fear.",
-       "hi": "आकाश उनका घर है और वे बिना डरे जहाँ चाहें जाते हैं।"
-      }
+      "word": "मिल-जुलकर रहना और खाना"
      },
      {
       "id": "hoard",
       "text": {
-       "en": "Grab all the world's wealth for oneself",
-       "hi": "दुनिया का सारा माल हड़प लेना"
+       "en": "Grab all the world's wealth for yourself",
+       "hi": "दुनिया का सारा माल अपने लिए हड़प लेना"
       },
       "bin": "human",
       "why": {
-       "en": "The birds have no wish to grab everything.",
-       "hi": "पक्षियों में सब कुछ हड़प लेने की चाह नहीं होती।"
-      }
+       "en": "Birds have no wish to grab everything.",
+       "hi": "पक्षियों में सब कुछ हड़पने की चाह नहीं होती।"
+      },
+      "word": "दुनिया का सारा माल अपने लिए हड़प लेना"
+     },
+     {
+      "id": "earn",
+      "text": {
+       "en": "Take only what your own effort gives",
+       "hi": "अपनी मेहनत से जितना मिले, उतना ही लेना"
+      },
+      "bin": "bird",
+      "why": {
+       "en": "Birds take only what they get by their own work.",
+       "hi": "पक्षी अपनी मेहनत से जितना पाते हैं, उतना ही लेते हैं।"
+      },
+      "word": "अपनी मेहनत से जितना मिले, उतना ही लेना"
      },
      {
       "id": "fill",
       "text": {
-       "en": "Fill one's own house with others' earnings",
+       "en": "Fill your house with what others earned",
        "hi": "दूसरों की कमाई से अपना घर भरना"
       },
       "bin": "human",
       "why": {
-       "en": "Birds do not fill their nests with what others earned.",
+       "en": "Birds do not fill their nests with others' earnings.",
        "hi": "पक्षी दूसरों की कमाई से अपना घर नहीं भरते।"
-      }
+      },
+      "word": "दूसरों की कमाई से अपना घर भरना"
+     },
+     {
+      "id": "share",
+      "text": {
+       "en": "Leave what is left over for others",
+       "hi": "जो बच जाए, दूसरों के लिए छोड़ देना"
+      },
+      "bin": "bird",
+      "why": {
+       "en": "What is left over, they leave for others.",
+       "hi": "जो बचता है, वे दूसरों के लिए छोड़ देते हैं।"
+      },
+      "word": "जो बच जाए, दूसरों के लिए छोड़ देना"
      },
      {
       "id": "greed",
       "text": {
-       "en": "Be greedy and ignore everyone else",
-       "hi": "लालची होकर सबको अनदेखा करना"
+       "en": "Be greedy and forget everyone else",
+       "hi": "लालची बनकर सबको भूल जाना"
       },
       "bin": "human",
       "why": {
-       "en": "Birds have no greed.",
+       "en": "There is no greed in the birds.",
        "hi": "पक्षियों के मन में लोभ नहीं होता।"
-      }
+      },
+      "word": "लालची बनकर सबको भूल जाना"
+     },
+     {
+      "id": "sky",
+      "text": {
+       "en": "Fly without fear in the open sky",
+       "hi": "खुले आसमान में बिना डर उड़ना"
+      },
+      "bin": "bird",
+      "why": {
+       "en": "The sky is their home; they go where they like, without fear.",
+       "hi": "आसमान उनका घर है; वे बिना डरे जहाँ चाहें जाते हैं।"
+      },
+      "word": "खुले आसमान में बिना डर उड़ना"
      },
      {
       "id": "chain",
       "text": {
-       "en": "Live bound in chains one has made oneself",
-       "hi": "अपने ही बनाए बंधनों में बँधे रहना"
+       "en": "Live bound by chains you made yourself",
+       "hi": "अपनी ही बनाई बेड़ियों में बँधे रहना"
       },
       "bin": "human",
       "why": {
        "en": "The bird asks why man has put a fetter on his own feet.",
-       "hi": "चिड़िया पूछती है कि मनुष्य ने अपने पैरों में बेड़ी क्यों डाली है।"
-      }
+       "hi": "चिड़िया पूछती है कि मनुष्य ने अपने पैरों में बेड़ी क्यों डाली।"
+      },
+      "word": "अपनी ही बनाई बेड़ियों में बँधे रहना"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:together",
-     "expect": "placed:together",
+     "target": "bin:*",
+     "expect": "sorted:together",
      "say": {
-      "en": "Tap a card, then tap the bin where it belongs.",
-      "hi": "कोई कार्ड छुओ, फिर उस डिब्बे को छुओ जहाँ वह सही है।"
+      "en": "Read the card on top. Is living and eating together the bird's way? Tap a group.",
+      "hi": "ऊपर का कार्ड पढ़ो। क्या मिल-जुलकर रहना चिड़िया की राह है? एक समूह छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Does the bird in the poem want to pile up wealth?",
-      "hi": "क्या कविता की चिड़िया धन जमा करना चाहती है?"
+      "en": "What do you think the bird says about greed?",
+      "hi": "तुम्हें क्या लगता है, चिड़िया लोभ के बारे में क्या कहती है?"
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, she takes only what she needs",
-       "hi": "नहीं, वह केवल उतना लेती है जितनी ज़रूरत है"
+       "id": "none",
+       "en": "Birds have none of it",
+       "hi": "पक्षियों में लोभ नहीं होता"
       },
       {
-       "id": "yes",
-       "en": "Yes, as much as she can",
-       "hi": "हाँ, जितना हो सके"
+       "id": "good",
+       "en": "Greed helps you live",
+       "hi": "लोभ से जीना आसान होता है"
+      },
+      {
+       "id": "some",
+       "en": "A little greed is the bird's way",
+       "hi": "थोड़ा लोभ चिड़िया की राह है"
       }
      ],
-     "answer": "no"
+     "answer": "none"
     },
     {
      "kind": "do",
-     "target": "card:chain",
-     "expect": "sorted",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Sort all the cards. A wrong group tells you what the poem says.",
+      "hi": "सारे कार्ड छाँटो। ग़लत समूह चुनने पर पता चलेगा कि कविता क्या कहती है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The poem shows birds living together without greed or fear. They take only what their work gives, leave the rest for others and fly freely in the sky. The bird seems to tell man to learn from her how to live well.",
-      "hi": "कविता में पक्षी बिना लोभ और डर के साथ रहते हैं। वे अपने श्रम से जितना मिले उतना ही लेते हैं, बाक़ी दूसरों के लिए छोड़ देते हैं और खुले आकाश में उड़ते हैं। मानो चिड़िया मनुष्य से कहती है कि मुझसे अच्छे से जीना सीखो।"
+      "en": "The bird teaches by its own life: live together, take what your work gives, leave the rest for others, and fly free. The other side shows greed and the fetters people put on themselves.",
+      "hi": "चिड़िया अपने जीवन से सिखाती है: मिलकर रहो, अपनी मेहनत का लो, बाक़ी दूसरों के लिए छोड़ो और आज़ाद उड़ो। दूसरी ओर लोभ है और वे बेड़ियाँ हैं जो लोग ख़ुद पहन लेते हैं।"
      }
     },
     {
@@ -206,83 +232,83 @@
      "items": [
       {
        "q": {
-        "en": "Which line describes the birds' way of life?",
-        "hi": "पक्षियों के जीवन के बारे में कौन-सी बात सही है?"
+        "en": "What do the birds do with food that is left over?",
+        "hi": "बचे हुए दाने का पक्षी क्या करते हैं?"
        },
        "options": [
         {
-         "en": "They share and take only what they need",
-         "hi": "वे बाँटते हैं और उतना ही लेते हैं जितनी ज़रूरत है"
+         "en": "Leave it for others",
+         "hi": "दूसरों के लिए छोड़ देते हैं"
         },
         {
-         "en": "They keep all the food for themselves",
-         "hi": "वे सारा खाना अपने लिए रखते हैं"
+         "en": "Hide it in the nest",
+         "hi": "घोंसले में छिपा लेते हैं"
         },
         {
-         "en": "They stay locked in cages",
-         "hi": "वे पिंजरों में बंद रहते हैं"
+         "en": "Sell it",
+         "hi": "बेच देते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The birds have no greed. They live and eat together.",
-        "hi": "पक्षियों में लोभ नहीं है। वे साथ रहते और खाते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "The poem says the leftover is left for others.",
-         "hi": "कविता कहती है कि जो बचता है वह दूसरों के लिए छोड़ देते हैं।"
+         "en": "Hiding for yourself is the greedy way.",
+         "hi": "अपने लिए छिपाना लोभ की राह है।"
         },
         {
-         "en": "The sky is their home and they are free.",
-         "hi": "आकाश उनका घर है और वे आज़ाद हैं।"
+         "en": "Birds do not trade.",
+         "hi": "पक्षी व्यापार नहीं करते।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The poem says what is left over is left for others.",
+        "hi": "कविता कहती है कि जो बचता है, दूसरों के लिए छोड़ा जाता है।"
+       }
       },
       {
        "q": {
-        "en": "What does the bird ask man to learn?",
-        "hi": "चिड़िया मनुष्य से क्या सीखने को कहती है?"
+        "en": "What is the \"fetter\" (बेड़ी) the bird talks about?",
+        "hi": "चिड़िया किस \"बेड़ी\" की बात करती है?"
        },
        "options": [
         {
-         "en": "To live freely, without greed",
-         "hi": "बिना लोभ के आज़ादी से जीना"
+         "en": "Chains people make for themselves",
+         "hi": "वे बंधन जो लोग ख़ुद बनाते हैं"
         },
         {
-         "en": "To build bigger cages",
-         "hi": "बड़े पिंजरे बनाना"
+         "en": "A real cage for birds",
+         "hi": "पक्षियों का असली पिंजरा"
         },
         {
-         "en": "To fly in the night only",
-         "hi": "केवल रात में उड़ना"
+         "en": "A rope for cattle",
+         "hi": "पशुओं की रस्सी"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "She says: learn from us to live free in the world.",
-        "hi": "वह कहती है: हमसे सीखो कि दुनिया में आज़ाद कैसे जिया जाता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "The bird calls man a prisoner of his own chains, not a cage builder.",
-         "hi": "चिड़िया मनुष्य को अपने ही बंधनों में बंदी कहती है, पिंजरे बनाने वाला नहीं।"
+         "en": "The bird is talking about people, not cages.",
+         "hi": "चिड़िया लोगों की बात कर रही है, पिंजरे की नहीं।"
         },
         {
-         "en": "The poem says nothing about night flying.",
-         "hi": "कविता में रात की उड़ान की बात नहीं है।"
+         "en": "It is about people's own feet.",
+         "hi": "बात लोगों के अपने पैरों की है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Greed and selfishness tie people up like a fetter.",
+        "hi": "लोभ और स्वार्थ लोगों को बेड़ी की तरह बाँध देते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look at birds near your home or school. Do they share? Do they fight? Write two things you saw.",
-      "hi": "अपने घर या विद्यालय के पास पक्षियों को देखो। क्या वे बाँटते हैं? क्या लड़ते हैं? दो बातें लिखो जो तुमने देखीं।"
+      "en": "Start again and say for each card one thing you could do this week to live the bird's way.",
+      "hi": "फिर से शुरू करो और हर कार्ड पर बोलो कि इस हफ़्ते चिड़िया की राह पर चलने के लिए तुम क्या कर सकते हो।"
      }
     }
    ]
@@ -290,80 +316,124 @@
   {
    "id": "c07-hindi-ghml1-ch09-kriya",
    "topic": "9.2",
-   "template": "grammar",
+   "template": "bhasha",
    "title": {
     "en": "Build sentences and find the verb",
-    "hi": "वाक्य बनाओ और क्रिया खोजो"
+    "hi": "वाक्य बनाओ और क्रिया पहचानो"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "mode": "build",
-    "lang": "hi",
-    "items": [
+    "task": {
+     "en": "Build each sentence: the doer first, the verb at the end",
+     "hi": "हर वाक्य बनाओ: कर्ता पहले, क्रिया आख़िर में"
+    },
+    "sentences": [
      {
-      "id": "s1",
       "words": [
        "चिड़िया",
-       "पीपल",
-       "की",
-       "डाली",
-       "पर",
-       "गाती",
-       "है",
-       "।"
+       "पीपल की",
+       "डाली पर",
+       "गाती है।"
       ],
-      "answer": "चिड़िया पीपल की डाली पर गाती है।",
-      "rule": {
-       "en": "'गाती' tells what the bird does, so it is a verb (क्रिया).",
-       "hi": "'गाती' बताता है कि चिड़िया क्या करती है, इसलिए यह क्रिया है।"
+      "roles": [
+       {
+        "en": "doer",
+        "hi": "कर्ता"
+       },
+       "",
+       {
+        "en": "where?",
+        "hi": "कहाँ?"
+       },
+       {
+        "en": "verb",
+        "hi": "क्रिया"
+       }
+      ],
+      "hint": {
+       "en": "Who sings? Start with the doer, then say where, and end with the verb.",
+       "hi": "कौन गाती है? कर्ता से शुरू करो, फिर कहाँ, और अंत में क्रिया।"
+      },
+      "note": {
+       "en": "\"Gaati hai\" is the verb: it tells what the bird does.",
+       "hi": "\"गाती है\" क्रिया है: यह बताती है कि चिड़िया क्या करती है।"
       }
      },
      {
-      "id": "s2",
       "words": [
        "चिड़िया",
-       "हमें",
-       "संदेश",
-       "सुनाती",
-       "है",
-       "।"
+       "हमें संदेश",
+       "सुनाती है।"
       ],
-      "answer": "चिड़िया हमें संदेश सुनाती है।",
-      "rule": {
-       "en": "'सुनाती' is the verb here. It shows the work of telling.",
-       "hi": "यहाँ 'सुनाती' क्रिया है। वह सुनाने का काम बताती है।"
+      "roles": [
+       {
+        "en": "doer",
+        "hi": "कर्ता"
+       },
+       {
+        "en": "to whom, what?",
+        "hi": "किसे, क्या?"
+       },
+       {
+        "en": "verb",
+        "hi": "क्रिया"
+       }
+      ],
+      "note": {
+       "en": "\"Sunaati hai\" is the verb: the work of telling.",
+       "hi": "\"सुनाती है\" क्रिया है: सुनाने का काम।"
       }
      },
      {
-      "id": "s3",
       "words": [
        "पक्षी",
        "मिलकर",
-       "रहते",
-       "हैं",
-       "।"
+       "रहते हैं।"
       ],
-      "answer": "पक्षी मिलकर रहते हैं।",
-      "rule": {
-       "en": "'रहते हैं' is the verb. It tells how the birds live.",
-       "hi": "'रहते हैं' क्रिया है। वह बताती है कि पक्षी कैसे रहते हैं।"
+      "roles": [
+       {
+        "en": "doer",
+        "hi": "कर्ता"
+       },
+       {
+        "en": "how?",
+        "hi": "कैसे?"
+       },
+       {
+        "en": "verb",
+        "hi": "क्रिया"
+       }
+      ],
+      "note": {
+       "en": "\"Rehte hain\" is the verb: how the birds live.",
+       "hi": "\"रहते हैं\" क्रिया है: पक्षी कैसे रहते हैं।"
       }
      },
      {
-      "id": "s4",
       "words": [
        "वे",
-       "आसमान",
-       "में",
-       "उड़ते",
-       "हैं",
-       "।"
+       "आसमान में",
+       "उड़ते हैं।"
       ],
-      "answer": "वे आसमान में उड़ते हैं।",
-      "rule": {
-       "en": "'उड़ते हैं' is the verb. It shows the work of flying.",
-       "hi": "'उड़ते हैं' क्रिया है। वह उड़ने का काम बताती है।"
+      "roles": [
+       {
+        "en": "doer",
+        "hi": "कर्ता"
+       },
+       {
+        "en": "where?",
+        "hi": "कहाँ?"
+       },
+       {
+        "en": "verb",
+        "hi": "क्रिया"
+       }
+      ],
+      "note": {
+       "en": "\"Udte hain\" is the verb: the work of flying.",
+       "hi": "\"उड़ते हैं\" क्रिया है: उड़ने का काम।"
       }
      }
     ]
@@ -371,56 +441,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:s1",
-     "expect": "built:s1",
+     "target": "tile:*",
+     "expect": "built:1",
      "say": {
-      "en": "Tap the words in order to build the sentence, then press Check.",
-      "hi": "शब्दों को क्रम से छूकर वाक्य बनाओ, फिर जाँचो दबाओ।"
+      "en": "Build the first sentence. Who sings? Tap the doer first, and the verb last.",
+      "hi": "पहला वाक्य बनाओ। कौन गाती है? पहले कर्ता छुओ, और क्रिया सबसे आख़िर में।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "In 'चिड़िया गाती है', which word shows the work done?",
-      "hi": "'चिड़िया गाती है' में काम बताने वाला शब्द कौन-सा है?"
+      "en": "In \"पक्षी मिलकर रहते हैं।\", which words are the verb?",
+      "hi": "\"पक्षी मिलकर रहते हैं।\" में क्रिया कौन-सी है?"
      },
      "options": [
       {
-       "id": "gaati",
-       "en": "गाती",
-       "hi": "गाती"
+       "id": "rehte",
+       "en": "रहते हैं",
+       "hi": "रहते हैं"
       },
       {
-       "id": "chidiya",
-       "en": "चिड़िया",
-       "hi": "चिड़िया"
+       "id": "pakshi",
+       "en": "पक्षी",
+       "hi": "पक्षी"
+      },
+      {
+       "id": "milkar",
+       "en": "मिलकर",
+       "hi": "मिलकर"
       }
      ],
-     "answer": "gaati"
+     "answer": "rehte"
     },
     {
      "kind": "do",
-     "target": "answer",
-     "expect": "built:s2",
+     "target": "tile:*",
+     "expect": "built",
      "say": {
-      "en": "Build the next sentence.",
-      "hi": "अगला वाक्य बनाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "done",
-     "say": {
-      "en": "Build the rest of the sentences.",
-      "hi": "बाक़ी वाक्य बनाओ।"
+      "en": "Build the other three sentences. Under each word you will see its part of the sentence.",
+      "hi": "बाक़ी तीन वाक्य बनाओ। हर शब्द के नीचे उसका काम दिखेगा।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Words that show a work being done, like गाती, सुनाती, रहते हैं and उड़ते हैं, are called verbs (क्रिया). Every sentence needs a verb to tell what someone does.",
-      "hi": "जो शब्द किसी काम का होना बताते हैं, जैसे गाती, सुनाती, रहते हैं और उड़ते हैं, उन्हें क्रिया कहते हैं। हर वाक्य में कोई क्रिया चाहिए जो बताए कि कोई क्या करता है।"
+      "en": "A verb (क्रिया) tells what someone does or what happens: gaati hai, sunaati hai, rehte hain, udte hain. In a Hindi sentence the doer (कर्ता) usually comes first and the verb at the end.",
+      "hi": "क्रिया वह शब्द है जो बताए कि कोई क्या करता है या क्या होता है: गाती है, सुनाती है, रहते हैं, उड़ते हैं। हिंदी वाक्य में आम तौर पर कर्ता पहले और क्रिया आख़िर में आती है।"
      }
     },
     {
@@ -428,47 +494,365 @@
      "items": [
       {
        "q": {
-        "en": "Which word in 'पक्षी आसमान में उड़ते हैं' is the verb?",
-        "hi": "'पक्षी आसमान में उड़ते हैं' में क्रिया कौन-सी है?"
+        "en": "Which word is the verb in \"मीरा गीत गाती है\"?",
+        "hi": "\"मीरा गीत गाती है\" में क्रिया कौन-सी है?"
        },
        "options": [
         {
-         "en": "उड़ते हैं",
-         "hi": "उड़ते हैं"
+         "en": "गाती है",
+         "hi": "गाती है"
         },
         {
-         "en": "पक्षी",
-         "hi": "पक्षी"
+         "en": "गीत",
+         "hi": "गीत"
         },
         {
-         "en": "आसमान",
-         "hi": "आसमान"
+         "en": "मीरा",
+         "hi": "मीरा"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "'उड़ते हैं' tells the work being done.",
-        "hi": "'उड़ते हैं' काम का होना बताता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "'पक्षी' names the doer; it is a noun (संज्ञा).",
-         "hi": "'पक्षी' करने वाले का नाम है; यह संज्ञा है।"
+         "en": "\"Geet\" is the thing sung, a noun.",
+         "hi": "\"गीत\" वह चीज़ है जो गाई जाती है, संज्ञा है।"
         },
         {
-         "en": "'आसमान' is a place name; it is a noun (संज्ञा).",
-         "hi": "'आसमान' स्थान का नाम है; यह संज्ञा है।"
+         "en": "\"Mira\" is the doer.",
+         "hi": "\"मीरा\" कर्ता है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "\"Gaati hai\" tells what Mira does.",
+        "hi": "\"गाती है\" बताती है कि मीरा क्या करती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "In a Hindi sentence, where does the verb usually come?",
+        "hi": "हिंदी वाक्य में क्रिया आम तौर पर कहाँ आती है?"
+       },
+       "options": [
+        {
+         "en": "At the end",
+         "hi": "आख़िर में"
+        },
+        {
+         "en": "At the start",
+         "hi": "शुरू में"
+        },
+        {
+         "en": "Always in the middle",
+         "hi": "हमेशा बीच में"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The doer usually comes first.",
+         "hi": "शुरू में आम तौर पर कर्ता आता है।"
+        },
+        {
+         "en": "The middle tells where, how or what.",
+         "hi": "बीच में कहाँ, कैसे या क्या आता है।"
+        }
+       ],
+       "why": {
+        "en": "Hindi sentences usually end with the verb.",
+        "hi": "हिंदी वाक्य आम तौर पर क्रिया पर ख़त्म होते हैं।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Write two sentences about birds. Underline the verb in each.",
-      "hi": "पक्षियों पर दो वाक्य लिखो। हर वाक्य की क्रिया पर रेखा खींचो।"
+      "en": "Say three sentences about birds you have seen. In each, clap once on the verb.",
+      "hi": "जो पक्षी तुमने देखे हैं, उन पर तीन वाक्य बोलो। हर वाक्य में क्रिया पर एक ताली बजाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch09-vilom",
+   "topic": "9.4",
+   "template": "bhasha",
+   "title": {
+    "en": "Opposite words",
+    "hi": "विलोम शब्द"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "pairs",
+    "task": {
+     "en": "Join each word with its opposite",
+     "hi": "हर शब्द को उसके विलोम से जोड़ो"
+    },
+    "pairs": [
+     {
+      "id": "lobh",
+      "a": {
+       "word": "लोभ",
+       "text": {
+        "en": "greed",
+        "hi": "लालच"
+       }
+      },
+      "b": {
+       "word": "संतोष",
+       "text": {
+        "en": "being content",
+        "hi": "जितना है, उसमें ख़ुश"
+       }
+      },
+      "why": {
+       "en": "Greed wants more; contentment is happy with enough.",
+       "hi": "लोभ और माँगता है; संतोष जितना है, उसमें ख़ुश रहता है।"
+      }
+     },
+     {
+      "id": "nirbhay",
+      "a": {
+       "word": "निर्भय",
+       "text": {
+        "en": "fearless",
+        "hi": "बिना डर का"
+       }
+      },
+      "b": {
+       "word": "भयभीत",
+       "text": {
+        "en": "frightened",
+        "hi": "डरा हुआ"
+       }
+      },
+      "why": {
+       "en": "Nir-bhay is without fear; bhay-bheet is full of fear.",
+       "hi": "निर्भय मतलब बिना डर; भयभीत मतलब डरा हुआ।"
+      }
+     },
+     {
+      "id": "azad",
+      "a": {
+       "word": "आज़ाद",
+       "text": {
+        "en": "free",
+        "hi": "बंधन से छूटा"
+       }
+      },
+      "b": {
+       "word": "बंदी",
+       "text": {
+        "en": "captive",
+        "hi": "क़ैद में"
+       }
+      },
+      "why": {
+       "en": "A free bird flies; a captive one is shut in.",
+       "hi": "आज़ाद पक्षी उड़ता है; बंदी पक्षी बंद रहता है।"
+      }
+     },
+     {
+      "id": "saath",
+      "a": {
+       "word": "साथ",
+       "text": {
+        "en": "together",
+        "hi": "संग-संग"
+       }
+      },
+      "b": {
+       "word": "अकेले",
+       "text": {
+        "en": "alone",
+        "hi": "बिना किसी के"
+       }
+      },
+      "why": {
+       "en": "Together is with others; alone is by oneself.",
+       "hi": "साथ मतलब दूसरों के संग; अकेले मतलब बिना किसी के।"
+      }
+     },
+     {
+      "id": "apna",
+      "a": {
+       "word": "अपना",
+       "text": {
+        "en": "one's own",
+        "hi": "मेरा, हमारा"
+       }
+      },
+      "b": {
+       "word": "पराया",
+       "text": {
+        "en": "someone else's",
+        "hi": "दूसरे का"
+       }
+      },
+      "why": {
+       "en": "What is mine is apna; what is another's is paraya.",
+       "hi": "जो मेरा है वह अपना; जो दूसरे का है वह पराया।"
+      }
+     },
+     {
+      "id": "upar",
+      "a": {
+       "word": "ऊपर",
+       "text": {
+        "en": "up",
+        "hi": "ऊँचाई की ओर"
+       }
+      },
+      "b": {
+       "word": "नीचे",
+       "text": {
+        "en": "down",
+        "hi": "नीचे की ओर"
+       }
+      },
+      "why": {
+       "en": "The bird flies up, the grain lies down below.",
+       "hi": "चिड़िया ऊपर उड़ती है, दाना नीचे पड़ा है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "r:lobh",
+     "expect": "matched:lobh",
+     "say": {
+      "en": "The first word is लोभ (greed). Its opposite is संतोष. Tap it.",
+      "hi": "पहला शब्द है लोभ। उसका विलोम है संतोष। उसे छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What is the opposite of \"निर्भय\"?",
+      "hi": "\"निर्भय\" का विलोम क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "bhay",
+       "en": "भयभीत (frightened)",
+       "hi": "भयभीत"
+      },
+      {
+       "id": "veer",
+       "en": "वीर (brave)",
+       "hi": "वीर"
+      },
+      {
+       "id": "khush",
+       "en": "ख़ुश (happy)",
+       "hi": "ख़ुश"
+      }
+     ],
+     "answer": "bhay"
+    },
+    {
+     "kind": "do",
+     "target": "r:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Join the rest of the opposites.",
+      "hi": "बाक़ी विलोम जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Opposite words (विलोम शब्द) have opposite meanings. Some are made with a part like nir- (without): nirbhay means without fear. Opposites help us show a contrast, as the poem does between birds and greedy people.",
+      "hi": "विलोम शब्दों के अर्थ उल्टे होते हैं। कुछ \"निर्\" (बिना) जैसे हिस्से से बनते हैं: निर्भय मतलब बिना डर। विलोम से हम फ़र्क़ दिखाते हैं, जैसे कविता पक्षियों और लालची लोगों में दिखाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pair is NOT a pair of opposites?",
+        "hi": "कौन-सा जोड़ा विलोम का नहीं है?"
+       },
+       "options": [
+        {
+         "en": "पक्षी, चिड़िया",
+         "hi": "पक्षी, चिड़िया"
+        },
+        {
+         "en": "ऊपर, नीचे",
+         "hi": "ऊपर, नीचे"
+        },
+        {
+         "en": "अपना, पराया",
+         "hi": "अपना, पराया"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Up and down are opposites.",
+         "hi": "ऊपर और नीचे विलोम हैं।"
+        },
+        {
+         "en": "Own and someone else's are opposites.",
+         "hi": "अपना और पराया विलोम हैं।"
+        }
+       ],
+       "why": {
+        "en": "Pakshi and chidiya mean nearly the same: they are synonyms (पर्यायवाची).",
+        "hi": "पक्षी और चिड़िया का अर्थ लगभग एक है: ये पर्यायवाची हैं।"
+       }
+      },
+      {
+       "q": {
+        "en": "Opposite of \"आज़ाद\"?",
+        "hi": "\"आज़ाद\" का विलोम?"
+       },
+       "options": [
+        {
+         "en": "बंदी",
+         "hi": "बंदी"
+        },
+        {
+         "en": "ख़ुश",
+         "hi": "ख़ुश"
+        },
+        {
+         "en": "ऊँचा",
+         "hi": "ऊँचा"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Khush is about feeling, not freedom.",
+         "hi": "ख़ुश भाव बताता है, आज़ादी नहीं।"
+        },
+        {
+         "en": "Ooncha is about height.",
+         "hi": "ऊँचा ऊँचाई बताता है।"
+        }
+       ],
+       "why": {
+        "en": "Free and captive are opposites.",
+        "hi": "आज़ाद और बंदी विलोम हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find two more opposite pairs about birds or the sky, and use each pair in one sentence.",
+      "hi": "पक्षियों या आसमान से जुड़े दो और विलोम जोड़े खोजो और हर जोड़े से एक वाक्य बनाओ।"
      }
     }
    ]

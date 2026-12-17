@@ -26,29 +26,57 @@
    "title": "Poet's message: nature's beauty depends on rain",
    "labs": [],
    "why_no_lab": "This closing thought is for the class to say in its own words after the two labs."
+  },
+  {
+   "n": "7.4",
+   "title": "Words: synonyms (पर्यायवाची) of बादल",
+   "labs": [
+    "c07-hindi-ghml1-ch07-paryay"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "7.5",
+   "title": "Writing: a paragraph on a rainy day",
+   "labs": [
+    "c07-hindi-ghml1-ch07-para"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch07-who",
    "topic": "7.1",
-   "template": "match",
+   "template": "rachna",
    "title": {
     "en": "Who does what in the rain?",
-    "hi": "बरसात में कौन क्या करता है?"
+    "hi": "बारिश में कौन क्या करता है?"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
+    "mode": "pairs",
+    "left": {
+     "en": "Who (doer)",
+     "hi": "कौन (कर्ता)"
+    },
+    "right": {
+     "en": "Does what (verb)",
+     "hi": "क्या करता (क्रिया)"
+    },
+    "ask": {
+     "en": "What does the lit one do in the rain?",
+     "hi": "चमकता कर्ता बारिश में क्या करता है?"
+    },
     "pairs": [
      {
       "id": "light",
-      "left": {
+      "a": {
        "en": "बिजली",
        "hi": "बिजली"
       },
-      "right": {
+      "b": {
        "en": "Flashes in the sky",
        "hi": "आकाश में चमकती है"
       },
@@ -59,11 +87,11 @@
      },
      {
       "id": "cloud",
-      "left": {
+      "a": {
        "en": "बादल",
        "hi": "बादल"
       },
-      "right": {
+      "b": {
        "en": "Rumble and thunder",
        "hi": "गरजते हैं"
       },
@@ -74,11 +102,11 @@
      },
      {
       "id": "peacock",
-      "left": {
+      "a": {
        "en": "मोर",
        "hi": "मोर"
       },
-      "right": {
+      "b": {
        "en": "Dance in the forest",
        "hi": "वन में नाचते हैं"
       },
@@ -89,11 +117,11 @@
      },
      {
       "id": "frog",
-      "left": {
+      "a": {
        "en": "मेंढक",
        "hi": "मेंढक"
       },
-      "right": {
+      "b": {
        "en": "Sing sweet songs",
        "hi": "मीठे गीत गाकर लुभाते हैं"
       },
@@ -104,11 +132,11 @@
      },
      {
       "id": "swan",
-      "left": {
+      "a": {
        "en": "हंस",
        "hi": "हंस"
       },
-      "right": {
+      "b": {
        "en": "Walk in a neat line",
        "hi": "पंक्ति बाँधकर चलते हैं"
       },
@@ -119,11 +147,11 @@
      },
      {
       "id": "farmer",
-      "left": {
+      "a": {
        "en": "किसान",
        "hi": "किसान"
       },
-      "right": {
+      "b": {
        "en": "Sing happily as they work",
        "hi": "खुश होकर गीत गाते हैं"
       },
@@ -137,52 +165,61 @@
    "steps": [
     {
      "kind": "do",
-     "target": "left:light",
+     "target": "right:*",
      "expect": "matched:light",
      "say": {
-      "en": "Tap who or what is on the left, then tap what it does on the right.",
-      "hi": "बाईं ओर कोई नाम छुओ, फिर दाईं ओर उसका काम छुओ।"
+      "en": "Lightning is lit on the left. Tap what it does.",
+      "hi": "बाईं ओर बिजली चमक रही है। वह क्या करती है, उस पर टैप करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which bird or animal dances in the rains?",
-      "hi": "बरसात में कौन नाचता है?"
+      "en": "What do peacocks do when it rains?",
+      "hi": "बारिश होने पर मोर क्या करते हैं?"
      },
      "options": [
       {
-       "id": "peacock",
-       "en": "Peacock",
-       "hi": "मोर"
+       "id": "dance",
+       "en": "Dance in the forest",
+       "hi": "वन में नाचते हैं"
       },
       {
-       "id": "frog",
-       "en": "Frog",
-       "hi": "मेंढक"
+       "id": "sleep",
+       "en": "Go to sleep",
+       "hi": "सो जाते हैं"
       },
       {
-       "id": "swan",
-       "en": "Swan",
-       "hi": "हंस"
+       "id": "fly",
+       "en": "Fly far away",
+       "hi": "दूर उड़ जाते हैं"
       }
      ],
-     "answer": "peacock"
+     "answer": "dance"
     },
     {
      "kind": "do",
-     "target": "left:farmer",
-     "expect": "all-matched",
+     "target": "right:*",
+     "expect": "matched:cloud",
      "say": {
-      "en": "Match all the rest.",
-      "hi": "बाक़ी सब मिलाओ।"
+      "en": "Next: the clouds.",
+      "hi": "अगला: बादल।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The poem 'Varsha-Bahar' shows the whole world cheered up by rain. Clouds thunder, lightning flashes, peacocks dance, frogs sing, swans walk in rows and farmers sing. Rain brings joy to every living thing.",
-      "hi": "'वर्षा-बहार' कविता में सारा संसार बरसात से खिल उठता है। बादल गरजते हैं, बिजली चमकती है, मोर नाचते हैं, मेंढक गाते हैं, हंस कतार में चलते हैं और किसान गाते हैं। बरसात हर जीव को ख़ुशी देती है।"
+      "en": "The poem shows the whole world cheered up by rain. Clouds thunder, lightning flashes, peacocks dance, frogs sing, swans walk in rows and farmers sing. Each line has a doer (कर्ता) and an action (क्रिया), and every action is full of joy.",
+      "hi": "कविता दिखाती है कि बारिश से पूरी दुनिया ख़ुश हो जाती है। बादल गरजते हैं, बिजली चमकती है, मोर नाचते हैं, मेंढक गाते हैं, हंस पंक्ति बाँधकर चलते हैं और किसान गीत गाते हैं। हर पंक्ति में एक कर्ता और एक क्रिया है, और हर क्रिया ख़ुशी से भरी है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:*",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match all the others.",
+      "hi": "बाक़ी सबके जोड़े बनाओ।"
      }
     },
     {
@@ -190,83 +227,83 @@
      "items": [
       {
        "q": {
-        "en": "Who sings sweet songs in the ponds during the rains?",
-        "hi": "बरसात में तालाबों के पास मीठे गीत कौन गाता है?"
+        "en": "Why do the farmers sing happily?",
+        "hi": "किसान ख़ुश होकर गीत क्यों गाते हैं?"
        },
        "options": [
         {
-         "en": "Frogs",
-         "hi": "मेंढक"
+         "en": "Rain helps their crops",
+         "hi": "बारिश से फ़सल को फ़ायदा होता है"
         },
         {
-         "en": "Peacocks",
-         "hi": "मोर"
+         "en": "They are on holiday",
+         "hi": "उनकी छुट्टी है"
         },
         {
-         "en": "Swans",
-         "hi": "हंस"
+         "en": "It is too hot",
+         "hi": "बहुत गर्मी है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Frogs charm everyone with their song after the rain.",
-        "hi": "बारिश के बाद मेंढक अपने गीत से सबको लुभाते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Peacocks dance in the forest. They do not sing in the pond.",
-         "hi": "मोर वन में नाचते हैं, तालाब में गाते नहीं।"
+         "en": "The poem links their joy to rain.",
+         "hi": "कविता उनकी ख़ुशी को बारिश से जोड़ती है।"
         },
         {
-         "en": "Swans walk in a row; they do not sing sweet songs in the poem.",
-         "hi": "हंस कतार में चलते हैं; कविता में वे गाते नहीं।"
+         "en": "Rain brings coolness, not heat.",
+         "hi": "बारिश ठंडक लाती है, गर्मी नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "Rain waters the fields, so the farmers are glad.",
+        "hi": "बारिश खेतों को सींचती है, इसलिए किसान ख़ुश हैं।"
+       }
       },
       {
        "q": {
-        "en": "Why are farmers happy in the rainy season?",
-        "hi": "बरसात में किसान ख़ुश क्यों हैं?"
+        "en": "In \"मोर वन में नाचते हैं\", the doer (कर्ता) is...",
+        "hi": "\"मोर वन में नाचते हैं\" में कर्ता है..."
        },
        "options": [
         {
-         "en": "Rain waters the fields",
-         "hi": "बारिश खेतों को पानी देती है"
+         "en": "मोर",
+         "hi": "मोर"
         },
         {
-         "en": "They like thunder",
-         "hi": "उन्हें गर्जन पसंद है"
+         "en": "वन",
+         "hi": "वन"
         },
         {
-         "en": "They do not need rain",
-         "hi": "उन्हें बारिश की ज़रूरत नहीं"
+         "en": "नाचते हैं",
+         "hi": "नाचते हैं"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The poem says the beauty of the whole world depends on rain.",
-        "hi": "कविता कहती है कि सारे संसार की शोभा वर्षा पर निर्भर है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Thunder is only a sound. The real joy is water for the fields.",
-         "hi": "गर्जन केवल आवाज़ है। असली ख़ुशी खेतों को पानी मिलने की है।"
+         "en": "वन is the place.",
+         "hi": "\"वन\" जगह है।"
         },
         {
-         "en": "Farmers need rain a great deal; that is why they are glad.",
-         "hi": "किसानों को बारिश की बहुत ज़रूरत होती है; इसी से वे ख़ुश हैं।"
+         "en": "नाचते हैं is the action (verb).",
+         "hi": "\"नाचते हैं\" काम (क्रिया) है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The peacocks do the dancing, so मोर is the doer.",
+        "hi": "नाचने का काम मोर करते हैं, इसलिए कर्ता \"मोर\" है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Look out of the window or step out on a rainy day. Find one animal or plant that shows rain joy. Tell your class.",
-      "hi": "बरसात के दिन खिड़की से देखो या बाहर जाओ। कोई जीव या पौधा खोजो जो बरसात में ख़ुश दिखे। कक्षा को बताओ।"
+      "en": "On a rainy day, find one animal or plant that shows rain joy. Say it as a sentence with a doer and a verb.",
+      "hi": "बारिश के दिन कोई एक जीव या पौधा ढूँढो जो बारिश की ख़ुशी दिखाए। उसे कर्ता और क्रिया वाले वाक्य में बोलो।"
      }
     }
    ]
@@ -274,26 +311,31 @@
   {
    "id": "c07-hindi-ghml1-ch07-senses",
    "topic": "7.2",
-   "template": "sort",
+   "template": "rachna",
    "title": {
     "en": "See, hear or feel the rain",
-    "hi": "बारिश को देखो, सुनो या महसूस करो"
+    "hi": "बारिश को देखो, सुनो, महसूस करो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
+    "mode": "sort",
+    "ask": {
+     "en": "Which sense does this use?",
+     "hi": "इसमें कौन-सी इंद्रिय काम आती है?"
+    },
     "bins": [
      {
       "id": "see",
       "label": {
-       "en": "Seen with the eyes",
+       "en": "Seen",
        "hi": "आँखों से देखा"
       }
      },
      {
       "id": "hear",
       "label": {
-       "en": "Heard with the ears",
+       "en": "Heard",
        "hi": "कानों से सुना"
       }
      },
@@ -301,7 +343,7 @@
       "id": "feel",
       "label": {
        "en": "Felt or smelt",
-       "hi": "त्वचा या नाक से महसूस किया"
+       "hi": "छूकर या सूँघकर"
       }
      }
     ],
@@ -407,52 +449,52 @@
    "steps": [
     {
      "kind": "do",
-     "target": "card:lightning",
-     "expect": "placed:lightning",
+     "target": "bin:*",
+     "expect": "sorted:*",
      "say": {
-      "en": "Tap a card, then tap the bin where it belongs.",
-      "hi": "कोई कार्ड छुओ, फिर उस डिब्बे को छुओ जहाँ वह सही है।"
+      "en": "Read the card. Do we see it, hear it, or feel or smell it?",
+      "hi": "कार्ड पढ़ो। इसे हम देखते हैं, सुनते हैं, या छूकर-सूँघकर महसूस करते हैं?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which sense do you use for thunder?",
-      "hi": "गर्जन के लिए तुम कौन-सी इंद्रिय का प्रयोग करते हो?"
+      "en": "\"ज़मीन पर बारिश की टप-टप\" — which sense?",
+      "hi": "\"ज़मीन पर बारिश की टप-टप\" — कौन-सी इंद्रिय?"
      },
      "options": [
       {
-       "id": "eyes",
-       "en": "Eyes",
-       "hi": "आँखें"
+       "id": "hear",
+       "en": "Hearing",
+       "hi": "सुनना"
       },
       {
-       "id": "ears",
-       "en": "Ears",
-       "hi": "कान"
+       "id": "see",
+       "en": "Seeing",
+       "hi": "देखना"
       },
       {
-       "id": "skin",
-       "en": "Skin",
-       "hi": "त्वचा"
+       "id": "feel",
+       "en": "Touch",
+       "hi": "छूना"
       }
      ],
-     "answer": "ears"
+     "answer": "hear"
     },
     {
      "kind": "do",
-     "target": "card:rose",
-     "expect": "sorted",
+     "target": "bin:*",
+     "expect": "all-sorted",
      "say": {
-      "en": "Sort all the cards, then press Check.",
-      "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "Sort all the cards.",
+      "hi": "सारे कार्ड छाँटो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A good poem lets us see, hear and feel a scene. This poem has sights like lightning and dancing peacocks, sounds like thunder and frog songs, and feelings like cool breeze and the rose's scent. Using all the senses makes the rain real.",
-      "hi": "अच्छी कविता हमें दृश्य को देखने, सुनने और महसूस करने देती है। इस कविता में बिजली और नाचते मोर जैसे दृश्य हैं, गर्जन और मेंढक के गीत जैसी आवाज़ें हैं, और ठंडी हवा तथा गुलाब की महक जैसे अनुभव हैं। सारी इंद्रियों से बरसात सच्ची लगती है।"
+      "en": "A good poem lets us see, hear and feel a scene. This poem has sights like lightning and dancing peacocks, sounds like thunder and frog songs, and feelings like a cool breeze and the rose's scent. Words of the senses make the rain real.",
+      "hi": "अच्छी कविता हमें दृश्य को देखने, सुनने और महसूस करने देती है। इस कविता में बिजली और नाचते मोर जैसे दृश्य, गरजते बादल और मेंढकों के गीत जैसी आवाज़ें, और ठंडी हवा और गुलाब की सुगंध जैसे एहसास हैं। इंद्रियों वाले शब्द बारिश को सच्चा बना देते हैं।"
      }
     },
     {
@@ -460,47 +502,532 @@
      "items": [
       {
        "q": {
-        "en": "Which sense tells you about the rose's scent?",
-        "hi": "गुलाब की महक के बारे में कौन-सी इंद्रिय बताती है?"
+        "en": "\"बादलों का गरजना\" uses which sense?",
+        "hi": "\"बादलों का गरजना\" किस इंद्रिय से जाना जाता है?"
        },
        "options": [
         {
-         "en": "Nose",
-         "hi": "नाक"
+         "en": "Hearing",
+         "hi": "सुनना"
         },
         {
-         "en": "Ears",
-         "hi": "कान"
+         "en": "Seeing",
+         "hi": "देखना"
         },
         {
-         "en": "Eyes",
-         "hi": "आँखें"
+         "en": "Smell",
+         "hi": "सूँघना"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "We smell with the nose.",
-        "hi": "हम नाक से सूँघते हैं।"
-       },
        "wrong": [
         "",
         {
-         "en": "Ears hear sounds such as thunder, not scents.",
-         "hi": "कान गर्जन जैसी आवाज़ें सुनते हैं, महक नहीं।"
+         "en": "Thunder is a sound; lightning is what we see.",
+         "hi": "गर्जन आवाज़ है; देखी तो बिजली जाती है।"
         },
         {
-         "en": "Eyes see colour and shape, but the scent is smelt.",
-         "hi": "आँखें रंग और आकार देखती हैं, महक नाक से आती है।"
+         "en": "Thunder has no smell.",
+         "hi": "गर्जन की कोई गंध नहीं।"
         }
-       ]
+       ],
+       "why": {
+        "en": "We hear thunder.",
+        "hi": "गर्जन कानों से सुनाई देता है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why do poets use words of the senses?",
+        "hi": "कवि इंद्रियों वाले शब्द क्यों लेते हैं?"
+       },
+       "options": [
+        {
+         "en": "To make the scene feel real",
+         "hi": "ताकि दृश्य सच्चा लगे"
+        },
+        {
+         "en": "To make the poem longer",
+         "hi": "ताकि कविता लंबी हो"
+        },
+        {
+         "en": "Because rhyme needs them",
+         "hi": "क्योंकि तुक के लिए ज़रूरी हैं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Length is not the reason.",
+         "hi": "लंबाई कारण नहीं है।"
+        },
+        {
+         "en": "Rhyme can be made with any words.",
+         "hi": "तुक किसी भी शब्द से बन सकती है।"
+        }
+       ],
+       "why": {
+        "en": "When we can see, hear and feel it, the rain comes alive.",
+        "hi": "जब हम उसे देख, सुन और महसूस कर सकें, तो बारिश जीवित हो उठती है।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Close your eyes for one minute on a rainy day. Write down three sounds you hear and one thing you feel.",
-      "hi": "बरसात के दिन एक मिनट आँखें बंद करो। तीन आवाज़ें लिखो जो सुनीं और एक चीज़ जो महसूस हुई।"
+      "en": "Close your eyes for one minute on a rainy day. Write three sounds you hear and one thing you feel.",
+      "hi": "बारिश के दिन एक मिनट आँखें बंद करो। तीन आवाज़ें लिखो जो सुनाई दें और एक चीज़ जो महसूस हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch07-paryay",
+   "topic": "7.4",
+   "template": "rachna",
+   "title": {
+    "en": "Word web: बादल",
+    "hi": "शब्द-जाल: बादल"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "web",
+    "centre": {
+     "en": "cloud",
+     "hi": "बादल"
+    },
+    "ask": {
+     "en": "Tap every word that means cloud",
+     "hi": "हर उस शब्द पर टैप करो जिसका अर्थ बादल है"
+    },
+    "tip": {
+     "en": "Synonyms of a word can be used in its place without changing the meaning.",
+     "hi": "पर्यायवाची शब्द को उसकी जगह रखने पर अर्थ नहीं बदलता।"
+    },
+    "words": [
+     {
+      "id": "megh",
+      "w": {
+       "en": "megh",
+       "hi": "मेघ"
+      },
+      "ok": true,
+      "why": {
+       "en": "मेघ is a common word for cloud in poems.",
+       "hi": "कविताओं में बादल के लिए \"मेघ\" ख़ूब आता है।"
+      }
+     },
+     {
+      "id": "ghan",
+      "w": {
+       "en": "ghan",
+       "hi": "घन"
+      },
+      "ok": true,
+      "why": {
+       "en": "घन means a thick cloud.",
+       "hi": "\"घन\" यानी घना बादल।"
+      }
+     },
+     {
+      "id": "jaldhar",
+      "w": {
+       "en": "jaldhar",
+       "hi": "जलधर"
+      },
+      "ok": true,
+      "why": {
+       "en": "जलधर means \"one who holds water\": a cloud.",
+       "hi": "\"जलधर\" यानी जल को धारण करने वाला: बादल।"
+      }
+     },
+     {
+      "id": "badra",
+      "w": {
+       "en": "badra",
+       "hi": "बदरा"
+      },
+      "ok": true,
+      "why": {
+       "en": "बदरा is the folk-song word for cloud.",
+       "hi": "लोकगीतों में बादल को \"बदरा\" कहते हैं।"
+      }
+     },
+     {
+      "id": "bijli",
+      "w": {
+       "en": "lightning",
+       "hi": "बिजली"
+      },
+      "ok": false,
+      "why": {
+       "en": "बिजली comes with clouds, but it is lightning, not a cloud.",
+       "hi": "बिजली बादलों के साथ आती है, पर वह बादल नहीं।"
+      }
+     },
+     {
+      "id": "pawan",
+      "w": {
+       "en": "wind",
+       "hi": "पवन"
+      },
+      "ok": false,
+      "why": {
+       "en": "पवन means wind.",
+       "hi": "\"पवन\" यानी हवा।"
+      }
+     },
+     {
+      "id": "dharti",
+      "w": {
+       "en": "earth",
+       "hi": "धरती"
+      },
+      "ok": false,
+      "why": {
+       "en": "धरती is the earth below, not the cloud above.",
+       "hi": "\"धरती\" नीचे की ज़मीन है, ऊपर का बादल नहीं।"
+      }
+     },
+     {
+      "id": "suraj",
+      "w": {
+       "en": "sun",
+       "hi": "सूरज"
+      },
+      "ok": false,
+      "why": {
+       "en": "सूरज is the sun.",
+       "hi": "\"सूरज\" सूर्य है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "word:*",
+     "expect": "linked:*",
+     "say": {
+      "en": "Tap one word that means the same as बादल.",
+      "hi": "बादल जैसा अर्थ देने वाले किसी एक शब्द पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is \"बिजली\" a synonym of बादल?",
+      "hi": "क्या \"बिजली\" बादल का पर्यायवाची है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, it only comes with clouds",
+       "hi": "नहीं, वह बस बादलों के साथ आती है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes",
+       "hi": "हाँ"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "word:*",
+     "expect": "web-done",
+     "say": {
+      "en": "Join all the synonyms.",
+      "hi": "सारे पर्यायवाची जोड़ो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Synonyms (पर्यायवाची) are different words with the same meaning. Poets like them for sound and beat: बादल, मेघ, घन, जलधर, बदरा. A word that only goes with clouds, like बिजली, is not a synonym.",
+      "hi": "पर्यायवाची अलग-अलग शब्द हैं जिनका अर्थ एक होता है। कवि आवाज़ और लय के लिए इन्हें पसंद करते हैं: बादल, मेघ, घन, जलधर, बदरा। जो शब्द बस बादलों के साथ आता है, जैसे बिजली, वह पर्यायवाची नहीं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which is a synonym of बादल?",
+        "hi": "बादल का पर्यायवाची कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "मेघ",
+         "hi": "मेघ"
+        },
+        {
+         "en": "पवन",
+         "hi": "पवन"
+        },
+        {
+         "en": "सूरज",
+         "hi": "सूरज"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "पवन is wind.",
+         "hi": "\"पवन\" हवा है।"
+        },
+        {
+         "en": "सूरज is the sun.",
+         "hi": "\"सूरज\" सूर्य है।"
+        }
+       ],
+       "why": {
+        "en": "मेघ means cloud.",
+        "hi": "\"मेघ\" यानी बादल।"
+       }
+      },
+      {
+       "q": {
+        "en": "Why might a poet write घन instead of बादल?",
+        "hi": "कवि \"बादल\" की जगह \"घन\" क्यों लिख सकता है?"
+       },
+       "options": [
+        {
+         "en": "It fits the beat or the rhyme",
+         "hi": "यह लय या तुक में जमता है"
+        },
+        {
+         "en": "It means sun",
+         "hi": "इसका अर्थ सूरज है"
+        },
+        {
+         "en": "It is wrong Hindi",
+         "hi": "यह ग़लत हिंदी है"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "घन means cloud, not sun.",
+         "hi": "\"घन\" बादल है, सूरज नहीं।"
+        },
+        {
+         "en": "घन is correct Hindi.",
+         "hi": "\"घन\" सही हिंदी है।"
+        }
+       ],
+       "why": {
+        "en": "A shorter or different-sounding synonym can fit the poem's music.",
+        "hi": "छोटा या अलग आवाज़ वाला पर्यायवाची कविता के संगीत में जम जाता है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make a word web for \"पानी\" (जल, नीर...). Start again to play once more.",
+      "hi": "\"पानी\" का शब्द-जाल बनाओ (जल, नीर...)। \"फिर से करो\" से दोबारा खेलो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch07-para",
+   "topic": "7.5",
+   "template": "rachna",
+   "title": {
+    "en": "A paragraph: a rainy day",
+    "hi": "अनुच्छेद: बरसात का एक दिन"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "para",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "main",
+      "text": {
+       "en": "The first rain of the season brings joy to everyone.",
+       "hi": "बरसात की पहली बारिश सबके लिए ख़ुशी लेकर आती है।"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "more1",
+      "text": {
+       "en": "Dark clouds gather, lightning flashes and drops start to fall tap-tap.",
+       "hi": "आसमान में काले बादल घिर आते हैं, बिजली चमकती है और बूँदें टप-टप गिरने लगती हैं।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "more2",
+      "text": {
+       "en": "The trees are washed green, peacocks dance and children sail paper boats.",
+       "hi": "पेड़ धुलकर हरे हो जाते हैं, मोर नाचते हैं और बच्चे काग़ज़ की नावें चलाते हैं।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "last",
+      "text": {
+       "en": "Truly, rain gives the earth a new life.",
+       "hi": "सच में, बारिश धरती को नया जीवन दे देती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:main",
+     "say": {
+      "en": "Start the paragraph with its main idea.",
+      "hi": "अनुच्छेद को मुख्य विचार से शुरू करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:more1",
+     "say": {
+      "en": "Add a detail of what we see and hear.",
+      "hi": "जो दिखता और सुनाई देता है, उसका ब्योरा जोड़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word in the detail sentence is a sound word (ध्वनि-शब्द)?",
+      "hi": "ब्योरे वाले वाक्य में ध्वनि-शब्द कौन-सा है?"
+     },
+     "options": [
+      {
+       "id": "taptap",
+       "en": "टप-टप",
+       "hi": "टप-टप"
+      },
+      {
+       "id": "baadal",
+       "en": "बादल",
+       "hi": "बादल"
+      },
+      {
+       "id": "kaale",
+       "en": "काले",
+       "hi": "काले"
+      }
+     ],
+     "answer": "taptap"
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A paragraph on a season uses the senses: what we see (dark clouds, peacocks), hear (टप-टप of drops) and feel. Begin with the main idea, add two details or examples, and end with a closing thought. Sound words like टप-टप and झम-झम make the writing come alive.",
+      "hi": "किसी मौसम पर अनुच्छेद में इंद्रियों का इस्तेमाल होता है: जो दिखता है (काले बादल, मोर), जो सुनाई देता है (बूँदों की टप-टप) और जो महसूस होता है। मुख्य विचार से शुरू करो, दो ब्योरे या उदाहरण जोड़ो और एक आख़िरी विचार से ख़त्म करो। \"टप-टप\", \"झम-झम\" जैसे ध्वनि-शब्द लिखाई में जान डाल देते हैं।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the paragraph.",
+      "hi": "अनुच्छेद पूरा करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sentence could be the main sentence of this paragraph?",
+        "hi": "इस अनुच्छेद का मुख्य वाक्य कौन-सा हो सकता है?"
+       },
+       "options": [
+        {
+         "en": "The first rain brings joy to everyone.",
+         "hi": "पहली बारिश सबके लिए ख़ुशी लाती है।"
+        },
+        {
+         "en": "Peacocks have blue necks.",
+         "hi": "मोर की गर्दन नीली होती है।"
+        },
+        {
+         "en": "I like mangoes.",
+         "hi": "मुझे आम पसंद हैं।"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "That is a small detail, not the main idea.",
+         "hi": "यह छोटा ब्योरा है, मुख्य विचार नहीं।"
+        },
+        {
+         "en": "That is off the topic.",
+         "hi": "यह विषय से हटकर है।"
+        }
+       ],
+       "why": {
+        "en": "The main sentence says what the whole paragraph is about.",
+        "hi": "मुख्य वाक्य बताता है कि पूरा अनुच्छेद किस बारे में है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which is a sound word (ध्वनि-शब्द)?",
+        "hi": "ध्वनि-शब्द कौन-सा है?"
+       },
+       "options": [
+        {
+         "en": "झम-झम",
+         "hi": "झम-झम"
+        },
+        {
+         "en": "हरा-भरा",
+         "hi": "हरा-भरा"
+        },
+        {
+         "en": "धीरे-धीरे",
+         "hi": "धीरे-धीरे"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "हरा-भरा describes colour and life.",
+         "hi": "\"हरा-भरा\" रंग और हरियाली बताता है।"
+        },
+        {
+         "en": "धीरे-धीरे tells how, not a sound.",
+         "hi": "\"धीरे-धीरे\" बताता है कैसे, आवाज़ नहीं।"
+        }
+       ],
+       "why": {
+        "en": "झम-झम copies the sound of heavy rain.",
+        "hi": "\"झम-झम\" तेज़ बारिश की आवाज़ की नक़ल है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and read the paragraph aloud. Then write your own four lines about a hot summer day.",
+      "hi": "\"फिर से करो\" दबाकर अनुच्छेद ज़ोर से पढ़ो। फिर गर्मी के एक दिन पर अपनी चार पंक्तियाँ लिखो।"
      }
     }
    ]

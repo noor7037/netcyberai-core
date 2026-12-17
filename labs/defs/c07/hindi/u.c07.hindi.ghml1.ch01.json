@@ -26,68 +26,117 @@
    "title": "Who has the right to the swan: mercy and justice",
    "labs": [],
    "why_no_lab": "This is a values discussion that works best as a talk in class after the story is clear."
+  },
+  {
+   "n": "1.4",
+   "title": "Grammar: pronouns (सर्वनाम) in a story told as a talk",
+   "labs": [
+    "c07-hindi-ghml1-ch01-pronouns"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "1.5",
+   "title": "Writing: retell the story in your own words",
+   "labs": [
+    "c07-hindi-ghml1-ch01-retell"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
   {
    "id": "c07-hindi-ghml1-ch01-story",
    "topic": "1.1",
-   "template": "sequence",
+   "template": "rachna",
    "title": {
-    "en": "Story order in the poem",
-    "hi": "कविता की कहानी का क्रम"
+    "en": "Story map of the poem",
+    "hi": "कविता की कहानी का नक्शा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "mode": "map",
+    "ask": {
+     "en": "What happens next in the story?",
+     "hi": "कहानी में आगे क्या हुआ?"
+    },
+    "events": [
      {
       "id": "ask",
       "text": {
-       "en": "Rahul asks his mother to tell him a story",
-       "hi": "राहुल माँ से एक कहानी सुनाने को कहता है"
+       "en": "Rahul asks his mother for a story",
+       "hi": "राहुल माँ से कहानी सुनाने को कहता है"
+      },
+      "why": {
+       "en": "The poem opens as a talk: the child asks, the mother tells.",
+       "hi": "कविता बातचीत से शुरू होती है: बच्चा पूछता है, माँ सुनाती है।"
       }
      },
      {
       "id": "garden",
       "text": {
-       "en": "Mother says: your father was walking in the garden at dawn",
-       "hi": "माँ बताती है: तुम्हारे पिता सुबह उपवन में घूम रहे थे"
+       "en": "Father walks in the garden at dawn",
+       "hi": "पिता सुबह उपवन में घूम रहे थे"
+      },
+      "why": {
+       "en": "This sets the scene: when and where.",
+       "hi": "यह दृश्य बताता है: कब और कहाँ।"
       }
      },
      {
       "id": "fall",
       "text": {
-       "en": "A swan hit by an arrow falls near him",
-       "hi": "तीर से घायल एक हंस उनके पास आ गिरता है"
+       "en": "A swan hurt by an arrow falls near him",
+       "hi": "तीर से घायल हंस उनके पास गिरता है"
+      },
+      "why": {
+       "en": "This is the turn in the story: a creature in pain.",
+       "hi": "यहीं कहानी में मोड़ आता है: एक दुखी जीव।"
       }
      },
      {
       "id": "save",
       "text": {
-       "en": "He lifts the swan gently and gives it a new life",
-       "hi": "वे हंस को सहारे से उठाकर उसे नया जीवन देते हैं"
+       "en": "He lifts the swan gently and saves it",
+       "hi": "वे हंस को सहारे से उठाकर बचाते हैं"
+      },
+      "why": {
+       "en": "Kindness (करुणा) makes him the swan's protector.",
+       "hi": "करुणा उन्हें हंस का रक्षक बना देती है।"
       }
      },
      {
       "id": "hunter",
       "text": {
        "en": "The hunter comes and demands the bird",
-       "hi": "शिकारी आता है और पक्षी को माँगता है"
+       "hi": "आखेटक आकर पक्षी माँगता है"
+      },
+      "why": {
+       "en": "Now there is a conflict: two people want one bird.",
+       "hi": "अब टकराव है: एक पक्षी, दो दावेदार।"
       }
      },
      {
       "id": "court",
       "text": {
-       "en": "Father refuses and the quarrel goes to the court",
-       "hi": "पिता नहीं मानते और झगड़ा न्यायालय पहुँचता है"
+       "en": "Father refuses; the quarrel goes to court",
+       "hi": "पिता मना करते हैं, झगड़ा न्यायालय पहुँचता है"
+      },
+      "why": {
+       "en": "A fair place is needed to decide.",
+       "hi": "फ़ैसले के लिए न्याय की जगह चाहिए।"
       }
      },
      {
       "id": "rahul",
       "text": {
-       "en": "Mother asks Rahul who is right, and he answers",
-       "hi": "माँ राहुल से पूछती है कि कौन सही है, और वह उत्तर देता है"
+       "en": "Mother asks Rahul who is right; he answers",
+       "hi": "माँ पूछती हैं कौन सही है, राहुल उत्तर देता है"
+      },
+      "why": {
+       "en": "The story ends with a question for us too.",
+       "hi": "कहानी एक सवाल पर ख़त्म होती है, जो हमसे भी है।"
       }
      }
     ]
@@ -95,61 +144,70 @@
    "steps": [
     {
      "kind": "do",
-     "target": "item:ask",
+     "target": "card:*",
      "expect": "placed:ask",
      "say": {
-      "en": "Tap the card that happens FIRST, then tap place 1.",
-      "hi": "जो सबसे पहले होता है वह कार्ड छुओ, फिर स्थान 1 छुओ।"
+      "en": "The cards are mixed up. Tap the event that comes first.",
+      "hi": "कार्ड उलट-पुलट हैं। जो घटना सबसे पहले आती है, उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "placed:garden",
+     "say": {
+      "en": "Now the mother begins the story. Where was the father?",
+      "hi": "अब माँ कहानी शुरू करती हैं। पिता कहाँ थे?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:*",
+     "expect": "placed:fall",
+     "say": {
+      "en": "What happens in the garden?",
+      "hi": "उपवन में क्या होता है?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which event comes LAST in the story?",
-      "hi": "कहानी में सबसे आख़िर में क्या होता है?"
+      "en": "The swan has fallen near the father. What does he do next?",
+      "hi": "हंस पिता के पास गिरा है। अब वे क्या करते हैं?"
      },
      "options": [
       {
-       "id": "rahul",
-       "en": "Rahul gives his answer",
-       "hi": "राहुल अपना उत्तर देता है"
+       "id": "save",
+       "en": "He lifts it and saves it",
+       "hi": "उसे उठाकर बचाते हैं"
       },
       {
        "id": "court",
-       "en": "The quarrel goes to the court",
-       "hi": "झगड़ा न्यायालय पहुँचता है"
+       "en": "He goes to court",
+       "hi": "न्यायालय जाते हैं"
       },
       {
-       "id": "save",
-       "en": "The swan is lifted and saved",
-       "hi": "हंस को उठाकर बचाया जाता है"
+       "id": "leave",
+       "en": "He walks away",
+       "hi": "आगे चले जाते हैं"
       }
      ],
-     "answer": "rahul"
+     "answer": "save"
     },
     {
      "kind": "do",
-     "target": "item:rahul",
-     "expect": "placed:rahul",
-     "say": {
-      "en": "Now put the LAST card in the last place.",
-      "hi": "अब सबसे आख़िरी कार्ड को आख़िरी स्थान पर रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "check",
+     "target": "card:*",
      "expect": "ordered",
      "say": {
-      "en": "Fill all the places in order, then press Check.",
-      "hi": "सारे स्थान क्रम से भरो, फिर जाँचो दबाओ।"
+      "en": "Place all the other events in order to finish the map.",
+      "hi": "बाक़ी सारी घटनाएँ क्रम से रखकर नक्शा पूरा करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "This poem is a story told inside a talk between a mother and her son. Rahul keeps repeating his mother's last words and asks for more, so the story moves one step at a time. At the end the mother asks him to decide who has the right to the wounded swan.",
-      "hi": "यह कविता माँ और बेटे की बातचीत के भीतर कही गई कहानी है। राहुल माँ की आख़िरी बात दोहराकर और सुनना चाहता है, इसलिए कहानी एक-एक क़दम आगे बढ़ती है। अंत में माँ उससे पूछती है कि घायल हंस पर किसका हक़ है।"
+      "en": "The poem is a story told inside a talk between a mother and her son. Rahul keeps asking for more, so the story moves one step at a time: scene, trouble, conflict and a question at the end. A story map shows these steps in order.",
+      "hi": "यह कविता माँ और बेटे की बातचीत के भीतर कही गई कहानी है। राहुल बार-बार आगे पूछता है, इसलिए कहानी एक-एक क़दम आगे बढ़ती है: दृश्य, मुश्किल, टकराव और आख़िर में एक सवाल। कहानी-नक्शा इन क़दमों को क्रम से दिखाता है।"
      }
     },
     {
@@ -157,83 +215,83 @@
      "items": [
       {
        "q": {
-        "en": "Why did the hunter and Rahul's father argue?",
-        "hi": "शिकारी और राहुल के पिता में बहस क्यों हुई?"
+        "en": "Which event comes just after the swan falls?",
+        "hi": "हंस के गिरने के ठीक बाद क्या होता है?"
        },
        "options": [
         {
-         "en": "Each wanted the wounded swan for himself",
-         "hi": "दोनों घायल हंस को अपने पास रखना चाहते थे"
+         "en": "The father saves it",
+         "hi": "पिता उसे बचाते हैं"
         },
         {
-         "en": "Both wanted to walk in the garden",
-         "hi": "दोनों उपवन में घूमना चाहते थे"
+         "en": "The court decides",
+         "hi": "न्यायालय फ़ैसला करता है"
         },
         {
-         "en": "Rahul had asked them for a story",
-         "hi": "राहुल ने उनसे कहानी माँगी थी"
+         "en": "Rahul asks for a story",
+         "hi": "राहुल कहानी माँगता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "The hunter had shot the swan and the father had saved it, so both claimed it.",
-        "hi": "शिकारी ने हंस को तीर मारा था और पिता ने उसे बचाया था, इसलिए दोनों उस पर हक़ जताते थे।"
-       },
        "wrong": [
         "",
         {
-         "en": "The garden is only where the father was walking when the swan fell. The quarrel was about the swan.",
-         "hi": "उपवन तो वह जगह थी जहाँ पिता घूम रहे थे। झगड़ा हंस को लेकर था।"
+         "en": "The court comes much later, after the quarrel.",
+         "hi": "न्यायालय बहुत बाद में आता है, झगड़े के बाद।"
         },
         {
-         "en": "Rahul asks his mother for a story. He is not part of the quarrel.",
-         "hi": "कहानी राहुल ने माँ से माँगी थी। वह झगड़े में शामिल नहीं था।"
+         "en": "Asking for the story is the very start.",
+         "hi": "कहानी माँगना तो बिल्कुल शुरुआत है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "First the father lifts and saves the hurt swan; only then does the hunter come.",
+        "hi": "पहले पिता घायल हंस को उठाकर बचाते हैं; उसके बाद आखेटक आता है।"
+       }
       },
       {
        "q": {
-        "en": "Whose side does Rahul take?",
-        "hi": "राहुल किसका पक्ष लेता है?"
+        "en": "Why does the quarrel go to a court?",
+        "hi": "झगड़ा न्यायालय क्यों जाता है?"
        },
        "options": [
         {
-         "en": "The one who protects the innocent",
-         "hi": "निर्दोष की रक्षा करने वाले का"
+         "en": "Two people claim the same bird",
+         "hi": "एक ही पक्षी पर दो लोग हक़ जताते हैं"
         },
         {
-         "en": "The one who is stronger",
-         "hi": "जो ज़्यादा ताक़तवर हो उसका"
+         "en": "The swan is lost",
+         "hi": "हंस खो जाता है"
         },
         {
-         "en": "The one who shot first",
-         "hi": "जिसने पहले तीर चलाया उसका"
+         "en": "Rahul wants to see a court",
+         "hi": "राहुल न्यायालय देखना चाहता है"
         }
        ],
        "answer": 0,
-       "why": {
-        "en": "Rahul asks why others should not save an innocent creature from being killed. For him justice is full of mercy.",
-        "hi": "राहुल पूछता है कि निर्दोष को कोई मारे तो दूसरा उसे क्यों न बचाए। उसके लिए न्याय दया से भरा होता है।"
-       },
        "wrong": [
         "",
         {
-         "en": "Rahul does not talk about strength. He talks about mercy and justice.",
-         "hi": "राहुल ताक़त की बात नहीं करता। वह दया और न्याय की बात करता है।"
+         "en": "The swan is not lost; the father has it.",
+         "hi": "हंस खोया नहीं; वह पिता के पास है।"
         },
         {
-         "en": "Shooting the bird is the harm. Rahul feels harm should not be rewarded.",
-         "hi": "तीर चलाना ही तो चोट पहुँचाना था। राहुल को लगता है कि चोट पहुँचाने वाले को इनाम नहीं मिलना चाहिए।"
+         "en": "Rahul is only listening to the story.",
+         "hi": "राहुल तो बस कहानी सुन रहा है।"
         }
-       ]
+       ],
+       "why": {
+        "en": "The hunter says the bird is his and the father will not give it, so a fair judge must decide.",
+        "hi": "आखेटक कहता है पक्षी उसका है और पिता देते नहीं, इसलिए न्याय करने वाले को फ़ैसला करना होगा।"
+       }
       }
      ]
     },
     {
      "kind": "explore",
      "say": {
-      "en": "Retell the story to a friend in your own words. Use the words पहले, फिर, तब and अंत में.",
-      "hi": "यह कहानी अपने शब्दों में किसी दोस्त को सुनाओ। पहले, फिर, तब और अंत में शब्दों का प्रयोग करो।"
+      "en": "Press Start again and retell the story to a friend as you place each card. Use पहले, फिर, तब and अंत में.",
+      "hi": "\"फिर से करो\" दबाओ और हर कार्ड रखते हुए दोस्त को कहानी सुनाओ। पहले, फिर, तब और अंत में शब्द बोलो।"
      }
     }
    ]
@@ -463,6 +521,498 @@
      "say": {
       "en": "Find two more words in the poem's lesson whose meaning you do not know. Ask a grown-up or use a dictionary and write them down.",
       "hi": "पाठ में दो और शब्द खोजो जिनका अर्थ तुम्हें नहीं पता। बड़ों से पूछो या शब्दकोश देखो और लिख लो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch01-pronouns",
+   "topic": "1.4",
+   "template": "rachna",
+   "title": {
+    "en": "Find the pronouns in the talk",
+    "hi": "बातचीत में सर्वनाम ढूँढो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "parts",
+    "role": "sarvanam",
+    "ask": {
+     "en": "Tap every pronoun (सर्वनाम)",
+     "hi": "हर सर्वनाम पर टैप करो"
+    },
+    "items": [
+     {
+      "id": "s1",
+      "words": [
+       "राहुल",
+       "ने",
+       "कहा,",
+       "माँ,",
+       "तुम",
+       "मुझे",
+       "कहानी",
+       "सुनाओ",
+       "।"
+      ],
+      "hits": [
+       4,
+       5
+      ],
+      "en": "Rahul said, 'Mother, you tell me a story.'",
+      "notes": {
+       "0": {
+        "en": "\"Rahul\" is a name, so it is a noun (संज्ञा), not a pronoun.",
+        "hi": "\"राहुल\" एक नाम है, इसलिए संज्ञा है, सर्वनाम नहीं।"
+       },
+       "3": {
+        "en": "\"Maa\" names a person: a noun.",
+        "hi": "\"माँ\" किसी व्यक्ति का नाम बताता है: संज्ञा।"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "words": [
+       "माँ",
+       "बोली,",
+       "वह",
+       "उपवन",
+       "में",
+       "घूम",
+       "रहा",
+       "था",
+       "।"
+      ],
+      "hits": [
+       2
+      ],
+      "en": "Mother said, 'He was walking in the garden.'",
+      "notes": {
+       "2": {
+        "en": "\"Vah\" stands for the father, so his name need not be said again.",
+        "hi": "\"वह\" पिता की जगह आया है, ताकि बार-बार नाम न लेना पड़े।"
+       },
+       "3": {
+        "en": "\"Upvan\" (garden) names a place: a noun.",
+        "hi": "\"उपवन\" एक जगह का नाम है: संज्ञा।"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "words": [
+       "हंस",
+       "घायल",
+       "था,",
+       "इसलिए",
+       "उन्होंने",
+       "उसे",
+       "उठा",
+       "लिया",
+       "।"
+      ],
+      "hits": [
+       4,
+       5
+      ],
+      "en": "The swan was hurt, so he picked it up.",
+      "notes": {
+       "1": {
+        "en": "\"Ghayal\" (hurt) tells what the swan is like: an adjective.",
+        "hi": "\"घायल\" बताता है कि हंस कैसा है: विशेषण।"
+       }
+      }
+     },
+     {
+      "id": "s4",
+      "words": [
+       "तुम",
+       "बताओ,",
+       "हम",
+       "किसकी",
+       "बात",
+       "मानें",
+       "?"
+      ],
+      "hits": [
+       0,
+       2,
+       3
+      ],
+      "en": "You tell me: whose word should we accept?",
+      "notes": {
+       "3": {
+        "en": "\"Kiski\" (whose) asks about a person: a question pronoun.",
+        "hi": "\"किसकी\" किसी व्यक्ति के बारे में पूछता है: प्रश्नवाचक सर्वनाम।"
+       }
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s1",
+     "say": {
+      "en": "Rahul is talking to his mother. Tap the two words that stand for people without naming them.",
+      "hi": "राहुल माँ से बात कर रहा है। उन दो शब्दों पर टैप करो जो नाम लिए बिना लोगों की जगह आए हैं।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Mother says: \"वह उपवन में घूम रहा था\". Who is \"वह\"?",
+      "hi": "माँ कहती हैं: \"वह उपवन में घूम रहा था\"। \"वह\" कौन है?"
+     },
+     "options": [
+      {
+       "id": "father",
+       "en": "Rahul's father",
+       "hi": "राहुल के पिता"
+      },
+      {
+       "id": "swan",
+       "en": "The swan",
+       "hi": "हंस"
+      },
+      {
+       "id": "garden",
+       "en": "The garden",
+       "hi": "उपवन"
+      }
+     ],
+     "answer": "father"
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s2",
+     "say": {
+      "en": "Find the pronoun in the mother's line.",
+      "hi": "माँ की बात में सर्वनाम ढूँढो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "found:s3",
+     "say": {
+      "en": "Two pronouns here: one for the father, one for the swan.",
+      "hi": "यहाँ दो सर्वनाम हैं: एक पिता के लिए, एक हंस के लिए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A pronoun (सर्वनाम) takes the place of a noun, so we do not repeat a name again and again. In a talk we use मैं, मुझे, तुम, हम for the speakers, वह, उसे, उन्होंने for others, and कौन, किसकी to ask.",
+      "hi": "सर्वनाम संज्ञा की जगह आता है, ताकि हम एक ही नाम बार-बार न दोहराएँ। बातचीत में बोलने वालों के लिए मैं, मुझे, तुम, हम आते हैं, दूसरों के लिए वह, उसे, उन्होंने, और पूछने के लिए कौन, किसकी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "w:*",
+     "expect": "all-found",
+     "say": {
+      "en": "Last line: the mother's question. Find all three pronouns.",
+      "hi": "आख़िरी पंक्ति: माँ का सवाल। तीनों सर्वनाम ढूँढो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In \"उसे उठा लिया\", the word उसे stands for...",
+        "hi": "\"उसे उठा लिया\" में \"उसे\" किसकी जगह आया है?"
+       },
+       "options": [
+        {
+         "en": "the swan",
+         "hi": "हंस"
+        },
+        {
+         "en": "the hunter",
+         "hi": "आखेटक"
+        },
+        {
+         "en": "Rahul",
+         "hi": "राहुल"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The hunter comes later; here the hurt swan is lifted.",
+         "hi": "आखेटक बाद में आता है; यहाँ घायल हंस को उठाया गया है।"
+        },
+        {
+         "en": "Rahul is listening; he lifts nothing.",
+         "hi": "राहुल सुन रहा है; वह कुछ नहीं उठाता।"
+        }
+       ],
+       "why": {
+        "en": "The father picks up the hurt swan, so उसे means the swan.",
+        "hi": "पिता घायल हंस को उठाते हैं, इसलिए \"उसे\" का मतलब हंस है।"
+       }
+      },
+      {
+       "q": {
+        "en": "Which of these is NOT a pronoun?",
+        "hi": "इनमें से कौन-सा सर्वनाम नहीं है?"
+       },
+       "options": [
+        {
+         "en": "हंस",
+         "hi": "हंस"
+        },
+        {
+         "en": "हम",
+         "hi": "हम"
+        },
+        {
+         "en": "तुम",
+         "hi": "तुम"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "हम is a pronoun for \"we\".",
+         "hi": "\"हम\" सर्वनाम है।"
+        },
+        {
+         "en": "तुम is a pronoun for \"you\".",
+         "hi": "\"तुम\" सर्वनाम है।"
+        }
+       ],
+       "why": {
+        "en": "हंस names a bird, so it is a noun.",
+        "hi": "\"हंस\" एक पक्षी का नाम है, इसलिए संज्ञा है।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Make your own line from the story with two pronouns and say it aloud. Start again to try each line once more.",
+      "hi": "कहानी से अपनी एक पंक्ति बनाओ जिसमें दो सर्वनाम हों और ज़ोर से बोलो। \"फिर से करो\" दबाकर हर पंक्ति दोबारा करो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-hindi-ghml1-ch01-retell",
+   "topic": "1.5",
+   "template": "rachna",
+   "title": {
+    "en": "Retell the story: its frame",
+    "hi": "कहानी अपने शब्दों में: ढाँचा"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "frame",
+    "kind": "story",
+    "pieces": [
+     {
+      "id": "p1",
+      "slot": "title",
+      "text": {
+       "en": "Whose is the wounded swan?",
+       "hi": "घायल हंस किसका?"
+      }
+     },
+     {
+      "id": "p2",
+      "slot": "start",
+      "text": {
+       "en": "One morning Rahul's father was walking in a garden full of flowers.",
+       "hi": "एक सुबह राहुल के पिता फूलों से भरे उपवन में घूम रहे थे।"
+      }
+     },
+     {
+      "id": "p3",
+      "slot": "problem",
+      "text": {
+       "en": "A swan hurt by an arrow fell. Father saved it, but the hunter came to claim it.",
+       "hi": "तीर से घायल एक हंस गिरा। पिता ने उसे बचाया, पर आखेटक उस पर हक़ जताने आ गया।"
+      }
+     },
+     {
+      "id": "p4",
+      "slot": "end",
+      "text": {
+       "en": "The quarrel reached the court, and the mother asked Rahul who was right.",
+       "hi": "झगड़ा न्यायालय तक पहुँचा, और माँ ने राहुल से पूछा कि सही कौन है।"
+      }
+     },
+     {
+      "id": "p5",
+      "slot": "lesson",
+      "text": {
+       "en": "Rahul said the one who saves a life is greater than the one who hurts it.",
+       "hi": "राहुल ने कहा: मारने वाले से बचाने वाला बड़ा होता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:title",
+     "say": {
+      "en": "A retold story needs a title first. Tap it.",
+      "hi": "अपने शब्दों में लिखी कहानी को पहले शीर्षक चाहिए। उस पर टैप करो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What should the beginning of a story tell?",
+      "hi": "कहानी की शुरुआत में क्या बताना चाहिए?"
+     },
+     "options": [
+      {
+       "id": "who",
+       "en": "Who, where and when",
+       "hi": "कौन, कहाँ और कब"
+      },
+      {
+       "id": "lesson",
+       "en": "The lesson",
+       "hi": "सीख"
+      },
+      {
+       "id": "end",
+       "en": "How it ends",
+       "hi": "अंत कैसे हुआ"
+      }
+     ],
+     "answer": "who"
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:start",
+     "say": {
+      "en": "Now tap the beginning.",
+      "hi": "अब शुरुआत पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "placed:problem",
+     "say": {
+      "en": "What went wrong? Tap the problem.",
+      "hi": "क्या मुश्किल आई? उस टुकड़े पर टैप करो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "To retell a story, keep its shape: a title, a beginning (who, where, when), the problem or turn, the ending, and the lesson. Use your own words and keep the events in the same order as the poem.",
+      "hi": "कहानी अपने शब्दों में लिखने के लिए उसका ढाँचा बनाए रखो: शीर्षक, शुरुआत (कौन, कहाँ, कब), मुश्किल या मोड़, अंत और सीख। अपने शब्द लो, पर घटनाओं का क्रम वही रखो जो कविता में है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "piece:*",
+     "expect": "complete",
+     "say": {
+      "en": "Finish the page: the ending and the lesson.",
+      "hi": "पन्ना पूरा करो: अंत और सीख।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which part comes right after the problem?",
+        "hi": "मुश्किल के ठीक बाद कौन-सा हिस्सा आता है?"
+       },
+       "options": [
+        {
+         "en": "The ending",
+         "hi": "अंत"
+        },
+        {
+         "en": "The title",
+         "hi": "शीर्षक"
+        },
+        {
+         "en": "The beginning",
+         "hi": "शुरुआत"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "The title is at the very top.",
+         "hi": "शीर्षक सबसे ऊपर होता है।"
+        },
+        {
+         "en": "The beginning comes before the problem.",
+         "hi": "शुरुआत मुश्किल से पहले आती है।"
+        }
+       ],
+       "why": {
+        "en": "A story moves from beginning to problem to ending, and then the lesson.",
+        "hi": "कहानी शुरुआत से मुश्किल, फिर अंत और आख़िर में सीख तक जाती है।"
+       }
+      },
+      {
+       "q": {
+        "en": "When you retell, what must stay the same?",
+        "hi": "अपने शब्दों में सुनाते समय क्या वही रहना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "The order of events",
+         "hi": "घटनाओं का क्रम"
+        },
+        {
+         "en": "Every word of the poem",
+         "hi": "कविता का हर शब्द"
+        },
+        {
+         "en": "Nothing at all",
+         "hi": "कुछ भी नहीं"
+        }
+       ],
+       "answer": 0,
+       "wrong": [
+        "",
+        {
+         "en": "Retelling means using your own words.",
+         "hi": "अपने शब्दों में सुनाने का मतलब अपने शब्द लेना है।"
+        },
+        {
+         "en": "The story must still be the same story.",
+         "hi": "कहानी तो वही रहनी चाहिए।"
+        }
+       ],
+       "why": {
+        "en": "Change the words, not the story: keep what happened and in what order.",
+        "hi": "शब्द बदलो, कहानी नहीं: क्या हुआ और किस क्रम में, यह वही रहे।"
+       }
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and read the page aloud. Then write your own five lines with a new title.",
+      "hi": "\"फिर से करो\" दबाकर पन्ना ज़ोर से पढ़ो। फिर नए शीर्षक के साथ अपनी पाँच पंक्तियाँ लिखो।"
      }
     }
    ]
