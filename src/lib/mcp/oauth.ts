@@ -12,10 +12,10 @@ import type { SessionClaims } from '@/lib/auth/types';
 export const MCP_PATH = '/api/mcp';
 export const SCOPE = 'read';
 // Slice 2 (docs/46): 'draft' lets an assistant prepare a change that a person approves in the School app. A grant is
-// 'read draft' unless the assistant asked for read only.
+// read only unless the assistant asked for draft by name (C642): an assistant that names no scope gets read.
 export const SCOPES: readonly string[] = ['read', 'draft'];
 export type GrantScope = 'read' | 'read draft';
-export const grantScope = (asked: string | null): GrantScope => (asked && asked.split(' ').filter(Boolean).every((s) => s === 'read') ? 'read' : 'read draft');
+export const grantScope = (asked: string | null): GrantScope => (asked?.split(' ').includes('draft') ? 'read draft' : 'read');
 // D2 (docs/45 §8): principal and office admin, with the authenticator and a fresh step-up at consent. A teacher too,
 // once the principal lets teachers connect (Slice 2B, docs/47), and only within their own classes (teacher.ts).
 export const CONNECT_ROLES: readonly string[] = ['principal', 'school_admin'];

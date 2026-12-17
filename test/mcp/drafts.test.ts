@@ -265,14 +265,14 @@ describe('return addresses (acceptance 6)', () => {
     }
   });
 
-  it('consent asks for drafts unless the assistant asked for read only; a computer’s own address is flagged', async () => {
+  it('consent asks for read only unless the assistant asked for drafts by name (C642); a computer’s own address is flagged', async () => {
     const { checkAuthorize } = await import('@/lib/mcp/oauth');
     const base = { response_type: 'code', client_id: CLIENT, redirect_uri: 'https://claude.ai/api/mcp/auth_callback', code_challenge: 'A'.repeat(43), code_challenge_method: 'S256' };
     const scopeOf = async (extra: Record<string, string>) => {
       const r = await checkAuthorize(new URLSearchParams({ ...base, ...extra }), 'https://www.netcyberai.test');
       return r.ok ? r.request.scope : r;
     };
-    expect(await scopeOf({})).toBe('read draft');
+    expect(await scopeOf({})).toBe('read');
     expect(await scopeOf({ scope: 'read draft' })).toBe('read draft');
     expect(await scopeOf({ scope: 'read' })).toBe('read');
     const bad = await checkAuthorize(new URLSearchParams({ ...base, scope: 'read admin' }), 'https://www.netcyberai.test');
