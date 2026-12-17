@@ -652,8 +652,18 @@ def analyze_page(base_url: str, route: str, html: str) -> list[Problem]:
 
     # 7. Organization.sameAs allows only verified owned profiles ------------
     verified_same_as = {
-        "NetCyberAI": {"https://www.youtube.com/@netcyberai"},
-        "SchoolingRoot": set(),
+        "NetCyberAI": {
+            "https://www.youtube.com/@netcyberai",
+            "https://www.linkedin.com/company/netcyberai/",
+            "https://www.facebook.com/profile.php?id=61597917831254",
+            "https://www.reddit.com/r/NetCyberAI/",
+        },
+        "SchoolingRoot": {
+            "https://www.youtube.com/@schoolingroot",
+            "https://www.linkedin.com/company/schoolingroot/",
+            "https://www.facebook.com/profile.php?id=61597426782662",
+            "https://www.reddit.com/r/SchoolingRoot/",
+        },
     }
     org_blocks = [b for b in parsed_blocks if b.get("@type") == "Organization"]
     for org in org_blocks:

@@ -4,13 +4,14 @@ import {
   brandByline,
   companyContactEmail,
   companyName,
+  companySocialUrls,
   companyTagline,
   companyUrl,
-  companyYoutubeUrl,
   contactEmail,
   focusAppName,
   ogLocale,
   productName,
+  productSocialUrls,
   serviceRegion,
   siteDescription,
   siteLanguage,
@@ -298,9 +299,8 @@ export function organizationJsonLd(): JsonLd {
     address: { '@type': 'PostalAddress', ...serviceRegion },
     areaServed: serviceRegion.addressCountry,
     parentOrganization: companyRef,
-    // Stays empty until real, owned profile URLs exist. A guessed
-    // social URL here is a fabricated claim like any other.
-    sameAs: [] as string[],
+    // Verified, owned profile URLs only; add others only after creation & verification.
+    sameAs: [...productSocialUrls],
   };
 }
 
@@ -326,8 +326,8 @@ export function netcyberaiOrganizationJsonLd(): JsonLd {
     ],
     brand: { '@type': 'Brand', name: productName, url: siteUrl },
     subOrganization: organizationRef,
-    // Verified, founder-confirmed channel URLs only; add others only after creation & verification.
-    sameAs: [companyYoutubeUrl],
+    // Verified, owned profile URLs only; add others only after creation & verification.
+    sameAs: [...companySocialUrls],
   };
 }
 

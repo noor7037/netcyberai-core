@@ -42,20 +42,30 @@ const KEEP_LIST = new Set([
 ]);
 
 describe('SchoolingRoot SEO and AI SEO', () => {
-  it('Organization JSON-LD identifies SchoolingRoot with NetCyberAI as parentOrganization and empty sameAs', () => {
+  it('Organization JSON-LD identifies SchoolingRoot with NetCyberAI as parentOrganization and verified sameAs profiles', () => {
     const org = organizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('SchoolingRoot');
     expect(org.url).toBe('https://www.schoolingroot.com');
-    expect(org.sameAs).toEqual([]);
+    expect(org.sameAs).toEqual([
+      'https://www.youtube.com/@schoolingroot',
+      'https://www.linkedin.com/company/schoolingroot/',
+      'https://www.facebook.com/profile.php?id=61597426782662',
+      'https://www.reddit.com/r/SchoolingRoot/',
+    ]);
     expect((org.parentOrganization as Record<string, unknown>)?.name).toBe('NetCyberAI');
     expect((org.parentOrganization as Record<string, unknown>)?.url).toBe('https://www.netcyberai.com/company');
   });
 
-  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with verified YouTube sameAs and SchoolingRoot child', () => {
+  it('NetCyberAI Organization JSON-LD identifies NetCyberAI with verified sameAs profiles and SchoolingRoot child', () => {
     const org = netcyberaiOrganizationJsonLd() as Record<string, unknown>;
     expect(org.name).toBe('NetCyberAI');
     expect(org.url).toBe('https://www.netcyberai.com/company');
-    expect(org.sameAs).toEqual(['https://www.youtube.com/@netcyberai']);
+    expect(org.sameAs).toEqual([
+      'https://www.youtube.com/@netcyberai',
+      'https://www.linkedin.com/company/netcyberai/',
+      'https://www.facebook.com/profile.php?id=61597917831254',
+      'https://www.reddit.com/r/NetCyberAI/',
+    ]);
     expect((org.brand as Record<string, unknown>)?.name).toBe('SchoolingRoot');
     expect((org.subOrganization as Record<string, unknown>)?.name).toBe('SchoolingRoot');
   });

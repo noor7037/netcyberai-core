@@ -12,19 +12,21 @@ Checked live on `2026-12-17`. Strictly separates the two brands:
 | Platform | URL | Live Status (`2026-12-17`) | Action Needed |
 | :--- | :--- | :--- | :--- |
 | **YouTube** | `https://www.youtube.com/@netcyberai` | **LIVE** (Joined Nov 10, 2026; 3 subs; 1 video; 31 views) | Sign in to owning Google/Brand Account; update avatar, banner, description, links & pin comment on existing video `dN6rXQGQ-NQ` |
+| **LinkedIn Company** | `https://www.linkedin.com/company/netcyberai/` | **LIVE + Seed Posted** (`Admin 144267596`) | Complete! Invite Workspace backup admin (`noor@netcyberai.com`) if desired |
+| **Facebook Page** | `https://www.facebook.com/profile.php?id=61597917831254` | **LIVE + Reel Posted** (`NetCyber AI`) | Confirm password in Page Settings to claim vanity handle `netcyberai` |
+| **Reddit** | `https://www.reddit.com/r/NetCyberAI/` | **LIVE + Seed Posted** (Icon & post live) | Complete! |
 | **Instagram** | `https://www.instagram.com/netcyberai/` | **EXISTS** (`NetCyberAI (@netcyberai)`, 0 followers, bio `..`) | Confirm ownership, sign in, upload `instagram-avatar-320x320.png` & paste parent-company bio |
 | **X (Twitter)** | `https://x.com/netcyberai` | **FREE** (`404 This account doesn't exist`) | Founder sign-up / phone verification, upload avatar + banner & paste bio |
-| **LinkedIn Company** | `https://www.linkedin.com/company/netcyberai/` | **Login-gated** (authwall when logged out) | Sign in to LinkedIn, claim/update Page, upload logo + banner & paste overview |
-| **Facebook Page** | `https://www.facebook.com/netcyberai` | **Unavailable logged out** | Sign in to Facebook, claim/update Page, upload avatar + cover & paste bio |
 
 ### Brand 2: `SchoolingRoot` (`@schoolingroot`)
-| Platform | URL | Live Status | Action Needed |
+| Platform | URL | Live Status (`2026-12-17`) | Action Needed |
 | :--- | :--- | :--- | :--- |
-| **YouTube** | `https://www.youtube.com/@schoolingroot` | **FREE** (`404 Not Found`; note unrelated Romanian channel `@schoolingroot8504`) | Create brand channel under `noor@schoolingroot.com` / `noor@netcyberai.com`, upload `schoolingroot-studio/05-export/growth-kit/` graphics + voiced `yt-01-demo.mp4` |
+| **YouTube** | `https://www.youtube.com/@schoolingroot` | **LIVE & SEO Published** (`UCj8NvXR7Fs9JfsKH_0cfq-A`) | Drop `yt-01-demo.mp4` & `sr-short-01-mcp-whatsapp.mp4` + avatar/banner in Studio (`studio.youtube.com`); invite `noor@netcyberai.com` as Owner |
+| **LinkedIn Company** | `https://www.linkedin.com/company/schoolingroot/` | **LIVE + Seed Posted** (`Admin 144259654`) | Complete! |
+| **Facebook Page** | `https://www.facebook.com/profile.php?id=61597426782662` | **LIVE + Reel Posted** (`SchoolingRoot`) | Confirm password in Page Settings to claim vanity handle `schoolingroot` |
+| **Reddit** | `https://www.reddit.com/r/SchoolingRoot/` | **LIVE + Seed Posted** (Icon & post live) | Complete! |
 | **Instagram** | `https://www.instagram.com/schoolingroot/` | **FREE** | Create account, upload `instagram-avatar-320x320.png` & paste SchoolingRoot bio |
 | **X (Twitter)** | `https://x.com/schoolingroot` | **FREE** (`404`) | Create account, upload avatar + banner & paste bio |
-| **LinkedIn Company** | `https://www.linkedin.com/company/schoolingroot/` | **FREE** (`404`) | Create Company Page under founder LinkedIn |
-| **Facebook Page** | `https://www.facebook.com/schoolingroot` | **FREE / unavailable publicly** | Create Page & link WhatsApp CTA (`+91 98177 07037`) |
 
 ---
 
