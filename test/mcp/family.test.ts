@@ -136,20 +136,10 @@ describe('parent MCP: connecting', () => {
   it("refuses another family's child, a child's phone, another site and the switch off", async () => {
     const query = authorizeQuery(challengeOf(verifier()));
     expect((await consent({ decision: 'allow', query, childId: OTHER_CHILD, pin: PIN }, await familyCookie())).status).toBe(404);
-    // C641: a child's own phone may connect only its own child (with the parent PIN), never another.
-    await q(`insert into family.child_devices (device_id, account_id, child_id) values ($1, $2, $3) on conflict do nothing`, [u(299), ACC, CHILD]);
-    expect((await consent({ decision: 'allow', query, childId: OTHER_CHILD, pin: PIN }, await familyCookie(ACC, { deviceId: u(299), childId: CHILD }))).status).toBe(403);
-    expect((await consent({ decision: 'allow', query, childId: CHILD, pin: '000000' }, await familyCookie(ACC, { deviceId: u(299), childId: CHILD }))).status).toBe(403);
+    expect((await consent({ decision: 'allow', query, childId: CHILD, pin: PIN }, await familyCookie(ACC, { deviceId: u(299), childId: CHILD }))).status).toBe(403);
     expect((await consent({ decision: 'allow', query, childId: CHILD, pin: PIN }, await familyCookie(), 'https://elsewhere.invalid')).status).toBe(403);
     await q(`update control.settings set value = '"off"'::jsonb where key = 'mcp.parents'`);
     expect((await consent({ decision: 'allow', query, childId: CHILD, pin: PIN }, await familyCookie())).json.error).toBe('switched_off');
-  });
-
-  it("a child's own phone connects its own child with the parent PIN (C641)", async () => {
-    await q(`insert into family.child_devices (device_id, account_id, child_id) values ($1, $2, $3) on conflict do nothing`, [u(299), ACC, CHILD]);
-    const r = await consent({ decision: 'allow', query: authorizeQuery(challengeOf(verifier())), childId: CHILD, pin: PIN }, await familyCookie(ACC, { deviceId: u(299), childId: CHILD }));
-    expect(r.status).toBe(200);
-    expect(new URL(r.json.redirect).searchParams.get('code')).toBeTruthy();
   });
 
   it('asks for nothing but read, never a loopback address, and a staff request is not answered here', async () => {

@@ -11,8 +11,7 @@ import { Named } from './Named';
 // the server; only copying the address and the connections run on the phone (FamilyAssistantsParts).
 export type { FamilyGrantView };
 
-// `student`: the child's own page (C641): the same address and steps, without the connections list, which the parent keeps.
-export function FamilyAssistantsSection({ w, address, open, grants, names, lang, student = false }: { w: Words; address: string; open: boolean; grants: FamilyGrantView[]; names: Record<string, string>; lang: 'en' | 'hi'; student?: boolean }) {
+export function FamilyAssistantsSection({ w, address, open, grants, names, lang }: { w: Words; address: string; open: boolean; grants: FamilyGrantView[]; names: Record<string, string>; lang: 'en' | 'hi' }) {
   const day = (iso: string) => sameInkOnBothSides(new Date(iso).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' }));
   const rows = grants.map((g) => ({ ...g, lastUsedDay: g.lastUsedAt ? day(g.lastUsedAt) : null, untilDay: day(g.expiresAt) }));
   return (
@@ -82,14 +81,10 @@ export function FamilyAssistantsSection({ w, address, open, grants, names, lang,
           <p className="text-sm text-slate">{w['fam.mcp.keeps']}</p>
         </>
       )}
-      {student ? (
-        <p data-mcp-student-note className="text-sm text-slate">{w['fam.mcp.student.parent']}</p>
-      ) : (
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-bold text-ink">{w['fam.mcp.connected']}</p>
-          <ConnectedGrants w={w} grants={rows} names={names} />
-        </div>
-      )}
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-bold text-ink">{w['fam.mcp.connected']}</p>
+        <ConnectedGrants w={w} grants={rows} names={names} />
+      </div>
     </section>
   );
 }

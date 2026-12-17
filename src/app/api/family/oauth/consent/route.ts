@@ -8,7 +8,7 @@ import { t, type Lang } from '@/lib/i18n';
 import { checkAuthorize, errorRedirect, familyGrantAndCode, parentsOpen, publicOrigin } from '@/lib/mcp/family-oauth';
 
 // A parent's answer on the connect page (docs/51 §8; C615, C633, C635). Allowing needs, in this order: the Family app's
-// own session (on a child's own phone, only that child: C641), this same site as the sender, the assistant's request checked
+// own session on the parent's phone (never a child's phone), this same site as the sender, the assistant's request checked
 // again from its own words (the family MCP's address, read only), the parents' switch on, one child of this account, and
 // the parent PIN entered on this screen (a wrong PIN counts towards the PIN's own wait). Then a 30-day, read-only grant
 // for that one child, and an email to the parent saying which assistant was connected and where to disconnect it.
@@ -27,6 +27,7 @@ export async function POST(req: NextRequest) {
   if (req.headers.get('origin') !== origin) return answer({ error: 'cross_site' }, 403);
   const g = await requireFamily(req);
   if (g.error) return g.error;
+  if (g.session.device) return answer({ error: 'child_phone' }, 403);
   const body = await jsonBody(req);
   const check = await checkAuthorize(new URLSearchParams(typeof body.query === 'string' ? body.query : ''), origin);
   if (!check.ok) return 'show' in check ? answer({ error: check.show }, 400) : answer({ redirect: check.redirect });
@@ -37,8 +38,6 @@ export async function POST(req: NextRequest) {
   const childId = typeof body.childId === 'string' && UUID.test(body.childId) ? body.childId : null;
   const pin = typeof body.pin === 'string' && /^\d{6}$/.test(body.pin) ? body.pin : null;
   if (!childId) return answer({ error: 'child' }, 400);
-  // A child's own phone (C641) may connect only its own child; the parent PIN below is still required.
-  if (g.session.device && g.session.device.childId !== childId) return answer({ error: 'child' }, 403);
   if (!pin) return answer({ error: 'wrong' }, 400);
   const accountId = g.session.accountId;
   // The PIN and the child, in the account's own transaction (a wrong try is kept).

@@ -15153,11 +15153,6 @@ export const en = {
   'c624.class.changes': 'Changes',
   // c624 end
   // docs/51 (C635): the parent MCP
-  'fam.mcp.student.title': 'Use TopperRoot in your AI assistant',
-  'fam.mcp.student.lead': 'Ask Claude or another AI assistant about your own chapters, homework and practice. It reads your TopperRoot learning, it cannot change anything.',
-  'fam.mcp.student.parent': 'A parent types their PIN once to connect it. Your parent can see and end every connection.',
-  'fam.mcp.student.open': 'Use TopperRoot in your AI assistant',
-  'fam.mcp.connect.parentHere': 'Ask your parent to type their PIN here. It connects only this child.',
   'fam.mcp.title': "Your AI assistant",
   'fam.mcp.lead': "Connect your own AI assistant to ask about one child’s learning: what they practised, what needs more practice, and what is due for revision. It can only read.",
   'fam.mcp.address': "The address to paste in your assistant",
