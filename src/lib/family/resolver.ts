@@ -474,7 +474,11 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   const cacheable = input.kind !== 'question' && followUp === null && misconception === null;
 
   // 2. The shared library: a checked response only (Slice 0). In a "checked explanations only" subject (C300) a chapter
-  // or topic with none is refused here rather than made live, so checkedOnly still decides that.
+  // or topic with none is made live only from the child's own book (C644, founder 17 Dec): a published passage of it
+  // must exist, else "not ready yet". That answer is kept for review like any other and served to no other child until
+  // it is checked. Control's `family.book_explain` set to "off" brings back C300's refusal (until the reviewer screen
+  // ships, the founder's condition).
+  let bookOnly = false;
   if (cacheable && line) {
     const checkedOnly = !ctx.preparing && (await reviewedOnlySubjects(db)).includes(line.subject);
     const cached = await libraryEvents(db, ctx, line, prompt.version);
@@ -482,11 +486,12 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
       for (const e of cached) emit(e);
       return null;
     }
-    if (checkedOnly) {
+    if (checkedOnly && !(await bookExplainOn(db))) {
       await countUnmetAsk(db, child, line.subject, line.key);
       emit({ t: 'refused', reason: 'not_ready', message: ctx.refusalWords('fam.understand.notReady') });
       return null;
     }
+    bookOnly = checkedOnly;
   }
 
   // The safety check must be ready before anything is asked for a child (C314), so a call it could not check never
@@ -525,9 +530,10 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   // no lesson.
   const grounded = input.kind === 'question' && input.scope?.grounded === true;
   const evidence = ctx.preparing || grounded || isCheck ? null : (teach?.passages ?? (await findPassages(db, ctx, input, line, known, ofClass)));
-  if (evidence && evidence.length === 0) {
-    const card = line ? await libraryEvents(db, ctx, line, prompt.version) : null;
-    const then: ResolverEvent[] = card ?? [{ t: 'refused', reason: 'not_found', message: ctx.refusalWords('fam.understand.noLesson') }];
+  if (evidence ? evidence.length === 0 : bookOnly) {
+    // bookOnly: the library was looked in above, and a reviewed-only subject with no book passage says "not ready yet".
+    const card = line && !bookOnly ? await libraryEvents(db, ctx, line, prompt.version) : null;
+    const then: ResolverEvent[] = card ?? [bookOnly ? { t: 'refused', reason: 'not_ready', message: ctx.refusalWords('fam.understand.notReady') } : { t: 'refused', reason: 'not_found', message: ctx.refusalWords('fam.understand.noLesson') }];
     const askedSubject = line?.subject ?? known ?? tab;
     if (!card && askedSubject) await countUnmetAsk(db, child, askedSubject, line?.key ?? null);
     // A typed question is safety-checked first, so an unsafe one still gets the trusted-adult words (C314), never
@@ -588,6 +594,13 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   const question = input.kind === 'question' ? withAttached(input.text, input.attached) : null;
   const asked = question ?? `Explain "${line?.topicEn ?? line?.chapterEn ?? ''}" to a Class ${child.classLevel} student.`;
   return { ctx, line, known, open, classSubjects: ofClass, tab, ...(ask.bookSubjects ? { bookSubjects: ask.bookSubjects } : {}), cacheable, promptVersion: prompt.version, elaborate, diagrams, ...(solve ? { solve: true } : {}), ...(move ? { move } : {}), text: prepared.text, moderation, asked, question, labs: input.kind === 'question' && input.scope ? input.scope.labs.map((l) => l.id) : freeLabs.map((l) => l.id), showcase, plan, teach: teach ? { ...teach, build } : null, ...(isCheck ? { check: true as const, reading: input.kind === 'question' ? (input.attached ?? '') : '' } : {}) };
+}
+
+// C644: explaining a chapter or topic from the child's own book in a reviewed-only subject. On unless Control sets
+// `family.book_explain` to "off".
+async function bookExplainOn(db: Db): Promise<boolean> {
+  const { rows } = await db.query(`select value #>> '{}' as v from control.settings where key = 'family.book_explain'`);
+  return rows[0]?.v !== 'off';
 }
 
 // C521: the language the child typed the question in (their own words, not a photo's reading) and the child's mother
