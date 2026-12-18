@@ -619,6 +619,8 @@ ALLOWED_PERMISSIVE = (
         ("family.child_settings", "child_settings_own"),
         # Slice 3 (docs/48): a parent's study priorities for a child; own account only (restrictive twins below).
         ("family.study_priorities", "study_priorities_own"),
+        # C644 follow-up: the answer a child was shown for a tapped topic, for that child only (restrictive twins below).
+        ("family.child_topic_answers", "child_topic_answers_own"),
         # E1 (C382): a child's live English practice sessions and turns; own account only (restrictive twins below).
         ("family.english_live_sessions", "english_live_sessions_own"),
         ("family.english_live_turns", "english_live_turns_own"),
@@ -1349,6 +1351,9 @@ REQUIRED_RESTRICTIVE = {
     ("family.study_priorities", "study_priorities_one_child"),
     ("family.study_priorities", "study_priorities_parent_adds"),
     ("family.study_priorities", "study_priorities_parent_removes"),
+    # C644 follow-up: own account; on a child's own phone that child only.
+    ("family.child_topic_answers", "child_topic_answers_own_only"),
+    ("family.child_topic_answers", "child_topic_answers_one_child"),
     # E1 (C382): own account only.
     ("family.english_live_sessions", "english_live_sessions_own_only"),
     ("family.english_live_turns", "english_live_turns_own_only"),
