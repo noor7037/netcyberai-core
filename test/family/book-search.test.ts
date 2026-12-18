@@ -115,3 +115,16 @@ describe('the books a child may be taught from (C505)', () => {
     expect(await bookPassages({ question: 'Why is the sky blue?', classLevel: 10, board: 'CBSE', subject: null, lang: 'en', subjects: ['science'] }, { read: async () => null })).toEqual([]);
   });
 });
+
+describe('the book chapters a tapped catalog chapter maps to (C644 follow-up)', () => {
+  it('answer first and alone when one of them has a good topic, and change nothing otherwise', () => {
+    const ask = { question: 'Refraction of light', classLevel: 10, board: 'CBSE', subject: 'science', lang: 'en' as const };
+    const plain = searchBooks(ALL, ask);
+    expect(new Set(plain.map((h) => h.topic.chapter_key)).size).toBeGreaterThan(1);
+    const eye = searchBooks(ALL, { ...ask, preferChapters: ['u.c10.science.jesc1.ch10'] });
+    expect(eye.length).toBeGreaterThan(0);
+    expect(new Set(eye.map((h) => h.topic.chapter_key))).toEqual(new Set(['u.c10.science.jesc1.ch10']));
+    // A mapped chapter with nothing good for the words leaves the search as it was.
+    expect(searchBooks(ALL, { ...ask, preferChapters: ['u.c10.science.jesc1.ch13'] })).toEqual(plain);
+  });
+});

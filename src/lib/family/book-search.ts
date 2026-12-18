@@ -34,6 +34,9 @@ export type BookSearchAsk = {
   lang: 'en' | 'hi';
   // The books the child's school adopted (C561), read before the board's.
   schoolBooks?: readonly string[];
+  // Reader chapter keys the question belongs to (a tapped syllabus chapter's book chapters): when any of them has a
+  // good enough topic, only those chapters answer.
+  preferChapters?: readonly string[];
 };
 export type BookHit = { bookId: string; subject: string; topic: SearchTopic; score: number; text: string };
 
@@ -275,9 +278,11 @@ export function searchBooks(indexes: readonly SearchIndex[], a: BookSearchAsk): 
     if (score >= MIN_SCORE && covered / totalWeight >= MIN_COVERAGE) scored.push({ ix, topic: d.topic, score });
   }
   scored.sort((x, y) => y.score - x.score || x.topic.chapter_key.localeCompare(y.topic.chapter_key) || x.topic.topic.localeCompare(y.topic.topic));
-  const top = scored[0]?.score ?? 0;
+  const preferred = a.preferChapters?.length ? scored.filter((s) => a.preferChapters!.includes(s.topic.chapter_key)) : [];
+  const pool = preferred.length > 0 ? preferred : scored;
+  const top = pool[0]?.score ?? 0;
   const tokens = new Set(groups.flat());
-  return scored
+  return pool
     .filter((s) => s.score >= top * NEAR_BEST)
     .slice(0, BOOK_HITS_MAX)
     .map((s) => ({ bookId: s.ix.id, subject: s.ix.subject_id, topic: s.topic, score: Math.round(s.score * 100) / 100, text: passageOf(s.topic.text[a.lang] || s.topic.text.en, tokens) }));
