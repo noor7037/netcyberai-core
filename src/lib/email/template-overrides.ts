@@ -16,6 +16,7 @@ export const EDITABLE_EMAILS: Readonly<Record<string, readonly string[]>> = {
   added_to_school: ['schoolName', 'loginUrl'],
   ticket_raised: ['schoolName', 'category', 'ticketUrl'],
   ai_spend_alert: ['day', 'spentUsd', 'limitUsd', 'unpriced', 'url'],
+  ai_paid_limit: ['month', 'spentUsd', 'limitUsd', 'customers', 'url'],
 };
 export const SUBJECT_MAX = 150;
 export const WORDS_MAX = 3000;
