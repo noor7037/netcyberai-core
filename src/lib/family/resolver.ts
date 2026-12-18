@@ -14,6 +14,7 @@ import { bookPassages, bookSubjects } from './book-search';
 import { inScope, showcaseFor } from './visuals/showcase';
 import { withPics } from './elaboration-pics';
 import { isMathsSum, withMathsSolve } from './maths-solve';
+import { classifyIntent, isShaped, planOf } from '@/lib/ai/teaching/intent';
 import { followUpFrame, movesSolve, teachingMove, withTeachingMove, type TeachingMove } from './maths-moves';
 import { chapterDiagrams, diskFiles, labsFor, type ChapterDiagram, type LabOffer } from './tutor-context';
 import { BLOCK_SCHEMA_VERSION, completeResponse, coreBlocks, isInteractive, isSimScene, jsonObjectScanner, parseBlockLine, parseStoredBlockLine, type Block, type BlockType } from './blocks';
@@ -515,13 +516,18 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
   const tab = input.kind === 'question' && isSubject(input.windowSubject) ? input.windowSubject : null;
   const plainQuestion = input.kind === 'question' && !input.check && !input.sketch;
   const move = plainQuestion ? teachingMove(input.text, input.memory) : null;
-  const solve = plainQuestion && (movesSolve(move) || (move === null && isMathsSum(known ?? tab, input.text)));
+  // Prompt v22: the answer's shape follows the question. Only a plain typed question with no teacher's move is classified; a
+  // fact, a why or how, a sum or a homework ask is then not the five-step block (`shaped`), and its shape is known without the planner.
+  const shape = prompt.shapesAnswer === true && plainQuestion && move === null && input.kind === 'question' ? classifyIntent(input.text, { subject: known ?? tab, memory: input.memory }) : null;
+  const shaped = isShaped(shape);
+  // A first homework ask is a hint, never the solution, so the sum is not solved for it.
+  const solve = plainQuestion && (movesSolve(move) || (move === null && isMathsSum(known ?? tab, input.text) && !(shape?.intent === 'homework' && !shape.again)));
   // 19 Nov 2026 (founder): a sum is TAUGHT and then SOLVED: the elaboration (the concept, with its pictures, simulation and
   // videos) first, then the full step-by-step solution. A teacher's move on a sum already taught gets neither again.
-  const elaborate = prompt.elaborate === true && plainQuestion && move === null;
+  const elaborate = prompt.elaborate === true && plainQuestion && move === null && !shaped;
   // The problem the chat is on, at the top of the message the model answers (maths-moves.ts followUpFrame).
   const frame = plainQuestion ? followUpFrame(input.text, input.memory, move) : '';
-  const teach = (prompt.usesPlan || isCheck) && !ctx.preparing ? await prepareTeach(db, ctx, input, line, known, misconception, ofClass, prompt.visualFirst === true, prompt.oneBoard === true, elaborate) : null;
+  const teach = (prompt.usesPlan || isCheck) && !ctx.preparing ? await prepareTeach(db, ctx, input, line, known, misconception, ofClass, prompt.visualFirst === true, prompt.oneBoard === true, elaborate, shaped) : null;
   // No evidence, no lesson (Slice 0): with no published passage, and no scope carrying our own lesson or lab text, the
   // last checked card or a plain refusal. Nothing is asked of the model and no daily place is taken. The passages are
   // looked up under every prompt version (a topic keeps v1, which takes no plan). A scope that only says where the
@@ -564,12 +570,13 @@ export async function prepareResolve(db: Db, ctx: ResolverContext, input: Resolv
     ...(teach ? { passages: teach.passages } : {}),
     ...(input.kind === 'question' && input.memory ? { memory: input.memory } : {}),
     ...(input.kind === 'question' && input.sketch ? { sketch: true } : {}),
+    ...(shaped ? { shape } : {}),
     // C509: which of the class's subjects have a published book, so the answer says "not from your book" only where one exists.
     ...(input.kind === 'question' ? { bookSubjects: bookSubjects({ classLevel: child.classLevel, board: syllabusBoardOf(child), subjects: ofClass, schoolBooks: child.schoolBooks }) } : {}),
     ...(lang ?? {}),
   };
   // The default plan (v8's own rule: a question at medium depth, a chapter or topic whole) until the planner answers.
-  const plan = prompt.usesPlan || isCheck ? defaultPlan({ classLevel: child.classLevel, subject: teach?.ctx.subject ?? known, lang: child.language, ...(prompt.visualFirst ? { visualFirst: true } : {}), ...(prompt.oneBoard ? { oneBoard: true } : {}), ...(elaborate ? { elaborate: true } : {}) }, input.kind === 'question' ? 'medium' : 'full') : null;
+  const plan = prompt.usesPlan || isCheck ? defaultPlan({ classLevel: child.classLevel, subject: teach?.ctx.subject ?? known, lang: child.language, ...(prompt.visualFirst ? { visualFirst: true } : {}), ...(prompt.oneBoard ? { oneBoard: true } : {}), ...(elaborate ? { elaborate: true } : {}) }, shaped ? planOf(shape.intent).depth : input.kind === 'question' ? 'medium' : 'full', shaped ? planOf(shape.intent).questionType : undefined) : null;
   const build = (p: Plan | null): AiRequest => {
     const a: ResolverAsk = p ? { ...ask, plan: p } : ask;
     if (isCheck) {
@@ -616,7 +623,7 @@ const PLAN_QUESTION_MAX = 2000;
 // The passages and the planning call for a live answer (W9-B), in the first transaction. The child's own syllabus
 // chapters (family.child_syllabus_items, by title) lead the passages after the open chapter. A typed question's plan is
 // asked for; a chapter or topic, and a wrong answer's retry, are taught on the band's default plan.
-async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, line: Line | null, known: Subject | null, misconception: string | null, ofClass: readonly Subject[], visualFirst = false, oneBoard = false, elaborate = false): Promise<Omit<Teach, 'build'>> {
+async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, line: Line | null, known: Subject | null, misconception: string | null, ofClass: readonly Subject[], visualFirst = false, oneBoard = false, elaborate = false, shaped = false): Promise<Omit<Teach, 'build'>> {
   const child = ctx.child;
   const hint = hintOf(input, known);
   // C509: under a prompt that draws first (v15), the youngest children's plan is the board, the explanation and the check.
@@ -624,7 +631,7 @@ async function prepareTeach(db: Db, ctx: ResolverContext, input: ResolveInput, l
   const passages = await findPassages(db, ctx, input, line, known, ofClass);
   const ai = { accountId: ctx.accountId, childFirstNames: ctx.childFirstNames, parentEmail: ctx.parentEmail, day: ctx.day };
   // v19 (oneBoard): LKG to Class 5 have a fixed shape (the planner only picks their visual), so its call is skipped: one model call less before the first word.
-  const shapeKnown = elaborate || (oneBoard && child.classLevel <= 5);
+  const shapeKnown = elaborate || shaped || (oneBoard && child.classLevel <= 5);
   const call = (passages.length > 0 || (input.kind === 'question' && input.scope?.grounded === true)) && input.kind === 'question' && !input.check && misconception === null && !shapeKnown ? await preparePlan(db as never, ai, { ...planCtx, board: boardNameOf(child), chapter: input.about ?? (input.kind === 'question' ? input.scope?.about : undefined) ?? null, passageTitles: passages.map((p) => p.title) }, withAttached(input.text, input.attached).slice(0, PLAN_QUESTION_MAX)) : null;
   return { ctx: planCtx, call, passages };
 }
