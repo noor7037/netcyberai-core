@@ -13,8 +13,8 @@ import {
 // Emails the app sends itself (C97). Every value that came from a form is
 // HTML-escaped: a school name is data, never markup.
 
-export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
-export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
+export type EmailTemplate = 'application_code' | 'lead_received' | 'application_verified' | 'added_to_school' | 'ticket_raised' | 'upi_waiting' | 'fee_reminder' | 'focus_notice' | 'ai_spend_alert' | 'ai_paid_limit' | 'lead_first_reply' | 'lead_manual_reply' | 'school_notice' | 'family_weekly_report' | 'ptm_family' | 'ptm_teacher_cancelled' | 'certificate_ready' | 'evening_summary' | 'assistant_connected';
+export const EMAIL_TEMPLATES: readonly EmailTemplate[] = ['application_code', 'lead_received', 'application_verified', 'added_to_school', 'ticket_raised', 'upi_waiting', 'fee_reminder', 'focus_notice', 'ai_spend_alert', 'ai_paid_limit', 'lead_first_reply', 'lead_manual_reply', 'school_notice', 'family_weekly_report', 'ptm_family', 'ptm_teacher_cancelled', 'certificate_ready', 'evening_summary', 'assistant_connected'];
 
 // The founder signs the first reply to every lead (W12-F).
 export const FOUNDER_NAME = 'Noor';
@@ -302,6 +302,24 @@ export function renderEmail(template: string, data: Record<string, unknown>, sec
         subject: `AI spend alert: US$${spent} today`,
         html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(more)}</p><p>Nothing has been switched off. To change the alert or the daily cap, open Control → AI.</p><p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open Control → AI</a></p>`),
         text: `${lead}${more}\nNothing has been switched off. To change the alert or the daily cap, open Control → AI.\nOpen: ${link}`,
+      };
+    }
+    // To the founders, from the AI upkeep job: this India month's paid-route spend reached the limit set in Control → AI.
+    // Once a month. The paid spend is pooled (the ledger does not say which customer an attempt was for), so the mail
+    // names the paying customers as a group.
+    case 'ai_paid_limit': {
+      const month = str(data, 'month');
+      const spent = str(data, 'spentUsd');
+      const limit = str(data, 'limitUsd');
+      const customers = typeof data.customers === 'string' ? data.customers : '';
+      const link = str(data, 'url');
+      const lead = `The paid AI route has used US$${spent} of its US$${limit} limit for ${month} (India month).`;
+      const who = customers ? ` Paying customers: ${customers}.` : '';
+      const rest = 'Families and schools on it now use the free route until the month turns over, or until you raise the limit in Control → AI.';
+      return {
+        subject: `Paid AI limit reached for ${month}`,
+        html: wrap(`<p><strong>${escapeHtml(lead)}</strong>${escapeHtml(who)}</p><p>${escapeHtml(rest)}</p><p><a href="${escapeHtml(link)}" style="color:#1d4ed8">Open Control → AI</a></p>`),
+        text: `${lead}${who}\n${rest}\nOpen: ${link}`,
       };
     }
     case 'ticket_raised': {
