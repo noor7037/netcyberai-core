@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { colorOfSubject, lastDays, overview, subjectIndex } from '@/components/family/vault/stats';
 import { subjectColor } from '@/lib/design-tokens';
 
-const conv = (subject: string, turns: number, files: number, at: string[]) => ({ conversationId: `${subject}-${turns}`, subject, subjectName: subject, turns, files, questions: at.map((a) => ({ text: 'q', at: a })) });
+const conv = (subject: string, turns: number, files: number, at: string[]) => ({ conversationId: `${subject}-${turns}`, subject, subjectName: subject, turns, files, lastAt: '2026-12-16T05:00:00Z', removed: false, summary: null, questions: at.map((a) => ({ text: 'q', at: a })) });
 
 describe('vault overview', () => {
   it('adds up questions, files and active days from what is loaded', () => {

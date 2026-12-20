@@ -16,6 +16,7 @@ import { whatsappSendHandler, WHATSAPP_SEND_JOB } from '@/lib/whatsapp/gate';
 import { AI_SMOKE_JOB, CONTENT_PREPARE_JOB, aiSmokeHandler, contentPrepareHandler } from './ai-jobs';
 import { AI_HEALTH_PROBE_JOB, aiHealthProbeHandler } from '@/lib/ai/gateway/probe';
 import { AI_UPKEEP_JOB, aiUpkeepHandler } from '@/lib/ai/gateway/upkeep';
+import { CHAT_RETENTION_JOB, chatRetentionHandler } from '@/lib/family/chat-retention';
 import { AI_OPS_DAILY_JOB, TUTOR_PARENT_REPORT_JOB, TUTOR_QUIZ_JOB } from '@/lib/ai/agents/jobs';
 import { aiOpsDailyHandler } from '@/lib/ai/ops-daily';
 import { FUTURE_EXPIRE_JOB, futureExpireHandler } from '@/lib/future/expire';
@@ -44,7 +45,7 @@ import { NIGHTLY_CHECK_JOB, PRESENCE_JOB, WEEKLY_CHECK_UP_JOB, auditorWeeklyHand
 import { asSchool } from './school-context';
 import { EVENING_JOB, assistantDay, eveningSummaryHandler } from '@/lib/summary/job';
 import { PENDING_SWEEP_JOB, pendingSweepHandler } from './pending-sweep';
-import { supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
+import { familyTutorFileStorage, supabaseFileStorage } from '@/lib/storage/supabase-file-storage';
 import { storageHealth } from '@/lib/observability/storage-health';
 import type { JobHandler, Sql } from './types';
 
@@ -110,6 +111,13 @@ export function productionHandlers(): Record<string, JobHandler> {
     [AI_HEALTH_PROBE_JOB]: aiHealthProbeHandler({ platform }),
     // W5-7 (C394): each hour, the AI spend alert to the founders and the ledger's 90-day retention.
     [AI_UPKEEP_JOB]: aiUpkeepHandler({ platform, queue: jobQueue }),
+    // C652 (C645): each day at 03:00 in India, a child's tutor turns older than 90 days go, their files first.
+    [CHAT_RETENTION_JOB]: chatRetentionHandler({
+      platform,
+      storage: familyTutorFileStorage,
+      storageWorks: async () => (await storageHealth()) === 'ok',
+      note: (c) => log(c.deferred ? 'warn' : 'info', 'family.chat_retention', { turns: c.turns, turnsWithFiles: c.filesTurns, filesDeferred: c.deferred }),
+    }),
     [CONTENT_PREPARE_JOB]: contentPrepareHandler({ platform, queue: jobQueue }),
     // W16-A1: the Tutor's slow work (src/lib/ai/agents/jobs.ts); the parent report is a long job (./runner.ts).
     // W16-B3: the weekly parent report, one job an account, in the family's own session (src/lib/family/parent-report.ts).

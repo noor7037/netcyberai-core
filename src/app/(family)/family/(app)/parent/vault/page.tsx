@@ -31,7 +31,7 @@ export default async function FamilyVaultPage() {
   const list: VaultChild[] = page.children.map((c) => ({
     childId: c.childId,
     firstName: c.firstName,
-    conversations: conversations.filter((v) => v.childId === c.childId).map((v) => ({ conversationId: v.conversationId, subject: v.subject, subjectName: subjectName(v.subject), turns: v.turns, files: v.files, questions: v.questions })),
+    conversations: conversations.filter((v) => v.childId === c.childId).map((v) => ({ conversationId: v.conversationId, subject: v.subject, subjectName: subjectName(v.subject), turns: v.turns, files: v.files, lastAt: v.lastAt, removed: v.removed, summary: v.summary, questions: v.questions })),
   }));
   return (
     <div lang={lang} className="flex min-h-screen flex-col">

@@ -12,7 +12,8 @@ import type { Sql } from '@/lib/jobs/types';
 // note on the request row (where a data request's own erasure reaches it), and writes one audit row in that school.
 // A deletion request is never closed here: it closes only through its authorised erasure, as in the school app.
 
-export const RETENTION_JOBS = [PICTURES_SWEEP_JOB, RESULT_PDFS_SWEEP_JOB, AI_UPKEEP_JOB] as const;
+// 'family.chat_retention' (C652): a child's tutor turns older than the keep days; named here by its type, as Control reads no family code.
+export const RETENTION_JOBS = [PICTURES_SWEEP_JOB, RESULT_PDFS_SWEEP_JOB, AI_UPKEEP_JOB, 'family.chat_retention'] as const;
 export const DSR_NOTE_MIN = 3;
 export const DSR_NOTE_MAX = 500;
 
