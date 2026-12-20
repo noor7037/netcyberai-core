@@ -132,6 +132,17 @@ describe('the labs on offer', () => {
     const labs = await labsFor(diskFiles, { classLevel: 10, subject: 'science', lang: 'en', chapterKey: null, about: '', question: 'electromagnet magnetic field' });
     expect(labs.every((l) => l.id.startsWith('c10-science-'))).toBe(true);
   });
+  it('a lab whose chapter and topic titles are English and Hindi gives a plain aim in the child\'s language', async () => {
+    const base = { classLevel: 5, subject: 'evs', chapterKey: 'u.c05.evs.eeev1.ch01', topicLabs: ['c5-evs-eeev1-ch01-sources'], about: '', question: 'water' };
+    const en = await labsFor(diskFiles, { ...base, lang: 'en' });
+    const hi = await labsFor(diskFiles, { ...base, lang: 'hi' });
+    expect(en[0].id).toBe('c5-evs-eeev1-ch01-sources');
+    expect(en[0].aim).toBe('Sources of water: freshwater and salty water');
+    expect(hi[0].aim).toBe('पानी के स्रोत: मीठा और खारा पानी');
+    expect([...en, ...hi].every((l) => typeof l.aim === 'string' && !l.aim.includes('[object'))).toBe(true);
+    const loose = await labsFor(diskFiles, { ...base, lang: 'en', chapterKey: null, topicLabs: [], question: 'freshwater salty' });
+    expect(loose.some((l) => l.id === 'c5-evs-eeev1-ch01-sources')).toBe(true);
+  });
 });
 
 describe('the prompt', () => {

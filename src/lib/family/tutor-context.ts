@@ -126,9 +126,9 @@ type IndexLab = {
   class: number;
   subject_id: string;
   chapter_key: string;
-  chapter_title: string;
+  chapter_title: T;
   topic?: string;
-  topic_title?: string;
+  topic_title?: T;
   file: string;
 };
 let indexCache: Promise<IndexLab[]> | null = null;
@@ -401,7 +401,7 @@ export async function labsFor(
   const offer = (l: IndexLab): LabOffer => ({
     id: l.id,
     title: clip(title(l), 80),
-    aim: clip(squash(l.topic_title ?? l.chapter_title ?? ""), 100),
+    aim: clip(tx(l.topic_title ?? l.chapter_title, q.lang) || tx(l.topic_title ?? l.chapter_title, "en"), 100),
   });
   const mine = q.chapterKey
     ? all.filter((l) => l.chapter_key === q.chapterKey)
@@ -420,7 +420,7 @@ export async function labsFor(
       score: [
         ...new Set(
           words(
-            `${tx(l.title, "en")} ${l.topic_title ?? ""} ${l.chapter_title ?? ""}`,
+            `${tx(l.title, "en")} ${tx(l.topic_title, "en")} ${tx(l.chapter_title, "en")}`,
           ),
         ),
       ].filter((w) => near(w, ask)).length,
@@ -563,7 +563,7 @@ export async function buildScope(
     const first: LabOffer = {
       id: entry.id,
       title: clip(tx(entry.title, lang) || tx(entry.title, "en"), 80),
-      aim: clip(squash(entry.topic_title ?? entry.chapter_title ?? ""), 100),
+      aim: clip(tx(entry.topic_title ?? entry.chapter_title, lang) || tx(entry.topic_title ?? entry.chapter_title, "en"), 100),
     };
     const body = [labText(def, lang), topic ? topicText(topic, lang) : ""];
     const text = within(
