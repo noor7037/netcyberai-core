@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SubPageHeader } from '@/components/family/SubPageHeader';
 import { CallView } from '@/components/family/call/CallView';
 import { ReleaseCallMic } from '@/components/family/call/ReleaseCallMic';
+import { callPlaceOf, callScope, callSubject } from '@/lib/family/call-context';
 import { callTutorName, CALL_KEYS } from '@/lib/family/call-words';
 import { familyClaims } from '@/lib/family/db';
 import { findTutor, isTutorKey, loadHall } from '@/lib/family/tutors';
@@ -10,6 +11,7 @@ import { classSubjects } from '@/lib/family/catalog';
 import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
 import { offMessage, readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
+import { requestSchoolBooks } from '@/lib/family/school';
 import { voiceDay } from '@/lib/family/voice';
 import { familyWords } from '@/lib/family/words';
 import { indiaDate } from '@/lib/time/india';
@@ -17,12 +19,14 @@ import { t, type MessageKey } from '@/lib/i18n';
 
 // The call (W16-A4): a child talks to a tutor by voice and hears the answer, with captions. The same gate as the
 // microphone in Study: Class 1 or above, the parent's yes to learning and to speaking, the voice module on; the day's
-// speaking seconds are the microphone's own. `?tutor=` names the tutor (its name, or "Your tutor"), `?subject=` the
+// speaking seconds are the microphone's own. `?tutor=` names the tutor (its name, or "Your tutor"), `?chapter=` (and `?topic=`) the
+// chapter the child had open when they tapped Call, kept only when it is a chapter of this child's own book (the same check
+// chat makes), so the tutor teaches from it; `?subject=` the
 // subject the questions are asked in (the child's own subjects; otherwise the free one, else the first). Without the
 // gate the page says why in the microphone's own words and goes back to Study; nothing is recorded.
 export const dynamic = 'force-dynamic';
 
-export default async function FamilyCallPage({ searchParams }: { searchParams: { tutor?: string; subject?: string } }) {
+export default async function FamilyCallPage({ searchParams }: { searchParams: { tutor?: string; subject?: string; chapter?: string; topic?: string } }) {
   const page = await requireFamilyPage();
   if (!page) redirect('/family/sign-in');
   const next = firstStepsNext(page);
@@ -60,8 +64,13 @@ export default async function FamilyCallPage({ searchParams }: { searchParams: {
     familyPageRead(page, (db) => voiceDay(db, page.session.accountId, child.childId, indiaDate())),
   ]);
   const tutor = hall && isTutorKey(searchParams.tutor) ? findTutor(hall, searchParams.tutor) : null;
-  const subject = subjects.find((s) => s === searchParams.subject) ?? subjects.find((s) => s === tutor?.subject) ?? (child.freeSubject && subjects.includes(child.freeSubject) ? child.freeSubject : subjects[0]);
+  // A chapter named in the link: its subject is the call's subject unless the link names another one.
+  const asked = callPlaceOf(searchParams.chapter, searchParams.topic);
+  const askedSubject = asked ? callSubject(asked) : null;
+  const subject = subjects.find((s) => s === searchParams.subject) ?? subjects.find((s) => s === askedSubject) ?? subjects.find((s) => s === tutor?.subject) ?? (child.freeSubject && subjects.includes(child.freeSubject) ? child.freeSubject : subjects[0]);
   if (!subject) return refuse('fam.understand.off');
+  // The place is kept only when it is this child's own (their board, class and subject's book, a topic that is in it).
+  const where = asked && (await callScope(child, await requestSchoolBooks(familyClaims(page.session), child.childId).catch(() => [] as string[]), asked, subject).catch(() => null)) ? asked : null;
   const w = familyWords(lang, [...CALL_KEYS, `fam.subject.${subject}` as MessageKey]);
   return (
     <CallView
@@ -70,8 +79,9 @@ export default async function FamilyCallPage({ searchParams }: { searchParams: {
       subject={subject}
       tutorName={tutor?.name ?? t(lang, callTutorName(searchParams.tutor))}
       tutorKey={tutor?.key ?? null}
+      where={where}
       secondsLeft={day.left}
-      endHref={`/family/study?subject=${encodeURIComponent(subject)}${tutor ? `&tutor=${encodeURIComponent(tutor.key)}` : ''}`}
+      endHref={where ? `/family/study/book/${encodeURIComponent(where.key)}` : `/family/study?subject=${encodeURIComponent(subject)}${tutor ? `&tutor=${encodeURIComponent(tutor.key)}` : ''}`}
     />
   );
 }

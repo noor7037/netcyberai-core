@@ -49,6 +49,8 @@ type Props = {
   checking: boolean;
   onRemove: (file: ComposerFile) => void;
   fileError: string | null;
+  // Two children on the phone and none chosen: the attach was refused with 409, so the line carries a link home (its words).
+  fileHome?: string | null;
   voice: { secondsLeft: number } | null;
   // W16-B5: "Call <tutor>": the same composer, a second way in. Opens the call on this subject, keeping the chat.
   call?: { href: string; label: string } | null;
@@ -239,6 +241,11 @@ export function Composer(p: Props) {
           <p role={line.alert ? 'alert' : 'status'} data-tutor-notice={line.alert ? 'alert' : 'status'} className="fam-acc-in mx-1 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-slate shadow-sm ring-1 ring-slate/10">
             {voice.state === 'recording' && <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-coral-deep motion-reduce:animate-none" />}
             {line.text}
+            {line.text === p.fileError && p.fileHome && (
+              <Link href="/family" data-choose-child-link className="fam-press inline-flex min-h-[44px] items-center font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
+                {p.fileHome}
+              </Link>
+            )}
           </p>
         )}
         <div className="flex items-end gap-2">
