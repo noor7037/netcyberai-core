@@ -17,7 +17,13 @@
   const post = (msg) => { if (EMBED && window.parent !== window) { try { window.parent.postMessage(Object.assign({ source: 'nca-labs' }, msg), location.origin); } catch (e) {} } };
   if (EMBED) {
     let lastH = 0;
-    const sendH = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (Math.abs(h - lastH) > 2) { lastH = h; post({ type: 'height', height: h }); } };
+    // One window (founder, 17 Dec 2026): on a phone the lab fills the box it is given and never asks to be taller than
+    // it, so it asks once for the phone's own height and then stops reporting. Reporting scrollHeight as well would
+    // chase the reader's own +8 padding for ever; on a wider screen the old behaviour stays, but it now only asks when
+    // the content really is taller than the box.
+    const oneWindow = window.matchMedia('(max-width: 760px)').matches;
+    const sendH = () => { if (oneWindow) return; const h = Math.ceil(document.documentElement.scrollHeight); if (h > window.innerHeight + 24 && Math.abs(h - lastH) > 2) { lastH = h; post({ type: 'height', height: h }); } };
+    if (oneWindow) { try { const ph = Math.round(window.parent.innerHeight || 0); if (ph > 0 && window.parent !== window) { lastH = ph; post({ type: 'height', height: ph }); } } catch (e) {} }
     try { new ResizeObserver(sendH).observe(document.body); } catch (e) { setInterval(sendH, 500); }
     window.addEventListener('message', (e) => {
       if (e.origin !== location.origin) return;
@@ -111,7 +117,7 @@
     const inClass = idx.labs.filter((l) => S.filter.cls === 'all' || String(l.class) === S.filter.cls);
     const subjects = [...new Set(inClass.map((l) => l.subject_id))];
     if (S.filter.subject !== 'all' && !subjects.includes(S.filter.subject)) S.filter.subject = 'all';
-    const list = inClass.filter((l) => (S.filter.subject === 'all' || l.subject_id === S.filter.subject) && (!q || [t(l.title), l.chapter_title, l.topic_title || '', l.id].join(' ').toLowerCase().includes(q)));
+    const list = inClass.filter((l) => (S.filter.subject === 'all' || l.subject_id === S.filter.subject) && (!q || [t(l.title), t(l.chapter_title), t(l.topic_title || ''), l.id].join(' ').toLowerCase().includes(q)));
     const classes = [...new Set(idx.labs.map((l) => l.class))].sort((a, b) => a - b);
     app.innerHTML = `
       <section class="hero"><div class="wrap">
@@ -132,7 +138,7 @@
         <div class="count">${esc(fill(t(U.found), { n: list.length }))}</div>
         <div class="grid">${list.slice(0, S.shown).map((l) => `<button type="button" class="card" data-open="${esc(l.id)}">${cardArt(tpl[l.template] ? Object.assign({ id: l.template }, tpl[l.template]) : null)}<span class="body">
           <span class="meta"><span class="tag t" style="background:${esc((tpl[l.template] && tpl[l.template].colour) || '#1D4ED8')}">${esc(subjName(l.subject_id))}</span><span class="tag">${esc(t(U.cls))} ${l.class}</span><span class="tag">${l.minutes || 5} ${esc(t(U.min))}</span>${l.level === 'stretch' ? `<span class="tag">${esc(t(U.stretch))}</span>` : ''}</span>
-          <h3>${esc(t(l.title))}</h3><p class="fits">${esc(l.chapter_title)}${l.topic_title ? ' · ' + esc(l.topic_title) : ''}</p>
+          <h3>${esc(t(l.title))}</h3><p class="fits">${esc(t(l.chapter_title))}${l.topic_title ? ' · ' + esc(t(l.topic_title)) : ''}</p>
           <span class="go">${esc(t(U.open))} →</span></span></button>`).join('')}</div>
         ${list.length > S.shown ? `<div class="more"><button type="button" class="btn" id="more">${esc(t(U.more))}</button></div>` : ''}
         <section class="tpls"><h2>${esc(t(U.tplHead))}</h2><p>${esc(t(U.tplSub))}</p>
@@ -145,6 +151,8 @@
 
   // ---- player ----
   let spotTimer = 0, ci = 0, tries = 0;
+  // The spotlight is opt-in: it marks the target only after the child taps "Show me where", and any other tap clears it.
+  let spotAsked = false;
   function stopLab() { clearInterval(spotTimer); if (S.inst && S.inst.destroy) { try { S.inst.destroy(); } catch (e) {} } S.inst = null; if (canSpeak) speechSynthesis.cancel(); }
   async function openLab(id, keepLang) {
     stopLab();
@@ -167,7 +175,7 @@
       app.innerHTML = `<div class="wrap">
         <div class="labtop">
           <button type="button" class="back" id="back">← ${esc(t(U.back))}</button>
-          <div><h1 id="labtitle">${esc(t(lab.title))}</h1><div class="sub2">${esc(t(U.cls))} ${chapter.class} · ${esc(subjName(chapter.subject_id))} · ${esc(chapter.title)}${topic ? ' · ' + esc(topic.title) : ''}</div></div>
+          <div><h1 id="labtitle">${esc(t(lab.title))}</h1><div class="sub2">${esc(t(U.cls))} ${chapter.class} · ${esc(subjName(chapter.subject_id))} · ${esc(t(chapter.title))}${topic ? ' · ' + esc(t(topic.title)) : ''}</div></div>
           <div class="right"><div class="mode" role="group" aria-label="Mode"><button type="button" data-mode="guided" aria-pressed="true">${esc(t(U.guided))}</button><button type="button" data-mode="explore" aria-pressed="false">${esc(t(U.explore))}</button></div>
           <button type="button" class="tutorbtn" id="tutor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>${esc(t(U.tutor))}</button></div>
         </div>
@@ -179,6 +187,10 @@
       S.inst = T.mount(document.getElementById('stage'), lab.config, api) || {};
       renderGuide();
       spotTimer = setInterval(placeSpot, 300);
+      window.addEventListener('pointerdown', (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-show]')) return;
+        if (spotAsked) { spotAsked = false; placeSpot(); }
+      }, true);
       window.scrollTo({ top: 0, behavior: 'auto' });
     } catch (e) {
       console.error(e);
@@ -245,8 +257,9 @@
     if (!w || !sp) return;
     document.querySelectorAll('[data-glow]').forEach((e) => e.removeAttribute('data-glow'));
     const s = cur();
-    const on = S.mode === 'guided' && !S.done && s && s.kind === 'do';
-    cue.hidden = !on;
+    const cueOn = S.mode === 'guided' && !S.done && s && s.kind === 'do';
+    const on = cueOn && spotAsked;
+    cue.hidden = !cueOn;
     if (on) document.getElementById('cuetext').textContent = t(s.say);
     let el = null;
     if (on) {
@@ -266,6 +279,7 @@
   function renderGuide() {
     const g = document.getElementById('guide');
     if (!g) return;
+    spotAsked = false;
     const lab = S.lab, s = cur();
     if (S.mode === 'explore') {
       const ex = lab.steps.find((x) => x.kind === 'explore');
@@ -350,7 +364,7 @@
     d.innerHTML = `<div class="pane" role="dialog" aria-modal="true" aria-labelledby="th">
       <h2 id="th">${esc(t(U.tHead))}</h2>
       <dl><dt>${esc(t(U.tLab))}</dt><dd>${esc(t(S.lab.title))}</dd>
-        <dt>${esc(t(U.tChapter))}</dt><dd>${esc(t(U.cls))} ${S.chapter.class} · ${esc(S.chapter.title)}</dd>
+        <dt>${esc(t(U.tChapter))}</dt><dd>${esc(t(U.cls))} ${S.chapter.class} · ${esc(t(S.chapter.title))}</dd>
         <dt>${esc(t(U.tStep))}</dt><dd>${S.mode === 'explore' ? esc(t(U.exploreHead)) : S.done ? esc(t(U.complete)) : `${S.step + 1}. ${esc(t(s.say || (s.items && s.items[0].q)))}`}</dd>
         <dt>${esc(t(U.tGuess))}</dt><dd>${go ? esc(t(go)) : esc(t(U.tNone))}</dd>
         <dt>${esc(t(U.tDid))}</dt><dd>${S.log.length ? `<ol>${S.log.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>` : esc(t(U.tNone))}</dd></dl>
@@ -396,7 +410,7 @@
     else if (b.id === 'more') { S.shown += 48; gallery(); }
     else if (b.dataset.mode && S.lab) { S.mode = b.dataset.mode; document.querySelectorAll('.mode [data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === S.mode))); renderGuide(); }
     else if (b.id === 'tutor') tutor();
-    else if (b.hasAttribute('data-show')) { const sp = document.getElementById('spot'); document.getElementById('stagewrap').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); placeSpot(); if (sp) { sp.classList.remove('loud'); void sp.offsetWidth; sp.classList.add('loud'); } }
+    else if (b.hasAttribute('data-show')) { spotAsked = true; const sp = document.getElementById('spot'); document.getElementById('stagewrap').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); placeSpot(); if (sp) { sp.classList.remove('loud'); void sp.offsetWidth; sp.classList.add('loud'); } }
     else if (b.hasAttribute('data-say')) { const s = cur(); if (s) speak(t(s.say)); }
     else if (b.dataset.o !== undefined && b.closest('[data-predict]')) {
       const s = cur();

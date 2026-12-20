@@ -1,386 +1,578 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.x11",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "दो मेंढकों की यात्रा",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
+ "chapter_key": "u.c05.hindi.ehve1.x11",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "दो मेंढकों की यात्रा",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve106.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "Japanese folk tale: the story in order",
+    "hi": "जापानी लोककथा: कहानी क्रम से"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x11-story"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "The words of a journey",
+    "hi": "यात्रा के शब्द"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x11-words"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "The lesson of the tale",
+    "hi": "कहानी की सीख"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x11-lesson"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-x11-story",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "Put the story in order",
+    "hi": "कहानी को क्रम में लगाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "Both frogs decide to see the world",
+       "hi": "दोनों मेंढक बाहर की दुनिया देखने का निश्चय करते हैं"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "Each sets off for the other's city",
+       "hi": "दोनों एक-दूसरे के शहर की ओर चल पड़ते हैं"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "They meet on the road and talk",
+       "hi": "रास्ते में दोनों की भेंट होती है और बातचीत होती है"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "They rest in the shade of a rock",
+       "hi": "वे एक चट्टान की छाया में आराम करते हैं"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "They climb the hill and stand back to back",
+       "hi": "वे पहाड़ पर चढ़कर पीठ से पीठ जुड़कर खड़े होते हैं"
+      }
+     },
+     {
+      "id": "s6",
+      "text": {
+       "en": "Each sees its own city and they go home",
+       "hi": "हर एक अपना ही शहर देखता है और दोनों घर लौट जाते हैं"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "1",
-      "title": "Japanese folk tale: the story in order",
-      "labs": [
-        "c05-hindi-ehve1-x11-story"
+     "kind": "predict",
+     "say": {
+      "en": "Do the two frogs set out for the same city?",
+      "hi": "क्या दोनों मेंढक एक ही शहर की ओर निकलते हैं?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, each sets off for the other's city",
+       "hi": "नहीं, हर एक दूसरे के शहर की ओर निकलता है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, both go to the same city",
+       "hi": "हाँ, दोनों एक ही शहर जाते हैं"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "item:s1",
+     "expect": "placed:s1",
+     "say": {
+      "en": "Tap the card that comes first, then its place.",
+      "hi": "पहले वाला कार्ड छुओ, फिर उसकी जगह।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:s3",
+     "expect": "placed:s3",
+     "say": {
+      "en": "Now the meeting on the road.",
+      "hi": "अब रास्ते की भेंट।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why did the two frogs meet on the road?",
+        "hi": "दोनों मेंढक रास्ते में क्यों मिले?"
+       },
+       "options": [
+        {
+         "en": "Because one road joins the two cities",
+         "hi": "क्योंकि दोनों शहरों को एक ही रास्ता जोड़ता है"
+        },
+        {
+         "en": "Because they had planned to meet",
+         "hi": "क्योंकि उन्होंने मिलने का प्लान बनाया था"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "One road joins Kyoto and Osaka, and both took it.",
+        "hi": "क्योटो और ओसाका को एक ही रास्ता जोड़ता है, और दोनों उसी पर निकले।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Neither knew the other was coming.",
+         "hi": "किसी को पता नहीं था कि दूसरा आ रहा है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The tale runs in a straight line: the same thought comes to both, each decides to visit the other's city, one road brings them face to face, and a rest and a hilltop end it.",
+      "hi": "कहानी सीधी रेखा में चलती है: दोनों के मन में एक ही बात आती है, हर एक दूसरे का शहर देखने का निश्चय करता है, एक रास्ता उन्हें आमने-सामने लाता है, और आराम तथा पहाड़ की चोटी उसे पूरा करती है।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and see the cards dealt in a different order.",
+      "hi": "फिर से शुरू करो और कार्ड दूसरे क्रम में बँटते देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-x11-words",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Join each word to what it means",
+    "hi": "हर शब्द को उसके अर्थ से जोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "ghar",
+      "left": {
+       "en": "घर",
+       "hi": "घर"
+      },
+      "right": {
+       "en": "where the journey starts",
+       "hi": "जहाँ से यात्रा शुरू होती है"
+      },
+      "why": {
+       "en": "The ditch and the river are the two frogs' homes.",
+       "hi": "खड्डा और नदी दोनों मेंढकों के घर हैं।"
+      }
+     },
+     {
+      "id": "marg",
+      "left": {
+       "en": "मार्ग",
+       "hi": "मार्ग"
+      },
+      "right": {
+       "en": "the way between two places",
+       "hi": "दो जगहों के बीच का रास्ता"
+      },
+      "why": {
+       "en": "One मार्ग joins Kyoto and Osaka.",
+       "hi": "एक ही मार्ग क्योटो और ओसाका को जोड़ता है।"
+      }
+     },
+     {
+      "id": "manzil",
+      "left": {
+       "en": "मंजिल",
+       "hi": "मंजिल"
+      },
+      "right": {
+       "en": "the place you are going to",
+       "hi": "जहाँ तुम्हें पहुँचना है"
+      },
+      "why": {
+       "en": "Osaka is the Kyoto frog's मंजिल.",
+       "hi": "क्योटो के मेंढक की मंजिल ओसाका है।"
+      }
+     },
+     {
+      "id": "nishchay",
+      "left": {
+       "en": "निश्चय",
+       "hi": "निश्चय"
+      },
+      "right": {
+       "en": "the decision made before setting off",
+       "hi": "चलने से पहले लिया गया फ़ैसला"
+      },
+      "why": {
+       "en": "The decision comes before the journey starts.",
+       "hi": "यात्रा शुरू होने से पहले निश्चय आता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Is the road the same thing as the destination?",
+      "hi": "क्या मार्ग और मंजिल एक ही चीज़ हैं?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, the road is the way and the destination is the end",
+       "hi": "नहीं, मार्ग रास्ता है और मंजिल अंत"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, both mean the place you reach",
+       "hi": "हाँ, दोनों का मतलब पहुँचने की जगह है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "left:marg",
+     "expect": "matched:marg",
+     "say": {
+      "en": "Join मार्ग to what it means.",
+      "hi": "मार्ग को उसके अर्थ से जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:manzil",
+     "expect": "matched:manzil",
+     "say": {
+      "en": "Now मंजिल.",
+      "hi": "अब मंजिल।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A frog decides to go to Osaka and then walks there. Which word is Osaka?",
+        "hi": "एक मेंढक ओसाका जाने का फ़ैसला करता है और वहाँ चल पड़ता है। ओसाका कौन शब्द है?"
+       },
+       "options": [
+        {
+         "en": "मंजिल",
+         "hi": "मंजिल"
+        },
+        {
+         "en": "मार्ग",
+         "hi": "मार्ग"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Osaka is the place he wants to reach, so it is the मंजिल.",
+        "hi": "ओसाका वह जगह है जहाँ उसे पहुँचना है, इसलिए वह मंजिल है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "मार्ग is the way he walks on, not the end.",
+         "hi": "मार्ग वह रास्ता है जिस पर वह चलता है, अंत नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every journey has the same three parts: a घर you leave, a मार्ग you walk, and a मंजिल you reach. The निश्चय comes first, before any of them.",
+      "hi": "हर यात्रा के तीन ही हिस्से होते हैं: जो घर छोड़ते हो, जो मार्ग चलते हो, और जो मंजिल पाते हो। निश्चय इन सबसे पहले आता है।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Join the two pairs you have not tried yet.",
+      "hi": "बाक़ी दो जोड़ियाँ भी जोड़कर देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-x11-lesson",
+   "topic": "3",
+   "template": "kaaran",
+   "title": {
+    "en": "Find the reason",
+    "hi": "कारण ढूँढ़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "rounds": [
+     {
+      "id": "r1",
+      "ask": {
+       "en": "Why did neither frog see the other city?",
+       "hi": "दोनों मेंढक दूसरा शहर क्यों नहीं देख पाए?"
+      },
+      "things": [
+       {
+        "id": "hill",
+        "art": "hill",
+        "label": {
+         "en": "the hill was too low",
+         "hi": "पहाड़ बहुत नीचा था"
+        }
+       },
+       {
+        "id": "back",
+        "art": "frog",
+        "label": {
+         "en": "their backs were turned to it",
+         "hi": "उनकी पीठ उस ओर थी"
+        }
+       },
+       {
+        "id": "night",
+        "art": "light",
+        "label": {
+         "en": "it was night",
+         "hi": "रात हो गई थी"
+        }
+       }
       ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2",
-      "title": "The lesson of the tale",
-      "labs": [
-        "c05-hindi-ehve1-x11-lesson"
+      "answer": 1,
+      "why": {
+       "en": "They stood back to back, so each faced its own city and looked the wrong way.",
+       "hi": "वे पीठ से पीठ जुड़कर खड़े थे, इसलिए हर एक का मुँह अपने ही शहर की ओर था और वह ग़लत दिशा में देख रहा था।"
+      }
+     },
+     {
+      "id": "r2",
+      "ask": {
+       "en": "Both said the two cities look just the same. What did they really see?",
+       "hi": "दोनों ने कहा कि दोनों शहर एक जैसे ही दिखते हैं। उन्होंने असल में क्या देखा?"
+      },
+      "things": [
+       {
+        "id": "new",
+        "art": "hill",
+        "label": {
+         "en": "the new city from the hill",
+         "hi": "पहाड़ से नया शहर"
+        }
+       },
+       {
+        "id": "own",
+        "art": "frog",
+        "label": {
+         "en": "their own city",
+         "hi": "अपना ही शहर"
+        }
+       },
+       {
+        "id": "road",
+        "art": "boat",
+        "label": {
+         "en": "the road between them",
+         "hi": "दोनों के बीच का रास्ता"
+        }
+       }
       ],
-      "why_no_lab": null
-    }
-  ],
-  "labs": [
+      "answer": 1,
+      "why": {
+       "en": "Each one's gaze fell on the city behind it, the one it had come from.",
+       "hi": "हर एक की नज़र अपने पीछे वाले शहर पर पड़ी, जहाँ से वह आया था।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "id": "c05-hindi-ehve1-x11-story",
-      "topic": "1",
-      "template": "sequence",
-      "title": {
-        "en": "The two frogs' trip",
-        "hi": "दो मेंढकों की यात्रा"
+     "kind": "predict",
+     "say": {
+      "en": "If the frogs had stood facing each other's city, what would they have seen?",
+      "hi": "अगर मेंढक एक-दूसरे के शहर की ओर मुँह करके खड़े होते, तो क्या देखते?"
+     },
+     "options": [
+      {
+       "id": "new",
+       "en": "The other city, which is what they came for",
+       "hi": "दूसरा शहर, जिसके लिए वे आए थे"
       },
-      "minutes": 6,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "a",
-            "text": {
-              "en": "Two frogs near Osaka and Kyoto want to see the world",
-              "hi": "ओसाका और क्योटो के दो मेंढकों ने दुनिया देखने की सोची"
-            }
-          },
-          {
-            "id": "b",
-            "text": {
-              "en": "Each sets out for the other's city on the same road",
-              "hi": "दोनों एक ही रास्ते पर एक-दूसरे के शहर की ओर चले"
-            }
-          },
-          {
-            "id": "c",
-            "text": {
-              "en": "They meet, shake hands and rest in a rock's shade",
-              "hi": "वे मिले, हाथ मिलाया और चट्टान की छाया में बैठे"
-            }
-          },
-          {
-            "id": "d",
-            "text": {
-              "en": "They plan to climb a hill and see the cities",
-              "hi": "उन्होंने पहाड़ पर चढ़कर शहर देखने की योजना बनाई"
-            }
-          },
-          {
-            "id": "e",
-            "text": {
-              "en": "Standing on hind legs, each faces his own city",
-              "hi": "पिछले पैरों पर खड़े होने से दोनों अपने ही शहर की ओर देखने लगे"
-            }
-          },
-          {
-            "id": "f",
-            "text": {
-              "en": "Each thinks the other city looks the same and goes home",
-              "hi": "दोनों को दूसरा शहर भी वैसा ही लगा और वे लौट गए"
-            }
-          }
-        ]
-      },
-      "steps": [
+      {
+       "id": "same",
+       "en": "Nothing new either",
+       "hi": "कुछ नया नहीं"
+      }
+     ],
+     "answer": "new"
+    },
+    {
+     "kind": "do",
+     "target": "thing:1",
+     "expect": "pick:right",
+     "say": {
+      "en": "Tap the thing that made them look the wrong way.",
+      "hi": "जिस चीज़ ने उन्हें ग़लत दिशा में देखने पर मजबूर किया, उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:1",
+     "expect": "pick:right",
+     "say": {
+      "en": "They said the cities look the same. Tap what they actually saw.",
+      "hi": "उन्होंने कहा शहर एक जैसे हैं। जो उन्होंने असल में देखा, उसे छुओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The cities looked the same to them. Does that mean the cities really are the same?",
+        "hi": "उन्हें शहर एक जैसे दिखे। क्या इसका मतलब शहर सचमुच एक जैसे हैं?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "item:a",
-          "expect": "placed:a",
-          "say": {
-            "en": "Tap the card where the tale begins and put it first.",
-            "hi": "वह कार्ड चुनो जहाँ कहानी शुरू होती है और पहले स्थान पर रखो।"
-          }
+         "en": "No, they never looked at the other one",
+         "hi": "नहीं, उन्होंने दूसरे को देखा ही नहीं"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "Why does each frog see his own city?",
-            "hi": "हर मेंढक को अपना ही शहर क्यों दिखता है?"
-          },
-          "options": [
-            {
-              "id": "eyes",
-              "en": "His eyes are at the back when he stands up",
-              "hi": "खड़े होने पर उसकी आँखें पीछे की ओर हो जाती हैं"
-            },
-            {
-              "id": "fog",
-              "en": "The other city is hidden in fog",
-              "hi": "दूसरा शहर कोहरे में छिपा है"
-            }
-          ],
-          "answer": "eyes"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Arrange all six events and press Check.",
-            "hi": "छहों घटनाएँ क्रम में लगाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "When a frog stands on his hind legs, his eyes face backwards. Each frog looked back at the city he had left and thought it was the city ahead. They never saw the new place, so they decided wrongly.",
-            "hi": "जब मेंढक पिछले पैरों पर खड़ा होता है तो उसकी आँखें पीछे की ओर हो जाती हैं। हर मेंढक उसी शहर को देखता रहा जिसे वह छोड़ आया था और उसे आगे वाला शहर समझा। उन्होंने नया शहर कभी देखा ही नहीं, इसलिए उनका फ़ैसला गलत हुआ।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Why did the frogs go back home?",
-                "hi": "मेंढक अपने घर क्यों लौट गए?"
-              },
-              "options": [
-                {
-                  "en": "Each saw his own city and thought the other was the same",
-                  "hi": "हर एक ने अपना ही शहर देखा और सोचा कि दूसरा भी वैसा है"
-                },
-                {
-                  "en": "They were afraid of a storm",
-                  "hi": "उन्हें तूफ़ान का डर था"
-                },
-                {
-                  "en": "They were hungry",
-                  "hi": "उन्हें भूख लगी थी"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "They looked the wrong way and judged without seeing.",
-                "hi": "उन्होंने गलत दिशा में देखा और बिना देखे फ़ैसला कर लिया।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The tale does not talk of a storm.",
-                  "hi": "कहानी में तूफ़ान की बात नहीं है।"
-                },
-                {
-                  "en": "Hunger is not the reason given.",
-                  "hi": "भूख कारण नहीं बताई गई।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Tell the tale to someone at home and ask what they would have done differently.",
-            "hi": "यह कहानी घर में किसी को सुनाओ और पूछो कि वे क्या अलग करते।"
-          }
+         "en": "Yes, the tale says so",
+         "hi": "हाँ, कहानी ऐसा कहती है"
         }
-      ]
-    },
-    {
-      "id": "c05-hindi-ehve1-x11-lesson",
-      "topic": "2",
-      "template": "reader",
-      "title": {
-        "en": "The lesson of the frogs",
-        "hi": "मेंढकों की सीख"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "mode": "panels",
-        "lang": "hi",
-        "passage": {
-          "title": {
-            "en": "Two frogs and a hill",
-            "hi": "दो मेंढक और एक पहाड़"
-          },
-          "lines": [
-            "दो मेंढक एक-दूसरे के शहर देखने निकले।",
-            "रास्ते में वे मिले और पहाड़ पर चढ़ने की सोची।",
-            "पिछले पैरों पर खड़े होकर दोनों ने एक-दूसरे को थाम लिया।",
-            "पर उनकी आँखें पीछे की ओर थीं, इसलिए दोनों अपने ही शहर को देखते रहे।",
-            "उन्हें लगा कि दूसरा शहर बिलकुल अपने जैसा है।",
-            "वे बिना देखे फ़ैसला करके लौट गए।"
-          ]
-        },
-        "question": {
-          "q": {
-            "en": "What does the tale teach us?",
-            "hi": "यह कहानी हमें क्या सिखाती है?"
-          },
-          "options": [
-            {
-              "en": "Look carefully before judging",
-              "hi": "फ़ैसला करने से पहले ध्यान से देखो"
-            },
-            {
-              "en": "Never climb hills",
-              "hi": "कभी पहाड़ पर मत चढ़ो"
-            },
-            {
-              "en": "Frogs cannot travel",
-              "hi": "मेंढक यात्रा नहीं कर सकते"
-            }
-          ],
-          "answer": 0,
-          "why": {
-            "en": "The frogs judged without seeing properly, so they got it wrong.",
-            "hi": "मेंढकों ने ठीक से देखे बिना फ़ैसला किया, इसलिए गलती हुई।"
-          }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "They compared Osaka with Osaka, and Kyoto with Kyoto.",
+        "hi": "उन्होंने ओसाका की तुलना ओसाका से और क्योटो की क्योटो से की।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The tale shows a mistake in the standing, not a fact about the cities.",
+         "hi": "कहानी खड़े होने की ग़लती दिखाती है, शहरों की सच्चाई नहीं।"
         }
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "play",
-          "expect": "played",
-          "say": {
-            "en": "Press Play to hear the retelling.",
-            "hi": "फिर से सुनाई गई कहानी सुनने के लिए चलाओ दबाओ।"
-          }
-        },
-        {
-          "kind": "do",
-          "target": "line:3",
-          "expect": "line:3",
-          "say": {
-            "en": "Tap the fourth panel, where the frogs look the wrong way.",
-            "hi": "चौथी पट्टी पर टैप करो, जहाँ मेंढक गलत दिशा में देख रहे हैं।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "What would have helped the frogs?",
-            "hi": "मेंढकों की क्या मदद करता?"
-          },
-          "options": [
-            {
-              "id": "look",
-              "en": "Looking at the new city properly",
-              "hi": "नए शहर को ठीक से देखना"
-            },
-            {
-              "id": "stay",
-              "en": "Staying at home",
-              "hi": "घर में रुके रहना"
-            }
-          ],
-          "answer": "look"
-        },
-        {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Answer the question under the panels.",
-            "hi": "पट्टियों के नीचे का प्रश्न हल करो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "This tale is from Japan, yet it holds for every country: do not decide before you have seen with your own eyes, and make sure you are looking in the right direction.",
-            "hi": "यह लोककथा जापान की है, पर हर देश के लिए सच है: अपनी आँखों से देखे बिना फ़ैसला मत करो, और यह भी देखो कि तुम सही दिशा में देख रहे हो।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "A friend says, 'That school is bad, I have heard so.' What does the tale suggest?",
-                "hi": "दोस्त कहता है, 'वह स्कूल खराब है, मैंने सुना है।' कहानी क्या सुझाती है?"
-              },
-              "options": [
-                {
-                  "en": "Visit and see for yourself",
-                  "hi": "खुद जाकर देखो"
-                },
-                {
-                  "en": "Believe it at once",
-                  "hi": "तुरंत मान लो"
-                },
-                {
-                  "en": "Never talk about schools",
-                  "hi": "स्कूलों की बात कभी मत करो"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "The frogs were wrong because they judged without seeing.",
-                "hi": "मेंढक इसलिए गलत थे कि उन्होंने बिना देखे फ़ैसला किया।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "That would be the frogs' mistake again.",
-                  "hi": "यह तो मेंढकों वाली गलती दोहराना है।"
-                },
-                {
-                  "en": "Talking is fine; judging without proof is the problem.",
-                  "hi": "बात करना ठीक है; बिना प्रमाण फ़ैसला करना गलत है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Think of a time you judged something before seeing it. What happened?",
-            "hi": "कोई ऐसा समय सोचो जब तुमने देखे बिना राय बना ली थी। क्या हुआ?"
-          }
-        }
-      ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "To see something new you have to face it. The frogs did the hard part, the long walk, and then stood the wrong way round.",
+      "hi": "कुछ नया देखने के लिए उसकी ओर मुँह करना पड़ता है। मेंढकों ने मुश्किल हिस्सा कर लिया, लंबी यात्रा, और फिर ग़लत दिशा में खड़े हो गए।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the other two things and see why they are not the reason.",
+      "hi": "बाक़ी दो चीज़ें छुओ और देखो वे वजह क्यों नहीं हैं।"
+     }
     }
-  ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the tale: a green frog on a Japanese-style stone path",
-      "shows": "A frog sitting by a quiet roadside, soft blurred hills behind",
-      "view": "Low angle close-up",
-      "right": "True frog anatomy, eyes on top of head",
-      "avoid": "Cartoon face"
-    },
-    {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sequence cards: two frogs shaking hands",
-      "shows": "Two frogs on a flat rock facing each other, front legs raised",
-      "view": "Side view, soft light",
-      "right": "Real frog shapes"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sequence card e: frogs back to back on a hill",
-      "shows": "Two frogs standing on hind legs, holding shoulders, on a hilltop",
-      "view": "Side view, distant city blurred in both directions",
-      "right": "Eyes visible on top, frogs facing opposite ways"
-    },
-    {
-      "n": 4,
-      "kind": "MAP",
-      "topic": "1",
-      "use": "Context: a plain map base of Japan without names",
-      "shows": "A relief map base of central Japan with two small dots as plain markers",
-      "view": "Top-down, 16:9",
-      "right": "No labels, correct coastline",
-      "avoid": "Names"
-    },
-    {
-      "n": 5,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Reader: village view from a hill",
-      "shows": "A village and a town on either side of a hill, as seen from the top",
-      "view": "Wide, golden hour",
-      "right": "Clear view in both directions"
-    }
-  ]
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the tale: a green frog on a Japanese-style stone path",
+   "shows": "A frog sitting by a quiet roadside, soft blurred hills behind",
+   "view": "Low angle close-up",
+   "right": "True frog anatomy, eyes on top of head",
+   "avoid": "Cartoon face"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sequence cards: two frogs shaking hands",
+   "shows": "Two frogs on a flat rock facing each other, front legs raised",
+   "view": "Side view, soft light",
+   "right": "Real frog shapes"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Sequence card e: frogs back to back on a hill",
+   "shows": "Two frogs standing on hind legs, holding shoulders, on a hilltop",
+   "view": "Side view, distant city blurred in both directions",
+   "right": "Eyes visible on top, frogs facing opposite ways"
+  },
+  {
+   "n": 4,
+   "kind": "MAP",
+   "topic": "1",
+   "use": "Context: a plain map base of Japan without names",
+   "shows": "A relief map base of central Japan with two small dots as plain markers",
+   "view": "Top-down, 16:9",
+   "right": "No labels, correct coastline",
+   "avoid": "Names"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "2",
+   "use": "Reader: village view from a hill",
+   "shows": "A village and a town on either side of a hill, as seen from the top",
+   "view": "Wide, golden hour",
+   "right": "Clear view in both directions"
+  }
+ ]
 }

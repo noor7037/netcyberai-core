@@ -437,9 +437,9 @@
 
   // ---------------------------------------------------------------- styles
   const CSS = `
-.nl { display: grid; gap: 12px; min-width: 0; color: var(--ink); }
-.nl-scene { border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #E4F0FF 0%, #F4F1FF 55%, #FFF3E2 100%); box-shadow: 0 8px 24px rgba(29,78,216,.16), inset 0 0 0 1px rgba(29,78,216,.12); }
-.nl-svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.nl { display: block; height: 100%; min-height: 0; min-width: 0; color: var(--ink); }
+.nl-scene { height: 100%; min-height: 0; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #E4F0FF 0%, #F4F1FF 55%, #FFF3E2 100%); box-shadow: 0 8px 24px rgba(29,78,216,.16), inset 0 0 0 1px rgba(29,78,216,.12); }
+.nl-svg { display: block; width: 100%; height: 100%; min-height: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .nl-svg text { font-family: var(--font-display), system-ui, sans-serif; fill: ${INK}; }
 .nl-svg .nl-lab { font-weight: 700; }
 .nl-svg .nl-neg { fill: #B42318; color: #B42318; }
@@ -518,6 +518,37 @@
       <text x="${cx}" y="${y - 6}" text-anchor="middle" class="nl-lab" style="font-size:15px">${esc(text)}</text></g>`;
   }
 
+  // ================================================================ drawn chrome
+  const R2 = (v) => Math.round(v * 100) / 100;
+  const brassDefs = (u) => `<linearGradient id="${u}-br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DFA0"/><stop offset=".55" stop-color="#D9A441"/><stop offset="1" stop-color="#A9761F"/></linearGradient>
+    <linearGradient id="${u}-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC48F"/><stop offset="1" stop-color="#C08A4E"/></linearGradient>`;
+  function keySVG(u, x, y, w, h, label, attrs, kind, fs, on) {
+    const brass = kind === 'brass';
+    const fill = on === false ? '#E7E1D4' : `url(#${u}-${brass ? 'br' : 'wd'})`;
+    const stroke = on === false ? '#C9C1B0' : brass ? '#7A5A12' : '#8A5A2B';
+    const ink = on === false ? '#9A9384' : brass ? '#3A2A05' : '#3B2412';
+    return `<g ${attrs || ''}><rect x="${R2(x)}" y="${R2(y)}" width="${R2(w)}" height="${R2(h)}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <rect x="${R2(x + 2)}" y="${R2(y + 2)}" width="${R2(w - 4)}" height="${R2(h - 5)}" rx="6" fill="none" stroke="#FFF6DC" stroke-width="1" opacity=".5"/>
+      <text x="${R2(x + w / 2)}" y="${R2(y + h / 2 + (fs || 15) * 0.36)}" font-size="${fs || 15}" font-weight="800" text-anchor="middle" fill="${ink}">${label}</text></g>`;
+  }
+  function keypadAt(u, x0, y0, kw, kh, gap) {
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
+    let o = '';
+    keys.forEach((k, i) => {
+      const c = i % 3, r = Math.floor(i / 3);
+      o += keySVG(u, x0 + c * (kw + gap), y0 + r * (kh + gap), kw, kh, k === 'del' ? '⌫' : k, `data-k="${k}" role="button" tabindex="0"`, 'wood', 17);
+    });
+    return o;
+  }
+  function paraSVG(html, cx, y, fs, fill, weight, maxCh) {
+    const plain = String(html).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = plain.split(' '), lines = [];
+    let cur = '';
+    words.forEach((w) => { const nx = cur ? cur + ' ' + w : w; if (nx.length > (maxCh || 30) && cur) { lines.push(cur); cur = w; } else cur = nx; });
+    if (cur) lines.push(cur);
+    return lines.slice(0, 3).map((ln, i) => `<text x="${R2(cx)}" y="${R2(y + i * (fs + 4))}" font-size="${fs}" font-weight="${weight || 700}" text-anchor="middle" fill="${fill}">${esc(ln)}</text>`).join('');
+  }
+
   // ================================================================ the line modes
   function mountLine(root, C, api) {
     const t = (x) => api.t(x);
@@ -537,36 +568,26 @@
     const ev = (r) => evName(r, frac);
     const T = (en, hi) => t(T2(en, hi));
 
-    root.innerHTML = `<div class="nl" data-mode="${mode}">
-      <div class="nl-scene"><svg class="nl-svg" role="group" aria-label="${esc(T('Number line', 'संख्या रेखा'))}"></svg></div>
-      <div class="nl-panel">
-        <p class="nl-q"></p>
-        <div class="nl-eq" aria-live="polite"></div>
-        ${jumpM && C.sizes.length > 1 ? '<div class="nl-row nl-sizes" role="group" aria-label="' + esc(T('Hop size', 'छलाँग का माप')) + '"></div>' : ''}
-        ${jumpM ? `<div class="nl-row nl-btns">
-          <button type="button" class="nl-btn nl-back" data-key="jump:-"></button>
-          <button type="button" class="nl-btn nl-fwd" data-key="jump:+"></button>
-          ${mode === 'integers' ? `<button type="button" class="nl-chip nl-opp" data-key="opposite" aria-pressed="false">${esc(T('Show the opposite', 'विपरीत संख्या दिखाओ'))}</button>` : ''}
-          <button type="button" class="nl-btn nl-plain" data-key="reset">${esc(T('Start again', 'फिर से शुरू'))}</button></div>` : ''}
-        <input class="nl-range" type="range" data-key="slider:value" aria-label="${esc(T('Slide the marker along the line', 'निशान को रेखा पर सरकाओ'))}" min="${free ? 0 : kLo}" max="${free ? 1000 : kHi}" step="1" value="0">
-        ${cmpM ? `<div class="nl-row nl-signs" data-key="answer" role="group" aria-label="${esc(T('Which sign is true?', 'कौन-सा चिह्न सही है?'))}">
-            <button type="button" class="nl-sign" data-sign="lt" aria-label="${esc(T('A is less than B', 'A, B से छोटा है'))}">&lt;</button>
-            <button type="button" class="nl-sign" data-sign="eq" aria-label="${esc(T('A equals B', 'A और B बराबर हैं'))}">=</button>
-            <button type="button" class="nl-sign" data-sign="gt" aria-label="${esc(T('A is greater than B', 'A, B से बड़ा है'))}">&gt;</button></div>`
-        : (C.ask ? `<div class="nl-row"><button type="button" class="nl-btn nl-go" data-key="answer">${esc(T('Check my answer', 'मेरा उत्तर जाँचो'))}</button></div>` : '')}
-        <p class="nl-fb" aria-live="polite"></p>
-      </div></div>`;
+    root.innerHTML = `<div class="nl" data-mode="${mode}"><svg class="nl-svg" role="group" aria-label="${esc(T('Number line', 'संख्या रेखा'))}"></svg></div>`;
     const svg = root.querySelector('svg');
-    const qEl = root.querySelector('.nl-q'), eqEl = root.querySelector('.nl-eq'), fbEl = root.querySelector('.nl-fb');
-    const range = root.querySelector('.nl-range');
-    const btnF = root.querySelector('[data-key="jump:+"]'), btnB = root.querySelector('[data-key="jump:-"]');
-    const sizesEl = root.querySelector('.nl-sizes');
     let geo = null, pinEl = null, backEl = null, bEl = null;
+    let qEl = null, eqEl = null, ctlEl = null;
 
     // ---------- geometry
+    function sceneH() {
+      const w = svg.clientWidth || 0, h = svg.clientHeight || 0;
+      if (w > 40 && h > 40) return Math.max(360, Math.min(640, Math.round((370 * h) / w)));
+      return 430;
+    }
     function layout() {
-      const W = wOf(root), H = 262, LY = 172, PL = 28, PR = 28;
-      geo = { W, H, LY, PL, PR, pw: W - PL - PR };
+      const W = 370, H = sceneH(), PL = 28, PR = 28;
+      const sizeRow = jumpM && C.sizes.length > 1 ? 34 : 0;
+      const ctlH = sizeRow + 112, readH = 42;
+      const readTop = 6, lineTop = readTop + readH + 10;
+      const lineH = Math.max(120, H - ctlH - lineTop - 8);
+      const LY = lineTop + lineH * 0.62;
+      const ctlTop = Math.min(H - ctlH - 4, lineTop + lineH + 8);
+      geo = { W, H, LY, PL, PR, pw: W - PL - PR, qH: 0, lineH, ctlH, sizeRow, ctlTop, readTop, readH, lineTop };
       geo.X = (v) => PL + ((v - loF) / span) * geo.pw;
       geo.V = (px) => loF + ((px - PL) / geo.pw) * span;
     }
@@ -580,7 +601,7 @@
 
     // ---------- the fixed part of the drawing
     function drawStatic() {
-      const { W, H, LY, PL, pw } = geo, X = geo.X;
+      const { W, H, LY, PL, PR, pw } = geo, X = geo.X;
       const nGrid = kHi - kLo;
       const pxGrid = pw / Math.max(1, nGrid);
       const sample = [C.lo, C.hi, gridPt(Math.round((kLo + kHi) / 2) + 1)].map((r) => txt(r, frac).length);
@@ -606,17 +627,94 @@
       if (!hasZero) bar += `<line x1="${x0}" x2="${x1}" y1="${LY}" y2="${LY}" stroke="url(#${u}-pos)" stroke-width="10" stroke-linecap="round"/>`;
       const arrows = `<path d="M${x0 - 4} ${LY} l12 -8 v16z" fill="${loF < 0 ? '#FF7A1A' : '#2563EB'}"/><path d="M${x1 + 4} ${LY} l-12 -8 v16z" fill="#02CFF9"/>`;
       const zero = hasZero ? `<circle cx="${zx}" cy="${LY}" r="7" fill="#fff" stroke="${INK}" stroke-width="3"/>` : '';
-      const sideTxt = mode === 'integers' ? `<text x="${Math.max(PL + 4, X(loF) + 4)}" y="${LY - 142}" class="nl-small" style="font-size:12px">${esc(T('smaller ◀', '◀ छोटी'))}</text><text x="${Math.min(W - PL - 4, X(hiF) - 4)}" y="${LY - 142}" text-anchor="end" class="nl-small" style="font-size:12px">${esc(T('▶ bigger', 'बड़ी ▶'))}</text>` : '';
-      return `${gradDefs(u)}${sideTxt}${bar}${arrows}${ticks}${zero}${labs}`;
+      const rail = `<line x1="${PL}" x2="${W - PR}" y1="${LY - 102}" y2="${LY - 102}" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="2 7" opacity=".55"/>`;
+      const sideTxt = mode === 'integers' ? `<text x="${Math.max(PL + 4, X(loF) + 4)}" y="${LY - 96}" class="nl-small" style="font-size:12px">${esc(T('smaller ◀', '◀ छोटी'))}</text><text x="${Math.min(W - PL - 4, X(hiF) - 4)}" y="${LY - 96}" text-anchor="end" class="nl-small" style="font-size:12px">${esc(T('▶ bigger', 'बड़ी ▶'))}</text>` : '';
+      return `${gradDefs(u)}${rail}${sideTxt}${bar}${arrows}${ticks}${zero}${labs}`;
     }
     function build() {
       layout();
       S.W = geo.W;
       svg.setAttribute('viewBox', `0 0 ${geo.W} ${geo.H}`);
-      svg.innerHTML = `${drawStatic()}<g class="nl-back"></g><g class="nl-bpin"></g>
-        <g class="nl-pin" data-key="marker" role="button" tabindex="0"><circle class="nl-focus" cx="0" cy="-26" r="26"/><g class="nl-pinbody"></g><g class="nl-bub"></g></g>`;
+      svg.innerHTML = `${brassDefs(u)}${drawStatic()}<g class="nl-back"></g><g class="nl-bpin"></g>
+        <g class="nl-pin" data-key="marker" role="button" tabindex="0"><circle class="nl-focus" cx="0" cy="-26" r="26"/><g class="nl-pinbody"></g><g class="nl-bub"></g></g>
+        <g class="nl-eq" role="status"></g><g class="nl-ctl"></g>`;
       backEl = svg.querySelector('.nl-back'); bEl = svg.querySelector('.nl-bpin'); pinEl = svg.querySelector('.nl-pin');
+      eqEl = svg.querySelector('.nl-eq'); ctlEl = svg.querySelector('.nl-ctl');
+      if (ctlEl && !ctlEl.dataset.wired) { ctlEl.addEventListener('click', onCtl); ctlEl.dataset.wired = '1'; }
       draw();
+    }
+
+    // Every control in the band is a drawn object; one delegated handler reads what was tapped.
+    function chromeSVG() {
+      const y0 = geo.ctlTop, cx = 185;
+      let o = '', y = y0;
+      if (jumpM && C.sizes.length > 1) {
+        o += `<text x="12" y="${R2(y + 20)}" font-size="12" font-weight="700" fill="#6B6152">${esc(T('Hop size', 'छलाँग'))}</text>`;
+        o += `<g class="nl-sizes" role="group">`;
+        C.sizes.forEach((sz, i) => {
+          const x = 92 + i * 68;
+          o += keySVG(u, x, y, 62, 28, String(sz.n) + (sz.d > 1 ? '/' + sz.d : ''), `data-key="size:${ev(sz)}" data-size="${sz.n}/${sz.d}" role="button" tabindex="0"`, 'wood', 12, rEq(sz, S.size));
+        });
+        o += `</g>`;
+        y += geo.sizeRow;
+      }
+      if (jumpM) {
+        const st = txt(S.size, frac);
+        const canF = rCmp(rAdd(S.cur, S.size), C.hi) <= 0, canB = rCmp(rSub(S.cur, S.size), C.lo) >= 0;
+        o += keySVG(u, 8, y, 172, 52, '◀ ' + st, 'data-key="jump:-" role="button" tabindex="0"', 'wood', 17, canB);
+        o += keySVG(u, 190, y, 172, 52, '+' + st + ' ▶', 'data-key="jump:+" role="button" tabindex="0"', 'wood', 17, canF);
+        y += 58;
+        o += keySVG(u, 8, y, 110, 46, esc(T('start again', 'फिर से')), 'data-key="reset" role="button" tabindex="0"', 'wood', 12);
+        if (mode === 'integers') o += keySVG(u, 126, y, 60, 46, '±', 'data-key="opposite" role="button" tabindex="0"', 'wood', 17, S.opp !== true);
+        if (C.ask) o += keySVG(u, 196, y, 166, 46, esc(T('Check', 'जाँचो')), 'data-key="answer" role="button" tabindex="0"', 'brass', 15);
+      } else if (cmpM) {
+        // Three things on a ledge, not three identical keys: a wedge pointing left, a flat disc, a wedge pointing
+        // right. The child can tell them apart by shape before reading any glyph.
+        o += `<g class="nl-signs" data-key="answer" role="group">`;
+        o += `<rect x="6" y="${R2(y + 44)}" width="358" height="10" rx="3" fill="url(#${u}-wd)" stroke="#8A5A2B" stroke-width="1.4"/>`;
+        o += `<g data-sign="lt" role="button" tabindex="0" aria-label="${esc(T('A is less than B', 'A, B से छोटा है'))}">
+          <rect x="36" y="${R2(y + 2)}" width="90" height="42" rx="6" fill="url(#${u}-br)" stroke="#7A5A12" stroke-width="1.8"/>
+          <path d="M86 ${R2(y + 11)} L66 ${R2(y + 23)} L86 ${R2(y + 35)}" fill="none" stroke="#3A2A05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+        o += `<g data-sign="eq" role="button" tabindex="0" aria-label="${esc(T('A equals B', 'A और B बराबर हैं'))}">
+          <ellipse cx="185" cy="${R2(y + 23)}" rx="48" ry="21" fill="url(#${u}-br)" stroke="#7A5A12" stroke-width="1.8"/>
+          <path d="M167 ${R2(y + 18)} h36 M167 ${R2(y + 28)} h36" stroke="#3A2A05" stroke-width="3.2" stroke-linecap="round"/></g>`;
+        o += `<g data-sign="gt" role="button" tabindex="0" aria-label="${esc(T('A is greater than B', 'A, B से बड़ा है'))}">
+          <path d="M290 ${R2(y + 2)} L334 ${R2(y + 2)} L356 ${R2(y + 23)} L334 ${R2(y + 44)} L290 ${R2(y + 44)} L268 ${R2(y + 23)} Z" fill="url(#${u}-br)" stroke="#7A5A12" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M296 ${R2(y + 12)} L314 ${R2(y + 23)} L296 ${R2(y + 34)}" fill="none" stroke="#3A2A05" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+        o += `</g>`;
+        y += 58;
+        o += keySVG(u, 8, y, 110, 46, esc(T('start again', 'फिर से')), 'data-key="reset" role="button" tabindex="0"', 'wood', 12);
+      } else {
+        if (C.ask) { o += keySVG(u, 8, y, 250, 52, esc(T('Check my answer', 'मेरा उत्तर जाँचो')), 'data-key="answer" role="button" tabindex="0"', 'brass', 15); }
+        o += keySVG(u, 266, y, 96, 52, esc(T('start again', 'फिर से')), 'data-key="reset" role="button" tabindex="0"', 'wood', 12);
+        y += 58;
+      }
+      return o;
+    }
+
+    function onCtl(e) {
+      const b = e.target.closest && e.target.closest('[data-key],[data-sign],[data-size]');
+      if (!b) return;
+      const sg = b.getAttribute('data-sign');
+      if (sg) { pickSign(sg); return; }
+      const dsz = b.getAttribute('data-size');
+      if (dsz) {
+        const key = b.getAttribute('data-key');
+        if (!api.allowed(key)) { api.nudge(key); return; }
+        const [n, d] = dsz.split('/').map(Number);
+        S.size = R(n, d); S.fb = null; S.fbKind = ''; draw(); return;
+      }
+      const key = b.getAttribute('data-key');
+      if (key === 'jump:+') hop(1);
+      else if (key === 'jump:-') hop(-1);
+      else if (key === 'reset') reset();
+      else if (key === 'answer') check();
+      else if (key === 'opposite') {
+        if (!api.allowed('opposite')) { api.nudge('opposite'); return; }
+        S.opp = !S.opp;
+        if (S.opp) api.record(t(T2('Looked at the opposite number', 'विपरीत संख्या देखी')));
+        draw();
+      }
     }
 
     // ---------- the moving part
@@ -679,9 +777,9 @@
       bub.setAttribute('transform', `translate(${shift} 0)`);
       const label = T(`Marker at ${val}. Arrow keys move it; Enter hops.`, `निशान ${val} पर है। तीर वाली कुंजियों से सरकाओ; Enter से छलाँग।`);
       pinEl.setAttribute('aria-label', label);
-      // slider
-      if (document.activeElement !== range || !S.drag) range.value = free ? Math.round(((curF() - loF) / span) * 1000) : Math.round(curF() / stepF);
-      range.setAttribute('aria-valuetext', val);
+      // the marker on the line is the slider: it carries the value for assistive tech
+      const mk = svg.querySelector('.nl-pin');
+      if (mk) mk.setAttribute('aria-valuetext', val);
       writeText();
     }
 
@@ -723,24 +821,28 @@
       return h + `<span>=</span><span class="nl-res">${htm(S.cur, frac)}</span>`;
     }
     function writeText() {
-      qEl.innerHTML = qHTML();
-      eqEl.innerHTML = eqText();
-      fbEl.className = 'nl-fb ' + (S.fbKind || '');
-      fbEl.textContent = S.fb ? t(S.fb) : '';
-      if (jumpM) {
-        const sz = S.size, st = htm(sz, frac);
-        const canF = rCmp(rAdd(S.cur, sz), C.hi) <= 0, canB = rCmp(rSub(S.cur, sz), C.lo) >= 0;
-        btnF.innerHTML = `<span>${st.startsWith('<') ? '+' + st : '+' + st}</span><span aria-hidden="true">▶</span>`;
-        btnB.innerHTML = `<span aria-hidden="true">◀</span><span>${MINUS}${st}</span>`;
-        btnF.setAttribute('aria-label', T(`Hop forward by ${txt(sz, frac)}`, `${txt(sz, frac)} आगे छलाँग`));
-        btnB.setAttribute('aria-label', T(`Hop back by ${txt(sz, frac)}`, `${txt(sz, frac)} पीछे छलाँग`));
-        btnF.disabled = !canF && !S.busy ? true : false; btnB.disabled = !canB && !S.busy ? true : false;
-        if (sizesEl) sizesEl.innerHTML = C.sizes.map((s) => `<button type="button" class="nl-chip" data-key="size:${ev(s)}" data-size="${s.n}/${s.d}" aria-pressed="${rEq(s, S.size)}">${htm(s, frac)}</button>`).join('');
-        if (sizesEl) sizesEl.insertAdjacentHTML('afterbegin', `<span class="nl-dim" style="font:600 .95rem var(--font-body);color:var(--ink-2)">${esc(T('Hop size:', 'छलाँग का माप:'))}</span>`);
+      const cx = geo.W / 2, top = geo.readTop, h = geo.readH;
+      const eq = eqText();
+      const taut = /^\s*([^=<>]+?)\s*=\s*\1\s*$/.test(String(eq).replace(/<[^>]+>/g, '').trim());
+      const cur = free ? Math.round(curF() * 100) / 100 : txt(S.cur, frac);
+      let sub = S.fb ? t(S.fb) : taut ? T('you are at ' + cur, 'तुम ' + cur + ' पर हो') : eq;
+      let sub2 = '';
+      if (!S.fb && cmpM) {
+        const av = free ? Math.round(curF() * 100) / 100 : txt(S.cur, frac);
+        const bv = askRat ? txt(askRat, frac) : String(Math.round(nF(askN) * 100) / 100);
+        const an = free ? curF() : nF(nR(S.cur));
+        const bn = nF(askN);
+        const c = Math.sign(an - bn);
+        sub = c === 0 ? T('the same place', 'एक ही जगह') : T(`${c < 0 ? av : bv} is lower`, `${c < 0 ? av : bv} नीचे है`);
+        sub2 = `${av} ${c < 0 ? '<' : c > 0 ? '>' : '='} ${bv}`;
       }
-      if (cmpM) root.querySelectorAll('.nl-sign').forEach((b) => b.setAttribute('aria-pressed', String(S.pick === b.dataset.sign)));
-      const op = root.querySelector('.nl-opp');
-      if (op) op.setAttribute('aria-pressed', String(S.opp));
+      const col = S.fbKind === 'good' ? '#0F766E' : S.fbKind === 'bad' ? '#B3261E' : '#3A2A05';
+      const edge = S.fbKind === 'good' ? '#0F766E' : S.fbKind === 'bad' ? '#B3261E' : '#7A5A12';
+      eqEl.innerHTML = `<rect x="10" y="${R2(top)}" width="350" height="${h}" rx="9" fill="#FFF9EA" stroke="${edge}" stroke-width="1.8"/>`
+        + `<rect x="12" y="${R2(top + 2)}" width="346" height="${h - 4}" rx="8" fill="none" stroke="#F3E4BE" stroke-width="1"/>`
+        + paraSVG(sub, cx, sub2 ? top + 21 : top + 27, 15, col, 800, 42)
+        + (sub2 ? paraSVG(sub2, cx, top + 36, 11, '#6B6152', 700, 44) : '');
+      if (ctlEl) ctlEl.innerHTML = chromeSVG();
     }
     const say = (kind, en, hi) => { S.fbKind = kind; S.fb = T2(en, hi); };
 
@@ -806,7 +908,7 @@
         S.happy = true;
         say('good', jumpM ? 'Yes! You landed on the right number.' : free ? 'Yes! That is very close to the real place of this number.' : 'Yes! The marker is exactly on the number.', jumpM ? 'हाँ! तुम सही संख्या पर पहुँच गए।' : free ? 'हाँ! यह इस संख्या की असली जगह के बहुत पास है।' : 'हाँ! निशान ठीक उस संख्या पर है।');
         api.emit('answered:right'); api.celebrate(); api.record(t(T2('Answered right', 'सही उत्तर दिया')));
-        const sc = root.querySelector('.nl-eq'); sc.classList.remove('nl-pop'); void sc.offsetWidth; sc.classList.add('nl-pop');
+        const sc = svg.querySelector('.nl-eq'); if (sc) { sc.classList.remove('nl-pop'); void sc.getBoundingClientRect(); sc.classList.add('nl-pop'); }
       } else {
         S.happy = false;
         const right = dirHint > 0;
@@ -874,33 +976,9 @@
     };
     svg.addEventListener('pointerdown', onDown);
     svg.addEventListener('keydown', onKey);
-    range.addEventListener('input', () => {
-      if (!api.allowed('slider:value')) { api.nudge('slider:value'); draw(); return; }
-      if (S.busy) return;
-      const r = vOfIdx(+range.value);
-      S.drag = { x: free ? r : rNum(r), r };
-      draw();
-    });
-    range.addEventListener('change', () => { if (S.busy) { draw(); return; } const d = S.drag; S.drag = null; if (!d) return; if (!api.allowed('slider:value')) { draw(); return; } moveTo(d.r); });
-    if (jumpM) {
-      btnF.addEventListener('click', () => hop(1));
-      btnB.addEventListener('click', () => hop(-1));
-      root.querySelector('[data-key="reset"]').addEventListener('click', reset);
-      if (sizesEl) sizesEl.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-size]');
-        if (!b) return;
-        if (!api.allowed(b.dataset.key)) { api.nudge(b.dataset.key); return; }
-        const [n, d] = b.dataset.size.split('/').map(Number);
-        S.size = R(n, d); S.fb = null; S.fbKind = ''; draw();
-      });
-      const op = root.querySelector('.nl-opp');
-      if (op) op.addEventListener('click', () => { if (!api.allowed('opposite')) { api.nudge('opposite'); return; } S.opp = !S.opp; if (S.opp) api.record(t(T2('Looked at the opposite number', 'विपरीत संख्या देखी'))); draw(); });
-    }
-    const ans = root.querySelector('button[data-key="answer"]');
-    if (ans) ans.addEventListener('click', check);
-    root.querySelectorAll('.nl-sign').forEach((b) => b.addEventListener('click', () => pickSign(b.dataset.sign)));
-
     build();
+    // the first build can run before the stage has its final box: settle the viewBox on the next frame
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { if (!S.busy) build(); });
     const unwatch = watchSize(root, () => { if (!S.busy) build(); });
     return { destroy() { stopAll(); unwatch(); svg.removeEventListener('pointerdown', onDown); svg.removeEventListener('keydown', onKey); } };
   }
@@ -921,101 +999,95 @@
       return { lo: m * w, hi: m * w + w, u: -Lv };
     };
     const tickLo = (Lv) => floorScaled(v, Lv);
-    root.innerHTML = `<div class="nl" data-mode="zoom">
-      <div class="nl-scene"><svg class="nl-svg" role="img" aria-label="${esc(T('A number line that you can zoom into', 'संख्या रेखा जिसमें तुम ज़ूम कर सकते हो'))}"></svg></div>
-      <div class="nl-panel">
-        <p class="nl-q">${T('A mystery number sits at the <b>?</b> marker. Zoom in to see between which ticks it lies, then type the tick it is closest to.', '<b>?</b> वाले निशान पर एक रहस्य संख्या है। ज़ूम करके देखो वह किन टिक के बीच है, फिर वह टिक लिखो जिसके सबसे पास है।')}</p>
-        <div class="nl-trail" aria-label="${esc(T('Where the number lies at each zoom', 'हर ज़ूम पर संख्या कहाँ है'))}"></div>
-        <div class="nl-zoombox" data-key="zoom">
-          <button type="button" class="nl-btn" data-z="-1" aria-label="${esc(T('Zoom out', 'ज़ूम आउट'))}">−</button>
-          <input class="nl-range" type="range" min="0" max="${MAXL}" step="1" value="0" aria-label="${esc(T('Zoom level', 'ज़ूम का स्तर'))}">
-          <button type="button" class="nl-btn" data-z="1" aria-label="${esc(T('Zoom in', 'ज़ूम इन'))}">+</button>
-        </div>
-        <div class="nl-eq" aria-live="polite"></div>
-        <p class="nl-note"></p>
-        <div class="nl-row" data-key="answer"><input class="nl-in" type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(T('Your answer', 'तुम्हारा उत्तर'))}" placeholder="${esc(T('type here', 'यहाँ लिखो'))}">
-          <button type="button" class="nl-btn nl-go">${esc(T('Check', 'जाँचो'))}</button>
-          <button type="button" class="nl-btn nl-plain" data-key="reset">${esc(T('Zoom back out', 'वापस ज़ूम आउट'))}</button></div>
-        <p class="nl-fb" aria-live="polite"></p>
-      </div></div>`;
-    const svg = root.querySelector('svg'), range = root.querySelector('.nl-range');
-    const trail = root.querySelector('.nl-trail'), eqEl = root.querySelector('.nl-eq'), noteEl = root.querySelector('.nl-note'), fbEl = root.querySelector('.nl-fb');
-    const inp = root.querySelector('.nl-in');
+    root.innerHTML = `<div class="nl" data-mode="zoom"><svg class="nl-svg" role="img" aria-label="${esc(T('A number line that you can zoom into', 'संख्या रेखा जिसमें तुम ज़ूम कर सकते हो'))}"></svg></div>`;
+    const svg = root.querySelector('svg');
+    S.typed = '';
     let stops = [];
+    let geo = null;
+    function sceneH() {
+      const w = svg.clientWidth || 0, h = svg.clientHeight || 0;
+      if (w > 40 && h > 40) return Math.max(380, Math.min(640, Math.round((370 * h) / w)));
+      return 447;
+    }
+    function layout() {
+      const W = 370, H = sceneH(), PL = 28, PR = 28;
+      const ctlH = 246, readH = 42, readTop = 6, lineTop = readTop + readH + 8;
+      const lineH = Math.max(120, H - ctlH - lineTop - 6);
+      const miniY = lineTop + 14;
+      const LY = lineTop + lineH * 0.62;
+      geo = { W, H, PL, PR, pw: W - PL - PR, readTop, readH, lineTop, lineH, LY, miniY, ctlTop: lineTop + lineH + 6, ctlH };
+    }
+    function keypadSVG(x0, y0, kw, kh, gap) {
+      const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
+      let o = '';
+      keys.forEach((k, i) => {
+        const c = i % 3, r = Math.floor(i / 3);
+        o += keySVG(u, x0 + c * (kw + gap), y0 + r * (kh + gap), kw, kh, k === 'del' ? '⌫' : k, `data-k="${k}" role="button" tabindex="0"`, 'wood', 17);
+      });
+      return o;
+    }
+    function chromeSVG() {
+      const y = geo.ctlTop, kw = 58, kh = 34, gap = 5;
+      let o = '';
+      o += keySVG(u, 8, y, 96, 40, '−', 'data-z="-1" role="button" tabindex="0"', 'wood', 22, S.level > 0);
+      o += keySVG(u, 112, y, 96, 40, '+', 'data-z="1" role="button" tabindex="0"', 'wood', 22, S.level < MAXL);
+      o += keySVG(u, 216, y, 146, 40, esc(T('zoom out again', 'फिर बाहर')), 'data-key="reset" role="button" tabindex="0"', 'wood', 11);
+      const py = y + 46;
+      o += keypadSVG(96, py, kw, kh, gap);
+      o += keySVG(u, 96 + 3 * (kw + gap) + 4, py + 2 * (kh + gap), 60, 2 * kh + gap - 4, esc(T('check', 'जाँचो')), 'data-k="ok" role="button" tabindex="0"', 'brass', 13, S.typed.length > 0);
+      return o;
+    }
+    function drawRead() {
+      const top = geo.readTop, h = geo.readH, cx = geo.W / 2;
+      return `<g class="nl-eq" role="status"><rect x="10" y="${R2(top)}" width="350" height="${h}" rx="9" fill="#FFF9EA" stroke="#7A5A12" stroke-width="1.8"/>
+        <rect x="12" y="${R2(top + 2)}" width="346" height="${h - 4}" rx="8" fill="none" stroke="#F3E4BE" stroke-width="1"/>
+        <text x="${cx}" y="${R2(top + 27)}" font-size="17" font-weight="800" text-anchor="middle" fill="${S.fbKind === 'good' ? '#0F766E' : S.fbKind === 'bad' ? '#B3261E' : '#3A2A05'}">${esc(S.fb ? t(S.fb) : S.typed || S.note || T('tap the keys to answer', 'उत्तर के लिए कुंजियाँ दबाओ'))}</text></g>`;
+    }
+
 
     function render(view, W) {
-      const H = 292, PL = 28, PR = 28, pw = W - PL - PR, LY = 200, MY = 44;
+      const H = geo.H, PL = geo.PL, PR = geo.PR, pw = geo.pw, LY = geo.LY, MY = geo.miniY;
       const X = (x) => PL + ((x - view.lo) / (view.hi - view.lo)) * pw;
       const mini = (x) => PL + ((x - loF) / (hiF - loF)) * pw;
       let g = `${gradDefs(u)}`;
-      // the mini map (the whole range) and the funnel to the zoomed line
-      const wx0 = Math.max(PL, mini(view.lo)), wx1 = Math.min(PL + pw, mini(view.hi)), ww = Math.max(5, wx1 - wx0);
-      g += `<line x1="${PL}" x2="${PL + pw}" y1="${MY}" y2="${MY}" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>`;
-      for (let k = Math.ceil(loF); k <= hiF; k++) g += `<line x1="${mini(k)}" x2="${mini(k)}" y1="${MY - 6}" y2="${MY + 6}" stroke="#64748B" stroke-width="1.6"/><text x="${mini(k)}" y="${MY - 12}" text-anchor="middle" class="nl-small" style="font-size:11px">${k}</text>`;
-      g += `<path d="M${wx0} ${MY + 3} L${PL - 4} ${LY - 24} L${PL + pw + 4} ${LY - 24} L${wx0 + ww} ${MY + 3}z" fill="#FF7A1A" opacity=".13"/>
-        <path d="M${wx0} ${MY + 3} L${PL - 4} ${LY - 24} M${wx0 + ww} ${MY + 3} L${PL + pw + 4} ${LY - 24}" stroke="#FF7A1A" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".75"/>
-        <rect x="${wx0 - 2}" y="${MY - 9}" width="${ww + 4}" height="18" rx="9" fill="none" stroke="#FF7A1A" stroke-width="3"/>`;
-      // the zoomed line
-      g += `<line x1="${PL - 14}" x2="${PL + pw + 14}" y1="${LY}" y2="${LY}" stroke="url(#${u}-pos)" stroke-width="10" stroke-linecap="round"/>`;
-      const layers = [Math.floor(view.u + 1e-9), Math.floor(view.u + 1e-9) + 1];
-      for (const k of layers) {
-        const a = Math.max(0, 1 - Math.abs(view.u - k));
-        if (a < 0.03) continue;
-        const sp = Math.pow(10, k), dec = Math.max(0, -k);
-        const j0 = Math.ceil(view.lo / sp - 1e-9), j1 = Math.floor(view.hi / sp + 1e-9);
-        if (j1 - j0 > 250) continue;
-        const px = (sp / (view.hi - view.lo)) * pw;
-        for (let j = j0; j <= j1; j++) {
-          const x = X(j * sp), val = j * sp;
-          g += `<line x1="${x}" x2="${x}" y1="${LY - 11}" y2="${LY + 11}" stroke="${INK}" stroke-width="2" opacity="${a * 0.9}"/>`;
-          if (px >= 34 || (px >= 18 && j % 2 === 0)) g += `<text x="${x}" y="${LY + 36}" text-anchor="middle" class="nl-lab" style="font-size:${px >= 50 ? 15 : 13}px" opacity="${a}">${esc(sgn(val.toFixed(dec)))}</text>`;
-        }
+      g += `<rect x="${R2(PL)}" y="${R2(MY - 5)}" width="${R2(pw)}" height="10" rx="5" fill="#CBD5E1"/>`;
+      for (let k = Math.ceil(loF); k <= hiF; k++) g += `<line x1="${R2(mini(k))}" x2="${R2(mini(k))}" y1="${R2(MY - 9)}" y2="${R2(MY + 9)}" stroke="#64748B" stroke-width="1.4"/>`;
+      const hx0 = Math.max(PL, mini(view.lo)), hx1 = Math.min(PL + pw, mini(view.hi));
+      // the bar is labelled with the stretch it covers, and only once that is narrower than the whole range
+      if (view.lo > loF + 1e-9 || view.hi < hiF - 1e-9) {
+        g += `<text x="${R2(Math.max(PL, hx0))}" y="${R2(MY - 14)}" font-size="11" font-weight="700" text-anchor="start" fill="#B45309">${esc(sgn(view.lo.toFixed(Math.max(0, S.level))))}</text>`
+          + `<text x="${R2(Math.min(PL + pw, hx1))}" y="${R2(MY - 14)}" font-size="11" font-weight="700" text-anchor="end" fill="#B45309">${esc(sgn(view.hi.toFixed(Math.max(0, S.level))))}</text>`;
       }
-      // the mystery marker
+      g += `<rect x="${R2(hx0 - 5)}" y="${R2(MY - 5)}" width="${R2(Math.max(10, hx1 - hx0 + 10))}" height="10" rx="5" fill="#FF7A1A"/>`;
+      g += `<path d="M${R2(hx0)} ${R2(MY + 8)} L${R2(PL - 6)} ${R2(LY - 12)} M${R2(hx1)} ${R2(MY + 8)} L${R2(PL + pw + 6)} ${R2(LY - 12)}" stroke="#FF7A1A" stroke-width="2" stroke-dasharray="5 5" fill="none" opacity=".7"/>`;
+      g += `<line x1="${R2(PL - 8)}" x2="${R2(PL + pw + 8)}" y1="${R2(LY)}" y2="${R2(LY)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+      const span = view.hi - view.lo;
+      // ticks one level finer than the stretch on screen, so the marker always lies between two named ticks
+      let st = 1;
+      for (const c of [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1]) { st = c; if (span / c <= 11) break; }
+      const dec = Math.max(0, -Math.round(Math.log10(st)));
+      for (let val = Math.ceil(view.lo / st - 1e-9) * st; val <= view.hi + 1e-9; val += st) {
+        const xx = X(val);
+        g += `<line x1="${R2(xx)}" x2="${R2(xx)}" y1="${R2(LY - 9)}" y2="${R2(LY + 9)}" stroke="${INK}" stroke-width="2"/>`;
+        g += `<text x="${R2(xx)}" y="${R2(LY + 28)}" font-size="13" font-weight="800" text-anchor="middle" fill="${INK}">${esc(sgn(Number(val).toFixed(dec)))}</text>`;
+      }
       const mx = X(vF);
-      const known = S.done ? txtN(v, false) : '?';
-      if (mx >= PL - 10 && mx <= PL + pw + 10) g += `<g data-key="marker" role="img" aria-label="${esc(T('The mystery number', 'रहस्य संख्या'))}" transform="translate(${mx} ${LY})">${pinSVG(u, 'po', '?', false, true)}</g>`;
-      void known;
+      if (mx >= PL - 10 && mx <= PL + pw + 10) g += `<g data-key="marker" role="img" aria-label="${esc(T('The mystery number', 'रहस्य संख्या'))}" transform="translate(${R2(mx)} ${R2(LY)})">${pinSVG(u, 'po', '?', false, true)}</g>`;
       return { svg: g, H };
     }
     function paint(view) {
-      const W = wOf(root);
-      S.W = W;
-      const r = render(view, W);
-      svg.setAttribute('viewBox', `0 0 ${W} ${r.H}`);
-      svg.innerHTML = r.svg;
+      layout();
+      S.W = geo.W;
+      const r = render(view, geo.W);
+      svg.setAttribute('viewBox', `0 0 ${geo.W} ${geo.H}`);
+      svg.innerHTML = `${brassDefs(u)}${r.svg}${drawRead()}<g class="nl-ctl">${chromeSVG()}</g>`;
     }
     function text() {
       const Lv = S.level;
-      trail.innerHTML = '';
-      for (let i = 0; i <= Lv; i++) {
-        const m = tickLo(i);
-        const a = scaledStr(m, i), b = scaledStr(m + 1n, i);
-        trail.insertAdjacentHTML('beforeend', `<span class="nl-step${i === Lv ? ' on' : ''}">${esc(a)} – ${esc(b)}</span>`);
-      }
       const m = tickLo(Lv), lo = scaledStr(m, Lv), hi = scaledStr(m + 1n, Lv);
-      eqEl.innerHTML = `<span class="nl-dim">${esc(T('The number is between', 'संख्या इनके बीच है'))}</span><span>${esc(lo)}</span><span class="nl-dim">${esc(T('and', 'और'))}</span><span>${esc(hi)}</span>`;
-      // what the digits tell us
-      let note;
-      const exactHere = exactRat && termDec(exactRat.d) && rDiv(exactRat, R(1, Math.pow(10, Lv))).d === 1;
-      const digits = scaledStr(floorScaled(v, Math.min(Lv + 2, 8)), Math.min(Lv + 2, 8));
-      if (exactHere) {
-        note = T(`The marker is exactly on a tick: <b>${esc(scaledStr(m, Lv))}</b>. The digits stop here, so this is a ${dt.kind === 'int' ? 'whole number' : 'terminating decimal'}.`, `निशान ठीक एक टिक पर है: <b>${esc(scaledStr(m, Lv))}</b>। अंक यहीं रुक जाते हैं, इसलिए यह ${dt.kind === 'int' ? 'पूर्ण संख्या' : 'सांत दशमलव'} है।`);
-      } else if (Lv >= 3 && dt.kind === 'rep') {
-        const rp = dt.rep, pre = dt.pre;
-        note = T(`Digits so far: <b>${esc(digits)}…</b> They never stop, but they repeat: <b>${esc(rp)}</b> comes round again and again. A repeating decimal is a fraction, so it is a rational number.`, `अब तक के अंक: <b>${esc(digits)}…</b> ये रुकते नहीं, पर दोहराते हैं: <b>${esc(rp)}</b> बार-बार आता है। दोहराने वाला दशमलव भिन्न होता है, इसलिए यह परिमेय संख्या है।${pre ? '' : ''}`);
-      } else if (Lv >= 3 && dt.kind === 'irr') {
-        note = T(`Digits so far: <b>${esc(digits)}…</b> However far you zoom, the number is never exactly on a tick. The digits never stop and never repeat: this is an irrational number.`, `अब तक के अंक: <b>${esc(digits)}…</b> चाहे जितना ज़ूम करो, संख्या कभी ठीक टिक पर नहीं आती। अंक न रुकते हैं, न दोहराते हैं: यह अपरिमेय संख्या है।`);
-      } else if (Lv >= 3 && exactRat && termDec(exactRat.d)) {
-        note = T(`Digits so far: <b>${esc(digits)}</b>. Keep zooming until the marker lands exactly on a tick.`, `अब तक के अंक: <b>${esc(digits)}</b>। तब तक ज़ूम करो जब तक निशान ठीक टिक पर न आ जाए।`);
-      } else note = T(`Each zoom makes the ticks 10 times closer. The marker stays between two ticks: read the left one, then zoom again.`, `हर ज़ूम पर टिक 10 गुना पास आ जाते हैं। निशान दो टिक के बीच रहता है: बायाँ टिक पढ़ो, फिर ज़ूम करो।`);
-      noteEl.innerHTML = note;
-      fbEl.className = 'nl-fb ' + (S.fbKind || '');
-      fbEl.textContent = S.fb ? t(S.fb) : '';
-      range.value = Lv;
-      range.setAttribute('aria-valuetext', T(`Zoom level ${Lv}`, `ज़ूम स्तर ${Lv}`));
-      root.querySelector('[data-z="-1"]').disabled = Lv <= 0;
-      root.querySelector('[data-z="1"]').disabled = Lv >= MAXL;
+      S.between = T('between ' + lo + ' and ' + hi, lo + ' और ' + hi + ' के बीच');
+      if (!S.typed) S.note = S.between;
+      paint(S.view);
     }
     function zoomTo(Lv, byUser) {
       Lv = Math.max(0, Math.min(MAXL, Lv));
@@ -1024,13 +1096,8 @@
       stops.forEach((f) => f()); stops = [];
       const from = S.view, to = viewOf(Lv);
       S.level = Lv; S.fb = null; S.fbKind = '';
-      const gw0 = Math.log(from.hi - from.lo), gw1 = Math.log(to.hi - to.lo);
-      const c0 = (from.lo + from.hi) / 2, c1 = (to.lo + to.hi) / 2;
-      stops.push(tween(750, (p) => {
-        const e = L.ease(p), w = Math.exp(gw0 + (gw1 - gw0) * e), c = c0 + (c1 - c0) * e;
-        S.view = { lo: c - w / 2, hi: c + w / 2, u: from.u + (to.u - from.u) * e };
-        paint(S.view);
-      }, () => { S.view = to; paint(S.view); }));
+      S.view = to;
+      paint(S.view);
       text();
       if (byUser) { api.emit('zoomed'); api.record(t(T2(`Zoomed to level ${Lv}`, `ज़ूम स्तर ${Lv} पर गया`))); }
     }
@@ -1038,7 +1105,7 @@
       if (!api.allowed('answer')) { api.nudge('answer'); return; }
       const Lv = S.level;
       let typed = null;
-      try { const p = parseExpr(inp.value.replace(',', '.')); if (nIsRat(p.val)) typed = p.val.a; } catch (err) { typed = null; }
+      try { const p = parseExpr(String(S.typed || '').replace(',', '.')); if (nIsRat(p.val)) typed = p.val.a; } catch (err) { typed = null; }
       if (!typed) { S.fbKind = 'info'; S.fb = T2('Type a number, like 2.6', 'कोई संख्या लिखो, जैसे 2.6'); text(); return; }
       const m = tickLo(Lv), next = floorScaled(v, Lv + 1) - m * 10n;
       const M = next >= 5n ? m + 1n : m;
@@ -1054,11 +1121,23 @@
       }
       text();
     }
-    root.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => zoomTo(S.level + +b.dataset.z, true)));
-    range.addEventListener('input', () => zoomTo(+range.value, true));
-    root.querySelector('.nl-go').addEventListener('click', check);
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
-    root.querySelector('[data-key="reset"]').addEventListener('click', () => { if (!api.allowed('reset')) { api.nudge('reset'); return; } S.done = false; inp.value = ''; zoomTo(0, false); });
+    svg.addEventListener('click', (e) => {
+      const z = e.target.closest && e.target.closest('[data-z]');
+      if (z) { zoomTo(S.level + +z.dataset.z, true); return; }
+      const k = e.target.closest && e.target.closest('[data-k]');
+      if (k) {
+        const d = k.getAttribute('data-k');
+        if (d === 'del') S.typed = S.typed.slice(0, -1);
+        else if (d === 'ok') { if (!S.typed) return; check(); return; }
+        else if (d === '.') { if (!S.typed) S.typed = '0.'; else if (!S.typed.includes('.')) S.typed += '.'; }
+        else S.typed = (S.typed + d).slice(0, 7);
+        S.fb = null; S.fbKind = '';
+        paint(S.view);
+        return;
+      }
+      const r = e.target.closest && e.target.closest('[data-key="reset"]');
+      if (r) { if (!api.allowed('reset')) { api.nudge('reset'); return; } S.done = false; S.typed = ''; S.fb = null; S.fbKind = ''; zoomTo(0, false); }
+    });
     paint(S.view); text();
     const unwatch = watchSize(root, () => paint(S.view));
     return { destroy() { stops.forEach((f) => f()); unwatch(); } };
@@ -1086,24 +1165,36 @@
     const sp = spiral ? spiralPts(rad.n) : null;
     const S = { step: 0, p: 1, stop: null, fb: null, fbKind: '', W: 0, done: false };
     const sqrtTxt = (r) => '√' + txt(r, false);
-    root.innerHTML = `<div class="nl" data-mode="irrational">
-      <div class="nl-scene"><svg class="nl-svg" role="img" aria-label="${esc(T('Drawing of the construction', 'रचना का चित्र'))}"></svg></div>
-      <div class="nl-panel">
-        <p class="nl-q">${spiral ? T(`Build <b>√${rad.n}</b> on the number line with the square-root spiral. Press <b>Next step</b> and watch.`, `वर्गमूल सर्पिल से संख्या रेखा पर <b>√${rad.n}</b> बनाओ। <b>अगला चरण</b> दबाओ और देखो।`) : T(`Build <b>√${txt(rad, false)}</b> on the number line with a semicircle. Press <b>Next step</b> and watch.`, `अर्धवृत्त से संख्या रेखा पर <b>√${txt(rad, false)}</b> बनाओ। <b>अगला चरण</b> दबाओ और देखो।`)}</p>
-        <div class="nl-row nl-btns">
-          <button type="button" class="nl-btn nl-back" data-key="jump:-"><span aria-hidden="true">◀</span><span>${esc(T('Back', 'पीछे'))}</span></button>
-          <button type="button" class="nl-btn nl-fwd" data-key="jump:+"><span>${esc(T('Next step', 'अगला चरण'))}</span><span aria-hidden="true">▶</span></button>
-          <button type="button" class="nl-btn nl-plain" data-key="reset">${esc(T('Start again', 'फिर से शुरू'))}</button></div>
-        <div class="nl-eq" aria-live="polite"></div>
-        <p class="nl-note"></p>
-        <div class="nl-row" data-key="answer"><span class="nl-dim" style="font:600 1rem var(--font-body)">√${esc(txt(rad, false))} ≈</span>
-          <input class="nl-in" type="text" inputmode="decimal" autocomplete="off" aria-label="${esc(T('Your answer to 2 decimal places', 'दो दशमलव स्थान तक तुम्हारा उत्तर'))}" placeholder="${esc(T('2 decimals', '2 दशमलव'))}">
-          <button type="button" class="nl-btn nl-go">${esc(T('Check', 'जाँचो'))}</button></div>
-        <p class="nl-fb" aria-live="polite"></p>
-      </div></div>`;
-    const svg = root.querySelector('svg'), eqEl = root.querySelector('.nl-eq'), noteEl = root.querySelector('.nl-note'), fbEl = root.querySelector('.nl-fb');
-    const bF = root.querySelector('[data-key="jump:+"]'), bB = root.querySelector('[data-key="jump:-"]'), inp = root.querySelector('.nl-in');
-    const digitsOf = (r, d) => { const n = nSqrt(r); return scaledStr(floorScaled(n, d), d); };
+    root.innerHTML = `<div class="nl" data-mode="irrational"><svg class="nl-svg" role="img" aria-label="${esc(T('Drawing of the construction', 'रचना का चित्र'))}"></svg></div>`;
+    const svg = root.querySelector('svg');
+    S.typed = '';
+    S.note = '';
+    S.bandH = 250;
+    function sceneH() {
+      const w = svg.clientWidth || 0, h = svg.clientHeight || 0;
+      if (w > 40 && h > 40) return Math.max(380, Math.min(660, Math.round((370 * h) / w)));
+      return 428;
+    }
+    function irrChrome(W, H) {
+      const y = H - 196, kw = 58, kh = 34, gap = 5;
+      let o = '';
+      o += keySVG(u, 8, y, 104, 40, '◀ ' + esc(T('back', 'पीछे')), 'data-key="jump:-" role="button" tabindex="0"', 'wood', 12);
+      o += keySVG(u, 120, y, 150, 40, esc(T('next step', 'अगला चरण')) + ' ▶', 'data-key="jump:+" role="button" tabindex="0"', 'wood', 12);
+      o += keySVG(u, 278, y, 84, 40, esc(T('start again', 'फिर से')), 'data-key="reset" role="button" tabindex="0"', 'wood', 10);
+      o += keypadAt(u, 96, y + 46, kw, kh, gap);
+      o += keySVG(u, 96 + 3 * (kw + gap) + 4, y + 46 + 2 * (kh + gap), 60, 2 * kh + gap - 4, esc(T('check', 'जाँचो')), 'data-k="ok" role="button" tabindex="0"', 'brass', 13, S.typed.length > 0);
+      return o;
+    }
+    function irrRead(W, H) {
+      const top = H - 246, h = 42, cx = W / 2;
+      const col = S.fbKind === 'good' ? '#0F766E' : S.fbKind === 'bad' ? '#B3261E' : '#3A2A05';
+      const edge = S.fbKind === 'good' ? '#0F766E' : S.fbKind === 'bad' ? '#B3261E' : '#7A5A12';
+      const line = S.fb ? t(S.fb) : S.typed ? '√' + txt(rad, false) + ' ≈ ' + S.typed : S.note || T('tap the keys to answer', 'उत्तर के लिए कुंजियाँ दबाओ');
+      return `<g class="nl-eq" role="status"><rect x="10" y="${R2(top)}" width="350" height="${h}" rx="9" fill="#FFF9EA" stroke="${edge}" stroke-width="1.8"/>
+        <rect x="12" y="${R2(top + 2)}" width="346" height="${h - 4}" rx="8" fill="none" stroke="#F3E4BE" stroke-width="1"/>
+        <text x="${cx}" y="${R2(top + 27)}" font-size="15" font-weight="800" text-anchor="middle" fill="${col}">${esc(String(line).slice(0, 52))}</text></g>`;
+    }
+    const digitsOf = (r, d) => { const num = r && typeof r === 'object' && 'a' in r ? r : nR(r); const n = nSqrt(num); return scaledStr(floorScaled(n, d), d); };
 
     // ---------- geometry in "units" then to pixels
     function geom(W) {
@@ -1198,8 +1289,12 @@
         else g += `<circle cx="${dx}" cy="${oy}" r="4.5" fill="#8B3DFF" opacity=".75"><title>√${d.i + 1}</title></circle>`;
       });
       if (!svg.querySelector('[data-key=marker]') && !dots.some((d) => d.cur)) g += `<g data-key="marker" role="img" aria-label="${esc(T('Point on the number line', 'संख्या रेखा पर बिंदु'))}"><circle cx="${PX(spiral ? 1 : 0)}" cy="${oy}" r="1" fill="none"/></g>`;
-      svg.setAttribute('viewBox', `0 0 ${W} ${G.H}`);
-      svg.innerHTML = g;
+      const H = sceneH();
+      const topH = H - 250;
+      const k = Math.min(1, Math.min((W - 10) / G.W, topH / G.H));
+      const tx = (W - G.W * k) / 2, ty = Math.max(2, (topH - G.H * k) / 2);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = `${brassDefs(u)}<g transform="translate(${R2(tx)} ${R2(ty)}) scale(${R2(k)})">${g}</g>${irrRead(W, H)}<g class="nl-ctl">${irrChrome(W, H)}</g>`;
     }
     function words() {
       const cur = S.step;
@@ -1227,13 +1322,12 @@
         eq = cur === 0 ? `<span>${esc(T('Number under the root:', 'मूल के नीचे की संख्या:'))}</span><span class="nl-res">${esc(xs)}</span>` : cur < 4 ? `<span>OP = ${esc(xs)}</span><span>PQ = 1</span>` : cur === 4 ? `<span>PD² = ${esc(xs)} × 1</span><span class="nl-res">PD = √${esc(xs)}</span>` : `<span class="nl-res">√${esc(xs)} ≈ ${esc(dg)}…</span>`;
         note = cur === 0 ? T(`Press <b>Next step</b>. We will build a line of length √${xs} with a compass and ruler.`, `<b>अगला चरण</b> दबाओ। हम कंपास और पटरी से √${xs} लंबाई की रेखा बनाएँगे।`) : NOTES[cur - 1];
       }
-      eqEl.innerHTML = eq;
-      noteEl.innerHTML = typeof note === 'string' ? note : t(note);
-      fbEl.className = 'nl-fb ' + (S.fbKind || '');
-      fbEl.textContent = S.fb ? t(S.fb) : '';
-      bB.disabled = cur <= 0 || !!S.stop; bF.disabled = cur >= N || !!S.stop;
-      bF.setAttribute('aria-label', T(`Next step (step ${Math.min(N, cur + 1)} of ${N})`, `अगला चरण (${N} में से चरण ${Math.min(N, cur + 1)})`));
-      bB.setAttribute('aria-label', T('Previous step', 'पिछला चरण'));
+      S.note = String(eq).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      S.noteDetail = typeof note === 'string' ? note : t(note);
+      paint();
+      const nb = svg.querySelector('[data-key="jump:+"]'), pb = svg.querySelector('[data-key="jump:-"]');
+      if (nb) nb.setAttribute('aria-label', T(`Next step (step ${Math.min(N, cur + 1)} of ${N})`, `अगला चरण (${N} में से चरण ${Math.min(N, cur + 1)})`));
+      if (pb) pb.setAttribute('aria-label', T('Previous step', 'पिछला चरण'));
     }
     function go(dir) {
       const key = dir > 0 ? 'jump:+' : 'jump:-';
@@ -1252,7 +1346,7 @@
       if (!api.allowed('answer')) { api.nudge('answer'); return; }
       if (S.step < N) { S.fbKind = 'info'; S.fb = T2('Finish the construction first: press Next step until the last step.', 'पहले रचना पूरी करो: आख़िरी चरण तक अगला चरण दबाओ।'); words(); return; }
       let typed = null;
-      try { const p = parseExpr(inp.value.replace(',', '.')); if (nIsRat(p.val)) typed = p.val.a; } catch (err) { typed = null; }
+      try { const p = parseExpr(String(S.typed || '').replace(',', '.')); if (nIsRat(p.val)) typed = p.val.a; } catch (err) { typed = null; }
       if (!typed) { S.fbKind = 'info'; S.fb = T2('Type a number, like 1.41', 'कोई संख्या लिखो, जैसे 1.41'); words(); return; }
       const m = floorScaled(C.ask, 2), nx = floorScaled(C.ask, 3) - m * 10n;
       const expect = R(Number(nx >= 5n ? m + 1n : m), 100);
@@ -1265,11 +1359,24 @@
       }
       words();
     }
-    bF.addEventListener('click', () => go(1));
-    bB.addEventListener('click', () => go(-1));
-    root.querySelector('[data-key="reset"]').addEventListener('click', () => { if (!api.allowed('reset')) { api.nudge('reset'); return; } if (S.stop) S.stop(); S.stop = null; S.step = 0; S.p = 1; S.fb = null; S.fbKind = ''; paint(); words(); });
-    root.querySelector('.nl-go').addEventListener('click', check);
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    svg.addEventListener('click', (e) => {
+      const el = e.target.closest && e.target.closest('[data-key],[data-k]');
+      if (!el) return;
+      const dk = el.getAttribute('data-k');
+      if (dk) {
+        if (dk === 'del') S.typed = S.typed.slice(0, -1);
+        else if (dk === 'ok') { if (!S.typed) return; check(); return; }
+        else if (dk === '.') { if (!S.typed) S.typed = '0.'; else if (!S.typed.includes('.')) S.typed += '.'; }
+        else S.typed = (S.typed + dk).slice(0, 7);
+        S.fb = null; S.fbKind = '';
+        paint();
+        return;
+      }
+      const key = el.getAttribute('data-key');
+      if (key === 'jump:+') go(1);
+      else if (key === 'jump:-') go(-1);
+      else if (key === 'reset') { if (!api.allowed('reset')) { api.nudge('reset'); return; } if (S.stop) S.stop(); S.stop = null; S.step = 0; S.p = 1; S.fb = null; S.fbKind = ''; S.typed = ''; paint(); words(); }
+    });
     paint(); words();
     const unwatch = watchSize(root, () => { if (!S.stop) paint(); });
     return { destroy() { if (S.stop) S.stop(); unwatch(); } };

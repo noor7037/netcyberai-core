@@ -1,842 +1,763 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.ch09",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "न्याय",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
+ "chapter_key": "u.c05.hindi.ehve1.ch09",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "न्याय",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve109.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "The garden at dusk",
+    "hi": "शाम का उद्यान"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch09-shaam"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "The arrow and the swan",
+    "hi": "तीर और राजहंस"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch09-ghayal"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "Whose swan is it",
+    "hi": "हंस किसका है"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch09-daava"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": {
+    "en": "How a play is written down",
+    "hi": "नाटक कैसे लिखा जाता है"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch09-bhaasha"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-ch09-shaam",
+   "topic": "1",
+   "template": "sequence",
+   "title": {
+    "en": "Put the evening in its order",
+    "hi": "शाम को उसके क्रम में लगाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "the sun goes down in the west",
+       "hi": "सूरज पश्चिम में छिपने लगता है"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "the birds come home to their young",
+       "hi": "पक्षी अपने बच्चों के पास लौट आते हैं"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "the cows hurry back to their calves",
+       "hi": "गायें बछड़ों के पास लौटने को उतावली होती हैं"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "सखा asks who told them the time",
+       "hi": "सखा पूछता है कि उन्हें समय किसने बताया"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "सिद्धार्थ says every thing has its own nature",
+       "hi": "सिद्धार्थ कहता है कि हर वस्तु का अपना स्वभाव है"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "1",
-      "title": "The play: scenes in order",
-      "labs": [
-        "c05-hindi-ehve1-ch09-scenes"
-      ],
-      "why_no_lab": null
+     "kind": "predict",
+     "say": {
+      "en": "Does सखा ask his question before or after the birds go home?",
+      "hi": "सखा अपना सवाल पक्षियों के लौटने से पहले पूछता है या बाद में?"
+     },
+     "options": [
+      {
+       "id": "after",
+       "en": "After: the garden shows him the time first",
+       "hi": "बाद में: उद्यान पहले समय दिखाता है"
+      },
+      {
+       "id": "before",
+       "en": "Before: he asks first, then looks",
+       "hi": "पहले: वह पहले पूछता है, फिर देखता है"
+      }
+     ],
+     "answer": "after"
     },
     {
-      "n": "2",
-      "title": "The characters of the play",
-      "labs": [
-        "c05-hindi-ehve1-ch09-characters"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "item:s1",
+     "expect": "placed:s1",
+     "say": {
+      "en": "Start with the sky. Place the sun going down.",
+      "hi": "आसमान से शुरू करो। सूरज के डूबने वाला कार्ड लगाओ।"
+     }
     },
     {
-      "n": "3",
-      "title": "Language: anusvar and chandrabindu",
-      "labs": [
-        "c05-hindi-ehve1-ch09-dots"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "item:s3",
+     "expect": "placed:s3",
+     "say": {
+      "en": "Then the cows. Place the card about the calves.",
+      "hi": "फिर गायें। बछड़ों वाला कार्ड लगाओ।"
+     }
     },
     {
-      "n": "4",
-      "title": "Language: idioms and sayings",
-      "labs": [
-        "c05-hindi-ehve1-ch09-idioms"
-      ],
-      "why_no_lab": null
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which comes last in the scene?",
+        "hi": "दृश्य में सबसे आख़िर में क्या आता है?"
+       },
+       "options": [
+        {
+         "en": "सिद्धार्थ's answer about nature",
+         "hi": "सिद्धार्थ का स्वभाव वाला जवाब"
+        },
+        {
+         "en": "the birds coming home",
+         "hi": "पक्षियों का लौटना"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "पूरा दृश्य सवाल से जवाब तक चलता है.",
+        "hi": "पूरा दृश्य सवाल से जवाब तक चलता है."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पक्षी तो शुरुआत में ही लौट आते हैं.",
+         "hi": "पक्षी तो शुरुआत में ही लौट आते हैं."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The scene moves from what the eye sees to what सिद्धार्थ makes of it: sky, birds, cows, the friend's question, the answer about nature.",
+      "hi": "दृश्य आँख के देखे से सिद्धार्थ के नतीजे तक चलता है: आसमान, पक्षी, गायें, सखा का सवाल, और स्वभाव वाला जवाब।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and see the cards dealt in a different order.",
+      "hi": "फिर से शुरू करो और कार्ड दूसरे क्रम में बँटते देखो।"
+     }
     }
-  ],
-  "labs": [
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch09-ghayal",
+   "topic": "2",
+   "template": "match",
+   "title": {
+    "en": "Join each word to what it means",
+    "hi": "हर शब्द को उसके अर्थ से जोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "rajhans",
+      "left": {
+       "en": "राजहंस",
+       "hi": "राजहंस"
+      },
+      "right": {
+       "en": "the big white water bird",
+       "hi": "पानी में रहने वाला बड़ा सफ़ेद पक्षी"
+      },
+      "why": {
+       "en": "It is the swan whose wing the arrow pierces.",
+       "hi": "यही वह हंस है जिसका पंख तीर छेद देता है।"
+      }
+     },
+     {
+      "id": "aakhet",
+      "left": {
+       "en": "आखेट",
+       "hi": "आखेट"
+      },
+      "right": {
+       "en": "the hunt",
+       "hi": "शिकार"
+      },
+      "why": {
+       "en": "देवदत्त says a warrior cannot give up his आखेट.",
+       "hi": "देवदत्त कहता है कि वीर अपना आखेट नहीं छोड़ सकता।"
+      }
+     },
+     {
+      "id": "sharnagat",
+      "left": {
+       "en": "शरणागत",
+       "hi": "शरणागत"
+      },
+      "right": {
+       "en": "one who has come for shelter",
+       "hi": "जो शरण में आया हो"
+      },
+      "why": {
+       "en": "'वीर शरणागत को भी नहीं छोड़ सकता।' The wounded swan is one.",
+       "hi": "'वीर शरणागत को भी नहीं छोड़ सकता।' घायल हंस वही है।"
+      }
+     },
+     {
+      "id": "marham",
+      "left": {
+       "en": "मरहम",
+       "hi": "मरहम"
+      },
+      "right": {
+       "en": "the ointment for a wound",
+       "hi": "घाव पर लगाने की दवा"
+      },
+      "why": {
+       "en": "सिद्धार्थ sends for it the moment the bird falls.",
+       "hi": "पक्षी गिरते ही सिद्धार्थ उसे मँगाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "id": "c05-hindi-ehve1-ch09-scenes",
-      "topic": "1",
-      "template": "sequence",
-      "title": {
-        "en": "The swan's case",
-        "hi": "हंस का मुक़दमा"
+     "kind": "predict",
+     "say": {
+      "en": "Is शरणागत someone who gives shelter, or someone who takes it?",
+      "hi": "शरणागत शरण देने वाला है, या शरण लेने वाला?"
+     },
+     "options": [
+      {
+       "id": "takes",
+       "en": "Takes it: the one who has come for shelter",
+       "hi": "लेने वाला: जो शरण में आया"
       },
-      "minutes": 6,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "a",
-            "text": {
-              "en": "A wounded swan falls into Siddhartha's lap",
-              "hi": "घायल हंस सिद्धार्थ की गोद में आ गिरा"
-            }
-          },
-          {
-            "id": "b",
-            "text": {
-              "en": "Siddhartha pulls out the arrow and has ointment applied",
-              "hi": "सिद्धार्थ ने तीर निकाला और मरहम लगवाया"
-            }
-          },
-          {
-            "id": "c",
-            "text": {
-              "en": "Devadatta arrives and claims the swan as his",
-              "hi": "देवदत्त आया और हंस को अपना बताने लगा"
-            }
-          },
-          {
-            "id": "d",
-            "text": {
-              "en": "Both go to King Shuddhodan for justice",
-              "hi": "दोनों न्याय के लिए महाराज शुद्धोदन के पास पहुँचे"
-            }
-          },
-          {
-            "id": "e",
-            "text": {
-              "en": "The minister sets the swan down and has each call him",
-              "hi": "मंत्री ने हंस को बैठाकर दोनों से बारी-बारी बुलवाया"
-            }
-          },
-          {
-            "id": "f",
-            "text": {
-              "en": "The swan goes to Siddhartha and the king agrees",
-              "hi": "हंस सिद्धार्थ के पास गया और महाराज ने फ़ैसला मान लिया"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "item:a",
-          "expect": "placed:a",
-          "say": {
-            "en": "Tap the card where the play starts and put it first.",
-            "hi": "वह कार्ड चुनो जहाँ नाटक शुरू होता है और पहले स्थान पर रखो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Who will the swan go to?",
-            "hi": "हंस किसके पास जाएगा?"
-          },
-          "options": [
-            {
-              "id": "sid",
-              "en": "Siddhartha, who saved him",
-              "hi": "सिद्धार्थ के पास, जिसने उसे बचाया"
-            },
-            {
-              "id": "dev",
-              "en": "Devadatta, who shot him",
-              "hi": "देवदत्त के पास, जिसने उसे मारा"
-            }
-          ],
-          "answer": "sid"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Arrange the six scenes in order and press Check.",
-            "hi": "छहों दृश्य क्रम में लगाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Devadatta said, 'I hurt the bird, so it is mine.' Siddhartha said, 'I saved it, and one who saves is greater than one who kills.' The minister did not argue; he let the swan decide. The swan went to the one who showed it love.",
-            "hi": "देवदत्त ने कहा, 'मैंने पक्षी को गिराया, इसलिए यह मेरा है।' सिद्धार्थ ने कहा, 'मैंने इसे बचाया है, और बचाने वाला मारने वाले से बड़ा होता है।' मंत्री ने बहस नहीं की; उसने हंस को खुद चुनने दिया। हंस उस ओर गया जिसने उसे प्यार दिया।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "How was the case decided?",
-                "hi": "मुक़दमे का फ़ैसला कैसे हुआ?"
-              },
-              "options": [
-                {
-                  "en": "By seeing whom the swan went to",
-                  "hi": "यह देखकर कि हंस किसके पास गया"
-                },
-                {
-                  "en": "By a fight between the princes",
-                  "hi": "दोनों राजकुमारों की लड़ाई से"
-                },
-                {
-                  "en": "By drawing lots",
-                  "hi": "पर्ची निकालकर"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "The minister let the swan choose, and it went to the kind prince.",
-                "hi": "मंत्री ने हंस को चुनने दिया और वह दयालु राजकुमार के पास गया।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The play shows no fight.",
-                  "hi": "नाटक में कोई लड़ाई नहीं दिखाई गई।"
-                },
-                {
-                  "en": "Lots were not drawn; the bird itself showed the answer.",
-                  "hi": "पर्चियाँ नहीं निकाली गईं; पक्षी ने ही उत्तर दिखाया।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Whom would you hand the swan to, and why? Say your reason in one sentence.",
-            "hi": "तुम हंस किसे दोगे और क्यों? कारण एक वाक्य में बताओ।"
-          }
-        }
-      ]
+      {
+       "id": "gives",
+       "en": "Gives it: the protector",
+       "hi": "देने वाला: रक्षा करने वाला"
+      }
+     ],
+     "answer": "takes"
     },
     {
-      "id": "c05-hindi-ehve1-ch09-characters",
-      "topic": "2",
-      "template": "reader",
-      "title": {
-        "en": "Who is who?",
-        "hi": "कौन है कौन?"
-      },
-      "minutes": 6,
-      "level": "core",
-      "config": {
-        "mode": "character",
-        "lang": "hi",
-        "passage": {
-          "title": {
-            "en": "The swan and the three characters",
-            "hi": "हंस और तीन पात्र"
-          },
-          "lines": [
-            "सिद्धार्थ ने घायल हंस को गोद में लिया और उसे मरहम लगवाया।",
-            "देवदत्त बोला कि हंस मेरा है, क्योंकि मैंने उसे तीर से गिराया है।",
-            "सिद्धार्थ ने कहा कि मारने वाले से बचाने वाला बड़ा होता है।",
-            "झगड़ा लेकर दोनों महाराज के पास पहुँचे।",
-            "मंत्री ने हंस को बीच में बैठाया और दोनों को बुलाने को कहा।",
-            "हंस सिद्धार्थ की गोद में चला गया और फ़ैसला हो गया।"
-          ]
-        },
-        "characters": [
-          {
-            "id": "sid",
-            "name": {
-              "en": "Siddhartha",
-              "hi": "सिद्धार्थ"
-            },
-            "traits": [
-              {
-                "en": "kind and gentle",
-                "hi": "दयालु और कोमल है"
-              },
-              {
-                "en": "saves the wounded bird",
-                "hi": "घायल पक्षी को बचाता है"
-              }
-            ]
-          },
-          {
-            "id": "dev",
-            "name": {
-              "en": "Devadatta",
-              "hi": "देवदत्त"
-            },
-            "traits": [
-              {
-                "en": "proud of his aim",
-                "hi": "अपने निशाने पर घमंड करता है"
-              },
-              {
-                "en": "gets angry when he does not win",
-                "hi": "न जीतने पर क्रोधित होता है"
-              }
-            ]
-          },
-          {
-            "id": "min",
-            "name": {
-              "en": "The minister",
-              "hi": "मंत्री"
-            },
-            "traits": [
-              {
-                "en": "finds a simple fair test",
-                "hi": "एक सरल और निष्पक्ष तरीका ढूँढता है"
-              },
-              {
-                "en": "lets the swan choose",
-                "hi": "हंस को खुद चुनने देता है"
-              }
-            ]
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "character:sid",
-          "expect": "picked:sid",
-          "say": {
-            "en": "Tap Siddhartha to read about him.",
-            "hi": "सिद्धार्थ पर टैप करके उसके बारे में पढ़ो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Who found a fair way to decide?",
-            "hi": "फ़ैसले का निष्पक्ष तरीका किसने ढूँढा?"
-          },
-          "options": [
-            {
-              "id": "min",
-              "en": "The minister",
-              "hi": "मंत्री"
-            },
-            {
-              "id": "dev",
-              "en": "Devadatta",
-              "hi": "देवदत्त"
-            }
-          ],
-          "answer": "min"
-        },
-        {
-          "kind": "do",
-          "target": "answer",
-          "expect": "answered:right",
-          "say": {
-            "en": "Read the clue and pick the right character.",
-            "hi": "संकेत पढ़ो और सही पात्र चुनो।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "A play shows what people are like by their words and deeds. Siddhartha shows kindness, Devadatta shows pride and anger, and the minister shows wisdom. Fair justice listens and tests before it decides.",
-            "hi": "नाटक में पात्र अपनी बातों और कामों से पहचाने जाते हैं। सिद्धार्थ में दया है, देवदत्त में घमंड और क्रोध है और मंत्री में समझदारी है। न्याय पहले सुनता और परखता है, फिर फ़ैसला देता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which word describes Devadatta best in this story?",
-                "hi": "इस कहानी में देवदत्त के लिए कौन-सा शब्द ठीक है?"
-              },
-              "options": [
-                {
-                  "en": "Gentle",
-                  "hi": "कोमल"
-                },
-                {
-                  "en": "Proud and angry",
-                  "hi": "घमंडी और क्रोधी"
-                },
-                {
-                  "en": "Quiet",
-                  "hi": "शांत"
-                }
-              ],
-              "answer": 1,
-              "why": {
-                "en": "He boasted of his aim and became angry when he lost.",
-                "hi": "उसे निशाने पर घमंड था और हारने पर गुस्सा आया।"
-              },
-              "wrong": [
-                {
-                  "en": "The gentle one is Siddhartha.",
-                  "hi": "कोमल तो सिद्धार्थ है।"
-                },
-                "",
-                {
-                  "en": "He shouted and was angry, so he was not calm.",
-                  "hi": "वह चिल्लाया और क्रोधित हुआ, इसलिए शांत नहीं था।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Act out the scene with friends: one swan, two princes, one minister.",
-            "hi": "मित्रों के साथ दृश्य का अभिनय करो: एक हंस, दो राजकुमार, एक मंत्री।"
-          }
-        }
-      ]
+     "kind": "do",
+     "target": "right:rajhans",
+     "expect": "matched:rajhans",
+     "say": {
+      "en": "Find the meaning of राजहंस.",
+      "hi": "राजहंस का अर्थ ढूँढ़ो।"
+     }
     },
     {
-      "id": "c05-hindi-ehve1-ch09-dots",
-      "topic": "3",
-      "template": "sort",
-      "title": {
-        "en": "Anusvar or chandrabindu?",
-        "hi": "अनुस्वार या चंद्रबिंदु?"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "anu",
-            "label": {
-              "en": "Anusvar (ं)",
-              "hi": "अनुस्वार (ं)"
-            }
-          },
-          {
-            "id": "chan",
-            "label": {
-              "en": "Chandrabindu (ँ)",
-              "hi": "चंद्रबिंदु (ँ)"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "hans",
-            "text": {
-              "en": "हंस (swan)",
-              "hi": "हंस (पक्षी)"
-            },
-            "bin": "anu",
-            "why": {
-              "en": "The swan, हंस, is written with an anusvar.",
-              "hi": "पक्षी हंस अनुस्वार से लिखा जाता है।"
-            }
-          },
-          {
-            "id": "kandha",
-            "text": {
-              "en": "कंधा (shoulder)",
-              "hi": "कंधा"
-            },
-            "bin": "anu",
-            "why": {
-              "en": "कंधा has the dot above.",
-              "hi": "कंधा में ऊपर बिंदी है।"
-            }
-          },
-          {
-            "id": "bandar",
-            "text": {
-              "en": "बंदर (monkey)",
-              "hi": "बंदर"
-            },
-            "bin": "anu",
-            "why": {
-              "en": "बंदर uses an anusvar.",
-              "hi": "बंदर में अनुस्वार है।"
-            }
-          },
-          {
-            "id": "panchhi",
-            "text": {
-              "en": "पंछी (bird)",
-              "hi": "पंछी"
-            },
-            "bin": "anu",
-            "why": {
-              "en": "पंछी uses an anusvar.",
-              "hi": "पंछी में अनुस्वार है।"
-            }
-          },
-          {
-            "id": "hansi",
-            "text": {
-              "en": "हँसी (laughter)",
-              "hi": "हँसी"
-            },
-            "bin": "chan",
-            "why": {
-              "en": "हँसी comes from हँसना and has a chandrabindu.",
-              "hi": "हँसी, हँसना से बना है और चंद्रबिंदु लेता है।"
-            }
-          },
-          {
-            "id": "aankh",
-            "text": {
-              "en": "आँख (eye)",
-              "hi": "आँख"
-            },
-            "bin": "chan",
-            "why": {
-              "en": "आँख has a chandrabindu.",
-              "hi": "आँख में चंद्रबिंदु है।"
-            }
-          },
-          {
-            "id": "chand",
-            "text": {
-              "en": "चाँद (moon)",
-              "hi": "चाँद"
-            },
-            "bin": "chan",
-            "why": {
-              "en": "चाँद has a chandrabindu.",
-              "hi": "चाँद में चंद्रबिंदु है।"
-            }
-          },
-          {
-            "id": "saanp",
-            "text": {
-              "en": "साँप (snake)",
-              "hi": "साँप"
-            },
-            "bin": "chan",
-            "why": {
-              "en": "साँप has a chandrabindu.",
-              "hi": "साँप में चंद्रबिंदु है।"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "card:hans",
-          "expect": "placed:hans",
-          "say": {
-            "en": "Tap the swan card and drop it into the right group.",
-            "hi": "हंस के कार्ड को सही समूह में डालो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Which sign does the word हँसना (to laugh) use?",
-            "hi": "'हँसना' शब्द में कौन-सा चिह्न आता है?"
-          },
-          "options": [
-            {
-              "id": "chan",
-              "en": "Chandrabindu ँ",
-              "hi": "चंद्रबिंदु ँ"
-            },
-            {
-              "id": "anu",
-              "en": "Anusvar ं",
-              "hi": "अनुस्वार ं"
-            }
-          ],
-          "answer": "chan"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Sort all the words and press Check.",
-            "hi": "सारे शब्द छाँटो और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "An anusvar (ं) is a dot with a nasal sound, as in हंस (swan). A chandrabindu (ँ) is a moon-and-dot with a softer nasal sound, as in हँस (laugh). One small sign can change the meaning of a word.",
-            "hi": "अनुस्वार (ं) एक बिंदी है, जिससे नाक से बोला जाने वाला स्वर आता है, जैसे हंस (पक्षी) में। चंद्रबिंदु (ँ) में चाँद और बिंदी होती है और ध्वनि कोमल नासिक्य होती है, जैसे हँस में। एक छोटा-सा चिह्न शब्द का अर्थ बदल सकता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which word means 'the bird'?",
-                "hi": "'पक्षी' अर्थ वाला शब्द कौन-सा है?"
-              },
-              "options": [
-                {
-                  "en": "हंस",
-                  "hi": "हंस"
-                },
-                {
-                  "en": "हँस",
-                  "hi": "हँस"
-                },
-                {
-                  "en": "दोनों",
-                  "hi": "दोनों"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "हंस with anusvar is the swan; हँस with chandrabindu is 'laugh'.",
-                "hi": "अनुस्वार वाला हंस पक्षी है; चंद्रबिंदु वाला हँस 'हँसो' के अर्थ में है।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "हँस means laugh!",
-                  "hi": "हँस का अर्थ हँसना है।"
-                },
-                {
-                  "en": "Only one of them is the bird.",
-                  "hi": "दोनों में से केवल एक पक्षी है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Find five more words with ं and five with ँ in your Hindi book.",
-            "hi": "अपनी हिंदी की किताब से ं वाले पाँच और ँ वाले पाँच शब्द ढूँढो।"
-          }
-        }
-      ]
+     "kind": "do",
+     "target": "right:sharnagat",
+     "expect": "matched:sharnagat",
+     "say": {
+      "en": "Now the word for one who has come for shelter.",
+      "hi": "अब उस शब्द का अर्थ जो शरण में आया हो।"
+     }
     },
     {
-      "id": "c05-hindi-ehve1-ch09-idioms",
-      "topic": "4",
-      "template": "match",
-      "title": {
-        "en": "Idioms and sayings",
-        "hi": "मुहावरे और लोकोक्तियाँ"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "nau",
-            "left": {
-              "en": "Nau do gyarah hona",
-              "hi": "नौ-दो-ग्यारह होना"
-            },
-            "right": {
-              "en": "To run away",
-              "hi": "भाग जाना"
-            },
-            "why": {
-              "en": "Nau + do = gyarah; the person vanishes in a flash.",
-              "hi": "नौ और दो मिलकर ग्यारह; व्यक्ति पलक झपकते गायब हो जाता है।"
-            }
-          },
-          {
-            "id": "aankh",
-            "left": {
-              "en": "Aankh-michauli khelna",
-              "hi": "आँख-मिचौली खेलना"
-            },
-            "right": {
-              "en": "To keep appearing and hiding",
-              "hi": "कभी दिखना कभी छिप जाना"
-            },
-            "why": {
-              "en": "Like the game of hide-and-seek.",
-              "hi": "छिपन-छिपाई के खेल जैसा।"
-            }
-          },
-          {
-            "id": "akl",
-            "left": {
-              "en": "Akl badi ya bhains",
-              "hi": "अक्ल बड़ी या भैंस"
-            },
-            "right": {
-              "en": "Brain is greater than brawn",
-              "hi": "बुद्धि ताक़त से बड़ी होती है"
-            },
-            "why": {
-              "en": "A saying: wisdom is bigger than size.",
-              "hi": "कहावत: बुद्धि आकार से बड़ी होती है।"
-            }
-          },
-          {
-            "id": "angootha",
-            "left": {
-              "en": "Angootha dikhana",
-              "hi": "अँगूठा दिखाना"
-            },
-            "right": {
-              "en": "To refuse a favour",
-              "hi": "मदद से साफ़ मना कर देना"
-            },
-            "why": {
-              "en": "Showing the thumb means a clear no.",
-              "hi": "अँगूठा दिखाना यानी साफ़ मना करना।"
-            }
-          },
-          {
-            "id": "pahaad",
-            "left": {
-              "en": "Pahaad toot padna",
-              "hi": "पहाड़ टूट पड़ना"
-            },
-            "right": {
-              "en": "A great trouble falling on you",
-              "hi": "बहुत बड़ी मुसीबत आ जाना"
-            },
-            "why": {
-              "en": "As if a mountain broke over you.",
-              "hi": "जैसे सिर पर पहाड़ गिर पड़ा हो।"
-            }
-          }
-        ]
-      },
-      "steps": [
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word means the hunt?",
+        "hi": "शिकार के लिए कौन शब्द है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "left:nau",
-          "expect": "matched:nau",
-          "say": {
-            "en": "Tap नौ-दो-ग्यारह होना, then tap its meaning.",
-            "hi": "नौ-दो-ग्यारह होना पर टैप करो, फिर उसका अर्थ चुनो।"
-          }
+         "en": "आखेट",
+         "hi": "आखेट"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "What does अक्ल बड़ी या भैंस say?",
-            "hi": "'अक्ल बड़ी या भैंस' क्या कहती है?"
-          },
-          "options": [
-            {
-              "id": "brain",
-              "en": "Brain is greater than size",
-              "hi": "बुद्धि आकार से बड़ी है"
-            },
-            {
-              "id": "buffalo",
-              "en": "Buffalo is clever",
-              "hi": "भैंस चतुर है"
-            }
-          ],
-          "answer": "brain"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
-          "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Idioms and sayings (मुहावरे और लोकोक्तियाँ) hold much wisdom in few words. The play itself is an example of अक्ल बड़ी या भैंस: the minister's clever test beat all the arguing.",
-            "hi": "मुहावरे और लोकोक्तियाँ कम शब्दों में बहुत समझ भर देती हैं। नाटक भी अक्ल बड़ी या भैंस का उदाहरण है: मंत्री के चतुर तरीके ने सारी बहस को मात दे दी।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "'Thief ran away' can be said as...",
-                "hi": "'चोर भाग गया' को हम इस तरह कह सकते हैं..."
-              },
-              "options": [
-                {
-                  "en": "चोर नौ-दो-ग्यारह हो गया",
-                  "hi": "चोर नौ-दो-ग्यारह हो गया"
-                },
-                {
-                  "en": "चोर को अँगूठा दिखा गया",
-                  "hi": "चोर ने अँगूठा दिखाया"
-                },
-                {
-                  "en": "चोर पर पहाड़ टूट पड़ा",
-                  "hi": "चोर पर पहाड़ टूट पड़ा"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "नौ-दो-ग्यारह होना means to run away.",
-                "hi": "नौ-दो-ग्यारह होना का अर्थ है भाग जाना।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Showing the thumb means refusing.",
-                  "hi": "अँगूठा दिखाना मना करना है।"
-                },
-                {
-                  "en": "It means big trouble came, not that he ran.",
-                  "hi": "इसका अर्थ बड़ी मुसीबत आना है, भागना नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Ask two elders for another saying and write what it means.",
-            "hi": "दो बड़ों से एक और कहावत पूछो और लिखो कि उसका क्या अर्थ है।"
-          }
+         "en": "मरहम",
+         "hi": "मरहम"
         }
-      ]
+       ],
+       "answer": 0,
+       "why": {
+        "en": "आखेट का अर्थ शिकार है.",
+        "hi": "आखेट का अर्थ शिकार है."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "मरहम घाव की दवा है.",
+         "hi": "मरहम घाव की दवा है."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "राजहंस, आखेट, शरणागत and मरहम are the four words that carry the scene: the bird, the hunt that hurt it, the shelter it found, and the ointment it got.",
+      "hi": "राजहंस, आखेट, शरणागत और मरहम — यही चार शब्द पूरा दृश्य उठाए हैं: पक्षी, वह शिकार जिसने उसे घायल किया, वह शरण जो उसे मिली, और वह मरहम जो लगा।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a wrong meaning and read why it does not fit.",
+      "hi": "ग़लत अर्थ जोड़ो और पढ़ो कि वह क्यों नहीं बैठता।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch09-daava",
+   "topic": "3",
+   "template": "sort-desk",
+   "title": {
+    "en": "Whose reason is it?",
+    "hi": "यह तर्क किसका है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Two trays: देवदत्त's reasons, सिद्धार्थ's reasons",
+     "hi": "दो डिब्बे: देवदत्त के तर्क, सिद्धार्थ के तर्क"
+    },
+    "prompt": {
+     "en": "One card at a time. Tap the tray of the prince who gives this reason.",
+     "hi": "एक बार में एक कार्ड। जिस राजकुमार का तर्क है, उसका डिब्बा छुओ।"
+    },
+    "bins": [
+     {
+      "id": "dev",
+      "label": {
+       "en": "देवदत्त",
+       "hi": "देवदत्त"
+      }
+     },
+     {
+      "id": "sid",
+      "label": {
+       "en": "सिद्धार्थ",
+       "hi": "सिद्धार्थ"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "'इसके शरीर में मेरा तीर लगा है।'",
+       "hi": "'इसके शरीर में मेरा तीर लगा है।'"
+      },
+      "bin": "dev",
+      "why": {
+       "en": "The struck bird is देवदत्त's whole case.",
+       "hi": "तीर लगा पक्षी ही देवदत्त का पूरा तर्क है।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "'मैंने इसे बचाया है।'",
+       "hi": "'मैंने इसे बचाया है।'"
+      },
+      "bin": "sid",
+      "why": {
+       "en": "सिद्धार्थ sets saving against striking.",
+       "hi": "सिद्धार्थ बचाने को मारने के सामने रखता है।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "'बचाने वाला मारने वाले से बड़ा होता है।'",
+       "hi": "'बचाने वाला मारने वाले से बड़ा होता है।'"
+      },
+      "bin": "sid",
+      "why": {
+       "en": "That is the line सिद्धार्थ answers the king with.",
+       "hi": "यही पंक्ति सिद्धार्थ राजा को जवाब में कहता है।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "'मैं भी राजकुमार हूँ, मेरा भी अधिकार है।'",
+       "hi": "'मैं भी राजकुमार हूँ, मेरा भी अधिकार है।'"
+      },
+      "bin": "dev",
+      "why": {
+       "en": "देवदत्त leans on rank when the arrow is not enough.",
+       "hi": "तीर काफ़ी न हो तो देवदत्त पद का सहारा लेता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the play: a palace garden at dusk",
-      "shows": "A royal garden with a pond and lotus, soft evening light, birds flying home",
-      "view": "Wide 16:9",
-      "right": "Indian historic garden, no real monument copy",
-      "avoid": "People"
+     "kind": "predict",
+     "say": {
+      "en": "Whose reasons are about the shot, and whose are about keeping the bird alive?",
+      "hi": "किसके तर्क तीर के हैं, और किसके पक्षी को ज़िंदा रखने के?"
+     },
+     "options": [
+      {
+       "id": "dev",
+       "en": "देवदत्त: the shot",
+       "hi": "देवदत्त: तीर"
+      },
+      {
+       "id": "sid",
+       "en": "सिद्धार्थ: keeping it alive",
+       "hi": "सिद्धार्थ: ज़िंदा रखना"
+      }
+     ],
+     "answer": "dev"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sequence card a: a white swan",
-      "shows": "A white swan with a small arrow-free wing, resting",
-      "view": "Side view cut-out",
-      "right": "Calm, safe image with no injury shown",
-      "avoid": "Blood"
+     "kind": "do",
+     "target": "bin:dev",
+     "expect": "filed:c1",
+     "say": {
+      "en": "File the card about the arrow in the body.",
+      "hi": "शरीर में तीर वाला कार्ड डिब्बे में डालो।"
+     }
     },
     {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sequence card d: court of an ancient king",
-      "shows": "A hall with pillars and a raised seat, courtiers seen from behind",
-      "view": "Wide, warm",
-      "right": "Indian ancient style, backs only",
-      "avoid": "Faces"
+     "kind": "do",
+     "target": "bin:sid",
+     "expect": "filed:c2",
+     "say": {
+      "en": "File the card that sets saving against striking.",
+      "hi": "बचाने को मारने के सामने रखने वाला कार्ड डालो।"
+     }
     },
     {
-      "n": 4,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Props for the class play: simple crown and bow",
-      "shows": "A child-size paper crown and a toy bow",
-      "view": "Front cut-outs",
-      "right": "Safe toy items, no sharp arrows",
-      "avoid": "Real weapons"
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which prince says a warrior cannot give up one who has come for shelter?",
+        "hi": "कौन राजकुमार कहता है कि वीर शरण में आए को नहीं छोड़ सकता?"
+       },
+       "options": [
+        {
+         "en": "सिद्धार्थ",
+         "hi": "सिद्धार्थ"
+        },
+        {
+         "en": "देवदत्त",
+         "hi": "देवदत्त"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "यह सिद्धार्थ का जवाब है, देवदत्त का नहीं.",
+        "hi": "यह सिद्धार्थ का जवाब है, देवदत्त का नहीं."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "देवदत्त शिकार की बात करता है.",
+         "hi": "देवदत्त शिकार की बात करता है."
+        }
+       ]
+      }
+     ]
     },
     {
-      "n": 5,
-      "kind": "DIA",
-      "topic": "3",
-      "use": "Sort lab base: a Devanagari word with a dot above vs a moon-dot",
-      "shows": "Two big signs ं and ँ on a plain card",
-      "view": "Flat, white",
-      "right": "Clean, large, no words",
-      "avoid": "Words"
+     "kind": "explain",
+     "say": {
+      "en": "Every card in देवदत्त's tray is about the arrow or about rank; every card in सिद्धार्थ's is about saving. The trays show the two cases never touch.",
+      "hi": "देवदत्त के डिब्बे का हर कार्ड तीर या पद की बात करता है; सिद्धार्थ के डिब्बे का हर कार्ड बचाने की। दोनों डिब्बे दिखा देते हैं कि दोनों तर्क कहीं मिलते नहीं।"
+     }
     },
     {
-      "n": 6,
-      "kind": "SCN",
-      "topic": "4",
-      "use": "Match: hide-and-seek in a courtyard",
-      "shows": "Children hiding behind pillars, seen from far",
-      "view": "Wide, afternoon light",
-      "right": "Silhouettes only",
-      "avoid": "Faces"
+     "kind": "explore",
+     "say": {
+      "en": "Drop a card in the wrong tray and read why it belongs on the other side.",
+      "hi": "किसी कार्ड को ग़लत डिब्बे में डालो और पढ़ो कि वह दूसरी तरफ़ क्यों जाता है।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch09-bhaasha",
+   "topic": "4",
+   "template": "bhasha",
+   "title": {
+    "en": "Said aloud, or done on the stage?",
+    "hi": "बोला गया, या मंच पर किया गया?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "mode": "groups",
+    "task": {
+     "en": "Which part of the printed play does each card belong to?",
+     "hi": "हर कार्ड छपे नाटक के किस हिस्से का है?"
+    },
+    "bins": [
+     {
+      "id": "samvad",
+      "name": {
+       "en": "संवाद (spoken)",
+       "hi": "संवाद (बोला गया)"
+      }
+     },
+     {
+      "id": "nirdesh",
+      "name": {
+       "en": "मंच-निर्देश (done)",
+       "hi": "मंच-निर्देश (किया गया)"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "k1",
+      "text": {
+       "en": "'सिद्धार्थ: किसने बताया इन्हें?'",
+       "hi": "'सिद्धार्थ: किसने बताया इन्हें?'"
+      },
+      "bin": "samvad",
+      "why": {
+       "en": "A name, a colon and a line: the actor speaks it.",
+       "hi": "नाम, कोलन और पंक्ति: कलाकार इसे बोलता है।"
+      }
+     },
+     {
+      "id": "k2",
+      "text": {
+       "en": "'(सखा उठकर आकाश की ओर देखता है।)'",
+       "hi": "'(सखा उठकर आकाश की ओर देखता है।)'"
+      },
+      "bin": "nirdesh",
+      "why": {
+       "en": "It is in brackets, so it is acted and never said.",
+       "hi": "यह कोष्ठक में है, इसलिए किया जाता है, बोला नहीं जाता।"
+      }
+     },
+     {
+      "id": "k3",
+      "text": {
+       "en": "'सखा: सोने के वक़्त नींद भी आ जाती है।'",
+       "hi": "'सखा: सोने के वक़्त नींद भी आ जाती है।'"
+      },
+      "bin": "samvad",
+      "why": {
+       "en": "सखा's answer is a spoken line.",
+       "hi": "सखा का जवाब बोली जाने वाली पंक्ति है।"
+      }
+     },
+     {
+      "id": "k4",
+      "text": {
+       "en": "'(हंस सिद्धार्थ की गोद में उड़ जाता है।)'",
+       "hi": "'(हंस सिद्धार्थ की गोद में उड़ जाता है।)'"
+      },
+      "bin": "nirdesh",
+      "why": {
+       "en": "The bird's flight is shown on the stage, not said.",
+       "hi": "पक्षी का उड़ना मंच पर दिखाया जाता है, कहा नहीं जाता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Are the bracketed notes said out loud by an actor?",
+      "hi": "कोष्ठक वाली बातें कलाकार बोलकर कहता है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No: they are done, not said",
+       "hi": "नहीं: वे की जाती हैं, कही नहीं जाती"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, the actor reads them out",
+       "hi": "हाँ, कलाकार उन्हें पढ़कर सुनाता है"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "bin:samvad",
+     "expect": "sorted:k1",
+     "say": {
+      "en": "File the line with सिद्धार्थ's name before it.",
+      "hi": "सिद्धार्थ का नाम पहले वाली पंक्ति डिब्बे में डालो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:nirdesh",
+     "expect": "sorted:k2",
+     "say": {
+      "en": "File the bracketed note about सखा looking at the sky.",
+      "hi": "सखा के आकाश देखने वाला कोष्ठक-निर्देश डालो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "'(परदा गिरता है।)' Which part of the play is this?",
+        "hi": "'(परदा गिरता है।)' नाटक का कौन सा हिस्सा है?"
+       },
+       "options": [
+        {
+         "en": "मंच-निर्देश",
+         "hi": "मंच-निर्देश"
+        },
+        {
+         "en": "संवाद",
+         "hi": "संवाद"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "यह कोष्ठक में है, इसलिए मंच-निर्देश है.",
+        "hi": "यह कोष्ठक में है, इसलिए मंच-निर्देश है."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "संवाद बोला जाता है, और यह किया जाता है.",
+         "hi": "संवाद बोला जाता है, और यह किया जाता है."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The brackets hold what the audience sees, the named lines hold what it hears. Read both and you have the whole stage in front of you.",
+      "hi": "कोष्ठक में वह है जो दर्शक देखता है, नाम वाली पंक्तियों में वह जो वह सुनता है। दोनों पढ़ लो तो पूरा मंच सामने आ जाता है।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a card in the wrong group and read why the bracket or the name decides it.",
+      "hi": "किसी कार्ड को ग़लत समूह में डालो और पढ़ो कि कोष्ठक या नाम कैसे तय करता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the play: a palace garden at dusk",
+   "shows": "A royal garden with a pond and lotus, soft evening light, birds flying home",
+   "view": "Wide 16:9",
+   "right": "Indian historic garden, no real monument copy",
+   "avoid": "People"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sequence card a: a white swan",
+   "shows": "A white swan with a small arrow-free wing, resting",
+   "view": "Side view cut-out",
+   "right": "Calm, safe image with no injury shown",
+   "avoid": "Blood"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Sequence card d: court of an ancient king",
+   "shows": "A hall with pillars and a raised seat, courtiers seen from behind",
+   "view": "Wide, warm",
+   "right": "Indian ancient style, backs only",
+   "avoid": "Faces"
+  },
+  {
+   "n": 4,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Props for the class play: simple crown and bow",
+   "shows": "A child-size paper crown and a toy bow",
+   "view": "Front cut-outs",
+   "right": "Safe toy items, no sharp arrows",
+   "avoid": "Real weapons"
+  },
+  {
+   "n": 5,
+   "kind": "DIA",
+   "topic": "3",
+   "use": "Sort lab base: a Devanagari word with a dot above vs a moon-dot",
+   "shows": "Two big signs ं and ँ on a plain card",
+   "view": "Flat, white",
+   "right": "Clean, large, no words",
+   "avoid": "Words"
+  },
+  {
+   "n": 6,
+   "kind": "SCN",
+   "topic": "4",
+   "use": "Match: hide-and-seek in a courtyard",
+   "shows": "Children hiding behind pillars, seen from far",
+   "view": "Wide, afternoon light",
+   "right": "Silhouettes only",
+   "avoid": "Faces"
+  }
+ ]
 }

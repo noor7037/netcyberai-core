@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch08",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Weight and Capacity",
+ "title": {"en": "Weight and Capacity", "hi": "भार और धारिता"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm108.pdf",
  "topics": [
   {
    "n": "8.1",
-   "title": "Weighing and reading scales",
+   "title": {"en": "Weighing and reading scales", "hi": "तौलना और काँटे पढ़ना"},
    "labs": [
     "c05-mathematics-eemm1-ch08-weigh-sugar"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "8.2",
-   "title": "Kilograms and grams: different units, same measure",
+   "title": {"en": "Kilograms and grams: different units, same measure", "hi": "किलोग्राम और ग्राम: अलग इकाइयाँ, एक ही माप"},
    "labs": [
     "c05-mathematics-eemm1-ch08-kilo-gram-match"
    ],
@@ -23,7 +23,7 @@
   },
   {
    "n": "8.3",
-   "title": "Comparing weights",
+   "title": {"en": "Comparing weights", "hi": "भार की तुलना"},
    "labs": [
     "c05-mathematics-eemm1-ch08-fruit-weights"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "n": "8.4",
-   "title": "Measuring capacity: litres and millilitres",
+   "title": {"en": "Measuring capacity: litres and millilitres", "hi": "धारिता नापना: लीटर और मिलीलीटर"},
    "labs": [
     "c05-mathematics-eemm1-ch08-pour-juice"
    ],
@@ -39,7 +39,7 @@
   },
   {
    "n": "8.5",
-   "title": "The grocery store: weights and prices",
+   "title": {"en": "The grocery store: weights and prices", "hi": "किराने की दुकान: भार और दाम"},
    "labs": [
     "c05-mathematics-eemm1-ch08-grocery-bill"
    ],
@@ -50,7 +50,7 @@
   {
    "id": "c05-mathematics-eemm1-ch08-weigh-sugar",
    "topic": "8.1",
-   "template": "measure",
+   "template": "instrument",
    "title": {
     "en": "Weigh a packet of sugar",
     "hi": "चीनी का पैकेट तौलो"
@@ -59,6 +59,8 @@
    "level": "core",
    "config": {
     "instrument": "balance",
+    "object": "sugar",
+    "value": 1000,
     "units": "g"
    },
    "steps": [
@@ -93,11 +95,11 @@
     },
     {
      "kind": "do",
-     "target": "object:weight-1000",
-     "expect": "aligned",
+     "target": "weight:*",
+     "expect": "balanced",
      "say": {
-      "en": "Tap the biggest weight, 1000 g, to put it on the right pan. Watch the beam.",
-      "hi": "सबसे बड़ा बाट, 1000 ग्राम, दाएँ पलड़े पर रखो। तराज़ू की डंडी देखो।"
+      "en": "Add weights to the right pan until the beam is level. The beam only levels when the weights weigh exactly as much as the sugar.",
+      "hi": "दाएँ पलड़े पर बाट डालो जब तक पलड़ा बराबर हो जाए। पलड़ा तभी बराबर होता है जब बाटों का वज़न चीनी के बराबर हो।"
      }
     },
     {
@@ -105,8 +107,8 @@
      "target": "read",
      "expect": "measured",
      "say": {
-      "en": "When the pointer is in the middle, tap Read.",
-      "hi": "जब सुई बीच में आ जाए तो पढ़ो पर टैप करो।"
+      "en": "Tap Read and add up the numbers printed on the weights on the pan.",
+      "hi": "पढ़ो पर टैप करो और पलड़े पर रखे बाटों पर लिखी संख्याएँ जोड़ो।"
      }
     },
     {
@@ -114,8 +116,8 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Type the weight of the sugar in grams.",
-      "hi": "चीनी का वज़न ग्राम में लिखो।"
+      "en": "Tap the mass of the sugar in grams.",
+      "hi": "चीनी का भार ग्राम में टैप करो।"
      }
     },
     {
@@ -214,7 +216,7 @@
   {
    "id": "c05-mathematics-eemm1-ch08-kilo-gram-match",
    "topic": "8.2",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Kilograms and grams",
     "hi": "किलोग्राम और ग्राम"
@@ -222,7 +224,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "w1",
@@ -342,11 +343,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:w5",
+     "expect": "matched:w5",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -401,7 +402,7 @@
   {
    "id": "c05-mathematics-eemm1-ch08-fruit-weights",
    "topic": "8.3",
-   "template": "sequence",
+   "template": "lineup",
    "title": {
     "en": "Lightest to heaviest",
     "hi": "सबसे हल्के से सबसे भारी तक"
@@ -530,7 +531,7 @@
   {
    "id": "c05-mathematics-eemm1-ch08-pour-juice",
    "topic": "8.4",
-   "template": "measure",
+   "template": "instrument",
    "title": {
     "en": "Pour and read the juice",
     "hi": "जूस डालो और पढ़ो"
@@ -539,6 +540,8 @@
    "level": "core",
    "config": {
     "instrument": "cylinder",
+    "object": "juice",
+    "value": 62,
     "units": "mL"
    },
    "steps": [
@@ -567,17 +570,17 @@
      "target": "object:juice",
      "expect": "placed",
      "say": {
-      "en": "Tap the orange juice to choose it.",
-      "hi": "संतरे के जूस पर टैप करके उसे चुनो।"
+      "en": "Tap the jug of orange juice to pour it into the cylinder.",
+      "hi": "संतरे के जूस के जग पर टैप करके उसे बेलन में डालो।"
      }
     },
     {
      "kind": "do",
-     "target": "slider:eye",
+     "target": "eye",
      "expect": "aligned",
      "say": {
-      "en": "Slide Pour to 100 to pour all the juice in. Then bring your eye level with the bottom of the curved surface of the juice.",
-      "hi": "डालो स्लाइडर 100 तक ले जाकर सारा जूस डालो। फिर अपनी आँख जूस की मुड़ी हुई सतह के सबसे निचले भाग के बराबर ऊँचाई पर लाओ।"
+      "en": "Tap the eye until it is level with the bottom of the curved surface of the juice.",
+      "hi": "आँख पर तब तक टैप करो जब तक वह जूस की मुड़ी सतह के निचले भाग के बराबर न आ जाए।"
      }
     },
     {
@@ -585,8 +588,8 @@
      "target": "read",
      "expect": "measured",
      "say": {
-      "en": "Tap Read.",
-      "hi": "पढ़ो पर टैप करो।"
+      "en": "Tap Read and find the mark at the bottom of the curve.",
+      "hi": "पढ़ो पर टैप करो और मुड़ी सतह के नीचे का निशान देखो।"
      }
     },
     {
@@ -594,8 +597,8 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Type how many millilitres of juice there are.",
-      "hi": "लिखो कि कितने मिलीलीटर जूस है।"
+      "en": "Tap how many millilitres of juice there are.",
+      "hi": "जूस कितने मिलीलीटर है, उसे टैप करो।"
      }
     },
     {
@@ -694,7 +697,7 @@
   {
    "id": "c05-mathematics-eemm1-ch08-grocery-bill",
    "topic": "8.5",
-   "template": "money",
+   "template": "bill",
    "title": {
     "en": "The grocery bill",
     "hi": "किराने का बिल"
@@ -706,29 +709,33 @@
     "items": [
      {
       "name": {
-       "en": "Rice, ₹60 for 1 kg (3 kg bought)",
-       "hi": "चावल, 1 किलो ₹60 का (3 किलो लिया)"
+       "en": "Rice",
+       "hi": "चावल"
       },
       "price": 60,
       "qty": 3
      },
      {
       "name": {
-       "en": "Sugar, ₹45 for 1 kg (2 kg bought)",
-       "hi": "चीनी, 1 किलो ₹45 की (2 किलो ली)"
+       "en": "Sugar",
+       "hi": "चीनी"
       },
       "price": 45,
       "qty": 2
      },
      {
       "name": {
-       "en": "Dal, ₹90 for 1 kg (1 kg bought)",
-       "hi": "दाल, 1 किलो ₹90 की (1 किलो ली)"
+       "en": "Dal",
+       "hi": "दाल"
       },
       "price": 90,
       "qty": 1
      }
-    ]
+    ],
+    "per": {
+     "en": "kg",
+     "hi": "किग्रा"
+    }
    },
    "steps": [
     {

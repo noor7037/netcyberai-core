@@ -3,11 +3,14 @@
   "class": 5,
   "subject_id": "hindi",
   "title": "गंगा की कहानी",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
+  "source": "https://ncert.nic.in/textbook/pdf/ehve112.pdf",
   "topics": [
     {
       "n": "1",
-      "title": "The Ganga's journey in order",
+      "title": {
+        "en": "From the ice to the sea",
+        "hi": "बर्फ़ से समुद्र तक"
+      },
       "labs": [
         "c05-hindi-ehve1-ch12-journey"
       ],
@@ -15,7 +18,10 @@
     },
     {
       "n": "2",
-      "title": "Places on the way and what happens there",
+      "title": {
+        "en": "What happens at each place",
+        "hi": "हर जगह क्या होता है"
+      },
       "labs": [
         "c05-hindi-ehve1-ch12-places"
       ],
@@ -23,7 +29,10 @@
     },
     {
       "n": "3",
-      "title": "Keeping the Ganga clean",
+      "title": {
+        "en": "Keeping the river clean",
+        "hi": "नदी को साफ़ रखना"
+      },
       "labs": [
         "c05-hindi-ehve1-ch12-clean"
       ],
@@ -34,117 +43,152 @@
     {
       "id": "c05-hindi-ehve1-ch12-journey",
       "topic": "1",
-      "template": "sequence",
+      "template": "sort-desk",
       "title": {
-        "en": "Follow the Ganga",
-        "hi": "गंगा के साथ चलो"
+        "en": "The Ganga's stops in order",
+        "hi": "गंगा के पड़ाव क्रम से"
       },
-      "minutes": 7,
+      "minutes": 6,
       "level": "core",
       "config": {
+        "mode": "order",
+        "kind": "chain",
+        "title": {
+          "en": "Put the stops of the river in order",
+          "hi": "नदी के पड़ाव क्रम में लगाओ"
+        },
+        "prompt": {
+          "en": "Pick the stop that comes next",
+          "hi": "अगला पड़ाव चुनो"
+        },
         "items": [
           {
-            "id": "gom",
+            "id": "gomukh",
             "text": {
-              "en": "Starts as a small stream at Gomukh, Gangotri",
-              "hi": "गंगोत्री के गोमुख से नन्ही धारा बनकर निकलती है"
+              "en": "Gaumukh: ice melts into a small stream",
+              "hi": "गोमुख: बर्फ़ पिघलकर नन्ही धारा बनती है"
+            },
+            "why": {
+              "en": "The glacier is the source.",
+              "hi": "हिमनद उद्गम है।"
             }
           },
           {
-            "id": "dev",
+            "id": "devprayag",
             "text": {
-              "en": "At Devprayag the Alaknanda joins her",
-              "hi": "देवप्रयाग में अलकनंदा आकर मिलती है"
+              "en": "Devprayag: the Alaknanda joins her",
+              "hi": "देवप्रयाग: अलकनंदा उससे मिलती है"
+            },
+            "why": {
+              "en": "From here she is called the Ganga.",
+              "hi": "यहीं से उसे गंगा कहते हैं।"
             }
           },
           {
-            "id": "rishi",
+            "id": "haridwar",
             "text": {
-              "en": "At Rishikesh she comes down to the plains",
-              "hi": "ऋषिकेश में मैदान में उतर आती है"
+              "en": "Haridwar: she comes down to the plains",
+              "hi": "हरिद्वार: वह मैदान में उतरती है"
+            },
+            "why": {
+              "en": "The hills end and the plains begin.",
+              "hi": "पहाड़ ख़त्म, मैदान शुरू।"
             }
           },
           {
-            "id": "hari",
+            "id": "canal",
             "text": {
-              "en": "At Haridwar the Ganga canal starts",
-              "hi": "हरिद्वार के पास से गंगानहर निकलती है"
+              "en": "The canal takes her water to the fields",
+              "hi": "नहर उसका पानी खेतों तक ले जाती है"
+            },
+            "why": {
+              "en": "The canal is dug near Haridwar.",
+              "hi": "नहर हरिद्वार के पास खोदी गई।"
             }
           },
           {
             "id": "kanpur",
             "text": {
-              "en": "She passes the factory city of Kanpur",
-              "hi": "कारखानों वाले नगर कानपुर से गुज़रती है"
+              "en": "Kanpur: factories on the bank",
+              "hi": "कानपुर: किनारे पर कारखाने"
+            },
+            "why": {
+              "en": "Cloth, leather and iron factories use her water.",
+              "hi": "कपड़े, चमड़े और लोहे के कारखाने उसका पानी लेते हैं।"
             }
           },
           {
-            "id": "prayag",
+            "id": "prayagraj",
             "text": {
-              "en": "At Prayagraj she meets the Yamuna",
-              "hi": "प्रयागराज में यमुना से मिलती है"
+              "en": "Prayagraj: the Yamuna joins her",
+              "hi": "प्रयागराज: यमुना उससे मिलती है"
+            },
+            "why": {
+              "en": "The meeting is the Sangam.",
+              "hi": "यह मिलन संगम है।"
             }
           },
           {
-            "id": "varan",
+            "id": "varanasi",
             "text": {
-              "en": "She flows by the holy city of Varanasi",
-              "hi": "पवित्र नगर वाराणसी के पास से बहती है"
+              "en": "Varanasi: the ghats on her bank",
+              "hi": "वाराणसी: किनारे पर घाट"
+            },
+            "why": {
+              "en": "Steps lead down to the water.",
+              "hi": "सीढ़ियाँ पानी तक उतरती हैं।"
             }
           },
           {
-            "id": "sea",
+            "id": "delta",
             "text": {
-              "en": "In Bengal she splits and joins the Bay of Bengal",
-              "hi": "बंगाल में दो धाराओं में बँटकर बंगाल की खाड़ी में मिलती है"
+              "en": "Bengal: she splits into a delta",
+              "hi": "बंगाल: वह डेल्टा में बँटती है"
+            },
+            "why": {
+              "en": "The branches open into the sea.",
+              "hi": "शाखाएँ समुद्र में खुलती हैं।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "item:gom",
-          "expect": "placed:gom",
-          "say": {
-            "en": "Tap the card where the Ganga is born and put it first.",
-            "hi": "वह कार्ड चुनो जहाँ गंगा का जन्म होता है और पहले स्थान पर रखो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Which river joins the Ganga at Prayagraj?",
-            "hi": "प्रयागराज में गंगा से कौन-सी नदी मिलती है?"
+            "en": "Where does a river begin: in the hills or in the sea?",
+            "hi": "नदी कहाँ से शुरू होती है: पहाड़ों से या समुद्र से?"
           },
           "options": [
             {
-              "id": "yamuna",
-              "en": "Yamuna",
-              "hi": "यमुना"
+              "id": "hills",
+              "en": "In the hills",
+              "hi": "पहाड़ों से"
             },
             {
-              "id": "kaveri",
-              "en": "Kaveri",
-              "hi": "कावेरी"
+              "id": "sea",
+              "en": "In the sea",
+              "hi": "समुद्र से"
             }
           ],
-          "answer": "yamuna"
+          "answer": "hills"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "ordered",
+          "target": "item:gomukh",
+          "expect": "next:gomukh",
           "say": {
-            "en": "Arrange the eight stops and press Check.",
-            "hi": "आठों पड़ावों को क्रम में लगाओ और जाँचो दबाओ।"
+            "en": "Tap the first stop of the river.",
+            "hi": "नदी का पहला पड़ाव टैप करो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "item:devprayag",
+          "expect": "next:devprayag",
           "say": {
-            "en": "A river's story is its path. The Ganga is born in the Himalayas, joined by other rivers, spreads over the plains, feeds cities and farms, and ends in the sea. Following the order helps us understand how a river grows.",
-            "hi": "नदी की कहानी उसका रास्ता है। गंगा हिमालय में जन्म लेती है, दूसरी नदियाँ उसमें मिलती हैं, वह मैदानों में फैलती है, नगरों और खेतों को पानी देती है और समुद्र में समा जाती है। क्रम से चलने पर समझ आता है कि नदी कैसे बड़ी होती है।"
+            "en": "Now the place where the Alaknanda joins.",
+            "hi": "अब वह जगह जहाँ अलकनंदा मिलती है।"
           }
         },
         {
@@ -152,47 +196,46 @@
           "items": [
             {
               "q": {
-                "en": "Where does the Ganga reach the plains?",
-                "hi": "गंगा मैदान में कहाँ उतरती है?"
+                "en": "Which stop comes last?",
+                "hi": "सबसे बाद में कौन-सा पड़ाव आता है?"
               },
               "options": [
                 {
-                  "en": "Rishikesh",
-                  "hi": "ऋषिकेश"
+                  "en": "The delta in Bengal",
+                  "hi": "बंगाल का डेल्टा"
                 },
                 {
-                  "en": "Varanasi",
-                  "hi": "वाराणसी"
-                },
-                {
-                  "en": "Gomukh",
-                  "hi": "गोमुख"
+                  "en": "Devprayag",
+                  "hi": "देवप्रयाग"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "At Rishikesh she leaves the hills and enters the plain.",
-                "hi": "ऋषिकेश में वह पहाड़ छोड़कर मैदान में आती है।"
+                "en": "The delta opens into the sea.",
+                "hi": "डेल्टा समुद्र में खुलता है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "Varanasi lies much further down the plains.",
-                  "hi": "वाराणसी मैदान में बहुत आगे है।"
-                },
-                {
-                  "en": "Gomukh is where she is born.",
-                  "hi": "गोमुख वह स्थान है जहाँ से वह निकलती है।"
+                  "en": "Devprayag is near the start.",
+                  "hi": "देवप्रयाग शुरुआत के पास है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "The chain runs from the ice to the sea: Gaumukh, Devprayag, the plains, the canal, the factories, the Sangam, the ghats, the delta.",
+            "hi": "सिलसिला बर्फ़ से समुद्र तक चलता है: गोमुख, देवप्रयाग, मैदान, नहर, कारखाने, संगम, घाट, डेल्टा।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Trace the Ganga on a map of India with your finger and say each stop aloud.",
-            "hi": "भारत के मानचित्र पर उँगली से गंगा का रास्ता बनाओ और हर पड़ाव ज़ोर से बोलो।"
+            "en": "Now place the rest of the stops yourself and watch the chain reach the sea.",
+            "hi": "अब बाक़ी पड़ाव ख़ुद लगाओ और सिलसिले को समुद्र तक पहुँचते देखो।"
           }
         }
       ]
@@ -205,84 +248,24 @@
         "en": "What happens where",
         "hi": "कहाँ क्या होता है"
       },
-      "minutes": 6,
+      "minutes": 5,
       "level": "core",
       "config": {
         "style": "cards",
         "pairs": [
           {
-            "id": "gomukh",
+            "id": "canal",
             "left": {
-              "en": "Gomukh",
-              "hi": "गोमुख"
+              "en": "The canal",
+              "hi": "नहर"
             },
             "right": {
-              "en": "Where the Ganga begins",
-              "hi": "जहाँ से गंगा निकलती है"
+              "en": "It carries water to the fields",
+              "hi": "यह पानी खेतों तक ले जाती है"
             },
             "why": {
-              "en": "Gomukh lies on the Gangotri glacier.",
-              "hi": "गोमुख गंगोत्री हिमनद पर है।"
-            }
-          },
-          {
-            "id": "devp",
-            "left": {
-              "en": "Devprayag",
-              "hi": "देवप्रयाग"
-            },
-            "right": {
-              "en": "Alaknanda meets the Ganga",
-              "hi": "अलकनंदा गंगा से मिलती है"
-            },
-            "why": {
-              "en": "Two rivers become one here.",
-              "hi": "यहाँ दो नदियाँ एक हो जाती हैं।"
-            }
-          },
-          {
-            "id": "rishi",
-            "left": {
-              "en": "Rishikesh",
-              "hi": "ऋषिकेश"
-            },
-            "right": {
-              "en": "The Ganga enters the plains",
-              "hi": "गंगा मैदान में उतरती है"
-            },
-            "why": {
-              "en": "She leaves the hills here.",
-              "hi": "यहाँ वह पहाड़ छोड़ती है।"
-            }
-          },
-          {
-            "id": "hari",
-            "left": {
-              "en": "Haridwar",
-              "hi": "हरिद्वार"
-            },
-            "right": {
-              "en": "The Ganga canal begins nearby",
-              "hi": "पास से गंगानहर निकलती है"
-            },
-            "why": {
-              "en": "The canal waters lakhs of acres.",
-              "hi": "नहर लाखों एकड़ भूमि सींचती है।"
-            }
-          },
-          {
-            "id": "prayag",
-            "left": {
-              "en": "Prayagraj",
-              "hi": "प्रयागराज"
-            },
-            "right": {
-              "en": "Meeting with the Yamuna",
-              "hi": "यमुना से संगम"
-            },
-            "why": {
-              "en": "Kumbh is held here too, every twelfth year.",
-              "hi": "यहाँ भी हर बारहवें वर्ष कुंभ होता है।"
+              "en": "A dug channel waters the plains.",
+              "hi": "खोदी नाली मैदान को पानी देती है।"
             }
           },
           {
@@ -292,60 +275,98 @@
               "hi": "कानपुर"
             },
             "right": {
-              "en": "A city of cloth, leather and iron mills",
-              "hi": "कपड़े, चमड़े, लोहे के कारखानों का नगर"
+              "en": "Factories of cloth, leather and iron",
+              "hi": "कपड़े, चमड़े और लोहे के कारखाने"
             },
             "why": {
-              "en": "Its factories use Ganga water.",
-              "hi": "इसके कारखाने गंगा का पानी लेते हैं।"
+              "en": "Its factories use the river's water.",
+              "hi": "इसके कारखाने नदी का पानी लेते हैं।"
+            }
+          },
+          {
+            "id": "sangam",
+            "left": {
+              "en": "The confluence",
+              "hi": "संगम"
+            },
+            "right": {
+              "en": "Two rivers meet",
+              "hi": "दो नदियाँ मिलती हैं"
+            },
+            "why": {
+              "en": "The Yamuna joins her at Prayagraj.",
+              "hi": "प्रयागराज में यमुना उससे मिलती है।"
+            }
+          },
+          {
+            "id": "ghats",
+            "left": {
+              "en": "The ghats",
+              "hi": "घाट"
+            },
+            "right": {
+              "en": "Steps down to the water",
+              "hi": "पानी तक उतरती सीढ़ियाँ"
+            },
+            "why": {
+              "en": "People bathe and pray on them.",
+              "hi": "लोग उन पर स्नान और पूजा करते हैं।"
+            }
+          },
+          {
+            "id": "delta",
+            "left": {
+              "en": "The delta",
+              "hi": "डेल्टा"
+            },
+            "right": {
+              "en": "Branches spreading into the sea",
+              "hi": "समुद्र में फैलती शाखाएँ"
+            },
+            "why": {
+              "en": "The river splits before the sea.",
+              "hi": "नदी समुद्र से पहले बँट जाती है।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "left:gomukh",
-          "expect": "matched:gomukh",
-          "say": {
-            "en": "Tap गोमुख, then tap what happens there.",
-            "hi": "गोमुख पर टैप करो, फिर वहाँ की बात चुनो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Where does the Ganga canal begin?",
-            "hi": "गंगानहर कहाँ से निकलती है?"
+            "en": "Which place gives people steps into the water?",
+            "hi": "कौन-सी जगह लोगों को पानी तक सीढ़ियाँ देती है?"
           },
           "options": [
             {
-              "id": "hari",
-              "en": "Near Haridwar",
-              "hi": "हरिद्वार के पास"
+              "id": "ghats",
+              "en": "The ghats",
+              "hi": "घाट"
             },
             {
-              "id": "sea",
-              "en": "At the sea",
-              "hi": "समुद्र पर"
+              "id": "canal",
+              "en": "The canal",
+              "hi": "नहर"
             }
           ],
-          "answer": "hari"
+          "answer": "ghats"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
+          "target": "left:ghats",
+          "expect": "matched:ghats",
           "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
+            "en": "Join the ghats to what they are.",
+            "hi": "घाट को उसकी बात से जोड़ो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "left:canal",
+          "expect": "matched:canal",
           "say": {
-            "en": "Each stop on the Ganga has a story: a birth, a meeting of rivers, a canal for farms, a fair, a factory city. The river gives water to farms, towns and factories on the way.",
-            "hi": "गंगा का हर पड़ाव एक कहानी है: जन्म, नदियों का मिलन, खेतों की नहर, मेला, कारखानों वाला नगर। नदी रास्ते भर खेतों, नगरों और कारखानों को पानी देती है।"
+            "en": "Now join the canal.",
+            "hi": "अब नहर जोड़ो।"
           }
         },
         {
@@ -353,47 +374,46 @@
           "items": [
             {
               "q": {
-                "en": "Which is the factory city on the way?",
-                "hi": "रास्ते का कारखानों वाला नगर कौन-सा है?"
+                "en": "What happens at a confluence?",
+                "hi": "संगम पर क्या होता है?"
               },
               "options": [
                 {
-                  "en": "कानपुर",
-                  "hi": "कानपुर"
+                  "en": "Two rivers meet",
+                  "hi": "दो नदियाँ मिलती हैं"
                 },
                 {
-                  "en": "गोमुख",
-                  "hi": "गोमुख"
-                },
-                {
-                  "en": "देवप्रयाग",
-                  "hi": "देवप्रयाग"
+                  "en": "Steps go down to the water",
+                  "hi": "सीढ़ियाँ पानी तक जाती हैं"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "Kanpur has cloth, leather and iron factories.",
-                "hi": "कानपुर में कपड़े, चमड़े और लोहे के कारखाने हैं।"
+                "en": "The Yamuna meets the Ganga there.",
+                "hi": "वहाँ यमुना गंगा से मिलती है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "Gomukh is a glacier where the river begins.",
-                  "hi": "गोमुख हिमनद है जहाँ नदी निकलती है।"
-                },
-                {
-                  "en": "Devprayag is where two rivers meet.",
-                  "hi": "देवप्रयाग में दो नदियाँ मिलती हैं।"
+                  "en": "Steps down to the water are ghats.",
+                  "hi": "पानी तक की सीढ़ियाँ घाट हैं।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Each place does one thing with her water: fields, factories, a second river, steps, and branches at the end.",
+            "hi": "हर जगह उसके पानी से एक काम करती है: खेत, कारखाने, दूसरी नदी, सीढ़ियाँ, और अंत में शाखाएँ।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Find out which state each of these places is in.",
-            "hi": "पता करो कि ये स्थान किन-किन राज्यों में हैं।"
+            "en": "Join the rest and say aloud what happens at each place.",
+            "hi": "बाक़ी जोड़ो और हर जगह पर क्या होता है, ज़ोर से बोलो।"
           }
         }
       ]
@@ -401,124 +421,129 @@
     {
       "id": "c05-hindi-ehve1-ch12-clean",
       "topic": "3",
-      "template": "sort",
+      "template": "bhasha",
       "title": {
-        "en": "Dirty or clean river?",
-        "hi": "गंदी या स्वच्छ नदी?"
+        "en": "Dirty or clean?",
+        "hi": "गंदा या साफ़?"
       },
-      "minutes": 5,
+      "minutes": 6,
       "level": "core",
       "config": {
+        "mode": "groups",
+        "task": {
+          "en": "Which habits dirty the river, and which keep it clean?",
+          "hi": "कौन-सी आदतें नदी को गंदा करती हैं, और कौन-सी साफ़ रखती हैं?"
+        },
         "bins": [
           {
             "id": "dirty",
-            "label": {
-              "en": "Makes the river dirty",
+            "name": {
+              "en": "Makes her dirty",
               "hi": "नदी को गंदा करता है"
             }
           },
           {
             "id": "clean",
-            "label": {
-              "en": "Keeps the river clean",
-              "hi": "नदी को स्वच्छ रखता है"
+            "name": {
+              "en": "Keeps her clean",
+              "hi": "नदी को साफ़ रखता है"
             }
           }
         ],
         "cards": [
           {
-            "id": "fac",
+            "id": "drain",
             "text": {
-              "en": "Letting untreated factory water flow in",
-              "hi": "बिना साफ़ किया कारखाने का पानी बहाना"
+              "en": "Pouring the town's drains into her",
+              "hi": "शहर के नाले उसमें गिराना"
             },
             "bin": "dirty",
             "why": {
-              "en": "Factory waste carries chemicals into the river.",
-              "hi": "कारखाने के कचरे में रसायन नदी में पहुँचते हैं।"
+              "en": "Used water without cleaning fills her with germs.",
+              "hi": "बिना सफ़ाई का पानी कीटाणु भर देता है।"
             }
           },
           {
-            "id": "drain",
+            "id": "factory",
             "text": {
-              "en": "Draining city sewage into the river",
-              "hi": "शहर का गंदा नाला नदी में छोड़ना"
+              "en": "Letting factory water out uncleaned",
+              "hi": "कारखाने का पानी बिना साफ़ किए छोड़ना"
             },
             "bin": "dirty",
             "why": {
-              "en": "Sewage fills the water with germs.",
-              "hi": "गंदे पानी से नदी में कीटाणु फैलते हैं।"
+              "en": "Chemicals from the factory reach the water.",
+              "hi": "कारखाने के रसायन पानी में पहुँचते हैं।"
             }
           },
           {
             "id": "plastic",
             "text": {
               "en": "Throwing plastic into the water",
-              "hi": "नदी में प्लास्टिक फेंकना"
+              "hi": "पानी में प्लास्टिक फेंकना"
             },
             "bin": "dirty",
             "why": {
-              "en": "Plastic does not rot and chokes the water.",
-              "hi": "प्लास्टिक सड़ता नहीं और पानी को घेर लेता है।"
+              "en": "Plastic does not rot and blocks the water.",
+              "hi": "प्लास्टिक सड़ता नहीं और पानी रोकता है।"
             }
           },
           {
             "id": "soap",
             "text": {
-              "en": "Washing clothes with soap in the river",
-              "hi": "नदी में साबुन से कपड़े धोना"
+              "en": "Washing clothes with soap in her",
+              "hi": "उसमें साबुन से कपड़े धोना"
             },
             "bin": "dirty",
             "why": {
-              "en": "Soap and detergent add chemicals to the water.",
-              "hi": "साबुन और डिटर्जेंट पानी में रसायन मिलाते हैं।"
+              "en": "Soap adds chemicals to the water.",
+              "hi": "साबुन पानी में रसायन मिलाता है।"
             }
           },
           {
-            "id": "treat",
+            "id": "plant",
             "text": {
-              "en": "Cleaning factory water before release",
-              "hi": "छोड़ने से पहले कारखाने का पानी साफ़ करना"
+              "en": "Cleaning water in a treatment plant",
+              "hi": "सफ़ाई के प्लांट में पानी साफ़ करना"
             },
             "bin": "clean",
             "why": {
-              "en": "Treated water harms the river much less.",
-              "hi": "साफ़ किया पानी नदी को कम नुकसान पहुँचाता है।"
+              "en": "Cleaned water harms her much less.",
+              "hi": "साफ़ किया पानी कम नुक़सान करता है।"
             }
           },
           {
             "id": "bin",
             "text": {
-              "en": "Putting rubbish in a dustbin",
+              "en": "Putting waste in a dustbin",
               "hi": "कचरा कूड़ेदान में डालना"
             },
             "bin": "clean",
             "why": {
-              "en": "Rubbish in a bin stays away from the river.",
-              "hi": "कूड़ेदान का कचरा नदी तक नहीं पहुँचता।"
+              "en": "Waste in a bin never reaches her.",
+              "hi": "कूड़ेदान का कचरा उस तक नहीं पहुँचता।"
             }
           },
           {
-            "id": "tree",
+            "id": "trees",
             "text": {
-              "en": "Planting trees on the banks",
-              "hi": "किनारों पर पेड़ लगाना"
+              "en": "Planting trees on the bank",
+              "hi": "किनारे पर पेड़ लगाना"
             },
             "bin": "clean",
             "why": {
-              "en": "Trees hold the soil and protect the banks.",
-              "hi": "पेड़ मिट्टी को थामकर किनारों की रक्षा करते हैं।"
+              "en": "Roots hold the soil out of the water.",
+              "hi": "जड़ें मिट्टी को पानी से बाहर रखती हैं।"
             }
           },
           {
-            "id": "flower",
+            "id": "puja",
             "text": {
-              "en": "Collecting puja waste in a separate place",
-              "hi": "पूजा का सामान अलग जगह जमा करना"
+              "en": "Collecting puja waste in one place",
+              "hi": "पूजा का सामान एक जगह जमा करना"
             },
             "bin": "clean",
             "why": {
-              "en": "It keeps waste out of the water.",
+              "en": "It keeps the waste away from the water.",
               "hi": "इससे कचरा पानी से दूर रहता है।"
             }
           }
@@ -526,48 +551,41 @@
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "card:fac",
-          "expect": "placed:fac",
-          "say": {
-            "en": "Tap the factory-water card and put it in its group.",
-            "hi": "कारखाने के पानी वाला कार्ड चुनकर उसके समूह में रखो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "Which habit keeps the river clean?",
-            "hi": "कौन-सी आदत नदी को स्वच्छ रखती है?"
+            "en": "Does a drain make the river dirty or clean?",
+            "hi": "नाला नदी को गंदा करता है या साफ़?"
           },
           "options": [
             {
-              "id": "bin",
-              "en": "Using a dustbin",
-              "hi": "कूड़ेदान का उपयोग"
+              "id": "dirty",
+              "en": "Dirty",
+              "hi": "गंदा"
             },
             {
-              "id": "plastic",
-              "en": "Throwing plastic in",
-              "hi": "प्लास्टिक फेंकना"
+              "id": "clean",
+              "en": "Clean",
+              "hi": "साफ़"
             }
           ],
-          "answer": "bin"
+          "answer": "dirty"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "sorted",
+          "target": "bin:dirty",
+          "expect": "sorted:drain",
           "say": {
-            "en": "Sort all eight cards and press Check.",
-            "hi": "आठों कार्ड छाँटो और जाँचो दबाओ।"
+            "en": "Put the card about drains in its group.",
+            "hi": "नालों वाला कार्ड उसके समूह में रखो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "bin:clean",
+          "expect": "sorted:plant",
           "say": {
-            "en": "The Ganga starts silvery in the mountains and turns muddy and dirty by the time it reaches Kashi, because of factory and city waste. But people are now working to clean it. Each of us can help by not dirtying water.",
-            "hi": "गंगा पहाड़ों में चाँदी-सी चमकती है और काशी पहुँचते-पहुँचते मटमैली और गंदी हो जाती है, क्योंकि कारखानों और शहरों का कचरा उसमें मिलता है। पर अब लोग उसे साफ़ करने में लगे हैं। हम भी पानी को गंदा न करके मदद कर सकते हैं।"
+            "en": "Now the treatment plant card.",
+            "hi": "अब सफ़ाई के प्लांट वाला कार्ड।"
           }
         },
         {
@@ -575,111 +593,50 @@
           "items": [
             {
               "q": {
-                "en": "What can you do for rivers?",
-                "hi": "तुम नदियों के लिए क्या कर सकते हो?"
+                "en": "Which of these keeps her clean?",
+                "hi": "इनमें से क्या उसे साफ़ रखता है?"
               },
               "options": [
                 {
-                  "en": "Never throw rubbish into water",
-                  "hi": "कभी कचरा पानी में न फेंकना"
+                  "en": "Putting waste in a dustbin",
+                  "hi": "कचरा कूड़ेदान में डालना"
                 },
                 {
-                  "en": "Wash clothes in the river with soap",
-                  "hi": "नदी में साबुन से कपड़े धोना"
-                },
-                {
-                  "en": "Ignore dirty water",
-                  "hi": "गंदे पानी को अनदेखा करना"
+                  "en": "Washing clothes with soap in her",
+                  "hi": "उसमें साबुन से कपड़े धोना"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "Keeping rubbish out of water is a simple way to help.",
-                "hi": "कचरा पानी से दूर रखना मदद करने का सरल तरीका है।"
+                "en": "A bin keeps waste out of the water.",
+                "hi": "कूड़ेदान कचरा पानी से बाहर रखता है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "Soap adds chemicals to the river.",
-                  "hi": "साबुन से नदी में रसायन जाते हैं।"
-                },
-                {
-                  "en": "Ignoring does not clean water.",
-                  "hi": "अनदेखा करने से पानी साफ़ नहीं होता।"
+                  "en": "Soap adds chemicals to the water.",
+                  "hi": "साबुन पानी में रसायन मिलाता है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Two piles: what puts waste into her water, and what keeps it out.",
+            "hi": "दो ढेर: जो कचरा उसके पानी में डालता है, और जो उसे बाहर रखता है।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Make a three-line slogan to keep a river or pond near you clean.",
-            "hi": "अपने पास की नदी या तालाब को साफ़ रखने का तीन पंक्तियों का नारा बनाओ।"
+            "en": "Put a card in the wrong pile and read why it refuses to stay.",
+            "hi": "कोई कार्ड ग़लत ढेर में डालो और देखो वह क्यों नहीं रुकता।"
           }
         }
       ]
     }
   ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the chapter: Gaumukh glacier source",
-      "shows": "A glacier snout with a clear stream flowing out, snow peaks behind",
-      "view": "Wide 16:9",
-      "right": "Clear, silver-blue stream, real Himalayan terrain",
-      "avoid": "People"
-    },
-    {
-      "n": 2,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sequence card dev: meeting of two rivers",
-      "shows": "Two rivers of slightly different colour joining in a valley",
-      "view": "High angle, 16:9",
-      "right": "Visible colour difference at the meeting point"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sequence card hari: evening river steps",
-      "shows": "Stone steps leading into a wide river, lamps floating, distant figures",
-      "view": "Wide, dusk",
-      "right": "Distant figures, no faces",
-      "avoid": "Faces"
-    },
-    {
-      "n": 4,
-      "kind": "MAP",
-      "topic": "1",
-      "use": "Journey map base: the Ganga plain",
-      "shows": "A relief base with the Ganga's path in a soft line, no names",
-      "view": "Top-down 16:9",
-      "right": "Correct river course, Government of India boundary",
-      "avoid": "Names"
-    },
-    {
-      "n": 5,
-      "kind": "SCN",
-      "topic": "3",
-      "use": "Sort lab: clean river vs dirty river banks",
-      "shows": "Two scenes: a sparkling river bank and a river bank with plastic",
-      "view": "Same camera angle for both",
-      "right": "Honest but not shocking",
-      "avoid": "Faces"
-    },
-    {
-      "n": 6,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Match: a factory city skyline on the river",
-      "shows": "A river with factory chimneys beyond, early morning",
-      "view": "Wide",
-      "right": "Real industrial town look, no brands",
-      "avoid": "Brand signs"
-    }
-  ]
+  "images": []
 }

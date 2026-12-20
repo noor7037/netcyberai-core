@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.evs.eeev1.ch01",
  "class": 5,
  "subject_id": "evs",
- "title": "Water — The Essence of Life",
+ "title": {"en": "Water - The Essence of Life", "hi": "पानी - जीवन का आधार"},
  "source": "https://ncert.nic.in/textbook/pdf/eeev101.pdf",
  "topics": [
   {
    "n": "1.1",
-   "title": "Sources of water: freshwater and salty water",
+   "title": {"en": "Sources of water: freshwater and salty water", "hi": "पानी के स्रोत: मीठा और खारा पानी"},
    "labs": [
     "c5-evs-eeev1-ch01-sources"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "1.2",
-   "title": "Water has different forms: solid, liquid and vapour",
+   "title": {"en": "Water has different forms: solid, liquid and vapour", "hi": "पानी के अलग-अलग रूप: ठोस, द्रव और वाष्प"},
    "labs": [
     "c5-evs-eeev1-ch01-forms"
    ],
@@ -23,7 +23,7 @@
   },
   {
    "n": "1.3",
-   "title": "Observing changes: ice melting, water boiling, water in sunlight",
+   "title": {"en": "Observing changes: ice melting, water boiling, water in sunlight", "hi": "बदलाव देखना: बर्फ़ पिघलना, पानी उबलना, धूप में पानी"},
    "labs": [
     "c5-evs-eeev1-ch01-changes"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "n": "1.4",
-   "title": "The water cycle",
+   "title": {"en": "The water cycle", "hi": "जलचक्र"},
    "labs": [
     "c5-evs-eeev1-ch01-cycle"
    ],
@@ -39,7 +39,7 @@
   },
   {
    "n": "1.5",
-   "title": "Groundwater and how it is recharged",
+   "title": {"en": "Groundwater and how it is recharged", "hi": "ज़मीन के नीचे का पानी और उसका फिर से भरना"},
    "labs": [
     "c5-evs-eeev1-ch01-ground"
    ],
@@ -47,16 +47,15 @@
   },
   {
    "n": "1.6",
-   "title": "Surface water: rivers flowing to the Bay of Bengal and the Arabian Sea",
+   "title": {"en": "Surface water: rivers flowing to the Bay of Bengal and the Arabian Sea", "hi": "ज़मीन के ऊपर का पानी: बंगाल की खाड़ी और अरब सागर तक बहती नदियाँ"},
    "labs": [
-    "c5-evs-eeev1-ch01-riversea",
-    "c5-evs-eeev1-ch01-rivermap"
+    "c5-evs-eeev1-ch01-rivers"
    ],
    "why_no_lab": null
   },
   {
    "n": "1.7",
-   "title": "Life in water and the river food chain",
+   "title": {"en": "Life in water and the river food chain", "hi": "पानी में जीवन और नदी की खाद्य श्रृंखला"},
    "labs": [
     "c5-evs-eeev1-ch01-foodchain"
    ],
@@ -67,211 +66,114 @@
   {
    "id": "c5-evs-eeev1-ch01-sources",
    "topic": "1.1",
-   "template": "sort",
+   "template": "waterjars",
    "title": {
     "en": "Fresh or salty? Find the water",
-    "hi": "मीठा या खारा? पानी की पहचान"
+    "hi": "मीठा या खारा? पानी पहचानो"
    },
    "minutes": 5,
    "level": "core",
    "config": {
-    "bins": [
-     {
-      "id": "fresh",
-      "label": {
-       "en": "Freshwater",
-       "hi": "मीठा पानी"
-      }
-     },
-     {
-      "id": "salty",
-      "label": {
-       "en": "Salty water",
-       "hi": "खारा पानी"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "river",
-      "text": {
-       "en": "River water",
-       "hi": "नदी का पानी"
-      },
-      "bin": "fresh",
-      "why": {
-       "en": "Rivers carry rainwater and melted snow, which are not salty.",
-       "hi": "नदियाँ वर्षा और पिघली बर्फ़ का पानी बहाती हैं, जो खारा नहीं होता।"
-      }
-     },
-     {
-      "id": "pond",
-      "text": {
-       "en": "Pond water",
-       "hi": "तालाब का पानी"
-      },
-      "bin": "fresh",
-      "why": {
-       "en": "A pond is filled by rain, so its water is fresh.",
-       "hi": "तालाब वर्षा से भरता है, इसलिए उसका पानी मीठा होता है।"
-      }
-     },
+    "sources": [
      {
       "id": "rain",
-      "text": {
-       "en": "Rainwater",
-       "hi": "वर्षा का जल"
+      "label": {
+       "en": "rain",
+       "hi": "बारिश"
       },
-      "bin": "fresh",
-      "why": {
-       "en": "Rain falls from clouds and has no salt in it.",
-       "hi": "वर्षा बादलों से गिरती है और उसमें नमक नहीं होता।"
-      }
-     },
-     {
-      "id": "snow",
-      "text": {
-       "en": "Melting mountain snow",
-       "hi": "पहाड़ की पिघलती बर्फ़"
-      },
-      "bin": "fresh",
-      "why": {
-       "en": "Snow is frozen rain, so its melt water is fresh.",
-       "hi": "बर्फ़ जमी हुई वर्षा है, इसलिए उसका पिघला पानी मीठा होता है।"
-      }
-     },
-     {
-      "id": "handpump",
-      "text": {
-       "en": "Handpump water",
-       "hi": "हैंडपंप का पानी"
-      },
-      "bin": "fresh",
-      "why": {
-       "en": "A handpump draws groundwater, which is freshwater stored under the soil.",
-       "hi": "हैंडपंप भूजल खींचता है, जो मिट्टी के नीचे जमा मीठा पानी है।"
-      }
-     },
-     {
-      "id": "lake",
-      "text": {
-       "en": "Wular Lake, Kashmir",
-       "hi": "वूलर झील, कश्मीर"
-      },
-      "bin": "fresh",
-      "why": {
-       "en": "Wular is one of the largest freshwater lakes in Asia.",
-       "hi": "वूलर एशिया की सबसे बड़ी मीठे पानी की झीलों में से एक है।"
-      }
+      "salty": false
      },
      {
       "id": "sea",
-      "text": {
-       "en": "Sea water",
-       "hi": "समुद्र का पानी"
+      "label": {
+       "en": "sea",
+       "hi": "समुद्र"
       },
-      "bin": "salty",
-      "why": {
-       "en": "Sea water holds a lot of dissolved salt, so we cannot drink it.",
-       "hi": "समुद्र के पानी में बहुत नमक घुला होता है, इसलिए हम उसे पी नहीं सकते।"
-      }
+      "salty": true
+     },
+     {
+      "id": "lake",
+      "label": {
+       "en": "lake",
+       "hi": "झील"
+      },
+      "salty": false
+     },
+     {
+      "id": "well",
+      "label": {
+       "en": "well",
+       "hi": "कुआँ"
+      },
+      "salty": false
+     },
+     {
+      "id": "ice",
+      "label": {
+       "en": "ice",
+       "hi": "बर्फ़"
+      },
+      "salty": false
      },
      {
       "id": "ocean",
-      "text": {
-       "en": "Ocean water",
-       "hi": "महासागर का पानी"
+      "label": {
+       "en": "ocean",
+       "hi": "महासागर"
       },
-      "bin": "salty",
-      "why": {
-       "en": "Oceans hold most of Earth's water, and it is salty.",
-       "hi": "महासागरों में पृथ्वी का अधिकांश पानी है और वह खारा है।"
-      }
-     },
-     {
-      "id": "saltpan",
-      "text": {
-       "en": "Seawater in a salt pan",
-       "hi": "नमक-क्यारी का समुद्री पानी"
-      },
-      "bin": "salty",
-      "why": {
-       "en": "Salt pans in Gujarat are filled with sea water; the Sun dries it to leave salt.",
-       "hi": "गुजरात की नमक-क्यारियों में समुद्र का पानी भरा जाता है; धूप उसे सुखाकर नमक छोड़ देती है।"
-      }
-     },
-     {
-      "id": "bay",
-      "text": {
-       "en": "Water of the Bay of Bengal",
-       "hi": "बंगाल की खाड़ी का पानी"
-      },
-      "bin": "salty",
-      "why": {
-       "en": "The Bay of Bengal is part of the sea, so its water is salty.",
-       "hi": "बंगाल की खाड़ी समुद्र का भाग है, इसलिए उसका पानी खारा है।"
-      }
+      "salty": true
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:river",
-     "expect": "correct:river",
+     "target": "card:rain",
+     "expect": "placed:rain",
      "say": {
-      "en": "Tap River water, then tap the group where it belongs.",
-      "hi": "नदी का पानी छुओ, फिर उस समूह को छुओ जहाँ वह रखा जाता है।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:sea",
-     "expect": "correct:sea",
-     "say": {
-      "en": "Now sort Sea water.",
-      "hi": "अब समुद्र का पानी छाँटो।"
+      "en": "Tap the card \"rain\", then tap the freshwater jar.",
+      "hi": "कार्ड \"बारिश\" छुओ, फिर मीठे पानी का जार छुओ।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Imagine all the water on Earth fills one big glass. How much of it is freshwater?",
-      "hi": "मान लो पृथ्वी का सारा पानी एक बड़े गिलास में भर दिया जाए। उसमें मीठा पानी कितना होगा?"
+      "en": "Before you drop the sea card: which jar will the sea go into?",
+      "hi": "समुद्र का कार्ड डालने से पहले: वह किस जार में जाएगा?"
      },
      "options": [
       {
-       "id": "tsp",
-       "en": "About one teaspoon",
-       "hi": "लगभग एक चम्मच"
+       "id": "salty",
+       "en": "The salty jar",
+       "hi": "खारे पानी का जार"
       },
       {
-       "id": "half",
-       "en": "Half the glass",
-       "hi": "आधा गिलास"
+       "id": "fresh",
+       "en": "The freshwater jar",
+       "hi": "मीठे पानी का जार"
       },
       {
-       "id": "most",
-       "en": "Almost the whole glass",
-       "hi": "लगभग पूरा गिलास"
+       "id": "none",
+       "en": "Neither, the sea is not water",
+       "hi": "किसी में नहीं, समुद्र पानी नहीं है"
       }
      ],
-     "answer": "tsp"
+     "answer": "salty"
     },
     {
      "kind": "do",
-     "target": "card:lake",
-     "expect": "sorted",
+     "target": "card:sea",
+     "expect": "placed:sea",
      "say": {
-      "en": "Sort all the other cards. Read why each one belongs.",
-      "hi": "बाक़ी सारे कार्ड छाँटो। पढ़ो कि हर कार्ड वहाँ क्यों रखा गया।"
+      "en": "Now tap \"sea\" and put it in the salty jar.",
+      "hi": "अब \"समुद्र\" छुओ और खारे जार में डालो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Most of Earth's water is in the sea and is salty. Only a very small part is freshwater, and all of us depend on it for drinking and farming. Rain, rivers, ponds, lakes, melting snow and groundwater are freshwater. Seawater is useful too: the Sun dries it in salt pans and we get salt.",
-      "hi": "पृथ्वी का अधिकांश पानी समुद्र में है और खारा है। मीठा पानी बहुत थोड़ा है और हम सब पीने और खेती के लिए उसी पर निर्भर हैं। वर्षा, नदी, तालाब, झील, पिघली बर्फ़ और भूजल मीठा पानी है। समुद्र का पानी भी काम आता है: नमक-क्यारियों में धूप उसे सुखाती है और हमें नमक मिलता है।"
+      "en": "The jar with the sea water has salt in it. Rain, lakes, wells and ice have no salt, so they are freshwater. The salt stays in the sea when water evaporates.",
+      "hi": "समुद्र के पानी वाले जार में नमक है। बारिश, झील, कुआँ और बर्फ़ में नमक नहीं, इसलिए वे मीठा पानी हैं। पानी भाप बने तो नमक समुद्र में ही रहता है।"
      }
     },
     {
@@ -279,74 +181,90 @@
      "items": [
       {
        "q": {
-        "en": "Which of these is freshwater?",
-        "hi": "इनमें से कौन-सा मीठा पानी है?"
+        "en": "How many of these six sources are salty?",
+        "hi": "इन छह स्रोतों में से कितने खारे हैं?"
        },
        "options": [
         {
-         "en": "Sea water",
-         "hi": "समुद्र का पानी"
+         "en": "2 (two)",
+         "hi": "2 (दो)"
         },
         {
-         "en": "Pond water filled by rain",
-         "hi": "बारिश से भरे तालाब का पानी"
+         "en": "1 (one)",
+         "hi": "1 (एक)"
         },
         {
-         "en": "Water in a salt pan",
-         "hi": "नमक-क्यारी का पानी"
+         "en": "4 (four)",
+         "hi": "4 (चार)"
+        },
+        {
+         "en": "6 (six)",
+         "hi": "6 (छह)"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "Rain fills ponds, and rain has no salt, so pond water is fresh.",
-        "hi": "बारिश तालाब भरती है और उसमें नमक नहीं होता, इसलिए तालाब का पानी मीठा है।"
+        "en": "The sea and the ocean are salty. The other four are freshwater.",
+        "hi": "समुद्र और महासागर खारे हैं। बाक़ी चार मीठा पानी हैं।"
        },
        "wrong": [
-        {
-         "en": "Sea water has a lot of salt in it. Oceans and seas are the salty part of Earth's water.",
-         "hi": "समुद्र के पानी में बहुत नमक है। समुद्र और महासागर पृथ्वी के खारे पानी का भाग हैं।"
-        },
         "",
         {
-         "en": "A salt pan is filled with sea water on purpose, so that the Sun can dry it and leave salt.",
-         "hi": "नमक-क्यारी में जानबूझकर समुद्र का पानी भरा जाता है ताकि धूप उसे सुखाकर नमक छोड़ दे।"
+         "en": "Two are salty, not one.",
+         "hi": "दो खारे हैं, एक नहीं।"
+        },
+        {
+         "en": "Four is the number of freshwater sources.",
+         "hi": "चार तो मीठे पानी के स्रोत हैं।"
+        },
+        {
+         "en": "Not all six: four of them are freshwater.",
+         "hi": "सारे छह नहीं: चार मीठा पानी हैं।"
         }
        ]
       },
       {
        "q": {
-        "en": "How do people get salt in the salt pans of Gujarat?",
-        "hi": "गुजरात की नमक-क्यारियों में लोगों को नमक कैसे मिलता है?"
+        "en": "Which jar does a glacier go into?",
+        "hi": "ग्लेशियर किस जार में जाएगा?"
        },
        "options": [
         {
-         "en": "The Sun dries the sea water",
-         "hi": "धूप समुद्र के पानी को सुखा देती है"
+         "en": "The salty jar",
+         "hi": "खारे पानी के जार में"
         },
         {
-         "en": "They dig salt from rivers",
-         "hi": "वे नदियों से नमक खोदते हैं"
+         "en": "Neither jar",
+         "hi": "किसी जार में नहीं"
         },
         {
-         "en": "Rain falls as salty drops",
-         "hi": "वर्षा खारी बूँदों में गिरती है"
+         "en": "Both jars",
+         "hi": "दोनों जार में"
+        },
+        {
+         "en": "The freshwater jar",
+         "hi": "मीठे पानी के जार में"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "When sea water dries in the Sun, the water goes into the air and the salt stays behind.",
-        "hi": "समुद्र का पानी धूप में सूखता है तो पानी हवा में चला जाता है और नमक पीछे रह जाता है।"
+        "en": "A glacier is frozen freshwater, so it belongs with the freshwater.",
+        "hi": "ग्लेशियर जमा हुआ मीठा पानी है, इसलिए वह मीठे पानी के साथ जाता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "River water is fresh and has almost no salt to dig out. The salt comes from sea water.",
-         "hi": "नदी का पानी मीठा होता है और उसमें निकालने लायक नमक नहीं होता। नमक समुद्र के पानी से मिलता है।"
+         "en": "Salt water is in the sea, not in the ice of a glacier.",
+         "hi": "खारा पानी समुद्र में है, ग्लेशियर की बर्फ़ में नहीं।"
         },
         {
-         "en": "Rain has no salt. Salt stays behind only when sea water dries.",
-         "hi": "वर्षा में नमक नहीं होता। नमक तभी बचता है जब समुद्र का पानी सूखता है।"
-        }
+         "en": "A glacier is water, so it does go into a jar.",
+         "hi": "ग्लेशियर पानी है, इसलिए वह जार में जाता ही है।"
+        },
+        {
+         "en": "Water cannot be in both jars at once.",
+         "hi": "पानी एक साथ दोनों जार में नहीं हो सकता।"
+        },
+        ""
        ]
       }
      ]
@@ -354,8 +272,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Ask at home: where does our drinking water come from? Is it a river, a well, a handpump or a tank? Which card is it like?",
-      "hi": "घर में पूछो: हमारा पीने का पानी कहाँ से आता है? नदी, कुआँ, हैंडपंप या टंकी से? वह किस कार्ड जैसा है?"
+      "en": "Fill both jars completely. Then find one more freshwater source at home and one salty one.",
+      "hi": "दोनों जार पूरे भरो। फिर घर में एक और मीठे पानी का स्रोत और एक खारा स्रोत ढूँढो।"
      }
     }
    ]
@@ -363,75 +281,65 @@
   {
    "id": "c5-evs-eeev1-ch01-forms",
    "topic": "1.2",
-   "template": "particles",
+   "template": "threestates",
    "title": {
     "en": "One water, three forms",
     "hi": "एक पानी, तीन रूप"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "states",
-    "substance": "water"
+    "start": "solid"
    },
    "steps": [
     {
      "kind": "do",
-     "target": "cool",
-     "expect": "state:solid",
+     "target": "heat",
+     "expect": "melted",
      "say": {
-      "en": "Press Cool and watch the water turn into ice.",
-      "hi": "\"ठंडा करो\" दबाओ और देखो कि पानी बर्फ़ बन जाता है।"
+      "en": "Press Heat once and watch the particles. What changed?",
+      "hi": "एक बार गरम करो और कणों को देखो। क्या बदला?"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Now we will give the ice some heat. What happens first?",
-      "hi": "अब हम बर्फ़ को गर्मी देंगे। सबसे पहले क्या होगा?"
+      "en": "Press Heat again. What will the water become?",
+      "hi": "फिर गरम करो। पानी क्या बनेगा?"
      },
      "options": [
       {
-       "id": "melt",
-       "en": "The ice melts into liquid water",
-       "hi": "बर्फ़ पिघलकर पानी बन जाएगी"
+       "id": "gas",
+       "en": "Vapour, a gas",
+       "hi": "वाष्प, एक गैस"
       },
       {
-       "id": "steam",
-       "en": "The ice turns straight into steam",
-       "hi": "बर्फ़ सीधे भाप बन जाएगी"
+       "id": "solid",
+       "en": "Ice again",
+       "hi": "फिर बर्फ़"
       },
       {
-       "id": "same",
-       "en": "Nothing changes",
-       "hi": "कुछ नहीं बदलेगा"
+       "id": "salt",
+       "en": "Salt",
+       "hi": "नमक"
       }
      ],
-     "answer": "melt"
+     "answer": "gas"
     },
     {
      "kind": "do",
      "target": "heat",
-     "expect": "state:liquid",
+     "expect": "boiled",
      "say": {
-      "en": "Press Heat and wait until the ice becomes liquid water.",
-      "hi": "\"गर्म करो\" दबाओ और तब तक रुको जब तक बर्फ़ पानी न बन जाए।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "heat",
-     "expect": "state:gas",
-     "say": {
-      "en": "Keep heating until the water boils and turns into vapour.",
-      "hi": "गर्म करते रहो जब तक पानी उबलकर भाप न बन जाए।"
+      "en": "Press Heat a second time and watch the particles fly apart.",
+      "hi": "दूसरी बार गरम करो और कणों को उड़ते देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Water can be a solid (ice), a liquid (water) or a gas (water vapour or steam). Cooling turns water into ice. Heat melts ice into water, and more heat turns water into vapour. The water itself does not disappear. It only changes form, and it can change back again.",
-      "hi": "पानी ठोस (बर्फ़), द्रव (पानी) या गैस (जलवाष्प या भाप) हो सकता है। ठंडा करने पर पानी बर्फ़ बन जाता है। गर्मी से बर्फ़ पिघलकर पानी बनती है और और गर्मी से पानी वाष्प बन जाता है। पानी ग़ायब नहीं होता, सिर्फ़ रूप बदलता है और फिर वापस भी बदल सकता है।"
+      "en": "The particles are the same water in all three forms. In ice they are packed tight, in water they slide over each other, and as vapour they fly apart. Heat loosens them; cooling packs them again.",
+      "hi": "तीनों रूपों में कण वही पानी हैं। बर्फ़ में वे कसे होते हैं, पानी में सरकते हैं, और वाष्प में उड़ जाते हैं। गरमी उन्हें ढीला करती है; ठंडक फिर कस देती है।"
      }
     },
     {
@@ -439,73 +347,133 @@
      "items": [
       {
        "q": {
-        "en": "What is the solid form of water?",
-        "hi": "पानी का ठोस रूप क्या है?"
+        "en": "What happens to the particles when water freezes?",
+        "hi": "पानी जमने पर कणों के साथ क्या होता है?"
        },
        "options": [
         {
-         "en": "Steam",
-         "hi": "भाप"
+         "en": "They disappear",
+         "hi": "वे गायब हो जाते हैं"
         },
         {
-         "en": "Ice",
-         "hi": "बर्फ़"
+         "en": "They pack close together",
+         "hi": "वे पास-पास कस जाते हैं"
         },
         {
-         "en": "Rain",
-         "hi": "बारिश"
+         "en": "They fly apart",
+         "hi": "वे उड़ जाते हैं"
+        },
+        {
+         "en": "They turn into salt",
+         "hi": "वे नमक बन जाते हैं"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Ice is water frozen hard, so it is the solid form.",
-        "hi": "बर्फ़ जमा हुआ कठोर पानी है, इसलिए वही ठोस रूप है।"
+        "en": "In ice the particles are packed tight, so ice keeps its shape.",
+        "hi": "बर्फ़ में कण कसे रहते हैं, इसलिए बर्फ़ अपना आकार रखती है।"
        },
        "wrong": [
         {
-         "en": "Steam is water in the form of a gas, not a solid.",
-         "hi": "भाप पानी का गैस वाला रूप है, ठोस नहीं।"
+         "en": "The particles are still there, only closer.",
+         "hi": "कण वहीं हैं, बस पास आ गए।"
         },
         "",
         {
-         "en": "Rain is liquid water falling from clouds.",
-         "hi": "बारिश बादलों से गिरता द्रव पानी है।"
+         "en": "Flying apart is vapour, the opposite of freezing.",
+         "hi": "उड़ना वाष्प है, जमने का उलटा।"
+        },
+        {
+         "en": "Freezing changes the spacing, not the stuff.",
+         "hi": "जमने से फैलाव बदलता है, पदार्थ नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "What makes water change into vapour?",
-        "hi": "पानी को वाष्प में क्या बदलता है?"
+        "en": "Which form of water takes the shape of its container?",
+        "hi": "पानी का कौन-सा रूप बर्तन का आकार लेता है?"
        },
        "options": [
         {
-         "en": "Heat",
-         "hi": "गर्मी"
+         "en": "Solid",
+         "hi": "ठोस"
         },
         {
-         "en": "Cold",
-         "hi": "ठंड"
+         "en": "Gas",
+         "hi": "गैस"
         },
         {
-         "en": "Shade",
-         "hi": "छाया"
+         "en": "All three",
+         "hi": "तीनों"
+        },
+        {
+         "en": "Liquid",
+         "hi": "द्रव"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "Heat gives water the energy to rise into the air as vapour, which is why a pan of water boils.",
-        "hi": "गर्मी पानी को ऊपर हवा में उठने की ऊर्जा देती है, इसीलिए पतीले का पानी उबलता है।"
+        "en": "Liquid water flows, so it takes the shape of its container.",
+        "hi": "द्रव पानी बहता है, इसलिए बर्तन का आकार ले लेता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Cold turns water towards ice, the opposite change.",
-         "hi": "ठंड पानी को बर्फ़ की ओर ले जाती है, यह उलटा बदलाव है।"
+         "en": "Ice keeps its own shape.",
+         "hi": "बर्फ़ अपना आकार रखती है।"
         },
         {
-         "en": "Shade is only a place with less sunlight; by itself it does not turn water into vapour.",
-         "hi": "छाया में बस कम धूप होती है; अकेले वह पानी को वाष्प नहीं बनाती।"
+         "en": "A gas spreads out and escapes an open container.",
+         "hi": "गैस फैलकर खुले बर्तन से निकल जाती है।"
+        },
+        {
+         "en": "Only one form does this.",
+         "hi": "सिर्फ़ एक रूप ऐसा करता है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Vapour touches a cold lid. What do you see?",
+        "hi": "वाष्प ठंडे ढक्कन से टकराती है। क्या दिखता है?"
+       },
+       "options": [
+        {
+         "en": "Nothing",
+         "hi": "कुछ नहीं"
+        },
+        {
+         "en": "Water drops",
+         "hi": "पानी की बूँदें"
+        },
+        {
+         "en": "Salt",
+         "hi": "नमक"
+        },
+        {
+         "en": "Ice",
+         "hi": "बर्फ़"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The cold lid cools the vapour and it condenses into drops.",
+        "hi": "ठंडा ढक्कन वाष्प को ठंडा करता है और वह जमकर बूँदें बन जाती है।"
+       },
+       "wrong": [
+        {
+         "en": "Something does appear: the drops.",
+         "hi": "कुछ दिखता है: बूँदें।"
+        },
+        "",
+        {
+         "en": "Vapour from water carries no salt.",
+         "hi": "पानी की वाष्प में नमक नहीं होता।"
+        },
+        {
+         "en": "A lid is not cold enough to freeze water.",
+         "hi": "ढक्कन इतना ठंडा नहीं कि पानी जम जाए।"
         }
        ]
       }
@@ -514,8 +482,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Slide the temperature to different values. At what temperature does water freeze, and at what temperature does it boil?",
-      "hi": "तापमान को अलग-अलग मानों पर ले जाओ। पानी किस तापमान पर जमता है और किस पर उबलता है?"
+      "en": "Cool the vapour all the way back to ice. Then heat it again and count how many presses it takes.",
+      "hi": "वाष्प को ठंडा करके बर्फ़ तक लाओ। फिर गरम करो और गिनो कितनी बार दबाना पड़ा।"
      }
     }
    ]
@@ -523,151 +491,98 @@
   {
    "id": "c5-evs-eeev1-ch01-changes",
    "topic": "1.3",
-   "template": "match",
+   "template": "changecards",
    "title": {
     "en": "What is happening to the water?",
     "hi": "पानी के साथ क्या हो रहा है?"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
-    "pairs": [
+    "scenes": [
      {
-      "id": "drops",
-      "left": {
-       "en": "Drops on the outside of a glass of ice",
-       "hi": "बर्फ़ वाले गिलास के बाहर पानी की बूँदें"
+      "id": "hand",
+      "title": {
+       "en": "ice in a warm hand",
+       "hi": "गरम हाथ में बर्फ़"
       },
-      "right": {
-       "en": "Water vapour in the air cools and turns into water",
-       "hi": "हवा की जलवाष्प ठंडी होकर पानी बन जाती है"
-      },
-      "why": {
-       "en": "The cold glass cools the air next to it. Vapour in that air turns into tiny drops of water.",
-       "hi": "ठंडा गिलास पास की हवा को ठंडा करता है। उस हवा की वाष्प छोटी बूँदों में बदल जाती है।"
-      }
+      "change": "melting"
      },
      {
-      "id": "melt",
-      "left": {
-       "en": "An ice cube left on a plate",
-       "hi": "थाली में रखा बर्फ़ का टुकड़ा"
+      "id": "cloth",
+      "title": {
+       "en": "wet cloth in the sun",
+       "hi": "धूप में गीला कपड़ा"
       },
-      "right": {
-       "en": "Solid ice melts into liquid water",
-       "hi": "ठोस बर्फ़ पिघलकर द्रव पानी बन जाती है"
-      },
-      "why": {
-       "en": "The air around is warmer than ice, so it gives heat and the ice melts.",
-       "hi": "आसपास की हवा बर्फ़ से गर्म है, वह गर्मी देती है और बर्फ़ पिघल जाती है।"
-      }
+      "change": "evaporation"
      },
      {
-      "id": "boil",
-      "left": {
-       "en": "Water boiling in a pan",
-       "hi": "पतीले में उबलता पानी"
+      "id": "glass",
+      "title": {
+       "en": "drops on a cold glass",
+       "hi": "ठंडे गिलास पर बूँदें"
       },
-      "right": {
-       "en": "Liquid water changes into vapour (steam)",
-       "hi": "द्रव पानी वाष्प (भाप) में बदलता है"
-      },
-      "why": {
-       "en": "Heat from the flame turns the water into steam that rises.",
-       "hi": "चूल्हे की गर्मी पानी को भाप बना देती है जो ऊपर उठती है।"
-      }
-     },
-     {
-      "id": "clothes",
-      "left": {
-       "en": "Wet clothes drying in the Sun",
-       "hi": "धूप में सूखते गीले कपड़े"
-      },
-      "right": {
-       "en": "Water goes into the air as invisible vapour",
-       "hi": "पानी अदृश्य वाष्प बनकर हवा में चला जाता है"
-      },
-      "why": {
-       "en": "Sunlight warms the water in the cloth and it slowly rises into the air as vapour.",
-       "hi": "धूप कपड़े के पानी को गर्म करती है और वह धीरे-धीरे वाष्प बनकर हवा में उड़ जाता है।"
-      }
+      "change": "condensation"
      },
      {
       "id": "freezer",
-      "left": {
-       "en": "Water kept in a freezer",
-       "hi": "फ़्रीज़र में रखा पानी"
+      "title": {
+       "en": "water in a freezer",
+       "hi": "फ़्रिज में पानी"
       },
-      "right": {
-       "en": "Liquid water turns into solid ice",
-       "hi": "द्रव पानी जमकर ठोस बर्फ़ बन जाता है"
-      },
-      "why": {
-       "en": "The freezer is very cold, so the water cools and freezes.",
-       "hi": "फ़्रीज़र बहुत ठंडा होता है, इसलिए पानी ठंडा होकर जम जाता है।"
-      }
+      "change": "freezing"
      }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "left:drops",
-     "expect": "matched:drops",
+     "target": "scene:cloth",
+     "expect": "opened:cloth",
      "say": {
-      "en": "Tap the drops on the glass, then tap what is happening.",
-      "hi": "काँच पर बूँदों को छुओ, फिर छुओ कि क्या हो रहा है।"
+      "en": "Tap the wet cloth and watch what happens in it.",
+      "hi": "गीले कपड़े को छुओ और देखो उसमें क्या होता है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Where do the drops on the outside of a cold glass come from?",
-      "hi": "ठंडे गिलास के बाहर की बूँदें कहाँ से आती हैं?"
+      "en": "The cloth dries. Where does its water go?",
+      "hi": "कपड़ा सूखता है। उसका पानी कहाँ जाता है?"
      },
      "options": [
       {
-       "id": "air",
-       "en": "From the water vapour in the air",
-       "hi": "हवा की जलवाष्प से"
+       "id": "up",
+       "en": "Up into the air as vapour",
+       "hi": "हवा में वाष्प बनकर"
       },
       {
-       "id": "hole",
-       "en": "From tiny holes in the glass",
-       "hi": "गिलास के छोटे छेदों से"
+       "id": "down",
+       "en": "Down into the ground",
+       "hi": "ज़मीन में नीचे"
       },
       {
-       "id": "ice",
-       "en": "They leak out of the ice",
-       "hi": "बर्फ़ से रिसकर"
+       "id": "nowhere",
+       "en": "Nowhere, it just stops being wet",
+       "hi": "कहीं नहीं, वह बस गीला नहीं रहता"
       }
      ],
-     "answer": "air"
+     "answer": "up"
     },
     {
      "kind": "do",
-     "target": "left:melt",
-     "expect": "matched:melt",
+     "target": "chip:evaporation",
+     "expect": "answered:right",
      "say": {
-      "en": "Match the melting ice cube.",
-      "hi": "पिघलते बर्फ़ के टुकड़े को जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:freezer",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest of the cards.",
-      "hi": "बाक़ी सारे कार्ड जोड़ो।"
+      "en": "Now tap the name of this change.",
+      "hi": "अब इस बदलाव का नाम छुओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Water keeps changing form around us. Ice melts into water, water boils into steam, wet clothes dry as water goes into the air, and vapour turns back into drops on a cold glass. The glass does not leak: the drops come from the air.",
-      "hi": "हमारे आसपास पानी लगातार रूप बदलता रहता है। बर्फ़ पिघलकर पानी बनती है, पानी उबलकर भाप बनता है, गीले कपड़े सूखते हैं क्योंकि पानी हवा में चला जाता है, और वाष्प ठंडे गिलास पर फिर बूँदें बन जाती है। गिलास रिसता नहीं है: बूँदें हवा से आती हैं।"
+      "en": "Drying is evaporation: heat from the sun turns the water into vapour and the vapour mixes with the air. Cooling does the opposite, and the vapour turns back into drops, as on a cold glass.",
+      "hi": "सूखना evaporation है: सूरज की गरमी पानी को वाष्प बनाती है और वाष्प हवा में मिल जाती है। ठंडक उलटा करती है, वाष्प फिर बूँदें बन जाती है, जैसे ठंडे गिलास पर।"
      }
     },
     {
@@ -675,73 +590,89 @@
      "items": [
       {
        "q": {
-        "en": "Wet clothes dry in the Sun. Where does the water go?",
-        "hi": "धूप में गीले कपड़े सूखते हैं। पानी कहाँ जाता है?"
+        "en": "Ice melts in a hand because the ice",
+        "hi": "हाथ में बर्फ़ पिघलती है क्योंकि बर्फ़"
        },
        "options": [
         {
-         "en": "It disappears for ever",
-         "hi": "वह हमेशा के लिए ग़ायब हो जाता है"
+         "en": "takes in heat from the hand",
+         "hi": "हाथ से गरमी लेती है"
         },
         {
-         "en": "It goes into the air as vapour",
-         "hi": "वह वाष्प बनकर हवा में चला जाता है"
+         "en": "gives out heat",
+         "hi": "गरमी देती है"
         },
         {
-         "en": "It goes into the cloth's threads",
-         "hi": "वह कपड़े के धागों में चला जाता है"
+         "en": "turns into salt",
+         "hi": "नमक बन जाती है"
+        },
+        {
+         "en": "loses its particles",
+         "hi": "अपने कण खो देती है"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "The Sun's heat turns the water into vapour, which mixes with the air.",
-        "hi": "सूरज की गर्मी पानी को वाष्प बना देती है, जो हवा में मिल जाती है।"
+        "en": "The hand is warmer, so heat moves into the ice and it melts.",
+        "hi": "हाथ गरम है, इसलिए गरमी बर्फ़ में जाती है और वह पिघलती है।"
        },
        "wrong": [
-        {
-         "en": "Water never disappears. It only changes form, and here it becomes vapour in the air.",
-         "hi": "पानी कभी ग़ायब नहीं होता। वह सिर्फ़ रूप बदलता है, यहाँ वह हवा में वाष्प बन जाता है।"
-        },
         "",
         {
-         "en": "If the water stayed in the threads, the cloth would still be wet.",
-         "hi": "अगर पानी धागों में ही रहता तो कपड़ा गीला ही रहता।"
+         "en": "Giving out heat would make it colder.",
+         "hi": "गरमी देने से वह और ठंडी होगी।"
+        },
+        {
+         "en": "Melting changes the form, not the stuff.",
+         "hi": "पिघलने से रूप बदलता है, पदार्थ नहीं।"
+        },
+        {
+         "en": "The particles stay, only looser.",
+         "hi": "कण रहते हैं, बस ढीले हो जाते हैं।"
         }
        ]
       },
       {
        "q": {
-        "en": "What turns water in a pan into steam?",
-        "hi": "पतीले के पानी को भाप में क्या बदलता है?"
+        "en": "A wet floor dries after mopping. Which change is it?",
+        "hi": "पोंछे के बाद गीला फ़र्श सूख जाता है। यह कौन-सा बदलाव है?"
        },
        "options": [
         {
-         "en": "Cold air",
-         "hi": "ठंडी हवा"
+         "en": "freezing",
+         "hi": "जमना"
         },
         {
-         "en": "Heat",
-         "hi": "गर्मी"
+         "en": "melting",
+         "hi": "पिघलना"
         },
         {
-         "en": "Shade",
-         "hi": "छाया"
+         "en": "evaporation",
+         "hi": "भाप बनना"
+        },
+        {
+         "en": "condensation",
+         "hi": "बूँदें बनना"
         }
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
-        "en": "Heat from the flame makes the water boil and rise as steam.",
-        "hi": "चूल्हे की गर्मी पानी को उबालकर भाप बना देती है।"
+        "en": "The water goes into the air as vapour, so it is evaporation.",
+        "hi": "पानी वाष्प बनकर हवा में जाता है, इसलिए यह evaporation है।"
        },
        "wrong": [
         {
-         "en": "Cold air cools things down, so it can make water freeze, not boil.",
-         "hi": "ठंडी हवा चीज़ों को ठंडा करती है, इसलिए वह पानी को जमा सकती है, उबाल नहीं सकती।"
+         "en": "Freezing makes ice, and a floor does not freeze.",
+         "hi": "जमने से बर्फ़ बनती है, फ़र्श जमता नहीं।"
+        },
+        {
+         "en": "Melting is solid to liquid, and the floor water is already liquid.",
+         "hi": "पिघलना ठोस से द्रव है, और फ़र्श का पानी पहले से द्रव है।"
         },
         "",
         {
-         "en": "Shade only means less sunlight. It cannot make water boil.",
-         "hi": "छाया का मतलब बस कम धूप है। उससे पानी उबल नहीं सकता।"
+         "en": "Condensation makes drops, it does not take them away.",
+         "hi": "बूँदें बनना बूँदें बनाता है, हटाता नहीं।"
         }
        ]
       }
@@ -750,8 +681,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Put some ice in a steel glass at home. Look at the outside after ten minutes. Where did the drops come from? Tell a friend.",
-      "hi": "घर पर स्टील के गिलास में बर्फ़ डालो। दस मिनट बाद बाहर देखो। बूँदें कहाँ से आईं? किसी दोस्त को बताओ।"
+      "en": "Open the other three scenes and name each change. Then look for one of them happening in your kitchen.",
+      "hi": "बाक़ी तीन दृश्य खोलो और हर बदलाव का नाम बताओ। फिर अपनी रसोई में इनमें से एक होता देखो।"
      }
     }
    ]
@@ -759,74 +690,65 @@
   {
    "id": "c5-evs-eeev1-ch01-cycle",
    "topic": "1.4",
-   "template": "earth",
+   "template": "rainloop",
    "title": {
     "en": "The water cycle",
-    "hi": "जल चक्र"
+    "hi": "पानी का चक्र"
    },
-   "minutes": 6,
+   "minutes": 7,
    "level": "core",
    "config": {
-    "mode": "water-cycle"
+    "speed": 2
    },
    "steps": [
     {
      "kind": "do",
-     "target": "layer:evaporation",
-     "expect": "revealed:evaporation",
+     "target": "play",
+     "expect": "moved:vapour",
      "say": {
-      "en": "Tap Evaporation to see how the Sun lifts water from the sea.",
-      "hi": "\"वाष्पीकरण\" छुओ और देखो कि सूरज समुद्र से पानी कैसे उठाता है।"
+      "en": "Send the drop and watch where it goes first.",
+      "hi": "बूँद भेजो और देखो वह पहले कहाँ जाती है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "High up in the sky it is cold. What happens to the water vapour there?",
-      "hi": "आसमान में ऊपर ठंड होती है। वहाँ जलवाष्प का क्या होता है?"
+      "en": "The drop is climbing as vapour. What happens to it next?",
+      "hi": "बूँद वाष्प बनकर ऊपर जा रही है। आगे क्या होगा?"
      },
      "options": [
       {
        "id": "cloud",
-       "en": "It cools into tiny drops that make clouds",
-       "hi": "वह ठंडी होकर छोटी बूँदें बनती है जिनसे बादल बनते हैं"
+       "en": "It cools and joins a cloud",
+       "hi": "वह ठंडी होकर बादल में मिलती है"
       },
       {
-       "id": "gone",
-       "en": "It disappears",
-       "hi": "वह ग़ायब हो जाती है"
+       "id": "sea",
+       "en": "It falls straight back into the sea",
+       "hi": "वह सीधे समुद्र में गिर जाती है"
       },
       {
-       "id": "salt",
-       "en": "It turns into salt",
-       "hi": "वह नमक बन जाती है"
+       "id": "ground",
+       "en": "It goes into the ground",
+       "hi": "वह ज़मीन में चली जाती है"
       }
      ],
      "answer": "cloud"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "rained",
+     "target": "toggle:cold",
+     "expect": "cold-on",
      "say": {
-      "en": "Press Play and watch the water go round once.",
-      "hi": "\"चलाओ\" दबाओ और पानी को एक चक्कर लगाते देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "layer:runoff",
-     "expect": "revealed:runoff",
-     "say": {
-      "en": "Tap Run-off to see where rainwater goes next.",
-      "hi": "\"अपवाह\" छुओ और देखो कि वर्षा का पानी आगे कहाँ जाता है।"
+      "en": "Hold a cold plate in the sky and watch the vapour.",
+      "hi": "आसमान में ठंडी प्लेट रखो और वाष्प को देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The Sun heats water in seas, rivers and lakes and it rises as vapour. High up, the vapour cools and forms clouds. The drops grow heavy and fall as rain, snow or hail. Rainwater flows into rivers and back to the sea, and the journey begins again. This never-ending movement is the water cycle.",
-      "hi": "सूरज समुद्र, नदियों और झीलों का पानी गर्म करता है और वह वाष्प बनकर ऊपर उठता है। ऊपर वाष्प ठंडी होकर बादल बनाती है। बूँदें भारी होकर वर्षा, बर्फ़ या ओले के रूप में गिरती हैं। वर्षा का पानी नदियों से बहकर फिर समुद्र में पहुँचता है और यात्रा दोबारा शुरू होती है। पानी का यह कभी न रुकने वाला चक्कर ही जल चक्र है।"
+      "en": "The sun lifts water from the sea as vapour. High up it cools, condenses into tiny drops and makes a cloud. The drops join until they are heavy, then fall as rain, and rivers carry the water back to the sea.",
+      "hi": "सूरज समुद्र से पानी को वाष्प बनाकर उठाता है। ऊपर जाकर वह ठंडी होती है, बूँदें बनकर बादल बनता है। बूँदें जुड़कर भारी होती हैं, बारिश बनकर गिरती हैं, और नदियाँ पानी वापस समुद्र तक ले जाती हैं।"
      }
     },
     {
@@ -834,74 +756,90 @@
      "items": [
       {
        "q": {
-        "en": "What starts the water cycle?",
-        "hi": "जल चक्र को कौन शुरू करता है?"
+        "en": "What makes water leave the sea as vapour?",
+        "hi": "समुद्र से पानी वाष्प बनकर क्यों निकलता है?"
        },
        "options": [
         {
-         "en": "Heat from the Sun",
-         "hi": "सूरज की गर्मी"
+         "en": "Fish swimming",
+         "hi": "मछलियों का तैरना"
         },
         {
-         "en": "The Moon",
-         "hi": "चाँद"
+         "en": "Heat from the sun",
+         "hi": "सूरज की गरमी"
         },
         {
-         "en": "Wind in the desert",
-         "hi": "रेगिस्तान की हवा"
+         "en": "Salt in the sea",
+         "hi": "समुद्र का नमक"
+        },
+        {
+         "en": "The wind alone",
+         "hi": "सिर्फ़ हवा"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "The Sun's heat makes water evaporate, and that is where the cycle begins.",
-        "hi": "सूरज की गर्मी से पानी वाष्प बनता है, यहीं से चक्र शुरू होता है।"
+        "en": "The sun heats the surface water, and it turns into vapour.",
+        "hi": "सूरज सतह का पानी गरम करता है, और वह वाष्प बन जाता है।"
        },
        "wrong": [
+        {
+         "en": "Fish do not heat the sea.",
+         "hi": "मछलियाँ समुद्र को गरम नहीं करतीं।"
+        },
         "",
         {
-         "en": "The Moon does not give the heat that lifts water into the air.",
-         "hi": "चाँद वह गर्मी नहीं देता जो पानी को हवा में उठाती है।"
+         "en": "Salt is left behind when water evaporates.",
+         "hi": "पानी भाप बने तो नमक पीछे रह जाता है।"
         },
         {
-         "en": "Wind can move clouds, but it does not heat the water to make vapour.",
-         "hi": "हवा बादलों को चला सकती है, पर वाष्प बनाने के लिए पानी को गर्म नहीं करती।"
+         "en": "Wind carries vapour; the heat comes from the sun.",
+         "hi": "हवा वाष्प ले जाती है; गरमी सूरज से आती है।"
         }
        ]
       },
       {
        "q": {
-        "en": "Clouds are made of...",
-        "hi": "बादल किससे बने होते हैं?"
+        "en": "Why does rain fall from a cloud?",
+        "hi": "बादल से बारिश क्यों गिरती है?"
        },
        "options": [
         {
-         "en": "Smoke",
-         "hi": "धुएँ से"
+         "en": "The cloud gets tired",
+         "hi": "बादल थक जाता है"
         },
         {
-         "en": "Tiny drops of water",
-         "hi": "पानी की छोटी बूँदों से"
+         "en": "The sun pushes the rain down",
+         "hi": "सूरज बारिश को नीचे धकेलता है"
         },
         {
-         "en": "Cotton",
-         "hi": "रूई से"
+         "en": "Wind turns into water",
+         "hi": "हवा पानी बन जाती है"
+        },
+        {
+         "en": "Tiny drops join into drops too heavy to float",
+         "hi": "छोटी बूँदें जुड़कर इतनी भारी हो जाती हैं कि तैर नहीं सकतीं"
         }
        ],
-       "answer": 1,
+       "answer": 3,
        "why": {
-        "en": "Vapour cools high up and turns into tiny water drops. Millions of them together form a cloud.",
-        "hi": "ऊपर वाष्प ठंडी होकर पानी की छोटी बूँदें बन जाती है। लाखों बूँदें मिलकर बादल बनाती हैं।"
+        "en": "When the drops join they become heavy, and heavy drops fall.",
+        "hi": "बूँदें जुड़कर भारी होती हैं, और भारी बूँदें गिरती हैं।"
        },
        "wrong": [
         {
-         "en": "Smoke comes from burning. Clouds come from cooled water vapour.",
-         "hi": "धुआँ जलने से बनता है। बादल ठंडी हुई जलवाष्प से बनते हैं।"
+         "en": "A cloud is not alive, so it cannot get tired.",
+         "hi": "बादल जीवित नहीं है, थक नहीं सकता।"
         },
-        "",
         {
-         "en": "Clouds look soft like cotton, but they are only drops of water floating in the air.",
-         "hi": "बादल रूई जैसे मुलायम दिखते हैं, पर वे हवा में तैरती पानी की बूँदें ही हैं।"
-        }
+         "en": "The sun gives heat, which lifts water up.",
+         "hi": "सूरज गरमी देता है, जो पानी ऊपर उठाती है।"
+        },
+        {
+         "en": "Wind moves air; it does not become water.",
+         "hi": "हवा हवा को चलाती है; वह पानी नहीं बनती।"
+        },
+        ""
        ]
       }
      ]
@@ -909,8 +847,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Slide the Sun's heat to a lower value and play again. How does the water cycle change when it is cooler?",
-      "hi": "सूरज की गर्मी का स्लाइडर कम करके फिर चलाओ। ठंड होने पर जल चक्र कैसे बदलता है?"
+      "en": "Turn the sun to 3 and then to 1. Watch how the whole loop speeds up and slows down.",
+      "hi": "सूरज 3 पर करो, फिर 1 पर। देखो पूरा चक्र कैसे तेज़ और धीमा होता है।"
      }
     }
    ]
@@ -918,74 +856,66 @@
   {
    "id": "c5-evs-eeev1-ch01-ground",
    "topic": "1.5",
-   "template": "earth",
+   "template": "soakpit",
    "title": {
     "en": "Where does the rain go?",
-    "hi": "बारिश का पानी कहाँ जाता है?"
+    "hi": "बारिश कहाँ जाती है?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "groundwater"
+    "paved": false,
+    "start": 0.45
    },
    "steps": [
     {
      "kind": "do",
-     "target": "layer:aquifer",
-     "expect": "revealed:aquifer",
+     "target": "rain",
+     "expect": "soaked",
      "say": {
-      "en": "Tap the sandy layer under the soil. This is the aquifer, where water is stored.",
-      "hi": "मिट्टी के नीचे की रेतीली परत छुओ। यह जलभृत है, जहाँ पानी जमा रहता है।"
+      "en": "Make it rain on the open soil and watch the water table.",
+      "hi": "खुली मिट्टी पर बारिश कराओ और water table देखो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "If the ground is covered with concrete and roads, will more or less rain soak into the ground?",
-      "hi": "अगर ज़मीन कंक्रीट और सड़कों से ढकी हो, तो ज़मीन में ज़्यादा बारिश समाएगी या कम?"
+      "en": "Now pave the yard. What will the same rain do?",
+      "hi": "अब आँगन पक्का करो। वही बारिश क्या करेगी?"
      },
      "options": [
       {
-       "id": "less",
-       "en": "Less rain soaks in",
-       "hi": "कम बारिश समाएगी"
+       "id": "run",
+       "en": "Run off the surface instead of soaking down",
+       "hi": "सोखने की जगह सतह से बह जाएगी"
       },
       {
-       "id": "more",
-       "en": "More rain soaks in",
-       "hi": "ज़्यादा बारिश समाएगी"
+       "id": "soak",
+       "en": "Soak in faster than before",
+       "hi": "पहले से तेज़ सोखेगी"
       },
       {
        "id": "same",
-       "en": "The same",
-       "hi": "उतनी ही"
+       "en": "Nothing different at all",
+       "hi": "कुछ भी अलग नहीं"
       }
      ],
-     "answer": "less"
+     "answer": "run"
     },
     {
      "kind": "do",
-     "target": "play",
-     "expect": "rained",
+     "target": "toggle:pave",
+     "expect": "paved",
      "say": {
-      "en": "Switch on Concrete and roads, then press Let one year pass. Watch the water table.",
-      "hi": "\"कंक्रीट और सड़कें\" चालू करो, फिर \"एक साल बीतने दो\" दबाओ। जल स्तर को देखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "rained",
-     "say": {
-      "en": "Now switch Concrete off, switch on Rainwater harvesting and let one more year pass.",
-      "hi": "अब कंक्रीट बंद करो, \"वर्षा जल संचयन\" चालू करो और एक और साल बीतने दो।"
+      "en": "Pave the yard, then rain again and compare.",
+      "hi": "आँगन पक्का करो, फिर बारिश कराओ और तुलना करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Some rainwater soaks through soil and rock and is stored underground as groundwater. We take it out with wells, handpumps and borewells. Concrete and paved roads stop rain from soaking in, so the groundwater is not refilled. Open ground, soak pits, ponds and trees help rainwater go back underground.",
-      "hi": "बारिश का कुछ पानी मिट्टी और चट्टानों से रिसकर ज़मीन के नीचे भूजल के रूप में जमा हो जाता है। हम उसे कुओं, हैंडपंपों और बोरवेल से निकालते हैं। कंक्रीट और पक्की सड़कें बारिश को रिसने नहीं देतीं, इसलिए भूजल दोबारा नहीं भरता। खुली ज़मीन, सोख्ता गड्ढे, तालाब और पेड़ पानी को वापस ज़मीन में पहुँचाते हैं।"
+      "en": "With open soil the rain sinks through the gaps and the water table rises, so the well fills. Paving seals the ground, so the water runs off to the drain and the table stops rising. That is why trees and open soil matter for groundwater.",
+      "hi": "खुली मिट्टी में बारिश खाली जगहों से नीचे जाती है और water table ऊपर आता है, इसलिए कुआँ भरता है। पक्की ज़मीन ज़मीन को बंद कर देती है, इसलिए पानी नाले में बह जाता है और table नहीं बढ़ता। इसीलिए पेड़ और खुली मिट्टी groundwater के लिए ज़रूरी हैं।"
      }
     },
     {
@@ -993,73 +923,133 @@
      "items": [
       {
        "q": {
-        "en": "Which of these helps to refill groundwater?",
-        "hi": "इनमें से कौन भूजल को दोबारा भरने में मदद करता है?"
+        "en": "What is groundwater?",
+        "hi": "groundwater क्या है?"
        },
        "options": [
         {
-         "en": "A concrete road",
-         "hi": "कंक्रीट की सड़क"
+         "en": "Water that has soaked into the ground",
+         "hi": "ज़मीन में सोखा हुआ पानी"
         },
         {
-         "en": "A green lawn or soak pit",
-         "hi": "हरा लॉन या सोख्ता गड्ढा"
+         "en": "Water in a river",
+         "hi": "नदी का पानी"
         },
         {
-         "en": "A paved yard",
-         "hi": "पक्का आँगन"
+         "en": "Water in a cloud",
+         "hi": "बादल का पानी"
+        },
+        {
+         "en": "Water in a bottle",
+         "hi": "बोतल का पानी"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
-        "en": "Open soil lets rainwater soak in and reach the groundwater.",
-        "hi": "खुली मिट्टी बारिश के पानी को सोखकर भूजल तक पहुँचने देती है।"
+        "en": "Rain soaks down and fills the spaces in the soil, and that is groundwater.",
+        "hi": "बारिश नीचे सोखकर मिट्टी की खाली जगहें भर देती है, वही groundwater है।"
        },
        "wrong": [
-        {
-         "en": "Concrete blocks the water, so it runs off instead of soaking in.",
-         "hi": "कंक्रीट पानी को रोक देता है, इसलिए वह रिसने की जगह बह जाता है।"
-        },
         "",
         {
-         "en": "A paved yard is covered with hard stone or cement, so rain cannot go into the ground.",
-         "hi": "पक्का आँगन पत्थर या सीमेंट से ढका होता है, इसलिए बारिश ज़मीन में नहीं जा पाती।"
+         "en": "River water flows on the surface.",
+         "hi": "नदी का पानी सतह पर बहता है।"
+        },
+        {
+         "en": "Cloud water is vapour and drops in the air.",
+         "hi": "बादल का पानी हवा में वाष्प और बूँदें है।"
+        },
+        {
+         "en": "Bottle water is water we stored, not groundwater.",
+         "hi": "बोतल का पानी हमारा रखा पानी है, groundwater नहीं।"
         }
        ]
       },
       {
        "q": {
-        "en": "What is water stored deep underground called?",
-        "hi": "ज़मीन के नीचे गहराई में जमा पानी क्या कहलाता है?"
+        "en": "The well water in this lab sits at the same level as",
+        "hi": "इस लैब में कुएँ का पानी किसके बराबर स्तर पर है?"
        },
        "options": [
         {
-         "en": "Groundwater",
-         "hi": "भूजल"
+         "en": "the bottom of the well",
+         "hi": "कुएँ का तल"
         },
         {
-         "en": "Rainwater",
-         "hi": "वर्षा जल"
+         "en": "the tree",
+         "hi": "पेड़"
         },
         {
-         "en": "Vapour",
-         "hi": "वाष्प"
+         "en": "the water table",
+         "hi": "water table (पानी की सतह)"
+        },
+        {
+         "en": "the top of the soil",
+         "hi": "मिट्टी की ऊपरी सतह"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Water stored underground in soil and rock is groundwater.",
-        "hi": "मिट्टी और चट्टानों में ज़मीन के नीचे जमा पानी भूजल है।"
+        "en": "The well is open to the groundwater, so its water settles at the water table.",
+        "hi": "कुआँ groundwater से जुड़ा है, इसलिए उसका पानी water table पर आ जाता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Rainwater is water while it is falling or collected from rain, not the water stored below the ground.",
-         "hi": "वर्षा जल वह है जो गिर रहा हो या बारिश से इकट्ठा किया गया हो, ज़मीन के नीचे जमा पानी नहीं।"
+         "en": "The bottom of the well is lower than the water level.",
+         "hi": "कुएँ का तल पानी के स्तर से नीचे है।"
         },
         {
-         "en": "Vapour is water as a gas in the air.",
-         "hi": "वाष्प हवा में गैस के रूप में पानी है।"
+         "en": "The tree is above the ground, not a water level.",
+         "hi": "पेड़ ज़मीन के ऊपर है, पानी का स्तर नहीं।"
+        },
+        "",
+        {
+         "en": "The soil top is far above the water.",
+         "hi": "मिट्टी की ऊपरी सतह पानी से बहुत ऊपर है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which ground lets the most rain reach the groundwater?",
+        "hi": "कौन-सी ज़मीन सबसे ज़्यादा बारिश groundwater तक पहुँचाती है?"
+       },
+       "options": [
+        {
+         "en": "A tar road",
+         "hi": "तारकोल की सड़क"
+        },
+        {
+         "en": "A stone floor",
+         "hi": "पत्थर का फ़र्श"
+        },
+        {
+         "en": "Open soil with trees",
+         "hi": "पेड़ों वाली खुली मिट्टी"
+        },
+        {
+         "en": "A concrete yard",
+         "hi": "कंक्रीट का आँगन"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Open soil and roots let the water sink in.",
+        "hi": "खुली मिट्टी और जड़ें पानी को नीचे जाने देती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "A tar road is sealed.",
+         "hi": "तारकोल की सड़क बंद होती है।"
+        },
+        {
+         "en": "A stone floor is sealed too.",
+         "hi": "पत्थर का फ़र्श भी बंद होता है।"
+        },
+        "",
+        {
+         "en": "Concrete sends the rain to the drain.",
+         "hi": "कंक्रीट बारिश को नाले में भेज देती है।"
         }
        ]
       }
@@ -1068,361 +1058,107 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Raise the pumping and keep the rain low. What happens to the well after a few years? What can people do to save it?",
-      "hi": "पंपिंग बढ़ाओ और वर्षा कम रखो। कुछ सालों बाद कुएँ का क्या होता है? लोग उसे बचाने के लिए क्या कर सकते हैं?"
+      "en": "Fill the water table to the top, then pave the yard and try to fill it again.",
+      "hi": "water table को ऊपर तक भरो, फिर आँगन पक्का करके दोबारा भरने की कोशिश करो।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch01-riversea",
+   "id": "c5-evs-eeev1-ch01-rivers",
    "topic": "1.6",
-   "template": "sort",
+   "template": "twoseas",
    "title": {
     "en": "Where does each river end?",
-    "hi": "हर नदी कहाँ जाकर मिलती है?"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "bins": [
-     {
-      "id": "bay",
-      "label": {
-       "en": "Flows to Bay of Bengal",
-       "hi": "बंगाल की खाड़ी में जाती है"
-      }
-     },
-     {
-      "id": "arab",
-      "label": {
-       "en": "Flows to Arabian Sea",
-       "hi": "अरब सागर में जाती है"
-      }
-     },
-     {
-      "id": "none",
-      "label": {
-       "en": "Does not reach a sea",
-       "hi": "समुद्र तक नहीं पहुँचती"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "ganga",
-      "text": {
-       "en": "Ganga",
-       "hi": "गंगा"
-      },
-      "bin": "bay",
-      "why": {
-       "en": "The Ganga flows east and joins the Bay of Bengal.",
-       "hi": "गंगा पूर्व की ओर बहकर बंगाल की खाड़ी में मिलती है।"
-      }
-     },
-     {
-      "id": "godavari",
-      "text": {
-       "en": "Godavari",
-       "hi": "गोदावरी"
-      },
-      "bin": "bay",
-      "why": {
-       "en": "The Godavari starts in the Western Ghats and flows east to the Bay of Bengal.",
-       "hi": "गोदावरी पश्चिमी घाट से निकलकर पूर्व में बंगाल की खाड़ी तक जाती है।"
-      }
-     },
-     {
-      "id": "krishna",
-      "text": {
-       "en": "Krishna",
-       "hi": "कृष्णा"
-      },
-      "bin": "bay",
-      "why": {
-       "en": "The Krishna flows east across the peninsula into the Bay of Bengal.",
-       "hi": "कृष्णा प्रायद्वीप को पार करके पूर्व में बंगाल की खाड़ी में जाती है।"
-      }
-     },
-     {
-      "id": "kaveri",
-      "text": {
-       "en": "Kaveri",
-       "hi": "कावेरी"
-      },
-      "bin": "bay",
-      "why": {
-       "en": "The Kaveri flows south-east and ends in the Bay of Bengal.",
-       "hi": "कावेरी दक्षिण-पूर्व में बहकर बंगाल की खाड़ी में मिलती है।"
-      }
-     },
-     {
-      "id": "narmada",
-      "text": {
-       "en": "Narmada",
-       "hi": "नर्मदा"
-      },
-      "bin": "arab",
-      "why": {
-       "en": "The Narmada flows west and joins the Arabian Sea.",
-       "hi": "नर्मदा पश्चिम की ओर बहकर अरब सागर में मिलती है।"
-      }
-     },
-     {
-      "id": "tapi",
-      "text": {
-       "en": "Tapi",
-       "hi": "तापी"
-      },
-      "bin": "arab",
-      "why": {
-       "en": "The Tapi flows west and joins the Arabian Sea.",
-       "hi": "तापी पश्चिम की ओर बहकर अरब सागर में मिलती है।"
-      }
-     },
-     {
-      "id": "mahi",
-      "text": {
-       "en": "Mahi",
-       "hi": "माही"
-      },
-      "bin": "arab",
-      "why": {
-       "en": "The Mahi flows west and falls into the Arabian Sea.",
-       "hi": "माही पश्चिम में बहकर अरब सागर में गिरती है।"
-      }
-     },
-     {
-      "id": "luni",
-      "text": {
-       "en": "Luni",
-       "hi": "लूनी"
-      },
-      "bin": "none",
-      "why": {
-       "en": "The Luni starts in the Aravalli Range and ends in the marshy Rann of Kutch, not in a sea.",
-       "hi": "लूनी अरावली से निकलकर कच्छ के दलदली रण में समाप्त होती है, किसी समुद्र में नहीं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "card:ganga",
-     "expect": "correct:ganga",
-     "say": {
-      "en": "Tap Ganga and put it with the sea it meets.",
-      "hi": "गंगा को छुओ और उसे उस समुद्र के साथ रखो जिसमें वह मिलती है।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Most rivers start high in the mountains. In which direction does their water flow?",
-      "hi": "अधिकतर नदियाँ ऊँचे पहाड़ों से शुरू होती हैं। उनका पानी किस ओर बहता है?"
-     },
-     "options": [
-      {
-       "id": "down",
-       "en": "Downhill, towards lower land",
-       "hi": "ढलान की ओर, नीची भूमि की तरफ़"
-      },
-      {
-       "id": "up",
-       "en": "Uphill, towards the peaks",
-       "hi": "चढ़ाई की ओर, चोटियों की तरफ़"
-      },
-      {
-       "id": "flat",
-       "en": "It does not flow",
-       "hi": "वह बहता नहीं"
-      }
-     ],
-     "answer": "down"
-    },
-    {
-     "kind": "do",
-     "target": "card:narmada",
-     "expect": "correct:narmada",
-     "say": {
-      "en": "Now put Narmada in its group.",
-      "hi": "अब नर्मदा को उसके समूह में रखो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "card:luni",
-     "expect": "sorted",
-     "say": {
-      "en": "Sort the rest. Luni is special, so read its card carefully.",
-      "hi": "बाक़ी नदियाँ छाँटो। लूनी ख़ास है, इसलिए उसका कार्ड ध्यान से पढ़ो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "Water always flows downhill, so rivers follow the shape of the land. Rivers that flow east, like the Ganga, Godavari, Krishna and Kaveri, reach the Bay of Bengal. The Narmada, Tapi and Mahi flow west to the Arabian Sea. The Luni is the only major Indian river that ends in marshy land and does not reach a sea.",
-      "hi": "पानी हमेशा ढलान की ओर बहता है, इसलिए नदियाँ ज़मीन की बनावट के साथ चलती हैं। पूर्व की ओर बहने वाली नदियाँ, जैसे गंगा, गोदावरी, कृष्णा और कावेरी, बंगाल की खाड़ी में जाती हैं। नर्मदा, तापी और माही पश्चिम में अरब सागर तक जाती हैं। लूनी भारत की अकेली बड़ी नदी है जो दलदली ज़मीन में ख़त्म हो जाती है और समुद्र तक नहीं पहुँचती।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "The Godavari flows east. Which sea does it join?",
-        "hi": "गोदावरी पूर्व की ओर बहती है। वह किस समुद्र में मिलती है?"
-       },
-       "options": [
-        {
-         "en": "Arabian Sea",
-         "hi": "अरब सागर"
-        },
-        {
-         "en": "Bay of Bengal",
-         "hi": "बंगाल की खाड़ी"
-        },
-        {
-         "en": "Indian Ocean only",
-         "hi": "केवल हिंद महासागर"
-        }
-       ],
-       "answer": 1,
-       "why": {
-        "en": "East-flowing peninsular rivers meet the Bay of Bengal on India's east coast.",
-        "hi": "पूर्व की ओर बहने वाली प्रायद्वीपीय नदियाँ भारत के पूर्वी तट पर बंगाल की खाड़ी में मिलती हैं।"
-       },
-       "wrong": [
-        {
-         "en": "The Arabian Sea is on the west coast. Rivers that flow west, like the Narmada, reach it.",
-         "hi": "अरब सागर पश्चिमी तट पर है। पश्चिम की ओर बहने वाली नदियाँ, जैसे नर्मदा, उस तक जाती हैं।"
-        },
-        "",
-        {
-         "en": "The Bay of Bengal is a part of the Indian Ocean, and the Godavari ends in that bay. Only naming the ocean is not precise enough.",
-         "hi": "बंगाल की खाड़ी हिंद महासागर का भाग है और गोदावरी उसी खाड़ी में मिलती है। सिर्फ़ महासागर का नाम लेना पर्याप्त सटीक नहीं है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Which river ends in marshy land and does not reach the sea?",
-        "hi": "कौन-सी नदी दलदली ज़मीन में ख़त्म हो जाती है और समुद्र तक नहीं पहुँचती?"
-       },
-       "options": [
-        {
-         "en": "Luni",
-         "hi": "लूनी"
-        },
-        {
-         "en": "Narmada",
-         "hi": "नर्मदा"
-        },
-        {
-         "en": "Ganga",
-         "hi": "गंगा"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "The Luni ends in the marshy Rann of Kutch in Gujarat.",
-        "hi": "लूनी गुजरात के दलदली कच्छ के रण में ख़त्म हो जाती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "The Narmada flows on to the Arabian Sea.",
-         "hi": "नर्मदा आगे जाकर अरब सागर में मिलती है।"
-        },
-        {
-         "en": "The Ganga reaches the Bay of Bengal.",
-         "hi": "गंगा बंगाल की खाड़ी तक पहुँचती है।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Find a stream or drain near your home after rain. Which way does the water flow? Is the land sloping that way?",
-      "hi": "बारिश के बाद घर के पास कोई नाली या धारा देखो। पानी किस ओर बहता है? क्या ज़मीन उसी ओर ढलान वाली है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch01-rivermap",
-   "topic": "1.6",
-   "template": "map",
-   "title": {
-    "en": "Follow the rivers on the map",
-    "hi": "नक़्शे पर नदियों के साथ चलो"
+    "hi": "हर नदी कहाँ मिलती है?"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "base": "india",
-    "layers": [
-     "rivers",
-     "mountains"
+    "rivers": [
+     {
+      "id": "godavari",
+      "label": {
+       "en": "Godavari",
+       "hi": "गोदावरी"
+      },
+      "side": "east"
+     },
+     {
+      "id": "krishna",
+      "label": {
+       "en": "Krishna",
+       "hi": "कृष्णा"
+      },
+      "side": "east"
+     },
+     {
+      "id": "narmada",
+      "label": {
+       "en": "Narmada",
+       "hi": "नर्मदा"
+      },
+      "side": "west"
+     },
+     {
+      "id": "tapi",
+      "label": {
+       "en": "Tapi",
+       "hi": "तापी"
+      },
+      "side": "west"
+     }
     ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "layer:mountains",
-     "expect": "layer:mountains",
+     "target": "river:narmada",
+     "expect": "picked:narmada",
      "say": {
-      "en": "Switch on Mountains. Look at where the big rivers begin.",
-      "hi": "\"पर्वत\" की परत चालू करो। देखो कि बड़ी नदियाँ कहाँ से शुरू होती हैं।"
+      "en": "Tap the Narmada on the map. Look which side of the hills it starts on.",
+      "hi": "नक्शे पर नर्मदा छुओ। देखो वह पहाड़ियों के किस तरफ़ से शुरू होती है।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which way will the Godavari flow: towards the east coast or the west coast?",
-      "hi": "गोदावरी किस ओर बहेगी: पूर्वी तट की ओर या पश्चिमी तट की ओर?"
+      "en": "Which sea will the Narmada reach?",
+      "hi": "नर्मदा किस समुद्र तक पहुँचेगी?"
      },
      "options": [
       {
-       "id": "east",
-       "en": "Towards the east coast",
-       "hi": "पूर्वी तट की ओर"
+       "id": "west",
+       "en": "The Arabian Sea",
+       "hi": "अरब सागर"
       },
       {
-       "id": "west",
-       "en": "Towards the west coast",
-       "hi": "पश्चिमी तट की ओर"
+       "id": "east",
+       "en": "The Bay of Bengal",
+       "hi": "बंगाल की खाड़ी"
+      },
+      {
+       "id": "none",
+       "en": "Neither sea",
+       "hi": "कोई समुद्र नहीं"
       }
      ],
-     "answer": "east"
+     "answer": "west"
     },
     {
      "kind": "do",
-     "target": "place:godavari",
-     "expect": "located:godavari",
+     "target": "sea:west",
+     "expect": "correct:narmada",
      "say": {
-      "en": "Tap the Godavari on the map and follow it from its start to the sea.",
-      "hi": "नक़्शे पर गोदावरी को छुओ और उसके शुरू से समुद्र तक चलो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "place:narmada",
-     "expect": "located:narmada",
-     "say": {
-      "en": "Now tap the Narmada. Which way does it flow?",
-      "hi": "अब नर्मदा को छुओ। वह किस ओर बहती है?"
+      "en": "Tap the sea it reaches.",
+      "hi": "वह समुद्र छुओ जहाँ वह पहुँचती है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "On the map you can see that the big rivers begin in high places: the Ganga in the Himalaya, and the Godavari in the Western Ghats. They flow downhill to the sea. The Godavari flows east to the Bay of Bengal, while the Narmada flows west to the Arabian Sea.",
-      "hi": "नक़्शे में दिखता है कि बड़ी नदियाँ ऊँचे स्थानों से शुरू होती हैं: गंगा हिमालय से और गोदावरी पश्चिमी घाट से। वे ढलान पर बहकर समुद्र तक जाती हैं। गोदावरी पूर्व में बंगाल की खाड़ी में जाती है, जबकि नर्मदा पश्चिम में अरब सागर में।"
+      "en": "The hills in the west of India are the divider. A river that starts east of them runs east to the Bay of Bengal; a river that starts west of them runs west to the Arabian Sea. The Narmada and the Tapi are short because the sea is near.",
+      "hi": "भारत के पश्चिम की पहाड़ियाँ बाँटने वाली हैं। जो नदी उनके पूरब से शुरू होती है वह पूरब बंगाल की खाड़ी जाती है; जो पश्चिम से शुरू होती है वह पश्चिम अरब सागर जाती है। नर्मदा और तापी छोटी हैं क्योंकि समुद्र पास है।"
      }
     },
     {
@@ -1430,37 +1166,133 @@
      "items": [
       {
        "q": {
-        "en": "Where do the Godavari and the Ganga begin?",
-        "hi": "गोदावरी और गंगा कहाँ से शुरू होती हैं?"
+        "en": "A river starts on the eastern side of the hills. Which sea does it reach?",
+        "hi": "नदी पहाड़ियों के पूरबी हिस्से से शुरू होती है। कौन-से समुद्र तक पहुँचेगी?"
        },
        "options": [
         {
-         "en": "In high mountains and hills",
-         "hi": "ऊँचे पहाड़ों और पहाड़ियों से"
+         "en": "The Bay of Bengal",
+         "hi": "बंगाल की खाड़ी"
         },
         {
-         "en": "In the sea",
-         "hi": "समुद्र से"
+         "en": "The Arabian Sea",
+         "hi": "अरब सागर"
         },
         {
-         "en": "In the desert sand",
-         "hi": "रेगिस्तान की रेत से"
+         "en": "Both seas",
+         "hi": "दोनों समुद्र"
+        },
+        {
+         "en": "No sea",
+         "hi": "कोई समुद्र नहीं"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Rivers begin in high places, where rain and melted snow collect, and flow down to the sea.",
-        "hi": "नदियाँ ऊँची जगहों से शुरू होती हैं जहाँ वर्षा और पिघली बर्फ़ इकट्ठी होती है, और ढलान पर समुद्र तक जाती हैं।"
+        "en": "East of the hills the land slopes east, so the river runs to the Bay of Bengal.",
+        "hi": "पहाड़ियों के पूरब ज़मीन पूरब ढलती है, इसलिए नदी बंगाल की खाड़ी जाती है।"
        },
        "wrong": [
         "",
         {
-         "en": "Rivers flow into the sea; they do not begin there.",
-         "hi": "नदियाँ समुद्र में जाकर मिलती हैं; वहाँ से शुरू नहीं होतीं।"
+         "en": "The Arabian Sea is west of the hills.",
+         "hi": "अरब सागर पहाड़ियों के पश्चिम में है।"
         },
         {
-         "en": "Desert sand has very little water; big rivers do not start from it.",
-         "hi": "रेगिस्तान की रेत में बहुत कम पानी होता है; बड़ी नदियाँ वहाँ से शुरू नहीं होतीं।"
+         "en": "One river reaches one sea.",
+         "hi": "एक नदी एक ही समुद्र तक पहुँचती है।"
+        },
+        {
+         "en": "A river ends in a sea or a lake.",
+         "hi": "नदी समुद्र या झील में मिलती है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why are the rivers west of the hills short?",
+        "hi": "पहाड़ियों के पश्चिम की नदियाँ छोटी क्यों हैं?"
+       },
+       "options": [
+        {
+         "en": "There is no rain there",
+         "hi": "वहाँ बारिश नहीं होती"
+        },
+        {
+         "en": "There are no hills there",
+         "hi": "वहाँ पहाड़ियाँ नहीं हैं"
+        },
+        {
+         "en": "Rivers shrink in the west",
+         "hi": "पश्चिम में नदियाँ सिकुड़ जाती हैं"
+        },
+        {
+         "en": "The sea is near on that side",
+         "hi": "उस तरफ़ समुद्र पास है"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "They start near the hills and the Arabian Sea is close, so they have less distance to run.",
+        "hi": "वे पहाड़ियों के पास शुरू होती हैं और अरब सागर पास है, इसलिए दूरी कम है।"
+       },
+       "wrong": [
+        {
+         "en": "The west coast gets heavy monsoon rain.",
+         "hi": "पश्चिमी किनारे पर मानसून की खूब बारिश होती है।"
+        },
+        {
+         "en": "The hills themselves are on the west side.",
+         "hi": "पहाड़ियाँ ख़ुद पश्चिमी तरफ़ हैं।"
+        },
+        {
+         "en": "Rivers do not shrink because of direction.",
+         "hi": "नदियाँ दिशा से सिकुड़ती नहीं।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "Which way does water always flow?",
+        "hi": "पानी हमेशा किस तरफ़ बहता है?"
+       },
+       "options": [
+        {
+         "en": "Wherever the wind blows",
+         "hi": "जिधर हवा चले"
+        },
+        {
+         "en": "Downhill",
+         "hi": "ढलान की तरफ़"
+        },
+        {
+         "en": "Uphill",
+         "hi": "चढ़ाई की तरफ़"
+        },
+        {
+         "en": "Towards the sun",
+         "hi": "सूरज की तरफ़"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Water runs from higher ground to lower ground.",
+        "hi": "पानी ऊँची ज़मीन से नीची ज़मीन की तरफ़ बहता है।"
+       },
+       "wrong": [
+        {
+         "en": "The slope decides the direction, not the wind.",
+         "hi": "दिशा ढलान तय करता है, हवा नहीं।"
+        },
+        "",
+        {
+         "en": "Water cannot flow uphill by itself.",
+         "hi": "पानी अपने आप चढ़ाई नहीं चढ़ सकता।"
+        },
+        {
+         "en": "The sun does not pull water along the ground.",
+         "hi": "सूरज पानी को ज़मीन पर खींचता नहीं।"
         }
        ]
       }
@@ -1469,8 +1301,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Switch on other layers and tap more rivers. Find one that flows west and one that flows east.",
-      "hi": "दूसरी परतें चालू करो और और नदियाँ छुओ। एक ऐसी नदी खोजो जो पश्चिम में बहती है और एक जो पूर्व में।"
+      "en": "Find every river its sea. Then count how many of the four run east and how many run west.",
+      "hi": "हर नदी का समुद्र ढूँढो। फिर गिनो चार में से कितनी पूरब और कितनी पश्चिम बहती हैं।"
      }
     }
    ]
@@ -1478,7 +1310,7 @@
   {
    "id": "c5-evs-eeev1-ch01-foodchain",
    "topic": "1.7",
-   "template": "eco",
+   "template": "pondweb",
    "title": {
     "en": "Who eats whom in the pond?",
     "hi": "तालाब में कौन किसे खाता है?"
@@ -1486,85 +1318,90 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "chain",
-    "habitat": "pond"
+    "chain": [
+     {
+      "id": "algae",
+      "label": {
+       "en": "algae",
+       "hi": "शैवाल"
+      },
+      "kind": "plant"
+     },
+     {
+      "id": "small-fish",
+      "label": {
+       "en": "small fish",
+       "hi": "छोटी मछली"
+      },
+      "kind": "small"
+     },
+     {
+      "id": "big-fish",
+      "label": {
+       "en": "big fish",
+       "hi": "बड़ी मछली"
+      },
+      "kind": "fish"
+     },
+     {
+      "id": "heron",
+      "label": {
+       "en": "heron",
+       "hi": "बगुला"
+      },
+      "kind": "bird"
+     }
+    ]
    },
    "steps": [
     {
      "kind": "do",
-     "target": "card:algae",
-     "expect": "picked:algae",
+     "target": "org:algae",
+     "expect": "placed:algae",
      "say": {
-      "en": "Tap the Algae card. Algae are tiny green plants that float in water.",
-      "hi": "शैवाल का कार्ड छुओ। शैवाल पानी में तैरने वाले छोटे हरे पौधे हैं।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Press Link to start the food chain with the plant.",
-      "hi": "आहार शृंखला पौधे से शुरू करने के लिए \"जोड़ें\" दबाओ।"
+      "en": "Start the chain with the algae.",
+      "hi": "शैवाल से श्रृंखला शुरू करो।"
      }
     },
     {
      "kind": "predict",
      "say": {
-      "en": "Which living thing in the pond will eat the algae?",
-      "hi": "तालाब का कौन-सा जीव शैवाल को खाएगा?"
+      "en": "Who eats the algae?",
+      "hi": "शैवाल को कौन खाता है?"
      },
      "options": [
       {
-       "id": "zoo",
-       "en": "Tiny floating animals (zooplankton)",
-       "hi": "तैरने वाले छोटे जंतु (प्राणिप्लवक)"
+       "id": "small",
+       "en": "The small fish",
+       "hi": "छोटी मछली"
       },
       {
-       "id": "king",
-       "en": "Kingfisher",
-       "hi": "किलकिला (कॉमन किंगफ़िशर)"
+       "id": "big",
+       "en": "The big fish",
+       "hi": "बड़ी मछली"
       },
       {
-       "id": "catla",
-       "en": "Catla fish",
-       "hi": "कतला मछली"
+       "id": "heron",
+       "en": "The heron",
+       "hi": "बगुला"
       }
      ],
-     "answer": "zoo"
+     "answer": "small"
     },
     {
      "kind": "do",
-     "target": "card:zooplankton",
-     "expect": "picked:zooplankton",
+     "target": "org:small-fish",
+     "expect": "placed:small-fish",
      "say": {
-      "en": "Tap the tiny animals and link them after the algae.",
-      "hi": "छोटे जंतुओं को छुओ और शैवाल के बाद जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "link",
-     "expect": "linked",
-     "say": {
-      "en": "Press Link again.",
-      "hi": "फिर \"जोड़ें\" दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "play",
-     "expect": "energy",
-     "say": {
-      "en": "Finish the chain, then press Show energy to see where the food energy goes.",
-      "hi": "शृंखला पूरी करो, फिर \"ऊर्जा दिखाओ\" दबाओ और देखो कि भोजन की ऊर्जा कहाँ जाती है।"
+      "en": "Add the small fish to the chain.",
+      "hi": "छोटी मछली श्रृंखला में जोड़ो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Every living thing needs food. Algae make their own food using sunlight. Tiny animals eat the algae, a fish eats the tiny animals, and a bird eats the fish. This line of who eats whom is a food chain. If one link is lost, the others suffer, so a healthy pond needs all of them.",
-      "hi": "हर जीव को भोजन चाहिए। शैवाल धूप से अपना भोजन बनाती है। छोटे जंतु शैवाल खाते हैं, मछली उन जंतुओं को खाती है और पक्षी मछली को खाता है। कौन किसे खाता है, यह कड़ी आहार शृंखला कहलाती है। एक कड़ी टूट जाए तो बाक़ी पर असर पड़ता है, इसलिए स्वस्थ तालाब को सभी कड़ियों की ज़रूरत होती है।"
+      "en": "The chain runs algae, small fish, big fish, heron. Each link eats the one below it, so the energy moves up. The chain must start with a green plant, because only plants make their own food from sunlight.",
+      "hi": "श्रृंखला है शैवाल, छोटी मछली, बड़ी मछली, बगुला। हर कड़ी नीचे वाली को खाती है, इसलिए ऊर्जा ऊपर जाती है। श्रृंखला हरे पौधे से शुरू होती है, क्योंकि सिर्फ़ पौधे धूप से अपना खाना बनाते हैं।"
      }
     },
     {
@@ -1572,73 +1409,89 @@
      "items": [
       {
        "q": {
-        "en": "Which living thing starts a food chain in the pond?",
-        "hi": "तालाब की आहार शृंखला किस जीव से शुरू होती है?"
+        "en": "Which link always comes first in a food chain?",
+        "hi": "food chain में पहली कड़ी हमेशा कौन होती है?"
        },
        "options": [
         {
-         "en": "A fish",
-         "hi": "एक मछली"
-        },
-        {
-         "en": "Algae, a plant",
-         "hi": "शैवाल, एक पौधा"
+         "en": "A big fish",
+         "hi": "बड़ी मछली"
         },
         {
          "en": "A bird",
-         "hi": "एक पक्षी"
+         "hi": "पक्षी"
+        },
+        {
+         "en": "A frog",
+         "hi": "मेंढक"
+        },
+        {
+         "en": "A green plant",
+         "hi": "हरा पौधा"
         }
        ],
-       "answer": 1,
+       "answer": 3,
        "why": {
-        "en": "Plants make their own food from sunlight, so every food chain starts with a plant.",
-        "hi": "पौधे धूप से अपना भोजन ख़ुद बनाते हैं, इसलिए हर आहार शृंखला पौधे से शुरू होती है।"
+        "en": "Only green plants make their own food, so every chain starts with them.",
+        "hi": "सिर्फ़ हरे पौधे अपना खाना बनाते हैं, इसलिए हर श्रृंखला उनसे शुरू होती है।"
        },
        "wrong": [
         {
-         "en": "A fish cannot make food. It must eat something, such as tiny animals.",
-         "hi": "मछली भोजन नहीं बना सकती। उसे कुछ खाना पड़ता है, जैसे छोटे जंतु।"
+         "en": "A big fish eats other animals, so it comes later.",
+         "hi": "बड़ी मछली दूसरे जीव खाती है, इसलिए वह बाद में आती है।"
         },
-        "",
         {
-         "en": "A bird eats other animals, so it comes at the end of the chain, not the start.",
-         "hi": "पक्षी दूसरे जंतुओं को खाता है, इसलिए वह शृंखला के अंत में आता है, शुरू में नहीं।"
-        }
+         "en": "A bird is near the top of the chain.",
+         "hi": "पक्षी श्रृंखला में ऊपर है।"
+        },
+        {
+         "en": "A frog eats insects, so it is not the first link.",
+         "hi": "मेंढक कीड़े खाता है, इसलिए वह पहली कड़ी नहीं।"
+        },
+        ""
        ]
       },
       {
        "q": {
-        "en": "What would happen if all the fish in a pond disappeared?",
-        "hi": "अगर तालाब की सारी मछलियाँ ख़त्म हो जाएँ तो क्या होगा?"
+        "en": "People catch most of the big fish. What happens to the small fish first?",
+        "hi": "लोग ज़्यादातर बड़ी मछलियाँ पकड़ लेते हैं। पहले छोटी मछलियों का क्या होगा?"
        },
        "options": [
         {
-         "en": "Nothing would change",
+         "en": "They become algae",
+         "hi": "वे शैवाल बन जाएँगी"
+        },
+        {
+         "en": "They increase, because fewer big fish eat them",
+         "hi": "वे बढ़ेंगी, क्योंकि उन्हें खाने वाली बड़ी मछलियाँ कम हैं"
+        },
+        {
+         "en": "They vanish at once",
+         "hi": "वे तुरंत गायब हो जाएँगी"
+        },
+        {
+         "en": "Nothing changes",
          "hi": "कुछ नहीं बदलेगा"
-        },
-        {
-         "en": "The animals that eat fish would lose their food",
-         "hi": "मछली खाने वाले जीवों का भोजन ख़त्म हो जाएगा"
-        },
-        {
-         "en": "The pond would turn salty",
-         "hi": "तालाब खारा हो जाएगा"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "The bird or animal that eats fish would go hungry, and the animals that fish eat could increase too much.",
-        "hi": "मछली खाने वाला पक्षी या जंतु भूखा रह जाएगा, और जिन्हें मछली खाती है वे बहुत बढ़ सकते हैं।"
+        "en": "With fewer big fish, fewer small fish are eaten, so their number rises.",
+        "hi": "कम बड़ी मछलियाँ, तो कम छोटी मछलियाँ खाई जाती हैं, इसलिए उनकी संख्या बढ़ती है।"
        },
        "wrong": [
         {
-         "en": "Every link matters. Losing the fish upsets the whole chain.",
-         "hi": "हर कड़ी मायने रखती है। मछलियाँ ख़त्म होने से पूरी शृंखला बिगड़ जाती है।"
+         "en": "Fish do not turn into algae.",
+         "hi": "मछलियाँ शैवाल नहीं बनतीं।"
         },
         "",
         {
-         "en": "Fish do not make water salty. Salt comes from the sea.",
-         "hi": "मछलियाँ पानी को खारा नहीं करतीं। नमक समुद्र से आता है।"
+         "en": "Nothing vanishes at once; the chain shifts.",
+         "hi": "कोई तुरंत गायब नहीं होता; श्रृंखला बदलती है।"
+        },
+        {
+         "en": "A chain always reacts when a link changes.",
+         "hi": "कड़ी बदले तो श्रृंखला हमेशा बदलती है।"
         }
        ]
       }
@@ -1647,8 +1500,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Try a different habitat or draw a chain from your own area. Which animals eat the fish near you?",
-      "hi": "अपने इलाक़े की कोई और आहार शृंखला बनाओ। तुम्हारे पास मछली को कौन खाता है?"
+      "en": "Finish the chain to the heron. Then try starting with the big fish and see what the bench says.",
+      "hi": "श्रृंखला बगुले तक पूरी करो। फिर बड़ी मछली से शुरू करके देखो बेंच क्या कहती है।"
      }
     }
    ]
@@ -1659,61 +1512,55 @@
    "n": 1,
    "kind": "SCN",
    "topic": "1.1",
-   "use": "Opens the chapter",
-   "shows": "A real Indian salt pan in Gujarat with white salt heaps beside shallow sea water, workers seen only from far away",
-   "view": "16:9, low sun, wide shot",
-   "right": "Salt is white and heaped; water is shallow and flat",
-   "avoid": "Close-ups of faces, any brand or board with writing"
+   "use": "Chapter hook",
+   "shows": "A village hand pump, a river and a pond in one frame",
+   "view": "Wide, morning light, people filling pots",
+   "right": "Clean sky space on the left for the hook question"
   },
   {
    "n": 2,
-   "kind": "SEQ",
-   "topic": "1.3",
-   "use": "Observing changes",
-   "shows": "Four frames of one steel glass with ice cubes: first drops, many drops, ice half melted, ice gone",
-   "view": "Same table, same camera, same light, 4 frames",
-   "right": "Drops form on the outside of the glass; ice shrinks each frame",
-   "avoid": "Drops running inside the glass, any labels"
+   "kind": "DIA",
+   "topic": "1.2",
+   "use": "Diagram alternative",
+   "shows": "Ice, a glass of water and steam from a kettle side by side",
+   "view": "Straight on, plain background",
+   "right": "Nothing extra, the three forms must be clear"
   },
   {
    "n": 3,
-   "kind": "CUT",
-   "topic": "1.5",
-   "use": "Groundwater",
-   "shows": "A cut-away of the ground: soil on top, a sandy water-holding layer, a hand-pump pipe and a dug well reaching it",
-   "view": "4:3, clean neutral background",
-   "right": "Water sits in the sandy layer, the pipe reaches below the water table",
-   "avoid": "Underground rivers or caves"
+   "kind": "SEQ",
+   "topic": "1.3",
+   "use": "Photo sequence",
+   "shows": "A pot on a flame, steam rising, drops on a cold lid",
+   "view": "Close, kitchen setting",
+   "right": "No faces, only hands and the pot"
   },
   {
    "n": 4,
    "kind": "SCN",
-   "topic": "1.5",
-   "use": "Recharge",
-   "shows": "Side by side: a green lawn with a soak pit and a fully concrete yard, both after rain",
-   "view": "Two photos, 16:9, same weather",
-   "right": "Rain puddles stand on concrete; the lawn looks wet and absorbs it",
-   "avoid": "Textbook layout of the activity"
+   "topic": "1.4",
+   "use": "Real weather",
+   "shows": "Monsoon clouds over fields with rain falling",
+   "view": "Wide landscape",
+   "right": "Leave the top third for labels"
   },
   {
    "n": 5,
-   "kind": "MAP",
-   "topic": "1.6",
-   "use": "River map base",
-   "shows": "India relief map showing mountains, plains and the two seas, no names or lines",
-   "view": "16:9, top view, shaded relief",
-   "right": "East and west coasts clear; Western Ghats and Himalaya visible",
-   "avoid": "State borders, labels"
+   "kind": "CUT",
+   "topic": "1.5",
+   "use": "Cut-away",
+   "shows": "A well cut-away with the water level and soil layers",
+   "view": "Side section, labelled by the reader",
+   "right": "No words in the image"
   },
   {
    "n": 6,
-   "kind": "SCN",
-   "topic": "1.7",
-   "use": "River food chain",
-   "shows": "A pond edge with lotus, small fish, a heron and a kingfisher at dawn",
-   "view": "16:9",
-   "right": "Pond heron has long legs; kingfisher is small, blue and orange",
-   "avoid": "Cartoon style, alligators in a village pond"
+   "kind": "MAP",
+   "topic": "1.6",
+   "use": "Map work",
+   "shows": "India outline with the Western Ghats and two seas marked",
+   "view": "Flat map, north up",
+   "right": "Boundaries as officially depicted by the Government of India"
   }
  ]
 }

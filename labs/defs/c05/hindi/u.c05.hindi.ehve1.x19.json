@@ -7,180 +7,97 @@
   "topics": [
     {
       "n": "1",
-      "title": "What Gaganyaan is and what it will do",
+      "title": {
+        "en": "What Gaganyaan is",
+        "hi": "गगनयान क्या है"
+      },
       "labs": [
-        "c05-hindi-ehve1-x19-mission"
+        "c05-hindi-ehve1-x19-parts"
       ],
       "why_no_lab": null
     },
     {
       "n": "2",
-      "title": "Facts about Gaganyaan",
+      "title": {
+        "en": "A flight, step by step",
+        "hi": "उड़ान, कदम दर कदम"
+      },
       "labs": [
-        "c05-hindi-ehve1-x19-facts"
+        "c05-hindi-ehve1-x19-flight"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3",
+      "title": {
+        "en": "The words of the piece",
+        "hi": "पाठ के शब्द"
+      },
+      "labs": [
+        "c05-hindi-ehve1-x19-words"
       ],
       "why_no_lab": null
     }
   ],
   "labs": [
     {
-      "id": "c05-hindi-ehve1-x19-mission",
+      "id": "c05-hindi-ehve1-x19-parts",
       "topic": "1",
-      "template": "sequence",
+      "template": "match",
       "title": {
-        "en": "A Gaganyaan flight",
-        "hi": "गगनयान की उड़ान"
+        "en": "Each part and its job",
+        "hi": "हर हिस्सा और उसका काम"
       },
       "minutes": 5,
       "level": "core",
       "config": {
-        "items": [
-          {
-            "id": "robot",
-            "text": {
-              "en": "In the first phase, the robot Vyommitra is sent",
-              "hi": "पहले चरण में रोबोट व्योममित्र को भेजा जाएगा"
-            }
-          },
-          {
-            "id": "crew",
-            "text": {
-              "en": "In the last phase, three astronauts are sent up",
-              "hi": "अंतिम चरण में तीन अंतरिक्ष यात्री भेजे जाएँगे"
-            }
-          },
-          {
-            "id": "stay",
-            "text": {
-              "en": "The crew stays in space for three days",
-              "hi": "यात्री तीन दिन अंतरिक्ष में रहते हैं"
-            }
-          },
-          {
-            "id": "land",
-            "text": {
-              "en": "The capsule lands in the sea in Indian waters",
-              "hi": "यान भारतीय समुद्री जल में उतरता है"
-            }
-          },
-          {
-            "id": "safe",
-            "text": {
-              "en": "The astronauts are brought safely back to Earth",
-              "hi": "यात्रियों को सुरक्षित पृथ्वी पर लाया जाता है"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "item:robot",
-          "expect": "placed:robot",
-          "say": {
-            "en": "Tap the card for the first flight and put it first.",
-            "hi": "पहली उड़ान वाला कार्ड चुनो और पहले स्थान पर रखो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Who flies first in Gaganyaan?",
-            "hi": "गगनयान में सबसे पहले कौन उड़ेगा?"
-          },
-          "options": [
-            {
-              "id": "robot",
-              "en": "A robot named Vyommitra",
-              "hi": "व्योममित्र नाम का रोबोट"
-            },
-            {
-              "id": "astro",
-              "en": "Three astronauts",
-              "hi": "तीन अंतरिक्ष यात्री"
-            }
-          ],
-          "answer": "robot"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Arrange the five steps and press Check.",
-            "hi": "पाँचों चरण क्रम में लगाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Gaganyaan is India's first mission to send humans into space. Scientists first test the system with a robot, then send three astronauts for three days, and bring them back safely by landing in the sea. Testing step by step makes a mission safe.",
-            "hi": "गगनयान भारत का पहला मानव अंतरिक्ष मिशन है। वैज्ञानिक पहले रोबोट से प्रणाली जाँचते हैं, फिर तीन अंतरिक्ष यात्रियों को तीन दिन के लिए भेजते हैं और समुद्र में उतारकर उन्हें सुरक्षित वापस लाते हैं। कदम-दर-कदम परीक्षण से मिशन सुरक्षित बनता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Where will the Gaganyaan capsule land?",
-                "hi": "गगनयान का यान कहाँ उतरेगा?"
-              },
-              "options": [
-                {
-                  "en": "In the sea in Indian waters",
-                  "hi": "भारतीय समुद्री जल में"
-                },
-                {
-                  "en": "On a mountain",
-                  "hi": "पहाड़ पर"
-                },
-                {
-                  "en": "In a desert",
-                  "hi": "रेगिस्तान में"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "The crew is to be brought down into Indian sea water.",
-                "hi": "यात्रियों को भारतीय समुद्री जल में उतारा जाएगा।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The lesson speaks of the sea, not a mountain.",
-                  "hi": "पाठ में समुद्र की बात है, पहाड़ की नहीं।"
-                },
-                {
-                  "en": "The lesson speaks of the sea, not a desert.",
-                  "hi": "पाठ में समुद्र की बात है, रेगिस्तान की नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Write three questions you would ask an astronaut who has gone to space.",
-            "hi": "तीन प्रश्न लिखो जो तुम किसी अंतरिक्ष यात्री से पूछोगे।"
-          }
-        }
-      ]
-    },
-    {
-      "id": "c05-hindi-ehve1-x19-facts",
-      "topic": "2",
-      "template": "match",
-      "title": {
-        "en": "Gaganyaan facts",
-        "hi": "गगनयान के तथ्य"
-      },
-      "minutes": 4,
-      "level": "core",
-      "config": {
         "style": "cards",
         "pairs": [
+          {
+            "id": "lvm3",
+            "left": {
+              "en": "The LVM3 rocket",
+              "hi": "एलवीएम3 रॉकेट"
+            },
+            "right": {
+              "en": "It lifts the crew module up",
+              "hi": "यह यान को ऊपर उठाता है"
+            },
+            "why": {
+              "en": "The rocket is the lift.",
+              "hi": "रॉकेट उठाने वाला है।"
+            }
+          },
+          {
+            "id": "module",
+            "left": {
+              "en": "The crew module",
+              "hi": "यान"
+            },
+            "right": {
+              "en": "Three astronauts sit inside it",
+              "hi": "इसमें तीन अंतरिक्ष यात्री बैठते हैं"
+            },
+            "why": {
+              "en": "It is the room with three seats.",
+              "hi": "यह तीन सीटों वाला कमरा है।"
+            }
+          },
+          {
+            "id": "orbit",
+            "left": {
+              "en": "The orbit",
+              "hi": "कक्षा"
+            },
+            "right": {
+              "en": "The path round the Earth",
+              "hi": "धरती के चारों ओर का रास्ता"
+            },
+            "why": {
+              "en": "The module circles on this path.",
+              "hi": "यान इसी रास्ते पर चक्कर लगाता है।"
+            }
+          },
           {
             "id": "isro",
             "left": {
@@ -188,120 +105,68 @@
               "hi": "इसरो"
             },
             "right": {
-              "en": "India's space research organisation",
-              "hi": "भारतीय अंतरिक्ष अनुसंधान संगठन"
+              "en": "India's space agency",
+              "hi": "भारत की अंतरिक्ष एजेंसी"
             },
             "why": {
-              "en": "ISRO builds Indian space missions.",
-              "hi": "इसरो भारत के अंतरिक्ष मिशन बनाता है।"
+              "en": "ISRO builds the mission.",
+              "hi": "इसरो मिशन बनाता है।"
             }
           },
           {
-            "id": "vyom",
+            "id": "pad",
             "left": {
-              "en": "Vyommitra",
-              "hi": "व्योममित्र"
+              "en": "Sriharikota",
+              "hi": "श्रीहरिकोटा"
             },
             "right": {
-              "en": "The humanoid robot for the first flight",
-              "hi": "पहली उड़ान का मानव-जैसा रोबोट"
+              "en": "Where the rocket lifts off",
+              "hi": "जहाँ से रॉकेट उड़ता है"
             },
             "why": {
-              "en": "A robot tests the flight before humans go.",
-              "hi": "मनुष्यों से पहले रोबोट उड़ान की जाँच करता है।"
-            }
-          },
-          {
-            "id": "three",
-            "left": {
-              "en": "Three",
-              "hi": "तीन"
-            },
-            "right": {
-              "en": "Astronauts in the crew",
-              "hi": "दल में अंतरिक्ष यात्रियों की संख्या"
-            },
-            "why": {
-              "en": "The crew has three members.",
-              "hi": "दल में तीन सदस्य हैं।"
-            }
-          },
-          {
-            "id": "days",
-            "left": {
-              "en": "Three days",
-              "hi": "तीन दिन"
-            },
-            "right": {
-              "en": "How long the crew stays in space",
-              "hi": "अंतरिक्ष में ठहरने का समय"
-            },
-            "why": {
-              "en": "The flight lasts three days.",
-              "hi": "उड़ान तीन दिन की है।"
-            }
-          },
-          {
-            "id": "sea",
-            "left": {
-              "en": "Sea water",
-              "hi": "समुद्री जल"
-            },
-            "right": {
-              "en": "Where the capsule will land",
-              "hi": "जहाँ यान उतारा जाएगा"
-            },
-            "why": {
-              "en": "The capsule comes down into the sea.",
-              "hi": "यान समुद्र में उतरेगा।"
+              "en": "The launch pad stands there.",
+              "hi": "लॉन्च पैड वहीं है।"
             }
           }
         ]
       },
       "steps": [
         {
-          "kind": "do",
-          "target": "left:isro",
-          "expect": "matched:isro",
-          "say": {
-            "en": "Tap इसरो, then tap what it is.",
-            "hi": "इसरो पर टैप करो, फिर उसका परिचय चुनो।"
-          }
-        },
-        {
           "kind": "predict",
           "say": {
-            "en": "How many astronauts are in the crew?",
-            "hi": "दल में कितने अंतरिक्ष यात्री हैं?"
+            "en": "Which part has the three seats?",
+            "hi": "तीन सीटें किस हिस्से में हैं?"
           },
           "options": [
             {
-              "id": "three",
-              "en": "Three",
-              "hi": "तीन"
+              "id": "module",
+              "en": "The crew module",
+              "hi": "यान"
             },
             {
-              "id": "one",
-              "en": "One",
-              "hi": "एक"
+              "id": "rocket",
+              "en": "The rocket",
+              "hi": "रॉकेट"
             }
           ],
-          "answer": "three"
+          "answer": "module"
         },
         {
           "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
+          "target": "left:module",
+          "expect": "matched:module",
           "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
+            "en": "Join the crew module to its job.",
+            "hi": "यान को उसके काम से जोड़ो।"
           }
         },
         {
-          "kind": "explain",
+          "kind": "do",
+          "target": "left:orbit",
+          "expect": "matched:orbit",
           "say": {
-            "en": "Facts about a mission fit together: ISRO builds it, Vyommitra tests it, three astronauts will fly for three days, and the capsule will land in the sea. Learning facts in pairs helps you remember them.",
-            "hi": "मिशन के तथ्य आपस में जुड़े हैं: इसरो इसे बनाता है, व्योममित्र इसे परखता है, तीन अंतरिक्ष यात्री तीन दिन उड़ेंगे और यान समुद्र में उतरेगा। तथ्यों को जोड़ियों में सीखने से याद रहते हैं।"
+            "en": "Now join the orbit.",
+            "hi": "अब कक्षा जोड़ो।"
           }
         },
         {
@@ -309,102 +174,399 @@
           "items": [
             {
               "q": {
-                "en": "Who built the robot Vyommitra?",
-                "hi": "रोबोट व्योममित्र किसने बनाया?"
+                "en": "Which part lifts everything up?",
+                "hi": "सब कुछ ऊपर कौन उठाता है?"
               },
               "options": [
                 {
-                  "en": "ISRO",
-                  "hi": "इसरो"
+                  "en": "The LVM3 rocket",
+                  "hi": "एलवीएम3 रॉकेट"
                 },
                 {
-                  "en": "A school",
-                  "hi": "एक स्कूल"
-                },
-                {
-                  "en": "A bank",
-                  "hi": "एक बैंक"
+                  "en": "The orbit",
+                  "hi": "कक्षा"
                 }
               ],
               "answer": 0,
               "why": {
-                "en": "ISRO made the humanoid robot Vyommitra.",
-                "hi": "इसरो ने मानव-जैसा रोबोट व्योममित्र बनाया।"
+                "en": "The rocket is the launch vehicle.",
+                "hi": "रॉकेट प्रक्षेपण यान है।"
               },
               "wrong": [
                 "",
                 {
-                  "en": "A school did not build it.",
-                  "hi": "इसे किसी स्कूल ने नहीं बनाया।"
-                },
-                {
-                  "en": "A bank has nothing to do with space missions.",
-                  "hi": "बैंक का अंतरिक्ष मिशन से कोई संबंध नहीं।"
+                  "en": "The orbit is only a path.",
+                  "hi": "कक्षा सिर्फ़ रास्ता है।"
                 }
               ]
             }
           ]
         },
         {
+          "kind": "explain",
+          "say": {
+            "en": "Each part has one job: the rocket lifts, the module carries, the orbit is the path, and ISRO builds the whole mission.",
+            "hi": "हर हिस्से का एक काम है: रॉकेट उठाता है, यान ले जाता है, कक्षा रास्ता है, और इसरो पूरा मिशन बनाता है।"
+          }
+        },
+        {
           "kind": "explore",
           "say": {
-            "en": "Imagine you are the first Indian child to visit the space station. What would you take?",
-            "hi": "सोचो कि तुम अंतरिक्ष स्टेशन जाने वाले पहले भारतीय बच्चे हो। तुम क्या ले जाओगे?"
+            "en": "Join the rest and say each job aloud.",
+            "hi": "बाक़ी जोड़ो और हर काम ज़ोर से बोलो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c05-hindi-ehve1-x19-flight",
+      "topic": "2",
+      "template": "sequence",
+      "title": {
+        "en": "The flight in order",
+        "hi": "उड़ान क्रम से"
+      },
+      "minutes": 6,
+      "level": "core",
+      "config": {
+        "items": [
+          {
+            "id": "launch",
+            "text": {
+              "en": "The LVM3 lifts off from Sriharikota",
+              "hi": "एलवीएम3 श्रीहरिकोटा से उड़ता है"
+            }
+          },
+          {
+            "id": "climb",
+            "text": {
+              "en": "It climbs and drops its used stages",
+              "hi": "वह चढ़ता है और इस्तेमाल हुए हिस्से गिराता है"
+            }
+          },
+          {
+            "id": "orbit",
+            "text": {
+              "en": "The crew module circles the Earth",
+              "hi": "यान धरती का चक्कर लगाता है"
+            }
+          },
+          {
+            "id": "return",
+            "text": {
+              "en": "It turns and comes back into the air",
+              "hi": "वह मुड़कर हवा में वापस आता है"
+            }
+          },
+          {
+            "id": "splash",
+            "text": {
+              "en": "Parachutes open and it lands in the sea",
+              "hi": "पैराशूट खुलते हैं और वह समुद्र में उतरता है"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "What comes first: the orbit or the launch?",
+            "hi": "पहले क्या आता है: कक्षा या उड़ान?"
+          },
+          "options": [
+            {
+              "id": "launch",
+              "en": "The launch",
+              "hi": "उड़ान"
+            },
+            {
+              "id": "orbit",
+              "en": "The orbit",
+              "hi": "कक्षा"
+            }
+          ],
+          "answer": "launch"
+        },
+        {
+          "kind": "do",
+          "target": "item:launch",
+          "expect": "placed:launch",
+          "say": {
+            "en": "Tap the first card and its place.",
+            "hi": "पहला कार्ड और उसकी जगह टैप करो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "item:orbit",
+          "expect": "placed:orbit",
+          "say": {
+            "en": "Now put the orbit in its place.",
+            "hi": "अब कक्षा को उसकी जगह रखो।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which card comes last?",
+                "hi": "सबसे बाद कौन-सा कार्ड आता है?"
+              },
+              "options": [
+                {
+                  "en": "It lands in the sea",
+                  "hi": "वह समुद्र में उतरता है"
+                },
+                {
+                  "en": "It climbs and drops its stages",
+                  "hi": "वह चढ़ता है और हिस्से गिराता है"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "The sea landing ends the flight.",
+                "hi": "समुद्र में उतरना उड़ान का अंत है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The climb comes right after the launch.",
+                  "hi": "चढ़ाई उड़ान के तुरंत बाद आती है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The flight runs: launch, climb, orbit, return, and the landing in the sea.",
+            "hi": "उड़ान चलती है: उड़ान, चढ़ाई, कक्षा, वापसी, और समुद्र में उतरना।"
+          }
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Start again and put all five cards in place without a hint.",
+            "hi": "फिर से शुरू करो और बिना संकेत पाँचों कार्ड लगाओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c05-hindi-ehve1-x19-words",
+      "topic": "3",
+      "template": "bhasha",
+      "title": {
+        "en": "A word and its meaning",
+        "hi": "शब्द और उसका अर्थ"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "pairs",
+        "task": {
+          "en": "Tap a word, then its meaning",
+          "hi": "पहले शब्द टैप करो, फिर उसका अर्थ"
+        },
+        "pairs": [
+          {
+            "id": "yaan",
+            "a": {
+              "word": "यान",
+              "text": {
+                "en": "the room that flies",
+                "hi": "उड़ने वाला कमरा"
+              }
+            },
+            "b": {
+              "word": "यान",
+              "text": {
+                "en": "उड़ने वाला कमरा",
+                "hi": "उड़ने वाला कमरा"
+              }
+            },
+            "why": {
+              "en": "The crew module is the यान.",
+              "hi": "यान वह कमरा है जिसमें यात्री होते हैं।"
+            }
+          },
+          {
+            "id": "kaksha",
+            "a": {
+              "word": "कक्षा",
+              "text": {
+                "en": "the path round the Earth",
+                "hi": "धरती के चारों ओर का रास्ता"
+              }
+            },
+            "b": {
+              "word": "कक्षा",
+              "text": {
+                "en": "धरती के चारों ओर का रास्ता",
+                "hi": "धरती के चारों ओर का रास्ता"
+              }
+            },
+            "why": {
+              "en": "The orbit is a path, not a place.",
+              "hi": "कक्षा रास्ता है, जगह नहीं।"
+            }
+          },
+          {
+            "id": "yatri",
+            "a": {
+              "word": "अंतरिक्ष यात्री",
+              "text": {
+                "en": "a person who flies in space",
+                "hi": "अंतरिक्ष में उड़ने वाला व्यक्ति"
+              }
+            },
+            "b": {
+              "word": "अंतरिक्ष यात्री",
+              "text": {
+                "en": "अंतरिक्ष में उड़ने वाला व्यक्ति",
+                "hi": "अंतरिक्ष में उड़ने वाला व्यक्ति"
+              }
+            },
+            "why": {
+              "en": "Three people fly in the first crewed flight.",
+              "hi": "पहली यात्री उड़ान में तीन लोग जाते हैं।"
+            }
+          },
+          {
+            "id": "vyom",
+            "a": {
+              "word": "व्योममित्र",
+              "text": {
+                "en": "the robot that flies first",
+                "hi": "पहले उड़ने वाला रोबोट"
+              }
+            },
+            "b": {
+              "word": "व्योममित्र",
+              "text": {
+                "en": "पहले उड़ने वाला रोबोट",
+                "hi": "पहले उड़ने वाला रोबोट"
+              }
+            },
+            "why": {
+              "en": "A robot tests the flight before people go.",
+              "hi": "लोगों से पहले रोबोट उड़ान जाँचता है।"
+            }
+          },
+          {
+            "id": "paarasoot",
+            "a": {
+              "word": "पैराशूट",
+              "text": {
+                "en": "what slows the fall",
+                "hi": "गिरावट धीमी करने वाला"
+              }
+            },
+            "b": {
+              "word": "पैराशूट",
+              "text": {
+                "en": "गिरावट धीमी करने वाला",
+                "hi": "गिरावट धीमी करने वाला"
+              }
+            },
+            "why": {
+              "en": "Parachutes open before the splashdown.",
+              "hi": "समुद्र में उतरने से पहले पैराशूट खुलते हैं।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which word means a path?",
+            "hi": "कौन-सा शब्द रास्ते को कहता है?"
+          },
+          "options": [
+            {
+              "id": "kaksha",
+              "en": "कक्षा",
+              "hi": "कक्षा"
+            },
+            {
+              "id": "yaan",
+              "en": "यान",
+              "hi": "यान"
+            }
+          ],
+          "answer": "kaksha"
+        },
+        {
+          "kind": "do",
+          "target": "r:kaksha",
+          "expect": "matched:kaksha",
+          "say": {
+            "en": "Join कक्षा to its meaning.",
+            "hi": "कक्षा को उसके अर्थ से जोड़ो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "r:vyom",
+          "expect": "matched:vyom",
+          "say": {
+            "en": "Now join व्योममित्र.",
+            "hi": "अब व्योममित्र जोड़ो।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "What is यान?",
+                "hi": "यान क्या है?"
+              },
+              "options": [
+                {
+                  "en": "The room that flies",
+                  "hi": "उड़ने वाला कमरा"
+                },
+                {
+                  "en": "The path round the Earth",
+                  "hi": "धरती के चारों ओर का रास्ता"
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "यान is the crew module.",
+                "hi": "यान वह कमरा है जिसमें यात्री बैठते हैं।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "The path is कक्षा.",
+                  "hi": "रास्ता कक्षा है।"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Four words carry the whole piece: यान the vehicle, कक्षा its path, अंतरिक्ष यात्री the person, व्योममित्र the robot.",
+            "hi": "चार शब्द पूरा पाठ उठा लेते हैं: यान गाड़ी, कक्षा रास्ता, अंतरिक्ष यात्री व्यक्ति, व्योममित्र रोबोट।"
+          }
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Join the rest and use each word in a sentence of your own.",
+            "hi": "बाक़ी जोड़ो और हर शब्द का अपना वाक्य बनाओ।"
           }
         }
       ]
     }
   ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens: a rocket on a launch pad at dawn",
-      "shows": "A tall launch vehicle on a pad with a rising sun behind",
-      "view": "Wide 16:9",
-      "right": "Generic Indian-style rocket, no logos or text",
-      "avoid": "Real mission markings"
-    },
-    {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sequence card: a crew capsule",
-      "shows": "A conical crew capsule with parachutes folded",
-      "view": "Three-quarter cut-out",
-      "right": "Capsule shape with heat shield at base",
-      "avoid": "Text"
-    },
-    {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Sequence card: capsule landing in the sea",
-      "shows": "A capsule floating in the sea with a recovery ship far away",
-      "view": "Wide 16:9",
-      "right": "Orange parachute on the water, calm sea",
-      "avoid": "People"
-    },
-    {
-      "n": 4,
-      "kind": "OBJ",
-      "topic": "2",
-      "use": "Match card: a humanoid robot",
-      "shows": "A friendly humanoid robot in a lab chair, face blank",
-      "view": "Front view cut-out",
-      "right": "Realistic lab prototype, no logos",
-      "avoid": "Logos"
-    },
-    {
-      "n": 5,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Reader: night sky full of stars from a rooftop",
-      "shows": "Stars over a village rooftop in summer",
-      "view": "Wide 16:9, long exposure",
-      "right": "Milky Way arc, calm night",
-      "avoid": "Light pollution"
-    }
-  ]
+  "images": []
 }

@@ -1,704 +1,859 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.ch08",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "काजीरंगा राष्ट्रीय उद्यान की यात्रा",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
-    {
-      "n": "1",
-      "title": "Writing a letter to friends from a trip",
-      "labs": [
-        "c05-hindi-ehve1-ch08-letter"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2",
-      "title": "Who lives where in Kaziranga",
-      "labs": [
-        "c05-hindi-ehve1-ch08-animals"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "3",
-      "title": "Language: group words (समूह के नाम)",
-      "labs": [
-        "c05-hindi-ehve1-ch08-groups"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "4",
-      "title": "Why the one-horned rhino needs our care",
-      "labs": [],
-      "why_no_lab": "Conservation is best shown by photos and talk; a game would only repeat the facts."
-    }
-  ],
-  "labs": [
-    {
-      "id": "c05-hindi-ehve1-ch08-letter",
-      "topic": "1",
-      "template": "writing",
-      "title": {
-        "en": "A letter from the park",
-        "hi": "उद्यान से एक पत्र"
+ "chapter_key": "u.c05.hindi.ehve1.ch08",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "काजीरंगा उद्यान की यात्रा",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve108.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "A letter from the park",
+    "hi": "उद्यान से आया पत्र"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch08-patra"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "The one-horned rhino",
+    "hi": "एक सींग वाला गैंडा"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch08-gainda"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "The herd and the guard",
+    "hi": "झुंड और निगरानी"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch08-din"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "4",
+   "title": {
+    "en": "The words for groups",
+    "hi": "समूह के शब्द"
+   },
+   "labs": [
+    "c05-hindi-ehve1-ch08-samooh"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-ch08-patra",
+   "topic": "1",
+   "template": "match",
+   "title": {
+    "en": "Join each question to its answer",
+    "hi": "हर सवाल को उसके जवाब से जोड़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "kaun",
+      "left": {
+       "en": "Who wrote the letter?",
+       "hi": "पत्र किसने लिखा?"
       },
-      "minutes": 7,
-      "level": "core",
-      "config": {
-        "kind": "informal-letter",
-        "lang": "hi",
-        "task": {
-          "en": "You are at Kaziranga. Write a friendly letter home to a friend.",
-          "hi": "तुम काजीरंगा में हो। अपनी सहेली या दोस्त को एक प्यारा-सा पत्र लिखो।"
-        },
-        "parts": [
-          {
-            "id": "sender",
-            "slot": "sender",
-            "text": {
-              "en": "Kaziranga National Park, Assam",
-              "hi": "काजीरंगा राष्ट्रीय उद्यान, असम"
-            }
-          },
-          {
-            "id": "date",
-            "slot": "date",
-            "text": {
-              "en": "5 December 2026",
-              "hi": "5 दिसंबर 2026"
-            }
-          },
-          {
-            "id": "hello",
-            "slot": "salutation",
-            "text": {
-              "en": "Dear Anu,",
-              "hi": "प्रिय अनु,"
-            }
-          },
-          {
-            "id": "b1",
-            "slot": "body",
-            "text": {
-              "en": "I am writing from Kaziranga, where I have come with my family. This morning we rode an elephant through the tall grass.",
-              "hi": "मैं परिवार के साथ काजीरंगा आई हूँ और यहीं से यह पत्र लिख रही हूँ। आज सुबह हमने हाथी पर बैठकर ऊँची घास के बीच सैर की।"
-            }
-          },
-          {
-            "id": "b2",
-            "slot": "body",
-            "text": {
-              "en": "We saw a one-horned rhino, herds of deer and wild buffaloes grazing in the grass.",
-              "hi": "हमने एक सींग वाला गैंडा देखा, साथ ही हिरणों और जंगली भैंसों के झुंड घास चरते देखे।"
-            }
-          },
-          {
-            "id": "b3",
-            "slot": "body",
-            "text": {
-              "en": "In the afternoon we reached a beel full of birds. Next time you must come with us.",
-              "hi": "दोपहर में हम पक्षियों से भरी एक बील पर पहुँचे। अगली बार तुम्हें भी हमारे साथ आना है।"
-            }
-          },
-          {
-            "id": "close",
-            "slot": "close",
-            "text": {
-              "en": "Your friend,",
-              "hi": "तुम्हारी सहेली,"
-            }
-          },
-          {
-            "id": "name",
-            "slot": "signature",
-            "text": {
-              "en": "Rita",
-              "hi": "रीता"
-            }
-          }
-        ]
+      "right": {
+       "en": "चाचा अरूप",
+       "hi": "चाचा अरूप"
       },
-      "steps": [
+      "why": {
+       "en": "The last line signs it: 'तुम्हारे चाचा अरूप'.",
+       "hi": "आख़िरी पंक्ति में नाम है: 'तुम्हारे चाचा अरूप'।"
+      }
+     },
+     {
+      "id": "kise",
+      "left": {
+       "en": "Who is it written for?",
+       "hi": "यह किसके लिए लिखा है?"
+      },
+      "right": {
+       "en": "the children, 'प्रिय बच्चो'",
+       "hi": "बच्चों के लिए, 'प्रिय बच्चो'"
+      },
+      "why": {
+       "en": "The first line names the readers.",
+       "hi": "पहली पंक्ति पढ़ने वालों का नाम लेती है।"
+      }
+     },
+     {
+      "id": "kahaan",
+      "left": {
+       "en": "Where is it written from?",
+       "hi": "यह कहाँ से लिखा गया है?"
+      },
+      "right": {
+       "en": "काजीरंगा, असम",
+       "hi": "काजीरंगा, असम"
+      },
+      "why": {
+       "en": "He is writing from inside the park in Assam.",
+       "hi": "वह असम के उद्यान के भीतर से लिख रहा है।"
+      }
+     },
+     {
+      "id": "nadi",
+      "left": {
+       "en": "Which river does the park stand on?",
+       "hi": "उद्यान किस नदी के किनारे है?"
+      },
+      "right": {
+       "en": "the ब्रह्मपुत्र",
+       "hi": "ब्रह्मपुत्र"
+      },
+      "why": {
+       "en": "The park is on the bank of the Brahmaputra.",
+       "hi": "उद्यान ब्रह्मपुत्र के तट पर है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does the letter tell us who it is from?",
+      "hi": "क्या पत्र बताता है कि वह किसका है?"
+     },
+     "options": [
+      {
+       "id": "yes",
+       "en": "Yes, the writer signs it at the end",
+       "hi": "हाँ, लिखने वाले ने अंत में नाम लिखा है"
+      },
+      {
+       "id": "no",
+       "en": "No, the writer stays unknown",
+       "hi": "नहीं, लिखने वाला अनजाना रहता है"
+      }
+     ],
+     "answer": "yes"
+    },
+    {
+     "kind": "do",
+     "target": "left:kaun",
+     "expect": "matched:kaun",
+     "say": {
+      "en": "Join the question about who wrote it.",
+      "hi": "किसने लिखा, इस सवाल को जोड़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "left:nadi",
+     "expect": "matched:nadi",
+     "say": {
+      "en": "Now the river.",
+      "hi": "अब नदी वाला सवाल।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What kind of writing is this piece?",
+        "hi": "यह पाठ किस तरह की रचना है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "part:sender",
-          "expect": "placed:sender",
-          "say": {
-            "en": "Tap the address card and drop it at the top of the letter.",
-            "hi": "पते वाला कार्ड चुनो और उसे पत्र के सबसे ऊपर रखो।"
-          }
+         "en": "A letter to children",
+         "hi": "बच्चों को लिखा पत्र"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "What comes right after the date in a letter to a friend?",
-            "hi": "दोस्त को लिखे पत्र में तारीख़ के बाद क्या आता है?"
-          },
-          "options": [
-            {
-              "id": "greet",
-              "en": "The greeting, such as प्रिय अनु",
-              "hi": "संबोधन, जैसे प्रिय अनु"
-            },
-            {
-              "id": "name",
-              "en": "Your name",
-              "hi": "तुम्हारा नाम"
-            }
-          ],
-          "answer": "greet"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "complete",
-          "say": {
-            "en": "Place every part in its slot and press Check.",
-            "hi": "हर भाग को उसकी जगह पर रखो और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "A friendly letter has a fixed shape: your address, the date, a greeting, the message in short paragraphs, closing words and your name. Following this shape makes the letter easy to read.",
-            "hi": "दोस्त को लिखे पत्र का एक तय रूप होता है: अपना पता, तारीख़, संबोधन, छोटे अनुच्छेदों में संदेश, समापन के शब्द और अपना नाम। इस रूप का पालन करने से पत्र पढ़ने में सरल होता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which closing words suit a letter to a friend?",
-                "hi": "दोस्त को लिखे पत्र में कौन-से समापन शब्द ठीक हैं?"
-              },
-              "options": [
-                {
-                  "en": "तुम्हारी सहेली",
-                  "hi": "तुम्हारी सहेली"
-                },
-                {
-                  "en": "भवदीय",
-                  "hi": "भवदीय"
-                },
-                {
-                  "en": "आपका आज्ञाकारी",
-                  "hi": "आपका आज्ञाकारी"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "A friend's letter ends warmly, like तुम्हारी सहेली.",
-                "hi": "दोस्त का पत्र स्नेह से समाप्त होता है, जैसे तुम्हारी सहेली।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "भवदीय belongs to a formal letter.",
-                  "hi": "भवदीय औपचारिक पत्र में आता है।"
-                },
-                {
-                  "en": "आपका आज्ञाकारी is for elders or officers.",
-                  "hi": "आपका आज्ञाकारी बड़ों या अधिकारियों के लिए है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Write a short letter to a friend about the best place you have visited.",
-            "hi": "अपने सबसे अच्छे घूमे हुए स्थान के बारे में दोस्त को छोटा पत्र लिखो।"
-          }
+         "en": "A story with invented characters",
+         "hi": "बनी हुई पात्रों वाली कहानी"
         }
-      ]
-    },
-    {
-      "id": "c05-hindi-ehve1-ch08-animals",
-      "topic": "2",
-      "template": "sort",
-      "title": {
-        "en": "Grass or water?",
-        "hi": "घास या पानी?"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "land",
-            "label": {
-              "en": "Grassland and forest",
-              "hi": "घास का मैदान और जंगल"
-            }
-          },
-          {
-            "id": "water",
-            "label": {
-              "en": "Beel and water edge",
-              "hi": "बील और पानी का किनारा"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "rhino",
-            "text": {
-              "en": "One-horned rhino",
-              "hi": "एक सींग वाला गैंडा"
-            },
-            "bin": "land",
-            "why": {
-              "en": "The rhino grazes in the grass of the park.",
-              "hi": "गैंडा उद्यान की घास चरता है।"
-            }
-          },
-          {
-            "id": "buffalo",
-            "text": {
-              "en": "Wild buffalo",
-              "hi": "जंगली भैंसा"
-            },
-            "bin": "land",
-            "why": {
-              "en": "Wild buffaloes graze in herds.",
-              "hi": "जंगली भैंसे झुंड में घास चरते हैं।"
-            }
-          },
-          {
-            "id": "deer",
-            "text": {
-              "en": "Deer",
-              "hi": "हिरण"
-            },
-            "bin": "land",
-            "why": {
-              "en": "Deer feed on grass and bushes.",
-              "hi": "हिरण घास और झाड़ियाँ चरते हैं।"
-            }
-          },
-          {
-            "id": "tusker",
-            "text": {
-              "en": "Wild elephant",
-              "hi": "जंगली हाथी"
-            },
-            "bin": "land",
-            "why": {
-              "en": "Wild elephants roam the grassland with their calves.",
-              "hi": "जंगली हाथी बच्चों के साथ घास के मैदान में घूमते हैं।"
-            }
-          },
-          {
-            "id": "pelican",
-            "text": {
-              "en": "Pelican",
-              "hi": "पेलिकन"
-            },
-            "bin": "water",
-            "why": {
-              "en": "Pelicans are water birds seen at the beel.",
-              "hi": "पेलिकन जल पक्षी हैं, बील पर दिखते हैं।"
-            }
-          },
-          {
-            "id": "sarus",
-            "text": {
-              "en": "Stork",
-              "hi": "सारस"
-            },
-            "bin": "water",
-            "why": {
-              "en": "Storks wade at the water's edge.",
-              "hi": "सारस पानी के किनारे चलते हैं।"
-            }
-          },
-          {
-            "id": "egret",
-            "text": {
-              "en": "Egret",
-              "hi": "बगुला"
-            },
-            "bin": "water",
-            "why": {
-              "en": "Egrets stand in shallow water to catch fish.",
-              "hi": "बगुला छिछले पानी में खड़े होकर मछली पकड़ता है।"
-            }
-          },
-          {
-            "id": "otter",
-            "text": {
-              "en": "Otter",
-              "hi": "ऊदबिलाव"
-            },
-            "bin": "water",
-            "why": {
-              "en": "Otters play and swim in the beel.",
-              "hi": "ऊदबिलाव बील में तैरते और उछलते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
+       ],
+       "answer": 0,
+       "why": {
+        "en": "शुरू में 'प्रिय बच्चो' और अंत में हस्ताक्षर — यही पत्र है.",
+        "hi": "शुरू में 'प्रिय बच्चो' और अंत में हस्ताक्षर — यही पत्र है."
+       },
+       "wrong": [
+        "",
         {
-          "kind": "do",
-          "target": "card:rhino",
-          "expect": "placed:rhino",
-          "say": {
-            "en": "Tap the rhino card and put it in its place.",
-            "hi": "गैंडे का कार्ड चुनकर उसकी जगह पर रखो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Where will you find an otter?",
-            "hi": "ऊदबिलाव कहाँ मिलेगा?"
-          },
-          "options": [
-            {
-              "id": "water",
-              "en": "In the beel",
-              "hi": "बील में"
-            },
-            {
-              "id": "grass",
-              "en": "In the tall grass",
-              "hi": "ऊँची घास में"
-            }
-          ],
-          "answer": "water"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Sort all the cards and press Check.",
-            "hi": "सारे कार्ड छाँटो और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Kaziranga has many homes within it. Big grass-eaters like the rhino, buffalo and elephant live on the grassland; water birds and otters live at the beel. Each animal has a home that gives it food.",
-            "hi": "काजीरंगा के अंदर कई घर हैं। गैंडा, भैंसा और हाथी जैसे बड़े घास खाने वाले घास के मैदान में रहते हैं; जल पक्षी और ऊदबिलाव बील पर रहते हैं। हर जीव के घर में उसका भोजन मिलता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Why are birds like the pelican seen at the beel?",
-                "hi": "पेलिकन जैसे पक्षी बील पर क्यों दिखते हैं?"
-              },
-              "options": [
-                {
-                  "en": "They find fish and water there",
-                  "hi": "वहाँ उन्हें मछली और पानी मिलता है"
-                },
-                {
-                  "en": "They dislike grass",
-                  "hi": "उन्हें घास पसंद नहीं"
-                },
-                {
-                  "en": "They are afraid of the rhino",
-                  "hi": "वे गैंडे से डरते हैं"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "A beel is rich in fish, which water birds eat.",
-                "hi": "बील में मछलियाँ बहुत होती हैं, जो जल पक्षी खाते हैं।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Birds do not avoid grass for this reason.",
-                  "hi": "पक्षी इस कारण घास से दूर नहीं रहते।"
-                },
-                {
-                  "en": "The pelicans gather for food, not out of fear.",
-                  "hi": "पेलिकन भोजन के लिए इकट्ठे होते हैं, डर से नहीं।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "If you could add one more animal to each group, which would they be?",
-            "hi": "हर समूह में एक और जानवर जोड़ना हो तो कौन-से जोड़ोगे?"
-          }
+         "en": "कहानी में लिखने वाला पाठक को नाम से नहीं पुकारता.",
+         "hi": "कहानी में लिखने वाला पाठक को नाम से नहीं पुकारता."
         }
-      ]
+       ]
+      }
+     ]
     },
     {
-      "id": "c05-hindi-ehve1-ch08-groups",
-      "topic": "3",
-      "template": "match",
-      "title": {
-        "en": "Groups of things",
-        "hi": "समूह के नाम"
+     "kind": "explain",
+     "say": {
+      "en": "A letter gives the writer, the reader and the place it comes from. Here that is चाचा अरूप, the children, and काजीरंगा in असम on the ब्रह्मपुत्र.",
+      "hi": "पत्र लिखने वाले, पढ़ने वाले और जगह, तीनों बता देता है। यहाँ वे हैं चाचा अरूप, बच्चे, और ब्रह्मपुत्र के किनारे असम का काजीरंगा।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Join the two pairs you have not tried yet.",
+      "hi": "बाक़ी दो जोड़ियाँ भी जोड़कर देखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch08-gainda",
+   "topic": "2",
+   "template": "sequence",
+   "title": {
+    "en": "Put the rhino's story in order",
+    "hi": "गैंडे की कहानी क्रम में लगाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "rhinos lived from Peshawar in the west to Assam in the east",
+       "hi": "गैंडे पश्चिम में पेशावर से पूर्व में असम तक रहते थे"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "people hunted them to get the horn",
+       "hi": "लोग सींग पाने के लिए उनका शिकार करने लगे"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "people believed the horn had medicinal value",
+       "hi": "लोग मानते थे कि सींग में औषधि का गुण है"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "scientists proved the horn has nothing of the kind",
+       "hi": "वैज्ञानिकों ने सिद्ध किया कि सींग में ऐसा कुछ नहीं"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "their numbers fell, and over half are now in Kaziranga",
+       "hi": "उनकी संख्या घट गई, और आधे से ज़्यादा अब काजीरंगा में हैं"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Did the hunt begin before or after the scientists proved there was no medicine in the horn?",
+      "hi": "शिकार पहले शुरू हुआ या बाद में, जब वैज्ञानिकों ने सींग में औषधि न होना सिद्ध किया?"
+     },
+     "options": [
+      {
+       "id": "before",
+       "en": "Before: the belief came first, the proof later",
+       "hi": "पहले: पहले मान्यता थी, सबूत बाद में आया"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "style": "cards",
-        "pairs": [
-          {
-            "id": "jhund",
-            "left": {
-              "en": "Jhund",
-              "hi": "झुंड"
-            },
-            "right": {
-              "en": "Of elephants",
-              "hi": "हाथियों का"
-            },
-            "why": {
-              "en": "We say a herd, jhund, of elephants.",
-              "hi": "हाथियों के समूह को झुंड कहते हैं।"
-            }
-          },
-          {
-            "id": "guchha",
-            "left": {
-              "en": "Guchha",
-              "hi": "गुच्छा"
-            },
-            "right": {
-              "en": "Of grapes",
-              "hi": "अंगूरों का"
-            },
-            "why": {
-              "en": "Grapes hang in a bunch, guchha.",
-              "hi": "अंगूर गुच्छे में लगते हैं।"
-            }
-          },
-          {
-            "id": "chhatta",
-            "left": {
-              "en": "Chhatta",
-              "hi": "छत्ता"
-            },
-            "right": {
-              "en": "Of honeybees",
-              "hi": "मधुमक्खियों का"
-            },
-            "why": {
-              "en": "Bees live together in a hive, chhatta.",
-              "hi": "मधुमक्खियाँ छत्ते में रहती हैं।"
-            }
-          },
-          {
-            "id": "bheed",
-            "left": {
-              "en": "Bheed",
-              "hi": "भीड़"
-            },
-            "right": {
-              "en": "Of people",
-              "hi": "लोगों की"
-            },
-            "why": {
-              "en": "A crowd of people is bheed.",
-              "hi": "लोगों के समूह को भीड़ कहते हैं।"
-            }
-          },
-          {
-            "id": "gattha",
-            "left": {
-              "en": "Gattha",
-              "hi": "गट्ठर"
-            },
-            "right": {
-              "en": "Of wood sticks",
-              "hi": "लकड़ियों का"
-            },
-            "why": {
-              "en": "Sticks are tied in a bundle, gattha.",
-              "hi": "लकड़ियाँ बाँधकर गट्ठर बनता है।"
-            }
-          },
-          {
-            "id": "revad",
-            "left": {
-              "en": "Revad",
-              "hi": "रेवड़"
-            },
-            "right": {
-              "en": "Of sheep",
-              "hi": "भेड़ों का"
-            },
-            "why": {
-              "en": "A flock of sheep is revad.",
-              "hi": "भेड़ों के समूह को रेवड़ कहते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
+      {
+       "id": "after",
+       "en": "After: they hunted once they knew it was useless",
+       "hi": "बाद में: जब जान लिया कि कुछ नहीं, तब शिकार किया"
+      }
+     ],
+     "answer": "before"
+    },
+    {
+     "kind": "do",
+     "target": "item:s1",
+     "expect": "placed:s1",
+     "say": {
+      "en": "Tap the card that comes first, then its place.",
+      "hi": "पहले वाला कार्ड छुओ, फिर उसकी जगह।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:s4",
+     "expect": "placed:s4",
+     "say": {
+      "en": "Now the proof.",
+      "hi": "अब सबूत वाला कार्ड।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which card has to come last?",
+        "hi": "कौन सा कार्ड सबसे बाद में आएगा?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "left:jhund",
-          "expect": "matched:jhund",
-          "say": {
-            "en": "Tap झुंड, then tap what the word goes with.",
-            "hi": "झुंड पर टैप करो, फिर उसके साथ आने वाला शब्द चुनो।"
-          }
+         "en": "Their numbers fell and half are in Kaziranga now",
+         "hi": "संख्या घटी और आधे अब काजीरंगा में"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "What goes with छत्ता?",
-            "hi": "'छत्ता' किसके साथ आता है?"
-          },
-          "options": [
-            {
-              "id": "bee",
-              "en": "Honeybees",
-              "hi": "मधुमक्खियाँ"
-            },
-            {
-              "id": "sheep",
-              "en": "Sheep",
-              "hi": "भेड़ें"
-            }
-          ],
-          "answer": "bee"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "all-matched",
-          "say": {
-            "en": "Match the rest and press Check.",
-            "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "Hindi has a special word for each group: झुंड of elephants, गुच्छा of grapes, छत्ता of bees. Using the right group word makes your sentence sound natural.",
-            "hi": "हिंदी में हर समूह के लिए खास शब्द है: हाथियों का झुंड, अंगूरों का गुच्छा, मधुमक्खियों का छत्ता। सही समूह-शब्द वाले वाक्य स्वाभाविक लगते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Which group word is right for sheep?",
-                "hi": "भेड़ों के लिए कौन-सा समूह-शब्द ठीक है?"
-              },
-              "options": [
-                {
-                  "en": "गट्ठर",
-                  "hi": "गट्ठर"
-                },
-                {
-                  "en": "रेवड़",
-                  "hi": "रेवड़"
-                },
-                {
-                  "en": "गुच्छा",
-                  "hi": "गुच्छा"
-                }
-              ],
-              "answer": 1,
-              "why": {
-                "en": "A flock of sheep is called a revad.",
-                "hi": "भेड़ों के समूह को रेवड़ कहते हैं।"
-              },
-              "wrong": [
-                {
-                  "en": "A gattha is a bundle of sticks.",
-                  "hi": "गट्ठर लकड़ियों का बँधा हुआ ढेर है।"
-                },
-                "",
-                {
-                  "en": "A guchha is a bunch of fruit or flowers.",
-                  "hi": "गुच्छा फल या फूलों का होता है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Write four sentences with four of these group words.",
-            "hi": "इन समूह-शब्दों में से चार से चार वाक्य लिखो।"
-          }
+         "en": "People believed the horn was medicine",
+         "hi": "लोग मानते थे कि सींग औषधि है"
         }
-      ]
+       ],
+       "answer": 0,
+       "why": {
+        "en": "संख्याओं की गिरावट सबसे आख़िरी नतीजा है.",
+        "hi": "संख्याओं की गिरावट सबसे आख़िरी नतीजा है."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "मान्यता तो शुरुआत में है, नतीजा नहीं.",
+         "hi": "मान्यता तो शुरुआत में है, नतीजा नहीं."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The story runs as a chain: a wide range, then the hunt, then the belief behind the hunt, then the proof that the belief was wrong, and last the numbers we are left with.",
+      "hi": "कहानी एक ज़ंजीर की तरह चलती है: चौड़ा फैलाव, फिर शिकार, फिर वह मान्यता जिस पर शिकार टिका था, फिर यह सबूत कि मान्यता ग़लत थी, और आख़िर में बची हुई संख्या।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and see the cards dealt in a different order.",
+      "hi": "फिर से शुरू करो और कार्ड दूसरे क्रम में बँटते देखो।"
+     }
     }
-  ],
-  "images": [
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch08-din",
+   "topic": "3",
+   "template": "sort-desk",
+   "title": {
+    "en": "Which morning was it?",
+    "hi": "कौन सी सुबह थी?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "sort",
+    "title": {
+     "en": "Two trays: the morning on the elephant, the morning in the jeep",
+     "hi": "दो डिब्बे: हाथी वाली सुबह, जीप वाली सुबह"
+    },
+    "prompt": {
+     "en": "One card at a time. Tap the tray for the day it belongs to.",
+     "hi": "एक बार में एक कार्ड। जिस दिन का वह है उसका डिब्बा छुओ।"
+    },
+    "bins": [
+     {
+      "id": "hathi",
+      "label": {
+       "en": "on the elephant",
+       "hi": "हाथी की सवारी"
+      }
+     },
+     {
+      "id": "jeep",
+      "label": {
+       "en": "in the jeep",
+       "hi": "जीप वाली सवारी"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c1",
+      "text": {
+       "en": "a one-horned rhino standing its ground",
+       "hi": "एक सींग वाला गैंडा जो वहीं जमा रहा"
+      },
+      "bin": "hathi",
+      "why": {
+       "en": "The rhino was seen on the first morning, from the elephant.",
+       "hi": "गैंडा पहली सुबह हाथी से दिखा।"
+      }
+     },
+     {
+      "id": "c2",
+      "text": {
+       "en": "pelicans, cranes and herons on a lake",
+       "hi": "झील पर पेलिकन, सारस और बगुले"
+      },
+      "bin": "jeep",
+      "why": {
+       "en": "The बील with its birds came on the jeep morning.",
+       "hi": "पक्षियों वाली बील जीप वाली सुबह आई।"
+      }
+     },
+     {
+      "id": "c3",
+      "text": {
+       "en": "herds of deer and wild buffalo grazing",
+       "hi": "चरते हिरणों और जंगली भैंसों के झुंड"
+      },
+      "bin": "hathi",
+      "why": {
+       "en": "They were the first animals seen that morning.",
+       "hi": "उस सुबह सबसे पहले वही पशु दिखे।"
+      }
+     },
+     {
+      "id": "c4",
+      "text": {
+       "en": "otters playing in the water",
+       "hi": "पानी में उछलते ऊदबिलाव"
+      },
+      "bin": "jeep",
+      "why": {
+       "en": "They were in the बील on the second morning.",
+       "hi": "वे दूसरी सुबह बील में थे।"
+      }
+     },
+     {
+      "id": "c5",
+      "text": {
+       "en": "four kinds of deer, and a wild boar",
+       "hi": "चार तरह के हिरण, और एक जंगली सूअर"
+      },
+      "bin": "hathi",
+      "why": {
+       "en": "The deer and the boar belong to the elephant morning.",
+       "hi": "हिरण और सूअर हाथी वाली सुबह के हैं।"
+      }
+     },
+     {
+      "id": "c6",
+      "text": {
+       "en": "a herd of wild elephants with calves",
+       "hi": "बच्चों वाला जंगली हाथियों का झुंड"
+      },
+      "bin": "jeep",
+      "why": {
+       "en": "The herd crossed the path as they drove back in the jeep.",
+       "hi": "जीप से लौटते समय झुंड रास्ता पार कर रहा था।"
+      }
+     },
+     {
+      "id": "c7",
+      "text": {
+       "en": "a forest guard travelling along",
+       "hi": "साथ चलता वन संरक्षक"
+      },
+      "bin": "jeep",
+      "why": {
+       "en": "The guard came on the second day's drive.",
+       "hi": "वन संरक्षक दूसरे दिन की सवारी में साथ था।"
+      }
+     },
+     {
+      "id": "c8",
+      "text": {
+       "en": "setting out before the sun was up",
+       "hi": "सूरज निकलने से पहले निकलना"
+      },
+      "bin": "hathi",
+      "why": {
+       "en": "On the first morning they rose very early for the elephant ride.",
+       "hi": "पहली सुबह हाथी की सवारी के लिए बहुत सवेरे उठना पड़ा।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the chapter: Kaziranga grassland at dawn",
-      "shows": "Tall elephant grass with mist, a rhino far in the distance, a river beyond",
-      "view": "Wide 16:9, soft sunrise",
-      "right": "Real Assam floodplain grassland",
-      "avoid": "Close wildlife"
+     "kind": "predict",
+     "say": {
+      "en": "Was the rhino seen from the elephant or from the jeep?",
+      "hi": "गैंडा हाथी से दिखा या जीप से?"
+     },
+     "options": [
+      {
+       "id": "hathi",
+       "en": "From the elephant, on the first morning",
+       "hi": "हाथी से, पहली सुबह"
+      },
+      {
+       "id": "jeep",
+       "en": "From the jeep, on the second morning",
+       "hi": "जीप से, दूसरी सुबह"
+      }
+     ],
+     "answer": "hathi"
     },
     {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "2",
-      "use": "Sort card: Indian one-horned rhinoceros",
-      "shows": "A one-horned rhino standing, body folds like armour",
-      "view": "Side view cut-out",
-      "right": "Single horn, thick folded skin",
-      "avoid": "Two horns"
+     "kind": "do",
+     "target": "bin:hathi",
+     "expect": "filed:c1",
+     "say": {
+      "en": "File the rhino card.",
+      "hi": "गैंडे वाला कार्ड डालो।"
+     }
     },
     {
-      "n": 3,
-      "kind": "SCN",
-      "topic": "2",
-      "use": "Sort card: a beel with water birds",
-      "shows": "A shallow wetland with pelicans and egrets",
-      "view": "Wide, long lens",
-      "right": "Birds in water, reeds"
+     "kind": "do",
+     "target": "bin:jeep",
+     "expect": "filed:c2",
+     "say": {
+      "en": "Now the lake birds.",
+      "hi": "अब झील के पक्षी।"
+     }
     },
     {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Letter lab: an elephant safari seen from the back",
-      "shows": "A line of safari elephants in tall grass with riders seen from behind",
-      "view": "Wide",
-      "right": "Riders in cotton, mahouts, backs only",
-      "avoid": "Faces"
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which animal could not be put in either tray?",
+        "hi": "कौन सा पशु किसी भी डिब्बे में नहीं रखा जा सकता?"
+       },
+       "options": [
+        {
+         "en": "The tiger, because it was never seen",
+         "hi": "बाघ, क्योंकि वह दिखा ही नहीं"
+        },
+        {
+         "en": "The rhino, because it ran away",
+         "hi": "गैंडा, क्योंकि वह भाग गया"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "बाघ रात में निकलता है, इसलिए वह दिखा ही नहीं.",
+        "hi": "बाघ रात में निकलता है, इसलिए वह दिखा ही नहीं."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "गैंडा तो वहीं जमा रहा, दिखा था.",
+         "hi": "गैंडा तो वहीं जमा रहा, दिखा था."
+        }
+       ]
+      }
+     ]
     },
     {
-      "n": 5,
-      "kind": "OBJ",
-      "topic": "3",
-      "use": "Match cards: herd, bunch, hive, bundle, flock",
-      "shows": "Five small photos: elephants, grapes, honeycomb, sticks bundle, sheep",
-      "view": "Separate square cut-outs",
-      "right": "Clear subject each"
+     "kind": "explain",
+     "say": {
+      "en": "The two mornings divide the animals cleanly: the elephant ride gave the grass animals, the jeep gave the water birds, the otters and the elephant herd.",
+      "hi": "दो सुबहें पशुओं को साफ़ बाँट देती हैं: हाथी की सवारी में घास के पशु मिले, जीप में पानी के पक्षी, ऊदबिलाव और हाथियों का झुंड।"
+     }
     },
     {
-      "n": 6,
-      "kind": "MAP",
-      "topic": "2",
-      "use": "Context: Assam relief map base without names",
-      "shows": "A relief map of Assam with the Brahmaputra drawn plain",
-      "view": "Top-down",
-      "right": "River visible, no labels",
-      "avoid": "Names"
+     "kind": "explore",
+     "say": {
+      "en": "Reset and file the rest without a wrong tap.",
+      "hi": "रीसेट करो और बाक़ी कार्ड बिना ग़लत टैप के डालो।"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-ch08-samooh",
+   "topic": "4",
+   "template": "bhasha",
+   "title": {
+    "en": "Carry each card to its group word",
+    "hi": "हर कार्ड को उसके समूह-शब्द तक ले जाओ"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "groups",
+    "task": {
+     "en": "Which group word does each card belong with?",
+     "hi": "हर कार्ड किस समूह-शब्द के साथ बैठता है?"
+    },
+    "bins": [
+     {
+      "id": "jhund",
+      "name": {
+       "en": "झुंड",
+       "hi": "झुंड"
+      }
+     },
+     {
+      "id": "guchchha",
+      "name": {
+       "en": "गुच्छा",
+       "hi": "गुच्छा"
+      }
+     },
+     {
+      "id": "revad",
+      "name": {
+       "en": "रेवड़",
+       "hi": "रेवड़"
+      }
+     },
+     {
+      "id": "gatthar",
+      "name": {
+       "en": "गट्ठर",
+       "hi": "गट्ठर"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "hathi",
+      "text": {
+       "en": "हाथी",
+       "hi": "हाथी"
+      },
+      "bin": "jhund",
+      "why": {
+       "en": "Elephants move together, so they go in a झुंड.",
+       "hi": "हाथी साथ चलते हैं, इसलिए वे झुंड में आते हैं।"
+      }
+     },
+     {
+      "id": "hiran",
+      "text": {
+       "en": "हिरण",
+       "hi": "हिरण"
+      },
+      "bin": "jhund",
+      "why": {
+       "en": "The piece speaks of herds of deer: हिरणों के झुंड.",
+       "hi": "पाठ में हिरणों के झुंड की बात है।"
+      }
+     },
+     {
+      "id": "angoor",
+      "text": {
+       "en": "अंगूर",
+       "hi": "अंगूर"
+      },
+      "bin": "guchchha",
+      "why": {
+       "en": "Grapes hang from one stem: अंगूरों का गुच्छा.",
+       "hi": "अंगूर एक डंठल से लटकते हैं: अंगूरों का गुच्छा।"
+      }
+     },
+     {
+      "id": "phool",
+      "text": {
+       "en": "फूल",
+       "hi": "फूल"
+      },
+      "bin": "guchchha",
+      "why": {
+       "en": "Flowers joined together are a गुच्छा.",
+       "hi": "एक साथ जुड़े फूल गुच्छा होते हैं।"
+      }
+     },
+     {
+      "id": "bhed",
+      "text": {
+       "en": "भेड़ें",
+       "hi": "भेड़ें"
+      },
+      "bin": "revad",
+      "why": {
+       "en": "Sheep kept together are a रेवड़.",
+       "hi": "साथ रखी भेड़ें रेवड़ होती हैं।"
+      }
+     },
+     {
+      "id": "bakri",
+      "text": {
+       "en": "बकरियाँ",
+       "hi": "बकरियाँ"
+      },
+      "bin": "revad",
+      "why": {
+       "en": "Goats with a keeper are also a रेवड़.",
+       "hi": "चरवाहे के साथ बकरियाँ भी रेवड़ हैं।"
+      }
+     },
+     {
+      "id": "lakdi",
+      "text": {
+       "en": "लकड़ियाँ",
+       "hi": "लकड़ियाँ"
+      },
+      "bin": "gatthar",
+      "why": {
+       "en": "Sticks gathered and tied make a गट्ठर.",
+       "hi": "इकट्ठा करके बाँधी लकड़ियाँ गट्ठर बनती हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Does a झुंड hang from a stem?",
+      "hi": "क्या झुंड किसी डंठल से लटकता है?"
+     },
+     "options": [
+      {
+       "id": "no",
+       "en": "No, that is a गुच्छा",
+       "hi": "नहीं, वह गुच्छा है"
+      },
+      {
+       "id": "yes",
+       "en": "Yes, like grapes",
+       "hi": "हाँ, अंगूरों की तरह"
+      }
+     ],
+     "answer": "no"
+    },
+    {
+     "kind": "do",
+     "target": "bin:jhund",
+     "expect": "sorted:hathi",
+     "say": {
+      "en": "Carry the elephants to their group word.",
+      "hi": "हाथियों को उनके समूह-शब्द तक ले जाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:gatthar",
+     "expect": "sorted:lakdi",
+     "say": {
+      "en": "Now the sticks.",
+      "hi": "अब लकड़ियाँ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word would you use for flowers tied in one bunch?",
+        "hi": "एक साथ बँधे फूलों के लिए कौन शब्द इस्तेमाल करोगे?"
+       },
+       "options": [
+        {
+         "en": "गुच्छा",
+         "hi": "गुच्छा"
+        },
+        {
+         "en": "रेवड़",
+         "hi": "रेवड़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "एक साथ जुड़े फूलों का समूह गुच्छा है.",
+        "hi": "एक साथ जुड़े फूलों का समूह गुच्छा है."
+       },
+       "wrong": [
+        "",
+        {
+         "en": "रेवड़ भेड़-बकरियों का होता है.",
+         "hi": "रेवड़ भेड़-बकरियों का होता है."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each group word brings its kind of thing with it: a झुंड of animals on the move, a गुच्छा hanging from one stem, a रेवड़ of sheep or goats, a गट्ठर tied with a rope.",
+      "hi": "हर समूह-शब्द अपनी तरह की चीज़ साथ लाता है: चलते पशुओं का झुंड, एक डंठल से लटकता गुच्छा, भेड़-बकरियों का रेवड़, रस्सी से बँधा गट्ठर।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Try a card in the wrong group and read why the word refuses it.",
+      "hi": "किसी कार्ड को ग़लत समूह में डालो और देखो शब्द उसे क्यों नहीं लेता।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the chapter: Kaziranga grassland at dawn",
+   "shows": "Tall elephant grass with mist, a rhino far in the distance, a river beyond",
+   "view": "Wide 16:9, soft sunrise",
+   "right": "Real Assam floodplain grassland",
+   "avoid": "Close wildlife"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "2",
+   "use": "Sort card: Indian one-horned rhinoceros",
+   "shows": "A one-horned rhino standing, body folds like armour",
+   "view": "Side view cut-out",
+   "right": "Single horn, thick folded skin",
+   "avoid": "Two horns"
+  },
+  {
+   "n": 3,
+   "kind": "SCN",
+   "topic": "2",
+   "use": "Sort card: a beel with water birds",
+   "shows": "A shallow wetland with pelicans and egrets",
+   "view": "Wide, long lens",
+   "right": "Birds in water, reeds"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Letter lab: an elephant safari seen from the back",
+   "shows": "A line of safari elephants in tall grass with riders seen from behind",
+   "view": "Wide",
+   "right": "Riders in cotton, mahouts, backs only",
+   "avoid": "Faces"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "3",
+   "use": "Match cards: herd, bunch, hive, bundle, flock",
+   "shows": "Five small photos: elephants, grapes, honeycomb, sticks bundle, sheep",
+   "view": "Separate square cut-outs",
+   "right": "Clear subject each"
+  },
+  {
+   "n": 6,
+   "kind": "MAP",
+   "topic": "2",
+   "use": "Context: Assam relief map base without names",
+   "shows": "A relief map of Assam with the Brahmaputra drawn plain",
+   "view": "Top-down",
+   "right": "River visible, no labels",
+   "avoid": "Names"
+  }
+ ]
 }
