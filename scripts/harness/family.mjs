@@ -236,7 +236,6 @@ export const FAMILY_SCREENS = [
   // m2b-2, reversed: a child's own phone asks for a code and shows it (C342, C346; behind the Focus Lock's switch).
   [null, 'family-link', '/family/link', { flags: { focus_lock: true }, tap: '[data-link-start]', reset: 'delete from family.child_link_tries; delete from family.child_link_requests' }],
   ['fresh', 'family-welcome', '/family/welcome', {}],
-  ['consented', 'family-pin-setup', '/family/welcome/pin', {}],
   ['pinned', 'family-first-child', '/family/welcome/child', { parent: true }],
   ['full', 'family-home', '/family', {}],
   // H1 (C383): the header with the notifications bell and the hub entry (no Parent button), the Profile with Parent

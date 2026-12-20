@@ -63,11 +63,12 @@ async function readFamilyPage(): Promise<FamilyPage | null> {
   return { session, ...read, child, childChosen, parentMode, childLang: child?.language ?? read.account.uiLanguage, parentLang: read.account.uiLanguage };
 }
 
-// Where a family that has not finished the parent's first steps must go next: the consent tap, then the PIN, then the
+// Where a family that has not finished the parent's first steps must go next. Without a PIN, the one welcome screen
+// (agree, PIN and first child together, C650). With a PIN, only what is still missing: the consent tap, then the
 // first child. null once all three are done.
 export function firstStepsNext(p: FamilyPage): string | null {
-  if (!p.consents.study_core) return '/family/welcome';
-  if (!p.account.hasPin) return '/family/welcome/pin';
+  if (!p.account.hasPin) return '/family/welcome';
+  if (!p.consents.study_core) return '/family/welcome/consent';
   if (p.children.length === 0) return '/family/welcome/child';
   return null;
 }

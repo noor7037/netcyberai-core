@@ -12,8 +12,8 @@ import { classText, type Words } from '@/lib/family/fill';
 import { errorWords, familyApi } from './client';
 
 // Add or change a child (M1-2, C248; C263): first name only, the class (Nursery to Class 12), the board, the app's
-// language, the explanation style and the state. Class, board and state start empty: the parent chooses them (there
-// is no default).
+// language, the explanation style and the state. Class and board start empty: the parent chooses them (there is no
+// default). The state is optional (C650), except for the state board.
 export type ChildFormValue = { firstName: string; classLevel: number | null; board: string; language: 'en' | 'hi'; style: 'en' | 'hi' | 'hinglish'; stateCode: string; stream?: string };
 
 export function ChildForm({
@@ -140,9 +140,18 @@ export function ChildForm({
           {w[`fam.style.preview.${v.style}`]}
         </p>
       </div>
-      <Select id={`${prefix}-state`} label={w['fam.child.state']} required requiredText={w['fam.child.required']} value={v.stateCode} onChange={(e) => setV({ ...v, stateCode: e.target.value })} error={has('state') ? w['fam.err.state'] : undefined}>
-        <option value="" disabled>
-          {w['fam.child.statePick']}
+      <Select
+        id={`${prefix}-state`}
+        label={w['fam.child.state']}
+        helperText={v.board === 'STATE' ? undefined : w['fam.child.stateHelp']}
+        required={v.board === 'STATE'}
+        requiredText={w['fam.child.required']}
+        value={v.stateCode}
+        onChange={(e) => setV({ ...v, stateCode: e.target.value })}
+        error={has('state') ? w['fam.err.state'] : undefined}
+      >
+        <option value="" disabled={v.board === 'STATE'}>
+          {v.board === 'STATE' ? w['fam.child.statePick'] : w['fam.child.stateNone']}
         </option>
         {states.map((s) => (
           <option key={s.code} value={s.code}>

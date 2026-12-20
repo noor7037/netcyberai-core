@@ -191,7 +191,7 @@ describe('the parent area', () => {
     const child = { ...jar };
     delete child.ncf_parent;
     expect((await addChild(child, CHILD)).status).toBe(403);
-    const bad = await addChild(jar, { ...CHILD, firstName: 'Asha Verma', stateCode: '' });
+    const bad = await addChild(jar, { ...CHILD, firstName: 'Asha Verma', stateCode: 'IN-XX' });
     expect(bad.status).toBe(400);
     expect((await bad.json()).problems).toEqual(['first_name', 'state']);
     expect((await (await addChild(jar, { ...CHILD, classLevel: 13 })).json()).problems).toEqual(['class']);
