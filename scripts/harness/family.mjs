@@ -307,6 +307,10 @@ export const FAMILY_SCREENS = [
   ['full', 'family-study-catalog', '/family/study?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002' }],
   // The child's book (founder, 9 Nov 2026): Asha in CBSE Class 10 sees NCERT Science's 13 chapters in Study, and a
   // chapter opens the chapter reader inside the Family app (its topics, diagrams and labs). Put back in Class 7 after.
+  // C648: today's Start opens the written lesson itself, and a lesson further into the chapter opens from its own link.
+  ['full', 'family-lesson-home', '/family', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-mission-start]' }],
+  ['full', 'family-lesson-start', '/family', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-mission-start]', steps: [{ tap: '[data-mission-start]', wait: '[data-book-chapter] iframe' }, { frame: true, wait: '[data-mode="teach"]' }, { pause: 2500 }] }],
+  ['full', 'family-lesson-link', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-mode="teach"]' }, { pause: 2500 }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   ['full', 'family-study-search', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-study-search-input]', steps: [{ fill: { field: '[data-study-search-input]', value: 'chemical' }, wait: '[data-search-results]' }] }],

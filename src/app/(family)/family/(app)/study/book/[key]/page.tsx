@@ -11,6 +11,7 @@ import { loadChildSettings } from '@/lib/family/child-settings';
 import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
 import { readFamilySwitches, switchOn } from '@/lib/family/flags';
 import { openSubjects } from '@/lib/family/learning';
+import { LESSON_ID } from '@/lib/family/lesson-link';
 import { subjectAccess } from '@/lib/family/modules';
 import { photoGate } from '@/lib/family/photo-gate';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
@@ -34,7 +35,7 @@ import { t } from '@/lib/i18n';
 // open to this child, the voice and photo gates.
 export const dynamic = 'force-dynamic';
 
-export default async function BookChapterPage({ params, searchParams }: { params: { key: string }; searchParams?: { part?: string } }) {
+export default async function BookChapterPage({ params, searchParams }: { params: { key: string }; searchParams?: { part?: string; topic?: string } }) {
   const page = await requireFamilyPage();
   if (!page) redirect('/family/sign-in');
   const next = firstStepsNext(page);
@@ -60,10 +61,12 @@ export default async function BookChapterPage({ params, searchParams }: { params
   // W23: the child's "follow the voice" switch reaches the reader in its address.
   const settings = await familyPageRead(page, (db) => loadChildSettings(db, page.session.accountId, child.childId));
   // W24: ?part=test opens the chapter's own test (the Quizzes page's chapter tests); the reader takes "~test" after the chapter.
+  // C648: ?topic=t03 opens that lesson, which the reader takes the same way.
+  const part = searchParams?.part === 'test' ? '~test' : searchParams?.topic && LESSON_ID.test(searchParams.topic) ? `~${searchParams.topic}` : '';
   // C514: the chapter's own drawing template (by the book chapter's key or its catalog chapter), when the board is on.
   const drawing = switchOn(switches, DRAW_MODULE) ? templateForChapter([found.chapter.key, found.chapter.catalogKey], child.classLevel) : null;
   const drawOpen = drawing && drawing.parentGate ? await familyPageRead(page, (db) => drawAllowed(db, page.session.accountId, child.childId)) : true;
-  const src = `${readerSrc(found.book, found.chapter, lang).replace('#', `&host=family&child=${encodeURIComponent(child.childId)}${settings.autoScroll ? '' : '&follow=0'}#`)}${searchParams?.part === 'test' ? '~test' : ''}`;
+  const src = `${readerSrc(found.book, found.chapter, lang).replace('#', `&host=family&child=${encodeURIComponent(child.childId)}${settings.autoScroll ? '' : '&follow=0'}#`)}${part}`;
   return (
     <div lang={lang}>
       <BookChapter

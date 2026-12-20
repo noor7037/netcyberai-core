@@ -161,19 +161,13 @@ export default async function FamilyStudyPage({ searchParams }: { searchParams: 
         })),
       };
   };
-  // The child's book (founder, 9 Nov 2026; src/lib/family/books.ts): its chapters first, in the book's order, each
-  // opening the chapter reader, with the catalog chapter it teaches (Explain, topics, offline pack) on the same row.
+  // The child's book (founder, 9 Nov 2026; src/lib/family/books.ts): its chapters first, in the book's order. One tap opens
+  // the chapter with its written lessons (C648): the syllabus's own lines for that chapter, which asked the tutor, are not
+  // listed beside them.
   const book = access.open && sourceShown(mode, 'catalog') ? bookFor({ board, classLevel: child.classLevel, subject, schoolBooks }) : null;
-  const catalogByKey = new Map((catalog?.chapters ?? []).map((c) => [c.key, c]));
-  const inBook = new Set(book?.chapters.map((c) => c.catalogKey).filter((k): k is string => !!k && catalogByKey.has(k)) ?? []);
+  const inBook = new Set(book?.chapters.flatMap((c) => c.catalogKey ?? []) ?? []);
   const rows: SyllabusListChapter[] = [
-    ...(book?.chapters ?? []).map((bc): SyllabusListChapter => {
-      const c = bc.catalogKey ? catalogByKey.get(bc.catalogKey) : undefined;
-      const reader = { href: bookHref(bc.key), label: readerLabel };
-      const title = bc.title[lang === 'hi' ? 'hi' : 'en'];
-      // W22-S1 (C488): no "Explain this chapter" on a book row: the reader and its tutor teach the chapter.
-      return c ? { ...catalogRow(c), key: bc.key, title, reader, href: undefined, hrefLabel: undefined } : { key: bc.key, title, reader, status: publishedBadge, topics: [] };
-    }),
+    ...(book?.chapters ?? []).map((bc): SyllabusListChapter => ({ key: bc.key, title: bc.title[lang === 'hi' ? 'hi' : 'en'], reader: { href: bookHref(bc.key), label: readerLabel }, status: publishedBadge, topics: [] })),
     // A school's own book is the whole syllabus of its subject (C561): the board's catalog chapters are not added under it.
     ...(book?.audience === 'school' ? [] : (catalog?.chapters ?? []).filter((c) => !inBook.has(c.key)).map(catalogRow)),
     // S1 (C374), S3 (C376): a published chapter to read and hear that is not in the catalog (the parent's own, the showcase).

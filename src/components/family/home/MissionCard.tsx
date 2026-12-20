@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { topicHref } from '@/lib/family/lesson-link';
 import type { DayPlan } from '@/lib/family/plan';
 import { FamIcon } from '../FamIcon';
 import { TutorAvatar } from '../TutorAvatar';
@@ -12,7 +13,6 @@ import { MissionArt } from './art';
 export type MissionWords = { title: string; start: string; next: (topic: string) => string; progress: string; minutes: string; complete: string; emptyLead: string; study: string; done: string; todo: string };
 
 const titleLang = (title: string) => (/[ऀ-ॿ]/.test(title) ? 'hi' : 'en');
-const href = (i: { isTopic: boolean; topicKey: string }) => `/family/understand?kind=${i.isTopic ? 'topic' : 'chapter'}&key=${encodeURIComponent(i.topicKey)}`;
 
 export function MissionCard({ plan, words }: { plan: DayPlan; words: MissionWords }) {
   const total = plan.items.length;
@@ -68,7 +68,7 @@ export function MissionCard({ plan, words }: { plan: DayPlan; words: MissionWord
       <ol className="relative flex flex-col gap-1.5">
         {plan.items.slice(0, 4).map((i) => (
           <li key={i.topicKey}>
-            <Link href={href(i)} className="fam-lift flex min-h-[44px] items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-ink">
+            <Link href={topicHref(i.topicKey)} className="fam-lift flex min-h-[44px] items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-ink">
               <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${i.done ? 'bg-emerald text-white' : 'bg-lesson-lilac text-lesson-lilac-deep'}`}>
                 {i.done ? <FamIcon name="check" className="h-3.5 w-3.5" /> : <span className="h-2 w-2 rounded-full bg-lesson-lilac-deep" />}
               </span>
@@ -81,7 +81,7 @@ export function MissionCard({ plan, words }: { plan: DayPlan; words: MissionWord
         ))}
       </ol>
       {next && (
-        <Link href={href(next)} data-mission-start className="fam-press relative inline-flex min-h-[48px] items-center justify-center gap-2 self-start rounded-full bg-ink px-7 text-base font-bold text-white shadow-lg">
+        <Link href={topicHref(next.topicKey)} data-mission-start className="fam-press relative inline-flex min-h-[48px] items-center justify-center gap-2 self-start rounded-full bg-ink px-7 text-base font-bold text-white shadow-lg">
           {words.start}
           <span className="sr-only">{words.next(next.title)}</span>
           <FamIcon name="next" className="h-5 w-5" />

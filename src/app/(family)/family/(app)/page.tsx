@@ -21,12 +21,13 @@ import { readPlatformTutors } from '@/lib/family/tutors';
 import { childHabit } from '@/lib/family/habit';
 import { homePlan, plusOpen } from '@/lib/family/home-plan';
 import { childProgress, openSubjects } from '@/lib/family/learning';
+import { lessonParts, topicHref } from '@/lib/family/lesson-link';
 import { subjectAccess } from '@/lib/family/modules';
 import { dayPlan } from '@/lib/family/plan';
 import { servedQuizCards } from '@/lib/family/quiz-served';
 import { fill } from '@/lib/family/fill';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
-import { activeLinks, notifyOff, readSeen, schoolNewsFor, schoolSubjectIs, schoolTodayFor } from '@/lib/family/school';
+import { activeLinks, notifyOff, readSeen, requestSchoolBooks, schoolNewsFor, schoolSubjectIs, schoolTodayFor } from '@/lib/family/school';
 import { familyWords } from '@/lib/family/words';
 import { t, type MessageKey } from '@/lib/i18n';
 import { indiaDate } from '@/lib/time/india';
@@ -50,7 +51,6 @@ export default async function FamilyHomePage() {
   if (!page) redirect('/family/sign-in');
   const next = firstStepsNext(page);
   if (next) redirect(next);
-  const child = page.child!;
   const lang = page.childLang;
   // Two or more children and none chosen on this phone: ask who is learning first, never show the first child's day.
   if (!page.childChosen) {
@@ -60,6 +60,8 @@ export default async function FamilyHomePage() {
       </div>
     );
   }
+  // C648: today's plan takes the lessons of the book the child reads, their school's own when it has one.
+  const child = { ...page.child!, schoolBooks: await requestSchoolBooks(familyClaims(page.session), page.child!.childId).catch(() => [] as string[]) };
   const { progress, subjects, plan, habit, openToAll, links, schoolOn, meeting, seen, off, tutors, quizzes, settings, offlineOn } = await familyPageRead(page, async (db) => ({
     progress: await childProgress(db, page.session.accountId, child.childId, lang),
     subjects: isPrePrimary(child.classLevel) ? [] : await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),
@@ -105,7 +107,7 @@ export default async function FamilyHomePage() {
     <div lang={lang} data-fam-motion={settings.motion ? undefined : 'off'} className="flex min-h-screen flex-col">
       <FamilyHeader w={familyWords(lang, KEYS)} child={child} children={page.children} news={news?.total ?? 0} />
       <main className="fam-page">
-        {plan && offlineOn && plan.items.length > 0 && <PlanAutoSave childId={child.childId} items={plan.items.map((i) => ({ topicKey: i.topicKey, done: i.done }))} />}
+        {plan && offlineOn && plan.items.length > 0 && <PlanAutoSave childId={child.childId} items={plan.items.filter((i) => !lessonParts(i.topicKey)).map((i) => ({ topicKey: i.topicKey, done: i.done }))} />}
         {plan ? (
           <MissionCard
             plan={plan}
@@ -179,7 +181,7 @@ export default async function FamilyHomePage() {
         {meeting && (
           <section data-home-plan-tonight className="fam-card fam-section fam-rise bg-white">
             <h2 className="fam-h2 text-slate">{t(lang, 'fam.homePlan.childHome')}</h2>
-            <LinkRow href={`/family/understand?kind=topic&key=${encodeURIComponent(meeting.topicKey)}`} icon="bulb">
+            <LinkRow href={topicHref(meeting.topicKey)} icon="bulb">
               {meeting.title}
             </LinkRow>
           </section>
