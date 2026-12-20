@@ -780,7 +780,7 @@ const keysOf = (rows: Record<string, unknown>[]) => rows.flatMap((r) => [String(
 
 // ---- the Learning Vault (parent mode) ------------------------------------------------------------------------------
 
-// `removed`: the chat's turns were removed after the keep days (src/lib/family/chat-retention.ts); what stays is its day
+// `removed`: the chat's turns are gone (after the keep days, src/lib/family/chat-retention.ts, or beyond the feed's limit); what stays is its day
 // (lastAt) and its short summary, which may be null.
 export type VaultConversation = { conversationId: string; childId: string; subject: string; turns: number; files: number; updatedAt: string; lastAt: string; removed: boolean; summary: string | null; questions: { text: string; at: string }[] };
 

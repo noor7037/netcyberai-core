@@ -9856,7 +9856,7 @@ export const en = {
   'fam.vault.dayLabel': '{date}: {count} questions',
   'fam.vault.listTitle': 'Everything asked',
   'fam.vault.noQuestions': 'No questions kept in this chat.',
-  'fam.vault.removed': 'The full chat was removed after 90 days.',
+  'fam.vault.removed': 'The full chat is no longer kept.',
   'fam.vault.filteredBy': 'Showing {subject} only',
   'fam.vault.childFilter': 'Show questions of',
   'fam.check.hint': 'Need a hint?',

@@ -6,8 +6,8 @@ import { chatRetentionHandler, removeOldChats } from '@/lib/family/chat-retentio
 import { MemoryFileStorage } from '@/lib/storage/file-storage';
 
 // C652 (Decision Log C645): a child's raw tutor chat is kept 90 days, on the real migrations (PGlite). Turns older than
-// that go, files first; the chat's summary, day and count stay; the title (the child's words) is cleared when no turn is
-// left. Made-up people only.
+// that go, files first; the chat's summary, day and count stay; the title (the child's words) is cleared when its question
+// goes. Made-up people only.
 
 const A = 'c6520000-0000-4000-8000-0000000000a1';
 const B = 'c6520000-0000-4000-8000-0000000000b1';
@@ -105,14 +105,19 @@ describe('which turns go', () => {
     expect(await messages(c)).not.toContain(old);
   });
 
-  it('a chat with old and new turns keeps the new ones, its title and its summary', async () => {
+  it('a chat with old and new turns keeps the new ones and its summary; the title goes with the question it came from', async () => {
     const c = await chat();
+    const named = await chat({ title: 'a quest' });
+    await turn(named, CUT - 5 * 86_400_000);
+    await turn(named, NOW.getTime() - 86_400_000);
     await turn(c, CUT - 5 * 86_400_000);
     await turn(c, CUT - 5 * 86_400_000 + 1000, 'tutor');
     const fresh = await turn(c, NOW.getTime() - 86_400_000);
     await run(new MemoryFileStorage());
     expect(await messages(c)).toEqual([fresh]);
-    expect(await chatRow(c)).toMatchObject({ title: 'Why is one half the same as two fourths', summary: 'Equal fractions, practised.', turn_count: 3, status: 'open' });
+    expect(await chatRow(c)).toMatchObject({ title: null, summary: 'Equal fractions, practised.', turn_count: 3, status: 'open' });
+    // This title is the start of a question that is still there.
+    expect(await chatRow(named)).toMatchObject({ title: 'a quest' });
   });
 
   it('another family’s recent chat is untouched, and its old turns go as well', async () => {

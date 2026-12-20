@@ -11,7 +11,7 @@ type TutorFileType = Parameters<typeof tutorPendingKey>[2];
 //   2. remove those files from the private bucket, turn by turn,
 //   3. only then remove the turns of the batch (the rows of their files go with them).
 // A turn whose files could not be removed stays for the next run, and the files phase stops there; turns with no file
-// still go. Then the chat's title (the child's own words) is cleared once its last turn is gone, in the same functions
+// still go. A chat's title (the start of a question) goes with that question, in the same functions
 // (supabase/migrations/20261220100000_c652_chat_retention.sql). Files kept for a chapter test belong to no turn and are
 // never listed. Nothing a child wrote, no name and no storage key is logged: counts only.
 

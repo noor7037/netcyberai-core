@@ -3,8 +3,9 @@
 --
 -- What goes: family.tutor_messages rows whose created_at is more than the keep days old (a turn made exactly that long ago
 -- stays), and with each turn its family.tutor_attachments rows (the foreign key cascades; the job removes their files from
--- the private bucket first, in the app). What stays: the chat row with its summary, subject, dates and turn_count; a
--- chat's title is the child's own first words, so it is set to null once the chat has no turn left. A chat with no turn,
+-- the private bucket first, in the app). What stays: the chat row with its summary, subject, dates and turn_count. A chat's
+-- title is the child's own words, the start of a question, so it goes with that question, even when newer turns stay; the
+-- chat's next question gives it a new one. A chat with no turn,
 -- no summary, no quiz and no file of any kind is removed. Files kept for a chapter test (kept_for = 'test') belong to no
 -- turn and are never listed here. updated_at and last_at are not touched, so an old chat never moves up the list.
 --
@@ -36,8 +37,8 @@ end $$;
 revoke all on function family.chat_retention_files(timestamptz, integer, integer) from public, anon, authenticated, app_user, family_app, service_role;
 grant execute on function family.chat_retention_files(timestamptz, integer, integer) to nca_super;
 
--- 2. After a chat's last turn is gone (inside 3 and 4 only; nobody may call it): the title (the child's own words) is set
---    to null; a chat with nothing left to show is removed, unless a summary, a quiz or any file still belongs to it.
+-- 2. After turns of a chat are gone (inside 3 and 4 only; nobody may call it): the title (the start of a question) is set
+--    to null unless that question is still there; a chat with nothing left to show is removed, unless a summary, a quiz or any file still belongs to it.
 create function family.chat_retention_tidy(p_conversations uuid[])
 returns void
 language plpgsql security definer set search_path = '' as $$
@@ -45,7 +46,7 @@ begin
   if p_conversations is null or cardinality(p_conversations) = 0 then return; end if;
   update family.tutor_conversations c set title = null
    where c.conversation_id = any (p_conversations) and c.title is not null
-     and not exists (select 1 from family.tutor_messages m where m.conversation_id = c.conversation_id);
+     and not exists (select 1 from family.tutor_messages m where m.conversation_id = c.conversation_id and m.role = 'child' and starts_with(m.body, c.title));
   delete from family.tutor_conversations c
    where c.conversation_id = any (p_conversations)
      and c.summary is null

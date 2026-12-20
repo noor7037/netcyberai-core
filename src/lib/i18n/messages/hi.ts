@@ -9846,7 +9846,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.vault.dayLabel': '{date}: {count} सवाल',
   'fam.vault.listTitle': 'जो कुछ पूछा गया',
   'fam.vault.noQuestions': 'इस बातचीत में कोई सवाल नहीं रखा गया।',
-  'fam.vault.removed': 'पूरी बातचीत 90 दिन बाद हटा दी गई।',
+  'fam.vault.removed': 'पूरी बातचीत अब नहीं रखी गई है।',
   'fam.vault.filteredBy': 'सिर्फ़ {subject} दिख रहा है',
   'fam.vault.childFilter': 'किसके सवाल दिखाएँ',
   'fam.check.hint': 'संकेत चाहिए?',
