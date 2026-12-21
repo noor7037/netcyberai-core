@@ -158,6 +158,10 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/lib/ai/lab/tutor-v17.ts": {"@/lib/family/question-language", "@/lib/family/languages"},
     # Tutor prompt v20 (C530 records it) names the answer's language with the tutor's own detector (a pure function).
     "src/lib/ai/prompts/family.resolver/v20.ts": {"@/lib/family/question-language"},
+    # Tutor prompt v22: the intent classifier reads a sum with the tutor's own detector, and the Lab's v21 and v22 set reads a
+    # question's language the same way as the v17 set (pure functions: no data, no SQL).
+    "src/lib/ai/teaching/intent.ts": {"@/lib/family/maths-solve"},
+    "src/lib/ai/lab/tutor-v22.ts": {"@/lib/family/question-language"},
     "src/app/(admin)/control/content/studio/page.tsx": {
         "@/components/family/reader/ChapterReader",
         "@/lib/family/chapter-test-shape",
