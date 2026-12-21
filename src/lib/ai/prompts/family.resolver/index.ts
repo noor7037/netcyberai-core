@@ -19,6 +19,7 @@ import * as v18 from './v18';
 import * as v19 from './v19';
 import * as v20 from './v20';
 import * as v21 from './v21';
+import * as v22 from './v22';
 
 // The family.resolver prompt versions in this repository (docs/family-app/08 §7). Control chooses the active version
 // (control.ai_profiles.prompt_version); a version the code does not have falls back to the default (v10 since W18-P2, v9 since W16). A typed
@@ -50,6 +51,8 @@ export type ResolverPrompt = {
   oneBoard?: boolean;
   // The NetCyberAI Elaboration Framework (v19): every answer is one `elaboration` block of five steps.
   elaborate?: boolean;
+  // Prompt v22: the answer's shape follows what the question asks (src/lib/ai/teaching/intent.ts); the server classifies it and sets the ask's `shape`.
+  shapesAnswer?: boolean;
   system: (a: v10.ResolverAsk) => string;
   user: (a: v10.ResolverAsk) => string;
 };
@@ -116,6 +119,9 @@ const V20: ResolverPrompt = { version: v20.RESOLVER_PROMPT_VERSION, namesSubject
 // v21 (16 Nov 2026): v20 with full, class-scaled steps, creative extras, the child's first name (as the {{name}} token), two to five questions and the 3D search terms. Opt-in by name; Control is not switched.
 const V21: ResolverPrompt = { version: v21.RESOLVER_PROMPT_VERSION, namesSubject: true, usesPlan: true, visualFirst: true, readsLanguage: true, oneBoard: true, elaborate: true, system: v21.resolverSystem, user: v21.resolverUser };
 
+// v22: v21 with the answer shaped by the question (fact, why or how, sum, homework) and the five steps kept for a topic to explain. Opt-in by name; Control is not switched and v21 is unchanged.
+const V22: ResolverPrompt = { version: v22.RESOLVER_PROMPT_VERSION, namesSubject: true, usesPlan: true, visualFirst: true, readsLanguage: true, oneBoard: true, elaborate: true, shapesAnswer: true, system: v22.resolverSystem, user: v22.resolverUser };
+
 export const RESOLVER_PROMPTS: readonly ResolverPrompt[] = [
   { version: v1.RESOLVER_PROMPT_VERSION, namesSubject: false, system: (a) => v1.resolverSystem(withSubject(a)), user: (a) => v1.resolverUser(withSubject(a)) },
   { version: v2.RESOLVER_PROMPT_VERSION, namesSubject: true, system: (a) => v2.resolverSystem(asV2(a)), user: (a) => v2.resolverUser(asV2(a)) },
@@ -140,6 +146,7 @@ export const RESOLVER_PROMPTS: readonly ResolverPrompt[] = [
   V19,
   V20,
   V21,
+  V22,
 ];
 
 // The fallback for a version the code does not have, and for a typed question under a version that cannot name the

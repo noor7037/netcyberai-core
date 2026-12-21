@@ -14,6 +14,7 @@ import { setLineVolume, speakLine, stopLine, type VoiceMode } from '../voice/lin
 import { currentSpokenName } from '../voice/spoken-name';
 import { fillName } from '@/lib/family/name-token';
 import { openCallMic, primeCallMic, type CallMic } from './callMic';
+import type { CallWhere as CallPlace } from '@/lib/family/call-context';
 
 // The call's logic (W16-A4; an open microphone since C511): a real call, hands-free from the first second.
 //   1. the microphone: one stream for the whole call, opened in the child's tap on Call (callMic.ts) and taken here at
@@ -67,7 +68,9 @@ type Rec = { rec: MediaRecorder; chunks: Blob[]; at: number; send: boolean };
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w: Words; subject: string; lang: 'en' | 'hi'; secondsLeft: number; tutorKey?: string | null }) {
+// `where`: the chapter or topic open when the call started, as ids; the page checked it and the understand route checks it
+// again as it does for the typed tutor, so the voice teaches from that chapter (null: the subject's own call, as before).
+export function useCall({ w, subject, lang, secondsLeft, tutorKey = null, where = null }: { w: Words; subject: string; lang: 'en' | 'hi'; secondsLeft: number; tutorKey?: string | null; where?: CallPlace | null }) {
   const [status, setStatus] = useState<CallStatus>('connecting');
   const statusRef = useRef<CallStatus>('connecting');
   statusRef.current = status;
@@ -235,7 +238,7 @@ export function useCall({ w, subject, lang, secondsLeft, tutorKey = null }: { w:
         const res = await fetch('/api/family/understand', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kind: 'question', text, call: true, tutor: { subject, ...(tutorKey ? { tutorKey } : {}), ...(t.chatId ? { chatId: t.chatId } : {}) } }),
+          body: JSON.stringify({ kind: 'question', text, call: true, tutor: { subject, ...(where ? { where } : {}), ...(tutorKey ? { tutorKey } : {}), ...(t.chatId ? { chatId: t.chatId } : {}) } }),
           signal: controller.signal,
           credentials: 'same-origin',
         });

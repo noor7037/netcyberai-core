@@ -26,7 +26,8 @@ export async function POST(req: NextRequest) {
   const chosen = req.cookies.get(FAMILY_CHILD_COOKIE)?.value;
   return familyRun(g.session, async (db) => {
     const who = await tutorChild(db, g.session.accountId, chosen);
-    if (!who.ok) return NextResponse.json({ error: 'off' }, { status: 403 });
+    // Two children on the phone and none chosen is asked, not hidden behind "off": the screen shows who-is-learning.
+    if (!who.ok) return who.error === 'choose_child' ? NextResponse.json({ error: 'choose_child' }, { status: 409 }) : NextResponse.json({ error: 'off' }, { status: 403 });
     if (!(await loadChildSettings(db, g.session.accountId, who.child.childId)).wordHelp) return NextResponse.json({ error: 'off' }, { status: 403 });
     const children = await listChildren(db, g.session.accountId);
     const ai = { accountId: g.session.accountId, childFirstNames: children.map((c) => c.firstName), parentEmail: (await accountSummary(db, g.session.accountId))?.email ?? '', day: indiaDate() };
