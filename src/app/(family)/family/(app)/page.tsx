@@ -62,7 +62,7 @@ export default async function FamilyHomePage() {
   }
   // C648: today's plan takes the lessons of the book the child reads, their school's own when it has one.
   const child = { ...page.child!, schoolBooks: await requestSchoolBooks(familyClaims(page.session), page.child!.childId).catch(() => [] as string[]) };
-  const { progress, subjects, plan, habit, openToAll, links, schoolOn, meeting, seen, off, tutors, quizzes, settings, offlineOn } = await familyPageRead(page, async (db) => ({
+  const { progress, subjects, plan, habit, openToAll, links, schoolOn, meeting, seen, off, tutors, quizzes, settings, offlineOn, canAsk } = await familyPageRead(page, async (db) => ({
     progress: await childProgress(db, page.session.accountId, child.childId, lang),
     subjects: isPrePrimary(child.classLevel) ? [] : await classSubjects(db, { board: syllabusBoardOf(child), classLevel: child.classLevel, stream: child.stream }),
     plan: (await familyModuleOn(db, 'plan', page.session.accountId)) ? await dayPlan(db, page.session.accountId, child, indiaDate(), lang) : null,
@@ -81,6 +81,7 @@ export default async function FamilyHomePage() {
     meeting: (await familyModuleOn(db, 'home_plan', page.session.accountId)) && (await plusOpen(db, page.session.accountId)) ? (await homePlan(db, page.session.accountId, child, indiaDate(), lang))?.tonight ?? null : null,
     // C539: with offline packs on, today's plan is saved on the phone by itself (PlanAutoSave).
     offlineOn: await familyModuleOn(db, 'offline', page.session.accountId),
+    canAsk: !isPrePrimary(child.classLevel) && (await familyModuleOn(db, 'understand', page.session.accountId)),
   }));
   // At school today (C230-AA): for a child matched to a connected school's student, today's mark as the school has it.
   const atSchool = !schoolOn ? null : await schoolTodayFor(familyClaims(page.session), links, child.childId, { withResults: true });
@@ -101,7 +102,12 @@ export default async function FamilyHomePage() {
       ? { key: 'days', title: t(lang, 'fam.w19.activity.daysTitle'), value: habit.doneDays, label: t(lang, 'fam.w19.activity.days') }
       : { key: 'mastered', title: t(lang, 'fam.w19.activity.masteredTitle'), value: mastered, label: t(lang, 'fam.w19.activity.mastered') },
   ];
-  const ask = <HomeAsk title={t(lang, 'fam.home.askTitle')} lead={progress.length ? t(lang, 'fam.home.continueLead') : t(lang, 'fam.home.askLead')} cta={t(lang, 'fam.home.study')} />;
+  // C651: the tutor is one tap away; without one (pre-primary, or switched off) the card opens Study.
+  const ask = canAsk ? (
+    <HomeAsk title={t(lang, 'fam.home.askTitle')} lead={t(lang, 'fam.home.askLead')} cta={t(lang, 'fam.home.ask')} />
+  ) : (
+    <HomeAsk title={t(lang, 'fam.study.title')} lead={t(lang, 'fam.home.continueLead')} cta={t(lang, 'fam.home.study')} href="/family/study" />
+  );
   const planDone = plan ? plan.items.filter((i) => i.done).length : 0;
   return (
     <div lang={lang} data-fam-motion={settings.motion ? undefined : 'off'} className="flex min-h-screen flex-col">

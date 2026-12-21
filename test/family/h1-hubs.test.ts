@@ -10,7 +10,7 @@ import { FAMILY_MODULES } from '@/lib/contracts/family-modules';
 import { familyWords } from '@/lib/family/words';
 import { buildNotifications } from '@/lib/family/notifications';
 import { futureHubs, hubSections, loadHubEntries, type HubEntry } from '@/lib/family/hubs';
-import { visibleTabs } from '@/lib/family/modules';
+import { visibleSections } from '@/lib/family/modules';
 import { en } from '@/lib/i18n/messages/en';
 import { hi } from '@/lib/i18n/messages/hi';
 import type { FamilyChild } from '@/lib/family/children';
@@ -91,8 +91,8 @@ describe('the three hubs', () => {
     const hubs = futureHubs().map((x) => x.module).sort();
     expect(hubs).toEqual(['careers', 'exams_portal', 'opportunities']);
     for (const id of hubs) expect(FAMILY_MODULES.find((m) => m.id === id)).toMatchObject({ tab: 'future', built: true, entitlement: 'public' });
-    expect(visibleTabs(() => true)).toContain('future');
-    expect(visibleTabs(() => false)).not.toContain('future');
+    expect(visibleSections(() => true)).toContain('future');
+    expect(visibleSections(() => false)).not.toContain('future');
   });
 
   it('show national entries to every child and a state’s entries to that state’s children only', () => {

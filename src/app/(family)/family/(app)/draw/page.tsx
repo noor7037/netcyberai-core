@@ -49,7 +49,7 @@ export default async function FamilyDrawPage() {
   const childTag = createHash('sha256').update(`ncf-draw:${child.childId}`).digest('hex').slice(0, 24);
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
-      <SubPageHeader back="/family" backLabel={t(lang, 'fam.nav.home')} title={t(lang, 'fam.draw.title')} />
+      <SubPageHeader back="/family/study" backLabel={t(lang, 'fam.tab.study')} title={t(lang, 'fam.draw.title')} />
       <main className="fam-page">
         <DrawHome w={w} limit={limit} child={childTag} tutor={tutor} classLevel={child.classLevel} childId={child.childId} lang={lang} subjects={subjects} />
       </main>

@@ -152,7 +152,7 @@ describe('a question moved to another subject (W10-4)', () => {
 
   it('the subject tab follows it on Study (not in the reader’s drawer), and its turn is not drawn twice', () => {
     const moved = answered([ask(1, 'What is photosynthesis?')], 1, { chatId: 'chat-s', subject: 'science' })[0];
-    expect(followHref(moved, true)).toBe('/family/study?subject=science');
+    expect(followHref(moved, true)).toBe('/family/ask?subject=science');
     expect(followHref(moved, false)).toBeNull();
     expect(followHref({ ...moved, moved: null }, true)).toBeNull();
     // The Science feed read after the tab followed already holds the moved turn: it is drawn once, live.

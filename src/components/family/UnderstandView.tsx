@@ -457,7 +457,7 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
             </div>
           )}
           {goTo && (
-            <Link href={`/family/study?subject=${goTo.subject}`} prefetch={saving ? false : undefined} className="inline-flex min-h-[44px] items-center self-start rounded-2xl px-1 font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
+            <Link href={`/family/ask?subject=${goTo.subject}`} prefetch={saving ? false : undefined} className="inline-flex min-h-[44px] items-center self-start rounded-2xl px-1 font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
               {goTo.label} <span aria-hidden="true">→</span>
             </Link>
           )}

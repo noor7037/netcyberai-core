@@ -31,14 +31,14 @@ export default async function FamilyCallPage({ searchParams }: { searchParams: {
   const lang = page.childLang;
   const refuse = (key: MessageKey, custom: string | null = null) => (
     <div lang={lang} className="flex min-h-screen flex-col">
-      <SubPageHeader back="/family/study" backLabel={t(lang, 'fam.tab.study')} title={t(lang, 'fam.call.title')} tone="ink" />
+      <SubPageHeader back="/family/ask" backLabel={t(lang, 'fam.tab.ask')} title={t(lang, 'fam.call.title')} tone="ink" />
       <main className="relative mx-auto -mt-8 flex w-full max-w-xl flex-1 flex-col gap-4 px-4 pb-24">
         <ReleaseCallMic />
         <p data-call-refused role="status" className="fam-card bg-white p-5 text-base text-slate">
           {custom ?? t(lang, key)}
         </p>
-        <Link href="/family/study" className="fam-press inline-flex min-h-[44px] items-center self-start rounded-2xl px-1 font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
-          {t(lang, 'fam.tab.study')}
+        <Link href="/family/ask" className="fam-press inline-flex min-h-[44px] items-center self-start rounded-2xl px-1 font-bold text-ink underline decoration-saffron decoration-2 underline-offset-4">
+          {t(lang, 'fam.tab.ask')}
         </Link>
       </main>
     </div>
@@ -71,7 +71,7 @@ export default async function FamilyCallPage({ searchParams }: { searchParams: {
       tutorName={tutor?.name ?? t(lang, callTutorName(searchParams.tutor))}
       tutorKey={tutor?.key ?? null}
       secondsLeft={day.left}
-      endHref={`/family/study?subject=${encodeURIComponent(subject)}${tutor ? `&tutor=${encodeURIComponent(tutor.key)}` : ''}`}
+      endHref={`/family/ask?subject=${encodeURIComponent(subject)}${tutor ? `&tutor=${encodeURIComponent(tutor.key)}` : ''}`}
     />
   );
 }

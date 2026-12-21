@@ -23,7 +23,7 @@ export default async function FamilyFuturePage() {
   if (hubs.length === 0) redirect('/family');
   return (
     <div lang={lang} className="flex min-h-screen flex-col">
-      <SubPageHeader back="/family" backLabel={t(lang, 'fam.nav.home')} title={t(lang, 'fam.tab.future')} />
+      <SubPageHeader back="/family/study" backLabel={t(lang, 'fam.tab.study')} title={t(lang, 'fam.tab.future')} />
       <main className="fam-page fam-future">
         <ul data-hub-list className="flex flex-col gap-3">
           {hubs.map((h, n) => (
