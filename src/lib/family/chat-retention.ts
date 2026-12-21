@@ -12,7 +12,7 @@ type TutorFileType = Parameters<typeof tutorPendingKey>[2];
 //   3. only then remove the turns of the batch (the rows of their files go with them).
 // A turn whose files could not be removed stays for the next run, and the files phase stops there; turns with no file
 // still go. A chat's title (the start of a question) goes with that question, in the same functions
-// (supabase/migrations/20261220100000_c652_chat_retention.sql). Files kept for a chapter test belong to no turn and are
+// (supabase/migrations/20261221143647_c652_chat_retention.sql). Files kept for a chapter test belong to no turn and are
 // never listed. Nothing a child wrote, no name and no storage key is logged: counts only.
 
 export const CHAT_RETENTION_JOB = 'family.chat_retention';
