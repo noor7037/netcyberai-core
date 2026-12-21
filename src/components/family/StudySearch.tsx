@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Words } from '@/lib/family/fill';
 import type { SearchHit, SearchKind } from '@/lib/family/search';
 import { familyApi } from './client';
+import { ChooseChildNote } from './ChooseChildNote';
 import { SaverLink } from './offline/SaverLink';
 
 // The search bar at the top of Study (W22-S1): any subject, chapter or topic, in English or Hindi, across every subject of
@@ -20,7 +21,7 @@ const KIND_KEY: Record<SearchKind, string> = {
 
 export function StudySearch({ w }: { w: Words }) {
   const [q, setQ] = useState('');
-  const [state, setState] = useState<{ q: string; hits: SearchHit[] | null; failed: boolean }>({ q: '', hits: null, failed: false });
+  const [state, setState] = useState<{ q: string; hits: SearchHit[] | null; failed: boolean; choose?: boolean }>({ q: '', hits: null, failed: false });
   const latest = useRef('');
   const typed = q.trim();
   useEffect(() => {
@@ -29,7 +30,7 @@ export function StudySearch({ w }: { w: Words }) {
     const timer = setTimeout(async () => {
       const res = await familyApi<{ hits: SearchHit[] }>(`/api/family/search?q=${encodeURIComponent(typed)}`, 'GET');
       if (latest.current !== typed) return;
-      setState(res.ok ? { q: typed, hits: res.data.hits, failed: false } : { q: typed, hits: null, failed: true });
+      setState(res.ok ? { q: typed, hits: res.data.hits, failed: false } : { q: typed, hits: null, failed: true, choose: res.status === 409 && res.error === 'choose_child' });
     }, 250);
     return () => clearTimeout(timer);
   }, [typed]);
@@ -63,7 +64,8 @@ export function StudySearch({ w }: { w: Words }) {
         )}
       </div>
       <div role="status" aria-live="polite">
-        {show && state.failed && <p className="fam-surface bg-white p-4 text-sm font-semibold text-slate">{w['fam.search.failed']}</p>}
+        {show && state.failed && state.choose && <ChooseChildNote w={w} className="fam-surface bg-white p-4" />}
+        {show && state.failed && !state.choose && <p className="fam-surface bg-white p-4 text-sm font-semibold text-slate">{w['fam.search.failed']}</p>}
         {show && state.hits && state.hits.length === 0 && <p data-search-none className="fam-surface bg-white p-4 text-sm font-semibold text-slate">{w['fam.search.none']}</p>}
       </div>
       {show && state.hits && state.hits.length > 0 && (

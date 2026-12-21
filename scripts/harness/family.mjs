@@ -319,6 +319,11 @@ export const FAMILY_SCREENS = [
   ['full', 'family-lesson-link', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-mode="teach"]' }, { pause: 2500 }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
+  // Two children on one phone and none chosen: search, the chapter test and Attach answer 409 choose_child and each says who
+  // is learning first, with a link home (the 409 is the expected answer here, so it is not counted as a fault).
+  ['full', 'family-choose-search', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, chooseChild: true, settle: '[data-study-search-input]', steps: [{ fill: { field: '[data-study-search-input]', value: 'chemical' }, wait: '[data-choose-child]' }] }],
+  ['full', 'family-choose-test', '/family/study/chapter/nc.showcase.equal-fractions', { chooseChild: true, settle: '[data-block="chapter_test"]', steps: [{ tap: '[data-test-item="mcq"] >> nth=0 >> label >> nth=0' }, { tap: '[data-test-item="mcq"] >> nth=1 >> label >> nth=0' }, { tap: '[data-test-submit]', wait: '[data-block="chapter_test"] [data-choose-child]' }] }],
+  ['full', 'family-choose-files', '/family/study?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', chooseChild: true, filesChoose: true, viewportShot: true, settle: '[data-tutor-window] textarea', steps: [{ tap: '[data-tutor-window] textarea', wait: '[data-tutor-attach]' }, { tap: '[data-tutor-attach]', wait: '[data-tutor-ask-pick]' }, { tap: '[data-tutor-ask-pick]', wait: '[data-photo-gallery]' }, { upload: '[data-photo-gallery]' }, { wait: '[data-tutor-window] [data-choose-child]' }] }],
   ['full', 'family-study-search', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-study-search-input]', steps: [{ fill: { field: '[data-study-search-input]', value: 'chemical' }, wait: '[data-search-results]' }] }],
   ['full', 'family-book-chapter', '/family/study/book/u.c10.science.jesc1.ch01', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-book-chapter] iframe', steps: [{ pause: 5000 }] }],
   // W22-S2: the reader's first topic with Teach me tapped (the page reads it, highlights the sentence and word, and scrolls to it),
@@ -455,6 +460,10 @@ export const FAMILY_SCREENS = [
   // W16-A4: the call, waiting for the first question, and after one turn (the question heard, the answer on the board with its
   // captions, the phone's own voice reading because no server voice is set up). The turn is scripted (`call`).
   // C511: the microphone is open from the start (no Talk tap); the scripted voice (`call` below) is one question, then quiet.
+  // The call opens on the chapter the child has open: the chapter's tutor window carries the Call link, and the call page keeps
+  // the chapter and topic it names only when they are this child's own (its End goes back to the chapter).
+  ['full', 'family-book-tutor-call', '/family/study/book/u.c10.science.jesc1.ch01', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, flags: { tutor_call: true, voice_input: true }, speech: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, tap: '[data-topic="0"]:visible', wait: '[data-mode="teach"]' }, { tap: '[data-book-face]', wait: '[data-tutor-window]' }, { tap: '[data-tutor-window] textarea', wait: '[data-tutor-call-link]' }, { pause: 600 }] }],
+  ['full', 'family-call-chapter', '/family/call?subject=science&chapter=u.c10.science.jesc1.ch01&topic=t07', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, flags: { tutor_call: true, voice_input: true }, call: true, settle: '[data-call-bar]' }],
   ['full', 'family-call', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, settle: '[data-call-bar]' }],
   ['full', 'family-call-answer', '/family/call?tutor=maths&subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', call: true, callVoice: true, answer: callAnswer, settle: '[data-call-bar]', steps: [{ wait: '[data-call-caption]' }, { wait: '[data-call-board] [data-block="explanation"]' }, { wait: '[data-voice-in-use]' }] }],
   // C230-AP: a photo yes given on the older notice is asked again, and the row says why.
@@ -769,6 +778,8 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           // `answer`: the tutor's answer, scripted (W10, C411): the harness calls no model, so a typed question's
           // NDJSON stream is answered here; what follows it (the chats read again) is the app's own.
           if (opts.answer) await context.route('**/api/family/understand', (r) => r.fulfill({ status: 200, contentType: 'application/x-ndjson; charset=utf-8', body: typeof opts.answer === 'function' ? opts.answer(lang) : opts.answer }));
+          // `filesChoose`: the file door answers 409 choose_child, as it does on a phone shared by two children with none chosen.
+          if (opts.filesChoose) await context.route('**/api/family/tutor/files', (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'choose_child' }) }) : r.continue()));
           // `photoStore` (C519): the file door's three steps, scripted (the harness has no file store), so a photo can be
           // picked and shown attached; the answer to it is `answer`.
           if (opts.photoStore) {
@@ -887,7 +898,7 @@ export async function runFamilyMatrix({ browser, base, db, secret, out, only, ai
           }
           page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
           page.on('response', (r) => {
-            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && r.url().endsWith('/api/family/voice/speak'))) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
+            if (r.url().includes('/api/') && r.status() >= 400 && !(opts.call && r.url().endsWith('/api/family/voice/speak')) && !(opts.chooseChild && r.status() === 409)) errors.push(`${r.request().method()} ${new URL(r.url()).pathname} answered ${r.status()}`);
           });
           // The report link's language is in its address (the WhatsApp message carries the guardian's).
           const address = (opts.langQuery && lang === 'hi' ? `${route}?lang=hi` : route).replace('__BASE__', encodeURIComponent(base));

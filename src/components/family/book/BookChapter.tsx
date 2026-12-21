@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { setAvatarMood } from '@/lib/family/avatar-state';
-import type { Words } from '@/lib/family/fill';
+import { fill, type Words } from '@/lib/family/fill';
 import type { Subject } from '@/lib/family/subjects';
 import { TutorFace } from '../avatar/TutorFace';
 import { TutorWindowLazy } from '../tutor/TutorWindowLazy';
@@ -31,7 +31,7 @@ type Props = {
   back: { href: string; label: string };
   w: Words;
   // The tutor's gates, decided on the server (the same as the chapter page's); null: no tutor here.
-  tutor: { voice: { secondsLeft: number } | null; files: boolean; homework: boolean } | null;
+  tutor: { voice: { secondsLeft: number } | null; files: boolean; homework: boolean; call?: boolean } | null;
   // The child's first name: "Teach me" greets the child by it (founder, 12 Nov 2026). Sent to our own reader only.
   childName?: string;
   // C514: the chapter's "Draw it" button (a drawing template of this chapter), in the bar; absent when it has none.
@@ -181,6 +181,8 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
   // W23-C: where the tutor is opened, as ids (the server reads the content itself and checks the child may open it): the
   // topic the reader is on, or the lab the question came from. Nothing the reader says as text is sent.
   const place: TutorWhere = where?.lab ? { kind: 'lab', key: chapterKey, labId: where.lab, ...(where.topicId ? { topicId: where.topicId } : {}) } : where?.topicId ? { kind: 'book_topic', key: chapterKey, topicId: where.topicId } : { kind: 'book_chapter', key: chapterKey };
+  // W16-B5: the call opens on this chapter, and on the topic the reader is on; the call page checks the ids again (call-context.ts).
+  const callHref = `/family/call?subject=${encodeURIComponent(subject)}&chapter=${encodeURIComponent(chapterKey)}${place.topicId ? `&topic=${encodeURIComponent(place.topicId)}` : ''}`;
   const face = <TutorFace size="xl" subject={subject} confetti={false} />;
 
   return (
@@ -256,7 +258,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
                 {w['fam.tutor.close']}
               </button>
             </div>
-            <TutorWindowLazy w={w} subject={subject} tone={subject} voice={tutor.voice} files={tutor.files} homework={tutor.homework} idPrefix="fam-book" pinned="sheet" about={about} where={place} ask={ask} />
+            <TutorWindowLazy w={w} subject={subject} tone={subject} voice={tutor.voice} files={tutor.files} homework={tutor.homework} idPrefix="fam-book" pinned="sheet" about={about} where={place} ask={ask} call={tutor.call ? { href: callHref, label: fill(w['fam.tutors.callWith'], { name: w['fam.call.tutorDefault'] }) } : null} />
           </div>
         </div>
       )}

@@ -7547,6 +7547,50 @@ const w16b4Done = async () => {
   `);
 };
 // w16-b4 end
+// tutor-health begin
+// Control → AI → Tutor health: a few days of the tutor's answers, one failed and one cut, checked answers with their
+// first-word times, cost, unanswered topics asked and the paid route against its limit; removed afterwards.
+const TH = { school: 'f6470000-0000-4000-8000-0000000000c1' };
+const thSeed = async (page) => {
+  await db.pg.exec(`
+    insert into control.ai_usage_ledger (day, profile_id, provider_id, model, route_position, outcome, latency_ms, cost_usd, paid) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 1800, 0.12, true),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2600, 0.09, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'upstream_timeout', 20000, null, false),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 0, 'cut_short', 3100, 0.02, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 1, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2200, 0.1, false),
+      ((now() at time zone 'Asia/Kolkata')::date - 9, 'family.resolver', 'anthropic', 'harness-health', 0, 'ok', 2900, 0.11, false);
+    insert into control.ai_qc_results (day, profile_id, ok, problems, first_text_ms, whole_ms) values
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', true, '{}', 900, 2600),
+      ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', false, '{too_short}', 1400, 1800);
+    insert into control.ai_usage (day, profile_id, provider_id, model, requests, failures, cap_refusals) values ((now() at time zone 'Asia/Kolkata')::date, 'family.resolver', 'anthropic', 'harness-health', 5, 1, 2);
+    insert into content.topic_asks (board_id, class_level, subject, topic_key, language, day, asks) values
+      ('CBSE', 7, 'science', 'cbse.c7.sci.ch97.t01', 'en', (now() at time zone 'Asia/Kolkata')::date, 6),
+      ('CBSE', 8, 'maths', '*', 'hi', (now() at time zone 'Asia/Kolkata')::date - 3, 4);
+    insert into schools (school_id, name, jurisdiction) values ('${TH.school}', 'Harness Health School', 'IN-HR');
+    insert into control.ai_paid_customers (kind, customer_id, set_by) select 'school', '${TH.school}', user_id from users where role = 'super_admin' limit 1;
+    insert into control.settings (key, value) values ('ai.paid_limit_usd_per_month', '5'::jsonb) on conflict (key) do update set value = excluded.value;
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-health-window="7"]').waitFor({ timeout: 20000 });
+  const rows = await page.locator('[data-health-day]').count();
+  const unmet = await page.locator('[data-health-unmet-row]').count();
+  if (rows !== 30 || unmet < 3 || (await page.locator('[data-health-paid-line]').count()) !== 1) throw new Error(`Tutor health: ${rows} days, ${unmet} topics`);
+};
+const thDone = async () => {
+  await db.pg.exec(`
+    delete from control.ai_paid_customers where customer_id = '${TH.school}';
+    delete from schools where school_id = '${TH.school}';
+    delete from control.settings where key = 'ai.paid_limit_usd_per_month';
+    delete from content.topic_asks where topic_key in ('cbse.c7.sci.ch97.t01') or (topic_key = '*' and subject = 'maths');
+    set session_replication_role = replica;
+    delete from control.ai_usage_ledger where model = 'harness-health';
+    delete from control.ai_qc_results where profile_id = 'family.resolver';
+    delete from control.ai_usage where model = 'harness-health';
+    set session_replication_role = origin;
+  `);
+};
+// tutor-health end
 
 const controlAi = (hindi) => async (page) => {
   await g3Seed();
@@ -8008,6 +8052,7 @@ const SCREENS = [
   // g4 begin
   // Control → AI → Quality Lab (C372): the same made-up questions to two to four models side by side, scored and exported.
   ['founder', 'control-ai-lab', '/control/ai/lab'],
+  ['founder', 'control-ai-health', '/control/ai/health', thSeed, thDone],
   ['founder', 'control-ai-lab-run', '/control/ai/lab', labRunOpen, labDone],
   // g4 end
   // m1-4 begin

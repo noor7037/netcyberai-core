@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useChildName } from './switches';
+import { ChooseChildNote } from '../ChooseChildNote';
 import { setSpokenName } from '../voice/spoken-name';
 import { fillName } from '@/lib/family/name-token';
 import { unfilled, type Block, type Explanation } from '@/lib/family/blocks';
@@ -199,6 +200,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   const [fileError, setFileError] = useState<string | null>(null);
   const [turns, setTurns] = useState<FeedTurn[] | null>(null);
   const [turnsError, setTurnsError] = useState(false);
+  // The feed was refused with 409 choose_child (two children on the phone, none chosen): it says so, not "went wrong".
+  const [turnsChoose, setTurnsChoose] = useState(false);
   const feed = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/:/g, '');
   const ids = { title: `${idPrefix}-${uid}-title`, feed: `${idPrefix}-${uid}-feed`, q: `${idPrefix}-${uid}-q` };
@@ -232,11 +235,16 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     setAsks(carried ? [carried] : []);
     setTurns(null);
     setTurnsError(false);
+    setTurnsChoose(false);
     void (async () => {
       const res = await fetch(`/api/family/tutor?subject=${encodeURIComponent(subject)}${scope ? `&chapterKey=${encodeURIComponent(scope)}` : ''}`, { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
       const data = res?.ok ? ((await res.json().catch(() => null)) as { turns?: FeedTurn[] } | null) : null;
       if (!live) return;
-      if (!data || !Array.isArray(data.turns)) return setTurnsError(true);
+      if (!data || !Array.isArray(data.turns)) {
+        const refused = res?.status === 409 ? await res.json().catch(() => null) : null;
+        if (live && refused?.error === 'choose_child') setTurnsChoose(true);
+        return setTurnsError(true);
+      }
       setTurns(withoutCarried(data.turns, carried));
       if (carried) toAsk(carried.n);
       else toNewest();
@@ -284,7 +292,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
     const drop = (code: string) => {
       if (check) setChecking(false);
       setAttached((list) => list.filter((a) => a.key !== key));
-      setFileError(w[`fam.tutor.err.${code}`] ?? w['fam.err.network']);
+      setFileError(code === 'choose_child' ? w['fam.choose.line'] : (w[`fam.tutor.err.${code}`] ?? w['fam.err.network']));
     };
     if (check && plan.mime === 'application/pdf') return setFileError(w['fam.check.err.photo_only']);
     if (check) setChecking(true);
@@ -487,7 +495,8 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
             )}
           </p>
         </div>
-        {turnsError && (
+        {turnsError && turnsChoose && <ChooseChildNote w={w} className="fam-surface bg-white p-4" />}
+        {turnsError && !turnsChoose && (
           <p role="status" className="fam-surface bg-white p-4 text-sm text-ink">
             {w['fam.err.network']}
           </p>
@@ -555,6 +564,7 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
         checking={checking}
         onRemove={remove}
         fileError={fileError}
+        fileHome={fileError !== null && fileError === w['fam.choose.line'] ? w['fam.choose.go'] : null}
         voice={voice}
         // W19-B (the lead): a spoken question is answered like a person answers: the tutor's sealed acknowledgement
         // ("You asked about X, let's look at it") is spoken at once with the server voice, when read-aloud is on, and the
