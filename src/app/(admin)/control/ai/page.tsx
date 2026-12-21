@@ -40,9 +40,14 @@ export default async function AiControlPage({ searchParams }: { searchParams?: R
       {...controlHeader('/control/ai', lang)}
       headerLang={lang}
       more={
-        <Link href="/control/ai/lab" data-ai-lab-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
-          {t(lang, 'control.ai.lab.link')}
-        </Link>
+        <div className="flex flex-wrap gap-x-6">
+          <Link href="/control/ai/lab" data-ai-lab-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
+            {t(lang, 'control.ai.lab.link')}
+          </Link>
+          <Link href="/control/ai/health" data-ai-health-link className="inline-flex min-h-[44px] items-center text-sm font-semibold text-sapphire underline">
+            {t(lang, 'control.ai.health.link')}
+          </Link>
+        </div>
       }
       notice={
         !strong ? (
