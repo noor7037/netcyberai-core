@@ -960,11 +960,11 @@ export const hi: Record<keyof typeof en, string> = {
   'family.consent.other': '{count} बच्चे तब तक नहीं दिखेंगे जब तक स्कूल उनके रिकॉर्ड के लिए आपकी सहमति दर्ज नहीं करता।',
   'family.empty': 'इस लॉगिन से अभी कोई बच्चा नहीं जुड़ा है। स्कूल ऑफ़िस से पूछें।',
   'family.whatsapp': 'स्कूल के संदेश WhatsApp पर ही आते रहेंगे।',
-  'family.moved.title': 'आपका लॉगिन SchoolingRoot फ़ैमिली ऐप में चला गया है',
-  'family.moved.lead': 'आपके परिवार ने स्कूल के कोड से SchoolingRoot फ़ैमिली ऐप में {school} को जोड़ लिया है। जो कुछ आप यहाँ देखते थे, वह वहाँ है, साथ में आपके बच्चों की पढ़ाई भी।',
-  'family.moved.stops': 'यह पुराना लॉगिन अब बंद हो रहा है। फ़ैमिली ऐप में उसी ईमेल से साइन इन करें जो आपने वहाँ दिया था।',
-  'family.moved.open': 'फ़ैमिली ऐप खोलें',
-  'family.moveHint': 'यह सब और अपने बच्चों की पढ़ाई SchoolingRoot फ़ैमिली ऐप में देखने के लिए स्कूल के ऑफ़िस से फ़ैमिली ऐप का कोड माँगें।',
+  'family.moved.title': 'आपका लॉगिन TopperRoot ऐप में चला गया है',
+  'family.moved.lead': 'आपके परिवार ने स्कूल के कोड से TopperRoot ऐप में {school} को जोड़ लिया है। जो कुछ आप यहाँ देखते थे, वह वहाँ है, साथ में आपके बच्चों की पढ़ाई भी।',
+  'family.moved.stops': 'यह पुराना लॉगिन अब बंद हो रहा है। TopperRoot ऐप में उसी ईमेल से साइन इन करें जो आपने वहाँ दिया था।',
+  'family.moved.open': 'TopperRoot ऐप खोलें',
+  'family.moveHint': 'यह सब और अपने बच्चों की पढ़ाई TopperRoot ऐप में देखने के लिए स्कूल के ऑफ़िस से TopperRoot ऐप का कोड माँगें।',
   // Control → स्कूल → लोग: यूज़रनेम या ईमेल और पासवर्ड से लॉगिन (C230-D)।
   'login.create.title': 'लॉगिन बनाएँ',
   'login.field.name': 'नाम',
@@ -8913,7 +8913,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.import.err.ai_not_capable': 'चुना गया प्रदाता वह नहीं कर सकता जो इस प्रोफ़ाइल को चाहिए।',
   // m1-3 end
   // m1-2 begin
-  'fam.app.name': 'SchoolingRoot फ़ैमिली',
+  'fam.app.name': 'TopperRoot',
   'fam.signIn.tagline': 'स्कूल के पाठ समझें। तब तक अभ्यास करें जब तक बात समझ न आ जाए।',
   'fam.signIn.title': 'साइन इन करें',
   'fam.signIn.lead': 'हम आपके ईमेल पर 6 अंकों का कोड भेजेंगे। पासवर्ड की ज़रूरत नहीं।',
@@ -9235,9 +9235,9 @@ export const hi: Record<keyof typeof en, string> = {
   'tpl.header.document': 'शब्दों के ऊपर एक PDF जाती है। Meta को भेजें दबाने पर Meta को ऐप की बनाई एक उदाहरण PDF भी जाती है, जिसमें किसी बच्चे की जानकारी नहीं होती।',
   // aq-5 end
   'fam.school.title': 'आपका स्कूल',
-  'fam.school.lead': 'अपने बच्चे के स्कूल का फ़ैमिली ऐप कोड डालें।',
-  'fam.school.code': 'स्कूल से मिला फ़ैमिली ऐप कोड',
-  'fam.school.another': 'दूसरा स्कूल जोड़ें: फ़ैमिली ऐप कोड',
+  'fam.school.lead': 'अपने बच्चे के स्कूल का TopperRoot ऐप कोड डालें।',
+  'fam.school.code': 'स्कूल से मिला TopperRoot ऐप कोड',
+  'fam.school.another': 'दूसरा स्कूल जोड़ें: TopperRoot ऐप कोड',
   'fam.school.codeHelp': '8 अक्षर और अंक, जैसे ABCD-2345।',
   'fam.school.connect': 'जोड़ें',
   'fam.school.badCode': 'यह कोड नहीं चला। इसे जाँचें, या स्कूल ऑफ़िस से नया कोड लें।',
@@ -10149,9 +10149,9 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.calm.recent': 'हाल में: {topics}।',
   // m1-6 end
   // m1-8 begin
-  'fam.shell.update': 'ऐप का नया संस्करण चाहिए। कृपया Play Store से SchoolingRoot फ़ैमिली अपडेट करें।',
+  'fam.shell.update': 'ऐप का नया संस्करण चाहिए। कृपया Play Store से TopperRoot अपडेट करें।',
   'fam.offline.title': 'इंटरनेट नहीं है',
-  'fam.offline.lead': 'SchoolingRoot फ़ैमिली खोलने के लिए इंटरनेट चाहिए। कनेक्शन देखकर फिर कोशिश करें।',
+  'fam.offline.lead': 'TopperRoot खोलने के लिए इंटरनेट चाहिए। कनेक्शन देखकर फिर कोशिश करें।',
   'fam.offline.retry': 'फिर कोशिश करें',
   // m1-8 end
   // m2-2 begin
@@ -12707,7 +12707,7 @@ export const hi: Record<keyof typeof en, string> = {
   'rc.publish.confirm.text': 'इससे {className} के अंक, पेपर और टिप्पणियाँ स्थिर हो जाएँगी, हर माता-पिता को तुरंत सूचना जाएगी, और हर बच्चे का रिपोर्ट कार्ड बनेगा। बाद में कोई अंक बदलने के लिए प्रिंसिपल को कारण के साथ परिणाम फिर खोलना होगा।',
   'rc.publish.confirm.yes': 'हाँ, प्रकाशित करें',
   'rc.publish.confirm.no': 'रद्द करें',
-  'fam.signOut.ask': 'इस फ़ोन पर परिवार ऐप से साइन आउट करें?',
+  'fam.signOut.ask': 'इस फ़ोन पर TopperRoot ऐप से साइन आउट करें?',
   'fam.signOut.confirm': 'साइन आउट',
   'fam.signOut.stay': 'रुकें',
   // w15 end
@@ -12905,8 +12905,8 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.report.chaptersLabel': 'अध्याय',
   'fam.report.resultsLabel': 'घोषित परिणाम',
   'fam.report.fromCounts': 'सिर्फ़ गिनती और अध्यायों के नाम से लिखी गई, आपके बच्चे के अपने शब्दों से कभी नहीं।',
-  'fam.report.email.after': 'यह रिपोर्ट सिर्फ़ गिनती और अध्यायों के नाम से लिखी गई है, आपके बच्चे के अपने शब्दों से कभी नहीं। ये ईमेल बंद करने के लिए Family ऐप के अभिभावक हिस्से में स्कूल की सूचनाएँ बंद करें।',
-  'fam.report.email.open': 'हर हफ़्ता Family ऐप में देखें: अभिभावक हिस्सा, फिर प्रगति।',
+  'fam.report.email.after': 'यह रिपोर्ट सिर्फ़ गिनती और अध्यायों के नाम से लिखी गई है, आपके बच्चे के अपने शब्दों से कभी नहीं। ये ईमेल बंद करने के लिए TopperRoot ऐप के अभिभावक हिस्से में स्कूल की सूचनाएँ बंद करें।',
+  'fam.report.email.open': 'हर हफ़्ता TopperRoot ऐप में देखें: अभिभावक हिस्सा, फिर प्रगति।',
   'pai.doubts.title': 'Family ऐप से हाल के सवाल',
   'pai.doubts.lead': 'पिछले दो हफ़्तों में आपकी कक्षाओं के बच्चों ने SchoolingRoot ट्यूटर से क्या पूछा, अध्याय और गिनती के रूप में। सिर्फ़ उन बच्चों के, जिनके परिवार ने ऐप जोड़ा है और सहमति लागू है। न नाम दिखते हैं, न सवाल।',
   'pai.doubts.none': 'पिछले दो हफ़्तों में Family ऐप से कोई सवाल नहीं।',
@@ -13031,7 +13031,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.w20.ptm.err.other': 'यह नहीं हो पाया। कृपया फिर से कोशिश करें।',
   'fam.w20.ptm.feedBooked': '{teacher} के साथ बैठक तय: {date}, {time}',
   'fam.w20.ptm.feedReminder': 'याद रखें: {teacher} के साथ आपकी बैठक {date} को {time} पर है',
-  'fam.w20.ptm.email.after': 'SchoolingRoot फ़ैमिली ऐप में तय किया गया। बदलने के लिए ऐप में रद्द करें और दूसरा समय तय करें।',
+  'fam.w20.ptm.email.after': 'TopperRoot ऐप में तय किया गया। बदलने के लिए ऐप में रद्द करें और दूसरा समय तय करें।',
   'ptm.slot.byApp': 'फ़ैमिली ऐप से तय',
   // W20-E end
   // W20-A start
@@ -13495,7 +13495,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.w21m7.cert.err.link': 'डाउनलोड शुरू नहीं हो सका। फिर से डाउनलोड दबाइए।',
   'fam.w21m7.cert.feedReady': 'आपके बच्चे का {kind} {number} डाउनलोड के लिए तैयार है',
   'fam.w21m7.cert.email.subject': 'आपके बच्चे का प्रमाणपत्र तैयार है',
-  'fam.w21m7.cert.email.body': 'आपके बच्चे का {kind} ({number}) तैयार है। उसे डाउनलोड करने के लिए फ़ैमिली ऐप खोलिए, फिर स्कूल टैब देखिए।',
+  'fam.w21m7.cert.email.body': 'आपके बच्चे का {kind} ({number}) तैयार है। उसे डाउनलोड करने के लिए TopperRoot ऐप खोलिए, फिर स्कूल टैब देखिए।',
   'crt.req.title': 'प्रमाणपत्र के अनुरोध',
   'crt.req.lead': 'कार्यालय और फ़ैमिली ऐप में परिवारों के अनुरोध। अनुरोध पहले फ़ीस की जाँच के लिए रुकता है, फिर जारी होता है, फिर परिवार के डाउनलोड के लिए तैयार किया जाता है।',
   'crt.req.empty': 'अभी कोई अनुरोध नहीं है।',
