@@ -29,6 +29,7 @@ import { readChildSettings } from '@/lib/family/child-settings';
 import { speakLine, unlockVoice } from '../voice/lineVoice';
 // The speaker and Teach me load with the first answer drawn, off the Study page's first load (the family budget, W18).
 import type { Reading } from '../voice/AnswerSpeaker';
+import { WrongButton } from '../WrongButton';
 import { WordTapLayer } from '../words/WordTapLayer';
 import { sendErrorKey, sendWithRetry, type UploadAnswer } from '@/lib/family/draw-send';
 const AnswerSpeaker = dynamic(() => import('../voice/AnswerSpeaker').then((m) => m.AnswerSpeaker));
@@ -697,6 +698,7 @@ export function KeptAnswer({ b: kept, w, tone, lang, speak, tutorKey = null, sub
         <AnswerBlock key={i} b={x} w={w} tone={tone} lead={x === lead} onRetry={noRetry} sentence={sentence} sentences={sentences} />
       ))}
       {sentences.length > 0 && <AnswerSpeaker w={w} {...voice} root={root} />}
+      <WrongButton w={w} messageId={speak.id} />
     </div>
   );
 }

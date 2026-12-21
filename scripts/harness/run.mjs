@@ -7112,6 +7112,36 @@ const QUEUE_BLOCKS = JSON.stringify([
   { type: 'practice', items: [{ id: 'p1', question: 'What is 2/7 + 3/7?', options: ['5/14', '5/7', '6/7', '1/7'], answer: 1, hint: 'The bottom number stays.', why: '2 + 3 = 5.', wrong: ['', '', '', ''] }] },
 ]);
 let queueSeen = null;
+// C649: what children marked wrong: two lessons (one marked by two children) and one tutor answer, opened to read, and
+// the first lesson dealt with. Illustrative words only; the rows are removed after.
+const MARKED_CHAT = 'f0000000-0000-4000-8000-0000000fa649';
+const marksGone = () => db.pg.exec(`delete from family.content_reports; delete from family.tutor_conversations where conversation_id = '${MARKED_CHAT}';`);
+const marksScreen = async (page) => {
+  await marksGone();
+  await db.pg.exec(`
+    insert into family.tutor_conversations (conversation_id, account_id, child_id, subject, title, turn_count, status, updated_at, last_at)
+      select '${MARKED_CHAT}', account_id, child_id, 'science', 'A question', 1, 'open', now(), now() from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.tutor_messages (message_id, conversation_id, account_id, child_id, role, blocks)
+      select '${MARKED_CHAT}', '${MARKED_CHAT}', account_id, child_id, 'tutor', '[{"type":"explanation","title":"How leaves make food","idea":"Green leaves make food from sunlight, water and air.","paragraphs":["Leaves take in carbon dioxide from the air and water from the roots."]}]'::jsonb
+        from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, message_id, lang) select account_id, child_id, '${MARKED_CHAT}', 'en' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc002';
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch09.t01', 'en' from family.children where child_id in ('f0000000-0000-4000-8000-0000000fc001', 'f0000000-0000-4000-8000-0000000fc002');
+    insert into family.content_reports (account_id, child_id, topic_key, lang) select account_id, child_id, 'u.c10.science.jesc1.ch01.t03', 'hi' from family.children where child_id = 'f0000000-0000-4000-8000-0000000fc001';
+  `);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('[data-marked-answer] summary').first().click();
+  await page.locator('[data-marked-answer] [data-queue-block]').first().waitFor({ timeout: 20000 });
+};
+const marksScreenDone = async (page) => {
+  const first = page.locator('[data-marked-lesson]').first();
+  const key = await first.getAttribute('data-marked-lesson');
+  const left = (await page.locator('[data-marked-lesson]').count()) - 1;
+  await first.locator('[data-report-done]').click();
+  await page.waitForFunction((n) => document.querySelectorAll('[data-marked-lesson]').length === n, left, { timeout: 15000 });
+  const { rows } = await db.pg.query(`select count(*)::int as n from family.content_reports where topic_key = $1`, [key]);
+  await marksGone();
+  if (key !== 'u.c10.science.jesc1.ch09.t01' || rows[0].n !== 0) throw new Error(`expected the lesson two children marked on top, then gone: ${key} ${rows[0].n}`);
+};
 const queueScreen = async (page) => {
   await db.pg.query(`delete from content.responses where model = $1`, [QUEUE_TAG]);
   await db.pg.query(
@@ -8037,6 +8067,7 @@ const SCREENS = [
   // provider, proven in test/m2/import.test.ts), and the review queue of cached responses, most asked first, one open.
   ['founder', 'control-content-pdf-import', '/control/content?tab=import', pdfImportForm],
   ['founder', 'control-content-responses', '/control/content/responses', queueScreen, queueScreenDone],
+  ['founder', 'control-content-reports', '/control/content/reports', marksScreen, marksScreenDone],
   // m2-12 end
   // am-3 begin
   // AI answer-sheet marking (C347, C348): a paper's four steps, one script beside its pages, approving, the exam's

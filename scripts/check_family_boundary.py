@@ -147,6 +147,8 @@ OUTSIDE_MAY_IMPORT_FAMILY = {
     "src/lib/control/family-settings.ts": {"@/lib/family/tutor-meter", "@/lib/family/draw-contract"},
     # The school's view of the tutor (W16-B3) names a chapter and a topic from the showcase chapters' titles (data only).
     "src/lib/parent-ai/doubts.ts": {"@/lib/family/chapters"},
+    # C649: Control names a lesson a child marked wrong from the book list (titles only, no family table).
+    "src/lib/control/content-reports.ts": {"@/lib/family/lessons"},
     # The content studio (S3, C376): chapters are the family's one block schema, checked by the family's own checker, and
     # the reviewer's preview is the family's own reader (the same component, with its place-keeping off).
     "src/lib/content/chapter-studio.ts": {"@/lib/family/blocks", "@/lib/family/chapters"},
@@ -186,6 +188,9 @@ OUTSIDE_MAY_NAME_FAMILY_TABLE = {
     # Control's door to the people (C230-V) returns parents' emails and children's names: only its one reader, which
     # audits every read, may call it.
     "src/lib/control/family-people.ts": {"control_accounts"},
+    # C649: what children marked wrong. No name, account or question, but a tutor's answer is read here: only its one
+    # reader, which audits every read, may call these two.
+    "src/lib/control/content-reports.ts": {"control_content_reports", "control_close_content_report"},
 }
 
 # C230-D's school parent home moved out of the family area to /parent (M1-2, C248): nothing is exempt any more.

@@ -305,6 +305,8 @@ export const FAMILY_SCREENS = [
   ['full', 'family-study-areas', '/family/study?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-study-sections]' }],
   ['full', 'family-ask', '/family/ask?subject=science', { child: 'f0000000-0000-4000-8000-0000000fc001', settle: '[data-tutor-welcome]' }],
   ['full', 'family-ask-kept', '/family/ask?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-tutor-turns] [data-feed-answer]' }],
+  // C649: "This is wrong" under a kept answer, tapped, and under a lesson, tapped.
+  ['full', 'family-wrong-answer', '/family/ask?subject=mathematics', { child: 'f0000000-0000-4000-8000-0000000fc002', settle: '[data-wrong-button]', steps: [{ scroll: '[data-wrong-button]' }, { tap: '[data-wrong-button]', wait: '[data-wrong="sent"]' }] }],
   ['full', 'family-study-nursery', '/family/study', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: `update family.children set class_level = -2 where child_id = 'f0000000-0000-4000-8000-0000000fc001'`, reset: CLASS_PUT_BACK, settle: '[data-pre-primary]' }],
   // W16-B1's Quick quiz screens are gone while the quiz is stopped (C636); they come back with the wrap-up (docs/51 C3).
   // W16-A3: the Tutor Hall.
@@ -317,6 +319,9 @@ export const FAMILY_SCREENS = [
   ['full', 'family-lesson-home', '/family', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-mission-start]' }],
   ['full', 'family-lesson-start', '/family', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-mission-start]', steps: [{ tap: '[data-mission-start]', wait: '[data-book-chapter] iframe' }, { frame: true, wait: '[data-mode="teach"]' }, { pause: 2500 }] }],
   ['full', 'family-lesson-link', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-mode="teach"]' }, { pause: 2500 }] }],
+  // C649: the button at the end of a lesson, then its thank-you line.
+  ['full', 'family-lesson-wrong', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, scroll: '[data-wrong]', center: true }, { pause: 800 }] }],
+  ['full', 'family-lesson-wrong-sent', '/family/study/book/u.c10.science.jesc1.ch01?topic=t03', { child: 'f0000000-0000-4000-8000-0000000fc001', prep: CLASS_10, reset: CLASS_PUT_BACK, viewportShot: true, settle: '[data-book-chapter] iframe', steps: [{ frame: true, wait: '[data-wrong]' }, { frame: true, tap: '[data-wrong]', wait: '[data-wrongbox] .mini' }, { frame: true, scroll: '[data-wrongbox]', center: true }, { pause: 800 }] }],
   ['full', 'family-book-study', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '#fam-chapters' }],
   // W22-S1: the quizzes page a subject chip's quiz badge opens, and the search in Study (a word typed, its results).
   ['full', 'family-study-search', '/family/study?subject=science', { prep: CLASS_10, reset: CLASS_PUT_BACK, settle: '[data-study-search-input]', steps: [{ fill: { field: '[data-study-search-input]', value: 'chemical' }, wait: '[data-search-results]' }] }],

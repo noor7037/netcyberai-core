@@ -26,6 +26,7 @@ import { setSpokenName } from './voice/spoken-name';
 import { CitationChip } from './blocks/CitationChip';
 import { StickyTutorFace } from './avatar/TutorFace';
 import type { Reading } from './voice/AnswerSpeaker';
+import { WrongButton } from './WrongButton';
 import { avatarState, setAvatarMood } from '@/lib/family/avatar-state';
 // The speaker and Teach me load with the first answer drawn, off the Study page's first load (the family budget, W18).
 const AnswerSpeaker = dynamic(() => import('./voice/AnswerSpeaker').then((m) => m.AnswerSpeaker));
@@ -478,6 +479,7 @@ export function UnderstandView({ w, input, tone, initial = null, offline = false
       )}
       {drawn.filter((b) => b.type !== 'videos').map((b) => draw(b))}
       {voice && <AnswerSpeaker w={w} {...voice} root={top} />}
+      {messageId && (state === 'done' || state === 'incomplete') && <WrongButton w={w} messageId={messageId} />}
       {(state === 'loading' || state === 'streaming') && (
         <div className="flex flex-col gap-3" aria-hidden="true">
           <div className="h-32 animate-pulse rounded-3xl bg-white motion-reduce:animate-none" />

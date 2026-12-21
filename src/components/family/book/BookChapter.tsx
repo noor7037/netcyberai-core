@@ -13,7 +13,7 @@ import { speakLine, stopLine } from '../voice/lineVoice';
 import { WordMenu, type Tap } from '../words/WordMenu';
 import { readWordSettings } from '../words/settings';
 import { familyApi } from '../client';
-import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, wordAt, type FromReader } from './messages';
+import { aboutLine, cleanChecked, cleanSpeak, cleanState, cleanTap, cleanWrong, wordAt, type FromReader } from './messages';
 
 // The book chapter page (W22-S2): the chapter reader framed under a slim bar that always shows the tutor's face, and the
 // Family voice for the reader. The reader (reader/reader.js) is plain files in a frame; it posts the sentences of what
@@ -95,7 +95,7 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
       if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
       const m = e.data as FromReader | null;
       if (!m || m.source !== 'nca-reader') return;
-      if (m.type === 'ready') to({ type: 'hello', tutor: !!tutor, name: childName ?? '' });
+      if (m.type === 'ready') to({ type: 'hello', tutor: !!tutor, name: childName ?? '', report: true });
       else if (m.type === 'where') setWhere({ chapter: String(m.chapter ?? '').slice(0, 100), topic: String(m.topic ?? '').slice(0, 100), topicId: String(m.topicId ?? '').slice(0, 40), lab: '' });
       else if (m.type === 'stop') stop();
       else if (m.type === 'chrome') setChromeHidden(m.hidden === true);
@@ -105,6 +105,10 @@ export function BookChapter({ src, title, chapterKey, subject, back, w, tutor, c
         // failure changes nothing on screen: the reader already showed the child the result.
         const c = cleanChecked(m);
         if (c) void familyApi('/api/family/book/check', 'POST', c);
+      }
+      else if (m.type === 'wrong') {
+        const at = cleanWrong(m);
+        if (at) void familyApi('/api/family/report', 'POST', at).then((r) => to({ type: 'wrongsent', chapter: at.chapterKey, topic: at.topicId, ok: r.ok }));
       }
       else if (m.type === 'tap') {
         const t = cleanTap(m);
