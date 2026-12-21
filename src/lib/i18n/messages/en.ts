@@ -15266,5 +15266,8 @@ export const en = {
   'fam.mcp.email.notYou': "If this was not you, disconnect it in the parent area and change your parent PIN:",
   'fam.err.child': "Choose one of your children.",
   'fam.err.switched_off': "This is not open right now.",
+  // Who is learning (two children on one phone, none chosen): the quiz, search, files and word help say it and link home.
+  'fam.choose.line': "Choose who is learning first.",
+  'fam.choose.go': "Choose who is learning",
   // docs/51 end
 } as const;

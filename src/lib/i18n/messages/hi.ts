@@ -15252,5 +15252,8 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.mcp.email.notYou': "अगर यह आपने नहीं किया, तो पैरेंट एरिया में इसे हटाएँ और अपना पैरेंट PIN बदलें:",
   'fam.err.child': "अपने बच्चों में से एक चुनें।",
   'fam.err.switched_off': "यह अभी खुला नहीं है।",
+  // Who is learning (two children on one phone, none chosen): the quiz, search, files and word help say it and link home.
+  'fam.choose.line': "पहले चुनो कि कौन पढ़ रहा है।",
+  'fam.choose.go': "कौन पढ़ रहा है, चुनो",
   // docs/51 end
 };

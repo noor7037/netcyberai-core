@@ -17,6 +17,7 @@ import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/
 import { isSubject } from '@/lib/family/subjects';
 import { WORD_MENU_KEYS } from '@/lib/family/word-menu-words';
 import { TUTOR_READS_FILES } from '@/lib/family/tutor-shape';
+import { tutorParts } from '@/lib/family/tutor-parts';
 import { TUTOR_KEYS } from '@/lib/family/tutor-words';
 import { UNDERSTAND_KEYS } from '@/lib/family/understand-words';
 import { voiceDay } from '@/lib/family/voice';
@@ -54,8 +55,10 @@ export default async function BookChapterPage({ params, searchParams }: { params
   const tutorOn = !!subject && switchOn(switches, 'understand') && subjectAccess(child, subject, openToAll).open;
   const voice =
     tutorOn && page.consents.voice_practice && switchOn(switches, 'voice_input') ? { secondsLeft: (await familyPageRead(page, (db) => voiceDay(db, page.session.accountId, child.childId, indiaDate()))).left } : null;
+  // W16-B5: "Call <tutor>" in the chapter's tutor window: the call opens on this chapter (and the topic the child is on).
+  const callOn = voice !== null && tutorParts(switches).call;
   const files = tutorOn && TUTOR_READS_FILES && (await familyPageRead(page, (db) => photoGate(db, page.session.accountId, child))) === null;
-  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : [])]);
+  const w = familyWords(lang, ['fam.book.ask', 'fam.tutor.readAloud', 'fam.tutor.pause', 'fam.tutor.resume', 'fam.tutor.readPercent', ...WORD_MENU_KEYS, ...(tutorOn ? [...UNDERSTAND_KEYS, ...TUTOR_KEYS] : []), ...(voice ? VOICE_KEYS : []), ...(callOn ? (['fam.tutors.callWith', 'fam.call.tutorDefault'] as const) : [])]);
   // The reader keeps the child's place and what was read on this device, under this child's id (the address carries it).
   // W23: the child's "follow the voice" switch reaches the reader in its address.
   const settings = await familyPageRead(page, (db) => loadChildSettings(db, page.session.accountId, child.childId));
@@ -74,7 +77,7 @@ export default async function BookChapterPage({ params, searchParams }: { params
         back={{ href: `/family/study?subject=${found.book.subject}`, label: t(lang, 'fam.study.title') }}
         w={w}
         childName={child.firstName}
-        tutor={tutorOn ? { voice, files, homework: switchOn(switches, 'homework') } : null}
+        tutor={tutorOn ? { voice, files, homework: switchOn(switches, 'homework'), call: callOn } : null}
         draw={
           drawing ? (
             <DrawItCard variant="pill" childId={child.childId} classLevel={child.classLevel} lang={lang === 'hi' ? 'hi' : 'en'} template={drawing} subject={found.book.subject} allowed={drawOpen} w={familyWords(lang, DRAW_TEMPLATE_KEYS)} />
