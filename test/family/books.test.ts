@@ -20,7 +20,7 @@ describe('the child’s book in Study (founder, 9 Nov 2026)', () => {
 
   it('no other board, class or subject gets it', () => {
     expect(bookFor({ board: 'CISCE', classLevel: 10, subject: 'science' })).toBeNull();
-    expect(bookFor({ board: 'CBSE', classLevel: 9, subject: 'science' })).toBeNull();
+    expect(bookFor({ board: 'CBSE', classLevel: 11, subject: 'science' })).toBeNull();
     expect(bookFor({ board: 'CISCE', classLevel: 10, subject: 'mathematics' })).toBeNull();
   });
 

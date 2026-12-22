@@ -145,17 +145,22 @@
      },
      "options": [
       {
-       "id": "b",
+       "id": "o3",
+       "en": "Aryabhata's numbers",
+       "hi": "आर्यभट की संख्या"
+      },
+      {
+       "id": "o1",
        "en": "Brahmagupta's rules",
        "hi": "ब्रह्मगुप्त के नियम"
       },
       {
-       "id": "m",
-       "en": "Madhava's series",
-       "hi": "माधव की श्रेणी"
+       "id": "o2",
+       "en": "Madhava's long series",
+       "hi": "माधव की अनंत श्रेणी"
       }
      ],
-     "answer": "b"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -183,33 +188,33 @@
        },
        "options": [
         {
-         "en": "It marks an empty place, so 205 and 25 look different",
-         "hi": "यह ख़ाली स्थान दिखाता है, इसलिए 205 और 25 अलग दिखते हैं"
+         "en": "It makes numbers large",
+         "hi": "यह संख्या बड़ी करता"
         },
         {
-         "en": "It makes numbers bigger",
-         "hi": "यह संख्याओं को बड़ा बनाता है"
+         "en": "It helps to count sheep",
+         "hi": "यह भेड़ें गिनने में मदद"
         },
         {
-         "en": "It is needed only for counting sheep",
-         "hi": "यह केवल भेड़ें गिनने के लिए चाहिए"
+         "en": "It keeps a place empty",
+         "hi": "यह जगह ख़ाली रखता है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Without a mark for 'nothing here', the tens place in 205 would vanish and it would read 25.",
         "hi": "'यहाँ कुछ नहीं' का निशान न हो तो 205 में दहाई का स्थान ग़ायब हो जाएगा और वह 25 पढ़ा जाएगा।"
        },
        "wrong": [
-        "",
         {
-         "en": "Zero by itself adds nothing; it only keeps the other digits in their places.",
-         "hi": "शून्य अपने आप कुछ नहीं जोड़ता; वह बस बाक़ी अंकों को उनकी जगह पर रखता है।"
+         "en": "A zero does not raise a value; it holds a column so the other digits keep their worth.",
+         "hi": "शून्य मान नहीं बढ़ाता; वह स्तंभ थामता है ताकि बाक़ी अंक अपना मान रखें।"
         },
         {
-         "en": "Tally marks can count sheep without zero; zero mattered for writing large numbers.",
-         "hi": "भेड़ें तो निशानों से बिना शून्य के गिनी जा सकती हैं; शून्य बड़ी संख्याएँ लिखने के लिए ज़रूरी था।"
-        }
+         "en": "Counting sheep needs marks, not a place-holder.",
+         "hi": "भेड़ें गिनने को निशान चाहिए, ख़ाली जगह नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -330,22 +335,22 @@
      },
      "options": [
       {
-       "id": "f6",
-       "en": "A fortune of 6",
-       "hi": "6 का धन"
+       "id": "o1",
+       "en": "A fortune: +6",
+       "hi": "धन: +6 रुपये"
       },
       {
-       "id": "d6",
-       "en": "A debt of 6",
-       "hi": "6 का ऋण"
+       "id": "o2",
+       "en": "A debt of −6",
+       "hi": "ऋण, −6 रुपये"
       },
       {
-       "id": "z",
-       "en": "Zero",
-       "hi": "शून्य"
+       "id": "o3",
+       "en": "A zero balance",
+       "hi": "शून्य बाक़ी है"
       }
      ],
-     "answer": "f6"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -381,25 +386,25 @@
         "hi": "(−8) − (−8) कितना है?"
        },
        "options": [
-        "0",
-        "−16",
-        "16"
+        "−08",
+        "+16",
+        "+00"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Taking away a debt equal to the one you have leaves nothing.",
         "hi": "जितना ऋण है उतना ही हटाने पर कुछ नहीं बचता।"
        },
        "wrong": [
-        "",
         {
-         "en": "Subtracting a negative is adding: −8 + 8, not −8 − 8.",
-         "hi": "ऋणात्मक घटाना जोड़ना है: −8 + 8, न कि −8 − 8।"
+         "en": "That keeps the debt instead of cancelling it.",
+         "hi": "वह कर्ज़ काटने की जगह रख लेता है।"
         },
         {
-         "en": "16 would need adding 8 twice; here the two cancel.",
-         "hi": "16 के लिए 8 को दो बार जोड़ना पड़ता; यहाँ दोनों कट जाते हैं।"
-        }
+         "en": "The two counts are equal, so nothing is left.",
+         "hi": "दोनों गिनतियाँ बराबर हैं, इसलिए कुछ नहीं बचता।"
+        },
+        ""
        ]
       }
      ]
@@ -442,22 +447,22 @@
      },
      "options": [
       {
-       "id": "m12",
-       "en": "At −12",
-       "hi": "−12 पर"
+       "id": "o3",
+       "en": "−7 on the line",
+       "hi": "−7 रेखा पर"
       },
       {
-       "id": "p12",
-       "en": "At 12",
-       "hi": "12 पर"
+       "id": "o1",
+       "en": "−12 on the line",
+       "hi": "−12 रेखा पर"
       },
       {
-       "id": "m7",
-       "en": "At −7",
-       "hi": "−7 पर"
+       "id": "o2",
+       "en": "+12 on the line",
+       "hi": "+12 रेखा पर"
       }
      ],
-     "answer": "m12"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -502,9 +507,9 @@
         "hi": "(−3) × (−4) कितना है?"
        },
        "options": [
-        "12",
+        "+12",
         "−12",
-        "−7"
+        "−07"
        ],
        "answer": 0,
        "why": {
@@ -514,12 +519,12 @@
        "wrong": [
         "",
         {
-         "en": "That is 3 × (−4). The second minus turns the answer to the other side of 0.",
-         "hi": "यह 3 × (−4) है। दूसरा ऋण चिह्न उत्तर को 0 की दूसरी ओर ले जाता है।"
+         "en": "Two debts multiply to a fortune.",
+         "hi": "दो कर्ज़ गुणा होकर धन बनते हैं।"
         },
         {
-         "en": "−7 adds the numbers; this question multiplies.",
-         "hi": "−7 जोड़ से आता है; यह प्रश्न गुणा का है।"
+         "en": "The jumps are of four, three times.",
+         "hi": "छलाँगें चार-चार की, तीन बार हैं।"
         }
        ]
       }
@@ -560,17 +565,22 @@
      },
      "options": [
       {
-       "id": "yes",
-       "en": "Yes, for example 3/8",
-       "hi": "हाँ, जैसे 3/8"
+       "id": "o1",
+       "en": "Yes, 3/8 sits between",
+       "hi": "हाँ, 3/8 बीच में"
       },
       {
-       "id": "no",
-       "en": "No, they are next to each other",
-       "hi": "नहीं, ये एक-दूसरे के पास हैं"
+       "id": "o2",
+       "en": "No, they are neighbours",
+       "hi": "नहीं, पड़ोसी हैं"
+      },
+      {
+       "id": "o3",
+       "en": "Only 1/8 fits there",
+       "hi": "सिर्फ़ 1/8 बैठता"
       }
      ],
-     "answer": "yes"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -606,17 +616,16 @@
         "hi": "1/4 और 1/2 के ठीक बीच में कौन-सी संख्या है?"
        },
        "options": [
-        "3/8",
         "1/3",
-        "2/6"
+        "2/6",
+        "3/8"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Halfway is (1/4 + 1/2) ÷ 2 = (3/4) ÷ 2 = 3/8.",
         "hi": "बीच का मान (1/4 + 1/2) ÷ 2 = (3/4) ÷ 2 = 3/8।"
        },
        "wrong": [
-        "",
         {
          "en": "1/3 is between them, but not halfway: 1/3 ≈ 0.333 and halfway is 0.375.",
          "hi": "1/3 इनके बीच है, पर ठीक बीच में नहीं: 1/3 ≈ 0.333 और बीच 0.375 है।"
@@ -624,7 +633,8 @@
         {
          "en": "2/6 is the same as 1/3, so it is not halfway either.",
          "hi": "2/6 वही है जो 1/3, इसलिए यह भी ठीक बीच में नहीं।"
-        }
+        },
+        ""
        ]
       },
       {
@@ -634,32 +644,32 @@
        },
        "options": [
         {
-         "en": "Infinitely many",
-         "hi": "अनगिनत"
+         "en": "None of them at all",
+         "hi": "कोई नहीं ही हैं"
         },
         {
-         "en": "Exactly 9",
-         "hi": "ठीक 9"
+         "en": "More than any count",
+         "hi": "बेशुमार, बहुत सी"
         },
         {
-         "en": "None",
-         "hi": "कोई नहीं"
+         "en": "Exactly nine of them",
+         "hi": "सिर्फ़ नौ ही होंगी"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "You can always halve the gap again, so the list never ends.",
         "hi": "अंतर को हमेशा फिर आधा कर सकते हो, इसलिए सूची कभी ख़त्म नहीं होती।"
        },
        "wrong": [
+        {
+         "en": "The line is full between 0 and 1.",
+         "hi": "0 और 1 के बीच रेखा भरी है।"
+        },
         "",
         {
-         "en": "0.1 to 0.9 are only some of them; 0.15 and 1/7 are there too.",
-         "hi": "0.1 से 0.9 तो बस कुछ हैं; 0.15 और 1/7 भी वहाँ हैं।"
-        },
-        {
-         "en": "1/2 is one example, so there are certainly some.",
-         "hi": "1/2 एक उदाहरण है, इसलिए कुछ तो ज़रूर हैं।"
+         "en": "Nine is only a few of them.",
+         "hi": "नौ तो उनमें से कुछ भर हैं।"
         }
        ]
       }
@@ -709,22 +719,22 @@
      },
      "options": [
       {
-       "id": "r3",
-       "en": "√3 units",
-       "hi": "√3 इकाई"
-      },
-      {
-       "id": "r2p1",
+       "id": "o2",
        "en": "√2 + 1 units",
        "hi": "√2 + 1 इकाई"
       },
       {
-       "id": "two",
-       "en": "2",
-       "hi": "2 इकाई"
+       "id": "o3",
+       "en": "√2 units long",
+       "hi": "√2 इकाई लंबा"
+      },
+      {
+       "id": "o1",
+       "en": "√3 units long",
+       "hi": "√3 इकाई लंबा"
       }
      ],
-     "answer": "r3"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -761,8 +771,8 @@
        },
        "options": [
         "1.73",
-        "1.5",
-        "3"
+        "1.50",
+        "3.00"
        ],
        "answer": 0,
        "why": {
@@ -772,12 +782,12 @@
        "wrong": [
         "",
         {
-         "en": "1.5 × 1.5 = 2.25, too small.",
-         "hi": "1.5 × 1.5 = 2.25, बहुत छोटा।"
+         "en": "1.5 squared is 2.25, too small.",
+         "hi": "1.5 का वर्ग 2.25 है, बहुत कम।"
         },
         {
-         "en": "3 × 3 = 9; √3 is a number whose square is 3, not 3 itself.",
-         "hi": "3 × 3 = 9; √3 वह संख्या है जिसका वर्ग 3 है, स्वयं 3 नहीं।"
+         "en": "3 squared is 9, far too big.",
+         "hi": "3 का वर्ग 9 है, बहुत ज़्यादा।"
         }
        ]
       },
@@ -788,32 +798,32 @@
        },
        "options": [
         {
-         "en": "If it could, p and q would both have to be even again and again, which is impossible",
-         "hi": "अगर लिख पाते, तो p और q दोनों बार-बार सम निकलते, जो असंभव है"
+         "en": "A calculator shows digits",
+         "hi": "कैलकुलेटर अंक दिखाता"
         },
         {
-         "en": "Because it is bigger than 1",
-         "hi": "क्योंकि यह 1 से बड़ा है"
+         "en": "p and q would stay even",
+         "hi": "p और q सम रह जाते"
         },
         {
-         "en": "Because a calculator shows many digits",
-         "hi": "क्योंकि कैलकुलेटर बहुत अंक दिखाता है"
+         "en": "It is bigger than one",
+         "hi": "यह एक से बड़ा है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Assume √2 = p/q in lowest terms. Then p² = 2q², so p is even; then q is even too. That breaks 'lowest terms', so no such fraction exists.",
         "hi": "मान लो √2 = p/q, सबसे छोटे रूप में। तब p² = 2q², इसलिए p सम है; फिर q भी सम निकलता है। यह 'सबसे छोटे रूप' को तोड़ता है, इसलिए ऐसी भिन्न है ही नहीं।"
        },
        "wrong": [
+        {
+         "en": "Digits on a screen prove nothing either way.",
+         "hi": "स्क्रीन के अंक कुछ सिद्ध नहीं करते।"
+        },
         "",
         {
-         "en": "3/2 is bigger than 1 and is still a fraction.",
-         "hi": "3/2 भी 1 से बड़ा है और फिर भी भिन्न है।"
-        },
-        {
-         "en": "1/7 also shows many digits on a calculator but is a fraction; we need a proof, not a screen.",
-         "hi": "1/7 भी कैलकुलेटर पर बहुत अंक दिखाता है पर भिन्न है; हमें स्क्रीन नहीं, प्रमाण चाहिए।"
+         "en": "Size alone never makes a number irrational.",
+         "hi": "सिर्फ़ आकार से कोई संख्या अपरिमेय नहीं होती।"
         }
        ]
       }
@@ -867,22 +877,22 @@
      },
      "options": [
       {
-       "id": "zig",
-       "en": "Go above and below π, getting closer each time",
-       "hi": "π के ऊपर-नीचे झूलती हुई हर बार पास आएँगी"
+       "id": "o3",
+       "en": "It reaches π in a few steps",
+       "hi": "कुछ चरणों में π बनती"
       },
       {
-       "id": "grow",
-       "en": "Keep growing without limit",
-       "hi": "बिना रुके बढ़ती जाएँगी"
+       "id": "o1",
+       "en": "It swings above and below",
+       "hi": "π के ऊपर-नीचे झूलती"
       },
       {
-       "id": "exact",
-       "en": "Hit π exactly after a few steps",
-       "hi": "कुछ चरणों में ठीक π बन जाएँगी"
+       "id": "o2",
+       "en": "It grows without limit",
+       "hi": "बिना रुकाव बढ़ती"
       }
      ],
-     "answer": "zig"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -919,16 +929,16 @@
        },
        "options": [
         {
-         "en": "Below (about 2.67)",
-         "hi": "नीचे (लगभग 2.67)"
+         "en": "Below, about 2.67",
+         "hi": "नीचे, लगभग 2.67"
         },
         {
-         "en": "Above (about 3.67)",
-         "hi": "ऊपर (लगभग 3.67)"
+         "en": "Above, about 3.67",
+         "hi": "ऊपर, लगभग 3.67"
         },
         {
-         "en": "Exactly π",
-         "hi": "ठीक π"
+         "en": "Exactly π, no error",
+         "hi": "ठीक π के बराबर है"
         }
        ],
        "answer": 0,
@@ -939,12 +949,12 @@
        "wrong": [
         "",
         {
-         "en": "3.67 would need adding 4/3, but the second term is taken away.",
-         "hi": "3.67 के लिए 4/3 जोड़ना पड़ता, पर दूसरा पद घटाया जाता है।"
+         "en": "Two terms overshoot, not undershoot.",
+         "hi": "दो पद नीचे नहीं, ऊपर चले जाते हैं।"
         },
         {
-         "en": "No finite number of terms gives π exactly.",
-         "hi": "गिने-चुने पदों से कभी ठीक π नहीं मिलता।"
+         "en": "A few terms never land on π exactly.",
+         "hi": "कुछ पद π पर ठीक नहीं बैठते।"
         }
        ]
       }
@@ -984,22 +994,22 @@
      },
      "options": [
       {
-       "id": "rep",
-       "en": "They repeat",
-       "hi": "वे दोहराएँगे"
-      },
-      {
-       "id": "stop",
+       "id": "o2",
        "en": "They stop",
        "hi": "वे रुक जाएँगे"
       },
       {
-       "id": "none",
-       "en": "Neither",
-       "hi": "दोनों में से कुछ नहीं"
+       "id": "o3",
+       "en": "Neither one",
+       "hi": "कोई नहीं है"
+      },
+      {
+       "id": "o1",
+       "en": "They repeat",
+       "hi": "वे दोहराएँगे"
       }
      ],
-     "answer": "rep"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -1199,22 +1209,22 @@
      },
      "options": [
       {
-       "id": "n9",
-       "en": "999999",
-       "hi": "999999 (छह 9)"
+       "id": "o2",
+       "en": "142857",
+       "hi": "142857 (वही है)"
       },
       {
-       "id": "rot",
-       "en": "Another turn of the same digits",
-       "hi": "उन्हीं अंकों का एक और चक्कर"
-      },
-      {
-       "id": "big",
+       "id": "o3",
        "en": "1000000",
-       "hi": "1000000 (दस लाख)"
+       "hi": "1000000 (दस)"
+      },
+      {
+       "id": "o1",
+       "en": "999999",
+       "hi": "999999 (छह नौ)"
       }
      ],
-     "answer": "n9"
+     "answer": "o1"
     },
     {
      "kind": "do",
@@ -1250,24 +1260,24 @@
         "hi": "2/7 का दशमलव रूप है…"
        },
        "options": [
+        "0.270000…",
         "0.285714…",
-        "0.142857…",
-        "0.27"
+        "0.142857…"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "2/7 = 2 × 0.142857… = 0.285714…, the same digits from another start.",
         "hi": "2/7 = 2 × 0.142857… = 0.285714…, वही अंक दूसरी जगह से।"
        },
        "wrong": [
+        {
+         "en": "2/7 repeats a six-digit block.",
+         "hi": "2/7 छह अंकों का खंड दोहराता है।"
+        },
         "",
         {
-         "en": "That is 1/7; doubling must change the digits' starting place.",
-         "hi": "यह 1/7 है; दुगुना करने पर अंकों की शुरुआत बदलनी चाहिए।"
-        },
-        {
-         "en": "0.27 stops; sevenths never stop.",
-         "hi": "0.27 रुक जाता है; सातवें भाग कभी नहीं रुकते।"
+         "en": "That is 1/7, not 2/7.",
+         "hi": "वह 1/7 है, 2/7 नहीं।"
         }
        ]
       }
@@ -1307,14 +1317,14 @@
      },
      "options": [
       {
-       "id": "no",
-       "en": "No, never",
-       "hi": "नहीं, कभी नहीं"
-      },
-      {
        "id": "yes",
        "en": "Yes, after a while",
        "hi": "हाँ, कुछ देर बाद"
+      },
+      {
+       "id": "no",
+       "en": "No, never",
+       "hi": "नहीं, कभी नहीं"
       }
      ],
      "answer": "no"
@@ -1362,25 +1372,25 @@
         "hi": "कौन-सी संख्या अपरिमेय है?"
        },
        "options": [
-        "0.101001000100001…",
-        "0.121212…",
-        "0.75"
+        "√4",
+        "√9",
+        "√2"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The gaps of zeros keep growing, so no block ever repeats.",
         "hi": "शून्यों के अंतराल बढ़ते जाते हैं, इसलिए कोई समूह कभी नहीं दोहराता।"
        },
        "wrong": [
-        "",
         {
-         "en": "12 repeats for ever, so it is 12/99, a fraction.",
-         "hi": "12 हमेशा दोहराता है, इसलिए यह 12/99, एक भिन्न है।"
+         "en": "The square root of four is exactly two, a whole number.",
+         "hi": "4 का वर्गमूल ठीक दो है, पूर्ण संख्या।"
         },
         {
-         "en": "0.75 stops; it is 3/4.",
-         "hi": "0.75 रुक जाता है; यह 3/4 है।"
-        }
+         "en": "The square root of nine is exactly three.",
+         "hi": "9 का वर्गमूल ठीक तीन है।"
+        },
+        ""
        ]
       }
      ]

@@ -1,0 +1,5310 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh2.ch12",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh2",
+ "number": 12,
+ "title": {
+  "en": "Quadrilaterals",
+  "hi": "चतुर्भुज"
+ },
+ "big_idea": {
+  "en": "Every solid takes a certain amount of sheet to cover it and holds a certain amount of space, and each shape has one formula for each of those two measures.",
+  "hi": "हर ठोस को ढकने के लिए कुछ चादर लगती है और वह कुछ जगह रखता है, और हर आकार के पास इन दोनों मापों का एक-एक सूत्र होता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Find the total surface area of a cuboid, a cube, a cylinder, a cone, a pyramid, a sphere and a hemisphere.",
+   "hi": "घनाभ, घन, बेलन, शंकु, पिरामिड, गोले और अर्धगोले का कुल पृष्ठीय क्षेत्रफल निकालना।"
+  },
+  {
+   "en": "Find the volume of the same seven solids and keep the cubic units right.",
+   "hi": "इन्हीं सात ठोसों का आयतन निकालना और घन इकाइयाँ सही रखना।"
+  },
+  {
+   "en": "Use the relation between a cone and a cylinder, and between a pyramid and a prism, to explain the factor one third.",
+   "hi": "शंकु और बेलन के संबंध से, और पिरामिड और प्रिज़्म के संबंध से, एक-तिहाई के गुणक को समझाना।"
+  },
+  {
+   "en": "Measure an object around you and make a guesstimate that states its assumption.",
+   "hi": "अपने आसपास की चीज़ नापकर ऐसा अंदाज़ा लगाना जिसमें मान बताया गया हो।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A wedding is being set up in a lane in Gurugram. A tent of cloth goes up over a square base, a steel drum of water is rolled in, a conical shamiana top is tied on, and the caterer opens a box of round kulfi moulds. Four different shapes, four different questions about how much cloth, how much water, how much sheet.",
+   "hi": "गुड़गाँव की एक गली में शादी की तैयारी चल रही है। वर्गाकार तल पर कपड़े का तंबू तना है, पानी का स्टील का ड्रम लुढ़काकर लाया गया है, शंक्वाकार शमियाना ऊपर बाँधा जा रहा है, और हलवाई गोल कुल्फ़ी के साँचों का डिब्बा खोलता है। चार अलग आकार, और चार अलग सवाल: कितना कपड़ा, कितना पानी, कितनी चादर।"
+  },
+  "question": {
+   "en": "How do you work out how much sheet, cloth or water each of these shapes needs?",
+   "hi": "इनमें से हर आकार के लिए कितनी चादर, कपड़ा या पानी चाहिए, यह कैसे निकालोगे?"
+  },
+  "answered_in": "t05"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "ncert": [
+    "12.1"
+   ],
+   "title": {
+    "en": "What exactly is a quadrilateral?",
+    "hi": "चतुर्भुज ठीक-ठीक क्या है?"
+   },
+   "short": {
+    "en": "What a quadrilateral is",
+    "hi": "चतुर्भुज क्या है"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Decide which four-sided figures are quadrilaterals and say why.",
+     "hi": "कौन-सी चार-भुजीय आकृतियाँ चतुर्भुज हैं, यह तय करना और कारण बताना।"
+    },
+    {
+     "en": "Name the vertices, sides and diagonals, and use the 360° angle sum.",
+     "hi": "शीर्ष, भुजाएँ और विकर्ण पहचानना, और 360° का कोण-योग लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "quadrilateral",
+     "hi": "चतुर्भुज",
+     "gloss": {
+      "en": "four points in a plane joined in order by four segments",
+      "hi": "एक तल के चार बिंदु जो क्रम से चार खंडों से जुड़े हों"
+     }
+    },
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a segment joining two opposite vertices",
+      "hi": "दो सम्मुख शीर्षों को जोड़ने वाला खंड"
+     }
+    },
+    {
+     "en": "convex",
+     "hi": "उत्तल",
+     "gloss": {
+      "en": "every internal angle is less than 180°",
+      "hi": "हर अंदरूनी कोण 180° से कम"
+     }
+    },
+    {
+     "en": "adjacent",
+     "hi": "सटा हुआ",
+     "gloss": {
+      "en": "sharing a vertex",
+      "hi": "जिनका एक शीर्ष साझा हो"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q002",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The three angles of a triangle add up to how much?",
+       "hi": "त्रिभुज के तीनों कोणों का योग कितना होता है?"
+      },
+      "options": [
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "270°",
+        "hi": "270°"
+       },
+       {
+        "en": "540°",
+        "hi": "540°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is for a quadrilateral, not a triangle",
+        "hi": "वह चतुर्भुज का योग है, त्रिभुज का नहीं"
+       },
+       {
+        "en": "180° is the triangle total",
+        "hi": "180° त्रिभुज का योग है"
+       },
+       {
+        "en": "that is for a pentagon",
+        "hi": "वह पंचभुज का योग है"
+       },
+       {
+        "en": "a triangle's angles add to 180°",
+        "hi": "त्रिभुज के कोणों का योग 180° है"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, angle sum of a triangle",
+      "hi": "कक्षा 8, त्रिभुज के कोणों का योग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A kite maker in Gurugram cuts four straight sticks and joins them end to end. Two of the joins he makes do not close the shape.",
+      "hi": "गुड़गाँव में एक पतंग बनाने वाला चार सीधी डंडियाँ काटकर सिरों पर जोड़ता है। दो जोड़ों पर आकृति बंद नहीं होती।"
+     },
+     "question": {
+      "en": "What has to be true of the four sticks and the four corners before the shape counts as a quadrilateral?",
+      "hi": "आकृति को चतुर्भुज गिनने से पहले चारों डंडियों और चारों कोनों में क्या सच होना चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four sides are not enough",
+      "hi": "सिर्फ़ चार भुजाएँ काफ़ी नहीं"
+     },
+     "plain": {
+      "en": "A quadrilateral is four points in a plane joined in order by four segments, with no three points in a line and no side crossing another. Four sides alone can make a triangle with a spike or a bow-tie.",
+      "hi": "चतुर्भुज एक ही तल के चार बिंदु हैं जो क्रम से चार खंडों से जुड़े हों, तीन बिंदु एक रेखा पर न हों और कोई भुजा दूसरी को न काटे। सिर्फ़ चार भुजाओं से तिकोना या कटी हुई आकृति भी बन जाती है।"
+     },
+     "body": [
+      {
+       "en": "Take four points A, B, C, D, no three of them in a line. The segments AB, BC, CD and DA form quadrilateral ABCD when every other point of the figure lies on exactly one of those segments.",
+       "hi": "चार बिंदु A, B, C, D लो, तीन किसी एक रेखा पर न हों। खंड AB, BC, CD और DA चतुर्भुज ABCD बनाते हैं जब आकृति का हर दूसरा बिंदु इनमें से ठीक एक खंड पर पड़े।"
+      },
+      {
+       "en": "A, B, C, D are the vertices; AB, BC, CD, DA the sides; AC and BD the diagonals. Sides with a common endpoint are adjacent, and the two sides with no common endpoint are opposite.",
+       "hi": "A, B, C, D शीर्ष हैं; AB, BC, CD, DA भुजाएँ; AC और BD विकर्ण। जिन भुजाओं का सिरा साझा हो वे सटी हैं, और जिनका कोई सिरा साझा न हो वे सम्मुख हैं।"
+      },
+      {
+       "en": "ABCD can also be read as BCDA, CDAB, DABC, DCBA, ADCB or BADC, going round the same way, but not in any other order.",
+       "hi": "ABCD को BCDA, CDAB, DABC, DCBA, ADCB या BADC भी पढ़ा जा सकता है, उसी दिशा में चलते हुए, पर किसी और क्रम में नहीं।"
+      },
+      {
+       "en": "A quadrilateral is convex when every internal angle is less than 180°. If one angle is more than 180° the shape has a dent and is non-convex.",
+       "hi": "चतुर्भुज उत्तल है जब उसका हर अंदरूनी कोण 180° से कम हो। अगर एक कोण 180° से ज़्यादा हो तो आकृति में धँसाव है और वह अवतल है।"
+      },
+      {
+       "en": "Cut along a diagonal and you get two triangles, so the four angles add to 180° + 180° = 360°.",
+       "hi": "विकर्ण के साथ काटो तो दो त्रिभुज मिलते हैं, इसलिए चारों कोणों का योग 180° + 180° = 360° होता है।"
+      }
+     ],
+     "board": {
+      "en": "four points, no three in a line, one plane, no crossing",
+      "hi": "चार बिंदु, तीन एक रेखा पर नहीं, एक तल, कोई कटाव नहीं"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Three four-sided figures, only two of them quadrilaterals",
+      "hi": "चार भुजाओं वाली तीन आकृतियाँ, चतुर्भुज सिर्फ़ दो"
+     },
+     "svg": "<svg viewBox=\"0 0 360 470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"32\" width=\"104\" height=\"132\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><polygon points=\"30,58 108,50 104,120 36,128\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text data-t=\"a1\" x=\"68\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"128\" y=\"32\" width=\"104\" height=\"132\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><polygon points=\"180,52 224,120 180,98 136,120\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text data-t=\"b1\" x=\"180\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"240\" y=\"32\" width=\"104\" height=\"132\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><polygon points=\"252,58 330,120 252,120 330,58\" fill=\"#FBE6E3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text data-t=\"c1\" x=\"292\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"178\" width=\"328\" height=\"110\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"180\" y=\"202\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f2\" x=\"180\" y=\"228\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f3\" x=\"180\" y=\"254\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f4\" x=\"180\" y=\"280\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"322\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"352\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w3\" x=\"180\" y=\"382\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "a1": {
+       "en": "convex",
+       "hi": "उत्तल"
+      },
+      "b1": {
+       "en": "non-convex",
+       "hi": "अवतल"
+      },
+      "c1": {
+       "en": "sides cross",
+       "hi": "भुजाएँ कटती"
+      },
+      "f1": {
+       "en": "no three vertices in one line",
+       "hi": "तीन शीर्ष एक रेखा पर नहीं"
+      },
+      "f2": {
+       "en": "all four in one plane",
+       "hi": "चारों एक ही तल में"
+      },
+      "f3": {
+       "en": "no point on two sides at once",
+       "hi": "कोई बिंदु दो भुजाओं पर नहीं"
+      },
+      "f4": {
+       "en": "left and middle are quadrilaterals, right is not",
+       "hi": "बाएँ और बीच वाले चतुर्भुज हैं, दायाँ नहीं"
+      },
+      "w1": {
+       "en": "vertex · side · diagonal · adjacent",
+       "hi": "शीर्ष · भुजा · विकर्ण · सटा हुआ"
+      },
+      "w2": {
+       "en": "the four angles add to 360°",
+       "hi": "चारों कोणों का योग 360°"
+      },
+      "w3": {
+       "en": "a diagonal cuts it into two triangles",
+       "hi": "विकर्ण इसे दो त्रिभुजों में काटता है"
+      },
+      "ttl": {
+       "en": "four sides, and what counts as one",
+       "hi": "चार भुजाएँ, और क्या गिना जाए"
+      }
+     },
+     "caption": {
+      "en": "The left and middle figures are quadrilaterals. The right one crosses itself, so it is not.",
+      "hi": "बाईं और बीच वाली आकृति चतुर्भुज हैं। दाईं वाली अपने आपको काटती है, इसलिए वह नहीं है।"
+     },
+     "alt": {
+      "en": "Three panels: a convex quadrilateral with every angle under 180 degrees, a dented non-convex quadrilateral with one angle over 180 degrees, and a crossed bow-tie figure.",
+      "hi": "तीन खंड: उत्तल चतुर्भुज जिसके सभी कोण 180 डिग्री से कम, एक धँसा हुआ अवतल चतुर्भुज जिसका एक कोण 180 डिग्री से ज़्यादा, और एक कटी हुई आकृति।"
+     },
+     "notice": [
+      {
+       "en": "The definition rules out collinear vertices, a figure out of the plane, and crossing sides.",
+       "hi": "परिभाषा एक रेखा पर पड़ते शीर्ष, तल से बाहर की आकृति, और कटती भुजाओं को हटा देती है।"
+      },
+      {
+       "en": "A diagonal splits a quadrilateral into two triangles, which is where 360° comes from.",
+       "hi": "विकर्ण चतुर्भुज को दो त्रिभुजों में बाँटता है, 360° वहीं से आता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-angle-sum",
+     "before": {
+      "en": "Before you start, guess what happens to the total of the four angles when you drag a corner far out.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि कोना बहुत बाहर खींचने पर चारों कोणों के योग का क्या होगा।"
+     },
+     "after": {
+      "en": "The total stayed 360° at every drag, because the diagonal keeps cutting the shape into two triangles.",
+      "hi": "हर बार खींचने पर योग 360° ही रहा, क्योंकि विकर्ण आकृति को हर बार दो त्रिभुजों में काटता रहता है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the fourth angle of a quadrilateral whose other three angles are 70°, 100° and 120°, and say why the four must add to 360°.",
+      "hi": "उस चतुर्भुज का चौथा कोण निकालो जिसके तीन कोण 70°, 100° और 120° हैं, और बताओ कि चारों का योग 360° क्यों होना चाहिए।"
+     },
+     "steps": [
+      {
+       "en": "Add the three known angles: 70 + 100 + 120 = 290.",
+       "hi": "तीन ज्ञात कोण जोड़ो: 70 + 100 + 120 = 290।"
+      },
+      {
+       "en": "The four angles add to 360°, so the fourth is 360 − 290.",
+       "hi": "चारों कोणों का योग 360° है, इसलिए चौथा 360 − 290।"
+      },
+      {
+       "en": "360 − 290 = 70, so the fourth angle is 70°.",
+       "hi": "360 − 290 = 70, इसलिए चौथा कोण 70° है।"
+      },
+      {
+       "en": "A diagonal such as AC cuts ABCD into triangles ABC and ACD, each adding to 180°, and 180 + 180 = 360.",
+       "hi": "AC जैसा विकर्ण ABCD को त्रिभुज ABC और ACD में काटता है, हर एक का योग 180°, और 180 + 180 = 360।"
+      }
+     ],
+     "answer": {
+      "en": "The fourth angle is 70°, and the 360° total comes from the two triangles the diagonal makes.",
+      "hi": "चौथा कोण 70° है, और 360° का योग उन दो त्रिभुजों से आता है जो विकर्ण बनाता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A quadrilateral has angles 90°, 90°, 90° and 90°. What does the fourth-angle rule give for a shape with three right angles?",
+       "hi": "एक चतुर्भुज के कोण 90°, 90°, 90° और 90° हैं। तीन समकोण वाली आकृति के लिए चौथे कोण का नियम क्या देता है?"
+      },
+      "shown": [
+       {
+        "en": "The three known angles add to 270, so the fourth is 360 − 270 = 90.",
+        "hi": "तीन ज्ञात कोण 270 होते हैं, इसलिए चौथा 360 − 270 = 90।"
+       },
+       {
+        "en": "So a shape with three right angles must have a fourth right angle.",
+        "hi": "इसलिए तीन समकोण वाली आकृति का चौथा कोण भी समकोण होगा।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch12-q001",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Three angles of a quadrilateral are 40°, 60° and 80°. What is the fourth?",
+        "hi": "चतुर्भुज के तीन कोण 40°, 60° और 80° हैं। चौथा कितना है?"
+       },
+       "options": [
+        {
+         "en": "190°",
+         "hi": "190°"
+        },
+        {
+         "en": "180°",
+         "hi": "180°"
+        },
+        {
+         "en": "170°",
+         "hi": "170°"
+        },
+        {
+         "en": "270°",
+         "hi": "270°"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "the three given angles add to 180, not 170",
+         "hi": "तीनों कोण 180 होते हैं, 170 नहीं"
+        },
+        {
+         "en": "360 − (40 + 60 + 80) = 360 − 180 = 180",
+         "hi": "360 − (40 + 60 + 80) = 360 − 180 = 180"
+        },
+        {
+         "en": "the total is 360, not 350",
+         "hi": "कुल 360 है, 350 नहीं"
+        },
+        {
+         "en": "that is half of 540, not of 360",
+         "hi": "वह 540 का आधा है, 360 का नहीं"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In quadrilateral ABCD, which side is opposite to AB?",
+       "hi": "चतुर्भुज ABCD में AB की सम्मुख भुजा कौन-सी है?"
+      },
+      "options": [
+       {
+        "en": "CD",
+        "hi": "CD वाली"
+       },
+       {
+        "en": "BC",
+        "hi": "BC वाली"
+       },
+       {
+        "en": "DA",
+        "hi": "DA वाली"
+       },
+       {
+        "en": "AC",
+        "hi": "AC वाली"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "AB and CD share no endpoint",
+        "hi": "AB और CD का कोई सिरा साझा नहीं"
+       },
+       {
+        "en": "BC shares the endpoint B with AB",
+        "hi": "BC का सिरा B, AB के साथ साझा है"
+       },
+       {
+        "en": "DA shares the endpoint A with AB",
+        "hi": "DA का सिरा A, AB के साथ साझा है"
+       },
+       {
+        "en": "AC is a diagonal, not a side",
+        "hi": "AC विकर्ण है, भुजा नहीं"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Opposite sides share no vertex. Adjacent sides share one.",
+      "hi": "सम्मुख भुजाओं का कोई शीर्ष साझा नहीं होता। सटी भुजाएँ एक शीर्ष साझा करती हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any four-sided figure is a quadrilateral.",
+      "hi": "चार भुजाओं वाली हर आकृति चतुर्भुज है।"
+     },
+     "right": {
+      "en": "Four sides have to be joined in order, in one plane, with no three vertices in a line and no side crossing another.",
+      "hi": "चार भुजाएँ क्रम से, एक ही तल में, तीन शीर्ष एक रेखा पर बिना, और कोई भुजा दूसरी को काटे बिना जुड़ी होनी चाहिए।"
+     },
+     "why": {
+      "en": "A bow-tie of four segments has four sides, but one point of it lies on two segments, so it fails the definition.",
+      "hi": "चार खंडों की कटी हुई आकृति में चार भुजाएँ होती हैं, पर उसका एक बिंदु दो खंडों पर पड़ता है, इसलिए वह परिभाषा पर खरी नहीं उतरती।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A quadrilateral is four points in a plane joined in order by four segments, with no three in a line and no crossing.",
+       "hi": "चतुर्भुज एक तल के चार बिंदु हैं जो क्रम से चार खंडों से जुड़े हों, तीन एक रेखा पर न हों और कोई कटाव न हो।"
+      },
+      {
+       "en": "Vertices, sides, diagonals, adjacent and opposite sides are all defined from those four points.",
+       "hi": "शीर्ष, भुजाएँ, विकर्ण, सटी और सम्मुख भुजाएँ सब उन्हीं चार बिंदुओं से तय होते हैं।"
+      },
+      {
+       "en": "Convex means every internal angle is less than 180°.",
+       "hi": "उत्तल का अर्थ है हर अंदरूनी कोण 180° से कम।"
+      },
+      {
+       "en": "A diagonal cuts the shape into two triangles, so the four angles add to 360°.",
+       "hi": "विकर्ण आकृति को दो त्रिभुजों में काटता है, इसलिए चारों कोणों का योग 360° है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "He checks that no three stick ends lie on one line, that all four lie flat on the bench, and that no two sides cross. Then it is a quadrilateral, and its four angles add to 360°.",
+      "hi": "वह देखता है कि डंडियों के कोई तीन सिरे एक रेखा पर न हों, चारों बेंच पर सपाट हों, और कोई दो भुजाएँ एक-दूसरे को न काटें। तब वह चतुर्भुज है, और उसके चारों कोणों का योग 360° है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch12-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these must hold for four points to form a quadrilateral?",
+       "hi": "चार बिंदुओं के चतुर्भुज बनने के लिए इनमें से क्या होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "All four angles are equal",
+        "hi": "चारों कोण बराबर होने चाहिए"
+       },
+       {
+        "en": "Both pairs of sides parallel",
+        "hi": "दोनों जोड़ी भुजाएँ समांतर"
+       },
+       {
+        "en": "No three of them in a line",
+        "hi": "तीन बिंदु एक रेखा पर नहीं"
+       },
+       {
+        "en": "The diagonals are equal",
+        "hi": "दोनों विकर्ण बराबर होने चाहिए"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "equal angles are not required",
+        "hi": "बराबर कोण ज़रूरी नहीं"
+       },
+       {
+        "en": "that makes a parallelogram, a special case",
+        "hi": "वह समांतर चतुर्भुज बनता है, ख़ास हालत"
+       },
+       {
+        "en": "three in a line give a triangle with a spike",
+        "hi": "तीन एक रेखा पर हों तो तिकोना बनता है"
+       },
+       {
+        "en": "equal diagonals are not required",
+        "hi": "बराबर विकर्ण ज़रूरी नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In quadrilateral ABCD, which pair is a pair of opposite sides?",
+       "hi": "चतुर्भुज ABCD में कौन-सा जोड़ा सम्मुख भुजाओं का है?"
+      },
+      "options": [
+       {
+        "en": "AB and BC",
+        "hi": "AB और BC"
+       },
+       {
+        "en": "BC and CD",
+        "hi": "BC और CD"
+       },
+       {
+        "en": "AB and CD",
+        "hi": "AB और CD"
+       },
+       {
+        "en": "AB and DA",
+        "hi": "AB और DA"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "they share vertex B",
+        "hi": "इनका शीर्ष B साझा है"
+       },
+       {
+        "en": "they share vertex C",
+        "hi": "इनका शीर्ष C साझा है"
+       },
+       {
+        "en": "they share no vertex",
+        "hi": "इनका कोई शीर्ष साझा नहीं"
+       },
+       {
+        "en": "they share vertex A",
+        "hi": "इनका शीर्ष A साझा है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A diagonal of quadrilateral ABCD joins which two vertices?",
+       "hi": "चतुर्भुज ABCD का विकर्ण किन दो शीर्षों को जोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "A and C",
+        "hi": "A और C"
+       },
+       {
+        "en": "A and B",
+        "hi": "A और B"
+       },
+       {
+        "en": "B and C",
+        "hi": "B और C"
+       },
+       {
+        "en": "C and D",
+        "hi": "C और D"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "A and C are not adjacent",
+        "hi": "A और C सटे हुए नहीं हैं"
+       },
+       {
+        "en": "A and B are joined by a side",
+        "hi": "A और B एक भुजा से जुड़े हैं"
+       },
+       {
+        "en": "B and C are joined by a side",
+        "hi": "B और C एक भुजा से जुड़े हैं"
+       },
+       {
+        "en": "C and D are joined by a side",
+        "hi": "C और D एक भुजा से जुड़े हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A quadrilateral is convex when",
+       "hi": "चतुर्भुज उत्तल कब होता है"
+      },
+      "options": [
+       {
+        "en": "every side has the same length",
+        "hi": "हर भुजा की लंबाई एक जैसी"
+       },
+       {
+        "en": "the diagonals are equal in length",
+        "hi": "दोनों विकर्ण लंबाई में बराबर"
+       },
+       {
+        "en": "both pairs of sides are parallel",
+        "hi": "दोनों जोड़ी भुजाएँ समांतर हैं"
+       },
+       {
+        "en": "every internal angle under 180°",
+        "hi": "हर अंदरूनी कोण 180° से कम"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "equal sides say nothing about the angles",
+        "hi": "बराबर भुजाएँ कोणों के बारे में कुछ नहीं कहतीं"
+       },
+       {
+        "en": "equal diagonals are not required",
+        "hi": "बराबर विकर्ण ज़रूरी नहीं"
+       },
+       {
+        "en": "that is a parallelogram, not convexity",
+        "hi": "वह समांतर चतुर्भुज है, उत्तलता नहीं"
+       },
+       {
+        "en": "no angle folds inwards",
+        "hi": "कोई कोण अंदर की ओर नहीं मुड़ता"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a non-convex quadrilateral, how many internal angles can be more than 180°?",
+       "hi": "अवतल चतुर्भुज में कितने अंदरूनी कोण 180° से ज़्यादा हो सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Exactly two",
+        "hi": "ठीक दो ही"
+       },
+       {
+        "en": "Exactly one",
+        "hi": "ठीक एक ही"
+       },
+       {
+        "en": "Any number",
+        "hi": "कोई भी हो"
+       },
+       {
+        "en": "None at all",
+        "hi": "एक भी नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "two reflex angles would close the shape up",
+        "hi": "दो अंदरूनी कोण आकृति बंद कर देंगे"
+       },
+       {
+        "en": "one dent gives one reflex angle",
+        "hi": "एक धँसाव एक बड़ा कोण देता है"
+       },
+       {
+        "en": "the four angles still add to 360°",
+        "hi": "चारों कोणों का योग 360° ही रहता है"
+       },
+       {
+        "en": "then it would be convex",
+        "hi": "तब वह उत्तल होता"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three angles of a quadrilateral are 40°, 90° and 130°. What is the fourth?",
+       "hi": "चतुर्भुज के तीन कोण 40°, 90° और 130° हैं। चौथा कितना है?"
+      },
+      "options": [
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "130°",
+        "hi": "130°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the three add to 260, not 250",
+        "hi": "तीनों का योग 260 है, 250 नहीं"
+       },
+       {
+        "en": "360 − 260 = 100",
+        "hi": "360 − 260 = 100"
+       },
+       {
+        "en": "the total is 360, not 380",
+        "hi": "कुल 360 है, 380 नहीं"
+       },
+       {
+        "en": "the total is 360, not 390",
+        "hi": "कुल 360 है, 390 नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q010",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Every quadrilateral has four sides.",
+       "hi": "हर चतुर्भुज में चार भुजाएँ होती हैं।"
+      },
+      "reason": {
+       "en": "It is formed from the four segments AB, BC, CD and DA.",
+       "hi": "वह चार खंडों AB, BC, CD और DA से बनता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. The four segments are the sides, so there are four.",
+        "hi": "सही। वही चार खंड भुजाएँ हैं, इसलिए चार हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q011",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A figure whose sides cross is a quadrilateral.",
+       "hi": "जिस आकृति की भुजाएँ एक-दूसरे को काटें, वह चतुर्भुज है।"
+      },
+      "reason": {
+       "en": "The definition asks that every point other than the vertices lie on exactly one side.",
+       "hi": "परिभाषा माँगती है कि शीर्षों के अलावा हर बिंदु ठीक एक भुजा पर पड़े।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: a crossing point lies on two sides at once.",
+        "hi": "अभिकथन गलत है: कटान बिंदु एक साथ दो भुजाओं पर पड़ता है।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "ncert": [
+    "12.2"
+   ],
+   "title": {
+    "en": "Parallelograms: properties and their converses",
+    "hi": "समांतर चतुर्भुज: गुण और उनके उलटे कथन"
+   },
+   "short": {
+    "en": "Parallelogram properties and tests",
+    "hi": "समांतर चतुर्भुज के गुण और जाँचें"
+   },
+   "minutes": 15,
+   "outcomes": [
+    {
+     "en": "State the three properties of a parallelogram and use them to find angles and sides.",
+     "hi": "समांतर चतुर्भुज के तीनों गुण बताना और उनसे कोण व भुजाएँ निकालना।"
+    },
+    {
+     "en": "Use any one of the three converses as a test for a parallelogram.",
+     "hi": "तीनों उलटे कथनों में से किसी एक को समांतर चतुर्भुज की जाँच बनाकर लगाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "parallelogram",
+     "hi": "समांतर चतुर्भुज",
+     "gloss": {
+      "en": "a quadrilateral with both pairs of opposite sides parallel",
+      "hi": "वह चतुर्भुज जिसकी सम्मुख भुजाओं के दोनों जोड़े समांतर हों"
+     }
+    },
+    {
+     "en": "converse",
+     "hi": "उलटा कथन",
+     "gloss": {
+      "en": "the same statement with if and then swapped",
+      "hi": "वही कथन जिसमें अगर और तो बदल जाते हैं"
+     }
+    },
+    {
+     "en": "bisect",
+     "hi": "समद्विभाजित करना",
+     "gloss": {
+      "en": "to cut into two equal parts",
+      "hi": "दो बराबर भागों में काटना"
+     }
+    },
+    {
+     "en": "transversal",
+     "hi": "तिर्यक्‍रेखा",
+     "gloss": {
+      "en": "a line that cuts across two others",
+      "hi": "दो रेखाओं को काटती हुई रेखा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q013",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "In a parallelogram, the opposite sides are",
+       "hi": "समांतर चतुर्भुज में सम्मुख भुजाएँ होती हैं"
+      },
+      "options": [
+       {
+        "en": "equal in length",
+        "hi": "लंबाई में बराबर"
+       },
+       {
+        "en": "always unequal",
+        "hi": "हमेशा असमान ही"
+       },
+       {
+        "en": "never parallel",
+        "hi": "कभी समांतर नहीं"
+       },
+       {
+        "en": "unequal in size",
+        "hi": "आकार में असमान"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "that is property (a) from Class 8",
+        "hi": "यह कक्षा 8 का गुण (a) है"
+       },
+       {
+        "en": "they are equal, not unequal",
+        "hi": "वे बराबर हैं, असमान नहीं"
+       },
+       {
+        "en": "they are parallel by definition",
+        "hi": "परिभाषा से वे समांतर हैं"
+       },
+       {
+        "en": "they are equal in length",
+        "hi": "वे लंबाई में बराबर हैं"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, properties of a parallelogram",
+      "hi": "कक्षा 8, समांतर चतुर्भुज के गुण"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter braces a gate with two slanted bars. He checks only that the two pairs of opposite sides are the same length, and says the gate is now a parallelogram.",
+      "hi": "एक बढ़ई दरवाज़ा में दो तिरछी पट्टियाँ लगाता है। वह सिर्फ़ यह देखता है कि सम्मुख भुजाओं के दोनों जोड़े बराबर लंबाई के हैं, और कहता है कि दरवाज़ा अब समांतर चतुर्भुज है।"
+     },
+     "question": {
+      "en": "Why is checking lengths enough, when being a parallelogram is about being parallel?",
+      "hi": "जब समांतर चतुर्भुज होना समांतर होने की बात है, तो सिर्फ़ लंबाई जाँचना क्यों काफ़ी है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A property read backwards",
+      "hi": "गुण को उलटा पढ़ना"
+     },
+     "plain": {
+      "en": "If a quadrilateral is a parallelogram then its opposite sides are equal. Read backwards: if the opposite sides are equal then it is a parallelogram. Both directions are true, and the backward one is what lets you test a shape.",
+      "hi": "अगर चतुर्भुज समांतर चतुर्भुज है तो उसकी सम्मुख भुजाएँ बराबर होती हैं। उलटा पढ़ो: अगर सम्मुख भुजाएँ बराबर हों तो वह समांतर चतुर्भुज है। दोनों दिशाएँ सच हैं, और उलटी दिशा ही आकृति जाँचने देती है।"
+     },
+     "body": [
+      {
+       "en": "Three properties hold in a parallelogram: opposite sides are equal, opposite angles are equal, and the diagonals bisect each other.",
+       "hi": "समांतर चतुर्भुज में तीन गुण होते हैं: सम्मुख भुजाएँ बराबर, सम्मुख कोण बराबर, और विकर्ण एक-दूसरे को समद्विभाजित करते हैं।"
+      },
+      {
+       "en": "Each has a converse, and all three converses are true, so each is a test for a parallelogram.",
+       "hi": "हर एक का उलटा कथन है, और तीनों उलटे कथन सच हैं, इसलिए हर एक समांतर चतुर्भुज की जाँच है।"
+      },
+      {
+       "en": "The properties come from congruent triangles: a diagonal splits the parallelogram into two triangles that match.",
+       "hi": "गुण सर्वांगसम त्रिभुजों से आते हैं: विकर्ण समांतर चतुर्भुज को दो मिलते-जुलते त्रिभुजों में बाँटता है।"
+      },
+      {
+       "en": "To prove a converse, run the original proof backwards and justify every step in the new direction. That works here, but it does not always work: if x = y then x² = y², and that cannot be reversed.",
+       "hi": "उलटा कथन साबित करने के लिए मूल प्रमाण को उलटी दिशा में चलाओ और हर चरण का कारण दो। यहाँ वह चलता है, पर हमेशा नहीं: अगर x = y तो x² = y², और इसे उलटा नहीं किया जा सकता।"
+      },
+      {
+       "en": "Adjacent angles add to 180°, because they are interior angles on the same side of a transversal.",
+       "hi": "सटे कोणों का योग 180° होता है, क्योंकि वे एक तिर्यक्‍रेखा के एक ही ओर के अंदरूनी कोण हैं।"
+      }
+     ],
+     "board": {
+      "en": "equal sides, equal angles, bisecting diagonals: each one tests it",
+      "hi": "बराबर भुजाएँ, बराबर कोण, समद्विभाजित विकर्ण: हर एक जाँच है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "What a parallelogram gives you, and what proves one",
+      "hi": "समांतर चतुर्भुज क्या देता है, और क्या साबित करता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><polygon points=\"50,70 210,70 170,170 10,170\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text data-t=\"v1\" x=\"44\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"v2\" x=\"216\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"v3\" x=\"176\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"v4\" x=\"14\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"50\" y1=\"70\" x2=\"170\" y2=\"170\" stroke=\"#E8702A\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"210\" y1=\"70\" x2=\"10\" y2=\"170\" stroke=\"#E8702A\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><text data-t=\"e1\" x=\"124\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"s1\" x=\"130\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"s2\" x=\"110\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"218\" width=\"328\" height=\"150\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"t1\" x=\"180\" y=\"242\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2\" x=\"180\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t3\" x=\"180\" y=\"302\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t4\" x=\"180\" y=\"336\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"428\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w3\" x=\"180\" y=\"456\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "v1": {
+       "en": "A",
+       "hi": "A"
+      },
+      "v2": {
+       "en": "B",
+       "hi": "B"
+      },
+      "v3": {
+       "en": "C",
+       "hi": "C"
+      },
+      "v4": {
+       "en": "D",
+       "hi": "D"
+      },
+      "e1": {
+       "en": "E",
+       "hi": "E"
+      },
+      "s1": {
+       "en": "AB = DC",
+       "hi": "AB = DC"
+      },
+      "s2": {
+       "en": "AD = BC",
+       "hi": "AD = BC"
+      },
+      "t1": {
+       "en": "equal opposite sides: a parallelogram",
+       "hi": "सम्मुख भुजाएँ बराबर: समांतर चतुर्भुज"
+      },
+      "t2": {
+       "en": "equal opposite angles: a parallelogram",
+       "hi": "सम्मुख कोण बराबर: समांतर चतुर्भुज"
+      },
+      "t3": {
+       "en": "diagonals bisect: a parallelogram",
+       "hi": "विकर्ण आधे में कटें: समांतर चतुर्भुज"
+      },
+      "t4": {
+       "en": "all three are converses, and all three are true",
+       "hi": "तीनों उलटे कथन हैं, और तीनों सच हैं"
+      },
+      "w1": {
+       "en": "parallelogram · opposite · bisect",
+       "hi": "समांतर चतुर्भुज · सम्मुख · समद्विभाजित"
+      },
+      "w2": {
+       "en": "converse · transversal · adjacent",
+       "hi": "उलटा कथन · तिर्यक्‍रेखा · सटा हुआ"
+      },
+      "w3": {
+       "en": "adjacent angles add to 180°",
+       "hi": "सटे कोणों का योग 180°"
+      },
+      "ttl": {
+       "en": "equal sides, equal angles, cut in half",
+       "hi": "बराबर भुजाएँ, बराबर कोण, आधे में कटे"
+      }
+     },
+     "caption": {
+      "en": "Each property can be read backwards, and all three backward readings are true, so each is a test.",
+      "hi": "हर गुण को उलटा पढ़ा जा सकता है, और तीनों उलटे कथन सच हैं, इसलिए हर एक जाँच है।"
+     },
+     "alt": {
+      "en": "A parallelogram ABCD with sides AB and DC marked equal, AD and BC marked equal, diagonals AC and BD crossing at E with EA equal EC and EB equal ED, and a box listing the three tests.",
+      "hi": "समांतर चतुर्भुज ABCD जिसमें AB और DC बराबर, AD और BC बराबर, विकर्ण AC और BD बिंदु E पर मिलते हैं, EA = EC और EB = ED, और एक खाने में तीनों जाँचें।"
+     },
+     "notice": [
+      {
+       "en": "The properties come from congruent triangles, and the converses retrace the same proof with a different test.",
+       "hi": "गुण सर्वांगसम त्रिभुजों से आते हैं, और उलटे कथन वही प्रमाण दूसरी जाँच से उलटा चलाते हैं।"
+      },
+      {
+       "en": "Adjacent angles add to 180°, so one angle fixes the other three.",
+       "hi": "सटे कोणों का योग 180° है, इसलिए एक कोण बाक़ी तीनों को तय कर देता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-parallelogram",
+     "before": {
+      "en": "Before you start, guess which of the three properties you can break while the shape stays a parallelogram.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि तीनों गुणों में से कौन-सा तोड़ने पर भी आकृति समांतर चतुर्भुज रहती है।"
+     },
+     "after": {
+      "en": "The lab kept all three together at every drag: sides, angles and the half-and-half diagonals moved as one.",
+      "hi": "लैब में हर खींचाव पर तीनों साथ रहे: भुजाएँ, कोण और आधे-आधे कटते विकर्ण एक साथ बदले।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In parallelogram ABCD, angle A is 70°. Find angles B, C and D, and say which property you use at each step.",
+      "hi": "समांतर चतुर्भुज ABCD में कोण A = 70° है। कोण B, C और D निकालो, और हर चरण में कौन-सा गुण लगाया, बताओ।"
+     },
+     "steps": [
+      {
+       "en": "B is next to A, and adjacent angles of a parallelogram add to 180°: B = 180 − 70 = 110°.",
+       "hi": "B, A के सटा है, और समांतर चतुर्भुज के सटे कोणों का योग 180° होता है: B = 180 − 70 = 110°।"
+      },
+      {
+       "en": "C is opposite A, and opposite angles are equal: C = 70°.",
+       "hi": "C, A के सम्मुख है, और सम्मुख कोण बराबर होते हैं: C = 70°।"
+      },
+      {
+       "en": "D is opposite B, so D = 110°.",
+       "hi": "D, B के सम्मुख है, इसलिए D = 110°।"
+      },
+      {
+       "en": "Check: 70 + 110 + 70 + 110 = 360, which is the angle sum of any quadrilateral.",
+       "hi": "जाँच: 70 + 110 + 70 + 110 = 360, जो हर चतुर्भुज का कोण-योग है।"
+      }
+     ],
+     "answer": {
+      "en": "B = 110°, C = 70°, D = 110°, and the four still add to 360°.",
+      "hi": "B = 110°, C = 70°, D = 110°, और चारों का योग 360° ही है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A parallelogram has one angle of 90°. What are the other three, and what is the shape called?",
+       "hi": "समांतर चतुर्भुज का एक कोण 90° है। बाक़ी तीन क्या होंगे, और आकृति क्या कहलाएगी?"
+      },
+      "shown": [
+       {
+        "en": "Adjacent to 90° gives 180 − 90 = 90, and opposite to 90° is 90.",
+        "hi": "90° के सटे कोण से 180 − 90 = 90, और 90° के सम्मुख भी 90।"
+       },
+       {
+        "en": "All four are 90°, so the parallelogram is a rectangle.",
+        "hi": "चारों 90° हैं, इसलिए वह समांतर चतुर्भुज आयत है।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch12-q012",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In a parallelogram, one angle is 65°. What is the angle next to it?",
+        "hi": "समांतर चतुर्भुज का एक कोण 65° है। उसके सटे कोण की माप क्या है?"
+       },
+       "options": [
+        {
+         "en": "175°",
+         "hi": "175°"
+        },
+        {
+         "en": "125°",
+         "hi": "125°"
+        },
+        {
+         "en": "295°",
+         "hi": "295°"
+        },
+        {
+         "en": "115°",
+         "hi": "115°"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "adjacent angles add to 180°, not to 245",
+         "hi": "सटे कोण 180° तक जाते हैं, 245° तक नहीं"
+        },
+        {
+         "en": "180 − 65 = 115",
+         "hi": "180 − 65 = 115"
+        },
+        {
+         "en": "two angles cannot add to more than 360",
+         "hi": "दो कोण 360 से ज़्यादा नहीं हो सकते"
+        },
+        {
+         "en": "adjacent angles add to 180°, so 180 − 65 = 115",
+         "hi": "सटे कोण 180° तक, इसलिए 180 − 65 = 115"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-tests",
+     "before": {
+      "en": "Before you start, guess which single test is enough to prove a quadrilateral is a parallelogram.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि कौन-सी अकेली जाँच चतुर्भुज को समांतर चतुर्भुज साबित करने के लिए काफ़ी है।"
+     },
+     "after": {
+      "en": "Any one of the three tests settled it on its own; the lab never needed two at once.",
+      "hi": "तीनों में से कोई एक जाँच अकेली काफ़ी रही; लैब को कभी दो साथ नहीं चाहिए।"
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A quadrilateral has both pairs of opposite sides equal. What can you conclude?",
+       "hi": "एक चतुर्भुज की सम्मुख भुजाओं के दोनों जोड़े बराबर हैं। क्या निष्कर्ष निकलेगा?"
+      },
+      "options": [
+       {
+        "en": "It is a rectangle too",
+        "hi": "वह एक आयत भी है"
+       },
+       {
+        "en": "It is a square too",
+        "hi": "वह एक वर्ग भी है"
+       },
+       {
+        "en": "It is a parallelogram",
+        "hi": "वह समांतर चतुर्भुज"
+       },
+       {
+        "en": "Nothing follows yet",
+        "hi": "अभी कुछ नहीं निकलता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "equal sides do not force right angles",
+        "hi": "बराबर भुजाएँ समकोण तय नहीं करतीं"
+       },
+       {
+        "en": "that needs right angles as well",
+        "hi": "उसके लिए समकोण भी चाहिए"
+       },
+       {
+        "en": "that is the converse of property (a)",
+        "hi": "यह गुण (a) का उलटा कथन है"
+       },
+       {
+        "en": "the converse is true, so it is settled",
+        "hi": "उलटा कथन सच है, इसलिए तय हो गया"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Equal opposite sides is one of the three tests. One test is enough.",
+      "hi": "बराबर सम्मुख भुजाएँ तीनों में से एक जाँच है। एक जाँच काफ़ी है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Every converse of a true statement is true.",
+      "hi": "हर सच कथन का उलटा कथन सच होता है।"
+     },
+     "right": {
+      "en": "A converse has to be proved separately. It is often true, and sometimes false.",
+      "hi": "उलटा कथन अलग से साबित करना पड़ता है। वह अक्सर सच होता है, और कभी-कभी गलत।"
+     },
+     "why": {
+      "en": "If x = y then x² = y², but x² = y² does not give x = y, because x could be 3 and y could be −3.",
+      "hi": "अगर x = y तो x² = y², पर x² = y² से x = y नहीं मिलता, क्योंकि x = 3 और y = −3 भी हो सकते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A parallelogram has equal opposite sides, equal opposite angles, and diagonals that bisect each other.",
+       "hi": "समांतर चतुर्भुज की सम्मुख भुजाएँ बराबर, सम्मुख कोण बराबर, और विकर्ण एक-दूसरे को समद्विभाजित करते हैं।"
+      },
+      {
+       "en": "All three converses are true, so each is a test.",
+       "hi": "तीनों उलटे कथन सच हैं, इसलिए हर एक जाँच है।"
+      },
+      {
+       "en": "One test is enough; you do not need all three.",
+       "hi": "एक जाँच काफ़ी है; तीनों की ज़रूरत नहीं।"
+      },
+      {
+       "en": "Adjacent angles add to 180°, so one angle fixes all four.",
+       "hi": "सटे कोणों का योग 180°, इसलिए एक कोण चारों तय कर देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Equal lengths of both pairs of opposite sides is the converse of the first property, and that converse is true, so the carpenter's one check does prove the gate is a parallelogram.",
+      "hi": "सम्मुख भुजाओं के दोनों जोड़ों की बराबर लंबाई पहले गुण का उलटा कथन है, और वह सच है, इसलिए बढ़ई की एक जाँच दरवाज़ा को समांतर चतुर्भुज साबित कर देती है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch12-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a parallelogram, the diagonals",
+       "hi": "समांतर चतुर्भुज में विकर्ण"
+      },
+      "options": [
+       {
+        "en": "are equal in length",
+        "hi": "दोनों बराबर लंबाई के होते हैं"
+       },
+       {
+        "en": "are perpendicular",
+        "hi": "दोनों आपस में लंबवत होते हैं"
+       },
+       {
+        "en": "bisect each other",
+        "hi": "एक-दूसरे को आधे में काटते हैं"
+       },
+       {
+        "en": "never meet at all",
+        "hi": "कभी एक-दूसरे से मिलते ही नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "equal diagonals belong to a rectangle",
+        "hi": "बराबर विकर्ण आयत के होते हैं"
+       },
+       {
+        "en": "perpendicular diagonals belong to a rhombus",
+        "hi": "लंबवत विकर्ण समचतुर्भुज के होते हैं"
+       },
+       {
+        "en": "property (c), and its converse is a test",
+        "hi": "गुण (c), और उसका उलटा कथन एक जाँच है"
+       },
+       {
+        "en": "they meet at the centre",
+        "hi": "वे बीच में मिलते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A quadrilateral has both pairs of opposite angles equal. It must be",
+       "hi": "चतुर्भुज के सम्मुख कोणों के दोनों जोड़े बराबर हैं। वह होगा"
+      },
+      "options": [
+       {
+        "en": "a parallelogram",
+        "hi": "समांतर चतुर्भुज"
+       },
+       {
+        "en": "a rhombus only",
+        "hi": "सिर्फ़ समचतुर्भुज"
+       },
+       {
+        "en": "a rectangle only",
+        "hi": "सिर्फ़ एक आयत ही"
+       },
+       {
+        "en": "a trapezium only",
+        "hi": "सिर्फ़ समलंब ही"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "the converse of property (b) is true",
+        "hi": "गुण (b) का उलटा कथन सच है"
+       },
+       {
+        "en": "that needs equal sides",
+        "hi": "उसके लिए बराबर भुजाएँ चाहिए"
+       },
+       {
+        "en": "equal angles do not force right angles",
+        "hi": "बराबर कोण समकोण तय नहीं करते"
+       },
+       {
+        "en": "a trapezium has one parallel pair",
+        "hi": "समलंब में एक जोड़ी समांतर होती है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two adjacent angles of a parallelogram are 115° and 65°. What is the angle opposite the 115° one?",
+       "hi": "समांतर चतुर्भुज के दो सटे कोण 115° और 65° हैं। 115° के सम्मुख कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "125°",
+        "hi": "125°"
+       },
+       {
+        "en": "105°",
+        "hi": "105°"
+       },
+       {
+        "en": "135°",
+        "hi": "135°"
+       },
+       {
+        "en": "115°",
+        "hi": "115°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "opposite angles are equal, not averaged",
+        "hi": "सम्मुख कोण बराबर होते हैं, औसत नहीं"
+       },
+       {
+        "en": "the opposite angle matches its own partner",
+        "hi": "सम्मुख कोण अपने ही साथी जितना है"
+       },
+       {
+        "en": "adjacent angles add to 180°, opposite are equal",
+        "hi": "सटे कोण 180° तक, सम्मुख बराबर"
+       },
+       {
+        "en": "opposite angles are equal",
+        "hi": "सम्मुख कोण बराबर होते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a parallelogram, one angle is 40°. What is the angle next to it?",
+       "hi": "समांतर चतुर्भुज का एक कोण 40° है। उसके सटे कोण की माप?"
+      },
+      "options": [
+       {
+        "en": "130°",
+        "hi": "130°"
+       },
+       {
+        "en": "140°",
+        "hi": "140°"
+       },
+       {
+        "en": "150°",
+        "hi": "150°"
+       },
+       {
+        "en": "320°",
+        "hi": "320°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the pair adds to 180, not to 170",
+        "hi": "जोड़ा 180 होता है, 170 नहीं"
+       },
+       {
+        "en": "180 − 40 = 140",
+        "hi": "180 − 40 = 140"
+       },
+       {
+        "en": "the pair adds to 180, not to 190",
+        "hi": "जोड़ा 180 होता है, 190 नहीं"
+       },
+       {
+        "en": "two angles cannot add to more than 360",
+        "hi": "दो कोण 360 से ज़्यादा नहीं हो सकते"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The diagonals of a quadrilateral bisect each other. What follows?",
+       "hi": "चतुर्भुज के विकर्ण एक-दूसरे को समद्विभाजित करते हैं। क्या निकलता है?"
+      },
+      "options": [
+       {
+        "en": "It must have right angles",
+        "hi": "उसके कोण समकोण होने चाहिए"
+       },
+       {
+        "en": "It must be a parallelogram",
+        "hi": "वह समांतर चतुर्भुज ही होगा"
+       },
+       {
+        "en": "It has four equal sides now",
+        "hi": "इसकी भुजाएँ अब बराबर हैं"
+       },
+       {
+        "en": "It has equal diagonals",
+        "hi": "इसके दोनों विकर्ण बराबर हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "bisecting diagonals do not force them",
+        "hi": "समद्विभाजित विकर्ण उन्हें तय नहीं करते"
+       },
+       {
+        "en": "the converse of property (c) is true",
+        "hi": "गुण (c) का उलटा कथन सच है"
+       },
+       {
+        "en": "that needs a rhombus, not this test",
+        "hi": "उसके लिए समचतुर्भुज चाहिए, यह जाँच नहीं"
+       },
+       {
+        "en": "equal diagonals are not implied",
+        "hi": "बराबर विकर्ण नहीं निकलते"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which single fact does NOT prove a quadrilateral is a parallelogram?",
+       "hi": "कौन-सी अकेली बात चतुर्भुज को समांतर चतुर्भुज साबित नहीं करती?"
+      },
+      "options": [
+       {
+        "en": "Both pairs of opposite sides equal",
+        "hi": "सम्मुख भुजाओं के दोनों जोड़े बराबर"
+       },
+       {
+        "en": "Both pairs of opposite angles equal",
+        "hi": "सम्मुख कोणों के दोनों जोड़े बराबर"
+       },
+       {
+        "en": "The diagonals bisect each other",
+        "hi": "विकर्ण एक-दूसरे को समद्विभाजित करते हैं"
+       },
+       {
+        "en": "The diagonals are equal in length",
+        "hi": "विकर्ण लंबाई में बराबर होते हैं ही"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is the converse of (a)",
+        "hi": "यह (a) का उलटा कथन है"
+       },
+       {
+        "en": "that is the converse of (b)",
+        "hi": "यह (b) का उलटा कथन है"
+       },
+       {
+        "en": "that is the converse of (c)",
+        "hi": "यह (c) का उलटा कथन है"
+       },
+       {
+        "en": "equal diagonals also hold in an isosceles trapezium",
+        "hi": "बराबर विकर्ण समद्विबाहु समलंब में भी होते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q021",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "In a parallelogram the opposite angles are equal.",
+       "hi": "समांतर चतुर्भुज में सम्मुख कोण बराबर होते हैं।"
+      },
+      "reason": {
+       "en": "Its adjacent angles add to 180°, so each angle equals 180° minus its neighbour.",
+       "hi": "उसके सटे कोणों का योग 180° होता है, इसलिए हर कोण अपने पड़ोसी का 180° में पूरक है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Adjacent pairs both add to 180°, which forces the opposite angles to match.",
+        "hi": "सही। दोनों सटे जोड़े 180° तक जाते हैं, इससे सम्मुख कोण बराबर हो जाते हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q022",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "If the diagonals of a quadrilateral bisect each other, it is a parallelogram.",
+       "hi": "अगर चतुर्भुज के विकर्ण एक-दूसरे को समद्विभाजित करें, तो वह समांतर चतुर्भुज है।"
+      },
+      "reason": {
+       "en": "The two triangles formed at the crossing point match by SAS, which makes the opposite sides parallel.",
+       "hi": "कटान बिंदु पर बने दो त्रिभुज SAS से मिलते हैं, जिससे सम्मुख भुजाएँ समांतर हो जाती हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. The congruent triangles give equal alternate angles, so the sides are parallel.",
+        "hi": "सही। सर्वांगसम त्रिभुज बराबर एकांतर कोण देते हैं, इसलिए भुजाएँ समांतर हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "ncert": [
+    "12.3.1"
+   ],
+   "title": {
+    "en": "An important property of triangles: the midpoint theorem",
+    "hi": "त्रिभुज का ज़रूरी गुण: मध्य-बिंदु प्रमेय"
+   },
+   "short": {
+    "en": "The midpoint theorem",
+    "hi": "मध्य-बिंदु प्रमेय"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "State the midpoint theorem and use it to find lengths.",
+     "hi": "मध्य-बिंदु प्रमेय बताना और उससे लंबाइयाँ निकालना।"
+    },
+    {
+     "en": "Explain why the midsegment is parallel and half the third side.",
+     "hi": "मध्य-खंड समांतर और तीसरी भुजा का आधा क्यों है, यह समझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "midpoint",
+     "hi": "मध्य-बिंदु",
+     "gloss": {
+      "en": "the point that halves a segment",
+      "hi": "जो खंड को आधा बाँटता है"
+     }
+    },
+    {
+     "en": "parallel",
+     "hi": "समांतर",
+     "gloss": {
+      "en": "two lines that never meet",
+      "hi": "दो रेखाएँ जो कभी नहीं मिलतीं"
+     }
+    },
+    {
+     "en": "midsegment",
+     "hi": "मध्य-खंड",
+     "gloss": {
+      "en": "the segment joining two midpoints",
+      "hi": "दो मध्य-बिंदुओं को जोड़ने वाला खंड"
+     }
+    },
+    {
+     "en": "auxiliary line",
+     "hi": "सहायक रेखा",
+     "gloss": {
+      "en": "a line added to make a proof work",
+      "hi": "प्रमाण के लिए जोड़ी गई रेखा"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q024",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The midpoint of a segment divides it into",
+       "hi": "किसी खंड का मध्य-बिंदु उसे बाँटता है"
+      },
+      "options": [
+       {
+        "en": "three equal parts",
+        "hi": "तीन बराबर भाग"
+       },
+       {
+        "en": "two unequal parts",
+        "hi": "दो असमान भाग"
+       },
+       {
+        "en": "two equal halves",
+        "hi": "दो बराबर आधे"
+       },
+       {
+        "en": "four equal parts",
+        "hi": "चार बराबर भाग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "a midpoint makes two parts, not three",
+        "hi": "मध्य-बिंदु दो भाग बनाता है, तीन नहीं"
+       },
+       {
+        "en": "the two parts are equal",
+        "hi": "दोनों भाग बराबर हैं"
+       },
+       {
+        "en": "the two parts are the same length",
+        "hi": "दोनों भाग एक ही लंबाई के हैं"
+       },
+       {
+        "en": "a midpoint makes two parts",
+        "hi": "मध्य-बिंदु दो भाग बनाता है"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, midpoint of a segment",
+      "hi": "कक्षा 8, खंड का मध्य-बिंदु"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A surveyor marks the middle of two edges of a triangular plot and runs a rope between the marks. He says the rope is parallel to the third edge without measuring any angle.",
+      "hi": "एक सर्वेयर त्रिभुजाकार भूखंड के दो किनारों के बीच का मध्य चिह्नित करके दोनों निशानों के बीच रस्सी तानता है। वह कोई कोण नापे बिना कहता है कि रस्सी तीसरे किनारे के समांतर है।"
+     },
+     "question": {
+      "en": "How can he know the rope is parallel without measuring an angle?",
+      "hi": "कोण नापे बिना उसे कैसे पता कि रस्सी समांतर है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The midsegment of a triangle",
+      "hi": "त्रिभुज का मध्य-खंड"
+     },
+     "plain": {
+      "en": "Join the midpoints of two sides of a triangle. The segment you get is parallel to the third side and exactly half its length.",
+      "hi": "त्रिभुज की दो भुजाओं के मध्य-बिंदु जोड़ो। जो खंड मिलता है वह तीसरी भुजा के समांतर और ठीक उसकी आधी लंबाई का होता है।"
+     },
+     "body": [
+      {
+       "en": "Cut a triangle at its three midpoints and you get four smaller triangles, all matching each other and all matching a smaller copy of the original.",
+       "hi": "त्रिभुज को उसके तीनों मध्य-बिंदुओं पर काटो तो चार छोटे त्रिभुज मिलते हैं, सब एक-दूसरे से और मूल की छोटी प्रति से मिलते हैं।"
+      },
+      {
+       "en": "To prove it, draw an auxiliary line through C parallel to BA and let it meet PQ extended at R.",
+       "hi": "इसे साबित करने के लिए C से BA के समांतर एक सहायक रेखा खींचो और PQ को बढ़ाकर उससे R पर मिलाओ।"
+      },
+      {
+       "en": "Triangles APQ and CRQ are congruent by AAS, so PQ = QR and CR = AP = BP.",
+       "hi": "त्रिभुज APQ और CRQ AAS से सर्वांगसम हैं, इसलिए PQ = QR और CR = AP = BP।"
+      },
+      {
+       "en": "Equal and parallel sides make BCRP a parallelogram, so PQ ‖ BC and PQ = ½ BC.",
+       "hi": "बराबर और समांतर भुजाएँ BCRP को समांतर चतुर्भुज बनाती हैं, इसलिए PQ ‖ BC और PQ = ½ BC।"
+      },
+      {
+       "en": "The auxiliary line is not part of the triangle. It is added to make a parallelogram you can use.",
+       "hi": "सहायक रेखा त्रिभुज का हिस्सा नहीं है। वह ऐसा समांतर चतुर्भुज बनाने के लिए जोड़ी जाती है जिसका उपयोग हो सके।"
+      }
+     ],
+     "board": {
+      "en": "midsegment: parallel to the third side, half its length",
+      "hi": "मध्य-खंड: तीसरी भुजा के समांतर, उसकी आधी लंबाई"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The midsegment of a triangle",
+      "hi": "त्रिभुज का मध्य-खंड"
+     },
+     "svg": "<svg viewBox=\"0 0 360 430\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><polygon points=\"60,62 24,186 150,186\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><line x1=\"42\" y1=\"124\" x2=\"105\" y2=\"124\" stroke=\"#E8702A\" stroke-width=\"2\"/><circle cx=\"42\" cy=\"124\" r=\"3.5\" fill=\"#E8702A\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><circle cx=\"105\" cy=\"124\" r=\"3.5\" fill=\"#E8702A\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"a1\" x=\"60\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a2\" x=\"16\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a3\" x=\"156\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"p1\" x=\"30\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"p2\" x=\"117\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"t1\" x=\"74\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2\" x=\"74\" y=\"144\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><polygon points=\"268,62 210,186 330,186\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><line x1=\"239\" y1=\"124\" x2=\"299\" y2=\"124\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><line x1=\"299\" y1=\"124\" x2=\"270\" y2=\"186\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><line x1=\"270\" y1=\"186\" x2=\"239\" y2=\"124\" stroke=\"#E8702A\" stroke-width=\"1.6\"/><text data-t=\"b1\" x=\"268\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b2\" x=\"202\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b3\" x=\"336\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b4\" x=\"270\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"240\" width=\"328\" height=\"100\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"180\" y=\"264\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f2\" x=\"180\" y=\"292\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f3\" x=\"180\" y=\"320\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"372\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "a1": {
+       "en": "A",
+       "hi": "A"
+      },
+      "a2": {
+       "en": "B",
+       "hi": "B"
+      },
+      "a3": {
+       "en": "C",
+       "hi": "C"
+      },
+      "p1": {
+       "en": "P",
+       "hi": "P"
+      },
+      "p2": {
+       "en": "Q",
+       "hi": "Q"
+      },
+      "t1": {
+       "en": "PQ ‖ BC",
+       "hi": "PQ ‖ BC"
+      },
+      "t2": {
+       "en": "PQ = ½ BC",
+       "hi": "PQ = ½ BC"
+      },
+      "b1": {
+       "en": "A",
+       "hi": "A"
+      },
+      "b2": {
+       "en": "B",
+       "hi": "B"
+      },
+      "b3": {
+       "en": "C",
+       "hi": "C"
+      },
+      "b4": {
+       "en": "four matching triangles",
+       "hi": "चार मिलते त्रिभुज"
+      },
+      "f1": {
+       "en": "join two midpoints of a triangle",
+       "hi": "त्रिभुज की दो भुजाओं के मध्य-बिंदु जोड़ो"
+      },
+      "f2": {
+       "en": "the midsegment is parallel to the third side",
+       "hi": "मध्य-खंड तीसरी भुजा के समांतर है"
+      },
+      "f3": {
+       "en": "and it is half as long",
+       "hi": "और उसकी आधी लंबाई का है"
+      },
+      "w1": {
+       "en": "midpoint · parallel · midsegment",
+       "hi": "मध्य-बिंदु · समांतर · मध्य-खंड"
+      },
+      "w2": {
+       "en": "auxiliary line · congruent",
+       "hi": "सहायक रेखा · सर्वांगसम"
+      },
+      "ttl": {
+       "en": "half way across, half as long",
+       "hi": "आधे रास्ते पर, आधी लंबाई"
+      }
+     },
+     "caption": {
+      "en": "Joining the midpoints of two sides gives a segment parallel to the third side and half its length.",
+      "hi": "दो भुजाओं के मध्य-बिंदु जोड़ने से तीसरी भुजा के समांतर और उसकी आधी लंबाई का खंड मिलता है।"
+     },
+     "alt": {
+      "en": "Two panels: on the left triangle ABC with P on AB and Q on AC, the segment PQ marked parallel to BC and half its length; on the right the same triangle with all three midpoints joined, cutting it into four matching triangles.",
+      "hi": "दो खंड: बाएँ त्रिभुज ABC जिसमें AB पर P और AC पर Q, खंड PQ, BC के समांतर और उसकी आधी; दाएँ वही त्रिभुज जिसमें तीनों मध्य-बिंदु जुड़े हैं और वह चार मिलते त्रिभुजों में कटा है।"
+     },
+     "notice": [
+      {
+       "en": "Parallel and half: the same segment has both properties at once.",
+       "hi": "समांतर और आधा: एक ही खंड में दोनों गुण एक साथ हैं।"
+      },
+      {
+       "en": "The proof needs an auxiliary line drawn through the third vertex, parallel to a side.",
+       "hi": "प्रमाण के लिए तीसरे शीर्ष से एक भुजा के समांतर सहायक रेखा खींचनी पड़ती है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-midpoint",
+     "before": {
+      "en": "Before you start, guess what the midsegment does when you drag a vertex far to one side.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि शीर्ष को एक ओर बहुत खींचने पर मध्य-खंड का क्या होगा।"
+     },
+     "after": {
+      "en": "At every drag the midsegment stayed parallel to the third side and stayed exactly half of it.",
+      "hi": "हर खींचाव पर मध्य-खंड तीसरी भुजा के समांतर और ठीक उसका आधा रहा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In triangle ABC, P is the midpoint of AB and Q is the midpoint of AC. BC is 12 cm. Find PQ, and say how you know it is parallel to BC.",
+      "hi": "त्रिभुज ABC में P, AB का मध्य-बिंदु और Q, AC का मध्य-बिंदु है। BC = 12 सेमी। PQ निकालो, और बताओ कि वह BC के समांतर क्यों है।"
+     },
+     "steps": [
+      {
+       "en": "P and Q are midpoints, so PQ is the midsegment of the triangle.",
+       "hi": "P और Q मध्य-बिंदु हैं, इसलिए PQ त्रिभुज का मध्य-खंड है।"
+      },
+      {
+       "en": "The midpoint theorem says the midsegment is parallel to the third side, so PQ ‖ BC.",
+       "hi": "मध्य-बिंदु प्रमेय कहती है कि मध्य-खंड तीसरी भुजा के समांतर होता है, इसलिए PQ ‖ BC।"
+      },
+      {
+       "en": "The same theorem says it is half as long, so PQ = 12 ÷ 2 = 6 cm.",
+       "hi": "वही प्रमेय कहती है कि वह आधी लंबाई का है, इसलिए PQ = 12 ÷ 2 = 6 सेमी।"
+      },
+      {
+       "en": "Why: draw the line through C parallel to BA and let it meet PQ extended at R. Then triangles APQ and CRQ match by AAS, so PQ = QR, and BCRP is a parallelogram with PQ ‖ BC and PQ = ½ BC.",
+       "hi": "क्यों: C से BA के समांतर रेखा खींचो और PQ को बढ़ाकर उससे R पर मिलाओ। तब त्रिभुज APQ और CRQ AAS से मिलते हैं, इसलिए PQ = QR, और BCRP समांतर चतुर्भुज है जिसमें PQ ‖ BC और PQ = ½ BC।"
+      }
+     ],
+     "answer": {
+      "en": "PQ = 6 cm, and it is parallel to BC because it joins two midpoints.",
+      "hi": "PQ = 6 सेमी, और वह BC के समांतर है क्योंकि वह दो मध्य-बिंदुओं को जोड़ता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "In the same triangle, AB = 10 cm and AC = 14 cm. What are AP and AQ?",
+       "hi": "उसी त्रिभुज में AB = 10 सेमी और AC = 14 सेमी हैं। AP और AQ कितने हैं?"
+      },
+      "shown": [
+       {
+        "en": "P is the midpoint of AB, so AP = 10 ÷ 2 = 5 cm.",
+        "hi": "P, AB का मध्य-बिंदु है, इसलिए AP = 10 ÷ 2 = 5 सेमी।"
+       },
+       {
+        "en": "Q is the midpoint of AC, so AQ = 14 ÷ 2 = 7 cm.",
+        "hi": "Q, AC का मध्य-बिंदु है, इसलिए AQ = 14 ÷ 2 = 7 सेमी।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch12-q023",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "P and Q are the midpoints of AB and AC. PQ is 6 cm. How long is BC?",
+        "hi": "P और Q, AB और AC के मध्य-बिंदु हैं। PQ = 6 सेमी। BC कितनी है?"
+       },
+       "options": [
+        {
+         "en": "12 cm",
+         "hi": "12 सेमी"
+        },
+        {
+         "en": "03 cm",
+         "hi": "03 सेमी"
+        },
+        {
+         "en": "06 cm",
+         "hi": "06 सेमी"
+        },
+        {
+         "en": "24 cm",
+         "hi": "24 सेमी"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "PQ is half of BC, so BC = 2 × 6",
+         "hi": "PQ, BC का आधा है, इसलिए BC = 2 × 6"
+        },
+        {
+         "en": "PQ is half of BC, so BC is longer",
+         "hi": "PQ, BC का आधा है, इसलिए BC ज़्यादा है"
+        },
+        {
+         "en": "PQ is half of BC, not equal to it",
+         "hi": "PQ, BC का आधा है, उसके बराबर नहीं"
+        },
+        {
+         "en": "BC is twice PQ, not four times",
+         "hi": "BC, PQ का दुगुना है, चार गुना नहीं"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "P and Q are midpoints of AB and AC, and BC is 24 cm. How long is PQ?",
+       "hi": "P और Q, AB और AC के मध्य-बिंदु हैं, और BC = 24 सेमी है। PQ कितनी है?"
+      },
+      "options": [
+       {
+        "en": "48 cm",
+        "hi": "48 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "36 cm",
+        "hi": "36 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "PQ is half of BC, not double",
+        "hi": "PQ, BC का आधा है, दुगुना नहीं"
+       },
+       {
+        "en": "PQ is half of BC, not equal to it",
+        "hi": "PQ, BC का आधा है, उसके बराबर नहीं"
+       },
+       {
+        "en": "PQ is half of BC",
+        "hi": "PQ, BC का आधा है"
+       },
+       {
+        "en": "half of 24 is 12, not 18",
+        "hi": "24 का आधा 12 है, 18 नहीं"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The midsegment is half the third side, so halve BC once.",
+      "hi": "मध्य-खंड तीसरी भुजा का आधा होता है, इसलिए BC को एक बार आधा करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any segment across a triangle is parallel to the third side.",
+      "hi": "त्रिभुज के आर-पार कोई भी खंड तीसरी भुजा के समांतर होता है।"
+     },
+     "right": {
+      "en": "Only the segment joining the two midpoints is parallel to the third side and half of it.",
+      "hi": "सिर्फ़ दो मध्य-बिंदुओं को जोड़ने वाला खंड ही तीसरी भुजा के समांतर और उसका आधा होता है।"
+     },
+     "why": {
+      "en": "Draw PQ one third of the way down instead of half way and PQ is still parallel to BC, but it is a third of BC, not half.",
+      "hi": "PQ को आधे के बजाय एक-तिहाई नीचे खींचो तो वह अब भी BC के समांतर रहेगा, पर BC का एक-तिहाई होगा, आधा नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The midsegment joins the midpoints of two sides.",
+       "hi": "मध्य-खंड दो भुजाओं के मध्य-बिंदुओं को जोड़ता है।"
+      },
+      {
+       "en": "It is parallel to the third side.",
+       "hi": "वह तीसरी भुजा के समांतर होता है।"
+      },
+      {
+       "en": "It is half as long as the third side.",
+       "hi": "वह तीसरी भुजा की आधी लंबाई का होता है।"
+      },
+      {
+       "en": "The proof adds an auxiliary line to build a parallelogram.",
+       "hi": "प्रमाण एक सहायक रेखा जोड़कर समांतर चतुर्भुज बनाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The rope joins the midpoints of two edges, so by the midpoint theorem it is parallel to the third edge and half its length, and no angle needs measuring.",
+      "hi": "रस्सी दो किनारों के मध्य-बिंदुओं को जोड़ती है, इसलिए मध्य-बिंदु प्रमेय से वह तीसरे किनारे के समांतर और उसकी आधी लंबाई की है, और कोई कोण नापने की ज़रूरत नहीं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch12-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The midsegment of a triangle is",
+       "hi": "त्रिभुज का मध्य-खंड होता है"
+      },
+      "options": [
+       {
+        "en": "parallel to the third side",
+        "hi": "तीसरी भुजा के समांतर"
+       },
+       {
+        "en": "perpendicular to that side",
+        "hi": "उस भुजा पर लंबवत ही है"
+       },
+       {
+        "en": "equal to that side in size",
+        "hi": "उस भुजा के बराबर ही"
+       },
+       {
+        "en": "a third of the third side",
+        "hi": "तीसरी भुजा का तिहाई"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "and half its length",
+        "hi": "और उसकी आधी लंबाई"
+       },
+       {
+        "en": "it is parallel, not perpendicular",
+        "hi": "वह समांतर है, लंबवत नहीं"
+       },
+       {
+        "en": "it is half the length",
+        "hi": "वह आधी लंबाई का है"
+       },
+       {
+        "en": "it is half, not a third",
+        "hi": "वह आधा है, तिहाई नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In triangle ABC, P and Q are midpoints of AB and AC. If BC = 24 cm, PQ is",
+       "hi": "त्रिभुज ABC में P और Q, AB और AC के मध्य-बिंदु हैं। BC = 24 सेमी हो तो PQ है"
+      },
+      "options": [
+       {
+        "en": "48 cm",
+        "hi": "48 सेमी"
+       },
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       },
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "PQ is half, not double",
+        "hi": "PQ आधा है, दुगुना नहीं"
+       },
+       {
+        "en": "PQ is half, not equal",
+        "hi": "PQ आधा है, बराबर नहीं"
+       },
+       {
+        "en": "half of 24 is 12",
+        "hi": "24 का आधा 12 है"
+       },
+       {
+        "en": "half of 24",
+        "hi": "24 का आधा"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In triangle ABC, PQ joins the midpoints of AB and AC and PQ = 14 cm. BC is",
+       "hi": "त्रिभुज ABC में PQ, AB और AC के मध्य-बिंदुओं को जोड़ता है और PQ = 14 सेमी है। BC है"
+      },
+      "options": [
+       {
+        "en": "07 cm",
+        "hi": "07 सेमी"
+       },
+       {
+        "en": "28 cm",
+        "hi": "28 सेमी"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "56 cm",
+        "hi": "56 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "BC is double PQ, not half",
+        "hi": "BC, PQ से दुगुना है, आधा नहीं"
+       },
+       {
+        "en": "BC is twice PQ",
+        "hi": "BC, PQ का दुगुना है"
+       },
+       {
+        "en": "BC is double PQ",
+        "hi": "BC, PQ से दुगुना है"
+       },
+       {
+        "en": "BC is twice PQ, not four times",
+        "hi": "BC, PQ का दुगुना है, चार गुना नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Cutting a triangle at all three midpoints gives how many smaller triangles?",
+       "hi": "त्रिभुज को तीनों मध्य-बिंदुओं पर काटने से कितने छोटे त्रिभुज मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "Two pieces",
+        "hi": "दो टुकड़े"
+       },
+       {
+        "en": "Four pieces",
+        "hi": "चार टुकड़े"
+       },
+       {
+        "en": "Three pieces",
+        "hi": "तीन टुकड़े"
+       },
+       {
+        "en": "Six pieces",
+        "hi": "छह टुकड़े"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "each side gives a corner triangle",
+        "hi": "हर भुजा एक कोने का त्रिभुज देती है"
+       },
+       {
+        "en": "three corner triangles and one in the middle",
+        "hi": "तीन कोने के त्रिभुज और बीच में एक"
+       },
+       {
+        "en": "the middle one is the fourth",
+        "hi": "बीच वाला चौथा है"
+       },
+       {
+        "en": "only four fit inside",
+        "hi": "अंदर सिर्फ़ चार बनते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which line is added to prove the midpoint theorem?",
+       "hi": "मध्य-बिंदु प्रमेय साबित करने के लिए कौन-सी रेखा जोड़ी जाती है?"
+      },
+      "options": [
+       {
+        "en": "A line through A parallel to BC",
+        "hi": "A से BC के समांतर रेखा"
+       },
+       {
+        "en": "A line through B parallel to AC",
+        "hi": "B से AC के समांतर रेखा"
+       },
+       {
+        "en": "A line drawn joining B to C",
+        "hi": "B को C से जोड़ती रेखा"
+       },
+       {
+        "en": "A line through C parallel to BA",
+        "hi": "C से BA के समांतर रेखा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the line goes through C",
+        "hi": "रेखा C से जाती है"
+       },
+       {
+        "en": "the line goes through C",
+        "hi": "रेखा C से जाती है"
+       },
+       {
+        "en": "that side is already there",
+        "hi": "वह भुजा पहले से है"
+       },
+       {
+        "en": "it builds the parallelogram BCRP",
+        "hi": "यह समांतर चतुर्भुज BCRP बनाती है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In triangle ABC, AP = 6 cm and P is the midpoint of AB. AB is",
+       "hi": "त्रिभुज ABC में AP = 6 सेमी और P, AB का मध्य-बिंदु है। AB है"
+      },
+      "options": [
+       {
+        "en": "12 cm",
+        "hi": "12 सेमी"
+       },
+       {
+        "en": "06 cm",
+        "hi": "06 सेमी"
+       },
+       {
+        "en": "03 cm",
+        "hi": "03 सेमी"
+       },
+       {
+        "en": "18 cm",
+        "hi": "18 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "the midpoint halves AB, so AB = 2 × 6",
+        "hi": "मध्य-बिंदु AB को आधा करता है, इसलिए AB = 2 × 6"
+       },
+       {
+        "en": "AP is half of AB, so AB is longer",
+        "hi": "AP, AB का आधा है, इसलिए AB ज़्यादा है"
+       },
+       {
+        "en": "AB is double AP",
+        "hi": "AB, AP से दुगुना है"
+       },
+       {
+        "en": "AB is twice AP, not three times",
+        "hi": "AB, AP का दुगुना है, तिगुना नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q032",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The midsegment of a triangle is half the third side.",
+       "hi": "त्रिभुज का मध्य-खंड तीसरी भुजा का आधा होता है।"
+      },
+      "reason": {
+       "en": "It is parallel to the third side and the triangles it makes match the original by AAS.",
+       "hi": "वह तीसरी भुजा के समांतर है और उससे बने त्रिभुज AAS से मूल से मिलते हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. The congruent triangles give the ratio of one half.",
+        "hi": "सही। सर्वांगसम त्रिभुज आधे का अनुपात देते हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q033",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Any segment joining two sides of a triangle is parallel to the third side.",
+       "hi": "त्रिभुज की दो भुजाओं को जोड़ने वाला कोई भी खंड तीसरी भुजा के समांतर होता है।"
+      },
+      "reason": {
+       "en": "The segment must join the two midpoints for the parallel and half properties to hold.",
+       "hi": "समांतर और आधे के गुण तभी मिलते हैं जब खंड दोनों मध्य-बिंदुओं को जोड़े।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: a segment one third of the way down is parallel but not half.",
+        "hi": "अभिकथन गलत है: एक-तिहाई नीचे का खंड समांतर होता है पर आधा नहीं।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "ncert": [
+    "12.3.2"
+   ],
+   "title": {
+    "en": "A surprising property of medians",
+    "hi": "मध्य-रेखाओं का हैरान करने वाला गुण"
+   },
+   "short": {
+    "en": "Medians and the centroid",
+    "hi": "मध्य-रेखाएँ और केन्द्रक"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Use the 2 : 1 centroid ratio to find lengths on a median.",
+     "hi": "मध्य-रेखा पर लंबाइयाँ निकालने के लिए 2 : 1 का केन्द्रक अनुपात लगाना।"
+    },
+    {
+     "en": "Say why the three medians meet at one point, and state Varignon's theorem.",
+     "hi": "तीनों मध्य-रेखाएँ एक बिंदु पर क्यों मिलती हैं, यह बताना और वेरिग्नॉन की प्रमेय कहना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "median",
+     "hi": "मध्य-रेखा",
+     "gloss": {
+      "en": "a segment from a vertex to the midpoint of the opposite side",
+      "hi": "शीर्ष से सम्मुख भुजा के मध्य-बिंदु तक का खंड"
+     }
+    },
+    {
+     "en": "centroid",
+     "hi": "केन्द्रक",
+     "gloss": {
+      "en": "the point where the three medians meet",
+      "hi": "जहाँ तीनों मध्य-रेखाएँ मिलती हैं"
+     }
+    },
+    {
+     "en": "concurrent",
+     "hi": "एक बिंदु पर मिलती",
+     "gloss": {
+      "en": "three or more lines passing through one point",
+      "hi": "तीन या ज़्यादा रेखाएँ जो एक बिंदु से गुज़रें"
+     }
+    },
+    {
+     "en": "Varignon",
+     "hi": "वेरिग्नॉन",
+     "gloss": {
+      "en": "the midpoints of a quadrilateral's sides form a parallelogram",
+      "hi": "चतुर्भुज की भुजाओं के मध्य-बिंदु समांतर चतुर्भुज बनाते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q035",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A median of a triangle joins a vertex to",
+       "hi": "त्रिभुज की मध्य-रेखा शीर्ष को जोड़ती है"
+      },
+      "options": [
+       {
+        "en": "the opposite vertex",
+        "hi": "सम्मुख वाला शीर्ष"
+       },
+       {
+        "en": "the longest side's end",
+        "hi": "सबसे लंबी भुजा का सिरा"
+       },
+       {
+        "en": "the opposite midpoint",
+        "hi": "सम्मुख भुजा का मध्य"
+       },
+       {
+        "en": "the centroid itself",
+        "hi": "केन्द्रक, वही बिंदु"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "that is a side, not a median",
+        "hi": "वह भुजा है, मध्य-रेखा नहीं"
+       },
+       {
+        "en": "a median goes to a midpoint",
+        "hi": "मध्य-रेखा मध्य-बिंदु तक जाती है"
+       },
+       {
+        "en": "the middle of the other side",
+        "hi": "दूसरी भुजा का मध्य"
+       },
+       {
+        "en": "the centroid is where medians meet",
+        "hi": "केन्द्रक वहीं है जहाँ मध्य-रेखाएँ मिलती हैं"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, medians of a triangle",
+      "hi": "कक्षा 8, त्रिभुज की मध्य-रेखाएँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A cardboard triangle balances on the tip of a pencil. The point where it balances is not the middle of any side.",
+      "hi": "एक गत्ते का त्रिभुज पेंसिल की नोक पर संतुलित होता है। जहाँ वह संतुलित होता है, वह किसी भुजा का मध्य नहीं है।"
+     },
+     "question": {
+      "en": "Why do all three medians pass through the one point where it balances?",
+      "hi": "तीनों मध्य-रेखाएँ उसी एक बिंदु से क्यों गुज़रती हैं जहाँ वह संतुलित होता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The centroid, and a 2 : 1 cut",
+      "hi": "केन्द्रक, और 2 : 1 का बँटवारा"
+     },
+     "plain": {
+      "en": "The three medians of a triangle pass through one point, the centroid, and it divides each median in the ratio 2 : 1 with the longer part at the vertex.",
+      "hi": "त्रिभुज की तीनों मध्य-रेखाएँ एक बिंदु से गुज़रती हैं, केन्द्रक, और वह हर मध्य-रेखा को 2 : 1 में बाँटता है, बड़ा भाग शीर्ष की ओर।"
+     },
+     "body": [
+      {
+       "en": "A median joins a vertex to the midpoint of the opposite side, so a triangle has exactly three of them.",
+       "hi": "मध्य-रेखा शीर्ष को सम्मुख भुजा के मध्य-बिंदु से जोड़ती है, इसलिए त्रिभुज में ठीक तीन होती हैं।"
+      },
+      {
+       "en": "Take two medians CP and BQ meeting at M. Mark X and Y as the midpoints of BM and CM.",
+       "hi": "दो मध्य-रेखाएँ CP और BQ लो जो M पर मिलती हैं। BM और CM के मध्य-बिंदु X और Y मानो।"
+      },
+      {
+       "en": "The midpoint theorem gives PQ and XY both parallel to BC and both half of BC, so triangles MPQ and MYX match and MQ = MX = XB, MP = MY = YC.",
+       "hi": "मध्य-बिंदु प्रमेय से PQ और XY दोनों BC के समांतर और BC के आधे हैं, इसलिए त्रिभुज MPQ और MYX मिलते हैं और MQ = MX = XB, MP = MY = YC।"
+      },
+      {
+       "en": "That gives CM : MP = 2 : 1. The same argument on the third median puts it through the same point, because only one point divides BQ in that ratio.",
+       "hi": "इससे CM : MP = 2 : 1 मिलता है। तीसरी मध्य-रेखा पर वही तर्क उसे उसी बिंदु से गुज़ारता है, क्योंकि BQ को उस अनुपात में बाँटने वाला बिंदु एक ही है।"
+      },
+      {
+       "en": "Do the same with a quadrilateral: joining its four side midpoints always gives a parallelogram. That is Varignon's theorem.",
+       "hi": "चतुर्भुज के साथ भी वही करो: उसके चारों भुजा-मध्य-बिंदु जोड़ने पर हमेशा समांतर चतुर्भुज मिलता है। यह वेरिग्नॉन की प्रमेय है।"
+      }
+     ],
+     "board": {
+      "en": "medians meet at the centroid, which cuts each 2 : 1",
+      "hi": "मध्य-रेखाएँ केन्द्रक पर मिलती हैं, जो हर एक को 2 : 1 में काटता है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Medians, the centroid, and the midpoint parallelogram",
+      "hi": "मध्य-रेखाएँ, केन्द्रक और मध्य-बिंदु समांतर चतुर्भुज"
+     },
+     "svg": "<svg viewBox=\"0 0 360 480\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><polygon points=\"70,60 20,190 180,190\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><line x1=\"70\" y1=\"60\" x2=\"100\" y2=\"190\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"190\" x2=\"125\" y2=\"125\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"190\" x2=\"45\" y2=\"125\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"147\" r=\"3.5\" fill=\"#B42318\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"a1\" x=\"70\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a2\" x=\"14\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a3\" x=\"186\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"m1\" x=\"74\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"r1\" x=\"104\" y=\"206\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#E8702A\"></text><polygon points=\"240,70 320,60 340,160 250,180\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><line x1=\"280\" y1=\"65\" x2=\"330\" y2=\"110\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"110\" x2=\"295\" y2=\"170\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><line x1=\"295\" y1=\"170\" x2=\"245\" y2=\"125\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><line x1=\"245\" y1=\"125\" x2=\"280\" y2=\"65\" stroke=\"#E8702A\" stroke-width=\"1.5\"/><text data-t=\"b1\" x=\"234\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b2\" x=\"326\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b3\" x=\"346\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b4\" x=\"244\" y=\"194\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b5\" x=\"290\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"240\" width=\"328\" height=\"152\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"180\" y=\"266\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f2\" x=\"180\" y=\"294\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f3\" x=\"180\" y=\"322\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f4\" x=\"180\" y=\"350\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f5\" x=\"180\" y=\"378\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"424\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"452\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "a1": {
+       "en": "A",
+       "hi": "A"
+      },
+      "a2": {
+       "en": "B",
+       "hi": "B"
+      },
+      "a3": {
+       "en": "C",
+       "hi": "C"
+      },
+      "m1": {
+       "en": "M",
+       "hi": "M"
+      },
+      "r1": {
+       "en": "R",
+       "hi": "R"
+      },
+      "b1": {
+       "en": "A",
+       "hi": "A"
+      },
+      "b2": {
+       "en": "B",
+       "hi": "B"
+      },
+      "b3": {
+       "en": "C",
+       "hi": "C"
+      },
+      "b4": {
+       "en": "D",
+       "hi": "D"
+      },
+      "b5": {
+       "en": "a parallelogram",
+       "hi": "समांतर चतुर्भुज"
+      },
+      "f1": {
+       "en": "the three medians meet at one point",
+       "hi": "तीनों मध्य-रेखाएँ एक बिंदु पर मिलती हैं"
+      },
+      "f2": {
+       "en": "that point divides each median 2 : 1",
+       "hi": "वह बिंदु हर मध्य-रेखा को 2 : 1 में बाँटता है"
+      },
+      "f3": {
+       "en": "the longer part joins the vertex",
+       "hi": "बड़ा भाग शीर्ष से जुड़ता है"
+      },
+      "f4": {
+       "en": "the meeting point is the centroid",
+       "hi": "मिलने का बिंदु केन्द्रक है"
+      },
+      "f5": {
+       "en": "midpoints of a quadrilateral give a parallelogram",
+       "hi": "चतुर्भुज के मध्य-बिंदु समांतर चतुर्भुज देते हैं"
+      },
+      "w1": {
+       "en": "median · centroid · concurrent",
+       "hi": "मध्य-रेखा · केन्द्रक · एक बिंदु पर"
+      },
+      "w2": {
+       "en": "Varignon · midpoint",
+       "hi": "वेरिग्नॉन · मध्य-बिंदु"
+      },
+      "ttl": {
+       "en": "three lines, one point",
+       "hi": "तीन रेखाएँ, एक बिंदु"
+      }
+     },
+     "caption": {
+      "en": "The medians meet at the centroid, which cuts each one in the ratio 2 : 1. The midpoints of any quadrilateral make a parallelogram.",
+      "hi": "मध्य-रेखाएँ केन्द्रक पर मिलती हैं, जो हर एक को 2 : 1 में काटता है। किसी भी चतुर्भुज के मध्य-बिंदु समांतर चतुर्भुज बनाते हैं।"
+     },
+     "alt": {
+      "en": "Two panels: on the left triangle ABC with its three medians drawn from the vertices to the opposite midpoints, meeting at M; on the right a quadrilateral ABCD with its four side midpoints joined into a parallelogram.",
+      "hi": "दो खंड: बाएँ त्रिभुज ABC जिसमें तीनों मध्य-रेखाएँ शीर्षों से सम्मुख मध्य-बिंदुओं तक खींची हैं और M पर मिलती हैं; दाएँ चतुर्भुज ABCD जिसके चारों मध्य-बिंदु जोड़कर समांतर चतुर्भुज बनता है।"
+     },
+     "notice": [
+      {
+       "en": "Two medians fix the meeting point, and the same argument puts the third through it.",
+       "hi": "दो मध्य-रेखाएँ मिलने का बिंदु तय करती हैं, और वही तर्क तीसरी को उसी बिंदु से गुज़ारता है।"
+      },
+      {
+       "en": "The 2 : 1 ratio is proved by halving CM and using the midpoint theorem twice.",
+       "hi": "2 : 1 का अनुपात CM को आधा करके और मध्य-बिंदु प्रमेय दो बार लगाकर साबित होता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-medians",
+     "before": {
+      "en": "Before you start, guess whether the three medians always meet, or only in some triangles.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि तीनों मध्य-रेखाएँ हमेशा मिलती हैं या सिर्फ़ कुछ त्रिभुजों में।"
+     },
+     "after": {
+      "en": "They met at one point in every triangle the lab drew, and the two parts were always in the ratio 2 : 1.",
+      "hi": "लैब ने जो भी त्रिभुज बनाया, तीनों एक ही बिंदु पर मिलीं, और दोनों भाग हमेशा 2 : 1 के अनुपात में रहे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "In triangle ABC the centroid is G and the median AD is 12 cm long. Find AG and GD.",
+      "hi": "त्रिभुज ABC का केन्द्रक G है और मध्य-रेखा AD = 12 सेमी है। AG और GD निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The centroid divides the median in the ratio 2 : 1, with the longer part at the vertex.",
+       "hi": "केन्द्रक मध्य-रेखा को 2 : 1 में बाँटता है, बड़ा भाग शीर्ष की ओर।"
+      },
+      {
+       "en": "So AG is two parts and GD is one part, three parts in all.",
+       "hi": "इसलिए AG दो भाग और GD एक भाग, कुल तीन भाग।"
+      },
+      {
+       "en": "One part is 12 ÷ 3 = 4 cm, so GD = 4 cm.",
+       "hi": "एक भाग 12 ÷ 3 = 4 सेमी है, इसलिए GD = 4 सेमी।"
+      },
+      {
+       "en": "AG is two parts, so AG = 8 cm. Check: 8 + 4 = 12.",
+       "hi": "AG दो भाग है, इसलिए AG = 8 सेमी। जाँच: 8 + 4 = 12।"
+      }
+     ],
+     "answer": {
+      "en": "AG = 8 cm and GD = 4 cm, in the ratio 2 : 1.",
+      "hi": "AG = 8 सेमी और GD = 4 सेमी, 2 : 1 के अनुपात में।"
+     },
+     "faded": {
+      "problem": {
+       "en": "The same median AD is 21 cm in another triangle. How long is AG then?",
+       "hi": "किसी दूसरे त्रिभुज में वही मध्य-रेखा AD = 21 सेमी है। तब AG कितनी है?"
+      },
+      "shown": [
+       {
+        "en": "Three equal parts of 21 are 7 cm each.",
+        "hi": "21 के तीन बराबर भाग 7-7 सेमी हैं।"
+       },
+       {
+        "en": "AG is two parts, so AG = 14 cm and GD = 7 cm.",
+        "hi": "AG दो भाग है, इसलिए AG = 14 सेमी और GD = 7 सेमी।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch12-q034",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In triangle ABC the centroid G lies on the median AD, and AG = 8 cm. How long is GD?",
+        "hi": "त्रिभुज ABC का केन्द्रक G मध्य-रेखा AD पर है, और AG = 8 सेमी है। GD कितनी है?"
+       },
+       "options": [
+        {
+         "en": "16 cm",
+         "hi": "16 सेमी"
+        },
+        {
+         "en": "08 cm",
+         "hi": "08 सेमी"
+        },
+        {
+         "en": "04 cm",
+         "hi": "04 सेमी"
+        },
+        {
+         "en": "02 cm",
+         "hi": "02 सेमी"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "the part to the vertex is the longer one",
+         "hi": "शीर्ष वाला भाग बड़ा होता है"
+        },
+        {
+         "en": "GD is half of AG, not equal to it",
+         "hi": "GD, AG का आधा है, उसके बराबर नहीं"
+        },
+        {
+         "en": "AG : GD = 2 : 1, so GD is half of AG",
+         "hi": "AG : GD = 2 : 1, इसलिए GD, AG का आधा है"
+        },
+        {
+         "en": "GD is half of 8, not a quarter",
+         "hi": "GD, 8 का आधा है, चौथाई नहीं"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In triangle ABC the centroid G lies on the median BE, and BG = 10 cm. GE is",
+       "hi": "त्रिभुज ABC का केन्द्रक G मध्य-रेखा BE पर है, और BG = 10 सेमी है। GE है"
+      },
+      "options": [
+       {
+        "en": "05 cm",
+        "hi": "05 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "15 cm",
+        "hi": "15 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "the part at the vertex is twice the other",
+        "hi": "शीर्ष वाला भाग दूसरे का दुगुना है"
+       },
+       {
+        "en": "the vertex part is the longer one",
+        "hi": "शीर्ष वाला भाग बड़ा है"
+       },
+       {
+        "en": "GE is half of BG, not equal to it",
+        "hi": "GE, BG का आधा है, उसके बराबर नहीं"
+       },
+       {
+        "en": "GE is half of BG, not one and a half",
+        "hi": "GE, BG का आधा है, डेढ़ गुना नहीं"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The centroid gives 2 : 1, so the part at the vertex is twice the other part.",
+      "hi": "केन्द्रक 2 : 1 देता है, इसलिए शीर्ष वाला भाग दूसरे का दुगुना है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The medians meet only in an equilateral triangle.",
+      "hi": "मध्य-रेखाएँ सिर्फ़ समबाहु त्रिभुज में मिलती हैं।"
+     },
+     "right": {
+      "en": "They meet in every triangle, whatever its shape, and always cut each other 2 : 1.",
+      "hi": "वे हर त्रिभुज में मिलती हैं, चाहे आकार कोई भी हो, और हमेशा एक-दूसरे को 2 : 1 में काटती हैं।"
+     },
+     "why": {
+      "en": "The proof used only the midpoint theorem, which holds in every triangle, so nothing about equal sides was needed.",
+      "hi": "प्रमाण में सिर्फ़ मध्य-बिंदु प्रमेय लगी, जो हर त्रिभुज में सच है, इसलिए बराबर भुजाओं की ज़रूरत नहीं पड़ी।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A median joins a vertex to the midpoint of the opposite side.",
+       "hi": "मध्य-रेखा शीर्ष को सम्मुख भुजा के मध्य-बिंदु से जोड़ती है।"
+      },
+      {
+       "en": "The three medians are concurrent at the centroid.",
+       "hi": "तीनों मध्य-रेखाएँ केन्द्रक पर एक बिंदु मिलती हैं।"
+      },
+      {
+       "en": "The centroid divides each median 2 : 1, longer part at the vertex.",
+       "hi": "केन्द्रक हर मध्य-रेखा को 2 : 1 में बाँटता है, बड़ा भाग शीर्ष की ओर।"
+      },
+      {
+       "en": "Midpoints of a quadrilateral's sides make a parallelogram.",
+       "hi": "चतुर्भुज की भुजाओं के मध्य-बिंदु समांतर चतुर्भुज बनाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The balance point is the centroid. All three medians pass through it, and it sits twice as far from each vertex as from the opposite midpoint, which is why the triangle tips about that one point.",
+      "hi": "संतुलन का बिंदु केन्द्रक है। तीनों मध्य-रेखाएँ उससे गुज़रती हैं, और वह हर शीर्ष से सम्मुख मध्य-बिंदु की तुलना में दुगुनी दूरी पर है, इसलिए त्रिभुज उसी एक बिंदु पर झुकता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch12-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The three medians of a triangle",
+       "hi": "त्रिभुज की तीनों मध्य-रेखाएँ"
+      },
+      "options": [
+       {
+        "en": "they never meet anywhere",
+        "hi": "कभी कहीं नहीं मिलतीं"
+       },
+       {
+        "en": "they meet in two points",
+        "hi": "दो बिंदुओं पर मिलती हैं"
+       },
+       {
+        "en": "they meet at the vertex",
+        "hi": "शीर्ष पर ही मिलती हैं"
+       },
+       {
+        "en": "they all meet at a point",
+        "hi": "सब एक बिंदु पर मिलतीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "they are concurrent",
+        "hi": "वे एक बिंदु पर मिलती हैं"
+       },
+       {
+        "en": "all three meet at one",
+        "hi": "तीनों एक ही पर मिलती हैं"
+       },
+       {
+        "en": "they meet inside the triangle",
+        "hi": "वे त्रिभुज के अंदर मिलती हैं"
+       },
+       {
+        "en": "that point is the centroid",
+        "hi": "वह बिंदु केन्द्रक है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The centroid divides each median in the ratio",
+       "hi": "केन्द्रक हर मध्य-रेखा को किस अनुपात में बाँटता है"
+      },
+      "options": [
+       {
+        "en": "1 : 2 from the vertex",
+        "hi": "शीर्ष से 1 : 2"
+       },
+       {
+        "en": "2 : 1 from the vertex",
+        "hi": "शीर्ष से 2 : 1"
+       },
+       {
+        "en": "1 : 1 at the midpoint",
+        "hi": "मध्य पर 1 : 1"
+       },
+       {
+        "en": "3 : 1 from the vertex",
+        "hi": "शीर्ष से 3 : 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the longer part is at the vertex",
+        "hi": "बड़ा भाग शीर्ष की ओर है"
+       },
+       {
+        "en": "the longer part is at the vertex",
+        "hi": "बड़ा भाग शीर्ष की ओर है"
+       },
+       {
+        "en": "that is the midpoint, not the centroid",
+        "hi": "वह मध्य-बिंदु है, केन्द्रक नहीं"
+       },
+       {
+        "en": "the ratio is 2 : 1, not 3 : 1",
+        "hi": "अनुपात 2 : 1 है, 3 : 1 नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The point where the three medians meet is called the",
+       "hi": "जहाँ तीनों मध्य-रेखाएँ मिलती हैं उसे कहते हैं"
+      },
+      "options": [
+       {
+        "en": "midpoint",
+        "hi": "मध्य-बिंदु"
+       },
+       {
+        "en": "centroid",
+        "hi": "केन्द्रक ही"
+       },
+       {
+        "en": "incentre",
+        "hi": "अंतःकेन्द्र"
+       },
+       {
+        "en": "vertices",
+        "hi": "शीर्ष बिंदु"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "a midpoint halves one side",
+        "hi": "मध्य-बिंदु एक भुजा को आधा करता है"
+       },
+       {
+        "en": "the balance point",
+        "hi": "संतुलन का बिंदु"
+       },
+       {
+        "en": "that comes from angle bisectors",
+        "hi": "वह कोण-समद्विभाजकों से आता है"
+       },
+       {
+        "en": "vertices are the corners",
+        "hi": "शीर्ष कोने होते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In triangle ABC the centroid is G and the median AD is 15 cm. AG is",
+       "hi": "त्रिभुज ABC का केन्द्रक G है और मध्य-रेखा AD = 15 सेमी है। AG है"
+      },
+      "options": [
+       {
+        "en": "05 cm",
+        "hi": "05 सेमी"
+       },
+       {
+        "en": "15 cm",
+        "hi": "15 सेमी"
+       },
+       {
+        "en": "30 cm",
+        "hi": "30 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "AG is the longer part",
+        "hi": "AG बड़ा भाग है"
+       },
+       {
+        "en": "AG is part of AD, not all of it",
+        "hi": "AG, AD का हिस्सा है, पूरा नहीं"
+       },
+       {
+        "en": "AG is two thirds of AD",
+        "hi": "AG, AD का दो-तिहाई है"
+       },
+       {
+        "en": "AG is two of the three parts",
+        "hi": "AG तीन भागों में से दो हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Varignon's theorem says the midpoints of a quadrilateral's sides form",
+       "hi": "वेरिग्नॉन की प्रमेय कहती है कि चतुर्भुज की भुजाओं के मध्य-बिंदु बनाते हैं"
+      },
+      "options": [
+       {
+        "en": "a parallelogram",
+        "hi": "समांतर चतुर्भुज"
+       },
+       {
+        "en": "a rectangle too",
+        "hi": "एक आयत भी है"
+       },
+       {
+        "en": "a rhombus too",
+        "hi": "समचतुर्भुज भी"
+       },
+       {
+        "en": "a trapezium too",
+        "hi": "एक समलंब भी है।"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "and its sides are half the diagonals",
+        "hi": "और उसकी भुजाएँ विकर्णों की आधी हैं"
+       },
+       {
+        "en": "the angles are not forced to be right",
+        "hi": "कोण समकोण होने तय नहीं"
+       },
+       {
+        "en": "the sides are not forced equal",
+        "hi": "भुजाएँ बराबर होने तय नहीं"
+       },
+       {
+        "en": "both pairs come out parallel",
+        "hi": "दोनों जोड़े समांतर निकलते हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q042",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many medians has a triangle?",
+       "hi": "त्रिभुज में कितनी मध्य-रेखाएँ होती हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "each vertex gives one",
+        "hi": "हर शीर्ष एक देता है"
+       },
+       {
+        "en": "each vertex gives one",
+        "hi": "हर शीर्ष एक देता है"
+       },
+       {
+        "en": "one from each vertex",
+        "hi": "हर शीर्ष से एक"
+       },
+       {
+        "en": "there are three vertices",
+        "hi": "शीर्ष तीन हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q043",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The three medians of a triangle are concurrent.",
+       "hi": "त्रिभुज की तीनों मध्य-रेखाएँ एक बिंदु पर मिलती हैं।"
+      },
+      "reason": {
+       "en": "Any two medians meet, and the same argument puts the third through that same point.",
+       "hi": "कोई दो मध्य-रेखाएँ मिलती हैं, और वही तर्क तीसरी को उसी बिंदु से गुज़ारता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Only one point divides a median in a given ratio, so the third must pass through it.",
+        "hi": "सही। किसी मध्य-रेखा को उस अनुपात में बाँटने वाला बिंदु एक ही है, इसलिए तीसरी उसी से गुज़रती है।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q044",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The centroid always lies inside the triangle.",
+       "hi": "केन्द्रक हमेशा त्रिभुज के अंदर होता है।"
+      },
+      "reason": {
+       "en": "It divides every median in the ratio 2 : 1.",
+       "hi": "वह हर मध्य-रेखा को 2 : 1 में बाँटता है।"
+      },
+      "answer": 1,
+      "why": [
+       {
+        "en": "The assertion is true but the ratio does not explain why the point is inside.",
+        "hi": "अभिकथन सच है पर अनुपात यह नहीं बताता कि बिंदु अंदर क्यों है।"
+       },
+       {
+        "en": "Correct. Both are true, and the ratio says nothing about the position.",
+        "hi": "सही। दोनों सच हैं, और अनुपात स्थिति के बारे में कुछ नहीं कहता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "ncert": [
+    "12.4"
+   ],
+   "title": {
+    "en": "Tiling the plane using any 4-gon",
+    "hi": "किसी भी चतुर्भुज से तल भरना"
+   },
+   "short": {
+    "en": "Tiling with any quadrilateral",
+    "hi": "किसी भी चतुर्भुज से तल भरना"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Describe how to tile the plane with any quadrilateral.",
+     "hi": "किसी भी चतुर्भुज से तल भरने का तरीक़ा बताना।"
+    },
+    {
+     "en": "Explain why the four angles round a meeting point fill 360°.",
+     "hi": "मिलने के बिंदु के चारों ओर के चारों कोण 360° क्यों भरते हैं, यह समझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "tiling",
+     "hi": "तल भरना",
+     "gloss": {
+      "en": "covering the plane with copies, no gaps and no overlaps",
+      "hi": "प्रतियों से तल ढकना, न खाली जगह न ओवरलैप"
+     }
+    },
+    {
+     "en": "rotate",
+     "hi": "घुमाना",
+     "gloss": {
+      "en": "to turn a copy about a point",
+      "hi": "किसी बिंदु के चारों ओर प्रति को घुमाना"
+     }
+    },
+    {
+     "en": "midpoint",
+     "hi": "मध्य-बिंदु",
+     "gloss": {
+      "en": "the point that halves a segment",
+      "hi": "जो खंड को आधा बाँटता है"
+     }
+    },
+    {
+     "en": "gap",
+     "hi": "खाली जगह",
+     "gloss": {
+      "en": "a point the copies do not cover",
+      "hi": "वह बिंदु जो प्रतियों से नहीं ढका"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q046",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "The four angles of a quadrilateral add to",
+       "hi": "चतुर्भुज के चारों कोणों का योग होता है"
+      },
+      "options": [
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "270°",
+        "hi": "270°"
+       },
+       {
+        "en": "540°",
+        "hi": "540°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "a diagonal splits it into two triangles",
+        "hi": "विकर्ण इसे दो त्रिभुजों में काटता है"
+       },
+       {
+        "en": "that is one triangle, not two",
+        "hi": "वह एक त्रिभुज है, दो नहीं"
+       },
+       {
+        "en": "three right angles are not enough",
+        "hi": "तीन समकोण काफ़ी नहीं"
+       },
+       {
+        "en": "that is for a pentagon",
+        "hi": "वह पंचभुज का योग है"
+       }
+      ]
+     },
+     "from": {
+      "en": "Topic 1 of this chapter, the angle sum",
+      "hi": "इस चैप्टर का टॉपिक 1, कोणों का योग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The floor of an old mosque in Delhi is covered in tiles of one odd four-sided shape, repeated with no gaps. A visitor asks how a shape with no symmetry can do that.",
+      "hi": "दिल्ली की एक पुरानी मस्जिद का फ़र्श एक अजीब चार भुजाओं वाली टाइल से भरा है, बिना किसी खाली जगह के दोहराया गया। एक सैलानी पूछता है कि बिना सममिति वाला आकार यह कैसे कर लेता है।"
+     },
+     "question": {
+      "en": "How can an irregular quadrilateral cover a floor with no gaps and no overlaps?",
+      "hi": "एक अनियम चतुर्भुज बिना खाली जगह और बिना ओवरलैप फ़र्श कैसे भर सकता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Tiling with any quadrilateral",
+      "hi": "किसी भी चतुर्भुज से तल भरना"
+     },
+     "plain": {
+      "en": "A tiling covers the plane with copies of one shape, with no gaps and no overlaps. Every quadrilateral tiles, regular or not.",
+      "hi": "तल भरने का अर्थ है एक ही आकार की प्रतियों से तल ढकना, न खाली जगह, न ओवरलैप। हर चतुर्भुज तल भर सकता है, नियम हो या अनियम।"
+     },
+     "body": [
+      {
+       "en": "Four copies of a quadrilateral fit round one point, because the four angles add to 360° and each is used once.",
+       "hi": "चतुर्भुज की चार प्रतियाँ एक बिंदु के चारों ओर बैठ जाती हैं, क्योंकि चारों कोणों का योग 360° है और हर एक एक बार लगता है।"
+      },
+      {
+       "en": "To add the next copy, take a fresh one, turn it 180° about the midpoint of the shared edge, and it matches that edge exactly.",
+       "hi": "अगली प्रति जोड़ने के लिए नई प्रति लो, साझा भुजा के मध्य-बिंदु पर 180° घुमाओ, और वह उस भुजा से ठीक मिल जाती है।"
+      },
+      {
+       "en": "Repeat at every free edge and the copies keep going without gaps.",
+       "hi": "हर खुली भुजा पर दोहराओ और प्रतियाँ बिना खाली जगह चलती रहती हैं।"
+      },
+      {
+       "en": "A half turn about a midpoint sends one endpoint of the edge to the other, so the two copies share that edge exactly.",
+       "hi": "मध्य-बिंदु पर आधा घुमाव भुजा के एक सिरे को दूसरे सिरे पर भेज देता है, इसलिए दोनों प्रतियाँ वह भुजा ठीक साझा करती हैं।"
+      },
+      {
+       "en": "The plane can also be tiled by other methods, but this one works for every quadrilateral, which is why no symmetry is needed.",
+       "hi": "तल भरने के और भी तरीक़े हैं, पर यह तरीक़ा हर चतुर्भुज पर चलता है, इसीलिए सममिति की ज़रूरत नहीं।"
+      }
+     ],
+     "board": {
+      "en": "four angles fill 360°, a half turn copies an edge",
+      "hi": "चार कोण 360° भरते हैं, आधा घुमाव भुजा की प्रति बनाता है"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Any quadrilateral tiles the plane",
+      "hi": "हर चतुर्भुज तल भर सकता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><polygon points=\"40,70 150,60 170,150 60,170\" fill=\"#E4F3EA\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><text data-t=\"n1\" x=\"96\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"n2\" x=\"164\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"n3\" x=\"112\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"n4\" x=\"44\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#B42318\"></text><text data-t=\"a1\" x=\"105\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a2\" x=\"105\" y=\"194\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><polygon points=\"230,110 300,70 300,110\" fill=\"#FBF1D3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><polygon points=\"300,70 340,120 300,110\" fill=\"#EFE9FB\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><polygon points=\"340,120 280,160 300,110\" fill=\"#FBE6E3\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><polygon points=\"280,160 230,110 300,110\" fill=\"#E3EEF9\" stroke=\"#1C1B1A\" stroke-width=\"1.4\"/><circle cx=\"300\" cy=\"110\" r=\"3\" fill=\"#B42318\" stroke=\"#B42318\" stroke-width=\"1.4\"/><text data-t=\"b1\" x=\"280\" y=\"196\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b2\" x=\"296\" y=\"222\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"246\" width=\"328\" height=\"130\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"180\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f2\" x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f3\" x=\"180\" y=\"328\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f4\" x=\"180\" y=\"356\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"412\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"440\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "n1": {
+       "en": "1",
+       "hi": "1"
+      },
+      "n2": {
+       "en": "2",
+       "hi": "2"
+      },
+      "n3": {
+       "en": "3",
+       "hi": "3"
+      },
+      "n4": {
+       "en": "4",
+       "hi": "4"
+      },
+      "a1": {
+       "en": "the four angles",
+       "hi": "चारों कोण"
+      },
+      "a2": {
+       "en": "add to 360°",
+       "hi": "जुड़कर 360°"
+      },
+      "b1": {
+       "en": "four copies round a point",
+       "hi": "बिंदु के चारों ओर चार"
+      },
+      "b2": {
+       "en": "each angle used once",
+       "hi": "हर कोण एक बार"
+      },
+      "f1": {
+       "en": "take a copy, turn it 180° about a midpoint",
+       "hi": "एक प्रति लो, मध्य-बिंदु पर 180° घुमाओ"
+      },
+      "f2": {
+       "en": "the shared edge matches exactly",
+       "hi": "साझा भुजा ठीक मिल जाती है"
+      },
+      "f3": {
+       "en": "repeat at every free edge",
+       "hi": "हर खुली भुजा पर दोहराओ"
+      },
+      "f4": {
+       "en": "so any quadrilateral tiles the plane",
+       "hi": "इसलिए हर चतुर्भुज तल भर सकता है"
+      },
+      "w1": {
+       "en": "tiling · rotate · midpoint · gap",
+       "hi": "तल भरना · घुमाना · मध्य-बिंदु · खाली जगह"
+      },
+      "w2": {
+       "en": "no overlaps, no holes",
+       "hi": "न ओवरलैप, न छेद"
+      },
+      "ttl": {
+       "en": "any four sides, no gaps",
+       "hi": "कोई भी चार भुजाएँ, कोई खाली जगह नहीं"
+      }
+     },
+     "caption": {
+      "en": "Four copies fit round a point because the four angles add to 360°, and a half turn about a midpoint makes the next copy match edge to edge.",
+      "hi": "चार प्रतियाँ एक बिंदु के चारों ओर इसलिए बैठती हैं क्योंकि चारों कोणों का योग 360° है, और मध्य-बिंदु पर आधा घुमाव अगली प्रति को भुजा से भुजा मिला देता है।"
+     },
+     "alt": {
+      "en": "Two panels: on the left a quadrilateral with its four angles numbered 1 to 4; on the right four copies of it fitted round one point, each angle used once.",
+      "hi": "दो खंड: बाएँ एक चतुर्भुज जिसके चारों कोण 1 से 4 तक अंकित हैं; दाएँ उसकी चार प्रतियाँ एक बिंदु के चारों ओर, हर कोण एक बार।"
+     },
+     "notice": [
+      {
+       "en": "A tiling has no gaps and no overlaps, and the angles round any point add to 360°.",
+       "hi": "तल भरने में न खाली जगह होती है न ओवरलैप, और किसी बिंदु के चारों ओर के कोण 360° होते हैं।"
+      },
+      {
+       "en": "A half turn about the midpoint of a shared edge makes the next copy fit exactly.",
+       "hi": "साझा भुजा के मध्य-बिंदु पर आधा घुमाव अगली प्रति को ठीक बैठा देता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch12-tiling",
+     "before": {
+      "en": "Before you start, guess whether an irregular quadrilateral can tile the plane at all.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि क्या अनियम चतुर्भुज तल भर सकता है।"
+     },
+     "after": {
+      "en": "Every copy the lab placed closed up against the last one, and the four angles round each meeting point always added to 360°.",
+      "hi": "लैब ने जो भी प्रति रखी, वह पिछली से बंद मिल गई, और हर मिलने वाले बिंदु के चारों ओर के कोण हमेशा 360° हुए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Four copies of an irregular quadrilateral are fitted round a point. The angles used are 110°, 70° and 95°. Find the fourth, and say why the fit closes up.",
+      "hi": "एक अनियम चतुर्भुज की चार प्रतियाँ एक बिंदु के चारों ओर बैठाई गई हैं। लगे कोण 110°, 70° और 95° हैं। चौथा निकालो, और बताओ कि बंद क्यों हो जाता है।"
+     },
+     "steps": [
+      {
+       "en": "The four angles meeting at the point are the four angles of the quadrilateral, each used once.",
+       "hi": "बिंदु पर मिलते चार कोण वही चार कोण हैं, हर एक एक बार।"
+      },
+      {
+       "en": "The four angles of any quadrilateral add to 360°.",
+       "hi": "किसी भी चतुर्भुज के चारों कोणों का योग 360° होता है।"
+      },
+      {
+       "en": "The three given angles add to 110 + 70 + 95 = 275.",
+       "hi": "तीन दिए कोण 110 + 70 + 95 = 275 होते हैं।"
+      },
+      {
+       "en": "So the fourth is 360 − 275 = 85°, and the four fill the full turn with no gap.",
+       "hi": "इसलिए चौथा 360 − 275 = 85° है, और चारों मिलकर पूरा घुमाव बिना खाली जगह भर देते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "The fourth angle is 85°, and the four fill 360° with no gap and no overlap.",
+      "hi": "चौथा कोण 85° है, और चारों मिलकर 360° भर देते हैं, न खाली जगह न ओवरलैप।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Five copies of a quadrilateral are put round a point. Can they close up with no gap?",
+       "hi": "एक चतुर्भुज की पाँच प्रतियाँ एक बिंदु के चारों ओर रखी जाती हैं। क्या वे बिना खाली जगह बंद हो सकती हैं?"
+      },
+      "shown": [
+       {
+        "en": "Four copies use the four angles once each and fill 360°.",
+        "hi": "चार प्रतियाँ चारों कोण एक-एक बार लेकर 360° भर देती हैं।"
+       },
+       {
+        "en": "Five copies would need five angles to fill 360°, and a quadrilateral has only four, so one angle would repeat and the total would not be 360° in general.",
+        "hi": "पाँच प्रतियों को 360° भरने के लिए पाँच कोण चाहिए, और चतुर्भुज में सिर्फ़ चार हैं, इसलिए एक कोण दोहराना पड़ेगा और योग सामान्यतः 360° नहीं बनेगा।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch12-q045",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Four copies of a quadrilateral meet at one point. Three of the angles are 80°, 100° and 90°. What is the fourth?",
+        "hi": "एक चतुर्भुज की चार प्रतियाँ एक बिंदु पर मिलती हैं। तीन कोण 80°, 100° और 90° हैं। चौथा कितना है?"
+       },
+       "options": [
+        {
+         "en": "080°",
+         "hi": "080°"
+        },
+        {
+         "en": "100°",
+         "hi": "100°"
+        },
+        {
+         "en": "090°",
+         "hi": "090°"
+        },
+        {
+         "en": "180°",
+         "hi": "180°"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "the three given angles add to 270, not 280",
+         "hi": "तीनों कोण 270 होते हैं, 280 नहीं"
+        },
+        {
+         "en": "the total is 360, not 370",
+         "hi": "कुल 360 है, 370 नहीं"
+        },
+        {
+         "en": "the four angles round the point add to 360°",
+         "hi": "बिंदु के चारों ओर के कोण 360° होते हैं"
+        },
+        {
+         "en": "that is half the full turn",
+         "hi": "वह पूरे घुमाव का आधा है"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch12-q047",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Four copies of a quadrilateral meet at a point. Three angles are 100°, 80° and 100°. The fourth is",
+       "hi": "एक चतुर्भुज की चार प्रतियाँ एक बिंदु पर मिलती हैं। तीन कोण 100°, 80° और 100° हैं। चौथा है"
+      },
+      "options": [
+       {
+        "en": "100°",
+        "hi": "100°"
+       },
+       {
+        "en": "090°",
+        "hi": "090°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "080°",
+        "hi": "080°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the three given angles add to 280, not 260",
+        "hi": "तीनों कोण 280 होते हैं, 260 नहीं"
+       },
+       {
+        "en": "the total is 360, not 370",
+        "hi": "कुल 360 है, 370 नहीं"
+       },
+       {
+        "en": "that is half the full turn",
+        "hi": "वह पूरे घुमाव का आधा है"
+       },
+       {
+        "en": "360 − 280 = 80",
+        "hi": "360 − 280 = 80"
+       }
+      ]
+     },
+     "hint": {
+      "en": "The four angles round the point add to 360°, so subtract the three you have.",
+      "hi": "बिंदु के चारों ओर के कोण 360° होते हैं, इसलिए तीन को घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Only shapes with symmetry can tile the plane.",
+      "hi": "सिर्फ़ सममित आकार ही तल भर सकते हैं।"
+     },
+     "right": {
+      "en": "Any quadrilateral tiles, symmetric or not, because its four angles fill 360° and a half turn copies an edge.",
+      "hi": "हर चतुर्भुज तल भर सकता है, सममित हो या न हो, क्योंकि उसके चारों कोण 360° भरते हैं और आधा घुमाव भुजा की प्रति बनाता है।"
+     },
+     "why": {
+      "en": "A square tiles because its angles are 90°, but the same argument works for 110°, 70°, 95° and 85°, which fit round a point just as well.",
+      "hi": "वर्ग इसलिए तल भरता है कि उसके कोण 90° हैं, पर वही तर्क 110°, 70°, 95° और 85° पर भी चलता है, जो बिंदु के चारों ओर उतनी ही अच्छी तरह बैठते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A tiling has no gaps and no overlaps.",
+       "hi": "तल भरने में न खाली जगह होती है न ओवरलैप।"
+      },
+      {
+       "en": "Four copies of a quadrilateral fit round a point because the angles add to 360°.",
+       "hi": "चतुर्भुज की चार प्रतियाँ बिंदु के चारों ओर बैठती हैं क्योंकि कोणों का योग 360° है।"
+      },
+      {
+       "en": "A half turn about a midpoint makes the next copy share an edge exactly.",
+       "hi": "मध्य-बिंदु पर आधा घुमाव अगली प्रति से भुजा ठीक साझा करा देता है।"
+      },
+      {
+       "en": "Any quadrilateral tiles the plane, regular or not.",
+       "hi": "हर चतुर्भुज तल भर सकता है, नियम हो या अनियम।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Four copies fit round a point because the angles fill 360°, and a half turn about the midpoint of each shared edge keeps adding copies, so the irregular tile covers the floor with no gaps.",
+      "hi": "चार प्रतियाँ एक बिंदु के चारों ओर इसलिए बैठती हैं कि कोण 360° भरते हैं, और हर साझा भुजा के मध्य-बिंदु पर आधा घुमाव प्रतियाँ जोड़ता रहता है, इसलिए अनियम टाइल फ़र्श बिना खाली जगह भर देती है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "This chapter started with four sticks that have to close into a shape, and it ends with those same shapes covering a floor. A quadrilateral is four points in one plane joined in order with no three in a line and no side crossing; its four angles add to 360°; a parallelogram is one whose opposite sides are parallel, and three separate tests prove it; the segment joining two midpoints is parallel to the third side and half of it; the three medians meet at the centroid and cut each other 2 : 1; and because the four angles fill 360°, copies of any quadrilateral tile the plane.",
+      "hi": "यह चैप्टर चार डंडियों से शुरू हुआ जिन्हें बंद आकार बनाना है, और उन्हीं आकारों से फ़र्श भरने पर ख़त्म होता है। चतुर्भुज एक ही तल के चार बिंदु हैं जो क्रम से जुड़े हों, तीन एक रेखा पर न हों और कोई भुजा कटे नहीं; उसके चारों कोणों का योग 360° है; समांतर चतुर्भुज वह है जिसकी सम्मुख भुजाएँ समांतर हों, और तीन अलग जाँचें उसे साबित करती हैं; दो मध्य-बिंदुओं को जोड़ने वाला खंड तीसरी भुजा के समांतर और उसका आधा होता है; तीनों मध्य-रेखाएँ केन्द्रक पर मिलती हैं और एक-दूसरे को 2 : 1 में काटती हैं; और चारों कोण 360° भरते हैं, इसलिए किसी भी चतुर्भुज की प्रतियाँ तल भर देती हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch12-q048",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A tiling of the plane has",
+       "hi": "तल भरने में होता है"
+      },
+      "options": [
+       {
+        "en": "gaps but still no overlap",
+        "hi": "खाली जगह, ओवरलैप नहीं"
+       },
+       {
+        "en": "no gaps and no overlaps",
+        "hi": "न खाली जगह, न ही ओवरलैप"
+       },
+       {
+        "en": "overlaps but no gaps",
+        "hi": "ओवरलैप, खाली जगह नहीं"
+       },
+       {
+        "en": "gaps and overlaps both",
+        "hi": "दोनों, खाली जगह और ओवरलैप"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "a tiling has no gaps either",
+        "hi": "तल भरने में खाली जगह भी नहीं"
+       },
+       {
+        "en": "the copies cover everything exactly once",
+        "hi": "प्रतियाँ सब कुछ ठीक एक बार ढकती हैं"
+       },
+       {
+        "en": "a tiling has no overlaps either",
+        "hi": "तल भरने में ओवरलैप भी नहीं"
+       },
+       {
+        "en": "neither is allowed",
+        "hi": "दोनों में से कोई नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q049",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Four copies of a quadrilateral fit round one point because",
+       "hi": "चतुर्भुज की चार प्रतियाँ एक बिंदु के चारों ओर बैठती हैं क्योंकि"
+      },
+      "options": [
+       {
+        "en": "the sides are all equal",
+        "hi": "सारी भुजाएँ बराबर नहीं हैं"
+       },
+       {
+        "en": "the angles add to 360°",
+        "hi": "कोणों का योग 360° ही है"
+       },
+       {
+        "en": "the diagonals bisect",
+        "hi": "विकर्ण आधे में काटते हैं"
+       },
+       {
+        "en": "the shape has symmetry",
+        "hi": "आकार में सममिति होती है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the sides need not be equal",
+        "hi": "भुजाएँ बराबर होना ज़रूरी नहीं"
+       },
+       {
+        "en": "each angle is used once",
+        "hi": "हर कोण एक बार लगता है"
+       },
+       {
+        "en": "that is about parallelograms",
+        "hi": "वह समांतर चतुर्भुज की बात है"
+       },
+       {
+        "en": "no symmetry is needed",
+        "hi": "सममिति की ज़रूरत नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q050",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The next copy is placed by turning it",
+       "hi": "अगली प्रति रखी जाती है उसे घुमाकर"
+      },
+      "options": [
+       {
+        "en": "090° about a vertex",
+        "hi": "शीर्ष पर 090° घुमाव"
+       },
+       {
+        "en": "360° about a midpoint",
+        "hi": "मध्य-बिंदु पर 360°"
+       },
+       {
+        "en": "270° about a vertex",
+        "hi": "शीर्ष पर 270° घुमाव"
+       },
+       {
+        "en": "180° about a midpoint",
+        "hi": "मध्य-बिंदु पर 180°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the turn is about a midpoint",
+        "hi": "घुमाव मध्य-बिंदु पर है"
+       },
+       {
+        "en": "a full turn changes nothing",
+        "hi": "पूरा घुमाव कुछ नहीं बदलता"
+       },
+       {
+        "en": "the turn is about a midpoint",
+        "hi": "घुमाव मध्य-बिंदु पर है"
+       },
+       {
+        "en": "a half turn makes the edge match",
+        "hi": "आधा घुमाव भुजा मिला देता है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q051",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three angles round a meeting point are 110°, 70° and 95°. The fourth is",
+       "hi": "मिलने के बिंदु पर तीन कोण 110°, 70° और 95° हैं। चौथा है"
+      },
+      "options": [
+       {
+        "en": "085°",
+        "hi": "085°"
+       },
+       {
+        "en": "095°",
+        "hi": "095°"
+       },
+       {
+        "en": "105°",
+        "hi": "105°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "360 − 275 = 85",
+        "hi": "360 − 275 = 85"
+       },
+       {
+        "en": "the three add to 275, not 265",
+        "hi": "तीनों का योग 275 है, 265 नहीं"
+       },
+       {
+        "en": "the total is 360, not 380",
+        "hi": "कुल 360 है, 380 नहीं"
+       },
+       {
+        "en": "that is half the full turn",
+        "hi": "वह पूरे घुमाव का आधा है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q052",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which quadrilaterals tile the plane?",
+       "hi": "कौन-से चतुर्भुज तल भर सकते हैं?"
+      },
+      "options": [
+       {
+        "en": "Only the squares",
+        "hi": "सिर्फ़ वर्ग ही"
+       },
+       {
+        "en": "Only parallelograms",
+        "hi": "सिर्फ़ समांतर ही"
+       },
+       {
+        "en": "Every quadrilateral",
+        "hi": "हर चतुर्भुज ही"
+       },
+       {
+        "en": "Only symmetric ones",
+        "hi": "सिर्फ़ सममित ही"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "many others tile as well",
+        "hi": "और भी बहुत भर सकते हैं"
+       },
+       {
+        "en": "irregular ones tile too",
+        "hi": "अनियम भी भर सकते हैं"
+       },
+       {
+        "en": "the angle sum is all it takes",
+        "hi": "कोणों का योग ही काफ़ी है"
+       },
+       {
+        "en": "no symmetry is needed",
+        "hi": "सममिति की ज़रूरत नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q053",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A half turn about the midpoint of a shared edge sends",
+       "hi": "साझा भुजा के मध्य-बिंदु पर आधा घुमाव भेजता है"
+      },
+      "options": [
+       {
+        "en": "the edge to a brand new line",
+        "hi": "भुजा एक नई रेखा पर ही"
+       },
+       {
+        "en": "the shape right off the plane",
+        "hi": "आकार तल से बाहर ही चला"
+       },
+       {
+        "en": "one endpoint to the other end",
+        "hi": "एक सिरा दूसरे सिरे पर ही"
+       },
+       {
+        "en": "the midpoint on to a vertex",
+        "hi": "मध्य-बिंदु शीर्ष पर ही है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "the edge stays where it is",
+        "hi": "भुजा वहीं रहती है"
+       },
+       {
+        "en": "the copy stays in the plane",
+        "hi": "प्रति तल में ही रहती है"
+       },
+       {
+        "en": "so the two copies share that edge",
+        "hi": "इसलिए दोनों प्रतियाँ वह भुजा साझा करती हैं"
+       },
+       {
+        "en": "the midpoint stays fixed",
+        "hi": "मध्य-बिंदु वहीं रहता है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q054",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Any quadrilateral tiles the plane.",
+       "hi": "कोई भी चतुर्भुज तल भर सकता है।"
+      },
+      "reason": {
+       "en": "Its four angles fill 360° round a point, and a half turn about a midpoint matches the next copy to the shared edge.",
+       "hi": "उसके चारों कोण किसी बिंदु के चारों ओर 360° भरते हैं, और मध्य-बिंदु पर आधा घुमाव अगली प्रति को साझा भुजा से मिला देता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Those two facts give a procedure that keeps going.",
+        "hi": "सही। ये दो बातें ऐसा तरीक़ा देती हैं जो चलता रहता है।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch12-q055",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A tiling may leave small gaps as long as the copies do not overlap.",
+       "hi": "तल भरने में छोटी खाली जगहें रह सकती हैं जब तक प्रतियाँ ओवरलैप न हों।"
+      },
+      "reason": {
+       "en": "A tiling must cover every point of the plane exactly once.",
+       "hi": "तल भरने में तल का हर बिंदु ठीक एक बार ढका होना चाहिए।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: a gap is a point not covered, so it is not a tiling.",
+        "hi": "अभिकथन गलत है: खाली जगह वह बिंदु है जो ढका नहीं, इसलिए वह तल भरना नहीं है।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c09-mat-emh2-ch12-q056",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A quadrilateral has three angles 85°, 95° and 100°. The fourth angle is called x.",
+     "hi": "एक चतुर्भुज के तीन कोण 85°, 95° और 100° हैं। चौथे कोण को x कहा गया है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What do the four angles add to?",
+       "hi": "चारों कोणों का योग कितना होता है?"
+      },
+      "options": [
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "270°",
+        "hi": "270°"
+       },
+       {
+        "en": "540°",
+        "hi": "540°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "two triangles give 180° + 180°",
+        "hi": "दो त्रिभुज 180° + 180° देते हैं"
+       },
+       {
+        "en": "one triangle only",
+        "hi": "सिर्फ़ एक त्रिभुज"
+       },
+       {
+        "en": "three right angles",
+        "hi": "तीन समकोण"
+       },
+       {
+        "en": "that is the pentagon",
+        "hi": "वह पंचभुज है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is x?",
+       "hi": "x कितना है?"
+      },
+      "options": [
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "80°",
+        "hi": "80°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the three are added wrongly",
+        "hi": "तीनों ग़लत जुड़े"
+       },
+       {
+        "en": "a right angle is assumed",
+        "hi": "समकोण मान लिया"
+       },
+       {
+        "en": "one angle is halved",
+        "hi": "एक कोण आधा कर दिया"
+       },
+       {
+        "en": "360 - 280 = 80",
+        "hi": "360 - 280 = 80"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If the other three angles were each 95°, what would x be?",
+       "hi": "अगर बाक़ी तीन कोण हर एक 95° होते, तो x कितना होता?"
+      },
+      "options": [
+       {
+        "en": "70°",
+        "hi": "70°"
+       },
+       {
+        "en": "75°",
+        "hi": "75°"
+       },
+       {
+        "en": "80°",
+        "hi": "80°"
+       },
+       {
+        "en": "85°",
+        "hi": "85°"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "285 is taken as 290",
+        "hi": "285 को 290 लिया"
+       },
+       {
+        "en": "360 - 285 = 75",
+        "hi": "360 - 285 = 75"
+       },
+       {
+        "en": "285 is taken as 280",
+        "hi": "285 को 280 लिया"
+       },
+       {
+        "en": "the subtraction is reversed",
+        "hi": "घटाव उलटा हुआ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q057",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The four exterior angles of a quadrilateral, one at each vertex, add to",
+     "hi": "चतुर्भुज के चारों बहिष्कोण, हर शीर्ष पर एक, जुड़कर कितने होते हैं"
+    },
+    "options": [
+     {
+      "en": "180°",
+      "hi": "180°"
+     },
+     {
+      "en": "360°",
+      "hi": "360°"
+     },
+     {
+      "en": "540°",
+      "hi": "540°"
+     },
+     {
+      "en": "720°",
+      "hi": "720°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "that is one straight angle",
+      "hi": "वह एक ऋजु कोण है"
+     },
+     {
+      "en": "the same as the interior sum",
+      "hi": "अंतःकोणों के योग के बराबर"
+     },
+     {
+      "en": "that is a pentagon's interior sum",
+      "hi": "वह पंचभुज का अंतःयोग है"
+     },
+     {
+      "en": "two turns are counted twice",
+      "hi": "दो चक्कर दो बार गिने"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q058",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The angles of a quadrilateral add to 360°.",
+     "hi": "चतुर्भुज के कोणों का योग 360° होता है।"
+    },
+    "reason": {
+     "en": "A diagonal cuts it into two triangles, and each triangle gives 180°.",
+     "hi": "एक विकर्ण उसे दो त्रिभुजों में काटता है, और हर त्रिभुज 180° देता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct. 180° + 180° = 360°, and the diagonal is what makes it work.",
+      "hi": "सही। 180° + 180° = 360°, और विकर्ण ही यह कराता है।"
+     },
+     {
+      "en": "The reason does explain the assertion, so this is not the answer.",
+      "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+     },
+     {
+      "en": "Both statements are true, but the reason is a restatement.",
+      "hi": "दोनों कथन सच हैं, पर कारण दोहराव है।"
+     },
+     {
+      "en": "The assertion is true here, not false.",
+      "hi": "यहाँ अभिकथन सच है, झूठा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q059",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "In parallelogram ABCD, angle A is 70°.",
+     "hi": "समांतर चतुर्भुज ABCD में कोण A 70° है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is angle C?",
+       "hi": "कोण C कितना है?"
+      },
+      "options": [
+       {
+        "en": "110 degrees",
+        "hi": "110 अंश"
+       },
+       {
+        "en": "35 degrees",
+        "hi": "35 अंश"
+       },
+       {
+        "en": "140 degrees",
+        "hi": "140 अंश"
+       },
+       {
+        "en": "70 degrees",
+        "hi": "70 अंश"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is the angle next to A",
+        "hi": "वह A के बग़ल का कोण है"
+       },
+       {
+        "en": "the angle is halved",
+        "hi": "कोण आधा कर दिया"
+       },
+       {
+        "en": "the angle is doubled",
+        "hi": "कोण दोगुना कर दिया"
+       },
+       {
+        "en": "opposite angles are equal",
+        "hi": "सम्मुख कोण बराबर हैं"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is angle B?",
+       "hi": "कोण B कितना है?"
+      },
+      "options": [
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "100°",
+        "hi": "100°"
+       },
+       {
+        "en": "130°",
+        "hi": "130°"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "180 - 70 = 110",
+        "hi": "180 - 70 = 110"
+       },
+       {
+        "en": "ten extra is added",
+        "hi": "दस ज़्यादा जोड़ दिए"
+       },
+       {
+        "en": "ten is lost",
+        "hi": "दस कम हो गए"
+       },
+       {
+        "en": "the supplement is doubled",
+        "hi": "संपूरक दोगुना कर दिया"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What do all four angles of ABCD add to?",
+       "hi": "ABCD के चारों कोणों का योग कितना होता है?"
+      },
+      "options": [
+       {
+        "en": "340°",
+        "hi": "340°"
+       },
+       {
+        "en": "380°",
+        "hi": "380°"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "400°",
+        "hi": "400°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "twenty is lost",
+        "hi": "बीस कम हो गए"
+       },
+       {
+        "en": "twenty extra is added",
+        "hi": "बीस ज़्यादा जोड़ दिए"
+       },
+       {
+        "en": "one full turn in all",
+        "hi": "सब मिलाकर एक पूरा चक्कर"
+       },
+       {
+        "en": "two angles are counted twice",
+        "hi": "दो कोण दो बार गिने"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q060",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "The diagonals of a parallelogram",
+     "hi": "समांतर चतुर्भुज के विकर्ण"
+    },
+    "options": [
+     {
+      "en": "are always equal",
+      "hi": "हमेशा बराबर होते हैं"
+     },
+     {
+      "en": "cut at right angles",
+      "hi": "समकोण पर काटते हैं"
+     },
+     {
+      "en": "bisect each other",
+      "hi": "परस्पर समद्विभाजित"
+     },
+     {
+      "en": "never meet inside",
+      "hi": "अंदर कभी नहीं मिलते"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "that is a rectangle only",
+      "hi": "वह सिर्फ़ आयत में है"
+     },
+     {
+      "en": "that is a rhombus only",
+      "hi": "वह सिर्फ़ समचतुर्भुज में है"
+     },
+     {
+      "en": "each diagonal is cut in half",
+      "hi": "हर विकर्ण आधा कटता है"
+     },
+     {
+      "en": "they always meet inside",
+      "hi": "वे अंदर हमेशा मिलते हैं"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q061",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "In a parallelogram one angle is 65°. Write the other three angles and say which property you used for each.",
+     "hi": "समांतर चतुर्भुज का एक कोण 65° है। बाक़ी तीन कोण लिखो और बताओ हर एक के लिए कौन-सा गुण लगाया।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The opposite angle is also 65°, because opposite angles of a parallelogram are equal. The other two are 180° - 65° = 115° each, because angles next to each other add to 180°.",
+     "hi": "सम्मुख कोण भी 65° है, क्योंकि समांतर चतुर्भुज के सम्मुख कोण बराबर होते हैं। बाक़ी दो 180° - 65° = 115° हैं, क्योंकि बग़ल के कोण 180° तक जुड़ते हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Writes 65°, 115°, 115°.",
+      "hi": "65°, 115°, 115° लिखता है।"
+     },
+     {
+      "en": "Names both properties, opposite angles and angles on a transversal.",
+      "hi": "दोनों गुण बताता है, सम्मुख कोण और तिर्यक के कोण।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q062",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "In triangle ABC, D is the midpoint of AB and E is the midpoint of AC. DE is 4 cm.",
+     "hi": "त्रिभुज ABC में, D भुजा AB का मध्य-बिंदु है और E भुजा AC का मध्य-बिंदु। DE 4 सेमी है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is BC?",
+       "hi": "BC कितना है?"
+      },
+      "options": [
+       {
+        "en": "8 cm",
+        "hi": "8 सेमी"
+       },
+       {
+        "en": "4 cm",
+        "hi": "4 सेमी"
+       },
+       {
+        "en": "2 cm",
+        "hi": "2 सेमी"
+       },
+       {
+        "en": "6 cm",
+        "hi": "6 सेमी"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "BC is twice DE",
+        "hi": "BC, DE का दोगुना है"
+       },
+       {
+        "en": "DE and BC are taken equal",
+        "hi": "DE और BC बराबर माने"
+       },
+       {
+        "en": "the relation is halved",
+        "hi": "संबंध आधा कर दिया"
+       },
+       {
+        "en": "4 and 2 are added",
+        "hi": "4 और 2 जोड़ दिए"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How is DE related to BC?",
+       "hi": "DE का BC से क्या संबंध है?"
+      },
+      "options": [
+       {
+        "en": "the same length",
+        "hi": "उसी लंबाई की"
+       },
+       {
+        "en": "at right angles",
+        "hi": "समकोण पर ही"
+       },
+       {
+        "en": "at 45 degrees",
+        "hi": "45 अंश पर ही"
+       },
+       {
+        "en": "parallel to it",
+        "hi": "उसके समांतर"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the lengths differ by half",
+        "hi": "लंबाई में आधा फ़र्क़ है"
+       },
+       {
+        "en": "nothing forces that",
+        "hi": "ऐसा कुछ ज़रूरी नहीं"
+       },
+       {
+        "en": "the angle is fixed",
+        "hi": "कोण तय नहीं है"
+       },
+       {
+        "en": "the theorem says so",
+        "hi": "प्रमेय यही कहती है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "If BC were 9.0 cm, what would DE be?",
+       "hi": "अगर BC 9.0 सेमी होता, तो DE कितना होता?"
+      },
+      "options": [
+       {
+        "en": "9.0 cm",
+        "hi": "9.0 सेमी"
+       },
+       {
+        "en": "4.5 cm",
+        "hi": "4.5 सेमी"
+       },
+       {
+        "en": "3.0 cm",
+        "hi": "3.0 सेमी"
+       },
+       {
+        "en": "7.0 cm",
+        "hi": "7.0 सेमी"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the two are taken equal",
+        "hi": "दोनों बराबर मान लिए"
+       },
+       {
+        "en": "9.0 / 2 = 4.5",
+        "hi": "9.0 / 2 = 4.5"
+       },
+       {
+        "en": "the relation is halved twice",
+        "hi": "संबंध दो बार आधा किया"
+       },
+       {
+        "en": "2.0 is subtracted",
+        "hi": "2.0 घटा दिया"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "D and E are midpoints of two sides of a triangle and DE is 6 cm. The third side is",
+     "hi": "किसी त्रिभुज की दो भुजाओं के मध्य-बिंदु D और E हैं और DE 6 सेमी है। तीसरी भुजा है"
+    },
+    "options": [
+     {
+      "en": "11 cm",
+      "hi": "11 सेमी"
+     },
+     {
+      "en": "12 cm",
+      "hi": "12 सेमी"
+     },
+     {
+      "en": "13 cm",
+      "hi": "13 सेमी"
+     },
+     {
+      "en": "14 cm",
+      "hi": "14 सेमी"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "the half is one short",
+      "hi": "आधा एक कम है"
+     },
+     {
+      "en": "twice 6 is 12",
+      "hi": "6 का दोगुना 12"
+     },
+     {
+      "en": "one extra is added",
+      "hi": "एक ज़्यादा जोड़ दिया"
+     },
+     {
+      "en": "6 is doubled and 2 added",
+      "hi": "6 का दोगुना कर 2 जोड़े"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q064",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The segment joining the midpoints of two sides of a triangle is half the third side.",
+     "hi": "त्रिभुज की दो भुजाओं के मध्य-बिंदुओं को जोड़ने वाला खंड तीसरी भुजा का आधा होता है।"
+    },
+    "reason": {
+     "en": "It is parallel to the third side and its length is fixed by the midpoint theorem.",
+     "hi": "वह तीसरी भुजा के समांतर है और उसकी लंबाई मध्य-बिंदु प्रमेय तय करती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct. Parallel and half is exactly what the theorem gives.",
+      "hi": "सही। समांतर और आधा, प्रमेय यही देती है।"
+     },
+     {
+      "en": "The reason does explain the assertion, so this is not the answer.",
+      "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+     },
+     {
+      "en": "Both statements are true, but the reason only restates the assertion.",
+      "hi": "दोनों कथन सच हैं, पर कारण अभिकथन दोहराता है।"
+     },
+     {
+      "en": "The assertion is true here, not false.",
+      "hi": "यहाँ अभिकथन सच है, झूठा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q065",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "State the midpoint theorem and use it to find the third side when the segment joining the two midpoints is 7 cm.",
+     "hi": "मध्य-बिंदु प्रमेय लिखो और उससे तीसरी भुजा निकालो जब दो मध्य-बिंदुओं को जोड़ने वाला खंड 7 सेमी है।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "The segment joining the midpoints of two sides of a triangle is parallel to the third side and half of it. So the third side is 2 × 7 = 14 cm.",
+     "hi": "त्रिभुज की दो भुजाओं के मध्य-बिंदुओं को जोड़ने वाला खंड तीसरी भुजा के समांतर और उसका आधा होता है। इसलिए तीसरी भुजा 2 × 7 = 14 सेमी है।"
+    },
+    "rubric": [
+     {
+      "en": "States parallel and half.",
+      "hi": "समांतर और आधा, दोनों कहता है।"
+     },
+     {
+      "en": "Gets 14 cm.",
+      "hi": "14 सेमी निकालता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q066",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A rhombus has diagonals 6 cm and 8 cm. They cut each other at right angles.",
+     "hi": "एक समचतुर्भुज के विकर्ण 6 सेमी और 8 सेमी हैं। वे एक दूसरे को समकोण पर काटते हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the side of the rhombus?",
+       "hi": "समचतुर्भुज की भुजा कितनी है?"
+      },
+      "options": [
+       {
+        "en": "7 cm",
+        "hi": "7 सेमी"
+       },
+       {
+        "en": "14 cm",
+        "hi": "14 सेमी"
+       },
+       {
+        "en": "10 cm",
+        "hi": "10 सेमी"
+       },
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the diagonals are added",
+        "hi": "विकर्ण जोड़ दिए"
+       },
+       {
+        "en": "both diagonals are added",
+        "hi": "दोनों विकर्ण जोड़ दिए"
+       },
+       {
+        "en": "the hypotenuse is doubled",
+        "hi": "कर्ण दोगुना कर दिया"
+       },
+       {
+        "en": "3-4-5, since 3² + 4² = 25",
+        "hi": "3-4-5, क्योंकि 3² + 4² = 25"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "At what angle do the diagonals meet?",
+       "hi": "विकर्ण किस कोण पर मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "a right angle",
+        "hi": "एक समकोण पर ही"
+       },
+       {
+        "en": "one half turn",
+        "hi": "एक आधा चक्कर"
+       },
+       {
+        "en": "one full turn",
+        "hi": "एक पूरा चक्कर"
+       },
+       {
+        "en": "one third turn",
+        "hi": "एक तिहाई चक्कर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "a rhombus has this property",
+        "hi": "समचतुर्भुज में यह गुण है"
+       },
+       {
+        "en": "the diagonals are not equal",
+        "hi": "विकर्ण बराबर नहीं हैं"
+       },
+       {
+        "en": "nothing fixes a full turn",
+        "hi": "पूरा चक्कर तय नहीं है"
+       },
+       {
+        "en": "nothing fixes a third",
+        "hi": "तिहाई तय नहीं है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is its perimeter?",
+       "hi": "उसका परिमाप कितना है?"
+      },
+      "options": [
+       {
+        "en": "24 cm",
+        "hi": "24 सेमी"
+       },
+       {
+        "en": "28 cm",
+        "hi": "28 सेमी"
+       },
+       {
+        "en": "20 cm",
+        "hi": "20 सेमी"
+       },
+       {
+        "en": "40 cm",
+        "hi": "40 सेमी"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "the sides are 6",
+        "hi": "भुजाएँ 6 ले लीं"
+       },
+       {
+        "en": "the sides are 7",
+        "hi": "भुजाएँ 7 ले लीं"
+       },
+       {
+        "en": "4 × 5 = 20",
+        "hi": "4 × 5 = 20"
+       },
+       {
+        "en": "the side is doubled",
+        "hi": "भुजा दोगुनी कर दी"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q067",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A quadrilateral with all four sides equal and one right angle is a",
+     "hi": "वह चतुर्भुज जिसकी चारों भुजाएँ बराबर हों और एक कोण समकोण हो, वह है"
+    },
+    "options": [
+     {
+      "en": "It must be a rhombus.",
+      "hi": "यह समचतुर्भुज होगा।"
+     },
+     {
+      "en": "It must be a kite.",
+      "hi": "यह पतंग ही होगी।"
+     },
+     {
+      "en": "It must be a square.",
+      "hi": "यह वर्ग ही होगा।"
+     },
+     {
+      "en": "It must be a trapezium.",
+      "hi": "यह समलंब ही होगा।"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "a rhombus need not have one",
+      "hi": "समचतुर्भुज में यह ज़रूरी नहीं"
+     },
+     {
+      "en": "a kite has two pairs only",
+      "hi": "पतंग में सिर्फ़ दो जोड़े हैं"
+     },
+     {
+      "en": "equal sides and a right angle force it",
+      "hi": "बराबर भुजाएँ और समकोण इसे तय करते हैं"
+     },
+     {
+      "en": "one pair parallel is not enough",
+      "hi": "एक जोड़ा समांतर काफ़ी नहीं"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q068",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Explain why every square is a rhombus but not every rhombus is a square.",
+     "hi": "समझाओ कि हर वर्ग समचतुर्भुज है पर हर समचतुर्भुज वर्ग नहीं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "A square has all four sides equal, which is all a rhombus needs. A rhombus need not have a right angle, so it can fail the square's extra condition.",
+     "hi": "वर्ग की चारों भुजाएँ बराबर होती हैं, और समचतुर्भुज को इतना ही चाहिए। समचतुर्भुज में समकोण ज़रूरी नहीं, इसलिए वह वर्ग की अतिरिक्त शर्त पर खरा नहीं उतरता।"
+    },
+    "rubric": [
+     {
+      "en": "Says a square has four equal sides.",
+      "hi": "कहता है वर्ग की चारों भुजाएँ बराबर हैं।"
+     },
+     {
+      "en": "Gives a rhombus without a right angle.",
+      "hi": "बिना समकोण वाला समचतुर्भुज देता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q069",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Four copies of one quadrilateral are placed round a single point, one copy at each corner.",
+     "hi": "एक ही चतुर्भुज की चार प्रतियाँ एक बिंदु के चारों ओर रखी जाती हैं, हर कोने पर एक प्रतिया।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "Why do the four corners fit with no gap?",
+       "hi": "चारों कोने बिना खाली जगह क्यों बैठते हैं?"
+      },
+      "options": [
+       {
+        "en": "their angles add to 360°",
+        "hi": "उनके कोण 360° तक जुड़ते हैं"
+       },
+       {
+        "en": "their sides are equal",
+        "hi": "उनकी भुजाएँ बराबर हैं"
+       },
+       {
+        "en": "their angles add to 180°",
+        "hi": "उनके कोण 180° तक जुड़ते हैं"
+       },
+       {
+        "en": "their angles add to 540°",
+        "hi": "उनके कोण 540° तक जुड़ते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "four angles fill one turn",
+        "hi": "चार कोण एक चक्कर भरते हैं"
+       },
+       {
+        "en": "equal sides are not needed",
+        "hi": "बराबर भुजाएँ ज़रूरी नहीं"
+       },
+       {
+        "en": "that would leave a half turn",
+        "hi": "तब आधा चक्कर बचता"
+       },
+       {
+        "en": "that is too much for a point",
+        "hi": "वह एक बिंदु के लिए ज़्यादा है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many copies meet at that point?",
+       "hi": "उस बिंदु पर कितनी प्रतियाँ मिलती हैं?"
+      },
+      "options": [
+       {
+        "en": "two copies",
+        "hi": "दो प्रतियाँ"
+       },
+       {
+        "en": "three copies",
+        "hi": "तीन प्रतियाँ"
+       },
+       {
+        "en": "six copies",
+        "hi": "छह प्रतियाँ"
+       },
+       {
+        "en": "four copies",
+        "hi": "चार प्रतियाँ"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "a half turn only",
+        "hi": "सिर्फ़ आधा चक्कर"
+       },
+       {
+        "en": "that leaves a gap",
+        "hi": "तब खाली जगह बचती"
+       },
+       {
+        "en": "six is for triangles",
+        "hi": "छह त्रिभुजों के लिए है"
+       },
+       {
+        "en": "one per corner of the tile",
+        "hi": "टाइल के हर कोने पर एक"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What move takes a copy onto the tile beside it?",
+       "hi": "कौन-सी चाल प्रतिया को बग़ल की टाइल पर ले जाती है?"
+      },
+      "options": [
+       {
+        "en": "a quarter turn at a corner",
+        "hi": "किसी कोने पर चौथाई घुमाव"
+       },
+       {
+        "en": "a half turn at a midpoint",
+        "hi": "मध्य-बिंदु पर आधा घुमाव"
+       },
+       {
+        "en": "a slide with no turn at all",
+        "hi": "बिना घुमाव बिलकुल सरकाव"
+       },
+       {
+        "en": "a full turn at a corner",
+        "hi": "किसी कोने पर पूरा घुमाव"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "a corner does not match",
+        "hi": "कोना मेल नहीं खाता"
+       },
+       {
+        "en": "the shared edge matches",
+        "hi": "साझा भुजा मिल जाती है"
+       },
+       {
+        "en": "the copy would be reversed",
+        "hi": "प्रतिया उलटी हो जाती"
+       },
+       {
+        "en": "that is no move at all",
+        "hi": "वह कोई चाल नहीं"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q070",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Any quadrilateral tiles the plane because its four angles add to",
+     "hi": "कोई भी चतुर्भुज तल को भर देता है क्योंकि उसके चारों कोण जुड़कर होते हैं"
+    },
+    "options": [
+     {
+      "en": "180°",
+      "hi": "180°"
+     },
+     {
+      "en": "360°",
+      "hi": "360°"
+     },
+     {
+      "en": "270°",
+      "hi": "270°"
+     },
+     {
+      "en": "540°",
+      "hi": "540°"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "that is half a turn",
+      "hi": "वह आधा चक्कर है"
+     },
+     {
+      "en": "one full turn at each point",
+      "hi": "हर बिंदु पर एक पूरा चक्कर"
+     },
+     {
+      "en": "that leaves a quarter turn",
+      "hi": "तब चौथाई चक्कर बचता"
+     },
+     {
+      "en": "that is more than a turn",
+      "hi": "वह एक चक्कर से ज़्यादा है"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q071",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "In a parallelogram, opposite angles are",
+     "hi": "समांतर चतुर्भुज में सम्मुख कोण होते हैं"
+    },
+    "options": [
+     {
+      "en": "They are supplementary.",
+      "hi": "वे संपूरक कोण होते हैं।"
+     },
+     {
+      "en": "They are both right angles.",
+      "hi": "वे दोनों समकोण ही होते हैं।"
+     },
+     {
+      "en": "They are in ratio 1 to 3.",
+      "hi": "वे 1 से 3 के अनुपात में हैं।"
+     },
+     {
+      "en": "They are equal in size.",
+      "hi": "वे आकार में बराबर ही हैं।"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "that is the pair next door",
+      "hi": "वह बग़ल का जोड़ा है"
+     },
+     {
+      "en": "only a rectangle has that",
+      "hi": "वह सिर्फ़ आयत में है"
+     },
+     {
+      "en": "no fixed ratio exists",
+      "hi": "कोई तय अनुपात नहीं"
+     },
+     {
+      "en": "both sit on the same transversal",
+      "hi": "दोनों एक ही तिर्यक पर बैठते हैं"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q072",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Every rhombus is a parallelogram.",
+     "hi": "हर समचतुर्भुज एक समांतर चतुर्भुज है।"
+    },
+    "reason": {
+     "en": "A rhombus has both pairs of opposite sides parallel.",
+     "hi": "समचतुर्भुज की दोनों सम्मुख भुजाओं के जोड़े समांतर होते हैं।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct. Both pairs parallel is what makes it a parallelogram.",
+      "hi": "सही। दोनों जोड़े समांतर होने से वह समांतर चतुर्भुज है।"
+     },
+     {
+      "en": "The reason does explain the assertion, so this is not the answer.",
+      "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+     },
+     {
+      "en": "Both statements are true, but the reason is unrelated.",
+      "hi": "दोनों कथन सच हैं, पर कारण असंबंधित है।"
+     },
+     {
+      "en": "The assertion is true here, not false.",
+      "hi": "यहाँ अभिकथन सच है, झूठा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q073",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A paving tile is a quadrilateral with three angles of 90°. What is the fourth angle?",
+     "hi": "एक फ़र्श की टाइल चतुर्भुज है जिसके तीन कोण 90° हैं। चौथा कोण कितना है?"
+    },
+    "options": [
+     {
+      "en": "90°",
+      "hi": "90°"
+     },
+     {
+      "en": "80°",
+      "hi": "80°"
+     },
+     {
+      "en": "95°",
+      "hi": "95°"
+     },
+     {
+      "en": "75°",
+      "hi": "75°"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "360 - 270 = 90",
+      "hi": "360 - 270 = 90"
+     },
+     {
+      "en": "270 is taken as 280",
+      "hi": "270 को 280 लिया"
+     },
+     {
+      "en": "the subtraction is one off",
+      "hi": "घटाव एक से चूक गया"
+     },
+     {
+      "en": "270 is taken as 285",
+      "hi": "270 को 285 लिया"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q074",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "The angles of a quadrilateral are 3x, 4x, 5x and 6x. Find x and the largest angle.",
+     "hi": "चतुर्भुज के कोण 3x, 4x, 5x और 6x हैं। x और सबसे बड़ा कोण निकालो।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "3x + 4x + 5x + 6x = 18x = 360°, so x = 20°. The largest angle is 6x = 120°.",
+     "hi": "3x + 4x + 5x + 6x = 18x = 360°, इसलिए x = 20°। सबसे बड़ा कोण 6x = 120° है।"
+    },
+    "rubric": [
+     {
+      "en": "Forms 18x = 360 and gets x = 20°.",
+      "hi": "18x = 360 बनाकर x = 20° निकालता है।"
+     },
+     {
+      "en": "Gets 120° for the largest angle.",
+      "hi": "सबसे बड़े कोण के लिए 120° निकालता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch12-q075",
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Prove that the angles of a quadrilateral add to 360°, then find the four angles of a quadrilateral whose angles are in the ratio 1 : 2 : 3 : 4.",
+     "hi": "सिद्ध करो कि चतुर्भुज के कोणों का योग 360° होता है, फिर उस चतुर्भुज के चारों कोण निकालो जिनका अनुपात 1 : 2 : 3 : 4 है।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Draw diagonal AC, which splits ABCD into triangles ABC and ACD. The angles of ABC add to 180° and so do those of ACD. Adding the two sums counts the four angles of ABCD exactly once, so they add to 360°. For the ratio, let the angles be x, 2x, 3x and 4x. Then 10x = 360°, so x = 36° and the angles are 36°, 72°, 108° and 144°.",
+     "hi": "विकर्ण AC खींचो, जो ABCD को त्रिभुज ABC और ACD में बाँटता है। ABC के कोण 180° तक जुड़ते हैं और ACD के भी। दोनों योग जोड़ने पर ABCD के चारों कोण ठीक एक-एक बार गिने जाते हैं, इसलिए वे 360° तक जुड़ते हैं। अनुपात के लिए कोण x, 2x, 3x और 4x मानो। तब 10x = 360°, इसलिए x = 36° और कोण 36°, 72°, 108° और 144° हैं।"
+    },
+    "rubric": [
+     {
+      "en": "Draws a diagonal and uses two triangles.",
+      "hi": "विकर्ण खींचकर दो त्रिभुज लेता है।"
+     },
+     {
+      "en": "Adds 180° + 180° = 360° with the reason.",
+      "hi": "कारण के साथ 180° + 180° = 360° जोड़ता है।"
+     },
+     {
+      "en": "Forms 10x = 360° and gets x = 36°.",
+      "hi": "10x = 360° बनाकर x = 36° निकालता है।"
+     },
+     {
+      "en": "Lists all four angles 36°, 72°, 108°, 144°.",
+      "hi": "चारों कोण 36°, 72°, 108°, 144° लिखता है।"
+     },
+     {
+      "en": "Checks the four add back to 360°.",
+      "hi": "जाँचता है कि चारों मिलकर 360° देते हैं।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh204"
+ },
+ "minutes": 69
+}

@@ -94,12 +94,12 @@
      "options": [
       {
        "id": "no",
-       "en": "No, two rectangles are missing",
-       "hi": "नहीं, दो आयत छूट गए"
+       "en": "No, rectangles are missing",
+       "hi": "नहीं, आयत छूट गए"
       },
       {
        "id": "yes",
-       "en": "Yes, square each part",
+       "en": "Yes, square each part of it",
        "hi": "हाँ, हर भाग का वर्ग कर दो"
       }
      ],
@@ -130,21 +130,21 @@
         "hi": "(a + b)² से 103² कितना है?"
        },
        "options": [
-        "10609",
         "10009",
+        "10609",
         "10600"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "(100 + 3)² = 10000 + 600 + 9 = 10609.",
         "hi": "(100 + 3)² = 10000 + 600 + 9 = 10609।"
        },
        "wrong": [
-        "",
         {
          "en": "That leaves out 2ab = 2 × 100 × 3 = 600.",
          "hi": "इसमें 2ab = 2 × 100 × 3 = 600 छूट गया।"
         },
+        "",
         {
          "en": "That leaves out b² = 9.",
          "hi": "इसमें b² = 9 छूट गया।"
@@ -153,29 +153,29 @@
       },
       {
        "q": {
-        "en": "Which is (a − b)²?",
-        "hi": "(a − b)² कौन-सा है?"
+        "en": "Which is (a − b)² written out as a sum of terms?",
+        "hi": "(a − b)² को पदों के योग के रूप में लिखने पर क्या मिलता है?"
        },
        "options": [
-        "a² − 2ab + b²",
-        "a² − b²",
-        "a² + b²"
+        "(a − b)(a − b)",
+        "(a − b)² only",
+        "a² − 2ab + b²"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "Take away two a × b strips; the corner b² was taken twice, so add it back once.",
         "hi": "दो a × b पट्टियाँ हटाओ; कोने का b² दो बार हट गया, इसलिए उसे एक बार वापस जोड़ो।"
        },
        "wrong": [
-        "",
         {
-         "en": "a² − b² is (a + b)(a − b), a different product.",
-         "hi": "a² − b² तो (a + b)(a − b) है, अलग गुणनफल।"
+         "en": "That is the square written as a product, not written out as a sum.",
+         "hi": "वह वर्ग गुणनफल के रूप में है, योग के रूप में खुला नहीं।"
         },
         {
-         "en": "The middle term −2ab cannot be dropped.",
-         "hi": "बीच का पद −2ab छोड़ा नहीं जा सकता।"
-        }
+         "en": "That is the factored form again, not a sum of terms.",
+         "hi": "वह फिर गुणनखंड रूप है, पदों का योग नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -214,17 +214,17 @@
       {
        "id": "cancel",
        "en": "They cancel out",
-       "hi": "वे कट जाते हैं"
+       "hi": "वे सब कट जाते हैं"
       },
       {
        "id": "double",
-       "en": "They double to 8x",
-       "hi": "वे दुगुने होकर 8x बनते हैं"
+       "en": "They double up",
+       "hi": "वे दुगुने होते हैं"
       },
       {
        "id": "stay",
-       "en": "One 4x stays",
-       "hi": "एक 4x बचता है"
+       "en": "One 4x term stays",
+       "hi": "एक 4x पद बचता है"
       }
      ],
      "answer": "cancel"
@@ -254,21 +254,21 @@
         "hi": "सर्वसमिका से: 52 × 48 = ?"
        },
        "options": [
-        "2496",
         "2500",
+        "2496",
         "2404"
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "(50 + 2)(50 − 2) = 2500 − 4 = 2496.",
         "hi": "(50 + 2)(50 − 2) = 2500 − 4 = 2496।"
        },
        "wrong": [
-        "",
         {
          "en": "2500 is only 50²; you must take away 2² = 4.",
          "hi": "2500 केवल 50² है; 2² = 4 घटाना होगा।"
         },
+        "",
         {
          "en": "You took away 96 instead of 2² = 4.",
          "hi": "तुमने 2² = 4 की जगह 96 घटाया।"
@@ -309,19 +309,19 @@
      },
      "options": [
       {
-       "id": "sq",
-       "en": "(x + 3)(x + 3)",
-       "hi": "(x + 3)(x + 3) यानी (x + 3)²"
-      },
-      {
        "id": "ds",
        "en": "(x + 3)(x − 3)",
-       "hi": "(x + 3)(x − 3) वाला गुणनफल"
+       "hi": "(x + 3)(x - 3) वाला सीधा गुणनफल"
       },
       {
        "id": "six",
        "en": "(x + 6)(x + 1)",
        "hi": "(x + 6)(x + 1) वाला गुणनफल"
+      },
+      {
+       "id": "sq",
+       "en": "(x + 3)(x + 3)",
+       "hi": "(x + 3)(x + 3) यानी (x + 3)²"
       }
      ],
      "answer": "sq"
@@ -352,8 +352,8 @@
        },
        "options": [
         "(2y + 5)(2y − 5)",
-        "(2y − 5)²",
-        "(4y + 5)(y − 5)"
+        "(2y + 5)(2y + 5)",
+        "(2y − 5)(2y + 5)"
        ],
        "answer": 0,
        "why": {
@@ -481,14 +481,14 @@
      },
      "options": [
       {
-       "id": "9",
-       "en": "9 pieces",
-       "hi": "9 टुकड़े"
-      },
-      {
        "id": "3",
        "en": "3 pieces",
        "hi": "3 टुकड़े"
+      },
+      {
+       "id": "9",
+       "en": "9 pieces",
+       "hi": "9 टुकड़े"
       },
       {
        "id": "6",
@@ -541,17 +541,16 @@
         "hi": "(x + 2y + 1)² का प्रसार करो।"
        },
        "options": [
-        "x² + 4y² + 1 + 4xy + 4y + 2x",
-        "x² + 4y² + 1",
-        "x² + 2y² + 1 + 4xy + 4y + 2x"
+        "x² + 4y² + 1 + 4xy + 2x",
+        "x² + 2y² + 1 + 4xy + 4y + 2x",
+        "x² + 4y² + 1 + 4xy + 4y + 2x"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "a = x, b = 2y, c = 1: b² = 4y², 2ab = 4xy, 2bc = 4y, 2ca = 2x.",
         "hi": "a = x, b = 2y, c = 1: b² = 4y², 2ab = 4xy, 2bc = 4y, 2ca = 2x।"
        },
        "wrong": [
-        "",
         {
          "en": "Only the three squares; the six rectangles are missing.",
          "hi": "केवल तीन वर्ग; छह आयत छूट गए।"
@@ -559,7 +558,8 @@
         {
          "en": "(2y)² is 4y², not 2y².",
          "hi": "(2y)² = 4y² होता है, 2y² नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -639,29 +639,29 @@
        },
        "options": [
         {
-         "en": "It needs 7 x tiles, not 5",
-         "hi": "इसमें 5 नहीं, 7 x टाइलें लगेंगी"
-        },
-        {
          "en": "It needs 12 unit tiles",
          "hi": "इसमें 12 इकाई टाइलें लगेंगी"
         },
         {
-         "en": "It is not a rectangle",
-         "hi": "यह आयत नहीं है"
+         "en": "It needs seven x tiles",
+         "hi": "इसमें सात x टाइलें लगती हैं"
+        },
+        {
+         "en": "Not a rectangle at all",
+         "hi": "यह आयत के रूप में नहीं बैठता"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "(x + 1)(x + 6) = x² + 7x + 6: the units match but the x tiles do not.",
         "hi": "(x + 1)(x + 6) = x² + 7x + 6: इकाइयाँ मिलती हैं पर x टाइलें नहीं।"
        },
        "wrong": [
-        "",
         {
          "en": "1 × 6 = 6 unit tiles, the same as we have.",
          "hi": "1 × 6 = 6 इकाई टाइलें, उतनी ही जितनी हमारे पास हैं।"
         },
+        "",
         {
          "en": "Any two brackets make a rectangle; the question is whether the tiles match.",
          "hi": "कोई भी दो कोष्ठक आयत बनाते हैं; सवाल यह है कि टाइलें मेल खाती हैं या नहीं।"
@@ -702,11 +702,6 @@
      },
      "options": [
       {
-       "id": "a",
-       "en": "−4 and 3",
-       "hi": "−4 और 3"
-      },
-      {
        "id": "b",
        "en": "4 and −3",
        "hi": "4 और −3"
@@ -715,6 +710,11 @@
        "id": "c",
        "en": "−6 and 2",
        "hi": "−6 और 2"
+      },
+      {
+       "id": "a",
+       "en": "−4 and 3",
+       "hi": "−4 और 3"
       }
      ],
      "answer": "a"
@@ -860,14 +860,14 @@
      },
      "options": [
       {
-       "id": "8",
-       "en": "8 pieces",
-       "hi": "8 टुकड़े"
-      },
-      {
        "id": "4",
        "en": "4 pieces",
        "hi": "4 टुकड़े"
+      },
+      {
+       "id": "8",
+       "en": "8 pieces",
+       "hi": "8 टुकड़े"
       },
       {
        "id": "6",
@@ -920,17 +920,16 @@
         "hi": "a = 10, b = 1 लेकर सर्वसमिका से 11³ क्या है?"
        },
        "options": [
-        "1331",
         "1001",
-        "1111"
+        "1111",
+        "1331"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "1000 + 300 + 30 + 1 = 1331.",
         "hi": "1000 + 300 + 30 + 1 = 1331।"
        },
        "wrong": [
-        "",
         {
          "en": "Only a³ + b³; the six cuboids are missing.",
          "hi": "केवल a³ + b³; छह घनाभ छूट गए।"
@@ -938,7 +937,8 @@
         {
          "en": "The middle terms are 3a²b = 300 and 3ab² = 30, not 100 and 10.",
          "hi": "बीच के पद 3a²b = 300 और 3ab² = 30 हैं, 100 और 10 नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -1011,17 +1011,17 @@
      "options": [
       {
        "id": "f",
-       "en": "Factorise top and bottom",
-       "hi": "ऊपर और नीचे के गुणनखंड करो"
+       "en": "Factorise, then cancel",
+       "hi": "पहले गुणनखंड करो"
       },
       {
        "id": "c",
-       "en": "Cancel the x²",
-       "hi": "x² काट दो"
+       "en": "Cancel the x squared term",
+       "hi": "x का वर्ग काट दो"
       },
       {
        "id": "s",
-       "en": "Subtract 9 from 6",
+       "en": "Subtract 9 from the 6",
        "hi": "6 में से 9 घटाओ"
       }
      ],
@@ -1062,29 +1062,29 @@
        },
        "options": [
         {
-         "en": "x² is a term being added, not a factor",
-         "hi": "x² जोड़ा गया पद है, गुणनखंड नहीं"
+         "en": "x² is far bigger here now",
+         "hi": "x² यहाँ बहुत बड़ा है"
         },
         {
-         "en": "x² is too big",
-         "hi": "x² बहुत बड़ा है"
+         "en": "x² is a term, not a factor",
+         "hi": "x² पद है, गुणनखंड नहीं"
         },
         {
-         "en": "You may cancel only numbers",
-         "hi": "केवल संख्याएँ काटी जा सकती हैं"
+         "en": "Only numbers may cancel here",
+         "hi": "सिर्फ़ संख्याएँ कटती हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Cancelling divides top and bottom by the same thing; that works only for factors.",
         "hi": "काटने का अर्थ है ऊपर और नीचे को एक ही चीज़ से भाग देना; यह केवल गुणनखंडों पर चलता है।"
        },
        "wrong": [
-        "",
         {
          "en": "Size has nothing to do with it; (x + 3) is cancelled because it is a factor.",
          "hi": "आकार से कोई लेना-देना नहीं; (x + 3) गुणनखंड होने के कारण कटता है।"
         },
+        "",
         {
          "en": "Whole bracket factors like (x + 3) can be cancelled too.",
          "hi": "(x + 3) जैसे पूरे कोष्ठक गुणनखंड भी काटे जा सकते हैं।"
