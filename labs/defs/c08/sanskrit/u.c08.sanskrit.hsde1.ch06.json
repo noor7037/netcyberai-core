@@ -3,7 +3,7 @@
  "class": 8,
  "subject_id": "sanskrit",
  "title": "डिजिभारतम् - युगपरिवर्तनम्",
- "source": "https://ncert.nic.in/textbook.php?hsde1=0-16",
+ "source": "https://ncert.nic.in/textbook/pdf/hsde106.pdf",
  "topics": [
   {
    "n": "6.1",
@@ -17,7 +17,7 @@
    "n": "6.2",
    "title": "Digital life: DigiLocker, FASTag and UPI",
    "labs": [
-    "c08-sanskrit-hsde1-ch06-tools"
+    "c08-sanskrit-hsde1-ch06-digital"
    ],
    "why_no_lab": null
   },
@@ -747,6 +747,249 @@
      "say": {
       "en": "Say what your friend is doing right now in Sanskrit with a शतृ word, for example: मित्रम् लिखन् अस्ति.",
       "hi": "अपने मित्र का अभी का काम शतृ वाले शब्द से संस्कृत में कहो, जैसे: मित्रम् लिखन् अस्ति।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-sanskrit-hsde1-ch06-digital",
+   "topic": "6.2",
+   "template": "match",
+   "title": {
+    "en": "Digital services and what they save",
+    "hi": "डिजिटल सेवाएँ और वे क्या बचाती हैं"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "cards",
+    "pairs": [
+     {
+      "id": "dl",
+      "left": {
+       "en": "DigiLocker",
+       "hi": "डिजिलॉकर"
+      },
+      "right": {
+       "en": "documents in a digital locker",
+       "hi": "डिजिटल लॉकर में रखे दस्तावेज़"
+      },
+      "why": {
+       "en": "en",
+       "hi": "hi"
+      }
+     },
+     {
+      "id": "ft",
+      "left": {
+       "en": "FASTag",
+       "hi": "फ़ास्टैग"
+      },
+      "right": {
+       "en": "pays the toll at the plaza",
+       "hi": "प्लाज़ा पर शुल्क चुकाता है"
+      },
+      "why": {
+       "en": "en",
+       "hi": "hi"
+      }
+     },
+     {
+      "id": "upi",
+      "left": {
+       "en": "UPI",
+       "hi": "यूपीआई"
+      },
+      "right": {
+       "en": "sends money phone to phone",
+       "hi": "फ़ोन से फ़ोन पैसा भेजता है"
+      },
+      "why": {
+       "en": "en",
+       "hi": "hi"
+      }
+     },
+     {
+      "id": "eg",
+      "left": {
+       "en": "e-governance",
+       "hi": "ई-गवर्नेंस"
+      },
+      "right": {
+       "en": "a government service online",
+       "hi": "सरकारी सेवा ऑनलाइन"
+      },
+      "why": {
+       "en": "en",
+       "hi": "hi"
+      }
+     },
+     {
+      "id": "tm",
+      "left": {
+       "en": "telemedicine",
+       "hi": "टेलीमेडिसिन"
+      },
+      "right": {
+       "en": "a doctor's advice on video",
+       "hi": "वीडियो पर डॉक्टर की सलाह"
+      },
+      "why": {
+       "en": "en",
+       "hi": "hi"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:dl",
+     "expect": "matched:dl",
+     "say": {
+      "en": "Tap DigiLocker, then tap the card that says what it does.",
+      "hi": "डिजिलॉकर दबाओ, फिर वह कार्ड दबाओ जो बताता है वह क्या करता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A car reaches the toll plaza and does not stop. Which tool paid the toll?",
+      "hi": "एक गाड़ी टोल प्लाज़ा पहुँचती है और रुकती नहीं। किस साधन ने शुल्क चुकाया?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "en": "FASTag",
+       "hi": "फ़ास्टैग"
+      },
+      {
+       "id": "b",
+       "en": "UPI",
+       "hi": "यूपीआई"
+      },
+      {
+       "id": "c",
+       "en": "DigiLocker",
+       "hi": "डिजिलॉकर"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "left:upi",
+     "expect": "all-matched",
+     "say": {
+      "en": "Now match the other four services with their jobs.",
+      "hi": "अब बाकी चार सेवाओं को उनके काम से मिलाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each of these five services takes away a queue, a journey or a sheet of paper: DigiLocker a queue at a counter, FASTag a stop at a plaza, UPI a visit to pay, e-governance a form at an office, telemedicine a long journey to a doctor.",
+      "hi": "इन पाँच सेवाओं में से हर एक कतार, यात्रा या काग़ज़ हटा देती है: डिजिलॉकर काउंटर की कतार, फ़ास्टैग प्लाज़ा पर रुकना, यूपीआई भुगतान के लिए जाना, ई-गवर्नेंस दफ़्तर में फ़ॉर्म, टेलीमेडिसिन डॉक्टर तक लंबी यात्रा।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "What does FASTag do?",
+        "hi": "फ़ास्टैग क्या करता है?"
+       },
+       "options": [
+        {
+         "en": "Pays the toll at the plaza",
+         "hi": "प्लाज़ा पर शुल्क चुकाता है"
+        },
+        {
+         "en": "Stores school documents",
+         "hi": "स्कूल के दस्तावेज़ रखता है"
+        },
+        {
+         "en": "Books a train ticket",
+         "hi": "ट्रेन का टिकट बुक करता है"
+        },
+        {
+         "en": "Sends money to a friend",
+         "hi": "मित्र को पैसा भेजता है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The camera at the plaza reads the sticker and the toll is cut from the account, so the car does not stop.",
+        "hi": "प्लाज़ा का कैमरा स्टिकर पढ़ता है और शुल्क खाते से कट जाता है, इसलिए गाड़ी रुकती नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Documents are DigiLocker's work.",
+         "hi": "दस्तावेज़ डिजिलॉकर का काम है।"
+        },
+        {
+         "en": "Ticket booking is not one of the five.",
+         "hi": "टिकट बुक करना पाँचों में नहीं है।"
+        },
+        {
+         "en": "Sending money is UPI's work.",
+         "hi": "पैसा भेजना यूपीआई का काम है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which service keeps a certificate in one online locker?",
+        "hi": "कौन-सी सेवा प्रमाणपत्र एक ऑनलाइन लॉकर में रखती है?"
+       },
+       "options": [
+        {
+         "en": "DigiLocker",
+         "hi": "डिजिलॉकर"
+        },
+        {
+         "en": "UPI",
+         "hi": "यूपीआई"
+        },
+        {
+         "en": "Telemedicine",
+         "hi": "टेलीमेडिसिन"
+        },
+        {
+         "en": "e-governance",
+         "hi": "ई-गवर्नेंस"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "A licence, a marksheet or a certificate sits in the locker and an office can check it online.",
+        "hi": "लाइसेंस, अंकतालिका या प्रमाणपत्र लॉकर में रहता है और दफ़्तर उसे ऑनलाइन जाँच सकता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "UPI moves money, not documents.",
+         "hi": "यूपीआई पैसा भेजता है, दस्तावेज़ नहीं।"
+        },
+        {
+         "en": "Telemedicine is a doctor on video.",
+         "hi": "टेलीमेडिसिन वीडियो पर डॉक्टर है।"
+        },
+        {
+         "en": "e-governance is a service online, but the locker is DigiLocker.",
+         "hi": "ई-गवर्नेंस ऑनलाइन सेवा है, पर लॉकर डिजिलॉकर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask at home which of the five your family used this month, and what it saved them: a queue, a journey or a paper.",
+      "hi": "घर पर पूछो कि इस महीने तुम्हारे परिवार ने पाँचों में से कौन-सी सेवा इस्तेमाल की, और उसने क्या बचाया: कतार, यात्रा या काग़ज़।"
      }
     }
    ]

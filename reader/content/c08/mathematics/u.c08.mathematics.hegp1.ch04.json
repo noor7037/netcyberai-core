@@ -1,0 +1,5731 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp1.ch04",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp1",
+ "number": 4,
+ "title": {
+  "en": "Quadrilaterals",
+  "hi": "चतुर्भुज"
+ },
+ "big_idea": {
+  "en": "Four straight sides close a shape, and the four angles inside always add to 360°, because one diagonal cuts the shape into two triangles. From that single fact the family grows. A rectangle adds four right angles, so its opposite sides become equal and its diagonals become equal and bisect. A parallelogram keeps both pairs of opposite sides parallel, which forces opposite sides and opposite angles to be equal and neighbouring angles to add to 180°. A rhombus adds four equal sides, which makes the diagonals perpendicular and turns each one into an angle bisector. A square adds both, so it belongs to the rectangle and the rhombus at once. Two shapes sit outside the parallelogram branch: the kite, whose equal sides are next to each other and whose diagonals cross at 90°, and the trapezium, with exactly one pair of parallel sides, isosceles when its legs are equal. Cutting and joining runs both ways: every diagonal gives two triangles, and two triangles glued along a side give a quadrilateral back.",
+  "hi": "चार सीधी भुजाएँ आकार बंद करती हैं, और अंदर के चारों कोण हमेशा 360° तक जुड़ते हैं, क्योंकि एक विकर्ण आकार को दो त्रिभुजों में काटता है। इसी एक तथ्य से परिवार बढ़ता है। आयत चार समकोण जोड़ता है, इसलिए उसकी आमने-सामने की भुजाएँ बराबर और विकर्ण बराबर और आधे काटने वाले हो जाते हैं। समांतर चतुर्भुज आमने-सामने की दोनों भुजाएँ समानांतर रखता है, जिससे आमने-सामने की भुजाएँ और कोण बराबर और पड़ोसी कोण 180° तक जुड़ने पर मजबूर हो जाते हैं। समचतुर्भुज चार बराबर भुजाएँ जोड़ता है, जिससे विकर्ण लंबवत और हर एक कोण-समद्विभाजक बन जाता है। वर्ग दोनों जोड़ता है, इसलिए वह एक साथ आयत और समचतुर्भुज में आता है। दो आकार समांतर चतुर्भुज की शाखा से बाहर हैं: पतंग, जिसकी बराबर भुजाएँ पास-पास होती हैं और विकर्ण 90° पर कटते हैं, और समलंब, जिसमें ठीक एक जोड़ा समानांतर भुजाएँ होती हैं, और पार्श्व भुजाएँ बराबर हों तो समद्विबाहु। काटना और जोड़ना दोनों तरफ़ चलता है: हर विकर्ण दो त्रिभुज देता है, और एक भुजा पर जुड़े दो त्रिभुज फिर चतुर्भुज देते हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Use the 360° angle sum to find a missing angle of any quadrilateral.",
+   "hi": "360° के जोड़ से किसी भी चतुर्भुज का छूटा कोण निकालना।"
+  },
+  {
+   "en": "Tell the named quadrilaterals apart by their sides, angles and diagonals.",
+   "hi": "भुजाओं, कोणों और विकर्णों से नाम वाले चतुर्भुजों में फ़र्क़ करना।"
+  },
+  {
+   "en": "Use a diagonal to find a side of a rectangle, rhombus or kite.",
+   "hi": "विकर्ण की मदद से आयत, समचतुर्भुज या पतंग की भुजा निकालना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A tiler lays a floor in four-sided tiles. One tile is a rectangle, one a slanted parallelogram, one a rhombus, and one a kite, and the pattern needs all four. She keeps a wooden template of each, and the only tool she trusts to check a new tile is a tape measure run from corner to corner, both ways.",
+   "hi": "एक टाइल बनाने वाला फ़र्श चार भुजाओं वाली टाइलों से बिछाता है। एक टाइल आयत है, एक झुका समांतर चतुर्भुज, एक समचतुर्भुज, और एक पतंग, और नमूने को चारों चाहिए। वह हर एक का लकड़ी का नमूना रखता है, और नई टाइल जाँचने के लिए वह सिर्फ़ एक ही औज़ार भरोसे से लेता है: कोने से कोने तक दोनों तरफ़ चलाया गया फ़ीता।"
+  },
+  "question": {
+   "en": "How can two diagonal readings tell a tiler which of the four shapes a tile is?",
+   "hi": "दो विकर्ण-नापें टाइल बनाने वाले को कैसे बता देंगी कि टाइल चारों में से कौन-सा आकार है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "Rectangles and squares: sides, angles and diagonals",
+    "hi": "आयत और वर्ग: भुजाएँ, कोण और विकर्ण"
+   },
+   "short": {
+    "en": "A rectangle has four right angles, so all its corners are square. Its opposite sides are equal and parallel, and the two diagonals are equal in length and cut each other exactly in half. A square is a rectangle that also has all four sides equal, so its diagonals are equal and they cross at right angles.",
+    "hi": "आयत के चारों कोने समकोण होते हैं। इसकी आमने-सामने की भुजाएँ बराबर और समानांतर होती हैं, और दोनों विकर्ण लंबाई में बराबर होते हैं और एक-दूसरे को ठीक आधा काटते हैं। वर्ग वह आयत है जिसकी चारों भुजाएँ भी बराबर होती हैं, इसलिए उसके विकर्ण बराबर होते हैं और समकोण पर कटते हैं।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Name the sides, angles and diagonals of a rectangle and say which are equal.",
+     "hi": "आयत की भुजाएँ, कोण और विकर्ण पहचानना और बताना कि कौन बराबर हैं।"
+    },
+    {
+     "en": "Say what a square adds to a rectangle, and what follows for its diagonals.",
+     "hi": "वर्ग आयत में क्या जोड़ता है, और उससे विकर्णों के बारे में क्या निकलता है, बताना।"
+    },
+    {
+     "en": "Find a missing side or diagonal of a rectangle from what is given.",
+     "hi": "दी गई जानकारी से आयत की छूटी भुजा या विकर्ण निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "rectangle",
+     "hi": "आयत",
+     "gloss": {
+      "en": "a quadrilateral with four right angles",
+      "hi": "चार समकोण वाला चतुर्भुज"
+     }
+    },
+    {
+     "en": "square",
+     "hi": "वर्ग",
+     "gloss": {
+      "en": "a rectangle with all four sides equal",
+      "hi": "वह आयत जिसकी चारों भुजाएँ बराबर हों"
+     }
+    },
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a line joining two corners that are not next to each other",
+      "hi": "दो ऐसे कोनों को जोड़ने वाली रेखा जो पास-पास न हों"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: how many degrees in a full turn?",
+       "hi": "पिछला अध्याय: पूरे घुमाव में कितने अंश?"
+      },
+      "options": [
+       {
+        "en": "100, since a metre has 100 cm",
+        "hi": "100, क्योंकि एक मीटर में 100 सेमी"
+       },
+       {
+        "en": "360",
+        "hi": "360"
+       },
+       {
+        "en": "180, half a turn",
+        "hi": "180, आधा घुमाव"
+       },
+       {
+        "en": "90, a right angle",
+        "hi": "90, एक समकोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Length and angle are different measures.",
+        "hi": "लंबाई और कोण अलग माप हैं।"
+       },
+       {
+        "en": "Right: a full turn is 360 degrees.",
+        "hi": "सही: पूरा घुमाव 360 अंश है।"
+       },
+       {
+        "en": "180 is a straight line.",
+        "hi": "180 सीधी रेखा है।"
+       },
+       {
+        "en": "90 is a quarter turn.",
+        "hi": "90 चौथाई घुमाव है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "3.6 Other bases",
+      "hi": "3.6 दूसरे आधार"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A carpenter cuts a door 2.1 m by 0.9 m and checks it with a tape, corner to corner, both ways. The two readings match to the millimetre, and he says the door is true. A door that is not a rectangle reads differently in the two directions.",
+      "hi": "एक बढ़ई 2.1 मी बाई 0.9 मी का दरवाज़ा काटता है और उसे फ़ीते से कोने से कोने तक, दोनों तरफ़ नापता है। दोनों नाप मिलीमीटर तक मिलती हैं, और वह कहता है कि दरवाज़ा सीधा है। जो दरवाज़ा आयत नहीं है, उसकी दोनों दिशाओं की नाप अलग आती है।"
+     },
+     "question": {
+      "en": "Why do equal diagonals prove the corners are square, and what would unequal diagonals tell him?",
+      "hi": "बराबर विकर्ण कोनों के समकोण होने की गवाही क्यों देते हैं, और असमान विकर्ण उसे क्या बताते?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Four right angles, and what they force",
+      "hi": "चार समकोण, और उनसे क्या निकलता है"
+     },
+     "plain": {
+      "en": "In my own sentence: the four right angles force the opposite sides to be parallel and equal, and they force the two diagonals to be equal and to cut each other in half.",
+      "hi": "मेरे अपने वाक्य में: चार समकोण आमने-सामने की भुजाओं को समानांतर और बराबर बना देते हैं, और दोनों विकर्णों को बराबर और एक-दूसरे को आधा काटने पर मजबूर कर देते हैं।"
+     },
+     "body": [
+      {
+       "en": "Take the rectangle ABCD with the corners in order. Angle A is 90°, and because the sides are parallel, angle B is 90° too, then C and D. The four angles add to 360°.",
+       "hi": "आयत ABCD लो, कोने क्रम में। कोण A = 90°, और भुजाएँ समानांतर हैं, इसलिए कोण B भी 90°, फिर C और D। चारों कोण मिलकर 360° हैं।"
+      },
+      {
+       "en": "Draw both diagonals AC and BD. The two triangles ABC and BAD have the same two sides and the same included right angle, so their third sides are equal: AC = BD.",
+       "hi": "दोनों विकर्ण AC और BD खींचो। त्रिभुज ABC और BAD की दो भुजाएँ और बीच का समकोण बराबर हैं, इसलिए तीसरी भुजा बराबर है: AC = BD।"
+      },
+      {
+       "en": "The diagonals also bisect each other: the point where they cross is the same distance from all four corners, so it is the centre of the rectangle.",
+       "hi": "विकर्ण एक-दूसरे को आधा भी काटते हैं: जहाँ वे मिलते हैं वह बिंदु चारों कोनों से बराबर दूर है, इसलिए वह आयत का केंद्र है।"
+      },
+      {
+       "en": "A square has all of that, and all four sides equal as well. Equal sides make the two diagonals cross at 90°, which a long rectangle's diagonals do not.",
+       "hi": "वर्ग में यह सब है, और चारों भुजाएँ भी बराबर। बराबर भुजाओं से दोनों विकर्ण 90° पर कटते हैं, जो लंबे आयत के विकर्णों में नहीं होता।"
+      },
+      {
+       "en": "So the carpenter's test works: if the two diagonals are equal, the shape is a rectangle, and if a side is also equal to its neighbour, it is a square.",
+       "hi": "इसलिए बढ़ई की जाँच काम करती है: अगर दोनों विकर्ण बराबर हैं तो आकार आयत है, और अगर एक भुजा अपनी पड़ोसी के बराबर भी है तो वह वर्ग है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A rectangle with both diagonals drawn",
+      "hi": "दोनों विकर्णों वाला एक आयत"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"70\" y=\"40\" width=\"220\" height=\"130\" rx=\"0\" fill=\"#FFFFFF\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><line x1=\"70\" y1=\"40\" x2=\"290\" y2=\"170\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"170\" x2=\"290\" y2=\"40\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><path d=\"M70 52 L82 52 L82 40\" fill=\"none\" stroke=\"#1C6B4A\" stroke-width=\"1.6\"/><path d=\"M278 158 L278 170 L290 170\" fill=\"none\" stroke=\"#1C6B4A\" stroke-width=\"1.6\"/><text data-t=\"corner\" x=\"180\" y=\"30\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"sides\" x=\"180\" y=\"196\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"diag\" x=\"180\" y=\"218\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"sq\" x=\"180\" y=\"240\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "rectangle and square",
+       "hi": "आयत और वर्ग"
+      },
+      "corner": {
+       "en": "each corner is a right angle",
+       "hi": "हर कोना समकोण है"
+      },
+      "sides": {
+       "en": "a rectangle: opposite sides equal",
+       "hi": "आयत: आमने-सामने की भुजाएँ बराबर"
+      },
+      "diag": {
+       "en": "its diagonals are equal and bisect",
+       "hi": "इसके विकर्ण बराबर हैं और आधे बँटते हैं"
+      },
+      "sq": {
+       "en": "a square: all four sides equal",
+       "hi": "वर्ग: चारों भुजाएँ बराबर"
+      }
+     },
+     "caption": {
+      "en": "A rectangle has four right angles and equal opposite sides, its diagonals are equal and cut each other in half, and a square is a rectangle whose four sides are all equal.",
+      "hi": "आयत के चारों कोने समकोण होते हैं और आमने-सामने की भुजाएँ बराबर, उसके विकर्ण बराबर होते हैं और एक-दूसरे को आधा काटते हैं, और वर्ग वह आयत है जिसकी चारों भुजाएँ बराबर हैं।"
+     },
+     "alt": {
+      "en": "A rectangle with both diagonals and right-angle marks, then three labels: opposite sides equal, diagonals equal and bisecting, and a square with all four sides equal.",
+      "hi": "दोनों विकर्णों और समकोण के निशान वाला आयत, फिर तीन लेबल: आमने-सामने की भुजाएँ बराबर, विकर्ण बराबर और आधे बँटते, और चारों भुजाएँ बराबर वाला वर्ग।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-rectangle",
+     "before": {
+      "en": "Build a rectangle on the geoboard and drag its corners until the diagonals read equal.",
+      "hi": "जियोबोर्ड पर आयत बनाओ और कोने तब तक खींचो जब तक विकर्ण बराबर न पढ़ें।"
+     },
+     "after": {
+      "en": "The diagonals matched at 5 and 5 only when both pairs of opposite sides were parallel.",
+      "hi": "विकर्ण 5 और 5 तभी मिले जब आमने-सामने की दोनों भुजाएँ समानांतर थीं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-square",
+     "before": {
+      "en": "Now pull one pair of sides until all four are equal, and watch the angle between the diagonals.",
+      "hi": "अब भुजाओं का एक जोड़ा तब तक खींचो जब चारों बराबर हो जाएँ, और विकर्णों के बीच का कोण देखो।"
+     },
+     "after": {
+      "en": "When all four sides were equal the diagonals met at 90°, and they still read equal.",
+      "hi": "जब चारों भुजाएँ बराबर हुईं तो विकर्ण 90° पर मिले, और वे फिर भी बराबर पढ़े गए।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rectangle is 8 cm long and 6 cm wide. How long is each diagonal?",
+      "hi": "एक आयत 8 सेमी लंबा और 6 सेमी चौड़ा है। हर विकर्ण कितना लंबा है?"
+     },
+     "steps": [
+      {
+       "en": "Each diagonal is the third side of a right triangle with sides 8 and 6.",
+       "hi": "हर विकर्ण 8 और 6 भुजाओं वाले समकोण त्रिभुज की तीसरी भुजा है।"
+      },
+      {
+       "en": "8² + 6² = 64 + 36 = 100.",
+       "hi": "8² + 6² = 64 + 36 = 100।"
+      },
+      {
+       "en": "The diagonal is the square root of 100, which is 10 cm.",
+       "hi": "विकर्ण 100 का वर्गमूल है, यानी 10 सेमी।"
+      }
+     ],
+     "answer": {
+      "en": "Each diagonal is 10 cm.",
+      "hi": "हर विकर्ण 10 सेमी है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a square with a diagonal of 10 cm. What is each side?",
+       "hi": "अब एक वर्ग, जिसका विकर्ण 10 सेमी है। हर भुजा कितनी?"
+      },
+      "shown": [
+       {
+        "en": "about 7.1 cm",
+        "hi": "लगभग 7.1 सेमी"
+       },
+       {
+        "en": "5 cm, half the diagonal",
+        "hi": "5 सेमी, विकर्ण का आधा"
+       },
+       {
+        "en": "10 cm, the same as the diagonal",
+        "hi": "10 सेमी, विकर्ण के बराबर"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A square has a diagonal of 10 cm. How long is each side?",
+        "hi": "एक वर्ग का विकर्ण 10 सेमी है। हर भुजा कितनी है?"
+       },
+       "options": [
+        {
+         "en": "about 14.1 cm, twice the diagonal",
+         "hi": "लगभग 14.1 सेमी, विकर्ण का दुगुना"
+        },
+        {
+         "en": "about 7.1 cm",
+         "hi": "लगभग 7.1 सेमी"
+        },
+        {
+         "en": "5 cm, half the diagonal",
+         "hi": "5 सेमी, विकर्ण का आधा"
+        },
+        {
+         "en": "10 cm, equal to the diagonal",
+         "hi": "10 सेमी, विकर्ण के बराबर"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "That is longer than the diagonal.",
+         "hi": "वह विकर्ण से लंबा है।"
+        },
+        {
+         "en": "Right: two equal sides squared add to 100.",
+         "hi": "सही: दो बराबर भुजाओं के वर्गों का जोड़ 100 है।"
+        },
+        {
+         "en": "Half the diagonal is the centre distance.",
+         "hi": "विकर्ण का आधा केंद्र की दूरी है।"
+        },
+        {
+         "en": "A side is shorter than its diagonal.",
+         "hi": "भुजा अपने विकर्ण से छोटी होती है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t01-q03",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A door reads 2.10 m one way and 2.13 m the other. What is wrong?",
+       "hi": "दरवाज़ा एक दिशा में 2.10 मी और दूसरी में 2.13 मी पढ़ता है। क्या गड़बड़ है?"
+      },
+      "options": [
+       {
+        "en": "the door is too wide to hang",
+        "hi": "दरवाज़ा बहुत चौड़ा है, जगह कम"
+       },
+       {
+        "en": "it is not a rectangle",
+        "hi": "वह आयत नहीं है"
+       },
+       {
+        "en": "it is exactly a square",
+        "hi": "वह ठीक वर्ग है"
+       },
+       {
+        "en": "the tape is too short to reach",
+        "hi": "फ़ीता बहुत छोटा है, दूरी तक"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Width does not decide this.",
+        "hi": "चौड़ाई इसका फ़ैसला नहीं करती।"
+       },
+       {
+        "en": "Right: unequal diagonals mean the corners are not right angles.",
+        "hi": "सही: असमान विकर्ण का अर्थ है कि कोने समकोण नहीं हैं।"
+       },
+       {
+        "en": "A square would read equal both ways.",
+        "hi": "वर्ग दोनों तरफ़ बराबर पढ़ता।"
+       },
+       {
+        "en": "A 3 mm gap is a shape fault, not a tape fault.",
+        "hi": "3 मिमी का अंतर आकार की गड़बड़ है, फ़ीते की नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Compare the two diagonals: a rectangle must give the same reading both ways.",
+      "hi": "दोनों विकर्णों की तुलना करो: आयत को दोनों तरफ़ एक ही नाप देनी चाहिए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A square is a different shape from a rectangle, not a kind of rectangle.",
+      "hi": "वर्ग आयत से अलग आकार है, आयत का एक प्रकार नहीं।"
+     },
+     "right": {
+      "en": "A square meets every rule of a rectangle and adds one: all four sides equal.",
+      "hi": "वर्ग आयत के हर नियम को पूरा करता है और एक जोड़ता है: चारों भुजाएँ बराबर।"
+     },
+     "why": {
+      "en": "A rectangle needs four right angles and equal opposite sides, and a square has both. So every square is a rectangle, but a rectangle with 8 cm and 6 cm sides is not a square. The family runs rectangle first, square inside it.",
+      "hi": "आयत को चार समकोण और आमने-सामने की बराबर भुजाएँ चाहिए, और वर्ग में दोनों हैं। इसलिए हर वर्ग आयत है, पर 8 सेमी और 6 सेमी भुजाओं वाला आयत वर्ग नहीं। परिवार में आयत पहले आता है, वर्ग उसके अंदर।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A rectangle has four right angles and equal opposite sides.",
+       "hi": "आयत में चार समकोण और आमने-सामने की बराबर भुजाएँ होती हैं।"
+      },
+      {
+       "en": "Its diagonals are equal and bisect each other.",
+       "hi": "उसके विकर्ण बराबर होते हैं और एक-दूसरे को आधा काटते हैं।"
+      },
+      {
+       "en": "A square is a rectangle with all four sides equal.",
+       "hi": "वर्ग वह आयत है जिसकी चारों भुजाएँ बराबर हों।"
+      },
+      {
+       "en": "Equal diagonals are the practical test for a right-angled corner.",
+       "hi": "बराबर विकर्ण समकोण की जाँच का व्यावहारिक तरीक़ा है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why do equal diagonals show that the corners are square?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: बराबर विकर्ण कोनों के समकोण होने की गवाही क्यों देते हैं?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t01-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many right angles does a rectangle have?",
+       "hi": "आयत में कितने समकोण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "eight, two at each corner",
+        "hi": "आठ, हर कोने पर दो"
+       },
+       {
+        "en": "four",
+        "hi": "चार"
+       },
+       {
+        "en": "two, one at each end",
+        "hi": "दो, हर सिरे पर एक"
+       },
+       {
+        "en": "none, they vary",
+        "hi": "कोई नहीं, वे बदलते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One right angle per corner.",
+        "hi": "हर कोने पर एक समकोण।"
+       },
+       {
+        "en": "Right: all four corners are right angles.",
+        "hi": "सही: चारों कोने समकोण हैं।"
+       },
+       {
+        "en": "The other two corners are right angles too.",
+        "hi": "बाक़ी दो कोने भी समकोण हैं।"
+       },
+       {
+        "en": "They are fixed at 90°.",
+        "hi": "वे 90° पर तय हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a rectangle 9 cm by 4 cm, how long is the other long side?",
+       "hi": "9 सेमी बाई 4 सेमी के आयत में दूसरी लंबी भुजा कितनी है?"
+      },
+      "options": [
+       {
+        "en": "36 cm, the two sides multiplied",
+        "hi": "36 सेमी, दोनों भुजाएँ गुणा करके"
+       },
+       {
+        "en": "9 cm",
+        "hi": "9 सेमी"
+       },
+       {
+        "en": "4 cm, the same as the short side",
+        "hi": "4 सेमी, छोटी भुजा जितनी"
+       },
+       {
+        "en": "13 cm, the two sides added",
+        "hi": "13 सेमी, दोनों भुजाएँ जोड़कर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the area, not a side.",
+        "hi": "वह क्षेत्रफल है, भुजा नहीं।"
+       },
+       {
+        "en": "Right: opposite sides are equal.",
+        "hi": "सही: आमने-सामने की भुजाएँ बराबर हैं।"
+       },
+       {
+        "en": "That is the width, not the length.",
+        "hi": "वह चौड़ाई है, लंबाई नहीं।"
+       },
+       {
+        "en": "Adding sides gives no side length.",
+        "hi": "भुजाएँ जोड़ने से भुजा नहीं मिलती।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do the two diagonals of a rectangle do to each other?",
+       "hi": "आयत के दोनों विकर्ण एक-दूसरे के साथ क्या करते हैं?"
+      },
+      "options": [
+       {
+        "en": "one is longer than the other",
+        "hi": "एक दूसरे से लंबा होता है"
+       },
+       {
+        "en": "they bisect each other",
+        "hi": "वे आधा काटते हैं"
+       },
+       {
+        "en": "they meet at 90° always",
+        "hi": "वे हमेशा 90° पर मिलते हैं"
+       },
+       {
+        "en": "they never meet inside",
+        "hi": "वे अंदर कभी नहीं मिलते"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "They are equal in a rectangle.",
+        "hi": "आयत में वे बराबर होते हैं।"
+       },
+       {
+        "en": "Right: they cross at the centre, each cut in half.",
+        "hi": "सही: वे केंद्र पर मिलते हैं, हर एक आधा कटता है।"
+       },
+       {
+        "en": "Only in a square do they meet at 90°.",
+        "hi": "सिर्फ़ वर्ग में वे 90° पर मिलते हैं।"
+       },
+       {
+        "en": "They always cross inside.",
+        "hi": "वे हमेशा अंदर कटते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rectangle is 12 cm by 5 cm. How long is a diagonal?",
+       "hi": "12 सेमी बाई 5 सेमी के आयत का विकर्ण कितना है?"
+      },
+      "options": [
+       {
+        "en": "7 cm, the difference of the sides",
+        "hi": "7 सेमी, भुजाओं का अंतर"
+       },
+       {
+        "en": "13 cm",
+        "hi": "13 सेमी"
+       },
+       {
+        "en": "17 cm, adding the two sides",
+        "hi": "17 सेमी, दोनों भुजाएँ जोड़कर"
+       },
+       {
+        "en": "8.5 cm, half of 17",
+        "hi": "8.5 सेमी, 17 का आधा"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The difference is not a length here.",
+        "hi": "यहाँ अंतर लंबाई नहीं है।"
+       },
+       {
+        "en": "Right: 144 + 25 = 169, and the root is 13.",
+        "hi": "सही: 144 + 25 = 169, और वर्गमूल 13 है।"
+       },
+       {
+        "en": "Sides are squared, not added.",
+        "hi": "भुजाओं के वर्ग जुड़ते हैं, भुजाएँ नहीं।"
+       },
+       {
+        "en": "The diagonal is not half the perimeter.",
+        "hi": "विकर्ण परिमाप का आधा नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which sentence about squares and rectangles is true?",
+       "hi": "वर्ग और आयत के बारे में कौन-सा वाक्य सही है?"
+      },
+      "options": [
+       {
+        "en": "a square has no right angles",
+        "hi": "वर्ग में समकोण नहीं होते"
+       },
+       {
+        "en": "every square is a rectangle",
+        "hi": "हर वर्ग आयत है"
+       },
+       {
+        "en": "every rectangle is a square",
+        "hi": "हर आयत वर्ग है"
+       },
+       {
+        "en": "they share no property at all",
+        "hi": "दोनों में कोई गुण साझा नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "All four corners of a square are right angles.",
+        "hi": "वर्ग के चारों कोने समकोण हैं।"
+       },
+       {
+        "en": "Right: a square adds equal sides to the rectangle's rules.",
+        "hi": "सही: वर्ग आयत के नियमों में बराबर भुजाएँ जोड़ता है।"
+       },
+       {
+        "en": "A 9 by 4 rectangle is not a square.",
+        "hi": "9 बाई 4 का आयत वर्ग नहीं है।"
+       },
+       {
+        "en": "They share every rectangle property.",
+        "hi": "आयत का हर गुण दोनों में है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why are the diagonals of a square perpendicular?",
+       "hi": "वर्ग के विकर्ण लंबवत क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "it has four corners only",
+        "hi": "इसमें सिर्फ़ चार कोने हैं"
+       },
+       {
+        "en": "four equal sides",
+        "hi": "चार बराबर भुजाएँ"
+       },
+       {
+        "en": "its angles are 90° each",
+        "hi": "इसके कोण 90° के हैं"
+       },
+       {
+        "en": "its diagonals are equal",
+        "hi": "इसके विकर्ण बराबर हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Every quadrilateral has four corners.",
+        "hi": "हर चतुर्भुज के चार कोने होते हैं।"
+       },
+       {
+        "en": "Right: equal sides make the crossing symmetric.",
+        "hi": "सही: बराबर भुजाएँ कटान को सममित बनाती हैं।"
+       },
+       {
+        "en": "Right angles alone do not force 90° at the crossing.",
+        "hi": "अकेले समकोण कटान पर 90° नहीं देते।"
+       },
+       {
+        "en": "Equal diagonals hold for any rectangle.",
+        "hi": "बराबर विकर्ण हर आयत में होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A frame reads 30 cm one way and 30 cm the other, but its sides are 20, 15, 20, 15. What is it?",
+       "hi": "एक फ़्रेम एक दिशा में 30 सेमी और दूसरी में 30 सेमी पढ़ता है, पर भुजाएँ 20, 15, 20, 15 हैं। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "not a quadrilateral at all",
+        "hi": "चतुर्भुज ही नहीं"
+       },
+       {
+        "en": "a rectangle, not a square",
+        "hi": "आयत, वर्ग नहीं"
+       },
+       {
+        "en": "a square, since diagonals are equal",
+        "hi": "वर्ग, क्योंकि विकर्ण बराबर हैं"
+       },
+       {
+        "en": "a rhombus, since sides repeat",
+        "hi": "समचतुर्भुज, क्योंकि भुजाएँ दोहराती हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "It has four sides, so it is a quadrilateral.",
+        "hi": "इसकी चार भुजाएँ हैं, इसलिए वह चतुर्भुज है।"
+       },
+       {
+        "en": "Right: equal diagonals and equal opposite sides mean a rectangle.",
+        "hi": "सही: बराबर विकर्ण और बराबर आमने-सामने भुजाएँ यानी आयत।"
+       },
+       {
+        "en": "A square needs all four sides equal.",
+        "hi": "वर्ग में चारों भुजाएँ बराबर चाहिए।"
+       },
+       {
+        "en": "A rhombus needs all four sides equal.",
+        "hi": "समचतुर्भुज में चारों भुजाएँ बराबर चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t01-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has a side of 6 cm. How long is each diagonal?",
+       "hi": "एक वर्ग की भुजा 6 सेमी है। हर विकर्ण कितना है?"
+      },
+      "options": [
+       {
+        "en": "about 4.2 cm, half the side",
+        "hi": "लगभग 4.2 सेमी, भुजा का आधा"
+       },
+       {
+        "en": "about 8.5 cm",
+        "hi": "लगभग 8.5 सेमी"
+       },
+       {
+        "en": "6 cm, the same as the side",
+        "hi": "6 सेमी, भुजा के बराबर"
+       },
+       {
+        "en": "12 cm, twice the side",
+        "hi": "12 सेमी, भुजा का दुगुना"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Half the side is too short.",
+        "hi": "भुजा का आधा बहुत छोटा है।"
+       },
+       {
+        "en": "Right: 36 + 36 = 72, and the root is about 8.49.",
+        "hi": "सही: 36 + 36 = 72, और वर्गमूल लगभग 8.49 है।"
+       },
+       {
+        "en": "The diagonal is longer than a side.",
+        "hi": "विकर्ण भुजा से लंबा होता है।"
+       },
+       {
+        "en": "Twice the side is too long.",
+        "hi": "भुजा का दुगुना बहुत लंबा है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "Angles in a quadrilateral: the sum is 360°",
+    "hi": "चतुर्भुज के कोण: जोड़ 360° है"
+   },
+   "short": {
+    "en": "Cut a quadrilateral along one diagonal and you get two triangles. Each triangle's angles add to 180°, so the quadrilateral's four interior angles add to 360°. That holds for every quadrilateral, however lopsided, and it lets you find a missing angle when the other three are known.",
+    "hi": "चतुर्भुज को एक विकर्ण पर काटो तो दो त्रिभुज मिलते हैं। हर त्रिभुज के कोण 180° तक जुड़ते हैं, इसलिए चतुर्भुज के चारों अंदरूनी कोण 360° तक जुड़ते हैं। यह हर चतुर्भुज पर लागू है, चाहे वह कितना भी टेढ़ा हो, और इसी से तीन कोण ज्ञात हों तो चौथा निकाला जा सकता है।"
+   },
+   "minutes": 12,
+   "ncert": [
+    "4.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Say why the four angles of any quadrilateral add to 360°.",
+     "hi": "किसी भी चतुर्भुज के चारों कोण 360° तक क्यों जुड़ते हैं, बताना।"
+    },
+    {
+     "en": "Find the fourth angle when three are given.",
+     "hi": "तीन कोण दिए हों तो चौथा निकालना।"
+    },
+    {
+     "en": "Use the result to check whether four given angles can belong to one quadrilateral.",
+     "hi": "चार दिए गए कोण एक ही चतुर्भुज के हो सकते हैं या नहीं, इसकी जाँच करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "quadrilateral",
+     "hi": "चतुर्भुज",
+     "gloss": {
+      "en": "a closed shape with four straight sides",
+      "hi": "चार सीधी भुजाओं वाला बंद आकार"
+     }
+    },
+    {
+     "en": "interior angle",
+     "hi": "अंदरूनी कोण",
+     "gloss": {
+      "en": "the angle inside a corner of the shape",
+      "hi": "आकार के कोने के अंदर का कोण"
+     }
+    },
+    {
+     "en": "triangle",
+     "hi": "त्रिभुज",
+     "gloss": {
+      "en": "a shape with three sides, whose angles add to 180°",
+      "hi": "तीन भुजाओं वाला आकार, जिसके कोण 180° तक जुड़ते हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: how many right angles does a rectangle have?",
+       "hi": "पिछला विषय: आयत में कितने समकोण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "eight, two per corner",
+        "hi": "आठ, हर कोने पर दो"
+       },
+       {
+        "en": "four",
+        "hi": "चार"
+       },
+       {
+        "en": "two, at the ends only",
+        "hi": "दो, सिर्फ़ सिरों पर"
+       },
+       {
+        "en": "none, they can vary",
+        "hi": "कोई नहीं, वे बदल सकते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "One right angle per corner.",
+        "hi": "हर कोने पर एक समकोण।"
+       },
+       {
+        "en": "Right: all four corners are right angles.",
+        "hi": "सही: चारों कोने समकोण हैं।"
+       },
+       {
+        "en": "The other corners are right angles too.",
+        "hi": "बाक़ी कोने भी समकोण हैं।"
+       },
+       {
+        "en": "They are fixed at 90°.",
+        "hi": "वे 90° पर तय हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.1 Rectangles and squares",
+      "hi": "4.1 आयत और वर्ग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A surveyor measures three corners of a four-sided plot: 85°, 95° and 110°. She does not walk to the fourth corner. She writes 70° and says the plot is closed.",
+      "hi": "एक सर्वेयर चार भुजाओं वाले भूखंड के तीन कोने नापता है: 85°, 95° और 110°। वह चौथे कोने तक नहीं जाता। वह 70° लिखती है और कहती है कि भूखंड बंद हो गया।"
+     },
+     "question": {
+      "en": "How can she know the fourth angle without measuring it?",
+      "hi": "वह चौथा कोण नापे बिना कैसे जान सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two triangles inside every quadrilateral",
+      "hi": "हर चतुर्भुज के अंदर दो त्रिभुज"
+     },
+     "plain": {
+      "en": "In my own sentence: one diagonal splits the quadrilateral into two triangles, each triangle holds 180°, and 180° + 180° gives 360° for the four corners.",
+      "hi": "मेरे अपने वाक्य में: एक विकर्ण चतुर्भुज को दो त्रिभुजों में बाँटता है, हर त्रिभुज 180° रखता है, और 180° + 180° से चारों कोनों के लिए 360° मिलते हैं।"
+     },
+     "body": [
+      {
+       "en": "Draw diagonal AC in quadrilateral ABCD. It makes triangle ABC and triangle ACD.",
+       "hi": "चतुर्भुज ABCD में विकर्ण AC खींचो। इससे त्रिभुज ABC और त्रिभुज ACD बनते हैं।"
+      },
+      {
+       "en": "The three angles of ABC add to 180°, and the three of ACD add to 180°.",
+       "hi": "ABC के तीन कोण 180° तक जुड़ते हैं, और ACD के तीन भी 180° तक।"
+      },
+      {
+       "en": "Together the six angles are exactly the four corners of the quadrilateral, because the diagonal's two angles at A and at C are shared out between the triangles.",
+       "hi": "मिलाकर छह कोण ठीक चतुर्भुज के चारों कोने हैं, क्योंकि A और C पर विकर्ण के दोनों कोण त्रिभुजों में बँट जाते हैं।"
+      },
+      {
+       "en": "So the four interior angles add to 360°, and the shape of the quadrilateral does not matter.",
+       "hi": "इसलिए चारों अंदरूनी कोण 360° तक जुड़ते हैं, और चतुर्भुज का आकार मायने नहीं रखता।"
+      },
+      {
+       "en": "This is why a missing angle is found by subtracting the other three from 360, and why four angles that do not total 360 cannot close into a quadrilateral.",
+       "hi": "इसीलिए छूटा कोण 360 में से बाक़ी तीन घटाकर मिलता है, और इसीलिए जो चार कोण 360 नहीं बनाते वे चतुर्भुज में बंद नहीं हो सकते।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Any quadrilateral, split into two triangles",
+      "hi": "कोई भी चतुर्भुज, दो त्रिभुजों में बँटा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"70,60 250,46 296,170 110,196\" fill=\"#F4F8FD\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><path d=\"M84 68 A18 18 0 0 1 96 56\" fill=\"none\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><path d=\"M238 56 A18 18 0 0 1 250 72\" fill=\"none\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><path d=\"M284 158 A18 18 0 0 0 278 174\" fill=\"none\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><path d=\"M122 190 A18 18 0 0 0 112 178\" fill=\"none\" stroke=\"#8C3B2A\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"60\" x2=\"296\" y2=\"170\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><text data-t=\"sum\" x=\"180\" y=\"216\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"quad\" x=\"180\" y=\"236\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "four angles of a quadrilateral",
+       "hi": "चतुर्भुज के चार कोण"
+      },
+      "sum": {
+       "en": "the four interior angles add to 360°",
+       "hi": "चारों अंदरूनी कोण 360° तक जुड़ते हैं"
+      },
+      "quad": {
+       "en": "a diagonal makes two triangles",
+       "hi": "विकर्ण दो त्रिभुज बनाता है"
+      }
+     },
+     "caption": {
+      "en": "A quadrilateral's four interior angles always add to 360°, because one diagonal cuts it into two triangles and each triangle holds 180°.",
+      "hi": "चतुर्भुज के चारों अंदरूनी कोण हमेशा 360° तक जुड़ते हैं, क्योंकि एक विकर्ण उसे दो त्रिभुजों में काटता है और हर त्रिभुज 180° रखता है।"
+     },
+     "alt": {
+      "en": "An irregular quadrilateral with a marked angle at each corner, a diagonal drawn across it, and the note that the four angles total 360 degrees.",
+      "hi": "हर कोने पर चिह्नित कोण वाला एक अनियमित चतुर्भुज, उस पर खींचा एक विकर्ण, और यह बात कि चारों कोण मिलकर 360 अंश हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-angle-sum",
+     "before": {
+      "en": "Drag the four corners of the quadrilateral and watch the four angle readings add up.",
+      "hi": "चतुर्भुज के चारों कोने खींचो और चारों कोणों की नाप का जोड़ देखो।"
+     },
+     "after": {
+      "en": "However far the corners moved, the four readings stayed at 360°.",
+      "hi": "कोने चाहे जितने खिसके, चारों नापों का जोड़ 360° ही रहा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Three angles of a quadrilateral are 85°, 95° and 110°. Find the fourth.",
+      "hi": "चतुर्भुज के तीन कोण 85°, 95° और 110° हैं। चौथा निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The four angles add to 360°.",
+       "hi": "चारों कोण 360° तक जुड़ते हैं।"
+      },
+      {
+       "en": "85 + 95 + 110 = 290.",
+       "hi": "85 + 95 + 110 = 290।"
+      },
+      {
+       "en": "360 − 290 = 70, so the fourth angle is 70°.",
+       "hi": "360 − 290 = 70, इसलिए चौथा कोण 70° है।"
+      }
+     ],
+     "answer": {
+      "en": "The fourth angle is 70°.",
+      "hi": "चौथा कोण 70° है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now four angles given as 100°, 100°, 80° and 80°. Can they close into a quadrilateral?",
+       "hi": "अब चार कोण 100°, 100°, 80° और 80° दिए हैं। क्या वे चतुर्भुज में बंद हो सकते हैं?"
+      },
+      "shown": [
+       {
+        "en": "yes, since they total 360°",
+        "hi": "हाँ, क्योंकि उनका जोड़ 360° है"
+       },
+       {
+        "en": "no, since two pairs are equal",
+        "hi": "नहीं, क्योंकि दो जोड़े बराबर हैं"
+       },
+       {
+        "en": "no, since all four are not equal",
+        "hi": "नहीं, क्योंकि चारों बराबर नहीं हैं"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t02-q02",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "Can 100°, 100°, 80° and 80° be the four angles of one quadrilateral?",
+        "hi": "क्या 100°, 100°, 80° और 80° एक ही चतुर्भुज के चार कोण हो सकते हैं?"
+       },
+       "options": [
+        {
+         "en": "only if it is a square",
+         "hi": "सिर्फ़ तब, जब वह वर्ग हो"
+        },
+        {
+         "en": "yes, they total 360°",
+         "hi": "हाँ, उनका जोड़ 360° है"
+        },
+        {
+         "en": "no, two pairs are equal",
+         "hi": "नहीं, दो जोड़े बराबर हैं"
+        },
+        {
+         "en": "no, all four must differ",
+         "hi": "नहीं, चारों अलग होने चाहिए"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "A square has four angles of 90°.",
+         "hi": "वर्ग के चारों कोण 90° होते हैं।"
+        },
+        {
+         "en": "Right: 100 + 100 + 80 + 80 = 360.",
+         "hi": "सही: 100 + 100 + 80 + 80 = 360।"
+        },
+        {
+         "en": "Equal pairs are allowed, as in a parallelogram.",
+         "hi": "बराबर जोड़े मान्य हैं, जैसे समांतर चतुर्भुज में।"
+        },
+        {
+         "en": "Nothing requires four different angles.",
+         "hi": "चारों अलग होना ज़रूरी नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t02-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A quadrilateral has three angles of 90°. What is the fourth?",
+       "hi": "एक चतुर्भुज के तीन कोण 90° हैं। चौथा कितना है?"
+      },
+      "options": [
+       {
+        "en": "60°, since 360 is split four ways",
+        "hi": "60°, क्योंकि 360 चार हिस्सों में बँटता है"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "180°, half of 360",
+        "hi": "180°, 360 का आधा"
+       },
+       {
+        "en": "270°, the three added",
+        "hi": "270°, तीनों जोड़कर"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "360 splits four ways only if all are equal from the start.",
+        "hi": "360 चार बराबर हिस्सों में तभी बँटता है जब सब पहले से बराबर हों।"
+       },
+       {
+        "en": "Right: 360 − 270 = 90, so it is a rectangle.",
+        "hi": "सही: 360 − 270 = 90, इसलिए यह आयत है।"
+       },
+       {
+        "en": "Half of 360 would leave the other three at 180.",
+        "hi": "360 का आधा छोड़ने पर बाक़ी तीन 180 रह जाते।"
+       },
+       {
+        "en": "The three add to 270, which is not the fourth.",
+        "hi": "तीनों का जोड़ 270 है, वह चौथा नहीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Subtract the three known angles from 360.",
+      "hi": "तीन ज्ञात कोणों को 360 में से घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A quadrilateral's angles add to 360° only when its sides are equal.",
+      "hi": "चतुर्भुज के कोण 360° तभी जुड़ते हैं जब उसकी भुजाएँ बराबर हों।"
+     },
+     "right": {
+      "en": "The sum comes from the diagonal splitting the shape into two triangles, so it holds for every quadrilateral.",
+      "hi": "जोड़ इसलिए आता है कि विकर्ण आकार को दो त्रिभुजों में बाँटता है, इसलिए वह हर चतुर्भुज में लागू है।"
+     },
+     "why": {
+      "en": "A long thin dart and a nearly square plot both split into two triangles along a diagonal, and each triangle holds 180°. Side lengths and shapes change the angles themselves, never their total.",
+      "hi": "लंबा पतला तीर हो या लगभग वर्गाकार भूखंड, दोनों विकर्ण पर दो त्रिभुजों में बँटते हैं, और हर त्रिभुज 180° रखता है। भुजाओं की लंबाई और आकार कोण बदलते हैं, उनका जोड़ कभी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "One diagonal splits a quadrilateral into two triangles.",
+       "hi": "एक विकर्ण चतुर्भुज को दो त्रिभुजों में बाँटता है।"
+      },
+      {
+       "en": "Two triangles give 180° + 180° = 360°.",
+       "hi": "दो त्रिभुज 180° + 180° = 360° देते हैं।"
+      },
+      {
+       "en": "Every quadrilateral follows this, whatever its shape.",
+       "hi": "हर चतुर्भुज इसका पालन करता है, आकार चाहे जो हो।"
+      },
+      {
+       "en": "A missing angle is 360° minus the other three.",
+       "hi": "छूटा कोण 360° में से बाक़ी तीन घटाकर मिलता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how did the surveyor know the fourth angle was 70° without measuring it?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: सर्वेयर को बिना नापे कैसे पता चला कि चौथा कोण 70° है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t02-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What do the four interior angles of any quadrilateral add to?",
+       "hi": "किसी भी चतुर्भुज के चारों अंदरूनी कोण कितने होते हैं?"
+      },
+      "options": [
+       {
+        "en": "it changes with the shape",
+        "hi": "आकार के साथ बदलता है"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "180°, as in a triangle",
+        "hi": "180°, त्रिभुज की तरह"
+       },
+       {
+        "en": "270°, three right angles",
+        "hi": "270°, तीन समकोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The total stays at 360°.",
+        "hi": "जोड़ 360° ही रहता है।"
+       },
+       {
+        "en": "Right: two triangles of 180° each.",
+        "hi": "सही: 180° के दो त्रिभुज।"
+       },
+       {
+        "en": "180° is a triangle's sum.",
+        "hi": "180° त्रिभुज का जोड़ है।"
+       },
+       {
+        "en": "270° is not a total for four corners.",
+        "hi": "270° चार कोनों का जोड़ नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three angles of a quadrilateral are 100°, 90° and 80°. What is the fourth?",
+       "hi": "चतुर्भुज के तीन कोण 100°, 90° और 80° हैं। चौथा कितना है?"
+      },
+      "options": [
+       {
+        "en": "110°, adding the given ones",
+        "hi": "110°, दिए गए कोण जोड़कर"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "80°, matching the smallest",
+        "hi": "80°, सबसे छोटे के बराबर"
+       },
+       {
+        "en": "180°, a straight angle",
+        "hi": "180°, सीधा कोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The given three total 270, not 110.",
+        "hi": "दिए गए तीन 270 हैं, 110 नहीं।"
+       },
+       {
+        "en": "Right: 360 − 270 = 90.",
+        "hi": "सही: 360 − 270 = 90।"
+       },
+       {
+        "en": "Nothing forces it to match.",
+        "hi": "कोई बाध्यता नहीं कि वह बराबर हो।"
+       },
+       {
+        "en": "That would push the total past 360.",
+        "hi": "उससे जोड़ 360 से बढ़ जाता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c3",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which set of four angles cannot form a quadrilateral?",
+       "hi": "कौन-से चार कोण चतुर्भुज नहीं बना सकते?"
+      },
+      "options": [
+       {
+        "en": "150°, 80°, 70°, 60°, which total 360",
+        "hi": "150°, 80°, 70°, 60°, जोड़ 360"
+       },
+       {
+        "en": "100°, 100°, 100°, 100°",
+        "hi": "100°, 100°, 100°, 100°"
+       },
+       {
+        "en": "90°, 90°, 90°, 90°, all right angles",
+        "hi": "90°, 90°, 90°, 90°, सब समकोण"
+       },
+       {
+        "en": "120°, 60°, 120°, 60°, a parallelogram",
+        "hi": "120°, 60°, 120°, 60°, समांतर चतुर्भुज"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Those total 360° too.",
+        "hi": "इनका जोड़ भी 360° है।"
+       },
+       {
+        "en": "Right: those total 400°, so they cannot close.",
+        "hi": "सही: इनका जोड़ 400° है, इसलिए वे बंद नहीं होंगे।"
+       },
+       {
+        "en": "Those total 360° and give a square.",
+        "hi": "इनका जोड़ 360° है और ये वर्ग बनाते हैं।"
+       },
+       {
+        "en": "Those total 360° and give a parallelogram.",
+        "hi": "इनका जोड़ 360° है और ये समांतर चतुर्भुज बनाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the diagonal give 360°?",
+       "hi": "विकर्ण 360° कैसे देता है?"
+      },
+      "options": [
+       {
+        "en": "it always crosses at 90°",
+        "hi": "वह हमेशा 90° पर कटता है"
+       },
+       {
+        "en": "it makes two triangles",
+        "hi": "वह दो त्रिभुज बनाता है"
+       },
+       {
+        "en": "it halves the shape exactly",
+        "hi": "वह आकार को ठीक आधा बाँटता है"
+       },
+       {
+        "en": "it is the longest line inside",
+        "hi": "वह अंदर की सबसे लंबी रेखा है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Diagonals need not cross at 90°.",
+        "hi": "विकर्णों का 90° पर कटना ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right: 180° twice makes 360°.",
+        "hi": "सही: 180° दो बार मिलकर 360°।"
+       },
+       {
+        "en": "Halving the shape is not what adds angles.",
+        "hi": "आकार आधा होना कोण नहीं जोड़ता।"
+       },
+       {
+        "en": "Length does not decide an angle sum.",
+        "hi": "लंबाई कोण-जोड़ तय नहीं करती।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A quadrilateral has angles 70°, 70°, 110°. What is the fourth?",
+       "hi": "एक चतुर्भुज के कोण 70°, 70°, 110° हैं। चौथा कितना है?"
+      },
+      "options": [
+       {
+        "en": "130°, adding 70 and 60",
+        "hi": "130°, 70 और 60 जोड़कर"
+       },
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "70°, a third equal angle",
+        "hi": "70°, तीसरा बराबर कोण"
+       },
+       {
+        "en": "90°, a right angle",
+        "hi": "90°, समकोण"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only one angle is missing here.",
+        "hi": "यहाँ सिर्फ़ एक कोण छूटा है।"
+       },
+       {
+        "en": "Right: 360 − 250 = 110.",
+        "hi": "सही: 360 − 250 = 110।"
+       },
+       {
+        "en": "That would total 320.",
+        "hi": "उससे जोड़ 320 होता।"
+       },
+       {
+        "en": "That would total 340.",
+        "hi": "उससे जोड़ 340 होता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A plot has three angles of 100°, 90° and 95°. Is it possible?",
+       "hi": "एक भूखंड के तीन कोण 100°, 90° और 95° हैं। क्या यह संभव है?"
+      },
+      "options": [
+       {
+        "en": "no, the fourth would be negative",
+        "hi": "नहीं, चौथा ऋणात्मक होगा"
+       },
+       {
+        "en": "only if two sides are equal",
+        "hi": "सिर्फ़ तब, जब दो भुजाएँ बराबर हों"
+       },
+       {
+        "en": "yes, the fourth is 75°",
+        "hi": "हाँ, चौथा 75° है"
+       },
+       {
+        "en": "no, the total is too small",
+        "hi": "नहीं, जोड़ बहुत छोटा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "75 is positive, so it works.",
+        "hi": "75 धनात्मक है, इसलिए बन जाएगा।"
+       },
+       {
+        "en": "Side lengths do not affect the sum.",
+        "hi": "भुजाओं की लंबाई जोड़ को नहीं बदलती।"
+       },
+       {
+        "en": "Right: 360 − 285 = 75.",
+        "hi": "सही: 360 − 285 = 75।"
+       },
+       {
+        "en": "The three total 285, leaving 75.",
+        "hi": "तीनों का जोड़ 285 है, 75 बचते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A parallelogram has one angle of 65°. What are the other three?",
+       "hi": "समांतर चतुर्भुज का एक कोण 65° है। बाक़ी तीन कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "115°, 115°, 115°",
+        "hi": "115°, 115°, 115°"
+       },
+       {
+        "en": "65°, 90°, 140°, adding wrongly",
+        "hi": "65°, 90°, 140°, ग़लत जोड़"
+       },
+       {
+        "en": "65°, 115°, 115°",
+        "hi": "65°, 115°, 115°"
+       },
+       {
+        "en": "65°, 65°, 65°, all equal",
+        "hi": "65°, 65°, 65°, सब बराबर"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Four angles of 115° would total 460.",
+        "hi": "चार 115° मिलकर 460 होते।"
+       },
+       {
+        "en": "Those total 295, not 360.",
+        "hi": "इनका जोड़ 295 है, 360 नहीं।"
+       },
+       {
+        "en": "Right: opposite angles are equal and the rest make 360.",
+        "hi": "सही: आमने-सामने के कोण बराबर हैं और बाक़ी 360 बनाते हैं।"
+       },
+       {
+        "en": "Four angles of 65° would total 260.",
+        "hi": "चार 65° मिलकर 260 होते।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t02-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the angle sum let a surveyor do?",
+       "hi": "कोण-जोड़ सर्वेयर को क्या करने देता है?"
+      },
+      "options": [
+       {
+        "en": "make all four corners equal",
+        "hi": "चारों कोने बराबर बना देना"
+       },
+       {
+        "en": "keeping a record on a stone",
+        "hi": "पत्थर पर निशान बनाकर रखना"
+       },
+       {
+        "en": "find a corner unmeasured",
+        "hi": "बिना नापे कोना निकालना"
+       },
+       {
+        "en": "measure a side from three angles",
+        "hi": "तीन कोणों से भुजा नापना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The corners stay as they are.",
+        "hi": "कोने जैसे हैं वैसे रहते हैं।"
+       },
+       {
+        "en": "The sum does not change a shape.",
+        "hi": "जोड़ आकार नहीं बदलता।"
+       },
+       {
+        "en": "Right: the fourth angle follows from the other three.",
+        "hi": "सही: चौथा कोण बाक़ी तीन से निकल आता है।"
+       },
+       {
+        "en": "Angles alone give no side length.",
+        "hi": "अकेले कोणों से भुजा नहीं मिलती।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "More quadrilaterals with parallel opposite sides: parallelograms",
+    "hi": "समानांतर आमने-सामने भुजाओं वाले और चतुर्भुज: समांतर चतुर्भुज"
+   },
+   "short": {
+    "en": "A parallelogram is a quadrilateral with both pairs of opposite sides parallel. From that one condition come the rest: opposite sides are equal, opposite angles are equal, two angles next to each other add to 180°, and the diagonals bisect each other. Rectangles, rhombuses and squares are all parallelograms with something extra.",
+    "hi": "समांतर चतुर्भुज वह चतुर्भुज है जिसकी आमने-सामने की दोनों भुजाएँ समानांतर हों। इसी एक शर्त से बाक़ी सब निकलता है: आमने-सामने की भुजाएँ बराबर, आमने-सामने के कोण बराबर, पास-पास के दो कोण 180° तक, और विकर्ण एक-दूसरे को आधा काटते हैं। आयत, समचतुर्भुज और वर्ग सब समांतर चतुर्भुज हैं, कुछ ज़्यादा के साथ।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "4.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Say what makes a quadrilateral a parallelogram and list what follows from it.",
+     "hi": "चतुर्भुज को समांतर चतुर्भुज क्या बनाता है, बताना और उससे क्या निकलता है, गिनाना।"
+    },
+    {
+     "en": "Find the other three angles when one angle of a parallelogram is known.",
+     "hi": "समांतर चतुर्भुज का एक कोण ज्ञात हो तो बाक़ी तीन निकालना।"
+    },
+    {
+     "en": "Place a rectangle, a rhombus and a square inside the parallelogram family.",
+     "hi": "आयत, समचतुर्भुज और वर्ग को समांतर चतुर्भुज के परिवार में रखना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "parallelogram",
+     "hi": "समांतर चतुर्भुज",
+     "gloss": {
+      "en": "a quadrilateral with both pairs of opposite sides parallel",
+      "hi": "वह चतुर्भुज जिसकी आमने-सामने की दोनों भुजाएँ समानांतर हों"
+     }
+    },
+    {
+     "en": "opposite angles",
+     "hi": "आमने-सामने के कोण",
+     "gloss": {
+      "en": "the two angles at corners that face each other",
+      "hi": "आमने-सामने के कोनों पर बने दो कोण"
+     }
+    },
+    {
+     "en": "bisect",
+     "hi": "आधा काटना",
+     "gloss": {
+      "en": "to cut exactly into two equal parts",
+      "hi": "ठीक दो बराबर हिस्सों में काटना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what do the four angles of a quadrilateral add to?",
+       "hi": "पिछला विषय: चतुर्भुज के चारों कोण कितने होते हैं?"
+      },
+      "options": [
+       {
+        "en": "270°, three right angles",
+        "hi": "270°, तीन समकोण"
+       },
+       {
+        "en": "it depends on the shape",
+        "hi": "आकार पर निर्भर है"
+       },
+       {
+        "en": "360°",
+        "hi": "360°"
+       },
+       {
+        "en": "180°, like a triangle",
+        "hi": "180°, त्रिभुज की तरह"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "270° is not the total.",
+        "hi": "270° जोड़ नहीं है।"
+       },
+       {
+        "en": "The total stays 360°.",
+        "hi": "जोड़ 360° ही रहता है।"
+       },
+       {
+        "en": "Right: two triangles of 180° each.",
+        "hi": "सही: 180° के दो त्रिभुज।"
+       },
+       {
+        "en": "180° belongs to a triangle.",
+        "hi": "180° त्रिभुज का है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.2 The angle sum of a quadrilateral",
+      "hi": "4.2 चतुर्भुज के कोणों का जोड़"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A gate hangs on two hinges on one post and a latch on another. Pushed open, it leans, and its top rail stays parallel to its bottom rail. The gate is a parallelogram, and however far it swings, the two diagonals still cut each other in half.",
+      "hi": "एक दरवाज़ा एक खंभे पर दो कब्ज़ों और दूसरे पर एक कुंडी से लटका है। खोलने पर वह झुकता है, और उसकी ऊपरी पट्टी नीचे की पट्टी के समानांतर रहती है। दरवाज़ा समांतर चतुर्भुज है, और वह चाहे जितना खुले, दोनों विकर्ण फिर भी एक-दूसरे को आधा काटते हैं।"
+     },
+     "question": {
+      "en": "Why does one condition, two pairs of parallel sides, force so much else to be equal?",
+      "hi": "एक शर्त, आमने-सामने की दोनों भुजाओं का समानांतर होना, इतना कुछ बराबर होने पर क्यों मजबूर कर देती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One condition, and what it drags along",
+      "hi": "एक शर्त, और उसके साथ क्या आता है"
+     },
+     "plain": {
+      "en": "In my own sentence: parallel opposite sides make the angles at neighbouring corners add to 180°, and from there opposite angles come out equal, opposite sides come out equal, and the diagonals bisect.",
+      "hi": "मेरे अपने वाक्य में: समानांतर आमने-सामने भुजाएँ पड़ोसी कोनों के कोणों को 180° तक जोड़ देती हैं, और वहाँ से आमने-सामने के कोण बराबर, आमने-सामने की भुजाएँ बराबर, और विकर्ण आधे काटने वाले निकलते हैं।"
+     },
+     "body": [
+      {
+       "en": "In parallelogram ABCD with AB parallel to DC, the angles A and D are on the same side of a line crossing two parallels, so they add to 180°.",
+       "hi": "समांतर चतुर्भुज ABCD में AB, DC के समानांतर है, इसलिए A और D दो समानांतर रेखाओं को काटने वाली रेखा के एक ही ओर हैं और 180° तक जुड़ते हैं।"
+      },
+      {
+       "en": "The same reasoning gives B + C = 180°. So A + D = B + C, and with A + B + C + D = 360° it follows that A = C and B = D.",
+       "hi": "इसी तरह B + C = 180°। इसलिए A + D = B + C, और A + B + C + D = 360° से निकलता है कि A = C और B = D।"
+      },
+      {
+       "en": "The diagonal AC cuts the parallelogram into two triangles with two equal angles and a shared side, so AB = DC and AD = BC.",
+       "hi": "विकर्ण AC समांतर चतुर्भुज को दो त्रिभुजों में काटता है जिनमें दो कोण बराबर और एक भुजा साझा है, इसलिए AB = DC और AD = BC।"
+      },
+      {
+       "en": "The two diagonals bisect each other: the triangles on either side of the crossing point have equal angles and an equal side, so the halves match.",
+       "hi": "दोनों विकर्ण एक-दूसरे को आधा काटते हैं: कटान बिंदु के दोनों ओर के त्रिभुजों के कोण बराबर और एक भुजा बराबर है, इसलिए आधे हिस्से मिलते हैं।"
+      },
+      {
+       "en": "Add one extra condition and you get a named shape: a right angle gives a rectangle, four equal sides give a rhombus, and both give a square.",
+       "hi": "एक अतिरिक्त शर्त जोड़ो तो नाम वाला आकार मिलता है: समकोण से आयत, चार बराबर भुजाओं से समचतुर्भुज, और दोनों से वर्ग।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A parallelogram with both diagonals",
+      "hi": "दोनों विकर्णों वाला समांतर चतुर्भुज"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"90,60 270,60 230,180 50,180\" fill=\"#F4F8FD\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><line x1=\"90\" y1=\"60\" x2=\"230\" y2=\"180\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><line x1=\"270\" y1=\"60\" x2=\"50\" y2=\"180\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><path d=\"M152 56 L152 66 M148 62 L156 62\" fill=\"none\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><path d=\"M168 56 L168 66 M164 62 L172 62\" fill=\"none\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><text data-t=\"par\" x=\"180\" y=\"200\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"opp\" x=\"180\" y=\"222\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"bis\" x=\"180\" y=\"242\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "the parallelogram",
+       "hi": "समांतर चतुर्भुज"
+      },
+      "par": {
+       "en": "both pairs of opposite sides are parallel",
+       "hi": "आमने-सामने की दोनों भुजाएँ समानांतर"
+      },
+      "opp": {
+       "en": "opposite angles are equal",
+       "hi": "आमने-सामने के कोण बराबर"
+      },
+      "bis": {
+       "en": "its diagonals bisect each other",
+       "hi": "इसके विकर्ण एक-दूसरे को आधा काटते हैं"
+      }
+     },
+     "caption": {
+      "en": "A parallelogram has both pairs of opposite sides parallel and equal, its opposite angles are equal, its neighbouring angles add to 180°, and its diagonals cut each other in half.",
+      "hi": "समांतर चतुर्भुज की आमने-सामने की दोनों भुजाएँ समानांतर और बराबर होती हैं, उसके आमने-सामने के कोण बराबर होते हैं, पड़ोसी कोण 180° तक जुड़ते हैं, और उसके विकर्ण एक-दूसरे को आधा काटते हैं।"
+     },
+     "alt": {
+      "en": "A slanted parallelogram with both diagonals drawn, marked parallel sides, and three labels: opposite sides parallel, opposite angles equal, diagonals bisecting.",
+      "hi": "दोनों विकर्णों वाला एक झुका समांतर चतुर्भुज, समानांतर भुजाओं के निशान, और तीन लेबल: आमने-सामने भुजाएँ समानांतर, आमने-सामने कोण बराबर, विकर्ण आधे काटते।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-parallelogram",
+     "before": {
+      "en": "Build a parallelogram and check that each pair of opposite sides stays parallel as you drag.",
+      "hi": "समांतर चतुर्भुज बनाओ और खींचते हुए जाँचो कि आमने-सामने की दोनों भुजाएँ समानांतर रहती हैं।"
+     },
+     "after": {
+      "en": "The opposite angles stayed equal and the neighbouring ones kept adding to 180°.",
+      "hi": "आमने-सामने के कोण बराबर रहे और पड़ोसी कोण 180° तक जुड़ते रहे।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-family",
+     "before": {
+      "en": "Sort the six shapes into the parallelogram family, then say what each one adds.",
+      "hi": "छह आकारों को समांतर चतुर्भुज के परिवार में बाँटो, फिर बताओ कि हर एक क्या जोड़ता है।"
+     },
+     "after": {
+      "en": "Rectangle adds right angles, rhombus adds equal sides, square adds both, and the kite and trapezium stay outside.",
+      "hi": "आयत समकोण जोड़ता है, समचतुर्भुज बराबर भुजाएँ, वर्ग दोनों, और पतंग और समलंब बाहर रहते हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "One angle of a parallelogram is 65°. Find the other three.",
+      "hi": "समांतर चतुर्भुज का एक कोण 65° है। बाक़ी तीन निकालो।"
+     },
+     "steps": [
+      {
+       "en": "The opposite angle is equal, so it is also 65°.",
+       "hi": "आमने-सामने का कोण बराबर है, इसलिए वह भी 65° है।"
+      },
+      {
+       "en": "The angle next to 65° adds with it to 180°, so it is 115°.",
+       "hi": "65° के पास वाला कोण उसके साथ 180° बनाता है, इसलिए वह 115° है।"
+      },
+      {
+       "en": "The fourth is opposite the 115°, so it is 115° as well, and 65 + 65 + 115 + 115 = 360.",
+       "hi": "चौथा 115° के आमने-सामने है, इसलिए वह भी 115°, और 65 + 65 + 115 + 115 = 360।"
+      }
+     ],
+     "answer": {
+      "en": "The angles are 65°, 115°, 65° and 115°.",
+      "hi": "कोण 65°, 115°, 65° और 115° हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a parallelogram with one angle of 90°. What shape is it?",
+       "hi": "अब एक समांतर चतुर्भुज, जिसका एक कोण 90° है। वह कौन-सा आकार है?"
+      },
+      "shown": [
+       {
+        "en": "a rectangle",
+        "hi": "आयत"
+       },
+       {
+        "en": "a rhombus, since all sides equal",
+        "hi": "समचतुर्भुज, क्योंकि सब भुजाएँ बराबर"
+       },
+       {
+        "en": "a trapezium, one pair parallel",
+        "hi": "समलंब, एक जोड़ा समानांतर"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t03-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A parallelogram has one angle of 90°. Which shape must it be?",
+        "hi": "समांतर चतुर्भुज का एक कोण 90° है। वह कौन-सा आकार होगा?"
+       },
+       "options": [
+        {
+         "en": "a trapezium, one pair parallel",
+         "hi": "समलंब, एक जोड़ा समानांतर"
+        },
+        {
+         "en": "a kite, two pairs equal",
+         "hi": "पतंग, दो जोड़े बराबर"
+        },
+        {
+         "en": "a rectangle",
+         "hi": "आयत"
+        },
+        {
+         "en": "a rhombus, all sides equal",
+         "hi": "समचतुर्भुज, सब भुजाएँ बराबर"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "It already has two pairs parallel.",
+         "hi": "इसमें पहले से दो जोड़े समानांतर हैं।"
+        },
+        {
+         "en": "A kite has only one pair of equal opposite angles.",
+         "hi": "पतंग में आमने-सामने के कोणों का एक ही जोड़ा बराबर होता है।"
+        },
+        {
+         "en": "Right: one right angle makes all four right angles.",
+         "hi": "सही: एक समकोण चारों को समकोण बना देता है।"
+        },
+        {
+         "en": "Equal sides need a separate condition.",
+         "hi": "बराबर भुजाओं के लिए अलग शर्त चाहिए।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t03-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a parallelogram, two angles next to each other add to what?",
+       "hi": "समांतर चतुर्भुज में पास-पास के दो कोण कितने बनाते हैं?"
+      },
+      "options": [
+       {
+        "en": "360°, the whole sum",
+        "hi": "360°, पूरा जोड़"
+       },
+       {
+        "en": "whatever the other two give",
+        "hi": "जो बाक़ी दो देते हैं"
+       },
+       {
+        "en": "180°",
+        "hi": "180°"
+       },
+       {
+        "en": "90°, since the sides are parallel",
+        "hi": "90°, क्योंकि भुजाएँ समानांतर हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "360° is all four angles together.",
+        "hi": "360° चारों कोण मिलाकर है।"
+       },
+       {
+        "en": "They always give exactly 180°.",
+        "hi": "वे हमेशा ठीक 180° देते हैं।"
+       },
+       {
+        "en": "Right: neighbouring angles are supplementary.",
+        "hi": "सही: पड़ोसी कोण 180° बनाते हैं।"
+       },
+       {
+        "en": "Parallel sides do not force 90°.",
+        "hi": "समानांतर भुजाएँ 90° नहीं देतीं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Two parallel lines crossed by a side make the neighbouring angles add to 180°.",
+      "hi": "दो समानांतर रेखाओं को एक भुजा काटती है, जिससे पड़ोसी कोण 180° बनाते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A parallelogram must have all four sides equal, like a rhombus.",
+      "hi": "समांतर चतुर्भुज की चारों भुजाएँ बराबर होनी चाहिए, समचतुर्भुज की तरह।"
+     },
+     "right": {
+      "en": "Only the opposite sides must be equal, and a rectangle with 8 cm and 6 cm sides is a parallelogram too.",
+      "hi": "सिर्फ़ आमने-सामने की भुजाएँ बराबर चाहिए, और 8 सेमी बाई 6 सेमी का आयत भी समांतर चतुर्भुज है।"
+     },
+     "why": {
+      "en": "The defining condition is two pairs of parallel sides, nothing about equal sides. A rhombus is the special case where all four sides happen to be equal, and a square is the case where that meets a right angle.",
+      "hi": "परिभाषा की शर्त दो जोड़े समानांतर भुजाएँ हैं, बराबर भुजाओं की कोई शर्त नहीं। समचतुर्भुज वह ख़ास हालत है जहाँ चारों भुजाएँ बराबर निकलती हैं, और वर्ग वह हालत जहाँ वह समकोण से मिलती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A parallelogram has both pairs of opposite sides parallel.",
+       "hi": "समांतर चतुर्भुज की आमने-सामने की दोनों भुजाएँ समानांतर होती हैं।"
+      },
+      {
+       "en": "Its opposite sides and opposite angles are equal.",
+       "hi": "उसकी आमने-सामने की भुजाएँ और कोण बराबर होते हैं।"
+      },
+      {
+       "en": "Neighbouring angles add to 180°.",
+       "hi": "पड़ोसी कोण 180° तक जुड़ते हैं।"
+      },
+      {
+       "en": "Its diagonals bisect each other, and rectangle, rhombus and square are all special cases.",
+       "hi": "उसके विकर्ण एक-दूसरे को आधा काटते हैं, और आयत, समचतुर्भुज और वर्ग सब ख़ास हालतें हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why does two pairs of parallel sides force the angles and the diagonals to behave?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: आमने-सामने की दोनों भुजाओं का समानांतर होना कोणों और विकर्णों को क्यों बाँध देता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t03-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What must be true of a parallelogram?",
+       "hi": "समांतर चतुर्भुज में क्या सच होना चाहिए?"
+      },
+      "options": [
+       {
+        "en": "all four angles are right angles",
+        "hi": "चारों कोण समकोण ही हैं"
+       },
+       {
+        "en": "one pair of opposite sides is parallel",
+        "hi": "आमने-सामने की एक ही जोड़ी समानांतर है"
+       },
+       {
+        "en": "both pairs parallel",
+        "hi": "दोनों जोड़े समानांतर"
+       },
+       {
+        "en": "all four sides are equal",
+        "hi": "चारों भुजाएँ बराबर हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Right angles give a rectangle, another special case.",
+        "hi": "समकोण आयत देते हैं, दूसरी ख़ास हालत।"
+       },
+       {
+        "en": "One pair only gives a trapezium.",
+        "hi": "एक ही जोड़ा समलंब देता है।"
+       },
+       {
+        "en": "Right: that is the defining condition.",
+        "hi": "सही: यही परिभाषा की शर्त है।"
+       },
+       {
+        "en": "Equal sides give a rhombus, which is a special case.",
+        "hi": "बराबर भुजाएँ समचतुर्भुज देती हैं, जो ख़ास हालत है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "One angle of a parallelogram is 70°. What is the angle next to it?",
+       "hi": "समांतर चतुर्भुज का एक कोण 70° है। उसके पास वाला कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "20°, since 90 − 70 = 20",
+        "hi": "20°, क्योंकि 90 − 70 = 20"
+       },
+       {
+        "en": "290°, since 360 − 70 = 290",
+        "hi": "290°, क्योंकि 360 − 70 = 290"
+       },
+       {
+        "en": "110°",
+        "hi": "110°"
+       },
+       {
+        "en": "70°, since opposite angles match",
+        "hi": "70°, क्योंकि आमने-सामने के कोण मिलते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "90° is not a total for two angles here.",
+        "hi": "यहाँ 90° दो कोणों का जोड़ नहीं है।"
+       },
+       {
+        "en": "That subtracts from the wrong total.",
+        "hi": "वह ग़लत जोड़ से घटाता है।"
+       },
+       {
+        "en": "Right: neighbouring angles add to 180°.",
+        "hi": "सही: पड़ोसी कोण 180° बनाते हैं।"
+       },
+       {
+        "en": "The opposite angle is 70°, not the neighbour.",
+        "hi": "आमने-सामने का कोण 70° है, पड़ोसी नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do the diagonals of a parallelogram do?",
+       "hi": "समांतर चतुर्भुज के विकर्ण क्या करते हैं?"
+      },
+      "options": [
+       {
+        "en": "they cross at 90° always",
+        "hi": "वे हमेशा 90° पर मिलते हैं"
+       },
+       {
+        "en": "they never cross inside",
+        "hi": "वे अंदर कभी नहीं मिलते"
+       },
+       {
+        "en": "they bisect each other",
+        "hi": "वे आधा काटते हैं"
+       },
+       {
+        "en": "they are always equal in length",
+        "hi": "वे हमेशा बराबर होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "90° at the crossing holds only in a rhombus.",
+        "hi": "कटान पर 90° सिर्फ़ समचतुर्भुज में होता है।"
+       },
+       {
+        "en": "They always cross inside.",
+        "hi": "वे हमेशा अंदर कटते हैं।"
+       },
+       {
+        "en": "Right: each diagonal is cut in half at the crossing.",
+        "hi": "सही: हर विकर्ण कटान पर आधा कटता है।"
+       },
+       {
+        "en": "Equal diagonals hold only in a rectangle.",
+        "hi": "बराबर विकर्ण सिर्फ़ आयत में होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which shape is a parallelogram but not a rectangle?",
+       "hi": "कौन-सा आकार समांतर चतुर्भुज है पर आयत नहीं?"
+      },
+      "options": [
+       {
+        "en": "a rectangle 9 cm by 4 cm",
+        "hi": "9 सेमी बाई 4 सेमी का आयत"
+       },
+       {
+        "en": "a trapezium with one parallel pair",
+        "hi": "एक समानांतर जोड़े वाला समलंब"
+       },
+       {
+        "en": "a slanted parallelogram",
+        "hi": "झुका समांतर चतुर्भुज"
+       },
+       {
+        "en": "a square with four right angles",
+        "hi": "चार समकोण वाला ही वर्ग"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A rectangle is a rectangle.",
+        "hi": "आयत आयत ही है।"
+       },
+       {
+        "en": "A trapezium is not a parallelogram.",
+        "hi": "समलंब समांतर चतुर्भुज नहीं है।"
+       },
+       {
+        "en": "Right: it has both pairs parallel but no right angles.",
+        "hi": "सही: उसमें दोनों जोड़े समानांतर हैं पर समकोण नहीं।"
+       },
+       {
+        "en": "A square is a rectangle.",
+        "hi": "वर्ग आयत है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In a parallelogram, one angle is 120°. What are the other three?",
+       "hi": "समांतर चतुर्भुज में एक कोण 120° है। बाक़ी तीन कितने हैं?"
+      },
+      "options": [
+       {
+        "en": "60°, 60°, 60°, all sixty",
+        "hi": "60°, 60°, 60°, सब साठ"
+       },
+       {
+        "en": "120°, 90°, 30°",
+        "hi": "120°, 90°, 30°"
+       },
+       {
+        "en": "120°, 60°, 60°",
+        "hi": "120°, 60°, 60°"
+       },
+       {
+        "en": "120°, 120°, 120°",
+        "hi": "120°, 120°, 120°"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Four angles of 60° total 240°.",
+        "hi": "चार 60° मिलकर 240° होते।"
+       },
+       {
+        "en": "Those total 240°, so they cannot close.",
+        "hi": "इनका जोड़ 240° है, इसलिए बंद नहीं होंगे।"
+       },
+       {
+        "en": "Right: opposite equal, neighbours making 180°.",
+        "hi": "सही: आमने-सामने बराबर, पड़ोसी 180° बनाते।"
+       },
+       {
+        "en": "Four angles of 120° total 480°.",
+        "hi": "चार 120° मिलकर 480° होते।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A rhombus is a parallelogram. What does it add?",
+       "hi": "समचतुर्भुज समांतर चतुर्भुज है। वह क्या जोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "one pair of parallel sides",
+        "hi": "एक जोड़ा समानांतर भुजाएँ"
+       },
+       {
+        "en": "unequal diagonals",
+        "hi": "असमान विकर्ण होते"
+       },
+       {
+        "en": "four equal sides",
+        "hi": "चार बराबर भुजाएँ"
+       },
+       {
+        "en": "four right angles",
+        "hi": "चारों कोण समकोण होते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "It already has two parallel pairs.",
+        "hi": "इसमें पहले से दो जोड़े समानांतर हैं।"
+       },
+       {
+        "en": "Its diagonals are not equal, but that is not an addition.",
+        "hi": "उसके विकर्ण बराबर नहीं होते, पर वह जोड़ नहीं है।"
+       },
+       {
+        "en": "Right: equal sides are what make it a rhombus.",
+        "hi": "सही: बराबर भुजाएँ ही उसे समचतुर्भुज बनाती हैं।"
+       },
+       {
+        "en": "Right angles would make it a square.",
+        "hi": "समकोण उसे वर्ग बना देते।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A gate is a parallelogram with sides 2 m and 1 m. Which is true as it swings?",
+       "hi": "एक दरवाज़ा समांतर चतुर्भुज है, भुजाएँ 2 मी और 1 मी। खुलते समय क्या सच है?"
+      },
+      "options": [
+       {
+        "en": "both sides and angles change",
+        "hi": "भुजाएँ और कोण दोनों बदलते हैं"
+       },
+       {
+        "en": "neither changes while it swings",
+        "hi": "झूलते समय कुछ भी नहीं बदलता"
+       },
+       {
+        "en": "angles change, sides do not",
+        "hi": "कोण बदलते हैं, भुजाएँ नहीं"
+       },
+       {
+        "en": "its sides change, its angles do not",
+        "hi": "भुजाएँ बदलती हैं, कोण नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only the angles move.",
+        "hi": "सिर्फ़ कोण खिसकते हैं।"
+       },
+       {
+        "en": "The angles open and close.",
+        "hi": "कोण खुलते-बंद होते हैं।"
+       },
+       {
+        "en": "Right: the side lengths are fixed by the wood.",
+        "hi": "सही: भुजाओं की लंबाई लकड़ी से तय है।"
+       },
+       {
+        "en": "The wood keeps its length.",
+        "hi": "लकड़ी अपनी लंबाई रखती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t03-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Two angles of a quadrilateral are 80° each and the other two are 100° each. Is it a parallelogram?",
+       "hi": "चतुर्भुज के दो कोण 80°-80° और दो 100°-100° हैं। क्या वह समांतर चतुर्भुज है?"
+      },
+      "options": [
+       {
+        "en": "no, all four angles must be equal",
+        "hi": "नहीं, चारों कोण बराबर चाहिए"
+       },
+       {
+        "en": "yes, since all sides are equal",
+        "hi": "हाँ, क्योंकि सारी भुजाएँ बराबर हैं"
+       },
+       {
+        "en": "yes, opposite angles match",
+        "hi": "हाँ, आमने-सामने कोण बराबर"
+       },
+       {
+        "en": "no, the total of 360 is wrong",
+        "hi": "नहीं, जोड़ ग़लत है, 360 नहीं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only opposite angles need be equal.",
+        "hi": "सिर्फ़ आमने-सामने के कोण बराबर चाहिए।"
+       },
+       {
+        "en": "Nothing here says the sides are equal.",
+        "hi": "यहाँ भुजाओं के बराबर होने की बात नहीं।"
+       },
+       {
+        "en": "Right: equal opposite angles with a 360° total fit a parallelogram.",
+        "hi": "सही: बराबर आमने-सामने कोण और 360° जोड़ समांतर चतुर्भुज में बैठते हैं।"
+       },
+       {
+        "en": "The total is 360°, which is right.",
+        "hi": "जोड़ 360° है, जो सही है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "Quadrilaterals with equal sidelengths: rhombus and square",
+    "hi": "बराबर भुजाओं वाले चतुर्भुज: समचतुर्भुज और वर्ग"
+   },
+   "short": {
+    "en": "A rhombus is a parallelogram with all four sides equal. Its diagonals meet at 90°, they bisect each other, and each one halves the corner angles it passes through. A square is a rhombus with a right angle, so it has everything a rhombus has and equal diagonals as well.",
+    "hi": "समचतुर्भुज वह समांतर चतुर्भुज है जिसकी चारों भुजाएँ बराबर हों। उसके विकर्ण 90° पर मिलते हैं, एक-दूसरे को आधा काटते हैं, और हर विकर्ण उन कोनों के कोण आधा करता है जिनसे वह गुज़रता है। वर्ग वह समचतुर्भुज है जिसमें समकोण हो, इसलिए उसमें समचतुर्भुज का सब कुछ और बराबर विकर्ण भी होते हैं।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.4"
+   ],
+   "outcomes": [
+    {
+     "en": "List what a rhombus has beyond a parallelogram.",
+     "hi": "समचतुर्भुज में समांतर चतुर्भुज से ज़्यादा क्या है, गिनाना।"
+    },
+    {
+     "en": "Use the right-angled crossing of the diagonals to find a missing length or angle.",
+     "hi": "विकर्णों के समकोण कटान से छूटी लंबाई या कोण निकालना।"
+    },
+    {
+     "en": "Say exactly what a square adds to a rhombus.",
+     "hi": "वर्ग समचतुर्भुज में ठीक क्या जोड़ता है, बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "rhombus",
+     "hi": "समचतुर्भुज",
+     "gloss": {
+      "en": "a parallelogram with all four sides equal",
+      "hi": "वह समांतर चतुर्भुज जिसकी चारों भुजाएँ बराबर हों"
+     }
+    },
+    {
+     "en": "perpendicular",
+     "hi": "लंबवत",
+     "gloss": {
+      "en": "meeting at a right angle",
+      "hi": "समकोण पर मिलना"
+     }
+    },
+    {
+     "en": "angle bisector",
+     "hi": "कोण-समद्विभाजक",
+     "gloss": {
+      "en": "a line that cuts an angle into two equal parts",
+      "hi": "वह रेखा जो कोण को दो बराबर हिस्सों में काटे"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: what do the diagonals of a parallelogram do?",
+       "hi": "पिछला विषय: समांतर चतुर्भुज के विकर्ण क्या करते हैं?"
+      },
+      "options": [
+       {
+        "en": "they always meet at 90°",
+        "hi": "वे हमेशा 90° पर मिलते हैं"
+       },
+       {
+        "en": "they never meet inside",
+        "hi": "वे अंदर कभी नहीं मिलते"
+       },
+       {
+        "en": "they bisect each other",
+        "hi": "वे आधा काटते हैं"
+       },
+       {
+        "en": "they are always equal in length",
+        "hi": "वे हमेशा बराबर होते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "90° at the crossing belongs to a rhombus.",
+        "hi": "कटान पर 90° समचतुर्भुज का होता है।"
+       },
+       {
+        "en": "They always meet inside.",
+        "hi": "वे हमेशा अंदर मिलते हैं।"
+       },
+       {
+        "en": "Right: each is cut in half at the crossing.",
+        "hi": "सही: कटान पर हर एक आधा कटता है।"
+       },
+       {
+        "en": "Equal diagonals belong to a rectangle.",
+        "hi": "बराबर विकर्ण आयत के होते हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.3 Parallelograms",
+      "hi": "4.3 समांतर चतुर्भुज"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A kite-maker cuts four equal sticks and strings them into a frame. Squeezed one way it stands tall and narrow, pressed the other way it lies flat, and each time the two cross-sticks meet at exactly 90°. The frame is a rhombus in every position.",
+      "hi": "एक पतंग बनाने वाला चार बराबर डंडियाँ काटकर उन्हें धागे से जोड़ता है। एक तरफ़ दबाओ तो वह लंबा और पतला खड़ा होता है, दूसरी तरफ़ दबाओ तो चपटा लेट जाता है, और हर बार दोनों क्रॉस-डंडियाँ ठीक 90° पर मिलती हैं। हर हालत में ढाँचा समचतुर्भुज है।"
+     },
+     "question": {
+      "en": "Why do equal sides keep the diagonals at 90°, even as the shape changes?",
+      "hi": "बराबर भुजाएँ आकार बदलने पर भी विकर्णों को 90° पर क्यों रखती हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Equal sides, and the crossing they force",
+      "hi": "बराबर भुजाएँ, और उनसे तय कटान"
+     },
+     "plain": {
+      "en": "In my own sentence: with all four sides equal, the two triangles made by a diagonal are mirror images, so that diagonal is an angle bisector, and the two diagonals end up perpendicular.",
+      "hi": "मेरे अपने वाक्य में: चारों भुजाएँ बराबर होने पर विकर्ण से बने दोनों त्रिभुज एक-दूसरे के प्रतिबिंब हैं, इसलिए वह विकर्ण कोण-समद्विभाजक है, और दोनों विकर्ण लंबवत निकलते हैं।"
+     },
+     "body": [
+      {
+       "en": "A rhombus is a parallelogram, so its diagonals already bisect each other and its opposite angles are equal.",
+       "hi": "समचतुर्भुज समांतर चतुर्भुज है, इसलिए उसके विकर्ण पहले से एक-दूसरे को आधा काटते हैं और आमने-सामने के कोण बराबर हैं।"
+      },
+      {
+       "en": "Diagonal AC makes triangles ABC and ADC, and with AB = AD and BC = DC those triangles are mirror images. So AC halves the angles at A and C.",
+       "hi": "विकर्ण AC त्रिभुज ABC और ADC बनाता है, और AB = AD और BC = DC से वे त्रिभुज प्रतिबिंब बनते हैं। इसलिए AC, A और C के कोण आधा करता है।"
+      },
+      {
+       "en": "The same argument with the other diagonal makes BD an angle bisector too. Two lines that halve the same angle pair must meet at 90°.",
+       "hi": "दूसरे विकर्ण के साथ वही तर्क BD को भी कोण-समद्विभाजक बनाता है। जो दो रेखाएँ एक ही कोण-जोड़े को आधा करें, वे 90° पर मिलती हैं।"
+      },
+      {
+       "en": "So the diagonals of a rhombus are perpendicular, and each one halves the corner angles.",
+       "hi": "इसलिए समचतुर्भुज के विकर्ण लंबवत होते हैं, और हर एक कोनों के कोण आधा करता है।"
+      },
+      {
+       "en": "A square is a rhombus with one right angle, which makes every angle a right angle and the two diagonals equal as well. So a square is both a rectangle and a rhombus.",
+       "hi": "वर्ग वह समचतुर्भुज है जिसमें एक समकोण हो, जिससे हर कोण समकोण और दोनों विकर्ण बराबर भी हो जाते हैं। इसलिए वर्ग आयत भी है और समचतुर्भुज भी।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A rhombus: four equal sides, crossed diagonals",
+      "hi": "समचतुर्भुज: चार बराबर भुजाएँ, कटते विकर्ण"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"180,46 286,120 180,194 74,120\" fill=\"#F4F8FD\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><line x1=\"180\" y1=\"46\" x2=\"180\" y2=\"194\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><line x1=\"74\" y1=\"120\" x2=\"286\" y2=\"120\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><path d=\"M180 120 L192 120 L192 108\" fill=\"none\" stroke=\"#1C6B4A\" stroke-width=\"1.6\"/><text data-t=\"rho\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"perp\" x=\"180\" y=\"236\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "the rhombus and the square",
+       "hi": "समचतुर्भुज और वर्ग"
+      },
+      "rho": {
+       "en": "a rhombus: all four sides equal",
+       "hi": "समचतुर्भुज: चारों भुजाएँ बराबर"
+      },
+      "perp": {
+       "en": "perpendicular diagonals, angle bisector",
+       "hi": "लंबवत विकर्ण, कोण-समद्विभाजक"
+      }
+     },
+     "caption": {
+      "en": "A rhombus has four equal sides, its diagonals cross at right angles and bisect each other, and each diagonal cuts a corner angle in half. A square is a rhombus that also has right angles.",
+      "hi": "समचतुर्भुज की चारों भुजाएँ बराबर होती हैं, उसके विकर्ण समकोण पर कटते हैं और एक-दूसरे को आधा काटते हैं, और हर विकर्ण कोने का कोण आधा करता है। वर्ग वह समचतुर्भुज है जिसमें समकोण भी हों।"
+     },
+     "alt": {
+      "en": "A diamond-shaped rhombus with both diagonals drawn and a right-angle mark where they cross, plus two labels: four equal sides, and diagonals crossing at 90 degrees and halving the corner angles.",
+      "hi": "दोनों विकर्णों वाला हीरे जैसा समचतुर्भुज, कटान पर समकोण का निशान, और दो लेबल: चारों भुजाएँ बराबर, और विकर्ण 90 अंश पर कटते और कोनों के कोण आधे करते हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-rhombus",
+     "before": {
+      "en": "Build a rhombus, then squeeze it and watch the diagonals and the corner angles.",
+      "hi": "समचतुर्भुज बनाओ, फिर उसे दबाओ और विकर्णों और कोनों के कोण देखो।"
+     },
+     "after": {
+      "en": "The diagonals stayed at 90° and kept halving the corners, while the angles themselves changed.",
+      "hi": "विकर्ण 90° पर रहे और कोनों को आधा करते रहे, जबकि कोण ख़ुद बदलते रहे।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A rhombus has diagonals of 12 cm and 16 cm. How long is each side?",
+      "hi": "एक समचतुर्भुज के विकर्ण 12 सेमी और 16 सेमी हैं। हर भुजा कितनी है?"
+     },
+     "steps": [
+      {
+       "en": "The diagonals bisect each other, so the halves are 6 cm and 8 cm.",
+       "hi": "विकर्ण एक-दूसरे को आधा काटते हैं, इसलिए आधे 6 सेमी और 8 सेमी हैं।"
+      },
+      {
+       "en": "They meet at 90°, so each half and the side make a right triangle with legs 6 and 8.",
+       "hi": "वे 90° पर मिलते हैं, इसलिए हर आधा और भुजा 6 और 8 भुजाओं वाला समकोण त्रिभुज बनाते हैं।"
+      },
+      {
+       "en": "6² + 8² = 36 + 64 = 100, so the side is 10 cm.",
+       "hi": "6² + 8² = 36 + 64 = 100, इसलिए भुजा 10 सेमी है।"
+      }
+     ],
+     "answer": {
+      "en": "Each side is 10 cm.",
+      "hi": "हर भुजा 10 सेमी है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now a rhombus with diagonals of 6 cm and 8 cm. What is each side?",
+       "hi": "अब 6 सेमी और 8 सेमी विकर्णों वाला समचतुर्भुज। हर भुजा कितनी?"
+      },
+      "shown": [
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "7 cm, the average of the diagonals",
+        "hi": "7 सेमी, विकर्णों का औसत"
+       },
+       {
+        "en": "10 cm, half of their sum",
+        "hi": "10 सेमी, उनके जोड़ का आधा"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A rhombus has diagonals of 6 cm and 8 cm. How long is each side?",
+        "hi": "समचतुर्भुज के विकर्ण 6 सेमी और 8 सेमी हैं। हर भुजा कितनी है?"
+       },
+       "options": [
+        {
+         "en": "10 cm, half their sum",
+         "hi": "10 सेमी, उनके जोड़ का आधा"
+        },
+        {
+         "en": "14 cm, their sum minus two",
+         "hi": "14 सेमी, जोड़ में से दो घटाकर"
+        },
+        {
+         "en": "5 cm",
+         "hi": "5 सेमी"
+        },
+        {
+         "en": "7 cm, averaging the diagonals",
+         "hi": "7 सेमी, विकर्णों का औसत"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That is half the perimeter.",
+         "hi": "वह परिमाप का आधा है।"
+        },
+        {
+         "en": "Nothing here adds to 14.",
+         "hi": "यहाँ 14 कहीं से नहीं आता।"
+        },
+        {
+         "en": "Right: halves 3 and 4 give a side of 5.",
+         "hi": "सही: आधे 3 और 4 से भुजा 5 मिलती है।"
+        },
+        {
+         "en": "The average is not a side.",
+         "hi": "औसत भुजा नहीं होता।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rhombus has one angle of 60°. What is the angle at the next corner?",
+       "hi": "समचतुर्भुज का एक कोण 60° है। अगले कोने का कोण कितना है?"
+      },
+      "options": [
+       {
+        "en": "30°, half of sixty",
+        "hi": "30°, साठ का आधा"
+       },
+       {
+        "en": "300°, the rest of the turn",
+        "hi": "300°, घुमाव का बाक़ी"
+       },
+       {
+        "en": "120°",
+        "hi": "120°"
+       },
+       {
+        "en": "60°, since all angles match",
+        "hi": "60°, क्योंकि सब कोण मिलते हैं"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Half the angle is what a diagonal makes.",
+        "hi": "कोण का आधा विकर्ण बनाता है।"
+       },
+       {
+        "en": "That is the rest of a full turn.",
+        "hi": "वह पूरे घुमाव का बाक़ी है।"
+       },
+       {
+        "en": "Right: neighbouring angles add to 180°.",
+        "hi": "सही: पड़ोसी कोण 180° बनाते हैं।"
+       },
+       {
+        "en": "Only opposite angles are equal.",
+        "hi": "सिर्फ़ आमने-सामने के कोण बराबर हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A rhombus is a parallelogram, so neighbouring angles add to 180°.",
+      "hi": "समचतुर्भुज समांतर चतुर्भुज है, इसलिए पड़ोसी कोण 180° बनाते हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A rhombus always has four right angles, since its diagonals meet at 90°.",
+      "hi": "समचतुर्भुज में हमेशा चार समकोण होते हैं, क्योंकि उसके विकर्ण 90° पर मिलते हैं।"
+     },
+     "right": {
+      "en": "The 90° is between the diagonals, not at the corners, and a rhombus with 60° corners is perfectly possible.",
+      "hi": "90° विकर्णों के बीच है, कोनों पर नहीं, और 60° कोनों वाला समचतुर्भुज पूरी तरह संभव है।"
+     },
+     "why": {
+      "en": "A kite frame proves it: four equal sticks give a tall narrow shape with sharp corners, and the cross-sticks still meet at 90°. Only when the rhombus also has a right angle does it become a square.",
+      "hi": "पतंग का ढाँचा इसे साबित करता है: चार बराबर डंडियाँ लंबा पतला आकार देती हैं जिसके कोने नुकीले होते हैं, और क्रॉस-डंडियाँ फिर भी 90° पर मिलती हैं। समचतुर्भुज तभी वर्ग बनता है जब उसमें समकोण भी हो।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A rhombus is a parallelogram with all four sides equal.",
+       "hi": "समचतुर्भुज वह समांतर चतुर्भुज है जिसकी चारों भुजाएँ बराबर हों।"
+      },
+      {
+       "en": "Its diagonals are perpendicular and bisect each other.",
+       "hi": "उसके विकर्ण लंबवत हैं और एक-दूसरे को आधा काटते हैं।"
+      },
+      {
+       "en": "Each diagonal halves the corner angles it passes through.",
+       "hi": "हर विकर्ण उन कोनों के कोण आधा करता है जिनसे वह गुज़रता है।"
+      },
+      {
+       "en": "A square is a rhombus with a right angle, so it is also a rectangle.",
+       "hi": "वर्ग वह समचतुर्भुज है जिसमें समकोण हो, इसलिए वह आयत भी है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why do four equal sticks keep the cross-sticks at 90°?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: चार बराबर डंडियाँ क्रॉस-डंडियों को 90° पर क्यों रखती हैं?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t04-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What makes a parallelogram a rhombus?",
+       "hi": "समांतर चतुर्भुज को समचतुर्भुज क्या बनाता है?"
+      },
+      "options": [
+       {
+        "en": "its diagonals are equal",
+        "hi": "विकर्ण बराबर होते"
+       },
+       {
+        "en": "one pair of parallel sides",
+        "hi": "एक जोड़ा समानांतर भुजाएँ"
+       },
+       {
+        "en": "four equal sides",
+        "hi": "चार बराबर भुजाएँ"
+       },
+       {
+        "en": "four right angles",
+        "hi": "चारों कोण समकोण होते"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Equal diagonals belong to a rectangle.",
+        "hi": "बराबर विकर्ण आयत के होते हैं।"
+       },
+       {
+        "en": "It already has two parallel pairs.",
+        "hi": "इसमें पहले से दो जोड़े समानांतर हैं।"
+       },
+       {
+        "en": "Right: equal sides are the extra condition.",
+        "hi": "सही: बराबर भुजाएँ ही अतिरिक्त शर्त हैं।"
+       },
+       {
+        "en": "Right angles would make it a square.",
+        "hi": "समकोण उसे वर्ग बना देते।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c2",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "At what angle do the diagonals of a rhombus meet?",
+       "hi": "समचतुर्भुज के विकर्ण किस कोण पर मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "60°, as in a triangle",
+        "hi": "60°, त्रिभुज की तरह"
+       },
+       {
+        "en": "it varies with the shape",
+        "hi": "आकार के साथ बदलता है"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       },
+       {
+        "en": "45°, half a right angle",
+        "hi": "45°, समकोण का आधा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "60° belongs to equilateral triangles.",
+        "hi": "60° समबाहु त्रिभुजों का है।"
+       },
+       {
+        "en": "The crossing stays at 90° in every position.",
+        "hi": "हर हालत में कटान 90° ही रहता है।"
+       },
+       {
+        "en": "Right: they are always perpendicular.",
+        "hi": "सही: वे हमेशा लंबवत होते हैं।"
+       },
+       {
+        "en": "45° would not be a crossing of two lines here.",
+        "hi": "45° यहाँ दो रेखाओं का कटान नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rhombus has diagonals of 10 cm and 24 cm. What is each side?",
+       "hi": "समचतुर्भुज के विकर्ण 10 सेमी और 24 सेमी हैं। हर भुजा कितनी?"
+      },
+      "options": [
+       {
+        "en": "17 cm, half their sum",
+        "hi": "17 सेमी, उनके जोड़ का आधा"
+       },
+       {
+        "en": "26 cm, their sum minus eight",
+        "hi": "26 सेमी, जोड़ में से आठ घटाकर"
+       },
+       {
+        "en": "13 cm",
+        "hi": "13 सेमी"
+       },
+       {
+        "en": "12 cm, half the longer one",
+        "hi": "12 सेमी, लंबे वाले का आधा"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Half the sum is not a side here.",
+        "hi": "यहाँ जोड़ का आधा भुजा नहीं है।"
+       },
+       {
+        "en": "Nothing here gives 26.",
+        "hi": "यहाँ 26 कहीं से नहीं आता।"
+       },
+       {
+        "en": "Right: 5² + 12² = 169, and the root is 13.",
+        "hi": "सही: 5² + 12² = 169, और वर्गमूल 13 है।"
+       },
+       {
+        "en": "Half of one diagonal is not a side.",
+        "hi": "एक विकर्ण का आधा भुजा नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does a square add to a rhombus?",
+       "hi": "वर्ग समचतुर्भुज में क्या जोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "perpendicular diagonals",
+        "hi": "लंबवत विकर्ण"
+       },
+       {
+        "en": "two pairs of parallel sides",
+        "hi": "दो जोड़े समानांतर भुजाएँ"
+       },
+       {
+        "en": "a right angle",
+        "hi": "एक समकोण"
+       },
+       {
+        "en": "four equal sides",
+        "hi": "चार बराबर भुजाएँ"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Its diagonals are already perpendicular.",
+        "hi": "उसके विकर्ण पहले से लंबवत हैं।"
+       },
+       {
+        "en": "It already has two parallel pairs.",
+        "hi": "इसमें पहले से दो जोड़े समानांतर हैं।"
+       },
+       {
+        "en": "Right: one right angle makes all four right angles.",
+        "hi": "सही: एक समकोण चारों को समकोण बना देता है।"
+       },
+       {
+        "en": "A rhombus already has four equal sides.",
+        "hi": "समचतुर्भुज में चारों भुजाएँ पहले से बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A rhombus has an angle of 100°. What does each diagonal do to it?",
+       "hi": "समचतुर्भुज का एक कोण 100° है। हर विकर्ण उसका क्या करता है?"
+      },
+      "options": [
+       {
+        "en": "leaves it at 100° untouched",
+        "hi": "उसे 100° ही छोड़ देता है, बिना बदले"
+       },
+       {
+        "en": "turns it into a right angle",
+        "hi": "उसे ठीक 90° का कोण बना देता है"
+       },
+       {
+        "en": "adds 80° to make a straight angle",
+        "hi": "180° बनाने के लिए 80° जोड़ता है"
+       },
+       {
+        "en": "halves it into 50° and 50°",
+        "hi": "उसे 50° और 50° में आधा करता है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The diagonal passes through the corner, so it splits it.",
+        "hi": "विकर्ण कोने से गुज़रता है, इसलिए वह उसे बाँटता है।"
+       },
+       {
+        "en": "Angles stay as they are unless halved.",
+        "hi": "कोण आधे होने के अलावा वैसे ही रहते हैं।"
+       },
+       {
+        "en": "Adding 80° is not a diagonal's work.",
+        "hi": "80° जोड़ना विकर्ण का काम नहीं।"
+       },
+       {
+        "en": "Right: each diagonal is an angle bisector.",
+        "hi": "सही: हर विकर्ण कोण-समद्विभाजक है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A shape has four equal sides and one right angle. What is it?",
+       "hi": "एक आकार की चारों भुजाएँ बराबर हैं और एक कोण समकोण है। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "a rhombus only",
+        "hi": "सिर्फ़ समचतुर्भुज"
+       },
+       {
+        "en": "a rectangle only",
+        "hi": "सिर्फ़ आयत"
+       },
+       {
+        "en": "a kite only",
+        "hi": "सिर्फ़ पतंग"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "One right angle upgrades it to a square.",
+        "hi": "एक समकोण उसे वर्ग बना देता है।"
+       },
+       {
+        "en": "A rectangle need not have equal sides.",
+        "hi": "आयत की भुजाएँ बराबर होना ज़रूरी नहीं।"
+       },
+       {
+        "en": "A kite has only two pairs of equal sides.",
+        "hi": "पतंग में सिर्फ़ दो जोड़े बराबर भुजाएँ होती हैं।"
+       },
+       {
+        "en": "Right: equal sides plus a right angle is a square.",
+        "hi": "सही: बराबर भुजाएँ और एक समकोण यानी वर्ग।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why are a rhombus's diagonals perpendicular?",
+       "hi": "समचतुर्भुज के विकर्ण लंबवत क्यों होते हैं?"
+      },
+      "options": [
+       {
+        "en": "its sides are parallel in pairs",
+        "hi": "इसकी भुजाएँ जोड़ों में समानांतर हैं"
+       },
+       {
+        "en": "its opposite angles are equal too",
+        "hi": "इसके आमने-सामने के कोण बराबर हैं"
+       },
+       {
+        "en": "it has four corners and four sides",
+        "hi": "इसके चार कोने और चार भुजाएँ भी"
+       },
+       {
+        "en": "both diagonals halve the angles",
+        "hi": "दोनों विकर्ण कोण आधा करते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Parallel sides hold in every parallelogram.",
+        "hi": "समानांतर भुजाएँ हर समांतर चतुर्भुज में होती हैं।"
+       },
+       {
+        "en": "Equal opposite angles also hold in every parallelogram.",
+        "hi": "बराबर आमने-सामने कोण भी हर समांतर चतुर्भुज में होते हैं।"
+       },
+       {
+        "en": "Four corners prove nothing about angles.",
+        "hi": "चार कोने कोणों के बारे में कुछ साबित नहीं करते।"
+       },
+       {
+        "en": "Right: two bisectors of the same angle pair must be perpendicular.",
+        "hi": "सही: एक ही कोण-जोड़े के दो समद्विभाजक लंबवत ही होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t04-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A square has a side of 5 cm. How long is each diagonal?",
+       "hi": "वर्ग की भुजा 5 सेमी है। हर विकर्ण कितना है?"
+      },
+      "options": [
+       {
+        "en": "5 cm, equal to the side",
+        "hi": "5 सेमी, भुजा के बराबर"
+       },
+       {
+        "en": "10 cm, twice the side",
+        "hi": "10 सेमी, भुजा का दुगुना"
+       },
+       {
+        "en": "about 3.5 cm, half the side",
+        "hi": "लगभग 3.5 सेमी, भुजा का आधा"
+       },
+       {
+        "en": "about 7.1 cm",
+        "hi": "लगभग 7.1 सेमी"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A diagonal is longer than a side.",
+        "hi": "विकर्ण भुजा से लंबा होता है।"
+       },
+       {
+        "en": "Twice the side is too long.",
+        "hi": "भुजा का दुगुना बहुत लंबा है।"
+       },
+       {
+        "en": "Half the side is too short.",
+        "hi": "भुजा का आधा बहुत छोटा है।"
+       },
+       {
+        "en": "Right: 25 + 25 = 50, and the root is about 7.07.",
+        "hi": "सही: 25 + 25 = 50, और वर्गमूल लगभग 7.07 है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  },
+  {
+   "title": {
+    "en": "Playing with quadrilaterals: geoboard diagonals and joining triangles",
+    "hi": "चतुर्भुजों के साथ खेल: जियोबोर्ड के विकर्ण और त्रिभुज जोड़ना"
+   },
+   "short": {
+    "en": "Every quadrilateral has exactly two diagonals, joining corners that are not next to each other, and each diagonal splits the shape into two triangles. Turned around, two triangles joined along one equal side always make a quadrilateral: two right triangles give a rectangle, two isosceles triangles give a rhombus, and two mirror triangles give a kite.",
+    "hi": "हर चतुर्भुज में ठीक दो विकर्ण होते हैं, जो पास-पास न होने वाले कोनों को जोड़ते हैं, और हर विकर्ण आकार को दो त्रिभुजों में बाँटता है। उलटकर देखो तो एक बराबर भुजा पर जुड़े दो त्रिभुज हमेशा चतुर्भुज बनाते हैं: दो समकोण त्रिभुज आयत देते हैं, दो समद्विबाहु त्रिभुज समचतुर्भुज, और दो प्रतिबिंब त्रिभुज पतंग।"
+   },
+   "minutes": 12,
+   "ncert": [
+    "4.5"
+   ],
+   "outcomes": [
+    {
+     "en": "Count and draw the diagonals of a quadrilateral and say what each one does.",
+     "hi": "चतुर्भुज के विकर्ण गिनना, खींचना और बताना कि हर एक क्या करता है।"
+    },
+    {
+     "en": "Join two triangles along a side and name the quadrilateral you get.",
+     "hi": "दो त्रिभुजों को एक भुजा पर जोड़कर मिलने वाले चतुर्भुज का नाम बताना।"
+    },
+    {
+     "en": "Say why the two triangles in a quadrilateral are equal in area but not always in shape.",
+     "hi": "चतुर्भुज के दोनों त्रिभुज क्षेत्रफल में बराबर क्यों होते हैं पर आकार में हमेशा नहीं, बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "diagonal",
+     "hi": "विकर्ण",
+     "gloss": {
+      "en": "a line joining two corners that are not next to each other",
+      "hi": "दो ऐसे कोनों को जोड़ने वाली रेखा जो पास-पास न हों"
+     }
+    },
+    {
+     "en": "vertex",
+     "hi": "शीर्ष",
+     "gloss": {
+      "en": "a corner point of a shape",
+      "hi": "आकार का कोना बिंदु"
+     }
+    },
+    {
+     "en": "congruent",
+     "hi": "सर्वांगसम",
+     "gloss": {
+      "en": "exactly the same shape and size",
+      "hi": "बिलकुल एक जैसा आकार और नाप"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t05-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: at what angle do a rhombus's diagonals meet?",
+       "hi": "पिछला विषय: समचतुर्भुज के विकर्ण किस कोण पर मिलते हैं?"
+      },
+      "options": [
+       {
+        "en": "45°, half a right angle",
+        "hi": "45°, समकोण का आधा"
+       },
+       {
+        "en": "60°, as in a triangle",
+        "hi": "60°, त्रिभुज की तरह"
+       },
+       {
+        "en": "it changes with the shape",
+        "hi": "आकार के साथ बदलता है"
+       },
+       {
+        "en": "90°",
+        "hi": "90°"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "45° is not the crossing angle.",
+        "hi": "45° कटान का कोण नहीं है।"
+       },
+       {
+        "en": "60° belongs to equilateral triangles.",
+        "hi": "60° समबाहु त्रिभुजों का है।"
+       },
+       {
+        "en": "It stays at 90° in every position.",
+        "hi": "हर हालत में 90° ही रहता है।"
+       },
+       {
+        "en": "Right: they are always perpendicular.",
+        "hi": "सही: वे हमेशा लंबवत हैं।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.4 Rhombus and square",
+      "hi": "4.4 समचतुर्भुज और वर्ग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "On a geoboard, a rubber band stretched round four pegs holds a shape. Move one peg and the shape changes, but two lines still run corner to corner. Two children take two identical triangles from a box and find they can join them into a rectangle, a parallelogram or a kite, all from the same pair.",
+      "hi": "जियोबोर्ड पर चार कीलों के चारों ओर तानी रबर का छल्ला एक आकार बनाता है। एक कील खिसकाओ तो आकार बदलता है, पर दो रेखाएँ फिर भी कोने से कोने तक जाती हैं। दो बच्चे डिब्बे से दो एक जैसे त्रिभुज लेते हैं और उन्हीं दो से आयत, समांतर चतुर्भुज या पतंग बना लेते हैं।"
+     },
+     "question": {
+      "en": "How many diagonals can a quadrilateral have, and why do two triangles make so many different shapes?",
+      "hi": "चतुर्भुज में कितने विकर्ण हो सकते हैं, और दो त्रिभुज इतने अलग आकार क्यों बना लेते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two diagonals, and a shape built from two triangles",
+      "hi": "दो विकर्ण, और दो त्रिभुजों से बना आकार"
+     },
+     "plain": {
+      "en": "In my own sentence: four corners give exactly two diagonals, each diagonal makes two triangles of equal area, and gluing two triangles along an equal side gives a quadrilateral whose name comes from the triangles.",
+      "hi": "मेरे अपने वाक्य में: चार कोने ठीक दो विकर्ण देते हैं, हर विकर्ण बराबर क्षेत्रफल के दो त्रिभुज बनाता है, और दो त्रिभुजों को एक बराबर भुजा पर जोड़ने से जो चतुर्भुज बनता है उसका नाम त्रिभुजों से आता है।"
+     },
+     "body": [
+      {
+       "en": "A quadrilateral ABCD has four corners, and the pairs that are not neighbours are AC and BD, so there are exactly two diagonals.",
+       "hi": "चतुर्भुज ABCD के चार कोने हैं, और जो पड़ोसी नहीं हैं उनके जोड़े AC और BD हैं, इसलिए ठीक दो विकर्ण होते हैं।"
+      },
+      {
+       "en": "Each diagonal cuts the shape into two triangles. Those two triangles share the same base and the same height, so they have equal area even when they look different.",
+       "hi": "हर विकर्ण आकार को दो त्रिभुजों में काटता है। उन दोनों का आधार और ऊँचाई एक ही है, इसलिए दिखने में अलग होने पर भी क्षेत्रफल बराबर होता है।"
+      },
+      {
+       "en": "Two right triangles joined along their longest side make a rectangle, because the two right angles add to 180° at each join.",
+       "hi": "अपनी सबसे लंबी भुजा पर जुड़े दो समकोण त्रिभुज आयत बनाते हैं, क्योंकि हर जोड़ पर दोनों समकोण 180° बनाते हैं।"
+      },
+      {
+       "en": "Two isosceles triangles joined along their base make a rhombus if the equal sides match, and two mirror-image triangles joined along a side make a kite.",
+       "hi": "अपने आधार पर जुड़े दो समद्विबाहु त्रिभुज समचतुर्भुज बनाते हैं यदि बराबर भुजाएँ मिलें, और एक भुजा पर जुड़े दो प्रतिबिंब त्रिभुज पतंग बनाते हैं।"
+      },
+      {
+       "en": "So the family tree is built twice over: cutting a quadrilateral gives triangles, and joining triangles gives quadrilaterals back.",
+       "hi": "इसलिए परिवार दो बार बनता है: चतुर्भुज काटने से त्रिभुज मिलते हैं, और त्रिभुज जोड़ने से फिर चतुर्भुज।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two quadrilaterals, their diagonals, and two triangles",
+      "hi": "दो चतुर्भुज, उनके विकर्ण, और दो त्रिभुज"
+     },
+     "svg": "<svg viewBox=\"0 0 360 250\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"40,60 150,60 150,170 40,170\" fill=\"#F4F8FD\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><line x1=\"40\" y1=\"60\" x2=\"150\" y2=\"170\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"60\" x2=\"40\" y2=\"170\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><polygon points=\"210,60 330,60 330,170 210,170\" fill=\"#FFFFFF\" stroke=\"#1C6B4A\" stroke-width=\"2\"/><line x1=\"210\" y1=\"60\" x2=\"330\" y2=\"170\" stroke=\"#1C6B4A\" stroke-width=\"1.4\"/><text data-t=\"diag\" x=\"180\" y=\"192\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"two\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"join\" x=\"180\" y=\"236\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "diagonals, congruent triangles",
+       "hi": "विकर्ण, सर्वांगसम त्रिभुज"
+      },
+      "diag": {
+       "en": "diagonals join vertex to vertex",
+       "hi": "विकर्ण शीर्ष से शीर्ष जाते हैं"
+      },
+      "two": {
+       "en": "each diagonal splits it into two triangles",
+       "hi": "हर विकर्ण उसे दो त्रिभुजों में बाँटता है"
+      },
+      "join": {
+       "en": "two triangles join into a quadrilateral",
+       "hi": "दो त्रिभुज मिलकर चतुर्भुज"
+      }
+     },
+     "caption": {
+      "en": "A quadrilateral has two diagonals and each splits it into two triangles, so joining two triangles along one side always gives a quadrilateral whose shape depends on the triangles.",
+      "hi": "चतुर्भुज में दो विकर्ण होते हैं और हर एक उसे दो त्रिभुजों में बाँटता है, इसलिए दो त्रिभुजों को एक भुजा पर जोड़ने से हमेशा चतुर्भुज मिलता है, जिसका आकार त्रिभुजों पर निर्भर है।"
+     },
+     "alt": {
+      "en": "Two squares side by side, each with both diagonals drawn, then three notes: two diagonals per quadrilateral, each diagonal making two triangles, and two triangles joining into a quadrilateral.",
+      "hi": "अगल-बगल दो वर्ग, दोनों में दोनों विकर्ण खींचे हुए, फिर तीन बातें: हर चतुर्भुज में दो विकर्ण, हर विकर्ण दो त्रिभुज बनाता, और दो त्रिभुज मिलकर चतुर्भुज।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-diagonals",
+     "before": {
+      "en": "Stretch a band round four pegs, draw both corner-to-corner lines, then move one peg and draw them again.",
+      "hi": "चार कीलों के चारों ओर छल्ला तानो, दोनों कोने-से-कोने रेखाएँ खींचो, फिर एक कील खिसकाकर दोबारा खींचो।"
+     },
+     "after": {
+      "en": "There were always exactly two diagonals, and each split the shape into two triangles of equal area.",
+      "hi": "विकर्ण हमेशा ठीक दो रहे, और हर एक आकार को बराबर क्षेत्रफल के दो त्रिभुजों में बाँटता रहा।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Two identical right triangles have legs of 3 cm and 4 cm. Join them along the 4 cm side. What shape is made, and what are its diagonals?",
+      "hi": "दो एक जैसे समकोण त्रिभुजों की भुजाएँ 3 सेमी और 4 सेमी हैं। उन्हें 4 सेमी भुजा पर जोड़ो। कौन-सा आकार बनता है, और उसके विकर्ण क्या हैं?"
+     },
+     "steps": [
+      {
+       "en": "The two right angles meet along the join and make 180°, so the top and bottom are straight lines of 4 cm each.",
+       "hi": "जोड़ पर दोनों समकोण मिलकर 180° बनाते हैं, इसलिए ऊपर और नीचे 4 सेमी की सीधी रेखाएँ बनती हैं।"
+      },
+      {
+       "en": "The other sides are 3 cm each and they are perpendicular to the 4 cm sides, so the shape is a rectangle 4 cm by 3 cm.",
+       "hi": "बाक़ी भुजाएँ 3 सेमी की हैं और 4 सेमी भुजाओं पर लंबवत हैं, इसलिए आकार 4 सेमी बाई 3 सेमी का आयत है।"
+      },
+      {
+       "en": "Each diagonal is the longest side of one triangle, so it is 5 cm, and both diagonals are 5 cm.",
+       "hi": "हर विकर्ण एक त्रिभुज की सबसे लंबी भुजा है, इसलिए वह 5 सेमी है, और दोनों विकर्ण 5 सेमी हैं।"
+      }
+     ],
+     "answer": {
+      "en": "A 4 cm by 3 cm rectangle, with both diagonals 5 cm.",
+      "hi": "4 सेमी बाई 3 सेमी का आयत, दोनों विकर्ण 5 सेमी।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now join the same two triangles along the 3 cm side. What shape, and what are its diagonals?",
+       "hi": "अब उन्हीं दो त्रिभुजों को 3 सेमी भुजा पर जोड़ो। कौन-सा आकार, और उसके विकर्ण क्या?"
+      },
+      "shown": [
+       {
+        "en": "a 3 cm by 4 cm rectangle, diagonals 5 cm",
+        "hi": "3 सेमी बाई 4 सेमी का आयत, विकर्ण 5 सेमी"
+       },
+       {
+        "en": "a square, diagonals of 5 cm",
+        "hi": "वर्ग, विकर्ण 5 सेमी"
+       },
+       {
+        "en": "a rhombus, diagonals of 3 cm and 4 cm",
+        "hi": "समचतुर्भुज, विकर्ण 3 सेमी और 4 सेमी"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t05-q02",
+       "type": "mcq",
+       "bloom": "analyse",
+       "q": {
+        "en": "The same two right triangles are joined along the 3 cm side. What is made?",
+        "hi": "वही दो समकोण त्रिभुज 3 सेमी भुजा पर जोड़े गए हैं। क्या बनता है?"
+       },
+       "options": [
+        {
+         "en": "a square with 5 cm diagonals",
+         "hi": "5 सेमी विकर्णों वाला वर्ग"
+        },
+        {
+         "en": "a rhombus with 3 and 4 cm diagonals",
+         "hi": "3 और 4 सेमी विकर्णों वाला समचतुर्भुज"
+        },
+        {
+         "en": "a kite with one 5 cm side",
+         "hi": "एक 5 सेमी भुजा वाली पतंग"
+        },
+        {
+         "en": "a 3 cm by 4 cm rectangle",
+         "hi": "3 सेमी बाई 4 सेमी का आयत"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "A square needs four equal sides.",
+         "hi": "वर्ग में चार बराबर भुजाएँ चाहिए।"
+        },
+        {
+         "en": "The legs are sides here, not diagonals.",
+         "hi": "यहाँ भुजाएँ भुजाएँ हैं, विकर्ण नहीं।"
+        },
+        {
+         "en": "A kite needs two pairs of equal sides.",
+         "hi": "पतंग में बराबर भुजाओं के दो जोड़े चाहिए।"
+        },
+        {
+         "en": "Right: the same rectangle, turned through 90°.",
+         "hi": "सही: वही आयत, 90° घुमाया हुआ।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t05-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many diagonals does a quadrilateral have?",
+       "hi": "चतुर्भुज में कितने विकर्ण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "four, one per corner",
+        "hi": "चार, हर कोने के लिए एक"
+       },
+       {
+        "en": "six, every pair of corners",
+        "hi": "छह, कोनों के हर जोड़े के लिए"
+       },
+       {
+        "en": "one, joining the longest corners",
+        "hi": "एक, सबसे लंबे कोनों को जोड़कर"
+       },
+       {
+        "en": "two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A corner joins to its neighbours by sides, not diagonals.",
+        "hi": "कोना पड़ोसियों से भुजाओं से जुड़ता है, विकर्ण से नहीं।"
+       },
+       {
+        "en": "Six pairs include the four sides.",
+        "hi": "छह जोड़ों में चार भुजाएँ भी हैं।"
+       },
+       {
+        "en": "Both diagonals are drawn, not one.",
+        "hi": "दोनों विकर्ण खींचे जाते हैं, एक नहीं।"
+       },
+       {
+        "en": "Right: AC and BD, the two non-neighbour pairs.",
+        "hi": "सही: AC और BD, दोनों ग़ैर-पड़ोसी जोड़े।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Four corners make six pairs, and four of those pairs are the sides.",
+      "hi": "चार कोने छह जोड़े बनाते हैं, और उनमें से चार जोड़े भुजाएँ हैं।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The two triangles made by a diagonal must be identical, since they come from the same quadrilateral.",
+      "hi": "विकर्ण से बने दोनों त्रिभुज एक जैसे होने चाहिए, क्योंकि वे एक ही चतुर्भुज से आए हैं।"
+     },
+     "right": {
+      "en": "They always have equal area, but they are identical only in special shapes such as a parallelogram.",
+      "hi": "उनका क्षेत्रफल हमेशा बराबर होता है, पर वे एक जैसे सिर्फ़ ख़ास आकारों में होते हैं, जैसे समांतर चतुर्भुज में।"
+     },
+     "why": {
+      "en": "In a lopsided quadrilateral the diagonal makes a small triangle at one end and a long thin one at the other. Both share the same base and the same height, so their areas match, but their sides and angles do not.",
+      "hi": "टेढ़े चतुर्भुज में विकर्ण एक सिरे पर छोटा त्रिभुज और दूसरे पर लंबा पतला त्रिभुज बनाता है। दोनों का आधार और ऊँचाई एक ही है, इसलिए क्षेत्रफल मिलता है, पर भुजाएँ और कोण नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A quadrilateral has exactly two diagonals.",
+       "hi": "चतुर्भुज में ठीक दो विकर्ण होते हैं।"
+      },
+      {
+       "en": "Each diagonal splits it into two triangles of equal area.",
+       "hi": "हर विकर्ण उसे बराबर क्षेत्रफल के दो त्रिभुजों में बाँटता है।"
+      },
+      {
+       "en": "Two triangles joined along an equal side make a quadrilateral.",
+       "hi": "एक बराबर भुजा पर जुड़े दो त्रिभुज चतुर्भुज बनाते हैं।"
+      },
+      {
+       "en": "Right triangles give a rectangle, isosceles ones a rhombus, mirror ones a kite.",
+       "hi": "समकोण त्रिभुज आयत देते हैं, समद्विबाहु समचतुर्भुज, प्रतिबिंब पतंग।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why can two identical triangles make a rectangle, a parallelogram or a kite?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: दो एक जैसे त्रिभुज आयत, समांतर चतुर्भुज या पतंग क्यों बना सकते हैं?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t05-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How many diagonals has a quadrilateral?",
+       "hi": "चतुर्भुज में कितने विकर्ण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "four, one per corner",
+        "hi": "चार, हर कोने के लिए एक"
+       },
+       {
+        "en": "six, every pair of corners",
+        "hi": "छह, कोनों के हर जोड़े के लिए"
+       },
+       {
+        "en": "one, the longest one",
+        "hi": "एक, सबसे लंबा वाला"
+       },
+       {
+        "en": "two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Four corners give two diagonals.",
+        "hi": "चार कोने दो विकर्ण देते हैं।"
+       },
+       {
+        "en": "Six pairs include the four sides.",
+        "hi": "छह जोड़ों में चार भुजाएँ भी हैं।"
+       },
+       {
+        "en": "Both are drawn, not just the longest.",
+        "hi": "दोनों खींचे जाते हैं, सिर्फ़ सबसे लंबा नहीं।"
+       },
+       {
+        "en": "Right: the two pairs that are not neighbours.",
+        "hi": "सही: दो जोड़े जो पड़ोसी नहीं हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do the two triangles from one diagonal share?",
+       "hi": "एक विकर्ण से बने दोनों त्रिभुज क्या साझा करते हैं?"
+      },
+      "options": [
+       {
+        "en": "equal sides, in every case",
+        "hi": "बराबर भुजाएँ, हर हाल में"
+       },
+       {
+        "en": "equal angles",
+        "hi": "बराबर कोण, हर हाल में"
+       },
+       {
+        "en": "nothing at all",
+        "hi": "कुछ भी नहीं, दोनों में"
+       },
+       {
+        "en": "equal area",
+        "hi": "बराबर क्षेत्रफल"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Their sides differ in a lopsided shape.",
+        "hi": "टेढ़े आकार में उनकी भुजाएँ अलग होती हैं।"
+       },
+       {
+        "en": "Their angles differ too.",
+        "hi": "उनके कोण भी अलग होते हैं।"
+       },
+       {
+        "en": "They share the base and the height.",
+        "hi": "वे आधार और ऊँचाई साझा करते हैं।"
+       },
+       {
+        "en": "Right: same base, same height, so same area.",
+        "hi": "सही: एक ही आधार, एक ही ऊँचाई, इसलिए एक ही क्षेत्रफल।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two right triangles are joined along their longest side. What appears?",
+       "hi": "दो समकोण त्रिभुज अपनी सबसे लंबी भुजा पर जोड़े गए। क्या बनता है?"
+      },
+      "options": [
+       {
+        "en": "a rhombus only",
+        "hi": "समचतुर्भुज"
+       },
+       {
+        "en": "a trapezium",
+        "hi": "समलंब"
+       },
+       {
+        "en": "a kite only",
+        "hi": "पतंग"
+       },
+       {
+        "en": "a rectangle",
+        "hi": "आयत"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A rhombus needs four equal sides.",
+        "hi": "समचतुर्भुज में चार बराबर भुजाएँ चाहिए।"
+       },
+       {
+        "en": "A trapezium needs one parallel pair only.",
+        "hi": "समलंब में एक ही समानांतर जोड़ा चाहिए।"
+       },
+       {
+        "en": "A kite needs two pairs of equal sides.",
+        "hi": "पतंग में दो जोड़े बराबर भुजाएँ चाहिए।"
+       },
+       {
+        "en": "Right: the two right angles make 180° at each join.",
+        "hi": "सही: हर जोड़ पर दोनों समकोण 180° बनाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c4",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which shape is made by joining two mirror-image triangles along one side?",
+       "hi": "एक भुजा पर दो प्रतिबिंब त्रिभुज जोड़ने से कौन-सा आकार बनता है?"
+      },
+      "options": [
+       {
+        "en": "a rectangle",
+        "hi": "सिर्फ़ आयत"
+       },
+       {
+        "en": "a square",
+        "hi": "वर्ग"
+       },
+       {
+        "en": "a trapezium",
+        "hi": "समलंब"
+       },
+       {
+        "en": "a kite",
+        "hi": "पतंग"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A rectangle needs right angles at the joins.",
+        "hi": "आयत के लिए जोड़ों पर समकोण चाहिए।"
+       },
+       {
+        "en": "A square needs four equal sides and right angles.",
+        "hi": "वर्ग के लिए चार बराबर भुजाएँ और समकोण चाहिए।"
+       },
+       {
+        "en": "A trapezium needs one parallel pair.",
+        "hi": "समलंब को एक समानांतर जोड़ा चाहिए।"
+       },
+       {
+        "en": "Right: mirror halves are exactly what a kite is.",
+        "hi": "सही: प्रतिबिंब आधे ही पतंग होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A geoboard quadrilateral is squashed and becomes lopsided. What happens to its two diagonals?",
+       "hi": "जियोबोर्ड का चतुर्भुज दबाकर टेढ़ा हो जाता है। उसके दोनों विकर्णों का क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "one disappears, in fact",
+        "hi": "एक ग़ायब हो जाता है, सच में"
+       },
+       {
+        "en": "they become sides instead",
+        "hi": "वे भुजाएँ बन जाते हैं, सच में"
+       },
+       {
+        "en": "they turn into four lines",
+        "hi": "वे चार हो जाते हैं, हमेशा"
+       },
+       {
+        "en": "both are still there",
+        "hi": "दोनों फिर भी रहते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A corner cannot lose its partner.",
+        "hi": "कोना अपना साथी नहीं खोता।"
+       },
+       {
+        "en": "Diagonals never become sides.",
+        "hi": "विकर्ण कभी भुजाएँ नहीं बनते।"
+       },
+       {
+        "en": "The count stays at two.",
+        "hi": "गिनती दो ही रहती है।"
+       },
+       {
+        "en": "Right: four corners always give two diagonals.",
+        "hi": "सही: चार कोने हमेशा दो विकर्ण देते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two identical isosceles triangles are joined along their base. What appears?",
+       "hi": "दो एक जैसे समद्विबाहु त्रिभुज अपने आधार पर जोड़े गए। क्या बनता है?"
+      },
+      "options": [
+       {
+        "en": "a rectangle",
+        "hi": "सिर्फ़ आयत"
+       },
+       {
+        "en": "a square only",
+        "hi": "सिर्फ़ वर्ग"
+       },
+       {
+        "en": "a trapezium",
+        "hi": "सिर्फ़ समलंब"
+       },
+       {
+        "en": "a rhombus",
+        "hi": "समचतुर्भुज"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A rectangle needs right angles.",
+        "hi": "आयत को समकोण चाहिए।"
+       },
+       {
+        "en": "A square needs right angles as well.",
+        "hi": "वर्ग को समकोण भी चाहिए।"
+       },
+       {
+        "en": "All four sides come out equal here.",
+        "hi": "यहाँ चारों भुजाएँ बराबर निकलती हैं।"
+       },
+       {
+        "en": "Right: the four equal sides make a rhombus.",
+        "hi": "सही: चार बराबर भुजाएँ समचतुर्भुज बनाती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why do two triangles joined along a side always give a quadrilateral?",
+       "hi": "एक भुजा पर जुड़े दो त्रिभुज हमेशा चतुर्भुज क्यों देते हैं?"
+      },
+      "options": [
+       {
+        "en": "because triangles have three sides",
+        "hi": "क्योंकि त्रिभुज की तीन भुजाएँ होती हैं"
+       },
+       {
+        "en": "because the join makes a right angle",
+        "hi": "क्योंकि जोड़ समकोण बनाता है"
+       },
+       {
+        "en": "because the angles total 180°",
+        "hi": "क्योंकि कोण 180° होते हैं"
+       },
+       {
+        "en": "four outer sides remain",
+        "hi": "चार बाहरी भुजाएँ बचती हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Three sides each is only the start.",
+        "hi": "तीन-तीन भुजाएँ सिर्फ़ शुरुआत हैं।"
+       },
+       {
+        "en": "The join need not be a right angle.",
+        "hi": "जोड़ का समकोण होना ज़रूरी नहीं।"
+       },
+       {
+        "en": "The four corner angles total 360°.",
+        "hi": "चारों कोने 360° बनाते हैं।"
+       },
+       {
+        "en": "Right: six sides minus the two that merge leaves four.",
+        "hi": "सही: छह भुजाओं में से दो मिल जाती हैं, चार बचती हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t05-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A quadrilateral is cut along one diagonal into two triangles of 12 cm² and 20 cm². What does that tell you?",
+       "hi": "एक चतुर्भुज एक विकर्ण पर 12 सेमी² और 20 सेमी² के दो त्रिभुजों में कटता है। इससे क्या पता चलता है?"
+      },
+      "options": [
+       {
+        "en": "the shape is a rectangle, halves match",
+        "hi": "आकार आयत है, दोनों आधे बराबर"
+       },
+       {
+        "en": "the shape is a kite, halves match",
+        "hi": "आकार पतंग है, दोनों आधे बराबर"
+       },
+       {
+        "en": "the diagonals are equal in length",
+        "hi": "दोनों विकर्ण बराबर लंबाई के हैं"
+       },
+       {
+        "en": "not a parallelogram diagonal",
+        "hi": "समांतर चतुर्भुज का नहीं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "A rectangle would also give equal halves.",
+        "hi": "आयत भी बराबर आधे देता।"
+       },
+       {
+        "en": "A kite's diagonal gives equal halves too.",
+        "hi": "पतंग का विकर्ण भी बराबर आधे देता है।"
+       },
+       {
+        "en": "Area says nothing about diagonal lengths.",
+        "hi": "क्षेत्रफल विकर्णों की लंबाई नहीं बताता।"
+       },
+       {
+        "en": "Right: in a parallelogram the halves would be equal.",
+        "hi": "सही: समांतर चतुर्भुज में दोनों आधे बराबर होते।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t05"
+  },
+  {
+   "title": {
+    "en": "Kite and trapezium",
+    "hi": "पतंग और समलंब"
+   },
+   "short": {
+    "en": "A kite is built from two pairs of equal sides placed next to each other, so it has one pair of equal opposite angles and diagonals that meet at 90°, with the long diagonal halving the short one. A trapezium has exactly one pair of parallel sides; when its two other sides are equal it is an isosceles trapezium, with equal base angles and equal diagonals.",
+    "hi": "पतंग पास-पास रखी बराबर भुजाओं के दो जोड़ों से बनती है, इसलिए उसमें आमने-सामने के कोणों का एक बराबर जोड़ा और 90° पर मिलते विकर्ण होते हैं, और लंबा विकर्ण छोटे को आधा काटता है। समलंब में ठीक एक जोड़ा समानांतर भुजाएँ होती हैं; जब बाक़ी दो भुजाएँ बराबर हों तो वह समद्विबाहु समलंब है, जिसमें आधार कोण और विकर्ण बराबर होते हैं।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "4.6"
+   ],
+   "outcomes": [
+    {
+     "en": "List what a kite has and what it does not share with a parallelogram.",
+     "hi": "पतंग में क्या है और समांतर चतुर्भुज से क्या नहीं मिलता, गिनाना।"
+    },
+    {
+     "en": "Recognise a trapezium and an isosceles trapezium from their sides and angles.",
+     "hi": "भुजाओं और कोणों से समलंब और समद्विबाहु समलंब पहचानना।"
+    },
+    {
+     "en": "Use the right-angled crossing of a kite's diagonals to find a side.",
+     "hi": "पतंग के विकर्णों के समकोण कटान से भुजा निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "kite",
+     "hi": "पतंग",
+     "gloss": {
+      "en": "a quadrilateral with two pairs of equal sides next to each other",
+      "hi": "वह चतुर्भुज जिसमें पास-पास की बराबर भुजाओं के दो जोड़े हों"
+     }
+    },
+    {
+     "en": "trapezium",
+     "hi": "समलंब",
+     "gloss": {
+      "en": "a quadrilateral with exactly one pair of parallel sides",
+      "hi": "वह चतुर्भुज जिसमें ठीक एक जोड़ा समानांतर भुजाएँ हों"
+     }
+    },
+    {
+     "en": "isosceles trapezium",
+     "hi": "समद्विबाहु समलंब",
+     "gloss": {
+      "en": "a trapezium whose two non-parallel sides are equal",
+      "hi": "वह समलंब जिसकी दो ग़ैर-समानांतर भुजाएँ बराबर हों"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h1c04-t06-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: how many diagonals has a quadrilateral?",
+       "hi": "पिछला विषय: चतुर्भुज में कितने विकर्ण होते हैं?"
+      },
+      "options": [
+       {
+        "en": "four, one per corner",
+        "hi": "चार, हर कोने के लिए एक"
+       },
+       {
+        "en": "six, every pair of corners",
+        "hi": "छह, कोनों के हर जोड़े के लिए"
+       },
+       {
+        "en": "one, the longest",
+        "hi": "एक, सबसे लंबा"
+       },
+       {
+        "en": "two",
+        "hi": "दो"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Four corners give two diagonals.",
+        "hi": "चार कोने दो विकर्ण देते हैं।"
+       },
+       {
+        "en": "Six pairs include the four sides.",
+        "hi": "छह जोड़ों में चार भुजाएँ भी हैं।"
+       },
+       {
+        "en": "Both are drawn.",
+        "hi": "दोनों खींचे जाते हैं।"
+       },
+       {
+        "en": "Right: the two non-neighbour pairs.",
+        "hi": "सही: दोनों ग़ैर-पड़ोसी जोड़े।"
+       }
+      ]
+     },
+     "from": {
+      "en": "4.5 Playing with quadrilaterals",
+      "hi": "4.5 चतुर्भुजों के साथ खेल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A paper kite in the wind is pulled by one long spar down its middle and a short spar across it. The short one sits exactly halfway down, and the two spars are wired at right angles so the kite does not twist.",
+      "hi": "हवा में उड़ती काग़ज़ की पतंग को बीच से जाती एक लंबी डंडी और उसे काटती एक छोटी डंडी खींचती है। छोटी डंडी ठीक आधे पर बैठती है, और दोनों डंडियाँ समकोण पर बँधी होती हैं ताकि पतंग मुड़े नहीं।"
+     },
+     "question": {
+      "en": "What shape is the kite, and why must the short spar sit halfway and at a right angle?",
+      "hi": "पतंग कौन-सा आकार है, और छोटी डंडी आधे पर और समकोण पर क्यों बैठनी चाहिए?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Two equal pairs, and one parallel pair",
+      "hi": "दो बराबर जोड़े, और एक समानांतर जोड़ा"
+     },
+     "plain": {
+      "en": "In my own sentence: a kite has its equal sides next to each other, so only one pair of opposite angles matches and its diagonals cross at 90°, while a trapezium keeps one pair of sides parallel and nothing else.",
+      "hi": "मेरे अपने वाक्य में: पतंग की बराबर भुजाएँ पास-पास होती हैं, इसलिए आमने-सामने के कोणों का सिर्फ़ एक जोड़ा मिलता है और उसके विकर्ण 90° पर कटते हैं, जबकि समलंब में एक जोड़ा भुजाएँ समानांतर रहता है और बाक़ी कुछ नहीं।"
+     },
+     "body": [
+      {
+       "en": "A kite has AB = AD and CB = CD, with the equal sides meeting at A and at C. So the angles at B and D are equal, and the angles at A and C need not be.",
+       "hi": "पतंग में AB = AD और CB = CD, और बराबर भुजाएँ A और C पर मिलती हैं। इसलिए B और D के कोण बराबर हैं, और A और C के बराबर होना ज़रूरी नहीं।"
+      },
+      {
+       "en": "The long diagonal AC is a line of symmetry: it halves the angles at A and C, cuts BD in half, and meets it at 90°.",
+       "hi": "लंबा विकर्ण AC सममिति की रेखा है: वह A और C के कोण आधा करता है, BD को आधा काटता है, और उससे 90° पर मिलता है।"
+      },
+      {
+       "en": "A trapezium has exactly one pair of parallel sides, and its neighbouring angles along each non-parallel side add to 180°.",
+       "hi": "समलंब में ठीक एक जोड़ा समानांतर भुजाएँ होती हैं, और हर ग़ैर-समानांतर भुजा के साथ के पड़ोसी कोण 180° बनाते हैं।"
+      },
+      {
+       "en": "An isosceles trapezium has the two non-parallel sides equal, which makes the two base angles equal and the two diagonals equal as well.",
+       "hi": "समद्विबाहु समलंब की दो ग़ैर-समानांतर भुजाएँ बराबर होती हैं, जिससे दोनों आधार कोण बराबर और दोनों विकर्ण भी बराबर हो जाते हैं।"
+      },
+      {
+       "en": "So the family has two outsiders: the kite, equal sides but no parallel pair, and the trapezium, one parallel pair but no equal opposite sides.",
+       "hi": "इसलिए परिवार में दो बाहरी हैं: पतंग, जिसमें बराबर भुजाएँ हैं पर समानांतर जोड़ा नहीं, और समलंब, जिसमें एक समानांतर जोड़ा है पर बराबर आमने-सामने भुजाएँ नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A kite and a trapezium side by side",
+      "hi": "अगल-बगल पतंग और समलंब"
+     },
+     "svg": "<svg viewBox=\"0 0 360 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><polygon points=\"90,40 150,120 90,200 30,120\" fill=\"#F4F8FD\" stroke=\"#1C4E8A\" stroke-width=\"2\"/><line x1=\"90\" y1=\"40\" x2=\"90\" y2=\"200\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"120\" x2=\"150\" y2=\"120\" stroke=\"#8C3B2A\" stroke-width=\"1.4\"/><polygon points=\"214,50 336,50 296,170 254,170\" fill=\"#FFFFFF\" stroke=\"#1C6B4A\" stroke-width=\"2\"/><text data-t=\"kite\" x=\"180\" y=\"222\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"trap\" x=\"180\" y=\"244\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"266\" font-size=\"13\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "kite and trapezium",
+       "hi": "पतंग और समलंब"
+      },
+      "kite": {
+       "en": "kite: two pairs of equal sides",
+       "hi": "पतंग: बराबर भुजाओं के दो जोड़े"
+      },
+      "trap": {
+       "en": "isosceles trapezium: equal legs",
+       "hi": "समद्विबाहु समलंब: बराबर भुजाएँ"
+      },
+      "note": {
+       "en": "a kite's diagonals cross at 90°",
+       "hi": "पतंग के विकर्ण 90° पर कटते हैं"
+      }
+     },
+     "caption": {
+      "en": "A kite has two pairs of equal sides next to each other, one pair of equal opposite angles, and diagonals that cross at right angles. A trapezium has exactly one pair of parallel sides, and an isosceles trapezium has equal legs and equal base angles.",
+      "hi": "पतंग में पास-पास की बराबर भुजाओं के दो जोड़े होते हैं, आमने-सामने के कोणों का एक बराबर जोड़ा, और 90° पर कटते विकर्ण। समलंब में ठीक एक जोड़ा समानांतर भुजाएँ होती हैं, और समद्विबाहु समलंब में बराबर पार्श्व भुजाएँ और बराबर आधार कोण होते हैं।"
+     },
+     "alt": {
+      "en": "A diamond-shaped kite with both diagonals crossing at right angles, next to a trapezium with its parallel pair marked, and the note that the kite's diagonals are perpendicular.",
+      "hi": "दोनों विकर्णों वाली हीरे जैसी पतंग जिनका कटान समकोण पर है, उसके बगल में समानांतर जोड़े के निशान वाला समलंब, और यह बात कि पतंग के विकर्ण लंबवत हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-kite",
+     "before": {
+      "en": "Build a kite and check that the long diagonal halves the short one at a right angle.",
+      "hi": "पतंग बनाओ और जाँचो कि लंबा विकर्ण छोटे को समकोण पर आधा काटता है।"
+     },
+     "after": {
+      "en": "The short diagonal was halved and the crossing stayed at 90°, while the two side angles stayed equal.",
+      "hi": "छोटा विकर्ण आधा कटा और कटान 90° पर रहा, जबकि दोनों बग़ली कोण बराबर रहे।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp1-ch04-trapezium",
+     "before": {
+      "en": "Build a trapezium, then pull its two non-parallel sides equal and watch the base angles and diagonals.",
+      "hi": "समलंब बनाओ, फिर उसकी दो ग़ैर-समानांतर भुजाएँ बराबर खींचो और आधार कोण और विकर्ण देखो।"
+     },
+     "after": {
+      "en": "When the legs became equal, the base angles matched and the diagonals matched too.",
+      "hi": "जब पार्श्व भुजाएँ बराबर हुईं, आधार कोण भी मिले और विकर्ण भी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A kite has a long diagonal of 16 cm and a short one of 12 cm, crossing at the middle of the short one. How long is each of the two equal short sides?",
+      "hi": "एक पतंग का लंबा विकर्ण 16 सेमी और छोटा 12 सेमी है, और वे छोटे वाले के बीच में कटते हैं। दोनों बराबर छोटी भुजाएँ कितनी हैं?"
+     },
+     "steps": [
+      {
+       "en": "The crossing is halfway along the short diagonal, so each half is 6 cm.",
+       "hi": "कटान छोटे विकर्ण के आधे पर है, इसलिए हर आधा 6 सेमी है।"
+      },
+      {
+       "en": "The short sides run from an end of the short diagonal to the far end of the long one, so the other leg is 16 − 8 = 8 cm from the crossing.",
+       "hi": "छोटी भुजाएँ छोटे विकर्ण के सिरे से लंबे वाले के दूर वाले सिरे तक जाती हैं, इसलिए कटान से दूसरी भुजा 16 − 8 = 8 सेमी है।"
+      },
+      {
+       "en": "6² + 8² = 36 + 64 = 100, so each short side is 10 cm.",
+       "hi": "6² + 8² = 36 + 64 = 100, इसलिए हर छोटी भुजा 10 सेमी है।"
+      }
+     ],
+     "answer": {
+      "en": "Each short side is 10 cm.",
+      "hi": "हर छोटी भुजा 10 सेमी है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the same kite, but the crossing is 6 cm from the top of the long diagonal. How long are the two long sides?",
+       "hi": "अब वही पतंग, पर कटान लंबे विकर्ण के ऊपरी सिरे से 6 सेमी है। दोनों लंबी भुजाएँ कितनी हैं?"
+      },
+      "shown": [
+       {
+        "en": "about 8.5 cm",
+        "hi": "लगभग 8.5 सेमी"
+       },
+       {
+        "en": "10 cm, the same as the short sides",
+        "hi": "10 सेमी, छोटी भुजाओं के बराबर"
+       },
+       {
+        "en": "12 cm, the short diagonal itself",
+        "hi": "12 सेमी, छोटा विकर्ण ही"
+       }
+      ],
+      "item": {
+       "id": "c08m-h1c04-t06-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In that kite the crossing is 6 cm from the top. How long are the long sides?",
+        "hi": "उस पतंग में कटान ऊपर से 6 सेमी है। लंबी भुजाएँ कितनी हैं?"
+       },
+       "options": [
+        {
+         "en": "10 cm, equal to the short sides",
+         "hi": "10 सेमी, छोटी भुजाओं के बराबर"
+        },
+        {
+         "en": "12 cm, the short diagonal",
+         "hi": "12 सेमी, छोटा विकर्ण"
+        },
+        {
+         "en": "16 cm, the long diagonal",
+         "hi": "16 सेमी, लंबा विकर्ण"
+        },
+        {
+         "en": "about 8.5 cm",
+         "hi": "लगभग 8.5 सेमी"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "Those are the other pair of sides.",
+         "hi": "वे दूसरा जोड़ा भुजाएँ हैं।"
+        },
+        {
+         "en": "A side is shorter than the long diagonal.",
+         "hi": "भुजा लंबे विकर्ण से छोटी होती है।"
+        },
+        {
+         "en": "A side cannot equal the whole diagonal here.",
+         "hi": "यहाँ भुजा पूरे विकर्ण के बराबर नहीं हो सकती।"
+        },
+        {
+         "en": "Right: 36 + 36 = 72, and the root is about 8.49.",
+         "hi": "सही: 36 + 36 = 72, और वर्गमूल लगभग 8.49 है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h1c04-t06-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What makes a trapezium isosceles?",
+       "hi": "समलंब को समद्विबाहु क्या बनाता है?"
+      },
+      "options": [
+       {
+        "en": "its two bases are equal",
+        "hi": "इसके दोनों आधार बराबर हैं, सच"
+       },
+       {
+        "en": "its diagonals cross at 90°",
+        "hi": "इसके विकर्ण 90° पर कटते हैं"
+       },
+       {
+        "en": "all four sides are equal",
+        "hi": "चारों भुजाएँ बराबर हैं, सच में"
+       },
+       {
+        "en": "its two legs are equal",
+        "hi": "दो पार्श्व भुजाएँ बराबर हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Equal bases would make it a parallelogram.",
+        "hi": "बराबर आधार उसे समांतर चतुर्भुज बना देते।"
+       },
+       {
+        "en": "Trapezium diagonals do not meet at 90° in general.",
+        "hi": "समलंब के विकर्ण सामान्यतः 90° पर नहीं मिलते।"
+       },
+       {
+        "en": "Four equal sides would break the single parallel pair.",
+        "hi": "चार बराबर भुजाएँ एक समानांतर जोड़े को तोड़ देंगी।"
+       },
+       {
+        "en": "Right: equal legs give equal base angles.",
+        "hi": "सही: बराबर पार्श्व भुजाएँ बराबर आधार कोण देती हैं।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Look at the two sides that are not parallel; equality there is the condition.",
+      "hi": "जो दो भुजाएँ समानांतर नहीं हैं उन्हें देखो; उनका बराबर होना शर्त है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A kite is a parallelogram, since its opposite sides look equal.",
+      "hi": "पतंग समांतर चतुर्भुज है, क्योंकि उसकी आमने-सामने भुजाएँ बराबर दिखती हैं।"
+     },
+     "right": {
+      "en": "A kite's equal sides are next to each other, so its opposite sides are unequal and its opposite sides are not parallel.",
+      "hi": "पतंग की बराबर भुजाएँ पास-पास होती हैं, इसलिए आमने-सामने की भुजाएँ बराबर नहीं और समानांतर भी नहीं।"
+     },
+     "why": {
+      "en": "In a kite AB = AD and CB = CD, so AB need not equal DC. A parallelogram needs AB = DC and both pairs parallel. The two shapes also differ in their diagonals: a kite's are perpendicular with only one bisected, a parallelogram's bisect each other but need not be perpendicular.",
+      "hi": "पतंग में AB = AD और CB = CD, इसलिए AB का DC के बराबर होना ज़रूरी नहीं। समांतर चतुर्भुज में AB = DC और दोनों जोड़े समानांतर चाहिए। विकर्णों में भी फ़र्क़ है: पतंग के विकर्ण लंबवत होते हैं और उनमें सिर्फ़ एक आधा कटता है, समांतर चतुर्भुज के विकर्ण एक-दूसरे को आधा काटते हैं पर लंबवत ज़रूरी नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A kite has two pairs of equal sides placed next to each other.",
+       "hi": "पतंग में पास-पास रखी बराबर भुजाओं के दो जोड़े होते हैं।"
+      },
+      {
+       "en": "Only one pair of its opposite angles is equal.",
+       "hi": "उसके आमने-सामने के कोणों का सिर्फ़ एक जोड़ा बराबर होता है।"
+      },
+      {
+       "en": "Its diagonals cross at 90° and the long one halves the short one.",
+       "hi": "उसके विकर्ण 90° पर कटते हैं और लंबा छोटे को आधा काटता है।"
+      },
+      {
+       "en": "A trapezium has one parallel pair; equal legs make it isosceles, with equal base angles and diagonals.",
+       "hi": "समलंब में एक समानांतर जोड़ा होता है; बराबर पार्श्व भुजाएँ उसे समद्विबाहु बनाती हैं, बराबर आधार कोण और विकर्णों के साथ।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why must the kite's short spar sit halfway down the long one and at a right angle?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: पतंग की छोटी डंडी लंबी के आधे पर और समकोण पर क्यों बैठनी चाहिए?"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Answer the question this chapter opened with: how do the named quadrilaterals fall into one family, and what does each one add to the one before it?",
+      "hi": "इस अध्याय के शुरू के सवाल का जवाब दो: नाम वाले चतुर्भुज एक परिवार में कैसे आते हैं, और हर एक पिछले में क्या जोड़ता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h1c04-t06-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "How are a kite's equal sides arranged?",
+       "hi": "पतंग की बराबर भुजाएँ कैसे रखी होती हैं?"
+      },
+      "options": [
+       {
+        "en": "in two pairs, opposite each other",
+        "hi": "दो जोड़ों में, आमने-सामने"
+       },
+       {
+        "en": "all four sides equal, always",
+        "hi": "चारों बराबर, हर हाल में"
+       },
+       {
+        "en": "no two sides equal anywhere",
+        "hi": "कोई दो भुजाएँ बराबर नहीं"
+       },
+       {
+        "en": "in two pairs, side by side",
+        "hi": "दो जोड़ों में, पास-पास"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Opposite equal pairs would make a parallelogram.",
+        "hi": "आमने-सामने बराबर जोड़े समांतर चतुर्भुज बनाते।"
+       },
+       {
+        "en": "Four equal sides give a rhombus.",
+        "hi": "चार बराबर भुजाएँ समचतुर्भुज देती हैं।"
+       },
+       {
+        "en": "A kite always has equal pairs.",
+        "hi": "पतंग में बराबर जोड़े हमेशा होते हैं।"
+       },
+       {
+        "en": "Right: the pairs meet at two opposite corners.",
+        "hi": "सही: जोड़े दो आमने-सामने कोनों पर मिलते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c2",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What do a kite's diagonals do?",
+       "hi": "पतंग के विकर्ण क्या करते हैं?"
+      },
+      "options": [
+       {
+        "en": "they bisect each other equally",
+        "hi": "वे एक-दूसरे को बराबर आधा काटते हैं"
+       },
+       {
+        "en": "they are equal in length",
+        "hi": "वे लंबाई में बराबर हैं"
+       },
+       {
+        "en": "they never meet inside",
+        "hi": "वे अंदर कभी नहीं मिलते"
+       },
+       {
+        "en": "they cross at 90°",
+        "hi": "वे 90° पर कटते हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Only the short one is halved.",
+        "hi": "सिर्फ़ छोटा आधा कटता है।"
+       },
+       {
+        "en": "A kite's diagonals are unequal.",
+        "hi": "पतंग के विकर्ण असमान होते हैं।"
+       },
+       {
+        "en": "They always cross inside.",
+        "hi": "वे हमेशा अंदर कटते हैं।"
+       },
+       {
+        "en": "Right: perpendicular, with only the short one halved.",
+        "hi": "सही: लंबवत, और सिर्फ़ छोटा आधा कटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c3",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What defines a trapezium?",
+       "hi": "समलंब की परिभाषा क्या है?"
+      },
+      "options": [
+       {
+        "en": "two pairs of parallel sides",
+        "hi": "दो जोड़े समानांतर भुजाएँ"
+       },
+       {
+        "en": "four equal sides, all round",
+        "hi": "चार बराबर भुजाएँ, हर हाल"
+       },
+       {
+        "en": "four right angles at the corners",
+        "hi": "चारों कोण समकोण, हर हाल"
+       },
+       {
+        "en": "exactly one parallel pair",
+        "hi": "ठीक एक समानांतर जोड़ा"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two pairs would make it a parallelogram.",
+        "hi": "दो जोड़े उसे समांतर चतुर्भुज बना देंगे।"
+       },
+       {
+        "en": "Equal sides are not required.",
+        "hi": "बराबर भुजाएँ ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right angles are not required.",
+        "hi": "समकोण ज़रूरी नहीं।"
+       },
+       {
+        "en": "Right: one parallel pair, and only one.",
+        "hi": "सही: एक समानांतर जोड़ा, और सिर्फ़ एक।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "An isosceles trapezium has equal legs. What else becomes equal?",
+       "hi": "समद्विबाहु समलंब की पार्श्व भुजाएँ बराबर होती हैं। और क्या बराबर हो जाता है?"
+      },
+      "options": [
+       {
+        "en": "its base angles",
+        "hi": "इसके आधार कोण"
+       },
+       {
+        "en": "its two bases also",
+        "hi": "इसके दोनों आधार"
+       },
+       {
+        "en": "all four angles",
+        "hi": "चारों कोण भी होते"
+       },
+       {
+        "en": "nothing else at all",
+        "hi": "और कुछ भी नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the two angles on each base match.",
+        "hi": "सही: हर आधार के दोनों कोण मिलते हैं।"
+       },
+       {
+        "en": "Equal bases would make it a parallelogram.",
+        "hi": "बराबर आधार उसे समांतर चतुर्भुज बना देते।"
+       },
+       {
+        "en": "Only the two on each base are equal.",
+        "hi": "सिर्फ़ हर आधार के दो कोण बराबर हैं।"
+       },
+       {
+        "en": "Its diagonals become equal too.",
+        "hi": "उसके विकर्ण भी बराबर हो जाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which shape has one pair of equal opposite angles?",
+       "hi": "किस आकार में आमने-सामने कोणों का एक जोड़ा बराबर होता है?"
+      },
+      "options": [
+       {
+        "en": "a kite",
+        "hi": "पतंग"
+       },
+       {
+        "en": "a rectangle",
+        "hi": "सिर्फ़ आयत"
+       },
+       {
+        "en": "a square only",
+        "hi": "सिर्फ़ वर्ग"
+       },
+       {
+        "en": "a parallelogram",
+        "hi": "समांतर चतुर्भुज"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: only one pair matches in a kite.",
+        "hi": "सही: पतंग में सिर्फ़ एक जोड़ा मिलता है।"
+       },
+       {
+        "en": "A rectangle has both pairs equal.",
+        "hi": "आयत में दोनों जोड़े बराबर हैं।"
+       },
+       {
+        "en": "A square has all four equal.",
+        "hi": "वर्ग में चारों बराबर हैं।"
+       },
+       {
+        "en": "A parallelogram has both pairs equal.",
+        "hi": "समांतर चतुर्भुज में दोनों जोड़े बराबर हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A kite's short diagonal is 10 cm and is halved by the long one. How far is each end of it from the crossing?",
+       "hi": "पतंग का छोटा विकर्ण 10 सेमी है और लंबा उसे आधा काटता है। उसका हर सिरा कटान से कितना दूर है?"
+      },
+      "options": [
+       {
+        "en": "5 cm",
+        "hi": "5 सेमी"
+       },
+       {
+        "en": "10 cm, the whole length",
+        "hi": "10 सेमी, पूरी लंबाई"
+       },
+       {
+        "en": "2.5 cm, a quarter of it",
+        "hi": "2.5 सेमी, उसका चौथाई"
+       },
+       {
+        "en": "20 cm, twice the length",
+        "hi": "20 सेमी, लंबाई का दुगुना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: halved means 5 cm each side.",
+        "hi": "सही: आधा काटने का अर्थ है हर तरफ़ 5 सेमी।"
+       },
+       {
+        "en": "The crossing is not at an end.",
+        "hi": "कटान सिरे पर नहीं है।"
+       },
+       {
+        "en": "Halving is not quartering.",
+        "hi": "आधा करना चौथाई करना नहीं।"
+       },
+       {
+        "en": "The diagonal does not double.",
+        "hi": "विकर्ण दुगुना नहीं होता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is a trapezium outside the parallelogram family?",
+       "hi": "समलंब समांतर चतुर्भुज के परिवार से बाहर क्यों है?"
+      },
+      "options": [
+       {
+        "en": "it has one parallel pair only",
+        "hi": "इसमें सिर्फ़ एक समानांतर जोड़ा"
+       },
+       {
+        "en": "its sides are never equal at all",
+        "hi": "इसकी भुजाएँ कभी बराबर नहीं होतीं"
+       },
+       {
+        "en": "its angles never total 360° at all",
+        "hi": "इसके कोण कभी भी 360° नहीं बनाते"
+       },
+       {
+        "en": "it has no diagonals at all, ever",
+        "hi": "इसमें कोई भी विकर्ण नहीं होते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a parallelogram needs both pairs parallel.",
+        "hi": "सही: समांतर चतुर्भुज को दोनों जोड़े समानांतर चाहिए।"
+       },
+       {
+        "en": "An isosceles trapezium has equal legs.",
+        "hi": "समद्विबाहु समलंब की पार्श्व भुजाएँ बराबर होती हैं।"
+       },
+       {
+        "en": "Every quadrilateral totals 360°.",
+        "hi": "हर चतुर्भुज 360° बनाता है।"
+       },
+       {
+        "en": "It has two diagonals.",
+        "hi": "इसमें दो विकर्ण होते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h1c04-t06-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A quadrilateral has both pairs of opposite sides parallel and equal, but no right angles. What is it?",
+       "hi": "चतुर्भुज की आमने-सामने की दोनों भुजाएँ समानांतर और बराबर हैं, पर कोई समकोण नहीं। वह क्या है?"
+      },
+      "options": [
+       {
+        "en": "a slanted parallelogram",
+        "hi": "झुका समांतर चतुर्भुज"
+       },
+       {
+        "en": "a rectangle with right angles",
+        "hi": "चार समकोण वाले आयत भी"
+       },
+       {
+        "en": "a square, all sides equal",
+        "hi": "चार बराबर भुजाओं वाला वर्ग"
+       },
+       {
+        "en": "a trapezium with one parallel pair",
+        "hi": "एक समानांतर जोड़े वाला समलंब"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: no right angles, so it is a plain parallelogram.",
+        "hi": "सही: समकोण नहीं, इसलिए वह सादा समांतर चतुर्भुज है।"
+       },
+       {
+        "en": "A rectangle has four right angles.",
+        "hi": "आयत में चार समकोण होते हैं।"
+       },
+       {
+        "en": "A square has right angles too.",
+        "hi": "वर्ग में भी समकोण होते हैं।"
+       },
+       {
+        "en": "A trapezium has one parallel pair only.",
+        "hi": "समलंब में एक ही समानांतर जोड़ा होता है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t06"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h1c04-test-q01",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "How many right angles has a rectangle?",
+     "hi": "आयत में कितने समकोण होते हैं?"
+    },
+    "options": [
+     {
+      "en": "four",
+      "hi": "चार"
+     },
+     {
+      "en": "two, at the long ends",
+      "hi": "दो, लंबे सिरों पर"
+     },
+     {
+      "en": "none, unless it is a square",
+      "hi": "कोई नहीं, जब तक वह वर्ग न हो"
+     },
+     {
+      "en": "eight, two at each corner",
+      "hi": "आठ, हर कोने पर दो"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: all four corners are right angles.",
+      "hi": "सही: चारों कोने समकोण हैं।"
+     },
+     {
+      "en": "The short ends are right angles too.",
+      "hi": "छोटे सिरे भी समकोण हैं।"
+     },
+     {
+      "en": "Every rectangle has four right angles.",
+      "hi": "हर आयत में चार समकोण होते हैं।"
+     },
+     {
+      "en": "One right angle per corner.",
+      "hi": "हर कोने पर एक समकोण।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rectangle is 12 cm by 9 cm. How long is a diagonal?",
+     "hi": "आयत 12 सेमी बाई 9 सेमी है। एक विकर्ण कितना है?"
+    },
+    "options": [
+     {
+      "en": "15 cm",
+      "hi": "15 सेमी"
+     },
+     {
+      "en": "21 cm, the two sides added",
+      "hi": "21 सेमी, दोनों भुजाएँ जोड़कर"
+     },
+     {
+      "en": "10.5 cm, half of 21",
+      "hi": "10.5 सेमी, 21 का आधा"
+     },
+     {
+      "en": "3 cm, the difference of the sides",
+      "hi": "3 सेमी, भुजाओं का अंतर"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 144 + 81 = 225, and the root is 15.",
+      "hi": "सही: 144 + 81 = 225, और वर्गमूल 15 है।"
+     },
+     {
+      "en": "The sides are squared, not added.",
+      "hi": "भुजाओं के वर्ग जुड़ते हैं, भुजाएँ नहीं।"
+     },
+     {
+      "en": "Half the perimeter is not a diagonal.",
+      "hi": "परिमाप का आधा विकर्ण नहीं है।"
+     },
+     {
+      "en": "The difference is not a length here.",
+      "hi": "यहाँ अंतर लंबाई नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q03",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What do the four angles of any quadrilateral add to?",
+     "hi": "किसी भी चतुर्भुज के चारों कोण कितने होते हैं?"
+    },
+    "options": [
+     {
+      "en": "360°",
+      "hi": "360°"
+     },
+     {
+      "en": "180°, as in a triangle",
+      "hi": "180°, त्रिभुज की तरह"
+     },
+     {
+      "en": "270°, three right angles",
+      "hi": "270°, तीन समकोण"
+     },
+     {
+      "en": "it varies with the shape",
+      "hi": "आकार के साथ बदलता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: two triangles of 180° each.",
+      "hi": "सही: 180° के दो त्रिभुज।"
+     },
+     {
+      "en": "180° is a triangle's sum.",
+      "hi": "180° त्रिभुज का जोड़ है।"
+     },
+     {
+      "en": "270° is not a total here.",
+      "hi": "270° यहाँ जोड़ नहीं है।"
+     },
+     {
+      "en": "The total is always 360°.",
+      "hi": "जोड़ हमेशा 360° है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q04",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Three angles of a quadrilateral are 95°, 85° and 100°. What is the fourth?",
+     "hi": "चतुर्भुज के तीन कोण 95°, 85° और 100° हैं। चौथा कितना है?"
+    },
+    "options": [
+     {
+      "en": "80°",
+      "hi": "80°"
+     },
+     {
+      "en": "100°, matching the largest",
+      "hi": "100°, सबसे बड़े के बराबर"
+     },
+     {
+      "en": "85°, matching the smallest",
+      "hi": "85°, सबसे छोटे के बराबर"
+     },
+     {
+      "en": "180°, a straight angle",
+      "hi": "180°, सीधा कोण"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 360 − 280 = 80.",
+      "hi": "सही: 360 − 280 = 80।"
+     },
+     {
+      "en": "Nothing forces a match with the largest.",
+      "hi": "सबसे बड़े से मिलना ज़रूरी नहीं।"
+     },
+     {
+      "en": "Nothing forces a match with the smallest.",
+      "hi": "सबसे छोटे से मिलना ज़रूरी नहीं।"
+     },
+     {
+      "en": "That would pass 360.",
+      "hi": "उससे जोड़ 360 से बढ़ जाता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q05",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What must a parallelogram have?",
+     "hi": "समांतर चतुर्भुज में क्या होना चाहिए?"
+    },
+    "options": [
+     {
+      "en": "both pairs parallel",
+      "hi": "दोनों जोड़े समानांतर"
+     },
+     {
+      "en": "four equal sides as well",
+      "hi": "चार बराबर भुजाएँ भी हैं"
+     },
+     {
+      "en": "four right angles as well",
+      "hi": "चारों कोण समकोण ही हैं"
+     },
+     {
+      "en": "one pair of parallel sides",
+      "hi": "एक जोड़ा समानांतर भुजाएँ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: that is the defining condition.",
+      "hi": "सही: यही परिभाषा की शर्त है।"
+     },
+     {
+      "en": "Equal sides give a rhombus, a special case.",
+      "hi": "बराबर भुजाएँ समचतुर्भुज देती हैं, जो ख़ास हालत है।"
+     },
+     {
+      "en": "Right angles give a rectangle.",
+      "hi": "समकोण आयत देते हैं।"
+     },
+     {
+      "en": "One pair only gives a trapezium.",
+      "hi": "एक ही जोड़ा समलंब देता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q06",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "One angle of a parallelogram is 55°. What is the angle next to it?",
+     "hi": "समांतर चतुर्भुज का एक कोण 55° है। उसके पास वाला कोण कितना है?"
+    },
+    "options": [
+     {
+      "en": "125°",
+      "hi": "125°"
+     },
+     {
+      "en": "55°, since opposite angles match",
+      "hi": "55°, क्योंकि आमने-सामने कोण मिलते हैं"
+     },
+     {
+      "en": "35°, since 90 − 55 = 35",
+      "hi": "35°, क्योंकि 90 − 55 = 35"
+     },
+     {
+      "en": "305°, the rest of the turn",
+      "hi": "305°, घुमाव का बाक़ी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: neighbouring angles add to 180°.",
+      "hi": "सही: पड़ोसी कोण 180° बनाते हैं।"
+     },
+     {
+      "en": "The opposite angle is 55°, not the neighbour.",
+      "hi": "आमने-सामने का कोण 55° है, पड़ोसी नहीं।"
+     },
+     {
+      "en": "90° is not the total here.",
+      "hi": "यहाँ 90° जोड़ नहीं है।"
+     },
+     {
+      "en": "That is measured the wrong way round.",
+      "hi": "वह ग़लत तरफ़ से नापा गया है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q07",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rhombus has an angle of 120°. What does its diagonal do to it?",
+     "hi": "समचतुर्भुज का एक कोण 120° है। उसका विकर्ण उसका क्या करता है?"
+    },
+    "options": [
+     {
+      "en": "halves it to 60°",
+      "hi": "उसे 60° में आधा करता है"
+     },
+     {
+      "en": "leaves it at 120°",
+      "hi": "उसे 120° ही रहने देता है"
+     },
+     {
+      "en": "makes it a right angle",
+      "hi": "उसे ठीक 90° बना देता है"
+     },
+     {
+      "en": "doubles it to 240°",
+      "hi": "उसे दुगुना 240° कर देता है"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: each diagonal halves the corner angles.",
+      "hi": "सही: हर विकर्ण कोनों के कोण आधा करता है।"
+     },
+     {
+      "en": "The diagonal passes through the corner.",
+      "hi": "विकर्ण कोने से गुज़रता है।"
+     },
+     {
+      "en": "It does not square the angle.",
+      "hi": "वह कोण को समकोण नहीं बनाता।"
+     },
+     {
+      "en": "A diagonal cannot double an angle.",
+      "hi": "विकर्ण कोण दुगुना नहीं कर सकता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q08",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What does a square add to a rhombus?",
+     "hi": "वर्ग समचतुर्भुज में क्या जोड़ता है?"
+    },
+    "options": [
+     {
+      "en": "a right angle",
+      "hi": "एक समकोण"
+     },
+     {
+      "en": "four equal sides",
+      "hi": "चार बराबर भुजाएँ"
+     },
+     {
+      "en": "perpendicular diagonals",
+      "hi": "लंबवत विकर्ण"
+     },
+     {
+      "en": "two pairs of parallel sides",
+      "hi": "दो जोड़े समानांतर भुजाएँ"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: one right angle makes all four right angles.",
+      "hi": "सही: एक समकोण चारों को समकोण बनाता है।"
+     },
+     {
+      "en": "A rhombus already has four equal sides.",
+      "hi": "समचतुर्भुज में चारों भुजाएँ पहले से बराबर हैं।"
+     },
+     {
+      "en": "Its diagonals are already perpendicular.",
+      "hi": "उसके विकर्ण पहले से लंबवत हैं।"
+     },
+     {
+      "en": "It already has two parallel pairs.",
+      "hi": "इसमें पहले से दो जोड़े समानांतर हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q09",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A rhombus has diagonals of 8 cm and 6 cm. What is each side?",
+     "hi": "समचतुर्भुज के विकर्ण 8 सेमी और 6 सेमी हैं। हर भुजा कितनी है?"
+    },
+    "options": [
+     {
+      "en": "5 cm",
+      "hi": "5 सेमी"
+     },
+     {
+      "en": "7 cm, the average of the diagonals",
+      "hi": "7 सेमी, विकर्णों का औसत"
+     },
+     {
+      "en": "14 cm, their sum",
+      "hi": "14 सेमी, उनका जोड़"
+     },
+     {
+      "en": "4 cm, half the longer diagonal",
+      "hi": "4 सेमी, लंबे विकर्ण का आधा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: halves 4 and 3 give a side of 5.",
+      "hi": "सही: आधे 4 और 3 से भुजा 5 मिलती है।"
+     },
+     {
+      "en": "The average is not a side.",
+      "hi": "औसत भुजा नहीं होता।"
+     },
+     {
+      "en": "The sum is not a side either.",
+      "hi": "जोड़ भी भुजा नहीं है।"
+     },
+     {
+      "en": "Half of one diagonal is not the side.",
+      "hi": "एक विकर्ण का आधा भुजा नहीं है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q10",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "How many diagonals has a quadrilateral?",
+     "hi": "चतुर्भुज में कितने विकर्ण होते हैं?"
+    },
+    "options": [
+     {
+      "en": "two",
+      "hi": "दो"
+     },
+     {
+      "en": "four, one per corner",
+      "hi": "चार, हर कोने के लिए एक"
+     },
+     {
+      "en": "six, every pair of corners",
+      "hi": "छह, कोनों के हर जोड़े के लिए"
+     },
+     {
+      "en": "none, only sides count",
+      "hi": "कोई नहीं, सिर्फ़ भुजाएँ गिनती हैं"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the two non-neighbour pairs.",
+      "hi": "सही: दोनों ग़ैर-पड़ोसी जोड़े।"
+     },
+     {
+      "en": "Four corners give two diagonals.",
+      "hi": "चार कोने दो विकर्ण देते हैं।"
+     },
+     {
+      "en": "Six pairs include the four sides.",
+      "hi": "छह जोड़ों में चार भुजाएँ भी हैं।"
+     },
+     {
+      "en": "Every quadrilateral has two.",
+      "hi": "हर चतुर्भुज में दो होते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Two right triangles are joined along their longest side. What is made?",
+     "hi": "दो समकोण त्रिभुज अपनी सबसे लंबी भुजा पर जोड़े गए। क्या बनता है?"
+    },
+    "options": [
+     {
+      "en": "a rectangle",
+      "hi": "आयत"
+     },
+     {
+      "en": "a rhombus only",
+      "hi": "समचतुर्भुज"
+     },
+     {
+      "en": "a kite only",
+      "hi": "पतंग"
+     },
+     {
+      "en": "a trapezium",
+      "hi": "समलंब"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the two right angles make 180° at each join.",
+      "hi": "सही: हर जोड़ पर दोनों समकोण 180° बनाते हैं।"
+     },
+     {
+      "en": "A rhombus needs four equal sides.",
+      "hi": "समचतुर्भुज को चार बराबर भुजाएँ चाहिए।"
+     },
+     {
+      "en": "A kite needs two pairs of equal sides.",
+      "hi": "पतंग को बराबर भुजाओं के दो जोड़े चाहिए।"
+     },
+     {
+      "en": "A trapezium needs one parallel pair.",
+      "hi": "समलंब को एक समानांतर जोड़ा चाहिए।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q12",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "How are a kite's four sides arranged?",
+     "hi": "पतंग की चार भुजाएँ कैसे रखी होती हैं?"
+    },
+    "options": [
+     {
+      "en": "equal pairs side by side",
+      "hi": "पास-पास बराबर जोड़े दो"
+     },
+     {
+      "en": "two equal pairs facing each other",
+      "hi": "आमने-सामने बराबर जोड़े दो"
+     },
+     {
+      "en": "all four sides equal always",
+      "hi": "चारों बराबर, हर हाल में"
+     },
+     {
+      "en": "no two sides equal anywhere",
+      "hi": "कोई दो बराबर नहीं, कभी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the pairs meet at two opposite corners.",
+      "hi": "सही: जोड़े दो आमने-सामने कोनों पर मिलते हैं।"
+     },
+     {
+      "en": "Facing equal pairs would make a parallelogram.",
+      "hi": "आमने-सामने बराबर जोड़े समांतर चतुर्भुज बनाते।"
+     },
+     {
+      "en": "Four equal sides give a rhombus.",
+      "hi": "चार बराबर भुजाएँ समचतुर्भुज देती हैं।"
+     },
+     {
+      "en": "A kite always has equal pairs.",
+      "hi": "पतंग में बराबर जोड़े हमेशा होते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q13",
+    "type": "mcq",
+    "bloom": "remember",
+    "q": {
+     "en": "What defines a trapezium?",
+     "hi": "समलंब की परिभाषा क्या है?"
+    },
+    "options": [
+     {
+      "en": "exactly one parallel pair",
+      "hi": "ठीक एक समानांतर जोड़ा"
+     },
+     {
+      "en": "two pairs of parallel sides",
+      "hi": "दो जोड़े समानांतर भुजाएँ"
+     },
+     {
+      "en": "four equal sides, all round",
+      "hi": "चार बराबर भुजाएँ, हर हाल"
+     },
+     {
+      "en": "four right angles at the corners",
+      "hi": "चारों कोण समकोण, हर हाल"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: one parallel pair, and only one.",
+      "hi": "सही: एक समानांतर जोड़ा, और सिर्फ़ एक।"
+     },
+     {
+      "en": "Two pairs would make it a parallelogram.",
+      "hi": "दो जोड़े उसे समांतर चतुर्भुज बनाते।"
+     },
+     {
+      "en": "Equal sides are not required.",
+      "hi": "बराबर भुजाएँ ज़रूरी नहीं।"
+     },
+     {
+      "en": "Right angles are not required.",
+      "hi": "समकोण ज़रूरी नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q14",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "An isosceles trapezium has equal legs. What follows?",
+     "hi": "समद्विबाहु समलंब की पार्श्व भुजाएँ बराबर हैं। क्या निकलता है?"
+    },
+    "options": [
+     {
+      "en": "equal base angles",
+      "hi": "बराबर आधार कोण"
+     },
+     {
+      "en": "equal bases as well",
+      "hi": "बराबर आधार भी होते"
+     },
+     {
+      "en": "four right angles",
+      "hi": "चारों कोण समकोण"
+     },
+     {
+      "en": "four equal sides as well",
+      "hi": "चार बराबर भुजाएँ भी"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the two angles on each base match.",
+      "hi": "सही: हर आधार के दोनों कोण मिलते हैं।"
+     },
+     {
+      "en": "Equal bases would make it a parallelogram.",
+      "hi": "बराबर आधार उसे समांतर चतुर्भुज बनाते।"
+     },
+     {
+      "en": "Nothing gives right angles here.",
+      "hi": "यहाँ से समकोण नहीं निकलते।"
+     },
+     {
+      "en": "Four equal sides would break the parallel pair.",
+      "hi": "चार बराबर भुजाएँ समानांतर जोड़ा तोड़ देंगी।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q15",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Which shape has both pairs of opposite sides equal and no right angles?",
+     "hi": "किस आकार में आमने-सामने की दोनों भुजाएँ बराबर हैं और कोई समकोण नहीं?"
+    },
+    "options": [
+     {
+      "en": "a slanted parallelogram",
+      "hi": "झुका समांतर चतुर्भुज"
+     },
+     {
+      "en": "a rectangle with right angles",
+      "hi": "चार समकोण वाले आयत भी"
+     },
+     {
+      "en": "a square, all sides equal",
+      "hi": "चार बराबर भुजाओं वाला वर्ग"
+     },
+     {
+      "en": "a trapezium with one parallel pair",
+      "hi": "एक समानांतर जोड़े वाला समलंब"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: it has the equal pairs but no right angle.",
+      "hi": "सही: बराबर जोड़े हैं पर समकोण नहीं।"
+     },
+     {
+      "en": "A rectangle has right angles.",
+      "hi": "आयत में समकोण होते हैं।"
+     },
+     {
+      "en": "A square has right angles too.",
+      "hi": "वर्ग में भी समकोण होते हैं।"
+     },
+     {
+      "en": "A trapezium has only one parallel pair.",
+      "hi": "समलंब में एक ही समानांतर जोड़ा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-q16",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A square has a side of 8 cm. How long is each diagonal?",
+     "hi": "वर्ग की भुजा 8 सेमी है। हर विकर्ण कितना है?"
+    },
+    "options": [
+     {
+      "en": "about 11.3 cm",
+      "hi": "लगभग 11.3 सेमी"
+     },
+     {
+      "en": "8 cm, equal to the side",
+      "hi": "8 सेमी, भुजा के बराबर"
+     },
+     {
+      "en": "16 cm, twice the side",
+      "hi": "16 सेमी, भुजा का दुगुना"
+     },
+     {
+      "en": "about 5.7 cm, half the side",
+      "hi": "लगभग 5.7 सेमी, भुजा का आधा"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 64 + 64 = 128, and the root is about 11.31.",
+      "hi": "सही: 64 + 64 = 128, और वर्गमूल लगभग 11.31 है।"
+     },
+     {
+      "en": "A diagonal is longer than a side.",
+      "hi": "विकर्ण भुजा से लंबा होता है।"
+     },
+     {
+      "en": "Twice the side is too long.",
+      "hi": "भुजा का दुगुना बहुत लंबा है।"
+     },
+     {
+      "en": "Half the side is too short.",
+      "hi": "भुजा का आधा बहुत छोटा है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A tiler cuts a tile 60 cm by 25 cm and checks it with a tape from corner to corner, both ways. Both readings are 65 cm. He then cuts a second tile with sides 40 cm, 40 cm, 40 cm and 40 cm, and its angles are 80°, 100°, 80° and 100°.",
+     "hi": "एक टाइल बनाने वाला 60 सेमी बाई 25 सेमी की टाइल काटता है और फ़ीते से कोने से कोने तक दोनों तरफ़ नापता है। दोनों नाप 65 सेमी हैं। फिर वह दूसरी टाइल काटता है जिसकी भुजाएँ 40, 40, 40, 40 सेमी और कोण 80°, 100°, 80°, 100° हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What shape is the first tile?",
+       "hi": "पहली टाइल कौन-से आकार की है?"
+      },
+      "options": [
+       {
+        "en": "a rectangle",
+        "hi": "आयत"
+       },
+       {
+        "en": "a square, since diagonals match",
+        "hi": "वर्ग, क्योंकि विकर्ण मिलते हैं"
+       },
+       {
+        "en": "a rhombus, since corners match",
+        "hi": "समचतुर्भुज, क्योंकि कोने मिलते हैं"
+       },
+       {
+        "en": "a trapezium with one parallel pair",
+        "hi": "एक समानांतर जोड़े वाला समलंब"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 60² + 25² = 4225, and its root is 65.",
+        "hi": "सही: 60² + 25² = 4225, और उसका वर्गमूल 65 है।"
+       },
+       {
+        "en": "A square would have equal sides.",
+        "hi": "वर्ग की भुजाएँ बराबर होतीं।"
+       },
+       {
+        "en": "Equal diagonals do not make a rhombus.",
+        "hi": "बराबर विकर्ण समचतुर्भुज नहीं बनाते।"
+       },
+       {
+        "en": "Both pairs are parallel here.",
+        "hi": "यहाँ दोनों जोड़े समानांतर हैं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What shape is the second tile?",
+       "hi": "दूसरी टाइल कौन-से आकार की है?"
+      },
+      "options": [
+       {
+        "en": "a rhombus",
+        "hi": "समचतुर्भुज"
+       },
+       {
+        "en": "a square, since all sides match",
+        "hi": "वर्ग, क्योंकि सब भुजाएँ मिलती हैं"
+       },
+       {
+        "en": "a rectangle, since angles repeat",
+        "hi": "आयत, क्योंकि कोण दोहराते हैं"
+       },
+       {
+        "en": "a kite with two equal pairs",
+        "hi": "दो बराबर जोड़ों वाली पतंग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: four equal sides with no right angle make a rhombus.",
+        "hi": "सही: चार बराबर भुजाएँ और कोई समकोण नहीं, यानी समचतुर्भुज।"
+       },
+       {
+        "en": "A square needs a right angle.",
+        "hi": "वर्ग को समकोण चाहिए।"
+       },
+       {
+        "en": "A rectangle needs right angles.",
+        "hi": "आयत को समकोण चाहिए।"
+       },
+       {
+        "en": "A kite's equal pairs are adjacent, not all four.",
+        "hi": "पतंग के बराबर जोड़े पास-पास होते हैं, चारों नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which tile has the longer diagonal?",
+       "hi": "किस टाइल का विकर्ण लंबा है?"
+      },
+      "options": [
+       {
+        "en": "the first, at 65 cm",
+        "hi": "पहली, 65 सेमी"
+       },
+       {
+        "en": "the second, at 56.6 cm",
+        "hi": "दूसरी, 56.6 सेमी"
+       },
+       {
+        "en": "both are 65 cm",
+        "hi": "दोनों 65 सेमी"
+       },
+       {
+        "en": "neither has a diagonal",
+        "hi": "किसी में विकर्ण नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the second tile's diagonals are about 51.3 cm.",
+        "hi": "सही: दूसरी टाइल के विकर्ण लगभग 51.3 सेमी हैं।"
+       },
+       {
+        "en": "56.6 cm belongs to a 40 cm square.",
+        "hi": "56.6 सेमी 40 सेमी वर्ग का होता है।"
+       },
+       {
+        "en": "The two tiles differ.",
+        "hi": "दोनों टाइलें अलग हैं।"
+       },
+       {
+        "en": "Every quadrilateral has two diagonals.",
+        "hi": "हर चतुर्भुज में दो विकर्ण होते हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A kite has a long diagonal of 24 cm and a short one of 10 cm. The long diagonal halves the short one. Sana builds the same kite again with the short diagonal moved up so that the crossing is 4 cm from the top.",
+     "hi": "एक पतंग का लंबा विकर्ण 24 सेमी और छोटा 10 सेमी है। लंबा विकर्ण छोटे को आधा काटता है। सना वही पतंग फिर बनाती है और छोटा विकर्ण ऊपर खिसका देती है, जिससे कटान ऊपर से 4 सेमी पर है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "In the first kite, how long are the two short sides?",
+       "hi": "पहली पतंग में दोनों छोटी भुजाएँ कितनी हैं?"
+      },
+      "options": [
+       {
+        "en": "13 cm",
+        "hi": "13 सेमी"
+       },
+       {
+        "en": "12 cm, half the long diagonal",
+        "hi": "12 सेमी, लंबे विकर्ण का आधा"
+       },
+       {
+        "en": "5 cm, half the short diagonal",
+        "hi": "5 सेमी, छोटे विकर्ण का आधा"
+       },
+       {
+        "en": "26 cm, the two diagonals added",
+        "hi": "26 सेमी, दोनों विकर्ण जोड़कर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 5² + 12² = 169, so the side is 13.",
+        "hi": "सही: 5² + 12² = 169, इसलिए भुजा 13 है।"
+       },
+       {
+        "en": "Half the long diagonal is one leg, not the side.",
+        "hi": "लंबे विकर्ण का आधा एक भुजा है, पूरी भुजा नहीं।"
+       },
+       {
+        "en": "Half the short diagonal is the other leg.",
+        "hi": "छोटे विकर्ण का आधा दूसरी भुजा है।"
+       },
+       {
+        "en": "Diagonals are not added to give a side.",
+        "hi": "विकर्ण जोड़कर भुजा नहीं मिलती।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In the first kite, how long are the two long sides?",
+       "hi": "पहली पतंग में दोनों लंबी भुजाएँ कितनी हैं?"
+      },
+      "options": [
+       {
+        "en": "about 15.6 cm",
+        "hi": "लगभग 15.6 सेमी"
+       },
+       {
+        "en": "13 cm, the same as the short sides",
+        "hi": "13 सेमी, छोटी भुजाओं के बराबर"
+       },
+       {
+        "en": "24 cm, the long diagonal",
+        "hi": "24 सेमी, लंबा विकर्ण"
+       },
+       {
+        "en": "about 12 cm, half the diagonal",
+        "hi": "लगभग 12 सेमी, विकर्ण का आधा"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 5² + 12² again, since the halves are 12 and 12.",
+        "hi": "सही: फिर 5² + 12², क्योंकि आधे 12 और 12 हैं।"
+       },
+       {
+        "en": "The two pairs differ in a kite.",
+        "hi": "पतंग में दोनों जोड़े अलग होते हैं।"
+       },
+       {
+        "en": "A side is shorter than the diagonal.",
+        "hi": "भुजा विकर्ण से छोटी होती है।"
+       },
+       {
+        "en": "Half the diagonal is a leg, not the side.",
+        "hi": "विकर्ण का आधा एक भुजा है, पूरी भुजा नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "In the second kite, which pair of sides gets shorter?",
+       "hi": "दूसरी पतंग में कौन-सा जोड़ा छोटा हो जाता है?"
+      },
+      "options": [
+       {
+        "en": "the top pair",
+        "hi": "ऊपर वाला जोड़ा"
+       },
+       {
+        "en": "the bottom pair",
+        "hi": "नीचे वाला जोड़ा"
+       },
+       {
+        "en": "both pairs stay the same",
+        "hi": "दोनों जोड़े वही रहते हैं"
+       },
+       {
+        "en": "neither, since only angles change",
+        "hi": "कोई नहीं, क्योंकि सिर्फ़ कोण बदलते हैं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the top leg drops from 12 to 4, so the top sides shorten.",
+        "hi": "सही: ऊपरी भुजा 12 से 4 रह जाती है, इसलिए ऊपर वाला जोड़ा छोटा होता है।"
+       },
+       {
+        "en": "The bottom leg grows from 12 to 20.",
+        "hi": "नीचे की भुजा 12 से 20 हो जाती है।"
+       },
+       {
+        "en": "Moving the crossing changes both pairs.",
+        "hi": "कटान खिसकने से दोनों जोड़े बदलते हैं।"
+       },
+       {
+        "en": "Side lengths change when the crossing moves.",
+        "hi": "कटान खिसकने पर भुजाओं की लंबाई बदलती है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-s1",
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Name the quadrilaterals that are always parallelograms, and say what each one adds.",
+     "hi": "उन चतुर्भुजों के नाम लिखो जो हमेशा समांतर चतुर्भुज होते हैं, और बताओ कि हर एक क्या जोड़ता है।"
+    },
+    "model": {
+     "en": "A rectangle, a rhombus and a square are always parallelograms. A rectangle adds four right angles, so its diagonals become equal. A rhombus adds four equal sides, so its diagonals become perpendicular and halve the corner angles. A square adds both, so it is a rectangle and a rhombus at once. A kite and a trapezium are not parallelograms: the kite has its equal sides next to each other and the trapezium has only one parallel pair.",
+     "hi": "आयत, समचतुर्भुज और वर्ग हमेशा समांतर चतुर्भुज होते हैं। आयत चार समकोण जोड़ता है, इसलिए उसके विकर्ण बराबर हो जाते हैं। समचतुर्भुज चार बराबर भुजाएँ जोड़ता है, इसलिए उसके विकर्ण लंबवत हो जाते हैं और कोनों के कोण आधा करते हैं। वर्ग दोनों जोड़ता है, इसलिए वह एक साथ आयत और समचतुर्भुज है। पतंग और समलंब समांतर चतुर्भुज नहीं हैं: पतंग की बराबर भुजाएँ पास-पास होती हैं और समलंब में एक ही जोड़ा समानांतर होता है।"
+    },
+    "rubric": [
+     {
+      "en": "Names rectangle, rhombus and square as always parallelograms.",
+      "hi": "आयत, समचतुर्भुज और वर्ग को हमेशा समांतर चतुर्भुज बताया।"
+     },
+     {
+      "en": "Gives what each adds, and places kite and trapezium outside.",
+      "hi": "बताया कि हर एक क्या जोड़ता है, और पतंग और समलंब को बाहर रखा।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h1c04-test-s2",
+    "type": "short",
+    "bloom": "analyse",
+    "marks": 3,
+    "q": {
+     "en": "A quadrilateral has three angles of 100°, 90° and 70°. Find the fourth and say whether the shape can be a parallelogram, giving a reason.",
+     "hi": "चतुर्भुज के तीन कोण 100°, 90° और 70° हैं। चौथा निकालो और बताओ कि आकार समांतर चतुर्भुज हो सकता है या नहीं, कारण के साथ।"
+    },
+    "model": {
+     "en": "The four angles add to 360°, and 100 + 90 + 70 = 260, so the fourth angle is 100°. The shape cannot be a parallelogram. In a parallelogram the opposite angles are equal, so the angles must come in two equal pairs, and here they are 100°, 90°, 70° and 100°, which has only one equal pair. A parallelogram with one angle of 100° would have to be 100°, 80°, 100°, 80°.",
+     "hi": "चारों कोण 360° तक जुड़ते हैं, और 100 + 90 + 70 = 260, इसलिए चौथा कोण 100° है। आकार समांतर चतुर्भुज नहीं हो सकता। समांतर चतुर्भुज में आमने-सामने के कोण बराबर होते हैं, इसलिए कोणों के दो बराबर जोड़े बनते हैं, और यहाँ 100°, 90°, 70° और 100° हैं, जिनमें सिर्फ़ एक जोड़ा बराबर है। 100° के एक कोण वाले समांतर चतुर्भुज के कोण 100°, 80°, 100°, 80° होने चाहिए।"
+    },
+    "rubric": [
+     {
+      "en": "Finds 100° as the fourth angle.",
+      "hi": "चौथा कोण 100° निकाला।"
+     },
+     {
+      "en": "Says it cannot be a parallelogram, because opposite angles must pair up.",
+      "hi": "कहा कि वह समांतर चतुर्भुज नहीं हो सकता, क्योंकि आमने-सामने के कोण जोड़े बनाते हैं।"
+     },
+     {
+      "en": "Gives the angles a parallelogram would need instead.",
+      "hi": "बताया कि समांतर चतुर्भुज में कौन-से कोण चाहिए।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp104"
+ },
+ "minutes": 78
+}

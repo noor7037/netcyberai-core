@@ -3,7 +3,7 @@
  "class": 8,
  "subject_id": "english",
  "title": "Waiting for the Rain",
- "source": "https://ncert.nic.in/textbook.php?hepr1=0-5",
+ "source": "https://ncert.nic.in/textbook/pdf/hepr104.pdf",
  "topics": [
   {
    "n": "12.1",
@@ -38,8 +38,10 @@
   {
    "n": "12.5",
    "title": "Collocations and meanings of phrases",
-   "labs": [],
-   "why_no_lab": "Learned best from the story's own sentences in the tutor's practice sheet."
+   "labs": [
+    "c08-english-hepr1-ch12-collocations"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "12.6",
@@ -594,6 +596,207 @@
      "say": {
       "en": "Write one sentence in each present tense about your day.",
       "hi": "अपने दिन के बारे में हर वर्तमान काल में एक वाक्य लिखो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-english-hepr1-ch12-collocations",
+   "topic": "12.5",
+   "template": "match",
+   "title": {
+    "en": "Which word keeps company with which?",
+    "hi": "कौन-सा शब्द किसके साथ रहता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "favourable",
+      "left": {
+       "en": "favourable",
+       "hi": "अनुकूल"
+      },
+      "right": {
+       "en": "weather",
+       "hi": "मौसम"
+      },
+      "why": {
+       "en": "English says favourable weather and favourable conditions; the adjective is about help, not looks.",
+       "hi": "अंग्रेज़ी में अनुकूल मौसम और अनुकूल हालत कहते हैं; विशेषण मदद की बात करता है, दिखावे की नहीं।"
+      }
+     },
+     {
+      "id": "wrinkled",
+      "left": {
+       "en": "wrinkled",
+       "hi": "झुर्रीदार"
+      },
+      "right": {
+       "en": "skin",
+       "hi": "खाल"
+      },
+      "why": {
+       "en": "Wrinkles are folds on skin; the sky and the soil do not wrinkle.",
+       "hi": "झुर्रियाँ खाल पर सिलवटें हैं; आसमान और मिट्टी में झुर्रियाँ नहीं पड़तीं।"
+      }
+     },
+     {
+      "id": "dejected",
+      "left": {
+       "en": "dejected",
+       "hi": "निराश"
+      },
+      "right": {
+       "en": "expression",
+       "hi": "चेहरा"
+      },
+      "why": {
+       "en": "Dejected is a feeling, and a feeling shows on a face.",
+       "hi": "निराशा भाव है, और भाव चेहरे पर दिखता है।"
+      }
+     },
+     {
+      "id": "fragrant",
+      "left": {
+       "en": "fragrant",
+       "hi": "सुगंधित"
+      },
+      "right": {
+       "en": "garden",
+       "hi": "बगीचा"
+      },
+      "why": {
+       "en": "Fragrant means sweet-smelling, and a garden is where you smell it.",
+       "hi": "सुगंधित का अर्थ मीठी महक है, और वह बगीचे में महसूस होती है।"
+      }
+     },
+     {
+      "id": "ceaseless",
+      "left": {
+       "en": "ceaseless",
+       "hi": "बिना रुके"
+      },
+      "right": {
+       "en": "activity",
+       "hi": "काम"
+      },
+      "why": {
+       "en": "Ceaseless means never stopping, so it needs something that can go on.",
+       "hi": "बिना रुके का अर्थ है जो कभी न रुके, इसलिए उसे चलता रहने वाला काम चाहिए।"
+      }
+     },
+     {
+      "id": "beloved",
+      "left": {
+       "en": "beloved",
+       "hi": "प्यारा"
+      },
+      "right": {
+       "en": "country",
+       "hi": "देश"
+      },
+      "why": {
+       "en": "Beloved is for people and places you love.",
+       "hi": "beloved उन लोगों और जगहों के लिए है जिनसे प्यार हो।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "left:favourable",
+     "expect": "matched:favourable",
+     "say": {
+      "en": "Tap favourable, then tap the noun it keeps company with.",
+      "hi": "favourable पर टैप करो, फिर वह संज्ञा चुनो जिसके साथ वह रहता है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which noun goes with wrinkled?",
+      "hi": "wrinkled के साथ कौन-सी संज्ञा आती है?"
+     },
+     "options": [
+      {
+       "id": "skin",
+       "en": "skin",
+       "hi": "खाल"
+      },
+      {
+       "id": "weather",
+       "en": "weather",
+       "hi": "मौसम"
+      }
+     ],
+     "answer": "skin"
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "all-matched",
+     "say": {
+      "en": "Match the rest and press Check.",
+      "hi": "बाकी जोड़ियाँ बनाओ और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each adjective has one noun it usually travels with: favourable weather, wrinkled skin, dejected expression, fragrant garden, ceaseless activity, beloved country. A wrinkle belongs to skin, not to a sky, so the pair is the unit you learn.",
+      "hi": "हर विशेषण के साथ एक संज्ञा आमतौर पर चलती है: अनुकूल मौसम, झुर्रीदार खाल, निराश चेहरा, सुगंधित बगीचा, बिना रुके काम, प्यारा देश। झुर्री खाल की होती है, आसमान की नहीं, इसलिए सीखने की इकाई जोड़ा है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which pair is a collocation?",
+        "hi": "कौन-सा जोड़ा शब्द-जोड़ा है?"
+       },
+       "options": [
+        {
+         "en": "favourable weather",
+         "hi": "अनुकूल मौसम"
+        },
+        {
+         "en": "wrinkled weather",
+         "hi": "झुर्रीदार मौसम"
+        },
+        {
+         "en": "fragrant weather",
+         "hi": "सुगंधित मौसम"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Favourable weather is the pair English uses; the other two are grammatical and wrong.",
+        "hi": "अनुकूल मौसम वह जोड़ा है जो अंग्रेज़ी इस्तेमाल करती है; बाकी दो व्याकरण से सही और ग़लत हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Weather does not wrinkle; skin does.",
+         "hi": "मौसम में झुर्रियाँ नहीं पड़तीं; खाल में पड़ती हैं।"
+        },
+        {
+         "en": "Fragrant goes with a garden, not with weather.",
+         "hi": "सुगंधित बगीचे के साथ आता है, मौसम के साथ नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find one pair of words in your own reading that always travel together, and say what would break if you swapped the second word.",
+      "hi": "अपने पढ़े हुए में शब्दों का एक ऐसा जोड़ा ढूँढो जो हमेशा साथ चलता है, और बताओ कि दूसरा शब्द बदलने पर क्या टूटेगा।"
      }
     }
    ]

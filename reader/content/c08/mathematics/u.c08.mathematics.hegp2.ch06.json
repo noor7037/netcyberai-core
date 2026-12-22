@@ -1,0 +1,5903 @@
+{
+ "chapter_key": "u.c08.mathematics.hegp2.ch06",
+ "class": 8,
+ "subject_id": "mathematics",
+ "book": "hegp2",
+ "number": 6,
+ "title": {
+  "en": "Algebra Play",
+  "hi": "बीजगणित का खेल"
+ },
+ "big_idea": {
+  "en": "Algebra is what turns a trick into a fact. A letter stands for the number nobody knows, each step of the trick becomes an expression, and the letter either cancels or it does not: if it cancels the answer is fixed, and if it survives the answer moves with the starting number. The same move explains pyramids, where the top brick is a fixed combination of the bottom row, a + 2b + c for three rows and a + 3b + 3c + d for four; calendar squares, where the four dates are a, a + 1, a + 7 and a + 8 and add to 4a + 16; the largest product, where the algebra shows the largest digit must be the multiplier and the other two must fall; and divisibility tricks, where 10b + a minus 10a + b is 9(b − a), so the difference is always a multiple of 9.",
+  "hi": "बीजगणित ही तरकीब को पक्की बात बनाता है। एक अक्षर उस संख्या के लिए खड़ा होता है जो कोई नहीं जानता, तरकीब का हर कदम व्यंजक बन जाता है, और अक्षर या तो कट जाता है या नहीं: कट जाए तो उत्तर तय है, और बचा रहे तो उत्तर शुरू की संख्या के साथ बदलता है। यही कदम पिरामिड समझाता है, जहाँ ऊपर की ईंट निचली पंक्ति का तय जोड़ है, तीन पंक्तियों में a + 2b + c और चार में a + 3b + 3c + d; कैलेंडर के वर्ग, जहाँ चार तारीख़ें a, a + 1, a + 7 और a + 8 हैं और जोड़ 4a + 16; सबसे बड़ा गुणनफल, जहाँ बीजगणित दिखाता है कि सबसे बड़ा अंक गुणक होना चाहिए और बाक़ी दो घटते क्रम में; और विभाज्यता की तरकीबें, जहाँ 10b + a में से 10a + b घटाने पर 9(b − a) मिलता है, इसलिए अंतर हमेशा 9 का गुणज है।"
+ },
+ "outcomes": [
+  {
+   "en": "Write a number trick as a chain of expressions and explain its answer.",
+   "hi": "संख्या की तरकीब को व्यंजकों की श्रृंखला में लिखकर उत्तर समझाना।"
+  },
+  {
+   "en": "Fill a number pyramid and solve for a letter in it.",
+   "hi": "संख्या पिरामिड भरना और उसमें अक्षर का मान निकालना।"
+  },
+  {
+   "en": "Find a calendar square from its sum.",
+   "hi": "जोड़ से कैलेंडर का वर्ग निकालना।"
+  },
+  {
+   "en": "Decode a divisibility trick with algebra.",
+   "hi": "विभाज्यता की तरकीब बीजगणित से सुलझाना।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A friend reads your mind with a number trick; a mason stacks bricks so each holds the sum of two below; a page of a calendar hides four dates inside one sum; three digits are arranged to make the biggest product; and a reversed number is divided by nine with nothing left over.",
+   "hi": "एक दोस्त संख्या की तरकीब से तुम्हारा मन पढ़ लेता है; राज मिस्त्री ईंटें ऐसे रखता है कि हर एक नीचे की दो का जोड़ रखे; कैलेंडर का पन्ना एक जोड़ के अंदर चार तारीख़ें छिपाए है; तीन अंकों को सबसे बड़ा गुणनफल बनाने के लिए जमाया जाता है; और उलटी संख्या 9 से बँटकर बिना कुछ बचे निकल जाती है।"
+  },
+  "question": {
+   "en": "How does one letter turn a trick that looks like magic into a fact that holds for every number?",
+   "hi": "एक अक्षर जादू जैसी दिखने वाली तरकीब को हर संख्या पर सही बात कैसे बना देता है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "title": {
+    "en": "Algebra play: algebra as a tool to explain number games",
+    "hi": "बीजगणित का खेल: संख्या के खेल समझाने का साधन"
+   },
+   "short": {
+    "en": "A number trick looks like magic because the starting number is never named. Name it x, write every step as an expression, and the trick turns into a short piece of algebra. In the trick that doubles, adds four, halves and takes away the starting number, the steps run x, 2x, 2x + 4, x + 2 and then x + 2 − x, which is 2 whatever x was. The x cancels at the last step, and that is the whole secret: the trick was built so the letter disappears. The same algebra reads a trick backwards, which is how a date can be recovered from a final answer.",
+    "hi": "संख्याओं की तरकीब जादू जैसी लगती है क्योंकि शुरू की संख्या का नाम नहीं लिया जाता। उसे x नाम दो, हर कदम को व्यंजक में लिखो, और तरकीब थोड़ा-सा बीजगणित बन जाती है। जिस तरकीब में दुगुना करते हैं, चार जोड़ते हैं, आधा करते हैं और शुरू की संख्या घटाते हैं, उसके कदम हैं x, 2x, 2x + 4, x + 2 और फिर x + 2 − x, जो x कुछ भी हो 2 ही है। आख़िरी कदम पर x कट जाता है, और यही पूरा राज़ है: तरकीब ऐसे बनी है कि अक्षर गायब हो जाए। वही बीजगणित तरकीब को उलटी दिशा में पढ़ता है, इसी तरह किसी तारीख़ को अंतिम उत्तर से वापस निकाला जाता है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.1"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the steps of a number trick as expressions.",
+     "hi": "संख्या की तरकीब के कदम व्यंजकों में लिखना।"
+    },
+    {
+     "en": "Explain why a trick always ends at the same value.",
+     "hi": "बताना कि तरकीब हमेशा एक ही मान पर क्यों रुकती है।"
+    },
+    {
+     "en": "Read a trick backwards to recover the starting number.",
+     "hi": "तरकीब को उलटा पढ़कर शुरू की संख्या निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "expression",
+     "hi": "व्यंजक",
+     "gloss": {
+      "en": "letters and numbers with operations",
+      "hi": "अक्षर, संख्याएँ और संक्रियाएँ"
+     }
+    },
+    {
+     "en": "unknown",
+     "hi": "अज्ञात",
+     "gloss": {
+      "en": "the letter standing for a number",
+      "hi": "संख्या के लिए खड़ा अक्षर"
+     }
+    },
+    {
+     "en": "cancel",
+     "hi": "कट जाना",
+     "gloss": {
+      "en": "drop out when terms subtract",
+      "hi": "घटाने पर हट जाना"
+     }
+    }
+   ],
+   "why_no_lab": {
+    "en": "This opening page sets up the chapter: it names the idea that the sections after it will use. The tricks, pyramids, calendar squares, products and divisibility rules that follow each carry their own lab, so a lab here would only repeat them.",
+    "hi": "यह शुरुआती पन्ना अध्याय की नींव रखता है: यह उस विचार का नाम लेता है जो आगे के भागों में काम आएगा। आगे की तरकीबें, पिरामिड, कैलेंडर के वर्ग, गुणनफल और विभाज्यता के नियम अपना-अपना अभ्यास साथ लाते हैं, इसलिए यहाँ का अभ्यास वही दोहराता।"
+   },
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t01-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last chapter: what is the mean of 4, 9, 14 and 21?",
+       "hi": "पिछला अध्याय: 4, 9, 14 और 21 का माध्य क्या है?"
+      },
+      "options": [
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "48 is the total.",
+        "hi": "48 जोड़ है।"
+       },
+       {
+        "en": "Right: 48 ÷ 4.",
+        "hi": "सही: 48 ÷ 4।"
+       },
+       {
+        "en": "11 is one below.",
+        "hi": "11 एक कम है।"
+       },
+       {
+        "en": "13 is one above.",
+        "hi": "13 एक ज़्यादा है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "5.1 The mean as a balance point",
+      "hi": "5.1 संतुलन बिंदु के रूप में माध्य"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A friend says: think of any number, double it, add four, halve it, and take away the number you first thought of. Your answer is 2. Try it with 7 and you get 2; try it with 50 and you get 2; try it with a half and you still get 2.",
+      "hi": "एक दोस्त कहता है: कोई भी संख्या सोचो, उसे दुगुना करो, चार जोड़ो, आधा करो, और जो संख्या पहले सोची थी उसे घटा दो। तुम्हारा उत्तर 2 है। 7 से करो तो 2 आएगा; 50 से करो तो 2; आधे से करो तो भी 2।"
+     },
+     "question": {
+      "en": "Why does the starting number make no difference at all?",
+      "hi": "शुरू की संख्या से कोई फ़र्क़ क्यों नहीं पड़ता?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Give the number a name",
+      "hi": "संख्या को नाम दो"
+     },
+     "plain": {
+      "en": "In my own sentence: naming the starting number x turns each step into an expression, and the expressions show the x being removed at the end, so the answer cannot depend on it.",
+      "hi": "मेरे अपने वाक्य में: शुरू की संख्या को x नाम देने से हर कदम एक व्यंजक बन जाता है, और व्यंजक दिखाते हैं कि अंत में x हट जाता है, इसलिए उत्तर उस पर निर्भर नहीं हो सकता।"
+     },
+     "body": [
+      {
+       "en": "Start with x. Doubling gives 2x, adding four gives 2x + 4, and halving gives x + 2, because half of 2x is x and half of 4 is 2.",
+       "hi": "x से शुरू करो। दुगुना करने पर 2x, चार जोड़ने पर 2x + 4, और आधा करने पर x + 2 मिलता है, क्योंकि 2x का आधा x है और 4 का आधा 2।"
+      },
+      {
+       "en": "The last step takes away the number you thought of, which is x, so the expression becomes x + 2 − x. The two x terms cancel and only 2 is left.",
+       "hi": "आख़िरी कदम वही संख्या घटाता है जो सोची थी, यानी x, इसलिए व्यंजक x + 2 − x बन जाता है। दोनों x कट जाते हैं और सिर्फ़ 2 बचता है।"
+      },
+      {
+       "en": "Nothing in that working used a particular value of x, so the result holds for every number, whole or fractional, positive or negative.",
+       "hi": "उस हल में कहीं भी x का कोई ख़ास मान नहीं आया, इसलिए नतीजा हर संख्या के लिए सही है, पूर्ण हो या भिन्न, धनात्मक हो या ऋणात्मक।"
+      },
+      {
+       "en": "Reading a trick backwards uses the same algebra. The date trick turns the month M and day D into 100M + 165 + D, so subtracting 165 and splitting the last two digits gives the date back.",
+       "hi": "तरकीब को उलटा पढ़ना भी वही बीजगणित है। तारीख़ की तरकीब महीने M और दिन D को 100M + 165 + D बना देती है, इसलिए 165 घटाकर आख़िरी दो अंक अलग करने पर तारीख़ वापस मिल जाती है।"
+      },
+      {
+       "en": "A trick that ends in a fixed number is built, not found: choose the steps so that the x cancels, and the number left over is whatever you want the answer to be.",
+       "hi": "जो तरकीब एक तय संख्या पर रुकती है वह बनाई जाती है, मिलती नहीं: कदम ऐसे चुनो कि x कट जाए, और जो संख्या बचे वही तुम्हारा चाहा हुआ उत्तर है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A trick written as expressions",
+      "hi": "व्यंजकों में लिखी एक तरकीब"
+     },
+     "svg": "<svg viewBox=\"0 0 360 274\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"34\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.2\"/><text data-t=\"s\" x=\"180\" y=\"54\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"74\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.2\"/><text data-t=\"d\" x=\"180\" y=\"94\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"114\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.2\"/><text data-t=\"a\" x=\"180\" y=\"134\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"154\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.2\"/><text data-t=\"h\" x=\"180\" y=\"174\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"194\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.2\"/><text data-t=\"f\" x=\"180\" y=\"214\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"240\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"cancel\" x=\"180\" y=\"262\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "think of a number, and follow five steps",
+       "hi": "कोई संख्या सोचो, पाँच कदम चलो"
+      },
+      "s": {
+       "en": "start: the unknown x",
+       "hi": "शुरू: अज्ञात x"
+      },
+      "d": {
+       "en": "double it: 2x",
+       "hi": "दुगुना: 2x"
+      },
+      "a": {
+       "en": "add four: 2x + 4",
+       "hi": "चार जोड़ो: 2x + 4"
+      },
+      "h": {
+       "en": "halve it: x + 2",
+       "hi": "आधा करो: x + 2"
+      },
+      "f": {
+       "en": "take away x: the answer is 2",
+       "hi": "x घटाओ: उत्तर 2 है"
+      },
+      "kind": {
+       "en": "each row is an expression",
+       "hi": "हर पंक्ति एक व्यंजक है"
+      },
+      "cancel": {
+       "en": "cancel: the x goes at the last step",
+       "hi": "कट जाता है: आख़िरी कदम पर x चला जाता है"
+      }
+     },
+     "caption": {
+      "en": "Five boxes stacked, holding the expressions x, 2x, 2x + 4, x + 2 and finally 2, showing the steps of a number trick written in algebra.",
+      "hi": "पाँच बक्से एक के नीचे एक, जिनमें व्यंजक x, 2x, 2x + 4, x + 2 और अंत में 2 हैं, जो संख्या की तरकीब के कदम बीजगणित में दिखाते हैं।"
+     },
+     "alt": {
+      "en": "A stack of five expressions from x to 2, the steps of a number trick.",
+      "hi": "x से 2 तक पाँच व्यंजकों का ढेर, संख्या की तरकीब के कदम।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Mukta thinks of a date. She multiplies the month by 5, adds 6, multiplies by 4, adds 9, multiplies by 5 and adds the day. Her answer is 291. Find the date.",
+      "hi": "मुक्ता एक तारीख़ सोचती है। वह महीने को 5 से गुणा करती है, 6 जोड़ती है, 4 से गुणा करती है, 9 जोड़ती है, 5 से गुणा करती है और दिन जोड़ती है। उसका उत्तर 291 है। तारीख़ निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Let the month be M and the day be D, and write each step: 5M, then 5M + 6, then 20M + 24, then 20M + 33, then 100M + 165, then 100M + 165 + D.",
+       "hi": "महीने को M और दिन को D मानो, और हर कदम लिखो: 5M, फिर 5M + 6, फिर 20M + 24, फिर 20M + 33, फिर 100M + 165, फिर 100M + 165 + D।"
+      },
+      {
+       "en": "Set it equal to the answer: 100M + 165 + D = 291, so 100M + D = 126.",
+       "hi": "उत्तर के बराबर रखो: 100M + 165 + D = 291, इसलिए 100M + D = 126।"
+      },
+      {
+       "en": "A day is at most 31, so it takes the last two digits, 26, and the month is what is left in front, 1.",
+       "hi": "दिन ज़्यादा से ज़्यादा 31 होता है, इसलिए आख़िरी दो अंक 26 दिन हैं, और आगे जो बचा वह महीना, 1।"
+      },
+      {
+       "en": "The date is 26 January, the Republic Day.",
+       "hi": "तारीख़ 26 जनवरी है, गणतंत्र दिवस।"
+      }
+     ],
+     "answer": {
+      "en": "26 January, from 100M + D = 126.",
+      "hi": "26 जनवरी, 100M + D = 126 से।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the number that was subtracted.",
+       "hi": "अब वह संख्या जो घटाई गई।"
+      },
+      "shown": [
+       {
+        "en": "165",
+        "hi": "165"
+       },
+       {
+        "en": "126",
+        "hi": "126"
+       },
+       {
+        "en": "291",
+        "hi": "291"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t01-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In the date trick the answer is 100M + 165 + D. Which number do you subtract to leave 100M + D?",
+        "hi": "तारीख़ की तरकीब में उत्तर 100M + 165 + D है। 100M + D बचाने के लिए कौन-सी संख्या घटाओगे?"
+       },
+       "options": [
+        {
+         "en": "100",
+         "hi": "100"
+        },
+        {
+         "en": "165",
+         "hi": "165"
+        },
+        {
+         "en": "126",
+         "hi": "126"
+        },
+        {
+         "en": "291",
+         "hi": "291"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "100 is the multiplier of M.",
+         "hi": "100, M का गुणक है।"
+        },
+        {
+         "en": "Right: it is the constant part.",
+         "hi": "सही: वह स्थिर भाग है।"
+        },
+        {
+         "en": "126 is what was left after subtracting.",
+         "hi": "126 घटाने के बाद बचा था।"
+        },
+        {
+         "en": "291 is the answer Mukta gave.",
+         "hi": "291 मुक्ता का दिया उत्तर है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t01-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In the doubling trick the last step is x + 2 − x. What is left?",
+       "hi": "दुगुना करने वाली तरकीब का आख़िरी कदम x + 2 − x है। क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "the answer is 4",
+        "hi": "उत्तर 4 है"
+       },
+       {
+        "en": "the answer is 2",
+        "hi": "उत्तर 2 है"
+       },
+       {
+        "en": "the answer is x",
+        "hi": "उत्तर x है"
+       },
+       {
+        "en": "the answer is 2x",
+        "hi": "उत्तर 2x है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "4 was added, then halved to 2.",
+        "hi": "4 जोड़ा गया, फिर आधा करके 2 बना।"
+       },
+       {
+        "en": "Right: the two x terms cancel.",
+        "hi": "सही: दोनों x कट जाते हैं।"
+       },
+       {
+        "en": "x was taken away, not kept.",
+        "hi": "x घटाया गया, रखा नहीं।"
+       },
+       {
+        "en": "2x was the doubled step.",
+        "hi": "2x दुगुना करने का कदम था।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Collect the x terms together before you decide.",
+      "hi": "तय करने से पहले x वाले पद इकट्ठे करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A trick works because the steps happen to be lucky for the numbers you tried.",
+      "hi": "तरकीब इसलिए चलती है क्योंकि जो संख्याएँ आज़माईं उनके लिए कदम संयोग से सही पड़े।"
+     },
+     "right": {
+      "en": "The trick works because the algebra removes x, so no starting number can change the answer.",
+      "hi": "तरकीब इसलिए चलती है क्योंकि बीजगणित x को हटा देता है, इसलिए कोई भी शुरू की संख्या उत्तर नहीं बदल सकती।"
+     },
+     "why": {
+      "en": "Trying numbers can only show that a trick worked for those numbers; it can never show that it works for all of them, because there are infinitely many. The algebra does show it: the working never assumes a value for x, so it covers every case at once. That is the difference between testing and proving, and it is why the steps can be trusted with a stranger's number.",
+      "hi": "संख्याएँ आज़माने से सिर्फ़ यह दिखता है कि तरकीब उन संख्याओं पर चली; यह कभी नहीं दिखा सकता कि वह सब पर चलेगी, क्योंकि संख्याएँ अनगिनत हैं। बीजगणित यह दिखा देता है: हल में कहीं x का मान माना ही नहीं गया, इसलिए वह सारे मामले एक साथ ढक लेता है। जाँचने और साबित करने का यही फ़र्क़ है, और इसीलिए किसी अजनबी की संख्या के साथ भी कदमों पर भरोसा किया जा सकता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Name the starting number x.",
+       "hi": "शुरू की संख्या को x नाम दो।"
+      },
+      {
+       "en": "Write each step as an expression.",
+       "hi": "हर कदम व्यंजक में लिखो।"
+      },
+      {
+       "en": "The trick ends at a fixed value because x cancels.",
+       "hi": "तरकीब तय मान पर रुकती है क्योंकि x कट जाता है।"
+      },
+      {
+       "en": "The same algebra reads a trick backwards.",
+       "hi": "वही बीजगणित तरकीब को उलटा पढ़ता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why does the starting number make no difference at all?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: शुरू की संख्या से कोई फ़र्क़ क्यों नहीं पड़ता?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t01-c1",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "After doubling x the expression is …",
+       "hi": "x को दुगुना करने पर व्यंजक है …"
+      },
+      "options": [
+       {
+        "en": "it is 2 + x",
+        "hi": "2 + x है"
+       },
+       {
+        "en": "it is 2x",
+        "hi": "वह 2x है"
+       },
+       {
+        "en": "it is x + 2",
+        "hi": "x + 2 है"
+       },
+       {
+        "en": "it is x²",
+        "hi": "वह x² है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 + x is the same as x + 2.",
+        "hi": "2 + x वही है जो x + 2।"
+       },
+       {
+        "en": "Right: x added to itself.",
+        "hi": "सही: x अपने में जोड़ा।"
+       },
+       {
+        "en": "x + 2 adds two, it does not double.",
+        "hi": "x + 2 दो जोड़ता है, दुगुना नहीं करता।"
+       },
+       {
+        "en": "x² multiplies x by itself.",
+        "hi": "x², x को x से गुणा करता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Half of 2x + 4 is …",
+       "hi": "2x + 4 का आधा है …"
+      },
+      "options": [
+       {
+        "en": "x + 1",
+        "hi": "x + 1"
+       },
+       {
+        "en": "x + 2",
+        "hi": "x + 2"
+       },
+       {
+        "en": "x + 4",
+        "hi": "x + 4"
+       },
+       {
+        "en": "2x + 2",
+        "hi": "2x + 2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Half of 4 is 2, not 1.",
+        "hi": "4 का आधा 2 है, 1 नहीं।"
+       },
+       {
+        "en": "Right: halve each term.",
+        "hi": "सही: हर पद आधा करो।"
+       },
+       {
+        "en": "The 4 must be halved too.",
+        "hi": "4 भी आधा होगा।"
+       },
+       {
+        "en": "The 2x must be halved too.",
+        "hi": "2x भी आधा होगा।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "x + 2 − x simplifies to …",
+       "hi": "x + 2 − x आसान होकर बनता है …"
+      },
+      "options": [
+       {
+        "en": "it is 0",
+        "hi": "0 है"
+       },
+       {
+        "en": "it is 2",
+        "hi": "2 है"
+       },
+       {
+        "en": "it is x",
+        "hi": "x है"
+       },
+       {
+        "en": "it is 2x",
+        "hi": "2x है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 2 is still there.",
+        "hi": "2 अब भी बचा है।"
+       },
+       {
+        "en": "Right: the x terms cancel.",
+        "hi": "सही: x वाले पद कट जाते हैं।"
+       },
+       {
+        "en": "x was taken away.",
+        "hi": "x घटाया गया।"
+       },
+       {
+        "en": "2x is before the subtraction.",
+        "hi": "2x घटाने से पहले है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Why does the trick give 2 for every starting number?",
+       "hi": "तरकीब हर शुरू की संख्या के लिए 2 क्यों देती है?"
+      },
+      "options": [
+       {
+        "en": "the steps are even",
+        "hi": "कदम सम हैं"
+       },
+       {
+        "en": "x cancels out",
+        "hi": "x कट जाता है"
+       },
+       {
+        "en": "luck of the draw",
+        "hi": "भाग्य का खेल"
+       },
+       {
+        "en": "x is always two",
+        "hi": "x हमेशा 2 है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Even steps alone prove nothing.",
+        "hi": "सिर्फ़ सम कदम कुछ साबित नहीं करते।"
+       },
+       {
+        "en": "Right: nothing depends on x.",
+        "hi": "सही: कुछ भी x पर निर्भर नहीं।"
+       },
+       {
+        "en": "Luck cannot cover every number.",
+        "hi": "संयोग हर संख्या को नहीं ढक सकता।"
+       },
+       {
+        "en": "x can be any number at all.",
+        "hi": "x कोई भी संख्या हो सकती है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the date trick, 100M + D = 126. The day is …",
+       "hi": "तारीख़ की तरकीब में 100M + D = 126। दिन है …"
+      },
+      "options": [
+       {
+        "en": "day 126",
+        "hi": "दिन 126"
+       },
+       {
+        "en": "day 26",
+        "hi": "दिन 26"
+       },
+       {
+        "en": "day 1",
+        "hi": "दिन 1"
+       },
+       {
+        "en": "day 12",
+        "hi": "दिन 12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "126 is the whole number.",
+        "hi": "126 पूरी संख्या है।"
+       },
+       {
+        "en": "Right: the last two digits.",
+        "hi": "सही: आख़िरी दो अंक।"
+       },
+       {
+        "en": "1 is the month.",
+        "hi": "1 महीना है।"
+       },
+       {
+        "en": "12 is not a day here.",
+        "hi": "12 यहाँ दिन नहीं है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "And the month is …",
+       "hi": "और महीना है …"
+      },
+      "options": [
+       {
+        "en": "month 26",
+        "hi": "महीना 26"
+       },
+       {
+        "en": "month 1",
+        "hi": "महीना 1"
+       },
+       {
+        "en": "month 2",
+        "hi": "महीना 2"
+       },
+       {
+        "en": "month 12",
+        "hi": "महीना 12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "26 is the day.",
+        "hi": "26 दिन है।"
+       },
+       {
+        "en": "Right: what is left in front.",
+        "hi": "सही: आगे जो बचा।"
+       },
+       {
+        "en": "2 would make the day 26 of February.",
+        "hi": "2 से दिन 26 फरवरी हो जाता।"
+       },
+       {
+        "en": "12 would need 1226.",
+        "hi": "12 के लिए 1226 चाहिए।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Trying ten numbers proves a trick works for …",
+       "hi": "दस संख्याएँ आज़माने से साबित होता है कि तरकीब चलती है …"
+      },
+      "options": [
+       {
+        "en": "large numbers",
+        "hi": "बड़ी संख्याओं पर"
+       },
+       {
+        "en": "those ten only",
+        "hi": "सिर्फ़ उन दस पर"
+       },
+       {
+        "en": "every number",
+        "hi": "हर संख्या पर"
+       },
+       {
+        "en": "not one at all",
+        "hi": "किसी पर नहीं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Size makes no difference here.",
+        "hi": "यहाँ नाप से फ़र्क़ नहीं पड़ता।"
+       },
+       {
+        "en": "Right: only algebra covers all.",
+        "hi": "सही: सबको सिर्फ़ बीजगणित ढकता है।"
+       },
+       {
+        "en": "Ten cases leave infinitely many open.",
+        "hi": "दस मामले अनगिनत खुले छोड़ देते हैं।"
+       },
+       {
+        "en": "They do show those ten.",
+        "hi": "वे उन दस को ज़रूर दिखाते हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t01-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "To make the trick end in 3 instead of 2, you change …",
+       "hi": "तरकीब को 2 की जगह 3 पर रोकने के लिए बदलो …"
+      },
+      "options": [
+       {
+        "en": "nothing at all",
+        "hi": "कुछ भी नहीं"
+       },
+       {
+        "en": "a step's number",
+        "hi": "कदम की संख्या"
+       },
+       {
+        "en": "only the start",
+        "hi": "सिर्फ़ शुरुआत"
+       },
+       {
+        "en": "only the end",
+        "hi": "सिर्फ़ अंत"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Something must change to move the answer.",
+        "hi": "उत्तर बदलने के लिए कुछ बदलना पड़ेगा।"
+       },
+       {
+        "en": "Right: the constant in a step decides it.",
+        "hi": "सही: कदम का स्थिरांक उसे तय करता है।"
+       },
+       {
+        "en": "The start is meant to cancel.",
+        "hi": "शुरुआत तो कटने के लिए है।"
+       },
+       {
+        "en": "The last step is fixed by the trick.",
+        "hi": "आख़िरी कदम तरकीब से तय है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t01"
+  },
+  {
+   "title": {
+    "en": "Thinking about “think of a number” tricks",
+    "hi": "‘कोई संख्या सोचो’ तरकीबों पर सोचना"
+   },
+   "short": {
+    "en": "A trick is a chain of steps, and each step can be written as an expression in n. Add four gives n + 4, doubling gives 2n + 8, taking away six gives 2n + 2, halving gives n + 1, and taking away the number you thought of leaves 1. The last step is the one that removes n, which is why the answer is fixed: starting with 100 gives 104, 208, 202, 101 and 1, the same as the algebra predicts. Once the pattern is clear a trick can be redesigned: change the number in a step and the answer moves with it, and the algebra shows exactly where.",
+    "hi": "तरकीब कदमों की एक श्रृंखला है, और हर कदम को n में व्यंजक के रूप में लिखा जा सकता है। चार जोड़ने पर n + 4, दुगुना करने पर 2n + 8, छह घटाने पर 2n + 2, आधा करने पर n + 1, और जो संख्या सोची थी उसे घटाने पर 1 बचता है। आख़िरी कदम ही n को हटाता है, इसीलिए उत्तर तय रहता है: 100 से शुरू करने पर 104, 208, 202, 101 और 1 मिलता है, वही जो बीजगणित बताता है। ढर्रा साफ़ हो जाने पर तरकीब फिर से बनाई जा सकती है: किसी कदम की संख्या बदलो तो उत्तर भी उसके साथ बदलता है, और बीजगणित ठीक-ठीक दिखा देता है कि कहाँ।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.2"
+   ],
+   "outcomes": [
+    {
+     "en": "Follow a trick step by step in algebra.",
+     "hi": "तरकीब को बीजगणित में कदम-दर-कदम चलाना।"
+    },
+    {
+     "en": "Say which step makes the answer fixed.",
+     "hi": "बताना कि कौन-सा कदम उत्तर को तय करता है।"
+    },
+    {
+     "en": "Redesign a trick to end at a number you choose.",
+     "hi": "तरकीब को अपनी चुनी संख्या पर रोकने के लिए फिर से बनाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "expression",
+     "hi": "व्यंजक",
+     "gloss": {
+      "en": "letters and numbers with operations",
+      "hi": "अक्षर, संख्याएँ और संक्रियाएँ"
+     }
+    },
+    {
+     "en": "cancel",
+     "hi": "कट जाना",
+     "gloss": {
+      "en": "drop out when terms subtract",
+      "hi": "घटाने पर हट जाना"
+     }
+    },
+    {
+     "en": "prove",
+     "hi": "साबित करना",
+     "gloss": {
+      "en": "show it holds for every number",
+      "hi": "हर संख्या पर सही दिखाना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t02-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: in the doubling trick the last step is x + 2 − x. What is left?",
+       "hi": "पिछला विषय: दुगुना करने वाली तरकीब का आख़िरी कदम x + 2 − x है। क्या बचता है?"
+      },
+      "options": [
+       {
+        "en": "it is 0",
+        "hi": "0 है"
+       },
+       {
+        "en": "it is 2",
+        "hi": "2 है"
+       },
+       {
+        "en": "it is x",
+        "hi": "x है"
+       },
+       {
+        "en": "it is 2x",
+        "hi": "2x है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The 2 remains.",
+        "hi": "2 बचा रहता है।"
+       },
+       {
+        "en": "Right: the x terms cancel.",
+        "hi": "सही: x वाले पद कट जाते हैं।"
+       },
+       {
+        "en": "x was taken away.",
+        "hi": "x घटाया गया।"
+       },
+       {
+        "en": "2x came before.",
+        "hi": "2x पहले आया था।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.1 Algebra play",
+      "hi": "6.1 बीजगणित का खेल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Your friend does not say what your number was. She says: think of a number, add four, double it, take away six, halve it, and take away the number you first thought of. Then she says, before you speak, that your answer is 1. You try 100 and it works; you try 7 and it works.",
+      "hi": "तुम्हारी दोस्त तुम्हारी संख्या जानती ही नहीं। वह कहती है: कोई संख्या सोचो, चार जोड़ो, दुगुना करो, छह घटाओ, आधा करो, और जो संख्या पहले सोची थी उसे घटा दो। फिर तुम्हारे बोलने से पहले वह कहती है कि तुम्हारा उत्तर 1 है। 100 से करो तो चलता है; 7 से करो तो भी चलता है।"
+     },
+     "question": {
+      "en": "How can she know the answer before you tell her anything?",
+      "hi": "तुम्हारे कुछ बताने से पहले वह उत्तर कैसे जान सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The chain in n, and in 100",
+      "hi": "n में श्रृंखला, और 100 में"
+     },
+     "plain": {
+      "en": "In my own sentence: the chain carries n along until the last step, where n is subtracted, so the answer is fixed and the algebra shows the same number the hundred does.",
+      "hi": "मेरे अपने वाक्य में: श्रृंखला n को आख़िरी कदम तक साथ ले चलती है, जहाँ n घट जाता है, इसलिए उत्तर तय है और बीजगणित वही संख्या दिखाता है जो सौ दिखाता है।"
+     },
+     "body": [
+      {
+       "en": "Step by step: n, then n + 4, then 2n + 8, then 2n + 2, then n + 1, then 1 once n is taken away.",
+       "hi": "कदम-दर-कदम: n, फिर n + 4, फिर 2n + 8, फिर 2n + 2, फिर n + 1, और n घटाने पर 1।"
+      },
+      {
+       "en": "Doubling n + 4 gives 2n + 8, not 2n + 4: both terms double.",
+       "hi": "n + 4 को दुगुना करने पर 2n + 8 मिलता है, 2n + 4 नहीं: दोनों पद दुगुने होते हैं।"
+      },
+      {
+       "en": "The same chain with 100 gives 104, 208, 202, 101 and 1, so the two columns agree at every row.",
+       "hi": "वही श्रृंखला 100 के साथ 104, 208, 202, 101 और 1 देती है, इसलिए दोनों स्तंभ हर पंक्ति पर मिलते हैं।"
+      },
+      {
+       "en": "To end at 3 instead of 1, change a step: take away 4 at the end, or add two more before the last step. The algebra says which change gives which answer.",
+       "hi": "1 की जगह 3 पर रुकने के लिए कोई कदम बदलो: अंत में 4 घटाओ, या आख़िरी कदम से पहले दो और जोड़ो। बीजगणित बताता है कौन-सा बदलाव कौन-सा उत्तर देता है।"
+      },
+      {
+       "en": "A trick that names a fixed answer must cancel the starting number. If the letter survives the last step, the answer changes with the number and the trick fails.",
+       "hi": "जो तरकीब तय उत्तर बताती है, उसे शुरू की संख्या काटनी ही पड़ती है। अगर अक्षर आख़िरी कदम तक बचा रहे, तो उत्तर संख्या के साथ बदलता है और तरकीब चलती नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "The same trick with n and with 100",
+      "hi": "वही तरकीब n के साथ और 100 के साथ"
+     },
+     "svg": "<svg viewBox=\"0 0 360 296\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"44\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"192\" y=\"44\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n0\" x=\"93\" y=\"63\" font-size=\"13\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"v0\" x=\"267\" y=\"63\" font-size=\"13\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"80\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"192\" y=\"80\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n1\" x=\"93\" y=\"99\" font-size=\"13\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"v1\" x=\"267\" y=\"99\" font-size=\"13\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"116\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"192\" y=\"116\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n2\" x=\"93\" y=\"135\" font-size=\"13\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"v2\" x=\"267\" y=\"135\" font-size=\"13\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"152\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"192\" y=\"152\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n3\" x=\"93\" y=\"171\" font-size=\"13\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"v3\" x=\"267\" y=\"171\" font-size=\"13\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"188\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.2\"/><rect x=\"192\" y=\"188\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.2\"/><text data-t=\"n4\" x=\"93\" y=\"207\" font-size=\"13\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"v4\" x=\"267\" y=\"207\" font-size=\"13\" font-weight=\"700\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"res\" x=\"180\" y=\"240\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"262\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"proof\" x=\"180\" y=\"284\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "add 4, double, take 6, halve",
+       "hi": "4 जोड़ो, दुगुना, 6 घटाओ, आधा"
+      },
+      "n0": {
+       "en": "n",
+       "hi": "n"
+      },
+      "n1": {
+       "en": "n + 4",
+       "hi": "n + 4"
+      },
+      "n2": {
+       "en": "2n + 8",
+       "hi": "2n + 8"
+      },
+      "n3": {
+       "en": "2n + 2",
+       "hi": "2n + 2"
+      },
+      "n4": {
+       "en": "n + 1",
+       "hi": "n + 1"
+      },
+      "v0": {
+       "en": "100",
+       "hi": "100"
+      },
+      "v1": {
+       "en": "104",
+       "hi": "104"
+      },
+      "v2": {
+       "en": "208",
+       "hi": "208"
+      },
+      "v3": {
+       "en": "202",
+       "hi": "202"
+      },
+      "v4": {
+       "en": "101",
+       "hi": "101"
+      },
+      "res": {
+       "en": "both end at 1: the n cancels",
+       "hi": "दोनों 1 पर: n कट जाता है"
+      },
+      "kind": {
+       "en": "each box is an expression",
+       "hi": "हर बक्सा एक व्यंजक है"
+      },
+      "proof": {
+       "en": "prove: algebra covers every n",
+       "hi": "साबित: बीजगणित हर n को ढकता है"
+      }
+     },
+     "caption": {
+      "en": "Two columns of five boxes. The left column runs n, n + 4, 2n + 8, 2n + 2, n + 1; the right column runs 100, 104, 208, 202, 101. Both columns end at 1 once the starting number is taken away.",
+      "hi": "पाँच बक्सों के दो स्तंभ। बायाँ स्तंभ n, n + 4, 2n + 8, 2n + 2, n + 1 है; दायाँ स्तंभ 100, 104, 208, 202, 101। शुरू की संख्या घटाने पर दोनों स्तंभ 1 पर रुकते हैं।"
+     },
+     "alt": {
+      "en": "Two columns showing the same trick, one in algebra and one with 100, both ending at 1.",
+      "hi": "एक ही तरकीब के दो स्तंभ, एक बीजगणित में और एक 100 के साथ, दोनों 1 पर रुकते हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch06-trick",
+     "before": {
+      "en": "Put the trick's steps in order with the algebra for each, starting from n, and find where the doubled step goes.",
+      "hi": "तरकीब के कदम n से शुरू करके उनके बीजगणित के साथ क्रम में लगाओ, और देखो दुगुना करने वाला कदम कहाँ जाता है।"
+     },
+     "after": {
+      "en": "The order was n, n + 4, 2n + 8, 2n + 2, n + 1, and taking away n left 1. The hundred took the same route, 100 to 104 to 208 to 202 to 101, so the algebra and the number agreed at every step.",
+      "hi": "क्रम था n, n + 4, 2n + 8, 2n + 2, n + 1, और n घटाने पर 1 बचा। सौ ने वही रास्ता लिया, 100 से 104 से 208 से 202 से 101, इसलिए बीजगणित और संख्या हर कदम पर मिले।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Work the trick through with 100: add four, double, take away six, halve, and take away the number you started with. Check that the algebra gives the same answer.",
+      "hi": "100 के साथ तरकीब चलाओ: चार जोड़ो, दुगुना करो, छह घटाओ, आधा करो, और जिस संख्या से शुरू किया था उसे घटाओ। जाँचो कि बीजगणित वही उत्तर देता है।"
+     },
+     "steps": [
+      {
+       "en": "100 + 4 = 104.",
+       "hi": "100 + 4 = 104।"
+      },
+      {
+       "en": "104 doubled is 208, and 208 − 6 = 202.",
+       "hi": "104 का दुगुना 208, और 208 − 6 = 202।"
+      },
+      {
+       "en": "202 halved is 101, and 101 − 100 = 1.",
+       "hi": "202 का आधा 101, और 101 − 100 = 1।"
+      },
+      {
+       "en": "The algebra said n + 1 − n = 1, so the two agree: the answer is 1 whatever number is chosen.",
+       "hi": "बीजगणित ने कहा n + 1 − n = 1, इसलिए दोनों मिलते हैं: कोई भी संख्या चुनो, उत्तर 1 है।"
+      }
+     ],
+     "answer": {
+      "en": "1, and the algebra explains why.",
+      "hi": "1, और बीजगणित कारण बताता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the algebra's last line alone.",
+       "hi": "अब सिर्फ़ बीजगणित की आख़िरी पंक्ति।"
+      },
+      "shown": [
+       {
+        "en": "n + 1 − n = 1",
+        "hi": "n + 1 − n = 1"
+       },
+       {
+        "en": "n + 1 = 1",
+        "hi": "n + 1 = 1"
+       },
+       {
+        "en": "2n + 2 = 1",
+        "hi": "2n + 2 = 1"
+       },
+       {
+        "en": "n − n = 1",
+        "hi": "n − n = 1"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t02-q02",
+       "type": "mcq",
+       "bloom": "understand",
+       "q": {
+        "en": "Which statement shows why the trick always ends at 1?",
+        "hi": "कौन-सा कथन दिखाता है कि तरकीब हमेशा 1 पर क्यों रुकती है?"
+       },
+       "options": [
+        {
+         "en": "the n terms double",
+         "hi": "n वाले पद दुगुने"
+        },
+        {
+         "en": "the n terms cancel",
+         "hi": "n वाले पद कटते"
+        },
+        {
+         "en": "the n terms add",
+         "hi": "n वाले पद जुड़ते"
+        },
+        {
+         "en": "the n terms stay",
+         "hi": "n वाले पद रहते"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "n − n is 0, and the 1 is missing.",
+         "hi": "n − n शून्य है, और 1 छूट गया है।"
+        },
+        {
+         "en": "Right: the n terms cancel and 1 is left.",
+         "hi": "सही: n वाले पद कट जाते हैं और 1 बचता है।"
+        },
+        {
+         "en": "That line drops the subtraction.",
+         "hi": "उस पंक्ति में घटाना छूट गया है।"
+        },
+        {
+         "en": "That line stops before halving.",
+         "hi": "वह पंक्ति आधा करने से पहले रुकती है।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t02-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "After doubling n + 4 the expression is …",
+       "hi": "n + 4 को दुगुना करने पर व्यंजक है …"
+      },
+      "options": [
+       {
+        "en": "2n − 8",
+        "hi": "2n − 8"
+       },
+       {
+        "en": "2n + 8",
+        "hi": "2n + 8"
+       },
+       {
+        "en": "2n + 4",
+        "hi": "2n + 4"
+       },
+       {
+        "en": "n + 8",
+        "hi": "n + 8"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Doubling adds, it does not subtract.",
+        "hi": "दुगुना करना जोड़ता है, घटाता नहीं।"
+       },
+       {
+        "en": "Right: both terms double.",
+        "hi": "सही: दोनों पद दुगुने होते हैं।"
+       },
+       {
+        "en": "The 4 must double as well.",
+        "hi": "4 भी दुगुना होगा।"
+       },
+       {
+        "en": "The n must double as well.",
+        "hi": "n भी दुगुना होगा।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Double the letter and the number separately, then add.",
+      "hi": "अक्षर और संख्या को अलग-अलग दुगुना करो, फिर जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The friend must be a mind-reader, or the trick only works for the numbers she has seen before.",
+      "hi": "दोस्त मन पढ़ती है, या तरकीब सिर्फ़ उन्हीं संख्याओं पर चलती है जो उसने पहले देखी हैं।"
+     },
+     "right": {
+      "en": "Neither: the last step subtracts the starting number, so the letter leaves the expression and the answer is fixed.",
+      "hi": "दोनों नहीं: आख़िरी कदम शुरू की संख्या घटाता है, इसलिए अक्षर व्यंजक से निकल जाता है और उत्तर तय हो जाता है।"
+     },
+     "why": {
+      "en": "Watch the letter rather than the numbers. Through the chain the letter is carried along, and at the last step it is subtracted away, so nothing is left that could vary. Trying numbers cannot show this, because there are always more numbers untried; the algebra shows it in one line, n + 1 − n = 1. That is why the friend can speak before you do.",
+      "hi": "संख्याओं की जगह अक्षर पर नज़र रखो। श्रृंखला में अक्षर साथ चलता रहता है, और आख़िरी कदम पर वह घट जाता है, इसलिए ऐसा कुछ नहीं बचता जो बदल सके। संख्याएँ आज़माकर यह नहीं दिखता, क्योंकि आज़माने को संख्याएँ हमेशा बाक़ी रह जाती हैं; बीजगणित यह एक पंक्ति में दिखा देता है, n + 1 − n = 1। इसीलिए दोस्त तुमसे पहले बोल सकती है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Each step of a trick is an expression in n.",
+       "hi": "तरकीब का हर कदम n में एक व्यंजक है।"
+      },
+      {
+       "en": "Doubling n + 4 gives 2n + 8.",
+       "hi": "n + 4 का दुगुना 2n + 8 है।"
+      },
+      {
+       "en": "The last step subtracts n, so the answer is fixed.",
+       "hi": "आख़िरी कदम n घटाता है, इसलिए उत्तर तय है।"
+      },
+      {
+       "en": "Change a step's number to move the answer.",
+       "hi": "उत्तर बदलने के लिए कदम की संख्या बदलो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can she know the answer before you tell her anything?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: तुम्हारे कुछ बताने से पहले वह उत्तर कैसे जान सकती है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t02-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the trick, after taking away six from 2n + 8 we get …",
+       "hi": "तरकीब में 2n + 8 से छह घटाने पर मिलता है …"
+      },
+      "options": [
+       {
+        "en": "2n − 6",
+        "hi": "2n − 6"
+       },
+       {
+        "en": "2n + 2",
+        "hi": "2n + 2"
+       },
+       {
+        "en": "2n + 8",
+        "hi": "2n + 8"
+       },
+       {
+        "en": "n + 2",
+        "hi": "n + 2"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Only the number changes, not the 2n.",
+        "hi": "सिर्फ़ संख्या बदलती है, 2n नहीं।"
+       },
+       {
+        "en": "Right: 8 − 6 = 2.",
+        "hi": "सही: 8 − 6 = 2।"
+       },
+       {
+        "en": "That is before subtracting.",
+        "hi": "वह घटाने से पहले है।"
+       },
+       {
+        "en": "The 2n stays doubled.",
+        "hi": "2n दुगुना ही रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Halving 2n + 2 gives …",
+       "hi": "2n + 2 का आधा है …"
+      },
+      "options": [
+       {
+        "en": "2n − 1",
+        "hi": "2n − 1"
+       },
+       {
+        "en": "n + 1",
+        "hi": "n + 1"
+       },
+       {
+        "en": "n + 2",
+        "hi": "n + 2"
+       },
+       {
+        "en": "2n + 1",
+        "hi": "2n + 1"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Halving does not subtract.",
+        "hi": "आधा करना घटाता नहीं।"
+       },
+       {
+        "en": "Right: halve both terms.",
+        "hi": "सही: दोनों पद आधे करो।"
+       },
+       {
+        "en": "The 2 must be halved too.",
+        "hi": "2 भी आधा होगा।"
+       },
+       {
+        "en": "The 2n must be halved too.",
+        "hi": "2n भी आधा होगा।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Starting with 100, the trick's answer is …",
+       "hi": "100 से शुरू करने पर तरकीब का उत्तर है …"
+      },
+      "options": [
+       {
+        "en": "it is 2",
+        "hi": "यह 2 है"
+       },
+       {
+        "en": "it is 1",
+        "hi": "यह 1 है"
+       },
+       {
+        "en": "it is 101",
+        "hi": "यह 101 है"
+       },
+       {
+        "en": "it is 100",
+        "hi": "यह 100 है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 belongs to the other trick.",
+        "hi": "2 दूसरी तरकीब का है।"
+       },
+       {
+        "en": "Right: 101 − 100.",
+        "hi": "सही: 101 − 100।"
+       },
+       {
+        "en": "101 is before the last step.",
+        "hi": "101 आख़िरी कदम से पहले है।"
+       },
+       {
+        "en": "100 is where it started.",
+        "hi": "100 शुरू की संख्या है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The answer does not depend on the starting number because …",
+       "hi": "उत्तर शुरू की संख्या पर निर्भर नहीं, क्योंकि …"
+      },
+      "options": [
+       {
+        "en": "n is kept",
+        "hi": "n रहता है"
+       },
+       {
+        "en": "n is removed",
+        "hi": "n हट जाता है"
+       },
+       {
+        "en": "n is doubled",
+        "hi": "n दुगुना है"
+       },
+       {
+        "en": "n is added",
+        "hi": "n जोड़ा है"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "If n were kept the answer would vary.",
+        "hi": "n रहता तो उत्तर बदलता।"
+       },
+       {
+        "en": "Right: the last step takes it away.",
+        "hi": "सही: आख़िरी कदम उसे हटाता है।"
+       },
+       {
+        "en": "Doubling keeps n in the answer.",
+        "hi": "दुगुना करने पर n उत्तर में रहता है।"
+       },
+       {
+        "en": "Adding keeps n in the answer.",
+        "hi": "जोड़ने पर n उत्तर में रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c5",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "To make the trick end at 3 instead of 1 you change …",
+       "hi": "तरकीब 1 की जगह 3 पर रोकने के लिए बदलो …"
+      },
+      "options": [
+       {
+        "en": "no change at all",
+        "hi": "बिल्कुल नहीं"
+       },
+       {
+        "en": "one step's number",
+        "hi": "कदम की संख्या"
+       },
+       {
+        "en": "the starting value",
+        "hi": "शुरू का मान"
+       },
+       {
+        "en": "the final question",
+        "hi": "अंतिम सवाल"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "Something must change.",
+        "hi": "कुछ बदलना पड़ेगा।"
+       },
+       {
+        "en": "Right: the constant decides the answer.",
+        "hi": "सही: स्थिरांक उत्तर तय करता है।"
+       },
+       {
+        "en": "The start is meant to cancel.",
+        "hi": "शुरुआत कटने के लिए है।"
+       },
+       {
+        "en": "The question does not set the answer.",
+        "hi": "सवाल उत्तर तय नहीं करता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A trick that always ends at a fixed number must make the n …",
+       "hi": "जो तरकीब हमेशा तय संख्या पर रुके, उसे n को बनाना पड़ता है …"
+      },
+      "options": [
+       {
+        "en": "added at the end",
+        "hi": "अंत में जुड़े"
+       },
+       {
+        "en": "kept at the end",
+        "hi": "अंत में रहें"
+       },
+       {
+        "en": "cancel at the end",
+        "hi": "अंत में कटे"
+       },
+       {
+        "en": "double at the end",
+        "hi": "अंत में दुगुने"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Adding leaves n in the answer.",
+        "hi": "जोड़ने पर n उत्तर में रहता है।"
+       },
+       {
+        "en": "Keeping n makes the answer vary.",
+        "hi": "n रखने से उत्तर बदलता है।"
+       },
+       {
+        "en": "Right: nothing is left to vary.",
+        "hi": "सही: बदलने को कुछ नहीं बचता।"
+       },
+       {
+        "en": "Doubling leaves n in the answer.",
+        "hi": "दुगुना करने पर n उत्तर में रहता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c7",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "With 100, the first step that changes it is …",
+       "hi": "100 के साथ पहला बदलाव करने वाला कदम है …"
+      },
+      "options": [
+       {
+        "en": "taking six",
+        "hi": "छह घटाना"
+       },
+       {
+        "en": "halving it",
+        "hi": "आधा करना"
+       },
+       {
+        "en": "adding four",
+        "hi": "चार जोड़ना"
+       },
+       {
+        "en": "doubling it",
+        "hi": "दुगुना करना"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Six is taken after doubling.",
+        "hi": "छह दुगुना करने के बाद घटता है।"
+       },
+       {
+        "en": "Halving comes third.",
+        "hi": "आधा करना तीसरा है।"
+       },
+       {
+        "en": "Right: 100 becomes 104.",
+        "hi": "सही: 100 से 104 बनता है।"
+       },
+       {
+        "en": "Doubling comes after the addition.",
+        "hi": "दुगुना जोड़ने के बाद आता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t02-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Which of these best shows that a trick works for every number?",
+       "hi": "इनमें से कौन सबसे अच्छा दिखाता है कि तरकीब हर संख्या पर चलती है?"
+      },
+      "options": [
+       {
+        "en": "a friend's word",
+        "hi": "दोस्त का कहना"
+       },
+       {
+        "en": "one big number",
+        "hi": "एक बड़ी संख्या"
+       },
+       {
+        "en": "the algebra",
+        "hi": "बीजगणित ही"
+       },
+       {
+        "en": "ten trials",
+        "hi": "दस बार जाँच"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A promise is not a proof.",
+        "hi": "वादा सबूत नहीं है।"
+       },
+       {
+        "en": "One case is still one case.",
+        "hi": "एक मामला एक ही मामला है।"
+       },
+       {
+        "en": "Right: it never assumes a value.",
+        "hi": "सही: वह कभी मान नहीं मानता।"
+       },
+       {
+        "en": "Ten trials leave the rest untested.",
+        "hi": "दस जाँच बाक़ी सब अनजाँचा छोड़ती हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t02"
+  },
+  {
+   "title": {
+    "en": "Number pyramids",
+    "hi": "संख्या पिरामिड"
+   },
+   "short": {
+    "en": "In a number pyramid each brick holds the sum of the two bricks directly below it. That one rule lets a pyramid be filled, and it also turns the whole pyramid into an expression in its bottom row: with bottom a, b, c the top is a + 2b + c, and with four rows the top is a + 3b + 3c + d. Letters are what make the empty boxes work: in a pyramid with top 60, bottom 12, c, 8, the rule gives a = 12 + c and b = c + 8, so 20 + 2c = 60 and c = 20, after which a = 32 and b = 28 fill the rest.",
+    "hi": "संख्या पिरामिड में हर ईंट के नीचे की दो ईंटों का जोड़ रखा जाता है। इसी एक नियम से पिरामिड भर जाता है, और पूरा पिरामिड अपनी निचली पंक्ति में एक व्यंजक बन जाता है: नीचे a, b, c हों तो ऊपर a + 2b + c, और चार पंक्तियों में ऊपर a + 3b + 3c + d। ख़ाली बक्सों को काम करने वाले अक्षर ही हैं: जिस पिरामिड का ऊपर 60 है और नीचे 12, c, 8, उसमें नियम a = 12 + c और b = c + 8 देता है, इसलिए 20 + 2c = 60 और c = 20, फिर a = 32 और b = 28 बाक़ी पिरामिड भर देते हैं।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.3"
+   ],
+   "outcomes": [
+    {
+     "en": "Fill a pyramid using the sum rule.",
+     "hi": "जोड़ के नियम से पिरामिड भरना।"
+    },
+    {
+     "en": "Write the top brick as an expression in the bottom row.",
+     "hi": "ऊपरी ईंट को निचली पंक्ति के व्यंजक में लिखना।"
+    },
+    {
+     "en": "Solve for a letter in a pyramid and finish it.",
+     "hi": "पिरामिड में अक्षर का मान निकालकर उसे पूरा करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "pyramid",
+     "hi": "पिरामिड",
+     "gloss": {
+      "en": "bricks stacked so each is the sum below",
+      "hi": "ईंटें जिनमें हर एक नीचे का जोड़ है"
+     }
+    },
+    {
+     "en": "letter-number",
+     "hi": "अक्षर-संख्या",
+     "gloss": {
+      "en": "a letter standing for a number",
+      "hi": "संख्या के लिए खड़ा अक्षर"
+     }
+    },
+    {
+     "en": "sum",
+     "hi": "जोड़",
+     "gloss": {
+      "en": "what two numbers make together",
+      "hi": "दो संख्याएँ मिलकर जो बनाती हैं"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t03-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: after doubling n + 4 the expression is …",
+       "hi": "पिछला विषय: n + 4 को दुगुना करने पर व्यंजक है …"
+      },
+      "options": [
+       {
+        "en": "n + 8",
+        "hi": "n + 8"
+       },
+       {
+        "en": "2n − 8",
+        "hi": "2n − 8"
+       },
+       {
+        "en": "2n + 8",
+        "hi": "2n + 8"
+       },
+       {
+        "en": "2n + 4",
+        "hi": "2n + 4"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The n must double too.",
+        "hi": "n भी दुगुना होगा।"
+       },
+       {
+        "en": "Doubling does not subtract.",
+        "hi": "दुगुना करना घटाता नहीं।"
+       },
+       {
+        "en": "Right: both terms double.",
+        "hi": "सही: दोनों पद दुगुने होते हैं।"
+       },
+       {
+        "en": "The 4 must double too.",
+        "hi": "4 भी दुगुना होगा।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.2 Think of a number tricks",
+      "hi": "6.2 कोई संख्या सोचो तरकीबें"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A mason stacks bricks in a wall so that every brick sits on two below it and holds their sum. The bottom row is 1, 9 and 4, and the brick on top reads 23. Take away the bottom row and only the top number and the two side numbers are left: 60 on top, 12 at the left, 8 at the right. Can the missing bricks still be found?",
+      "hi": "एक राज मिस्त्री ईंटें ऐसे रखता है कि हर ईंट नीचे की दो पर टिकी हो और उनका जोड़ रखे। निचली पंक्ति 1, 9 और 4 है, और ऊपर की ईंट पर 23 लिखा है। निचली पंक्ति हटा दो तो सिर्फ़ ऊपर की संख्या और दोनों सिरों की संख्याएँ बचती हैं: ऊपर 60, बाईं ओर 12, दाईं ओर 8। क्या ख़ाली ईंटें अब भी निकाली जा सकती हैं?"
+     },
+     "question": {
+      "en": "How can three numbers decide four empty bricks?",
+      "hi": "तीन संख्याएँ चार ख़ाली ईंटें कैसे तय कर सकती हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One rule, many consequences",
+      "hi": "एक नियम, कई नतीजे"
+     },
+     "plain": {
+      "en": "In my own sentence: because every brick is the sum of two below, the top of a pyramid is a fixed combination of the bottom row, and naming the empty bricks with letters turns the pyramid into equations.",
+      "hi": "मेरे अपने वाक्य में: चूँकि हर ईंट नीचे की दो का जोड़ है, पिरामिड का ऊपर निचली पंक्ति का तय जोड़ बन जाता है, और ख़ाली ईंटों को अक्षरों से नाम देने पर पिरामिड समीकरण बन जाता है।"
+     },
+     "body": [
+      {
+       "en": "Fill upwards by adding: 1 and 9 give 10, 9 and 4 give 13, and 10 and 13 give 23.",
+       "hi": "जोड़ते हुए ऊपर भरो: 1 और 9 से 10, 9 और 4 से 13, और 10 और 13 से 23।"
+      },
+      {
+       "en": "Fill downwards by subtracting: if a brick is 10 and the one below it is 4, the other below it must be 6.",
+       "hi": "घटाते हुए नीचे भरो: अगर ईंट 10 है और उसके नीचे एक 4 है, तो दूसरी नीचे की ईंट 6 होगी।"
+      },
+      {
+       "en": "With letters in the bottom row a, b, c the middle row is a + b and b + c, so the top is a + 2b + c: the middle letter counts twice because it feeds both middle bricks.",
+       "hi": "नीचे a, b, c अक्षर हों तो बीच की पंक्ति a + b और b + c है, इसलिए ऊपर a + 2b + c: बीच का अक्षर दो बार गिना जाता है क्योंकि वह दोनों बीच की ईंटों में जाता है।"
+      },
+      {
+       "en": "Four rows follow the same pattern: the top is a + 3b + 3c + d, the numbers 1, 3, 3, 1 counting how many paths lead from each bottom brick to the top.",
+       "hi": "चार पंक्तियाँ भी वही ढर्रा अपनाती हैं: ऊपर a + 3b + 3c + d, जिनमें 1, 3, 3, 1 गिनते हैं कि हर निचली ईंट से ऊपर तक कितने रास्ते जाते हैं।"
+      },
+      {
+       "en": "In the 60 pyramid the rule gives a = 12 + c and b = c + 8, so 12 + c + c + 8 = 60, which is 20 + 2c = 60 and c = 20.",
+       "hi": "60 वाले पिरामिड में नियम a = 12 + c और b = c + 8 देता है, इसलिए 12 + c + c + 8 = 60, यानी 20 + 2c = 60 और c = 20।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A number pyramid with letters",
+      "hi": "अक्षरों वाला संख्या पिरामिड"
+     },
+     "svg": "<svg viewBox=\"0 0 360 254\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"160\" y=\"44\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><text data-t=\"top\" x=\"185\" y=\"65\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"130\" y=\"92\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.3\"/><rect x=\"190\" y=\"92\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#FFF6E6\" stroke=\"#8A5A0B\" stroke-width=\"1.3\"/><text data-t=\"a\" x=\"155\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><text data-t=\"b\" x=\"215\" y=\"113\" font-size=\"13\" font-weight=\"800\" fill=\"#8A5A0B\" text-anchor=\"middle\"></text><rect x=\"100\" y=\"140\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><rect x=\"160\" y=\"140\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><rect x=\"220\" y=\"140\" width=\"50\" height=\"32\" rx=\"4\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><text data-t=\"l\" x=\"125\" y=\"161\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"c\" x=\"185\" y=\"161\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"r\" x=\"245\" y=\"161\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"eq\" x=\"180\" y=\"196\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"220\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"244\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a number pyramid with letters",
+       "hi": "अक्षरों वाला संख्या पिरामिड"
+      },
+      "top": {
+       "en": "60",
+       "hi": "60"
+      },
+      "a": {
+       "en": "a",
+       "hi": "a"
+      },
+      "b": {
+       "en": "b",
+       "hi": "b"
+      },
+      "c": {
+       "en": "c",
+       "hi": "c"
+      },
+      "l": {
+       "en": "12",
+       "hi": "12"
+      },
+      "r": {
+       "en": "8",
+       "hi": "8"
+      },
+      "eq": {
+       "en": "20 + 2c = 60, so c = 20",
+       "hi": "20 + 2c = 60, इसलिए c = 20"
+      },
+      "rule": {
+       "en": "each brick is the sum below",
+       "hi": "हर ईंट नीचे का जोड़ है"
+      },
+      "kind": {
+       "en": "letter-numbers a, b, c",
+       "hi": "अक्षर-संख्याएँ a, b, c"
+      }
+     },
+     "caption": {
+      "en": "A three-level pyramid: bottom row 12, c, 8, middle row a and b, top 60, with the equation 20 + 2c = 60 written below.",
+      "hi": "तीन स्तर का पिरामिड: निचली पंक्ति 12, c, 8, बीच की पंक्ति a और b, ऊपर 60, नीचे समीकरण 20 + 2c = 60 लिखा।"
+     },
+     "alt": {
+      "en": "A pyramid with letter-numbers in its bricks and the equation for c below it.",
+      "hi": "ईंटों में अक्षर-संख्याओं वाला पिरामिड और उसके नीचे c का समीकरण।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch06-pyramid",
+     "before": {
+      "en": "The bottom row is 3, x and 5. Build the middle row and the top, then solve for x when the top reads 20.",
+      "hi": "निचली पंक्ति 3, x और 5 है। बीच की पंक्ति और ऊपर बनाओ, फिर जब ऊपर 20 हो तो x निकालो।"
+     },
+     "after": {
+      "en": "The middle row came out as 3 + x and x + 5, and the top as 2x + 8. Setting 2x + 8 = 20 gave 2x = 12 and x = 6, and the check was bottom 3, 6, 5; middle 9, 11; top 20.",
+      "hi": "बीच की पंक्ति 3 + x और x + 5 निकली, और ऊपर 2x + 8। 2x + 8 = 20 रखने पर 2x = 12 और x = 6 मिला, और जाँच यह रही: नीचे 3, 6, 5; बीच 9, 11; ऊपर 20।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A pyramid has top 60 and bottom row 12, c, 8. Find c, then fill the pyramid.",
+      "hi": "एक पिरामिड का ऊपर 60 है और निचली पंक्ति 12, c, 8। c निकालो, फिर पिरामिड भरो।"
+     },
+     "steps": [
+      {
+       "en": "Name the middle bricks a and b. Then a = 12 + c and b = c + 8.",
+       "hi": "बीच की ईंटों को a और b नाम दो। तब a = 12 + c और b = c + 8।"
+      },
+      {
+       "en": "The top is a + b, so (12 + c) + (c + 8) = 60.",
+       "hi": "ऊपर a + b है, इसलिए (12 + c) + (c + 8) = 60।"
+      },
+      {
+       "en": "That is 20 + 2c = 60, so 2c = 40 and c = 20.",
+       "hi": "यह 20 + 2c = 60 है, इसलिए 2c = 40 और c = 20।"
+      },
+      {
+       "en": "Then a = 12 + 20 = 32 and b = 20 + 8 = 28, and 32 + 28 = 60 checks the top.",
+       "hi": "फिर a = 12 + 20 = 32 और b = 20 + 8 = 28, और 32 + 28 = 60 ऊपर की जाँच करता है।"
+      }
+     ],
+     "answer": {
+      "en": "c = 20, a = 32 and b = 28.",
+      "hi": "c = 20, a = 32 और b = 28।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the value of c alone.",
+       "hi": "अब सिर्फ़ c का मान।"
+      },
+      "shown": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t03-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "In that pyramid 20 + 2c = 60. What is c?",
+        "hi": "उस पिरामिड में 20 + 2c = 60 है। c क्या है?"
+       },
+       "options": [
+        {
+         "en": "30",
+         "hi": "30"
+        },
+        {
+         "en": "10",
+         "hi": "10"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        },
+        {
+         "en": "40",
+         "hi": "40"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "30 would give 80 on top.",
+         "hi": "30 से ऊपर 80 हो जाएगा।"
+        },
+        {
+         "en": "10 would give 40 on top.",
+         "hi": "10 से ऊपर 40 हो जाएगा।"
+        },
+        {
+         "en": "Right: 40 ÷ 2.",
+         "hi": "सही: 40 ÷ 2।"
+        },
+        {
+         "en": "40 is 2c, not c.",
+         "hi": "40, 2c है, c नहीं।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t03-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Bottom row 1, 9, 4. What is the top brick?",
+       "hi": "निचली पंक्ति 1, 9, 4। ऊपर की ईंट क्या है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 adds 9 and 9.",
+        "hi": "18, 9 और 9 जोड़ता है।"
+       },
+       {
+        "en": "9 is a bottom brick.",
+        "hi": "9 निचली ईंट है।"
+       },
+       {
+        "en": "Right: 10 and 13 give 23.",
+        "hi": "सही: 10 और 13 से 23।"
+       },
+       {
+        "en": "14 adds 1 and 13.",
+        "hi": "14, 1 और 13 जोड़ता है।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Fill the middle row first: 1 + 9 and 9 + 4.",
+      "hi": "पहले बीच की पंक्ति भरो: 1 + 9 और 9 + 4।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The top brick is just the total of the bottom row.",
+      "hi": "ऊपर की ईंट निचली पंक्ति का कुल जोड़ है।"
+     },
+     "right": {
+      "en": "The top is a weighted sum, not the plain total: with bottom a, b, c it is a + 2b + c, so the middle brick counts twice.",
+      "hi": "ऊपर भारित जोड़ है, सीधा कुल नहीं: नीचे a, b, c हों तो वह a + 2b + c है, इसलिए बीच की ईंट दो बार गिनी जाती है।"
+     },
+     "why": {
+      "en": "Check with 1, 9, 4: the plain total is 14 but the top is 23. The middle brick feeds both bricks above it, so it reaches the top along two routes while the end bricks reach it along one each. For four rows the pattern is 1, 3, 3, 1, which is why the rule is worth writing as an expression instead of adding brick by brick.",
+      "hi": "1, 9, 4 से जाँचो: सीधा कुल 14 है पर ऊपर 23 है। बीच की ईंट अपने ऊपर की दोनों ईंटों में जाती है, इसलिए वह दो रास्तों से ऊपर पहुँचती है जबकि सिरे की ईंटें एक-एक रास्ते से। चार पंक्तियों में ढर्रा 1, 3, 3, 1 है, इसीलिए नियम को ईंट-दर-ईंट जोड़ने की जगह व्यंजक में लिखना बेहतर है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Each brick is the sum of the two below it.",
+       "hi": "हर ईंट अपने नीचे की दो का जोड़ है।"
+      },
+      {
+       "en": "Three-row top: a + 2b + c.",
+       "hi": "तीन पंक्ति का ऊपर: a + 2b + c।"
+      },
+      {
+       "en": "Four-row top: a + 3b + 3c + d.",
+       "hi": "चार पंक्ति का ऊपर: a + 3b + 3c + d।"
+      },
+      {
+       "en": "Letters turn a half-empty pyramid into equations.",
+       "hi": "अक्षर आधे ख़ाली पिरामिड को समीकरण बना देते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can three numbers decide four empty bricks?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: तीन संख्याएँ चार ख़ाली ईंटें कैसे तय कर सकती हैं?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t03-c1",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "With bottom row a, b, c the top of a three-row pyramid is …",
+       "hi": "नीचे a, b, c हों तो तीन पंक्ति के पिरामिड का ऊपर है …"
+      },
+      "options": [
+       {
+        "en": "2a + b + c",
+        "hi": "2a + b + c"
+       },
+       {
+        "en": "a + b + 2c",
+        "hi": "a + b + 2c"
+       },
+       {
+        "en": "a + 2b + c",
+        "hi": "a + 2b + c"
+       },
+       {
+        "en": "a + b + c",
+        "hi": "a + b + c"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "The end brick does not double.",
+        "hi": "सिरे की ईंट दुगुनी नहीं होती।"
+       },
+       {
+        "en": "The other end brick does not double.",
+        "hi": "दूसरे सिरे की ईंट दुगुनी नहीं होती।"
+       },
+       {
+        "en": "Right: the middle counts twice.",
+        "hi": "सही: बीच वाला दो बार गिना जाता है।"
+       },
+       {
+        "en": "The plain total ignores the double.",
+        "hi": "सीधा कुल दोहराव छोड़ देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With four rows and bottom a, b, c, d the top is …",
+       "hi": "चार पंक्तियों में नीचे a, b, c, d हों तो ऊपर है …"
+      },
+      "options": [
+       {
+        "en": "a + 4b + 4c + d",
+        "hi": "a + 4b + 4c + d"
+       },
+       {
+        "en": "a + 1b + 1c + d",
+        "hi": "a + 1b + 1c + d"
+       },
+       {
+        "en": "a + 3b + 3c + d",
+        "hi": "a + 3b + 3c + d"
+       },
+       {
+        "en": "a + 2b + 2c + d",
+        "hi": "a + 2b + 2c + d"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Fours would need five rows.",
+        "hi": "चार के लिए पाँच पंक्तियाँ चाहिए।"
+       },
+       {
+        "en": "Ones ignore the doubling.",
+        "hi": "एक दोहराव छोड़ देता है।"
+       },
+       {
+        "en": "Right: the 1, 3, 3, 1 pattern.",
+        "hi": "सही: 1, 3, 3, 1 का ढर्रा।"
+       },
+       {
+        "en": "Twos belong to three rows.",
+        "hi": "दो तीन पंक्तियों के हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Bottom row 6, 2, 3. The top brick is …",
+       "hi": "निचली पंक्ति 6, 2, 3। ऊपर की ईंट है …"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "12 leaves out the 2.",
+        "hi": "12 में 2 छूट जाता है।"
+       },
+       {
+        "en": "14 doubles the 3.",
+        "hi": "14, 3 को दुगुना करता है।"
+       },
+       {
+        "en": "Right: 6 + 4 + 3.",
+        "hi": "सही: 6 + 4 + 3।"
+       },
+       {
+        "en": "11 is 6 + 2 + 3.",
+        "hi": "11 यानी 6 + 2 + 3।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the 60 pyramid, a = 12 + c. If c = 20 then a is …",
+       "hi": "60 वाले पिरामिड में a = 12 + c। अगर c = 20 तो a है …"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 is c.",
+        "hi": "20, c है।"
+       },
+       {
+        "en": "40 is 2c.",
+        "hi": "40, 2c है।"
+       },
+       {
+        "en": "Right: 12 + 20.",
+        "hi": "सही: 12 + 20।"
+       },
+       {
+        "en": "28 is b.",
+        "hi": "28, b है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "And b = c + 8, so b is …",
+       "hi": "और b = c + 8, इसलिए b है …"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 is c.",
+        "hi": "20, c है।"
+       },
+       {
+        "en": "12 is a bottom brick.",
+        "hi": "12 निचली ईंट है।"
+       },
+       {
+        "en": "Right: 20 + 8.",
+        "hi": "सही: 20 + 8।"
+       },
+       {
+        "en": "32 is a.",
+        "hi": "32, a है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c6",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Four rows with bottom 1, 2, 3, 4. The top is …",
+       "hi": "चार पंक्तियाँ, नीचे 1, 2, 3, 4। ऊपर है …"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 doubles the ends wrongly.",
+        "hi": "18 सिरों को ग़लत दुगुना करता है।"
+       },
+       {
+        "en": "24 triples every brick.",
+        "hi": "24 हर ईंट को तीन गुना करता है।"
+       },
+       {
+        "en": "Right: 1 + 6 + 9 + 4.",
+        "hi": "सही: 1 + 6 + 9 + 4।"
+       },
+       {
+        "en": "10 is the plain total.",
+        "hi": "10 सीधा कुल है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the 60 pyramid, 20 + 2c = 60. Then 2c is …",
+       "hi": "60 वाले पिरामिड में 20 + 2c = 60। तब 2c है …"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "30 would give 70 on top.",
+        "hi": "30 से ऊपर 70 हो जाएगा।"
+       },
+       {
+        "en": "60 ignores the 20.",
+        "hi": "60 में 20 छूट जाता है।"
+       },
+       {
+        "en": "Right: 60 − 20.",
+        "hi": "सही: 60 − 20।"
+       },
+       {
+        "en": "20 is the constant part.",
+        "hi": "20 स्थिर भाग है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t03-c8",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The middle bottom brick reaches the top twice because …",
+       "hi": "बीच की निचली ईंट ऊपर दो बार पहुँचती है क्योंकि …"
+      },
+      "options": [
+       {
+        "en": "it comes in last",
+        "hi": "आख़िर में आता"
+       },
+       {
+        "en": "it gets doubled",
+        "hi": "दुगुना होता"
+       },
+       {
+        "en": "it feeds two bricks",
+        "hi": "दोनों में जाता"
+       },
+       {
+        "en": "it is the biggest",
+        "hi": "सबसे बड़ा है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Order of writing does not matter.",
+        "hi": "लिखने के क्रम से फ़र्क़ नहीं।"
+       },
+       {
+        "en": "It is doubled because of that feeding.",
+        "hi": "दुगुना इसीलिए होता है कि वह दोनों में जाता है।"
+       },
+       {
+        "en": "Right: both middle bricks use it.",
+        "hi": "सही: दोनों बीच की ईंटें उसे लेती हैं।"
+       },
+       {
+        "en": "Size has nothing to do with it.",
+        "hi": "नाप से इसका कोई लेना नहीं।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t03"
+  },
+  {
+   "title": {
+    "en": "Fun with grids: calendar squares",
+    "hi": "जालियों का खेल: कैलेंडर के वर्ग"
+   },
+   "short": {
+    "en": "In a calendar a 2 × 2 square of dates has a fixed shape: if the top left is a, the others are a + 1 to its right, a + 7 below it and a + 8 at the bottom right, because each step down is one week later. Adding the four gives 4a + 16, so a single sum names the whole square: 4a + 16 = 36 gives 4a = 20 and a = 5, and the square is 5, 6, 12, 13. A grid of shapes works the same way: three equal shapes adding to 27 make each 9, and then 2 × shape + 9 = 19 gives 5.",
+    "hi": "कैलेंडर में तारीख़ों का 2 × 2 वर्ग एक तय आकार का होता है: अगर ऊपर बाईं तारीख़ a है, तो उसके दाईं ओर a + 1, नीचे a + 7 और नीचे दाईं ओर a + 8 होती है, क्योंकि हर कदम नीचे एक हफ़्ता आगे जाता है। चारों जोड़ने पर 4a + 16 मिलता है, इसलिए एक जोड़ पूरा वर्ग बता देता है: 4a + 16 = 36 से 4a = 20 और a = 5, और वर्ग 5, 6, 12, 13 है। आकारों की जाली भी वैसे ही चलती है: तीन बराबर आकार जोड़कर 27 बनें तो हर एक 9, और फिर 2 × आकार + 9 = 19 से 5 मिलता है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.4"
+   ],
+   "outcomes": [
+    {
+     "en": "Write the four dates of a 2 × 2 calendar square in terms of one letter.",
+     "hi": "2 × 2 कैलेंडर वर्ग की चारों तारीख़ें एक अक्षर में लिखना।"
+    },
+    {
+     "en": "Find the square from its sum.",
+     "hi": "जोड़ से वर्ग निकालना।"
+    },
+    {
+     "en": "Solve a grid of shapes row by row.",
+     "hi": "आकारों की जाली को पंक्ति-दर-पंक्ति हल करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "calendar grid",
+     "hi": "कैलेंडर जाली",
+     "gloss": {
+      "en": "dates laid out in weeks",
+      "hi": "हफ़्तों में लगी तारीख़ें"
+     }
+    },
+    {
+     "en": "sum",
+     "hi": "जोड़",
+     "gloss": {
+      "en": "what numbers make together",
+      "hi": "संख्याएँ मिलकर जो बनाती हैं"
+     }
+    },
+    {
+     "en": "week",
+     "hi": "हफ़्ता",
+     "gloss": {
+      "en": "seven days, one row down",
+      "hi": "सात दिन, एक पंक्ति नीचे"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t04-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: bottom row 1, 9, 4. What is the top brick?",
+       "hi": "पिछला विषय: निचली पंक्ति 1, 9, 4। ऊपर की ईंट क्या है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 adds 9 and 9.",
+        "hi": "18, 9 और 9 जोड़ता है।"
+       },
+       {
+        "en": "9 is a bottom brick.",
+        "hi": "9 निचली ईंट है।"
+       },
+       {
+        "en": "Right: 10 and 13 give 23.",
+        "hi": "सही: 10 और 13 से 23।"
+       },
+       {
+        "en": "14 adds 1 and 13.",
+        "hi": "14, 1 और 13 जोड़ता है।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.3 Number pyramids",
+      "hi": "6.3 संख्या पिरामिड"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A friend opens the August 2025 calendar, draws a square around four dates, adds them and tells you only the total: 40. He does not say which four. On that page 6, 7, 13 and 14 add to 40, and no other square of four does.",
+      "hi": "एक दोस्त अगस्त 2025 का कैलेंडर खोलता है, चार तारीख़ों के चारों ओर वर्ग बनाता है, उन्हें जोड़ता है और तुम्हें सिर्फ़ जोड़ बताता है: 40। कौन-सी चार, यह नहीं बताता। उस पन्ने पर 6, 7, 13 और 14 का जोड़ 40 है, और किसी दूसरे चार का नहीं।"
+     },
+     "question": {
+      "en": "How can one number name four dates?",
+      "hi": "एक संख्या चार तारीख़ें कैसे बता सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "The square has a fixed shape",
+      "hi": "वर्ग का आकार तय है"
+     },
+     "plain": {
+      "en": "In my own sentence: because a calendar square always has the same pattern of gaps, one letter describes all four dates and their sum becomes an equation in that letter.",
+      "hi": "मेरे अपने वाक्य में: चूँकि कैलेंडर के वर्ग में अंतरालों का ढर्रा हमेशा एक जैसा है, एक अक्षर चारों तारीख़ें बता देता है और उनका जोड़ उस अक्षर का समीकरण बन जाता है।"
+     },
+     "body": [
+      {
+       "en": "Name the top left date a. Moving right adds one day, so the top right is a + 1; moving down adds a week, so the bottom left is a + 7 and the bottom right is a + 8.",
+       "hi": "ऊपर बाईं तारीख़ को a नाम दो। दाईं ओर जाने पर एक दिन जुड़ता है, इसलिए ऊपर दाईं a + 1 है; नीचे जाने पर एक हफ़्ता जुड़ता है, इसलिए नीचे बाईं a + 7 और नीचे दाईं a + 8 है।"
+      },
+      {
+       "en": "Adding the four gives a + (a + 1) + (a + 7) + (a + 8) = 4a + 16, so the sum is four times the top left date plus 16.",
+       "hi": "चारों जोड़ने पर a + (a + 1) + (a + 7) + (a + 8) = 4a + 16 मिलता है, इसलिए जोड़ ऊपर बाईं तारीख़ का चार गुना जमा 16 है।"
+      },
+      {
+       "en": "From a sum, work backwards: 4a + 16 = 40 gives 4a = 24 and a = 6, so the square is 6, 7, 13 and 14.",
+       "hi": "जोड़ से उलटे चलो: 4a + 16 = 40 से 4a = 24 और a = 6, इसलिए वर्ग 6, 7, 13 और 14 है।"
+      },
+      {
+       "en": "The same reasoning fits other shapes: a 3 × 3 square has nine dates whose sum is 9a + 72, and a single column of four adds to 4a + 21.",
+       "hi": "यही तर्क दूसरे आकारों पर भी लगता है: 3 × 3 वर्ग में नौ तारीख़ें होती हैं जिनका जोड़ 9a + 72 है, और चार की एक खड़ी पंक्ति का जोड़ 4a + 21।"
+      },
+      {
+       "en": "A grid of shapes is the same idea with pictures instead of letters: a row's last cell is the sum of the row, so the first row is solved alone and its value is then used in the rows below.",
+       "hi": "आकारों की जाली वही विचार है, बस अक्षरों की जगह चित्र: पंक्ति की आख़िरी कोठरी पंक्ति का जोड़ है, इसलिए पहली पंक्ति अकेले हल होती है और उसका मान नीचे की पंक्तियों में काम आता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "a 2 by 2 calendar grid",
+      "hi": "2 गुणा 2 की कैलेंडर जाली"
+     },
+     "svg": "<svg viewBox=\"0 0 360 218\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"50\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"100\" y=\"50\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"40\" y=\"90\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"100\" y=\"90\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><text data-t=\"a1\" x=\"70\" y=\"75\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"a2\" x=\"130\" y=\"75\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"a3\" x=\"70\" y=\"115\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"a4\" x=\"130\" y=\"115\" font-size=\"13\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><rect x=\"210\" y=\"50\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><rect x=\"270\" y=\"50\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><rect x=\"210\" y=\"90\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><rect x=\"270\" y=\"90\" width=\"60\" height=\"40\" rx=\"3\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><text data-t=\"v1\" x=\"240\" y=\"75\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"v2\" x=\"300\" y=\"75\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"v3\" x=\"240\" y=\"115\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"v4\" x=\"300\" y=\"115\" font-size=\"13\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"sum\" x=\"180\" y=\"158\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"182\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"sol\" x=\"180\" y=\"206\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "a 2 by 2 calendar grid",
+       "hi": "2 गुणा 2 की कैलेंडर जाली"
+      },
+      "a1": {
+       "en": "a",
+       "hi": "a"
+      },
+      "a2": {
+       "en": "a + 1",
+       "hi": "a + 1"
+      },
+      "a3": {
+       "en": "a + 7",
+       "hi": "a + 7"
+      },
+      "a4": {
+       "en": "a + 8",
+       "hi": "a + 8"
+      },
+      "v1": {
+       "en": "5",
+       "hi": "5"
+      },
+      "v2": {
+       "en": "6",
+       "hi": "6"
+      },
+      "v3": {
+       "en": "12",
+       "hi": "12"
+      },
+      "v4": {
+       "en": "13",
+       "hi": "13"
+      },
+      "sum": {
+       "en": "the sum is 4a + 16 = 36",
+       "hi": "जोड़ 4a + 16 = 36 है"
+      },
+      "rule": {
+       "en": "each step down is a week later",
+       "hi": "हर कदम नीचे एक हफ़्ता आगे"
+      },
+      "sol": {
+       "en": "a = 5 gives 5, 6, 12, 13",
+       "hi": "a = 5 से 5, 6, 12, 13"
+      }
+     },
+     "caption": {
+      "en": "Two 2 by 2 grids: the left holds a, a + 1, a + 7 and a + 8, the right holds 5, 6, 12 and 13, with the equation 4a + 16 = 36 written below.",
+      "hi": "दो 2 गुणा 2 जालियाँ: बाईं में a, a + 1, a + 7 और a + 8, दाईं में 5, 6, 12 और 13, नीचे समीकरण 4a + 16 = 36 लिखा।"
+     },
+     "alt": {
+      "en": "Two calendar grids, one with letters and one with the numbers five, six, twelve and thirteen.",
+      "hi": "दो कैलेंडर जालियाँ, एक अक्षरों के साथ और एक में 5, 6, 12 और 13।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch06-calendar",
+     "before": {
+      "en": "Pick a 2 × 2 square on a calendar page, write its four dates in terms of the top left one, and find the square whose sum is 40.",
+      "hi": "कैलेंडर के पन्ने पर 2 × 2 वर्ग चुनो, उसकी चारों तारीख़ें ऊपर बाईं के रूप में लिखो, और वह वर्ग ढूँढो जिसका जोड़ 40 है।"
+     },
+     "after": {
+      "en": "The four dates came out as a, a + 1, a + 7 and a + 8, their sum as 4a + 16, and 4a + 16 = 40 gave a = 6, so the square was 6, 7, 13 and 14.",
+      "hi": "चारों तारीख़ें a, a + 1, a + 7 और a + 8 निकलीं, उनका जोड़ 4a + 16, और 4a + 16 = 40 से a = 6, इसलिए वर्ग 6, 7, 13 और 14 था।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A 2 × 2 calendar square has dates that add to 36. Find the four dates.",
+      "hi": "कैलेंडर के 2 × 2 वर्ग की तारीख़ों का जोड़ 36 है। चारों तारीख़ें निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Let the top left date be a. The square is a, a + 1, a + 7, a + 8.",
+       "hi": "ऊपर बाईं तारीख़ को a मानो। वर्ग a, a + 1, a + 7, a + 8 है।"
+      },
+      {
+       "en": "Their sum is 4a + 16, so 4a + 16 = 36.",
+       "hi": "उनका जोड़ 4a + 16 है, इसलिए 4a + 16 = 36।"
+      },
+      {
+       "en": "Subtract 16 from both sides: 4a = 20.",
+       "hi": "दोनों पक्षों से 16 घटाओ: 4a = 20।"
+      },
+      {
+       "en": "Divide both sides by 4: a = 5, so the dates are 5, 6, 12 and 13.",
+       "hi": "दोनों पक्षों को 4 से बाँटो: a = 5, इसलिए तारीख़ें 5, 6, 12 और 13 हैं।"
+      }
+     ],
+     "answer": {
+      "en": "5, 6, 12 and 13.",
+      "hi": "5, 6, 12 और 13।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the top left date alone.",
+       "hi": "अब सिर्फ़ ऊपर बाईं तारीख़।"
+      },
+      "shown": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t04-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A 2 × 2 calendar square adds to 36. What is its top left date?",
+        "hi": "कैलेंडर वर्ग का 2 × 2 जोड़ 36 है। उसकी ऊपर बाईं तारीख़ क्या है?"
+       },
+       "options": [
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "9",
+         "hi": "9"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "6 would give 40.",
+         "hi": "6 से 40 बनता।"
+        },
+        {
+         "en": "20 is 4a, not a.",
+         "hi": "20, 4a है, a नहीं।"
+        },
+        {
+         "en": "Right: 20 ÷ 4.",
+         "hi": "सही: 20 ÷ 4।"
+        },
+        {
+         "en": "4 would give 32.",
+         "hi": "4 से 32 बनता।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t04-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three equal shapes add to 27. Each shape is …",
+       "hi": "तीन बराबर आकार जोड़कर 27 बनाते हैं। हर आकार है …"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "27 is the total.",
+        "hi": "27 कुल है।"
+       },
+       {
+        "en": "3 is the number of shapes.",
+        "hi": "3 आकारों की संख्या है।"
+       },
+       {
+        "en": "Right: 27 ÷ 3.",
+        "hi": "सही: 27 ÷ 3।"
+       },
+       {
+        "en": "8 would give 24.",
+        "hi": "8 से 24 बनता।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Three equal shapes mean the total is shared in three.",
+      "hi": "तीन बराबर आकार मतलब कुल तीन में बँटता है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Any four dates you draw a box around will add to 4a + 16.",
+      "hi": "जिन चार तारीख़ों के चारों ओर बक्सा बनाओ, उनका जोड़ 4a + 16 होगा।"
+     },
+     "right": {
+      "en": "Only a 2 × 2 square of dates has that pattern; a row of four or an L-shape has a different sum.",
+      "hi": "सिर्फ़ 2 × 2 वर्ग की तारीख़ों में वह ढर्रा है; चार की पंक्ति या L आकार का जोड़ अलग होता है।"
+     },
+     "why": {
+      "en": "The formula comes from the shape, not from the act of drawing a box. In a 2 × 2 square each date sits one step right and one week down from the corner, which is where the 1, 7 and 8 come from. A row of four dates is a, a + 1, a + 2, a + 3 and adds to 4a + 6; a column of four adds to 4a + 21. Changing the shape changes the expression, so the shape has to be named before the sum can be used.",
+      "hi": "सूत्र आकार से आता है, बक्सा खींचने से नहीं। 2 × 2 वर्ग में हर तारीख़ कोने से एक कदम दाईं और एक हफ़्ता नीचे है, इसी से 1, 7 और 8 आते हैं। चार तारीख़ों की पंक्ति a, a + 1, a + 2, a + 3 है और उसका जोड़ 4a + 6; चार की खड़ी पंक्ति का जोड़ 4a + 21। आकार बदलने पर व्यंजक बदलता है, इसलिए जोड़ इस्तेमाल करने से पहले आकार का नाम लेना पड़ता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A 2 × 2 calendar square is a, a + 1, a + 7, a + 8.",
+       "hi": "कैलेंडर का 2 × 2 वर्ग a, a + 1, a + 7, a + 8 है।"
+      },
+      {
+       "en": "Its sum is 4a + 16.",
+       "hi": "उसका जोड़ 4a + 16 है।"
+      },
+      {
+       "en": "From the sum, solve for a and read off the four dates.",
+       "hi": "जोड़ से a निकालो और चारों तारीख़ें पढ़ो।"
+      },
+      {
+       "en": "A different shape gives a different expression.",
+       "hi": "दूसरा आकार दूसरा व्यंजक देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: how can one number name four dates?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: एक संख्या चार तारीख़ें कैसे बता सकती है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t04-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A 2 × 2 calendar square with top left a has sum …",
+       "hi": "2 × 2 कैलेंडर वर्ग का ऊपर बाईं a हो तो जोड़ है …"
+      },
+      "options": [
+       {
+        "en": "2a + 16",
+        "hi": "2a + 16"
+       },
+       {
+        "en": "4a + 7",
+        "hi": "4a + 7"
+       },
+       {
+        "en": "4a + 16",
+        "hi": "4a + 16"
+       },
+       {
+        "en": "4a + 8",
+        "hi": "4a + 8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "There are four a's, not two.",
+        "hi": "a चार हैं, दो नहीं।"
+       },
+       {
+        "en": "7 is one step, not the total.",
+        "hi": "7 एक कदम है, कुल नहीं।"
+       },
+       {
+        "en": "Right: 1 + 7 + 8 = 16.",
+        "hi": "सही: 1 + 7 + 8 = 16।"
+       },
+       {
+        "en": "8 is one corner, not the total.",
+        "hi": "8 एक कोना है, कुल नहीं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "The four dates of a square add to 40. Its top left date is …",
+       "hi": "वर्ग की चार तारीख़ों का जोड़ 40 है। ऊपर बाईं तारीख़ है …"
+      },
+      "options": [
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "7 would give 44.",
+        "hi": "7 से 44 बनता।"
+       },
+       {
+        "en": "10 would give 56.",
+        "hi": "10 से 56 बनता।"
+       },
+       {
+        "en": "Right: 24 ÷ 4.",
+        "hi": "सही: 24 ÷ 4।"
+       },
+       {
+        "en": "5 would give 36.",
+        "hi": "5 से 36 बनता।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "That square is …",
+       "hi": "वह वर्ग है …"
+      },
+      "options": [
+       {
+        "en": "5, 6, 12, 13",
+        "hi": "5, 6, 12, 13"
+       },
+       {
+        "en": "6, 8, 13, 15",
+        "hi": "6, 8, 13, 15"
+       },
+       {
+        "en": "6, 7, 13, 14",
+        "hi": "6, 7, 13, 14"
+       },
+       {
+        "en": "6, 7, 12, 13",
+        "hi": "6, 7, 12, 13"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That square adds to 36.",
+        "hi": "उस वर्ग का जोड़ 36 है।"
+       },
+       {
+        "en": "The gaps are wrong there.",
+        "hi": "वहाँ अंतराल ग़लत हैं।"
+       },
+       {
+        "en": "Right: a, a + 1, a + 7, a + 8.",
+        "hi": "सही: a, a + 1, a + 7, a + 8।"
+       },
+       {
+        "en": "12 and 13 are a week and a day short.",
+        "hi": "12 और 13 एक हफ़्ता-दिन कम हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In a calendar square the bottom right is a + 8 because it is …",
+       "hi": "कैलेंडर वर्ग में नीचे दाईं a + 8 है क्योंकि वह …"
+      },
+      "options": [
+       {
+        "en": "eight days later",
+        "hi": "आठ दिन आगे ही"
+       },
+       {
+        "en": "about a month on",
+        "hi": "महीना भर बाद"
+       },
+       {
+        "en": "a week plus a day",
+        "hi": "एक हफ़्ता और दिन"
+       },
+       {
+        "en": "just one week on",
+        "hi": "सिर्फ़ एक हफ़्ता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Eight days would be a + 8 only by luck.",
+        "hi": "आठ दिन संयोग से ही a + 8 होते।"
+       },
+       {
+        "en": "A month is four weeks or more.",
+        "hi": "महीना चार हफ़्ते या ज़्यादा है।"
+       },
+       {
+        "en": "Right: down one week, right one day.",
+        "hi": "सही: नीचे एक हफ़्ता, दाईं एक दिन।"
+       },
+       {
+        "en": "One week alone lands on a + 7.",
+        "hi": "सिर्फ़ एक हफ़्ता a + 7 पर पहुँचता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Three equal shapes add to 27. Each is …",
+       "hi": "तीन बराबर आकार जोड़कर 27 बनाते हैं। हर एक है …"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "8 would give 24.",
+        "hi": "8 से 24 बनता।"
+       },
+       {
+        "en": "27 is the total.",
+        "hi": "27 कुल है।"
+       },
+       {
+        "en": "3 is how many shapes.",
+        "hi": "3 आकारों की संख्या है।"
+       },
+       {
+        "en": "Right: 27 ÷ 3.",
+        "hi": "सही: 27 ÷ 3।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Then two shapes plus 9 make 19, so each shape is …",
+       "hi": "फिर दो आकार और 9 मिलकर 19 बनाते हैं, इसलिए हर आकार है …"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "9 is the third shape's value.",
+        "hi": "9 तीसरे आकार का मान है।"
+       },
+       {
+        "en": "4 would give 17.",
+        "hi": "4 से 17 बनता।"
+       },
+       {
+        "en": "10 would give 29.",
+        "hi": "10 से 29 बनता।"
+       },
+       {
+        "en": "Right: 10 ÷ 2.",
+        "hi": "सही: 10 ÷ 2।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c7",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "4a + 16 = 36. Then 4a is …",
+       "hi": "4a + 16 = 36। तब 4a है …"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "36 is the sum before subtracting.",
+        "hi": "36 घटाने से पहले का जोड़ है।"
+       },
+       {
+        "en": "16 is the constant.",
+        "hi": "16 स्थिरांक है।"
+       },
+       {
+        "en": "40 adds instead of subtracting.",
+        "hi": "40 घटाने की जगह जोड़ देता है।"
+       },
+       {
+        "en": "Right: 36 − 16.",
+        "hi": "सही: 36 − 16।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t04-c8",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "A row of four calendar dates adds to …",
+       "hi": "कैलेंडर की चार तारीख़ों की एक पंक्ति का जोड़ है …"
+      },
+      "options": [
+       {
+        "en": "4a + 16",
+        "hi": "4a + 16"
+       },
+       {
+        "en": "4a + 21",
+        "hi": "4a + 21"
+       },
+       {
+        "en": "4a + 3",
+        "hi": "4a + 3"
+       },
+       {
+        "en": "4a + 6",
+        "hi": "4a + 6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "16 belongs to the square.",
+        "hi": "16 वर्ग का है।"
+       },
+       {
+        "en": "21 belongs to a column.",
+        "hi": "21 खड़ी पंक्ति का है।"
+       },
+       {
+        "en": "3 leaves out two steps.",
+        "hi": "3 में दो कदम छूट जाते हैं।"
+       },
+       {
+        "en": "Right: 0 + 1 + 2 + 3.",
+        "hi": "सही: 0 + 1 + 2 + 3।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t04"
+  },
+  {
+   "title": {
+    "en": "The largest product",
+    "hi": "सबसे बड़ा गुणनफल"
+   },
+   "short": {
+    "en": "Filling three digits into a two-digit number times a one-digit number gives six arrangements, and they can be cut down by grouping: with the multiplier fixed, the larger multiplicand wins. That leaves three products to compare, and expanding them shows why the largest digit should be the multiplier and the other two should go in decreasing order in the multiplicand. For 2, 3 and 5 the six products are 115, 75, 160, 70, 156 and 106, so 32 × 5 = 160 is the largest. With digits p < q < r the same algebra shows the winner is qp × r.",
+    "hi": "दो अंकों की संख्या गुणा एक अंक की संख्या में तीन अंक भरने पर छह जमावटें बनती हैं, और उन्हें जोड़े बनाकर कम किया जा सकता है: गुणक तय हो तो बड़ा गुण्य जीतता है। फिर तीन गुणनफल बचते हैं, और उन्हें खोलने पर दिखता है कि सबसे बड़ा अंक गुणक होना चाहिए और बाक़ी दो गुण्य में घटते क्रम में। 2, 3 और 5 के छह गुणनफल 115, 75, 160, 70, 156 और 106 हैं, इसलिए 32 × 5 = 160 सबसे बड़ा है। अंक p < q < r हों तो वही बीजगणित दिखाता है कि जीतने वाला qp × r है।"
+   },
+   "minutes": 13,
+   "ncert": [
+    "6.5"
+   ],
+   "outcomes": [
+    {
+     "en": "List the arrangements of three digits in a product.",
+     "hi": "गुणनफल में तीन अंकों की सारी जमावटें लिखना।"
+    },
+    {
+     "en": "Cut the list down by grouping and comparing.",
+     "hi": "जोड़े बनाकर और तुलना करके सूची छोटी करना।"
+    },
+    {
+     "en": "Say where the largest digit belongs, and prove it.",
+     "hi": "बताना कि सबसे बड़ा अंक कहाँ जाता है, और साबित करना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "product",
+     "hi": "गुणनफल",
+     "gloss": {
+      "en": "the answer to a multiplication",
+      "hi": "गुणा का उत्तर"
+     }
+    },
+    {
+     "en": "multiplier",
+     "hi": "गुणक",
+     "gloss": {
+      "en": "the number you multiply by",
+      "hi": "जिस संख्या से गुणा करते हैं"
+     }
+    },
+    {
+     "en": "digit",
+     "hi": "अंक",
+     "gloss": {
+      "en": "one of 0 to 9",
+      "hi": "0 से 9 में से एक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t05-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: a 2 × 2 calendar square adds to 40. Its top left date is …",
+       "hi": "पिछला विषय: कैलेंडर वर्ग का 2 × 2 जोड़ 40 है। उसकी ऊपर बाईं तारीख़ है …"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "5 would give 36.",
+        "hi": "5 से 36 बनता।"
+       },
+       {
+        "en": "7 would give 44.",
+        "hi": "7 से 44 बनता।"
+       },
+       {
+        "en": "8 would give 48.",
+        "hi": "8 से 48 बनता।"
+       },
+       {
+        "en": "Right: 24 ÷ 4.",
+        "hi": "सही: 24 ÷ 4।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.4 Fun with grids",
+      "hi": "6.4 जालियों का खेल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Three digits, 2, 3 and 5, are to be used once each in a two-digit number times a one-digit number. Somebody writes 52 × 3 and says that must be the largest, because 52 is the biggest number you can make. But 32 × 5 gives 160, which is more.",
+      "hi": "तीन अंक, 2, 3 और 5, दो अंकों की संख्या गुणा एक अंक की संख्या में एक-एक बार लगाने हैं। कोई 52 × 3 लिखकर कहता है कि यही सबसे बड़ा होगा, क्योंकि 52 सबसे बड़ी बनने वाली संख्या है। पर 32 × 5 = 160 देता है, जो ज़्यादा है।"
+     },
+     "question": {
+      "en": "Which arrangement gives the largest product, and how can you be sure?",
+      "hi": "कौन-सी जमावट सबसे बड़ा गुणनफल देती है, और पक्का कैसे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Cut six down to one",
+      "hi": "छह में से एक तक"
+     },
+     "plain": {
+      "en": "In my own sentence: fixing the multiplier halves the list, and expanding the last two products shows the largest digit belongs in the multiplier.",
+      "hi": "मेरे अपने वाक्य में: गुणक तय करने से सूची आधी हो जाती है, और आख़िरी दो गुणनफल खोलने पर दिखता है कि सबसे बड़ा अंक गुणक में जाता है।"
+     },
+     "body": [
+      {
+       "en": "There are six arrangements, because the first box takes any of three digits and the second takes either of the two left: 23 × 5, 25 × 3, 32 × 5, 35 × 2, 52 × 3, 53 × 2.",
+       "hi": "छह जमावटें हैं, क्योंकि पहला बक्सा तीन में से कोई अंक लेता है और दूसरा बचे दो में से कोई: 23 × 5, 25 × 3, 32 × 5, 35 × 2, 52 × 3, 53 × 2।"
+      },
+      {
+       "en": "Group them by the multiplier: 35 × 2 against 53 × 2, then 25 × 3 against 52 × 3, then 23 × 5 against 32 × 5. In each pair the larger multiplicand wins, so only 53 × 2, 52 × 3 and 32 × 5 are left.",
+       "hi": "उन्हें गुणक से जोड़ो: 35 × 2 बनाम 53 × 2, फिर 25 × 3 बनाम 52 × 3, फिर 23 × 5 बनाम 32 × 5। हर जोड़े में बड़ा गुण्य जीतता है, इसलिए सिर्फ़ 53 × 2, 52 × 3 और 32 × 5 बचते हैं।"
+      },
+      {
+       "en": "Expanding the last two: 32 × 5 = 3 × 10 × 5 + 2 × 5 and 52 × 3 = 5 × 10 × 3 + 2 × 3. The first terms are both 150, so the second terms decide, and 10 beats 6.",
+       "hi": "आख़िरी दो खोलो: 32 × 5 = 3 × 10 × 5 + 2 × 5 और 52 × 3 = 5 × 10 × 3 + 2 × 3। पहले पद दोनों 150 हैं, इसलिए दूसरे पद तय करते हैं, और 10, 6 से बड़ा है।"
+      },
+      {
+       "en": "With digits p < q < r the same grouping leaves qp × r, so the largest digit is the multiplier and the other two sit in decreasing order in the multiplicand.",
+       "hi": "अंक p < q < r हों तो वही जोड़ाई qp × r छोड़ती है, इसलिए सबसे बड़ा अंक गुणक होता है और बाक़ी दो गुण्य में घटते क्रम में बैठते हैं।"
+      },
+      {
+       "en": "The algebra is what makes the rule safe: it does not depend on which digits were chosen, so it can be used with any three.",
+       "hi": "नियम को भरोसे लायक बीजगणित ही बनाता है: वह इस पर निर्भर नहीं कि कौन-से अंक चुने गए, इसलिए किन्हीं भी तीन के साथ चलता है।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Six orders of three digits",
+      "hi": "तीन अंकों के छह क्रम"
+     },
+     "svg": "<svg viewBox=\"0 0 360 218\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"48\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.3\"/><text data-t=\"p1\" x=\"70\" y=\"69\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"130\" y=\"48\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.3\"/><text data-t=\"p2\" x=\"182\" y=\"69\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"242\" y=\"48\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><text data-t=\"p3\" x=\"294\" y=\"69\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"18\" y=\"92\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.3\"/><text data-t=\"p4\" x=\"70\" y=\"113\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"130\" y=\"92\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.3\"/><text data-t=\"p5\" x=\"182\" y=\"113\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"242\" y=\"92\" width=\"104\" height=\"32\" rx=\"4\" fill=\"#FFFDF7\" stroke=\"#C9BFA8\" stroke-width=\"1.3\"/><text data-t=\"p6\" x=\"294\" y=\"113\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"win\" x=\"180\" y=\"158\" font-size=\"12\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"rule\" x=\"180\" y=\"182\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"206\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "the digits 2, 3 and 5 used once",
+       "hi": "अंक 2, 3 और 5 एक-एक बार"
+      },
+      "p1": {
+       "en": "23 x 5 = 115",
+       "hi": "23 x 5 = 115"
+      },
+      "p2": {
+       "en": "25 x 3 = 75",
+       "hi": "25 x 3 = 75"
+      },
+      "p3": {
+       "en": "32 x 5 = 160",
+       "hi": "32 x 5 = 160"
+      },
+      "p4": {
+       "en": "35 x 2 = 70",
+       "hi": "35 x 2 = 70"
+      },
+      "p5": {
+       "en": "52 x 3 = 156",
+       "hi": "52 x 3 = 156"
+      },
+      "p6": {
+       "en": "53 x 2 = 106",
+       "hi": "53 x 2 = 106"
+      },
+      "win": {
+       "en": "largest product: 32 x 5 = 160",
+       "hi": "सबसे बड़ा गुणनफल: 32 x 5 = 160"
+      },
+      "rule": {
+       "en": "the multiplier is the largest digit",
+       "hi": "गुणक सबसे बड़ा अंक है"
+      },
+      "kind": {
+       "en": "six orders of three digits",
+       "hi": "तीन अंकों के छह क्रम"
+      }
+     },
+     "caption": {
+      "en": "Six boxes holding the products 23 times 5, 25 times 3, 32 times 5, 35 times 2, 52 times 3 and 53 times 2, with the box 32 times 5 = 160 marked as the largest.",
+      "hi": "छह बक्से जिनमें 23 गुणा 5, 25 गुणा 3, 32 गुणा 5, 35 गुणा 2, 52 गुणा 3 और 53 गुणा 2 के गुणनफल हैं, और 32 गुणा 5 = 160 का बक्सा सबसे बड़ा बताया गया है।"
+     },
+     "alt": {
+      "en": "Six products from the digits two, three and five, with thirty-two times five marked as the largest.",
+      "hi": "अंक दो, तीन और पाँच से बने छह गुणनफल, जिनमें बत्तीस गुणा पाँच सबसे बड़ा है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch06-largest",
+     "before": {
+      "en": "Arrange the digits 2, 3 and 5 in a two-digit number times a one-digit number, list the six products, and find the largest.",
+      "hi": "अंक 2, 3 और 5 को दो अंकों की संख्या गुणा एक अंक में लगाओ, छहों गुणनफल लिखो, और सबसे बड़ा ढूँढो।"
+     },
+     "after": {
+      "en": "The six products were 115, 75, 160, 70, 156 and 106, and the largest was 32 × 5 = 160, with the largest digit 5 as the multiplier and 3 and 2 in decreasing order.",
+      "hi": "छहों गुणनफल 115, 75, 160, 70, 156 और 106 निकले, और सबसे बड़ा 32 × 5 = 160 था, जिसमें सबसे बड़ा अंक 5 गुणक है और 3 और 2 घटते क्रम में।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Use the digits 1, 3 and 7 once each to make the largest product of a two-digit number and a one-digit number.",
+      "hi": "अंक 1, 3 और 7 एक-एक बार लगाकर दो अंकों की संख्या और एक अंक के गुणनफल का सबसे बड़ा मान बनाओ।"
+     },
+     "steps": [
+      {
+       "en": "By the rule, the largest digit 7 is the multiplier and the other two go in decreasing order: 31 × 7.",
+       "hi": "नियम से सबसे बड़ा अंक 7 गुणक है और बाक़ी दो घटते क्रम में: 31 × 7।"
+      },
+      {
+       "en": "Check the rival that looks close: 71 × 3.",
+       "hi": "क़रीबी लगने वाले प्रतिद्वंद्वी को जाँचो: 71 × 3।"
+      },
+      {
+       "en": "31 × 7 = 217 and 71 × 3 = 213, so the rule holds here too.",
+       "hi": "31 × 7 = 217 और 71 × 3 = 213, इसलिए नियम यहाँ भी सही है।"
+      },
+      {
+       "en": "The others are smaller: 13 × 7 = 91, 17 × 3 = 51, 37 × 1 = 37 and 73 × 1 = 73.",
+       "hi": "बाक़ी छोटे हैं: 13 × 7 = 91, 17 × 3 = 51, 37 × 1 = 37 और 73 × 1 = 73।"
+      }
+     ],
+     "answer": {
+      "en": "31 × 7 = 217.",
+      "hi": "31 × 7 = 217।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the winning product alone.",
+       "hi": "अब सिर्फ़ जीतने वाला गुणनफल।"
+      },
+      "shown": [
+       {
+        "en": "217",
+        "hi": "217"
+       },
+       {
+        "en": "213",
+        "hi": "213"
+       },
+       {
+        "en": "231",
+        "hi": "231"
+       },
+       {
+        "en": "203",
+        "hi": "203"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t05-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With digits 1, 3 and 7, what is the largest product?",
+        "hi": "अंक 1, 3 और 7 से सबसे बड़ा गुणनफल क्या है?"
+       },
+       "options": [
+        {
+         "en": "213",
+         "hi": "213"
+        },
+        {
+         "en": "231",
+         "hi": "231"
+        },
+        {
+         "en": "203",
+         "hi": "203"
+        },
+        {
+         "en": "217",
+         "hi": "217"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "213 is 71 × 3.",
+         "hi": "213 यानी 71 × 3।"
+        },
+        {
+         "en": "231 is 77 × 3, which uses 7 twice.",
+         "hi": "231 यानी 77 × 3, जिसमें 7 दो बार है।"
+        },
+        {
+         "en": "203 is not a product here.",
+         "hi": "203 यहाँ कोई गुणनफल नहीं है।"
+        },
+        {
+         "en": "Right: 31 × 7.",
+         "hi": "सही: 31 × 7।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t05-q03",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With digits 2, 3 and 5 the largest product is …",
+       "hi": "अंक 2, 3 और 5 से सबसे बड़ा गुणनफल है …"
+      },
+      "options": [
+       {
+        "en": "52 × 3",
+        "hi": "52 × 3"
+       },
+       {
+        "en": "53 × 2",
+        "hi": "53 × 2"
+       },
+       {
+        "en": "35 × 2",
+        "hi": "35 × 2"
+       },
+       {
+        "en": "32 × 5",
+        "hi": "32 × 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "52 × 3 is 156.",
+        "hi": "52 × 3 = 156।"
+       },
+       {
+        "en": "53 × 2 is 106.",
+        "hi": "53 × 2 = 106।"
+       },
+       {
+        "en": "35 × 2 is 70.",
+        "hi": "35 × 2 = 70।"
+       },
+       {
+        "en": "Right: 160.",
+        "hi": "सही: 160।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Put the largest digit on its own and the other two in decreasing order.",
+      "hi": "सबसे बड़ा अंक अकेला रखो और बाक़ी दो घटते क्रम में।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The largest product comes from the largest two-digit number.",
+      "hi": "सबसे बड़ा गुणनफल सबसे बड़ी दो अंकों की संख्या से आता है।"
+     },
+     "right": {
+      "en": "The largest two-digit number leaves the smallest digit as the multiplier, and that loses: 52 × 3 = 156 but 32 × 5 = 160.",
+      "hi": "सबसे बड़ी दो अंकों की संख्या सबसे छोटा अंक गुणक छोड़ देती है, और वह हार जाती है: 52 × 3 = 156 पर 32 × 5 = 160।"
+     },
+     "why": {
+      "en": "The multiplier multiplies everything in the multiplicand, so it is worth more than a place in the tens. Moving 5 from the tens place of the multiplicand to the multiplier takes 5 × 10 × 3 away and puts 5 × 2 back, and 150 − 10 is worth far more than the 6 that the other arrangement gains. That is why the largest digit goes on its own.",
+      "hi": "गुणक गुण्य के हर भाग को गुणा करता है, इसलिए वह दहाई की जगह से ज़्यादा कीमती है। 5 को गुण्य की दहाई से हटाकर गुणक बनाने पर 5 × 10 × 3 जाता है और 5 × 2 वापस आता है, और 150 − 10 उस 6 से बहुत बड़ा है जो दूसरी जमावट पाती है। इसीलिए सबसे बड़ा अंक अकेला बैठता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Three digits give six arrangements.",
+       "hi": "तीन अंक छह जमावटें देते हैं।"
+      },
+      {
+       "en": "Fix the multiplier to compare only three products.",
+       "hi": "सिर्फ़ तीन गुणनफल तुलना के लिए गुणक तय करो।"
+      },
+      {
+       "en": "The largest digit is the multiplier.",
+       "hi": "सबसे बड़ा अंक गुणक होता है।"
+      },
+      {
+       "en": "The other two go in decreasing order.",
+       "hi": "बाक़ी दो घटते क्रम में जाते हैं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: which arrangement gives the largest product, and how can you be sure?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: कौन-सी जमावट सबसे बड़ा गुणनफल देती है, और पक्का कैसे?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t05-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With digits 2, 3 and 5, which product is largest?",
+       "hi": "अंक 2, 3 और 5 से कौन-सा गुणनफल सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "52 × 3",
+        "hi": "52 × 3"
+       },
+       {
+        "en": "53 × 2",
+        "hi": "53 × 2"
+       },
+       {
+        "en": "35 × 2",
+        "hi": "35 × 2"
+       },
+       {
+        "en": "32 × 5",
+        "hi": "32 × 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 156.",
+        "hi": "वह 156 है।"
+       },
+       {
+        "en": "That is 106.",
+        "hi": "वह 106 है।"
+       },
+       {
+        "en": "That is 70.",
+        "hi": "वह 70 है।"
+       },
+       {
+        "en": "Right: 160.",
+        "hi": "सही: 160।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "32 × 5 = …",
+       "hi": "32 × 5 = …"
+      },
+      "options": [
+       {
+        "en": "156",
+        "hi": "156"
+       },
+       {
+        "en": "106",
+        "hi": "106"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "160",
+        "hi": "160"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "156 is 52 × 3.",
+        "hi": "156 यानी 52 × 3।"
+       },
+       {
+        "en": "106 is 53 × 2.",
+        "hi": "106 यानी 53 × 2।"
+       },
+       {
+        "en": "150 leaves out the 2 × 5.",
+        "hi": "150 में 2 × 5 छूट जाता है।"
+       },
+       {
+        "en": "Right: 30 × 5 + 2 × 5.",
+        "hi": "सही: 30 × 5 + 2 × 5।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c3",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "With digits p < q < r the largest product is …",
+       "hi": "अंक p < q < r हों तो सबसे बड़ा गुणनफल है …"
+      },
+      "options": [
+       {
+        "en": "pq × r",
+        "hi": "pq × r"
+       },
+       {
+        "en": "rp × q",
+        "hi": "rp × q"
+       },
+       {
+        "en": "rq × p",
+        "hi": "rq × p"
+       },
+       {
+        "en": "qp × r",
+        "hi": "qp × r"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "pq puts the smaller digit in the tens.",
+        "hi": "pq छोटे अंक को दहाई में रखता है।"
+       },
+       {
+        "en": "rp leaves q as the multiplier.",
+        "hi": "rp में q गुणक रह जाता है।"
+       },
+       {
+        "en": "rq leaves p as the multiplier.",
+        "hi": "rq में p गुणक रह जाता है।"
+       },
+       {
+        "en": "Right: largest digit alone, rest decreasing.",
+        "hi": "सही: सबसे बड़ा अंक अकेला, बाक़ी घटते क्रम में।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c4",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "With digits 3, 5 and 9, which product is largest?",
+       "hi": "अंक 3, 5 और 9 से कौन-सा गुणनफल सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "95 × 3",
+        "hi": "95 × 3"
+       },
+       {
+        "en": "93 × 5",
+        "hi": "93 × 5"
+       },
+       {
+        "en": "59 × 3",
+        "hi": "59 × 3"
+       },
+       {
+        "en": "53 × 9",
+        "hi": "53 × 9"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "95 × 3 is 285.",
+        "hi": "95 × 3 = 285।"
+       },
+       {
+        "en": "93 × 5 is 465.",
+        "hi": "93 × 5 = 465।"
+       },
+       {
+        "en": "59 × 3 is 177.",
+        "hi": "59 × 3 = 177।"
+       },
+       {
+        "en": "Right: 477.",
+        "hi": "सही: 477।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c5",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "53 × 9 = …",
+       "hi": "53 × 9 = …"
+      },
+      "options": [
+       {
+        "en": "465",
+        "hi": "465"
+       },
+       {
+        "en": "485",
+        "hi": "485"
+       },
+       {
+        "en": "400",
+        "hi": "400"
+       },
+       {
+        "en": "477",
+        "hi": "477"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "465 is 93 × 5.",
+        "hi": "465 यानी 93 × 5।"
+       },
+       {
+        "en": "485 leaves out the 3 × 9.",
+        "hi": "485 में 3 × 9 छूट जाता है।"
+       },
+       {
+        "en": "4770 is ten times too big.",
+        "hi": "4770 दस गुना ज़्यादा है।"
+       },
+       {
+        "en": "Right: 50 × 9 + 3 × 9.",
+        "hi": "सही: 50 × 9 + 3 × 9।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c6",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "The largest digit belongs in the …",
+       "hi": "सबसे बड़ा अंक जाता है …"
+      },
+      "options": [
+       {
+        "en": "tens place",
+        "hi": "दहाई की जगह"
+       },
+       {
+        "en": "units place",
+        "hi": "इकाई की जगह"
+       },
+       {
+        "en": "last place",
+        "hi": "आख़िरी जगह"
+       },
+       {
+        "en": "multiplier",
+        "hi": "गुणक में"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The tens place is worth ten times, not the whole.",
+        "hi": "दहाई की जगह दस गुना है, पूरा नहीं।"
+       },
+       {
+        "en": "The units place is worth least.",
+        "hi": "इकाई की जगह सबसे कम है।"
+       },
+       {
+        "en": "The last place is the units place.",
+        "hi": "आख़िरी जगह इकाई की जगह है।"
+       },
+       {
+        "en": "Right: it multiplies the whole number.",
+        "hi": "सही: वह पूरी संख्या को गुणा करता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "In 32 × 5 and 52 × 3 the first terms 3 × 10 × 5 and 5 × 10 × 3 are …",
+       "hi": "32 × 5 और 52 × 3 में पहले पद 3 × 10 × 5 और 5 × 10 × 3 हैं …"
+      },
+      "options": [
+       {
+        "en": "150 and 90",
+        "hi": "150 और 90"
+       },
+       {
+        "en": "30 and 50",
+        "hi": "30 और 50"
+       },
+       {
+        "en": "15 and 25",
+        "hi": "15 और 25"
+       },
+       {
+        "en": "the same",
+        "hi": "बराबर हैं"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Both are 150, not those.",
+        "hi": "दोनों 150 हैं, वे नहीं।"
+       },
+       {
+        "en": "Those leave out the multiplier.",
+        "hi": "उनमें गुणक छूट जाता है।"
+       },
+       {
+        "en": "Those divide by ten.",
+        "hi": "वे दस से बाँट देते हैं।"
+       },
+       {
+        "en": "Right: both are 150.",
+        "hi": "सही: दोनों 150 हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t05-c8",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Three digits give how many arrangements?",
+       "hi": "तीन अंक कितनी जमावटें देते हैं?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 counts only the first choice.",
+        "hi": "3 सिर्फ़ पहला चुनाव गिनता है।"
+       },
+       {
+        "en": "9 would need four digits.",
+        "hi": "9 के लिए चार अंक चाहिए।"
+       },
+       {
+        "en": "12 is too many.",
+        "hi": "12 बहुत ज़्यादा है।"
+       },
+       {
+        "en": "Right: 3 × 2 × 1.",
+        "hi": "सही: 3 × 2 × 1।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t05"
+  },
+  {
+   "title": {
+    "en": "Decoding divisibility tricks",
+    "hi": "विभाज्यता की तरकीबें सुलझाना"
+   },
+   "short": {
+    "en": "Reverse a two-digit number and subtract the smaller from the larger: 74 − 47 = 27, and 27 ÷ 9 = 3 with nothing left over. The algebra says why. Writing the number as 10a + b, its reverse is 10b + a, and the difference is (10b + a) − (10a + b) = 9b − 9a = 9(b − a), so the difference is always a multiple of 9 whatever the digits are. Adding the two numbers instead gives 11a + 11b = 11(a + b), always a multiple of 11. The same decoding explains the three-digit tricks: cycling abc into bca and cab and adding gives 111(a + b + c), a multiple of 37, and abcabc is abc × 1001 = abc × 7 × 11 × 13.",
+    "hi": "दो अंकों की संख्या उलटकर बड़ी में से छोटी घटाओ: 74 − 47 = 27, और 27 ÷ 9 = 3, कुछ बचता ही नहीं। कारण बीजगणित बताता है। संख्या को 10a + b लिखो तो उलटी 10b + a है, और अंतर (10b + a) − (10a + b) = 9b − 9a = 9(b − a), इसलिए अंक कोई भी हों अंतर हमेशा 9 का गुणज होता है। दोनों संख्याएँ जोड़ने पर 11a + 11b = 11(a + b) मिलता है, जो हमेशा 11 का गुणज है। यही सुलझाव तीन अंकों की तरकीबें भी समझाता है: abc को bca और cab में घुमाकर जोड़ने पर 111(a + b + c) मिलता है, जो 37 का गुणज है, और abcabc = abc × 1001 = abc × 7 × 11 × 13।"
+   },
+   "minutes": 14,
+   "ncert": [
+    "6.6"
+   ],
+   "outcomes": [
+    {
+     "en": "Write a two-digit number and its reverse in algebra.",
+     "hi": "दो अंकों की संख्या और उसका उलटा बीजगणित में लिखना।"
+    },
+    {
+     "en": "Show why the difference is always a multiple of 9.",
+     "hi": "दिखाना कि अंतर हमेशा 9 का गुणज क्यों होता है।"
+    },
+    {
+     "en": "Decode the sum and three-digit versions the same way.",
+     "hi": "जोड़ वाली और तीन अंकों वाली तरकीबें भी इसी तरह सुलझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "reverse",
+     "hi": "उलटना",
+     "gloss": {
+      "en": "write the digits the other way round",
+      "hi": "अंक उलटी दिशा में लिखना"
+     }
+    },
+    {
+     "en": "difference",
+     "hi": "अंतर",
+     "gloss": {
+      "en": "the result of a subtraction",
+      "hi": "घटाने का नतीजा"
+     }
+    },
+    {
+     "en": "divisible",
+     "hi": "विभाज्य",
+     "gloss": {
+      "en": "divides with nothing left over",
+      "hi": "बिना कुछ बचे बँट जाता है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c08m-h2c06-t06-q01",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Last topic: with digits 2, 3 and 5, which product is largest?",
+       "hi": "पिछला विषय: अंक 2, 3 और 5 से कौन-सा गुणनफल सबसे बड़ा है?"
+      },
+      "options": [
+       {
+        "en": "52 × 3",
+        "hi": "52 × 3"
+       },
+       {
+        "en": "53 × 2",
+        "hi": "53 × 2"
+       },
+       {
+        "en": "35 × 2",
+        "hi": "35 × 2"
+       },
+       {
+        "en": "32 × 5",
+        "hi": "32 × 5"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is 156.",
+        "hi": "वह 156 है।"
+       },
+       {
+        "en": "That is 106.",
+        "hi": "वह 106 है।"
+       },
+       {
+        "en": "That is 70.",
+        "hi": "वह 70 है।"
+       },
+       {
+        "en": "Right: 160.",
+        "hi": "सही: 160।"
+       }
+      ]
+     },
+     "from": {
+      "en": "6.5 The largest product",
+      "hi": "6.5 सबसे बड़ा गुणनफल"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Mukta asks Shubham for any two-digit number with different digits, has him reverse it, subtract the smaller from the larger, and divide by 9. She says the division will come out exact before he has done any of it. He tries 47 and gets 3 exactly, then 83 and gets 5, then 52 and gets 3.",
+      "hi": "मुक्ता शुभम से किन्हीं दो अलग अंकों वाली दो अंकों की संख्या माँगती है, उसे उलटवाती है, बड़ी में से छोटी घटवाती है और 9 से बाँटती है। वह कुछ भी करने से पहले कह देती है कि भाग पूरा बँट जाएगा। वह 47 लेता है और ठीक 3 पाता है, फिर 83 से 5, फिर 52 से 3।"
+     },
+     "question": {
+      "en": "Why is the division always exact, whatever number he picks?",
+      "hi": "वह कोई भी संख्या चुने, भाग हमेशा पूरा क्यों बँटता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Ten times one digit plus the other",
+      "hi": "एक अंक का दस गुना जमा दूसरा"
+     },
+     "plain": {
+      "en": "In my own sentence: a two-digit number is ten times its first digit plus its second, so reversing swaps those two parts and the difference comes out as nine times the gap between the digits.",
+      "hi": "मेरे अपने वाक्य में: दो अंकों की संख्या अपने पहले अंक का दस गुना जमा दूसरा अंक है, इसलिए उलटने पर वे दोनों भाग बदल जाते हैं और अंतर अंकों के फ़र्क़ का नौ गुना निकलता है।"
+     },
+     "body": [
+      {
+       "en": "Write the number ab as 10a + b, where a is the tens digit and b the units digit. Its reverse is 10b + a.",
+       "hi": "संख्या ab को 10a + b लिखो, जहाँ a दहाई का अंक है और b इकाई का। उसका उलटा 10b + a है।"
+      },
+      {
+       "en": "Subtract: (10b + a) − (10a + b) = 10b − b − 10a + a = 9b − 9a = 9(b − a). The difference is nine times the gap between the digits.",
+       "hi": "घटाओ: (10b + a) − (10a + b) = 10b − b − 10a + a = 9b − 9a = 9(b − a)। अंतर अंकों के फ़र्क़ का नौ गुना है।"
+      },
+      {
+       "en": "If a > b the subtraction goes the other way and gives 9(a − b), which is still a multiple of 9, so the sign of the gap does not matter.",
+       "hi": "अगर a > b हो तो घटाना उलटी दिशा में जाता है और 9(a − b) देता है, जो अब भी 9 का गुणज है, इसलिए फ़र्क़ का चिह्न मायने नहीं रखता।"
+      },
+      {
+       "en": "Adding the number and its reverse gives 10a + b + 10b + a = 11a + 11b = 11(a + b), so that sum is always a multiple of 11.",
+       "hi": "संख्या और उसका उलटा जोड़ने पर 10a + b + 10b + a = 11a + 11b = 11(a + b), इसलिए वह जोड़ हमेशा 11 का गुणज है।"
+      },
+      {
+       "en": "Three digits work the same way: abc, bca and cab add to 111(a + b + c), a multiple of 37, and abcabc = abc × 1001 = abc × 7 × 11 × 13.",
+       "hi": "तीन अंक भी वैसे ही: abc, bca और cab का जोड़ 111(a + b + c) है, जो 37 का गुणज है, और abcabc = abc × 1001 = abc × 7 × 11 × 13।"
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "reverse and subtract",
+      "hi": "उलटो और घटाओ"
+     },
+     "svg": "<svg viewBox=\"0 0 360 194\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><text data-t=\"t\" x=\"180\" y=\"16\" font-size=\"14\" font-weight=\"800\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"48\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"138\" y=\"48\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#EEF2FF\" stroke=\"#5B6B8C\" stroke-width=\"1.3\"/><rect x=\"252\" y=\"48\" width=\"84\" height=\"34\" rx=\"4\" fill=\"#EAF6EE\" stroke=\"#1C6B4A\" stroke-width=\"1.3\"/><text data-t=\"s1\" x=\"66\" y=\"70\" font-size=\"14\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"s2\" x=\"180\" y=\"70\" font-size=\"14\" font-weight=\"800\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text><text data-t=\"s3\" x=\"294\" y=\"70\" font-size=\"14\" font-weight=\"800\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"d1\" x=\"66\" y=\"100\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"d2\" x=\"180\" y=\"100\" font-size=\"12\" font-weight=\"700\" fill=\"#5B6B8C\" text-anchor=\"middle\"></text><text data-t=\"d3\" x=\"294\" y=\"100\" font-size=\"12\" font-weight=\"700\" fill=\"#1C6B4A\" text-anchor=\"middle\"></text><text data-t=\"alg\" x=\"180\" y=\"134\" font-size=\"12\" font-weight=\"800\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"why\" x=\"180\" y=\"158\" font-size=\"12\" font-weight=\"700\" fill=\"#8C3B2A\" text-anchor=\"middle\"></text><text data-t=\"kind\" x=\"180\" y=\"182\" font-size=\"12\" font-weight=\"700\" fill=\"#1C4E8A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "reverse and subtract",
+       "hi": "उलटो और घटाओ"
+      },
+      "s1": {
+       "en": "47",
+       "hi": "47"
+      },
+      "s2": {
+       "en": "74",
+       "hi": "74"
+      },
+      "s3": {
+       "en": "3",
+       "hi": "3"
+      },
+      "d1": {
+       "en": "start",
+       "hi": "शुरू"
+      },
+      "d2": {
+       "en": "reversed",
+       "hi": "उलटा"
+      },
+      "d3": {
+       "en": "27 ÷ 9",
+       "hi": "27 ÷ 9"
+      },
+      "alg": {
+       "en": "74 − 47 = 9(7 − 4)",
+       "hi": "74 − 47 = 9(7 − 4)"
+      },
+      "why": {
+       "en": "difference = 9(b − a)",
+       "hi": "अंतर = 9(b − a)"
+      },
+      "kind": {
+       "en": "divisible by 9 always",
+       "hi": "हमेशा 9 से विभाज्य"
+      }
+     },
+     "caption": {
+      "en": "Three boxes in a row holding 47, then its reverse 74, then 3, with the working 74 − 47 = 9(7 − 4) written below.",
+      "hi": "एक पंक्ति में तीन बक्से: 47, उसका उलटा 74, फिर 3, और नीचे 74 − 47 = 9(7 − 4) लिखा।"
+     },
+     "alt": {
+      "en": "The reverse-and-subtract trick from 47 to 74 to 27 divided by 9 equals 3.",
+      "hi": "उलटो-और-घटाओ तरकीब, 47 से 74, 27 बटा 9 बराबर 3।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c08-mathematics-hegp2-ch06-decode",
+     "before": {
+      "en": "Match each divisibility claim to the algebra that proves it: the difference of a number and its reverse, their sum, and the three-digit cycling.",
+      "hi": "हर विभाज्यता के दावे को उस बीजगणित से मिलाओ जो उसे साबित करता है: संख्या और उसके उलटे का अंतर, उनका जोड़, और तीन अंकों का घुमाना।"
+     },
+     "after": {
+      "en": "The difference matched 9(b − a), the sum matched 11(a + b), and the three-digit cycling matched 111(a + b + c), which is 37 × 3 × (a + b + c). Every claim had one proof, and the algebra showed the trick could not fail.",
+      "hi": "अंतर 9(b − a) से मिला, जोड़ 11(a + b) से, और तीन अंकों का घुमाना 111(a + b + c) से, जो 37 × 3 × (a + b + c) है। हर दावे के पास एक सबूत था, और बीजगणित ने दिखाया कि तरकीब चूक नहीं सकती।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Take the two-digit number 83, reverse it, subtract the smaller from the larger, and show with algebra why the answer is a multiple of 9.",
+      "hi": "दो अंकों की संख्या 83 लो, उसे उलटो, बड़ी में से छोटी घटाओ, और बीजगणित से दिखाओ कि उत्तर 9 का गुणज क्यों है।"
+     },
+     "steps": [
+      {
+       "en": "83 reversed is 38.",
+       "hi": "83 उलटने पर 38।"
+      },
+      {
+       "en": "The difference is 83 − 38 = 45.",
+       "hi": "अंतर 83 − 38 = 45।"
+      },
+      {
+       "en": "45 = 9 × 5, so it is a multiple of 9, and 45 ÷ 9 = 5 exactly.",
+       "hi": "45 = 9 × 5, इसलिए यह 9 का गुणज है, और 45 ÷ 9 = 5 ठीक।"
+      },
+      {
+       "en": "In letters, 83 is 10 × 8 + 3 and 38 is 10 × 3 + 8, so the difference is 9(8 − 3) = 45.",
+       "hi": "अक्षरों में 83 यानी 10 × 8 + 3 और 38 यानी 10 × 3 + 8, इसलिए अंतर 9(8 − 3) = 45।"
+      }
+     ],
+     "answer": {
+      "en": "45, which is 9 × 5, so the division is exact.",
+      "hi": "45, यानी 9 × 5, इसलिए भाग पूरा बँटता है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now the difference alone.",
+       "hi": "अब सिर्फ़ अंतर।"
+      },
+      "shown": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "55",
+        "hi": "55"
+       },
+       {
+        "en": "121",
+        "hi": "121"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       }
+      ],
+      "item": {
+       "id": "c08m-h2c06-t06-q02",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "83 reversed is 38. What is 83 − 38?",
+        "hi": "83 उलटने पर 38। 83 − 38 कितना है?"
+       },
+       "options": [
+        {
+         "en": "55",
+         "hi": "55"
+        },
+        {
+         "en": "99",
+         "hi": "99"
+        },
+        {
+         "en": "35",
+         "hi": "35"
+        },
+        {
+         "en": "45",
+         "hi": "45"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "55 adds instead of subtracting.",
+         "hi": "55 घटाने की जगह जोड़ देता है।"
+        },
+        {
+         "en": "121 is the sum 83 + 38.",
+         "hi": "121 जोड़ 83 + 38 है।"
+        },
+        {
+         "en": "35 subtracts wrongly.",
+         "hi": "35 ग़लत घटाता है।"
+        },
+        {
+         "en": "Right: 9 × 5.",
+         "hi": "सही: 9 × 5।"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c08m-h2c06-t06-q03",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A two-digit number ab and its reverse are added. The sum is …",
+       "hi": "दो अंकों की संख्या ab और उसका उलटा जोड़े जाते हैं। जोड़ है …"
+      },
+      "options": [
+       {
+        "en": "9(b − a)",
+        "hi": "9(b − a)"
+       },
+       {
+        "en": "11(b − a)",
+        "hi": "11(b − a)"
+       },
+       {
+        "en": "10(a + b)",
+        "hi": "10(a + b)"
+       },
+       {
+        "en": "11(a + b)",
+        "hi": "11(a + b)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the difference, not the sum.",
+        "hi": "वह अंतर है, जोड़ नहीं।"
+       },
+       {
+        "en": "The gap is not used in the sum.",
+        "hi": "जोड़ में फ़र्क़ नहीं आता।"
+       },
+       {
+        "en": "Ten would miss one of each digit.",
+        "hi": "दस में हर अंक एक बार छूट जाता।"
+       },
+       {
+        "en": "Right: 10a + a and 10b + b.",
+        "hi": "सही: 10a + a और 10b + b।"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Write both numbers in tens and units, then collect the like terms.",
+      "hi": "दोनों संख्याएँ दहाई और इकाई में लिखो, फिर मिलते पद इकट्ठे करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The trick works only for the numbers tried, and it would fail for some other two-digit number.",
+      "hi": "तरकीब सिर्फ़ आज़माई गई संख्याओं पर चलती है, किसी दूसरी दो अंकों की संख्या पर फ़ेल हो जाएगी।"
+     },
+     "right": {
+      "en": "It cannot fail: the difference is 9(b − a) for every pair of digits, so every two-digit number gives a multiple of 9.",
+      "hi": "वह फ़ेल नहीं हो सकती: हर अंक-जोड़ी के लिए अंतर 9(b − a) है, इसलिए हर दो अंकों की संख्या 9 का गुणज देती है।"
+     },
+     "why": {
+      "en": "Trying numbers can only show the trick for those numbers, because there are infinitely many. Writing the number as 10a + b covers all of them at once: the working never says which digits a and b are, so the conclusion holds for every choice. If the digits are equal the difference is 0, which is also a multiple of 9, and the trick asks for different digits only to avoid that dull case.",
+      "hi": "संख्याएँ आज़माने से तरकीब सिर्फ़ उन्हीं पर दिखती है, क्योंकि संख्याएँ अनगिनत हैं। संख्या को 10a + b लिखना सबको एक साथ ढक लेता है: हल में कहीं नहीं कहा जाता कि a और b कौन-से अंक हैं, इसलिए नतीजा हर चुनाव पर सही है। अंक बराबर हों तो अंतर 0 है, जो भी 9 का गुणज है, और तरकीब अलग अंक इसीलिए माँगती है कि यह नीरस मामला न आए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A two-digit number ab is 10a + b.",
+       "hi": "दो अंकों की संख्या ab यानी 10a + b।"
+      },
+      {
+       "en": "Its reverse is 10b + a.",
+       "hi": "उसका उलटा 10b + a है।"
+      },
+      {
+       "en": "The difference is 9(b − a), a multiple of 9.",
+       "hi": "अंतर 9(b − a) है, 9 का गुणज।"
+      },
+      {
+       "en": "The sum is 11(a + b), a multiple of 11.",
+       "hi": "जोड़ 11(a + b) है, 11 का गुणज।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Answer the question this topic opened with: why is the division always exact, whatever number he picks?",
+      "hi": "इस विषय के शुरू के सवाल का जवाब दो: वह कोई भी संख्या चुने, भाग हमेशा पूरा क्यों बँटता है?"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Now the chapter's own question: how does one letter turn a trick that looks like magic into a fact that holds for every number?",
+      "hi": "अब अध्याय का अपना सवाल: एक अक्षर जादू जैसी दिखने वाली तरकीब को हर संख्या पर सही बात कैसे बना देता है?"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c08m-h2c06-t06-c1",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "74 − 47 = …",
+       "hi": "74 − 47 = …"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "37",
+        "hi": "37"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "17 is 7 − 4 wrongly done.",
+        "hi": "17 में 7 − 4 ग़लत हुआ है।"
+       },
+       {
+        "en": "37 comes from 74 − 37.",
+        "hi": "37, 74 − 37 से आता है।"
+       },
+       {
+        "en": "31 comes from 74 − 43.",
+        "hi": "31, 74 − 43 से आता है।"
+       },
+       {
+        "en": "Right: 9 × 3.",
+        "hi": "सही: 9 × 3।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c2",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "27 ÷ 9 = …",
+       "hi": "27 ÷ 9 = …"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "4 would need 36.",
+        "hi": "4 के लिए 36 चाहिए।"
+       },
+       {
+        "en": "2 would need 18.",
+        "hi": "2 के लिए 18 चाहिए।"
+       },
+       {
+        "en": "9 would need 81.",
+        "hi": "9 के लिए 81 चाहिए।"
+       },
+       {
+        "en": "Right: 9 × 3.",
+        "hi": "सही: 9 × 3।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c3",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "(10b + a) − (10a + b) simplifies to …",
+       "hi": "(10b + a) − (10a + b) आसान होकर बनता है …"
+      },
+      "options": [
+       {
+        "en": "9(b + a)",
+        "hi": "9(b + a)"
+       },
+       {
+        "en": "11(b − a)",
+        "hi": "11(b − a)"
+       },
+       {
+        "en": "10(b − a)",
+        "hi": "10(b − a)"
+       },
+       {
+        "en": "9(b − a)",
+        "hi": "9(b − a)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "The terms subtract, not add.",
+        "hi": "पद घटते हैं, जुड़ते नहीं।"
+       },
+       {
+        "en": "11 belongs to the sum.",
+        "hi": "11 जोड़ का है।"
+       },
+       {
+        "en": "Ten would leave a stray term.",
+        "hi": "दस में एक पद बच जाता।"
+       },
+       {
+        "en": "Right: 9b − 9a.",
+        "hi": "सही: 9b − 9a।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c4",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "So the difference is always divisible by …",
+       "hi": "इसलिए अंतर हमेशा विभाज्य है …"
+      },
+      "options": [
+       {
+        "en": "by 9",
+        "hi": "9 से"
+       },
+       {
+        "en": "by 11",
+        "hi": "11 से"
+       },
+       {
+        "en": "by 7",
+        "hi": "7 से"
+       },
+       {
+        "en": "by 13",
+        "hi": "13 से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the factor 9 is in front.",
+        "hi": "सही: 9 गुणक आगे है।"
+       },
+       {
+        "en": "11 belongs to the sum.",
+        "hi": "11 जोड़ का है।"
+       },
+       {
+        "en": "7 divides abcabc, not this.",
+        "hi": "7, abcabc को बाँटता है, इसे नहीं।"
+       },
+       {
+        "en": "13 divides abcabc too.",
+        "hi": "13 भी abcabc को बाँटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c5",
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A number and its reverse are added. The sum is always divisible by …",
+       "hi": "संख्या और उसका उलटा जोड़े जाते हैं। जोड़ हमेशा विभाज्य है …"
+      },
+      "options": [
+       {
+        "en": "by 11",
+        "hi": "11 से"
+       },
+       {
+        "en": "by 9",
+        "hi": "9 से"
+       },
+       {
+        "en": "by 7",
+        "hi": "7 से"
+       },
+       {
+        "en": "by 13",
+        "hi": "13 से"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 11(a + b).",
+        "hi": "सही: 11(a + b)।"
+       },
+       {
+        "en": "9 belongs to the difference.",
+        "hi": "9 अंतर का है।"
+       },
+       {
+        "en": "7 divides abcabc.",
+        "hi": "7, abcabc को बाँटता है।"
+       },
+       {
+        "en": "13 divides abcabc.",
+        "hi": "13, abcabc को बाँटता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c6",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "31 + 13 = …",
+       "hi": "31 + 13 = …"
+      },
+      "options": [
+       {
+        "en": "44",
+        "hi": "44"
+       },
+       {
+        "en": "33",
+        "hi": "33"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 11 × 4.",
+        "hi": "सही: 11 × 4।"
+       },
+       {
+        "en": "33 would need 11 × 3.",
+        "hi": "33 के लिए 11 × 3 चाहिए।"
+       },
+       {
+        "en": "45 comes from 31 + 14.",
+        "hi": "45, 31 + 14 से आता है।"
+       },
+       {
+        "en": "18 subtracts instead of adding.",
+        "hi": "18 जोड़ने की जगह घटा देता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c7",
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "abcabc divided by 7, then 11, then 13 gives …",
+       "hi": "abcabc को 7, फिर 11, फिर 13 से बाँटने पर मिलता है …"
+      },
+      "options": [
+       {
+        "en": "the number abc",
+        "hi": "संख्या abc"
+       },
+       {
+        "en": "six times abc",
+        "hi": "छह गुना abc"
+       },
+       {
+        "en": "eleven times abc",
+        "hi": "ग्यारह गुना"
+       },
+       {
+        "en": "1001 times abc",
+        "hi": "1001 गुना abc"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 1001 = 7 × 11 × 13.",
+        "hi": "सही: 1001 = 7 × 11 × 13।"
+       },
+       {
+        "en": "Six has no place here.",
+        "hi": "छह का यहाँ कोई स्थान नहीं।"
+       },
+       {
+        "en": "Eleven is only one factor.",
+        "hi": "ग्यारह सिर्फ़ एक गुणक है।"
+       },
+       {
+        "en": "1001 multiplies abc to make abcabc.",
+        "hi": "1001, abc को गुणा करके abcabc बनाता है।"
+       }
+      ]
+     },
+     {
+      "id": "c08m-h2c06-t06-c8",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "7 × 11 × 13 = …",
+       "hi": "7 × 11 × 13 = …"
+      },
+      "options": [
+       {
+        "en": "1001",
+        "hi": "1001"
+       },
+       {
+        "en": "1000",
+        "hi": "1000"
+       },
+       {
+        "en": "1111",
+        "hi": "1111"
+       },
+       {
+        "en": "143",
+        "hi": "143"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the reason abcabc works.",
+        "hi": "सही: abcabc इसी से चलता है।"
+       },
+       {
+        "en": "1000 would need 8 × 125.",
+        "hi": "1000 के लिए 8 × 125 चाहिए।"
+       },
+       {
+        "en": "1111 is not this product.",
+        "hi": "1111 यह गुणनफल नहीं है।"
+       },
+       {
+        "en": "143 is only 11 × 13.",
+        "hi": "143 सिर्फ़ 11 × 13 है।"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "t06"
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c08m-h2c06-test-q01",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Think of a number, double it, add four, halve it, take away the number you thought of. The answer is …",
+     "hi": "कोई संख्या सोचो, दुगुना करो, चार जोड़ो, आधा करो, और सोची हुई संख्या घटाओ। उत्तर है …"
+    },
+    "options": [
+     {
+      "en": "2",
+      "hi": "2"
+     },
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "5",
+      "hi": "5"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: x + 2 − x.",
+      "hi": "सही: x + 2 − x।"
+     },
+     {
+      "en": "3 needs two more added.",
+      "hi": "3 के लिए दो और जोड़ने पड़ें।"
+     },
+     {
+      "en": "4 is the number added before halving.",
+      "hi": "4 आधा करने से पहले जोड़ी संख्या है।"
+     },
+     {
+      "en": "5 has no place in the chain.",
+      "hi": "5 का श्रृंखला में कोई स्थान नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q02",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "(10b + a) − (10a + b) = …",
+     "hi": "(10b + a) − (10a + b) = …"
+    },
+    "options": [
+     {
+      "en": "9(b − a)",
+      "hi": "9(b − a)"
+     },
+     {
+      "en": "9(b + a)",
+      "hi": "9(b + a)"
+     },
+     {
+      "en": "11(a + b)",
+      "hi": "11(a + b)"
+     },
+     {
+      "en": "10(b − a)",
+      "hi": "10(b − a)"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 9b − 9a.",
+      "hi": "सही: 9b − 9a।"
+     },
+     {
+      "en": "The terms subtract.",
+      "hi": "पद घटते हैं।"
+     },
+     {
+      "en": "11 belongs to the sum.",
+      "hi": "11 जोड़ का है।"
+     },
+     {
+      "en": "Ten leaves a stray term.",
+      "hi": "दस में एक पद बच जाता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q03",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "74 − 47 = …",
+     "hi": "74 − 47 = …"
+    },
+    "options": [
+     {
+      "en": "27",
+      "hi": "27"
+     },
+     {
+      "en": "17",
+      "hi": "17"
+     },
+     {
+      "en": "37",
+      "hi": "37"
+     },
+     {
+      "en": "31",
+      "hi": "31"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 9 × 3.",
+      "hi": "सही: 9 × 3।"
+     },
+     {
+      "en": "17 misplaces the digits.",
+      "hi": "17 अंकों की जगह बदल देता है।"
+     },
+     {
+      "en": "37 comes from 74 − 37.",
+      "hi": "37, 74 − 37 से आता है।"
+     },
+     {
+      "en": "31 comes from 74 − 43.",
+      "hi": "31, 74 − 43 से आता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q04",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Three equal shapes add to 27. Each shape is …",
+     "hi": "तीन बराबर आकार जोड़कर 27 बनाते हैं। हर आकार है …"
+    },
+    "options": [
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 27 ÷ 3.",
+      "hi": "सही: 27 ÷ 3।"
+     },
+     {
+      "en": "8 would give 24.",
+      "hi": "8 से 24 बनता।"
+     },
+     {
+      "en": "7 would give 21.",
+      "hi": "7 से 21 बनता।"
+     },
+     {
+      "en": "6 would give 18.",
+      "hi": "6 से 18 बनता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q05",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A 2 × 2 calendar square with top left a has sum …",
+     "hi": "2 × 2 कैलेंडर वर्ग का ऊपर बाईं a हो तो जोड़ है …"
+    },
+    "options": [
+     {
+      "en": "4a + 16",
+      "hi": "4a + 16"
+     },
+     {
+      "en": "4a + 8",
+      "hi": "4a + 8"
+     },
+     {
+      "en": "2a + 16",
+      "hi": "2a + 16"
+     },
+     {
+      "en": "4a + 7",
+      "hi": "4a + 7"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 1 + 7 + 8 = 16.",
+      "hi": "सही: 1 + 7 + 8 = 16।"
+     },
+     {
+      "en": "8 is one corner.",
+      "hi": "8 एक कोना है।"
+     },
+     {
+      "en": "There are four a's.",
+      "hi": "a चार हैं।"
+     },
+     {
+      "en": "7 is one step.",
+      "hi": "7 एक कदम है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q06",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Such a square adds to 36. Its top left date is …",
+     "hi": "ऐसे वर्ग का जोड़ 36 है। उसकी ऊपर बाईं तारीख़ है …"
+    },
+    "options": [
+     {
+      "en": "5",
+      "hi": "5"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 20 ÷ 4.",
+      "hi": "सही: 20 ÷ 4।"
+     },
+     {
+      "en": "4 would give 32.",
+      "hi": "4 से 32 बनता।"
+     },
+     {
+      "en": "6 would give 40.",
+      "hi": "6 से 40 बनता।"
+     },
+     {
+      "en": "9 would give 52.",
+      "hi": "9 से 52 बनता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q07",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "With digits 2, 3 and 5, the largest product is …",
+     "hi": "अंक 2, 3 और 5 से सबसे बड़ा गुणनफल है …"
+    },
+    "options": [
+     {
+      "en": "32 × 5",
+      "hi": "32 × 5"
+     },
+     {
+      "en": "52 × 3",
+      "hi": "52 × 3"
+     },
+     {
+      "en": "53 × 2",
+      "hi": "53 × 2"
+     },
+     {
+      "en": "35 × 2",
+      "hi": "35 × 2"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 160.",
+      "hi": "सही: 160।"
+     },
+     {
+      "en": "That is 156.",
+      "hi": "वह 156 है।"
+     },
+     {
+      "en": "That is 106.",
+      "hi": "वह 106 है।"
+     },
+     {
+      "en": "That is 70.",
+      "hi": "वह 70 है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q08",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "32 × 5 = …",
+     "hi": "32 × 5 = …"
+    },
+    "options": [
+     {
+      "en": "160",
+      "hi": "160"
+     },
+     {
+      "en": "156",
+      "hi": "156"
+     },
+     {
+      "en": "106",
+      "hi": "106"
+     },
+     {
+      "en": "150",
+      "hi": "150"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 30 × 5 + 2 × 5.",
+      "hi": "सही: 30 × 5 + 2 × 5।"
+     },
+     {
+      "en": "156 is 52 × 3.",
+      "hi": "156 यानी 52 × 3।"
+     },
+     {
+      "en": "106 is 53 × 2.",
+      "hi": "106 यानी 53 × 2।"
+     },
+     {
+      "en": "150 leaves out 2 × 5.",
+      "hi": "150 में 2 × 5 छूट जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q09",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "With digits p < q < r the largest product is …",
+     "hi": "अंक p < q < r हों तो सबसे बड़ा गुणनफल है …"
+    },
+    "options": [
+     {
+      "en": "qp × r",
+      "hi": "qp × r"
+     },
+     {
+      "en": "pq × r",
+      "hi": "pq × r"
+     },
+     {
+      "en": "rp × q",
+      "hi": "rp × q"
+     },
+     {
+      "en": "rq × p",
+      "hi": "rq × p"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: largest digit alone.",
+      "hi": "सही: सबसे बड़ा अंक अकेला।"
+     },
+     {
+      "en": "pq puts the small digit in the tens.",
+      "hi": "pq छोटे अंक को दहाई में रखता है।"
+     },
+     {
+      "en": "rp leaves q as the multiplier.",
+      "hi": "rp में q गुणक रह जाता है।"
+     },
+     {
+      "en": "rq leaves p as the multiplier.",
+      "hi": "rq में p गुणक रह जाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q10",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "Bottom row a, b, c. The top of a three-row pyramid is …",
+     "hi": "नीचे a, b, c। तीन पंक्ति के पिरामिड का ऊपर है …"
+    },
+    "options": [
+     {
+      "en": "a + 2b + c",
+      "hi": "a + 2b + c"
+     },
+     {
+      "en": "a + b + c",
+      "hi": "a + b + c"
+     },
+     {
+      "en": "2a + b + c",
+      "hi": "2a + b + c"
+     },
+     {
+      "en": "a + b + 2c",
+      "hi": "a + b + 2c"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the middle counts twice.",
+      "hi": "सही: बीच वाला दो बार गिना जाता है।"
+     },
+     {
+      "en": "The plain total misses the double.",
+      "hi": "सीधा कुल दोहराव छोड़ देता है।"
+     },
+     {
+      "en": "The left end does not double.",
+      "hi": "बायाँ सिरा दुगुना नहीं होता।"
+     },
+     {
+      "en": "The right end does not double.",
+      "hi": "दायाँ सिरा दुगुना नहीं होता।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q11",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Four rows, bottom a, b, c, d. The top is …",
+     "hi": "चार पंक्तियाँ, नीचे a, b, c, d। ऊपर है …"
+    },
+    "options": [
+     {
+      "en": "a + 3b + 3c + d",
+      "hi": "a + 3b + 3c + d"
+     },
+     {
+      "en": "a + 2b + 2c + d",
+      "hi": "a + 2b + 2c + d"
+     },
+     {
+      "en": "a + 4b + 4c + d",
+      "hi": "a + 4b + 4c + d"
+     },
+     {
+      "en": "a + 1b + 1c + d",
+      "hi": "a + 1b + 1c + d"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 1, 3, 3, 1.",
+      "hi": "सही: 1, 3, 3, 1।"
+     },
+     {
+      "en": "Twos belong to three rows.",
+      "hi": "दो तीन पंक्तियों के हैं।"
+     },
+     {
+      "en": "Fours would need five rows.",
+      "hi": "चार के लिए पाँच पंक्तियाँ चाहिए।"
+     },
+     {
+      "en": "Ones ignore the doubling.",
+      "hi": "एक दोहराव छोड़ देता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q12",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "31 + 13 = …",
+     "hi": "31 + 13 = …"
+    },
+    "options": [
+     {
+      "en": "44",
+      "hi": "44"
+     },
+     {
+      "en": "33",
+      "hi": "33"
+     },
+     {
+      "en": "45",
+      "hi": "45"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 11 × 4.",
+      "hi": "सही: 11 × 4।"
+     },
+     {
+      "en": "33 would need 11 × 3.",
+      "hi": "33 के लिए 11 × 3 चाहिए।"
+     },
+     {
+      "en": "45 comes from 31 + 14.",
+      "hi": "45, 31 + 14 से आता है।"
+     },
+     {
+      "en": "18 subtracts instead.",
+      "hi": "18 घटा देता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q13",
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "A number and its reverse are added. The sum is always divisible …",
+     "hi": "संख्या और उसका उलटा जोड़े जाते हैं। जोड़ हमेशा विभाज्य है …"
+    },
+    "options": [
+     {
+      "en": "by 11",
+      "hi": "11 से"
+     },
+     {
+      "en": "by 9",
+      "hi": "9 से"
+     },
+     {
+      "en": "by 7",
+      "hi": "7 से"
+     },
+     {
+      "en": "by 13",
+      "hi": "13 से"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 11(a + b).",
+      "hi": "सही: 11(a + b)।"
+     },
+     {
+      "en": "9 belongs to the difference.",
+      "hi": "9 अंतर का है।"
+     },
+     {
+      "en": "7 divides abcabc.",
+      "hi": "7, abcabc को बाँटता है।"
+     },
+     {
+      "en": "13 divides abcabc.",
+      "hi": "13, abcabc को बाँटता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q14",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "abcabc divided by 7, then 11, then 13 gives …",
+     "hi": "abcabc को 7, फिर 11, फिर 13 से बाँटने पर मिलता है …"
+    },
+    "options": [
+     {
+      "en": "the number abc",
+      "hi": "संख्या abc"
+     },
+     {
+      "en": "six times abc",
+      "hi": "छह गुना abc"
+     },
+     {
+      "en": "eleven times abc",
+      "hi": "ग्यारह गुना"
+     },
+     {
+      "en": "1001 times abc",
+      "hi": "1001 गुना abc"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 1001 = 7 × 11 × 13.",
+      "hi": "सही: 1001 = 7 × 11 × 13।"
+     },
+     {
+      "en": "Six has no place here.",
+      "hi": "छह का यहाँ स्थान नहीं।"
+     },
+     {
+      "en": "Eleven is one factor only.",
+      "hi": "ग्यारह सिर्फ़ एक गुणक है।"
+     },
+     {
+      "en": "1001 makes abcabc from abc.",
+      "hi": "1001, abc से abcabc बनाता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q15",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "7 × 11 × 13 = …",
+     "hi": "7 × 11 × 13 = …"
+    },
+    "options": [
+     {
+      "en": "1001",
+      "hi": "1001"
+     },
+     {
+      "en": "1000",
+      "hi": "1000"
+     },
+     {
+      "en": "1111",
+      "hi": "1111"
+     },
+     {
+      "en": "143",
+      "hi": "143"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the reason abcabc works.",
+      "hi": "सही: abcabc इसी से चलता है।"
+     },
+     {
+      "en": "1000 would need 8 × 125.",
+      "hi": "1000 के लिए 8 × 125 चाहिए।"
+     },
+     {
+      "en": "1111 is not this product.",
+      "hi": "1111 यह गुणनफल नहीं है।"
+     },
+     {
+      "en": "143 is only 11 × 13.",
+      "hi": "143 सिर्फ़ 11 × 13 है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-q16",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Four rows, bottom 1, 2, 3, 4. The top is …",
+     "hi": "चार पंक्तियाँ, नीचे 1, 2, 3, 4। ऊपर है …"
+    },
+    "options": [
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     },
+     {
+      "en": "18",
+      "hi": "18"
+     },
+     {
+      "en": "24",
+      "hi": "24"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: 1 + 6 + 9 + 4.",
+      "hi": "सही: 1 + 6 + 9 + 4।"
+     },
+     {
+      "en": "10 is the plain total.",
+      "hi": "10 सीधा कुल है।"
+     },
+     {
+      "en": "18 doubles the ends wrongly.",
+      "hi": "18 सिरों को ग़लत दुगुना करता है।"
+     },
+     {
+      "en": "24 triples every brick.",
+      "hi": "24 हर ईंट को तीन गुना करता है।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-c1",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A friend's trick: think of a number, add four, double it, take away six, halve it, and take away the number you first thought of.",
+     "hi": "दोस्त की तरकीब: कोई संख्या सोचो, चार जोड़ो, दुगुना करो, छह घटाओ, आधा करो, और जो संख्या पहले सोची थी उसे घटाओ।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "After doubling n + 4 the expression is …",
+       "hi": "n + 4 को दुगुना करने पर व्यंजक है …"
+      },
+      "options": [
+       {
+        "en": "2n + 8",
+        "hi": "2n + 8"
+       },
+       {
+        "en": "2n + 4",
+        "hi": "2n + 4"
+       },
+       {
+        "en": "n + 8",
+        "hi": "n + 8"
+       },
+       {
+        "en": "2n − 8",
+        "hi": "2n − 8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: both terms double.",
+        "hi": "सही: दोनों पद दुगुने होते हैं।"
+       },
+       {
+        "en": "The 4 must double too.",
+        "hi": "4 भी दुगुना होगा।"
+       },
+       {
+        "en": "The n must double too.",
+        "hi": "n भी दुगुना होगा।"
+       },
+       {
+        "en": "Doubling does not subtract.",
+        "hi": "दुगुना करना घटाता नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The trick's final answer is …",
+       "hi": "तरकीब का अंतिम उत्तर है …"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "n",
+        "hi": "n"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: n + 1 − n.",
+        "hi": "सही: n + 1 − n।"
+       },
+       {
+        "en": "2 belongs to the other trick.",
+        "hi": "2 दूसरी तरकीब का है।"
+       },
+       {
+        "en": "n cancels at the last step.",
+        "hi": "n आख़िरी कदम पर कट जाता है।"
+       },
+       {
+        "en": "1 is left, not 0.",
+        "hi": "1 बचता है, 0 नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Starting from 100, the answer is …",
+       "hi": "100 से शुरू करने पर उत्तर है …"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "101",
+        "hi": "101"
+       },
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 101 − 100.",
+        "hi": "सही: 101 − 100।"
+       },
+       {
+        "en": "101 is before the last step.",
+        "hi": "101 आख़िरी कदम से पहले है।"
+       },
+       {
+        "en": "100 is the start.",
+        "hi": "100 शुरुआत है।"
+       },
+       {
+        "en": "2 belongs to the other trick.",
+        "hi": "2 दूसरी तरकीब का है।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-c2",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A 2 × 2 square drawn on a calendar page holds four dates. Let the top left date be a.",
+     "hi": "कैलेंडर के पन्ने पर बना 2 × 2 वर्ग चार तारीख़ें रखता है। ऊपर बाईं तारीख़ को a मानो।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "The four dates are …",
+       "hi": "चारों तारीख़ें हैं …"
+      },
+      "options": [
+       {
+        "en": "a, a+1, a+7, a+8",
+        "hi": "a, a+1, a+7, a+8"
+       },
+       {
+        "en": "a, a+1, a+2, a+3",
+        "hi": "a, a+1, a+2, a+3"
+       },
+       {
+        "en": "a, a+7, a+14, a+21",
+        "hi": "a, a+7, a+14, a+21"
+       },
+       {
+        "en": "a, a+1, a+6, a+7",
+        "hi": "a, a+1, a+6, a+7"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: right one day, down one week.",
+        "hi": "सही: दाईं एक दिन, नीचे एक हफ़्ता।"
+       },
+       {
+        "en": "That is a row of four.",
+        "hi": "वह चार की पंक्ति है।"
+       },
+       {
+        "en": "That is a column of four.",
+        "hi": "वह चार की खड़ी पंक्ति है।"
+       },
+       {
+        "en": "A week is seven days, not six.",
+        "hi": "हफ़्ता सात दिन है, छह नहीं।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "The four dates add to 40. Then a is …",
+       "hi": "चारों तारीख़ों का जोड़ 40 है। तब a है …"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 24 ÷ 4.",
+        "hi": "सही: 24 ÷ 4।"
+       },
+       {
+        "en": "5 would give 36.",
+        "hi": "5 से 36 बनता।"
+       },
+       {
+        "en": "7 would give 44.",
+        "hi": "7 से 44 बनता।"
+       },
+       {
+        "en": "8 would give 48.",
+        "hi": "8 से 48 बनता।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "So the square is …",
+       "hi": "इसलिए वर्ग है …"
+      },
+      "options": [
+       {
+        "en": "6, 7, 13, 14",
+        "hi": "6, 7, 13, 14"
+       },
+       {
+        "en": "6, 7, 12, 13",
+        "hi": "6, 7, 12, 13"
+       },
+       {
+        "en": "5, 6, 12, 13",
+        "hi": "5, 6, 12, 13"
+       },
+       {
+        "en": "6, 8, 13, 15",
+        "hi": "6, 8, 13, 15"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a, a+1, a+7, a+8.",
+        "hi": "सही: a, a+1, a+7, a+8।"
+       },
+       {
+        "en": "12 and 13 are a week short.",
+        "hi": "12 और 13 एक हफ़्ता कम हैं।"
+       },
+       {
+        "en": "That square adds to 36.",
+        "hi": "उस वर्ग का जोड़ 36 है।"
+       },
+       {
+        "en": "The gaps are wrong there.",
+        "hi": "वहाँ अंतराल ग़लत हैं।"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-s1",
+    "type": "short",
+    "bloom": "understand",
+    "marks": 2,
+    "q": {
+     "en": "Why is the difference between a two-digit number and its reverse always a multiple of 9?",
+     "hi": "दो अंकों की संख्या और उसके उलटे का अंतर हमेशा 9 का गुणज क्यों होता है?"
+    },
+    "model": {
+     "en": "Write the number as 10a + b, where a is the tens digit and b the units digit; its reverse is 10b + a. Subtracting gives (10b + a) − (10a + b) = 10b − b − 10a + a = 9b − 9a = 9(b − a). The difference is nine times the gap between the digits, so it is always a multiple of 9, and dividing by 9 gives exactly the gap. If a is larger than b the subtraction runs the other way and gives 9(a − b), which is still a multiple of 9. That is why 74 − 47 = 27 = 9 × 3 and 83 − 38 = 45 = 9 × 5.",
+     "hi": "संख्या को 10a + b लिखो, जहाँ a दहाई का अंक है और b इकाई का; उसका उलटा 10b + a है। घटाने पर (10b + a) − (10a + b) = 10b − b − 10a + a = 9b − 9a = 9(b − a)। अंतर अंकों के फ़र्क़ का नौ गुना है, इसलिए वह हमेशा 9 का गुणज है, और 9 से बाँटने पर ठीक वही फ़र्क़ मिलता है। अगर a, b से बड़ा हो तो घटाना उलटी दिशा में जाता है और 9(a − b) देता है, जो अब भी 9 का गुणज है। इसीलिए 74 − 47 = 27 = 9 × 3 और 83 − 38 = 45 = 9 × 5।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the number as 10a + b and its reverse as 10b + a.",
+      "hi": "संख्या को 10a + b और उलटे को 10b + a लिखा।"
+     },
+     {
+      "en": "Simplifies to 9(b − a) and says it is a multiple of 9.",
+      "hi": "9(b − a) तक आसान करके 9 का गुणज बताया।"
+     }
+    ]
+   },
+   {
+    "id": "c08m-h2c06-test-s2",
+    "type": "short",
+    "bloom": "analyse",
+    "marks": 3,
+    "q": {
+     "en": "Explain how algebra turns a number trick and a calendar square from a coincidence into something certain. Use one example of each with its expressions.",
+     "hi": "बीजगणित किसी संख्या की तरकीब और कैलेंडर के वर्ग को संयोग से पक्की बात कैसे बना देता है? हर एक का उदाहरण उसके व्यंजकों के साथ दो।"
+    },
+    "model": {
+     "en": "In both cases a letter stands for the number nobody knows, and every step becomes an expression, so the working holds for every value at once instead of for the numbers that were tried. In the trick that adds four, doubles, takes away six, halves and takes away the starting number, the chain is n, n + 4, 2n + 8, 2n + 2, n + 1 and finally 1, because the last step subtracts n and it cancels; trying 100 gives 104, 208, 202, 101 and 1, which agrees. In a 2 × 2 calendar square the dates are a, a + 1, a + 7 and a + 8, so the sum is 4a + 16; a sum of 40 gives 4a = 24 and a = 6, and the square is 6, 7, 13 and 14. Trying numbers can only ever show those numbers; the expressions cover all of them, which is the difference between testing and proving.",
+     "hi": "दोनों में एक अक्षर उस संख्या के लिए खड़ा होता है जो कोई नहीं जानता, और हर कदम व्यंजक बन जाता है, इसलिए हल हर मान पर एक साथ सही रहता है, आज़माई गई संख्याओं पर ही नहीं। जिस तरकीब में चार जोड़ते, दुगुना करते, छह घटाते, आधा करते और शुरू की संख्या घटाते हैं, उसकी श्रृंखला n, n + 4, 2n + 8, 2n + 2, n + 1 और अंत में 1 है, क्योंकि आख़िरी कदम n घटाता है और वह कट जाता है; 100 आज़माने पर 104, 208, 202, 101 और 1 मिलता है, जो मिलता है। कैलेंडर के 2 × 2 वर्ग की तारीख़ें a, a + 1, a + 7 और a + 8 हैं, इसलिए जोड़ 4a + 16 है; जोड़ 40 हो तो 4a = 24 और a = 6, और वर्ग 6, 7, 13 और 14 है। संख्याएँ आज़माना सिर्फ़ उन्हीं संख्याओं को दिखा सकता है; व्यंजक सबको ढक लेते हैं, और जाँचने और साबित करने का यही फ़र्क़ है।"
+    },
+    "rubric": [
+     {
+      "en": "Says a letter stands for the unknown and each step becomes an expression.",
+      "hi": "कहा कि अक्षर अज्ञात के लिए खड़ा है और हर कदम व्यंजक बनता है।"
+     },
+     {
+      "en": "Works the trick chain to 1 and shows the n cancelling.",
+      "hi": "तरकीब की श्रृंखला 1 तक निकाली और n का कटना दिखाया।"
+     },
+     {
+      "en": "Writes the calendar square as a, a+1, a+7, a+8 summing to 4a + 16.",
+      "hi": "कैलेंडर वर्ग को a, a+1, a+7, a+8 और जोड़ 4a + 16 लिखा।"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "hegp206"
+ },
+ "minutes": 81
+}
