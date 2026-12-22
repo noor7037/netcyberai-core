@@ -3,13 +3,14 @@
  "class": 9,
  "subject_id": "english",
  "title": "Gifts of Grace: Honouring Our Vocations",
- "source": "https://ncert.nic.in/textbook/pdf/iebe1ps.pdf",
+ "source": "https://ncert.nic.in/textbook/pdf/iebe102.pdf",
  "topics": [
   {
    "n": "x04.1",
    "title": "Reading for Appreciation and Vocabulary in Context: the vocations of Bharat",
    "labs": [
-    "c09-english-iebe1-x04-vocations"
+    "c09-english-iebe1-x04-vocations",
+    "c09-english-iebe1-x04-senses"
    ],
    "why_no_lab": null
   },
@@ -145,24 +146,24 @@
     {
      "kind": "predict",
      "say": {
-      "en": "In the poem, the voice of a person's work is also the voice of their...",
-      "hi": "कविता में किसी के काम की आवाज़ उसकी ... की भी आवाज़ है।"
+      "en": "What does the poem say a vocation gives the person who does it?",
+      "hi": "कविता कहती है कि हुनर उसे करने वाले को क्या देता है?"
      },
      "options": [
       {
-       "id": "id",
-       "en": "identity",
-       "hi": "पहचान"
+       "id": "rich",
+       "en": "a wage and a daily income",
+       "hi": "मज़दूरी और रोज़ की कमाई"
       },
       {
-       "id": "rich",
-       "en": "riches",
-       "hi": "धन-दौलत"
+       "id": "id",
+       "en": "an identity and a voice",
+       "hi": "अपनी पहचान और आवाज़"
       },
       {
        "id": "rest",
-       "en": "rest",
-       "hi": "आराम"
+       "en": "comfort and long rest",
+       "hi": "सुकून और लंबा आराम"
       }
      ],
      "answer": "id"
@@ -202,25 +203,24 @@
        },
        "options": [
         {
-         "en": "Every vocation deserves respect and brings its own pride",
-         "hi": "हर व्यवसाय सम्मान के योग्य है और अपना गर्व लाता है"
+         "en": "Only a few vocations matter and the rest are quite small",
+         "hi": "कुछ ही व्यवसाय मायने रखते हैं, बाक़ी सब छोटे हैं"
         },
         {
-         "en": "Only some jobs are really important",
-         "hi": "केवल कुछ काम ही सचमुच महत्त्वपूर्ण हैं"
+         "en": "Work is only a burden that everyone wants finished fast",
+         "hi": "काम सिर्फ़ बोझ है जिसे सब जल्दी ख़त्म करना चाहते हैं"
         },
         {
-         "en": "Work is a burden to be finished quickly",
-         "hi": "काम एक बोझ है जिसे जल्दी निपटाना चाहिए"
+         "en": "Each vocation deserves respect and carries its own pride",
+         "hi": "हर व्यवसाय सम्मान के योग्य है और अपना गर्व रखता है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The poem celebrates all kinds of workers and shows the joy and skill in each.",
-        "hi": "कविता हर तरह के कामगारों का उत्सव मनाती है और हर में ख़ुशी और हुनर दिखाती है।"
+        "hi": "कविता हर तरह के कामगारों का उत्सव मनाती है और हर एक में ख़ुशी और हुनर दिखाती है।"
        },
        "wrong": [
-        "",
         {
          "en": "The poem names many jobs equally. It never ranks them.",
          "hi": "कविता कई कामों को बराबर रखकर नाम लेती है। वह उन्हें ऊँचा-नीचा नहीं ठहराती।"
@@ -228,7 +228,8 @@
         {
          "en": "The workers in the poem sing and take pride. Work is a gift, not a burden.",
          "hi": "कविता के कामगार गाते हैं और गर्व करते हैं। काम उपहार है, बोझ नहीं।"
-        }
+        },
+        ""
        ]
       }
      ]
@@ -238,6 +239,297 @@
      "say": {
       "en": "Think of two people who work in your area, such as a tailor or a bus conductor. Say one gift each of them gives to others.",
       "hi": "अपने आस-पास काम करने वाले दो लोगों, जैसे दर्ज़ी या बस कंडक्टर, के बारे में सोचो। हर एक दूसरों को कौन-सा उपहार देता है, बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-english-iebe1-x04-senses",
+   "topic": "x04.1",
+   "template": "sort",
+   "title": {
+    "en": "What the poem lets us hear, see and mean",
+    "hi": "कविता में क्या सुनाई देता है, क्या दिखता है, क्या कहा जाता है"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "hear",
+      "label": {
+       "en": "We hear it",
+       "hi": "यह सुनाई देता है"
+      }
+     },
+     {
+      "id": "see",
+      "label": {
+       "en": "We see the work",
+       "hi": "यहाँ काम दिखता है"
+      }
+     },
+     {
+      "id": "means",
+      "label": {
+       "en": "It says what the work means",
+       "hi": "यह काम का अर्थ बताता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "hum",
+      "text": {
+       "en": "The electricians humming, getting ready for work",
+       "hi": "बिजली मिस्त्री काम पर निकलने से पहले गुनगुनाते हैं"
+      },
+      "bin": "hear",
+      "why": {
+       "en": "The poem gives the electricians a sound, a hum, before it describes any cable.",
+       "hi": "कविता बिजली मिस्त्रियों को आवाज़ देती है, गुनगुनाहट, तारों की बात से पहले।"
+      }
+     },
+     {
+      "id": "identity",
+      "text": {
+       "en": "The voice of their vocation is the voice of their identity",
+       "hi": "उनके हुनर की आवाज़ ही उनकी पहचान की आवाज़ है"
+      },
+      "bin": "means",
+      "why": {
+       "en": "This line does not describe a job; it says what the job means to the person who does it.",
+       "hi": "यह पंक्ति काम का बखान नहीं करती; यह बताती है कि काम उसके करने वाले के लिए क्या मायने रखता है।"
+      }
+     },
+     {
+      "id": "sing",
+      "text": {
+       "en": "The boatmen sailing and singing while at work",
+       "hi": "नाविक काम करते हुए नाव चलाते और गाते हैं"
+      },
+      "bin": "hear",
+      "why": {
+       "en": "The singing is the sound the poem gives their work.",
+       "hi": "गाना ही वह आवाज़ है जो कविता उनके काम को देती है।"
+      }
+     },
+     {
+      "id": "tales",
+      "text": {
+       "en": "The boatmen return to tell the tales of life at sea",
+       "hi": "नाविक लौटकर समुद्र के जीवन के क़िस्से सुनाते हैं"
+      },
+      "bin": "hear",
+      "why": {
+       "en": "Telling tales is heard, and the poem keeps it inside the workday.",
+       "hi": "क़िस्से सुनाना सुनाई देता है, और कविता इसे काम के दिन का हिस्सा रखती है।"
+      }
+     },
+     {
+      "id": "cook",
+      "text": {
+       "en": "The delicious singing of the cook",
+       "hi": "रसोइये का स्वादिष्ट गाना"
+      },
+      "bin": "hear",
+      "why": {
+       "en": "The cook is praised for a sound, and the poem calls that sound delicious.",
+       "hi": "रसोइये की तारीफ़ एक आवाज़ के लिए है, और कविता उस आवाज़ को स्वादिष्ट कहती है।"
+      }
+     },
+     {
+      "id": "wood",
+      "text": {
+       "en": "Carpenters make anything from wood, measured exactly",
+       "hi": "बढ़ई लकड़ी से कुछ भी बनाते हैं, नाप-जोख के साथ"
+      },
+      "bin": "see",
+      "why": {
+       "en": "This card describes the made thing and the measuring, which we watch happen.",
+       "hi": "यह कार्ड बनी चीज़ और नाप-जोख का बखान करता है, जो हमें होते दिखता है।"
+      }
+     },
+     {
+      "id": "feet",
+      "text": {
+       "en": "For the feet that walk, dance, run, jump, return home",
+       "hi": "उन पैरों के लिए जो चलते, नाचते, दौड़ते, कूदते, घर लौटते हैं"
+      },
+      "bin": "see",
+      "why": {
+       "en": "We are shown what the shoes are for, in the movement of feet.",
+       "hi": "हमें दिखाया जाता है कि जूते किस काम के हैं, पैरों की चाल में।"
+      }
+     },
+     {
+      "id": "lutes",
+      "text": {
+       "en": "The artisans with lutes, hailing varied emotions",
+       "hi": "वीणा लिए कारीगर, अलग-अलग भावों को पुकारते हुए"
+      },
+      "bin": "hear",
+      "why": {
+       "en": "Lutes are heard, and the poem uses them to carry feeling.",
+       "hi": "वीणा सुनाई देती है, और कविता उससे भाव ढोती है।"
+      }
+     },
+     {
+      "id": "belong",
+      "text": {
+       "en": "Each celebrating what belongs to them and to none else",
+       "hi": "हर कोई अपना कहकर उस चीज़ को मनाता है जो किसी और की नहीं"
+      },
+      "bin": "means",
+      "why": {
+       "en": "This is the poem's claim about ownership of a skill, not a picture of anyone working.",
+       "hi": "यह कविता का दावा है कि हुनर किसका है, किसी के काम की तस्वीर नहीं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:hum",
+     "expect": "placed:hum",
+     "say": {
+      "en": "Start with a sound. Put the humming line where the poem lets us hear it.",
+      "hi": "आवाज़ से शुरू करो। गुनगुनाहट वाली पंक्ति वहाँ रखो जहाँ कविता हमें सुनाती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which line says what a vocation means to the person doing it?",
+      "hi": "कौन-सी पंक्ति बताती है कि हुनर उसे करने वाले के लिए क्या मायने रखता है?"
+     },
+     "options": [
+      {
+       "id": "identity",
+       "en": "The voice of their vocation is the voice of their identity",
+       "hi": "उनके हुनर की आवाज़ ही उनकी पहचान की आवाज़ है"
+      },
+      {
+       "id": "carpenter",
+       "en": "The carpenters create anything out of wood with exact measure",
+       "hi": "बढ़ई लकड़ी से कुछ भी बनाते हैं, नाप-जोख के साथ"
+      },
+      {
+       "id": "cook",
+       "en": "The delicious singing of the cook as the food is ready",
+       "hi": "रसोइये का स्वादिष्ट गाना, खाना बनते समय"
+      }
+     ],
+     "answer": "identity"
+    },
+    {
+     "kind": "do",
+     "target": "card:identity",
+     "expect": "placed:identity",
+     "say": {
+      "en": "Now place the line you just chose.",
+      "hi": "अब वही पंक्ति रखो जो तुमने चुनी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort all nine cards, then press Check.",
+      "hi": "नौ कार्ड छाँटो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The poem works with two senses and one claim. Sound runs through it: lutes, humming, singing, a voice. Sight gives us the made thing: wood measured, shoes for walking feet. The claim sits in two lines, the one about identity and the one about what belongs to each worker and to nobody else. When you can separate the sound from the picture from the claim, you can write about the poem without mixing them up.",
+      "hi": "कविता दो इंद्रियों और एक दावे से चलती है। आवाज़ पूरी कविता में है: वीणा, गुनगुनाहट, गाना, एक स्वर। दिखने में बनी चीज़ आती है: नापी हुई लकड़ी, चलते पैरों के जूते। दावा दो पंक्तियों में है, पहचान वाली और यह वाली कि हर कारीगर की चीज़ उसकी है, किसी और की नहीं। जब तुम आवाज़, तस्वीर और दावे को अलग-अलग पहचान लो, तब कविता पर लिखते समय उन्हें मिला नहीं दोगे।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which sense does the poem use most?",
+        "hi": "कविता किस इंद्रिय का सबसे ज़्यादा इस्तेमाल करती है?"
+       },
+       "options": [
+        {
+         "en": "Sight, through wood and shoes and walking feet",
+         "hi": "देखना, लकड़ी, जूते और चलते पैरों से"
+        },
+        {
+         "en": "Hearing, through lutes and humming and singing",
+         "hi": "सुनना, वीणा, गुनगुनाहट और गाने से"
+        },
+        {
+         "en": "Touch, through hands on clay and wet thread",
+         "hi": "छूना, मिट्टी और गीले धागे पर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Sound words outnumber the rest: lutes, humming, singing, voice.",
+        "hi": "आवाज़ के शब्द सबसे ज़्यादा हैं: वीणा, गुनगुनाहट, गाना, स्वर।"
+       },
+       "wrong": [
+        {
+         "en": "Sight appears in the carpentry and shoe lines, not as the main sense.",
+         "hi": "देखना बढ़ई और जूतों वाली पंक्तियों में है, मुख्य इंद्रिय के तौर पर नहीं।"
+        },
+        "",
+        {
+         "en": "Clay and thread belong to other chapters; this poem does not use touch.",
+         "hi": "मिट्टी और धागा दूसरे चैप्टर के हैं; यह कविता छूने का इस्तेमाल नहीं करती।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does 'return home' add to the line about feet?",
+        "hi": "पैरों वाली पंक्ति में 'घर लौटना' क्या जोड़ता है?"
+       },
+       "options": [
+        {
+         "en": "It shows that the shoes are sold only in the villages",
+         "hi": "यह दिखाता है कि जूते सिर्फ़ गाँवों में बिकते हैं"
+        },
+        {
+         "en": "It proves the walker is a child of the house",
+         "hi": "यह साबित करता है कि चलने वाला बच्चा ही है"
+        },
+        {
+         "en": "It closes the workday's circle, leaving and returning",
+         "hi": "यह काम के दिन का घेरा पूरा करता है, लौटकर"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The list moves outward and then back home, so the workday ends where it began.",
+        "hi": "सूची बाहर जाकर फिर घर लौटती है, तो काम का दिन वहीं ख़त्म होता है जहाँ शुरू हुआ।"
+       },
+       "wrong": [
+        {
+         "en": "Nothing in the poem says where shoes are sold.",
+         "hi": "कविता में कहीं नहीं कहा कि जूते कहाँ बिकते हैं।"
+        },
+        {
+         "en": "The poem never names the age of the walker.",
+         "hi": "कविता चलने वाले की उम्र नहीं बताती।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Choose the vocation in the poem whose sound you would miss most if it stopped, and say what the lane would be like without it.",
+      "hi": "कविता में वह हुनर चुनो जिसकी आवाज़ बंद हो जाने पर तुम्हें सबसे ज़्यादा कमी लगेगी, और बताओ उस गली का क्या होगा।"
      }
     }
    ]

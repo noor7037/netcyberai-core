@@ -1,10 +1,18 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { lessonOf } from '@/lib/family/lessons';
 import { buildPlan, dayPlan, noteRevisits, parseItems } from '@/lib/family/plan';
 import type { FamilyChild } from '@/lib/family/children';
+
+// These tests drive the path for a class with no NCERT book on disk, where the syllabus comes from the database only.
+// Class 9 now has its books in reader/content, so they are hidden here to keep that path covered.
+vi.mock('@/lib/contracts/reader-books', async (original) => {
+  const m = await original<typeof import('@/lib/contracts/reader-books')>();
+  const BOOKS = m.BOOKS.filter((b) => b.classLevel !== 9);
+  return { ...m, BOOKS, bookFor: (q: Parameters<typeof m.bookFor>[0], books: readonly import('@/lib/contracts/reader-books').Book[] = BOOKS) => m.bookFor(q, books) };
+});
 
 // M2-2 (C276): the mastery loop's returns and the day's plan. A wrong answer brings its topic back after 3 and 10 days
 // and a pending return is never pushed later; a return is done by an answer on or after its day. The plan is due

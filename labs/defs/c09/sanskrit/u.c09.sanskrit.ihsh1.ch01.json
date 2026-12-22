@@ -174,18 +174,23 @@
      "options": [
       {
        "id": "this",
-       "en": "Of this world",
+       "en": "this world's own life",
        "hi": "इस संसार का"
       },
       {
        "id": "other",
-       "en": "Of the other world",
-       "hi": "परलोक का"
+       "en": "the next world's life",
+       "hi": "उस परलोक का"
       },
       {
-       "id": "light",
-       "en": "Light",
-       "hi": "प्रकाश"
+       "id": "glow",
+       "en": "a lamp's spreading glow",
+       "hi": "दीपक की चमक"
+      },
+      {
+       "id": "ear",
+       "en": "what pleases the ear",
+       "hi": "कान को भाता"
       }
      ],
      "answer": "other"
@@ -216,16 +221,20 @@
        },
        "options": [
         {
-         "en": "Of this world",
-         "hi": "इस संसार का"
+         "en": "belongs to this life",
+         "hi": "इस जीवन का"
         },
         {
-         "en": "Of the other world",
-         "hi": "परलोक का"
+         "en": "belongs to next world",
+         "hi": "उस जीवन का"
         },
         {
-         "en": "Beautiful",
-         "hi": "सुन्दर"
+         "en": "pleasing to the eye",
+         "hi": "आँख को भाता"
+        },
+        {
+         "en": "the one spreading",
+         "hi": "फैलता हुआ"
         }
        ],
        "answer": 0,
@@ -236,12 +245,16 @@
        "wrong": [
         "",
         {
-         "en": "That is आमुष्मिकम्; the two words are opposites.",
-         "hi": "वह आमुष्मिकम् का अर्थ है; दोनों शब्द एक-दूसरे के उलटे हैं।"
+         "en": "That is आमुष्मिकम्, the opposite word.",
+         "hi": "वह आमुष्मिकम् है, उलटा शब्द।"
         },
         {
-         "en": "Beautiful is the meaning of चारु, a different word.",
-         "hi": "सुन्दर तो चारु का अर्थ है, जो अलग शब्द है।"
+         "en": "Lovely is चारु, a different word.",
+         "hi": "सुन्दर तो चारु है, अलग शब्द।"
+        },
+        {
+         "en": "Spreading is विस्तारकम्, a different word.",
+         "hi": "फैलाने वाला तो विस्तारकम् है, अलग शब्द।"
         }
        ]
       },
@@ -251,25 +264,21 @@
         "hi": "\"फैलाने वाला\" किस शब्द का अर्थ है?"
        },
        "options": [
-        "पुञ्जः",
+        "आमुष्मिकम्",
+        "ज्ञानदायकम्",
         "विस्तारकम्",
-        "प्रभा"
+        "सुखदायकम्"
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
         "en": "विस्तार is spread and -कम् shows the one who does it.",
         "hi": "विस्तार फैलाव है और -कम् करने वाले को दिखाता है।"
        },
        "wrong": [
-        {
-         "en": "पुञ्जः means a heap, not something that spreads.",
-         "hi": "पुञ्जः का अर्थ ढेर है, फैलाने वाला नहीं।"
-        },
+        "आमुष्मिकम् belongs to the world beyond, not to something that spreads.",
+        "ज्ञानदायकम् is the giver of knowledge, not something that spreads.",
         "",
-        {
-         "en": "प्रभा means light or glow.",
-         "hi": "प्रभा का अर्थ प्रकाश या चमक है।"
-        }
+        "सुखदायकम् is the giver of comfort, not something that spreads."
        ]
       }
      ]
@@ -389,19 +398,24 @@
      },
      "options": [
       {
-       "id": "b",
-       "en": "दायकम्",
-       "hi": "दायकम्"
-      },
-      {
-       "id": "c",
-       "en": "ज्ञानः",
-       "hi": "ज्ञानः"
-      },
-      {
        "id": "a",
        "en": "ज्ञानस्य",
        "hi": "ज्ञानस्य"
+      },
+      {
+       "id": "b",
+       "en": "दायकस्य",
+       "hi": "दायकस्य"
+      },
+      {
+       "id": "c",
+       "en": "विभक्तिः",
+       "hi": "विभक्तिः"
+      },
+      {
+       "id": "d",
+       "en": "ज्ञानाय",
+       "hi": "ज्ञानाय"
       }
      ],
      "answer": "a"
@@ -431,52 +445,44 @@
         "hi": "देशसेवकः का सही विग्रह कौन-सा है?"
        },
        "options": [
-        "देशः सेवकः",
         "देशम् सेवकः",
+        "देशस्य सेवकम्",
+        "देशानां सेवकः",
         "देशस्य सेवकः"
        ],
-       "answer": 2,
+       "answer": 3,
        "why": {
         "en": "The first word is \"of the country\" (देशस्य), so the compound is \"servant of the country\".",
         "hi": "पहला शब्द \"देश का\" (देशस्य) है, इसलिए समास का अर्थ \"देश का सेवक\" है।"
        },
        "wrong": [
-        {
-         "en": "देशः सेवकः would mean \"the country is a servant\", which is not the sense.",
-         "hi": "देशः सेवकः का अर्थ \"देश ही सेवक है\" होगा, जो यहाँ नहीं है।"
-        },
-        {
-         "en": "देशम् is the \"to the country\" form, not \"of the country\".",
-         "hi": "देशम् \"देश को\" वाला रूप है, \"देश का\" नहीं।"
-        },
+        "देशम् is the \"to the country\" form, not \"of the country\".",
+        "देशस्य सेवकम् puts the doer in the -म् form, which this compound does not keep.",
+        "देशानां is the plural \"of the countries\", not \"of the country\".",
         ""
        ]
       },
       {
        "q": {
-        "en": "Which ending shows \"of\" in these compounds?",
-        "hi": "इन समासों में \"का\" का भाव कौन-सा अंत दिखाता है?"
+        "en": "सुखदायकम् opens into which pair of words?",
+        "hi": "सुखदायकम् किन दो शब्दों में खुलता है?"
        },
        "options": [
-        "-स्य",
-        "-म्",
-        "-ः"
+        "सुखम् दायकः",
+        "सुखस्य दायकः",
+        "सुखस्य दायकम्",
+        "सुखानां दायकम्"
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "-स्य is the sixth-case ending, the one that means \"of\".",
-        "hi": "-स्य षष्ठी विभक्ति का अंत है, जो \"का\" का अर्थ देता है।"
+        "en": "The first word is \"of happiness\" (सुखस्य) and the doer stays in -कम्, so सुखस्य दायकम्.",
+        "hi": "पहला शब्द \"सुख का\" (सुखस्य) है और कर्ता -कम् रूप में रहता है, इसलिए सुखस्य दायकम्।"
        },
        "wrong": [
+        "सुखम् दायकः leaves out the -स्य ending and puts the doer in -ः.",
+        "सुखस्य दायकः has the ending right but keeps the doer in -ः, which this compound does not.",
         "",
-        {
-         "en": "-म् is the ending of the object or of a neuter word, not \"of\".",
-         "hi": "-म् कर्म या नपुंसक शब्द का अंत है, \"का\" का नहीं।"
-        },
-        {
-         "en": "-ः is the ending of a masculine doer, not \"of\".",
-         "hi": "-ः पुल्लिंग कर्ता का अंत है, \"का\" का नहीं।"
-        }
+        "सुखानां is the plural \"of the happinesses\", which is not the sense here."
        ]
       }
      ]

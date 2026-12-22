@@ -116,18 +116,23 @@
      "options": [
       {
        "id": "black",
-       "en": "The dull black can",
-       "hi": "धुँधला काला डिब्बा"
+       "en": "The dull black can, because it soaks the light",
+       "hi": "धुँधला काला डिब्बा, क्योंकि वह रोशनी सोख लेता है"
+      },
+      {
+       "id": "white",
+       "en": "The white can, because it sends the light back",
+       "hi": "सफ़ेद डिब्बा, क्योंकि वह रोशनी लौटा देता है"
       },
       {
        "id": "shiny",
-       "en": "The shiny can",
-       "hi": "चमकीला डिब्बा"
+       "en": "The shiny can, because it bounces the light off",
+       "hi": "चमकीला डिब्बा, क्योंकि वह रोशनी वापस भेज देता है"
       },
       {
        "id": "same",
-       "en": "All the same",
-       "hi": "सब एक जैसे"
+       "en": "All three cans warm up by the same amount",
+       "hi": "तीनों डिब्बे एक ही जितने गर्म होते हैं"
       }
      ],
      "answer": "black"
@@ -176,32 +181,40 @@
        },
        "options": [
         {
-         "en": "White walls reflect more sunlight and keep the house cooler",
-         "hi": "सफ़ेद दीवारें अधिक धूप परावर्तित करती हैं और घर को ठंडा रखती हैं"
+         "en": "White paint takes in the heat and keeps it inside",
+         "hi": "सफ़ेद रंग गर्मी सोखकर कमरे के अंदर रोक लेता है"
         },
         {
-         "en": "White paint absorbs heat",
-         "hi": "सफ़ेद रंग ऊष्मा सोखता है"
+         "en": "White walls send the sunlight back and keep rooms cool",
+         "hi": "सफ़ेद दीवारें धूप लौटा देती हैं और कमरे ठंडे रहते हैं"
         },
         {
-         "en": "Only for decoration",
-         "hi": "केवल सजावट के लिए"
+         "en": "White paint keeps the walls from cracking in the heat",
+         "hi": "सफ़ेद रंग गर्मी में दीवार को चटकने से बचाता है"
+        },
+        {
+         "en": "White walls are painted only to look neat from the road",
+         "hi": "सफ़ेद दीवारें सिर्फ़ सड़क से अच्छी दिखने के लिए होती हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A high-albedo surface reflects sunlight, so less energy enters the walls.",
-        "hi": "ऊँचे ऐल्बिडो वाली सतह धूप परावर्तित करती है, इसलिए दीवारों में कम ऊर्जा जाती है।"
+        "en": "A pale wall sends back most of the sunlight, so less heat gets into the rooms.",
+        "hi": "हल्की दीवार ज़्यादातर धूप लौटा देती है, इसलिए कमरों में कम गर्मी जाती है।"
        },
        "wrong": [
+        {
+         "en": "No: a pale surface sends back more light than it takes in.",
+         "hi": "नहीं: हल्की सतह लेने से ज़्यादा रोशनी लौटाती है।"
+        },
         "",
         {
-         "en": "Dark colours absorb heat; white reflects it.",
-         "hi": "गहरे रंग ऊष्मा सोखते हैं; सफ़ेद उसे परावर्तित करता है।"
+         "en": "No: paint does not stop a wall from cracking.",
+         "hi": "नहीं: रंग दीवार को चटकने से नहीं रोकता।"
         },
         {
-         "en": "It also has a real cooling effect because of its high albedo.",
-         "hi": "इसका ऊँचे ऐल्बिडो के कारण सचमुच ठंडक देने वाला असर भी है।"
+         "en": "No: the colour is chosen for the heat, not for the look.",
+         "hi": "नहीं: रंग गर्मी के लिए चुना जाता है, दिखावे के लिए नहीं।"
         }
        ]
       },
@@ -212,32 +225,40 @@
        },
        "options": [
         {
-         "en": "More sunlight is absorbed and the area warms faster",
-         "hi": "अधिक धूप सोखी जाती है और क्षेत्र तेज़ी से गर्म होता है"
+         "en": "Less sunlight is taken in, so the region cools down fast",
+         "hi": "कम धूप सोखी जाती है, इसलिए इलाक़ा ठंडा होता है"
         },
         {
-         "en": "Less sunlight is absorbed",
-         "hi": "कम धूप सोखी जाती है"
+         "en": "The same sunlight is taken in, so nothing changes",
+         "hi": "उतनी ही धूप सोखी जाती है, इसलिए कुछ नहीं बदलता"
         },
         {
-         "en": "Nothing changes",
-         "hi": "कुछ नहीं बदलता"
+         "en": "More sunlight is taken in, so the region warms faster",
+         "hi": "ज़्यादा धूप सोखी जाती है, इलाक़ा तेज़ गर्म होता है"
+        },
+        {
+         "en": "The sea gives back the sunlight it took in earlier",
+         "hi": "समुद्र पहले जो धूप सोख चुका है, वह अब सब लौटा देता है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
-        "en": "Lower albedo means more absorption, which melts more ice: a warming loop.",
-        "hi": "कम ऐल्बिडो का अर्थ अधिक अवशोषण, जिससे और बर्फ़ पिघलती है: गर्म होने का चक्र।"
+        "en": "Dark water takes in more sunlight than bright ice did, so the melting speeds the warming up.",
+        "hi": "गहरा पानी बर्फ़ से ज़्यादा धूप सोखता है, इसलिए पिघलना गर्मी को और बढ़ा देता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Dark water absorbs more than white ice, not less.",
-         "hi": "गहरा पानी सफ़ेद बर्फ़ से अधिक सोखता है, कम नहीं।"
+         "en": "No: dark water takes in more, not less.",
+         "hi": "नहीं: गहरा पानी कम नहीं, ज़्यादा सोखता है।"
         },
         {
-         "en": "Changing the surface changes how much energy is absorbed.",
-         "hi": "सतह बदलने से सोखी गई ऊर्जा बदलती है।"
+         "en": "No: the surface has changed, so the sunlight taken in changes too.",
+         "hi": "नहीं: सतह बदल गई है, इसलिए सोखी धूप भी बदलेगी।"
+        },
+        "",
+        {
+         "en": "No: the sunlight comes from the Sun, not from the sea.",
+         "hi": "नहीं: धूप सूरज से आती है, समुद्र से नहीं।"
         }
        ]
       }
@@ -275,22 +296,22 @@
      },
      "options": [
       {
-       "id": "poles",
-       "en": "Near the poles",
-       "hi": "ध्रुवों के पास"
+       "id": "equator",
+       "en": "At the equator, where rays come straight down",
+       "hi": "भूमध्य रेखा पर, जहाँ किरणें सीधी पड़ती हैं"
       },
       {
-       "id": "equator",
-       "en": "At the equator",
-       "hi": "भूमध्य रेखा पर"
+       "id": "poles",
+       "en": "Near the poles, where the rays come in slanting",
+       "hi": "ध्रुवों के पास, जहाँ किरणें बहुत तिरछी आती हैं"
       },
       {
        "id": "same",
-       "en": "Over the same area",
-       "hi": "एक जैसे क्षेत्र पर"
+       "en": "Over the same area at both of the places",
+       "hi": "दोनों जगहों पर एक ही जितने क्षेत्र पर"
       }
      ],
-     "answer": "poles"
+     "answer": "equator"
     },
     {
      "kind": "do",
@@ -318,33 +339,41 @@
        },
        "options": [
         {
-         "en": "The Northern Hemisphere, tilted towards the Sun",
-         "hi": "उत्तरी गोलार्ध, जो सूर्य की ओर झुका है"
+         "en": "The Southern Hemisphere, which leans towards the Sun",
+         "hi": "दक्षिणी गोलार्ध, जो सूरज की ओर झुका है"
         },
         {
-         "en": "The Southern Hemisphere",
-         "hi": "दक्षिणी गोलार्ध"
+         "en": "Both hemispheres get summer at the same time in June",
+         "hi": "जून में दोनों गोलार्धों में एक साथ गर्मी होती है"
         },
         {
-         "en": "Both at once",
-         "hi": "दोनों एक साथ"
+         "en": "Neither, because the Sun is right over the equator",
+         "hi": "कोई नहीं, क्योंकि सूरज ठीक भूमध्य रेखा के ऊपर है"
+        },
+        {
+         "en": "The Northern Hemisphere, which leans towards the Sun",
+         "hi": "उत्तरी गोलार्ध, जो सूरज की ओर झुका रहता है"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "The half tilted towards the Sun gets more direct light and longer days.",
-        "hi": "सूर्य की ओर झुका आधा भाग अधिक सीधा प्रकाश और लंबे दिन पाता है।"
+        "en": "In June the north half leans towards the Sun, so its rays fall straighter and the days are longer.",
+        "hi": "जून में उत्तरी आधा हिस्सा सूरज की ओर झुका होता है, इसलिए किरणें सीधी पड़ती हैं और दिन लंबे होते हैं।"
        },
        "wrong": [
-        "",
         {
-         "en": "In June the Southern Hemisphere is tilted away from the Sun and has winter.",
-         "hi": "जून में दक्षिणी गोलार्ध सूर्य से दूर झुका होता है और वहाँ सर्दी होती है।"
+         "en": "No: in June the south half leans away from the Sun.",
+         "hi": "नहीं: जून में दक्षिणी आधा हिस्सा सूरज से दूर झुका होता है।"
         },
         {
-         "en": "The tilt gives the two hemispheres opposite seasons.",
-         "hi": "झुकाव दोनों गोलार्धों को उलटी ऋतुएँ देता है।"
-        }
+         "en": "No: the two halves lean opposite ways, so they cannot both have summer.",
+         "hi": "नहीं: दोनों आधे उलटी तरफ़ झुके होते हैं, दोनों में गर्मी एक साथ नहीं।"
+        },
+        {
+         "en": "No: the Sun is overhead at the Tropic of Cancer in June, not at the equator.",
+         "hi": "नहीं: जून में सूरज कर्क रेखा के ऊपर होता है, भूमध्य रेखा के नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -389,19 +418,19 @@
      },
      "options": [
       {
-       "id": "strat",
-       "en": "The stratosphere, by the ozone layer",
-       "hi": "समतापमंडल में, ओज़ोन परत द्वारा"
+       "id": "tropo",
+       "en": "In the troposphere, where the weather forms",
+       "hi": "क्षोभमंडल में, जहाँ हमारा मौसम बनता है"
       },
       {
-       "id": "tropo",
-       "en": "The troposphere",
-       "hi": "क्षोभमंडल में"
+       "id": "strat",
+       "en": "In the stratosphere, where the ozone layer sits",
+       "hi": "समतापमंडल में, जहाँ ओज़ोन की परत रहती है"
       },
       {
        "id": "none",
-       "en": "None; they all reach the ground",
-       "hi": "किसी में नहीं; सब ज़मीन तक पहुँचती हैं"
+       "en": "In no layer at all, since it reaches the ground",
+       "hi": "किसी परत में नहीं, वह ज़मीन तक पहुँचती है"
       }
      ],
      "answer": "strat"
@@ -441,32 +470,40 @@
        },
        "options": [
         {
-         "en": "It would be much too cold for most life",
-         "hi": "यह अधिकतर जीवन के लिए बहुत ठंडी होती"
+         "en": "It would be about 33 °C colder than it is today",
+         "hi": "यह आज से क़रीब 33 °C ज़्यादा ठंडी होती"
         },
         {
-         "en": "It would be much hotter",
-         "hi": "यह बहुत अधिक गर्म होती"
+         "en": "It would be about 33 °C hotter than it is today",
+         "hi": "यह आज से क़रीब 33 °C ज़्यादा गर्म होती"
         },
         {
-         "en": "Nothing would change",
-         "hi": "कुछ नहीं बदलता"
+         "en": "It would stay exactly as warm as it is today",
+         "hi": "यह आज जितनी गर्म है उतनी ही रहती"
+        },
+        {
+         "en": "It would be cold enough to freeze all the water",
+         "hi": "इतनी ठंडी होती कि सारा पानी जम जाता"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The natural greenhouse effect keeps the Earth about 30 °C warmer than it would be.",
-        "hi": "प्राकृतिक ग्रीनहाउस प्रभाव पृथ्वी को लगभग 30 °C अधिक गर्म रखता है।"
+        "en": "Greenhouse gases hold part of the outgoing heat. Without them the surface would be about 33 °C colder.",
+        "hi": "ग्रीनहाउस गैसें बाहर जाती कुछ गर्मी रोक लेती हैं। उनके बिना सतह क़रीब 33 °C ठंडी होती।"
        },
        "wrong": [
         "",
         {
-         "en": "Greenhouse gases keep heat in; without them heat escapes.",
-         "hi": "ग्रीनहाउस गैसें ऊष्मा रोकती हैं; उनके बिना ऊष्मा निकल जाती।"
+         "en": "No: they hold heat in, so without them it is colder, not hotter.",
+         "hi": "नहीं: वे गर्मी रोकती हैं, इसलिए उनके बिना ठंडा होगा, गर्म नहीं।"
         },
         {
-         "en": "They hold back a large part of the outgoing heat.",
-         "hi": "वे बाहर जाती ऊष्मा का बड़ा भाग रोकती हैं।"
+         "en": "No: the gases do hold heat, so removing them changes the temperature.",
+         "hi": "नहीं: गैसें गर्मी रोकती हैं, इसलिए हटाने से तापमान बदलेगा।"
+        },
+        {
+         "en": "No: that is too cold; the drop is about 33 °C.",
+         "hi": "नहीं: यह बहुत ज़्यादा है; गिरावट क़रीब 33 °C है।"
         }
        ]
       }
@@ -504,19 +541,19 @@
      },
      "options": [
       {
-       "id": "land",
-       "en": "The land",
-       "hi": "ज़मीन"
-      },
-      {
        "id": "sea",
-       "en": "The sea",
-       "hi": "समुद्र"
+       "en": "The sea, because it heats up faster than land",
+       "hi": "समुद्र, क्योंकि वह ज़मीन से जल्दी गर्म होता है"
       },
       {
        "id": "same",
-       "en": "Both equally",
-       "hi": "दोनों बराबर"
+       "en": "Both heat up at exactly the same speed",
+       "hi": "दोनों बिलकुल एक ही रफ़्तार से गर्म होते हैं"
+      },
+      {
+       "id": "land",
+       "en": "The land, because it heats faster than water",
+       "hi": "ज़मीन, क्योंकि वह पानी से जल्दी गर्म होती है"
       }
      ],
      "answer": "land"
@@ -565,32 +602,40 @@
        },
        "options": [
         {
-         "en": "The land breeze carries them out; the sea breeze brings them back",
-         "hi": "स्थलीय समीर उन्हें बाहर ले जाता है; समुद्री समीर वापस लाता है"
+         "en": "Out on the sea breeze, back on the land breeze",
+         "hi": "बाहर समुद्री समीर पर, वापस स्थलीय समीर पर"
         },
         {
-         "en": "The sea breeze carries them out",
-         "hi": "समुद्री समीर उन्हें बाहर ले जाता है"
+         "en": "Out on the land breeze, back on the sea breeze",
+         "hi": "बाहर स्थलीय समीर पर, वापस समुद्री समीर पर"
         },
         {
-         "en": "Breezes do not help boats",
-         "hi": "समीर नावों की मदद नहीं करते"
+         "en": "Out and back on the sea breeze both times",
+         "hi": "दोनों बार समुद्री समीर पर बाहर और वापस"
+        },
+        {
+         "en": "No breeze helps a boat on either trip",
+         "hi": "किसी समीर से नाव को कोई मदद नहीं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Early morning the land breeze blows seaward; by afternoon the sea breeze blows landward.",
-        "hi": "सुबह-सुबह स्थलीय समीर समुद्र की ओर चलता है; दोपहर तक समुद्री समीर ज़मीन की ओर।"
+        "en": "At night the land is cooler, so the land breeze blows out to sea; by afternoon the land is hotter, so the sea breeze blows in.",
+        "hi": "रात में ज़मीन ठंडी रहती है, इसलिए स्थलीय समीर समुद्र की ओर चलती है; दोपहर में ज़मीन गर्म होती है, इसलिए समुद्री समीर ज़मीन की ओर चलती है।"
        },
        "wrong": [
+        {
+         "en": "No: the sea breeze starts in the afternoon, after they are already out.",
+         "hi": "नहीं: समुद्री समीर दोपहर में शुरू होती है, जब वे निकल चुके होते हैं।"
+        },
         "",
         {
-         "en": "The sea breeze blows towards land, not out to sea.",
-         "hi": "समुद्री समीर ज़मीन की ओर चलता है, समुद्र की ओर नहीं।"
+         "en": "No: the two breezes blow opposite ways, so both cannot help the same trip.",
+         "hi": "नहीं: दोनों समीरें उलटी चलती हैं, एक ही सफ़र में दोनों मदद नहीं कर सकतीं।"
         },
         {
-         "en": "Sailing boats have long used these daily winds.",
-         "hi": "पाल वाली नावें लंबे समय से इन दैनिक हवाओं का उपयोग करती हैं।"
+         "en": "No: the breeze is the reason they can sail both ways.",
+         "hi": "नहीं: समीर ही वजह है कि वे दोनों तरफ़ चल पाते हैं।"
         }
        ]
       }
@@ -637,19 +682,24 @@
      },
      "options": [
       {
-       "id": "thirty",
-       "en": "Around 30° north and south, making high pressure",
-       "hi": "लगभग 30° उत्तर और दक्षिण पर, जहाँ उच्च दाब बनता है"
-      },
-      {
        "id": "equator",
-       "en": "Right back at the equator",
-       "hi": "वापस भूमध्य रेखा पर ही"
+       "en": "Right back at the equator, where the air rises",
+       "hi": "वापस भूमध्य रेखा पर, जहाँ हवा ऊपर उठती है"
       },
       {
        "id": "pole",
-       "en": "Only at the poles",
-       "hi": "केवल ध्रुवों पर"
+       "en": "Only at the poles, where the air is coldest",
+       "hi": "सिर्फ़ ध्रुवों पर, जहाँ हवा सबसे ठंडी है"
+      },
+      {
+       "id": "thirty",
+       "en": "Around 30° north and south, where the air sinks",
+       "hi": "लगभग 30° उत्तर और दक्षिण पर, जहाँ हवा धँसती है"
+      },
+      {
+       "id": "sixty",
+       "en": "Around 60° north and south, where the winds meet",
+       "hi": "लगभग 60° उत्तर और दक्षिण पर, जहाँ हवाएँ मिलती हैं"
       }
      ],
      "answer": "thirty"
@@ -689,33 +739,41 @@
        },
        "options": [
         {
+         "en": "Mountains in Asia turn them to their right",
+         "hi": "एशिया के पहाड़ उन्हें दाईं ओर मोड़ देते हैं"
+        },
+        {
+         "en": "The Sun pushes them towards the west",
+         "hi": "सूरज उन्हें पश्चिम की तरफ़ धकेल देता है"
+        },
+        {
+         "en": "Cold sea water pulls them towards the coast",
+         "hi": "ठंडा समुद्री पानी उन्हें किनारे की ओर खींचता है"
+        },
+        {
          "en": "The spinning Earth turns them to the right",
-         "hi": "घूमती पृथ्वी उन्हें दाईं ओर मोड़ देती है"
-        },
-        {
-         "en": "Mountains block them",
-         "hi": "पहाड़ उन्हें रोकते हैं"
-        },
-        {
-         "en": "The Sun pushes them",
-         "hi": "सूर्य उन्हें धकेलता है"
+         "hi": "घूमती हुई धरती उन्हें दाईं ओर मोड़ देती है"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "The Coriolis effect deflects winds to the right in the Northern Hemisphere.",
-        "hi": "कोरिऑलिस प्रभाव उत्तरी गोलार्ध में पवनों को दाईं ओर मोड़ता है।"
+        "en": "Air moving over the spinning Earth is turned to its right in the north, so a wind blowing southwards becomes a north-east wind.",
+        "hi": "घूमती धरती पर चलती हवा उत्तर में दाईं ओर मुड़ जाती है, इसलिए दक्षिण की ओर चलने वाली हवा उत्तर-पूर्वी हवा बन जाती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Planetary winds blow over the oceans too; the turning comes from the Earth's spin.",
-         "hi": "ग्रहीय पवनें महासागरों पर भी चलती हैं; मुड़ना पृथ्वी के घूमने से है।"
+         "en": "No: mountains are local, and the trade winds blow over open ocean.",
+         "hi": "नहीं: पहाड़ स्थानीय हैं, और व्यापारिक हवाएँ खुले समुद्र पर चलती हैं।"
         },
         {
-         "en": "The Sun heats the air but does not push the winds sideways.",
-         "hi": "सूर्य हवा को गर्म करता है पर पवनों को बगल में नहीं धकेलता।"
-        }
+         "en": "No: the Sun does not push the air sideways.",
+         "hi": "नहीं: सूरज हवा को बग़ल में नहीं धकेलता।"
+        },
+        {
+         "en": "No: the coast is far from most of this belt.",
+         "hi": "नहीं: यह पेटी किनारे से बहुत दूर तक फैली है।"
+        },
+        ""
        ]
       }
      ]
@@ -752,18 +810,23 @@
      "options": [
       {
        "id": "sun",
-       "en": "The Sun",
-       "hi": "सूर्य"
+       "en": "The Sun, which heats the water and lifts it",
+       "hi": "सूरज, जो पानी गर्म करके ऊपर उठाता है"
       },
       {
        "id": "wind",
-       "en": "The wind",
-       "hi": "हवा"
+       "en": "The wind, which blows the water into the air",
+       "hi": "हवा, जो पानी को हवा में उड़ा देती है"
       },
       {
        "id": "moon",
-       "en": "The Moon",
-       "hi": "चंद्रमा"
+       "en": "The Moon, which pulls the water each day",
+       "hi": "चाँद, जो रोज़ पानी को खींचता है"
+      },
+      {
+       "id": "salt",
+       "en": "The salt, which rises with the vapour",
+       "hi": "नमक, जो वाष्प के साथ ऊपर जाता है"
       }
      ],
      "answer": "sun"
@@ -830,32 +893,40 @@
        },
        "options": [
         {
-         "en": "Condensation",
-         "hi": "संघनन"
+         "en": "Evaporation, when the water warms up",
+         "hi": "वाष्पीकरण, जब पानी गर्म हो जाता है"
         },
         {
-         "en": "Evaporation",
-         "hi": "वाष्पीकरण"
+         "en": "Condensation, when the vapour cools down",
+         "hi": "संघनन, जब वाष्प ठंडी हो जाती है"
         },
         {
-         "en": "Infiltration",
-         "hi": "अंतःस्यंदन"
+         "en": "Infiltration, when the water sinks in the soil",
+         "hi": "अंतःस्यंदन, जब पानी मिट्टी में धँसता है"
+        },
+        {
+         "en": "Precipitation, when the drops start to fall",
+         "hi": "वर्षण, जब बूँदें गिरने लगती हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Rising vapour cools high up and condenses on tiny dust particles into droplets.",
-        "hi": "ऊपर उठती वाष्प ठंडी होकर धूल के कणों पर बूँदों में संघनित होती है।"
+        "en": "Vapour turns into droplets when it cools, and that step is condensation.",
+        "hi": "वाष्प ठंडी होकर बूँदें बनती है, और वही चरण संघनन है।"
        },
        "wrong": [
+        {
+         "en": "No: evaporation turns water into vapour, the other way round.",
+         "hi": "नहीं: वाष्पीकरण पानी को वाष्प बनाता है, उलटा।"
+        },
         "",
         {
-         "en": "Evaporation turns liquid water into vapour, the opposite.",
-         "hi": "वाष्पीकरण द्रव पानी को वाष्प बनाता है, उलटा।"
+         "en": "No: infiltration is water sinking into the ground.",
+         "hi": "नहीं: अंतःस्यंदन पानी का ज़मीन में धँसना है।"
         },
         {
-         "en": "Infiltration is rain soaking into the ground.",
-         "hi": "अंतःस्यंदन बारिश का ज़मीन में रिसना है।"
+         "en": "No: precipitation is the drops falling, after they have formed.",
+         "hi": "नहीं: वर्षण बूँदों का गिरना है, बनने के बाद।"
         }
        ]
       }
@@ -892,19 +963,24 @@
      },
      "options": [
       {
-       "id": "photo",
-       "en": "Plants take in CO₂ in photosynthesis",
-       "hi": "पौधे प्रकाश-संश्लेषण में CO₂ लेते हैं"
+       "id": "roots",
+       "en": "Plants take in CO₂ through their roots",
+       "hi": "पौधे अपनी जड़ों से CO₂ लेते हैं"
       },
       {
        "id": "breathe",
-       "en": "We breathe it in",
-       "hi": "हम इसे साँस में लेते हैं"
+       "en": "We breathe CO₂ out and the plant takes it",
+       "hi": "हम CO₂ छोड़ते हैं और पौधा उसे ले लेता है"
+      },
+      {
+       "id": "photo",
+       "en": "Plants take in CO₂ by photosynthesis",
+       "hi": "पौधे प्रकाश-संश्लेषण से CO₂ लेते हैं"
       },
       {
        "id": "rain",
-       "en": "Rain brings it",
-       "hi": "बारिश इसे लाती है"
+       "en": "Rain brings CO₂ down into the leaves",
+       "hi": "बारिश CO₂ लाकर पत्तों में डाल देती है"
       }
      ],
      "answer": "photo"
@@ -971,33 +1047,41 @@
        },
        "options": [
         {
-         "en": "Fewer trees take in CO₂, and burning or rotting wood releases it",
-         "hi": "कम पेड़ CO₂ लेते हैं, और जलती या सड़ती लकड़ी इसे छोड़ती है"
+         "en": "Trees make CO₂ only while they are alive",
+         "hi": "पेड़ CO₂ सिर्फ़ ज़िंदा रहते हुए बनाते हैं"
         },
         {
-         "en": "Trees make CO₂ only when alive",
-         "hi": "पेड़ केवल जीवित रहते CO₂ बनाते हैं"
+         "en": "Cutting trees makes no difference to CO₂",
+         "hi": "पेड़ काटने से CO₂ पर कोई फ़र्क़ नहीं पड़ता"
         },
         {
-         "en": "It does not change CO₂",
-         "hi": "इससे CO₂ नहीं बदलती"
+         "en": "Only the burning of coal raises the CO₂ in air",
+         "hi": "सिर्फ़ कोयला जलाने से हवा में CO₂ बढ़ती है"
+        },
+        {
+         "en": "Fewer trees take CO₂ in, cut wood gives it up",
+         "hi": "कम पेड़ CO₂ लेते हैं, कटी लकड़ी छोड़ती है"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "Forests remove CO₂ by photosynthesis and store carbon in wood.",
-        "hi": "जंगल प्रकाश-संश्लेषण से CO₂ हटाते हैं और लकड़ी में कार्बन जमा करते हैं।"
+        "en": "Trees are the biggest land users of carbon dioxide. Cut them and the taking-in stops, while the wood still rots or burns and gives carbon back.",
+        "hi": "पेड़ ज़मीन पर कार्बन डाइऑक्साइड के सबसे बड़े उपयोगकर्ता हैं। उन्हें काटो तो लेना रुक जाता है, और लकड़ी सड़कर या जलकर कार्बन लौटाती रहती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Living trees take in far more CO₂ than they give out.",
-         "hi": "जीवित पेड़ जितनी CO₂ छोड़ते हैं उससे कहीं अधिक लेते हैं।"
+         "en": "No: a living tree takes carbon in, it does not give it out overall.",
+         "hi": "नहीं: ज़िंदा पेड़ कार्बन लेता है, छोड़ता नहीं।"
         },
         {
-         "en": "Forests are a major store of carbon, so removing them matters.",
-         "hi": "जंगल कार्बन का बड़ा भंडार हैं, इसलिए इन्हें हटाने से फ़र्क़ पड़ता है।"
-        }
+         "en": "No: the wood and the soil both release carbon after cutting.",
+         "hi": "नहीं: कटाई के बाद लकड़ी और मिट्टी, दोनों कार्बन छोड़ते हैं।"
+        },
+        {
+         "en": "No: rotting wood also returns carbon.",
+         "hi": "नहीं: सड़ती लकड़ी भी कार्बन लौटाती है।"
+        },
+        ""
        ]
       }
      ]
@@ -1034,18 +1118,23 @@
      "options": [
       {
        "id": "bact",
-       "en": "Bacteria and lightning change it into nitrates in the soil",
-       "hi": "जीवाणु और बिजली इसे मिट्टी में नाइट्रेट बनाते हैं"
+       "en": "Bacteria and lightning turn it to nitrates",
+       "hi": "बैक्टीरिया और बिजली से नाइट्रेट बनते हैं"
       },
       {
        "id": "leaves",
-       "en": "Leaves breathe it in",
-       "hi": "पत्तियाँ इसे साँस में लेती हैं"
+       "en": "Leaves breathe the gas in from the air",
+       "hi": "पत्तियाँ हवा से गैस साँस में लेती हैं"
       },
       {
        "id": "water",
-       "en": "From pure water",
-       "hi": "शुद्ध पानी से"
+       "en": "Pure water carries it down into the soil",
+       "hi": "शुद्ध पानी उसे नीचे मिट्टी में ले जाता है"
+      },
+      {
+       "id": "rock",
+       "en": "It comes from the rocks lying under the field",
+       "hi": "वह खेत के नीचे की चट्टानों से आती है"
       }
      ],
      "answer": "bact"
@@ -1112,32 +1201,40 @@
        },
        "options": [
         {
-         "en": "Bacteria in its root nodules add nitrogen compounds to the soil",
-         "hi": "उसकी जड़ की गाँठों के जीवाणु मिट्टी में नाइट्रोजन यौगिक जोड़ते हैं"
+         "en": "Gram plants make the soil wetter for wheat",
+         "hi": "चने के पौधे मिट्टी को गेहूँ के लिए गीला करते हैं"
         },
         {
-         "en": "Gram plants make the soil wetter",
-         "hi": "चने के पौधे मिट्टी को अधिक गीला करते हैं"
+         "en": "Bacteria in its root nodules add nitrogen",
+         "hi": "जड़ की गाँठों के बैक्टीरिया नाइट्रोजन जोड़ते हैं"
         },
         {
-         "en": "Gram uses up all the weeds",
-         "hi": "चना सारी खरपतवार ख़त्म कर देता है"
+         "en": "Gram uses up all the weeds in the field",
+         "hi": "चना खेत की सारी खरपतवार ख़त्म कर देता है"
+        },
+        {
+         "en": "Gram roots loosen the soil and hold more air",
+         "hi": "चने की जड़ें मिट्टी ढीली करती हैं और हवा रोकती हैं"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Rhizobium in pulse roots fixes nitrogen, so less fertiliser is needed.",
-        "hi": "दलहनों की जड़ों में राइज़ोबियम नाइट्रोजन स्थिर करता है, इसलिए कम उर्वरक चाहिए।"
+        "en": "The nodules on gram roots hold bacteria that fix nitrogen gas into compounds the next crop can use.",
+        "hi": "चने की जड़ों की गाँठों में बैक्टीरिया नाइट्रोजन गैस को ऐसे यौगिकों में बदलते हैं जो अगली फ़सल काम ले सके।"
        },
        "wrong": [
+        {
+         "en": "No: wetter soil is not the reason gram helps wheat.",
+         "hi": "नहीं: गीली मिट्टी वजह नहीं है कि चना गेहूँ की मदद करे।"
+        },
         "",
         {
-         "en": "The benefit comes from fixed nitrogen, not from water.",
-         "hi": "फ़ायदा स्थिर नाइट्रोजन से है, पानी से नहीं।"
+         "en": "No: weeds are not what the nodules do.",
+         "hi": "नहीं: गाँठों का काम खरपतवार नहीं है।"
         },
         {
-         "en": "Gram does not remove weeds; it enriches the soil.",
-         "hi": "चना खरपतवार नहीं हटाता; वह मिट्टी को समृद्ध करता है।"
+         "en": "No: looser soil helps, but the nitrogen is the main gain.",
+         "hi": "नहीं: ढीली मिट्टी मदद करती है, पर मुख्य फ़ायदा नाइट्रोजन है।"
         }
        ]
       }
@@ -1174,19 +1271,24 @@
      },
      "options": [
       {
-       "id": "plants",
-       "en": "Green plants and algae, by photosynthesis",
-       "hi": "हरे पौधे और शैवाल, प्रकाश-संश्लेषण से"
-      },
-      {
        "id": "rain",
-       "en": "Rain",
-       "hi": "बारिश"
+       "en": "Rain falling on the ground and on the sea",
+       "hi": "ज़मीन और समुद्र पर पड़ने वाली बारिश"
       },
       {
        "id": "fire",
-       "en": "More fires",
-       "hi": "और आग"
+       "en": "More fires burning in the open air",
+       "hi": "खुली हवा में और ज़्यादा आग जलना"
+      },
+      {
+       "id": "plants",
+       "en": "Green plants and algae by photosynthesis",
+       "hi": "पौधे और शैवाल प्रकाश-संश्लेषण से"
+      },
+      {
+       "id": "rust",
+       "en": "Rusting of iron in the damp open air",
+       "hi": "नम खुली हवा में लोहे पर ज़ंग लगना"
       }
      ],
      "answer": "plants"
@@ -1253,33 +1355,41 @@
        },
        "options": [
         {
-         "en": "Tiny algae in the oceans as well as land plants",
+         "en": "Only the big trees growing in and near cities",
+         "hi": "सिर्फ़ शहरों में और आसपास उगे बड़े पेड़"
+        },
+        {
+         "en": "The Sun, which sends oxygen with its light",
+         "hi": "सूरज, जो अपनी रोशनी के साथ ऑक्सीजन भेजता है"
+        },
+        {
+         "en": "The sea water, which gives oxygen as it warms",
+         "hi": "समुद्र का पानी, जो गर्म होकर ऑक्सीजन देता है"
+        },
+        {
+         "en": "Tiny algae in the oceans and the land plants",
          "hi": "समुद्रों के सूक्ष्म शैवाल और ज़मीन के पौधे"
-        },
-        {
-         "en": "Only from big trees in cities",
-         "hi": "केवल शहरों के बड़े पेड़ों से"
-        },
-        {
-         "en": "From the Sun",
-         "hi": "सूर्य से"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
-        "en": "Ocean algae carry out a large share of the Earth's photosynthesis.",
-        "hi": "पृथ्वी के प्रकाश-संश्लेषण का बड़ा भाग समुद्री शैवाल करते हैं।"
+        "en": "Most of the oxygen comes from photosynthesis, and a large share of that is done by tiny ocean algae.",
+        "hi": "ज़्यादातर ऑक्सीजन प्रकाश-संश्लेषण से आती है, और उसका बड़ा हिस्सा समुद्र के सूक्ष्म शैवाल करते हैं।"
        },
        "wrong": [
-        "",
         {
-         "en": "City trees help, but most oxygen comes from forests and ocean algae.",
-         "hi": "शहर के पेड़ मदद करते हैं, पर अधिकतर ऑक्सीजन जंगलों और समुद्री शैवाल से आती है।"
+         "en": "No: land plants make a smaller share than the ocean algae.",
+         "hi": "नहीं: ज़मीन के पौधे समुद्री शैवाल से कम हिस्सा बनाते हैं।"
         },
         {
-         "en": "The Sun gives energy, not oxygen.",
-         "hi": "सूर्य ऊर्जा देता है, ऑक्सीजन नहीं।"
-        }
+         "en": "No: sunlight is energy, not oxygen.",
+         "hi": "नहीं: धूप ऊर्जा है, ऑक्सीजन नहीं।"
+        },
+        {
+         "en": "No: warming sea water holds less gas, it does not make oxygen.",
+         "hi": "नहीं: गर्म पानी गैस कम रोकता है, ऑक्सीजन बनाता नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -1318,19 +1428,6 @@
       },
       "choices": [
        {
-        "id": "all",
-        "text": {
-         "en": "The atmosphere, the soil and living things, all linked",
-         "hi": "वायुमंडल, मिट्टी और जीव, सब जुड़े हुए"
-        },
-        "next": "better",
-        "feedback": {
-         "en": "Yes. Burning adds smoke and CO₂ to the air, kills soil life and harms people's lungs.",
-         "hi": "हाँ। जलाने से हवा में धुआँ और CO₂ जुड़ती है, मिट्टी के जीव मरते हैं और लोगों के फेफड़ों को हानि होती है।"
-        },
-        "good": true
-       },
-       {
         "id": "air",
         "text": {
          "en": "Only the air",
@@ -1342,6 +1439,19 @@
          "hi": "पृथ्वी एक तंत्र की तरह काम करती है: जो हवा को हानि पहुँचाता है, वह मिट्टी और जीवन को भी।"
         },
         "good": false
+       },
+       {
+        "id": "all",
+        "text": {
+         "en": "The atmosphere, the soil and living things, all linked",
+         "hi": "वायुमंडल, मिट्टी और जीव, सब जुड़े हुए"
+        },
+        "next": "better",
+        "feedback": {
+         "en": "Yes. Burning adds smoke and CO₂ to the air, kills soil life and harms people's lungs.",
+         "hi": "हाँ। जलाने से हवा में धुआँ और CO₂ जुड़ती है, मिट्टी के जीव मरते हैं और लोगों के फेफड़ों को हानि होती है।"
+        },
+        "good": true
        }
       ]
      },
@@ -1388,19 +1498,6 @@
       },
       "choices": [
        {
-        "id": "act",
-        "text": {
-         "en": "Save electricity, plant native trees and walk or cycle to school",
-         "hi": "बिजली बचाना, देशी पेड़ लगाना और स्कूल पैदल या साइकिल से आना"
-        },
-        "next": "end",
-        "feedback": {
-         "en": "Yes. Small actions by many people reduce emissions and add carbon stores.",
-         "hi": "हाँ। बहुत लोगों के छोटे क़दम उत्सर्जन घटाते हैं और कार्बन भंडार बढ़ाते हैं।"
-        },
-        "good": true
-       },
-       {
         "id": "nothing",
         "text": {
          "en": "Nothing; one school cannot matter",
@@ -1412,6 +1509,19 @@
          "hi": "बहुत-से स्कूल मिलकर असली फ़र्क़ लाते हैं, और आदतें परिवारों तक फैलती हैं।"
         },
         "good": false
+       },
+       {
+        "id": "act",
+        "text": {
+         "en": "Save electricity, plant native trees and walk or cycle to school",
+         "hi": "बिजली बचाना, देशी पेड़ लगाना और स्कूल पैदल या साइकिल से आना"
+        },
+        "next": "end",
+        "feedback": {
+         "en": "Yes. Small actions by many people reduce emissions and add carbon stores.",
+         "hi": "हाँ। बहुत लोगों के छोटे क़दम उत्सर्जन घटाते हैं और कार्बन भंडार बढ़ाते हैं।"
+        },
+        "good": true
        }
       ]
      }
@@ -1427,13 +1537,18 @@
      "options": [
       {
        "id": "change",
-       "en": "They change too, because the parts are linked",
-       "hi": "वे भी बदलते हैं, क्योंकि भाग जुड़े हैं"
+       "en": "All of the other parts change along with it",
+       "hi": "बाक़ी सारे हिस्से उसके साथ ही बदलते हैं"
       },
       {
        "id": "same",
-       "en": "They stay the same",
-       "hi": "वे वैसे ही रहते हैं"
+       "en": "They stay the same, each part works alone",
+       "hi": "वे वैसे ही रहते हैं, हर हिस्सा अलग है"
+      },
+      {
+       "id": "next",
+       "en": "Only the part beside it changes, not the rest",
+       "hi": "सिर्फ़ पास वाला हिस्सा बदलता है, बाक़ी नहीं"
       }
      ],
      "answer": "change"
@@ -1464,32 +1579,40 @@
        },
        "options": [
         {
-         "en": "The atmosphere warms, the ice and sea (hydrosphere) change, and coasts and life are affected",
-         "hi": "वायुमंडल गर्म होता है, बर्फ़ और समुद्र (जलमंडल) बदलते हैं, और तट व जीवन प्रभावित होते हैं"
+         "en": "Only the hydrosphere changes, and nothing else does",
+         "hi": "सिर्फ़ जलमंडल बदलता है, और बाक़ी कुछ नहीं बदलता"
         },
         {
-         "en": "Only the hydrosphere",
-         "hi": "केवल जलमंडल"
+         "en": "The air warms, ice and sea change, the coast is hit",
+         "hi": "हवा गर्म, बर्फ़ और समुद्र बदलते, किनारा बदलता"
         },
         {
-         "en": "None; it is natural",
-         "hi": "कोई नहीं; यह प्राकृतिक है"
+         "en": "Only the atmosphere changes, and nothing else does",
+         "hi": "सिर्फ़ वायुमंडल बदलता है, और कुछ नहीं बदलता"
+        },
+        {
+         "en": "Nothing changes, because melting is natural",
+         "hi": "कुछ नहीं बदलता, क्योंकि पिघलना प्राकृतिक है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "A change in one sphere ripples through the others.",
-        "hi": "एक मंडल का बदलाव दूसरों में फैलता है।"
+        "en": "Warming air melts ice, the melt water raises the sea, and the coast and its life change with it.",
+        "hi": "गर्म हवा बर्फ़ पिघलाती है, पिघला पानी समुद्र बढ़ाता है, और किनारा व उसका जीवन उसके साथ बदलता है।"
        },
        "wrong": [
+        {
+         "en": "No: the air that warms the ice is part of the same change.",
+         "hi": "नहीं: बर्फ़ को गर्म करने वाली हवा उसी बदलाव का हिस्सा है।"
+        },
         "",
         {
-         "en": "The warming starts in the air and the effects reach land and life.",
-         "hi": "गर्मी हवा से शुरू होती है और असर ज़मीन और जीवन तक पहुँचता है।"
+         "en": "No: the sea and the coast change as well.",
+         "hi": "नहीं: समुद्र और किनारा भी बदलते हैं।"
         },
         {
-         "en": "Even natural changes link the spheres; today's fast melting is driven by human-made warming.",
-         "hi": "प्राकृतिक बदलाव भी मंडलों को जोड़ते हैं; आज का तेज़ पिघलना मानव-जनित गर्मी से है।"
+         "en": "No: a natural cause still moves every part of the system.",
+         "hi": "नहीं: प्राकृतिक वजह भी तंत्र के हर हिस्से को हिलाती है।"
         }
        ]
       }

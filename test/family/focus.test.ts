@@ -1,7 +1,15 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
+
+// These tests drive the path for a class with no NCERT book on disk, where the syllabus comes from the database only.
+// Class 9 now has its books in reader/content, so they are hidden here to keep that path covered.
+vi.mock('@/lib/contracts/reader-books', async (original) => {
+  const m = await original<typeof import('@/lib/contracts/reader-books')>();
+  const BOOKS = m.BOOKS.filter((b) => b.classLevel !== 9);
+  return { ...m, BOOKS, bookFor: (q: Parameters<typeof m.bookFor>[0], books: readonly import('@/lib/contracts/reader-books').Book[] = BOOKS) => m.bookFor(q, books) };
+});
 
 // M2b-1 (C305): the Focus Lock's server, on the real schema through the real routes and pool. Two families, A and B.
 //   1. The focus_lock module is off until Control switches it on.

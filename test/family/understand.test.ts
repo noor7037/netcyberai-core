@@ -4,6 +4,14 @@ import { NextRequest } from 'next/server';
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
 import { calc, checkBlock, completeResponse, parseBlockLine, plain, allowedSource, type Block } from '@/lib/family/blocks';
 
+// These tests drive the path for a class with no NCERT book on disk, where the syllabus comes from the database only.
+// Class 9 now has its books in reader/content, so they are hidden here to keep that path covered.
+vi.mock('@/lib/contracts/reader-books', async (original) => {
+  const m = await original<typeof import('@/lib/contracts/reader-books')>();
+  const BOOKS = m.BOOKS.filter((b) => b.classLevel !== 9);
+  return { ...m, BOOKS, bookFor: (q: Parameters<typeof m.bookFor>[0], books: readonly import('@/lib/contracts/reader-books').Book[] = BOOKS) => m.bookFor(q, books) };
+});
+
 // M1-5 (C251): Understand. The blocks are data checked against their shapes (script in every field is taken out,
 // arithmetic is recomputed, links come from the allowlist); answers never reach the phone; a topic's complete response
 // is kept in the shared library and served from it next time; a typed question is never kept; the request carries no

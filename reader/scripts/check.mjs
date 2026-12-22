@@ -292,12 +292,15 @@ for (const file of files) {
   // Hindi label may be the English term alone ("half (1/2)") and the BARE_EN rule does not apply.
   const D1 = ch.class >= 4 && ch.class <= 8;
   const latinLabel = (hi) => D1 && hi.trim().split(/\s+/).length <= 4;
+  // In an English chapter an answer option can be the English text itself (a sentence, a tense, a word), which a
+  // Hindi translation would give away, so an option whose Hindi repeats its English exactly is allowed there.
+  const englishOption = (x, where) => ch.subject_id === 'english' && /\.options\[\d+\]$/.test(where) && x.hi.trim() === x.en.trim();
   const T = (x, where, opt) => {
     if (x == null) { if (!opt) bad(`${where}: missing text`); return; }
     if (typeof x !== 'object' || typeof x.en !== 'string' || typeof x.hi !== 'string') return bad(`${where}: must be {en, hi}`);
     if (!x.en.trim()) bad(`${where}: empty English`);
     if (!x.hi.trim()) bad(`${where}: empty Hindi`);
-    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en)) && !latinLabel(x.hi)) bad(`${where}: Hindi has no Devanagari`);
+    else if (!DEV.test(x.hi) && !(x.hi.trim() === x.en.trim() && formulaOnly(x.en)) && !latinLabel(x.hi) && !englishOption(x, where)) bad(`${where}: Hindi has no Devanagari`);
   };
   const TA = (a, where, min = 1) => { if (!Array.isArray(a) || a.length < min) return bad(`${where}: needs at least ${min}`); a.forEach((x, i) => T(x, `${where}[${i}]`)); };
   const img = (name, where) => {

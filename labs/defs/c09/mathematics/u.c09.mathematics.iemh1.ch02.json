@@ -8,13 +8,16 @@
   {
    "n": "2.1",
    "title": "Introduction: quantities that change together",
-   "labs": [],
-   "why_no_lab": "A short opening story; the labs on patterns and lines that follow teach the idea by doing."
+   "labs": [
+    "c09-mathematics-iemh1-ch02-terms"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "2.2",
    "title": "Linear polynomials: the form ax + b",
    "labs": [
+    "c09-mathematics-iemh1-ch02-linear-rule",
     "c09-mathematics-iemh1-ch02-linear-sort"
    ],
    "why_no_lab": null
@@ -53,6 +56,373 @@
   }
  ],
  "labs": [
+  {
+   "id": "c09-mathematics-iemh1-ch02-terms",
+   "topic": "2.1",
+   "template": "sort",
+   "title": {
+    "en": "Coefficient, letter-number or constant?",
+    "hi": "गुणांक, अक्षर-संख्या या अचर?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "coef",
+      "label": {
+       "en": "Coefficient",
+       "hi": "गुणांक"
+      }
+     },
+     {
+      "id": "var",
+      "label": {
+       "en": "Letter-number",
+       "hi": "अक्षर-संख्या"
+      }
+     },
+     {
+      "id": "const",
+      "label": {
+       "en": "Constant term",
+       "hi": "अचर पद"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a",
+      "text": {
+       "en": "4 in 4x + 5y + 3",
+       "hi": "4x + 5y + 3 में 4"
+      },
+      "bin": "coef",
+      "why": {
+       "en": "4 multiplies x, so it is the coefficient of x.",
+       "hi": "4 से x का गुणा हो रहा है, इसलिए यह x का गुणांक है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "x in 4x + 5y + 3",
+       "hi": "4x + 5y + 3 में x"
+      },
+      "bin": "var",
+      "why": {
+       "en": "x stands for a number that can change.",
+       "hi": "x उस संख्या के लिए है जो बदल सकती है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "3 in 4x + 5y + 3",
+       "hi": "4x + 5y + 3 में 3"
+      },
+      "bin": "const",
+      "why": {
+       "en": "3 has no letter-number with it, so it stays the same.",
+       "hi": "3 के साथ कोई अक्षर-संख्या नहीं है, इसलिए यह नहीं बदलता।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "−2 in 7 − 2y",
+       "hi": "7 − 2y में −2"
+      },
+      "bin": "coef",
+      "why": {
+       "en": "−2 multiplies y; the sign belongs to the coefficient.",
+       "hi": "−2 से y का गुणा हो रहा है; चिह्न गुणांक का हिस्सा है।"
+      }
+     },
+     {
+      "id": "e",
+      "text": {
+       "en": "y in 7 − 2y",
+       "hi": "7 − 2y में y"
+      },
+      "bin": "var",
+      "why": {
+       "en": "y is the letter-number in the term −2y.",
+       "hi": "पद −2y में y अक्षर-संख्या है।"
+      }
+     },
+     {
+      "id": "f",
+      "text": {
+       "en": "7 in 7 − 2y",
+       "hi": "7 − 2y में 7"
+      },
+      "bin": "const",
+      "why": {
+       "en": "7 is a bare number, the constant term.",
+       "hi": "7 अकेली संख्या है, यही अचर पद है।"
+      }
+     },
+     {
+      "id": "g",
+      "text": {
+       "en": "5 in 5t",
+       "hi": "5t में 5"
+      },
+      "bin": "coef",
+      "why": {
+       "en": "5 multiplies t.",
+       "hi": "5 से t का गुणा हो रहा है।"
+      }
+     },
+     {
+      "id": "h",
+      "text": {
+       "en": "t in 5t",
+       "hi": "5t में t"
+      },
+      "bin": "var",
+      "why": {
+       "en": "t is the letter-number; 5t has no constant term.",
+       "hi": "t अक्षर-संख्या है; 5t में कोई अचर पद नहीं है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:a",
+     "expect": "correct:a",
+     "say": {
+      "en": "Tap the card 4 in 4x + 5y + 3, then tap the group it belongs to.",
+      "hi": "कार्ड 4x + 5y + 3 में 4 छुओ, फिर उसका समूह छुओ।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "In 7 − 2y, is the coefficient of y 2 or −2?",
+      "hi": "7 − 2y में y का गुणांक 2 है या −2?"
+     },
+     "options": [
+      {
+       "id": "neg",
+       "en": "−2",
+       "hi": "−2 (ऋण दो)"
+      },
+      {
+       "id": "pos",
+       "en": "2",
+       "hi": "2 (दो)"
+      }
+     ],
+     "answer": "neg"
+    },
+    {
+     "kind": "do",
+     "target": "card:d",
+     "expect": "correct:d",
+     "say": {
+      "en": "Place the card −2 in 7 − 2y.",
+      "hi": "कार्ड 7 − 2y में −2 रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Sort the rest and tap Check.",
+      "hi": "बाक़ी कार्ड छाँटो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An expression is made of terms joined by + or −. In a term like 4x, the number 4 is the coefficient and x is the letter-number. A term with no letter-number, like 3, is the constant term.",
+      "hi": "व्यंजक + या − से जुड़े पदों से बनता है। 4x जैसे पद में 4 गुणांक है और x अक्षर-संख्या। जिस पद में कोई अक्षर-संख्या न हो, जैसे 3, वह अचर पद है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "In 9 − 6m, what is the constant term?",
+        "hi": "9 − 6m में अचर पद क्या है?"
+       },
+       "options": [
+        "9",
+        "−6",
+        "m"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "9 has no letter-number with it.",
+        "hi": "9 के साथ कोई अक्षर-संख्या नहीं है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "−6 is the coefficient of m.",
+         "hi": "−6, m का गुणांक है।"
+        },
+        {
+         "en": "m is the letter-number.",
+         "hi": "m अक्षर-संख्या है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write an expression for the cost of p pens at ₹12 each and a ₹20 notebook. Name its coefficient and its constant term.",
+      "hi": "₹12 प्रति कलम के हिसाब से p कलम और ₹20 की कॉपी के दाम का व्यंजक लिखो। उसका गुणांक और अचर पद बताओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-mathematics-iemh1-ch02-linear-rule",
+   "topic": "2.2",
+   "template": "grapher",
+   "title": {
+    "en": "Set a and b in ax + b",
+    "hi": "ax + b में a और b तय करो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "mode": "line",
+    "expr": "a*x + b",
+    "params": {
+     "a": [
+      -3,
+      3,
+      2,
+      0.5
+     ],
+     "b": [
+      -4,
+      6,
+      1,
+      1
+     ]
+    }
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "slider:x",
+     "expect": "changed",
+     "say": {
+      "en": "Move the x slider and read the value of 2x + 1 for each x.",
+      "hi": "x स्लाइडर खिसकाओ और हर x के लिए 2x + 1 का मान पढ़ो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "If b goes up by 3, what happens to every value of ax + b?",
+      "hi": "अगर b 3 बढ़ जाए, तो ax + b के हर मान का क्या होगा?"
+     },
+     "options": [
+      {
+       "id": "up3",
+       "en": "Each goes up by 3",
+       "hi": "हर मान 3 बढ़ेगा"
+      },
+      {
+       "id": "times3",
+       "en": "Each is multiplied by 3",
+       "hi": "हर मान 3 गुना होगा"
+      },
+      {
+       "id": "same",
+       "en": "Nothing changes",
+       "hi": "कुछ नहीं बदलेगा"
+      }
+     ],
+     "answer": "up3"
+    },
+    {
+     "kind": "do",
+     "target": "slider:b",
+     "expect": "changed",
+     "say": {
+      "en": "Change b and watch the whole line move up or down.",
+      "hi": "b बदलो और देखो पूरी रेखा ऊपर या नीचे खिसकती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slider:a",
+     "expect": "changed",
+     "say": {
+      "en": "Now change a and watch the line tilt.",
+      "hi": "अब a बदलो और देखो रेखा झुकती है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "answer",
+     "expect": "answered:right",
+     "say": {
+      "en": "Answer the question about the line.",
+      "hi": "रेखा के बारे में प्रश्न का उत्तर दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A linear polynomial ax + b gives one value for each x. b is the value when x = 0, so changing b shifts every value by the same amount. a is how much the value changes when x goes up by 1, so changing a tilts the line.",
+      "hi": "रैखिक बहुपद ax + b हर x के लिए एक मान देता है। b वह मान है जब x = 0 हो, इसलिए b बदलने से हर मान बराबर खिसकता है। a बताता है कि x के 1 बढ़ने पर मान कितना बदलता है, इसलिए a बदलने से रेखा झुकती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "For 3x − 2, what is the value when x = 4?",
+        "hi": "3x − 2 में x = 4 हो तो मान क्या है?"
+       },
+       "options": [
+        "10",
+        "14",
+        "5"
+       ],
+       "answer": 0,
+       "why": {
+        "en": "3 × 4 − 2 = 12 − 2 = 10.",
+        "hi": "3 × 4 − 2 = 12 − 2 = 10।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "That adds 2 instead of taking it away.",
+         "hi": "इसमें 2 घटाने के बजाय जोड़ दिया।"
+        },
+        {
+         "en": "That adds 4 and 3 and takes away 2; x must be multiplied by 3.",
+         "hi": "इसमें 4 और 3 जोड़कर 2 घटाया; x को 3 से गुणा करना है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Find a and b so that the line passes through (0, 3) and (1, 5).",
+      "hi": "ऐसे a और b खोजो कि रेखा (0, 3) और (1, 5) से होकर जाए।"
+     }
+    }
+   ]
+  },
   {
    "id": "c09-mathematics-iemh1-ch02-linear-sort",
    "topic": "2.2",

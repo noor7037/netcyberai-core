@@ -41,8 +41,9 @@
   {
    "n": "2.3",
    "title": "The cell interior: organelles working together",
-   "labs": [],
-   "why_no_lab": "Organelles like mitochondria are too small for a school microscope; the 3D cut-away cell image and the reader teach them better."
+   "labs": [
+    "c09-science-iesc1-ch02-organelles"
+   ]
   },
   {
    "n": "2.3.1",
@@ -120,19 +121,24 @@
      },
      "options": [
       {
+       "id": "brown",
+       "en": "Colour the whole cell an even brown",
+       "hi": "पूरी कोशिका को एक जैसा भूरा कर देगी"
+      },
+      {
        "id": "show",
-       "en": "Make the nucleus and the wall stand out",
-       "hi": "केंद्रक और दीवार को उभार देगी"
+       "en": "Make the nucleus and wall stand out",
+       "hi": "केंद्रक और दीवार को गहरा दिखाएगी"
       },
       {
-       "id": "kill",
-       "en": "Make the cells vanish",
-       "hi": "कोशिकाओं को ग़ायब कर देगी"
+       "id": "clear",
+       "en": "Leave the cell as clear as before",
+       "hi": "कोशिका को वैसा ही साफ़ छोड़ देगी"
       },
       {
-       "id": "none",
-       "en": "Change nothing",
-       "hi": "कुछ नहीं बदलेगी"
+       "id": "wash",
+       "en": "Wash all the colour out of the cell",
+       "hi": "कोशिका का सारा रंग बाहर निकाल देगी"
       }
      ],
      "answer": "show"
@@ -190,33 +196,41 @@
        },
        "options": [
         {
-         "en": "To make the cell parts easier to see",
+         "en": "To keep the cells from drying out",
+         "hi": "कोशिकाओं को सूखने से बचाने के लिए"
+        },
+        {
+         "en": "To feed the cells on the slide",
+         "hi": "स्लाइड पर कोशिकाओं को भोजन देने के लिए"
+        },
+        {
+         "en": "To make the cells on the slide grow",
+         "hi": "स्लाइड पर कोशिकाओं को बढ़ाने के लिए"
+        },
+        {
+         "en": "To see the cell parts more easily",
          "hi": "कोशिका के भाग आसानी से देखने के लिए"
-        },
-        {
-         "en": "To make the cells grow",
-         "hi": "कोशिकाओं को बढ़ाने के लिए"
-        },
-        {
-         "en": "To feed the cells",
-         "hi": "कोशिकाओं को भोजन देने के लिए"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "Stains colour some parts more than others, so the nucleus stands out.",
         "hi": "रंग कुछ भागों को दूसरों से अधिक रंगते हैं, इसलिए केंद्रक उभर आता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "A stain colours parts that are already there; it does not make cells grow.",
-         "hi": "रंग पहले से मौजूद भागों को रंगता है; यह कोशिकाएँ नहीं बढ़ाता।"
+         "en": "Dry cells look crumpled; iodine does not seal the slide.",
+         "hi": "सूखी कोशिकाएँ सिकुड़ी दिखती हैं; आयोडीन स्लाइड को बंद नहीं करता।"
         },
         {
          "en": "Iodine is not food for cells; it only stains them.",
          "hi": "आयोडीन कोशिकाओं का भोजन नहीं है; यह केवल उन्हें रंगता है।"
-        }
+        },
+        {
+         "en": "A stain colours parts that are already there; it does not make cells grow.",
+         "hi": "रंग पहले से मौजूद भागों को रंगता है; यह कोशिकाएँ नहीं बढ़ाता।"
+        },
+        ""
        ]
       },
       {
@@ -226,29 +240,29 @@
        },
        "options": [
         {
-         "en": "The lens is dirty",
-         "hi": "लेंस गंदा है"
+         "en": "More magnification shows a smaller area",
+         "hi": "अधिक आवर्धन में क्षेत्र छोटा है"
         },
         {
-         "en": "More magnification shows a smaller area, but bigger",
-         "hi": "अधिक आवर्धन छोटा क्षेत्र दिखाता है, पर बड़ा करके"
+         "en": "The lens is dirty and hides the edges",
+         "hi": "लेंस पर धूल है, चित्र धुँधला है"
         },
         {
-         "en": "The cells moved away",
-         "hi": "कोशिकाएँ दूर चली गईं"
+         "en": "The cells drift out of the field of view",
+         "hi": "कोशिकाएँ दृश्य से बाहर खिसक जाती हैं"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
         "en": "Zooming in spreads a smaller part of the slide over the whole view.",
         "hi": "ज़ूम करने पर स्लाइड का छोटा भाग पूरे दृश्य में फैल जाता है।"
        },
        "wrong": [
+        "",
         {
          "en": "A dirty lens blurs the picture; it does not shrink the area you see.",
          "hi": "गंदा लेंस चित्र धुंधला करता है; दिखने वाला क्षेत्र छोटा नहीं करता।"
         },
-        "",
         {
          "en": "Onion peel cells are fixed in place; they cannot move.",
          "hi": "प्याज़ की झिल्ली की कोशिकाएँ अपनी जगह स्थिर हैं; वे हिल नहीं सकतीं।"
@@ -306,19 +320,19 @@
      },
      "options": [
       {
+       "id": "every",
+       "en": "Every skin cell on the surface",
+       "hi": "सतह की हर एक त्वचा कोशिका"
+      },
+      {
+       "id": "deep",
+       "en": "Only the cells deep inside the leaf",
+       "hi": "केवल पत्ती के भीतर की कोशिकाएँ"
+      },
+      {
        "id": "guard",
-       "en": "The pairs of bean-shaped cells around the pores",
-       "hi": "छिद्रों के चारों ओर सेम जैसी कोशिकाओं के जोड़े"
-      },
-      {
-       "id": "all",
-       "en": "Every skin cell",
-       "hi": "हर त्वचा कोशिका"
-      },
-      {
-       "id": "none",
-       "en": "None of them",
-       "hi": "इनमें से कोई नहीं"
+       "en": "Only the bean-shaped guard cells",
+       "hi": "केवल सेम जैसी रक्षक कोशिकाएँ"
       }
      ],
      "answer": "guard"
@@ -376,29 +390,29 @@
        },
        "options": [
         {
-         "en": "To store water",
-         "hi": "पानी जमा करना"
-        },
-        {
          "en": "To make food using sunlight",
-         "hi": "धूप से भोजन बनाना"
+         "hi": "सूर्य के प्रकाश से भोजन बनाना"
         },
         {
-         "en": "To control the cell",
-         "hi": "कोशिका को नियंत्रित करना"
+         "en": "To store water for the cell",
+         "hi": "कोशिका के लिए पानी संचित करना"
+        },
+        {
+         "en": "To control what the cell does",
+         "hi": "कोशिका का काम नियंत्रित करना"
         }
        ],
-       "answer": 1,
+       "answer": 0,
        "why": {
         "en": "Chloroplasts hold chlorophyll and carry out photosynthesis.",
         "hi": "हरितलवक में पर्णहरित होता है और वे प्रकाश-संश्लेषण करते हैं।"
        },
        "wrong": [
+        "",
         {
          "en": "Water is stored mainly in the vacuole, not in chloroplasts.",
          "hi": "पानी मुख्यतः रिक्तिका में जमा होता है, हरितलवक में नहीं।"
         },
-        "",
         {
          "en": "Control is the job of the nucleus.",
          "hi": "नियंत्रण केंद्रक का काम है।"
@@ -456,19 +470,24 @@
      },
      "options": [
       {
-       "id": "thin",
-       "en": "A thin, soft membrane only",
-       "hi": "केवल एक पतली, लचीली झिल्ली"
-      },
-      {
        "id": "wall",
-       "en": "A thick wall like the onion",
-       "hi": "प्याज़ जैसी मोटी दीवार"
+       "en": "A thick wall like the onion peel",
+       "hi": "प्याज़ की झिल्ली जैसी मोटी दीवार"
       },
       {
-       "id": "nothing",
-       "en": "No edge at all",
-       "hi": "कोई किनारा नहीं"
+       "id": "shell",
+       "en": "A hard shell made of cellulose",
+       "hi": "सेलुलोज़ का बना हुआ मोटा खोल"
+      },
+      {
+       "id": "none",
+       "en": "No clear edge round the cell",
+       "hi": "कोशिका के चारों ओर कोई किनारा नहीं"
+      },
+      {
+       "id": "thin",
+       "en": "A thin, flexible membrane only",
+       "hi": "सिर्फ़ एक पतली और लचीली झिल्ली"
       }
      ],
      "answer": "thin"
@@ -508,19 +527,23 @@
        },
        "options": [
         {
-         "en": "Cell wall",
-         "hi": "कोशिका भित्ति"
+         "en": "A wall of cellulose",
+         "hi": "सेलुलोज़ की भित्ति"
         },
         {
-         "en": "Chloroplast",
-         "hi": "हरितलवक"
+         "en": "A thin cell membrane",
+         "hi": "पतली कोशिका झिल्ली"
         },
         {
-         "en": "Cell membrane",
-         "hi": "कोशिका झिल्ली"
+         "en": "Green chloroplasts",
+         "hi": "हरे रंग के हरितलवक"
+        },
+        {
+         "en": "A large central vacuole",
+         "hi": "बड़ी केंद्रीय रिक्तिका"
         }
        ],
-       "answer": 2,
+       "answer": 1,
        "why": {
         "en": "The membrane is the universal boundary of all cells.",
         "hi": "झिल्ली सभी कोशिकाओं की सार्वभौमिक सीमा है।"
@@ -530,11 +553,15 @@
          "en": "Animal cells such as cheek cells have no wall.",
          "hi": "गाल जैसी जंतु कोशिकाओं में भित्ति नहीं होती।"
         },
+        "",
         {
          "en": "Only some plant cells have chloroplasts.",
          "hi": "केवल कुछ पादप कोशिकाओं में हरितलवक होते हैं।"
         },
-        ""
+        {
+         "en": "Not every cell has a large vacuole; many animal cells have small ones.",
+         "hi": "हर कोशिका में बड़ी रिक्तिका नहीं होती; कई जंतु कोशिकाओं में छोटी रिक्तिकाएँ होती हैं।"
+        }
        ]
       },
       {
@@ -544,32 +571,40 @@
        },
        "options": [
         {
-         "en": "It lets some substances pass and stops others",
-         "hi": "यह कुछ पदार्थों को जाने देती है और कुछ को रोकती है"
+         "en": "It lets every substance pass freely",
+         "hi": "यह हर पदार्थ को आसानी से जाने देती है"
         },
         {
-         "en": "It lets nothing pass",
-         "hi": "यह कुछ भी नहीं जाने देती"
+         "en": "It lets nothing through at all",
+         "hi": "यह किसी पदार्थ को पार नहीं जाने देती"
         },
         {
-         "en": "It lets everything pass",
-         "hi": "यह सब कुछ जाने देती है"
+         "en": "It lets some through, blocks others",
+         "hi": "यह कुछ जाने देती है, कुछ रोकती है"
+        },
+        {
+         "en": "It lets only water pass through",
+         "hi": "यह केवल पानी को पार जाने देती है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "The membrane chooses what goes in and out, like a careful gatekeeper.",
         "hi": "झिल्ली एक सावधान द्वारपाल की तरह चुनती है कि क्या आए और क्या जाए।"
        },
        "wrong": [
-        "",
+        {
+         "en": "Then harmful substances would enter freely and useful ones would leak out.",
+         "hi": "तब हानिकारक पदार्थ आसानी से आ जाते और उपयोगी बाहर निकल जाते।"
+        },
         {
          "en": "Then the cell could not take in food or oxygen.",
          "hi": "तब कोशिका भोजन या ऑक्सीजन नहीं ले पाती।"
         },
+        "",
         {
-         "en": "Then harmful substances would enter freely and useful ones would leak out.",
-         "hi": "तब हानिकारक पदार्थ आसानी से आ जाते और उपयोगी बाहर निकल जाते।"
+         "en": "Water passes, but so do salts, sugars and gases; the membrane chooses between them.",
+         "hi": "पानी तो जाता है, पर लवण, शर्करा और गैसें भी जाती हैं; झिल्ली इनमें चुनाव करती है।"
         }
        ]
       }
@@ -609,18 +644,18 @@
      "options": [
       {
        "id": "warm",
-       "en": "In the warm water",
-       "hi": "गर्म पानी में"
+       "en": "Faster in the warm water",
+       "hi": "गर्म पानी में जल्दी"
       },
       {
        "id": "cold",
-       "en": "In the cold water",
-       "hi": "ठंडे पानी में"
+       "en": "Faster in the cold water",
+       "hi": "ठंडे पानी में जल्दी"
       },
       {
        "id": "same",
-       "en": "At the same speed",
-       "hi": "एक जैसी चाल से"
+       "en": "Equally fast in both",
+       "hi": "दोनों में एक जैसी चाल"
       }
      ],
      "answer": "warm"
@@ -651,29 +686,29 @@
        },
        "options": [
         {
-         "en": "It loses water and becomes soft and smaller",
-         "hi": "वह पानी खोकर नरम और छोटा हो जाता है"
+         "en": "It swells as water enters",
+         "hi": "पानी भीतर आने पर वह फूल जाता है"
         },
         {
-         "en": "It swells up",
-         "hi": "वह फूल जाता है"
+         "en": "It shrinks as water leaves",
+         "hi": "पानी निकलने से वह सिकुड़ जाता है"
         },
         {
-         "en": "Nothing changes",
-         "hi": "कुछ नहीं बदलता"
+         "en": "It stays exactly the same size",
+         "hi": "वह बिलकुल पहले जैसा ही रह जाता है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Water moves by osmosis out of the potato cells into the saltier water, so the cube shrinks.",
         "hi": "पानी परासरण से आलू की कोशिकाओं से बाहर अधिक नमकीन पानी में जाता है, इसलिए टुकड़ा सिकुड़ जाता है।"
        },
        "wrong": [
-        "",
         {
          "en": "Swelling happens in plain water, where water moves into the cells.",
          "hi": "फूलना सादे पानी में होता है, जहाँ पानी कोशिकाओं में जाता है।"
         },
+        "",
         {
          "en": "Water does move: from the cells, where there is more water, to the salty side.",
          "hi": "पानी चलता है: कोशिकाओं से, जहाँ पानी अधिक है, नमकीन ओर की तरफ़।"
@@ -731,19 +766,19 @@
      },
      "options": [
       {
-       "id": "dividing",
-       "en": "Many cells in the middle of dividing",
-       "hi": "बहुत-सी कोशिकाएँ जो विभाजित हो रही हैं"
-      },
-      {
        "id": "dead",
-       "en": "Only dead cells",
-       "hi": "केवल मृत कोशिकाएँ"
+       "en": "Only dead, dry and empty cells",
+       "hi": "केवल मरी, सूखी, खाली कोशिकाएँ"
       },
       {
-       "id": "empty",
-       "en": "No cells at all",
-       "hi": "कोई कोशिका नहीं"
+       "id": "grown",
+       "en": "Only cells that have stopped growing",
+       "hi": "केवल वे कोशिकाएँ जो बढ़ना रुक गई हैं"
+      },
+      {
+       "id": "dividing",
+       "en": "Many cells caught mid-division",
+       "hi": "बहुत-सी कोशिकाएँ विभाजन के बीच"
       }
      ],
      "answer": "dividing"
@@ -837,19 +872,19 @@
        },
        "options": [
         {
-         "en": "So it can be bigger",
-         "hi": "ताकि वह बड़ी हो सके"
+         "en": "Because a bigger cell needs many more of them",
+         "hi": "क्योंकि बड़ी कोशिका को उनकी बहुत ज़्यादा ज़रूरत होती है"
         },
         {
-         "en": "Because chromosomes carry the instructions the cell needs to work",
-         "hi": "क्योंकि गुणसूत्र वे निर्देश रखते हैं जिनसे कोशिका काम करती है"
+         "en": "Because they give the cell its energy",
+         "hi": "क्योंकि वे कोशिका को चलाने की ऊर्जा देते हैं"
         },
         {
-         "en": "It does not need them",
-         "hi": "उसे इनकी ज़रूरत नहीं"
+         "en": "Because they hold the cell's instructions",
+         "hi": "क्योंकि उनमें कोशिका के सारे निर्देश रहते हैं"
         }
        ],
-       "answer": 1,
+       "answer": 2,
        "why": {
         "en": "Chromosomes carry the genetic information that controls the cell.",
         "hi": "गुणसूत्र वह आनुवंशिक जानकारी रखते हैं जो कोशिका को नियंत्रित करती है।"
@@ -859,11 +894,11 @@
          "en": "Size comes from growth, not from the number of chromosomes.",
          "hi": "आकार वृद्धि से आता है, गुणसूत्रों की संख्या से नहीं।"
         },
-        "",
         {
-         "en": "Without its chromosomes a cell could not control its work or divide again.",
-         "hi": "गुणसूत्रों के बिना कोशिका न अपना काम नियंत्रित कर सकती है, न फिर विभाजित हो सकती है।"
-        }
+         "en": "Energy comes from mitochondria, not from chromosomes.",
+         "hi": "ऊर्जा माइटोकॉन्ड्रिया से आती है, गुणसूत्रों से नहीं।"
+        },
+        ""
        ]
       }
      ]
@@ -873,6 +908,271 @@
      "say": {
       "en": "Explore: find prophase and telophase too. Pan across the slide: are dividing cells near the very tip or far from it?",
       "hi": "आज़माओ: पूर्वावस्था और अंत्यावस्था भी ढूँढो। स्लाइड पर इधर-उधर जाओ: विभाजित कोशिकाएँ बिल्कुल सिरे के पास हैं या दूर?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-science-iesc1-ch02-organelles",
+   "topic": "2.3",
+   "template": "match",
+   "title": {
+    "en": "Match each cell part to its job",
+    "hi": "हर कोशिका अंग को उसका काम मिलाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "style": "lines",
+    "pairs": [
+     {
+      "id": "nucleus",
+      "left": {
+       "en": "Nucleus",
+       "hi": "केंद्रक"
+      },
+      "right": {
+       "en": "Controls what the cell does and holds the DNA",
+       "hi": "कोशिका के काम नियंत्रित करता है और DNA रखता है"
+      },
+      "why": {
+       "en": "The nucleus directs every activity of the cell, and the DNA inside it carries the instructions.",
+       "hi": "केंद्रक कोशिका की हर क्रिया चलाता है, और उसके अंदर का DNA निर्देश रखता है।"
+      }
+     },
+     {
+      "id": "mito",
+      "left": {
+       "en": "Mitochondrion",
+       "hi": "माइटोकॉन्ड्रिया"
+      },
+      "right": {
+       "en": "Releases energy from food",
+       "hi": "भोजन से ऊर्जा निकालता है"
+      },
+      "why": {
+       "en": "Food is broken down here and the energy released is stored for the cell to use.",
+       "hi": "यहाँ भोजन टूटता है और निकली ऊर्जा कोशिका के इस्तेमाल के लिए सँभाल ली जाती है।"
+      }
+     },
+     {
+      "id": "plastid",
+      "left": {
+       "en": "Plastid",
+       "hi": "लवक"
+      },
+      "right": {
+       "en": "Makes food using sunlight",
+       "hi": "सूर्य के प्रकाश से भोजन बनाता है"
+      },
+      "why": {
+       "en": "Green plastids, the chloroplasts, trap sunlight and make food. Only plant cells have them.",
+       "hi": "हरे लवक, यानी हरितलवक, सूर्य का प्रकाश पकड़कर भोजन बनाते हैं। ये सिर्फ़ पौधों की कोशिकाओं में होते हैं।"
+      }
+     },
+     {
+      "id": "vacuole",
+      "left": {
+       "en": "Vacuole",
+       "hi": "रिक्तिका"
+      },
+      "right": {
+       "en": "Stores water and sap and keeps the cell firm",
+       "hi": "पानी और रस रखती है और कोशिका को फूला रखती है"
+      },
+      "why": {
+       "en": "A full vacuole presses outward and keeps the cell firm; plant cells have one large vacuole.",
+       "hi": "भरी रिक्तिका बाहर की ओर दबाव डालती है और कोशिका को फूला रखती है; पौधों की कोशिका में एक बड़ी रिक्तिका होती है।"
+      }
+     },
+     {
+      "id": "er",
+      "left": {
+       "en": "Endoplasmic reticulum",
+       "hi": "अंतर्द्रव्यी जालिका"
+      },
+      "right": {
+       "en": "Carries materials from one part of the cell to another",
+       "hi": "पदार्थों को कोशिका के एक भाग से दूसरे तक पहुँचाती है"
+      },
+      "why": {
+       "en": "It is a network of tubes that works as the cell’s transport system.",
+       "hi": "यह नलियों का जाल है जो कोशिका में ढुलाई का काम करता है।"
+      }
+     },
+     {
+      "id": "golgi",
+      "left": {
+       "en": "Golgi apparatus",
+       "hi": "गॉल्जी उपकरण"
+      },
+      "right": {
+       "en": "Packs and sends out what the cell makes",
+       "hi": "कोशिका जो बनाती है उसे पैक करके बाहर भेजता है"
+      },
+      "why": {
+       "en": "Proteins made in the cell are packed here and sent where they are needed.",
+       "hi": "कोशिका में बने प्रोटीन यहाँ पैक होकर वहाँ भेजे जाते हैं जहाँ उनकी ज़रूरत होती है।"
+      }
+     },
+     {
+      "id": "lyso",
+      "left": {
+       "en": "Lysosome",
+       "hi": "लाइसोसोम"
+      },
+      "right": {
+       "en": "Digests waste and worn-out parts of the cell",
+       "hi": "कचरा और घिसे-पुराने भाग पचाता है"
+      },
+      "why": {
+       "en": "It holds digestive enzymes and clears the cell’s rubbish, so it is called the cell’s cleanup crew.",
+       "hi": "इसमें पाचक एंज़ाइम होते हैं जो कोशिका का कचरा साफ़ करते हैं, इसलिए इसे कोशिका का सफ़ाईकर्मी कहते हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A plant cell has a big sac of water inside it and an animal cell has none. Which cell stays firm when it is short of water?",
+      "hi": "पौधे की कोशिका के अंदर पानी की बड़ी थैली होती है और जंतु की कोशिका में नहीं। पानी कम मिलने पर कौन-सी कोशिका फूली रहती है?"
+     },
+     "options": [
+      {
+       "id": "plant",
+       "en": "The plant cell, because its vacuole presses out on the wall",
+       "hi": "पौधे की कोशिका, क्योंकि उसकी रिक्तिका बाहर दबाव डालती है"
+      },
+      {
+       "id": "animal",
+       "en": "The animal cell, because it has no water sac to lose water from",
+       "hi": "जंतु की कोशिका, क्योंकि उसमें पानी खोने के लिए कोई थैली ही नहीं होती"
+      },
+      {
+       "id": "same",
+       "en": "Both the same, because water moves the same way in both",
+       "hi": "दोनों बराबर, क्योंकि पानी दोनों में एक ही तरह चलता है"
+      }
+     ],
+     "answer": "plant"
+    },
+    {
+     "kind": "do",
+     "target": "left:nucleus",
+     "expect": "matched:nucleus",
+     "say": {
+      "en": "Tap the nucleus, then tap the job it does.",
+      "hi": "केंद्रक पर टैप करो, फिर उसका काम बताने वाले कार्ड पर टैप करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "right:mito",
+     "expect": "matched:mito",
+     "say": {
+      "en": "Now find the cell part that releases energy from food.",
+      "hi": "अब वह कोशिका अंग ढूँढो जो भोजन से ऊर्जा निकालता है।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Each organelle does one job, and the jobs are shared. The nucleus gives the instructions, mitochondria release energy, plastids make food in plants, the vacuole stores and keeps the cell firm, the endoplasmic reticulum carries materials, the Golgi apparatus packs and sends them, and lysosomes clear waste. A cell works only when all these parts work together.",
+      "hi": "हर अंग एक काम करता है, और काम बँटे हुए हैं। केंद्रक निर्देश देता है, माइटोकॉन्ड्रिया ऊर्जा निकालता है, लवक पौधों में भोजन बनाते हैं, रिक्तिका भंडारण करती है और कोशिका को फूला रखती है, अंतर्द्रव्यी जालिका पदार्थ पहुँचाती है, गॉल्जी उपकरण उन्हें पैक करके भेजता है, और लाइसोसोम कचरा साफ़ करते हैं। कोशिका तभी काम करती है जब ये सारे भाग साथ काम करें।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A cell has plenty of mitochondria. What is it most likely to need a lot of?",
+        "hi": "एक कोशिका में बहुत सारे माइटोकॉन्ड्रिया हैं। उसे सबसे ज़्यादा किसकी ज़रूरत होगी?"
+       },
+       "options": [
+        {
+         "en": "Water to store in a large vacuole",
+         "hi": "बड़ी रिक्तिका में पानी रखने के लिए"
+        },
+        {
+         "en": "Sunlight to make its own food",
+         "hi": "अपना भोजन बनाने के लिए प्रकाश"
+        },
+        {
+         "en": "A larger nucleus to hold the DNA",
+         "hi": "DNA रखने के लिए बड़ा केंद्रक"
+        },
+        {
+         "en": "Energy for the work the cell does",
+         "hi": "कोशिका के अपने काम के लिए ऊर्जा"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Right: mitochondria release energy from food, so a cell with many of them uses a lot of energy, like a muscle cell.",
+        "hi": "सही: माइटोकॉन्ड्रिया भोजन से ऊर्जा निकालते हैं, इसलिए जिस कोशिका में ये ज़्यादा हैं वह बहुत ऊर्जा खर्च करती है, जैसे मांसपेशी की कोशिका।"
+       },
+       "wrong": [
+        {
+         "en": "Water is stored in the vacuole, not in the mitochondria.",
+         "hi": "पानी रिक्तिका में रखा जाता है, माइटोकॉन्ड्रिया में नहीं।"
+        },
+        {
+         "en": "Making food from sunlight is the work of plastids.",
+         "hi": "सूर्य के प्रकाश से भोजन बनाना लवक का काम है।"
+        },
+        {
+         "en": "A bigger nucleus holds the same DNA; it does not make energy.",
+         "hi": "बड़ा केंद्रक वही DNA रखता है; वह ऊर्जा नहीं बनाता।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "A plant cell is kept in the dark for two days. Which part stops working first?",
+        "hi": "पौधे की कोशिका को दो दिन अंधेरे में रखा जाए। कौन-सा भाग सबसे पहले काम करना बंद करेगा?"
+       },
+       "options": [
+        {
+         "en": "The nucleus, because it needs light to give orders",
+         "hi": "केंद्रक, क्योंकि उसे निर्देश देने के लिए प्रकाश चाहिए"
+        },
+        {
+         "en": "The plastid, because it needs light to make its food",
+         "hi": "लवक, क्योंकि उसे भोजन बनाने के लिए सूर्य का प्रकाश चाहिए"
+        },
+        {
+         "en": "The lysosome, because it needs light to digest waste",
+         "hi": "लाइसोसोम, क्योंकि उसे कचरा और गंदगी पचाने के लिए प्रकाश चाहिए"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Right: plastids trap sunlight to make food, so in the dark that work stops; the other parts do not need light.",
+        "hi": "सही: लवक भोजन बनाने के लिए सूर्य का प्रकाश पकड़ते हैं, इसलिए अंधेरे में वह काम रुक जाता है; बाकी भागों को प्रकाश नहीं चाहिए।"
+       },
+       "wrong": [
+        {
+         "en": "The nucleus works the same in light and dark; it does not use light.",
+         "hi": "केंद्रक रोशनी में और अंधेरे में एक जैसा काम करता है; वह प्रकाश नहीं लेता।"
+        },
+        "",
+        {
+         "en": "Digestion in lysosomes does not need light.",
+         "hi": "लाइसोसोम में पाचन के लिए प्रकाश नहीं चाहिए।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Shuffle the cards and match all seven again. When a pair locks, read the line it gives you.",
+      "hi": "कार्ड फिर मिलाओ और सातों जोड़ियाँ दोबारा बनाओ। जोड़ी जुड़े तो उसकी दी हुई पंक्ति पढ़ो।"
      }
     }
    ]
