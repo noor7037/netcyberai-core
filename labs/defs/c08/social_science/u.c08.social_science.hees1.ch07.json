@@ -33,25 +33,22 @@
   {
    "n": "7.4",
    "title": "Technology: an enabler of production",
-   "labs": [
-    "c08-social_science-hees1-ch07-terms",
-    "c08-social_science-hees1-ch07-startup"
-   ],
-   "why_no_lab": null
+   "labs": [],
+   "why_no_lab": "The chapter's own account of technology is read and discussed: the two labs it names are the vocabulary match of 7.2 and the business scenario of 7.3, and neither belongs to this topic, so the reader carries the examples instead of a repeated exercise."
   },
   {
    "n": "7.5",
    "title": "Corporate social responsibility",
-   "labs": [
-    "c08-social_science-hees1-ch07-terms"
-   ],
-   "why_no_lab": null
+   "labs": [],
+   "why_no_lab": "This topic is a set of duties towards resources, workers and communities, and the two labs it names are the vocabulary match of 7.2 and the business scenario of 7.3, neither of which belongs here; the reader's own examples and the class discussion carry the topic."
   },
   {
    "n": "7.6",
    "title": "Online learning: SWAYAM and MOOCs",
-   "labs": [],
-   "why_no_lab": "A visit to the real portals with a teacher or parent teaches it best; a practice lab would only copy a website."
+   "labs": [
+    "c08-social_science-hees1-ch07-portals"
+   ],
+   "why_no_lab": null
   }
  ],
  "labs": [
@@ -1015,6 +1012,249 @@
      "say": {
       "en": "Play again and take the other choices. What happens to Kavya's business? Think of a small business you could start.",
       "hi": "फिर खेलो और दूसरे विकल्प चुनो। काव्या के व्यवसाय का क्या होता है? सोचो कि तुम कौन-सा छोटा व्यवसाय शुरू कर सकते हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08-social_science-hees1-ch07-portals",
+   "topic": "7.6",
+   "template": "sort",
+   "title": {
+    "en": "Learning or working online?",
+    "hi": "ऑनलाइन सीखना या काम?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "swayam",
+      "label": {
+       "en": "SWAYAM",
+       "hi": "पाठ्यक्रम पोर्टल"
+      }
+     },
+     {
+      "id": "ncs",
+      "label": {
+       "en": "Career Service",
+       "hi": "कैरियर सेवा"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "course",
+      "text": {
+       "en": "A free course on textile printing",
+       "hi": "वस्त्र छपाई का मुफ़्त पाठ्यक्रम"
+      },
+      "bin": "swayam",
+      "why": {
+       "en": "SWAYAM offers free courses from Grade 9 onwards.",
+       "hi": "SWAYAM कक्षा 9 से आगे मुफ़्त पाठ्यक्रम देता है।"
+      }
+     },
+     {
+      "id": "job",
+      "text": {
+       "en": "A job as a plumber in another state",
+       "hi": "दूसरे राज्य में प्लंबर की नौकरी"
+      },
+      "bin": "ncs",
+      "why": {
+       "en": "The National Career Service lists jobs across sectors.",
+       "hi": "राष्ट्रीय कैरियर सेवा अलग-अलग क्षेत्रों के काम बताती है।"
+      }
+     },
+     {
+      "id": "pace",
+      "text": {
+       "en": "Studying at your own pace at home",
+       "hi": "घर पर अपनी गति से पढ़ना"
+      },
+      "bin": "swayam",
+      "why": {
+       "en": "Online courses let a learner set the pace.",
+       "hi": "ऑनलाइन पाठ्यक्रम में गति सीखने वाले की होती है।"
+      }
+     },
+     {
+      "id": "accounting",
+      "text": {
+       "en": "Work as an accountant in a firm",
+       "hi": "कंपनी में लेखाकार का काम"
+      },
+      "bin": "ncs",
+      "why": {
+       "en": "Accounting jobs are listed on the Career Service.",
+       "hi": "लेखा के काम कैरियर सेवा पर मिलते हैं।"
+      }
+     },
+     {
+      "id": "robotics",
+      "text": {
+       "en": "A free course on robotics",
+       "hi": "रोबोटिक्स का मुफ़्त पाठ्यक्रम"
+      },
+      "bin": "swayam",
+      "why": {
+       "en": "Robotics is one of SWAYAM's subjects.",
+       "hi": "रोबोटिक्स SWAYAM के विषयों में है।"
+      }
+     },
+     {
+      "id": "plumbing",
+      "text": {
+       "en": "Finding openings for plumbers",
+       "hi": "प्लंबरों के लिए खाली पद ढूँढना"
+      },
+      "bin": "ncs",
+      "why": {
+       "en": "The portal lists openings from plumbing to accounting.",
+       "hi": "पोर्टल प्लंबिंग से लेखा तक पद बताता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:course",
+     "expect": "placed:course",
+     "say": {
+      "en": "Tap the card about a free textile course and choose its portal.",
+      "hi": "मुफ़्त वस्त्र पाठ्यक्रम वाला कार्ड छुओ और उसका पोर्टल चुनो।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which portal would you open to find work, not a course?",
+      "hi": "काम ढूँढने के लिए, पाठ्यक्रम नहीं, कौन-सा पोर्टल खोलोगे?"
+     },
+     "options": [
+      {
+       "id": "ncs",
+       "en": "The Career Service",
+       "hi": "कैरियर सेवा"
+      },
+      {
+       "id": "swayam",
+       "en": "SWAYAM",
+       "hi": "पाठ्यक्रम पोर्टल"
+      }
+     ],
+     "answer": "ncs"
+    },
+    {
+     "kind": "do",
+     "target": "card:robotics",
+     "expect": "placed:robotics",
+     "say": {
+      "en": "Now place the robotics course.",
+      "hi": "अब रोबोटिक्स का पाठ्यक्रम रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the rest and press check.",
+      "hi": "बाक़ी रखो और जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "SWAYAM is the Government's free online platform, built on MOOCs, with courses from Grade 9 onwards in subjects such as robotics, aquaculture and textile printing. The National Career Service lists jobs across sectors, from plumbing to accounting. One gives a skill, the other finds work for it, and both are free to use from anywhere.",
+      "hi": "पाठ्यक्रम पोर्टल सरकार का मुफ़्त ऑनलाइन मंच है, जो एमओओसी पर बना है, और कक्षा 9 से आगे रोबोटिक्स, जलकृषि और वस्त्र छपाई जैसे विषयों के पाठ्यक्रम देता है। राष्ट्रीय कैरियर सेवा प्लंबिंग से लेखा तक अलग-अलग क्षेत्रों के काम बताती है। एक कौशल देता है, दूसरा उसके लिए काम ढूँढता है, और दोनों कहीं से भी मुफ़्त इस्तेमाल होते हैं।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "From which class does SWAYAM offer courses?",
+        "hi": "यह पोर्टल किस कक्षा से पाठ्यक्रम देता है?"
+       },
+       "options": [
+        {
+         "en": "From Grade 9",
+         "hi": "कक्षा 9 से"
+        },
+        {
+         "en": "From Grade 6",
+         "hi": "कक्षा 6 से"
+        },
+        {
+         "en": "From college",
+         "hi": "कॉलेज से"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Courses are offered for Grade 9 onwards.",
+        "hi": "पाठ्यक्रम कक्षा 9 से आगे के लिए हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Grade 6 is earlier than the platform starts.",
+         "hi": "कक्षा 6 मंच की शुरुआत से पहले है।"
+        },
+        {
+         "en": "It begins before college.",
+         "hi": "यह कॉलेज से पहले शुरू होता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the Career Service portal list?",
+        "hi": "कैरियर सेवा पोर्टल क्या बताता है?"
+       },
+       "options": [
+        {
+         "en": "Jobs across sectors",
+         "hi": "अलग-अलग क्षेत्रों के काम"
+        },
+        {
+         "en": "Free textbooks",
+         "hi": "मुफ़्त किताबें"
+        },
+        {
+         "en": "Bank loans",
+         "hi": "बैंक के कर्ज़"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "It lists openings from plumbing to accounting.",
+        "hi": "यह प्लंबिंग से लेखा तक पद बताता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Books are not its purpose.",
+         "hi": "किताबें इसका काम नहीं।"
+        },
+        {
+         "en": "Loans come from banks.",
+         "hi": "कर्ज़ बैंकों से मिलते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "With a teacher or a parent, open swayam.gov.in and ncs.gov.in, and find one course and one job that fit someone in your family.",
+      "hi": "किसी शिक्षक या अभिभावक के साथ swayam.gov.in और ncs.gov.in खोलो, और अपने परिवार के किसी व्यक्ति के लिए एक पाठ्यक्रम और एक नौकरी ढूँढो।"
      }
     }
    ]
