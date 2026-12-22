@@ -57,3 +57,13 @@ export function bookFor(q: BookAsk, books: readonly Book[] = BOOKS): Book | null
   const school = q.schoolBooks?.length ? books.find((b) => fits(b) && b.audience === 'school' && q.schoolBooks!.includes(b.id)) : undefined;
   return school ?? books.find((b) => fits(b) && b.audience === 'board' && b.boards.includes(q.board)) ?? null;
 }
+
+// The subjects this board and class have a board book for (not a school's own book): a subject a book teaches gets its
+// tab in Study even when the catalog and the stage's school subjects do not list it (Sanskrit, Classes 6 to 9).
+export function bookSubjects(board: string, classLevel: number, books: readonly Book[] = BOOKS): string[] {
+  const out: string[] = [];
+  for (const b of books) {
+    if (b.audience === 'board' && b.classLevel === classLevel && b.boards.includes(board) && b.chapters.length > 0 && !out.includes(b.subject)) out.push(b.subject);
+  }
+  return out;
+}

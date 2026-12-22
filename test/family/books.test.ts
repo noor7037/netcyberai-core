@@ -147,3 +147,22 @@ describe('the reader\'s files are never served stale (W24)', () => {
     expect(sameTag(null, '"abc"')).toBe(false);
   });
 });
+
+describe('a subject the reader has a book for gets its tab (22 Dec 2026)', () => {
+  it('Sanskrit shows in Study for CBSE Classes 6 to 9, after the stage’s subjects, because its book is written', async () => {
+    const { bookSubjects } = await import('@/lib/contracts/reader-books');
+    const { subjectsOfClass } = await import('@/lib/family/subjects');
+    for (const classLevel of [6, 7, 8, 9]) {
+      expect(bookSubjects('CBSE', classLevel), `class ${classLevel}`).toContain('sanskrit');
+      expect(subjectsOfClass(classLevel, bookSubjects('CBSE', classLevel), 'CBSE')).toEqual(['mathematics', 'science', 'social_science', 'english', 'hindi', 'sanskrit']);
+    }
+  });
+
+  it('only a board book counts, and only for its own board and class', async () => {
+    const { bookSubjects } = await import('@/lib/contracts/reader-books');
+    expect(bookSubjects('CISCE', 7)).toEqual([]);
+    expect(bookSubjects('CBSE', 11)).toEqual([]);
+    const school = booksFromRegistry({ books: [{ id: 'x.school', class: 7, subject_id: 'sanskrit', boards: ['CBSE'], audience: 'school', chapters: [{ key: 'k', number: 1, title: { en: 'A', hi: 'अ' }, file: 'f', topics: 1, minutes: 1 }] }] });
+    expect(bookSubjects('CBSE', 7, school)).toEqual([]);
+  });
+});
