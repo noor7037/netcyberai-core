@@ -200,14 +200,14 @@
   // ================================================================= absorb: the food's journey
   const GUT = {
     mouth: { pts: [[165, 68], [165, 68]], dur: 1.6, n: T2('Mouth', 'मुँह'), info: T2('Teeth cut and chew the food. Saliva wets it and starts to digest starch.', 'दाँत खाने को काटते और चबाते हैं। लार उसे गीला करती है और मंड (स्टार्च) को पचाना शुरू करती है।') },
-    pipe: { pts: [[165, 74], [167, 112], [172, 150]], dur: 1.0, n: T2('Food pipe', 'भोजन नली'), info: T2('The food pipe squeezes the food down to the stomach.', 'भोजन नली सिकुड़कर खाने को नीचे आमाशय तक धकेलती है।') },
+    pipe: { pts: [[165, 74], [167, 112], [172, 150]], dur: 1.0, n: T2('Food pipe', 'खाने की नली'), info: T2('The food pipe squeezes the food down to the stomach.', 'खाने की नली सिकुड़कर खाने को नीचे आमाशय तक धकेलती है।') },
     stomach: { pts: [[172, 152], [198, 152], [220, 168], [222, 190], [204, 204], [184, 208]], dur: 2.6, n: T2('Stomach', 'आमाशय'), info: T2('The stomach churns the food with acid and digestive juices. The acid also kills germs.', 'आमाशय खाने को अम्ल और पाचक रसों के साथ मथता है। अम्ल कीटाणुओं को भी मारता है।') },
     small: { pts: [[184, 208], [200, 232], [238, 242], [102, 242], [102, 260], [238, 260], [238, 278], [102, 278], [102, 296], [238, 296], [252, 322], [262, 330]], dur: 4.0, n: T2('Small intestine', 'छोटी आँत'), info: T2('Digestion is completed here. Tiny finger-like villi on its wall absorb the digested food into the blood.', 'यहाँ पाचन पूरा होता है। इसकी दीवार पर उँगली जैसे छोटे दीर्घरोम (विलाई) पचे हुए खाने को ख़ून में सोख लेते हैं।') },
     large: { pts: [[262, 330], [262, 222], [80, 222], [80, 330], [110, 352], [158, 362], [165, 378]], dur: 3.2, n: T2('Large intestine', 'बड़ी आँत'), info: T2('The large intestine takes back water from the undigested food. The rest leaves through the anus (egestion).', 'बड़ी आँत बिना पचे खाने से पानी वापस सोख लेती है। बाक़ी गुदा से बाहर निकल जाता है (बहिःक्षेपण)।') },
   };
   const GUT_IDS = Object.keys(GUT);
   const CELLS_INFO = T2('Blood takes the absorbed food to every cell. Cells use it for energy, growth and repair (assimilation).', 'ख़ून सोखा हुआ खाना हर कोशिका तक पहुँचाता है। कोशिकाएँ इससे ऊर्जा लेती हैं, बढ़ती हैं और मरम्मत करती हैं (स्वांगीकरण)।');
-  const STEPS5 = [['ingested', T2('Ingestion: food taken in', 'अंतर्ग्रहण: खाना अंदर लेना')], ['digested', T2('Digestion: broken into simple forms', 'पाचन: सरल रूपों में टूटना')], ['absorbed', T2('Absorption: into the blood', 'अवशोषण: ख़ून में जाना')], ['assimilated', T2('Assimilation: used by cells', 'स्वांगीकरण: कोशिकाओं का इस्तेमाल')], ['egested', T2('Egestion: waste leaves', 'बहिःक्षेपण: बेकार हिस्सा बाहर')]];
+  const STEPS5 = [['ingested', T2('Ingestion: food taken in', 'अंतर्ग्रहण: खाना अंदर लेना')], ['digested', T2('Digestion: broken into simple forms', 'पाचन: आसान रूपों में टूटना')], ['absorbed', T2('Absorption: into the blood', 'अवशोषण: ख़ून में जाना')], ['assimilated', T2('Assimilation: used by cells', 'स्वांगीकरण: कोशिकाओं का इस्तेमाल')], ['egested', T2('Egestion: waste leaves', 'बहिःक्षेपण: बेकार हिस्सा बाहर')]];
   const KABS = 0.09;
   const surf = (v) => 1 + 1.75 * v; // absorbing surface: flat wall 1, long villi 8
   const VILLI_WORD = [T2('flat wall', 'सपाट दीवार'), T2('tiny folds', 'छोटी सिलवटें'), T2('short villi', 'छोटे दीर्घरोम'), T2('villi', 'दीर्घरोम'), T2('long villi', 'लंबे दीर्घरोम')];
@@ -381,7 +381,7 @@
       const S = c.st, A = S.am, W = S.cw;
       if (A.st === 'reach') { A.p += dt / 1.6; if (A.p >= 1) { A.st = 'reached'; A.p = 1; S.done.pseudopodia = 1; c.emit('pseudopodia'); c.say(T2('The amoeba pushes out finger-like pseudopodia on both sides of the food.', 'अमीबा खाने के दोनों ओर उँगली जैसे पादाभ (कूटपाद) बाहर निकालता है।')); } }
       else if (A.st === 'engulf') { A.p += dt / 1.5; if (A.p >= 1) { A.st = 'inside'; A.p = 1; S.done.vacuole = 1; c.emit('engulfed'); c.emit('vacuole'); c.say(T2('The pseudopodia close round the food. It is now trapped in a food vacuole.', 'पादाभ खाने को चारों ओर से घेर लेते हैं। खाना अब एक खाद्य धानी में बंद है।')); } }
-      else if (A.st === 'digest') { A.p += dt / 3; if (A.p >= 1) { A.st = 'done'; A.p = 0; A.wait = 0; A.size = Math.min(1.12, A.size + 0.03); S.done.digestA = 1; c.emit('digested:amoeba'); c.say(T2('Digestive juices in the vacuole broke the food down. The simple food spreads into the amoeba.', 'धानी के पाचक रसों ने खाने को तोड़ दिया। सरल खाना पूरे अमीबा में फैल जाता है।')); } }
+      else if (A.st === 'digest') { A.p += dt / 3; if (A.p >= 1) { A.st = 'done'; A.p = 0; A.wait = 0; A.size = Math.min(1.12, A.size + 0.03); S.done.digestA = 1; c.emit('digested:amoeba'); c.say(T2('Digestive juices in the vacuole broke the food down. The simple food spreads into the amoeba.', 'धानी के पाचक रसों ने खाने को तोड़ दिया। पचा हुआ खाना पूरे अमीबा में फैल जाता है।')); } }
       else if (A.st === 'done') { A.wait += dt; if (A.wait > 1.4) { A.st = 'idle'; A.fi = (A.fi + 1) % FOOD_ANG.length; } }
       if (W.rumen > 0) W.ferm = Math.min(1, W.ferm + dt * 0.12);
       if (W.st === 'chew1') { W.p += dt / 1.2; if (W.p >= 1) { W.st = 'down'; W.p = 0; c.emit('grazed'); } }
@@ -393,7 +393,7 @@
     refresh(c) { if (c.st.an === 'amoeba') amoebaScene(c); else cowScene(c); },
     act(c, key) {
       const S = c.st, A = S.am, W = S.cw;
-      if (key.startsWith('animal:')) { const a = key.slice(7); if (S.an !== a) { S.an = a; c.redraw(); } c.emit('picked:' + a); c.say(a === 'cow' ? T2('A cow eats grass, which is hard to digest. Look inside at its stomach.', 'गाय घास खाती है, जो पचने में कठिन होती है। अंदर इसका आमाशय देखो।') : T2('An amoeba is a single cell. Watch how it eats.', 'अमीबा एक ही कोशिका का जीव है। देखो यह कैसे खाता है।')); return; }
+      if (key.startsWith('animal:')) { const a = key.slice(7); if (S.an !== a) { S.an = a; c.redraw(); } c.emit('picked:' + a); c.say(a === 'cow' ? T2('A cow eats grass, which is hard to digest. Look inside at its stomach.', 'गाय घास खाती है, जो पचने में मुश्किल होती है। अंदर इसका आमाशय देखो।') : T2('An amoeba is a single cell. Watch how it eats.', 'अमीबा एक ही कोशिका का जीव है। देखो यह कैसे खाता है।')); return; }
       if (key === 'amoeba:reach' && A.st === 'idle') { A.st = 'reach'; A.p = 0; c.record(T2('Amoeba: pseudopodia', 'अमीबा: पादाभ')); }
       else if (key === 'amoeba:engulf' && A.st === 'reached') { A.st = 'engulf'; A.p = 0; c.record(T2('Amoeba: engulfed food', 'अमीबा: खाना घेरा')); }
       else if (key === 'amoeba:digest' && A.st === 'inside') { A.st = 'digest'; A.p = 0; c.record(T2('Amoeba: digested food', 'अमीबा: खाना पचाया')); }
@@ -481,7 +481,7 @@
     if (W.st === 'chew2' || W.st === 'ready') g += dot(66 + Math.sin(tt * 14) * (W.st === 'chew2' ? 2 : 0), 186, 8, cud);
     if (W.st === 'send') { const p = along(COW_SEND, W.p); g += dot(p[0], p[1], 7, mixHex('#A3A355', '#D6A35C', W.p)); }
     // labels
-    g += pill(326, 204, t(T2('Rumen', 'रूमेन')), { size: 12, bg: 'rgba(190,18,60,.9)' }) + pill(206, 166, t(T2('Food pipe', 'भोजन नली')), { size: 12 }) + pill(470, 160, t(T2('Rest of the stomach', 'आमाशय के बाक़ी भाग')), { size: 12, bg: 'rgba(157,23,77,.9)' });
+    g += pill(326, 204, t(T2('Rumen', 'रूमेन')), { size: 12, bg: 'rgba(190,18,60,.9)' }) + pill(206, 166, t(T2('Food pipe', 'खाने की नली')), { size: 12 }) + pill(470, 160, t(T2('Rest of the stomach', 'आमाशय के बाक़ी भाग')), { size: 12, bg: 'rgba(157,23,77,.9)' });
     if (chewing) g += pill(92, 236, t(W.st === 'chew2' ? T2('Chewing the cud', 'जुगाली कर रही है') : T2('Chewing a little', 'थोड़ा चबा रही है')), { size: 12, bg: 'rgba(21,128,61,.92)' });
     g += pill(320, 386, t(T2('Grass-eaters like cows, buffaloes and goats are ruminants', 'गाय, भैंस, बकरी जैसे घास खाने वाले रोमंथी (जुगाली करने वाले) हैं')), { size: 12, bg: 'rgba(15,23,42,.7)' });
     c.set('scene', g);

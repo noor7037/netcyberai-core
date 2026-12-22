@@ -47,7 +47,7 @@
     search: { en: 'Search labs, chapters, topics', hi: 'लैब, चैप्टर, टॉपिक खोजो' }, found: { en: '{n} labs', hi: '{n} लैब' }, more: { en: 'Show more', hi: 'और दिखाओ' },
     open: { en: 'Open the lab', hi: 'लैब खोलो' }, min: { en: 'min', hi: 'मिनट' }, stretch: { en: 'For the curious', hi: 'जिज्ञासुओं के लिए' },
     tplHead: { en: 'Templates, built once', hi: 'टेम्पलेट, एक बार बने' },
-    tplSub: { en: 'Every lab is one of these templates with its own settings. A new chapter adds settings, not code.', hi: 'हर लैब इन्हीं टेम्पलेट में से एक है, अपनी सेटिंग के साथ। नया अध्याय केवल सेटिंग जोड़ता है, कोड नहीं।' },
+    tplSub: { en: 'Every lab is one of these templates with its own settings. A new chapter adds settings, not code.', hi: 'हर लैब इन्हीं टेम्पलेट में से एक है, अपनी सेटिंग के साथ। नया अध्याय सिर्फ़ सेटिंग जोड़ता है, कोड नहीं।' },
     uses: { en: 'labs', hi: 'लैब' },
     back: { en: 'All labs', hi: 'सारी लैब' }, guided: { en: 'Guided', hi: 'गाइडेड' }, explore: { en: 'Explore', hi: 'खोजो' }, tutor: { en: 'Ask the tutor', hi: 'ट्यूटर से पूछो' },
     stepOf: { en: 'Step {a} of {b}', hi: 'स्टेप {a} / {b}' },
@@ -153,7 +153,7 @@
   let spotTimer = 0, ci = 0, tries = 0;
   // The spotlight is opt-in: it marks the target only after the child taps "Show me where", and any other tap clears it.
   let spotAsked = false;
-  function stopLab() { clearInterval(spotTimer); if (S.inst && S.inst.destroy) { try { S.inst.destroy(); } catch (e) {} } S.inst = null; if (canSpeak) speechSynthesis.cancel(); }
+  function stopLab() { clearInterval(spotTimer); if (S.mo) { try { S.mo.disconnect(); } catch (e) {} S.mo = null; } if (S.inst && S.inst.destroy) { try { S.inst.destroy(); } catch (e) {} } S.inst = null; if (canSpeak) speechSynthesis.cancel(); }
   async function openLab(id, keepLang) {
     stopLab();
     app.innerHTML = `<div class="wrap"><p class="muted" style="padding:24px 0">${esc(t(U.loading))}</p></div>`;
@@ -168,7 +168,7 @@
       if (!T) throw new Error('no template');
       if (!keepLang && !EMBED && lab.lang && lab.lang !== S.lang) { S.prevLang = S.lang; S.lang = lab.lang; }
       syncLang();
-      Object.assign(S, { lab, chapter, meta, mode: 'guided', step: 0, guess: null, guessRight: null, checksRight: 0, checksTotal: 0, log: [], done: false, started: Date.now() });
+      Object.assign(S, { lab, chapter, meta, mode: 'guided', step: 0, guess: null, guessRight: null, checksRight: 0, checksTotal: 0, log: [], done: false, started: Date.now(), fired: [], autoStep: -1 });
       ci = 0; tries = 0;
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
       const topic = (chapter.topics || []).find((x) => x.n === lab.topic);
@@ -185,6 +185,25 @@
           <aside class="guide" id="guide" aria-live="polite"></aside>
         </div></div>`;
       S.inst = T.mount(document.getElementById('stage'), lab.config, api) || {};
+      // Decorative shapes at stage level keep default pointer-events, so any rect, path or text painted AFTER a control
+      // covers it and swallows the tap - the paint-order class that cost fractions, shelves, papersheet, twinwords and
+      // five map labs a hand probe each. One sweep, in the engine, after every render: anything not inside a [data-key]
+      // group is decoration and takes no pointer; anything inside one stays hittable (18 Dec 2026).
+      {
+        const st = document.getElementById('stage');
+        const sweep = () => {
+          if (!st) return;
+          let touched = 0, skipped = 0;
+          for (const el of st.querySelectorAll('svg rect, svg text, svg circle, svg path, svg ellipse, svg line, svg polygon')) {
+            if (el.closest('[data-key]')) { skipped++; continue; }
+            el.setAttribute('pointer-events', 'none'); touched++;
+          }
+          // Counters, so the exception can be checked for every template at once rather than reasoned about.
+          window.__peSweep = { touched, skipped };
+        };
+        sweep();
+        if (window.MutationObserver) { let t = 0; const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(sweep, 40); }); mo.observe(st, { childList: true, subtree: true }); S.mo = mo; }
+      }
       renderGuide();
       spotTimer = setInterval(placeSpot, 300);
       window.addEventListener('pointerdown', (ev) => {
@@ -211,10 +230,20 @@
       if (S.mode === 'explore' || S.done) return true;
       const s = cur();
       if (!s || s.kind === 'explore') return true;
+      // A check or explain step is a guide step, not a board step: the child is reading feedback, not driving the lab.
+      // Locking the board there is what made wrong-order feedback unusable - the guide said "3 of 6 are in the right
+      // place, move the ones marked x" and every slot tap and even Start again was refused, so the only way forward was
+      // to leave the board wrong. Nothing can advance the guide from here anyway: emit() returns unless the current
+      // step is a do step. A predict step stays locked, because the board is what the question is about. (18 Dec 2026)
+      if (s.kind === 'check' || s.kind === 'explain') return true;
       return s.kind === 'do' && L.matches(s.target, key);
     },
     nudge() { const s = cur(); toast(s && s.kind !== 'do' ? U.answerFirst : U.follow); const sp = document.getElementById('spot'); if (sp) { sp.classList.remove('loud'); void sp.offsetWidth; sp.classList.add('loud'); } },
     emit(evt) {
+      // Every event the board fires is remembered, as a debug log only. It is NOT a trigger: an auto-advance on
+      // "this step's event already fired" could not be reproduced once the early-poke path was shown to be guarded by
+      // api.allowed(), and a net that fires on a state nobody can reach is a way to skip a real step later (18 Dec 2026).
+      if (Array.isArray(S.fired)) { S.fired.push(evt); if (S.fired.length > 60) S.fired.shift(); }
       const s = cur();
       if (S.mode !== 'guided' || S.done || !s || s.kind !== 'do' || !L.matches(s.expect, evt)) return;
       celebrate();
@@ -226,9 +255,23 @@
     asset(id) { return assets[id] ? 'assets/' + assets[id] : null; },
   };
   function advance() { if (S.step < S.lab.steps.length - 1) S.step++; renderGuide(); const s = cur(); if (s && s.kind !== 'check') speak(t(s.say)); }
+  let nudgeTimer = 0;
   function toast(x) {
     const w = document.getElementById('stagewrap');
     if (!w) return;
+    // In the reader on a phone the board IS the screen: a bubble floated over it covers the bins and the tray header,
+    // which is the middle of the thing the child is working on. The instruction belongs in the guide panel, which is
+    // already aria-live polite, so it is announced and it covers nothing (18 Dec 2026).
+    const phoneEmbed = document.documentElement.classList.contains('embed') && window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    const g = phoneEmbed && document.getElementById('guide');
+    if (g) {
+      let n = g.querySelector('.nudge');
+      if (!n) { n = document.createElement('p'); n.className = 'nudge'; g.insertBefore(n, g.firstChild); }
+      n.textContent = t(x);
+      clearTimeout(nudgeTimer);
+      nudgeTimer = setTimeout(() => { if (n && n.parentNode) n.remove(); }, 2600);
+      return;
+    }
     const old = w.querySelector('.toast'); if (old) old.remove();
     const el = document.createElement('div');
     el.className = 'toast'; el.textContent = t(x);
@@ -255,6 +298,10 @@
   function placeSpot() {
     const w = document.getElementById('stagewrap'), sp = document.getElementById('spot'), cue = document.getElementById('cue');
     if (!w || !sp) return;
+    // The spotlight already runs on a 300ms tick and after every render, so it is the one place guaranteed to execute
+    // whatever the guide did. revealStepTarget returns immediately when the step's control is already inside the
+    // visible box, so this costs a rect read per tick and scrolls only when a control is genuinely out of view.
+    if (S.mode === 'guided' && !S.done && S.step > 0) revealStepTarget();
     document.querySelectorAll('[data-glow]').forEach((e) => e.removeAttribute('data-glow'));
     const s = cur();
     const cueOn = S.mode === 'guided' && !S.done && s && s.kind === 'do';
@@ -264,7 +311,14 @@
     let el = null;
     if (on) {
       const tgt = s.target;
-      el = tgt.endsWith('*') ? [...w.querySelectorAll('[data-key]')].find((x) => L.matches(tgt, x.dataset.key)) : w.querySelector(`[data-key="${CSS.escape(tgt)}"]`);
+      // One key can be carried by several elements - a fold line per line of symmetry, an option per option, a card per
+      // card. The first match is often a line whose box is a hairline (zero width or zero height), and when it is a
+      // zero-size node the cue hides itself entirely, so a child in guided mode sees no glow and no box. Take the first
+      // match that is actually painted, and fall back to the first (18 Dec 2026).
+      const cand = tgt.endsWith('*')
+        ? [...w.querySelectorAll('[data-key]')].filter((x) => L.matches(tgt, x.dataset.key))
+        : [...w.querySelectorAll(`[data-key="${CSS.escape(tgt)}"]`)];
+      el = cand.find((x) => { const b = x.getBoundingClientRect(); return b.width > 0 && b.height > 0; }) || cand[0] || null;
     }
     if (!el) { sp.hidden = true; return; }
     el.setAttribute('data-glow', '');
@@ -275,6 +329,57 @@
     sp.style.left = a.left - b.left - pad + 'px'; sp.style.top = a.top - b.top - pad + 'px';
     sp.style.width = a.width + pad * 2 + 'px'; sp.style.height = a.height + pad * 2 + 'px';
   }
+  // The stage box on a phone cannot show a whole measure or match lab at once: the drawing, the tray, the sliders, the
+  // action row and the answer row come to 448 to 494 px against a 334 px box, and a ten-pair match is about 866. So the
+  // player brings the control the step names into view itself, at the moment the child arrives at the step, which is
+  // what "visible at rest" means here. Only when that control is not already fully inside the stage box, and only the
+  // nearest edge's worth of scroll, so a lab that fits never moves a pixel (18 Dec 2026).
+  let revealedAt = -1;
+  function revealStepTarget() {
+    if (S.mode !== 'guided' || S.done) return;
+    const s = cur();
+    if (!s || s.kind !== 'do' || !s.target) return;
+    const w = document.getElementById('stagewrap'), stage = document.getElementById('stage');
+    if (!w || !stage) return;
+    const tgt = s.target;
+    const cand = tgt.endsWith('*')
+      ? [...w.querySelectorAll('[data-key]')].filter((x) => L.matches(tgt, x.dataset.key))
+      : [...w.querySelectorAll(`[data-key="${CSS.escape(tgt)}"]`)];
+    const el = cand.find((x) => { const b = x.getBoundingClientRect(); return b.width > 0 && b.height > 0; }) || cand[0];
+    if (!el) return;
+    // ONE CALL, THE BROWSER'S OWN RESOLUTION. Every hand-written version of this was wrong in a different way: it
+    // measured against #stage (which grows with its content, so its rect runs past the screen), then against #stagewrap
+    // (right box, wrong idea - a control can be inside the stage and still be clipped by an inner pane), then against an
+    // ancestor walk that gives up at the first scroller it cannot move. Measured on c06 science ch03 dissolve at
+    // 370x700, step 4 of 12: pick:sugar top 398 bottom 483 inside #stage 120-454, but .bk-body is a 151px window and the
+    // card sits entirely below it, so it is not painted, elementFromPoint at its centre lands on the drawing, and a
+    // child's tap does nothing. A poll at 100ms across the whole reveal window showed .bk-body at scrollTop 0 throughout.
+    // scrollIntoView with 'nearest' on both axes scrolls exactly the ancestors that need it and moves nothing when the
+    // control is already fully visible, which is the behaviour every earlier attempt was trying to hand-roll. (18 Dec 2026)
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  function scheduleReveal() {
+    if (S.mode !== 'guided' || S.done) return;
+    // Not on the lab's first step. Step 0 of many labs names a control that lives below the drawing (shapes' step 0 is
+    // tool:ruler, data's is bar:0), and scrolling to it at mount throws the drawing above the stage's top edge - the
+    // child opens the lab to a box with the axis labels and no bars, or four drag handles at -210px. Measured on
+    // rect-perimeter and weather at 370x421: the column sat at scrollTop 461 and 243 before any tap, and every control
+    // was inside once the column was back at 0. A lab opens at its top; the reveal starts working from step 1.
+    if (S.step === 0) return;
+    if (revealedAt === S.step) return;
+    revealedAt = S.step;
+    const at = S.step;
+    const run = () => { if (S.step === at && S.mode === 'guided') revealStepTarget(); };
+    // Four attempts, not two. A lab that changes its own layout when a control is used - beaker grows the drawing as
+    // items go in, which pushes the shelf cards DOWN - is still at its old geometry 160ms after the step changes, so
+    // the reveal measures the card as inside the box, returns, and never looks again; by the time the child taps, the
+    // card is below the fold and the tap lands on the drawing. Measured on c06 science ch03 dissolve at 370x700, step 4
+    // of 12: pick:sugar at y 337 against a box ending at 334, .bk-body left at scrollTop 61 of 249 available. Re-running
+    // on a settle curve costs nothing when the first attempt already put the control in view - revealStepTarget returns
+    // immediately when the control is inside. (18 Dec 2026)
+    requestAnimationFrame(() => { run(); setTimeout(run, 160); setTimeout(run, 520); setTimeout(run, 1000); });
+  }
+
   function stepperHTML() { return `<div class="stepper" aria-hidden="true">${S.lab.steps.map((_, i) => `<i class="${i < S.step || S.done ? 'done' : i === S.step ? 'now' : ''}"></i>`).join('')}</div>`; }
   function renderGuide() {
     const g = document.getElementById('guide');
@@ -282,6 +387,7 @@
     spotAsked = false;
     const lab = S.lab, s = cur();
     if (S.mode === 'explore') {
+      revealedAt = -1;
       const ex = lab.steps.find((x) => x.kind === 'explore');
       g.innerHTML = `<div class="kind"><span class="k explore">${esc(t(U.exploreHead))}</span></div><p class="say" lang="${S.lang}">${esc(t(U.exploreNote))}</p>${ex ? `<p class="muted">${esc(t(ex.say))}</p>` : ''}<div class="row"><button type="button" class="btn" data-mode="guided">${esc(t(U.backGuided))}</button></div>`;
       return;
@@ -298,6 +404,7 @@
     }
     const head = `${stepperHTML()}<div class="kind"><span class="k ${esc(s.kind)}">${esc(t(U.kinds[s.kind]))}</span>${esc(fill(t(U.stepOf), { a: S.step + 1, b: lab.steps.length }))}</div>`;
     const sayP = `<p class="say" lang="${S.lang}">${esc(t(s.say || ''))}</p>`;
+    scheduleReveal();
     const listen = canSpeak ? `<button type="button" class="ghost" data-say>${esc(t(U.listen))}</button>` : '';
     let body = '';
     if (s.kind === 'do') body = `${sayP}<div class="row"><button type="button" class="btn-go" data-show>${esc(t(U.showMe))}</button>${listen}</div>`;

@@ -21,6 +21,18 @@
     "c06-social_science-fees1-ch14-milk"
    ],
    "why_no_lab": null
+  },
+  {
+   "n": "14.3",
+   "title": "How the sectors depend on one another",
+   "labs": [],
+   "why_no_lab": "The dependency is read off the chain the milk lab already builds; a second chain would repeat it."
+  },
+  {
+   "n": "14.4",
+   "title": "Why a cooperative helps a small farmer",
+   "labs": [],
+   "why_no_lab": "A case to reason about rather than a board to sort; the milk sequence already shows the chain the cooperative runs."
   }
  ],
  "labs": [
@@ -68,7 +80,7 @@
       "bin": "p",
       "why": {
        "en": "Primary activities take things from nature.",
-       "hi": "प्राथमिक गतिविधियाँ प्रकृति से चीज़ें लेती हैं।"
+       "hi": "प्राथमिक काम प्रकृति से चीज़ें लेती हैं।"
       }
      },
      {
@@ -104,7 +116,7 @@
       "bin": "s",
       "why": {
        "en": "Secondary activities turn raw materials into products.",
-       "hi": "द्वितीयक गतिविधियाँ कच्चे माल को उत्पाद में बदलती हैं।"
+       "hi": "द्वितीयक काम कच्चे माल को उत्पाद में बदलती हैं।"
       }
      },
      {
@@ -140,7 +152,7 @@
       "bin": "t",
       "why": {
        "en": "Tertiary activities provide services.",
-       "hi": "तृतीयक गतिविधियाँ सेवाएँ देती हैं।"
+       "hi": "तृतीयक काम सेवाएँ देती हैं।"
       }
      },
      {
@@ -174,7 +186,7 @@
      "kind": "predict",
      "say": {
       "en": "Is growing wheat a primary, secondary or tertiary activity?",
-      "hi": "गेहूँ उगाना प्राथमिक, द्वितीयक या तृतीयक गतिविधि है?"
+      "hi": "गेहूँ उगाना प्राथमिक, द्वितीयक या तृतीयक काम है?"
      },
      "options": [
       {
@@ -215,6 +227,15 @@
     },
     {
      "kind": "do",
+     "target": "card:*",
+     "expect": "sorted",
+     "say": {
+      "en": "Place the rest of the cards in their sectors.",
+      "hi": "बाकी कार्ड उनके क्षेत्रकों में रखो।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "check",
      "expect": "sorted",
      "say": {
@@ -226,7 +247,7 @@
      "kind": "explain",
      "say": {
       "en": "Economic activities fall into three sectors. The primary sector takes from nature: farming, fishing, mining. The secondary sector changes materials into goods: weaving, making butter, building. The tertiary sector gives services: teaching, transport, banking. The sectors depend on each other.",
-      "hi": "आर्थिक गतिविधियाँ तीन क्षेत्रकों में बँटी हैं। प्राथमिक क्षेत्रक प्रकृति से लेता है: खेती, मछली पकड़ना, खनन। द्वितीयक क्षेत्रक सामग्री को वस्तुओं में बदलता है: बुनाई, मक्खन बनाना, निर्माण। तृतीयक क्षेत्रक सेवाएँ देता है: शिक्षण, परिवहन, बैंकिंग। ये क्षेत्रक एक-दूसरे पर निर्भर हैं।"
+      "hi": "आर्थिक काम तीन क्षेत्रकों में बँटी हैं। प्राथमिक क्षेत्रक प्रकृति से लेता है: खेती, मछली पकड़ना, खनन। द्वितीयक क्षेत्रक सामग्री को वस्तुओं में बदलता है: बुनाई, मक्खन बनाना, निर्माण। तृतीयक क्षेत्रक सेवाएँ देता है: शिक्षण, परिवहन, बैंकिंग। ये क्षेत्रक एक-दूसरे पर निर्भर हैं।"
      }
     },
     {
@@ -274,7 +295,7 @@
      "kind": "explore",
      "say": {
       "en": "Name two more activities in each sector from your area.",
-      "hi": "अपने क्षेत्र की हर क्षेत्रक की दो और गतिविधियाँ बताओ।"
+      "hi": "अपने क्षेत्र की हर क्षेत्रक की दो और काम बताओ।"
      }
     }
    ]
@@ -356,6 +377,15 @@
      "say": {
       "en": "Tap the first card and place it where it belongs.",
       "hi": "पहला कार्ड उठाकर उसकी सही जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:*",
+     "expect": "ordered",
+     "say": {
+      "en": "Put the rest of the steps in the right order.",
+      "hi": "बाकी स्टेप सही क्रम में लगाओ।"
      }
     },
     {

@@ -8,6 +8,9 @@
 // really makes). Config:
 //   { mode, lang: 'en'|'hi'|'sa', words?: [{ w, pic?, meaning?: {en,hi}, parts? }], extra?: string,
 //     consonants?: [string], matras?: [string], examples?: { akshar: word }, parts?: [string] }
+// Driving it: in syllables the gaps are gap:1 .. gap:n-1 and there is no gap:0 - a word of n aksharas has n-1 places
+// between them. split:<i> fires on EVERY gap tap, right or wrong, so it is not a proof that a cut is correct; the
+// solve is word:<w>, and clap is a preview that a tap cancels rather than a state change (18 Dec 2026).
 (function () {
   const L = window.NCA_LIB;
   const { esc } = L;
@@ -145,10 +148,10 @@
   const AFFIX_INFO = {
     en: {
       un: ['p', 'not', 'नहीं'], re: ['p', 'again', 'फिर से'], dis: ['p', 'not, the opposite of', 'नहीं, उलटा'], pre: ['p', 'before', 'पहले'], mis: ['p', 'wrongly', 'गलत'], im: ['p', 'not (used before p)', 'नहीं (p से पहले)'], in: ['p', 'not', 'नहीं'], over: ['p', 'too much', 'ज़रूरत से ज़्यादा'],
-      ful: ['s', 'full of', 'से भरा'], less: ['s', 'without', 'के बिना'], ness: ['s', 'the state of being', 'होने की अवस्था'], ly: ['s', 'in that way', 'उस तरह से'], er: ['s', 'one who does it, or more', 'करने वाला, या अधिक'], ing: ['s', 'happening now', 'अभी हो रहा है'], ed: ['s', 'happened in the past', 'पहले हो चुका'], able: ['s', 'can be done', 'किया जा सकता है'], ment: ['s', 'the act or result', 'क्रिया या उसका फल'],
+      ful: ['s', 'full of', 'से भरा'], less: ['s', 'without', 'के बिना'], ness: ['s', 'the state of being', 'होने की अवस्था'], ly: ['s', 'in that way', 'उस तरह से'], er: ['s', 'one who does it, or more', 'करने वाला, या ज़्यादा'], ing: ['s', 'happening now', 'अभी हो रहा है'], ed: ['s', 'happened in the past', 'पहले हो चुका'], able: ['s', 'can be done', 'किया जा सकता है'], ment: ['s', 'the act or result', 'क्रिया या उसका फल'],
     },
     hi: {
-      'अ': ['p', 'not, without', 'नहीं, बिना'], 'अन': ['p', 'not', 'नहीं'], 'नि': ['p', 'without', 'बिना'], 'निर्': ['p', 'without', 'बिना'], 'कु': ['p', 'bad', 'बुरा'], 'सु': ['p', 'good', 'अच्छा'], 'दुर्': ['p', 'bad', 'बुरा'], 'प्र': ['p', 'forward, very', 'आगे, अधिक'], 'वि': ['p', 'apart, special', 'अलग, विशेष'], 'उप': ['p', 'near, small', 'पास, छोटा'], 'अति': ['p', 'too much', 'बहुत ज़्यादा'],
+      'अ': ['p', 'not, without', 'नहीं, बिना'], 'अन': ['p', 'not', 'नहीं'], 'नि': ['p', 'without', 'बिना'], 'निर्': ['p', 'without', 'बिना'], 'कु': ['p', 'bad', 'बुरा'], 'सु': ['p', 'good', 'अच्छा'], 'दुर्': ['p', 'bad', 'बुरा'], 'प्र': ['p', 'forward, very', 'आगे, ज़्यादा'], 'वि': ['p', 'apart, special', 'अलग, विशेष'], 'उप': ['p', 'near, small', 'पास, छोटा'], 'अति': ['p', 'too much', 'बहुत ज़्यादा'],
       'पन': ['s', 'the state of being', 'होने का भाव'], 'आई': ['s', 'the act of', 'करने का भाव'], 'वाला': ['s', 'one who does or has', 'करने या रखने वाला'], 'दार': ['s', 'one who has', 'रखने वाला'], 'हीन': ['s', 'without', 'के बिना'], 'ता': ['s', 'the state of being', 'होने का भाव'],
     },
     sa: {
@@ -340,7 +343,14 @@ sa|पाठ|शाला|a school|पढ़ने की जगह`;
   const COMP = { en: {}, hi: {}, sa: {} };
   COMP_LINES.split('\n').forEach((ln) => { const [lg, a, b, en, hi] = ln.split('|'); COMP[lg][a + b] = { w: a + b, parts: [a, b], mean: T2(en, hi) }; });
   const SAN = {};
-  SAN_LINES.split('\n').forEach((ln) => { const [a, b, en, hi] = ln.split('|'); const r = sandhi(a, b); SAN[r.w] = { w: r.w, parts: [a, b], mean: T2(en, hi) }; });
+  // One bad data line must not take out the whole template: an entry that is not a sandhi is named and skipped, so the
+  // failure reads "words.js: SAN_LINES entry N is not a sandhi" instead of "template words does not exist yet" in 73 defs.
+  SAN_LINES.split('\n').forEach((ln, i) => {
+    const [a, b, en, hi] = ln.split('|');
+    const r = sandhi(a, b);
+    if (!r) { console.warn(`words.js: SAN_LINES entry ${i + 1} is not a sandhi (${ln}) - skipped`); return; }
+    SAN[r.w] = { w: r.w, parts: [a, b], mean: T2(en, hi) };
+  });
 
   // ---------------------------------------------------------------- resolving a config into items
   const MODES = ['phonics', 'spelling', 'matra', 'syllables', 'affix', 'compound', 'sandhi'];
@@ -664,7 +674,14 @@ span.wd-ltr { cursor: default; }
     }
 
     // ---- syllables
-    const segOf = (i) => { let k = 0; S.cuts.forEach((c) => { if (c <= i) k++; }); return k; };
+    // The clap is a preview, not a state change. It used to swap S.cuts for the true beats and put the saved set back when
+    // the animation ended, so a child who tapped a cut while it played had that cut silently reverted - and worse, the
+    // tap had been applied to the true set, not to their own. Now the beats are shown from a separate set that only the
+    // display reads, S.cuts is never touched by the clap, and a tap during the preview ends the preview instead of being
+    // undone by it (18 Dec 2026).
+    let beatShow = null, clapId = 0;
+    const cutsNow = () => beatShow || S.cuts;
+    const segOf = (i) => { let k = 0; cutsNow().forEach((c) => { if (c <= i) k++; }); return k; };
     function drawSyl() {
       const it = cur();
       const n = it.units.length;
@@ -672,7 +689,7 @@ span.wd-ltr { cursor: default; }
         const hit = S.hit >= 0 && segOf(i) === S.hit ? ' hit' : '';
         const cl = `wd-ltr s${segOf(i) % 4}${hit}`;
         if (i === n - 1) return `<span class="${cl}" lang="${lg}">${esc(u)}</span>`;
-        return `<button type="button" class="${cl}" data-key="gap:${i + 1}" aria-pressed="${S.cuts.has(i + 1)}" aria-label="${esc(t(T2(`Split after ${u}`, `${u} के बाद तोड़ो`)))}" lang="${lg}">${esc(u)}</button>${S.cuts.has(i + 1) ? '<span class="wd-cut" aria-hidden="true"></span>' : ''}`;
+        return `<button type="button" class="${cl}" data-key="gap:${i + 1}" aria-pressed="${cutsNow().has(i + 1)}" aria-label="${esc(t(T2(`Split after ${u}`, `${u} के बाद तोड़ो`)))}" lang="${lg}">${esc(u)}</button>${cutsNow().has(i + 1) ? '<span class="wd-cut" aria-hidden="true"></span>' : ''}`;
       }).join('');
       const unit = lang === 'en' ? T2('syllables', 'अक्षर-खंड (सिलेबल)') : T2('aksharas', 'अक्षर');
       const doneHTML = S.done ? `<div class="wd-parts" lang="${lg}">${it.parts.map((p, i) => `<span class="wd-ltr s${i % 4}" style="min-width:0">${esc(p)}</span>`).join('')}</div>${esc(t(T2(`${it.parts.length} ${unit.en}: clap ${it.parts.length} times.`, `${it.parts.length} ${unit.hi}: ${it.parts.length} बार ताली बजाओ।`)))}` : '';
@@ -682,6 +699,7 @@ span.wd-ltr { cursor: default; }
     function sylOnGap(i, el) {
       const it = cur();
       if (S.done) return;
+      if (beatShow) { beatShow = null; clapId++; S.hit = -1; }   // a cut ends the preview: no pending callback, no stuck beat highlight
       if (S.cuts.has(i)) S.cuts.delete(i); else S.cuts.add(i);
       api.emit('split:' + i);
       const truth = new Set(it.cuts);
@@ -699,10 +717,10 @@ span.wd-ltr { cursor: default; }
       api.speak(it.parts.join(' ... '), spk);
       const n = it.parts.length;
       if (L.reducedMotion()) return;
-      const savedCuts = S.cuts, savedDone = S.done;
-      S.cuts = new Set(it.cuts); // show the true beats while clapping
-      for (let k = 0; k < n; k++) later(() => { S.hit = k; drawSyl(); }, 450 * k + 50);
-      later(() => { S.hit = -1; S.cuts = savedCuts; S.done = savedDone; drawSyl(); }, 450 * n + 400);
+      const id = ++clapId;
+      beatShow = new Set(it.cuts); // the true beats, for the display only; S.cuts stays the child's own set
+      for (let k = 0; k < n; k++) later(() => { if (id !== clapId) return; S.hit = k; drawSyl(); }, 450 * k + 50);
+      later(() => { if (id !== clapId) return; beatShow = null; S.hit = -1; drawSyl(); }, 450 * n + 400);
     }
 
     // ---- affix, compound, sandhi

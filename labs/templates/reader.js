@@ -209,10 +209,10 @@
     },
     hi: {
       sun: ['सूरज', 'सूर्य', 'सवेरा', 'सुबह', 'भोर', 'धूप'], moon: ['चाँद', 'चांद', 'चंद्र', 'चन्द्र', 'रात', 'चाँदनी'], star: ['तारा', 'तारे', 'सितारा', 'सितारे'], cloud: ['बादल', 'आसमान', 'आकाश', 'गगन='],
-      rain: ['बारिश', 'वर्षा', 'बरसात', 'बरस', 'मेघ', 'सावन='], tree: ['पेड़', 'वृक्ष', 'जंगल', 'वन=', 'पत्त', 'डाली', 'पौधा', 'पौधे'], flower: ['फूल', 'पुष्प', 'बगीचा', 'बाग=', 'गुलाब', 'कमल', 'कली', 'सुमन='],
+      rain: ['बारिश', 'वर्षा', 'बरसात', 'बरस', 'मेघ', 'सावन='], tree: ['पेड़', 'पेड़', 'जंगल', 'वन=', 'पत्त', 'डाली', 'पौधा', 'पौधे'], flower: ['फूल', 'फूल', 'बगीचा', 'बाग=', 'गुलाब', 'कमल', 'कली', 'सुमन='],
       bird: ['चिड़ि', 'पक्षी', 'तोता', 'तोते', 'मोर=', 'कौआ', 'कोयल', 'घोंसला', 'उड़', 'पंछी', 'खग='], fish: ['मछली', 'मछलियाँ', 'मीन='], water: ['नदी', 'समुद्र', 'सागर', 'तालाब', 'झील', 'पानी', 'जल=', 'कुआँ', 'कुआं', 'नीर='],
       house: ['घर=', 'घरों', 'झोपड़', 'गाँव', 'गांव', 'गृह=', 'दरवाज़', 'दरवाज'], mountain: ['पहाड़', 'पर्वत', 'शिखर'],
-      child: ['बच्च', 'लड़का', 'लड़की', 'बालक', 'बालिका', 'बेटा', 'बेटी', 'बिटिया', 'दोस्त', 'मित्र', 'छात्र'], book: ['किताब', 'पुस्तक', 'पढ़', 'कहानी', 'पाठशाला', 'स्कूल', 'शिक्षक', 'अध्यापक', 'कविता'],
+      child: ['बच्च', 'लड़का', 'लड़की', 'बालक', 'बालिका', 'बेटा', 'बेटी', 'बिटिया', 'दोस्त', 'मित्र', 'छात्र'], book: ['किताब', 'पुस्तक', 'पढ़', 'कहानी', 'स्कूल', 'स्कूल', 'शिक्षक', 'अध्यापक', 'कविता'],
       heart: ['प्यार', 'प्रेम', 'दिल=', 'हृदय', 'माँ=', 'माता', 'पिता', 'ममता'], kite: ['पतंग'], diya: ['दीया', 'दीपक', 'दीप=', 'दीपावली', 'दिवाली'], mango: ['आम=', 'आमों', 'फल=', 'फलों'],
       boat: ['नाव', 'नौका', 'जहाज़', 'जहाज'], bell: ['घंटी', 'घण्टी', 'घंटा'], rabbit: ['खरगोश'], cat: ['बिल्ली', 'बिलौटा'], dog: ['कुत्ता', 'कुत्ते', 'पिल्ला'], elephant: ['हाथी', 'गज='], cow: ['गाय', 'बछड़ा', 'दूध=', 'बैल='],
       road: ['सड़क', 'रास्ता', 'रास्ते', 'राह=', 'पथ=', 'मार्ग', 'यात्रा'],
@@ -322,6 +322,20 @@
 .rd-bar{width:90px;height:10px;border-radius:99px;background:var(--sunk);border:1px solid var(--line);overflow:hidden}
 .rd-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD23F,#22C55E);border-radius:99px;transition:width .5s cubic-bezier(.3,.8,.3,1)}
 .rd-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 0}
+/* Panels is a narrative: five panels of story are taller than a phone's stage, and at phone width the player clips
+   rather than scrolls, so the mode owns a scroller instead of the page. The list scrolls inside the stage and the play
+   control stays fixed above it - the same shape as sort.js's chip tray: scroll the part that can be long, keep the
+   control in view. No markup change, so the wide layout is untouched. */
+.rd.rd-m-panels{height:100%;min-height:0;display:flex;flex-direction:column}
+.rd.rd-m-panels>.rd-head,.rd.rd-m-panels>.rd-how{flex:none}
+.rd.rd-m-panels>.rd-main{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rd.rd-m-panels>.rd-main>.rd-tools{position:sticky;top:0;z-index:3;background:var(--surface);padding:6px 0 8px;margin:0 0 2px}
+/* At phone width the stage is the phone's own height and the player clips rather than scrolls, so in panels mode the
+   chrome gives its room to the story: a child who has opened the lab already knows what it is, and a 60px strip of a
+   panel is not reading. The play button stays, because that is the control this mode needs. Same 760px breakpoint the
+   player itself uses for the clipping, so the rule applies exactly where the problem exists; every other mode and the
+   wide layout are untouched. */
+@media(max-width:760px){.rd.rd-m-panels>.rd-head,.rd.rd-m-panels>.rd-how{display:none}.rd.rd-m-panels>.rd-main>.rd-tools{padding:4px 0 6px}}
 @media(min-width:560px){.rd-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.rd-grid{grid-template-columns:1fr 1fr 1fr}}
 .rd-pan{position:relative;display:flex;flex-direction:column;padding:0;text-align:start;border:3px solid var(--surface);border-radius:20px;background:var(--surface);overflow:hidden;box-shadow:0 3px 10px rgba(6,18,51,.16);transition:transform .2s cubic-bezier(.3,1.3,.5,1),box-shadow .2s,border-color .2s}
@@ -404,7 +418,7 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
 .rd-rl.act{background:color-mix(in srgb,#FFD23F 22%,var(--surface))}
 .rd-sy{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:clamp(17px,4.6vw,21px)}
 .rd-wg{display:inline-flex;gap:2px}
-@media(max-width:560px){.rd-rl{flex-wrap:wrap;gap:6px 10px}.rd-rl .rd-sy{order:3;flex:1 1 100%}.rd-rl .rd-meta{order:2;flex-direction:row;gap:6px;margin-left:auto}.rd-sp{padding:3px 6px;min-height:34px}}
+@media(max-width:560px){.rd{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.rd-rl{flex-wrap:wrap;gap:6px 10px}.rd-rl .rd-sy{order:3;flex:1 1 100%}.rd-rl .rd-meta{order:2;flex-direction:row;gap:6px;margin-left:auto}.rd-sp{padding:3px 6px;min-height:34px}}
 .rd-sp{padding:4px 8px;min-height:36px;display:inline-flex;align-items:center;border-radius:10px;background:var(--sunk);border:2px solid var(--line);font-weight:600;line-height:1.2;transition:transform .12s,background .12s}
 .rd-sp.weak{border-style:dashed;font-weight:400;opacity:.85}
 .rd-sp.now{background:#FFD23F;color:#1E293B;border-color:#F5B90A;transform:scale(1.14);box-shadow:0 3px 8px rgba(245,185,10,.5)}
@@ -454,14 +468,31 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
       const max = c.mode === 'panels' ? 12 : c.mode === 'rhythm' ? 16 : 24;
       if (!Array.isArray(p.lines) || p.lines.length < 2 || p.lines.length > max) e.push(`passage.lines: 2 to ${max} lines for mode ${c.mode}`);
       else {
-        lines = p.lines;
+        // A line is either one string (printed in both page languages, as every lab written before this did) or an
+        // { en, hi } pair (printed in the language the page is reading). A pair keeps a Hindi page from showing an
+        // English sentence, and a plain string keeps every existing def valid.
+        const one = (v, i, lg) => {
+          const where = `passage.lines[${i}]` + (lg ? '.' + lg : '');
+          if (typeof v !== 'string' || !v.trim()) { e.push(`${where}: a non-empty string`); return; }
+          if (v.length > 240) e.push(`${where}: at most 240 characters (keep it a short retelling)`);
+          if (lg === 'en' && (DEV.test(v) || !LAT.test(v))) e.push(`${where}: the English line must be in English letters`);
+          if (lg === 'hi' && !DEV.test(v)) e.push(`${where}: the Hindi line must be in Devanagari`);
+        };
+        lines = p.lines.map((l) => (typeof l === 'string' ? l : (l && typeof l === 'object' ? (l.en || '') : '')));
         p.lines.forEach((l, i) => {
-          if (typeof l !== 'string' || !l.trim()) { e.push(`passage.lines[${i}]: a non-empty string`); return; }
-          if (l.length > 240) e.push(`passage.lines[${i}]: at most 240 characters (keep it a short retelling)`);
-          if (c.lang === 'en' && (DEV.test(l) || !LAT.test(l))) e.push(`passage.lines[${i}]: lang is 'en', so write the line in English`);
-          if ((c.lang === 'hi' || c.lang === 'sa') && !DEV.test(l)) e.push(`passage.lines[${i}]: lang is '${c.lang}', so write the line in Devanagari`);
+          if (typeof l === 'string') {
+            one(l, i, null);
+            if (c.lang === 'en' && (DEV.test(l) || !LAT.test(l))) e.push(`passage.lines[${i}]: lang is 'en', so write the line in English`);
+            if ((c.lang === 'hi' || c.lang === 'sa') && !DEV.test(l)) e.push(`passage.lines[${i}]: lang is '${c.lang}', so write the line in Devanagari`);
+            return;
+          }
+          if (!l || typeof l !== 'object' || Array.isArray(l)) { e.push(`passage.lines[${i}]: a non-empty string, or { en, hi }`); return; }
+          Object.keys(l).forEach((k) => { if (!['en', 'hi'].includes(k)) e.push(`passage.lines[${i}]: unknown key ${k}`); });
+          one(l.en, i, 'en');
+          one(l.hi, i, 'hi');
         });
-        if (p.lines.join(' ').length > 2600) e.push('passage: too long; a short original retelling please');
+        const joined = p.lines.map((l) => (typeof l === 'string' ? l : [l && l.en, l && l.hi].filter(Boolean).join(' ')));
+        if (joined.join(' ').length > 2600) e.push('passage: too long; a short original retelling please');
       }
       if (p.art != null) {
         if (!Array.isArray(p.art) || (lines && p.art.length !== lines.length) || p.art.some((a) => typeof a !== 'string' || !ID_RE.test(a))) e.push('passage.art: one asset id (letters, digits, - _) per line');
@@ -469,8 +500,11 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
       }
     }
     const all = lines && lines.every((l) => typeof l === 'string') ? lines : [];
-    const bag = new Set(); all.forEach((l) => tokens(l).filter(isWordTok).forEach((t) => bag.add(norm(t))));
-    const flat = norm(all.join(' '));
+    // Word and character checks read every language the passage carries, so a bilingual line passes whichever
+    // language its word or character name is written in.
+    const every = (p && Array.isArray(p.lines)) ? p.lines.map((l) => (typeof l === 'string' ? l : (l && typeof l === 'object' ? [l.en || '', l.hi || ''].join(' ') : ''))) : all;
+    const bag = new Set(); every.forEach((l) => tokens(l).filter(isWordTok).forEach((t) => bag.add(norm(t))));
+    const flat = norm(every.join(' '));
     if (c.words != null) {
       if (!Array.isArray(c.words) || c.words.length > 12) e.push('words: an array of at most 12');
       else {
@@ -568,9 +602,14 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
   // ------------------------------------------------------------ the view
   function reader(root, cfg, api) {
     const mode = cfg.mode;
-    const lines = cfg.passage.lines;
+    // The page language decides which half of an { en, hi } line is drawn, so a Hindi page reads Hindi panels.
+    // A plain string is the same on both pages, which is what every lab written before this relied on.
+    const pageLang = api.lang ? api.lang() : 'en';
+    const pick = (l) => (typeof l === 'string' ? l : (l && typeof l === 'object' ? (l[pageLang] || l.en || '') : ''));
+    const lines = cfg.passage.lines.map(pick);
     const uid = 'rd' + (++UID);
-    const pLang = cfg.lang;
+    const bilingual = cfg.passage.lines.some((l) => l && typeof l === 'object');
+    const pLang = bilingual ? (pageLang === 'en' ? 'en' : 'hi') : cfg.lang;
     const spLang = pLang === 'en' ? 'en' : 'hi';
     const tp = (x) => (typeof x === 'string' ? x : api.t(x));
     const tr = (en, hi) => api.t(T2(en, hi));
@@ -834,7 +873,7 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
       return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tr('The feeling line of the story', 'कहानी की भाव-रेखा'))}">
         <rect x="0" y="0" width="${W}" height="${Y(0.5)}" rx="10" fill="#FFD23F" opacity=".14"/><rect x="0" y="${Y(0.5)}" width="${W}" height="${H - 26 - Y(0.5) + 24}" rx="10" fill="#7FB2FF" opacity=".14"/>
         <path d="M0 ${Y(0.5)}H${W}" stroke="var(--line)" stroke-dasharray="4 5" stroke-width="1.500"/>
-        <text x="8" y="14">${esc(tr('happy side', 'ख़ुशी की ओर'))}</text><text x="8" y="${Y(0) + 4}">${esc(tr('hard feelings', 'कठिन भाव'))}</text>
+        <text x="8" y="14">${esc(tr('happy side', 'ख़ुशी की ओर'))}</text><text x="8" y="${Y(0) + 4}">${esc(tr('hard feelings', 'मुश्किल भाव'))}</text>
         ${Array.from({ length: n }, (_, i) => `<text x="${X(i)}" y="${H - 3}" text-anchor="middle">${i + 1}</text>`).join('')}
         ${d ? `<path class="ln" d="${d}" pathLength="1000"/>` : ''}
         ${pts.map((p) => `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle r="11" fill="${EMO[p[3]].c}" stroke="#7C2D12" stroke-width="2"/><text y="4" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#1E293B">${p[2] + 1}</text></g>`).join('')}</svg>`;
@@ -843,7 +882,7 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
       const es = S.emo; const n = es.length; if (es.some((x) => !x)) return '';
       let low = 0; es.forEach((e, i) => { if (EMO[e].v < EMO[es[low]].v) low = i; });
       const nm = (e) => api.t(EMO[e].n);
-      return fmt(tr('The story starts with {a}, its hardest moment is at line {l} ({b}), and it ends with {c}.', 'कहानी {a} से शुरू होती है, सबसे कठिन क्षण पंक्ति {l} पर है ({b}), और अंत {c} पर होता है।'), { a: nm(es[0]), l: low + 1, b: nm(es[low]), c: nm(es[n - 1]) });
+      return fmt(tr('The story starts with {a}, its hardest moment is at line {l} ({b}), and it ends with {c}.', 'कहानी {a} से शुरू होती है, सबसे मुश्किल क्षण पंक्ति {l} पर है ({b}), और अंत {c} पर होता है।'), { a: nm(es[0]), l: low + 1, b: nm(es[low]), c: nm(es[n - 1]) });
     }
     VIEW['emotion-map'] = () => {
       const n = lines.length; const all = S.emo.every((x) => x);
@@ -868,7 +907,7 @@ button.rd-w.found:after{content:" \\2713";font-size:.8em;color:#0F766E}
       } else {
         S.wrong.add(id); S.tries++;
         const side = EMO[right].side;
-        const hint = S.tries >= 2 ? (side === 'hard' ? tr(' Hint: it is a hard feeling.', ' संकेत: यह कठिन भाव है।') : side === 'good' ? tr(' Hint: it is a happy-side feeling.', ' संकेत: यह ख़ुशी की ओर का भाव है।') : tr(' Hint: it is a feeling in between.', ' संकेत: यह बीच का भाव है।')) : '';
+        const hint = S.tries >= 2 ? (side === 'hard' ? tr(' Hint: it is a hard feeling.', ' संकेत: यह मुश्किल भाव है।') : side === 'good' ? tr(' Hint: it is a happy-side feeling.', ' संकेत: यह ख़ुशी की ओर का भाव है।') : tr(' Hint: it is a feeling in between.', ' संकेत: यह बीच का भाव है।')) : '';
         S.fb = { ok: false, m: tr('Not quite. Read the line again and look at the clue words.', 'ठीक नहीं। पंक्ति फिर पढ़ो और संकेत वाले शब्द देखो।') + hint };
         rerender(); live(S.fb.m); api.emit('answered:wrong');
       }

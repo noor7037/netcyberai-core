@@ -127,7 +127,7 @@
           p++;
           if (AGG.includes(name)) {
             if (acceptOp('*')) {
-              if (name !== 'COUNT') throw E(`${name}(*) does not make sense; only COUNT(*) does. Give ${name} a column.`, `${name}(*) सही नहीं है; केवल COUNT(*) चलता है। ${name} को स्तंभ दो।`);
+              if (name !== 'COUNT') throw E(`${name}(*) does not make sense; only COUNT(*) does. Give ${name} a column.`, `${name}(*) सही नहीं है; सिर्फ़ COUNT(*) चलता है। ${name} को स्तंभ दो।`);
               expectOp(')');
               return { k: 'fn', name, star: true, args: [] };
             }
@@ -363,7 +363,7 @@
         if (j.left && !matched) next.push({ rows: env.rows.concat([null]), rid: env.rid });
       });
       envs = next;
-      if (next.length > 20000) throw E('That join makes too many rows. Check the ON condition.', 'यह जोड़ बहुत अधिक पंक्तियाँ बनाता है। ON शर्त जाँचो।');
+      if (next.length > 20000) throw E('That join makes too many rows. Check the ON condition.', 'यह जोड़ बहुत ज़्यादा पंक्तियाँ बनाता है। ON शर्त जाँचो।');
     });
     if (q.joins.length) stages.push({ k: 'join', n: envs.length });
     if (q.where) {
@@ -558,7 +558,7 @@
   const FERR = {
     '#DIV/0!': T2('You divided by zero. Check the cells you divide by.', 'तुमने शून्य से भाग दिया। भाजक वाले खानों को जाँचो।'),
     '#NAME?': T2('I do not know a word in the formula. Use SUM, AVERAGE, MIN, MAX, COUNT or ROUND, and cells like B2.', 'सूत्र का कोई शब्द मुझे नहीं पता। SUM, AVERAGE, MIN, MAX, COUNT या ROUND और B2 जैसे खाने लिखो।'),
-    '#VALUE!': T2('A cell with words was used in a sum. Only numbers can be added.', 'शब्दों वाला खाना जोड़ में आ गया। केवल संख्याएँ जोड़ी जा सकती हैं।'),
+    '#VALUE!': T2('A cell with words was used in a sum. Only numbers can be added.', 'शब्दों वाला खाना जोड़ में आ गया। सिर्फ़ संख्याएँ जोड़ी जा सकती हैं।'),
     '#REF!': T2('That cell or column is not in the sheet.', 'यह खाना या स्तंभ शीट में नहीं है।'),
     '#SYNTAX': T2('The formula is not complete. Check the brackets and commas, like =SUM(B2:B9).', 'सूत्र पूरा नहीं है। कोष्ठक और अल्पविराम जाँचो, जैसे =SUM(B2:B9)।'),
     '#NUM!': T2('The answer is too big or not a number.', 'उत्तर बहुत बड़ा है या संख्या नहीं है।'),
@@ -736,7 +736,7 @@
   // ---------------------------------------------------------------- UI text
   const U = {
     sample: T2('Sample data', 'नमूना डेटा'),
-    modes: { sql: T2('SQL lab', 'SQL प्रयोगशाला'), 'sort-filter': T2('Sort and filter', 'छाँटो और फ़िल्टर करो'), group: T2('Group and total', 'समूह बनाओ और जोड़ो'), join: T2('Join two tables', 'दो तालिकाएँ जोड़ो'), spreadsheet: T2('Spreadsheet', 'स्प्रेडशीट') },
+    modes: { sql: T2('SQL lab', 'SQL प्रयोग कक्ष'), 'sort-filter': T2('Sort and filter', 'छाँटो और फ़िल्टर करो'), group: T2('Group and total', 'समूह बनाओ और जोड़ो'), join: T2('Join two tables', 'दो तालिकाएँ जोड़ो'), spreadsheet: T2('Spreadsheet', 'स्प्रेडशीट') },
     task: T2('Your task', 'तुम्हारा काम'),
     question: T2('Question', 'प्रश्न'),
     run: T2('Run', 'चलाओ'),
@@ -761,14 +761,14 @@
     apply: T2('Apply filter', 'फ़िल्टर लगाओ'),
     clearAll: T2('Clear all', 'सब हटाओ'),
     sortHint: T2('Tap a column name to sort. Tap again to reverse. A third tap clears.', 'छाँटने के लिए स्तंभ का नाम दबाओ। उलटने के लिए फिर दबाओ। तीसरी बार दबाने पर हट जाता है।'),
-    ops: { '=': T2('is', 'बराबर'), '<>': T2('is not', 'बराबर नहीं'), '>': T2('is more than', 'से अधिक'), '>=': T2('is at least', 'कम से कम'), '<': T2('is less than', 'से कम'), '<=': T2('is at most', 'अधिक से अधिक'), like: T2('contains', 'में शामिल है') },
+    ops: { '=': T2('is', 'बराबर'), '<>': T2('is not', 'बराबर नहीं'), '>': T2('is more than', 'से ज़्यादा'), '>=': T2('is at least', 'कम से कम'), '<': T2('is less than', 'से कम'), '<=': T2('is at most', 'ज़्यादा से ज़्यादा'), like: T2('contains', 'में शामिल है') },
     groupBy: T2('Group by', 'समूह का आधार'),
     valueCol: T2('Add up the column', 'जोड़ने वाला स्तंभ'),
     howCalc: T2('Work out', 'क्या निकालें'),
     fns: { COUNT: T2('COUNT: how many', 'COUNT: कितने'), SUM: T2('SUM: total', 'SUM: कुल'), AVG: T2('AVG: average', 'AVG: औसत'), MIN: T2('MIN: smallest', 'MIN: सबसे छोटा'), MAX: T2('MAX: largest', 'MAX: सबसे बड़ा') },
     groupHint: T2('Tap a text column to group by it, or a number column to add up.', 'समूह के लिए शब्दों वाला स्तंभ और जोड़ने के लिए संख्या वाला स्तंभ दबाओ।'),
     joinKind: T2('Kind of join', 'जोड़ का प्रकार'),
-    inner: T2('INNER: only rows with a partner', 'INNER: केवल जोड़ीदार वाली पंक्तियाँ'),
+    inner: T2('INNER: only rows with a partner', 'INNER: सिर्फ़ जोड़ीदार वाली पंक्तियाँ'),
     leftJ: T2('LEFT: keep every row of the first table', 'LEFT: पहली तालिका की हर पंक्ति रखो'),
     joinOn: T2('Join on the column', 'जोड़ का स्तंभ'),
     joinHint: T2('Rows with the same colour in the joining column belong together. Grey rows have no partner.', 'जोड़ वाले स्तंभ में एक रंग की पंक्तियाँ साथ-साथ हैं। स्लेटी पंक्तियों का जोड़ीदार नहीं है।'),
@@ -787,7 +787,7 @@
     more: (n) => T2(`Showing the first ${n} rows.`, `पहली ${n} पंक्तियाँ दिखाई गई हैं।`),
     needLiquid: T2('Type something first.', 'पहले कुछ लिखो।'),
     needNum: T2('Pick a number column to add up.', 'जोड़ने के लिए संख्या वाला स्तंभ चुनो।'),
-    notShared: T2('Only a column that is in both tables can join them.', 'केवल वह स्तंभ जो दोनों तालिकाओं में है, उन्हें जोड़ सकता है।'),
+    notShared: T2('Only a column that is in both tables can join them.', 'सिर्फ़ वह स्तंभ जो दोनों तालिकाओं में है, उन्हें जोड़ सकता है।'),
     empty: T2('(empty)', '(खाली)'),
   };
   const PALETTE = [

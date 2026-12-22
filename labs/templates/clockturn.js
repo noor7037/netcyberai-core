@@ -29,11 +29,12 @@
   }
   const h12 = (m) => { const h = Math.floor(m / 60) % 12; return h === 0 ? 12 : h; };
   const ampm = (m) => (Math.floor(m / 60) % 24 < 12 ? 'am' : 'pm');
+  const dv = (n) => String(n).replace(/[0-9]/g, (d) => '०१२३४५६७८९'[+d]);
   const words = (mins, T) => {
     const h = Math.floor(mins / 60), m2 = mins % 60;
-    if (h && m2) return T(h + (h === 1 ? ' hour ' : ' hours ') + m2 + (m2 === 1 ? ' minute' : ' minutes'), h + ' घंटे ' + m2 + ' मिनट');
+    if (h && m2) return T(h + (h === 1 ? ' hour ' : ' hours ') + m2 + (m2 === 1 ? ' minute' : ' minutes'), dv(h) + ' घंटे ' + dv(m2) + ' मिनट');
     if (h) return T(h + (h === 1 ? ' hour' : ' hours'), h + ' घंटे');
-    return T(m2 + (m2 === 1 ? ' minute' : ' minutes'), m2 + ' मिनट');
+    return T(m2 + (m2 === 1 ? ' minute' : ' minutes'), dv(m2) + ' मिनट');
   };
 
   NCA_T.register({
@@ -44,8 +45,8 @@
       about: { en: 'Turn the minute hand in fives and watch the hour hand follow, then say how long has passed, or write the time the 24-hour way.', hi: 'मिनट की सुई को पाँच-पाँच में घुमाओ और घंटे की सुई को साथ चलते देखो, फिर बताओ कितना समय बीता, या समय को 24 घंटे के तरीके से लिखो।' },
       subjects: 'maths 3-8 (time, elapsed time, 24-hour clock)',
       config: "{ mode: 'elapsed', time: '09:15', ask: 135 }",
-      targets: ['answer', 'again', 'step:*'],
-      events: ['set:*', 'answered:right', 'answered:wrong'],
+      targets: ['answer', 'answer:0', 'answer:1', 'answer:2', 'again', 'step:*', 'step:5', 'step:60'],
+      events: ['set:*', 'turned:*', 'answered:right', 'answered:wrong'],
       notes: 'Every time is minutes since midnight: the hands, the digital strip, the elapsed reading and the answer plaques all come from config.time and config.ask, so the face and the answer cannot drift apart. The plaques open only when the hands stand at the asked time.',
     },
     id: 'clockturn',
@@ -54,7 +55,8 @@
     validate(c) {
       const e = [];
       if (!c || typeof c !== 'object' || Array.isArray(c)) return ['config must be an object'];
-      Object.keys(c).forEach((k) => { if (!['mode', 'time', 'ask'].includes(k)) e.push('unknown key: ' + k); });
+      Object.keys(c).forEach((k) => { if (!['mode', 'time', 'ask', 'minuteStep'].includes(k)) e.push('unknown key: ' + k); });
+      if (c.minuteStep !== undefined && (!Number.isInteger(c.minuteStep) || c.minuteStep < 1 || c.minuteStep > 30)) e.push('minuteStep: whole minutes, 1 to 30 (default 5)');
       if (!['elapsed', '24h', 'set'].includes(c.mode)) e.push("mode: one of 'elapsed', '24h', 'set'");
       const start = parseTime(c.time);
       if (isNaN(start)) e.push("time: 'HH:MM' with hours 0-23 and minutes 0-59");
@@ -75,8 +77,10 @@
       return e;
     },
 
-    keys() {
-      return { targets: ['answer', 'again', 'step:*'], events: ['set:*', 'answered:right', 'answered:wrong'] };
+    keys(c) {
+      const mStep = Number.isInteger(c && c.minuteStep) ? c.minuteStep : 5;
+      // A bare `answer` and `step:*` stay declared for the Class 5 defs written before the keys were split.
+      return { targets: ['answer', 'answer:0', 'answer:1', 'answer:2', 'again', 'step:*', 'step:' + mStep, 'step:60'], events: ['set:*', 'turned:*', 'answered:right', 'answered:wrong'] };
     },
 
     demo: { mode: 'elapsed', time: '09:15', ask: 135 },
@@ -85,6 +89,7 @@
       const t = (x) => api.t(x);
       const T = (en, hi) => t({ en, hi });
       const cfg = config || {};
+      const mStep = Number.isInteger(cfg.minuteStep) ? cfg.minuteStep : 5;
       const mode = cfg.mode || 'elapsed';
       const start = parseTime(cfg.time);
       const target = mode === 'elapsed' ? (typeof cfg.ask === 'number' ? start + cfg.ask : parseTime(cfg.ask)) : parseTime(cfg.ask);
@@ -191,7 +196,7 @@
         if (mode === '24h') {
           return { head: T('It is ' + hm(start) + '. Turn to ' + h12(target) + ':' + pad(target % 60) + ' in the afternoon.', hm(start) + ' बजे हैं। दोपहर ' + h12(target) + ':' + pad(target % 60) + ' पर घुमाओ।'), sub: T('the hour hand is the short one', 'घंटे की सुई छोटी है') };
         }
-        return { head: T('Turn the clock to ' + hm(target), 'घड़ी को ' + hm(target) + ' पर घुमाओ'), sub: T('each tap of the brass key moves five minutes', 'पीतल की कुंजी का हर टैप पाँच मिनट चलाता है') };
+        return { head: T('Turn the clock to ' + hm(target), 'घड़ी को ' + hm(target) + ' पर घुमाओ'), sub: T('each tap of the brass key moves ' + mStep + (mStep === 1 ? ' minute' : ' minutes'), 'पीतल की कुंजी का हर टैप ' + dv(mStep) + ' मिनट चलाता है') };
       }
 
       function draw() {
@@ -229,13 +234,13 @@
           ${sl.slice(0, 2).map((ln, q) => `<text x="${W / 2}" y="${plateTop + (hl.length > 1 ? 47 : 41) + q * 12}" font-size="11" font-weight="700" text-anchor="middle" fill="#6B4A1E">${esc(ln)}</text>`).join('')}
           ${scene}
           ${pl}
-          <g class="clk-tap" data-key="step:5" role="button" tabindex="0">
+          <g class="clk-tap" data-key="step:${mStep}" role="button" tabindex="0">
             <rect x="12" y="${geo.keyTop + 6}" width="126" height="34" rx="8" fill="url(#${u}-br)" stroke="#7A5A12" stroke-width="1.8"/>
-            <text x="75" y="${geo.keyTop + 29}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3A2A05">${esc(T('+ 5 minutes', '+ 5 मिनट'))}</text>
+            <text x="75" y="${geo.keyTop + 29}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3A2A05">${esc(T('+ ' + mStep + (mStep === 1 ? ' minute' : ' minutes'), '+ ' + dv(mStep) + ' मिनट'))}</text>
           </g>
           <g class="clk-tap" data-key="step:60" role="button" tabindex="0">
             <rect x="146" y="${geo.keyTop + 6}" width="112" height="34" rx="8" fill="url(#${u}-wd)" stroke="#8A5A2B" stroke-width="1.6"/>
-            <text x="202" y="${geo.keyTop + 29}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3B2412">${esc(T('+ 1 hour', '+ 1 घंटा'))}</text>
+            <text x="202" y="${geo.keyTop + 29}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3B2412">${esc(T('+ 1 hour', '+ १ घंटा'))}</text>
           </g>
           <g class="clk-tap" data-key="again" role="button" tabindex="0">
             <rect x="${W - 110}" y="${geo.keyTop + 6}" width="98" height="34" rx="8" fill="url(#${u}-wd)" stroke="#8A5A2B" stroke-width="1.6"/>
@@ -251,13 +256,14 @@
       }
 
       function step(mins) {
-        if (!api.allowed('step:*')) { api.nudge(); return; }
+        if (!api.allowed('step:' + mins)) { api.nudge(); return; }
         if (S.stage !== 'turn') return;
         S.now = (S.now + mins) % 1440;
         S.moves += 1;
         const at = hm(S.now);
         api.record(T('Turned the hands to ' + at, 'सुइयाँ ' + at + ' पर घुमाईं'));
         draw();
+        api.emit('turned:' + at);
         if (S.now === target) {
           openKeys();
           api.emit('set:' + at);
@@ -267,7 +273,7 @@
 
       function answer(i) {
         if (!S.opts) return;
-        if (!api.allowed('answer')) { api.nudge(); return; }
+        if (!api.allowed('answer:' + i) && !api.allowed('answer')) { api.nudge(); return; }
         const v = S.opts[i];
         if (String(v) === String(K.right)) {
           S.done = true; S.stage = 'done'; S.opts = null; S.fbKind = 'good'; S.fb = null;

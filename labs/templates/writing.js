@@ -32,7 +32,7 @@
         S('close', 'Closing words', 'समापन', 'The polite words just before your name.', 'नाम से ठीक पहले के शिष्ट शब्द।'),
         S('signature', 'Your name', 'तुम्हारा नाम', 'Your name comes last.', 'सबसे अंत में तुम्हारा नाम।', { st: 'sig' }),
       ],
-      tips: [T2('Begin with Sir or Madam and close with Yours faithfully.', "'Sir' या 'Madam' से शुरू करो और 'Yours faithfully' से अंत करो।"), T2('Keep the subject line short.', 'विषय-पंक्ति छोटी रखो।'), T2('Use polite, simple words and no slang.', 'शिष्ट और सरल शब्द लिखो, बोलचाल के नहीं।')],
+      tips: [T2('Begin with Sir or Madam and close with Yours faithfully.', "'Sir' या 'Madam' से शुरू करो और 'Yours faithfully' से अंत करो।"), T2('Keep the subject line short.', 'विषय-पंक्ति छोटी रखो।'), T2('Use polite, simple words and no slang.', 'शिष्ट और आसान शब्द लिखो, बोलचाल के नहीं।')],
       tipsHi: [T2("Write 'सेवा में' before the receiver.", "पाने वाले से पहले 'सेवा में' लिखो।"), T2("Greet with 'महोदय' or 'महोदया' after the subject.", "विषय के बाद 'महोदय' या 'महोदया' से संबोधित करो।"), T2("Close with 'भवदीय' and your name.", "अंत में 'भवदीय' और अपना नाम लिखो।")],
     },
     'informal-letter': {
@@ -51,7 +51,7 @@
     notice: {
       c: '#FF7A1A', ct: '#1E293B', name: T2('Notice', 'सूचना'), icon: 'notice',
       slots: [
-        S('issuer', 'Issuer', 'संस्था का नाम', 'Who gives the notice: the name of the school or club.', 'सूचना कौन दे रहा है: विद्यालय या क्लब का नाम।', { al: 'c', st: 'b' }),
+        S('issuer', 'Issuer', 'संस्था का नाम', 'Who gives the notice: the name of the school or club.', 'सूचना कौन दे रहा है: स्कूल या क्लब का नाम।', { al: 'c', st: 'b' }),
         S('title', 'Title', 'शीर्षक', 'The one word that names this kind of writing.', 'इस लेखन का नाम बताने वाला एक शब्द।', { al: 'c', st: 'h' }),
         S('date', 'Date', 'दिनांक', 'The day on which the notice is written.', 'जिस दिन सूचना लिखी गई।'),
         S('heading', 'Heading', 'विषय-शीर्षक', 'What the notice is about, in a few words.', 'सूचना किस बारे में है, कुछ शब्दों में।', { al: 'c', st: 'u' }),
@@ -64,7 +64,7 @@
       c: '#02CFF9', ct: '#1E293B', name: T2('Report', 'रिपोर्ट'), icon: 'paper',
       slots: [
         S('headline', 'Headline', 'शीर्षक', 'A short title that tells the event.', 'घटना बताने वाला छोटा शीर्षक।', { al: 'c', st: 'h' }),
-        S('byline', 'Byline', 'रिपोर्टर का नाम', 'By, and the name of the reporter.', 'द्वारा, और रिपोर्टर का नाम।', { al: 'c', st: 'b' }),
+        S('byline', 'Byline', 'रिपोर्टर का नाम', 'By, and the name of the reporter.', 'किसने लिखा, और रिपोर्टर का नाम।', { al: 'c', st: 'b' }),
         S('dateline', 'Place and date', 'स्थान और दिनांक', 'Where the report comes from, and the day.', 'रिपोर्ट कहाँ से है और किस दिन की।', { al: 'c' }),
         S('body', 'Body', 'रिपोर्ट का मुख्य भाग', 'What, where, when and who first; then the details; then how it ended.', 'पहले क्या, कहाँ, कब, कौन; फिर ब्योरा; फिर अंत कैसे हुआ।', { multi: 1 }),
       ],
@@ -88,18 +88,18 @@
         S('body', 'Body', 'मुख्य भाग', 'The ideas and facts, one idea in each paragraph.', 'विचार और तथ्य, हर अनुच्छेद में एक विचार।', { multi: 1 }),
         S('conclusion', 'Conclusion', 'उपसंहार', 'Ends with a thought for the reader to keep.', 'पाठक के याद रखने लायक विचार के साथ अंत।'),
       ],
-      tips: [T2('One idea in each paragraph.', 'हर अनुच्छेद में एक विचार।'), T2('The introduction says what the essay is about.', 'भूमिका बताती है कि निबंध किस बारे में है।'), T2('Finish with a thought to remember.', 'याद रखने लायक विचार पर समाप्त करो।')],
+      tips: [T2('One idea in each paragraph.', 'हर अनुच्छेद में एक विचार।'), T2('The introduction says what the essay is about.', 'भूमिका बताती है कि निबंध किस बारे में है।'), T2('Finish with a thought to remember.', 'याद रखने लायक विचार पर ख़त्म करो।')],
     },
     speech: {
       c: '#4400F0', ct: '#fff', name: T2('Speech', 'भाषण'), icon: 'mic',
       slots: [
         S('greeting', 'Greeting', 'संबोधन', 'Greet the audience, the most respected people first.', 'श्रोताओं का अभिवादन, सबसे आदरणीय पहले।'),
-        S('introduction', 'Opening', 'आरंभ', 'Say who you are and what you will speak about.', 'बताओ कि तुम कौन हो और किस विषय पर बोलोगे।'),
+        S('introduction', 'Opening', 'शुरू', 'Say who you are and what you will speak about.', 'बताओ कि तुम कौन हो और किस विषय पर बोलोगे।'),
         S('body', 'Main points', 'मुख्य बातें', 'Your points, one after another.', 'तुम्हारी बातें, एक के बाद एक।', { multi: 1 }),
         S('conclusion', 'Ending', 'समापन', 'A last thought or a call to act.', 'अंतिम विचार या कुछ करने का आह्वान।'),
         S('thanks', 'Thanks', 'धन्यवाद', 'Thank the listeners for their time.', 'सुनने के लिए श्रोताओं का धन्यवाद।', { al: 'c', st: 'b' }),
       ],
-      tips: [T2('Greet the audience first, the most respected first.', 'पहले श्रोताओं का अभिवादन करो, सबसे आदरणीय का पहले।'), T2('Say who you are and what you will talk about.', 'बताओ कि तुम कौन हो और किस बारे में बोलोगे।'), T2('Finish by thanking the listeners.', 'श्रोताओं का धन्यवाद करके समाप्त करो।')],
+      tips: [T2('Greet the audience first, the most respected first.', 'पहले श्रोताओं का अभिवादन करो, सबसे आदरणीय का पहले।'), T2('Say who you are and what you will talk about.', 'बताओ कि तुम कौन हो और किस बारे में बोलोगे।'), T2('Finish by thanking the listeners.', 'श्रोताओं का धन्यवाद करके ख़त्म करो।')],
     },
     email: {
       c: '#2563EB', ct: '#fff', name: T2('Email', 'ईमेल'), icon: 'at',
@@ -112,7 +112,7 @@
         S('close', 'Closing words', 'समापन', 'The polite words before your name.', 'नाम से पहले के शिष्ट शब्द।'),
         S('signature', 'Your name', 'तुम्हारा नाम', 'Your name comes last.', 'सबसे अंत में तुम्हारा नाम।', { st: 'sig' }),
       ],
-      tips: [T2('Fill the subject: readers decide to open an email by it.', 'विषय ज़रूर भरो: पाने वाला उसी से ईमेल खोलने का निर्णय लेता है।'), T2('Begin with a greeting and end with your name.', 'अभिवादन से शुरू करो और अपने नाम पर समाप्त करो।'), T2('Keep it short and polite.', 'छोटा और शिष्ट रखो।')],
+      tips: [T2('Fill the subject: readers decide to open an email by it.', 'विषय ज़रूर भरो: पाने वाला उसी से ईमेल खोलने का निर्णय लेता है।'), T2('Begin with a greeting and end with your name.', 'अभिवादन से शुरू करो और अपने नाम पर ख़त्म करो।'), T2('Keep it short and polite.', 'छोटा और शिष्ट रखो।')],
     },
     advertisement: {
       c: '#FFD23F', ct: '#1E293B', name: T2('Advertisement', 'विज्ञापन'), icon: 'horn',
@@ -132,7 +132,7 @@
         S('occasion', 'Occasion', 'अवसर', 'What the celebration is.', 'कौन-सा उत्सव या कार्यक्रम है।', { al: 'c', st: 'h' }),
         S('datetime', 'Date and time', 'दिनांक और समय', 'The day and the hour.', 'कौन-सा दिन और कितने बजे।', { al: 'c' }),
         S('venue', 'Venue', 'स्थान', 'Where it will be held.', 'कार्यक्रम कहाँ होगा।', { al: 'c' }),
-        S('rsvp', 'RSVP', 'उत्तर हेतु (RSVP)', 'Who to tell if you will come.', 'आओगे या नहीं, यह किसे बताना है।', { al: 'c', st: 'sig', opt: 1 }),
+        S('rsvp', 'RSVP', 'उत्तर के लिए (RSVP)', 'Who to tell if you will come.', 'आओगे या नहीं, यह किसे बताना है।', { al: 'c', st: 'sig', opt: 1 }),
       ],
       tips: [T2('Name the host first.', 'सबसे पहले आमंत्रित करने वाले का नाम लिखो।'), T2('Say what, when and where.', 'क्या, कब और कहाँ बताओ।'), T2('End with RSVP so guests can reply.', 'अंत में RSVP लिखो ताकि अतिथि उत्तर दे सकें।')],
     },
@@ -140,7 +140,7 @@
       c: '#14B8A6', ct: '#1E293B', name: T2('Article', 'लेख'), icon: 'paper',
       slots: [
         S('title', 'Title', 'शीर्षक', 'A catchy title for the topic.', 'विषय का आकर्षक शीर्षक।', { al: 'c', st: 'h' }),
-        S('byline', 'Byline', 'लेखक का नाम', 'By, and the name of the writer.', 'द्वारा, और लेखक का नाम।', { al: 'c', st: 'b' }),
+        S('byline', 'Byline', 'लेखक का नाम', 'By, and the name of the writer.', 'किसने लिखा, और लेखक का नाम।', { al: 'c', st: 'b' }),
         S('introduction', 'Introduction', 'भूमिका', 'Opens the topic and makes the reader curious.', 'विषय खोलती है और पाठक में जिज्ञासा जगाती है।'),
         S('body', 'Body', 'मुख्य भाग', 'Facts and views, one idea in each paragraph.', 'तथ्य और विचार, हर अनुच्छेद में एक विचार।', { multi: 1 }),
         S('conclusion', 'Conclusion', 'उपसंहार', 'Closes with a suggestion or a thought.', 'सुझाव या विचार के साथ समाप्त।'),
@@ -184,7 +184,12 @@
 .wr-bar{height:8px;border-radius:99px;background:var(--sunk,#E8EEF8);overflow:hidden;margin-top:-4px}
 .wr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wc),#22C55E);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .wr-grid{display:grid;gap:12px;align-items:start}
-.wr-tray{background:var(--surface,#fff);border:1.5px solid var(--line,#D8E0EE);border-radius:16px;padding:10px;position:sticky;top:0;z-index:3;box-shadow:0 8px 16px -12px rgba(6,18,51,.5)}
+.wr-tray{background:var(--surface,#fff);border:1.5px solid var(--line,#D8E0EE);border-radius:16px;padding:10px;position:static;box-shadow:0 8px 16px -12px rgba(6,18,51,.5)}
+/* The tray was position:sticky at top:0 with z-index 3, so at the tall box it floated over the slot column and
+   ate the tap on any slot that scrolled under it - measured on a real Class 6 English letter lab at 370x700,
+   where slot:sender, slot:date and slot:body all resolved to SECTION.wr-tray instead of the slot. A child picks a
+   piece from the tray and then has to tap a place; the tray is not needed on screen for that second tap, and the
+   short box already made it static. Static everywhere, so no slot can ever sit under it. (18 Dec 2026) */
 .wr-tray h4{margin:0 0 6px;font:700 .82rem/1.2 var(--font-display,inherit);color:var(--ink-2,#475569);letter-spacing:.02em}
 .wr-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 6px;margin:0;list-style:none}
 .wr-strip li{flex:none;scroll-snap-align:start}
@@ -193,8 +198,13 @@
 .wr-chip:hover{border-color:var(--wc)}
 .wr-chip[aria-pressed=true]{border-color:var(--wc);background:#fff;color:#1E293B;box-shadow:0 0 0 3px var(--wc),0 8px 16px -8px rgba(6,18,51,.5);transform:translateY(-2px)}
 .wr-chip:focus-visible,.wr-drop:focus-visible,.wr-pl:focus-visible,.wr-btn:focus-visible,.wr-mv:focus-visible{outline:3px solid var(--action,#2563EB);outline-offset:2px}
-.wr-hold{margin:6px 2px 0;font-size:.88rem;line-height:1.4;color:var(--ink-2,#475569);min-height:1.2em;white-space:pre-line}
+.wr-hold{margin:6px 2px 0;font-size:.88rem;line-height:1.4;color:var(--ink-2,#475569);min-height:1.2em;white-space:pre-line;pointer-events:none}
 .wr-hold:empty{display:none}
+/* The holding prompt is text, not a control, but it is drawn across the top of the slot column - so the moment a
+   child picks a part, the paragraph that says "now tap the place" sits over the places and eats the tap it asks
+   for. Measured on a real Class 6 English letter lab: before the pick every slot is reachable at 25 of 25 sampled
+   points; after it, 0 of 25, every blocked point resolving to this paragraph, which carries no data-key so the
+   click handler finds nothing. pointer-events:none lets the slot underneath take the tap. (18 Dec 2026) */
 .wr-tray.wr-tray-empty{position:static;padding:4px 10px}
 .wr-hold b{color:var(--ink,#1E293B)}
 .wr-empty{margin:0;padding:12px;text-align:center;font-weight:600;color:var(--good,#0F766E)}
@@ -261,6 +271,9 @@
   .wr-sheet{padding:22px 24px 20px}
 }
 @media (prefers-reduced-motion:reduce){.wr *,.wr *::after{animation:none!important;transition:none!important}}
+/* Short box: the sticky tray is 146 of a 198 px stage, so anything scrolled up into the sheet landed underneath it and
+   the slot controls could not be tapped at all. At 700 it is 197 of 346 and the fault does not appear (18 Dec 2026). */
+@media (max-height:560px){.wr-tray{position:static}}
 `;
 
   // ---------------------------------------------------------------- validation and keys (pure)
@@ -316,15 +329,15 @@
 
   const DEMO = {
     kind: 'formal-letter',
-    task: T2('Your school library has no new books. Write to the Principal and ask for some.', 'तुम्हारे विद्यालय के पुस्तकालय में नई किताबें नहीं हैं। प्रधानाचार्य को पत्र लिखकर कुछ किताबें माँगो।'),
+    task: T2('Your school library has no new books. Write to the Principal and ask for some.', 'तुम्हारे स्कूल के पुस्तकालय में नई किताबें नहीं हैं। प्रधानाचार्य को पत्र लिखकर कुछ किताबें माँगो।'),
     parts: [
-      { id: 'sender', slot: 'sender', text: T2('Anita Verma\nClass 8-B, Gyan Jyoti School\nLucknow – 226001', 'अनीता वर्मा\nकक्षा 8-ब, ज्ञान ज्योति विद्यालय\nलखनऊ – 226001') },
+      { id: 'sender', slot: 'sender', text: T2('Anita Verma\nClass 8-B, Gyan Jyoti School\nLucknow – 226001', 'अनीता वर्मा\nकक्षा 8-ब, ज्ञान ज्योति स्कूल\nलखनऊ – 226001') },
       { id: 'date', slot: 'date', text: T2('12 August 2026', '12 अगस्त 2026') },
-      { id: 'receiver', slot: 'receiver', text: T2('The Principal\nGyan Jyoti School\nLucknow – 226001', 'सेवा में,\nप्रधानाचार्य महोदय\nज्ञान ज्योति विद्यालय\nलखनऊ – 226001') },
-      { id: 'subject', slot: 'subject', text: T2('Request for new books in the school library', 'विद्यालय पुस्तकालय के लिए नई पुस्तकों हेतु निवेदन') },
+      { id: 'receiver', slot: 'receiver', text: T2('The Principal\nGyan Jyoti School\nLucknow – 226001', 'सेवा में,\nप्रधानाचार्य महोदय\nज्ञान ज्योति स्कूल\nलखनऊ – 226001') },
+      { id: 'subject', slot: 'subject', text: T2('Request for new books in the school library', 'स्कूल पुस्तकालय के लिए नई किताबों का अनुरोध') },
       { id: 'hello', slot: 'salutation', text: T2('Respected Sir,', 'आदरणीय महोदय,') },
-      { id: 'b1', slot: 'body', text: T2('I am a student of Class 8-B. I am writing to request some new books for our school library.', 'मैं कक्षा 8-ब की छात्रा हूँ। मैं आपसे विद्यालय पुस्तकालय के लिए कुछ नई पुस्तकें माँगने के लिए यह पत्र लिख रही हूँ।') },
-      { id: 'b2', slot: 'body', text: T2('Most of our books are old and torn, and many students find nothing new to read. Story books and science books are needed most.', 'हमारी अधिकतर पुस्तकें पुरानी और फटी हुई हैं, और कई विद्यार्थियों को पढ़ने के लिए कुछ नया नहीं मिलता। कहानी और विज्ञान की पुस्तकों की सबसे अधिक आवश्यकता है।') },
+      { id: 'b1', slot: 'body', text: T2('I am a student of Class 8-B. I am writing to request some new books for our school library.', 'मैं कक्षा 8-ब की छात्रा हूँ। मैं आपसे स्कूल पुस्तकालय के लिए कुछ नई पुस्तकें माँगने के लिए यह पत्र लिख रही हूँ।') },
+      { id: 'b2', slot: 'body', text: T2('Most of our books are old and torn, and many students find nothing new to read. Story books and science books are needed most.', 'हमारी अधिकतर पुस्तकें पुरानी और फटी हुई हैं, और कई विद्यार्थियों को पढ़ने के लिए कुछ नया नहीं मिलता। कहानी और विज्ञान की किताबों की सबसे ज़्यादा ज़रूरत है।') },
       { id: 'b3', slot: 'body', text: T2('I request you to order some new books soon. We shall be grateful to you.', 'आपसे निवेदन है कि शीघ्र ही कुछ नई पुस्तकें मँगवाएँ। हम आपके आभारी रहेंगे।') },
       { id: 'close', slot: 'close', text: T2('Yours faithfully,', 'भवदीया,') },
       { id: 'name', slot: 'signature', text: T2('Anita Verma', 'अनीता वर्मा') },
@@ -433,7 +446,14 @@
     }
 
     function pick(id) {
-      if (!api.allowed('part:' + id)) { api.nudge('part:' + id); return; }
+      // A placement here is two taps - pick a part, then tap its place - and the gate allows only the current step's
+      // target. So a step naming part:sender let the pick through and then refused every slot, and a step naming a
+      // slot refused the pick that has to come first. Neither shape could complete a placement, which made 60 writing
+      // labs across 58 files uncompletable in guided mode while they work perfectly in explore. sort.js already lets
+      // the second tap through when it names either the card or the group; this is the same fallback on both taps, and
+      // the pick side only opens the part that belongs in the named slot. (18 Dec 2026)
+      const own = byId[id] && byId[id].slot;
+      if (!api.allowed('part:' + id) && !(own && api.allowed('slot:' + own))) { api.nudge('part:' + id); return; }
       if (S.sel === id) { S.sel = null; say(''); S.checked = false; S.focus = `[data-part="${id}"]`; draw(); return; }
       S.sel = id;
       say(api.t(T2('Now tap the place on the page where it belongs.', 'अब पन्ने पर वह जगह छुओ जहाँ यह लगेगा।')));
@@ -443,7 +463,7 @@
     function place(sid) {
       const id = S.sel;
       if (!id) { say(api.t(T2('First tap a piece from the top.', 'पहले ऊपर से एक टुकड़ा छुओ।'))); draw(); return; }
-      if (!api.allowed('slot:' + sid)) { api.nudge('slot:' + sid); return; }
+      if (!api.allowed('slot:' + sid) && !(S.sel && api.allowed('part:' + S.sel))) { api.nudge('slot:' + sid); return; }
       const p = byId[id]; const s = slotDef[sid];
       if (p.slot !== sid) {
         S.shake = sid;

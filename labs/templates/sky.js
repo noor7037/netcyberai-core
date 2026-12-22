@@ -145,13 +145,13 @@
       day: T2('24 hours', '24 घंटे'), fact: T2('The only planet known to have life. It has liquid water and air with oxygen.', 'अकेला ग्रह जिस पर जीवन ज्ञात है। इस पर तरल पानी और ऑक्सीजन वाली हवा है।') },
     { id: 'mars', n: T2('Mars', 'मंगल'), a: 1.524, d: 6792, P: 686.98, L0: 355.45, rr: 132, sz: 6.5, col: '#D2553A', type: 'rocky', moons: T2('2', '2'), temp: -65,
       day: T2('24 hours 37 minutes', '24 घंटे 37 मिनट'), fact: T2('The red planet: its soil has iron oxide, like rust. India\'s Mangalyaan reached Mars in 2014.', 'लाल ग्रह: इसकी मिट्टी में आयरन ऑक्साइड (जंग जैसा) है। भारत का मंगलयान 2014 में मंगल पर पहुँचा।') },
-    { id: 'jupiter', n: T2('Jupiter', 'बृहस्पति'), a: 5.203, d: 142984, P: 4332.6, L0: 34.4, rr: 200, sz: 19, col: '#D9A86C', type: 'gas', moons: T2('more than 90', '90 से अधिक'), temp: -110,
-      day: T2('about 10 hours', 'लगभग 10 घंटे'), fact: T2('The biggest planet: more than 1,300 Earths could fit inside it. Its Great Red Spot is a storm bigger than the Earth.', 'सबसे बड़ा ग्रह: इसमें 1,300 से अधिक पृथ्वियाँ समा सकती हैं। इसका "बड़ा लाल धब्बा" पृथ्वी से भी बड़ा तूफ़ान है।') },
-    { id: 'saturn', n: T2('Saturn', 'शनि'), a: 9.537, d: 120536, P: 10759, L0: 49.94, rr: 254, sz: 16, col: '#E6CF8E', type: 'gas', moons: T2('more than 140', '140 से अधिक'), temp: -140,
+    { id: 'jupiter', n: T2('Jupiter', 'बृहस्पति'), a: 5.203, d: 142984, P: 4332.6, L0: 34.4, rr: 200, sz: 19, col: '#D9A86C', type: 'gas', moons: T2('more than 90', '90 से ज़्यादा'), temp: -110,
+      day: T2('about 10 hours', 'लगभग 10 घंटे'), fact: T2('The biggest planet: more than 1,300 Earths could fit inside it. Its Great Red Spot is a storm bigger than the Earth.', 'सबसे बड़ा ग्रह: इसमें 1,300 से ज़्यादा पृथ्वियाँ समा सकती हैं। इसका "बड़ा लाल धब्बा" पृथ्वी से भी बड़ा तूफ़ान है।') },
+    { id: 'saturn', n: T2('Saturn', 'शनि'), a: 9.537, d: 120536, P: 10759, L0: 49.94, rr: 254, sz: 16, col: '#E6CF8E', type: 'gas', moons: T2('more than 140', '140 से ज़्यादा'), temp: -140,
       day: T2('about 10.7 hours', 'लगभग 10.7 घंटे'), fact: T2('Famous for its bright rings of ice and rock. It is so light for its size that it would float in a giant tub of water.', 'बर्फ़ और चट्टान के चमकीले छल्लों के लिए प्रसिद्ध। अपने आकार के हिसाब से यह इतना हल्का है कि पानी के विशाल टब में तैर जाए।') },
-    { id: 'uranus', n: T2('Uranus', 'अरुण (यूरेनस)'), a: 19.19, d: 51118, P: 30688, L0: 313.23, rr: 310, sz: 11, col: '#8FD8E0', type: 'ice', moons: T2('more than 25', '25 से अधिक'), temp: -195,
+    { id: 'uranus', n: T2('Uranus', 'अरुण (यूरेनस)'), a: 19.19, d: 51118, P: 30688, L0: 313.23, rr: 310, sz: 11, col: '#8FD8E0', type: 'ice', moons: T2('more than 25', '25 से ज़्यादा'), temp: -195,
       day: T2('about 17 hours (it spins backwards)', 'लगभग 17 घंटे (उल्टी दिशा में)'), fact: T2('It is tipped over and spins on its side. Methane gas gives it a blue-green colour.', 'यह एक ओर लुढ़का हुआ है और करवट के बल घूमता है। मीथेन गैस इसे नीला-हरा रंग देती है।') },
-    { id: 'neptune', n: T2('Neptune', 'वरुण (नेप्च्यून)'), a: 30.07, d: 49528, P: 60182, L0: 304.88, rr: 366, sz: 11, col: '#4A6FE0', type: 'ice', moons: T2('more than 14', '14 से अधिक'), temp: -200,
+    { id: 'neptune', n: T2('Neptune', 'वरुण (नेप्च्यून)'), a: 30.07, d: 49528, P: 60182, L0: 304.88, rr: 366, sz: 11, col: '#4A6FE0', type: 'ice', moons: T2('more than 14', '14 से ज़्यादा'), temp: -200,
       day: T2('about 16 hours', 'लगभग 16 घंटे'), fact: T2('The farthest planet, with the fastest winds. It was found by mathematics before anyone saw it.', 'सबसे दूर का ग्रह, जहाँ सबसे तेज़ हवाएँ चलती हैं। इसे देखे जाने से पहले गणित से खोजा गया था।') },
   ];
   const PLANET = Object.fromEntries(PLANETS.map((p) => [p.id, p]));
@@ -448,6 +448,20 @@
       if (S.tg['3d']) open3D();
     }
     function updateHandles(list) {
+      // A hotspot is a transparent disc, so a disc lying over a neighbour's middle silently owns it: at a conjunction
+      // Venus's disc sat over Mercury and a child tapping Mercury met Venus instead (18 Dec 2026). Cap every disc just
+      // short of the nearest other hotspot's centre, so no disc can ever reach a neighbour's middle. Crowded planets
+      // then get two smaller targets rather than one that steals the other.
+      // Later discs paint over earlier ones, so only a later disc can steal an earlier hotspot's middle: cap each disc
+      // against the centres already placed and the whole list is safe, while the first of a crowded pair keeps its
+      // full target instead of both shrinking.
+      const placed = [];
+      for (const h of list) {
+        let d = Infinity;
+        for (const q of placed) { const dd = Math.hypot(q[0] - h.x, q[1] - h.y); if (dd < d) d = dd; }
+        if (d < h.r) h.r = Math.max(0.6, d * 0.9);
+        placed.push([h.x, h.y]);
+      }
       const sig = lang + '|' + list.map((h) => h.key).join('|');
       if (sig !== hsSig) {
         hsSig = sig;
@@ -1036,7 +1050,7 @@
         if (st.solar) { big = t(T2('Solar eclipse', 'सूर्य ग्रहण')); note = T2('The Moon is exactly between the Sun and the Earth, and its shadow falls on the Earth. Never look at the Sun directly: use proper eclipse glasses.', 'चाँद ठीक सूरज और पृथ्वी के बीच है, और उसकी छाया पृथ्वी पर पड़ती है। सूरज को कभी सीधे मत देखो: सही ग्रहण-चश्मा पहनो।'); }
         else if (st.lunar) { big = t(st.sa < 0.44 ? T2('Total lunar eclipse', 'पूर्ण चंद्र ग्रहण') : T2('Partial lunar eclipse', 'आंशिक चंद्र ग्रहण')); note = T2('The Earth is exactly between the Sun and the Moon, and the Moon moves into the Earth\'s shadow. It turns a coppery red: a little sunlight bends through the Earth\'s air onto it. It is safe to watch.', 'पृथ्वी ठीक सूरज और चाँद के बीच है, और चाँद पृथ्वी की छाया में आ जाता है। यह ताँबे जैसा लाल हो जाता है: पृथ्वी की हवा से मुड़कर थोड़ी धूप उस पर पड़ती है। इसे देखना सुरक्षित है।'); }
         else if (Math.min(Math.abs(wrap180(st.e)), Math.abs(wrap180(st.e - 180))) < 2.5) note = T2('No eclipse this time: the Moon passes a little above or below the line from the Sun to the Earth, because its orbit is tilted by about 5°.', 'इस बार ग्रहण नहीं: चाँद सूरज से पृथ्वी तक की रेखा के थोड़ा ऊपर या नीचे से निकल जाता है, क्योंकि उसकी कक्षा लगभग 5° झुकी है।');
-        else note = T2('A solar eclipse can happen only at new moon, and a lunar eclipse only at full moon, and only when the Moon is also on the line. That happens in two "eclipse seasons" a year.', 'सूर्य ग्रहण केवल अमावस्या पर और चंद्र ग्रहण केवल पूर्णिमा पर हो सकता है, और तभी जब चाँद भी सीध में हो। ऐसा साल में दो "ग्रहण के मौसमों" में होता है।');
+        else note = T2('A solar eclipse can happen only at new moon, and a lunar eclipse only at full moon, and only when the Moon is also on the line. That happens in two "eclipse seasons" a year.', 'सूर्य ग्रहण सिर्फ़ अमावस्या पर और चंद्र ग्रहण सिर्फ़ पूर्णिमा पर हो सकता है, और तभी जब चाँद भी सीध में हो। ऐसा साल में दो "ग्रहण के मौसमों" में होता है।');
         if (st.solar) big += ': ' + t(st.ss < 0.9 ? T2('total in a narrow strip, partial around it', 'एक पतली पट्टी में पूर्ण, आसपास आंशिक') : T2('partial', 'आंशिक'));
         return {
           big,

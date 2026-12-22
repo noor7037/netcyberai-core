@@ -232,8 +232,8 @@
       return Object.assign(base, { k: 'def', name: toks[1].v, params: ps.map((t) => t.v) });
     }
     need(!header, 'this line should not end with ":".', 'इस पंक्ति के अंत में ":" नहीं आता।');
-    if (kw === 'return') { need(ctx.fn, 'return can be used only inside a function (def).', 'return केवल फ़ंक्शन (def) के अंदर लिख सकते हैं।'); return Object.assign(base, { k: 'return', e: toks.length > 1 ? X(1) : null }); }
-    if (kw === 'break' || kw === 'continue') { need(ctx.loop && toks.length === 1, `${kw} can be used only inside a loop.`, `${kw} केवल लूप के अंदर लिख सकते हैं।`); return Object.assign(base, { k: kw }); }
+    if (kw === 'return') { need(ctx.fn, 'return can be used only inside a function (def).', 'return सिर्फ़ फ़ंक्शन (def) के अंदर लिख सकते हैं।'); return Object.assign(base, { k: 'return', e: toks.length > 1 ? X(1) : null }); }
+    if (kw === 'break' || kw === 'continue') { need(ctx.loop && toks.length === 1, `${kw} can be used only inside a loop.`, `${kw} सिर्फ़ लूप के अंदर लिख सकते हैं।`); return Object.assign(base, { k: kw }); }
     if (kw === 'pass') { need(toks.length === 1, 'write pass on its own.', 'pass अकेला लिखो।'); return Object.assign(base, { k: 'pass' }); }
     if (kw === 'print' && !(toks[1] && toks[1].v === '(' && toks[toks.length - 1].v === ')')) {
       return Object.assign(base, { k: 'expr', e: { k: 'call', f: 'print', args: splitArgs(toks.slice(1), text, line), src: text } });
@@ -412,7 +412,7 @@
         const f = n.f;
         if (st.funcs[f]) return yield* callUser(st.funcs[f], args, st);
         if (ROBOT[f]) {
-          if (!st.world) throw E(`${f}( ) works only in the blocks lab, with the robot.`, `${f}( ) केवल ब्लॉक लैब में, रोबोट के साथ चलता है।`);
+          if (!st.world) throw E(`${f}( ) works only in the blocks lab, with the robot.`, `${f}( ) सिर्फ़ ब्लॉक लैब में, रोबोट के साथ चलता है।`);
           if (args.length < ROBOT[f][0] || args.length > ROBOT[f][1]) throw E(`TypeError: ${f}( ) got the wrong number of values.`, `TypeError: ${f}( ) को ग़लत संख्या में मान मिले।`);
           return yield* robot(f, args, st);
         }
@@ -689,14 +689,14 @@
       const mid = Math.floor((lo + hi) / 2);
       push({ line: 2, lo, hi, mid, out: out.slice(), note: T2(`mid = (${lo} + ${hi}) // 2 = ${mid}.`, `mid = (${lo} + ${hi}) // 2 = ${mid}।`) });
       checks++;
-      if (a[mid] === x) { push({ line: 4, lo, hi, mid, found: mid, out: out.slice(), final: true, note: T2(`a[${mid}] is ${x}: found at position ${mid} after only ${checks} look${checks > 1 ? 's' : ''}.`, `a[${mid}] = ${x}: स्थान ${mid} पर मिला, केवल ${checks} बार देखकर।`) }); return F; }
+      if (a[mid] === x) { push({ line: 4, lo, hi, mid, found: mid, out: out.slice(), final: true, note: T2(`a[${mid}] is ${x}: found at position ${mid} after only ${checks} look${checks > 1 ? 's' : ''}.`, `a[${mid}] = ${x}: स्थान ${mid} पर मिला, सिर्फ़ ${checks} बार देखकर।`) }); return F; }
       if (a[mid] < x) {
         for (let k = lo; k <= mid; k++) out.push(k);
-        push({ line: 6, lo: mid + 1, hi, mid, out: out.slice(), note: T2(`${a[mid]} is less than ${x}, so ${x} can only be on the right. Throw away the left half: lo = ${mid + 1}.`, `${a[mid]}, ${x} से छोटा है, इसलिए ${x} केवल दाईं ओर हो सकता है। बायाँ आधा छोड़ो: lo = ${mid + 1}।`) });
+        push({ line: 6, lo: mid + 1, hi, mid, out: out.slice(), note: T2(`${a[mid]} is less than ${x}, so ${x} can only be on the right. Throw away the left half: lo = ${mid + 1}.`, `${a[mid]}, ${x} से छोटा है, इसलिए ${x} सिर्फ़ दाईं ओर हो सकता है। बायाँ आधा छोड़ो: lo = ${mid + 1}।`) });
         lo = mid + 1;
       } else {
         for (let k = mid; k <= hi; k++) out.push(k);
-        push({ line: 8, lo, hi: mid - 1, mid, out: out.slice(), note: T2(`${a[mid]} is more than ${x}, so ${x} can only be on the left. Throw away the right half: hi = ${mid - 1}.`, `${a[mid]}, ${x} से बड़ा है, इसलिए ${x} केवल बाईं ओर हो सकता है। दायाँ आधा छोड़ो: hi = ${mid - 1}।`) });
+        push({ line: 8, lo, hi: mid - 1, mid, out: out.slice(), note: T2(`${a[mid]} is more than ${x}, so ${x} can only be on the left. Throw away the right half: hi = ${mid - 1}.`, `${a[mid]}, ${x} से बड़ा है, इसलिए ${x} सिर्फ़ बाईं ओर हो सकता है। दायाँ आधा छोड़ो: hi = ${mid - 1}।`) });
         hi = mid - 1;
       }
     }
@@ -1506,7 +1506,7 @@
       else if (p.kind === 'dec') body = `<path d="M${x + W / 2} ${y}L${x + W} ${y + H / 2}L${x + W / 2} ${y + H}L${x} ${y + H / 2}Z"`;
       else if (p.kind === 'io') body = `<path d="M${x + 14} ${y}H${x + W}L${x + W - 14} ${y + H}H${x}Z"`;
       else body = `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8"`;
-      const label = p.kind === 'term' ? t(p.text === 'Start' ? T2('Start', 'आरंभ') : T2('End', 'अंत')) : p.text;
+      const label = p.kind === 'term' ? t(p.text === 'Start' ? T2('Start', 'शुरू') : T2('End', 'अंत')) : p.text;
       const tw = label.length * FW;
       const max = p.kind === 'dec' ? W - 56 : W - 22;
       s += `<g class="shp" data-sid="${p.id}">${body} fill="${fill}" class="bd"/>${body} fill="url(#cd-gl)"/>

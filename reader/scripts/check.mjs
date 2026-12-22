@@ -282,7 +282,8 @@ for (const file of files) {
   const assetDir = path.join(ROOT, 'labs', 'assets', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '');
   const labFile = LABS_OVERRIDE || path.join(ROOT, 'labs', 'defs', `c${String(ch.class).padStart(2, '0')}`, ch.subject_id || '', `${ch.chapter_key}.json`);
   let labIds = new Set();
-  try { labIds = new Set(JSON.parse(fs.readFileSync(labFile, 'utf8')).labs.map((l) => l.id)); } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
+  let defTopicCount = null;
+  try { const def = JSON.parse(fs.readFileSync(labFile, 'utf8')); labIds = new Set(def.labs.map((l) => l.id)); defTopicCount = Array.isArray(def.topics) ? def.topics.length : null; } catch (e) { bad(`no labs/defs file at ${rel(labFile)}`); }
   const ids = new Set();
   const answers = [];
   const usedImages = new Set();
@@ -354,7 +355,9 @@ for (const file of files) {
   if (path.basename(file) !== `${ch.chapter_key}.json`) bad(`file name must be ${ch.chapter_key}.json`);
   T(ch.title, 'title'); T(ch.big_idea, 'big_idea'); TA(ch.outcomes, 'outcomes', 3);
   const topics = Array.isArray(ch.topics) ? ch.topics : [];
-  if (topics.length < 4 || topics.length > 10) bad(`topics: ${topics.length} (want 4–10)`);
+  // A chapter whose def has fewer than 4 or more than 10 topics (a short Class 6 poem, a long geometry chapter) may
+  // match its def one for one instead of the 4-10 range.
+  if ((topics.length < 4 || topics.length > 10) && topics.length !== defTopicCount) bad(`topics: ${topics.length} (want 4–10, or the ${defTopicCount ?? '?'} topics of its def)`);
   const topicIds = new Set(topics.map((t) => t.id));
   if (!ch.hook) bad('chapter hook missing'); else {
     T(ch.hook.scene, 'hook.scene'); T(ch.hook.question, 'hook.question');

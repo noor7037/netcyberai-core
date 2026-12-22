@@ -70,7 +70,7 @@
       const items = (c && Array.isArray(c.items) ? c.items : []).filter((d) => d && typeof d.id === 'string').map((d) => d.id);
       const n = items.length, slots = [];
       for (let i = 1; i <= n; i++) slots.push('slot:' + i);
-      return { targets: items.map((i) => 'item:' + i).concat(slots, ['check', 'reset']), events: items.map((i) => 'placed:' + i).concat(['ordered', 'wrong-order']) };
+      return { targets: ['item:*'].concat(items.map((i) => 'item:' + i), slots, ['check', 'reset']), events: items.map((i) => 'placed:' + i).concat(items.map((i) => 'picked:' + i), ['ordered', 'wrong-order']) };
     },
 
     demo: {
@@ -215,6 +215,10 @@
         draw();
         api.record(T('Placed a step in place ', 'एक स्टेप जगह ') + (i + 1));
         api.emit('placed:' + id);
+        // Same as sequence: the board says when the order is complete, so a guided step can name `item:*` and wait for
+        // `ordered` instead of needing one named step per slip. `ordered` was reachable only through a Check press,
+        // which the gate refuses at any step that names an item. (18 Dec 2026)
+        if (filled() === n && correct() === n) api.emit('ordered');
         later(() => { if (S.fresh === id) { S.fresh = null; draw(); } }, 460);
       }
       function takeBack(i) {
@@ -279,6 +283,7 @@
         if (side === 'item') {
           if (S.sel === val) { S.sel = null; draw(); return; }
           S.sel = val;
+          api.emit('picked:' + val);
           S.fbKind = ''; S.fb = api.t(byId[val].text);
           draw();
           return;

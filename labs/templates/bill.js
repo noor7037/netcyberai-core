@@ -184,7 +184,11 @@
 
       function answer(i) {
         if (!S.opts) return;
-        if (!api.allowed('answer:*')) { api.nudge(); return; }
+        // The gate reads the step's target, so a def that names a bare `answer` must be able to
+        // answer any option, and a def that names `answer:<i>` must still refuse the others.
+        // Asking allowed() for the pattern 'answer:*' matched neither, which refused every tap.
+        // (18 Dec 2026)
+        if (!api.allowed('answer:' + i) && !api.allowed('answer')) { api.nudge(); return; }
         const v = S.opts[i];
         if (v === S.right) {
           if (S.onTotal) {

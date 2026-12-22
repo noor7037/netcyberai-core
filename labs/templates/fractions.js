@@ -62,10 +62,14 @@
     const targets = [], events = [];
     bars.forEach((b, i) => {
       if (!b || b.lock) return;
-      targets.push('cut:' + i, 'piece:' + i);
+      // The markup draws FINER keys than this used to declare: every piece carries its own `piece:i:p` (line 217), the
+      // cut block draws `cut:i:-` and `cut:i:+` (lines 418/420), and the refine panel draws `refine:i:x2|x3|join`. A def
+      // that names one of those was reported as naming a key the template does not declare - true of the declaration,
+      // false of the drawing. Declared here so the declaration matches the markup.
+      targets.push('cut:' + i, 'piece:' + i, 'piece:' + i + ':*', 'cut:' + i + ':-', 'cut:' + i + ':+');
       for (let n = 1; n <= MAXN; n++) events.push(`cut:${i}:${n}`);
       events.push(`shade:${i}:*`);
-      if (c.op === 'equivalent') { targets.push('refine:' + i); events.push(`refine:${i}:2`, `refine:${i}:3`, `refine:${i}:join`); }
+      if (c.op === 'equivalent') { targets.push('refine:' + i, 'refine:' + i + ':x2', 'refine:' + i + ':x3', 'refine:' + i + ':join'); events.push(`refine:${i}:2`, `refine:${i}:3`, `refine:${i}:join`); }
     });
     if (bars.length === 2) {
       events.push('equal');
@@ -204,6 +208,12 @@
 
     root.innerHTML = `<div class="fk"><svg class="fk-scene" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(nameT)}"></svg></div>`;
     const scene = root.querySelector('.fk-scene');
+    // Where the op panel sits. It was placed at sceneH() - 84, the ORIGINAL aspect-ratio height, while the bars are laid
+    // out in the viewBox that H grows to hold the stack - so on a short stage the panel landed on the last bar and its
+    // white rect swallowed that bar's pieces (measured: equivalent lab, panel y=167 over bar 1 at y=178).
+    // null, not 0: a falsy test would silently restore the old broken placement if panelSVG ever ran before render()
+    // set it, or if the computed value happened to be 0.
+    let panelY = null;
     let panelEl = null;
 
     // ---- text helpers
@@ -214,7 +224,7 @@
 
     // ---- the objects. Each returns the inner SVG of the stage; piece <g> carry data-p.
     const pieceG = (i, b, p, inner, dx, dy) =>
-      `<g class="fk-pc${b.sh.has(p) ? ' on' : ''}${b.lock ? ' fk-fixed' : ''}" data-p="${p}" style="--dx:${f2(dx)}px;--dy:${f2(dy)}px" ${b.lock ? 'role="img"' : 'role="button" tabindex="0" aria-pressed="false"'}>${inner}</g>`;
+      `<g class="fk-pc${b.sh.has(p) ? ' on' : ''}${b.lock ? ' fk-fixed' : ''}" data-key="piece:${i}:${p}" data-p="${p}" style="--dx:${f2(dx)}px;--dy:${f2(dy)}px" ${b.lock ? 'role="img"' : 'role="button" tabindex="0" aria-pressed="false"'}>${inner}</g>`;
     const wedge = (cx, cy, r, a0, a1, n) => {
       if (n === 1) return `M${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}Z`;
       const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
@@ -285,7 +295,7 @@
       const X0 = 22, Y0 = 20, W = 556, H = Math.max(120, (boxH || 200) - 40), gap = 5;
       const cw = W / cols, ch = H / rows;
       let out = `${tableBg()}<defs><linearGradient id="${uid}-ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4528"/><stop offset="1" stop-color="#4B2614"/></linearGradient></defs>`;
-      out += `<rect x="${X0 - 8}" y="${Y0 - 8}" width="${W + 16}" height="${H + 16}" rx="16" fill="#2E170B"/>`;
+      out += `<rect x="${X0 - 8}" y="${Y0 - 8}" width="${W + 16}" height="${H + 16}" rx="16" fill="#2E170B" pointer-events="none"/>`;
       out += '<g class="fk-pieces"' + (b.lock ? '' : ` data-key="piece:${i}"`) + '>';
       for (let p = 0; p < n; p++) {
         const r = Math.floor(p / cols), c = p % cols;
@@ -347,19 +357,33 @@
       return rw > 40 && rh > 40 ? Math.round(370 * (rh / rw)) : 460;
     }
     function render() {
-      const H = sceneH(), nb = bars.length;
+      const nb = bars.length;
       const PH = op ? 84 : 0;
       const ctrlH = 42, rulerH = 26, capH = 14, gapB = 8;
       // The art takes the height it is given, capped by the scene width, so the stack never carries an empty stripe.
       // A chocolate bar is drawn in a box as tall as the room it has, so one wide bar still fills a portrait window.
       const chrome = capH + rulerH + ctrlH + 14;
-      const avail = Math.max(60, (H - 46 - PH - nb * chrome) / nb);
+      // The viewBox has to be tall enough for the stack it is about to draw. H comes from the scene box's aspect ratio,
+      // and on a short stage that is far less than two bars need - the second bar's control row was drawn about 180
+      // units past the canvas and an SVG clips to its viewport, so a child saw no controls there at all. Growing the
+      // viewBox and letting `meet` scale the whole drawing down keeps every bar inside the visible box; the bars are
+      // smaller, and every one of them is pressable.
+      const minArt = nb > 1 ? 34 : 56;
+      const H = Math.max(sceneH(), 46 + PH + nb * chrome + nb * minArt);
+      const avail = Math.max(minArt, (H - 46 - PH - nb * chrome) / nb);
       const nw = NAT[cfg.object][0], nh = NAT[cfg.object][1];
       const isBar = cfg.object === 'bar';
-      const artH = Math.max(56, Math.min(avail, (354 * nh) / nw));
+      // The art floor must never exceed the height the stack budgeted for this bar: a floor larger than avail draws the
+      // bar taller than its slot, so the last bar's control row falls past the viewBox height and an SVG clips it -
+      // which no stage scroller can reach. Measured on my four labs this changes no number (avail was not the binding
+      // constraint there), so it is a guard against the latent overflow rather than a fix for a live fault.
+      const artFloor = Math.min(56, avail);
+      const artH = Math.max(artFloor, Math.min(avail, (354 * nh) / nw));
       const artW = Math.min(354, (artH * nw) / nh);
       const usedH = avail * nb + nb * chrome + PH;
       const top = 46 + Math.max(2, (H - 46 - usedH) / 2);
+      // The panel goes in the room reserved for it at the bottom of the viewBox the bars are drawn in.
+      panelY = top + usedH - PH + 4;
       let out = `<defs><linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#F3EFE6"/></linearGradient></defs>${WOOD}`;
       out += `<rect x="0" y="0" width="370" height="${H}" fill="url(#${uid}-bg)"/>`;
       out += `<rect x="8" y="6" width="354" height="32" rx="8" fill="#FFF6E6" stroke="#E3D3B4" stroke-width="1.4"/>`;
@@ -403,16 +427,16 @@
         } else {
           const bw = ref ? 40 : 48, bx = ref ? 14 : (370 - 3 * bw - 12) / 2;
           out += `<g data-key="cut:${i}" role="group">`;
-          out += woodBlock(bx, cy, bw, ctrlH, '−', `data-cut="-1" role="button" tabindex="0" aria-label="${esc(tt('Fewer parts', 'कम भाग'))}"`, 19);
+          out += woodBlock(bx, cy, bw, ctrlH, '−', `data-key="cut:${i}:-" data-cut="-1" role="button" tabindex="0" aria-label="${esc(tt('Fewer parts', 'कम भाग'))}"`, 19);
           out += woodBlock(bx + bw + 6, cy, bw, ctrlH, `<tspan data-n>${b.n}</tspan>`, 'role="img"', 17);
-          out += woodBlock(bx + 2 * (bw + 6), cy, bw, ctrlH, '+', `data-cut="1" role="button" tabindex="0" aria-label="${esc(tt('More parts', 'ज़्यादा भाग'))}"`, 19);
+          out += woodBlock(bx + 2 * (bw + 6), cy, bw, ctrlH, '+', `data-key="cut:${i}:+" data-cut="1" role="button" tabindex="0" aria-label="${esc(tt('More parts', 'ज़्यादा भाग'))}"`, 19);
           out += `</g>`;
           if (ref) {
             const rx = 14 + 3 * bw + 22;
             out += `<g data-key="refine:${i}" role="group">`;
-            out += woodBlock(rx, cy, 62, ctrlH, '×2', `data-refine="2" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 2', 'हर भाग को 2 में काटो'))}"`, 13);
-            out += woodBlock(rx + 68, cy, 62, ctrlH, '×3', `data-refine="3" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 3', 'हर भाग को 3 में काटो'))}"`, 13);
-            out += woodBlock(rx + 136, cy, 62, ctrlH, esc(tt('join', 'जोड़ो')), `data-refine="join" role="button" tabindex="0" aria-label="${esc(tt('Join parts together', 'भागों को जोड़ो'))}"`, 12);
+            out += woodBlock(rx, cy, 62, ctrlH, '×2', `data-key="refine:${i}:x2" data-refine="2" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 2', 'हर भाग को 2 में काटो'))}"`, 13);
+            out += woodBlock(rx + 68, cy, 62, ctrlH, '×3', `data-key="refine:${i}:x3" data-refine="3" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 3', 'हर भाग को 3 में काटो'))}"`, 13);
+            out += woodBlock(rx + 136, cy, 62, ctrlH, esc(tt('join', 'जोड़ो')), `data-key="refine:${i}:join" data-refine="join" role="button" tabindex="0" aria-label="${esc(tt('Join parts together', 'भागों को जोड़ो'))}"`, 12);
             out += `</g>`;
           }
         }
@@ -513,7 +537,7 @@
           : r.n1 === r.n2 ? tt('same amount', 'मात्रा बराबर है')
           : tt('same amount, different parts', 'मात्रा वही, भाग अलग');
       }
-      const y = sceneH() - 84;
+      const y = panelY === null ? sceneH() - 84 : panelY;
       return `<rect x="8" y="${y}" width="354" height="78" rx="10" fill="#FFFFFF" stroke="#E3D3B4" stroke-width="1.4"/>
         <text x="185" y="${y + 32}" font-size="19" font-weight="800" text-anchor="middle" fill="#1C1B1A">${esc(big)}</text>
         <text x="185" y="${y + 56}" font-size="12" font-weight="700" text-anchor="middle" fill="#4A4642">${esc(sub)}</text>`;
@@ -546,7 +570,11 @@
       const i = +barEl.dataset.bar, b = bars[i];
       const cutBtn = e.target.closest('[data-cut]'), refBtn = e.target.closest('[data-refine]'), piece = e.target.closest('[data-p]');
       if (cutBtn) {
-        if (!api.allowed('cut:' + i)) { api.nudge('cut:' + i); return; }
+        // The button is drawn with its OWN key (cut:0:+ / cut:0:-) but the gate asked for the coarser group key
+        // (cut:0), which L.matches never equates - so a step naming cut:0:+ let the tap through the engine's gate
+        // and then the template refused it, and nothing was drawn or emitted. Allow the drawn key as well as the
+        // group key, so both the old defs and the new ones work. (18 Dec 2026)
+        if (!api.allowed(cutBtn.dataset.key || ('cut:' + i)) && !api.allowed('cut:' + i)) { api.nudge('cut:' + i); return; }
         const nn = b.n + +cutBtn.dataset.cut;
         if (nn < 1 || nn > MAXN) { api.toast(tt(`Choose from 1 to ${MAXN} equal parts.`, `1 से ${MAXN} तक बराबर भाग चुनो।`)); return; }
         b.n = nn; b.sh.clear();
@@ -556,7 +584,7 @@
         wasEqual = false;
         renderPanel();
       } else if (refBtn) {
-        if (!api.allowed('refine:' + i)) { api.nudge('refine:' + i); return; }
+        if (!api.allowed(refBtn.dataset.key || ('refine:' + i)) && !api.allowed('refine:' + i)) { api.nudge('refine:' + i); return; }
         const m = refBtn.dataset.refine;
         if (m === 'join') {
           let d = 0;
@@ -584,7 +612,7 @@
         relate();
         renderPanel();
       } else if (piece && !b.lock) {
-        if (!api.allowed('piece:' + i)) { api.nudge('piece:' + i); return; }
+        if (!api.allowed(piece.dataset.key || ('piece:' + i)) && !api.allowed('piece:' + i)) { api.nudge('piece:' + i); return; }
         const p = +piece.dataset.p;
         if (cfg.object === 'jar') { const k = kOf(b); b.sh = new Set(Array.from({ length: k === p + 1 ? p : p + 1 }, (_, q) => q)); }
         else if (b.sh.has(p)) b.sh.delete(p); else b.sh.add(p);

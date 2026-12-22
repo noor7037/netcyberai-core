@@ -40,7 +40,8 @@
 .kh-wrap { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
 .kh-stage { display: block; width: 100%; height: 100%; flex: 1 1 auto; min-height: 0; }
 .kh-hit { cursor: pointer; }
-.kh-hit text, .kh-hit path { pointer-events: none; }
+/* no pointer-events:none on the tap children: the handler resolves with closest([data-key]), and
+   making the children transparent left the <g> with no painted area, so every tap fell through to the root svg. */
 .kh-hit.kh-shake { animation: kh-shake .36s ease-in-out 1; transform-box: fill-box; transform-origin: center; }
 @keyframes kh-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .kh-fill { animation: kh-fill .45s cubic-bezier(.3,1.4,.5,1) 1; transform-box: fill-box; transform-origin: center; }
@@ -187,6 +188,14 @@
       });
 
       render();
+
+      // mount must hand the player an object back: a template that draws and returns nothing is
+      // reported by the harness as a dead lab, which reads like a broken template rather than a
+      // missing return. The listeners live on root, so destroy has nothing of its own to remove.
+      return {
+        destroy() {},
+        state() { return { round: at, filled }; },
+      };
     },
   });
 })();

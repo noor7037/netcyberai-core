@@ -2,42 +2,61 @@
  "chapter_key": "u.c06.english.fepr1.ch08",
  "class": 6,
  "subject_id": "english",
- "title": "What a Bird Thought",
+ "title": {
+  "en": "What a Bird Thought",
+  "hi": "एक पक्षी ने क्या सोचा"
+ },
  "source": "https://ncert.nic.in/textbook/pdf/fepr1.pdf",
  "topics": [
   {
    "n": "8.1",
-   "title": "The bird's world grows: shell, nest, leaves and sky",
+   "title": {
+    "en": "The bird's world grows: shell, nest, leaves and sky",
+    "hi": "पक्षी की दुनिया बड़ी होती जाती है: खोल, घोंसला, पत्ते और आकाश"
+   },
    "labs": [
     "c06-english-fepr1-ch08-panels"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "8.2",
-   "title": "Describing words (adjectives) for colour, shape, size and material",
+   "title": {
+    "en": "Describing words (adjectives) for colour, shape, size and material",
+    "hi": "रंग, आकार, माप और बनावट बताने वाले शब्द"
+   },
    "labs": [
     "c06-english-fepr1-ch08-describing-words"
-   ],
-   "why_no_lab": null
+   ]
   },
   {
    "n": "8.3",
-   "title": "Rhyming words from the poem; completing a stanza",
-   "labs": [],
-   "why_no_lab": "Making new rhymes is a free writing task, practised in the rhyme lab of A Bottle of Dew and The Raven and the Fox"
+   "title": {
+    "en": "Rhyming words from the poem; completing a stanza",
+    "hi": "कविता के तुक वाले शब्द; छंद पूरा करना"
+   },
+   "labs": [
+    "c06-english-fepr1-ch08-rhyme"
+   ]
   },
   {
    "n": "8.4",
-   "title": "Listening to Paro the parrot; speaking as a bird",
-   "labs": [],
-   "why_no_lab": "Needs audio and a speaking turn in class"
+   "title": {
+    "en": "Listening to Paro the parrot; speaking as a bird",
+    "hi": "पारो तोते को सुनना; पक्षी बनकर बोलना"
+   },
+   "labs": [
+    "c06-english-fepr1-ch08-paro"
+   ]
   },
   {
    "n": "8.5",
-   "title": "The world through a baby's or a fish's eyes (writing); homes made of different materials",
-   "labs": [],
-   "why_no_lab": "Free writing and a home survey are done in the notebook"
+   "title": {
+    "en": "The world through a baby's or a fish's eyes (writing); homes made of different materials",
+    "hi": "शिशु या मछली की नज़र से दुनिया (लेखन); अलग-अलग सामान से बने घर"
+   },
+   "labs": [
+    "c06-english-fepr1-ch08-homes"
+   ]
   }
  ],
  "labs": [
@@ -46,8 +65,8 @@
    "topic": "8.1",
    "template": "reader",
    "title": {
-    "en": "A bird's growing world",
-    "hi": "पक्षी की बढ़ती दुनिया"
+    "en": "The bird's world grows",
+    "hi": "पक्षी की दुनिया बड़ी होती जाती है"
    },
    "minutes": 6,
    "level": "core",
@@ -61,10 +80,8 @@
      },
      "lines": [
       "A baby bird lives inside a small, round, pale-blue shell and thinks the whole world is that tiny.",
-      "After hatching, it lives in a warm nest of straw with its mother and thinks the world is made of straw.",
-      "One day it flutters out of the nest and sees only leaves, so it thinks the world is made of leaves.",
-      "Soon it is grown up and flies far beyond the tree, and now it is not sure how the world is made.",
-      "Even its neighbours do not know, so the world is much bigger than anyone can say."
+      "After hatching it lives in a warm nest of straw with its mother, and thinks the world is made of straw.",
+      "One day it flutters out of the nest and sees only leaves, so it thinks the world is made of leaves."
      ]
     },
     "question": {
@@ -75,11 +92,11 @@
      "options": [
       {
        "en": "The world is much bigger than it first thought",
-       "hi": "दुनिया उसकी सोच से कहीं बड़ी है"
+       "hi": "दुनिया उसकी पहली सोच से कहीं बड़ी है"
       },
       {
        "en": "The world is made of shells",
-       "hi": "दुनिया सीपियों से बनी है"
+       "hi": "दुनिया खोल से बनी है"
       },
       {
        "en": "The nest is the whole world",
@@ -95,46 +112,55 @@
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "line:0",
-     "expect": "line:0",
-     "say": {
-      "en": "Tap the first picture to hear about the bird's first home.",
-      "hi": "पहली तस्वीर को दबाकर पक्षी के पहले घर के बारे में सुनो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "When the bird sits in its straw nest, what will it think the world is made of?",
-      "hi": "जब पक्षी अपने तिनकों के घोंसले में बैठा है, तब वह दुनिया को किस चीज़ से बना सोचेगा?"
+      "en": "Before you tap: in its straw nest, what will the bird think the world is made of?",
+      "hi": "छूने से पहले: भूसे के घोंसले में पक्षी क्या सोचेगा कि दुनिया किससे बनी है?"
      },
      "options": [
       {
+       "id": "leaves",
+       "en": "leaves",
+       "hi": "पत्ते"
+      },
+      {
        "id": "straw",
-       "en": "Straw",
-       "hi": "तिनके"
+       "en": "straw",
+       "hi": "भूसा"
       },
       {
-       "id": "shell",
-       "en": "A shell",
-       "hi": "सीपी"
-      },
-      {
-       "id": "stone",
-       "en": "Stone",
-       "hi": "पत्थर"
+       "id": "sky",
+       "en": "the sky",
+       "hi": "आकाश"
       }
      ],
      "answer": "straw"
     },
     {
      "kind": "do",
+     "target": "line:0",
+     "expect": "line:0",
+     "say": {
+      "en": "Tap the first picture: the shell the bird hatched from.",
+      "hi": "पहली तस्वीर छुओ: वह खोल जिससे पक्षी निकला।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "line:1",
+     "expect": "line:1",
+     "say": {
+      "en": "Tap the second picture: the nest of straw.",
+      "hi": "दूसरी तस्वीर छुओ: भूसे का घोंसला।"
+     }
+    },
+    {
+     "kind": "do",
      "target": "line:2",
      "expect": "line:2",
      "say": {
-      "en": "Tap the third picture to see what the bird found when it left the nest.",
-      "hi": "तीसरी तस्वीर दबाओ और देखो घोंसला छोड़ने पर पक्षी ने क्या पाया।"
+      "en": "Tap the third picture: what the bird saw outside.",
+      "hi": "तीसरी तस्वीर छुओ: बाहर पक्षी ने क्या देखा।"
      }
     },
     {
@@ -142,24 +168,15 @@
      "target": "play",
      "expect": "played",
      "say": {
-      "en": "Press Play to see all the stages of the bird's world.",
-      "hi": "पक्षी की दुनिया के सारे चरण देखने के लिए चलाओ दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "answer",
-     "expect": "answered:right",
-     "say": {
-      "en": "Answer the question below the pictures.",
-      "hi": "तस्वीरों के नीचे दिए प्रश्न का उत्तर दो।"
+      "en": "Press Play and watch the three stages in order.",
+      "hi": "Play दबाओ और तीनों चरण क्रम से देखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "The bird's idea of the world grew as the bird grew. First the world was a shell, then a nest, then leaves, and at last a world too big to describe. The poem tells us that the more we see and learn, the more we realise how much there is to know.",
-      "hi": "पक्षी के बड़े होने के साथ दुनिया के बारे में उसकी सोच भी बड़ी होती गई। पहले दुनिया एक सीपी थी, फिर घोंसला, फिर पत्तियाँ, और अंत में इतनी बड़ी कि बताई न जा सके। कविता कहती है कि हम जितना देखते और सीखते हैं, उतना समझते हैं कि जानने को कितना कुछ है।"
+      "en": "The bird's idea of the world grew as the bird grew. First the world was a shell, then straw, then leaves, and at last it was bigger than the bird could tell.",
+      "hi": "पक्षी के बड़े होने के साथ उसकी दुनिया की सोच भी बढ़ती गई। पहले दुनिया खोल थी, फिर भूसा, फिर पत्ते, और आखिर में वह इतनी बड़ी थी कि पक्षी बता ही नहीं सका।"
      }
     },
     {
@@ -167,74 +184,110 @@
      "items": [
       {
        "q": {
-        "en": "What was the bird's first home?",
-        "hi": "पक्षी का पहला घर क्या था?"
+        "en": "In the poem, what was the bird's first home made of?",
+        "hi": "कविता में पक्षी का पहला घर किससे बना था?"
        },
        "options": [
         {
-         "en": "A small round shell",
-         "hi": "एक छोटी गोल सीपी"
+         "en": "a pale blue shell",
+         "hi": "हल्के नीले रंग का खोल"
         },
         {
-         "en": "A big tree",
-         "hi": "एक बड़ा पेड़"
+         "en": "straw",
+         "hi": "भूसा"
         },
         {
-         "en": "A wooden cage",
-         "hi": "लकड़ी का पिंजरा"
+         "en": "leaves",
+         "hi": "पत्ते"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "The baby bird began life inside an egg shell.",
-        "hi": "छोटा पक्षी अंडे के खोल के अंदर जीवन शुरू करता है।"
+        "en": "The poem says the world was small and round and made of pale, blue shell.",
+        "hi": "कविता कहती है कि दुनिया छोटी और गोल थी और हल्के नीले खोल से बनी थी।"
        },
        "wrong": [
         "",
         {
-         "en": "A tree is where the nest later was, not its first home.",
-         "hi": "पेड़ वह जगह है जहाँ बाद में घोंसला था, पहला घर नहीं।"
+         "en": "Straw was the second home, the nest.",
+         "hi": "भूसा दूसरा घर था, घोंसला।"
         },
         {
-         "en": "The poem never speaks of a cage.",
-         "hi": "कविता में पिंजरे का ज़िक्र नहीं है।"
+         "en": "Leaves came third, after the nest.",
+         "hi": "पत्ते तीसरे चरण में आए, घोंसले के बाद।"
         }
        ]
       },
       {
        "q": {
-        "en": "Why does the bird say it has been blind?",
-        "hi": "पक्षी क्यों कहता है कि वह अंधा रहा है?"
+        "en": "Why did the bird think the world was made of leaves?",
+        "hi": "पक्षी ने क्यों सोचा कि दुनिया पत्तों से बनी है?"
        },
        "options": [
         {
-         "en": "It thought the world was only what it could see",
-         "hi": "उसने सोचा कि दुनिया बस उतनी ही है जितनी वह देख सका"
+         "en": "Because its mother had told it so",
+         "hi": "क्योंकि माँ ने ऐसा कहा था"
         },
         {
-         "en": "It could not see at all",
-         "hi": "वह बिल्कुल देख नहीं सकता था"
+         "en": "Because leaves were all it could see outside",
+         "hi": "क्योंकि बाहर उसे सिर्फ़ पत्ते दिखे"
         },
         {
-         "en": "It was afraid of the dark",
-         "hi": "वह अँधेरे से डरता था"
+         "en": "Because it had eaten a leaf that day",
+         "hi": "क्योंकि उस दिन उसने पत्ता खाया था"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
-        "en": "Blind here means not seeing the bigger world beyond what was in front of it.",
-        "hi": "यहाँ blind का अर्थ है आँखों के सामने की चीज़ से आगे की बड़ी दुनिया को न देख पाना।"
+        "en": "It had only just fluttered out, so leaves were the whole of what it could see.",
+        "hi": "वह अभी-अभी बाहर निकला था, इसलिए उसे सिर्फ़ पत्ते ही दिखे।"
        },
        "wrong": [
+        {
+         "en": "Its mother said nothing about leaves.",
+         "hi": "माँ ने पत्तों के बारे में कुछ नहीं कहा।"
+        },
         "",
         {
-         "en": "The bird could see; it simply did not know how big the world was.",
-         "hi": "पक्षी देख सकता था; उसे बस नहीं पता था कि दुनिया कितनी बड़ी है।"
+         "en": "The poem does not say it ate leaves.",
+         "hi": "कविता में पत्ते खाने की बात नहीं है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "At the end, how sure is the bird about how the world is made?",
+        "hi": "अंत में पक्षी कितना निश्चित है कि दुनिया किससे बनी है?"
+       },
+       "options": [
+        {
+         "en": "Completely sure, because it has flown far",
+         "hi": "पूरी तरह निश्चित, क्योंकि वह दूर उड़ा"
         },
         {
-         "en": "The poem says nothing about fear of the dark.",
-         "hi": "कविता में अँधेरे के डर की कोई बात नहीं है।"
+         "en": "Sure that the world is made of leaves",
+         "hi": "निश्चित कि दुनिया पत्तों से बनी है"
+        },
+        {
+         "en": "Not sure, and neither are its neighbours",
+         "hi": "निश्चित नहीं, और पड़ोसी भी नहीं"
         }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The bird says it does not know, and neither do its neighbours.",
+        "hi": "पक्षी कहता है कि वह नहीं जानता, और उसके पड़ोसी भी नहीं जानते।"
+       },
+       "wrong": [
+        {
+         "en": "Flying far made it less sure, not more.",
+         "hi": "दूर उड़ने से वह और अनिश्चित हुआ, निश्चित नहीं।"
+        },
+        {
+         "en": "It said that in the middle of the poem.",
+         "hi": "यह उसने कविता के बीच में कहा था।"
+        },
+        ""
        ]
       }
      ]
@@ -242,8 +295,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "What did the world look like to you when you were very small? Tell an elder what you remember.",
-      "hi": "जब तुम बहुत छोटे थे तो दुनिया कैसी दिखती थी? किसी बड़े को बताओ कि तुम्हें क्या याद है।"
+      "en": "Look out of your window for one minute. Write down three things you can see now that you could not see from your bed as a baby.",
+      "hi": "एक मिनट खिड़की से बाहर देखो। तीन चीज़ें लिखो जो अब दिखती हैं, पर शिशु के रूप में अपने बिस्तर से नहीं दिखती थीं।"
      }
     }
    ]
@@ -253,10 +306,10 @@
    "topic": "8.2",
    "template": "sort",
    "title": {
-    "en": "Describing words for a nest",
-    "hi": "घोंसले के वर्णन वाले शब्द"
+    "en": "Describing words: colour, shape, size, material",
+    "hi": "बताने वाले शब्द: रंग, आकार, माप, बनावट"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
     "bins": [
@@ -272,13 +325,6 @@
       "label": {
        "en": "Shape",
        "hi": "आकार"
-      }
-     },
-     {
-      "id": "size",
-      "label": {
-       "en": "Size",
-       "hi": "माप"
       }
      },
      {
@@ -298,7 +344,7 @@
       },
       "bin": "colour",
       "why": {
-       "en": "Green tells the colour of a leaf or a nest lining.",
+       "en": "Green tells the colour of a leaf or of a nest lining.",
        "hi": "green पत्ती या घोंसले की परत का रंग बताता है।"
       }
      },
@@ -327,42 +373,6 @@
       }
      },
      {
-      "id": "round",
-      "text": {
-       "en": "round",
-       "hi": "round (गोल)"
-      },
-      "bin": "shape",
-      "why": {
-       "en": "Round is the shape of the shell and many nests.",
-       "hi": "round सीपी और कई घोंसलों का आकार है।"
-      }
-     },
-     {
-      "id": "small",
-      "text": {
-       "en": "small",
-       "hi": "small (छोटा)"
-      },
-      "bin": "size",
-      "why": {
-       "en": "Small tells how big something is.",
-       "hi": "small बताता है कि कोई चीज़ कितनी बड़ी है।"
-      }
-     },
-     {
-      "id": "thin",
-      "text": {
-       "en": "thin",
-       "hi": "thin (पतला)"
-      },
-      "bin": "size",
-      "why": {
-       "en": "Thin describes how narrow a twig is.",
-       "hi": "thin बताता है कि टहनी कितनी पतली है।"
-      }
-     },
-     {
       "id": "wooden",
       "text": {
        "en": "wooden",
@@ -373,22 +383,40 @@
        "en": "Wooden tells that something is made of wood.",
        "hi": "wooden बताता है कि कोई चीज़ लकड़ी की बनी है।"
       }
-     },
-     {
-      "id": "woollen",
-      "text": {
-       "en": "woollen",
-       "hi": "woollen (ऊनी)"
-      },
-      "bin": "material",
-      "why": {
-       "en": "Woollen tells that something is made of wool.",
-       "hi": "woollen बताता है कि कोई चीज़ ऊन की बनी है।"
-      }
      }
     ]
    },
    "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: is wooden about the colour, the shape, the size or the material?",
+      "hi": "छाँटने से पहले: wooden रंग, आकार, माप या बनावट में से किसके बारे में है?"
+     },
+     "options": [
+      {
+       "id": "colour",
+       "en": "colour",
+       "hi": "रंग"
+      },
+      {
+       "id": "shape",
+       "en": "shape",
+       "hi": "आकार"
+      },
+      {
+       "id": "size",
+       "en": "size",
+       "hi": "माप"
+      },
+      {
+       "id": "material",
+       "en": "material",
+       "hi": "बनावट"
+      }
+     ],
+     "answer": "material"
+    },
     {
      "kind": "do",
      "target": "card:green",
@@ -396,56 +424,53 @@
      "say": {
       "en": "Pick the card green and put it in the right group.",
       "hi": "green कार्ड उठाओ और सही समूह में रखो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Is round about the colour, the shape or the size of something?",
-      "hi": "round रंग, आकार या माप में से किसके बारे में बताता है?"
      },
-     "options": [
-      {
-       "id": "shape",
-       "en": "The shape",
-       "hi": "आकार"
-      },
-      {
-       "id": "colour",
-       "en": "The colour",
-       "hi": "रंग"
-      },
-      {
-       "id": "size",
-       "en": "The size",
-       "hi": "माप"
-      }
-     ],
-     "answer": "shape"
+     "then": "bin:colour"
     },
     {
      "kind": "do",
-     "target": "card:round",
-     "expect": "placed:round",
+     "target": "card:brown",
+     "expect": "placed:brown",
      "say": {
-      "en": "Place round in its group.",
-      "hi": "round को उसके समूह में रखो।"
-     }
+      "en": "Put brown in its group.",
+      "hi": "brown को उसके समूह में रखो।"
+     },
+     "then": "bin:colour"
+    },
+    {
+     "kind": "do",
+     "target": "card:pointed",
+     "expect": "placed:pointed",
+     "say": {
+      "en": "Put pointed in its group.",
+      "hi": "pointed को उसके समूह में रखो।"
+     },
+     "then": "bin:shape"
+    },
+    {
+     "kind": "do",
+     "target": "card:wooden",
+     "expect": "placed:wooden",
+     "say": {
+      "en": "Put wooden in its group.",
+      "hi": "wooden को उसके समूह में रखो।"
+     },
+     "then": "bin:material"
     },
     {
      "kind": "do",
      "target": "check",
      "expect": "sorted",
      "say": {
-      "en": "Sort the other cards, then press Check.",
-      "hi": "बाकी कार्ड छाँटो, फिर जाँचो दबाओ।"
+      "en": "All four cards are sorted. Press Check.",
+      "hi": "चारों कार्ड छँट गए। जाँचो दबाओ।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Describing words are adjectives. They tell the colour, shape, size or material of a noun. A good description uses a few of them together: a small, round, brown nest made of straw. The more exact your describing words, the better the picture in the reader's mind.",
-      "hi": "वर्णन वाले शब्द विशेषण होते हैं। वे संज्ञा का रंग, आकार, माप या सामग्री बताते हैं। अच्छे वर्णन में इनमें से कई साथ आते हैं: a small, round, brown nest made of straw। तुम्हारे शब्द जितने सटीक होंगे, पाठक के मन में चित्र उतना अच्छा बनेगा।"
+      "en": "Describing words are adjectives. They tell the colour, the shape, the size or the material of a thing, so a reader can see it without a picture.",
+      "hi": "बताने वाले शब्द विशेषण कहलाते हैं। ये रंग, आकार, माप या बनावट बताते हैं, जिससे पाठक बिना तस्वीर के भी चीज़ देख सके।"
      }
     },
     {
@@ -453,28 +478,109 @@
      "items": [
       {
        "q": {
-        "en": "Which word tells the material?",
-        "hi": "कौन-सा शब्द सामग्री बताता है?"
+        "en": "Which word tells the material of a nest?",
+        "hi": "कौन-सा शब्द घोंसले की बनावट बताता है?"
        },
        "options": [
-        "wooden",
-        "pointed",
-        "brown"
+        {
+         "en": "brown",
+         "hi": "brown (भूरा)"
+        },
+        {
+         "en": "pointed",
+         "hi": "pointed (नुकीला)"
+        },
+        {
+         "en": "wooden",
+         "hi": "wooden (लकड़ी का)"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Wooden says what a thing is made of, so it tells material.",
+        "hi": "wooden बताता है कि चीज़ किससे बनी है, इसलिए यह बनावट बताता है।"
+       },
+       "wrong": [
+        {
+         "en": "Brown is a colour, not a material.",
+         "hi": "brown रंग है, बनावट नहीं।"
+        },
+        {
+         "en": "Pointed is a shape.",
+         "hi": "pointed आकार है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "The poem says the world was small and round. Which word tells the size?",
+        "hi": "कविता कहती है कि दुनिया छोटी और गोल थी। कौन-सा शब्द माप बताता है?"
+       },
+       "options": [
+        {
+         "en": "small",
+         "hi": "small (छोटा)"
+        },
+        {
+         "en": "round",
+         "hi": "round (गोल)"
+        },
+        {
+         "en": "pale",
+         "hi": "pale (हल्का)"
+        }
        ],
        "answer": 0,
        "why": {
-        "en": "Wooden says the thing is made of wood.",
-        "hi": "wooden बताता है कि चीज़ लकड़ी की बनी है।"
+        "en": "Small tells how big it was. Round tells its shape and pale tells its colour.",
+        "hi": "small बताता है कि वह कितनी बड़ी थी। round आकार बताता है और pale रंग।"
        },
        "wrong": [
         "",
         {
-         "en": "Pointed tells the shape.",
-         "hi": "pointed आकार बताता है।"
+         "en": "Round is the shape.",
+         "hi": "round आकार है।"
         },
         {
-         "en": "Brown tells the colour.",
-         "hi": "brown रंग बताता है।"
+         "en": "Pale is the colour.",
+         "hi": "pale रंग है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A child writes 'a thin twig'. What does thin tell us about the twig?",
+        "hi": "एक बच्चा लिखता है 'a thin twig'। thin टहनी के बारे में क्या बताता है?"
+       },
+       "options": [
+        {
+         "en": "its colour",
+         "hi": "उसका रंग"
+        },
+        {
+         "en": "how narrow it is",
+         "hi": "वह कितनी पतली है"
+        },
+        {
+         "en": "what it is made of",
+         "hi": "वह किससे बनी है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Thin is about width, so it tells the size of the twig.",
+        "hi": "thin चौड़ाई के बारे में है, इसलिए यह टहनी का माप बताता है।"
+       },
+       "wrong": [
+        {
+         "en": "Colour words are green, brown, pale.",
+         "hi": "रंग के शब्द हैं green, brown, pale।"
+        },
+        "",
+        {
+         "en": "Material words are wooden, woollen.",
+         "hi": "बनावट के शब्द हैं wooden, woollen।"
         }
        ]
       }
@@ -483,8 +589,1041 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Describe your favourite tree or bird using one word for colour, shape and size.",
-      "hi": "अपने पसंदीदा पेड़ या पक्षी का वर्णन करो: रंग, आकार और माप के लिए एक-एक शब्द इस्तेमाल करो।"
+      "en": "Describe your favourite tree in four words: one for its colour, one for its shape, one for its size and one for what its trunk is made of.",
+      "hi": "अपने पसंदीदा पेड़ को चार शब्दों में बताओ: एक उसके रंग के लिए, एक आकार के लिए, एक माप के लिए और एक उसके तने की बनावट के लिए।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch08-rhyme",
+   "topic": "8.3",
+   "template": "gappoem",
+   "title": {
+    "en": "Rhyme and the missing word",
+    "hi": "तुक और खाली शब्द"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Tap the slip that makes the line read as the poem reads.",
+     "hi": "वह पर्ची छुओ जिससे पंक्ति वैसी पढ़ी जाए जैसी कविता में है।"
+    },
+    "rounds": [
+     {
+      "id": "r1",
+      "before": {
+       "en": "I lived first in a little house, And lived there very",
+       "hi": "पहले मैं एक छोटे घर में रहता था, और वहाँ बहुत"
+      },
+      "blank": {
+       "en": "well",
+       "hi": "अच्छी तरह"
+      },
+      "after": {
+       "en": ",",
+       "hi": "।"
+      },
+      "slips": [
+       {
+        "en": "wall",
+        "hi": "दीवार"
+       },
+       {
+        "en": "well",
+        "hi": "अच्छी तरह"
+       },
+       {
+        "en": "wool",
+        "hi": "ऊन"
+       }
+      ],
+      "answer": 1,
+      "why": {
+       "en": "well rhymes with shell in the next line, so the two line ends sound alike.",
+       "hi": "well का तुक अगली पंक्ति के shell से मिलता है, इसलिए दोनों पंक्तियों के अंत एक जैसे सुनाई देते हैं।"
+      }
+     },
+     {
+      "id": "r2",
+      "before": {
+       "en": "I thought the world was small and round, And made of pale, blue",
+       "hi": "मैं सोचता था दुनिया छोटी और गोल है, और हल्के नीले"
+      },
+      "blank": {
+       "en": "shell",
+       "hi": "खोल"
+      },
+      "after": {
+       "en": ".",
+       "hi": "।"
+      },
+      "slips": [
+       {
+        "en": "shell",
+        "hi": "खोल"
+       },
+       {
+        "en": "shall",
+        "hi": "होगा"
+       },
+       {
+        "en": "shore",
+        "hi": "किनारा"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "shell rhymes with well, and the shell is what the baby bird lives in.",
+       "hi": "shell का तुक well से मिलता है, और छोटा पक्षी इसी खोल में रहता है।"
+      }
+     },
+     {
+      "id": "r5",
+      "before": {
+       "en": "But one thing I surely",
+       "hi": "पर एक बात मैं पक्का"
+      },
+      "blank": {
+       "en": "know",
+       "hi": "जानता हूँ"
+      },
+      "after": {
+       "en": ",",
+       "hi": "।"
+      },
+      "slips": [
+       {
+        "en": "new",
+        "hi": "नया"
+       },
+       {
+        "en": "no",
+        "hi": "नहीं"
+       },
+       {
+        "en": "know",
+        "hi": "जानता हूँ"
+       }
+      ],
+      "answer": 2,
+      "why": {
+       "en": "know rhymes with low in the line above it, so the stanza keeps its tune.",
+       "hi": "know का तुक ऊपर की पंक्ति के low से मिलता है, इसलिए छंद की लय बनी रहती है।"
+      }
+     },
+     {
+      "id": "r6",
+      "before": {
+       "en": "Whenever I wish to rest, My little nest is the",
+       "hi": "जब भी मैं आराम करना चाहता हूँ, मेरा छोटा घोंसला है सबसे"
+      },
+      "blank": {
+       "en": "best",
+       "hi": "अच्छा"
+      },
+      "after": {
+       "en": ".",
+       "hi": "।"
+      },
+      "slips": [
+       {
+        "en": "best",
+        "hi": "अच्छा"
+       },
+       {
+        "en": "beast",
+        "hi": "जानवर"
+       },
+       {
+        "en": "rest",
+        "hi": "आराम"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "best rhymes with rest, and a nest to rest in really is the best place.",
+       "hi": "best का तुक rest से मिलता है, और आराम करने का घोंसला सचमुच सबसे अच्छी जगह है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you tap: which word in the poem rhymes with shell?",
+      "hi": "छूने से पहले: कविता में कौन-सा शब्द shell से मिलता है?"
+     },
+     "options": [
+      {
+       "id": "straw",
+       "en": "straw",
+       "hi": "भूसा"
+      },
+      {
+       "id": "well",
+       "en": "well",
+       "hi": "अच्छी तरह"
+      },
+      {
+       "id": "round",
+       "en": "round",
+       "hi": "गोल"
+      }
+     ],
+     "answer": "well"
+    },
+    {
+     "kind": "do",
+     "target": "slip:1",
+     "expect": "filled:r1",
+     "say": {
+      "en": "Line one: which word ends it in the poem?",
+      "hi": "पहली पंक्ति: कविता में इसे कौन-सा शब्द पूरा करता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line one is done. Carry on to line two.",
+      "hi": "पहली पंक्ति पूरी। दूसरी पर चलो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:r2",
+     "say": {
+      "en": "Line two: pick the word that rhymes with well.",
+      "hi": "दूसरी पंक्ति: वह शब्द चुनो जिसका तुक well से मिले।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line two is done. Next line.",
+      "hi": "दूसरी पंक्ति पूरी। अगली पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:2",
+     "expect": "filled:r5",
+     "say": {
+      "en": "Now a new stanza. Which word ends this line?",
+      "hi": "अब नया छंद। इस पंक्ति को कौन-सा शब्द पूरा करता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "The first new line is done. One more.",
+      "hi": "नई पंक्ति पूरी। एक और।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:r6",
+     "say": {
+      "en": "Last line: what is the little nest?",
+      "hi": "आखिरी पंक्ति: छोटा घोंसला कैसा है?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The ends of the lines rhyme: well and shell, other and mother, find and blind. A new line keeps the same tune when its last word rhymes with the line before it.",
+      "hi": "पंक्तियों के अंत में तुक मिलता है: well और shell, other और mother, find और blind। नई पंक्ति की लय वैसी ही रहती है जब उसका आखिरी शब्द पिछली पंक्ति से मिलता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word rhymes with nest?",
+        "hi": "किस शब्द का तुक nest से मिलता है?"
+       },
+       "options": [
+        {
+         "en": "rest",
+         "hi": "आराम"
+        },
+        {
+         "en": "nest",
+         "hi": "घोंसला"
+        },
+        {
+         "en": "straw",
+         "hi": "भूसा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Rest and nest end in the same sound.",
+        "hi": "rest और nest का अंत एक जैसा सुनाई देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Nest is the word itself, not a word that rhymes with it.",
+         "hi": "nest खुद वह शब्द है, उससे मिलता हुआ शब्द नहीं।"
+        },
+        {
+         "en": "Straw rhymes with no word in the poem.",
+         "hi": "straw का तुक कविता में किसी शब्द से नहीं मिलता।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which pair of words rhymes?",
+        "hi": "किस जोड़ी के शब्दों का तुक मिलता है?"
+       },
+       "options": [
+        {
+         "en": "leaves, nest",
+         "hi": "leaves, nest (पत्ते, घोंसला)"
+        },
+        {
+         "en": "find, blind",
+         "hi": "find, blind (ढूँढना, अंधा)"
+        },
+        {
+         "en": "shell, straw",
+         "hi": "shell, straw (खोल, भूसा)"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Find and blind are the two line ends in the third stanza.",
+        "hi": "find और blind तीसरे छंद की दो पंक्तियों के अंत हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Leaves and nest sound nothing alike.",
+         "hi": "leaves और nest का अंत मिलता ही नहीं।"
+        },
+        "",
+        {
+         "en": "Shell and straw sound nothing alike.",
+         "hi": "shell और straw का अंत मिलता ही नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A new line ends with low. Which word can end the next line?",
+        "hi": "नई पंक्ति low पर ख़त्म होती है। अगली पंक्ति किस शब्द पर ख़त्म हो सकती है?"
+       },
+       "options": [
+        {
+         "en": "look",
+         "hi": "देखो"
+        },
+        {
+         "en": "loud",
+         "hi": "ज़ोर से"
+        },
+        {
+         "en": "know",
+         "hi": "जानता हूँ"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Know rhymes with low, so the two lines end in the same sound.",
+        "hi": "know का तुक low से मिलता है, इसलिए दोनों पंक्तियाँ एक ही आवाज़ पर ख़त्म होती हैं।"
+       },
+       "wrong": [
+        {
+         "en": "Look has a short sound that does not match low.",
+         "hi": "look की आवाज़ छोटी है और low से नहीं मिलती।"
+        },
+        {
+         "en": "Loud ends in a d, which low does not have.",
+         "hi": "loud के अंत में d है, low में नहीं।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one more rhyming couplet for this stanza. The first line must end with the word tree.",
+      "hi": "इस छंद के लिए एक और तुक वाली जोड़ी लिखो। पहली पंक्ति tree पर ख़त्म होनी चाहिए।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch08-paro",
+   "topic": "8.4",
+   "template": "gappoem",
+   "title": {
+    "en": "Paro the parrot: fill the words you hear",
+    "hi": "पारो तोता: सुने हुए शब्द भरो"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Tap the word you heard in the parrot's poem.",
+     "hi": "वह शब्द छुओ जो तोते की कविता में सुना था।"
+    },
+    "rounds": [
+     {
+      "id": "p1",
+      "before": {
+       "en": "I'm a parrot, my name is Paro, My feathers are",
+       "hi": "मैं एक तोता हूँ, मेरा नाम पारो है, मेरे पंख"
+      },
+      "blank": {
+       "en": "bright",
+       "hi": "चमकीले"
+      },
+      "after": {
+       "en": "and they glow.",
+       "hi": "हैं और वे चमकते हैं।"
+      },
+      "slips": [
+       {
+        "en": "brown",
+        "hi": "भूरे"
+       },
+       {
+        "en": "black",
+        "hi": "काले"
+       },
+       {
+        "en": "bright",
+        "hi": "चमकीले"
+       }
+      ],
+      "answer": 2,
+      "why": {
+       "en": "The parrot says its feathers are bright and they glow.",
+       "hi": "तोता कहता है कि उसके पंख चमकीले हैं और चमकते हैं।"
+      }
+     },
+     {
+      "id": "p2",
+      "before": {
+       "en": "In the morning, I spread my wings,",
+       "hi": "सुबह मैं अपने पंख फैलाता हूँ,"
+      },
+      "blank": {
+       "en": "Fly",
+       "hi": "उड़ता हूँ"
+      },
+      "after": {
+       "en": "around and see wonderful things.",
+       "hi": "चारों ओर और अद्भुत चीज़ें देखता हूँ।"
+      },
+      "slips": [
+       {
+        "en": "Fly",
+        "hi": "उड़ता हूँ"
+       },
+       {
+        "en": "Sit",
+        "hi": "बैठता हूँ"
+       },
+       {
+        "en": "Walk",
+        "hi": "चलता हूँ"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "The poem says Fly around and see wonderful things.",
+       "hi": "कविता कहती है कि वह उड़ता है और अद्भुत चीज़ें देखता है।"
+      }
+     },
+     {
+      "id": "p4",
+      "before": {
+       "en": "Among the",
+       "hi": "इन"
+      },
+      "blank": {
+       "en": "trees",
+       "hi": "पेड़ों"
+      },
+      "after": {
+       "en": ", where the breeze is light,",
+       "hi": "के बीच, जहाँ हवा हल्की है,"
+      },
+      "slips": [
+       {
+        "en": "trees",
+        "hi": "पेड़ों"
+       },
+       {
+        "en": "leaves",
+        "hi": "पत्तों"
+       },
+       {
+        "en": "clouds",
+        "hi": "बादलों"
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "The parrot flies among the trees, where the breeze is light.",
+       "hi": "तोता पेड़ों के बीच उड़ता है, जहाँ हवा हल्की है।"
+      }
+     },
+     {
+      "id": "p5",
+      "before": {
+       "en": "Many new",
+       "hi": "कितनी नई"
+      },
+      "blank": {
+       "en": "stories",
+       "hi": "कहानियाँ"
+      },
+      "after": {
+       "en": ", oh, what a sight!",
+       "hi": ", अहा, क्या नज़ारा है!"
+      },
+      "slips": [
+       {
+        "en": "stars",
+        "hi": "तारे"
+       },
+       {
+        "en": "songs",
+        "hi": "गाने"
+       },
+       {
+        "en": "stories",
+        "hi": "कहानियाँ"
+       }
+      ],
+      "answer": 2,
+      "why": {
+       "en": "It sees many new stories, which is why it calls the sight wonderful.",
+       "hi": "वह कितनी नई कहानियाँ देखता है, इसीलिए वह नज़ारे को अद्भुत कहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you tap: what is the parrot's name in the poem?",
+      "hi": "छूने से पहले: कविता में तोते का नाम क्या है?"
+     },
+     "options": [
+      {
+       "id": "Paro",
+       "en": "Paro",
+       "hi": "पारो"
+      },
+      {
+       "id": "Mithu",
+       "en": "Mithu",
+       "hi": "मिठू"
+      },
+      {
+       "id": "Tota",
+       "en": "Tota",
+       "hi": "तोता"
+      }
+     ],
+     "answer": "Paro"
+    },
+    {
+     "kind": "do",
+     "target": "slip:2",
+     "expect": "filled:p1",
+     "say": {
+      "en": "Line one: how are the parrot's feathers?",
+      "hi": "पहली पंक्ति: तोते के पंख कैसे हैं?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line one done. Next.",
+      "hi": "पहली पंक्ति पूरी। अगली।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:p2",
+     "say": {
+      "en": "Line two: what does the parrot do after spreading its wings?",
+      "hi": "दूसरी पंक्ति: पंख फैलाने के बाद तोता क्या करता है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line two done. Next.",
+      "hi": "दूसरी पंक्ति पूरी। अगली।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:0",
+     "expect": "filled:p4",
+     "say": {
+      "en": "Line four: where is the breeze light?",
+      "hi": "चौथी पंक्ति: हवा कहाँ हल्की है?"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "next",
+     "expect": "next",
+     "say": {
+      "en": "Line four done. Last line.",
+      "hi": "चौथी पंक्ति पूरी। आखिरी पंक्ति।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "slip:2",
+     "expect": "filled:p5",
+     "say": {
+      "en": "Last line: what does the parrot see many of?",
+      "hi": "आखिरी पंक्ति: तोता कितनी क्या देखता है?"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "You filled the poem from what you heard, not from what you saw. Listening for the exact word is how you catch a word you would otherwise guess.",
+      "hi": "तुमने कविता वह सुनकर भरी जो तुमने सुना, देखकर नहीं। ठीक शब्द सुनने से ही वह शब्द पकड़ में आता है जिसे वरना तुम अंदाज़े से भर देते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word did the parrot use for its feathers?",
+        "hi": "तोते ने अपने पंखों के लिए कौन-सा शब्द कहा?"
+       },
+       "options": [
+        {
+         "en": "bright",
+         "hi": "चमकीले"
+        },
+        {
+         "en": "brown",
+         "hi": "भूरे"
+        },
+        {
+         "en": "soft",
+         "hi": "मुलायम"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The poem says bright and they glow.",
+        "hi": "कविता कहती है कि पंख चमकीले हैं और चमकते हैं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Brown is a colour, but the poem says bright.",
+         "hi": "brown रंग है, पर कविता bright कहती है।"
+        },
+        {
+         "en": "Soft is not in the poem.",
+         "hi": "soft कविता में नहीं है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does the parrot see many of, among the trees?",
+        "hi": "पेड़ों के बीच तोता कितनी क्या देखता है?"
+       },
+       "options": [
+        {
+         "en": "new songs",
+         "hi": "नए गाने"
+        },
+        {
+         "en": "new stories",
+         "hi": "नई कहानियाँ"
+        },
+        {
+         "en": "new nests",
+         "hi": "नए घोंसले"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It says many new stories, oh, what a sight.",
+        "hi": "वह कहता है कितनी नई कहानियाँ, अहा, क्या नज़ारा है।"
+       },
+       "wrong": [
+        {
+         "en": "Songs is a near word, but the poem says stories.",
+         "hi": "songs शब्द पास है, पर कविता stories कहती है।"
+        },
+        "",
+        {
+         "en": "Nests are not in the parrot's poem.",
+         "hi": "तोते की कविता में घोंसले नहीं हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "The parrot says the breeze is light. What is the breeze doing?",
+        "hi": "तोता कहता है कि हवा हल्की है। हवा क्या कर रही है?"
+       },
+       "options": [
+        {
+         "en": "It is blowing hard",
+         "hi": "वह ज़ोर से चल रही है"
+        },
+        {
+         "en": "It has stopped",
+         "hi": "वह रुक गई है"
+        },
+        {
+         "en": "It is soft and gentle",
+         "hi": "वह हल्की और नरम है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A light breeze is a soft one, not a strong wind.",
+        "hi": "हल्की हवा नरम होती है, तेज़ नहीं।"
+       },
+       "wrong": [
+        {
+         "en": "Hard is the opposite of light here.",
+         "hi": "यहाँ hard का मतलब light के उलट है।"
+        },
+        {
+         "en": "The poem does not say it stopped.",
+         "hi": "कविता नहीं कहती कि हवा रुक गई।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Now speak as a bird. Say which bird you are, what you look like, where you live, what you do in the day, and one thing you want to tell people.",
+      "hi": "अब पक्षी बनकर बोलो। बताओ कि तुम कौन-से पक्षी हो, तुम कैसे दिखते हो, कहाँ रहते हो, दिन में क्या करते हो, और लोगों से एक बात कहना चाहते हो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-english-fepr1-ch08-homes",
+   "topic": "8.5",
+   "template": "sort",
+   "title": {
+    "en": "Homes and what they are made of",
+    "hi": "घर और वे किससे बने हैं"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "grass",
+      "label": {
+       "en": "Twigs and grass",
+       "hi": "टहनियाँ और घास"
+      }
+     },
+     {
+      "id": "mud",
+      "label": {
+       "en": "Mud",
+       "hi": "मिट्टी"
+      }
+     },
+     {
+      "id": "brick",
+      "label": {
+       "en": "Brick and cement",
+       "hi": "ईंट और सीमेंट"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "weaver",
+      "text": {
+       "en": "A weaver bird's nest",
+       "hi": "बया पक्षी का घोंसला"
+      },
+      "bin": "grass",
+      "why": {
+       "en": "The weaver bird weaves its nest from grass and thin strips of leaf.",
+       "hi": "बया पक्षी अपना घोंसला घास और पत्तियों की पतली पट्टियों से बुनता है।"
+      }
+     },
+     {
+      "id": "wasp",
+      "text": {
+       "en": "A potter wasp's nest",
+       "hi": "कुम्हार ततैया का घोंसला"
+      },
+      "bin": "mud",
+      "why": {
+       "en": "The potter wasp builds little pots of mud and sticks them on a wall.",
+       "hi": "कुम्हार ततैया मिट्टी के छोटे घड़े बनाकर दीवार पर चिपका देती है।"
+      }
+     },
+     {
+      "id": "termite",
+      "text": {
+       "en": "A termite mound",
+       "hi": "दीमक का टीला"
+      },
+      "bin": "mud",
+      "why": {
+       "en": "Termites build their tall mounds out of soil, which is mud when it is wet.",
+       "hi": "दीमक अपने ऊँचे टीले मिट्टी से बनाती हैं, जो गीली होने पर कीचड़ जैसी होती है।"
+      }
+     },
+     {
+      "id": "brickhouse",
+      "text": {
+       "en": "A city house of brick",
+       "hi": "ईंट का शहर का घर"
+      },
+      "bin": "brick",
+      "why": {
+       "en": "A brick house is held together with cement between the bricks.",
+       "hi": "ईंट के घर में ईंटों के बीच सीमेंट भरा जाता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: the bird in the poem began in a shell. Which of these is a bird's home made of twigs and grass?",
+      "hi": "छाँटने से पहले: कविता का पक्षी खोल में शुरू हुआ। इनमें से किस पक्षी का घर टहनियों और घास से बना है?"
+     },
+     "options": [
+      {
+       "id": "weaver",
+       "en": "A weaver bird's nest",
+       "hi": "बया का घोंसला"
+      },
+      {
+       "id": "brick",
+       "en": "A brick house",
+       "hi": "ईंट का घर"
+      },
+      {
+       "id": "termite",
+       "en": "A termite mound",
+       "hi": "दीमक का टीला"
+      }
+     ],
+     "answer": "weaver"
+    },
+    {
+     "kind": "do",
+     "target": "card:weaver",
+     "expect": "placed:weaver",
+     "say": {
+      "en": "Put the weaver bird's nest in its group.",
+      "hi": "बया के घोंसले को उसके समूह में रखो।"
+     },
+     "then": "bin:grass"
+    },
+    {
+     "kind": "do",
+     "target": "card:wasp",
+     "expect": "placed:wasp",
+     "say": {
+      "en": "Put the potter wasp's nest in its group.",
+      "hi": "कुम्हार ततैया के घोंसले को उसके समूह में रखो।"
+     },
+     "then": "bin:mud"
+    },
+    {
+     "kind": "do",
+     "target": "card:brickhouse",
+     "expect": "placed:brickhouse",
+     "say": {
+      "en": "Put the city house in its group.",
+      "hi": "शहर के घर को उसके समूह में रखो।"
+     },
+     "then": "bin:brick"
+    },
+    {
+     "kind": "do",
+     "target": "card:termite",
+     "expect": "placed:termite",
+     "say": {
+      "en": "Put the termite mound in its group.",
+      "hi": "दीमक के टीले को उसके समूह में रखो।"
+     },
+     "then": "bin:mud"
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "All four are sorted. Press Check.",
+      "hi": "चारों छँट गए। जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Every home is built from what the builder can find and carry. A bird carries grass and twigs; a wasp carries mud; people carry bricks and cement. A straw house would not last through a rainy season, which is why our houses are not made of straw.",
+      "hi": "हर घर उसी चीज़ से बनता है जो बनाने वाला ढूँढ और उठा सके। पक्षी घास और टहनियाँ लाता है; ततैया मिट्टी लाती है; लोग ईंट और सीमेंट लाते हैं। भूसे का घर बरसात में टिकता नहीं, इसीलिए हमारे घर भूसे के नहीं होते।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these homes is made of mud?",
+        "hi": "इनमें से कौन-सा घर मिट्टी से बना है?"
+       },
+       "options": [
+        {
+         "en": "a sparrow's nest",
+         "hi": "गौरैया का घोंसला"
+        },
+        {
+         "en": "a termite mound",
+         "hi": "दीमक का टीला"
+        },
+        {
+         "en": "a city house",
+         "hi": "शहर का घर"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Termites build with soil, which is mud when it is wet.",
+        "hi": "दीमक मिट्टी से बनाती है, जो गीली होने पर कीचड़ जैसी होती है।"
+       },
+       "wrong": [
+        {
+         "en": "A sparrow uses straw, twigs and grass.",
+         "hi": "गौरैया भूसा, टहनियाँ और घास लगाती है।"
+        },
+        "",
+        {
+         "en": "A city house is brick and cement.",
+         "hi": "शहर का घर ईंट और सीमेंट का होता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why do we not build our houses from straw?",
+        "hi": "हम अपने घर भूसे के क्यों नहीं बनाते?"
+       },
+       "options": [
+        {
+         "en": "Straw is too heavy to carry",
+         "hi": "भूसा उठाने में बहुत भारी है"
+        },
+        {
+         "en": "Straw is too costly",
+         "hi": "भूसा बहुत महँगा है"
+        },
+        {
+         "en": "Straw is weak and rain and wind would spoil it",
+         "hi": "भूसा कमज़ोर है और बारिश-हवा उसे बिगाड़ देती है"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Straw is light but it rots in rain and blows away in wind.",
+        "hi": "भूसा हल्का है, पर बारिश में सड़ जाता है और हवा में उड़ जाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Straw is light, not heavy.",
+         "hi": "भूसा हल्का है, भारी नहीं।"
+        },
+        {
+         "en": "Straw costs very little.",
+         "hi": "भूसे की क़ीमत बहुत कम है।"
+        },
+        ""
+       ]
+      },
+      {
+       "q": {
+        "en": "A mason lays bricks and stones. Who puts the wires and switches in a house?",
+        "hi": "राजगीर ईंट और पत्थर जोड़ता है। घर में तार और स्विच कौन लगाता है?"
+       },
+       "options": [
+        {
+         "en": "the plumber",
+         "hi": "प्लंबर"
+        },
+        {
+         "en": "the electrician",
+         "hi": "इलेक्ट्रीशियन"
+        },
+        {
+         "en": "the carpenter",
+         "hi": "बढ़ई"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "The electrician brings the wires and fits the switches and lights.",
+        "hi": "इलेक्ट्रीशियन तार लाता है और स्विच और बत्तियाँ लगाता है।"
+       },
+       "wrong": [
+        {
+         "en": "The plumber fits pipes and taps for water.",
+         "hi": "प्लंबर पानी के पाइप और नल लगाता है।"
+        },
+        "",
+        {
+         "en": "The carpenter works with wood.",
+         "hi": "बढ़ई लकड़ी का काम करता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Walk through your home and list every material it is made of. Then say which of them a bird could carry.",
+      "hi": "अपने घर में घूमकर हर वह सामान लिखो जिससे वह बना है। फिर बताओ कि इनमें से पक्षी क्या-क्या उठा सकता है।"
      }
     }
    ]

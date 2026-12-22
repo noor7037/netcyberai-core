@@ -78,7 +78,7 @@
   addLex('en', 'in on about above below around along across behind by near over through off up down after before until till for', ['preposition', 'adverb', 'conjunction']);
   addLex('hi', 'मैं हम तुम आप मैंने हमने तुमने आपने उसने उन्होंने इसने मुझे मुझको हमें तुम्हें तुझे उसे उन्हें इसे इन्हें कौन कोई', ['सर्वनाम'], 1);
   addLex('hi', 'वह यह वे ये मेरा मेरी मेरे तुम्हारा तुम्हारी हमारा हमारी उसका उसकी उसके', ['सर्वनाम', 'विशेषण']);
-  addLex('hi', 'तथा एवं लेकिन परंतु किंतु मगर अथवा क्योंकि इसलिए कि या', ['समुच्चयबोधक'], 1);
+  addLex('hi', 'और और लेकिन लेकिन लेकिन मगर अथवा क्योंकि इसलिए कि या', ['समुच्चयबोधक'], 1);
   addLex('hi', 'और', ['समुच्चयबोधक', 'विशेषण', 'क्रियाविशेषण']);
   addLex('hi', 'अरे वाह हाय ओह अहा शाबाश उफ़ ओहो छि', ['विस्मयादिबोधक'], 1);
   addLex('hi', 'है हैं था थी थे थीं हूँ हूं', ['क्रिया'], 1);
@@ -234,8 +234,18 @@
     const items = c && Array.isArray(c.items) ? c.items.filter((x) => x && typeof x === 'object') : [];
     const mode = c && MODES.includes(c.mode) ? c.mode : 'build', lang = c && LANGS.includes(c.lang) ? c.lang : 'en';
     const targets = items.filter((x) => typeof x.id === 'string').map((x) => 'item:' + x.id).concat(['answer', 'next', 'reset']);
+    // The word tiles are real controls - they render data-key="word:N" and the tap handler emits tapped:word:N - so they
+    // must be declared, or a def naming a tile and a step asserting a tile tap are both told they are undeclared
+    // (found by sanskrit's ch04/ch06 work, 18 Dec 2026).
+    let maxWords = 0;
+    items.forEach((x) => { const w = Array.isArray(x.words) ? x.words : Array.isArray(x.tokens) ? x.tokens : []; maxWords = Math.max(maxWords, w.length); });
+    for (let i = 0; i < maxWords; i++) targets.push('word:' + i);
     const events = [];
     items.forEach((x) => { if (typeof x.id === 'string') { if (mode === 'build') events.push('built:' + x.id); if (mode === 'tag') events.push('tagged:' + x.id); } });
+    // A template must emit an event for every gesture a child can make, not only at completion: an intermediate tap
+    // (choosing a tag, tagging one word, taking one word tile) emits tapped:<key>, so a step list can assert each action
+    // instead of one unassertable guess. Same shape as poemline's picked:<key>.
+    targets.filter((t) => t !== 'input').forEach((t) => events.push('tapped:' + t));
     events.push('answered:right', 'answered:wrong', 'done');
     if (mode === 'tag') {
       let used = [];
@@ -441,7 +451,7 @@
       }).join('');
       const def = sel ? `<p class="gr-def"><strong>${esc(tagLabel(sel).main)}:</strong> ${esc(tx(TAGS[sel].d, L()))}</p>` : `<p class="gr-def">${esc(T('Pick a tag above to see what it means.', 'ऊपर से कोई टैग चुनो, उसका मतलब यहाँ दिखेगा।'))}</p>`;
       const some = it.atags.some((t) => !t);
-      const note = some ? `<p class="gr-def" style="background:#FFF7DB;border-color:#F5D56B;color:#5B4500">${esc(T('Some words need no tag. Tag only the words that match the tags above.', 'कुछ शब्दों को टैग नहीं करना है। केवल ऊपर के टैग वाले शब्दों को टैग करो।'))}</p>` : '';
+      const note = some ? `<p class="gr-def" style="background:#FFF7DB;border-color:#F5D56B;color:#5B4500">${esc(T('Some words need no tag. Tag only the words that match the tags above.', 'कुछ शब्दों को टैग नहीं करना है। सिर्फ़ ऊपर के टैग वाले शब्दों को टैग करो।'))}</p>` : '';
       const fin = finished(it);
       const wordsHTML = it.tokens.map((tok, i) => {
         const t = s.tags[i], g = t ? TAGS[t] : null, lab = t ? tagLabel(t) : null;
@@ -539,10 +549,22 @@ ${acts}
       });
       return { html, bad, missing: best.m - best.len - bad > 0 ? best.m - best.len : 0 };
     }
+    // The board is the work here: a step that names any control of this item opens every control of it, and opens the
+    // way to the next item and the way out of the step, because a child who finishes item 1 and cannot leave it is as
+    // stuck as one who could not start. Check is the commit for the item, not a board control, so it opens with the
+    // board. allowed() is untouched: this is a template-side fallback, the same shape sort's bin-or-card and writing's
+    // part-or-slot already use. (18 Dec 2026)
+    const boardIsWork = (it) => !!(it && ((it.tokens || it.words || []).some((_, k) => api.allowed('word:' + k))
+      || (it.atags || []).some((t) => t && api.allowed('tag:' + t))));
     function check() {
       const it = items[cur], s = S[it.id];
       if (finished(it)) return;
-      if (!api.allowed('answer')) { api.nudge('answer'); return; }
+      // Check is the commit for this item, not a board control: a step that names a tile or a tag is a step whose
+      // completion runs through Check (built:/tagged: only fire here), so refusing it there made every build and tag lab
+      // that names a concrete control uncompletable - 51 build and 17 tag labs, measured. The board-is-the-work test is the
+      // same one onWord uses, and a predict step still refuses it because allowed() is false for every key there.
+      // (18 Dec 2026)
+      if (!api.allowed('answer') && !api.allowed('item:' + items[cur].id) && !boardIsWork(it)) { api.nudge('answer'); return; }
       let ok = false;
       s.bad = null; s.mark = null; s.diff = null;
       if (mode === 'tag') {
@@ -595,12 +617,12 @@ ${acts}
         if (mode === 'build') api.emit('built:' + nm);
         if (mode === 'tag') api.emit('tagged:' + nm);
         api.emit('answered:right');
-        api.record(T('Sentence ' + (cur + 1) + ' (' + mode + '): correct after ' + s.tries + ' ' + (s.tries === 1 ? 'try' : 'tries'), 'वाक्य ' + (cur + 1) + ' (' + mode + '): ' + s.tries + ' प्रयास में सही'));
+        api.record(T('Sentence ' + (cur + 1) + ' (' + mode + '): correct after ' + s.tries + ' ' + (s.tries === 1 ? 'try' : 'tries'), 'वाक्य ' + (cur + 1) + ' (' + mode + '): ' + s.tries + ' कोशिश में सही'));
         api.speak(tx(it.rule, L()), L());
         if (allFinished()) finishAll();
       } else {
         api.emit('answered:wrong');
-        api.record(T('Sentence ' + (cur + 1) + ' (' + mode + '): wrong attempt ' + s.tries, 'वाक्य ' + (cur + 1) + ' (' + mode + '): ग़लत प्रयास ' + s.tries));
+        api.record(T('Sentence ' + (cur + 1) + ' (' + mode + '): wrong attempt ' + s.tries, 'वाक्य ' + (cur + 1) + ' (' + mode + '): ग़लत कोशिश ' + s.tries));
       }
       render();
     }
@@ -624,7 +646,7 @@ ${acts}
     }
     function go(i) { cur = i; render(); }
     function next() {
-      if (!api.allowed('next')) { api.nudge('next'); return; }
+      if (!api.allowed('next') && !boardIsWork(items[cur])) { api.nudge('next'); return; }
       for (let k = 1; k <= items.length; k++) {
         const j = (cur + k) % items.length;
         if (!finished(items[j])) { go(j); api.record(T('Went to sentence ' + (j + 1), 'वाक्य ' + (j + 1) + ' पर गए')); return; }
@@ -641,7 +663,17 @@ ${acts}
     function onWord(i, inLine) {
       const it = items[cur], s = S[it.id];
       if (finished(it)) return;
-      if (!api.allowed('word:' + i)) { api.nudge('word:' + i); return; }
+      // The tiles are the work. A step may name one tile of this sentence, or Check (the build labs' "build the
+      // next sentence and press Check"), and the child still needs the other tiles to do it. grammar.js cannot see
+      // the current step's kind, and mode === 'build' would unlock the tiles during a predict question, so "some
+      // tile of this sentence is currently allowed" is the narrowest expressible test for "the tiles are the work
+      // here": it is false at a predict step, which is what keeps a predict locked. (18 Dec 2026)
+      // The sibling test: a step that names any control of this item opens every control of this item, because the item is
+      // the work here. It has to cover the tag chips too, or a step targeting tag:<x> can select the chip and then refuses
+      // every word it is meant to be tagging. (18 Dec 2026)
+      if (!api.allowed('word:' + i) && !api.allowed('item:' + items[cur].id) && !api.allowed('answer')
+        && !(it.tokens || it.words || []).some((_, k) => api.allowed('word:' + k))
+        && !(it.atags || []).some((t) => t && api.allowed('tag:' + t))) { api.nudge('word:' + i); return; }
       if (mode === 'tag') {
         s.bad = null;
         if (!sel) {
@@ -674,12 +706,20 @@ ${acts}
       if (!k || !root.contains(k) || k.disabled) return;
       const key = k.getAttribute('data-key');
       if (key === 'input') return;
+      api.emit('tapped:' + key);
       if (key.startsWith('item:')) {
-        if (!api.allowed(key)) { api.nudge(key); return; }
+        if (!api.allowed(key) && !api.allowed('answer') && !boardIsWork(items[cur])) { api.nudge(key); return; }
         const i = items.findIndex((x) => x.id === key.slice(5));
         if (i >= 0) go(i);
       } else if (key.startsWith('tag:')) {
-        if (!api.allowed(key)) { api.nudge(key); return; }
+        // Same shape as the sentence chip and Check: a step that names the sentence, or Check, still needs the tag
+        // picked before the words can be tagged.
+        // A step that names any tag chip of this item opens every chip of it: an item's expected tag set can need two
+        // different tags at one step (adjective and noun on the same sentence), and a target names one string. Same
+        // board-is-the-work test as onWord, check(), item navigation and next. It must go through the helper: there is no
+        // `it` in this scope, and an undefined name here throws inside the handler, which is silent - a refused control
+        // nudges, a control that throws does nothing at all. (18 Dec 2026)
+        if (!api.allowed(key) && !api.allowed('item:' + items[cur].id) && !api.allowed('answer') && !boardIsWork(items[cur])) { api.nudge(key); return; }
         const t = key.slice(4);
         sel = sel === t ? null : t;
         render();
@@ -696,7 +736,8 @@ ${acts}
         else api.speak(speakText(it), spk);
       } else if (key === 'undo' || key === 'clear') {
         const it = items[cur], s = S[it.id];
-        if (!api.allowed(key)) { api.nudge(key); return; }
+        // Taking a tile back is part of the work, so it follows the same three disjuncts as the tiles themselves.
+        if (!api.allowed(key) && !api.allowed('item:' + items[cur].id) && !api.allowed('answer')) { api.nudge(key); return; }
         if (key === 'undo') s.chosen.pop();
         else if (it.tile) s.chosen = [];
         else { s.text = freshItem(it).text; }

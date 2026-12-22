@@ -311,7 +311,7 @@
       if (mode === 'abacus') return T2((target != null ? `Show ${grp(target)} on the abacus. ` : '') + 'Tap a bead to count it on its rod. A rod holds 9 beads: one more makes 10, and that moves to the next rod as 1 bead.',
           (target != null ? `गिनतारे पर ${grp(target)} दिखाओ। ` : '') + 'मनके को दबाकर उसकी छड़ पर गिनो। एक छड़ पर 9 मनके आते हैं: एक और जोड़ने से 10 बनते हैं और वह अगली छड़ पर 1 मनका बन जाता है।');
       if (mode === 'expand') return T2('Every digit has a value that depends on its place. Add or take away blocks and watch the expanded form change.', 'हर अंक का मान उसके स्थान पर निर्भर करता है। ब्लॉक जोड़ो या हटाओ और विस्तारित रूप को बदलते देखो।');
-      if (mode === 'add') return T2('Count the blocks in each place. When a place has 10 or more, tap Regroup: 10 blocks become 1 block in the next place. Then type the answer.', 'हर स्थान के ब्लॉक गिनो। जिस स्थान में 10 या अधिक हों, वहाँ पुनः समूह बनाओ दबाओ: 10 ब्लॉक अगले स्थान का 1 ब्लॉक बन जाते हैं। फिर उत्तर लिखो।');
+      if (mode === 'add') return T2('Count the blocks in each place. When a place has 10 or more, tap Regroup: 10 blocks become 1 block in the next place. Then type the answer.', 'हर स्थान के ब्लॉक गिनो। जिस स्थान में 10 या ज़्यादा हों, वहाँ पुनः समूह बनाओ दबाओ: 10 ब्लॉक अगले स्थान का 1 ब्लॉक बन जाते हैं। फिर उत्तर लिखो।');
       if (mode === 'subtract') return T2(`Take away the blocks of ${grp(B)} from each place. If a place does not have enough, tap Regroup: break 1 block of the next place into 10. Then type the answer.`, `हर स्थान से ${grp(B)} के ब्लॉक हटाओ। जिस स्थान में काफ़ी ब्लॉक न हों, वहाँ पुनः समूह बनाओ दबाओ: अगले स्थान का 1 ब्लॉक तोड़कर 10 बनाओ। फिर उत्तर लिखो।`);
       return T2('Which number is greater? Compare the places from the left, starting with the biggest place.', 'कौन-सी संख्या बड़ी है? सबसे बड़े स्थान से बाईं ओर से स्थानों की तुलना करो।');
     };
@@ -527,7 +527,7 @@
       if (S.busy || S.done) return;
       if (mode === 'add') {
         const p = needAdd();
-        if (p < 0) { say('No place has 10 or more blocks, so there is nothing to regroup. Type the answer.', 'किसी स्थान पर 10 या अधिक ब्लॉक नहीं हैं, इसलिए समूह बदलने की ज़रूरत नहीं। उत्तर लिखो।', 'info'); render(); return; }
+        if (p < 0) { say('No place has 10 or more blocks, so there is nothing to regroup. Type the answer.', 'किसी स्थान पर 10 या ज़्यादा ब्लॉक नहीं हैं, इसलिए समूह बदलने की ज़रूरत नहीं। उत्तर लिखो।', 'info'); render(); return; }
         S.busy = true; S.mergeP = p;
         say(`10 ${PL[p].pe} = 1 ${PL[p + 1].se}.`, `10 ${PL[p].ph} = 1 ${PL[p + 1].sh}।`, 'info');
         render();

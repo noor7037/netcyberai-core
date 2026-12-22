@@ -39,6 +39,8 @@
 .mh-card:disabled { cursor: default; }
 .mh-note { min-height: 36px; padding: 8px 12px; border-radius: 12px; font: 700 14px/1.4 var(--font-body, system-ui); background: #FBF1D3; color: #7A4E00; }
 .mh-note[hidden] { display: none; }
+.mh-done { padding: 12px 14px; border-radius: 14px; border: 2px solid #0F766E; background: #E1F3EF; color: #0B4F4A; font: 700 15px/1.45 var(--font-body, system-ui); }
+.mh-done .mh-tick { font-size: 18px; margin-right: 6px; }
 @media (prefers-reduced-motion: reduce) { .mh-card { transition: none !important; } }
 `,
 
@@ -93,6 +95,8 @@
       let i = 0;
       let revealed = false;
       let picked = null;
+      const solved = new Set();
+      const allDone = () => idioms.length > 0 && idioms.every((x) => solved.has(x.id));
 
       const cur = () => idioms[Math.min(i, idioms.length - 1)] || { words: '—', literal: { en: '', hi: '' }, meaning: { en: '', hi: '' }, fits: { en: '', hi: '' }, notFits: [], why: { en: '', hi: '' } };
 
@@ -106,8 +110,7 @@
             <svg class="mh-stage" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(api.t({ en: 'An idiom, its word-for-word sense and its real meaning', hi: 'एक मुहावरा, उसका शब्दशः अर्थ और असली मतलब' }))}">
               <rect width="${W}" height="${H}" fill="#FFFDF9"/>
               <text x="180" y="22" text-anchor="middle" font-size="13" fill="#4A4642">${esc(api.t({ en: 'the idiom', hi: 'मुहावरा' }))}</text>
-              <g id="mh-words" text-anchor="middle">${tokens.map((t, j) => `<text class="mh-tok" data-tok="${j}" x="${180 + (j - (tokens.length - 1) / 2) * 0}" y="${48 + j * 0}" font-size="20" fill="#1C1B1A">${esc(t)}</text>`).join('')}</g>
-              <text id="mh-line" x="180" y="56" text-anchor="middle" font-size="20" fill="#1C1B1A">${esc(it.words || '')}</text>
+              <g id="mh-words">${tokens.map((t, j) => `<text class="mh-tok" data-tok="${j}" x="0" y="56" text-anchor="start" font-size="20" fill="#1C1B1A">${esc(t)}</text>`).join('')}</g>
               <g id="mh-lit" opacity="${revealed ? 1 : 0}">
                 <rect x="14" y="82" width="332" height="66" rx="12" fill="#E3EEF9" stroke="#0369A1" stroke-dasharray="5 4"/>
                 <text x="180" y="102" text-anchor="middle" font-size="12" fill="#0369A1">${esc(api.t({ en: 'what the words say', hi: 'शब्द क्या कहते हैं' }))}</text>
@@ -127,12 +130,36 @@
               <text x="180" y="308" text-anchor="middle" font-size="12" fill="#4A4642">${esc(api.t({ en: 'an idiom is a picture for a feeling', hi: 'मुहावरा भावना की तस्वीर होता है' }))}</text>
             </svg>
             <div class="mh-btns">
-              <button type="button" class="mh-btn" data-key="reveal">${esc(api.t({ en: 'Look at it', hi: 'देखो' }))}</button>
+              ${allDone() ? '' : `<button type="button" class="mh-btn" data-key="reveal">${esc(api.t({ en: 'Look at it', hi: 'देखो' }))}</button>`}
               <button type="button" class="mh-btn mh-reset" data-key="reset">↺ ${esc(api.t({ en: 'Start again', hi: 'फिर से' }))}</button>
             </div>
-            <div class="mh-cards">${revealed ? options.map((o) => `<button type="button" class="mh-card" data-key="pick:${esc(o.id)}" ${picked ? 'disabled' : ''} data-state="${picked && picked.id === o.id ? (o.right ? 'right' : 'wrong') : ''}">${esc(api.t(o.text))}</button>`).join('') : ''}</div>
-            <div class="mh-note" id="mh-note" role="status" aria-live="polite" ${picked ? '' : 'hidden'}>${picked ? esc(api.t(cur().why)) : ''}</div>
+            ${allDone()
+              ? `<div class="mh-done" role="status" aria-live="polite"><span class="mh-tick">✔</span>${esc(api.t({ en: 'Every idiom is done.', hi: 'सारे मुहावरे हो गए।' }))}<br>${esc(api.t({ en: 'The words say one thing; people mean another.', hi: 'शब्द कुछ कहते हैं, लोग कुछ और कहते हैं।' }))}</div>`
+              : `<div class="mh-cards">${revealed ? options.map((o) => `<button type="button" class="mh-card" data-key="pick:${esc(o.id)}" ${picked ? 'disabled' : ''} data-state="${picked && picked.id === o.id ? (o.right ? 'right' : 'wrong') : ''}">${esc(api.t(o.text))}</button>`).join('') : ''}</div>
+            <div class="mh-note" id="mh-note" role="status" aria-live="polite" ${picked ? '' : 'hidden'}>${picked ? esc(api.t(cur().why)) : ''}</div>`}
           </div>`;
+        layoutWords();
+      }
+
+      // The idiom is ONE line of words: measure each word and set it after the one before it, so the words
+      // read as the phrase and never land on each other.
+      function layoutWords() {
+        const g = root.querySelector('#mh-words');
+        if (!g) return;
+        const els = [...g.querySelectorAll('.mh-tok')];
+        if (!els.length) return;
+        const gap = 7;
+        const len = (el) => { try { return el.getComputedTextLength(); } catch (e) { return 0; } };
+        let widths = els.map(len);
+        if (widths.reduce((a, b) => a + b, 0) < 1) widths = els.map(() => 42);
+        let total = widths.reduce((a, b) => a + b, 0) + gap * (els.length - 1);
+        if (total > 326) {
+          els.forEach((el) => el.setAttribute('font-size', '17'));
+          widths = els.map(len);
+          total = widths.reduce((a, b) => a + b, 0) + gap * (els.length - 1);
+        }
+        let x = 180 - total / 2;
+        els.forEach((el, j) => { el.setAttribute('x', String(+x.toFixed(1))); x += widths[j] + gap; });
       }
 
       function reveal() {
@@ -165,12 +192,13 @@
         const key = b.dataset.key;
         if (!api.allowed(key)) { api.nudge(key); return; }
         if (key === 'reveal') reveal();
-        else if (key === 'reset') { revealed = false; picked = null; render(); api.emit('reset'); }
+        else if (key === 'reset') { revealed = false; picked = null; solved.clear(); render(); api.emit('reset'); }
         else if (key.startsWith('idiom:')) { i = Math.max(0, idioms.findIndex((x) => 'idiom:' + x.id === key)); revealed = false; picked = null; render(); api.emit(key); }
         else if (key.startsWith('pick:')) {
           const id = key.slice(5);
           const right = id === 'fit';
           picked = { id, right };
+          if (right) solved.add(cur().id);
           render();
           if (right) { api.celebrate(); api.emit('picked:right'); }
           else { api.toast(api.t({ en: 'Not this one. Read the meaning again.', hi: 'यह नहीं। मतलब फिर पढ़ो।' })); api.emit('picked:wrong'); }

@@ -40,7 +40,7 @@
   const KINDS = [
     ['village', /panchayat|village|gram|rural|farm|well/, T2('Village', 'गाँव')],
     ['booth', /booth|poll|elect|vote|voter|ballot/, T2('Polling booth', 'मतदान केंद्र')],
-    ['school', /school|class|college|student/, T2('School', 'विद्यालय')],
+    ['school', /school|class|college|student/, T2('School', 'स्कूल')],
     ['market', /market|shop|bazaar|bazar|store|consumer|mall/, T2('Market', 'बाज़ार')],
     ['court', /court|judge|law|justice|tribunal/, T2('Court', 'न्यायालय')],
     ['hospital', /hospital|clinic|doctor|health|medic/, T2('Hospital', 'अस्पताल')],
@@ -228,12 +228,12 @@
 .sc-grid { display: grid; grid-template-columns: 1fr; }
 .sc-left { position: relative; background: #BFE6FF; }
 .sc-art { display: block; width: 100%; height: auto; aspect-ratio: 360 / 200; max-height: 340px; }
-.sc-tag { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; background: #9D174D; color: #fff; border-radius: 999px; padding: 5px 12px 5px 10px; font: 700 .86rem/1.2 var(--font-display); box-shadow: 0 2px 8px rgba(0,0,0,.2); max-width: calc(100% - 20px); }
-.sc-tag small { font: 600 .74rem/1.2 var(--font-body); opacity: .9; }
-.sc-where { position: absolute; right: 10px; bottom: 8px; background: rgba(255,255,255,.88); color: #1E293B; border-radius: 999px; padding: 4px 10px; font: 700 .76rem/1.2 var(--font-body); }
+.sc-tag { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; background: #9D174D; color: #fff; border-radius: 999px; padding: 5px 12px 5px 10px; font: 700 .95rem/1.2 var(--font-display); box-shadow: 0 2px 8px rgba(0,0,0,.2); max-width: calc(100% - 20px); }
+.sc-tag small { font: 600 .95rem/1.2 var(--font-body); opacity: .9; }
+.sc-where { position: absolute; right: 10px; bottom: 8px; background: rgba(255,255,255,.88); color: #1E293B; border-radius: 999px; padding: 4px 10px; font: 700 .95rem/1.2 var(--font-body); }
 .sc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sc-right { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.sc-trail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 700 .8rem/1 var(--font-body); color: var(--ink-2); min-height: 22px; }
+.sc-trail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 700 .95rem/1 var(--font-body); color: var(--ink-2); min-height: 22px; }
 .sc-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); background: var(--sunk); display: inline-block; transition: background .3s, border-color .3s, transform .3s; }
 .sc-dot.now { border-color: #9D174D; transform: scale(1.15); }
 .sc-dot.good { background: var(--good); border-color: var(--good); }
@@ -241,7 +241,7 @@
 .sc-dot.ok { background: var(--royal); border-color: var(--royal); }
 .sc-text { font: 600 1.06rem/1.5 var(--font-body); margin: 0; outline: none; }
 .sc-text:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
-.sc-ask { font: 700 .86rem/1.3 var(--font-body); color: var(--ink-2); margin: 0; }
+.sc-ask { font: 700 .95rem/1.3 var(--font-body); color: var(--ink-2); margin: 0; }
 .sc-choices { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .sc-choice { width: 100%; min-height: 56px; text-align: left; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: 600 1rem/1.35 var(--font-body); cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .2s, opacity .25s; }
 .sc-choice:hover:not(:disabled) { transform: translateY(-2px); border-color: #9D174D; box-shadow: 0 6px 16px rgba(157,23,77,.16); }
@@ -260,7 +260,7 @@
 .sc-fbbox.ok { background: var(--royal-t); border-color: var(--royal); }
 .sc-fbico { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 800 1rem/1 var(--font-display); color: #fff; }
 .good .sc-fbico { background: var(--good); } .bad .sc-fbico { background: #D97706; } .ok .sc-fbico { background: var(--royal); }
-.sc-fbbox b { display: block; font: 800 .9rem/1.2 var(--font-display); margin-bottom: 2px; }
+.sc-fbbox b { display: block; font: 800 .95rem/1.2 var(--font-display); margin-bottom: 2px; }
 .sc-fbbox p { margin: 0; font: 500 .98rem/1.45 var(--font-body); }
 .sc-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .sc-btn { min-height: 48px; min-width: 48px; padding: 0 20px; border-radius: 999px; border: 0; cursor: pointer; font: 700 1rem/1 var(--font-display); display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s, box-shadow .15s, opacity .2s; }
@@ -292,7 +292,42 @@
   .sc-right { padding: 20px 22px 22px; }
   .sc-text { font-size: 1.15rem; }
 }
-@media (prefers-reduced-motion: reduce) { .sc *, .sc-bob, .sc-cloud { animation: none !important; transition: none !important; } }`;
+@media (prefers-reduced-motion: reduce) { .sc *, .sc-bob, .sc-cloud { animation: none !important; transition: none !important; } }
+/* At phone width the stage is the phone's own height and the player clips, so the scene takes a fixed share and the
+   words get a scroller: the question and its choices scroll, while the trail and the Next/Listen/Restart row stay put.
+   Same shape as the beaker fix - a flex BASIS on the drawing, never a max-height, because a max-height is only a
+   ceiling and the sibling with flex-grow takes the rest. CSS only, so the wide layout is untouched. */
+@media (max-width: 760px) {
+  .sc { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+  .sc-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .sc-grid { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  /* The scene here is decoration - the words carry the decision - so it takes the smaller share and the question with
+     its choices gets the room. The beaker is the opposite case and its drawing keeps 55%. */
+  .sc-left { display: none; }
+  .sc-art { height: 100%; width: 100%; max-height: 100%; }
+  .sc-right { flex: 1 1 auto; min-height: 0; gap: 8px; padding: 10px 12px 12px; }
+  .sc-trail { flex: 0 0 auto; }
+  .sc-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sc-fb { flex: 0 0 auto; max-height: 26%; overflow-y: auto; }
+  .sc-actions { flex: 0 0 auto; }
+  /* Three options have to fit above the action bar at phone width. They did not: at 440 the third card sat behind
+     the bar and at 390 behind a soft button, reachable only by scrolling a body the child has no reason to scroll.
+     The cards give up their generous padding and the gap tightens, which is what buys the third row. (18 Dec 2026) */
+  .sc-right { padding: 8px 10px 10px; gap: 6px; }
+  .sc-text { font-size: .95rem; line-height: 1.32; }
+  .sc-ask { font-size: .88rem; margin-top: 2px; }
+  /* The last option can still need one scroll when the question runs to three lines, so the body says so instead of
+     looking cut: a soft fade at its bottom edge while there is more to see. */
+  .sc-body { scroll-padding-bottom: 8px; }
+  .sc-body[data-more="1"] { -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+  .sc-choices { gap: 6px; }
+  .sc-choice { min-height: 40px; padding: 5px 9px; gap: 9px; font-size: .92rem; line-height: 1.28; border-radius: 14px; }
+  .sc-choice .sc-key { flex: 0 0 auto; width: 26px; height: 26px; font-size: .9rem; }
+  /* Mid-decision the restart control shares a full row with nothing, and that row is the space option B needs. It
+     stays wherever it is the only way on - at the end of the story - because :has only hides it while a Next button
+     is on screen. */
+  .sc-actions:has([data-key="next"]) [data-key="restart"] { display: none; }
+}`;
 
   // ---------------------------------------------------------------- mount
   function mount(root, config, api) {
@@ -313,6 +348,7 @@
       </div></div></div></div>`;
     const q = (s) => root.querySelector(s);
     const elStage = q('.sc-stage'), elTag = q('.sc-tag'), elWhere = q('.sc-where'), elTrail = q('.sc-trail'), elBody = q('.sc-body'), elFb = q('.sc-fb'), elAct = q('.sc-actions');
+    if (elBody) { new MutationObserver(() => markMore()).observe(elBody, { childList: true, subtree: true, characterData: true }); }
 
     const kindOfChoice = (ch) => (ch.good === true ? 'good' : ch.good === false ? 'bad' : 'ok');
     const labelOf = (k) => t(k === 'good' ? W.wise : k === 'bad' ? W.rethink : W.okay);
@@ -350,13 +386,19 @@
       const sc = by[S.id];
       const cls = S.anim === 'scene' ? ' sc-in' : '';
       elBody.innerHTML = `<div class="${cls.trim()}"><p class="sc-text" tabindex="-1">${esc(t(sc.text))}</p>
-        <p class="sc-ask" style="margin-top:12px">${esc(t(W.pick))}</p>
+        <p class="sc-ask" style="margin-top:8px">${esc(t(W.pick))}</p>
         <ul class="sc-choices" style="margin-top:8px">${sc.choices.map((ch, i) => {
     const k = kindOfChoice(ch);
     const picked = S.picked === ch.id;
     const state = S.picked ? (picked ? ' picked ' + k : ' faded') : '';
     return `<li><button class="sc-choice${state}" type="button" data-key="choice:${esc(sc.id)}:${esc(ch.id)}" data-choice="${esc(ch.id)}" ${S.picked ? 'disabled' : ''} aria-pressed="${picked}"><span class="sc-key" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span>${esc(t(ch.text))}</span></button></li>`;
   }).join('')}</ul></div>`;
+    }
+
+    // Tell the body when there is more below, so the fade appears only when it is true.
+    function markMore() {
+      if (!elBody) return;
+      elBody.setAttribute('data-more', elBody.scrollHeight > elBody.clientHeight + 2 ? '1' : '0');
     }
 
     function drawFeedback() {
@@ -481,7 +523,7 @@
             feedback: T2('The Gram Sabha is the meeting of all the adult voters of the village. A decision made there belongs to everyone.', 'ग्राम सभा गाँव के सभी वयस्क मतदाताओं की बैठक होती है। वहाँ लिया गया निर्णय सबका अपना होता है।') },
           { id: 'decide-alone', text: T2('Decide with a few friends and tell the others later', 'कुछ दोस्तों के साथ तय कर लो, बाकी को बाद में बताओ'), next: 'alone', good: false,
             feedback: T2('The Panchayat works for the whole village. Deciding without asking leaves many voices out and people stop trusting you.', 'पंचायत पूरे गाँव के लिए काम करती है। बिना पूछे तय करने से कई लोगों की बात छूट जाती है और लोगों का भरोसा घटता है।') },
-          { id: 'write-block', text: T2('Write to the Block Development Officer for help first', 'पहले खंड विकास अधिकारी को सहायता के लिए पत्र लिखो'), next: 'block',
+          { id: 'write-block', text: T2('Write to the Block Development Officer for help first', 'पहले खंड विकास अधिकारी को मदद के लिए पत्र लिखो'), next: 'block',
             feedback: T2('Asking the higher office for help is allowed. But the village must also say what it needs, so involve the people too.', 'ऊपरी कार्यालय से मदद माँगना ठीक है। पर गाँव को भी बताना होगा कि उसे क्या चाहिए, इसलिए लोगों को भी शामिल करो।') },
         ],
       },
