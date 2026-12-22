@@ -110,6 +110,7 @@
     chRead: { en: 'Chapter read so far', hi: 'चैप्टर अब तक' },
     yourTurn: { en: 'Your turn. Answer, then tap the speaker to go on.', hi: 'अब तुम्हारी बारी। जवाब दो, फिर आगे सुनने के लिए स्पीकर दबाओ।' },
     endTopic: { en: 'That is the whole topic. Try the check below.', hi: 'पूरा टॉपिक हो गया। अब नीचे चेक करके देखो।' },
+    wrong: { en: 'Found a mistake? Tell our teacher', hi: 'कोई गलती दिखी? हमारे टीचर को बताओ' }, wrongSent: { en: 'Thank you. Our teacher can see which lesson it is.', hi: 'धन्यवाद। हमारे टीचर देख सकते हैं कि यह कौन सा पाठ है।' }, wrongFailed: { en: 'That did not send. Please try again later.', hi: 'यह भेजा नहीं जा सका। थोड़ी देर बाद फिर कोशिश करो।' },
     noVoice: { en: 'This phone cannot read aloud right now.', hi: 'इस फ़ोन पर अभी पढ़कर सुनाना नहीं हो पा रहा।' },
     pauseRead: { en: 'Pause reading', hi: 'पढ़ना रोको' },
   });
@@ -778,10 +779,26 @@
     const body = `<header class="card"><div class="eyebrow">${esc(t(U.topic))} ${S.ti + 1} · ${tp.minutes} ${esc(t(U.min))}</div><h1 style="font-size:1.45rem" ${L()}>${esc(t(tp.title))}</h1><details class="outc"><summary>${esc(t(U.bigIdea))}</summary><ul class="pts">${tp.outcomes.map((o) => `<li ${L()}>${rt(o)}</li>`).join('')}</ul></details>
         <div class="row"><div class="lang" role="group" aria-label="mode" style="border-color:var(--line)"><button type="button" data-mode="teach" aria-pressed="${S.mode === 'teach'}" style="color:var(--ink)">${esc(t(U.teach))}</button><button type="button" data-mode="read" aria-pressed="${S.mode === 'read'}" style="color:var(--ink)">${esc(t(U.read))}</button></div></div>${readBar(tp.id, topicShare(tp))}</header>
       ${tp.steps.slice(0, n).map((s, si) => stepHTML(s, si, tp)).join('')}
-      ${allShown ? checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}`;
+      ${allShown ? checkHTML(tp) : `<div class="continue"><button type="button" class="btn-go" data-continue ${needsAnswer(lastStep, n - 1, tp) ? 'disabled' : ''}>${esc(t(U.cont))} →</button></div>`}${wrongHTML(tp)}`;
     const y = window.scrollY;
     layout(body, tp);
     if (!top) window.scrollTo({ top: y, behavior: 'auto' });
+  }
+  // "Found a mistake?" (C649): one tap, only where the Family app's page is there to send it. The page answers 'wrongsent'.
+  // Kept by chapter and lesson: every chapter has a t01.
+  function wrongHTML(tp) {
+    if (!S.host || !S.canReport) return '';
+    return `<div class="row" data-wrongbox aria-live="polite" style="margin-top:16px">${wrongInner(tp)}</div>`;
+  }
+  function wrongInner(tp) {
+    const st = (S.wrong || {})[`${S.ch.chapter_key}.${tp.id}`];
+    if (st === 'sent') return `<p class="mini">${esc(t(U.wrongSent))}</p>`;
+    return `<button type="button" class="btn" data-wrong ${st === 'sending' ? 'disabled' : ''}>${esc(t(U.wrong))}</button>${st === 'failed' ? `<p class="mini">${esc(t(U.wrongFailed))}</p>` : ''}`;
+  }
+  function setWrong(chapter, id, st) {
+    S.wrong = Object.assign({}, S.wrong, { [`${chapter}.${id}`]: st });
+    const tp = S.view === 'topic' && S.ch ? S.ch.topics[S.ti] : null, box = document.querySelector('[data-wrongbox]');
+    if (tp && box) box.innerHTML = wrongInner(tp);
   }
   function revealNext() {
     const tp = S.ch.topics[S.ti];
@@ -942,6 +959,7 @@
     if (d.nexttopic !== undefined) return openTopic(S.ti + 1);
     if (d.prevtopic !== undefined) return openTopic(S.ti - 1);
     if (d.mode) { sayHalt(); S.mode = d.mode; renderTopic(false); return sayStart(); }
+    if (d.wrong !== undefined) { const id = S.ch.topics[S.ti].id; setWrong(S.ch.chapter_key, id, 'sending'); return post({ type: 'wrong', chapter: S.ch.chapter_key, topic: id }); }
     if (d.continue !== undefined) return revealNext();
     if (d.listen !== undefined) return sayToggle();
     if (d.jump !== undefined) { closeSheet(); const tgt = d.jump === 'check' ? document.getElementById('check') : document.getElementById(`step-${d.jump}`); if (tgt) tgt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); else if (d.jump === 'check') { S.mode = 'read'; renderTopic(false); const c = document.getElementById('check'); if (c) c.scrollIntoView(); } return; }
@@ -994,10 +1012,12 @@
       if (m.type === 'hello') {
         S.host = true; S.tutor = !!m.tutor;
         const nm = cleanName(m.name);
-        if (nm !== S.name) { S.name = nm; if (S.view === 'overview') overview(); else if (S.view === 'topic') renderTopic(false); }
+        const canReport = m.report === true;
+        if (nm !== S.name || canReport !== !!S.canReport) { S.name = nm; S.canReport = canReport; if (S.view === 'overview') overview(); else if (S.view === 'topic') renderTopic(false); }
         if (S.bar) topbar(S.bar); whereAmI(); postState();
       }
       else if (m.type === 'now') onNow(m.id, m.i, m.word || null);
+      else if (m.type === 'wrongsent' && typeof m.chapter === 'string' && typeof m.topic === 'string') setWrong(m.chapter, m.topic, m.ok === true ? 'sent' : 'failed');
       else if (m.type === 'end') onEnd(m.id);
       else if (m.type === 'novoice') { if (Say.on) sayHalt(true); toast(U.noVoice); }
       else if (m.type === 'stopped') { if (m.id === Say.id && Say.on) sayHalt(true); }

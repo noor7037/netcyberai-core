@@ -615,6 +615,8 @@ ALLOWED_PERMISSIVE = (
         ("family.chapter_test_answers", "chapter_test_answers_own"),
         # W16-B1: a child's quick quizzes made from tutor sessions; own account only (restrictive twins below).
         ("family.session_quizzes", "session_quizzes_own"),
+        # C649: what a child marked wrong; own account only (restrictive twins below). Staff read it through two definer functions.
+        ("family.content_reports", "content_reports_own"),
         # W19-C: a child's own settings (switches and a voice speed); own account only (restrictive twins below).
         ("family.child_settings", "child_settings_own"),
         # Slice 3 (docs/48): a parent's study priorities for a child; own account only (restrictive twins below).
@@ -1343,6 +1345,9 @@ REQUIRED_RESTRICTIVE = {
     # W16-B1: own account, and on a child's own phone that one child.
     ("family.session_quizzes", "session_quizzes_own_only"),
     ("family.session_quizzes", "session_quizzes_one_child"),
+    # C649: own account, and on a child's own phone that one child.
+    ("family.content_reports", "content_reports_own_only"),
+    ("family.content_reports", "content_reports_one_child"),
     # W19-C: own account, and on a child's own phone that one child.
     ("family.child_settings", "child_settings_own_only"),
     ("family.child_settings", "child_settings_one_child"),
