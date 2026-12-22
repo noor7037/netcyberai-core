@@ -27,7 +27,8 @@ vi.mock('@/lib/observability/storage-health', () => ({ storageHealth: async () =
 vi.mock('@/lib/storage/supabase-file-storage', async () => {
   const { MemoryFileStorage: Memory } = await import('@/lib/storage/file-storage');
   files.store = new Memory();
-  return { supabaseFileStorage: files.store, probeFileStorage: async () => undefined };
+  // The handlers also load the nightly chat deletion (C652), which names the tutor's own file store.
+  return { supabaseFileStorage: files.store, familyTutorFileStorage: files.store, probeFileStorage: async () => undefined };
 });
 
 import { PENDING_DEAD_SECONDS } from '@/lib/contracts/record-documents';

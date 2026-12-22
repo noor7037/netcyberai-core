@@ -3,7 +3,7 @@ import { subjectColor } from '@/lib/design-tokens';
 // The Learning Vault's numbers, all computed from the conversations the page already loads. Nothing here is invented:
 // a question is a child turn, a day is a calendar day (India time) on which a kept question was asked.
 
-export type VaultConversationData = { conversationId: string; subject: string; subjectName: string; turns: number; files: number; questions: { text: string; at: string }[] };
+export type VaultConversationData = { conversationId: string; subject: string; subjectName: string; turns: number; files: number; lastAt: string; removed: boolean; summary: string | null; questions: { text: string; at: string }[] };
 export type VaultChildData = { childId: string; firstName: string; conversations: VaultConversationData[] };
 
 // Colours follow this order, so a subject keeps its colour from one visit to the next. Others come after, by name.

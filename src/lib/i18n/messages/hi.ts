@@ -8224,6 +8224,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.pl2.jobtype.whatsapp.send': 'WhatsApp मैसेज भेजना',
   'control.pl2.jobtype.ticket.notify': 'सपोर्ट टिकट नोटिस',
   'control.pl2.jobtype.ai.upkeep': 'AI की देखभाल',
+  'control.pl2.jobtype.family.chat_retention': 'ट्यूटर चैट की सफ़ाई',
   'control.pl2.jobtype.ai.ops_daily': 'AI के रोज़ के आँकड़े',
   'control.pl2.jobtype.ai.health_probe': 'AI provider की जाँच',
   // c577 intel a end
@@ -9894,7 +9895,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.tutor.close': 'बंद करो',
   'fam.tutor.attachMenu': 'फ़ोटो या फ़ाइल जोड़ो',
   'fam.vault.title': 'सीखने की तिजोरी',
-  'fam.vault.lead': 'हर बच्चे ने ट्यूटर से क्या पूछा, और कौन सी फ़ाइलें जोड़ीं। यह सिर्फ़ आप देखते हैं, आपके पिन के पीछे। मिटाने से सवाल, जवाब और फ़ाइलें हमेशा के लिए हट जाते हैं।',
+  'fam.vault.lead': 'हर बच्चे ने ट्यूटर से क्या पूछा, और कौन सी फ़ाइलें जोड़ीं। पूरी बातचीत 90 दिन रखी जाती है; उसके बाद सिर्फ़ उसका छोटा सार रहता है। यह सिर्फ़ आप देखते हैं, आपके पिन के पीछे। मिटाने से सवाल, जवाब और फ़ाइलें हमेशा के लिए हट जाते हैं।',
   'fam.vault.open': 'सीखने की तिजोरी',
   'fam.vault.openLead': 'आपके बच्चों के ट्यूटर से सवाल, और उनकी फ़ाइलें',
   'fam.vault.none': 'अभी कुछ नहीं रखा गया है।',
@@ -9915,6 +9916,7 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.vault.dayLabel': '{date}: {count} सवाल',
   'fam.vault.listTitle': 'जो कुछ पूछा गया',
   'fam.vault.noQuestions': 'इस बातचीत में कोई सवाल नहीं रखा गया।',
+  'fam.vault.removed': 'पूरी बातचीत अब नहीं रखी गई है।',
   'fam.vault.filteredBy': 'सिर्फ़ {subject} दिख रहा है',
   'fam.vault.childFilter': 'किसके सवाल दिखाएँ',
   'fam.check.hint': 'संकेत चाहिए?',
@@ -10692,8 +10694,8 @@ export const hi: Record<keyof typeof en, string> = {
   'fam.check.err.noVerdict': 'यह काम जाँचा नहीं जा सका। साफ़ फ़ोटो लो, हर लाइन में एक सवाल।',
   'fam.check.verdictTitle': 'तुम्हारा काम, जाँचा गया',
   'fam.homework.err.not_for_class': 'होमवर्क सहायक कक्षा 1 से शुरू होता है।',
-  'fam.consent.purpose.photo_input': 'फ़ोटो और फ़ाइलें: होमवर्क सहायक एक प्रश्न की फ़ोटो पढ़ता है और उसे रखता नहीं। ट्यूटर में आपका बच्चा जो फ़ोटो या PDF जोड़ता है, वह रखी जाती है ताकि ट्यूटर उसे फिर देख सके, जब तक आप पैरेंट एरिया की सीखने की तिजोरी में उसे मिटा न दें',
-  'fam.consent.changed.photo_input': 'हमने इसका विवरण बदला है: ट्यूटर में जोड़ी गई फ़ाइलें अब तब तक रखी जाती हैं जब तक आप उन्हें मिटा न दें। इसे फिर से पढ़ें और सहमत हों तो चालू करें।',
+  'fam.consent.purpose.photo_input': 'फ़ोटो और फ़ाइलें: होमवर्क सहायक एक प्रश्न की फ़ोटो पढ़ता है और उसे रखता नहीं। ट्यूटर में आपका बच्चा जो फ़ोटो या PDF जोड़ता है, वह 90 दिन रखी जाती है ताकि ट्यूटर उसे फिर देख सके, या जब तक आप पैरेंट एरिया की सीखने की तिजोरी में उसे मिटा न दें',
+  'fam.consent.changed.photo_input': 'हमने इसका विवरण बदला है: ट्यूटर में जोड़ी गई फ़ाइलें 90 दिन रखी जाती हैं, या जब तक आप उन्हें मिटा न दें। इसे फिर से पढ़ें और सहमत हों तो चालू करें।',
   'fam.homework.err.photo_consent': 'फ़ोटो प्रश्नों की अनुमति अभी नहीं है। माता-पिता से पैरेंट एरिया में अनुमति देने को कहें।',
   // m2-6 end
   // m2-7 begin
@@ -12551,6 +12553,7 @@ export const hi: Record<keyof typeof en, string> = {
   'control.m6.cmp.job.marking_pictures_sweep': 'उत्तर-पुस्तिका की तस्वीरें',
   'control.m6.cmp.job.marking_result_pdfs_sweep': 'जाँची गई कॉपियों की PDF',
   'control.m6.cmp.job.ai_upkeep': 'AI उपयोग रिकॉर्ड (90 दिन)',
+  'control.m6.cmp.job.family_chat_retention': 'बच्चों की ट्यूटर बातचीत (90 दिन)',
   'control.m6.cmp.run.pending': 'इंतज़ार में',
   'control.m6.cmp.run.running': 'चल रहा है',
   'control.m6.cmp.run.succeeded': 'पूरा',

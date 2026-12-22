@@ -8232,6 +8232,7 @@ export const en = {
   'control.pl2.jobtype.whatsapp.send': 'Send WhatsApp message',
   'control.pl2.jobtype.ticket.notify': 'Support ticket notice',
   'control.pl2.jobtype.ai.upkeep': 'AI upkeep',
+  'control.pl2.jobtype.family.chat_retention': 'Tutor chat retention',
   'control.pl2.jobtype.ai.ops_daily': 'AI daily totals',
   'control.pl2.jobtype.ai.health_probe': 'AI provider check',
   // c577 intel a end
@@ -9904,7 +9905,7 @@ export const en = {
   'fam.tutor.close': 'Close',
   'fam.tutor.attachMenu': 'Add a photo or file',
   'fam.vault.title': 'Learning Vault',
-  'fam.vault.lead': 'What each child asked the tutor, and the files they attached. Only you see this, behind your PIN. Clearing removes the questions, answers and files for good.',
+  'fam.vault.lead': 'What each child asked the tutor, and the files they attached. A full chat is kept for 90 days; after that only its short summary stays. Only you see this, behind your PIN. Clearing removes the questions, answers and files for good.',
   'fam.vault.open': 'Learning Vault',
   'fam.vault.openLead': 'Your children’s questions to the tutor, and their files',
   'fam.vault.none': 'Nothing is kept yet.',
@@ -9925,6 +9926,7 @@ export const en = {
   'fam.vault.dayLabel': '{date}: {count} questions',
   'fam.vault.listTitle': 'Everything asked',
   'fam.vault.noQuestions': 'No questions kept in this chat.',
+  'fam.vault.removed': 'The full chat is no longer kept.',
   'fam.vault.filteredBy': 'Showing {subject} only',
   'fam.vault.childFilter': 'Show questions of',
   'fam.check.hint': 'Need a hint?',
@@ -10705,8 +10707,8 @@ export const en = {
   'fam.check.err.noVerdict': 'I could not mark this working. Try a clearer photo, one sum per line.',
   'fam.check.verdictTitle': 'Your working, marked',
   'fam.homework.err.not_for_class': 'The homework helper starts from Class 1.',
-  'fam.consent.purpose.photo_input': 'Photos and files: the homework helper reads a photo of one question and does not keep it. A photo or PDF your child attaches in the tutor is kept, so the tutor can see it again, until you clear it in the Learning Vault (parent area)',
-  'fam.consent.changed.photo_input': 'We changed what this says: files attached in the tutor are now kept until you clear them. Read it again and switch it on if you agree.',
+  'fam.consent.purpose.photo_input': 'Photos and files: the homework helper reads a photo of one question and does not keep it. A photo or PDF your child attaches in the tutor is kept for 90 days, so the tutor can see it again, or until you clear it in the Learning Vault (parent area)',
+  'fam.consent.changed.photo_input': 'We changed what this says: files attached in the tutor are kept for 90 days, or until you clear them. Read it again and switch it on if you agree.',
   'fam.homework.err.photo_consent': 'Photo questions are not allowed yet. Ask a parent to allow them in the parent area.',
   // m2-6 end
   // m2-7 begin
@@ -12565,6 +12567,7 @@ export const en = {
   'control.m6.cmp.job.marking_pictures_sweep': 'Answer-sheet pictures',
   'control.m6.cmp.job.marking_result_pdfs_sweep': 'Checked papers’ PDFs',
   'control.m6.cmp.job.ai_upkeep': 'AI usage record (90 days)',
+  'control.m6.cmp.job.family_chat_retention': 'Children’s tutor chats (90 days)',
   'control.m6.cmp.run.pending': 'Waiting',
   'control.m6.cmp.run.running': 'Running',
   'control.m6.cmp.run.succeeded': 'Finished',
