@@ -8,6 +8,7 @@ import { loadChildSettings } from '@/lib/family/child-settings';
 import { isPrePrimary, syllabusBoardOf } from '@/lib/family/children';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
 import { childProgress, openSubjects } from '@/lib/family/learning';
+import { topicHref } from '@/lib/family/lesson-link';
 import { subjectAccess } from '@/lib/family/modules';
 import { progressStats, weekAnswers, weekBars } from '@/lib/family/progress-view';
 import { familyPageRead, firstStepsNext, requireFamilyPage } from '@/lib/family/server';
@@ -69,7 +70,7 @@ export default async function FamilyProgressPage() {
             <ul className="flex flex-col gap-2">
               {progress.slice(0, 20).map((p) => (
                 <li key={p.topicKey}>
-                  <Link href={`/family/understand?kind=${/\.t\d+$/.test(p.topicKey) ? 'topic' : 'chapter'}&key=${encodeURIComponent(p.topicKey)}`} className="fam-row fam-lift justify-between bg-off-white">
+                  <Link href={topicHref(p.topicKey)} className="fam-row fam-lift justify-between bg-off-white">
                     <span className="min-w-0 text-sm font-semibold text-slate">{p.title}</span>
                     <span className={`fam-pill shrink-0 ${p.mastered ? 'bg-emerald-text text-white' : 'bg-white text-slate ring-1 ring-slate/15'}`}>
                       {p.mastered ? t(lang, 'fam.progress.mastered') : t(lang, 'fam.progress.rightOf', { right: p.correct, all: p.answered })}

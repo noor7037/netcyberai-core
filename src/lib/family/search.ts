@@ -4,6 +4,8 @@ import { BOOKS, bookFor, bookHref } from './books';
 import { academicYearOf, classSubjects } from './catalog';
 import { syllabusBoardOf, type FamilyChild } from './children';
 import { openSubjects } from './learning';
+import { lessonHref } from './lesson-link';
+import { bookLessons } from './lessons';
 import { subjectAccess } from './modules';
 
 // The universal search in Study (W22-S1): the child types a subject, a chapter or a topic, in English or Hindi, and finds
@@ -110,9 +112,11 @@ export async function searchEntries(db: Db, child: FamilyChild, today = indiaDat
       if (c.catalogKey) inBook.add(c.catalogKey);
       entries.push({ kind: 'book_chapter', subject: book.subject, titles: [c.title.en, c.title.hi], title: c.title, context: subjectName(book.subject), href: bookHref(c.key) });
       // The book's topic titles come from its index (reader/scripts/index.mjs, C491).
-      for (const tp of c.topicTitles ?? []) {
-        entries.push({ kind: 'book_topic', subject: book.subject, titles: [tp.en, tp.hi], title: { en: tp.en, hi: tp.hi || tp.en }, context: c.title, href: bookHref(c.key) });
-      }
+    }
+    // Each opens its own lesson (C648).
+    const chapterOf = new Map(book.chapters.map((c) => [c.key, c.title]));
+    for (const l of bookLessons(book)) {
+      entries.push({ kind: 'book_topic', subject: book.subject, titles: [l.title.en, l.title.hi], title: { en: l.title.en, hi: l.title.hi || l.title.en }, context: chapterOf.get(l.chapterKey) ?? null, href: lessonHref(l.chapterKey, l.topicId) });
     }
   }
   if (mine.length === 0) return entries;
@@ -145,6 +149,8 @@ export async function searchEntries(db: Db, child: FamilyChild, today = indiaDat
     )
   ).rows;
   for (const tp of topics) {
+    // A chapter the child's book teaches is found by its lessons, not a second time by the syllabus's lines.
+    if (inBook.has(String(tp.chapter_key))) continue;
     const title = { en: String(tp.title_en), hi: String(tp.title_hi ?? tp.title_en) };
     entries.push({ kind: 'topic', subject: String(tp.subject), titles: [title.en, title.hi], title, context: chapterTitle.get(String(tp.chapter_key)) ?? null, href: `/family/understand?kind=topic&key=${encodeURIComponent(String(tp.topic_key))}` });
   }

@@ -90,6 +90,9 @@ type Props = {
   // C513: a drawing from the Draw tab's studio, sent through this window's own path once per `n`; `done` hears the
   // words of an error, or null once it was asked.
   sketchFirst?: { n: number; file: File; question: string; done: (error: string | null) => void } | null;
+  // C651: the window is the whole Ask screen: nothing sits below the answers, so there is no button that swaps them, and
+  // this line stands there until something is asked.
+  welcome?: string | null;
   children?: ReactNode;
 };
 
@@ -171,12 +174,12 @@ export function answered(asks: FeedAsk[], n: number, chat: { chatId: string; sub
 // window, so it is there whether the page keeps the window or draws it anew for the new subject.
 const carry: { ask: FeedAsk | null } = { ask: null };
 
-// Where Study goes when the tab follows a moved question (null: it stays): the moved question's subject.
+// Where Ask goes when its subject follows a moved question (null: it stays): the moved question's subject.
 export function followHref(ask: FeedAsk | undefined, follow: boolean, tutorKey: string | null = null): string | null {
-  return follow && ask?.moved ? `/family/study?subject=${encodeURIComponent(ask.moved)}${tutorKey ? `&tutor=${encodeURIComponent(tutorKey)}` : ''}` : null;
+  return follow && ask?.moved ? `/family/ask?subject=${encodeURIComponent(ask.moved)}${tutorKey ? `&tutor=${encodeURIComponent(tutorKey)}` : ''}` : null;
 }
 
-export function TutorWindow({ w, subject, tone, voice = null, files = false, homework = false, reader = null, idPrefix = 'fam-tutor', pinned = 'dock', follow = false, pageScroll = false, tutor: chosen = null, call = null, serverVoice = false, about = null, where: placed = null, ask = null, sketchFirst = null, children }: Props) {
+export function TutorWindow({ w, subject, tone, voice = null, files = false, homework = false, reader = null, idPrefix = 'fam-tutor', pinned = 'dock', follow = false, pageScroll = false, tutor: chosen = null, call = null, serverVoice = false, about = null, where: placed = null, ask = null, sketchFirst = null, welcome = null, children }: Props) {
   const router = useRouter();
   // The conversation history sheet (Conversation in the composer).
   // The Conversation button (data-tutor-history) is a view toggle, as before 17 Nov: one tap shows the chat, the next shows the
@@ -219,8 +222,9 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
   const toNewest = () =>
     requestAnimationFrame(() => {
       const box = feed.current;
-      // On one page scroll the page stays where the child is: the chapters stay reachable below the answers.
       if (box && !pageScroll) box.scrollTop = box.scrollHeight;
+      // Ask (C651) opens on the newest question and its answer, the earlier ones above it.
+      else if (welcome) Array.from(box?.querySelectorAll<HTMLElement>('[data-qa]') ?? []).pop()?.scrollIntoView({ block: 'start', behavior: 'auto' });
     });
 
   // The subject's feed, read again whenever the subject changes; a question the tab followed stays below it.
@@ -538,6 +542,11 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
           );
         })}
       </div>
+      {welcome && turns !== null && !shown && (
+        <p data-tutor-welcome className="fam-surface bg-white p-5 text-lg font-semibold leading-relaxed text-ink">
+          {welcome}
+        </p>
+      )}
       {children}
       <Composer
         w={w}
@@ -575,10 +584,14 @@ export function TutorWindow({ w, subject, tone, voice = null, files = false, hom
         call={call}
         historyOpen={open && shown}
         historyFor={ids.feed}
-        onHistory={() => {
-          setOpen((o) => !o);
-          if (!open) toNewest();
-        }}
+        onHistory={
+          welcome
+            ? null
+            : () => {
+                setOpen((o) => !o);
+                if (!open) toNewest();
+              }
+        }
         above={
           jump ? (
             <button type="button" data-tutor-jump onClick={toLatest} aria-label={w['fam.tutor.jumpLatest']} title={w['fam.tutor.jumpLatest']} className="fam-press pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg">

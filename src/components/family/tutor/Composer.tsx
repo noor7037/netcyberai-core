@@ -56,7 +56,8 @@ type Props = {
   call?: { href: string; label: string } | null;
   historyOpen: boolean;
   historyFor: string;
-  onHistory: () => void;
+  // Absent on Ask (C651), where the answers are the screen and nothing is under them.
+  onHistory: (() => void) | null;
   // W9-A (C406): the chat is full; nothing can be typed, attached or said until a new chat is started.
   locked?: boolean;
   // Shown above the field, inside the pinned composer (the full chat's message and its action).
@@ -436,20 +437,22 @@ export function Composer(p: Props) {
               )}
             </div>
           </div>
-          <button
-            type="button"
-            data-tutor-history
-            aria-label={w['fam.tutor.tabConversation']}
-            aria-expanded={p.historyOpen}
-            aria-controls={p.historyFor}
-            onClick={p.onHistory}
-            className={`fam-surface fam-press flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl ${p.historyOpen ? 'bg-ink text-white' : 'bg-white text-ink'}`}
-          >
-            <svg aria-hidden="true" className="h-6 w-6" {...ICON}>
-              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-              <path d="M12 8v4l2.5 1.5" />
-            </svg>
-          </button>
+          {p.onHistory && (
+            <button
+              type="button"
+              data-tutor-history
+              aria-label={w['fam.tutor.tabConversation']}
+              aria-expanded={p.historyOpen}
+              aria-controls={p.historyFor}
+              onClick={p.onHistory}
+              className={`fam-surface fam-press flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl ${p.historyOpen ? 'bg-ink text-white' : 'bg-white text-ink'}`}
+            >
+              <svg aria-hidden="true" className="h-6 w-6" {...ICON}>
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+                <path d="M12 8v4l2.5 1.5" />
+              </svg>
+            </button>
+          )}
         </div>
       </form>
     </div>

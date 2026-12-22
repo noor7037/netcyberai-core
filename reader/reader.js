@@ -656,7 +656,8 @@
 
   // ---------- gates ----------
   const passed = (id) => !!P().passed[id];
-  const unlocked = (i) => S.ch.class <= 2 || S.parentOpen || i === 0 || passed(S.ch.topics[i - 1].id);
+  // The lesson the app's link names (today's plan, a search, a lesson coming back) opens even when the one before it is not passed.
+  const unlocked = (i) => S.ch.class <= 2 || S.parentOpen || i === 0 || passed(S.ch.topics[i - 1].id) || S.asked === `${S.ch.chapter_key}~${S.ch.topics[i].id}`;
   const allPassed = () => S.ch.topics.every((x) => passed(x.id));
 
   // ---------- views ----------
@@ -1028,7 +1029,7 @@
     loadIndex().then(() => openChapter(file + '.json', null)).then(() => {
       if (!S.ch) return;
       if (sub === 'test') openTest();
-      else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0 && unlocked(i)) openTopic(i); }
+      else if (sub) { const i = S.ch.topics.findIndex((x) => x.id === sub); if (i >= 0) { S.asked = `${S.ch.chapter_key}~${sub}`; openTopic(i); } }
     }).catch(() => home());
   } else home();
 })();

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { consentState } from '@/lib/family/consent';
 import { familyClaims } from '@/lib/family/db';
-import { FOCUS_DEVICE_HEADER, deviceHash, deviceId, focusOn, focusSchoolLinks, focusStatus, readFocusHomework, standDown } from '@/lib/family/focus';
+import { FOCUS_DEVICE_HEADER, deviceHash, deviceId, focusOn, focusSchoolLinks, focusStatus, readFocusBooks, readFocusHomework, standDown } from '@/lib/family/focus';
 import { clearFamilyCookies, familyRead, familyRun, requireFamily } from '@/lib/family/request';
 import { indiaDate } from '@/lib/time/india';
 
@@ -33,8 +33,9 @@ export async function GET(req: NextRequest) {
   if ('error' in gate) return gate.error;
   // Step 2, the school's door (another connection): the homework due today of the matched children.
   const homework = await readFocusHomework(familyClaims(g.session), gate.school);
+  const books = await readFocusBooks(familyClaims(g.session), gate.school);
   // Step 3, the family's transaction again: the status, with every module's task for today.
   return familyRun(g.session, async (db) =>
-    NextResponse.json(await focusStatus(db, accountId, gate.device, indiaDate(), homework), { headers: { 'cache-control': 'no-store' } })
+    NextResponse.json(await focusStatus(db, accountId, gate.device, indiaDate(), homework, books), { headers: { 'cache-control': 'no-store' } })
   );
 }

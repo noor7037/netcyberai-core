@@ -1,4 +1,5 @@
 import { recomputeTopic } from './account';
+import { lessonOf } from './lessons';
 import { noteRevisits } from './plan';
 import type { ItemSecret } from './items';
 import { SUBJECT_LIST_KEYS, subjectListOf } from '@/lib/contracts/subjects';
@@ -83,7 +84,7 @@ export type TopicProgress = { topicKey: string; subject: Subject; title: string;
 
 const dateText = (v: unknown) => (v ? (typeof v === 'string' ? v.slice(0, 10) : `${(v as Date).getFullYear()}-${String((v as Date).getMonth() + 1).padStart(2, '0')}-${String((v as Date).getDate()).padStart(2, '0')}`) : null);
 
-// The child's topics with progress, newest first, with their titles from the catalog released to everyone.
+// The child's topics with progress, newest first, with their titles from the book or the catalog released to everyone.
 export async function childProgress(db: Db, accountId: string, childId: string, lang: 'en' | 'hi'): Promise<TopicProgress[]> {
   const { rows } = await db.query(
     `select p.topic_key, p.subject, p.answered, p.correct, p.mastered_on, p.last_correct_on,
@@ -97,11 +98,13 @@ export async function childProgress(db: Db, accountId: string, childId: string, 
     [accountId, childId, lang]
   );
   return rows
-    .filter((r) => r.topic_title || r.chapter_title)
+    // A lesson of a book (C648) has its title in the book, not in the catalog.
+    .map((r) => ({ ...r, title: lessonOf(String(r.topic_key), lang)?.title ?? r.topic_title ?? r.chapter_title }) as typeof r & { title: unknown })
+    .filter((r) => r.title)
     .map((r) => ({
       topicKey: String(r.topic_key),
       subject: r.subject as Subject,
-      title: String(r.topic_title ?? r.chapter_title),
+      title: String(r.title),
       answered: Number(r.answered),
       correct: Number(r.correct),
       mastered: r.mastered_on !== null,

@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 // @ts-expect-error -- a plain .mjs development script, no types
 import { startHarnessDb } from '../../scripts/harness/db.mjs';
+import { lessonOf } from '@/lib/family/lessons';
 import { buildPlan, dayPlan, noteRevisits, parseItems } from '@/lib/family/plan';
 import type { FamilyChild } from '@/lib/family/children';
 
@@ -40,6 +41,9 @@ beforeAll(async () => {
   process.env.DATABASE_URL = db.url;
   process.env.DB_POOL_MAX = '1';
   process.env.APP_SESSION_SECRET = 'test-only-secret-for-family-plan-tests-0123456789';
+  // Science is seeded as "checked explanations only" (C300), where a topic with no checked explanation is never planned
+  // (C648, tested below); these tests are about the order of the plan.
+  await db.pg.query(`delete from control.settings where key = 'family.reviewed_only_subjects'`);
   await db.pg.exec(`
     insert into family.accounts (account_id, email) values ('${ACCOUNT}', 'plan@example.org');
     insert into family.consents (account_id, purpose, granted, verification_method, notice_version) values ('${ACCOUNT}', 'study_core', true, 'parent_tap', 'v1');
@@ -73,6 +77,11 @@ describe('building a plan', () => {
   it('always gives one item, and never more than twelve', () => {
     expect(buildPlan({ budget: 5, due: [], weak: [], next: [c('d.t1')] })).toHaveLength(1);
     expect(buildPlan({ budget: 999, due: Array.from({ length: 20 }, (_, i) => c(`x.t${i}`)), weak: [], next: [] })).toHaveLength(12);
+  });
+  it('two short lessons share a day', () => {
+    const items = buildPlan({ budget: 20, due: [], weak: [], next: [c('u.c01.english.aemr1.ch01.t01'), c('u.c01.english.aemr1.ch01.t02')] });
+    expect(items).toHaveLength(2);
+    expect(items.reduce((n, i) => n + i.minutes, 0)).toBeLessThan(20);
   });
   it('keeps only well-formed stored items', () => {
     expect(parseItems([{ kind: 'next', topicKey: 'a.t1', subject: 'science' }, { kind: 'next' }, { kind: 'odd', topicKey: 'a.t2', subject: 'science' }, 'x'])).toEqual([
@@ -129,6 +138,73 @@ describe("the day's plan", () => {
     await db.pg.query(`delete from family.attempts where topic_key = $1 and answered_on = $2`, [T2, day]);
     expect((await asFamily((tx) => dayPlan(tx, ACCOUNT, child, day, 'en'))).complete).toBe(false);
     expect((await db.pg.query(`select completed_at from family.plan_days where day = $1`, [day])).rows[0].completed_at).toBeNull();
+  });
+});
+
+// C648: a child whose class has books is given the books' written lessons, never a topic with nothing to open.
+describe("the plan from the child's books", () => {
+  const CHILD10 = 'f7000000-0000-4000-8000-00000000001a';
+  const child10 = { ...child, childId: CHILD10, classLevel: 10, freeSubject: 'science' } as FamilyChild;
+  const S1 = 'u.c10.science.jesc1.ch01.t01';
+  const plan = (day: string, c: FamilyChild = child10) => asFamily((tx) => dayPlan(tx, ACCOUNT, c, day, 'en'));
+  const progress = (topic: string, subject: string, answered: number, correct: number, at: string) =>
+    db.pg.query(`insert into family.topic_progress (account_id, child_id, topic_key, subject, answered, correct, updated_at) values ($1, $2, $3, $4, $5, $6, $7)`, [ACCOUNT, CHILD10, topic, subject, answered, correct, at]);
+
+  beforeAll(async () => {
+    await db.pg.query(
+      `insert into family.children (child_id, account_id, first_name, class_level, board_id, language, style, state_code, free_subject, free_subject_set_at) values ($1, $2, 'Isha', 10, 'CBSE', 'en', 'en', 'IN-KA', 'science', now())`,
+      [CHILD10, ACCOUNT]
+    );
+    await db.pg.query(`insert into control.settings (key, value) values ('family.open_subjects', '["science","mathematics"]'::jsonb) on conflict (key) do update set value = excluded.value`);
+  });
+
+  it('starts at the first lesson of the chosen subject, by its title, and says how long that lesson is', async () => {
+    const p = await plan('2026-10-20');
+    expect(p.items.map((i) => [i.kind, i.subject, i.topicKey])).toEqual([['next', 'science', S1]]);
+    const lesson = lessonOf(S1, 'en')!;
+    expect([p.items[0].title, p.minutes]).toEqual([lesson.title, lesson.minutes]);
+    // Two lessons of this length do not fit the day's twenty minutes, so the second waits.
+    expect(lesson.minutes * 2).toBeGreaterThan(20);
+  });
+
+  it('goes on to the next lesson of a book, the subject studied longest ago first', async () => {
+    await progress(S1, 'science', 5, 5, '2026-10-20T10:00:00Z');
+    const maths = (await plan('2026-10-21')).items.map((i) => i.topicKey);
+    expect(maths).toEqual([expect.stringMatching(/^u\.c10\.mathematics\..+\.t01$/)]);
+    await progress(maths[0], 'mathematics', 5, 5, '2026-10-21T09:00:00Z');
+    expect((await asFamily((tx) => dayPlan(tx, ACCOUNT, child10, '2026-10-19', 'en'))).items.map((i) => i.topicKey)).toEqual(['u.c10.science.jesc1.ch01.t02']);
+  });
+
+  it('brings a weak lesson back by name, and a checked answer on it counts for the day', async () => {
+    await progress('u.c10.science.jesc1.ch01.t02', 'science', 4, 1, '2026-10-21T10:00:00Z');
+    const p = await plan('2026-10-22');
+    expect(p.items[0]).toMatchObject({ kind: 'weak', topicKey: 'u.c10.science.jesc1.ch01.t02', done: false });
+    await db.pg.query(
+      `insert into family.attempts (account_id, child_id, subject, topic_key, item_key, kind, answer, correct, answered_on) values ($1, $2, 'science', $3, 'q', 'check', 'x', true, '2026-10-22')`,
+      [ACCOUNT, CHILD10, p.items[0].topicKey]
+    );
+    expect((await plan('2026-10-22')).items[0].done).toBe(true);
+  });
+
+  it('never sends a child who changed class back to the old book', async () => {
+    const moved = { ...child10, classLevel: 9 } as FamilyChild;
+    expect((await plan('2026-10-23', moved)).items.map((i) => i.topicKey).filter((k) => k.startsWith('u.c10.'))).toEqual([]);
+    expect((await plan('2026-10-22', moved)).items).toEqual([]);
+  });
+
+  it('a "checked explanations only" subject with no book gives only topics that have one', async () => {
+    await db.pg.query(`insert into control.settings (key, value) values ('family.reviewed_only_subjects', '["science"]'::jsonb) on conflict (key) do update set value = excluded.value`);
+    const nine = { ...child10, classLevel: 9 } as FamilyChild;
+    expect((await plan('2026-10-24', nine)).items.filter((i) => i.subject === 'science')).toEqual([]);
+    await db.pg.query(`delete from control.settings where key in ('family.reviewed_only_subjects', 'family.open_subjects')`);
+    expect((await plan('2026-10-25', nine)).items.map((i) => i.topicKey)).toContain(T1);
+  });
+
+  it('progress shows a lesson by its title', async () => {
+    const { childProgress } = await import('@/lib/family/learning');
+    const rows = await asFamily((tx) => childProgress(tx, ACCOUNT, CHILD10, 'en'));
+    expect(rows.map((r) => r.topicKey)).toContain(S1);
+    expect(rows.every((r) => r.title && r.title !== 'null')).toBe(true);
   });
 });
 

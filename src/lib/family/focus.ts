@@ -7,7 +7,7 @@ import { consentState } from './consent';
 import { servedQuizCards } from './quiz-served';
 import { courseLessons, lessonStates } from './english/progress';
 import { courseUnits, doneSet, lessonsDone, newLessonsOn, publishedVersion, readEnrolment } from './english/store';
-import { activeLinks, linkedSchool, type FamilySchoolLink } from './school';
+import { activeLinks, linkedSchool, schoolBooksFor, type FamilySchoolLink } from './school';
 import type { FamilyClaims } from './db';
 import { familyHashKey } from './secret';
 import { sameInkOnBothSides } from '@/lib/family/day-text';
@@ -216,11 +216,21 @@ const homeworkPending = (child: { language: 'en' | 'hi' }, list: readonly FocusH
       kind: 'homework' as const,
     }));
 
+// The school books of each matched child (C561), read outside the family's transaction like the homework: the plan's
+// lessons come from them (C648). A school that cannot be read now gives none: the plan then takes the board's book.
+export async function readFocusBooks(claims: FamilyClaims, school: FocusSchoolLinks | null): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  for (const id of new Set((school?.links ?? []).flatMap((l) => l.children.map((c) => c.childId)))) {
+    out.set(id, await schoolBooksFor(claims, school!.links, id).catch(() => []));
+  }
+  return out;
+}
+
 // For each child set for the phone (in the order the family added them): today's plan (dayPlan), then, for each module
 // switched on, what it sets for the child today (above). Done only when everything listed is done; a day with nothing
 // listed counts as done: the lock never holds a child with nothing to do (review of C305). The day is India's, from
 // the server. `homework` comes from readFocusHomework, read outside this transaction.
-export async function focusStatus(db: Db, accountId: string, device: string, day: string, homework: ReadonlyMap<string, readonly FocusHomework[]> = new Map()): Promise<FocusStatus> {
+export async function focusStatus(db: Db, accountId: string, device: string, day: string, homework: ReadonlyMap<string, readonly FocusHomework[]> = new Map(), books: ReadonlyMap<string, readonly string[]> = new Map()): Promise<FocusStatus> {
   const set = new Set(
     (await db.query(`select child_id from family.focus_device_children where account_id = $1 and device_id = $2`, [accountId, device])).rows.map((r) => String(r.child_id))
   );
@@ -230,7 +240,7 @@ export async function focusStatus(db: Db, accountId: string, device: string, day
   const quiz = switchOn(switches, 'tutor_quiz');
   const out: FocusChildStatus[] = [];
   for (const child of children) {
-    const plan = await dayPlan(db, accountId, child, day, child.language);
+    const plan = await dayPlan(db, accountId, { ...child, schoolBooks: books.get(child.childId) ?? [] }, day, child.language);
     const pending: FocusPending[] = plan.items.filter((i) => !i.done).map((i) => ({ key: i.topicKey, title: i.title, subject: i.subject, kind: i.kind }));
     if (!isPrePrimary(child.classLevel)) {
       if (english) pending.push(...(await englishPending(db, child, day)));

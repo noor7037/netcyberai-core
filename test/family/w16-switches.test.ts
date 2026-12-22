@@ -107,7 +107,7 @@ describe('a switched-off part hides its routes', () => {
     const on = renderToStaticMarkup(await Page({ searchParams: { tutor: 'maths', subject: 'mathematics' } }));
     expect(on).toContain('data-call');
     expect(on).toContain('Maths Tutor');
-    expect(on).toContain('href="/family/study?subject=mathematics&amp;tutor=maths"');
+    expect(on).toContain('href="/family/ask?subject=mathematics&amp;tutor=maths"');
     state.switches = off('tutor_call');
     const html = renderToStaticMarkup(await Page({ searchParams: { tutor: 'maths' } }));
     expect(html).toContain('data-call-refused');
@@ -125,7 +125,7 @@ describe('a switched-off part hides its routes', () => {
     // C511: the header chip names the default tutor.
     expect(html).toContain('Your tutor');
     expect(html).not.toContain('Maths Tutor');
-    expect(html).toContain('href="/family/study?subject=science"');
+    expect(html).toContain('href="/family/ask?subject=science"');
   });
 });
 
