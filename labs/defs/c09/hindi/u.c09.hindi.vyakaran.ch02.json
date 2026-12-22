@@ -1,0 +1,1579 @@
+{
+  "chapter_key": "u.c09.hindi.vyakaran.ch02",
+  "class": 9,
+  "subject_id": "hindi",
+  "title": "संज्ञा, सर्वनाम,विशेषण,क्रिया",
+  "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+  "topics": [
+    {
+      "n": "1",
+      "title": "The noun and its kinds",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-nounsort"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "2",
+      "title": "Gender, number and case",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-number"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "3",
+      "title": "The pronoun and its kinds",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-pronsort"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "4",
+      "title": "The adjective and its kinds",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-adjsort"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "5",
+      "title": "The verb and its kinds",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-tense"
+      ],
+      "why_no_lab": null
+    },
+    {
+      "n": "6",
+      "title": "Finding all four in a sentence",
+      "labs": [
+        "c09-hindi-vyakaran-ch02-match"
+      ],
+      "why_no_lab": null
+    }
+  ],
+  "labs": [
+    {
+      "id": "c09-hindi-vyakaran-ch02-nounsort",
+      "topic": "1",
+      "template": "sort",
+      "title": {
+        "en": "Sort the nouns by kind",
+        "hi": "संज्ञाओं को भेद से छाँटो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "proper",
+            "label": {
+              "en": "Proper",
+              "hi": "व्यक्तिवाचक"
+            }
+          },
+          {
+            "id": "common",
+            "label": {
+              "en": "Common",
+              "hi": "जातिवाचक"
+            }
+          },
+          {
+            "id": "abstract",
+            "label": {
+              "en": "Abstract",
+              "hi": "भाववाचक"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "ram",
+            "text": {
+              "en": "Ram",
+              "hi": "राम"
+            },
+            "bin": "proper",
+            "why": {
+              "en": "Ram names one particular boy, so it is a proper noun.",
+              "hi": "राम एक ख़ास लड़के का नाम है, इसलिए यह व्यक्तिवाचक संज्ञा है।"
+            }
+          },
+          {
+            "id": "delhi",
+            "text": {
+              "en": "Delhi",
+              "hi": "दिल्ली"
+            },
+            "bin": "proper",
+            "why": {
+              "en": "Delhi names one particular city, so it is a proper noun.",
+              "hi": "दिल्ली एक ख़ास शहर का नाम है, इसलिए यह व्यक्तिवाचक संज्ञा है।"
+            }
+          },
+          {
+            "id": "ladka",
+            "text": {
+              "en": "boy",
+              "hi": "लड़का"
+            },
+            "bin": "common",
+            "why": {
+              "en": "Boy names any one of a whole kind, so it is a common noun.",
+              "hi": "लड़का पूरी जाति में से किसी एक का नाम है, इसलिए जातिवाचक संज्ञा है।"
+            }
+          },
+          {
+            "id": "nadi",
+            "text": {
+              "en": "river",
+              "hi": "नदी"
+            },
+            "bin": "common",
+            "why": {
+              "en": "River names any one of a whole kind, so it is a common noun.",
+              "hi": "नदी पूरी जाति में से किसी एक का नाम है, इसलिए जातिवाचक संज्ञा है।"
+            }
+          },
+          {
+            "id": "mithas",
+            "text": {
+              "en": "sweetness",
+              "hi": "मिठास"
+            },
+            "bin": "abstract",
+            "why": {
+              "en": "Sweetness is a quality you taste but cannot touch, so it is abstract.",
+              "hi": "मिठास एक गुण है जिसे चख सकते हैं, छू नहीं सकते, इसलिए यह भाववाचक है।"
+            }
+          },
+          {
+            "id": "bachpan",
+            "text": {
+              "en": "childhood",
+              "hi": "बचपन"
+            },
+            "bin": "abstract",
+            "why": {
+              "en": "Childhood is a time of life, not an object, so it is abstract.",
+              "hi": "बचपन जीवन की एक हालत है, कोई वस्तु नहीं, इसलिए यह भाववाचक है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "card:ram",
+          "expect": "placed:ram",
+          "say": {
+            "en": "Tap the card राम, then tap the group it belongs to.",
+            "hi": "कार्ड राम छुओ, फिर उसका समूह छुओ।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which group will ‘मिठास’ go into?",
+            "hi": "‘मिठास’ किस समूह में जाएगा?"
+          },
+          "options": [
+            {
+              "id": "proper",
+              "en": "It is a proper noun.",
+              "hi": "यह व्यक्तिवाचक नाम है।"
+            },
+            {
+              "id": "common",
+              "en": "It is a common noun.",
+              "hi": "यह जातिवाचक संज्ञा है।"
+            },
+            {
+              "id": "abstract",
+              "en": "It is an abstract noun.",
+              "hi": "यह भाववाचक संज्ञा है।"
+            },
+            {
+              "id": "collective",
+              "hi": "यह समूहवाचक नाम है।",
+              "en": "It is a collective name."
+            }
+          ],
+          "answer": "abstract"
+        },
+        {
+          "kind": "do",
+          "target": "card:mithas",
+          "expect": "placed:mithas",
+          "say": {
+            "en": "Now place मिठास and check your guess.",
+            "hi": "अब मिठास रखो और अपना अनुमान जाँचो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "check",
+          "expect": "sorted",
+          "say": {
+            "en": "Place the rest, then tap Check.",
+            "hi": "बाकी कार्ड रखो, फिर जाँचो दबाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "A proper noun picks one particular name, a common noun covers a whole kind, and an abstract noun names a feeling or a state. The group you choose is the kind of name it is.",
+            "hi": "व्यक्तिवाचक एक ख़ास नाम चुनता है, जातिवाचक पूरी जाति को कहता है, और भाववाचक किसी भाव या हालत का नाम है। तुम जो समूह चुनते हो, वही उस नाम का भेद है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which group does ‘सेना’ belong to?",
+                "hi": "‘सेना’ किस समूह में जाएगी?"
+              },
+              "options": [
+                {
+                  "en": "It is a group noun.",
+                  "hi": "यह समूहवाचक संज्ञा है।"
+                },
+                {
+                  "en": "It is a proper noun.",
+                  "hi": "यह व्यक्तिवाचक नाम है।"
+                },
+                {
+                  "en": "It is an abstract noun.",
+                  "hi": "यह भाववाचक संज्ञा है।"
+                },
+                {
+                  "hi": "यह क्रिया शब्द है।",
+                  "en": "It is a verb word."
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "सेना बहुत सारे सैनिकों के एक समूह का नाम है।",
+                "hi": "सेना बहुत सारे सैनिकों के एक समूह का नाम है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "सेना is not the name of one person.",
+                  "hi": "सेना किसी एक व्यक्ति का नाम नहीं है।"
+                },
+                {
+                  "en": "सेना is not a feeling.",
+                  "hi": "सेना कोई भाव नहीं है।"
+                },
+                {
+                  "hi": "यह क्रिया नहीं, संज्ञा का भेद है।",
+                  "en": "It is a noun kind, not a verb."
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "Which group does ‘किताब’ belong to?",
+                "hi": "‘किताब’ किस समूह में जाएगी?"
+              },
+              "options": [
+                {
+                  "en": "It is an abstract noun.",
+                  "hi": "यह भाववाचक संज्ञा है।"
+                },
+                {
+                  "en": "It is a proper noun.",
+                  "hi": "यह व्यक्तिवाचक नाम है।"
+                },
+                {
+                  "en": "It is a common noun.",
+                  "hi": "यह जातिवाचक संज्ञा है।"
+                },
+                {
+                  "hi": "यह समूहवाचक नाम है।",
+                  "en": "It is a collective noun."
+                }
+              ],
+              "answer": 2,
+              "why": {
+                "en": "किताब किसी भी किताब का नाम है, इसलिए जातिवाचक।",
+                "hi": "किताब किसी भी किताब का नाम है, इसलिए जातिवाचक।"
+              },
+              "wrong": [
+                {
+                  "en": "किताब is not a feeling.",
+                  "hi": "किताब कोई भाव नहीं है।"
+                },
+                {
+                  "en": "A proper noun would name one particular book.",
+                  "hi": "व्यक्तिवाचक किसी एक ख़ास किताब का नाम होता।"
+                },
+                "",
+                {
+                  "hi": "सेना समूह का नाम है, यह नहीं।",
+                  "en": "सेना is a group name, not this one."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Make three cards of your own for each group from words you hear today.",
+            "hi": "आज सुने हुए शब्दों से हर समूह के लिए अपने तीन कार्ड बनाओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09-hindi-vyakaran-ch02-number",
+      "topic": "2",
+      "template": "grammar",
+      "title": {
+        "en": "One to many",
+        "hi": "एक से अनेक"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "transform",
+        "lang": "hi",
+        "items": [
+          {
+            "id": "t1",
+            "task": {
+              "en": "Change the sentence into the plural.",
+              "hi": "वाक्य को बहुवचन में बदलो।"
+            },
+            "sentence": "लड़का खेल रहा है।",
+            "answer": "लड़के खेल रहे हैं।",
+            "words": [
+              "लड़के",
+              "खेल",
+              "रहे",
+              "हैं।",
+              "लड़का",
+              "रहा",
+              "है।"
+            ],
+            "rule": {
+              "en": "The doer and the verb move together: लड़का becomes लड़के, and रहा है becomes रहे हैं.",
+              "hi": "कर्ता और क्रिया साथ बदलते हैं: लड़का से लड़के, और रहा है से रहे हैं।"
+            }
+          },
+          {
+            "id": "t2",
+            "task": {
+              "en": "Change the sentence into the plural.",
+              "hi": "वाक्य को बहुवचन में बदलो।"
+            },
+            "sentence": "लड़की गा रही है।",
+            "answer": "लड़कियाँ गा रही हैं।",
+            "words": [
+              "लड़कियाँ",
+              "गा",
+              "रही",
+              "हैं।",
+              "लड़की",
+              "रहा",
+              "है।"
+            ],
+            "rule": {
+              "en": "लड़की becomes लड़कियाँ, and रही है becomes रही हैं. The verb follows the doer.",
+              "hi": "लड़की से लड़कियाँ बनता है, और रही है से रही हैं। क्रिया कर्ता के साथ चलती है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Read the sentence and tap the tiles in order to make it plural.",
+            "hi": "वाक्य पढ़ो और टाइल दबाकर उसे बहुवचन बनाओ।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "In the plural, what happens to the verb?",
+            "hi": "बहुवचन में क्रिया का क्या होता है?"
+          },
+          "options": [
+            {
+              "id": "n1",
+              "hi": "वह नहीं बदलती।",
+              "en": "It never varies."
+            },
+            {
+              "id": "v",
+              "hi": "वह बदलती है।",
+              "en": "Its form changes."
+            },
+            {
+              "id": "n2",
+              "hi": "वह कभी न बदले।",
+              "en": "It stays the same."
+            },
+            {
+              "id": "n3",
+              "hi": "वह वैसी रहे।",
+              "en": "It does not change."
+            }
+          ],
+          "answer": "v"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Now do the second sentence the same way.",
+            "hi": "अब दूसरा वाक्य भी इसी तरह करो।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Number is not only in the noun. The verb carries it too, so a plural doer takes a plural verb. Changing one without the other leaves a broken sentence.",
+            "hi": "वचन सिर्फ़ संज्ञा में नहीं होता। क्रिया भी उसे साथ लेकर चलती है, इसलिए बहुवचन कर्ता के साथ बहुवचन क्रिया आती है। एक को बदलकर दूसरे को छोड़ देना वाक्य तोड़ देता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Which is correct?",
+                "hi": "कौन-सा सही है?"
+              },
+              "options": [
+                {
+                  "en": "लड़के खेल रहा है।",
+                  "hi": "लड़के खेल रहा है।"
+                },
+                {
+                  "en": "लड़के खेल रहे हैं।",
+                  "hi": "लड़के खेल रहे हैं।"
+                },
+                {
+                  "en": "लड़का खेल रहे हैं।",
+                  "hi": "लड़का खेल रहे हैं।"
+                },
+                {
+                  "hi": "लड़कों खेल रहे हैं।",
+                  "en": "लड़कों खेल रहे हैं।"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "कर्ता और क्रिया दोनों बहुवचन में हैं।",
+                "hi": "कर्ता और क्रिया दोनों बहुवचन में हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "The doer is plural but the verb stayed singular.",
+                  "hi": "कर्ता बहुवचन है, पर क्रिया एकवचन रह गई।"
+                },
+                "",
+                {
+                  "en": "The doer did not change at all.",
+                  "hi": "कर्ता बदला ही नहीं।"
+                },
+                {
+                  "hi": "‘लड़कों’ कारक का रूप है, कर्ता नहीं।",
+                  "en": "‘लड़कों’ is a case form, not a plain doer."
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "What is the plural of ‘बच्चा हँस रहा है।’?",
+                "hi": "‘बच्चा हँस रहा है।’ का बहुवचन क्या होगा?"
+              },
+              "options": [
+                {
+                  "en": "बच्चा हँस रहे हैं।",
+                  "hi": "बच्चा हँस रहे हैं।"
+                },
+                {
+                  "en": "बच्चे हँस रहा है।",
+                  "hi": "बच्चे हँस रहा है।"
+                },
+                {
+                  "en": "बच्चे हँस रहे हैं।",
+                  "hi": "बच्चे हँस रहे हैं।"
+                },
+                {
+                  "hi": "बच्चा हँस रहा हैं।",
+                  "en": "बच्चा हँस रहा हैं।"
+                }
+              ],
+              "answer": 2,
+              "why": {
+                "en": "दोनों बदले: बच्चे और रहे हैं।",
+                "hi": "दोनों बदले: बच्चे और रहे हैं।"
+              },
+              "wrong": [
+                {
+                  "en": "The doer did not change at all.",
+                  "hi": "कर्ता बदला ही नहीं।"
+                },
+                {
+                  "en": "The verb was left unchanged.",
+                  "hi": "क्रिया बदलनी रह गई।"
+                },
+                "",
+                {
+                  "hi": "‘हैं’ बहुवचन क्रिया है, कर्ता एक है।",
+                  "en": "‘हैं’ is plural; the doer is one."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Take any sentence from your book and say it aloud in the plural.",
+            "hi": "किताब का कोई वाक्य लो और उसे बहुवचन में बोलकर सुनाओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09-hindi-vyakaran-ch02-pronsort",
+      "topic": "3",
+      "template": "sort",
+      "title": {
+        "en": "Sort the pronouns",
+        "hi": "सर्वनामों को छाँटो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "personal",
+            "label": {
+              "en": "Personal",
+              "hi": "पुरुषवाचक"
+            }
+          },
+          {
+            "id": "demonstrative",
+            "label": {
+              "en": "Demonstrative",
+              "hi": "निश्चयवाचक"
+            }
+          },
+          {
+            "id": "interrogative",
+            "label": {
+              "en": "Interrogative",
+              "hi": "प्रश्नवाचक"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "main",
+            "text": {
+              "en": "I",
+              "hi": "मैं"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "‘मैं’ shows the speaker, so it is a personal pronoun.",
+              "hi": "‘मैं’ बोलने वाले का पता बताता है, इसलिए पुरुषवाचक है।"
+            }
+          },
+          {
+            "id": "hum",
+            "text": {
+              "en": "we",
+              "hi": "हम"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "‘हम’ shows the speakers, so it is a personal pronoun.",
+              "hi": "‘हम’ बोलने वालों का पता बताता है, इसलिए पुरुषवाचक है।"
+            }
+          },
+          {
+            "id": "tum",
+            "text": {
+              "en": "you (to a friend)",
+              "hi": "तुम"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "‘तुम’ shows the person spoken to, so it is a personal pronoun.",
+              "hi": "‘तुम’ सुनने वाले का पता बताता है, इसलिए पुरुषवाचक है।"
+            }
+          },
+          {
+            "id": "aap",
+            "text": {
+              "en": "you (with respect)",
+              "hi": "आप"
+            },
+            "bin": "personal",
+            "why": {
+              "en": "‘आप’ shows the person spoken to, with respect, so it is personal.",
+              "hi": "‘आप’ आदर के साथ सुनने वाले का पता बताता है, इसलिए पुरुषवाचक है।"
+            }
+          },
+          {
+            "id": "yah",
+            "text": {
+              "en": "this",
+              "hi": "यह"
+            },
+            "bin": "demonstrative",
+            "why": {
+              "en": "‘यह’ points at one particular thing, so it is demonstrative.",
+              "hi": "‘यह’ किसी एक तय चीज़ की ओर इशारा करता है, इसलिए निश्चयवाचक है।"
+            }
+          },
+          {
+            "id": "ve",
+            "text": {
+              "en": "those",
+              "hi": "वे"
+            },
+            "bin": "demonstrative",
+            "why": {
+              "en": "‘वे’ points at particular people away from the speaker, so it is demonstrative.",
+              "hi": "‘वे’ उन तय लोगों की ओर इशारा करता है जो दूर हैं, इसलिए निश्चयवाचक है।"
+            }
+          },
+          {
+            "id": "kaun",
+            "text": {
+              "en": "who?",
+              "hi": "कौन"
+            },
+            "bin": "interrogative",
+            "why": {
+              "en": "‘कौन’ asks a question, so it is interrogative.",
+              "hi": "‘कौन’ सवाल पूछता है, इसलिए प्रश्नवाचक है।"
+            }
+          },
+          {
+            "id": "kya",
+            "text": {
+              "en": "what?",
+              "hi": "क्या"
+            },
+            "bin": "interrogative",
+            "why": {
+              "en": "‘क्या’ asks a question, so it is interrogative.",
+              "hi": "‘क्या’ सवाल पूछता है, इसलिए प्रश्नवाचक है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "card:main",
+          "expect": "placed:main",
+          "say": {
+            "en": "Tap मैं, then the group it belongs to.",
+            "hi": "मैं छुओ, फिर उसका समूह छुओ।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which group will ‘कौन’ go into?",
+            "hi": "‘कौन’ किस समूह में जाएगा?"
+          },
+          "options": [
+            {
+              "id": "personal",
+              "en": "It is a personal pronoun.",
+              "hi": "यह पुरुषवाचक सर्वनाम है।"
+            },
+            {
+              "id": "demonstrative",
+              "en": "It is a pointing pronoun.",
+              "hi": "यह निश्चयवाचक सर्वनाम है।"
+            },
+            {
+              "id": "interrogative",
+              "en": "It is a question pronoun.",
+              "hi": "यह प्रश्नवाचक सर्वनाम है।"
+            }
+          ],
+          "answer": "interrogative"
+        },
+        {
+          "kind": "do",
+          "target": "card:kaun",
+          "expect": "placed:kaun",
+          "say": {
+            "en": "Now place कौन and check your guess.",
+            "hi": "अब कौन रखो और अपना अनुमान जाँचो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "check",
+          "expect": "sorted",
+          "say": {
+            "en": "Place the rest, then tap Check.",
+            "hi": "बाकी रखो, फिर जाँचो दबाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "A personal pronoun tells who is speaking or spoken to, a demonstrative pronoun points at something, and an interrogative pronoun asks. The same word can point in one sentence and stand for a name in another, so read the sentence.",
+            "hi": "पुरुषवाचक बताता है कौन बोल रहा है या किससे बात है, निश्चयवाचक किसी चीज़ की ओर इशारा करता है, और प्रश्नवाचक सवाल पूछता है। एक ही शब्द एक वाक्य में इशारा कर सकता है और दूसरे में नाम की जगह आ सकता है, इसलिए वाक्य पढ़ो।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "In ‘जो मेहनत करता है, वही जीतता है।’ what kind of pronoun is ‘वही’?",
+                "hi": "‘जो मेहनत करता है, वही जीतता है।’ में ‘वही’ कैसा सर्वनाम है?"
+              },
+              "options": [
+                {
+                  "en": "It is a self pronoun.",
+                  "hi": "यह निजवाचक सर्वनाम है।"
+                },
+                {
+                  "en": "It is a question pronoun.",
+                  "hi": "यह प्रश्नवाचक सर्वनाम है।"
+                },
+                {
+                  "en": "It is a pointing pronoun.",
+                  "hi": "यह निश्चयवाचक सर्वनाम है।"
+                },
+                {
+                  "hi": "यह संबंधवाचक सर्वनाम है।",
+                  "en": "It is a relative pronoun."
+                }
+              ],
+              "answer": 2,
+              "why": {
+                "en": "‘वही’ एक तय व्यक्ति की ओर इशारा करता है।",
+                "hi": "‘वही’ एक तय व्यक्ति की ओर इशारा करता है।"
+              },
+              "wrong": [
+                {
+                  "hi": "‘वही’ अपने आप पर नहीं लौटता, इसलिए निजवाचक नहीं।",
+                  "en": "‘वही’ does not turn back on itself, so it is not reflexive."
+                },
+                {
+                  "hi": "यहाँ कोई सवाल नहीं पूछा गया।",
+                  "en": "There is no question here."
+                },
+                "",
+                {
+                  "hi": "‘वही’ दो उपवाक्य नहीं जोड़ता; वह काम ‘जो’ करता है।",
+                  "en": "‘वही’ does not join two clauses; ‘जो’ does that."
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "In ‘आप कहाँ जा रहे हैं?’ what kind of pronoun is ‘आप’?",
+                "hi": "‘आप कहाँ जा रहे हैं?’ में ‘आप’ कैसा सर्वनाम है?"
+              },
+              "options": [
+                {
+                  "en": "It is a personal pronoun.",
+                  "hi": "यह पुरुषवाचक सर्वनाम है।"
+                },
+                {
+                  "en": "It is a pointing pronoun.",
+                  "hi": "यह निश्चयवाचक सर्वनाम है।"
+                },
+                {
+                  "en": "It is a question pronoun.",
+                  "hi": "यह प्रश्नवाचक सर्वनाम है।"
+                },
+                {
+                  "hi": "यह निजवाचक शब्द ही है।",
+                  "en": "It is a self pronoun."
+                }
+              ],
+              "answer": 0,
+              "why": {
+                "en": "‘आप’ आदर के साथ सुनने वाले का पता बताता है।",
+                "hi": "‘आप’ आदर के साथ सुनने वाले का पता बताता है।"
+              },
+              "wrong": [
+                "",
+                {
+                  "en": "‘आप’ does not point at anything.",
+                  "hi": "‘आप’ किसी की ओर इशारा नहीं करता।"
+                },
+                {
+                  "en": "The question is asked by ‘कहाँ’, not by ‘आप’.",
+                  "hi": "सवाल ‘कहाँ’ पूछ रहा है, ‘आप’ नहीं।"
+                },
+                {
+                  "hi": "‘आप’ अपने आप पर नहीं लौटता; वह सुनने वाले का पता बताता है।",
+                  "en": "‘आप’ does not turn back on itself; it shows the person spoken to."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Find three pronouns in today's newspaper or a book and name each one's kind.",
+            "hi": "आज के अख़बार या किसी किताब से तीन सर्वनाम ढूँढ़ो और हर एक का भेद बताओ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09-hindi-vyakaran-ch02-adjsort",
+      "topic": "4",
+      "template": "sort",
+      "title": {
+        "en": "Sort the adjectives",
+        "hi": "विशेषणों को छाँटो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "bins": [
+          {
+            "id": "quality",
+            "label": {
+              "en": "Quality",
+              "hi": "गुणवाचक"
+            }
+          },
+          {
+            "id": "number",
+            "label": {
+              "en": "Number",
+              "hi": "संख्यावाचक"
+            }
+          },
+          {
+            "id": "pointing",
+            "label": {
+              "en": "Pointing",
+              "hi": "सार्वनामिक"
+            }
+          }
+        ],
+        "cards": [
+          {
+            "id": "mitha",
+            "text": {
+              "en": "a sweet mango",
+              "hi": "मीठा आम"
+            },
+            "bin": "quality",
+            "why": {
+              "en": "‘मीठा’ gives the mango's taste, so it is qualitative.",
+              "hi": "‘मीठा’ आम का स्वाद बताता है, इसलिए गुणवाचक है।"
+            }
+          },
+          {
+            "id": "lambi",
+            "text": {
+              "en": "a long road",
+              "hi": "लंबी सड़क"
+            },
+            "bin": "quality",
+            "why": {
+              "en": "‘लंबी’ gives the road's size, so it is qualitative.",
+              "hi": "‘लंबी’ सड़क की नाप बताता है, इसलिए गुणवाचक है।"
+            }
+          },
+          {
+            "id": "do",
+            "text": {
+              "en": "two books",
+              "hi": "दो किताबें"
+            },
+            "bin": "number",
+            "why": {
+              "en": "‘दो’ counts the books, so it is a numeral adjective.",
+              "hi": "‘दो’ किताबों की गिनती बताता है, इसलिए संख्यावाचक है।"
+            }
+          },
+          {
+            "id": "paanch",
+            "text": {
+              "en": "five boys",
+              "hi": "पाँच लड़के"
+            },
+            "bin": "number",
+            "why": {
+              "en": "‘पाँच’ counts the boys, so it is a numeral adjective.",
+              "hi": "‘पाँच’ लड़कों की गिनती बताता है, इसलिए संख्यावाचक है।"
+            }
+          },
+          {
+            "id": "yah",
+            "text": {
+              "en": "this room",
+              "hi": "यह कमरा"
+            },
+            "bin": "pointing",
+            "why": {
+              "en": "‘यह’ points at one particular room, so it is pronominal.",
+              "hi": "‘यह’ एक तय कमरे की ओर इशारा करता है, इसलिए सार्वनामिक है।"
+            }
+          },
+          {
+            "id": "vah",
+            "text": {
+              "en": "that girl",
+              "hi": "वह लड़की"
+            },
+            "bin": "pointing",
+            "why": {
+              "en": "‘वह’ points at one particular girl, so it is pronominal.",
+              "hi": "‘वह’ एक तय लड़की की ओर इशारा करता है, इसलिए सार्वनामिक है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "card:mitha",
+          "expect": "placed:mitha",
+          "say": {
+            "en": "Tap मीठा आम, then the group it belongs to.",
+            "hi": "मीठा आम छुओ, फिर उसका समूह छुओ।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which group will ‘दो किताबें’ go into?",
+            "hi": "‘दो किताबें’ किस समूह में जाएगा?"
+          },
+          "options": [
+            {
+              "id": "quality",
+              "en": "It is a quality adjective.",
+              "hi": "यह गुणवाचक विशेषण है।"
+            },
+            {
+              "id": "number",
+              "en": "It is a number adjective.",
+              "hi": "यह संख्यावाचक विशेषण है।"
+            },
+            {
+              "id": "pointing",
+              "en": "It is a pointing adjective.",
+              "hi": "यह सार्वनामिक विशेषण है।"
+            },
+            {
+              "id": "verb",
+              "hi": "यह क्रिया का विशेषण है।",
+              "en": "It is a verb adjective."
+            }
+          ],
+          "answer": "number"
+        },
+        {
+          "kind": "do",
+          "target": "card:do",
+          "expect": "placed:do",
+          "say": {
+            "en": "Now place दो किताबें and check your guess.",
+            "hi": "अब दो किताबें रखो और अपना अनुमान जाँचो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "check",
+          "expect": "sorted",
+          "say": {
+            "en": "Place the rest, then tap Check.",
+            "hi": "बाकी रखो, फिर जाँचो दबाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "An adjective can give a quality, a count or a point. The question to ask is what it tells you about the noun: how it is, how many, or which one.",
+            "hi": "विशेषण गुण, गिनती या इशारा बता सकता है। पूछो कि वह संज्ञा के बारे में क्या बता रहा है: कैसी है, कितनी है, या कौन-सी है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "In ‘ऊँचा पेड़’ what kind of adjective is ‘ऊँचा’?",
+                "hi": "‘ऊँचा पेड़’ में ‘ऊँचा’ कैसा विशेषण है?"
+              },
+              "options": [
+                {
+                  "hi": "यह क्रिया ही शब्द है।",
+                  "en": "It is a verb adjective."
+                },
+                {
+                  "en": "It is a number adjective.",
+                  "hi": "यह संख्यावाचक विशेषण है।"
+                },
+                {
+                  "en": "It is a pointing adjective.",
+                  "hi": "यह सार्वनामिक विशेषण है।"
+                },
+                {
+                  "en": "It is a quality adjective.",
+                  "hi": "यह गुणवाचक विशेषण है।"
+                }
+              ],
+              "answer": 3,
+              "why": {
+                "en": "‘ऊँचा’ पेड़ की नाप बताता है।",
+                "hi": "‘ऊँचा’ पेड़ की नाप बताता है।"
+              },
+              "wrong": [
+                {
+                  "hi": "‘ऊँचा’ क्रिया नहीं, विशेषण है।",
+                  "en": "‘ऊँचा’ is an adjective, not a verb."
+                },
+                {
+                  "en": "There is no count here.",
+                  "hi": "यहाँ कोई गिनती नहीं है।"
+                },
+                {
+                  "en": "‘ऊँचा’ does not point at anything.",
+                  "hi": "‘ऊँचा’ किसी की ओर इशारा नहीं करता।"
+                },
+                ""
+              ]
+            },
+            {
+              "q": {
+                "en": "In ‘चार कुर्सियाँ’ what kind of adjective is ‘चार’?",
+                "hi": "‘चार कुर्सियाँ’ में ‘चार’ कैसा विशेषण है?"
+              },
+              "options": [
+                {
+                  "en": "It is a quality adjective.",
+                  "hi": "यह गुणवाचक विशेषण है।"
+                },
+                {
+                  "en": "It is a number adjective.",
+                  "hi": "यह संख्यावाचक विशेषण है।"
+                },
+                {
+                  "en": "It is a pointing adjective.",
+                  "hi": "यह सार्वनामिक विशेषण है।"
+                },
+                {
+                  "hi": "यह क्रिया ही शब्द है।",
+                  "en": "It is a verb adjective."
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "‘चार’ कुर्सियों की गिनती बताता है।",
+                "hi": "‘चार’ कुर्सियों की गिनती बताता है।"
+              },
+              "wrong": [
+                {
+                  "en": "A quality is a colour, a size or a taste.",
+                  "hi": "गुण रंग, नाप या स्वाद होता है।"
+                },
+                "",
+                {
+                  "en": "‘चार’ does not point at anything.",
+                  "hi": "‘चार’ इशारा नहीं करता।"
+                },
+                {
+                  "hi": "‘चार’ क्रिया नहीं, विशेषण है।",
+                  "en": "‘चार’ is an adjective, not a verb."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Write one phrase of each kind about something in your room.",
+            "hi": "अपने कमरे की किसी चीज़ के बारे में हर भेद का एक वाक्यांश लिखो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09-hindi-vyakaran-ch02-tense",
+      "topic": "5",
+      "template": "grammar",
+      "title": {
+        "en": "Change the time",
+        "hi": "समय बदलो"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "mode": "transform",
+        "lang": "hi",
+        "items": [
+          {
+            "id": "p1",
+            "task": {
+              "en": "Say the same thing about right now.",
+              "hi": "यही बात अभी के बारे में कहो।"
+            },
+            "sentence": "रीना खाना बनाती है।",
+            "answer": "रीना खाना बना रही है।",
+            "words": [
+              "रीना",
+              "खाना",
+              "बना",
+              "रही",
+              "है।",
+              "बनाती",
+              "रहा"
+            ],
+            "rule": {
+              "en": "‘बनाती है’ is a habit; ‘बना रही है’ is happening now. The time lives in the verb.",
+              "hi": "‘बनाती है’ आदत बताता है; ‘बना रही है’ अभी हो रहा काम बताता है। समय क्रिया में बसता है।"
+            }
+          },
+          {
+            "id": "p2",
+            "task": {
+              "en": "Say the same thing about tomorrow.",
+              "hi": "यही बात कल के बारे में कहो।"
+            },
+            "sentence": "बच्चे मैदान में खेल रहे हैं।",
+            "answer": "बच्चे मैदान में खेलेंगे।",
+            "words": [
+              "बच्चे",
+              "मैदान",
+              "में",
+              "खेलेंगे।",
+              "खेल",
+              "रहे",
+              "हैं।"
+            ],
+            "rule": {
+              "en": "For the future the whole ‘रहे हैं’ goes and ‘खेलेंगे’ carries the action and the time together.",
+              "hi": "भविष्य में पूरा ‘रहे हैं’ हट जाता है और ‘खेलेंगे’ काम और समय दोनों साथ लेकर आता है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Tap the tiles to say the same thing about right now.",
+            "hi": "टाइल दबाकर यही बात अभी के बारे में कहो।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Where does the time of the action live?",
+            "hi": "काम का समय किस शब्द में बसता है?"
+          },
+          "options": [
+            {
+              "id": "v",
+              "hi": "क्रिया में",
+              "en": "In the verb"
+            },
+            {
+              "id": "n",
+              "hi": "संज्ञा में",
+              "en": "In the noun"
+            },
+            {
+              "id": "a",
+              "hi": "विशेषण में",
+              "en": "In adjectives"
+            },
+            {
+              "id": "s",
+              "hi": "वाक्य में",
+              "en": "In a sentence"
+            }
+          ],
+          "answer": "v"
+        },
+        {
+          "kind": "do",
+          "target": "answer",
+          "expect": "answered:right",
+          "say": {
+            "en": "Now move the second sentence to tomorrow.",
+            "hi": "अब दूसरा वाक्य कल पर ले जाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "Tense is not a separate word you add at the end. It sits inside the verb: ‘बनाती है’, ‘बना रही है’ and ‘बनाएगी’ are the same action at three times.",
+            "hi": "काल कोई अलग शब्द नहीं जो अंत में जोड़ दें। वह क्रिया के अंदर बसता है: ‘बनाती है’, ‘बना रही है’ और ‘बनाएगी’ एक ही काम के तीन समय हैं।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "Change ‘वह पढ़ता है।’ into the past.",
+                "hi": "‘वह पढ़ता है।’ को भूतकाल में बदलो।"
+              },
+              "options": [
+                {
+                  "en": "वह पढ़ता है।",
+                  "hi": "वह पढ़ता है।"
+                },
+                {
+                  "en": "वह पढ़ेगा ही।",
+                  "hi": "वह पढ़ेगा ही।"
+                },
+                {
+                  "en": "वह पढ़ता था।",
+                  "hi": "वह पढ़ता था।"
+                },
+                {
+                  "hi": "वह पढ़ रहा है।",
+                  "en": "वह पढ़ रहा है।"
+                }
+              ],
+              "answer": 2,
+              "why": {
+                "en": "‘पढ़ता था’ भूतकाल है।",
+                "hi": "‘पढ़ता था’ भूतकाल है।"
+              },
+              "wrong": [
+                {
+                  "en": "‘पढ़ता है’ is the present, not the past.",
+                  "hi": "‘पढ़ता है’ वर्तमान है, भूतकाल नहीं।"
+                },
+                {
+                  "en": "‘पढ़ेगा’ is the future.",
+                  "hi": "‘पढ़ेगा’ भविष्य है।"
+                },
+                "",
+                {
+                  "hi": "यह अभी चल रहा काम है, भूतकाल नहीं।",
+                  "en": "That is happening now, not past."
+                }
+              ]
+            },
+            {
+              "q": {
+                "en": "Which tense is ‘बच्चे खेलेंगे।’?",
+                "hi": "‘बच्चे खेलेंगे।’ किस काल में है?"
+              },
+              "options": [
+                {
+                  "en": "भूत काल ही है",
+                  "hi": "भूत काल ही है"
+                },
+                {
+                  "en": "भविष्य काल है",
+                  "hi": "भविष्य काल है"
+                },
+                {
+                  "en": "वर्तमान काल है",
+                  "hi": "वर्तमान काल है"
+                },
+                {
+                  "hi": "अभी का काल है",
+                  "en": "अभी का काल है"
+                }
+              ],
+              "answer": 1,
+              "why": {
+                "en": "‘खेलेंगे’ आगे का समय बताता है।",
+                "hi": "‘खेलेंगे’ आगे का समय बताता है।"
+              },
+              "wrong": [
+                {
+                  "en": "In the past it would be ‘खेले’.",
+                  "hi": "भूतकाल में ‘खेले’ होता।"
+                },
+                "",
+                {
+                  "en": "In the present it would be ‘खेल रहे हैं’.",
+                  "hi": "वर्तमान में ‘खेल रहे हैं’ होता।"
+                },
+                {
+                  "hi": "‘खेलेंगे’ आगे का समय है।",
+                  "en": "‘खेलेंगे’ is future time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Take one sentence and say it in all three times.",
+            "hi": "एक वाक्य लो और उसे तीनों कालों में बोलो।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c09-hindi-vyakaran-ch02-match",
+      "topic": "6",
+      "template": "match",
+      "title": {
+        "en": "Which class is it?",
+        "hi": "कौन-सा भेद है?"
+      },
+      "minutes": 5,
+      "level": "core",
+      "config": {
+        "style": "lines",
+        "pairs": [
+          {
+            "id": "p1",
+            "left": {
+              "en": "‘मीठा’ in ‘a sweet mango’",
+              "hi": "‘मीठा’ आम में"
+            },
+            "right": {
+              "en": "adjective",
+              "hi": "विशेषण"
+            },
+            "why": {
+              "en": "‘मीठा’ gives the mango's quality, so it is an adjective.",
+              "hi": "‘मीठा’ आम की खासियत बताता है, इसलिए यह विशेषण है।"
+            }
+          },
+          {
+            "id": "p2",
+            "left": {
+              "en": "‘बच्ची’ in ‘the girl laughed’",
+              "hi": "‘बच्ची’ हँसी में"
+            },
+            "right": {
+              "en": "noun",
+              "hi": "संज्ञा"
+            },
+            "why": {
+              "en": "‘बच्ची’ names a person, so it is a noun.",
+              "hi": "‘बच्ची’ एक व्यक्ति का नाम है, इसलिए यह संज्ञा है।"
+            }
+          },
+          {
+            "id": "p3",
+            "left": {
+              "en": "‘वह’ in ‘she ran’",
+              "hi": "‘वह’ दौड़ी में"
+            },
+            "right": {
+              "en": "pronoun",
+              "hi": "सर्वनाम"
+            },
+            "why": {
+              "en": "‘वह’ stands in place of a name, so it is a pronoun.",
+              "hi": "‘वह’ किसी नाम की जगह आता है, इसलिए यह सर्वनाम है।"
+            }
+          },
+          {
+            "id": "p4",
+            "left": {
+              "en": "‘दौड़ी’ in ‘she ran fast’",
+              "hi": "‘दौड़ी’ जल्दी में"
+            },
+            "right": {
+              "en": "verb",
+              "hi": "क्रिया"
+            },
+            "why": {
+              "en": "‘दौड़ी’ tells the action, so it is a verb.",
+              "hi": "‘दौड़ी’ काम बताता है, इसलिए यह क्रिया है।"
+            }
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "do",
+          "target": "left:p1",
+          "expect": "matched:p1",
+          "say": {
+            "en": "Tap ‘मीठा’ and then the class it belongs to.",
+            "hi": "‘मीठा’ छुओ, फिर उसका भेद छुओ।"
+          }
+        },
+        {
+          "kind": "predict",
+          "say": {
+            "en": "Which class will ‘वह’ match?",
+            "hi": "‘वह’ किस भेद से मिलेगा?"
+          },
+          "options": [
+            {
+              "id": "noun",
+              "en": "It is a noun word.",
+              "hi": "यह संज्ञा शब्द है।"
+            },
+            {
+              "id": "pronoun",
+              "en": "It is a pronoun word.",
+              "hi": "यह सर्वनाम शब्द है।"
+            },
+            {
+              "id": "verb",
+              "en": "It is a verb word here.",
+              "hi": "यह क्रिया का शब्द है।"
+            }
+          ],
+          "answer": "pronoun"
+        },
+        {
+          "kind": "do",
+          "target": "left:p3",
+          "expect": "matched:p3",
+          "say": {
+            "en": "Now match ‘वह’ and check your guess.",
+            "hi": "अब ‘वह’ मिलाओ और अपना अनुमान जाँचो।"
+          }
+        },
+        {
+          "kind": "do",
+          "target": "check",
+          "expect": "all-matched",
+          "say": {
+            "en": "Match the rest, then tap Check.",
+            "hi": "बाकी मिलाओ, फिर जाँचो दबाओ।"
+          }
+        },
+        {
+          "kind": "explain",
+          "say": {
+            "en": "The class is the job the word does in that sentence. Read the sentence around the word before you decide, because the same word can take another job elsewhere.",
+            "hi": "भेद वही काम है जो शब्द उस वाक्य में करता है। फ़ैसला करने से पहले आसपास का वाक्य पढ़ो, क्योंकि एक ही शब्द कहीं और दूसरा काम कर सकता है।"
+          }
+        },
+        {
+          "kind": "check",
+          "items": [
+            {
+              "q": {
+                "en": "‘सुंदर’ in ‘सुंदर बगीचा’ is",
+                "hi": "‘सुंदर बगीचा’ में ‘सुंदर’ है"
+              },
+              "options": [
+                {
+                  "hi": "यह क्रिया शब्द है।",
+                  "en": "It is a verb word."
+                },
+                {
+                  "hi": "यह संज्ञा शब्द है।",
+                  "en": "It is a noun word."
+                },
+                {
+                  "hi": "यह सर्वनाम शब्द है।",
+                  "en": "It is a pronoun word."
+                },
+                {
+                  "hi": "यह विशेषण शब्द है।",
+                  "en": "It is an adjective."
+                }
+              ],
+              "answer": 3,
+              "why": {
+                "en": "‘सुंदर’ gives the garden's quality.",
+                "hi": "‘सुंदर’ बगीचे की खासियत बताता है।"
+              },
+              "wrong": [
+                {
+                  "hi": "यहाँ कोई काम नहीं बताया गया।",
+                  "en": "No action is told here."
+                },
+                {
+                  "hi": "यह किसी का नाम नहीं है।",
+                  "en": "It does not name anything."
+                },
+                {
+                  "hi": "यह किसी नाम की जगह नहीं आता।",
+                  "en": "It does not stand for a name."
+                },
+                ""
+              ]
+            },
+            {
+              "q": {
+                "en": "‘लिखा’ in ‘उसने पत्र लिखा’ is",
+                "hi": "‘उसने पत्र लिखा’ में ‘लिखा’ है"
+              },
+              "options": [
+                {
+                  "en": "It is a noun word.",
+                  "hi": "यह संज्ञा शब्द है।"
+                },
+                {
+                  "en": "It is a pronoun word.",
+                  "hi": "यह सर्वनाम शब्द है।"
+                },
+                {
+                  "hi": "यह विशेषण शब्द है।",
+                  "en": "It is an adjective."
+                },
+                {
+                  "en": "It is a verb word.",
+                  "hi": "यह क्रिया शब्द है।"
+                }
+              ],
+              "answer": 3,
+              "why": {
+                "en": "‘लिखा’ काम बताता है।",
+                "hi": "‘लिखा’ काम बताता है।"
+              },
+              "wrong": [
+                {
+                  "en": "‘पत्र’ is the noun, not ‘लिखा’.",
+                  "hi": "‘पत्र’ संज्ञा है, ‘लिखा’ नहीं।"
+                },
+                {
+                  "en": "It does not stand in anyone's place.",
+                  "hi": "यह किसी की जगह नहीं आया।"
+                },
+                {
+                  "hi": "‘लिखा’ किसी की खासियत नहीं बताता।",
+                  "en": "‘लिखा’ does not describe a quality."
+                },
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "say": {
+            "en": "Pick one word from your last sentence and say what job it does.",
+            "hi": "अपने पिछले वाक्य से एक शब्द चुनो और बताओ कि वह क्या काम करता है।"
+          }
+        }
+      ]
+    }
+  ]
+}

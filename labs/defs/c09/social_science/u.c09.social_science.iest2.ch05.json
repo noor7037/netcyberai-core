@@ -43,6 +43,12 @@
    "title": "Protection and risk management",
    "labs": [],
    "why_no_lab": "Best taught by case stories and the reader on insurance; it is about risk and trust, and the idea is well captured in the pillars sorting lab."
+  },
+  {
+   "n": "5.6",
+   "title": "Income tax",
+   "labs": [],
+   "why_no_lab": "Best taught from the book's own slab table and one worked salary; the calculation is paper work, and a lab step would repeat the worked example."
   }
  ],
  "labs": [
@@ -212,18 +218,23 @@
      "options": [
       {
        "id": "pro",
-       "en": "Protection",
-       "hi": "सुरक्षा"
+       "en": "Paying an insurance premium belongs to the protection pillar",
+       "hi": "बीमा का भुगतान जाता है सुरक्षा का स्तंभ"
       },
       {
        "id": "inv",
-       "en": "Investing",
-       "hi": "निवेश"
+       "en": "Paying an insurance premium belongs to the investing pillar here",
+       "hi": "बीमा का भुगतान जाता है निवेश का स्तंभ ही"
       },
       {
        "id": "inc",
-       "en": "Income",
-       "hi": "आय"
+       "en": "Paying an insurance premium belongs to the income pillar",
+       "hi": "बीमा का भुगतान जाता है आय का स्तंभ"
+      },
+      {
+       "id": "sav",
+       "en": "Paying an insurance premium belongs to the saving pillar",
+       "hi": "बीमा का भुगतान जाता है बचत का स्तंभ"
       }
      ],
      "answer": "pro"
@@ -258,37 +269,45 @@
      "items": [
       {
        "q": {
-        "en": "What is a budget?",
-        "hi": "बजट क्या है?"
+        "en": "What is a budget meant to do?",
+        "hi": "बजट का काम क्या है?"
        },
        "options": [
         {
-         "en": "A written plan to balance income and expenses",
-         "hi": "आय और ख़र्च में संतुलन की लिखित योजना"
+         "en": "A budget is a loan that a friend gives to you",
+         "hi": "बजट है दोस्त से लिया गया उधार"
         },
         {
-         "en": "A loan from a friend",
-         "hi": "दोस्त से लिया उधार"
+         "en": "A budget is a plan made before the month starts",
+         "hi": "बजट है महीने से पहले बनी योजना"
         },
         {
-         "en": "A kind of insurance",
-         "hi": "बीमा का एक प्रकार"
+         "en": "A budget is a kind of insurance cover you buy",
+         "hi": "बजट है एक तरह का बीमा का कवर"
+        },
+        {
+         "en": "A budget is a record of the bills you have paid",
+         "hi": "बजट है पुराने बिलों का पूरा हिसाब"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "A budget plans in advance how income will be spent and saved.",
         "hi": "बजट पहले से तय करता है कि आय कैसे ख़र्च और बचत की जाएगी।"
        },
        "wrong": [
+        {
+         "en": "a loan that a friend gives to you",
+         "hi": "दोस्त से लिया गया उधार"
+        },
         "",
         {
-         "en": "A loan is borrowed money, not a plan.",
-         "hi": "उधार लिया हुआ धन है, योजना नहीं।"
+         "en": "a kind of insurance cover you buy",
+         "hi": "एक तरह का बीमा का कवर"
         },
         {
-         "en": "Insurance protects against risk. A budget is a spending plan.",
-         "hi": "बीमा जोखिम से बचाता है। बजट ख़र्च की योजना है।"
+         "en": "a record of the bills you have paid",
+         "hi": "पुराने बिलों का पूरा हिसाब"
         }
        ]
       }
@@ -363,14 +382,24 @@
      },
      "options": [
       {
-       "id": "need",
-       "en": "Cover the need and the saving goal first",
-       "hi": "पहले ज़रूरत और बचत का लक्ष्य पूरा करना"
+       "id": "wants",
+       "en": "With ₹500 for a month, you should buy all the wants first",
+       "hi": "₹500 के महीने में आपको पहले सारी इच्छाएँ"
       },
       {
-       "id": "wants",
-       "en": "Buy all the wants first",
-       "hi": "पहले सारी इच्छाएँ ख़रीदना"
+       "id": "none",
+       "en": "With ₹500 for a month, you should buy nothing at all this month",
+       "hi": "₹500 के महीने में आपको इस महीने कुछ न ख़रीदें"
+      },
+      {
+       "id": "need",
+       "en": "With ₹500 for a month, you should cover the need and save first",
+       "hi": "₹500 के महीने में आपको पहले ज़रूरत और बचत"
+      },
+      {
+       "id": "borrow",
+       "en": "With ₹500 for a month, you should borrow and buy everything",
+       "hi": "₹500 के महीने में आपको उधार लेकर सब ख़रीदें"
       }
      ],
      "answer": "need"
@@ -428,33 +457,41 @@
        },
        "options": [
         {
-         "en": "It goes over budget",
-         "hi": "बजट से बाहर चला जाएगा"
+         "en": "Adding ₹200 of game credits means the plan stays in budget",
+         "hi": "₹200 के गेम क्रेडिट जोड़ने पर योजना बजट में रहती"
         },
         {
-         "en": "It stays within budget",
-         "hi": "बजट के भीतर रहेगा"
+         "en": "Adding ₹200 of game credits means the total becomes smaller",
+         "hi": "₹200 के गेम क्रेडिट जोड़ने पर कुल जोड़ घट जाता"
         },
         {
-         "en": "The total becomes smaller",
-         "hi": "कुल घट जाएगा"
+         "en": "Adding ₹200 of game credits means the saving grows by itself",
+         "hi": "₹200 के गेम क्रेडिट जोड़ने पर बचत अपने आप बढ़ती"
+        },
+        {
+         "en": "Adding ₹200 of game credits means the plan goes over budget",
+         "hi": "₹200 के गेम क्रेडिट जोड़ने पर बजट से बाहर जाती"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "₹470 + ₹200 = ₹670, which is more than ₹500.",
         "hi": "₹470 + ₹200 = ₹670, जो ₹500 से अधिक है।"
        },
        "wrong": [
-        "",
         {
-         "en": "The total would be ₹670, above the limit.",
-         "hi": "कुल ₹670 होगा, जो सीमा से ऊपर है।"
+         "en": "the plan stays in budget",
+         "hi": "योजना बजट में रहती"
         },
         {
-         "en": "Adding costs can only raise the total.",
-         "hi": "ख़र्च जोड़ने से कुल केवल बढ़ता है।"
-        }
+         "en": "the total becomes smaller",
+         "hi": "कुल जोड़ घट जाता"
+        },
+        {
+         "en": "the saving grows by itself",
+         "hi": "बचत अपने आप बढ़ती"
+        },
+        ""
        ]
       }
      ]
@@ -494,18 +531,23 @@
      "options": [
       {
        "id": "160",
-       "en": "₹160",
-       "hi": "160 रुपये"
+       "en": "At 8% for one year on ₹2,000 you get one hundred sixty rupees",
+       "hi": "₹2,000 पर 8% से एक साल में मिलते हैं एक सौ साठ रुपये"
       },
       {
        "id": "80",
-       "en": "₹80",
-       "hi": "80 रुपये"
+       "en": "At 8% for one year on ₹2,000 you get eighty rupees and no more",
+       "hi": "₹2,000 पर 8% से एक साल में मिलते हैं सिर्फ़ अस्सी रुपये"
       },
       {
        "id": "800",
-       "en": "₹800",
-       "hi": "800 रुपये"
+       "en": "At 8% for one year on ₹2,000 you get eight hundred rupees",
+       "hi": "₹2,000 पर 8% से एक साल में मिलते हैं आठ सौ रुपये"
+      },
+      {
+       "id": "16",
+       "en": "At 8% for one year on ₹2,000 you get sixteen rupees only",
+       "hi": "₹2,000 पर 8% से एक साल में मिलते हैं सिर्फ़ सोलह रुपये"
       }
      ],
      "answer": "160"
@@ -531,8 +573,8 @@
     {
      "kind": "explain",
      "say": {
-      "en": "Interest is the reward for keeping money in a scheme. In simple interest, you earn the same amount every year: interest = principal × rate × years ÷ 100. ₹2,000 at 8% gives ₹160 each year. Money kept at home earns nothing, and rising prices (inflation) reduce what it can buy.",
-      "hi": "ब्याज किसी योजना में पैसा रखने का इनाम है। साधारण ब्याज में हर साल बराबर राशि मिलती है: ब्याज = मूलधन × दर × वर्ष ÷ 100। 8% पर ₹2,000 हर साल ₹160 देता है। घर में रखे पैसे पर कुछ नहीं मिलता, और बढ़ती कीमतें (मुद्रास्फीति) उसकी ख़रीद-क्षमता घटाती हैं।"
+      "en": "Interest is the reward for keeping money in a scheme. With this kind of interest, you earn the same amount every year: interest = principal × rate × years ÷ 100. ₹2,000 at 8% gives ₹160 each year. Money kept at home earns nothing, and rising prices (inflation) reduce what it can buy.",
+      "hi": "ब्याज किसी योजना में पैसा रखने का इनाम है। इस तरह के ब्याज में हर साल बराबर राशि मिलती है: ब्याज = मूलधन × दर × वर्ष ÷ 100। 8% पर ₹2,000 हर साल ₹160 देता है। घर में रखे पैसे पर कुछ नहीं मिलता, और बढ़ती कीमतें (मुद्रास्फीति) उसकी ख़रीद-क्षमता घटाती हैं।"
      }
     },
     {
@@ -540,37 +582,45 @@
      "items": [
       {
        "q": {
-        "en": "What is the simple interest on ₹1,000 at 10% for 2 years?",
-        "hi": "₹1,000 पर 10% की दर से 2 वर्ष का साधारण ब्याज कितना है?"
+        "en": "What is the interest on ₹1,000 at 10% for 2 years?",
+        "hi": "₹1,000 पर 10% की दर से 2 वर्ष का ब्याज कितना है?"
        },
        "options": [
         {
-         "en": "₹200",
-         "hi": "200 रुपये"
+         "en": "Interest on ₹1,000 at 10% for two years is one hundred rupees",
+         "hi": "₹1,000 पर 10% से दो साल का ब्याज है एक सौ रुपये"
         },
         {
-         "en": "₹100",
-         "hi": "100 रुपये"
+         "en": "Interest on ₹1,000 at 10% for two years is two hundred rupees",
+         "hi": "₹1,000 पर 10% से दो साल का ब्याज है दो सौ रुपये"
         },
         {
-         "en": "₹2,000",
-         "hi": "2,000 रुपये"
+         "en": "Interest on ₹1,000 at 10% for two years is two thousand rupees",
+         "hi": "₹1,000 पर 10% से दो साल का ब्याज है दो हज़ार रुपये"
+        },
+        {
+         "en": "Interest on ₹1,000 at 10% for two years is twenty rupees only",
+         "hi": "₹1,000 पर 10% से दो साल का ब्याज है सिर्फ़ बीस रुपये"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "1,000 × 10 × 2 ÷ 100 = ₹200.",
         "hi": "1,000 × 10 × 2 ÷ 100 = ₹200।"
        },
        "wrong": [
+        {
+         "en": "one hundred rupees",
+         "hi": "एक सौ रुपये"
+        },
         "",
         {
-         "en": "₹100 is the interest for only one year.",
-         "hi": "₹100 केवल एक वर्ष का ब्याज है।"
+         "en": "two thousand rupees",
+         "hi": "दो हज़ार रुपये"
         },
         {
-         "en": "₹2,000 would be the total if the rate were 100% a year.",
-         "hi": "₹2,000 तब होता जब दर प्रति वर्ष 100% होती।"
+         "en": "twenty rupees only",
+         "hi": "सिर्फ़ बीस रुपये"
         }
        ]
       }
@@ -610,14 +660,24 @@
      },
      "options": [
       {
-       "id": "more",
-       "en": "Much more than ₹3,000",
-       "hi": "₹3,000 से बहुत अधिक"
+       "id": "less",
+       "en": "With interest added back for 30 years, ₹1,000 becomes less than three thousand rupees",
+       "hi": "30 साल ब्याज जोड़ते हुए ₹1,000 बनते हैं तीन हज़ार रुपये से कम"
       },
       {
-       "id": "less",
-       "en": "Less than ₹3,000",
-       "hi": "₹3,000 से कम"
+       "id": "same",
+       "en": "With interest added back for 30 years, ₹1,000 becomes exactly three thousand",
+       "hi": "30 साल ब्याज जोड़ते हुए ₹1,000 बनते हैं ठीक तीन हज़ार"
+      },
+      {
+       "id": "more",
+       "en": "With interest added back for 30 years, ₹1,000 becomes much more than three thousand",
+       "hi": "30 साल ब्याज जोड़ते हुए ₹1,000 बनते हैं तीन हज़ार से ज़्यादा"
+      },
+      {
+       "id": "four",
+       "en": "With interest added back for 30 years, ₹1,000 becomes about four thousand only",
+       "hi": "30 साल ब्याज जोड़ते हुए ₹1,000 बनते हैं लगभग चार हज़ार ही"
       }
      ],
      "answer": "more"
@@ -648,33 +708,41 @@
        },
        "options": [
         {
-         "en": "The early starter, because interest compounds for longer",
-         "hi": "पहले शुरू करने वाले के पास, क्योंकि ब्याज पर ब्याज अधिक समय तक मिला"
+         "en": "With the same yearly saving, more ends up with the late starter, by far",
+         "hi": "उतनी ही सालाना बचत पर ज़्यादा मिलता है देर से शुरू करने वाले के पास"
         },
         {
-         "en": "The late starter",
-         "hi": "देर से शुरू करने वाले के पास"
+         "en": "With the same yearly saving, more ends up with both of them equally well",
+         "hi": "उतनी ही सालाना बचत पर ज़्यादा मिलता है दोनों के पास बराबर"
         },
         {
-         "en": "Both have the same",
-         "hi": "दोनों के पास बराबर"
+         "en": "With the same yearly saving, more ends up with neither of them here",
+         "hi": "उतनी ही सालाना बचत पर ज़्यादा मिलता है किसी के पास नहीं"
+        },
+        {
+         "en": "With the same yearly saving, more ends up with the early starter, by far",
+         "hi": "उतनी ही सालाना बचत पर ज़्यादा मिलता है पहले शुरू करने वाले के पास"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "More years of compounding multiply the growth, so starting early gives more.",
         "hi": "अधिक वर्षों की चक्रवृद्धि वृद्धि को कई गुना करती है, इसलिए जल्दी शुरू करने से अधिक मिलता है।"
        },
        "wrong": [
-        "",
         {
-         "en": "The late starter has had ten fewer years of growth.",
-         "hi": "देर से शुरू करने वाले के पास दस साल कम वृद्धि हुई है।"
+         "en": "the late starter, by far",
+         "hi": "देर से शुरू करने वाले के पास"
         },
         {
-         "en": "They are not the same: time is a big part of compounding.",
-         "hi": "वे बराबर नहीं हैं: चक्रवृद्धि में समय बड़ा कारक है।"
-        }
+         "en": "both of them equally",
+         "hi": "दोनों के पास बराबर"
+        },
+        {
+         "en": "neither of them at all",
+         "hi": "किसी के पास भी नहीं"
+        },
+        ""
        ]
       }
      ]
@@ -683,7 +751,7 @@
      "kind": "explore",
      "say": {
       "en": "Compare with the simple-interest lab. For the same money, rate and years, which gives more after 30 years?",
-      "hi": "साधारण ब्याज वाले लैब से तुलना करो। एक ही धन, दर और वर्षों के लिए, 30 साल बाद कौन-सा अधिक देता है?"
+      "hi": "ब्याज वाले लैब से तुलना करो। एक ही धन, दर और वर्षों के लिए, 30 साल बाद कौन-सा अधिक देता है?"
      }
     }
    ]
@@ -803,18 +871,23 @@
      "options": [
       {
        "id": "fall",
-       "en": "It falls",
-       "hi": "घटती है"
+       "en": "With prices up 6% and the notes in a piggy bank, what it buys falls",
+       "hi": "भाव 6% बढ़ने और नोट गुल्लक में रहने पर उसकी ख़रीद घटती जाती"
       },
       {
        "id": "rise",
-       "en": "It rises",
-       "hi": "बढ़ती है"
+       "en": "With prices up 6% and the notes in a piggy bank, what it buys rises",
+       "hi": "भाव 6% बढ़ने और नोट गुल्लक में रहने पर उसकी ख़रीद बढ़ती"
       },
       {
        "id": "same",
-       "en": "It stays the same",
-       "hi": "वही रहती है"
+       "en": "With prices up 6% and the notes in a piggy bank, what it buys stays",
+       "hi": "भाव 6% बढ़ने और नोट गुल्लक में रहने पर उसकी ख़रीद वही रहती"
+      },
+      {
+       "id": "double",
+       "en": "With prices up 6% and the notes in a piggy bank, what it buys doubles",
+       "hi": "भाव 6% बढ़ने और नोट गुल्लक में रहने पर उसकी ख़रीद दुगनी होती"
       }
      ],
      "answer": "fall"
@@ -863,32 +936,40 @@
        },
        "options": [
         {
-         "en": "It earns nothing and loses buying power when prices rise",
-         "hi": "उस पर कुछ नहीं मिलता और कीमतें बढ़ने पर ख़रीद-क्षमता घटती है"
+         "en": "Keeping money at home is unwise because it is against the law to keep it",
+         "hi": "घर पर पैसा रखना ठीक नहीं क्योंकि उसे रखना क़ानून के ख़िलाफ़"
         },
         {
-         "en": "It is illegal",
-         "hi": "यह अवैध है"
+         "en": "Keeping money at home is unwise because it earns nothing and loses value",
+         "hi": "घर पर पैसा रखना ठीक नहीं क्योंकि कुछ नहीं मिलता, क़ीमत घटती"
         },
         {
-         "en": "Cash disappears at night",
-         "hi": "नकदी रात में ग़ायब हो जाती है"
+         "en": "Keeping money at home is unwise because it disappears in the night",
+         "hi": "घर पर पैसा रखना ठीक नहीं क्योंकि वह रात में ग़ायब होता"
+        },
+        {
+         "en": "Keeping money at home is unwise because the notes wear out quickly",
+         "hi": "घर पर पैसा रखना ठीक नहीं क्योंकि नोट जल्दी घिस जाते"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Savings put to work can earn returns that keep up with rising prices.",
         "hi": "काम में लगी बचत ऐसा लाभ कमा सकती है जो बढ़ती कीमतों के साथ चल सके।"
        },
        "wrong": [
+        {
+         "en": "it is against the law to keep it",
+         "hi": "उसे रखना क़ानून के ख़िलाफ़"
+        },
         "",
         {
-         "en": "It is not illegal. It is just less effective.",
-         "hi": "यह अवैध नहीं, बस कम प्रभावी है।"
+         "en": "it disappears in the night",
+         "hi": "वह रात में ग़ायब होता"
         },
         {
-         "en": "The risk is not theft but loss of value over time.",
-         "hi": "जोखिम चोरी का नहीं, समय के साथ मूल्य घटने का है।"
+         "en": "the notes wear out quickly",
+         "hi": "नोट जल्दी घिस जाते"
         }
        ]
       }
@@ -899,6 +980,269 @@
      "say": {
       "en": "Explain to a family member in your own words what inflation means with an example from the market.",
       "hi": "बाज़ार के किसी उदाहरण से परिवार के किसी सदस्य को अपने शब्दों में समझाओ कि मुद्रास्फीति क्या है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09-social_science-iest2-ch05-tax-slabs",
+   "topic": "5.6",
+   "template": "sort",
+   "title": {
+    "en": "Which slab does the income reach?",
+    "hi": "आय किस स्लैब तक पहुँचती है?"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "nil",
+      "label": {
+       "en": "Nil (up to ₹4,00,000)",
+       "hi": "कुछ नहीं (₹4,00,000 तक)"
+      }
+     },
+     {
+      "id": "five",
+      "label": {
+       "en": "Top slab 5%",
+       "hi": "सबसे ऊँचा स्लैब 5%"
+      }
+     },
+     {
+      "id": "ten",
+      "label": {
+       "en": "Top slab 10%",
+       "hi": "सबसे ऊँचा स्लैब 10%"
+      }
+     },
+     {
+      "id": "fifteen",
+      "label": {
+       "en": "Top slab 15%",
+       "hi": "सबसे ऊँचा स्लैब 15%"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "c320",
+      "bin": "nil",
+      "text": {
+       "en": "Taxable income ₹3,20,000",
+       "hi": "कर योग्य आय ₹3,20,000"
+      },
+      "why": {
+       "en": "The whole of it sits in the first slab, which is taxed at nothing.",
+       "hi": "यह पूरी पहले स्लैब में है, जिस पर कुछ नहीं लगता।"
+      }
+     },
+     {
+      "id": "c400",
+      "bin": "nil",
+      "text": {
+       "en": "Taxable income ₹4,00,000",
+       "hi": "कर योग्य आय ₹4,00,000"
+      },
+      "why": {
+       "en": "Exactly at the limit, so it is still taxed at nothing.",
+       "hi": "ठीक सीमा पर, इसलिए अभी भी कुछ नहीं लगता।"
+      }
+     },
+     {
+      "id": "c500",
+      "bin": "five",
+      "text": {
+       "en": "Taxable income ₹5,00,000",
+       "hi": "कर योग्य आय ₹5,00,000"
+      },
+      "why": {
+       "en": "₹1,00,000 of it is above ₹4,00,000, and that part is charged at 5%.",
+       "hi": "इसमें ₹1,00,000, ₹4,00,000 से ऊपर है, और उस हिस्से पर 5% लगता है।"
+      }
+     },
+     {
+      "id": "c750",
+      "bin": "five",
+      "text": {
+       "en": "Taxable income ₹7,50,000",
+       "hi": "कर योग्य आय ₹7,50,000"
+      },
+      "why": {
+       "en": "It stops below ₹8,00,000, so 5% is the highest slab it reaches.",
+       "hi": "यह ₹8,00,000 से नीचे रुकती है, इसलिए 5% ही सबसे ऊँचा स्लैब है।"
+      }
+     },
+     {
+      "id": "c900",
+      "bin": "ten",
+      "text": {
+       "en": "Taxable income ₹9,00,000",
+       "hi": "कर योग्य आय ₹9,00,000"
+      },
+      "why": {
+       "en": "₹1,00,000 of it is above ₹8,00,000, so the 10% slab is reached.",
+       "hi": "इसमें ₹1,00,000, ₹8,00,000 से ऊपर है, इसलिए 10% स्लैब लगता है।"
+      }
+     },
+     {
+      "id": "c1100",
+      "bin": "ten",
+      "text": {
+       "en": "Taxable income ₹11,00,000",
+       "hi": "कर योग्य आय ₹11,00,000"
+      },
+      "why": {
+       "en": "It stops below ₹12,00,000, so 10% is the highest slab it reaches.",
+       "hi": "यह ₹12,00,000 से नीचे रुकती है, इसलिए 10% ही सबसे ऊँचा स्लैब है।"
+      }
+     },
+     {
+      "id": "c1300",
+      "bin": "fifteen",
+      "text": {
+       "en": "Taxable income ₹13,00,000",
+       "hi": "कर योग्य आय ₹13,00,000"
+      },
+      "why": {
+       "en": "₹1,00,000 of it is above ₹12,00,000, so the 15% slab is reached.",
+       "hi": "इसमें ₹1,00,000, ₹12,00,000 से ऊपर है, इसलिए 15% स्लैब लगता है।"
+      }
+     },
+     {
+      "id": "c1500",
+      "bin": "fifteen",
+      "text": {
+       "en": "Taxable income ₹15,00,000",
+       "hi": "कर योग्य आय ₹15,00,000"
+      },
+      "why": {
+       "en": "It stops below ₹16,00,000, so 15% is the highest slab it reaches.",
+       "hi": "यह ₹16,00,000 से नीचे रुकती है, इसलिए 15% ही सबसे ऊँचा स्लैब है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "card:c320",
+     "expect": "placed:c320",
+     "say": {
+      "en": "Pick '₹3,20,000' and place it under the slab it reaches.",
+      "hi": "'₹3,20,000' उठाओ और उस स्लैब में रखो जहाँ तक वह पहुँचती है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Taxable income ₹9,00,000: which slab does it reach?",
+      "hi": "कर योग्य आय ₹9,00,000: कौन सा स्लैब लगता है?"
+     },
+     "answer": "ten",
+     "options": [
+      {
+       "id": "five",
+       "en": "It reaches the 5% slab, and the whole of it pays at 5%",
+       "hi": "यह 5% स्लैब तक पहुँचती है, और पूरी आय पर 5% लगता है"
+      },
+      {
+       "id": "nil",
+       "en": "It reaches no slab at all, because ₹9,00,000 is exempt",
+       "hi": "कोई स्लैब नहीं लगता, क्योंकि ₹9,00,000 छूट में आती है"
+      },
+      {
+       "id": "ten",
+       "en": "It reaches the 10% slab, and only the top part pays it",
+       "hi": "यह 10% स्लैब तक पहुँचती है, सिर्फ़ ऊपर का हिस्सा देता"
+      },
+      {
+       "id": "fifteen",
+       "en": "It reaches the 15% slab, and the whole of it pays at 15%",
+       "hi": "यह 15% स्लैब तक पहुँचती है, और पूरी आय पर 15% लगता है"
+      }
+     ]
+    },
+    {
+     "kind": "do",
+     "target": "card:c900",
+     "expect": "placed:c900",
+     "say": {
+      "en": "Now place '₹9,00,000' where it belongs.",
+      "hi": "अब '₹9,00,000' को उसकी जगह रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "check",
+     "expect": "sorted",
+     "say": {
+      "en": "Place all eight cards, then press Check.",
+      "hi": "आठों कार्ड रखो, फिर जाँचो दबाओ।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A slab is a range of income, and each range is charged at its own rate on its own part. ₹9,00,000 does not pay 10% of the whole; the first ₹4,00,000 pay nothing, the next ₹4,00,000 pay 5%, and only the last ₹1,00,000 pays 10%.",
+      "hi": "स्लैब आय की एक पट्टी है, और हर पट्टी पर उसकी अपनी दर सिर्फ़ उसी हिस्से पर लगती है। ₹9,00,000 पर पूरे का 10% नहीं लगता; पहले ₹4,00,000 पर कुछ नहीं, अगले ₹4,00,000 पर 5%, और सिर्फ़ आख़िरी ₹1,00,000 पर 10% लगता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "A person's taxable income is ₹9,00,000. How is the tax worked out?",
+        "hi": "किसी की कर योग्य आय ₹9,00,000 है। कर कैसे निकलता है?"
+       },
+       "options": [
+        {
+         "en": "the top rate is charged on the whole sum",
+         "hi": "पूरी आय पर सबसे ऊँची दर लगती है"
+        },
+        {
+         "en": "the first slab rate is charged on everything",
+         "hi": "पहले स्लैब की दर सब पर लगती है।"
+        },
+        {
+         "en": "the whole income is exempt, so nothing is paid",
+         "hi": "पूरी आय छूट में है, कुछ नहीं लगता"
+        },
+        {
+         "en": "each slab is charged only on its own part",
+         "hi": "हर स्लैब सिर्फ़ अपने हिस्से पर है"
+        }
+       ],
+       "answer": 3,
+       "why": {
+        "en": "Only the ₹1,00,000 above ₹8,00,000 is charged at 10%; the rest sits in lower slabs.",
+        "hi": "सिर्फ़ ₹8,00,000 से ऊपर के ₹1,00,000 पर 10% लगता है; बाक़ी नीचे के स्लैब में है।"
+       },
+       "wrong": [
+        {
+         "en": "the top rate is charged on the whole sum",
+         "hi": "पूरी आय पर सबसे ऊँची दर लगती है"
+        },
+        {
+         "en": "the first slab rate is charged on everything",
+         "hi": "पहले स्लैब की दर सब पर लगती है"
+        },
+        {
+         "en": "the whole income is exempt, so nothing is paid",
+         "hi": "पूरी आय छूट में है, कुछ नहीं लगता"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Ask at home what a salary slip shows and where the tax is taken out. Write one line on what the family gets back for it.",
+      "hi": "घर पर पूछो कि वेतन की पर्ची क्या दिखाती है और कर कहाँ से कटता है। एक पंक्ति लिखो कि बदले में परिवार को क्या मिलता है।"
      }
     }
    ]

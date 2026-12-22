@@ -1,0 +1,6094 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh1.ch02",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh1",
+ "number": 2,
+ "title": {
+  "en": "Introduction to Linear Polynomials",
+  "hi": "रैखिक बहुपदों का परिचय"
+ },
+ "big_idea": {
+  "en": "A linear polynomial ax + b with a not zero is a rule that scales and shifts, so a pattern with a fixed step, a table with a fixed difference and a straight-line graph are one object seen three ways.",
+  "hi": "रैखिक बहुपद ax + b, जहाँ a शून्य नहीं, वह नियम है जो गुणा और खिसकाव करता है, इसलिए तय कदम वाला पैटर्न, तय अंतर वाली तालिका और सीधी रेखा वाला ग्राफ़ एक ही चीज़ के तीन रूप हैं।"
+ },
+ "outcomes": [
+  {
+   "en": "Say what makes a polynomial linear.",
+   "hi": "बताना कि बहुपद रैखिक क्या बनाता है।"
+  },
+  {
+   "en": "Find the value of a linear polynomial.",
+   "hi": "रैखिक बहुपद का मान निकालना।"
+  },
+  {
+   "en": "Read a rule off a pattern or a table.",
+   "hi": "पैटर्न या तालिका से नियम पढ़ना।"
+  },
+  {
+   "en": "Tell growth from decay and read a straight-line graph.",
+   "hi": "वृद्धि और क्षय पहचानना और सीधी रेखा का ग्राफ़ पढ़ना।"
+  }
+ ],
+ "minutes": 130,
+ "hook": {
+  "scene": {
+   "en": "A taxi charges 30 rupees to start and 15 rupees for every kilometre.",
+   "hi": "टैक्सी 30 रुपये शुरू में और हर किलोमीटर के 15 रुपये लेती है।"
+  },
+  "question": {
+   "en": "Why does one straight line answer every fare the taxi can charge?",
+   "hi": "एक सीधी रेखा टैक्सी के हर किराए का उत्तर क्यों देती है?"
+  },
+  "answered_in": "t06"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "title": {
+    "en": "Terms, coefficients and letter-numbers",
+    "hi": "पद, गुणांक और अक्षर-संख्याएँ"
+   },
+   "short": {
+    "en": "An expression is a sum of terms; each term is a coefficient multiplying a letter-number, or a bare number, and a letter-number lets one expression cover every unknown count.",
+    "hi": "व्यंजक पदों का योग है; हर पद गुणांक गुणा अक्षर-संख्या है, या अकेली संख्या, और अक्षर-संख्या से एक व्यंजक हर अनजान गिनती को ढक लेता है।"
+   },
+   "minutes": 12,
+   "outcomes": [
+    {
+     "en": "Pick out terms, coefficients and the constant term.|पद, गुणांक और अचर पद छाँटना।",
+     "hi": "Say why a letter-number is used.|बताना कि अक्षर-संख्या क्यों लगती है।"
+    }
+   ],
+   "ncert": [
+    "2.1"
+   ],
+   "terms": [
+    {
+     "en": "term",
+     "hi": "पद",
+     "gloss": {
+      "en": "one part of an expression, joined by plus or minus",
+      "hi": "व्यंजक का एक भाग, जोड़ या घटाव से जुड़ा"
+     }
+    },
+    {
+     "en": "coefficient",
+     "hi": "गुणांक",
+     "gloss": {
+      "en": "the number multiplying a letter-number",
+      "hi": "अक्षर-संख्या से गुणा करने वाली संख्या"
+     }
+    },
+    {
+     "en": "letter-number",
+     "hi": "अक्षर-संख्या",
+     "gloss": {
+      "en": "a letter that stands for a number we do not yet know",
+      "hi": "अक्षर जो अनजान संख्या का रूप है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A pencil costs 5 rupees. What do 4 pencils cost?",
+       "hi": "एक पेंसिल 5 रुपये की है। 4 पेंसिल कितने की होंगी?"
+      },
+      "options": [
+       {
+        "en": "54",
+        "hi": "54"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is a different product.",
+        "hi": "वह दूसरा गुणनफल है।"
+       },
+       {
+        "en": "Right: four times five is twenty.",
+        "hi": "सही: चार गुणा पाँच बीस।"
+       },
+       {
+        "en": "That adds five and four.",
+        "hi": "यह पाँच और चार जोड़ता है।"
+       },
+       {
+        "en": "That puts the digits the other way.",
+        "hi": "यह अंक उलट देता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-r"
+     },
+     "from": {
+      "en": "Class 7 simple expressions",
+      "hi": "Class 7 के व्यंजक"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper sells boxes of pens and boxes of pencils. He does not know how many boxes a school will buy, so he writes x for the boxes and works out the bill in one line.",
+      "hi": "दुकानदार कलम और पेंसिल के डिब्बे बेचता है। उसे पता नहीं स्कूल कितने डिब्बे लेगा, इसलिए वह डिब्बों के लिए x लिखकर एक पंक्ति में बिल निकाल लेता है। वह पंक्ति कैसी दिखती है?"
+     },
+     "question": {
+      "en": "What does that line look like?",
+      "hi": "दुकानदार कलम और पेंसिल के डिब्बे बेचता है। उसे पता नहीं स्कूल कितने डिब्बे लेगा, इसलिए वह डिब्बों के लिए x लिखकर एक पंक्ति में बिल निकाल लेता है। वह पंक्ति कैसी दिखती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Terms, coefficients and letter-numbers",
+      "hi": "पद, गुणांक और अक्षर-संख्याएँ"
+     },
+     "plain": {
+      "en": "An expression is built from terms, and each term joins a coefficient to a letter-number or stands alone as a number. Writing x for an unknown count lets one line cover every bill the shop might make.",
+      "hi": "व्यंजक पदों से बनता है, और हर पद किसी गुणांक को अक्षर-संख्या से जोड़ता है या अकेली संख्या होता है। अनजान गिनती के लिए x लिखने से एक पंक्ति दुकान के हर बिल को ढक लेती है।"
+     },
+     "body": [
+      {
+       "en": "In 4x + 5y + 3 the terms are 4x, 5y and 3.",
+       "hi": "4x + 5y + 3 में पद 4x, 5y और 3 हैं।"
+      },
+      {
+       "en": "A coefficient sits in front of its letter-number and multiplies it.",
+       "hi": "गुणांक अपनी अक्षर-संख्या के आगे बैठकर उसे गुणा करता है।"
+      },
+      {
+       "en": "A term with no letter-number is a constant term.",
+       "hi": "जिस पद में अक्षर-संख्या नहीं, वह अचर पद है।"
+      },
+      {
+       "en": "The same expression answers every count you put in place of x.",
+       "hi": "x की जगह जो भी गिनती रखो, वही व्यंजक उत्तर देता है।"
+      }
+     ],
+     "board": {
+      "en": "One expression with letter-numbers stands in for every bill at once.",
+      "hi": "अक्षर-संख्याओं वाला एक व्यंजक हर बिल की जगह एक साथ खड़ा रहता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "One expression built from a shop",
+      "hi": "दुकान से बना एक व्यंजक"
+     },
+     "svg": "<svg viewBox=\"0 0 360 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"264\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"60\" width=\"120\" height=\"88\" rx=\"1.8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"red\" x=\"100\" y=\"86\" font-size=\"12\" font-weight=\"700\" fill=\"#0369A1\" text-anchor=\"middle\"></text><text data-t=\"xr\" x=\"100\" y=\"128\" font-size=\"12\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"200\" y=\"60\" width=\"120\" height=\"88\" rx=\"1.8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"blue\" x=\"260\" y=\"86\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"yb\" x=\"260\" y=\"128\" font-size=\"12\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"172\" width=\"280\" height=\"44\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#E8702A\" stroke-width=\"10\"/><text data-t=\"sum\" x=\"180\" y=\"190\" font-size=\"15\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"words\" x=\"180\" y=\"208\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"240\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note2\" x=\"180\" y=\"258\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Boxes of pens and pencils",
+       "hi": "कलम और पेंसिल के डिब्बे"
+      },
+      "red": {
+       "en": "red box: 4 pens",
+       "hi": "लाल डिब्बा: 4 कलम"
+      },
+      "xr": {
+       "en": "x boxes: 4x pens",
+       "hi": "x डिब्बे 4x कलम"
+      },
+      "blue": {
+       "en": "blue: 5 pencils",
+       "hi": "नीला डिब्बा: 5 पेंसिल"
+      },
+      "yb": {
+       "en": "y boxes: 5y",
+       "hi": "y डिब्बे 5y पेंसिल"
+      },
+      "sum": {
+       "en": "4x + 5y + 3",
+       "hi": "4x + 5y + 3"
+      },
+      "words": {
+       "en": "three terms: 4x, 5y and 3",
+       "hi": "तीन पद: 4x, 5y और 3"
+      },
+      "note": {
+       "en": "the numbers 4 and 5 are coefficients",
+       "hi": "संख्याएँ 4 और 5 गुणांक हैं"
+      },
+      "note2": {
+       "en": "x and y are letter-numbers",
+       "hi": "x और y अक्षर-संख्याएँ हैं"
+      }
+     },
+     "caption": {
+      "en": "Two boxes drawn side by side, a red one holding four pens and a blue one holding five pencils, with the expression four x plus five y plus three written below.",
+      "hi": "दो डिब्बे साथ-साथ, लाल में चार कलम और नीले में पाँच पेंसिल, नीचे चार x जोड़ पाँच y जोड़ तीन लिखा है।"
+     },
+     "alt": {
+      "en": "A red box labelled four pens and a blue box labelled five pencils, a note that x red boxes give four x pens and y blue boxes give five y pencils, then the expression four x plus five y plus three in a band, with notes that the three parts are terms, that four and five are coefficients and that x and y are letter-numbers.",
+      "hi": "लाल डिब्बा चार कलम और नीला डिब्बा पाँच पेंसिल, बात कि x लाल डिब्बों से चार x कलम और y नीले डिब्बों से पाँच y पेंसिल, फिर पट्टी में चार x जोड़ पाँच y जोड़ तीन, और नीचे बात कि तीन भाग पद हैं, चार और पाँच गुणांक हैं, और x और y अक्षर-संख्याएँ हैं।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-terms",
+     "before": {
+      "en": "Pick out the terms, the coefficients and the constant from each expression.",
+      "hi": "हर व्यंजक से पद, गुणांक और अचर पद छाँटो।"
+     },
+     "after": {
+      "en": "Every term was either a coefficient times a letter-number or a bare number.",
+      "hi": "हर पद या तो गुणांक गुणा अक्षर-संख्या था या अकेली संख्या।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A red box holds 4 pens. How many pens are in 6 boxes?",
+      "hi": "लाल डिब्बे में 4 कलम हैं। 6 डिब्बों में कितनी कलम हैं?"
+     },
+     "steps": [
+      {
+       "en": "Each box gives 4 pens.",
+       "hi": "हर डिब्बा 4 कलम देता है।"
+      },
+      {
+       "en": "Six boxes give six times four.",
+       "hi": "छह डिब्बे छह गुणा चार देते हैं।"
+      },
+      {
+       "en": "Six times four is twenty-four.",
+       "hi": "छह गुणा चार चौबीस।"
+      }
+     ],
+     "answer": {
+      "en": "Six boxes hold twenty-four pens.",
+      "hi": "छह डिब्बों में चौबीस कलम हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A blue box holds 5 pencils. How many pencils are in 7 boxes?",
+       "hi": "नीले डिब्बे में 5 पेंसिल हैं। 7 डिब्बों में कितनी पेंसिल हैं?"
+      },
+      "shown": [
+       {
+        "en": "Multiply the boxes by five.",
+        "hi": "डिब्बों को पाँच से गुणा करो।"
+       },
+       {
+        "en": "Seven times five.",
+        "hi": "सात गुणा पाँच।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A blue box holds 5 pencils. How many in 7 boxes?",
+        "hi": "नीले डिब्बे में 5 पेंसिल हैं। 7 डिब्बों में कितनी?"
+       },
+       "options": [
+        {
+         "en": "12",
+         "hi": "12"
+        },
+        {
+         "en": "30",
+         "hi": "30"
+        },
+        {
+         "en": "40",
+         "hi": "40"
+        },
+        {
+         "en": "35",
+         "hi": "35"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That adds five and seven.",
+         "hi": "यह पाँच और सात जोड़ता है।"
+        },
+        {
+         "en": "That is six boxes.",
+         "hi": "वह छह डिब्बे हैं।"
+        },
+        {
+         "en": "That is eight boxes.",
+         "hi": "वह आठ डिब्बे हैं।"
+        },
+        {
+         "en": "Right: seven times five is thirty-five.",
+         "hi": "सही: सात गुणा पाँच पैंतीस।"
+        }
+       ],
+       "comp": false,
+       "id": "t01-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A red box holds 4 pens. How many in 9 boxes?",
+       "hi": "लाल डिब्बे में 4 कलम हैं। 9 डिब्बों में कितनी?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "40",
+        "hi": "40"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: nine times four is thirty-six.",
+        "hi": "सही: नौ गुणा चार छत्तीस।"
+       },
+       {
+        "en": "That adds four and nine.",
+        "hi": "यह चार और नौ जोड़ता है।"
+       },
+       {
+        "en": "That is eight boxes.",
+        "hi": "वह आठ डिब्बे हैं।"
+       },
+       {
+        "en": "That is ten boxes.",
+        "hi": "वह दस डिब्बे हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-g"
+     },
+     "hint": {
+      "en": "Multiply the number of boxes by the pens in one box.",
+      "hi": "डिब्बों की संख्या को एक डिब्बे के कलमों से गुणा करो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "In 4x + 3, the coefficient of x is 4 and 3 is a term.",
+      "hi": "4x + 3 में x का गुणांक 4 है और 3 एक पद है।"
+     },
+     "right": {
+      "en": "In 4x + 3, the coefficient of x is 4 and the constant term is 3.",
+      "hi": "4x + 3 में x का गुणांक 4 है और अचर पद 3 है।"
+     },
+     "why": {
+      "en": "A coefficient belongs to its own term only; it is not shared with the others.",
+      "hi": "गुणांक सिर्फ़ अपने पद का है; वह बाक़ी पदों का नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An expression is a sum of terms, and each term carries its own coefficient.",
+       "hi": "व्यंजक पदों का योग है, और हर पद अपना गुणांक रखता है।"
+      },
+      {
+       "en": "A letter-number stands for a count we do not know yet.",
+       "hi": "अक्षर-संख्या उस गिनती की जगह है जो अभी ज्ञात नहीं।"
+      },
+      {
+       "en": "The constant term has no letter-number.",
+       "hi": "अचर पद में कोई अक्षर-संख्या नहीं होती।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Every bill the shop can make is one expression: the boxes are the letter-numbers, the pens and pencils per box are the coefficients, and the free pens are the constant term.",
+      "hi": "दुकान का हर बिल एक व्यंजक है: डिब्बे अक्षर-संख्याएँ हैं, हर डिब्बे के कलम और पेंसिल गुणांक हैं, और मुफ़्त कलम अचर पद हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A red box holds 4 pens. How many pens are in 5 boxes?",
+       "hi": "लाल डिब्बे में 4 कलम हैं। 5 डिब्बों में कितनी कलम?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is six boxes.",
+        "hi": "वह छह डिब्बे हैं।"
+       },
+       {
+        "en": "That is four boxes.",
+        "hi": "वह चार डिब्बे हैं।"
+       },
+       {
+        "en": "Right: five times four is twenty.",
+        "hi": "सही: पाँच गुणा चार बीस।"
+       },
+       {
+        "en": "That adds four and five.",
+        "hi": "यह चार और पाँच जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A blue box holds 5 pencils. How many in 4 boxes?",
+       "hi": "नीले डिब्बे में 5 पेंसिल हैं। 4 डिब्बों में कितनी?"
+      },
+      "options": [
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds five and four.",
+        "hi": "यह पाँच और चार जोड़ता है।"
+       },
+       {
+        "en": "That is five boxes.",
+        "hi": "वह पाँच डिब्बे हैं।"
+       },
+       {
+        "en": "That is six boxes.",
+        "hi": "वह छह डिब्बे हैं।"
+       },
+       {
+        "en": "Right: four times five is twenty.",
+        "hi": "सही: चार गुणा पाँच बीस।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A red box holds 4 pens. How many in 8 boxes?",
+       "hi": "लाल डिब्बे में 4 कलम हैं। 8 डिब्बों में कितनी?"
+      },
+      "options": [
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is seven boxes.",
+        "hi": "वह सात डिब्बे हैं।"
+       },
+       {
+        "en": "Right: eight times four is thirty-two.",
+        "hi": "सही: आठ गुणा चार बत्तीस।"
+       },
+       {
+        "en": "That adds four and eight.",
+        "hi": "यह चार और आठ जोड़ता है।"
+       },
+       {
+        "en": "That is nine boxes.",
+        "hi": "वह नौ डिब्बे हैं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 4x + 5y + 3, which number is the coefficient of x?",
+       "hi": "4x + 5y + 3 में x का गुणांक कौन-सी संख्या है?"
+      },
+      "options": [
+       {
+        "en": "03",
+        "hi": "03"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       },
+       {
+        "en": "04",
+        "hi": "04"
+       },
+       {
+        "en": "05",
+        "hi": "05"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Three is the constant term.",
+        "hi": "तीन अचर पद है।"
+       },
+       {
+        "en": "Seven appears nowhere in the expression.",
+        "hi": "सात व्यंजक में कहीं नहीं।"
+       },
+       {
+        "en": "Right: the 4 multiplies the letter-number x.",
+        "hi": "सही: 4 अक्षर-संख्या x से गुणा करता है।"
+       },
+       {
+        "en": "Five multiplies y, not x.",
+        "hi": "पाँच y से गुणा करता है, x से नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "How many terms has 4x + 5y + 3?",
+       "hi": "4x + 5y + 3 में कितने पद हैं?"
+      },
+      "options": [
+       {
+        "en": "03",
+        "hi": "03"
+       },
+       {
+        "en": "02",
+        "hi": "02"
+       },
+       {
+        "en": "04",
+        "hi": "04"
+       },
+       {
+        "en": "01",
+        "hi": "01"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: 4x, 5y and 3 are three terms.",
+        "hi": "सही: 4x, 5y और 3 तीन पद हैं।"
+       },
+       {
+        "en": "You have missed the constant.",
+        "hi": "अचर पद छूट गया।"
+       },
+       {
+        "en": "There are only three parts.",
+        "hi": "तीन ही भाग हैं।"
+       },
+       {
+        "en": "It is a sum, not one term.",
+        "hi": "यह योग है, एक पद नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A red box holds 4 pens. How many in 3 boxes?",
+       "hi": "लाल डिब्बे में 4 कलम हैं। 3 डिब्बों में कितनी?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "08",
+        "hi": "08"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is four boxes.",
+        "hi": "वह चार डिब्बे हैं।"
+       },
+       {
+        "en": "That is two boxes.",
+        "hi": "वह दो डिब्बे हैं।"
+       },
+       {
+        "en": "Right: three times four is twelve.",
+        "hi": "सही: तीन गुणा चार बारह।"
+       },
+       {
+        "en": "That adds four and three.",
+        "hi": "यह चार और तीन जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does the shopkeeper write x instead of a number?",
+       "hi": "दुकानदार संख्या की जगह x क्यों लिखता है?"
+      },
+      "options": [
+       {
+        "en": "The count is not known yet",
+        "hi": "गिनती अभी ज्ञात नहीं"
+       },
+       {
+        "en": "The price is long forgotten",
+        "hi": "वह मूल्य भूल चुका है"
+       },
+       {
+        "en": "He wants a much bigger bill",
+        "hi": "वह बड़ा बिल चाहता है"
+       },
+       {
+        "en": "He cannot add numbers up",
+        "hi": "वह जोड़ भी नहीं सकता"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: a letter covers every count at once.",
+        "hi": "सही: अक्षर हर गिनती को एक साथ ढक लेता है।"
+       },
+       {
+        "en": "The price is known; the count is not.",
+        "hi": "मूल्य ज्ञात है, गिनती नहीं।"
+       },
+       {
+        "en": "A letter is not a trick for a bill.",
+        "hi": "अक्षर बिल का उपाय नहीं।"
+       },
+       {
+        "en": "He adds well; the count is unknown.",
+        "hi": "वह जोड़ सकता है, गिनती अनजान है।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 7a + 2, what is the constant term?",
+       "hi": "7a + 2 में अचर पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "07",
+        "hi": "07"
+       },
+       {
+        "en": "01",
+        "hi": "01"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "02",
+        "hi": "02"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "7 multiplies a, so it is a coefficient.",
+        "hi": "7, a से गुणा करता है, वह गुणांक है।"
+       },
+       {
+        "en": "a is a letter-number.",
+        "hi": "a अक्षर-संख्या है।"
+       },
+       {
+        "en": "Only one of them is constant.",
+        "hi": "उनमें एक ही अचर है।"
+       },
+       {
+        "en": "Right: 2 has no letter-number with it.",
+        "hi": "सही: 2 के साथ कोई अक्षर-संख्या नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t01-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "title": {
+    "en": "Linear polynomials and their values",
+    "hi": "रैखिक बहुपद और उनके मान"
+   },
+   "short": {
+    "en": "A linear polynomial is ax + b with a not zero and degree one; putting a value in place of x gives the value of the polynomial there.",
+    "hi": "रैखिक बहुपद ax + b है जहाँ a शून्य नहीं और घात एक है; x की जगह मान रखने पर उस जगह बहुपद का मान मिलता है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say whether an expression is linear.|बताना कि व्यंजक रैखिक है या नहीं।",
+     "hi": "Work out the value at a given x.|दिए x पर मान निकालना।"
+    }
+   ],
+   "ncert": [
+    "2.2"
+   ],
+   "terms": [
+    {
+     "en": "linear polynomial",
+     "hi": "रैखिक बहुपद",
+     "gloss": {
+      "en": "an expression of the form ax + b with a not zero",
+      "hi": "ax + b रूप का व्यंजक जिसमें a शून्य न हो"
+     }
+    },
+    {
+     "en": "degree",
+     "hi": "घात",
+     "gloss": {
+      "en": "the highest power of the letter-number",
+      "hi": "अक्षर-संख्या की सबसे बड़ी घात"
+     }
+    },
+    {
+     "en": "value",
+     "hi": "मान",
+     "gloss": {
+      "en": "what the expression comes to for one chosen x",
+      "hi": "चुने हुए x के लिए व्यंजक का परिणाम"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "If x is 3, what is 4x?",
+       "hi": "यदि x = 3 है, तो 4x क्या है?"
+      },
+      "options": [
+       {
+        "en": "43",
+        "hi": "43"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That puts the digits the other way.",
+        "hi": "यह अंक उलट देता है।"
+       },
+       {
+        "en": "Right: four times three is twelve.",
+        "hi": "सही: चार गुणा तीन बारह।"
+       },
+       {
+        "en": "That writes the digits side by side.",
+        "hi": "यह अंक जोड़ देता है।"
+       },
+       {
+        "en": "That adds four and three.",
+        "hi": "यह चार और तीन जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-r"
+     },
+     "from": {
+      "en": "Class 7 substitution",
+      "hi": "Class 7 में मान रखना"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A taxi charges 40 rupees to start and 15 rupees for every kilometre. Write the fare for k kilometres in one line, and say what kind of expression that line is.",
+      "hi": "टैक्सी 40 रुपये शुरू में और हर किलोमीटर के 15 रुपये लेती है। k किलोमीटर का किराया एक पंक्ति में लिखो, और बताओ वह कैसा व्यंजक है।"
+     },
+     "question": {
+      "en": "A taxi charges 40 rupees to start and 15 rupees for every kilometre. Write the fare for k kilometres in one line, and say what kind of expression that line is.",
+      "hi": "टैक्सी 40 रुपये शुरू में और हर किलोमीटर के 15 रुपये लेती है। k किलोमीटर का किराया एक पंक्ति में लिखो, और बताओ वह कैसा व्यंजक है।"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "ax + b, with a not zero",
+      "hi": "ax + b, जहाँ a शून्य नहीं"
+     },
+     "plain": {
+      "en": "A linear polynomial has one letter-number whose highest power is one, written ax + b with a not zero. Put a value in place of x and the rule gives one number, called the value of the polynomial at that x.",
+      "hi": "रैखिक बहुपद में एक अक्षर-संख्या होती है जिसकी सबसे बड़ी घात एक है, उसे ax + b लिखते हैं जहाँ a शून्य नहीं। x की जगह कोई मान रखो तो नियम एक संख्या देता है, जिसे उस x पर बहुपद का मान कहते हैं।"
+     },
+     "body": [
+      {
+       "en": "The 15 rupees per kilometre is the coefficient a.",
+       "hi": "हर किलोमीटर के 15 रुपये गुणांक a हैं।"
+      },
+      {
+       "en": "The 40 rupees to start is the constant b.",
+       "hi": "शुरू के 40 रुपये अचर b हैं।"
+      },
+      {
+       "en": "If a were zero the fare would not change with distance, so a cannot be zero.",
+       "hi": "यदि a शून्य होता तो किराया दूरी से नहीं बदलता, इसलिए a शून्य नहीं।"
+      },
+      {
+       "en": "Putting a value for x gives exactly one value.",
+       "hi": "x की जगह मान रखने पर ठीक एक मान मिलता है।"
+      }
+     ],
+     "board": {
+      "en": "A linear polynomial is a rule that starts from x, scales it and shifts it.",
+      "hi": "रैखिक बहुपद वह नियम है जो x से शुरू करके उसे गुणा और खिसकाता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A rule that turns x into ax + b",
+      "hi": "नियम जो x को ax + b बनाता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 268\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"252\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"92\" width=\"74\" height=\"52\" rx=\"1.8\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"in\" x=\"61\" y=\"112\" font-size=\"12\" font-weight=\"700\" fill=\"#0369A1\" text-anchor=\"middle\"></text><line x1=\"100\" y1=\"118\" x2=\"122.0\" y2=\"118.0\" stroke=\"#E8702A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"128.0,118.0 122.6,120.6 122.6,115.4\" fill=\"#E8702A\"/><rect x=\"130\" y=\"84\" width=\"96\" height=\"68\" rx=\"1.8\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"rule\" x=\"178\" y=\"110\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"rule2\" x=\"178\" y=\"132\" font-size=\"12\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"228\" y1=\"118\" x2=\"250.0\" y2=\"118.0\" stroke=\"#E8702A\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"256.0,118.0 250.6,120.6 250.6,115.4\" fill=\"#E8702A\"/><rect x=\"258\" y=\"92\" width=\"78\" height=\"52\" rx=\"1.8\" fill=\"#E3EEF9\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"out\" x=\"297\" y=\"112\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"say\" x=\"180\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"deg\" x=\"180\" y=\"200\" font-size=\"12\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"232\" font-size=\"11\" font-weight=\"600\" fill=\"#E8702A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "A linear polynomial is a rule",
+       "hi": "रैखिक बहुपद एक नियम है"
+      },
+      "in": {
+       "en": "put in x",
+       "hi": "x रखो"
+      },
+      "rule": {
+       "en": "multiply by a",
+       "hi": "a से गुणा"
+      },
+      "rule2": {
+       "en": "then add b",
+       "hi": "फिर b जोड़ो"
+      },
+      "out": {
+       "en": "ax + b",
+       "hi": "ax + b"
+      },
+      "say": {
+       "en": "one letter, one power of x, power 1",
+       "hi": "एक अक्षर, x की घात 1"
+      },
+      "deg": {
+       "en": "degree is 1, and the box gives one value",
+       "hi": "घात 1 है, और डिब्बा एक मान देता है"
+      },
+      "note": {
+       "en": "a must not be zero, or the x disappears",
+       "hi": "a शून्य न हो, वरना x गायब हो जाता है"
+      }
+     },
+     "caption": {
+      "en": "A box labelled put in x, an arrow to a box that multiplies by a and adds b, and an arrow to a box labelled a x plus b, with notes that the degree is one and that a must not be zero.",
+      "hi": "डिब्बा जिसमें x रखो लिखा है, तीर से उस डिब्बे तक जो a से गुणा करके b जोड़ता है, और तीर से a x जोड़ b वाले डिब्बे तक, नीचे बात कि घात एक है और a शून्य नहीं हो सकता।"
+     },
+     "alt": {
+      "en": "Three boxes in a row joined by arrows: put in x, multiply by a then add b, and the result a x plus b. Under them a note that there is one letter with power one, that a linear polynomial has degree one, and that a must not be zero because the x would disappear.",
+      "hi": "तीन डिब्बे कतार में तीरों से जुड़े: x रखो, a से गुणा फिर b जोड़ो, और परिणाम a x जोड़ b। नीचे बात कि एक अक्षर की घात एक है, रैखिक बहुपद की घात एक होती है, और a शून्य नहीं हो सकता वरना x गायब हो जाएगा।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-linear-rule",
+     "before": {
+      "en": "Set a and b, then read the value the rule gives for the x you choose.",
+      "hi": "a और b तय करो, फिर चुने हुए x के लिए नियम से मिलने वाला मान पढ़ो।"
+     },
+     "after": {
+      "en": "Changing b moved the whole line up or down, and changing a tilted it.",
+      "hi": "b बदलने से पूरी रेखा ऊपर-नीचे खिसकी, और a बदलने से वह झुकी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find the value of 2x + 5 when x is 4.",
+      "hi": "x = 4 पर 2x + 5 का मान निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Put 4 in place of x.",
+       "hi": "x की जगह 4 रखो।"
+      },
+      {
+       "en": "Two times four is eight.",
+       "hi": "दो गुणा चार आठ।"
+      },
+      {
+       "en": "Eight plus five is thirteen.",
+       "hi": "आठ और पाँच तेरह।"
+      }
+     ],
+     "answer": {
+      "en": "The value is 13.",
+      "hi": "मान 13 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Find the value of 3x + 1 when x is 6.",
+       "hi": "x = 6 पर 3x + 1 का मान निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Three times six, then add one.",
+        "hi": "तीन गुणा छह, फिर एक जोड़ो।"
+       },
+       {
+        "en": "Eighteen plus one.",
+        "hi": "अठारह और एक।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Find the value of 3x + 1 when x is 6.",
+        "hi": "x = 6 पर 3x + 1 का मान निकालो।"
+       },
+       "options": [
+        {
+         "en": "19",
+         "hi": "19"
+        },
+        {
+         "en": "21",
+         "hi": "21"
+        },
+        {
+         "en": "36",
+         "hi": "36"
+        },
+        {
+         "en": "16",
+         "hi": "16"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: eighteen plus one is nineteen.",
+         "hi": "सही: अठारह और एक उन्नीस।"
+        },
+        {
+         "en": "That adds three and six first.",
+         "hi": "यह पहले तीन और छह जोड़ता है।"
+        },
+        {
+         "en": "That forgets the one.",
+         "hi": "वह एक भूल जाता है।"
+        },
+        {
+         "en": "That multiplies six by three wrongly.",
+         "hi": "वह छह को तीन से ग़लत गुणा करता है।"
+        }
+       ],
+       "comp": false,
+       "id": "t02-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 5x - 2 when x is 4.",
+       "hi": "x = 4 पर 5x - 2 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is four times five wrongly.",
+        "hi": "वह चार गुणा पाँच ग़लत करता है।"
+       },
+       {
+        "en": "That forgets the two.",
+        "hi": "वह दो भूल जाता है।"
+       },
+       {
+        "en": "Right: twenty take away two is eighteen.",
+        "hi": "सही: बीस में से दो घटाओ, अठारह।"
+       },
+       {
+        "en": "That adds two instead of taking it away.",
+        "hi": "वह घटाने की जगह दो जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-g"
+     },
+     "hint": {
+      "en": "Multiply first, then add or subtract the constant.",
+      "hi": "पहले गुणा करो, फिर अचर जोड़ो या घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A linear polynomial may have any power of x.",
+      "hi": "रैखिक बहुपद में x की कोई भी घात हो सकती है।"
+     },
+     "right": {
+      "en": "A linear polynomial has x to the power one only, so ax + b with a not zero.",
+      "hi": "रैखिक बहुपद में x की घात सिर्फ़ एक होती है, यानी ax + b जहाँ a शून्य नहीं।"
+     },
+     "why": {
+      "en": "An x squared term would make it quadratic, not linear.",
+      "hi": "x का वर्ग इसे द्विघात बना देगा, रैखिक नहीं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A linear polynomial is ax + b with a not zero, and its degree is one.",
+       "hi": "रैखिक बहुपद ax + b है जहाँ a शून्य नहीं, और उसकी घात एक है।"
+      },
+      {
+       "en": "The value at an x is found by putting that x in and working out the number.",
+       "hi": "किसी x पर मान उस x को रखकर संख्या निकालने से मिलता है।"
+      },
+      {
+       "en": "If a were zero, the letter-number would vanish and the rule would be constant.",
+       "hi": "यदि a शून्य हो, अक्षर-संख्या गायब हो जाए और नियम अचर रह जाए।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The taxi fare is 15k + 40: a linear polynomial whose coefficient is the rate and whose constant is the flag charge, and any distance you choose gives one fare.",
+      "hi": "टैक्सी का किराया 15k + 40 है: रैखिक बहुपद जिसका गुणांक दर है और अचर शुरुआती शुल्क, और कोई भी दूरी चुनो तो एक किराया मिलता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 2x + 7 when x is 3.",
+       "hi": "x = 3 पर 2x + 7 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That forgets the two times.",
+        "hi": "वह दो गुणा भूल जाता है।"
+       },
+       {
+        "en": "Right: six plus seven is thirteen.",
+        "hi": "सही: छह और सात तेरह।"
+       },
+       {
+        "en": "That writes two and three side by side.",
+        "hi": "यह दो और तीन जोड़ देता है।"
+       },
+       {
+        "en": "That is six plus six.",
+        "hi": "वह छह और छह है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 4x + 1 when x is 5.",
+       "hi": "x = 5 पर 4x + 1 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds four and one first.",
+        "hi": "यह पहले चार और एक जोड़ता है।"
+       },
+       {
+        "en": "That forgets the one.",
+        "hi": "वह एक भूल जाता है।"
+       },
+       {
+        "en": "That is five times five.",
+        "hi": "वह पाँच गुणा पाँच है।"
+       },
+       {
+        "en": "Right: twenty plus one is twenty-one.",
+        "hi": "सही: बीस और एक इक्कीस।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 6x - 3 when x is 2.",
+       "hi": "x = 2 पर 6x - 3 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds three.",
+        "hi": "वह तीन जोड़ता है।"
+       },
+       {
+        "en": "That forgets the three.",
+        "hi": "वह तीन भूल जाता है।"
+       },
+       {
+        "en": "That is two times five.",
+        "hi": "वह दो गुणा पाँच है।"
+       },
+       {
+        "en": "Right: twelve take away three is nine.",
+        "hi": "सही: बारह में से तीन, नौ।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Which expression is a linear polynomial?",
+       "hi": "कौन-सा व्यंजक रैखिक बहुपद है?"
+      },
+      "options": [
+       {
+        "en": "2x^3 + 1",
+        "hi": "2x^3 + 1"
+       },
+       {
+        "en": "5/x + 10",
+        "hi": "5/x + 10"
+       },
+       {
+        "en": "3x + 200",
+        "hi": "3x + 200"
+       },
+       {
+        "en": "x^2 + 20",
+        "hi": "x^2 + 20"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That has power three, so it is cubic.",
+        "hi": "उसकी घात तीन है, वह त्रिघात है।"
+       },
+       {
+        "en": "A letter in the denominator is not a polynomial.",
+        "hi": "हर में अक्षर बहुपद नहीं होता।"
+       },
+       {
+        "en": "Right: the letter has power one and a is not zero.",
+        "hi": "सही: अक्षर की घात एक है और a शून्य नहीं।"
+       },
+       {
+        "en": "That has power two, so it is quadratic.",
+        "hi": "उसकी घात दो है, वह द्विघात है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What is the degree of the linear polynomial 7x + 4?",
+       "hi": "रैखिक बहुपद 7x + 4 की घात क्या है?"
+      },
+      "options": [
+       {
+        "en": "01",
+        "hi": "01"
+       },
+       {
+        "en": "02",
+        "hi": "02"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       },
+       {
+        "en": "04",
+        "hi": "04"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: x stands alone, so its power is one.",
+        "hi": "सही: x अकेला है, उसकी घात एक है।"
+       },
+       {
+        "en": "Two is the degree of an x squared term.",
+        "hi": "दो, x के वर्ग की घात है।"
+       },
+       {
+        "en": "Seven is the coefficient, not the degree.",
+        "hi": "सात गुणांक है, घात नहीं।"
+       },
+       {
+        "en": "Four is the constant term.",
+        "hi": "चार अचर पद है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 5x + 4 when x is 2.",
+       "hi": "x = 2 पर 5x + 4 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That writes two and four side by side.",
+        "hi": "यह दो और चार जोड़ देता है।"
+       },
+       {
+        "en": "Right: ten plus four is fourteen.",
+        "hi": "सही: दस और चार चौदह।"
+       },
+       {
+        "en": "That forgets the four.",
+        "hi": "वह चार भूल जाता है।"
+       },
+       {
+        "en": "That adds five and four first.",
+        "hi": "यह पहले पाँच और चार जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why must a not be zero in ax + b?",
+       "hi": "ax + b में a शून्य क्यों नहीं हो सकता?"
+      },
+      "options": [
+       {
+        "en": "The value turns negative here",
+        "hi": "मान ऋणात्मक हो जाता"
+       },
+       {
+        "en": "The power turns two as well",
+        "hi": "घात दो हो जाती है"
+       },
+       {
+        "en": "The letter would vanish then",
+        "hi": "अक्षर गायब हो जाता"
+       },
+       {
+        "en": "The constant would double up",
+        "hi": "अचर दोगुना हो जाता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "A sign is not the reason.",
+        "hi": "चिह्न वजह नहीं है।"
+       },
+       {
+        "en": "The power is set by x, not by a.",
+        "hi": "घात x तय करता है, a नहीं।"
+       },
+       {
+        "en": "Right: with a zero the x term disappears and nothing is left but b.",
+        "hi": "सही: a शून्य होने पर x का पद मिट जाता है और सिर्फ़ b बचता है।"
+       },
+       {
+        "en": "The constant is untouched by a.",
+        "hi": "अचर पर a का असर नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Find the value of 3x + 2 when x is 4.",
+       "hi": "x = 4 पर 3x + 2 का मान निकालो।"
+      },
+      "options": [
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the two.",
+        "hi": "वह दो भूल जाता है।"
+       },
+       {
+        "en": "That writes three and four side by side.",
+        "hi": "यह तीन और चार जोड़ देता है।"
+       },
+       {
+        "en": "That adds three and four first.",
+        "hi": "यह पहले तीन और चार जोड़ता है।"
+       },
+       {
+        "en": "Right: twelve plus two is fourteen.",
+        "hi": "सही: बारह और दो चौदह।"
+       }
+      ],
+      "comp": false,
+      "id": "t02-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "title": {
+    "en": "Patterns that grow by a fixed step",
+    "hi": "एक ही कदम से बढ़ते पैटर्न"
+   },
+   "short": {
+    "en": "When consecutive terms differ by the same number the pattern is linear, the step is the common difference, and the nth term is the first term plus n minus one steps.",
+    "hi": "जब लगातार पदों का अंतर वही संख्या हो तो पैटर्न रैखिक है, वह कदम सार्व अंतर है, और nवाँ पद पहला पद जमा n घटा एक कदम है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Find the common difference of a pattern.|पैटर्न का सार्व अंतर निकालना।",
+     "hi": "Predict any term from the rule.|नियम से कोई भी पद बताना।"
+    }
+   ],
+   "ncert": [
+    "2.3"
+   ],
+   "terms": [
+    {
+     "en": "pattern",
+     "hi": "पैटर्न",
+     "gloss": {
+      "en": "a list of numbers made by a rule",
+      "hi": "नियम से बनी संख्याओं की सूची"
+     }
+    },
+    {
+     "en": "common difference",
+     "hi": "सार्व अंतर",
+     "gloss": {
+      "en": "the same step added each time",
+      "hi": "हर बार जुड़ने वाला वही कदम"
+     }
+    },
+    {
+     "en": "nth term",
+     "hi": "nवाँ पद",
+     "gloss": {
+      "en": "the number standing at position n",
+      "hi": "nवीं जगह पर खड़ी संख्या"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What comes next: 2, 5, 8, 11?",
+       "hi": "अगला क्या: 2, 5, 8, 11?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds four.",
+        "hi": "वह चार जोड़ता है।"
+       },
+       {
+        "en": "Right: each step adds three, so eleven plus three is fourteen.",
+        "hi": "सही: हर कदम तीन जोड़ता है, ग्यारह और तीन चौदह।"
+       },
+       {
+        "en": "That adds two.",
+        "hi": "वह दो जोड़ता है।"
+       },
+       {
+        "en": "That adds one.",
+        "hi": "वह एक जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-r"
+     },
+     "from": {
+      "en": "Class 6 number patterns",
+      "hi": "Class 6 के संख्या पैटर्न"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A gardener plants 4 saplings in the first row, 7 in the second and 10 in the third.",
+      "hi": "माली पहली कतार में 4 पौधे, दूसरी में 7 और तीसरी में 10 लगाता है। कतार-दर-कतार गिने बिना बताओ बीसवीं कतार में कितने होंगे?"
+     },
+     "question": {
+      "en": "Without counting row by row, how many will the twentieth row hold?",
+      "hi": "माली पहली कतार में 4 पौधे, दूसरी में 7 और तीसरी में 10 लगाता है। कतार-दर-कतार गिने बिना बताओ बीसवीं कतार में कितने होंगे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Add the same step each time",
+      "hi": "हर बार वही कदम जोड़ो"
+     },
+     "plain": {
+      "en": "When each term is the one before it plus the same number, the list is a linear pattern. The step is the common difference, and the nth term is the first term plus n minus one steps.",
+      "hi": "जब हर पद अपने पहले पद में वही संख्या जोड़कर बनता है, तो सूची रैखिक पैटर्न है। वह कदम सार्व अंतर है, और nवाँ पद पहला पद जमा n घटा एक कदम है।"
+     },
+     "body": [
+      {
+       "en": "The common difference is found by taking any term from the next one.",
+       "hi": "सार्व अंतर किसी पद को अगले से घटाकर मिलता है।"
+      },
+      {
+       "en": "A pattern with a constant difference is linear, so its nth term has n to the power one.",
+       "hi": "अचर अंतर वाला पैटर्न रैखिक है, इसलिए उसके nवें पद में n की घात एक है।"
+      },
+      {
+       "en": "The difference becomes the coefficient of n in the nth term.",
+       "hi": "अंतर nवें पद में n का गुणांक बन जाता है।"
+      },
+      {
+       "en": "A pattern that doubles each time is not linear.",
+       "hi": "जो पैटर्न हर बार दोगुना होता है वह रैखिक नहीं।"
+      }
+     ],
+     "board": {
+      "en": "A constant step is what makes a pattern linear and lets one rule give any term.",
+      "hi": "अचर कदम ही पैटर्न को रैखिक बनाता है और एक नियम से कोई भी पद देता है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A pattern that grows by the same step",
+      "hi": "पैटर्न जो एक ही कदम से बढ़ता है"
+     },
+     "svg": "<svg viewBox=\"0 0 360 264\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"248\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><circle cx=\"50\" cy=\"96\" r=\"20\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.8\"/><text data-t=\"v0\" x=\"50\" y=\"102\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"74\" y1=\"96\" x2=\"90.0\" y2=\"96.0\" stroke=\"#E8702A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><polygon points=\"96.0,96.0 90.6,98.6 90.6,93.4\" fill=\"#E8702A\"/><text data-t=\"s0\" x=\"85.0\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><circle cx=\"120\" cy=\"96\" r=\"20\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.8\"/><text data-t=\"v1\" x=\"120\" y=\"102\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"144\" y1=\"96\" x2=\"160.0\" y2=\"96.0\" stroke=\"#E8702A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><polygon points=\"166.0,96.0 160.6,98.6 160.6,93.4\" fill=\"#E8702A\"/><text data-t=\"s1\" x=\"155.0\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><circle cx=\"190\" cy=\"96\" r=\"20\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.8\"/><text data-t=\"v2\" x=\"190\" y=\"102\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"214\" y1=\"96\" x2=\"230.0\" y2=\"96.0\" stroke=\"#E8702A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><polygon points=\"236.0,96.0 230.6,98.6 230.6,93.4\" fill=\"#E8702A\"/><text data-t=\"s2\" x=\"225.0\" y=\"78\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><circle cx=\"260\" cy=\"96\" r=\"20\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.8\"/><text data-t=\"v3\" x=\"260\" y=\"102\" font-size=\"14\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"say\" x=\"180\" y=\"148\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"168\" width=\"280\" height=\"34\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#E8702A\" stroke-width=\"8\"/><text data-t=\"rule\" x=\"180\" y=\"190\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"222\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note2\" x=\"180\" y=\"240\" font-size=\"11\" font-weight=\"600\" fill=\"#0F766E\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "The same step every time",
+       "hi": "हर बार वही कदम"
+      },
+      "v0": {
+       "en": "4",
+       "hi": "4"
+      },
+      "s0": {
+       "en": "+3",
+       "hi": "+3"
+      },
+      "v1": {
+       "en": "7",
+       "hi": "7"
+      },
+      "s1": {
+       "en": "+3",
+       "hi": "+3"
+      },
+      "v2": {
+       "en": "10",
+       "hi": "10"
+      },
+      "s2": {
+       "en": "+3",
+       "hi": "+3"
+      },
+      "v3": {
+       "en": "13",
+       "hi": "13"
+      },
+      "say": {
+       "en": "a pattern where each step adds the same 3",
+       "hi": "पैटर्न जिसमें हर कदम वही 3 जोड़ता है"
+      },
+      "rule": {
+       "en": "nth term = 4 + (n - 1) x 3",
+       "hi": "nवाँ पद = 4 + (n - 1) x 3"
+      },
+      "note": {
+       "en": "the step is the common difference",
+       "hi": "अचर अंतर रैखिक बनाता है: सार्व अंतर"
+      },
+      "note2": {
+       "en": "the difference is the coefficient",
+       "hi": "अंतर ही गुणांक है"
+      }
+     },
+     "caption": {
+      "en": "Four circles holding 4, 7, 10 and 13, joined by arrows each marked plus three, the nth term rule below, and notes that a constant difference makes the pattern linear.",
+      "hi": "चार गोले जिनमें 4, 7, 10 और 13 हैं, बीच में तीर जिन पर जोड़ तीन लिखा है, नीचे nवाँ पद का नियम, और बात कि अचर अंतर पैटर्न को रैखिक बनाता है।"
+     },
+     "alt": {
+      "en": "A row of four numbered circles, 4 then 7 then 10 then 13, arrows between them each labelled plus three, a band below reading nth term equals four plus n minus one times three, and notes that a constant difference makes the pattern linear and that the difference is the coefficient.",
+      "hi": "चार गोलों की कतार, 4 फिर 7 फिर 10 फिर 13, बीच में तीर जिन पर जोड़ तीन, नीचे पट्टी में nवाँ पद बराबर चार जोड़ n घटा एक गुणा तीन, और बात कि अचर अंतर पैटर्न को रैखिक बनाता है और अंतर ही गुणांक है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-matchstick",
+     "before": {
+      "en": "Build the growing pattern, find the step, then use the rule to predict a later term.",
+      "hi": "बढ़ता पैटर्न बनाओ, कदम खोजो, फिर नियम से आगे का पद बताओ।"
+     },
+     "after": {
+      "en": "Each new shape added the same number of sticks, so the rule 3n + 2 gave any term without drawing it.",
+      "hi": "हर नई आकृति में उतनी ही तीलियाँ जुड़ीं, इसलिए नियम 3n + 2 से कोई भी पद बिना बनाए मिल गया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A pattern starts at 5 and adds 4 each time. What is the third term?",
+      "hi": "पैटर्न 5 से शुरू होकर हर बार 4 जोड़ता है। तीसरा पद क्या है?"
+     },
+     "steps": [
+      {
+       "en": "The first term is 5.",
+       "hi": "पहला पद 5 है।"
+      },
+      {
+       "en": "The second is 5 plus 4, which is 9.",
+       "hi": "दूसरा 5 जमा 4, यानी 9।"
+      },
+      {
+       "en": "The third is 9 plus 4, which is 13.",
+       "hi": "तीसरा 9 जमा 4, यानी 13।"
+      }
+     ],
+     "answer": {
+      "en": "The third term is 13.",
+      "hi": "तीसरा पद 13 है।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A pattern starts at 6 and adds 5 each time. What is the fourth term?",
+       "hi": "पैटर्न 6 से शुरू होकर हर बार 5 जोड़ता है। चौथा पद क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Add five three times.",
+        "hi": "पाँच तीन बार जोड़ो।"
+       },
+       {
+        "en": "Six plus fifteen.",
+        "hi": "छह जमा पंद्रह।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A pattern starts at 6 and adds 5 each time. What is the fourth term?",
+        "hi": "पैटर्न 6 से शुरू होकर हर बार 5 जोड़ता है। चौथा पद क्या है?"
+       },
+       "options": [
+        {
+         "en": "21",
+         "hi": "21"
+        },
+        {
+         "en": "26",
+         "hi": "26"
+        },
+        {
+         "en": "11",
+         "hi": "11"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "Right: six plus three steps of five is twenty-one.",
+         "hi": "सही: छह जमा पाँच के तीन कदम, इक्कीस।"
+        },
+        {
+         "en": "That adds four steps.",
+         "hi": "वह चार कदम जोड़ता है।"
+        },
+        {
+         "en": "That adds one step only.",
+         "hi": "वह सिर्फ़ एक कदम जोड़ता है।"
+        },
+        {
+         "en": "That starts from five.",
+         "hi": "वह पाँच से शुरू करता है।"
+        }
+       ],
+       "comp": false,
+       "id": "t03-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 3 and adds 6 each time. What is the third term?",
+       "hi": "पैटर्न 3 से शुरू होकर हर बार 6 जोड़ता है। तीसरा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That starts from six.",
+        "hi": "वह छह से शुरू करता है।"
+       },
+       {
+        "en": "Right: three plus two steps of six is fifteen.",
+        "hi": "सही: तीन जमा छह के दो कदम, पंद्रह।"
+       },
+       {
+        "en": "That adds one step.",
+        "hi": "वह एक कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds three steps.",
+        "hi": "वह तीन कदम जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-g"
+     },
+     "hint": {
+      "en": "The nth term is the first term plus n minus one steps.",
+      "hi": "nवाँ पद पहला पद जमा n घटा एक कदम है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The difference between terms does not matter in a pattern.",
+      "hi": "पैटर्न में पदों का अंतर मायने नहीं रखता।"
+     },
+     "right": {
+      "en": "A pattern is linear only when the difference between consecutive terms stays the same.",
+      "hi": "पैटर्न तभी रैखिक है जब लगातार पदों का अंतर वही रहे।"
+     },
+     "why": {
+      "en": "When the difference changes, the nth term needs a higher power of n.",
+      "hi": "जब अंतर बदलता है, nवें पद में n की बड़ी घात चाहिए।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A constant difference is the mark of a linear pattern.",
+       "hi": "अचर अंतर रैखिक पैटर्न की पहचान है।"
+      },
+      {
+       "en": "The nth term is the first term plus n minus one steps.",
+       "hi": "nवाँ पद पहला पद जमा n घटा एक कदम है।"
+      },
+      {
+       "en": "The common difference is the coefficient of n in the rule.",
+       "hi": "सार्व अंतर नियम में n का गुणांक है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The gardener needs no row-by-row count: the rows are 4, 7, 10 and so on, the step is 3, and the twentieth row holds 4 plus nineteen steps of 3, which is 61 saplings.",
+      "hi": "माली को कतार-दर-कतार गिनने की ज़रूरत नहीं: कतारें 4, 7, 10 हैं, कदम 3 है, और बीसवीं कतार में 4 जमा तीन के उन्नीस कदम, यानी 61 पौधे हैं।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 4 and adds 3 each time. What is the fifth term?",
+       "hi": "पैटर्न 4 से शुरू होकर हर बार 3 जोड़ता है। पाँचवाँ पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "19",
+        "hi": "19"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That adds five steps.",
+        "hi": "वह पाँच कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds three steps.",
+        "hi": "वह तीन कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds two steps.",
+        "hi": "वह दो कदम जोड़ता है।"
+       },
+       {
+        "en": "Right: four plus four steps of three is sixteen.",
+        "hi": "सही: चार जमा तीन के चार कदम, सोलह।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 10 and adds 7 each time. What is the third term?",
+       "hi": "पैटर्न 10 से शुरू होकर हर बार 7 जोड़ता है। तीसरा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: ten plus two steps of seven is twenty-four.",
+        "hi": "सही: दस जमा सात के दो कदम, चौबीस।"
+       },
+       {
+        "en": "That adds one step.",
+        "hi": "वह एक कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds three steps.",
+        "hi": "वह तीन कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds eleven.",
+        "hi": "वह ग्यारह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 2 and adds 9 each time. What is the fourth term?",
+       "hi": "पैटर्न 2 से शुरू होकर हर बार 9 जोड़ता है। चौथा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "29",
+        "hi": "29"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds two steps.",
+        "hi": "वह दो कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds twenty-five.",
+        "hi": "वह पच्चीस जोड़ता है।"
+       },
+       {
+        "en": "Right: two plus three steps of nine is twenty-nine.",
+        "hi": "सही: दो जमा नौ के तीन कदम, उनतीस।"
+       },
+       {
+        "en": "That adds four steps.",
+        "hi": "वह चार कदम जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In 4, 7, 10, 13 what is the common difference?",
+       "hi": "4, 7, 10, 13 में सार्व अंतर क्या है?"
+      },
+      "options": [
+       {
+        "en": "04",
+        "hi": "04"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "03",
+        "hi": "03"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That is the first term.",
+        "hi": "वह पहला पद है।"
+       },
+       {
+        "en": "That is the second term.",
+        "hi": "वह दूसरा पद है।"
+       },
+       {
+        "en": "That is the third term.",
+        "hi": "वह तीसरा पद है।"
+       },
+       {
+        "en": "Right: seven take away four is three, and the same step repeats.",
+        "hi": "सही: सात में से चार, तीन, और वही कदम दोहराता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 4 and adds 3 each time. What is the tenth term?",
+       "hi": "पैटर्न 4 से शुरू होकर हर बार 3 जोड़ता है। दसवाँ पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds eight steps.",
+        "hi": "वह आठ कदम जोड़ता है।"
+       },
+       {
+        "en": "Right: four plus nine steps of three is thirty-one.",
+        "hi": "सही: चार जमा तीन के नौ कदम, इकतीस।"
+       },
+       {
+        "en": "That adds ten steps.",
+        "hi": "वह दस कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds nine steps to three.",
+        "hi": "वह तीन में नौ कदम जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 7 and adds 5 each time. What is the sixth term?",
+       "hi": "पैटर्न 7 से शुरू होकर हर बार 5 जोड़ता है। छठा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "37",
+        "hi": "37"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds four steps.",
+        "hi": "वह चार कदम जोड़ता है।"
+       },
+       {
+        "en": "That starts from five.",
+        "hi": "वह पाँच से शुरू करता है।"
+       },
+       {
+        "en": "Right: seven plus five steps of five is thirty-two.",
+        "hi": "सही: सात जमा पाँच के पाँच कदम, बत्तीस।"
+       },
+       {
+        "en": "That adds six steps.",
+        "hi": "वह छह कदम जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why is a pattern that doubles each time not linear?",
+       "hi": "हर बार दोगुना होने वाला पैटर्न रैखिक क्यों नहीं?"
+      },
+      "options": [
+       {
+        "en": "Its step is never the same",
+        "hi": "उसका कदम एक जैसा नहीं"
+       },
+       {
+        "en": "Its terms are far too large",
+        "hi": "उसके पद बहुत बड़े हैं"
+       },
+       {
+        "en": "It starts below number ten",
+        "hi": "वह दस से नीचे शुरू होता"
+       },
+       {
+        "en": "It has no first term at all",
+        "hi": "उसका पहला पद ही नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the step grows with the terms, so no single difference holds.",
+        "hi": "सही: कदम पदों के साथ बढ़ता है, कोई एक अंतर नहीं रहता।"
+       },
+       {
+        "en": "Size alone does not decide it.",
+        "hi": "सिर्फ़ नाप से तय नहीं होता।"
+       },
+       {
+        "en": "The start does not decide it.",
+        "hi": "शुरुआत से तय नहीं होता।"
+       },
+       {
+        "en": "It does have a first term.",
+        "hi": "उसका पहला पद होता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A pattern starts at 1 and adds 8 each time. What is the third term?",
+       "hi": "पैटर्न 1 से शुरू होकर हर बार 8 जोड़ता है। तीसरा पद क्या है?"
+      },
+      "options": [
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "09",
+        "hi": "09"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds three steps.",
+        "hi": "वह तीन कदम जोड़ता है।"
+       },
+       {
+        "en": "That adds fifteen.",
+        "hi": "वह पंद्रह जोड़ता है।"
+       },
+       {
+        "en": "Right: one plus two steps of eight is seventeen.",
+        "hi": "सही: एक जमा आठ के दो कदम, सत्रह।"
+       },
+       {
+        "en": "That adds one step.",
+        "hi": "वह एक कदम जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t03-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "title": {
+    "en": "Linear growth and linear decay",
+    "hi": "रैखिक वृद्धि और रैखिक क्षय"
+   },
+   "short": {
+    "en": "A quantity that changes by the same amount each step is linear: the start is the constant, the step is the coefficient, and the sign of the step decides growth or decay.",
+    "hi": "जो राशि हर कदम पर उतनी ही बदलती है वह रैखिक है: शुरुआत अचर है, कदम गुणांक है, और कदम का चिह्न वृद्धि या क्षय तय करता है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Tell growth from decay by the sign of the step.|कदम के चिह्न से वृद्धि और क्षय पहचानना।",
+     "hi": "Work out the value after a number of steps.|कुछ कदम बाद का मान निकालना।"
+    }
+   ],
+   "ncert": [
+    "2.4"
+   ],
+   "terms": [
+    {
+     "en": "growth",
+     "hi": "वृद्धि",
+     "gloss": {
+      "en": "a quantity that rises by the same amount each step",
+      "hi": "वह राशि जो हर कदम पर उतनी ही बढ़ती है"
+     }
+    },
+    {
+     "en": "decay",
+     "hi": "क्षय",
+     "gloss": {
+      "en": "a quantity that falls by the same amount each step",
+      "hi": "वह राशि जो हर कदम पर उतनी ही घटती है"
+     }
+    },
+    {
+     "en": "rate",
+     "hi": "दर",
+     "gloss": {
+      "en": "the fixed amount added or taken away each step",
+      "hi": "हर कदम पर जुड़ने या घटने वाली तय राशि"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A tank holds 20 litres and gains 6 litres an hour. How much after 2 hours?",
+       "hi": "टंकी में 20 लीटर है और हर घंटे 6 लीटर बढ़ता है। 2 घंटे बाद कितना?"
+      },
+      "options": [
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: twenty plus twelve is thirty-two.",
+        "hi": "सही: बीस और बारह बत्तीस।"
+       },
+       {
+        "en": "That adds one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा जोड़ता है।"
+       },
+       {
+        "en": "That forgets the twenty.",
+        "hi": "वह बीस भूल जाता है।"
+       },
+       {
+        "en": "That adds three hours.",
+        "hi": "वह तीन घंटे जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-r"
+     },
+     "from": {
+      "en": "Class 6 rates and totals",
+      "hi": "Class 6 की दर और योग"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A candle is 24 centimetres long and burns down 4 centimetres every hour.",
+      "hi": "मोमबत्ती 24 सेंटीमीटर लंबी है और हर घंटे 4 सेंटीमीटर घटती है। तीन घंटे बाद कितनी बचेगी, और कब बुझ जाएगी?"
+     },
+     "question": {
+      "en": "How tall is it after three hours, and when does it go out?",
+      "hi": "मोमबत्ती 24 सेंटीमीटर लंबी है और हर घंटे 4 सेंटीमीटर घटती है। तीन घंटे बाद कितनी बचेगी, और कब बुझ जाएगी?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "One rule covers both directions",
+      "hi": "एक नियम दोनों दिशाओं को ढकता है"
+     },
+     "plain": {
+      "en": "Growth and decay are the same kind of rule: a starting value plus a fixed step for every unit of time. In a linear polynomial the start is the constant and the step is the coefficient, and the sign of the step decides whether the quantity climbs or falls.",
+      "hi": "वृद्धि और क्षय एक ही तरह का नियम हैं: शुरुआती मान जमा हर इकाई समय का तय कदम। रैखिक बहुपद में शुरुआत अचर है और कदम गुणांक, और कदम का चिह्न तय करता है कि राशि चढ़ेगी या गिरेगी।"
+     },
+     "body": [
+      {
+       "en": "A positive step gives growth, a negative step gives decay.",
+       "hi": "धनात्मक कदम वृद्धि देता है, ऋणात्मक कदम क्षय।"
+      },
+      {
+       "en": "The value after t steps is the start plus t times the step.",
+       "hi": "t कदम बाद मान शुरुआत जमा t गुणा कदम है।"
+      },
+      {
+       "en": "Setting the value to zero tells you when a decaying quantity runs out.",
+       "hi": "मान को शून्य रखने से पता चलता है कि घटती राशि कब ख़त्म होगी।"
+      },
+      {
+       "en": "Both give straight lines, tilted up or down.",
+       "hi": "दोनों सीधी रेखाएँ देते हैं, ऊपर या नीचे झुकी।"
+      }
+     ],
+     "board": {
+      "en": "Growth and decay are one linear rule with a step of either sign.",
+      "hi": "वृद्धि और क्षय एक ही रैखिक नियम हैं, कदम का चिह्न कुछ भी हो।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Growth and decay with a fixed step",
+      "hi": "तय कदम से वृद्धि और क्षय"
+     },
+     "svg": "<svg viewBox=\"0 0 360 268\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"252\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"56\" width=\"150\" height=\"118\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"g1\" x=\"99\" y=\"76\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"gv0\" x=\"44\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"gv1\" x=\"78\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"gv2\" x=\"112\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"gv3\" x=\"146\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"36\" y1=\"120\" x2=\"152\" y2=\"120\" stroke=\"#0F766E\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text data-t=\"g2\" x=\"99\" y=\"142\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"g3\" x=\"99\" y=\"160\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"186\" y=\"56\" width=\"150\" height=\"118\" rx=\"1.6\" fill=\"#E4F3EA\" stroke=\"#E8702A\" stroke-width=\"1.4\"/><text data-t=\"d1\" x=\"261\" y=\"76\" font-size=\"12\" font-weight=\"700\" fill=\"#E8702A\" text-anchor=\"middle\"></text><text data-t=\"dv0\" x=\"206\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"dv1\" x=\"240\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"dv2\" x=\"274\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"dv3\" x=\"308\" y=\"106\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"198\" y1=\"120\" x2=\"314\" y2=\"120\" stroke=\"#E8702A\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><text data-t=\"d2\" x=\"261\" y=\"142\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"d3\" x=\"261\" y=\"160\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"say\" x=\"180\" y=\"194\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"218\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note2\" x=\"180\" y=\"240\" font-size=\"11\" font-weight=\"600\" fill=\"#0F766E\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Up by a fixed step, down by a fixed step",
+       "hi": "तय कदम से ऊपर, तय कदम से नीचे"
+      },
+      "g1": {
+       "en": "growth: +5 each day",
+       "hi": "वृद्धि: हर दिन +5"
+      },
+      "gv0": {
+       "en": "10",
+       "hi": "10"
+      },
+      "gv1": {
+       "en": "15",
+       "hi": "15"
+      },
+      "gv2": {
+       "en": "20",
+       "hi": "20"
+      },
+      "gv3": {
+       "en": "25",
+       "hi": "25"
+      },
+      "g2": {
+       "en": "a straight climb",
+       "hi": "सीधा चढ़ाव"
+      },
+      "g3": {
+       "en": "each step the same",
+       "hi": "हर कदम वही जोड़ता है"
+      },
+      "d1": {
+       "en": "decay: -4 each hour",
+       "hi": "क्षय: हर घंटे -4"
+      },
+      "dv0": {
+       "en": "24",
+       "hi": "24"
+      },
+      "dv1": {
+       "en": "20",
+       "hi": "20"
+      },
+      "dv2": {
+       "en": "16",
+       "hi": "16"
+      },
+      "dv3": {
+       "en": "12",
+       "hi": "12"
+      },
+      "d2": {
+       "en": "a straight fall",
+       "hi": "सीधा उतार"
+      },
+      "d3": {
+       "en": "same step taken away",
+       "hi": "हर कदम वही घटाता है"
+      },
+      "say": {
+       "en": "both linear: one rate, one step, no curves",
+       "hi": "दोनों रैखिक: एक दर, एक कदम, कोई मोड़ नहीं"
+      },
+      "note": {
+       "en": "the step is the coefficient, the start is the constant",
+       "hi": "कदम गुणांक है, शुरुआत अचर"
+      },
+      "note2": {
+       "en": "a graph of either is a straight line",
+       "hi": "दोनों का ग्राफ़ सीधी रेखा है"
+      }
+     },
+     "caption": {
+      "en": "Two panels: on the left a row of numbers 10, 15, 20, 25 marked growth of five each day, on the right 24, 20, 16, 12 marked decay of four each hour, with notes that both are linear.",
+      "hi": "दो खंड: बाएँ संख्याओं की कतार 10, 15, 20, 25 जिस पर हर दिन पाँच की वृद्धि लिखी है, दाएँ 24, 20, 16, 12 जिस पर हर घंटे चार का क्षय, और नीचे बात कि दोनों रैखिक हैं।"
+     },
+     "alt": {
+      "en": "A left panel showing growth of five a day through 10, 15, 20 and 25 with a note that it is a straight climb, and a right panel showing decay of four an hour through 24, 20, 16 and 12 with a note that it is a straight fall, and a footer that both are linear with one rule and one step.",
+      "hi": "बायाँ खंड हर दिन पाँच की वृद्धि 10, 15, 20, 25 के साथ और बात कि यह सीधा चढ़ाव है, दायाँ खंड हर घंटे चार का क्षय 24, 20, 16, 12 के साथ और बात कि यह सीधा उतार है, और नीचे बात कि दोनों रैखिक हैं, एक नियम, एक कदम।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-decay",
+     "before": {
+      "en": "Watch the water tank empty by the same amount each hour, then find the next values.",
+      "hi": "पानी की टंकी को हर घंटे उतना ही खाली होते देखो, फिर अगले मान खोजो।"
+     },
+     "after": {
+      "en": "A negative step gave the same straight pattern, only falling instead of climbing.",
+      "hi": "ऋणात्मक कदम से वही सीधा पैटर्न बना, बस चढ़ने के बजाय उतरता हुआ।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A tank holds 30 litres and gains 8 litres an hour. How much after 3 hours?",
+      "hi": "टंकी में 30 लीटर है और हर घंटे 8 लीटर बढ़ता है। 3 घंटे बाद कितना?"
+     },
+     "steps": [
+      {
+       "en": "Start with 30 litres.",
+       "hi": "30 लीटर से शुरू करो।"
+      },
+      {
+       "en": "Three hours of 8 litres is 24 litres.",
+       "hi": "आठ लीटर के तीन घंटे चौबीस लीटर।"
+      },
+      {
+       "en": "Thirty plus twenty-four is fifty-four.",
+       "hi": "तीस और चौबीस चौवन।"
+      }
+     ],
+     "answer": {
+      "en": "The tank holds 54 litres.",
+      "hi": "टंकी में 54 लीटर हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A tank holds 40 litres and loses 5 litres an hour. How much after 4 hours?",
+       "hi": "टंकी में 40 लीटर है और हर घंटे 5 लीटर घटता है। 4 घंटे बाद कितना?"
+      },
+      "shown": [
+       {
+        "en": "Four hours of five is twenty.",
+        "hi": "पाँच के चार घंटे बीस।"
+       },
+       {
+        "en": "Forty take away twenty.",
+        "hi": "चालीस में से बीस।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "A tank holds 40 litres and loses 5 litres an hour. How much after 4 hours?",
+        "hi": "टंकी में 40 लीटर है और हर घंटे 5 लीटर घटता है। 4 घंटे बाद कितना?"
+       },
+       "options": [
+        {
+         "en": "35",
+         "hi": "35"
+        },
+        {
+         "en": "60",
+         "hi": "60"
+        },
+        {
+         "en": "45",
+         "hi": "45"
+        },
+        {
+         "en": "20",
+         "hi": "20"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That takes away one hour only.",
+         "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+        },
+        {
+         "en": "That adds the loss.",
+         "hi": "वह घटाने की जगह जोड़ता है।"
+        },
+        {
+         "en": "That takes away five only.",
+         "hi": "वह सिर्फ़ पाँच घटाता है।"
+        },
+        {
+         "en": "Right: forty take away twenty is twenty.",
+         "hi": "सही: चालीस में से बीस, बीस।"
+        }
+       ],
+       "comp": false,
+       "id": "t04-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A candle is 20 cm long and burns 3 cm an hour. How long after 2 hours?",
+       "hi": "मोमबत्ती 20 सेमी है और हर घंटे 3 सेमी घटती है। 2 घंटे बाद कितनी?"
+      },
+      "options": [
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "26",
+        "hi": "26"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That takes away nine.",
+        "hi": "वह नौ घटाता है।"
+       },
+       {
+        "en": "Right: twenty take away six is fourteen.",
+        "hi": "सही: बीस में से छह, चौदह।"
+       },
+       {
+        "en": "That takes away one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+       },
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-g"
+     },
+     "hint": {
+      "en": "Multiply the step by the number of hours, then add it or take it away.",
+      "hi": "कदम को घंटों से गुणा करो, फिर जोड़ो या घटाओ।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Growth and decay need two different kinds of rule.",
+      "hi": "वृद्धि और क्षय के लिए दो अलग नियम चाहिए।"
+     },
+     "right": {
+      "en": "Growth and decay are one rule, differing only in the sign of the step.",
+      "hi": "वृद्धि और क्षय एक ही नियम हैं, फ़र्क़ सिर्फ़ कदम के चिह्न का है।"
+     },
+     "why": {
+      "en": "A decay is a growth with a negative step, so the same formula answers both.",
+      "hi": "क्षय ऋणात्मक कदम वाली वृद्धि है, इसलिए एक ही सूत्र दोनों का उत्तर देता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The value after t steps is the start plus t times the step.",
+       "hi": "t कदम बाद मान शुरुआत जमा t गुणा कदम है।"
+      },
+      {
+       "en": "The sign of the step decides growth or decay.",
+       "hi": "कदम का चिह्न वृद्धि या क्षय तय करता है।"
+      },
+      {
+       "en": "A decaying quantity reaches zero when the start equals t times the step.",
+       "hi": "घटती राशि शून्य तब पहुँचती है जब शुरुआत t गुणा कदम के बराबर हो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The candle is 24 take away 4t centimetres after t hours, so after three hours 12 centimetres are left, and it goes out when 4t reaches 24, that is after six hours.",
+      "hi": "मोमबत्ती t घंटे बाद 24 घटा 4t सेंटीमीटर है, इसलिए तीन घंटे बाद 12 सेंटीमीटर बचते हैं, और वह तब बुझती है जब 4t, 24 हो जाए, यानी छह घंटे बाद।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A tank holds 15 litres and gains 7 litres an hour. How much after 2 hours?",
+       "hi": "टंकी में 15 लीटर है और हर घंटे 7 लीटर बढ़ता है। 2 घंटे बाद कितना?"
+      },
+      "options": [
+       {
+        "en": "29",
+        "hi": "29"
+       },
+       {
+        "en": "22",
+        "hi": "22"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "31",
+        "hi": "31"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: fifteen plus fourteen is twenty-nine.",
+        "hi": "सही: पंद्रह और चौदह उनतीस।"
+       },
+       {
+        "en": "That adds one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा जोड़ता है।"
+       },
+       {
+        "en": "That adds nine.",
+        "hi": "वह नौ जोड़ता है।"
+       },
+       {
+        "en": "That adds sixteen.",
+        "hi": "वह सोलह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A candle is 30 cm long and burns 6 cm an hour. How long after 3 hours?",
+       "hi": "मोमबत्ती 30 सेमी है और हर घंटे 6 सेमी घटती है। 3 घंटे बाद कितनी?"
+      },
+      "options": [
+       {
+        "en": "48",
+        "hi": "48"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       },
+       {
+        "en": "That takes away twelve.",
+        "hi": "वह बारह घटाता है।"
+       },
+       {
+        "en": "Right: thirty take away eighteen is twelve.",
+        "hi": "सही: तीस में से अठारह, बारह।"
+       },
+       {
+        "en": "That takes away one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A jar holds 12 marbles and gains 4 a day. How many after 5 days?",
+       "hi": "जार में 12 कंचे हैं और हर दिन 4 बढ़ते हैं। 5 दिन बाद कितने?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds six days.",
+        "hi": "वह छह दिन जोड़ता है।"
+       },
+       {
+        "en": "Right: twelve plus twenty is thirty-two.",
+        "hi": "सही: बारह और बीस बत्तीस।"
+       },
+       {
+        "en": "That adds one day only.",
+        "hi": "वह सिर्फ़ एक दिन जोड़ता है।"
+       },
+       {
+        "en": "That adds three days.",
+        "hi": "वह तीन दिन जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "A candle burns 4 cm every hour. What does the negative step mean?",
+       "hi": "मोमबत्ती हर घंटे 4 सेमी घटती है। ऋणात्मक कदम का क्या अर्थ है?"
+      },
+      "options": [
+       {
+        "en": "The candle grows four each hour",
+        "hi": "मोमबत्ती चार बढ़ती है"
+       },
+       {
+        "en": "The candle is four cm long",
+        "hi": "मोमबत्ती चार सेमी की"
+       },
+       {
+        "en": "The hours count down backwards",
+        "hi": "घंटे उलटे गिनते हैं"
+       },
+       {
+        "en": "The length drops four each hour",
+        "hi": "लंबाई हर घंटे 4 घटती"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Growth needs a positive step.",
+        "hi": "वृद्धि के लिए धनात्मक कदम चाहिए।"
+       },
+       {
+        "en": "Four is the step, not the length.",
+        "hi": "चार कदम है, लंबाई नहीं।"
+       },
+       {
+        "en": "The hours still count forward.",
+        "hi": "घंटे आगे ही गिनते हैं।"
+       },
+       {
+        "en": "Right: a negative step takes away the same amount every hour.",
+        "hi": "सही: ऋणात्मक कदम हर घंटे उतना ही घटाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A tank holds 50 litres and loses 9 litres an hour. How much after 3 hours?",
+       "hi": "टंकी में 50 लीटर है और हर घंटे 9 लीटर घटता है। 3 घंटे बाद कितना?"
+      },
+      "options": [
+       {
+        "en": "41",
+        "hi": "41"
+       },
+       {
+        "en": "77",
+        "hi": "77"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "23",
+        "hi": "23"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That takes away one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+       },
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       },
+       {
+        "en": "That takes away eighteen.",
+        "hi": "वह अठारह घटाता है।"
+       },
+       {
+        "en": "Right: fifty take away twenty-seven is twenty-three.",
+        "hi": "सही: पचास में से सत्ताईस, तेईस।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A jar holds 8 marbles and gains 6 a day. How many after 4 days?",
+       "hi": "जार में 8 कंचे हैं और हर दिन 6 बढ़ते हैं। 4 दिन बाद कितने?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "38",
+        "hi": "38"
+       },
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That forgets the eight.",
+        "hi": "वह आठ भूल जाता है।"
+       },
+       {
+        "en": "That adds thirty.",
+        "hi": "वह तीस जोड़ता है।"
+       },
+       {
+        "en": "Right: eight plus twenty-four is thirty-two.",
+        "hi": "सही: आठ और चौबीस बत्तीस।"
+       },
+       {
+        "en": "That adds one day only.",
+        "hi": "वह सिर्फ़ एक दिन जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why do growth and decay share one formula?",
+       "hi": "वृद्धि और क्षय का सूत्र एक क्यों है?"
+      },
+      "options": [
+       {
+        "en": "Only the step sign is different",
+        "hi": "सिर्फ़ कदम का चिह्न अलग"
+       },
+       {
+        "en": "Both of them start from zero",
+        "hi": "दोनों शून्य से ही शुरू हैं"
+       },
+       {
+        "en": "Both of them double each step",
+        "hi": "दोनों हर कदम पर दोगुने"
+       },
+       {
+        "en": "Neither one has a constant term",
+        "hi": "दोनों में कोई अचर नहीं"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: adding a positive step and adding a negative one is one operation.",
+        "hi": "सही: धनात्मक या ऋणात्मक कदम जोड़ना एक ही काम है।"
+       },
+       {
+        "en": "Their starts differ and can be anything.",
+        "hi": "उनकी शुरुआत अलग और कोई भी हो सकती है।"
+       },
+       {
+        "en": "Doubling is not linear.",
+        "hi": "दोगुना होना रैखिक नहीं।"
+       },
+       {
+        "en": "Both have a starting constant.",
+        "hi": "दोनों में शुरुआती अचर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A candle is 18 cm long and burns 3 cm an hour. How long after 4 hours?",
+       "hi": "मोमबत्ती 18 सेमी है और हर घंटे 3 सेमी घटती है। 4 घंटे बाद कितनी?"
+      },
+      "options": [
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "06",
+        "hi": "06"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That takes away nine.",
+        "hi": "वह नौ घटाता है।"
+       },
+       {
+        "en": "Right: eighteen take away twelve is six.",
+        "hi": "सही: अठारह में से बारह, छह।"
+       },
+       {
+        "en": "That takes away one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+       },
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t04-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "title": {
+    "en": "Reading a linear relationship from a table",
+    "hi": "तालिका से रैखिक संबंध पढ़ना"
+   },
+   "short": {
+    "en": "A table whose second column rises by the same step for each step of the first describes a linear relationship y = ax + b, where the step is a and the value at zero is b.",
+    "hi": "जिस तालिका का दूसरा स्तंभ पहले के हर कदम पर उतना ही बढ़े, वह y = ax + b रैखिक संबंध बताती है, जहाँ कदम a है और शून्य पर मान b।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Read the step and the start from a table.|तालिका से कदम और शुरुआत पढ़ना।",
+     "hi": "Use the rule to answer a new row.|नियम से नई पंक्ति का उत्तर देना।"
+    }
+   ],
+   "ncert": [
+    "2.5"
+   ],
+   "terms": [
+    {
+     "en": "relationship",
+     "hi": "संबंध",
+     "gloss": {
+      "en": "a rule that pairs each value of one quantity with one value of another",
+      "hi": "नियम जो एक राशि के हर मान को दूसरी के एक मान से जोड़ता है"
+     }
+    },
+    {
+     "en": "table",
+     "hi": "तालिका",
+     "gloss": {
+      "en": "two columns of paired values",
+      "hi": "जोड़े हुए मानों के दो स्तंभ"
+     }
+    },
+    {
+     "en": "constant of the rule",
+     "hi": "नियम का अचर",
+     "gloss": {
+      "en": "the value when the other quantity is zero",
+      "hi": "दूसरी राशि शून्य होने पर मिलने वाला मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "A notebook costs 12 rupees. What do 5 notebooks cost?",
+       "hi": "एक कॉपी 12 रुपये की है। 5 कॉपियाँ कितने की?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That doubles the price.",
+        "hi": "वह मूल्य दोगुना करता है।"
+       },
+       {
+        "en": "That is five times ten.",
+        "hi": "वह पाँच गुणा दस है।"
+       },
+       {
+        "en": "Right: five times twelve is sixty.",
+        "hi": "सही: पाँच गुणा बारह साठ।"
+       },
+       {
+        "en": "That adds twelve and five.",
+        "hi": "यह बारह और पाँच जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-r"
+     },
+     "from": {
+      "en": "Class 6 tables of values",
+      "hi": "Class 6 की मान तालिका"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A taxi driver writes two columns in his book: kilometres and rupees. Every row he adds the same amount.",
+      "hi": "टैक्सी चालक अपनी कॉपी में दो स्तंभ लिखता है: किलोमीटर और रुपये। हर पंक्ति में वही राशि जुड़ती है। क्या आप उससे पूछे बिना तालिका से नियम पढ़ सकते हैं?"
+     },
+     "question": {
+      "en": "Can you read the rule off the table without asking him?",
+      "hi": "टैक्सी चालक अपनी कॉपी में दो स्तंभ लिखता है: किलोमीटर और रुपये। हर पंक्ति में वही राशि जुड़ती है। क्या आप उससे पूछे बिना तालिका से नियम पढ़ सकते हैं?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Find the step, then the start",
+      "hi": "पहले कदम, फिर शुरुआत"
+     },
+     "plain": {
+      "en": "When one quantity rises by a fixed step each time the other rises by one, the pair sits on a linear relationship of the form y = ax + b. The step is a and the value at zero is b, and either one value of x or two rows of the table is enough to find both.",
+      "hi": "जब एक राशि हर बार तय कदम से बढ़ती है और दूसरी एक से, तो जोड़ी y = ax + b रूप के रैखिक संबंध पर बैठती है। कदम a है और शून्य पर मान b, और x का एक मान या तालिका की दो पंक्तियाँ दोनों निकालने के लिए काफ़ी हैं।"
+     },
+     "body": [
+      {
+       "en": "The step is the difference between consecutive values in the second column.",
+       "hi": "कदम दूसरे स्तंभ के लगातार मानों का अंतर है।"
+      },
+      {
+       "en": "Putting zero for the first quantity gives the constant b.",
+       "hi": "पहली राशि की जगह शून्य रखने पर अचर b मिलता है।"
+      },
+      {
+       "en": "Once a and b are known the rule answers every row.",
+       "hi": "a और b मिलने पर नियम हर पंक्ति का उत्तर देता है।"
+      },
+      {
+       "en": "A table whose second column jumps by different amounts is not linear.",
+       "hi": "जिस तालिका का दूसरा स्तंभ अलग-अलग मात्रा से बढ़े वह रैखिक नहीं।"
+      }
+     ],
+     "board": {
+      "en": "A linear relationship is a step and a start, and a table is enough to find both.",
+      "hi": "रैखिक संबंध एक कदम और एक शुरुआत है, और तालिका दोनों निकालने के लिए काफ़ी है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A table that hides one rule",
+      "hi": "एक नियम छिपाने वाली तालिका"
+     },
+     "svg": "<svg viewBox=\"0 0 360 262\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"246\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"24\" y=\"52\" width=\"152\" height=\"106\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#0369A1\" stroke-width=\"1.4\"/><text data-t=\"h1\" x=\"100\" y=\"72\" font-size=\"12\" font-weight=\"700\" fill=\"#0369A1\" text-anchor=\"middle\"></text><text data-t=\"r1\" x=\"100\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"r2\" x=\"100\" y=\"116\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"r3\" x=\"100\" y=\"136\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"184\" y=\"52\" width=\"152\" height=\"106\" rx=\"1.6\" fill=\"#E4F3EA\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"h2\" x=\"260\" y=\"72\" font-size=\"12\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"s1\" x=\"260\" y=\"96\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"s2\" x=\"260\" y=\"116\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"s3\" x=\"260\" y=\"136\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"178\" y1=\"105\" x2=\"176.0\" y2=\"105.0\" stroke=\"#E8702A\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><polygon points=\"182.0,105.0 176.6,107.6 176.6,102.4\" fill=\"#E8702A\"/><text data-t=\"say\" x=\"180\" y=\"176\" font-size=\"12\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><rect x=\"40\" y=\"190\" width=\"280\" height=\"32\" rx=\"1.6\" fill=\"#E3EEF9\" stroke=\"#E8702A\" stroke-width=\"8\"/><text data-t=\"rule\" x=\"180\" y=\"210\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"240\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "Two quantities, one rule",
+       "hi": "दो राशियाँ, एक नियम"
+      },
+      "h1": {
+       "en": "kilometres k",
+       "hi": "किलोमीटर k"
+      },
+      "r1": {
+       "en": "2",
+       "hi": "2"
+      },
+      "r2": {
+       "en": "4",
+       "hi": "4"
+      },
+      "r3": {
+       "en": "6",
+       "hi": "6"
+      },
+      "h2": {
+       "en": "fare in rupees",
+       "hi": "किराया रुपयों में"
+      },
+      "s1": {
+       "en": "50",
+       "hi": "50"
+      },
+      "s2": {
+       "en": "70",
+       "hi": "70"
+      },
+      "s3": {
+       "en": "90",
+       "hi": "90"
+      },
+      "say": {
+       "en": "a table of a linear relationship: each step adds 20",
+       "hi": "रैखिक संबंध की तालिका: हर कदम 20 जोड़ता है"
+      },
+      "rule": {
+       "en": "fare = 20k + 10",
+       "hi": "किराया = 20k + 10"
+      },
+      "note": {
+       "en": "the 10 is the constant of the rule",
+       "hi": "10 नियम का अचर है"
+      }
+     },
+     "caption": {
+      "en": "Two columns, kilometres 2, 4, 6 on the left and fares 50, 70, 90 on the right, with the rule fare equals twenty k plus ten written below.",
+      "hi": "दो स्तंभ, बाएँ किलोमीटर 2, 4, 6 और दाएँ किराया 50, 70, 90, नीचे नियम किराया बराबर बीस k जोड़ दस लिखा है।"
+     },
+     "alt": {
+      "en": "A left column headed kilometres listing 2, 4 and 6, a right column headed fare listing 50, 70 and 90, an arrow between them, a note that each extra kilometre adds the same twenty, the rule fare equals twenty k plus ten, and a note that one value of k gives exactly one fare.",
+      "hi": "बायाँ स्तंभ किलोमीटर में 2, 4 और 6, दायाँ स्तंभ किराये में 50, 70 और 90, बीच में तीर, बात कि हर अतिरिक्त किलोमीटर वही बीस जोड़ता है, नियम किराया बराबर बीस k जोड़ दस, और बात कि k का एक मान ठीक एक किराया देता है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-situations",
+     "before": {
+      "en": "Match each daily-life situation to the linear rule that describes it.",
+      "hi": "रोज़ की हर स्थिति को उस रैखिक नियम से मिलाओ जो उसे बताता है।"
+     },
+     "after": {
+      "en": "In every rule the fixed part was the start and the multiplied part was the step, the same reading a table gives.",
+      "hi": "हर नियम में स्थिर भाग शुरुआत था और गुणा वाला भाग कदम, ठीक वैसे ही जैसे तालिका से पढ़ते हैं।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "A table gives 3 pencils for 21 rupees and 5 pencils for 35 rupees. What is the rule?",
+      "hi": "तालिका कहती है 3 पेंसिल 21 रुपये और 5 पेंसिल 35 रुपये। नियम क्या है?"
+     },
+     "steps": [
+      {
+       "en": "Two more pencils cost fourteen rupees more.",
+       "hi": "दो पेंसिल ज़्यादा, चौदह रुपये ज़्यादा।"
+      },
+      {
+       "en": "One pencil costs seven rupees.",
+       "hi": "एक पेंसिल सात रुपये की।"
+      },
+      {
+       "en": "Seven times three is twenty-one, so the start is zero.",
+       "hi": "सात गुणा तीन इक्कीस, इसलिए शुरुआत शून्य।"
+      }
+     ],
+     "answer": {
+      "en": "The rule is cost = 7n.",
+      "hi": "नियम है लागत = 7n।"
+     },
+     "faded": {
+      "problem": {
+       "en": "A table gives 2 pens for 26 rupees and 4 pens for 42 rupees. What is the rule?",
+       "hi": "तालिका कहती है 2 कलम 26 रुपये और 4 कलम 42 रुपये। नियम क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Two more pens cost sixteen rupees more.",
+        "hi": "दो कलम ज़्यादा, सोलह रुपये ज़्यादा।"
+       },
+       {
+        "en": "So one pen costs eight, and the start is ten.",
+        "hi": "तो एक कलम आठ का, और शुरुआत दस।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Pens cost 8 rupees each and 10 rupees is added once. What do 4 pens cost?",
+        "hi": "हर कलम 8 रुपये और एक बार 10 रुपये जुड़ते हैं। 4 कलम कितने के?"
+       },
+       "options": [
+        {
+         "en": "32",
+         "hi": "32"
+        },
+        {
+         "en": "40",
+         "hi": "40"
+        },
+        {
+         "en": "48",
+         "hi": "48"
+        },
+        {
+         "en": "42",
+         "hi": "42"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "That forgets the ten.",
+         "hi": "वह दस भूल जाता है।"
+        },
+        {
+         "en": "That is the pens alone.",
+         "hi": "वह सिर्फ़ कलम हैं।"
+        },
+        {
+         "en": "That adds sixteen.",
+         "hi": "वह सोलह जोड़ता है।"
+        },
+        {
+         "en": "Right: thirty-two plus ten is forty-two.",
+         "hi": "सही: बत्तीस और दस बयालीस।"
+        }
+       ],
+       "comp": false,
+       "id": "t05-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fares are 15 rupees a kilometre plus 30 rupees. What is the fare for 4 kilometres?",
+       "hi": "किराया 15 रुपये प्रति किलोमीटर और 30 रुपये। 4 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That doubles the fare.",
+        "hi": "वह किराया दोगुना करता है।"
+       },
+       {
+        "en": "Right: sixty plus thirty is ninety.",
+        "hi": "सही: साठ और तीस नब्बे।"
+       },
+       {
+        "en": "That forgets the thirty.",
+        "hi": "वह तीस भूल जाता है।"
+       },
+       {
+        "en": "That is five kilometres.",
+        "hi": "वह पाँच किलोमीटर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-g"
+     },
+     "hint": {
+      "en": "Multiply the rate by the quantity, then add the constant.",
+      "hi": "दर को मात्रा से गुणा करो, फिर अचर जोड़ो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A table with a constant step can be read as any rule you like.",
+      "hi": "अचर कदम वाली तालिका को मनचाहा नियम माना जा सकता है।"
+     },
+     "right": {
+      "en": "A table with a constant step fixes one rule and no other.",
+      "hi": "अचर कदम वाली तालिका एक ही नियम तय करती है, दूसरा नहीं।"
+     },
+     "why": {
+      "en": "The step and the value at zero together pin the rule down completely.",
+      "hi": "कदम और शून्य पर मान मिलकर नियम को पूरी तरह तय करते हैं।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "The step is the change in the second column for one step of the first.",
+       "hi": "कदम दूसरे स्तंभ में पहले के एक कदम पर हुआ बदलाव है।"
+      },
+      {
+       "en": "The constant is the second value when the first is zero.",
+       "hi": "अचर वह दूसरा मान है जब पहला शून्य हो।"
+      },
+      {
+       "en": "A linear relationship gives exactly one value for each value of the other quantity.",
+       "hi": "रैखिक संबंध दूसरी राशि के हर मान के लिए ठीक एक मान देता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The table is the rule written out: two kilometres cost fifty and four cost seventy, so each kilometre adds twenty and the ten rupees at the start is what the fare is before the wheels move.",
+      "hi": "तालिका नियम ही है: दो किलोमीटर पचास और चार सत्तर, इसलिए हर किलोमीटर बीस जोड़ता है और शुरू के दस रुपये वह किराया हैं जो पहिए चलने से पहले लगता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Pens cost 9 rupees each and 5 rupees is added once. What do 3 pens cost?",
+       "hi": "हर कलम 9 रुपये और एक बार 5 रुपये जुड़ते हैं। 3 कलम कितने के?"
+      },
+      "options": [
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "27",
+        "hi": "27"
+       },
+       {
+        "en": "35",
+        "hi": "35"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: twenty-seven plus five is thirty-two.",
+        "hi": "सही: सत्ताईस और पाँच बत्तीस।"
+       },
+       {
+        "en": "That forgets the five.",
+        "hi": "वह पाँच भूल जाता है।"
+       },
+       {
+        "en": "That is four pens.",
+        "hi": "वह चार कलम हैं।"
+       },
+       {
+        "en": "That adds three.",
+        "hi": "वह तीन जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fares are 12 rupees a kilometre plus 20 rupees. What is the fare for 5 kilometres?",
+       "hi": "किराया 12 रुपये प्रति किलोमीटर और 20 रुपये। 5 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "45",
+        "hi": "45"
+       },
+       {
+        "en": "80",
+        "hi": "80"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds forty.",
+        "hi": "वह चालीस जोड़ता है।"
+       },
+       {
+        "en": "Right: sixty plus twenty is eighty.",
+        "hi": "सही: साठ और बीस अस्सी।"
+       },
+       {
+        "en": "That forgets the twenty.",
+        "hi": "वह बीस भूल जाता है।"
+       },
+       {
+        "en": "That is four kilometres.",
+        "hi": "वह चार किलोमीटर है।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A table pairs 2 with 14 and 5 with 35. What is the rule?",
+       "hi": "तालिका 2 को 14 और 5 को 35 से जोड़ती है। नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "Cost is 2n",
+        "hi": "लागत 2n है"
+       },
+       {
+        "en": "Cost is 5n",
+        "hi": "लागत 5n है"
+       },
+       {
+        "en": "Cost is 9n",
+        "hi": "लागत 9n है"
+       },
+       {
+        "en": "Cost is 7n",
+        "hi": "लागत 7n है"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Two times two is four, not fourteen.",
+        "hi": "दो गुणा दो चार, चौदह नहीं।"
+       },
+       {
+        "en": "Five times five is twenty-five, not thirty-five.",
+        "hi": "पाँच गुणा पाँच पच्चीस, पैंतीस नहीं।"
+       },
+       {
+        "en": "Nine times two is eighteen, not fourteen.",
+        "hi": "नौ गुणा दो अठारह, चौदह नहीं।"
+       },
+       {
+        "en": "Right: fourteen for two is seven each, and thirty-five for five is seven each.",
+        "hi": "सही: दो के चौदह, सात प्रति; पाँच के पैंतीस, सात प्रति।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "In fare = 20k + 10, what does the 10 stand for?",
+       "hi": "किराया = 20k + 10 में 10 क्या दर्शाता है?"
+      },
+      "options": [
+       {
+        "en": "The fare before you travel",
+        "hi": "पहले का किराया ही"
+       },
+       {
+        "en": "The rate for each kilometre",
+        "hi": "प्रति किलोमीटर दर"
+       },
+       {
+        "en": "The number of kilometres",
+        "hi": "किलोमीटर की संख्या"
+       },
+       {
+        "en": "The total of two fares",
+        "hi": "दो किरायों का योग"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: at zero kilometres the fare is ten.",
+        "hi": "सही: शून्य किलोमीटर पर किराया दस है।"
+       },
+       {
+        "en": "Twenty is the rate.",
+        "hi": "बीस दर है।"
+       },
+       {
+        "en": "k is the distance.",
+        "hi": "k दूरी है।"
+       },
+       {
+        "en": "It is one constant, not a total.",
+        "hi": "वह एक अचर है, योग नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Pens cost 11 rupees each and 4 rupees is added once. What do 6 pens cost?",
+       "hi": "हर कलम 11 रुपये और एक बार 4 रुपये जुड़ते हैं। 6 कलम कितने के?"
+      },
+      "options": [
+       {
+        "en": "74",
+        "hi": "74"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       },
+       {
+        "en": "66",
+        "hi": "66"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds eight.",
+        "hi": "वह आठ जोड़ता है।"
+       },
+       {
+        "en": "That is five pens.",
+        "hi": "वह पाँच कलम हैं।"
+       },
+       {
+        "en": "Right: sixty-six plus four is seventy.",
+        "hi": "सही: छियासठ और चार सत्तर।"
+       },
+       {
+        "en": "That forgets the four.",
+        "hi": "वह चार भूल जाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Fares are 18 rupees a kilometre plus 25 rupees. What is the fare for 2 kilometres?",
+       "hi": "किराया 18 रुपये प्रति किलोमीटर और 25 रुपये। 2 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "43",
+        "hi": "43"
+       },
+       {
+        "en": "50",
+        "hi": "50"
+       },
+       {
+        "en": "61",
+        "hi": "61"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the twenty-five.",
+        "hi": "वह पच्चीस भूल जाता है।"
+       },
+       {
+        "en": "That adds seven.",
+        "hi": "वह सात जोड़ता है।"
+       },
+       {
+        "en": "That is two fares of twenty-five.",
+        "hi": "वह पच्चीस के दो किराए हैं।"
+       },
+       {
+        "en": "Right: thirty-six plus twenty-five is sixty-one.",
+        "hi": "सही: छत्तीस और पच्चीस इकसठ।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why does a table with a constant step fix the rule completely?",
+       "hi": "अचर कदम वाली तालिका नियम पूरी तरह क्यों तय करती है?"
+      },
+      "options": [
+       {
+        "en": "The rule keeps the same sign",
+        "hi": "नियम का चिह्न नहीं बदलता"
+       },
+       {
+        "en": "Two numbers make the whole rule",
+        "hi": "दो संख्याएँ ही पूरा नियम"
+       },
+       {
+        "en": "Every table has a single row here",
+        "hi": "हर तालिका में एक पंक्ति"
+       },
+       {
+        "en": "The values are all even ones",
+        "hi": "मान हमेशा सम होते हैं"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "The sign can change with the step.",
+        "hi": "चिह्न कदम से बदल सकता है।"
+       },
+       {
+        "en": "Right: a rule has only those two numbers to find.",
+        "hi": "सही: नियम में ढूँढ़ने को वही दो संख्याएँ हैं।"
+       },
+       {
+        "en": "Tables can have many rows.",
+        "hi": "तालिका में कई पंक्तियाँ हो सकती हैं।"
+       },
+       {
+        "en": "Values need not be even.",
+        "hi": "मान सम होना ज़रूरी नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "A table pairs 3 with 17 and 6 with 29. What is the rule?",
+       "hi": "तालिका 3 को 17 और 6 को 29 से जोड़ती है। नियम क्या है?"
+      },
+      "options": [
+       {
+        "en": "6n + 5",
+        "hi": "6n + 5"
+       },
+       {
+        "en": "3n + 8",
+        "hi": "3n + 8"
+       },
+       {
+        "en": "4n + 5",
+        "hi": "4n + 5"
+       },
+       {
+        "en": "4n + 1",
+        "hi": "4n + 1"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That doubles the rate.",
+        "hi": "वह दर दोगुनी करता है।"
+       },
+       {
+        "en": "That gives seventeen for three, but twenty-six for six.",
+        "hi": "वह तीन पर सत्रह देता है, छह पर छब्बीस।"
+       },
+       {
+        "en": "Right: each step of three adds twelve, so the rate is four, and three fours need five more.",
+        "hi": "सही: तीन का कदम बारह जोड़ता है, दर चार, और तीन चौके में पाँच और चाहिए।"
+       },
+       {
+        "en": "That gives seventeen for three, but fourteen for six.",
+        "hi": "वह तीन पर सत्रह देता है, छह पर चौदह।"
+       }
+      ],
+      "comp": false,
+      "id": "t05-c8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "title": {
+    "en": "Visualising a linear relationship",
+    "hi": "रैखिक संबंध को देखना"
+   },
+   "short": {
+    "en": "Plotting every pair that fits y = ax + b gives one straight line: it crosses the y axis at b and rises a for each step along, so the graph shows the start and the step at once.",
+    "hi": "y = ax + b पर बैठने वाला हर जोड़ा लगाने पर एक सीधी रेखा मिलती है: वह y अक्ष को b पर काटती है और हर कदम पर a ऊपर जाती है, इसलिए ग्राफ़ शुरुआत और कदम एक साथ दिखाता है।"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Plot a table of a linear rule.|रैखिक नियम की तालिका लगाना।",
+     "hi": "Read the intercept and the step off the line.|रेखा से अंत:खंड और कदम पढ़ना।"
+    }
+   ],
+   "ncert": [
+    "2.6"
+   ],
+   "terms": [
+    {
+     "en": "graph",
+     "hi": "ग्राफ़",
+     "gloss": {
+      "en": "a picture of every pair that fits the rule",
+      "hi": "नियम पर बैठने वाले हर जोड़े का चित्र"
+     }
+    },
+    {
+     "en": "straight line",
+     "hi": "सीधी रेखा",
+     "gloss": {
+      "en": "what a linear relationship draws",
+      "hi": "रैखिक संबंध जो खींचता है"
+     }
+    },
+    {
+     "en": "intercept",
+     "hi": "अंत:खंड",
+     "gloss": {
+      "en": "where the line crosses an axis",
+      "hi": "जहाँ रेखा किसी अक्ष को काटती है"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "On a grid, which pair is three right and two up from the origin?",
+       "hi": "जाली पर मूल बिंदु से तीन दाएँ और दो ऊपर कौन-सी जोड़ी है?"
+      },
+      "options": [
+       {
+        "en": "(3, 2)",
+        "hi": "(3, 2)"
+       },
+       {
+        "en": "(2, 3)",
+        "hi": "(2, 3)"
+       },
+       {
+        "en": "(3, -2)",
+        "hi": "(3, -2)"
+       },
+       {
+        "en": "(-3, 2)",
+        "hi": "(-3, 2)"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: the first number counts along x.",
+        "hi": "सही: पहली संख्या x पर गिनती है।"
+       },
+       {
+        "en": "That is two right and three up.",
+        "hi": "वह दो दाएँ और तीन ऊपर है।"
+       },
+       {
+        "en": "That is three right and two down.",
+        "hi": "वह तीन दाएँ और दो नीचे है।"
+       },
+       {
+        "en": "That is three left.",
+        "hi": "वह तीन बाएँ है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-r"
+     },
+     "from": {
+      "en": "Chapter 1 pairs on a grid",
+      "hi": "अध्याय 1 की जाली पर जोड़ियाँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A taxi driver plots his fares on graph paper, kilometres along and rupees up. Every point lands on one straight line.",
+      "hi": "टैक्सी चालक ग्राफ़ पेपर पर किराए लगाता है, किलोमीटर आड़े और रुपये सीधे। हर बिंदु एक सीधी रेखा पर आता है। वह रेखा उसके दाम के बारे में क्या बताती है?"
+     },
+     "question": {
+      "en": "What does that line tell you about his charges?",
+      "hi": "टैक्सी चालक ग्राफ़ पेपर पर किराए लगाता है, किलोमीटर आड़े और रुपये सीधे। हर बिंदु एक सीधी रेखा पर आता है। वह रेखा उसके दाम के बारे में क्या बताती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A straight line, crossing y at b",
+      "hi": "सीधी रेखा, y को b पर काटती"
+     },
+     "plain": {
+      "en": "Plot every pair that fits y = ax + b and the points fall on one straight line. The line crosses the y axis at b, the value when x is zero, and its steepness is a, so a bigger a tilts it up faster.",
+      "hi": "y = ax + b पर बैठने वाला हर जोड़ा लगाओ तो बिंदु एक सीधी रेखा पर आते हैं। रेखा y अक्ष को b पर काटती है, वह मान जब x शून्य है, और उसका ढाल a है, इसलिए बड़ा a उसे तेज़ी से ऊपर झुकाता है।"
+     },
+     "body": [
+      {
+       "en": "The intercept b is read where the line meets the y axis.",
+       "hi": "अंत:खंड b वहाँ पढ़ा जाता है जहाँ रेखा y अक्ष से मिलती है।"
+      },
+      {
+       "en": "The step a is read by going one along and seeing how far up the line moves.",
+       "hi": "कदम a एक आगे जाकर देखकर पढ़ा जाता है कि रेखा कितना ऊपर जाती है।"
+      },
+      {
+       "en": "A curved graph does not come from a linear rule.",
+       "hi": "मुड़ा ग्राफ़ रैखिक नियम से नहीं आता।"
+      },
+      {
+       "en": "Where the line meets the x axis is where the value is zero.",
+       "hi": "जहाँ रेखा x अक्ष से मिलती है वहाँ मान शून्य होता है।"
+      }
+     ],
+     "board": {
+      "en": "Every pair of a linear rule lands on one straight line, and the line shows both the step and the start.",
+      "hi": "रैखिक नियम का हर जोड़ा एक सीधी रेखा पर आता है, और रेखा कदम और शुरुआत दोनों दिखाती है।"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "A straight line through plotted points",
+      "hi": "लगाए बिंदुओं से जाती सीधी रेखा"
+     },
+     "svg": "<svg viewBox=\"0 0 360 276\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"344\" height=\"260\" rx=\"10\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.4\"/><text data-t=\"t\" x=\"180\" y=\"28\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><line x1=\"60\" y1=\"220\" x2=\"340\" y2=\"220\" stroke=\"#1C1B1A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"220\" x2=\"60\" y2=\"60\" stroke=\"#1C1B1A\" stroke-width=\"2.0\" stroke-linecap=\"round\"/><line x1=\"60\" y1=\"200\" x2=\"120\" y2=\"80\" stroke=\"#E8702A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"200\" r=\"4.5\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><circle cx=\"80\" cy=\"160\" r=\"4.5\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><circle cx=\"100\" cy=\"120\" r=\"4.5\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><circle cx=\"120\" cy=\"80\" r=\"4.5\" fill=\"#0F766E\" stroke=\"#0F766E\" stroke-width=\"1.4\"/><text data-t=\"b\" x=\"48\" y=\"204\" font-size=\"13\" font-weight=\"700\" fill=\"#0F766E\" text-anchor=\"middle\"></text><text data-t=\"x1\" x=\"348\" y=\"224\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"y1\" x=\"48\" y=\"66\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"up\" x=\"250\" y=\"120\" font-size=\"11\" font-weight=\"600\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"say\" x=\"180\" y=\"244\" font-size=\"13\" font-weight=\"700\" fill=\"#1C1B1A\" text-anchor=\"middle\"></text><text data-t=\"note\" x=\"180\" y=\"260\" font-size=\"11\" font-weight=\"600\" fill=\"#0F766E\" text-anchor=\"middle\"></text></svg>",
+     "texts": {
+      "t": {
+       "en": "The points line up",
+       "hi": "बिंदु एक सीध में"
+      },
+      "b": {
+       "en": "b",
+       "hi": "b"
+      },
+      "x1": {
+       "en": "x",
+       "hi": "x"
+      },
+      "y1": {
+       "en": "y",
+       "hi": "y"
+      },
+      "up": {
+       "en": "up 2 for every 1 along",
+       "hi": "हर 1 आगे पर 2 ऊपर"
+      },
+      "say": {
+       "en": "a straight line: y = ax + b",
+       "hi": "सीधी रेखा: y = ax + b"
+      },
+      "note": {
+       "en": "graph crosses y at b: the intercept",
+       "hi": "ग्राफ़ y को b पर: अंत:खंड"
+      }
+     },
+     "caption": {
+      "en": "Two axes with an orange straight line crossing the y axis at b and rising two units for every two along, with teal points plotted along it and the rule y equals a x plus b written below.",
+      "hi": "दो अक्ष, नारंगी सीधी रेखा y अक्ष को b पर काटती है और हर दो आगे पर दो ऊपर जाती है, उस पर हरे बिंदु लगे हैं, नीचे नियम y बराबर a x जोड़ b लिखा है।"
+     },
+     "alt": {
+      "en": "A graph with two axes, a straight orange line rising from the y axis at b, four teal points plotted along it at equal steps, a note that it goes up two for every two along, and a footer that the graph of y equals a x plus b is a straight line crossing the y axis at b.",
+      "hi": "ग्राफ़ में दो अक्ष, y अक्ष पर b से चढ़ती नारंगी सीधी रेखा, उस पर बराबर कदमों पर चार हरे बिंदु, बात कि हर दो आगे पर दो ऊपर, और नीचे बात कि y बराबर a x जोड़ b का ग्राफ़ सीधी रेखा है जो y अक्ष को b पर काटती है।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh1-ch02-line-sliders",
+     "before": {
+      "en": "Move the sliders, watch the point travel along the line, then read where the line meets the y axis.",
+      "hi": "स्लाइडर खिसकाओ, बिंदु को रेखा पर चलते देखो, फिर पढ़ो कि रेखा y-अक्ष से कहाँ मिलती है।"
+     },
+     "after": {
+      "en": "Every point fell on the same straight line, and the line met the y axis at the constant.",
+      "hi": "हर बिंदु एक ही सीधी रेखा पर था, और रेखा y-अक्ष से अचर पद पर मिली।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Plot y = 2x + 1 for x = 0, 1, 2.",
+      "hi": "x = 0, 1, 2 के लिए y = 2x + 1 लगाओ।"
+     },
+     "steps": [
+      {
+       "en": "At x = 0, y is 1.",
+       "hi": "x = 0 पर y = 1।"
+      },
+      {
+       "en": "At x = 1, y is 3.",
+       "hi": "x = 1 पर y = 3।"
+      },
+      {
+       "en": "At x = 2, y is 5, and the three points line up.",
+       "hi": "x = 2 पर y = 5, और तीनों बिंदु एक सीध में।"
+      }
+     ],
+     "answer": {
+      "en": "The points (0, 1), (1, 3) and (2, 5) lie on a straight line.",
+      "hi": "बिंदु (0, 1), (1, 3) और (2, 5) एक सीधी रेखा पर हैं।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Plot y = 3x + 2 for x = 0 and x = 1. What is y at x = 1?",
+       "hi": "x = 0 और x = 1 के लिए y = 3x + 2 लगाओ। x = 1 पर y क्या है?"
+      },
+      "shown": [
+       {
+        "en": "Three times one, then add two.",
+        "hi": "तीन गुणा एक, फिर दो जोड़ो।"
+       },
+       {
+        "en": "Three plus two.",
+        "hi": "तीन और दो।"
+       }
+      ],
+      "item": {
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "For y = 3x + 2, what is y when x is 1?",
+        "hi": "y = 3x + 2 में x = 1 पर y क्या है?"
+       },
+       "options": [
+        {
+         "en": "03",
+         "hi": "03"
+        },
+        {
+         "en": "08",
+         "hi": "08"
+        },
+        {
+         "en": "05",
+         "hi": "05"
+        },
+        {
+         "en": "06",
+         "hi": "06"
+        }
+       ],
+       "answer": 2,
+       "why": [
+        {
+         "en": "That forgets the three times.",
+         "hi": "वह तीन गुणा भूल जाता है।"
+        },
+        {
+         "en": "That adds five.",
+         "hi": "वह पाँच जोड़ता है।"
+        },
+        {
+         "en": "Right: three plus two is five.",
+         "hi": "सही: तीन और दो पाँच।"
+        },
+        {
+         "en": "That forgets the two.",
+         "hi": "वह दो भूल जाता है।"
+        }
+       ],
+       "comp": false,
+       "id": "t06-f"
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 4x + 1, what is y when x is 2?",
+       "hi": "y = 4x + 1 में x = 2 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "08",
+        "hi": "08"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "06",
+        "hi": "06"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: eight plus one is nine.",
+        "hi": "सही: आठ और एक नौ।"
+       },
+       {
+        "en": "That forgets the one.",
+        "hi": "वह एक भूल जाता है।"
+       },
+       {
+        "en": "That forgets the four times.",
+        "hi": "वह चार गुणा भूल जाता है।"
+       },
+       {
+        "en": "That adds six.",
+        "hi": "वह छह जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-g"
+     },
+     "hint": {
+      "en": "Put the x into the rule and work out the number.",
+      "hi": "x को नियम में रखो और संख्या निकालो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The graph of a linear rule is a curve.",
+      "hi": "रैखिक नियम का ग्राफ़ मुड़ा होता है।"
+     },
+     "right": {
+      "en": "The graph of a linear rule is always a straight line.",
+      "hi": "रैखिक नियम का ग्राफ़ हमेशा सीधी रेखा होता है।"
+     },
+     "why": {
+      "en": "Two points on the line fix the whole line, because a straight line has one slope.",
+      "hi": "रेखा के दो बिंदु पूरी रेखा तय करते हैं, क्योंकि सीधी रेखा का एक ही ढाल होता है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "Every pair of a linear rule lies on one straight line.",
+       "hi": "रैखिक नियम का हर जोड़ा एक सीधी रेखा पर होता है।"
+      },
+      {
+       "en": "The line crosses the y axis at the constant b.",
+       "hi": "रेखा y अक्ष को अचर b पर काटती है।"
+      },
+      {
+       "en": "The step a is the slope: how far up the line rises for one along.",
+       "hi": "कदम a ढाल है: एक आगे पर रेखा कितना ऊपर जाती है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The driver s points lie on one straight line: it meets the y axis at the charge before the wheels move, and its steepness is the rate for each kilometre.",
+      "hi": "चालक के बिंदु एक सीधी रेखा पर हैं: वह y अक्ष से उस शुल्क पर मिलती है जो पहिए चलने से पहले लगता है, और उसकी ढाल हर किलोमीटर की दर है।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "Every fare the taxi can charge is one pair on one straight line, and the line itself is the rule ax + b that the whole chapter has been building.",
+      "hi": "टैक्सी का हर किराया उसी एक सीधी रेखा पर एक जोड़ा है, और वह रेखा ही वह नियम ax + b है जिसे पूरा अध्याय बना रहा था।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 2x + 3, what is y when x is 4?",
+       "hi": "y = 2x + 3 में x = 4 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "09",
+        "hi": "09"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "08",
+        "hi": "08"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the three.",
+        "hi": "वह तीन भूल जाता है।"
+       },
+       {
+        "en": "That forgets the two times.",
+        "hi": "वह दो गुणा भूल जाता है।"
+       },
+       {
+        "en": "That adds five.",
+        "hi": "वह पाँच जोड़ता है।"
+       },
+       {
+        "en": "Right: eight plus three is eleven.",
+        "hi": "सही: आठ और तीन ग्यारह।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c1"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 5x + 1, what is y when x is 2?",
+       "hi": "y = 5x + 1 में x = 2 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That forgets the five times.",
+        "hi": "वह पाँच गुणा भूल जाता है।"
+       },
+       {
+        "en": "Right: ten plus one is eleven.",
+        "hi": "सही: दस और एक ग्यारह।"
+       },
+       {
+        "en": "That forgets the one.",
+        "hi": "वह एक भूल जाता है।"
+       },
+       {
+        "en": "That adds two.",
+        "hi": "वह दो जोड़ता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c2"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "Where does the line y = 3x + 7 cross the y axis?",
+       "hi": "रेखा y = 3x + 7 y अक्ष को कहाँ काटती है?"
+      },
+      "options": [
+       {
+        "en": "At 7",
+        "hi": "7 पर"
+       },
+       {
+        "en": "At 3",
+        "hi": "3 पर"
+       },
+       {
+        "en": "At 10",
+        "hi": "10 पर"
+       },
+       {
+        "en": "At 4",
+        "hi": "4 पर"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: putting x equal to zero leaves seven.",
+        "hi": "सही: x शून्य रखने पर सात बचता है।"
+       },
+       {
+        "en": "Three is the step, not the crossing.",
+        "hi": "तीन कदम है, कटान नहीं।"
+       },
+       {
+        "en": "Ten is a value on the line, not the crossing.",
+        "hi": "दस रेखा पर मान है, कटान नहीं।"
+       },
+       {
+        "en": "Four appears nowhere in the rule.",
+        "hi": "चार नियम में कहीं नहीं।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c3"
+     },
+     {
+      "type": "mcq",
+      "bloom": "understand",
+      "q": {
+       "en": "What does the step a in y = ax + b do to the line?",
+       "hi": "y = ax + b में कदम a रेखा के साथ क्या करता है?"
+      },
+      "options": [
+       {
+        "en": "It makes the whole line curve",
+        "hi": "वह पूरी रेखा मोड़ देता"
+       },
+       {
+        "en": "It fixes where the line starts",
+        "hi": "वह रेखा की शुरुआत तय करता"
+       },
+       {
+        "en": "It sets how steep the line is",
+        "hi": "वह रेखा की ढाल तय करता"
+       },
+       {
+        "en": "It moves the line left and right",
+        "hi": "वह उसे बाएँ-दाएँ खिसकाता"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "Only a higher power curves it.",
+        "hi": "सिर्फ़ बड़ी घात उसे मोड़ती है।"
+       },
+       {
+        "en": "The constant fixes the start.",
+        "hi": "अचर शुरुआत तय करता है।"
+       },
+       {
+        "en": "Right: a bigger step gives a steeper line.",
+        "hi": "सही: बड़ा कदम रेखा को तेज़ ढाल देता है।"
+       },
+       {
+        "en": "The constant moves the line up or down.",
+        "hi": "अचर रेखा को ऊपर-नीचे खिसकाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c4"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 6x + 2, what is y when x is 3?",
+       "hi": "y = 6x + 2 में x = 3 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That adds sixteen.",
+        "hi": "वह सोलह जोड़ता है।"
+       },
+       {
+        "en": "Right: eighteen plus two is twenty.",
+        "hi": "सही: अठारह और दो बीस।"
+       },
+       {
+        "en": "That forgets the two.",
+        "hi": "वह दो भूल जाता है।"
+       },
+       {
+        "en": "That forgets the six times.",
+        "hi": "वह छह गुणा भूल जाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c5"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 2x + 9, what is y when x is 5?",
+       "hi": "y = 2x + 9 में x = 5 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "21",
+        "hi": "21"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "19",
+        "hi": "19"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the nine.",
+        "hi": "वह नौ भूल जाता है।"
+       },
+       {
+        "en": "That forgets the two times.",
+        "hi": "वह दो गुणा भूल जाता है।"
+       },
+       {
+        "en": "That adds sixteen.",
+        "hi": "वह सोलह जोड़ता है।"
+       },
+       {
+        "en": "Right: ten plus nine is nineteen.",
+        "hi": "सही: दस और नौ उन्नीस।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c6"
+     },
+     {
+      "type": "mcq",
+      "bloom": "analyse",
+      "q": {
+       "en": "Why do the plotted points of a linear rule lie in one line?",
+       "hi": "रैखिक नियम के लगाए बिंदु एक सीध में क्यों आते हैं?"
+      },
+      "options": [
+       {
+        "en": "The numbers are all small",
+        "hi": "सारी संख्याएँ छोटी हैं"
+       },
+       {
+        "en": "The axes are drawn flat",
+        "hi": "अक्ष सपाट बने हैं"
+       },
+       {
+        "en": "The points are chosen by hand",
+        "hi": "बिंदु हाथ से चुने जाते"
+       },
+       {
+        "en": "Every step adds the same rise",
+        "hi": "हर कदम वही बढ़त जोड़ता"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "Size has no part in it.",
+        "hi": "नाप का इसमें हिस्सा नहीं।"
+       },
+       {
+        "en": "The axes do not bend the rule.",
+        "hi": "अक्ष नियम नहीं मोड़ते।"
+       },
+       {
+        "en": "The rule picks them, not the hand.",
+        "hi": "उन्हें नियम चुनता है, हाथ नहीं।"
+       },
+       {
+        "en": "Right: an equal rise for an equal step is exactly what makes a line straight.",
+        "hi": "सही: बराबर कदम पर बराबर बढ़त ही रेखा को सीधा बनाती है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c7"
+     },
+     {
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "For y = 7x + 3, what is y when x is 1?",
+       "hi": "y = 7x + 3 में x = 1 पर y क्या है?"
+      },
+      "options": [
+       {
+        "en": "11",
+        "hi": "11"
+       },
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "07",
+        "hi": "07"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds four.",
+        "hi": "वह चार जोड़ता है।"
+       },
+       {
+        "en": "That forgets the seven.",
+        "hi": "वह सात भूल जाता है।"
+       },
+       {
+        "en": "Right: seven plus three is ten.",
+        "hi": "सही: सात और तीन दस।"
+       },
+       {
+        "en": "That forgets the three.",
+        "hi": "वह तीन भूल जाता है।"
+       }
+      ],
+      "comp": false,
+      "id": "t06-c8"
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "In 6x + 9, what is the coefficient of x?",
+     "hi": "6x + 9 में x का गुणांक क्या है?"
+    },
+    "options": [
+     {
+      "en": "06",
+      "hi": "06"
+     },
+     {
+      "en": "09",
+      "hi": "09"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "03",
+      "hi": "03"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the 6 multiplies the letter-number.",
+      "hi": "सही: 6 अक्षर-संख्या से गुणा करता है।"
+     },
+     {
+      "en": "Nine is the constant term.",
+      "hi": "नौ अचर पद है।"
+     },
+     {
+      "en": "Fifteen is their sum.",
+      "hi": "पंद्रह उनका योग है।"
+     },
+     {
+      "en": "Three appears nowhere in the expression.",
+      "hi": "तीन व्यंजक में कहीं नहीं।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q1"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Find the value of 3x + 4 when x is 5.",
+     "hi": "x = 5 पर 3x + 4 का मान निकालो।"
+    },
+    "options": [
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "19",
+      "hi": "19"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "34",
+      "hi": "34"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That adds five.",
+      "hi": "वह पाँच जोड़ता है।"
+     },
+     {
+      "en": "Right: fifteen plus four is nineteen.",
+      "hi": "सही: पंद्रह और चार उन्नीस।"
+     },
+     {
+      "en": "That forgets the four.",
+      "hi": "वह चार भूल जाता है।"
+     },
+     {
+      "en": "That writes three and four side by side.",
+      "hi": "यह तीन और चार जोड़ देता है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q2"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A pattern starts at 5 and adds 6 each time. What is the fourth term?",
+     "hi": "पैटर्न 5 से शुरू होकर हर बार 6 जोड़ता है। चौथा पद क्या है?"
+    },
+    "options": [
+     {
+      "en": "17",
+      "hi": "17"
+     },
+     {
+      "en": "26",
+      "hi": "26"
+     },
+     {
+      "en": "23",
+      "hi": "23"
+     },
+     {
+      "en": "29",
+      "hi": "29"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "That adds two steps.",
+      "hi": "वह दो कदम जोड़ता है।"
+     },
+     {
+      "en": "That adds twenty-one.",
+      "hi": "वह इक्कीस जोड़ता है।"
+     },
+     {
+      "en": "Right: five plus three steps of six is twenty-three.",
+      "hi": "सही: पाँच जमा छह के तीन कदम, तेईस।"
+     },
+     {
+      "en": "That adds four steps.",
+      "hi": "वह चार कदम जोड़ता है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q3"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A tank holds 36 litres and loses 4 litres an hour. How much after 5 hours?",
+     "hi": "टंकी में 36 लीटर है और हर घंटे 4 लीटर घटता है। 5 घंटे बाद कितना?"
+    },
+    "options": [
+     {
+      "en": "32",
+      "hi": "32"
+     },
+     {
+      "en": "56",
+      "hi": "56"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "16",
+      "hi": "16"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "That takes away one hour only.",
+      "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+     },
+     {
+      "en": "That adds the loss.",
+      "hi": "वह घटाने की जगह जोड़ता है।"
+     },
+     {
+      "en": "That takes away sixteen.",
+      "hi": "वह सोलह घटाता है।"
+     },
+     {
+      "en": "Right: thirty-six take away twenty is sixteen.",
+      "hi": "सही: छत्तीस में से बीस, सोलह।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q4"
+   },
+   {
+    "type": "mcq",
+    "bloom": "understand",
+    "q": {
+     "en": "What is the degree of 9x + 2?",
+     "hi": "9x + 2 की घात क्या है?"
+    },
+    "options": [
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "01",
+      "hi": "01"
+     },
+     {
+      "en": "02",
+      "hi": "02"
+     },
+     {
+      "en": "09",
+      "hi": "09"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "Eleven is their sum.",
+      "hi": "ग्यारह उनका योग है।"
+     },
+     {
+      "en": "Right: x stands alone, so its power is one.",
+      "hi": "सही: x अकेला है, उसकी घात एक है।"
+     },
+     {
+      "en": "Two is the degree of a squared term.",
+      "hi": "दो, वर्ग वाले पद की घात है।"
+     },
+     {
+      "en": "Nine is the coefficient.",
+      "hi": "नौ गुणांक है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q5"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A table pairs 4 with 18 and 6 with 26. What is the rule?",
+     "hi": "तालिका 4 को 18 और 6 को 26 से जोड़ती है। नियम क्या है?"
+    },
+    "options": [
+     {
+      "en": "4n + 2",
+      "hi": "4n + 2"
+     },
+     {
+      "en": "4n + 4",
+      "hi": "4n + 4"
+     },
+     {
+      "en": "6n + 2",
+      "hi": "6n + 2"
+     },
+     {
+      "en": "2n + 8",
+      "hi": "2n + 8"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: each step of two adds eight, so the rate is four, and four fours need two more.",
+      "hi": "सही: दो का कदम आठ जोड़ता है, दर चार, और चार चौके में दो और चाहिए।"
+     },
+     {
+      "en": "That gives twenty for four, not eighteen.",
+      "hi": "वह चार पर बीस देता है, अठारह नहीं।"
+     },
+     {
+      "en": "That gives twenty-six for four.",
+      "hi": "वह चार पर छब्बीस देता है।"
+     },
+     {
+      "en": "That gives sixteen for four.",
+      "hi": "वह चार पर सोलह देता है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q6"
+   },
+   {
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "For y = 3x + 5, what is y when x is 4?",
+     "hi": "y = 3x + 5 में x = 4 पर y क्या है?"
+    },
+    "options": [
+     {
+      "en": "15",
+      "hi": "15"
+     },
+     {
+      "en": "17",
+      "hi": "17"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "That adds three.",
+      "hi": "वह तीन जोड़ता है।"
+     },
+     {
+      "en": "Right: twelve plus five is seventeen.",
+      "hi": "सही: बारह और पाँच सत्रह।"
+     },
+     {
+      "en": "That forgets the five.",
+      "hi": "वह पाँच भूल जाता है।"
+     },
+     {
+      "en": "That forgets the three times.",
+      "hi": "वह तीन गुणा भूल जाता है।"
+     }
+    ],
+    "comp": false,
+    "id": "test-q7"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "A linear polynomial has the form ax + b with a not zero.",
+     "hi": "रैखिक बहुपद ax + b रूप का होता है जहाँ a शून्य नहीं।"
+    },
+    "reason": {
+     "en": "Its degree is one.",
+     "hi": "उसकी घात एक होती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: the single letter has power one, which is what makes it linear.",
+      "hi": "सही: अकेले अक्षर की घात एक है, इसी से वह रैखिक है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q8"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "A pattern adds the same number each time.",
+     "hi": "पैटर्न हर बार वही संख्या जोड़ता है।"
+    },
+    "reason": {
+     "en": "Its nth term is a linear expression in n.",
+     "hi": "उसका nवाँ पद n में रैखिक व्यंजक है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: a constant step is exactly what makes the nth term linear in n.",
+      "hi": "सही: अचर कदम ही nवें पद को n में रैखिक बनाता है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q9"
+   },
+   {
+    "type": "ar",
+    "bloom": "apply",
+    "assertion": {
+     "en": "Growth and decay differ only in the sign of the step.",
+     "hi": "वृद्धि और क्षय में फ़र्क़ सिर्फ़ कदम के चिह्न का है।"
+    },
+    "reason": {
+     "en": "One formula answers both.",
+     "hi": "एक ही सूत्र दोनों का उत्तर देता है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: adding a negative step is the same operation as adding a positive one.",
+      "hi": "सही: ऋणात्मक कदम जोड़ना धनात्मक जोड़ने जैसा ही है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q10"
+   },
+   {
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The graph of y = ax + b is a straight line.",
+     "hi": "y = ax + b का ग्राफ़ सीधी रेखा है।"
+    },
+    "reason": {
+     "en": "It crosses the y axis at b.",
+     "hi": "वह y अक्ष को b पर काटती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Right: putting x equal to zero leaves exactly b.",
+      "hi": "सही: x शून्य रखने पर ठीक b बचता है।"
+     },
+     {
+      "en": "Both are true, but the reason does not explain the assertion.",
+      "hi": "दोनों सत्य हैं, पर कारण अभिकथन को नहीं समझाता।"
+     },
+     {
+      "en": "The assertion is true, but the reason is false.",
+      "hi": "अभिकथन सत्य है, पर कारण असत्य।"
+     },
+     {
+      "en": "The assertion is false, though the reason is true.",
+      "hi": "अभिकथन असत्य है, पर कारण सत्य।"
+     }
+    ],
+    "id": "test-q11"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A school hires a bus for 500 rupees and pays 12 rupees for each student who comes. The total cost for s students is 12s + 500.",
+     "hi": "स्कूल बस 500 रुपये में किराए पर लेता है और हर आने वाले विद्यार्थी के 12 रुपये देता है। s विद्यार्थियों का कुल ख़र्च 12s + 500 है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the cost for 20 students?",
+       "hi": "20 विद्यार्थियों का ख़र्च?"
+      },
+      "options": [
+       {
+        "en": "620",
+        "hi": "620"
+       },
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "800",
+        "hi": "800"
+       },
+       {
+        "en": "740",
+        "hi": "740"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the five hundred.",
+        "hi": "वह पाँच सौ भूल जाता है।"
+       },
+       {
+        "en": "That adds twelve only.",
+        "hi": "वह सिर्फ़ बारह जोड़ता है।"
+       },
+       {
+        "en": "That adds three hundred.",
+        "hi": "वह तीन सौ जोड़ता है।"
+       },
+       {
+        "en": "Right: two hundred and forty plus five hundred.",
+        "hi": "सही: दो सौ चालीस और पाँच सौ।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the cost when no student comes?",
+       "hi": "जब कोई विद्यार्थी न आए तो ख़र्च?"
+      },
+      "options": [
+       {
+        "en": "500",
+        "hi": "500"
+       },
+       {
+        "en": "012",
+        "hi": "012"
+       },
+       {
+        "en": "512",
+        "hi": "512"
+       },
+       {
+        "en": "488",
+        "hi": "488"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: with s zero only the bus charge is left.",
+        "hi": "सही: s शून्य होने पर सिर्फ़ बस का किराया बचता है।"
+       },
+       {
+        "en": "That is the charge for one student.",
+        "hi": "वह एक विद्यार्थी का शुल्क है।"
+       },
+       {
+        "en": "That is one student s cost.",
+        "hi": "वह एक विद्यार्थी का ख़र्च है।"
+       },
+       {
+        "en": "That takes the charge away.",
+        "hi": "वह शुल्क घटा देता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How much do 20 extra students add?",
+       "hi": "20 अतिरिक्त विद्यार्थी कितना जोड़ते हैं?"
+      },
+      "options": [
+       {
+        "en": "120",
+        "hi": "120"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       },
+       {
+        "en": "240",
+        "hi": "240"
+       },
+       {
+        "en": "500",
+        "hi": "500"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That doubles the charge.",
+        "hi": "वह शुल्क दोगुना करता है।"
+       },
+       {
+        "en": "That is a different charge.",
+        "hi": "वह दूसरा शुल्क है।"
+       },
+       {
+        "en": "Right: the coefficient of s is the charge per student.",
+        "hi": "सही: s का गुणांक प्रति विद्यार्थी शुल्क है।"
+       },
+       {
+        "en": "That is the bus charge.",
+        "hi": "वह बस का किराया है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the cost for 50 students?",
+       "hi": "50 विद्यार्थियों का ख़र्च?"
+      },
+      "options": [
+       {
+        "en": "1060",
+        "hi": "1060"
+       },
+       {
+        "en": "1050",
+        "hi": "1050"
+       },
+       {
+        "en": "1200",
+        "hi": "1200"
+       },
+       {
+        "en": "1100",
+        "hi": "1100"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the six hundred.",
+        "hi": "वह छह सौ भूल जाता है।"
+       },
+       {
+        "en": "That adds fifty.",
+        "hi": "वह पचास जोड़ता है।"
+       },
+       {
+        "en": "That adds seven hundred.",
+        "hi": "वह सात सौ जोड़ता है।"
+       },
+       {
+        "en": "Right: six hundred plus five hundred.",
+        "hi": "सही: छह सौ और पाँच सौ।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q12"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A candle is 32 cm tall and burns 4 cm every hour.",
+     "hi": "मोमबत्ती 32 सेमी ऊँची है और हर घंटे 4 सेमी घटती है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How tall is it after 3 hours?",
+       "hi": "3 घंटे बाद कितनी ऊँची?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "44",
+        "hi": "44"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That takes away eight.",
+        "hi": "वह आठ घटाता है।"
+       },
+       {
+        "en": "Right: thirty-two take away twelve.",
+        "hi": "सही: बत्तीस में से बारह।"
+       },
+       {
+        "en": "That takes away one hour only.",
+        "hi": "वह सिर्फ़ एक घंटा घटाता है।"
+       },
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How tall is it after 6 hours?",
+       "hi": "6 घंटे बाद कितनी ऊँची?"
+      },
+      "options": [
+       {
+        "en": "56",
+        "hi": "56"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "08",
+        "hi": "08"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That adds the loss.",
+        "hi": "वह घटाने की जगह जोड़ता है।"
+       },
+       {
+        "en": "That takes away twenty.",
+        "hi": "वह बीस घटाता है।"
+       },
+       {
+        "en": "Right: thirty-two take away twenty-four.",
+        "hi": "सही: बत्तीस में से चौबीस।"
+       },
+       {
+        "en": "That takes away eight.",
+        "hi": "वह आठ घटाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which rule gives the height after t hours?",
+       "hi": "t घंटे बाद ऊँचाई कौन-सा नियम देता है?"
+      },
+      "options": [
+       {
+        "en": "32 - 4t",
+        "hi": "32 - 4t"
+       },
+       {
+        "en": "4t - 32",
+        "hi": "4t - 32"
+       },
+       {
+        "en": "32 + 4t",
+        "hi": "32 + 4t"
+       },
+       {
+        "en": "32t - 4",
+        "hi": "32t - 4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: start at thirty-two and take away four for each hour.",
+        "hi": "सही: बत्तीस से शुरू करो और हर घंटे चार घटाओ।"
+       },
+       {
+        "en": "That starts negative and grows.",
+        "hi": "वह ऋण से शुरू होकर बढ़ता है।"
+       },
+       {
+        "en": "That makes it grow.",
+        "hi": "वह उसे बढ़ाता है।"
+       },
+       {
+        "en": "That multiplies the hours by the height.",
+        "hi": "वह घंटों को ऊँचाई से गुणा करता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "When does the candle go out?",
+       "hi": "मोमबत्ती कब बुझती है?"
+      },
+      "options": [
+       {
+        "en": "32",
+        "hi": "32"
+       },
+       {
+        "en": "28",
+        "hi": "28"
+       },
+       {
+        "en": "08",
+        "hi": "08"
+       },
+       {
+        "en": "04",
+        "hi": "04"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the starting height.",
+        "hi": "वह शुरुआती ऊँचाई है।"
+       },
+       {
+        "en": "That is one hour short.",
+        "hi": "वह एक घंटा कम है।"
+       },
+       {
+        "en": "Right: four times eight is thirty-two, so at eight hours.",
+        "hi": "सही: चार गुणा आठ बत्तीस, यानी आठ घंटे पर।"
+       },
+       {
+        "en": "That is the hourly loss.",
+        "hi": "वह हर घंटे की कमी है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q13"
+   },
+   {
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A taxi charges 30 rupees to start and 15 rupees a kilometre. The fare for k kilometres is 15k + 30.",
+     "hi": "टैक्सी 30 रुपये शुरू में और 15 रुपये प्रति किलोमीटर लेती है। k किलोमीटर का किराया 15k + 30 है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the fare for 4 kilometres?",
+       "hi": "4 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "90",
+        "hi": "90"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "75",
+        "hi": "75"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: sixty plus thirty.",
+        "hi": "सही: साठ और तीस।"
+       },
+       {
+        "en": "That forgets the thirty.",
+        "hi": "वह तीस भूल जाता है।"
+       },
+       {
+        "en": "That is five kilometres.",
+        "hi": "वह पाँच किलोमीटर है।"
+       },
+       {
+        "en": "That forgets the fifteen.",
+        "hi": "वह पंद्रह भूल जाता है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the fare for 6 kilometres?",
+       "hi": "6 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "100",
+        "hi": "100"
+       },
+       {
+        "en": "105",
+        "hi": "105"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "120",
+        "hi": "120"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the thirty.",
+        "hi": "वह तीस भूल जाता है।"
+       },
+       {
+        "en": "That is five kilometres.",
+        "hi": "वह पाँच किलोमीटर है।"
+       },
+       {
+        "en": "That adds sixty.",
+        "hi": "वह साठ जोड़ता है।"
+       },
+       {
+        "en": "Right: ninety plus thirty.",
+        "hi": "सही: नब्बे और तीस।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Where does the graph of the fare cross the y axis?",
+       "hi": "किराए का ग्राफ़ y अक्ष को कहाँ काटता है?"
+      },
+      "options": [
+       {
+        "en": "00",
+        "hi": "00"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "45",
+        "hi": "45"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That would mean travelling is free at the start.",
+        "hi": "इसका अर्थ शुरुआत मुफ़्त होना।"
+       },
+       {
+        "en": "Right: at zero kilometres the fare is thirty.",
+        "hi": "सही: शून्य किलोमीटर पर किराया तीस है।"
+       },
+       {
+        "en": "Fifteen is the rate per kilometre.",
+        "hi": "पंद्रह प्रति किलोमीटर दर है।"
+       },
+       {
+        "en": "That is one kilometre s fare.",
+        "hi": "वह एक किलोमीटर का किराया है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the fare for 10 kilometres?",
+       "hi": "10 किलोमीटर का किराया?"
+      },
+      "options": [
+       {
+        "en": "180",
+        "hi": "180"
+       },
+       {
+        "en": "150",
+        "hi": "150"
+       },
+       {
+        "en": "165",
+        "hi": "165"
+       },
+       {
+        "en": "200",
+        "hi": "200"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "Right: one hundred and fifty plus thirty.",
+        "hi": "सही: एक सौ पचास और तीस।"
+       },
+       {
+        "en": "That forgets the thirty.",
+        "hi": "वह तीस भूल जाता है।"
+       },
+       {
+        "en": "That is nine kilometres.",
+        "hi": "वह नौ किलोमीटर है।"
+       },
+       {
+        "en": "That adds fifty.",
+        "hi": "वह पचास जोड़ता है।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q14"
+   },
+   {
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "A shop writes a table: 2 notebooks for 34 rupees, 4 for 58 rupees, 6 for 82 rupees.",
+     "hi": "दुकान तालिका लिखती है: 2 कॉपी 34 रुपये, 4 कॉपी 58 रुपये, 6 कॉपी 82 रुपये।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How much does each extra notebook add?",
+       "hi": "हर अतिरिक्त कॉपी कितना जोड़ती है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "That is the step for two notebooks.",
+        "hi": "वह दो कॉपी का कदम है।"
+       },
+       {
+        "en": "That adds ten.",
+        "hi": "वह दस जोड़ता है।"
+       },
+       {
+        "en": "Right: fifty-eight take away thirty-four is twenty-four for two, so twelve each.",
+        "hi": "सही: अट्ठावन में से चौंतीस, दो के चौबीस, यानी बारह प्रति।"
+       },
+       {
+        "en": "That is one notebook s price if the start were zero.",
+        "hi": "वह शून्य शुरुआत पर एक कॉपी का मूल्य।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the fixed charge in the rule?",
+       "hi": "नियम में तय शुल्क क्या है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "34",
+        "hi": "34"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "That is the step for two.",
+        "hi": "वह दो का कदम है।"
+       },
+       {
+        "en": "Right: two notebooks cost twenty-four, so ten rupees are fixed.",
+        "hi": "सही: दो कॉपी चौबीस की, इसलिए दस रुपये तय हैं।"
+       },
+       {
+        "en": "That is the price of one notebook.",
+        "hi": "वह एक कॉपी का मूल्य है।"
+       },
+       {
+        "en": "That is the cost of two.",
+        "hi": "वह दो का ख़र्च है।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Which rule gives the cost of n notebooks?",
+       "hi": "n कॉपियों का ख़र्च कौन-सा नियम देता है?"
+      },
+      "options": [
+       {
+        "en": "10n + 12",
+        "hi": "10n + 12"
+       },
+       {
+        "en": "12n + 24",
+        "hi": "12n + 24"
+       },
+       {
+        "en": "17n + 34",
+        "hi": "17n + 34"
+       },
+       {
+        "en": "12n + 10",
+        "hi": "12n + 10"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That swaps the two numbers.",
+        "hi": "वह दोनों संख्याएँ बदल देता है।"
+       },
+       {
+        "en": "That uses the two-notebook total as a constant.",
+        "hi": "वह दो कॉपी का कुल अचर बना देता है।"
+       },
+       {
+        "en": "That charges the same for none.",
+        "hi": "वह शून्य पर भी शुल्क लेता है।"
+       },
+       {
+        "en": "Right: twelve each plus ten fixed.",
+        "hi": "सही: हर एक बारह और दस तय।"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is the cost of 5 notebooks?",
+       "hi": "5 कॉपियों का ख़र्च?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "82",
+        "hi": "82"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       },
+       {
+        "en": "70",
+        "hi": "70"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "That forgets the fixed ten.",
+        "hi": "वह तय दस भूल जाता है।"
+       },
+       {
+        "en": "That is six notebooks.",
+        "hi": "वह छह कॉपी हैं।"
+       },
+       {
+        "en": "That adds twelve.",
+        "hi": "वह बारह जोड़ता है।"
+       },
+       {
+        "en": "Right: sixty plus ten.",
+        "hi": "सही: साठ और दस।"
+       }
+      ]
+     }
+    ],
+    "id": "test-q15"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A pattern starts at 7 and adds 4 each time. Write its nth term rule and use it to find the tenth term.",
+     "hi": "पैटर्न 7 से शुरू होकर हर बार 4 जोड़ता है। उसका nवाँ पद नियम लिखो और उससे दसवाँ पद निकालो।"
+    },
+    "model": {
+     "en": "The rule is 4n + 3, since the step is four and the first term is four plus three; the tenth term is 43.",
+     "hi": "नियम 4n + 3 है, क्योंकि कदम चार है और पहला पद चार जमा तीन; दसवाँ पद 43 है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes a rule with the step as the coefficient.",
+      "hi": "कदम को गुणांक बनाकर नियम लिखता है।"
+     },
+     {
+      "en": "Finds the tenth term from the rule.",
+      "hi": "नियम से दसवाँ पद निकालता है।"
+     }
+    ],
+    "id": "test-q16"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Find the value of 5x - 3 when x is 6, showing each step.",
+     "hi": "x = 6 पर 5x - 3 का मान निकालो, हर कदम दिखाते हुए।"
+    },
+    "model": {
+     "en": "Five times six is thirty, and thirty take away three is twenty-seven.",
+     "hi": "पाँच गुणा छह तीस, और तीस में से तीन सत्ताईस।"
+    },
+    "rubric": [
+     {
+      "en": "Multiplies before subtracting.",
+      "hi": "घटाने से पहले गुणा करता है।"
+     },
+     {
+      "en": "Gives the value with its sign.",
+      "hi": "मान सही चिह्न के साथ देता है।"
+     }
+    ],
+    "id": "test-q17"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "A tank holds 45 litres and loses 6 litres an hour. Write the rule for the amount after t hours and find when it is empty.",
+     "hi": "टंकी में 45 लीटर है और हर घंटे 6 लीटर घटता है। t घंटे बाद मात्रा का नियम लिखो और बताओ कब ख़ाली होगी।"
+    },
+    "model": {
+     "en": "The amount is 45 - 6t, and it is empty when 6t reaches 45, that is after 7 and a half hours.",
+     "hi": "मात्रा 45 - 6t है, और वह तब ख़ाली होती है जब 6t, 45 हो जाए, यानी साढ़े सात घंटे बाद।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the rule with a negative step.",
+      "hi": "नियम ऋणात्मक कदम के साथ लिखता है।"
+     },
+     {
+      "en": "Sets the amount to zero and solves.",
+      "hi": "मात्रा शून्य रखकर हल करता है।"
+     }
+    ],
+    "id": "test-q18"
+   },
+   {
+    "type": "short",
+    "bloom": "apply",
+    "marks": 2,
+    "q": {
+     "en": "Say which of 4x + 1, x^2 + 3 and 7 is a linear polynomial, and why the other two are not.",
+     "hi": "बताओ 4x + 1, x^2 + 3 और 7 में कौन रैखिक बहुपद है, और बाक़ी दो क्यों नहीं।"
+    },
+    "model": {
+     "en": "Only 4x + 1 is linear: it has x to the power one with a non-zero coefficient, x^2 + 3 has power two, and 7 has no letter at all.",
+     "hi": "सिर्फ़ 4x + 1 रैखिक है: उसमें x की घात एक और गुणांक शून्य नहीं, x^2 + 3 की घात दो है, और 7 में कोई अक्षर नहीं।"
+    },
+    "rubric": [
+     {
+      "en": "Names the linear one and its degree.",
+      "hi": "रैखिक बहुपद और उसकी घात बताता है।"
+     },
+     {
+      "en": "Gives the reason each of the others fails.",
+      "hi": "बाक़ी दोनों के न होने की वजह देता है।"
+     }
+    ],
+    "id": "test-q19"
+   },
+   {
+    "type": "long",
+    "bloom": "analyse",
+    "marks": 5,
+    "q": {
+     "en": "A shop sells pens at 9 rupees each with a fixed packing charge of 20 rupees. Write the rule for n pens, find the cost of 12 pens, say what the graph of the rule looks like and where it crosses the y axis, and explain why the charge of 9 rupees is the step and 20 rupees is the constant.",
+     "hi": "एक दुकान हर कलम 9 रुपये पर बेचती है और 20 रुपये तय पैकिंग शुल्क लेती है। n कलमों का नियम लिखो, 12 कलमों का ख़र्च निकालो, बताओ नियम का ग्राफ़ कैसा है और y अक्ष को कहाँ काटता है, और समझाओ कि 9 रुपये कदम क्यों हैं और 20 रुपये अचर क्यों।"
+    },
+    "model": {
+     "en": "The rule is 9n + 20. Twelve pens cost 108 + 20 = 128 rupees. The graph is a straight line, crossing the y axis at 20, because at zero pens the packing charge is still paid. Each extra pen adds exactly 9 rupees, which is why 9 is the step, while the 20 does not change with the number of pens, which is why it is the constant.",
+     "hi": "नियम 9n + 20 है। बारह कलमों का ख़र्च 108 + 20 = 128 रुपये। ग्राफ़ सीधी रेखा है, जो y अक्ष को 20 पर काटती है, क्योंकि शून्य कलम पर भी पैकिंग शुल्क देना पड़ता है। हर अतिरिक्त कलम ठीक 9 रुपये जोड़ता है, इसलिए 9 कदम है, जबकि 20 कलमों की संख्या से नहीं बदलता, इसलिए वह अचर है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes the rule 9n + 20.",
+      "hi": "नियम 9n + 20 लिखता है।"
+     },
+     {
+      "en": "Finds 128 rupees for twelve pens.",
+      "hi": "बारह कलमों के 128 रुपये निकालता है।"
+     },
+     {
+      "en": "Says the graph is a straight line.",
+      "hi": "कहता है ग्राफ़ सीधी रेखा है।"
+     },
+     {
+      "en": "Places the y intercept at 20 and explains it.",
+      "hi": "y अंत:खंड 20 पर रखकर समझाता है।"
+     },
+     {
+      "en": "Explains why 9 is the step and 20 the constant.",
+      "hi": "समझाता है कि 9 कदम और 20 अचर क्यों।"
+     }
+    ],
+    "id": "test-q20"
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh102"
+ }
+}

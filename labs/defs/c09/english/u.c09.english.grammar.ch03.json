@@ -1,0 +1,1336 @@
+{
+ "chapter_key": "u.c09.english.grammar.ch03",
+ "class": 9,
+ "subject_id": "english",
+ "title": "Reported Speech",
+ "source": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+ "sources": {
+  "ncert": "iebe1",
+  "strand": "grammar"
+ },
+ "topics": [
+  {
+   "n": "1.1",
+   "title": {
+    "en": "Two verbs carry a report",
+    "hi": "बात आगे बताने के लिए दो क्रिया रूप"
+   },
+   "labs": [
+    "c9-english-grammar-ch03-say"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.2",
+   "title": {
+    "en": "Every reported verb moves one step",
+    "hi": "हर बताई क्रिया एक क़दम बढ़ती है"
+   },
+   "labs": [
+    "c9-english-grammar-ch03-back"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.3",
+   "title": {
+    "en": "A question loses its shape",
+    "hi": "सवाल अपनी शक्ल खो देता है"
+   },
+   "labs": [
+    "c9-english-grammar-ch03-ask"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.4",
+   "title": {
+    "en": "An order is not a statement",
+    "hi": "आदेश कथन नहीं होता"
+   },
+   "labs": [
+    "c9-english-grammar-ch03-order"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  },
+  {
+   "n": "1.5",
+   "title": {
+    "en": "The words that point must move",
+    "hi": "इशारा करने वाले शब्द हिलते हैं"
+   },
+   "labs": [
+    "c9-english-grammar-ch03-move"
+   ],
+   "why_no_lab": null,
+   "ncert": []
+  }
+ ],
+ "labs": [
+  {
+   "id": "c9-english-grammar-ch03-say",
+   "topic": "1.1",
+   "template": "sort",
+   "title": {
+    "en": "Names the hearer or leaves it out?",
+    "hi": "सुनने वाले का नाम या उसके बिना?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "names",
+      "label": {
+       "en": "Names the hearer",
+       "hi": "सुनने वाले का नाम"
+      }
+     },
+     {
+      "id": "leaves",
+      "label": {
+       "en": "Leaves it out",
+       "hi": "नाम नहीं"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "s1",
+      "text": {
+       "en": "told me",
+       "hi": "told me"
+      },
+      "bin": "names",
+      "why": {
+       "en": "tell carries the hearer straight after it.",
+       "hi": "tell सुनने वाले को ठीक बाद रखता है।"
+      }
+     },
+     {
+      "id": "s2",
+      "text": {
+       "en": "said that",
+       "hi": "said that"
+      },
+      "bin": "leaves",
+      "why": {
+       "en": "say leaves the hearer out and goes on to the clause.",
+       "hi": "say सुनने वाले को छोड़कर उपवाक्य पर चलता है।"
+      }
+     },
+     {
+      "id": "s3",
+      "text": {
+       "en": "asked me",
+       "hi": "asked me"
+      },
+      "bin": "names",
+      "why": {
+       "en": "ask behaves like tell and names the hearer.",
+       "hi": "ask, tell जैसा है और सुनने वाले का नाम लेता है।"
+      }
+     },
+     {
+      "id": "s4",
+      "text": {
+       "en": "said to me",
+       "hi": "said to me"
+      },
+      "bin": "names",
+      "why": {
+       "en": "to carries the hearer after say.",
+       "hi": "say के बाद सुनने वाले को to उठाता है।"
+      }
+     },
+     {
+      "id": "s5",
+      "text": {
+       "en": "told us",
+       "hi": "told us"
+      },
+      "bin": "names",
+      "why": {
+       "en": "told takes the whole group as its hearer.",
+       "hi": "told पूरे समूह को सुनने वाला बनाता है।"
+      }
+     },
+     {
+      "id": "s6",
+      "text": {
+       "en": "said",
+       "hi": "said"
+      },
+      "bin": "leaves",
+      "why": {
+       "en": "said on its own names nobody.",
+       "hi": "अकेला said किसी का नाम नहीं लेता।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: in she told me that the bus was late, who is me?",
+      "hi": "छाँटने से पहले: she told me that the bus was late में me कौन है?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "the person who spoke",
+       "hi": "१: the person who spoke"
+      },
+      {
+       "id": "c",
+       "en": "the thing that was said",
+       "hi": "२: the thing that was said"
+      },
+      {
+       "id": "d",
+       "en": "the place it happened",
+       "hi": "३: the place it happened"
+      },
+      {
+       "id": "a",
+       "en": "the person who heard it",
+       "hi": "४: the person who heard it"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:s1",
+     "expect": "placed:s1",
+     "say": {
+      "en": "Tap told me, then its box.",
+      "hi": "told me छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s2",
+     "expect": "placed:s2",
+     "say": {
+      "en": "Tap said that, then its box.",
+      "hi": "said that छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s3",
+     "expect": "placed:s3",
+     "say": {
+      "en": "Tap asked me, then its box.",
+      "hi": "asked me छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s4",
+     "expect": "placed:s4",
+     "say": {
+      "en": "Tap said to me, then its box.",
+      "hi": "said to me छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s5",
+     "expect": "placed:s5",
+     "say": {
+      "en": "Tap told us, then its box.",
+      "hi": "told us छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:s6",
+     "expect": "placed:s6",
+     "say": {
+      "en": "Tap said, then its box.",
+      "hi": "said छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Tell and ask carry the hearer straight after them, and say leaves the hearer out or puts to before it.",
+      "hi": "tell और ask सुनने वाले को ठीक बाद रखते हैं, और say उसे छोड़ देता है या उससे पहले to लगाता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which lab line puts the hearer where the verb allows it?",
+        "hi": "कौन-सी पंक्ति सुनने वाले को वहाँ रखती है जहाँ क्रिया उसे रखती है?"
+       },
+       "options": [
+        {
+         "en": "He said us that the gate was shut.",
+         "hi": "१: He said us that the gate was shut."
+        },
+        {
+         "en": "He told that us the gate was shut.",
+         "hi": "२: He told that us the gate was shut."
+        },
+        {
+         "en": "He told us that the gate was shut.",
+         "hi": "३: He told us that the gate was shut."
+        },
+        {
+         "en": "He told to us that the gate was shut.",
+         "hi": "४: He told to us that the gate was shut."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: told takes the hearer with no to.",
+        "hi": "सही: told सुनने वाले को बिना to के लेता है।"
+       },
+       "wrong": [
+        {
+         "en": "said cannot take a hearer.",
+         "hi": "said सुनने वाला नहीं ले सकता।"
+        },
+        {
+         "en": "that cannot sit between told and us.",
+         "hi": "that, told और us के बीच नहीं आ सकता।"
+        },
+        "",
+        {
+         "en": "to does not follow told.",
+         "hi": "told के बाद to नहीं आता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one report with told and one with said, and put the hearer in the place each verb allows.",
+      "hi": "told वाली एक रिपोर्ट और said वाली एक लिखो, और सुनने वाले को उसी जगह रखो जहाँ क्रिया उसे रखती है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch03-back",
+   "topic": "1.2",
+   "template": "sort",
+   "title": {
+    "en": "Plain past or past perfect?",
+    "hi": "सादा भूतकाल या पूर्ण भूत?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "past",
+      "label": {
+       "en": "Plain past",
+       "hi": "सादा भूतकाल"
+      }
+     },
+     {
+      "id": "pp",
+      "label": {
+       "en": "Past perfect",
+       "hi": "पूर्ण भूत"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "b1",
+      "text": {
+       "en": "was ready",
+       "hi": "was ready"
+      },
+      "bin": "past",
+      "why": {
+       "en": "is stepped back one place and stopped at the past.",
+       "hi": "is एक क़दम पीछे जाकर भूतकाल पर रुका।"
+      }
+     },
+     {
+      "id": "b2",
+      "text": {
+       "en": "had left",
+       "hi": "had left"
+      },
+      "bin": "pp",
+      "why": {
+       "en": "has left stepped back onto the past perfect.",
+       "hi": "has left एक क़दम पीछे पूर्ण भूत पर पहुँचा।"
+      }
+     },
+     {
+      "id": "b3",
+      "text": {
+       "en": "would come",
+       "hi": "would come"
+      },
+      "bin": "past",
+      "why": {
+       "en": "will steps back to would, which sits in the past.",
+       "hi": "will एक क़दम पीछे would बनता है, जो भूतकाल में है।"
+      }
+     },
+     {
+      "id": "b4",
+      "text": {
+       "en": "could swim",
+       "hi": "could swim"
+      },
+      "bin": "past",
+      "why": {
+       "en": "can steps back to could, which sits in the past.",
+       "hi": "can एक क़दम पीछे could बनता है, जो भूतकाल में है।"
+      }
+     },
+     {
+      "id": "b5",
+      "text": {
+       "en": "had finished",
+       "hi": "had finished"
+      },
+      "bin": "pp",
+      "why": {
+       "en": "the act was already finished before the speaking.",
+       "hi": "काम बोलने से पहले ही पूरा हो चुका था।"
+      }
+     },
+     {
+      "id": "b6",
+      "text": {
+       "en": "was leaving",
+       "hi": "was leaving"
+      },
+      "bin": "past",
+      "why": {
+       "en": "is leaving stepped back one place only.",
+       "hi": "is leaving सिर्फ़ एक क़दम पीछे गया।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: in he said that he had finished, which act came first?",
+      "hi": "छाँटने से पहले: he said that he had finished में पहला काम कौन था?"
+     },
+     "options": [
+      {
+       "id": "d",
+       "en": "neither act happened",
+       "hi": "१: neither act happened"
+      },
+      {
+       "id": "a",
+       "en": "the finishing of the work",
+       "hi": "२: the finishing of the work"
+      },
+      {
+       "id": "b",
+       "en": "the saying of the words",
+       "hi": "३: the saying of the words"
+      },
+      {
+       "id": "c",
+       "en": "both acts at the same time",
+       "hi": "४: both acts at the same time"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:b1",
+     "expect": "placed:b1",
+     "say": {
+      "en": "Tap was ready, then its box.",
+      "hi": "was ready छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b2",
+     "expect": "placed:b2",
+     "say": {
+      "en": "Tap had left, then its box.",
+      "hi": "had left छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b3",
+     "expect": "placed:b3",
+     "say": {
+      "en": "Tap would come, then its box.",
+      "hi": "would come छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b4",
+     "expect": "placed:b4",
+     "say": {
+      "en": "Tap could swim, then its box.",
+      "hi": "could swim छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b5",
+     "expect": "placed:b5",
+     "say": {
+      "en": "Tap had finished, then its box.",
+      "hi": "had finished छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:b6",
+     "expect": "placed:b6",
+     "say": {
+      "en": "Tap was leaving, then its box.",
+      "hi": "was leaving छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A past reporting verb moves each reported verb one step, and an act already finished lands on the past perfect.",
+      "hi": "भूतकालीन कथन क्रिया हर बताई गई क्रिया को एक क़दम हिलाती है, और पूरा हो चुका काम पूर्ण भूत पर पहुँचता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which lab line has taken its one step back?",
+        "hi": "कौन-सी पंक्ति अपना एक क़दम पीछे ले चुकी है?"
+       },
+       "options": [
+        {
+         "en": "She said that she had sent the form.",
+         "hi": "१: She said that she had sent the form."
+        },
+        {
+         "en": "She said that she has sent the form.",
+         "hi": "२: She said that she has sent the form."
+        },
+        {
+         "en": "She said that she sends the form.",
+         "hi": "३: She said that she sends the form."
+        },
+        {
+         "en": "She said that she will sent the form.",
+         "hi": "४: She said that she will sent the form."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right: has sent stepped back to had sent.",
+        "hi": "सही: has sent एक क़दम पीछे had sent बना।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "has sent has not moved at all.",
+         "hi": "has sent ज़रा भी नहीं हिला।"
+        },
+        {
+         "en": "sends is present inside a past report.",
+         "hi": "sends भूतकालीन रिपोर्ट में वर्तमान है।"
+        },
+        {
+         "en": "will cannot take a past participle.",
+         "hi": "will भूतकालिक रूप नहीं ले सकता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Take three sentences you said yesterday, report them with said, and step each verb back once.",
+      "hi": "कल कहे तीन वाक्य लो, उन्हें said के साथ बताओ, और हर क्रिया को एक क़दम पीछे ले जाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch03-ask",
+   "topic": "1.3",
+   "template": "sort",
+   "title": {
+    "en": "Takes if or keeps a wh- word?",
+    "hi": "if लेता है या wh- शब्द रखता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "if",
+      "label": {
+       "en": "Takes if",
+       "hi": "if लेता है"
+      }
+     },
+     {
+      "id": "wh",
+      "label": {
+       "en": "Keeps a wh- word",
+       "hi": "wh- शब्द रखता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "a1",
+      "text": {
+       "en": "Are you ready?",
+       "hi": "Are you ready?"
+      },
+      "bin": "if",
+      "why": {
+       "en": "No wh- word, so if joins the report.",
+       "hi": "कोई wh- शब्द नहीं, इसलिए if जोड़ता है।"
+      }
+     },
+     {
+      "id": "a2",
+      "text": {
+       "en": "Where do you live?",
+       "hi": "Where do you live?"
+      },
+      "bin": "wh",
+      "why": {
+       "en": "Where is the wh- word and it stays.",
+       "hi": "where wh- शब्द है और वह रहता है।"
+      }
+     },
+     {
+      "id": "a3",
+      "text": {
+       "en": "Did you go?",
+       "hi": "Did you go?"
+      },
+      "bin": "if",
+      "why": {
+       "en": "No wh- word, and do will drop out.",
+       "hi": "कोई wh- शब्द नहीं, और do हट जाएगा।"
+      }
+     },
+     {
+      "id": "a4",
+      "text": {
+       "en": "When does it start?",
+       "hi": "When does it start?"
+      },
+      "bin": "wh",
+      "why": {
+       "en": "When leads the question and leads the report.",
+       "hi": "when सवाल आगे ले जाता है और रिपोर्ट भी।"
+      }
+     },
+     {
+      "id": "a5",
+      "text": {
+       "en": "Is the shop open?",
+       "hi": "Is the shop open?"
+      },
+      "bin": "if",
+      "why": {
+       "en": "No wh- word, so the report needs a joiner.",
+       "hi": "कोई wh- शब्द नहीं, इसलिए रिपोर्ट को जोड़ने वाला चाहिए।"
+      }
+     },
+     {
+      "id": "a6",
+      "text": {
+       "en": "Why did she leave?",
+       "hi": "Why did she leave?"
+      },
+      "bin": "wh",
+      "why": {
+       "en": "Why is the wh- word and it stays.",
+       "hi": "why wh- शब्द है और वह रहता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: in he asked me if I was ready, what did if replace?",
+      "hi": "छाँटने से पहले: he asked me if I was ready में if ने किसकी जगह ली?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "the name of the hearer",
+       "hi": "१: the name of the hearer"
+      },
+      {
+       "id": "c",
+       "en": "the time of the asking",
+       "hi": "२: the time of the asking"
+      },
+      {
+       "id": "d",
+       "en": "the place of asking",
+       "hi": "३: the place of asking"
+      },
+      {
+       "id": "a",
+       "en": "the missing yes or no",
+       "hi": "४: the missing yes or no"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:a1",
+     "expect": "placed:a1",
+     "say": {
+      "en": "Tap Are you ready, then its box.",
+      "hi": "Are you ready छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:a2",
+     "expect": "placed:a2",
+     "say": {
+      "en": "Tap Where do you live, then its box.",
+      "hi": "Where do you live छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:a3",
+     "expect": "placed:a3",
+     "say": {
+      "en": "Tap Did you go, then its box.",
+      "hi": "Did you go छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:a4",
+     "expect": "placed:a4",
+     "say": {
+      "en": "Tap When does it start, then its box.",
+      "hi": "When does it start छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:a5",
+     "expect": "placed:a5",
+     "say": {
+      "en": "Tap Is the shop open, then its box.",
+      "hi": "Is the shop open छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:a6",
+     "expect": "placed:a6",
+     "say": {
+      "en": "Tap Why did she leave, then its box.",
+      "hi": "Why did she leave छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A reported question is a statement: if or whether joins a yes-or-no one, a wh- word stays, do drops and the verb follows its subject.",
+      "hi": "बताया गया सवाल कथन है: हाँ-नहीं वाले में if या whether जुड़ता है, wh- शब्द रहता है, do हटता है और क्रिया कर्ता के बाद आती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which lab line keeps statement order in a report?",
+        "hi": "कौन-सी पंक्ति रिपोर्ट में कथन का क्रम रखती है?"
+       },
+       "options": [
+        {
+         "en": "He asked where did the keys kept.",
+         "hi": "१: He asked where did the keys kept."
+        },
+        {
+         "en": "He asked that where the keys were kept.",
+         "hi": "२: He asked that where the keys were kept."
+        },
+        {
+         "en": "He asked where the keys were kept.",
+         "hi": "३: He asked where the keys were kept."
+        },
+        {
+         "en": "He asked where were the keys kept.",
+         "hi": "४: He asked where were the keys kept."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: the keys comes before were kept.",
+        "hi": "सही: the keys, were kept से पहले आता है।"
+       },
+       "wrong": [
+        {
+         "en": "do has no place in a report.",
+         "hi": "रिपोर्ट में do की जगह नहीं।"
+        },
+        {
+         "en": "that and where cannot both lead.",
+         "hi": "that और where दोनों आगे नहीं आ सकते।"
+        },
+        "",
+        {
+         "en": "were has moved in front of its subject.",
+         "hi": "were अपने कर्ता के आगे चला गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one yes-or-no question and one wh- question as reports, and check that neither keeps a question mark.",
+      "hi": "एक हाँ-नहीं वाला और एक wh- सवाल रिपोर्ट में लिखो, और देखो कि किसी में प्रश्न चिह्न न रहे।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch03-order",
+   "topic": "1.4",
+   "template": "sort",
+   "title": {
+    "en": "Takes to or takes not to?",
+    "hi": "to लेता है या not to?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "to",
+      "label": {
+       "en": "Takes to",
+       "hi": "to लेता है"
+      }
+     },
+     {
+      "id": "notto",
+      "label": {
+       "en": "Takes not to",
+       "hi": "not to लेता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "o1",
+      "text": {
+       "en": "Sit down.",
+       "hi": "Sit down."
+      },
+      "bin": "to",
+      "why": {
+       "en": "An order takes to and the plain verb.",
+       "hi": "आदेश to और सादी क्रिया लेता है।"
+      }
+     },
+     {
+      "id": "o2",
+      "text": {
+       "en": "Do not go.",
+       "hi": "Do not go."
+      },
+      "bin": "notto",
+      "why": {
+       "en": "A forbidden act takes not in front of to.",
+       "hi": "मना किया काम not को to से पहले रखता है।"
+      }
+     },
+     {
+      "id": "o3",
+      "text": {
+       "en": "Please help me.",
+       "hi": "Please help me."
+      },
+      "bin": "to",
+      "why": {
+       "en": "A request takes to as well, with ask.",
+       "hi": "विनती भी to लेती है, ask के साथ।"
+      }
+     },
+     {
+      "id": "o4",
+      "text": {
+       "en": "Never touch it.",
+       "hi": "Never touch it."
+      },
+      "bin": "notto",
+      "why": {
+       "en": "Never forbids, so the report takes not to.",
+       "hi": "never मना करता है, इसलिए रिपोर्ट not to लेती है।"
+      }
+     },
+     {
+      "id": "o5",
+      "text": {
+       "en": "Close the door.",
+       "hi": "Close the door."
+      },
+      "bin": "to",
+      "why": {
+       "en": "A plain order takes to and the verb.",
+       "hi": "सादा आदेश to और क्रिया लेता है।"
+      }
+     },
+     {
+      "id": "o6",
+      "text": {
+       "en": "Do not be late.",
+       "hi": "Do not be late."
+      },
+      "bin": "notto",
+      "why": {
+       "en": "A forbidden act, so not comes before to.",
+       "hi": "मना किया काम, इसलिए not, to से पहले आता है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: in he told me not to go, which word carries the forbidding?",
+      "hi": "छाँटने से पहले: he told me not to go में मना करने वाला शब्द कौन है?"
+     },
+     "options": [
+      {
+       "id": "d",
+       "en": "the word to before go",
+       "hi": "१: the word to before go"
+      },
+      {
+       "id": "a",
+       "en": "the word not before to",
+       "hi": "२: the word not before to"
+      },
+      {
+       "id": "b",
+       "en": "the word told itself",
+       "hi": "३: the word told itself"
+      },
+      {
+       "id": "c",
+       "en": "the word me after told",
+       "hi": "४: the word me after told"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:o1",
+     "expect": "placed:o1",
+     "say": {
+      "en": "Tap Sit down, then its box.",
+      "hi": "Sit down छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:o2",
+     "expect": "placed:o2",
+     "say": {
+      "en": "Tap Do not go, then its box.",
+      "hi": "Do not go छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:o3",
+     "expect": "placed:o3",
+     "say": {
+      "en": "Tap Please help me, then its box.",
+      "hi": "Please help me छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:o4",
+     "expect": "placed:o4",
+     "say": {
+      "en": "Tap Never touch it, then its box.",
+      "hi": "Never touch it छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:o5",
+     "expect": "placed:o5",
+     "say": {
+      "en": "Tap Close the door, then its box.",
+      "hi": "Close the door छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:o6",
+     "expect": "placed:o6",
+     "say": {
+      "en": "Tap Do not be late, then its box.",
+      "hi": "Do not be late छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "An order, a request and advice all take to and the plain verb, and a negative puts not in front of to.",
+      "hi": "आदेश, विनती और सलाह सब to और सादी क्रिया लेते हैं, और मना करने वाला not को to से पहले रखता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which lab line reports an order the right way?",
+        "hi": "कौन-सी पंक्ति आदेश सही ढंग से बताती है?"
+       },
+       "options": [
+        {
+         "en": "He told us to stand in the queue.",
+         "hi": "१: He told us to stand in the queue."
+        },
+        {
+         "en": "He told us that we stand in the queue.",
+         "hi": "२: He told us that we stand in the queue."
+        },
+        {
+         "en": "He told us standing in the queue.",
+         "hi": "३: He told us standing in the queue."
+        },
+        {
+         "en": "He told us to stood in the queue.",
+         "hi": "४: He told us to stood in the queue."
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Right: an order takes to and the plain verb.",
+        "hi": "सही: आदेश to और सादी क्रिया लेता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "that would report a statement.",
+         "hi": "that कथन बता देगा।"
+        },
+        {
+         "en": "standing reports something going on.",
+         "hi": "standing चल रहा काम बताता है।"
+        },
+        {
+         "en": "to takes the plain verb, not the past.",
+         "hi": "to सादी क्रिया लेता है, भूतकालिक नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one order and one request as reports, and make one of them negative with not to.",
+      "hi": "एक आदेश और एक विनती रिपोर्ट में लिखो, और उनमें एक को not to से मना करने वाला बनाओ।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9-english-grammar-ch03-move",
+   "topic": "1.5",
+   "template": "sort",
+   "title": {
+    "en": "Stays present or moves?",
+    "hi": "वर्तमान रहता है या बदलता है?"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "bins": [
+     {
+      "id": "stays",
+      "label": {
+       "en": "Stays present",
+       "hi": "वर्तमान रहता है"
+      }
+     },
+     {
+      "id": "moves",
+      "label": {
+       "en": "Moves with the report",
+       "hi": "रिपोर्ट के साथ बदलता है"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "m1",
+      "text": {
+       "en": "water boils",
+       "hi": "water boils"
+      },
+      "bin": "stays",
+      "why": {
+       "en": "A truth keeps its present.",
+       "hi": "सच अपना वर्तमान रखता है।"
+      }
+     },
+     {
+      "id": "m2",
+      "text": {
+       "en": "today",
+       "hi": "today"
+      },
+      "bin": "moves",
+      "why": {
+       "en": "A time word points, so today becomes that day.",
+       "hi": "समय शब्द इशारा करता है, इसलिए today से that day।"
+      }
+     },
+     {
+      "id": "m3",
+      "text": {
+       "en": "here",
+       "hi": "here"
+      },
+      "bin": "moves",
+      "why": {
+       "en": "A place word points, so here becomes there.",
+       "hi": "जगह शब्द इशारा करता है, इसलिए here से there।"
+      }
+     },
+     {
+      "id": "m4",
+      "text": {
+       "en": "walks to school",
+       "hi": "walks to school"
+      },
+      "bin": "stays",
+      "why": {
+       "en": "A habit is still going on, so it keeps the present.",
+       "hi": "आदत अब भी चल रही है, इसलिए वर्तमान रखती है।"
+      }
+     },
+     {
+      "id": "m5",
+      "text": {
+       "en": "now",
+       "hi": "now"
+      },
+      "bin": "moves",
+      "why": {
+       "en": "now points at the old moment, so it becomes then.",
+       "hi": "now पुराने पल की ओर है, इसलिए then बनता है।"
+      }
+     },
+     {
+      "id": "m6",
+      "text": {
+       "en": "the sun is a star",
+       "hi": "the sun is a star"
+      },
+      "bin": "stays",
+      "why": {
+       "en": "A fact that is always true keeps the present.",
+       "hi": "हमेशा सच बात वर्तमान रखती है।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Before you sort: in she said that she would come there the next day, which word was here?",
+      "hi": "छाँटने से पहले: she said that she would come there the next day में कौन-सा शब्द here था?"
+     },
+     "options": [
+      {
+       "id": "b",
+       "en": "the word would in the report",
+       "hi": "१: the word would in the report"
+      },
+      {
+       "id": "c",
+       "en": "the word come in the report",
+       "hi": "२: the word come in the report"
+      },
+      {
+       "id": "d",
+       "en": "the word she in the report",
+       "hi": "३: the word she in the report"
+      },
+      {
+       "id": "a",
+       "en": "the word there in the report",
+       "hi": "४: the word there in the report"
+      }
+     ],
+     "answer": "a"
+    },
+    {
+     "kind": "do",
+     "target": "card:m1",
+     "expect": "placed:m1",
+     "say": {
+      "en": "Tap water boils, then its box.",
+      "hi": "water boils छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:m2",
+     "expect": "placed:m2",
+     "say": {
+      "en": "Tap today, then its box.",
+      "hi": "today छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:m3",
+     "expect": "placed:m3",
+     "say": {
+      "en": "Tap here, then its box.",
+      "hi": "here छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:m4",
+     "expect": "placed:m4",
+     "say": {
+      "en": "Tap walks to school, then its box.",
+      "hi": "walks to school छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:m5",
+     "expect": "placed:m5",
+     "say": {
+      "en": "Tap now, then its box.",
+      "hi": "now छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "card:m6",
+     "expect": "placed:m6",
+     "say": {
+      "en": "Tap the sun is a star, then its box.",
+      "hi": "the sun is a star छुओ, फिर उसका डिब्बा।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The words that point move with the report: time words, place words and pronouns. A truth keeps its present.",
+      "hi": "इशारा करने वाले शब्द रिपोर्ट के साथ हिलते हैं: समय शब्द, जगह शब्द और सर्वनाम। सच अपना वर्तमान रखता है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which lab line moves every pointing word it needs to?",
+        "hi": "कौन-सी पंक्ति हर इशारा करने वाले शब्द को वहाँ पहुँचाती है जहाँ उसे होना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "She said she will wait there the next day.",
+         "hi": "१: She said she will wait there the next day."
+        },
+        {
+         "en": "She said she would wait there tomorrow.",
+         "hi": "२: She said she would wait there tomorrow."
+        },
+        {
+         "en": "She said she would wait there next day.",
+         "hi": "३: She said she would wait there next day."
+        },
+        {
+         "en": "She said she would wait here the next day.",
+         "hi": "४: She said she would wait here the next day."
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "Right: would, there and the next day have all moved.",
+        "hi": "सही: would, there और the next day तीनों हिल चुके हैं।"
+       },
+       "wrong": [
+        {
+         "en": "will has not taken its step back.",
+         "hi": "will ने अपना क़दम पीछे नहीं लिया।"
+        },
+        {
+         "en": "tomorrow still points at the old day.",
+         "hi": "tomorrow अब भी पुराने दिन की ओर है।"
+        },
+        "",
+        {
+         "en": "here still points at the old place.",
+         "hi": "here अब भी पुरानी जगह की ओर है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Write one report with a time word and one with a place word, and move both to where the reporter stands.",
+      "hi": "समय शब्द वाली एक रिपोर्ट और जगह शब्द वाली एक लिखो, और दोनों को वहाँ पहुँचाओ जहाँ बताने वाला खड़ा है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": []
+}

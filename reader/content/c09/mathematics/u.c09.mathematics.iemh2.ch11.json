@@ -1,0 +1,4530 @@
+{
+ "chapter_key": "u.c09.mathematics.iemh2.ch11",
+ "class": 9,
+ "subject_id": "mathematics",
+ "book": "iemh2",
+ "number": 11,
+ "title": {
+  "en": "The World of Algorithms",
+  "hi": "एल्गोरिद्म की दुनिया"
+ },
+ "big_idea": {
+  "en": "Every solid takes a certain amount of sheet to cover it and holds a certain amount of space, and each shape has one formula for each of those two measures.",
+  "hi": "हर ठोस को ढकने के लिए कुछ चादर लगती है और वह कुछ जगह रखता है, और हर आकार के पास इन दोनों मापों का एक-एक सूत्र होता है।"
+ },
+ "outcomes": [
+  {
+   "en": "Find the total surface area of a cuboid, a cube, a cylinder, a cone, a pyramid, a sphere and a hemisphere.",
+   "hi": "घनाभ, घन, बेलन, शंकु, पिरामिड, गोले और अर्धगोले का कुल पृष्ठीय क्षेत्रफल निकालना।"
+  },
+  {
+   "en": "Find the volume of the same seven solids and keep the cubic units right.",
+   "hi": "इन्हीं सात ठोसों का आयतन निकालना और घन इकाइयाँ सही रखना।"
+  },
+  {
+   "en": "Use the relation between a cone and a cylinder, and between a pyramid and a prism, to explain the factor one third.",
+   "hi": "शंकु और बेलन के संबंध से, और पिरामिड और प्रिज़्म के संबंध से, एक-तिहाई के गुणक को समझाना।"
+  },
+  {
+   "en": "Measure an object around you and make a guesstimate that states its assumption.",
+   "hi": "अपने आसपास की चीज़ नापकर ऐसा अंदाज़ा लगाना जिसमें मान बताया गया हो।"
+  }
+ ],
+ "hook": {
+  "scene": {
+   "en": "A wedding is being set up in a lane in Gurugram. A tent of cloth goes up over a square base, a steel drum of water is rolled in, a conical shamiana top is tied on, and the caterer opens a box of round kulfi moulds. Four different shapes, four different questions about how much cloth, how much water, how much sheet.",
+   "hi": "गुड़गाँव की एक गली में शादी की तैयारी चल रही है। वर्गाकार तल पर कपड़े का तंबू तना है, पानी का स्टील का ड्रम लुढ़काकर लाया गया है, शंक्वाकार शमियाना ऊपर बाँधा जा रहा है, और हलवाई गोल कुल्फ़ी के साँचों का डिब्बा खोलता है। चार अलग आकार, और चार अलग सवाल: कितना कपड़ा, कितना पानी, कितनी चादर।"
+  },
+  "question": {
+   "en": "How do you work out how much sheet, cloth or water each of these shapes needs?",
+   "hi": "इनमें से हर आकार के लिए कितनी चादर, कपड़ा या पानी चाहिए, यह कैसे निकालोगे?"
+  },
+  "answered_in": "t04"
+ },
+ "topics": [
+  {
+   "id": "t01",
+   "ncert": [
+    "11.1"
+   ],
+   "title": {
+    "en": "Adding digit by digit: the first algorithm",
+    "hi": "अंक-दर-अंक जोड़: पहला एल्गोरिद्म"
+   },
+   "short": {
+    "en": "Adding digit by digit",
+    "hi": "अंक-दर-अंक जोड़"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Say what makes a list of steps an algorithm.",
+     "hi": "कौन-सी चरण-सूची एल्गोरिद्म कहलाती है, यह बताना।"
+    },
+    {
+     "en": "Execute the column addition algorithm and justify why it works.",
+     "hi": "खाने वाले जोड़ का एल्गोरिद्म चलाना और उसके सही होने का कारण बताना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "algorithm",
+     "hi": "एल्गोरिद्म",
+     "gloss": {
+      "en": "a precise list of steps that reaches an answer",
+      "hi": "उत्तर तक पहुँचाने वाली साफ़ चरण-सूची"
+     }
+    },
+    {
+     "en": "carry",
+     "hi": "कैरी",
+     "gloss": {
+      "en": "the ten passed to the next column",
+      "hi": "अगले खाने में भेजी गई दहाई"
+     }
+    },
+    {
+     "en": "digit",
+     "hi": "अंक",
+     "gloss": {
+      "en": "one of 0 to 9",
+      "hi": "0 से 9 में से कोई एक"
+     }
+    },
+    {
+     "en": "execute",
+     "hi": "चलाना",
+     "gloss": {
+      "en": "to run the steps of an algorithm",
+      "hi": "एल्गोरिद्म के चरणों को चलाना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q002",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is 7 + 8?",
+       "hi": "7 + 8 कितना है?"
+      },
+      "options": [
+       {
+        "en": "14",
+        "hi": "14"
+       },
+       {
+        "en": "16",
+        "hi": "16"
+       },
+       {
+        "en": "13",
+        "hi": "13"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "7 + 8 = 15",
+        "hi": "7 + 8 = 15"
+       },
+       {
+        "en": "7 + 8 = 15",
+        "hi": "7 + 8 = 15"
+       },
+       {
+        "en": "7 + 8 = 15",
+        "hi": "7 + 8 = 15"
+       },
+       {
+        "en": "7 + 8 = 15",
+        "hi": "7 + 8 = 15"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, addition of whole numbers",
+      "hi": "कक्षा 8, पूर्ण संख्याओं का जोड़"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A shopkeeper adds up a bill of 473 rupees and 695 rupees. He does not count 1168 one-rupee coins.",
+      "hi": "एक दुकानदार 473 रुपये और 695 रुपये का बिल जोड़ता है। वह 1168 एक-रुपये के सिक्के नहीं गिनता।"
+     },
+     "question": {
+      "en": "What does he do instead of counting every unit?",
+      "hi": "हर इकाई गिनने के बदले वह क्या करता है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "A list of steps anyone can follow",
+      "hi": "ऐसे चरण जो कोई भी दोहरा सके"
+     },
+     "plain": {
+      "en": "An algorithm is a step-by-step procedure that reaches an answer. Written well, two people following it get the same result.",
+      "hi": "एल्गोरिद्म चरण-दर-चरण तरीक़ा है जो उत्तर तक पहुँचाता है। ठीक से लिखा हो तो दो लोग उसे दोहराकर एक ही उत्तर पाते हैं।"
+     },
+     "body": [
+      {
+       "en": "Adding by columns works right to left, one digit at a time, and carries a ten to the next column when a column reaches 10 or more.",
+       "hi": "खाने जोड़ना दाएँ से बाएँ चलता है, एक बार में एक अंक, और खाना 10 या उससे ज़्यादा होने पर अगले खाने में दहाई आगे ले जाता है।"
+      },
+      {
+       "en": "The carry is never more than 1, because two digits and a carry add to at most 19.",
+       "hi": "कैरी कभी 1 से ज़्यादा नहीं होती, क्योंकि दो अंक और एक कैरी मिलकर ज़्यादा से ज़्यादा 19 होते हैं।"
+      },
+      {
+       "en": "Every algorithm rests on basic steps it assumes you can do. Here it is adding two single digits.",
+       "hi": "हर एल्गोरिद्म कुछ बुनियादी चरण मान लेता है। यहाँ वह दो एक-अंकीय संख्याओं का जोड़ है।"
+      },
+      {
+       "en": "Running the steps is called executing the algorithm.",
+       "hi": "चरणों को चलाना एल्गोरिद्म को निष्पादित करना कहलाता है।"
+      }
+     ],
+     "board": {
+      "en": "align right, add each column, carry 1, repeat",
+      "hi": "दाएँ से जोड़ो, हर खाना जोड़ो, 1 आगे, दोहराओ"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Counting dots against adding columns",
+      "hi": "बिंदु गिनना और खाने जोड़ना"
+     },
+     "svg": "<svg viewBox=\"0 0 360 430\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"32\" width=\"150\" height=\"120\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"t1\" x=\"91\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t1b\" x=\"91\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t1c\" x=\"91\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t1d\" x=\"91\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"194\" y=\"32\" width=\"150\" height=\"120\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"t2\" x=\"269\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2b\" x=\"269\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2c\" x=\"269\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2d\" x=\"269\" y=\"132\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"166\" width=\"328\" height=\"96\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"f1\" x=\"180\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f2\" x=\"180\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"f3\" x=\"180\" y=\"242\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"286\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"314\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w3\" x=\"180\" y=\"342\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "t1": {
+       "en": "count the dots",
+       "hi": "बिंदु गिनो"
+      },
+      "t1b": {
+       "en": "5 and 7: draw 12 dots",
+       "hi": "5 और 7: 12 बिंदु बनाओ"
+      },
+      "t1c": {
+       "en": "slow as numbers grow",
+       "hi": "संख्या बढ़ने पर धीमा"
+      },
+      "t1d": {
+       "en": "473 + 695: 1168 dots",
+       "hi": "473 + 695: 1168 बिंदु"
+      },
+      "t2": {
+       "en": "add the columns",
+       "hi": "खाने जोड़ो"
+      },
+      "t2b": {
+       "en": "right to left, carry 1",
+       "hi": "दाएँ से बाएँ, 1 आगे"
+      },
+      "t2c": {
+       "en": "one column per digit",
+       "hi": "हर अंक पर एक खाना"
+      },
+      "t2d": {
+       "en": "473 + 695: three steps",
+       "hi": "473 + 695: तीन चरण"
+      },
+      "f1": {
+       "en": "an algorithm is a list of steps",
+       "hi": "एल्गोरिद्म चरणों की सूची है"
+      },
+      "f2": {
+       "en": "precise: no step left to guess",
+       "hi": "साफ़: कोई चरण अनुमान पर नहीं"
+      },
+      "f3": {
+       "en": "carry is 0 or 1, never more",
+       "hi": "कैरी 0 या 1, उससे ज़्यादा नहीं"
+      },
+      "w1": {
+       "en": "algorithm · carry · digit · execute",
+       "hi": "एल्गोरिद्म · कैरी · अंक · चलाना"
+      },
+      "w2": {
+       "en": "assume single digits are known",
+       "hi": "मान लो एक अंक का जोड़ आता है"
+      },
+      "w3": {
+       "en": "justify: group units, tens, hundreds",
+       "hi": "कारण: इकाई, दहाई, सैकड़ा अलग जोड़ो"
+      },
+      "ttl": {
+       "en": "the same sum, two ways",
+       "hi": "वही जोड़, दो तरीक़े"
+      }
+     },
+     "caption": {
+      "en": "Both give the same answer. The column algorithm stays short as the numbers grow.",
+      "hi": "दोनों का उत्तर एक ही है। संख्या बढ़ने पर खाने वाला तरीक़ा छोटा रहता है।"
+     },
+     "alt": {
+      "en": "Two panels: on the left counting dots for 5 and 7 and for 473 plus 695; on the right the column method with carry, right to left.",
+      "hi": "दो खंड: बाएँ 5 और 7, और 473 जमा 695 के लिए बिंदु गिनना; दाएँ दाएँ से बाएँ कैरी के साथ खाने वाला तरीक़ा।"
+     },
+     "notice": [
+      {
+       "en": "Counting dots needs one dot per unit.",
+       "hi": "बिंदु गिनने में हर इकाई के लिए एक बिंदु चाहिए।"
+      },
+      {
+       "en": "The column method needs one step per digit.",
+       "hi": "खाने वाले तरीक़े में हर अंक के लिए एक चरण चाहिए।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch11-add-digits",
+     "before": {
+      "en": "Before you start, guess how many carries 473 + 695 will need.",
+      "hi": "शुरू करने से पहले अंदाज़ा लगाओ कि 473 + 695 में कितनी कैरी लगेंगी।"
+     },
+     "after": {
+      "en": "The lab carried once from the tens and once from the hundreds, and the last carry became the leading 1 of 1168.",
+      "hi": "लैब ने दहाई से एक और सैकड़ा से एक कैरी ली, और आख़िरी कैरी 1168 का अगला 1 बनी।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Add 473 and 695 using the column algorithm, and say how many columns the algorithm adds if the numbers were 4730 and 6950.",
+      "hi": "खाने वाले एल्गोरिद्म से 473 और 695 जोड़ो, और बताओ कि 4730 और 6950 होने पर एल्गोरिद्म कितने खाने जोड़ेगा।"
+     },
+     "steps": [
+      {
+       "en": "Units: 3 + 5 = 8, less than 10, so write 8 and set carry to 0.",
+       "hi": "इकाई: 3 + 5 = 8, 10 से कम, इसलिए 8 लिखो और कैरी 0 करो।"
+      },
+      {
+       "en": "Tens: 7 + 9 = 16, so write 6 and set carry to 1.",
+       "hi": "दहाई: 7 + 9 = 16, इसलिए 6 लिखो और कैरी 1 करो।"
+      },
+      {
+       "en": "Hundreds: 4 + 6 + 1 = 11, so write 1 and set carry to 1.",
+       "hi": "सैकड़ा: 4 + 6 + 1 = 11, इसलिए 1 लिखो और कैरी 1 करो।"
+      },
+      {
+       "en": "The carry 1 is still set, so write 1 to the left: 1168.",
+       "hi": "कैरी 1 बचा है, इसलिए बाईं ओर 1 लिखो: 1168।"
+      },
+      {
+       "en": "One extra digit on each number adds exactly one column, so 4730 + 6950 needs four columns.",
+       "hi": "हर संख्या में एक अंक ज़्यादा होने से ठीक एक खाना जुड़ता है, इसलिए 4730 + 6950 में चार खाने चाहिए।"
+      }
+     ],
+     "answer": {
+      "en": "1168, in three columns; four columns for the five-digit pair.",
+      "hi": "1168, तीन खानों में; पाँच अंकों के जोड़े के लिए चार खाने।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now add 268 and 457 the same way. What is the sum?",
+       "hi": "अब 268 और 457 उसी तरह जोड़ो। योग कितना है?"
+      },
+      "shown": [
+       {
+        "en": "Units 8 + 7 = 15: write 5, carry 1.",
+        "hi": "इकाई 8 + 7 = 15: 5 लिखो, कैरी 1।"
+       },
+       {
+        "en": "Tens 6 + 5 + 1 = 12: write 2, carry 1. Hundreds 2 + 4 + 1 = 7.",
+        "hi": "दहाई 6 + 5 + 1 = 12: 2 लिखो, कैरी 1। सैकड़ा 2 + 4 + 1 = 7।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch11-q001",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Add 486 and 357 with the column algorithm. What is the sum?",
+        "hi": "खाने वाले एल्गोरिद्म से 486 और 357 जोड़ो। योग कितना है?"
+       },
+       "options": [
+        {
+         "en": "733",
+         "hi": "733"
+        },
+        {
+         "en": "843",
+         "hi": "843"
+        },
+        {
+         "en": "853",
+         "hi": "853"
+        },
+        {
+         "en": "943",
+         "hi": "943"
+        }
+       ],
+       "answer": 1,
+       "why": [
+        {
+         "en": "the carries are dropped",
+         "hi": "कैरी छोड़ दी गईं"
+        },
+        {
+         "en": "6+7=13, 8+5+1=14, 4+3+1=8",
+         "hi": "6+7=13, 8+5+1=14, 4+3+1=8"
+        },
+        {
+         "en": "8+5+1=14, the carry is not added",
+         "hi": "8+5+1=14, कैरी नहीं जोड़ी गई"
+        },
+        {
+         "en": "4+3+1=8 is written as 9",
+         "hi": "4+3+1=8 को 9 लिख दिया"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q003",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Add 154 and 238 with the column algorithm. What is the sum?",
+       "hi": "खाने वाले एल्गोरिद्म से 154 और 238 जोड़ो। योग कितना है?"
+      },
+      "options": [
+       {
+        "en": "392",
+        "hi": "392"
+       },
+       {
+        "en": "382",
+        "hi": "382"
+       },
+       {
+        "en": "492",
+        "hi": "492"
+       },
+       {
+        "en": "292",
+        "hi": "292"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "4+8=12, 5+3+1=9, 1+2=3",
+        "hi": "4+8=12, 5+3+1=9, 1+2=3"
+       },
+       {
+        "en": "the carry from the units is dropped",
+        "hi": "इकाई की कैरी छोड़ दी गई"
+       },
+       {
+        "en": "1+2 is written as 4",
+        "hi": "1+2 को 4 लिख दिया"
+       },
+       {
+        "en": "the hundreds are added wrongly",
+        "hi": "सैकड़े ग़लत जोड़े गए"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Add the units first, and remember the carry goes to the tens.",
+      "hi": "पहले इकाई जोड़ो, और याद रखो कि कैरी दहाई में जाती है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "An algorithm that gives the right answer once is correct.",
+      "hi": "जो एल्गोरिद्म एक बार सही उत्तर दे, वह सही है।"
+     },
+     "right": {
+      "en": "An algorithm must give the right answer for every input, and each step must be written so it cannot be read two ways.",
+      "hi": "एल्गोरिद्म को हर इनपुट पर सही उत्तर देना चाहिए, और हर चरण ऐसा लिखा हो कि उसे दो तरह से न पढ़ा जाए।"
+     },
+     "why": {
+      "en": "Leaving out the last step, which writes the final carry, still works when the top column does not overflow and fails when it does.",
+      "hi": "आख़िरी चरण, जो बची हुई कैरी लिखता है, छोड़ देने पर तब तक काम करता है जब तक ऊपर का खाना 10 से आगे न बढ़े, और तब फेल हो जाता है जब बढ़े।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "An algorithm is a precise list of steps, not an answer.",
+       "hi": "एल्गोरिद्म चरणों की साफ़ सूची है, उत्तर नहीं।"
+      },
+      {
+       "en": "Column addition works right to left and carries 1 at a time.",
+       "hi": "खाने जोड़ना दाएँ से बाएँ चलता है और एक बार में 1 कैरी लेता है।"
+      },
+      {
+       "en": "The carry is never more than 1.",
+       "hi": "कैरी कभी 1 से ज़्यादा नहीं होती।"
+      },
+      {
+       "en": "One more digit costs one more column, not ten times the work.",
+       "hi": "एक अंक ज़्यादा एक खाना ज़्यादा माँगता है, दस गुना काम नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "He writes the two amounts one under the other, adds each column right to left, carries 1 twice, and writes the last carry on the left: 1168.",
+      "hi": "वह दोनों रकमें एक के नीचे एक लिखता है, हर खाना दाएँ से बाएँ जोड़ता है, दो बार 1 आगे ले जाता है, और आख़िरी कैरी बाईं ओर लिखता है: 1168।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch11-q004",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Add 246 and 379 with the column algorithm. What is the sum?",
+       "hi": "खाने वाले एल्गोरिद्म से 246 और 379 जोड़ो। योग कितना है?"
+      },
+      "options": [
+       {
+        "en": "515",
+        "hi": "515"
+       },
+       {
+        "en": "635",
+        "hi": "635"
+       },
+       {
+        "en": "625",
+        "hi": "625"
+       },
+       {
+        "en": "715",
+        "hi": "715"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "both carries are dropped",
+        "hi": "दोनों कैरी छोड़ दी गईं"
+       },
+       {
+        "en": "2+3+1 is written as 6, then 1 more is added",
+        "hi": "2+3+1 को 6 लिखकर एक और जोड़ दिया"
+       },
+       {
+        "en": "6+9=15, 4+7+1=12, 2+3+1=6",
+        "hi": "6+9=15, 4+7+1=12, 2+3+1=6"
+       },
+       {
+        "en": "the hundreds are added wrongly",
+        "hi": "सैकड़े ग़लत जोड़े गए"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q005",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Add 587 and 364. What is the sum?",
+       "hi": "587 और 364 जोड़ो। योग कितना है?"
+      },
+      "options": [
+       {
+        "en": "841",
+        "hi": "841"
+       },
+       {
+        "en": "951",
+        "hi": "951"
+       },
+       {
+        "en": "961",
+        "hi": "961"
+       },
+       {
+        "en": "851",
+        "hi": "851"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "both carries are dropped",
+        "hi": "दोनों कैरी छोड़ दी गईं"
+       },
+       {
+        "en": "7+4=11, 8+6+1=15, 5+3+1=9",
+        "hi": "7+4=11, 8+6+1=15, 5+3+1=9"
+       },
+       {
+        "en": "5+3+1 is written as 9, then 1 more",
+        "hi": "5+3+1 को 9 लिखकर एक और जोड़ा"
+       },
+       {
+        "en": "the tens carry is not added to the hundreds",
+        "hi": "दहाई की कैरी सैकड़े में नहीं जोड़ी गई"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q006",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the column algorithm, what is the largest value the carry can hold?",
+       "hi": "खाने वाले एल्गोरिद्म में कैरी की सबसे बड़ी कीमत क्या हो सकती है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "19 is the largest total, so the carry looks like 2",
+        "hi": "19 सबसे बड़ा जोड़ है, इसलिए कैरी 2 लगती है"
+       },
+       {
+        "en": "the carry counts tens, not units",
+        "hi": "कैरी दहाई गिनती है, इकाई नहीं"
+       },
+       {
+        "en": "a carry of 0 would leave the next column unchanged",
+        "hi": "कैरी 0 हो तो अगला खाना वैसा ही रहेगा"
+       },
+       {
+        "en": "9 + 9 + 1 = 19, so at most 1 is carried",
+        "hi": "9 + 9 + 1 = 19, इसलिए ज़्यादा से ज़्यादा 1 आगे जाता है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q007",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Adding 473 and 695 needs how many carries in total?",
+       "hi": "473 और 695 जोड़ने में कुल कितनी कैरी लगती हैं?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the hundreds carry as well as the tens",
+        "hi": "सैकड़े भी दहाई की तरह कैरी देते हैं"
+       },
+       {
+        "en": "the units 3+5=8 needs no carry",
+        "hi": "इकाई 3+5=8 में कैरी नहीं लगती"
+       },
+       {
+        "en": "two columns reach 10 or more",
+        "hi": "दो खाने 10 या ज़्यादा तक पहुँचते हैं"
+       },
+       {
+        "en": "tens 7+9=16, hundreds 4+6+1=11",
+        "hi": "दहाई 7+9=16, सैकड़ा 4+6+1=11"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q008",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If each number gains one more digit, how many more columns does the algorithm add?",
+       "hi": "अगर हर संख्या में एक अंक और बढ़े, तो एल्गोरिद्म कितने खाने और जोड़ता है?"
+      },
+      "options": [
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "one digit, one column",
+        "hi": "एक अंक, एक खाना"
+       },
+       {
+        "en": "both new digits sit in one column, not two",
+        "hi": "दोनों नए अंक एक ही खाने में आते हैं, दो में नहीं"
+       },
+       {
+        "en": "the columns do not triple",
+        "hi": "खाने तिगुने नहीं होते"
+       },
+       {
+        "en": "the columns do not double twice",
+        "hi": "खाने दुगुने से दुगुने नहीं होते"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q009",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which of these is a step an algorithm may assume without writing it down?",
+       "hi": "इनमें से कौन-सा चरण एल्गोरिद्म बिना लिखे मान सकता है?"
+      },
+      "options": [
+       {
+        "en": "adding two 4-digit numbers",
+        "hi": "दो 4-अंकीय जोड़ना"
+       },
+       {
+        "en": "adding two single digits",
+        "hi": "दो एक अंक जोड़ना"
+       },
+       {
+        "en": "counting a thousand dots",
+        "hi": "हज़ार बिंदु गिनो"
+       },
+       {
+        "en": "knowing the final answer",
+        "hi": "आख़िरी उत्तर जानो"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "that is what the algorithm is for",
+        "hi": "एल्गोरिद्म इसी के लिए है"
+       },
+       {
+        "en": "the basic step of the addition algorithm",
+        "hi": "जोड़ के एल्गोरिद्म का बुनियादी चरण"
+       },
+       {
+        "en": "that is the slow way it replaces",
+        "hi": "वह उसका धीमा विकल्प है"
+       },
+       {
+        "en": "the algorithm must reach it",
+        "hi": "एल्गोरिद्म को वहाँ पहुँचना ही है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q010",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The column addition algorithm gives the same answer as counting all the units.",
+       "hi": "खाने वाले जोड़ का एल्गोरिद्म वही उत्तर देता है जो सारी इकाइयाँ गिनने से मिलता है।"
+      },
+      "reason": {
+       "en": "It groups the two numbers into units, tens and hundreds, adds each group, and carries a ten to the next group.",
+       "hi": "यह दोनों संख्याओं को इकाई, दहाई और सैकड़ा में बाँटता है, हर समूह जोड़ता है, और अगले समूह में दहाई आगे ले जाता है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Grouping and carrying is exactly why the two agree.",
+        "hi": "सही। समूह बनाना और कैरी लेना ही कारण है कि दोनों बराबर हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q011",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Dropping the last step of the addition algorithm never changes the answer.",
+       "hi": "जोड़ के एल्गोरिद्म का आख़िरी चरण छोड़ने से उत्तर कभी नहीं बदलता।"
+      },
+      "reason": {
+       "en": "The last step writes the final carry, which is 1 only when the top column reaches 10 or more.",
+       "hi": "आख़िरी चरण बची हुई कैरी लिखता है, जो तभी 1 होती है जब ऊपर का खाना 10 या उससे ज़्यादा हो।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: the answer loses its leading digit when the top column overflows.",
+        "hi": "अभिकथन गलत है: ऊपर का खाना 10 पार करने पर उत्तर अपना अगला अंक खो देता है।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "ncert": [
+    "11.2"
+   ],
+   "title": {
+    "en": "Greatest common divisor, the long way",
+    "hi": "महत्तम समापवर्तक, लंबे तरीक़े से"
+   },
+   "short": {
+    "en": "Greatest common divisor",
+    "hi": "महत्तम समापवर्तक"
+   },
+   "minutes": 13,
+   "outcomes": [
+    {
+     "en": "Write and execute an algorithm that lists the divisors of a number.",
+     "hi": "किसी संख्या के भाजकों की सूची बनाने वाला एल्गोरिद्म लिखना और चलाना।"
+    },
+    {
+     "en": "Find the gcd from two divisor lists.",
+     "hi": "दो भाजक-सूचियों से म.स. निकालना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "divisor",
+     "hi": "भाजक",
+     "gloss": {
+      "en": "a number that divides another exactly",
+      "hi": "वह संख्या जो दूसरी को पूरा बाँटे"
+     }
+    },
+    {
+     "en": "list",
+     "hi": "सूची",
+     "gloss": {
+      "en": "values kept in order, written in square brackets",
+      "hi": "क्रम में रखे मान, चौकोर कोष्ठक में"
+     }
+    },
+    {
+     "en": "common divisor",
+     "hi": "साझा भाजक",
+     "gloss": {
+      "en": "a number in both divisor lists",
+      "hi": "दोनों भाजक-सूचियों में मौजूद संख्या"
+     }
+    },
+    {
+     "en": "gcd",
+     "hi": "म.स.",
+     "gloss": {
+      "en": "the greatest common divisor",
+      "hi": "सबसे बड़ा साझा भाजक"
+     }
+    },
+    {
+     "en": "execute",
+     "hi": "चलाना",
+     "gloss": {
+      "en": "to run the steps one by one",
+      "hi": "चरणों को एक-एक करके चलाना"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q013",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "Which of these divides 18 exactly?",
+       "hi": "इनमें से कौन 18 को पूरा बाँटता है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "18 ÷ 6 = 3",
+        "hi": "18 ÷ 6 = 3"
+       },
+       {
+        "en": "18 ÷ 4 leaves 2",
+        "hi": "18 ÷ 4 में 2 बचता है"
+       },
+       {
+        "en": "18 ÷ 5 leaves 3",
+        "hi": "18 ÷ 5 में 3 बचता है"
+       },
+       {
+        "en": "18 ÷ 7 leaves 4",
+        "hi": "18 ÷ 7 में 4 बचता है"
+       }
+      ]
+     },
+     "from": {
+      "en": "Class 8, factors and multiples",
+      "hi": "कक्षा 8, गुणनखंड और गुणज"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "Two ribbons are 375 cm and 825 cm long. They have to be cut into equal pieces with nothing wasted, and the pieces must be as long as possible.",
+      "hi": "दो फ़ीते 375 सेमी और 825 सेमी लंबे हैं। इन्हें बराबर टुकड़ों में काटना है, कुछ बचे नहीं, और टुकड़े जितने बड़े हो सकें उतने बड़े हों।"
+     },
+     "question": {
+      "en": "What length of piece does that ask for?",
+      "hi": "इससे किस लंबाई के टुकड़े की माँग होती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "From the definition, step by step",
+      "hi": "परिभाषा से, चरण-दर-चरण"
+     },
+     "plain": {
+      "en": "The gcd of two numbers is the largest number that divides both. Reading that as steps gives an algorithm: list the divisors of each, then keep the ones in both lists.",
+      "hi": "दो संख्याओं का म.स. वह सबसे बड़ी संख्या है जो दोनों को बाँटती है। इसे चरणों में पढ़ने से एल्गोरिद्म मिलता है: दोनों के भाजक लिखो, फिर दोनों सूचियों में आने वाले रखो।"
+     },
+     "body": [
+      {
+       "en": "To find the divisors of n, start with an empty list and check every j from 1 to n. If j divides n, add it to the end.",
+       "hi": "n के भाजक निकालने के लिए खाली सूची से शुरू करो और 1 से n तक हर j जाँचो। अगर j, n को बाँटता है तो उसे सूची के अंत में जोड़ो।"
+      },
+      {
+       "en": "Naming the list and the counter j is what makes the algorithm short enough to write. These names hold intermediate values.",
+       "hi": "सूची और गिनने वाले j को नाम देना ही एल्गोरिद्म को लिखने लायक़ छोटा बनाता है। ये नाम बीच के मान रखते हैं।"
+      },
+      {
+       "en": "The basic step assumed here is being able to tell whether one number divides another.",
+       "hi": "यहाँ जो बुनियादी चरण मान लिया गया है वह यह बताना है कि एक संख्या दूसरी को बाँटती है या नहीं।"
+      },
+      {
+       "en": "1 divides every number, so the common list is never empty.",
+       "hi": "1 हर संख्या को बाँटता है, इसलिए साझा सूची कभी खाली नहीं होती।"
+      }
+     ],
+     "board": {
+      "en": "list the divisors, keep the shared ones, take the largest",
+      "hi": "भाजक लिखो, साझा रखो, सबसे बड़ा लो"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Two divisor lists and the common ones",
+      "hi": "दो भाजक-सूचियाँ और साझा वाले"
+     },
+     "svg": "<svg viewBox=\"0 0 360 440\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"32\" width=\"152\" height=\"92\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"a1\" x=\"92\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a2\" x=\"92\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"a3\" x=\"92\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"192\" y=\"32\" width=\"152\" height=\"92\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"b1\" x=\"268\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b2\" x=\"268\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"b3\" x=\"268\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"mid\" x=\"180\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"154\" width=\"328\" height=\"60\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"c1\" x=\"180\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"c2\" x=\"180\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"226\" width=\"328\" height=\"46\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"d1\" x=\"180\" y=\"248\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"d2\" x=\"180\" y=\"266\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"328\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w3\" x=\"180\" y=\"356\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "a1": {
+       "en": "divisors of 375",
+       "hi": "375 के भाजक"
+      },
+      "a2": {
+       "en": "1 3 5 15 25 75 125 375",
+       "hi": "1 3 5 15 25 75 125 375"
+      },
+      "a3": {
+       "en": "scanning 1 to 375",
+       "hi": "1 से 375 तक जाँच"
+      },
+      "b1": {
+       "en": "divisors of 825",
+       "hi": "825 के भाजक"
+      },
+      "b2": {
+       "en": "1 3 5 11 15 25 33 55 75",
+       "hi": "1 3 5 11 15 25 33 55 75"
+      },
+      "b3": {
+       "en": "and 165 275 825",
+       "hi": "और 165 275 825"
+      },
+      "mid": {
+       "en": "compare the two lists",
+       "hi": "दोनों सूचियों की तुलना करो"
+      },
+      "c1": {
+       "en": "common divisors",
+       "hi": "साझा भाजक"
+      },
+      "c2": {
+       "en": "1 3 5 15 25 75",
+       "hi": "1 3 5 15 25 75"
+      },
+      "d1": {
+       "en": "the largest common divisor is the gcd",
+       "hi": "सबसे बड़ा साझा भाजक ही म.स. है"
+      },
+      "d2": {
+       "en": "gcd(375, 825) = 75",
+       "hi": "म.स.(375, 825) = 75"
+      },
+      "w1": {
+       "en": "divisor · list · common divisor",
+       "hi": "भाजक · सूची · साझा भाजक"
+      },
+      "w2": {
+       "en": "gcd · execute",
+       "hi": "म.स. · चलाना"
+      },
+      "w3": {
+       "en": "1 divides every number",
+       "hi": "1 हर संख्या को बाँटता है"
+      },
+      "ttl": {
+       "en": "two lists, then the common ones",
+       "hi": "दो सूचियाँ, फिर साझा वाले"
+      }
+     },
+     "caption": {
+      "en": "Write both lists, keep the numbers that appear in both, and take the largest.",
+      "hi": "दोनों सूचियाँ लिखो, जो दोनों में आएँ उन्हें रखो, और सबसे बड़ा लो।"
+     },
+     "alt": {
+      "en": "A box of divisors of 375, a box of divisors of 825, then the shared list 1 3 5 15 25 75 and the gcd 75.",
+      "hi": "375 के भाजक का खाना, 825 के भाजक का खाना, फिर साझा सूची 1 3 5 15 25 75 और म.स. 75।"
+     },
+     "notice": [
+      {
+       "en": "The lists are in increasing order.",
+       "hi": "सूचियाँ बढ़ते क्रम में हैं।"
+      },
+      {
+       "en": "1 is in every list.",
+       "hi": "1 हर सूची में है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch11-divisors",
+     "before": {
+      "en": "Before you run it, guess how many divisors 18 will have.",
+      "hi": "चलाने से पहले अंदाज़ा लगाओ कि 18 के कितने भाजक होंगे।"
+     },
+     "after": {
+      "en": "The list grew to [1, 2, 3, 6, 9, 18] and stayed unchanged at every number that did not divide 18.",
+      "hi": "सूची [1, 2, 3, 6, 9, 18] तक बढ़ी और हर उस संख्या पर वैसी ही रही जो 18 को नहीं बाँटती।"
+     }
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch11-gcd-check",
+     "before": {
+      "en": "Guess whether gcd(375, 825) is above or below 100 before the lab checks the two lists.",
+      "hi": "लैब के दोनों सूचियाँ जाँचने से पहले अंदाज़ा लगाओ कि म.स.(375, 825) 100 से ऊपर है या नीचे।"
+     },
+     "after": {
+      "en": "The shared list was 1, 3, 5, 15, 25, 75, so the largest shared divisor is 75.",
+      "hi": "साझा सूची 1, 3, 5, 15, 25, 75 थी, इसलिए सबसे बड़ा साझा भाजक 75 है।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Find gcd(375, 825) by writing the list of divisors of each number and then the list of common divisors.",
+      "hi": "हर संख्या के भाजकों की सूची लिखकर, फिर साझा भाजकों की सूची लिखकर म.स.(375, 825) निकालो।"
+     },
+     "steps": [
+      {
+       "en": "Scan 1 to 375 and keep every number that divides 375: 1, 3, 5, 15, 25, 75, 125, 375.",
+       "hi": "1 से 375 तक जाँचो और हर वह संख्या रखो जो 375 को बाँटती है: 1, 3, 5, 15, 25, 75, 125, 375।"
+      },
+      {
+       "en": "Scan 1 to 825 the same way: 1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825.",
+       "hi": "1 से 825 तक उसी तरह: 1, 3, 5, 11, 15, 25, 33, 55, 75, 165, 275, 825।"
+      },
+      {
+       "en": "Read the first list and keep the numbers that also appear in the second: 1, 3, 5, 15, 25, 75.",
+       "hi": "पहली सूची पढ़ो और वे संख्याएँ रखो जो दूसरी में भी हैं: 1, 3, 5, 15, 25, 75।"
+      },
+      {
+       "en": "The largest of those is 75, so gcd(375, 825) = 75.",
+       "hi": "उनमें सबसे बड़ी 75 है, इसलिए म.स.(375, 825) = 75।"
+      }
+     ],
+     "answer": {
+      "en": "gcd(375, 825) = 75.",
+      "hi": "म.स.(375, 825) = 75।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now find gcd(12, 18) the same way.",
+       "hi": "अब उसी तरह म.स.(12, 18) निकालो।"
+      },
+      "shown": [
+       {
+        "en": "Divisors of 12: 1, 2, 3, 4, 6, 12. Divisors of 18: 1, 2, 3, 6, 9, 18.",
+        "hi": "12 के भाजक: 1, 2, 3, 4, 6, 12। 18 के भाजक: 1, 2, 3, 6, 9, 18।"
+       },
+       {
+        "en": "Keep the shared ones and take the largest.",
+        "hi": "साझा वाले रखो और सबसे बड़ा लो।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch11-q012",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "What is gcd(12, 18)?",
+        "hi": "म.स.(12, 18) कितना है?"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "2",
+         "hi": "2"
+        },
+        {
+         "en": "9",
+         "hi": "9"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "3 is common but 6 is larger",
+         "hi": "3 साझा है पर 6 बड़ा है"
+        },
+        {
+         "en": "2 is common but 6 is larger",
+         "hi": "2 साझा है पर 6 बड़ा है"
+        },
+        {
+         "en": "9 does not divide 12",
+         "hi": "9, 12 को नहीं बाँटता"
+        },
+        {
+         "en": "divisors of 12: 1 2 3 4 6 12; of 18: 1 2 3 6 9 18",
+         "hi": "12 के भाजक: 1 2 3 4 6 12; 18 के: 1 2 3 6 9 18"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q014",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many divisors does 18 have?",
+       "hi": "18 के कितने भाजक हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 divides 18 as well",
+        "hi": "9 भी 18 को बाँटता है"
+       },
+       {
+        "en": "6 and 9 are both divisors",
+        "hi": "6 और 9 दोनों भाजक हैं"
+       },
+       {
+        "en": "1 2 3 6 9 18",
+        "hi": "1 2 3 6 9 18"
+       },
+       {
+        "en": "only 6 numbers divide 18",
+        "hi": "18 को सिर्फ़ 6 संख्याएँ बाँटती हैं"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Check each number from 1 to 18 and count the ones that divide it.",
+      "hi": "1 से 18 तक हर संख्या जाँचो और जो बाँटती हैं उन्हें गिनो।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "The gcd is the product of the two numbers.",
+      "hi": "म.स. दोनों संख्याओं का गुणनफल है।"
+     },
+     "right": {
+      "en": "The gcd cannot be larger than the smaller of the two numbers, because it must divide it.",
+      "hi": "म.स. दोनों में से छोटी संख्या से बड़ा नहीं हो सकता, क्योंकि उसे उसी को बाँटना है।"
+     },
+     "why": {
+      "en": "Every common divisor divides the smaller number, so it is at most that number. gcd(375, 825) = 75, far below 375 times 825.",
+      "hi": "हर साझा भाजक छोटी संख्या को बाँटता है, इसलिए वह उससे बड़ा नहीं हो सकता। म.स.(375, 825) = 75, जो 375 गुणा 825 से बहुत कम है।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "gcd is the largest number that divides both.",
+       "hi": "म.स. वह सबसे बड़ी संख्या है जो दोनों को बाँटती है।"
+      },
+      {
+       "en": "A divisor list is built by scanning 1 to n and adding what divides.",
+       "hi": "भाजक-सूची 1 से n तक जाँचकर बनती है।"
+      },
+      {
+       "en": "The common list is never empty: 1 is always in it.",
+       "hi": "साझा सूची कभी खाली नहीं: 1 हमेशा उसमें है।"
+      },
+      {
+       "en": "Naming the list and the counter is what makes the algorithm writable.",
+       "hi": "सूची और गिनने वाले को नाम देना ही एल्गोरिद्म लिखने लायक़ बनाता है।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The pieces must be the largest length that divides both 375 and 825, which is gcd(375, 825) = 75 cm, giving 5 pieces from one ribbon and 11 from the other.",
+      "hi": "टुकड़े उस सबसे बड़ी लंबाई के हों जो 375 और 825 दोनों को बाँटे, यानी म.स.(375, 825) = 75 सेमी, जिससे एक फ़ीते से 5 और दूसरे से 11 टुकड़े मिलेंगे।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch11-q015",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is gcd(24, 36)?",
+       "hi": "म.स.(24, 36) कितना है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "72",
+        "hi": "72"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 does not divide 36",
+        "hi": "24, 36 को नहीं बाँटता"
+       },
+       {
+        "en": "18 does not divide 24",
+        "hi": "18, 24 को नहीं बाँटता"
+       },
+       {
+        "en": "24: 1 2 3 4 6 8 12 24; 36: 1 2 3 4 6 9 12 18 36",
+        "hi": "24: 1 2 3 4 6 8 12 24; 36: 1 2 3 4 6 9 12 18 36"
+       },
+       {
+        "en": "that is the lcm, not the gcd",
+        "hi": "वह ल.स. है, म.स. नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q016",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many divisors does 36 have?",
+       "hi": "36 के कितने भाजक हैं?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "18 divides 36 as well",
+        "hi": "18 भी 36 को बाँटता है"
+       },
+       {
+        "en": "there are nine",
+        "hi": "नौ हैं"
+       },
+       {
+        "en": "1 2 3 4 6 9 12 18 36",
+        "hi": "1 2 3 4 6 9 12 18 36"
+       },
+       {
+        "en": "36 has more divisors than five",
+        "hi": "36 के पाँच से ज़्यादा भाजक हैं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q017",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is the largest a common divisor of 375 and 825 can possibly be?",
+       "hi": "375 और 825 का साझा भाजक ज़्यादा से ज़्यादा कितना हो सकता है?"
+      },
+      "options": [
+       {
+        "en": "375",
+        "hi": "375"
+       },
+       {
+        "en": "825",
+        "hi": "825"
+       },
+       {
+        "en": "225",
+        "hi": "225"
+       },
+       {
+        "en": "165",
+        "hi": "165"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "a divisor cannot exceed the smaller number",
+        "hi": "भाजक छोटी संख्या से बड़ा नहीं हो सकता"
+       },
+       {
+        "en": "it must divide 375 as well",
+        "hi": "इसे 375 को भी बाँटना होगा"
+       },
+       {
+        "en": "225 does not divide 375",
+        "hi": "225, 375 को नहीं बाँटता"
+       },
+       {
+        "en": "165 does not divide 375",
+        "hi": "165, 375 को नहीं बाँटता"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q018",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the divisor algorithm, what does the list hold before any number is checked?",
+       "hi": "भाजक के एल्गोरिद्म में कोई संख्या जाँचने से पहले सूची में क्या होता है?"
+      },
+      "options": [
+       {
+        "en": "the number 1",
+        "hi": "संख्या 1"
+       },
+       {
+        "en": "the number n",
+        "hi": "संख्या n"
+       },
+       {
+        "en": "every number",
+        "hi": "हर संख्या"
+       },
+       {
+        "en": "an empty set",
+        "hi": "खाली सूची"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 is added when it is checked",
+        "hi": "1 जाँच के समय जुड़ता है"
+       },
+       {
+        "en": "n is added at the end",
+        "hi": "n आख़िर में जुड़ता है"
+       },
+       {
+        "en": "only divisors are added",
+        "hi": "सिर्फ़ भाजक जोड़े जाते हैं"
+       },
+       {
+        "en": "the list starts empty",
+        "hi": "सूची खाली शुरू होती है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q019",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is gcd(17, 34)?",
+       "hi": "म.स.(17, 34) कितना है?"
+      },
+      "options": [
+       {
+        "en": "34",
+        "hi": "34"
+       },
+       {
+        "en": "17",
+        "hi": "17"
+       },
+       {
+        "en": "51",
+        "hi": "51"
+       },
+       {
+        "en": "68",
+        "hi": "68"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "34 does not divide 17",
+        "hi": "34, 17 को नहीं बाँटता"
+       },
+       {
+        "en": "17 divides both",
+        "hi": "17 दोनों को बाँटता है"
+       },
+       {
+        "en": "51 does not divide 17",
+        "hi": "51, 17 को नहीं बाँटता"
+       },
+       {
+        "en": "68 does not divide 17",
+        "hi": "68, 17 को नहीं बाँटता"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q020",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is gcd(9, 28)?",
+       "hi": "म.स.(9, 28) कितना है?"
+      },
+      "options": [
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "3 does not divide 28",
+        "hi": "3, 28 को नहीं बाँटता"
+       },
+       {
+        "en": "4 does not divide 9",
+        "hi": "4, 9 को नहीं बाँटता"
+       },
+       {
+        "en": "7 does not divide 9",
+        "hi": "7, 9 को नहीं बाँटता"
+       },
+       {
+        "en": "9: 1 3 9; 28: 1 2 4 7 14 28",
+        "hi": "9: 1 3 9; 28: 1 2 4 7 14 28"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q021",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "A common divisor of two numbers can never be larger than the smaller number.",
+       "hi": "दो संख्याओं का साझा भाजक छोटी संख्या से बड़ा कभी नहीं हो सकता।"
+      },
+      "reason": {
+       "en": "A common divisor must divide the smaller number exactly, so it is at most that number.",
+       "hi": "साझा भाजक को छोटी संख्या को पूरा बाँटना पड़ता है, इसलिए वह उससे ज़्यादा नहीं हो सकता।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Dividing the smaller number caps the size.",
+        "hi": "सही। छोटी संख्या को बाँटने से आकार की सीमा तय हो जाती है।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q022",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "The list of common divisors is sometimes empty.",
+       "hi": "साझा भाजकों की सूची कभी-कभी खाली होती है।"
+      },
+      "reason": {
+       "en": "1 divides every whole number, so 1 is always a common divisor.",
+       "hi": "1 हर पूर्ण संख्या को बाँटता है, इसलिए 1 हमेशा साझा भाजक है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: 1 is always in the list.",
+        "hi": "अभिकथन गलत है: 1 हमेशा सूची में है।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "ncert": [
+    "11.3"
+   ],
+   "title": {
+    "en": "Improving and analysing an algorithm",
+    "hi": "एल्गोरिद्म सुधारना और जाँचना"
+   },
+   "short": {
+    "en": "Improving an algorithm",
+    "hi": "एल्गोरिद्म सुधारना"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Explain what a data structure does in an algorithm.",
+     "hi": "एल्गोरिद्म में डेटा स्ट्रक्चर क्या करता है, यह समझाना।"
+    },
+    {
+     "en": "Refine an algorithm and say what the refinement changes.",
+     "hi": "एल्गोरिद्म सुधारना और बताना कि सुधार क्या बदलता है।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "data structure",
+     "hi": "डेटा स्ट्रक्चर",
+     "gloss": {
+      "en": "a way of holding values, such as a list",
+      "hi": "मान रखने का तरीक़ा, जैसे सूची"
+     }
+    },
+    {
+     "en": "refine",
+     "hi": "सुधार",
+     "gloss": {
+      "en": "to make an algorithm do less work",
+      "hi": "एल्गोरिद्म से कम काम कराना"
+     }
+    },
+    {
+     "en": "analyse",
+     "hi": "विश्लेषण",
+     "gloss": {
+      "en": "to count the steps an algorithm takes",
+      "hi": "एल्गोरिद्म के चरण गिनना"
+     }
+    },
+    {
+     "en": "efficiency",
+     "hi": "क्षमता",
+     "gloss": {
+      "en": "how much work an algorithm does for its answer",
+      "hi": "उत्तर के लिए एल्गोरिद्म कितना काम करता है"
+     }
+    },
+    {
+     "en": "intermediate value",
+     "hi": "बीच का मान",
+     "gloss": {
+      "en": "a value an algorithm computes on the way",
+      "hi": "रास्ते में एल्गोरिद्म का निकाला मान"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q024",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is gcd(8, 20)?",
+       "hi": "म.स.(8, 20) कितना है?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "2 is common but 4 is larger",
+        "hi": "2 साझा है पर 4 बड़ा है"
+       },
+       {
+        "en": "8: 1 2 4 8; 20: 1 2 4 5 10 20",
+        "hi": "8: 1 2 4 8; 20: 1 2 4 5 10 20"
+       },
+       {
+        "en": "8 does not divide 20",
+        "hi": "8, 20 को नहीं बाँटता"
+       },
+       {
+        "en": "5 does not divide 8",
+        "hi": "5, 8 को नहीं बाँटता"
+       }
+      ]
+     },
+     "from": {
+      "en": "The previous topic, the divisor lists",
+      "hi": "पिछला टॉपिक, भाजक-सूचियाँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "The same gcd program is asked for gcd(54000, 81000). Its two divisor lists are eighty numbers long each.",
+      "hi": "उसी म.स. के प्रोग्राम से म.स.(54000, 81000) पूछा जाता है। उसकी दोनों भाजक-सूचियाँ अस्सी-अस्सी संख्याएँ लंबी हैं।"
+     },
+     "question": {
+      "en": "Can the algorithm be changed so it does less work and still gives the same answer?",
+      "hi": "क्या एल्गोरिद्म बदला जा सकता है कि काम कम हो और उत्तर वही रहे?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Lists are data structures",
+      "hi": "सूचियाँ डेटा स्ट्रक्चर हैं"
+     },
+     "plain": {
+      "en": "An algorithm keeps intermediate values under names. When those values are collections, the collection is a data structure. A list is the simplest one.",
+      "hi": "एल्गोरिद्म बीच के मानों को नामों के नीचे रखता है। जब वे मान समूह हों, तो वह समूह डेटा स्ट्रक्चर है। सूची सबसे आसान है।"
+     },
+     "body": [
+      {
+       "en": "First refinement: check each number once instead of twice, scanning to max(m, n) and filling both lists together.",
+       "hi": "पहला सुधार: हर संख्या दो बार के बदले एक बार जाँचो, max(m, n) तक जाकर दोनों सूचियाँ साथ भरो।"
+      },
+      {
+       "en": "Second: a common divisor cannot exceed the smaller number, so scan only to min(m, n), and keep just the shared ones.",
+       "hi": "दूसरा: साझा भाजक छोटी संख्या से बड़ा नहीं हो सकता, इसलिए सिर्फ़ min(m, n) तक जाँचो, और सिर्फ़ साझा वाले रखो।"
+      },
+      {
+       "en": "Third: divisors come in pairs, so testing only while k × k is at most n finds them all, because the partner of each k is n divided by k.",
+       "hi": "तीसरा: भाजक जोड़ों में आते हैं, इसलिए सिर्फ़ तब तक जाँचो जब तक k × k, n से बड़ा न हो, क्योंकि हर k का साथी n ÷ k है।"
+      },
+      {
+       "en": "Fourth: once a larger common divisor is found, the earlier ones are useless. Keep one value, most-recent-common-divisor, and drop the list.",
+       "hi": "चौथा: बड़ा साझा भाजक मिलने पर पहले वाले बेकार हैं। एक मान, most-recent-common-divisor, रखो और सूची छोड़ दो।"
+      },
+      {
+       "en": "Every refinement leaves the answer unchanged. What changes is efficiency, the number of steps the algorithm takes.",
+       "hi": "हर सुधार उत्तर वही रखता है। जो बदलता है वह है क्षमता, यानी एल्गोरिद्म के चरणों की संख्या।"
+      }
+     ],
+     "board": {
+      "en": "same answer, fewer checks",
+      "hi": "उत्तर वही, जाँचें कम"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Four refinements of one algorithm",
+      "hi": "एक एल्गोरिद्म के चार सुधार"
+     },
+     "svg": "<svg viewBox=\"0 0 360 430\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"32\" width=\"328\" height=\"56\" rx=\"8\" fill=\"#FBE6E3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"r1\" x=\"180\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"r1b\" x=\"180\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"96\" width=\"328\" height=\"56\" rx=\"8\" fill=\"#FBF1D3\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"r2\" x=\"180\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"r2b\" x=\"180\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"160\" width=\"328\" height=\"56\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"r3\" x=\"180\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"r3b\" x=\"180\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"224\" width=\"328\" height=\"56\" rx=\"8\" fill=\"#EFE9FB\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"r4\" x=\"180\" y=\"246\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"r4b\" x=\"180\" y=\"268\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"292\" width=\"328\" height=\"46\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"n1\" x=\"180\" y=\"314\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"n2\" x=\"180\" y=\"332\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"362\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"388\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "r1": {
+       "en": "1. two lists, two scans",
+       "hi": "1. दो सूचियाँ, दो जाँच"
+      },
+      "r1b": {
+       "en": "check m + n numbers",
+       "hi": "m + n संख्याएँ जाँचो"
+      },
+      "r2": {
+       "en": "2. one scan to max(m, n)",
+       "hi": "2. एक जाँच max(m, n) तक"
+      },
+      "r2b": {
+       "en": "fill both lists together",
+       "hi": "दोनों सूचियाँ साथ भरो"
+      },
+      "r3": {
+       "en": "3. one scan to min(m, n)",
+       "hi": "3. एक जाँच min(m, n) तक"
+      },
+      "r3b": {
+       "en": "keep only the shared ones",
+       "hi": "सिर्फ़ साझा वाले रखो"
+      },
+      "r4": {
+       "en": "4. no list at all",
+       "hi": "4. सूची ही नहीं"
+      },
+      "r4b": {
+       "en": "keep the latest common divisor",
+       "hi": "सबसे नया साझा भाजक रखो"
+      },
+      "n1": {
+       "en": "every version gives the same gcd",
+       "hi": "हर तरीक़ा वही म.स. देता है"
+      },
+      "n2": {
+       "en": "only the number of checks changes",
+       "hi": "सिर्फ़ जाँचों की संख्या बदलती है"
+      },
+      "w1": {
+       "en": "data structure · refine · analyse",
+       "hi": "डेटा स्ट्रक्चर · सुधार · विश्लेषण"
+      },
+      "w2": {
+       "en": "efficiency · intermediate value",
+       "hi": "क्षमता · बीच का मान"
+      },
+      "ttl": {
+       "en": "four ways to the same gcd",
+       "hi": "चार रास्ते, एक ही म.स."
+      }
+     },
+     "caption": {
+      "en": "Same answer each time. The work shrinks from m + n checks to a scan that keeps one number.",
+      "hi": "हर बार वही उत्तर। काम m + n जाँचों से घटकर एक संख्या रखने वाली जाँच तक आ जाता है।"
+     },
+     "alt": {
+      "en": "Four stacked panels, each a refinement of the gcd algorithm, then a note that all four give the same gcd and only the check count changes.",
+      "hi": "चार जुड़े खाने, हर एक म.स. के एल्गोरिद्म का सुधार, और नीचे नोट कि चारों वही म.स. देते हैं और सिर्फ़ जाँचों की संख्या बदलती है।"
+     },
+     "notice": [
+      {
+       "en": "Each panel does less work than the one above it.",
+       "hi": "हर खाना ऊपर वाले से कम काम करता है।"
+      },
+      {
+       "en": "None of them changes the answer.",
+       "hi": "इनमें से कोई उत्तर नहीं बदलता।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch11-fewer-checks",
+     "before": {
+      "en": "Divisors of 36 come in pairs, like 4 and 9. Before the lab, guess whether testing only while d × d is at most 36 still finds every divisor.",
+      "hi": "36 के भाजक जोड़ों में आते हैं, जैसे 4 और 9। लैब से पहले अंदाज़ा लगाओ कि सिर्फ़ तब तक जाँचने से, जब तक d × d, 36 से बड़ा न हो, सब भाजक मिल जाते हैं या नहीं।"
+     },
+     "after": {
+      "en": "Testing to the square root found all nine divisors, because every partner above the root was printed along with the d below it.",
+      "hi": "वर्गमूल तक जाँचने से सभी नौ भाजक मिल गए, क्योंकि जड़ से ऊपर का हर साथी नीचे के d के साथ छप गया।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Improve the gcd algorithm for m = 6 and n = 12 in three steps: combine the scans, then scan only to min(m, n), then drop the list.",
+      "hi": "m = 6 और n = 12 के लिए म.स. का एल्गोरिद्म तीन चरणों में सुधारो: जाँचें जोड़ो, फिर सिर्फ़ min(m, n) तक जाँचो, फिर सूची छोड़ दो।"
+     },
+     "steps": [
+      {
+       "en": "Two separate scans would check 6 + 12 = 18 numbers. One scan to max(6, 12) checks 12.",
+       "hi": "अलग-अलग दो जाँचें 6 + 12 = 18 संख्याएँ देखेंगी। max(6, 12) तक एक जाँच 12 देखती है।"
+      },
+      {
+       "en": "A common divisor cannot exceed min(6, 12) = 6, so scanning to 6 is enough. That is 6 checks.",
+       "hi": "साझा भाजक min(6, 12) = 6 से बड़ा नहीं हो सकता, इसलिए 6 तक जाँचना काफ़ी है। यानी 6 जाँचें।"
+      },
+      {
+       "en": "Start most-recent-common-divisor at 1, because 1 always divides both. Then k = 2 divides both, so it becomes 2; k = 3 divides both, so it becomes 3; k = 4 and 5 do not divide 6; k = 6 divides both, so it becomes 6.",
+       "hi": "most-recent-common-divisor को 1 से शुरू करो, क्योंकि 1 हमेशा दोनों को बाँटता है। फिर k = 2 दोनों को बाँटता है, इसलिए 2; k = 3 दोनों को बाँटता है, इसलिए 3; k = 4 और 5, 6 को नहीं बाँटते; k = 6 दोनों को बाँटता है, इसलिए 6।"
+      },
+      {
+       "en": "No list was ever stored, and the final value 6 is the gcd.",
+       "hi": "कोई सूची कभी रखी ही नहीं गई, और आख़िरी मान 6 ही म.स. है।"
+      }
+     ],
+     "answer": {
+      "en": "gcd(6, 12) = 6, from 18 checks down to 6, with no list stored.",
+      "hi": "म.स.(6, 12) = 6, 18 जाँचों से घटकर 6, और कोई सूची नहीं रखी गई।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Now do the same for m = 8 and n = 20. How many checks does the min(m, n) scan make?",
+       "hi": "अब m = 8 और n = 20 के लिए वही करो। min(m, n) वाली जाँच कितनी जाँचें करती है?"
+      },
+      "shown": [
+       {
+        "en": "min(8, 20) = 8, so the scan runs k = 1 to 8.",
+        "hi": "min(8, 20) = 8, इसलिए जाँच k = 1 से 8 तक चलती है।"
+       },
+       {
+        "en": "That is 8 checks instead of 8 + 20 = 28.",
+        "hi": "यानी 8 + 20 = 28 के बदले 8 जाँचें।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch11-q023",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "With m = 6 and n = 12, what is most-recent-common-divisor after the scan passes k = 4?",
+        "hi": "m = 6 और n = 12 के साथ, जाँच k = 4 पार करने पर most-recent-common-divisor क्या है?"
+       },
+       "options": [
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "4",
+         "hi": "4"
+        },
+        {
+         "en": "6",
+         "hi": "6"
+        },
+        {
+         "en": "1",
+         "hi": "1"
+        }
+       ],
+       "answer": 0,
+       "why": [
+        {
+         "en": "4 does not divide 6, so the value stays 3",
+         "hi": "4, 6 को नहीं बाँटता, इसलिए मान 3 ही रहता है"
+        },
+        {
+         "en": "4 does not divide 6",
+         "hi": "4, 6 को नहीं बाँटता"
+        },
+        {
+         "en": "6 comes at the last step",
+         "hi": "6 आख़िरी चरण में आता है"
+        },
+        {
+         "en": "1 is replaced at k = 2",
+         "hi": "k = 2 पर 1 बदल जाता है"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q025",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many numbers does one combined scan check for m = 12 and n = 18?",
+       "hi": "m = 12 और n = 18 के लिए एक जोड़ी हुई जाँच कितनी संख्याएँ देखती है?"
+      },
+      "options": [
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is the two separate scans",
+        "hi": "वह दो अलग जाँचें हैं"
+       },
+       {
+        "en": "that is min(12, 18)",
+        "hi": "वह min(12, 18) है"
+       },
+       {
+        "en": "36 is 2 × 18, not one scan",
+        "hi": "36 तो 2 × 18 है, एक जाँच नहीं"
+       },
+       {
+        "en": "max(12, 18) = 18",
+        "hi": "max(12, 18) = 18"
+       }
+      ]
+     },
+     "hint": {
+      "en": "A single scan runs to the larger of the two numbers.",
+      "hi": "एक अकेली जाँच दोनों में बड़ी संख्या तक चलती है।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "A faster algorithm must give a different answer.",
+      "hi": "तेज़ एल्गोरिद्म उत्तर अलग देगा।"
+     },
+     "right": {
+      "en": "A refinement changes how much work is done, not what is computed.",
+      "hi": "सुधार काम की मात्रा बदलता है, उत्तर नहीं।"
+     },
+     "why": {
+      "en": "All four versions return gcd(375, 825) = 75. Only the number of checks falls, from m + n to a short scan that stores one number.",
+      "hi": "चारों तरीक़े म.स.(375, 825) = 75 देते हैं। सिर्फ़ जाँचों की संख्या घटती है, m + n से एक संख्या रखने वाली छोटी जाँच तक।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "A list is a data structure that holds intermediate values under a name.",
+       "hi": "सूची एक डेटा स्ट्रक्चर है जो बीच के मानों को नाम के नीचे रखती है।"
+      },
+      {
+       "en": "Check each number once, not twice.",
+       "hi": "हर संख्या दो बार नहीं, एक बार जाँचो।"
+      },
+      {
+       "en": "A common divisor cannot exceed min(m, n).",
+       "hi": "साझा भाजक min(m, n) से बड़ा नहीं होता।"
+      },
+      {
+       "en": "Divisors come in pairs, so testing to the square root is enough.",
+       "hi": "भाजक जोड़ों में आते हैं, इसलिए वर्गमूल तक जाँचना काफ़ी है।"
+      },
+      {
+       "en": "Keep the latest common divisor and drop the list.",
+       "hi": "सबसे नया साझा भाजक रखो और सूची छोड़ दो।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "Yes. Three refinements bring the work down: scan once to min(m, n) instead of twice to m and n, test only to the square root, and keep one value instead of a list. The gcd is unchanged.",
+      "hi": "हाँ। तीन सुधार काम घटा देते हैं: m और n तक दो बार के बदले min(m, n) तक एक बार जाँचो, सिर्फ़ वर्गमूल तक जाँचो, और सूची के बदले एक मान रखो। म.स. वही रहता है।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch11-q026",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Two separate divisor scans for m = 10 and n = 15 check how many numbers in all?",
+       "hi": "m = 10 और n = 15 के लिए अलग-अलग दो भाजक-जाँचें कुल कितनी संख्याएँ देखती हैं?"
+      },
+      "options": [
+       {
+        "en": "25",
+        "hi": "25"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "10 + 15 = 25",
+        "hi": "10 + 15 = 25"
+       },
+       {
+        "en": "that is one combined scan",
+        "hi": "वह एक जोड़ी हुई जाँच है"
+       },
+       {
+        "en": "that is min(10, 15)",
+        "hi": "वह min(10, 15) है"
+       },
+       {
+        "en": "30 is 2 × 15, not the sum",
+        "hi": "30 तो 2 × 15 है, जोड़ नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q027",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "How many numbers does a scan to min(m, n) check for m = 24 and n = 36?",
+       "hi": "m = 24 और n = 36 के लिए min(m, n) तक जाँच कितनी संख्याएँ देखती है?"
+      },
+      "options": [
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is max(24, 36)",
+        "hi": "वह max(24, 36) है"
+       },
+       {
+        "en": "that is the two scans added",
+        "hi": "वह दोनों जाँचों का जोड़ है"
+       },
+       {
+        "en": "that is their gcd",
+        "hi": "वह उनका म.स. है"
+       },
+       {
+        "en": "min(24, 36) = 24",
+        "hi": "min(24, 36) = 24"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q028",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Testing divisors only while d × d is at most 36 means testing d up to which value?",
+       "hi": "भाजक सिर्फ़ तब तक जाँचना जब तक d × d, 36 से बड़ा न हो, का अर्थ है d किस मान तक जाँचना?"
+      },
+      "options": [
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "9 × 9 is more than 36",
+        "hi": "9 × 9, 36 से बड़ा है"
+       },
+       {
+        "en": "4 is too small, because 36 has the divisor 6",
+        "hi": "4 बहुत छोटा है, क्योंकि 36 का भाजक 6 भी है"
+       },
+       {
+        "en": "6 × 6 = 36",
+        "hi": "6 × 6 = 36"
+       },
+       {
+        "en": "5 is too small, because 36 has the divisor 6",
+        "hi": "5 बहुत छोटा है, क्योंकि 36 का भाजक 6 भी है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q029",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "In the algorithm that keeps one value, what is most-recent-common-divisor set to before the scan starts?",
+       "hi": "एक मान रखने वाले एल्गोरिद्म में जाँच शुरू होने से पहले most-recent-common-divisor क्या रखा जाता है?"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "m",
+        "hi": "m"
+       },
+       {
+        "en": "n",
+        "hi": "n"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0 divides nothing",
+        "hi": "0 किसी को नहीं बाँटता"
+       },
+       {
+        "en": "1 divides both numbers",
+        "hi": "1 दोनों संख्याओं को बाँटता है"
+       },
+       {
+        "en": "m need not divide n",
+        "hi": "m का n को बाँटना ज़रूरी नहीं"
+       },
+       {
+        "en": "n need not divide m",
+        "hi": "n का m को बाँटना ज़रूरी नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q030",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is gcd(54000, 81000)?",
+       "hi": "म.स.(54000, 81000) कितना है?"
+      },
+      "options": [
+       {
+        "en": "54000",
+        "hi": "54000"
+       },
+       {
+        "en": "81000",
+        "hi": "81000"
+       },
+       {
+        "en": "27000",
+        "hi": "27000"
+       },
+       {
+        "en": "18000",
+        "hi": "18000"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "54000 does not divide 81000",
+        "hi": "54000, 81000 को नहीं बाँटता"
+       },
+       {
+        "en": "81000 does not divide 54000",
+        "hi": "81000, 54000 को नहीं बाँटता"
+       },
+       {
+        "en": "27000 divides both",
+        "hi": "27000 दोनों को बाँटता है"
+       },
+       {
+        "en": "18000 is common but 27000 is larger",
+        "hi": "18000 साझा है पर 27000 बड़ा है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q031",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Which change keeps the answer the same but reduces the work?",
+       "hi": "कौन-सा बदलाव उत्तर वही रखता है पर काम घटा देता है?"
+      },
+      "options": [
+       {
+        "en": "stop at min(m,n)",
+        "hi": "min(m,n) पर रुको"
+       },
+       {
+        "en": "stop once d = 10",
+        "hi": "d = 10 पर रुक जाओ"
+       },
+       {
+        "en": "skip the 1 check",
+        "hi": "1 की जाँच छोड़ो"
+       },
+       {
+        "en": "take the product",
+        "hi": "गुणनफल ले लेना"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "a common divisor cannot exceed the smaller number",
+        "hi": "साझा भाजक छोटी संख्या से बड़ा नहीं हो सकता"
+       },
+       {
+        "en": "that would miss divisors above 10",
+        "hi": "तब 10 से बड़े भाजक छूट जाएँगे"
+       },
+       {
+        "en": "1 is always a common divisor",
+        "hi": "1 हमेशा साझा भाजक होता है"
+       },
+       {
+        "en": "that is not the gcd",
+        "hi": "वह म.स. नहीं है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q032",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Each refinement of the gcd algorithm computes the same gcd as the first version.",
+       "hi": "म.स. के एल्गोरिद्म का हर सुधार पहले वाले जैसा ही म.स. निकालता है।"
+      },
+      "reason": {
+       "en": "The refinements change how many numbers are examined, not which number is being found.",
+       "hi": "सुधार यह बदलते हैं कि कितनी संख्याएँ देखी जाएँ, यह नहीं कि कौन-सी संख्या ढूँढ़ी जा रही है।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. Fewer checks, same result.",
+        "hi": "सही। जाँचें कम, उत्तर वही।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q033",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Dropping the list of common divisors changes the gcd that is found.",
+       "hi": "साझा भाजकों की सूची छोड़ने से मिलने वाला म.स. बदल जाता है।"
+      },
+      "reason": {
+       "en": "A later, larger common divisor replaces the earlier ones, so keeping only the latest is enough.",
+       "hi": "बाद में मिला बड़ा साझा भाजक पहले वालों को बदल देता है, इसलिए सिर्फ़ सबसे नया रखना काफ़ी है।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: the latest value is the gcd.",
+        "hi": "अभिकथन गलत है: सबसे नया मान ही म.स. है।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "ncert": [
+    "11.3.3"
+   ],
+   "title": {
+    "en": "Euclid's subtraction algorithm",
+    "hi": "यूक्लिड का घटाव एल्गोरिद्म"
+   },
+   "short": {
+    "en": "Euclid's algorithm",
+    "hi": "यूक्लिड का एल्गोरिद्म"
+   },
+   "minutes": 14,
+   "outcomes": [
+    {
+     "en": "Use gcd(m, n) = gcd(n, m − n) to reduce a gcd problem.",
+     "hi": "म.स. निकालने की समस्या को घटाने के लिए म.स.(m, n) = म.स.(n, m − n) लगाना।"
+    },
+    {
+     "en": "Explain why subtracting keeps the gcd unchanged.",
+     "hi": "घटाने से म.स. क्यों नहीं बदलता, यह समझाना।"
+    }
+   ],
+   "terms": [
+    {
+     "en": "common divisor",
+     "hi": "साझा भाजक",
+     "gloss": {
+      "en": "a number that divides both numbers",
+      "hi": "वह संख्या जो दोनों को बाँटे"
+     }
+    },
+    {
+     "en": "difference",
+     "hi": "अंतर",
+     "gloss": {
+      "en": "what is left after subtracting",
+      "hi": "घटाने के बाद जो बचे"
+     }
+    },
+    {
+     "en": "reduce",
+     "hi": "घटाना",
+     "gloss": {
+      "en": "to turn a problem into a smaller one",
+      "hi": "समस्या को छोटी समस्या में बदलना"
+     }
+    },
+    {
+     "en": "tile",
+     "hi": "टाइल",
+     "gloss": {
+      "en": "to cover a surface with equal squares",
+      "hi": "सतह को बराबर वर्गों से ढकना"
+     }
+    },
+    {
+     "en": "gcd",
+     "hi": "म.स.",
+     "gloss": {
+      "en": "the greatest common divisor",
+      "hi": "सबसे बड़ा साझा भाजक"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "type": "retrieve",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q035",
+      "type": "mcq",
+      "bloom": "remember",
+      "q": {
+       "en": "What is the greatest common divisor of 20 and 30?",
+       "hi": "20 और 30 का सबसे बड़ा साझा भाजक कितना है?"
+      },
+      "options": [
+       {
+        "en": "20",
+        "hi": "20"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "10",
+        "hi": "10"
+       },
+       {
+        "en": "15",
+        "hi": "15"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "20 does not divide 30",
+        "hi": "20, 30 को नहीं बाँटता"
+       },
+       {
+        "en": "30 does not divide 20",
+        "hi": "30, 20 को नहीं बाँटता"
+       },
+       {
+        "en": "10 divides both 20 and 30",
+        "hi": "10, 20 और 30 दोनों को बाँटता है"
+       },
+       {
+        "en": "15 does not divide 20",
+        "hi": "15, 20 को नहीं बाँटता"
+       }
+      ]
+     },
+     "from": {
+      "en": "Earlier in this chapter, the divisor lists",
+      "hi": "इसी चैप्टर में पहले, भाजक-सूचियाँ"
+     }
+    },
+    {
+     "type": "hook",
+     "scene": {
+      "en": "A hall floor is 375 cm by 825 cm. It has to be tiled with the largest square tiles that fit exactly, with no cutting.",
+      "hi": "एक हॉल का फ़र्श 375 सेमी गुणा 825 सेमी है। उस पर सबसे बड़ी वर्गाकार टाइलें बिछानी हैं जो बिना काटे पूरी बैठें।"
+     },
+     "question": {
+      "en": "What is the side of the largest square tile, and can it be found without listing every divisor?",
+      "hi": "सबसे बड़ी वर्गाकार टाइल की भुजा क्या है, और क्या हर भाजक की सूची बनाए बिना वह मिल सकती है?"
+     }
+    },
+    {
+     "type": "explain",
+     "title": {
+      "en": "Reduce the problem to a smaller one",
+      "hi": "समस्या को छोटी समस्या में बदलो"
+     },
+     "plain": {
+      "en": "Euclid's idea: if m is at least n, then gcd(m, n) is the same as gcd(n, m − n). The numbers get smaller and the answer stays put.",
+      "hi": "यूक्लिड का विचार: अगर m, n से बड़ा या बराबर है, तो म.स.(m, n) वही है जो म.स.(n, m − n)। संख्याएँ छोटी होती जाती हैं और उत्तर वही रहता है।"
+     },
+     "body": [
+      {
+       "en": "Why it holds: if d divides m and n, write m = ad and n = bd. Then m − n = (a − b)d, so d divides the difference too.",
+       "hi": "क्यों सही है: अगर d, m और n को बाँटता है, तो m = ad और n = bd लिखो। तब m − n = (a − b)d, इसलिए d अंतर को भी बाँटता है।"
+      },
+      {
+       "en": "The other way round: if d divides n and m − n, then adding gives m, so d divides m. The set of common divisors is unchanged.",
+       "hi": "दूसरी तरफ़ से: अगर d, n और m − n को बाँटता है, तो जोड़ने पर m मिलता है, इसलिए d, m को भी बाँटता है। साझा भाजकों का समूह वही रहता है।"
+      },
+      {
+       "en": "So the algorithm is three steps: swap if needed, stop and report m when n is 0, otherwise replace the pair by n and m − n.",
+       "hi": "इसलिए एल्गोरिद्म तीन चरणों का है: ज़रूरत हो तो बदलो, n = 0 होने पर m बताकर रुको, वरना जोड़े को n और m − n से बदल दो।"
+      },
+      {
+       "en": "This is the same tiling question as the floor: a tile that fits both sides also fits the piece left after subtracting.",
+       "hi": "यह फ़र्श वाला ही सवाल है: जो टाइल दोनों भुजाओं में बैठे, वह घटाने के बाद बचे हिस्से में भी बैठेगी।"
+      }
+     ],
+     "board": {
+      "en": "swap, stop at 0, else subtract",
+      "hi": "बदलो, 0 पर रुको, वरना घटाओ"
+     }
+    },
+    {
+     "type": "diagram",
+     "title": {
+      "en": "Euclid's subtraction on 48 and 18",
+      "hi": "48 और 18 पर यूक्लिड का घटाव"
+     },
+     "svg": "<svg viewBox=\"0 0 360 430\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, Noto Sans Devanagari, sans-serif\"><text data-t=\"ttl\" x=\"180\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"32\" width=\"328\" height=\"46\" rx=\"8\" fill=\"#E3EEF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"h1\" x=\"180\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><rect x=\"16\" y=\"82\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"s0\" x=\"91\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t0\" x=\"268\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"172\" y1=\"97\" x2=\"186\" y2=\"97\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"16\" y=\"120\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"s1\" x=\"91\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t1\" x=\"268\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"172\" y1=\"135\" x2=\"186\" y2=\"135\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"16\" y=\"158\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"s2\" x=\"91\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t2\" x=\"268\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"172\" y1=\"173\" x2=\"186\" y2=\"173\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"16\" y=\"196\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"s3\" x=\"91\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t3\" x=\"268\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"172\" y1=\"211\" x2=\"186\" y2=\"211\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"16\" y=\"234\" width=\"150\" height=\"30\" rx=\"8\" fill=\"#FFFDF9\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"s4\" x=\"91\" y=\"254\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"t4\" x=\"268\" y=\"254\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><line x1=\"172\" y1=\"249\" x2=\"186\" y2=\"249\" stroke=\"#1C1B1A\" stroke-width=\"1.2\"/><rect x=\"16\" y=\"278\" width=\"328\" height=\"40\" rx=\"8\" fill=\"#E4F3EA\" stroke=\"#E7E1D6\" stroke-width=\"1.2\"/><text data-t=\"end\" x=\"180\" y=\"304\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w1\" x=\"180\" y=\"342\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w2\" x=\"180\" y=\"368\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text><text data-t=\"w3\" x=\"180\" y=\"394\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"400\" fill=\"#1C1B1A\"></text></svg>",
+     "texts": {
+      "h1": {
+       "en": "gcd(m, n) = gcd(n, m − n)",
+       "hi": "म.स.(m, n) = म.स.(n, m − n)"
+      },
+      "s0": {
+       "en": "gcd(48, 18)",
+       "hi": "म.स.(48, 18)"
+      },
+      "t0": {
+       "en": "48 − 18 = 30",
+       "hi": "48 − 18 = 30"
+      },
+      "s1": {
+       "en": "gcd(30, 18)",
+       "hi": "म.स.(30, 18)"
+      },
+      "t1": {
+       "en": "30 − 18 = 12",
+       "hi": "30 − 18 = 12"
+      },
+      "s2": {
+       "en": "gcd(12, 18)",
+       "hi": "म.स.(12, 18)"
+      },
+      "t2": {
+       "en": "18 − 12 = 6",
+       "hi": "18 − 12 = 6"
+      },
+      "s3": {
+       "en": "gcd(12, 6)",
+       "hi": "म.स.(12, 6)"
+      },
+      "t3": {
+       "en": "12 − 6 = 6",
+       "hi": "12 − 6 = 6"
+      },
+      "s4": {
+       "en": "gcd(6, 6)",
+       "hi": "म.स.(6, 6)"
+      },
+      "t4": {
+       "en": "6 − 6 = 0",
+       "hi": "6 − 6 = 0"
+      },
+      "end": {
+       "en": "gcd(6, 0) = 6",
+       "hi": "म.स.(6, 0) = 6"
+      },
+      "w1": {
+       "en": "common divisor · difference",
+       "hi": "साझा भाजक · अंतर"
+      },
+      "w2": {
+       "en": "reduce · tile · gcd",
+       "hi": "घटाना · टाइल · म.स."
+      },
+      "w3": {
+       "en": "stop when one number is 0",
+       "hi": "जब एक संख्या 0 हो तो रुको"
+      },
+      "ttl": {
+       "en": "Euclid: subtract until nothing is left",
+       "hi": "यूक्लिड: घटाते रहो जब तक कुछ न बचे"
+      }
+     },
+     "caption": {
+      "en": "Each step subtracts the smaller from the larger. The gcd never changes, and it stops when one number is 0.",
+      "hi": "हर चरण बड़ी में से छोटी घटाता है। म.स. नहीं बदलता, और जब एक संख्या 0 हो जाती है तब रुकता है।"
+     },
+     "alt": {
+      "en": "Five rows, each showing a pair and its subtraction, from gcd(48, 18) down to gcd(6, 6), then the final line gcd(6, 0) = 6.",
+      "hi": "पाँच पंक्तियाँ, हर एक जोड़ा और उसका घटाव, म.स.(48, 18) से म.स.(6, 6) तक, और आख़िर में म.स.(6, 0) = 6।"
+     },
+     "notice": [
+      {
+       "en": "Every row keeps the same gcd.",
+       "hi": "हर पंक्ति में म.स. वही रहता है।"
+      },
+      {
+       "en": "The numbers get smaller, so the work gets shorter.",
+       "hi": "संख्याएँ छोटी होती जाती हैं, इसलिए काम घटता जाता है।"
+      }
+     ]
+    },
+    {
+     "type": "lab",
+     "lab": "c09-mathematics-iemh2-ch11-euclid",
+     "before": {
+      "en": "Before you step through, guess how many subtractions 48 and 18 will need.",
+      "hi": "चरण चलाने से पहले अंदाज़ा लगाओ कि 48 और 18 में कितने घटाव लगेंगे।"
+     },
+     "after": {
+      "en": "The pair went 48,18 then 30,18 then 12,18 then 12,6 then 6,6 then 6,0, so five subtractions gave the gcd 6.",
+      "hi": "जोड़ा 48,18 से 30,18, फिर 12,18, फिर 12,6, फिर 6,6, फिर 6,0 गया, इसलिए पाँच घटावों से म.स. 6 मिला।"
+     }
+    },
+    {
+     "type": "worked",
+     "problem": {
+      "en": "Use Euclid's subtraction algorithm on 375 and 825, and say why the gcd does not change when you subtract.",
+      "hi": "375 और 825 पर यूक्लिड का घटाव एल्गोरिद्म लगाओ, और बताओ कि घटाने पर म.स. क्यों नहीं बदलता।"
+     },
+     "steps": [
+      {
+       "en": "375 is smaller than 825, so Step 1 reverses them: compute gcd(825, 375).",
+       "hi": "375, 825 से छोटा है, इसलिए चरण 1 उन्हें उलट देता है: म.स.(825, 375) निकालो।"
+      },
+      {
+       "en": "825 − 375 = 450, so the problem becomes gcd(375, 450). Reversing gives gcd(450, 375).",
+       "hi": "825 − 375 = 450, इसलिए समस्या म.स.(375, 450) बनती है। उलटने पर म.स.(450, 375)।"
+      },
+      {
+       "en": "Continue: gcd(375, 75), then gcd(75, 300) reversed to gcd(300, 75), then gcd(75, 225) reversed to gcd(225, 75), then gcd(75, 150), then gcd(150, 75), then gcd(75, 75).",
+       "hi": "आगे बढ़ो: म.स.(375, 75), फिर म.स.(75, 300) उलटकर म.स.(300, 75), फिर म.स.(75, 225) उलटकर म.स.(225, 75), फिर म.स.(75, 150), फिर म.स.(150, 75), फिर म.स.(75, 75)।"
+      },
+      {
+       "en": "gcd(75, 75) reduces to gcd(75, 0), and the answer is 75. It matches the list method.",
+       "hi": "म.स.(75, 75) घटकर म.स.(75, 0) बनता है, और उत्तर 75 है। यह सूची वाले तरीक़े से मिलता है।"
+      },
+      {
+       "en": "If d divides m and n, then m = ad and n = bd, so m − n = (a − b)d and d still divides it. The common divisors are the same set.",
+       "hi": "अगर d, m और n को बाँटता है, तो m = ad और n = bd, इसलिए m − n = (a − b)d और d उसे भी बाँटता है। साझा भाजक वही समूह रहते हैं।"
+      }
+     ],
+     "answer": {
+      "en": "gcd(375, 825) = 75, reached without listing a single divisor.",
+      "hi": "म.स.(375, 825) = 75, बिना एक भी भाजक की सूची बनाए।"
+     },
+     "faded": {
+      "problem": {
+       "en": "Run the same algorithm on 48 and 18. What is the gcd?",
+       "hi": "वही एल्गोरिद्म 48 और 18 पर चलाओ। म.स. कितना है?"
+      },
+      "shown": [
+       {
+        "en": "48 − 18 = 30, 30 − 18 = 12, 18 − 12 = 6.",
+        "hi": "48 − 18 = 30, 30 − 18 = 12, 18 − 12 = 6।"
+       },
+       {
+        "en": "Then 12 − 6 = 6, and 6 − 6 = 0.",
+        "hi": "फिर 12 − 6 = 6, और 6 − 6 = 0।"
+       }
+      ],
+      "item": {
+       "id": "c09-mat-emh2-ch11-q034",
+       "type": "mcq",
+       "bloom": "apply",
+       "q": {
+        "en": "Apply Euclid's subtraction algorithm to 21 and 14. What is the gcd?",
+        "hi": "21 और 14 पर यूक्लिड का घटाव एल्गोरिद्म लगाओ। म.स. कितना है?"
+       },
+       "options": [
+        {
+         "en": "1",
+         "hi": "1"
+        },
+        {
+         "en": "3",
+         "hi": "3"
+        },
+        {
+         "en": "5",
+         "hi": "5"
+        },
+        {
+         "en": "7",
+         "hi": "7"
+        }
+       ],
+       "answer": 3,
+       "why": [
+        {
+         "en": "7 divides both",
+         "hi": "7 दोनों को बाँटता है"
+        },
+        {
+         "en": "3 does not divide 14",
+         "hi": "3, 14 को नहीं बाँटता"
+        },
+        {
+         "en": "5 does not divide 21",
+         "hi": "5, 21 को नहीं बाँटता"
+        },
+        {
+         "en": "21 − 14 = 7, then 14 − 7 = 7, then 7 − 7 = 0",
+         "hi": "21 − 14 = 7, फिर 14 − 7 = 7, फिर 7 − 7 = 0"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "guided",
+     "item": {
+      "id": "c09-mat-emh2-ch11-q036",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Apply Euclid's subtraction algorithm to 20 and 12. What is the gcd?",
+       "hi": "20 और 12 पर यूक्लिड का घटाव एल्गोरिद्म लगाओ। म.स. कितना है?"
+      },
+      "options": [
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "8 does not divide 12",
+        "hi": "8, 12 को नहीं बाँटता"
+       },
+       {
+        "en": "20−12=8, 12−8=4, 8−4=4, 4−4=0",
+        "hi": "20−12=8, 12−8=4, 8−4=4, 4−4=0"
+       },
+       {
+        "en": "2 is common but 4 is larger",
+        "hi": "2 साझा है पर 4 बड़ा है"
+       },
+       {
+        "en": "6 does not divide 20",
+        "hi": "6, 20 को नहीं बाँटता"
+       }
+      ]
+     },
+     "hint": {
+      "en": "Subtract the smaller from the larger until the two are equal, or one is 0.",
+      "hi": "छोटी को बड़ी में से घटाओ, जब तक दोनों बराबर न हों या एक 0 न हो जाए।"
+     }
+    },
+    {
+     "type": "misconception",
+     "wrong": {
+      "en": "Subtracting changes the gcd, so the last number is not the answer.",
+      "hi": "घटाने से म.स. बदल जाता है, इसलिए आख़िरी संख्या उत्तर नहीं है।"
+     },
+     "right": {
+      "en": "Every subtraction keeps the same set of common divisors, so the gcd is unchanged at every step.",
+      "hi": "हर घटाव साझा भाजकों का वही समूह रखता है, इसलिए हर चरण पर म.स. वही रहता है।"
+     },
+     "why": {
+      "en": "375 and 825 reduce to 75 and 75, and gcd(75, 75) is 75. The list method gave 75 as well.",
+      "hi": "375 और 825 घटकर 75 और 75 बनते हैं, और म.स.(75, 75) = 75। सूची वाले तरीक़े से भी 75 ही मिला था।"
+     }
+    },
+    {
+     "type": "keypoints",
+     "points": [
+      {
+       "en": "gcd(m, n) = gcd(n, m − n) when m is at least n.",
+       "hi": "जब m, n से बड़ा या बराबर हो तो म.स.(m, n) = म.स.(n, m − n)।"
+      },
+      {
+       "en": "A common divisor of m and n also divides m − n.",
+       "hi": "m और n का साझा भाजक m − n को भी बाँटता है।"
+      },
+      {
+       "en": "Stop when one number is 0 and report the other.",
+       "hi": "जब एक संख्या 0 हो तो रुको और दूसरी बताओ।"
+      },
+      {
+       "en": "No divisor list is needed at any step.",
+       "hi": "किसी चरण में भाजक-सूची की ज़रूरत नहीं।"
+      }
+     ]
+    },
+    {
+     "type": "close",
+     "answers": "hook",
+     "text": {
+      "en": "The tile side is gcd(375, 825). Euclid's algorithm reaches it by subtraction alone: 75 cm, so the floor takes 5 tiles by 11 tiles with nothing cut.",
+      "hi": "टाइल की भुजा म.स.(375, 825) है। यूक्लिड का एल्गोरिद्म सिर्फ़ घटाव से उस तक पहुँचता है: 75 सेमी, इसलिए फ़र्श में 5 गुणा 11 टाइलें बिना काटे बैठेंगी।"
+     }
+    },
+    {
+     "type": "close",
+     "answers": "chapter",
+     "text": {
+      "en": "This chapter took one idea through four topics. An algorithm is a precise list of steps: addition by columns, then the divisor lists, then the same gcd found with fewer and fewer checks, and finally Euclid's subtraction, which needs no list at all. Each version computes the same answer; what changes is how much work it takes.",
+      "hi": "इस चैप्टर ने एक विचार को चार टॉपिकों में ले जाया। एल्गोरिद्म चरणों की साफ़ सूची है: खाने वाला जोड़, फिर भाजक-सूचियाँ, फिर वही म.स. कम से कम जाँचों में, और अंत में यूक्लिड का घटाव, जिसे सूची की ज़रूरत ही नहीं। हर तरीक़ा वही उत्तर देता है; बदलता है सिर्फ़ काम।"
+     }
+    }
+   ],
+   "check": {
+    "draw": 5,
+    "pass": 4,
+    "items": [
+     {
+      "id": "c09-mat-emh2-ch11-q037",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Using Euclid's algorithm, gcd(20, 12) reduces first to which pair?",
+       "hi": "यूक्लिड के एल्गोरिद्म से म.स.(20, 12) सबसे पहले किस जोड़े में बदलता है?"
+      },
+      "options": [
+       {
+        "en": "gcd(8, 12)",
+        "hi": "म.स.(8, 12)"
+       },
+       {
+        "en": "gcd(20, 8)",
+        "hi": "म.स.(20, 8)"
+       },
+       {
+        "en": "gcd(12, 20)",
+        "hi": "म.स.(12, 20)"
+       },
+       {
+        "en": "gcd(12, 8)",
+        "hi": "म.स.(12, 8)"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "the larger number is written first",
+        "hi": "बड़ी संख्या पहले लिखी जाती है"
+       },
+       {
+        "en": "only the larger changes",
+        "hi": "सिर्फ़ बड़ी संख्या बदलती है"
+       },
+       {
+        "en": "nothing was subtracted",
+        "hi": "कुछ घटाया ही नहीं गया"
+       },
+       {
+        "en": "20 − 12 = 8",
+        "hi": "20 − 12 = 8"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q038",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Euclid's algorithm stops and reports the answer when one of the numbers is",
+       "hi": "यूक्लिड का एल्गोरिद्म तब रुककर उत्तर बताता है जब एक संख्या हो"
+      },
+      "options": [
+       {
+        "en": "0",
+        "hi": "0"
+       },
+       {
+        "en": "m",
+        "hi": "m"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "n",
+        "hi": "n"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "0 divides nothing, so it cannot be the answer",
+        "hi": "0 किसी को नहीं बाँटता, इसलिए यह उत्तर नहीं हो सकता"
+       },
+       {
+        "en": "gcd(m, 0) = m, so the answer is m",
+        "hi": "म.स.(m, 0) = m, इसलिए उत्तर m है"
+       },
+       {
+        "en": "1 divides everything but is not the gcd",
+        "hi": "1 सबको बाँटता है पर म.स. नहीं है"
+       },
+       {
+        "en": "n has already been subtracted away",
+        "hi": "n तो घटकर ख़त्म हो चुका है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q039",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "What is gcd(84, 36) by any method?",
+       "hi": "किसी भी तरीक़े से म.स.(84, 36) कितना है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "24 does not divide 36",
+        "hi": "24, 36 को नहीं बाँटता"
+       },
+       {
+        "en": "18 does not divide 84",
+        "hi": "18, 84 को नहीं बाँटता"
+       },
+       {
+        "en": "36 does not divide 84",
+        "hi": "36, 84 को नहीं बाँटता"
+       },
+       {
+        "en": "84 − 36 = 48, 48 − 36 = 12, 36 − 12 = 24, 24 − 12 = 12",
+        "hi": "84 − 36 = 48, 48 − 36 = 12, 36 − 12 = 24, 24 − 12 = 12"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q040",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "If d divides both m and n, which number does d certainly divide as well?",
+       "hi": "अगर d, m और n दोनों को बाँटता है, तो d निश्चित रूप से किसे भी बाँटता है?"
+      },
+      "options": [
+       {
+        "en": "m − n",
+        "hi": "m − n"
+       },
+       {
+        "en": "m + 1",
+        "hi": "m + 1"
+       },
+       {
+        "en": "n + 1",
+        "hi": "n + 1"
+       },
+       {
+        "en": "2m + 1",
+        "hi": "2m + 1"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "(a − b)d",
+        "hi": "(a − b)d"
+       },
+       {
+        "en": "the extra 1 breaks it",
+        "hi": "अतिरिक्त 1 सब बिगाड़ देता है"
+       },
+       {
+        "en": "the extra 1 breaks it",
+        "hi": "अतिरिक्त 1 सब बिगाड़ देता है"
+       },
+       {
+        "en": "an odd number need not be divisible",
+        "hi": "विषम संख्या का भाज्य होना ज़रूरी नहीं"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q041",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Applying Euclid's algorithm to 48 and 18 takes how many subtractions before one number is 0?",
+       "hi": "48 और 18 पर यूक्लिड का एल्गोरिद्म लगाने में एक संख्या 0 होने से पहले कितने घटाव लगते हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "48,18 30,18 12,18 12,6 6,6 6,0",
+        "hi": "48,18 30,18 12,18 12,6 6,6 6,0"
+       },
+       {
+        "en": "the last subtraction is still needed",
+        "hi": "आख़िरी घटाव अभी बाक़ी है"
+       },
+       {
+        "en": "count the pairs, not the gaps",
+        "hi": "जोड़े गिनो, बीच की जगह नहीं"
+       },
+       {
+        "en": "that stops at 12 and 6",
+        "hi": "वह 12 और 6 पर रुकता है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q042",
+      "type": "mcq",
+      "bloom": "apply",
+      "q": {
+       "en": "Why is Euclid's algorithm shorter than the divisor-list method?",
+       "hi": "यूक्लिड का एल्गोरिद्म भाजक-सूची वाले तरीक़े से छोटा क्यों है?"
+      },
+      "options": [
+       {
+        "en": "it checks fewer numbers",
+        "hi": "यह कम संख्याएँ जाँचता है"
+       },
+       {
+        "en": "it uses no list at all",
+        "hi": "यह कोई सूची बनाता ही नहीं"
+       },
+       {
+        "en": "it never lists divisors",
+        "hi": "यह भाजक कभी नहीं लिखता"
+       },
+       {
+        "en": "it gives the same result",
+        "hi": "यह वही नतीजा देता है"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "it checks fewer",
+        "hi": "यह कम जाँचता है"
+       },
+       {
+        "en": "it uses no list",
+        "hi": "यह कोई सूची नहीं बनाता"
+       },
+       {
+        "en": "it only subtracts",
+        "hi": "यह सिर्फ़ घटाता है"
+       },
+       {
+        "en": "the answer is the same",
+        "hi": "उत्तर वही रहता है"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q043",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Every subtraction in Euclid's algorithm keeps the gcd the same.",
+       "hi": "यूक्लिड के एल्गोरिद्म का हर घटाव म.स. वही रखता है।"
+      },
+      "reason": {
+       "en": "The common divisors of m and n are exactly the common divisors of n and m − n.",
+       "hi": "m और n के साझा भाजक ठीक वही हैं जो n और m − n के हैं।"
+      },
+      "answer": 0,
+      "why": [
+       {
+        "en": "Correct. The two pairs share the same set of common divisors.",
+        "hi": "सही। दोनों जोड़ों के साझा भाजक एक ही समूह हैं।"
+       },
+       {
+        "en": "The reason does explain the assertion, so this is not the answer.",
+        "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       },
+       {
+        "en": "Both statements are true.",
+        "hi": "दोनों कथन सच हैं।"
+       }
+      ]
+     },
+     {
+      "id": "c09-mat-emh2-ch11-q044",
+      "type": "ar",
+      "bloom": "analyse",
+      "assertion": {
+       "en": "Euclid's algorithm needs the list of divisors to finish.",
+       "hi": "यूक्लिड के एल्गोरिद्म को पूरा होने के लिए भाजकों की सूची चाहिए।"
+      },
+      "reason": {
+       "en": "It replaces the pair by n and m − n until one number is 0, so no divisor is ever listed.",
+       "hi": "यह जोड़े को n और m − n से बदलता रहता है जब तक एक संख्या 0 न हो जाए, इसलिए कोई भाजक सूचीबद्ध ही नहीं होता।"
+      },
+      "answer": 3,
+      "why": [
+       {
+        "en": "The assertion is false: no list is used at any step.",
+        "hi": "अभिकथन गलत है: किसी चरण में सूची नहीं लगती।"
+       },
+       {
+        "en": "The assertion is false, so this cannot be the answer.",
+        "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "The reason is true, so this cannot be the answer.",
+        "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+       },
+       {
+        "en": "Correct. The assertion is false and the reason is true.",
+        "hi": "सही। अभिकथन गलत है और कारण सच है।"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "test": {
+  "pass": 0.7,
+  "items": [
+   {
+    "id": "c09-mat-emh2-ch11-q045",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "A shop bill has two amounts, 468 rupees and 275 rupees. The shopkeeper adds them with the column algorithm, right to left.",
+     "hi": "एक दुकान के बिल में दो रकमें हैं, 468 रुपये और 275 रुपये। दुकानदार उन्हें खाने वाले एल्गोरिद्म से दाएँ से बाएँ जोड़ता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What is the sum?",
+       "hi": "योग कितना है?"
+      },
+      "options": [
+       {
+        "en": "633",
+        "hi": "633"
+       },
+       {
+        "en": "753",
+        "hi": "753"
+       },
+       {
+        "en": "743",
+        "hi": "743"
+       },
+       {
+        "en": "843",
+        "hi": "843"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "both carries are dropped",
+        "hi": "दोनों कैरी छोड़ दी गईं"
+       },
+       {
+        "en": "4+2+1 is written as 7, then 1 more",
+        "hi": "4+2+1 को 7 लिखकर एक और जोड़ा"
+       },
+       {
+        "en": "8+5=13, 6+7+1=14, 4+2+1=7",
+        "hi": "8+5=13, 6+7+1=14, 4+2+1=7"
+       },
+       {
+        "en": "the hundreds are added wrongly",
+        "hi": "सैकड़े ग़लत जोड़े गए"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many carries does the addition use?",
+       "hi": "जोड़ में कितनी कैरी लगती हैं?"
+      },
+      "options": [
+       {
+        "en": "2",
+        "hi": "2"
+       },
+       {
+        "en": "1",
+        "hi": "1"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       },
+       {
+        "en": "0",
+        "hi": "0"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "units and tens both reach 10",
+        "hi": "इकाई और दहाई दोनों 10 तक पहुँचते हैं"
+       },
+       {
+        "en": "the tens carry as well",
+        "hi": "दहाई भी कैरी देती है"
+       },
+       {
+        "en": "the hundreds reach only 7",
+        "hi": "सैकड़ा सिर्फ़ 7 तक पहुँचता है"
+       },
+       {
+        "en": "two columns reach 10 or more",
+        "hi": "दो खाने 10 या ज़्यादा तक पहुँचते हैं"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is written under the hundreds column?",
+       "hi": "सैकड़ा खाने के नीचे क्या लिखा जाता है?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "8",
+        "hi": "8"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "the carry is left out",
+        "hi": "कैरी छोड़ दी गई"
+       },
+       {
+        "en": "an extra carry is invented",
+        "hi": "एक अतिरिक्त कैरी बना दी"
+       },
+       {
+        "en": "4 + 2 + 1 = 7",
+        "hi": "4 + 2 + 1 = 7"
+       },
+       {
+        "en": "the carry is added twice",
+        "hi": "कैरी दो बार जोड़ दी गई"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q046",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Add 356 and 478. What is the sum?",
+     "hi": "356 और 478 जोड़ो। योग कितना है?"
+    },
+    "options": [
+     {
+      "en": "724",
+      "hi": "724"
+     },
+     {
+      "en": "834",
+      "hi": "834"
+     },
+     {
+      "en": "844",
+      "hi": "844"
+     },
+     {
+      "en": "934",
+      "hi": "934"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "both carries are dropped",
+      "hi": "दोनों कैरी छोड़ दी गईं"
+     },
+     {
+      "en": "6+8=14, 5+7+1=13, 3+4+1=8",
+      "hi": "6+8=14, 5+7+1=13, 3+4+1=8"
+     },
+     {
+      "en": "3+4+1 is written as 8, then 1 more",
+      "hi": "3+4+1 को 8 लिखकर एक और जोड़ा"
+     },
+     {
+      "en": "the hundreds are added wrongly",
+      "hi": "सैकड़े ग़लत जोड़े गए"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q047",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "The carry in column addition is always 0 or 1.",
+     "hi": "खाने वाले जोड़ में कैरी हमेशा 0 या 1 होती है।"
+    },
+    "reason": {
+     "en": "Two digits and a carry add to at most 19, so only one ten is passed on.",
+     "hi": "दो अंक और एक कैरी मिलकर ज़्यादा से ज़्यादा 19 होते हैं, इसलिए सिर्फ़ एक दहाई आगे जाती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct. 9 + 9 + 1 = 19, so the carry is 1.",
+      "hi": "सही। 9 + 9 + 1 = 19, इसलिए कैरी 1 है।"
+     },
+     {
+      "en": "The reason does explain the assertion, so this is not the answer.",
+      "hi": "कारण अभिकथन को समझाता है, इसलिए यह उत्तर नहीं है।"
+     },
+     {
+      "en": "Both statements are true.",
+      "hi": "दोनों कथन सच हैं।"
+     },
+     {
+      "en": "Both statements are true.",
+      "hi": "दोनों कथन सच हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q048",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Two numbers are 48 and 60. Their divisor lists are built by checking every number from 1 upwards.",
+     "hi": "दो संख्याएँ 48 और 60 हैं। उनकी भाजक-सूचियाँ 1 से ऊपर की ओर हर संख्या जाँचकर बनाई जाती हैं।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many divisors does 48 have?",
+       "hi": "48 के कितने भाजक हैं?"
+      },
+      "options": [
+       {
+        "en": "10 divisors",
+        "hi": "10 भाजक"
+       },
+       {
+        "en": "8 divisors",
+        "hi": "8 भाजक"
+       },
+       {
+        "en": "12 divisors",
+        "hi": "12 भाजक"
+       },
+       {
+        "en": "9 divisors",
+        "hi": "9 भाजक"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "1 2 3 4 6 8 12 16 24 48",
+        "hi": "1 2 3 4 6 8 12 16 24 48"
+       },
+       {
+        "en": "16 and 24 are divisors as well",
+        "hi": "16 और 24 भी भाजक हैं"
+       },
+       {
+        "en": "there are ten",
+        "hi": "दस हैं"
+       },
+       {
+        "en": "48 itself counts",
+        "hi": "48 खुद भी गिना जाता है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is gcd(48, 60)?",
+       "hi": "म.स.(48, 60) कितना है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "30",
+        "hi": "30"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "24 does not divide 60",
+        "hi": "24, 60 को नहीं बाँटता"
+       },
+       {
+        "en": "18 does not divide 48",
+        "hi": "18, 48 को नहीं बाँटता"
+       },
+       {
+        "en": "30 does not divide 48",
+        "hi": "30, 48 को नहीं बाँटता"
+       },
+       {
+        "en": "12 divides both",
+        "hi": "12 दोनों को बाँटता है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many numbers are in the list of common divisors of 48 and 60?",
+       "hi": "48 और 60 के साझा भाजकों की सूची में कितनी संख्याएँ हैं?"
+      },
+      "options": [
+       {
+        "en": "12 numbers",
+        "hi": "12 संख्याएँ"
+       },
+       {
+        "en": "6 numbers",
+        "hi": "6 संख्याएँ"
+       },
+       {
+        "en": "4 numbers",
+        "hi": "4 संख्याएँ"
+       },
+       {
+        "en": "10 numbers",
+        "hi": "10 संख्याएँ"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "only six are shared",
+        "hi": "सिर्फ़ छह साझा हैं"
+       },
+       {
+        "en": "1 2 3 4 6 12",
+        "hi": "1 2 3 4 6 12"
+       },
+       {
+        "en": "6 and 12 are shared as well",
+        "hi": "6 और 12 भी साझा हैं"
+       },
+       {
+        "en": "that is the list for 48 alone",
+        "hi": "वह सिर्फ़ 48 की सूची है"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q049",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "How many divisors does 40 have?",
+     "hi": "40 के कितने भाजक हैं?"
+    },
+    "options": [
+     {
+      "en": "10 divisors",
+      "hi": "10 भाजक"
+     },
+     {
+      "en": "8 divisors",
+      "hi": "8 भाजक"
+     },
+     {
+      "en": "6 divisors",
+      "hi": "6 भाजक"
+     },
+     {
+      "en": "4 divisors",
+      "hi": "4 भाजक"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "there are eight",
+      "hi": "आठ हैं"
+     },
+     {
+      "en": "1 2 4 5 8 10 20 40",
+      "hi": "1 2 4 5 8 10 20 40"
+     },
+     {
+      "en": "8 and 10 divide 40 too",
+      "hi": "8 और 10 भी 40 को बाँटते हैं"
+     },
+     {
+      "en": "twenty divides 40",
+      "hi": "बीस, 40 को बाँटता है"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q050",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Add 587 and 364 with the column algorithm and state where the carries fall.",
+     "hi": "खाने वाले एल्गोरिद्म से 587 और 364 जोड़ो और बताओ कैरी कहाँ लगती हैं।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "7 + 4 = 11, so write 1 and carry 1. 8 + 6 + 1 = 15, so write 5 and carry 1. 5 + 3 + 1 = 9. The sum is 951, with carries from the units and the tens.",
+     "hi": "7 + 4 = 11, इसलिए 1 लिखो और कैरी 1। 8 + 6 + 1 = 15, इसलिए 5 लिखो और कैरी 1। 5 + 3 + 1 = 9। योग 951 है, कैरी इकाई और दहाई से लगी।"
+    },
+    "rubric": [
+     {
+      "en": "Adds each column right to left and reaches 951.",
+      "hi": "हर खाना दाएँ से बाएँ जोड़कर 951 तक पहुँचता है।"
+     },
+     {
+      "en": "Names both carries, from the units and from the tens.",
+      "hi": "दोनों कैरी बताता है, इकाई से और दहाई से।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q051",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "An algorithm is to be improved for m = 36 and n = 60. Three versions are compared: two separate scans, one scan to max(m, n), and one scan to min(m, n).",
+     "hi": "m = 36 और n = 60 के लिए एल्गोरिद्म सुधारना है। तीन तरीक़े तुलना में हैं: दो अलग जाँचें, max(m, n) तक एक जाँच, और min(m, n) तक एक जाँच।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many numbers do two separate scans check in all?",
+       "hi": "दो अलग जाँचें कुल कितनी संख्याएँ देखती हैं?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "99",
+        "hi": "99"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is one scan to max",
+        "hi": "वह max तक की एक जाँच है"
+       },
+       {
+        "en": "that is one scan to min",
+        "hi": "वह min तक की एक जाँच है"
+       },
+       {
+        "en": "the two scans add to 96",
+        "hi": "दोनों जाँचें मिलकर 96 होती हैं"
+       },
+       {
+        "en": "36 + 60 = 96",
+        "hi": "36 + 60 = 96"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many numbers does the single scan to max(m, n) check?",
+       "hi": "max(m, n) तक की अकेली जाँच कितनी संख्याएँ देखती है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       },
+       {
+        "en": "24",
+        "hi": "24"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "max(36, 60) = 60",
+        "hi": "max(36, 60) = 60"
+       },
+       {
+        "en": "that is the two scans added",
+        "hi": "वह दोनों जाँचों का जोड़ है"
+       },
+       {
+        "en": "that is min(36, 60)",
+        "hi": "वह min(36, 60) है"
+       },
+       {
+        "en": "that is their gcd",
+        "hi": "वह उनका म.स. है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many numbers does the scan to min(m, n) check?",
+       "hi": "min(m, n) तक की जाँच कितनी संख्याएँ देखती है?"
+      },
+      "options": [
+       {
+        "en": "60",
+        "hi": "60"
+       },
+       {
+        "en": "96",
+        "hi": "96"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "that is max(36, 60)",
+        "hi": "वह max(36, 60) है"
+       },
+       {
+        "en": "that is the two scans added",
+        "hi": "वह दोनों जाँचों का जोड़ है"
+       },
+       {
+        "en": "that is their gcd",
+        "hi": "वह उनका म.स. है"
+       },
+       {
+        "en": "min(36, 60) = 36",
+        "hi": "min(36, 60) = 36"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q052",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Testing divisors only while d × d is at most 64 means testing d up to which value?",
+     "hi": "भाजक सिर्फ़ तब तक जाँचना जब तक d × d, 64 से बड़ा न हो, का अर्थ है d किस मान तक जाँचना?"
+    },
+    "options": [
+     {
+      "en": "8",
+      "hi": "8"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "7",
+      "hi": "7"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     }
+    ],
+    "answer": 0,
+    "why": [
+     {
+      "en": "8 × 8 = 64",
+      "hi": "8 × 8 = 64"
+     },
+     {
+      "en": "9 × 9 is more than 64",
+      "hi": "9 × 9, 64 से बड़ा है"
+     },
+     {
+      "en": "7 is too small, because 64 has the divisor 8",
+      "hi": "7 बहुत छोटा है, क्योंकि 64 का भाजक 8 भी है"
+     },
+     {
+      "en": "6 is too small, because 64 has the divisor 8",
+      "hi": "6 बहुत छोटा है, क्योंकि 64 का भाजक 8 भी है"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q053",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Scanning only to min(m, n) can miss a common divisor.",
+     "hi": "सिर्फ़ min(m, n) तक जाँचने से कोई साझा भाजक छूट सकता है।"
+    },
+    "reason": {
+     "en": "A common divisor must divide the smaller number, so it cannot be larger than it.",
+     "hi": "साझा भाजक को छोटी संख्या को बाँटना पड़ता है, इसलिए वह उससे बड़ा नहीं हो सकता।"
+    },
+    "answer": 3,
+    "why": [
+     {
+      "en": "The assertion is false: nothing above the smaller number can divide it.",
+      "hi": "अभिकथन गलत है: छोटी संख्या से बड़ा कोई उसे बाँट नहीं सकता।"
+     },
+     {
+      "en": "The assertion is false, so this cannot be the answer.",
+      "hi": "अभिकथन गलत है, इसलिए यह उत्तर नहीं हो सकता।"
+     },
+     {
+      "en": "The reason is true, so this cannot be the answer.",
+      "hi": "कारण सच है, इसलिए यह उत्तर नहीं हो सकता।"
+     },
+     {
+      "en": "Correct. The assertion is false and the reason is true.",
+      "hi": "सही। अभिकथन गलत है और कारण सच है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q054",
+    "type": "case",
+    "bloom": "apply",
+    "stem": {
+     "en": "Euclid's subtraction algorithm is applied to 84 and 36.",
+     "hi": "84 और 36 पर यूक्लिड का घटाव एल्गोरिद्म लगाया जाता है।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "What pair does the first subtraction produce?",
+       "hi": "पहला घटाव कौन-सा जोड़ा देता है?"
+      },
+      "options": [
+       {
+        "en": "gcd(36, 48)",
+        "hi": "म.स.(36, 48)"
+       },
+       {
+        "en": "gcd(48, 36)",
+        "hi": "म.स.(48, 36)"
+       },
+       {
+        "en": "gcd(84, 48)",
+        "hi": "म.स.(84, 48)"
+       },
+       {
+        "en": "gcd(36, 84)",
+        "hi": "म.स.(36, 84)"
+       }
+      ],
+      "answer": 1,
+      "why": [
+       {
+        "en": "the larger number is written first",
+        "hi": "बड़ी संख्या पहले लिखी जाती है"
+       },
+       {
+        "en": "84 − 36 = 48",
+        "hi": "84 − 36 = 48"
+       },
+       {
+        "en": "only the larger changes",
+        "hi": "सिर्फ़ बड़ी संख्या बदलती है"
+       },
+       {
+        "en": "nothing was subtracted",
+        "hi": "कुछ घटाया ही नहीं गया"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "What is gcd(84, 36)?",
+       "hi": "म.स.(84, 36) कितना है?"
+      },
+      "options": [
+       {
+        "en": "24",
+        "hi": "24"
+       },
+       {
+        "en": "18",
+        "hi": "18"
+       },
+       {
+        "en": "12",
+        "hi": "12"
+       },
+       {
+        "en": "36",
+        "hi": "36"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "24 does not divide 36",
+        "hi": "24, 36 को नहीं बाँटता"
+       },
+       {
+        "en": "18 does not divide 84",
+        "hi": "18, 84 को नहीं बाँटता"
+       },
+       {
+        "en": "12 divides both",
+        "hi": "12 दोनों को बाँटता है"
+       },
+       {
+        "en": "36 does not divide 84",
+        "hi": "36, 84 को नहीं बाँटता"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many subtractions does the algorithm make before one number is 0?",
+       "hi": "एक संख्या 0 होने से पहले एल्गोरिद्म कितने घटाव करता है?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "48,36 12,36 12,24 12,12 12,0",
+        "hi": "48,36 12,36 12,24 12,12 12,0"
+       },
+       {
+        "en": "the last subtraction is still needed",
+        "hi": "आख़िरी घटाव अभी बाक़ी है"
+       },
+       {
+        "en": "count the pairs, not the gaps",
+        "hi": "जोड़े गिनो, बीच की जगह नहीं"
+       },
+       {
+        "en": "that stops at 12 and 24",
+        "hi": "वह 12 और 24 पर रुकता है"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q055",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "Using Euclid's algorithm, what is gcd(72, 30)?",
+     "hi": "यूक्लिड के एल्गोरिद्म से म.स.(72, 30) कितना है?"
+    },
+    "options": [
+     {
+      "en": "3",
+      "hi": "3"
+     },
+     {
+      "en": "9",
+      "hi": "9"
+     },
+     {
+      "en": "6",
+      "hi": "6"
+     },
+     {
+      "en": "4",
+      "hi": "4"
+     }
+    ],
+    "answer": 2,
+    "why": [
+     {
+      "en": "3 is common but 6 is larger",
+      "hi": "3 साझा है पर 6 बड़ा है"
+     },
+     {
+      "en": "9 does not divide 30",
+      "hi": "9, 30 को नहीं बाँटता"
+     },
+     {
+      "en": "72−30=42, 42−30=12, 30−12=18, 18−12=6, 12−6=6, 6−6=0",
+      "hi": "72−30=42, 42−30=12, 30−12=18, 18−12=6, 12−6=6, 6−6=0"
+     },
+     {
+      "en": "4 does not divide 30",
+      "hi": "4, 30 को नहीं बाँटता"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q056",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Find gcd(36, 60) using divisor lists. Show both lists and the shared numbers.",
+     "hi": "भाजक-सूचियों से म.स.(36, 60) निकालो। दोनों सूचियाँ और साझा संख्याएँ दिखाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "Divisors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Divisors of 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Shared: 1, 2, 3, 4, 6, 12. The largest is 12, so gcd(36, 60) = 12.",
+     "hi": "36 के भाजक: 1, 2, 3, 4, 6, 9, 12, 18, 36। 60 के भाजक: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60। साझा: 1, 2, 3, 4, 6, 12। सबसे बड़ा 12 है, इसलिए म.स.(36, 60) = 12।"
+    },
+    "rubric": [
+     {
+      "en": "Writes both divisor lists correctly.",
+      "hi": "दोनों भाजक-सूचियाँ सही लिखता है।"
+     },
+     {
+      "en": "Picks the shared numbers and names 12 as the gcd.",
+      "hi": "साझा संख्याएँ चुनकर 12 को म.स. बताता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q057",
+    "type": "case",
+    "bloom": "analyse",
+    "stem": {
+     "en": "Divisors come in pairs. For 36 they are (1, 36), (2, 18), (3, 12), (4, 9) and (6, 6).",
+     "hi": "भाजक जोड़ों में आते हैं। 36 के लिए वे हैं (1, 36), (2, 18), (3, 12), (4, 9) और (6, 6)।"
+    },
+    "parts": [
+     {
+      "q": {
+       "en": "How many pairs of divisors does 36 have?",
+       "hi": "36 के भाजकों के कितने जोड़े हैं?"
+      },
+      "options": [
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "3",
+        "hi": "3"
+       }
+      ],
+      "answer": 2,
+      "why": [
+       {
+        "en": "6 and 6 form a pair as well",
+        "hi": "6 और 6 भी एक जोड़ा बनाते हैं"
+       },
+       {
+        "en": "nine divisors, five pairs",
+        "hi": "नौ भाजक, पाँच जोड़े"
+       },
+       {
+        "en": "four pairs plus the middle pair 6, 6",
+        "hi": "चार जोड़े और बीच का जोड़ा 6, 6"
+       },
+       {
+        "en": "the middle pair counts",
+        "hi": "बीच का जोड़ा भी गिना जाता है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "Testing d only while d × d is at most 36 means testing up to which d?",
+       "hi": "d सिर्फ़ तब तक जाँचना जब तक d × d, 36 से बड़ा न हो, का अर्थ है किस d तक जाँचना?"
+      },
+      "options": [
+       {
+        "en": "6",
+        "hi": "6"
+       },
+       {
+        "en": "9",
+        "hi": "9"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "5",
+        "hi": "5"
+       }
+      ],
+      "answer": 0,
+      "why": [
+       {
+        "en": "6 × 6 = 36",
+        "hi": "6 × 6 = 36"
+       },
+       {
+        "en": "9 × 9 is more than 36",
+        "hi": "9 × 9, 36 से बड़ा है"
+       },
+       {
+        "en": "4 is too small, because 36 has the divisor 6",
+        "hi": "4 बहुत छोटा है, क्योंकि 36 का भाजक 6 भी है"
+       },
+       {
+        "en": "5 is too small, because 36 has the divisor 6",
+        "hi": "5 बहुत छोटा है, क्योंकि 36 का भाजक 6 भी है"
+       }
+      ]
+     },
+     {
+      "q": {
+       "en": "How many values of d does that test in all?",
+       "hi": "उससे कुल कितने d जाँचे जाते हैं?"
+      },
+      "options": [
+       {
+        "en": "5",
+        "hi": "5"
+       },
+       {
+        "en": "7",
+        "hi": "7"
+       },
+       {
+        "en": "4",
+        "hi": "4"
+       },
+       {
+        "en": "6",
+        "hi": "6"
+       }
+      ],
+      "answer": 3,
+      "why": [
+       {
+        "en": "1 is tested as well",
+        "hi": "1 भी जाँचा जाता है"
+       },
+       {
+        "en": "only six values are tested",
+        "hi": "सिर्फ़ छह मान जाँचे जाते हैं"
+       },
+       {
+        "en": "d runs to 6, not 4",
+        "hi": "d, 6 तक चलता है, 4 तक नहीं"
+       },
+       {
+        "en": "d runs from 1 to 6",
+        "hi": "d, 1 से 6 तक चलता है"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q058",
+    "type": "mcq",
+    "bloom": "analyse",
+    "q": {
+     "en": "Four numbers and their divisor counts are: 24 has 8, 30 has 8, 36 has 9, 40 has 8. What is the largest divisor count among them?",
+     "hi": "चार संख्याएँ और उनके भाजकों की गिनती: 24 के 8, 30 के 8, 36 के 9, 40 के 8। इनमें भाजकों की सबसे बड़ी गिनती कितनी है?"
+    },
+    "options": [
+     {
+      "en": "8 divisors",
+      "hi": "8 भाजक"
+     },
+     {
+      "en": "9 divisors",
+      "hi": "9 भाजक"
+     },
+     {
+      "en": "10 divisors",
+      "hi": "10 भाजक"
+     },
+     {
+      "en": "12 divisors",
+      "hi": "12 भाजक"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "24, 30 and 40 have 8 each",
+      "hi": "24, 30 और 40 के 8-8 हैं"
+     },
+     {
+      "en": "36: 1 2 3 4 6 9 12 18 36",
+      "hi": "36: 1 2 3 4 6 9 12 18 36"
+     },
+     {
+      "en": "36 has nine",
+      "hi": "36 के नौ हैं"
+     },
+     {
+      "en": "no number here has twelve",
+      "hi": "यहाँ किसी के बारह नहीं हैं"
+     }
+    ],
+    "comp": true
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q059",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "Use Euclid's subtraction algorithm on 36 and 60 and show the first two steps.",
+     "hi": "36 और 60 पर यूक्लिड का घटाव एल्गोरिद्म लगाओ और पहले दो चरण दिखाओ।"
+    },
+    "marks": 2,
+    "model": {
+     "en": "60 − 36 = 24, so the problem becomes gcd(36, 24). Then 36 − 24 = 12, so it becomes gcd(24, 12). Continuing gives gcd(12, 12), then gcd(12, 0) = 12.",
+     "hi": "60 − 36 = 24, इसलिए समस्या म.स.(36, 24) बनती है। फिर 36 − 24 = 12, इसलिए म.स.(24, 12)। आगे म.स.(12, 12), फिर म.स.(12, 0) = 12।"
+    },
+    "rubric": [
+     {
+      "en": "Subtracts the smaller from the larger and writes the new pair.",
+      "hi": "छोटी को बड़ी में से घटाकर नया जोड़ा लिखता है।"
+     },
+     {
+      "en": "Reaches 12 as the gcd.",
+      "hi": "म.स. 12 तक पहुँचता है।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q060",
+    "type": "short",
+    "bloom": "understand",
+    "q": {
+     "en": "For m = 24 and n = 36, how many numbers does a scan to min(m, n) check, and why is min enough?",
+     "hi": "m = 24 और n = 36 के लिए min(m, n) तक की जाँच कितनी संख्याएँ देखती है, और min क्यों काफ़ी है?"
+    },
+    "marks": 2,
+    "model": {
+     "en": "min(24, 36) = 24, so the scan checks 24 numbers. A common divisor must divide both numbers, so it cannot be larger than the smaller one, 24.",
+     "hi": "min(24, 36) = 24, इसलिए जाँच 24 संख्याएँ देखती है। साझा भाजक को दोनों संख्याओं को बाँटना पड़ता है, इसलिए वह छोटी संख्या 24 से बड़ा नहीं हो सकता।"
+    },
+    "rubric": [
+     {
+      "en": "Gives 24 checks.",
+      "hi": "24 जाँचें बताता है।"
+     },
+     {
+      "en": "Explains that a common divisor cannot exceed the smaller number.",
+      "hi": "समझाता है कि साझा भाजक छोटी संख्या से बड़ा नहीं हो सकता।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q061",
+    "type": "long",
+    "bloom": "analyse",
+    "q": {
+     "en": "Find gcd(84, 36) three ways: with divisor lists, with a single scan that keeps one value, and with Euclid's subtraction algorithm. Say which takes the fewest checks and why all three give the same answer.",
+     "hi": "म.स.(84, 36) तीन तरीक़ों से निकालो: भाजक-सूचियों से, एक मान रखने वाली अकेली जाँच से, और यूक्लिड के घटाव एल्गोरिद्म से। बताओ किसमें सबसे कम जाँचें लगती हैं और तीनों उत्तर एक क्यों देते हैं।"
+    },
+    "marks": 5,
+    "model": {
+     "en": "Lists: divisors of 84 are 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84 and of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36; the largest shared is 12. One-value scan: run k from 2 to min(84, 36) = 36, updating the value at 2, 3, 4, 6 and 12, so 36 checks give 12. Euclid: 84 − 36 = 48, 48 − 36 = 12, 36 − 12 = 24, 24 − 12 = 12, 12 − 12 = 0, so five subtractions give 12. Euclid takes the fewest. All three agree because each finds the largest number that divides both, and subtracting keeps the set of common divisors the same.",
+     "hi": "सूचियाँ: 84 के भाजक 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84 और 36 के 1, 2, 3, 4, 6, 9, 12, 18, 36; सबसे बड़ा साझा 12। एक मान वाली जाँच: k को 2 से min(84, 36) = 36 तक चलाओ, मान 2, 3, 4, 6 और 12 पर बदलता है, इसलिए 36 जाँचों से 12 मिलता है। यूक्लिड: 84 − 36 = 48, 48 − 36 = 12, 36 − 12 = 24, 24 − 12 = 12, 12 − 12 = 0, इसलिए पाँच घटावों से 12। यूक्लिड में सबसे कम लगते हैं। तीनों एक इसलिए देते हैं क्योंकि हर एक वह सबसे बड़ी संख्या ढूँढ़ता है जो दोनों को बाँटे, और घटाने से साझा भाजकों का समूह वही रहता है।"
+    },
+    "rubric": [
+     {
+      "en": "Writes both divisor lists and names 12.",
+      "hi": "दोनों भाजक-सूचियाँ लिखकर 12 बताता है।"
+     },
+     {
+      "en": "Runs the one-value scan to 36 and reaches 12.",
+      "hi": "एक मान वाली जाँच 36 तक चलाकर 12 तक पहुँचता है।"
+     },
+     {
+      "en": "Applies Euclid's subtraction and reaches gcd(12, 0) = 12.",
+      "hi": "यूक्लिड का घटाव लगाकर म.स.(12, 0) = 12 पाता है।"
+     },
+     {
+      "en": "Says Euclid's version takes the fewest steps.",
+      "hi": "बताता है कि यूक्लिड के तरीक़े में सबसे कम चरण लगते हैं।"
+     },
+     {
+      "en": "Explains that all three find the same largest common divisor.",
+      "hi": "समझाता है कि तीनों वही सबसे बड़ा साझा भाजक ढूँढ़ते हैं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q062",
+    "type": "ar",
+    "bloom": "analyse",
+    "assertion": {
+     "en": "Euclid's subtraction algorithm gives the same gcd as the divisor-list method.",
+     "hi": "यूक्लिड का घटाव एल्गोरिद्म वही म.स. देता है जो भाजक-सूची का तरीक़ा देता है।"
+    },
+    "reason": {
+     "en": "Both find the largest number that divides the two numbers.",
+     "hi": "दोनों वह सबसे बड़ी संख्या ढूँढ़ते हैं जो दोनों संख्याओं को बाँटती है।"
+    },
+    "answer": 0,
+    "why": [
+     {
+      "en": "Correct. Both methods find the largest common divisor.",
+      "hi": "सही। दोनों तरीक़े सबसे बड़ा साझा भाजक ढूँढ़ते हैं।"
+     },
+     {
+      "en": "Both statements are true, but the reason is the whole explanation.",
+      "hi": "दोनों कथन सच हैं, और कारण पूरी व्याख्या है।"
+     },
+     {
+      "en": "The reason is true here, not false.",
+      "hi": "यहाँ कारण सच है, झूठा नहीं।"
+     },
+     {
+      "en": "The assertion is true here, not false.",
+      "hi": "यहाँ अभिकथन सच है, झूठा नहीं।"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q063",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "A scan runs k from 1 to 12. How many numbers does it check?",
+     "hi": "एक जाँच k को 1 से 12 तक चलाती है। वह कितनी संख्याएँ देखती है?"
+    },
+    "options": [
+     {
+      "en": "11",
+      "hi": "11"
+     },
+     {
+      "en": "12",
+      "hi": "12"
+     },
+     {
+      "en": "13",
+      "hi": "13"
+     },
+     {
+      "en": "10",
+      "hi": "10"
+     }
+    ],
+    "answer": 1,
+    "why": [
+     {
+      "en": "k = 1 is checked as well",
+      "hi": "k = 1 भी जाँचा जाता है"
+     },
+     {
+      "en": "k takes every value from 1 to 12",
+      "hi": "k, 1 से 12 तक हर मान लेता है"
+     },
+     {
+      "en": "the scan stops at 12",
+      "hi": "जाँच 12 पर रुक जाती है"
+     },
+     {
+      "en": "k = 11 and 12 are checked too",
+      "hi": "k = 11 और 12 भी जाँचे जाते हैं"
+     }
+    ]
+   },
+   {
+    "id": "c09-mat-emh2-ch11-q064",
+    "type": "mcq",
+    "bloom": "apply",
+    "q": {
+     "en": "What is gcd(45, 60)?",
+     "hi": "म.स.(45, 60) कितना है?"
+    },
+    "options": [
+     {
+      "en": "30",
+      "hi": "30"
+     },
+     {
+      "en": "20",
+      "hi": "20"
+     },
+     {
+      "en": "45",
+      "hi": "45"
+     },
+     {
+      "en": "15",
+      "hi": "15"
+     }
+    ],
+    "answer": 3,
+    "why": [
+     {
+      "en": "30 does not divide 45",
+      "hi": "30, 45 को नहीं बाँटता"
+     },
+     {
+      "en": "20 does not divide 45",
+      "hi": "20, 45 को नहीं बाँटता"
+     },
+     {
+      "en": "45 does not divide 60",
+      "hi": "45, 60 को नहीं बाँटता"
+     },
+     {
+      "en": "15 divides both 45 and 60",
+      "hi": "15, 45 और 60 दोनों को बाँटता है"
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "ncert": "iemh203"
+ },
+ "minutes": 54
+}

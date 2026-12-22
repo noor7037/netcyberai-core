@@ -77,18 +77,23 @@
      "options": [
       {
        "id": "more",
-       "en": "They want to buy more",
-       "hi": "अधिक ख़रीदना चाहते हैं"
+       "en": "When the price falls, buyers want to buy more of it",
+       "hi": "भाव गिरने पर ख़रीदार ज़्यादा लेना चाहते हैं"
       },
       {
        "id": "less",
-       "en": "They want to buy less",
-       "hi": "कम ख़रीदना चाहते हैं"
+       "en": "When the price falls, buyers want to buy less of it",
+       "hi": "भाव गिरने पर ख़रीदार कम ख़रीदना चाहते हैं"
       },
       {
        "id": "same",
-       "en": "They buy the same",
-       "hi": "उतना ही ख़रीदते हैं"
+       "en": "When the price falls, buyers want to buy the same amount",
+       "hi": "भाव गिरने पर ख़रीदार उतना ही ख़रीदते रहते हैं"
+      },
+      {
+       "id": "stop",
+       "en": "When the price falls, buyers stop buying it that week",
+       "hi": "भाव गिरने पर ख़रीदार ख़रीदना छोड़ देते हैं"
       }
      ],
      "answer": "more"
@@ -119,32 +124,40 @@
        },
        "options": [
         {
-         "en": "When price rises, quantity demanded falls",
-         "hi": "कीमत बढ़ने पर माँगी गई मात्रा घटती है"
+         "en": "Other things staying the same, a higher price means a bigger quantity demanded overall",
+         "hi": "बाक़ी चीज़ें वही रहें तो भाव बढ़े तो माँगी गई मात्रा बढ़ती है"
         },
         {
-         "en": "When price rises, quantity demanded rises",
-         "hi": "कीमत बढ़ने पर माँगी गई मात्रा बढ़ती है"
+         "en": "Other things staying the same, a higher price means a smaller quantity demanded",
+         "hi": "बाक़ी चीज़ें वही रहें तो भाव बढ़े तो माँगी गई मात्रा घटती है"
         },
         {
-         "en": "Price never affects buying",
-         "hi": "कीमत का ख़रीदने पर कोई असर नहीं"
+         "en": "Other things staying the same, price has no effect on what buyers take",
+         "hi": "बाक़ी चीज़ें वही रहें तो भाव का ख़रीदने पर कोई असर नहीं"
+        },
+        {
+         "en": "Other things staying the same, a higher price means the same quantity",
+         "hi": "बाक़ी चीज़ें वही रहें तो भाव बढ़े तो मात्रा वही रहती है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Price and quantity demanded move in opposite directions. That inverse link makes the demand curve slope downward.",
         "hi": "कीमत और माँगी गई मात्रा उलटी दिशा में चलती हैं। इसी उलटे संबंध से माँग वक्र नीचे की ओर ढलता है।"
        },
        "wrong": [
+        {
+         "en": "a higher price means a bigger quantity demanded overall",
+         "hi": "भाव बढ़े तो माँगी गई मात्रा बढ़ती है"
+        },
         "",
         {
-         "en": "That would be the law of supply, which is about sellers.",
-         "hi": "यह आपूर्ति का नियम होगा, जो विक्रेताओं के बारे में है।"
+         "en": "price has no effect on what buyers take",
+         "hi": "भाव का ख़रीदने पर कोई असर नहीं"
         },
         {
-         "en": "Price does affect buying. Mango sellers see sales rise when prices fall.",
-         "hi": "कीमत ख़रीदारी को प्रभावित करती है। दाम गिरने पर आम की बिक्री बढ़ती है।"
+         "en": "a higher price means the same quantity",
+         "hi": "भाव बढ़े तो मात्रा वही रहती है"
         }
        ]
       }
@@ -181,19 +194,24 @@
      },
      "options": [
       {
-       "id": "fall",
-       "en": "It tends to fall",
-       "hi": "घटने लगती है"
-      },
-      {
        "id": "rise",
-       "en": "It tends to rise",
-       "hi": "बढ़ने लगती है"
+       "en": "The price tends to rise until the stock clears",
+       "hi": "भाव बढ़ता है जब तक माल न बिके"
       },
       {
        "id": "stay",
-       "en": "It stays stuck",
-       "hi": "अटकी रहती है"
+       "en": "The price tends to stay stuck where it is",
+       "hi": "भाव वहीं अटका हुआ रहता है"
+      },
+      {
+       "id": "fall",
+       "en": "The price tends to fall until the stock clears",
+       "hi": "भाव गिरता है जब तक माल न बिके"
+      },
+      {
+       "id": "jump",
+       "en": "The price tends to jump even higher at once",
+       "hi": "भाव और ऊपर ही चला जाता है"
       }
      ],
      "answer": "fall"
@@ -224,33 +242,41 @@
        },
        "options": [
         {
-         "en": "Quantity demanded equals quantity supplied",
-         "hi": "माँगी गई मात्रा आपूर्ति की गई मात्रा के बराबर होती है"
+         "en": "At the equilibrium price, demand is far bigger than supply",
+         "hi": "संतुलन भाव पर माँग आपूर्ति से बहुत ज़्यादा होती है"
         },
         {
-         "en": "There is a big shortage",
-         "hi": "बड़ी कमी होती है"
+         "en": "At the equilibrium price, supply is far bigger than demand",
+         "hi": "संतुलन भाव पर आपूर्ति माँग से बहुत ज़्यादा होती है"
         },
         {
-         "en": "There is a big surplus",
-         "hi": "बड़ा अधिशेष होता है"
+         "en": "At the equilibrium price, both quantities fall to zero",
+         "hi": "संतुलन भाव पर दोनों मात्राएँ शून्य हो जाती हैं"
+        },
+        {
+         "en": "At the equilibrium price, the two quantities are equal",
+         "hi": "संतुलन भाव पर दोनों मात्राएँ बराबर ही होती हैं"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "At equilibrium the market clears: neither a shortage nor a surplus.",
         "hi": "संतुलन पर बाज़ार साफ़ हो जाता है: न कमी, न अधिशेष।"
        },
        "wrong": [
-        "",
         {
-         "en": "A shortage appears when the price is below equilibrium.",
-         "hi": "कीमत संतुलन से नीचे हो तो कमी आती है।"
+         "en": "demand is far bigger than supply",
+         "hi": "माँग आपूर्ति से बहुत ज़्यादा होती है"
         },
         {
-         "en": "A surplus appears when the price is above equilibrium.",
-         "hi": "कीमत संतुलन से ऊपर हो तो अधिशेष आता है।"
-        }
+         "en": "supply is far bigger than demand",
+         "hi": "आपूर्ति माँग से बहुत ज़्यादा होती है"
+        },
+        {
+         "en": "both quantities fall to zero",
+         "hi": "दोनों मात्राएँ शून्य हो जाती हैं"
+        },
+        ""
        ]
       },
       {
@@ -260,16 +286,20 @@
        },
        "options": [
         {
-         "en": "Lower the price",
-         "hi": "कीमत घटाना"
+         "en": "The shop should lower the price to clear the stock",
+         "hi": "दुकान को भाव घटाकर माल ख़ाली करना"
         },
         {
-         "en": "Raise the price",
-         "hi": "कीमत बढ़ाना"
+         "en": "The shop should raise the price to protect the profit",
+         "hi": "दुकान को मुनाफ़ा बचाने के लिए भाव बढ़ाना"
         },
         {
-         "en": "Hide the mangoes",
-         "hi": "आम छिपा देना"
+         "en": "The shop should keep the price and wait quietly",
+         "hi": "दुकान को भाव वही रखकर चुपचाप रुकना"
+        },
+        {
+         "en": "The shop should throw the mangoes away at once",
+         "hi": "दुकान को आम तुरंत बाहर फेंक देना"
         }
        ],
        "answer": 0,
@@ -280,12 +310,16 @@
        "wrong": [
         "",
         {
-         "en": "A higher price would make the surplus bigger.",
-         "hi": "अधिक कीमत से अधिशेष और बढ़ेगा।"
+         "en": "raise the price to protect the profit",
+         "hi": "मुनाफ़ा बचाने के लिए भाव बढ़ाना"
         },
         {
-         "en": "Hiding the mangoes earns nothing and they may rot.",
-         "hi": "आम छिपाने से कमाई नहीं होगी और वे सड़ सकते हैं।"
+         "en": "keep the price and wait quietly",
+         "hi": "भाव वही रखकर चुपचाप रुकना"
+        },
+        {
+         "en": "throw the mangoes away at once",
+         "hi": "आम तुरंत बाहर फेंक देना"
         }
        ]
       }
@@ -322,19 +356,24 @@
      },
      "options": [
       {
-       "id": "both",
-       "en": "Both rise",
-       "hi": "दोनों बढ़ते हैं"
+       "id": "pfall",
+       "en": "At the new balance, the price falls while the quantity rises",
+       "hi": "नए संतुलन पर भाव घटता है और मात्रा बढ़ती है"
       },
       {
-       "id": "pfall",
-       "en": "Price falls, quantity rises",
-       "hi": "कीमत घटती है, मात्रा बढ़ती है"
+       "id": "both",
+       "en": "At the new balance, both the price and the quantity rise",
+       "hi": "नए संतुलन पर भाव और मात्रा, दोनों बढ़ते हैं"
       },
       {
        "id": "none",
-       "en": "Neither changes",
-       "hi": "कोई नहीं बदलता"
+       "en": "At the new balance, neither of them changes at all today",
+       "hi": "नए संतुलन पर दोनों में से कोई नहीं बदलता"
+      },
+      {
+       "id": "qonly",
+       "en": "At the new balance, the quantity rises and the price stays",
+       "hi": "नए संतुलन पर मात्रा बढ़ती है, भाव वही रहता है"
       }
      ],
      "answer": "both"
@@ -374,32 +413,40 @@
        },
        "options": [
         {
-         "en": "It rises",
-         "hi": "बढ़ती है"
+         "en": "At the new balance, the price falls",
+         "hi": "नए संतुलन पर भाव नीचे जाता है"
         },
         {
-         "en": "It falls",
-         "hi": "घटती है"
+         "en": "At the new balance, it cannot be said",
+         "hi": "नए संतुलन पर कहा नहीं जा सकता"
         },
         {
-         "en": "It cannot be said",
-         "hi": "कहा नहीं जा सकता"
+         "en": "At the new balance, the price rises",
+         "hi": "नए संतुलन पर भाव ऊपर जाता है"
+        },
+        {
+         "en": "At the new balance, the price stays put",
+         "hi": "नए संतुलन पर भाव वही रहता है"
         }
        ],
-       "answer": 0,
+       "answer": 2,
        "why": {
         "en": "More demand against the same supply pushes the price up.",
         "hi": "उतनी ही आपूर्ति के सामने अधिक माँग कीमत को ऊपर धकेलती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "The price would fall only if supply rose or demand fell.",
-         "hi": "कीमत तब घटती जब आपूर्ति बढ़ती या माँग घटती।"
+         "en": "the price falls",
+         "hi": "भाव नीचे जाता है"
         },
         {
-         "en": "It can be said: with this shift the new equilibrium price is higher.",
-         "hi": "कहा जा सकता है: इस खिसकाव से नया संतुलन ऊँचा है।"
+         "en": "it cannot be said",
+         "hi": "कहा नहीं जा सकता"
+        },
+        "",
+        {
+         "en": "the price stays put",
+         "hi": "भाव वही रहता है"
         }
        ]
       }
@@ -436,19 +483,24 @@
      },
      "options": [
       {
-       "id": "fall",
-       "en": "The price falls and more is sold",
-       "hi": "कीमत घटती है और अधिक बिकता है"
-      },
-      {
        "id": "rise",
-       "en": "The price rises and less is sold",
-       "hi": "कीमत बढ़ती है और कम बिकता है"
+       "en": "With more supplied, the price rises and less is sold",
+       "hi": "ज़्यादा आपूर्ति से भाव बढ़ता है, कम बिकता है"
       },
       {
        "id": "same",
-       "en": "Nothing changes",
-       "hi": "कुछ नहीं बदलता"
+       "en": "With more supplied, nothing at all changes in the market",
+       "hi": "ज़्यादा आपूर्ति से बाज़ार में कुछ नहीं बदलता है"
+      },
+      {
+       "id": "both",
+       "en": "With more supplied, the price falls and less is sold",
+       "hi": "ज़्यादा आपूर्ति से भाव घटता है, कम बिकता है"
+      },
+      {
+       "id": "fall",
+       "en": "With more supplied, the price falls and more is sold",
+       "hi": "ज़्यादा आपूर्ति से भाव घटता, ज़्यादा बिकता है"
       }
      ],
      "answer": "fall"
@@ -488,16 +540,20 @@
        },
        "options": [
         {
-         "en": "It falls",
-         "hi": "घटती है"
+         "en": "When supply rises and demand stays, the price falls",
+         "hi": "आपूर्ति बढ़े और माँग वही रहे तो भाव घट जाता है"
         },
         {
-         "en": "It rises",
-         "hi": "बढ़ती है"
+         "en": "When supply rises and demand stays, the price rises",
+         "hi": "आपूर्ति बढ़े और माँग वही रहे तो भाव बढ़ता है"
         },
         {
-         "en": "It stays the same",
-         "hi": "वही रहती है"
+         "en": "When supply rises and demand stays, the price stays the same",
+         "hi": "आपूर्ति बढ़े और माँग वही रहे तो भाव वही रहता है"
+        },
+        {
+         "en": "When supply rises and demand stays, the price doubles at once",
+         "hi": "आपूर्ति बढ़े और माँग वही रहे तो भाव दोगुना हो जाता है"
         }
        ],
        "answer": 0,
@@ -508,12 +564,16 @@
        "wrong": [
         "",
         {
-         "en": "The price rises when supply falls, for example after a flood.",
-         "hi": "कीमत तब बढ़ती है जब आपूर्ति घटती है, जैसे बाढ़ के बाद।"
+         "en": "the price rises",
+         "hi": "भाव बढ़ता है"
         },
         {
-         "en": "The new supply line meets demand at a different point, so the price changes.",
-         "hi": "आपूर्ति की नई रेखा माँग से अलग बिंदु पर मिलती है, इसलिए कीमत बदलती है।"
+         "en": "the price stays the same",
+         "hi": "भाव वही रहता है"
+        },
+        {
+         "en": "the price doubles at once",
+         "hi": "भाव दोगुना हो जाता है"
         }
        ]
       },
@@ -524,32 +584,40 @@
        },
        "options": [
         {
-         "en": "Cheaper, better production technology",
-         "hi": "सस्ती और बेहतर उत्पादन तकनीक"
+         "en": "Supply rises when there is a rise in the cost of inputs",
+         "hi": "आपूर्ति बढ़ती है जब लागत सामग्री बहुत महँगी हो"
         },
         {
-         "en": "A rise in the cost of inputs",
-         "hi": "लागत सामग्री का महँगा होना"
+         "en": "Supply rises when there is better and cheaper technology",
+         "hi": "आपूर्ति बढ़ती है जब तकनीक सस्ती और बेहतर हो"
         },
         {
-         "en": "A flood that destroys crops",
-         "hi": "फ़सलें नष्ट करने वाली बाढ़"
+         "en": "Supply rises when there is a flood that destroys the crops",
+         "hi": "आपूर्ति बढ़ती है जब बाढ़ से फ़सलें नष्ट हों"
+        },
+        {
+         "en": "Supply rises when there is a new tax on every unit sold",
+         "hi": "आपूर्ति बढ़ती है जब हर इकाई पर नया कर लगे"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "Lower costs let producers make and sell more at each price.",
         "hi": "कम लागत से उत्पादक हर कीमत पर अधिक बना और बेच पाते हैं।"
        },
        "wrong": [
+        {
+         "en": "a rise in the cost of inputs",
+         "hi": "लागत सामग्री बहुत महँगी हो"
+        },
         "",
         {
-         "en": "Costlier inputs make production less profitable, so supply falls.",
-         "hi": "महँगी लागत से उत्पादन कम लाभकारी होता है, इसलिए आपूर्ति घटती है।"
+         "en": "a flood that destroys the crops",
+         "hi": "बाढ़ से फ़सलें नष्ट हों"
         },
         {
-         "en": "A flood destroys the stock, so supply falls.",
-         "hi": "बाढ़ माल नष्ट करती है, इसलिए आपूर्ति घटती है।"
+         "en": "a new tax on every unit sold",
+         "hi": "हर इकाई पर नया कर लगे"
         }
        ]
       }
@@ -586,19 +654,24 @@
      },
      "options": [
       {
-       "id": "short",
-       "en": "Buyers want more than sellers offer: a shortage",
-       "hi": "ख़रीदार विक्रेताओं की पेशकश से अधिक चाहते हैं: कमी"
-      },
-      {
        "id": "surplus",
-       "en": "There is a big surplus",
-       "hi": "बड़ा अधिशेष होता है"
+       "en": "At that lower price, sellers bring more than buyers want",
+       "hi": "उस कम भाव पर विक्रेता ज़्यादा देते, ख़रीदार कम"
       },
       {
        "id": "none",
-       "en": "Nothing happens",
-       "hi": "कुछ नहीं होता"
+       "en": "At that lower price, nothing at all happens in the market",
+       "hi": "उस कम भाव पर बाज़ार में कोई बदलाव ही नहीं"
+      },
+      {
+       "id": "short",
+       "en": "At that lower price, buyers want more than sellers bring",
+       "hi": "उस कम भाव पर ख़रीदार ज़्यादा, विक्रेता कम"
+      },
+      {
+       "id": "gloss",
+       "en": "At that lower price, buyers and sellers agree at once",
+       "hi": "उस कम भाव पर दोनों तुरंत सहमत हो जाते हैं"
       }
      ],
      "answer": "short"
@@ -629,33 +702,41 @@
        },
        "options": [
         {
-         "en": "Buyers want more at the low price but sellers offer less",
-         "hi": "कम कीमत पर ख़रीदार अधिक चाहते हैं पर विक्रेता कम देते हैं"
+         "en": "The shortage appears because sellers want to give everything away",
+         "hi": "कमी इसलिए बनती है कि विक्रेता सब कुछ मुफ़्त देना चाहते हैं"
         },
         {
-         "en": "Sellers want to give everything away",
-         "hi": "विक्रेता सब कुछ मुफ़्त देना चाहते हैं"
+         "en": "The shortage appears because buyers stop wanting the good at once",
+         "hi": "कमी इसलिए बनती है कि ख़रीदार वस्तु चाहना बंद कर देते हैं"
         },
         {
-         "en": "Buyers stop wanting the good",
-         "hi": "ख़रीदार वस्तु चाहना बंद कर देते हैं"
+         "en": "The shortage appears because the government buys up the whole stock",
+         "hi": "कमी इसलिए बनती है कि सरकार सारा माल ख़रीद लेती है"
+        },
+        {
+         "en": "The shortage appears because buyers want more, sellers offer less",
+         "hi": "कमी इसलिए बनती है कि ख़रीदार ज़्यादा चाहते, विक्रेता कम"
         }
        ],
-       "answer": 0,
+       "answer": 3,
        "why": {
         "en": "At the lower price quantity demanded rises and quantity supplied falls, so demand outruns supply.",
         "hi": "कम कीमत पर माँगी गई मात्रा बढ़ती और आपूर्ति की गई घटती है, इसलिए माँग आपूर्ति से आगे निकल जाती है।"
        },
        "wrong": [
-        "",
         {
-         "en": "Sellers supply less, not more, when the price is held low.",
-         "hi": "कीमत कम रखने पर विक्रेता कम आपूर्ति करते हैं, अधिक नहीं।"
+         "en": "sellers want to give everything away",
+         "hi": "विक्रेता सब कुछ मुफ़्त देना चाहते हैं"
         },
         {
-         "en": "Buyers want more when the price is low.",
-         "hi": "कीमत कम हो तो ख़रीदार ज़्यादा चाहते हैं।"
-        }
+         "en": "buyers stop wanting the good at once",
+         "hi": "ख़रीदार वस्तु चाहना बंद कर देते हैं"
+        },
+        {
+         "en": "the government buys up the whole stock",
+         "hi": "सरकार सारा माल ख़रीद लेती है"
+        },
+        ""
        ]
       }
      ]
@@ -814,13 +895,23 @@
      "options": [
       {
        "id": "wait",
-       "en": "They wait, so demand now falls",
-       "hi": "वे रुकेंगे, इसलिए अभी माँग घटेगी"
+       "en": "If prices are expected to fall, buyers wait for the price to fall",
+       "hi": "अगर भाव गिरने वाला है, ख़रीदार रुकते हैं, माँग अभी घटती है"
       },
       {
        "id": "more",
-       "en": "They buy more now",
-       "hi": "वे अभी अधिक ख़रीदेंगे"
+       "en": "If prices are expected to fall, buyers buy more before it falls",
+       "hi": "अगर भाव गिरने वाला है, ख़रीदार अभी ज़्यादा ख़रीद लेना चाहते हैं"
+      },
+      {
+       "id": "same",
+       "en": "If prices are expected to fall, buyers buy exactly what they did before",
+       "hi": "अगर भाव गिरने वाला है, ख़रीदार पहले जितना लेते थे उतना ही लेते हैं"
+      },
+      {
+       "id": "none",
+       "en": "If prices are expected to fall, buyers buy nothing for a month yet",
+       "hi": "अगर भाव गिरने वाला है, ख़रीदार महीने भर कुछ नहीं ख़रीदते"
       }
      ],
      "answer": "wait"
@@ -860,32 +951,40 @@
        },
        "options": [
         {
-         "en": "It rises",
-         "hi": "बढ़ती है"
+         "en": "Demand for the other good falls, as buyers switch over",
+         "hi": "दूसरी चीज़ की माँग घटती है, लोग बदल लेते हैं"
         },
         {
-         "en": "It falls",
-         "hi": "घटती है"
+         "en": "Demand for the other good rises, as buyers switch over",
+         "hi": "दूसरी चीज़ की माँग बढ़ती है, लोग बदल लेते हैं"
         },
         {
-         "en": "It stays zero",
-         "hi": "शून्य रहती है"
+         "en": "Demand for the other good stays exactly where it was",
+         "hi": "दूसरी चीज़ की माँग वहीं रहती है जहाँ पहले थी"
+        },
+        {
+         "en": "Demand for the other good falls to zero for a while",
+         "hi": "दूसरी चीज़ की माँग कुछ समय के लिए शून्य होती है"
         }
        ],
-       "answer": 0,
+       "answer": 1,
        "why": {
         "en": "People switch from the dearer substitute to the cheaper one.",
         "hi": "लोग महँगे विकल्प से सस्ते विकल्प की ओर जाते हैं।"
        },
        "wrong": [
+        {
+         "en": "falls, as buyers switch over",
+         "hi": "घटती है, लोग बदल लेते हैं"
+        },
         "",
         {
-         "en": "It would fall only if the other good itself became costlier or less liked.",
-         "hi": "वह तब घटती जब दूसरी वस्तु ख़ुद महँगी या कम पसंदीदा होती।"
+         "en": "stays exactly where it was",
+         "hi": "वहीं रहती है जहाँ पहले थी"
         },
         {
-         "en": "Demand does not stay zero. Buyers move to the cheaper good.",
-         "hi": "माँग शून्य नहीं रहती। ख़रीदार सस्ती वस्तु की ओर जाते हैं।"
+         "en": "falls to zero for a while",
+         "hi": "कुछ समय के लिए शून्य होती है"
         }
        ]
       }
