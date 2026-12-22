@@ -2,35 +2,36 @@
  "chapter_key": "u.c05.evs.eeev1.ch04",
  "class": 5,
  "subject_id": "evs",
- "title": "Our School — A Happy Place",
+ "title": {"en": "Our School — A Happy Place", "hi": "हमारा स्कूल — ख़ुशियों वाली जगह"},
  "source": "https://ncert.nic.in/textbook/pdf/eeev104.pdf",
  "topics": [
   {
    "n": "4.1",
-   "title": "A green school: exploring electricity, water, waste, greenery and traffic",
+   "title": {"en": "A green school: exploring electricity, water, waste, greenery and traffic", "hi": "हरा-भरा स्कूल: बिजली, पानी, कचरा, हरियाली और यातायात की जाँच"},
    "labs": [
-    "c5-evs-eeev1-ch04-teams"
+    "c5-evs-eeev1-ch04-green"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.2",
-   "title": "Map of the school",
-   "labs": [],
-   "why_no_lab": "Drawing a school map needs a real walk round your own school, with a notebook and your own steps."
+   "title": {"en": "Map of the school", "hi": "स्कूल का नक़्शा"},
+   "labs": [
+    "c5-evs-eeev1-ch04-map"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.3",
-   "title": "Waste management: wet, dry and recyclable waste",
+   "title": {"en": "Waste management: wet, dry and recyclable waste", "hi": "कचरा प्रबंधन: गीला, सूखा और दोबारा काम आने वाला कचरा"},
    "labs": [
-    "c5-evs-eeev1-ch04-segregate",
-    "c5-evs-eeev1-ch04-compost"
+    "c5-evs-eeev1-ch04-waste"
    ],
    "why_no_lab": null
   },
   {
    "n": "4.4",
-   "title": "Let us be cool: black and white surfaces in the Sun",
+   "title": {"en": "Let us be cool: black and white surfaces in the Sun", "hi": "ठंडे रहें: धूप में काली और सफ़ेद सतहें"},
    "labs": [
     "c5-evs-eeev1-ch04-cool"
    ],
@@ -38,465 +39,138 @@
   },
   {
    "n": "4.5",
-   "title": "Dripping water and saving water",
-   "labs": [],
-   "why_no_lab": "Measuring a real dripping tap with a glass and a watch is more convincing than any screen."
+   "title": {"en": "Dripping water and saving water", "hi": "टपकता पानी और पानी बचाना"},
+   "labs": [
+    "c5-evs-eeev1-ch04-drip"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.6",
-   "title": "Greenery around us and waste warriors",
-   "labs": [],
-   "why_no_lab": "These are stories (the forest planted in Assam, the ice stupas of Ladakh); the reader and class talk teach them best."
+   "title": {"en": "Greenery around us and waste warriors", "hi": "हमारे आसपास की हरियाली और कचरा योद्धा"},
+   "labs": [
+    "c5-evs-eeev1-ch04-greenbelt"
+   ],
+   "why_no_lab": null
   },
   {
    "n": "4.7",
-   "title": "Safety and feeling good at school",
+   "title": {"en": "Safety and feeling good at school", "hi": "स्कूल में सुरक्षा और अच्छा महसूस करना"},
    "labs": [
-    "c5-evs-eeev1-ch04-kindness"
+    "c5-evs-eeev1-ch04-care"
    ],
    "why_no_lab": null
   }
  ],
  "labs": [
   {
-   "id": "c5-evs-eeev1-ch04-teams",
+   "id": "c5-evs-eeev1-ch04-green",
    "topic": "4.1",
-   "template": "match",
+   "template": "greenschool",
    "title": {
-    "en": "Be a school explorer",
-    "hi": "स्कूल के खोजी बनो"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "style": "cards",
-    "pairs": [
-     {
-      "id": "elec",
-      "left": {
-       "en": "Electricity Savers",
-       "hi": "बिजली बचाने वाले"
-      },
-      "right": {
-       "en": "Check for lights and fans left on in empty rooms",
-       "hi": "खाली कमरों में जलती बत्तियाँ और चलते पंखे देखते हैं"
-      },
-      "why": {
-       "en": "Switching off what we do not use saves electricity.",
-       "hi": "जो काम में नहीं है उसे बंद करने से बिजली बचती है।"
-      }
-     },
-     {
-      "id": "water",
-      "left": {
-       "en": "Water Watchers",
-       "hi": "पानी के रखवाले"
-      },
-      "right": {
-       "en": "Look for leaking taps and clean, covered tanks",
-       "hi": "टपकते नल और साफ़, ढकी टंकियाँ देखते हैं"
-      },
-      "why": {
-       "en": "A leaking tap wastes water, and an open tank can breed mosquitoes.",
-       "hi": "टपकता नल पानी बर्बाद करता है और खुली टंकी में मच्छर पनप सकते हैं।"
-      }
-     },
-     {
-      "id": "waste",
-      "left": {
-       "en": "Waste Warriors",
-       "hi": "कचरा-योद्धा"
-      },
-      "right": {
-       "en": "Check litter, dustbins and separate bins for food waste",
-       "hi": "कचरा, कूड़ेदान और खाने के कचरे के अलग डिब्बे देखते हैं"
-      },
-      "why": {
-       "en": "Enough bins, used well, keep the school clean.",
-       "hi": "पर्याप्त कूड़ेदान और उनका सही उपयोग स्कूल को साफ़ रखता है।"
-      }
-     },
-     {
-      "id": "green",
-      "left": {
-       "en": "Green Guardians",
-       "hi": "हरियाली के संरक्षक"
-      },
-      "right": {
-       "en": "Count trees, birds and butterflies, and look for a compost pit",
-       "hi": "पेड़, पक्षी और तितलियाँ गिनते हैं और खाद गड्ढा खोजते हैं"
-      },
-      "why": {
-       "en": "Trees and a compost pit make a school greener.",
-       "hi": "पेड़ और खाद का गड्ढा स्कूल को और हरा बनाते हैं।"
-      }
-     },
-     {
-      "id": "traffic",
-      "left": {
-       "en": "Traffic Trackers",
-       "hi": "यातायात देखने वाले"
-      },
-      "right": {
-       "en": "Watch the gate: crossings and speeding vehicles",
-       "hi": "फाटक पर देखते हैं: पैदल पार करने की जगह और तेज़ गाड़ियाँ"
-      },
-      "why": {
-       "en": "A safe crossing and slow vehicles keep children safe at the gate.",
-       "hi": "सुरक्षित क्रॉसिंग और धीमी गाड़ियाँ फाटक पर बच्चों को सुरक्षित रखती हैं।"
-      }
-     }
-    ]
-   },
-   "steps": [
-    {
-     "kind": "do",
-     "target": "left:elec",
-     "expect": "matched:elec",
-     "say": {
-      "en": "Match the Electricity Savers with what they check.",
-      "hi": "बिजली बचाने वालों को उनके काम से जोड़ो।"
-     }
-    },
-    {
-     "kind": "predict",
-     "say": {
-      "en": "A tap is dripping in the school. What should you do?",
-      "hi": "स्कूल में एक नल टपक रहा है। तुम्हें क्या करना चाहिए?"
-     },
-     "options": [
-      {
-       "id": "tell",
-       "en": "Tell a teacher so it can be fixed",
-       "hi": "शिक्षक को बताओ ताकि वह ठीक हो"
-      },
-      {
-       "id": "ignore",
-       "en": "Ignore it, it is only a little water",
-       "hi": "नज़रअंदाज़ करो, पानी तो थोड़ा है"
-      },
-      {
-       "id": "open",
-       "en": "Open it fully to wash the floor",
-       "hi": "फ़र्श धोने के लिए पूरा खोल दो"
-      }
-     ],
-     "answer": "tell"
-    },
-    {
-     "kind": "do",
-     "target": "left:water",
-     "expect": "matched:water",
-     "say": {
-      "en": "Match the Water Watchers.",
-      "hi": "पानी के रखवालों को जोड़ो।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "left:traffic",
-     "expect": "all-matched",
-     "say": {
-      "en": "Match the rest of the teams.",
-      "hi": "बाक़ी टीमें जोड़ो।"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A green school is clean, safe and caring for people and for nature. Children can become explorers in teams, each looking at one thing: electricity, water, waste, greenery and traffic. After exploring, they discuss what worried them, what surprised them and what made them proud, and then they act.",
-      "hi": "हरित विद्यालय साफ़, सुरक्षित और लोगों व प्रकृति का ख़याल रखने वाला होता है। बच्चे टीमों में खोजी बन सकते हैं, हर टीम एक चीज़ देखती है: बिजली, पानी, कचरा, हरियाली और यातायात। खोजने के बाद वे बात करते हैं कि किस बात की चिंता हुई, क्या चौंकाया और किस पर गर्व हुआ, और फिर कुछ करते हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which team would count the trees in the school?",
-        "hi": "स्कूल के पेड़ कौन-सी टीम गिनेगी?"
-       },
-       "options": [
-        {
-         "en": "Green Guardians",
-         "hi": "हरियाली के संरक्षक"
-        },
-        {
-         "en": "Traffic Trackers",
-         "hi": "यातायात देखने वाले"
-        },
-        {
-         "en": "Electricity Savers",
-         "hi": "बिजली बचाने वाले"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Green Guardians look at trees, plants, birds and butterflies.",
-        "hi": "हरियाली के संरक्षक पेड़, पौधे, पक्षी और तितलियाँ देखते हैं।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Traffic Trackers watch the vehicles at the school gate.",
-         "hi": "यातायात देखने वाले स्कूल के फाटक पर गाड़ियाँ देखते हैं।"
-        },
-        {
-         "en": "Electricity Savers check lights and fans.",
-         "hi": "बिजली बचाने वाले बत्तियाँ और पंखे देखते हैं।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why check a water tank is covered?",
-        "hi": "पानी की टंकी ढकी है या नहीं, यह क्यों देखें?"
-       },
-       "options": [
-        {
-         "en": "An open tank can breed mosquitoes and get dirty",
-         "hi": "खुली टंकी में मच्छर पनप सकते हैं और वह गंदी हो सकती है"
-        },
-        {
-         "en": "It makes the water hot",
-         "hi": "इससे पानी गर्म हो जाता है"
-        },
-        {
-         "en": "It makes the tank heavy",
-         "hi": "इससे टंकी भारी हो जाती है"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Uncovered still water is where mosquitoes lay eggs, and dust and litter can fall in.",
-        "hi": "ढका न हो तो ठहरे पानी में मच्छर अंडे देते हैं और धूल-कचरा गिर सकता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "A cover does not heat water. Its job is to keep the water clean and safe.",
-         "hi": "ढक्कन पानी गर्म नहीं करता। उसका काम पानी को साफ़ और सुरक्षित रखना है।"
-        },
-        {
-         "en": "The weight of the tank is not the reason. Mosquitoes and dirt are.",
-         "hi": "टंकी का वज़न कारण नहीं है। कारण मच्छर और गंदगी हैं।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Pick one team and walk around your school with a notebook. Write one thing that worries you and one that makes you proud.",
-      "hi": "कोई एक टीम चुनो और कॉपी लेकर स्कूल में घूमो। एक चिंता की बात और एक गर्व की बात लिखो।"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch04-segregate",
-   "topic": "4.3",
-   "template": "sort",
-   "title": {
-    "en": "The Segregation Game",
-    "hi": "कचरा छाँटने का खेल"
+    "en": "A green school walk",
+    "hi": "हरा-भरा स्कूल"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "bins": [
+    "spots": [
      {
-      "id": "wet",
-      "label": {
-       "en": "Wet waste (green box)",
-       "hi": "गीला कचरा (हरा डिब्बा)"
-      }
+      "id": "tap-left",
+      "kind": "tap",
+      "at": 0,
+      "waste": true
      },
      {
-      "id": "dry",
-      "label": {
-       "en": "Dry waste (blue box)",
-       "hi": "सूखा कचरा (नीला डिब्बा)"
-      }
+      "id": "tap-right",
+      "kind": "tap",
+      "at": 1,
+      "waste": false
      },
      {
-      "id": "rec",
-      "label": {
-       "en": "Give to the recycler",
-       "hi": "कबाड़ी को दो"
-      }
-     }
-    ],
-    "cards": [
-     {
-      "id": "peel",
-      "text": {
-       "en": "Vegetable peels",
-       "hi": "सब्ज़ी के छिलके"
-      },
-      "bin": "wet",
-      "why": {
-       "en": "Peels are food waste. They rot and can become compost.",
-       "hi": "छिलके खाने का कचरा हैं। वे सड़ते हैं और खाद बन सकते हैं।"
-      }
+      "id": "room-left",
+      "kind": "window",
+      "at": 0,
+      "waste": false
      },
      {
-      "id": "leftover",
-      "text": {
-       "en": "Leftover rice",
-       "hi": "बचा हुआ चावल"
-      },
-      "bin": "wet",
-      "why": {
-       "en": "Cooked food waste is wet waste.",
-       "hi": "पका हुआ खाना गीला कचरा है।"
-      }
+      "id": "room-right",
+      "kind": "window",
+      "at": 1,
+      "waste": true
      },
      {
-      "id": "leaves",
-      "text": {
-       "en": "Fallen leaves",
-       "hi": "गिरे हुए पत्ते"
-      },
-      "bin": "wet",
-      "why": {
-       "en": "Leaves rot into soil, so they go with the wet waste.",
-       "hi": "पत्ते सड़कर मिट्टी बन जाते हैं, इसलिए गीले कचरे में जाते हैं।"
-      }
+      "id": "bin-left",
+      "kind": "bin",
+      "at": 0,
+      "waste": false
      },
      {
-      "id": "wrapper",
-      "text": {
-       "en": "Chips packet",
-       "hi": "चिप्स का पैकेट"
-      },
-      "bin": "dry",
-      "why": {
-       "en": "Plastic packets are dry waste. They do not rot.",
-       "hi": "प्लास्टिक के पैकेट सूखा कचरा हैं। वे सड़ते नहीं।"
-      }
-     },
-     {
-      "id": "tissue",
-      "text": {
-       "en": "Used tissue paper",
-       "hi": "इस्तेमाल किया टिशू पेपर"
-      },
-      "bin": "dry",
-      "why": {
-       "en": "Used tissue is too dirty for the recycler, so it goes with the dry waste.",
-       "hi": "इस्तेमाल किया टिशू कबाड़ी के लिए ठीक नहीं, इसलिए सूखे कचरे में जाता है।"
-      }
-     },
-     {
-      "id": "news",
-      "text": {
-       "en": "Old newspapers",
-       "hi": "पुराने अख़बार"
-      },
-      "bin": "rec",
-      "why": {
-       "en": "Newspapers are kept aside and given to traditional recyclers.",
-       "hi": "अख़बार अलग रखे जाते हैं और पारंपरिक कबाड़ी को दिए जाते हैं।"
-      }
-     },
-     {
-      "id": "bottle",
-      "text": {
-       "en": "Empty plastic bottles",
-       "hi": "ख़ाली प्लास्टिक की बोतलें"
-      },
-      "bin": "rec",
-      "why": {
-       "en": "Clean bottles are collected by recyclers and made into new things.",
-       "hi": "साफ़ बोतलें कबाड़ी इकट्ठा करते हैं और उनसे नई चीज़ें बनती हैं।"
-      }
-     },
-     {
-      "id": "tin",
-      "text": {
-       "en": "Empty metal tins",
-       "hi": "ख़ाली टिन के डिब्बे"
-      },
-      "bin": "rec",
-      "why": {
-       "en": "Metal tins can be melted and used again.",
-       "hi": "टिन के डिब्बे पिघलाकर दोबारा काम में लाए जा सकते हैं।"
-      }
-     },
-     {
-      "id": "carton",
-      "text": {
-       "en": "Old cardboard boxes",
-       "hi": "पुराने गत्ते के डिब्बे"
-      },
-      "bin": "rec",
-      "why": {
-       "en": "Cardboard is collected by recyclers and turned into paper again.",
-       "hi": "गत्ता कबाड़ी इकट्ठा करते हैं और उससे फिर काग़ज़ बनता है।"
-      }
+      "id": "bin-right",
+      "kind": "bin",
+      "at": 1,
+      "waste": true
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "card:peel",
-     "expect": "correct:peel",
-     "say": {
-      "en": "Tap the vegetable peels and put them in the right box.",
-      "hi": "सब्ज़ी के छिलके छुओ और उन्हें सही डिब्बे में रखो।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "What happens to wet waste like peels if it is left in a pit with soil for some weeks?",
-      "hi": "सब्ज़ी के छिलकों जैसा गीला कचरा मिट्टी के गड्ढे में कुछ हफ़्ते पड़ा रहे तो क्या होता है?"
+      "en": "Walk into the yard. Before you touch anything, which of these is losing something right now?",
+      "hi": "आँगन में आओ। कुछ छूने से पहले सोचो, इनमें से क्या अभी कुछ बर्बाद कर रहा है?"
      },
      "options": [
       {
-       "id": "compost",
-       "en": "It slowly rots and becomes compost",
-       "hi": "वह धीरे-धीरे सड़कर खाद बन जाता है"
+       "id": "tap",
+       "en": "A tap left running",
+       "hi": "खुला छोड़ा नल"
       },
       {
-       "id": "stone",
-       "en": "It turns into stone",
-       "hi": "वह पत्थर बन जाता है"
+       "id": "light",
+       "en": "A light on in an empty room",
+       "hi": "खाली कमरे में जलती बत्ती"
       },
       {
-       "id": "same",
-       "en": "It stays exactly the same",
-       "hi": "वह बिलकुल वैसा ही रहता है"
+       "id": "both",
+       "en": "Both of those",
+       "hi": "दोनों"
       }
      ],
-     "answer": "compost"
+     "answer": "both"
     },
     {
      "kind": "do",
-     "target": "card:news",
-     "expect": "correct:news",
+     "target": "spot:tap-left",
+     "expect": "fixed:tap-left",
      "say": {
-      "en": "Now sort the old newspapers.",
-      "hi": "अब पुराने अख़बार छाँटो।"
+      "en": "Find the tap that is dripping and shut it.",
+      "hi": "जो नल टपक रहा है उसे ढूँढो और बंद करो।"
      }
     },
     {
      "kind": "do",
-     "target": "card:carton",
-     "expect": "sorted",
+     "target": "spot:room-right",
+     "expect": "fixed:room-right",
      "say": {
-      "en": "Sort all the other items.",
-      "hi": "बाक़ी सारी चीज़ें छाँटो।"
+      "en": "Find the room with the light on and nobody in it.",
+      "hi": "जिस कमरे में बत्ती जल रही है और कोई नहीं है, उसे ढूँढो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "spot:bin-right",
+     "expect": "fixed:bin-right",
+     "say": {
+      "en": "Find the bin left open and close the lid.",
+      "hi": "खुला छोड़ा कूड़ेदान ढूँढो और ढक्कन बंद करो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "We should separate waste at the source. Wet waste such as peels, leftovers and leaves goes in the green box. Dry waste such as packets goes in the blue box. Paper, bottles, tins and cardboard can be given to recyclers, who send them to be used again. Separate waste is easier and safer for sanitation workers to handle.",
-      "hi": "हमें कचरा शुरू से ही अलग करना चाहिए। छिलके, बचा खाना और पत्ते जैसा गीला कचरा हरे डिब्बे में जाता है। पैकेट जैसा सूखा कचरा नीले डिब्बे में जाता है। काग़ज़, बोतलें, टिन और गत्ता कबाड़ी को दिए जा सकते हैं, जो उन्हें दोबारा उपयोग के लिए भेजते हैं। अलग किया कचरा सफ़ाई कर्मचारियों के लिए संभालना आसान और सुरक्षित होता है।"
+      "en": "A dripping tap, a burning bulb in an empty room and an open bin all waste something every minute nobody is looking.",
+      "hi": "टपकता नल, खाली कमरे की जलती बत्ती और खुला कूड़ेदान, जब कोई नहीं देखता तब भी हर मिनट कुछ बर्बाद करते हैं।"
      }
     },
     {
@@ -504,73 +178,45 @@
      "items": [
       {
        "q": {
-        "en": "Which colour box is for wet waste?",
-        "hi": "गीले कचरे के लिए किस रंग का डिब्बा है?"
+        "en": "Which of these does a green school fix first?",
+        "hi": "हरा-भरा स्कूल इनमें से क्या पहले ठीक करेगा?"
        },
        "options": [
         {
-         "en": "Green",
-         "hi": "हरा"
+         "en": "The tap that keeps running",
+         "hi": "जो नल बहता रहता है"
         },
         {
-         "en": "Blue",
-         "hi": "नीला"
+         "en": "The colour of the gate",
+         "hi": "फाटक का रंग"
         },
         {
-         "en": "Red",
-         "hi": "लाल"
+         "en": "The school bell",
+         "hi": "स्कूल की घंटी"
+        },
+        {
+         "en": "The shape of the desks",
+         "hi": "डेस्क का आकार"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "In this school game, wet waste goes in the green box and dry waste goes in the blue box.",
-        "hi": "इस खेल में गीला कचरा हरे डिब्बे में और सूखा कचरा नीले डिब्बे में जाता है।"
+        "en": "A running tap loses water every minute nobody is looking. The others are choices of taste, not waste.",
+        "hi": "बहता नल हर मिनट पानी बर्बाद करता है, चाहे कोई देखे या नहीं। बाकी पसंद की बातें हैं, बर्बादी नहीं।"
        },
        "wrong": [
         "",
         {
-         "en": "Blue is for dry waste such as packets.",
-         "hi": "नीला डिब्बा पैकेट जैसे सूखे कचरे के लिए है।"
+         "en": "A gate's colour costs nothing after it is painted.",
+         "hi": "फाटक का रंग एक बार पुतने के बाद कुछ नहीं खर्च करता।"
         },
         {
-         "en": "There is no red box in this game. Red is not used for waste here.",
-         "hi": "इस खेल में लाल डिब्बा नहीं है। यहाँ लाल रंग कचरे के लिए नहीं है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "Why do old newspapers not go in the dustbin?",
-        "hi": "पुराने अख़बार कूड़ेदान में क्यों नहीं डाले जाते?"
-       },
-       "options": [
-        {
-         "en": "They can be reused, so they go to the recycler",
-         "hi": "उनका दोबारा उपयोग हो सकता है, इसलिए वे कबाड़ी को जाते हैं"
+         "en": "A bell rings when it is rung and is quiet otherwise.",
+         "hi": "घंटी बजने पर बजती है, वरना चुप रहती है।"
         },
         {
-         "en": "They are heavy",
-         "hi": "वे भारी होते हैं"
-        },
-        {
-         "en": "They are wet waste",
-         "hi": "वे गीला कचरा हैं"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "Recyclers collect paper and make it into new paper, so it is not wasted.",
-        "hi": "कबाड़ी काग़ज़ इकट्ठा करके उससे नया काग़ज़ बनाते हैं, इसलिए वह बर्बाद नहीं होता।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Weight is not the reason. Reusing the paper is.",
-         "hi": "वज़न कारण नहीं है। काग़ज़ का दोबारा उपयोग कारण है।"
-        },
-        {
-         "en": "Newspaper is dry, not wet, waste.",
-         "hi": "अख़बार सूखा है, गीला कचरा नहीं।"
+         "en": "The desks are used all day by the children.",
+         "hi": "डेस्क दिन भर बच्चे इस्तेमाल करते हैं।"
         }
        ]
       }
@@ -579,119 +225,99 @@
     {
      "kind": "explore",
      "say": {
-      "en": "At home, keep two bins for a week, one for wet and one for dry waste. Which fills first? Why?",
-      "hi": "घर पर एक हफ़्ते दो डिब्बे रखो: गीले और सूखे कचरे के। कौन पहले भरता है? क्यों?"
+      "en": "Walk your own school and count how many taps, lights and bins are being looked after and how many are not.",
+      "hi": "अपने स्कूल में घूमो और गिनो कि कितने नल, बत्तियाँ और कूड़ेदान ठीक हैं और कितने नहीं।"
      }
     }
    ]
   },
   {
-   "id": "c5-evs-eeev1-ch04-compost",
-   "topic": "4.3",
-   "template": "sequence",
+   "id": "c5-evs-eeev1-ch04-map",
+   "topic": "4.2",
+   "template": "schoolmap",
    "title": {
-    "en": "From peels to plant food",
-    "hi": "छिलकों से पौधों के भोजन तक"
+    "en": "Map of the school",
+    "hi": "स्कूल का नक्शा"
    },
-   "minutes": 5,
+   "minutes": 6,
    "level": "core",
    "config": {
-    "items": [
+    "walks": [
      {
-      "id": "collect",
-      "text": {
-       "en": "Collect peels and leftovers in the green box",
-       "hi": "छिलके और बचा खाना हरे डिब्बे में इकट्ठा करो"
-      }
+      "id": "to-library",
+      "from": "gate",
+      "place": "library"
      },
      {
-      "id": "pit",
-      "text": {
-       "en": "Put them in a compost pit and cover with dry leaves and soil",
-       "hi": "उन्हें खाद गड्ढे में डालकर सूखे पत्तों और मिट्टी से ढको"
-      }
+      "id": "to-tank",
+      "from": "library",
+      "place": "tank"
      },
      {
-      "id": "microbes",
-      "text": {
-       "en": "Microbes in the soil slowly break the waste down",
-       "hi": "मिट्टी के सूक्ष्मजीव कचरे को धीरे-धीरे तोड़ते हैं"
-      }
-     },
-     {
-      "id": "compost",
-      "text": {
-       "en": "After some weeks it turns into dark, crumbly compost",
-       "hi": "कुछ हफ़्तों बाद वह गहरी, भुरभुरी खाद बन जाती है"
-      }
-     },
-     {
-      "id": "plants",
-      "text": {
-       "en": "Spread the compost on plants to help them grow",
-       "hi": "खाद पौधों में डालो ताकि वे अच्छे से बढ़ें"
-      }
+      "id": "to-play",
+      "from": "tank",
+      "place": "playground"
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "item:collect",
-     "expect": "placed:collect",
-     "say": {
-      "en": "Place the first step: gathering the wet waste.",
-      "hi": "पहला चरण रखो: गीला कचरा इकट्ठा करना।"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "Which tiny living things help wet waste turn into compost?",
-      "hi": "गीले कचरे को खाद बनाने में कौन-से छोटे जीव मदद करते हैं?"
+      "en": "Look at the map from above. The gate is in the south wall. Which place lies in the north-east corner?",
+      "hi": "नक्शे को ऊपर से देखो। गेट दक्षिण की दीवार में है। उत्तर-पूरब के कोने में कौन-सी जगह है?"
      },
      "options": [
       {
-       "id": "mic",
-       "en": "Microbes",
-       "hi": "सूक्ष्मजीव"
+       "id": "library",
+       "en": "the library",
+       "hi": "पुस्तकालय"
       },
       {
-       "id": "bird",
-       "en": "Birds",
-       "hi": "पक्षी"
+       "id": "play",
+       "en": "the playground",
+       "hi": "खेल का मैदान"
       },
       {
-       "id": "fish",
-       "en": "Fish",
-       "hi": "मछलियाँ"
+       "id": "tank",
+       "en": "the water tank",
+       "hi": "पानी की टंकी"
       }
      ],
-     "answer": "mic"
+     "answer": "library"
     },
     {
      "kind": "do",
-     "target": "item:microbes",
-     "expect": "placed:microbes",
+     "target": "place:library",
+     "expect": "walked:library",
      "say": {
-      "en": "Place the card about the tiny helpers.",
-      "hi": "छोटे मददगारों वाला कार्ड रखो।"
+      "en": "Walk from the gate to the library. It lies north-east, so go up the path and then right.",
+      "hi": "गेट से पुस्तकालय तक चलो। वह उत्तर-पूरब में है, इसलिए रास्ते पर ऊपर जाओ, फिर दाएँ।"
      }
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "ordered",
+     "target": "place:tank",
+     "expect": "walked:tank",
      "say": {
-      "en": "Put all the cards in order, then press Check.",
-      "hi": "सारे कार्ड क्रम में लगाओ, फिर \"जाँचो\" दबाओ।"
+      "en": "Now walk from the library to the round water tank. It is south of the library.",
+      "hi": "अब पुस्तकालय से गोल पानी की टंकी तक चलो। वह पुस्तकालय के दक्षिण में है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "place:playground",
+     "expect": "walked:playground",
+     "say": {
+      "en": "Walk to the playground. It is on the west side of the school.",
+      "hi": "खेल के मैदान तक चलो। वह स्कूल के पश्चिम की ओर है।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "Wet waste does not have to be thrown away. In a compost pit, microbes break it into compost, which is rich food for plants. Here the microbes are our friends, as in the chapter on food. Turning waste into compost reduces rubbish and helps the school garden.",
-      "hi": "गीला कचरा फेंकना ज़रूरी नहीं है। खाद गड्ढे में सूक्ष्मजीव उसे खाद में बदल देते हैं, जो पौधों के लिए पौष्टिक भोजन है। यहाँ सूक्ष्मजीव हमारे दोस्त हैं, जैसे भोजन वाले अध्याय में। कचरे को खाद बनाने से कूड़ा कम होता है और स्कूल के बगीचे को फ़ायदा होता है।"
+      "en": "A map is a drawing of a place seen from above. The compass tells you where north is, and once you know that, every other direction follows: east is to its right, south below it, west to its left. On this map the classrooms and the library are north of the flag, the tank is east, and the playground is south-west.",
+      "hi": "नक्शा किसी जगह का ऊपर से बनाया गया चित्र है। दिशा-सूचक बताता है उत्तर किधर है, और उसके बाद बाकी दिशाएँ अपने आप आ जाती हैं: पूरब दाएँ, दक्षिण नीचे, पश्चिम बाएँ। इस नक्शे पर कक्षाएँ और पुस्तकालय झंडे के उत्तर में हैं, टंकी पूरब में और खेल का मैदान दक्षिण-पश्चिम में।"
      }
     },
     {
@@ -699,37 +325,73 @@
      "items": [
       {
        "q": {
-        "en": "What is compost used for?",
-        "hi": "खाद किस काम आती है?"
+        "en": "You are standing at the gate and walk straight up the path. Which direction are you walking?",
+        "hi": "तुम गेट पर खड़े हो और सीधे रास्ते पर ऊपर चलते हो। किस दिशा में चल रहे हो?"
        },
        "options": [
         {
-         "en": "To feed plants",
-         "hi": "पौधों को पोषण देने के लिए"
+         "en": "north",
+         "hi": "उत्तर"
         },
         {
-         "en": "To make clouds",
-         "hi": "बादल बनाने के लिए"
+         "en": "south",
+         "hi": "दक्षिण"
         },
         {
-         "en": "To dirty the water",
-         "hi": "पानी गंदा करने के लिए"
+         "en": "west",
+         "hi": "पश्चिम"
         }
        ],
        "answer": 0,
        "why": {
-        "en": "Compost is rich in what plants need, so it helps them grow.",
-        "hi": "खाद में वह सब होता है जो पौधों को चाहिए, इसलिए वे अच्छे से बढ़ते हैं।"
+        "en": "The gate is in the south wall, so walking away from it on this map is walking north.",
+        "hi": "गेट दक्षिण की दीवार में है, इसलिए इस नक्शे पर उससे दूर जाना उत्तर की ओर जाना है।"
        },
        "wrong": [
         "",
         {
-         "en": "Clouds come from water vapour, not from compost.",
-         "hi": "बादल जलवाष्प से बनते हैं, खाद से नहीं।"
+         "en": "South is back towards the gate and out of the school.",
+         "hi": "दक्षिण तो गेट की ओर, स्कूल से बाहर है।"
         },
         {
-         "en": "Compost goes on soil, not into water, and it does not dirty it.",
-         "hi": "खाद मिट्टी में डाली जाती है, पानी में नहीं, और वह उसे गंदा नहीं करती।"
+         "en": "West is to your left, where the playground is.",
+         "hi": "पश्चिम तुम्हारे बाएँ है, जहाँ खेल का मैदान है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Which place would you reach by walking east from the flag?",
+        "hi": "झंडे से पूरब की ओर चलकर कौन-सी जगह पहुँचोगे?"
+       },
+       "options": [
+        {
+         "en": "the playground",
+         "hi": "खेल का मैदान"
+        },
+        {
+         "en": "the water tank",
+         "hi": "पानी की टंकी"
+        },
+        {
+         "en": "the classroom block",
+         "hi": "कक्षा की इमारत"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "East is to the right on this map, and the round tank stands to the right of the flag.",
+        "hi": "इस नक्शे पर पूरब दाएँ है, और गोल टंकी झंडे के दाएँ खड़ी है।"
+       },
+       "wrong": [
+        {
+         "en": "The playground is to the left of the flag, which is west.",
+         "hi": "खेल का मैदान झंडे के बाएँ है, यानी पश्चिम में।"
+        },
+        "",
+        {
+         "en": "The classrooms are above the flag, which is north.",
+         "hi": "कक्षाएँ झंडे के ऊपर हैं, यानी उत्तर में।"
         }
        ]
       }
@@ -738,8 +400,225 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Does your school have a compost pit? If not, which corner would be the best place for one?",
-      "hi": "क्या तुम्हारे स्कूल में खाद गड्ढा है? नहीं, तो उसके लिए सबसे अच्छा कोना कौन-सा होगा?"
+      "en": "Walk to every place on the map and say its direction from the flag before you tap it.",
+      "hi": "नक्शे की हर जगह तक चलो और छूने से पहले बताओ कि वह झंडे से किस दिशा में है।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch04-waste",
+   "topic": "4.3",
+   "template": "wastebench",
+   "title": {
+    "en": "Sorting waste and making compost",
+    "hi": "कचरा छाँटना और खाद बनाना"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "items": [
+     {
+      "id": "peel",
+      "kind": "peel",
+      "bin": "wet"
+     },
+     {
+      "id": "paper",
+      "kind": "paper",
+      "bin": "dry"
+     },
+     {
+      "id": "bottle",
+      "kind": "bottle",
+      "bin": "dry"
+     },
+     {
+      "id": "leaves",
+      "kind": "leaves",
+      "bin": "wet"
+     },
+     {
+      "id": "jar",
+      "kind": "jar",
+      "bin": "dry"
+     },
+     {
+      "id": "core",
+      "kind": "core",
+      "bin": "wet"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Six things lie on the tray. Which one will rot and turn into compost for the garden?",
+      "hi": "ट्रे पर छह चीज़ें रखी हैं। इनमें से कौन सड़कर बगीचे की खाद बनेगी?"
+     },
+     "options": [
+      {
+       "id": "peel",
+       "en": "the banana peel",
+       "hi": "केले का छिलका"
+      },
+      {
+       "id": "bottle",
+       "en": "the plastic bottle",
+       "hi": "प्लास्टिक की बोतल"
+      },
+      {
+       "id": "jar",
+       "en": "the glass jar",
+       "hi": "काँच का मर्तबान"
+      }
+     ],
+     "answer": "peel"
+    },
+    {
+     "kind": "do",
+     "target": "item:peel",
+     "expect": "picked:peel",
+     "say": {
+      "en": "Lift the banana peel off the tray.",
+      "hi": "ट्रे से केले का छिलका उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:wet",
+     "expect": "sorted:peel",
+     "say": {
+      "en": "Put the peel in the green drum. A peel is wet waste: it rots.",
+      "hi": "छिलका हरे ड्रम में डालो। छिलका गीला कचरा है: वह सड़ता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "item:paper",
+     "expect": "picked:paper",
+     "say": {
+      "en": "Now lift the newspaper.",
+      "hi": "अब अख़बार उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "bin:dry",
+     "expect": "sorted:paper",
+     "say": {
+      "en": "Put the newspaper in the blue crate. It is dry waste, and it can be used again.",
+      "hi": "अख़बार नीली टोकरी में डालो। वह सूखा कचरा है और फिर से काम आ सकता है।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tip",
+     "expect": "tipped",
+     "say": {
+      "en": "Tip the wet waste from the drum into the brick compost pit.",
+      "hi": "ड्रम का गीला कचरा ईंटों के खाद गड्ढे में उलट दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "weeks",
+     "expect": "weeks:4",
+     "say": {
+      "en": "Turn the week dial and watch four weeks pass in the pit.",
+      "hi": "हफ़्तों का चक्र घुमाओ और गड्ढे में चार हफ़्ते बीतते देखो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Wet waste is what rots: peels, leaves and leftover food. Dry waste is paper, plastic, glass and metal, which can be cleaned and made into something new. Kept apart, the wet waste turns into dark compost in about four weeks, and that compost feeds the school garden.",
+      "hi": "गीला कचरा वह है जो सड़ता है: छिलके, पत्ते और बचा हुआ खाना। सूखा कचरा कागज़, प्लास्टिक, काँच और धातु है, जिसे साफ़ करके नई चीज़ बनाई जा सकती है। अलग रखने पर गीला कचरा क़रीब चार हफ़्तों में गहरी खाद बन जाता है, और वह खाद स्कूल के बगीचे को खिलाती है।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Where does a glass jar belong?",
+        "hi": "काँच का मर्तबान कहाँ जाना चाहिए?"
+       },
+       "options": [
+        {
+         "en": "In the green drum, with the peels",
+         "hi": "हरे ड्रम में, छिलकों के साथ"
+        },
+        {
+         "en": "In the blue crate, with the dry waste",
+         "hi": "नीली टोकरी में, सूखे कचरे के साथ"
+        },
+        {
+         "en": "Straight into the compost pit",
+         "hi": "सीधे खाद के गड्ढे में"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Glass does not rot. It is dry waste that can be melted and made into a new jar.",
+        "hi": "काँच नहीं सड़ता। वह सूखा कचरा है जिसे पिघलाकर नया मर्तबान बनाया जा सकता है।"
+       },
+       "wrong": [
+        {
+         "en": "A drum of wet waste is for things that rot, and glass does not.",
+         "hi": "गीले कचरे का ड्रम उन चीज़ों के लिए है जो सड़ती हैं, और काँच नहीं सड़ता।"
+        },
+        "",
+        {
+         "en": "Compost is made from things that rot, so glass would only get in the way.",
+         "hi": "खाद उन चीज़ों से बनती है जो सड़ती हैं, काँच वहाँ सिर्फ़ रुकावट बनेगा।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What happens to the peels and leaves after four weeks in the pit?",
+        "hi": "गड्ढे में चार हफ़्ते बाद छिलकों और पत्तों का क्या होता है?"
+       },
+       "options": [
+        {
+         "en": "They look exactly the same",
+         "hi": "वे बिलकुल वैसे ही रहते हैं"
+        },
+        {
+         "en": "They turn into dark compost",
+         "hi": "वे गहरी खाद बन जाते हैं"
+        },
+        {
+         "en": "They turn into plastic",
+         "hi": "वे प्लास्टिक बन जाते हैं"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Tiny living things break the peels and leaves down, and what is left is compost that plants can use.",
+        "hi": "बहुत छोटे जीव छिलकों और पत्तों को तोड़ देते हैं, और जो बचता है वह खाद है जो पौधे इस्तेमाल कर सकते हैं।"
+       },
+       "wrong": [
+        {
+         "en": "They shrink and change colour as they rot, so they do not stay the same.",
+         "hi": "सड़ते हुए वे सिकुड़ते और रंग बदलते हैं, इसलिए वैसे नहीं रहते।"
+        },
+        "",
+        {
+         "en": "Plastic is made in a factory; a pit cannot make it.",
+         "hi": "प्लास्टिक कारखाने में बनता है; गड्ढा उसे नहीं बना सकता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Sort the rest of the tray, then tip the drum and run the weeks to see the compost the school can use.",
+      "hi": "ट्रे का बाकी कचरा छाँटो, फिर ड्रम उलटो और हफ़्ते आगे बढ़ाकर देखो कि स्कूल को कितनी खाद मिलती है।"
      }
     }
    ]
@@ -747,292 +626,99 @@
   {
    "id": "c5-evs-eeev1-ch04-cool",
    "topic": "4.4",
-   "template": "heat",
+   "template": "sunbench",
    "title": {
-    "en": "Black and white in the Sun",
+    "en": "Black and white in the sun",
     "hi": "धूप में काला और सफ़ेद"
    },
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "radiation"
-   },
-   "steps": [
-    {
-     "kind": "predict",
-     "say": {
-      "en": "Three cans stand in the Sun: one black, one white, one shiny silver. Which will get the hottest?",
-      "hi": "तीन डिब्बे धूप में रखे हैं: एक काला, एक सफ़ेद और एक चमकीला चाँदी जैसा। सबसे ज़्यादा गर्म कौन-सा होगा?"
-     },
-     "options": [
-      {
-       "id": "black",
-       "en": "The black can",
-       "hi": "काला डिब्बा"
-      },
-      {
-       "id": "white",
-       "en": "The white can",
-       "hi": "सफ़ेद डिब्बा"
-      },
-      {
-       "id": "silver",
-       "en": "The silver can",
-       "hi": "चाँदी जैसा डिब्बा"
-      }
-     ],
-     "answer": "black"
-    },
-    {
-     "kind": "do",
-     "target": "heat",
-     "expect": "heated",
-     "say": {
-      "en": "Press Heat to switch on the lamp, which acts as the Sun.",
-      "hi": "\"गर्म करो\" दबाओ। लैम्प सूरज का काम करेगा।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "thermometer",
-     "expect": "reading",
-     "say": {
-      "en": "Press the Thermometer to read the temperature of each can.",
-      "hi": "हर डिब्बे का तापमान पढ़ने के लिए थर्मामीटर दबाओ।"
-     }
-    },
-    {
-     "kind": "do",
-     "target": "slider:distance",
-     "expect": "moved:distance",
-     "say": {
-      "en": "Move the lamp away. What happens to the heating?",
-      "hi": "लैम्प को दूर ले जाओ। गर्मी का क्या होता है?"
-     }
-    },
-    {
-     "kind": "explain",
-     "say": {
-      "en": "A dark surface absorbs more of the Sun's heat, so black becomes hottest. A white surface reflects most of the heat, so it stays cooler. A shiny surface reflects even more. This is why a white roof keeps a room cooler, and why we wear light clothes in summer. Trees and windows that let the breeze in also cool a room.",
-      "hi": "गहरी सतह सूरज की ज़्यादा गर्मी सोखती है, इसलिए काली सतह सबसे गर्म होती है। सफ़ेद सतह अधिकांश गर्मी लौटा देती है, इसलिए ठंडी रहती है। चमकीली सतह और भी ज़्यादा लौटाती है। इसीलिए सफ़ेद छत कमरे को ठंडा रखती है और गर्मियों में हम हल्के रंग के कपड़े पहनते हैं। पेड़ और हवा आने देने वाली खिड़कियाँ भी कमरे को ठंडा रखती हैं।"
-     }
-    },
-    {
-     "kind": "check",
-     "items": [
-      {
-       "q": {
-        "en": "Which painted tile will feel cooler after some time in the Sun?",
-        "hi": "धूप में कुछ देर रखने पर कौन-सी रंगी टाइल ज़्यादा ठंडी लगेगी?"
-       },
-       "options": [
-        {
-         "en": "The white tile",
-         "hi": "सफ़ेद टाइल"
-        },
-        {
-         "en": "The black tile",
-         "hi": "काली टाइल"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "White reflects the Sun's heat, so it heats up less.",
-        "hi": "सफ़ेद रंग सूरज की गर्मी लौटाता है, इसलिए कम गर्म होता है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "Black absorbs the heat and gets hotter.",
-         "hi": "काला रंग गर्मी सोखता है और ज़्यादा गर्म हो जाता है।"
-        }
-       ]
-      },
-      {
-       "q": {
-        "en": "What would painting a roof white do?",
-        "hi": "छत को सफ़ेद रंगने से क्या होगा?"
-       },
-       "options": [
-        {
-         "en": "Keep the rooms below cooler",
-         "hi": "नीचे के कमरे ठंडे रहेंगे"
-        },
-        {
-         "en": "Make the rooms hotter",
-         "hi": "कमरे और गर्म होंगे"
-        },
-        {
-         "en": "Make electricity",
-         "hi": "बिजली बनेगी"
-        }
-       ],
-       "answer": 0,
-       "why": {
-        "en": "A white roof reflects the Sun's heat, so less heat comes inside.",
-        "hi": "सफ़ेद छत सूरज की गर्मी लौटाती है, इसलिए कम गर्मी अंदर आती है।"
-       },
-       "wrong": [
-        "",
-        {
-         "en": "It would be the black roof that makes rooms hotter.",
-         "hi": "कमरे को ज़्यादा गर्म तो काली छत करती।"
-        },
-        {
-         "en": "Paint does not make electricity.",
-         "hi": "रंग से बिजली नहीं बनती।"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "explore",
-     "say": {
-      "en": "Slide the lamp nearer and farther and press the thermometer each time. What happens to the temperature of the black can?",
-      "hi": "लैम्प को पास और दूर करो और हर बार थर्मामीटर दबाओ। काले डिब्बे के तापमान का क्या होता है?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c5-evs-eeev1-ch04-kindness",
-   "topic": "4.7",
-   "template": "scenario",
-   "title": {
-    "en": "A friendly school day",
-    "hi": "स्कूल का एक अच्छा दिन"
-   },
-   "minutes": 5,
-   "level": "core",
-   "config": {
-    "setting": "school",
-    "role": {
-     "en": "A student in Class 5",
-     "hi": "कक्षा 5 का एक विद्यार्थी"
-    },
-    "scenes": [
+    "surfaces": [
      {
-      "id": "lunch",
-      "text": {
-       "en": "It is lunch break. A new student sits alone at the end of the bench and looks shy. You are with your friends.",
-       "hi": "खाने की छुट्टी है। एक नया विद्यार्थी बेंच के कोने में अकेला बैठा है और शर्मीला लग रहा है। आप अपने दोस्तों के साथ हैं।"
-      },
-      "choices": [
-       {
-        "id": "invite",
-        "text": {
-         "en": "Smile and invite the new student to join you",
-         "hi": "मुस्कुराकर नए विद्यार्थी को अपने साथ बुलाओ"
-        },
-        "next": "game",
-        "good": true,
-        "feedback": {
-         "en": "A kind welcome helps a new friend feel happy and safe.",
-         "hi": "प्यार से स्वागत करने पर नया दोस्त ख़ुश और सुरक्षित महसूस करता है।"
-        }
-       },
-       {
-        "id": "ignore",
-        "text": {
-         "en": "Ignore the student and carry on",
-         "hi": "उसे नज़रअंदाज़ करके अपनी बातों में लगे रहो"
-        },
-        "next": "game",
-        "good": false,
-        "feedback": {
-         "en": "The student stays lonely. A small hello would have made the day better.",
-         "hi": "विद्यार्थी अकेला ही रह जाता है। एक छोटा-सा नमस्ते दिन अच्छा कर देता।"
-        }
-       }
-      ]
+      "id": "stone-black",
+      "kind": "stone",
+      "colour": "black",
+      "temp": 44
      },
      {
-      "id": "game",
-      "text": {
-       "en": "After lunch, a classmate trips in the corridor. Books fall everywhere. Some children start laughing.",
-       "hi": "खाने के बाद गलियारे में एक सहपाठी फिसल जाता है। किताबें चारों ओर बिखर जाती हैं। कुछ बच्चे हँसने लगते हैं।"
-      },
-      "choices": [
-       {
-        "id": "help",
-        "text": {
-         "en": "Help pick up the books and ask if the friend is hurt",
-         "hi": "किताबें उठाने में मदद करो और पूछो कि चोट तो नहीं लगी"
-        },
-        "next": "end",
-        "good": true,
-        "feedback": {
-         "en": "Helping first is the right step. If the friend is hurt, call a teacher.",
-         "hi": "पहले मदद करना सही है। चोट लगी हो तो शिक्षक को बुलाओ।"
-        }
-       },
-       {
-        "id": "laugh",
-        "text": {
-         "en": "Join in the laughing",
-         "hi": "तुम भी हँसने लगो"
-        },
-        "next": "end",
-        "good": false,
-        "feedback": {
-         "en": "Laughing at someone who has fallen hurts their feelings. Help instead.",
-         "hi": "गिरे हुए पर हँसने से उसका दिल दुखता है। इसकी जगह मदद करो।"
-        }
-       }
-      ]
+      "id": "stone-white",
+      "kind": "stone",
+      "colour": "white",
+      "temp": 33
+     },
+     {
+      "id": "tin-black",
+      "kind": "tin",
+      "colour": "black",
+      "temp": 40
+     },
+     {
+      "id": "tin-white",
+      "kind": "tin",
+      "colour": "white",
+      "temp": 31
      }
     ]
    },
    "steps": [
     {
-     "kind": "do",
-     "target": "choice:lunch:invite",
-     "expect": "chose:invite",
-     "say": {
-      "en": "Read the story. What do you do when you see the new student?",
-      "hi": "कहानी पढ़ो। नए विद्यार्थी को देखकर तुम क्या करोगे?"
-     }
-    },
-    {
      "kind": "predict",
      "say": {
-      "en": "What helps a school become a happy place for everyone?",
-      "hi": "स्कूल को सबके लिए ख़ुशनुमा जगह क्या बनाता है?"
+      "en": "All four have been in the shade, so all four are at 28 degrees. Which one will read highest in the sun?",
+      "hi": "चारों छाया में थे, इसलिए चारों 28 डिग्री पर हैं। धूप में किसका पारा सबसे ऊपर जाएगा?"
      },
      "options": [
       {
-       "id": "kind",
-       "en": "Kindness and respect for each other",
-       "hi": "एक-दूसरे के प्रति दया और सम्मान"
+       "id": "black-stone",
+       "en": "the black stone slab",
+       "hi": "काली पत्थर की पटिया"
       },
       {
-       "id": "race",
-       "en": "Winning every game",
-       "hi": "हर खेल जीतना"
+       "id": "white-stone",
+       "en": "the white stone slab",
+       "hi": "सफ़ेद पत्थर की पटिया"
       },
       {
-       "id": "loud",
-       "en": "Shouting the loudest",
-       "hi": "सबसे ज़ोर से चिल्लाना"
+       "id": "white-tin",
+       "en": "the white tin of water",
+       "hi": "पानी की सफ़ेद टिन"
       }
      ],
-     "answer": "kind"
+     "answer": "black-stone"
     },
     {
      "kind": "do",
-     "target": "choice:game:help",
-     "expect": "ended:good",
+     "target": "surface:stone-black",
+     "expect": "warmed:stone-black",
      "say": {
-      "en": "Now choose what to do when your classmate falls.",
-      "hi": "अब चुनो कि सहपाठी के गिरने पर क्या करोगे।"
+      "en": "Put the black stone slab in the sun and wait until its thermometer stops rising.",
+      "hi": "काली पत्थर की पटिया धूप में रखो और उसका थर्मामीटर रुकने तक देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "surface:stone-white",
+     "expect": "warmed:stone-white",
+     "say": {
+      "en": "Now put the white stone slab in the same sun.",
+      "hi": "अब सफ़ेद पत्थर की पटिया उसी धूप में रखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "surface:tin-black",
+     "expect": "warmed:tin-black",
+     "say": {
+      "en": "Put the black tin of water in the sun as well.",
+      "hi": "पानी की काली टिन भी धूप में रखो।"
      }
     },
     {
      "kind": "explain",
      "say": {
-      "en": "A school is happy when people are safe and kind to each other. Welcoming a new child, helping someone who falls, and not laughing at others make everyone feel they belong. A green school is not only about trees and bins; it is also about caring for people.",
-      "hi": "स्कूल तब ख़ुशनुमा होता है जब लोग सुरक्षित हों और एक-दूसरे के प्रति दयालु हों। नए बच्चे का स्वागत करना, गिरे हुए की मदद करना और दूसरों पर न हँसना सबको अपनापन देता है। हरित विद्यालय सिर्फ़ पेड़ों और कूड़ेदानों की बात नहीं; वह लोगों की देखभाल की भी बात है।"
+      "en": "Black takes in more of the sun’s heat than white, so the black stone climbs to 44 degrees while the white one only reaches 33. Water warms more slowly than stone, so the black tin stops at 40. That is why a whitewashed roof or a light-coloured shirt keeps you cooler in the sun.",
+      "hi": "काला रंग सूरज की गर्मी सफ़ेद से ज़्यादा लेता है, इसलिए काली पटिया 44 डिग्री तक चढ़ती है और सफ़ेद सिर्फ़ 33 तक। पानी पत्थर से धीरे गर्म होता है, इसलिए काली टिन 40 पर रुक जाती है। इसीलिए सफ़ेदी किया छत या हल्के रंग की कमीज़ धूप में ठंडी रहती है।"
      }
     },
     {
@@ -1040,37 +726,73 @@
      "items": [
       {
        "q": {
-        "en": "What should you do when a classmate falls and gets hurt?",
-        "hi": "सहपाठी गिरकर घायल हो जाए तो तुम्हें क्या करना चाहिए?"
+        "en": "Two shirts lie in the sun. One is black and one is white. Which feels hotter to wear?",
+        "hi": "धूप में दो कमीज़ें रखी हैं, एक काली और एक सफ़ेद। पहनने पर कौन ज़्यादा गर्म लगेगी?"
        },
        "options": [
         {
-         "en": "Laugh",
-         "hi": "हँसना चाहिए"
+         "en": "The white shirt",
+         "hi": "सफ़ेद कमीज़"
         },
         {
-         "en": "Help and call a teacher",
-         "hi": "मदद करनी चाहिए और शिक्षक को बुलाना चाहिए"
+         "en": "The black shirt",
+         "hi": "काली कमीज़"
         },
         {
-         "en": "Run away",
-         "hi": "भाग जाना चाहिए"
+         "en": "Both the same",
+         "hi": "दोनों एक जैसी"
         }
        ],
        "answer": 1,
        "why": {
-        "en": "Helping and calling a teacher gets care quickly to your friend.",
-        "hi": "मदद करने और शिक्षक को बुलाने से दोस्त को जल्दी देखभाल मिलती है।"
+        "en": "Black takes in more heat from the sun, so the black shirt gets hotter than the white one.",
+        "hi": "काला सूरज की ज़्यादा गर्मी लेता है, इसलिए काली कमीज़ सफ़ेद से ज़्यादा गर्म होती है।"
        },
        "wrong": [
         {
-         "en": "Laughing hurts feelings and does not help.",
-         "hi": "हँसने से दिल दुखता है और मदद नहीं होती।"
+         "en": "White reflects most of the sunlight away, so it stays cooler.",
+         "hi": "सफ़ेद ज़्यादातर धूप लौटा देता है, इसलिए ठंडा रहता है।"
         },
         "",
         {
-         "en": "Running away leaves your friend alone when they need help.",
-         "hi": "भाग जाने से दोस्त अकेला रह जाता है जबकि उसे मदद चाहिए।"
+         "en": "Only if they were in shade; in the sun the colours make a difference.",
+         "hi": "छाया में ही बराबर होतीं; धूप में रंग फ़र्क करता है।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Why are many school roofs and village walls painted white?",
+        "hi": "कई स्कूलों की छतें और गाँव की दीवारें सफ़ेद क्यों पुती होती हैं?"
+       },
+       "options": [
+        {
+         "en": "Because white paint is the cheapest",
+         "hi": "क्योंकि सफ़ेद रंग सबसे सस्ता है"
+        },
+        {
+         "en": "Because white reflects the sun and keeps the rooms cooler",
+         "hi": "क्योंकि सफ़ेद धूप लौटा देता है और कमरे ठंडे रहते हैं"
+        },
+        {
+         "en": "Because it hides the dust",
+         "hi": "क्योंकि वह धूल छिपा देता है"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "A white surface sends much of the sun’s heat back, so the room under it stays cooler.",
+        "hi": "सफ़ेद सतह सूरज की बहुत गर्मी लौटा देती है, इसलिए उसके नीचे का कमरा ठंडा रहता है।"
+       },
+       "wrong": [
+        {
+         "en": "The cost is not the reason; the colour is chosen for coolness.",
+         "hi": "कीमत वजह नहीं है; रंग ठंडक के लिए चुना जाता है।"
+        },
+        "",
+        {
+         "en": "Dust shows more on white, so that is not why.",
+         "hi": "सफ़ेद पर धूल ज़्यादा दिखती है, इसलिए वह वजह नहीं।"
         }
        ]
       }
@@ -1079,8 +801,553 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Think of one thing you can do tomorrow to make your school happier. Tell it to your class.",
-      "hi": "सोचो कि कल तुम स्कूल को और ख़ुशनुमा बनाने के लिए एक काम क्या कर सकते हो। कक्षा को बताओ।"
+      "en": "Put the white tin in the sun too and compare all four readings. Which would you choose for a water tank on the roof?",
+      "hi": "सफ़ेद टिन भी धूप में रखो और चारों पाठों की तुलना करो। छत की पानी की टंकी के लिए तुम कौन-सा रंग चुनोगे?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch04-drip",
+   "topic": "4.5",
+   "template": "dripclock",
+   "title": {
+    "en": "The tap that will not shut",
+    "hi": "वह नल जो बंद नहीं होता"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "drips": true
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A tap drips one drop every second, all day. How much water does it lose in a day?",
+      "hi": "एक नल हर सेकंड एक बूँद टपकाता है, पूरे दिन। एक दिन में कितना पानी बर्बाद होगा?"
+     },
+     "options": [
+      {
+       "id": "glass",
+       "en": "About one glass",
+       "hi": "लगभग एक गिलास"
+      },
+      {
+       "id": "four",
+       "en": "About four litres",
+       "hi": "लगभग चार लीटर"
+      },
+      {
+       "id": "forty",
+       "en": "About forty litres",
+       "hi": "लगभग चालीस लीटर"
+      }
+     ],
+     "answer": "four"
+    },
+    {
+     "kind": "do",
+     "target": "tap",
+     "expect": "opened",
+     "say": {
+      "en": "Open the tap and let it drip into the glass.",
+      "hi": "नल खोलो और उसे गिलास में टपकने दो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "clock",
+     "expect": "minute:3",
+     "say": {
+      "en": "Run one minute on the clock and read the glass.",
+      "hi": "घड़ी पर एक मिनट चलाओ और गिलास पढ़ो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "day",
+     "expect": "day:4",
+     "say": {
+      "en": "Now tap the day card: a whole day of the same drip.",
+      "hi": "अब दिन का कार्ड छुओ: उसी टपकन का पूरा दिन।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tap",
+     "expect": "closed",
+     "say": {
+      "en": "Shut the tap, so that nothing more is lost.",
+      "hi": "नल बंद करो, ताकि और कुछ बर्बाद न हो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "Twenty drops make about 1 ml. One drop every second is 60 drops in a minute, so 3 ml. A day has 1440 minutes, so the same small drip loses 4.3 litres in a day. A tap that is shut tightly loses nothing at all.",
+      "hi": "बीस बूँदें मिलकर लगभग 1 ml होती हैं। हर सेकंड एक बूँद यानी एक मिनट में 60 बूँदें, इसलिए 3 ml। एक दिन में 1440 मिनट होते हैं, इसलिए वही छोटी टपकन एक दिन में 4.3 लीटर बहा देती है। कसकर बंद नल कुछ भी बर्बाद नहीं करता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The glass shows 3 ml after one minute. How many drops fell in that minute?",
+        "hi": "एक मिनट बाद गिलास में 3 ml है। उस मिनट में कितनी बूँदें गिरीं?"
+       },
+       "options": [
+        {
+         "en": "20 drops",
+         "hi": "20 बूँदें"
+        },
+        {
+         "en": "60 drops",
+         "hi": "60 बूँदें"
+        },
+        {
+         "en": "600 drops",
+         "hi": "600 बूँदें"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Twenty drops fill 1 ml, so 3 ml is three times twenty: 60 drops.",
+        "hi": "बीस बूँदें 1 ml भरती हैं, इसलिए 3 ml यानी तीन बार बीस: 60 बूँदें।"
+       },
+       "wrong": [
+        {
+         "en": "Twenty drops would fill only 1 ml, not 3.",
+         "hi": "बीस बूँदें सिर्फ़ 1 ml भरेंगी, 3 ml नहीं।"
+        },
+        "",
+        {
+         "en": "600 drops would be 30 ml, ten times too much.",
+         "hi": "600 बूँदें 30 ml होंगी, दस गुना ज़्यादा।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What is the best way to save the water a dripping tap wastes?",
+        "hi": "टपकते नल का पानी बचाने का सबसे अच्छा तरीका क्या है?"
+       },
+       "options": [
+        {
+         "en": "Keep a bucket under it and use the water",
+         "hi": "नीचे बाल्टी रखो और पानी काम में लो"
+        },
+        {
+         "en": "Mop the floor every hour",
+         "hi": "हर घंटे फ़र्श पोंछो"
+        },
+        {
+         "en": "Change the washer so the tap shuts tight",
+         "hi": "वॉशर बदलो ताकि नल कसकर बंद हो जाए"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "A bucket collects what drips but the loss goes on. A new washer stops the drip, so nothing is lost at all.",
+        "hi": "बाल्टी टपकता पानी जमा कर लेती है, पर बर्बादी चलती रहती है। नया वॉशर टपकन रोक देता है, इसलिए कुछ भी बर्बाद नहीं होता।"
+       },
+       "wrong": [
+        {
+         "en": "A bucket saves the water that drips, but the tap still drips all day.",
+         "hi": "बाल्टी टपकता पानी बचा लेती है, पर नल दिन भर टपकता रहता है।"
+        },
+        {
+         "en": "Mopping only wipes the floor; it does not stop the drip.",
+         "hi": "पोंछने से सिर्फ़ फ़र्श साफ़ होता है; टपकन नहीं रुकती।"
+        },
+        ""
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Open the tap again and let the glass fill to 3 ml, then shut it. Count how many taps in your school drip like this one.",
+      "hi": "नल फिर खोलो और गिलास को 3 ml तक भरने दो, फिर बंद करो। गिनो कि तुम्हारे स्कूल में कितने नल ऐसे टपकते हैं।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch04-greenbelt",
+   "topic": "4.6",
+   "template": "saplingbelt",
+   "title": {
+    "en": "Plant the bare strip",
+    "hi": "सूखी पट्टी पर पौधे लगाओ"
+   },
+   "minutes": 7,
+   "level": "core",
+   "config": {
+    "plants": [
+     {
+      "id": "neem",
+      "kind": "neem",
+      "marker": "stone"
+     },
+     {
+      "id": "peepal",
+      "kind": "peepal",
+      "marker": "brick"
+     },
+     {
+      "id": "bamboo",
+      "kind": "bamboo",
+      "marker": "rim"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "The strip along the boundary wall is bare and dry. What will it look like after a few years of planting and watering?",
+      "hi": "सीमा की दीवार के साथ की पट्टी सूखी और खाली है। कुछ साल पौधे लगाने और पानी देने के बाद वह कैसी दिखेगी?"
+     },
+     "options": [
+      {
+       "id": "bare",
+       "en": "Still bare, because plants cannot grow there",
+       "hi": "वैसी ही खाली, क्योंकि वहाँ पौधे नहीं उग सकते"
+      },
+      {
+       "id": "green",
+       "en": "A green belt with shade and birds",
+       "hi": "छाया और पक्षियों वाली हरी पट्टी"
+      },
+      {
+       "id": "sand",
+       "en": "Covered in sand",
+       "hi": "रेत से ढकी"
+      }
+     ],
+     "answer": "green"
+    },
+    {
+     "kind": "do",
+     "target": "sapling:neem",
+     "expect": "picked:neem",
+     "say": {
+      "en": "Lift the neem sapling out of its clay pot.",
+      "hi": "नीम का पौधा उसके गमले से उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "marker:stone",
+     "expect": "planted:neem",
+     "say": {
+      "en": "Plant it in the soil at the flat stone.",
+      "hi": "उसे मिट्टी में चपटे पत्थर के पास लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "sapling:peepal",
+     "expect": "picked:peepal",
+     "say": {
+      "en": "Now lift the peepal out of its plastic bag.",
+      "hi": "अब पीपल को थैली से उठाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "marker:brick",
+     "expect": "planted:peepal",
+     "say": {
+      "en": "Plant it at the half-buried brick.",
+      "hi": "उसे आधी दबी ईंट के पास लगाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "years",
+     "expect": "grown:1",
+     "say": {
+      "en": "Turn the year dial once.",
+      "hi": "साल का चक्र एक बार घुमाओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "years",
+     "expect": "grown:3",
+     "say": {
+      "en": "Turn it two more times. Three years have passed.",
+      "hi": "दो बार और घुमाओ। तीन साल बीत गए।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A sapling needs soil, water and light. Its roots hold the soil so the rain does not wash it away, and its leaves make shade. Year by year the bare strip becomes a green belt, and birds, bees and insects come to live in it. That is what the children of a village in Assam did when they planted trees on a sandbar, one sapling at a time.",
+      "hi": "पौधे को मिट्टी, पानी और रोशनी चाहिए। उसकी जड़ें मिट्टी को पकड़ती हैं ताकि बारिश उसे बहा न ले, और उसके पत्ते छाया बनाते हैं। साल-दर-साल सूखी पट्टी हरी पट्टी बन जाती है, और पक्षी, मधुमक्खियाँ और कीड़े वहाँ रहने आते हैं। असम के एक गाँव के बच्चों ने यही किया, जब उन्होंने रेती पर एक-एक पौधा लगाया।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Why does a green belt along the wall keep the school cooler?",
+        "hi": "दीवार के साथ हरी पट्टी स्कूल को ठंडा क्यों रखती है?"
+       },
+       "options": [
+        {
+         "en": "Its leaves make shade and give off water vapour",
+         "hi": "उसके पत्ते छाया बनाते हैं और भाप छोड़ते हैं"
+        },
+        {
+         "en": "It paints the wall a light colour",
+         "hi": "वह दीवार को हल्के रंग में रंग देती है"
+        },
+        {
+         "en": "It stops the school bell from ringing",
+         "hi": "वह स्कूल की घंटी बजने से रोकती है"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Leaves shade the ground and cool the air as they give off water, so the yard stays cooler.",
+        "hi": "पत्ते ज़मीन को छाया देते हैं और पानी की भाप छोड़कर हवा ठंडी करते हैं, इसलिए आँगन ठंडा रहता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Paint would be a colour on the wall; the plants themselves cool the air.",
+         "hi": "रंग तो दीवार पर पुता रंग है; हवा पौधे ठंडी करते हैं।"
+        },
+        {
+         "en": "Bells and plants have nothing to do with each other.",
+         "hi": "घंटी और पौधों का आपस में कोई संबंध नहीं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "What does a sapling need most in its first weeks after planting?",
+        "hi": "लगाने के बाद पहले हफ़्तों में पौधे को सबसे ज़्यादा क्या चाहिए?"
+       },
+       "options": [
+        {
+         "en": "Water, until its roots take hold",
+         "hi": "पानी, जब तक उसकी जड़ें जम न जाएँ"
+        },
+        {
+         "en": "Total darkness",
+         "hi": "पूरा अंधेरा"
+        },
+        {
+         "en": "A handful of salt",
+         "hi": "एक मुट्ठी नमक"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "New roots cannot reach deep water yet, so the sapling must be watered until it is settled.",
+        "hi": "नई जड़ें अभी गहरा पानी नहीं पा सकतीं, इसलिए जमने तक पौधे को पानी देना पड़ता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Plants need light to make food, so darkness would kill it.",
+         "hi": "पौधे रोशनी में खाना बनाते हैं, इसलिए अंधेरा उसे मार देगा।"
+        },
+        {
+         "en": "Salt in the soil takes water away from roots.",
+         "hi": "मिट्टी में नमक जड़ों से पानी खींच लेता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Plant the bamboo too, then turn the dial to five years and count the birds and the butterfly.",
+      "hi": "बाँस भी लगाओ, फिर चक्र पाँच साल तक घुमाओ और पक्षी तथा तितली गिनो।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c5-evs-eeev1-ch04-care",
+   "topic": "4.7",
+   "template": "schoolcare",
+   "title": {
+    "en": "A kind school day",
+    "hi": "स्कूल का एक अच्छा दिन"
+   },
+   "minutes": 6,
+   "level": "core",
+   "config": {
+    "scenes": [
+     {
+      "id": "spill",
+      "kind": "spill",
+      "tool": "mop"
+     },
+     {
+      "id": "alone",
+      "kind": "alone",
+      "tool": "tiffin"
+     },
+     {
+      "id": "hurt",
+      "kind": "hurt",
+      "tool": "aid"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "A child has fallen in the corridor and is holding a grazed knee. What helps first?",
+      "hi": "बरामदे में एक बच्चा गिर गया है और अपना छिला हुआ घुटना पकड़े है। सबसे पहले क्या मदद करेगा?"
+     },
+     "options": [
+      {
+       "id": "laugh",
+       "en": "Laughing at them",
+       "hi": "उस पर हँसना"
+      },
+      {
+       "id": "aid",
+       "en": "Helping them up and cleaning the graze",
+       "hi": "उसे उठाना और घुटना साफ़ करना"
+      },
+      {
+       "id": "away",
+       "en": "Walking away quickly",
+       "hi": "तेज़ी से चले जाना"
+      }
+     ],
+     "answer": "aid"
+    },
+    {
+     "kind": "do",
+     "target": "tool:aid",
+     "expect": "helped:hurt",
+     "say": {
+      "en": "Someone has grazed a knee. Tap what will help.",
+      "hi": "किसी के घुटने पर चोट लगी है। छुओ उस चीज़ को जो मदद करेगी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:mop",
+     "expect": "helped:spill",
+     "say": {
+      "en": "Water has spilled by the door. Tap what will make the floor safe.",
+      "hi": "दरवाज़े के पास पानी गिरा है। छुओ उस चीज़ को जो फ़र्श सुरक्षित करेगी।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "tool:tiffin",
+     "expect": "helped:alone",
+     "say": {
+      "en": "A child is sitting alone with a shut tiffin. Tap what will help.",
+      "hi": "एक बच्चा बंद टिफ़िन के साथ अकेला बैठा है। छुओ उस चीज़ को जो मदद करेगी।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A school feels good when small troubles are put right at once. Mop spilled water so nobody slips. Sit with a child who is alone and share what you have. Clean a graze and cover it. And when something is too big or someone is being hurt again and again, tell a teacher.",
+      "hi": "स्कूल तब अच्छा लगता है जब छोटी परेशानियाँ तुरंत ठीक हों। गिरा पानी पोंछो ताकि कोई फिसले नहीं। अकेले बच्चे के पास बैठो और जो है वह बाँटो। चोट साफ़ करके ढक दो। और जब बात बहुत बड़ी हो या कोई बार-बार चोट पहुँचा रहा हो, तो शिक्षक को बताओ।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "You see a puddle of water outside the classroom door. What is the safest thing to do?",
+        "hi": "कक्षा के दरवाज़े के बाहर पानी का गड्ढा है। सबसे सुरक्षित काम क्या है?"
+       },
+       "options": [
+        {
+         "en": "Jump over it and say nothing",
+         "hi": "उस पर कूद जाओ और कुछ मत कहो"
+        },
+        {
+         "en": "Mop it up or put something over it and tell the teacher",
+         "hi": "उसे पोंछो या उस पर कुछ रखो और शिक्षक को बताओ"
+        },
+        {
+         "en": "Run through it quickly",
+         "hi": "तेज़ी से उसके बीच से दौड़ जाओ"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Wet floor is slippery. Clearing it, or warning everyone and telling a teacher, keeps the next child from falling.",
+        "hi": "गीला फ़र्श फिसलन भरा होता है। उसे साफ़ करना, या सबको बताकर शिक्षक को बताना, अगले बच्चे को गिरने से बचाता है।"
+       },
+       "wrong": [
+        {
+         "en": "Someone after you may not see it and may fall.",
+         "hi": "तुम्हारे बाद आने वाला उसे देख न सके और गिर जाए।"
+        },
+        "",
+        {
+         "en": "Running through water is how children slip and fall.",
+         "hi": "पानी में दौड़ना वही है जिससे बच्चे फिसलकर गिरते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "A new child sits alone every day at lunch. What is the kind thing to do?",
+        "hi": "एक नया बच्चा रोज़ खाने के समय अकेला बैठता है। अच्छा काम क्या है?"
+       },
+       "options": [
+        {
+         "en": "Sit with them and share your lunch",
+         "hi": "उसके पास बैठो और अपना खाना बाँटो"
+        },
+        {
+         "en": "Point at them and laugh",
+         "hi": "उसकी ओर इशारा करके हँसो"
+        },
+        {
+         "en": "Wait for them to ask you first",
+         "hi": "पहले उसके पूछने का इंतज़ार करो"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Sitting with someone who is alone costs nothing and changes their whole day.",
+        "hi": "अकेले बैठे बच्चे के पास बैठना कुछ खर्च नहीं करता और उसका पूरा दिन बदल देता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Laughing at someone makes them feel worse, not better.",
+         "hi": "किसी पर हँसना उसे और बुरा महसूस कराता है।"
+        },
+        {
+         "en": "A child who feels left out may find it very hard to ask.",
+         "hi": "अकेला महसूस करता बच्चा पूछ ही न पाए, यह बहुत मुमकिन है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Start again and put the three troubles right in a different order. Say what you would do if the same thing happened in your class.",
+      "hi": "फिर से शुरू करो और तीनों परेशानियाँ किसी दूसरे क्रम में ठीक करो। बताओ कि अगर यही बात तुम्हारी कक्षा में हो तो तुम क्या करोगे।"
      }
     }
    ]

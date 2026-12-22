@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch10",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Symmetrical Designs",
+ "title": {"en": "Symmetrical Designs", "hi": "सममित आकृतियाँ"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm110.pdf",
  "topics": [
   {
    "n": "10.1",
-   "title": "Alphabet cutouts and lines of symmetry",
+   "title": {"en": "Alphabet cutouts and lines of symmetry", "hi": "अक्षर काटकर सममिति की रेखाएँ"},
    "labs": [
     "c05-mathematics-eemm1-ch10-fold-lines",
     "c05-mathematics-eemm1-ch10-letter-lines",
@@ -17,7 +17,7 @@
   },
   {
    "n": "10.2",
-   "title": "Rotational symmetry: the windmill firki and letters",
+   "title": {"en": "Rotational symmetry: the windmill firki and letters", "hi": "घूर्णन सममिति: फ़िरकी और अक्षर"},
    "labs": [
     "c05-mathematics-eemm1-ch10-turn-fits",
     "c05-mathematics-eemm1-ch10-half-turn-sort"
@@ -26,7 +26,7 @@
   },
   {
    "n": "10.3",
-   "title": "Making symmetric designs and a windmill firki",
+   "title": {"en": "Making symmetric designs and a windmill firki", "hi": "सममित आकृतियाँ और फ़िरकी बनाना"},
    "labs": [],
    "why_no_lab": "Folding, cutting and decorating real paper designs and making the firki is the hands-on activity itself."
   }
@@ -35,7 +35,7 @@
   {
    "id": "c05-mathematics-eemm1-ch10-fold-lines",
    "topic": "10.1",
-   "template": "shapes",
+   "template": "fold",
    "title": {
     "en": "Fold to find lines of symmetry",
     "hi": "मोड़कर सममिति रेखाएँ खोजो"
@@ -401,7 +401,7 @@
   {
    "id": "c05-mathematics-eemm1-ch10-cutout-steps",
    "topic": "10.1",
-   "template": "sequence",
+   "template": "lineup",
    "title": {
     "en": "Cut out a letter A",
     "hi": "अक्षर A काटो"
@@ -539,7 +539,7 @@
   {
    "id": "c05-mathematics-eemm1-ch10-turn-fits",
    "topic": "10.2",
-   "template": "shapes",
+   "template": "turn",
    "title": {
     "en": "How many times does it fit?",
     "hi": "यह कितनी बार बैठता है?"
@@ -547,8 +547,7 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "mode": "symmetry",
-    "task": "rotation"
+    "mode": "rotation"
    },
    "steps": [
     {
@@ -573,11 +572,11 @@
     },
     {
      "kind": "do",
-     "target": "slider:turn",
-     "expect": "symmetric",
+     "target": "turn",
+     "expect": "fit",
      "say": {
-      "en": "Move the Turn slider slowly. Stop when the square fits back on its outline.",
-      "hi": "घुमाओ स्लाइडर धीरे-धीरे चलाओ। जब वर्ग अपनी रूपरेखा पर फिर बैठ जाए तो रुक जाओ।"
+      "en": "Tap the brass turn key to turn the square in 30 degree steps. Stop when it lands back on its outline.",
+      "hi": "पीतल की घुमाओ कुंजी से वर्ग को 30 अंश के कदमों में घुमाओ। जब वह अपनी रूपरेखा पर फिर बैठ जाए तो रुक जाओ।"
      }
     },
     {

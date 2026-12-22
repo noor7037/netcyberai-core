@@ -1,303 +1,474 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.x02",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "पेड़ का जादू",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
+ "chapter_key": "u.c05.hindi.ehve1.x02",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "पेड़ का जादू",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "What a tree gives by itself",
+    "hi": "पेड़ ख़ुद से क्या-क्या देता है"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x02-ped"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "Think and talk: what can we do for trees",
+    "hi": "सोचो और बोलो: पेड़ों के लिए हम क्या कर सकते हैं"
+   },
+   "labs": [],
+   "why_no_lab": "A talking-and-doing topic: the class decides who waters the sapling and how it is guarded, and does it in the yard."
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "Say it in your own words",
+    "hi": "अपने शब्दों में कहो"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x02-vakya"
+   ],
+   "why_no_lab": null
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-x02-ped",
+   "topic": "1",
+   "template": "ped",
+   "title": {
+    "en": "Grow the tree, see the gifts",
+    "hi": "पेड़ उगाओ, तोहफ़े देखो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "title": {
+     "en": "Grow a tree",
+     "hi": "पेड़ उगाओ"
+    },
+    "stages": [
+     {
+      "gift": {
+       "en": "a sapling with two leaves",
+       "hi": "दो पत्तों वाला पौधा"
+      },
+      "note": {
+       "en": "The seed has split and a soft stem is up.",
+       "hi": "बीज फट गया और नरम तना ऊपर आ गया।"
+      }
+     },
+     {
+      "gift": {
+       "en": "shade on the ground",
+       "hi": "ज़मीन पर छाया"
+      },
+      "note": {
+       "en": "Leaves now stop the sun, so the ground is cool.",
+       "hi": "पत्तियाँ अब सूरज रोकती हैं, इसलिए ज़मीन ठंडी है।"
+      }
+     },
+     {
+      "gift": {
+       "en": "fruit and birds",
+       "hi": "फल और पक्षी"
+      },
+      "note": {
+       "en": "Fruit feeds and branches hold nests.",
+       "hi": "फल खिलाते हैं और डालियाँ घोंसले थामती हैं।"
+      }
+     }
+    ]
+   },
+   "steps": [
     {
-      "n": "1",
-      "title": "What a tree brings by itself",
-      "labs": [
-        "c05-hindi-ehve1-x02-tree"
-      ],
-      "why_no_lab": null
+     "kind": "do",
+     "target": "water",
+     "expect": "grown:1",
+     "say": {
+      "en": "Press Water it and watch the first stage.",
+      "hi": "पानी दो दबाओ और पहला चरण देखो।"
+     }
     },
     {
-      "n": "2",
-      "title": "Think and talk: what can we do for trees",
-      "labs": [],
-      "why_no_lab": "This is a talking-and-doing task for class and home; a photo scene and the reader give it better than a game."
-    }
-  ],
-  "labs": [
+     "kind": "predict",
+     "say": {
+      "en": "What will the tree give after the sapling stage?",
+      "hi": "पौधे के चरण के बाद पेड़ क्या देगा?"
+     },
+     "options": [
+      {
+       "id": "shade",
+       "en": "Shade, from the leaves",
+       "hi": "छाया, पत्तियों से"
+      },
+      {
+       "id": "fruit",
+       "en": "Fruit at once",
+       "hi": "तुरंत फल"
+      },
+      {
+       "id": "nothing",
+       "en": "Nothing more",
+       "hi": "और कुछ नहीं"
+      }
+     ],
+     "answer": "shade"
+    },
     {
-      "id": "c05-hindi-ehve1-x02-tree",
-      "topic": "1",
-      "template": "sort",
-      "title": {
-        "en": "What the tree brings",
-        "hi": "पेड़ क्या-क्या बुला लाता है"
-      },
-      "minutes": 4,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "tree",
-            "label": {
-              "en": "Comes with a tree",
-              "hi": "पेड़ के साथ आते हैं"
-            }
-          },
-          {
-            "id": "bought",
-            "label": {
-              "en": "We must get or make",
-              "hi": "हमें लाना या बनाना पड़ता है"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "squirrel",
-            "text": {
-              "en": "Squirrel",
-              "hi": "गिलहरी"
-            },
-            "bin": "tree",
-            "why": {
-              "en": "A squirrel makes its home and finds food on a tree, so it comes by itself.",
-              "hi": "गिलहरी पेड़ पर घर और भोजन पाती है, इसलिए अपने आप आ जाती है।"
-            }
-          },
-          {
-            "id": "bird",
-            "text": {
-              "en": "Birds",
-              "hi": "चिड़ियाँ"
-            },
-            "bin": "tree",
-            "why": {
-              "en": "Birds build nests on a tree; nobody has to bring them.",
-              "hi": "चिड़ियाँ पेड़ पर घोंसला बनाती हैं; उन्हें कोई लाता नहीं।"
-            }
-          },
-          {
-            "id": "shade",
-            "text": {
-              "en": "Cool shade",
-              "hi": "ठंडी छाया"
-            },
-            "bin": "tree",
-            "why": {
-              "en": "When the sun is bright, the tree's leaves make shade underneath.",
-              "hi": "धूप तेज़ हो तो पेड़ की पत्तियों से नीचे छाया बन जाती है।"
-            }
-          },
-          {
-            "id": "butterfly",
-            "text": {
-              "en": "Butterflies",
-              "hi": "तितलियाँ"
-            },
-            "bin": "tree",
-            "why": {
-              "en": "Butterflies visit the flowers and leaves of trees and plants.",
-              "hi": "तितलियाँ पेड़-पौधों के फूलों और पत्तों पर आती हैं।"
-            }
-          },
-          {
-            "id": "toy",
-            "text": {
-              "en": "Toy car",
-              "hi": "खिलौना कार"
-            },
-            "bin": "bought",
-            "why": {
-              "en": "A toy car is made in a factory and bought from a shop.",
-              "hi": "खिलौना कार कारखाने में बनती है और दुकान से आती है।"
-            }
-          },
-          {
-            "id": "bag",
-            "text": {
-              "en": "School bag",
-              "hi": "स्कूल का बस्ता"
-            },
-            "bin": "bought",
-            "why": {
-              "en": "A bag is stitched by people; a tree does not bring it.",
-              "hi": "बस्ता लोग सिलते हैं; पेड़ उसे नहीं लाता।"
-            }
-          },
-          {
-            "id": "cycle",
-            "text": {
-              "en": "Bicycle",
-              "hi": "साइकिल"
-            },
-            "bin": "bought",
-            "why": {
-              "en": "A bicycle has to be built and bought.",
-              "hi": "साइकिल बनानी और खरीदनी पड़ती है।"
-            }
-          },
-          {
-            "id": "clock",
-            "text": {
-              "en": "Wall clock",
-              "hi": "दीवार घड़ी"
-            },
-            "bin": "bought",
-            "why": {
-              "en": "A clock is made by people and bought from a shop.",
-              "hi": "घड़ी लोग बनाते हैं और दुकान से लेते हैं।"
-            }
-          }
-        ]
-      },
-      "steps": [
+     "kind": "do",
+     "target": "water",
+     "expect": "grown:2",
+     "say": {
+      "en": "Water it again and look at the ground.",
+      "hi": "फिर पानी दो और ज़मीन को देखो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "water",
+     "expect": "done",
+     "say": {
+      "en": "Water it once more and let the tree finish growing.",
+      "hi": "एक बार और पानी दो और पेड़ को पूरा बढ़ने दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The gifts arrive in an order: first a soft stem, then leaves that make shade, then fruit, and with the fruit the birds come. A tree gives more as it grows older, and none of it has to be asked for.",
+      "hi": "तोहफ़े क्रम से आते हैं: पहले नरम तना, फिर पत्तियाँ जो छाया बनाती हैं, फिर फल, और फल के साथ पक्षी। पेड़ जितना पुराना होता है उतना ज़्यादा देता है, और कुछ भी माँगना नहीं पड़ता।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which gift comes first?",
+        "hi": "सबसे पहला तोहफ़ा कौन-सा है?"
+       },
+       "options": [
         {
-          "kind": "do",
-          "target": "card:squirrel",
-          "expect": "placed:squirrel",
-          "say": {
-            "en": "Tap the squirrel card, then tap the group where it belongs.",
-            "hi": "गिलहरी के कार्ड पर टैप करो, फिर उस समूह पर टैप करो जहाँ वह रहती है।"
-          }
+         "en": "A sapling with leaves",
+         "hi": "पत्तों वाला पौधा"
         },
         {
-          "kind": "predict",
-          "say": {
-            "en": "Which of these will come to a tree without anyone bringing it?",
-            "hi": "इनमें से कौन बिना किसी के लाए पेड़ के पास आ जाएगा?"
-          },
-          "options": [
-            {
-              "id": "bird",
-              "en": "चिड़िया",
-              "hi": "चिड़िया"
-            },
-            {
-              "id": "toy",
-              "en": "खिलौना कार",
-              "hi": "खिलौना कार"
-            },
-            {
-              "id": "clock",
-              "en": "घड़ी",
-              "hi": "घड़ी"
-            }
-          ],
-          "answer": "bird"
+         "en": "Fruit",
+         "hi": "फल"
         },
         {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Sort all the cards, then press Check.",
-            "hi": "सारे कार्ड छाँटो, फिर जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The aunt in the piece says she never bought a squirrel; the squirrel came because of the tree. Where there is a tree, there is food, a home and shade, so living things arrive by themselves. That is the 'magic' of a tree.",
-            "hi": "पाठ में बुआ कहती हैं कि उन्होंने गिलहरी खरीदी नहीं, वह पेड़ के कारण आई। जहाँ पेड़ है, वहाँ भोजन, घर और छाया मिलते हैं, इसलिए जीव अपने आप आ जाते हैं। यही पेड़ का जादू है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Why did the squirrel come to Bua's house?",
-                "hi": "गिलहरी बुआ के घर क्यों आई?"
-              },
-              "options": [
-                {
-                  "en": "Because there was a tree",
-                  "hi": "क्योंकि वहाँ पेड़ था"
-                },
-                {
-                  "en": "Because Bua bought it",
-                  "hi": "क्योंकि बुआ ने उसे खरीदा था"
-                },
-                {
-                  "en": "Because it was a holiday",
-                  "hi": "क्योंकि छुट्टी का दिन था"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "A tree gives a squirrel food and a home, so it came on its own.",
-                "hi": "पेड़ गिलहरी को भोजन और घर देता है, इसलिए वह अपने आप आई।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Bua said she did not buy it; it came by itself.",
-                  "hi": "बुआ ने कहा कि उन्होंने उसे खरीदा नहीं, वह अपने आप आई।"
-                },
-                {
-                  "en": "A holiday does not call a squirrel; a tree does.",
-                  "hi": "छुट्टी से गिलहरी नहीं आती; पेड़ से आती है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Name three living things you have seen near one tree in your lane or school.",
-            "hi": "अपनी गली या स्कूल के किसी एक पेड़ के पास रहने वाले तीन जीवों के नाम सोचो।"
-          }
+         "en": "Nests",
+         "hi": "घोंसले"
         }
-      ]
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The plant has to grow before it can give anything.",
+        "hi": "देने से पहले पौधे को बढ़ना होता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Fruit comes when the tree is older.",
+         "hi": "फल तब आता है जब पेड़ पुराना हो।"
+        },
+        {
+         "en": "Birds come with the fruit stage.",
+         "hi": "पक्षी फल के चरण के साथ आते हैं।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "Who else gets a gift from the tree?",
+        "hi": "पेड़ से हमारे अलावा किसे तोहफ़ा मिलता है?"
+       },
+       "options": [
+        {
+         "en": "Birds, who nest in it",
+         "hi": "पक्षी, जो उसमें घोंसले बनाते हैं"
+        },
+        {
+         "en": "Only people",
+         "hi": "सिर्फ़ लोग"
+        },
+        {
+         "en": "Nobody else",
+         "hi": "कोई और नहीं"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Branches hold nests, so birds get a home.",
+        "hi": "डालियाँ घोंसले थामती हैं, इसलिए पक्षियों को घर मिलता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Birds and insects use the tree too.",
+         "hi": "पक्षी और कीड़े भी पेड़ का इस्तेमाल करते हैं।"
+        },
+        {
+         "en": "The tree gives to many living things.",
+         "hi": "पेड़ बहुत जीवों को देता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Water it again from the start and say the gifts aloud in order.",
+      "hi": "शुरू से फिर पानी दो और तोहफ़े क्रम से ज़ोर से बोलो।"
+     }
     }
-  ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens the piece: a tree in a village aunt's yard",
-      "shows": "A large neem or mango tree in a courtyard, a squirrel on the trunk and sparrows on a branch",
-      "view": "Wide 16:9 from the courtyard gate",
-      "right": "Real Indian tree, squirrel with three stripes (Indian palm squirrel)",
-      "avoid": "Cartoon animals"
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-x02-vakya",
+   "topic": "3",
+   "template": "vakya",
+   "title": {
+    "en": "Build the sentence about the tree",
+    "hi": "पेड़ वाला वाक्य बनाओ"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "words": [
+     "पेड़",
+     "हमें",
+     "छाया",
+     "देता",
+     "है"
+    ],
+    "answer": "पेड़ हमें छाया देता है",
+    "rule": {
+     "en": "Who first, then for whom, then what, then the doing word.",
+     "hi": "पहले कौन, फिर किसके लिए, फिर क्या, फिर काम का शब्द।"
     },
-    {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort cards: squirrel",
-      "shows": "An Indian palm squirrel sitting upright",
-      "view": "Side view cut-out, soft light",
-      "right": "Three pale stripes along the back",
-      "avoid": "Pet-shop cage"
-    },
-    {
-      "n": 3,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort cards: sparrow",
-      "shows": "A house sparrow perched",
-      "view": "Side view cut-out",
-      "right": "Brown, grey cap, black bib on male"
-    },
-    {
-      "n": 4,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Reader: shade under a tree",
-      "shows": "Children's slippers and a ball resting in the cool shade of a tree on a sunny lane",
-      "view": "Low angle, bright sun beyond the shade",
-      "right": "Sharp edge between sun and shade, no faces",
-      "avoid": "Identifiable children"
-    },
-    {
-      "n": 5,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort cards: toy car, bag, clock",
-      "shows": "Three plain everyday objects on a transparent background",
-      "view": "Front view cut-outs, same light",
-      "right": "Plain items, no brand names",
-      "avoid": "Logos"
+    "note": {
+     "en": "Read the line aloud after each word you place.",
+     "hi": "हर शब्द रखने के बाद लाइन ज़ोर से पढ़ो।"
     }
-  ]
+   },
+   "steps": [
+    {
+     "kind": "do",
+     "target": "word:0",
+     "expect": "placed:0",
+     "say": {
+      "en": "Tap पेड़ first, because the tree is the one giving.",
+      "hi": "पहले पेड़ छुओ, क्योंकि देने वाला पेड़ है।"
+     }
+    },
+    {
+     "kind": "predict",
+     "say": {
+      "en": "Which word should come right after पेड़?",
+      "hi": "पेड़ के ठीक बाद कौन-सा शब्द आएगा?"
+     },
+     "options": [
+      {
+       "id": "हमें",
+       "en": "हमें, because it tells for whom",
+       "hi": "हमें, क्योंकि यह बताता है किसके लिए"
+      },
+      {
+       "id": "है",
+       "en": "है, the helping word",
+       "hi": "है, सहायक शब्द"
+      }
+     ],
+     "answer": "हमें"
+    },
+    {
+     "kind": "do",
+     "target": "word:1",
+     "expect": "placed:1",
+     "say": {
+      "en": "Tap हमें.",
+      "hi": "हमें छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:2",
+     "expect": "placed:2",
+     "say": {
+      "en": "Tap छाया.",
+      "hi": "छाया छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:3",
+     "expect": "placed:3",
+     "say": {
+      "en": "Tap देता.",
+      "hi": "देता छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "word:4",
+     "expect": "complete",
+     "say": {
+      "en": "Tap है and let the line be read.",
+      "hi": "है छुओ और लाइन पढ़ी जाने दो।"
+     }
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The sentence reads पेड़ हमें छाया देता है: who, for whom, what, then the doing word at the end. Change the order and the listener loses the thread, even though every word is correct.",
+      "hi": "वाक्य पढ़ा जाता है पेड़ हमें छाया देता है: कौन, किसके लिए, क्या, फिर आख़िर में काम का शब्द। क्रम बदलो तो सुनने वाला भ्रम में पड़ता है, चाहे हर शब्द सही हो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which word comes last in a Hindi sentence like this?",
+        "hi": "ऐसे हिंदी वाक्य में सबसे आख़िर में कौन-सा शब्द आता है?"
+       },
+       "options": [
+        {
+         "en": "है",
+         "hi": "है"
+        },
+        {
+         "en": "पेड़",
+         "hi": "पेड़"
+        },
+        {
+         "en": "छाया",
+         "hi": "छाया"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The helping word closes the sentence.",
+        "hi": "सहायक शब्द वाक्य बंद करता है।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "पेड़ is the doer, so it comes first.",
+         "hi": "पेड़ करने वाला है, इसलिए पहले आता है।"
+        },
+        {
+         "en": "छाया is what is given, so it comes before the doing word.",
+         "hi": "छाया दी जाने वाली चीज़ है, इसलिए काम के शब्द से पहले।"
+        }
+       ]
+      },
+      {
+       "q": {
+        "en": "If you put छाया first, what happens?",
+        "hi": "अगर छाया पहले रखो तो क्या होगा?"
+       },
+       "options": [
+        {
+         "en": "The listener cannot tell who gives it",
+         "hi": "सुनने वाला नहीं समझ पाएगा कि देता कौन है"
+        },
+        {
+         "en": "Nothing changes",
+         "hi": "कुछ नहीं बदलेगा"
+        },
+        {
+         "en": "It becomes a question",
+         "hi": "वह सवाल बन जाएगा"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The doer has to come before the giving.",
+        "hi": "करने वाला देने से पहले आना चाहिए।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Order carries meaning, so something does change.",
+         "hi": "क्रम अर्थ रखता है, इसलिए कुछ बदलता है।"
+        },
+        {
+         "en": "No question mark is added, so it is not a question.",
+         "hi": "कोई प्रश्न चिह्न नहीं जुड़ता, इसलिए सवाल नहीं बनता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Build a second sentence of your own about a tree, in the same order.",
+      "hi": "पेड़ के बारे में अपना दूसरा वाक्य इसी क्रम में बनाओ।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens the piece: a tree in a village aunt's yard",
+   "shows": "A large neem or mango tree in a courtyard, a squirrel on the trunk and sparrows on a branch",
+   "view": "Wide 16:9 from the courtyard gate",
+   "right": "Real Indian tree, squirrel with three stripes (Indian palm squirrel)",
+   "avoid": "Cartoon animals"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sort cards: squirrel",
+   "shows": "An Indian palm squirrel sitting upright",
+   "view": "Side view cut-out, soft light",
+   "right": "Three pale stripes along the back",
+   "avoid": "Pet-shop cage"
+  },
+  {
+   "n": 3,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sort cards: sparrow",
+   "shows": "A house sparrow perched",
+   "view": "Side view cut-out",
+   "right": "Brown, grey cap, black bib on male"
+  },
+  {
+   "n": 4,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Reader: shade under a tree",
+   "shows": "Children's slippers and a ball resting in the cool shade of a tree on a sunny lane",
+   "view": "Low angle, bright sun beyond the shade",
+   "right": "Sharp edge between sun and shade, no faces",
+   "avoid": "Identifiable children"
+  },
+  {
+   "n": 5,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sort cards: toy car, bag, clock",
+   "shows": "Three plain everyday objects on a transparent background",
+   "view": "Front view cut-outs, same light",
+   "right": "Plain items, no brand names",
+   "avoid": "Logos"
+  }
+ ]
 }

@@ -95,7 +95,10 @@
 
   // ---------------------------------------------------------------- CSS
   const CSS = `
-.fk { --fk-a: var(--grape); --fk-b: #C2410C; display: flex; flex-direction: column; gap: 14px; color: var(--ink); font-family: var(--font-body); min-width: 0; }
+.fk { display: block; height: 100%; min-height: 0; color: var(--ink); font-family: var(--font-body); min-width: 0; }
+.fk-scene { display: block; width: 100%; height: 100%; }
+.fk-scene .fk-nl-lab { font-size: 12px; font-weight: 800; }
+.fk-scene .fk-mk text { font-size: 12px; font-weight: 800; stroke-width: 4px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fk { --fk-b: #FFA05C; } }
 :root[data-theme="dark"] .fk { --fk-b: #FFA05C; }
 .fk-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
@@ -195,12 +198,13 @@
     const kOf = (b) => b.sh.size;
     const val = (b) => [kOf(b), b.n];
     let wasEqual = false;
+    let resizeT = 0;
     let destroyed = false;
     const nameT = api.t(o.name);
 
-    root.innerHTML = `<div class="fk"><div class="fk-bars">${bars.map((b, i) => `<div class="fk-card" data-bar="${i}"></div>`).join('')}</div>${op ? '<div class="fk-panel" data-panel></div>' : ''}</div>`;
-    const cards = bars.map((b, i) => root.querySelector(`[data-bar="${i}"]`));
-    const panelEl = root.querySelector('[data-panel]');
+    root.innerHTML = `<div class="fk"><svg class="fk-scene" preserveAspectRatio="xMidYMid meet" role="group" aria-label="${esc(nameT)}"></svg></div>`;
+    const scene = root.querySelector('.fk-scene');
+    let panelEl = null;
 
     // ---- text helpers
     const frT = (k, n) => `${k}/${n}`;
@@ -219,8 +223,8 @@
     const rng = (seed) => { let s = seed * 9301 + 49297; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; };
     const CX = 200, CY = 150;
 
-    function tableBg(w, h) {
-      return `<defs><pattern id="${uid}-chk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FFF6E6"/><rect width="20" height="40" fill="#FFE2C2" opacity=".55"/><rect width="40" height="20" fill="#FFD3A3" opacity=".35"/></pattern></defs><rect width="${w}" height="${h}" rx="22" fill="url(#${uid}-chk)"/>`;
+    function tableBg() {
+      return '';
     }
     function roti(i, b) {
       const n = b.n, span = (2 * Math.PI) / n, R = 128;
@@ -276,11 +280,11 @@
       if (n >= 8) for (let r = 2; r <= n; r++) if (n % r === 0) { rows = r; break; }
       return { rows, cols: n / rows };
     }
-    function bar(i, b) {
+    function bar(i, b, boxH) {
       const n = b.n, { rows, cols } = barGrid(n);
-      const X0 = 22, Y0 = 20, W = 556, H = 160, gap = 5;
+      const X0 = 22, Y0 = 20, W = 556, H = Math.max(120, (boxH || 200) - 40), gap = 5;
       const cw = W / cols, ch = H / rows;
-      let out = `${tableBg(600, 200)}<defs><linearGradient id="${uid}-ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4528"/><stop offset="1" stop-color="#4B2614"/></linearGradient></defs>`;
+      let out = `${tableBg()}<defs><linearGradient id="${uid}-ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4528"/><stop offset="1" stop-color="#4B2614"/></linearGradient></defs>`;
       out += `<rect x="${X0 - 8}" y="${Y0 - 8}" width="${W + 16}" height="${H + 16}" rx="16" fill="#2E170B"/>`;
       out += '<g class="fk-pieces"' + (b.lock ? '' : ` data-key="piece:${i}"`) + '>';
       for (let p = 0; p < n; p++) {
@@ -320,44 +324,114 @@
     const VIEW = { roti: '0 0 400 300', pizza: '0 0 400 300', jar: '0 0 400 300', bar: '0 0 600 200' };
 
     // ---- number line under each bar
-    const NX0 = 36, NX1 = 524, NY = 50;
+    const NX0 = 26, NX1 = 344, NY = 0;
     function numberLine(b) {
-      const ticks = Array.from({ length: b.n + 1 }, (_, j) => { const x = NX0 + ((NX1 - NX0) * j) / b.n; return `<line class="fk-nl-tick" x1="${f2(x)}" x2="${f2(x)}" y1="${NY - 11}" y2="${NY + 11}"/>`; }).join('');
-      return `<rect class="fk-nl-track" x="${NX0}" y="${NY - 4}" width="${NX1 - NX0}" height="8" rx="4"/><rect class="fk-nl-fill" data-nlfill x="${NX0}" y="${NY - 4}" width="${NX1 - NX0}" height="8" rx="4" style="transform:scaleX(0)"/>${ticks}
-        <text class="fk-nl-lab" x="${NX0}" y="${NY + 40}" text-anchor="middle">0</text><text class="fk-nl-lab" x="${NX1}" y="${NY + 40}" text-anchor="middle">1</text>
-        <g class="fk-mk" data-mk style="transform:translate(${NX0}px,${NY}px)"><circle r="12"/><text data-mkt y="-22" text-anchor="middle">0</text></g>`;
+      const ticks = Array.from({ length: b.n + 1 }, (_, j) => { const x = NX0 + ((NX1 - NX0) * j) / b.n; return `<line class="fk-nl-tick" x1="${f2(x)}" x2="${f2(x)}" y1="-8" y2="8" stroke-width="1.8"/>`; }).join('');
+      return `<rect class="fk-nl-track" x="${NX0}" y="-4" width="${NX1 - NX0}" height="8" rx="4"/><rect class="fk-nl-fill" data-nlfill x="${NX0}" y="-4" width="${NX1 - NX0}" height="8" rx="4" style="transform:scaleX(0)"/>${ticks}
+        <text class="fk-nl-lab" x="${NX0}" y="26" font-size="12" text-anchor="middle">0</text><text class="fk-nl-lab" x="${NX1}" y="26" font-size="12" text-anchor="middle">1</text>
+        <g class="fk-mk" data-mk style="transform:translate(${NX0}px,${NY}px)"><circle r="8"/><text data-mkt y="-13" font-size="12" text-anchor="middle">0</text></g>`;
     }
 
-    // ---- build one card
-    function renderCard(i, fresh) {
-      const b = bars[i], el = cards[i];
-      const active = document.activeElement;
-      const had = active && el.contains(active) && active.dataset ? active.dataset.cut || (active.dataset.refine && 'r' + active.dataset.refine) : null;
-      const head = b.lock
-        ? `<span class="fk-pill">${esc(tt('Fixed', 'तय'))}</span>`
-        : `<div class="fk-step" data-key="cut:${i}" role="group" aria-label="${esc(tt('Number of equal parts', 'बराबर भागों की संख्या'))}"><button type="button" data-cut="-1" aria-label="${esc(tt('Fewer parts', 'कम भाग'))}">−</button><output>${b.n}</output><button type="button" data-cut="1" aria-label="${esc(tt('More parts', 'ज़्यादा भाग'))}">+</button></div>`;
-      const refine = op === 'equivalent' && !b.lock
-        ? `<div class="fk-ref" data-key="refine:${i}" role="group" aria-label="${esc(tt('Change the number of parts, keeping the same amount', 'भागों की संख्या बदलो, मात्रा वही रखो'))}"><span>${esc(tt('Same amount:', 'वही मात्रा:'))}</span><button type="button" data-refine="2" aria-label="${esc(tt('Cut every part into 2', 'हर भाग को 2 भागों में काटो'))}">×2</button><button type="button" data-refine="3" aria-label="${esc(tt('Cut every part into 3', 'हर भाग को 3 भागों में काटो'))}">×3</button><button type="button" data-refine="join" aria-label="${esc(tt('Join parts together', 'भागों को जोड़ो'))}">${esc(tt('Join', 'जोड़ो'))}</button></div>`
-        : '';
-      el.innerHTML = `<div class="fk-head"><div class="fk-big" aria-hidden="true"><span class="fk-num"></span><span class="fk-den"></span></div><div class="fk-say" aria-live="polite"></div>${head}</div><div class="fk-chips"></div>${refine}
-        <svg class="fk-svg fk-${cfg.object}${fresh ? ' fk-new' : ''}" viewBox="${VIEW[cfg.object]}" role="group" aria-label="${esc(nameT)}">${DRAW[cfg.object](i, b)}</svg>
-        <svg class="fk-nl" viewBox="0 0 560 96" role="img" aria-label="${esc(tt('Number line from 0 to 1', '0 से 1 तक की संख्या रेखा'))}">${numberLine(b)}</svg>`;
-      paint(i);
-      if (had) { const again = el.querySelector(had.startsWith('r') ? `[data-refine="${had.slice(1)}"]` : `[data-cut="${had}"]`); if (again && !again.disabled) again.focus(); }
+    // ---- the scene: one drawn window, every control a drawn object inside it
+    const NAT = { roti: [400, 300], pizza: [400, 300], jar: [400, 300], bar: [600, 200] };
+    const WOOD = `<defs><linearGradient id="${uid}-wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC48F"/><stop offset="1" stop-color="#C08A4E"/></linearGradient></defs>`;
+    function woodBlock(x, y, w, h, label, attrs, fs) {
+      return `<g ${attrs}><rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" rx="7" fill="url(#${uid}-wd)" stroke="#8A5A2B" stroke-width="1.6"/>
+        <rect x="${f2(x + 2)}" y="${f2(y + 2)}" width="${f2(w - 4)}" height="${f2(h - 4)}" rx="6" fill="none" stroke="#F6E3C6" stroke-width="1" opacity=".6"/>
+        <text x="${f2(x + w / 2)}" y="${f2(y + h / 2 + (fs || 15) * 0.36)}" font-size="${fs || 15}" font-weight="800" text-anchor="middle" fill="#3B2412">${label}</text></g>`;
+    }
+    function sceneH() {
+      const w = scene.clientWidth || 0, h = scene.clientHeight || 0;
+      if (w > 40 && h > 40) return Math.round(370 * (h / w));
+      const rw = root.clientWidth || 0, rh = root.clientHeight || 0;
+      return rw > 40 && rh > 40 ? Math.round(370 * (rh / rw)) : 460;
+    }
+    function render() {
+      const H = sceneH(), nb = bars.length;
+      const PH = op ? 84 : 0;
+      const ctrlH = 42, rulerH = 26, capH = 14, gapB = 8;
+      // The art takes the height it is given, capped by the scene width, so the stack never carries an empty stripe.
+      // A chocolate bar is drawn in a box as tall as the room it has, so one wide bar still fills a portrait window.
+      const chrome = capH + rulerH + ctrlH + 14;
+      const avail = Math.max(60, (H - 46 - PH - nb * chrome) / nb);
+      const nw = NAT[cfg.object][0], nh = NAT[cfg.object][1];
+      const isBar = cfg.object === 'bar';
+      const artH = Math.max(56, Math.min(avail, (354 * nh) / nw));
+      const artW = Math.min(354, (artH * nw) / nh);
+      const usedH = avail * nb + nb * chrome + PH;
+      const top = 46 + Math.max(2, (H - 46 - usedH) / 2);
+      let out = `<defs><linearGradient id="${uid}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF3"/><stop offset="1" stop-color="#F3EFE6"/></linearGradient></defs>${WOOD}`;
+      out += `<rect x="0" y="0" width="370" height="${H}" fill="url(#${uid}-bg)"/>`;
+      out += `<rect x="8" y="6" width="354" height="32" rx="8" fill="#FFF6E6" stroke="#E3D3B4" stroke-width="1.4"/>`;
+      out += `<text x="20" y="28" font-size="14" font-weight="800" fill="#6B4A22">${esc(api.t(o.name))}</text>`;
+      out += `<text data-num x="330" y="21" font-size="13" font-weight="800" text-anchor="end" fill="#7C3AED">0</text><line x1="306" x2="338" y1="24" y2="24" stroke="#7C3AED" stroke-width="2"/><text data-den x="330" y="37" font-size="13" font-weight="800" text-anchor="end" fill="#7C3AED">1</text>`;
+      bars.forEach((b, i) => {
+        const y0 = top + i * (avail + chrome);
+        const ax = (370 - artW) / 2, ay = y0 + capH + (avail - artH) / 2, sc = artW / nw;
+        const ry = y0 + capH + avail + 8, cy = ry + rulerH + 4;
+        const bandH = avail + chrome - 6;
+        out += `<g data-bar="${i}" data-i="${i}">`;
+        out += `<rect x="8" y="${f2(y0 - 2)}" width="354" height="${f2(bandH)}" rx="10" fill="#FFFFFF" opacity=".6" stroke="#E7DCC7" stroke-width="1.2"/>`;
+        out += `<text data-say x="185" y="${f2(y0 + 11)}" font-size="11" font-weight="700" text-anchor="middle" fill="#6B6152"></text>`;
+        if (isBar) {
+          const bt = y0 + capH, bb = bt + avail;
+          out += `<rect x="14" y="${f2(bt)}" width="342" height="${f2(avail)}" rx="12" fill="url(#${uid}-wd)" stroke="#8A5A2B" stroke-width="1.6"/>`;
+          // grain along the length of the board
+          [0.2, 0.45, 0.7].forEach((g, gi) => {
+            const gy = bt + avail * g;
+            out += `<path d="M22 ${f2(gy)} q 60 -4 120 0 t 120 0 t 76 0" fill="none" stroke="#8A5A2B" stroke-width="${gi === 1 ? 1.6 : 1.1}" opacity=".28" stroke-linecap="round"/>`;
+          });
+          out += `<rect x="18" y="${f2(bt + 3)}" width="334" height="${f2(avail - 6)}" rx="10" fill="none" stroke="#F6E3C6" stroke-width="1" opacity=".45"/>`;
+          // front edge, so the board has thickness
+          out += `<path d="M14 ${f2(bt + avail - 10)} h342 v10 a12 12 0 0 1 -12 12 h-318 a12 12 0 0 1 -12 -12 z" fill="#8A5A2B" opacity=".85"/>`;
+          out += `<rect x="14" y="${f2(bt + avail - 10)}" width="342" height="2" fill="#5B3A18" opacity=".45"/>`;
+          // the bar's shadow where it meets the board
+          out += `<rect x="${f2(ax + 6)}" y="${f2(ay + artH - 2)}" width="${f2(artW - 12)}" height="7" rx="3.5" fill="#3B2412" opacity=".22"/>`;
+          out += `<g transform="translate(${f2(ax)} ${f2(ay)}) scale(${f2(sc)})">${DRAW[cfg.object](i, b, nh)}</g>`;
+          const by = ay + artH + 14;
+          if (by < bb - 4) {
+            out += `<path d="M${f2(ax)} ${f2(by)} v6 H${f2(ax + artW)} v-6" fill="none" stroke="#5B3A18" stroke-width="2" stroke-linecap="round"/>`;
+            out += `<text x="185" y="${f2(by + 18)}" font-size="12" font-weight="800" text-anchor="middle" fill="#5B3A18">${esc(tt('one whole bar', 'एक पूरा बार'))}</text>`;
+          }
+        } else {
+          out += `<g transform="translate(${f2(ax)} ${f2(ay)}) scale(${f2(sc)})">${DRAW[cfg.object](i, b, nh)}</g>`;
+        }
+        out += `<g transform="translate(0 ${f2(ry)})">${numberLine(b)}</g>`;
+        const ref = op === 'equivalent' && !b.lock;
+        if (b.lock) {
+          out += `<g data-key="fixed:${i}"><rect x="125" y="${f2(cy)}" width="120" height="${ctrlH}" rx="7" fill="#EFE3CC" stroke="#C9B48C" stroke-width="1.4"/><text x="185" y="${f2(cy + ctrlH / 2 + 5)}" font-size="12" font-weight="800" text-anchor="middle" fill="#8A6A3A">${esc(tt('this one is fixed', 'यह तय है'))}</text></g>`;
+        } else {
+          const bw = ref ? 40 : 48, bx = ref ? 14 : (370 - 3 * bw - 12) / 2;
+          out += `<g data-key="cut:${i}" role="group">`;
+          out += woodBlock(bx, cy, bw, ctrlH, '−', `data-cut="-1" role="button" tabindex="0" aria-label="${esc(tt('Fewer parts', 'कम भाग'))}"`, 19);
+          out += woodBlock(bx + bw + 6, cy, bw, ctrlH, `<tspan data-n>${b.n}</tspan>`, 'role="img"', 17);
+          out += woodBlock(bx + 2 * (bw + 6), cy, bw, ctrlH, '+', `data-cut="1" role="button" tabindex="0" aria-label="${esc(tt('More parts', 'ज़्यादा भाग'))}"`, 19);
+          out += `</g>`;
+          if (ref) {
+            const rx = 14 + 3 * bw + 22;
+            out += `<g data-key="refine:${i}" role="group">`;
+            out += woodBlock(rx, cy, 62, ctrlH, '×2', `data-refine="2" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 2', 'हर भाग को 2 में काटो'))}"`, 13);
+            out += woodBlock(rx + 68, cy, 62, ctrlH, '×3', `data-refine="3" role="button" tabindex="0" aria-label="${esc(tt('Cut every part into 3', 'हर भाग को 3 में काटो'))}"`, 13);
+            out += woodBlock(rx + 136, cy, 62, ctrlH, esc(tt('join', 'जोड़ो')), `data-refine="join" role="button" tabindex="0" aria-label="${esc(tt('Join parts together', 'भागों को जोड़ो'))}"`, 12);
+            out += `</g>`;
+          }
+        }
+        out += `</g>`;
+      });
+      if (op) out += `<g data-panel></g>`;
+      scene.setAttribute('viewBox', `0 0 370 ${H}`);
+      scene.innerHTML = out;
+      bars.forEach((b, i) => paint(i));
+      renderPanel();
     }
 
-    // ---- update what changes when parts are shaded (no rebuild, so the CSS transitions run)
     function paint(i) {
-      const b = bars[i], el = cards[i], k = kOf(b), n = b.n;
-      el.querySelector('.fk-num').textContent = k;
-      el.querySelector('.fk-den').textContent = n;
-      const out = el.querySelector('output'); if (out) out.textContent = n;
-      el.querySelector('.fk-say').textContent = tt(`${k} of ${n} equal ${api.t(n === 1 ? o.one : o.many)} ${api.t(o.verb)}`, `${n} बराबर ${o.obl} में से ${k} ${api.t(o.verb)}`);
-      const chips = [];
-      const [sk, sn] = simp(k, n);
-      if (k > 0 && sn !== n) chips.push(`= ${sk === sn ? 1 : frT(sk, sn)} ${tt('in simplest form', 'सरलतम रूप में')}`);
-      if (bars.length === 1) { const d = decimalOf(k, n); chips.push(`${tt('Decimal', 'दशमलव')} ${d.dec}`, `${tt('Percent', 'प्रतिशत')} ${d.pct}`); }
-      el.querySelector('.fk-chips').innerHTML = chips.map((c) => `<span class="fk-chip">${esc(c)}</span>`).join('');
+      const b = bars[i], el = scene.querySelector(`[data-bar="${i}"]`), k = kOf(b), n = b.n;
+      if (!el) return;
+      if (i === 0) { const numEl = scene.querySelector('[data-num]'); if (numEl) numEl.textContent = k; const denEl = scene.querySelector('[data-den]'); if (denEl) denEl.textContent = n; }
+      const out = el.querySelector('[data-n]'); if (out) out.textContent = n;
+      const say = el.querySelector('[data-say]');
+      if (say) say.textContent = tt(`${k} of ${n} ${api.t(n === 1 ? o.one : o.many)}`, `${n} में से ${k} ${o.obl}`);
       el.querySelectorAll('[data-p]').forEach((g) => {
         const p = +g.dataset.p, on = b.sh.has(p);
         g.classList.toggle('on', on);
@@ -365,7 +439,6 @@
         g.setAttribute('aria-label', lab);
         if (!b.lock) g.setAttribute('aria-pressed', String(on));
       });
-      // number line
       const v = k / n;
       const fill = el.querySelector('[data-nlfill]'); if (fill) fill.style.transform = `scaleX(${v})`;
       const mk = el.querySelector('[data-mk]');
@@ -373,10 +446,11 @@
         mk.style.transform = `translate(${f2(NX0 + (NX1 - NX0) * v)}px,${NY}px)`;
         const t = mk.querySelector('[data-mkt]');
         t.textContent = k === 0 ? '0' : k === n ? '1' : frT(k, n);
-        t.setAttribute('text-anchor', v < 0.1 ? 'start' : v > 0.9 ? 'end' : 'middle');
-        t.setAttribute('x', v < 0.1 ? -10 : v > 0.9 ? 10 : 0);
+        const end = v < 0.08 || v > 0.92;
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('x', 0);
+        t.setAttribute('y', end ? 24 : -13);
       }
-      // jar
       const liq = el.querySelector('[data-liquid]');
       if (liq) {
         const ty = JH * (1 - v);
@@ -423,88 +497,31 @@
       return `<svg class="fk-axis" viewBox="0 0 560 184" role="img" aria-label="${esc(tt(`Number line: ${frT(a[0], a[1])} ${kind === 'add' ? 'plus' : 'minus'} ${frT(b[0], b[1])} is ${fmtMixed(rp, rq)}`, `संख्या रेखा: ${frT(a[0], a[1])} ${kind === 'add' ? 'जमा' : 'घटा'} ${frT(b[0], b[1])} बराबर ${fmtMixed(rp, rq)}`))}"><line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round"/>${ticks}${wholes}${s}</svg>`;
     }
 
-    function panelHTML() {
+    function panelSVG() {
       const r = relation(val(bars[0]), val(bars[1]));
       const A = frT(r.k1, r.n1), B = frT(r.k2, r.n2);
-      const P = (en, hi) => `<p class="fk-why">${esc(tt(en, hi))}</p>`;
-      let head = '', rows = '', why = '', axis = '', eq = false;
+      let big = '', sub = '';
       if (op === 'compare') {
-        axis = axisTwin(r);
-        if (r.k1 === 0 && r.k2 === 0) head = tt('Set both amounts to compare them.', 'तुलना के लिए दोनों की मात्रा चुनो।');
-        else {
-          eq = r.sign === '=';
-          head = r.sign === '=' ? tt(`${A} = ${B}: the same amount.`, `${A} = ${B}: मात्रा बराबर है।`) : r.sign === '>' ? tt(`${A} is bigger than ${B}.`, `${A}, ${B} से बड़ा है।`) : tt(`${A} is smaller than ${B}.`, `${A}, ${B} से छोटा है।`);
-          rows = `<div class="fk-eq">${frH(r.k1, r.n1, 'a')}${opH(r.sign)}${frH(r.k2, r.n2, 'b')}</div>`;
-          if (r.n1 === r.n2) why = P('The parts are the same size, so the one with more parts is bigger.', 'भाग बराबर आकार के हैं, इसलिए जिसमें ज़्यादा भाग हैं वही बड़ा है।');
-          else {
-            rows += `<div class="fk-eq">${frH(r.a, r.L, 'a')}${opH(r.sign)}${frH(r.b, r.L, 'b')}</div>`;
-            why = P(`The parts are different sizes. Change both into parts of size 1/${r.L}: ${A} = ${r.a}/${r.L} and ${B} = ${r.b}/${r.L}. Now compare ${r.a} and ${r.b}.`, `भागों का आकार अलग है। दोनों को 1/${r.L} आकार के भागों में बदलो: ${A} = ${r.a}/${r.L} और ${B} = ${r.b}/${r.L}। अब ${r.a} और ${r.b} की तुलना करो।`);
-          }
-        }
-      } else if (op === 'equivalent') {
-        axis = axisTwin(r);
-        const both = r.k1 > 0 && r.k2 > 0;
-        if (!both) head = tt('Make both amounts match.', 'दोनों की मात्रा बराबर करो।');
-        else if (r.sign === '=') {
-          eq = true;
-          head = tt(`${A} and ${B} are equivalent fractions: the same amount.`, `${A} और ${B} तुल्य भिन्न हैं: मात्रा एक ही है।`);
-          const [sk, sn] = simp(r.k1, r.n1);
-          if (r.n1 === r.n2) why = P('These are exactly the same fraction.', 'ये बिलकुल एक ही भिन्न हैं।');
-          else if (r.n2 % r.n1 === 0) {
-            const m = r.n2 / r.n1;
-            rows = `<div class="fk-eq">${frH(r.k1, r.n1, 'a')}${opH(`× ${m}/${m} =`)}${frH(r.k2, r.n2, 'b')}</div>`;
-            why = P(`Multiply the top and the bottom of ${A} by ${m} and you get ${B}. The amount does not change.`, `${A} के ऊपर और नीचे की संख्या को ${m} से गुणा करो तो ${B} मिलता है। मात्रा नहीं बदलती।`);
-          } else if (r.n1 % r.n2 === 0) {
-            const m = r.n1 / r.n2;
-            rows = `<div class="fk-eq">${frH(r.k1, r.n1, 'a')}${opH(`÷ ${m}/${m} =`)}${frH(r.k2, r.n2, 'b')}</div>`;
-            why = P(`Divide the top and the bottom of ${A} by ${m} and you get ${B}. The amount does not change.`, `${A} के ऊपर और नीचे की संख्या को ${m} से भाग दो तो ${B} मिलता है। मात्रा नहीं बदलती।`);
-          } else {
-            rows = `<div class="fk-eq">${frH(r.k1, r.n1, 'a')}${opH('=')}${frH(sk, sn, 'r')}${opH('=')}${frH(r.k2, r.n2, 'b')}</div>`;
-            why = P(`In simplest form both are ${frT(sk, sn)}.`, `सरलतम रूप में दोनों ${frT(sk, sn)} हैं।`);
-          }
-        } else {
-          head = tt(`${A} and ${B} are not equal yet.`, `${A} और ${B} अभी बराबर नहीं हैं।`);
-        }
-        if (both) why += P(`Cross-multiply to check: ${r.k1} × ${r.n2} = ${r.cross1} and ${r.k2} × ${r.n1} = ${r.cross2}. Equivalent fractions give the same number.`, `क्रॉस गुणा से जाँचो: ${r.k1} × ${r.n2} = ${r.cross1} और ${r.k2} × ${r.n1} = ${r.cross2}। तुल्य भिन्नों में गुणनफल बराबर आता है।`);
+        if (r.k1 === 0 && r.k2 === 0) big = tt('shade both to compare', 'तुलना के लिए दोनों रंगो');
+        else { big = `${A} ${r.sign} ${B}`; sub = r.sign === '=' ? tt('the same amount', 'मात्रा बराबर है') : tt('the shaded amounts are not equal', 'रंगी मात्रा बराबर नहीं है'); }
       } else if (op === 'add' || op === 'subtract') {
-        const add = op === 'add';
-        const bad = !add && r.cross1 < r.cross2;
-        if (r.k1 === 0 && r.k2 === 0) head = tt('Set both amounts first.', 'पहले दोनों की मात्रा चुनो।');
-        else if (bad) {
-          head = tt('You cannot take away more than you have.', 'जितना है उससे ज़्यादा नहीं हटा सकते।');
-          why = P('Make the second amount smaller than, or equal to, the first.', 'दूसरी मात्रा को पहली से कम या बराबर करो।');
-        } else {
-          axis = axisJump(op, val(bars[0]), val(bars[1]));
-          const s = add ? r.a + r.b : r.a - r.b;
-          const [pk, pq] = simp(s, r.L);
-          const sign = add ? '+' : '−';
-          const res = fmtMixed(pk, pq);
-          eq = false;
-          head = tt(`${A} ${sign} ${B} = ${res}`, `${A} ${sign} ${B} = ${res}`);
-          rows = `<div class="fk-eq">${frH(r.k1, r.n1, 'a')}${opH(sign)}${frH(r.k2, r.n2, 'b')}</div>`;
-          if (r.n1 !== r.n2) rows += `<div class="fk-eq">${opH('=')}${frH(r.a, r.L, 'a')}${opH(sign)}${frH(r.b, r.L, 'b')}</div>`;
-          if (s === 0) rows += `<div class="fk-eq">${opH('=')}<span class="fk-whole">0</span></div>`;
-          else {
-            let tail = frH(s, r.L, 'r');
-            if (pk >= pq) tail += opH('=') + mixedH(pk, pq, 'r');
-            else if (pq !== r.L) tail += opH('=') + frH(pk, pq, 'r');
-            rows += `<div class="fk-eq">${opH('=')}${tail}</div>`;
-          }
-          if (r.n1 === r.n2) why = add ? P(`The parts are the same size, so just add the number of parts: ${r.k1} + ${r.k2} = ${r.k1 + r.k2}.`, `भाग बराबर आकार के हैं, इसलिए भागों की संख्या जोड़ो: ${r.k1} + ${r.k2} = ${r.k1 + r.k2}।`) : P(`The parts are the same size, so just take away the number of parts: ${r.k1} − ${r.k2} = ${r.k1 - r.k2}.`, `भाग बराबर आकार के हैं, इसलिए भागों की संख्या घटाओ: ${r.k1} − ${r.k2} = ${r.k1 - r.k2}।`);
-          else why = add
-            ? P(`The parts are different sizes, so first change both into parts of size 1/${r.L}: ${A} = ${r.a}/${r.L} and ${B} = ${r.b}/${r.L}. Then add the parts: ${r.a} + ${r.b} = ${s}.`, `भागों का आकार अलग है, इसलिए पहले दोनों को 1/${r.L} आकार के भागों में बदलो: ${A} = ${r.a}/${r.L} और ${B} = ${r.b}/${r.L}। फिर भाग जोड़ो: ${r.a} + ${r.b} = ${s}।`)
-            : P(`The parts are different sizes, so first change both into parts of size 1/${r.L}: ${A} = ${r.a}/${r.L} and ${B} = ${r.b}/${r.L}. Then take away the parts: ${r.a} − ${r.b} = ${s}.`, `भागों का आकार अलग है, इसलिए पहले दोनों को 1/${r.L} आकार के भागों में बदलो: ${A} = ${r.a}/${r.L} और ${B} = ${r.b}/${r.L}। फिर भाग घटाओ: ${r.a} − ${r.b} = ${s}।`);
-          if (s > 0 && pq !== r.L) why += P(`Simplify: ${s}/${r.L} = ${pk}/${pq}.`, `सरल करो: ${s}/${r.L} = ${pk}/${pq}।`);
-          if (pk > pq) why += P(`That is more than 1 whole: ${pk}/${pq} = ${fmtMixed(pk, pq)}.`, `यह 1 पूर्ण से ज़्यादा है: ${pk}/${pq} = ${fmtMixed(pk, pq)}।`);
-        }
+        big = op === 'add' ? `${A} + ${B} = ${fmtMixed(r.a + r.b, r.L)}` : `${A} − ${B} = ${fmtMixed(r.a - r.b, r.L)}`;
+        sub = r.n1 === r.n2 ? tt('the parts are the same size', 'भाग बराबर आकार के हैं') : tt('make the parts the same size first', 'पहले भाग बराबर आकार के करो');
+      } else {
+        big = `${A} ${r.sign} ${B}`;
+        sub = r.sign !== '=' ? tt('make them the same amount', 'दोनों की मात्रा बराबर करो')
+          : r.n1 === r.n2 ? tt('same amount', 'मात्रा बराबर है')
+          : tt('same amount, different parts', 'मात्रा वही, भाग अलग');
       }
-      return { html: `<p class="fk-headline" aria-live="polite">${esc(head)}</p>${rows ? `<div aria-hidden="true">${rows}</div>` : ''}${why}${axis}`, eq };
+      const y = sceneH() - 84;
+      return `<rect x="8" y="${y}" width="354" height="78" rx="10" fill="#FFFFFF" stroke="#E3D3B4" stroke-width="1.4"/>
+        <text x="185" y="${y + 32}" font-size="19" font-weight="800" text-anchor="middle" fill="#1C1B1A">${esc(big)}</text>
+        <text x="185" y="${y + 56}" font-size="12" font-weight="700" text-anchor="middle" fill="#4A4642">${esc(sub)}</text>`;
     }
     function renderPanel() {
-      if (!panelEl) return;
-      const p = panelHTML();
-      panelEl.innerHTML = p.html;
-      panelEl.classList.toggle('is-eq', p.eq);
+      if (!op) return;
+      const el = scene.querySelector('[data-panel]');
+      if (el) el.innerHTML = panelSVG();
     }
 
     // ---- what the child did -> events
@@ -533,7 +550,7 @@
         const nn = b.n + +cutBtn.dataset.cut;
         if (nn < 1 || nn > MAXN) { api.toast(tt(`Choose from 1 to ${MAXN} equal parts.`, `1 से ${MAXN} तक बराबर भाग चुनो।`)); return; }
         b.n = nn; b.sh.clear();
-        renderCard(i, true);
+        render();
         api.emit(`cut:${i}:${nn}`);
         api.record(tt(`Cut into ${nn} equal parts`, `${nn} बराबर भागों में काटा`));
         wasEqual = false;
@@ -560,7 +577,7 @@
           b.sh.forEach((p) => { for (let q = 0; q < mm; q++) ns.add(p * mm + q); });
           b.n *= mm; b.sh = ns;
         }
-        renderCard(i, true);
+        render();
         api.emit(`refine:${i}:${m}`);
         api.record(m === 'join' ? tt(`Joined parts: now ${kOf(b)}/${b.n}`, `भाग जोड़े: अब ${kOf(b)}/${b.n}`) : tt(`Cut every part into ${m}: now ${kOf(b)}/${b.n}`, `हर भाग को ${m} में काटा: अब ${kOf(b)}/${b.n}`));
         wasEqual = false;
@@ -587,9 +604,12 @@
     }
     root.addEventListener('click', onClick);
     root.addEventListener('keydown', onKey);
-    bars.forEach((b, i) => renderCard(i, false));
-    renderPanel();
-    return { destroy() { destroyed = true; root.removeEventListener('click', onClick); root.removeEventListener('keydown', onKey); } };
+    render();
+    function onResize() { clearTimeout(resizeT); resizeT = setTimeout(render, 120); }
+    window.addEventListener('resize', onResize);
+    let ro = null;
+    if (window.ResizeObserver) { ro = new ResizeObserver(() => onResize()); ro.observe(scene); }
+    return { destroy() { destroyed = true; root.removeEventListener('click', onClick); root.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); if (ro) ro.disconnect(); } };
   }
 
   NCA_T.register({

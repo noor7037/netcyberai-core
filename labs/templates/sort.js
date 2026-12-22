@@ -76,47 +76,51 @@
   }
 
   const css = `
-.so { --so-r: 16px; display: grid; gap: 12px; font-family: var(--font-body, system-ui, sans-serif); color: var(--ink); min-width: 0; }
+.so { --so-r: 16px; width: 100%; max-width: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; min-width: 0; font-family: var(--font-body, system-ui, sans-serif); color: var(--ink); }
 .so * { box-sizing: border-box; }
 .so-top { display: flex; align-items: center; gap: 12px; }
 .so-prog { flex: 1; height: 12px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); overflow: hidden; }
 .so-prog > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #02CFF9, #14B8A6, #22C55E); transition: width .45s cubic-bezier(.3,1.3,.5,1); }
 .so-count { font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; min-width: 4.2em; text-align: right; }
-.so-hint { margin: 0; font-size: .95rem; color: var(--ink-2); }
-.so-bins { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
-.so-bin { --c: #1D4ED8; --tc: #fff; border-radius: var(--so-r); border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); display: flex; flex-direction: column; min-height: 132px; overflow: hidden; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, transparent), 0 8px 18px rgba(6,18,51,.10); transition: transform .18s, box-shadow .18s, background .18s; cursor: pointer; }
-.so-bin-h { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #fff), var(--c)); color: var(--tc); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-align: left; cursor: pointer; }
+.so-hint { margin: 0; font-size: .88rem; color: var(--ink-2); flex: 0 0 auto; }
+.so-bins { display: flex; gap: 8px; flex: 1 1 0; min-height: 0; min-width: 0; }
+.so-bin { --c: #1D4ED8; --tc: #fff; flex: 1 1 0; min-width: 0; min-height: 0; border-radius: var(--so-r); border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 55%, transparent), 0 8px 18px rgba(6,18,51,.10); transition: transform .18s, box-shadow .18s, background .18s; cursor: pointer; }
+.so-bin-h { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 0; padding: 5px 6px; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #fff), var(--c)); color: var(--tc); font-family: var(--font-display, inherit); font-weight: 700; font-size: .8rem; line-height: 1.16; text-align: left; cursor: pointer; }
 .so-bin-h b { font-size: .9rem; opacity: .95; flex: none; }
-.so-bin-h span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.so-bin-h em { font-style: normal; font-size: .85rem; background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 9px; flex: none; }
-.so-bin-c { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 8px; flex: 1; }
+.so-bin-h span { flex: 1; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.so-bin-h em { font-style: normal; font-size: .7rem; background: rgba(255,255,255,.28); border-radius: 999px; padding: 1px 5px; flex: none; }
+.so-bin-c { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 5px; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; }
 .so-bin-e { margin: auto; font-size: .85rem; color: var(--ink-2); opacity: .8; padding: 6px; text-align: center; }
 .so.so-pick .so-bin { animation: so-pulse 1.4s ease-in-out infinite; }
 .so-bin.so-over { transform: translateY(-3px) scale(1.02); background: color-mix(in srgb, var(--c) 28%, var(--surface)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 10px 22px rgba(6,18,51,.18); animation: none; }
 .so-bin-h:focus-visible, .so-card:focus-visible, .so-btn:focus-visible { outline: 3px solid var(--cyan, #02CFF9); outline-offset: 2px; }
-.so-fb { min-height: 64px; border-radius: var(--so-r); padding: 10px 14px; background: var(--sunk); border: 1px solid var(--line); font-size: 1rem; line-height: 1.45; display: flex; gap: 10px; align-items: center; }
+.so-fb { flex: 0 0 auto; min-height: 0; max-height: 4.2em; overflow: hidden; border-radius: var(--so-r); padding: 6px 10px; background: var(--sunk); border: 1px solid var(--line); font-size: .92rem; line-height: 1.35; display: flex; gap: 8px; align-items: center; }
 .so-fb-i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1rem; background: var(--royal-t); color: var(--royal); }
 .so-fb.so-good { background: var(--good-t); border-color: var(--good); } .so-fb.so-good .so-fb-i { background: var(--good); color: #fff; }
 .so-fb.so-bad { background: var(--bad-t); border-color: var(--bad); } .so-fb.so-bad .so-fb-i { background: var(--bad); color: #fff; }
 .so-fb.so-win { background: var(--sun-t); border-color: var(--sun); } .so-fb.so-win .so-fb-i { background: var(--sun); color: #1E293B; }
 .so-fb-t { min-width: 0; overflow-wrap: anywhere; } .so-fb-t strong { font-family: var(--font-display, inherit); }
-.so-tray-h { font-family: var(--font-display, inherit); font-weight: 700; margin: 0 0 6px; font-size: 1rem; color: var(--ink-2); }
-.so-tray { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; min-height: 76px; border-radius: var(--so-r); border: 2px dashed var(--line); background: var(--surface); }
-.so-card { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; max-width: 100%; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); color: var(--ink); font-family: var(--font-body, inherit); font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: left; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .15s, box-shadow .15s, border-color .15s; box-shadow: 0 4px 10px rgba(6,18,51,.10); }
+.so-tray-h { font-family: var(--font-display, inherit); font-weight: 700; margin: 0 0 4px; font-size: .88rem; color: var(--ink-2); }
+.so-traybox { flex: 0 0 auto; min-width: 0; width: 100%; overflow: hidden; }
+.so-trayscroll { position: relative; min-width: 0; width: 100%; }
+.so-trayscroll::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; border-radius: 0 var(--so-r) var(--so-r) 0; background: linear-gradient(90deg, rgba(255,253,249,0), rgba(255,253,249,.96)); pointer-events: none; }
+.so-trayscroll.so-atend::after { opacity: 0; }
+.so-tray { display: flex; flex-wrap: nowrap; gap: 8px; padding: 8px; min-height: 0; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; border-radius: var(--so-r); border: 2px dashed var(--line); background: var(--surface); }
+.so-card { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; scroll-snap-align: start; min-height: 42px; max-width: 100%; padding: 6px 11px; border-radius: 12px; border: 2px solid var(--line); border-bottom-width: 3px; background: var(--surface); color: var(--ink); font-family: var(--font-body, inherit); font-weight: 600; font-size: .92rem; line-height: 1.2; text-align: left; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .15s, box-shadow .15s, border-color .15s; box-shadow: 0 4px 10px rgba(6,18,51,.10); }
 .so-card:hover { transform: translateY(-2px); border-color: var(--royal); }
 .so-card[aria-pressed="true"] { border-color: #FF7A1A; background: var(--sun-t); transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 0 0 3px rgba(255,122,26,.35), 0 10px 18px rgba(6,18,51,.18); }
-.so-card.so-in { cursor: pointer; min-height: 44px; padding: 6px 12px; font-size: .95rem; box-shadow: none; border-color: var(--c); border-bottom-width: 3px; background: var(--surface); }
+.so-card.so-in { cursor: pointer; min-height: 30px; padding: 3px 8px; font-size: .82rem; box-shadow: none; border-color: var(--c); border-bottom-width: 3px; background: var(--surface); }
 .so-card.so-in::before { content: '✓'; font-weight: 800; color: var(--c); }
 .so-card.so-in:hover { transform: none; }
 .so-card.so-in[aria-pressed="true"] { transform: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent); }
 .so-card.so-shake { animation: so-shake .45s; border-color: var(--bad); }
 .so-card.so-pop { animation: so-pop .45s cubic-bezier(.3,1.6,.5,1); }
 .so-card.so-drag-src { opacity: .35; }
-.so-card img, .so-mono { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; flex: none; }
+.so-card img, .so-mono { width: 26px; height: 26px; border-radius: 10px; object-fit: cover; flex: none; }
 .so-mono { display: grid; place-items: center; background: linear-gradient(135deg, #02CFF9, #14B8A6); color: #1E293B; font-weight: 800; font-family: var(--font-display, inherit); }
 .so-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -60%) rotate(-3deg) scale(1.06); opacity: .96; box-shadow: 0 16px 30px rgba(6,18,51,.35); }
-.so-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.so-btn { min-height: 48px; min-width: 120px; padding: 10px 20px; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); color: var(--ink); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: transform .15s; }
+.so-actions { display: flex; flex-wrap: nowrap; gap: 8px; flex: 0 0 auto; min-width: 0; }
+.so-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); color: var(--ink); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: transform .15s; }
 .so-btn:hover { transform: translateY(-2px); }
 .so-btn.so-main { background: linear-gradient(180deg, #2563EB, #1D4ED8); border-color: #1E3A8A; color: #fff; }
 .so-done .so-tray { border-style: solid; border-color: var(--good); background: var(--good-t); }
@@ -178,10 +182,13 @@
 <p class="so-hint">${esc(hint)}</p>
 <div class="so-bins">${binsHTML}</div>
 <div class="so-fb ${m ? 'so-' + m.kind : ''}" aria-live="polite" role="status"><span class="so-fb-i" aria-hidden="true">${fbIcon}</span><div class="so-fb-t">${m ? m.html : esc(msgT('Every card explains itself once it is in the right group.', 'सही समूह में जाते ही हर कार्ड अपना कारण बताता है।'))}</div></div>
-<div><p class="so-tray-h">${esc(msgT('Cards to sort', 'छाँटने के कार्ड'))} (${left()})</p><div class="so-tray" data-tray>${tray}</div></div>
+<div class="so-traybox"><p class="so-tray-h">${esc(msgT('Cards to sort', 'छाँटने के कार्ड'))} (${left()})</p><div class="so-trayscroll" data-trayscroll><div class="so-tray" data-tray>${tray}</div></div></div>
 <div class="so-actions"><button type="button" class="so-btn so-main" data-key="check">${esc(msgT('Check', 'जाँचो'))}</button><button type="button" class="so-btn" data-key="reset">${esc(msgT('Start again', 'फिर से शुरू'))}</button></div>
 </div>`;
       st.shake = null; st.pop = null;
+      // The strip scrolls sideways: hide the edge fade once the child has reached the last card, so the hint never lies.
+      { const tr = root.querySelector('[data-tray]'), sc = root.querySelector('[data-trayscroll]');
+        if (tr && sc) { const sync = () => sc.classList.toggle('so-atend', tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4); tr.onscroll = sync; requestAnimationFrame(sync); } }
       if (act) { const el = root.querySelector('[data-key="' + act.replace(/"/g, '\\"') + '"]'); if (el) el.focus({ preventScroll: true }); }
     }
 

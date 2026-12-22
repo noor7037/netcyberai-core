@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch05",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Far and Near",
+ "title": {"en": "Far and Near", "hi": "दूर और पास"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm105.pdf",
  "topics": [
   {
    "n": "5.1",
-   "title": "Units of length: centimetre, metre and kilometre",
+   "title": {"en": "Units of length: centimetre, metre and kilometre", "hi": "लंबाई की इकाइयाँ: सेंटीमीटर, मीटर और किलोमीटर"},
    "labs": [
     "c05-mathematics-eemm1-ch05-pick-the-unit"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "5.2",
-   "title": "Different units but the same measure",
+   "title": {"en": "Different units but the same measure", "hi": "अलग इकाइयाँ, एक ही माप"},
    "labs": [
     "c05-mathematics-eemm1-ch05-tape-desk",
     "c05-mathematics-eemm1-ch05-same-length"
@@ -24,7 +24,7 @@
   },
   {
    "n": "5.3",
-   "title": "Measuring long distances and the 3-kilometre race",
+   "title": {"en": "Measuring long distances and the 3-kilometre race", "hi": "लंबी दूरियाँ नापना और 3 किलोमीटर की दौड़"},
    "labs": [
     "c05-mathematics-eemm1-ch05-race-stations"
    ],
@@ -32,13 +32,13 @@
   },
   {
    "n": "5.4",
-   "title": "The longest train journey: reading a distance table",
+   "title": {"en": "The longest train journey: reading a distance table", "hi": "सबसे लंबी रेल यात्रा: दूरी की तालिका पढ़ना"},
    "labs": [],
    "why_no_lab": "Reading a table of stations and comparing distances is best done in the reader with the printed route; the number-line lab already trains kilometres and metres."
   },
   {
    "n": "5.5",
-   "title": "The world of small things: measuring with a centimetre scale",
+   "title": {"en": "The world of small things: measuring with a centimetre scale", "hi": "छोटी चीज़ों की दुनिया: सेंटीमीटर पैमाने से नापना"},
    "labs": [
     "c05-mathematics-eemm1-ch05-small-things"
    ],
@@ -304,7 +304,7 @@
   {
    "id": "c05-mathematics-eemm1-ch05-tape-desk",
    "topic": "5.2",
-   "template": "measure",
+   "template": "instrument",
    "title": {
     "en": "Measure the desk with a tape",
     "hi": "फ़ीते से डेस्क नापो"
@@ -314,6 +314,7 @@
    "config": {
     "instrument": "tape",
     "object": "desk",
+    "value": 120,
     "units": "cm"
    },
    "steps": [
@@ -351,8 +352,8 @@
      "target": "slider:tight",
      "expect": "aligned",
      "say": {
-      "en": "Pull the tape to the far end of the desk, then pull it tight so it does not sag.",
-      "hi": "फ़ीते को डेस्क के दूसरे सिरे तक खींचो, फिर उसे तान दो ताकि वह लटके नहीं।"
+      "en": "Pull the tape along the desk from the near edge to the far edge and pull it tight, so it starts at 0 and does not sag.",
+      "hi": "फ़ीते को डेस्क के पास वाले किनारे से दूसरे सिरे तक खींचो और तान दो, ताकि वह 0 से शुरू हो और लटके नहीं।"
      }
     },
     {
@@ -360,8 +361,8 @@
      "target": "read",
      "expect": "measured",
      "say": {
-      "en": "Tap Read and find the number at the far end.",
-      "hi": "पढ़ो पर टैप करो और दूसरे सिरे पर संख्या देखो।"
+      "en": "Tap Read and find the number at the far edge of the desk.",
+      "hi": "पढ़ो पर टैप करो और डेस्क के दूसरे किनारे पर संख्या देखो।"
      }
     },
     {
@@ -369,8 +370,8 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Type the length of the desk in centimetres.",
-      "hi": "डेस्क की लंबाई सेंटीमीटर में लिखो।"
+      "en": "Tap the length of the desk in centimetres.",
+      "hi": "डेस्क की लंबाई सेंटीमीटर में टैप करो।"
      }
     },
     {
@@ -433,7 +434,7 @@
   {
    "id": "c05-mathematics-eemm1-ch05-same-length",
    "topic": "5.2",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Different units, same length",
     "hi": "अलग इकाइयाँ, एक ही लंबाई"
@@ -441,7 +442,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "m2",
@@ -561,11 +561,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:k15",
+     "expect": "matched:k15",
      "say": {
-      "en": "Match the rest, then tap Check.",
-      "hi": "बाकी मिलाओ, फिर जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -804,7 +804,7 @@
   {
    "id": "c05-mathematics-eemm1-ch05-small-things",
    "topic": "5.5",
-   "template": "measure",
+   "template": "instrument",
    "title": {
     "en": "Measure small things with a scale",
     "hi": "छोटी चीज़ें पैमाने से नापो"
@@ -812,8 +812,9 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "instrument": "scale",
+    "instrument": "ruler",
     "object": "eraser",
+    "value": 4.2,
     "units": "cm"
    },
    "steps": [
@@ -847,17 +848,17 @@
      "target": "object:eraser",
      "expect": "placed",
      "say": {
-      "en": "Tap the eraser to put it next to the scale.",
-      "hi": "रबर पर टैप करके उसे पैमाने के पास रखो।"
+      "en": "Tap the eraser to lay it on the scale.",
+      "hi": "रबर पर टैप करके उसे पैमाने पर रखो।"
      }
     },
     {
      "kind": "do",
-     "target": "slider:eye",
+     "target": "slider:zero",
      "expect": "aligned",
      "say": {
-      "en": "Look straight down at the end of the eraser by using the Eye slider, so that the reading is not tilted.",
-      "hi": "आँख का स्लाइडर चलाकर सीधे रबर के सिरे को ऊपर से देखो ताकि पढ़ाई तिरछी न हो।"
+      "en": "Slide the eraser so its left end sits on the 0 mark, then look at the mark at its other end.",
+      "hi": "रबर को खिसकाओ ताकि उसका बायाँ सिरा 0 के निशान पर हो, फिर उसके दूसरे सिरे का निशान देखो।"
      }
     },
     {
@@ -874,8 +875,8 @@
      "target": "answer",
      "expect": "answered:right",
      "say": {
-      "en": "Type the length of the eraser in centimetres.",
-      "hi": "रबर की लंबाई सेंटीमीटर में लिखो।"
+      "en": "Tap the length of the eraser in centimetres.",
+      "hi": "रबर की लंबाई सेंटीमीटर में टैप करो।"
      }
     },
     {

@@ -1,445 +1,383 @@
 {
-  "chapter_key": "u.c05.hindi.ehve1.x09",
-  "class": 5,
-  "subject_id": "hindi",
-  "title": "हाथी और चींटी",
-  "source": "https://ncert.nic.in/textbook/pdf/ehve1ps.pdf",
-  "topics": [
-    {
-      "n": "1",
-      "title": "Road habits: safe and unsafe",
-      "labs": [
-        "c05-hindi-ehve1-x09-habits"
-      ],
-      "why_no_lab": null
-    },
-    {
-      "n": "2",
-      "title": "How to cross the road",
-      "labs": [
-        "c05-hindi-ehve1-x09-cross"
-      ],
-      "why_no_lab": null
-    }
-  ],
-  "labs": [
-    {
-      "id": "c05-hindi-ehve1-x09-habits",
-      "topic": "1",
-      "template": "sort",
-      "title": {
-        "en": "Be an ant, not an elephant",
-        "hi": "चींटी बनो, हाथी नहीं"
+ "chapter_key": "u.c05.hindi.ehve1.x09",
+ "class": 5,
+ "subject_id": "hindi",
+ "title": "हाथी और चींटी",
+ "source": "https://ncert.nic.in/textbook/pdf/ehve105.pdf",
+ "topics": [
+  {
+   "n": "1",
+   "title": {
+    "en": "The story: the ride, the stone and the helmet",
+    "hi": "कहानी: सवारी, रोड़ा और हेलमेट"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x09-reason"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "2",
+   "title": {
+    "en": "Crossing the road safely",
+    "hi": "सड़क पार करना"
+   },
+   "labs": [
+    "c05-hindi-ehve1-x09-crossing"
+   ],
+   "why_no_lab": null
+  },
+  {
+   "n": "3",
+   "title": {
+    "en": "The signs that talk to you without words",
+    "hi": "बिना शब्द बोलने वाले संकेत"
+   },
+   "labs": [],
+   "why_no_lab": {
+    "en": "This topic is a sign walk: the child finds the signs around their own street and says what each one asks for. There is nothing to press, because the signs are outside the phone.",
+    "hi": "यह टॉपिक संकेतों की सैर है: बच्चा अपनी गली के संकेत ढूँढ़ता है और बताता है कि हर संकेत क्या कहता है। दबाने के लिए कुछ नहीं, क्योंकि संकेत फ़ोन के बाहर हैं।"
+   }
+  }
+ ],
+ "labs": [
+  {
+   "id": "c05-hindi-ehve1-x09-reason",
+   "topic": "1",
+   "template": "kaaran",
+   "title": {
+    "en": "Find the reason",
+    "hi": "कारण ढूँढ़ो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "rounds": [
+     {
+      "id": "r1",
+      "ask": {
+       "en": "Why was the ant not hurt when the bike turned over?",
+       "hi": "गाड़ी पलटने पर चींटी को चोट क्यों नहीं आई?"
       },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "bins": [
-          {
-            "id": "safe",
-            "label": {
-              "en": "Safe road habit",
-              "hi": "सुरक्षित आदत"
-            }
-          },
-          {
-            "id": "unsafe",
-            "label": {
-              "en": "Unsafe road habit",
-              "hi": "असुरक्षित आदत"
-            }
-          }
-        ],
-        "cards": [
-          {
-            "id": "helmet",
-            "text": {
-              "en": "Wearing a helmet on a two-wheeler",
-              "hi": "दोपहिया पर हेलमेट पहनना"
-            },
-            "bin": "safe",
-            "why": {
-              "en": "A helmet protects the head in a fall, as the ant's did.",
-              "hi": "गिरने पर हेलमेट सिर को बचाता है, जैसे चींटी का बचा।"
-            }
-          },
-          {
-            "id": "path",
-            "text": {
-              "en": "Walking on the footpath",
-              "hi": "पटरी पर चलना"
-            },
-            "bin": "safe",
-            "why": {
-              "en": "The footpath keeps walkers away from vehicles.",
-              "hi": "पटरी पैदल चलने वालों को वाहनों से दूर रखती है।"
-            }
-          },
-          {
-            "id": "red",
-            "text": {
-              "en": "Waiting for the red light",
-              "hi": "लाल बत्ती पर रुकना"
-            },
-            "bin": "safe",
-            "why": {
-              "en": "At red, vehicles must stop, so crossing is safe.",
-              "hi": "लाल बत्ती पर वाहन रुकते हैं, इसलिए पार करना सुरक्षित है।"
-            }
-          },
-          {
-            "id": "zebra",
-            "text": {
-              "en": "Crossing on the zebra crossing",
-              "hi": "ज़ेब्रा क्रॉसिंग से पार करना"
-            },
-            "bin": "safe",
-            "why": {
-              "en": "Drivers expect walkers on a zebra crossing.",
-              "hi": "ज़ेब्रा क्रॉसिंग पर चालक पैदल यात्री की उम्मीद रखते हैं।"
-            }
-          },
-          {
-            "id": "talk",
-            "text": {
-              "en": "Chatting while crossing",
-              "hi": "सड़क पार करते समय बातें करना"
-            },
-            "bin": "unsafe",
-            "why": {
-              "en": "Chatting takes your eyes and mind off the traffic.",
-              "hi": "बातों में ध्यान यातायात से हट जाता है।"
-            }
-          },
-          {
-            "id": "run",
-            "text": {
-              "en": "Running across the road",
-              "hi": "सड़क पर दौड़कर निकलना"
-            },
-            "bin": "unsafe",
-            "why": {
-              "en": "Running can make you trip or surprise a driver.",
-              "hi": "दौड़ने से गिर सकते हैं या चालक चौंक सकता है।"
-            }
-          },
-          {
-            "id": "jump",
-            "text": {
-              "en": "Jumping the red light",
-              "hi": "लाल बत्ती पार कर जाना"
-            },
-            "bin": "unsafe",
-            "why": {
-              "en": "Other vehicles may be coming on green.",
-              "hi": "दूसरी ओर हरी बत्ती से वाहन आ सकते हैं।"
-            }
-          },
-          {
-            "id": "nohold",
-            "text": {
-              "en": "Letting go of an elder's hand",
-              "hi": "बड़े का हाथ छोड़कर भागना"
-            },
-            "bin": "unsafe",
-            "why": {
-              "en": "A child alone on a busy road can be hurt.",
-              "hi": "भीड़ वाली सड़क पर अकेला बच्चा चोटिल हो सकता है।"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "card:helmet",
-          "expect": "placed:helmet",
-          "say": {
-            "en": "Tap the helmet card and put it where it belongs.",
-            "hi": "हेलमेट का कार्ड चुनो और उसकी सही जगह पर रखो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "Which habit is unsafe?",
-            "hi": "कौन-सी आदत असुरक्षित है?"
-          },
-          "options": [
-            {
-              "id": "run",
-              "en": "Running across",
-              "hi": "दौड़कर निकलना"
-            },
-            {
-              "id": "wait",
-              "en": "Waiting for the red light",
-              "hi": "लाल बत्ती पर रुकना"
-            }
-          ],
-          "answer": "run"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "sorted",
-          "say": {
-            "en": "Sort all the cards and press Check.",
-            "hi": "सारे कार्ड छाँटो और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "The ant wore a helmet and was safe; the elephant had none and got hurt. Small rules, like the helmet, the footpath, the red light and the zebra crossing, protect us every day.",
-            "hi": "चींटी ने हेलमेट पहना था इसलिए बच गई; हाथी के पास हेलमेट नहीं था, इसलिए चोट खाई। हेलमेट, पटरी, लाल बत्ती और ज़ेब्रा क्रॉसिंग जैसे छोटे नियम रोज़ हमारी रक्षा करते हैं।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "Why did the ant not get a serious injury?",
-                "hi": "चींटी को गंभीर चोट क्यों नहीं लगी?"
-              },
-              "options": [
-                {
-                  "en": "She wore a helmet",
-                  "hi": "उसने हेलमेट पहन रखा था"
-                },
-                {
-                  "en": "She was bigger",
-                  "hi": "वह बड़ी थी"
-                },
-                {
-                  "en": "She was far away",
-                  "hi": "वह दूर थी"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "A helmet takes the shock of a fall, so she got only a scratch.",
-                "hi": "हेलमेट गिरने का झटका सह लेता है, इसलिए उसे केवल खरोंच आई।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "The ant is small; size did not save her.",
-                  "hi": "चींटी छोटी है; उसे आकार ने नहीं बचाया।"
-                },
-                {
-                  "en": "She was on the same bike as the elephant.",
-                  "hi": "वह हाथी के साथ ही मोटर साइकिल पर थी।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Make a safety poster idea for your school gate. What one rule would you put first?",
-            "hi": "अपने स्कूल के गेट के लिए सुरक्षा पोस्टर का विचार सोचो। तुम पहला नियम कौन-सा रखोगे?"
-          }
+      "things": [
+       {
+        "id": "stone",
+        "art": "stone",
+        "label": {
+         "en": "the stone",
+         "hi": "रोड़ा"
         }
-      ]
-    },
-    {
-      "id": "c05-hindi-ehve1-x09-cross",
-      "topic": "2",
-      "template": "sequence",
-      "title": {
-        "en": "Cross the road safely",
-        "hi": "सड़क सुरक्षित पार करो"
-      },
-      "minutes": 5,
-      "level": "core",
-      "config": {
-        "items": [
-          {
-            "id": "stop",
-            "text": {
-              "en": "Stop on the footpath, away from vehicles",
-              "hi": "पटरी पर रुको, वाहनों से दूर"
-            }
-          },
-          {
-            "id": "wait",
-            "text": {
-              "en": "Wait till the red light stops the vehicles",
-              "hi": "प्रतीक्षा करो जब तक लाल बत्ती वाहनों को रोक न दे"
-            }
-          },
-          {
-            "id": "look",
-            "text": {
-              "en": "Look at both sides of the road",
-              "hi": "सड़क के दोनों ओर देखो"
-            }
-          },
-          {
-            "id": "hold",
-            "text": {
-              "en": "Hold an elder's hand and walk, do not run",
-              "hi": "बड़े का हाथ पकड़कर चलो, दौड़ो मत"
-            }
-          },
-          {
-            "id": "zebra",
-            "text": {
-              "en": "Walk along the zebra crossing till the other side",
-              "hi": "ज़ेब्रा क्रॉसिंग पर चलते हुए दूसरी ओर पहुँचो"
-            }
-          }
-        ]
-      },
-      "steps": [
-        {
-          "kind": "do",
-          "target": "item:stop",
-          "expect": "placed:stop",
-          "say": {
-            "en": "Tap the card for the first step and put it first.",
-            "hi": "पहले कदम का कार्ड चुनो और पहले स्थान पर रखो।"
-          }
-        },
-        {
-          "kind": "predict",
-          "say": {
-            "en": "When should you start crossing?",
-            "hi": "सड़क पार करना कब शुरू करना चाहिए?"
-          },
-          "options": [
-            {
-              "id": "red",
-              "en": "When the vehicles have stopped at the red light",
-              "hi": "जब लाल बत्ती पर वाहन रुक गए हों"
-            },
-            {
-              "id": "anyway",
-              "en": "As soon as you reach the road",
-              "hi": "सड़क पर पहुँचते ही"
-            }
-          ],
-          "answer": "red"
-        },
-        {
-          "kind": "do",
-          "target": "check",
-          "expect": "ordered",
-          "say": {
-            "en": "Arrange all five steps and press Check.",
-            "hi": "पाँचों कदम क्रम में लगाओ और जाँचो दबाओ।"
-          }
-        },
-        {
-          "kind": "explain",
-          "say": {
-            "en": "A safe crossing is a habit of five small steps: stop, wait, look, hold hands, and use the zebra crossing. Doing the steps in order keeps you away from danger.",
-            "hi": "सुरक्षित सड़क पार करना पाँच छोटे कदमों की आदत है: रुको, प्रतीक्षा करो, देखो, हाथ पकड़ो और ज़ेब्रा क्रॉसिंग से चलो। कदम क्रम से करने पर खतरा दूर रहता है।"
-          }
-        },
-        {
-          "kind": "check",
-          "items": [
-            {
-              "q": {
-                "en": "What should you do before stepping onto the road?",
-                "hi": "सड़क पर कदम रखने से पहले क्या करना चाहिए?"
-              },
-              "options": [
-                {
-                  "en": "Look at both sides",
-                  "hi": "दोनों ओर देखना"
-                },
-                {
-                  "en": "Close your eyes",
-                  "hi": "आँखें बंद करना"
-                },
-                {
-                  "en": "Run quickly",
-                  "hi": "तेज़ दौड़ना"
-                }
-              ],
-              "answer": 0,
-              "why": {
-                "en": "Looking both ways shows if anything is coming.",
-                "hi": "दोनों ओर देखने से पता चलता है कि कोई वाहन आ तो नहीं रहा।"
-              },
-              "wrong": [
-                "",
-                {
-                  "en": "Closing the eyes makes it unsafe.",
-                  "hi": "आँखें बंद करने से खतरा बढ़ता है।"
-                },
-                {
-                  "en": "Running can cause a fall or a surprise for drivers.",
-                  "hi": "दौड़ने से गिर सकते हैं या चालक चौंक सकता है।"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "explore",
-          "say": {
-            "en": "Walk to the nearest crossing with an elder and name each step aloud.",
-            "hi": "किसी बड़े के साथ पास की क्रॉसिंग तक जाओ और हर कदम को ज़ोर से बोलो।"
-          }
+       },
+       {
+        "id": "bike",
+        "art": "bike",
+        "label": {
+         "en": "the motorbike",
+         "hi": "फटफटिया"
         }
-      ]
+       },
+       {
+        "id": "helmet",
+        "art": "helmet",
+        "label": {
+         "en": "the helmet",
+         "hi": "हेलमेट"
+        }
+       }
+      ],
+      "answer": 2,
+      "why": {
+       "en": "Her head was inside a helmet, so the fall could not hurt it.",
+       "hi": "उसका सिर हेलमेट में था, इसलिए गिरने से उसे चोट नहीं लगी।"
+      }
+     },
+     {
+      "id": "r2",
+      "ask": {
+       "en": "Why did the motorbike turn over at all?",
+       "hi": "फटफटिया पलटी ही क्यों?"
+      },
+      "things": [
+       {
+        "id": "stone2",
+        "art": "stone",
+        "label": {
+         "en": "the stone",
+         "hi": "रोड़ा"
+        }
+       },
+       {
+        "id": "helmet2",
+        "art": "helmet",
+        "label": {
+         "en": "the helmet",
+         "hi": "हेलमेट"
+        }
+       },
+       {
+        "id": "bike2",
+        "art": "bike",
+        "label": {
+         "en": "the motorbike",
+         "hi": "फटफटिया"
+        }
+       }
+      ],
+      "answer": 0,
+      "why": {
+       "en": "The wheel hit the stone in the road, and that is what tipped the bike.",
+       "hi": "पहिया रास्ते के रोड़े से टकराया, और उसी से गाड़ी पलटी।"
+      }
+     }
+    ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "What decides who gets hurt when a bike falls?",
+      "hi": "गाड़ी गिरने पर किसे चोट लगेगी, यह क्या तय करता है?"
+     },
+     "options": [
+      {
+       "id": "helmet",
+       "en": "Whether the head is inside a helmet",
+       "hi": "सिर हेलमेट में है या नहीं"
+      },
+      {
+       "id": "size",
+       "en": "How big the rider is",
+       "hi": "सवार कितना बड़ा है"
+      }
+     ],
+     "answer": "helmet"
+    },
+    {
+     "kind": "do",
+     "target": "thing:2",
+     "expect": "pick:right",
+     "say": {
+      "en": "The ant fell too. Tap what saved her head.",
+      "hi": "चींटी भी गिरी। जिसने उसका सिर बचाया, उसे छुओ।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "thing:0",
+     "expect": "pick:right",
+     "say": {
+      "en": "Now the bike itself. Why did it turn over?",
+      "hi": "अब गाड़ी। वह पलटी क्यों?"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "Which of these is a reason and not just a thing in the scene?",
+        "hi": "इनमें से कौन वजह है, सिर्फ़ दृश्य की चीज़ नहीं?"
+       },
+       "options": [
+        {
+         "en": "The helmet on the ant's head",
+         "hi": "चींटी के सिर का हेलमेट"
+        },
+        {
+         "en": "The road they fell on",
+         "hi": "जिस सड़क पर वे गिरे"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The helmet is what made the difference between the two heads.",
+        "hi": "हेलमेट ही वह चीज़ है जिसने दोनों सिरों में फ़र्क़ किया।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "The road was the same for both of them.",
+         "hi": "सड़क दोनों के लिए एक जैसी थी।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "A reason is the one thing that made the difference. Both riders fell on the same road, from the same bike. The only difference was the helmet, so the helmet is the reason.",
+      "hi": "वजह वह चीज़ है जिसने फ़र्क़ किया। दोनों एक ही गाड़ी से, एक ही सड़क पर गिरे। फ़र्क़ सिर्फ़ हेलमेट का था, इसलिए हेलमेट वजह है।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Tap the other things and see what the lab says about them.",
+      "hi": "बाक़ी चीज़ें छुओ और देखो लैब उनके बारे में क्या कहती है।"
+     }
     }
-  ],
-  "images": [
-    {
-      "n": 1,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Opens: a busy Indian street crossing",
-      "shows": "A zebra crossing and red light at a city crossing, vehicles stopped, a few walkers far away",
-      "view": "Wide 16:9",
-      "right": "Correct red light for vehicles, white zebra stripes",
-      "avoid": "Real number plates, faces"
+   ]
+  },
+  {
+   "id": "c05-hindi-ehve1-x09-crossing",
+   "topic": "2",
+   "template": "signal",
+   "title": {
+    "en": "Cross when it is safe",
+    "hi": "सुरक्षित हो तब पार करो"
+   },
+   "minutes": 5,
+   "level": "core",
+   "config": {
+    "ask": {
+     "en": "Wait for the walking figure, then tap the crossing",
+     "hi": "चलते हुए आदमी का इंतज़ार करो, फिर क्रॉसिंग छुओ"
     },
-    {
-      "n": 2,
-      "kind": "OBJ",
-      "topic": "1",
-      "use": "Sort card: helmet",
-      "shows": "A plain two-wheeler helmet",
-      "view": "Front three-quarter cut-out",
-      "right": "Standard-looking, no brand",
-      "avoid": "Logos"
-    },
-    {
-      "n": 3,
-      "kind": "SEQ",
-      "topic": "2",
-      "use": "Sequence for crossing safely",
-      "shows": "Five frames from the back: standing on footpath, waiting, looking, holding hands, walking over",
-      "view": "Same camera behind the walkers, f1-f5",
-      "right": "Children seen only from behind, elder's hand",
-      "avoid": "Faces"
-    },
-    {
-      "n": 4,
-      "kind": "DIA",
-      "topic": "2",
-      "use": "Road signs for reading practice",
-      "shows": "Six plain traffic sign shapes: stop, pedestrian crossing, school ahead, no horn, no parking, footpath",
-      "view": "Flat, white",
-      "right": "Indian standard colours, symbols only",
-      "avoid": "Text on signs"
-    },
-    {
-      "n": 5,
-      "kind": "SCN",
-      "topic": "1",
-      "use": "Fun cartoon-free scene: toy elephant and ant on a toy motorcycle",
-      "shows": "A toy motorcycle with a small toy ant rider with a helmet",
-      "view": "Close table view",
-      "right": "Playful, not cartoon-like"
+    "need": 2,
+    "why": {
+     "en": "The walking figure means the cars have stopped for you, so the stripes are safe.",
+     "hi": "चलते हुए आदमी का मतलब है कि गाड़ियाँ तुम्हारे लिए रुकी हैं, इसलिए पट्टियाँ सुरक्षित हैं।"
     }
-  ]
+   },
+   "steps": [
+    {
+     "kind": "predict",
+     "say": {
+      "en": "When is it safe to step on the stripes?",
+      "hi": "पट्टियों पर कदम कब रखना सुरक्षित है?"
+     },
+     "options": [
+      {
+       "id": "walk",
+       "en": "When the walking figure is lit",
+       "hi": "जब चलता हुआ आदमी जले"
+      },
+      {
+       "id": "empty",
+       "en": "When the road looks empty",
+       "hi": "जब सड़क ख़ाली दिखे"
+      }
+     ],
+     "answer": "walk"
+    },
+    {
+     "kind": "do",
+     "target": "cross",
+     "expect": "crossed:right",
+     "say": {
+      "en": "Watch the light. Cross when the walking figure is lit.",
+      "hi": "बत्ती देखो। जब चलता हुआ आदमी जले, पार करो।"
+     }
+    },
+    {
+     "kind": "do",
+     "target": "cross",
+     "expect": "crossed:right",
+     "say": {
+      "en": "Once more, and wait for it this time.",
+      "hi": "एक बार और, और इस बार इंतज़ार करो।"
+     }
+    },
+    {
+     "kind": "check",
+     "items": [
+      {
+       "q": {
+        "en": "The red hand is on. What does that mean?",
+        "hi": "लाल हाथ जल रहा है। इसका मतलब क्या है?"
+       },
+       "options": [
+        {
+         "en": "Wait, the cars are still coming",
+         "hi": "रुको, गाड़ियाँ अभी आ रही हैं"
+        },
+        {
+         "en": "Cross quickly before they come",
+         "hi": "गाड़ियाँ आने से पहले जल्दी पार करो"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "The red hand is the wait sign, not a hurry sign.",
+        "hi": "लाल हाथ रुकने का संकेत है, जल्दी का नहीं।"
+       },
+       "wrong": [
+        "",
+        {
+         "en": "Crossing on the red hand is exactly what the rule forbids.",
+         "hi": "लाल हाथ पर पार करना ही नियम में मना है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "explain",
+     "say": {
+      "en": "The light runs by itself, and it is not there to slow you down. When the walking figure is on, the cars have been told to stop, so the stripes are yours.",
+      "hi": "बत्ती ख़ुद चलती है, और वह तुम्हें धीमा करने के लिए नहीं है। जब चलता हुआ आदमी जलता है, गाड़ियों को रुकने को कहा जा चुका होता है, इसलिए पट्टियाँ तुम्हारी हैं।"
+     }
+    },
+    {
+     "kind": "explore",
+     "say": {
+      "en": "Let the light run through its turns without tapping, and watch which one comes first.",
+      "hi": "बत्ती को बिना छुए उसके चक्कर पूरे करने दो, और देखो पहले कौन-सा आता है।"
+     }
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "n": 1,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Opens: a busy Indian street crossing",
+   "shows": "A zebra crossing and red light at a city crossing, vehicles stopped, a few walkers far away",
+   "view": "Wide 16:9",
+   "right": "Correct red light for vehicles, white zebra stripes",
+   "avoid": "Real number plates, faces"
+  },
+  {
+   "n": 2,
+   "kind": "OBJ",
+   "topic": "1",
+   "use": "Sort card: helmet",
+   "shows": "A plain two-wheeler helmet",
+   "view": "Front three-quarter cut-out",
+   "right": "Standard-looking, no brand",
+   "avoid": "Logos"
+  },
+  {
+   "n": 3,
+   "kind": "SEQ",
+   "topic": "2",
+   "use": "Sequence for crossing safely",
+   "shows": "Five frames from the back: standing on footpath, waiting, looking, holding hands, walking over",
+   "view": "Same camera behind the walkers, f1-f5",
+   "right": "Children seen only from behind, elder's hand",
+   "avoid": "Faces"
+  },
+  {
+   "n": 4,
+   "kind": "DIA",
+   "topic": "2",
+   "use": "Road signs for reading practice",
+   "shows": "Six plain traffic sign shapes: stop, pedestrian crossing, school ahead, no horn, no parking, footpath",
+   "view": "Flat, white",
+   "right": "Indian standard colours, symbols only",
+   "avoid": "Text on signs"
+  },
+  {
+   "n": 5,
+   "kind": "SCN",
+   "topic": "1",
+   "use": "Fun cartoon-free scene: toy elephant and ant on a toy motorcycle",
+   "shows": "A toy motorcycle with a small toy ant rider with a helmet",
+   "view": "Close table view",
+   "right": "Playful, not cartoon-like"
+  }
+ ]
 }

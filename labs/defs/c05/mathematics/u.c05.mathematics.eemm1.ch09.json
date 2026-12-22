@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch09",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Coconut Farm",
+ "title": {"en": "Coconut Farm", "hi": "नारियल का बाग़"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm109.pdf",
  "topics": [
   {
    "n": "9.1",
-   "title": "Arrays of coconuts: multiplication and division facts",
+   "title": {"en": "Arrays of coconuts: multiplication and division facts", "hi": "नारियल की कतारें: गुणा और भाग के तथ्य"},
    "labs": [
     "c05-mathematics-eemm1-ch09-fact-families",
     "c05-mathematics-eemm1-ch09-which-family"
@@ -16,7 +16,7 @@
   },
   {
    "n": "9.2",
-   "title": "Division with tens and hundreds, and place value patterns",
+   "title": {"en": "Division with tens and hundreds, and place value patterns", "hi": "दहाई और सैकड़े से भाग, और स्थानीय मान के पैटर्न"},
    "labs": [
     "c05-mathematics-eemm1-ch09-tens-division"
    ],
@@ -24,7 +24,7 @@
   },
   {
    "n": "9.3",
-   "title": "Word problems on sharing and grouping",
+   "title": {"en": "Word problems on sharing and grouping", "hi": "बाँटने और समूह बनाने के सवाल"},
    "labs": [
     "c05-mathematics-eemm1-ch09-share-gift"
    ],
@@ -35,7 +35,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-fact-families",
    "topic": "9.1",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "From multiplying to dividing",
     "hi": "गुणा से भाग तक"
@@ -43,7 +43,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -168,11 +167,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -451,7 +450,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-tens-division",
    "topic": "9.3",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Dividing tens and hundreds",
     "hi": "दहाई और सैकड़े को भाग देना"
@@ -459,7 +458,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -584,11 +582,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -642,7 +640,7 @@
   {
    "id": "c05-mathematics-eemm1-ch09-share-gift",
    "topic": "9.3",
-   "template": "scenario",
+   "template": "fork",
    "title": {
     "en": "Sharing money equally",
     "hi": "बराबर बाँटना"

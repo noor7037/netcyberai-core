@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch07",
  "class": 5,
  "subject_id": "mathematics",
- "title": "Shapes and Patterns",
+ "title": {"en": "Shapes and Patterns", "hi": "आकार और पैटर्न"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm107.pdf",
  "topics": [
   {
    "n": "7.1",
-   "title": "Weaving mats: patterns on a grid",
+   "title": {"en": "Weaving mats: patterns on a grid", "hi": "चटाइयाँ बुनना: ग्रिड पर पैटर्न"},
    "labs": [
     "c05-mathematics-eemm1-ch07-weaving-rows"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "7.2",
-   "title": "Tiling and tessellation",
+   "title": {"en": "Tiling and tessellation", "hi": "टाइलिंग और टेसेलेशन"},
    "labs": [
     "c05-mathematics-eemm1-ch07-tiles-fit"
    ],
@@ -23,7 +23,7 @@
   },
   {
    "n": "7.3",
-   "title": "Triangles by their sides",
+   "title": {"en": "Triangles by their sides", "hi": "भुजाओं के आधार पर त्रिभुज"},
    "labs": [
     "c05-mathematics-eemm1-ch07-triangle-sides"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "n": "7.4",
-   "title": "Quadrilaterals and their properties",
+   "title": {"en": "Quadrilaterals and their properties", "hi": "चतुर्भुज और उनके गुण"},
    "labs": [
     "c05-mathematics-eemm1-ch07-which-shape"
    ],
@@ -39,7 +39,7 @@
   },
   {
    "n": "7.5",
-   "title": "Tangram",
+   "title": {"en": "Tangram", "hi": "टैनग्राम"},
    "labs": [
     "c05-mathematics-eemm1-ch07-tangram"
    ],
@@ -50,7 +50,7 @@
   {
    "id": "c05-mathematics-eemm1-ch07-weaving-rows",
    "topic": "7.1",
-   "template": "pattern",
+   "template": "grow",
    "title": {
     "en": "Weave the mat: over and under",
     "hi": "चटाई बुनो: ऊपर और नीचे"
@@ -623,7 +623,7 @@
   {
    "id": "c05-mathematics-eemm1-ch07-which-shape",
    "topic": "7.4",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Which four-sided shape am I?",
     "hi": "मैं कौन-सी चार भुजा वाली आकृति हूँ?"
@@ -631,7 +631,6 @@
    "minutes": 6,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "sq",
@@ -751,11 +750,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:ki",
+     "expect": "matched:ki",
      "say": {
-      "en": "Match the rest and tap Check.",
-      "hi": "बाकी मिलाओ और जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -818,7 +817,7 @@
   {
    "id": "c05-mathematics-eemm1-ch07-tangram",
    "topic": "7.5",
-   "template": "shapes",
+   "template": "tangram",
    "title": {
     "en": "Tangram: seven pieces, one shape",
     "hi": "टैनग्राम: सात टुकड़े, एक आकृति"
@@ -858,19 +857,19 @@
     {
      "kind": "do",
      "target": "piece:*",
-     "expect": "drawn",
+     "expect": "placed",
      "say": {
-      "en": "Drag any tangram piece into the outline. Tap a piece to turn it a little.",
-      "hi": "कोई भी टैनग्राम टुकड़ा रूपरेखा में खिसकाओ। उसे थोड़ा घुमाने के लिए उस पर टैप करो।"
+      "en": "A piece is on the table, turned away from its place. Tap it to turn it by 45 degrees, then drag it into the dashed square.",
+      "hi": "एक टुकड़ा मेज़ पर रखा है, अपनी जगह से उल्टा। उसे 45 अंश घुमाने के लिए उस पर टैप करो, फिर बिंदुदार वर्ग में खिसकाओ।"
      }
     },
     {
      "kind": "do",
      "target": "piece:*",
-     "expect": "drawn",
+     "expect": "placed",
      "say": {
-      "en": "Move another piece next to it so that the corners fit together.",
-      "hi": "दूसरा टुकड़ा उसके पास ऐसे रखो कि कोने आपस में मिलें।"
+      "en": "The next piece comes out turned. Turn it until its edges line up with the piece already in the square, then drag it home.",
+      "hi": "अगला टुकड़ा भी उल्टा आता है। उसे तब तक घुमाओ जब उसकी किनारियाँ वर्ग में रखे टुकड़े से मिल जाएँ, फिर उसे उसकी जगह खिसकाओ।"
      }
     },
     {
@@ -915,8 +914,8 @@
     {
      "kind": "explore",
      "say": {
-      "en": "Keep moving the pieces until the whole square is filled. Then press Next to try another outline, such as a triangle or a rectangle.",
-      "hi": "टुकड़े तब तक खिसकाओ जब तक पूरा वर्ग न भर जाए। फिर किसी दूसरी रूपरेखा, जैसे त्रिभुज या आयत, के लिए अगला दबाओ।"
+      "en": "Keep turning and placing pieces until all seven fill the square. Press again to take the pieces out and build the square another way.",
+      "hi": "टुकड़ों को तब तक घुमाते और रखते रहो जब तक सातों से वर्ग न भर जाए। टुकड़े निकालकर वर्ग दूसरे तरीके से बनाने के लिए फिर दबाओ।"
      }
     }
    ]

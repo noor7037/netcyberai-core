@@ -2,12 +2,12 @@
  "chapter_key": "u.c05.mathematics.eemm1.ch06",
  "class": 5,
  "subject_id": "mathematics",
- "title": "The Dairy Farm",
+ "title": {"en": "The Dairy Farm", "hi": "दूध का फ़ार्म"},
  "source": "https://ncert.nic.in/textbook/pdf/eemm106.pdf",
  "topics": [
   {
    "n": "6.1",
-   "title": "Order of numbers in multiplication",
+   "title": {"en": "Order of numbers in multiplication", "hi": "गुणा में संख्याओं का क्रम"},
    "labs": [
     "c05-mathematics-eemm1-ch06-hops-of-four"
    ],
@@ -15,7 +15,7 @@
   },
   {
    "n": "6.2",
-   "title": "Patterns in multiplication by 10s and 100s",
+   "title": {"en": "Patterns in multiplication by 10s and 100s", "hi": "10 और 100 से गुणा के पैटर्न"},
    "labs": [
     "c05-mathematics-eemm1-ch06-tens-hundreds"
    ],
@@ -23,7 +23,7 @@
   },
   {
    "n": "6.3",
-   "title": "Double and half method",
+   "title": {"en": "Double and half method", "hi": "दुगुना और आधा तरीक़ा"},
    "labs": [
     "c05-mathematics-eemm1-ch06-double-and-half"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "n": "6.4",
-   "title": "Nearest multiple and breaking numbers apart",
+   "title": {"en": "Nearest multiple and breaking numbers apart", "hi": "निकटतम गुणज और संख्याओं को तोड़ना"},
    "labs": [
     "c05-mathematics-eemm1-ch06-split-multiplier",
     "c05-mathematics-eemm1-ch06-near-fifty"
@@ -40,7 +40,7 @@
   },
   {
    "n": "6.5",
-   "title": "The doubling story (a chessboard of grains)",
+   "title": {"en": "The doubling story (a chessboard of grains)", "hi": "दुगुने होने की कहानी (शतरंज के खानों में दाने)"},
    "labs": [
     "c05-mathematics-eemm1-ch06-grain-doubling"
    ],
@@ -180,7 +180,7 @@
   {
    "id": "c05-mathematics-eemm1-ch06-tens-hundreds",
    "topic": "6.2",
-   "template": "match",
+   "template": "pairup",
    "title": {
     "en": "Multiplying by 10 and 100",
     "hi": "10 और 100 से गुणा"
@@ -188,7 +188,6 @@
    "minutes": 5,
    "level": "core",
    "config": {
-    "style": "cards",
     "pairs": [
      {
       "id": "a",
@@ -313,11 +312,11 @@
     },
     {
      "kind": "do",
-     "target": "check",
-     "expect": "all-matched",
+     "target": "left:e",
+     "expect": "matched:e",
      "say": {
-      "en": "Match the rest, then tap Check.",
-      "hi": "बाकी मिलाओ, फिर जाँचो पर टैप करो।"
+      "en": "Match the rest of the pairs.",
+      "hi": "बाकी जोड़ियाँ मिलाओ।"
      }
     },
     {
@@ -371,7 +370,7 @@
   {
    "id": "c05-mathematics-eemm1-ch06-double-and-half",
    "topic": "6.3",
-   "template": "sequence",
+   "template": "lineup",
    "title": {
     "en": "Double one, halve the other",
     "hi": "एक को दुगुना, दूसरी को आधा"
@@ -505,7 +504,7 @@
   {
    "id": "c05-mathematics-eemm1-ch06-split-multiplier",
    "topic": "6.4",
-   "template": "sequence",
+   "template": "lineup",
    "title": {
     "en": "Break the number to multiply",
     "hi": "गुणा के लिए संख्या तोड़ो"
@@ -517,22 +516,15 @@
      {
       "id": "p1",
       "text": {
-       "en": "Break 12 into 10 + 2",
-       "hi": "12 को 10 + 2 में तोड़ो"
+       "en": "Break 12 into 10 and 2",
+       "hi": "12 को 10 और 2 में तोड़ो"
       }
      },
      {
       "id": "p2",
       "text": {
-       "en": "124 × 10 = 1,240",
-       "hi": "124 × 10 = 1,240"
-      }
-     },
-     {
-      "id": "p3",
-      "text": {
-       "en": "124 × 2 = 248",
-       "hi": "124 × 2 = 248"
+       "en": "124 × 10 = 1,240 and 124 × 2 = 248",
+       "hi": "124 × 10 = 1,240 और 124 × 2 = 248"
       }
      },
      {
@@ -639,7 +631,7 @@
   {
    "id": "c05-mathematics-eemm1-ch06-near-fifty",
    "topic": "6.4",
-   "template": "sequence",
+   "template": "lineup",
    "title": {
     "en": "Use the nearest easy number",
     "hi": "सबसे पास की आसान संख्या का उपयोग"
@@ -768,7 +760,7 @@
   {
    "id": "c05-mathematics-eemm1-ch06-grain-doubling",
    "topic": "6.5",
-   "template": "pattern",
+   "template": "grow",
    "title": {
     "en": "Doubling grains on a board",
     "hi": "बोर्ड पर दाने दुगुने करना"
